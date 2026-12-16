@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436218;
-	b=gK5kYQuzeR5fuHfKVKcG6p4HT2bvCeIdmdmAWSD95zZvjT/jhuEfcqwIAvTJC1+2G2MR
-	 Nzrj2tPoG4bld8CVGxg+zi84G2HnLBtHGLRo/ODZHWJRVu/obX7kHBx4wFk573XsaouOX
-	 FVd4j7o+q1+dufMP9FQUSCHySpYiZt8N8sn9wmbEzWhdsltC8yNXqJc7ZEbH9CKm+hmup
-	 JqoghCDDo0HUOS+r/JK8t5gxTDcI1j5oUGuczgh0IESFRrPgHE6w0e2yn6Qe0d06XJj7m
-	 hbPuIegZ0Z0X0p4tWnZit/Ck0xGYrm//V4mTnAIFEvqoE96MFYwjyeSACta1LhnRRJA==
+	t=1797436221;
+	b=ZO4HdUqamUNPb2qBdyY3bNpam6SpEf9zSe+xl5OWEXgNr5eZCD8FrTBJ4J87L6lJGeIY
+	 EvK2tW24gp/LwdwNW3EExbEx0tvMtlg/MVxOZWJYCFNJPas0FJIsrQAosc/jBFrdi+LaC
+	 aluatdKcEdn0+si82NIZB7Xh8CSVx65fX+2wxlKd9QM/egObLjjLjhKP2oo4nWwpIFUPi
+	 iH7FEKn+iZWeSO+5bXGVRuQ+Bn91eVs3PEDsqX62HqM11zCgaIU2a/JTM1C97w1Lfpen8
+	 Pj551A8cIGFnfhMVb+iXGF02CcEt0M5Huln6+8v7hFptjkYdi8GS5vzydTKMAKewbeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436221;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O9x8BWog+NHCs5viRP4XN6TKlDmDgQNcntRlEBDH0aw=;
-	b=c7c97Iuhu2j9qxN+HebxcrDKWuuIbHiqbfej3uVQgJaVNitTE7Z73d7CGMt8JgZvaQv6
-	 aj/ZJDiFKC7Wv8M0cnbDJLr9orVbgjDslfCvr3d5S4DEi2xRfI+/yAamvTiosr3VMnwmm
-	 KjW3aia2itRrfDyfrL3Va7GUcuXD6Dw4ntMjuI6f6y6QG5zjSUGSzp3Qa4h4V9unw55bQ
-	 nuraOVKDZP21hWHo543dI/JRiFfE0/F+yNBFYYkaCUFDSqajd3KtGfC2ydKwc18kO7dUt
-	 qtluFoYSymtm5Cc6YCEiw88X6VP+DO7uHsUX0mRIy49siwltjTIyqWCqjCw7taUihJQ==
+	bh=tXgajEgEvrfffb899HpBriKim+kZcPpqF7FLZVtLWto=;
+	b=eOWuKpBqEHld2/wNalIe39coDfA3DFYehH2nWTHeoacvcS3+PWlyvPcXBhn6x5H/67D3
+	 138U699u12y6YCiCehAk4GSff2FHQWZlRmRnnKPrQDi54dM+LnU6WSdoGpvxAO2xbWCah
+	 tXPUTPcvqk9yO/zXP4L/Zg9vgvijE8ZdFXK6I+GkOOU6DZNJP3pADSsILD5EYhnAmxzgt
+	 d3u3McCIHzLbnUSovGU/23gW2yTDiQSq2F1+p/GsgM5VOQkHpOWP4fwvM9MzGr1PWsOe5
+	 fKzi1JXTz+oQcq1sz/QLazSucJgsCkfUx9UhzxsJ6+onNhbKXjQj437tyxVoxVFYfVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqZVLXqn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2vhZSpKS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61216606A322;
-	Wed, 16 Dec 2026 15:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C628606A339;
+	Wed, 16 Dec 2026 15:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqZVLXqn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758EB1F00936;
-	Wed, 16 Dec 2026 15:50:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2vhZSpKS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3917D1F01566;
+	Wed, 16 Dec 2026 15:50:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436218;
-	bh=O9x8BWog+NHCs5viRP4XN6TKlDmDgQNcntRlEBDH0aw=;
+	s=korg; t=1797436220;
+	bh=tXgajEgEvrfffb899HpBriKim+kZcPpqF7FLZVtLWto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mqZVLXqnK2XiiH+GENwFbhwVFgNzLL+q93RE7IdgN+lInOlb2PDXzN96/u2liSpWx
-	 aMqLaUrn1RIfTKzF30f71wnPywMpag8pKGCrsNAyg3Rpp4cidO0zOX0xPOL7aLc7x+
-	 H0c6AkBGX/2LWH0pIfWIHcCKM+o19g4AXI1roYmw=
+	b=2vhZSpKSZ8Ikq7Kj4fKtlYbK5CgEVAMsRugYvGMB09V9z0AnawjET7e9Bo9UlJzgS
+	 5wmnt7z2DQDaj/G5NmCgOkRYOrklkewhALc1j1MAbQe2J9iTDVIc9mvSplUla0ebWA
+	 zgLYhRn2OK1rwkdubqclMKgb6T1Atv3rEQknX6y8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhao Li <enderaoelyther@gmail.com>,
+	Tristan Madani <tristan@talencesecurity.com>,
 	Jeff Chen <jeff.chen_1@nxp.com>
-Subject: [PATCH 7.3 0976/1124] wifi: nxpwifi: stop AP when delayed channel switch fails
-Date: Wed, 16 Dec 2026 15:51:57 +0100
-Message-ID: <20261216145407.240651780@linuxfoundation.org>
+Subject: [PATCH 7.3 0977/1124] wifi: nxpwifi: validate command response size against buffer length
+Date: Wed, 16 Dec 2026 15:51:58 +0100
+Message-ID: <20261216145407.264797707@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,83 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhao Li <enderaoelyther@gmail.com>
+From: Tristan Madani <tristmd@gmail.com>
 
-commit 2d9943c3aab162c84dd1f894efddf3c8b73b94f8 upstream.
+commit e6af8fff2c954ea19f49fefc8b016489716a9ef3 upstream.
 
-The delayed channel-switch work can fail while stopping the BSS, setting
-the beacon or restarting the AP. It then returns without telling
-cfg80211, and TX stays enabled over the stopped BSS unless the request
-set block_tx.
+nxpwifi_process_cmdresp() reads the firmware-provided resp->size field
+and passes it to individual command handlers that use it to determine
+how much data to process, but never validates it against the actual
+response buffer length. A firmware response with an inflated size
+field causes subsequent handlers to read past the buffer.
 
-On each failure, stop the carrier and TX queues, clear uap_stop_tx and
-request interface shutdown, then free the beacon update as on success.
-
-Found by code review. Compile-tested with W=1.
+Add a check early in command response processing that validates the
+declared response size fits within the response skb.
 
 Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/nxp/nxpwifi/11h.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/cmdevt.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/11h.c b/drivers/net/wireless/nxp/nxpwifi/11h.c
-index a6c87dfad9ee..d83f36b1c8a5 100644
---- a/drivers/net/wireless/nxp/nxpwifi/11h.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/11h.c
-@@ -300,22 +300,22 @@ void nxpwifi_dfs_chan_sw_work(struct wiphy *wiphy, struct wiphy_work *work)
- 	bss_cfg = &priv->bss_cfg;
- 	if (!bss_cfg->beacon_period) {
- 		nxpwifi_dbg(adapter, ERROR,
--			    "channel switch: AP already stopped\n");
--		goto out;
-+			    "channel switch: AP configuration is missing\n");
-+		goto stop_iface;
- 	}
+diff --git a/drivers/net/wireless/nxp/nxpwifi/cmdevt.c b/drivers/net/wireless/nxp/nxpwifi/cmdevt.c
+index fc1950a125b6..ebcfee8cb387 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/cmdevt.c
++++ b/drivers/net/wireless/nxp/nxpwifi/cmdevt.c
+@@ -732,6 +732,20 @@ int nxpwifi_process_cmdresp(struct nxpwifi_adapter *adapter)
+ 	timer_delete_sync(&adapter->cmd_timer);
+ 	clear_bit(NXPWIFI_IS_CMD_TIMEDOUT, &adapter->work_flags);
  
- 	if (nxpwifi_send_cmd(priv, HOST_CMD_UAP_BSS_STOP,
- 			     HOST_ACT_GEN_SET, 0, NULL, true)) {
- 		nxpwifi_dbg(adapter, ERROR,
- 			    "channel switch: Failed to stop the BSS\n");
--		goto out;
-+		goto stop_iface;
- 	}
- 
- 	if (nxpwifi_cfg80211_change_beacon(adapter->wiphy, priv->netdev,
- 					   priv->ap_update_info)) {
- 		nxpwifi_dbg(adapter, ERROR,
- 			    "channel switch: Failed to set beacon\n");
--		goto out;
-+		goto stop_iface;
- 	}
- 
- 	nxpwifi_uap_set_channel(priv, bss_cfg, priv->dfs_chandef);
-@@ -323,7 +323,7 @@ void nxpwifi_dfs_chan_sw_work(struct wiphy *wiphy, struct wiphy_work *work)
- 	if (nxpwifi_config_start_uap(priv, bss_cfg)) {
- 		nxpwifi_dbg(adapter, ERROR,
- 			    "Failed to start AP after channel switch\n");
--		goto out;
-+		goto stop_iface;
- 	}
- 
- 	nxpwifi_dbg(adapter, MSG,
-@@ -337,6 +337,13 @@ void nxpwifi_dfs_chan_sw_work(struct wiphy *wiphy, struct wiphy_work *work)
- 		priv->uap_stop_tx = false;
- 	}
- 
-+	goto out;
++	if (le16_to_cpu(resp->size) > adapter->curr_cmd->resp_skb->len) {
++		nxpwifi_dbg(adapter, ERROR,
++			    "CMD_RESP: resp size %u exceeds buffer %u\n",
++			    le16_to_cpu(resp->size),
++			    adapter->curr_cmd->resp_skb->len);
++		if (adapter->curr_cmd->wait_q_enabled)
++			adapter->cmd_wait_q.status = -EINVAL;
++		nxpwifi_recycle_cmd_node(adapter, adapter->curr_cmd);
++		spin_lock_bh(&adapter->nxpwifi_cmd_lock);
++		adapter->curr_cmd = NULL;
++		spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
++		return -EINVAL;
++	}
 +
-+stop_iface:
-+	netif_carrier_off(priv->netdev);
-+	nxpwifi_stop_net_dev_queue(priv->netdev, adapter);
-+	priv->uap_stop_tx = false;
-+	cfg80211_stop_iface(wiphy, &priv->wdev, GFP_KERNEL);
- out:
- 	kfree(priv->ap_update_info);
- 	priv->ap_update_info = NULL;
+ 	if (adapter->curr_cmd->cmd_flag & CMD_F_HOSTCMD) {
+ 		/* Copy original response back to response buffer */
+ 		struct nxpwifi_ds_misc_cmd *hostcmd;
 -- 
 2.56.1
 
