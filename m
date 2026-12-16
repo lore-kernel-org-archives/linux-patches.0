@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438767;
-	b=FTCvb8AP0Bo0eb5sdxYPEgehbuN4ygtp6/CYMMdw8BtHHA814VYE17OPPHLNn+GeQsPB
-	 Dx+OqE7JIGEiyfEh3JjfWtXABHIgkyL+zqkwAyNm3p1JRNoQ1kOLzoFEP/Md8Rhdq+xbI
-	 +a8EzbfILguw6UdIHJNNUQrXH0kaptVFHifOznjHRreFHUV3EDjviW/8SQafe0LbauKmB
-	 Wu32C8TAXAggKWRkw6u1K942/NC5U7awkgsbZlxcl8SjSNBS8O4Av/9gWQ5rhcXusoFks
-	 HXoLOCT8NgY4Gea6mHfYT3Bi49ecaCSN8F4+QPKjC201S/Y1hMcJgQEGexPYrN4mjeA==
+	t=1797438770;
+	b=M/cnNcpUg0TZX3jaMKi5pwU1YDbI7ihVwYuKA6kC+fYJtIaRbwT4Ghkz1RKrzwLlhFM/
+	 nSPlAO4+ZE+Z+9RRRiyYI7mp7HY1LyVzw6ijukKiwMZEIvlNFSH35+ehvclzK8QupFBHn
+	 kMdoSP3jPctjh3BlmqwflKin6dflfzEU7a96q+MqmOYKBOtmvdo/tmhQ5uAFwfSSiQP0a
+	 CUeoUA4X/ehZ83JjAeaz3lUqhYRmJUx5odnXrpQi5fib1l2WkKL6jbIBlnHvwZ+6NEJFm
+	 qsrhB3oTWUjGk7BzoE3g9KuCewaAUILQhMZBwxlqXQFikU0eT3KaBfInkPJROvHynFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438770;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
-	b=J9H4nSJQ9KHmzeqZEHOhg0kwXOtMT1JqYtahBQ/Jiz70mhXsq9wTz2ZLoNqOAWU5seof
-	 nrE8YfWvXQIJLlrAC8epXaqyO33rhBhsUxn933sVA9YtFIokUvWelgJsUnNs1rGOvCepG
-	 EJ6B/9b0u0HCA7P6IUbpQsLX/THNRx00/qfWZIqR9akdbEMPc2IFgKsQN6nqL8mvwfZxF
-	 DgmkDwmKiOtj2xUjSbZSgThsFl/7SCyLbRQKDzaBMqsGDO42S1F6RhaU9gVa51U/G8a4w
-	 KNZu7BRvLNYvwe+yZPg7J2GWYg+h4yv8c2dDXWRwqp5Dtj/M5nbw4E24rkw8ZXVIBog==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LjI6oEcaaCl3uKDHlzlKqKobb4nOXd+4upmEZ4TYpUM=;
+	b=hiWbIea6XH5Dpse/MmTKLH40dyDCjBtKcVJIfBG9REj8kqFIJ8vP6I98o1zo/yYI3yBB
+	 tO5OXyMY68zO1Li42ftGURvSIozScNdQh9Jq0bE2YgZohWdl+P+ESYyQoWA3mu9h7wdad
+	 xHS3P7eH+BaKUGbA9zgZ2dYVhltIlDQSrFQ7YklL2ltTbHPY/qOvayFFFbIAhBVLEPEaC
+	 V+315fS06RlxqC7iMZ34c1Y0Om2xIMl2OQS1ENRsmRXXd1TTellnENKqOpKrJb0psheaX
+	 E9JwKtJLbYs282lrP2I/KnY5iiZ8Rr+L91LOseFLPN97w65oQHPnJ3pdcrlvAYE2ejQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=defX8QMX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EA4606A31D;
-	Wed, 16 Dec 2026 16:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF24606A31D;
+	Wed, 16 Dec 2026 16:32:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8951F00936;
-	Wed, 16 Dec 2026 16:32:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=defX8QMX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F04DE1F01568;
+	Wed, 16 Dec 2026 16:32:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438767;
-	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
+	s=korg; t=1797438770;
+	bh=LjI6oEcaaCl3uKDHlzlKqKobb4nOXd+4upmEZ4TYpUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cjYDsPiFiMSgA318DBcTPVU2MgdOqrarFoUVQ51s/F+g8BBGWXM64QHuCco7SKQki
-	 ncWcm90oa4BSZ+ZTbZYXjhWQmB5vk098WCtMJZZlVQyI0707A495bqtMqOfhyFx1u1
-	 hzDJx8yqWXUxXdFLZF160e8r0KsMp5AawETHHHvg=
+	b=defX8QMXuqOmO2eZFD0rDxFb7S+NNgCT1coPnjjscuP/I0t/4vHphHKJ2lcT7Zc0m
+	 1ATsTY/MeIQE/ztctm0zdk0uxnyXHJhvEkFs5f5+IH5OUCdTJjK5PTeSvUik6EOX8s
+	 jN7ECZS5WDRxL7VRC9Nt4JU3r49zfITXRePd2lMs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 6.18 433/986] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:44:52 +0100
-Message-ID: <20261216145339.495103712@linuxfoundation.org>
+	Pengpeng Hou <hppiscas@163.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 460/986] hwmon: (ltq-cputemp) depend on HWMON=y
+Date: Wed, 16 Dec 2026 15:45:19 +0100
+Message-ID: <20261216145340.102820648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -66,75 +61,45 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+From: Pengpeng Hou <hppiscas@163.com>
 
-commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
+commit 76a954d9a215edc64a394bfdf3aa5091f4438c6a upstream.
 
-When determining the device details was reworked in commit 5e6c3454b405
-("net: can: Use device_get_match_data()") there was no replacement for
-the previous handling of non-of instantiated devices via the device's
-id_entry which then results in a NULL pointer exception. The only
-in-tree provider of such a device is arch/m68k/coldfire/device.c.
+The XWAY temperature driver is selected by a boolean option under HWMON.
+With HWMON=m the selected built-in object is not included by that
+directory descent.
 
-Given the id_table only contains a single entry just hardcode the result
-of `platform_get_device_id(pdev)->driver_data` and drop the unused
-assignment to .driver_data from the table.
+Require HWMON=y for this platform driver. This avoids advertising an
+unbuilt sensor; it does not implement a loadable XWAY sensor.
 
-While touching the id table, drop the unusual comma after the terminator
-entry.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
+Fixes: 7074d0a92758 ("hwmon: (ltq-cputemp) add cpu temp sensor driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Link: https://patch.msgid.link/179634928168.74470.5781132422211450535@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/hwmon/Kconfig |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2078,10 +2078,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
- static const struct platform_device_id flexcan_id_table[] = {
- 	{
- 		.name = "flexcan-mcf5441x",
--		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
- 	}, {
- 		/* sentinel */
--	},
-+	}
- };
- MODULE_DEVICE_TABLE(platform, flexcan_id_table);
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -1170,7 +1170,7 @@ config SENSORS_LTC4282
  
-@@ -2149,6 +2148,15 @@ static int flexcan_probe(struct platform
- 		return PTR_ERR(regs);
- 
- 	devtype_data = device_get_match_data(&pdev->dev);
-+	if (!devtype_data)
-+		/*
-+		 * If the device was instantiated via the traditional platform
-+		 * mechanisms (i.e. not by device tree), device_get_match_data()
-+		 * returns NULL. The only remaining such device is mcf_flexcan0
-+		 * (defined in arch/m68k/coldfire/device.c). Pick the right
-+		 * device type for that.
-+		 */
-+		devtype_data = &fsl_mcf5441x_devtype_data;
- 
- 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
- 	    !((devtype_data->quirks &
+ config SENSORS_LTQ_CPUTEMP
+ 	bool "Lantiq cpu temperature sensor driver"
+-	depends on SOC_XWAY
++	depends on SOC_XWAY && HWMON=y
+ 	help
+ 	  If you say yes here you get support for the temperature
+ 	  sensor inside your CPU.
 
 
