@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445008;
-	b=EBGCmi/t8gUNLAjM0tM5+VF11tdNoEZtPTVpXHUSSqBAN1mnr2E0L8MgztCb5Jcbtm1x
-	 bOrnyYGO14AdYsk5NE/W6P+ZOEdnl6KKEca7wzHEPJ4gLI4bEYnArlm7SMImJ1zBZJhrd
-	 VABfRU5GFn7h4L23reMQI+bUZTrFu/Ze1Ih4V5p1RXamUeN+8UxwNiINA4beY7b2PSC+v
-	 PUxM+IyxbWlFo659SB1sfTc3aF4hGna4g3AEHAOdNrBnYRf0oJIe4oClfckpB7UU9tSJN
-	 zHtpWgaMM2B3p7Z/ddvO3Bc+lAltDvBnc0fTTXrydAVnv4/Z2wb6bM8DibOid6IqngQ==
+	t=1797445011;
+	b=UWPfoOpEH8qHJFocZCDZxlb6htkICrgY/+eRtWV9VkSu7g8wcAkpQrKRsoYFremmlBeK
+	 1QIBkc0GjVvUvkUEPUYtK3AUaAP/tgs7hpuXIXIJ6aZe69qe3It7H8JBnGjQIv5NAmpkI
+	 f71RMZGU+xNPD0lLCJLfIJs2TNEp/7bkY/B3vJwBbVhDk09MhLpgY2cfnsp3tp74wbRHm
+	 cPEQZ3BQDLtsHeSywZPiIq8sXB9jl26WVt/IhbKG9F1narr3ULrsp9paFDQhq1TWOYn3b
+	 0GwE4r3hjJbPYl+R09I1qssljb70uRdp4LRYuNDkfzckqQEOPWaaHmFBLEkaINhFSzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445011;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WNNiUtMz+OYHoTZ6C6sRe716oRhHgHN967n6GAqK6XU=;
-	b=iiTH28KI8gMkoqs+Bxy0l5ZCblD+0aV0bs6V/+JFiqntE6vf42IrDkUSa0QGBK7GY7cg
-	 OqrnhbcdEx/tspU4Qe6ITqMTWecqU3l29l/gZnffJkbsNwFo8OuAEwVZ/GpvGc800Yvrz
-	 sdKHXsijtl5YqCMjjIIx6oZk/B3xR4nnsvUJMyWKVpsjR5YNFXfKoya1Vfp03JRlB2VXP
-	 /cyqmv4w/nKcmTl0gkmlnEQG5P40rmTfUsKr9o1KWtjFZwtJFhw3W/jfd9GhvQwja4GCx
-	 XicOk7dScGc7TgPZaNyA7LDQ28gLqdKedSUOc67BiZ06NfoTLmdAx/ZJqxjUfuY7GOA==
+	bh=3QEb7nwv2dEtVLkzQpxsetplkCYsNYlDaA4Hqedvr4U=;
+	b=WNKCMiRx/vr3kyV43tUUBj1Nz9TtGT4AWF5i3fuHYyTsDZzd/vCXsMyp2CSL1Ltc8sFM
+	 JhOdKyNxjiCqIbKSllU40mdJQ3sL1823K9FBqit4Uqf0HKLGF9uDjcMwRJkP56iy2aspH
+	 TZptRRf3RzJFkMP6Lb7LpRyw7oNFPaZbHbMKLerhseL69MeFwEmmCUDRtg8AgcxmZTlTl
+	 GONqe0F9JU3pcKN5aWhXzDk0Oe4/M/afBVhbmqZD9+qXUkqK2oZlkOxutNsulyPlZK4uJ
+	 g3hhKvCxrYHfayaUOlepy9sAj2MXj9eEMFY0YdE2694D8pq4eCEQfzdR4F1ADk9Xllw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIKStn8U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ae9VzTfY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A91606A324;
-	Wed, 16 Dec 2026 18:16:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0402E606A32E;
+	Wed, 16 Dec 2026 18:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIKStn8U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959411F00936;
-	Wed, 16 Dec 2026 18:16:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ae9VzTfY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5785E1F00936;
+	Wed, 16 Dec 2026 18:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445008;
-	bh=WNNiUtMz+OYHoTZ6C6sRe716oRhHgHN967n6GAqK6XU=;
+	s=korg; t=1797445010;
+	bh=3QEb7nwv2dEtVLkzQpxsetplkCYsNYlDaA4Hqedvr4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SIKStn8UOHeKDQ2QVbTAEYT1m0k1DtXNLs7K1Wbht1LGTC0mML632YVgoE+84SWRE
-	 6JxZyrAPLDMmITRxIv5yh5oBXaRmF7xaiTU70VSl0KZWFHzkKMnKtEGKTEPIMT1UVr
-	 pBZrbJbxIyeR7ySWU07GrACjzpSjuz30GjMUmyRc=
+	b=ae9VzTfY1AylX2IHV63AhhA5TBZai08PZHsKuYjArug0Rlp3doR9ezJ9foks9hs1z
+	 MlvaGBsDuIEU62ddPaPLGLrglnr3T7IkejgszHnZyF4hjNHeuAyD8uRp46ZHYg3bhs
+	 G5bjfTXqGHMYouLZ0hDhIV3ElT9hRJ8UlcNnHVbQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis Sautier <sautier.louis@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 301/540] scsi: mpt3sas: Fix out-of-bounds cpu_msix_table read on CPU hotplug
-Date: Wed, 16 Dec 2026 15:49:18 +0100
-Message-ID: <20261216145254.560018413@linuxfoundation.org>
+	Dean Sellers <dean@sellers.id.au>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.1 310/540] gpio: pca953x: restore output registers before direction on resume
+Date: Wed, 16 Dec 2026 15:49:27 +0100
+Message-ID: <20261216145254.821632445@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,98 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Louis Sautier <sautier.louis@gmail.com>
+From: Dean Sellers <dean@sellers.id.au>
 
-commit 14bc5d239dddb3ce1264de74b8460c0a61745563 upstream.
+commit 354e4d6f907ad7a60377bf817c700a674f063044 upstream.
 
-mpt3sas_base_attach() allocates cpu_msix_table based on the highest CPU
-online at probe time, but _base_get_msix_index() indexes it with
-raw_smp_processor_id() without a bounds check. Once a CPU with a higher id
-comes online, I/O submitted from it causes an out-of-bounds read of the
-table. The value read is sent to the firmware as the reply queue
-index. When it is not a valid queue, the IOC faults and I/O fails.
+pca953x_regcache_sync() restores the direction registers before the
+output registers. If the chip lost power across suspend, it comes back
+with every line an input and its output registers at their power-on
+value, which is all-high on most of these parts. Restoring direction
+first turns the configured lines back into outputs while the output
+registers still hold that value. Every line programmed low is then
+driven high for the duration of the direction write and the output write
+that follows. Where those lines drive a load, there is potential for a
+spurious output.
 
-On a SAS3224 (FW 16.00.01.00) running v7.4-rc3 with KASAN, booted with
-maxcpus=1 and CPUs 1-95 onlined later, read-only fio pinned to each CPU in
-turn triggers, on CPU 1:
+Restore output first, while the lines are still inputs, and direction
+second. This matches device_pca95xx_init(), which already writes
+output before direction when bringing the chip up at probe.
 
-  BUG: KASAN: slab-out-of-bounds in _base_get_msix_index+0x1de/0x230 [mpt3sas]
-  Read of size 1 at addr ffff88812fdf51c1 by task kworker/1:1H/1528
-
-and, on CPU 16:
-
-  mpt3sas_cm0: fault_state(0x1500)!
-  mpt3sas_cm0: sending diag reset !!
-  I/O error, dev sda, sector 3873068048 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
-  mpt3sas_cm0: removing unresponding devices: start
-  sd 0:0:0:0: [sda] Synchronizing SCSI cache
-
-Allocate the table based on nr_cpu_ids instead, and map every CPU in each
-reply queue's affinity mask, including offline ones. Managed IRQ affinity
-already spreads the vectors over all possible CPUs, so a CPU onlined later
-uses the queue whose affinity mask contains it.
-
-The online-mask restriction and the bounds check added by commit
-4a8842de8db4 ("scsi: mpt3sas: fix an out of bound write") are no longer
-needed, since the table now has an entry for every possible CPU.
-
-When smp_affinity_enable=0 or a reply queue has no affinity mask, the
-fallback path still sets only the entries of the CPUs online at probe
-time. A CPU onlined later then reads 0 from the zeroed table, and queue 0
-is always a valid queue.
-
-With the change, the same fio test runs without errors, also while CPUs
-1-95 are taken offline and back online in a loop. With maxcpus=12 (12 reply
-queues), I/O from each of the 96 CPUs completes on the vector whose
-affinity mask contains that CPU.
-
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Fixes: b76574300504 ("gpio: pca953x: Restore registers after suspend/resume cycle")
 Cc: stable@vger.kernel.org
-Signed-off-by: Louis Sautier <sautier.louis@gmail.com>
-Link: https://patch.msgid.link/20261118201316.326943-1-sautier.louis@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Dean Sellers <dean@sellers.id.au>
+Link: https://patch.msgid.link/20261118070321.2557621-1-dean@sellers.id.au
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_base.c |   16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/gpio/gpio-pca953x.c |   15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -3254,11 +3254,8 @@ _base_assign_reply_queues(struct MPT3SAS
- 				goto fall_back;
- 			}
+--- a/drivers/gpio/gpio-pca953x.c
++++ b/drivers/gpio/gpio-pca953x.c
+@@ -1213,20 +1213,23 @@ static int pca953x_regcache_sync(struct
+ 	u8 regaddr;
  
--			for_each_cpu_and(cpu, mask, cpu_online_mask) {
--				if (cpu >= ioc->cpu_msix_table_sz)
--					break;
-+			for_each_cpu(cpu, mask)
- 				ioc->cpu_msix_table[cpu] = reply_q->msix_index;
--			}
- 		}
- 		return;
+ 	/*
+-	 * The ordering between direction and output is important,
+-	 * sync these registers first and only then sync the rest.
++	 * The ordering between output and direction is important: restore
++	 * the output levels while the lines are still inputs, and only then
++	 * turn them into outputs. Restoring direction first would drive
++	 * every output at the power-on output value until the output
++	 * registers are written. Sync these first, then the rest.
+ 	 */
+-	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
++	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
+ 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
+ 	if (ret) {
+-		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
++		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
+ 		return ret;
  	}
-@@ -8382,15 +8379,18 @@ int
- mpt3sas_base_attach(struct MPT3SAS_ADAPTER *ioc)
- {
- 	int r, i, rc;
--	int cpu_id, last_cpu_id = 0;
  
- 	dinitprintk(ioc, ioc_info(ioc, "%s\n", __func__));
+-	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
++	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
+ 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
+ 	if (ret) {
+-		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
++		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
+ 		return ret;
+ 	}
  
- 	/* setup cpu_msix_table */
- 	ioc->cpu_count = num_online_cpus();
--	for_each_online_cpu(cpu_id)
--		last_cpu_id = cpu_id;
--	ioc->cpu_msix_table_sz = last_cpu_id + 1;
-+	/*
-+	 * Allocate an entry for every possible CPU, because
-+	 * _base_get_msix_index() indexes the table with
-+	 * raw_smp_processor_id(), which can be a CPU brought online after
-+	 * the adapter was attached.
-+	 */
-+	ioc->cpu_msix_table_sz = nr_cpu_ids;
- 	ioc->cpu_msix_table = kzalloc(ioc->cpu_msix_table_sz, GFP_KERNEL);
- 	ioc->reply_queue_count = 1;
- 	if (!ioc->cpu_msix_table) {
 
 
