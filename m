@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441701;
-	b=T2EaXS+7RLnk6GzjTgKPy0vMBCaaVDUHXPfI70t0KC0G5U5KiRMSYfTUr54PjUZ0UoF/
-	 WF1Q3d5+Tx1FP6rA65usDyogFPrVIld7eSB6QdSnkYaOe/MWvbTl4X4QfKx5jRLClQoW1
-	 kugGYO5RWvfrHdA7IshZA+Tk/6gWMEd3BAm+XgNICW47YEMFa35O2bvazbRldlm27ovWK
-	 lEYGc8iY4K3cXfXQUMR+FHM/8aqvvVHAGuB1GR5r/7c0vyWUwu1lkuQ90wIfXbQe8nZ20
-	 UUPVwNnlE/FqJ2E53IoLcD+HvWH+htJ2x9J8I8CgieA42lz43umr8tR8iLWKgPPQcCg==
+	t=1797441704;
+	b=WVkeFL+9xM9XJ3NoMaJVyS58ECiaw3dgsdr+A+L2yfoU8KYZkpEVB/YtDaKJYwjgzLH4
+	 GWAhUSa5nLlNjvY4yDvo77KEnAMobqzZx/SJNjf5ICCu37zu4/50QUNNUDSv6swaXt9QF
+	 8aBW5BpLy3NinKit9BXvIopbgMfQWy2/ENosjh2eJYI34+Zkj8wf7YuSw/AfjjyxsN8lu
+	 sj2TYSk/DSDSrPcR05S+3BaEHQtxxxYcaiRmslbUl2SQiKibbulAIVZlvDbvACHeUuBON
+	 XDv9+GCBH4ffDS7PoAtFVL77vd94HY629SWAn+ksR/NMUy04XQLFdW4WI2ef3yk9mDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GoEXLipxQlXUFfRHsbgOu+/0e03q8v6WflFJ9CssLo0=;
-	b=jdHzOlrqFiRXekP/pSeJEcUztltpZR0Ktoas/TkKoqtO+4xHmK81SReezXZrlFxX/hfl
-	 yhTxzkOSOjfXGWBpx/hQFTlkJ58e5AVIwRe/zDykKnpPgQX0Gb0ECS1rgWReLvS7u6/a4
-	 txSJrxr0lJOkTB57Nc6qIQK5G8ioZIPmjaNNby5zqrEaWOeThgOs9nU+InvUwDqz/bdy9
-	 i4kHo5SgnCVelHwYQZF3fZjnGXSCjAffV5ZYINkCDnFoqkAtPO2Wmy81vPnZtpuVluvRV
-	 KepSaQyYlJJuNOVRKePbUBMq/7vhE4AAzGqaLyBKhoLOpeh/bl8YI/cyPLdgEVZsChQ==
+	bh=VN9UHZizS9hJTfh23iCNdfSN+zaAC3z+StoOlUqX5y8=;
+	b=j6fNJOdFfnoK2hI7YPgBK4bZKmeEiqphA6YSiQyoMQcEF+HBizaGjo9H9GeEyjXfnYFh
+	 MPeaekA8n3azQtTrX+wbG/zUdMnInrVTJH8VbYBSqxBW6dkXFIdVFFss62Ns68BuryQKX
+	 1yCnIu+P1Xr9/+Wdv/TFL7n+by0nXbOuBmdCeMAGt99A5O7ce4oUEyMtS43Wg+k7lGfkG
+	 j0MH+rbq4DjXXM98eUaOFZXijxt7zTJzmB7ygbBT69yypehQ0CUc/Aa0pDGaD8+s/93WN
+	 Uy6L0f8ZDT0hP04IpiwwMhxEJsfsfBaXqocEZw2CiUEwoDrhnSvp2fjWbrYS1zQoFyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1otU70Mq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BjzkuXry;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8114D606A320;
-	Wed, 16 Dec 2026 17:21:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9F4606A31D;
+	Wed, 16 Dec 2026 17:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1otU70Mq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7AFA1F00936;
-	Wed, 16 Dec 2026 17:21:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BjzkuXry
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 934A51F00936;
+	Wed, 16 Dec 2026 17:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441701;
-	bh=GoEXLipxQlXUFfRHsbgOu+/0e03q8v6WflFJ9CssLo0=;
+	s=korg; t=1797441704;
+	bh=VN9UHZizS9hJTfh23iCNdfSN+zaAC3z+StoOlUqX5y8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1otU70Mq2oSjjAkpwgyGjldEfGn0MfLLzLF+x/0Z3dJ2SFm1bD6fxdx28KExXt6c2
-	 7OQeok0OXl/CiTKtrOi2fu/dxPKGXG4cJYume6xQiCJFnhLS/l/Cj/0HfJjZPAPpSl
-	 w265yaExLYsNTrGV3LFXCmuIJ4oMqsaLcvXMGkIA=
+	b=BjzkuXrythiXI/AB+qtGeQuG5MBviGb72+CXo9AmOqBPo8F28wo/eeoGDOudF6MRu
+	 lSmKshLnUYAdMakjiD209ruoF2pVbGvcocwFjqA2RoHmpD3G/+9kn4U/mgBjGXugHx
+	 E12xicNUUal+4PmC5YP4WQ1gcfU+amH13DE1XZhw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengfei Zhang <zhangfeionline@gmail.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 6.12 519/747] workqueue: Fix stall on pending pwq with no inactive work items
-Date: Wed, 16 Dec 2026 15:49:49 +0100
-Message-ID: <20261216145319.888098181@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Jerome Mohm <jrmmhm.kernel@eldare.de>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.12 520/747] vsock/bpf: do not count psock->ingress_skb as data to read
+Date: Wed, 16 Dec 2026 15:49:50 +0100
+Message-ID: <20261216145319.911128902@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,59 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengfei Zhang <zhangfeionline@gmail.com>
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-commit 587aacc3f2b9c29cd9ded3f20b223f4357f50789 upstream.
+commit 68ece668d3d2b886f7bd7a81e1775661b9e27f4c upstream.
 
-pwq_tryinc_nr_active() doesn't try to obtain nr_active for a pwq on
-nna->pending_pwqs. It leaves the activation to pwq_dec_nr_active().
+A blocking recv() on a vsock socket in a sockmap can keep sleeping
+after its data has become readable, until its timeout or a signal.
 
-A pwq can be on the list with no inactive work items. Thawing activates
-the inactive work items but leaves the pwq there. Cancelling the last
-inactive work item leaves it there too. pwq_dec_nr_active() drops such a
-pwq when a work item finishes. It doesn't while the workqueue is frozen,
-as nna->max is 0.
+vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+__vsock_recvmsg(), which waits for transport data and never looks at
+ingress_msg, where a verdict program puts the data. This happens when
+the socket is the target of an egress redirect and its peer does not
+read: the socket's own data queues behind the redirected skbs.
 
-If the pwq is still on the list after the thaw, the next work item
-queued on it becomes inactive. It stalls until a work item queued on
-another pwq finishes. That may never happen.
+Do not count ingress_skb (tcp_bpf does not either), so the reader
+stays in vsock_msg_wait_data() until the backlog has moved the data to
+ingress_msg. Before the prerequisite named in the stable tag that wait
+held the socket lock, so this must not be backported without it.
 
-Skip the pending test if the pwq has no inactive work items, and try to
-obtain nr_active.
+One behaviour change, read in the code and not run: a stream read of
+at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+waits for data, as it already does when ingress_skb is empty.
 
-Hit on a physical arm64 machine while cycling suspend/resume. Reproduced
-and verified under QEMU with a freezable unbound workqueue and
-pm_test=freezer: a work item activated by a thaw and finishing after the
-next freeze, and one queued and cancelled while frozen.
+Found by the netdev Sashiko review of an earlier patch to this file.
+A way to trigger it, an egress redirect to a socket whose peer does
+not read, was found with the help of Anthropic's Claude. Reproduced on
+an unmodified kernel in a VM over vsock loopback, with stream and
+seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+with its data queued. With the fix it gets the data. The vsock
+vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+and sockmap_redir tests pass but do not reach this case. I did not run
+this case over the virtio transport and did not test a tree without
+that prerequisite.
 
-Fixes: 5797b1c18919 ("workqueue: Implement system-wide nr_active enforcement for unbound workqueues")
-Cc: stable@vger.kernel.org # v6.9+
-Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Fixes: 634f1a7110b4 ("vsock: support sockmap")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://patch.msgid.link/20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/workqueue.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/vmw_vsock/vsock_bpf.c |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -1756,11 +1756,16 @@ static bool pwq_tryinc_nr_active(struct
- 	 * already waiting on $nna, pwq_dec_nr_active() will maintain the
- 	 * concurrency level. Don't jump the line.
- 	 *
-+	 * @pwq can be pending with no inactive work items, e.g. after @fill or
-+	 * cancel. pwq_dec_nr_active() doesn't drop it while frozen, so it can
-+	 * stay pending with nothing active. Skip the pending test then.
-+	 *
- 	 * We need to ignore the pending test after max_active has increased as
- 	 * pwq_dec_nr_active() can only maintain the concurrency level but not
- 	 * increase it. This is indicated by @fill.
- 	 */
--	if (!list_empty(&pwq->pending_node) && likely(!fill))
-+	if (!list_empty(&pwq->pending_node) &&
-+	    !list_empty(&pwq->inactive_works) && likely(!fill))
- 		goto out;
+--- a/net/vmw_vsock/vsock_bpf.c
++++ b/net/vmw_vsock/vsock_bpf.c
+@@ -14,7 +14,6 @@
  
- 	obtained = tryinc_node_nr_active(nna);
+ #define vsock_sk_has_data(__sk, __psock)				\
+ 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+-			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+ 			!list_empty(&(__psock)->ingress_msg);		\
+ 		})
+ 
 
 
