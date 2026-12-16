@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436065;
-	b=qgoyw86Et9+CGcK4zK4oJxNWv7Gj3k2beWlevKxpiZMYTV2K1qe8VJ6oehdThAaI4K3J
-	 Aasc8N01pR8QfqozsWPOOVRmNkcXYl/wMNHGd4he+26f1aQgA7dFgYruVhJ1YDmCctasm
-	 pPrDEX/Rv+7Oyhr8gM+b0jhK1jN6SAi7AQLpn+rLWQ3WR1EmayC/HTDTFR5gOH734spfG
-	 3NvQS7RinSO31Xd1JWaRyHVt4+c9+XvM36MpJaU7KITJ0uUs/KPVs3cepqowHKcWfW9AN
-	 hDb8jPfAedEKnWHrPqOUVXK5IgxZKWJxA5diej8CYYjScx0gnceEZW8DcHcJRsA0nBA==
+	t=1797436068;
+	b=yRgKTVR39dHYrel3dp24WlFClvizm2znzOzTWX7YT2B5TsU/hV7wccxaEj9+Ff8PWSkL
+	 I+FAQffPPEwesH4jDlyl+iWb+pYxjJ158q6iPf2AlLyzlEVtpQ6iQO7Wn1glV3N7HqNlg
+	 +jVNV5vgf231vlmLpxCY9SZAgjMuauWbB+zOrtI3xcsGn02WDp6GPnUxMbGa5pQPgpVEj
+	 l3pktzWzq4zJ0u6TfrduRnH9aWILz+QThgB3NAHoE7xDB9bxvpwq1MV/81m6kcD/dX55M
+	 e9PawwdtzA+LjimEpTPjsLnxJEIACRuiu6p40DW7SbKilLZ0w5ClVCpzxq97iGT/xww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UsP3DFR+8OkRlS57UOITpH+N9+eeCsdst+kC2hltL/4=;
-	b=HHuu6x/MRnBZvfFs6fcxBQn7oPcijDYg6EkL9ySmlhBdPB3/EW6h9PdzBr9BX2LOkFHC
-	 HhsnIjqxs+J0QRlUd5+g3G+XYJO4HzJXbxrhd2VLpOfHhv+QKO78HzRbFJX9K+7NgysRo
-	 iQvOFgFe3AAjYow0HEs8IlS7Bguy0Zx1GXIGB7Hu7dQSTUmLhTDDPFKI+CQr8o8dELbJk
-	 zEbIy7Typ+xaX/yRrgyGPCrobtsmbTEV9dElyXAN0U0klCMG0rUdOjXWD+6vxydeE1dB0
-	 nabNz5VEEhBsMXOdCjKtY0r5SDKfMySqEW0WTv0CRomY4gS4LNtlxDHG2nvB1EFxECg==
+	bh=I828sjHDK1Y8f9KwP7QuLX52dUWzLAY88HbZ2cNbihA=;
+	b=vqk5ioLPoHrbTuVym4fKSUzOLHdRevbmk7bh2rZJmUVO+Xpg0qycogyF1iiaVz2bNBkJ
+	 scH/fAM6cZFAmF/6SQTrJkUkX6W4buJCnaNPjMBiktcYNfujsqk8TgeJqQ5V9iQNHYYKl
+	 WRC6ZhQDWb4HqAAyCiQSUuzE26XLrGlE6Ee9ZP8rcrA58XHwsQgl6rcB5nUHDqtQgl9Ei
+	 VlwUcdV0fLXGOmzY73mhCHGQxNcshy1VVRzJabD/MlmCLtyH56SmplJN5YpopgQ/h8xJk
+	 5RdrdxDNActfpWiZv+PNURfFZaI1ZT9bdq/+AZmciMTgpA2cfy8prJJO8EeJngWnJ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQFyfQVU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6vZWMlb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB61606A338;
-	Wed, 16 Dec 2026 15:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5FA606A32E;
+	Wed, 16 Dec 2026 15:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQFyfQVU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94BD81F01568;
-	Wed, 16 Dec 2026 15:47:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n6vZWMlb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78A4A1F01567;
+	Wed, 16 Dec 2026 15:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436065;
-	bh=UsP3DFR+8OkRlS57UOITpH+N9+eeCsdst+kC2hltL/4=;
+	s=korg; t=1797436068;
+	bh=I828sjHDK1Y8f9KwP7QuLX52dUWzLAY88HbZ2cNbihA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qQFyfQVUKt9fXrG9w9+QZdTChYwla8weKs3EOQKgQlogNnf6BUCJp46j6Q+qI0zwf
-	 XMNRKsIMmnojYUjmF+5A+XxrlUxG+U0Kf9Tfb9rXTQmNqZ2xUKnTmsWyKhTJgRNgLa
-	 n+iJsuqtOOZj7fKKYL2Zjk0FHVWFaDNdqAVpJ2cs=
+	b=n6vZWMlbIlF+7hEgtHLDgto/2aJZZjL6TEfkN5gPcx4C+8HfxTWPiycB/pOwmnF2l
+	 0jPIXpFK/xEPQSzPlkuRaNaWmNN5yuhGrSlWjowpkfkioYk0vf+1Qi3e7BdsNqsfKB
+	 OYQ9XmJ3PJPT8eosZaLLyJPBwe6+XpXE3rP4lMr4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Samarth Narang <samarth.colleges@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0923/1124] mmc: sh_mmcif: rework sg_miter handling
-Date: Wed, 16 Dec 2026 15:51:04 +0100
-Message-ID: <20261216145405.915911634@linuxfoundation.org>
+Subject: [PATCH 7.3 0924/1124] mmc: sh_mmcif: unmap DMA buffers only after the transfer has stopped
+Date: Wed, 16 Dec 2026 15:51:05 +0100
+Message-ID: <20261216145405.940559986@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,277 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arnd Bergmann <arnd@arndb.de>
+From: Samarth Narang <samarth.colleges@gmail.com>
 
-commit d372d206e6e0eecbc8b0053617f686ba26d0b1b3 upstream.
+commit 702e559583c042e660ca161ed6ce4fc7b668e826 upstream.
 
-This driver is the only one that uses sg_miter_next() to get a persistent
-mapping across interrupts, which prevents us from converting the internal
-kmap() to a local mapping using SG_MITER_LOCAL flag.
+When sh_mmcif_end_cmd() is woken by a data error interrupt or a DMA
+timeout, the DMA descriptor may still be active. However, the function
+unmaps data->sg before clearing BUF_ACC_DMAREN/DMAWEN and calling
+dmaengine_terminate_sync(), potentially releasing the mapping while the
+controller is still accessing it.
 
-Linus previously attempted to use atomic mappings here, which failed
-for the same reason. I gave it another try, with a mapping that is only
-active during a single sh_mmcif_mread_block()/sh_mmcif_mwrite_block() call.
+Since data errors can be triggered by the card, a faulty or malicious
+card may cause DMA accesses to continue after unmapping, potentially
+affecting reused IOVA or SWIOTLB mappings or causing premature cache
+maintenance on non-coherent systems.
 
-This is mainly a revert of the patch that fixed the command 18 timeout,
-but tries to solve the problem by updating and checking data->bytes_xfered
-to keep track of when the transfer is finished.
+Move the unmap after DMA termination so that the mapping remains valid
+until the transfer has either completed normally or been terminated
+synchronously.
 
-Instead of calling sg_miter_stop() on error or completion, this now
-always stops the iterator after the data transfer and restarts it during
-the following interrupt.
-
-As sashiko-bot comments, there is an inconsistency with the size of
-each transfer: The mmc core expects a transfer of size data->blksz, but
-the actual transfer is host->blocksize, which is read from a hardware
-register. To keep the behavior as close as possible to what it was before,
-I still advance the data->bytes_xfered and sgm->consumed values by
-the requested transfer size for single-block read/write, but advance
-them by the actually copied number of bytes for the partial transfers
-in the multi-block requests.
-
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Fixes: 4d4a2c71b862 ("mmc: sh_mmcif: Advance sg_miter before reading blocks")
+Fixes: eae309836509 ("mmc: sh_mmcif: Terminate DMA transactions when detecting timeout or error")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Samarth Narang <samarth.colleges@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/sh_mmcif.c |   68 +++++++++++++++++---------------------------
- 1 file changed, 27 insertions(+), 41 deletions(-)
+ drivers/mmc/host/sh_mmcif.c |   23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
 --- a/drivers/mmc/host/sh_mmcif.c
 +++ b/drivers/mmc/host/sh_mmcif.c
-@@ -607,7 +607,7 @@ static void sh_mmcif_single_read(struct
- 			   BLOCK_SIZE_MASK) + 3;
+@@ -1157,15 +1157,6 @@ static bool sh_mmcif_end_cmd(struct sh_m
+ 	time = wait_for_completion_interruptible_timeout(&host->dma_complete,
+ 							 host->timeout);
  
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_READ;
- 
-@@ -624,7 +624,6 @@ static bool sh_mmcif_read_block(struct s
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -632,7 +631,6 @@ static bool sh_mmcif_read_block(struct s
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
- 	}
- 
-@@ -641,6 +639,8 @@ static bool sh_mmcif_read_block(struct s
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer read end */
-@@ -653,7 +653,6 @@ static bool sh_mmcif_read_block(struct s
- static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
- {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -662,14 +661,8 @@ static void sh_mmcif_multi_read(struct s
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
+-	if (data->flags & MMC_DATA_READ)
+-		dma_unmap_sg(host->chan_rx->device->dev,
+-			     data->sg, data->sg_len,
+-			     DMA_FROM_DEVICE);
+-	else
+-		dma_unmap_sg(host->chan_tx->device->dev,
+-			     data->sg, data->sg_len,
+-			     DMA_TO_DEVICE);
 -
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MREAD;
- 
-@@ -685,27 +678,26 @@ static bool sh_mmcif_mread_block(struct
- 	int i;
- 
  	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
+ 		dev_err(host->mmc->parent,
+ 			"Error IRQ while waiting for DMA completion!\n");
+@@ -1194,6 +1185,20 @@ static bool sh_mmcif_end_cmd(struct sh_m
+ 		data->bytes_xfered = data->blksz * data->blocks;
  	}
  
-+	if (!sg_miter_next(sgm))
-+		return false;
++	/*
++	 * An error IRQ or a timeout wakes us up while the DMA transfer may
++	 * still be running: only unmap once it has completed or been
++	 * terminated above.
++	 */
++	if (data->flags & MMC_DATA_READ)
++		dma_unmap_sg(host->chan_rx->device->dev,
++			     data->sg, data->sg_len,
++			     DMA_FROM_DEVICE);
++	else
++		dma_unmap_sg(host->chan_tx->device->dev,
++			     data->sg, data->sg_len,
++			     DMA_TO_DEVICE);
 +
- 	p = sgm->addr;
- 
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
-+	sg_miter_stop(sgm);
- 
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFREN);
- 
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
--
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
- }
- 
- static void sh_mmcif_single_write(struct sh_mmcif_host *host,
-@@ -717,7 +709,7 @@ static void sh_mmcif_single_write(struct
- 			   BLOCK_SIZE_MASK) + 3;
- 
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_WRITE;
- 
-@@ -734,7 +726,6 @@ static bool sh_mmcif_write_block(struct
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -742,7 +733,6 @@ static bool sh_mmcif_write_block(struct
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
- 	}
- 
-@@ -751,6 +741,8 @@ static bool sh_mmcif_write_block(struct
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer write end */
-@@ -763,7 +755,6 @@ static bool sh_mmcif_write_block(struct
- static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
- {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -772,14 +763,8 @@ static void sh_mmcif_multi_write(struct
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
--
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MWRITE;
- 
-@@ -795,27 +780,26 @@ static bool sh_mmcif_mwrite_block(struct
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
- 	}
- 
-+	if (!sg_miter_next(sgm))
-+		return false;
-+
- 	p = sgm->addr;
- 
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
- 
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
--
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
-+	sg_miter_stop(sgm);
- 
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFWEN);
- 
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
- }
- 
- static void sh_mmcif_get_response(struct sh_mmcif_host *host,
-@@ -1206,6 +1190,8 @@ static bool sh_mmcif_end_cmd(struct sh_m
- 			dmaengine_terminate_sync(host->chan_rx);
- 		else
- 			dmaengine_terminate_sync(host->chan_tx);
-+	} else {
-+		data->bytes_xfered = data->blksz * data->blocks;
- 	}
- 
  	return false;
-@@ -1267,6 +1253,7 @@ static irqreturn_t sh_mmcif_irqt(int irq
- 		break;
- 	case MMCIF_WAIT_FOR_STOP:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->stop->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
- 			break;
-@@ -1277,6 +1264,7 @@ static irqreturn_t sh_mmcif_irqt(int irq
- 	case MMCIF_WAIT_FOR_READ_END:
- 	case MMCIF_WAIT_FOR_WRITE_END:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->data->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->data->error);
- 		}
-@@ -1294,9 +1282,6 @@ static irqreturn_t sh_mmcif_irqt(int irq
+ }
  
- 	if (host->wait_for != MMCIF_WAIT_FOR_STOP) {
- 		struct mmc_data *data = mrq->data;
--		if (!mrq->cmd->error && data && !data->error)
--			data->bytes_xfered =
--				data->blocks * data->blksz;
- 
- 		if (mrq->stop && !mrq->cmd->error && (!data || !data->error)) {
- 			sh_mmcif_stop_cmd(host, mrq);
-@@ -1401,6 +1386,7 @@ static void sh_mmcif_timeout_work(struct
- 		BUG();
- 	}
- 
-+	mrq->data->bytes_xfered = 0;
- 	host->state = STATE_IDLE;
- 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
- 	host->mrq = NULL;
 
 
