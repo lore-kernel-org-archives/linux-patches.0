@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433577;
-	b=mJAf2dw+x4394y1GFbXgnG8fz7oT7uBrgbx0N/scs/Q2r+cVZNIUhNzQf+ToZ4+IDCJP
-	 SO084qBhYW2g+yRaM9RwoCzVvPKzagqbk+c/FXzpqE8sY9ERXepxJ/SFFESyBc/vORKM0
-	 ckBAs0RlsXf8PoGsQTW4IVyKFIZpTecdLEyqjcwcmSrN94jrIGdhum2ILRbjKdb9Ysnq+
-	 GFaqpOaDXd59ekJU5IsWtDXSGOgTwbbmE55DfpEJkKHxTyqTE89n3BPw/SnMgBvyTCAYz
-	 AroyaIMD5yuble1IHXWcnVNdTbkQ4hRx0/A68vv1RSgVnO8LSK4SkDegHjQr5WJlDzA==
+	t=1797433579;
+	b=O7y/JF/PaFe0oPUeUkdsWcbQnhx4Q7F6HilrDnurHuur8JZavmfW3XE9m7kxeWIYbMCG
+	 TVdGzR73cIACstt0u8egxp1tkOVBWSPkaZI5fGmXgL7VfyWP066His8rrmfEmqAkDTtwA
+	 MFXcZAZH2SrzZ8sRA/MDJfZ+gdr63M1xWz0cFujWC2EK9SpV6OmbKQg12X3gnItaZsgF6
+	 wMukdJdYFGSkVQLqHLTKpbBi9jwWyT1OK4QsjdXla6/aAyIOI4gpiVWHMCk6kMq0qyqDy
+	 4nygUOv4ORLt5gso3AhWn74oGw1FZK/2b+tBd7Wcz0EKTADbojoASge9PO/97T4nHmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bhBjc/cq7FHoZscd2CuogsyxxKmhtW9Y+b8NhZOPViQ=;
-	b=jgkpO+mgiZvrY/PsvZoYe+awObpopceUZXtTjPDooxjCYRfUgDr6z7qT5yCjwYRNpu7Y
-	 wmWzv1B4OuM6X+EFK2IC9Nzuuaa3sAPCPmv3Eacj+SbMC1yElocR4RG+DK8k2FPd7A+uU
-	 ukRcVpScpW9W64YRcPt7RM0vymZi5U1UnspCUeThWyTZJo1aTHXwTcWiHY1Y+Uulur+1u
-	 gdlGhu1ENqQ0rwVWJUFOhswfcwNNqxcVhejpD0V8kEbbB3ZBPUNv6m//QD1C7AD+lb28u
-	 53vDQT2Elt9g0nzz6DwgFAE0GwN9bcxzSR2xerLePBIRudDOSwQY/Z+J6AodUPENY3w==
+	bh=x42/OjvG4IwiDMHUmNrvmzjMbsWZo9jE2FVwQCUwDJQ=;
+	b=Yc6e14YyLoN2MlxVh/YAQmk/4PS1q2IodLnGZRyR/3fMr33A0GVrmgrMh6gZPx6+Hc41
+	 DWrl7/N1BlWm+NpvwaUTeOmPwLP60k5cdsb4XTj3K/ILr5Sm41OtALZbX8ETmxzlWShqz
+	 DaqBpU3ZdfviejljELLCezs5yq1cKeAAkh8Whpg73TntiU+r2o9j2fV/sEfI6QWNG+sTu
+	 s2cpPRDkLlVek1JmvZfG4LLRJ6rCTFwMT7v5RbiBrnD9r7/RB4KwJQCBz3rKwU1vrfls4
+	 dXjxd8Lyc8LqBLlWXp+kQHPHnL2zd18tnF46+CMRHa3CvLFeRy1X2KxhjSGhH5Khx+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mJAj25sG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktVbhvWE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDF4606A31D;
-	Wed, 16 Dec 2026 15:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AC1606A32D;
+	Wed, 16 Dec 2026 15:06:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mJAj25sG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408CB1F01562;
-	Wed, 16 Dec 2026 15:06:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktVbhvWE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F6B1F00936;
+	Wed, 16 Dec 2026 15:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433576;
-	bh=bhBjc/cq7FHoZscd2CuogsyxxKmhtW9Y+b8NhZOPViQ=;
+	s=korg; t=1797433579;
+	bh=x42/OjvG4IwiDMHUmNrvmzjMbsWZo9jE2FVwQCUwDJQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mJAj25sGYwkquPP2Gridla045+Nz18DuH2oxsCj8igPz7fF8MlOabzJ/45OWJsPTs
-	 GW9KwBepZDWBiLWiOI18WkDkB3fPoD+Kt2BiV8ku9pd2hYGIk9VgXDhAl9bk9WnVIj
-	 u5CCAnTQtISNYFbLJpRjYa+YVN2dx9BLjtyxfXdk=
+	b=ktVbhvWE0EpMcRr81LTSonFvmvp4uTtJ8MPzbkHnUV+f4WwoISNuMM8vUKZY+g2BY
+	 bvO1en6ugp/LOrG3IxscQMHxY+KYQOWkyMTzOfo4OzkiyghcjiPHFxIdhW1UB8+MpV
+	 dTGjo8b9+SBglSgp3xB5h0hbTd8ddxCTphTOCMdU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weihong Guan <weihong.guan@gmail.com>,
+	Amir Abudubai <amirabudubai@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0255/1124] Bluetooth: hci_sync: Drop the commands sk reference
-Date: Wed, 16 Dec 2026 15:39:56 +0100
-Message-ID: <20261216145348.864795837@linuxfoundation.org>
+Subject: [PATCH 7.3 0256/1124] Bluetooth: L2CAP: Fix size check for receive buffer space
+Date: Wed, 16 Dec 2026 15:39:57 +0100
+Message-ID: <20261216145348.889575886@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,71 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weihong Guan <weihong.guan@gmail.com>
+From: Amir Abudubai <amirabudubai@gmail.com>
 
-[ Upstream commit f3183d7ad10120437bcc3f4a751cd256ba69793f ]
+[ Upstream commit 3b069de8a5d688c7e8381b99d6cdb7467fcae0de ]
 
-hci_cmd_sync_alloc() takes a reference on the sk a command is sent for
-(sock_hold()), and hci_cmd_sync_complete() means to drop it, but looks
-for the sk in the response skb, which never carries one. The reference
-is never dropped: every command sent with an sk leaks it, and with it
-the sk and a reference on the bluetooth module.
+Check that available receive space covers a full MTU-sized SDU and its
+overhead, rather than just the overhead. Otherwise, credits can be
+exhausted before an SDU is completed. This could result in a deadlock under
+some configurations and SDU combinations.
 
-The commands sent with an sk are LE Remove Advertising Set and LE
-Clear Advertising Sets, for MGMT's Remove Advertising and the instance
-removals, and Read Local OOB (Extended) Data. After each, the module's
-refcnt stays one higher with no socket left open, and the module can't
-be unloaded until a reboot.
+This follows the SDU-sized credit policy from commit 96cd8eaa131f
+("Bluetooth: L2CAP: Derive rx credits from MTU and MPS"). Clarify the
+comment by replacing "packet" with "SDU".
 
-Drop the reference from the request command, hdev->req_skb, before
-freeing it.
-
-Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Fixes: ce60b9231b66 ("Bluetooth: compute LE flow credits based on recvbuf space")
+Signed-off-by: Amir Abudubai <amirabudubai@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ net/bluetooth/l2cap_sock.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index a53f604259b86..09f40580580fd 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -31,21 +31,23 @@ static void hci_cmd_sync_complete(struct hci_dev *hdev, u8 result, u16 opcode,
- 	hdev->req_result = result;
- 	WRITE_ONCE(hdev->req_status, HCI_REQ_DONE);
+diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
+index c7fe12445df42..cb35370310300 100644
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -1229,11 +1229,11 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
  
--	/* Free the request command so it is not used as response */
-+	/* Free the request command so it is not used as response, and drop
-+	 * the reference hci_cmd_sync_alloc() took on its sk, if set: the
-+	 * response skb doesn't carry it.
-+	 */
- 	hci_dev_lock(hdev);
--	kfree_skb(hdev->req_skb);
--	hdev->req_skb = NULL;
--	hci_dev_unlock(hdev);
--
--	if (skb) {
--		struct sock *sk = hci_skb_sk(skb);
-+	if (hdev->req_skb) {
-+		struct sock *sk = hci_skb_sk(hdev->req_skb);
- 
--		/* Drop sk reference if set */
- 		if (sk)
- 			sock_put(sk);
-+	}
-+	kfree_skb(hdev->req_skb);
-+	hdev->req_skb = NULL;
-+	hci_dev_unlock(hdev);
- 
-+	if (skb)
- 		hdev->req_rsp = skb_get(skb);
--	}
- 
- 	wake_up_interruptible(&hdev->req_wait_q);
- }
+ 	/* Correct available memory by estimated sk_buff overhead.
+ 	 * This is significant due to small transfer sizes. However, accept
+-	 * at least one full packet if receive space is non-zero.
++	 * at least one full SDU if receive space is non-zero.
+ 	 */
+ 	expected_skbs = DIV_ROUND_UP(avail, chan->mps);
+ 	skb_overhead = expected_skbs * sizeof(struct sk_buff);
+-	if (skb_overhead < avail)
++	if (avail - skb_overhead >= chan->imtu + L2CAP_SDULEN_SIZE)
+ 		l2cap_chan_rx_avail(chan, avail - skb_overhead);
+ 	else
+ 		l2cap_chan_rx_avail(chan, -1);
 -- 
 2.53.0
 
