@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442546;
-	b=Kp/VZoCZDqH6/iwGj+MG3j5Y2gISjnqDyNV/vSw4BqeFG4suzWqANIqX7yiVke/O9htt
-	 sj6G4u/FqQTVkXj1LzB9ctOvkjPXxuJXBHT6/Q0Wdy4e/ADjKCHygz78Sm4Jx05nCt+jm
-	 IY9WX6ngTdC+FKN7krn2pJ9ChbZA0tkQ3z5xEvYwbKayQA/HajUpxoxHxRcGdjeqibSZ/
-	 ndLrTMR5ZSpCDj2PXw2/27GQqzZ7pNUTWgHjOLDjNdjmlvx1MdW3Y7wmNM1uJHDokPvLS
-	 xoWOU+9ZqHauxgwa18dWVFGQR6Tux8aONI8C/Vfh11DMhZKKckWlrogFNHUBJdt7/FQ==
+	t=1797442549;
+	b=yoYnwWTg81/iiwYhu146IPmYkxfU27VTy1GbS12VdZOMb9YffmSGLzD04qIE85kXSw/N
+	 Z/qu1mlZdCbQ2lCGzCgydCyGRSuwekztU9EJi06gmWXfCXM0SZHpYgoMRizxpY7giG4gb
+	 x2kJ5zuRqow3rbZYVfsANGBViGxGPKyDl7J9rIeCL05NVDuwIrGc/qmOtHG10Zt/nLTY8
+	 /QfNKGwoA6ipsLwYq/f/5kfh+yMr8j28XfN1NinCaFKmVH+isTxfJCr88ZWmD1aCczp29
+	 E7BD3ACJ5x6/7YpOOHr14H7gFouEBewRYL/y/1TZnA8vKs0n77uWS54qGm7L+gC9jwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6tlbD6vCAYNbaeG9fe8XkjQoIMd58UAy/AHzBVck7Og=;
-	b=eFaWuM7nd9hoSs+BtFCvZoyeTI9teD6fP+/I3UnEXi0fXx9cepSoaaigK6x4bC52wqFu
-	 10IWbtjN8HIV0rrJBajlJOUjcjxh9Tuk3rsmF/hxEkoWRxXL+dPf8WNzh4gH6OzFkZEw9
-	 D9MjygUjASrH1hJaGfUCln50kavZKwXVweHhgFIixso6dinx5rQOSbKQkrlCcPS8J3w5D
-	 kHN9A2rx9NXZNcfdScJMIfIYZKVOjfUJKJEzpnXrlgZtUNBIyU2w2mNrMZj1zhKdK71o7
-	 SVAuPiiPezwkFbCDSKZPlHs/52WG8G8HkcdwQnCCTwR66SQXuyoX9C04dFGdIYFDgNw==
+	bh=/i3R3eUHzwe6HxMPXHBT+8V12sptJWgvOtgiY+5L5f0=;
+	b=jVj4y2Ah/iS4cXWE6rQ7ZJCP7PoZodnBF2TuynJ+CWnizK/rh2v8XqoIwgYiVVXue4BJ
+	 DZXu/qZrRFVRCizMGcW3alErtoJrJ5v/eekE1PXVnrgghnPBPyMilISkX/sbCkshgPckA
+	 0UgJtVsa2pS48/Va7hbkl67FZwqMc47OcqCvUVcwCKWJMqKPd7j4Jgo0lU1wJeGByjnmS
+	 QYCEOn9UL2LZ8Lfs0cagfNbd9ETT5aDtAxxWtbFDdJlgg83whKFqxpfJkWazpU1zggjxu
+	 aKljk5cQGC1N22AqHKBKm/69lcQwaYuIK+hrSrGltG5fJXR4X60bd7VisYZOKhMh0Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IPRFHl9o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uRsOqqIQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13166606A32E;
-	Wed, 16 Dec 2026 17:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3F7606A31D;
+	Wed, 16 Dec 2026 17:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IPRFHl9o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A6D1F0156D;
-	Wed, 16 Dec 2026 17:35:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uRsOqqIQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480F31F01567;
+	Wed, 16 Dec 2026 17:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442545;
-	bh=6tlbD6vCAYNbaeG9fe8XkjQoIMd58UAy/AHzBVck7Og=;
+	s=korg; t=1797442548;
+	bh=/i3R3eUHzwe6HxMPXHBT+8V12sptJWgvOtgiY+5L5f0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IPRFHl9oQ7yiQfx/P6cvBYnhRyaFOlv0hInc8qAsCaW4rgp0gzWx7ZiPFaW56JQsw
-	 g8DhNULeg8h73/TFpZ+A9rpk9aaxnODXSjFjb5+0WiIYosb0WOgx53XPGzKx/VZrAs
-	 0Y2W4avTcxhtofpvkw/EDSAqqxBKMnhaBkyVd6tQ=
+	b=uRsOqqIQONy00aEtOWco55f016g7Gv1HRsew/BC5W3B55x4gv5kchqb11ztZb8LTn
+	 IwWoxVQxXxBA5HaBox/yBSE8ieEjrxUJM+Yu3TkFpkkjlY7U37c34Eqo/Rkif+g51k
+	 TQCil2fM0XQQFPsK9V1vZkqBc6BTf67ezHqJqiQc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Damiano Melotti <melotti@google.com>,
+	Eric Dumazet <edumazet@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 037/631] xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code
-Date: Wed, 16 Dec 2026 15:43:33 +0100
-Message-ID: <20261216145254.921881779@linuxfoundation.org>
+Subject: [PATCH 6.6 073/631] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
+Date: Wed, 16 Dec 2026 15:44:09 +0100
+Message-ID: <20261216145255.993151888@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,267 +72,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Eric Dumazet <edumazet@google.com>
 
-commit 14e3460321430a3f9ed2260f3c6198bdeaba5792 upstream.
+commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
 
-The NEON intrinsics code in xor-neon.c and arm64/xor-eor3.c includes xor_impl.h
-for the definition of __DO_XOR_BLOCKS(), which pulls in <linux/types.h> via
-<linux/init.h> and <linux/minmax.h>. This only works because
-asm/neon-intrinsics.h overrides the compiler's predefined macros that
-<stdint.h> uses to define the C99 types, so that they match the kernel's
-definitions in <linux/types.h>.
+ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
+skb->head.
 
-So instead, follow the approach taken by LoongArch, and instantiate the
-dispatch routines using DO_XOR_BLOCKS() in the glue code, which already
-includes the kernel headers, and does not use NEON intrinsics itself.  This
-requires the NEON routines that handle a fixed number of sources to be exposed
-to the glue code, which means that the arm64 glue code can use __xor_neon_2()
-directly for the EOR3 flavor as well, and so the __xor_eor3_2() alias can be
-dropped.
+Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
+the freed memory.
 
-This makes the NEON intrinsics code independent of the kernel's own headers,
-which will allow the macro overrides in asm/neon-intrinsics.h to be removed.
-
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[nathan: Completely rework for older stable branches, as the
-         lib/raid/xor consolidation does not exist yet. Perform the same
-         separation for arch/arm64/lib/xor-neon.c by turning it into a
-         composite module to allow the code that includes
-         neon-intrinsics.h to avoid linux/types.h as the original
-         upstream patch does]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
+Reported-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/lib/Makefile        |  3 ++-
- arch/arm64/lib/xor-neon-init.c | 40 ++++++++++++++++++++++++++++
- arch/arm64/lib/xor-neon.c      | 48 +++++++---------------------------
- arch/arm64/lib/xor-neon.h      | 37 ++++++++++++++++++++++++++
- 4 files changed, 89 insertions(+), 39 deletions(-)
- create mode 100644 arch/arm64/lib/xor-neon-init.c
- create mode 100644 arch/arm64/lib/xor-neon.h
+ net/ipv6/ip6_output.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
-index d1c2254e4fd1c..2663ce0afa56b 100644
---- a/arch/arm64/lib/Makefile
-+++ b/arch/arm64/lib/Makefile
-@@ -10,7 +10,8 @@ lib-y		:= clear_user.o delay.o copy_from_user.o		\
- 		   strnlen.o strchr.o strrchr.o tishift.o
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index ec1ca26677de5..de1829a00ed84 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -443,6 +443,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
+ 		default:
+ 			break;
+ 		}
++		hdr = ipv6_hdr(skb);
+ 	}
  
- ifeq ($(CONFIG_KERNEL_MODE_NEON), y)
--obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon.o
-+obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon-arm64.o
-+xor-neon-arm64-y := xor-neon-init.o xor-neon.o
- CFLAGS_REMOVE_xor-neon.o	+= -mgeneral-regs-only
- CFLAGS_xor-neon.o		+= -ffreestanding
- # Enable <arm_neon.h>
-diff --git a/arch/arm64/lib/xor-neon-init.c b/arch/arm64/lib/xor-neon-init.c
-new file mode 100644
-index 0000000000000..5cb8a660056df
---- /dev/null
-+++ b/arch/arm64/lib/xor-neon-init.c
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * arch/arm64/lib/xor-neon-init.c
-+ *
-+ * Authors: Jackie Liu <liuyun01@kylinos.cn>
-+ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-+ */
+ 	/*
+@@ -559,6 +560,8 @@ int ip6_forward(struct sk_buff *skb)
+ 	if (net->ipv6.devconf_all->proxy_ndp &&
+ 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev, 0)) {
+ 		int proxied = ip6_forward_proxy_check(skb);
 +
-+#include <linux/raid/xor.h>
-+#include <linux/module.h>
-+#include "xor-neon.h"
-+
-+struct xor_block_template xor_block_inner_neon __ro_after_init = {
-+	.name	= "__inner_neon__",
-+	.do_2	= xor_arm64_neon_2,
-+	.do_3	= xor_arm64_neon_3,
-+	.do_4	= xor_arm64_neon_4,
-+	.do_5	= xor_arm64_neon_5,
-+};
-+EXPORT_SYMBOL(xor_block_inner_neon);
-+
-+static int __init xor_neon_init(void)
-+{
-+	if (IS_ENABLED(CONFIG_AS_HAS_SHA3) && cpu_have_named_feature(SHA3)) {
-+		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
-+		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
-+		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
-+	}
-+	return 0;
-+}
-+module_init(xor_neon_init);
-+
-+static void __exit xor_neon_exit(void)
-+{
-+}
-+module_exit(xor_neon_exit);
-+
-+MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
-+MODULE_DESCRIPTION("ARMv8 XOR Extensions");
-+MODULE_LICENSE("GPL");
-diff --git a/arch/arm64/lib/xor-neon.c b/arch/arm64/lib/xor-neon.c
-index f9a53b7f9842f..c75868e76b9f0 100644
---- a/arch/arm64/lib/xor-neon.c
-+++ b/arch/arm64/lib/xor-neon.c
-@@ -6,11 +6,10 @@
-  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-  */
- 
--#include <linux/raid/xor.h>
--#include <linux/module.h>
- #include <asm/neon-intrinsics.h>
-+#include "xor-neon.h"
- 
--static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2)
- {
- 	uint64_t *dp1 = (uint64_t *)p1;
-@@ -37,7 +36,7 @@ static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3)
- {
-@@ -73,7 +72,7 @@ static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
- 	const unsigned long * __restrict p4)
-@@ -118,7 +117,7 @@ static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
- 	const unsigned long * __restrict p4,
-@@ -172,15 +171,7 @@ static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--struct xor_block_template xor_block_inner_neon __ro_after_init = {
--	.name	= "__inner_neon__",
--	.do_2	= xor_arm64_neon_2,
--	.do_3	= xor_arm64_neon_3,
--	.do_4	= xor_arm64_neon_4,
--	.do_5	= xor_arm64_neon_5,
--};
--EXPORT_SYMBOL(xor_block_inner_neon);
--
-+#ifdef CONFIG_AS_HAS_SHA3
- static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
- {
- 	uint64x2_t res;
-@@ -191,7 +182,7 @@ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
- 	return res;
- }
- 
--static void xor_arm64_eor3_3(unsigned long bytes,
-+void xor_arm64_eor3_3(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3)
-@@ -226,7 +217,7 @@ static void xor_arm64_eor3_3(unsigned long bytes,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_eor3_4(unsigned long bytes,
-+void xor_arm64_eor3_4(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
-@@ -270,7 +261,7 @@ static void xor_arm64_eor3_4(unsigned long bytes,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_eor3_5(unsigned long bytes,
-+void xor_arm64_eor3_5(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
-@@ -316,23 +307,4 @@ static void xor_arm64_eor3_5(unsigned long bytes,
- 		dp5 += 8;
- 	} while (--lines > 0);
- }
--
--static int __init xor_neon_init(void)
--{
--	if (IS_ENABLED(CONFIG_AS_HAS_SHA3) && cpu_have_named_feature(SHA3)) {
--		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
--		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
--		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
--	}
--	return 0;
--}
--module_init(xor_neon_init);
--
--static void __exit xor_neon_exit(void)
--{
--}
--module_exit(xor_neon_exit);
--
--MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
--MODULE_DESCRIPTION("ARMv8 XOR Extensions");
--MODULE_LICENSE("GPL");
-+#endif
-diff --git a/arch/arm64/lib/xor-neon.h b/arch/arm64/lib/xor-neon.h
-new file mode 100644
-index 0000000000000..f0a30af1ef335
---- /dev/null
-+++ b/arch/arm64/lib/xor-neon.h
-@@ -0,0 +1,37 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * arch/arm64/lib/xor-neon.h
-+ *
-+ * Authors: Jackie Liu <liuyun01@kylinos.cn>
-+ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-+ */
-+
-+void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2);
-+void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3);
-+void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4);
-+void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4,
-+	const unsigned long * __restrict p5);
-+void xor_arm64_eor3_3(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3);
-+void xor_arm64_eor3_4(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4);
-+void xor_arm64_eor3_5(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4,
-+	const unsigned long * __restrict p5);
++		hdr = ipv6_hdr(skb);
+ 		if (proxied > 0) {
+ 			/* It's tempting to decrease the hop limit
+ 			 * here by 1, as we do at the end of the
 -- 
 2.53.0
 
