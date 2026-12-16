@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440675;
-	b=aKdtnuPjm8YZ266NrkP6kJJajOYiGCF3Xc2jn0uD2/iuCjHpgPmrpnCMyrqCosNXQTJ5
-	 p25x1da+CFGYX7QQJG1sa1DsFfNkG9/PVbuGrnp9IecSUD5DRztUGhrUM7H54y79P2wHc
-	 NfYu/7TSCMsdpOi/pqpwsIlEI6WNv+xCeyen7y8XZv0e5QG+QK0U/Hra9uOPTMyu2TkRW
-	 4sgEaNMapCCcX+BX1lmDfWKYWf0YER8r3506hvh57jTeiGIYmHwFV54dxUpYenGTxip+W
-	 VNio5r0xq6iExqF5/XKWkwu63I1xo0VQfZgqEDhLXoTYjKdDTB82X+EdG9CkqE/EpJw==
+	t=1797440678;
+	b=B/1WXweB/jyORCPD4fW1U/T3U4BkoQ9TbvDNOJc6iDbcxbo+uEhk4arVCeHzXCUx9Xg7
+	 IPtDRlPQF3fTqmj86f/5p1x0YWDH89MfVfqE+eSvdLhwR0BuZoi7zdsAqny5TYbt7Zjtk
+	 IoEDy4ALVbv36OILe/mtKYq8L5dqytnXskHk1Xc7O2Pi4uxfX2TiqAodsu5pG+BOgeL1p
+	 gZz5SiE/HavcsWrmiWQOWbTiYIFJPmnI7tV9gk3RuEm2AaD8wN6leB2yqqQoaNqwIx5ui
+	 F9PPfdOR+jSwOTs3BMJNYg+wXo+Z3NuQydmJfkT8iJi1rUNK5hzW6c4XoTSKk8em43Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RUBOHxJUZXJI+dFmCovChxKyQ20UpoDQmWy+tccsHl4=;
-	b=RxkU7+kS6th8XE8gxUuBRNcGq7SzrYA4JIuGYWjlnYKjS8KvR2fM/bHsfG3yIGZCjNEy
-	 IuUOtWTxWdVfB6SyBZuRr5h0oj5sOUGULdITANWyGP5L58/kmeUckziaaIIMANjiRIgt0
-	 eQqwousiIp57c4+vJEYbstKTz1SJUJcLEw43jq8ndg4wiUEvDH1DHROWF6VbOOU8AwF69
-	 YJbeq68GqL+WKGB9+FIPdt9XN3uQMHe+zOeUNqAv4WkiieWvbwOYnO2eLVEYVaCS1LCOv
-	 m54HH+t6qfco7XK8huGL4JJjB/k1NmphIZVaNv2V7MxiTXkOD6ip/ATj0RTGfHkAG8w==
+	bh=BehpltzwztJEVy00VQcfFmUDKMV6sZjuXvMkvOW2Dsw=;
+	b=xkz432K6MIfMsa5QJBEoUVdHonHuBkUHjGSArNhcOfOYn00hEjGiCmYDMYkvaaJLJV9S
+	 2v5ButNgnx9p7AWMP9GAuops4bHudXQpHxZpUemMpN7Sahw3CN/MABH8ETqabmp9+WhOC
+	 WBE4FI+U3oHEOsGzzOQNUr9G6CBUs0mby6mq6YcgYq0+LXg08tlGDCj+oBEFZ1Vdj3JJ7
+	 2dGfPabKYvzCKFDZKjmTApYSA6RtD3ZYeZVyI4DrVo0RTJFbSJmeUe4Lsp2G57NdEBZkk
+	 Ihz2sFChY2kb4TaNR//XZRyAX9hI4UoyKgqPmBzV2bLh+A+QsdOXsSkBDFNzuhAMDKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EtKv119j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwT8hR5A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B66F606A31D;
-	Wed, 16 Dec 2026 17:04:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFBE606A320;
+	Wed, 16 Dec 2026 17:04:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EtKv119j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905D41F01566;
-	Wed, 16 Dec 2026 17:04:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwT8hR5A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75F931F01562;
+	Wed, 16 Dec 2026 17:04:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440675;
-	bh=RUBOHxJUZXJI+dFmCovChxKyQ20UpoDQmWy+tccsHl4=;
+	s=korg; t=1797440678;
+	bh=BehpltzwztJEVy00VQcfFmUDKMV6sZjuXvMkvOW2Dsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EtKv119jFAcBkGo2ZAfAYuzpWqAgLrrqa0WN9j1Z8MZ3fgo5k6UGy3Knczfya6rng
-	 R/CprWdSbluIDzA6UEcei3WhojPrIRvdtdRUlxoXKp3nRPsQZOUz64Re4i7eCOSiyK
-	 KABijdnOoeiyMyTW1dEIVX09W71YiXZ3oRvFElAo=
+	b=zwT8hR5A83uwQWZ/g/0iyIsUhZMYqXk3q+QcxumH9f62LexII+AKe9eN2qx0nZjSH
+	 qXN9994y+0TYsrtNJfhB5ufzs5b1cVeU6EHpTOfsW8TFeTBelt2vLF/hwNWZE/g0uj
+	 tM05Btob/bvMkaDwfZvScvmKEvUcfkk1LUBUJvcM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Uri Dar <udar@nvidia.com>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 154/747] i2c: sh_mobile: Disable runtime PM on probe failure
-Date: Wed, 16 Dec 2026 15:43:44 +0100
-Message-ID: <20261216145309.835900431@linuxfoundation.org>
+Subject: [PATCH 6.12 155/747] net/mlx5: Enter error state on surprise removal
+Date: Wed, 16 Dec 2026 15:43:45 +0100
+Message-ID: <20261216145309.862257664@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,56 +70,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Uri Dar <udar@nvidia.com>
 
-[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
+[ Upstream commit 2a8133b10d21cd65ccdf0cba9279b8fae2938297 ]
 
-sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
-setup and before i2c_add_numbered_adapter(). Both can fail, for example
-the setup returns -EINVAL when the timing can't be met. These error paths
-return without pm_runtime_disable(). This leaves runtime PM enabled
-after the failed probe. If the device is probed again,
-pm_runtime_enable() warns that it is unbalanced.
+On PCI surprise removal, remove_one() drains the health work before
+tearing the device down, so the fatal health work never puts the dead
+device in error state. Work already posted to the device, such as the
+IPoIB multicast leave MADs sent during IB unregister, then never
+completes and the removal hangs in mcast_remove_one().
 
-Call pm_runtime_disable() on both error paths, as remove() does.
+On remove_one(), after draining the health work, enter error state if
+the device is dead. Do it without the "previous error is still being
+handled" check of mlx5_enter_error_state(): once the health work is
+drained, nobody else will handle an error that poll_health() already
+marked. Skip it when the device is not loaded, for example after a
+failed reload: the command interface may not be set up, and no driver
+is left waiting on the device.
 
-Found with a static analysis tool and checked by hand.
-
-Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Fixes: 41798df9bfca ("net/mlx5: Drain wq first during PCI device removal")
+Signed-off-by: Uri Dar <udar@nvidia.com>
+Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261202194317.3593082-1-tariqt@nvidia.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/health.c    | 12 ++++++++++++
+ drivers/net/ethernet/mellanox/mlx5/core/main.c      |  1 +
+ drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h |  1 +
+ 3 files changed, 14 insertions(+)
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index f86c29737df12..9c0d7b3c19c91 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -910,8 +910,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/health.c b/drivers/net/ethernet/mellanox/mlx5/core/health.c
+index 52c8035547be5..290d6513060b3 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/health.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/health.c
+@@ -219,6 +219,18 @@ void mlx5_enter_error_state(struct mlx5_core_dev *dev, bool force)
+ 	mutex_unlock(&dev->intf_state_mutex);
+ }
  
- 	pm_runtime_put_sync(&dev->dev);
--	if (ret)
-+	if (ret) {
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
-+	}
- 
- 	/* Init DMA */
- 	sg_init_table(&pd->sg, 1);
-@@ -938,6 +940,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	ret = i2c_add_numbered_adapter(adap);
- 	if (ret < 0) {
- 		sh_mobile_i2c_release_dma(pd);
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
- 	}
- 
++/* Caller must drain the fw_reset and health work before calling this */
++void mlx5_health_enter_error_state_drained(struct mlx5_core_dev *dev)
++{
++	if (!mlx5_health_check_fatal_sensors(dev))
++		return;
++
++	mutex_lock(&dev->intf_state_mutex);
++	if (test_bit(MLX5_INTERFACE_STATE_UP, &dev->intf_state))
++		enter_error_state(dev, false);
++	mutex_unlock(&dev->intf_state_mutex);
++}
++
+ void mlx5_error_sw_reset(struct mlx5_core_dev *dev)
+ {
+ 	unsigned long end, delay_ms = mlx5_tout_ms(dev, PCI_TOGGLE);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+index 2c3a742ba2477..91c2cea8d5dd6 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
+@@ -2020,6 +2020,7 @@ static void remove_one(struct pci_dev *pdev)
+ 	set_bit(MLX5_BREAK_FW_WAIT, &dev->intf_state);
+ 	mlx5_drain_fw_reset(dev);
+ 	mlx5_drain_health_wq(dev);
++	mlx5_health_enter_error_state_drained(dev);
+ 	mlx5_sriov_disable(pdev, false);
+ 	mlx5_uninit_one(dev);
+ 	mlx5_pci_close(dev);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
+index 2e152f8571c7d..515896fe4e633 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
+@@ -225,6 +225,7 @@ int mlx5_cmd_teardown_hca(struct mlx5_core_dev *dev);
+ int mlx5_cmd_force_teardown_hca(struct mlx5_core_dev *dev);
+ int mlx5_cmd_fast_teardown_hca(struct mlx5_core_dev *dev);
+ void mlx5_enter_error_state(struct mlx5_core_dev *dev, bool force);
++void mlx5_health_enter_error_state_drained(struct mlx5_core_dev *dev);
+ void mlx5_error_sw_reset(struct mlx5_core_dev *dev);
+ u32 mlx5_health_check_fatal_sensors(struct mlx5_core_dev *dev);
+ int mlx5_health_wait_pci_up(struct mlx5_core_dev *dev);
 -- 
 2.53.0
 
