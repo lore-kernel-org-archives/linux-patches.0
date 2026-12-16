@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439632;
-	b=3JVPsZQ6p+WKVm4K9TMaQBPBKAzjDwqdVHi1XlKyvyoEUrtOiZRYvIsYaWKqQdd92xOd
-	 dZeXKCfFv9537HTKIVfA65kkdPzepBrluwz5v2UCv8VMsZR4VDAc2btcwvwfpv6Gn1rM7
-	 6sEHixvA9+qvLIs0sq97+IhZOoWg38FRYa9qcDMd93eZzClcZPAs5uQ4FmTJLQW0xh+QW
-	 wctqXBD194Ba15wJEZz4iP0TxIkXi7EqD496mS84INyW6hn0TLePsQPdgl2skV0Mv81PR
-	 beMGd1Hf3aMDg3ebVqujrQ6PAoMJc0Eeh2CX1y9lSnxtchLav+5thOUblDqY4OPkSeg==
+	t=1797439635;
+	b=O7oFZcVcxp+i8ubfBQ9FI8mDmjsKyj/ie/fSNqC+stX50t8QY8dh4q+xsbbaj2CpTabr
+	 MBuZ8C4CqkUmR0w8+tkdCEMijTdH5Su0JighWwQ/OKWPCtbsSPp6xDGKv1CgE9AKVH1/C
+	 hJX8lHtlgyz+6bQaBsAwvzrV6A0jjtij2lD6sa9LNOC6jaLp3CdhcM2wfj2DndZoRdoZQ
+	 U8dbHPJj9voOwMcV/2CS9QNfLPht5Ms7XNPX1MOj1oteC4LMWZUESbZ9CkqCO0kmtM1xI
+	 3KrQGFSmXkEKHrK4zHr+z0Yp+Fa7N4LvpwtyWUyCWQNOYAY1h58IpXqu5UsUH2AC+Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NZaMNm4WrQy89bWRPGe3SYcLQWLhuatWv2Y92eRqQPw=;
-	b=ahyjI5PXlj1zMzJhZFyAgLzZVUu0PsI7FYbLFuBkGXynRLqLCFC6OG4+GpsLLy/PXagx
-	 Pdps2CO7f8dV2ymp8cNkQ7mrL607LWqYOLeaNOiIbWoA7LK5m9o3HCKRfnMcGDdER1klb
-	 HRt7m3nxkq6PQud8oMKBSw5k+/CN6jQ3THy1JckiMUkrQaQ8e+a3gub0f3YMm1n4FZw/9
-	 z5WOONtRpudrcPwUsOta+SnXik29kSGjjKcZ/r9PNI+0FHhPAajmCzZCa00P0SeU/pXlT
-	 uovH8hDlOrEprx3rKa0HurNjFPyR7Zx8JofbFDNlowIiFQSbyqlLz/fTt8MGgSUFXuw==
+	bh=FsxC/cNXD/QMmDFoPsZIJFL4F8f3qVVs1TsEJDXXOcc=;
+	b=gw9VE2dmB/C9dAJs3tPtuXHPTPBfkUFaR8Bq16nCM8c5ollsGqWrbS8Fzmxobj+vxQ8v
+	 R1SXlG5mkedikRAEbPd6h/grH7fGX0bSv2rNlGBFQYtXhcyk56T9YW+sSriz/N5hZXFK6
+	 NVA9OvePU7nht5WF0dfyCYpVNVlBiLuYYmuPVLwYSO2k7KERQpdyhqbF68QvTCdAkRS4n
+	 jpHPUHBv6KZGk7bu9ZVkDtYJHDltjOxlXwNqlAt5NNmXcy+9pjJqYqnSxoNyu51ATd9WL
+	 ZmD4uzOMBpO7tkP70UPT8bxxs6QAPeAoA8+X0Qog2VAcJVGWEwNDdZv9WrmvLB1hxSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wdq9nJQD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbTBEYOh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0B6606A324;
-	Wed, 16 Dec 2026 16:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3964606A31D;
+	Wed, 16 Dec 2026 16:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wdq9nJQD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E101F01566;
-	Wed, 16 Dec 2026 16:47:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbTBEYOh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5519D1F0156D;
+	Wed, 16 Dec 2026 16:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439632;
-	bh=NZaMNm4WrQy89bWRPGe3SYcLQWLhuatWv2Y92eRqQPw=;
+	s=korg; t=1797439634;
+	bh=FsxC/cNXD/QMmDFoPsZIJFL4F8f3qVVs1TsEJDXXOcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wdq9nJQD3GTrsKyffQhf7USZY69uz3682I+HyqLkm89HOvn9sWCMoTwntqFfnx2Ej
-	 9N7uUt6LDOZAAQOM+LqWkP9yEHHh1DYHpgi8NIkmHCulcBE5FQ67kFi6VQCmGm6H6N
-	 hMRKmL++u6Zqnn0y2KweYBmR98evZQ5KQZjCpZjY=
+	b=jbTBEYOhOVX9WrY+5HzWuDAxBaEUwlD2N69AFl93HxldbfICoFrZjIZ49M9NNvGxX
+	 vetdpnJlMXMS2funN3HgSyoO5rRVohxEBK+2vqPfZ/FQLPiy8g3agPcO6eAT3rYbid
+	 6smsnYKC3LKIxYNeOTygkJFTcQ2aASGttq0ZnF9I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ho Jie Feng <hjf3108@gmail.com>,
+	Michael Haener <michael.haener@siemens.com>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 767/986] memstick: ms_block: dont erase the old block of an unmapped LBA
-Date: Wed, 16 Dec 2026 15:50:26 +0100
-Message-ID: <20261216145347.303760293@linuxfoundation.org>
+Subject: [PATCH 6.18 768/986] mmc: add ISSI IS22TF128G to fixed secure erase time quirk
+Date: Wed, 16 Dec 2026 15:50:27 +0100
+Message-ID: <20261216145347.326318877@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,45 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ho Jie Feng <hjf3108@gmail.com>
+From: Michael Haener <michael.haener@siemens.com>
 
-commit a4b78fd9dd7aea9fe5a4e471de883b81563fc3f8 upstream.
+commit ae0bb9b29ecb51f1524f2ad64a596b97362a610a upstream.
 
-msb_update_block() checks for MS_BLOCK_INVALID before it sets the update
-flag on the old block, but then erases the old block unconditionally. For
-an LBA without a block, this tries to erase block 65535.
+The ISSI IS22TF128G eMMC (CID manfid 0x9d, oemid 0x0101, name "IS128G")
+reports SECURE_REMOVAL_TYPE 0x01 (overwrite, then erase) and has a large
+per-command overhead for secure erase. Secure erasing a 33.5GiB
+partition with blkdiscard -s on an NXP i.MX8 (sdhci-esdhc-imx, HS400ES)
+is split into max_discard sized requests of about 3.5MiB, i.e. roughly
+10000 secure erase commands, which takes 5-7 hours once ~27GiB of the
+partition have been written.
 
-msb_erase_block() then calls msb_mark_block_unused() and sets the bit in
-erased_blocks_bitmap with pba 65535, so used_blocks_bitmap,
-free_block_count[] and erased_blocks_bitmap are accessed out of bounds.
+Since the per-command overhead dominates, apply
+MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME so secure erase requests are no
+longer limited by max_discard. With the quirk, secure erasing the same
+partition with ~27GiB written takes about 6 minutes.
 
-UBSAN reported free_block_count[127] on the int[16] array.
+Card parameters: ERASE_GROUP_DEF 0x01, HC_ERASE_GRP_SIZE 0x01 (512KiB),
+ERASE_TIMEOUT_MULT 0x12, SEC_ERASE_MULT 0x64, SEC_TRIM_MULT 0x64.
 
-Only erase the old block if there is one.
-
-Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Michael Haener <michael.haener@siemens.com>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/ms_block.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/mmc/core/card.h   |    1 +
+ drivers/mmc/core/quirks.h |    9 +++++++++
+ 2 files changed, 10 insertions(+)
 
---- a/drivers/memstick/core/ms_block.c
-+++ b/drivers/memstick/core/ms_block.c
-@@ -1149,8 +1149,10 @@ static int msb_update_block(struct msb_d
- 		if (error)
- 			goto out;
+--- a/drivers/mmc/core/card.h
++++ b/drivers/mmc/core/card.h
+@@ -93,6 +93,7 @@ struct mmc_fixup {
+ #define CID_MANFID_SWISSBIT     0x5D
+ #define CID_MANFID_KINGSTON     0x70
+ #define CID_MANFID_HYNIX	0x90
++#define CID_MANFID_ISSI		0x9D
+ #define CID_MANFID_KINGSTON_SD	0x9F
+ #define CID_MANFID_NUMONYX	0xFE
  
--		dbg_verbose("block update: erasing the old block");
--		msb_erase_block(msb, pba);
-+		if (pba != MS_BLOCK_INVALID) {
-+			dbg_verbose("block update: erasing the old block");
-+			msb_erase_block(msb, pba);
-+		}
- 		msb->lba_to_pba_table[lba] = new_pba;
- 		return 0;
- 	}
+--- a/drivers/mmc/core/quirks.h
++++ b/drivers/mmc/core/quirks.h
+@@ -162,6 +162,15 @@ static const struct mmc_fixup __maybe_un
+ 	MMC_FIXUP("IB2932", CID_MANFID_KINGSTON, 0x0100, add_quirk_mmc,
+ 		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
+ 
++	/*
++	 * ISSI IS22TF128G has a large per-command overhead for secure erase
++	 * once data has been written: splitting a 33GB secure erase into
++	 * max_discard sized chunks takes hours, while a single command over
++	 * the same range finishes in about 10 seconds.
++	 */
++	MMC_FIXUP("IS128G", CID_MANFID_ISSI, CID_OEMID_ANY, add_quirk_mmc,
++		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
++
+ 	END_FIXUP
+ };
+ 
 
 
