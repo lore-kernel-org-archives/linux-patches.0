@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445152;
-	b=XUiE5Lam4+Wcp/6jG+ZyRoOTY+ZPU6U9ZKEOHv/blItOUCYQCPKN1bZ2Q3roFm9Vq2he
-	 cH/1d7CIL4rZZLRPCqO8ExSNdllHngprpmryd/VYIIZxTqfiRpeMKwka+p6afv8Xocp0/
-	 WtSFq0qCWUB+WBLER/7vomsXj8WeWiZwLd7VQSHcLtOKiL3AHm/bqKBiFlB+i0pTIaJCF
-	 D+GiiXt/yIQdGFf7X2hg69/wzdg7o4YkNCOgQtKaWWGiVFcRkvLIK9Idw8Qwex1IcVXGq
-	 +SEgfUNxOlTs85vxXlyvDlb3D16E3CREF7dYI+jZxaO+efTjTIXZqWrQe8PHa7zbEqg==
+	t=1797445155;
+	b=o4S2pxtcs8hYnegwYTkIJPDKhb5DJfiNc8pIkPe9ztN2oiIvC7An2Mqy1hHwXe9J2qtc
+	 xswB0LWLaxD2P9682shMpn5P6TVruKPAHjByo2PWtiyAdrGVGDDEGPYx7jx2MPP41/hLL
+	 +Bt2tu/Qe02s05DP6w1P6aFHtXiGwbCcN561zyYbRPW0vjgFXFCWB9ff3M8JsipOInoMC
+	 QtuYU/jWqWoYQkxx8SrHvKu0dXPZ42do3WNJ5GMn34U9eHRdqcO85R/4robCiD1x6KiL7
+	 P5pxQ1ZmvNe/KXywVPcQ37J/M/S4Sj79lTY/9Lib9CMxQ5EEVQEBNkTLW97MDN/qi1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qVJZaAwzBoVjoL8XCVMymQrZTkSRun4PivdVJiNtZrE=;
-	b=PcJXVKv4Fleq0QRsn8Z4i37UyAoWVsYdWl3Pnr8Mu9/4runI9qqRTMsykY6LdFBCPO5n
-	 kmoOkmprRFZ01/oZVLoOSXEBRZx9u41/tLm/45tYvI0G7iHjF02QkEKetrE5G2+pNg7uk
-	 WOb7W+q1fqyhyPL8zymsa0CwcU42pfiKtBM8e2qmpx+x64OVSuQsgbDigdq0x5OTcqlJA
-	 hd2XZECdPGjGAydjrCCLIfw/dgbSYGoP6FSlglKS6pFYD4OgneXsYoZhtlh5Ky5gKHnxu
-	 6FbN8oa11S3eIdkVnJD/Q9ZSHxNg9odMGOoCLVvFBcihLxRoYk/I/ZM0FWqJy7iCYZA==
+	bh=fVs61WoWLcf77OSt9C63PsbLUBlAL3QMsIvUzIhP9Hg=;
+	b=kEHmmoUmIG+HIB4ZLLPA/moD3jERsIbZubBBBOD+X09JT9E8TWijrrF1aCEm21V28jPp
+	 OrMdoKnN+kmfOiziZwirI5luKSamSLUpZL5f+xKgKnl7pS0Bhsn19TP4xAnfRBPJJZJkv
+	 JVJHtfFwF/J+pC4SAwlnaSNBrmjxFWCEd7tJhbBd+KcKQpxHdOiocFqh4wC1ujMHFFe9X
+	 IrLce8EuDVfoO6nDHDxPoYbJLmbDaDJktCsun3wZPWtoh2ToHSUooI9p2TxSv2k5kSiIE
+	 dN0K5zJkqbyif4nxQr8gE8vFao7enTPP0O6vuNmM7vWFeJ2GOoYhMpJa/itBY1hj16g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ct8nDDaJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1Oh2MHL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5663A606A320;
-	Wed, 16 Dec 2026 18:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0B0606A31D;
+	Wed, 16 Dec 2026 18:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ct8nDDaJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A31FC1F00936;
-	Wed, 16 Dec 2026 18:19:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1Oh2MHL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95FCA1F00936;
+	Wed, 16 Dec 2026 18:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445152;
-	bh=qVJZaAwzBoVjoL8XCVMymQrZTkSRun4PivdVJiNtZrE=;
+	s=korg; t=1797445155;
+	bh=fVs61WoWLcf77OSt9C63PsbLUBlAL3QMsIvUzIhP9Hg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ct8nDDaJwE8C5dYKp8ZWg+S6tA2LAoFiREwIswiSF2HW6eN15f6cPhBX+rklmstZD
-	 fKjlQxg7/zFdMdVn+WGMpAmUOWgVVT1u3rIj2QjvUOyudDBTLJrnPzAFVH+igtYjdT
-	 6PD3stff3NzibdeF8VExymC4RYHfCn6dxW2ZT8Nk=
+	b=F1Oh2MHLNQqQNaSapfVJzRoAh3OMO097k5k2lTCy7xXzzCdfvZUMUiC2jXUiPBvdn
+	 X6NYD2OV9CUoE/ZkCCCnplapb/Dv31UspDKgWMhWPmqU1TdpXpF6g2bIol3EtMzUd8
+	 xPYRULMR5i2PZwGdUkkHyHv9jSzh4qN0I/ls3W4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yifan Feng <evanfengff@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.1 309/540] ftrace: Reject "!!" in front of a set_ftrace_filter command
-Date: Wed, 16 Dec 2026 15:49:26 +0100
-Message-ID: <20261216145254.794589263@linuxfoundation.org>
+	Guanglei Zhu <zhugl3@xiaopeng.com>,
+	Weibin Liu <liuwb@xiaopeng.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.1 300/540] scsi: mpt3sas: Validate data_out size before SMP link-reset check
+Date: Wed, 16 Dec 2026 15:49:17 +0100
+Message-ID: <20261216145254.519242925@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,51 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: Weibin Liu <liuwb@xiaopeng.com>
 
-commit 041d89bf5b0135e17fcadf8048c8b7c965c587c0 upstream.
+commit efd68f17acca65f581b9f2fa9ba50c8643ab544d upstream.
 
-A command written to set_ftrace_filter with two '!' in front of the
-function glob triggers the WARN_ON() in
-unregister_ftrace_function_probe_func():
+_ctl_do_mpt_command() handles MPI2_FUNCTION_SMP_PASSTHROUGH by reading
+data[1] and data[10] of the data_out buffer to detect SMP link-reset
+requests. The non-IMMEDIATE path sets data = data_out after checking only
+for a NULL pointer, so a payload shorter than 11 bytes can read past the
+end of the buffer, and out-of-bounds bytes can unexpectedly set
+ioc_link_reset_in_progress and ignore_loginfos.
 
-  # echo '!!vfs_read:traceoff' >> set_ftrace_filter
-  WARNING: kernel/trace/ftrace.c:5675 at unregister_ftrace_function_probe_func+0x662/0x870
+However, a short SMP request is not invalid: SMP_REPORT_GENERAL, for
+example, can use an 8-byte payload. Rejecting every data_out smaller than
+11 bytes would break valid requests.
 
-The command callbacks strip the first '!' and pass the rest as the glob
-of the probe to remove. filter_parse_regex() then reports the second
-'!' as a negated glob, which function probes do not support.
+Instead, require enough data only when checking for a link reset, and keep
+sending the request normally otherwise. The IMMEDIATE path reads from the
+request frame rather than data_out, so data_out_sz does not apply to it.
 
-Return -EINVAL for such input in ftrace_process_regex(), before a
-command callback is called.
-
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119191205.32892-1-evanfengff@gmail.com
-Fixes: 23b4ff3aa479 ("ftrace: add traceon traceoff commands to enable/disable the buffers")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Cc: stable@vger.kernel.org # 3.8+
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
+Link: https://patch.msgid.link/20261029073316.4188569-1-liuwb@xiaopeng.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/ftrace.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/scsi/mpt3sas/mpt3sas_ctl.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
---- a/kernel/trace/ftrace.c
-+++ b/kernel/trace/ftrace.c
-@@ -5069,6 +5069,13 @@ static int ftrace_process_regex(struct f
+--- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
+@@ -57,9 +57,13 @@
+ #include <linux/io.h>
+ #include <linux/uaccess.h>
  
- 	/* command found */
- 
-+	/*
-+	 * A double "!!" confuses the parser. This isn't a boolean operation,
-+	 * simply reject it.
-+	 */
-+	if (func[0] == '!' && func[1] == '!')
-+		return -EINVAL;
++#include <scsi/sas.h>
 +
- 	command = strsep(&next, ":");
+ #include "mpt3sas_base.h"
+ #include "mpt3sas_ctl.h"
  
- 	mutex_lock(&ftrace_cmd_mutex);
++/* PHY operation byte in an SMP PHY Control request */
++#define SMP_PHY_CONTROL_OP_OFFSET	10
+ 
+ static struct fasync_struct *async_queue;
+ static DECLARE_WAIT_QUEUE_HEAD(ctl_poll_wait);
+@@ -905,13 +909,17 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
+ 		Mpi2SmpPassthroughRequest_t *smp_request =
+ 		    (Mpi2SmpPassthroughRequest_t *)mpi_request;
+ 		u8 *data;
++		bool immediate;
+ 
+ 		if (!ioc->multipath_on_hba) {
+ 			/* ioc determines which port to use */
+ 			smp_request->PhysicalPort = 0xFF;
+ 		}
+-		if (smp_request->PassthroughFlags &
+-		    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE)
++
++		immediate = smp_request->PassthroughFlags &
++			    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE;
++
++		if (immediate)
+ 			data = (u8 *)&smp_request->SGL;
+ 		else {
+ 			if (unlikely(data_out == NULL)) {
+@@ -924,7 +932,11 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
+ 			data = data_out;
+ 		}
+ 
+-		if (data[1] == 0x91 && (data[10] == 1 || data[10] == 2)) {
++		if ((immediate ||
++		     data_out_sz >= SMP_PHY_CONTROL_OP_OFFSET + 1) &&
++		    data[1] == SMP_PHY_CONTROL &&
++		    (data[10] == PHY_FUNC_LINK_RESET ||
++		     data[10] == PHY_FUNC_HARD_RESET)) {
+ 			ioc->ioc_link_reset_in_progress = 1;
+ 			ioc->ignore_loginfos = 1;
+ 		}
 
 
