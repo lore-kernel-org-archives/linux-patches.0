@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442452;
-	b=DVdzUmEPUZ6aAlxuDn6rjiiyoGKypIPMQzi9l8iv6N8PH3zZGbvdSUSkUyu2BAcc+Hq3
-	 CcyGtvhyNgunxjaiEcL6h3Ei/OhbPlZLZfsw7oK5SOM1ELKcOvUAn0Sh96Mo4bnXd1DAV
-	 Oj4lVfByoa2K9wnWTvkyz6wMjIYFUdO4XD0bxwtj0IJUYmPvh9Q2gcfadDB594wAdEEg2
-	 9BdBKBTl6UB8FVRfeao4W089k9qka2SDkCX54+Zdg/eojcrp5RdmMKlO8vW8NtVOErPaH
-	 OeFlvgPtmZxIBUV3Tq/errYUrnrLL2i0l1jbVmDYJHelHoi/11JzrSVrC5GTZSDg7jw==
+	t=1797442455;
+	b=BUqpVxMI3o+75YAUexbUL+80N8/uZBhebFKAkA5rSCApRgwESrONcED2T97IDpXap/93
+	 60u5JGj8I0Q/MdkuFHHQ/01dKqjsJ9LSNV+m7T3NWRCBmWca3tNEYa+S0l9ByFkpX53ms
+	 K8N04ZHLRb9VzQdSltlaoNvGTi+gk/YID7ZO0NgLuXFJI9QLshUlzQD4SjesD489nIE2d
+	 HlIBRrLBSNxeHK0p7lP+5kWXDtOFG22O7N0B4bKeh8+TmPvzr4G8w/yIuBgjY8ocQhPEr
+	 YsIvBjwRPTECOoDUoW3y9ullv4DQFQf5pbTUgKi46q9c1+FYS43dOlwiEKQOmlLq1lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NhPRAdyUvmhgkM8ADSDQaDjYVutpoK7LiDTC+dmF9vg=;
-	b=E63InfdiFEvcOTxDYhhnIE47Aau6sIgAmb6wZvpKf+f/0tNup5VUtoYx9jBDBrd6SR85
-	 Aud56SccLi/cZXILHVXWXuIJ8b0sSnVXd+QRbJWdtG3/qZpY9Kc07dNnX8Sap8dsnQ8A+
-	 +ojg5KwpZXyAX3Wc2Nb+QdaP/d/TAZjsbS4NHjvc5UHvGufmRsXLQ6ccETJrAAvAVQMgI
-	 xS0jsR/DkwundUVF3QPRGQ/7wLEgYIF2v9HMnJngOLt818iiCT3EVP8LpbPyhOJq/yR/6
-	 hmGV19rO+GS7gi+vPfZVfafGgknzMngjd+KFphlAj99XNc9bI+InWHygPh2W1KGVOzQ==
+	bh=VSOhJV8JtycxWRkH6K0qcGCQLgAPtBtXZ4sL7nZ6vRg=;
+	b=obUXVaQpQGaemCKaDZFmTcLTweo9hFsRzMAHURGyILxynZwd0CI0HD082uOd0C0dj0Zs
+	 dORl3UDf8px1PIn+cnw9zQ8zXtpG6lqSJVt1yZN4HwgNfc2QnX5AsAy9od14p6HPUcOv5
+	 eluHNeGJRyfcF7D3rU7osCcNqkEZXMv8TSahXx0nJGZNL4VKYMwFN/9+jpf3HVhuqkqxp
+	 QLC72myDH+1PH1nQva05cJO6BAPR/BAin1yZSgeOj8gjYvd+rmNCCSOH49dkEwuAXmOc0
+	 ZuzAM+cQyiEdgju0vNgF5FVW6Hu8QnuN95kn6OfS7bp3ViINKSSzFkUFMVvR/9S1cHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Na5f8AFG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqSu+U6V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C2D606A320;
-	Wed, 16 Dec 2026 17:34:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544E9606A322;
+	Wed, 16 Dec 2026 17:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Na5f8AFG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E78271F01562;
-	Wed, 16 Dec 2026 17:34:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dqSu+U6V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D111F00936;
+	Wed, 16 Dec 2026 17:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442452;
-	bh=NhPRAdyUvmhgkM8ADSDQaDjYVutpoK7LiDTC+dmF9vg=;
+	s=korg; t=1797442455;
+	bh=VSOhJV8JtycxWRkH6K0qcGCQLgAPtBtXZ4sL7nZ6vRg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Na5f8AFGUM46gs1VgjW/+5lhqJhH3P1w44J9ZmOUGjHoo4RH4gvEVbUuCfI477s8D
-	 Cpn/vAXiAPw0KDBmEAU+N4mLWYZuD9sS3vnlgnsUmjzVRl5WmGwptaEz3O120EKxqa
-	 cK1+JeGeDU18S1gg1jzjEoYr8kuAZZJAtwZfIQEQ=
+	b=dqSu+U6VEhnrdJbSij+GCL06YaTho3tOiSKskhX2CRGicprv+SW5E7bUxnFO8NfAK
+	 gNXhI0WypxUvBeW8f2nrgDqtLFlnYjwfegbcClSPqiX7s4ZM+6YXum0Pjt8dwc7mTI
+	 2UH5wnc376ruHgS2q/3esQV+1ugKeI4KHDcF7wJE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ming-Hung Tsai <mtsai@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
+	Mark Syms <mark.syms@citrix.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 034/631] block: fix discard alignment for non-power-of-two granularities
-Date: Wed, 16 Dec 2026 15:43:30 +0100
-Message-ID: <20261216145254.840968191@linuxfoundation.org>
+Subject: [PATCH 6.6 043/631] smb: client: dont truncate the file when punching a hole
+Date: Wed, 16 Dec 2026 15:43:39 +0100
+Message-ID: <20261216145255.127767503@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,100 +67,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Mark Syms <mark.syms@citrix.com>
 
-[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
+After the hole is zeroed, smb3_punch_hole() moves the server's EOF out to
+cover dirty data whose size update the local hole punch dropped, and
+decides whether to from the netfs remote_i_size. In 6.6, cifs tracks the
+server's EOF in cifsi->server_eof and never initialises or maintains
+remote_i_size; only this function writes it. So the "extension" sets the
+EOF from a meaningless value, and for a file larger than the hole's end
+it truncates the file there:
 
-bio_discard_limit() uses round_up() and round_down(), which require a
-power-of-two alignment. However, discard_granularity need not be a power
-of two. For example, dm-thin supports data block sizes that are arbitrary
-multiples of 64 KiB and advertises the block size as its granularity.
+	truncate -s 64M f; fallocate -p -o 1M -l 512k f	-> 1572864 bytes
 
-With a 192 KiB granularity, discarding one complete block at offset
-384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
-thin block, so dm-thin ignores both and the mapping remains allocated.
+qemu passes guest discards through as punch holes, so a guest's first
+discard cuts its image short and every block allocated above the hole is
+lost.
 
-Use div_u64_rem() to find the starting sector's remainder without
-modifying the sector. Round the maximum bio size down with rounddown()
-and subtract the remainder so that the next bio starts on a granularity
-boundary. This handles non-power-of-two granularities and avoids a small
-initial bio when a large discard starts at an unaligned sector.
+The extension has nothing left to protect: commit 216e46958605
+("smb/client: flush dirty data before punching a hole") writes the dirty
+data in the range back before the page cache is dropped, so any size
+change it carries reaches the server first, and dirty data beyond the
+hole is left for writeback to extend the file as usual. Remove it.
 
-When discard is unsupported or disabled, discard_granularity can be zero.
-Return BIO_MAX_SECTORS in that case so the existing bio submission checks
-can handle unsupported discard requests without dividing by zero.
+Only 6.6.y needs this. The extension came with the 6.6.49 backport of
+commit 416871f4fb84 ("cifs: Fix FALLOC_FL_PUNCH_HOLE support"), which
+upstream builds on commit 966cc171c8be ("cifs: Share server EOF pos with
+netfslib"). That commit made remote_i_size the maintained server EOF, so
+mainline is correct. It was never taken into 6.6.y.
 
-Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
-Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
-Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Tested-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Retained UINT_MAX in bio_discard_limit() in place of the equivalent BIO_MAX_SIZE. ]
-[ sashal: Divide by max(discard_granularity >> SECTOR_SHIFT, 1U): this tree
-  does not floor the discard granularity at the physical block size, so a
-  granularity below 512 bytes would divide by zero. ]
+Fixes: 288d398df80c ("cifs: Fix FALLOC_FL_PUNCH_HOLE support")
+Assisted-by: Claude:claude-opus-5-5 checkpatch
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-lib.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ fs/smb/client/smb2ops.c | 20 --------------------
+ 1 file changed, 20 deletions(-)
 
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index e59c3069e8351..49f3069ea761c 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -3,6 +3,7 @@
-  * Functions related to generic helpers functions
-  */
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/bio.h>
- #include <linux/blkdev.h>
-@@ -13,26 +14,25 @@
- static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- {
- 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
--	sector_t granularity_aligned_sector;
-+	u32 unaligned_sectors;
-+
-+	if (!discard_granularity)
-+		return BIO_MAX_SECTORS;
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index 186c7035f2349..7eaaae0e21a97 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -3363,7 +3363,6 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
+ 	struct inode *inode = file_inode(file);
+ 	struct cifsFileInfo *cfile = file->private_data;
+ 	struct file_zero_data_information fsctl_buf;
+-	unsigned long long end = offset + len, i_size, remote_i_size;
+ 	long rc;
+ 	unsigned int xid;
+ 	__u8 set_sparse = 1;
+@@ -3406,25 +3405,6 @@ static long smb3_punch_hole(struct file *file, struct cifs_tcon *tcon,
+ 			sizeof(struct file_zero_data_information),
+ 			CIFSMaxBufSize, NULL, NULL);
  
- 	if (bdev_is_partition(bdev))
- 		sector += bdev->bd_start_sect;
- 
--	granularity_aligned_sector =
--		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+-	if (rc)
+-		goto unlock;
 -
--	/*
--	 * Make sure subsequent bios start aligned to the discard granularity if
--	 * it needs to be split.
+-	/* If there's dirty data in the buffer that would extend the EOF if it
+-	 * were written, then we need to move the EOF marker over to the lower
+-	 * of the high end of the hole and the proposed EOF.  The problem is
+-	 * that we locally hole-punch the tail of the dirty data, the proposed
+-	 * EOF update will end up in the wrong place.
 -	 */
--	if (granularity_aligned_sector != sector)
--		return granularity_aligned_sector - sector;
+-	i_size = i_size_read(inode);
+-	remote_i_size = netfs_inode(inode)->remote_i_size;
+-	if (end > remote_i_size && i_size > remote_i_size) {
+-		unsigned long long extend_to = umin(end, i_size);
+-		rc = SMB2_set_eof(xid, tcon, cfile->fid.persistent_fid,
+-				  cfile->fid.volatile_fid, cfile->pid, extend_to);
+-		if (rc >= 0)
+-			netfs_inode(inode)->remote_i_size = extend_to;
+-	}
 -
- 	/*
--	 * Align the bio size to the discard granularity to make splitting the bio
--	 * at discard granularity boundaries easier in the driver if needed.
-+	 * Align the bio size to the discard granularity to make splitting the
-+	 * bio at discard granularity boundaries easier in the driver if needed.
-+	 *
-+	 * If the current sector is not aligned, shorten the range so that the
-+	 * next one is aligned.
- 	 */
--	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
-+	div_u64_rem(sector, max(discard_granularity >> SECTOR_SHIFT, 1U),
-+		    &unaligned_sectors);
-+	return (rounddown(UINT_MAX, discard_granularity) >> SECTOR_SHIFT) -
-+		unaligned_sectors;
- }
- 
- int __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
+ unlock:
+ 	filemap_invalidate_unlock(inode->i_mapping);
+ out:
 -- 
 2.53.0
 
