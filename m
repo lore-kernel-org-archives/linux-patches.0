@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436975;
-	b=i/dd0NeDn6HllMvOTIdoAY5c2YYqm4xFTdd7FEcRagh4Y+XUb+qhop5G3KQgi+tIqyeD
-	 sp1arEBUM8NnYdKa/0zB/gzn4fEyTGNaOorHg4PjBchDm8AKiVo5IZ1Tc0dGdA0bN54oa
-	 Js9uz5EQsSa7NhB/IXdZdDBSp0hEBLqr8FZ1YRyo/whF7HUks3TDOprKHhJTloQgtrzgp
-	 C5k3J0kpRYf2REPUhNDCTwODtZHfRshXANsoJbHO3/Nlg7QMIfkFxyXB57i8ut6s4awQ6
-	 ffGftmSBlFzp6k8AggdYoNhlAPgTzrZRRxx9p+Wu+IaR0YQjdnrr2PKYTrjYY/jMzaQ==
+	t=1797436978;
+	b=Ff5+yxFi0ydyem4JGUDV0tqVHU526t6nMn9FEutEHLIW+HFYYF9rmGzgQXkqXD7Q12jk
+	 QG8TBYv1Tvsyud7n5oZYfYp4mfm+EQKE1WSqJND15wzgLjOALxCPurSYuvU75fMsSkhwQ
+	 XhnS1+YS0uVR+t4OEgJrAqJiwxvdAoeWdRdWj3l6XpXav054Q47WCcx7Mhn/F6PQ5uhCT
+	 9Qgjezk0k2fxVz+Z1xlibe305yA7UkYzkVnocp9tPQn0SVwYyBPSR482LQM747QFU6ll7
+	 fqWPHHAu5Ie97vbg6KkRcfew3Q+Rt91SYsYhi/a49ZZiA3GikzTHeZxigzBqbJyVW8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Dt9QH7jMzk+v72jJIDazAQIEtjqtYlSsEQVxnojqFRM=;
-	b=20K8Mg7rxPJ1QDvTNr3cTaXyy9FoE5clc3ucrK1sKee7vADV0ju085RUzTH5h8FQ1iSh
-	 99Ylb7ofuGkOZHjGV6OYZceewVyH2ExB0ygmhQvxdJO5oMl9MbLHCoUhHcx17OgNvEBEO
-	 o/HsjvNOVh6RNM5zc59LknuX2jswRM8Yoxm9NfEI2vgyuMBZyjDQvzF1N9JyRPlf3B1W2
-	 1U227eEz/s60H+NeJcF1go1hwVZPMfYaXmS7yqT+pF6wKHf/LP+NVFnl+PIu6S16dMjor
-	 LwJvqpngFJf4MqBZQBOA1RdMV7n9y+wMi3Mmv6jcUe8O9wfc9afdqghptR+gCsltusQ==
+	bh=Kj40mxRZzcgTAcSua3/CRjIvyWh/n9NDEZ21yWldqGI=;
+	b=BshaOrfLhd/6OU/+MMGfAUTg3ambtvUiy21nVD0+9G31dPX3sJ21/K26+wCzJleFsmKO
+	 BSOTY2stR4NY/72hPw7fWu75vJq3j1NBsJblw02L15CiVvTuz0++w7kb9qsEhQ6n8H5f9
+	 s3Zl84REl2ZNiwF3paLwZ2KMWDf43TfSZsFjoKpNyYar3XASpMRmbTqHld9R7NlxPMmvq
+	 qwfLlX+vjjcAy5JOTY2Q42UFuPwOitTjcZRZ2igKnbiYGf35/LBA4numqsSiYybYDl0jA
+	 FORb84csbsp0tpNYNREtotjkI3l9ocF+INdUaabiB/5FUEZOitQh2aH9VE3AGdEG6nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RM59OfZU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2GkimjMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC32606A32F;
-	Wed, 16 Dec 2026 16:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77921606A6A8;
+	Wed, 16 Dec 2026 16:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RM59OfZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 193231F0280C;
-	Wed, 16 Dec 2026 16:02:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2GkimjMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFFA01F01567;
+	Wed, 16 Dec 2026 16:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436975;
-	bh=Dt9QH7jMzk+v72jJIDazAQIEtjqtYlSsEQVxnojqFRM=;
+	s=korg; t=1797436978;
+	bh=Kj40mxRZzcgTAcSua3/CRjIvyWh/n9NDEZ21yWldqGI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RM59OfZUSdCwoXYRGVNGQS1DlmhLwq3iSInOjMhHjMTCA90/w4iRntv9jtG4jdl8E
-	 q70iGAKbHCBCQZZnmViIKKBvGWmzKnj6EyCUwC1bTs2dZ3RaCBsqQwhVzux7OwjzTY
-	 8scS5TWGiMo7GEudB/ycmruY10L6IJtP2peFXSIw=
+	b=2GkimjMxx0tjhBVbZ0Lf3VmolltLtGcggLxoDGkZ2KoP1JUvlrA/0mclelFe+lQX3
+	 M920F8w5NVssMAMtDtkISL/SkIUlafW12eCOr/Qq9Oy890shV0mabWaiRKoJbWEDDA
+	 PpYR7cboQs95YYHFtfxGv8Y4491xD7BlS27+nz1Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryosuke Iwahashi <ryosuke@ikotaslabs.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 125/986] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
-Date: Wed, 16 Dec 2026 15:39:44 +0100
-Message-ID: <20261216145332.597992955@linuxfoundation.org>
+Subject: [PATCH 6.18 126/986] i2c: sh_mobile: Disable runtime PM on probe failure
+Date: Wed, 16 Dec 2026 15:39:45 +0100
+Message-ID: <20261216145332.620991826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,108 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit e048a66805d89abb1694a6cdb3353a0ec2322792 ]
+[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
 
-nf_ct_frag6_reasm() resets the transport header to the fragment header,
-this is confusing the stack in case an IPv6 extension header precedes
-the fragment header.
+sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+setup and before i2c_add_numbered_adapter(). Both can fail, for example
+the setup returns -EINVAL when the timing can't be met. These error paths
+return without pm_runtime_disable(). This leaves runtime PM enabled
+after the failed probe. If the device is probed again,
+pm_runtime_enable() warns that it is unbalanced.
 
-Do not use the transport header when dealing with fragments, simply
-adjust the transport header after the frag_hdr is removed on reassembly
-if it was set.
+Call pm_runtime_disable() on both error paths, as remove() does.
 
-Heavily based on patch by Ryosuke Iwahashi.
+Found with a static analysis tool and checked by hand.
 
-Reported-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Link: https://patch.msgid.link/d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com/
-Fixes: 6aafeef03b9d ("netfilter: push reasm skb through instead of original frag skbs")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/netfilter/nf_conntrack_reasm.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index b129cb4b385f4..e8830a5d6bb84 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -320,8 +320,9 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 			     struct sk_buff *prev_tail, struct net_device *dev,
- 			     int *refs)
- {
-+	int payload_len, unfrag_len;
-+	struct frag_hdr *fhdr;
- 	void *reasm_data;
--	int payload_len;
- 	u8 ecn;
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index dae8967f87490..55ade8666bc28 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -911,8 +911,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	}
  
- 	inet_frag_kill(&fq->q, refs);
-@@ -348,14 +349,20 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
+ 	pm_runtime_put_sync(&dev->dev);
+-	if (ret)
++	if (ret) {
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
++	}
  
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
--	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-+	fhdr = (struct frag_hdr *)skb->data - 1;
-+	skb_network_header(skb)[fq->nhoffset] = fhdr->nexthdr;
- 	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
- 		(skb->data - skb->head) - sizeof(struct frag_hdr));
- 	if (skb_mac_header_was_set(skb))
- 		skb->mac_header += sizeof(struct frag_hdr);
- 	skb->network_header += sizeof(struct frag_hdr);
+ 	/* Init DMA */
+ 	sg_init_table(&pd->sg, 1);
+@@ -939,6 +941,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
+ 	}
  
--	skb_reset_transport_header(skb);
-+	/* Adjust transport_header if it points to the memmove'd area. */
-+	if (skb_transport_header_was_set(skb) &&
-+	    skb_transport_header(skb) < skb->data)
-+		skb->transport_header += sizeof(struct frag_hdr);
-+
-+	unfrag_len = -skb_network_offset(skb);
- 
- 	inet_frag_reasm_finish(&fq->q, skb, reasm_data, false);
- 
-@@ -368,8 +375,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* Yes, and fold redundant checksum back. 8) */
- 	if (skb->ip_summed == CHECKSUM_COMPLETE)
--		skb->csum = csum_partial(skb_network_header(skb),
--					 skb_network_header_len(skb),
-+		skb->csum = csum_partial(skb_network_header(skb), unfrag_len,
- 					 skb->csum);
- 
- 	fq->q.rb_fragments = RB_ROOT;
-@@ -452,7 +458,6 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 
- int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- {
--	u16 savethdr = skb->transport_header;
- 	u8 nexthdr = NEXTHDR_FRAGMENT;
- 	int fhoff, nhoff, ret;
- 	struct frag_hdr *fhdr;
-@@ -481,9 +486,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
- 		return -ENOMEM;
- 
--	skb_set_transport_header(skb, fhoff);
- 	hdr = ipv6_hdr(skb);
--	fhdr = (struct frag_hdr *)skb_transport_header(skb);
-+	fhdr = (struct frag_hdr *)(skb->data + fhoff);
- 
- 	rcu_read_lock();
- 	fq = fq_find(net, fhdr->identification, user, hdr,
-@@ -497,10 +501,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	spin_lock_bh(&fq->q.lock);
- 
- 	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff, &refs);
--	if (ret == -EPROTO) {
--		skb->transport_header = savethdr;
-+	if (ret == -EPROTO)
- 		ret = 0;
--	}
- 
- 	spin_unlock_bh(&fq->q.lock);
- 	rcu_read_unlock();
 -- 
 2.53.0
 
