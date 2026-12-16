@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444416;
-	b=5FUfQALjZbkNZb2ZzEbURQUncYoypYKn1L1gmOK/1bGG6ohZ+xogOfR6SDOPLIMLfF0y
-	 wIFEGXAA5XFW8ZCeSgSq2CUntnpn+FoI5cklRgTVuPiV5wNB4rJPVVRu8l6oFGIgZsqlM
-	 fLTOjt5m3h5UTuX9n2MOn2zdnxeazcuO4P5B0z/1DGKH4+mssJPpiH6FwCq48d2g/LrE7
-	 SfUJnlpszGyQxqRpwam5V8u9uk8l5Zbc1jBrz8gmaLmm0wxULsNa+S+me7TayNbJQuy+E
-	 yItix2tDEC1d0pFmHUFKS0xrbs/eN+dAEQBNx512ej8/Y4hqUZNBwfYzS/QyqUgbMnA==
+	t=1797444419;
+	b=qvv4GLjiZuEbODxAkNdxodXGZul96GQKU/YdGFEyYT+n1AF9TuUJkWiIDV4FYPl53azZ
+	 1ORQ37Try78zGRnvxzyEeUz4sFCorc4pXRckV7KHBv56lHwdUpdiDgwnQU3JvOTnLtXbB
+	 6sk/n07VKJJHaO+BTjhZlsuDjzMToK1SSxVV5lDJglwSdknwJirRxNsU0kbNYcJ2bK+a5
+	 GZBM4JtxGMDscBjLqi57oMOhv4vA5q65+jHJVc2zuoRP26SoowPa52iQ4dcOk4w2QeUMX
+	 tRT0o/O1RK+8SZZC8paTRBOOaP8vZOmP3n5dH/jiHFNs5UH9H3qTVD8ohZHf+G2VlSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zJprOPEaLbs3W0/p9KYwweqrz+sfJnrp0KzC4o4DerQ=;
-	b=sjgkno4Z4dEh4DL9ka6UQcl23ND3sNmzhWOL4/hsS8ESINYYjvwMblvyr2f2L1LYCIM3
-	 SJ9d1V6GiYWDCovmhqKXKsZSFUOdhS6+5SMGxAN9W8WFhANu+nY0YYrnooevposFlFiA6
-	 SLwGPm2ENskSPFkst7e2mbDKbxlxksXeG2Wc6hOek9a1q7m1XWT11NSI22Eut736GgZ33
-	 2+HuW/QK1xjWZX/90nCTB/UA1+zl6zjyp65Bts+O3W2bsHsCX0Qsyp21meM5+LxgozA3o
-	 k8NYYI47kbgnSSgNtSEwvlEF4aENbFreCwDig/otqaWl3C39fZEib4Y5Tg1O87x7V/A==
+	bh=0BaWlYvrfbTAcbGtCzs5ztRYs/TQH7Ntm82dHQrhtPs=;
+	b=3DvJ95rdksjP0bl8qAd7BFZRLzs45URsB/WFbcF/ilNsFrAaafjEj6JW6e3mQjM86Whr
+	 GkMcvQ0BHBlyGwqguSkhnWPPlqWniGpoa1kNiass2oLDGdzu4zsNSpYXHynrJtp5o2S/4
+	 drdPgRlDbEoyrtLd4dvqMWIVhzpLnS/mpZWOK/AIDRGsJA+9FbP8a3doVDqV8Aqm1bJZQ
+	 GYdoo+FmkNYJOXTUa3y3n7lV2EU1tqODZNjFQzai2UE9UA/Vtva8B4WoGZ3QpO7JzMqoq
+	 30Vddndxs7jrV/3nEHbNn/jI5vFqvKWnttWfFGE5YwUZqe4PvnkEZmoZnkmoQY9x+7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wyyt09W/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rxSdnrr5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5746F606A6A1;
-	Wed, 16 Dec 2026 18:06:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E74606A69E;
+	Wed, 16 Dec 2026 18:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wyyt09W/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC43D1F00936;
-	Wed, 16 Dec 2026 18:06:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rxSdnrr5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736BC1F00936;
+	Wed, 16 Dec 2026 18:06:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444416;
-	bh=zJprOPEaLbs3W0/p9KYwweqrz+sfJnrp0KzC4o4DerQ=;
+	s=korg; t=1797444419;
+	bh=0BaWlYvrfbTAcbGtCzs5ztRYs/TQH7Ntm82dHQrhtPs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wyyt09W/tRB38kyg2MZeEvZxdXj7sjWigWyYJQqjePaEDOjOvzTrrebdFw5icTVax
-	 vlejXUh1n34yylazm//7Wc+/E6ZUuc9aNHmjF1TiIdvi2xkFvYdPSI4KVEEGPEMOIK
-	 eJpX/3ju1zywZkcwx2q4s11MQyEBII/yeCrepGXE=
+	b=rxSdnrr5UPXQjGIklFKbexTDYcCfkAZYm8+Kxo0R3eZw5uXXGmNbQvJR4OXIgIU1x
+	 DkLsuJ9DGgRjCZ+nIU1Q/xbX+I8y0VOpam6h+yPLtE4W6nrHscfvQ71jaLaNIC25SA
+	 E82N6RYz0/pvmcz+q/Xlox//dwnt00VjT91SCjYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Jesse Brandeburg <jesse.brandeburg@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Michael Chan <michael.chan@broadcom.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 101/540] ip6_gre: return the full header length from ip6gre_header()
-Date: Wed, 16 Dec 2026 15:45:58 +0100
-Message-ID: <20261216145248.860095681@linuxfoundation.org>
+Subject: [PATCH 6.1 102/540] bnxt: use READ_ONCE/WRITE_ONCE for ring indexes
+Date: Wed, 16 Dec 2026 15:45:59 +0100
+Message-ID: <20261216145248.884604059@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,72 +71,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 52c4864252b005693930fad3b4596be78ccee930 ]
+[ Upstream commit 36647b206c014a0bf3ab17bc88f2c840eefd796c ]
 
-Since commit 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing
-the header in ip6gre_header"), ip6gre_header() pushes the outer IPv6
-header and the GRE header, t->hlen + sizeof(struct ipv6hdr) bytes, but
-it still returns t->hlen. packet_snd() copies the user's payload at the
-offset dev_hard_header() returns, so an AF_PACKET SOCK_DGRAM send on an
-ip6gre device with header_ops (remote any) writes the payload over the
-outer IPv6 header and leaves the last 40 bytes of the packet
-uninitialized. A packet tap on the device then copies those bytes to
-user space:
+Eric points out that we should make sure that ring index updates
+are wrapped in the appropriate READ_ONCE/WRITE_ONCE macros.
 
-  BUG: KMSAN: kernel-infoleak in _copy_to_iter (lib/iov_iter.c:197)
-   _copy_to_iter (lib/iov_iter.c:197)
-   __skb_datagram_iter (net/core/datagram.c:402)
-   packet_recvmsg (net/packet/af_packet.c:3573)
-   sock_recvmsg (net/socket.c:1176)
-   __sys_recvfrom (net/socket.c:2333)
-  Uninit was created at:
-   __alloc_skb (net/core/skbuff.c:716)
-   alloc_skb_with_frags (net/core/skbuff.c:6940)
-   sock_alloc_send_pskb (net/core/sock.c:3096)
-   packet_sendmsg (net/packet/af_packet.c:3023 af_packet.c:3209)
-  Bytes 68-107 of 108 are uninitialized
-
-Return the length that was pushed, as ipgre_header() does. With the
-payload in place, the tap also shows that ip6gre_header() never sets
-payload_len, so set it as well.
-
-Fixes: 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing the header in ip6gre_header")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/d44228785f9c0173d8671caa36b9c551075e2c8c.1795755931.git.kyuwoncho18@gmail.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Suggested-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Jesse Brandeburg <jesse.brandeburg@intel.com>
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: bde171e8b8ed ("bnxt_en: Acknowledge the NQ before completing NAPI")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_gre.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c     | 6 +++---
+ drivers/net/ethernet/broadcom/bnxt/bnxt.h     | 9 ++++-----
+ drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c | 6 +++---
+ 3 files changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 96e36f9e70014..5f443a21a70db 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1413,6 +1413,7 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 	ip6_flow_hdr(ipv6h, 0, ip6_make_flowlabel(dev_net(dev), skb,
- 						  t->fl.u.ip6.flowlabel,
- 						  true, &t->fl.u.ip6));
-+	ipv6h->payload_len = htons(t->hlen + len);
- 	ipv6h->hop_limit = t->parms.hop_limit;
- 	ipv6h->nexthdr = NEXTHDR_GRE;
- 	ipv6h->saddr = t->parms.laddr;
-@@ -1431,9 +1432,9 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 	if (daddr)
- 		memcpy(&ipv6h->daddr, daddr, sizeof(struct in6_addr));
- 	if (!ipv6_addr_any(&ipv6h->daddr))
--		return t->hlen;
-+		return needed;
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 7be9ec608872e..e7fc27bf8b85e 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -510,7 +510,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		prod = NEXT_TX(prod);
+ 		tx_push->doorbell =
+ 			cpu_to_le32(DB_KEY_TX_PUSH | DB_LONG_TX_PUSH | prod);
+-		txr->tx_prod = prod;
++		WRITE_ONCE(txr->tx_prod, prod);
  
--	return -t->hlen;
-+	return -needed;
+ 		tx_buf->is_push = 1;
+ 		netdev_tx_sent_queue(txq, skb->len);
+@@ -610,7 +610,7 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	wmb();
+ 
+ 	prod = NEXT_TX(prod);
+-	txr->tx_prod = prod;
++	WRITE_ONCE(txr->tx_prod, prod);
+ 
+ 	if (!netdev_xmit_more() || netif_xmit_stopped(txq))
+ 		bnxt_txr_db_kick(bp, txr, prod);
+@@ -714,7 +714,7 @@ static void bnxt_tx_int(struct bnxt *bp, struct bnxt_napi *bnapi, int nr_pkts)
+ 		dev_kfree_skb_any(skb);
+ 	}
+ 
+-	txr->tx_cons = cons;
++	WRITE_ONCE(txr->tx_cons, cons);
+ 
+ 	__netif_txq_completed_wake(txq, nr_pkts, tx_bytes,
+ 				   bnxt_tx_avail(bp, txr), bp->tx_wake_thresh,
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+index 86d8d837fb10f..8446050acd621 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
+@@ -2236,13 +2236,12 @@ struct bnxt {
+ #define SFF_MODULE_ID_QSFP28			0x11
+ #define BNXT_MAX_PHY_I2C_RESP_SIZE		64
+ 
+-static inline u32 bnxt_tx_avail(struct bnxt *bp, struct bnxt_tx_ring_info *txr)
++static inline u32 bnxt_tx_avail(struct bnxt *bp,
++				const struct bnxt_tx_ring_info *txr)
+ {
+-	/* Tell compiler to fetch tx indices from memory. */
+-	barrier();
++	u32 used = READ_ONCE(txr->tx_prod) - READ_ONCE(txr->tx_cons);
+ 
+-	return bp->tx_ring_size -
+-		((txr->tx_prod - txr->tx_cons) & bp->tx_ring_mask);
++	return bp->tx_ring_size - (used & bp->tx_ring_mask);
  }
  
- static const struct header_ops ip6gre_header_ops = {
+ static inline void bnxt_writeq(struct bnxt *bp, u64 val,
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c
+index 45d55aa3c730e..f7d65ee8eaacb 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_xdp.c
+@@ -64,7 +64,7 @@ struct bnxt_sw_tx_bd *bnxt_xmit_bd(struct bnxt *bp,
+ 		int frag_len;
+ 
+ 		prod = NEXT_TX(prod);
+-		txr->tx_prod = prod;
++		WRITE_ONCE(txr->tx_prod, prod);
+ 
+ 		/* first fill up the first buffer */
+ 		frag_tx_buf = &txr->tx_buf_ring[prod];
+@@ -94,7 +94,7 @@ struct bnxt_sw_tx_bd *bnxt_xmit_bd(struct bnxt *bp,
+ 	/* Sync TX BD */
+ 	wmb();
+ 	prod = NEXT_TX(prod);
+-	txr->tx_prod = prod;
++	WRITE_ONCE(txr->tx_prod, prod);
+ 
+ 	return tx_buf;
+ }
+@@ -161,7 +161,7 @@ void bnxt_tx_int_xdp(struct bnxt *bp, struct bnxt_napi *bnapi, int nr_pkts)
+ 		}
+ 		tx_cons = NEXT_TX(tx_cons);
+ 	}
+-	txr->tx_cons = tx_cons;
++	WRITE_ONCE(txr->tx_cons, tx_cons);
+ 	if (rx_doorbell_needed) {
+ 		tx_buf = &txr->tx_buf_ring[last_tx_cons];
+ 		bnxt_db_write(bp, &rxr->rx_db, tx_buf->rx_prod);
 -- 
 2.53.0
 
