@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443856;
-	b=hfeI7w0gvws5iNg5z8OQ2NDxsXumEA+p1yxPAgx2nsEE8naqfaGoP/VjdzXmuh5ptFeq
-	 fubCIdkp6reHiyWa0sLi3SburzMXVx4Z7KnZhlAVXa/VJS5mN5Ml4YzToky1iVGxGfDnQ
-	 eHQtWqHf0HvTc4uWKQQfvhEpD9/eM8vFquNTmylDAUrba3Dnk2iQ3UzK3ilXtpniC9odm
-	 RSyOybNKjio7Y6zhMZgxjSzpZx91XGim7zzegM97Iq0l6gRfIDWJpTJ3TUXVQ0+O6lfVJ
-	 skglVo5Pysis6X0YRXyu78KeHDhXEBiHiU9xj0OwVnmczkUihT1afB4wBEq15bKH36A==
+	t=1797443859;
+	b=uGTyZiSf1pcNCd4CFwbaTm9NIe8KzER0N6vWjnCFcwBhpHqCPt5yEYrCE72kn2eDyVwo
+	 41KsY4KLO1KytQzsH6P9+sJD17FD4Ph6xazIXM6/nfu+vpqLlSLwkLxoqPSRLn031SIs4
+	 Yc6Bmcd/kcaAhi0jbufgFf/ETnmGlyT4whvpMAJ3o3aOPzGFajK3saF7I2XaJxoLm0dZe
+	 pTbJLood1HqZUIJIW/dn4VTWqn2YgHgceWJ9dsnrJ37B3Lc5zvCJTrGNImSXkXbypjhna
+	 fPU3hhOlvZNfxcviKz6NhJ9eVlLJxDGK8mPDNVPEypzkGH60ufs445adG+ytWx1NqIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5iyuEjnjhoKCSMoyaSmCOjxeZZrNXMFUsvRdSRHgtUQ=;
-	b=ijtBgFAyTWjPapVJD221Ws5oxFj8PQDVtr28LKfXpkjXVYjZ8wIMFkM3AZJQeK8+8NFy
-	 lW1SAyRqVKI+S+R8gmDfkgR/Ww3ZKK5voRnQpH4bDpkmho18gVjSAqcCl84R4+CySCLD+
-	 XMxLklETWSipQaHLhC/9qVEUAVoQyPWKgswjJX+fsAgtEwIVulHf7ztpCW2+FvYZ68wXH
-	 pdkM5rnaY4tXkSn0tLCBHWXXMzts703QyrOCVVP32DW/w4Ky3Pgqo7BTKGJPIBrlCdY4t
-	 f3/P+Yy6YtJn6SAPWdH/8FO5UL5Xg9tULHTgkBFUQroN0iROtsuXda+KsUBno81+OEQ==
+	bh=CMYcRyHDp/3iTP2abxtPapQMFFxlADFlbOflpTrZov4=;
+	b=IEsffKZROdKBFlfWLxOI97Taq1KyyQ4yLYnSpuPyIzBkDPCteb1zTQQwEPmRmFGpbw6C
+	 R1M8nDppjFoPAga/f6/GB/C26rrF0W28a9CfFtvk5Fc1Lj37IruxCm+VHSwlfWDAwGhD4
+	 9sVV9Tqxrfq/OYJuy4Ts01yCSozE0XXCcsVLOz6NtRffjVKQegB+F8PHt+4Xh4VJT84oL
+	 f6+Xoi96loTQo2j2TuhrdTsT7LEy2bapIJTAzEB0gz3bdivbRl8EcV/6Js31f+tpwf4q5
+	 0OybOr0G5mDMTVk3PX0usYd/t14jnTpUYZo4Va6kuCWyuaA1MV0eQ19B1oiB9BvyP5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gw4wVtq9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V8iUtOjz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF163606A680;
-	Wed, 16 Dec 2026 17:57:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835C9606A339;
+	Wed, 16 Dec 2026 17:57:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gw4wVtq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B431F00936;
-	Wed, 16 Dec 2026 17:57:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V8iUtOjz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9DB81F01566;
+	Wed, 16 Dec 2026 17:57:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443856;
-	bh=5iyuEjnjhoKCSMoyaSmCOjxeZZrNXMFUsvRdSRHgtUQ=;
+	s=korg; t=1797443859;
+	bh=CMYcRyHDp/3iTP2abxtPapQMFFxlADFlbOflpTrZov4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gw4wVtq9sBIpHDX8LgG8ag6CE3HLZf9BzrdTmRn06KyWE3dG3DZIS7UAgMLGf+EmT
-	 Vu9MWfh30Y46wd6Thr5Ylj7zC7zIPD3+GxOlUfoKcUDGnOnOcmFWrRiQQja4ozmILU
-	 n3t3TDJ8ftTSIzsP0VbegKbInacWEMcQ6iMCzadc=
+	b=V8iUtOjzaxVq8CyX6GediIS8s7l0/McT6akAHEHN/z82IDk0KRfAKa0sNfqyo6fg7
+	 TwY+l5WHcSksT4JUYJVYzixy3Ght7wkFD9h6h2XZ1efU7dMwXVRtAOISPLLDY9P9lZ
+	 b7ocw1CF3JXpC4ofxiUvRq6Aagdw4iRZMug6/IBA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ye Weihua <yeweihua4@huawei.com>,
+	Arthur Husband <artmoty@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 536/631] ASoC: fsl_easrc: fix lock leak in release_context()
-Date: Wed, 16 Dec 2026 15:51:52 +0100
-Message-ID: <20261216145308.447910138@linuxfoundation.org>
+Subject: [PATCH 6.6 537/631] Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"
+Date: Wed, 16 Dec 2026 15:51:53 +0100
+Message-ID: <20261216145308.475747402@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,61 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ye Weihua <yeweihua4@huawei.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-The 6.6.y backport of the upstream context ownership fix converted
-upstream's guard(spinlock_irqsave) to manual
-spin_lock_irqsave()/spin_unlock_irqrestore() locking, but the new
-"context is not owned" early return returns with easrc->lock still held:
+[ Upstream commit 6b28e0e7a07353544de517c2c06357260637a6df ]
 
-	if (easrc->pair[ctx->index] != ctx)
-		return;
+This reverts commit 105c42566a550e2d05fc14f763216a8765ee5d0e.
 
-This is precisely the ownership check the commit promises to support, so
-when it is taken the lock is never released and the local CPU keeps IRQs
-disabled; the next easrc lock user deadlocks.
+The 32-bit quirk was incorrectly applied to JMicron JMicron JMB582/JMB585,
+but it turns out that the root cause was actually a problem with BIOS
+configuration of PCIe root ports, enabling a features that causes problems
+with 64-bit DMA.
 
-Guard the whole function with guard(spinlock_irqsave), as upstream does,
-so every return path releases the lock.  This is a 6.6.y-only fix;
-mainline uses guard() and is not affected.
+This problem has now been fixed in commit 4fde44822512 ("x86/PCI: Disable
+enhanced atomics on AMD NBIO 7.7 and 7.11").
 
-Fixes: a8da2b929a20 ("ASoC: fsl_easrc: fix context ownership on repeated hw_params")
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+Since the real root cause has now been fixed, we can revert this incorrect
+quirk.
+
+Cc: Arthur Husband <artmoty@gmail.com>
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Link: https://lore.kernel.org/r/20260908190600.226485-3-mario.limonciello@amd.com
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+[ sashal: Reverted the JMicron JMB582/JMB585 DMA quirk by reverse-applying the original addition to the flat ahci_pci_tbl layout instead of the upstream block-style table. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_easrc.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/ata/ahci.c | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index 9fc67b1e79f04..9a0febbddcda2 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1343,7 +1343,6 @@ static int fsl_easrc_request_context(int channels, struct fsl_asrc_pair *ctx)
-  */
- static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- {
--	unsigned long lock_flags;
- 	struct fsl_asrc *easrc;
+diff --git a/drivers/ata/ahci.c b/drivers/ata/ahci.c
+index 1a4468a2d02e3..faf6f0996056a 100644
+--- a/drivers/ata/ahci.c
++++ b/drivers/ata/ahci.c
+@@ -60,7 +60,6 @@ enum board_ids {
+ 	/* board IDs for specific chipsets in alphabetical order */
+ 	board_ahci_al,
+ 	board_ahci_avn,
+-	board_ahci_jmb585,
+ 	board_ahci_mcp65,
+ 	board_ahci_mcp77,
+ 	board_ahci_mcp89,
+@@ -200,15 +199,6 @@ static const struct ata_port_info ahci_port_info[] = {
+ 		.udma_mask	= ATA_UDMA6,
+ 		.port_ops	= &ahci_avn_ops,
+ 	},
+-	/* JMicron JMB582/585: 64-bit DMA is broken, force 32-bit */
+-	[board_ahci_jmb585] = {
+-		AHCI_HFLAGS	(AHCI_HFLAG_IGN_IRQ_IF_ERR |
+-				 AHCI_HFLAG_32BIT_ONLY),
+-		.flags		= AHCI_FLAG_COMMON,
+-		.pio_mask	= ATA_PIO4,
+-		.udma_mask	= ATA_UDMA6,
+-		.port_ops	= &ahci_ops,
+-	},
+ 	[board_ahci_mcp65] = {
+ 		AHCI_HFLAGS	(AHCI_HFLAG_NO_FPDMA_AA | AHCI_HFLAG_NO_PMP |
+ 				 AHCI_HFLAG_YES_NCQ),
+@@ -442,10 +432,6 @@ static const struct pci_device_id ahci_pci_tbl[] = {
+ 	/* Elkhart Lake IDs 0x4b60 & 0x4b62 https://sata-io.org/product/8803 not tested yet */
+ 	{ PCI_VDEVICE(INTEL, 0x4b63), board_ahci_low_power }, /* Elkhart Lake AHCI */
  
- 	if (!ctx)
-@@ -1351,7 +1350,7 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- 
- 	easrc = ctx->asrc;
- 
--	spin_lock_irqsave(&easrc->lock, lock_flags);
-+	guard(spinlock_irqsave)(&easrc->lock);
- 
- 	/* Nothing to release if the context is not owned by @ctx */
- 	if (easrc->pair[ctx->index] != ctx)
-@@ -1361,8 +1360,6 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- 
- 	easrc->channel_avail += ctx->channels;
- 	easrc->pair[ctx->index] = NULL;
+-	/* JMicron JMB582/585: force 32-bit DMA (broken 64-bit implementation) */
+-	{ PCI_VDEVICE(JMICRON, 0x0582), board_ahci_jmb585 },
+-	{ PCI_VDEVICE(JMICRON, 0x0585), board_ahci_jmb585 },
 -
--	spin_unlock_irqrestore(&easrc->lock, lock_flags);
- }
- 
- /*
+ 	/* JMicron 360/1/3/5/6, match class to avoid IDE function */
+ 	{ PCI_VENDOR_ID_JMICRON, PCI_ANY_ID, PCI_ANY_ID, PCI_ANY_ID,
+ 	  PCI_CLASS_STORAGE_SATA_AHCI, 0xffffff, board_ahci_ign_iferr },
 -- 
 2.53.0
 
