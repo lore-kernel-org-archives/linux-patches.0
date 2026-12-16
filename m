@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432977;
-	b=Bdv3AETSfYREbkRYpkxwpcp/XfeGVWyLOLZV2bzGZ+8Bs1bwxrIgNcVAY93n/UxuWcHI
-	 1koa7T89ruf3f7ABZ42+d5wi7p7Y47qwNeiu19rPTUIm2mGzGERHQmNMeIjEZJ+F7KW9z
-	 3W17LNN0c8lfm7dsBiDC/kA9xVnViL/cerujnpPBsa6tQXf6cLTiCP1/9x/lOejVkUSSR
-	 J3Ls922fpQB5bKEhPEPXlruCsmBjd5rG+6emW42Pyz3qEDacPeVMD19LaMMa6Z1EbPgCJ
-	 IkBFixnHBZ5B9yg74l6uFl/0XZO6wSU9n83u+diWq9i2407uMebkeUCHB3YEx7ue1bA==
+	t=1797432980;
+	b=rmaFQembNTak74bhgZ9Fm46NOqFOByKRVHaL6j7NEhoc3fjuG8JoTVaYbqU8Pf872fFV
+	 C5z3lcvzynPXFzI9KlxNhaNWctqYr1eB6RAWzxsOC9HSHOCZrIYVm60DWJ/gU88UD1tOZ
+	 vnk0DQ4xW/Kdd86t6HBncTPkYmTUdJ1nw32XnA2u6PYaGB/N5dmlAhQr7ZFzOOriVijzM
+	 aTYE0mxWhAZpEZiJTaOgHC9/rbyAYb6k2zfDrUMy6uH0E1bOCY/g+Yav+fuZ9HPJZ6rh3
+	 h3uBFRBvm8PJu1lqd41uqap5ZWn/AA33E98Q4TL9YvTcvsW4vqxzelNbzBWZNfAzuKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cGbsshm4mYoYzcg+4aBKht20FJVSehOB++D5J8xJn7E=;
-	b=uxlXZUFq+Kaa7qTAT/mHETCHQsOBZwLYaHiBd1AFLkLvzgm9HGNXsMZUQ28p4CICrwn+
-	 ns624fzOq/tWY1RDJjetKcbCiVBNU8IvohllgMfzRGFuzKO/QzzXuqUZ2vRpC7zR7K/ON
-	 C8CilS1R573fyLYU9PuMdFPepypAKuTH1p9j94/vCVHAd3TUPWj096JDKz0KLS1ldGz+Y
-	 Wcf1tfp9hnvQa0oYsSMliOoa+yotu5H1aWkPT8StiFBbAhcpC1aTBRqwJFg1jufgIDd+3
-	 y0m3sAYXml6Lx2xZqQWxo8gKR9OA+fWfXs3Dgfme+l3c4vTQnwLCadhiSSffORyZkjQ==
+	bh=TIYpSL8/3oLQn6O/83+e2tVJozNI49SCviEdSPecJ3s=;
+	b=WNaquaI864u8BY4AvNwctN6QrJtb/FUiJAFlgt+2i2W0ygAShkjaDHIp9RiSliG6roe5
+	 9TKaUiQA2dtE5gYfUWWYTtz9mp69QA97VmihNn+eWMWFMFvhVF8f/Vg0gln2rSgZ8v64e
+	 oe5Ux982Jq8lhIYC5dBjrdiDLOhDDMi0yDfncfQBfzvQBw5c+DMH2GN5Qwb2tTwQdt7T6
+	 uchCHQPAq5ONs32vy9sHZpuR/t1tgOfl1p/liTpBjZFDsPCE7d8K+u77OpeiJQvtsv5zJ
+	 TJ0dPEV23yXnkfTirUO1ybVPb6rDoGoBhSFEPwPL2Y1snk9AglQdGgK6T5yAM6nmrCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W2l1DOxk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U/9FkLoo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A47606A33D;
-	Wed, 16 Dec 2026 14:56:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A0606A324;
+	Wed, 16 Dec 2026 14:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W2l1DOxk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD95B1F0156C;
-	Wed, 16 Dec 2026 14:56:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U/9FkLoo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B4D1F00936;
+	Wed, 16 Dec 2026 14:56:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432977;
-	bh=cGbsshm4mYoYzcg+4aBKht20FJVSehOB++D5J8xJn7E=;
+	s=korg; t=1797432980;
+	bh=TIYpSL8/3oLQn6O/83+e2tVJozNI49SCviEdSPecJ3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W2l1DOxkWw/QOahNI3KXHm4fI5iLHDzYhPFl0pq8bwJDxHlM277o4gKCFqQgFXSMM
-	 CUlqH7fDq6sGc28rd2M8fEbvfwS6X9GGrEOpueNi0+j12DgJTqdB4afCHMkMnC/EiS
-	 Lau3JYVUO8cwo6AVrWvNbqLSWKtbjedgHW4YgIbA=
+	b=U/9FkLootwQphub05U5xNw3CSW3hjME3roeqReAoRC6glN2W9rq0d4gEYg5KJ+R1z
+	 u8UeZI1rT2sY8ftv1NNytIjaMG0wLHJu8rXN+Zr1kQGpK/6FW84GnB4glBSLB2xAzV
+	 BiEQ71h+/AQVJRtAdd7APyKeUE3Xk7nDoH+AHhss=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Liyin Zhang <liyin.zhang.cn@windriver.com>,
-	Srikanth Boyapally <srikanth.boyapally@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0042/1124] spi: spi-zynqmp-gqspi: Initialize padding in partial TX FIFO words
-Date: Wed, 16 Dec 2026 15:36:23 +0100
-Message-ID: <20261216145343.742013706@linuxfoundation.org>
+Subject: [PATCH 7.3 0043/1124] xhci: check for halted host before accessing virt devices in xhci_check_args()
+Date: Wed, 16 Dec 2026 15:36:24 +0100
+Message-ID: <20261216145343.764901658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,47 +67,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Liyin Zhang <liyin.zhang.cn@windriver.com>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit f1fcf7e295c6355ea54f186272ca113a7b14a7d3 ]
+[ Upstream commit 7d692f99a9e918867c6d8b273608ef426fd715c2 ]
 
-The TX FIFO takes 32-bit writes. When fewer than four bytes remain,
-zynqmp_qspi_filltxfifo() copies only those bytes into the last word.
-The remaining bytes can contain stale data from a previous iteration
-or be uninitialized if this is the first word.
+xhci_resume() may halt and reset xHC. It then frees all virt devices
+without holding xhci->lock, before the host is reinitialized and
+started again.
 
-Initialize the partial word to 0xff before copying the payload. Add
-the remaining byte count to count before clearing bytes_to_transfer,
-so the final bytes are included in the accounting.
+xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
+for a halted host after it has dereferenced the virt device.
 
-Fixes: 2530b3df4326 ("spi: spi-zynqmp-gqspi: Resolved slab-out-of-bounds bug")
-Signed-off-by: Liyin Zhang <liyin.zhang.cn@windriver.com>
-Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
-Link: https://patch.msgid.link/20261125-zynqmp_padding-v1-1-bc0f925fb898@amd.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+If an URB is submitted while the virt devices are freed, this can lead
+to a NULL pointer dereference, or a use-after-free of a virt device
+whose rings and contexts were already freed.
+
+This is possible during runtime resume. Userspace can allow a device
+opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
+still submit URBs to it.
+
+Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
+set under xhci->lock by xhci_halt() before the virt devices are freed,
+and cleared only when xhci_start() starts the host again.
+
+Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-3-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-zynqmp-gqspi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/host/xhci.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/spi/spi-zynqmp-gqspi.c b/drivers/spi/spi-zynqmp-gqspi.c
-index 15e9d3ef8839d..3d4d61dc7e243 100644
---- a/drivers/spi/spi-zynqmp-gqspi.c
-+++ b/drivers/spi/spi-zynqmp-gqspi.c
-@@ -624,11 +624,12 @@ static void zynqmp_qspi_filltxfifo(struct zynqmp_qspi *xqspi, int size)
- 			xqspi->bytes_to_transfer -= 4;
- 			count += 4;
- 		} else {
-+			intermediate = 0xFFFFFFFF;
- 			memcpy(&intermediate, xqspi->txbuf,
- 			       xqspi->bytes_to_transfer);
- 			xqspi->txbuf += xqspi->bytes_to_transfer;
--			xqspi->bytes_to_transfer = 0;
- 			count += xqspi->bytes_to_transfer;
-+			xqspi->bytes_to_transfer = 0;
- 		}
- 		zynqmp_gqspi_write(xqspi, GQSPI_TXD_OFST, intermediate);
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index c5000b82b1078..74b2626cad1f8 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1514,6 +1514,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
  	}
+ 
+ 	xhci = hcd_to_xhci(hcd);
++
++	/*
++	 * Check halted before touching virt devices. Resume halts the host and
++	 * frees all virt devices without xhci->lock if it needs to be reset.
++	 */
++	if (xhci->xhc_state & XHCI_STATE_HALTED)
++		return -ENODEV;
++
+ 	if (check_virt_dev) {
+ 		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
+ 			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
+@@ -1529,9 +1537,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+ 		}
+ 	}
+ 
+-	if (xhci->xhc_state & XHCI_STATE_HALTED)
+-		return -ENODEV;
+-
+ 	return 1;
+ }
+ 
+@@ -4127,7 +4132,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	if (ret <= 0 && ret != -ENODEV)
+ 		return;
+ 
++	/* Halted host returns -ENODEV before virt device is checked */
++	if (!udev->slot_id || !xhci->devs[udev->slot_id])
++		return;
++
+ 	virt_dev = xhci->devs[udev->slot_id];
++	if (virt_dev->udev != udev)
++		return;
++
+ 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
+ 	trace_xhci_free_dev(slot_ctx);
+ 
 -- 
 2.53.0
 
