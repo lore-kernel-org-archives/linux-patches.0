@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432922;
-	b=NxwwbjQkqFwB9UJmmk85jjVr4TD2Adxyn8ZMJMvtboa0KXZUdQxs65o8fNQsAnmbV1WS
-	 LAmXcONRw+xTefcgIxTtZ68BfTGP+d3LN5TEbKUZfma/g266eEtvVkOHevfBo2b4me+T4
-	 D0Ig+tvwMbI8Pwq3/q92VYgPmQxMiGL3t2vrt6YAr9xUgEUFALK6WQO0qOAjXsNrEaUr5
-	 ADSlSze+u+aPT5fimb2dCecIYGZsCb0+snnhAKiaiXa8v1ZzV+O/mKPzN6r/piV0BuD7J
-	 iWcqH6Ucek8vIxmUVj7OWlTE1YxFrcVlY0qzGhH6E5NJ3hCeM5+1686hAM2VgesFtuw==
+	t=1797432925;
+	b=XwVS8oE4jLFvS0sfh/eOpU+eAeEI0yuzjMCIg20RHW3H85l8Wu6tOo4fhhBcW0RlbcOe
+	 K57SkMo4TPOd7DygvAjv3nOGXwZChmsJbVsPkIv2PZMPX5U2FzzpuHMEdkW2SQq5zJprj
+	 Ei8IHFhYePWVohTsxBIubrfkItgS+ME29zB2mo/JZHCSWLtt5W1bG7jH4lp2onDlzuXW8
+	 nsEkxEZgm2hFKeNVaa3oZu/frxg7Z21AfDxAKKiZpITauZNiFmQ2z7Ff9PLbVzAIW3wBf
+	 FIswklzVSbMpTAfGHr95uPJEaz5xROphRrXupCwTs7HdonnccJW6IGliu2d3TI9+k0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SNNiSA4xSTfQghKooTmZj1t02deiD6SLI1YUxhd8tGQ=;
-	b=Q4HDGNFkG/QLDF+Y5QinI2tKSS4II4BNKwgqG6MGg/XmKeahboHAYY8tlaSGd8qz8cx0
-	 CJn7ele0CH7G7F6LarqfEqbZ1EG6le+EMLYd8Em9SNSpRERzmYUXBR6yrJrfhDJnnRhBn
-	 BYc1IIyhkuxR7F7ibs+x0JuwJWgS8piilEw3z93jRThC6z6qwSzJZSH9dPsg2j3RFuvBS
-	 EtYvMHopIshR4t9qsy9IW40NW1BqHdEKNTo+HaFesfd1aCQG0DM6DKBkRWpZ+n88ZENUy
-	 uSawyasc5TsnnRsHswukADFquEGG9EY1EEEvLyu2yNqpGst9wXKE1n+oZ8+DpsWE5eA==
+	bh=ejwSKBZO5hkul7Jc5VRLhQ7Q+LVZUGUx3IOBghGYYEg=;
+	b=MEm0mq8+trSKAJmjCzMI8jAkhY8YJvcbBWI1TqeVPjZkClYvSq+RNQAmD4Pa6lDBY9Bq
+	 cPZxB4forh0iPllpd8OnE7Xm2Wt2QE3r7E1WD7TFA0mW6ic+8kDt8IUai/t4GFuYu55Oo
+	 2bnbxXiaho17U2K4mWi7KFkyuLoFiAPlEQ/xlzzQDP1wyg8HmSYhHSymirpjxVKpi4C3O
+	 oTNbSxnq5jmZjRGqveCO6YH9VaG2FYW8CHBdmhI/s4syG6d0rDMg7g2Vvu6VNAUEFzf1E
+	 Ldw2NnEV1UhwYMRC8v9W+sOOI72h+S85J1+sng23/kQmAqyWiBoLNolJcwIHY5Nr7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n3vAOlBB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxlO6Esy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902D1606A31D;
-	Wed, 16 Dec 2026 14:55:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E0D606A31D;
+	Wed, 16 Dec 2026 14:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n3vAOlBB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B781F00936;
-	Wed, 16 Dec 2026 14:55:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxlO6Esy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DBF11F00936;
+	Wed, 16 Dec 2026 14:55:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432922;
-	bh=SNNiSA4xSTfQghKooTmZj1t02deiD6SLI1YUxhd8tGQ=;
+	s=korg; t=1797432924;
+	bh=ejwSKBZO5hkul7Jc5VRLhQ7Q+LVZUGUx3IOBghGYYEg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n3vAOlBBsbpRecEIu1hYf7gxYJaoLKe/qGdnHzpZdLReMMzMlvv6ofSUpXCCoSVxn
-	 agcp2eEHakxAuy6jT4QYKjmhlK6qGnesJftvdq2+wHH8D6CX1z3PBTl0DYXeexJoSY
-	 HvWEIOPzxLfcIHIL4hMX+r+x+7QVMjLsT1SccbWo=
+	b=YxlO6EsyZ25WdFi5hLZK4IjifxImiFSbyk1UNT5k+o7wk+aIRXOsK3OB4S55KP00a
+	 9Th0P9JoVCDeGux7pGga/w3oH0aCOCf27TpAPshnlmkMvBjynq/8ZQlcQ9aDDcdA73
+	 LgfyLQBK9VeosNa0ITP4cfBkZGQlUsOg/Ez9ygy4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mahima Bhattaram <mbhattar@qti.qualcomm.com>,
-	Pankaj Patil <pankaj.patil@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+	Michael Strauss <michael.strauss@amd.com>,
+	Ovidiu Bunea <ovidiu.bunea@amd.com>,
+	Roman Li <roman.li@amd.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0022/1124] arm64: dts: qcom: glymur: Fix fastrpc compute-cb reg values for cdsp
-Date: Wed, 16 Dec 2026 15:36:03 +0100
-Message-ID: <20261216145343.260582925@linuxfoundation.org>
+Subject: [PATCH 7.3 0005/1124] drm/amd/display: Add support for more PSP footer sizes
+Date: Wed, 16 Dec 2026 15:35:46 +0100
+Message-ID: <20261216145342.850901612@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,72 +71,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+From: Ovidiu Bunea <ovidiu.bunea@amd.com>
 
-[ Upstream commit 59cfafdd42611fe446c400e692814f8acaed8021 ]
+commit 69a040c424309f8c18cbb8009c4ca0536af58611 upstream.
 
-The reg value of a compute-cb node must match the SID (the lower
-nibble of its IOMMU stream ID) it is associated with. In the cdsp
-fastrpc node, compute-cb@10, compute-cb@11 and compute-cb@12 were
-mistakenly given reg values of 10, 11 and 12 instead of 0xc, 0xd and
-0xe, which don't match their SIDs and leads to SMMU translation errors.
-Fix the reg values, and rename the nodes accordingly.
+[why & how]
+PSP footer size may be as big as 1932 bytes.
 
-Fixes: cd1d174c75f7 ("arm64: dts: qcom: glymur: Add ADSP and CDSP for Glymur SoC")
-Co-developed-by: Mahima Bhattaram <mbhattar@qti.qualcomm.com>
-Signed-off-by: Mahima Bhattaram <mbhattar@qti.qualcomm.com>
-Reviewed-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261016-glymur-dtfix-v5-2-f56a8b94b4a9@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Add a check for this size so that the DMUB FW meta can
+be properly located.
+
+Cc: Michael Strauss <michael.strauss@amd.com>
+Signed-off-by: Ovidiu Bunea <ovidiu.bunea@amd.com>
+Signed-off-by: Roman Li <roman.li@amd.com>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Tested-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit a6836fcbb5b22968019256025321d655b78bc49c)
+(cherry picked from commit 69a040c424309f8c18cbb8009c4ca0536af58611)
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+[ sashal: add the upstream commit tag ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/boot/dts/qcom/glymur.dtsi | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/display/dmub/dmub_srv.h   |  2 +
+ .../gpu/drm/amd/display/dmub/src/dmub_srv.c   | 41 ++++++++++++-------
+ 2 files changed, 29 insertions(+), 14 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 128739cf696fe..c52101558c1f3 100644
---- a/arch/arm64/boot/dts/qcom/glymur.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
-@@ -8140,9 +8140,9 @@ compute-cb@8 {
+diff --git a/drivers/gpu/drm/amd/display/dmub/dmub_srv.h b/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
+index d8a18cd97811c..985501910af78 100644
+--- a/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
++++ b/drivers/gpu/drm/amd/display/dmub/dmub_srv.h
+@@ -75,6 +75,8 @@
  
- 					/* note: compute-cb@9 is secure */
+ #define PSP_HEADER_BYTES_256 0x100 // 256 bytes
+ #define PSP_FOOTER_BYTES_256 0x100 // 256 bytes
++#define PSP_FOOTER_BYTES_512 0x200 // 512 bytes
++#define PSP_FOOTER_BYTES_1932 0x78C // 1932 bytes
  
--					compute-cb@10 {
-+					compute-cb@c {
- 						compatible = "qcom,fastrpc-compute-cb";
--						reg = <10>;
-+						reg = <0xc>;
+ /* Forward declarations */
+ struct dmub_srv;
+diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+index 204375f1eff86..f46d0480a1ba4 100644
+--- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
++++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
+@@ -173,30 +173,43 @@ dmub_srv_get_fw_meta_info_from_raw_fw(struct dmub_srv_fw_meta_info_params *param
+ 	uint32_t inst_const_size_temp = params->inst_const_size;
  
- 						iommus = <&apps_smmu 0x240c 0x440>,
- 							 <&apps_smmu 0x196c 0x0>,
-@@ -8150,9 +8150,9 @@ compute-cb@10 {
- 						dma-coherent;
- 					};
+ 	/* First try custom psp footer size, if present */
+-	if (params->custom_psp_footer_size) {
+-		params->inst_const_size -= params->custom_psp_footer_size;
++	if (params->custom_psp_footer_size && inst_const_size_temp > params->custom_psp_footer_size) {
++		params->inst_const_size = inst_const_size_temp - params->custom_psp_footer_size;
+ 		fw_info = dmub_get_fw_meta_info(params);
+ 		if (fw_info) {
+ 			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
+ 			return DMUB_STATUS_OK;
+ 		}
+-		params->inst_const_size = inst_const_size_temp;
+ 	}
  
--					compute-cb@11 {
-+					compute-cb@d {
- 						compatible = "qcom,fastrpc-compute-cb";
--						reg = <11>;
-+						reg = <0xd>;
+ 	/* Try 256-byte psp footer size */
+-	params->inst_const_size -= PSP_FOOTER_BYTES_256;
+-	fw_info = dmub_get_fw_meta_info(params);
+-	if (fw_info) {
+-		memcpy(fw_info_out, fw_info, sizeof(*fw_info));
+-		return DMUB_STATUS_OK;
++	if (inst_const_size_temp > PSP_FOOTER_BYTES_256) {
++		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_256;
++		fw_info = dmub_get_fw_meta_info(params);
++		if (fw_info) {
++			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
++			return DMUB_STATUS_OK;
++		}
+ 	}
  
- 						iommus = <&apps_smmu 0x240d 0x440>,
- 							 <&apps_smmu 0x196d 0x0>,
-@@ -8160,9 +8160,9 @@ compute-cb@11 {
- 						dma-coherent;
- 					};
+-	/* Try 512-byte psp footer size - final attempt */
+-	params->inst_const_size -= PSP_FOOTER_BYTES_256; // 256 bytes already subtracted, subtract 256 again
+-	fw_info = dmub_get_fw_meta_info(params);
+-	if (fw_info) {
+-		memcpy(fw_info_out, fw_info, sizeof(*fw_info));
+-		return DMUB_STATUS_OK;
++	/* Try 512-byte psp footer size */
++	if (inst_const_size_temp > PSP_FOOTER_BYTES_512) {
++		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_512;
++		fw_info = dmub_get_fw_meta_info(params);
++		if (fw_info) {
++			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
++			return DMUB_STATUS_OK;
++		}
++	}
++
++	/* Try 1932-byte psp footer size */
++	if (inst_const_size_temp > PSP_FOOTER_BYTES_1932) {
++		params->inst_const_size = inst_const_size_temp - PSP_FOOTER_BYTES_1932;
++		fw_info = dmub_get_fw_meta_info(params);
++		if (fw_info) {
++			memcpy(fw_info_out, fw_info, sizeof(*fw_info));
++			return DMUB_STATUS_OK;
++		}
+ 	}
  
--					compute-cb@12 {
-+					compute-cb@e {
- 						compatible = "qcom,fastrpc-compute-cb";
--						reg = <12>;
-+						reg = <0xe>;
- 
- 						iommus = <&apps_smmu 0x240e 0x440>,
- 							 <&apps_smmu 0x196e 0x0>,
+ 	/* Restore original inst_const_size and subtract default PSP footer size - default behaviour */
 -- 
 2.53.0
 
