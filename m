@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445205;
-	b=5eKmcNZolEF0Pj5dvWPSYmi7uelWImJAHotLPTIl++jBdNWu4GUCD62qBdv4kHBQ7oev
-	 WSj7fSr7iIDGg6+v/K+qvVWgj3gmAEtRJCZSFw0oNa/0y5o8i6EBi/XrWLmeyMac+e857
-	 HmL9IKCQGNNhz76W9asEA5ZTIEXTHPNK1mLvWdamWpCUR8b46oH3AKBhZVPk0WB4hM7VF
-	 95+fhaO5bSRHAS+trp5+xS2Ajp+5NddDHOvHrxtAUhD5HRMbYSeZupS+XaR+TrThjuxgt
-	 Jvs9xCaH+qjetgsMg5jFFKSOevyCW5VqcuQboEp1my1JjGdylaaL2PrYG0H2pvVO3CA==
+	t=1797445208;
+	b=Rzx9Lpo+bCZQM6rsRt8wZOQyVtSrwkcSSq5yILbF3/Ojo2z89233GzO96Pz4QeD9joM7
+	 FFu6SSVjKQ4mZk996jjiD47I4EUnbkvldy4mfQm6ngVHtXl48C7M8EHfh+E+Ho59LtFEw
+	 H4WLJIAbj+Y7B4dszrQ5qsROH1jxzi97QHTihVT1ZcDBCJkGNCQKMsEn2RqkykWCrptmh
+	 gReHYTiB6GENL1YFcT1ioXUQdNl2Ok38anUajY6AwNf+qLbttzx9SV+3RHNdRlDMsthFm
+	 L2GChgk6qd+j7PrY9P3Xn9L4c2Ww1cu3+himyE3tWQyn+zDUrig9tXvYgzlmsDSrohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445208;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gc60D+4cmKFaAtyCwjIcyAp64EkQINVsdMxtMMF7xfY=;
-	b=oADkXrfFCbEr7D1bss9B1Wa2VQSmVSog4hZg3Eu0ZL9nNtL3SW8nmPIVsAAujHVp8K4x
-	 7n3+/FR4K53Qazxi6KP1L/CxGisTdb9d3j6ZqJMisgjFFFQ+vp+KP8wpj/KDKKAKwhcE9
-	 +RZ6ll/qjSYTiY5BV2IwLfjcBbDDVOyCxfipu5sh38wcoqGUGiUdzLowRDceVF/CV//tC
-	 uuGBn0K4ZXEAA3IaLySjBJfwF/355Ar12MOEpRtiNA3iPCxL2upSaTTpUSC3GjAKksaQR
-	 e0pVABLRrHDfbN8KoLpKtHlUXljZUh492NvVWzoAPGgcYcYeOeASZ8wE0ZNSGC8SUCQ==
+	bh=IiMxO2s3Bs7r8YkLK3BIuaewysncSrcBHZLi7qkDZgM=;
+	b=5VLe3A4mbgy6O4i8aD2S+2TayVSfKYz3YlzPNq0NcioKrOs/gu8wlSr9ILbJxSXbjzRM
+	 NyBxbjBJ228r6rcVAnKTGhS0HyJD2ZIKBq9wTtPJzwTBrZPIITB6isAMshI+FOwVPLayK
+	 CPRcTXS61DydXkfz+h6EQw88h4KxVXQOY3LrRou6pWsFkzcis2d2j1eLbmVDCBnPNeMgU
+	 21nFdsjupbYyTVb3K+ACh2vQi+FMJfk0ErbjXQgmp6LqqjvUcTKnM938UBXMapwqEVDTY
+	 l4uakvzblbxoqXVw7GMA0FaKvMYgQ9aFQExfGTuY6Ft8hK8mZsR8wvVCo143Mp0hHxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF8a1des;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FbNxcb/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F79F606A31D;
-	Wed, 16 Dec 2026 18:20:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6369E606A31D;
+	Wed, 16 Dec 2026 18:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF8a1des
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2F071F01562;
-	Wed, 16 Dec 2026 18:20:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbNxcb/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7BD11F00936;
+	Wed, 16 Dec 2026 18:20:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445205;
-	bh=gc60D+4cmKFaAtyCwjIcyAp64EkQINVsdMxtMMF7xfY=;
+	s=korg; t=1797445208;
+	bh=IiMxO2s3Bs7r8YkLK3BIuaewysncSrcBHZLi7qkDZgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RF8a1desjIngA/nD4mHEQ/5GhgP/bzhHvt3BdX1OuJLemlG7biyoMhdYs2MdVwjLB
-	 N7iIbFXQKIk4DBMZjqMywTebevwmvbzdFRIC7NJFYfT4ScnAXoANSzj24F5xBGcjL9
-	 ja1HrgpVtKxD2a3Bsu2/EyQwzlmFBUyomwNwgFuE=
+	b=FbNxcb/TQbJeWbCWvatd/65PPZL8k7r0l2mrMsjgB8Tas7tiCfI3hgp43CMPJDy3V
+	 K113mLCWl+UM6O1BUrXi+Qm2Gd9S0TjKlNk+gBp+QyV4vRROSccOyHXpd0jYv5xCk1
+	 yEYQ1HZ7co2rw2SIiY5Qiaqk9bDUUG3vINFuwIiA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manuel Knitza <manuel.knitza@googlemail.com>,
-	stable <stable@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 378/540] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
-Date: Wed, 16 Dec 2026 15:50:35 +0100
-Message-ID: <20261216145256.760549350@linuxfoundation.org>
+	Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>,
+	George Zhang <george.zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.1 379/540] drm/amd/display: guard NULL secondary pipe in dcn_validate_bandwidth()
+Date: Wed, 16 Dec 2026 15:50:36 +0100
+Message-ID: <20261216145256.786625194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,77 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+From: Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>
 
-[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
+commit ff37a7367d76adb77db543009fd1a39a80ab649b upstream.
 
-On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
-or extra DisplayPort and Thunderbolt alternate mode entries with
-conflicting and malformed VDOs when querying alternate mode details.
-This causes the kernel to retain an invalid VDO descriptor, breaking
-DisplayPort Alternate Mode functionality during hotplug events.
+resource_find_free_secondary_pipe_legacy() returns NULL when no free
+pipe is available, but the result is only passed to ASSERT() (a
+WARN_ON_ONCE() that does not stop execution) and then dereferenced in
+split_stream_across_pipes() and dcn_bw_calc_rq_dlg_ttu().
 
-Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
-feature flag in a DMI quirk matching Dell XPS platforms so that the
-driver does not attempt to register alternate modes on these systems.
+The sibling resource callers (dcn10/dcn20/dcn201) already NULL-check
+this function's result. Do the same here and skip the split when no
+free pipe is available.
 
-Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Cc: stable <stable@kernel.org>
-Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Fixes: 74c49c7ac14f ("drm/amdgpu/display: Add calcs code for DCN")
+Signed-off-by: Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>
+Reviewed-by: George Zhang <george.zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2d6b1c33f0353b8a9112cf2362c6db8972d97838)
+Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Moved capability response handling into ucsi_acpi_read() because the sync_control callback is unavailable. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 47630be780ebb..9014b02bf0ebe 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -46,6 +46,17 @@ static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
- 	return 0;
- }
+--- a/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
++++ b/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
+@@ -1260,10 +1260,12 @@ bool dcn_validate_bandwidth(
+ 						/* pipe not split previously needs split */
+ 						hsplit_pipe = find_idle_secondary_pipe(&context->res_ctx, pool, pipe);
+ 						ASSERT(hsplit_pipe);
+-						split_stream_across_pipes(&context->res_ctx, pool, pipe, hsplit_pipe);
++						if (hsplit_pipe)
++							split_stream_across_pipes(&context->res_ctx, pool, pipe, hsplit_pipe);
+ 					}
  
-+static const struct dmi_system_id ucsi_dell_xps[] = {
-+	{
-+		.ident = "Dell XPS",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
-+		},
-+	},
-+	{ }
-+};
-+
- static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
- 			  void *val, size_t val_len)
- {
-@@ -58,6 +69,19 @@ static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
- 
- 	memcpy(val, ua->base + offset, val_len);
- 
-+	if (offset == UCSI_MESSAGE_IN &&
-+	    UCSI_COMMAND(ua->cmd) == UCSI_GET_CAPABILITY &&
-+	    val_len >= sizeof(struct ucsi_capability) &&
-+	    dmi_first_match(ucsi_dell_xps)) {
-+		struct ucsi_capability *cap = val;
-+
-+		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
-+			dev_warn(ucsi->dev,
-+				 "Firmware bug: broken altmode details reporting, disabling\n");
-+			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
-+		}
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.53.0
-
+-					dcn_bw_calc_rq_dlg_ttu(dc, v, hsplit_pipe, input_idx);
++					if (hsplit_pipe)
++						dcn_bw_calc_rq_dlg_ttu(dc, v, hsplit_pipe, input_idx);
+ 				} else if (hsplit_pipe && hsplit_pipe->plane_state == pipe->plane_state) {
+ 					/* merge previously split pipe */
+ 					pipe->bottom_pipe = hsplit_pipe->bottom_pipe;
 
 
