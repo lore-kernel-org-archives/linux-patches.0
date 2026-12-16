@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436307;
-	b=ZFOgvIldQF6Mtskc4TEo0l5AUn0oWOenZGApILpyZx2/XR/Kzea8fP7wRt71xXsuLSl4
-	 YVqNxFrTpHA68NfwZFwpYhaETr8rXpp+842JtPH26dtlRKG1sbV8qa0NP7tWCzGIJxVJ2
-	 HxF3T4/SvzCa73MoKcMnbJjm3r4mLzTQ0t90qwEGa6Pl9V60Q5Z9Xo/UASuo8WuQEnJwc
-	 PDK54VHTWo0Qp9+zmtDh2TzpJssQIpi+jnhcn+VimEXqiJGQRQwyCN0UndxfoVYwA4fSw
-	 m3KgYzILycYQxfGYyIfiIMyiyWOpEWmAobA/+fOQp+zxBauJlgl8nHJGUgKPJ6Cgspg==
+	t=1797436309;
+	b=rjI5iMLA1712siLOtUc7i1dK6UTzCgh+39/AIUxpmyAMKCaNIKtHvKq+dmhzr5JMrSvq
+	 +KViQFVdnszCyoqvCK8tf+aVmacYmWwgNGlHcPqZWE6vnDY5fAso+YSrpOw+Ws/M1KlI0
+	 l5czCxWabcUVrFJkwhB+zp6Ich52qxXvJlZxlW7kH5yKiK7j6CUwGWV7OQJ8iVAr2iALY
+	 7KEZRnVHkcsL+a5lxuY3gOm3sVGp2AFTbsNU17a4ixdMANQwV1srRX2xrnB5ZCYq94V9E
+	 w4TU6r6+KWyeb06uT92i/4gA14DiKYj1DUg0/BMHS6wOfdELbnDBdsO/Eu5GmjfqY9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q5SgIj6MsGP4MIkr5sGEnid5Gvk3Y8O+QbfZdKdjhUM=;
-	b=GTLs/JMyLm9wme16GOH9wFjSyHqBWyqR6operbyre2mnWkNec9TwmQey8bDYNUgoJLsR
-	 mfpnrflhz1hDxh63nfjOPxtZqjbVBq/3xGtqV8164YRzlpP74eCbt1wPN/QukmARLY8ni
-	 Lr/t1LURRwYWRQGzr1aHIk8c8WpZ1eMKM4SdPt7mVJQc7amDE56RBevi/wu2xktuwcVzw
-	 cjAMF0x581JMvaTmiqLVgEer7UkKxEGuvaD8xXtyvxFNjP6J/DwrZDyaF7+5RLI9Veue+
-	 Xgccd1/lfUJe/u3ecgLnfwNcQQGBOjCYZkPz4qck9suFppTQ+8UO+Bo2KdpcnMVZyxg==
+	bh=ho53EMcvPQBmh2UdPc4z7Pl0t9xh0qo3xX77wF7/igE=;
+	b=jpSCJz0emfJSS2PowgTPj7reGbnm9t470Fn1ggbgp0OySo62GfYKqaOmq3lZMUmr/or3
+	 ASzOycjAPHQI8UCZ4sfV84HpIRBSu+Y7F9LuEipx46OYQJ1th1H+agBqF1CwZV7azA4KV
+	 M7qxEoSc8Z6TBSuTVKwkbX3vPLPtyvlxO3Rl91yidzDEdnK9BmowgfCB5Y3rZPx0kbMZz
+	 dhgpihZ1n7F6wGV5vYMJmp2efb/nDFzQxtFE8kNvM53ehGZoeYGvktPA/rk4fuOywFJH1
+	 YOEhks7D3jBYDtrg+7xLMY+FQlRsnvYAi9z4SbKh6FEMMvEje/XWTDIivTm3MvH4OPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0IZ8DKf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEYrpdAh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AC5606A320;
-	Wed, 16 Dec 2026 15:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF912606A31D;
+	Wed, 16 Dec 2026 15:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0IZ8DKf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FE31F00936;
-	Wed, 16 Dec 2026 15:51:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEYrpdAh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE7E1F00936;
+	Wed, 16 Dec 2026 15:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436306;
-	bh=q5SgIj6MsGP4MIkr5sGEnid5Gvk3Y8O+QbfZdKdjhUM=;
+	s=korg; t=1797436309;
+	bh=ho53EMcvPQBmh2UdPc4z7Pl0t9xh0qo3xX77wF7/igE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q0IZ8DKfN+St9EqXR+ROMPw2ivlNYp8qZSvESoeVlcnO2Q1rke18zb3PZtwqiC5dz
-	 BX2eqkm66NKs8VodbQpKuccYWXglkAV+GoLpHeVJ4nrDo+xJuxssBRoVvA6QcNuZsH
-	 7P/YCCFw4dq/iEYYbkdwIMS5nZGLdwF8tTpJAH84=
+	b=DEYrpdAh7eiDsN+PM39wGnfSS3M2GKKw5HujbO44oJWkOkvyWLWcvDEE5J0Ok4j14
+	 mz7GFSn90kk6qyOj0q7eJvpnIliRqMACZsnrcvpZSc7sLNFkAg3XWywSQxfvkORCry
+	 mx3DtVDZ13t0McqIcZShgqrLhbX8SEICayKxel0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
 	Mat Martineau <martineau@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 1009/1124] mptcp: count orphans as TCP does
-Date: Wed, 16 Dec 2026 15:52:30 +0100
-Message-ID: <20261216145408.046282945@linuxfoundation.org>
+Subject: [PATCH 7.3 1010/1124] mptcp: dont charge a shared page twice at accept()
+Date: Wed, 16 Dec 2026 15:52:31 +0100
+Message-ID: <20261216145408.069630551@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,109 +69,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-commit 8d0127f2d6f4e1e9c72649e76bde3953516bb163 upstream.
+commit 224b448247370fd0c58401d3bd758d1cb9702be0 upstream.
 
-The MPTCP sockets orphaned by close() were not counted in
-tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
-and they were not visible in /proc/net/sockstat.
+accept() of an MPTCP connection that has already received data can leak
+one page of memory cgroup charge, and the leaked charges can get the
+server OOM killed.
 
-This is all the more needed since commit "mptcp: keep an orphan while it
-can send its data": an orphan can then be kept longer than its close
-timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
-level only, without moving the DATA_ACK.
+At accept(), __inet_accept() charges the MPTCP socket (msk) for the
+memory that it holds, rounded up to whole pages, and
+mptcp_graft_subflows() does the same for each subflow. A page is
+uncharged only once, when the socket that holds it releases it, so
+rounding up each socket on its own is only correct while each page
+belongs to one socket. But for each skb that the msk takes over from a
+subflow, it borrows skb->truesize bytes from the pages that the subflow
+reserved, so the two can share a page:
 
-Count them, and as TCP does, reset an orphan when there are too many
-orphans, or when TCP uses too much memory: at close(), and when its
-close timeout expires while it is kept to send its data. This is similar
-to what tcp_out_of_resources() does from the TCP timers, without the
-stricter limit for the stalled orphans. These resets are counted in
-TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
-share the TCP orphan count and limits.
+    reserved by the subflow      4096 bytes  1 page
+      now held by the msk         896 bytes  charged for 1 page
+      still held by the subflow  3200 bytes  charged for 1 page
 
-This has been found by a review agent, and validated with a script
-closing 8 connections whose peer doesn't read, with tcp_max_orphans set
-to 4: the MPTCP orphans were all kept, without being counted, while
-other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
-which also checks the limit from the timers of its orphans.
+The fix used here is to keep a running sum of what the msk and its
+subflows hold, and to let the new mptcp_charge_subflow() charge each
+subflow only for the pages that it adds to the rounded-up sum.
 
-Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+an MPTCP server in a memory cgroup, the first byte of the client
+arriving before accept(). Without this patch, 4096 bytes stayed charged
+to the memory cgroup for each connection, after its end:
+
+  SNAP label=after-1000 rounds=1000 sockets_left_in_srv=0 [...] c_sock=4096000 [...]
+  SNAP label=after-5000 rounds=5000 sockets_left_in_srv=0 [...] c_sock=20480000 [...]
+
+With a memory limit, the original version of this patch reported that
+the server was killed by the OOM killer after about 14,400 connections.
+
+Fixes: 9db5b3cec4ec ("mptcp: borrow forward memory from subflow")
 Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: how the issue was found, and its
+  symptoms. ]
 Reviewed-by: Mat Martineau <martineau@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-8-9f03efcb1a17@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |   24 ++++++++++++++++++++++--
- net/mptcp/protocol.h |    1 +
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ net/mptcp/protocol.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -2841,6 +2841,16 @@ static bool mptcp_subflow_probe_timed_ou
- 	return ret;
+@@ -4446,10 +4446,26 @@ unlock:
+ 	return err;
  }
  
-+/* As TCP orphans: limited in number and memory */
-+static bool mptcp_orphan_oom(struct sock *sk)
++/* Similar to __sk_charge(), but the msk and its subflows share pages */
++static int mptcp_charge_subflow(struct sock *sk, struct sock *ssk, int mem)
 +{
-+	if (!tcp_check_oom(sk, 0))
-+		return false;
++	int new_mem = mem + ssk->sk_forward_alloc +
++		      atomic_read(&ssk->sk_rmem_alloc);
++	int amt = sk_mem_pages(new_mem) - sk_mem_pages(mem);
++	gfp_t gfp = GFP_KERNEL | __GFP_NOFAIL;
 +
-+	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-+	return true;
++	mem_cgroup_sk_inherit(sk, ssk);
++	if (amt > 0)
++		mem_cgroup_sk_charge(ssk, amt, gfp);
++	kmem_cache_charge(ssk, gfp);
++	return new_mem;
 +}
 +
- /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
- static bool mptcp_orphan_keep(struct sock *sk)
+ static void mptcp_graft_subflows(struct sock *sk)
  {
-@@ -2858,7 +2868,7 @@ static bool mptcp_orphan_keep(struct soc
- 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
- 		    2 * TCP_RTO_MAX &&
- 		    !mptcp_subflow_probe_timed_out(ssk))
--			return true;
-+			return !mptcp_orphan_oom(sk);
+ 	struct mptcp_subflow_context *subflow;
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
++	int mem;
+ 
+ 	if (mem_cgroup_sockets_enabled) {
+ 		LIST_HEAD(join_list);
+@@ -4467,6 +4483,9 @@ static void mptcp_graft_subflows(struct
+ 		__mptcp_flush_join_list(sk, &join_list);
  	}
  
- 	return false;
-@@ -3491,6 +3501,9 @@ static void __mptcp_destroy_sock(struct
- 	sk_stream_kill_queues(sk);
- 	xfrm_sk_free_policy(sk);
- 
-+	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
-+		tcp_orphan_count_dec();
++	/* What __inet_accept() just charged for the msk, before rounding up. */
++	mem = sk->sk_forward_alloc + atomic_read(&sk->sk_rmem_alloc);
 +
- 	sock_put(sk);
- }
+ 	mptcp_for_each_subflow(msk, subflow) {
+ 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
  
-@@ -3580,8 +3593,15 @@ cleanup:
- 	/* all the subflows are closed, only timeout can change the msk
- 	 * state, let's not keep resources busy for no reasons
- 	 */
--	if (subflows_alive == 0)
-+	if (subflows_alive == 0) {
- 		mptcp_set_state(sk, TCP_CLOSE);
-+	} else if (sk->sk_state != TCP_CLOSE) {
-+		/* as TCP orphans: counted, and limited */
-+		tcp_orphan_count_inc();
-+		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
-+		if (mptcp_orphan_oom(sk))
-+			mptcp_do_fastclose(sk);
-+	}
+@@ -4482,7 +4501,7 @@ static void mptcp_graft_subflows(struct
+ 			goto unlock;
  
- 	sock_hold(sk);
- 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -117,6 +117,7 @@
- #define MPTCP_FALLBACK_DONE	2
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
-+#define MPTCP_ORPHAN_COUNTED	5
+ 		__mptcp_inherit_cgrp_data(sk, ssk);
+-		__mptcp_inherit_memcg(sk, ssk, GFP_KERNEL);
++		mem = mptcp_charge_subflow(sk, ssk, mem);
  
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
+ unlock:
+ 		release_sock(ssk);
 
 
