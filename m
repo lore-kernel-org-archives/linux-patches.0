@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439454;
-	b=cC2qif+iAZT7eoBywUIO+tQecIHF++hzcfADFnasueNwt5ok1G1EaOYZr53VjWG5le8S
-	 kyeHPWF0aXjXCDRcWZ8SycpoOvNL/r4YURoL5RwPjiGAGWZDl7uR8tFdSa9wb1w2pVBP2
-	 bWg7SDb7Si5Nbmkywvr6lSVA5wTaXPeyoKqo/zW2KAh9/5Inn4rUVEewMOqrVYCbjLq+g
-	 /CjzBuaLzVLvTuRefoVBfW/IfMoi+Aul8LxiHxlitEOBNTZ2C7kGXvmE48RwQtz9pdTBg
-	 k3AtEbrVjSHRyCJh81+2Y92TggZ+H4r+KBI6mF+rDOJ0E+LvBU9DYpSqesWCpbjR1eg==
+	t=1797439457;
+	b=tv0RiMkBlHwwCa/ITx3TtlwzfyNIden2HOWdjyMd3seE9RHlBbHqmzStjim8BR2R00FX
+	 0TGszOy6bMTYHklOmmaAFPeZwLe/ZHqCxLq6+4EB+AKR0W0tFyd+7cmKOEm9br6g8YBdV
+	 vgYCnHOoj91iwx+ecNGU3ela/1jp0HCn+0JhY04APxDTybgp7+qndPxMHHTyZGr3/xOYM
+	 Q4RrqH/dyrkMje3Qxt+10CVDkcoZxyEDkU8imF6SGDmda2vbZCcUqBbHuGDh8/Z/o5V44
+	 9wVsTjSuaihh7a2OpqmVbXLk2siX1vxtjLJf+FxpvVwKrqbkjhI40dHCiZ0PKmtR7sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6YvcOkRqoK1nexI+iYnC7KO6JC6U2CE3ClO0xaEJjXU=;
-	b=zqRqcWAmrvQh9nZjCv5LOmtrllD3Yv1eoJEvMxueXctDmyU/e4ignXUZf/6fzId9EWLs
-	 bRyDCFtIpE4hYtf42Kq2omxbWsBZ4JNNIu4YypybOSmX7dTZM27MF9yzKTHo6MIVataMB
-	 +QYo5X4hdIHL+lK9ktL4lhvxDrMlf3rH/F1bcTWMQG0h2fKOTLrXIr4K8XGZOAGRLk1Tv
-	 juyZkN65Jv5et9uv0WBCO1OL6aX3k5d7SbYwVcUQ+ZrkIAIA0njEb1cSz9GXGDjwSp4YN
-	 ZS7EI06v1+fnnom4F30bLiNdmn8Cq9b2eNNZbxw46Un19t4fDEAoX88canj73Pbv+ww==
+	bh=Btpd7dorEFIkRwEfJQC53ZK2YhlQLFLR2yyb3tCksTE=;
+	b=lSrJKI4DwF2k3AsQs/s2KUgKVMxmcGWF1RPm2oIo+JcmDtTNNDMNPZ5hbR1qB+B/iubx
+	 4cdmS0HhOjif+EyksHA2UkpMf87Be+DEwkfK2PCR51djx+UD3jSJMDfLVhS57oUOGXdcl
+	 0cL1xNNI2nfTH64pKm8GEx9PZRfoGfcBqLRX4xiXGdRcw/cgE08yjin3mm4fewtGqRH3u
+	 3bNuQITstHdxhrxOW1KvGR5GopD7q30lJPHzmuUIrGkib5kZ6h8AlujO7NeiPV3NPcnMc
+	 sqq0kM5PKRBeXHFZ02ALu+Qlsuymocb2cuWEtzXq8JKWJ7xGgX7TD6ZJcO3NzkKTMXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUJAwIP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRsvWMKc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B9E606A31D;
-	Wed, 16 Dec 2026 16:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C788606A31D;
+	Wed, 16 Dec 2026 16:44:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QhUJAwIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 047581F00936;
-	Wed, 16 Dec 2026 16:44:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRsvWMKc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFBBF1F00936;
+	Wed, 16 Dec 2026 16:44:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439454;
-	bh=6YvcOkRqoK1nexI+iYnC7KO6JC6U2CE3ClO0xaEJjXU=;
+	s=korg; t=1797439457;
+	bh=Btpd7dorEFIkRwEfJQC53ZK2YhlQLFLR2yyb3tCksTE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QhUJAwIPU8M6ZkiZRdimukKVjKS0OnHPBkLVZNoGzB0Eu2jxvX36PXj3uGHw+9loA
-	 ljZEcGG0PkqXv7XbcoH4BgvqCovRFE7WLBZwg+dK/xoQfqBl67vF6P646rRnQqRUpp
-	 NPFtBW79L105Xy3d+eRVxuAAHf4euV9J15KT/src=
+	b=gRsvWMKcJ6K/zLsF7Dmy3eC2gQXUkZvyFiZ7tmhCkWLUH0h2X6zK4DIhkYd5KK6jO
+	 usu7oogByX/16RY6iZlvCN/8L2vB5RQkUoVXxwhp2v0dlm42Asfn3Admbr+BkBVcLz
+	 dJF3qNsYtiIdgXRxW14tRi4YSg9CzMO1xxDoASG0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Keisuke Tsukuda <tkdkei@outlook.jp>,
-	Wei Fang <wei.fang@nxp.com>,
+	Curtis McBurney <cmcburney@telcobridges.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 703/986] net: fec: fix TSO DMA mapping failure handling
-Date: Wed, 16 Dec 2026 15:49:22 +0100
-Message-ID: <20261216145345.756659136@linuxfoundation.org>
+Subject: [PATCH 6.18 704/986] net: keep txq->trans_start on repeated netif_tx_stop_queue()
+Date: Wed, 16 Dec 2026 15:49:23 +0100
+Message-ID: <20261216145345.779441370@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,121 +67,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
+From: Curtis McBurney <cmcburney@telcobridges.com>
 
-commit ca35739fb53ea494c12e82a5fada934b4cec1fc8 upstream.
+commit 593142f8baa58b5b06ee35f4e15cf0f490f9695b upstream.
 
-The TSO descriptor helpers free the skb and return NETDEV_TX_OK when
-dma_map_single() fails. As this is zero, fec_enet_txq_submit_tso()
-continues after the failure. A failed data mapping then reaches
-tso_build_data() with the freed skb, causing a use-after-free.
+Since commit 95ecba62e2fd ("net: fix races in
+netdev_tx_sent_queue()/dev_watchdog()"), netif_tx_stop_queue() writes
+txq->trans_start on every call, also when the queue is already stopped.
 
-Return -ENOMEM from the helpers without freeing the skb. The caller
-can unmap staged descriptors, free the skb once, and return
-NETDEV_TX_OK after consuming the failed packet.
+Several drivers stop the queue from their periodic Tx hang check and
+leave the recovery to dev_watchdog(). e1000, e1000e, igb and igc call
+netif_stop_queue() or netif_stop_subqueue() each time the hang check,
+requested every 2 seconds by the driver watchdog, finds the hang again,
+and do not wake the queue. Each call now moves trans_start forward, so
+dev_watchdog() never sees the queue stopped for longer than
+watchdog_timeo (5 seconds for these drivers). ndo_tx_timeout() is never
+called and the adapter is never reset: the driver logs "Detected Tx Unit
+Hang" every 2 seconds while the NIC stays hung.
 
-That cleanup must retain BD_ENET_TX_WRAP at the end of the ring.
-It must also avoid touching descriptors already owned by the MAC:
-the helpers currently set READY as each descriptor is built, so a
-prior transmission can advance into a partly mapped TSO packet before
-a later mapping fails. Leave the first descriptor unready until all
-mappings succeed, then publish it after dma_wmb().
+Return early from netif_tx_stop_queue() when __QUEUE_STATE_DRV_XOFF is
+already set, so a stop on a queue that the driver already stopped
+writes neither trans_start nor the bit. A queue stopped only by BQL
+(__QUEUE_STATE_STACK_XOFF) still gets a new trans_start when the driver
+stops it. On the path that sets the bit, trans_start is still written
+before set_bit(), which keeps the ordering against dev_watchdog() added
+by 95ecba62e2fd. The early return issues smp_mb(), so callers that
+follow the stop with smp_mb__after_atomic(), such as
+netif_txq_try_stop(), still get a full barrier.
 
-The error cleanup in fec_enet_txq_submit_tso() came from commit
-61dc1fd9205b ("net: fec: implement TSO descriptor cleanup").
-Backports to older trees need that cleanup or an equivalent.
+netif_tx_wake_queue() can clear the bit between test_bit() and the
+return. The queue is then running, as if the wake had come after the
+stop, and the next stop writes a new trans_start. Setting the bit
+without writing trans_start would instead leave a newly stopped queue
+with the trans_start of an earlier stop, from any time before if the
+caller is preempted, and dev_watchdog() could report a spurious
+timeout. netif_tx_stop_queue() is the only function that sets
+DRV_XOFF, so every transition of the bit from 0 to 1 follows a
+trans_start write by the same caller. The time between that write and
+set_bit() is unchanged from 95ecba62e2fd.
 
-The mismatch was found by inspecting the TSO error path. On an i.MX6Q
-board, test-only 7.4.0-rc2 RAM kernels injected a failure before
-the first data DMA mapping using an unregistered netdev and fake TX
-ring. The unfixed full caller produced a KASAN use-after-free in
-tso_build_data(). With this change, a ring-end test kept the first
-descriptor unready, retained WRAP, and freed the skb once without a
-KASAN report. The probes performed no real DMA map or transmission.
-The hardware race and header mapping failure were not reproduced.
-Network selftests were not run.
-The updated FEC object built under ARM allyesconfig and allmodconfig
-with W=1 using GCC 13.3.
+The issue was observed on a system in real use: a hung NIC kept
+reporting a Tx unit hang and was never reset. Code inspection then
+pointed to 95ecba62e2fd.
 
-Fixes: 06a4df5863f7 ("net: fec: fix improper use of NETDEV_TX_BUSY")
+I reproduced the issue and tested the fix on an AlmaLinux 10 kernel
+(6.12.0-211.74.2.el10_2, which contains 95ecba62e2fd) with the e1000
+driver on a VMware-emulated Intel 82545EM. Reproducing required
+modifying the driver: a test-only module parameter makes
+e1000_clean_tx_irq() report a Tx unit hang on every hang check of one
+interface. netif_tx_stop_queue() is inlined into the driver, so the
+patched variant was e1000 built out of tree against the 6.12 headers
+with this change applied. With the fake hang held for 30 seconds:
+
+  unpatched: 15 "Detected Tx Unit Hang", no NETDEV WATCHDOG,
+             tx_timeout 0 -> 0
+  patched:   first "NETDEV WATCHDOG ... timed out 5052 ms" 5 seconds
+             after the first stop, followed by an adapter reset; the
+             cycle repeated 5 times (5052 to 5584 ms), each time
+             followed by a reset; tx_timeout 0 -> 5
+
+This patch was not booted on the net tree. The KUnit tests added in the
+next patch pass with this change and fail without it.
+
+I wrote the first version of the fix. Claude Code (Anthropic) reviewed
+it, wrote the current change, built the e1000
+reproducer and wrote this changelog.
+
+Fixes: 95ecba62e2fd ("net: fix races in netdev_tx_sent_queue()/dev_watchdog()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
-Link: https://patch.msgid.link/20261128120520.20974-1-tkdkei@outlook.jp
+Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
+Link: https://patch.msgid.link/20261126160117.652865-2-cmcburney@telcobridges.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/freescale/fec_main.c |   21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ include/linux/netdevice.h |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
---- a/drivers/net/ethernet/freescale/fec_main.c
-+++ b/drivers/net/ethernet/freescale/fec_main.c
-@@ -756,10 +756,9 @@ fec_enet_txq_put_data_tso(struct fec_ene
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -3687,6 +3687,20 @@ static inline void netif_tx_wake_all_que
  
- 	addr = dma_map_single(&fep->pdev->dev, data, size, DMA_TO_DEVICE);
- 	if (dma_mapping_error(&fep->pdev->dev, addr)) {
--		dev_kfree_skb_any(skb);
- 		if (net_ratelimit())
- 			netdev_err(ndev, "Tx DMA memory map failed\n");
--		return NETDEV_TX_OK;
-+		return -ENOMEM;
- 	}
+ static __always_inline void netif_tx_stop_queue(struct netdev_queue *dev_queue)
+ {
++	/* A queue already stopped by the driver keeps the trans_start of
++	 * the stop that set DRV_XOFF, so repeated stops from a driver hang
++	 * check do not postpone dev_watchdog(). Neither the stamp nor the
++	 * bit is written: a wake racing with this call leaves the queue
++	 * running, as if it came after the stop.
++	 */
++	if (test_bit(__QUEUE_STATE_DRV_XOFF, &dev_queue->state)) {
++		/* Full barrier, as given by set_bit() followed by
++		 * smp_mb__after_atomic(), see netif_txq_try_stop()
++		 */
++		smp_mb();
++		return;
++	}
++
+ 	/* Paired with READ_ONCE() from dev_watchdog() */
+ 	WRITE_ONCE(dev_queue->trans_start, jiffies);
  
- 	bdp->cbd_datlen = cpu_to_fec16(size);
-@@ -802,8 +801,11 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
- 	unsigned int estatus = 0;
- 
- 	status = fec16_to_cpu(bdp->cbd_sc);
--	status &= ~BD_ENET_TX_STATS;
--	status |= (BD_ENET_TX_TC | BD_ENET_TX_READY);
-+	status &= ~(BD_ENET_TX_STATS | BD_ENET_TX_READY);
-+	status |= BD_ENET_TX_TC;
-+	/* Keep the first descriptor unavailable until all mappings succeed. */
-+	if (bdp != txq->bd.cur)
-+		status |= BD_ENET_TX_READY;
- 
- 	bufaddr = txq->tso_hdrs + index * TSO_HEADER_SIZE;
- 	dmabuf = txq->tso_hdrs_dma + index * TSO_HEADER_SIZE;
-@@ -818,10 +820,9 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
- 		dmabuf = dma_map_single(&fep->pdev->dev, bufaddr,
- 					hdr_len, DMA_TO_DEVICE);
- 		if (dma_mapping_error(&fep->pdev->dev, dmabuf)) {
--			dev_kfree_skb_any(skb);
- 			if (net_ratelimit())
- 				netdev_err(ndev, "Tx DMA memory map failed\n");
--			return NETDEV_TX_OK;
-+			return -ENOMEM;
- 		}
- 	}
- 
-@@ -911,6 +912,10 @@ static int fec_enet_txq_submit_tso(struc
- 	txq->tx_buf[index].buf_p = skb;
- 
- 	skb_tx_timestamp(skb);
-+	dma_wmb();
-+	txq->bd.cur->cbd_sc |= cpu_to_fec16(BD_ENET_TX_READY);
-+	/* Make the READY update visible before advancing the ring cursor. */
-+	dma_wmb();
- 	txq->bd.cur = bdp;
- 
- 	/* Trigger transmission start */
-@@ -937,7 +942,7 @@ err_release:
- 					 DMA_TO_DEVICE);
- 
- 		/* Clear standard buffer descriptor fields */
--		tmp_bdp->cbd_sc = 0;
-+		tmp_bdp->cbd_sc &= cpu_to_fec16(BD_ENET_TX_WRAP);
- 		tmp_bdp->cbd_datlen = 0;
- 		tmp_bdp->cbd_bufaddr = 0;
- 
-@@ -952,7 +957,7 @@ err_release:
- 
- 	dev_kfree_skb_any(skb);
- 
--	return ret;
-+	return NETDEV_TX_OK;
- }
- 
- static netdev_tx_t
 
 
