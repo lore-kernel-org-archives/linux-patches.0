@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433856;
-	b=AVRvQ3Mvl78jt5+x/o7EOyxZCswNUtvcAANRuBsl6+jICpICwWaclvvbWfmmpw9VtxzL
-	 kIwQIj9bE7yeUGsGQmdU/iBgnWQ4RM5Ft97D4tDI8Dp62QcFbvcnAbVuZ29COWGkUDuqv
-	 25RichF22oj9yG7ek4uQsK2Y5GSye+dm/BgbeYxgPdYEJ1zmAhAKSijvJ/UYeHD2ZbZX1
-	 mRxOLcsZsPxi5WdWaQEYmvhQEkLi/JtmRNEFiJIqaZi4wtp+pl8fXuL+9T1AEpIwXlu87
-	 Z1YcvEmsbwCzMlXAb4hXEXaJ21s+TFScEESaHNEaTE+QEgj/5YoNU1CNCj86x0YAL/g==
+	t=1797433859;
+	b=3yfZUs06EVQv7pJPvnAY2wDE/KXppWaUBZyLGRU9P1cMpDeIGjQFf+esXYdqlqC5hTRm
+	 ssskq7Xr7lb8n/NYlHe4z2HU1MjR2/gbEuSsT8US6N4nb8pi7XQl/wXeS55xi2zwlYNL+
+	 L3FkuCZNlt2WLUiHTQwJub3cQERIa6gcb8Bz97dT4/ylNahRCRr9kva1UWOYZ9/nIJZbe
+	 CJt7Z9LFfWPhoqYRgDuzcY/V3fudBdsXb5cOYfDZU0gFrDgEBhWt2g/HUA4cqfib8aM74
+	 0gRdtrVqYckX7YDGhSxzUlwWHW7HThTHXnzjfnDLz3BpzwQiUQpPT350XrIraNE4Now==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PrTDx9/KKwHesBRrYeItRpAN5G0qlEkn0nIe3M9tU/I=;
-	b=QZSI8P1+rMUvJADY7gbV6zg/9OUDhAALgpUT847fTXoeoFS/+tz6aMkt49DIQgIfkn9S
-	 5v73XTIj3GaWv8YNxS9GO265VxIejGL1AYhtog2T2JJtwy+f4ryvN+PXSYth0FxlfYQu+
-	 ZsHZ/WBuJfS88HddJN1S4dcMNFIPVFKK8I/Hkz+vdMwdXHeKxcImcbmvGfqrhHhkReVu/
-	 MmB5zNQkDoAfjcMzqZ1VGdmODm3vNslOotBp3E6ZbHGiZ2JMPel8rYZ5rAU7Yxtf+2P8C
-	 q8MCDwvg4JXY15iHZTWdAKdJPgqDvqyGFYOWTkzpgwgMzyXK0i4rgZu4wh4FKHloovg==
+	bh=OynCR/u4b1fKsrg/0VwJHL3i97U6tUWhK/SH2nJ240g=;
+	b=afMbqQvdNhsHgjFY8EQZmwixGmK4cV/egHGVRbtjW4fZ3QlgqniO8+kl4+HnVoNH/kl5
+	 zLPwtvjHfpHyDp96sjUxelj2eYpQ/SbGHeS8hKyjAlHSfkXMLSihkIuXJRyikUg1mEFTJ
+	 OFEWX7HBqEIKUgv6ptr4dNQ+rnqKPlyODjX70inrez3V1Go+j9R3p6eUhdb2XTGHoxOFJ
+	 So7NaIpLBDgfItvkJygLxOOL5tlrb75D4njYt+2MwQsN0PAh5JmT/PJM4V0A/4uPEINMP
+	 zkRy0AmeNykhnau2hQx2WlZviQZESsSeQWS0ZCAcga/UZ3sBRupZGy/rJr2r0VNDX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7utEGCY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2sliVVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED02606A31D;
-	Wed, 16 Dec 2026 15:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67703606A31D;
+	Wed, 16 Dec 2026 15:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7utEGCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCAA1F00936;
-	Wed, 16 Dec 2026 15:10:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2sliVVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F5161F00936;
+	Wed, 16 Dec 2026 15:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433856;
-	bh=PrTDx9/KKwHesBRrYeItRpAN5G0qlEkn0nIe3M9tU/I=;
+	s=korg; t=1797433859;
+	bh=OynCR/u4b1fKsrg/0VwJHL3i97U6tUWhK/SH2nJ240g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g7utEGCYGrrUnmdv8mMw+Wtz2hG2583g8Tcwrv9BCx4sI4/5YV0ai7gl5EbeCuBu7
-	 1UBPN8dpXKnQd17iY8P8DyEteDqRyv+nY0LlddG1pW/6HIpzyK5ef/h0BhYsCAlvpo
-	 0dtr6zYVChBcjCt3BMk8q/DQepNg2ZiYBiUGtMMc=
+	b=L2sliVVgI2sOkG9qhp6w+vBB+QOT5mXSHuVNq2F0pW7iqyl3NfWonC7woUFgArhWI
+	 9xV//e9RjGTKvp5owNjWGfi0WDPKzcclcf/7SyjBgwfYBuU8D3sEn5CIS/MlmJ2Wtg
+	 t8w6tYd+95XjlgemKZaO/zmBlAFVeWUGE7xzx1Y0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Omar Ramadan <omar@blockcast.net>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0345/1124] amt: make pre-query report drops visible
-Date: Wed, 16 Dec 2026 15:41:26 +0100
-Message-ID: <20261216145351.076363942@linuxfoundation.org>
+Subject: [PATCH 7.3 0346/1124] amt: create relay tunnels only from authenticated Updates
+Date: Wed, 16 Dec 2026 15:41:27 +0100
+Message-ID: <20261216145351.101269406@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,201 +70,746 @@ Content-Transfer-Encoding: 8bit
 
 From: Omar Ramadan <omar@blockcast.net>
 
-[ Upstream commit ee58008edb995de5f19222e4aa9a2acf74e80185 ]
+[ Upstream commit 8ddd3a1c207f2f777f01d02110e556a187da73c6 ]
 
-A gateway cannot forward an IGMP or MLD report until it has received the
-relay's Membership Query for that family.  The Query supplies the
-response MAC the Update echoes, so dropping an early report is required,
-but doing so silently leaves operators with a dark multicast path and no
-indication why the join never happened.
+An AMT Request has an unauthenticated, spoofable source address. Allocating
+tunnel state from that path allowed spoofed Requests to consume tunnel
+slots or overwrite the nonce and MAC of an established gateway.
 
-Emit a family-specific debug message before taking the drop path.
+Keep Requests stateless by deriving the Query MAC from the source
+address, source port, nonce, and current secret, and retain four secret
+generations so a gateway can renew its MAC across rotations.
+Authenticate the Membership Update before decapsulation, and create or
+refresh tunnel state only once ip_mc_check_igmp() or ipv6_mc_check_mld()
+has accepted the encapsulated message. Key verified state by the
+address/port endpoint, enforce global and per-source limits, and
+silently reject an endpoint that cannot be admitted: withhold the Query
+rather than send ICMP Host Unreachable to a source address nothing has
+authenticated yet.
 
-tx_dropped could not show these drops either: amt_dev_xmit() reaches the
-same tx_dropped increment after amt_send_membership_update() has handed
-the report to the tunnel, so in gateway mode every forwarded report was
-also counted as a drop. Return NETDEV_TX_OK directly once the report has
-been sent, so a report the tunnel accepted is no longer counted in
-tx_dropped.
+A MAC is now accepted only for a bounded time after the Query that
+carried it. Before, a tunnel copied the secret when a Request created it
+and never saw it rotate, so its MAC never expired. Now the secret
+rotates every 60 seconds and four generations are kept, so a MAC is
+accepted for 180 to 240 seconds. RFC 7450 section 5.2.3.5.4 has a
+gateway start a query timer when it accepts a Query, with a duration it
+SHOULD compute from the Query's QQIC (125 seconds here), and section
+5.2.3.5.5 has it send a new Request when that timer expires, so a
+gateway that times its next Request from QQIC renews its MAC inside the
+window. The in-tree gateway re-Requests every two seconds while its
+Requests are answered. A gateway that never sends another Request kept
+working before; now its Updates are dropped as Invalid MAC once the
+window has passed. So is the first Update after a new join from a
+gateway that, as section 5.2.3.5.4 also allows, uses a longer timer
+while it has no group subscriptions to report: it is dropped until that
+gateway's next Request.
 
-The device is LLTX, so amt_dev_xmit() can run on several CPUs at once;
-use DEV_STATS_INC() for tx_dropped and tx_errors, there and in the
-control-message senders that update the same counters, so concurrent
-increments are not lost.
+Which MACs are accepted changes too. Before, an Update had to carry the
+nonce and MAC of the latest Request from its address; now any pair
+minted for its address and port within the window is accepted. The MAC
+never covered the encapsulated report, so this changes only how long a
+pair seen by an on-path observer stays usable: off-path senders still
+cannot produce a valid pair.
 
-Found by code inspection while debugging an IPv6-in-IPv6 forwarding
-failure in a selftest for the AMT IPv6 outer transport. This drop can
-leave one address family dark, so it was a suspect, but that was not
-confirmed: the failure was later traced to the selftest, which sent a
-single datagram without waiting for the relay's multicast routes to
-converge. The drop has not been observed in production, and there is
-no oops or trace. The Sashiko AI review of an earlier posting found the
-tx_dropped miscount and the non-atomic counter updates.
+The secret is now seeded before amt_socket_create() enables the receive
+path. It was seeded after the socket was created since
+commit b9022b53adad ("amt: add control plane of amt interface"), when
+there was no receive path yet, and
+commit cbc21dc1cfe9 ("amt: add data plane of amt interface") added
+amt_rcv() and the per-tunnel copy of the key without moving it. Since
+then a Request that arrived during amt_dev_open() could get a tunnel
+whose MAC used an all-zero key (on the first open) or the previous key
+for the tunnel's whole life.
+
+amt_update_tunnel() retries once when it finds its tunnel dead, and the
+lookup skips dead tunnels, so an Update that races amt_tunnel_expire()
+creates the replacement instead of being dropped. The Request path's
+per-source count and the re-check under amt->lock in
+amt_tunnel_get_or_create() skip them too. Every tunnel is now created by
+an Update, which stamps last_seen, so amt_tunnel_expire() no longer
+treats a last_seen of 0 as never refreshed. amt_tunnel_get_or_create()
+also rechecks netif_running() under amt->lock before it links a tunnel.
+dev_close() clears the running state before it calls amt_dev_stop(),
+which drains the list under amt->lock, so an Update still being received
+while the device goes down cannot link a tunnel after the drain.
+
+Every Membership Update, forged ones included, reads the secret
+generations to check its MAC. Their writers hold amt->lock and update
+them inside a seqcount, amt->key_seq. The Update path copies them in a
+key_seq read loop, so reading them takes amt->lock only on PREEMPT_RT,
+to wait for a writer.
+
+Keying by address and port lets one address hold several tunnels; before
+this patch the Request path looked tunnels up by address alone, so an
+address normally held only one. amt_max_tunnels_per_src() bounds that
+at an eighth of max_tunnels, at least one tunnel and at most
+AMT_MAX_TUNNELS_PER_SRC (16): 16 at the default 128 slots, 2 at 16. One
+address then holds at most an eighth of a table of eight or more slots,
+while gateways behind NAT still get several tunnels once the table has
+16 or more slots. A configurable limit needs new uAPI, so it is left
+for net-next.
+
+Found by code inspection against RFC 7450; not triggered at runtime.
+The Sashiko AI review of an earlier posting pointed out the undocumented
+behaviour changes and that a fixed per-source cap let one address fill
+a small table.
 
 Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
-Link: https://patch.msgid.link/20261110210538.217936-6-omar@blockcast.net
+Link: https://patch.msgid.link/20261110210538.217936-7-omar@blockcast.net
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/amt.c | 42 +++++++++++++++++++++++++-----------------
- 1 file changed, 25 insertions(+), 17 deletions(-)
+ drivers/net/amt.c | 405 ++++++++++++++++++++++++++++++++--------------
+ include/net/amt.h |  14 +-
+ 2 files changed, 294 insertions(+), 125 deletions(-)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 8c3f6521c5864..37d576901461c 100644
+index 37d576901461c..89c4b61fbc3bd 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -735,7 +735,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
- 	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+@@ -700,14 +700,6 @@ static void __amt_update_relay_status(struct amt_tunnel_list *tunnel,
+ 	tunnel->status = status;
+ }
  
-@@ -745,7 +745,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+-static void amt_update_relay_status(struct amt_tunnel_list *tunnel,
+-				    enum amt_status status, bool validate)
+-{
+-	spin_lock_bh(&tunnel->lock);
+-	__amt_update_relay_status(tunnel, status, validate);
+-	spin_unlock_bh(&tunnel->lock);
+-}
+-
+ static void amt_send_discovery(struct amt_dev *amt)
+ {
+ 	struct amt_header_discovery *amtd;
+@@ -891,11 +883,16 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
  
-@@ -790,7 +790,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
+ static bool amt_send_membership_query(struct amt_dev *amt,
+ 				      struct sk_buff *skb,
+-				      struct amt_tunnel_list *tunnel,
++				      __be32 daddr, __be16 dport,
++				      __be32 nonce, u64 mac,
+ 				      bool v6);
  
- 	amt_update_gw_status(amt, AMT_STATUS_SENT_DISCOVERY, true);
- out:
-@@ -826,7 +826,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
- 	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+-static void amt_send_igmp_gq(struct amt_dev *amt,
+-			     struct amt_tunnel_list *tunnel)
++/* The destination is passed by value rather than as a tunnel: a Request is
++ * unauthenticated, so no tunnel state is created or changed for it - see
++ * amt_request_handler().
++ */
++static void amt_send_igmp_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
++			     __be32 nonce, u64 mac)
+ {
+ 	struct sk_buff *skb;
  
-@@ -836,7 +836,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
- 
-@@ -883,7 +883,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 
- out:
- 	rcu_read_unlock();
-@@ -905,7 +905,7 @@ static void amt_send_igmp_gq(struct amt_dev *amt,
+@@ -904,7 +901,8 @@ static void amt_send_igmp_gq(struct amt_dev *amt,
+ 		return;
  
  	skb_pull(skb, sizeof(struct ethhdr));
- 	if (amt_send_membership_query(amt, skb, tunnel, false)) {
--		amt->dev->stats.tx_dropped++;
-+		DEV_STATS_INC(amt->dev, tx_dropped);
+-	if (amt_send_membership_query(amt, skb, tunnel, false)) {
++	if (amt_send_membership_query(amt, skb, daddr, dport, nonce, mac,
++				      false)) {
+ 		DEV_STATS_INC(amt->dev, tx_dropped);
+ 		kfree_skb(skb);
+ 	}
+@@ -983,7 +981,8 @@ static struct sk_buff *amt_build_mld_gq(struct amt_dev *amt)
+ 	return skb;
+ }
+ 
+-static void amt_send_mld_gq(struct amt_dev *amt, struct amt_tunnel_list *tunnel)
++static void amt_send_mld_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
++			    __be32 nonce, u64 mac)
+ {
+ 	struct sk_buff *skb;
+ 
+@@ -992,13 +991,15 @@ static void amt_send_mld_gq(struct amt_dev *amt, struct amt_tunnel_list *tunnel)
+ 		return;
+ 
+ 	skb_pull(skb, sizeof(struct ethhdr));
+-	if (amt_send_membership_query(amt, skb, tunnel, true)) {
++	if (amt_send_membership_query(amt, skb, daddr, dport, nonce, mac,
++				      true)) {
+ 		DEV_STATS_INC(amt->dev, tx_dropped);
  		kfree_skb(skb);
  	}
  }
-@@ -949,7 +949,7 @@ static struct sk_buff *amt_build_mld_gq(struct amt_dev *amt)
- 
- 	if (ipv6_dev_get_saddr(amt->net, amt->dev, &ip6h->daddr, 0,
- 			       &ip6h->saddr)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		kfree_skb(skb);
- 		return NULL;
- 	}
-@@ -993,7 +993,7 @@ static void amt_send_mld_gq(struct amt_dev *amt, struct amt_tunnel_list *tunnel)
- 
- 	skb_pull(skb, sizeof(struct ethhdr));
- 	if (amt_send_membership_query(amt, skb, tunnel, true)) {
--		amt->dev->stats.tx_dropped++;
-+		DEV_STATS_INC(amt->dev, tx_dropped);
- 		kfree_skb(skb);
- 	}
+ #else
+-static void amt_send_mld_gq(struct amt_dev *amt, struct amt_tunnel_list *tunnel)
++static void amt_send_mld_gq(struct amt_dev *amt, __be32 daddr, __be16 dport,
++			    __be32 nonce, u64 mac)
+ {
  }
-@@ -1343,7 +1343,7 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		group.ip6 = ipv6_hdr(skb)->daddr;
  #endif
- 	} else {
--		dev->stats.tx_errors++;
-+		DEV_STATS_INC(dev, tx_errors);
- 		goto free;
- 	}
+@@ -1032,7 +1033,16 @@ static void amt_secret_work(struct work_struct *work)
+ 					   secret_wq);
  
-@@ -1356,12 +1356,21 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		/* Gateway only passes IGMP/MLD packets */
- 		if (!report)
- 			goto free;
-+		/* A validated report can only be forwarded after the relay's
-+		 * family-specific Membership Query supplies the state echoed
-+		 * by the Membership Update. Log this readiness failure before
-+		 * the shared drop path accounts it.
-+		 */
- 		if ((!v6 && !READ_ONCE(amt->ready4)) ||
--		    (v6 && !READ_ONCE(amt->ready6)))
-+		    (v6 && !READ_ONCE(amt->ready6))) {
-+			netdev_dbg(dev, "drop %s report: waiting for Membership Query\n",
-+				   v6 ? "MLD" : "IGMP");
- 			goto free;
-+		}
- 		if (amt_send_membership_update(amt, skb,  v6))
- 			goto free;
--		goto unlock;
-+		/* Sent: the tunnel consumed the skb.  Not a drop. */
-+		return NETDEV_TX_OK;
- 	} else if (amt->mode == AMT_MODE_RELAY) {
- 		if (!data)
- 			goto free;
-@@ -1390,8 +1399,7 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 	return NETDEV_TX_OK;
- free:
- 	dev_kfree_skb(skb);
--unlock:
--	dev->stats.tx_dropped++;
-+	DEV_STATS_INC(dev, tx_dropped);
- 	return NETDEV_TX_OK;
+ 	spin_lock_bh(&amt->lock);
+-	get_random_bytes(&amt->key, sizeof(siphash_key_t));
++	write_seqcount_begin(&amt->key_seq);
++	/* Keep three previous generations for a 180-240s MAC lifetime.
++	 * Its 180s floor exceeds the advertised QQIC (amt->qi, 125s),
++	 * allowing the gateway to renew its MAC with a periodic Request.
++	 */
++	amt->key[3] = amt->key[2];
++	amt->key[2] = amt->key[1];
++	amt->key[1] = amt->key[0];
++	get_random_bytes(&amt->key[0], sizeof(siphash_key_t));
++	write_seqcount_end(&amt->key_seq);
+ 	spin_unlock_bh(&amt->lock);
+ 	mod_delayed_work(amt_wq, &amt->secret_wq,
+ 			 msecs_to_jiffies(AMT_SECRET_TIMEOUT));
+@@ -1222,9 +1232,16 @@ static void amt_send_multicast_data(struct amt_dev *amt,
+ 			    0);
  }
  
-@@ -2766,7 +2774,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
++/* Send a Membership Query in reply to an unauthenticated Request.
++ *
++ * No per-source state is read or created: the gateway echoes the nonce and
++ * the keyed MAC in its Membership Update, where the MAC is recomputed, so
++ * everything this needs is passed by value.
++ */
+ static bool amt_send_membership_query(struct amt_dev *amt,
+ 				      struct sk_buff *skb,
+-				      struct amt_tunnel_list *tunnel,
++				      __be32 daddr, __be16 dport,
++				      __be32 nonce, u64 mac,
+ 				      bool v6)
+ {
+ 	struct amt_header_membership_query *amtmq;
+@@ -1245,13 +1262,13 @@ static bool amt_send_membership_query(struct amt_dev *amt,
+ 	skb_reset_inner_headers(skb);
+ 	memset(&fl4, 0, sizeof(struct flowi4));
+ 	fl4.flowi4_oif         = amt->stream_dev->ifindex;
+-	fl4.daddr              = tunnel->ip4;
++	fl4.daddr              = daddr;
+ 	fl4.saddr              = amt->local_ip;
+ 	fl4.flowi4_dscp        = inet_dsfield_to_dscp(AMT_TOS);
+ 	fl4.flowi4_proto       = IPPROTO_UDP;
+ 	rt = ip_route_output_key(amt->net, &fl4);
  	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
+-		netdev_dbg(amt->dev, "no route to %pI4\n", &tunnel->ip4);
++		netdev_dbg(amt->dev, "no route to %pI4\n", &daddr);
+ 		return true;
  	}
  
-@@ -2776,7 +2784,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+@@ -1261,8 +1278,8 @@ static bool amt_send_membership_query(struct amt_dev *amt,
+ 	amtmq->reserved = 0;
+ 	amtmq->l	= 0;
+ 	amtmq->g	= 0;
+-	amtmq->nonce	= tunnel->nonce;
+-	amtmq->response_mac = tunnel->mac;
++	amtmq->nonce	= nonce;
++	amtmq->response_mac = mac;
  
-@@ -2822,7 +2830,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
+ 	if (!v6)
+ 		skb_set_inner_protocol(skb, htons(ETH_P_IP));
+@@ -1275,11 +1292,10 @@ static bool amt_send_membership_query(struct amt_dev *amt,
+ 			    ip4_dst_hoplimit(&rt->dst),
+ 			    0,
+ 			    amt->relay_port,
+-			    tunnel->source_port,
++			    dport,
+ 			    false,
+ 			    false,
+ 			    0);
+-	amt_update_relay_status(tunnel, AMT_STATUS_SENT_QUERY, true);
+ 	return false;
+ }
  
- out:
- 	rcu_read_unlock();
+@@ -1467,12 +1483,7 @@ static void amt_tunnel_expire(struct work_struct *work)
+ 	 * or finds it dead.
+ 	 */
+ 	now = jiffies;
+-	deadline = tunnel->last_seen;
+-	/* No Update yet: the Request armed gc_wq for one GMI. */
+-	if (!deadline)
+-		deadline = now;
+-	else
+-		deadline += msecs_to_jiffies(amt_gmi(amt)) * 3;
++	deadline = tunnel->last_seen + msecs_to_jiffies(amt_gmi(amt)) * 3;
+ 	if (time_before(now, deadline)) {
+ 		mod_delayed_work(amt_wq, &tunnel->gc_wq, deadline - now);
+ 		spin_unlock_bh(&tunnel->lock);
+@@ -2620,16 +2631,165 @@ static bool amt_membership_query_handler(struct amt_dev *amt,
+ 	return false;
+ }
+ 
++/* The live tunnel of the gateway endpoint @saddr:@sport, or NULL.  Dead
++ * tunnels are skipped, so the retry in amt_update_tunnel() after losing a
++ * race with amt_tunnel_expire() creates the replacement.
++ */
++static struct amt_tunnel_list *amt_tunnel_lookup(struct amt_dev *amt,
++						 __be32 saddr, __be16 sport)
++{
++	struct amt_tunnel_list *tunnel;
++
++	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list) {
++		if (tunnel->ip4 == saddr && tunnel->source_port == sport &&
++		    !READ_ONCE(tunnel->dead))
++			return tunnel;
++	}
++	return NULL;
++}
++
++/* Most tunnels one source address may hold: an eighth of the table, at
++ * least one and at most AMT_MAX_TUNNELS_PER_SRC.
++ */
++static u32 amt_max_tunnels_per_src(const struct amt_dev *amt)
++{
++	return clamp_t(u32, amt->max_tunnels / 8, 1,
++		       AMT_MAX_TUNNELS_PER_SRC);
++}
++
++/* Look up the tunnel for a source whose Membership Update has already been
++ * authenticated, creating it on first contact.
++ *
++ * This is the only place tunnel state is allocated, so amt->max_tunnels
++ * bounds the number of *verified* gateways rather than the number of
++ * unverified Requests anyone can send.  A per-source cap derived from the
++ * table, amt_max_tunnels_per_src(), additionally limits the tunnels one
++ * verified source address may hold.
++ */
++static struct amt_tunnel_list *amt_tunnel_get_or_create(struct amt_dev *amt,
++							__be32 saddr,
++							__be16 sport)
++{
++	struct amt_tunnel_list *tunnel;
++	u32 per_src = 0;
++	int i;
++
++	tunnel = amt_tunnel_lookup(amt, saddr, sport);
++	if (tunnel)
++		return tunnel;
++
++	spin_lock_bh(&amt->lock);
++
++	/* Re-check under the lock in case a concurrent Update won the race, and
++	 * count how many tunnels this source already holds on the same walk.
++	 * Skip dead tunnels, as amt_tunnel_lookup() and the Request path do, so
++	 * a tunnel being freed neither stands in for its endpoint nor counts
++	 * against its address.
++	 */
++	list_for_each_entry(tunnel, &amt->tunnel_list, list) {
++		if (tunnel->ip4 != saddr || READ_ONCE(tunnel->dead))
++			continue;
++		if (tunnel->source_port == sport) {
++			spin_unlock_bh(&amt->lock);
++			return tunnel;
++		}
++		per_src++;
++	}
++
++	if (amt->nr_tunnels >= amt->max_tunnels ||
++	    per_src >= amt_max_tunnels_per_src(amt)) {
++		spin_unlock_bh(&amt->lock);
++		return NULL;
++	}
++
++	if (!netif_running(amt->dev)) {
++		spin_unlock_bh(&amt->lock);
++		return NULL;
++	}
++
++	tunnel = kzalloc(sizeof(*tunnel) +
++			 (sizeof(struct hlist_head) * amt->hash_buckets),
++			 GFP_ATOMIC);
++	if (!tunnel) {
++		spin_unlock_bh(&amt->lock);
++		return NULL;
++	}
++
++	tunnel->source_port = sport;
++	tunnel->ip4 = saddr;
++	tunnel->amt = amt;
++	spin_lock_init(&tunnel->lock);
++	for (i = 0; i < amt->hash_buckets; i++)
++		INIT_HLIST_HEAD(&tunnel->groups[i]);
++
++	tunnel->last_seen = jiffies;
++	INIT_DELAYED_WORK(&tunnel->gc_wq, amt_tunnel_expire);
++	__amt_update_relay_status(tunnel, AMT_STATUS_RECEIVED_UPDATE, false);
++
++	/* Publish only once the entry is fully initialised. */
++	list_add_tail_rcu(&tunnel->list, &amt->tunnel_list);
++	amt->nr_tunnels++;
++	mod_delayed_work(amt_wq, &tunnel->gc_wq,
++			 msecs_to_jiffies(amt_gmi(amt)) * 3);
++	spin_unlock_bh(&amt->lock);
++
++	return tunnel;
++}
++
++/* Apply a valid, authenticated Membership Update to the tunnel of its
++ * endpoint, creating the tunnel on first contact.  Returns false if the
++ * Update is dropped.
++ *
++ * amt_tunnel_expire() reads last_seen and sets dead under tunnel->lock, so
++ * the refresh below either keeps the tunnel alive or finds it dead.  A
++ * tunnel that expired between the lookup and the lock is skipped by the
++ * second amt_tunnel_get_or_create() call, which creates its replacement.
++ */
++static bool amt_update_tunnel(struct amt_dev *amt, struct sk_buff *skb,
++			      __be32 saddr, __be16 sport, bool v6)
++{
++	struct amt_tunnel_list *tunnel;
++	int i;
++
++	for (i = 0; i < 2; i++) {
++		tunnel = amt_tunnel_get_or_create(amt, saddr, sport);
++		if (!tunnel)
++			return false;
++
++		spin_lock_bh(&tunnel->lock);
++		if (!READ_ONCE(tunnel->dead)) {
++			/* gc_wq is re-armed by amt_tunnel_expire() itself
++			 * from last_seen, never from here, so this cannot
++			 * re-queue the work of a tunnel that is being freed.
++			 */
++			tunnel->last_seen = jiffies;
++#if IS_ENABLED(CONFIG_IPV6)
++			if (v6)
++				amt_mld_report_handler(amt, skb, tunnel);
++			else
++#endif
++				amt_igmp_report_handler(amt, skb, tunnel);
++			spin_unlock_bh(&tunnel->lock);
++			return true;
++		}
++		spin_unlock_bh(&tunnel->lock);
++	}
++	return false;
++}
++
+ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
+ {
+ 	struct amt_header_membership_update *amtmu;
+-	struct amt_tunnel_list *tunnel;
++	bool verified = false;
++	siphash_key_t key[4];
++	int len, hdr_size, i;
+ 	struct ethhdr *eth;
+ 	struct iphdr *iph;
+-	int len, hdr_size;
++	unsigned int seq;
+ 	u64 response_mac;
+ 	__be32 saddr;
+ 	__be32 nonce;
++	__be16 sport;
+ 
+ 	saddr = ip_hdr(skb)->saddr;
+ 
+@@ -2643,27 +2803,45 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 
+ 	nonce = amtmu->nonce;
+ 	response_mac = amtmu->response_mac;
++	/* Snapshot the tunnel endpoint port before the encap is stripped. */
++	sport = udp_hdr(skb)->source;
+ 
++	/* Recompute the MAC handed out in the Membership Query.  Four live
++	 * secrets cover 180-240s, exceeding the advertised QQIC (amt->qi,
++	 * 125s), so a periodic Request can renew the MAC before it expires.
++	 * Authenticate before decapsulation or allocating tunnel state.
++	 */
++	do {
++		seq = read_seqcount_begin(&amt->key_seq);
++		for (i = 0; i < ARRAY_SIZE(key); i++)
++			key[i] = amt->key[i];
++	} while (read_seqcount_retry(&amt->key_seq, seq));
++
++	for (i = 0; i < ARRAY_SIZE(key); i++) {
++		u64 mac = siphash_3u32((__force u32)saddr,
++				       (__force u32)sport,
++				       (__force u32)nonce,
++				       &key[i]) >> 16;
++
++		if (response_mac == mac) {
++			verified = true;
++			break;
++		}
++	}
++
++	if (!verified) {
++		netdev_dbg(amt->dev, "Invalid MAC\n");
++		return true;
++	}
++
++	/* Create or refresh a tunnel only once the encapsulated message has
++	 * passed ip_mc_check_igmp() or ipv6_mc_check_mld().
++	 */
+ 	if (iptunnel_pull_header(skb, hdr_size, skb->protocol, false))
+ 		return true;
+ 
+ 	skb_reset_network_header(skb);
+ 
+-	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list) {
+-		if (tunnel->ip4 == saddr) {
+-			if ((nonce == tunnel->nonce &&
+-			     response_mac == tunnel->mac)) {
+-				goto report;
+-			} else {
+-				netdev_dbg(amt->dev, "Invalid MAC\n");
+-				return true;
+-			}
+-		}
+-	}
+-
+-	return true;
+-
+-report:
+ 	if (!pskb_may_pull(skb, sizeof(*iph)))
+ 		return true;
+ 
+@@ -2677,21 +2855,8 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 			return true;
+ 		}
+ 
+-		spin_lock_bh(&tunnel->lock);
+-		if (READ_ONCE(tunnel->dead)) {
+-			spin_unlock_bh(&tunnel->lock);
++		if (!amt_update_tunnel(amt, skb, saddr, sport, false))
+ 			return true;
+-		}
+-		/* Refresh liveness under tunnel->lock, where
+-		 * amt_tunnel_expire() reads it; 0 is kept for a tunnel no
+-		 * Update has refreshed.  gc_wq is re-armed by
+-		 * amt_tunnel_expire() itself from last_seen, never from
+-		 * here, so this cannot re-queue the work of a tunnel that is
+-		 * being freed.
+-		 */
+-		tunnel->last_seen = jiffies ?: 1;
+-		amt_igmp_report_handler(amt, skb, tunnel);
+-		spin_unlock_bh(&tunnel->lock);
+ 
+ 		skb_push(skb, sizeof(struct ethhdr));
+ 		skb_reset_mac_header(skb);
+@@ -2709,14 +2874,8 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 			return true;
+ 		}
+ 
+-		spin_lock_bh(&tunnel->lock);
+-		if (READ_ONCE(tunnel->dead)) {
+-			spin_unlock_bh(&tunnel->lock);
++		if (!amt_update_tunnel(amt, skb, saddr, sport, true))
+ 			return true;
+-		}
+-		tunnel->last_seen = jiffies ?: 1;
+-		amt_mld_report_handler(amt, skb, tunnel);
+-		spin_unlock_bh(&tunnel->lock);
+ 
+ 		skb_push(skb, sizeof(struct ethhdr));
+ 		skb_reset_mac_header(skb);
+@@ -2735,13 +2894,10 @@ static bool amt_update_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 	skb->pkt_type = PACKET_MULTICAST;
+ 	skb->ip_summed = CHECKSUM_NONE;
+ 	len = skb->len;
+-	if (__netif_rx(skb) == NET_RX_SUCCESS) {
+-		amt_update_relay_status(tunnel, AMT_STATUS_RECEIVED_UPDATE,
+-					true);
++	if (__netif_rx(skb) == NET_RX_SUCCESS)
+ 		dev_sw_netstats_rx_add(amt->dev, len);
+-	} else {
++	else
+ 		amt->dev->stats.rx_dropped++;
+-	}
+ 
+ 	return false;
+ }
+@@ -2857,15 +3013,30 @@ static bool amt_discovery_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 	return false;
+ }
+ 
++/* Handle an AMT Request.
++ *
++ * The source of a Request is unauthenticated: it is a bare UDP datagram with a
++ * trivially spoofable source address.  Allocating tunnel state here would let
++ * an attacker fill the table from spoofed addresses, or let one spoofed packet
++ * overwrite the nonce/MAC of an established tunnel and cut that gateway off.
++ *
++ * Nothing needs to be remembered at this point.  Every input to the keyed MAC
++ * is carried in the packet or is device state, so the MAC is generated here,
++ * echoed back by the gateway in its Membership Update, and recomputed and
++ * verified there - see amt_update_handler().  Tunnel state is created only once
++ * that verification succeeds and the encapsulated message passes its IGMP or
++ * MLD check.
++ */
+ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
+ {
+ 	struct amt_header_request *amtrh;
+ 	struct amt_tunnel_list *tunnel;
+-	unsigned long long key;
++	bool full, have = false;
+ 	struct udphdr *udph;
+ 	struct iphdr *iph;
++	siphash_key_t key;
++	u32 per_src = 0;
+ 	u64 mac;
+-	int i;
+ 
+ 	if (!pskb_may_pull(skb, sizeof(*udph) + sizeof(*amtrh)))
+ 		return true;
+@@ -2877,59 +3048,45 @@ static bool amt_request_handler(struct amt_dev *amt, struct sk_buff *skb)
+ 	if (amtrh->reserved1 || amtrh->reserved2 || amtrh->version)
+ 		return true;
+ 
+-	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list)
+-		if (tunnel->ip4 == iph->saddr)
+-			goto send;
+-
+-	spin_lock_bh(&amt->lock);
+-	if (amt->nr_tunnels >= amt->max_tunnels) {
+-		spin_unlock_bh(&amt->lock);
+-		icmp_ndo_send(skb, ICMP_DEST_UNREACH, ICMP_HOST_UNREACH, 0);
+-		return true;
+-	}
+-
+-	tunnel = kzalloc(sizeof(*tunnel) +
+-			 (sizeof(struct hlist_head) * amt->hash_buckets),
+-			 GFP_ATOMIC);
+-	if (!tunnel) {
+-		spin_unlock_bh(&amt->lock);
++	if (!netif_running(amt->dev) || !netif_running(amt->stream_dev))
+ 		return true;
+-	}
+-
+-	tunnel->source_port = udph->source;
+-	tunnel->ip4 = iph->saddr;
+-
+-	memcpy(&key, &tunnel->key, sizeof(unsigned long long));
+-	tunnel->amt = amt;
+-	spin_lock_init(&tunnel->lock);
+-	for (i = 0; i < amt->hash_buckets; i++)
+-		INIT_HLIST_HEAD(&tunnel->groups[i]);
+ 
+-	INIT_DELAYED_WORK(&tunnel->gc_wq, amt_tunnel_expire);
+-
+-	list_add_tail_rcu(&tunnel->list, &amt->tunnel_list);
+-	tunnel->key = amt->key;
+-	__amt_update_relay_status(tunnel, AMT_STATUS_RECEIVED_REQUEST, true);
+-	amt->nr_tunnels++;
+-	mod_delayed_work(amt_wq, &tunnel->gc_wq,
+-			 msecs_to_jiffies(amt_gmi(amt)));
++	/* Snapshot the secret and the table-full state under the lock and walk
++	 * the endpoints outside it, so a Request holds amt->lock only for this
++	 * O(1) snapshot.
++	 */
++	spin_lock_bh(&amt->lock);
++	key = amt->key[0];
++	full = amt->nr_tunnels >= amt->max_tunnels;
+ 	spin_unlock_bh(&amt->lock);
+ 
+-send:
+-	tunnel->nonce = amtrh->nonce;
+-	mac = siphash_3u32((__force u32)tunnel->ip4,
+-			   (__force u32)tunnel->source_port,
+-			   (__force u32)tunnel->nonce,
+-			   &tunnel->key);
+-	tunnel->mac = mac >> 16;
++	/* Skip dead tunnels, as amt_tunnel_lookup() does: each is already
++	 * being torn down, so it must not count against a new endpoint.
++	 */
++	rcu_read_lock();
++	list_for_each_entry_rcu(tunnel, &amt->tunnel_list, list) {
++		if (tunnel->ip4 != iph->saddr || READ_ONCE(tunnel->dead))
++			continue;
++		per_src++;
++		if (tunnel->source_port == udph->source)
++			have = true;
++	}
++	rcu_read_unlock();
+ 
+-	if (!netif_running(amt->dev) || !netif_running(amt->stream_dev))
++	/* Withhold the Query when a new endpoint cannot get a tunnel. */
++	if (!have && (full || per_src >= amt_max_tunnels_per_src(amt)))
+ 		return true;
+ 
++	mac = siphash_3u32((__force u32)iph->saddr,
++			   (__force u32)udph->source,
++			   (__force u32)amtrh->nonce,
++			   &key) >> 16;
+ 	if (!amtrh->p)
+-		amt_send_igmp_gq(amt, tunnel);
++		amt_send_igmp_gq(amt, iph->saddr, udph->source, amtrh->nonce,
++				 mac);
+ 	else
+-		amt_send_mld_gq(amt, tunnel);
++		amt_send_mld_gq(amt, iph->saddr, udph->source, amtrh->nonce,
++				mac);
+ 
+ 	return false;
+ }
+@@ -3197,6 +3354,16 @@ static int amt_dev_open(struct net_device *dev)
+ 	enable_delayed_work(&amt->discovery_wq);
+ 	enable_delayed_work(&amt->req_wq);
+ 
++	/* Seed the keys before amt_socket_create() enables the encap receive
++	 * path, so no Query MAC is generated, and no Update verified, with an
++	 * all-zero (predictable) secret.
++	 */
++	spin_lock_bh(&amt->lock);
++	write_seqcount_begin(&amt->key_seq);
++	get_random_bytes(&amt->key, sizeof(amt->key));
++	write_seqcount_end(&amt->key_seq);
++	spin_unlock_bh(&amt->lock);
++
+ 	err = amt_socket_create(amt);
+ 	if (err) {
+ 		disable_delayed_work(&amt->req_wq);
+@@ -3207,7 +3374,6 @@ static int amt_dev_open(struct net_device *dev)
+ 	amt->req_cnt = 0;
+ 	WRITE_ONCE(amt->remote_ip, 0);
+ 	amt->nonce = 0;
+-	get_random_bytes(&amt->key, sizeof(siphash_key_t));
+ 
+ 	amt->status = AMT_STATUS_INIT;
+ 	if (amt->mode == AMT_MODE_GATEWAY) {
+@@ -3425,6 +3591,7 @@ static int amt_newlink(struct net_device *dev,
+ 		amt->max_tunnels = AMT_MAX_TUNNELS;
+ 
+ 	spin_lock_init(&amt->lock);
++	seqcount_spinlock_init(&amt->key_seq, &amt->lock);
+ 	amt->max_groups = AMT_MAX_GROUP;
+ 	amt->max_sources = AMT_MAX_SOURCE;
+ 	amt->hash_buckets = AMT_HSIZE;
+diff --git a/include/net/amt.h b/include/net/amt.h
+index dedf328d84154..9ba09712731da 100644
+--- a/include/net/amt.h
++++ b/include/net/amt.h
+@@ -253,10 +253,6 @@ struct amt_tunnel_list {
+ 	bool			dead;
+ 	__be16			source_port;
+ 	__be32			ip4;
+-	__be32			nonce;
+-	siphash_key_t		key;
+-	u64			mac:48,
+-				reserved:16;
+ 	struct rcu_head		rcu;
+ 	struct hlist_head	groups[];
+ };
+@@ -342,8 +338,12 @@ struct amt_dev {
+ 	struct work_struct	event_wq;
+ 	/* AMT status */
+ 	enum amt_status		status;
+-	/* Generated key */
+-	siphash_key_t		key;
++	/* Current key and three previous generations keep MACs valid for
++	 * 180-240s, beyond the advertised QQIC (see amt_secret_work()).
++	 */
++	siphash_key_t		key[4];
++	/* For lockless readers of key; writers hold lock */
++	seqcount_spinlock_t	key_seq;
+ 	struct sock	  __rcu *sk;
+ 	u32			max_groups;
+ 	u32			max_sources;
+@@ -401,6 +401,8 @@ struct amt_dev {
+ #define AMT_SECRET_TIMEOUT	60000
+ #define IANA_AMT_UDP_PORT	2268
+ #define AMT_MAX_TUNNELS         128
++/* Upper bound of amt_max_tunnels_per_src(), the per-address tunnel cap */
++#define AMT_MAX_TUNNELS_PER_SRC 16
+ #define AMT_MAX_REQS		128
+ #define AMT_GW_HLEN (sizeof(struct iphdr) + \
+ 		     sizeof(struct udphdr) + \
 -- 
 2.53.0
 
