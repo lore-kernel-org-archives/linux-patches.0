@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441735;
-	b=Xo7yKJovZLjlkesJ/fFEzsloUDCWhTkvmX+Q/Kao/BDmnByrs+CEYN4cdax1XHt5fHKM
-	 1oVmK3P1Sm4HtwOABtIHzHM7abmOG4SjPvQ7X36HwpLe6NEFinj3VKn0A1uZ/RauFS2DR
-	 OC3bNMk6FqxO/+0xyJ7kAA1eGqOr9xaY11GTQYOq++jNMg0sv2YoHgnvH0wYchrj+g0ZK
-	 zKaXMUOV7jCsPUlVH7LlvJNJsaLCPlRiB0u0LxRo21gjs2byoY7rh3l2HVOfmddtrI2Ho
-	 5jYoOYu6LOB3YM5JGRqFr2B9fh0uM+B7LH0r2WjuNuw2rCkcPWMpq4UOyopf3HzmCOQ==
+	t=1797441737;
+	b=xOyv5+YokweW6Ag6fibDCrck0uYzAv9/10wk5UXNicS0YDDmnLHXR2DrD5V+DR+hkTrD
+	 YfwdwvpfB5nmw18TqepCps3iFHS4A0CHTe6ZOjr84BhcnUC/dcPta0bUHa+0zCQZH1vLG
+	 za1zWSQSMwshKljNR/EGb3V+JfMRNJ7Cf0jieKbadIwB/36ppErlClgDBYqdp5Vzeukqx
+	 SqFtpB5D0MlP1kIg/oMgHOfN2W0jH1i3CwGc4Rwx+KUf5JnjLcYJbOInm1JlIXUtnY5Bm
+	 2FlpqP8lje77VfamBv/QuyJkAKQ/S+1ZuZkwSnKhmH2xKbbFZX74g/+6/KlydAZqZrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qz4HqF2WBRU6MeIp1yHG8HHIsXpOBVr1/h6Sut0450A=;
-	b=yGXaXdIc/uu0xtWabwjRyrYl+frYK+fc0f3EfRI5dSJnHGhAjDAFsRfWJl/ZZr+xaOxU
-	 y6inhjQMEhyOGRydb5tX/YjKna33R1c+m8Snbw90Pr2kmwNGi3s5hAol9d3uibCu5/ZDp
-	 LK2xosWEBsLpNVWs5AG1XNX/N9i74AHPDKAnHS6rugQ5/ChN/uVc0Cmu/qvuKXc6fyVqI
-	 fep8IQ7JhgUmQE8J34DXYlVsot/0N6qbLt5IxDJJORkMyWpALYjWfY7z3ys2gR9I7U6+4
-	 mFLeaEXfs39nIVxGl0XwyjHONMcIdi2afGmcU5AzUfYatCO/sD5KjCzFE4pF4X8z2zQ==
+	bh=h0p5Fs+XINzWju4WvGkFrXKNDk7QGYj/TzMcX+3LsKw=;
+	b=thZaILlClGhqwvra/+SvHGfptkdaiTBGti5AymhQZEll644gB8nMfs37+sESDLQ5H07b
+	 rJ3a/pEt+sO6oR0xFzOY02nIXZbJ/z07UWsNd0u0it/I6SkWmtW4PRVxKFexGpvAiWnIZ
+	 sBokn+t5NoieUNpJQT4AWH0eawYoh3ZskAFJMDGlWWaF7IcSm1Hsn3xuv+FQ4Ao3VDuJ6
+	 uDxs3aqHnx0dojnroM6HxnOTOyKl0tl4H26NTg5jbn6nEkJkzStUIA8qkCU5eaAxiDkYu
+	 szsOow36TUbwewTh9lGnco+YxpgH6xa18fGi3248a4BmM3HYVgh705qmJkdCW/dpLeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUQzKT1k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ab6Tau0o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA069606A31D;
-	Wed, 16 Dec 2026 17:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8175606A31D;
+	Wed, 16 Dec 2026 17:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUQzKT1k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC461F00936;
-	Wed, 16 Dec 2026 17:22:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ab6Tau0o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7F41F00936;
+	Wed, 16 Dec 2026 17:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441734;
-	bh=qz4HqF2WBRU6MeIp1yHG8HHIsXpOBVr1/h6Sut0450A=;
+	s=korg; t=1797441737;
+	bh=h0p5Fs+XINzWju4WvGkFrXKNDk7QGYj/TzMcX+3LsKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fUQzKT1k5xH+bruZZXeWE0VVHEEwGjZW5rmazfi76NeUEdItbLz4+z6jka7H1TlFJ
-	 vyl0JY+J/cq51a/hg2EpR52NHvgoLVG9QdAP7IuN+etVW0ryYeHo2X/oCBaIIw2zvL
-	 TAEen2/uXUa7b0yEQKmeT4bk9lPgWi+luctOcgWE=
+	b=Ab6Tau0oJpwcCUrsiSm4t5ZgZh0XEQPAFEFaEG0TqDlZ3Mqidzg7rMLqcJItpsETx
+	 2F0p6NNCt9cqfX2AOE8rfzpGwfmFQSIFCGRAKI+THrcxQFGE+E7KXbSvXZy08DijeJ
+	 NquOy3vc/pFn2vRiHW6rxvJ/U13TsAlU/Y0OTpgc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	stable@kernel.org
-Subject: [PATCH 6.12 530/747] usb: mtu3: Prevent dr_work rearm during teardown
-Date: Wed, 16 Dec 2026 15:50:00 +0100
-Message-ID: <20261216145320.151252498@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Chengyu Liu <lui2012qwq@gmail.com>
+Subject: [PATCH 6.12 531/747] usb: musb: cancel the delayed works after quiescing the interrupt
+Date: Wed, 16 Dec 2026 15:50:01 +0100
+Message-ID: <20261216145320.175078434@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,52 +67,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-commit 814360eb865c185bc01fe1ce7df7c8c7d5bb7375 upstream.
+commit cea2b866edae835cc272cb7ac5b4cc5f99db3ae3 upstream.
 
-ssusb_otg_switch_exit() drains otg_sx->dr_work with
-cancel_work_sync().  A later queue_work() from ssusb_set_mode()
-arms it again.  Callers that outlive the cancel are the role-switch
-store, ssusb_id_notifier(), and the manual-DRD debugfs mode file.
-The role switch is unregistered on the next line.  The extcon
-notifier is devm-managed, and extcon_sync() invokes it after
-dropping edev->lock, so unregister is not a barrier.  The mode file
-is removed only after ssusb_gadget_exit(), ssusb_host_exit() and
-ssusb_rscs_exit().
+musb_remove() cancels finish_resume_work and deassert_reset_work up
+front, while the interrupt is still enabled and the root hub is still
+registered, and cancels irq_work only later.  All three works can be
+armed past their cancel:
 
-The late work calls mtu3_stop() or mtu3_start(), writes IPPC
-registers and calls pm_runtime_get_sync().  dr_work is embedded in
-the devm_kzalloc()ed struct ssusb_mtk.
+- musb_handle_intr_resume() schedules finish_resume_work from
+  interrupt context (RESUME in OTG_STATE_A_SUSPEND, via
+  musb_stage0_irq());
+- musb_hub_control() schedules finish_resume_work (ClearPortFeature
+  SUSPEND -> musb_port_suspend()) and deassert_reset_work
+  (SetPortFeature RESET -> musb_port_reset()) from process context,
+  and the root hub is only torn down by musb_host_cleanup();
+- musb_stage0_irq() schedules irq_work, which can also re-arm itself
+  from the session recheck path (musb_pm_runtime_check_session()).
 
-disable_work_sync() rejects a later queue_work() and drains an item
-already pending or running.  Exit does not enable the work again.
+A work armed after its cancel runs musb_host_finish_resume(),
+musb_deassert_reset() or musb_irq_work() after musb_free() has
+released the struct.
 
-This issue was identified during our ongoing static-analysis research
-while reviewing kernel code.
+Tear down the host and gadget sides first so no process-context
+producer remains, mask the interrupts and synchronize the IRQ line so
+no interrupt handler can be running, and only then cancel all three
+works.  This also restores the pre-f730f205cc51 ordering, which had
+the cancels behind the interrupt masking.
 
-Fixes: 18cfd7b85ced ("usb: mtu3: rebuild role switch flow of extcon")
-Cc: stable@kernel.org # 6.10+
-Assisted-by: LLM
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260922032359.687286-1-mhun512@gmail.com
+Found by static analysis.
+
+Suggested-by: Neill Kapron <nkapron@google.com>
+Fixes: f730f205cc51 ("usb: musb: Split PM runtime between wrapper IP and musb core")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261113063409.47485-2-lui2012qwq@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/mtu3/mtu3_dr.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/musb/musb_core.c |   15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/mtu3/mtu3_dr.c
-+++ b/drivers/usb/mtu3/mtu3_dr.c
-@@ -325,6 +325,6 @@ void ssusb_otg_switch_exit(struct ssusb_
- {
- 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
+--- a/drivers/usb/musb/musb_core.c
++++ b/drivers/usb/musb/musb_core.c
+@@ -2633,9 +2633,6 @@ static void musb_remove(struct platform_
+ 	 */
+ 	musb_exit_debugfs(musb);
  
--	cancel_work_sync(&otg_sx->dr_work);
-+	disable_work_sync(&otg_sx->dr_work);
- 	usb_role_switch_unregister(otg_sx->role_sw);
- }
+-	cancel_delayed_work_sync(&musb->irq_work);
+-	cancel_delayed_work_sync(&musb->finish_resume_work);
+-	cancel_delayed_work_sync(&musb->deassert_reset_work);
+ 	pm_runtime_get_sync(musb->controller);
+ 	musb_host_cleanup(musb);
+ 	musb_gadget_cleanup(musb);
+@@ -2645,6 +2642,18 @@ static void musb_remove(struct platform_
+ 	musb_disable_interrupts(musb);
+ 	musb_writeb(musb->mregs, MUSB_DEVCTL, 0);
+ 	spin_unlock_irqrestore(&musb->lock, flags);
++
++	/*
++	 * musb_stage0_irq() arms irq_work (and finish_resume_work on
++	 * remote wakeup) from interrupt context, so the works can only be
++	 * cancelled for good once interrupts are masked and any in-flight
++	 * handler has completed.
++	 */
++	synchronize_irq(musb->nIrq);
++	cancel_delayed_work_sync(&musb->irq_work);
++	cancel_delayed_work_sync(&musb->finish_resume_work);
++	cancel_delayed_work_sync(&musb->deassert_reset_work);
++
+ 	musb_platform_exit(musb);
+ 
+ 	pm_runtime_dont_use_autosuspend(musb->controller);
 
 
