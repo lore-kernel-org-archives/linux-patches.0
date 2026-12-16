@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441632;
-	b=IcPKsx1ZPGK0nawu+F+vkuja1h55Pk2RJBVOdm3EWTyw3rp+hLKhwvTinScHmV35Xx6W
-	 Hjgd2bRID1LKqD3HGBnUHfQpPahnKaEKO3tUrKYgVGZKzylVHcPlx5ClA1tIWvamKtf0n
-	 cLJta7IibJpYLOIOIIhCZKeyMAa73TemAZC3gQM2ffeM8R3zjWvZ8Sa4aZXTqt7g3G6Nr
-	 rFdb8Ym1iJ2kMUvhjmkElaZf3DxhdKn3pXMfkoO9yzDoMloSKLbDUg6yS7hCIXc4JaX/x
-	 WX4AQ7q7RH9nGjRLJMhbtTIAbbYRQAacdSEzraJUu69a3OIncqA60/OU6ECdrBTfjBQ==
+	t=1797441635;
+	b=nK194RxeYnUtKpQkWG0Kyxpl0axzrXijaEsbVnVC50FKhX2qwKFwCsOlQBBQw5V38OKk
+	 MoXyTs/Yuz1pZGuKIpu+c1DrBvGSsGsTEx/m/dR8EoXK1jSA004l9DgWR6kuGEKGpRl1H
+	 LE9SZFyVLs7hkp1+EFmUKKeUM4e8u4kSTLcwRYEGXHIC8tkyun557lXsKkiPg91WJRwUv
+	 gmWdfvYImH157lIZph1B/W1Fgy6JXCDgitTKQyRnyhOGIAZwKhAcgT8GEiEjHWOoRbqLl
+	 VWej3lQIowiR8mvNkMfVI5UdwGN0Bxiic8DQ3s9CAdpWB1R2VpcHzFBj7m/xxLecALg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MXrRoO9pXhyQUaVPGTrfI3uJAC+X3OsxkgZINNKzQrU=;
-	b=DdjlXgNvS+Nzl6GsZQLXc1obUk5wUesNft1uWOwLf99H6MhxWecR7TmbjMAN49gGUvSw
-	 zgTSeUWgw1B1cvPDvPRq5pzBeQQJdQ1hi0YiDGFJwIMeFBIuvv4xwcaOLi7KXIZoFW3WS
-	 /rWqEHLj8b8AkDiQetZJMxBBSfZIyOwH+moJ1olfojNkFoQwTSQj6rk422eGxtvxBo2lM
-	 AALdc15JC2LXIDMMVmqFHOTfHpU5TJXe5Vr/Uhk7WP71j6ZG2gLVgbKhw1KxSfZMeHODy
-	 UClZTjoihcqOiqnfweTR61+UmeDPN4/9QOaZnwDPDVmvGMs8N3aB2TsWZ4hpVr7xehw==
+	bh=7+UzVDEuYNP9PAvwUpW7TyJVvqaqTZyG8j1pUCg898g=;
+	b=tCu2uOcchuhF8OQQhAr1fUvwwuMMzdPECRHlnB2W/XEIjbwCZPHiY56U6wrD8FplIlX6
+	 kwjS2SFTriZCW9cM7K0p8GVnPZl3iHnc6XeDy0XBdt2rQ3zVSnsdswsoyn1Jx/tnzE8WE
+	 YC1eJGEBfoB76ZaK7gMlMet+yjHfL17Pe1/54gYB6gmrP/CNzEH0nklWKU0jh4AFKjv7m
+	 nSeuvbPI/+O1AVPuiiJn/orOfk/g8PG52Vk9cxL544CVdYxjTzVff9TV9Q4meusIPGF4g
+	 CNQkWMjhktQnmjs3DvNy8IHwR5bfyUfeXSzsOdxyzGaKVYoLCqnMqmSsqad3P+I3sTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OduxnND5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Z1wuFWF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424CA606A31D;
-	Wed, 16 Dec 2026 17:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2C23606A326;
+	Wed, 16 Dec 2026 17:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OduxnND5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962401F01562;
-	Wed, 16 Dec 2026 17:20:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1Z1wuFWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5380F1F00936;
+	Wed, 16 Dec 2026 17:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441632;
-	bh=MXrRoO9pXhyQUaVPGTrfI3uJAC+X3OsxkgZINNKzQrU=;
+	s=korg; t=1797441634;
+	bh=7+UzVDEuYNP9PAvwUpW7TyJVvqaqTZyG8j1pUCg898g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OduxnND5R//LEdByDVnsY3L1KThcqjZ9D6MTU3GGqofQyIJ+Tg+vt1o/T5BoNfxkV
-	 49yuMYPPbYLpbFjuGnjUReij0OXJssoCXxxj8gsi2eqBHyNhx3VisEYebEcuB7EbA3
-	 PWRilNSRH2RFVbkNfL19Cxw9Ixy+TL7Ep6ZKSEv8=
+	b=1Z1wuFWFnNfoT7SjsxtMGqkG1d56hZLxDOW9nMKTiPh7ONVuT8K2bNHggr2ypN0fx
+	 1AUv38QDG+IUxIR8dGLyJK9r+rL8PMDmSvy2HspDw+XDEclaoaSlNH/+/oov7VrCew
+	 CYYttwAfSg7sIVbA260ur0Cy65/MkUKEQeDJNE8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Subject: [PATCH 6.12 493/747] drm/amdgpu: Fix potential stale ACP domain on initialization failure
-Date: Wed, 16 Dec 2026 15:49:23 +0100
-Message-ID: <20261216145319.273785893@linuxfoundation.org>
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH 6.12 494/747] drm/amdgpu: Fix timestamp misordering
+Date: Wed, 16 Dec 2026 15:49:24 +0100
+Message-ID: <20261216145319.297920468@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,52 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Philipp Stanner <phasta@kernel.org>
 
-commit 58a022995ceca386bbba352fb29f04c8e4a58f13 upstream.
+commit 676839977bdf84243392fe4b5439952e03e9bc32 upstream.
 
-The ACP initialization error paths free acp_genpd without removing its
-generic power domain. The global domain list can then reference freed
-storage.
+dma_fence timestamps could so far be written and read without any memory
+ordering, a bug that presumably got overlooked because x86 is strongly
+ordered.
 
-Remove the initialized domain before freeing it, and handle domain
-initialization failure without attempting to remove an unregistered
-domain.
+The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+to be read as true before the union containing the timestamp actually
+gets the timestamp set. Thus, amdgpu could interpret the list-head
+pointer in the union as a timestamp value by accident.
 
-This issue was found by our static analysis tool under development.
+Fix amdgpu's manual timestamp evaluation with test_bit_acquire().
 
-Fixes: 57be09c6e874 ("drm/amdgpu: fix multiple memory leaks in acp_hw_init")
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4c036dbef799a4bb1e9b10e994ae967edc94a40f)
 Cc: stable@vger.kernel.org
+Fixes: af0b54167009 ("drm/amdgpu: Convert to common fdinfo format v5")
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20261201091712.716354-5-phasta@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_acp.c
-@@ -261,7 +261,9 @@ static int acp_hw_init(void *handle)
- 	adev->acp.acp_genpd->gpd.power_on = acp_poweron;
- 	adev->acp.acp_genpd->adev = adev;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
+@@ -176,11 +176,11 @@ static ktime_t amdgpu_ctx_fence_time(str
  
--	pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
-+	r = pm_genpd_init(&adev->acp.acp_genpd->gpd, NULL, false);
-+	if (r)
-+		goto free_genpd;
- 	dmi_check_system(acp_quirk_table);
- 	switch (acp_machine_id) {
- 	case ST_JADEITE:
-@@ -501,6 +503,8 @@ failure:
- 	kfree(i2s_pdata);
- 	kfree(adev->acp.acp_res);
- 	kfree(adev->acp.acp_cell);
-+	pm_genpd_remove(&adev->acp.acp_genpd->gpd);
-+free_genpd:
- 	kfree(adev->acp.acp_genpd);
- 	return r;
- }
+ 	/* When the fence is not even scheduled it can't have spend time */
+ 	s_fence = to_drm_sched_fence(fence);
+-	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
++	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
+ 		return ns_to_ktime(0);
+ 
+ 	/* When it is still running account how much already spend */
+-	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
++	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
+ 		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+ 
+ 	return ktime_sub(s_fence->finished.timestamp,
 
 
