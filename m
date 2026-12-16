@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434793;
-	b=zqLVmyiaiR7hKNSIbau7AjurD1DDz0HThaMb3HI9Ug8IOBJieaU8yGhBLTCsMGXHvnm2
-	 6SKPX43vsYkj4Ma+chUZSUBrjrxxNIc2UdpJF6ZobvNqvWxpmg6RsqSTV68rmC+nd3aQ6
-	 IHC6CWV2nCltCaAVl71NEf6Rlp+ojsq0UCcBqlkBbQQQMPqZKIt0VtXYR9/92bCjX3AA7
-	 e4RuvkDr5m3QxTnCu91YaAe02GSIheK1qTb3HX54sEKlRcrZvSBm1a2ieByinmf6Fu+td
-	 A62N87mNpCT9yiNrUVa744kPskiceufrotWDda/6anbwqr1LueJKHYNTlI9vPsOaa7g==
+	t=1797434796;
+	b=cLbWw38kvXWzLH8/JteR3iJid7WGsr+dokLupnP0R/HAWjjuVjqJT/cO9lJ1ox8083N1
+	 jqkKAo8Gb4n4UTd8W4by1k+JZt19+pl7XSIXGRwhLz5eiKF5+/JUa+1fS+X905IsXImto
+	 P8QO2pRzkhbN9Pba8+SOmbtWOqlRaRKkpwSpEUKXVQv1XOJUTbHjCn5dOUD4N1Rno4+a8
+	 tyajTov8uj8G6JKJVeUzsOQ7VspuKQseA1z41TQd59cQ7x9zFhXdYDetK/agynZr9BOIE
+	 JwD3Sx5p8tu9NEygCGFQqIFB3cUtIVeQzcyTXcQGao+PQNg+xpqtGTsVoZ4AXXhPNBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434796;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=14gjuwWUq0BicCPE//xnf2P4h2mH+IM4ON82+D1DAEs=;
-	b=rCC2G4FH3XF7yRGqdGLmoh/Ab4EyJdyL1AD7fP4SpzgGbEM1Pc9F2876dbyq0pCvBnYm
-	 WNXl9XKaU2P9huQszkOLBm6TIzQG2t6pU67A2EBE0pcPdWzP8Kpv5ZyaaZmyLM4eOKBzN
-	 xyPpPOueWTS4HrwjNlY5426+9ivchPT2QVW8632LFX52zuyNCrHXk8QNRG4uCqjLOE+Qp
-	 LKYblFe3KoQn3Tmhd+ZMbpjQ3VAV+y1OvplTHEZ8pxOSNyua6EZoEUrqtWDqgi2IbJpE0
-	 GX+BF+SxfD7WLtRm66bfazSYu49tOLpEA/OLETTtb7iWFUOZ7MRe9ODuuItxxU8wfGQ==
+	bh=tB4Du9j0y9n74rcm6tdk1y9Ee1oEahSVo9WbRTCqoxk=;
+	b=t3RFaowUGr2PrMlgUTWken1K5Wh7J9/2fZD6iUW7WJTU7QzwUXIr0JTlZrWJwAVSVuY9
+	 uvVwckUihFrjElIlRyncEQmM1Bj44XI0YJMN9HrH1Z9+dgfg7P5ZllMmyC9wtXxZvC5ic
+	 m+s/J4DZu8dAX8WlHpgx4RxbVfsUYM0Z1jjv1Nu8TW17HAXIPLLqSyzpiXZnqUV330ZNq
+	 vLNT/QihBKdIzxyLnrsh6Diw/vLcc5A3csbeVlC5L5flEb7PECb/v6fbnbLXzMIyJ4jBt
+	 NR1p/NU6Cdqwq+DijoL1UIWinm2OUEpHpvy/GekRUkF+Ye9uX0Syd8dB4VrYMyjFynA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cz114YEh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0vQVD3E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A4D606A326;
-	Wed, 16 Dec 2026 15:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 720B3606A320;
+	Wed, 16 Dec 2026 15:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cz114YEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075FA1F01566;
-	Wed, 16 Dec 2026 15:26:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0vQVD3E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67941F00936;
+	Wed, 16 Dec 2026 15:26:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434793;
-	bh=14gjuwWUq0BicCPE//xnf2P4h2mH+IM4ON82+D1DAEs=;
+	s=korg; t=1797434796;
+	bh=tB4Du9j0y9n74rcm6tdk1y9Ee1oEahSVo9WbRTCqoxk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cz114YEhCZqAw1YJ4ShGhH22TR/6c4yF4XzXrhM98EXsgpPOgnwfFiZKOfLX96E1y
-	 GXLxk4qVUoBky34FvofhKvxu6+09+J9bLPtTYtdgmvN86M/mULBMaShc5xOl0SMxcD
-	 /fixkLXdEGDjaW2GnG038V6TbBJyZHXPcASOzgU0=
+	b=b0vQVD3E/kAwAClS53QLKW9UgfcbC3692TEYM8v4gm9IO5OO2eL2Ka8wwS17C9T2O
+	 E/SYOwERF37miEw3jidp6httfnTU0yPmfpKiHA4hPLtLmupBGxYpFLFTUEcjCLqaUw
+	 +NRranu4xcGhsomX+eCdqKB+dF9kiUvHDd/ZbZ+8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Guangke <gkwang@linx-info.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH 7.3 0471/1124] mm/damon/stat: avoid overflow in estimated_memory_bandwidth calculation
-Date: Wed, 16 Dec 2026 15:43:32 +0100
-Message-ID: <20261216145354.265855835@linuxfoundation.org>
+	co+24977a105aa177de@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 0472/1124] udp: unlink GSO segments before per-segment receive
+Date: Wed, 16 Dec 2026 15:43:33 +0100
+Message-ID: <20261216145354.292368890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,75 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Guangke <gkwang@linx-info.com>
+From: Xiang Mei <xmei5@asu.edu>
 
-commit dedc63739690f130e19d7ff10945cdd54a9dc30f upstream.
+commit a5b9826329a6c87b12eab6f5b1ac342f3f85240f upstream.
 
-estimated_memory_bandwidth is calculated by access_bytes * USEC_PER_MSEC *
-MSEC_PER_SEC (= USEC_PER_SEC) / aggr_interval, and users read it via
-/sys/module/damon_stat/parameters/estimated_memory_bandwidth.
+udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
+segments and pass them on one by one, but each segment still points to
+the next one via skb->next.  If the receiver sends the skb back out (the
+GTP echo responder does), the transmit path sends the whole chain, and
+the loop then uses segments it no longer owns:
 
-On 32-bit systems, access_bytes * USEC_PER_SEC overflows unsigned long
-once access_bytes exceeds about 4294 (U32_MAX / USEC_PER_SEC), so users
-get a wrong value.
+  Oops: general protection fault, ... address 0xdffffc0000000021: ...
+  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
+  Call Trace:
+   <IRQ>
+   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
+   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
+   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:538)
+   ip6_input (... net/ipv6/ip6_input.c:549)
+   ipv6_rcv (... net/ipv6/ip6_input.c:351)
+   __netif_receive_skb_one_core (net/core/dev.c:6451)
+   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
+   __napi_poll (net/core/dev.c:8001)
+   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   ...
+   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
+   __dev_queue_xmit (... net/core/dev.c:5135)
+   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Fix it by doing the calculation in 64-bit and splitting the division into
-quotient and remainder.
+Clear skb->next before passing each segment on, as the similar segment
+loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
+already do.
 
-The issue was reproduced on a 32-bit system (qemu-system-i386): the
-parameter estimated_memory_bandwidth reported 362 instead of the expected
-1926150; with the fix, the value matches the expectation.
-
-Link: https://patch.msgid.link/20261110004816.100066-1-sj@kernel.org
-Fixes: fabdd1e911da ("mm/damon/stat: calculate and expose estimated memory bandwidth")
-Signed-off-by: Wang Guangke <gkwang@linx-info.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
+Reported-by: co+24977a105aa177de@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Link: https://patch.msgid.link/20261129014848.3203646-1-xmei5@asu.edu
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/damon/stat.c |   15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
 ---
- mm/damon/stat.c |   15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ net/ipv4/udp.c |    1 +
+ net/ipv6/udp.c |    1 +
+ 2 files changed, 2 insertions(+)
 
---- a/mm/damon/stat.c
-+++ b/mm/damon/stat.c
-@@ -32,8 +32,8 @@ static bool enabled __read_mostly = IS_E
- module_param_cb(enabled, &enabled_param_ops, NULL, 0600);
- MODULE_PARM_DESC(enabled, "Enable of disable DAMON_STAT");
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2475,6 +2475,7 @@ static int udp_queue_rcv_skb(struct sock
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, true);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
  
--static unsigned long estimated_memory_bandwidth __read_mostly;
--module_param(estimated_memory_bandwidth, ulong, 0400);
-+static u64 estimated_memory_bandwidth __read_mostly;
-+module_param(estimated_memory_bandwidth, ullong, 0400);
- MODULE_PARM_DESC(estimated_memory_bandwidth,
- 		"Estimated memory bandwidth usage in bytes per second");
+ 		udp_post_segment_fix_csum(skb);
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -899,6 +899,7 @@ static int udpv6_queue_rcv_skb(struct so
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, false);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
  
-@@ -55,15 +55,18 @@ static void damon_stat_set_estimated_mem
- {
- 	struct damon_target *t;
- 	struct damon_region *r;
--	unsigned long access_bytes = 0;
-+	u64 access_bytes = 0;
-+	u64 remainder, bytes_per_us;
- 
- 	damon_for_each_target(t, c) {
- 		damon_for_each_region(r, t)
--			access_bytes += (r->ar.end - r->ar.start) *
-+			access_bytes += (u64)(r->ar.end - r->ar.start) *
- 				r->nr_accesses;
- 	}
--	estimated_memory_bandwidth = access_bytes * USEC_PER_MSEC *
--		MSEC_PER_SEC / c->attrs.aggr_interval;
-+	bytes_per_us = div64_u64_rem(access_bytes,
-+			c->attrs.aggr_interval, &remainder);
-+	estimated_memory_bandwidth = bytes_per_us * USEC_PER_SEC +
-+		div64_u64(remainder * USEC_PER_SEC, c->attrs.aggr_interval);
- }
- 
- static int damon_stat_idletime(const struct damon_region *r)
+ 		udp_post_segment_fix_csum(skb);
 
 
