@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433288;
-	b=hJ7ycEgUe+tusCO28/csgQErR/OSsyqG4h4zNJXXN/9+kYsfXxP19OzBeRGPLEjGM/6g
-	 bvtIeRHaeopp5TpyLWyJq7vlUivXLWzzXWJQ20HKRggf9NJBGKKWKDdY7ni6AtTG7FgUc
-	 IbgLuQFg5lFPbeoL8WNDmDgREDJqz04W6fQ1Cimc2YYagdVbvyFk8rBrvtDBeOuy1rNV8
-	 E5UQmCgbfzLSqwRoOgkmojG8cT1IxYTrADYrb3K6P/8UMGCWAEtdOyyPY87FEyrBKTGCZ
-	 vjnSQ5+y6IZVBHdYLcyOrQZ1o6joThDECI/Ge/VDjNlDAnSjGT5nC5F/h3a6X8OgoDA==
+	t=1797433291;
+	b=MUdH4iRefA0L9DpoyYYIBk8uRTF9kNsPS5UFXXf6/GJzzlF02MS6ii9SDy23GH4n0j9Q
+	 XYaMicfsfpd3wQPuCplDMG/qSuHYRgIJluRFAX6kXvBLNzxLc2bvo+r05MLBZ+h/ivAgf
+	 TgPWUSlRQezyoX+PgijhOVk3Cxf4lR/lSDnvod6sUGYXeGgxrtCKC+wi7hXjBkTXfLQdI
+	 fXPa6xIqIfoKcHk91SQFUtQG2LN7ZLEj/jAcx8QxU+szlt0rHxlc1mNhPykq+9uDh7L8c
+	 MrD+rKQ14rX5zyhAD1+a3TK8ameXeaTgABNQGvAliwbXnOu21LLnLXnQemrr9biaCRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433291;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GtC4BoN6SoAAocYu8/zYE89GYxvNz5PbGwKYeY+pJCw=;
-	b=HyiQ1yVHaFf5kJUMiflXEHDRwb3i3DE/mbHjdOaeoSptGhwxPmcLmpyjQTQQOmqvgDr+
-	 YFUmzTrFtO3MRsXbB51dIed1nLV/G3QEMCLvvjh3zj7mHdIcjhstasE5eZgAXINfYgpbQ
-	 DWG2DmKUFX85Led+W1+x/oUo3roxIfw7jfbcmSlzArLQ0b7TK1O4JnpiI0X9gZCTm2uYd
-	 9GXTnc9hwrJTOowKy9dUKgTLyruCgmtX0mh6A2K+fDgHzPdSVhFi4GyOzoCn+dSUd+3hh
-	 go1dgIv0dFMNwzpuUAPsHMAQ8pyRFEd3UyiTFZ8+Q66UhR0OzbCTfTfFHoHB1DE45vg==
+	bh=/qwBN8m6I6uJY1yay3n5PSee4LkPon/khWysnc0HRr0=;
+	b=4m7lhBQL1Wvy74vzcZJnMqeRwxIDFcvylg2ujaN8G916PA3BpPD/ml/mopKqrB5MJ/z9
+	 vl9YZqgcErhs58H4wlBRosnZ1uX8xyOuKh+bkRUR+p4hMSNIyXZAZzuDi3WvF+lcx6vg0
+	 04szRd1VJtFiUb9KvIBVXXUuLtvuJQk7RAXGFKV8gxerQGJQOfu7IsH2myrT54BkvODgd
+	 KaJ6bGt7VGqjI4XbUqDkEiqXtz4FRXx8GSuMP8ku27NRO6ey58MJUn5Uv1S+XveZuq/xo
+	 bGI+icun+dXimpUG20s7EkxKmQycChuGVikEg0sdvxHjCTnTyfFOiZ2GpOTjGi7mwnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TEADsrZT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFYrW2IV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE2F606A31D;
-	Wed, 16 Dec 2026 15:01:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A5F606A31D;
+	Wed, 16 Dec 2026 15:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TEADsrZT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386D41F00936;
-	Wed, 16 Dec 2026 15:01:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFYrW2IV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09BFA1F00936;
+	Wed, 16 Dec 2026 15:01:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433287;
-	bh=GtC4BoN6SoAAocYu8/zYE89GYxvNz5PbGwKYeY+pJCw=;
+	s=korg; t=1797433290;
+	bh=/qwBN8m6I6uJY1yay3n5PSee4LkPon/khWysnc0HRr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TEADsrZTJrI6axScxUsjlKLDCOdZVX5PI1ELuA/zfyEcwV5fqEq39vhFyF2hUVP/u
-	 +47zRF+K5vGGoK9fuN8MC1qtt+5/VZ/jRaMxL79Xon1hrPaDoQn95teJHV++UMVFfQ
-	 C9Plj1qHbMOqHBlzXkAnSieUG4/DcTVlE03pKFaY=
+	b=PFYrW2IVVYAmANIhvxsVZtMWgEDdLE9a9c2v+To6GKrcHLU+sT/OpYZL5CA0lyyeH
+	 mxw6A+3vaIB0Dj3nM+DLZJPKQr/1RMNFQNgEwFYQOCSCLSO9y7V40BrCS39pcyeicY
+	 Ra4AIsA6U0Sw4MqXEnHyqru97euwn+3qtyiIhziM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tomasz Lis <tomasz.lis@intel.com>,
-	Adam Miszczak <adam.miszczak@linux.intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Shuicheng Lin <shuicheng.lin@intel.com>,
 	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0150/1124] drm/xe: Delay preempt fence retries during VF migration recovery
-Date: Wed, 16 Dec 2026 15:38:11 +0100
-Message-ID: <20261216145346.339427678@linuxfoundation.org>
+Subject: [PATCH 7.3 0151/1124] drm/xe/guc: Dont send the multi-queue disable KLV to the media GT
+Date: Wed, 16 Dec 2026 15:38:12 +0100
+Message-ID: <20261216145346.364768269@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,113 +71,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tomasz Lis <tomasz.lis@intel.com>
+From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-[ Upstream commit 4001f16b511d6618e544fc004ba2b393c50082d8 ]
+[ Upstream commit 507f66b21309daa46ef471b6401b78f3e25172ce ]
 
-While VF post-migration recovery is pending, the queue suspend wait in
-guc_exec_queue_wait_suspend_done() returns -EAGAIN immediately.
-preempt_fence_work_func() then requeues itself on the ordered preempt
-fence workqueue with no delay, so it spins for the whole recovery.
+When multi-queue is disabled via configfs, guc_waklv_init() adds
+GUC_FEATURE_KLV_DISABLE_MULTI_QUEUE to the ADS of every GT. Multi-queue
+is only supported on the primary GT and the media GuC rejects this KLV,
+so the GuC load fails and the probe fails:
 
-This keeps a worker busy at 100% for the duration of the recovery.
-On a VM with few vCPUs, this competes with the recovery worker for
-CPU and makes the recovery take several times longer than it should.
+  xe 0000:00:02.0: [drm] *ERROR* SIGID=104 (-EINVAL) Tile0: GT1: GUC: Load failed, GUC_STATUS=0x80007534, time = 15ms, freq = 1250MHz (req 1250MHz)
+  xe 0000:00:02.0: [drm] *ERROR* Tile0: GT1: load failed: status: Reset = 0, BootROM = 0x1A, UKernel = 0x75, MIA = 0x00, Auth = 0x02
+  xe 0000:00:02.0: [drm] *ERROR* Tile0: GT1: illegal workaround KLV data
+  xe 0000:00:02.0: [drm] *ERROR* SIGID=101 FATAL (-EINVAL) PROBE: driver loading failed for device 'd750'
+  xe 0000:00:02.0: probe with driver xe failed with error -22
+  xe 0000:00:02.0: [drm] *ERROR* Tile0: GT1: GuC RC setup HOST_CONTROL(0) failed (-ENODEV)
+  xe 0000:00:02.0: [drm:guc_ct_change_state [xe]] Tile0: GT1: GuC CT communication channel stopped
+  xe 0000:00:02.0: [drm:guc_ct_change_state [xe]] Tile0: GT1: GuC CT communication channel disabled
+  xe 0000:00:02.0: [drm] Tile0: GT1: GuC not ready after disabling idle flow (GUC_STATUS: 0x80007534)
 
-Make the preempt fence work a delayed work and requeue it with a 100 ms
-delay on -EAGAIN. The first run is still queued with no delay, so the
-normal preemption path is unchanged.
+Send the KLV only to the GuC of the primary GT.
 
-The 100 ms is enough to perform recovery in typical operation, that is
-other than stress testing. During stress tests with many active exec
-queues, the recovery can take longer - however, even then, repeating
-the immediately exiting worker few times should not have measurable
-influence on the migration recovery duration.
-
-Signed-off-by: Tomasz Lis <tomasz.lis@intel.com>
-Tested-by: Adam Miszczak <adam.miszczak@linux.intel.com>
-Fixes: a4dae94aad6a ("drm/xe/vf: Wakeup in GuC backend on VF post migration recovery")
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261201163329.2766164-1-tomasz.lis@intel.com
+Fixes: 73c5a253068e ("drm/xe/configfs: Add enable_multi_queue attribute")
+Cc: Shuicheng Lin <shuicheng.lin@intel.com>
 Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
-(cherry picked from commit cdf839f7c5fc3c6279f17673d1d3a9101babeda8)
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261203233242.457394-1-piotr.piorkowski@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit 9b15a94a0d4478c2153a2c3b9fecfcbefd825d5c)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_preempt_fence.c       | 19 ++++++++++++++-----
- drivers/gpu/drm/xe/xe_preempt_fence_types.h |  4 ++--
- 2 files changed, 16 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/xe/xe_guc_ads.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_preempt_fence.c b/drivers/gpu/drm/xe/xe_preempt_fence.c
-index 4aa570fe745d3..40a0f882978b0 100644
---- a/drivers/gpu/drm/xe/xe_preempt_fence.c
-+++ b/drivers/gpu/drm/xe/xe_preempt_fence.c
-@@ -12,11 +12,14 @@
- #include "xe_guc_exec_queue_types.h"
- #include "xe_vm.h"
- 
-+/* Delay between retries while the suspend wait can't complete (VF recovery) */
-+#define PREEMPT_FENCE_RETRY_DELAY_MS	100
-+
- static void preempt_fence_work_func(struct work_struct *w)
- {
- 	bool cookie = dma_fence_begin_signalling();
- 	struct xe_preempt_fence *pfence =
--		container_of(w, typeof(*pfence), preempt_work);
-+		container_of(to_delayed_work(w), typeof(*pfence), preempt_work);
- 	struct xe_exec_queue *q = pfence->q;
- 
- 	if (pfence->error) {
-@@ -27,8 +30,14 @@ static void preempt_fence_work_func(struct work_struct *w)
- 		if (err == -EAGAIN) {
- 			xe_gt_dbg(q->gt, "PREEMPT FENCE RETRY guc_id=%d",
- 				  q->guc->id);
--			queue_work(q->vm->xe->preempt_fence_wq,
--				   &pfence->preempt_work);
-+			/*
-+			 * Don't retry back to back: we get EAGAIN immediately
-+			 * while VF recovery is pending, so an immediate requeue
-+			 * would spin the ordered wq and could starve the recovery.
-+			 */
-+			queue_delayed_work(q->vm->xe->preempt_fence_wq,
-+					   &pfence->preempt_work,
-+					   msecs_to_jiffies(PREEMPT_FENCE_RETRY_DELAY_MS));
- 			dma_fence_end_signalling(cookie);
- 			return;
- 		}
-@@ -81,7 +90,7 @@ static bool preempt_fence_enable_signaling(struct dma_fence *fence)
+diff --git a/drivers/gpu/drm/xe/xe_guc_ads.c b/drivers/gpu/drm/xe/xe_guc_ads.c
+index a638b1821166f..e830d1eab4ac2 100644
+--- a/drivers/gpu/drm/xe/xe_guc_ads.c
++++ b/drivers/gpu/drm/xe/xe_guc_ads.c
+@@ -386,9 +386,10 @@ static void guc_waklv_init(struct xe_guc_ads *ads)
+ 	/*
+ 	 * On GuC firmware 70.66 and above, use the Feature KLV (shared with the
+ 	 * WA KLV buffer); older firmware uses GUC_CTL_DISABLE_MULTI_QUEUE in
+-	 * the init params instead.
++	 * the init params instead. Only the primary GT supports multi-queue.
  	 */
- 	if (!pfence->error)
- 		WRITE_ONCE(q->lr.suspended, true);
--	queue_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work);
-+	queue_delayed_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work, 0);
- 	return true;
- }
+-	if (!xe_configfs_get_enable_multi_queue(to_pci_dev(gt_to_xe(gt)->drm.dev)) &&
++	if (xe_gt_is_main_type(gt) &&
++	    !xe_configfs_get_enable_multi_queue(to_pci_dev(gt_to_xe(gt)->drm.dev)) &&
+ 	    GUC_FIRMWARE_VER_AT_LEAST(&gt->uc.guc, 70, 66)) {
+ 		u32 data = 1;
  
-@@ -113,7 +122,7 @@ struct xe_preempt_fence *xe_preempt_fence_alloc(void)
- 		return ERR_PTR(-ENOMEM);
- 
- 	INIT_LIST_HEAD(&pfence->link);
--	INIT_WORK(&pfence->preempt_work, preempt_fence_work_func);
-+	INIT_DELAYED_WORK(&pfence->preempt_work, preempt_fence_work_func);
- 
- 	return pfence;
- }
-diff --git a/drivers/gpu/drm/xe/xe_preempt_fence_types.h b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-index ac125c697a410..fb24dc39720aa 100644
---- a/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-+++ b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
-@@ -23,8 +23,8 @@ struct xe_preempt_fence {
- 	struct list_head link;
- 	/** @q: exec queue for this preempt fence */
- 	struct xe_exec_queue *q;
--	/** @preempt_work: work struct which issues preemption */
--	struct work_struct preempt_work;
-+	/** @preempt_work: work which issues preemption, delayed on retry */
-+	struct delayed_work preempt_work;
- 	/** @lock: dma-fence fence lock */
- 	spinlock_t lock;
- 	/** @error: preempt fence is in error state */
 -- 
 2.53.0
 
