@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442571;
-	b=q/JtGtbNrnHIm8Siz16z5SiGqoT1H8bA1ENfQYrgTeQTuUVyl5cuzH80r4aGlK2h4Pij
-	 0qckzfW5YP6T0OmO7YttLqzDh5FLzAtsuIansO7AVGU1Jv3UJyxWzAQZ3uffyJKyYDErF
-	 /amI1Nz9MUbIPofZKifakYPMgV1sjCl5WFjqoPeNx49HWgjPEoby5CS8XmGwEcMfgF7cQ
-	 l7W3et8E+N+WP+Dd7nNAhfzBbJ9tb0vhX16+BaZqSQEp9Mvtn8jihnxwxuV+aVDm52rst
-	 Cy2mpihe9ku4LbkwlkOOq4+dXkP0ng7eg+72o4kHiaMwkxeIN7OsaG9MYCRU8fhF4MA==
+	t=1797442574;
+	b=mEBwKt9uhOHwb6brYsIJ7eHcEm0asNPIquCmn9jaYgbgunZeKwLW9qBeC1caQiLxAsf7
+	 iRKk/Evd/spwZBcw/nr0dBNx/y5gFKSbnu4RhNd4C55Am0fD279A0UPiJnxE9oEvDdkMZ
+	 8ulHjWHl3YpUvaJgUvrZ241FTnMkryH7ui/IL7cst4EuVSrijs10Vv/GuAJ7cgHpktmJZ
+	 NySUhaaD7egtHImJmUFCp76pBAIgODnZq5pohsz6ZiJJiwTX20dB7+IwQNU7ji8YSIlko
+	 ulVqRvZ0x/M7oK4sXFc3SZuWr8IEiDjzQX2uTjinEse7LsSrHjkAEOe430mazZu/bZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JQKaSIfIltyJTh+hm0W/voaazFHQ4i9sxTjNyphYI1s=;
-	b=mBesvWznC/P0VaC2vNT2yRLAlhnziNMUuIyPxkSDp/J7nj6lqVg7WUMC7s3Y53e4hAww
-	 KmvjEUQx96pYaenNcrT0q+PMmy6hka9Ug2+zSCt09MplUqtgN8EAYgqgpr7d+2cT0+WKI
-	 m4wl+on15VMDo/7nVfsvU37wsXAAnanSrGe3Cn1/CSrpcg0j4TcuHKs8bu4mfe6fG3D3T
-	 eYTFJ/cFHWDBF01bs9uPOaVa9izujkSE/9aBEwZRDgmZhZkn2gNueyB66bpxlJtrenuMu
-	 lwtv9sN/KhUeRN4ICuuoas7CK2gDZ4FaRqY/fhbWsmPeRb8FEzliUJkvhGQD+UFQzBQ==
+	bh=FaRdM9cBFW7Uc7qtIDffR84rZPgDVRbrYnkRCjG3xG0=;
+	b=V6VPnccrNCvKZhdkk4Q2tv/N5NpHPU7h0G08zGfz6TXiHBGj88Ehl62BoKdHJ9S1pLub
+	 OJJp2j3UGb5Dv7Jh4c3dBFh2CgLJ+S/JPmZmh+VPceaVLH4m+eYQ1GUm/6QiMtQERpZdT
+	 b4lJWVq8r9+B2cwFffEbVrvV7Irtf+zxNeZEokmjmNWz2KzsLt8sgwDcd/4Drwu+dZ6sm
+	 qBybB9PsNyIczlDPkHVnYuzwZpUBWiIjYYMKuoPbd3T5SSMoJHIOVFXL73pgOW32kyNx7
+	 zXUvkyEv33pIkXAXWqSskDny1MlLGGZ/rrvUrQel/8d+a+wovf0OMdzAoJJM3iTYHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVCC931m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rYKhRYkW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DEA606A31D;
-	Wed, 16 Dec 2026 17:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FE3606A31D;
+	Wed, 16 Dec 2026 17:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVCC931m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4DD1F00936;
-	Wed, 16 Dec 2026 17:36:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rYKhRYkW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 424F91F00936;
+	Wed, 16 Dec 2026 17:36:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442571;
-	bh=JQKaSIfIltyJTh+hm0W/voaazFHQ4i9sxTjNyphYI1s=;
+	s=korg; t=1797442573;
+	bh=FaRdM9cBFW7Uc7qtIDffR84rZPgDVRbrYnkRCjG3xG0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xVCC931m4+wAdDIGpxS9NbaBQ4IgWdqgVMiDXFzceVnzs+FKu8bfcuxumUrGykJrp
-	 oMq3bbR8We8u0JnpjZhPt2vXrbaMnC3dgDaPtWoVB4fTBwZQMI7CoQ9xaeLyx1Uqh8
-	 Kp6YWALeSmXfOMIBz725FgwZvTbIvvvp1bOqXJA4=
+	b=rYKhRYkWR24VlRg0TFIzFb4ZxS67yoS8tvTFrvPbtI4TTfEbKMLs6QibsqePBlWeh
+	 I+CsG5V+zBZxzb2X9i9EN5ndAD7vG2X59EYuoim+CfENq7osCVWx6M4SIxK56p/SW7
+	 JTwfaJDWlad0fOTlJmHZJjbFIhRLpWb3IhMZaUDY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Tao Zou <zoutao@linux.alibaba.com>,
+	Bodo Stroesser <bostroesser@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 084/631] xhci: check for halted host before accessing virt devices in xhci_check_args()
-Date: Wed, 16 Dec 2026 15:44:20 +0100
-Message-ID: <20261216145256.291425533@linuxfoundation.org>
+Subject: [PATCH 6.6 085/631] scsi: target: tcmu: Fix inode use-after-free in global data block pool
+Date: Wed, 16 Dec 2026 15:44:21 +0100
+Message-ID: <20261216145256.318628314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,81 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Tao Zou <zoutao@linux.alibaba.com>
 
-[ Upstream commit 7d692f99a9e918867c6d8b273608ef426fd715c2 ]
+[ Upstream commit bcb67621a580ad3850ed47d953bdd93576e67c11 ]
 
-xhci_resume() may halt and reset xHC. It then frees all virt devices
-without holding xhci->lock, before the host is reinitialized and
-started again.
+tcmu_open() stores the character device inode in udev->inode, but
+tcmu_release() does not clear it.  If tcmu-runner exits while the LIO
+configuration remains, delayed global data-block reclaim can later
+dereference the stale inode in unmap_mapping_range() after the VFS has
+freed it.
 
-xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
-for a halted host after it has dereferenced the virt device.
+The open file and its VMAs already keep the inode alive while mappings
+exist, so no additional inode reference is needed.  Protect the pointer
+with cmdr_lock, clear it in tcmu_release(), and skip only the mapping
+invalidation after the final close.  Block reclamation still runs.
 
-If an URB is submitted while the virt devices are freed, this can lead
-to a NULL pointer dereference, or a use-after-free of a virt device
-whose rings and contexts were already freed.
-
-This is possible during runtime resume. Userspace can allow a device
-opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
-still submit URBs to it.
-
-Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
-set under xhci->lock by xhci_halt() before the virt devices are freed,
-and cleared only when xhci_start() starts the host again.
-
-Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-3-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: b6df4b79a551 ("tcmu: Add global data block pool support")
+Signed-off-by: Tao Zou <zoutao@linux.alibaba.com>
+Reviewed-by: Bodo Stroesser <bostroesser@gmail.com>
+Link: https://patch.msgid.link/20261128132934.11219-2-zoutao@linux.alibaba.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/target/target_core_user.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 872fc123f52bc..bab988155c224 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1440,6 +1440,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
- 	}
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index 6e896e905fd6a..5a69c3a2620a7 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -1950,7 +1950,9 @@ static int tcmu_open(struct uio_info *info, struct inode *inode)
+ 	if (test_and_set_bit(TCMU_DEV_BIT_OPEN, &udev->flags))
+ 		return -EBUSY;
  
- 	xhci = hcd_to_xhci(hcd);
-+
-+	/*
-+	 * Check halted before touching virt devices. Resume halts the host and
-+	 * frees all virt devices without xhci->lock if it needs to be reset.
-+	 */
-+	if (xhci->xhc_state & XHCI_STATE_HALTED)
-+		return -ENODEV;
-+
- 	if (check_virt_dev) {
- 		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
- 			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
-@@ -1455,9 +1463,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
- 		}
- 	}
++	mutex_lock(&udev->cmdr_lock);
+ 	udev->inode = inode;
++	mutex_unlock(&udev->cmdr_lock);
  
--	if (xhci->xhc_state & XHCI_STATE_HALTED)
--		return -ENODEV;
--
- 	return 1;
- }
+ 	pr_debug("open\n");
  
-@@ -3928,7 +3933,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	if (ret <= 0 && ret != -ENODEV)
- 		return;
+@@ -1991,6 +1993,7 @@ static int tcmu_release(struct uio_info *info, struct inode *inode)
+ 	if (freed && list_empty(&udev->tmr_queue))
+ 		run_qfull_queue(udev, false);
  
-+	/* Halted host returns -ENODEV before virt device is checked */
-+	if (!udev->slot_id || !xhci->devs[udev->slot_id])
-+		return;
-+
- 	virt_dev = xhci->devs[udev->slot_id];
-+	if (virt_dev->udev != udev)
-+		return;
-+
- 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
- 	trace_xhci_free_dev(slot_ctx);
++	udev->inode = NULL;
+ 	mutex_unlock(&udev->cmdr_lock);
+ 
+ 	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
+@@ -3249,7 +3252,9 @@ static void find_free_blocks(void)
+ 
+ 		/* Here will truncate the data area from off */
+ 		off = udev->data_off + (loff_t)start * udev->data_blk_size;
+-		unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
++		/* All VMAs are closed before the last fput calls tcmu_release(). */
++		if (udev->inode)
++			unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
+ 
+ 		mutex_unlock(&udev->cmdr_lock);
  
 -- 
 2.53.0
