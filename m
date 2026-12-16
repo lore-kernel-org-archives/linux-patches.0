@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399569;
-	b=UWX/2e7b6JKeXhVpW98Fgm+fujNlkIWSoWaz+HLX+82Yw4QIxnFxRFtMTThu144ZO7Tj
-	 PBwqzup2lennDq2iHlkB2l7W0HHzbm2Vz1flN33Krd/X3XWlVeEARUC2KS8XKsFKxVD+f
-	 NqFjWpscwt9KLeUjVqp+iQuLSSfx2X9HmfYacSlvAYTMuAgEG+P8N0DTQKFIQb6S5xd4X
-	 i0ReOxCG9IPclnQanhw3Zbnaspdh8bhW42fNJm2ArC5/mjwuPrY5FfVFGOIoc1eYof6N9
-	 JlnAjZJsAuXrGo/ZZbwR3oOOI0indhrEIoXx6M9JeY/DKHr6VxoTx0z0b4BUWb+Wx2w==
+	t=1797399583;
+	b=DUzxOwEdey/H/7PeY2V6UMuWT9GCRveF06B146CvmA0EP1NBOy0pyuGGcfPZH+kWokEF
+	 THq7jR57Xo58j1422KS1KRvZpz/rEPTuQCP5KQecRoZghwJVWeduqaWcUSqFl5rDI9DQs
+	 9pUQXjzGZEmJ+9OtUCrf4s41OFQi04887biIQsvMdT8Av1xVs9ZMTCrlsk5pr0zE+m9u2
+	 nsKe/fnkzy0/gpf+ScpXrafcWJE0Q1KF5GDSGJr3zOlFaiaJDcLFKJUvMgKjCCOZYtT1V
+	 /1Top8jy74u0VK/39AWAXomHOSbinIR814QBylN4W72Gz2GJQKawZJNo+LGAfDO0OIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6X/sqK7BgDLv+vqJNQXcdDfMAkyAbs+N39t97C4Xbsc=;
-	b=nRFo+H/jixZarsHu3y9ZBWsfQrVTRxA3+IXJ3Hdbmc3nhC7ZmAjNENU7lfwlpWjmdeP4
-	 lZG8jj68HM0FMZxB/WEKF4HCoCIKvgfVyMNQz6GRQSYsvNnqBncFgN267YZOm0BRo7B3L
-	 IH8t4JUBXBWUfwre5MMsCXzXieks4Gw1A46vxBAzS9YbTHwBOXUkMyJErsZrMWCqy9yZr
-	 Tv35msxwkTrt/BT2dNBY5lN7INK6Ttq9WPZimYRDX2epLraspI71VL8n5/uJuBlb48l+Q
-	 BO5r9uv0yJHvlYgMepQg6Sgo9ehlR/L4gk8pzQzmdGa/9G62p2XJdymitalKVioUCZA==
+	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
+	b=jcyGt00KCOYC9fSmXNMhP3S+5198lllWLBgjs0wzIK4o9vQC/ZZ4pvh7hak7Cs0taGWr
+	 dj9PxTi5zOqoec1cOnXfRTpNj26IEIvPhzGh6c6jkiafZxkzVtPElI+8sfbncEQalhHi4
+	 jsPP9eDlGWM+n31WpRuy+oOyhenKYrD4DFEWY9sMHJAEyjxS+/9dOVyQpt/D5Ff37I+Iq
+	 foGtlJBCJYWtuObtnY7ag94AKf5gF8Mh0x8ofXi+3mh+TQuUJ5Vw2WSbniXIjs26fPGj/
+	 Wg5gyJHdVMgUfrDuyXpuAul+RlXwafDq6xSh+nKV3M2cOCQAYA8j60VIdme60sFUnnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jllW6wt1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR8KOH9d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B014606A31D;
-	Wed, 16 Dec 2026 05:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82A4606A31D;
+	Wed, 16 Dec 2026 05:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jllW6wt1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E021F00936;
-	Wed, 16 Dec 2026 05:39:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR8KOH9d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90741F00936;
+	Wed, 16 Dec 2026 05:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399568;
-	bh=6X/sqK7BgDLv+vqJNQXcdDfMAkyAbs+N39t97C4Xbsc=;
+	s=k20260515; t=1797399583;
+	bh=FlkQyuR4+McvuxWLS5Lp5NlWtzDB1aXeUnjIH9C+kwc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jllW6wt18ogzvCT2/X67K9Y2/QuealhR0NEMiKXV0FrISm8K0ySxm46l1QFpAJ+1+
-	 ALzCsYW6eBvkaleOktV1Hx/PXgpgaNZTlkGBYJNhcdLBfd0JquaLujb8LJNpefEZqv
-	 XtZOpiO8pTfV8c+GChKnXGSqInNDdQGP3xpNNbCIR3eaGmVq225NngFmFylNxQqCaY
-	 DJjtpPFQVghKAu8Z6vFJ1R8fULnHT+l6S8J2whniJFXY6pvDT1WYskPWjbArvyLtC5
-	 Z37waDwJ6bAxKByw7l1fcasuj1kIHMIv52Boime6sEqydvfzLbr4rtfyQJye3eTswL
-	 g7lXTNoHMfl2g==
+	b=MR8KOH9d3lfRkPEi03UEBNlto0u+Pt+QkfIiRCKaH9djlq89qKW60sm0OH+5FN9WF
+	 Xh6rRG5C5laL1ZL0A0hMaopKGG9Xe2trNxS9wWro54/Wy6ZYc5zJwrgMAcVt5ngzip
+	 h28gCNpM3AjY4aI/m9Fgpimy4c3kpN9itwf/Alz2sCna7uORbU0Z8s3LWcuvJuQSnq
+	 YQgbX3ys+Mvz+tkUhBJ3bF4WBdRlIWRUhCJsOVUNI849S+XGhz1jMUmZWBJprqOj9K
+	 Dr+DQnEwXgR5xbbVeqf+wdoSC9opBzE8fFEB39DlhdF67SN1nVPZ7Uw4rcaI/bsP8y
+	 rwh6eh9EF/pEQ==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
-Date: Wed, 16 Dec 2026 11:07:34 +0530
-Message-ID: <20261216053807.127524-5-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 05/37] powerpc/pseries: Clear memory after making it shared
+Date: Wed, 16 Dec 2026 11:07:35 +0530
+Message-ID: <20261216053807.127524-6-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,48 +100,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The comment in share() warns that sharing operates on whole pages and
-can expose unintended data to the hypervisor. Memory whose previous
-contents must remain private therefore needs to be cleared before
-uv_set_shared() makes it accessible to the host.
+Clear the final shared mapping after uv_share_page(). Firmware may scrub
+memory with nonzero values during conversion, so clearing before sharing
+would not guarantee a zeroed result. Also clear the range when memory
+encryption is inactive.
 
-The common CoCo allocator masks __GFP_ZERO because a private-to-shared
-transition may modify memory contents, and currently clears the
-allocation after sharing. On s390, that ordering could expose previous
-contents before the clear.
-
-Clear the range in set_memory_decrypted() before calling
-uv_set_shared(). This also establishes the zeroing guarantee that
-subsequent patches will use to remove redundant caller-side clears.
-
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/s390/mm/init.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/powerpc/platforms/pseries/svm.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
-index be7e009e7b59..fdacd9380286 100644
---- a/arch/s390/mm/init.c
-+++ b/arch/s390/mm/init.c
-@@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
- int set_memory_decrypted(unsigned long vaddr, int numpages)
+diff --git a/arch/powerpc/platforms/pseries/svm.c b/arch/powerpc/platforms/pseries/svm.c
+index 7a403dbd35ee..0970f1fb76d7 100644
+--- a/arch/powerpc/platforms/pseries/svm.c
++++ b/arch/powerpc/platforms/pseries/svm.c
+@@ -9,6 +9,7 @@
+ #include <linux/mm.h>
+ #include <linux/memblock.h>
+ #include <linux/mem_encrypt.h>
++#include <linux/string.h>
+ #include <linux/cc_platform.h>
+ #include <asm/machdep.h>
+ #include <asm/svm.h>
+@@ -53,13 +54,17 @@ int set_memory_encrypted(unsigned long addr, int numpages)
+ 
+ int set_memory_decrypted(unsigned long addr, int numpages)
  {
- 	int i;
-+
+-	if (!cc_platform_has(CC_ATTR_MEM_ENCRYPT))
+-		return 0;
+-
+ 	if (!PAGE_ALIGNED(addr))
+ 		return -EINVAL;
+ 
+-	uv_share_page(PHYS_PFN(__pa(addr)), numpages);
++	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
++		uv_share_page(PHYS_PFN(__pa(addr)), numpages);
 +	/*
-+	 * uv_set_shared() exposes existing contents to the host; see the data
-+	 * leakage warning in share() in asm/uv.h. Clear private data first.
++	 * Firmware may scrub pages with nonzero values during
++	 * private-to-shared conversion. Clear the final shared mapping
++	 * after the transition so that callers receive zeroed memory.
 +	 */
-+	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
-+
- 	/* make specified pages shared (swiotlb, dma_alloca) */
- 	for (i = 0; i < numpages; ++i) {
- 		uv_set_shared(virt_to_phys((void *)vaddr));
++	memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ 
+ 	return 0;
+ }
 -- 
 2.43.0
 
