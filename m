@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438034;
-	b=gDtve1/MIj9dDJxTqBDkcJc7l96TarwhLmJp4vLAAkU9wHjv6Av7PgfZvHDFLYLAYsZk
-	 POtcvemLdYAY85otQ4OK5stv/I2LRaGluO7FB0fp+bbIpOJ/RnD+ZtRz/fOhqr7vpuo99
-	 hpwTMUTSEg/gs0hp0GMi3ra71rG7VlBqWM/eYe5Dep5zjcvZ6AZNZB6sgcfhhhmLKuOUl
-	 Wrk+05r1fYwPRxspeHhdpxWasvxwJkdwLqH6ST1c8AG0HJNfN8aIJdinHSrsDnRTo/6Zq
-	 shl4hpSXUQ3WMrt4vfjPqqkMNUsfH7eJC9cVJkA368fCOn9PnE3le7jjttjlwfi7t/Q==
+	t=1797438037;
+	b=gnzqMyEkSEiubQ8BDvoGZFHRwjroXKu69KYo8/oxNvnk/ehDaaOXcyapcMSkVNu6JOwJ
+	 dS5FgXxSwd7luKKOVqioMG+M1EevvhHL/w+6kXrW9FkaNDhalamC2DuRZmfiZzQcbsQJ4
+	 QY680PVbZKIF0FMqAGzUdx/ixg79kYlEJJ7esZvol41jsk2jFwK8ToHonkJugs26OL+OX
+	 gFp8l+bL+OcDtiCOaiYtnOalfcd1FqkjkWrnqVjud0tZwSpSES8LM7lFe5b+zBGwJaN1z
+	 kKntc4RcPeX76uhIb98tUXRxPWaLHnmF1GjpGFQD6CftzBTg6MOGM8ne83NWRV3qpEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SPUZZhpe2SJ6FYrNTRjivXlUHF5aEhRqGQmc6r6Ergc=;
-	b=E76F39H+N+FhTgQt2MLJgruslXx2LTiINzTNseqSPRSwgDJEA0quMu3hwnXh7GvpIkgd
-	 XRCgPm8qbGVx9zWn8UXwavm7WR+YwcpfwVgZeQNUMloRWIImKYoNdWJyCIYvqJOKLWzqJ
-	 GZ52G0Pd8CaN/Yta7A3prMBr2LuavIMx4B2Ntwy0Z8WjDbwul57vMgVZAaRovAIQd5vkK
-	 iNFmD0Ht3/LZ7scdh/4fjLv9/DSz8nfkBuicvgHTQ8JIUvE/wU8mKQlbHKcLd2ZaXNJuT
-	 37QkW+Gp94yyRvdbaIgHqCNbJb/z6Y3IkgP9s3MTlkd7jnrJt+EmK15HhtenuLvPlBw==
+	bh=w2BkWQcectG2RElnuGoi/W2TRBf23WNnptvf+3Roof0=;
+	b=Mv/8fruqFUgZnE638zql7MyjQ58o6LQ1o63Y2Ad9oFJUAPSdSlr7PZuKkhT4hWHHfKZF
+	 7rkUUl1hFVnDORnTskiuEwEcrOL5K7UwK9U9LWP3mPTKgt2Ou/O955qP4pHiqKNVxyKed
+	 ACdvlTek2X1SFG2x5TVWlemvbDEa8+i/Ve9nG3A1FrS7fvcRlHSjKB0DSyHbQDjKDOO/G
+	 uu3fbDDegnNtyBF1TgkMlT6hjRzXCb6w8aWHygrdaC7UmadsUwFm96MlqZXfr+jZ4KCCz
+	 ur0J30CKPvjQWRhfmnJdUhlsYcXFr9OYy3sNgZY4YOqtRE8VgzgG5Qn+XBPjcqpdnRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1T7Q5re;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bAA7+Vjj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1309606A334;
-	Wed, 16 Dec 2026 16:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D20606A320;
+	Wed, 16 Dec 2026 16:20:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1T7Q5re
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB5811F01562;
-	Wed, 16 Dec 2026 16:20:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bAA7+Vjj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4441F00936;
+	Wed, 16 Dec 2026 16:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438034;
-	bh=SPUZZhpe2SJ6FYrNTRjivXlUHF5aEhRqGQmc6r6Ergc=;
+	s=korg; t=1797438037;
+	bh=w2BkWQcectG2RElnuGoi/W2TRBf23WNnptvf+3Roof0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n1T7Q5reE9yscMe/ILgVoZToYHE//9Dz8dOoz+u30D1IrjtBRD1tvUal9aZ4VKvI8
-	 9m+cIUkLlsoV6MxzMXABp6nRR72cNJ9dd3dds4zylnbioomruo99SPs+L3ZGv7GSqE
-	 YZHa9COc4PFCP5/3K26/HF4/sjX+Zj6VUQE1XWec=
+	b=bAA7+VjjLmmXUEq3ZoC4UjXHdBF4jkO50FKDkS1gBthqIG3+Ge0tWRwp3M4PFKfa+
+	 s6LB9FvySMV7xOfC9CzkONY79yxd4FwP6KVcnFj5ecWkygcTZ7b60iDpd5bUphWvl7
+	 cRtnViokAL4qjuEEeguqY/yeo6kQI9+yxz+ai9XA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
 	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 199/986] bpf, sockmap: Dont let an SK_DROP verdict stick
-Date: Wed, 16 Dec 2026 15:40:58 +0100
-Message-ID: <20261216145334.250709407@linuxfoundation.org>
+Subject: [PATCH 6.18 200/986] bpf, sockmap: Dont let an SK_PASS verdict cover the next message
+Date: Wed, 16 Dec 2026 15:40:59 +0100
+Message-ID: <20261216145334.274943681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,45 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 436c4cfa071e1b48aae94dcd73b69ef6fca2eba3 ]
+[ Upstream commit f4c044966d6c896c46ea0fd929df3b7c06529ef8 ]
 
-The verdict of an sk_msg prog is valid for one message, or for the bytes
-that bpf_msg_apply_bytes() requests. These bytes can come from many
-sendmsg() calls. Thus tcp_bpf_send_verdict() keeps the verdict in
-psock->eval and runs the prog only when psock->eval is __SK_NONE. The code
-that resets psock->eval is after the switch statement, but the __SK_DROP
-branch returns before that code. Then sendmsg() drops all subsequent
-messages with -EACCES and does not run the prog.
+tcp_bpf_send_verdict() keeps the verdict of the sk_msg prog in psock->eval
+and runs the prog only when eval is __SK_NONE. For __SK_PASS it resets eval
+only after tcp_bpf_push() returns 0. But the push can release the socket
+lock in sk_stream_wait_memory(), and it can fail. Then another
+tcp_bpf_sendmsg() sends its message and does not run the prog.
 
-Reset psock->eval when apply_bytes is 0, as the __SK_REDIRECT branch does.
+With bpf_msg_apply_bytes() the verdict covers apply_bytes bytes. After a
+failed push, apply_bytes still includes the sent bytes. Thus the verdict
+covers more bytes than the prog requested.
+
+Reset eval before the push when apply_bytes is 0. If this push fails, the
+prog now runs for the rest of the message. The same already occurs when a
+message does not fit into one sk_msg.
+
+When the push fails, subtract the sent bytes from apply_bytes. When
+apply_bytes is not 0, eval stays __SK_PASS during the push, and the prog
+does not run for another message, as today. The verdict must still cover
+the bytes that a failed push does not send. But such a message also lowers
+apply_bytes. Thus, if apply_bytes is 0 after the subtraction, end the
+verdict, as after a push that returns 0.
 
 Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-3-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261102072112.4160195-4-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/ipv4/tcp_bpf.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index ae0b3a84115af..611b26ebbd79a 100644
+index 611b26ebbd79a..44094b71b88f9 100644
 --- a/net/ipv4/tcp_bpf.c
 +++ b/net/ipv4/tcp_bpf.c
-@@ -511,6 +511,9 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
- 	default:
- 		sk_msg_free(sk, msg);
- 		sk_msg_apply_bytes(psock, tosend);
-+		/* The verdict holds for apply_bytes, not for ever */
+@@ -459,8 +459,22 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 
+ 	switch (psock->eval) {
+ 	case __SK_PASS:
++		/* The push may sleep without the socket lock, and it may fail */
 +		if (!psock->apply_bytes)
 +			psock->eval = __SK_NONE;
- 		*copied -= (tosend + delta);
- 		return -EACCES;
- 	}
++		origsize = msg->sg.size;
+ 		ret = tcp_bpf_push(sk, msg, tosend, flags, true);
+ 		if (unlikely(ret)) {
++			/* A part of it may have gone out */
++			sk_msg_apply_bytes(psock, origsize - msg->sg.size);
++			/* Another sender can use up the rest during the push */
++			if (!psock->apply_bytes) {
++				psock->eval = __SK_NONE;
++				if (psock->sk_redir) {
++					sock_put(psock->sk_redir);
++					psock->sk_redir = NULL;
++				}
++			}
+ 			*copied -= sk_msg_free(sk, msg);
+ 			break;
+ 		}
 -- 
 2.53.0
 
