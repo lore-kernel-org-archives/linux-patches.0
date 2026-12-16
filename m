@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438605;
-	b=f32tuR3akLpoM32ysYrwXhvuPggRBztaE0JxDXRQckNwNMgEcWd75Be0/tW6iNyzq2iL
-	 Fdar4divgxscScsuLNu6lH+9r66iFLlukzuy15eA8RbYXk5kOc3vwb7NkZYNT+mgpmZpo
-	 n3MU0M/eK+ZdsIrT0KMvZKx588duQE9bM4DbZhkqVzHa9KfBlq7QRDLRjOs+5WgbuPH2t
-	 Q+FHAhFYf5FlTqSgairqIM2C7ejFxw9Piq/0Zm3HaWD03bmpFtJnX2zBQwtyoW0jSDF0d
-	 dBZxUaatuJ3VmO1JXs87sPxJvxw+D29g3epRlNgP/gLUJBKquH592llAqpS6uWdlSbg==
+	t=1797438608;
+	b=eJX10f4R6fHEMWBJs2nFNP4KB7uhOa8Q/DJKaIN7LwfJkRKkuRuLqrSrWMQtOwwiKkXu
+	 9UGuDu0i7reaXyjAzU68y+Ow+OsNKXCY8IMN6z3cYNawvjI4FgbWk2t1wNTxbP/FUXHZ6
+	 Fa4p/Gl2B0qWnBKkik6B74u/WnsxLX5iJJQFU8aLQxcyntf64pvbK8cjzyyooqHssTIlx
+	 +U4nVmtIfh1qOEsVGbZP0Vy8xBG8OoIALenW3d1pVylWwZJPzY7LPety/FNLw4ZIupqZq
+	 8yrWEnlVx/N7ehQoGnciZww1PxqKZ5xS3gEPCsfHeu3nl7k89dnSfyUfzt7fNIGlFyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438608;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EF2lndT2LstYZJiaWoyjFMY/gIoBNg8RDgVhfQfGLaY=;
-	b=VSYJEQSZHPG0MIr9BF/+lKg18IU/4EIzm3A+aNXCAfUv/pbcdSRrnFo7zz8zldUzlAfi
-	 Pmi4N2BsZ5ThESn0m2Ut/UZFv3yfWU0HSR5b5dCeHxVj/Cb+6ojgYWho69MHik+q6I6Sn
-	 yxZWDK1vR3o/D6OkCqDW6wL4q/1zzdtsz/bLOnPR/9QHhCgZ9jsE4rinX1C2wAiwPdbv7
-	 dl5ji9GO5ixHwZSTqz/7q4X9wY1ZBhO70WLmT5dS+nenrMk4e91Szwcii/vmcU2C+mc6j
-	 AcKVyqte9xhgakU70jG/k6/QGRkky2dmMDcqDJMVI3aeuO5lx7emXf7LCiF5LkXBdyw==
+	bh=GNDqr0wAbIhq5ASD1mlWRkemQfTUKQGs6eypGE/pH7Q=;
+	b=ulykjOqtFrfEeYMQ4rsSsd1l3NgtY9qsVq3+jMgmJ0TM3X85aXtX64VJ74T9paHIuDD9
+	 YNTRCUl03cg4Kg5iFzzb5S/oKAg+yJs2dUzJp3q49k0ZevEXrWx7H9DbX66GaZ/QGuDUV
+	 tHQPC63ubGyk952C+op+fsQ8fVmD9w+tH63MFziWHA3hu0yLEep5VwbhrM5/VOfdi5YOw
+	 B5QEVXvdKPJ6f3+xCEYLJJ8MgEQfhRG1Dmp1/Yxgbmc63rN5+VZ1COsatSeZroZN6KyDl
+	 j19AAmQ72o05pjwRCbopxrL6DlO2fvtsteLHeDnilBA68aXH2B36wWMQXDklxIXx/Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o9QL0PJs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lS28sLO6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C925F606A321;
-	Wed, 16 Dec 2026 16:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B75D606A32C;
+	Wed, 16 Dec 2026 16:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o9QL0PJs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BF461F00936;
-	Wed, 16 Dec 2026 16:30:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lS28sLO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE09C1F00936;
+	Wed, 16 Dec 2026 16:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438605;
-	bh=EF2lndT2LstYZJiaWoyjFMY/gIoBNg8RDgVhfQfGLaY=;
+	s=korg; t=1797438608;
+	bh=GNDqr0wAbIhq5ASD1mlWRkemQfTUKQGs6eypGE/pH7Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o9QL0PJshzBEu6jBcMc+uLyLD+T1lhlBfdZilU65z/hKROdZrxWAkOX64crGr31r5
-	 6F7MEU/hGsE/DExyaTKj0+Lo59zFQElCGWRTfnmR2XjoeQK1LPHkzF3KJoSQCXUdLc
-	 f3cB7cGVif0ThwylQfS1CvgqOHwv0rFPg/k4Nj9s=
+	b=lS28sLO6dJsEIn8maT/8AQtQW7YDtOU4A9P07tdeJpOf9XWOA+N9s3FRaWaFSNRbL
+	 w6Pgg3Pr+ifeXe99YIy0vhPxnCaxee2AnabmxjmUnC6d77f0eGPTCA9i//Le9xI9mM
+	 /f+BT2icL7FcNrfvXSHHB1PFcBe/bg47Iquvu6mE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Reid Downing <skibletz@gmail.com>,
 	Sashiko <sashiko-bot@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 6.18 403/986] memory: fsl_ifc: guard optional NAND IRQ cleanup
-Date: Wed, 16 Dec 2026 15:44:22 +0100
-Message-ID: <20261216145338.829060064@linuxfoundation.org>
+Subject: [PATCH 6.18 404/986] memory: fsl_ifc: Clear fsl_ifc_ctrl_dev on probe failure and removal
+Date: Wed, 16 Dec 2026 15:44:23 +0100
+Message-ID: <20261216145338.850965200@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,52 +69,185 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit a94cfeb60dc1a9f1e73718d3ba2f9e70834a6b90 upstream.
+commit a78ee2e05f7c7dd09e58ea615960105f78dc3c75 upstream.
 
-The IFC device tree binding permits a controller to provide only the
-common interrupt. In that configuration, irq_of_parse_and_map() returns
-0 for the optional NAND IRQ and probe skips request_irq(), but both the
-probe unwind and remove paths still call free_irq() unconditionally.
+Global fsl_ifc_ctrl_dev is allocated with devm_kzalloc(), so it is freed
+when probe fails or when the device is unbound, but the exported global
+pointer is never reset.  Subsequent calls to fsl_ifc_find() or probing
+of fsl_ifc_nand would then pass the NULL check and dereference freed
+memory.  Issue is mostly theoretical, because there are no users/calls
+to fsl_ifc_find().
 
-Guard the NAND IRQ cleanup with a check for a non-zero IRQ.
+Rework the logic, so the global fsl_ifc_ctrl_dev is assigned only after
+device state is properly initialized in probe(), except requesting
+interrupts.  This makes sure that early call to fsl_ifc_find() will not
+use the device driver while it is not fully initialized.
 
-Fixes: 721c0705906e ("powerpc/mpc85xx: Update interrupt handling for IFC controller")
-Fixes: 3e25f800afb8 ("memory: fsl_ifc: populate child devices without relying on simple-bus")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Clear the global pointer on exit and error paths, to fix the possible
+use-after-free.
+
+Reported-by: Reid Downing <skibletz@gmail.com>
+Closes: https://lore.kernel.org/all/20261025170833.1316443-1-skibletz@gmail.com/
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-1bbccb12-0e0d-40df-bddb-e6251bc0409b
-Link: https://patch.msgid.link/20261009060155.1162262-1-runyu.xiao@seu.edu.cn
-Co-developed-by: Krzysztof Kozlowski <krzk@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-72f58ab4-9f9d-4b00-949c-00929918a3b3
+Fixes: 8e0d09b1232d ("memory: fsl_ifc: fix leak of private memory on probe failure")
+Fixes: a20cbdeffce2 ("powerpc/fsl: Add support for Integrated Flash Controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261101120838.36227-2-krzysztof.kozlowski@oss.qualcomm.com
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memory/fsl_ifc.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/memory/fsl_ifc.c |   73 ++++++++++++++++++++++++-----------------------
+ 1 file changed, 38 insertions(+), 35 deletions(-)
 
 --- a/drivers/memory/fsl_ifc.c
 +++ b/drivers/memory/fsl_ifc.c
-@@ -89,7 +89,8 @@ static void fsl_ifc_ctrl_remove(struct p
- 	struct fsl_ifc_ctrl *ctrl = dev_get_drvdata(&dev->dev);
- 
- 	of_platform_depopulate(&dev->dev);
--	free_irq(ctrl->nand_irq, ctrl);
-+	if (ctrl->nand_irq)
-+		free_irq(ctrl->nand_irq, ctrl);
+@@ -92,6 +92,7 @@ static void fsl_ifc_ctrl_remove(struct p
+ 	if (ctrl->nand_irq)
+ 		free_irq(ctrl->nand_irq, ctrl);
  	free_irq(ctrl->irq, ctrl);
++	fsl_ifc_ctrl_dev = NULL;
  
  	irq_dispose_mapping(ctrl->nand_irq);
-@@ -292,7 +293,8 @@ static int fsl_ifc_ctrl_probe(struct pla
+ 	irq_dispose_mapping(ctrl->irq);
+@@ -205,82 +206,82 @@ static int fsl_ifc_ctrl_probe(struct pla
+ 	int ret = 0;
+ 	int version, banks;
+ 	void __iomem *addr;
++	struct fsl_ifc_ctrl *ctrl;
+ 
+ 	dev_info(&dev->dev, "Freescale Integrated Flash Controller\n");
+ 
+-	fsl_ifc_ctrl_dev = devm_kzalloc(&dev->dev, sizeof(*fsl_ifc_ctrl_dev),
+-					GFP_KERNEL);
+-	if (!fsl_ifc_ctrl_dev)
++	ctrl = devm_kzalloc(&dev->dev, sizeof(*ctrl), GFP_KERNEL);
++	if (!ctrl)
+ 		return -ENOMEM;
+ 
+-	dev_set_drvdata(&dev->dev, fsl_ifc_ctrl_dev);
++	dev_set_drvdata(&dev->dev, ctrl);
+ 
+ 	/* IOMAP the entire IFC region */
+-	fsl_ifc_ctrl_dev->gregs = of_iomap(dev->dev.of_node, 0);
+-	if (!fsl_ifc_ctrl_dev->gregs) {
++	ctrl->gregs = of_iomap(dev->dev.of_node, 0);
++	if (!ctrl->gregs) {
+ 		dev_err(&dev->dev, "failed to get memory region\n");
+ 		return -ENODEV;
+ 	}
+ 
+ 	if (of_property_read_bool(dev->dev.of_node, "little-endian")) {
+-		fsl_ifc_ctrl_dev->little_endian = true;
++		ctrl->little_endian = true;
+ 		dev_dbg(&dev->dev, "IFC REGISTERS are LITTLE endian\n");
+ 	} else {
+-		fsl_ifc_ctrl_dev->little_endian = false;
++		ctrl->little_endian = false;
+ 		dev_dbg(&dev->dev, "IFC REGISTERS are BIG endian\n");
+ 	}
+ 
+-	version = ifc_in32(&fsl_ifc_ctrl_dev->gregs->ifc_rev) &
+-			FSL_IFC_VERSION_MASK;
++	version = ifc_in32(&ctrl->gregs->ifc_rev) & FSL_IFC_VERSION_MASK;
+ 
+ 	banks = (version == FSL_IFC_VERSION_1_0_0) ? 4 : 8;
+ 	dev_info(&dev->dev, "IFC version %d.%d, %d banks\n",
+ 		version >> 24, (version >> 16) & 0xf, banks);
+ 
+-	fsl_ifc_ctrl_dev->version = version;
+-	fsl_ifc_ctrl_dev->banks = banks;
++	ctrl->version = version;
++	ctrl->banks = banks;
+ 
+-	addr = fsl_ifc_ctrl_dev->gregs;
++	addr = ctrl->gregs;
+ 	if (version >= FSL_IFC_VERSION_2_0_0)
+ 		addr += PGOFFSET_64K;
+ 	else
+ 		addr += PGOFFSET_4K;
+-	fsl_ifc_ctrl_dev->rregs = addr;
++	ctrl->rregs = addr;
+ 
+ 	/* get the Controller level irq */
+-	fsl_ifc_ctrl_dev->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
+-	if (fsl_ifc_ctrl_dev->irq == 0) {
++	ctrl->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
++	if (ctrl->irq == 0) {
+ 		dev_err(&dev->dev, "failed to get irq resource for IFC\n");
+ 		ret = -ENODEV;
+ 		goto err;
+ 	}
+ 
+ 	/* get the nand machine irq */
+-	fsl_ifc_ctrl_dev->nand_irq =
+-			irq_of_parse_and_map(dev->dev.of_node, 1);
++	ctrl->nand_irq = irq_of_parse_and_map(dev->dev.of_node, 1);
+ 
+-	fsl_ifc_ctrl_dev->dev = &dev->dev;
++	ctrl->dev = &dev->dev;
+ 
+-	ret = fsl_ifc_ctrl_init(fsl_ifc_ctrl_dev);
++	ret = fsl_ifc_ctrl_init(ctrl);
+ 	if (ret < 0)
+ 		goto err_unmap_nandirq;
+ 
+-	init_waitqueue_head(&fsl_ifc_ctrl_dev->nand_wait);
++	init_waitqueue_head(&ctrl->nand_wait);
+ 
+-	ret = request_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
+-			  "fsl-ifc", fsl_ifc_ctrl_dev);
++	fsl_ifc_ctrl_dev = ctrl;
++
++	ret = request_irq(ctrl->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
++			  "fsl-ifc", ctrl);
+ 	if (ret != 0) {
+ 		dev_err(&dev->dev, "failed to install irq (%d)\n",
+-			fsl_ifc_ctrl_dev->irq);
+-		goto err_unmap_nandirq;
++			ctrl->irq);
++		goto err_clear_global;
+ 	}
+ 
+-	if (fsl_ifc_ctrl_dev->nand_irq) {
+-		ret = request_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_nand_irq,
+-				0, "fsl-ifc-nand", fsl_ifc_ctrl_dev);
++	if (ctrl->nand_irq) {
++		ret = request_irq(ctrl->nand_irq, fsl_ifc_nand_irq, 0,
++				  "fsl-ifc-nand", ctrl);
+ 		if (ret != 0) {
+ 			dev_err(&dev->dev, "failed to install irq (%d)\n",
+-				fsl_ifc_ctrl_dev->nand_irq);
++				ctrl->nand_irq);
+ 			goto err_free_irq;
+ 		}
+ 	}
+@@ -293,15 +294,17 @@ static int fsl_ifc_ctrl_probe(struct pla
  	return 0;
  
  err_free_nandirq:
--	free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
-+	if (fsl_ifc_ctrl_dev->nand_irq)
-+		free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
+-	if (fsl_ifc_ctrl_dev->nand_irq)
+-		free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
++	if (ctrl->nand_irq)
++		free_irq(ctrl->nand_irq, ctrl);
  err_free_irq:
- 	free_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_dev);
+-	free_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_dev);
++	free_irq(ctrl->irq, ctrl);
++err_clear_global:
++	fsl_ifc_ctrl_dev = NULL;
  err_unmap_nandirq:
+-	irq_dispose_mapping(fsl_ifc_ctrl_dev->nand_irq);
+-	irq_dispose_mapping(fsl_ifc_ctrl_dev->irq);
++	irq_dispose_mapping(ctrl->nand_irq);
++	irq_dispose_mapping(ctrl->irq);
+ err:
+-	iounmap(fsl_ifc_ctrl_dev->gregs);
++	iounmap(ctrl->gregs);
+ 	return ret;
+ }
+ 
 
 
