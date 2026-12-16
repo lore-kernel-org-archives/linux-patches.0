@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438031;
-	b=S95DYLfVOWmdsPMq7TlZrSenry8F72nEqtW0F3sp/dzVUA80AL6n8Tu8rQ6EVCGYVjmM
-	 4hjyDwx+F252gcSvPUKP3FMsBSCJe2McYMQag4Ds1E/Ew4BA4MoGIInGzQ8kSU7B8Zukr
-	 KSmUTY6nQWWxphK3gVMR/75ZGs8xInY6W8q40T9kzwv9HYBdaj6+FHu+5cqSH8/9URRnH
-	 ddq52SZoL6s2aBeIyHUX9Vksh+sS50Ftlz0E/DSWlKWejNJfjEtiKtNnCS2BMoHkMVGva
-	 7Lmrsygus9Un6lRsGXVh4080qR5yWnNEa0PswkO052zeush2urMw2v3+Ol6W9hdLiaA==
+	t=1797438034;
+	b=gDtve1/MIj9dDJxTqBDkcJc7l96TarwhLmJp4vLAAkU9wHjv6Av7PgfZvHDFLYLAYsZk
+	 POtcvemLdYAY85otQ4OK5stv/I2LRaGluO7FB0fp+bbIpOJ/RnD+ZtRz/fOhqr7vpuo99
+	 hpwTMUTSEg/gs0hp0GMi3ra71rG7VlBqWM/eYe5Dep5zjcvZ6AZNZB6sgcfhhhmLKuOUl
+	 Wrk+05r1fYwPRxspeHhdpxWasvxwJkdwLqH6ST1c8AG0HJNfN8aIJdinHSrsDnRTo/6Zq
+	 shl4hpSXUQ3WMrt4vfjPqqkMNUsfH7eJC9cVJkA368fCOn9PnE3le7jjttjlwfi7t/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438034;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aF6Kl2P6R89MeOZ629B/j03V69blFv0YOF3736/W3mg=;
-	b=UufC43/0BxQD7LNGWd47gYYA1STk6hI85+KFQz927ocC3lEkaQMWeGZCH6LjBJCP/6pm
-	 V76I8WJYtH+2ho8Tm8+QLGPGkX9/C3vDQSEfr8XkhpNpEVU4SeSMZcUHtX9bEXgRIu/7l
-	 KwzcRpiFVnU9+st9aCfPTEe6byvGl9BsOJlFMEu6UpcmvcLN82vzBFNNSpbgWPGuGPlEQ
-	 dJCXZmnkV5mcV3aELXEAxE89ylPGXCvBNRscT7WlGMJqtk/g/kP72T566P3S+UIUHEGB8
-	 EhlNUVpPKac4VvzLW8pk2CHCfp9Oni8Af4wIUs26Gir4PFXRuO5vH+8jRV5Vz/0WmTA==
+	bh=SPUZZhpe2SJ6FYrNTRjivXlUHF5aEhRqGQmc6r6Ergc=;
+	b=E76F39H+N+FhTgQt2MLJgruslXx2LTiINzTNseqSPRSwgDJEA0quMu3hwnXh7GvpIkgd
+	 XRCgPm8qbGVx9zWn8UXwavm7WR+YwcpfwVgZeQNUMloRWIImKYoNdWJyCIYvqJOKLWzqJ
+	 GZ52G0Pd8CaN/Yta7A3prMBr2LuavIMx4B2Ntwy0Z8WjDbwul57vMgVZAaRovAIQd5vkK
+	 iNFmD0Ht3/LZ7scdh/4fjLv9/DSz8nfkBuicvgHTQ8JIUvE/wU8mKQlbHKcLd2ZaXNJuT
+	 37QkW+Gp94yyRvdbaIgHqCNbJb/z6Y3IkgP9s3MTlkd7jnrJt+EmK15HhtenuLvPlBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0GY/bsLK";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1T7Q5re;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F96606A327;
-	Wed, 16 Dec 2026 16:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1309606A334;
+	Wed, 16 Dec 2026 16:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GY/bsLK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0D51F01568;
-	Wed, 16 Dec 2026 16:20:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n1T7Q5re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB5811F01562;
+	Wed, 16 Dec 2026 16:20:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438031;
-	bh=aF6Kl2P6R89MeOZ629B/j03V69blFv0YOF3736/W3mg=;
+	s=korg; t=1797438034;
+	bh=SPUZZhpe2SJ6FYrNTRjivXlUHF5aEhRqGQmc6r6Ergc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0GY/bsLKUcISmvzAj3FPw4oV98Qcfve+itTl4nMnbgPiG4PdMZKv35iud/B0SxATn
-	 yPfJ5XS/oVMA2oSD9z06fCWboZjHrG7dmFwi5kAHbZ79Vu4OIFWoR15Uy2IF6HgCEa
-	 VjM5QUnzojUOWRogh/Y9TTOpgupkkYNDK7u55qlQ=
+	b=n1T7Q5reE9yscMe/ILgVoZToYHE//9Dz8dOoz+u30D1IrjtBRD1tvUal9aZ4VKvI8
+	 9m+cIUkLlsoV6MxzMXABp6nRR72cNJ9dd3dds4zylnbioomruo99SPs+L3ZGv7GSqE
+	 YZHa9COc4PFCP5/3K26/HF4/sjX+Zj6VUQE1XWec=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,10 +44,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Josef Bacik <josef@toxicpanda.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 198/986] bpf, sockmap: Write sg.start when recvmsg() faults
-Date: Wed, 16 Dec 2026 15:40:57 +0100
-Message-ID: <20261216145334.227410823@linuxfoundation.org>
+Subject: [PATCH 6.18 199/986] bpf, sockmap: Dont let an SK_DROP verdict stick
+Date: Wed, 16 Dec 2026 15:40:58 +0100
+Message-ID: <20261216145334.250709407@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,47 +72,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit b889ea1f6dbeab953a3b1e752cc1d4fda2c46927 ]
+[ Upstream commit 436c4cfa071e1b48aae94dcd73b69ef6fca2eba3 ]
 
-__sk_msg_recvmsg() copies an sk_msg to the user buffer and starts at
-sg.start. After a full copy of an element it calls put_page(), unless an
-skb owns the page. It handles 0 copied bytes as a fault. It writes the new
-sg.start after the loop, but not when copy_page_to_iter() faults.
+The verdict of an sk_msg prog is valid for one message, or for the bytes
+that bpf_msg_apply_bytes() requests. These bytes can come from many
+sendmsg() calls. Thus tcp_bpf_send_verdict() keeps the verdict in
+psock->eval and runs the prog only when psock->eval is __SK_NONE. The code
+that resets psock->eval is after the switch statement, but the __SK_DROP
+branch returns before that code. Then sendmsg() drops all subsequent
+messages with -EACCES and does not run the prog.
 
-  element    0: length 0, put_page()   1: fault here   2: not copied
-  sg.start   ^ today                   ^ this patch
+Reset psock->eval when apply_bytes is 0, as the __SK_REDIRECT branch does.
 
-Each subsequent call copies 0 bytes from element 0 and returns -EFAULT. The
-user cannot read the rest of the data. sk_msg_free() starts at sg.start
-too. It calls put_page() for element 0 again and can free a page in use.
-
-Write sg.start in the fault path too. The commit in the Fixes tag removed
-this write. Do not write it for MSG_PEEK, which changes no element.
-
-Fixes: c9c89dcd872e ("bpf, sockmap: Fix partial copy_page_to_iter so progress can still be made")
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261102072112.4160195-2-alexei.starovoitov@gmail.com
+Reviewed-by: John Fastabend <john.fastabend@gmail.com>
+Link: https://patch.msgid.link/20261102072112.4160195-3-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 3 +++
+ net/ipv4/tcp_bpf.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 5a978dd68520d..f2fecfbf68ec5 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -444,6 +444,9 @@ int __sk_msg_recvmsg(struct sock *sk, struct sk_psock *psock, struct msghdr *msg
- 			if (copy)
- 				copy = copy_page_to_iter(page, sge->offset, copy, iter);
- 			if (!copy) {
-+				/* The elements in front of i are used up */
-+				if (!peek)
-+					msg_rx->sg.start = i;
- 				copied = copied ? copied : -EFAULT;
- 				goto out;
- 			}
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index ae0b3a84115af..611b26ebbd79a 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -511,6 +511,9 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 	default:
+ 		sk_msg_free(sk, msg);
+ 		sk_msg_apply_bytes(psock, tosend);
++		/* The verdict holds for apply_bytes, not for ever */
++		if (!psock->apply_bytes)
++			psock->eval = __SK_NONE;
+ 		*copied -= (tosend + delta);
+ 		return -EACCES;
+ 	}
 -- 
 2.53.0
 
