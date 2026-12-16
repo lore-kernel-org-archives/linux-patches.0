@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435276;
-	b=Z4J7j3Zd5HT2TjtKPBu1YIgTWSJ6P9A4EYe7TBwZMqbex2Dg1NpV8BJbKQYzopNmKP4q
-	 A9IEsWES/jV55xMpcIKzLHzF+ag8sbWv83mLEmmlohCkxvzmkikxzF3QjtNv4XmqDNme5
-	 h+QJHnDM41KYv7Ykw2ZfH59Fjx223xj67kj143Qe3mQXQifXyL3JW+FLTsw+HU6NlDFJl
-	 HJOmzGu/uVTuSvBT6qDCcYNQbfmTXgbjJVJcE0Fq9ZDrAwOlMNNxGYmK9VOc2bpL3/8B5
-	 eTEqzF2XjKC6Lu9Q+jzNNeOrSb8dTBvGhJJBFVFTFGb2F46mx7iBUN7rn87Wnzwj/fQ==
+	t=1797435279;
+	b=wwW++2XvCZWauFZ7133mYvr9qwHrLjDkZqsHvJ5GMlJ02ND0LkZCuTr+GHxi1TSbbN4z
+	 LEKxSMVqy3Q3nFTM3XuJRSnPJsscr37HQrGgK+ZhMb7hvrut94+YAvhlmIxuY/QQtFHFu
+	 cvN852k8gaPdP2LrE6MuO2fWe7IMlH/LsKiJR9V3qUYLp5kg/1kbcTSI+2rKSq9qScQDb
+	 qa5F3zryxwn30QIGzAtwkWR4zsEIln09X0AB8KrUYaGX6y6MKf2gy5fg/FAfNlNQIFlA4
+	 NMNUg5VJxGccRs/CNicG5I0j6SEkiaOW3AJmZ4pQMtX90aqyZaQ3cFNAwyCDebwTvKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UWYMC6W5VnkLaxVdP9sNxEPEVfoyD0NPLxEchSXu5Pk=;
-	b=h4mhy+Y2UogF+fjdOC8CFUIrK0TGrKqrCLFyXFkmg2ApeJDAqYzm9YG8RXISWQlsY4jk
-	 dtgod3fhzxMGwYhhkUU5M88a9UzK/8H4LmH8I4xYJpmfPU5ejry2YAtmnYicgbcCirXDP
-	 T9YHmf4YXTS2Ft90cgof1St1lFcU51JbY2ehWwJGak95+k2zhXZxOmFqrDy8PpkXLZI86
-	 RVGd11p34Ljmt9OxQMy9TuKP+Sp6yxeF/17zCUY+Au3AgZLg49P1TLqUNAJiCQEqnSXBW
-	 dPFZxPXoVgGaS1vxi6RjCT1Biqv8gzvfCBrOtLrPCHnLn3K2mhXXG39Up2i/UZP7sqQ==
+	bh=SlQEnAdh3Pfkl+u/efj3qvqcjwYPtsIfmA5M/nPu67I=;
+	b=iaL9XH9CzWBfbrILZNt+3PiNNK8a3DZPGywYgnhon2kD4PcvfofpG67wBpQcTetzf2WY
+	 eAmVzf5hnjSzOs/+forTG8ZHzN7CAOaOG9yPkyeqCWjNmVg+EUehUnKZFjEzvfXg9WW5K
+	 lRTPSiBIqow6ZFAyz2afNKk6miOVf/8/BneE0VXQGVOVX8pexmhoWCR/bZpYPhyh1/5ax
+	 p8z9JA6RAE1ZPgP09hsL+vws9rd/bp+ZAccyoYxVLa3/jSvqvvishIqoOY90jvd8lnguH
+	 Gcs8w3UYSK/7i1X4TXO89iRyqQxo13SWn/587Ac0VK5tf7YhL2x21DmzY4WCsRZT0Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VJzlGVdV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5V41TXH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE86606A31D;
-	Wed, 16 Dec 2026 15:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308C6606A320;
+	Wed, 16 Dec 2026 15:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VJzlGVdV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9341F00936;
-	Wed, 16 Dec 2026 15:34:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5V41TXH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DED1F00936;
+	Wed, 16 Dec 2026 15:34:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435276;
-	bh=UWYMC6W5VnkLaxVdP9sNxEPEVfoyD0NPLxEchSXu5Pk=;
+	s=korg; t=1797435279;
+	bh=SlQEnAdh3Pfkl+u/efj3qvqcjwYPtsIfmA5M/nPu67I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VJzlGVdVVx6J9Y+5RtYqiFQEy3zD7Jy3Lc0agnYA/wv6kd0Gdo9eYITAa2YunwfEg
-	 Nvwf1SJKb/m/WM4mCvn81GQrlj9wbVrgMUBuyhY6xqhfEaaTPi48mVbf6Qh5DtHpHW
-	 ORAiRpoQGfsfJ0+gD7MQ5MFismV1lqsbGVR7TJ4U=
+	b=T5V41TXHX9zZA0Z8pWeJ2PTcHIzaS3hDIGskslhNEswX5FyLBBAKUIoNQUAUa7+Xs
+	 mKVXO9eb2yB647815ByaEMLV5aFzVH/WvT9LhDqji2L71iFMP5FufUsuzYI3xP4uFQ
+	 o86abqwLvW9CSyIJSN7d0/E/o7g/mW3507L1mf4E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Benjamin Cheng <benjamin.cheng@amd.com>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0642/1124] drm/amdgpu: unlink userptr bo_vas under the notifier_lock
-Date: Wed, 16 Dec 2026 15:46:23 +0100
-Message-ID: <20261216145358.732189299@linuxfoundation.org>
+Subject: [PATCH 7.3 0616/1124] drm/amdgpu/vm: reserve TTM_NUM_MOVE_FENCES in amdgpu_vm_lock_pd
+Date: Wed, 16 Dec 2026 15:45:57 +0100
+Message-ID: <20261216145358.050994896@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,72 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Benjamin Cheng <benjamin.cheng@amd.com>
 
-commit 07b8608a4c3564bde3d4e48a4cf5ed0ea099d037 upstream.
+commit 27612b9588d389f51c1e58815ded7ce7a10cbb26 upstream.
 
-The userptr MMU notifier walks bo->vm_bo under notifier_lock, but
-amdgpu_vm_bo_del() removes and frees entries with only the BO and VM
-reservations held. Concurrent invalidation can access a freed bo_va.
+Page table updates may result in PT/PD allocation, which can add up to
+TTM_NUM_MOVE_FENCES to the resv.
 
-On Navi48, racing userptr BO close with MADV_DONTNEED triggers:
-
-  BUG: KASAN: slab-use-after-free in amdgpu_vm_bo_needs_update
-   amdgpu_vm_bo_invalidate
-   amdgpu_hmm_invalidate_gfx
-   __mmu_notifier_invalidate_range_start
-   zap_vma_range_batched
-   madvise_vma_behavior
-
-  Freed by:
-   kfree
-   amdgpu_vm_bo_del
-   amdgpu_gem_object_close
-   drm_gem_close_ioctl
-
-Take notifier_lock when unlinking userptr bo_vas to serialize with
-the notifier.
-
-Fixes: b6444d1bcbc3 ("drm/amdgpu: fix calling VM invalidation in amdgpu_hmm_invalidate_gfx")
+Fixes: 897ee11ec020 ("drm/amdgpu: create multiple clear/move ttm entities")
+Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
 Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2d5be782e120de8ab47542492d0a6d079dd45d0d)
+(cherry picked from commit d2a44d97c3c68ed764496a71e747b869b75220a3)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -2226,10 +2226,18 @@ void amdgpu_vm_bo_del(struct amdgpu_devi
- 	dma_resv_assert_held(vm->root.bo->tbo.base.resv);
+@@ -460,9 +460,13 @@ void amdgpu_vm_bo_base_init(struct amdgp
+ int amdgpu_vm_lock_pd(struct amdgpu_vm *vm, struct drm_exec *exec,
+ 		      unsigned int num_fences)
+ {
+-	/* We need at least two fences for the VM PD/PT updates */
++	/*
++	 * One fence slot for clearing newly allocated PDs/PTs and PDE/PTE updates,
++	 * another fence slots for TLB invalidation fences, TTM_NUM_MOVE_FENCES
++	 * for validating PDs/PTs after eviction plus anything the caller requested.
++	 */
+ 	return drm_exec_prepare_obj(exec, &vm->root.bo->tbo.base,
+-				    2 + num_fences);
++				    2 + TTM_NUM_MOVE_FENCES + num_fences);
+ }
  
- 	if (bo) {
-+		/*
-+		 * The MMU notifier of a userptr walks bo->vm_bo under the
-+		 * notifier_lock, it can't take the BO reservation.
-+		 */
-+		bool userptr = amdgpu_ttm_tt_is_userptr(bo->tbo.ttm);
-+
- 		dma_resv_assert_held(bo->tbo.base.resv);
- 		if (amdgpu_vm_is_bo_always_valid(vm, bo))
- 			ttm_bo_set_bulk_move(&bo->tbo, NULL);
- 
-+		if (userptr)
-+			mutex_lock(&adev->notifier_lock);
- 		for (base = &bo_va->base.bo->vm_bo; *base;
- 		     base = &(*base)->next) {
- 			if (*base != &bo_va->base)
-@@ -2239,6 +2247,8 @@ void amdgpu_vm_bo_del(struct amdgpu_devi
- 			*base = bo_va->base.next;
- 			break;
- 		}
-+		if (userptr)
-+			mutex_unlock(&adev->notifier_lock);
- 	}
- 
- 	spin_lock(&vm->individual_lock);
+ /**
 
 
