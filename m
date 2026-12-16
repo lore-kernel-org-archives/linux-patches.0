@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443197;
-	b=wZoOWgiefH3W4WATJetOWN+RajaCk1TdfjR6LrVMJRSQwqWCAAT0Ght1buto11gYMYLL
-	 y5JIKmrMFN905yxTMHM9IvL1qyKNYn6p2aP0MENyy40FGanvTkpsQSIu0+gysg0l37Z0x
-	 6w+LDwMxQHSUwI+WcE79UuicO9HcGaVUcrp1MrovX8uFzkyD/igVPsyez8GQVWZ+uZaiV
-	 B5NlnWrtzb451nRHFzW5/+cPyhheu2bzAyMCipC1ACSh1TUus3nqZQgtuxWGuZiA7FQZV
-	 XEvmbtGI09ZQiCB3mvrTbko+uH9a/tMZAiaII/gyeApCeug1fjhOfyX28YoQzl/q8uw==
+	t=1797443199;
+	b=WU1gMeafmz2Qzn9AT/BcYgPbhbUOl1disIfcq/v3/eUdr44ol5zmBkvhAbQZ6cHaXI8P
+	 qGLhyvzITYETg48zrZlcIfLCt50IGXXkgb35UyH01WMRU5rWuyQiYKPy6Xn+7euZ/QJ2B
+	 CP9SalA6dihvJ2tbpIezAYwEHCBLFIrHzWtRgVAN3OPp/oTLY990jZ/qZutqFoYgjiP9f
+	 tAyVC34/1CpIIwx4qCzZR6t2VRZyCk0pk7YFPGr6ZqVcqzCTqgKUOkYxBYKdOxa5eji2s
+	 1N/SrUJbbhPGq3dJikukUqwBbJ91+LoqwW+rnBD6URFIyHJ491wgGgml1mx+6BYa6Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bg/9+tUf6C532y9Gmpt1tZxDhi7faM2ShJMR9wCfJFM=;
-	b=OvK3O3m0udFtaKlTeu3euQrHCszNMa16Jp3Wl6lDp4QRTNy2HnUuRH5WmWTPQjqavfGE
-	 qKe2I9679WUkch4C3rN4BemE8ATZBLzo4n6EXh31OAWHcEmlGzA4miGGxFwrM6ZdZ7UJ0
-	 cYNWh2B/ZVJHVpyrIghEW6vW3TUFMWCUxXG3CjVPAv+yo5ovr4UOTozh1+685d1DXGbjz
-	 GN+kJ6WMKB8C5OayAhdcIw43RrBt7YfdxeBKfE1+KQRRu58rCcqNw0cLjk0h4y9MURwsA
-	 1LF01Vp9SqXLvcLHB42UP7HyjijOPhc527lIkScS5hBMvV1Btzh/iOhHaf1TDzIIMeQ==
+	bh=bdv6icNLrhQ3J62OvWGIXRq/9FZzZsr/+2ENJ9XpamQ=;
+	b=ttHH11LnNwHg2I8FiQL5Xjr2WhtYSFpTkozadxUIibPG46Nbd1DU9J25Df7ohCynjRt7
+	 hwaYj9kjO8yQr1A7zfESYRjGrXut9VP2dxhJoszxKIYPTgCqykEOjcoWdrCl6VdGYpDzh
+	 AUfGJCmm+q36a0mfmqcbcoeVaYZ1ZbL58ATAkdw27ii0x/hzI4yhX9cSdp+XxuQCTJOA6
+	 OSgajhiuO0KMZnE5z2pdHdvO/ULfcFkDy6kZkGpk1lho9/ZCXSRfRiL/hLxg2E0EerXMc
+	 Vvq3MofXqiV6+uYcntVBEQdwx8hTAJAHcOAhjWlNbc7UZmWws1sk5nBvqVzJZuhz9gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RSI1hSpD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKez2huT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D155606A329;
-	Wed, 16 Dec 2026 17:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFAA5606A31D;
+	Wed, 16 Dec 2026 17:46:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RSI1hSpD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD2E1F0156B;
-	Wed, 16 Dec 2026 17:46:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKez2huT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2022F1F01562;
+	Wed, 16 Dec 2026 17:46:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443196;
-	bh=Bg/9+tUf6C532y9Gmpt1tZxDhi7faM2ShJMR9wCfJFM=;
+	s=korg; t=1797443199;
+	bh=bdv6icNLrhQ3J62OvWGIXRq/9FZzZsr/+2ENJ9XpamQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RSI1hSpD6WGela5JYgD9L/MnLsEnQcu+hids6WatYe9Niz1siUOWLPtNbSyYn8d4/
-	 rCdjkis9fB3BarlURK68KMBlwU5v5P/EgcNY/g3EAmmehw/Va75goHkn6W6ghEJ9e5
-	 +Wy9DTkDevS2gVhXEMgVU6mPdHeNvW4Ip6JSbDMc=
+	b=kKez2huTsW4qSNmcbuP1g6oTV7R9ube/QbDpmVtbM5S3h+M2CnJ4aC3NHAIgM3+Af
+	 ewQ1jaFUxFmGsDc/0NtY1dZGoryKbURdECytHnTD1ce9oTRGeDIbRi2GD7ghSSO1yI
+	 +Q1cRyDMkFG7VxOzvZlJCwvHl+ZXhhAaM6wwQFm8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vincent Jardin <vjardin@free.fr>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 300/631] ipv6: check the scope of the best source address candidate in a VRF
-Date: Wed, 16 Dec 2026 15:47:56 +0100
-Message-ID: <20261216145302.040395596@linuxfoundation.org>
+	Vega <vega@nebusec.ai>,
+	Ruide Cao <caoruide123@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 301/631] ipv6: raw: revalidate flowlabel after ancillary data
+Date: Wed, 16 Dec 2026 15:47:57 +0100
+Message-ID: <20261216145302.063989916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,83 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Jardin <vjardin@free.fr>
+From: Ruide Cao <caoruide123@gmail.com>
 
-commit b026cc5ce2f1049486fd4a12b97311e65c51cdf8 upstream.
+commit 0240cf9464ce6afaa5dcf661e17c113bd05b4860 upstream.
 
-When a packet is sent through a device of a VRF, ipv6_dev_get_saddr()
-first checks the addresses of that device and of the VRF device.
-It stops there when the best of them has a scope that fits the
-destination.
+rawv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
+parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
+fl6.flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
+is skipped when a flowlabel reference is already held. A raw socket can
+therefore name a label it owns in sin6_flowinfo, override it with
+another socket's exclusive label in the cmsg, and transmit the
+exclusive label, while fl6_merge_options() still uses the options of
+the stale label. Creating the raw socket requires CAP_NET_RAW, which an
+unprivileged user can obtain in its own user and network namespace.
 
-Since the commit abb9a68d2c64 ("ipv6: take care of scope when
-choosing the src addr"), that is what the scopedist of the best
-candidate is tested for.
+Release the old reference when the final label differs from the one
+already held, and look up the final label before transmission.
 
-scopedist is only written when the rule scope compares 2 candidates.
-With a single candidate, the rules stop at the first one, which only
-tells that there was no candidate yet, then scopedist is read without
-having been written.
-
-It is 0 with CONFIG_INIT_STACK_ALL_ZERO, which passes the test:
-a device that only has an IPv6 link-local address sends to
-global destinations with that link-local address,
-although another device of the VRF has a global address.
-
-  # ip link add site2 type vrf table 30
-  # ip link set site2 up
-  # ip link add dummy0 type dummy
-  # ip link set dummy0 master site2 up
-  # ip addr add fd00:91::1/64 dev dummy0 nodad
-  # ip link add dummy1 type dummy
-  # ip link set dummy1 master site2 up
-  # ip -6 route add fd00:93::/64 vrf site2 dev dummy1
-  # ip -6 route get fd00:93::1 vrf site2
-  fd00:93::1 dev dummy1 table 30 src fe80::5cb7:13ff:fe96:87ac metric 1024 pref medium
-
-When the scope rule does run, scopedist is negative, whether the scope
-fits or not: the test fails, and the other devices of the VRF are
-checked too. One of their addresses can then win on a later rule,
-the longest matching prefix for instance, over the address of the VRF
-device, which the first lookup is meant to prefer.
-
-So let's compare the scope of the best candidate with the scope of the
-destination instead.
-
-This issue was found for a development of a UDP tunnel device with
-IPv6 addresses in a VRF selecting an IPv6 link-local source
-address for a global destination: then it was confirmed with the
-fib_tests.sh case of the next commit, whose first two checks fail without
-this fix on a CONFIG_INIT_STACK_ALL_ZERO=y kernel.
-
-Fixes: abb9a68d2c64 ("ipv6: take care of scope when choosing the src addr")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20261123-for-upstream-ipv6-vrf-saddr-scope-v1-v1-1-f667ab150ade@free.fr
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Ruide Cao <caoruide123@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Link: https://patch.msgid.link/c91c0e8850d0befbd088e68165e52c83b39eb715.1795693858.git.caoruide123@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/addrconf.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/ipv6/raw.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/net/ipv6/addrconf.c
-+++ b/net/ipv6/addrconf.c
-@@ -1863,8 +1863,10 @@ int ipv6_dev_get_saddr(struct net *net,
- 							    master, &dst,
- 							    scores, hiscore_idx);
- 
--			if (scores[hiscore_idx].ifa &&
--			    scores[hiscore_idx].scopedist >= 0)
-+			hiscore = &scores[hiscore_idx];
-+			if (hiscore->ifa &&
-+			    __ipv6_addr_src_scope(hiscore->addr_type) >=
-+			    dst.scope)
- 				goto out;
+--- a/net/ipv6/raw.c
++++ b/net/ipv6/raw.c
+@@ -842,6 +842,11 @@ static int rawv6_sendmsg(struct sock *sk
+ 			fl6_sock_release(flowlabel);
+ 			return err;
  		}
- 
++		if (flowlabel &&
++		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
++			fl6_sock_release(flowlabel);
++			flowlabel = NULL;
++		}
+ 		if ((fl6.flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
+ 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
+ 			if (IS_ERR(flowlabel))
 
 
