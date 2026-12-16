@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443828;
-	b=cmbAKDowYBDqDYKFp2MD089FULe3OK4FX2of+1JvRCtK6dr5k3wyQBwxhsjx48KbzzD0
-	 Lc2hbsuPZTLh5hOdyW0z0ejtt1T7KG3hkvsG/Um6nPkIRv7g3Nc2DTkC/gGAsdoHUzuCH
-	 8NCwD5DW/JjAxIWq56E1mIjLpxROa3LENUX8EBNxvlMxmL4DqxyirOmSXfuOC7NAXeokg
-	 GDOsv5GR7BYHaYoDPvanhjAJJyHB2zCswSypBB7V1Tl2oE2WOiRIUtndMYvIlbebcrnrg
-	 Tx2U4PIYqfeXoiwoVqO+gOaaLJVnFpfBB04qUgv+czPcYcQvhZafqsoawCalGAxDrjg==
+	t=1797443831;
+	b=Iy8L7MAVdlCcUavMnX0LudLlgRdAV0CCl1JgsQtdl6DIX9uIyNMEcQy3sPlSak/Hg8MS
+	 eLiM77F95e/hOf6gNVxHZNEMpi2yHebuC4TNYFTKducJUOw2Nfeb5CwNNNdfkMXHwO5HX
+	 h8w1aq+MPvkGZ9+1W31aUnqOKt11hT/vVQndYs2LJjxyj8Rs1yku+t8IAW9GUU8WQlwhp
+	 Qge674/5ihSdjsQYk+Sj8sSUdK17eU+0Rk3TH8wTW91IN2N1XvhNhvdIpjfaOqTlfr3Gx
+	 ai6dJApzpSvWAtP9gCRgIHk2fdG30cpV6fYyzIJ7Ls1Vz89wUhfb9yZ9vtpZL+P7l5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z1vwWnU3kGVpKtPq1F56IEOeJ3XMIdBPmCplAlFfCfE=;
-	b=CuR3Xp2PmDBWyIePFzGz9e99vjuOlpvPPtfoGjkaFywDuX0lgQq5N/bHOse/H9wDINJ5
-	 KaO8d+qQEV481T6CzUtSP5DrVHgitwCAlCDI/d6Yq+W6sdXOpIodBDua1V/mZiMA1r66I
-	 EAUCmVwkYSDfS2XI5nKQpQhAuu6rXo/+Tx79Ob0kjHCdL1tZM3vSBR6XSNSEJGuP1Rv0k
-	 9sNYj+9vcIGRc2S5iMunUjGYD5Zu/HoAJBsydG7UJJoxl3HRlpqa3WR5iDFK9T4HhIHDp
-	 L+U1HsCKf5o5ieF/PGSaiVb2zJwmaozwQKr2BcqajoPlFsu63FGgEtPcSG1W4auhH+A==
+	bh=v1pKEFPMIKzI7LZlLlYpKN0QImRuYp5Ofa1XRS6K1Q4=;
+	b=bigVgiLQmq/ecFwCOpMNvIUb8rn/FkluJBA/EB3ucbKUemhrl7Fj32ggEE4aK4LnJAiR
+	 cykuWoiHawxAu+U0TncPxvGpgKG1ImsRpDtC7LY65L3CnzsbUQGYJZsvXNkey/aNCdxy8
+	 Y/Vglte49gQLTeuycbmW+zveHqE+Uqu5sHGchdXhgFyCgk1BNeIvpvb2ZlDID+Z9QSugS
+	 tdxeQz6RtqhffM+0cibBx0vnwnAwDYaimf2PDEzGzi2qhejg28Fc09taUBfuoqWZHYY8G
+	 n/6Jt7nduYspiBI1Krj5fM5yXqJslmGdk/Mqj/Rng66L+R89dNrI8CEvo344s879Llw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=093p1k7w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2FZGdW7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2CA606A33D;
-	Wed, 16 Dec 2026 17:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B749D606A33B;
+	Wed, 16 Dec 2026 17:57:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=093p1k7w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B2611F01565;
-	Wed, 16 Dec 2026 17:57:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J2FZGdW7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E20D51F00936;
+	Wed, 16 Dec 2026 17:57:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443828;
-	bh=z1vwWnU3kGVpKtPq1F56IEOeJ3XMIdBPmCplAlFfCfE=;
+	s=korg; t=1797443831;
+	bh=v1pKEFPMIKzI7LZlLlYpKN0QImRuYp5Ofa1XRS6K1Q4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=093p1k7wpXQ0wliWnZdZimj6S1j4ZJHmVrCmEhxxQIQ1WyHrVQegY6XlHOfFhsDwt
-	 LoEDMTqiAldKLSq6HZSQPDDGNsEY+bK8trG8e8Hkncl7/PrcLArywod5v1Wym4R60P
-	 lMzZkUKBaCQ8e2MnfNjNAwOWAgPcJQ+pkpHPgp5c=
+	b=J2FZGdW7EcpwPS1ChiM8DuSYrbwKpq6zlotSRGe3te82ODBntFMvVpBF+1C9em45e
+	 thZBM9U8v6G+/5rkRO8t1wVPnS5Nzqxk+Qpb7sb9GvfaOSu65wPZ33Nc0V0/G9rkXc
+	 7LvHCGUQBzjIh0WQ5NMTBcLai7lOnjcbVDNtzKRM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Weibin Liu <liuwb@xiaopeng.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>
-Subject: [PATCH 6.6 488/631] usb: gadget: f_printer: clamp GET_DEVICE_ID pnp_string to ep0 buffer
-Date: Wed, 16 Dec 2026 15:51:04 +0100
-Message-ID: <20261216145307.053528835@linuxfoundation.org>
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Todd Freed <toddfreed@meta.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 524/631] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+Date: Wed, 16 Dec 2026 15:51:40 +0100
+Message-ID: <20261216145308.133857549@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,45 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fang Xieyan <fangxy@xiaopeng.com>
+From: Todd Freed <toddfreed@meta.com>
 
-commit 2e46e41432edc540bb5e47a3e0b76a5892cd7ec9 upstream.
+commit bfc41dd2f61c24a880d3088ff2e2cc64469cbc32 upstream.
 
-The GET_DEVICE_ID request handler in printer_func_setup() copies
-the configfs-provided pnp_string into the EP0 request buffer.
+When mlx5e_accel_tx_begin() drops the skb, e.g. because PSP can't
+encapsulate it, mlx5e_xmit() returns without posting anything. The skbs
+before it in a bulk dequeue may have been posted with xmit_more, which
+defers the doorbell to the next one, and an MPWQE session may be open.
+The device then doesn't see them until the next transmit on that SQ, and
+since the queue isn't stopped, the TX watchdog doesn't fire.
 
-The pnp_string length is bounded by the configfs page size, but
-is not limited by the size of the EP0 buffer. Since the first
-two bytes of the buffer are used for the length field, a
-pnp_string longer than USB_COMP_EP0_BUFSIZ - 2 causes memcpy()
-to write beyond the end of the EP0 buffer.
+Flush the SQ on this drop like the DMA error paths do: close the MPWQE
+session, post a NOP and ring the doorbell.
 
-Limit the copied string length to USB_COMP_EP0_BUFSIZ - 2,
-ensuring that both the length field and the string fit within
-the EP0 buffer.
+mlx5e_tx_flush() doesn't check whether the NOP leaves less than
+stop_room in the SQ. For the DMA error paths that is rare, but a run of
+offload drops would post NOPs without stopping the queue, and could
+overrun WQEs in flight. So check it in mlx5e_tx_flush(), like the other
+producers do. The completion of the NOP wakes the queue again.
 
-Fixes: 24b7ba2f88e0 ("usb: gadget: function: fix dangling pnp_string in f_printer.c")
-Cc: stable <stable@kernel.org>
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-Link: https://patch.msgid.link/20261105092712.27838-1-fangxy@xiaopeng.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The next patch makes the PSP drop reachable from user space, with an
+IPv6 extension header set on a PSP socket.
+
+Fixes: 2ac9cfe78223 ("net/mlx5e: IPSec, Add Innova IPSec offload TX data path")
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261124010601.3995693-2-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_printer.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tx.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1034,7 +1034,8 @@ static int printer_func_setup(struct usb
- 				value = 0;
- 				break;
- 			}
--			value = strlen(*dev->pnp_string);
-+			value = min_t(int, strlen(*dev->pnp_string),
-+				      USB_COMP_EP0_BUFSIZ - 2);
- 			buf[0] = (value >> 8) & 0xFF;
- 			buf[1] = value & 0xFF;
- 			memcpy(buf + 2, *dev->pnp_string, value);
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+@@ -359,6 +359,7 @@ static void mlx5e_tx_flush(struct mlx5e_
+ 	};
+ 
+ 	wqe = mlx5e_post_nop(&sq->wq, sq->sqn, &sq->pc);
++	mlx5e_tx_check_stop(sq);
+ 	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
+ }
+ 
+@@ -671,8 +672,13 @@ netdev_tx_t mlx5e_xmit(struct sk_buff *s
+ 	}
+ 
+ 	/* May send SKBs and WQEs. */
+-	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel)))
++	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel))) {
++		/* The skb was dropped: ring the doorbell which the previous
++		 * ones may have deferred to it
++		 */
++		mlx5e_tx_flush(sq);
+ 		return NETDEV_TX_OK;
++	}
+ 
+ 	mlx5e_sq_xmit_prepare(sq, skb, &accel, &attr);
+ 
 
 
