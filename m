@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436890;
-	b=AqA/0/jpg9qt32zOauhVQmitsSZNFHgxo+sZgsIVW4iTjGzhUiNxv6P+g+aLY7oCU2pb
-	 ybvJ0+it4q4DFoX5yaFjdyuE3xbmN92hwHeOV4gTG+rqJc4s2oMUScj/bDHMSsluv0it7
-	 K+n8iilMbQ8ulzXVqn0dAoL8LqfOQvCFdPCo01mTWE7k4tyJ3gjw50QDYr1sZt3ldiql/
-	 BG+SCArVyR8KDDaeMzX6oIcB/7SLoIqgjsiQJFlvEv8Vaa0w9Z4kqp3pYulWrnshKH2m5
-	 BQfonnmzGRkv41K736BQlAhJNhCblEPcRqwGF1r2B8rXyvnYk1v+/r25NupMe9xFKSg==
+	t=1797436892;
+	b=Swzn0gGedsU2AH2zY9d/DNaVmvD0/eeYCyXt8g4XA/spElK57FbAnAGXNtFMTAWo2+v8
+	 eq1xNjsE/DB1w8CgM6HlezH+wT0CRtcN4U7ANiTxQAkNcvLVGwtTI71rB6wwxTtFO3ZAg
+	 xfFMexhKHQh1H3+PyYB5aj6uST5zwBoGtS0UXnGh0KqgwNRekK8FVafYW2NzMAgHA1a26
+	 1KW1DrKMnlOMpMB+T9GbLIMuVdHlYVLTkI2eOBPEP5UjyiwA2NUqm5GOyY9wlJcQoeqBt
+	 2KILWOr2g16cQHEGyZd5sKdOF4watF0Vsmor2AFuMReXc4KpBo0Ke/f8f5a60dwYr6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0UTu//Lew7pJ2lZOCzjdi54T6oTfOwicz9/+GTUbGcs=;
-	b=x1Wc/qQpCJxUb1jIHv+cu3+BtuyGr19FUEFxdpKgdZ2LYoeKwNXSPfLpqFpRgJQ21JMl
-	 njDI8qW0ck/f2G/gamW1zUQhiXXfdknWSeYPfehl/KcEPBhjEIjyA08f8d0Y6Y2ebbBki
-	 Ko5kYIOuxAf6mrIFXWLGt41Jv96RMUvzWxhbIJSVkZ95j/5aMZv06DqZ4rFI5eQ0F5FcT
-	 32YxDruPbRSR5FFVjq561zXiBLx3jHQuvtVVvcnSNSaNHnrN93BLpnuY4ZWkU8qOoTLEJ
-	 VG3pBucJf/8V7ubMPwBycSV6Gzt1ksttGNOgwhUm+sd1QLxovRo6DN1ZXyl5n2xwz0A==
+	bh=PQl0Nw8GQo0tzb7yWKParenttFpc8M+xfC/PYQuuX8o=;
+	b=ZeF/1wFrzcn6wtOLxbiC1AQfSBVjDjkjNjL2sf86kd7+p0PiOhLK+2Y8UmgI+BoRjZSN
+	 p7rrDtePBInNzL8Ff++D2Ib+uMlRs+JbuOlALd+qqocqm+zWNv15JkLD5fRLGhID7JyJu
+	 jy/REybAHnfYCk0i2H9pj+4s+aEoQ0sEVFkl1ka+rkjmy53kHsf0SxONn1lllKXRmEiER
+	 WK8zQNH4a7Xjf0VUHcAVmoQw9k/G26UCW11lGylPrgXooPAnu9P50g2snvyRjbOrz9AoZ
+	 Ee0frBJPtdacsIAyjp54hV5mKrgwuaqZMNsjupQSZwcK+SXxUWmaegrU1IpYE1LiDIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PqmxYdj4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A2dCaHzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DD0606A33A;
-	Wed, 16 Dec 2026 16:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E05606A321;
+	Wed, 16 Dec 2026 16:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PqmxYdj4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BCC51F00936;
-	Wed, 16 Dec 2026 16:01:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A2dCaHzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369AD1F00936;
+	Wed, 16 Dec 2026 16:01:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436890;
-	bh=0UTu//Lew7pJ2lZOCzjdi54T6oTfOwicz9/+GTUbGcs=;
+	s=korg; t=1797436892;
+	bh=PQl0Nw8GQo0tzb7yWKParenttFpc8M+xfC/PYQuuX8o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PqmxYdj41LTQdgC2EHAFvLcWH9h/xXUBAuqglPd3C9SJwosllQ6vl60J3kk0kHQTV
-	 ZkbbHLb2BOCp0rVyZgDwDraobSbUlHPQtODWDj62AGOHC+PInRfJwYZPklkGubxTVd
-	 tpEep5RcAu6uDLyzBzIyfKidfPaWVeX57Lk0vsdA=
+	b=A2dCaHzMSPPJdUrFhZHZ+DnMaAGKpqXujYaoBW5v760h9eWPxwpISCiQni3W1+sDr
+	 0A3px8bSxBfGQ7eGWLd2dsqElPY8jbIR8LcAj6p/QNvrkPWkTx/9RLkAkMDer8YaC4
+	 XSJCJnj3GlDiff2ftOzlcZNpg83pZrMgnFTsgum4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 093/986] tcp: Check ip_sk_accept_pmtu() in tcp_v4_err().
-Date: Wed, 16 Dec 2026 15:39:12 +0100
-Message-ID: <20261216145331.878959356@linuxfoundation.org>
+Subject: [PATCH 6.18 094/986] tcp: Pass inet_sdif() to __inet_lookup_established() in tcp_v4_err().
+Date: Wed, 16 Dec 2026 15:39:13 +0100
+Message-ID: <20261216145331.901280072@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,71 +72,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit a5da643d2a8ada9b842901b70644683c1a9c94eb ]
+[ Upstream commit 5e5ef708e7ca42fe96b3ed5d7a7eddbe54a14ed9 ]
 
-Currently, tcp_v4_mtu_reduced() checks ip_sk_accept_pmtu()
-after calling inet_csk_update_pmtu(), which is too late.
+tcp_v4_err() passes 0 sdif to __inet_lookup_established().
 
-Even if we configure a socket not to perform Path MTU
-Discovery with IP_PMTUDISC_INTERFACE, ICMP_FRAG_NEEDED
-can overwrite MTU.
+So, ICMP error coming from VRF can be leaked to a socket not
+bound to the device.
 
-The last getsockopt() returns 1200 MTU:
+For example, this test fails at the last assert because the
+socket receives ICMP error:
 
   --ip_version=ipv4
-   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-  +0 bind(3, ..., ...) = 0
-  +0 listen(3, 1) = 0
-  +0 < S 0:0(0) win 65535 <mss 1460,sackOK,nop,nop,nop,wscale 8>
-  +0 > S. 0:0(0) ack 1 <mss 1460,nop,nop,sackOK,nop,wscale 9>
-  +0 < . 1:1(0) ack 1 win 257
-  +0 accept(3, ..., ...) = 4
-  +0 setsockopt(4, SOL_IP, IP_MTU_DISCOVER, [4], 4) = 0
-  +0 getsockopt(4, SOL_IP, IP_MTU, [1500], [4]) = 0
-  +0 write(4, ..., 1000) = 1000
-  +0 > P. 1:1001(1000) ack 1
-  +0 < icmp unreachable frag_needed mtu 1200 [1:1001(1000)]
-  +0 getsockopt(4, SOL_IP, IP_MTU, [1500], [4]) = 0
+   0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
+  +0 > S 0:0(0) <...>
+  +0 `ip link add vrf0 type vrf table 10`
+  +0 `ip link set vrf0 up`
+  +0 `ip link set dev tun0 master vrf0`
+  +0 `ip route add 192.0.2.0/24 dev tun0 table 10`
+  +0 < icmp unreachable port_unreachable [0:0(0)]
+  +0 %{ assert tcpi_state == TCP_SYN_SENT, tcpi_state }%
 
-Let's check ip_sk_accept_pmtu() in tcp_v4_err() as done
-in tcp_v6_err().
+Let's pass inet_sdif() to __inet_lookup_established().
 
-Note that inet_sk(sk)->pmtudisc is configured locklessly,
-so we do not recheck it in tcp_v4_mtu_reduced().  This is
-same with tcp_v6_mtu_reduced() too.
-
-Fixes: 482fc6094afa ("ipv4: introduce new IP_MTU_DISCOVER mode IP_PMTUDISC_INTERFACE")
+Fixes: 3fa6f616a7a4 ("net: ipv4: add second dif to inet socket lookups")
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261128080700.3828378-6-kuniyu@google.com
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Link: https://patch.msgid.link/20261128080700.3828378-8-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ipv4.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_ipv4.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index f28f654cb08af..15b646c487ee5 100644
+index 15b646c487ee5..b90c80920f1fa 100644
 --- a/net/ipv4/tcp_ipv4.c
 +++ b/net/ipv4/tcp_ipv4.c
-@@ -393,7 +393,6 @@ void tcp_v4_mtu_reduced(struct sock *sk)
- 		WRITE_ONCE(sk->sk_err_soft, EMSGSIZE);
+@@ -509,7 +509,8 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ 	int err;
  
- 	if (inet->pmtudisc != IP_PMTUDISC_DONT &&
--	    ip_sk_accept_pmtu(sk) &&
- 	    inet_csk(sk)->icsk_pmtu_cookie > dmtu) {
- 		tcp_sync_mss(sk, dmtu);
- 
-@@ -592,6 +591,9 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
- 			if (sk->sk_state == TCP_LISTEN)
- 				goto out;
- 
-+			if (!ip_sk_accept_pmtu(sk))
-+				goto out;
-+
- 			WRITE_ONCE(tp->mtu_info, info);
- 			if (!sock_owned_by_user(sk)) {
- 				tcp_v4_mtu_reduced(sk);
+ 	sk = __inet_lookup_established(net, iph->daddr, th->dest, iph->saddr,
+-				       ntohs(th->source), inet_iif(skb), 0);
++				       ntohs(th->source), inet_iif(skb),
++				       inet_sdif(skb));
+ 	if (!sk) {
+ 		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
+ 		return -ENOENT;
 -- 
 2.53.0
 
