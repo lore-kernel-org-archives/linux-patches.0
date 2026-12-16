@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438798;
-	b=POJ8Tvaqx8Bx4SQppNcdDyhbrxYpw7+Dy02pw+NsPYwJKqrnkz1uUj6nBmhFXaztK328
-	 XI2f7JUUyEvJC3zaYNkR1VInP8+J+kza6EBVxkVdOSii9fS27kki7f1h1GKbWEAOK1rQg
-	 L5Y6LKFDF+iAnxWyWgbSwSythdizQP+lBHVKYjNph+Y2y717VB9k8EsIEzVpeTY35keOL
-	 YG8xr3NDVNE1jdH69HYvB+rRxTJAouIyvvjvilMi77teYscoRlCn4QEQQM7sWqWbH1Uoh
-	 PEMhFWc2y77ci1ErH2g+TipEz4jJyLlnaYJ/aMBEX7ANzRQo5F3TuZE0Fc60viQwxAw==
+	t=1797438801;
+	b=c+lsxI6l1hhBRuHkBspph9BDprLXv7HscCfxVENgtD/sRonmt0TeYyEP0xFjxQTJpvX4
+	 5XB17TjVpnfOWrAvoaTM8lXN+3zPUSJDo8OQ2bXKdBF57qAmSR99QsUyDV0RlX810nGkr
+	 FZPDpXMspNIvXLtONeRinDi+3FV6h0lWz0n4hyR+ZoiAMDCsnFawqTP7NH3kQ8vPwrGZa
+	 q+eJdJlP3KlMjjtoKJqk38cI9invUbqgmva0mclkBu5/43B4CFuMoO69zCYhgUSNNhGdq
+	 3sC+/CB5wbygswpAP0BzI+8SGTUSP9f1wgZVX0QRchteC7darVaYpIk9nHUaTcRCJog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438801;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JVu/tEMBapSyc2JbMrK/iSx8PPkbvJodQv8T5vStlTg=;
-	b=18NTjpVUmhmacVzy4lIELjvPYQANBcHw5E6VEH6VuwSR4gU0bW6xCYHYzd2vv6u0j01U
-	 gSSc6/8VXZVIbHzEiEBxzjBjbVmkZTYeGlkJz4weoxso0+fyqb1OP22daNZqsUS+LMd4L
-	 s8LraBNoMq0USehWwACg0UVt7ndUrmfLdDf2FY0CLQUTAIgk3Bx3BY37tAeK9HmHNP7pU
-	 ziZDk9FTq7rnE66fKakwf485gKlTwbl5SxC+pgy4hH/JxI1jDqvZKjRZHTAa2aojSmuPO
-	 fZvF+JoKaGS7qQRRpgB2SHZsjiKUl+OqPRScaneSyQ0V9milUEM7sFQanJ4zA2F7oIw==
+	bh=DJigSpnRZKyHjIaMKFVm2QQNxn3QeINDSM7EoRd46cc=;
+	b=fwACG8nyO6LpGjzW7LCAc3Td0ie9F5w1jXuO2i7adrcyI4agHCIyuncguoxeoY4s5KN3
+	 51HSCSsAcTDBBZem04RllnyQOcQToxpWTV9ADWvnDG26RmjljmEabPuH3bDNd3hd66i9Y
+	 yEVFrJlaeF5f0IFFuosqf7TzacVe+D4hzYvrA3dvoC+G40flZnQ+mrsmZj2AMXEnbloZF
+	 /qbHVaWBRJYI8HKdU+/B1m093fpkmwQYxdKWG6B8ilESwBZhL4s/I9ii7vcanbqGzTrby
+	 bAvlsZHa8PD4UZNeuHRBfle88PPD5oI9ers9UlgsB7tGZh3T3lNKBYP64kNnbzPrIow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zN56II/r";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PauB1R+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8D2606A326;
-	Wed, 16 Dec 2026 16:33:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F01E606A321;
+	Wed, 16 Dec 2026 16:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zN56II/r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E17D41F00936;
-	Wed, 16 Dec 2026 16:33:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PauB1R+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42271F00936;
+	Wed, 16 Dec 2026 16:33:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438798;
-	bh=JVu/tEMBapSyc2JbMrK/iSx8PPkbvJodQv8T5vStlTg=;
+	s=korg; t=1797438801;
+	bh=DJigSpnRZKyHjIaMKFVm2QQNxn3QeINDSM7EoRd46cc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zN56II/rdhSo4M5mSa3GnBK26iLGI+3VOVNLcnUQrucdYToOKsAunT0a2xE88uCo6
-	 lko0MDbDrftCGxTEo1sr0Nr+aG/v+YOzEpmdb128k61TLCDIVOC4c2O1BWBOd+bLx0
-	 9ASwAMR6bKp1ZHDCCtqqCJdmUNhosVw/oT6rrCdY=
+	b=PauB1R+BnpFiFlqzTb9NykRYbFdr4vwLFAC1M1wo//mJOxBc4HfPHVQS3+dYwcHi1
+	 OuS4QbB7lrl7UD0ol/uhVRsbCCnIGxLsZHRtrL6jfSO0aT3ChfOxEp84mVEBmGxVpq
+	 4HeTG6wKaMTR1CwOwUba4W1kzQqhnM+0DMmEFya8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Ling <zhuling0805@qq.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH 6.18 434/986] can: netlink: fix IFLA_CAN_BITRATE_MAX attribute sizing
-Date: Wed, 16 Dec 2026 15:44:53 +0100
-Message-ID: <20261216145339.516458644@linuxfoundation.org>
+	John Garry <john.garry@linux.dev>,
+	Bart Van Assche <bvanassche@acm.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.18 470/986] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Wed, 16 Dec 2026 15:45:29 +0100
+Message-ID: <20261216145340.328781670@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,41 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Ling <zhuling0805@qq.com>
+From: John Garry <john.garry@linux.dev>
 
-commit 0bfb76b7c9274566cbcfe264e376dc18ad405059 upstream.
+commit ef6c90a59d5ca5d2cb3ec02b11b65b3407d36a23 upstream.
 
-can_fill_info() emits IFLA_CAN_BITRATE_MAX with nla_put(), which consumes
-space for both the attribute header and its aligned payload. However,
-can_get_size() accounts for the payload only. The resulting underestimate
-can make filling the netlink response fail with -EMSGSIZE when the skb has
-no remaining slack.
+If a request can't be queued in scsi_queue_rq(), then we error out with a
+blk_status_t code. Such a scenario may be the scsi_device has its transport
+offline.
 
-Use nla_total_size() to account for the complete attribute.
+For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+in the block layer. For other errors, the block layer ends the request and
+so we won't see it again (until recycled).
 
-Fixes: 2290aefa2e90 ("can: dev: Add support for limiting configured bitrate")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Ling <zhuling0805@qq.com>
-Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Link: https://patch.msgid.link/tencent_D1C873B86B0E92011A264B0E196B911D5308@qq.com
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-3924d490-baed-49dc-880a-6fd1163cf08d
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Normally when a request completes scmd->flags is cleared in
+scsi_end_request().
+
+However for the error scenario mentioned above, scsi_end_request() is not
+called and so scmd->flags is not cleared. As such, when the request is
+recycled we see the old value in scmd->flags.
+
+Fix this issue by clearing scmd->flags in the error scenario mentioned by
+calling scsi_cleanup_rq().
+
+Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: John Garry <john.garry@linux.dev>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261130075402.113855-1-john.garry@linux.dev
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/dev/netlink.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/scsi_lib.c |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/drivers/net/can/dev/netlink.c
-+++ b/drivers/net/can/dev/netlink.c
-@@ -599,7 +599,7 @@ static size_t can_get_size(const struct
- 	if (priv->bitrate_const)				/* IFLA_CAN_BITRATE_CONST */
- 		size += nla_total_size(sizeof(*priv->bitrate_const) *
- 				       priv->bitrate_const_cnt);
--	size += sizeof(priv->bitrate_max);			/* IFLA_CAN_BITRATE_MAX */
-+	size += nla_total_size(sizeof(priv->bitrate_max));	/* IFLA_CAN_BITRATE_MAX */
- 	size += can_ctrlmode_ext_get_size();			/* IFLA_CAN_CTRLMODE_EXT */
- 
- 	size += can_data_bittiming_get_size(dev, &priv->fd,
+--- a/drivers/scsi/scsi_lib.c
++++ b/drivers/scsi/scsi_lib.c
+@@ -1946,8 +1946,7 @@ out_put_budget:
+ 		break;
+ 	case BLK_STS_AGAIN:
+ 		cmd->result = DID_BUS_BUSY << 16;
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
+ 		break;
+ 	default:
+ 		if (unlikely(!scsi_device_online(sdev)))
+@@ -1959,8 +1958,8 @@ out_put_budget:
+ 		 * we hit an error, as we will never see this command
+ 		 * again.
+ 		 */
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
++
+ 		scsi_run_queue_async(sdev);
+ 		break;
+ 	}
 
 
