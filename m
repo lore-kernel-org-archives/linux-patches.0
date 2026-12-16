@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441957;
-	b=HJGh5G2c+xrvyqHSJJq5/dIRlVWzTtN+NlEIM2XmOidVlMjp6+hfVH56MMJ1T5bN9CPv
-	 jMNoE3+/KzlC+5Am29l2IwZvrlbWcNlpURFS0oUIE1JZGOF9n/1Wzn8Y896AABOYTXY+/
-	 1h1b4TH135frEl35MNZJjsql4r/jGYbK0yjk3m4jR/8Vgq359ttheDCZI2akLw/MpTerL
-	 kN+tyM7x9tM4xLhDBe/6o5PPebZTgxstGow6RXWfKjC3GUwdxniLWAg2aFsJ6n4sDjGpL
-	 7ijg5S38CMbpRbfX1+zU1oO0MVi5/XTwMPtyWVTqr1wV8hngsVLqc+OVXCnxPcL//xg==
+	t=1797441960;
+	b=ng9GINnnqu1QDKOEzzBojkB74oLof54GhyIWHEg7hrc4oXz9PwITVILn7nG6pjmbrIGn
+	 LB4/5+r3Vo6PZ4AwxCC85i2fEO9zR+etnAWv9ZzLpSpUDGWm+LFAOrrr2tvdzUuMglw2K
+	 xDZmDH/Lf3vOfIp8oDc/wHlRivXYGQNl3b07vZAz5rGG5X5zN69km/D+zyZlOOyuqE1F+
+	 MxSwOMF8oypPTCbmDpXr4aifAcXVcwXJa8vMqS8GjVOAvUkH9dTxq0sXp+bkbaJ5RkrqD
+	 EM2bjr9OioZf71dcyOi/31Vt3F5WUoyZ0u37jk8Au6gANUQybVC4a2UtQpGg8BD87AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441960;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PDvtIjziw/pmSzXfaYCPx+ZSUK/Q5fxn/zQRUplvLxU=;
-	b=oGc0uJ/dqzA4BMCACgst8M073FSphfmsEWwetcNyzifmTycUdqHc27uC4z7a/xvD1o9n
-	 yDngw8iuiylUQKknbFNUjexX/QcS9F5/hm9idEGC7+dyb8OJhRTp+Id+ovEoeP0l9wMkl
-	 QKmKE3/Aq/31y/8KL8yGY416mk0lXtCCUJi9IQd322fr5/OG5kpagBaLrgWxhOQ/WGJrg
-	 ZXsTwv8darm8sLaVrILIHinhk6cj5eEtYY4tS/zVSpMnl0MM8ztnk3UZrp/s62UpTDodk
-	 ZoDZ8HLAIcj34p3GeXHujhvi5D1Yozd+G4gzanIgl6WQzX7WFfoEbwZUp7nHo4fLvQQ==
+	bh=lKq3vOFcE/srwn/rLIflp892uKRcOmHLV8DRlngP6Ns=;
+	b=KNfzcW74DlRu7BwyYSBfIqTsO2bjdX5ZP+KeRxU47PPH+hCnN19RXp0KfOVMWMgHlZhY
+	 g7nzH7rFxzMPSDbL1BuiNrYX7jc9RP8H3rAOXfQJLNoqILOH0NUySk6gqkWGl+swBoA22
+	 TB6/u2gWkg2eM6qAsyluPmVLaLwk7wOEVR+x/OhNX0MSghc0v61uQ81P7iMxHnvetcPR+
+	 y3v1ndADTDMwfRvMs4Bgvulx4NgmrDo1/8PxA0Z/MTwnwhoP/pQbHQhVhny4Oqv07b4dc
+	 gp80wvL56aiSCgpGIWKbKXCvZ+FIiNxO/WQIdaE3ksFudfdZKLT6CRWo7Gxyk0/Noag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R90sTNI4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MTN3ewvd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A8E606A320;
-	Wed, 16 Dec 2026 17:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB5E606A320;
+	Wed, 16 Dec 2026 17:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R90sTNI4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55E61F00936;
-	Wed, 16 Dec 2026 17:25:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MTN3ewvd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C511F00936;
+	Wed, 16 Dec 2026 17:25:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441957;
-	bh=PDvtIjziw/pmSzXfaYCPx+ZSUK/Q5fxn/zQRUplvLxU=;
+	s=korg; t=1797441959;
+	bh=lKq3vOFcE/srwn/rLIflp892uKRcOmHLV8DRlngP6Ns=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R90sTNI4FV36lPzyuFu2l1sCKviEhEZ8EmjRrMKQZJFVBrV2WEfeGZw5YhV0LlZmq
-	 +DRXSvLjqS2i4frnl/ZAqbMOc1hdP04IITRX/JUuOY7yB4y53BvdkdmuYGV1TJHq0G
-	 YroyefFVti/AbvHrmFTtzwRu9z+T8fQkY/lucQ2o=
+	b=MTN3ewvdDlX8z4I4ITRBb+FXV4rRAiU9JFwf62RBzfQhDgjWIGV6ymlxvw5rvglUu
+	 Qjxi3IEgm/E7VpyhQXMQbCi3bUYt6Ae8OYR7qyA3qA+3PGXmaUP5LZIewLyulDqDo+
+	 Bf9Er7KFNHHcD26wZclmMiiURJBLiMZ7EVo0Nih8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH 6.12 609/747] soc/tegra: pmc: Support nested PMC power domains
-Date: Wed, 16 Dec 2026 15:51:19 +0100
-Message-ID: <20261216145322.011788827@linuxfoundation.org>
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Todd Freed <toddfreed@meta.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.12 610/747] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+Date: Wed, 16 Dec 2026 15:51:20 +0100
+Message-ID: <20261216145322.035576590@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,88 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikko Perttunen <mperttunen@nvidia.com>
+From: Todd Freed <toddfreed@meta.com>
 
-commit c6935858d13498f24b305aff53bd1123da6a8671 upstream.
+commit bfc41dd2f61c24a880d3088ff2e2cc64469cbc32 upstream.
 
-The PMC power domain provider implementation currently supports having
-parent domains for its domains, but only if the parent domain is
-registered before any of the PMC power partitions. In practice, this is
-the core power domain.
+When mlx5e_accel_tx_begin() drops the skb, e.g. because PSP can't
+encapsulate it, mlx5e_xmit() returns without posting anything. The skbs
+before it in a bulk dequeue may have been posted with xmit_more, which
+defers the doorbell to the next one, and an MPWQE session may be open.
+The device then doesn't see them until the next transmit on that SQ, and
+since the queue isn't stopped, the TX watchdog doesn't fire.
 
-On Tegra210, the TRM documents that part of the NVDEC hardware unit is
-in the NVJPG power domain, and that the NVJPG power domain must be kept
-powered while the NVDEC domain is powered on. Hence, we should model the
-NVDEC power domain as a subdomain of NVJPG.
+Flush the SQ on this drop like the DMA error paths do: close the MPWQE
+session, post a NOP and ring the doorbell.
 
-To enable this, support one level of self-referential subdomains in the
-driver, by registering all power domains first before adding subdomain
-links, and correspondingly removing all subdomain links before removing
-power domains. Without this, a non-topological ordering of power domains
-in the device tree would cause a probe deferral that would never be
-resolved.
+mlx5e_tx_flush() doesn't check whether the NOP leaves less than
+stop_room in the SQ. For the DMA error paths that is rare, but a run of
+offload drops would post NOPs without stopping the queue, and could
+overrun WQEs in flight. So check it in mlx5e_tx_flush(), like the other
+producers do. The completion of the NOP wakes the queue again.
 
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Link: https://patch.msgid.link/20261015-b4-t210-pd_nvdec-nesting-v1-1-39a36b622eac@nvidia.com
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+The next patch makes the PSP drop reachable from user space, with an
+IPv6 extension header set on a PSP socket.
+
+Fixes: 2ac9cfe78223 ("net/mlx5e: IPSec, Add Innova IPSec offload TX data path")
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261124010601.3995693-2-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/soc/tegra/pmc.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tx.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -1475,8 +1475,11 @@ static int tegra_powergate_init(struct t
- 	for_each_child_of_node_scoped(np, child) {
- 		err = tegra_powergate_add(pmc, child);
- 		if (err < 0)
--			break;
-+			goto put;
-+	}
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+@@ -359,6 +359,7 @@ static void mlx5e_tx_flush(struct mlx5e_
+ 	};
  
-+	/* A parent powergate may come after its subdomains in DT order. */
-+	for_each_child_of_node_scoped(np, child) {
- 		if (of_parse_phandle_with_args(child, "power-domains",
- 					       "#power-domain-cells",
- 					       0, &parent_args))
-@@ -1491,6 +1494,7 @@ static int tegra_powergate_init(struct t
- 			break;
+ 	wqe = mlx5e_post_nop(&sq->wq, sq->sqn, &sq->pc);
++	mlx5e_tx_check_stop(sq);
+ 	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
+ }
+ 
+@@ -671,8 +672,13 @@ netdev_tx_t mlx5e_xmit(struct sk_buff *s
  	}
  
-+put:
- 	of_node_put(np);
- 
- 	return err;
-@@ -1514,6 +1518,7 @@ static void tegra_powergate_remove(struc
- 
- static void tegra_powergate_remove_all(struct device_node *parent)
- {
-+	struct of_phandle_args child_args, parent_args;
- 	struct generic_pm_domain *genpd;
- 	struct device_node *np, *child;
- 
-@@ -1521,6 +1526,20 @@ static void tegra_powergate_remove_all(s
- 	if (!np)
- 		return;
- 
-+	/* A parent powergate cannot be removed while it has subdomains. */
-+	for_each_child_of_node(np, child) {
-+		if (of_parse_phandle_with_args(child, "power-domains",
-+					       "#power-domain-cells",
-+					       0, &parent_args))
-+			continue;
-+
-+		child_args.np = child;
-+		child_args.args_count = 0;
-+
-+		of_genpd_remove_subdomain(&parent_args, &child_args);
-+		of_node_put(parent_args.np);
+ 	/* May send SKBs and WQEs. */
+-	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel)))
++	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel))) {
++		/* The skb was dropped: ring the doorbell which the previous
++		 * ones may have deferred to it
++		 */
++		mlx5e_tx_flush(sq);
+ 		return NETDEV_TX_OK;
 +	}
-+
- 	for_each_child_of_node(np, child) {
- 		of_genpd_del_provider(child);
+ 
+ 	mlx5e_sq_xmit_prepare(sq, skb, &accel, &attr);
  
 
 
