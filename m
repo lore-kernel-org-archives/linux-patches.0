@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438094;
-	b=Keo17nYHbc8bm0O+9lVpFU8VVwULDMc7oTimSrU44X9nybMYKlTHrSh78wljJlkOMc9J
-	 wwiZE+3Cgk2A6P+/ou5AcMMrBAsxAmarvLL299zCDuDIxq3XtfOB6/fKnLGo6tbKhhZ3o
-	 GJ1QYa6g5Ru3+zZaMrv5gB5yqlqKoaY+XR0gfjIqzllDlglbGlJ6uiWM47Pe/jMaIBAya
-	 vz5XtbqUc6qPiOO1F1gsPAP7oCtPxHakl82z5hp3+gikPf+KFcJUnDbMGoV4McARWAgOw
-	 /5vU0sJWMt8x1zzi86qmIRBwn9I94QK7twNLK3RbdcxgL4Cz2imT3CYucRvqqOFx/fQ==
+	t=1797438097;
+	b=3a4QxhhJzPi8YtJC2di1hqlAOtMMDgworbz1OR/sYBR4woQoh78bIC1hqXfDtaQjMOBB
+	 wSitt3NExezi4QrFLaKL/gQxBFHHbcoUIyWWT67GcVKmMYNRH7muLLhepztRVT83S8Ptd
+	 sHvzsBWIWguZD4bFrgOjWC5rPBauHgV3ACpyQ+dVS8iXHBSCWcqOgwjNhpA0w9NcG2OAL
+	 NuCTkR79ojI/+p6P+Y1K+ZOUSRWKOX8r9EUteABssr1Zo+Cdxn6kIKL0SZsqdqCFliJPN
+	 iVj5Y8dTi4ENQZOpc6OkEYYbWE5PfAfCmoqBnsTLpbf1WO9ue4FpjlwIkZdKCX3Tu8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/2CElzQH4qvfZ+36ZRTmWdW0D4cLQE/cj/Jo/PAjAM4=;
-	b=bHMafVdJftV7YtSOnL5PTFyt8Ys+5PKVOLlq42/l9xaXPkWNB7jAvNuIl/TP3puu+6US
-	 myVw48h5pJoflrpXXChlEUMQ5/F6nMtKcvX+Z3s5c4p8FwwP0bdjjEzU++/VScWRwicdP
-	 deg1OeiOf3Wgd+Qoe0O1DoItNYzllU18wlycCBdqtaEue8w3KOE+wRQz3ur/p3PXZZCy+
-	 n3Yhe1W9jSTCxDlSGX6hO/dYkkziEK2Ctp+4r8n3zr5X1b1PzcakSuFNhg1fs5qyKPz4B
-	 BbEhhGq7Ka/LEF77qFzL2AJuxqNcarlRoX8IUlH24gMTnLneLh9XEVvwJ99zfDEY/8w==
+	bh=a8pxb9msg8LaisTlEH8ln7hKhUVSA1VXv0pY65lyyIA=;
+	b=yK3iD4xfTRCmUkarz0aPrWK62xaIm5uEbGUeoHmm4Nh0wOJ1syr5KksHKb1HpcPKyakq
+	 f31LaH1NJDJ1TfTYqshCmADD9nGDIuMUwWQ2cKun+KyL6tGhyVp3qyBLIir5L4pcwtiBF
+	 nLyApU7f2Yi2jndZx4VUmsKWT+cBJx22+O0kyhUHJXGv3gj+5Rqo/dBkHVVtVNIxngnbt
+	 z9mtvLEXZOZT9VwUtRrky7S1xlq31GbLsVMxtkGSao3W0nZXHJN676iFiIZSsdsByzEKW
+	 jLVgrHji4ldprEbbWJ6b/5msK+iN9k0e4r8Fna25NeEbLOjqbXhgPWaIg5TxAat8RvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pyYSiZqI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xn6qHdzp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1197606A320;
-	Wed, 16 Dec 2026 16:21:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94091606A31D;
+	Wed, 16 Dec 2026 16:21:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pyYSiZqI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BA11F00936;
-	Wed, 16 Dec 2026 16:21:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xn6qHdzp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63D01F00936;
+	Wed, 16 Dec 2026 16:21:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438094;
-	bh=/2CElzQH4qvfZ+36ZRTmWdW0D4cLQE/cj/Jo/PAjAM4=;
+	s=korg; t=1797438097;
+	bh=a8pxb9msg8LaisTlEH8ln7hKhUVSA1VXv0pY65lyyIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pyYSiZqI/v/h4c24DVks2EPszeNmDncAEqNjzgOvLcQyPz6sVBSVt4nlIShaOCqvt
-	 PdC5R58tM+9YYT0AWbKdyZ0TgJqhLZkz3Pi6tAkh7YhVgIR1aPWKsZaxk+BeFyGdKf
-	 Kk0RNJhk9KkhLR+TjAGij0ChMOU1SBTzWJJFZoa4=
+	b=Xn6qHdzpegqEUbeWLbWtahbFiBXabZ0kUup+yMciE10sQtwjQXF4Llf9CvFsZrtnU
+	 Vf/JqB6NaQpSifZ6iTGyGByDm6msDTEqB/O1M7ygL9KYW7SWuKpRwwOPeJRj/3hSQy
+	 OE5VkbNGrRP25fEAtJx5XXgf51JwCDBvXum3oedo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
+	Pablo Galindo <pablogsal@gmail.com>,
 	Namhyung Kim <namhyung@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 219/986] perf test: Add test that command line period overrides sysfs/json values
-Date: Wed, 16 Dec 2026 15:41:18 +0100
-Message-ID: <20261216145334.707234873@linuxfoundation.org>
+Subject: [PATCH 6.18 220/986] perf test: Add python JIT dump test
+Date: Wed, 16 Dec 2026 15:41:19 +0100
+Message-ID: <20261216145334.729243303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,66 +68,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Namhyung Kim <namhyung@kernel.org>
 
-[ Upstream commit 081006b7c8e19406dc6674c6b6d086764d415b5c ]
+[ Upstream commit c9cd0c7e529e80e9be79867d2ebb874f67dbc35e ]
 
-The behavior of weak terms is subtle, add a test that they aren't
-accidentally broken. The test finds an event with a weak 'period' and
-then overrides it. In no such event is present then the test skips.
+Add a test case for the python interpreter like below so that we can
+make sure it won't break again.  To validate the effect of build-ID
+generation, it adds and removes the JIT'ed DSOs to/from the build-ID
+cache for the test.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
+  $ perf test -vv jitdump
+   84: python profiling with jitdump:
+  --- start ---
+  test child forked, pid 214316
+  Run python with -Xperf_jit
+  [ perf record: Woken up 5 times to write data ]
+  [ perf record: Captured and wrote 1.180 MB /tmp/__perf_test.perf.data.XbqZNm (140 samples) ]
+  Generate JIT-ed DSOs using perf inject
+  Add JIT-ed DSOs to the build-ID cache
+  Check the symbol containing the script name
+  Found 108 matching lines
+  Remove JIT-ed DSOs from the build-ID cache
+  ---- end(0) ----
+   84: python profiling with jitdump                                   : Ok
+
+Cc: Pablo Galindo <pablogsal@gmail.com>
+Link: https://docs.python.org/3/howto/perf_profiling.html#how-to-work-without-frame-pointers
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 Stable-dep-of: 8e2287c5df74 ("perf test probe_vfs_getname: Fix missing debuginfo detection")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/record_weak_term.sh | 37 ++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100755 tools/perf/tests/shell/record_weak_term.sh
+ tools/perf/tests/shell/jitdump-python.sh | 81 ++++++++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100755 tools/perf/tests/shell/jitdump-python.sh
 
-diff --git a/tools/perf/tests/shell/record_weak_term.sh b/tools/perf/tests/shell/record_weak_term.sh
+diff --git a/tools/perf/tests/shell/jitdump-python.sh b/tools/perf/tests/shell/jitdump-python.sh
 new file mode 100755
-index 0000000000000..811b00ffb47a1
+index 0000000000000..ae86203b14a22
 --- /dev/null
-+++ b/tools/perf/tests/shell/record_weak_term.sh
-@@ -0,0 +1,37 @@
++++ b/tools/perf/tests/shell/jitdump-python.sh
+@@ -0,0 +1,81 @@
 +#!/bin/bash
-+# record weak terms
++# python profiling with jitdump
 +# SPDX-License-Identifier: GPL-2.0
-+# Test that command line options override weak terms from sysfs or inbuilt json.
-+set -e
 +
-+shelldir=$(dirname "$0")
++SHELLDIR=$(dirname $0)
 +# shellcheck source=lib/setup_python.sh
-+. "${shelldir}"/lib/setup_python.sh
++. "${SHELLDIR}"/lib/setup_python.sh
 +
-+# Find the first event with a specified period, such as
-+# "cpu_core/event=0x24,period=200003,umask=0xff/"
-+event=$(perf list --json | $PYTHON -c '
-+import json, sys
-+for e in json.load(sys.stdin):
-+    if "EventName" not in e or "/modifier" in e["EventName"]:
-+        continue
-+    if "Encoding" in e and "period=" in e["Encoding"]:
-+        print(e["EventName"])
-+        break
-+')
-+if [[ "$event" = "" ]]
-+then
-+  echo "Skip: No sysfs/json events with inbuilt period."
-+  exit 2
++OUTPUT=$(${PYTHON} -Xperf_jit -c 'import os, sys; print(os.getpid(), sys.is_stack_trampoline_active())' 2> /dev/null)
++PID=${OUTPUT% *}
++HAS_PERF_JIT=${OUTPUT#* }
++
++rm -f /tmp/jit-${PID}.dump 2> /dev/null
++if [ "${HAS_PERF_JIT}" != "True" ]; then
++    echo "SKIP: python JIT dump is not available"
++    exit 2
 +fi
 +
-+echo "Testing that for $event the period is overridden with 1000"
-+perf list --detail "$event"
-+if ! perf record -c 1000 -vv -e "$event" -o /dev/null true 2>&1 | \
-+  grep -q -F '{ sample_period, sample_freq }   1000'
-+then
-+  echo "Fail: Unexpected verbose output and sample period"
-+  exit 1
++PERF_DATA=$(mktemp /tmp/__perf_test.perf.data.XXXXXX)
++
++cleanup() {
++    echo "Cleaning up files..."
++    rm -f ${PERF_DATA} ${PERF_DATA}.jit /tmp/jit-${PID}.dump /tmp/jitted-${PID}-*.so 2> /dev/null
++
++    trap - EXIT TERM INT
++}
++
++trap_cleanup() {
++    echo "Unexpected termination"
++    cleanup
++    exit 1
++}
++
++trap trap_cleanup EXIT TERM INT
++
++echo "Run python with -Xperf_jit"
++cat <<EOF | perf record -k 1 -g --call-graph dwarf -o "${PERF_DATA}" \
++		 -- ${PYTHON} -Xperf_jit
++def foo(n):
++    result = 0
++    for _ in range(n):
++        result += 1
++    return result
++
++def bar(n):
++    foo(n)
++
++def baz(n):
++    bar(n)
++
++if __name__ == "__main__":
++    baz(1000000)
++EOF
++
++# extract PID of the target process from the data
++_PID=$(perf report -i "${PERF_DATA}" -F pid -q -g none | cut -d: -f1 -s)
++PID=$(echo -n $_PID)  # remove newlines
++
++echo "Generate JIT-ed DSOs using perf inject"
++DEBUGINFOD_URLS='' perf inject -i "${PERF_DATA}" -j -o "${PERF_DATA}.jit"
++
++echo "Add JIT-ed DSOs to the build-ID cache"
++for F in /tmp/jitted-${PID}-*.so; do
++  perf buildid-cache -a "${F}"
++done
++
++echo "Check the symbol containing the function/module name"
++NUM=$(perf report -i "${PERF_DATA}.jit" -s sym | grep -cE 'py::(foo|bar|baz):<stdin>')
++
++echo "Found ${NUM} matching lines"
++
++echo "Remove JIT-ed DSOs from the build-ID cache"
++for F in /tmp/jitted-${PID}-*.so; do
++  perf buildid-cache -r "${F}"
++done
++
++cleanup
++
++if [ "${NUM}" -eq 0 ]; then
++    exit 1
 +fi
-+echo "Success"
-+exit 0
 -- 
 2.53.0
 
