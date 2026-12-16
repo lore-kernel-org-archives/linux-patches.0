@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439858;
-	b=ijp9kit+gS/yaERbc36z7n5bbxCP4Saf3oJVYDkSZDKORpC785XoMg1ITXZHwI1ZdevA
-	 h0r8nXBWyeqeIuB13C/zoIwIw22FilAN2RmhzuQTPHrAcGXawCyrADdy79O6SnzEkTp0z
-	 HEGvX7WxDUubWTIl5nTO8N5zL1k2+s5zXi1LOAqBMmr8cqkMjOmJP4w9J0fVbdGV4sok8
-	 fWKn1VSYwLEfS7NIPG763qmDZ3mG1f+IW1CDLrFAbw2Fa0Hh4uZlNr31VLs2CpZGn94aI
-	 FUuUixd90LHaWF5pM86jBggfwr0/yuFvT9GlnnxlEpzoTbznKs0sQT3p/o80Fen1ayw==
+	t=1797439861;
+	b=htHYP5kHciOkWV1w4EgKceIFRuVhBRHo1nywnocbt77nAHWiu/u+GA6ThhE/Gd6Il3bg
+	 MRlqiZRUcHiYt/72p6fKNnOF/mHqwTAnF/SUvCT/TXO4jZiHEKsG6ymhIDUJHLesX2Se3
+	 CygJX8uzAGchjem3dx1BhM01v1GNpuT3k44i42VPlEkJk2EO+xgN5PXseJ88O+4P/HXZ/
+	 wEzobGS3fY1udL7HL5PwtYNJuhogoewYtRBVKDFbsd8yxdAQ++Td4B7XiSfYnkiJv8lLu
+	 vyHwr1eh6T2Bk1r5HhISgzGeWRhqnFjNWwDjMa1bJ/EI7N1zVyHwyrEWkK23AWyEkgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TaWVOXM/PZf9nfnZVsYbNjGXgGOp0bsPkiRbggO0Y4s=;
-	b=oTeexQg7kEMBj7n61iPMWyx0r9HZBnYItNn5eP5xXqciMOm1dJerxJCNCLWoX10px9Lb
-	 sF8OBUx6OFsHRSXfgReVhpNU+PjBb6oi0M+2hUnOr/qa4iQ2RgLwUscMvi0CnSJNCtOG/
-	 vcLcNUEIXTYEc5O+wz//oaHt8N0BQ5mhDzUGW7UfouzAqdfL5jGpwS11g+6+W+iWjJJpc
-	 gN9Wg0HphcnFvgOXD/7Ekwh/KmqQLVPI5/jOwDsvptLyMrmGwF5ijMOisQwCo9feTbRWt
-	 pwZhTkvW+NcCdpftFP0Ejn0tK45z5FUlnfaNhk45z1mmLmrXT5+LwrTjkqKBhvZ0A6g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yMhAhs4TXdrMzKfX22+yBwWsMQStgoXIGH02DpJF/T4=;
+	b=bFkWYiC+8ati96HmJC9lKPxiFPa2OQJivsAxZ7BvSPwDCATY1Qo0SPAr6sDQ4fEJtOMw
+	 K35Pc7dMo9wazjG3lGohivctmd+fyIDuQNBy3xdywWPpgKLlq/aWAu8Da8m5RiR2Y+QsD
+	 FKB0Ga1dP6C2BKATJKgAZAUAciGMvMwfhI3SnM9CBmKwy0Zw74XMDwoeYPxtlJMo260Om
+	 C4+Rk7KABvM+t5VarlTaWS73TsA3ovOwlsIBypZlMOjwOelB7JiBpYgLk+P+u7Um5yv3p
+	 gfkDpboFYlaAaaHnt0NSu+SY9owpws4EuugrxBQE9jw6ej3Drgt9eVD1vRCDeQo6Sdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRw3qLf+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjvWKd1N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D0B606A31D;
-	Wed, 16 Dec 2026 16:50:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13472606A31D;
+	Wed, 16 Dec 2026 16:51:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tRw3qLf+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1381F00936;
-	Wed, 16 Dec 2026 16:50:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjvWKd1N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9251F00936;
+	Wed, 16 Dec 2026 16:51:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439858;
-	bh=TaWVOXM/PZf9nfnZVsYbNjGXgGOp0bsPkiRbggO0Y4s=;
+	s=korg; t=1797439860;
+	bh=yMhAhs4TXdrMzKfX22+yBwWsMQStgoXIGH02DpJF/T4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tRw3qLf+R6OKya3a923K4N0C3G//yqkRnSbwAm+p7pEgBHQwMQqnVaTnRsCuo4whl
-	 OXDTHcd6pkQ0wU94AkSNPijHIozbAAUVOfkHfAhiJjHqIuNvJaGHPh/Ye16qwKlbmr
-	 zAGEVPe8SFmXptgMHDQ9bjy/EUxcIPhRqXVEsvT8=
+	b=qjvWKd1NZG2Ye1JEyealu3Zu5XH2hr1+wq/qgN3RNz+pRFyFRkWJpe1tTxWyMeQg9
+	 0AV20G0mf86rSEkkclBWGR+a2JRRUUaXO0t7A2RbPbjRSCGQNPZTT/T4B2aI7S8n9Y
+	 Pw+5FVGCZK4oUnIo2CH2QyG0FtAItkdivazrMeZQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 839/986] pmdomain: mediatek: mt8183: Fix silent audio from premature sync_state
-Date: Wed, 16 Dec 2026 15:51:38 +0100
-Message-ID: <20261216145349.033166943@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 848/986] mptcp: reclaim forward memory after coalescing skbs
+Date: Wed, 16 Dec 2026 15:51:47 +0100
+Message-ID: <20261216145349.250918367@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,79 +62,82 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nils Büchner <nils@buechner.me>
+From: Chris Mason <mason@kernel.org>
 
-commit 837951cb36555651c5693ba6302c76724fc68b3d upstream.
+commit b59b9d8d190a5cc36495071d774657e6e33238ad upstream.
 
-Commit 0e789b491ba0 ("pmdomain: core: Leave powered-on genpds on until
-sync_state") made genpd trust that a power domain already on at probe
-time is correctly, fully initialized, and stopped forcing a real
-power-off/power-on cycle for it until the devicetree provider's
-sync_state() callback fires.
+If MPTCP sockets receive many small segments whose data stays queued,
+TCP can stall on the whole host, and an MPTCP server can be OOM killed
+in its memory cgroup, although almost no memory is in use.
 
-On the Juniper board (Acer Chromebook Spin 311, MT8183), the firmware
-leaves the audio power domain in exactly this misleading state: genpd
-reports it as on, so this new behavior never runs the real hardware
-sequencing in scpsys_power_on() that clears the domain's AXI bus
-protection. Register access to the AFE block over APB keeps working
-normally, giving no obvious sign anything is wrong, but the memif DMA
-engine's own bus transactions silently never complete: its current-
-position register stays frozen at the value it was reset to, the
-period-elapsed interrupt is never raised, and ALSA playback fails with
--EIO. The net effect is silent internal speakers on every boot.
+When the MPTCP socket (msk) takes over an skb from a subflow,
+mptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the
+msk, and the subflow reserves new memory for the next skb. Both
+sk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory
+cgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing
+the skb does not move to sk_rmem_alloc has to be released. But
+mptcp_try_coalesce() moves only the increase in truesize of the skb that
+receives the data, and skb_condense() in mptcp_data_queue_ofo() can
+lower skb->truesize, so the rest piles up in sk_forward_alloc.
 
-This is the same class of problem already fixed for the MFG/GPU
-domains in commit 818d56ac1d ("pmdomain: mediatek: Fix mt8183 hang on
-boot"), which does not cover the audio domain. Apply the identical,
-already-reviewed fix here: MTK_SCPD_KEEP_DEFAULT_OFF makes genpd start
-the domain in GENPD_STATE_OFF instead of trusting the bootloader's
-"on" state, so the AFE driver's own first pm_runtime resume triggers a
-genuine power-on transition and actually runs the bus-protection
-clear.
+The fix used here is to return every whole page of sk_forward_alloc with
+sk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,
+and in mptcp_data_queue_ofo() once the skb is queued.
 
-Root-caused with a git bisect across released kernel versions on real
-Juniper hardware (audio works on v6.6, fails from v6.16 onward),
-narrowing the regression down to this exact commit, and confirmed
-fixed with speaker-test playback after applying this change.
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+a remote peer sends 33000 segments of one byte after a hole in the data
+sequence, which are merged in the out-of-order queue. Without this
+patch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew
+with each merged segment, above 29 MB, versus 3200 bytes with it:
 
-Fixes: 0e789b491ba0 ("pmdomain: core: Leave powered-on genpds on until sync_state")
+  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]
+  [...] OFOQueue=33000 OFOMerge=32862 [...]
+
+With more connections, the original version of this patch reported that
+the TCP memory went above tcp_mem[2], stalling the other TCP
+connections, or that the memory cgroup went above its limit.
+
+Fixes: 9db5b3cec4ec ("mptcp: borrow forward memory from subflow")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nils Büchner <nils@buechner.me>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: the rest of the borrowed amount has
+  to be released + how the issue was found, and its symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/mediatek/mt8183-pm-domains.h | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/mptcp/protocol.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/pmdomain/mediatek/mt8183-pm-domains.h b/drivers/pmdomain/mediatek/mt8183-pm-domains.h
-index 5e33b8628e85..8e29e511713c 100644
---- a/drivers/pmdomain/mediatek/mt8183-pm-domains.h
-+++ b/drivers/pmdomain/mediatek/mt8183-pm-domains.h
-@@ -22,6 +22,15 @@ static const struct scpsys_domain_data scpsys_domain_data_mt8183[] = {
- 		.pwr_sta2nd_offs = 0x0184,
- 		.sram_pdn_bits = GENMASK(11, 8),
- 		.sram_pdn_ack_bits = GENMASK(15, 12),
-+		/*
-+		 * Depending on firmware, the audio domain may be left
-+		 * partially on at boot, with genpd detecting it as on when
-+		 * it isn't fully initialized. Force a real off/on cycle
-+		 * instead of trusting that state, same as the MFG domains
-+		 * in commit 818d56ac1d ("pmdomain: mediatek: Fix mt8183
-+		 * hang on boot").
-+		 */
-+		.caps = MTK_SCPD_KEEP_DEFAULT_OFF,
- 	},
- 	[MT8183_POWER_DOMAIN_CONN] = {
- 		.name = "conn",
--- 
-2.56.1
-
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -194,6 +194,9 @@ static bool mptcp_try_coalesce(struct so
+ 	sk_mem_charge(sk, delta);
+ 	kfree_skb_partial(from, fragstolen);
+ 
++	/* release what is left of the borrowed 'from' truesize */
++	sk_mem_reclaim(sk);
++
+ 	return true;
+ }
+ 
+@@ -354,6 +357,9 @@ merge_right:
+ end:
+ 	skb_condense(skb);
+ 	skb_set_owner_r(skb, sk);
++
++	/* skb_condense() can shrink the truesize borrowed from the subflow */
++	sk_mem_reclaim(sk);
+ }
+ 
+ static void mptcp_init_skb(struct sock *ssk, struct sk_buff *skb, int offset,
 
 
