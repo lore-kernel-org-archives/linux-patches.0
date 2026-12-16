@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442298;
-	b=OoaIGyxLeRt7Int5u4mPymTJBxJ/f5ynwjzDl7gDM6ru6orgrpjaFyPvNvawrs7NrjJF
-	 h614d3kfCMInQBm//NYiuVFnpFJ4M2pOtMSpUovfZvmgfDnMbGaroLzweouOEvzM7Fd1t
-	 ULnNGWuM7MujZdpaujxOoUKBCQ/JAfY0pehz5eXY44rkpJ5HU59v/4N1OTWbhi/0iXzvz
-	 79ozK5NFwXl5hbLepqBSsS83vai7XtjsKKZCvilLocBDxgRk2XW6T0W5ytdYhYk2zWPiI
-	 IMwLG+thmtCO2D0tSuGMoA4Mj86mEL5RYEp2+zPbcZKCrMm4GJvRxnXIC+8q3b+8a3A==
+	t=1797442301;
+	b=gLtJ581qICXPWLqkP9ptE9cvIZNGlWFO6tnixLcDdSWJdgwakf0YJZjRUTzg44tphaXP
+	 HIiSQiuLK8oTver7Uu6D3Ftw/FwZroJQwRGmHvoeOvSnT3YRbfLJoAefrKmPTBTOF+zg0
+	 jsT4+ijO0GsCjgdtJ66Z6AlKVlw5vAKsVqT9F5k47JnQR5MJ6mzsuOwiAhziEuVg/qvhz
+	 JkztxbzacpFZinIWa+gNTB73dCi6hMdsmvDytT53Yp3RFuo1j7mg2veu6qtEVo6Jt2W94
+	 v2wD60qbe9WLpJd9/LYum9eK+Fwn04Mr6NMi36omrmkXzjOkSY0QStHIusC7l2qT7Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kHv4WPKF9TJ3O8euyPbxIX2xTUgcZR4raosLK5JBDB8=;
-	b=KpDqM6dVFWzYK2YNrCydKTx/Bu02RAWC1/ykxNLbBQD6aG4NZWheA/lgAHGs2/LgL1Ra
-	 69Bja3krbytzD8HaH+8R5ml2FzvJfb3W5v/9WcQR8v5p0RN4pJH4M18MddiCHSR0andh5
-	 2CYwRBUXqK+jVJoqJIZJWuCLDgLK5JNqii4vqjNiJW5oV5Qat033Ken7Rd9VaOA7IuvO5
-	 aNCf3XKkOd32beCYqdVKzkoqJZ4aYo2IEB42G2MxSEcTJVcG4TYkGb+hypicX+bIirMi+
-	 i8fr86ZMRhAcLgTB2KlM0ydyhdANa+VX9zJF2fUGLGuybRGIGgKNcTDV3QnScofvXMA==
+	bh=6MlCU1XnBVAIti/Stmy4v+5N/JHwBRvjMkm/THoa9lI=;
+	b=MlwxDYZrWdKqGxMbCqeK5VHEkMdLbH+OTSezacsLd5VibLNWJ7BEJHgLKVWdLrVgYdbt
+	 aaJwZgPAigEqExMOVdmfOTnY0JMqMv0uBXtkNV38/vHw9VkS+Pk8Ewki4ZMJj6cuTaElM
+	 AXm0A7n1YCrHdPAH6YZrhIjKDUrAsq+0EN98YXmN5R3pHju+YSKsSMzV7hm5r6l4c448o
+	 QJISRrig4acq+SRNASDepzvDsp235dtoXK5LiMUEg6EqMvsLNR6GAV5lpIQ3l8BID7EYi
+	 hBPmgSOhpHR4wAC8p90Llx3kOlnFOGwloqwIbtpTaytixNLbXmUDESaIWJQEgynBfeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ye5Nw2nw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rN2CqBhK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B317C606A31D;
-	Wed, 16 Dec 2026 17:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7002E606A31D;
+	Wed, 16 Dec 2026 17:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ye5Nw2nw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130EE1F00936;
-	Wed, 16 Dec 2026 17:31:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rN2CqBhK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4DDE1F00936;
+	Wed, 16 Dec 2026 17:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442298;
-	bh=kHv4WPKF9TJ3O8euyPbxIX2xTUgcZR4raosLK5JBDB8=;
+	s=korg; t=1797442301;
+	bh=6MlCU1XnBVAIti/Stmy4v+5N/JHwBRvjMkm/THoa9lI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ye5Nw2nwoEyPqr0hG+CUCpykKmaMhwOol42Hqqtp2DNXlWbcehhAaDtfIXGdjr/7W
-	 kftHr57VNk4aEMwmZHeKjFquXAojn1XZ1vpTDjyk3KVa6CuBWYhL8NElE4aSyg096w
-	 vWei+AUkckg9b5IR3SKynKuWOzgQmz48YINxR/gc=
+	b=rN2CqBhKtHa0rGWghi82rg9BceoKo51mnsUyl8jil2b7SgzMvjVtmh6PfGqqv0FH6
+	 Rr274l3qOuV8LydXZ7tkoA4z0bMePuEbwJ7NJL+TLqdDECumNCtx/a/FCysGt3/riO
+	 PITpr8xlBRxgBwmg2JyzePMWuRHslaOO+r9ylskQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 731/747] selinux: keep pending boolean values across policy loads
-Date: Wed, 16 Dec 2026 15:53:21 +0100
-Message-ID: <20261216145324.880337873@linuxfoundation.org>
+Subject: [PATCH 6.12 732/747] selinux: prevent stale AVC insertions after policy changes
+Date: Wed, 16 Dec 2026 15:53:22 +0100
+Message-ID: <20261216145324.905564571@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,105 +71,78 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Göttsche <cgzones@googlemail.com>
 
-commit 6c86abb463d23a25683aba4b884a85de697638ed upstream.
+commit de870d5d7396362b521d790cf4c0c70ba4c43d08 upstream.
 
-Setting a boolean via selinuxfs takes two steps: writing the pending
-value to /sys/fs/selinux/booleans/<name> and then committing all pending
-values via /sys/fs/selinux/commit_pending_bools.  A policy load in
-between recreates the pending values from the committed ones of the new
-policy, so the subsequent commit silently drops the change, while both
-writes report success.  With concurrent policy loads, setsebool(8)
-therefore occasionally loses updates.
+A cache miss can compute a decision under the old policy and pass the
+latest_notif check in avc_insert(), then be delayed until after a policy
+change has flushed the AVC and updated latest_notif.  Inserting the old
+decision at that point allows subsequent cache hits to keep using the
+old permissions, including permissions revoked by the new policy.
 
-Carry over the pending values of the booleans present in both the old
-and the new policy.  For booleans without a pending change this is a
-no-op, since security_preserve_bools() already transfers the committed
-values to the new policy.  Both the pending values and the policy load
-are serialized by the policy mutex.
+Keep security_compute_av() and avc_insert() in one RCU read-side
+critical section.  Both selinux_policy_commit() and security_set_bools()
+publish the new policy and wait for an RCU grace period before flushing
+the AVC.  This ensures that insertions based on the old policy finish
+before the flush.  The sequence-number check alone cannot provide that
+guarantee, even when it takes the notification lock.
+
+The insertion path uses nonblocking allocations and already runs under
+RCU when called from avc_has_extended_perms(), where the new read-side
+critical section simply nests within the existing one.
 
 Cc: stable@vger.kernel.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
 Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/include/conditional.h |    2 ++
- security/selinux/selinuxfs.c           |   23 +++++++++++++++++++++++
- security/selinux/ss/services.c         |   16 ++++++++++++++++
- 3 files changed, 41 insertions(+)
+ security/selinux/avc.c         |    7 +++++++
+ security/selinux/ss/services.c |    9 +++++++--
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
---- a/security/selinux/include/conditional.h
-+++ b/security/selinux/include/conditional.h
-@@ -20,4 +20,6 @@ int security_set_bools(u32 len, int *val
- 
- int security_get_bool_value(u32 index);
- 
-+int security_get_bool_index(struct selinux_policy *policy, const char *name);
-+
- #endif
---- a/security/selinux/selinuxfs.c
-+++ b/security/selinux/selinuxfs.c
-@@ -460,6 +460,27 @@ static void sel_remove_old_bool_data(uns
- 	kfree(bool_values);
+--- a/security/selinux/avc.c
++++ b/security/selinux/avc.c
+@@ -996,8 +996,15 @@ static noinline void avc_compute_av(u32
+ 				    struct avc_xperms_node *xp_node)
+ {
+ 	INIT_LIST_HEAD(&xp_node->xpd_head);
++	/*
++	 * Compute and insert under one RCU read lock: policy changes wait
++	 * for a grace period before flushing the AVC, so a decision based
++	 * on the old policy cannot be inserted after the flush.
++	 */
++	rcu_read_lock();
+ 	security_compute_av(ssid, tsid, tclass, avd, &xp_node->xp);
+ 	avc_insert(ssid, tsid, tclass, avd, xp_node);
++	rcu_read_unlock();
  }
  
-+/*
-+ * The pending boolean values of a new policy start out as its committed
-+ * values.  Carry over the pending values of the booleans that exist in both
-+ * policies, so a value written but not yet committed is not silently lost
-+ * if a policy load happens in between.
-+ */
-+static void sel_keep_pending_bools(const struct selinux_fs_info *fsi,
-+				   struct selinux_policy *newpolicy,
-+				   int *bool_values)
-+{
-+	unsigned int i;
-+	int index;
-+
-+	for (i = 0; i < fsi->bool_num; i++) {
-+		index = security_get_bool_index(newpolicy,
-+						fsi->bool_pending_names[i]);
-+		if (index >= 0)
-+			bool_values[index] = fsi->bool_pending_values[i];
-+	}
-+}
-+
- static int sel_make_policy_nodes(struct selinux_fs_info *fsi,
- 				struct selinux_policy *newpolicy)
- {
-@@ -493,6 +514,8 @@ static int sel_make_policy_nodes(struct
- 	if (ret)
- 		goto out;
- 
-+	sel_keep_pending_bools(fsi, newpolicy, bool_values);
-+
- 	ret = sel_make_classes(newpolicy, tmp_class_dir,
- 			       &fsi->last_class_ino);
- 	if (ret)
+ static noinline int avc_denied(u32 ssid, u32 tsid,
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -3131,6 +3131,22 @@ out:
- 	return rc;
- }
+@@ -2238,7 +2238,10 @@ void selinux_policy_commit(struct selinu
+ 		selinux_complete_init();
+ 	}
  
-+/*
-+ * security_get_bool_index() - look up the index of a boolean by name in the
-+ * given policy, e.g. one not yet committed.  Returns -ENOENT if the policy
-+ * does not define the boolean.
-+ */
-+int security_get_bool_index(struct selinux_policy *policy, const char *name)
-+{
-+	struct cond_bool_datum *booldatum;
-+
-+	booldatum = symtab_search(&policy->policydb.p_bools, name);
-+	if (!booldatum)
-+		return -ENOENT;
-+
-+	return booldatum->value - 1;
-+}
-+
- static int security_preserve_bools(struct selinux_policy *oldpolicy,
- 				struct selinux_policy *newpolicy)
- {
+-	/* Free the old policy */
++	/*
++	 * Free the old policy.  The grace period must also precede the AVC
++	 * flush (see avc_compute_av()); do not convert to call_rcu().
++	 */
+ 	synchronize_rcu();
+ 	selinux_policy_free(oldpolicy);
+ 	kfree(load_state->convert_data);
+@@ -3096,7 +3099,9 @@ int security_set_bools(u32 len, int *val
+ 	/*
+ 	 * Free the conditional portions of the old policydb
+ 	 * that were copied for the new policy, and the oldpolicy
+-	 * structure itself but not what it references.
++	 * structure itself but not what it references.  The grace
++	 * period must also precede the AVC flush (see avc_compute_av());
++	 * do not convert to call_rcu().
+ 	 */
+ 	synchronize_rcu();
+ 	selinux_policy_cond_free(oldpolicy);
 
 
