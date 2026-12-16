@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439214;
-	b=nI7/X9RdjehU3js8lmsv+I9T8DODPTVv9tOtdXBRxFkjLuqAWCmEhHhpmKbjaP2myTg4
-	 wJQx60hwgfMnueWtcJR+DQ6SvG5/LjSB6zYqwHLGZ7cI1m+1XzJZd/ycr10OttphwzrDk
-	 MxjkqPZKN620zOVhn72xL/1/iWVfiFHYJkY+BjrJG8SyegD3KEGJ2SsXYlIkygZ//oae2
-	 Rt5MGiEFpDvNcJ+rH5oQyyT0IcecSVneejpLwySlFqeNwYme7M/3iLKN3bVZW8E2uxu39
-	 Q3AbKFmCihh1d2cmj0W+ZGZONba4ljVfnZnlueMhph4IEpzC/LTFyNZhxoFF+cgH54g==
+	t=1797439216;
+	b=TbfojnWycPmXvNMmBcePpStn66X/6KmT5xQSL3LRtz893yAxBwyGc0sOS1qZS/rHALoc
+	 WWHej/o7zwX6s9XF4Q7HP9e49+jnuiak9PBcBMFvkZyMV69bI8N4BcgzEL5VsW4tA2DxT
+	 JAcRuQRg1WcZBfpHBaXx1Wp8bjHJiHRUo2LvRRX2uSPwVhGYBpBWCZTqp51JDKpBc56W3
+	 0Di6hR8ahuhXOdy6WQ5DxE4jiUaH5BNbriYhFo8Qjuqa3nsH+T0GkvcZmECfE0peiAf3S
+	 /0I7vri3WwRXnTDzv74+nyOtY88TgxP8Fmjv29qzKE29VUxXUMR6ZeqooqT68FKTBVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A9kjRWyn4GbmseTXdJUkLr5XZ4/ZqtrYAxhAphjwon0=;
-	b=i/cFSrMG3dKEF8Wv6kL9YIQ4G0CmEc9NjQ8owatsiVWJsxFeEjYjvRfBKc0WkmerPl/a
-	 eXf0Fv26FZEYf4qeb2nBvWghU/kgzcgpjVGDRd6YJ9tOZemhtzrve5ZgS5aVOPPIah561
-	 WcugZUMx+5JeFOf1J6KGS1FUBXRLQ0ympq1/E1jg2oktsmTVsmQn4dF/Eqyfmf9+qZR4v
-	 XE3gucgKwx9LY+uYC65kBLSKc7rF/1piCyVELLPpMbVMrAd1ddfK2wWfLnpZa8R0NA5V8
-	 frvx9zoAGLTpO4tk47wolGvn9IlKxrQXLfCccCsC0h79dcUx7F0CwMuC7xToPGkBDqA==
+	bh=+6v722GrlzmDU+fxw+/NJep7aoVWgM6FsmfqI7GvB2g=;
+	b=oUJgPI8ODfXwkuQOegpS0i7VevIGwiumtz1kTcmnMemz4yJJIzZe97vvD2iUxcsLKv79
+	 E7v9BRfAJABTzCIpP7Rpm3B+VLh/3s/jwGEx09RpOEiYfExmD/uRAuXci8WGIfzl3PsRy
+	 Oz73z5DYnqOmV76yXMEMlNsU5XCk9OzM4m+yYACIZUN547uFaMZzrJyCcDAlJKEgEwHIC
+	 FXv5Q9fU6AkCL5pq6a6nsbRhDrqOH/2qTbpOQucE17cojccSeC7i4U66+WYakfoxpAiYo
+	 Qb+e1bSZ4rRkQ+v7Ej5mTrH8mgo3j21vQ83E+nHw8NVlay0Zax7w8C8sjAP3FIDDZ6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y7Cs2Qq5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPZKDOd7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06785606A326;
-	Wed, 16 Dec 2026 16:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8C01606A321;
+	Wed, 16 Dec 2026 16:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y7Cs2Qq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591651F00936;
-	Wed, 16 Dec 2026 16:40:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MPZKDOd7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AFB71F00936;
+	Wed, 16 Dec 2026 16:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439213;
-	bh=A9kjRWyn4GbmseTXdJUkLr5XZ4/ZqtrYAxhAphjwon0=;
+	s=korg; t=1797439216;
+	bh=+6v722GrlzmDU+fxw+/NJep7aoVWgM6FsmfqI7GvB2g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y7Cs2Qq5NOnyffBDjYtZer5FSJs7onkHG924hpBvax65euZfpBfQjwc9relGFZFFx
-	 79I3gmbLjXK/p85cdKCVvI45GLFJRK+VDeHXdCIvOb/ZqwQMvyp+QS7gWDYCvBihFx
-	 /PQbBErin8dDVsIzz6Xa2ByOP45Xt/T0QiyNpf20=
+	b=MPZKDOd7/oCEG6ctVcj3Nbif401ZaSs5LSfhml+VSeOQXGt7Ygke87LlMv26gzWcs
+	 EXzuNsjhWvO2m3UgHvmKD2kQH2JnIzyuFS+UdpeIggwBZt7hXSQWyIEttEBt0dCZ29
+	 H+20TU5oQuynU/j8QvnckDss7TAJHYo0MhF07Ojo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable@kernel.org,
-	Daniel Quolke <daniel.quolke@mailbox.org>
-Subject: [PATCH 6.18 617/986] USB: core: Add RESET_RESUME quirk for Keychron Ultra-Link 8K receiver
-Date: Wed, 16 Dec 2026 15:47:56 +0100
-Message-ID: <20261216145343.695272436@linuxfoundation.org>
+	Cunhao Lu <1579567540@qq.com>
+Subject: [PATCH 6.18 618/986] usb: core: hcd: Skip PHY rollback on failed autoresume
+Date: Wed, 16 Dec 2026 15:47:57 +0100
+Message-ID: <20261216145343.718184364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,39 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Quolke <daniel.quolke@mailbox.org>
+From: Cunhao Lu <1579567540@qq.com>
 
-commit ef03f7df332f785baa98714b0565688693ca2ab2 upstream.
+commit 9d8f8d4d28261bd122afa458d5fabd3323b94c79 upstream.
 
-The Keychron Ultra-Link 8K wireless receiver (3434:d028, firmware 1.06)
-disconnects from the bus on its own a few minutes after every system
-resume. No error is logged before the disconnect; the mouse freezes
-briefly while the receiver re-enumerates.
+hcd_bus_resume() resumes the root-hub PHYs only for non-automatic PM
+events, but its failure path suspends them unconditionally.
 
-Resetting the device on resume instead of resuming it normally avoids
-this. Booting with usbcore.quirks=3434:d028:b has kept it stable across
-suspend/resume cycles.
+A failed autoresume therefore drops PHY power references without a
+matching acquisition. If wakeup is disabled for the controller, it can
+also drop PHY initialization references. Subsequent cleanup can then
+report unbalanced regulator disables.
 
+Guard the failure-path PHY suspend with !PMSG_IS_AUTO(msg), matching
+the condition used for PHY resume.
+
+Fixes: 178a0bce05cb ("usb: core: hcd: integrate the PHY wrapper into the HCD core")
 Cc: stable@kernel.org
-Signed-off-by: Daniel Quolke <daniel.quolke@mailbox.org>
-Link: https://patch.msgid.link/20261104164020.69235-1-daniel.quolke@mailbox.org
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Link: https://patch.msgid.link/20261106-fix-usb-hcd-autoresume-phy-rollback-v1-1-1ed900ddcd2d@qq.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/core/hcd.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -647,6 +647,9 @@ static const struct usb_device_id usb_qu
- 	/* ezcap401 - BOS descriptor fetch hangs at SuperSpeed Plus */
- 	{ USB_DEVICE(0x32ed, 0x0401), .driver_info = USB_QUIRK_NO_BOS },
- 
-+	/* Keychron Ultra-Link 8K receiver - disconnects after resume */
-+	{ USB_DEVICE(0x3434, 0xd028), .driver_info = USB_QUIRK_RESET_RESUME },
-+
- 	/* GameSir G7 SE */
- 	{ USB_DEVICE(0x3537, 0x10a0), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
- 
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -2372,7 +2372,9 @@ int hcd_bus_resume(struct usb_device *rh
+ 		}
+ 	} else {
+ 		hcd->state = old_state;
+-		usb_phy_roothub_suspend(hcd->self.sysdev, hcd->phy_roothub);
++		if (!PMSG_IS_AUTO(msg))
++			usb_phy_roothub_suspend(hcd->self.sysdev,
++						hcd->phy_roothub);
+ 		dev_dbg(&rhdev->dev, "bus %s fail, err %d\n",
+ 				"resume", status);
+ 		if (status != -ESHUTDOWN)
 
 
