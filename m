@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433088;
-	b=Ku+p3lxdaUUorsCmaXynF9n80yWUBF7h1HDvB7D4wq19DJlgd8B0VM9q9HXCyqfi0Fk0
-	 I0x4aoTqJKbbPb2flvgev/vKpL7/J8CQ/O6lte50H6gaocvB5YMwBfmKFTCfAYg+3+vRT
-	 LM035QY418g+w8lNeBMUJ/WnXbj1popA44n/HTytiAojKFjkBigYX+ZLObPC4tR3gwt21
-	 WuuhhOdvKhyyddr/jyPVxYtPvtgVUBHiCg2sS3cxoteiNdiYerN2+NRw180U7Mq+Owt/9
-	 EmfblU/jyD7IbHwC/BEuWzESpzj2iGf4mnSZsncoRbK62lYORJsiTt4yjCE7ut1mumg==
+	t=1797433091;
+	b=TunnTasn95LMTJAkCFFB3f5czLPT0yZM/YNBt7FQ8AdENPOTuAs2qaJ+3zOAwidbRDzV
+	 kJzBj05+q2XNiV/TeIYZPUPHAOyo9cVdrWXWcrNkFFW3mULEqSDiAZVjK/zSobndvXIR4
+	 IakvwGJJzlql2ijggcmlzjKEswzSJv/Am6n7aF8RWg382hQwS0RKdp0NRCJ7qos3mdDpQ
+	 Gj3/Mto6zFjZBeMJsNilGF4tDjiuHD1ZdoKFBj2Gi27f3S8aQO06D5bE3WF5Fon9lW0iB
+	 YlJugPHsnXw7C104qJjx1Z3vj3bDG1CFxECU+wliAuwQTmYHYgnOZLQ6DnEZxpfsJDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QGviYLZTdWzdhzURN+pj5iC1jTGvbYETNX++e0NFYHU=;
-	b=XTHmzclsBUB5JiEcVkqgaFRozEzDars1nX9RDBBDyKoG/qonhlhPUmjNr/01gvCURtc3
-	 iQ3Y5e/b5M6m8k7Z8B7Xw5IT4Wm7oFt7PiPW0mNPI87mKQ0Bb8bxhbpDWv7YHPNJiNZax
-	 hoLp/E6eCbrTdynClpZ7gOoQNRBnPPuF6U1QXktqS6FhOeZ7FbK4/Sb/hMHzk+z+LlNCG
-	 UCNpnJmUCJ04jUue0gxxS+KjLcxxpnanqpdiU47GukeV3W3OtMZzdk1bTU2d+sCZL64jY
-	 UE/spWSFrs04ff5DUYPOnpJo0LbGiz+1A74wS7FrwTHfGTnbRRw3o9zVrTyI+KUC4Rw==
+	bh=6BqANIZwOpNdyTlmYV88Y7LTKN3EFB5oBu57EatC9iE=;
+	b=cVzeXQs4UakIzgLrx3mPwNY01Ftj8XRVXR1jB9oIzRa2aUW5uCyaXlmdE39ThtgH3B7b
+	 R9srIuhQhCavK5Y6Fc77RQ+L4Q/d5FR2+u8jvKi9Rl1GN7hC0mitaAxAeHcNBVZGb1LFY
+	 Abu1b9BqZ6CVedv0g4ngLIsMrA8crTxR70aY+AqdhWoUqok66lk3cjj/wPqJQJBz86tef
+	 6F8EvqqvD3iN9XTfqaFa5ojG4nqxRj7eXrEbXxDngkPyMdw9kH8O+xKRBFzStLKvs+2UU
+	 8MTjsmmhlFyDPVJ0h6XejbR3Iczbrqqt70zCElMfOl/aEjXRpdE3JOtN8tcWlYoRDmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFAibn2J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmItemGj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40846606A322;
-	Wed, 16 Dec 2026 14:58:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22364606A33B;
+	Wed, 16 Dec 2026 14:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFAibn2J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BE6E1F00936;
-	Wed, 16 Dec 2026 14:58:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmItemGj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71ABA1F01562;
+	Wed, 16 Dec 2026 14:58:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433088;
-	bh=QGviYLZTdWzdhzURN+pj5iC1jTGvbYETNX++e0NFYHU=;
+	s=korg; t=1797433091;
+	bh=6BqANIZwOpNdyTlmYV88Y7LTKN3EFB5oBu57EatC9iE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eFAibn2Jh9XZz38QWGlxDmq+NkaVPlr7r2DCMXGPXJuzkWWuqd+aAvnXgTy9KVaAi
-	 3eEAWEZnx1vz1YuiBcw1up45MrzvpwBvJCa3xzNmW9Auiy3lmgjW5a2E6VusHPRC+M
-	 A5edYzsWP0U+fdzmjahf7rEV7ZmzdWWGNHSB4D9M=
+	b=JmItemGjQSKRa91NkMAdPL0oVd65f3/TV5X+9B/oI97vUfjTU4u+CLJNGbUmXCKGB
+	 7+La69KfsukKsoubugpYAo+9fQOsV73r6CV1uqJ4GqR64M03JNxD7bby2frUkIFWFQ
+	 5EDVcAAOk9BItUlwOgI5dNPEgKEkbvXzbshZQ9Kg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Fietkau <nbd@nbd.name>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	Johannes Berg <johannes.berg@intel.com>,
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Allison Henderson <achender@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0031/1124] wifi: mac80211: release monitor channels on suspend
-Date: Wed, 16 Dec 2026 15:36:12 +0100
-Message-ID: <20261216145343.478346202@linuxfoundation.org>
+Subject: [PATCH 7.3 0074/1124] rds: free zerocopy cookies when the socket is destroyed
+Date: Wed, 16 Dec 2026 15:36:55 +0100
+Message-ID: <20261216145344.503073225@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,86 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Fietkau <nbd@nbd.name>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit 884b6cb3464827b411b59362e026a63c72274ab5 ]
+[ Upstream commit 43435bd91b77c5c5716a9e30c04a3d1a3734d2ca ]
 
-A monitor with its own channel keeps its channel context across
-suspend, which triggers the warning in __ieee80211_suspend() about
-remaining channel contexts.
+rds_release() frees the zerocopy completion cookies still queued on the
+socket, but more can be queued after that. A cookie is only queued when
+the last reference to its message is dropped, and rds_send_drop_to()
+does not wait for references held elsewhere:
 
-Release the channel on suspend and acquire it again on resume, like for
-the virtual monitor.
+ - over loopback, the receiver's queue holds the message itself, so it
+   outlives the sender if the sender closes first;
 
-Fixes: 9d40f7e32774 ("wifi: mac80211: add flag to opt out of virtual monitor support")
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-Tested-by: Devin Wittmayer <lucid_duck@justthetip.ca>
-Link: https://patch.msgid.link/20261110185436.2015505-2-nbd@nbd.name
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+ - rds_send_xmit() holds a reference to the message it is sending, and
+   may be running in a worker or in another socket's sendmsg().
+
+rds_message_purge() then adds the cookie to the closed socket and drops
+the message's socket reference. Nothing empties the queue again before
+the socket is freed, so the cookie is leaked:
+
+  unreferenced object 0xffff88812a3e1880 (size 64):
+    backtrace:
+      __kmalloc_cache_noprof
+      rds_message_copy_from_user
+      rds_sendmsg
+
+Free the cookies in rds_sock_destruct() instead. Each queued message
+holds a socket reference until its cookie has been queued, so none can
+be added after that. The purge doesn't sleep, so it is safe in the RCU
+callback that destroys bound sockets.
+
+Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with data")
+Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Link: https://patch.msgid.link/20261130145025.123903-1-ngocthang2710.1999@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/pm.c   |  2 ++
- net/mac80211/util.c | 26 ++++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
+ net/rds/af_rds.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/pm.c b/net/mac80211/pm.c
-index f63676c448536..de0d7b093520f 100644
---- a/net/mac80211/pm.c
-+++ b/net/mac80211/pm.c
-@@ -151,7 +151,9 @@ int __ieee80211_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan,
- 			continue;
- 		switch (sdata->vif.type) {
- 		case NL80211_IFTYPE_AP_VLAN:
-+			continue;
- 		case NL80211_IFTYPE_MONITOR:
-+			ieee80211_link_release_channel(&sdata->deflink);
- 			continue;
- 		case NL80211_IFTYPE_STATION:
- 			ieee80211_mgd_quiesce(sdata);
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index a96078a6bfa29..c46a11d100af4 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -1726,6 +1726,30 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
- 	}
+diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+index fb6b8ddb2d111..2e4d7888c9851 100644
+--- a/net/rds/af_rds.c
++++ b/net/rds/af_rds.c
+@@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
+ 	rds_send_drop_to(rs, NULL);
+ 	rds_rdma_drop_keys(rs);
+ 	rds_notify_queue_get(rs, NULL);
+-	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+ 
+ 	spin_lock_bh(&rds_sock_lock);
+ 	list_del_init(&rs->rs_item);
+@@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
+ 
+ 	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+ 		 &rs->rs_item != rs->rs_item.prev));
++
++	/* Messages hold a sock ref until they have queued their cookie. */
++	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
  }
  
-+static void ieee80211_reconfig_monitors(struct ieee80211_local *local)
-+{
-+	struct ieee80211_sub_if_data *sdata;
-+
-+	lockdep_assert_wiphy(local->hw.wiphy);
-+
-+	list_for_each_entry(sdata, &local->interfaces, list) {
-+		struct ieee80211_chan_req chanreq = sdata->vif.bss_conf.chanreq;
-+
-+		if (sdata->vif.type != NL80211_IFTYPE_MONITOR ||
-+		    !chanreq.oper.chan ||
-+		    rcu_access_pointer(sdata->deflink.conf->chanctx_conf))
-+			continue;
-+
-+		if (!ieee80211_link_use_channel(&sdata->deflink, &chanreq,
-+						IEEE80211_CHANCTX_SHARED))
-+			continue;
-+
-+		sdata_info(sdata, "failed to restore monitor channel\n");
-+		memset(&sdata->vif.bss_conf.chanreq, 0,
-+		       sizeof(sdata->vif.bss_conf.chanreq));
-+	}
-+}
-+
- static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
- {
- 	struct ieee80211_local *local = sdata->local;
-@@ -2360,6 +2384,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 	    local->virt_monitors == local->open_count)
- 		ieee80211_add_virtual_monitor(local, NULL);
- 
-+	ieee80211_reconfig_monitors(local);
-+
- 	if (!suspended)
- 		return 0;
- 
+ static int __rds_create(struct socket *sock, struct sock *sk, int protocol)
 -- 
 2.53.0
 
