@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444259;
-	b=M5YYn58bVkx+2xAYdV3hZVAGFugfnVP616ZXl4XGNW4JrMlLxUPfhyPsNdAlEwVyVFDQ
-	 oHrly3pBMjvpTvdnvu1kH52ZT7DVVAx0Ohw1FTrJicoCLmQcvvkNp61UpCc1MaWFUY4rJ
-	 WwqF/5YKNSfdC+jnPs80TMhs9oaagpNEZzZLkQfc/tUfGlixO0mZwDPa/zji3xcnMiWEz
-	 uQmK5iOIE8UfaTVxUBD4uEzxA4iwcuFriFvp2lFWAiDazAyRj4Z72WxlsY12AtYLRmYQU
-	 uqApzUc3Q929vdONKBj86cl8DhlOYDB4MqEWa/3JXfiw3/iBRnMrgvLvYwgph5qqQug==
+	t=1797444262;
+	b=JYc/QzqmCaoxwCx1hpfT7YOycnD1xaPi/xLx1SySkvia3W23VmBSes05QQBrMZ2lv8dO
+	 hHT/ibqKFXyYpHa1W2ws4bFsLp0D4um+hXZfZhPLprdOy1cOLo5XeDuNahiCM8g3vmsnK
+	 1Kdvm4ntIOfG1M5s5s2XtUJ4T148H6Iof/80z64VcquNVHlEcOPY4/JMxyPUz7xsh6WZW
+	 aNXgR5b1GsEj5aPSHmbLUcPgtQ6Z2Sj+iv3j/YDzZpIwx2gtt+igdL6UBC48iDUFP85oh
+	 HRZKr1rBzb8urKQiirweAXV504QtnPQEAW3njye81qFA/ZCqXJXGW3uQFIVGkmFDnbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444262;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+sg0CE7rlXxp7ZGqCBLVhl11Xq8y8iOVA41AkED6ETs=;
-	b=rn5N0D8eoYClG4aWRJlkxkfLHB4DUrQP4MbJMoNTPWiWIaqAdCii8x6xthxGtVLu9Qr9
-	 Bv+Z60Z1H+FmI0V0PmduCD9II6e/0y0TADaSRS4CRrHGzelPo4bCdd9iqSSItfAJErtOz
-	 NPvJCalC0JkeZDLXms+Thw0UooSN0PV9lYXzajiZfV1AslrQk7V14f5Nl+CiVvqNzttMk
-	 zp+eQuInhGXmWqh3e4e6Zi93Y+0XFZ5jf7CpqmWVpMbBlb1dHoHfWdcIkiJa4iryiyhCM
-	 vwN7v23LBmSrPjqOuw2coHBTjwafFmtr5AXZoOx6MVIoNbWEi0R2p69lDnTjM8UKYnw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s4YG+urZ3mC8qbB5WA/p2OFBt0G4gTHXR/TmUttYbeU=;
+	b=YQl5Td3dTE3SSj+xlkrCER6gJjHcb1GVOC9DHAptaZrKY5v9JtYbpHu4Aj2nRiLljF67
+	 ceZRnMqVk/S+l1hsrDEr5fnM6Cra8w6tosaJGggpBmYAhlvqqGUVU/zOeTYNixeeE0CX3
+	 JlUvsyqAq2llJW/fBkP0G3PWz0nu3SWlBduSdLTCfxVTEzI0IslajVdcTsSn+da5untGV
+	 IOIj3vG68DsVNvhFQ51AMMD5BN/9v43MXgeb+SgL3V/yGrWD5LA6iCmtoUy6qXT1AT2Ew
+	 k29IdPKP6F2y8kXzfwWd8rG6RoLacuM7sdZfaqvFgPLqXGH1F4/Adkjkk9u7uPR9NpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDcX3gWq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLC2JSAY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9262606A6B2;
-	Wed, 16 Dec 2026 18:04:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAD5606A681;
+	Wed, 16 Dec 2026 18:04:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDcX3gWq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE8B1F00936;
-	Wed, 16 Dec 2026 18:04:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLC2JSAY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69AA1F01562;
+	Wed, 16 Dec 2026 18:04:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444259;
-	bh=+sg0CE7rlXxp7ZGqCBLVhl11Xq8y8iOVA41AkED6ETs=;
+	s=korg; t=1797444262;
+	bh=s4YG+urZ3mC8qbB5WA/p2OFBt0G4gTHXR/TmUttYbeU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DDcX3gWq2MvMrF2cFhVoox01F7ZLToRf1Ie+KO7mRnqhpbgBwFeb1DAFqLHx3V98P
-	 Jsc0M2nwsWYT3g49Swi1J85TXs7XJ+reAika/5qkF4nWvET76jiG49ALfMUdmgnDB6
-	 4UWqAsN8e2xd7HboRbZTapZWW9w6llioLmfIb1ZA=
+	b=oLC2JSAYpuPsxOf2BumSHv0GAjSIeNiMdbKf55WZjd1HSgKot7IIQxxjP6eFL9hV7
+	 eFkGRzcMobJz13BrpWg11YCoO9j4s8gehdlecrAEcQ3oli6aE9UpXBN3QlQAN0+neR
+	 FCyIm4EmeaqlwIC89uxvtGZwEqbHMtlg5w2J2hY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Huan Yang <link@vivo.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 050/540] udmabuf: change folios array from kmalloc to kvmalloc
-Date: Wed, 16 Dec 2026 15:45:07 +0100
-Message-ID: <20261216145247.551534513@linuxfoundation.org>
+Subject: [PATCH 6.1 051/540] firmware: arm_scmi: Roll back partial protocol table registration
+Date: Wed, 16 Dec 2026 15:45:08 +0100
+Message-ID: <20261216145247.578000399@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,93 +63,85 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Huan Yang <link@vivo.com>
+From: Sudeep Holla <sudeep.holla@kernel.org>
 
-commit 1c0844c6184e658064e14c4335885785ad3bf84b upstream.
+commit 2224b622260ba590ab56ea1585d6bf7610be25b2 upstream.
 
-When PAGE_SIZE 4096, MAX_PAGE_ORDER 10, 64bit machine,
-page_alloc only support 4MB.
-If above this, trigger this warn and return NULL.
+scmi_protocol_table_register() can leave earlier requests registered when
+a later entry in the same ID table fails. Each request retains a pointer
+to the driver's ID table, so a failed module load can leave a dangling
+pointer after the module storage is released.
 
-udmabuf can change size limit, if change it to 3072(3GB), and then alloc
-3GB udmabuf, will fail create.
+Unrequest only the successfully registered prefix, in reverse order,
+before returning the failure. Leave the failed entry and the remaining
+entries untouched because matching requests can be owned by another
+driver.
 
-[ 4080.876581] ------------[ cut here ]------------
-[ 4080.876843] WARNING: CPU: 3 PID: 2015 at mm/page_alloc.c:4556 __alloc_pages+0x2c8/0x350
-[ 4080.878839] RIP: 0010:__alloc_pages+0x2c8/0x350
-[ 4080.879470] Call Trace:
-[ 4080.879473]  <TASK>
-[ 4080.879473]  ? __alloc_pages+0x2c8/0x350
-[ 4080.879475]  ? __warn.cold+0x8e/0xe8
-[ 4080.880647]  ? __alloc_pages+0x2c8/0x350
-[ 4080.880909]  ? report_bug+0xff/0x140
-[ 4080.881175]  ? handle_bug+0x3c/0x80
-[ 4080.881556]  ? exc_invalid_op+0x17/0x70
-[ 4080.881559]  ? asm_exc_invalid_op+0x1a/0x20
-[ 4080.882077]  ? udmabuf_create+0x131/0x400
-
-Because MAX_PAGE_ORDER, kmalloc can max alloc 4096 * (1 << 10), 4MB
-memory, each array entry is pointer(8byte), so can save 524288 pages(2GB).
-
-Further more, costly order(order 3) may not be guaranteed that it can be
-applied for, due to fragmentation.
-
-This patch change udmabuf array use kvmalloc_array, this can fallback
-alloc into vmalloc, which can guarantee allocation for any size and does
-not affect the performance of kmalloc allocations.
-
-Signed-off-by: Huan Yang <link@vivo.com>
-Acked-by: Christian König <christian.koenig@amd.com>
-Acked-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Signed-off-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20240918025238.2957823-3-link@vivo.com
-[ adapted to 6.1.y: use the page array as in the 6.6.y backport ]
+Fixes: 2858f6e5f064 ("firmware: arm_scmi: Add multiple protocols registration support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://patch.msgid.link/20260722173521.2184378-1-sudeep.holla@kernel.org
+Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dma-buf/udmabuf.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/firmware/arm_scmi/bus.c | 31 ++++++++++++++++++++-----------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index 3ba3574510743..1342037420f1e 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -118,7 +118,7 @@ static void release_udmabuf(struct dma_buf *buf)
- 
- 	for (pg = 0; pg < ubuf->pagecount; pg++)
- 		put_page(ubuf->pages[pg]);
--	kfree(ubuf->pages);
-+	kvfree(ubuf->pages);
- 	kfree(ubuf);
- }
- 
-@@ -205,8 +205,8 @@ static long udmabuf_create(struct miscdevice *device,
- 	if (!ubuf->pagecount)
- 		goto err;
- 
--	ubuf->pages = kmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
--				    GFP_KERNEL);
-+	ubuf->pages = kvmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
-+				     GFP_KERNEL);
- 	if (!ubuf->pages) {
- 		ret = -ENOMEM;
- 		goto err;
-@@ -305,7 +305,7 @@ static long udmabuf_create(struct miscdevice *device,
- 		put_page(ubuf->pages[--pgbuf]);
- 	if (memfd)
- 		fput(memfd);
--	kfree(ubuf->pages);
-+	kvfree(ubuf->pages);
- 	kfree(ubuf);
+diff --git a/drivers/firmware/arm_scmi/bus.c b/drivers/firmware/arm_scmi/bus.c
+index ef70232511873..4c716ef1bd50f 100644
+--- a/drivers/firmware/arm_scmi/bus.c
++++ b/drivers/firmware/arm_scmi/bus.c
+@@ -134,17 +134,6 @@ static int scmi_protocol_device_request(const struct scmi_device_id *id_table)
  	return ret;
  }
+ 
+-static int scmi_protocol_table_register(const struct scmi_device_id *id_table)
+-{
+-	int ret = 0;
+-	const struct scmi_device_id *entry;
+-
+-	for (entry = id_table; entry->name && ret == 0; entry++)
+-		ret = scmi_protocol_device_request(entry);
+-
+-	return ret;
+-}
+-
+ /**
+  * scmi_protocol_device_unrequest  - Helper to unrequest a device
+  *
+@@ -190,6 +179,26 @@ static void scmi_protocol_device_unrequest(const struct scmi_device_id *id_table
+ 	}
+ }
+ 
++static int scmi_protocol_table_register(const struct scmi_device_id *id_table)
++{
++	const struct scmi_device_id *entry;
++	int ret;
++
++	for (entry = id_table; entry->name; entry++) {
++		ret = scmi_protocol_device_request(entry);
++		if (ret)
++			goto err_unrequest;
++	}
++
++	return 0;
++
++err_unrequest:
++	while (entry != id_table)
++		scmi_protocol_device_unrequest(--entry);
++
++	return ret;
++}
++
+ static void
+ scmi_protocol_table_unregister(const struct scmi_device_id *id_table)
+ {
 -- 
 2.53.0
 
