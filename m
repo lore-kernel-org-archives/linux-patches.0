@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440802;
-	b=rhB94Sq5LfNGsT9rSlKGQ0QaIevlhw93WbK+fCPMK8q6B+XbKv2NRUTLWHLHga+x/f3U
-	 m3naCM1k5uQRSbRpoRRlqGlbgrQ06Tz1s0A7J1OAmlKl+uHDAi2PTNXmLDrN4a7dF0Hue
-	 lZKgQJjfBGcPK7BqtRi62ot7/krfbRnnKoHG+J+FkztX9IsMCL6F4CLzknHh3MrbMsDkn
-	 7fAAf/hN6HlypkVHmPLbZMZcwX06JZr9S2YdnrIpQzU1vIxHEY6GLbm7TMFPkN/V5gdz9
-	 WMwLeWIewJ/s0HphIsU5uov5fmvyjTN4tJHvtIeNSnshLcP+yxa1fBElGNYzq1VtLuA==
+	t=1797440805;
+	b=QcIWivqrDmdj1owpT46F9MC9yuInFED2yuCB0rVNzSoTOuhZOia35hIZvlW5dE94/gu3
+	 KQL3tXFdO8DI0mPW0kx3xWTu8LLEoO0QqFqvOdclj9InAzReCtqK2uhKi9AHKcFDK9tQg
+	 UEnAVK/v0JhGJEeqfpN3aiHxevjfXx7QAqQDsalUj0XTNYSjEQNxN6lWCIl5iZtpv9PPa
+	 TwNnTQ9rqIDE3jj08ElVgjxMambIEQwOnFqwmuGYsUyDvfaHv/8/tPfdpQcY5TAwh3mRs
+	 jIHlcZXTgnSfuZDc9E7PcwZc7EqDMkQB1jMTzFpweGJ662T+2qC0UUSrGKRvr4jMPZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UpoDACqauXiu7ny5ZREAuDMf+R9ILN0L+XF7Aqiszp4=;
-	b=5twQleWgf+kafYEbkk26oDrZcizuHLHURaIszEMnQTmmlGeHNjsmPNxs4OiE4B4ITx4B
-	 gViJrKHff0b4lqCUrSXnYQ6dZkBixhq1IsHPvr21glwUGJ8kcrLwDzWNKaT52QkxPO6Hz
-	 e+E+RxPYndXObV7ECtFBrURSZblf7zWV4L4hvWwyPcgCblpRdMmNrFplS2mmij6v/gCJW
-	 GjrXsBIAbYJL5+IylbuinwLrvl/AwybfCDw6eii2Ye7Nw8L+FwZWHyOsJIUS3nRhqDQDc
-	 6G03KIvH5rcabg5Zoi4U7P/ZJQRBmEltkQWmrMtK6arj470D7Rq9Lah7S8qkAu7Gbsg==
+	bh=hngc/m+fdyCpowbpM0fSoF+jZ8WL1spaiuw+X6OFfug=;
+	b=WnxdxOWivbExXdh0zOQo9C4OrMTWTeqnPCSBKcWp3TqBuc+dU2PkrEHtVG/8DNkd3LIE
+	 AGso1g6DNBd9czz0a5buf2g0zTbbiiJnnkGe+qIJJzdtKLbJ15LXZKNDI0s3qoOgzFuc1
+	 lE6bdDUZ0kTtWAmVK4jmSC+IBEY8eHxFKj2a4ButjOb9gM/H7XorKjeJ6kEyMeXJF7ju1
+	 Vs13v7uxhSn+Qcoy6eO/HEQ60/5R86N5nMMYnFWZeTuku7eeknzADsNtaJBh02xsn2ItN
+	 jHbtyRDGSsrzl43fLwW11jKC0hXhvBPF7bETatKkrSrfJkeP1IPc6oOqKjo0kJ4E+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfautLEN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJzdK980;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57FD606A321;
-	Wed, 16 Dec 2026 17:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8935D606A31D;
+	Wed, 16 Dec 2026 17:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfautLEN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E9E1F01568;
-	Wed, 16 Dec 2026 17:06:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJzdK980
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6981F00936;
+	Wed, 16 Dec 2026 17:06:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440802;
-	bh=UpoDACqauXiu7ny5ZREAuDMf+R9ILN0L+XF7Aqiszp4=;
+	s=korg; t=1797440805;
+	bh=hngc/m+fdyCpowbpM0fSoF+jZ8WL1spaiuw+X6OFfug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vfautLENY6eo5B8iK8kT92Iw5QNpbaHRBR85/o2qK0u/HZXE63kcfVFQd4pE/HcNX
-	 QAkuvTqyh734HdR5T6/zf43jHQCJoP7C5eKD/Vo4ufppekDXxPfrAXIIn59L+SiOZS
-	 k3M4OewL5tgXrPDp0g3IBTNhkua+zZjN83EV0uaI=
+	b=uJzdK980fsF07qfOnYn4ZmF7wflP1wOWtVyDWBsODs++vn5qB69uryUgVr4MNZKU8
+	 jtBYBkoJkPbJ1FS83iT8TcSXsNBHVb/6uW3Vlwg0vtX49QGWrwejwXlWba8EqelhBi
+	 ZpCcfeFbLi+I24Rg9FdJXwPui093BuhJuVoJ78R4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Willem de Bruijn <willemb@google.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 181/747] ipv6: rpl: unclone the skb before modifying the packet
-Date: Wed, 16 Dec 2026 15:44:11 +0100
-Message-ID: <20261216145310.585180468@linuxfoundation.org>
+Subject: [PATCH 6.12 199/747] iio: adc: mcp3564: reject devices without match data
+Date: Wed, 16 Dec 2026 15:44:29 +0100
+Message-ID: <20261216145311.152643633@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,71 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 322fe17ee64e65bab4788a68f40879fe700a54ba ]
+[ Upstream commit 1e50a03490120f1978c323741013457bc5c4582c ]
 
-ipv6_rpl_srh_rcv() modifies the SRH and the IPv6 destination address
-without ensuring the packet data is writable. The skb may be cloned, for
-example by an AF_PACKET socket receiving on the ingress device.
-ipv6_rpl_srh_rcv() then writes into the packet data shared with the
-clone. A read from that socket can return the modified packet instead of
-the received one.
+When the chip can't be identified from its ID registers, the driver
+falls back to spi_get_device_match_data() and dereferences the result
+unconditionally. That returns NULL for a device bound through
+driver_override whose name isn't in the id table, causing an oops.
 
-Fix this by replacing the existing pskb_expand_head() with skb_cow(),
-which also unclones a cloned skb, and still makes room for the new
-header. After patch "ipv6: rpl: fix skb->csum updates in
-ipv6_rpl_srh_rcv()", Segments Left and the destination address are
-written into the packet after this call. On failure, the packet is
-dropped with SKB_DROP_REASON_NOMEM.
+Return -ENODATA in that case.
 
-Depends on patch "ipv6: rpl: fix skb->csum updates in ipv6_rpl_srh_rcv()".
-
-Found by the Sashiko review of an SRv6 patch, and reproduced in a VM
-without kernel changes or error injection: an AF_PACKET socket on the
-ingress device reads the modified packet. With this patch, it reads the
-packet unmodified, as it was received. The failure path was tested with
-failslab.
-
-Fixes: a2f4c143d76b ("ipv6: rpl: Fix Route of Death.")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925133807.32-1-andrea.mayer%40uniroma2.it
-Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261206184514.38-3-andrea.mayer@uniroma2.it
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/exthdrs.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ drivers/iio/adc/mcp3564.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index c0d6664b2c16d..682f82cdc08c0 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -587,15 +587,12 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 	skb_postpull_rcsum(skb, skb_network_header(skb),
- 			   -skb_network_offset(skb));
- 	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
--	if (unlikely(!ohdr->segments_left ||
--		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
--		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
--				     GFP_ATOMIC)) {
--			__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)), IPSTATS_MIB_OUTDISCARDS);
--			kfree_skb(skb);
--			kfree(buf);
--			return -1;
--		}
-+	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
-+		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
-+				IPSTATS_MIB_OUTDISCARDS);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_NOMEM);
-+		kfree(buf);
-+		return -1;
- 	}
- 
- 	oldhdr = ipv6_hdr(skb);
+diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
+index a68f1cd6883e8..dc989543607ba 100644
+--- a/drivers/iio/adc/mcp3564.c
++++ b/drivers/iio/adc/mcp3564.c
+@@ -1204,6 +1204,9 @@ static int mcp3564_config(struct iio_dev *indio_dev, bool *use_internal_vref_att
+ 		 * try using fallback compatible in device tree to deal with some newer part number.
+ 		 */
+ 		adc->chip_info = spi_get_device_match_data(adc->spi);
++		if (!adc->chip_info)
++			return -ENODATA;
++
+ 		adc->have_vref = adc->chip_info->have_vref;
+ 	} else {
+ 		adc->chip_info = &mcp3564_chip_infos_tbl[ids];
 -- 
 2.53.0
 
