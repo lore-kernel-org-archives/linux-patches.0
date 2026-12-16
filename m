@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445375;
-	b=zo+pV7r/9DcXbgfCoXSlLMZMMVRaBrUZDsIWeqv6B/yTI1W4hAjCGtlbVmIMPafySbAn
-	 /uS0h6ZvcrhNOODijGgC4hFHF+jE0lw1DgfMSTJiNk2eCAtGqQSCm4fTUHdtJQw5KTN0v
-	 jUIXuKBDt0+ZsYypg7JMI0PGlRmJpXVhwrCZPlV2Wu81kYkpU/kbTCw/vsH1qnsvgMJwa
-	 +GHHQJKRUTBxVvcbdPdxsRQnJUHB7TXdpO/TrLhlxlqyk2FY97dQer9LGrVaoJdkdGGsz
-	 xGFDoIaJ0+eiYs+OapkIoFXAwOKqYG7LimVSoDAiYOZR46XPPvUwKCffoHjolg/0E6Q==
+	t=1797445378;
+	b=dj2D1kNeTSYnOQx+Kl4m9G5pUvWXgqoKqR5zon0fnMIhDbhAIwmcykD88H86EnINvXWL
+	 QQYIU3kVaZkyJCoBzXuz2F1+K27YAXD8m7CyelT00GenmXcIuK8QH3CjsYHTKlj7YDd8h
+	 0BEIhpwA/xyudEpgu8E2DCAe/QhClIafYWvuhZ0EtNG4Pb+Ee4upbvdZZZHZoV6QWfRYQ
+	 NAG2B0Xfhqs/D4Qyi+Dyi+0i7Y5PPOxID6DQuc+EzL43TBQBJJn3/5fpcB3B/M5f0mhqK
+	 8CVwtD4NLn+SZYbaPAezRYnIkKfwTie2m8z/weBU8nEKUZ886GhHs8kHr5D668ZbwrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445378;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WHQcSHIR65iCBS8Y51QpGCo7gllU6aL2nQ8hgnGxD2E=;
-	b=hy/fEIJ7921LVAvr/n25pbRcEAiVXhpccPyT6KmKxpJuJXC9SbeARFlL3zuKaP8POWLh
-	 s+O6XwrieMLvrPXsbe9VmpZREgRIQ65kGFKRWylShHq62um6OBiRROiWB06Lt3ioZMQve
-	 +eZIvJvlFkYUwJ+8BoomY8quFkg2PPuBu9EpAP0DV2QiP5lH2TH6dzuCkSxNXDDMw88Ow
-	 07svsHDmv7uTG2+5lgIG5GCoqWnKqqQZwRrJKjG4onKiEphg2DkC9eGIiS8+aY8MVWEo9
-	 VDgyt90lsjNw2rbGvG8gplD2O3l/9bWYtjRDrfNCHsZQYmeTV3hdUuunLdN/30t65/Q==
+	bh=NKKks7MRk9MQZT2V6QMOtu1FhtN7qfDFbTPF9est7aI=;
+	b=eXaejRZj4YjN4sxDYz+NqTK+xn2jHifCBIhHCABmHopDTXZqxBknTJvBVP99kB8EqeJm
+	 K9AIS8rMftv9XbeUvwDufJhSddXKtVoO5NdzT9llgWqmyTYrO8vgjMR+wHIllToFpncJa
+	 35d5aihvlcXOqN1XP/0ZitR8VTwlYDW7d5l4tgYVlOoZegwvmCaz8xPu+WJILjz83URKz
+	 nMwsQqC38ARtwOj/WsNlikqyDYLrUBFMkah2roREk1aJnm5ivz0qaNZv/c4VzkdNqgNL9
+	 xdjn1OlGcAcfsJOp9BZ8guoM8q5vtXd4uEdhKkYeLA5ICdqG7EHGc8DujuvwfkEd5Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eyTE7k1M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWgovWpX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216FB606A32E;
-	Wed, 16 Dec 2026 18:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF807606A322;
+	Wed, 16 Dec 2026 18:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eyTE7k1M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA9F1F00936;
-	Wed, 16 Dec 2026 18:22:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWgovWpX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A40B1F00936;
+	Wed, 16 Dec 2026 18:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445375;
-	bh=WHQcSHIR65iCBS8Y51QpGCo7gllU6aL2nQ8hgnGxD2E=;
+	s=korg; t=1797445377;
+	bh=NKKks7MRk9MQZT2V6QMOtu1FhtN7qfDFbTPF9est7aI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eyTE7k1M0+tZM7i6sIzU0TDyW8oxpbkiXwDiRJVKETJ0H0h5eGJCHk2kJ7rUm5yHo
-	 2rHaJMSI9fvcaW89UDHv8OSxcBd4Fudi1rjgOBWNGZgO3uyRk8e6D7ezRHw3gaZDwc
-	 POspO559D9booL/GKg6FQ8y1Pjig16/a7o8YgBKI=
+	b=BWgovWpXiRjH/yDm5rlI4E2Ev7EM5e/q/OSCKVz2QtWeWIO4hPSZposDeoBbIp7a5
+	 +2f1hoO8dUhiHfVsOtb2UJpbDBfaao2+H6EDPtWWB070cEBdO+rMi1fEMgJW4hGN/9
+	 aPYZ+e/sLOErnTXS06BPYnb7w9PZMeeAJBRCUfag=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	JaeGwon Go <ceo@logictree.app>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>
-Subject: [PATCH 6.1 437/540] thunderbolt: Send header-only XDomain properties changed response
-Date: Wed, 16 Dec 2026 15:51:34 +0100
-Message-ID: <20261216145258.366452747@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Gabor Juhos <j4g8y7@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH 6.1 438/540] mtd: spinand: set request type explicitly in spinand_{is,mark}bad() functions
+Date: Wed, 16 Dec 2026 15:51:35 +0100
+Message-ID: <20261216145258.391338573@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,68 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: JaeGwon Go <ceo@logictree.app>
+From: Gabor Juhos <j4g8y7@gmail.com>
 
-commit f1ae606eb404bca2498b9ad69b923073655556e4 upstream.
+commit 14b6830335eb6d70dec7a235094d66c22d38eb07 upstream.
 
-Commit 19813551701d ("thunderbolt: xdomain: Avoid potential stack OOB
-read") turned struct tb_xdp_properties_changed_response into a union of
-struct tb_xdp_error_response and struct tb_xdp_header, so that
-tb_xdp_handle_error() can safely read the error field of a received
-response. tb_xdp_properties_changed_response() still sends sizeof(res),
-so since that commit the response Linux sends is 36 bytes instead of
-32: it carries the zeroed error field, and its XDomain length field
-says 6 dwords instead of 5. The other responses changed by that commit
-are not affected, because their non-error members are already larger
-than struct tb_xdp_error_response.
+Commit 701981cab016 ("mtd: nand: Add a NAND page I/O request type")
+added a 'type' member to the 'nand_page_io_req' structure and updated
+the request iterators to utilize that, but the spinand_{is,mark}bad()
+functions were not updated by the commit. However in both of these
+functions the new member is implicitly inititalized to zero which
+corresponds to NAND_PAGE_READ. This is correct for the spinand_isbad()
+function since that uses a read request to get the bad block marker
+bytes, but the spinand_markbad() function does a write request so it
+should set the request type to NAND_PAGE_WRITE.
 
-macOS sends this response as the header only. macOS 27.2 (26B123) keeps
-re-sending PROPERTIES_CHANGED_REQUEST when it gets the longer response:
-after link-up it repeats the request every 1.5 s, ten times, and then
-resets the link, about 15 seconds after it came up. thunderbolt-net
-logs in and passes traffic before the reset. The same host stayed
-connected to the same Mac for about 23 hours while the Mac ran macOS
-27.0.1, so the change in behavior came with macOS 27.2.
+Change the spinand_markbad() function to set the request type to the
+correct NAND_PAGE_WRITE value. For consistency, also update the
+spinand_isbad() function to set the request type to NAND_PAGE_READ
+explicitly.
 
-Send only the header again, as before that commit. The union stays, so
-a received response still has room for the error field. Linux
-requesters accept the shorter response: tb_xdomain_match() requires
-only frame.size >= response_size / 4, and tb_xdp_handle_error() reads
-the error field only when the type is ERROR_RESPONSE.
-
-Tested on an ASMedia ASM4242 USB4 host running an Ubuntu 7.0.0-38
-kernel, connected to a Mac17,6 running macOS 27.2. With this change
-macOS stops re-sending after the first answers, and tracing shows an
-8-dword response with length 5, the same as the response macOS sends.
-The link has stayed up for over 1.5 hours, about 80 minutes of which
-carried a multi-gigabyte transfer every few minutes. Not tested: a
-Linux peer, the error response path, and macOS releases other than
-27.2.
-
-The analysis, the fix and the tests were done with an AI coding
-assistant.
-
-Fixes: 19813551701d ("thunderbolt: xdomain: Avoid potential stack OOB read")
 Cc: stable@vger.kernel.org
-Signed-off-by: JaeGwon Go <ceo@logictree.app>
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Fixes: 701981cab016 ("mtd: nand: Add a NAND page I/O request type")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/log/192383 # See "**Investigating `req->type` in NAND Write Operations**"
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/thunderbolt/xdomain.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mtd/nand/spi/core.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/thunderbolt/xdomain.c
-+++ b/drivers/thunderbolt/xdomain.c
-@@ -509,8 +509,8 @@ tb_xdp_properties_changed_response(struc
- 
- 	memset(&res, 0, sizeof(res));
- 	tb_xdp_fill_header(&res.hdr, route, sequence,
--			   PROPERTIES_CHANGED_RESPONSE, sizeof(res));
--	return __tb_xdomain_response(ctl, &res, sizeof(res),
-+			   PROPERTIES_CHANGED_RESPONSE, sizeof(res.hdr));
-+	return __tb_xdomain_response(ctl, &res.hdr, sizeof(res.hdr),
- 				     TB_CFG_PKG_XDOMAIN_RESP);
- }
- 
+--- a/drivers/mtd/nand/spi/core.c
++++ b/drivers/mtd/nand/spi/core.c
+@@ -746,6 +746,7 @@ static bool spinand_isbad(struct nand_de
+ 	struct spinand_device *spinand = nand_to_spinand(nand);
+ 	u8 marker[2] = { };
+ 	struct nand_page_io_req req = {
++		.type = NAND_PAGE_READ,
+ 		.pos = *pos,
+ 		.ooblen = sizeof(marker),
+ 		.ooboffs = 0,
+@@ -781,6 +782,7 @@ static int spinand_markbad(struct nand_d
+ 	struct spinand_device *spinand = nand_to_spinand(nand);
+ 	u8 marker[2] = { };
+ 	struct nand_page_io_req req = {
++		.type = NAND_PAGE_WRITE,
+ 		.pos = *pos,
+ 		.ooboffs = 0,
+ 		.ooblen = sizeof(marker),
 
 
