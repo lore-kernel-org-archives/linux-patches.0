@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435463;
-	b=bPyv44HgmDaD1DMTtKb7VXJX6DdigMcn8L3/wrXbho4rIPzgWmR8XwJk/NIH1cxlmYmk
-	 wTrDqJTT45pA+qH9jA57asu3YxSXcHMbDXXvLvNrEXpFj1ByW7cnB0ed/90s5juNMNsGM
-	 3hq9e8zR0Hw+775L2MMqwrS7fikfXxXzniGHyijVhYT/WVGgf1fc+/wrbiSQ98qankPCl
-	 dmLVSZ9wj2yZvstCVdRCGP1Sh8VzGr/vZU4nXfDKKbiYqxS2W4Lji9H+4IOS63TNuGBPq
-	 dIM1wrGKJH8C+71PhMwl4omF2skSUFK3kPalhiu0r4CnmRvnkTFQa9OF3yyQG5naYfQ==
+	t=1797435466;
+	b=dIIJXl1LoslMsDaHFkY9XG0YQiDYSoN8jZfHosCUM5dCgaQ9pIZz+/y11GoKyt1+3Wzd
+	 nlZh6+Mmv2z6xxWMpztYFusuIxCu7BpGJsN0ijVkNApAsDKkpy1j8p58SB+Eme7vh9so0
+	 YWCpXTpvmcQdfQtVag9F4VBtrV7LRL/YX/BMa6qZCFgI+4YLNNwmITRcjrmIQHZIkzcmz
+	 uTmAwuicO1quZtOK5UR2GPYDtwDTaRHjUwLOhXYI+2NaPdBxMWSFT/n+qexY85UhiVF+f
+	 SC8z7Pi6ZtCvJyXkAOPn25P9TAWyk3yPCSxzmO/7WH4CD0UtsMtKZIlgdwv55GRYmPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wTdNvlZOO6io2tmQXj5Yh5yfv8gGqhLGGppQAbGVv/E=;
-	b=BiIcHezHgqCRCLSR/89HIC0yqiR7qeFFoK0Y1Ps2OD9dVadJxPFO2IAgFOGI2VeJvsGx
-	 rUp6ZV3HtKRceHrthB+xl4BwmaSSmajRNSKOWDrsHZqkU9UoL96Zv+/QVmPYZHWk/NxNO
-	 9fbRGI0nix+/KbiqsT5guabOZfzA4EtS1IZakGjb9PnsgezJ9tLndDuH4TjA76d4+xsrv
-	 j5ULkDqE8QfUEneUD6LnuG2vuw4b/9VZyzLRLMgqPiYJKiLO2EzXz2B2eqP9GshURln5L
-	 pBkK/hfUoFyqswYYBHlIGGVZUIqxKkm4HZ7pzh+XF5VUh5CpzQocD3JjiVKhb6rVj8w==
+	bh=qvsq3a29pZNBcN5bECMoUGsUjQNH5RFTq51vpaj6orM=;
+	b=rDgCosKIzk5JxMTvGD35ycb5FKm35bVrUdU8sBP6sIyVVmwIT5DyUqVQXMet69kT97Sh
+	 qkfTwl0DFb9KMC2g05jtPAIn6oBo9tXwi+/PxzMrPAHGB7gHt+e7RsmV6YjxFuvU8mu4X
+	 F7+pDONQdMh7HaGS4xs2WW6wtH2qVP0E4YwZdGH6v7osm3ZCZWt6CcywjDuN922zMvDBk
+	 c4BWetiSMZH/eVegMuZwdP3SUqCPTWtkYVbrLV7hJBfOl++ASIIFAYmcodbnQefQnBT9x
+	 fIgELyIbaVsPgBW4wVY4KkjIiFWF+k8qqAV1pBM+KyjqRr+37qx2ide/eEDagnLMV5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bJP/5l/E";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpNkT91U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E92606A31D;
-	Wed, 16 Dec 2026 15:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C7F606A31D;
+	Wed, 16 Dec 2026 15:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJP/5l/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F6A1F00936;
-	Wed, 16 Dec 2026 15:37:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpNkT91U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC341F00936;
+	Wed, 16 Dec 2026 15:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435462;
-	bh=wTdNvlZOO6io2tmQXj5Yh5yfv8gGqhLGGppQAbGVv/E=;
+	s=korg; t=1797435465;
+	bh=qvsq3a29pZNBcN5bECMoUGsUjQNH5RFTq51vpaj6orM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bJP/5l/EOor6QQBQkplSbwQTMn8/E7WMXO1D903Wlz1z0S4C6LxDUWTtIV77levOU
-	 KSPSBMdjNxOCT4PEPsWOmKBAnLqmu/DIT7Cbphb5sFQpFX8a2hJ3fycmt7yObhbtph
-	 4gf9K3uaJwkbI5/9URzr94IZ/6I9+oYEauRCEP+k=
+	b=rpNkT91UWQ9m1bS6UGfUYtKtpDg53/hDUCYfjs68/s9SpHBeHH0ePdCZwbiEP6saY
+	 Na0LpM86HKpfwEWkn7fT+WY4EGnOswFHKvOxssEWD115xew3hL7fzooRBQfBqn1J6u
+	 i6dM81t0JoeQ3rhMoEG9kz2Tas+1UiL5pyCrWQxo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 7.3 0710/1124] usb: misc: onboard-hub: add support for Microchip USB2422
-Date: Wed, 16 Dec 2026 15:47:31 +0100
-Message-ID: <20261216145400.551343252@linuxfoundation.org>
+	stable@kernel.org,
+	Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [PATCH 7.3 0711/1124] usb: mtu3: dont run gadget completion callbacks with interrupts disabled
+Date: Wed, 16 Dec 2026 15:47:32 +0100
+Message-ID: <20261216145400.581619059@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,46 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+From: Ryan Brue <ryanbrue.dev@gmail.com>
 
-commit 56e2cfb32881fb63f647420b90d716cb388bcaa1 upstream.
+commit 625dd9076e35268f3eedab32391027cf7bd9c6a2 upstream.
 
-Add support for the Microchip USB2422 USB2.0 Hub. It is similar to
-the USB2412. It provides two downstream ports. It is supplied by
-a single 3v3 power source, and provides a reset pin. So add the
-generic compatible, defined as "usbVID,PID", and reuse existing
-usb424_data.
-This hub can be found on stm32mp257f-dk board.
+mtu3_irq() is a threaded handler, so it runs in process context, but it
+takes mtu->lock with spin_lock_irqsave(). mtu3_req_complete() then drops
+the lock with a plain spin_unlock() around
+usb_gadget_giveback_request(), which leaves hardware interrupts disabled
+across the gadget function's completion callback.
 
-Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20260821-usb-onboard-hub-2422-v1-v1-1-d1cee9685524@foss.st.com
+That breaks any callback that reaches netif_rx(). Since the threaded
+handler is in neither hardirq nor softirq context, netif_rx() takes its
+local_bh_disable()/local_bh_enable() path, and enabling softirqs with
+interrupts disabled is not allowed:
+
+  WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
+    __local_bh_enable_ip
+    netif_rx
+    rx_complete [u_ether]
+    usb_gadget_giveback_request
+    mtu3_req_complete
+    mtu3_qmu_isr
+    mtu3_irq
+    irq_thread_fn
+
+With CONFIG_TRACE_IRQFLAGS, __local_bh_enable_ip() ends with an
+unconditional local_irq_enable(), so the plain spin_lock() re-taking
+mtu->lock afterwards runs with interrupts on and is recorded
+SOFTIRQ-ON-W, while mtu3_gadget_queue() takes the same lock from a
+softirq (ncm's tx hrtimer), and lockdep follows up with an inconsistent
+lock state report naming mtu->lock.
+
+The locking was right when mtu3_irq() was a hardirq handler. It stopped
+being right when the handler became threaded without a primary handler;
+dwc3 hit the same thing the same way and fixed it in the controller
+driver, in commit 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt
+handler disable bottom halves.").
+
+mtu->lock is never taken in hardirq context: the only handler is
+threaded and has no primary handler, so disabling softirqs is enough.
+Take it with spin_lock_bh() in mtu3_irq(). The completion callback then
+runs with interrupts enabled and softirqs disabled, which is the context
+netif_rx() expects. The other sites keep spin_lock_irqsave(), which is
+strictly stronger and still correct; several of them really can be
+reached from softirq context.
+
+Both reports need lockdep to be seen, but the context violation is real:
+netif_rx() wants either hardirq/softirq context or interrupts enabled,
+and mtu3 gives it neither. The fallout on a PROVE_LOCKING kernel is not
+cosmetic either - copying a 21 MB file over USB ethernet hung and reset
+this board repeatedly before this change. Once interrupts have been
+left enabled while the thread holds mtu->lock, the tx hrtimer softirq on
+the same CPU spins on it forever, which is the "CPU0: lock(&mtu->lock);
+<Interrupt> lock(&mtu->lock);" scenario lockdep names. The same copy is
+reliable after it.
+
+Fixes: 13118959cb1a ("usb: mtu3: register mtu3_irq by threaded irq")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Link: https://patch.msgid.link/20260913-usb-mtu3-gadget-completion-callback-fix-v1-1-e3480004fe23@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/misc/onboard_usb_dev.c |    1 +
- drivers/usb/misc/onboard_usb_dev.h |    1 +
- 2 files changed, 2 insertions(+)
+ drivers/usb/mtu3/mtu3_core.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/misc/onboard_usb_dev.c
-+++ b/drivers/usb/misc/onboard_usb_dev.c
-@@ -667,6 +667,7 @@ static const struct usb_device_id onboar
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0620) }, /* Genesys Logic GL3523 USB 3.1 HUB */
- 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0625) }, /* Genesys Logic GL3590 USB 3.2 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2412) }, /* USB2412 USB 2.0 HUB */
-+	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
- 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
---- a/drivers/usb/misc/onboard_usb_dev.h
-+++ b/drivers/usb/misc/onboard_usb_dev.h
-@@ -137,6 +137,7 @@ static const struct onboard_dev_pdata xm
- static const struct of_device_id onboard_dev_match[] = {
- 	{ .compatible = "usb-a-connector", .data = &usb_a_conn_data, },
- 	{ .compatible = "usb424,2412", .data = &microchip_usb424_data, },
-+	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
- 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
- 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
- 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
+--- a/drivers/usb/mtu3/mtu3_core.c
++++ b/drivers/usb/mtu3/mtu3_core.c
+@@ -790,10 +790,9 @@ static irqreturn_t mtu3_u2_common_isr(st
+ static irqreturn_t mtu3_irq(int irq, void *data)
+ {
+ 	struct mtu3 *mtu = (struct mtu3 *)data;
+-	unsigned long flags;
+ 	u32 level1;
+ 
+-	spin_lock_irqsave(&mtu->lock, flags);
++	spin_lock_bh(&mtu->lock);
+ 
+ 	/* U3D_LV1ISR is RU */
+ 	level1 = mtu3_readl(mtu->mac_base, U3D_LV1ISR);
+@@ -814,7 +813,7 @@ static irqreturn_t mtu3_irq(int irq, voi
+ 	if (level1 & QMU_INTR)
+ 		mtu3_qmu_isr(mtu);
+ 
+-	spin_unlock_irqrestore(&mtu->lock, flags);
++	spin_unlock_bh(&mtu->lock);
+ 
+ 	return IRQ_HANDLED;
+ }
 
 
