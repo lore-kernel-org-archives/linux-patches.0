@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445266;
-	b=FtvcyDLrI17HLhtjja23/3hRJRYRUVGiHXJIp1xc5kWQKTkuDe8amTliRnAMQgRmqPZe
-	 gTx0l9yLoaqYCzg64JVO6updV9ZcreY2itnZp4OiBzx5QMS3nCqEyFOsw5Oz3kkYpHpuF
-	 KrPTBLdrToGp0gtqWZjo4U28DBKGzRWNHHtFonQ7RxejSd8+DX48xx+c03a/ziboWiIio
-	 FlMVf8+ti1HL8OWeoMbqN7CdkKVlmQl/moKmjDm9G0I2Q2UYkuN+b07kP9ff7E5iTbupW
-	 8AZrB4CRYsqtVIN7cLQ3+m8KcCsB9JjWKvKvpE+fBohR379PzQo72MTf4y75wqK0CzA==
+	t=1797445269;
+	b=3a6V3T87NgaTphQwzY8yoTguvkx7ZMjOuEYPCClVMQCRM7YZf+VOjC+W+X6TgfkaaMg3
+	 aUtu+OCDu4CZy5BzDYQuLdSuZSd2+r2PaaeDpP1d2iTysn3RbY3bOgiu10SWwzEDrxdVN
+	 JKa+V93+hDP5dzjbXKsXaFbaBZPmutxo2AYGv89c2/2WH8rNy2UyBUVu3GH2eXnlQsv+e
+	 v9dTb/LIxVlZyTsNPLHwqSKN2yteKoYcO+hEYG5gEa+zckhBdiRrtT60OdlW7fbDA2n/3
+	 H62EL5WY9HXj9BuJoyl91UBYZOCa3Pa5dFedS5C7JPZosDlU1EnWS3+2kMk6fUUJXTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fAhVSkCJt1PXFnyDIzPTvVtokrpVNGvSD3EWKSlji00=;
-	b=e8FEVwKVKIS0TwdkQVsjih4L0WwHP4IwQlbQYjqqxTMgsvVeP5wvQqBhvTMdH1Ysx/t8
-	 QSbCr1+b69+Fj+NAvDCJhKIQVUXEjRJobA+55PqBsE+wvsnkplfiea75Qi1paLnp7n4rl
-	 wkQV/724BBfVc1ujN7GKryed1HnE1VCLdWErGY41ReAiyFAZygJQnIj4+HUK26tGTgbS4
-	 hpVchgLjb1IZy10nWdvCl3buCPe18d7hEGxJ/KUXcd8N35XR3ApnOFtvrh3mJ8nu4ipYB
-	 SYWENIopcEdehqm5xwe3bGVrU1hVDRhQC/z5gC+s906FSd0F/mOQujK4pXyM+JnV34Q==
+	bh=MuLZ+9LnOcUln+sng1FdxcJw/3pi9SrXXjCG6Gf5BUA=;
+	b=dxokLejaOJNSgdaEXblFFuTF2u5jXROtjGU7DXaJmsdN6k0GRDECeNdH1xRPqyC/mQc6
+	 ICRxAnbbxl0Dvq/jJuBuNxuSlJglbA2h1RIkdrrMhGzavvPjfBPBnUFPpaLhep5Pi18ju
+	 jomIxlAqcbNMlFqA6XXtdVE6Hmz0t5+tWUmzR1rVuIdnL48wQupP5ih8Xw8abalpQestv
+	 jVriUX2WW8WKu/KQyuA6tLtT+qTNDvmRxxBIwpRosjhGMhuDEMDfhii43CJ6wV57bphxC
+	 TBsAT5BfBz7IYFSSog5DI6hb5EEHUj5vB5Bll2dqZn2iHgKhjQMt4qrRMOZZEMUAkIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cu3pYFYB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u0ESdRp/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D884D606A31D;
-	Wed, 16 Dec 2026 18:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0C6606A31D;
+	Wed, 16 Dec 2026 18:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cu3pYFYB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38D441F00936;
-	Wed, 16 Dec 2026 18:21:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0ESdRp/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34BC1F00936;
+	Wed, 16 Dec 2026 18:21:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445266;
-	bh=fAhVSkCJt1PXFnyDIzPTvVtokrpVNGvSD3EWKSlji00=;
+	s=korg; t=1797445269;
+	bh=MuLZ+9LnOcUln+sng1FdxcJw/3pi9SrXXjCG6Gf5BUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cu3pYFYB+Rdt04MqMId/HkJRlHHQYFgoquvEMMavXth6Q5ISSlbShzImuhlKnVg1m
-	 dXOi76Vj2BiZ8VTxGFs/sNr2rY1SvuvUkSv/zUhoP1SnfR2d5C6qDYfx3PyspoA/0R
-	 KefYZ6v3zeqbkbg1bmtLValsahwwtwGPLeMDboqw=
+	b=u0ESdRp/uNDZ0ToL7PWSFp7U4SwwtUFYPgOpp+iwhyLF6vo9pe3wiW8GRpcsEQ274
+	 D73HFyswCoo3ujcYA2KT+h9S6w25f7PebxyYt81PHCn28RZk3cdg1R+YIU8VK/7sM4
+	 ak4VafPk8OA6QN5wYMKtkdCaf1OCc9hsQ9yhivy4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Danny Zimmer <dzimmer50@googlemail.com>,
+	David Pieters <davidpieters1978@gmail.com>,
 	stable <stable@kernel.org>
-Subject: [PATCH 6.1 398/540] USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
-Date: Wed, 16 Dec 2026 15:50:55 +0100
-Message-ID: <20261216145257.286273154@linuxfoundation.org>
+Subject: [PATCH 6.1 399/540] USB: quirks: add USB_QUIRK_NO_LPM for ELECOM DEFT Pro TrackBall
+Date: Wed, 16 Dec 2026 15:50:56 +0100
+Message-ID: <20261216145257.312055335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,45 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Danny Zimmer <dzimmer50@googlemail.com>
+From: David Pieters <davidpieters1978@gmail.com>
 
-commit 1b37aebf5f22ee350fc9ae94c8e3f0394dc0972f upstream.
+commit 4b47b2c660a698c8b4982bd883d4d0cf81760184 upstream.
 
-The Mobapad C2 Lite gamepad in its "Xbox 360 Controller for Windows" mode
-(USB ID 2345:e06e) fails to enumerate on Linux and enters an endless
-connect/reset loop. A USB trace shows the device returns its device
-descriptor, but then stalls the Device_Qualifier request and stops
-answering any further control transfers, so the host resets it and the
-cycle repeats indefinitely.
+The 2.4GHz wireless USB receiver of the ELECOM DEFT Pro TrackBall
+(056e:0132) and its wired counterpart (056e:0131) fail to handle USB
+Link Power Management (LPM / USB 2.0 L1 sleep states) during initial
+enumeration on modern USB host controllers. When LPM negotiation occurs
+at boot, the device stalls and fails to register any input events until
+it is physically unplugged and replugged.
 
-The device works on Windows, which does not issue a Device_Qualifier
-request. Setting USB_QUIRK_DEVICE_QUALIFIER so the host skips that request
-lets the device enumerate normally; the configuration descriptor is then
-read at its usual size without problems and the controller binds as an
-xpad gamepad.
+Applying USB_QUIRK_NO_LPM prevents LPM negotiation and allows the device
+to initialize properly at system boot.
 
-Tested on two hosts (x86_64/xhci and Raspberry Pi 3B/dwc_otg).
-
-Signed-off-by: Danny Zimmer <dzimmer50@googlemail.com>
+Signed-off-by: David Pieters <davidpieters1978@gmail.com>
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261022061214.3497578-1-dzimmer50@googlemail.com
+Link: https://patch.msgid.link/CAJ3h-bPBQf20naK5VNOMkTR_5opJO9oKg9QvGMiGDvjOtH55XA@mail.gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/core/quirks.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -585,6 +585,9 @@ static const struct usb_device_id usb_qu
- 	/* VIA Labs, Inc. USB2.0 Hub */
- 	{ USB_DEVICE(0x2109, 0x2817), .driver_info = USB_QUIRK_NO_LPM },
+@@ -330,6 +330,10 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x04f3, 0x21b8), .driver_info =
+ 			USB_QUIRK_DEVICE_QUALIFIER },
  
-+	/* Mobapad C2 Lite gamepad - stalls on Device_Qualifier request */
-+	{ USB_DEVICE(0x2345, 0xe06e), .driver_info = USB_QUIRK_DEVICE_QUALIFIER },
++	/* ELECOM DEFT Pro TrackBall */
++	{ USB_DEVICE(0x056e, 0x0131), .driver_info = USB_QUIRK_NO_LPM },
++	{ USB_DEVICE(0x056e, 0x0132), .driver_info = USB_QUIRK_NO_LPM },
 +
- 	/* Raydium Touchscreen */
- 	{ USB_DEVICE(0x2386, 0x3114), .driver_info = USB_QUIRK_NO_LPM },
+ 	/* Roland SC-8820 */
+ 	{ USB_DEVICE(0x0582, 0x0007), .driver_info = USB_QUIRK_RESET_RESUME },
  
 
 
