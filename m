@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441737;
-	b=xOyv5+YokweW6Ag6fibDCrck0uYzAv9/10wk5UXNicS0YDDmnLHXR2DrD5V+DR+hkTrD
-	 YfwdwvpfB5nmw18TqepCps3iFHS4A0CHTe6ZOjr84BhcnUC/dcPta0bUHa+0zCQZH1vLG
-	 za1zWSQSMwshKljNR/EGb3V+JfMRNJ7Cf0jieKbadIwB/36ppErlClgDBYqdp5Vzeukqx
-	 SqFtpB5D0MlP1kIg/oMgHOfN2W0jH1i3CwGc4Rwx+KUf5JnjLcYJbOInm1JlIXUtnY5Bm
-	 2FlpqP8lje77VfamBv/QuyJkAKQ/S+1ZuZkwSnKhmH2xKbbFZX74g/+6/KlydAZqZrA==
+	t=1797441740;
+	b=GWlu1jckN2l2ABt0NHOEq3HQsQ/z7X+v1wX497p2YsFnpPp4qfgN85v/GnqtRNzL+Q6K
+	 F0fVQIXxCPxRv8JqiFquBaj9s68IvTnqfcq40rXBi5P9MhM731gn5SkVHZ4Tk9LDvKxMq
+	 OVEng3aXTftIYd4yHC2hAXX/RV4F5BAtoMEzuSNKaPCQPL63bn1n8ieieoYaEsxmHK7W/
+	 QoqiXp+cUmis7eR34L0ZhmLSHEx9kdoBUEJ8FKxs+UOFt1peEqk5A9CiyQmXb7YvcTEiR
+	 c4mqxnrOWQ+hjVNASiMLTy51ok8SoVoywuEZJLiqvxh6vsTWA3irQpzyBCv/ARk0h7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h0p5Fs+XINzWju4WvGkFrXKNDk7QGYj/TzMcX+3LsKw=;
-	b=thZaILlClGhqwvra/+SvHGfptkdaiTBGti5AymhQZEll644gB8nMfs37+sESDLQ5H07b
-	 rJ3a/pEt+sO6oR0xFzOY02nIXZbJ/z07UWsNd0u0it/I6SkWmtW4PRVxKFexGpvAiWnIZ
-	 sBokn+t5NoieUNpJQT4AWH0eawYoh3ZskAFJMDGlWWaF7IcSm1Hsn3xuv+FQ4Ao3VDuJ6
-	 uDxs3aqHnx0dojnroM6HxnOTOyKl0tl4H26NTg5jbn6nEkJkzStUIA8qkCU5eaAxiDkYu
-	 szsOow36TUbwewTh9lGnco+YxpgH6xa18fGi3248a4BmM3HYVgh705qmJkdCW/dpLeg==
+	bh=GILjZeU9HzPnJnUw2y0vHesIaK5VqQQlnyDF60xmFfg=;
+	b=2iISVsO4T9e7xrzGuFkiDKrjD5PMm/0OChPGYbBZIX9225zXhiLAWUr6EcAmNdodV5O0
+	 +zLCD4SLIPzf1TmqaEeI0+VjWm251zc4bW7DcFyQjwMg9zeQEiYFaxgIJfoWYNp+5tS94
+	 ugxdF3GG7VgAxGMaVRpcRTPbjrn9OIxebXQXrkcaNK6hcDljKSu/cfHMHBQOZisJekXQl
+	 RkFMEXESVkLY1y32jBVhJJxoAe7/VuWqAHYoVQJ0B9OwQPmDEyyHXPqXtu4YpbCa15weH
+	 a5PhZDie/1lVQE7f/hIMl/PRuBNx0YhltlAO69LTW8JYV2woJmNxltYZGsTRoswPqzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ab6Tau0o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=epnx4YOR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8175606A31D;
-	Wed, 16 Dec 2026 17:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72060606A31D;
+	Wed, 16 Dec 2026 17:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ab6Tau0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7F41F00936;
-	Wed, 16 Dec 2026 17:22:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=epnx4YOR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C45971F00936;
+	Wed, 16 Dec 2026 17:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441737;
-	bh=h0p5Fs+XINzWju4WvGkFrXKNDk7QGYj/TzMcX+3LsKw=;
+	s=korg; t=1797441740;
+	bh=GILjZeU9HzPnJnUw2y0vHesIaK5VqQQlnyDF60xmFfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ab6Tau0oJpwcCUrsiSm4t5ZgZh0XEQPAFEFaEG0TqDlZ3Mqidzg7rMLqcJItpsETx
-	 2F0p6NNCt9cqfX2AOE8rfzpGwfmFQSIFCGRAKI+THrcxQFGE+E7KXbSvXZy08DijeJ
-	 NquOy3vc/pFn2vRiHW6rxvJ/U13TsAlU/Y0OTpgc=
+	b=epnx4YORxfDXf8jZMVcvkr7eP/5fXRkmrBSAx7fL3ZkEVCBeLk60ilqL1lDLYGRuD
+	 wWjhAqCkhOV5n0Ks67eOM9y5NrN5iNvnealO5QAGB7XfkeTWtKO8eHJBm5hQLI4Jjx
+	 gQ/c7e9UBUeDS4XHCeX/9efp89RlMW+BFNt2hC8M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 6.12 531/747] usb: musb: cancel the delayed works after quiescing the interrupt
-Date: Wed, 16 Dec 2026 15:50:01 +0100
-Message-ID: <20261216145320.175078434@linuxfoundation.org>
+	stable@kernel.org,
+	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Subject: [PATCH 6.12 532/747] usb: musb: Disable the D+ pullup during system suspend
+Date: Wed, 16 Dec 2026 15:50:02 +0100
+Message-ID: <20261216145320.198830039@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,79 +67,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 
-commit cea2b866edae835cc272cb7ac5b4cc5f99db3ae3 upstream.
+commit 37f9e28baa834d488095c7676c617dfa509c0bd0 upstream.
 
-musb_remove() cancels finish_resume_work and deassert_reset_work up
-front, while the interrupt is still enabled and the root hub is still
-registered, and cancels irq_work only later.  All three works can be
-armed past their cancel:
+When musb_suspend() clears DEVCTL, the host sees a disconnect. But VBUS
+is still there, so the controller can start a new session on its own
+and, with SOFTCONN still set, pull D+ up again while its interrupts are
+masked. The host then fails to enumerate the gadget ("unable to
+enumerate USB device") and gives up, and nothing at resume makes it try
+again. On a T113-S3 board the gadget link never survived an s2idle
+cycle.
 
-- musb_handle_intr_resume() schedules finish_resume_work from
-  interrupt context (RESUME in OTG_STATE_A_SUSPEND, via
-  musb_stage0_irq());
-- musb_hub_control() schedules finish_resume_work (ClearPortFeature
-  SUSPEND -> musb_port_suspend()) and deassert_reset_work
-  (SetPortFeature RESET -> musb_port_reset()) from process context,
-  and the root hub is only torn down by musb_host_cleanup();
-- musb_stage0_irq() schedules irq_work, which can also re-arm itself
-  from the session recheck path (musb_pm_runtime_check_session()).
+Clear SOFTCONN once the context is saved; musb_restore_context() puts
+it back on resume. This is what the FIXME asked for, as USB can't wake
+us in time with the interrupts masked. Platforms that power the PHY off
+during suspend, like the AM335x, never showed the problem: D+ drops
+with the PHY.
 
-A work armed after its cancel runs musb_host_finish_resume(),
-musb_deassert_reset() or musb_irq_work() after musb_free() has
-released the struct.
-
-Tear down the host and gadget sides first so no process-context
-producer remains, mask the interrupts and synchronize the IRQ line so
-no interrupt handler can be running, and only then cancel all three
-works.  This also restores the pre-f730f205cc51 ordering, which had
-the cancels behind the interrupt masking.
-
-Found by static analysis.
-
-Suggested-by: Neill Kapron <nkapron@google.com>
-Fixes: f730f205cc51 ("usb: musb: Split PM runtime between wrapper IP and musb core")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261113063409.47485-2-lui2012qwq@gmail.com
+Fixes: 6fc6f4b87cb3 ("usb: musb: Disable interrupts on suspend, enable them on resume")
+Cc: stable@kernel.org
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Link: https://patch.msgid.link/20261008155402.66266-1-tien.nguyenminh@embeddedlinux.blog
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_core.c |   15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/usb/musb/musb_core.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 --- a/drivers/usb/musb/musb_core.c
 +++ b/drivers/usb/musb/musb_core.c
-@@ -2633,9 +2633,6 @@ static void musb_remove(struct platform_
- 	 */
- 	musb_exit_debugfs(musb);
+@@ -2837,18 +2837,26 @@ static int musb_suspend(struct device *d
  
--	cancel_delayed_work_sync(&musb->irq_work);
--	cancel_delayed_work_sync(&musb->finish_resume_work);
--	cancel_delayed_work_sync(&musb->deassert_reset_work);
- 	pm_runtime_get_sync(musb->controller);
- 	musb_host_cleanup(musb);
- 	musb_gadget_cleanup(musb);
-@@ -2645,6 +2642,18 @@ static void musb_remove(struct platform_
- 	musb_disable_interrupts(musb);
- 	musb_writeb(musb->mregs, MUSB_DEVCTL, 0);
+ 	spin_lock_irqsave(&musb->lock, flags);
+ 
++	musb_save_context(musb);
++
+ 	if (is_peripheral_active(musb)) {
+-		/* FIXME force disconnect unless we know USB will wake
+-		 * the system up quickly enough to respond ...
++		/*
++		 * We can't answer a host with the interrupts off, so disable
++		 * the D+ pullup. musb_restore_context() puts back the state
++		 * saved above. Where the PHY is powered off during suspend
++		 * (AM335x, for one), D+ drops anyway; where it stays powered,
++		 * as on sunxi, the host would see a device that can't answer.
+ 		 */
++		u8 power = musb_readb(musb->mregs, MUSB_POWER);
++
++		musb_writeb(musb->mregs, MUSB_POWER,
++			    power & ~MUSB_POWER_SOFTCONN);
+ 	} else if (is_host_active(musb)) {
+ 		/* we know all the children are suspended; sometimes
+ 		 * they will even be wakeup-enabled.
+ 		 */
+ 	}
+ 
+-	musb_save_context(musb);
+-
  	spin_unlock_irqrestore(&musb->lock, flags);
-+
-+	/*
-+	 * musb_stage0_irq() arms irq_work (and finish_resume_work on
-+	 * remote wakeup) from interrupt context, so the works can only be
-+	 * cancelled for good once interrupts are masked and any in-flight
-+	 * handler has completed.
-+	 */
-+	synchronize_irq(musb->nIrq);
-+	cancel_delayed_work_sync(&musb->irq_work);
-+	cancel_delayed_work_sync(&musb->finish_resume_work);
-+	cancel_delayed_work_sync(&musb->deassert_reset_work);
-+
- 	musb_platform_exit(musb);
- 
- 	pm_runtime_dont_use_autosuspend(musb->controller);
+ 	return 0;
+ }
 
 
