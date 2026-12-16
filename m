@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436433;
-	b=zf7SZ8xU5oMj7OYwmpO6AEKJqAiL6sdwpNoQnAjE8pbcniw4EiLNadSlyFsZMMC9nNw8
-	 Czyps32luRhvRexI7B5kS60fyPhd88OwZPUNKZujZ8to0ArwubzSKVQC8h6JLWd7zdE00
-	 7EQvYG5x9qzdfgo/CvmX9oeSu0zIUKb2D17uRVeV3Po4zk9sYKSlO1MQmwQemLsDWjvCG
-	 53YmC6Hrm5Hqn94gd/c2bQrDF7j7DfVOaDNbE+V+fxwhFJgJkBiEr5h3t5ulK9fmMpYn7
-	 kyQEp1pYRKetPUNXX+J8T081sw3N/np9GRw47YeSlrM82tLB4a854aDAaVWcMc/2hlA==
+	t=1797436436;
+	b=P/NORUFDW/lSCoNeri1Q+9jP0N2fdmwb3tNqWeicJsMoYsanSu3el/zNDXMe+juRtxRu
+	 xa3zX2ka8WBSnjUtEh0Gd+cw+NYaC3AGDgK0Tzg9+goYhLmjZeWVFfYev1ea03qe0c0rC
+	 rfz5ygoZlCqjCRFe3hyYCsG8xyn+OXvgSzprmb8q6oSO4VAm4fanNokP00ibgAOJIBGSi
+	 xYsP/+3/UF8Su12pjQyFP0zfeCqXHzna8Ink/LqMrUCuNSERsniO2vsevMImb5G7cye0g
+	 kjYTtocgCcMEH9+EYi5ZaD6MWmFVf2fD5pFR/H/iVxAODliLY1D+JQXf6mtRKpqDbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q9CsZaku8dVdSSx8aond/jXMoSotlyYGoZBea5V2Y4I=;
-	b=3g3xupsiUcUjWaQmptCyhzpb4EX5ThIYqz/CcHMbXeywTItUJP7KC3tw84XSO/zg89J9
-	 PNR7keU1XRAz8TpXPO9jGwc5+atAT86NVD7+S7Eyqd/e1JE1x1EZuj3cS3FTRLMtSIQnS
-	 ycSm3btryf1ov2xwyFP5qU1Sa/t64M7F4/48+/Dtl7GXvJT2qvYIBJU6swtfHc8mb8sFn
-	 M3Xt3ZEkyoytSh80tTCu2Kdz3F0YiW8neHkdV+kwzJKNfEY39RBriYSmuw0Izt6MAKegL
-	 UdGFvDBmLKCcMQ+6XDojNVRSdQcexrFG+pbDcyv5iGKgxhIHlAgyOPiJVBNPPuWVtag==
+	bh=Qn5bmjQU43KMJv0i+0sxSj+lvEn22vWw7xvhkrJW/WI=;
+	b=5UF4/3Bzopyvwct6oPyg3lr2JuqPM/oEQpbT5UEJ3plahEOcXnjFkDWto8Fu3L1D7sDi
+	 NuAnIJ/A5BiGfUUe0Xk81nn1EdKossgCqktQkDveLevQ/AuFpJ9SrvdiC0FDwTrY20FvU
+	 HERyj1ZdZQ4cAlLyVM42tciw7snnFqeUp3xOKqNcFKuei7HI+YpVq7BpweyYJ+eC85l6R
+	 xuQLiJi9z9UciAy+fNS89kT5yKAmWe0xQCeFF3DB7rmGcg8kDUerDZLlIXwnAdeMoc22Y
+	 5HSg3Qy/6Qfvmc5YOozlkIgjsZjG83gF51DdqcsFPlDLcxO5n6p0Ti9GPSWqZseR6YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hU9EFurD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jUYEFrH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1582606A31D;
-	Wed, 16 Dec 2026 15:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEB6606A31D;
+	Wed, 16 Dec 2026 15:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hU9EFurD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296B01F01562;
-	Wed, 16 Dec 2026 15:53:52 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jUYEFrH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E505E1F01562;
+	Wed, 16 Dec 2026 15:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436433;
-	bh=Q9CsZaku8dVdSSx8aond/jXMoSotlyYGoZBea5V2Y4I=;
+	s=korg; t=1797436436;
+	bh=Qn5bmjQU43KMJv0i+0sxSj+lvEn22vWw7xvhkrJW/WI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hU9EFurDFJTxNlzTmg/E1lY3je6Zv7Ja4DrbnC3jMfTnPPQbwX8bySn8ocFIAW10u
-	 WhjvXmMwYcpGKjwTpit+64xmbNJi9T3zTetC2qhiUX8xWsv3FSuUSmN8p48KBn+sMM
-	 XQVFU748WRhilNH4zQS7c7SCwOwIAEyFRrgnQevQ=
+	b=0jUYEFrH6hsS/vas90E2zL7/tFIwPoFJEH7X1svozQVJCcQ20mDmcFfRFUg00e8UA
+	 lPHe+qVTVgI3gmEWKkjWw2ZOkc8YFj1vLeB9qIntkJ2wbe0WMlt6AStZePHr4niDDf
+	 rSMENp4MHZixO/RrTU4TyHyq/LW8YwlPYbRR/XFs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -48,9 +48,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	samba-technical@lists.samba.org,
 	Sashiko <sashiko-bot@kernel.org>,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1053/1124] smb: smbdirect: dont accept new connections on a listener being torn down
-Date: Wed, 16 Dec 2026 15:53:14 +0100
-Message-ID: <20261216145409.159916582@linuxfoundation.org>
+Subject: [PATCH 7.3 1054/1124] smb: smbdirect: dont deregister an MR before its registration completed
+Date: Wed, 16 Dec 2026 15:53:15 +0100
+Message-ID: <20261216145409.184579471@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -74,32 +74,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit e6681bd5d22ad2e4e1086b7bbcc3ef36e40db174 upstream.
+commit 889adf190f6b1796d3c665d787d3e001f255d4af upstream.
 
-smbdirect_listen_rdma_event_handler() checks first_error of the
-listener and then warns if the status is not
-SMBDIRECT_SOCKET_LISTENING, but a concurrent teardown of the listener
-can change the status in between, so the warning is not unexpected.
+If the connection is no longer connected,
+smbdirect_connection_deregister_mr_io() disables the mr right away,
+which deregisters mr->mr and unmaps its pages. But the QP is only
+drained later by smbdirect_socket_destroy(), so the IB_WR_REG_MR that
+smbdirect_connection_register_mr_io() posted for it may still be
+pending:
 
-The teardown also walks the pending list of the listener under
-listen.lock without the handler lock of the listener, which is held
-while smbdirect_listen_connect_request() adds a new socket to that
-list. A socket added after the walk was still accepted with
-rdma_accept(), although the listener was already shut down.
+CPU0                                  CPU1
+smbdirect_connection_register_mr_io()
+  ib_post_send(IB_WR_REG_MR)
+                                      smbdirect_socket_schedule_cleanup()
+                                        sc->status = SMBDIRECT_SOCKET_ERROR
+smbdirect_connection_deregister_mr_io()
+  smbdirect_mr_io_disable_locked()
+    ib_dereg_mr(mr->mr)
+    ib_dma_unmap_sg()
+                                      the device processes or flushes
+                                      the IB_WR_REG_MR of the freed mr
 
-Use SMBDIRECT_CHECK_STATUS_WARN() for the status check, which handles
-a concurrent teardown without a warning, and check first_error of the
-listener under listen.lock before adding the new socket to the pending
-list. The teardown sets first_error before it walks the list under the
-same lock, so either it finds the new socket and cleans it up, or the
-new socket is not added and the connect request is rejected.
+E.g. the cifs client deregisters the mr of a read or write that failed
+to send its request because the connection is being torn down, before
+smbd_destroy() drained the QP. Providers like rxe keep the ib_mr
+pointer of a pending IB_WR_REG_MR and use it when processing it.
 
-A socket on the pending list that is cleaned up while
-smbdirect_accept_connect_request() is still running is handled by
-"smb: smbdirect: don't let the connection setup overwrite a teardown
-status".
+The same happens if posting the IB_WR_LOCAL_INV fails.
 
-Fixes: dc691b91ad16 ("smb: smbdirect: introduce smbdirect_socket_{listen,accept}()")
+As the IB_WR_REG_MR is signaled, count the posted ones that are not
+yet completed in mr->reg_pending and wait until it's 0 without holding
+mr->mutex before the mr is disabled. It's a counter and not a
+completion, as the IB_WR_REG_MR of an earlier registration of the same
+mr may not be polled yet, if the peer invalidated the mr remotely and
+it was registered again. The completions come from the device or from
+the drain in smbdirect_socket_destroy(), which can take mr->mutex while
+we wait.
+
+Also read mr->socket only under mr->mutex, after checking that the mr
+is not disabled, as smbdirect_connection_destroy_mr_list() clears it.
+
+Fixes: b0432201a11b ("smb: client: let destroy_mr_list() keep smbdirect_mr_io memory if registered")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
@@ -107,56 +122,155 @@ Cc: Tom Talpey <tom@talpey.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-c32e9d93-62f2-4b1e-9c3a-5c3325ce1081
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Closes: https://sashiko.dev/#/bug/linux-200f771b-df1a-475d-9279-29e23b8f6c3e
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/listen.c |   19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ fs/smb/smbdirect/mr.c     |   60 ++++++++++++++++++++++++++++++++++++++++++----
+ fs/smb/smbdirect/socket.h |    5 +++
+ 2 files changed, 61 insertions(+), 4 deletions(-)
 
---- a/fs/smb/smbdirect/listen.c
-+++ b/fs/smb/smbdirect/listen.c
-@@ -256,7 +256,12 @@ static int smbdirect_listen_rdma_event_h
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -36,6 +36,7 @@ int smbdirect_connection_create_mr_list(
  
- 	switch (event->event) {
- 	case RDMA_CM_EVENT_CONNECT_REQUEST:
--		WARN_ON_ONCE(lsc->status != SMBDIRECT_SOCKET_LISTENING);
+ 		kref_init(&mr->kref);
+ 		mutex_init(&mr->mutex);
++		atomic_set(&mr->reg_pending, 0);
+ 
+ 		mr->mr = ib_alloc_mr(sc->ib.pd,
+ 				     sc->mr_io.type,
+@@ -165,6 +166,16 @@ void smbdirect_connection_destroy_mr_lis
+ 		smbdirect_mr_io_disable_locked(mr);
+ 		list_del(&mr->list);
+ 		mr->socket = NULL;
 +		/*
-+		 * A concurrent teardown of the listener may have
-+		 * changed the status since the first_error check above.
++		 * Wake a smbdirect_connection_deregister_mr_io()
++		 * waiting for reg_pending, the mr is disabled now.
++		 * wake_up_var() checks the waitqueue without a lock,
++		 * so the store of SMBDIRECT_MR_DISABLED needs to be
++		 * visible before, otherwise the waiter may miss it
++		 * and the wake up.
 +		 */
-+		if (SMBDIRECT_CHECK_STATUS_WARN(lsc, SMBDIRECT_SOCKET_LISTENING))
-+			return -ECONNABORTED;
++		smp_mb();
++		wake_up_var(&mr->reg_pending);
  
  		/*
- 		 * In case of error return it and let the caller
-@@ -380,6 +385,17 @@ static int smbdirect_listen_connect_requ
- 	 * releases it.
- 	 */
- 	spin_lock_irqsave(&lsc->listen.lock, flags);
-+	/*
-+	 * The teardown of the listener sets first_error before it
-+	 * walks the pending list under listen.lock, so either it
-+	 * finds nsc there and cleans it up, or we see first_error
-+	 * and don't add nsc anymore.
-+	 */
-+	if (READ_ONCE(lsc->first_error)) {
-+		spin_unlock_irqrestore(&lsc->listen.lock, flags);
-+		ret = -ECONNABORTED;
-+		goto listener_teardown;
-+	}
- 	list_add_tail(&nsc->accept.list, &lsc->listen.pending);
- 	WRITE_ONCE(nsc->accept.listener, lsc);
- 	spin_unlock_irqrestore(&lsc->listen.lock, flags);
-@@ -410,6 +426,7 @@ static int smbdirect_listen_connect_requ
- 	 */
- 	return 0;
+ 		 * No kref_put_mutex() as it's already locked.
+@@ -251,6 +262,7 @@ static void smbdirect_connection_mr_io_r
+ 			ib_wc_status_msg(wc->status), wc->opcode);
+ 		smbdirect_socket_schedule_cleanup(sc, -ECONNABORTED);
+ 	}
++	atomic_dec_and_wake_up(&mr->reg_pending);
+ }
  
-+listener_teardown:
- set_settings_failed:
- set_params_failed:
+ static void smbdirect_connection_mr_io_local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+@@ -387,6 +399,7 @@ smbdirect_connection_register_mr_io(stru
+ 	mr->need_invalidate = true;
+ 	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
+ 
++	atomic_inc(&mr->reg_pending);
  	/*
+ 	 * There is no need for waiting for complemtion on ib_post_send
+ 	 * on IB_WR_REG_MR. Hardware enforces a barrier and order of execution
+@@ -407,6 +420,7 @@ smbdirect_connection_register_mr_io(stru
+ 	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
+ 	mr->need_invalidate = false;
+ 	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
++	atomic_dec_and_wake_up(&mr->reg_pending);
+ 
+ 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
+ 		"ib_post_send failed ret=%d (%1pe) reg_wr->key=0x%x\n",
+@@ -469,7 +483,7 @@ EXPORT_SYMBOL_GPL(smbdirect_mr_io_fill_b
+  */
+ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
+ {
+-	struct smbdirect_socket *sc = mr->socket;
++	struct smbdirect_socket *sc;
+ 	bool need_invalidate;
+ 	unsigned long flags;
+ 	int ret = 0;
+@@ -479,7 +493,40 @@ lock_again:
+ 	if (mr->state == SMBDIRECT_MR_DISABLED)
+ 		goto put_kref;
+ 
++	/*
++	 * Only valid while the mr is not disabled,
++	 * smbdirect_connection_destroy_mr_list()
++	 * clears it under mr->mutex.
++	 */
++	sc = mr->socket;
++
+ 	if (sc->status != SMBDIRECT_SOCKET_CONNECTED) {
++		/*
++		 * The QP is only drained by smbdirect_socket_destroy(),
++		 * so our IB_WR_REG_MR may still be pending and the
++		 * device may still use mr->mr and the mapped pages.
++		 * Wait for its completion before
++		 * smbdirect_mr_io_disable_locked()
++		 * deregisters mr->mr and unmaps the pages.
++		 * reg_pending also counts the IB_WR_REG_MR of an
++		 * earlier registration of this mr, whose completion
++		 * may not be polled yet, if the peer invalidated it.
++		 *
++		 * We still hold the reference to mr
++		 * so we can unlock while waiting,
++		 * smbdirect_socket_destroy() waits for mr->mutex
++		 * before it drains the QP, which completes it.
++		 * smbdirect_connection_destroy_mr_list() also
++		 * wakes us after it disabled the mr, so we
++		 * don't depend on the completions alone.
++		 */
++		if (atomic_read(&mr->reg_pending)) {
++			mutex_unlock(&mr->mutex);
++			wait_var_event(&mr->reg_pending,
++				       !atomic_read(&mr->reg_pending) ||
++				       READ_ONCE(mr->state) == SMBDIRECT_MR_DISABLED);
++			goto lock_again;
++		}
+ 		smbdirect_mr_io_disable_locked(mr);
+ 		goto put_kref;
+ 	}
+@@ -506,9 +553,15 @@ lock_again:
+ 			smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
+ 				"ib_post_send failed ret=%d (%1pe)\n",
+ 				ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
+-			smbdirect_mr_io_disable_locked(mr);
++			/*
++			 * This changes the status, so we disable
++			 * the mr above once our IB_WR_REG_MR
++			 * completed.
++			 */
+ 			smbdirect_socket_schedule_cleanup(sc, ret);
+-			goto done;
++			atomic_dec(&sc->mr_io.used.count);
++			mutex_unlock(&mr->mutex);
++			goto lock_again;
+ 		}
+ 
+ 		/*
+@@ -537,7 +590,6 @@ lock_again:
+ 	if (atomic_inc_return(&sc->mr_io.ready.count) == 1)
+ 		wake_up(&sc->mr_io.ready.wait_queue);
+ 
+-done:
+ 	atomic_dec(&sc->mr_io.used.count);
+ 
+ put_kref:
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -849,6 +849,11 @@ struct smbdirect_mr_io {
+ 	};
+ 
+ 	bool need_invalidate;
++	/*
++	 * The number of posted IB_WR_REG_MR that are not yet
++	 * completed, see smbdirect_connection_deregister_mr_io().
++	 */
++	atomic_t reg_pending;
+ 	struct completion invalidate_done;
+ };
+ 
 
 
