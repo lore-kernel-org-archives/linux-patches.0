@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441065;
-	b=Ws7l9qVkle2mDNivlJNWFhZ/HGAQXSiGDxkHeuHHx+d+Pyb51v0vESBKazmhb04+RNiV
-	 6+N1aATIjKR3voYjOiUb99XCenNpLnszozmt06x6MrnqQHcwNogDZ1ZR61XltO35gLDj9
-	 I/JffI9JaDKGrRZSqg+kvJrg/kh7i6KXF/JTvPfO/jBlHa8qmY6nyjBez85HzZn5HR3Uj
-	 +rUjYkFg/Tjm9DVce4gPc5a13WNDygyPSp+aDyQZq8KHP8GHQ4PCLk9VNraZEXVKg76Dr
-	 xaAPozBQOPE/VNsU60d8gVgX5FXv/dT/RId0VW2jXslt5cZ/4mx5qXW/gBPeBa8Z9UA==
+	t=1797441068;
+	b=PaLQ0iI3VLPOb7B6qLBOmy2qYPPyRQoMMnV7F8gRaZSFB0/oQdzCIEAUc/X+HTYSiB7G
+	 iSHC2ROKLgTD08f62QdYQ5TFRIqktv4Vqo3V5m2tNmYay0rPwUlGZvFjui17hdGwFTQOH
+	 sQ6pE7QitvCGgrQGMkj1ZjjW3IBQfq8j8PEO5d2E3jdyvGZUoQ11oAgAmic0D04biYgCp
+	 kJD6PCZzqVUfdn6EMacce6b55KpBc/dT8w5p8dtnkSXpRa+QQxsNYukhH5tNDj8PO61KS
+	 wva6Cp+PqipnvNJf9o5081aqzrLumT+zJ1miYHHI5+EkuCLaU6Nng5Ue/Tu/BlVWqVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qMr7UNfiHW2TpTrJHpsMhf2/AW7Jd5V1G/DviqVAFK0=;
-	b=YEvYNmJm9nQmO1YfiAm3j33RYpYwbBew/lgr7GvMj7HW+aIcPlmHnC29/EdLryZchpPk
-	 JTHMjkBhL+uXFNooR6PtbREjCHwp0+QiasQ0uMP1d+2pp373xRwMOl39h5AG+4eS6MLZx
-	 uWRn8brcye4Fb0JRkXMP+NHsJ2N7Vu1ZSzTip2BHI1HW2xFPzcXsURBmgiGl3Sn3BT8C6
-	 mF/L+0ExCVq3zDeol3Ec5NOGRX0PGTkmJQhTPAtCK6lxKjTqgup3r81kMzE4X7QU61Kxy
-	 SYw3UDiVgNpPRhPjQ/BwVJBT5ANgfiha5NcTTcTREsjzIFfntRT+ituimjMh+2IDYxA==
+	bh=/4SEPHr5IWx8+Z99O2FnDGD1v3+EOoMyluDaB2C2AW0=;
+	b=u91gSYr+ThqriUrenDBgtzviHGtxg/T+qAAke5nxjJpHJrH0GzfK82+5xJyBQIcQdPHT
+	 32M3ilq6p8Cv8CazOPriAAbswXAIwgPRpmChjE88lLYSfXgwh3Y9MJjcagOt7MLr0jk29
+	 NgRJLwt9MHFhXWToOBP1ied2HfZrbCQLoXCMpRCJN7PmvkYpSV+h4i6tLkqq6S22vYXPK
+	 Usa+pCCMSRiDt0lZC85k9gvydyGJDdHmgRzOpFzreH2j1jNfbob54lKvMvsfdtNIO8YtM
+	 v3afAfhay8MrAUJ7f89Brs5SBzMUd7iwXozsq5O3wL5rBw5tuU1K0+bAMyZkLNc9/rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rc9JFUI5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trt+xVg7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5EA606A31D;
-	Wed, 16 Dec 2026 17:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E943606A31D;
+	Wed, 16 Dec 2026 17:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rc9JFUI5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD23F1F01567;
-	Wed, 16 Dec 2026 17:11:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trt+xVg7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807A51F01566;
+	Wed, 16 Dec 2026 17:11:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441065;
-	bh=qMr7UNfiHW2TpTrJHpsMhf2/AW7Jd5V1G/DviqVAFK0=;
+	s=korg; t=1797441068;
+	bh=/4SEPHr5IWx8+Z99O2FnDGD1v3+EOoMyluDaB2C2AW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rc9JFUI5FDek1zRA8jTpizL7bAJZWnXJulwNVCA9hteG4Di4//7PEt7CvzbtcbK+C
-	 0mcFtZ+HYP0hrOdQS5okDE/CZU6YsvPkaroluW0q1u17Z/5AEOKPydFhA4b82m4u6J
-	 k2vCapfmvRmQh69CB5ZlxWFrsrJ5Ukqywo5skQJg=
+	b=trt+xVg7S9/al8LRB1Az1KJ0h5aJSl4+tFOPikAtXaYbr7M7D3I10mqqLEKEs+N2y
+	 i4xh1rNPy7dYPSIgQxmcJkHrKcgN+QuImS6ATKmZH/BwoUvXeMVX+sxLHbOxTcCr2U
+	 doPIsuJXsUQx2cHEKVXCQ/CXLGxtdkyjsnLVTc3Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
-	Takashi Iwai <tiwai@suse.de>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 264/747] ALSA: usx2y: Account for every period a URB completes
-Date: Wed, 16 Dec 2026 15:45:34 +0100
-Message-ID: <20261216145313.002501029@linuxfoundation.org>
+Subject: [PATCH 6.12 291/747] nvdimm/namespace: Nest mapping locks under the bus lock
+Date: Wed, 16 Dec 2026 15:46:01 +0100
+Message-ID: <20261216145313.779964020@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,59 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Dave Jiang <dave.jiang@intel.com>
 
-[ Upstream commit ae78fd83cc14f2a3cefd56bd6553e0c6d81031e4 ]
+[ Upstream commit 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2 ]
 
-usx2y_urb_capt_retire() and usx2y_urb_play_retire() add the frames of a
-whole URB to transfer_done and subtract one period_size when it is
-reached. With a period of 1 ms, which snd_usx2y_pcm_open() allows, a
-URB of nr_of_packs() packets covers several periods, so transfer_done
-grows by the difference on every URB. snd_pcm_period_elapsed() is
-called once per URB instead of once per period, and transfer_done
-overflows after about 16 hours, after which period wake-ups stop.
+create_namespaces() takes every mapping lock in a region with
+mutex_lock_nested() and uses the mapping index as the subclass. Lockdep
+supports only 8 subclasses. A region with more mappings, such as a
+12-way CXL pmem region, triggers:
 
-Keep only the remainder modulo period_size. ALSA's position comes from
-the pointer callback, so one call per URB that crosses a period is
-enough.
+  DEBUG_LOCKS_WARN_ON(subclass >= MAX_LOCKDEP_SUBCLASSES)
 
-Measured on 7.3-rc7 with an emulated US-122 over USB/IP and a debug
-print of transfer_done every 1024 capture URBs, 45-frame periods and
-48-frame packets: before, transfer_done is 150573 after 1024 URBs and
-8580141 after 58368; after, it never exceeds a period plus one URB and
-the stream runs for 30 s as before.
+and lockdep turns itself off.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Link: https://patch.msgid.link/20261115121638.168-1-enscrpt@pm.me
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+The caller holds the nvdimm bus reconfig_mutex. Take the mapping locks
+with mutex_lock_nest_lock() under that lock instead. Lockdep then
+tracks any number of mapping locks.
+
+Fixes: ae8219f186d8 ("libnvdimm, label: convert label tracking to a linked list")
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Tested-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Link: https://patch.msgid.link/20261117223116.3478672-1-dave.jiang@intel.com
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/usx2y/usbusx2yaudio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/nvdimm/namespace_devs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
-index bd803874412bd..cb1ec750cf07a 100644
---- a/sound/usb/usx2y/usbusx2yaudio.c
-+++ b/sound/usb/usx2y/usbusx2yaudio.c
-@@ -84,7 +84,7 @@ static int usx2y_urb_capt_retire(struct snd_usx2y_substream *subs)
- 	subs->transfer_done += lens;
- 	/* update the pointer, call callback if necessary */
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
+diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
+index 55cfbf1e0a956..85601c3f78b64 100644
+--- a/drivers/nvdimm/namespace_devs.c
++++ b/drivers/nvdimm/namespace_devs.c
+@@ -2037,6 +2037,7 @@ static struct device **scan_labels(struct nd_region *nd_region)
+ 
+ static struct device **create_namespaces(struct nd_region *nd_region)
+ {
++	struct nvdimm_bus *nvdimm_bus = walk_to_nvdimm_bus(&nd_region->dev);
+ 	struct nd_mapping *nd_mapping;
+ 	struct device **devs;
+ 	int i;
+@@ -2044,10 +2045,16 @@ static struct device **create_namespaces(struct nd_region *nd_region)
+ 	if (nd_region->ndr_mappings == 0)
+ 		return NULL;
+ 
+-	/* lock down all mappings while we scan labels */
++	/*
++	 * Lock down all mappings while we scan labels. A region can have
++	 * more mappings than lockdep has subclasses, so nest the mapping
++	 * locks under the bus lock rather than giving each its own subclass.
++	 */
++	lockdep_assert_held(&nvdimm_bus->reconfig_mutex);
+ 	for (i = 0; i < nd_region->ndr_mappings; i++) {
+ 		nd_mapping = &nd_region->mapping[i];
+-		mutex_lock_nested(&nd_mapping->lock, i);
++		mutex_lock_nest_lock(&nd_mapping->lock,
++				     &nvdimm_bus->reconfig_mutex);
  	}
- 	return 0;
-@@ -184,7 +184,7 @@ static void usx2y_urb_play_retire(struct snd_usx2y_substream *subs, struct urb *
- 	if (subs->hwptr_done >= runtime->buffer_size)
- 		subs->hwptr_done -= runtime->buffer_size;
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
- 	}
- }
+ 
+ 	devs = scan_labels(nd_region);
 -- 
 2.53.0
 
