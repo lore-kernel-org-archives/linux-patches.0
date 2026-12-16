@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439317;
-	b=p9L7AxnHj7fNGFyYBnx/kpwMqahOWNeSXEIrgzjlC/dVxDMkMHvQtz7D3RKK8bg2Qh37
-	 BtL0OctRrLPjNc3f1MrIfDT34fpl+s+wp57c4QP/pBpMC5nQG7GtW605qmfoTSI25e/oH
-	 Qe2TENe+G73tvixTLSq84fjwsQApnGEaz4MFwHSNhlkVkdeGNAfIqlyvOmo65BElsf2kg
-	 wGlsCwZHFbcrlnb8hzpxQgru1Cmxx92eI3i5ymq4B6qvClbkxbTNbdeNwfd272oP0a/mb
-	 lF6lWXCQFFgQ/AMsfaewTCNgZdlpFuWa4/02FH2n9L7g/Q2RvDzDoC4+55SIlD8bQRg==
+	t=1797439320;
+	b=PH8WcrqPHhwIHC6QUuqZKfmee3JrO+6LVebwu79cvcDzlByfjQlRdCXxZ6yhHCyLbPtF
+	 2H517c1Qze63AMHe7LkGH47GRXhZ4VGmAqo6YAzf6jATKURPV7dqAHSPpQvOYSdPhvHQT
+	 0RmKVcoqBBqIH3ZHxjJos96UK37j48ZoPqsl+ezaoJ4SnsEsoEYgRkMpu6NcM2U3cqezB
+	 K8dJ98kQMLcLKQ0Sd3iMOekMjWIuuItz1bh0qtGVejfVBgGeSLD5x8MDcCH+OMTG4WirZ
+	 uTQ3hFw1hexfhGf69+XxQVgKp2R8sy9BR/qOvYvauho5UhP3aRTkzkWp/HTCe1qvCxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439320;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e6wnRYm48S6gvM3NDhbCeFxQDuPxgyD1m+ApAZ0pxiQ=;
-	b=c8QMsTW1rdk4fLuefB9X2Z5kaB7blPja4btQQH2U6Bf1kQkE/co1deb0p2b/bHxF8ND0
-	 gCInVdcckCv7TXVV2NTYjfHnQNkG8zrIX7uj9PwAsNcxyJvjmBiCE1hLYOOfT53gge5fK
-	 matDq4NUuHG8MKat2F6Giu9Soz8LlQ7YBZyvi3m/Wvy4luuRhtDUNd3s9Am4yio2alMxM
-	 vZ1dFuP4/yuW/H3ZCIBTIDEVK+EObpmpRLnxbQ0wwVB6aGIbXbWnSOJ4+1aQ8ufekolkz
-	 /zf4ZM3YUFJb02ZpJp/scr1WQcLtV4HWJHRyixfX7I1olaEkWRuKXIVfEoiv+MpH0sg==
+	bh=sPtgPVorRKUMcZbC9Y4om9YPdUlNfjSPzrLNjCImvoc=;
+	b=V29bOUeDFUQPC5cMyMYhePaAAgHQjr831ZHvjI/5j6j7YTJeEROTAajrAcCPhkQp/fJE
+	 GTb3UqT1tidRc/DyWwsbfq8af/GINc9qu6wON4AOQVCLtFUNJWEuYwyRCMScsdr0psPL9
+	 iVAug0pX/FTc9ruMkOznsY2Dn6AXsM31iy1J9L/G/QYR5/NjGGAoVIU/uuJLLZgTuehvS
+	 OXUPOHnBSJwBTHmQewgdUP8KIbbRCWhevmZzNExjyHRny8UCUotLVVrNC5Y+eMlSMXNnK
+	 AenK84AS7NIbaFqGA+1esoziBkYu5EvNj0RZD/lXELfHy+BrQyvHtDXL/uGRc1o0VEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hR/TaW5d";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bq/dO9Bh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1631606A31D;
-	Wed, 16 Dec 2026 16:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCDD606A31D;
+	Wed, 16 Dec 2026 16:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hR/TaW5d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013DE1F00936;
-	Wed, 16 Dec 2026 16:41:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bq/dO9Bh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78281F00936;
+	Wed, 16 Dec 2026 16:41:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439317;
-	bh=e6wnRYm48S6gvM3NDhbCeFxQDuPxgyD1m+ApAZ0pxiQ=;
+	s=korg; t=1797439320;
+	bh=sPtgPVorRKUMcZbC9Y4om9YPdUlNfjSPzrLNjCImvoc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hR/TaW5d+ZAm6IA0gXrWn/1pnFD4mkvE8vriFQrpQ42gl+dXKtwVX7ASNdH5PdANQ
-	 PeBslm/1CDnmKvJezvTr6YxA+t/YdPHP7m1/bItlJfrIpdxicPkREyAcd5BAedES+P
-	 7fU2ahcPxkpB5mL5LQmTkkYc+PUOq9WW4Je+Ui7A=
+	b=bq/dO9BhhB6TI30xfP9Vls1Bk0H8aWRzlUg/4lvSgqGZW6F2TEvVcbRVsjM9ZcQF7
+	 /H7brEZwN8VWoTlZGMVgroJzjDikROPXP/GmirLVl1zI0ZNEaoP/kswsB3Nsl6+8UF
+	 aky6kW57eACliaJ1+qw9j2/Yq19701210ESOczYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mika Westerberg <mika.westerberg@linux.intel.com>
-Subject: [PATCH 6.18 654/986] thunderbolt: Return -ETIMEDOUT if XDomain peer returns ERROR_NOT_READY
-Date: Wed, 16 Dec 2026 15:48:33 +0100
-Message-ID: <20261216145344.572851988@linuxfoundation.org>
+	Alok Tiwari <alok.a.tiwari@oracle.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>
+Subject: [PATCH 6.18 655/986] thunderbolt: Keep the USB4 port when component_add() fails
+Date: Wed, 16 Dec 2026 15:48:34 +0100
+Message-ID: <20261216145344.596222468@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -66,61 +69,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit a026947e08d65375df593de2d02fbfacdf34b173 upstream.
+commit 65f634533c8eacd6e6e8acb38cd905ce11e765ef upstream.
 
-The XDomain protocol retries the message when it gets -EAGAIN from the
-handler. However, this also happens if the remote peer replies with
-ERROR_NOT_READY as tb_xdp_handle_error() also returns -EAGAIN. This can
-lead to infinite retry loop. Fix this by returning -ETIMEDOUT in that
-case.
+When component_add() fails, usb4_port_device_add() unregisters the
+device but doesn't return:
 
+    ret = component_add(&usb4->dev, &connector_ops);
+    if (ret) {
+            dev_err(&usb4->dev, "failed to add component\n");
+            device_unregister(&usb4->dev);
+    }
+
+The port was registered just before, so device_unregister() normally
+drops the last reference and usb4_port_device_release() frees usb4.
+The function still goes on to set up runtime PM on usb4->dev and
+returns usb4 to usb4_switch_add_ports(), which stores the stale pointer
+in port->usb4. When the router is removed later,
+usb4_switch_remove_ports() calls component_del() and
+device_unregister() on that pointer again.
+
+component_add() can fail on allocation, or when binding the aggregate
+driver fails. It isn't common, but when it happens the result is a
+use-after-free and a double unregister.
+
+The USB4 port can keep working without the component link. Keep the
+port registered when component_add() fails, and track whether the
+component was added, so that usb4_port_device_remove() only calls
+component_del() for a registered component. Otherwise component_del()
+would hit its WARN_ON().
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 5dddb4169284 ("thunderbolt: Link USB4 ports to their USB Type-C connectors")
+Reported-by: Alok Tiwari <alok.a.tiwari@oracle.com>
+Closes: https://lore.kernel.org/all/20250622140455.2884518-1-alok.a.tiwari@oracle.com/
+Suggested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Cc: stable@vger.kernel.org
-Fixes: 8e1de7042596 ("thunderbolt: Add support for XDomain lane bonding")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/thunderbolt/xdomain.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/thunderbolt/tb.h        |    2 ++
+ drivers/thunderbolt/usb4_port.c |   12 +++++++-----
+ 2 files changed, 9 insertions(+), 5 deletions(-)
 
---- a/drivers/thunderbolt/xdomain.c
-+++ b/drivers/thunderbolt/xdomain.c
-@@ -1244,7 +1244,7 @@ static int tb_xdomain_get_uuid(struct tb
- 			return -EAGAIN;
- 		}
- 		dev_dbg(&xd->dev, "failed to read remote UUID\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+--- a/drivers/thunderbolt/tb.h
++++ b/drivers/thunderbolt/tb.h
+@@ -311,6 +311,7 @@ struct tb_port {
+  * @can_offline: Does the port have necessary platform support to moved
+  *		 it into offline mode and back
+  * @offline: The port is currently in offline mode
++ * @component_added: The port was added to the component framework
+  * @margining: Pointer to margining structure if enabled
+  */
+ struct usb4_port {
+@@ -318,6 +319,7 @@ struct usb4_port {
+ 	struct tb_port *port;
+ 	bool can_offline;
+ 	bool offline;
++	bool component_added;
+ #ifdef CONFIG_USB4_DEBUGFS_MARGINING
+ 	struct tb_margining *margining;
+ #endif
+--- a/drivers/thunderbolt/usb4_port.c
++++ b/drivers/thunderbolt/usb4_port.c
+@@ -320,11 +320,12 @@ struct usb4_port *usb4_port_device_add(s
+ 		return ERR_PTR(ret);
  	}
  
- 	dev_dbg(&xd->dev, "got remote UUID %pUb\n", &uuid);
-@@ -1299,7 +1299,7 @@ static int tb_xdomain_get_link_status(st
- 			return -EAGAIN;
- 		}
- 		dev_dbg(&xd->dev, "failed to receive remote link status\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
- 	}
++	/* The port works fine without the component, so don't fail here */
+ 	ret = component_add(&usb4->dev, &connector_ops);
+-	if (ret) {
+-		dev_err(&usb4->dev, "failed to add component\n");
+-		device_unregister(&usb4->dev);
+-	}
++	if (ret)
++		dev_err(&usb4->dev, "failed to add component: %d\n", ret);
++	else
++		usb4->component_added = true;
  
- 	dev_dbg(&xd->dev, "remote link supports width %#x speed %#x\n", slw, sls);
-@@ -1346,7 +1346,7 @@ static int tb_xdomain_link_state_change(
- 			return -EAGAIN;
- 		}
- 		dev_err(&xd->dev, "failed request link state change, aborting\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
- 	}
+ 	if (!tb_is_upstream_port(port))
+ 		device_set_wakeup_capable(&usb4->dev, true);
+@@ -348,7 +349,8 @@ struct usb4_port *usb4_port_device_add(s
+  */
+ void usb4_port_device_remove(struct usb4_port *usb4)
+ {
+-	component_del(&usb4->dev, &connector_ops);
++	if (usb4->component_added)
++		component_del(&usb4->dev, &connector_ops);
+ 	device_unregister(&usb4->dev);
+ }
  
- 	dev_dbg(&xd->dev, "received link state change response\n");
-@@ -1438,7 +1438,7 @@ static int tb_xdomain_get_properties(str
- 		dev_err(&xd->dev, "failed read XDomain properties from %pUb\n",
- 			xd->remote_uuid);
- 
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
- 	}
- 
- 	mutex_lock(&xd->lock);
 
 
