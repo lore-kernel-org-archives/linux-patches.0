@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443030;
-	b=03G7iov7W2fSJQKKeB9RKnDGLZ8U4aNiqsxAeqW8AOto4CHGYB0ICfis8Ze61ew9Ob7+
-	 dBxpM7FPxWTQuQG73JOnvLgueGHsEimihrkR00r7mWURUmNnnGZu8+gj559Yzkz6ocaMm
-	 JCHVgbQSNY352DhLbgmTDtHk7kCzrN8q1JTL48kkIEm6u4u74TRs3Bf74wpcCHCj5bsU4
-	 HC4YGZZ3GH7n6cPiy3FoQoeB765DbNjyOja31XgYnz4lAwWM4GXiDv9hjaGRCZU1t9nD8
-	 bQpYx8Vw1ZT5hAvjhr+dyXRCii+59IhfbDWpd5TG//tNraMQJrIVdyv6dkZoDBvYxzQ==
+	t=1797443033;
+	b=kjFTxxuzw2ykYrdtu4BAdUo+LNLTVHVVvSJzgl8PHVLLnheq1SCGTZ8b4xxdoKqEOCnd
+	 QT7TuH/SHD6gwiFQWd9fVp5Nv3dN2GIK0n5TMR2v0w82PNSlzUWQJ8J/rjPIJ0nVvklFO
+	 tSSah9a97zx/Ik1tmD+0Gm4StmVJijVMfTkl5rRPmNEvnBwaDkmbXOMWhLQC8Pi/FmQut
+	 Ho5o/2TUNBGYU23VtFfPIrtRgtVEYyZGUjIWtZbtG914fV9jTFeORjJsg7+5CxMvGl1+n
+	 8efWn0h+pYKXr/jwFvwZZCFBPEz5bNDzVlojivAwM1C8EVM6XXibwG/NkOvNmdwEVpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lgChAYD6FN3HbiUVK+Kp+ST39KVVUnPwhjFDQR2X2xk=;
-	b=R0PbjdUER3M5/SfDzy2agAjpxu1brGRy5pll/xhkshYucT7Z9iOo3CCjJBzk85i+DZ3y
-	 yrbCg/FMEHetBP/Q8EdMgR3xAWq6mZlJYrVQZNL382FMBoFFOIhvvd2BQ81xa6M24RdLZ
-	 Pt+Dhh9c2hY5NVLNktT5JGdTBnisqFRzL2LMtC5zF4yJkHKlfHLDgF8ZROxyzFLHRhOF4
-	 4qs5h/9nRbwjA/kpu9K8mpfra88DYo7hAy3rrfZfdKyhdr10HjUKgg3lw8Zp3e9yQD75b
-	 TBq0Tw10/l1Vw7PrByukuxeq/X6FCT4PlD2fMw+F3ehEoEK9SU8WuVZ5qaiHVY/Osyg==
+	bh=cX1D024KrDH0htFX3/xTVa1G55/THYYBa7QNOkIX1Lk=;
+	b=bDx98vuk388lPr5hXi3c5nQFoCpNwTIW4M+37G8tyLWgi2i0Bu/7uw+c14i6jGbwF7YB
+	 IzPo6Jw/xFku8NRdkOPcxY0uOEQyE527XahMHT44zGXFBzocepkjuNUrqN0prt3TA9DQO
+	 ocL1LdqhQTnhD5S3g8NBgVc2Q9M7zXY2uX9fo9z/fSK/3dZehNPsjmq2I8LiJEmGMMRqA
+	 q6bOeLJK62s5Ry3RvB6QrRZ9wbxCBZxNwuaxMbXnM6yKHxo4QJEzzuYcKbE1lEhgoN+0w
+	 FtPjAS9/mJikI8VhAO1gwezz1NXHzHLvaw1wSN/6tm60EOZPXZQWI8qg+Qn0f1Z3C7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awwKv2gw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yDJ4fYQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B87606A31D;
-	Wed, 16 Dec 2026 17:43:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8484606A320;
+	Wed, 16 Dec 2026 17:43:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awwKv2gw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCA1F00936;
-	Wed, 16 Dec 2026 17:43:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yDJ4fYQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5141C1F00936;
+	Wed, 16 Dec 2026 17:43:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443030;
-	bh=lgChAYD6FN3HbiUVK+Kp+ST39KVVUnPwhjFDQR2X2xk=;
+	s=korg; t=1797443032;
+	bh=cX1D024KrDH0htFX3/xTVa1G55/THYYBa7QNOkIX1Lk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=awwKv2gwUhqyB22PXAljhkdwwbEQkZr/y6hL1WGPwPhwi5HvATnkc5jtuYNyBzbVH
-	 xm2ZCbbqPBcXkInDj2/Gb6ZkTCxXeCscByUWBqQq9OTVj1SKQUPO9xBkNweKt861Ci
-	 tfXsvYVKPM8qgL9UvH2acogd4vC45T9dCdTJuLDk=
+	b=yDJ4fYQM1XfGx7PdAuezY37JVJ/WqVj51XtRr9Ttg3S3IhsIxVfzE5wqXxnJJDkkj
+	 C62cksqJQIut9Zc3PW9ZO6+o5W2nr6kh4nrjlP6Sw8s8viB6ODArd/Jj0A8mUGz3mp
+	 69gCR3emF/ctUNWCp5/UqMBDMHhR6me0T9oWnwVI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Wenwu Hou <hwenwur@gmail.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 248/631] tracing/hwlat: Do the latency calculations in nanoseconds
-Date: Wed, 16 Dec 2026 15:47:04 +0100
-Message-ID: <20261216145300.713374012@linuxfoundation.org>
+Subject: [PATCH 6.6 249/631] ftrace: Use guard for match_records()
+Date: Wed, 16 Dec 2026 15:47:05 +0100
+Message-ID: <20261216145300.738097804@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,153 +73,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenwu Hou <hwenwur@gmail.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit 210bc23d47088f4962df85a807b05c5c8fc99215 ]
+[ Upstream commit 06294cf04500317c50b5b4c4c29440123cd15d48 ]
 
-tr->max_latency is expected to hold nanoseconds: tracing_max_lat_read()
-converts it with nsecs_to_usecs() to print the usecs documented in
-hwlat_detector.rst, and the other latency tracers store nanoseconds there
-too.
+The ftrace_lock is held for most of match_records() until the end of the
+function. Use guard to make error paths simpler.
 
-Do all the latency calculations in nanoseconds instead, and only convert
-the durations to microseconds when recording the hwlat event.
-
-This also makes the backward-clock error paths reachable.
-Previously, time_to_us() passed the delta through unsigned div_u64(),
-so a negative delta became a positive value after division. These
-error paths jumped to out without clearing trace_hwlat_callback_enabled.
-Fix this as well.
-
-Link: https://patch.msgid.link/20261116032156.3138060-1-hwenwur@gmail.com
-Fixes: e7c15cd8a1133 ("tracing: Added hardware latency tracer")
-Fixes: 7b2c86250122d ("tracing: Add NMI tracing in hwlat detector")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Link: https://lore.kernel.org/20241028071307.927146604@goodmis.org
+Signed-off-by: Steven Rostedt (Google) <rostedt@goodmis.org>
+Stable-dep-of: 4d0d96187340 ("tracing: Properly match strings that start with numbers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_hwlat.c | 41 +++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ kernel/trace/ftrace.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
-index bc437b6ce8969..d80816814c961 100644
---- a/kernel/trace/trace_hwlat.c
-+++ b/kernel/trace/trace_hwlat.c
-@@ -205,14 +205,12 @@ static int get_sample(void)
- 	time_type start, t1, t2, last_t2;
- 	s64 diff, outer_diff, total, last_total = 0;
- 	u64 sample = 0;
--	u64 sample_width = READ_ONCE(hwlat_data.sample_width);
-+	u64 sample_width = READ_ONCE(hwlat_data.sample_width) * NSEC_PER_USEC;
- 	u64 thresh = tracing_thresh;
- 	u64 outer_sample = 0;
--	int ret = -1;
-+	int ret = 0;
- 	unsigned int count = 0;
- 
--	do_div(thresh, NSEC_PER_USEC); /* modifies interval value */
--
- 	kdata->nmi_total_ts = 0;
- 	kdata->nmi_count = 0;
- 	/* Make sure NMIs see this first */
-@@ -231,28 +229,37 @@ static int get_sample(void)
- 
- 		if (time_u64(last_t2)) {
- 			/* Check the delta from outer loop (t2 to next t1) */
--			outer_diff = time_to_us(time_sub(t1, last_t2));
-+			outer_diff = time_sub(t1, last_t2);
- 			/* This shouldn't happen */
- 			if (outer_diff < 0) {
- 				hwlat_err(BANNER "time running backwards\n");
--				goto out;
-+				ret = -1;
-+				break;
- 			}
- 			if (outer_diff > outer_sample)
- 				outer_sample = outer_diff;
- 		}
- 		last_t2 = t2;
- 
--		total = time_to_us(time_sub(t2, start)); /* sample width */
-+		total = time_sub(t2, start); /* sample width */
- 
- 		/* Check for possible overflows */
- 		if (total < last_total) {
- 			hwlat_err("Time total overflowed\n");
-+			/* Keep ret == 0 to preserve any latencies already detected */
- 			break;
- 		}
- 		last_total = total;
- 
- 		/* This checks the inner loop (t1 to t2) */
--		diff = time_to_us(time_sub(t2, t1));     /* current diff */
-+		diff = time_sub(t2, t1);     /* current diff */
-+
-+		/* This shouldn't happen: time went backwards between t1 and t2 */
-+		if (diff < 0) {
-+			hwlat_err(BANNER "time running backwards\n");
-+			ret = -1;
-+			break;
-+		}
- 
- 		if (diff > thresh || outer_diff > thresh) {
- 			if (!count)
-@@ -260,12 +267,6 @@ static int get_sample(void)
- 			count++;
- 		}
- 
--		/* This shouldn't happen */
--		if (diff < 0) {
--			hwlat_err(BANNER "time running backwards\n");
--			goto out;
--		}
--
- 		if (diff > sample)
- 			sample = diff; /* only want highest value */
- 
-@@ -275,10 +276,11 @@ static int get_sample(void)
- 	trace_hwlat_callback_enabled = false;
- 	barrier(); /* Make sure nmi_total_ts is no longer updated */
- 
--	ret = 0;
-+	if (ret)
-+		return ret;
- 
- 	/* If we exceed the threshold value, we have found a hardware latency */
--	if (sample > thresh || outer_sample > thresh) {
-+	if (count) {
- 		u64 latency;
- 
- 		ret = 1;
-@@ -288,8 +290,8 @@ static int get_sample(void)
- 			do_div(kdata->nmi_total_ts, NSEC_PER_USEC);
- 
- 		s.seqnum = atomic64_inc_return(&hwlat_data.count);
--		s.duration = sample;
--		s.outer_duration = outer_sample;
-+		s.duration = time_to_us(sample);
-+		s.outer_duration = time_to_us(outer_sample);
- 		s.nmi_total_ts = kdata->nmi_total_ts;
- 		s.nmi_count = kdata->nmi_count;
- 		s.count = count;
-@@ -303,8 +305,6 @@ static int get_sample(void)
- 			latency_fsnotify(tr);
- 		}
+diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+index 8e19da45cf5a9..4fdfa321e1d0c 100644
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -4359,15 +4359,13 @@ match_records(struct ftrace_hash *hash, char *func, int len, char *mod)
+ 		mod_g.len = strlen(mod_g.search);
  	}
--
--out:
- 	return ret;
+ 
+-	mutex_lock(&ftrace_lock);
++	guard(mutex)(&ftrace_lock);
+ 
+ 	if (unlikely(ftrace_disabled))
+-		goto out_unlock;
++		return 0;
+ 
+-	if (func_g.type == MATCH_INDEX) {
+-		found = add_rec_by_index(hash, &func_g, clear_filter);
+-		goto out_unlock;
+-	}
++	if (func_g.type == MATCH_INDEX)
++		return add_rec_by_index(hash, &func_g, clear_filter);
+ 
+ 	do_for_each_ftrace_rec(pg, rec) {
+ 
+@@ -4376,16 +4374,12 @@ match_records(struct ftrace_hash *hash, char *func, int len, char *mod)
+ 
+ 		if (ftrace_match_record(rec, &func_g, mod_match, exclude_mod)) {
+ 			ret = enter_record(hash, rec, clear_filter);
+-			if (ret < 0) {
+-				found = ret;
+-				goto out_unlock;
+-			}
++			if (ret < 0)
++				return ret;
+ 			found = 1;
+ 		}
+ 		cond_resched();
+ 	} while_for_each_ftrace_rec();
+- out_unlock:
+-	mutex_unlock(&ftrace_lock);
+ 
+ 	return found;
  }
- 
-@@ -840,7 +840,6 @@ static int hwlat_tracer_init(struct trace_array *tr)
- 	tr->max_latency = 0;
- 	save_tracing_thresh = tracing_thresh;
- 
--	/* tracing_thresh is in nsecs, we speak in usecs */
- 	if (!tracing_thresh)
- 		tracing_thresh = last_tracing_thresh;
- 
 -- 
 2.53.0
 
