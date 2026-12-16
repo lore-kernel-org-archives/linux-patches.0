@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442974;
-	b=hpCh+EmVeoMOYov39t0V7SkoU9meHpA7uKWwDLXtqbhIX5pKzXqGbRBj7SeRvt8DM0bU
-	 PhhGaj2OCPXJUJCw65lb9JXpElSUoyhvvQkaTZR8GA+e31D/9J7uD52kje9quFz4hjGpO
-	 1wFH6H+VqcrE8/wJ4MH11IB1I4dZht/hXADY1b1+kB0m8THtHiH31/yh50o4Yg2TNtjlm
-	 GZ7iW1v+kTpA9y0V/IJHtngFuCVq1rLk/9bBKxY5Y1x/Gz8Rtn0dIBxm2MW6YvMUVus4B
-	 9/zevQJKPtmhroV7+RiFxTAgm+u/0xTD+kNMc+YTzu3XV80+WYdz/pQVV2c8dQyL9xw==
+	t=1797442977;
+	b=XHv6icon4QgRAGBYnI8PhrOzFKFBANeftL+cbHEJ1oWNREWLLFpodExV2In1agIIsxYv
+	 Hx7SBMiYynHn42rkwI94D7Lu/0bLCRaarxfahj3t9hHg/RzNlIeZZlxDmgoy6eyRib+Rc
+	 lc6jcDoiQ5lkmeFlR8Bf1Ijwn4/+jEy/4VBM7yPffgFsT42g/y0g6+VYDlVm8jroXXmIG
+	 uASLF6m0sGmF/I6F/lWQ/SbfCBoYcJ29KEPkd+4mxRqZSKVcATs+Y9ph9QXrgwiQIzdFj
+	 eO32vQn2Xc7Q8BMYlb1JC2s0vPRsbv8TpncB6I9kEn944vkTog/2kV3yuBYa/etUgWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xwrfqh9jS2k68yf1+iwUQAu7go1vn7OsEJ2eVvGhhtU=;
-	b=eaBlup5exO7lKDbGF6cuuG7Irgf1GOdc1nvmylef9X9/YBos+6+sd0x6OALWBmmWH3kV
-	 EzvPxmPS/Krhh5IAgwggJtf0413U1SSxtZToIVkItXJ3WQaMBiGIHttpLR1g2UhHGvxQT
-	 vGnh/PkoKkpMq+FLqzg/b7rwj8zh1dFM1BOSMkaDEcW/dJVNCCPHcvFxSIP67c92XsD2H
-	 iSBVcJF63dM2tM4zizlHa054zzIAb9GV8WkjeGxKvDn2QJOkPYj/GCAG5+LmxVWkiQs3w
-	 wrO6i2L/AbUcix1BjDC9KRFZwyhO88kSzmW4WacyPLIkHuqfzGAKDWHeBqCiKjbXv9w==
+	bh=vW6jdqXf1plHwsl2odZd3h5udmkDuEE9dg429VAKYOY=;
+	b=10r2eX2Jqp7g4T02ZCmtPH9s0FlJOX4l7/+jxfeJx87wcHISRsU5QaiKayKrmcgoWQLp
+	 0VNt2JVK1yn01XnzwnPDF+4r6PgUoB8yCmT+iGKXByZ3r3nZpmBfljr+eYV971Yc9EZks
+	 HH+WRD49mh+9UAX9QWVMyAlViXVWFU9Pj6RJDwt/+PNtBpa81DYzV4rXmrEpcqUaZWFMK
+	 i5/hcKhEvs73DaZPYqYf8YpYCSRGo2pdOsvbc5K7dHwMWWaYkg9ZuxaM1qtggZ5ZhY+qv
+	 qh24Uv4BhYHGFnsoWN9S9G+04/ITbhwh4xBkRnJB/+3PEt05WMe5qRG20Uaks9V85yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+P2bJr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljbF7PXy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAA9606A33A;
-	Wed, 16 Dec 2026 17:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AE4606A33B;
+	Wed, 16 Dec 2026 17:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+P2bJr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D6F1F00936;
-	Wed, 16 Dec 2026 17:42:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljbF7PXy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117C81F00936;
+	Wed, 16 Dec 2026 17:42:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442973;
-	bh=xwrfqh9jS2k68yf1+iwUQAu7go1vn7OsEJ2eVvGhhtU=;
+	s=korg; t=1797442976;
+	bh=vW6jdqXf1plHwsl2odZd3h5udmkDuEE9dg429VAKYOY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wS+P2bJrf7A+4refv8jlIL39vI8b3AuCdT1FfjqtCZVEPnxgg1S8FVTxl4lzmfTCu
-	 vNHBoK5YW2b3So0kcb3LwK+FSb3jpyi6kCTSUkt5AHzdiffctvpuhNNxXDMVvX50a0
-	 nTepwhsCe89qO42UjyeFoe8u+4plmIakczmNelTc=
+	b=ljbF7PXy4d4LylWxphkKAQipeHDeuK+aeJBxllbshVO7c7Wk+0SQfmXwQhSSIQDFl
+	 C+07gPswp9bNyipIWpzLlnB7rGHJswQrwBqX0A5xr41nWSGNPLGtz8A5jrag3AGeVb
+	 5zsx9cMm6RT/pnuTiJxIeANMopbtTwL2SzC+b6gw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Evgeny Ostrovsky <evostrov@amazon.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 200/631] ipvs: update flags and seqs in backup server under lock
-Date: Wed, 16 Dec 2026 15:46:16 +0100
-Message-ID: <20261216145259.455799106@linuxfoundation.org>
+Subject: [PATCH 6.6 227/631] net: ena: avoid double-counting TX DMA mappings on failure
+Date: Wed, 16 Dec 2026 15:46:43 +0100
+Message-ID: <20261216145300.169432813@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,68 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julian Anastasov <ja@ssi.bg>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
+[ Upstream commit 6e9764591bcc34705d1c7bb13b31b7e161db4110 ]
 
-Sashiko reports that we modify the conn flags and seq values in
-the backup server without holding cp->lock. The same is true for
-other fields such as state, old_state and timeout which are
-modified by protocols under lock.
+ena_tx_map_skb() increments tx_info->num_of_bufs after each successful
+DMA mapping. If a later fragment mapping fails, the error path adds the
+fragment index to this count before calling ena_unmap_tx_buff(). This
+can cause DMA unmapping of buffers that were never mapped and
+out-of-bounds access to the buffer array.
 
-Extend the locked region in ip_vs_proc_conn() to update the
-fields atomically.
+Remove the extra increment so that cleanup uses only the number of
+successfully mapped buffers.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Discovered by comparing the in-tree ENA driver with Amazon's standalone
+ENA driver.
+
+Fixes: 38005ca816a7 ("net: ena: add functions for handling Low Latency Queues in ena_netdev")
+Co-developed-by: Evgeny Ostrovsky <evostrov@amazon.com>
+Signed-off-by: Evgeny Ostrovsky <evostrov@amazon.com>
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261115114233.2307630-2-thnkslprpt@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/amazon/ena/ena_netdev.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
-index ae5c4b88cb089..301c9adc5addd 100644
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -868,6 +868,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 			    unsigned long timeout, __u32 fwmark,
- 			    struct ip_vs_sync_conn_options *opt)
- {
-+	struct ip_vs_conn *cp_new = NULL;
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_conn *cp;
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 94937bf5d4f48..19b1c47468a84 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -2568,7 +2568,6 @@ static int ena_tx_map_skb(struct ena_ring *tx_ring,
  
-@@ -928,9 +929,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
- 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
- 		cp->flags = flags;
--		spin_unlock_bh(&cp->lock);
--		if (!dest)
--			ip_vs_try_bind_dest(cp);
- 	} else {
- 		/*
- 		 * Find the appropriate destination for the connection.
-@@ -957,6 +955,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		}
- 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
- 			kfree(param->pe_data);
-+		cp_new = cp;
-+		spin_lock_bh(&cp->lock);
- 	}
+ 	tx_info->skb = NULL;
  
- 	if (opt) {
-@@ -988,6 +988,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		else
- 			cp->timeout = (3*60*HZ);
- 	}
-+	spin_unlock_bh(&cp->lock);
-+	if (!dest && !cp_new)
-+		ip_vs_try_bind_dest(cp);
- 	ip_vs_conn_put(cp);
- }
+-	tx_info->num_of_bufs += i;
+ 	ena_unmap_tx_buff(tx_ring, tx_info);
  
+ 	return -EINVAL;
 -- 
 2.53.0
 
