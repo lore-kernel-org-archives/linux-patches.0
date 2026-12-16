@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439476;
-	b=atZzJ2VBmHwqXVFFGTmYR296XvuvrLQ4ArDqD3ARXeiNCZEim520+TfBgfkiH2SzFZYF
-	 vu56y6BEA63OsmiqHX6R6GvQEUWeRfGwpGHY2bF4GZ3WdPTxBnqidL06ujTInSKkfWXZe
-	 5NapbTB6gWCk9u+93TjAKXF2NUvkZQ+UQRdiBcbxagxXHqiijU/EyOJV7Ktrr9yyJvmb5
-	 OawH0SxIDgVGlltI0vvrFQsGr0yaUMCbqR6HSLoVacbmgc6MD2e9WdioLqFVH8mvh0WwS
-	 bC2vhIG+SUXeuAottmrSVy3uQR1ySIjL+smU96uKFBGWARMtEWYR9WhgNGAeykKc4Yg==
+	t=1797439479;
+	b=IJi8J1/6D+KfG1BsXOePNKMDI797Zie9dMj7XeF5RWfnzDjSSeknpJCHmJy/dAkdcEIX
+	 cocvnAsJPJcc/gYm4hdyVwl/WsJBNhoSf936+AUpaofg7tCwnWpuUpGMn6/nmM1DTJozT
+	 UoHndcPHmTvRLG3kJG4XDl4qByW5mXziqH2VnJrOqAuloJ0IKTswAx6EEisg0fejX/OwA
+	 BgP2Zz6VOGoYqq5TWV0iwyl0Hl53G5TM/4yO7S/L7ypoqDlaeyinwPMeenmhL1mAS4vkw
+	 f8e759qGc1oU1Fs1PGocATUXSDfI4DslqIlABqEyWxpDmBbU8ujH1drVUWlHmRV0wDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OhZxiOwYoJ9dkjR9GHMUnebB9E8c8TKHk/G3VZq492o=;
-	b=19thdWWQ/rP8SejZjEgI10iuc4UvLfsn8/YzYb1DDy/y4EB0BoyzswRvZFhM3hiP8Y7M
-	 nXFnkFGdQMaU/kLm8+jNWA4MFDAoGKKYAuRUU1OH4jT4xwsQcumNyVp+0lGAQiHWmeI0Q
-	 2Us2PDA5WDGsJOKKrGtVhUX057+UhTJqhSIaFgZfCPQrfdx6BAqpgF+JL/9ukYCdcr+0H
-	 1t6nllK+BUj+LDhqLbRiyEI4rwV7Xdk295IOVQuaFP1VQ2ScX3U4+vNnyVT0mfclWKyeL
-	 bfYkCMwUqaJN95eTF5dk1D2QSx4NugLCiZP3/RdhRwnYg/n10Ke1uv294dYyGzwPcJg==
+	bh=2Do8fBmWvzNWk0ge0TAh90BS28IOwZ413DUqfU5m9eE=;
+	b=VrbJ/LnvLCgNJscJx/Zw3x6EidlHuydtJz/o4g6KnBzC5uZS0CH0DkCYVvC0MgR8JNf8
+	 +tjNcVOsw3FtBO4o5L3xtFmnBSsGQ2PsgD+B24Pq+P1WI4TtqvNxUQ5d2gwyqgXQTHpm4
+	 a5xozLiQsULPND4W9L/lhfnkWU3IVHTPvGmlu9xedt7/ogaRV+ochUmNakDDLaVJtAvxY
+	 BY+RFDydvQn/7cUUD48b1fENM/ABLkFKJoh46l9zWiXM15p1ifO+PmH9SCPTzFTHYOXKd
+	 Xz2Of/IsVNH3ZD4LjM0Y276vN9Ovx+t1IWvIUcfqdOO7yGIANDUQ+nSQfEn98XMlj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qM+CcDGy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TFAUwnG+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A518606A321;
-	Wed, 16 Dec 2026 16:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF51F606A31D;
+	Wed, 16 Dec 2026 16:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qM+CcDGy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2481F01565;
-	Wed, 16 Dec 2026 16:44:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TFAUwnG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3752A1F00936;
+	Wed, 16 Dec 2026 16:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439476;
-	bh=OhZxiOwYoJ9dkjR9GHMUnebB9E8c8TKHk/G3VZq492o=;
+	s=korg; t=1797439478;
+	bh=2Do8fBmWvzNWk0ge0TAh90BS28IOwZ413DUqfU5m9eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qM+CcDGyaUNRW0uM9nj8RWnJUyEmHHVZ86wZwrlLqGE+eWkGc+V4/5fS/5lJJ2h/H
-	 fQELupQEO74Ju5SFo+ajEJWsvuJ+uW3HAmNXIJYnJeb6evbXilPmUHwmYqlTxo1y5w
-	 RlmSIxfN7MggpYkaJU2pgtevdq+CblJNr4jf2OQ4=
+	b=TFAUwnG+VzQFJ02jDPUgErH3j7l4fwGMlGz258jcu5PcFTqT9uB0t4iIA7EL9xeOv
+	 A29hw1+xfHu9cXIAWCq7JbMhwE1lnF+fDhGEwGp/s7s6EbVw4j/3CMYfdZvGLlOCPo
+	 w9K18jFMruNOJ89JYOJJJIBWDZThDEm0nA8YNuR8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	"Harry Yoo (Meta)" <harry@kernel.org>
-Subject: [PATCH 6.18 709/986] mm/slab: dont queue the page cache work under krcp->lock
-Date: Wed, 16 Dec 2026 15:49:28 +0100
-Message-ID: <20261216145345.904068088@linuxfoundation.org>
+	"Harry Yoo (Meta)" <harry@kernel.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Hao Li <hao.li@linux.dev>
+Subject: [PATCH 6.18 710/986] mm/slab: restore the rcutree. prefix of the kvfree_rcu parameters
+Date: Wed, 16 Dec 2026 15:49:29 +0100
+Message-ID: <20261216145345.928042192@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,77 +71,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-commit 0983f88e2d6d734dc35cd9ba4f4c3b4082555024 upstream.
+commit 2197ea27ed0ff25cb294a3e6656ae6e0a23c8efd upstream.
 
-Commit 56292e8609e3 ("rcu/tree: Defer kvfree_rcu() allocation to a
-clean context") deferred page allocations to a workqueue. To avoid
-deadlocks with the scheduler, it used hrtimer to queue the work instead
-of queueing it directly.
+The move of kvfree_rcu() to mm/slab_common.c dropped the "rcutree."
+MODULE_PARAM_PREFIX, so rcu_min_cached_objs and
+rcu_delay_page_cache_fill_msec became slab_common.* and the documented
+rcutree.* names are silently ignored.  Restore the prefix; the
+slab_common.* names, never documented, stop working.
 
-Commit d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory
-pressure") later added a backoff mechanism under memory pressure, but
-did not consider that queue_delayed_work() with delay = 0 immediately
-queues the work and introduced the deadlock commit 56292e8609e3 tried to
-avoid.
-
-run_page_cache_worker() runs under krcp->lock, from kvfree_call_rcu()
-callers that may hold more, such as set_cpus_allowed_force() under
-pi_lock, so it kicks the refill work from an hrtimer. Under memory
-pressure it instead queues the work with a delay of
-rcutree.rcu_delay_page_cache_fill_msec, which may be 0, and a zero delay
-queues it at once, taking pool->lock under krcp->lock.
-
-With the delay set to 0, calling kvfree_rcu() on vmalloc memory under
-pi_lock after a drop_caches makes lockdep report:
-
-  Chain exists of:
-    &pool->lock --> &p->pi_lock --> krc.lock
-
-A zero delay also defeats the backoff, which is there to defer the
-refill under memory pressure.  Clamp the delay to [1:100000] ms, so that
-queue_delayed_work() always arms a timer, and update the documented
-range.
-
-Fixes: d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory pressure")
+Fixes: bbe658d65802 ("mm/slab: Move kvfree_rcu() into SLAB")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Link: https://patch.msgid.link/20261120083707.296481-2-zhanxusheng1024@gmail.com
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Hao Li <hao.li@linux.dev>
+Link: https://patch.msgid.link/20261120083707.296481-1-zhanxusheng1024@gmail.com
 Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/admin-guide/kernel-parameters.txt |    2 +-
- mm/slab_common.c                                |    6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ mm/slab_common.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -5632,7 +5632,7 @@ Kernel parameters
- 	rcutree.rcu_delay_page_cache_fill_msec= [KNL]
- 			Set the page-cache refill delay (in milliseconds)
- 			in response to low-memory conditions.  The range
--			of permitted values is in the range 0:100000.
-+			of permitted values is in the range 1:100000.
- 
- 	rcutree.rcu_divisor= [KNL]
- 			Set the shift-right count to use to compute
 --- a/mm/slab_common.c
 +++ b/mm/slab_common.c
-@@ -2252,12 +2252,12 @@ void __init kvfree_rcu_init(void)
- 			WQ_UNBOUND | WQ_MEM_RECLAIM, 0);
- 	WARN_ON(!rcu_reclaim_wq);
+@@ -1358,6 +1358,10 @@ void __init kvfree_rcu_init(void)
  
--	/* Clamp it to [0:100] seconds interval. */
--	if (rcu_delay_page_cache_fill_msec < 0 ||
-+	/* Clamp it to [1:100000] milliseconds interval. */
-+	if (rcu_delay_page_cache_fill_msec < 1 ||
- 		rcu_delay_page_cache_fill_msec > 100 * MSEC_PER_SEC) {
+ #else /* CONFIG_KVFREE_RCU_BATCHED */
  
- 		rcu_delay_page_cache_fill_msec =
--			clamp(rcu_delay_page_cache_fill_msec, 0,
-+			clamp(rcu_delay_page_cache_fill_msec, 1,
- 				(int) (100 * MSEC_PER_SEC));
- 
- 		pr_info("Adjusting rcutree.rcu_delay_page_cache_fill_msec to %d ms.\n",
++/* Keep the prefix inherited from RCU */
++#undef MODULE_PARAM_PREFIX
++#define MODULE_PARAM_PREFIX "rcutree."
++
+ /*
+  * This rcu parameter is runtime-read-only. It reflects
+  * a minimum allowed number of objects which can be cached
 
 
