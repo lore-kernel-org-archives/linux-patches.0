@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440833;
-	b=nKDvMDX+FS5+XUQzykoRGjTJHsSiloQTzcTCJ+HR3VdMcccfQkno6W3WU0VfUQNhBO3Z
-	 L3P3z5yyhmTKp3J5+6Sd195LMcN/ZS+pYxTbePArF4mPgW/mZMPG+4DkQEfz73Pd3iCDU
-	 xhhDGgTIRSbFheNiqrVBRJTVnhzlPTS5l0xwZ/SFHMrpGF5pDmzSMhoXnBhF8BrU1Rhww
-	 1KNuMGktrOuCqux4frCYwVi3nC0XuiEyFDhK27riKvKgRs/e7U7xjVa4w05xaOHN8b98T
-	 V/cfDIfSl78gtGfvY+/e0cjNOrUDYChPydreHySbJPXADM3aghXVQ+7/cDIbT6SWH0Q==
+	t=1797440836;
+	b=BjgnmsQqndbFCvlQFQmsN5yjro0ktb62l5dVMEONHGUq57nw9BBdWnjUv4DrxfhqFe5V
+	 xMrUH0xt1bsiEKs8JJMDoSVjN1/5TzNngdLFPbAuHfNdxNiXVlOsy8kJ3K8XHBvo9ZEuw
+	 2LaRru/IyKM3jPGeNaKCBig0n9mM+UNY5km2JFuhjBYG0uGRMUmOPSJQFPRYSTj6sZr1/
+	 QXXPUGlkf2FnkhnBUzum7edgVT6O9RU9vFrXn/e4deYfPFlIUPZN+9yioXV+2BXfbCzxU
+	 mFSBSHQEBXDg5pjgl+FFhIyEGiofc7Nv0CgqXFgV8K2wahy3qa8dUZ5X6b8NHBxGlcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T3zjECZ+I3cXxUtSQDLZVKtVYD0vNimnMQC7SyQxodE=;
-	b=kDpfYjZBVXGe1bdttFp4bMfqDakcGi6Pu/hCLVh69WM3Hd+TxGqKpCAcNbsbh9rRgiDM
-	 c7UiuTv6bUOvFcgHxsJW/HQm3UFfMazeEnQL8H+Hy3kFGt2ldtvYwT8BfdAZ9bulcYyS1
-	 Mb4MDWiXQ38goiYJZsZCZFOVB0KCEF5qW+nz06IA3cRBXbdsWahkU41xNT3fycqTxcukj
-	 awDW3k1/trcjjGup72id/tFTQUxlnk/5pj4efzGIKzIZhsyXulrYrGlEInRWvQ8tyYu7S
-	 MoOGxk6oEdc4gawTe23jFAOBux1UCbO5vDueHNs9dkiBBHNEAAm80+ZBBPwcvjYQWjg==
+	bh=n81CGH5oZeCptbByfSIzr0eIk153OoJZ5OpbOedGofg=;
+	b=mljc2ym75Tk9jfgW35PLlSN/Tse3BYgP1u5wvAavFCF70cpXNTbmmGKEzYwQoopVwMmX
+	 nNsi0eBv36deAGReB4tkHrQYwwhfuUM5oOYTeC2+tny/BHVqoTnSoULZEd5ZkQ1ZMBsjF
+	 OMxmhcQlo5TpoTUSX0GVOWYC+EzYEtm8UxcTOqUA4u7uMcCx5BPXRUT2PDk4Ei+K5VeWv
+	 IRuzxbAeoRYdrVNJhSlPX4W9vjibNxQhAet2AiOmGqJE/To1f/BIzT7Vnia+mj2a2rj3n
+	 kZjDJR8oxyRpQqlCy8ir4mw7bWOrb1pzmTSI1+gZHWgoCLXRUTFK9Ty0l15YYGz7Usw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PAJDiV20;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KwNfnOcT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864FC606A31D;
-	Wed, 16 Dec 2026 17:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F10606A321;
+	Wed, 16 Dec 2026 17:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PAJDiV20
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69B21F00936;
-	Wed, 16 Dec 2026 17:07:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KwNfnOcT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A720F1F01562;
+	Wed, 16 Dec 2026 17:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440833;
-	bh=T3zjECZ+I3cXxUtSQDLZVKtVYD0vNimnMQC7SyQxodE=;
+	s=korg; t=1797440836;
+	bh=n81CGH5oZeCptbByfSIzr0eIk153OoJZ5OpbOedGofg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PAJDiV20ZPjsEKhzPj69NZjttMKrNT8vbdwaV6I8ebebERjUGnGQG8rokbYxEZxZO
-	 /o/+dlHKD93Ts+bUehdnLvwUBO3YBfzAm/Dzjxkzdn/9Z8vAmOgl1JNf33tKuyG/sw
-	 VjgIfF4DjG3hxSE4h5ZZF/TL8Kbswk8d8VAD2plo=
+	b=KwNfnOcTnm7PsE2P9GKXg+O9yrROaAcLGjG/1a7YkM85y0DOAxXlDYCO8gbHDh3iB
+	 SR2RwXZs2h6QW9sZVUEdf7CibKpG7Toi+5pZGaWXELec5CfUXCmtKg8aBXmKq2BLho
+	 YbW8Sw0yG8yKsAH19+w5WLimHu079wtrgGxt62G8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoxiang Li <haoxiang_li2024@163.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 182/747] tipc: fix memory leak on error path in tipc_mcast_xmit()
-Date: Wed, 16 Dec 2026 15:44:12 +0100
-Message-ID: <20261216145310.622679739@linuxfoundation.org>
+Subject: [PATCH 6.12 209/747] RDMA/mlx4: Fix stale umem and MTT state after rereg_mr failures
+Date: Wed, 16 Dec 2026 15:44:39 +0100
+Message-ID: <20261216145311.456296397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,45 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit 79356be1f0a4eec8912e22472257381332328db5 ]
+[ Upstream commit a7ff66ebcb81abf65967513cc51788e5bdb32a92 ]
 
-If tipc_mcast_send_sync() fails to send a SYN message,
-tipc_mcast_xmit() returns without freeing the SKBs in the
-local queue.
+During rereg_mr, the umem is released in various failure cases
+but mmr->umem was left pointing to a freed umem, so it could end
+up getting double-freed when the MR is finally deregistered, or
+cause a UAF in ib_umem_check_rereg() if another rereg_mr attempt
+is made.
 
-This issue was found through code inspection.
+Fix this by setting mmr->umem to NULL after ib_umem_release().
 
-Fix this by freeing the local queue before returning from
-tipc_mcast_xmit().
+Additionally, when mlx4_mr_rereg_mem_write() fails, mtt.order is
+left set but with an invalid offset, so during dereg,
+mlx4_mtt_cleanup() ends up freeing an MTT range that was never
+allocated. Fix this by resetting mtt.order to -1 in that path.
 
-Fixes: dca4a17d24ee ("tipc: fix potential hanging after b/rcast changing")
-Co-developed-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261207031024.18775-1-tung.quang.nguyen@est.tech
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 9376932d0c26 ("IB/mlx4_ib: Add support for user MR re-registration")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Link: https://patch.msgid.link/20261029132740.1169950-1-jmoroni@google.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/bcast.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/infiniband/hw/mlx4/mr.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/tipc/bcast.c b/net/tipc/bcast.c
-index 4ae097cfcd2dc..74d92a77efad9 100644
---- a/net/tipc/bcast.c
-+++ b/net/tipc/bcast.c
-@@ -424,8 +424,9 @@ int tipc_mcast_xmit(struct net *net, struct sk_buff_head *pkts,
- 		tipc_sk_mcast_rcv(net, &localq, &inputq);
+diff --git a/drivers/infiniband/hw/mlx4/mr.c b/drivers/infiniband/hw/mlx4/mr.c
+index 1f2f924b5c30e..c8db4365269ae 100644
+--- a/drivers/infiniband/hw/mlx4/mr.c
++++ b/drivers/infiniband/hw/mlx4/mr.c
+@@ -526,6 +526,8 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 					      *pmpt_entry);
+ 		if (err) {
+ 			ib_umem_release(mmr->umem);
++			mmr->mmr.mtt.order = -1;
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
+ 		mmr->mmr.iova       = virt_addr;
+@@ -535,6 +537,7 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 		if (err) {
+ 			mlx4_mr_rereg_mem_cleanup(dev->dev, &mmr->mmr);
+ 			ib_umem_release(mmr->umem);
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
  	}
- exit:
--	/* This queue should normally be empty by now */
-+	/* These queues should normally be empty by now */
- 	__skb_queue_purge(pkts);
-+	__skb_queue_purge(&localq);
- 	return rc;
- }
- 
 -- 
 2.53.0
 
