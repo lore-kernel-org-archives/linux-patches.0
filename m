@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445126;
-	b=tYRomR3z1pup9JDJd9AxEMc6dikYRprlwPyRFUDtyUlRVlYV+BeeT3LGK6sucYo8h1tH
-	 UdMFYdRrgm0nASxPg1A4U+ysHg4ZEKM9eg3F70z5PSmxM7x46oUoejsgGKJposU31ztmh
-	 QzERx7XZvgChbFhrMl1MC1voRywRvNZuaAW9ZExdFI0hy29QWQdm/Jjhvj60bnCww+DL/
-	 HvkY5nDsbFZbvjbStf+E6ZwWdBsXFyW/HlQxGxDYTXLOvERy10SN/4bLcNuTypFVtjAfx
-	 10xShvjtcFWnyy0WVffL4vJTfMt159BJoUeMGlpHdJGwirZDwKV4s2+NGJlVH5+0kuA==
+	t=1797445129;
+	b=AsOmV3dr+AMfe6ImLkjNhlkpDA/VBOK0xo2JeoZGhrNULyp/Fpi1sHCrOK+QsSA/POaR
+	 +2rpMXd8h1ApTrRTttdnrWApO2f1kscti1VyCk9lPxVy6hW6t2mi5Vbx2S1nCG+LFYrxg
+	 nLq+wo46Lg4IyVIY+uw03zn0uYRSbF1Zw1cIVHefm33elSXx/8ldPB2K3Ko7v6+erf8ss
+	 f9gdVfPB2vF0oY+AgOEV2HXL15h4fEIIAak5iVP57PW6N8Q9Cx21qJTD9dkHw059q4S9Q
+	 PNrQ/9JqtovqeEStcOoDdzcfKDNPMh/HP1HTAey8iUICX0vO4IS84DiFWVJu/OPLpSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l/RLU8NB/prJNwfDKaLifXg4GloivzaXjaKqStAIbVc=;
-	b=G21tK9fsq5ALPeqeXXIpJxnKwQUtXSCkowlcYwRd+hHzrXWV0jwpDR3KXqvR4VvrmDW6
-	 dux0uyB5bqnHp5nWYm5dyA9dDD+HIAcPliaimEGZagLUHbvCQ0dr67hxb04mevSBHpZIl
-	 ro0osAC53dh5inLU1YV1V/ySOB+UnquRf/Nh067FU0YfFETHYvY+sHUXTKmbnZqjjAUeq
-	 FyHOwYAZhHKBPNlbNHrjx5nRYe7ZMzxVvrYJ/YoV33eL3vlinWVlcc7bxo1foy43xrwPj
-	 TC8nUvcI0Dp47vf2KUWcn7NBK/3E0nv2brYB9zWjOI+SZvkSYS8Wh4tbSsgb+q30CpQ==
+	bh=uCmu+XxPmToC2sE5X0c0+GgGdenjpIbZ+ytG0nZizzE=;
+	b=aTe0zU3kEoJTAM/XIndPjvVFU0O5HWfeQiXOfXplMLaH3YmEYokb35GhItHhGnvUvRvJ
+	 FOT5FlbniS6pEQbz/lVwa8g9j7Mqg8GfgkFsbdr2q2OioinITx9A3JFTCQL18pBvqDd7w
+	 wxh1JyrcX3OOpx3YSmkfXGW2vzb1tFxxzYjF4uKvZlneZEiTtnXYLCq7FFDF9WKtyB/YJ
+	 2zFxJrsY+Ii+rDzs2B2q5S3rmYpl+714alcjYCyQUWu9I0kcGYD2wmpOyb5xUoG75SKCO
+	 zeaE0BYJ5qV4KtxZSp9jdWKVuiID5wKrzn4LsqNiR7OETWqu+lzPqyA474ePDG/UOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQOSF2nf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdwQ6L7X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E5F606A31D;
-	Wed, 16 Dec 2026 18:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5757606A31D;
+	Wed, 16 Dec 2026 18:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pQOSF2nf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F6F81F00936;
-	Wed, 16 Dec 2026 18:18:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdwQ6L7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5011F00936;
+	Wed, 16 Dec 2026 18:18:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445126;
-	bh=l/RLU8NB/prJNwfDKaLifXg4GloivzaXjaKqStAIbVc=;
+	s=korg; t=1797445129;
+	bh=uCmu+XxPmToC2sE5X0c0+GgGdenjpIbZ+ytG0nZizzE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pQOSF2nfFQsAXZRcK8NQsybuOybwI1ysEiq79qrGWd8y8UsvBG7bUGHBrVY3BL462
-	 mAuG5sWKIk5YR1OwS01H0kakoAij87AfcbCttKm3XZ8YK29HMV/jNKni6qDFfIiLKU
-	 wCctNceCAL16qvMWkteIekY7leChqRzfqEKXNdiw=
+	b=JdwQ6L7Xdt4ZD+C4C4QW+I8x9SfR5aGNCYDBfuDulYuL6FuZemiQVZkzjibqSZxl4
+	 fIuBoKBfEMZu8aXu/TaRW7i44Al6sO4akrlHgvmGQ8ZIx3KCPY5JSkERg/PbTcGzZG
+	 yjKRlXmhOR7aMsFddGVxEO8Dh2B+1lde8YlLdpto=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
+	Fei Shao <fshao@chromium.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
 	CK Hu <ck.hu@mediatek.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 348/540] drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
-Date: Wed, 16 Dec 2026 15:50:05 +0100
-Message-ID: <20261216145255.940400975@linuxfoundation.org>
+Subject: [PATCH 6.1 349/540] drm/mediatek: Validate gamma_lut size
+Date: Wed, 16 Dec 2026 15:50:06 +0100
+Message-ID: <20261216145255.966981717@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,36 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Fei Shao <fshao@chromium.org>
 
-[ Upstream commit 1685620b70ec7a25b16602ae75faa2f1cd6c1760 ]
+[ Upstream commit 55852b30d5f76746cca7a183d237f2219d91e1a3 ]
 
-Just like mt2701, MediaTek mt8167 does not require an ARM supervisor mode
-call to toggle HDMI output.
+The DRM core checks that a gamma_lut blob is aligned to
+sizeof(struct drm_color_lut) and at most GAMMA_LUT_SIZE entries, so
+shorter blobs still reach the driver. mtk_aal_gamma_set() and
+mtk_gamma_set() read up to the fixed hardware LUT size, which is an OOB
+read when the blob is shorter.
 
-Fixes: 511cf7d12331 ("drm/mediatek: hdmi: Add MT8167 configuration")
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+Add mtk_crtc_atomic_check() and reject gamma_lut if its entry count does
+not match crtc->gamma_size.
+
+Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
+Signed-off-by: Fei Shao <fshao@chromium.org>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-6-l.scorcia@gmail.com/
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261106103932.1219696-1-fshao@chromium.org/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-[ sashal: Adjusted the patch context to match the existing MT8167 configuration field order. ]
+[ sashal: Changed the callback parameter from struct drm_atomic_commit * to struct drm_atomic_state *. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_hdmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/mediatek/mtk_drm_crtc.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-index 6e9c4502f7802..7997ce0ba763f 100644
---- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
-@@ -1800,6 +1800,7 @@ static const struct mtk_hdmi_conf mtk_hdmi_conf_mt2701 = {
- };
+diff --git a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
+index 8e72b3bb51eb9..91e2583a9b70a 100644
+--- a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
+@@ -757,6 +757,17 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	mtk_crtc->enabled = false;
+ }
  
- static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8167 = {
-+	.tz_disabled = true,
- 	.max_mode_clock = 148500,
- 	.cea_modes_only = true,
- };
++static int mtk_crtc_atomic_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
++{
++	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
++	struct drm_property_blob *gamma_lut = crtc_state->gamma_lut;
++
++	if (gamma_lut && drm_color_lut_size(gamma_lut) != crtc->gamma_size)
++		return -EINVAL;
++
++	return 0;
++}
++
+ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
+ 				      struct drm_atomic_state *state)
+ {
+@@ -809,6 +820,7 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
+ static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
+ 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
+ 	.mode_set_nofb	= mtk_drm_crtc_mode_set_nofb,
++	.atomic_check	= mtk_crtc_atomic_check,
+ 	.atomic_begin	= mtk_drm_crtc_atomic_begin,
+ 	.atomic_flush	= mtk_drm_crtc_atomic_flush,
+ 	.atomic_enable	= mtk_drm_crtc_atomic_enable,
 -- 
 2.53.0
 
