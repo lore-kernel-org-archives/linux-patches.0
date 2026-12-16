@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440361;
-	b=EZo37qiUXDBu1qQD/Kou5iPU9mhWb8tLBCW/AW4s8rKugmyeacymVAWvvkqZn8QlkOo8
-	 pUyj4ltXjKf4kJVoSxiB8Lm0qSsaYlZPrT/j27MZ6sOxZDPMDjqpQAUn+vyxtiNJiTKZq
-	 q6IMyEMg6RodfNRBnG9UQY+4Too7utkITq36u2zrCpgCCOubx8j1htyurLPXbIgZfoiru
-	 rANThegrHPQnWqq9+aWlNoMljfCbKQtgnLbRWUNBNCNAamtN3DJ2zok4UOCQ+53quw2Ze
-	 CLJXUE3ezB2cezAEjrJWQxk4N+KAGLBoeqIzw+S9W9IOUKh278LpS147YYiJJfQRBPQ==
+	t=1797440364;
+	b=XRwrA4/wHLylHT26E/83jjqOXVIoSrXZ3j/xCC61vlX2f/V83MWQPYzSQrbWQlEjpA+N
+	 gYSKAoWJ/95f7V7ZOdUelE/UKYXkt5xQp/T30zK2xthnGSBaH0lxWDDp8gXDPsln7osGk
+	 WqnPhM5m/6Bh54ygpy2iHeZWzn9/e+/+QIOUS4HDZZ5d/G241d9Ns0REP0X5lfTN7Arbv
+	 ppnN2kyFLppjuvc6K1UEHDK3OjzVL9r2HzxVlADnI9Opt2ijcCLAMuXjN4DgmOCTqh+Bq
+	 VLmrVofVmLxzP6XqRCG/Gj4GTOTLE8sc4Nf/1XakcxeIlFH7LcshbxdyOVlDuSXDbXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440364;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9UBs8OVI1m6cnX0X/IxjjCPTpVF+p1dyHniy3YZILQA=;
-	b=5ciWnUbwdaGrvfrGQDoKZeyPsiEr+srdZAIVWZRsnIj4rE7BsvHGT4vj0BejKE2p96yx
-	 DSYenm6NmsUW7nQVZ/PUIljgphsY1whd0QL+wlijBzBp0Dibhie6pxVQNCGUhXAXxnKvl
-	 uhk7i+FRx2rUP/GtiLzP3pYgCQSjq5OdCi2Wr1Y5VbnShaQmtFdPxERPFHbeLq2nL1OZ/
-	 Q7want0EfrmbJFx7CcOKpDuvjNQUYQzreMJshjvtheOTskTQCWYErlLlCkTb0WsBxTwZR
-	 DHCYvxv6mnuP7TnoDpL5MmgvnDEsHMUGToc9zjFodqLjWXBGNgUAZVg3wSBBo6CQCUg==
+	bh=NzyuxTsuSB00Dr5307Qr1MoHaKrQcCLi9z7P0i3pdLk=;
+	b=4mPCBvg+XRtx8+BTuL9QOGtLWTzsptZxE/m928ioNC9FQQ/yRMOUtW1UmuTsa7aWHClv
+	 ehZsLSFGBrAfMFdcvfQ14rqRE7t9hCmCb5RoOvVOeBIISF3v9puYKox1BcvDHOjCsYaxh
+	 d5MqhP2heRBA0r62wSJqk5AQXtCZjSKBBFBvvscAj8HQx2QmqK54ejlOYzctU5JYHirG3
+	 fMrBsAdPES13ISOG7De8vGyH717m9dFVeH3+YqskeoTDytK3YQ3rrPLbTvBl10/COnO8a
+	 K7csbQ+S/7K2J7MIjvR58jI17xr2qlQVUx4qxSvtKK7LJ1jwzfeqqqPSye5EyOZ5RyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdqB8vaE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxM+q+fb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02384606A31D;
-	Wed, 16 Dec 2026 16:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C02606A31D;
+	Wed, 16 Dec 2026 16:59:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdqB8vaE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577F41F00936;
-	Wed, 16 Dec 2026 16:59:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxM+q+fb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381A81F00936;
+	Wed, 16 Dec 2026 16:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440360;
-	bh=9UBs8OVI1m6cnX0X/IxjjCPTpVF+p1dyHniy3YZILQA=;
+	s=korg; t=1797440363;
+	bh=NzyuxTsuSB00Dr5307Qr1MoHaKrQcCLi9z7P0i3pdLk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sdqB8vaEjZF9ePC64GWUA/P+6YNnSJmoojaHiiRDXZu3Tj58RBDMkMu+fGInEcbwy
-	 ZsimcqGAcYPrcSVf5Ab4NEC0eNgT+fjSQUkp9Y46kax+L0t2QccXi5YbfVJBRmdcKc
-	 RGNwh56wZftySywNszsR9BcN1dM6I68dh105PW/0=
+	b=cxM+q+fbAzTVaFOqdRgiNc9cOSa827M0rDECeqylx3qQvd0gOuXQhVengG/8huF4c
+	 l2NeGVjVdcGCJIZINiYtL0mMLVYZkXln0i+qcB+5Mh5yb/qxFgs9aZ4VH0KFmIqtyj
+	 cRyAQ9d+kWGDVS/TTInw+xGWg++tcns2dX28WPlQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 041/747] net: bridge: vlan: fix bugs caused by switchdev deletion errors
-Date: Wed, 16 Dec 2026 15:41:51 +0100
-Message-ID: <20261216145306.666949860@linuxfoundation.org>
+Subject: [PATCH 6.12 015/747] net: Make skb_ext_put_sp() idempotent
+Date: Wed, 16 Dec 2026 15:41:25 +0100
+Message-ID: <20261216145305.946808322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,125 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikolay Aleksandrov <razor@blackwall.org>
+From: Jakub Sitnicki <jakub@cloudflare.com>
 
-commit 2842ce397dd09882530b42f7fdb0c855767eb24e upstream.
+[ Upstream commit d7470cba6dfaac917710ef77192a94d57cb69f00 ]
 
-Allowing switchdev to prevent vlan deletion and error out in __vlan_del
-could cause multiple different issues - inconsistent state, memory leaks
-when flushing, NULL pointer dereference on bridge error when flushing.
-It doesn't make sense to allow it to stop __vlan_del, so log the error
-and continue with software vlan deletion. This is also consistent with
-8021q behaviour.
+The sec_path extension can be released either when it is deleted from an
+skb or when the last skb holding the extension block is freed. Make
+skb_ext_put_sp() safe to call from both paths by returning when
+sec_path->len is zero and clearing it after dropping the XFRM state
+references.
 
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Fixes: bf361ad38165 ("net: bridge: check __vlan_vid_del for error")
-Fixes: 5454f5c28eca ("net: bridge: vlan: check for errors from __vlan_del in __vlan_flush")
-Fixes: 2594e9064a57 ("bridge: vlan: add per-vlan struct and move to rhashtables")
-Fixes: 9c86ce2c1ae3 ("net: bridge: Notify about bridge VLANs")
-Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260914105258.3436918-1-razor@blackwall.org
+This will let __skb_ext_put() release the sec_path without checking whether
+the extension is present first, which is needed if we want to reuse skb_ext
+chunks area after skb scrubbing.
+
+Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
+Link: https://patch.msgid.link/20260831-skb-ext-prep-work-v1-1-ecc2a8542fd9@cloudflare.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Stable-dep-of: 0f48b1d42710 ("net: fix xfrm_state refcount underflow and leak in skb_ext COW")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bridge/br_vlan.c | 31 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ net/core/skbuff.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index 234d36ced4bc0..8baad05f7dbc7 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -385,12 +385,12 @@ static int __vlan_add(struct net_bridge_vlan *v, u16 flags,
- 	goto out;
- }
- 
--static int __vlan_del(struct net_bridge_vlan *v)
-+static void __vlan_del(struct net_bridge_vlan *v)
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 78ad67fffca05..13f62c6881940 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7212,8 +7212,12 @@ static void skb_ext_put_sp(struct sec_path *sp)
  {
- 	struct net_bridge_vlan *masterv = v;
- 	struct net_bridge_vlan_group *vg;
- 	struct net_bridge_port *p = NULL;
--	int err = 0;
-+	int err;
+ 	unsigned int i;
  
- 	if (br_vlan_is_master(v)) {
- 		vg = br_vlan_group(v->br);
-@@ -404,12 +404,16 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	if (p) {
- 		err = __vlan_vid_del(p->dev, p->br, v);
- 		if (err)
--			goto out;
-+			br_warn(p->br,
-+				"port %u(%s) failed to delete vlan %u from switchdev: %pe\n",
-+				(unsigned int)p->port_no, p->dev->name,
-+				v->vid, ERR_PTR(err));
- 	} else {
- 		err = br_switchdev_port_vlan_del(v->br->dev, v->vid);
- 		if (err && err != -EOPNOTSUPP)
--			goto out;
--		err = 0;
-+			br_warn(v->br,
-+				"failed to delete bridge vlan %u from switchdev: %pe\n",
-+				v->vid, ERR_PTR(err));
- 	}
- 
- 	if (br_vlan_should_use(v)) {
-@@ -429,8 +433,6 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	}
- 
- 	br_vlan_put_master(masterv);
--out:
--	return err;
++	if (!sp->len)
++		return;
++
+ 	for (i = 0; i < sp->len; i++)
+ 		xfrm_state_put(sp->xvec[i]);
++	sp->len = 0;
  }
+ #endif
  
- static void __vlan_group_free(struct net_bridge_vlan_group *vg)
-@@ -447,7 +449,6 @@ static void __vlan_flush(const struct net_bridge *br,
- {
- 	struct net_bridge_vlan *vlan, *tmp;
- 	u16 v_start = 0, v_end = 0;
--	int err;
+@@ -7236,10 +7240,8 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ #ifdef CONFIG_XFRM
+ 	} else if (id == SKB_EXT_SEC_PATH &&
+ 		   refcount_read(&ext->refcnt) == 1) {
+-		struct sec_path *sp = skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH);
  
- 	__vlan_delete_pvid(vg, vg->pvid);
- 	list_for_each_entry_safe(vlan, tmp, &vg->vlan_list, vlist) {
-@@ -461,13 +462,7 @@ static void __vlan_flush(const struct net_bridge *br,
- 		}
- 		v_end = vlan->vid;
- 
--		err = __vlan_del(vlan);
--		if (err) {
--			br_err(br,
--			       "port %u(%s) failed to delete vlan %d: %pe\n",
--			       (unsigned int) p->port_no, p->dev->name,
--			       vlan->vid, ERR_PTR(err));
--		}
-+		__vlan_del(vlan);
+-		skb_ext_put_sp(sp);
+-		sp->len = 0;
++		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+ #endif
  	}
- 
- 	/* notify about the last/whole vlan range */
-@@ -835,8 +830,9 @@ int br_vlan_delete(struct net_bridge *br, u16 vid)
- 	br_fdb_delete_by_port(br, NULL, vid, 0);
- 
- 	vlan_tunnel_info_del(vg, v);
-+	__vlan_del(v);
- 
--	return __vlan_del(v);
-+	return 0;
  }
- 
- void br_vlan_flush(struct net_bridge *br)
-@@ -1366,8 +1362,9 @@ int nbp_vlan_delete(struct net_bridge_port *port, u16 vid)
- 		return -ENOENT;
- 	br_fdb_find_delete_local(port->br, port, port->dev->dev_addr, vid);
- 	br_fdb_delete_by_port(port->br, port, vid, 0);
-+	__vlan_del(v);
- 
--	return __vlan_del(v);
-+	return 0;
- }
- 
- void nbp_vlan_flush(struct net_bridge_port *port)
 -- 
 2.53.0
 
