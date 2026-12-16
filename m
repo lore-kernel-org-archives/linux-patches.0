@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437936;
-	b=EzitW6XGrrf0evq7MP5T4H5APq1XNVN92erZXz6aQ9JcwPnxeO3z9a6hZnZc/F0c9u7X
-	 witmE/7bzC3ig4BaquFrvINCrD5A226jHtN82GND4ArAnFe1CUGx+U3fyQIqaHFhX+aTf
-	 /WektT4ccHemq0ZUB0RuKn6JCzG22HgkNDBow5C2TbJ3OblXNUGB74ETWjaj+BAWabgnJ
-	 UxVOzU188uSwA5SDpEAa1EnBuT6ARmMBos5CdXsZZd0GWnGZzgQFMHdYrbI4ygEPOQAU2
-	 U5GC9L9knxmwCYQE5C0sU3dPUeWLju0V/yEqI/obNPfftKokWoLHlXJCnBMZQeLJShQ==
+	t=1797437939;
+	b=DYNgJX07lRQyFeSdKvg/t+wQYQHo0dRn+OjuVJWtBcCmirXxHnS5AxHyVZI19IrLVxrh
+	 Bi41yjzDQ9rsdq+IfUnhwflmDB3dfl9I5JwKirvdHtKeAwrJk5td0dBLequmEBU6l19uH
+	 QpO+yRPLcNuXjIGANVXSMbQuGc4qJrFol1dGPTaSzc0G5I6PTQx6Y/yI7PYr15UEGCLA4
+	 vqul013kcHMLtO8SaDOply88QbMiHiI8udaMrl7oK16TKYpwHnHd9s05GpGLAbjA6FYae
+	 SER4vzxwJdPXQzbBi9DPIH6MwdP7jAtgruqOcnsRHac1AU1qSAXIF0kb12hb2YeZkZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437939;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t+3eHScecUHzBNwnPU4ghh824cWn6/Luh2YLUXxoyyQ=;
-	b=LJIH0Rn9hOMkPsR0H1T1Lq4lE43vjcXaNzdsuAbi9F2QMXWV4BkIR4QVyTG3d5X0xwT2
-	 Rw2RNCSQwqp6oyHm28FrDWS1WCmJGmNGal7WoFiwWspT6JgnQHsN0AqOsi99ZdCu9Ab55
-	 kw4+hv4WNF9wyS8PbXdnZiOgDocORFnWSF6Cjry3/YiMG+xX+cMhgJ0O6y3X+ju5MX3AW
-	 lGK0HCEmo1D2+liGGv/UxpPtqW76N2PjQXJxWXPvvVeP5Pme6ZScCuTX93V7oIhu+aejg
-	 NNQHySUuEOgaa6RiUvJCBroWrIuzNXyQ+s5YX12Aqwfs2uOr2qCszEYz8QBsBLKJCVw==
+	bh=5BC60FWMKUX6KqHhUjoAmxiddkEonWjPUQpAdiK5dLQ=;
+	b=22LoAkDrOuqfDTZLYGLrfoQ6hqe9oVGsYQKnjdMqmvNfphZeVQmLSqA1ZtRsUQxDsAPw
+	 w705vjd3gxufWDTCo/Kifb9g177k5NdjvA4m7Y0fDhq0OY5OJ3oEuqlyMSbt12lAEDha6
+	 mMBOl5I7unVEZUj6aPIyEu19MQoTVWKX8Qc3fP3o3RL4oKKi/93+W6nTow1xylKAc6dQm
+	 dkMqpf51wu5ZqGZpjRXBNTXBL+C2E3qH19X0bbjaXQas1/Wo4H2UaynTXjNApYMmtdzfr
+	 Oudu35qsTSrzq1n4S1ki30qdBfsAu28u7vKoHuIyTDBVhtyaVbf58J9Uemc32urMKXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZASQKFzi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ZyFfkLi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB3F606A334;
-	Wed, 16 Dec 2026 16:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5715E606A684;
+	Wed, 16 Dec 2026 16:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZASQKFzi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EF41F01567;
-	Wed, 16 Dec 2026 16:18:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ZyFfkLi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B6971F00936;
+	Wed, 16 Dec 2026 16:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437936;
-	bh=t+3eHScecUHzBNwnPU4ghh824cWn6/Luh2YLUXxoyyQ=;
+	s=korg; t=1797437939;
+	bh=5BC60FWMKUX6KqHhUjoAmxiddkEonWjPUQpAdiK5dLQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZASQKFziJoMRtXJfIadGqnYF2Go4IjUdF2de8RrzA6mbJvorl0K5oB6w6CWVh0fm9
-	 id8WoyOPUzmVv9+q3hXh0LiM8AnJchDhfNTS9eiURZ0gUShAbtQ1PzalyK9CW/AO6/
-	 dFdF42eBGuYOAjEqnHAGdtf2cMTCO8M7tMVH61/s=
+	b=2ZyFfkLiWdAAQrYLrTkMeED+6Cq2y8aoAakPkMGlHrpGwN3xxrFCDMPxx5yWRg4cg
+	 6r75xn6VvzOTOLffruguZtQ/O4oszMPmX592cVGc6NHkan6yDX1FBD49WxnCA49c93
+	 tbMqzyY93u2mfTF2mghjcHc1WN9PeOW9UQ0+KtpQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 163/986] ice: fix DPLL registration on boards without the SMA clock mux
-Date: Wed, 16 Dec 2026 15:40:22 +0100
-Message-ID: <20261216145333.449745509@linuxfoundation.org>
+Subject: [PATCH 6.18 164/986] ice: skip the SW pin description on boards with generic DPLL pins
+Date: Wed, 16 Dec 2026 15:40:23 +0100
+Message-ID: <20261216145333.471397438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -73,106 +73,100 @@ Content-Transfer-Encoding: 8bit
 
 From: Petr Oros <poros@redhat.com>
 
-[ Upstream commit dae571a943d6913581c689524bbc9cf19e6e8f67 ]
+[ Upstream commit 5173a63cb747b8fdfa4f546583e234f02b402c88 ]
 
-The SMA and U.FL connectors of an E810-C timing board are routed by a
-PCA9575 GPIO expander, and ice_dpll_init_info_sw_pins() reaches it
-through ice_read_sma_ctrl(). On a board that carries a CGU but no such
-expander the netlist lookup fails with -ENXIO, which aborts
-ice_dpll_init_info() and with it the whole DPLL registration:
+ice_dpll_init_info_sw_pins() describes the SMA and U.FL wrappers by
+pointing them at fixed positions of the input and output arrays, inputs
+4 and 5 and outputs 0 and 1 on an E810-C SFP, and reads the ref-sync
+partner of the input it picked. The arrays are sized by the pin counts
+firmware reports. On a board that does not match the Intel reference
+layout the driver has already fallen back to generic pins, and when
+such a board reports fewer pins than the reference the reads run past
+the end of the arrays.
 
-  ice 0000:cc:00.0: ice_dpll_init_info - fail: d->inputs:...
-  ice 0000:cc:00.0: DPLLs init failure err:-6
+The wrappers are never registered on a generic board, but
+ice_dpll_init_pins() still calls ice_dpll_pin_ref_sync_register() on
+them, so a stray nonzero partner from the out of bounds read would pair
+NULL pins.
 
-Userspace loses the EEC and PPS devices, every CGU pin and the recovered
-clock pin.
-
-The netlist describes the mux with a clock mux node, which
-ice_init_feature_support() already turns into ICE_F_SMA_CTRL. Key the
-software controlled pins on that flag. Without the mux the SMA wrappers
-stay inputs, the state the mux path programs at init anyway, and do not
-advertise DIRECTION_CAN_CHANGE. The U.FL pins are the other leg of the
-mux, so they are hidden, and the outgoing CGU pins stay visible as
-REF-SMA1 and REF-SMA2/U.FL2.
-
-The layout is not exotic, the E810_C827_SyncE_SFP_SEC configuration in
-Intel's 4.80 NVM package has no clock mux node either. Such boards
-worked until the SMA and U.FL redesign moved the expander access into
-the DPLL init path.
+Describe the wrappers only when the static pin table is in use and keep
+their ref-sync registration under the same condition. The default
+programming of the PCA9575 clock mux stays on the generic path, a board
+that has the mux still needs its SMA connectors switched to inputs.
 
 Fixes: 2dd5d03c77e2 ("ice: redesign dpll sma/u.fl pins control")
-Cc: stable@vger.kernel.org
 Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
 Reviewed-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
 Signed-off-by: Petr Oros <poros@redhat.com>
-Link: https://patch.msgid.link/20261202211046.3007751-2-poros@redhat.com
+Link: https://patch.msgid.link/20261202211046.3007751-3-poros@redhat.com
 Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-Stable-dep-of: 5173a63cb747 ("ice: skip the SW pin description on boards with generic DPLL pins")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_dpll.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_dpll.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 2a47d9f3cf7ef..133f135595ecc 100644
+index 133f135595ecc..38787dbde9cfb 100644
 --- a/drivers/net/ethernet/intel/ice/ice_dpll.c
 +++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -97,6 +97,9 @@ static const struct dpll_pin_frequency ice_esync_range[] = {
-  */
- static bool ice_dpll_is_sw_pin(struct ice_pf *pf, u8 index, bool input)
- {
-+	if (!input && !ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
-+		return false;
-+
- 	if (input && pf->hw.device_id == ICE_DEV_ID_E810C_QSFP)
- 		index -= ICE_DPLL_SW_PIN_INPUT_BASE_QSFP -
- 			 ICE_DPLL_SW_PIN_INPUT_BASE_SFP;
-@@ -1123,6 +1126,8 @@ static int ice_dpll_sma_direction_set(struct ice_dpll_pin *p,
+@@ -3310,15 +3310,15 @@ static int ice_dpll_init_pins(struct ice_pf *pf, bool cgu)
+ 			if (ret)
+ 				goto deinit_sma;
+ 			count += ICE_DPLL_PIN_SW_NUM;
++			ret = ice_dpll_pin_ref_sync_register(pf->dplls.sma,
++							     ICE_DPLL_PIN_SW_NUM);
++			if (ret)
++				goto deinit_ufl;
+ 		}
+ 		ret = ice_dpll_pin_ref_sync_register(pf->dplls.inputs,
+ 						     pf->dplls.num_inputs);
+ 		if (ret)
+ 			goto deinit_ufl;
+-		ret = ice_dpll_pin_ref_sync_register(pf->dplls.sma,
+-						     ICE_DPLL_PIN_SW_NUM);
+-		if (ret)
+-			goto deinit_ufl;
+ 	} else {
+ 		count += pf->dplls.num_outputs + 2 * ICE_DPLL_PIN_SW_NUM;
+ 	}
+@@ -3649,7 +3649,9 @@ static int ice_dpll_init_info_rclk_pin(struct ice_pf *pf)
+  * @pf: board private structure
+  *
+  * Init information for software controlled pins, cache them in
+- * pf->dplls.sma and pf->dplls.ufl.
++ * pf->dplls.sma and pf->dplls.ufl. The wrappers are only described when
++ * the board matches the static pin table, a board with generic DPLL pins
++ * keeps the arrays undescribed and only runs the SMA control setup.
+  *
+  * Return:
+  * * 0 - success
+@@ -3664,6 +3666,8 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
+ 	int i, ret;
+ 	u8 data;
  
- 	if (p->direction == direction && p->active)
- 		return 0;
-+	if (!ice_is_feature_supported(p->pf, ICE_F_SMA_CTRL))
-+		return -EOPNOTSUPP;
- 	ret = ice_read_sma_ctrl(&p->pf->hw, &data);
- 	if (ret)
- 		return ret;
-@@ -3673,9 +3678,14 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
- 						  true, &freq_supp_num);
- 		pin->prop.freq_supported_num = freq_supp_num;
- 		pin->prop.capabilities =
--			(DPLL_PIN_CAPABILITIES_DIRECTION_CAN_CHANGE |
--			 DPLL_PIN_CAPABILITIES_PRIORITY_CAN_CHANGE |
--			 caps);
-+			(DPLL_PIN_CAPABILITIES_PRIORITY_CAN_CHANGE | caps);
-+		if (ice_is_feature_supported(pf, ICE_F_SMA_CTRL)) {
-+			pin->prop.capabilities |=
-+				DPLL_PIN_CAPABILITIES_DIRECTION_CAN_CHANGE;
-+		} else {
-+			pin->active = true;
-+			pin->direction = DPLL_PIN_DIRECTION_INPUT;
-+		}
- 		pin->pf = pf;
- 		pin->prop.board_label = ice_dpll_sw_pin_sma[i];
- 		pin->input = &d->inputs[pin_abs_idx];
-@@ -3689,6 +3699,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
- 		pin->idx = i;
- 		pin->prop.type = DPLL_PIN_TYPE_EXT;
- 		pin->prop.capabilities = caps;
-+		pin->hidden = !ice_is_feature_supported(pf, ICE_F_SMA_CTRL);
- 		pin->pf = pf;
- 		pin->prop.board_label = ice_dpll_sw_pin_ufl[i];
- 		if (i == ICE_DPLL_PIN_SW_1_IDX) {
-@@ -3718,6 +3729,9 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
++	if (d->generic)
++		goto init_sma_ctrl;
+ 	if (pf->hw.device_id == ICE_DEV_ID_E810C_QSFP)
+ 		input_idx_offset = ICE_E810_RCLK_PINS_NUM;
+ 	phase_adj_max = max(d->input_phase_adj_max, d->output_phase_adj_max);
+@@ -3729,6 +3733,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
  		ice_dpll_phase_range_set(&pin->prop.phase_range, phase_adj_max);
  	}
  
-+	if (!ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
-+		return 0;
-+
- 	/* Initialize the SMA control register to a known-good default state.
- 	 * Without this write the PCA9575 GPIO expander retains its power-on
- 	 * default (all outputs high) which makes all SW pins appear inactive.
++init_sma_ctrl:
+ 	if (!ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
+ 		return 0;
+ 
+@@ -3747,7 +3752,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = ice_dpll_pin_state_update(pf, pin, ICE_DPLL_PIN_TYPE_SOFTWARE,
++	ret = ice_dpll_pin_state_update(pf, d->sma, ICE_DPLL_PIN_TYPE_SOFTWARE,
+ 					NULL);
+ 	if (ret)
+ 		return ret;
 -- 
 2.53.0
 
