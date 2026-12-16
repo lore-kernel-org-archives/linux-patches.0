@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444366;
-	b=3hBBSoUweZ59zmJH6SfMco1wqwWC3KgarqrjI4faPvG1+0IxNe6qj34iN5bZ7FRU4T4K
-	 Sp/5mLUv6TY0BbJSFXgG75EHSXb1/JhiyUPgmUHN8Ie2iGmk2oLjsibu99v+KqqZaN54E
-	 MSeMK358t/oR+P9xyWP1LwtnGCFeFcgUXpkw6YMvxu5pjweZeqK9HGcyFRoVSwxizYTfW
-	 Tl6mWWxbI9dS0/dgTQ/tHhS1VTrRp9g8RYE/VURPc9O+4BYE5a2a4+TKyPprlTnm8ft+G
-	 3lwSc6UUBhUC0oJAFOKY1zwsec1JYLGwTv/9zIwInmZ7/1w1juGQ1ZyvL+3u9PByIsg==
+	t=1797444370;
+	b=XlifE+21H6k+X6kB/Pl99Giuwa4GvFNhuCyLdLN7Vw8poawCaRyNlHN8ZiiRBFCJsEEN
+	 GUwkIuZGGChHsf66o5rlLDvzViwxYxPDowUy+XbWg51BjviJjXWRuG2K1uKX0+UyZlsJK
+	 jVrDZjJaXOUyeLfOjaJgpSFZTxsxAcSkHY2I0dBKrZUDNYe1uhGrhqIKjMTt3fke3kW+Z
+	 3RcKuNdcXHWp435JLkqMKja0wm7ZkxP/vuV2kBG6cMDRFDpj4VQ3SwS6mmE0dmMVOCuZt
+	 sNGi7ySYonftCjI2svBsoRaaIckwImopfaH1VpHHULbepxsFGr205+uDYSB2LbhFvgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DuuXUn49ejJSz9fAa1jyARKzupjliC/aw6B/7jhz1NM=;
-	b=PglmN3VXPOD9bZinZPfeVFipWAoebQbpHO7R9uDImUx1yvu/zwj+ZQJOPGUStpdt89fl
-	 YeXCUI1I8vr5wFtRXdtTutvcDa7oZT6Tl4S+BbM/crx/f8wuwE6o74MiudV4GQS8hud71
-	 jWcX19jn9CaShXBCaxQgNWozaXmt32R7mTEinYNQjfWXCY3ZbloepQI9eSVu4fdjx3qTX
-	 jYUozDKvYW/L7yE9vrF3NSHuMsczoIQaHajdr2z7sp1nApxl2X2c8rSwdmDYKXqWuhARf
-	 oh7ma/pdlSaIHHYJX6yOSE/J0fgC95NqcsrNO6Cmhq6Pr+Feyfmjw5UysFhZcDxdQ1A==
+	bh=EF2uhqWpm5i80BinwgIDmQ7qvEoor+h6kx+gk6jqFqc=;
+	b=H7XJJWVETjy5tEDE0nuR+sRnjqqHiPXaB+tgpnxTtYMfUDmOQCtOirJcj+uTyucmBWTj
+	 0+JiNsNw58lLoukpwLzcp2uM4RwZfrJo+V9fu1FDtbad/lX3GyEyt0j69lbjbsv2JwnYZ
+	 oD5dvWUWatYBbfkuxctKXU+ZT27BJM7fEtHkScb9w36FMQNCYLHRRzjm0Jkgo0gr+dkxL
+	 asgaPbjLax6AI67YzIWO7q87j5icVkBsi0jKeEjOQe4q88p0+y9Q9Jyyru3zmeu+H9N9R
+	 RwV/pVeeaRx7ePMmev4oDRCEDtBKvlasUOkO9CsKEvKgyEBwuGi1e3coXACkRLEKNjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYiDuMgd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jqzphz4Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6456606A69E;
-	Wed, 16 Dec 2026 18:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C0E606A697;
+	Wed, 16 Dec 2026 18:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYiDuMgd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7771F00936;
-	Wed, 16 Dec 2026 18:06:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jqzphz4Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E298B1F00936;
+	Wed, 16 Dec 2026 18:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444365;
-	bh=DuuXUn49ejJSz9fAa1jyARKzupjliC/aw6B/7jhz1NM=;
+	s=korg; t=1797444369;
+	bh=EF2uhqWpm5i80BinwgIDmQ7qvEoor+h6kx+gk6jqFqc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYiDuMgdg+RsGQRTMlLfzna4dKmzNL9K4rtZKUEeOsE/g/sVM2MiZQEtcQ8VdX8Ec
-	 mRRL8ghA5uapkDxQu3yW7dR0aPvX5DfsV/uF7z7waIC56ZhNPMh+LTWOXTTMWkOZLv
-	 fcAEQj00zC9LFe3VeeeNBDauxwCrMH1oXAx9rVtg=
+	b=jqzphz4Yrt+DyR9pJ+nAn8MJMSBlPreJuuv+AucodTekIeNivwAE6ufYV/8nThhLg
+	 j2/XzG8cxhdyPo/5+w/FkD4j8UA+sGgeLOrY8M6h32q3NNdmw+bRid0EO8i7eEPDyw
+	 Y/42tj8IDhAmYgnP0YAw31wKAuCkpu5jUB5WBtt0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damiano Melotti <melotti@google.com>,
-	Eric Dumazet <edumazet@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Tao Zou <zoutao@linux.alibaba.com>,
+	Bodo Stroesser <bostroesser@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 078/540] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
-Date: Wed, 16 Dec 2026 15:45:35 +0100
-Message-ID: <20261216145248.257246069@linuxfoundation.org>
+Subject: [PATCH 6.1 087/540] scsi: target: tcmu: Fix inode use-after-free in global data block pool
+Date: Wed, 16 Dec 2026 15:45:44 +0100
+Message-ID: <20261216145248.482737416@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -72,51 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Tao Zou <zoutao@linux.alibaba.com>
 
-commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
+[ Upstream commit bcb67621a580ad3850ed47d953bdd93576e67c11 ]
 
-ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
-skb->head.
+tcmu_open() stores the character device inode in udev->inode, but
+tcmu_release() does not clear it.  If tcmu-runner exits while the LIO
+configuration remains, delayed global data-block reclaim can later
+dereference the stale inode in unmap_mapping_range() after the VFS has
+freed it.
 
-Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
-the freed memory.
+The open file and its VMAs already keep the inode alive while mappings
+exist, so no additional inode reference is needed.  Protect the pointer
+with cmdr_lock, clear it in tcmu_release(), and skip only the mapping
+invalidation after the final close.  Block reclamation still runs.
 
-Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
-Reported-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Fixes: b6df4b79a551 ("tcmu: Add global data block pool support")
+Signed-off-by: Tao Zou <zoutao@linux.alibaba.com>
+Reviewed-by: Bodo Stroesser <bostroesser@gmail.com>
+Link: https://patch.msgid.link/20261128132934.11219-2-zoutao@linux.alibaba.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_output.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/target/target_core_user.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 4c3d4a25c6585..60d793810d344 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -454,6 +454,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
- 		default:
- 			break;
- 		}
-+		hdr = ipv6_hdr(skb);
- 	}
+diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
+index be3eafc7fb4b7..2f486af5c179f 100644
+--- a/drivers/target/target_core_user.c
++++ b/drivers/target/target_core_user.c
+@@ -1950,7 +1950,9 @@ static int tcmu_open(struct uio_info *info, struct inode *inode)
+ 	if (test_and_set_bit(TCMU_DEV_BIT_OPEN, &udev->flags))
+ 		return -EBUSY;
  
- 	/*
-@@ -571,6 +572,8 @@ int ip6_forward(struct sk_buff *skb)
- 	if (net->ipv6.devconf_all->proxy_ndp &&
- 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev, 0)) {
- 		int proxied = ip6_forward_proxy_check(skb);
-+
-+		hdr = ipv6_hdr(skb);
- 		if (proxied > 0) {
- 			/* It's tempting to decrease the hop limit
- 			 * here by 1, as we do at the end of the
++	mutex_lock(&udev->cmdr_lock);
+ 	udev->inode = inode;
++	mutex_unlock(&udev->cmdr_lock);
+ 
+ 	pr_debug("open\n");
+ 
+@@ -1991,6 +1993,7 @@ static int tcmu_release(struct uio_info *info, struct inode *inode)
+ 	if (freed && list_empty(&udev->tmr_queue))
+ 		run_qfull_queue(udev, false);
+ 
++	udev->inode = NULL;
+ 	mutex_unlock(&udev->cmdr_lock);
+ 
+ 	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
+@@ -3249,7 +3252,9 @@ static void find_free_blocks(void)
+ 
+ 		/* Here will truncate the data area from off */
+ 		off = udev->data_off + (loff_t)start * udev->data_blk_size;
+-		unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
++		/* All VMAs are closed before the last fput calls tcmu_release(). */
++		if (udev->inode)
++			unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
+ 
+ 		mutex_unlock(&udev->cmdr_lock);
+ 
 -- 
 2.53.0
 
