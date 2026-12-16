@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438742;
-	b=b44kxZ1GXxTyoT0MMsErC3IHVtSl+RJTNLS/glfcawKImgHozgLROr9TIRS6EzqSE8rw
-	 rMMlMUYKa8AIod3YXl/w4uPz9SG44CgRk6VDPVeLeUOK+qqXpP7S8qgg5MyAxh4K3UFeh
-	 tC19V3SwXLxo9HPsB2nlbDRww3tTn25EBzwK3wH5IBFCpMIfs/Sxu0XLf6VL3EPE+/83g
-	 1Vhr/qd3zKV5IT6EdUNK57EkP0b0J00f9eiHSP0DGiUFrEo+zFylCPGLfjc+rJl8kqbq8
-	 qYxUzpRLNuzc+xEOHKRcUzpIBACTbp0jp93U8LkojwRUxK8701rK9I2HY9sgdXI91rA==
+	t=1797438745;
+	b=Swpzy0L7k2o6NGrEZonAnlXLBpZ2JwPABUZqcjsV7AaFLrWLz397VHst1BP4TvdLQd4m
+	 RRbI618A5zLMPpS+xraaYvMKH+ZRwnHjwolIIrJ7D2L5rzPy4DzLoCwrOqMhSgbTGAFHG
+	 f5XtB99qavqieyTUJ4BwK8tBChIzTgDhkHSyUsVbYPFs/Vvh4KZ2K4qAnBI2TUR1U1bqO
+	 d6HpIblWSU1sV6bZ+7GO2cdoNE0OL0Sn1EpII6jEXUJq2JyJBYz4ylspKMUKw0azidNoh
+	 f4KjWq6F3L8tR3VpXnToSxRncReURKxdKeg9f4sYpiBFXzjXfG95TarwZ1mTWbg5nVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438745;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g2IJ7/xHjPwWPR++I29rf+g/ApekWPD+UC6BLOCvjGA=;
-	b=fKTxQ0u3u7qROfDwYsuxE6IUPCHe0K2+nNRVhbLFcjKrOiESOuMogNaWsTFo/6L094ES
-	 jFezv49ftXI0e94rDVg4QVNmhSYi3ZbFxWjYnj93YpmTsHfmILlwNKtPIUy95LzI1B08/
-	 WjaI7nZWiwMnIDzQqXKu2pnYiR09NdAnct13clnffp4gGzuh27aQYaEeGwCIxJwGrnG96
-	 vJQLBazWihwcyXom2zWy/ScbcxTZ03ThEFygbEoi1WgTk5Qs94IvtwMpKZ+7Yunla8nvY
-	 TnzCQJNmoJGNYSXqlMr2LAg4xEE+3vMl21RzqvL7s2UFnqtbrL5F+H2KsqT8+pmWcEA==
+	bh=8Z0hAp87fQbwf7GaVB41hv81xl39S95qAEhAGcnWn5w=;
+	b=rlEtg80EHSceoGJ6b1J4oq4/Mi8l203NvM01FlqA34VEfK/MB1Cb0OhqpIS0AXZ43IWn
+	 HUaNpSvyZ3lCYDeG/FjGtvUXvJna7qqhM4H2dvn6rzBbsgaREHnDArd7rJuimwBhLK4wk
+	 eQMK5rZqY8liFyBqA/47VegB7D1smNGtnvEC700oJddBvEH59AW8UQ2DHbmQt5Wfe7Hd+
+	 8/0R5tBd2bQ2Kwanwh1R6vsbBTcBdKomF79lYz3kF0CsTpPwuRnhpJCjhd2zebcIx97V/
+	 hpQnnqZ1lUr7MUDDXRmGIohDgOG3/StQ2mE8JJxKavqMo+2dYrR5X/UhLPQxiLg3XZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLZaeuzS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lVXl7Acc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6958E606A31D;
-	Wed, 16 Dec 2026 16:32:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5710B606A322;
+	Wed, 16 Dec 2026 16:32:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLZaeuzS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE18F1F00936;
-	Wed, 16 Dec 2026 16:32:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lVXl7Acc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A184F1F00936;
+	Wed, 16 Dec 2026 16:32:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438742;
-	bh=g2IJ7/xHjPwWPR++I29rf+g/ApekWPD+UC6BLOCvjGA=;
+	s=korg; t=1797438745;
+	bh=8Z0hAp87fQbwf7GaVB41hv81xl39S95qAEhAGcnWn5w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XLZaeuzSM4sgTSE4N35txHe/j/gWrS/q6PAERF1wEApjHw6/zv26TjgQOaghBe90R
-	 4mC0eG7xXKGVgAcZP2vFzMWbJVRxK2Ver2bv6D3szj1ila39uLS4mU0MEcOwc4gjpf
-	 l4hXeUMFSupMfhP97aWnRcg0zwkau7GDTG6BMfNM=
+	b=lVXl7AccdFuUZqGDh7unGbC5bN96H0Rc2mQzWdF0Qnt4Ala2vvIHSS5iLoPTiBGSW
+	 o5qNUi0VYwSMebkKvbnaKLohDuxyTZt2n+KW0nU3ggnRYfy5f619Z9O85WYGWlyg+Y
+	 ENlkCHA9mb+z6fpWACLYYaMjIa4KWK59muH/S8P4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Markus Haberlander <markus.haberlander@rosenberger.com>,
+	Nandor Lieszkovszky <spoon3r73@googlemail.com>,
+	Aleksa Savic <savicaleksa83@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 451/986] hwmon: (cgbc-hwmon) Add module alias
-Date: Wed, 16 Dec 2026 15:45:10 +0100
-Message-ID: <20261216145339.904183004@linuxfoundation.org>
+Subject: [PATCH 6.18 452/986] hwmon: (aquacomputer_d5next) Fix collection check for Aquaero devices
+Date: Wed, 16 Dec 2026 15:45:11 +0100
+Message-ID: <20261216145339.926061689@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,37 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Markus Haberlander <markus.haberlander@rosenberger.com>
+From: Guenter Roeck <linux@roeck-us.net>
 
-commit 9c0710316e503275ca4ceb67d1cbfe2d1924f1e8 upstream.
+commit 0fa2474dd3d04f31d885c2da82fa5f85ef2bd76c upstream.
 
-The board controller's core driver adds the hwmon cell as platform
-device "cgbc-hwmon", but the driver declares no matching module alias.
-Built as a module, it is therefore not loaded automatically, unlike the
-GPIO, I2C and backlight drivers, and the sensors stay missing until it
-is loaded by hand.
+Commit b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection
+when probing AQUAERO devices") added a check rejecting devices with
+hdev->maxcollection < 2 before inspecting hdev->collection[1].type in
+aqc_probe().
 
-Tested on a conga-PA7: with the alias, the driver loads at boot.
+Aquacomputer Aquaero 5 (0c70:f001) exposes three HID interfaces under
+the same product ID: "keyboard/mouse" (3 collections, with
+collection[1].type == 1), "System Control" (2 collections, with
+collection[1].type == 1), and "aquaero Device", which is the sensor
+interface the driver binds to and only presents a single vendor-defined
+top-level collection (maxcollection == 1).
 
-The patch and this changelog were drafted with the help of Claude
-Opus 5.5 and reviewed and tested by me.
+Prior to that commit, probing "aquaero Device" worked because the HID
+core allocates HID_DEFAULT_NUM_COLLECTIONS (16) zero-filled entries for
+hdev->collection, so hdev->collection[1].type read as 0. Rejecting
+hdev->maxcollection < 2 causes aqc_probe() to return -ENODEV for
+"aquaero Device" and prevents the hwmon device from registering.
 
-Fixes: 08ebc9def79f ("hwmon: Add Congatec Board Controller monitoring driver")
+Guard the hdev->collection[1].type != 0 check with
+hdev->maxcollection > 1 instead of requiring at least two collections,
+keeping the array access bounds-safe while allowing single-collection
+Aquaero sensor interfaces to probe.
+
+This commit was prepared with assistance from Gemini based on the bug
+report and proposed fix.
+
+Fixes: b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection when probing AQUAERO devices")
 Cc: stable@vger.kernel.org
-Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
-Link: https://patch.msgid.link/20261123-cgbc-hwmon-alias-v1-1-3054681f984a@rosenberger.com
+Reported-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
+Link: https://lore.kernel.org/linux-hwmon/3b6ce200-ae89-4629-a05b-bcdc503871d3@gmail.com/
+Suggested-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
+Tested-by: Aleksa Savic <savicaleksa83@gmail.com> # Aquaero 6
+Reviewed-by: Aleksa Savic <savicaleksa83@gmail.com>
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/cgbc-hwmon.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/hwmon/aquacomputer_d5next.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/cgbc-hwmon.c
-+++ b/drivers/hwmon/cgbc-hwmon.c
-@@ -336,3 +336,4 @@ module_platform_driver(cgbc_hwmon_driver
- MODULE_AUTHOR("Thomas Richard <thomas.richard@bootlin.com>");
- MODULE_DESCRIPTION("Congatec Board Controller Hardware Monitoring Driver");
- MODULE_LICENSE("GPL");
-+MODULE_ALIAS("platform:cgbc-hwmon");
+--- a/drivers/hwmon/aquacomputer_d5next.c
++++ b/drivers/hwmon/aquacomputer_d5next.c
+@@ -1598,9 +1598,10 @@ static int aqc_probe(struct hid_device *
+ 		 *
+ 		 * The difference between "aquaero Device" and the other two is in the collections
+ 		 * they present. The two other devices have the type of the second element in
+-		 * their respective collections set to 1, while the real device has it set to 0.
++		 * their respective collections set to 1, while the real device either presents
++		 * a single collection or has the type of the second element set to 0.
+ 		 */
+-		if (hdev->maxcollection < 2 || hdev->collection[1].type != 0) {
++		if (hdev->maxcollection > 1 && hdev->collection[1].type != 0) {
+ 			ret = -ENODEV;
+ 			goto fail_and_close;
+ 		}
 
 
