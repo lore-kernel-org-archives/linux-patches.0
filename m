@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443876;
-	b=ku11lH31FP0WlYlxP/yXw24o/v/7WOZUJYNhJ/hhvGlVksr+f8ucOjhHSg5K/DiHkE6f
-	 eo9pof1mo+Ibx/gjVZAMSqcB4IrLYf4XWMOHScSZlQXNf3GKQYivwf1s05oHR/fVJas4I
-	 nLYkLHbT5idvuAlEJf9+PAFZ7Ik8S7dMkfgQiE/qKqFnJyuWi8UFxmSjzjup+2PMxC0ud
-	 964eYYeeKgYYg1less2TVzyKizNc7GExw512WLB6zvZdLvwAUhZVoch6sq7Iie4lEDOrK
-	 bS0y+NkamTkxrsRKEz8KCo2Z/2jyYrXlbz7r9g6MgMGq+DzgFdgdnu5zplIdkVo2feA==
+	t=1797443879;
+	b=taDfhERyU9nwPW2bIGLC9jMaHXmjgC76IGU1SNGLJD0seZnLVkQuFJxToVrndoHP11Mt
+	 91XOnCxdVh5BBETb+jeBfuE/7xumvLh0evpm12Bh/wURD7TJ/gFWJHMT2/k1vGCSlDG9I
+	 362un7+ZwTHcxzsU1c25ETalVSrVGRF7JTjPNAe2k3o+LuszupDBEi1cjhgGdzbMt0CKD
+	 t3wbJwO/cpSkmDmesI+VrjjuyFRJw77r0SsA9lcbdBx+E+XEOBoB6cl0Ab8m44uL/q6Vn
+	 8aW7uiWAD9cZR7lWYncoiA8rvsM5AsuIRzfqLPv0FGANPLqjpZfV5k0SxfsY4hpi3NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443879;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/mVt2E3qRWEg1ujCWRuASgRWqcQ9h2dCTNwgI5pREko=;
-	b=rolnQugIFq4CWTaP3/WHHcNYpjhkMs5fP2ScvakJ5v/1C66ihyfSz/jUzBG9INIJaMjx
-	 1OAo26NDbXkaZCA/oxsHka19BhLt9VDRc5u8VYW9lhGI5u7Wk90Iq8c027pdR3FeHzVtW
-	 iIR4zkOCbbq+6PtnYnLJFIKJ+v5e+4Xb2ru4PL0LslraaV2x3p54CjXGU5wg5KaHt12q0
-	 4Orv+4Z+3KcyuChGdjtSbwGaqGglvUcon1O4rxZUOzlgqifRjSIGju2F/Y+g+7DuxQtDJ
-	 ygXVBUVDwQRKV0olagQf+GIVzlWMmbyKDa0xxp8tqvaC2DikuN2unZp1LQucvMqbWZw==
+	bh=NC66A7wtk0RzkgIdY2JRZJob0JlnYtUvqkIQkopi3sM=;
+	b=aotet3B8S8eedQ4QsoE29CY0eDCyV4IUCOoY+53yvlp4zsfS3AYQplFZBsCliuCR2qCh
+	 51zhGbqRl2qfTjkCNzurHgxtKcPIUWCNlXcZVfTnUC4I2qbin1sfpfgYamkTD2Jqo7Vma
+	 tk1JR69Ivr2u6+tKQvEvbpE3pvTxY64HKbyDVKWNB03Abwg3DBVvL0sLUaKtk4nQrf7oJ
+	 yue4t50sjmBhdf0C3fvUZeFTts+UPG4MOlUkgi7U4PelrCbwjlUbh8T+6NLpdHA/vxVPz
+	 zY49rtvlLrG+rxO8x2y0mxdaC5kv4eMSTVjekDm1P+vww9EA2d663AurRllB6DmWqzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhsITQ8V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvDPFQSd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39591606A324;
-	Wed, 16 Dec 2026 17:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA84606A338;
+	Wed, 16 Dec 2026 17:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XhsITQ8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86E5D1F00936;
-	Wed, 16 Dec 2026 17:57:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvDPFQSd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D2561F01562;
+	Wed, 16 Dec 2026 17:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443876;
-	bh=/mVt2E3qRWEg1ujCWRuASgRWqcQ9h2dCTNwgI5pREko=;
+	s=korg; t=1797443878;
+	bh=NC66A7wtk0RzkgIdY2JRZJob0JlnYtUvqkIQkopi3sM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XhsITQ8Vb2qjYEHIvnRIM1PjLMOAVi8d6f0tIoOXWEFk9blhDb/GBbKk86HRsFSFK
-	 KQ5INh41Ze8yVTUjnfjD8OBzW2YQygTegosQUGOIcwlMu/VFwCkS2YZsuuTq0Hst58
-	 9DrxImQm84fl8fFjS93Rqk9bJH3AcHOaPsCyOPYY=
+	b=wvDPFQSdNGDcjQsYEQaaHDxzdORTrko1o6fW9XA0L3T3GpcVS4JvD4eZ0TIuYq5Ut
+	 xv2SYg0FBmyKrSEtYO6IfHOqIV1LtZT7NrzOT7FjI32nJjY9RqeH+BftbmPb9+zhuR
+	 3oxQ/gXE2TdYkF+JdgSbr9L3R7B0GJhRmgn05Z58=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Taylor <a.taylor.4086@gmail.com>,
+	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.6 543/631] Input: atkbd - skip deactivate on IdeaPad Slim 3 (14IWC11)
-Date: Wed, 16 Dec 2026 15:51:59 +0100
-Message-ID: <20261216145308.631295387@linuxfoundation.org>
+Subject: [PATCH 6.6 544/631] Input: cyapa - validate firmware image size in cyapa_pip_check_fw()
+Date: Wed, 16 Dec 2026 15:52:00 +0100
+Message-ID: <20261216145308.657621772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,39 +67,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andy Taylor <a.taylor.4086@gmail.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 18bc18b96edab5d0bdeec94a3f4485a2373e8394 upstream.
+commit 084816d2c8c16e45ce208a5a245355912deff644 upstream.
 
-Without doing this the keyboard on the Slim 3 14IWC11 (83RQ) is
-completely non-functional. The hardware is the same as the 15IWC11 that
-was already in this file.
+cyapa_pip_check_fw() parses the firmware header, the trailing
+application integrity record, and the application rows without verifying
+that the supplied firmware buffer is large enough to hold them.
 
+A truncated firmware image smaller than struct cyapa_tsg_bin_image_head
+causes an out-of-bounds read in cyapa_pip_fw_head_check() and can
+underflow the unsigned size subtraction in
+cyapa_get_image_record_data_num().  An image containing a valid header
+but zero complete flash records causes image_records[flash_records_count
+- 1] to read before the start of fw->data.  Finally, an image whose
+metadata specifies an app_len exceeding the available application
+records reads past the end of fw->data while computing app_crc.
+
+Validate the header size, ensure at least one flash record is present,
+and bound the application row count against the non-integrity record
+count before dereferencing image_records.
+
+Fixes: 5812d3067294 ("Input: cyapa - add gen5 trackpad firmware update support")
+Closes: https://sashiko.dev/#/bug/linux-cc76de59-950f-4e64-b49e-7605164e02a9
 Cc: stable@vger.kernel.org
-Signed-off-by: Andy Taylor <a.taylor.4086@gmail.com>
-Link: https://patch.msgid.link/20261212000516.4243-1-a.taylor.4086@gmail.com
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123183200.3900004-3-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/keyboard/atkbd.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/input/mouse/cyapa_gen5.c |   31 +++++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
---- a/drivers/input/keyboard/atkbd.c
-+++ b/drivers/input/keyboard/atkbd.c
-@@ -1975,6 +1975,14 @@ static const struct dmi_system_id atkbd_
- 		.callback = atkbd_deactivate_fixup,
- 	},
- 	{
-+		/* Lenovo IdeaPad Slim 3 14IWC11 (83RQ) */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "83RQ"),
-+		},
-+		.callback = atkbd_deactivate_fixup,
-+	},
-+	{
- 		/* Lenovo IdeaPad Slim 3 15IWC11 (83RR) */
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+--- a/drivers/input/mouse/cyapa_gen5.c
++++ b/drivers/input/mouse/cyapa_gen5.c
+@@ -1206,7 +1206,7 @@ int cyapa_pip_bl_enter(struct cyapa *cya
+ }
+ 
+ static int cyapa_pip_fw_head_check(struct cyapa *cyapa,
+-		struct cyapa_tsg_bin_image_head *image_head)
++				   const struct cyapa_tsg_bin_image_head *image_head)
+ {
+ 	if (image_head->head_size != 0x0C && image_head->head_size != 0x12)
+ 		return -EINVAL;
+@@ -1239,8 +1239,9 @@ static int cyapa_pip_fw_head_check(struc
+ int cyapa_pip_check_fw(struct cyapa *cyapa, const struct firmware *fw)
+ {
+ 	struct device *dev = &cyapa->client->dev;
+-	struct cyapa_tsg_bin_image_data_record *image_records;
++	const struct cyapa_tsg_bin_image_data_record *image_records;
+ 	const struct cyapa_tsg_bin_image_data_record *app_integrity;
++	const struct cyapa_tsg_bin_image_head *image_head;
+ 	const struct tsg_bl_metadata_row_params *metadata;
+ 	int flash_records_count;
+ 	u32 fw_app_start, fw_upgrade_start;
+@@ -1249,16 +1250,25 @@ int cyapa_pip_check_fw(struct cyapa *cya
+ 	u16 app_integrity_crc;
+ 	int i;
+ 
++	if (fw->size < sizeof(*image_head)) {
++		dev_err(dev, "%s: firmware image is too small.\n", __func__);
++		return -EINVAL;
++	}
++
++	image_head = (const void *)fw->data;
++
+ 	/* Verify the firmware image not miss-used for Gen5 and Gen6. */
+-	if (cyapa_pip_fw_head_check(cyapa,
+-		(struct cyapa_tsg_bin_image_head *)fw->data)) {
+-		dev_err(dev, "%s: firmware image not match TP device.\n",
+-			     __func__);
++	if (cyapa_pip_fw_head_check(cyapa, image_head)) {
++		dev_err(dev, "%s: firmware image not match TP device.\n", __func__);
+ 		return -EINVAL;
+ 	}
+ 
+-	image_records =
+-		cyapa_get_image_record_data_num(fw, &flash_records_count);
++	image_records = cyapa_get_image_record_data_num(fw, &flash_records_count);
++	if (flash_records_count <= 0) {
++		dev_err(dev, "%s: firmware image has no flash records.\n",
++			__func__);
++		return -EINVAL;
++	}
+ 
+ 	/*
+ 	 * APP_INTEGRITY row is always the last row block,
+@@ -1295,6 +1305,11 @@ int cyapa_pip_check_fw(struct cyapa *cya
+ 		return -EINVAL;
+ 	}
+ 
++	if (fw_app_len / CYAPA_TSG_FW_ROW_SIZE > flash_records_count - 1) {
++		dev_err(dev, "%s: invalid firmware app length.\n", __func__);
++		return -EINVAL;
++	}
++
+ 	/* Verify application image CRC. */
+ 	app_crc = 0xffffU;
+ 	for (i = 0; i < fw_app_len / CYAPA_TSG_FW_ROW_SIZE; i++) {
 
 
