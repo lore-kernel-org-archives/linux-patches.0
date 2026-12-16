@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444627;
-	b=O1uhCluJLUcrMoXI/5i7on4FOcK4hN+vMcPDE/xH2eWMjM/Qr0u8CIEW6oWvIdXKhSdD
-	 KQHR4m6cmz21TPsHNaa79T2EbuhwK5Cw8pbMytmuNUPNLpwcjFJ/KMdl3UgI44dLydE8+
-	 zXRjJw+ORSDm76toGg9uEnE8TUUyWuv5PS+v/HeVf/KKXcE9wK4V/yvraQBiIFxk8ZUvm
-	 wLm3kcQzD/A01JZl5oekvmRkblAD2HOANgfeBaaQ6prR5Yh+pD4y5PkJ8/Y44AmmYusPg
-	 ehdjOtdB44fSdjzKizNiOpFCFH0yB1MbEB7jZIDN/tPvFSCGi3FMHHav8MeIm79uWWg==
+	t=1797444629;
+	b=PtVY28dckqwTRENcQn+8st8qOUiZkEKtnN1y8oSGspSQxJ10lAs+QOwCMQl2B15JOcRn
+	 w4d+NADss39T+VzYmIzLoBnkAZ6bVyld2ZREoY8n4EozIg5mnEDKlPSQmNbW4l3N/4RZ3
+	 5jeZcgemd3OXQKIPzRymkNTqTm8CzJnLJVRcwE8l541PZoxpjKg3iR68NjUGT0Ot3rsrr
+	 75H2mZvFYMNN/7xn+ofJ8PcdIhthOq8EDyNOGo2rCYgo5MZ47S2bj5/4mGzJzebSeseO7
+	 g17ozTYYlUAkuepQN9t1ylqaA3Y5MTsmecbYhme+oN3lEYDXuuFiuurS9ws0wcadnaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=++VZAE3feQeZbLzKmxccaKQdN1zwZ+YZQ+uHi4hQ1f8=;
-	b=45ENKN6H3S1OSJrv9tJniwkaShJtYuTHzzSDcpWN5XSS1ALPFqpX9q8+7QHhHIZr9L1b
-	 1+uNH/neuYiqUc/4K4Gjyd1an4X3vpMzqoIfl9CsfcZAFYooj85qmuisyMoCXr+M9hVnU
-	 LpGzAbiuHxVZCWIq2BumdulFceLbQ2RHI9zr71+8EOI85UMiMYhrzyOFCQfgkZCl6F06T
-	 BOWia1AnA0shcK9r47rD6FvNht/2Pfyto4GUei+oGL/zL/5jPBXh8I2XsrG++1P9kIg2b
-	 /xZLOGN6Sa6og2bSuIsxezLqNdeJZyRCQIwpJa5h8GxKJml0yCvJ8kJcRgF+UOsym0Q==
+	bh=KUkS2HLRboxSfj5pjXXl0iVY6HLdifZGvSZZr9dDZew=;
+	b=syJ744TvRq3Zw23EhLbijbED9znrKE6hjyEFh9rVRbC81l/Vt4nIc22Y2kifgFkHWa/f
+	 Uy3BnGXYh5ly/7LIS24OWAM8I344m97V/u9HhAq5XDxPuz+K94YSrN97wrI/Q2T7Mbh7t
+	 CZ2zuBVopM94dDxFaTanZy01+964VgB71MpouO1OyNIqeAJVznM1ksff9PcLtgbnfQOXg
+	 Ht1SqGO7M9YXzqBXbcy4UgWOkJMh45hmyaetnCklq2ZLEv7Z7vgCIcFzYxhDkNVZHwidS
+	 Klq8qoNGxMZZufNgwD/wljMpeMQ9rQnaZVqfqdJs7uUoPtCxmO8Gz3xogshvXFgXsJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nwe2dNTK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOpmA6Wp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDF4F606A32D;
-	Wed, 16 Dec 2026 18:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E1C606A32C;
+	Wed, 16 Dec 2026 18:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nwe2dNTK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02A581F01565;
-	Wed, 16 Dec 2026 18:10:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOpmA6Wp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1A311F01567;
+	Wed, 16 Dec 2026 18:10:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444626;
-	bh=++VZAE3feQeZbLzKmxccaKQdN1zwZ+YZQ+uHi4hQ1f8=;
+	s=korg; t=1797444629;
+	bh=KUkS2HLRboxSfj5pjXXl0iVY6HLdifZGvSZZr9dDZew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nwe2dNTK94/Wi7a/Q5xj9+AoJPVok+9q+nl+0YxsVQdGh3c1MMjtXhtFL4zeqc4Ks
-	 2WH7hAPsGIhXkwlHF6p90tuRD+zILi1AirqRUyNlq2NzP4jDLu8FZBZjOMQd2Nc9LC
-	 Vvg3dPHntLn3EJGvNx1AxXZZH5S3oRyBSluLYILE=
+	b=iOpmA6Wp3L2Xvhlg1hitQ4tqiIqtXMde2WpVE7PWj4/ZCQYB1TFfnN+pw9i9eZ1cB
+	 UXVVleOtkr6hbzDDl8/NOK3xeGl0dk9oRNvdPCCZzN5p2S11u+cxQCpm9b9zZEykrF
+	 kNzlVfb8wI14XPGAPX0x6KWaj+Ghz34zXkfRPhEw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Chad Aldreda <ca@modelmiser.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 176/540] Bluetooth: L2CAP: validate MPS and MTU in ECRED connection response
-Date: Wed, 16 Dec 2026 15:47:13 +0100
-Message-ID: <20261216145251.023050851@linuxfoundation.org>
+Subject: [PATCH 6.1 177/540] Bluetooth: vhci: Serialize packet reception with device creation
+Date: Wed, 16 Dec 2026 15:47:14 +0100
+Message-ID: <20261216145251.048936818@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,62 +69,127 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 1645edfa8c29e43239cca615cefcb19959d3aa36 ]
+[ Upstream commit f8ba3e2e82f06cbd469d6ee249fbf86c138247c9 ]
 
-l2cap_ecred_conn_rsp() stores the MTU and MPS from the peer without
-checking them against the minimums required for enhanced credit based
-channels.  The other LE and ECRED handlers (l2cap_le_connect_req(),
-l2cap_le_connect_rsp(), l2cap_ecred_conn_req(), l2cap_ecred_reconf_req())
-all reject values below the minimum.
+The hci_dev passed to hci_recv_frame() must stay alive until the receive
+operation finishes. __vhci_create_device() stores data->hdev before
+hci_register_dev() and frees the device if registration fails.
+vhci_get_user() checks and uses that pointer without taking the
+open_mutex held by the creator or a device reference.
 
-With an MPS below L2CAP_SDULEN_SIZE, the pdu_len computation in
-l2cap_segment_le_sdu() wraps:
+An incoming packet write can overlap the delayed default-create work
+scheduled by vhci_open(). If registration fails before acquiring the
+registration reference, the following order is possible:
 
-	pdu_len = chan->remote_mps - L2CAP_SDULEN_SIZE;
+  Default-create work                Packet write
+  vhci_create_device()
+    mutex_lock(open_mutex)
+    data->hdev = hdev
+                                     vhci_get_user()
+                                       load data->hdev
+    hci_register_dev() fails
+    hci_free_dev(hdev)
+      bt_host_release(): kfree(hdev)
+    data->hdev = NULL
+    mutex_unlock(open_mutex)
+                                     hci_recv_frame(hdev, skb)
+                                       read hdev->flags
 
-pdu_len is then clamped to the SDU length, which l2cap_chan_send() has
-already limited to chan->omtu, so nothing is over-allocated and there is
-no memory safety issue.  The result is that the whole SDU is sent as a
-single PDU, larger than the MPS the peer announced, and a channel is
-established with parameters the specification does not allow.
+The packet retains the pointer before the final put and reads flags
+after the allocation is freed. The HCI_UP/HCI_INIT test therefore
+accesses freed memory before it can reject the packet.
 
-Apply the same L2CAP_ECRED_MIN_MTU / L2CAP_ECRED_MIN_MPS checks that
-l2cap_ecred_conn_req() uses and drop the channel when the response
-carries smaller values.
+Hold open_mutex from the packet-side pointer check until
+hci_recv_frame() returns. Creation and its error cleanup already hold
+this mutex, so the writer waits until they finish and cannot retain a
+failed device allocation. Release the mutex on the missing-device error
+path too.
 
-Found by LLM-assisted manual code review.
+KASAN report as below:
 
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+    BUG: KASAN: use-after-free in hci_recv_frame+0x4e/0x7e0
+    Read of size 8 at addr ffff888107034138 by task python3/500
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? hci_recv_frame+0x4e/0x7e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? hci_recv_frame+0x4e/0x7e0
+     kasan_report+0xe0/0x110
+     ? hci_recv_frame+0x4e/0x7e0
+     kasan_check_range+0x105/0x1b0
+     hci_recv_frame+0x4e/0x7e0
+     vhci_write+0x35a/0x4c0
+     vfs_write+0x637/0x1010
+     ? __pfx_vhci_write+0x10/0x10
+     ? __might_fault+0xdd/0x190
+     ? __pfx_vfs_write+0x10/0x10
+     ? __pfx_hrtimer_wakeup+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? common_nsleep_timens+0xa8/0x160
+     ksys_write+0x111/0x200
+     ? __pfx_ksys_write+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? restore_fpregs_from_fpstate+0x55/0x100
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+    The buggy address belongs to the physical page:
+        page: refcount:0 mapcount:0 mapping:0000000000000000
+    index:0xffff888107036a40 pfn:0x107034
+    flags: 0x200000000000000(node=0|zone=2)
+        raw: 0200000000000000 ffffea00041c0308 ffff8881887bf180
+    0000000000000000
+        raw: ffff888107036a40 0000000000000000 00000000ffffffff
+    0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff888107034000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     ffff888107034080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+    >ffff888107034100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                                            ^
+     ffff888107034180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     ffff888107034200: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+    ==================================================================
+
+Fixes: 23424c0d3169 ("Bluetooth: Add support creating virtual AMP controllers")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Tested-by: Chad Aldreda <ca@modelmiser.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/bluetooth/hci_vhci.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 09cc47fcfcc8a..783f51d331843 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -5505,6 +5505,16 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
- 				break;
- 			}
+diff --git a/drivers/bluetooth/hci_vhci.c b/drivers/bluetooth/hci_vhci.c
+index defa499595eac..be84206e8868e 100644
+--- a/drivers/bluetooth/hci_vhci.c
++++ b/drivers/bluetooth/hci_vhci.c
+@@ -402,7 +402,9 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
+ 	case HCI_ACLDATA_PKT:
+ 	case HCI_SCODATA_PKT:
+ 	case HCI_ISODATA_PKT:
++		mutex_lock(&data->open_mutex);
+ 		if (!data->hdev) {
++			mutex_unlock(&data->open_mutex);
+ 			kfree_skb(skb);
+ 			return -ENODEV;
+ 		}
+@@ -410,6 +412,7 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
+ 		hci_skb_pkt_type(skb) = pkt_type;
  
-+			/*
-+			 * Validate MPS and MTU per BT Core Spec
-+			 * Vol 3 Part A Sec 10.2
-+			 */
-+			if (mtu < L2CAP_ECRED_MIN_MTU ||
-+			    mps < L2CAP_ECRED_MIN_MPS) {
-+				l2cap_chan_del(chan, ECONNREFUSED);
-+				break;
-+			}
-+
- 			chan->ident = 0;
- 			chan->dcid = dcid;
- 			chan->omtu = mtu;
+ 		ret = hci_recv_frame(data->hdev, skb);
++		mutex_unlock(&data->open_mutex);
+ 		break;
+ 
+ 	case HCI_VENDOR_PKT:
 -- 
 2.53.0
 
