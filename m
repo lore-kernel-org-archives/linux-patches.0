@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441040;
-	b=aOvA/iTa1xFfIJZ2e/mdAlXoL9djX7QvMKD48I2sccu2wVHlczevbpA21T1LiEsfTwsH
-	 tdpK+ntsP7FgChPfxAuF/767pYw9hWSb1QaPAqRRqdEYkwVfpHSyHhM8PsntqfBYzHEn2
-	 ymxXg05lPC50v8v0X9wE2YAUAeAjoKgFDNVncnD3bdRrF1RDsjfz2VtxsDKbKHAJrGYea
-	 qng7dJXKynssHlOF2V6eRFWuooRCa6WS0F2vPgjtC7ngcjCyoLP54tT8VWuM0PIQkT3k5
-	 nuLfa3WwfFFQdSmqS8GpemuNitILsM8KU3a2v1w62t0kVvHfJYzxjpMWxPgO/6fz9Mw==
+	t=1797441043;
+	b=0NILRoBuR3TixKxFbsnBBlWqFaiISx7fU5ar8snZUoXNLFA0b0j1otXhlbpU24xdXf2H
+	 5MxHis/I9LN6Qo3EouA1oUjoesjGWtJ60Sc8t7/obvoL1XoexVMnQrVjALK2V1kq0rVEI
+	 yDMvj0gdwiSEdfDr3+o4bpTt5OnTG4LY6aHUKSxEJA+GtEhic5TeLZpGVfFjmQH8vzE2e
+	 8xXs3WV2mGub9c95monB0gSn0rdd3bbhpFsHx1sufie4iBJOreqS0jKot5RJm1ipqsxua
+	 eYelzmlarCJa0N32Kaobz2M68LlNJwL4X6jRP2kF3MlYBFfhet4ifS6CaR1/60UEeFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MjJpjCMboRbop7o1jmoTIslhurtBG8wEV7lpwSTyCJA=;
-	b=gAH6ONKnfbfjzEA4GQyRS77BVVfR25DOGMFlmxm8XIBtfcHpWMdXZ633RGE6QIl8Tf46
-	 CcndI+kh8qWJ6RLL91Yll8911yBJQHNcsWyq0CmGYvH/pjvLQyjCOUz+0r6+uwGx34DmA
-	 OnIt4Z5rT/PwjiA0y8U8oSOOKE4/atLrsB8O0ZA1/KM/C2LzA3dfVk86jj7lG6SFMzmYK
-	 kmwUYxDxsKhRv6htpebMs1n4P0jW7/JdJmnOV73l6BAvK7HxnByf2NO2GDXLeX8bcJ/qN
-	 12CBCdpzTbYedkUb7xqQH0iVgbHeiU7ybl2jpTb1Gw6MQXoqpg1QzDl9s3Tz7dAIeCA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=katFc3lL0viBKrKfJ0wV3FirRi66rQGtza0KC9SlJLs=;
+	b=x428dcZcSBmkU0mR8A54m1ujTR8/zA8Wl2NaJeKyqECINtjju/Mk6p+U93QiMiv7WjVZ
+	 EunavnN3t66J5v8Wi/aA6/3ugOgZsy/RrD9ZY5HitigCH9tflHNRa3HDK1iPaTa8JNMHG
+	 qqcoZ97KqAgwGFLqr83tES3Ux3RgqkISGmUHofY20pymL0EfLnV5tfml4hnZ96/zR0+iO
+	 k/1/YGFBpI6pDx4OOK2+agSy2TrsdUTgPP1R8YXIDL9/yXIKrfyfZ6y5ygGiuy8jqUVak
+	 vreWMqRMHL2f0OcJRx9IzrDypnz4kqfazFxJvwgT2IwN48uxsDmfK54h0gcMPq+TB6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iM1CAFZK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uoJzNc75;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B387606A321;
-	Wed, 16 Dec 2026 17:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D4C606A321;
+	Wed, 16 Dec 2026 17:10:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iM1CAFZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4321F00936;
-	Wed, 16 Dec 2026 17:10:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uoJzNc75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 576841F00936;
+	Wed, 16 Dec 2026 17:10:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441040;
-	bh=MjJpjCMboRbop7o1jmoTIslhurtBG8wEV7lpwSTyCJA=;
+	s=korg; t=1797441042;
+	bh=katFc3lL0viBKrKfJ0wV3FirRi66rQGtza0KC9SlJLs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iM1CAFZKQXpckqOWkJHAXSBsR6J0Hl15nk7G4Tx+Jso1OQH3r2IOuxqtPp/ExWYEU
-	 PdX3o0M0mlXvkHjpNTMwXDTtXyvmsCoL+MV3upVMdT9I6U/hfuwz2n9YXCUlr/tXQ0
-	 n3Qa7uOr25q4ndymz/e4v5yrq12PKVGfntdWULfY=
+	b=uoJzNc75Az8aMaVUZ6AsmPkJwSQT3kBe+mV6YhNRGKlsApICw5vyGwp1vkV/Yx7QK
+	 Qf68XAuwYdbf7RmUqcoaFz9X3pctkK3IesmTqo5WiTswzJ+Xxyp3PtYUyZw37lq6Qd
+	 P22QAfp5kMzD1sK7YKikfDYUqOkB/p382nrLBFqY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kalpesh Solanki <skalpesh942@gmail.com>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+	=?UTF-8?q?Jens=20Emil=20Schulz=20=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 282/747] bonding: reject IEEE 802.15.4 and 6LoWPAN devices in bond_enslave
-Date: Wed, 16 Dec 2026 15:45:52 +0100
-Message-ID: <20261216145313.538812572@linuxfoundation.org>
+Subject: [PATCH 6.12 283/747] pinctrl: ocelot: use a raw spinlock for the GPIO regmap
+Date: Wed, 16 Dec 2026 15:45:53 +0100
+Message-ID: <20261216145313.566108438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -64,71 +62,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Kalpesh Solanki <skalpesh942@gmail.com>
+From: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 
-[ Upstream commit 297ae15901733df7562a6781613fb49f3d270401 ]
+[ Upstream commit 754c5f89ae2eafd6aabb4ef01917211faa0485ce ]
 
-When the first non-Ethernet slave is enslaved to a bond,
-bond_setup_by_slave() copies slave_dev->type to the bond device.
-However, the bonding driver does not set up subsystem-specific
-mid-layer contexts or private structures:
+The irq_chip callbacks .irq_mask, .irq_unmask and .irq_ack access the
+GPIO regmap. genirq calls them with the raw spinlock irq_desc::lock
+held, for example from irq_startup() in __setup_irq(). The regmap is
+created with devm_regmap_init_mmio() and guarded by a spinlock_t, which
+is a sleeping lock on PREEMPT_RT and must not be taken under a raw
+spinlock.
 
-1. IEEE 802.15.4 routines (such as ieee802154_llsec_dump_table(),
-   nl-phy.c, and socket callbacks) identify WPAN devices by dev->type
-   alone and unconditionally dereference dev->ieee802154_ptr and
-   dev->ml_priv (ieee802154_mlme_ops). Because bonding never allocates
-   these, this results in a NULL pointer dereference.
+Make the GPIO regmap use a raw spinlock. Its accesses are short MMIO
+reads and writes. The other regmaps of the driver are not used from the
+irq_chip callbacks and are left unchanged.
 
-2. The 6LoWPAN netdevice notifier (lowpan_event()) identifies devices
-   by dev->type == ARPHRD_6LOWPAN and treats netdev_priv(dev) as
-   struct lowpan_dev. On a bond master, netdev_priv() is struct bonding,
-   so writes to lowpan_dev(dev)->ctx.table flags on events like
-   NETDEV_DOWN corrupt the bonding driver's private state.
+The issue was found with CONFIG_PROVE_RAW_LOCK_NESTING on a lan9668
+board (pcb8385), when a level low interrupt on one of its GPIOs is
+requested, and was seen on lan969x when a PHY interrupt on a GPIO is
+requested:
 
-The team driver closed an identical gap in commit 9043be310c6a ("team:
-reject CAN, IEEE 802.15.4 and 6LoWPAN devices in team_port_add"). Bonding
-previously only blocked CAN devices in commit 8ba68464e478 ("bonding:
-refuse to enslave CAN devices").
+  =============================
+  [ BUG: Invalid wait context ]
+  -----------------------------
+  swapper/0/1 is trying to lock:
+  c3046c10 (pinctrl_ocelot:34:(config)->lock){....}-{3:3}, at: regmap_lock_spinlock+0xc/0x40
+  other info that might help us debug this:
+  context-{5:5}
+  locks held by swapper/0/1: 6, last CPU#0:
+   ...
+   #4: c3200b5c (request_class){+.+.}-{4:4}, at: __setup_irq+0x140/0x840
+   #5: c3200a7c (lock_class){....}-{2:2}, at: __setup_irq+0x168/0x840
+  stack backtrace:
+  ...
+   _raw_spin_lock_irqsave from regmap_lock_spinlock+0xc/0x40
+   regmap_lock_spinlock from regmap_read+0x2c/0x80
+   regmap_read from ocelot_irq_unmask_level+0x6c/0x240
+   ocelot_irq_unmask_level from irq_enable+0x38/0xc0
+   irq_enable from __irq_startup+0x70/0xc0
+   __irq_startup from irq_startup+0xb8/0x180
+   irq_startup from __setup_irq+0x4d0/0x840
+   __setup_irq from request_threaded_irq+0xbc/0x180
+   request_threaded_irq from devm_request_threaded_irq+0x70/0x140
 
-Reject ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and ARPHRD_6LOWPAN
-devices in bond_enslave().
+With the fix the report is gone on the lan9668 board.
 
-Fixes: 872254dd6b1f ("net/bonding: Enable bonding to enslave non ARPHRD_ETHER")
-Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
-Reviewed-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261112130833.233208-1-skalpesh942@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: c297561bc98a ("pinctrl: ocelot: Fix interrupt controller")
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/pinctrl/pinctrl-ocelot.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 7d862ade5519d..66397cbe0e803 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1929,9 +1929,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	int link_reporting;
- 	int res = 0, i;
+diff --git a/drivers/pinctrl/pinctrl-ocelot.c b/drivers/pinctrl/pinctrl-ocelot.c
+index d1ab8450ea93e..d26957eff05eb 100644
+--- a/drivers/pinctrl/pinctrl-ocelot.c
++++ b/drivers/pinctrl/pinctrl-ocelot.c
+@@ -2057,6 +2057,7 @@ static int ocelot_pinctrl_probe(struct platform_device *pdev)
+ 		.reg_bits = 32,
+ 		.val_bits = 32,
+ 		.reg_stride = 4,
++		.use_raw_spinlock = true,
+ 	};
  
--	if (slave_dev->type == ARPHRD_CAN) {
-+	if (slave_dev->type == ARPHRD_CAN ||
-+	    slave_dev->type == ARPHRD_IEEE802154 ||
-+	    slave_dev->type == ARPHRD_IEEE802154_MONITOR ||
-+	    slave_dev->type == ARPHRD_6LOWPAN) {
- 		BOND_NL_ERR(bond_dev, extack,
--			    "CAN devices cannot be enslaved");
-+			    "CAN, IEEE 802.15.4 and 6LoWPAN devices cannot be enslaved");
- 		return -EPERM;
- 	}
- 
+ 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
 -- 
 2.53.0
 
