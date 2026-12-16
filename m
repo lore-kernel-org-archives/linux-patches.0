@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438695;
-	b=EoquKDtkMrWsGfK9xt05ZCiSFznbIXu4o6OFokQoTlTQgOcSuJ+uqMJpYZ1CbRESCM18
-	 cddD7KC/5HUM5efcT7WjCDfwbCVpdLZH+gKf6zAMT1SDk31lEwEP7yIIug2q/dnfF8+73
-	 RrMtVW9WPwcCf9b4i56ohXAdKZWccDSav3PpLJKIta/Vf8Im/S8tAH9hDiIDj4+VHzDiZ
-	 1DalmRJFmYk3GZ8KWQlzVLnngF9FhXl7OsztK5eTZN32BXt13VzlDfzzbofsEzjIWXNa8
-	 GgQuDCmoBE7BkjhpRcRwa5XX6gBGHnkvJrRoEleoSXEtX+GjE7uUZPBmLjLbjMMA25w==
+	t=1797438697;
+	b=hIs/3rR9ct1tMC3nQ7kkFwCa5zF0aZ8YOM8llAaU1dxj9lVDuFl6nXTxjV4xsZWyWie4
+	 B+g/fbObM0zZNE65gxs5gt7hsrgZkGJ1e7ly8dWOQE9phojdc2g7gnEA8V16x0yTNphHl
+	 HlixzbhaH847YTl46mW70hge3xOYHuHvOehYbZfZk4vI5hHRRQ5UJiKwrSCtVAUWbJtWM
+	 WLNkNebCbFDnnRlA9vuVHnIHpKuJuCO4r7vQHIifDlcXClPXUZGAhO1w2viin+z8IobAq
+	 5rQeDz64D7URsdSooymjVxj4o+jSQWJnWHas58btATree06aZvf/A2GbamyIzH8v1hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v0B2uS0AzhVMG3+jZyTzw2rOOoNqQtMLbLK78DObyUg=;
-	b=F3QgXpyneEp9Buqk1epNfZGaMBnD+lK+MQqB2yZkdBdfcoKMMdcQGW9/4kJyYnrQmHu1
-	 AoojHhYVD4QiHzPwixmRLNHc0MlF1sVDDtWEQc6M9M1fIaIt78agtjPue/D3+QWfSVevY
-	 fAe6TjB+IVmtycLmN5JXyw0Z2aoOedf5s5UjqYdoAoB0h9II0rmYNZ+dwQKTK5rRTqhft
-	 lQeiqZAirdbYKZeTjis/XDWJCzMnOLv5uy1KPxPv84/x/GKsI033sPd4rFID2fJheGhF0
-	 OWTd5Dar17gcLW/ioIRCwvZjTBLfObABUFIOLO7Krii+ceS9fPi60nCwF2T3T18DKYA==
+	bh=2PjN3LhdUyllEC+3HvuRp5Wc7LgmlhLUb0Nkg3R6ZMk=;
+	b=vi7pT4NeK/C4SDJqkZugTE40KjBHOjSu6UvcgoBFILqZPafmSKOU1g9cwKXBWJCSp+8D
+	 uJjR7VKKA+k7PHLsjcVh03/i2LY4t/OBez6cq3EAu5+YZeaF5gPZFSc5VfEbVyEJQgxnp
+	 2VraoNbwZDd865oxipD3pl9cc8/qosq+89O1okb4buO5O9dzMHeR5InGiK8du+KDWXa9G
+	 IeV+jFnqAW7snsqY+Bzzc0inex58HC7Jx2cs6BnwDhfg1DCeh21YycOL9DBVPwvj0jy6z
+	 mb+6xbAcfW2Zed5KMs4yZ7HpKH9Vvjv5wyZGMNgKBBFpUPhMwJ9l0/uPFXK145AKc+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LQ4qJg2b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+bjYwq7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210D6606A32D;
-	Wed, 16 Dec 2026 16:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72FB606A32D;
+	Wed, 16 Dec 2026 16:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LQ4qJg2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748711F00936;
-	Wed, 16 Dec 2026 16:31:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i+bjYwq7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E951F00936;
+	Wed, 16 Dec 2026 16:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438695;
-	bh=v0B2uS0AzhVMG3+jZyTzw2rOOoNqQtMLbLK78DObyUg=;
+	s=korg; t=1797438697;
+	bh=2PjN3LhdUyllEC+3HvuRp5Wc7LgmlhLUb0Nkg3R6ZMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LQ4qJg2b/ajOHw+Sh3MjXD29LUTaWc10sSUEkw5/VghkX8qTBT9nRHa3ZIdsDGb3d
-	 +yuFWA+4hn4uTIEb+ot5YQL++jwDzh1K0pB+Zkkplzj+BVzX64g912I04bu3EmPjIF
-	 1V1jzWjQanY+Vxk0HDh5aasJbjr6v6+TWGQ4JHII=
+	b=i+bjYwq7a342h44RpoZLpIG1A24dup26hBLvTf8JSKCbnc8UsSYyi2WzFuMS1qR1F
+	 A8PnHTnixNbMf9Kx6sBHmL246MPRKBtUmP7vqGTaR8en6MEse93sdYDVj2TdCefNzl
+	 a1kWIrvU3hpTZB1kXYJryfMm5rfKcqa9+sady6Vc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jules Mercier <jules@les-mercier.fr>,
-	Peder Bergan <peder.bergan@gmail.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: [PATCH 6.18 396/986] rust: bindgen: Preserve sched_statistics alignment
-Date: Wed, 16 Dec 2026 15:44:15 +0100
-Message-ID: <20261216145338.671069968@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Carlos Llamas <cmllamas@google.com>
+Subject: [PATCH 6.18 397/986] rust_binder: treat ESRCH as BR_DEAD_REPLY instead of BR_FAILED_REPLY
+Date: Wed, 16 Dec 2026 15:44:16 +0100
+Message-ID: <20261216145338.693590480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,47 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peder Bergan <peder.bergan@gmail.com>
+From: Alice Ryhl <aliceryhl@google.com>
 
-commit db75368a8696a63ba83b56ad8420f1e2fe3b32a3 upstream.
+commit 861ecc8c78417e3104f3206f1bed82bf461cf591 upstream.
 
-With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
-still cache-line aligned. Bindgen omits the alignment of the empty
-type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
-fields, so fields following stats can be misplaced in the generated
-task_struct. On the reported arm64 build, Rust Binder reads the wrong
-pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
+When sending a message concurrently with it exiting, the transaction may
+fail with ESRCH if the timing is right. Since this is delivered to
+userspace as BR_FAILED_REPLY, userspace thinks that something went wrong
+with the transaction, but actually the target process just died. This
+usually leads to the sender aborting.
 
-Make sched_statistics opaque so bindgen uses the C size and alignment.
-Rust has no callers that access the fields of this type.
-
-Reported-by: Jules Mercier <jules@les-mercier.fr>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1269
-Link: https://github.com/rust-lang/rust-bindgen/issues/3549
-Tested-by: Jules Mercier <jules@les-mercier.fr>
-Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
-Link: https://patch.msgid.link/20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+Cc: stable <stable@kernel.org>
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Acked-by: Carlos Llamas <cmllamas@google.com>
+Link: https://patch.msgid.link/20261118-binder-esrch-is-dead-v1-1-a45bb951fd14@google.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- rust/bindgen_parameters |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/android/binder/error.rs |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/rust/bindgen_parameters
-+++ b/rust/bindgen_parameters
-@@ -23,6 +23,12 @@
- # warning. We don't need to peek into it anyway.
- --opaque-type spinlock
- 
-+# Bindgen omits the alignment of empty structs. Bindgen 0.73.2 also stopped
-+# forcing padding before over-aligned fields, so following fields can be
-+# misplaced. Making the types below opaque preserves their C alignment.
-+# https://github.com/rust-lang/rust-bindgen/issues/3549
-+--opaque-type sched_statistics
-+
- # enums that appear in indirect function calls should specify a cfi type
- --newtype-enum dma_data_direction
- --newtype-enum hrtimer_restart
+--- a/drivers/android/binder/error.rs
++++ b/drivers/android/binder/error.rs
+@@ -46,8 +46,12 @@ impl BinderError {
+ /// should be stored as the thread's extended error when given to userspace.
+ impl From<Error> for BinderError {
+     fn from(source: Error) -> Self {
++        let reply = match source {
++            ESRCH => BR_DEAD_REPLY,
++            _ => BR_FAILED_REPLY,
++        };
+         Self {
+-            reply: BR_FAILED_REPLY,
++            reply,
+             source: Some(source),
+         }
+     }
 
 
