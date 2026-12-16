@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433799;
-	b=EYxQwE+cmpmrRdVlK7GN64fv1owW9n/miKRnf6WAdCUuhpCN82ulg40v5ozyKIxJHTQf
-	 WWXaKzWsGX3huP0r2JwnGvmEgDtnwbfByLScozZ8XKSF7nHFl8rKt1JD1FDvgQ80f6CyN
-	 7v6PmzU3q09rjbZ2ZATnHpwlYRTK2JejezAimT0kDHHuL+sIaD3EwGdsbz1YP7eMNNmuV
-	 cRALgwnGTzwOEnrDXPtKIHxYbI6kjnimXBajUpZVbU8d/qZHISYNgWKX7gtJKotZf2Hdj
-	 eEy++ERSGXVfxRX3LcyxbbVKcfUK3If1j3rWaCks2p9tuETfhSNXmYr9cK6qs4h1MCA==
+	t=1797433802;
+	b=TjhsfC1Dl8GnVSa3uZTiQ7plADIfZ/Cjlc1LzqO59bvX+U1GMChZalNPAwadUORjTEEJ
+	 q14fwaLwGIGvvrFHasEehY4lkemZ+GcO/cvnOM+4T0laN+G5OD3vBTC/FwX4B7RxdC1yM
+	 xMTtLYaOW3AQouMY9K2z/8Dipl3LGwoLmZrq0Zv52kORSrJtiVaRBpnuCs/AmoIpTN997
+	 C5UGSyZJJsZpOLCTGDuOwmeAVnFrW00whilZ8e0Jm+K/+h9ECQQrNavn3LKdiPLxc4XJK
+	 hihBl7JZqtGKZK1PTyzx4fxQdLTwwTaU/jboh44r9Yfw/gtwC5TgMtQZJB0ypm1nKpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VZ6AWLjza3DPuk2zjmDPaIQMGVep3Lxt0tGYzNhKdcs=;
-	b=bh0TUxgX8nMcAAqgUsUjTw23fjHH8jSbwS2rYWogLdBWj3BoTjwfEuv6sCpk71CoPj24
-	 LGI9hm93Jqy2WmsQWD+ptLZE2wNot6ahRXhdk17hvLgmP9fyUWPF6mYPud6EuuYCA86Ed
-	 g6aCF1g1H4Gc8d4P0T0/UiMLeY6sp1Ae1iGhCL4uya0I2lP9Pq9RwM0GSRjUDCXtC9stD
-	 7Lx5UYxzQ/SPdayY4eiX6WNJz4vIoBGhnfe4yPhsnZ5XNfV+PoPqQL7zJfZ9ZdKIEWWE7
-	 4Co5QQWidJ3BKohT3iNT6Xgz5puFitdSb/u4G+OMjifpD/IXosw4g1WH8nZTrcWS80Q==
+	bh=5Q19ILTrGrf6m3x3t5njC+uBQYtEv3tsiU6Z5T5K5ug=;
+	b=5WH1TIqmqijo5SFxs05X4yw9Xv1NAYKIafX3fcqBMav3tCOWzJmQJjIAbisj0n3B+Q/C
+	 AllTG4d3zkqj0mbwQQdZG9k0hXtlf4x6U5aajRgfGIoXMe32RRhL4umcX6o2br4IwOFeP
+	 fnVj5VNLJF0YL1j/4Of/8HM71TyzkItK70fAPI3ItwMZ95VOJw5B0HC6x1PmTQ2XRQiwj
+	 G+YMT21NDqtyQ3kloh0tIaFL6GssTMK67txbmpjXmB7apQ+rRY99E+Gbu17WKgI+1vmee
+	 MVWtqLo4pf9El2cEzC0090YO3o5aqj8/PW9MDBJdoHoPp6L335mvu+rgvSU5bE7x3hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lgxJMN/c";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yES9O37V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84511606A31D;
-	Wed, 16 Dec 2026 15:09:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC92606A31D;
+	Wed, 16 Dec 2026 15:10:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lgxJMN/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7BE71F00936;
-	Wed, 16 Dec 2026 15:09:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yES9O37V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A976D1F00936;
+	Wed, 16 Dec 2026 15:10:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433799;
-	bh=VZ6AWLjza3DPuk2zjmDPaIQMGVep3Lxt0tGYzNhKdcs=;
+	s=korg; t=1797433802;
+	bh=5Q19ILTrGrf6m3x3t5njC+uBQYtEv3tsiU6Z5T5K5ug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lgxJMN/cOA+x+oPSriGli/prrJx0xfdrBxo3vBPrwPdyBuFcVcCqr03roWoBXzZvJ
-	 hsY+oI+bLmDEf4z9rDXDehwXmj1PuYAsjOLY4BUP9Sz0Trc1CWmZahXzZy+SDztO7K
-	 ABI8nVavxrliqjSA8tjPkkGquQJ7RaoFBdvTuzO8=
+	b=yES9O37Vv2Ps00NFT5t27dvnmhkwkzGq3j14/q6eoNAozwzxNj9G5MuX2ropCjN7o
+	 8ui79qdoPh/w6EkZUI5pmQwPayf8hSEjQc9buxjq6mo37xnDVmCu6P0s7PSh4kJMuz
+	 PYab/A/JVoJ13aKx8yuynXLIXcgFVGYMl9n6/o+w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gal Pressman <gal@nvidia.com>,
-	Nimrod Oren <noren@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Zhang Hewei <memoriaru@foxmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0326/1124] net/mlx5e: Fix XSK pool corruption when switching channels
-Date: Wed, 16 Dec 2026 15:41:07 +0100
-Message-ID: <20261216145350.610539600@linuxfoundation.org>
+Subject: [PATCH 7.3 0327/1124] net: sparx5: fix RX ring stall on frames from inactive ports
+Date: Wed, 16 Dec 2026 15:41:08 +0100
+Message-ID: <20261216145350.637798677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,85 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gal Pressman <gal@nvidia.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit ff1ee9cc8993b1e5cf6459108dba1576fee221d0 ]
+[ Upstream commit 81d2cf1c6d567260e3195d2ef049f44446a462a7 ]
 
-When the device supports tis_tir_td_order, mlx5e_safe_switch_params()
-closes the old channels only after the new ones are activated.  With an
-AF_XDP socket bound, the old and the new channel hold an XSK RQ on the
-same pool.
+If the source port of a received frame does not map to a port with a
+netdev, sparx5_fdma_rx_get_frame() returns false without consuming the
+DB. The DB keeps its DONE bit, so every following poll picks the same
+DB and grows its skb with skb_put() again. This ends in
+skb_over_panic(), or in an RX stall if no more frames arrive.
 
-The old RQ returns its buffers to the pool while the new RQ is already
-allocating from it. Since the pool is lockless and expects a single user
-at a time, it gets out of sync.
+Drop the frame and return true, so that the DB is consumed like any
+other. Remove the extraction queue flush, as the FDMA has already
+extracted the frame, and ratelimit the error, as the source port comes
+from the hardware.
 
-Close the old XSK queues before activating the new channels, the rest of
-the old channels can still be closed later.
+Confirmed on Sparx5 (PCB135) with a kernel modified to give received
+frames an out-of-range source port, which made the board reset. The fix
+was tested the same way: only the bad frames are dropped.
 
-The crash was hit by our regression tests, with a random sequence of
-binding xdpsock to every queue and later changing the ring size.
-
-This resolves the following call trace:
-  BUG: kernel NULL pointer dereference, address: 0000000000000068
-  RIP: 0010:mlx5e_free_rx_mpwqe+0x113/0x250 [mlx5_core]
-  Call Trace:
-   mlx5e_dealloc_rx_mpwqe+0x38/0xb0 [mlx5_core]
-   mlx5e_free_rx_descs+0x126/0x170 [mlx5_core]
-   mlx5e_close_rq+0x81/0xb0 [mlx5_core]
-   mlx5e_close_channels+0x4b/0xa0 [mlx5_core]
-   mlx5e_safe_switch_params+0x34d/0x3e0 [mlx5_core]
-   mlx5e_xdp_set+0x287/0x3a0 [mlx5_core]
-   dev_xdp_install+0x269/0x400
-
-Fixes: 3b88a535a8e1 ("net/mlx5e: Defer channels closure to reduce interface down time")
-Signed-off-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Nimrod Oren <noren@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261115072934.353341-1-tariqt@nvidia.com
+Fixes: 10615907e9b5 ("net: sparx5: switchdev: adding frame DMA functionality")
+Reported-by: Zhang Hewei <memoriaru@foxmail.com>
+Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-1-343d8bab58bb@microchip.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 25cc80e2a4573..e447e6741f147 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -3421,6 +3421,23 @@ static int mlx5e_switch_priv_params(struct mlx5e_priv *priv,
- 	return 0;
- }
- 
-+/* The old and the new channel of the same index are bound to the same
-+ * XSK pool, which is lockless and expects a single user at a time.
-+ * Close the old XSK queues before the new ones are activated, even
-+ * when the closure of the rest of the old channels is deferred.
-+ */
-+static void mlx5e_close_channels_xsk(struct mlx5e_channels *chs)
-+{
-+	int i;
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+index 15ec9b053824f..8675702bf1504 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+@@ -157,9 +157,15 @@ static bool sparx5_fdma_rx_get_frame(struct sparx5 *sparx5, struct sparx5_rx *rx
+ 		       sparx5->ports[fi.src_port] :
+ 		       NULL;
+ 	if (!port || !port->ndev) {
+-		dev_err(sparx5->dev, "Data on inactive port %d\n", fi.src_port);
+-		sparx5_xtr_flush(sparx5, XTR_QUEUE);
+-		return false;
++		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
++				    fi.src_port);
 +
-+	for (i = 0; i < chs->num; i++) {
-+		struct mlx5e_channel *c = chs->c[i];
++		/* Drop the frame, but report the DB as consumed so the
++		 * caller advances past it and recycles the DCB.
++		 */
++		kfree_skb(skb);
 +
-+		if (test_bit(MLX5E_CHANNEL_STATE_XSK, c->state))
-+			mlx5e_close_xsk(c);
-+	}
-+}
-+
- static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
- 				      struct mlx5e_channels *old_chs,
- 				      struct mlx5e_channels *new_chs,
-@@ -3452,6 +3469,8 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
- 	mlx5e_set_xdp_feature(priv);
- 	if (!MLX5_CAP_GEN(priv->mdev, tis_tir_td_order))
- 		mlx5e_close_channels(old_chs);
-+	else
-+		mlx5e_close_channels_xsk(old_chs);
- 	priv->profile->update_rx(priv);
- 
- 	mlx5e_selq_apply(&priv->selq);
++		return true;
+ 	}
+ 	skb->dev = port->ndev;
+ 	skb_pull(skb, IFH_LEN * sizeof(u32));
 -- 
 2.53.0
 
