@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435279;
-	b=wwW++2XvCZWauFZ7133mYvr9qwHrLjDkZqsHvJ5GMlJ02ND0LkZCuTr+GHxi1TSbbN4z
-	 LEKxSMVqy3Q3nFTM3XuJRSnPJsscr37HQrGgK+ZhMb7hvrut94+YAvhlmIxuY/QQtFHFu
-	 cvN852k8gaPdP2LrE6MuO2fWe7IMlH/LsKiJR9V3qUYLp5kg/1kbcTSI+2rKSq9qScQDb
-	 qa5F3zryxwn30QIGzAtwkWR4zsEIln09X0AB8KrUYaGX6y6MKf2gy5fg/FAfNlNQIFlA4
-	 NMNUg5VJxGccRs/CNicG5I0j6SEkiaOW3AJmZ4pQMtX90aqyZaQ3cFNAwyCDebwTvKg==
+	t=1797435282;
+	b=4yyiAAJaR3jKzW4oWsm3Sc91K40ddcMgnuK/d5EAELxs1NlvpdgvwloQGQ2+BlSCHa/G
+	 llolCCNU2w30cJyxBhEaQQ3h/CI//nkzzJC1l2D5vtl3Kpq/aeHxi6kSTe9ScYJODWPbk
+	 RWoBJlYdxUlJRgxvbdb9on+X1CRUdLQId1YxoRDm/YvwYNXN0F0hAxCCV3tR4vdXi0mI9
+	 Gj2Yn9e1xgvwRlGG/EjcWwfgELBD8CwQZAtd+t3XsGmjm8oK3dcrxNhSjxi85EUMCb0si
+	 LzUPfoxyVU3hoQObLSjNxaucLEWr/C0Ft5eViyDB83TPlCan6U31kxaYLSpS/NQdJiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SlQEnAdh3Pfkl+u/efj3qvqcjwYPtsIfmA5M/nPu67I=;
-	b=iaL9XH9CzWBfbrILZNt+3PiNNK8a3DZPGywYgnhon2kD4PcvfofpG67wBpQcTetzf2WY
-	 eAmVzf5hnjSzOs/+forTG8ZHzN7CAOaOG9yPkyeqCWjNmVg+EUehUnKZFjEzvfXg9WW5K
-	 lRTPSiBIqow6ZFAyz2afNKk6miOVf/8/BneE0VXQGVOVX8pexmhoWCR/bZpYPhyh1/5ax
-	 p8z9JA6RAE1ZPgP09hsL+vws9rd/bp+ZAccyoYxVLa3/jSvqvvishIqoOY90jvd8lnguH
-	 Gcs8w3UYSK/7i1X4TXO89iRyqQxo13SWn/587Ac0VK5tf7YhL2x21DmzY4WCsRZT0Cw==
+	bh=atCBGq0KbdDfG9yQ/440B+9Ox6lDclNuyOcg9JDAJ4c=;
+	b=NQT2Inc8M09kamEjkEBUPoab8MfQunMQucCs64qSheqVy7//pWOgtKtNx211T6unuyAG
+	 n158Dv8PsJ+snWWDvaW/nJWV1U1h6ASWmGQ38DdkZ9oJf+kOnb9oQY+o3K6dCS3Jcu2hC
+	 oD+CkG/k3O3mQ0OD1Qu4rP80FvqWpJE+OGCOlNZECALvfUaKb89TbF6jyyIHYjdqhpElt
+	 eyy1+ui62RsMpyPhzvL++9k6xl/9ih3+ikACWgF5FcJUPKLdbdzxBvoOe8iathlUHz5Ng
+	 7/CAPB4bKMB3krLkiWPvlXpNzN5Pd+on7Fj6wk2FKo365CWCCcbZOqW+k02vjysiB7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5V41TXH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y65y74JG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 308C6606A320;
-	Wed, 16 Dec 2026 15:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0839606A31D;
+	Wed, 16 Dec 2026 15:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5V41TXH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DED1F00936;
-	Wed, 16 Dec 2026 15:34:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y65y74JG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC511F00936;
+	Wed, 16 Dec 2026 15:34:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435279;
-	bh=SlQEnAdh3Pfkl+u/efj3qvqcjwYPtsIfmA5M/nPu67I=;
+	s=korg; t=1797435281;
+	bh=atCBGq0KbdDfG9yQ/440B+9Ox6lDclNuyOcg9JDAJ4c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T5V41TXHX9zZA0Z8pWeJ2PTcHIzaS3hDIGskslhNEswX5FyLBBAKUIoNQUAUa7+Xs
-	 mKVXO9eb2yB647815ByaEMLV5aFzVH/WvT9LhDqji2L71iFMP5FufUsuzYI3xP4uFQ
-	 o86abqwLvW9CSyIJSN7d0/E/o7g/mW3507L1mf4E=
+	b=y65y74JGUVHBdijpqN/zp1+YtmxNjo5E8QNc13x1S6uon23lcCxbIkf12QVhqRDkp
+	 rgVsU8/+h19deL4dBXfFcZPJMAB5CK/ZnrWd9f5eGIwvBDDbnYiIWsmrPVmF6Y9jfv
+	 X7FooonHsdtj98x1mk52xXiC+7ti8NPJhjcyK0uM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Benjamin Cheng <benjamin.cheng@amd.com>,
 	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0616/1124] drm/amdgpu/vm: reserve TTM_NUM_MOVE_FENCES in amdgpu_vm_lock_pd
-Date: Wed, 16 Dec 2026 15:45:57 +0100
-Message-ID: <20261216145358.050994896@linuxfoundation.org>
+Subject: [PATCH 7.3 0643/1124] drm/amdgpu: wait for queued user submissions at suspend
+Date: Wed, 16 Dec 2026 15:46:24 +0100
+Message-ID: <20261216145358.756477784@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,41 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Cheng <benjamin.cheng@amd.com>
+From: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
 
-commit 27612b9588d389f51c1e58815ded7ce7a10cbb26 upstream.
+commit 1d54c8ddb6669ffc9136e87ce03129f90df3cf9f upstream.
 
-Page table updates may result in PT/PD allocation, which can add up to
-TTM_NUM_MOVE_FENCES to the resv.
+amdgpu_device_suspend() doesn't wait on user jobs that are still queued in
+a scheduler entity. Those jobs can reach the rings after the fence wait,
+while the device is already being put to sleep. This can lead to a GPU hang
+or panic on S3 suspend.
 
-Fixes: 897ee11ec020 ("drm/amdgpu: create multiple clear/move ttm entities")
-Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
+Add amdgpu_vm_flush_entities(), which walks all open DRM
+files and waits for each VM to become idle before suspend continues.
+
 Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit d2a44d97c3c68ed764496a71e747b869b75220a3)
+(cherry picked from commit cf687ae9c658a5f59ee883857e70136e93c5964b)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -460,9 +460,13 @@ void amdgpu_vm_bo_base_init(struct amdgp
- int amdgpu_vm_lock_pd(struct amdgpu_vm *vm, struct drm_exec *exec,
- 		      unsigned int num_fences)
- {
--	/* We need at least two fences for the VM PD/PT updates */
-+	/*
-+	 * One fence slot for clearing newly allocated PDs/PTs and PDE/PTE updates,
-+	 * another fence slots for TLB invalidation fences, TTM_NUM_MOVE_FENCES
-+	 * for validating PDs/PTs after eviction plus anything the caller requested.
-+	 */
- 	return drm_exec_prepare_obj(exec, &vm->root.bo->tbo.base,
--				    2 + num_fences);
-+				    2 + TTM_NUM_MOVE_FENCES + num_fences);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -4542,6 +4542,33 @@ void amdgpu_device_complete(struct drm_d
  }
  
  /**
++ * amdgpu_vm_flush_entities()  - wait for queued user submissions
++ * @adev: amdgpu device object
++ *
++ * Wait for the VMs of all open files to become idle, so that nothing can slip
++ * into the rings after the hardware fences were waited on at suspend time.
++ *
++ * Every user submission adds its scheduler fence to the root PD reservation
++ * object when it is submitted, so waiting for it covers jobs which are still
++ * queued in an entity as well as jobs on the hardware.
++ */
++static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
++{
++	struct drm_device *ddev = adev_to_drm(adev);
++	struct drm_file *file;
++
++	guard(mutex)(&ddev->filelist_mutex);
++	list_for_each_entry(file, &ddev->filelist, lhead) {
++		struct amdgpu_fpriv *fpriv = file->driver_priv;
++		struct amdgpu_vm *vm = &fpriv->vm;
++
++		dma_resv_wait_timeout(vm->root.bo->tbo.base.resv,
++				      DMA_RESV_USAGE_READ, false,
++				      MAX_SCHEDULE_TIMEOUT);
++	}
++}
++
++/**
+  * amdgpu_device_suspend - initiate device suspend
+  *
+  * @dev: drm dev pointer
+@@ -4559,6 +4586,8 @@ int amdgpu_device_suspend(struct drm_dev
+ 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+ 		return 0;
+ 
++	amdgpu_vm_flush_entities(adev);
++
+ 	adev->in_suspend = true;
+ 
+ 	if (amdgpu_sriov_vf(adev)) {
 
 
