@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443304;
-	b=FhW4qgkqe/UvEODqyiVfVPJwb62f6oabiLtT3i8YqyrN5nC4kGv5NuXVd3AQsPynqJmw
-	 fbYlt9d+LwSqZkzts46V7RN2zlsTJym3we2IcqK3SE3YXWSTOznOseK1CUwTpf4gAIBI8
-	 JOA8aiWBVMKOBlYaC4fzfnq9DSgOKXidPEuT2guzi759VbGBYPNL3+rm3/j24sGuJYcxz
-	 gXDrCFuhMFTZS2SQdomL8vWFAwjdszlXC+V2il4z/BYZpNND5tS6In8u5NNwVm4BrTHpR
-	 u0rW/ZtF0Nnj6VBhdnPtI1tIJdO5yMKO6/h/IoJ0n5Mxtnd2jShhIF82iMXeIRmhUBA==
+	t=1797443307;
+	b=CYLUOO/CL+lnFTYu1BgFoxXkTXuSwG6IPaOL0dP2i1cMd5S8bte63NeRst0N7pOIJave
+	 0i2+oxvSFM/Rcemd0nmdMJuHat10LxXZQ/QhkS4u+zSopPDbRrYPk8qR1TOedZ4DOPuwS
+	 lLezq0suKc2jgNK8r/odcUQt4GSDjvHqFz4/Mhr97XYcA4R3swB8PnoG9RoA+hobT19KN
+	 LM4w/vnqs8BLWxvKOIh4ktNyyCBjtRDJ0I6BzgT79MNfY9SiFu9ryMEyARy0u7pxSlEr9
+	 P2JkwrvohKAqH6cAejoFBzFYOSkjVJNc9O9QXLHSYgfMvPK/J7Gta9BKvxIC6nM3vBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bzG6cq5Ft0yJJjeK9b7suOJ4LYU1Orq4eBas3K6TxFI=;
-	b=HsrXkd8BHmx/FzGH6ECyDrHyIEbpJfTxtNBgcjPNb4DU84ffppRnTvTuOUvkeD5/Pcx/
-	 HAnGEY25rIGOD+NzCz9v6wKQUOgjvYmJ9CKdOIGu81w9P6a898SN5cOzW5bUzu/KjUFY9
-	 qwhWz6h5Sb61/x9JYNv45XkeBi0+ir9TdAFZrcOPGC9M/BGwqNyIrYmDoqlFgTl7VHLef
-	 sh5DyzTU3GOmmPkoWu1hZebMuZ5rSahP1zc7s4MeVVn3U0oQQyfPECwPuk47gOB258Pos
-	 T8Yh83IesoV4aXBrngYPkFnm2JjYDYg/HoDlW2TZUQ/XV4xA3tG7HqT4VZER6vlptjQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1mR0CuwLqtWkFnO7xyh7dVVzGZAf6PszbUc7S3GmTaU=;
+	b=VI0vWkgLj+7UPl8lsLo8ivZBk51sMDo2BaWs+Y0tM2r2g8yhXjIGqntruZs8g9Mng/6N
+	 PL+nij3G5gQu8Bp407xIRIYlPWSTzh4jMbrYVQYqB57pMKlZyxNnMraJ4/gyFici2eH32
+	 ZuaAnJBygIaOesfNgerlm7Ft8NhhZrQjZwT5C7znGUlRZVahMZZVJUV0jFJyZEPZJlJRz
+	 /akU5K/mKmvnFGsnljeauqsDBxzHFH13BNsvIcyYDeL56srbKlZrcA+OU0mZcd8KwrRMy
+	 IdZDIJvV3lCd1JUqhXrLvprkQ8GMgQC4UvC9mqD48XqhUbvLaqRJwXKu8gWmBADVPBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F+vU0EI5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CECokcMN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D3D606A31D;
-	Wed, 16 Dec 2026 17:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C32606A31D;
+	Wed, 16 Dec 2026 17:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F+vU0EI5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7821F00936;
-	Wed, 16 Dec 2026 17:48:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CECokcMN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CE761F00936;
+	Wed, 16 Dec 2026 17:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443304;
-	bh=bzG6cq5Ft0yJJjeK9b7suOJ4LYU1Orq4eBas3K6TxFI=;
+	s=korg; t=1797443307;
+	bh=1mR0CuwLqtWkFnO7xyh7dVVzGZAf6PszbUc7S3GmTaU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F+vU0EI5FYQfMgdBHQXMCNPE0D1qv0o7cEqY4OjgPm1eX39u+QTB7GJgMFLEx3VaH
-	 MrwVI8zKj6WepHD8CpGo2kZJ8vrr85WTw03OD+U2xwrGADqp5CqCwixz0BbvHsiWiZ
-	 adWDyOtzg6ZoT3lpo/W6AB6dXnTmCiuqLW0h4+eU=
+	b=CECokcMNo8JaUEeJurFHlmOJibcC9+QqtYK04B7aT+EA0Sx4CuGEPiy8EoZH8dG4h
+	 6004GrNha1XMozvGFaUg+8i0brHlo5I7FyTFm4MWgBlPLNUqTyL/MCDkrzNfg+0GxN
+	 WpySsuaE6qhev9BJLuR8ZLsiHk0wtC++ZDVCpKns=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Felix K." <fk@mutemail.de>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 321/631] wifi: ath9k: fix beacon slot selection once TSF exceeds 2^39 us
-Date: Wed, 16 Dec 2026 15:48:17 +0100
-Message-ID: <20261216145302.647383578@linuxfoundation.org>
+	Daniel Wade <danjwade95@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.6 339/631] scsi: target: iscsi: Queue login_work under sk_callback_lock
+Date: Wed, 16 Dec 2026 15:48:35 +0100
+Message-ID: <20261216145303.121819048@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -62,125 +61,101 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Felix K. <fk@mutemail.de>
+From: Daniel Wade <danjwade95@gmail.com>
 
-commit 15a174764be1b201b1a2302ba7d407f168b0c0b7 upstream.
+commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
 
-ath9k_beacon_choose_slot() derives the staggered beacon slot from the
-TSF as
+iscsi_target_sk_state_change() drops sk_callback_lock before queueing
+conn->login_work:
 
-	tsftu = TSF_TO_TU((tsf * ATH_BCBUF) >> 32, tsf * ATH_BCBUF);
-	slot = (tsftu % (intval * ATH_BCBUF)) / intval;
+	write_unlock_bh(&sk->sk_callback_lock);
+	orig_state_change(sk);
+	if (!state)
+		schedule_delayed_work(&conn->login_work, 0);
 
-TSF_TO_TU() truncates its result to 32 bits, so tsftu is
-(tsf / 128) mod 2^32 and wraps every 2^39 us (~6.36 days). 2^32 is not
-a multiple of intval * ATH_BCBUF (800 for the default beacon interval
-of 100 TU, 2^32 mod 800 = 96), so every wrap shifts the computed
-position within the beacon interval by 96/100 of a slot.
+Racing this, iscsi_target_do_login_rx() can take its err: path, which
+restores the socket callbacks, calls cancel_delayed_work() and then frees
+conn. The cancel does not help: the callback read conn from
+sk->sk_user_data before the unlock, so clearing it changes nothing, and
+cancel_delayed_work() cannot cancel a queueing that has not happened
+yet. Nor can the err: path wait for it, being itself login_work.
 
-After the first wrap the SWBA handler therefore picks the vif of the
-previous slot: every BSS sends its beacon one slot (12.8 ms) late,
-while its timestamp is still corrected by the tsf_adjust of its own
-slot, so clients see the beacon 12.8 ms after their expected TBTT.
-After n wraps the beacons are n slots late (up to 89.6 ms), until the
-error wraps around after 8 wraps (~51 days). This affects every AP or
-mesh setup, also with a single vif, since 8 slots are always used.
+The callback can therefore queue login_work after the cancel has run, and
+conn is freed with that work still linked on a worker pool's list.  The
+core then unlinks it, reading the list pointers out of the freed object and
+writing through them:
 
-Internal resets (e.g. on stuck beacon) preserve the TSF, so the state
-only recovers when the interface is restarted and ath9k_start() resets
-the TSF.
+  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
+  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
+  Call Trace:
+   move_linked_works+0xa7/0x2a0
+   assign_work+0x168/0x3c0
+   worker_thread+0x3f2/0xd10
+  Freed by task 32:
+   kfree+0x179/0x530
+   iscsi_target_do_login_rx+0x3b7/0x7e0
+  Last potentially related work creation:
+   queue_delayed_work_on+0x80/0x90
+   tcp_fin+0x238/0x470
 
-Compute the offset within the beacon interval from the 64-bit TSF
-instead. For TSF values below 2^39 us the result is identical to the
-old calculation. TSF_TO_TU() in ath9k.h has no other user and is
-removed.
+CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
 
-Observed on a TP-Link Archer C7 v2 (QCA9558, AHB) running OpenWrt
-25.12.5 (backports 6.18.26) with three AP interfaces on 2.4 GHz. The
-TSF was set via debugfs (regidx/regval 0x804c/0x8050) followed by
-"echo 1 > ath9k/reset", and beacons were captured with a second device
-in monitor mode. Beacon timestamp modulo beacon interval, identical for
-all three BSS:
+The window is a couple of microseconds against an idle target, but it
+widens to milliseconds while many logins are in flight. An unauthenticated
+initiator looping logins against 64 portals faulted an unmodified 6.12.117
+once in 19577 attempts, on a stock config with no sanitizers, that time
+inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
+the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
+user reaching the portal on loopback hits it far more often, about once per
+258 attempts.
 
-  TSF                       offset
-  3.40 days  (0 wraps)        384 us
-  6.36 days  (1 wrap)       13184 us
-  25.45 days (4 wraps)      51584 us
-  44.54 days (7 wraps)      89984 us
-  50.90 days (8 wraps)        384 us
+Either path oopses in a kworker. With panic_on_oops set the machine goes
+down with it. No credentials are needed: the race is in login negotiation,
+so any host able to reach the portal can trigger it.
 
-With the beacons 89.6 ms late, a power saving IoT client (EV charger
-controller) went from 40 ms to 1.4 s average ping RTT (max 7.2 s) with
-1.9% packet loss within 9 minutes. Most other clients were not visibly
-affected in that time.
+iscsi_target_sk_data_ready() already queues login_work while holding
+sk_callback_lock. Doing the same here makes the read of conn and the
+queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
+sk->sk_user_data under the same lock. Either the work is queued first and
+the following cancel_delayed_work() finds it, or the clear happens first
+and the callback returns at the !conn check without
+queueing. orig_state_change() is still called after the unlock.
 
-Tested with this patch applied on the same device, using the same
-debugfs TSF method: the beacons are no longer delayed. The offset stays
-at 384 us for all three BSS with the TSF set to 0, 1, 4 and 7 wraps,
-and with the TSF set to 7 wraps the EV charger controller stayed at
-40 ms average ping RTT (max 117 ms, no loss) over 5 minutes.
+With the patch applied that local reproducer makes 11212 attempts without a
+fault.
 
-ath9k_htc_choose_bslot() in htc_drv_beacon.c uses a similar 32-bit
-TU conversion (wrapping every 2^42 us, ~50.9 days); it is addressed
-in a separate patch.
-
-Fixes: dd347f2fb2dd ("ath9k: fix beacon timer handling issues")
+Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix K. <fk@mutemail.de>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261022105552.4174828-1-fk@mutemail.de
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath9k/ath9k.h  |    3 ---
- drivers/net/wireless/ath/ath9k/beacon.c |   10 +++++-----
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/net/wireless/ath/ath9k/ath9k.h
-+++ b/drivers/net/wireless/ath/ath9k/ath9k.h
-@@ -691,9 +691,6 @@ void ath9k_set_txpower(struct ath_softc
- #define ATH_DEFAULT_BINTVAL     	100 /* TU */
- #define ATH_DEFAULT_BMISS_LIMIT 	10
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -715,12 +715,12 @@ static void iscsi_target_sk_state_change
+ 		pr_debug("iscsi_target_sk_state_change got failed state\n");
+ 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
+ 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
++		if (!state)
++			schedule_delayed_work(&conn->login_work, 0);
+ 		write_unlock_bh(&sk->sk_callback_lock);
  
--#define TSF_TO_TU(_h,_l) \
--	((((u32)(_h)) << 22) | (((u32)(_l)) >> 10))
--
- struct ath_beacon {
- 	enum {
- 		OK,		/* no change needed */
---- a/drivers/net/wireless/ath/ath9k/beacon.c
-+++ b/drivers/net/wireless/ath/ath9k/beacon.c
-@@ -308,7 +308,7 @@ static int ath9k_beacon_choose_slot(stru
- 	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
- 	struct ath_beacon_config *cur_conf = &sc->cur_chan->beacon;
- 	u16 intval;
--	u32 tsftu;
-+	u32 offset;
- 	u64 tsf;
- 	int slot;
+ 		orig_state_change(sk);
  
-@@ -322,11 +322,11 @@ static int ath9k_beacon_choose_slot(stru
- 	intval = cur_conf->beacon_interval ? : ATH_DEFAULT_BINTVAL;
- 	tsf = ath9k_hw_gettsf64(sc->sc_ah);
- 	tsf += TU_TO_USEC(sc->sc_ah->config.sw_beacon_response_time);
--	tsftu = TSF_TO_TU((tsf * ATH_BCBUF) >>32, tsf * ATH_BCBUF);
--	slot = (tsftu % (intval * ATH_BCBUF)) / intval;
-+	div_u64_rem(tsf, TU_TO_USEC(intval), &offset);
-+	slot = offset * ATH_BCBUF / TU_TO_USEC(intval);
- 
--	ath_dbg(common, BEACON, "slot: %d tsf: %llu tsftu: %u\n",
--		slot, tsf, tsftu / ATH_BCBUF);
-+	ath_dbg(common, BEACON, "slot: %d tsf: %llu offset: %u\n",
-+		slot, tsf, offset);
- 
- 	return slot;
- }
+-		if (!state)
+-			schedule_delayed_work(&conn->login_work, 0);
+ 		return;
+ 	}
+ 	write_unlock_bh(&sk->sk_callback_lock);
 
 
