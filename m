@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438972;
-	b=PPEfGMEjp6jTVecgZTTxskFn6pxJxXUpeTpUyEuz8RgVcPXpF93smez5Ft0zMzxm/kav
-	 +ax4iUw/HuLplZFELkAzNjS8Oi42899LUmZKubcxlFymzoe1Q+IyVs17130hFoNMNys1N
-	 MHzI+uLkUUBK7zyx8zmJDE/q6ZWLZyVm6hSUndXsgJ9cM+ePRatP0o0tc4LqPgiobd13F
-	 9OZ76COOXmEx5/s8Oh+AOcjVlFEiBAWiZ1n1DUIjesnLlUPgo819JDm5ccAUG6QsmE//7
-	 Dm6HeUqW/lKsikaQZN86ASB1K52UC7csP5I8r0GczITg4Qv+dhsBWPMrTlbrIEz3VmA==
+	t=1797438975;
+	b=MvZhD1nnr4ledWAL4wJe/RoHqBlGtszH1XIsR4IwLpFKgVa0opI9gF211yZuv20yT3dr
+	 o2gv2ojBUjYm3p5xaaffTfDzIvYCKLEH6DrLDiyT4MjPwTco5dm+KFMjPetEDFO3O+bBW
+	 OFGOsebYknRw64zX7szjAWuo27haa5BDMp0YjMj2TDFFsn2ozAqefe1RMiT8FPhNMy2dj
+	 MTigHUZer0eqcByv//6FtIRAh+1XydHpD75pYdBVn/eUwzrQbDRkEUSrXsMZaJJZxyc2O
+	 h5O8QlSDV0mv/NceYPVJYZdv0YnxTXom/6STTGeWSHOfLdD5UYvU1R1apHr3OI5K4QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P+h+fwvj0BNQyXfP6YdaBW6asXaES5kExPakM2q9o2M=;
-	b=KiLtLvXii/ypbpdtumOoUxCDXjvJHye2vo2iJrjmnpqcRKhoHQKRbzUNL2/1qB0oxpss
-	 P+/1RUnx2wTmCEUUlSisqqQa8essLpLh8w+9MlYBXBExQsxxUABz0Q/LCjDHJCSVwDNwR
-	 8aGi59rtfzVxjDkfpy2quOisSd3HjQ9qwe6t9QMUJISdmXBlPF47d5zUmvS8nh5KwLsR9
-	 3aisBT6g87GlCG+BC/tA9CvUhWEFuVaMAYkOiB5j2ZZzzzzoiIMuXSU86CSFj/ABbiXpG
-	 i34nG3OdUwcYpG+WNLh0mQnNUhN+faDgwpy+wBvUNpgZCfuK5FqYMslcMbnSwBV6LKA==
+	bh=ENhrD3yCCCgDNJmnx6vZQTxhbgzToIA4UeBrsMIP0es=;
+	b=XkX7mtrAKH1/0XLU8WxvZ0huN/LTq+AV7FfKtiaFcOAc2NXDAMeKNjdswD7u3mXfvsmn
+	 KUjceo49qu+lpXNa40gSNlQ/CXYNkNpCrjhWuHi+xiMK6STS+/DEph4B/wd7b8QY6RSJ5
+	 nvBX4iFrlsRIRPy74ws3NAaAHbRpTzDYvexIliL4XZSZbX88gPA1hUxSNrPwqtsvu0nTW
+	 5UIFnI2goMG3AFYD5I2r7bDvVIC0fR2e4T47ZWA5qJnGH7Ey7hhR9FTuBXyBI+cN7JD0R
+	 4X93ymC4uFVbytjnKDbNtj1kI8UqD7j86bD+fChmuBcsRXXyY0fA5OmCT6H+sd426WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPheFzIx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2wHLsGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 326F1606A31D;
-	Wed, 16 Dec 2026 16:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13C8606A321;
+	Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPheFzIx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84EB61F00936;
-	Wed, 16 Dec 2026 16:36:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2wHLsGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EACD1F00936;
+	Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438972;
-	bh=P+h+fwvj0BNQyXfP6YdaBW6asXaES5kExPakM2q9o2M=;
+	s=korg; t=1797438974;
+	bh=ENhrD3yCCCgDNJmnx6vZQTxhbgzToIA4UeBrsMIP0es=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dPheFzIx7LK5NvCMpWjev6U7uZIp3LewWrRFiQAPCdF9k8I1mVEcYj9Ddi9s++d7/
-	 +8R9U8mgHlifZ6OOHJSx5KkJ5ZVsUKkxQZz7D7lEa9KwzD59SFenPob+ZiMwk0F4bs
-	 m3KXZOLpihq2+iOA9tG4GuidEcIJUTWgbuR9VH/s=
+	b=w2wHLsGEtv/JdOXM01o6sOL243Hy+7W4w8zmK78ZpuSVjbpwZucVQLnyK+D+4Iwbd
+	 AoHnYUZXAf+U/i2lfUzKezTFf3GMcWb29c4f8Eo6d1WVW/uSe1BpPWQ+9acVlM6PsO
+	 XTp/zzAMm2KLdiYQ3Mzc8+hq7YB9ELSpA1jXyfac=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Martin Hodo <martin.hodo@intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Jesus Narvaez <jesus.narvaez@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 532/986] drm/xe: Bump the LRU on a successful page fault
-Date: Wed, 16 Dec 2026 15:46:31 +0100
-Message-ID: <20261216145341.719082685@linuxfoundation.org>
+Subject: [PATCH 6.18 533/986] drm/xe/guc: Sanity check GuC-reported hwconfig table size
+Date: Wed, 16 Dec 2026 15:46:32 +0100
+Message-ID: <20261216145341.742921855@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,55 +70,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthew Brost <matthew.brost@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 3f6c98658ae9245f4801ccc90f7117ebdcfd5c35 ]
+[ Upstream commit 768b0a41fe043deeacca43848f141cb8eff5eaca ]
 
-Servicing a page fault validates the VMA's backing store and binds it,
-making the BO part of the VM's active working set, but unlike exec it
-never moves anything on the TTM LRU. In fault mode, where a VM may run
-for a long time without a single exec, the BOs the GPU actually touches
-therefore drift towards the LRU head and are picked by eviction and by
-the shrinker ahead of genuinely cold BOs.
+The size of the hwconfig table is reported by the GuC in the DATA0 field
+of the GET_HWCONFIG MMIO response. That field is 28 bits wide, so
+theoretically the firmware can claim a table of up to ~256MB, but in
+reality the table is much smaller.
 
-Bump the BO's LRU on a successful page fault.
+Use an upper bound of 4K to check the returned size.
 
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
+
+Reported-by: Martin Hodo <martin.hodo@intel.com>
 Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
+Link: https://patch.msgid.link/20260908231854.1218934-6-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit 264ec299c7001ec40f589d1f71cd5542a04cf65a)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261102223220.1411858-2-matthew.brost@intel.com
-(cherry picked from commit 9eb10083b18e409a887ce614e6fd1d2dbc382fce)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Applied the changes to handle_vma_pagefault() instead of xe_pagefault_handle_vma(). ]
+[ sashal: Kept xe_device.h and xe_gt.h instead of their upstream _types.h equivalents. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_gt_pagefault.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/xe/xe_guc_hwconfig.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_gt_pagefault.c b/drivers/gpu/drm/xe/xe_gt_pagefault.c
-index a054d6010ae0c..3e7d99fd0e976 100644
---- a/drivers/gpu/drm/xe/xe_gt_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_gt_pagefault.c
-@@ -129,6 +129,8 @@ static int handle_vma_pagefault(struct xe_gt *gt, struct xe_vma *vma,
- 	/* Lock VM and BOs dma-resv */
- 	xe_validation_ctx_init(&ctx, &vm->xe->val, &exec, (struct xe_val_flags) {});
- 	drm_exec_until_all_locked(&exec) {
-+		struct xe_bo *bo = xe_vma_bo(vma);
-+
- 		err = xe_pf_begin(&exec, vma, needs_vram == 1, tile->mem.vram);
- 		drm_exec_retry_on_contention(&exec);
- 		xe_validation_retry_on_oom(&ctx, &err);
-@@ -145,6 +147,10 @@ static int handle_vma_pagefault(struct xe_gt *gt, struct xe_vma *vma,
- 			xe_validation_retry_on_oom(&ctx, &err);
- 			goto unlock_dma_resv;
- 		}
-+
-+		if (bo) {
-+			ttm_bo_move_to_lru_tail_unlocked(&bo->ttm);
-+		}
- 	}
+diff --git a/drivers/gpu/drm/xe/xe_guc_hwconfig.c b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
+index af2c817d552ca..5a9c9baad258d 100644
+--- a/drivers/gpu/drm/xe/xe_guc_hwconfig.c
++++ b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
+@@ -5,6 +5,8 @@
  
- 	dma_fence_wait(fence, false);
+ #include "xe_guc_hwconfig.h"
+ 
++#include <linux/sizes.h>
++
+ #include <drm/drm_managed.h>
+ #include <drm/drm_print.h>
+ 
+@@ -12,9 +14,20 @@
+ #include "xe_bo.h"
+ #include "xe_device.h"
+ #include "xe_gt.h"
++#include "xe_gt_printk.h"
+ #include "xe_guc.h"
+ #include "xe_map.h"
+ 
++/*
++ * The hwconfig table is a small KLV blob, but its length is reported by the
++ * GuC in the 28-bit DATA0 field of the MMIO response, i.e. it can claim up to
++ * 256MB. Since the reported size drives both a GGTT-pinned BO allocation that
++ * lives for the whole device lifetime and several kzalloc()s in the readers,
++ * sanity check it against a generous upper bound instead of trusting the
++ * firmware value blindly.
++ */
++#define XE_GUC_HWCONFIG_MAX_SIZE	SZ_4K
++
+ static int send_get_hwconfig(struct xe_guc *guc, u64 ggtt_addr, u32 size)
+ {
+ 	u32 action[] = {
+@@ -34,6 +47,12 @@ static int guc_hwconfig_size(struct xe_guc *guc, u32 *size)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (ret > XE_GUC_HWCONFIG_MAX_SIZE) {
++		xe_gt_err(guc_to_gt(guc), "GuC reported invalid hwconfig table size %u (max %u)\n",
++			  ret, (u32)XE_GUC_HWCONFIG_MAX_SIZE);
++		return -EPROTO;
++	}
++
+ 	*size = ret;
+ 	return 0;
+ }
 -- 
 2.53.0
 
