@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444550;
-	b=X/xuX8oHF6CQXnm1J2JSJCBrsINqAT1JRI3htyrBtkDILUnAU/yNP9pFKZOMkdTi5MBr
-	 tq5wqn8hoHA9GGXZ6JDlfVkvYUvLMbeev/dmOjI5lbJluzXwo4vvdb4T5wKGz9Tk+XdZB
-	 q5m3td3nfww8r/mH8Fn720cT8brtAuYJnlC97prGxTCdwbJteNpmaXywTCm5yeYAx+rFm
-	 dM/JZtGjDHurg31DFbr9L/J7JmmmasY71+rs5T1zHyXXC+bVO4Lcs6P2/E35c95x2uC5c
-	 SD9CddnyOGBCPenMltVS+xNEnbpWPiFOOvrkG2dCjPtGNh1efrqbQ9sarJk0scuqKjA==
+	t=1797444552;
+	b=30d0ni2X2myfHPLr/3zxOI+BkcSNDxkdNQkFyvF+8x53SU4ZQdJ5g+93FhsDhVzAF6/3
+	 yRSrDHVzAwB/PBFK/hfJxyTWOks7qIbQ9KQ8C3eV0Y3MgKnMZO2CvpGCjESm0grQCzo/5
+	 rwk0BWPO0d/lYhwtcxW+ukWIGPK++VD2l0nO6/3zyQXGZP3eYy8amv4b51vtTfGXFqUVg
+	 NRk68MHe5VB0Ypv+pi/By0CMuC560lgKR0xzFzWYdtRCUDuPNvkaI2Yv4Bd1MULdPx/13
+	 yUlD2pIrAflo6uUbpWaO1I3wrRCDwcteVN8g/htsui31bVM8tjIk+YzmZptlk3S51OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2aPU3bsyEPlEbb/fuWBJH6GEitidtNi1Rv5vGjFChWE=;
-	b=JegjEBpBN4qQtycapHnS1KlZ6pnAFJJDKZRNLVfuua3tzOFbC5kSYpu7urPbtpea/ioy
-	 MUi6hLZRgE9ckDOUlmjuNEIr//ERt/aQIPPD7F0jF0zM1bFCz4qvy7qrtChai4e71j38k
-	 uoOaEygGgnfCqbyaiMYEIvSA9VD+QSnW1tCJWaMMHkVbBzJtwRfSIvEPkWiKYGPbkMi0D
-	 1N2JX4ye8tWDBed+JlWYChmOTCOHH6yyS/ne31isL6URToDjQnPs6cEoHo4nPfQZBB9ON
-	 nvCb00xGgiuw8PAFET0byBmPDG/dQW+mpLBFqHZRpoAKmoA2asKRHmgz7HzGNP4IFIQ==
+	bh=A7E3Ymc8LcvfWT5nNMBrtdSTS8XG92JZE3HI27D3H/s=;
+	b=DAFP0waQG6GK5J33N22BWonNtWkDoCHomlthv3xoth2Z2Sm0xKfO+PWjQT6Kwgm1DGqK
+	 iMkLrgYtqxXIrGlHlYC2R8CzK4d3yrqyV1KtM6hRmYFysl5bqHCJdYvdE02XEbmdai1DS
+	 kC4XudNGpqttfJrwRESOn9btcARw1cGVldfxbx0P6Mi//XTWzF43ZrU1u9tiWmEXcR9RG
+	 G5qH7V0d3A7WeXoB1BUQcMmGWq6JykL1nPAvRs+HpNjFP1c4fRNUTfYDm0WnQpkS3nssO
+	 Bsi63eadgYYGUlEXqbHKcIeunZjViFa2PpjspCiiBPVPQkqvgZb49DmmtH++TkFy+mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLRjIsyV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+0ouz1Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504A8606A684;
-	Wed, 16 Dec 2026 18:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E66606A690;
+	Wed, 16 Dec 2026 18:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLRjIsyV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CD21F01562;
-	Wed, 16 Dec 2026 18:09:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H+0ouz1Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5BD01F00936;
+	Wed, 16 Dec 2026 18:09:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444549;
-	bh=2aPU3bsyEPlEbb/fuWBJH6GEitidtNi1Rv5vGjFChWE=;
+	s=korg; t=1797444552;
+	bh=A7E3Ymc8LcvfWT5nNMBrtdSTS8XG92JZE3HI27D3H/s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yLRjIsyVbTjWFgGs26XRUmI6gTG+D6xPLdq2VOWKFxJ5c/HXKpWhnkgL3HwjoDgoX
-	 LZU8VhTq8BuQGcqR0VsZNgucrIkLg5G5r3pePINgbaWZ7sBg0OrmTwkepRnwxsmZvh
-	 MiQea3Vm8Cvf+y19ckXizkgSXVFO0BbaBQ53rlAw=
+	b=H+0ouz1QveVZgSh1qfrymaojOyiAFzHAfJUMluhBBYB6jqLXjtE3b1yW2V9O3MVeS
+	 IAgXgrnweAJXU/ZRPmLbj/LIzQGR9dFi4qilsp9hKh85GSbTr+WkcMRLifFUAqWC2t
+	 JZK/kQNqFJghjsk/Q0Bycsq9EsyRtDqpJCBxsraI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Serhat Kumral <serhatkumral1@gmail.com>,
+	Chenguang Zhao <zhaochenguang@kylinos.cn>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 121/540] net: sparx5/lan969x: dont report host FDB entries to the bridge
-Date: Wed, 16 Dec 2026 15:46:18 +0100
-Message-ID: <20261216145249.362800966@linuxfoundation.org>
+Subject: [PATCH 6.1 148/540] RDMA/mthca: Fix off-by-one in mthca_map_user_db()
+Date: Wed, 16 Dec 2026 15:46:45 +0100
+Message-ID: <20261216145250.274738576@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,71 +69,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Serhat Kumral <serhatkumral1@gmail.com>
 
-[ Upstream commit 8a1263432522e04e3e56b2af6925cae8ab271566 ]
+[ Upstream commit 0246639e79a4132b68cb41ba28e41333d7c742d0 ]
 
-Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
-managing fdb entries"), the driver handles the FDB events of every
-netdev in the system. The entries of a netdev that is not a sparx5 port
-are trapped to the CPU as host entries, and, like port entries,
-reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
-netdev.
+db_tab->page[] has uarc_size / MTHCA_ICM_PAGE_SIZE elements, so valid
+doorbell indices are in the range [0, uarc_size / 8 - 1]. Allowing
+index == uarc_size / 8 results in an out-of-bounds access at
+db_tab->page[npages]. Use '>=' instead of '>' in the bounds check.
 
-For a foreign bridge port, such as a veth or tap in the offloaded
-bridge, or a port of an unrelated software bridge, the report makes the
-bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
-maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
-instead. The bridge does not age extern_learn entries, and the driver
-never deletes them, so the learned entries of software bridges
-accumulate, and `bridge fdb show` lists them as offloaded, although they
-are bridged in software.
-
-Only report the entries of sparx5 ports. Host entries are trapped to
-the CPU and forwarded by the software bridge, so they are not
-offloaded.
-
-The issue was found by Sashiko while preparing LAG support for sparx5
-and lan969x. It was reproduced on a lan9698 EV board with a static entry
-on a veth in a software bridge, which `bridge fdb show` then lists as
-"vlan 1 extern_learn offload":
-
-  ip link add br1 type bridge
-  ip link add veth0 type veth peer name veth1
-  ip link set veth0 master br1
-  ip link set br1 up
-  ip link set veth0 up
-  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
-  bridge fdb show dev veth0
-
-An entry the bridge learns on the veth is listed the same way.
-
-Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 56483ec1b702 ("[PATCH] IB uverbs: add mthca user doorbell record support")
+Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
+Link: https://patch.msgid.link/20261023192348.11070-1-serhatkumral1@gmail.com
+Reviewed-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/mthca/mthca_memfree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-index 75868b3f548ec..fadb4fc09aad3 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-@@ -326,8 +326,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
- 	/* New entry? */
- 	if (mact_entry->flags == 0) {
- 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
--		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
--					  dev, true);
-+		/* Host entries are bridged in software, don't report them */
-+		if (sparx5_netdevice_check(dev))
-+			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
-+						  addr, vid, dev, true);
- 	}
+diff --git a/drivers/infiniband/hw/mthca/mthca_memfree.c b/drivers/infiniband/hw/mthca/mthca_memfree.c
+index f2734a5c5f26f..7ce36ed1c5fef 100644
+--- a/drivers/infiniband/hw/mthca/mthca_memfree.c
++++ b/drivers/infiniband/hw/mthca/mthca_memfree.c
+@@ -453,7 +453,7 @@ int mthca_map_user_db(struct mthca_dev *dev, struct mthca_uar *uar,
+ 	if (!mthca_is_memfree(dev))
+ 		return 0;
  
- 	return ret;
+-	if (index < 0 || index > dev->uar_table.uarc_size / 8)
++	if (index < 0 || index >= dev->uar_table.uarc_size / 8)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&db_tab->mutex);
 -- 
 2.53.0
 
