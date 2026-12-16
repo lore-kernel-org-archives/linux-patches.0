@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438882;
-	b=LJP9o47CFZ+o5B3WuXjT93Ylg338NVfbUpMxlLh7Fab85qAhdC2NrBgUUXe0Hmrm6+aP
-	 wpdcmn9lmF6gPv0feH+TEGptvcwmsRsBlrh/txHulu+pG6qtBoa3HIdl2rWK7q6cuOoFr
-	 qL39yM2zBzW5/cg1lvJ4pt2LQXgpOTSxkSso2TVQzaYYmsxFC7zfwFbgQwZ33owqQJEB1
-	 DjCR3GYQ75LGX0HriibdI7Oo1gjbeIFaqrgIw6cl++i404zlF7KDxiEUGl3RtH340OVtl
-	 qu0DuC6rtk1VBUwpgFFRrU//DFmihTDvW4KGfmUkLUG7fdFLnSZ40nPDfjZ+7N9Z7Sw==
+	t=1797438884;
+	b=RmjSUOOhL9tEe0f+RtyVjtduO1MVEDl8SWPMvlOClCyVU4MT2YNmnvP0P9CIbP2Csrjg
+	 fCPUt9FoFpMsB4PvXnNVu49630R4vzqmX/xLIR53oEwxLlR0fk/TEI/FkYnteyKej2Hw0
+	 5RzPeqZd5UpB4Df7VewUu/2rdjtCDo4py1RU10dlElcIXeBrM3NQe0v6riGsJOX+vX2uR
+	 J6tiqg9+I6EogKcxez8rcryyzkephFeIwCsnUT8iMi4ORLVWtVIAyziFnR6KQ881icwmV
+	 l4jnnJcUPlnh3c3++UAYJnWhHlcp5jSpnMVYjqlbyZGfC0/xMTFOBecfRxQxRNE3UgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438884;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FPxca/56IrMyED37dHi+tuI9LsMkCDGHexgo2GMOcYc=;
-	b=1dD/43vBBJcqah/lhGeONfm4suSHoke2Eq5ItRpNq+UZkgZ+XBZQhKCB0Q2UZu5xeQWh
-	 /IBqvbetfkeHo80nB4OGa6Hanph2e188mUOZIHLVFO21As7SFMigxXADrdXem6KtOTKz9
-	 xLEo6dJ1hVAHTyY6+mohcdNXbo210+d63eGpc8iMhGToMMaUysZwyAKHjuLMZ7q7D8Vqu
-	 uN5DS0OHh0LgTTdGeTJGxGqMZK0bgy3JfP+4xbEiW61edhV/YEA5xmhjobcKCW54uR6h5
-	 aSajhQKTYpp8jq6qjA8Yjk0OLAsHI3B2NoBQrmUKwxN1VanKGStp5TV/LKKESpBsedw==
+	bh=sOuoNJeCWgoZUC3klG2zRqiyUy5ZlH1FBlVVRmbeMns=;
+	b=DqmwxBj441fbDzdDs7EhccpQIiEqBtt3D3BtP4ArH+sKKyC92sv83b+Iwby/TPFfcU3R
+	 bvRXPOU+M8dBwgom7nP4FHgS2/291J36/IRqk1YEOEyBXXrksnTXCanDNyKaB5+6+rCCM
+	 7oT1pyvrqXwNWZxg0pcKbncp1KhwpoPK0z9CH/mdxA1LRMXU/tPtelW8N3/kmSzBcZINw
+	 JAPTcLZsUMwugGYYaII0ddez6nQQkMlh+JCV8Hro29NTW6K+hY7SfNbCg5em4xmAhaKCy
+	 5GYzdenUVlLVclLLbD2wRZT2TzHx2maZzzPP7cLHiBKBHMt0y25tnRZR0Ik1YmTu7lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CQL0jXiX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yOKo996F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FE5606A31D;
-	Wed, 16 Dec 2026 16:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF87606A31D;
+	Wed, 16 Dec 2026 16:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CQL0jXiX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402F51F01562;
-	Wed, 16 Dec 2026 16:34:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yOKo996F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335731F01562;
+	Wed, 16 Dec 2026 16:34:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438881;
-	bh=FPxca/56IrMyED37dHi+tuI9LsMkCDGHexgo2GMOcYc=;
+	s=korg; t=1797438884;
+	bh=sOuoNJeCWgoZUC3klG2zRqiyUy5ZlH1FBlVVRmbeMns=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CQL0jXiXqwCdZ7ydb+F1uY5buxkzr7hH1lE7fS9N2kWlnfJfBZR6V5IXjZEdbjQiT
-	 ZTMT70Vo0ruBNoWot23TFSBa1yMfCJQ1JRkwTEtpS4/rxaAPyYt2AwpaV8C4xqA4AS
-	 KC7kuwTI0nJYaUz+D7p7KKfUI/XUX/Z14b+rSubg=
+	b=yOKo996FNwRopFn4LATqcCDzOUX0tahvZ6ZppgOE/pxFT8HpmlLSnCgnISeeo9zK9
+	 /vJ651yq3Fg+kS7HWGSUe0D0abBNd96FN8/O44F1F6tWebsdUfv57Dd4spIZZ1l6OE
+	 uLUVf4YgnANS+belzpCJOAFsHDCvfNV5GdT9vACs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hiroki Nakajima <3na7nanana@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 500/986] gpio: cadence: Restore irqsave locking for the generic chip lock
-Date: Wed, 16 Dec 2026 15:45:59 +0100
-Message-ID: <20261216145341.002901375@linuxfoundation.org>
+	Rui Qi <qirui.001@bytedance.com>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 6.18 474/986] arm64: module: Use text-poke for late PLT/veneer emission
+Date: Wed, 16 Dec 2026 15:45:33 +0100
+Message-ID: <20261216145340.416438080@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,73 +67,265 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hiroki Nakajima <3na7nanana@gmail.com>
+From: Rui Qi <qirui.001@bytedance.com>
 
-commit e78236a3cada1e34587aa9bc6e31130b91827ef5 upstream.
+commit a7e632493acf33b7c17f922678377bc26b877d50 upstream.
 
-Commit 76045e90400b ("gpio: cadence: use lock guards") replaced
-raw_spin_lock_irqsave() with guard(raw_spinlock), and commit
-47ecff3839ca ("gpio: cadence: use new generic GPIO chip API") carried
-this over as guard(gpio_generic_lock). The plain guard leaves local
-interrupts unchanged while cdns_gpio_request() and cdns_gpio_free()
-hold the generic GPIO chip lock.
+module_emit_plt_entry() and module_emit_veneer_for_adrp() write PLT
+entries into the .plt section by direct assignment.  Once a module is
+fully formed its .plt is read-only/executable, so a late (livepatch)
+relocation that falls back to PLT emission -- an out-of-range
+R_AARCH64_CALL26/JUMP26, or an ADRP under CONFIG_ARM64_ERRATUM_843419
+-- triggers a synchronous Data Abort and panics.
 
-cdns_gpio_irq_set_type() takes the same lock, and the IRQ core calls it
-with the interrupt descriptor lock held. The GPIO interrupt flow handler
-(handle_level_irq()) takes the descriptor lock in hard interrupt
-context. If a GPIO interrupt arrives on a CPU that holds the chip lock
-in cdns_gpio_request() or cdns_gpio_free(), while another CPU holds the
-descriptor lock of that interrupt in irq_set_irq_type() and waits for
-the chip lock, the two CPUs deadlock:
+This is the same ROX premise that commit 91b89a634487 ("arm64/module:
+Use text-poke API for late relocations.") handled for the relocation
+writes through WRITE_PLACE(); the PLT/veneer emitters were left using
+direct assignment.
 
-  CPU0                              CPU1
-  ----                              ----
-  lock(&chip->lock)                 lock(&desc->lock)
-  <GPIO interrupt>                  lock(&chip->lock)
-    lock(&desc->lock)
+The late path is reachable without remapping: klp_write_section_relocs()
+applies .klp.rela.* sections through apply_relocate_add() with the patch
+module already MODULE_STATE_LIVE, so .plt is ROX.
 
-Use guard(gpio_generic_lock_irqsave) to restore the original locking.
-cdns_gpio_irq_set_type() already runs with interrupts disabled, but it
-is converted as well for consistency.
+Route the emitters through the same text-poke write path the relocation
+code already uses. Replace WRITE_PLACE() with an out-of-line
+module_write_place() helper in module.c and declare it in
+asm/module.h so both relocation code and the PLT and veneer emitters
+can use it.
 
-Fixes: 76045e90400b ("gpio: cadence: use lock guards")
+Once late writes go through text-poke they no longer fault on the ROX
+mapping, so PLT slot exhaustion -- e.g. when livepatch relocations are
+reapplied without resetting plt_num_entries -- would silently overwrite
+memory beyond .plt instead of faulting.  Add a bounds check before each
+write so exhaustion fails cleanly with -ENOEXEC instead of corrupting
+memory.
+
+Fixes: 91b89a634487 ("arm64/module: Use text-poke API for late relocations.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hiroki Nakajima <3na7nanana@gmail.com>
-Link: https://patch.msgid.link/20261206032608.4004905-1-3na7nanana@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Rui Qi <qirui.001@bytedance.com>
+[catalin.marinas@arm.com: keep the spare .plt slot for the duplicate check]
+[catalin.marinas@arm.com: declare module_write_place() in asm/module.h]
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-cadence.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ arch/arm64/include/asm/module.h |  3 ++
+ arch/arm64/kernel/module-plts.c | 23 +++++++++----
+ arch/arm64/kernel/module.c      | 59 +++++++++++++++++++++++----------
+ 3 files changed, 62 insertions(+), 23 deletions(-)
 
---- a/drivers/gpio/gpio-cadence.c
-+++ b/drivers/gpio/gpio-cadence.c
-@@ -41,7 +41,7 @@ static int cdns_gpio_request(struct gpio
+diff --git a/arch/arm64/include/asm/module.h b/arch/arm64/include/asm/module.h
+index fb9b88eebeb1..aff1d4ff3245 100644
+--- a/arch/arm64/include/asm/module.h
++++ b/arch/arm64/include/asm/module.h
+@@ -29,6 +29,9 @@ u64 module_emit_plt_entry(struct module *mod, Elf64_Shdr *sechdrs,
+ u64 module_emit_veneer_for_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ 				void *loc, u64 val);
+ 
++void module_write_place(void *place, void *val, size_t len,
++			struct module *mod);
++
+ struct plt_entry {
+ 	/*
+ 	 * A program that conforms to the AArch64 Procedure Call Standard
+diff --git a/arch/arm64/kernel/module-plts.c b/arch/arm64/kernel/module-plts.c
+index 7afd370da9f4..758b2ec0ebc3 100644
+--- a/arch/arm64/kernel/module-plts.c
++++ b/arch/arm64/kernel/module-plts.c
+@@ -76,11 +76,20 @@ u64 module_emit_plt_entry(struct module *mod, Elf64_Shdr *sechdrs,
+ 	int i = pltsec->plt_num_entries;
+ 	int j = i - 1;
+ 	u64 val = sym->st_value + rela->r_addend;
++	struct plt_entry entry;
+ 
+ 	if (is_forbidden_offset_for_adrp(&plt[i].adrp))
+ 		i++;
+ 
+-	plt[i] = get_plt_entry(val, &plt[i]);
++	/*
++	 * The section has plt_max_entries + 1 slots; the last one is where a
++	 * duplicate of the final entry is built before being discarded.
++	 */
++	if (WARN_ON_ONCE(i > pltsec->plt_max_entries))
++		return 0;
++
++	entry = get_plt_entry(val, &plt[i]);
++	module_write_place(&plt[i], &entry, sizeof(entry), mod);
+ 
+ 	/*
+ 	 * Check if the entry we just created is a duplicate. Given that the
+@@ -107,13 +116,14 @@ u64 module_emit_veneer_for_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ 	int i = pltsec->plt_num_entries++;
+ 	u32 br;
+ 	int rd;
+-
+-	if (WARN_ON(pltsec->plt_num_entries > pltsec->plt_max_entries))
+-		return 0;
++	struct plt_entry entry;
+ 
+ 	if (is_forbidden_offset_for_adrp(&plt[i].adrp))
+ 		i = pltsec->plt_num_entries++;
+ 
++	if (WARN_ON_ONCE(pltsec->plt_num_entries > pltsec->plt_max_entries))
++		return 0;
++
+ 	/* get the destination register of the ADRP instruction */
+ 	rd = aarch64_insn_decode_register(AARCH64_INSN_REGTYPE_RD,
+ 					  le32_to_cpup((__le32 *)loc));
+@@ -121,8 +131,9 @@ u64 module_emit_veneer_for_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ 	br = aarch64_insn_gen_branch_imm((u64)&plt[i].br, (u64)loc + 4,
+ 					 AARCH64_INSN_BRANCH_NOLINK);
+ 
+-	plt[i] = __get_adrp_add_pair(val, (u64)&plt[i], rd);
+-	plt[i].br = cpu_to_le32(br);
++	entry = __get_adrp_add_pair(val, (u64)&plt[i], rd);
++	entry.br = cpu_to_le32(br);
++	module_write_place(&plt[i], &entry, sizeof(entry), mod);
+ 
+ 	return (u64)&plt[i];
+ }
+diff --git a/arch/arm64/kernel/module.c b/arch/arm64/kernel/module.c
+index 24adb581af0e..9ecefc55fb48 100644
+--- a/arch/arm64/kernel/module.c
++++ b/arch/arm64/kernel/module.c
+@@ -18,6 +18,7 @@
+ #include <linux/moduleloader.h>
+ #include <linux/random.h>
+ #include <linux/scs.h>
++#include <linux/string.h>
+ 
+ #include <asm/alternative.h>
+ #include <asm/insn.h>
+@@ -49,14 +50,20 @@ static u64 do_reloc(enum aarch64_reloc_op reloc_op, __le32 *place, u64 val)
+ 	return 0;
+ }
+ 
+-#define WRITE_PLACE(place, val, mod) do {				\
+-	__typeof__(val) __val = (val);					\
+-									\
+-	if (mod->state == MODULE_STATE_UNFORMED)			\
+-		*(place) = __val;					\
+-	else								\
+-		aarch64_insn_copy(place, &(__val), sizeof(*place));	\
+-} while (0)
++/*
++ * Write @len bytes from @val to @place within a module.  While the module is
++ * MODULE_STATE_UNFORMED the destination is writable and a plain copy is used;
++ * once the module is fully formed the region is read-only and executable, so
++ * the write is routed through the text-poke API.
++ */
++void module_write_place(void *place, void *val, size_t len,
++			struct module *mod)
++{
++	if (mod->state == MODULE_STATE_UNFORMED)
++		memcpy(place, val, len);
++	else
++		aarch64_insn_copy(place, val, len);
++}
+ 
+ static int reloc_data(enum aarch64_reloc_op op, void *place, u64 val, int len,
+ 		      struct module *me)
+@@ -76,8 +83,10 @@ static int reloc_data(enum aarch64_reloc_op op, void *place, u64 val, int len,
+ 	 */
+ 
+ 	switch (len) {
+-	case 16:
+-		WRITE_PLACE((s16 *)place, sval, me);
++	case 16: {
++		s16 v = sval;
++
++		module_write_place(place, &v, sizeof(v), me);
+ 		switch (op) {
+ 		case RELOC_OP_ABS:
+ 			if (sval < 0 || sval > U16_MAX)
+@@ -92,8 +101,11 @@ static int reloc_data(enum aarch64_reloc_op op, void *place, u64 val, int len,
+ 			return 0;
+ 		}
+ 		break;
+-	case 32:
+-		WRITE_PLACE((s32 *)place, sval, me);
++	}
++	case 32: {
++		s32 v = sval;
++
++		module_write_place(place, &v, sizeof(v), me);
+ 		switch (op) {
+ 		case RELOC_OP_ABS:
+ 			if (sval < 0 || sval > U32_MAX)
+@@ -108,9 +120,13 @@ static int reloc_data(enum aarch64_reloc_op op, void *place, u64 val, int len,
+ 			return 0;
+ 		}
+ 		break;
+-	case 64:
+-		WRITE_PLACE((s64 *)place, sval, me);
++	}
++	case 64: {
++		s64 v = sval;
++
++		module_write_place(place, &v, sizeof(v), me);
+ 		break;
++	}
+ 	default:
+ 		pr_err("Invalid length (%d) for data relocation\n", len);
+ 		return 0;
+@@ -130,6 +146,7 @@ static int reloc_insn_movw(enum aarch64_reloc_op op, __le32 *place, u64 val,
+ 	u64 imm;
+ 	s64 sval;
+ 	u32 insn = le32_to_cpu(*place);
++	__le32 v;
+ 
+ 	sval = do_reloc(op, place, val);
+ 	imm = sval >> lsb;
+@@ -157,7 +174,9 @@ static int reloc_insn_movw(enum aarch64_reloc_op op, __le32 *place, u64 val,
+ 
+ 	/* Update the instruction with the new encoding. */
+ 	insn = aarch64_insn_encode_immediate(AARCH64_INSN_IMM_16, insn, imm);
+-	WRITE_PLACE(place, cpu_to_le32(insn), me);
++	v = cpu_to_le32(insn);
++
++	module_write_place(place, &v, sizeof(v), me);
+ 
+ 	if (imm > U16_MAX)
+ 		return -ERANGE;
+@@ -172,6 +191,7 @@ static int reloc_insn_imm(enum aarch64_reloc_op op, __le32 *place, u64 val,
+ 	u64 imm, imm_mask;
+ 	s64 sval;
+ 	u32 insn = le32_to_cpu(*place);
++	__le32 v;
+ 
+ 	/* Calculate the relocation value. */
+ 	sval = do_reloc(op, place, val);
+@@ -183,7 +203,9 @@ static int reloc_insn_imm(enum aarch64_reloc_op op, __le32 *place, u64 val,
+ 
+ 	/* Update the instruction's immediate field. */
+ 	insn = aarch64_insn_encode_immediate(imm_type, insn, imm);
+-	WRITE_PLACE(place, cpu_to_le32(insn), me);
++	v = cpu_to_le32(insn);
++
++	module_write_place(place, &v, sizeof(v), me);
+ 
+ 	/*
+ 	 * Extract the upper value bits (including the sign bit) and
+@@ -205,6 +227,7 @@ static int reloc_insn_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ 			   __le32 *place, u64 val, struct module *me)
  {
- 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+ 	u32 insn;
++	__le32 v;
  
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 	if (!is_forbidden_offset_for_adrp(place))
+ 		return reloc_insn_imm(RELOC_OP_PAGE, place, val, 12, 21,
+@@ -224,7 +247,9 @@ static int reloc_insn_adrp(struct module *mod, Elf64_Shdr *sechdrs,
+ 						   AARCH64_INSN_BRANCH_NOLINK);
+ 	}
  
- 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) & ~BIT(offset),
- 		  cgpio->regs + CDNS_GPIO_BYPASS_MODE);
-@@ -53,7 +53,7 @@ static void cdns_gpio_free(struct gpio_c
- {
- 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+-	WRITE_PLACE(place, cpu_to_le32(insn), me);
++	v = cpu_to_le32(insn);
++
++	module_write_place(place, &v, sizeof(v), me);
+ 	return 0;
+ }
  
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
- 
- 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) |
- 		  (BIT(offset) & cgpio->bypass_orig),
-@@ -87,7 +87,7 @@ static int cdns_gpio_irq_set_type(struct
- 	u32 mask = BIT(d->hwirq);
- 	int ret = 0;
- 
--	guard(gpio_generic_lock)(&cgpio->gen_gc);
-+	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
- 
- 	int_value = ioread32(cgpio->regs + CDNS_GPIO_IRQ_VALUE) & ~mask;
- 	int_type = ioread32(cgpio->regs + CDNS_GPIO_IRQ_TYPE) & ~mask;
+-- 
+2.56.1
+
 
 
