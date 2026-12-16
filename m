@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438938;
-	b=gD0n0XIXG98uYWmiL05gB/J6tEX+4fOeZ4LCKJZ/9GoZXy9ebInr/8XIZenFHu5kabAN
-	 32d3blpqDMg+dMTecPhc7VzSsqN/9uqNmFO+xrru8SOwWNCtSm/1fW1hXq2x4pogmbfS/
-	 H347W4G6X75UlhMwvQY5qAX38m5ah8bFsNvIsNhVAXF5fP1uuamlP6YWpWLqgJiREiMUo
-	 1h31dfi9+Ykz/618patNmGNojp1/T8s1zIMnCauDr16gra/+cpobOO08tp/JghDz07VvH
-	 E318xD6UkIXZwAU8trFCw3gv+EkLVo1QFzFI+vhAIdJt1qJmKycPrRxsE1jt3W7X2zQ==
+	t=1797438941;
+	b=CyGF6fH1qiaQshSCF2UCfcjRmamWKMFXfSYeTziXnvna2PK0+DFGsnsH4nnUo2Wah5s2
+	 z74Pzz9r0v6Imn+rVQlWlvIYVlf+mX55SIu8AUEgU4deSjWFRqu+f1ej8fx9S9GGoeQuG
+	 TEntbRkmPvBtfyK6F0FwPGT/xbXaa0gbnKm49oobWlhH+HVyREKcY3SSfm4N5vKsIBBt/
+	 YkqnrL8q9KV7I5Ym26LLB8FkByT1QBdDtcSAPTuHWuhi3e6/YZ44aA1oesLIvnYldUSvV
+	 RseSH8a/X4EKNguD3ObazzmoqMGgzJr1JTJG7kEBKj0R8IP7XetfYqbaS65MGtSK/BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438941;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zrGZ1RWcFtjIU4tNGZOX3+4tFM/FmF2xTnv9kBdqlLs=;
-	b=xGWm1XgSMr7YGDU56G3uv7epXK8Wkjs87O/T8YXy9gCEU4/jVxIjlZZsq7Cdek2Q1uMU
-	 q9cRvgdNgUiAGcRABlotSQfFfEtKeWIJQVpsjZljZt0DN+VhUZ6vKWKfPFL4u99qk/luI
-	 dI5Avkl6IGzTZvycYoM/MhUFAiFBVriM5gHQcHKccT825qzkKDfWS7dE2inj2J6EUj7nP
-	 d+Jt9a9KgSPieLbBEeBa4zE/2qkwOfY2IaL9jD9ui3gxwaaozZn4gmmLveHCMdPQEjsld
-	 jW6OAcVwiT/SaMoMzyEEcwu1euf2XrQENRRmfPmRidovJCLSAoJvXzRuxEeCzr01sZA==
+	bh=5gaBXB4CycDFvgEvWlwsbv0FRcxGTso9f+qH9U3XBxg=;
+	b=oN7+KShYZ02Zlr8Et+YzqlxGsrwKe+FS/tzoVMt8qKY364InyUzCiqme3X5fzr93hv/B
+	 OT73la+P2ZIntZfnPcGxR8GATM99SNwkhBLpLWfxKfmDFnRmLxZGOJv5nbbhah+mNTn01
+	 PTVoiww+X3x0MsOKx4FJgpWAJEv0KJdMqO3fdCp/iMIPxX4ne47wuFzOfxDuRCdKV+SJG
+	 miSuAnZEsmP/kL00T9luGeBY8ZEFEBtPC8REIUFDIVUDEcsK0K3/FRIinD2lujj7Tg35Y
+	 fWnUt07Q47xIa9364as7X6z0ur74s6bd41vK476oPRKtbjVdXH8lFWKcUAbNKQE6dOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HbNMXRWZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dOvadOWy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8758E606A339;
-	Wed, 16 Dec 2026 16:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECF2606A33F;
+	Wed, 16 Dec 2026 16:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HbNMXRWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D5E1F0156A;
-	Wed, 16 Dec 2026 16:35:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dOvadOWy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BCCC1F01565;
+	Wed, 16 Dec 2026 16:35:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438938;
-	bh=zrGZ1RWcFtjIU4tNGZOX3+4tFM/FmF2xTnv9kBdqlLs=;
+	s=korg; t=1797438941;
+	bh=5gaBXB4CycDFvgEvWlwsbv0FRcxGTso9f+qH9U3XBxg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HbNMXRWZ1divFJ5e/LlhV4AckiUcQWOVWtyiUmUrr190fV5ZeNzHLiXgsemPTS2ZA
-	 V/gCuA37oMJ/SLtm3CD71MljDpEqcc+HgYL6DDWsuUarF6Niow5nnbdVQp1fqI3Vqf
-	 TAcYCw6IQNB1nb6qyxGbc9AhjoygDwNrlfnGDXeQ=
+	b=dOvadOWyZ9CQI9H/UtFZHp9jWrL6W5UdnO5F+tx6VEdi85UlRDEYpu8eC1HBsoqho
+	 9zBlNv6vngo8iS/mKaJUBDoUr776cAronM3ih7Rw6ssGODdfFu1USSBZRxmBQYhi2P
+	 hmhKNt1rNocY0PxTAm+WyhfaXy20kDEtuDNRVZTo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Mark Korenberg <socketpair@gmail.com>,
-	David Sterba <dsterba@suse.com>,
+	Chris Down <chris@chrisdown.name>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 521/986] btrfs: zoned: finish the zones of a relocated block group
-Date: Wed, 16 Dec 2026 15:46:20 +0100
-Message-ID: <20261216145341.471132259@linuxfoundation.org>
+Subject: [PATCH 6.18 522/986] kho: dont fail kho_init() when debugfs is disabled
+Date: Wed, 16 Dec 2026 15:46:21 +0100
+Message-ID: <20261216145341.493236338@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,120 +68,169 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Korenberg <socketpair@gmail.com>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit 8c3d1c20617ed449290075db7ad09bde0059b80c ]
+[ Upstream commit 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0 ]
 
-btrfs_relocate_block_group() ignores -EAGAIN from btrfs_zone_finish().
-A metadata or system block group with tree blocks not written yet, or
-the data relocation block group, is then relocated and removed with its
-zone still active: it stays on zone_active_bgs and its share of
-reserved_active_zones is never given back. Repeated balances drive the
-reservation negative, which ends in -ENOSPC and lost data in writeback
-(see the next patch).
+kho_init() fails if kho_debugfs_init() or kho_out_debugfs_init() can't
+create their debugfs entries, and a failed kho_init() turns KHO off.
+That made sense while KHO could only be finalised through debugfs, but
+commit 03d3963464a4 ("kho: make debugfs interface optional") made the
+debugfs interface optional, and these days KHO doesn't need any of its
+files to work.
 
-Finish the zone in btrfs_relocate_chunk_finish() before removing the
-block group. Nothing is left to write in it by then: it is read-only
-and empty, and relocate_block_group() has committed the transaction.
-So only wait for extent buffer writeback and finish it as fully
-written. Taking it read-only again, as btrfs_zone_finish() does, can
-allocate a system chunk under ro_block_group_mutex for a system block
-group and take the mutex again to finish another block group. If
-finishing fails, warn and remove the block group as before.
+This is a problem because debugfs can be disabled at boot with
+debugfs=off, or by default with CONFIG_DEBUG_FS_ALLOW_NONE, in which
+case every attempt to create a debugfs entry returns -EPERM. Given that
+CONFIG_KEXEC_HANDOVER_DEBUGFS defaults to y when KHO is built in, KHO
+and LUO can't be used at all on such a kernel. With kho=on liveupdate=on
+debugfs=off, /dev/liveupdate never appears and a kexec hands nothing
+over. kho_init() doesn't log why, so the only sign of it is the
+WARN_ON_ONCE() that LUO then trips in kho_radix_add_key().
 
-Fixes: 7ae9bd18032e ("btrfs: zoned: finish relocating block group")
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Moved the call to btrfs_relocate_chunk() because btrfs_relocate_chunk_finish() is missing. ]
+So, let's carry on without the debugfs entries when they can't be
+created, as kho_in_debugfs_init() already does for the incoming FDT.
+
+Two things then run without KHO's debugfs directories for the first
+time. kho_debugfs_blob_add() would fail and trip the WARN_ON_ONCE() in
+its callers, so let's make it do nothing when it has no directory to add
+the blob to. kho_in_debugfs_init() would log an error on every KHO boot,
+so let's make it return early when the kho directory doesn't exist.
+
+With this applied, test_kho and luo_kexec_simple both get their state
+back across a KHO kexec between two kernels booted with debugfs=off.
+
+Fixes: 03d3963464a4 ("kho: make debugfs interface optional")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Link: https://patch.msgid.link/ea408fb02711a52bdd9aef4650c7079945a2bb71.1795835884.git.chris@chrisdown.name
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+[ sashal: Removed the now-unreachable err_free_fdt cleanup block. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c |  1 +
- fs/btrfs/zoned.c   | 37 +++++++++++++++++++++++++++++++++++++
- fs/btrfs/zoned.h   |  3 +++
- 3 files changed, 41 insertions(+)
+ kernel/liveupdate/kexec_handover.c          | 12 ++----------
+ kernel/liveupdate/kexec_handover_debugfs.c  | 19 +++++++++++--------
+ kernel/liveupdate/kexec_handover_internal.h |  8 ++++----
+ 3 files changed, 17 insertions(+), 22 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index de460c151741e..d9a1ce1b9bd5f 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -3613,6 +3613,7 @@ int btrfs_relocate_chunk(struct btrfs_fs_info *fs_info, u64 chunk_offset,
- 		return -ENOENT;
- 	btrfs_discard_cancel_work(&fs_info->discard_ctl, block_group);
- 	length = block_group->length;
-+	btrfs_zone_finish_relocated(block_group);
- 	btrfs_put_block_group(block_group);
+diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
+index e10150a4c92c0..55b9c8dd74ddb 100644
+--- a/kernel/liveupdate/kexec_handover.c
++++ b/kernel/liveupdate/kexec_handover.c
+@@ -1258,13 +1258,8 @@ static __init int kho_init(void)
+ 		goto err_free_scratch;
+ 	}
  
- 	/*
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 093075ba2ff07..fdd6796c991a0 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2650,6 +2650,43 @@ int btrfs_zone_finish(struct btrfs_block_group *block_group)
- 	return do_zone_finish(block_group, false);
+-	err = kho_debugfs_init();
+-	if (err)
+-		goto err_free_fdt;
+-
+-	err = kho_out_debugfs_init(&kho_out.dbg);
+-	if (err)
+-		goto err_free_fdt;
++	kho_debugfs_init();
++	kho_out_debugfs_init(&kho_out.dbg);
+ 
+ 	if (fdt) {
+ 		kho_in_debugfs_init(&kho_in.dbg, fdt);
+@@ -1283,9 +1278,6 @@ static __init int kho_init(void)
+ 
+ 	return 0;
+ 
+-err_free_fdt:
+-	put_page(kho_out.ser.fdt);
+-	kho_out.ser.fdt = NULL;
+ err_free_scratch:
+ 	if (!is_kho_boot()) {
+ 		for (int i = 0; i < kho_scratch_cnt; i++) {
+diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
+index a91b279f1b232..3cb2cc7c275a7 100644
+--- a/kernel/liveupdate/kexec_handover_debugfs.c
++++ b/kernel/liveupdate/kexec_handover_debugfs.c
+@@ -58,6 +58,10 @@ int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
+ 	else
+ 		dir = dbg->sub_fdt_dir;
+ 
++	/* The directories are NULL if they could not be created. */
++	if (!dir)
++		return 0;
++
+ 	return __kho_debugfs_fdt_add(&dbg->fdt_list, dir, name, fdt);
  }
  
-+/*
-+ * Finish the zones of a block group emptied by relocation, before removing it.
-+ *
-+ * btrfs_relocate_block_group() tries this before relocating, but gets -EAGAIN
-+ * while tree blocks allocated in the block group are not written yet, and for
-+ * the data relocation block group. If the block group is then removed with its
-+ * zones still active, it stays on fs_info->zone_active_bgs and, for metadata
-+ * and system, its share of reserved_active_zones is never given back. After a
-+ * few balances the reservation is negative and data writeback fails with
-+ * -ENOSPC.
-+ *
-+ * Here nothing is left to write: the block group is read-only and empty,
-+ * relocation waited for its reservations and ordered extents, and
-+ * relocate_block_group() committed the transaction. So only wait for extent
-+ * buffer writeback and finish it as fully written. do_zone_finish(bg, false)
-+ * would take it read-only again, which for a system block group can allocate
-+ * a system chunk under ro_block_group_mutex and finish another block group to
-+ * activate it, taking the mutex again.
-+ */
-+void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group)
-+{
-+	struct btrfs_fs_info *fs_info = block_group->fs_info;
-+	int ret;
-+
-+	if (!btrfs_is_zoned(fs_info))
+@@ -115,6 +119,9 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
+ 
+ 	INIT_LIST_HEAD(&dbg->fdt_list);
+ 
++	if (IS_ERR(debugfs_root))
 +		return;
 +
-+	if (block_group->flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM))
-+		wait_eb_writebacks(block_group);
-+
-+	ret = do_zone_finish(block_group, true);
-+	if (ret)
-+		btrfs_warn(fs_info,
-+			   "failed to finish zones of relocated block group %llu: %d",
-+			   block_group->start, ret);
-+}
-+
- bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
- {
- 	struct btrfs_fs_info *fs_info = fs_devices->fs_info;
-diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
-index acb30c5597042..89a35b0d0bb4a 100644
---- a/fs/btrfs/zoned.h
-+++ b/fs/btrfs/zoned.h
-@@ -85,6 +85,7 @@ int btrfs_sync_zone_write_pointer(struct btrfs_device *tgt_dev, u64 logical,
- 				  u64 physical_start, u64 physical_pos);
- bool btrfs_zone_activate(struct btrfs_block_group *block_group);
- int btrfs_zone_finish(struct btrfs_block_group *block_group);
-+void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group);
- bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags);
- int btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
- 			     u64 length);
-@@ -230,6 +231,8 @@ static inline int btrfs_zone_finish(struct btrfs_block_group *block_group)
- 	return 0;
+ 	dir = debugfs_create_dir("in", debugfs_root);
+ 	if (IS_ERR(dir)) {
+ 		err = PTR_ERR(dir);
+@@ -169,7 +176,7 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
+ 		pr_err("failed exposing handover FDT in debugfs: %d\n", err);
  }
  
-+static inline void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group) { }
-+
- static inline bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices,
- 					   u64 flags)
+-__init int kho_out_debugfs_init(struct kho_debugfs *dbg)
++__init void kho_out_debugfs_init(struct kho_debugfs *dbg)
  {
+ 	struct dentry *dir, *f, *sub_fdt_dir;
+ 
+@@ -177,7 +184,7 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
+ 
+ 	dir = debugfs_create_dir("out", debugfs_root);
+ 	if (IS_ERR(dir))
+-		return -ENOMEM;
++		return;
+ 
+ 	sub_fdt_dir = debugfs_create_dir("sub_fdts", dir);
+ 	if (IS_ERR(sub_fdt_dir))
+@@ -200,17 +207,13 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
+ 
+ 	dbg->dir = dir;
+ 	dbg->sub_fdt_dir = sub_fdt_dir;
+-	return 0;
++	return;
+ 
+ err_rmdir:
+ 	debugfs_remove_recursive(dir);
+-	return -ENOENT;
+ }
+ 
+-__init int kho_debugfs_init(void)
++__init void kho_debugfs_init(void)
+ {
+ 	debugfs_root = debugfs_create_dir("kho", NULL);
+-	if (IS_ERR(debugfs_root))
+-		return -ENOENT;
+-	return 0;
+ }
+diff --git a/kernel/liveupdate/kexec_handover_internal.h b/kernel/liveupdate/kexec_handover_internal.h
+index 217b8b25a5422..8a5a48344b5c3 100644
+--- a/kernel/liveupdate/kexec_handover_internal.h
++++ b/kernel/liveupdate/kexec_handover_internal.h
+@@ -27,17 +27,17 @@ int kho_finalize(void);
+ int kho_abort(void);
+ 
+ #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
+-int kho_debugfs_init(void);
++void kho_debugfs_init(void);
+ void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
+-int kho_out_debugfs_init(struct kho_debugfs *dbg);
++void kho_out_debugfs_init(struct kho_debugfs *dbg);
+ int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
+ 			const void *fdt, bool root);
+ void kho_debugfs_cleanup(struct kho_debugfs *dbg);
+ #else
+-static inline int kho_debugfs_init(void) { return 0; }
++static inline void kho_debugfs_init(void) { }
+ static inline void kho_in_debugfs_init(struct kho_debugfs *dbg,
+ 				       const void *fdt) { }
+-static inline int kho_out_debugfs_init(struct kho_debugfs *dbg) { return 0; }
++static inline void kho_out_debugfs_init(struct kho_debugfs *dbg) { }
+ static inline int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
+ 				      const void *fdt, bool root) { return 0; }
+ static inline void kho_debugfs_cleanup(struct kho_debugfs *dbg) {}
 -- 
 2.53.0
 
