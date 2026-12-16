@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444361;
-	b=KwqWYISIm6ZqHoi1FKp7lzuqce4fYZSC+cUgMPIQ2hJP7izGy0f/kxj8V+kdhzl+WCAt
-	 gPIq85f1dhxqE1tqRengugdDut5bLU/zrGA3xCT7+2O3tdRap38Np7kf3zpPKfpRwdA3U
-	 5z0A4/IKWYjxocxGcCiXeN4+D74iSog7pwFEttaOBoKJCDvtg+7ciwxlniwjlrA6fcqYf
-	 irectiFcBimzv3d+qK45L+z1wDlptOeVp7/mz8aT0IjRMAX4tSpUNNG6G2m9yUjiALiDa
-	 +58lVihfhEDUZRSm5+1teT6awGwOTohj9L1POgdRltacvmp14W2KlTXJsyGlDOsa5sA==
+	t=1797444366;
+	b=3hBBSoUweZ59zmJH6SfMco1wqwWC3KgarqrjI4faPvG1+0IxNe6qj34iN5bZ7FRU4T4K
+	 Sp/5mLUv6TY0BbJSFXgG75EHSXb1/JhiyUPgmUHN8Ie2iGmk2oLjsibu99v+KqqZaN54E
+	 MSeMK358t/oR+P9xyWP1LwtnGCFeFcgUXpkw6YMvxu5pjweZeqK9HGcyFRoVSwxizYTfW
+	 Tl6mWWxbI9dS0/dgTQ/tHhS1VTrRp9g8RYE/VURPc9O+4BYE5a2a4+TKyPprlTnm8ft+G
+	 3lwSc6UUBhUC0oJAFOKY1zwsec1JYLGwTv/9zIwInmZ7/1w1juGQ1ZyvL+3u9PByIsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G/hmcxD/UyTe3KbPkzJwtV/mSikKWukrU/8xQXgyBsk=;
-	b=k1RjmUyZc/46pPklnVwsPRedotmOR5NUDGJilMDw/ryzhNGC0h2tGvKOzmeboNqKehhK
-	 DYHLTdLwPRSOBOWgsE4pYRx5SXHpmx73w/F0E2X9rRXFHMYoOMxSqiTYDJYeDZF7RlKBm
-	 zxtn0xElxmBKU0Z2/d0CYY+pOVV62KNinfvidRZ5pqOl0hl/5cav6C1BSiu1Bed2+LyEN
-	 VjcUb+/PsInTtbXVLGalq5sWCbwpmJX7PShHTZT7nxn237RxDQ1G9PdodNV9+xPjBCrsA
-	 pa88w/D+T091EKNzjsgz5ZmeKoQTZd5Exrfrm6m8bxvWsVmHINccnboDmy/q5/aL4IA==
+	bh=DuuXUn49ejJSz9fAa1jyARKzupjliC/aw6B/7jhz1NM=;
+	b=PglmN3VXPOD9bZinZPfeVFipWAoebQbpHO7R9uDImUx1yvu/zwj+ZQJOPGUStpdt89fl
+	 YeXCUI1I8vr5wFtRXdtTutvcDa7oZT6Tl4S+BbM/crx/f8wuwE6o74MiudV4GQS8hud71
+	 jWcX19jn9CaShXBCaxQgNWozaXmt32R7mTEinYNQjfWXCY3ZbloepQI9eSVu4fdjx3qTX
+	 jYUozDKvYW/L7yE9vrF3NSHuMsczoIQaHajdr2z7sp1nApxl2X2c8rSwdmDYKXqWuhARf
+	 oh7ma/pdlSaIHHYJX6yOSE/J0fgC95NqcsrNO6Cmhq6Pr+Feyfmjw5UysFhZcDxdQ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CIRt4lLd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYiDuMgd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79E9606A33D;
-	Wed, 16 Dec 2026 18:06:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6456606A69E;
+	Wed, 16 Dec 2026 18:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CIRt4lLd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F9D21F01567;
-	Wed, 16 Dec 2026 18:06:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYiDuMgd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7771F00936;
+	Wed, 16 Dec 2026 18:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444361;
-	bh=G/hmcxD/UyTe3KbPkzJwtV/mSikKWukrU/8xQXgyBsk=;
+	s=korg; t=1797444365;
+	bh=DuuXUn49ejJSz9fAa1jyARKzupjliC/aw6B/7jhz1NM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CIRt4lLdOoJ8eUJvUfHGAiLtJJWXtUiD9ZJQEGyUbJUTQgcz30xxGHQNx7MuG/mtf
-	 yt7a7M3LrFKJpfXoN7IX2KsWHtP9ma0xO8wP+uarbSxHuwcnDWy9tOgENOwkRiiNrv
-	 dQbCvDQqQdZmpkA8O1Z/u7SefXtfNbs+mQUs0NfM=
+	b=iYiDuMgdg+RsGQRTMlLfzna4dKmzNL9K4rtZKUEeOsE/g/sVM2MiZQEtcQ8VdX8Ec
+	 mRRL8ghA5uapkDxQu3yW7dR0aPvX5DfsV/uF7z7waIC56ZhNPMh+LTWOXTTMWkOZLv
+	 fcAEQj00zC9LFe3VeeeNBDauxwCrMH1oXAx9rVtg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Laight <david.laight.linux@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Damiano Melotti <melotti@google.com>,
+	Eric Dumazet <edumazet@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 036/540] tipc: Dont send random pad bytes in RESET/ACTIVATE messages
-Date: Wed, 16 Dec 2026 15:44:53 +0100
-Message-ID: <20261216145247.204682627@linuxfoundation.org>
+Subject: [PATCH 6.1 078/540] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
+Date: Wed, 16 Dec 2026 15:45:35 +0100
+Message-ID: <20261216145248.257246069@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,60 +72,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Laight <david.laight.linux@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-commit 81c600c26302a27852ed8b19c5f2f647ea3555c9 upstream.
+commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
 
-The interface name is passed in a fixed length (TIPC_MAX_IF_NAME) buffer.
-Replace the strcpy(data, l->if_name) with memcpy() so that the
-pad bytes are actually written (l->if_name[] is zero padded)
-rather than sending random bytes from the skb to the remote system.
+ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
+skb->head.
 
-Replace two other strcpy() with strscpy().
+Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
+the freed memory.
 
-Fixes: e74a386d70c7 ("tipc: remove pre-allocated message header in link struct")
-Signed-off-by: David Laight <david.laight.linux@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20260829115813.188600-1-david.laight.linux@gmail.com
+Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
+Reported-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.1.y: strscpy() requires an explicit size ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/link.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ net/ipv6/ip6_output.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/tipc/link.c b/net/tipc/link.c
-index 4a0efdaf767fa..12facdc7ed18a 100644
---- a/net/tipc/link.c
-+++ b/net/tipc/link.c
-@@ -528,7 +528,7 @@ bool tipc_link_create(struct net *net, char *if_name, int bearer_id,
- 	snprintf(l->name, sizeof(l->name), "%s:%s-%s:unknown",
- 		 self_str, if_name, peer_str);
- 
--	strcpy(l->if_name, if_name);
-+	strscpy(l->if_name, if_name, sizeof(l->if_name));
- 	l->addr = peer;
- 	l->peer_caps = peer_caps;
- 	l->net = net;
-@@ -599,7 +599,7 @@ bool tipc_link_bc_create(struct net *net, u32 ownnode, u32 peer, u8 *peer_id,
- 		snprintf(l->name, sizeof(l->name), "%s:%s", tipc_bclink_name,
- 			 peer_str);
- 	} else {
--		strcpy(l->name, tipc_bclink_name);
-+		strscpy(l->name, tipc_bclink_name, sizeof(l->name));
- 	}
- 	trace_tipc_link_reset(l, TIPC_DUMP_ALL, "bclink created!");
- 	tipc_link_reset(l);
-@@ -1923,7 +1923,7 @@ static void tipc_link_build_proto_msg(struct tipc_link *l, int mtyp, bool probe,
- 			msg_set_dest_session(hdr, l->peer_session);
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 4c3d4a25c6585..60d793810d344 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -454,6 +454,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
+ 		default:
+ 			break;
  		}
- 		msg_set_max_pkt(hdr, l->advertised_mtu);
--		strcpy(data, l->if_name);
-+		memcpy(data, l->if_name, TIPC_MAX_IF_NAME);
- 		msg_set_size(hdr, INT_H_SIZE + TIPC_MAX_IF_NAME);
- 		skb_trim(skb, INT_H_SIZE + TIPC_MAX_IF_NAME);
++		hdr = ipv6_hdr(skb);
  	}
+ 
+ 	/*
+@@ -571,6 +572,8 @@ int ip6_forward(struct sk_buff *skb)
+ 	if (net->ipv6.devconf_all->proxy_ndp &&
+ 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev, 0)) {
+ 		int proxied = ip6_forward_proxy_check(skb);
++
++		hdr = ipv6_hdr(skb);
+ 		if (proxied > 0) {
+ 			/* It's tempting to decrease the hop limit
+ 			 * here by 1, as we do at the end of the
 -- 
 2.53.0
 
