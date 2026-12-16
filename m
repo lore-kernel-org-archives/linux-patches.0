@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435848;
-	b=lqcENCYScAiJg+bPUuTustU9aDOLEhrnevg8J5Tj6RFjl5VxR6DGkD64lnWnW5M7F7ND
-	 USSXTwIhX3TEMU3zPrUxA9nl0tZv2Nlx7P7WFRYhLZOb6uzS5WY9iCxXFpqm27ZDqTWgp
-	 TkHBWOat1IvBQfDKWPGIB+pqyWtoKDodxpp9DrWQ/4IWX3/6LTtX3Zp/bTr2Vor69BDIQ
-	 xfnrbvUKWYdiNHdXFAhmE99gH2DHv8No0yN//37RSekxGCqKieWs7KYwATbjhnsTtw8j+
-	 9tekr3UKWWGzIR6ZWn2+8dHXaQAoZOdc4/DoYv5vNXN5AIo0ncx2/oyGrndnC1x5m8g==
+	t=1797435851;
+	b=UzNAsqOTP/2Ly9dL05Xh8forVLlf3glCfPcfZa7YmxsiqEwkbIdwK+S2ktF6fLL1sAth
+	 IHrYu2rwn266H7oNyMp0hPTtzZut+uoxHf9mtoG+LHU7no9rvYH2qdZuDBIzhPLa6aoZ1
+	 nxVH3Gbtom4ozJ/tiI4bgV1zVpmRUFqv0oYQ5V+6n5uq0SJBBGMv0tuAX0AmONtXKvPex
+	 pvMJlHja1tC6oiV6SNfDwobQpmwlGrzeHxSuTjVMPWlmNtUsE44wcOW5p60chrKKOVdtP
+	 YNg/Lj4BamA9XbKAs0Hmj9BF377qilv72SsTKqzDGaslNILAY3zFFDRt5OxVGTofQXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2qjfJ9mOutWaW6S6UiKfaGS78Lx9mN4vqfYFAe58diU=;
-	b=vpZK0XPPRnog1cCLtqbCZqITcYiWaBeE/hvtg2rC+RPbYXjHIQMMts4KyGhFTevBTzDJ
-	 NtHab9jwFH+Km9haokbklrA4iPgx0u8vrJJMQupbhuqxTMrlZynHk6occYRS1n59LMcsz
-	 ZHue/ed/x1tLy8cU2A/Yvha97PjQ4g0aLw9D7OHMe1yN2OM2WOYnoB3diOWvJAND95fuS
-	 lYvyLrIvlFwk5jDPI6hGmivBVb/Tvag1c6mEr8jZaZUOjulPzKxUlArxVP8LZitg3Ef60
-	 LmhtM4SZFwFsc7e/BRMgSoSRhmtkqCcE9TRBmKs9LXCs5gu1O3YAQN8g3ZhzDEenYJw==
+	bh=7H8RE9WaHJlP+kWlsOXYsjutPWljJ3MjmHOpp5JvP/Q=;
+	b=oVM3iSp0QQviWOgr4V637Lph/ZfRHowCd1fOET6LHU1x3QkqyOuIvy0WhCWM2oHE2VK3
+	 sEQBnmdHoJhJG4w0tlOXguxGmTei8yRUiu7zyW+qEkCNt2ppypcfSUwbHN9twfKlplZ5w
+	 Ti1U2tjwLLKUn6axM9ZNPcScQaB5g2sWT8NeGO7Z5itXP1SAUk53XjYN4kBMO1z73ATp/
+	 G7YOL2Vx3GF+JHUcBCjJI4Gsv/z/kkMI4VpI19w/ZgkJbkP/UVI9B+teoMA1/IjTN44x5
+	 iPwVclm5NU45XvIZ0T67fm1s8vhXrvzl2YckAyK/IQyAzVB5vjEuEV6GcbR9lqq+eqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLPHHfcj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uLZDzlgT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26405606A31D;
-	Wed, 16 Dec 2026 15:44:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E76606A321;
+	Wed, 16 Dec 2026 15:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLPHHfcj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4C51F00936;
-	Wed, 16 Dec 2026 15:44:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uLZDzlgT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B1D1F00936;
+	Wed, 16 Dec 2026 15:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435848;
-	bh=2qjfJ9mOutWaW6S6UiKfaGS78Lx9mN4vqfYFAe58diU=;
+	s=korg; t=1797435850;
+	bh=7H8RE9WaHJlP+kWlsOXYsjutPWljJ3MjmHOpp5JvP/Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LLPHHfcjr3P1TJfpKoopL6fvd39vfYOFODazHLzC/HpYSm4TvX+pIrMuZRfcupaCr
-	 XSgogSmHVuLNfOZLwBIFiNn32VELRE4e9U0dpfYcUd+KrmQdJEug7ISA+uYGUwpNaB
-	 Zo/99xtbriNP6lAqwW4GPEWMmk2csjiw7EoG9128=
+	b=uLZDzlgTfmCaM3vWfehqasIR5qvfrdXN3EleKSMuOQ3oKWpZlTbz/lmc/DGc9yJZj
+	 a6Yk8R2fpjkJkSAytB0kMoFX/EQ9Y6IAA7uQ8F4kShToBa6RWnM2dq9AUwkTG6iTn2
+	 iT2MCDa0G4ALM7bs91IpBpDpH7wqk++zh4zdcPqA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 7.3 0845/1124] clk: samsung: exynos-audss: Propagate -EPROBE_DEFER from input clocks
-Date: Wed, 16 Dec 2026 15:49:46 +0100
-Message-ID: <20261216145404.005340180@linuxfoundation.org>
+Subject: [PATCH 7.3 0846/1124] clk: samsung: exynos5-subcmu: Defer probe until power domains are available
+Date: Wed, 16 Dec 2026 15:49:47 +0100
+Message-ID: <20261216145404.029460299@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,94 +69,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit e7fbde7216d28b3638120457ab830d22f7b83156 upstream.
+commit 5fbe2d229bd3738ed63c7c9177466ad6bc130f18 upstream.
 
-exynos_audss_clk_probe() fetches the optional pll_ref/pll_in/cdclk/
-sclk_audio/sclk_pcm_in input clocks with devm_clk_get() and only
-checks IS_ERR() before falling back to a default parent clock name.
-This means a transient -EPROBE_DEFER (e.g. because the clock provider
-behind "pll_in" has not registered its real clock yet) is silently
-treated the same as the clock simply not being present, so the
-mout_audss/mout_i2s muxes get permanently registered with the wrong
-parent name.
+Sub-CMU devices are added to their power domains with
+of_genpd_add_device() during exynos5_clk_probe(). Its return value is
+ignored, so if the power domain provider is not registered yet, the
+sub-CMU device is silently left outside of its power domain.
 
-Fix this by checking for -EPROBE_DEFER on each of these clocks right
-after fetching them, before anything is registered, and bailing out
-of probe so it gets retried once the real clocks are available.
+Since commit c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular
+platform driver"), power domain providers are registered only when their
+platform devices are probed, which happens after exynos5_clk_probe() has
+already been called.
 
-Fixes: 547f33509ccc ("clk: exynos-audss: allow input clocks to be specified in device tree")
+When a sub-CMU device is outside of its power domain, its runtime PM
+callbacks race with the power domain state changes, which might result in
+losing the proper hardware state. In practice, some clock muxes are left
+switched to the oscillator instead of the respective PLLs.
+
+Fix this by deferring exynos5_clk_probe() until the platform devices for
+all available power domains are instantiated. Since the probe function
+calls __init code, return -ENODEV if a deferred probe runs after the init
+sections have been freed.
+
+Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261030075325.517182-2-m.szyprowski@samsung.com
+Link: https://patch.msgid.link/20261030075325.517182-4-m.szyprowski@samsung.com
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/clk/samsung/clk-exynos-audss.c |   33 ++++++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 9 deletions(-)
+ drivers/clk/samsung/clk-exynos5-subcmu.c |   25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
---- a/drivers/clk/samsung/clk-exynos-audss.c
-+++ b/drivers/clk/samsung/clk-exynos-audss.c
-@@ -152,7 +152,25 @@ static int exynos_audss_clk_probe(struct
- 	clk_table = clk_data->hws;
+--- a/drivers/clk/samsung/clk-exynos5-subcmu.c
++++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
+@@ -6,6 +6,7 @@
  
- 	pll_ref = devm_clk_get(dev, "pll_ref");
-+	if (PTR_ERR(pll_ref) == -EPROBE_DEFER)
-+		return -EPROBE_DEFER;
-+
- 	pll_in = devm_clk_get(dev, "pll_in");
-+	if (PTR_ERR(pll_in) == -EPROBE_DEFER)
-+		return -EPROBE_DEFER;
-+
-+	cdclk = devm_clk_get(dev, "cdclk");
-+	if (PTR_ERR(cdclk) == -EPROBE_DEFER)
-+		return -EPROBE_DEFER;
-+
-+	sclk_audio = devm_clk_get(dev, "sclk_audio");
-+	if (PTR_ERR(sclk_audio) == -EPROBE_DEFER)
-+		return -EPROBE_DEFER;
-+
-+	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
-+	if (PTR_ERR(sclk_pcm_in) == -EPROBE_DEFER)
-+		return -EPROBE_DEFER;
-+
- 	if (!IS_ERR(pll_ref))
- 		mout_audss_p[0] = __clk_get_name(pll_ref);
- 	if (!IS_ERR(pll_in)) {
-@@ -169,6 +187,12 @@ static int exynos_audss_clk_probe(struct
- 			}
- 		}
- 	}
-+	if (!IS_ERR(cdclk))
-+		mout_i2s_p[1] = __clk_get_name(cdclk);
-+	if (!IS_ERR(sclk_audio))
-+		mout_i2s_p[2] = __clk_get_name(sclk_audio);
-+	if (!IS_ERR(sclk_pcm_in))
-+		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
+ #include <linux/io.h>
+ #include <linux/of.h>
++#include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+@@ -153,13 +154,31 @@ static int __init exynos5_clk_register_s
+ 	return ret;
+ }
  
- 	/*
- 	 * Enable runtime PM here to allow the clock core using runtime PM
-@@ -185,12 +209,6 @@ static int exynos_audss_clk_probe(struct
- 				CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT,
- 				reg_base + ASS_CLK_SRC, 0, 1, 0, &lock);
+-static int __init exynos5_clk_probe(struct platform_device *pdev)
++static int __ref exynos5_clk_probe(struct platform_device *pdev)
+ {
++	static const char pd_node_name[] = "samsung,exynos4210-pd";
+ 	struct device_node *np;
+ 	const char *name;
+ 	int i;
  
--	cdclk = devm_clk_get(dev, "cdclk");
--	sclk_audio = devm_clk_get(dev, "sclk_audio");
--	if (!IS_ERR(cdclk))
--		mout_i2s_p[1] = __clk_get_name(cdclk);
--	if (!IS_ERR(sclk_audio))
--		mout_i2s_p[2] = __clk_get_name(sclk_audio);
- 	clk_table[EXYNOS_MOUT_I2S] = clk_hw_register_mux(dev, "mout_i2s",
- 				mout_i2s_p, ARRAY_SIZE(mout_i2s_p),
- 				CLK_SET_RATE_NO_REPARENT,
-@@ -224,9 +242,6 @@ static int exynos_audss_clk_probe(struct
- 				 "sclk_pcm", CLK_SET_RATE_PARENT,
- 				reg_base + ASS_CLK_GATE, 4, 0, &lock);
+-	for_each_compatible_node(np, NULL, "samsung,exynos4210-pd") {
++	/* Deferred probe might run after the init sections have been freed */
++	if (system_state >= SYSTEM_RUNNING)
++		return -ENODEV;
++
++	/* Defer until all needed power domains are registered */
++	for_each_compatible_node(np, NULL, pd_node_name) {
++		if (of_device_is_available(np)) {
++			struct platform_device *pd = of_find_device_by_node(np);
++
++			if (!pd) {
++				of_node_put(np);
++				return -EPROBE_DEFER;
++			}
++			put_device(&pd->dev);
++		}
++	}
++
++	for_each_compatible_node(np, NULL, pd_node_name) {
+ 		if (of_property_read_string(np, "label", &name) < 0)
+ 			continue;
+ 		for (i = 0; i < nr_cmus; i++)
+@@ -177,7 +196,7 @@ static const struct of_device_id exynos5
+ 	{ },
+ };
  
--	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
--	if (!IS_ERR(sclk_pcm_in))
--		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
- 	clk_table[EXYNOS_SCLK_PCM] = clk_hw_register_gate(dev, "sclk_pcm",
- 				sclk_pcm_p, CLK_SET_RATE_PARENT,
- 				reg_base + ASS_CLK_GATE, 5, 0, &lock);
+-static struct platform_driver exynos5_clk_driver __refdata = {
++static struct platform_driver exynos5_clk_driver = {
+ 	.driver	= {
+ 		.name = "exynos5-clock",
+ 		.of_match_table = exynos5_clk_of_match,
 
 
