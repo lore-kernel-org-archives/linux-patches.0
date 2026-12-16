@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440416;
-	b=ogs0ZjbOczTH2QdJ8hkwB5WG7VGbEorfTeojG4+BPyCQYTb9IDlvSNYKtYEXImZo9X5c
-	 alTTm+i2Uj6HomsW3UtWQGkgQRYMb2C08NnSDH27zrt7G3yxZ2akcV/EGOhtA5gvZwQav
-	 0cAKkuas1q1eySXJ4saP88S++z5fjRhEi1ijMXXUJasrelJqkS8WQYkQs1G9cKbIGGZZq
-	 y4ahWYDLdEGC5zVUgL5DMs5/ohXLSxOHJUjjG7djSM6xTSVdjxLO4zcZcrvYwbcGEgoFY
-	 jut1CjOTmQctveJE9tfCg+c+0Ltj6UQUOpIygYTsN9e8YIy4FveRwHvA2nwqiDf0PNw==
+	t=1797440418;
+	b=Dduwagtz7exHHU4NOG/LzEkNiqkxXbfFYaXISbgL1BgIMxtO6Hg8/BRg2q+iS6mUn3hI
+	 9POo7gMYsQFfUDlCsF9yk+6kqSsOdJR7wJQdbe/vs7RhEg0ng8GdCbEvrPIaLoFElFs6f
+	 pOFv1PMim+gBRie46LmXGzkRc5WqdXI4o1RnRx1rLmcg8/IkVwXmRQQqL9Gge36qDQKGQ
+	 rs7XOwt8axUxiNDZBr2gK8EAfukhQzDKhy0l+FjnFGjuGHDGE9W4e7sMs/GxYOomwPWno
+	 c8OxqgGRs7H66ST/xCo47Hn/KN/exspZSKwyvZFKj+dO335ADJ7Z8wzDs7J1zNATvAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440418;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XYxY3OoiH1XO5Sh3TI0NMVSrLhzcumYP6esRX8pjEc0=;
-	b=sfRRmqjHLS0Wyrb3DGEoC8Jg3o8O7gBsDDK1Z+dcn7j1pT+QO9IJxoMQwCQSV4TcBoWG
-	 osykK6v0lhK0fm4ayUoiR24ryioH8KWOAkfvkO1Rt1+lf5MCgcNsyqGVzf9oh0XNchurJ
-	 aAMtkpcbLvRbDVFF3yvyCZgjtP4FsQoXvOK7qlTgMgV+uPSwA2o9dn+rSHJauOYwivk1F
-	 xTjIbS++gEEcF7q1DJL7K8KxOaT4v1g3C3pSR6WZWGqpisQA9J0VM0/m3CfnPmRFldbO8
-	 mD1ZLeLtirKC49Ir8Py7N9XxI009vmEeDOeHQyfctw4CsJOiucTsqamOFzxy+1WWsbQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cZSgbVcys+SfjS2xJqcDme/qOt0dai/pB6YzVEN5RaQ=;
+	b=Xl2L6uMVIo3zMklZ4+ahq5dglsQFcMENtckQxsp9FbIM1TXLTOMoBVrdMaFaLDRnNjOe
+	 2GWS3m9aPlxDGgPceubiVkAX3y4qhhkrlPLwOzpu4bVypfqKIfkHzTtL1aJFggQYic1H1
+	 yVClDYHbdU+yrOZRglkoFvJKC/OcR39x3ZgT5mVsroSgJmROrkYpVURBGzUcWg1tYbp0b
+	 g1tx+nbg7xIxk3SUDlGQXTsTiVpRImXGvwrS6kh0zTMkGpm3mXo2sfhhLaNdED5fjTycO
+	 1u101L0h6gcDwjH1fH1DNdne6bJSkoZsUNB9Dk5xK4tHBrRzT8r+DeSxhghYW6O4nfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSok2o0V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LiD/jTzE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5D8606A324;
-	Wed, 16 Dec 2026 17:00:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D911A606A326;
+	Wed, 16 Dec 2026 17:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSok2o0V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398C11F00936;
-	Wed, 16 Dec 2026 17:00:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LiD/jTzE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 046F81F0156A;
+	Wed, 16 Dec 2026 17:00:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440415;
-	bh=XYxY3OoiH1XO5Sh3TI0NMVSrLhzcumYP6esRX8pjEc0=;
+	s=korg; t=1797440418;
+	bh=cZSgbVcys+SfjS2xJqcDme/qOt0dai/pB6YzVEN5RaQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KSok2o0VdtFwz96KJpQJE7OnzpHaIj0Qj351ip/gI+eCycW4NHHNrnOheaTj27w8q
-	 1wRibbG3pI25UrUuVSIl6pU+15umkcRoxKm298rqUYMM69bxRUydeY4xLmiRYxsQ6F
-	 pJfBMfCSKFSvpFpk9NVZXJ4rOr8eMPln7QRNeK+Q=
+	b=LiD/jTzEWlbTzO2luAq+cmXnyRwHCV0X3kQL5Fi3gF060ho5rKj6dtyN/GDYAczbA
+	 RAE0YqJ0G/esmT+nigRWl7hrRDwHfFS2OInbVREJglWkgsuAIMjGaOrSu4CFnI6yi8
+	 zZgdVyu7Ub3rVwp7jm9ahFLA/0y/pTQGStqEKXU0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 021/747] tcp: purge Fast Open RST queue when listen() fails
-Date: Wed, 16 Dec 2026 15:41:31 +0100
-Message-ID: <20261216145306.120012429@linuxfoundation.org>
+Subject: [PATCH 6.12 012/747] net: skbuff: limit folio refcount when copying skb frag references
+Date: Wed, 16 Dec 2026 15:41:22 +0100
+Message-ID: <20261216145305.869059111@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -65,127 +63,211 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit 342e62fd34c2674e82bffc89cb5c7091924986d9 ]
+[ Upstream commit ee5c8fcd02634e5a694f7fdcd352a0b0eb90de6a ]
 
-inet_csk_listen_start() moves the socket to TCP_LISTEN before calling
-->get_port() and ->hash(). If one of them fails, the socket goes back
-to TCP_CLOSE without going through inet_csk_listen_stop().
+Various networking features copy frag references of an skb, for example
+when unsharing a cloned skb (AF_PACKET trimming a clone), when copying an
+skb (nft dup) or when building NFQUEUE messages. This is an effective
+way for multiplying folio references held by an skb, allowing for
+exceeding folio refcount limits.
 
-If the socket was a Fast Open listener in a previous life, and was
-stopped with shutdown(SHUT_RD) or connect(AF_UNSPEC) while an accepted
-Fast Open child was still in TCP_SYN_RECV state, the request_sock of
-this child still points to the listener.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-A valid RST received for this child while the listener is transiently
-in TCP_LISTEN state makes reqsk_fastopen_remove() queue the
-request_sock in rskq_rst_head. When listen() fails, for instance with
--EADDRINUSE because another SO_REUSEADDR socket started listening on
-the same port, nothing reclaims it:
+Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+and their callers handle that.
 
-- __tcp_close(), tcp_disconnect() and tcp_abort() only call
-  inet_csk_listen_stop() for sockets in TCP_LISTEN state.
-
-- A later successful listen() overwrites rskq_rst_head in
-  reqsk_queue_alloc().
-
-The request_sock is leaked, together with the reference it holds
-on the listener.
-
-Move the rskq_rst_head purge to a helper, and call it from the
-inet_csk_listen_start() error path as well, after the socket state
-has been set back to TCP_CLOSE: reqsk_fastopen_remove() checks
-sk_state under fastopenq.lock, so it either queued the request before
-the purge acquires the lock, or does not queue it at all.
-
-Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
-Closes: https://lore.kernel.org/netdev/179450310167.2199510.18107423940014989443@kernel.org/
-Fixes: 0536fcc039a8 ("tcp: prepare fastopen code for upcoming listener changes")
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261114111247.21995-1-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Adapted skb_frag_try_ref() to call try_get_page() on the fragment’s backing page instead of acquiring a page-pool or device-memory reference. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_connection_sock.c | 35 ++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ include/linux/skbuff_ref.h | 44 ++++++++++++++++++++++++++++++++++++++
+ net/core/skbuff.c          | 35 +++++++++++++++++++-----------
+ 2 files changed, 67 insertions(+), 12 deletions(-)
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 6c95b49a0abfa..d9fe60a4a27bb 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1399,6 +1399,22 @@ static int inet_ulp_can_listen(const struct sock *sk)
- 	return 0;
+diff --git a/include/linux/skbuff_ref.h b/include/linux/skbuff_ref.h
+index 0f3c58007488a..8b864dfcbff6d 100644
+--- a/include/linux/skbuff_ref.h
++++ b/include/linux/skbuff_ref.h
+@@ -32,6 +32,24 @@ static inline void skb_frag_ref(struct sk_buff *skb, int f)
+ 	__skb_frag_ref(&skb_shinfo(skb)->frags[f]);
  }
  
-+/* Free all the reqs queued in rskq_rst_head. */
-+static void reqsk_fastopen_purge_rst(struct request_sock_queue *queue)
++/**
++ * skb_frag_try_ref - try to acquire a reference on a paged fragment of an skb
++ * @skb: the buffer
++ * @f: the fragment offset
++ *
++ * Like skb_frag_ref(), but uses try_get_page() to acquire a page reference.
++ * Fails if the fragment has no backing page or the page is at its limit.
++ *
++ * Return: True if a reference was acquired, otherwise false.
++ */
++static __always_inline __must_check bool skb_frag_try_ref(struct sk_buff *skb,
++							  int f)
 +{
-+	struct request_sock *next, *req;
++	struct page *page = skb_frag_page(&skb_shinfo(skb)->frags[f]);
 +
-+	spin_lock_bh(&queue->fastopenq.lock);
-+	req = queue->fastopenq.rskq_rst_head;
-+	queue->fastopenq.rskq_rst_head = NULL;
-+	spin_unlock_bh(&queue->fastopenq.lock);
-+	while (req != NULL) {
-+		next = req->dl_next;
-+		reqsk_put(req);
-+		req = next;
-+	}
++	return page && try_get_page(page);
 +}
 +
- static void reqsk_queue_alloc(struct request_sock_queue *queue)
- {
- 	queue->fastopenq.rskq_rst_head = NULL;
-@@ -1448,6 +1464,12 @@ int inet_csk_listen_start(struct sock *sk)
- 	}
+ bool napi_pp_put_page(netmem_ref netmem);
  
- 	inet_sk_set_state(sk, TCP_CLOSE);
+ static inline void skb_page_unref(netmem_ref netmem, bool recycle)
+@@ -71,4 +89,30 @@ static inline void skb_frag_unref(struct sk_buff *skb, int f)
+ 		__skb_frag_unref(&shinfo->frags[f], skb->pp_recycle);
+ }
+ 
++/**
++ * skb_frags_try_ref - try to acquire references on all paged fragments
++ * @skb: the buffer
++ *
++ * Try to acquire a reference on each paged fragment of @skb using
++ * skb_frag_try_ref(). On failure, acquired references are dropped.
++ *
++ * Must not be used on skbs with managed frag references.
++ *
++ * Return: True if all references were acquired, otherwise false.
++ */
++static inline __must_check bool skb_frags_try_ref(struct sk_buff *skb)
++{
++	int i;
 +
-+	/* A Fast Open child accepted before a previous shutdown() of this
-+	 * listener might have queued its request in rskq_rst_head while
-+	 * we were transiently in TCP_LISTEN state.
-+	 */
-+	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
- 	return err;
- }
- EXPORT_SYMBOL_GPL(inet_csk_listen_start);
-@@ -1555,7 +1577,7 @@ void inet_csk_listen_stop(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
- 	struct request_sock_queue *queue = &icsk->icsk_accept_queue;
--	struct request_sock *next, *req;
-+	struct request_sock *req;
++	DEBUG_NET_WARN_ON_ONCE(skb_zcopy_managed(skb));
++	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
++		if (unlikely(!skb_frag_try_ref(skb, i))) {
++			while (i--)
++				__skb_frag_unref(&skb_shinfo(skb)->frags[i], false);
++			return false;
++		}
++	}
++	return true;
++}
++
+ #endif	/* _LINUX_SKBUFF_REF_H */
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 8b99891a7f0b7..78ad67fffca05 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2232,7 +2232,13 @@ struct sk_buff *__pskb_copy_fclone(struct sk_buff *skb, int headroom,
+ 		}
+ 		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++) {
+ 			skb_shinfo(n)->frags[i] = skb_shinfo(skb)->frags[i];
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(n, i)) {
++				/* Drop the references acquired so far. */
++				skb_shinfo(n)->nr_frags = i;
++				kfree_skb(n);
++				n = NULL;
++				goto out;
++			}
+ 		}
+ 		skb_shinfo(n)->nr_frags = i;
+ 		skb_shinfo(n)->flags |= skb_shinfo(skb)->flags & SKBFL_SHARED_FRAG;
+@@ -2272,7 +2278,6 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	unsigned int size = osize + nhead + ntail;
+ 	long off;
+ 	u8 *data;
+-	int i;
  
- 	/* Following specs, it would be better either to send FIN
- 	 * (and enter FIN-WAIT-1, it is normal close)
-@@ -1611,16 +1633,7 @@ void inet_csk_listen_stop(struct sock *sk)
- 		if (!has_current_bpf_ctx())
- 			cond_resched();
+ 	BUG_ON(nhead < 0);
+ 
+@@ -2303,12 +2308,10 @@ int pskb_expand_head(struct sk_buff *skb, int nhead, int ntail,
+ 	 * be since all we did is relocate the values
+ 	 */
+ 	if (skb_cloned(skb)) {
+-		if (skb_orphan_frags(skb, gfp_mask))
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb))
+ 			goto nofrags;
+ 		if (skb_zcopy(skb))
+ 			refcount_inc(&skb_uarg(skb)->refcnt);
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+@@ -3829,7 +3832,8 @@ EXPORT_SYMBOL_GPL(skb_zerocopy_headlen);
+  *
+  *	Return value:
+  *	0: everything is OK
+- *	-ENOMEM: couldn't orphan frags of @from due to lack of memory
++ *	-ENOMEM: couldn't orphan frags of @from due to lack of memory, or
++ *	couldn't take additional references to the frags of @from
+  *	-EFAULT: skb_copy_bits() found some problem with skb geometry
+  */
+ int
+@@ -3882,7 +3886,11 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 					len);
+ 		skb_frag_size_set(&skb_shinfo(to)->frags[j], size);
+ 		len -= size;
+-		skb_frag_ref(to, j);
++		if (!skb_frag_try_ref(to, j)) {
++			/* The caller frees @to, dropping the acquired refs. */
++			skb_shinfo(to)->nr_frags = j;
++			return -ENOMEM;
++		}
+ 		j++;
  	}
--	/* Free all the reqs queued in rskq_rst_head. */
--	spin_lock_bh(&queue->fastopenq.lock);
--	req = queue->fastopenq.rskq_rst_head;
--	queue->fastopenq.rskq_rst_head = NULL;
--	spin_unlock_bh(&queue->fastopenq.lock);
--	while (req != NULL) {
--		next = req->dl_next;
--		reqsk_put(req);
--		req = next;
--	}
-+	reqsk_fastopen_purge_rst(queue);
- 	WARN_ON_ONCE(sk->sk_ack_backlog);
- }
- EXPORT_SYMBOL_GPL(inet_csk_listen_stop);
+ 	skb_shinfo(to)->nr_frags = j;
+@@ -6794,7 +6802,6 @@ static void skb_carve_reset_headers(struct sk_buff *skb)
+ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 				    const int headlen, gfp_t gfp_mask)
+ {
+-	int i;
+ 	unsigned int size = skb_end_offset(skb);
+ 	int new_hlen = headlen - off;
+ 	u8 *data;
+@@ -6822,14 +6829,12 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
+ 			frags[skb_shinfo(skb)->nr_frags]));
+ 	if (skb_cloned(skb)) {
+ 		/* drop the old head gracefully */
+-		if (skb_orphan_frags(skb, gfp_mask)) {
++		if (skb_orphan_frags(skb, gfp_mask) || !skb_frags_try_ref(skb)) {
+ 			skb_kfree_head(data, size);
+ 			return -ENOMEM;
+ 		}
+ 		if (skb_zcopy(skb))
+ 			net_zcopy_get(skb_zcopy(skb));
+-		for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
+-			skb_frag_ref(skb, i);
+ 		if (skb_has_frag_list(skb))
+ 			skb_clone_fraglist(skb);
+ 		skb_release_data(skb, SKB_CONSUMED);
+@@ -6960,7 +6965,13 @@ static int pskb_carve_inside_nonlinear(struct sk_buff *skb, const u32 off,
+ 				skb_frag_off_add(&shinfo->frags[0], off - pos);
+ 				skb_frag_size_sub(&shinfo->frags[0], off - pos);
+ 			}
+-			skb_frag_ref(skb, i);
++			if (!skb_frag_try_ref(skb, i)) {
++				/* We referenced frags i - k ... i - 1 so far. */
++				while (k--)
++					__skb_frag_unref(&shinfo->frags[k], false);
++				skb_kfree_head(data, size);
++				return -ENOMEM;
++			}
+ 			k++;
+ 		}
+ 		pos += fsize;
 -- 
 2.53.0
 
