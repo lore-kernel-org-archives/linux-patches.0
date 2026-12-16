@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445112;
-	b=idwzfpLgB7NK0NbjwcjVRR+STJe59KR5Mpu+dM4RupAJNS2U0rxYS00CCBFQAdQnojax
-	 BfIjkaFc6rurai07VzFZz2i+78Mqd1Vg2dyb1OpE74kC7SDr1MI4YqKaNlRKw0vVT8tbX
-	 AvwmOXMGCsG586xBm9m1KSUAZsM8W7q1drzxbDJAcw5Yb+WHZFT25XkKWhIqSC3r2ctMA
-	 mn+TypXygEoFbBI8orINhP8wlrUO9jBk1iCzXKDH7AXYW4M9hLICPHG9NKLSfc+/EC6oZ
-	 h8ihXstS6XVdROjr2ymu2rGigAPITSSe95wW6jlxPDHXM7fRL8JTzdIwW64kWJm9ilw==
+	t=1797445115;
+	b=fmxTVK+qxzToNWmQPZsn76A/KvhhxUcE8G8/p0fv5Fnf/iUTBR9q3/OtGKHawMbx7Bbu
+	 NpfmoUsF43nchRkPmIYTjWsWtnowARooDmKizW3/tIRHgV9YTGfxt82DlbWwOuWU8yNKe
+	 vENB7XHirTVhwnzTkzVDNxHXoNNrcmQ8/rWhaq/8ac8qpIkxInM9YcIxPk4kQ3gSq7WGs
+	 t1TwUu7/i6zwB/3YTqjyXWPh4yxTX37wQqvHyIuLyx43X0/MbklOb2F+yeKC7MhlYQ4e/
+	 81MahvOC/LBsWv2tVEBELvJFjR8svK9Q2SEXD4CmTCVWAph9a3xNd6z5h6M4tJcOhhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445115;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7qyZOQxc+zMm6IdJkQ9GbfHVcw6kRJAvn6AMzib0RQg=;
-	b=AFtCgmghvPN6QAOU8vr47j8Ao8Vgqfbv0lyRWK9tlboGR0A9tIldg6vkjdJqhN9WWbGs
-	 XD43iOGxwMG/yEJ2wQeuVW+etgDoOXcT6MckejneGMhx7ABwZqBJp7kytD3OiGooKd7GB
-	 Sh1e9AO1fHrltBV7BlB5MyqxsGUZOD93zLQTzKrnkGBARxoyPRAe8gKc+0dB3QmxYzPeA
-	 sp9ELmQT5J3LRV6OiiWgbLPWVyPPnSncJL68qvokDyVRWJdhahrlV9F1UpKvov/Nyctyn
-	 ETgi3yUjcr6kD72ISG2mRnhY5yA9d0QGt+us2yVAnpv3CZBVh7qsW6JqVVBkVHxS0jg==
+	bh=9FKGjhwNkToBTkFZ5zmtHygdBDH5x5upRORHhjq+kkk=;
+	b=SNmKhG9eNtywdn6H8jtH8dX53AHTELI+hlDr2AUuFo2uV2X9mUMREo8Z+p2hdS7t70sJ
+	 kRfX5AD3jqZoHO33kgDvqqc0v47ErSiUNG6Gaudsii39o3W+TLTe+G46if9PEbhXkj26w
+	 zasjGI5Mj3FwULojVKZgyuloH0Yx2XG018jDoSxslqjuYh69Zp+x26HCGamGVDQUBPyQY
+	 3NLLkmOMggBJQcWqjvywyaKd1DDmuHGORW5940rO6pq2xjtrwCUOcCxW+NFbEhDEfWyzM
+	 bB4o+JkH66nRj1ZgqrF+DXx12IfiVKsSM37XeMdc881pSM2BZ4VqGv/uI5t07t+oG9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HCA1piez;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cukNTrms;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBA6606A31D;
-	Wed, 16 Dec 2026 18:18:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A3E606A31D;
+	Wed, 16 Dec 2026 18:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HCA1piez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B7F1F00936;
-	Wed, 16 Dec 2026 18:18:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cukNTrms
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6DA81F00936;
+	Wed, 16 Dec 2026 18:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445112;
-	bh=7qyZOQxc+zMm6IdJkQ9GbfHVcw6kRJAvn6AMzib0RQg=;
+	s=korg; t=1797445115;
+	bh=9FKGjhwNkToBTkFZ5zmtHygdBDH5x5upRORHhjq+kkk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HCA1piezfkinJnVBN2s/VaG2uKL9WemG8LXucz3x3VraQvCVm45JVr6iSVAbh7fTk
-	 IjJoOJUl/w7judG2fEtjpZKMOWLhdZBX0KzKWO+CtMxbBfQ7bPYIrVIThcE1hFa35Y
-	 7xgTUXjyc8V5tj24VaDpNk3QcNL9Bxmxms/S9Siw=
+	b=cukNTrms+Jk4aX2jH0fomauqhcMXQ3SGaXmnPck51UAiWEGVKeQGbKgrsa391zPr6
+	 1X8lwpw4QmU3CbD+N52z8C8yIuq1/cn9Sj41HcJTVlKqSHS6P83KbHnWHVKyhxQlmz
+	 rLRVI+jGq8robnpm78hhKW0xPXzN62WTFgf37/fI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	stable <stable@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 343/540] net: skbuff: limit folio refcount when splicing from sockets
-Date: Wed, 16 Dec 2026 15:50:00 +0100
-Message-ID: <20261216145255.809001130@linuxfoundation.org>
+Subject: [PATCH 6.1 344/540] USB: cdc-acm: refuse writes after disconnect
+Date: Wed, 16 Dec 2026 15:50:01 +0100
+Message-ID: <20261216145255.836129101@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,166 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: William A. Kennington III <william@wkennington.com>
 
-[ Upstream commit ee511454c59ba3d8a5a8e4118dcc659204db81ba ]
+[ Upstream commit b92566b2648c5661a571f693336dba7a32d5dc3b ]
 
-Various networking features support splicing data from sockets into
-pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
-additional page reference for each fragment, while the skb keeps its own
-reference until it was fully consumed. This allows for exceeding folio
-refcount limits.
+Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
+warning)") stopped clearing acm->dev in acm_disconnect() and replaced
+ACM_READY() with acm->disconnected, but left the write path checking
+!acm->dev and dropped the disconnect check from acm_tty_write_room().
+Because acm_disconnect() frees the write buffers with
+usb_free_coherent() and acm_probe() only pins acm->control, a late
+acm_tty_write() call dereferences freed memory.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+This can happen when a CDC-ACM device disconnects while a file
+descriptor remains open with a line discipline such as mctp-serial
+attached. Hangup closes the line discipline, but a subsequent reopen of
+the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
+c_line before acm_tty_open() fails with -ENODEV. Because the original
+descriptor keeps tty->count non-zero, the reinitialized mctp-serial
+instance stays attached and faults in memcpy() inside acm_tty_write() on
+the freed wb->buf when transmitting.
 
-Let's use try_get_page() in spd_fill_page() and stop splicing with
--EFAULT if that fails. To propagate the error, add an "err" output
-parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
+Pin acm->data alongside acm->control until acm_port_destruct() so the
+unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
+check acm->disconnected at the start of the write_lock critical section,
+report zero room in acm_tty_write_room() once disconnected, and set
+acm->disconnected under write_lock in acm_disconnect() so any concurrent
+writer finishes before the URBs are poisoned and the buffers are freed.
 
-If we could not splice anything, return the error from skb_splice_bits():
-returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
-although data is still queued. The callers already handle errors.
-
-Use -EFAULT, consistent with splice_folio_into_pipe().
-
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
+Cc: stable <stable@kernel.org>
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Acked-by: Oliver Neukum <oneukum@suse.com>
+Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ drivers/usb/class/cdc-acm.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 7653dbf746f40..cae859331d6f3 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -2656,11 +2656,12 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 9e6172695b0d5..e565e5f273a40 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -745,6 +745,7 @@ static void acm_port_destruct(struct tty_port *port)
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
++	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
  }
+@@ -830,6 +831,11 @@ static int acm_tty_write(struct tty_struct *tty, const u8 *buf, int count)
+ 	dev_vdbg(&acm->data->dev, "%d bytes from tty layer\n", count);
  
- /*
-- * Fill page/offset/length into spd, if it can hold more pages.
-+ * Fill page/offset/length into spd, if it can hold more pages and we can
-+ * take a page reference.
-  */
- static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
- 			  unsigned int *len, unsigned int offset, bool linear,
--			  struct sock *sk)
-+			  struct sock *sk, int *err)
- {
- 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
- 		return true;
-@@ -2674,7 +2675,10 @@ static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
- 		spd->partial[spd->nr_pages - 1].len += *len;
- 		return false;
- 	}
--	get_page(page);
-+	if (!try_get_page(page)) {
-+		*err = -EFAULT;
-+		return true;
+ 	spin_lock_irqsave(&acm->write_lock, flags);
++	if (acm->disconnected) {
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
 +	}
- 	spd->pages[spd->nr_pages] = page;
- 	spd->partial[spd->nr_pages].len = *len;
- 	spd->partial[spd->nr_pages].offset = offset;
-@@ -2687,7 +2691,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 			     unsigned int plen, unsigned int *off,
- 			     unsigned int *len,
- 			     struct splice_pipe_desc *spd, bool linear,
--			     struct sock *sk)
-+			     struct sock *sk, int *err)
++
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -837,12 +843,6 @@ static int acm_tty_write(struct tty_struct *tty, const u8 *buf, int count)
+ 	}
+ 	wb = &acm->wb[wbn];
+ 
+-	if (!acm->dev) {
+-		wb->use = false;
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %d bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -872,6 +872,9 @@ static int acm_tty_write(struct tty_struct *tty, const u8 *buf, int count)
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
  {
- 	if (!*len)
- 		return true;
-@@ -2706,7 +2710,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 	do {
- 		unsigned int flen = min(*len, plen);
- 
--		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
-+		if (spd_fill_page(spd, page, &flen, poff, linear, sk, err))
- 			return true;
- 		poff += flen;
- 		plen -= flen;
-@@ -2718,11 +2722,12 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 
- /*
-  * Map linear and fragment data from the skb to spd. It reports true if the
-- * pipe is full or if we already spliced the requested length.
-+ * pipe is full, if we already spliced the requested length, or on error.
-  */
- static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			      unsigned int *offset, unsigned int *len,
--			      struct splice_pipe_desc *spd, struct sock *sk)
-+			      struct splice_pipe_desc *spd, struct sock *sk,
-+			      int *err)
- {
- 	struct sk_buff *iter;
- 	int seg;
-@@ -2737,7 +2742,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			     skb_headlen(skb),
- 			     offset, len, spd,
- 			     skb_head_is_locked(skb),
--			     sk))
-+			     sk, err))
- 		return true;
- 
+ 	struct acm *acm = tty->driver_data;
++
++	if (acm->disconnected)
++		return 0;
  	/*
-@@ -2748,7 +2753,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1369,6 +1372,7 @@ static int acm_probe(struct usb_interface *intf,
+ 	acm->data = data_interface;
  
- 		if (__splice_segment(skb_frag_page(f),
- 				     skb_frag_off(f), skb_frag_size(f),
--				     offset, len, spd, false, sk))
-+				     offset, len, spd, false, sk, err))
- 			return true;
- 	}
+ 	usb_get_intf(acm->control); /* undone in destruct() */
++	usb_get_intf(acm->data);
  
-@@ -2758,10 +2763,10 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			continue;
- 		}
- 		/* __skb_splice_bits() only fails if the output has no room
--		 * left, so no point in going over the frag_list for the error
--		 * case.
-+		 * left or on error, so no point in going over the frag_list
-+		 * for the error case.
- 		 */
--		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
-+		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
- 			return true;
- 	}
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1596,7 +1600,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	if (!acm)
+ 		return;
  
-@@ -2770,7 +2775,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- /*
-  * Map data from the skb to a pipe. Should handle both the linear part,
-- * the fragments, and the frag list.
-+ * the fragments, and the frag list. Returns the number of bytes spliced,
-+ * or an error if splicing failed.
-  */
- int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		    struct pipe_inode_info *pipe, unsigned int tlen,
-@@ -2785,12 +2791,14 @@ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
- 		.ops = &nosteal_pipe_buf_ops,
- 		.spd_release = sock_spd_release,
- 	};
--	int ret = 0;
-+	int ret = 0, err = 0;
- 
--	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
-+	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
- 
- 	if (spd.nr_pages)
- 		ret = splice_to_pipe(pipe, &spd);
-+	else if (err)
-+		ret = err;
- 
- 	return ret;
- }
++	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
++	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
 -- 
 2.53.0
 
