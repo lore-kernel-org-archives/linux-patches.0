@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436521;
-	b=ZrMvK95AKY+F4I1W0Y2UKbPHqpYfww1cSwhO1v1YHRJkc8wpjAXwU9KRxBmvDcobAN56
-	 xrpA14IGgTaOAyRNogp2RvLwQX6WbfEvztPqOemjlRGgEVJL84YFBqi2sQ2Y+r+Nro3cN
-	 28inzGiHYXurgOZzUeilcWVgq980fiz8z65Yl/YkUM3kuZnL49EzeB+0UklLZqzuypqNp
-	 XsxCyG6/7xmsDjwLdGD/aQxTRQRNuCkF2E1a6OcsMQdiU+ANSI9FQ79oQyHJPn7OzlG/B
-	 sw9SHCG5WPwzoBdDUj6IN11g0F9JkyTeIk5XRqseaUz43eE8L2+jN2H9khyxa71IrwQ==
+	t=1797436523;
+	b=3V/6VJYn3JZH4kD41SNznclTjVD0ClHIXKkFakqD1PKjlcdGgeHY3BeSDgSnxAz4EG+T
+	 /MEj7zla8bv17N6cUyR8h0M0tZDdbz3jrgSD8HL8JHgFmp4otABGSjMoi0ryKokhLp3jk
+	 egw5ai8YHm9iHLJJr4GbjS/CxiH15UdMKvx5Pox8xIhPJ+pOQmqF960G7SG6E2PCqJbOj
+	 bnI+H7JxVlS9+7DSwFnpe51sZc8Z6eC/Q8rin2td6mt7tfgMNBH85hd4Qj/QD7qAmv6+w
+	 YX+RbcPDydVSm8sVkhLLCuKmA7OPVDTNX2v2Vw4vb+EMz7xUiG9e+jM9Jrfq2+XNgqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KwyoJRJKW0irF9U4Y1yVw4XbsdqDJ4I9v1fyK+dq8e8=;
-	b=nqTrYokLnWpmNsxadm949PvBogkkiS/hGAatJU1skoQNhVOJwcWyXI5BL7tA4K/rPCMF
-	 XfNXNe2B0QpOmNVj9ZDet6XPdGQHWNcZZvzouD+9HjhAG3GpF/5PJ+8fgl0ncJAR6KmWQ
-	 v6CIpOGjFt/LRJJO1MSIGGJ4b2xUq+Mv5QlmJWTaj5KQ99QnRt6EPSIW8B/2JvYDjq1HT
-	 r/fixwE1eGTahqC444YQ2R/uxRttAMMDeY2qkZDbhKlrToYPBLhNCZmgixFYZn1uAji5l
-	 J5X2kpvsDmS59eQOkXTM3nh88EjtHUYSyL/vRRgGn1Kgaw6V1zImqu5PspRDZjKGcHg==
+	bh=YaM0QtqlBvuU6zWYCaVnpakY3hiy6we/yqGChqCqk0g=;
+	b=OUgpUR2QPHhXAWASye7pnfxX2DEE+SDWfy++5HvnBMZ30i92p2pYsUcavgxu9gZ1hC9M
+	 aZy+2bxFciseg0N7/xrJiCrHkWe1SjoVcup36F24v6k2pgrXuKlLbvgIzM0yFDA5zk8JQ
+	 Ho6qpSX9OFCRwLkb9BiHv92DLTkKA3IFXzFDTodc606xmmSqDFXpgoPXvWo9eY4qRDCU1
+	 Tnto2PZ/NzOoAt48D8jUdrFQkU+6T9UFiW6Cur6fkP1RexfNRMtChEjJakwkcQVIbd+MO
+	 okqQJ0FaJVkhrojEB3snvh/mYXBSIyY2o2VCai2WxNF6pPMUS0WKXkvPuC40WZYLKCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g8leT/cJ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bsYg/ZMq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142CF606A333;
-	Wed, 16 Dec 2026 15:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1B36606A326;
+	Wed, 16 Dec 2026 15:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g8leT/cJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0241F00936;
-	Wed, 16 Dec 2026 15:55:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bsYg/ZMq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B981F00936;
+	Wed, 16 Dec 2026 15:55:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436520;
-	bh=KwyoJRJKW0irF9U4Y1yVw4XbsdqDJ4I9v1fyK+dq8e8=;
+	s=korg; t=1797436523;
+	bh=YaM0QtqlBvuU6zWYCaVnpakY3hiy6we/yqGChqCqk0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g8leT/cJjIoUYzVx2GpWN5JSckHGn3cOG32zmmYFYmY4YQ4BahbYkLfD0GZA3DtoM
-	 QA2sYSSU39T856Y1+inzqHEiN0ovbfZDysjNfi9LWUgk9rVRqFZboLXTb3IddqPslq
-	 nkiHKrlVoxW3E4cJV+5GD3l+v5xfB7deJCrnGQ4s=
+	b=bsYg/ZMqxZnD3BXVb966RPNGMOXdMMw0u43HVRoZejcn/o/6/8g6xTesBOwXPpb0g
+	 4hKgXfzWxFq3vQXigFx5xGj1WL1ccb3wXJqTiNMLPDycLSWKASXzBmXrrRIZYTRaRl
+	 rh1HOo0jN6QcoUKi6OeyJ3uTJAAPO0h98oasCT4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Caden Chien <chih-wei.chien@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Leon Huang <leon.huang1@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
+	Harry VanZyllDeJong <hvanzyll@amd.com>,
+	James Lin <pinglei.lin@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1085/1124] drm/amdgpu/vpe: align with reg read permission
-Date: Wed, 16 Dec 2026 15:53:46 +0100
-Message-ID: <20261216145409.997996658@linuxfoundation.org>
+Subject: [PATCH 7.3 1086/1124] drm/amd/display: Honor the Replay stream regeneration wait event
+Date: Wed, 16 Dec 2026 15:53:47 +0100
+Message-ID: <20261216145410.023992752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,64 +73,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Caden Chien <chih-wei.chien@amd.com>
+From: Harry VanZyllDeJong <hvanzyll@amd.com>
 
-[ Upstream commit d305cb6d999161fd0f8058a48a7b727f9d8b5a58 ]
+[ Upstream commit bdad2ec8a2cec24dd4c5ece8257c0bfcbb67f8b2 ]
 
-As register VPEC_F32_CNTL could be unreadable, we hardcode the default
-value instead of reading it.
+[Why]
+The shared FreeSync Replay inactive mask omits the stream regeneration
+wait event. Replay can become eligible before the regeneration wait
+period expires after stream enable.
 
-Signed-off-by: Caden Chien <chih-wei.chien@amd.com>
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
+[How]
+Include the regeneration wait in the inactive mask. Exercise the
+public event API to verify nominal coasting while waiting and
+restoration of static-screen coasting after the event clears.
+
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Cc: Leon Huang <leon.huang1@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Harry VanZyllDeJong <hvanzyll@amd.com>
+Signed-off-by: James Lin <pinglei.lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 456b0ec278ff81333cbc5e7b207573df21843b01)
+(cherry picked from commit db4fc9cdb52e678dea1c07676f16e3b6fa8a865a)
 Cc: stable@vger.kernel.org
-[ sashal: Omitted the VPE 3.0 changes because the driver is absent. ]
+[ sashal: Added the missing replay_event_waiting_stream_regen enum entry with value 0x10000000. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c |    3 ++-
- drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c |    4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/display/modules/inc/mod_power.h      |    1 +
+ drivers/gpu/drm/amd/display/modules/power/power_replay.c |    1 +
+ 2 files changed, 2 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
-@@ -36,6 +36,7 @@ MODULE_FIRMWARE("amdgpu/vpe_2_0_0_p.bin"
- MODULE_FIRMWARE("amdgpu/vpe_2_2_0.bin");
+--- a/drivers/gpu/drm/amd/display/modules/inc/mod_power.h
++++ b/drivers/gpu/drm/amd/display/modules/inc/mod_power.h
+@@ -174,6 +174,7 @@ enum replay_event {
+ 	replay_event_os_request_force_ffu = 0x2000000,
+ 	replay_event_os_override_hold = 0x4000000,
+ 	replay_event_crc_window_active = 0x8000000,
++	replay_event_waiting_stream_regen = 0x10000000,
+ };
  
- #define VPE_THREAD1_UCODE_OFFSET	0x8000
-+#define regVPEC_F32_CNTL_DEFAULT	0x08084001
- 
- static uint32_t vpe_v2_0_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
- {
-@@ -82,7 +83,7 @@ static int vpe_v2_0_load_microcode(struc
- 	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP) {
- 
- 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
--		f32_cntl = RREG32(f32_offset);
-+		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
- 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
- 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
- 
---- a/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
-@@ -61,6 +61,8 @@ MODULE_FIRMWARE("amdgpu/vpe_6_1_3.bin");
- #define regVPEC_PUB_DUMMY2_6_1_1                                                0x004c
- #define regVPEC_PUB_DUMMY2_6_1_1_BASE_IDX                                       0
- 
-+#define regVPEC_F32_CNTL_DEFAULT                                                0x08084001
-+
- static uint32_t vpe_v6_1_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
- {
- 	uint32_t base;
-@@ -159,7 +161,7 @@ static int vpe_v6_1_load_microcode(struc
- 		uint32_t f32_offset, f32_cntl;
- 
- 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
--		f32_cntl = RREG32(f32_offset);
-+		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
- 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
- 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
- 
+ enum replay_enable_option {
+--- a/drivers/gpu/drm/amd/display/modules/power/power_replay.c
++++ b/drivers/gpu/drm/amd/display/modules/power/power_replay.c
+@@ -232,6 +232,7 @@ static bool mod_power_update_replay_acti
+ 			replay_event_sleep_resume |
+ 			replay_event_disable_in_AC |
+ 			replay_event_disable_replay_while_detect_display |
++			replay_event_waiting_stream_regen |
+ 			replay_event_infopacket |
+ 			replay_event_crc_window_active))
+ 		return false;
 
 
