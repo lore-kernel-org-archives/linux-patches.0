@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442257;
-	b=K03ybr3A6ZyWfI2K4V6wwti19b2DwpFQO9r2/JoghuAp1U2pe/J+XIj8v8+ZxfskCRtV
-	 B+xaGQxRYmeH152lSV6eE2Z0ew2Z8YHmCn2ZhGaP+X2ucBpPVHJ3nNzQ4HmT5DAhcjcAZ
-	 g3mm3QK5+ARnxsl+9Eo/K3oPgGGGZiY6GR/FCOyjrlPbcS0e4w83LRnY/8jR+VtV9IaeU
-	 wlV1KcvQvDSsNGxk1ue0UffbqJDKesklLNl7TdwHj7I8FiY6KuSntMN6tfqrt1RIp1bb1
-	 bpNbV6C/gfw1HcMMnH4WwL2a9H/fjVjE8HAdJ/Aj2SQsUrJIPgwx/5Dqd8DGb56iVjw==
+	t=1797442259;
+	b=bVzNpVeLIPKjkUvcJBDfdD7HQk6GxFk3+SbnyxIaO/CB8pFbKXHUAaO0OiCyiZUqQ6wc
+	 9cHj2FB+nwFNEZC94EUjT1qg1HL7+dC9v+q+Z9p18RCQmQaOe6GJCiFVOnUg4veF+EaUL
+	 L5xJMt4E8zqMFhpE57/jXMuSXe8Z+bfxZQDmDlKezSfZuiFTO3nGF3kIcBlT6XfLD6z9w
+	 xGEIXSxm4a1cd7UEAFhN+HBrs5itsmKBjKnwbzDHWhlJC/FXeo0+oRKFmSWpXBvBB3pnX
+	 SUz3gMg9g6KxxSR8Mfmn0A/lqPKvCFtxjKltSDv6ztdb7H8YSVIHKPO5T6GwrEhbMgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oy3NF/43sZNKs+nvfgnmoowu71GcCloG10embm0TnXA=;
-	b=yxaD4LKgA2HIcBOHE1JcAnEwGl8VcH3vXZysGZDIX+CGsiltF1DwNu76OhvQihqAZ63+
-	 S/XLfhcOY4Yp/wIqT1rt80ffjMkMH6gD3MaOHY8YyYv8h4nsF1aLA7/hLhsejMZ/wwVyf
-	 pvyAT3SZozsBLRLonBHshpx7GQltPh1vsixNNR56nNCqiNBKz2gVV4/nmABw6Zda/6/0I
-	 ewUEbd/4p7JZ2h+ArsiWZexnzlWctZw+GsqLzVvp2QlcDLehyRMHoMY8cw/0QmApWgyPp
-	 jI4z7OUeHzlrW56+QG+lICmciHB06LNyNLvCMJfR4NQzhfyNUUOo3MG6SgicrdqElig==
+	bh=emI5cU7g17749NPgPKuHyzbkU7hUmXgGbC6Ei6vs2GY=;
+	b=4EQVpSUDTEu0tUcGZv8QXgG9flAWr99SyYQZ9lddEJrwqV7kGTjYmsaodag2dCiPNUCc
+	 f4Ts+NH6+OS6ECAuyLMftCwWorLZmALiPJgwOLvtXNn+mWTeMJdHiIuqVUPgkXrIVJSf8
+	 km3DRluxygEeydXWCH2Uma0GOmP4Qqvi6LRZ2N1VnKJdvYN71lx5p9YrOAP06zKAhJyM+
+	 Ya/wayUDFmnUtwVTaxFmZwCRw1TzQ+4XFhsS26eZQbOAr0god19VzSbw03c6tdDSZn4Yu
+	 OhIUQ3McKox0WStcxwYunJEJsssGnGa4XvnWBqWhx+RQaBk3h5p5H1qD/zwsSYZ93cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="x5/mMY8L";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+YbIAlF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1867F606A31D;
-	Wed, 16 Dec 2026 17:30:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D093A606A31D;
+	Wed, 16 Dec 2026 17:30:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5/mMY8L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB9D1F00936;
-	Wed, 16 Dec 2026 17:30:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+YbIAlF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3255E1F00936;
+	Wed, 16 Dec 2026 17:30:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442256;
-	bh=oy3NF/43sZNKs+nvfgnmoowu71GcCloG10embm0TnXA=;
+	s=korg; t=1797442259;
+	bh=emI5cU7g17749NPgPKuHyzbkU7hUmXgGbC6Ei6vs2GY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x5/mMY8LThEHjSCmeSwlbrh2c4UOalAaEfAgfWQav2xAt8jkKoeH1eWyEXhF2b/R9
-	 PPgd+O7qtTPUkOAllb/zJHXFLLi0UydLiI2XIGxOkk5/Hhd6w3+90CfbmpJlTz0IVz
-	 6ZAl1Fo/yiC6rr+3vumiOZtOQ0lthP2h/tljj3Qc=
+	b=f+YbIAlFk3Z4VzctLRTRWAUdhEn42+oN6QKEjPBfOwcjH1rge6diUUR3HN11CwXgi
+	 6709QKckayECgaQdq0L3rMlyCQwY/NDP2KsbX8xK/wzDIOaqkNe2pPgywCNyTEiXvG
+	 tGcSJVRHB4qNhVAKXS/++HyGks90Tz3oTBPlYEHo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Feng <evanfengff@gmail.com>,
 	SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	David Carlier <devnexen@gmail.com>
-Subject: [PATCH 6.12 678/747] mm/damon/core: do not overwrite wmarks.activated in damos_commit()
-Date: Wed, 16 Dec 2026 15:52:28 +0100
-Message-ID: <20261216145323.635818215@linuxfoundation.org>
+	Lin Ruifeng <linruifeng4@huawei.com>
+Subject: [PATCH 6.12 679/747] mm/damon/core: make kdamond freezable
+Date: Wed, 16 Dec 2026 15:52:29 +0100
+Message-ID: <20261216145323.658601771@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,57 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: SJ Park <sj@kernel.org>
 
-commit b79fa4777f2ba7a077321ce8585a0c9bdad84b9f upstream.
+commit fe366e221e0f1e3f81bcf4fef0a6a4dcf3a01357 upstream.
 
-damos_commit() copies the whole wmarks struct from the source scheme,
-including the private 'activated' field.  The source scheme is a new
-one, so the field is always true there.
+DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
+could migrate or reclaim pages while the hibernation image is being
+copied.  It could corrupt the resulting image.  As a result the system
+could run with the corrupted memory after resuming from hibernation.
 
-As a result, a commit turns on a scheme that the watermarks turned off.
-If the metric is between mid and high at that time, the scheme keeps
-running, though it should stay off until the metric goes below mid.
-DAMON_RECLAIM and DAMON_LRU_SORT use the same path for commit_inputs.
+Users could work around by stopping or pausing the kdamond before the
+hibernation imaging is started.  But it is easy to forget.  Just make it
+freezable.
 
-Save 'activated' before the copy and restore it after.  Do not restore
-it for DAMOS_WMARK_NONE, because nothing sets it again in that case and
-the scheme would stay off.
+The user impact is quite bad.  Nonetheless, the problem is only found by
+the theory.  No real issue from such memory corruption is found and
+reported so far.
 
-Link: https://patch.msgid.link/20261123150049.81317-4-sj@kernel.org
-Fixes: 9cb3d0b9dfce ("mm/damon/core: implement DAMON context commit function")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+This change was originally suggested [1] by Lin Ruifeng.
+
+Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
+Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.11.x
+Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
+Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
+Cc: <stable@vger.kernel.org> # 5.16.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/damon/core.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/damon/core.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 ---
- mm/damon/core.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/damon/core.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 --- a/mm/damon/core.c
 +++ b/mm/damon/core.c
-@@ -850,6 +850,7 @@ static struct damos *damon_nth_scheme(in
+@@ -9,6 +9,7 @@
  
- static int damos_commit(struct damos *dst, struct damos *src)
+ #include <linux/damon.h>
+ #include <linux/delay.h>
++#include <linux/freezer.h>
+ #include <linux/kthread.h>
+ #include <linux/mm.h>
+ #include <linux/psi.h>
+@@ -2005,7 +2006,7 @@ static bool kdamond_need_stop(struct dam
  {
-+	bool activated = dst->wmarks.activated;
- 	int err;
+ 	struct damon_target *t;
  
- 	dst->pattern = src->pattern;
-@@ -861,6 +862,8 @@ static int damos_commit(struct damos *ds
- 		return err;
+-	if (kthread_should_stop())
++	if (kthread_freezable_should_stop(NULL))
+ 		return true;
  
- 	dst->wmarks = src->wmarks;
-+	if (dst->wmarks.metric != DAMOS_WMARK_NONE)
-+		dst->wmarks.activated = activated;
- 	dst->target_nid = src->target_nid;
+ 	if (!ctx->ops.target_valid)
+@@ -2150,6 +2151,7 @@ static int kdamond_fn(void *data)
  
- 	err = damos_commit_filters(dst, src);
+ 	sz_limit = damon_region_sz_limit(ctx);
+ 
++	set_freezable();
+ 	while (!kdamond_need_stop(ctx)) {
+ 		/*
+ 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
 
 
