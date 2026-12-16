@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444581;
-	b=1q9vIv6/83MKhQ3RTt4fBHuWXC4PX5ZF8rJkRmkpS+eejPddsmo28n1FqeLG17isPTmw
-	 yhe9x122lUCwv3MVzEOwlMw5pjl70QjtSruS3ny9t8AnmlA3clh9debSJwJ05636Wc6Fq
-	 vPGYXX7pSgvhMUSRmMtYbhti+z6rwLkh/6xy0eAlHdOz3It2As+8GBxBiKj+/NLpVzLPi
-	 w/JbEUAfZAoHgHzOiGmCp7gt2wvMc2NUQ3/dzhP4TAAn1PW3bYscta4h4InXZZM8maFCI
-	 Qpqum3CRhOYbEC6d7kGWGIyljYVBS5qkC3FkWkIpE1XLEdgoTv4DP8I9vS6XiDjzqaw==
+	t=1797444584;
+	b=5eYk+TKTls8e3fT9ULRcuAwvLDSmNx1ZZHvmmT4/eX2iA3jG79S6IRK5fZuzC/zs/PRX
+	 7LDSLGaPsf+xL75TOZVHUJJj9cZjDF/UEJ/tLDjq3SC1BP6e387Ri0WAKPk5fs89Ff5kx
+	 5Ah+b44UoLygkAD0o3yNNjxHD1EMYFb7jzoVnVG+jI+rRmmYOrSg96i+0YcWiJlTaKHNs
+	 BRt8ot3t0Lood1EKaFM8XL/6kGwuqpm6IpqDMJMR2RgnwZ/YcJDUehJZG0D4Bq9/5i1k6
+	 skH/9h1PwrnOSVwfsTCTGW/G/bQiAd5NrEYS7xXU8QS7m14N3vlMoK6OYaD4/U9ZDSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444584;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w8WGecDPL5fVRZ+y3q3Y0QJHZ2dNE4IFfVGndiHDimw=;
-	b=F0Rw4FK+6JDvfj+qTYCcl6dNZvz6ZLUKzo3IdnXCPOlk2dUCxrP82WsScRkWZhWlL07f
-	 xDBs8VJd6K8UxyQmaCWk2z6de4OX7ZRuqeqJIpi4x2ATbd7nkScJpxX/DdjYDxvxvlbUj
-	 Hc1v6mnzmVGUqJAvJgq0C/BNpbffR9AnvqO7zxXZ+5euf1fQHxKJSEqZrh6YqYbAWlnL+
-	 MdSAwL5TkUftwQWr0gFSihBE081obJIRbllCZzsU8OQz8/1NUHqul5Z6/s05ei9YcEVId
-	 +X8pwSUC7Vsl+boEJF2BEU4DpL3cvVsivTutZA4mcpAWQS3kjPlhpQGi7datBLpcEQw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+LUV5OFozN5dsOXnxdyBM1z7l8fWJMtMAFaootwj44I=;
+	b=GHhfxup4KeZsQKk59CYFHmpOB4CqrXfK1tXeVaSZIJxdqHL8QDmDQAsipeUK2aIiW0Kz
+	 W51uGi+/a49dclnSnMljY5G16kv83fxm5jMOpjXWcRrqBVpU/Nsn9ZkGEtbhz0qzJCjHy
+	 qKz3hI9StV7O84FS93bhitcfpX5bvGQWK4xgN8fk+IRwcyYeuOxTwDzDaIKXosAEUrTpP
+	 M0o2FmYU6j8C/PQo75lbsC0TTMTAJtCn+mgWxue2ElbdpNkFU3AnC2vZBb73SnaX+N1Jc
+	 XLrTQhPCFUR4++PrKJL/8ou5jRlODS0ZCz8S9qZFWKLWhqTwGgxuwTmnin1BVKSr9iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B2byLBSh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUwfAvxO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226D7606A699;
-	Wed, 16 Dec 2026 18:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E570606A32D;
+	Wed, 16 Dec 2026 18:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B2byLBSh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751471F00936;
-	Wed, 16 Dec 2026 18:09:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUwfAvxO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0011F00936;
+	Wed, 16 Dec 2026 18:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444581;
-	bh=w8WGecDPL5fVRZ+y3q3Y0QJHZ2dNE4IFfVGndiHDimw=;
+	s=korg; t=1797444583;
+	bh=+LUV5OFozN5dsOXnxdyBM1z7l8fWJMtMAFaootwj44I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B2byLBShE+49mSpPdbzMaLbHsX09CzV8xp9vSQWibCYAzLXwN7uaIH3TsDCWKEfLM
-	 /K00rKVdA8hcHT+rEH96E2EQSyVpZWw6nmg8Xhdn1fzSU+/Y9ScH72YQJc5tnyvrda
-	 oTICO0IxuhUb8n+cFAZN3jS4ZzkxTf3jEXqz2zg8=
+	b=AUwfAvxODsyq4aou8OwXK8V2Nx/AxLFH0cp/xD6Kj8hts4h+4+N1gUcsafGxfVlNv
+	 BV+swf+5n8eK8byNANZviHbjbXp14d1iyAXadk7aUec00xn6NIOSOPxGtVHKlzsQdj
+	 m7oy6jSHiyJ2TPqk4/TZR1WiYHAg303puZtTf3ow=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Jesus Narvaez <jesus.narvaez@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 122/540] drm/i915/guc: Range check GuC-provided engine class and instance
-Date: Wed, 16 Dec 2026 15:46:19 +0100
-Message-ID: <20261216145249.388247206@linuxfoundation.org>
+Subject: [PATCH 6.1 158/540] bpf, sockmap: Dont let an SK_PASS verdict cover the next message
+Date: Wed, 16 Dec 2026 15:46:55 +0100
+Message-ID: <20261216145250.528784775@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,65 +62,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 8f8c07d1eeaac8e41f41b2acc86f48d7d8a8b7cd ]
+[ Upstream commit f4c044966d6c896c46ea0fd929df3b7c06529ef8 ]
 
-intel_guc_lookup_engine() indexes gt->engine_class[][] with a class and
-instance pair that originates from the GuC, guarded only by GEM_BUG_ON.
-That compiles out on production builds, so nothing validates either index
-at runtime.
+tcp_bpf_send_verdict() keeps the verdict of the sk_msg prog in psock->eval
+and runs the prog only when eval is __SK_NONE. For __SK_PASS it resets eval
+only after tcp_bpf_push() returns 0. But the push can release the socket
+lock in sk_stream_wait_memory(), and it can fail. Then another
+tcp_bpf_sendmsg() sends its message and does not run the prog.
 
-Range check both indices and return NULL when either is out of range.
-Callers already handle a NULL return, so no caller changes are
-needed.
+With bpf_msg_apply_bytes() the verdict covers apply_bytes bytes. After a
+failed push, apply_bytes still includes the sent bytes. Thus the verdict
+covers more bytes than the prog requested.
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
+Reset eval before the push when apply_bytes is 0. If this push fails, the
+prog now runs for the rest of the message. The same already occurs when a
+message does not fit into one sk_msg.
 
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: f7957e603cbc ("drm/i915/guc: Handle engine reset failure notification")
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908232323.1220407-5-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit 10ebb61d287d80200f637a80ca3c98c755aeb671)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+When the push fails, subtract the sent bytes from apply_bytes. When
+apply_bytes is not 0, eval stays __SK_PASS during the push, and the prog
+does not run for another message, as today. The verdict must still cover
+the bytes that a failed push does not send. But such a message also lowers
+apply_bytes. Thus, if apply_bytes is 0 after the subtraction, end the
+verdict, as after a push that returns 0.
+
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: John Fastabend <john.fastabend@gmail.com>
+Link: https://patch.msgid.link/20261102072112.4160195-4-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/ipv4/tcp_bpf.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index 4047b01060d83..f3f6f962dc4d5 100644
---- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-+++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -4538,10 +4538,16 @@ struct intel_engine_cs *
- intel_guc_lookup_engine(struct intel_guc *guc, u8 guc_class, u8 instance)
- {
- 	struct intel_gt *gt = guc_to_gt(guc);
--	u8 engine_class = guc_class_to_engine_class(guc_class);
-+	u8 engine_class;
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index b9c7c569abaea..8f7d27d867d42 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -426,8 +426,22 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
  
--	/* Class index is checked in class converter */
--	GEM_BUG_ON(instance > MAX_ENGINE_INSTANCE);
-+	/*
-+	 * Both indices come from the GuC, so range check them here rather than
-+	 * relying on the debug-only assertions in the class converter.
-+	 */
-+	if (guc_class > GUC_LAST_ENGINE_CLASS || instance > MAX_ENGINE_INSTANCE)
-+		return NULL;
-+
-+	engine_class = guc_class_to_engine_class(guc_class);
- 
- 	return gt->engine_class[engine_class][instance];
- }
+ 	switch (psock->eval) {
+ 	case __SK_PASS:
++		/* The push may sleep without the socket lock, and it may fail */
++		if (!psock->apply_bytes)
++			psock->eval = __SK_NONE;
++		origsize = msg->sg.size;
+ 		ret = tcp_bpf_push(sk, msg, tosend, flags, true);
+ 		if (unlikely(ret)) {
++			/* A part of it may have gone out */
++			sk_msg_apply_bytes(psock, origsize - msg->sg.size);
++			/* Another sender can use up the rest during the push */
++			if (!psock->apply_bytes) {
++				psock->eval = __SK_NONE;
++				if (psock->sk_redir) {
++					sock_put(psock->sk_redir);
++					psock->sk_redir = NULL;
++				}
++			}
+ 			*copied -= sk_msg_free(sk, msg);
+ 			break;
+ 		}
 -- 
 2.53.0
 
