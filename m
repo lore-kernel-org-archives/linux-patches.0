@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443582;
-	b=jRv1iX2GbEmhEtzlrhfP5cyzGh2ryzzlMxEsKPwGRaQRBnBI76qSn2Bcy7R0vizLtmjN
-	 8rjr3+/rvw1Dmw/mUrAi0RkLGhMP7/pQoRrwPBF3BKhyAvoiAvCgpqsyKoRy2LjQuuu6j
-	 g6K5unZbfjF7tTLaIAJzk1bBOar4VLe/QxIMkQkf0tug3jiR1ihH1CA8P8eQIMMImvJVb
-	 ltmDFYyM9YvNwa60lN/F/fESG8Y7AUStJ3isvcdmIQSLQZAGojgd5XslHf4nbnkcjfxI4
-	 C3EPExgSvMF7WYNhAwW3navNtFf/Dj48l4wmFl7DuUptbnEfBP6F9GksBnnuEm2PXTQ==
+	t=1797443585;
+	b=eQ9FlSyNbbij8T7mJaanSezCa6HLhWjOIR5E/7CwQqdvdyPTssRu3nxHGE1v6hHvyXoh
+	 REojMqm2biFt4RyyTR8WOGrhD5F7Eai+09/qGVF9fkAwIbLU3ZTb2gTpdu45CQNNpq5KJ
+	 8A8B9Qg5N3uyNLZGwkwGSzm34sHhfQH/yOJ33NZ63NVUrSz5uX3twS2mg/pJmgrBvMT6t
+	 ti/0tlPGorjDMMW+NM5rRBw4ZXOoaLjHk1554LTJ0mUjs9ARqfpIHF8Md0uuhRAgBSlw2
+	 XYrL3u3UeghTmVLYpL2D6IKCFcKBKA1CMB9h41mXkCFvtUIQAIXSu/3BR+JY5hlln+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443585;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pDxKcYaYJ+EXRvu8Uslxbm14wu7veOs7AVV/9lxPWTw=;
-	b=uDH1RZrywicY3Q/q1ZdY22eeeGcuIAm/IcIGMTQjwVG4D92BU4xMCD3ZvpINsUCIn/fs
-	 TjEY6QzJwxVC5MAYHvfgnLm7zMaL25T6bRv8fBKUlKwpWnWQuWjmAN/4YIXenVeqYbbI3
-	 hTm0xtZw6gKYrfE1nryRPhDfVjqpI8rbz6T1Loi7Dzrvt3vbMvLnFc/ApURWsRHLntgxf
-	 sXxHKl3JCCmCW6I5jByUKE0CdkQvqx0zLN4kqE5yUAuiQ+pfx+j7RBT5yl8dey7koiftm
-	 D/wlrvQOZjMFeU/wiCGi0GMvZ5Ioj6ypL0WQGGHfpyxsCISHbrRqljtJrWY9p0FLg/w==
+	bh=jsnJtomwcmmNHk5tf7Z+eiQ8mujWmMR8GZClRzWUb8g=;
+	b=25x/oaHaqaDkqk/cy0FOco3UkdpM6DC7eTiNd4kyOyK7t8uscqj6Jo0462RyeZw06QfT
+	 UnNrxQQFEDtpFcr4MyXimNFT98MlslOteRFQRMApLPIWE5lDZ4CepUY7smW+PgE0/M7/t
+	 l5L4ze1YPrYr+8UK5xwPvS3Vg3hRQyi2sKEek3KBXryb95TX0f1Zfs0FWmYFDP77ns29G
+	 FWIVvO408b8WNKDSohwc71Rt1gserXYfo0Z0Zm6aviPZf2qXA53HLKgmMPdIxEoeaKHh1
+	 J5EdEBRpMC9aAYL2sA+C64cEmBGg++5laqIHgC1PZBgZnjUfnMkLY/CVo4vAOmZWA6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqJaaiDH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k6AwLCLu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DA94606A320;
-	Wed, 16 Dec 2026 17:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651ED606A31D;
+	Wed, 16 Dec 2026 17:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iqJaaiDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC6B1F01562;
-	Wed, 16 Dec 2026 17:53:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k6AwLCLu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2AA1F00936;
+	Wed, 16 Dec 2026 17:53:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443582;
-	bh=pDxKcYaYJ+EXRvu8Uslxbm14wu7veOs7AVV/9lxPWTw=;
+	s=korg; t=1797443585;
+	bh=jsnJtomwcmmNHk5tf7Z+eiQ8mujWmMR8GZClRzWUb8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iqJaaiDHaqJtpB84wse1Q6zCju8Gc+u/vd5w4sqH+wvh8cZDjX8N7J8/ljLew7L/8
-	 j7+HuuuBAlO8GLc+aoB/dZbla8PvT9EnPZRVa661lC22owcCdmf52WHgZqhdjj1jIx
-	 +kaGmX27JKEcpeMmg/77A4g3p27hrY+6uLXDBiJY=
+	b=k6AwLCLuzgbXwChyWOPJWHOm5btMb2upFm4q+ytCEGMpa0sYp82DPpMl4D3q1gobJ
+	 TtgnQ40GLntPrYEiJkQG+lz6aut2fV4O03iXB3B9B/HlSMG63whzGYq2apiWOw7icz
+	 3AvTNH3wRqFQK+E8rGR8LbNsbiK3fF7hF1kd4QPA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6 436/631] drm/amdkfd: lock event_mutex while counting events for CRIU
-Date: Wed, 16 Dec 2026 15:50:12 +0100
-Message-ID: <20261216145305.583592844@linuxfoundation.org>
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org,
+	Christian Gmeiner <cgmeiner@igalia.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>
+Subject: [PATCH 6.6 437/631] drm/etnaviv: Release context id on failure
+Date: Wed, 16 Dec 2026 15:50:13 +0100
+Message-ID: <20261216145305.609711157@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,44 +72,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-commit e9f81dc09014e736bbd86ea3f197006eb9a76e5a upstream.
+commit f6764fb95e197944bdacfdc718a43d7fd6529ee0 upstream.
 
-criu_get_process_object_info() holds p->mutex while counting events
-in p->event_idr. Event creation and destruction use p->event_mutex,
-so the event IDR can change during the walk. If an event is removed,
-the walk can access a freed IDR node.
+Cleanup on the etnaviv_open() failure path is incomplete in that the
+context id is left allocated. Fix it by adding proper onion unwind.
 
-Hold p->event_mutex while counting events.
-kfd_criu_checkpoint_events() uses the same lock when walking the
-event IDR. Event creation and destruction do not acquire p->mutex,
-so taking p->event_mutex while holding p->mutex preserves the lock
-order.
+Failure mode is that when more than ETNAVIV_PTA_ENTRIES files are opened,
+subsequent open attempts leak kernel memory via dangling XArray entries.
 
-Fixes: 40e8a766a761 ("drm/amdkfd: CRIU checkpoint and restore events")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 536ea8eacb157e1b8d37b09f80e3ea5ac7a711b7)
-Cc: stable@vger.kernel.org
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Fixes: d306788b6e1b ("drm/etnaviv: allocate unique ID per drm_file")
+Cc: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>
+Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
+Cc: etnaviv@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.3+
+Reviewed-by: Christian Gmeiner <cgmeiner@igalia.com>
+Signed-off-by: Tvrtko Ursulin <tursulin@ursulin.net>
+Link: https://lore.kernel.org/r/20261203143607.7351-1-tvrtko.ursulin@igalia.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/etnaviv/etnaviv_drv.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -2053,7 +2053,9 @@ static int criu_get_process_object_info(
- 	if (ret)
- 		return ret;
+--- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+@@ -67,7 +67,7 @@ static int etnaviv_open(struct drm_devic
+ 					      priv->cmdbuf_suballoc);
+ 	if (!ctx->mmu) {
+ 		ret = -ENOMEM;
+-		goto out_free;
++		goto out_id;
+ 	}
  
-+	mutex_lock(&p->event_mutex);
- 	num_events = kfd_get_num_events(p);
-+	mutex_unlock(&p->event_mutex);
+ 	for (i = 0; i < ETNA_MAX_PIPES; i++) {
+@@ -86,6 +86,8 @@ static int etnaviv_open(struct drm_devic
  
- 	ret = svm_range_get_info(p, &num_svm_ranges, &svm_priv_data_size);
- 	if (ret)
+ 	return 0;
+ 
++out_id:
++	xa_erase(&priv->active_contexts, ctx->id);
+ out_free:
+ 	kfree(ctx);
+ 	return ret;
 
 
