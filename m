@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444561;
-	b=aDHFc4ESst6t0IZyJjX+0aTbewDiHRkzsxwSNkokCJMmOKNoax6NYgxTOCn5HiV+4+VO
-	 djR9l2mPwQzGEEgZUgUgj3TP5w0CcSFZzU7gmcg15wlk9tP4as4hP91t11PAcmUxzS1YB
-	 RhXg2lSz3rjhIBlC0jJIhoAQ1q2yNv/88ckF18hBfy0GwRB0ZV7TyMo4qrrQ5sN1y9A9k
-	 dKjqArcuu1RDuQmEaV+2I/cNvYwKCm6DonC1DC56EztoW4Al4TW9BqZviTYvryy6zLVa7
-	 s5Xx8BmRaJZPAiNpDjsvG3TxVymFrXf3yESUsSSSrtpWvNrKBeYzQiypmu/DrQUju3Q==
+	t=1797444564;
+	b=xfVJM7D3XGTKGEkf/41/swFnW/rxOrd/3em7K7lKkaOsH0EwvLYk6HrYiadQ34d5Nj8j
+	 IoGOOuFocVcmv7zqZ07uRhi3KhyqbFd/TzzRaxD7JHerOrbID0oC/XNhFyWX8p+I8AC6z
+	 pW/KLT8XtXn2YK19ev9ZAS6AsPOwdphM/+qBMDhSXRBNaRanYWPO0rJfSaaiH2oFEj1bh
+	 mPUuic1A18xKSuUmJF+GS9u5/n5aqI+CsK9MEUumz1ims0p/oJpQoL+NA8CknkVBmh2oY
+	 B4KhblErxZHkJ6q7FKpYk4CKNReTGcIk7cubCXPN4F70ERT9THv+yWsxaTwrGJx/xKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s397ojq2vAxC/8+IwfEK2/UgVaS6kowfCAbqIuJ4p28=;
-	b=seWsnJ4UDcX9Z0td1b4bcSGw0w5LXvRcPtnSzdcrChDm5zCmnne+ggQ+nMZJB/htboYl
-	 OfckfcGVxzatnidD6Ki+r0136D+lxRwCg55BFQD5yvBpf5Xxs3s65qNMR3qrjK2NqU3Eb
-	 tMVnVDXaOZF3pb0DFoKK4iRpR87iFGSCrXbFe9Rsbj8eQ4Ai/fb99dc5TqGNaxalvUDur
-	 cGlWbYvbxbaKiWWtR4sJahBkRTihvF57ErRcWvZ14TVNDTw3Nn0BF++O+PTXvjb3kXtOl
-	 XF8/VPNyOb8DhebWr7tFXNuQ4R671PdqOb6drTgV9SpA3M4m/b9/fCWJEx3ldvOCYeg==
+	bh=9m9GG/7Y1RhsEJ1yZMc/0Qn4o8OZQ/HtOyRRsg6lQto=;
+	b=tB+2R0QvGiGnAlFFtxo4Oj5+IqrE6WcOBY8qE4aCsMnzIkKdwkdoWUPZPZZ7Qog+TpXl
+	 qnDevHHM8Y6iu37LRutekRIrnwtbzWXKyaVj2j+6uNPqik58qWAg9pmey+ePFg9jErRip
+	 kpp1bHzI7l61D9z7bUtv/yDuoVS+7oBe01v+9xQwPrLPr/2abEAFLu1fEXKpOUJHUj19b
+	 JqA7kWm7TGVrZWKHd9UE0HLiSYhDGlexVlZ3iX+ehqEcGM/hgSiggtdzk/5/Ro/4N7V7f
+	 XMw7egZYsB9v++AOYAt54WDJJ6KvGqzZdPNVm8OoENj92fOp+zN7d/i2A7pancIs4Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YMaSwgX3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ack13UR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3CB606A683;
-	Wed, 16 Dec 2026 18:09:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 659D7606A68F;
+	Wed, 16 Dec 2026 18:09:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YMaSwgX3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEF21F00936;
-	Wed, 16 Dec 2026 18:09:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ack13UR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84EE1F00936;
+	Wed, 16 Dec 2026 18:09:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444561;
-	bh=s397ojq2vAxC/8+IwfEK2/UgVaS6kowfCAbqIuJ4p28=;
+	s=korg; t=1797444564;
+	bh=9m9GG/7Y1RhsEJ1yZMc/0Qn4o8OZQ/HtOyRRsg6lQto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YMaSwgX3ES7hNQCTKwz+spebJ8Fybxou0Vnv/TxaMD+a05WVkOZTXM+XrbZqENIji
-	 KmSOCdV8s+Wjz+EQY9NHDO8TsNXx5DxwC2AwSTJtIVaU4emkcbvOj7UBTluhfY7OEA
-	 iAPrTuZt8pJwpQbH3wJOUJg5dZvvMgWPt2CXh67c=
+	b=Ack13UR19z8lSy8HsDQ+QREdP9NLrMbUcXDo0WsEqY2Aqe0+fdvXua9Dhq7qpMIY1
+	 C0m+rjMCtkHdIC/1bnS7sDJSJUcMoQiWOr4bw5Mym7goPt4wxWxFN9hkZzOt8/yvW/
+	 Ku7YwtGu/7w7YnE+WE0JJpcaN6tLLUhde9UH8mP0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
+	Jacob Moroni <jmoroni@google.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 151/540] RDMA/bnxt_re: Reset cqe pointer each poll_cq iteration
-Date: Wed, 16 Dec 2026 15:46:48 +0100
-Message-ID: <20261216145250.354802407@linuxfoundation.org>
+Subject: [PATCH 6.1 152/540] RDMA/mlx4: Fix stale umem and MTT state after rereg_mr failures
+Date: Wed, 16 Dec 2026 15:46:49 +0100
+Message-ID: <20261216145250.379231857@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,42 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Selvin Xavier <selvin.xavier@broadcom.com>
+From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit f7da2c5c60017d2c2bf3453d5aed68a3551e9e99 ]
+[ Upstream commit a7ff66ebcb81abf65967513cc51788e5bdb32a92 ]
 
-In bnxt_re_poll_cq(), cqe advances for every polled CQE, but budget is
-decremented only for completions reported to the caller. Skipped CQEs
-(looped-back QP1 receive, shadow-QP completions, unknown opcode) leave
-cqe ahead of where budget implies, so the next poll can write past the
-end of cq->cql[].
+During rereg_mr, the umem is released in various failure cases
+but mmr->umem was left pointing to a freed umem, so it could end
+up getting double-freed when the MR is finally deregistered, or
+cause a UAF in ib_umem_check_rereg() if another rereg_mr attempt
+is made.
 
-cql[] is only scratch space, so reset cqe to the start of the array on
-each iteration of the outer loop.
+Fix this by setting mmr->umem to NULL after ib_umem_release().
 
-Fixes: 1ac5a4047975 ("RDMA/bnxt_re: Add bnxt_re RoCE driver")
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-6-selvin.xavier@broadcom.com
+Additionally, when mlx4_mr_rereg_mem_write() fails, mtt.order is
+left set but with an invalid offset, so during dereg,
+mlx4_mtt_cleanup() ends up freeing an MTT range that was never
+allocated. Fix this by resetting mtt.order to -1 in that path.
+
+Fixes: 9376932d0c26 ("IB/mlx4_ib: Add support for user MR re-registration")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Link: https://patch.msgid.link/20261029132740.1169950-1-jmoroni@google.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/ib_verbs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/infiniband/hw/mlx4/mr.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-index 35f39f84f90ea..6c93b030d56f1 100644
---- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-+++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-@@ -3446,8 +3446,8 @@ int bnxt_re_poll_cq(struct ib_cq *ib_cq, int num_entries, struct ib_wc *wc)
- 		ibdev_err(&cq->rdev->ibdev, "POLL CQ : no CQL to use");
- 		goto exit;
+diff --git a/drivers/infiniband/hw/mlx4/mr.c b/drivers/infiniband/hw/mlx4/mr.c
+index db3cd0a9c7ec8..5b3b3e28bd834 100644
+--- a/drivers/infiniband/hw/mlx4/mr.c
++++ b/drivers/infiniband/hw/mlx4/mr.c
+@@ -522,6 +522,8 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 					      *pmpt_entry);
+ 		if (err) {
+ 			ib_umem_release(mmr->umem);
++			mmr->mmr.mtt.order = -1;
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
+ 		mmr->mmr.iova       = virt_addr;
+@@ -531,6 +533,7 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 		if (err) {
+ 			mlx4_mr_rereg_mem_cleanup(dev->dev, &mmr->mmr);
+ 			ib_umem_release(mmr->umem);
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
  	}
--	cqe = &cq->cql[0];
- 	while (budget) {
-+		cqe = &cq->cql[0];
- 		lib_qp = NULL;
- 		ncqe = bnxt_qplib_poll_cq(&cq->qplib_cq, cqe, budget, &lib_qp);
- 		if (lib_qp) {
 -- 
 2.53.0
 
