@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438944;
-	b=gvG4TpYlnHDuWolULTeiQ8orYyQUg5PrLdj00ws/zT61+JIlsn2iaH/3XbCSi44dpS6r
-	 ionvn3asZPKrLVF/ZckEDi/AmBDsQ/zH6AXhYdJCNRzrTBLl8EuJiCzIGM2Ps0O4Uu8x6
-	 Jy8ReryJ35puA3VvDckBc4EPdcE2lhmvjGtm2NpSlLhUXxrhrLG1+Z7L2KfHXAsU6ouaI
-	 iS4qODkwWRQwPHJchT3F8ceyGDcQ5BS/0QllRfi+5QJxVKr+gA0J6Im2UjTXOAm+SBP8y
-	 xBEndT7prIYraETpO/yfxRN+mgR7sdXGq58MScZmujD7OWjveMr7/Hikabars8BYIOw==
+	t=1797438946;
+	b=Wi5hidmCL+42kwV3hrIMxCRZoHKT1boDu42hpLzBSXunhLExpsyH5NMtviAgTlyKM/Qv
+	 Fzr1B5GMzeLyEVlQ+M7vBCFyfqSicmMCXBDQ+SvEbn06RLxIBrPKfyWOdcDliPEzVpvkq
+	 MfpFIzDPo11+dbP2yJWuKTDwm/APpuNsXe1MY7pFqL3S0i83+csMzIU7J6Q1znjjiu523
+	 eGV1yDuKE8yIGS/IuSBjHyo41U8WV//gDNO0DNwVnZ9jZzcVrTauiooCAeNzb9PpqkQyD
+	 j7MyFiCvcsgjsturPnaQXONzvbkwYcIzc89BVSZFDUry3SU3yBO8Am2oyyGrooarh6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ax5NcxhJpPKx9/z8vJ+gWbfvMoZ1j7aF03sUUADkx5A=;
-	b=Muc/NGQmU7+tUXf+NZW1J6s4DzESCZseC6vY5IeJDCqLB2bV27jSJiyKOPzXLpdeag0e
-	 zlg08xPtmRKXJTkHngFDPJAi2qKMGzuc5Gha3AmGLclZSTIGk1pDvXsL36XwewpdXwmGD
-	 qElRdsP/g0+WTH3hwNe6KWaxPceFXdRcGhhzN6kjpd1VUqN8fQVagqmAxiEYmcZZUlZVT
-	 i26rLbbD5MXSoqKq2xrKA4cAB+d4vk+VDpVRnUi28/x90OP8OxEU9Qgr+1ZMhnx7MdP+j
-	 cUMJ15NO3rxB5CBMLTy/pslBVz01nbwpsG8ksjv6H2Nvdr8apFLr564rdQbBBZUDFzw==
+	bh=1W7Xkz2gG7dYiOHNBxauyreCtuzijeQ0I6F1ptCQOhA=;
+	b=wNqxHLfVvqy7z/wUTRhXafKSPigQ/aHN2FJOdJ/P6UKk/QHQ00bRJnbcNujd0jltIl1W
+	 XcbMBKcNH3fq8WfSDnhijg5k8PDh3u9Gy8l6XCUhedKXcr9b4OMxy1/OKsvVulNdRgDLA
+	 Qrz3+anrW3ynrc3ERfsw/XnFvN4+09/i6N/dOUdV74ZdWJbALuPHuAGW2zs5KOjlu1r6a
+	 exlaPALsGJnyUa+ei28mZ3jVa5LX+BifRPzdFl6VWZmzQGLylzx4SXj4J2t3jyeuJj5qF
+	 8PlfiwyfD9QpNBOopOA5CZUsM4TFw4TEisShGP6xIoXNUywUmYm5elKBGWHW6QBDgOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d8+9VXk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="atVZG/Cq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24925606A339;
-	Wed, 16 Dec 2026 16:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C07B606A320;
+	Wed, 16 Dec 2026 16:35:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d8+9VXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3752B1F01569;
-	Wed, 16 Dec 2026 16:35:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=atVZG/Cq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C8F1F01568;
+	Wed, 16 Dec 2026 16:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438943;
-	bh=ax5NcxhJpPKx9/z8vJ+gWbfvMoZ1j7aF03sUUADkx5A=;
+	s=korg; t=1797438946;
+	bh=1W7Xkz2gG7dYiOHNBxauyreCtuzijeQ0I6F1ptCQOhA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1d8+9VXk4QR2HyUncELRnIZS9j5YSvB8lv7qg9A7eR8hO5+K+1fT0pyIM8ObaAFkh
-	 1I/2bAVYMfET7f53b3ljwQ/w74ETreYLQoSpIo+HRUCUj87BPMM78De4MM5/bKG+mR
-	 evH3rwmMZsbK5ywbyy3qdm2kIzpJyn+dTmd9Xiyg=
+	b=atVZG/CqycTX4e3TLwIUSMXf4NkXA5lOWaHalXn0GCtsmGgiwraNq1qlqqlFcE0Et
+	 rJuhHBYb+bHLhKN7j8nzzLYWfP1QUIFkG5z8H2M70W9tuH6R/1eO22FeygDdFl4RqB
+	 R8Jmt5Ge3faibzq8vwJz0iaGiudCnDfAEayuCW5Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Carolina Jubran <cjubran@nvidia.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 523/986] xfrm: Serialize offload stats updates with x->lock
-Date: Wed, 16 Dec 2026 15:46:22 +0100
-Message-ID: <20261216145341.515221425@linuxfoundation.org>
+Subject: [PATCH 6.18 524/986] netfilter: conntrack: limit master chain depth
+Date: Wed, 16 Dec 2026 15:46:23 +0100
+Message-ID: <20261216145341.537064123@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,304 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianbo Liu <jianbol@nvidia.com>
+From: Florian Westphal <fw@strlen.de>
 
-[ Upstream commit bb65a0da99bf4861dce01149ba64e875e47ae5a3 ]
+[ Upstream commit fe32ee624fcc48f85bd798e37929ad110216ca71 ]
 
-xfrm_dev_state_update_stats() calls into the driver, which adds to
-x->curlft and x->stats what the device counted since the last call.
-Callers use different locks, so two of them can refresh the same
-state at once and count the same packets twice, and a dump can copy
-the counters while another caller updates them.
+A conntrack can point to a master conntrack, which itself may point to
+another master, and so on.  There is currently no bound on how deep this
+chain can grow.
 
-Serialize all device stats refreshes with x->lock and assert it in
-xfrm_dev_state_update_stats(). Build the SA message of a netlink
-dump, get or notification under the same lock.
+Force a max depth in nf_ct_expect_alloc(): walk the master chain and
+reject expectation allocation if it would exceed 8 levels of nesting.
 
-The SA dump and xfrm_state_update_stats() walk the states under
-xfrm_state_lock, where x->lock cannot be taken: the lock order is
-x->lock, then xfrm_state_lock. Add xfrm_state_walk_batch(), which
-takes references on at most 32 states per xfrm_state_lock hold, and
-handle each state under x->lock after the list lock is dropped.
-States rejected by the dump filter count against the 32, so a filter
-that matches few states cannot keep the list lock held over the whole
-list. xfrm_state_walk() cannot give this bound: it calls back only
-for states that pass the filter. Walk markers and states being
-deleted do not count, so a call always covers 32 states or reaches
-the end of the list.
+For too long chains, ctnetlink returns -ENOMEM when creating long master
+chains through expectations, this is misleading but adding ERR_PTR()
+would make this fix larger at this stage, this can be revisited later on
+if there is a use-case, but such scenario is unlikely in production.
 
-Keep the refresh right before each state is copied, so every part of
-a multi-part dump still has current counters. When a state does not
-fit into the skb, put the walk marker back in front of it and drop
-the references, so no state stays referenced between two dump calls.
-If the state was unlinked meanwhile, skip it and go on.
+Add ctnetlink_find_get_master which validates the new maximum levels of
+nesting as well, ctnetlink create now returns -EMLINK in this case.
 
-copy_to_user_state() cannot take x->lock itself: build_expire() calls
-it with the lock held. Move the refresh out of it and let each caller
-refresh under x->lock. PF_KEY never refreshed and does not change.
+This prevents unbounded ct->master->master->... chains.
 
-Fixes: c9fa320b00cf ("xfrm: copy_to_user_state fetch offloaded SA packets/bytes statistics")
-Fixes: f9f221c98fd8 ("xfrm: get global statistics from the offloaded device")
-Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
-Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Adjusted the deletion to match direct net->xfrm.state_bydst access instead of xfrm_state_deref_prot(). ]
+This also restricts the number of call forward/redirects that h323 and sip
+helpers will follow.
+
+Fixes: c1d10adb4a52 ("[NETFILTER]: Add ctnetlink port for nf_conntrack")
+Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Signed-off-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Adjusted context to match the conntrack helper header before upstream refactoring. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xfrm.h    | 12 ++++++
- net/xfrm/xfrm_state.c | 87 +++++++++++++++++++++++++++++++++++++++----
- net/xfrm/xfrm_user.c  | 45 ++++++++++++++++++++--
- 3 files changed, 133 insertions(+), 11 deletions(-)
+ include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++
+ net/netfilter/nf_conntrack_expect.c         | 15 +++++++--
+ net/netfilter/nf_conntrack_netlink.c        | 36 +++++++++++++++------
+ 3 files changed, 53 insertions(+), 13 deletions(-)
 
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index bfbf1286202fc..fb1ee145877b0 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -130,6 +130,13 @@ struct xfrm_state_walk {
- 	struct xfrm_address_filter *filter;
- };
+diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
+index 5b76fa57fd76c..51e92ecf08d10 100644
+--- a/include/net/netfilter/nf_conntrack_helper.h
++++ b/include/net/netfilter/nf_conntrack_helper.h
+@@ -29,6 +29,8 @@ enum nf_ct_helper_flags {
  
-+#define XFRM_STATE_WALK_BATCH_SIZE	32
+ #define NF_CT_HELPER_NAME_LEN	16
+ 
++#define NF_CT_MAX_EXPECT_CHAIN_LEN	8
 +
-+struct xfrm_state_walk_batch {
-+	struct xfrm_state	*states[XFRM_STATE_WALK_BATCH_SIZE];
-+	unsigned int		count;
-+};
-+
- enum {
- 	XFRM_DEV_OFFLOAD_IN = 1,
- 	XFRM_DEV_OFFLOAD_OUT,
-@@ -1704,6 +1711,9 @@ void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
- 			  struct xfrm_address_filter *filter);
- int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
- 		    int (*func)(struct xfrm_state *, int, void*), void *);
-+bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
-+			   struct xfrm_state_walk_batch *batch);
-+bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x);
- void xfrm_state_walk_done(struct xfrm_state_walk *walk, struct net *net);
- struct xfrm_state *xfrm_state_alloc(struct net *net);
- void xfrm_state_free(struct xfrm_state *x);
-@@ -1728,6 +1738,8 @@ static inline void xfrm_dev_state_update_stats(struct xfrm_state *x)
- 	struct xfrm_dev_offload *xdo = &x->xso;
- 	struct net_device *dev = READ_ONCE(xdo->dev);
+ struct nf_conntrack_helper {
+ 	struct hlist_node hnode;	/* Internal use. */
  
-+	lockdep_assert_held(&x->lock);
-+
- 	if (dev && dev->xfrmdev_ops &&
- 	    dev->xfrmdev_ops->xdo_dev_state_update_stats)
- 		dev->xfrmdev_ops->xdo_dev_state_update_stats(x);
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index be62bd6345cd4..6445dade39f41 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2354,15 +2354,28 @@ EXPORT_SYMBOL(xfrm_state_check_expire);
- 
- void xfrm_state_update_stats(struct net *net)
- {
-+	struct xfrm_state_walk_batch batch;
-+	struct xfrm_state_walk walk;
- 	struct xfrm_state *x;
--	int i;
-+	unsigned int i;
-+	bool done;
- 
--	spin_lock_bh(&net->xfrm.xfrm_state_lock);
--	for (i = 0; i <= net->xfrm.state_hmask; i++) {
--		hlist_for_each_entry(x, net->xfrm.state_bydst + i, bydst)
--			xfrm_dev_state_update_stats(x);
--	}
--	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
-+	xfrm_state_walk_init(&walk, 0, NULL);
-+	do {
-+		done = xfrm_state_walk_batch(net, &walk, &batch);
-+		for (i = 0; i < batch.count; i++) {
-+			x = batch.states[i];
-+			if (READ_ONCE(x->xso.dev)) {
-+				spin_lock_bh(&x->lock);
-+				if (x->km.state != XFRM_STATE_DEAD)
-+					xfrm_dev_state_update_stats(x);
-+				spin_unlock_bh(&x->lock);
-+			}
-+			xfrm_state_put(x);
-+		}
-+		cond_resched();
-+	} while (!done);
-+	xfrm_state_walk_done(&walk, net);
+@@ -137,6 +139,19 @@ static inline void *nfct_help_data(const struct nf_conn *ct)
+ 	return (void *)help->data;
  }
  
- struct xfrm_state *
-@@ -2736,6 +2749,66 @@ int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
- }
- EXPORT_SYMBOL(xfrm_state_walk);
- 
-+bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
-+			   struct xfrm_state_walk_batch *batch)
++static inline bool nf_ct_master_acceptable(const struct nf_conn *m)
 +{
-+	struct xfrm_state_walk *x;
-+	struct xfrm_state *state;
-+	unsigned int visited = 0;
-+	bool done = true;
++	unsigned int depth = 0;
 +
-+	batch->count = 0;
-+	if (walk->seq != 0 && list_empty(&walk->all))
-+		return true;
-+
-+	spin_lock_bh(&net->xfrm.xfrm_state_lock);
-+	if (list_empty(&walk->all))
-+		x = list_first_entry(&net->xfrm.state_all,
-+				     struct xfrm_state_walk, all);
-+	else
-+		x = list_first_entry(&walk->all, struct xfrm_state_walk, all);
-+	list_for_each_entry_from(x, &net->xfrm.state_all, all) {
-+		/* Callers recheck state under x->lock before processing. */
-+		if (data_race(READ_ONCE(x->state)) == XFRM_STATE_DEAD)
-+			continue;
-+		if (visited++ == ARRAY_SIZE(batch->states)) {
-+			list_move_tail(&walk->all, &x->all);
-+			done = false;
-+			goto out;
-+		}
-+		state = container_of(x, struct xfrm_state, km);
-+		if (!xfrm_id_proto_match(state->id.proto, walk->proto))
-+			continue;
-+		if (!__xfrm_state_filter_match(state, walk->filter))
-+			continue;
-+		xfrm_state_hold(state);
-+		batch->states[batch->count++] = state;
++	while (m->master) {
++		if (++depth >= NF_CT_MAX_EXPECT_CHAIN_LEN)
++			return false;
++		m = m->master;
 +	}
-+	list_del_init(&walk->all);
-+out:
-+	walk->seq = 1;
-+	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
-+	return done;
++
++	return true;
 +}
-+EXPORT_SYMBOL(xfrm_state_walk_batch);
 +
-+bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x)
-+{
-+	struct net *net = xs_net(x);
-+	bool linked;
-+
-+	lockdep_assert_held(&x->lock);
-+
-+	spin_lock(&net->xfrm.xfrm_state_lock);
-+	linked = !hlist_unhashed(&x->bydst);
-+	if (linked)
-+		list_move_tail(&walk->all, &x->km.all);
-+	spin_unlock(&net->xfrm.xfrm_state_lock);
-+
-+	return linked;
-+}
-+EXPORT_SYMBOL(xfrm_state_walk_rewind);
-+
- void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
- 			  struct xfrm_address_filter *filter)
+ int nf_conntrack_helper_init(void);
+ void nf_conntrack_helper_fini(void);
+ 
+diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
+index 1f4034788cead..bdf755ea37f0f 100644
+--- a/net/netfilter/nf_conntrack_expect.c
++++ b/net/netfilter/nf_conntrack_expect.c
+@@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
+ }
+ EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
+ 
+-/* We don't increase the master conntrack refcount for non-fulfilled
+- * conntracks. During the conntrack destruction, the expectations are
+- * always killed before the conntrack itself */
++/**
++ * nf_ct_expect_alloc - allocate a new conntrack expectation
++ * @me: The conntrack to be used as master.
++ *
++ * The master conntrack refcount is not incremented; expectations
++ * are always killed before the master conntrack is destroyed.
++ *
++ * Return: a new expectation on success or NULL on failure.
++ */
+ struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
  {
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 2646ac6e7a1db..930ab7531182f 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -1139,8 +1139,6 @@ static void copy_to_user_state(struct xfrm_state *x, struct xfrm_usersa_info *p)
- 	memcpy(&p->id, &x->id, sizeof(p->id));
- 	memcpy(&p->sel, &x->sel, sizeof(p->sel));
- 	memcpy(&p->lft, &x->lft, sizeof(p->lft));
--	if (x->xso.dev)
--		xfrm_dev_state_update_stats(x);
- 	memcpy(&p->curlft, &x->curlft, sizeof(p->curlft));
- 	put_unaligned(x->stats.replay_window, &p->stats.replay_window);
- 	put_unaligned(x->stats.replay, &p->stats.replay);
-@@ -1498,11 +1496,34 @@ static int xfrm_dump_sa_done(struct netlink_callback *cb)
+ 	struct nf_conntrack_expect *new;
+ 
++	if (!nf_ct_master_acceptable(me))
++		return NULL;
++
+ 	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
+ 	if (!new)
+ 		return NULL;
+diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
+index 0ff9da922c392..0bb4968101be6 100644
+--- a/net/netfilter/nf_conntrack_netlink.c
++++ b/net/netfilter/nf_conntrack_netlink.c
+@@ -2231,6 +2231,26 @@ ctnetlink_change_conntrack(struct nf_conn *ct,
  	return 0;
  }
  
-+static int refresh_and_dump_state(struct xfrm_state_walk *walk,
-+				  struct xfrm_state *x,
-+				  struct xfrm_dump_info *info)
++static struct nf_conn *
++ctnetlink_find_get_master(struct net *net, const struct nf_conntrack_zone *zone,
++			  const struct nf_conntrack_tuple *tuple)
 +{
-+	int err = 0;
++	struct nf_conntrack_tuple_hash *master_h;
++	struct nf_conn *master_ct;
 +
-+	spin_lock_bh(&x->lock);
-+	if (x->km.state != XFRM_STATE_DEAD) {
-+		xfrm_dev_state_update_stats(x);
-+		err = dump_one_state(x, 0, info);
-+		if (err && !xfrm_state_walk_rewind(walk, x))
-+			err = 0;
++	master_h = nf_conntrack_find_get(net, zone, tuple);
++	if (!master_h)
++		return ERR_PTR(-ENOENT);
++
++	master_ct = nf_ct_tuplehash_to_ctrack(master_h);
++	if (!nf_ct_master_acceptable(master_ct)) {
++		nf_ct_put(master_ct);
++		return ERR_PTR(-EMLINK);
 +	}
-+	spin_unlock_bh(&x->lock);
 +
-+	return err;
++	return master_ct;
 +}
 +
- static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ static struct nf_conn *
+ ctnetlink_create_conntrack(struct net *net,
+ 			   const struct nf_conntrack_zone *zone,
+@@ -2351,7 +2371,6 @@ ctnetlink_create_conntrack(struct net *net,
+ 	/* setup master conntrack: this is a confirmed expectation */
+ 	if (cda[CTA_TUPLE_MASTER]) {
+ 		struct nf_conntrack_tuple master;
+-		struct nf_conntrack_tuple_hash *master_h;
+ 		struct nf_conn *master_ct;
+ 
+ 		err = ctnetlink_parse_tuple(cda, &master, CTA_TUPLE_MASTER,
+@@ -2359,12 +2378,11 @@ ctnetlink_create_conntrack(struct net *net,
+ 		if (err < 0)
+ 			goto err2;
+ 
+-		master_h = nf_conntrack_find_get(net, zone, &master);
+-		if (master_h == NULL) {
+-			err = -ENOENT;
++		master_ct = ctnetlink_find_get_master(net, zone, &master);
++		if (IS_ERR(master_ct)) {
++			err = PTR_ERR(master_ct);
+ 			goto err2;
+ 		}
+-		master_ct = nf_ct_tuplehash_to_ctrack(master_h);
+ 		__set_bit(IPS_EXPECTED_BIT, &ct->status);
+ 		ct->master = master_ct;
+ 	}
+@@ -3602,7 +3620,6 @@ ctnetlink_create_expect(struct net *net,
+ 			u_int8_t u3, u32 portid, int report)
  {
- 	struct net *net = sock_net(skb->sk);
- 	struct xfrm_state_walk *walk = (struct xfrm_state_walk *) &cb->args[1];
-+	struct xfrm_state_walk_batch batch;
- 	struct xfrm_dump_info info;
-+	struct xfrm_state *x;
-+	unsigned int i;
-+	int err = 0;
-+	bool done;
- 
- 	BUILD_BUG_ON(sizeof(struct xfrm_state_walk) >
- 		     sizeof(cb->args) - sizeof(cb->args[0]));
-@@ -1516,7 +1537,6 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
- 		struct nlattr *attrs[XFRMA_MAX+1];
- 		struct xfrm_address_filter *filter = NULL;
- 		u8 proto = 0;
--		int err;
- 
- 		err = nlmsg_parse_deprecated(cb->nlh, 0, attrs, XFRMA_MAX,
- 					     xfrma_policy, cb->extack);
-@@ -1546,7 +1566,16 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
- 		cb->args[0] = 1;
- 	}
- 
--	(void) xfrm_state_walk(net, walk, dump_one_state, &info);
-+	do {
-+		done = xfrm_state_walk_batch(net, walk, &batch);
-+		for (i = 0; i < batch.count; i++) {
-+			x = batch.states[i];
-+			if (!err)
-+				err = refresh_and_dump_state(walk, x, &info);
-+			xfrm_state_put(x);
-+		}
-+		cond_resched();
-+	} while (!done && !err);
- 
- 	return skb->len;
- }
-@@ -1567,7 +1596,10 @@ static struct sk_buff *xfrm_state_netlink(struct sk_buff *in_skb,
- 	info.nlmsg_seq = seq;
- 	info.nlmsg_flags = 0;
- 
-+	spin_lock_bh(&x->lock);
-+	xfrm_dev_state_update_stats(x);
- 	err = dump_one_state(x, 0, &info);
-+	spin_unlock_bh(&x->lock);
- 	if (err) {
- 		kfree_skb(skb);
- 		return ERR_PTR(err);
-@@ -3551,6 +3583,8 @@ static int build_expire(struct sk_buff *skb, struct xfrm_state *x, const struct
- 	struct nlmsghdr *nlh;
+ 	struct nf_conntrack_tuple tuple, mask, master_tuple;
+-	struct nf_conntrack_tuple_hash *h = NULL;
+ 	struct nf_conntrack_expect *exp;
+ 	struct nf_conn *ct;
  	int err;
+@@ -3622,10 +3639,9 @@ ctnetlink_create_expect(struct net *net,
+ 		return err;
  
-+	xfrm_dev_state_update_stats(x);
-+
- 	nlh = nlmsg_put(skb, c->portid, 0, XFRM_MSG_EXPIRE, sizeof(*ue), 0);
- 	if (nlh == NULL)
- 		return -EMSGSIZE;
-@@ -3748,7 +3782,10 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
+ 	/* Look for master conntrack of this expectation */
+-	h = nf_conntrack_find_get(net, zone, &master_tuple);
+-	if (!h)
+-		return -ENOENT;
+-	ct = nf_ct_tuplehash_to_ctrack(h);
++	ct = ctnetlink_find_get_master(net, zone, &master_tuple);
++	if (IS_ERR(ct))
++		return PTR_ERR(ct);
  
- 		p = nla_data(attr);
- 	}
-+	spin_lock_bh(&x->lock);
-+	xfrm_dev_state_update_stats(x);
- 	err = copy_to_user_state_extra(x, p, skb);
-+	spin_unlock_bh(&x->lock);
- 	if (err)
- 		goto out_free_skb;
- 
+ 	rcu_read_lock();
+ 	exp = ctnetlink_alloc_expect(cda, ct, NULL, &tuple, &mask);
 -- 
 2.53.0
 
