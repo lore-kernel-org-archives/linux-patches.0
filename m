@@ -1,59 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438108;
-	b=XUlL919gWpPx7JiBvMAWcHd01+Ah5DtEcJhxoIh2lCUXtpV/2sk01jOyMSZr1G29lX/R
-	 3fRSbwGAGygX47KpTgFzduUtA3HxfekBh8Rhwipv3vBvLNqkkowLdlLoDgSRTZ7gF7XNC
-	 g6OqTM7xNrn9i3UgWkROJEwNtdp+JHVSIFat0XZdGSFx7BgtTE0lfqOKhHvdJNduBy9Wm
-	 pHHyvYQr2xF84P+dC3yp6DdXYAXQcPsjdz2lfX0FaCAs1h6qqkX+b3VGlEMSoSh22kSj3
-	 OmEAlZqRRI5EFi9RwkqWVDuykrZ8ZvncgVWirN0Zoqe2gJFqUKJCz68TygO8CS4UTaQ==
+	t=1797438111;
+	b=5SgNlOvSX46hXt6fLXIRGSiFFCZd6RFs9NEdXj3td74Mes2cAmTDXZYFRcoixvRGoZwS
+	 p7HaSzK6AXWjqz/k9UdTJoMJABlgUmC5g4oVhA9/sHWJlvQnVlIBTc2X0V+uzA4zkdyhS
+	 NGbIWdGufi0tATOUZXAGbqsNtAC9I7jdZP4b+4ogKCkSkhY/DHnNdp5Klyi3vh/0K/YPm
+	 7+ZkWq9+HEra5xMWzzbzgDJBSCsAuvSoh3LxhvODKbhYxgjurapAk3Smo31J0g07gEX6n
+	 ufmrpWTVvaZ9/w6VwSOfN7zHfdaRKC/Yav3xo1HXpBwKnwywEqBwXAbaxKXjJT3ciFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JzOcSfXFs8eUqVj1Lu+66Lj5Tfj9ho6yQy1yn7eICmc=;
-	b=MM5o1nvZ/eopwLpE+GWqQBwNYeId5y8A39T9SMbLqqmASjqD8NkzasNVX6atBFcherBJ
-	 x36pduSi8IZ4A0SAQaW9TUvuuVq+H4RoT6agBKWb7KZTMLtjvA7eaYKHZHaTUrMglEcCr
-	 pcqTNiLk07Aag7m7alW58XMZ3zJiSOijrX74JNEUhFHN4YzLjoaRXj0PJ/EHp3MkPyb7o
-	 bRFqJw1T8BWA4xxAlMYT+L44rz7LlZeBaieL5a+0aI3102upiUqHFp3ov+UegTCGZ+ai8
-	 F2909fb1tmUYv5Dc3lhD3ZrBojpCiA2zLfzlsrehEYZqhaRGUBEUqW5phMylgAGlXiQ==
+	bh=Oom/AgxD2U2NN5fSqYNkljW8VQpsp11PDmzOG2OP/gU=;
+	b=LmOPjPfXGPsp8NQCZ5yN5xFM3Ma1E5iM89dKXd4uknr5339VQ9LFpUB64SmbmIrOemW0
+	 3n5trGMRqbWAqYIQpDsDOlJFYOZCS5XU4TC4GQnPxROhHbXq+D7BNAeOxpEHFyTq72Egv
+	 6wvVy/ZkKakSKx2y+77V9FGNOEfQHoK6c5XAkdDaA7U6AC/EYpu930bxe9s3oQEm+Melq
+	 psgmKnM/eQWPlEe/Jb255ZZeUKKoBZV4NuuS3gHphK44rSyHf8kvLcNEOCthFxQoXgGAc
+	 OEnAhtvqt3aRDCMroAts+rLe+8bqzs4Dz3Ziy93Jp3Wuj9r4VrYDbkBf4kT+e4q7R3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VWVbhISQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYup8ey3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CAE606A31D;
-	Wed, 16 Dec 2026 16:21:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D885606A324;
+	Wed, 16 Dec 2026 16:21:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VWVbhISQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90841F00936;
-	Wed, 16 Dec 2026 16:21:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iYup8ey3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918361F00936;
+	Wed, 16 Dec 2026 16:21:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438108;
-	bh=JzOcSfXFs8eUqVj1Lu+66Lj5Tfj9ho6yQy1yn7eICmc=;
+	s=korg; t=1797438111;
+	bh=Oom/AgxD2U2NN5fSqYNkljW8VQpsp11PDmzOG2OP/gU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VWVbhISQPVbYxIdxdeI/E65aEti06Mp6BhAOWNZLDBBcCq6WsMXhkYLBd2kR/iIGX
-	 WBF9i691iItHBazLZTcToeowxKiQwhVBwRJP8MqSqyOH7RxZR/5ibPbGclb/ELSiD4
-	 YvePNo3iWHNV0ISwWBQCr+QAzW7lq7DGws3oRmfw=
+	b=iYup8ey3rfg0v9HMzKCKx3GXlqelxgf2imO0gAUMIbOJbwgB1QUYIqqcaRxbWvpxR
+	 kQGP/W8CF4U7ijnJPd4/DsqmL16EU0J9Oh1f/Yohcmuy0sysSBpAmbpIKN6EWAM/1F
+	 UPlpLeN/qQFTufBrNcdRN3gmmhw0R9Tpcf9onIL0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Gabriel Marin <gmx@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Selvin Xavier <selvin.xavier@broadcom.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 223/986] perf test: Add inject ASLR test
-Date: Wed, 16 Dec 2026 15:41:22 +0100
-Message-ID: <20261216145334.798844693@linuxfoundation.org>
+Subject: [PATCH 6.18 188/986] RDMA/bnxt_re: Honor a completion that races with a wait timeout
+Date: Wed, 16 Dec 2026 15:40:47 +0100
+Message-ID: <20261216145334.008925630@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -75,596 +68,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Selvin Xavier <selvin.xavier@broadcom.com>
 
-[ Upstream commit 190c4546384461f3dee70a649b438aa41c24d01e ]
+[ Upstream commit 5ea08e2dcf736a7c81cd3c33683a76cc66de10be ]
 
-Add a new shell test to verify the feature. The test covers:
-- Basic address remapping for user space samples.
-- Pipe mode coverage for piped into.
-- Callchain address remapping.
-- Consistency of output before and after injection.
-- Pipe mode report consistency.
-- Dropping of samples that leak ASLR info (physical addresses).
-- Kernel address remapping (utilizing a dedicated kernel-intensive VFS
-  dd workload to guarantee continuous timer interrupts sampling flow
-  inside kernel privilege states).
-- Kernel report consistency with address normalization.
+If the wait helper gives up (timeout or firmware stall) and the CREQ
+tasklet processes the command before the waiter takes hwq->lock, the
+response is already copied into the caller's buffer and is_in_used is
+clear. The waiter still returns -ETIMEDOUT and may set
+FIRMWARE_STALL_DETECTED, and for CREATE_AH the handler skips
+destroy_timedout_ah() because the waiter was alive, so the AH leaks in
+firmware.
 
-The test suite is hardened with global 'set -o pipefail' assertions
-to catch pipeline failures, stream-consuming awk processors to handle
-SIGPIPE signals, and a dedicated pipe output scenario validating raw
-'perf inject -o -' stdout streams.
+Under the lock, if the slot no longer holds this command's response
+buffer, a completion was delivered. Use its status instead of failing.
 
-Note on kernel DSO normalization in the test script:
-The test script deliberately normalizes all kernel DSOs to a generic
-[kernel] tag before diffing, as obfuscating physical kernel addresses
-forces perf report to occasionally shift samples between individual
-modules and [kernel.kallsyms] due to the lack of valid host module
-boundary maps.
+To keep that check valid, never reuse a cookie slot that is still in
+use: __send_message() returns -EAGAIN and __send_message_no_waiter()
+drops the internal command.
 
-Note on ARM:
-Kernel-based ASLR test cases (test_kernel_aslr and test_kernel_report_aslr)
-are skipped on ARM architectures (aarch64 and arm*) to bypass high latency
-constraints (such as check_invariants() spending excessive execution time
-in maps__split_kallsyms() on debug builds) and symbolization inconsistencies.
+A slot stays in use only while its completion is outstanding. If that
+completion never arrives, the cause is a PCI error or firmware still
+processing the command, so there is no point in posting more commands.
+Continuing to return -EAGAIN until firmware completes the command in
+order is intended; otherwise recovery is initiated.
 
-Assisted-by: Antigravity:gemini-3.1-pro
-Signed-off-by: Ian Rogers <irogers@google.com>
-Tested-by: James Clark <james.clark@linaro.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Gabriel Marin <gmx@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 8e2287c5df74 ("perf test probe_vfs_getname: Fix missing debuginfo detection")
+An internal destroy_ah dropped for the same reason leaks the AH in
+firmware; this is accepted and the comment in
+bnxt_qplib_service_creq() is updated to say so.
+
+Fixes: 691eb7c6110f ("RDMA/bnxt_re: handle command completions after driver detect a timedout")
+Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
+Link: https://patch.msgid.link/20261028113404.33289-3-selvin.xavier@broadcom.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/inject_aslr.sh | 533 ++++++++++++++++++++++++++
- 1 file changed, 533 insertions(+)
- create mode 100755 tools/perf/tests/shell/inject_aslr.sh
+ drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 31 ++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/tools/perf/tests/shell/inject_aslr.sh b/tools/perf/tests/shell/inject_aslr.sh
-new file mode 100755
-index 0000000000000..c00461828ea79
---- /dev/null
-+++ b/tools/perf/tests/shell/inject_aslr.sh
-@@ -0,0 +1,533 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+# perf inject --aslr test
-+
-+set -e
-+set -o pipefail
-+
-+shelldir=$(dirname "$0")
-+# shellcheck source=lib/perf_has_symbol.sh
-+. "${shelldir}"/lib/perf_has_symbol.sh
-+
-+sym="noploop"
-+
-+skip_test_missing_symbol ${sym}
-+
-+# Create global temp directory
-+temp_dir=$(mktemp -d /tmp/perf-test-aslr.XXXXXXXXXX)
-+
-+prog="perf test -w noploop"
-+[ "$(uname -m)" = "s390x" ] && prog="$prog 3"
-+err=0
-+kprog="dd if=/dev/urandom of=/dev/null bs=1M count=50"
-+
-+cleanup() {
-+  local exit_code=${1:-$?}
-+  trap - EXIT TERM INT
-+  if [ "${exit_code}" -ne 0 ] || [ "${err}" -ne 0 ]; then
-+    echo "Test failed! Preserving temp directory: ${temp_dir}"
-+    return
-+  fi
-+  # Check if temp_dir is set and looks sane before removing
-+  if [[ "${temp_dir}" =~ ^/tmp/perf-test-aslr\. ]]; then
-+    rm -rf "${temp_dir}"
-+  fi
-+}
-+
-+trap_cleanup() {
-+  local exit_code=$?
-+  echo "Unexpected signal in ${FUNCNAME[1]}"
-+  cleanup ${exit_code}
-+  exit ${exit_code}
-+}
-+trap trap_cleanup EXIT TERM INT
-+
-+get_noploop_addr() {
-+  local file=$1
-+  perf script -i "$file" | awk '
-+    BEGIN { found=0 }
-+    {
-+      for (i=1; i<=NF; i++) {
-+        if ($i ~ /noploop\+/) {
-+          if (!found) {
-+            print $(i-1)
-+            found=1
-+          }
-+        }
-+      }
-+    }'
-+}
-+
-+test_basic_aslr() {
-+  echo "Test basic ASLR remapping"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.basic.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.basic.XXXXXX")
-+
-+  perf record -e task-clock:u -o "${data}" ${prog}
-+  perf inject -v --aslr -i "${data}" -o "${data2}"
-+
-+  orig_addr=$(get_noploop_addr "${data}")
-+  new_addr=$(get_noploop_addr "${data2}")
-+
-+  echo "Basic ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
-+
-+  if [ -z "$orig_addr" ]; then
-+    echo "Basic ASLR test [Failed - no noploop samples in original file]"
-+    err=1
-+  elif [ -z "$new_addr" ]; then
-+    echo "Basic ASLR test [Failed - could not find remapped address]"
-+    err=1
-+  elif [ "$orig_addr" = "$new_addr" ]; then
-+    echo "Basic ASLR test [Failed - addresses are not remapped]"
-+    err=1
-+  else
-+    echo "Basic ASLR test [Success]"
-+  fi
-+}
-+
-+test_pipe_aslr() {
-+  echo "Test pipe mode ASLR remapping"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.pipe.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.pipe.XXXXXX")
-+
-+  # Use tee to save the original pipe data for comparison
-+  perf record -e task-clock:u -o - ${prog} | tee "${data}" | perf inject --aslr -o "${data2}"
-+
-+  orig_addr=$(get_noploop_addr "${data}")
-+  new_addr=$(get_noploop_addr "${data2}")
-+
-+  echo "Pipe ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
-+
-+  if [ -z "$orig_addr" ]; then
-+    echo "Pipe ASLR test [Failed - no noploop samples in original file]"
-+    err=1
-+  elif [ -z "$new_addr" ]; then
-+    echo "Pipe ASLR test [Failed - could not find remapped address]"
-+    err=1
-+  elif [ "$orig_addr" = "$new_addr" ]; then
-+    echo "Pipe ASLR test [Failed - addresses are not remapped]"
-+    err=1
-+  else
-+    echo "Pipe ASLR test [Success]"
-+  fi
-+}
-+
-+test_callchain_aslr() {
-+  echo "Test Callchain ASLR remapping"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.callchain.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.callchain.XXXXXX")
-+
-+  perf record -g -e task-clock:u -o "${data}" ${prog}
-+  perf inject --aslr -i "${data}" -o "${data2}"
-+
-+  orig_addr=$(get_noploop_addr "${data}")
-+  new_addr=$(get_noploop_addr "${data2}")
-+
-+  echo "Callchain ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
-+
-+  if [ -z "$orig_addr" ]; then
-+    echo "Callchain ASLR test [Failed - no noploop samples in original file]"
-+    err=1
-+  elif [ -z "$new_addr" ]; then
-+    echo "Callchain ASLR test [Failed - could not find remapped address]"
-+    err=1
-+  elif [ "$orig_addr" = "$new_addr" ]; then
-+    echo "Callchain ASLR test [Failed - addresses are not remapped]"
-+    err=1
-+  else
-+    # Extract callchain addresses (indented lines starting with hex addresses)
-+    orig_callchain=$(perf script -i "${data}" | awk '/^[[:space:]]+[0-9a-f]+/ {print $1}')
-+    new_callchain=$(perf script -i "${data2}" | awk '/^[[:space:]]+[0-9a-f]+/ {print $1}')
-+
-+    if [ -z "$orig_callchain" ]; then
-+      echo "Callchain ASLR test [Failed - no callchain samples in original file]"
-+      err=1
-+    elif [ -z "$new_callchain" ]; then
-+      echo "Callchain ASLR test [Failed - callchain data was dropped]"
-+      err=1
-+    elif [ "$orig_callchain" = "$new_callchain" ]; then
-+      echo "Callchain ASLR test [Failed - callchain addresses were not remapped]"
-+      err=1
-+    else
-+      echo "Callchain ASLR test [Success]"
-+    fi
-+  fi
-+}
-+
-+test_report_aslr() {
-+  echo "Test perf report consistency"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.report.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.report.XXXXXX")
-+  local data_clean
-+  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
-+
-+  perf record -e task-clock:u -o "${data}" ${prog}
-+  # Use -b to inject build-ids and force ordered events processing in both
-+  perf inject -b -i "${data}" -o "${data_clean}"
-+  perf inject -v -b --aslr -i "${data}" -o "${data2}"
-+
-+  local report1="${temp_dir}/report1_basic"
-+  local report2="${temp_dir}/report2_basic"
-+  local report1_clean="${temp_dir}/report1_basic.clean"
-+  local report2_clean="${temp_dir}/report2_basic.clean"
-+  local diff_file="${temp_dir}/diff_basic"
-+
-+  perf report -i "${data_clean}" --stdio > "${report1}"
-+  perf report -i "${data2}" --stdio > "${report2}"
-+
-+  # Strip headers and compare lines with percentages
-+  grep '%' "${report1}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
-+  grep '%' "${report2}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
-+
-+  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
-+
-+  if [ ! -s "${report1_clean}" ]; then
-+    echo "Report ASLR test [Failed - no samples captured]"
-+    err=1
-+  elif [ -s "${diff_file}" ]; then
-+    echo "Report ASLR test [Failed - reports differ]"
-+    echo "Showing first 20 lines of diff:"
-+    head -n 20 "${diff_file}"
-+    err=1
-+  else
-+    echo "Report ASLR test [Success]"
-+  fi
-+}
-+
-+test_pipe_report_aslr() {
-+  echo "Test pipe mode perf report consistency"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.pipe_report.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.pipe_report.XXXXXX")
-+  local data_clean
-+  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
-+
-+  # Use tee to save the original pipe data, then process it with inject -b
-+  perf record -e task-clock:u -o - ${prog} | \
-+    tee "${data}" | \
-+    perf inject -b --aslr -o "${data2}"
-+  perf inject -b -i "${data}" -o "${data_clean}"
-+
-+  local report1="${temp_dir}/report1_pipe"
-+  local report2="${temp_dir}/report2_pipe"
-+  local report1_clean="${temp_dir}/report1_pipe.clean"
-+  local report2_clean="${temp_dir}/report2_pipe.clean"
-+  local diff_file="${temp_dir}/diff_pipe"
-+
-+  perf report -i "${data_clean}" --stdio > "${report1}"
-+  perf report -i "${data2}" --stdio > "${report2}"
-+
-+  # Strip headers and compare lines with percentages
-+  grep '%' "${report1}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
-+  grep '%' "${report2}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
-+
-+  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
-+
-+  if [ ! -s "${report1_clean}" ]; then
-+    echo "Pipe Report ASLR test [Failed - no samples captured]"
-+    err=1
-+  elif [ -s "${diff_file}" ]; then
-+    echo "Pipe Report ASLR test [Failed - reports differ]"
-+    echo "Showing first 20 lines of diff:"
-+    head -n 20 "${diff_file}"
-+    err=1
-+  else
-+    echo "Pipe Report ASLR test [Success]"
-+  fi
-+}
-+
-+test_pipe_out_report_aslr() {
-+  echo "Test pipe output mode perf report consistency"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.pipe_out_report.XXXXXX")
-+  local data_clean
-+  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
-+
-+  perf record -e task-clock:u -o "${data}" ${prog}
-+  perf inject -b -i "${data}" -o "${data_clean}"
-+
-+  local report1="${temp_dir}/report1_pipe_out"
-+  local report2="${temp_dir}/report2_pipe_out"
-+  local report1_clean="${temp_dir}/report1_pipe_out.clean"
-+  local report2_clean="${temp_dir}/report2_pipe_out.clean"
-+  local diff_file="${temp_dir}/diff_pipe_out"
-+
-+  perf report -i "${data_clean}" --stdio > "${report1}"
-+  perf inject -b --aslr -i "${data}" -o - | perf report -i - --stdio > "${report2}"
-+
-+  # Strip headers and compare lines with percentages
-+  grep '%' "${report1}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report1_clean}" || true
-+  grep '%' "${report2}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | sort > "${report2_clean}" || true
-+
-+  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
-+
-+  if [ ! -s "${report1_clean}" ]; then
-+    echo "Pipe Output Report ASLR test [Failed - no samples captured]"
-+    err=1
-+  elif [ -s "${diff_file}" ]; then
-+    echo "Pipe Output Report ASLR test [Failed - reports differ]"
-+    echo "Showing first 20 lines of diff:"
-+    head -n 20 "${diff_file}"
-+    err=1
-+  else
-+    echo "Pipe Output Report ASLR test [Success]"
-+  fi
-+}
-+
-+test_dropped_samples() {
-+  echo "Test dropped samples (phys-data)"
-+  local data
-+  data=$(mktemp "${temp_dir}/perf.data.dropped.XXXXXX")
-+  local data2
-+  data2=$(mktemp "${temp_dir}/perf.data2.dropped.XXXXXX")
-+
-+  # Check if --phys-data is supported by recording a short run
-+  if ! perf record -e task-clock:u --phys-data -o "${data}" -- sleep 0.1 > /dev/null 2>&1; then
-+    echo "Skipping dropped samples test as --phys-data is not supported"
-+    return
-+  fi
-+
-+  perf record -e task-clock:u --phys-data -o "${data}" ${prog}
-+  perf inject --aslr -i "${data}" -o "${data2}"
-+
-+  # Verify that the original file actually contained samples!
-+  orig_samples=$(perf script -i "${data}" | wc -l)
-+  if [ "$orig_samples" -eq 0 ]; then
-+    echo "Dropped samples test [Failed - no samples in original file]"
-+    err=1
-+  else
-+    # Verify that samples are dropped.
-+    samples_count=$(perf script -i "${data2}" | wc -l)
-+
-+    if [ "$samples_count" -gt 0 ]; then
-+      echo "Dropped samples test [Failed - samples were not dropped]"
-+      err=1
-+    else
-+      echo "Dropped samples test [Success]"
-+    fi
-+  fi
-+}
-+
-+test_kernel_aslr() {
-+  echo "Test kernel ASLR remapping"
-+  local kdata
-+  kdata=$(mktemp "${temp_dir}/perf.data.kernel.XXXXXX")
-+  local kdata2
-+  kdata2=$(mktemp "${temp_dir}/perf.data2.kernel.XXXXXX")
-+  local log_file
-+  log_file=$(mktemp "${temp_dir}/kernel_record.log.XXXXXX")
-+
-+  # Try to record kernel samples
-+  if ! perf record -e task-clock:k -o "${kdata}" ${kprog} > "${log_file}" 2>&1; then
-+    echo "Skipping kernel ASLR test as recording failed (maybe no permissions)"
-+    return
-+  fi
-+
-+  # Check for warning about kernel map restriction
-+  if grep -q "Couldn't record kernel reference relocation symbol" "${log_file}"; then
-+    echo "Skipping kernel ASLR test as kernel map could not be recorded (permissions restricted)"
-+    return
-+  fi
-+
-+  perf inject -v --aslr -i "${kdata}" -o "${kdata2}"
-+
-+  # Check if kernel addresses are remapped.
-+  # Find the field that ends with :k: (the event name) and take the next field!
-+  orig_addr=$(perf script -i "${kdata}" | awk '
-+    BEGIN { found=0 }
-+    {
-+      for (i=1; i<NF; i++) {
-+        if ($i ~ /:[k]+:?$/) {
-+          if (!found) {
-+            print $(i+1)
-+            found=1
-+          }
-+        }
-+      }
-+    }')
-+  new_addr=$(perf script -i "${kdata2}" | awk '
-+    BEGIN { found=0 }
-+    {
-+      for (i=1; i<NF; i++) {
-+        if ($i ~ /:[k]+:?$/) {
-+          if (!found) {
-+            print $(i+1)
-+            found=1
-+          }
-+        }
-+      }
-+    }')
-+
-+  echo "Kernel ASLR: orig_addr=$orig_addr, new_addr=$new_addr"
-+
-+  if [ -z "$orig_addr" ]; then
-+    echo "Kernel ASLR test [Failed - no kernel samples in original file]"
-+    err=1
-+  elif [ -z "$new_addr" ]; then
-+    echo "Kernel ASLR test [Failed - could not find remapped address]"
-+    err=1
-+  elif [ "$orig_addr" = "$new_addr" ]; then
-+    echo "Kernel ASLR test [Failed - addresses are not remapped]"
-+    err=1
-+  else
-+    echo "Kernel ASLR test [Success]"
-+  fi
-+}
-+
-+test_kernel_report_aslr() {
-+  echo "Test kernel perf report consistency"
-+  local kdata
-+  kdata=$(mktemp "${temp_dir}/perf.data.kernel_report.XXXXXX")
-+  local kdata2
-+  kdata2=$(mktemp "${temp_dir}/perf.data2.kernel_report.XXXXXX")
-+  local data_clean
-+  data_clean=$(mktemp "${temp_dir}/perf.data.clean.XXXXXX")
-+  local log_file
-+  log_file=$(mktemp "${temp_dir}/kernel_report_record.log.XXXXXX")
-+
-+  # Try to record kernel samples
-+  if ! perf record -e task-clock:k -o "${kdata}" ${kprog} > "${log_file}" 2>&1; then
-+    echo "Skipping kernel report test as recording failed (maybe no permissions)"
-+    return
-+  fi
-+
-+  # Check for warning about kernel map restriction
-+  if grep -q "Couldn't record kernel reference relocation symbol" "${log_file}"; then
-+    echo "Skipping kernel report test as kernel map could not be recorded (permissions restricted)"
-+    return
-+  fi
-+
-+  # Use -b to inject build-ids and force ordered events processing in both
-+  perf inject -b -i "${kdata}" -o "${data_clean}"
-+  perf inject -v -b --aslr -i "${kdata}" -o "${kdata2}"
-+
-+  local report1="${temp_dir}/report_kernel1"
-+  local report2="${temp_dir}/report_kernel2"
-+  local report1_clean="${temp_dir}/report_kernel1.clean"
-+  local report2_clean="${temp_dir}/report_kernel2.clean"
-+
-+  perf report -i "${data_clean}" --stdio > "${report1}"
-+  perf report -i "${kdata2}" --stdio > "${report2}"
-+
-+  # Strip headers and compare lines with percentages
-+  grep '%' "${report1}" | grep -v '^#' > "${report1_clean}" || true
-+  grep '%' "${report2}" | grep -v '^#' > "${report2_clean}" || true
-+
-+  # Normalize kernel DSOs and addresses in clean reports
-+  # This allows kernel modules to be either a module or kernel.kallsyms
-+  local report1_norm="${temp_dir}/report_kernel1.norm"
-+  local report2_norm="${temp_dir}/report_kernel2.norm"
-+  local diff_file="${temp_dir}/diff_kernel"
-+
-+  grep -v -E '0x[0-9a-f]{8,}|0000000000000000' "${report1_clean}" | \
-+    awk '{gsub(/\[[a-zA-Z0-9_.-]{2,}\](\.[a-zA-Z0-9_]+)?/, "[kernel]", $0); print}' | \
-+    sort > "${report1_norm}" || true
-+  grep -v -E '0x[0-9a-f]{8,}|0000000000000000' "${report2_clean}" | \
-+    awk '{gsub(/\[[a-zA-Z0-9_.-]{2,}\](\.[a-zA-Z0-9_]+)?/, "[kernel]", $0); print}' | \
-+    sort > "${report2_norm}" || true
-+
-+  diff -u -w "${report1_norm}" "${report2_norm}" > "${diff_file}" || true
-+
-+  if [ ! -s "${report1_norm}" ]; then
-+    echo "Kernel Report ASLR test [Failed - no samples captured]"
-+    err=1
-+  elif [ -s "${diff_file}" ]; then
-+    echo "Kernel Report ASLR test [Failed - reports differ]"
-+    echo "Showing first 20 lines of diff:"
-+    head -n 20 "${diff_file}"
-+    err=1
-+  else
-+    echo "Kernel Report ASLR test [Success]"
-+  fi
-+}
-+
-+test_regs_stripping() {
-+  echo "Test user register stripping"
-+  local rdata="${temp_dir}/perf.data.regs"
-+  local rdata2="${temp_dir}/perf.data.regs.injected"
-+  local rdata_clean="${temp_dir}/perf.data.regs.clean"
-+
-+  if ! perf record -e cycles:u --user-regs -o "${rdata}" ${prog} > /dev/null 2>&1; then
-+    echo "Skipping user registers test as recording failed (unsupported flag/platform)"
-+    return
-+  fi
-+
-+  perf inject -b -i "${rdata}" -o "${rdata_clean}"
-+  perf inject -v -b --aslr -i "${rdata}" -o "${rdata2}"
-+
-+  local report1="${temp_dir}/report_regs1"
-+  local report2="${temp_dir}/report_regs2"
-+  local report1_clean="${temp_dir}/report_regs1.clean"
-+  local report2_clean="${temp_dir}/report_regs2.clean"
-+  local diff_file="${temp_dir}/diff_regs"
-+
-+  perf report -i "${rdata_clean}" --stdio > "${report1}" 2>/dev/null || true
-+  perf report -i "${rdata2}" --stdio > "${report2}" 2>/dev/null || true
-+
-+  grep '%' "${report1}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | \
-+    sort > "${report1_clean}" || true
-+  grep '%' "${report2}" | grep -v '^#' | \
-+    grep -v -E '0x[0-9a-f]{8,}|0000000000000000' | \
-+    sort > "${report2_clean}" || true
-+
-+  diff -u -w "${report1_clean}" "${report2_clean}" > "${diff_file}" || true
-+
-+  if [ ! -s "${report1_clean}" ]; then
-+    echo "User registers stripping test [Failed - profile trace starved/empty]"
-+    err=1
-+    return
-+  elif [ -s "${diff_file}" ]; then
-+    echo "User registers stripping test [Failed - report parsing differs]"
-+    echo "Showing first 20 lines of diff:"
-+    head -n 20 "${diff_file}"
-+    err=1
-+    return
-+  fi
-+
-+  local script_dump="${temp_dir}/script_regs_dump"
-+  perf script -D -i "${rdata2}" > "${script_dump}" 2>/dev/null || true
-+  if grep -q "user regs:" "${script_dump}"; then
-+    echo "User registers stripping test [Failed - register dumps still present]"
-+    err=1
-+  else
-+    echo "User registers stripping test [Success]"
-+  fi
-+}
-+
-+test_basic_aslr
-+test_pipe_aslr
-+test_callchain_aslr
-+test_report_aslr
-+test_pipe_report_aslr
-+test_pipe_out_report_aslr
-+test_dropped_samples
-+case "$(uname -m)" in
-+  aarch64*|arm*)
-+    echo "Skipping kernel ASLR tests on ARM"
-+    ;;
-+  *)
-+    test_kernel_aslr
-+    test_kernel_report_aslr
-+    ;;
-+esac
-+
-+test_regs_stripping
-+
-+cleanup ${err}
-+exit $err
+diff --git a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
+index 2d1ff4b7e408b..c1d38f69ccc90 100644
+--- a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
++++ b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
+@@ -223,7 +223,7 @@ static int __block_for_resp(struct bnxt_qplib_rcfw *rcfw, u16 cookie)
+  * Current design of this function is -
+  * user must hold the completion queue hwq->lock.
+  * user must have used existing completion and free the resources.
+- * this function will not check queue full condition.
++ * the command is dropped if the cookie slot is in use or the queue is full.
+  * this function will explicitly set is_waiter_alive=false.
+  * current use case is - send destroy_ah if create_ah is return
+  * after waiter of create_ah is lost. It can be extended for other
+@@ -245,9 +245,17 @@ static void __send_message_no_waiter(struct bnxt_qplib_rcfw *rcfw,
+ 	u8 *preq;
+ 
+ 	cookie = cmdq->seq_num & RCFW_MAX_COOKIE_VALUE;
+-	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
+ 	crsqe = &rcfw->crsqe_tbl[cookie];
+ 
++	if (crsqe->is_in_used ||
++	    bnxt_qplib_get_cmd_slots(msg->req) >= HWQ_FREE_SLOTS(hwq)) {
++		dev_warn_ratelimited(&rcfw->pdev->dev,
++				     "CMDQ cookie %#x busy or CMDQ full, dropping internal command\n",
++				     cookie);
++		return;
++	}
++	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
++
+ 	/* Set cmd_size in terms of 16B slots in req. */
+ 	bsize = bnxt_qplib_set_cmd_slots(msg->req);
+ 	/* GET_CMD_SIZE would return number of slots in either case of tlv
+@@ -314,6 +322,12 @@ static int __send_message(struct bnxt_qplib_rcfw *rcfw,
+ 		spin_unlock_bh(&hwq->lock);
+ 		return -EAGAIN;
+ 	}
++	if (crsqe->is_in_used) {
++		dev_info_ratelimited(&pdev->dev,
++				     "CMDQ cookie %#x still in use\n", cookie);
++		spin_unlock_bh(&hwq->lock);
++		return -EAGAIN;
++	}
+ 	if (msg->block)
+ 		cookie |= RCFW_CMD_IS_BLOCKING;
+ 	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
+@@ -520,6 +534,11 @@ static int __bnxt_qplib_rcfw_send_message(struct bnxt_qplib_rcfw *rcfw,
+ 		pending = true;
+ 		crsqe->is_waiter_alive = false;
+ 		crsqe->resp = NULL;
++	} else if (rc) {
++		/* The completion was processed after the wait gave up but
++		 * before the lock was taken. The response is valid.
++		 */
++		rc = 0;
+ 	}
+ 	if (rc == -ENODEV)
+ 		set_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
+@@ -726,9 +745,11 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
+ 		 * so let's destroy the same address vector since it is
+ 		 * no more used in stack. We don't care about completion
+ 		 * in __send_message_no_waiter.
+-		 * If destroy_ah is failued by firmware, there will be AH
+-		 * resource leak and relatively not critical +  unlikely
+-		 * scenario. Current design is not to handle such case.
++		 * If destroy_ah is failed by firmware, or is dropped locally
++		 * because the cookie slot is in use or the CMDQ is full,
++		 * there will be AH resource leak and relatively not
++		 * critical + unlikely scenario. Current design is not to
++		 * handle such case.
+ 		 */
+ 		if (!is_waiter_alive && !qp_event->status &&
+ 		    qp_event->event == CREQ_QP_EVENT_EVENT_CREATE_AH)
 -- 
 2.53.0
 
