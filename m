@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443893;
-	b=j/OWLB8sUhnbbA7uJTPpu00lh924W6l4GMjMaNUXqJXQ+omcL3mU2ryHtO16l0TTaytw
-	 bShJd4LyP5vx7c9N6Ywnzttc9fIkMzQSeoXPaJYLKduFybY/zqalRoM+QPKQmOoYkE/bb
-	 wZqnRILoWW+88iKF6fvZoJTtvNwDvm+4jbNhh7sQ3TGNX3434TBJTTSj/O7GO84Zxrzan
-	 Wd+CIvmD/BcMiFsXconbxEtMo/41AlnvpcZRIqcV2GpJCliV0WBL+/0zcHZ9rXNMjvCzX
-	 VA/OOgRQYHR1Q1yGpcVggG7cTEYVbsCXhvXP9KYORw6DlX5YbVc/rjubXd9Iymhavyg==
+	t=1797443896;
+	b=RkCCRZxS5Ggth1wdkvMTLK25bkPX38iV9Pxg7jD57K+scmmhckuEvOK/479LJQBaj2hi
+	 GA17zHwqTKAW6osrJRJtfABQMbW6kLxkYHtUBxWoXdbLbg9HZcuO/05+R1xSzoAYuSAYP
+	 SnBauQYpDS3geyP2Wq7Stj9P+nqfHNYzP1N0O0DtDdsEEWvEjpgHlMy3YFL6wR1m6IS2Y
+	 G/BChk3kf9ywrhECFfPvUfBdWnnZ2M6SzsICItxy60QxplJZISuh/Db4dnrZzbfWv3h9a
+	 6p7t6WFwWRz5YgwJergPKjy2E+8lh2jf29GhuORcijRXuDXMcrAjkw3jqg4hffzE7rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vRPOECrBMPt7yzTyjJciTwc0tNFLM+87IIDnATq0g20=;
-	b=YQe28A8yOUb4p8irZ2vCMb/PfeBYPHqWU9bi6aKtv6GGZV/EC6dKgLjJb4s5xky/S44r
-	 cj3ZnmKIskMz/6yQuyx/m6knu8WciSrmOZYh9jp9vaKk0lv4OAZG8RR5dIfn2Zr03LAvz
-	 LnqfmaY+HpV/jJftZ+iUq8X/J78JQRg7+z3TM3Tsyx1kPyRq+mOLYRMOcUXj0Y65tWPsf
-	 UYNxiBRHJVsWH7l3kr0UJdWkjuTClJ5HvnPyAuOm2SK6AXFDYyLvyZGoQXSkkfCy9xJkJ
-	 /z4+NOGBf0GddeXEe9bwIWdNMOSst9cl3Ji06Mg13Za0aoSIV3G3dCsvRKkYBBcYgbw==
+	bh=m8BHcFLdAZukTrXXNFuImIacEQuXZP40tc8gdy4Krzo=;
+	b=t+TJx9oUZDFppJMeKf8n7X0pbSUdUfTdToo/wUjkqpjxaSgjs0pKL5p7szr7mooYKMW2
+	 XKEv/joX38cZ6GyHMqUFF3enjZMWA34DY6a/3GSdSF6kgZr1P+67rsKyceD/VQ+X6iz5b
+	 nB14K+xGT8dRLlieSzNbFxHgzynkYEp0fgoNElK1uU/9eYWpWt5FzJT3V53JHRKTaeZYW
+	 IfrebubolhLwdEcpB68EGnD5KexRPWs+iyVp2vgHY38K+f1uUjT0hdgO3wLw63mkjaHIW
+	 jLhoQEgFftJ93yP7Xk0hPWHW8mNPd7HPhhlqFYapzRMjSmQTMtLQxKqaqhN8BG0Nt6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2uEJr1aK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wBEusnTF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33EBC606A33A;
-	Wed, 16 Dec 2026 17:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCA9606A32E;
+	Wed, 16 Dec 2026 17:58:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2uEJr1aK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D3E1F01562;
-	Wed, 16 Dec 2026 17:58:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wBEusnTF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D51C1F00936;
+	Wed, 16 Dec 2026 17:58:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443893;
-	bh=vRPOECrBMPt7yzTyjJciTwc0tNFLM+87IIDnATq0g20=;
+	s=korg; t=1797443895;
+	bh=m8BHcFLdAZukTrXXNFuImIacEQuXZP40tc8gdy4Krzo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2uEJr1aKd9zIk0qpRAD2R6UGyoaQvfnQZJAYcOQwvVKKvhOz/bes9WZ64V6JFSx13
-	 oIUlA4IAxV2y4GRKBQPe77lP41lwPcStHoSfNmuOeKYMOW90B8gDD67mp9T0IBuWrD
-	 gkCWXQ74J9/DeJcm7nGVARL7S+i7bDsKR95t3JD4=
+	b=wBEusnTFQXJOKRJ/97184fT5ftSAm6SbC1amzPxteYmxzC6bIo0M+oAudUdMNfPuP
+	 tMVE4PrWv85bBBzcW+QFgZZbgfm/7sVjFVV6kPqLXHOvZnrCvBI7LmC3MSUzeCTaBa
+	 iXUls1EXB9xaM9dW48RVMInM7gn6DniaitnEnbQ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Pooyan Azad <pooyan.azadparvar@gmail.com>,
+	Fil Dunsky <filipp.dunsky@gmail.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.6 548/631] Input: raydium_i2c_ts - validate report parameters
-Date: Wed, 16 Dec 2026 15:52:04 +0100
-Message-ID: <20261216145308.764819024@linuxfoundation.org>
+Subject: [PATCH 6.6 549/631] Input: sx8654 - use the SX8650 soft-reset register
+Date: Wed, 16 Dec 2026 15:52:05 +0100
+Message-ID: <20261216145308.790974487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,95 +67,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pooyan Azad <pooyan.azadparvar@gmail.com>
+From: Fil Dunsky <filipp.dunsky@gmail.com>
 
-commit 47d15cbc6b0d602f237108e415f15e57640fb7c7 upstream.
+commit 13e10d228c7122566fdac340b0e2dbf6530373a2 upstream.
 
-The controller supplies packet and per-contact sizes used to allocate and
-parse touch reports. The driver trusts these values without validation.
+The SX8650 register map uses five address bits and places soft reset at
+0x1f. Sending the SX8654 address 0x3f also changes the command bits, so
+it does not reset an SX8650.
 
-A packet size smaller than the two-byte checksum makes report_size wrap,
-allowing the IRQ handler to read beyond the report buffer. A zero or
-undersized contact size can cause a divide by zero or make the contact
-parser read beyond a record.
+Select the soft-reset register from the chip data, retaining 0x3f for
+the SX8654/SX8655/SX8656 variants. Hardware reset through NRST is
+unchanged.
 
-Validate both sizes before publishing them, and reject reports that
-describe more contacts than the input device has slots. Return main
-firmware query errors from initialization as well; otherwise rejecting
-invalid parameters would not stop probe or firmware update.
+On Almond+, programming CTRL2 to 5 and writing 0xde to 0x3f leaves CTRL2
+at 5. Writing 0xde to 0x1f restores its reset value of 0. Both I2C
+writes acknowledge, so checking only the write return value misses the
+failure.
 
-Fixes: 48a2b783483b ("Input: add Raydium I2C touchscreen driver")
+Fixes: 43df039c6d92 ("Input: sx8654 - add sx8650 support")
 Cc: stable@vger.kernel.org
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
-Link: https://patch.msgid.link/26ac42dd18a98c4928cbe7f6b6adb4b396be4c8e.1790612085.git.pooyan.azadparvar@gmail.com
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Link: https://patch.msgid.link/20261123-b4-sx8650-fixes-v1-1-b82a881b971d@gmail.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/touchscreen/raydium_i2c_ts.c |   18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/input/touchscreen/sx8654.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/input/touchscreen/raydium_i2c_ts.c
-+++ b/drivers/input/touchscreen/raydium_i2c_ts.c
-@@ -21,6 +21,7 @@
- #include <linux/interrupt.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/overflow.h>
- #include <linux/pm_wakeirq.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-@@ -64,6 +65,7 @@
- #define RM_CONTACT_PRESSURE_POS	5
- #define RM_CONTACT_WIDTH_X_POS	6
- #define RM_CONTACT_WIDTH_Y_POS	7
-+#define RM_MIN_CONTACT_SIZE	(RM_CONTACT_WIDTH_Y_POS + 1)
+--- a/drivers/input/touchscreen/sx8654.c
++++ b/drivers/input/touchscreen/sx8654.c
+@@ -42,6 +42,7 @@
+ #define I2C_REG_IRQMASK			0x22
+ #define I2C_REG_IRQSRC			0x23
+ #define I2C_REG_SOFTRESET		0x3f
++#define I2C_REG_SX8650_SOFTRESET		0x1f
  
- /* Bootloader relative info */
- #define RM_BL_WRT_CMD_SIZE	3	/* bl flash wrt cmd size */
-@@ -335,6 +337,7 @@ static int raydium_i2c_query_ts_info(str
- 	struct i2c_client *client = ts->client;
- 	struct raydium_data_info data_info;
- 	__le32 query_bank_addr;
-+	u8 report_size;
+ #define I2C_REG_SX8650_STAT		0x05
+ #define SX8650_STAT_CONVIRQ		BIT(7)
+@@ -86,6 +87,7 @@
+ #define CH_Y				0x01
  
- 	int error, retry_cnt;
- 
-@@ -344,6 +347,17 @@ static int raydium_i2c_query_ts_info(str
- 		if (error)
- 			continue;
- 
-+		if (check_sub_overflow(data_info.pkg_size, RM_PACKET_CRC_SIZE,
-+				       &report_size) ||
-+		    data_info.tp_info_size < RM_MIN_CONTACT_SIZE ||
-+		    data_info.tp_info_size > report_size ||
-+		    report_size / data_info.tp_info_size > RM_MAX_TOUCH_NUM) {
-+			dev_err(&client->dev,
-+				"invalid report sizes: packet=%u contact=%u\n",
-+				data_info.pkg_size, data_info.tp_info_size);
-+			return -EINVAL;
-+		}
-+
- 		/*
- 		 * Warn user if we already allocated memory for reports and
- 		 * then the size changed (due to firmware update?) and keep
-@@ -355,7 +369,7 @@ static int raydium_i2c_query_ts_info(str
- 				 ts->pkg_size, data_info.pkg_size);
- 		} else {
- 			ts->pkg_size = data_info.pkg_size;
--			ts->report_size = ts->pkg_size - RM_PACKET_CRC_SIZE;
-+			ts->report_size = report_size;
- 		}
- 
- 		ts->contact_size = data_info.tp_info_size;
-@@ -431,7 +445,7 @@ static int raydium_i2c_initialize(struct
- 	if (ts->boot_mode == RAYDIUM_TS_BLDR)
- 		raydium_i2c_query_ts_bootloader_info(ts);
- 	else
--		raydium_i2c_query_ts_info(ts);
-+		error = raydium_i2c_query_ts_info(ts);
- 
- 	return error;
+ struct sx865x_data {
++	u8 reg_softreset;
+ 	u8 cmd_manual;
+ 	u8 chan_mask;
+ 	bool has_irq_penrelease;
+@@ -247,7 +249,8 @@ static int sx8654_reset(struct sx8654 *t
+ 		gpiod_set_value_cansleep(ts->gpio_reset, 0);
+ 	} else {
+ 		dev_dbg(&ts->client->dev, "NRST unavailable, try softreset\n");
+-		err = i2c_smbus_write_byte_data(ts->client, I2C_REG_SOFTRESET,
++		err = i2c_smbus_write_byte_data(ts->client,
++						ts->data->reg_softreset,
+ 						SOFTRESET_VALUE);
+ 		if (err)
+ 			return err;
+@@ -416,6 +419,7 @@ static int sx8654_probe(struct i2c_clien
  }
+ 
+ static const struct sx865x_data sx8650_data = {
++	.reg_softreset		= I2C_REG_SX8650_SOFTRESET,
+ 	.cmd_manual		= 0xb0,
+ 	.has_irq_penrelease	= false,
+ 	.has_reg_irqmask	= false,
+@@ -424,6 +428,7 @@ static const struct sx865x_data sx8650_d
+ };
+ 
+ static const struct sx865x_data sx8654_data = {
++	.reg_softreset		= I2C_REG_SOFTRESET,
+ 	.cmd_manual		= 0xc0,
+ 	.has_irq_penrelease	= true,
+ 	.has_reg_irqmask	= true,
 
 
