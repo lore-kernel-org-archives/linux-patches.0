@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436226;
-	b=CoEtdHTkvT71QKIuqOBDNT/cRov4VySF/ogpumYa/dyobOBPq14NhmF6cWFIBrds82eG
-	 Fvf9ZKQO9GibRaReFAEOGFNpcpcc9ZtsoLNbcDlrl3qB4HxNtOMXURxtDzKValWQZ0cG8
-	 YsI6rFBRZ0GoXH6TgpNwsDPnzaZ7aa+hd6l5uKq73/LvtiwwgT8k2PI3x7NukWz2upIQp
-	 6XxY7oncx2gVbW1nYiLZNqx78Zl0UARuKMSQYM/DuVW3sQiVBoajBM9Gh+FvRphNWxTlW
-	 ffzOxNB98x2AssDiNRZaN9fOBngzmX80irysiHN1M4ql54f9h8u73DvnfyUShycgLTw==
+	t=1797436229;
+	b=PCHOMuLOlfK/kc6ww6YOnzZUNReb4vUxp7bgCIHhAtqs1YaturBT72Y5Omr67xcQGlIx
+	 aNaHAHAQ+K5e66xfOiZFXctfyO8d+NaeW14vyL7vOc40H2iVJouIrsG5iXJWNhvlJ61/S
+	 e9W8hx3DF4OBVHMJYWNO3Hpu5SoJMOQdUXrtRFFNzZma9ftvRWFkdUUR/sbpp/5ZtZfoL
+	 5W9Dm2vYfKfMx6pLgQYewo/RPTCDKUV7uZsV8qKSZDcOS8XURkNbVK9duFSJsLVnWkj2z
+	 LoCh2RWAsWkOhCUei3OFZrqZgSwER7fvyMkukPu7Z3bz6d7eGBEZl5hjcHQeJOq+xQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vMT5cVk8SxDXYZwCj7DT+wKXTmdXWmyEkflY1oQeMv8=;
-	b=QXuQwLq5ahBRd5wUn1SIj6VYv43zxoBFVTgl0tkd1ng7Z7SxNGgcC7dzJYXrawsvMZ0O
-	 Xa15BPVR1IQ9ptLb2iiz3yws34OXrVnHb2uTN4RQJBCFEhSQljD48/JBYvMnFhCmQArh/
-	 ZELlIv7KUurS0Ydg5psFgzQYNRMCM5lKCeNgWdpYl0RaWVFIuAZ0k6nXm7YcH9SipiUpu
-	 gu/pUbyb4JLL4c5nHCw0iOsJTbsPOLTvqxtvDb4A+PAim3654y66mERozwBEv78EgHFXg
-	 Ula0F/xWIQ/IHXobzh9P1uDrupR+aJrX/7Hnp/G/kvCsNBVHwwNZ0kA8s1C33Ahs62Q==
+	bh=2PfQ1gMFedG035BbPBCcOeS08HgGg6KGFnuouh5Vnps=;
+	b=g7+8rHLAgPXknD7b3gj1GkkUGWTn7whm2SKHyiGo0P05N3F1ztcgAx9lUT4G7vbFowUe
+	 9L9neiq7IsqbShCTWQFfv2t1LCcCiTtxDzY575HUiukN+Pv0BqTVj5GgCUoYCwXr8/Lib
+	 N2QswAjUbqY2509TrHXyVfsY9nxrAUvWgi4efO3uD3xwnlxKX+ICVnl1KtEcRSISAUuOb
+	 GYqCd11Qkmi67m3lfp8ORYbHUZrgC2RPPCHZpCkPrWTzpo/iBC47TkLcYu+X3L8Sh+QdJ
+	 ROUUMyIqY4ERz6bVZBSyQxwrUFXlD5ZdVBpP1LX1FYNqVc+hAD1jD1ZX0BUm7XJtGCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXzw3iUQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fneDyzzx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7BD606A68C;
-	Wed, 16 Dec 2026 15:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8AB606A6A7;
+	Wed, 16 Dec 2026 15:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXzw3iUQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6501F0157E;
-	Wed, 16 Dec 2026 15:50:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fneDyzzx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C22251F00936;
+	Wed, 16 Dec 2026 15:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436226;
-	bh=vMT5cVk8SxDXYZwCj7DT+wKXTmdXWmyEkflY1oQeMv8=;
+	s=korg; t=1797436229;
+	bh=2PfQ1gMFedG035BbPBCcOeS08HgGg6KGFnuouh5Vnps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AXzw3iUQRZv6WZ5BGWsPN73AVJnsMyXr5IAzBX10icz3iqm4FL6ykv3DlL/PS06mu
-	 3pk8Am33CxsEMfJk283E/2zxNQMyLurMs38attJG0OQricj9Gb91aO7ZqVPvt7XRrB
-	 U9dOBz0SFfzBQUDn4DswhCWM2YoCYMQKoHhYQLJY=
+	b=fneDyzzx+tTrf/86KfXyc9sOiht8mAuI1tEOqJdfA/OQezF+WjBi38PZn5uLP/87C
+	 Ee9Os4hsai7vlmHJYG/4tGrWA8zPet7SSXL0maoKQnHCoqeLmZbsyaVLsG3i38MLNY
+	 00vstRk+PlsHb1MKAhZGFZhiFgF9T2KiBpWf4iOU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luo Yifan <luoyifan@cmss.chinamobile.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>
-Subject: [PATCH 7.3 0979/1124] wifi: nxpwifi: validate TID in ADDBA and DELBA command responses
-Date: Wed, 16 Dec 2026 15:52:00 +0100
-Message-ID: <20261216145407.326076647@linuxfoundation.org>
+	James Hilliard <james.hilliard1@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 7.3 0944/1124] nvmem: layouts: onie-tlv: check both field header and value bounds
+Date: Wed, 16 Dec 2026 15:51:25 +0100
+Message-ID: <20261216145406.457274927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,76 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luo Yifan <luoyifan@cmss.chinamobile.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-commit 7433b6cc9afcd26fb2211a837f977770efdf9033 upstream.
+commit 9ebb9064ed8d9532e0f47d2799e6b89c7f2874d7 upstream.
 
-The TID field in ADDBA and DELBA management frames is four bits wide, so a
-peer can put any value in the range 0-15 in it.  The firmware forwards the
-parsed frames to the driver as command responses and events, and
-nxpwifi_ret_11n_delba(), nxpwifi_ret_11n_addba_req() and
-nxpwifi_11n_delete_ba_stream() use that TID without validating it.
+The table CRC does not validate individual field lengths. The field
+iterator can read a two-byte header when only one byte remains. Its
+value length check also counts the header as available space and can
+publish a cell extending beyond the table.
 
-The TID is then used to index arrays that only have MAX_NUM_TID (8)
-entries: rx_reorder_tbl_ptr[], rx_reorder_tbl_lock[],
-tx_ba_stream_tbl_ptr[], tx_ba_stream_tbl_lock[] and aggr_prio_tbl[].  A
-TID in the range 8-15 therefore reads or writes past the end of these
-arrays.  In particular, nxpwifi_del_ba_tbl() takes a spinlock at
-priv->tx_ba_stream_tbl_lock[tid] and nxpwifi_get_ba_tbl() walks a list at
-priv->tx_ba_stream_tbl_ptr[tid], so a peer can make the driver operate on
-unrelated memory.
+Check the remaining space before reading the header and exclude the
+header from the space available for the value. Stop at the first
+truncated field, keeping any complete cells already registered.
 
-Reject out-of-range TIDs at the entry of the three handlers.  This covers
-the DELBA response, the ADDBA response and the DELBA event paths; the RX
-reorder data path has its own checks.
-
-Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
+Fixes: d3c0d12f6474 ("nvmem: layouts: onie-tlv: Add new layout driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Luo Yifan <luoyifan@cmss.chinamobile.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-2-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/nxp/nxpwifi/11n.c |   16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/nvmem/layouts/onie-tlv.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/net/wireless/nxp/nxpwifi/11n.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/11n.c
-@@ -99,6 +99,12 @@ int nxpwifi_ret_11n_delba(struct nxpwifi
- 	u16 del_ba_param_set = le16_to_cpu(del_ba->del_ba_param_set);
+--- a/drivers/nvmem/layouts/onie-tlv.c
++++ b/drivers/nvmem/layouts/onie-tlv.c
+@@ -110,8 +110,15 @@ static int onie_tlv_add_cells(struct dev
+ 		return -ENOENT;
  
- 	tid = del_ba_param_set >> DELBA_TID_POS;
-+	if (tid >= MAX_NUM_TID) {
-+		nxpwifi_dbg(priv->adapter, ERROR,
-+			    "DELBA: invalid tid %d\n", tid);
-+		return -EINVAL;
-+	}
+ 	while (offset < data_len) {
++		size_t remaining = data_len - offset;
 +
- 	if (del_ba->del_result == BA_RESULT_SUCCESS) {
- 		nxpwifi_del_ba_tbl(priv, tid, del_ba->peer_mac_addr,
- 				   TYPE_DELBA_SENT,
-@@ -143,6 +149,11 @@ int nxpwifi_ret_11n_addba_req(struct nxp
- 			& SSN_MASK);
- 
- 	tid = u16_get_bits(block_ack_param_set, IEEE80211_ADDBA_PARAM_TID_MASK);
-+	if (tid >= MAX_NUM_TID) {
-+		nxpwifi_dbg(priv->adapter, ERROR,
-+			    "ADDBA RSP: invalid tid %d\n", tid);
-+		return -EINVAL;
-+	}
- 
- 	tid_down = nxpwifi_wmm_downgrade_tid(priv, tid);
- 	ra_list = nxpwifi_wmm_get_ralist_node(priv, tid_down,
-@@ -624,6 +635,11 @@ void nxpwifi_11n_delete_ba_stream(struct
- 	int tid;
- 
- 	tid = del_ba_param_set >> DELBA_TID_POS;
-+	if (tid >= MAX_NUM_TID) {
-+		nxpwifi_dbg(priv->adapter, ERROR,
-+			    "DELBA event: invalid tid %d\n", tid);
-+		return;
-+	}
- 
- 	nxpwifi_del_ba_tbl(priv, tid, cmd_del_ba->peer_mac_addr,
- 			   TYPE_DELBA_RECEIVE, INITIATOR_BIT(del_ba_param_set));
++		if (remaining < sizeof(tlv)) {
++			dev_err(dev, "Truncated field header at 0x%x\n", hdr_len + offset);
++			break;
++		}
++
+ 		memcpy(&tlv, data + offset, sizeof(tlv));
+-		if (offset + tlv.len >= data_len) {
++		if (tlv.len > remaining - sizeof(tlv)) {
+ 			dev_err(dev, "Out of bounds field (0x%x bytes at 0x%x)\n",
+ 				tlv.len, hdr_len + offset);
+ 			break;
 
 
