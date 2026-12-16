@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444703;
-	b=AXZueMbmfcjam6oPsumpOSKFPXs1Fvv+YGOyU9EYN6+LKgslBCJSjeOiBIYaRj1ZroXJ
-	 NU6BQRhuS7BsJstTe8azeYOcpJ7lVSigqzoun2C2U4ZTL3tpG7OfQulX92ejoIjS7aD79
-	 T7Bm24Gm7xOTl55inYhuXHHvNpo6G+puJHTJjqPDV0A4X0udTdWPPVe1BN0Z6pSijYanb
-	 LoPvPxjQhzkq1A+BAvhlIxmH3VNEw2P7nQ0e+6Dzc6O3U17I90AwRMpdYwXOxuCkCFo5g
-	 4Mab9NT9la2cq5gyDLCPajI0fcI1HG+1+GKK5vhPt3QhN6BvloRHapmfn76Z/CABPBA==
+	t=1797444705;
+	b=xw0gsACsS4NZKoml58sQ7mhdmRu5QFun8DsL439LoQqvWk431wwF5mSdcIuLBDWdqXYG
+	 ayIxArwUD4SWSopKaT1gNkTyVtJq2MFhRQ+SlHLSDtQSm7vLVWJ8u10w2wb4ruzL7ppxz
+	 il7XVBTd9r2lD6r0EuJGDJJ2iiqjtFPorKsI2QgiQqkFDcFxgZU9M64SVB3lz9fBRQG13
+	 bRBGmMxLAiRDk/mA0aSvA+eDMb74HmfKuGYXLuXq8XC6X9xorxYBaoLlhDl/rr7JGIS5G
+	 EGQwpvMhrlU4SM3RF1N46RH0p88n2cwqe1ry2uS3oyiVdXuaopFhcAFCMuQXsJuD+Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444705;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R0MUP/IInquD5V8+5uKSums51TQL2DM3hEbkIeGkzW8=;
-	b=XwodbK9UVbfVU0+1pAxNDeHH2Ixw4spPyCBW5bGUqiT6PkgNGIBUQK020/uopbrflKXd
-	 ccUHahKj36aoY+jyEK/8JtfHri8oqvwwvh9yea65fMJxLJ9VOIJ4UkySp7m/VZQ7UcJ53
-	 uCPY0zutCXodNSaZj1TbKXSoxJUHjLEVFNbSZ+jOTykLm4RPLnXmP95I0AgXmRYWcJkM5
-	 C1Gk9kuPD8FWp+CrkUkRdwzIgXP3r+4ROLqpf1LqOsImYru2JPPk+dLpJaa0bYnrGf0hZ
-	 XvK/UK9KZdOpuLpB0OjgLEhf9+6TPxfwnp3E1vmTR0yONZuhngm4LHpPbgoyf4pgZzQ==
+	bh=mZr3JuX7wsAbgfhDTHu7TESHMEs+gERh9aZZOJVjLyA=;
+	b=YHy6705B6slOmrjdTn0jXCR/pvdNpDGQHFt73cuYKIPmsPOEQnlBi/3lJkjo2Po7dBuF
+	 Y3OPazUE9Ow/5lHfZPBV7RipXS4kIr506GDXlQdHWrZ84AdQBxYc7OpZErKLs+YzkMzOD
+	 KxD9JDsE/jztXO7wcmuvUJyJ5iLNYjINvKEPxwLFOfB6HOgf5VU0wfrtap4+fBqM32G1i
+	 YvxYV1v2gmNulmvlyKX9Yim9maSOwwfeNVGcMoMqcHpkQrlgAGpUgLkUXhikbSarrePyt
+	 MyJFwHX1c3uCnDYQr8N6y88q1JWPmGJN8vfZmpO9KN7WBBYrixhH+FWnkMqZFRHSHQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMZMgh7H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7ME3rjZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14711606A69B;
-	Wed, 16 Dec 2026 18:11:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFC1606A339;
+	Wed, 16 Dec 2026 18:11:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMZMgh7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 619791F00936;
-	Wed, 16 Dec 2026 18:11:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7ME3rjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0881F00936;
+	Wed, 16 Dec 2026 18:11:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444702;
-	bh=R0MUP/IInquD5V8+5uKSums51TQL2DM3hEbkIeGkzW8=;
+	s=korg; t=1797444705;
+	bh=mZr3JuX7wsAbgfhDTHu7TESHMEs+gERh9aZZOJVjLyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dMZMgh7Hf5i2VOI31Z6R/P5ZbA1qnCe8OObHT2ZlhUyi6ND00+gHb8h08ccaW8JMK
-	 zAGi3U9tvjBSpB+OuNlUUNztbN9W5t0ZarafQFx+jzaSO5XsJ522Z2J8Dpl94vCrqr
-	 cn0GaE/2RBCIYao+Ey79HMLauarf2av+Q0J3d2ZY=
+	b=Y7ME3rjZsZo16Dr0CSpXWyFhjXYJo5A4IpPM0KBPDiDgVjbdOQrB68Cl2hxXyXiKb
+	 ZS4GZM+62op3rQDIfu42l+0dd4+ZXdHxj34Av+jgeO7wsS+GhS5vOFcoy9zdJfItp1
+	 bwp7e7OzOyvnVv3yRU9PXLvhmm+uKeF8v7ft85pY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alison Schofield <alison.schofield@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Ben Cheatham <benjamin.cheatham@amd.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
+	Jiri Pirko <jiri@nvidia.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 199/540] cxl/region: Reject a repeat write of an endpoint decoder to targetN
-Date: Wed, 16 Dec 2026 15:47:36 +0100
-Message-ID: <20261216145251.660761657@linuxfoundation.org>
+Subject: [PATCH 6.1 200/540] team: validate the length of U32 and S32 option data
+Date: Wed, 16 Dec 2026 15:47:37 +0100
+Message-ID: <20261216145251.696331953@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,54 +70,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alison Schofield <alison.schofield@intel.com>
+From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
 
-[ Upstream commit b8183f9259b55fd79ecd0f2039bb4e9393eac936 ]
+[ Upstream commit de9886cb02f3efeba86a9c6f5f9f6a31d8b006fe ]
 
-Writing an endpoint decoder to a region targetN attribute that already
-holds it returns -EBUSY, but leaves the partially populated region in an
-inconsistent state. The targetN attribute still names the decoder, so the
-failed write gives no indication that the region was damaged.
+In team_nl_options_set_doit(), the policy for TEAM_ATTR_OPTION_DATA in
+team_attr_option_nl_policy is NLA_BINARY because the payload layout
+varies with the option type.
 
-Filling the remaining target positions can then trigger a NULL pointer
-dereference in cxl_region_setup_targets(). This can be reproduced through
-sysfs:
+For TEAM_OPTION_TYPE_U32 and TEAM_OPTION_TYPE_S32, the payload is
+read directly with nla_get_u32(attr_data) and nla_get_s32(attr_data)
+without checking its attribute length. When userspace supplies a
+truncated attribute (0 to 3 bytes), nla_get_u32() or nla_get_s32()
+performs an out-of-bounds read past the attribute buffer. Conversely,
+oversized payloads (> 4 bytes) would also have trailing bytes
+silently ignored instead of being rejected as invalid input.
 
-    echo $decoder > /sys/bus/cxl/devices/region0/target0
-    echo $decoder > /sys/bus/cxl/devices/region0/target0
-    echo $other_decoder > /sys/bus/cxl/devices/region0/target1
+Validate that nla_len(attr_data) equals sizeof(u32) or sizeof(s32)
+for TEAM_OPTION_TYPE_U32 and TEAM_OPTION_TYPE_S32 respectively, and
+return -EINVAL otherwise, consistent with how NLA_U32/NLA_S32
+attributes are validated and similar to commit 5bef3ac184b5 ("team:
+better TEAM_OPTION_TYPE_STRING validation").
 
-An existing check recognizes the repeated assignment but incorrectly allows
-the attachment to proceed, damaging region state. Remove that check so the
-repeated write is rejected without disturbing the existing attachment,
-consistent with the documented targetN ABI.
+This issue was identified with the assistance of an LLM-based code
+review of Netlink option handlers in the team driver, confirmed by
+sending malformed U32 (notify_peers_count) and S32 (priority) option
+attributes on a UML kernel, and verified after the patch that
+invalid lengths (0..3, 5, and 8 bytes) are rejected with -EINVAL while
+valid 4-byte options still work as expected.
 
-Fixes: 9995576cef48 ("cxl/region: Move region-position validation to a helper")
-Signed-off-by: Alison Schofield <alison.schofield@intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Ben Cheatham <benjamin.cheatham@amd.com>
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-Link: https://patch.msgid.link/e8235faea3d75dbfd45f197fe657c467b6259705.1793724885.git.alison.schofield@intel.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Built with W=1 on UML, x86_64 allmodconfig, and x86_64 allyesconfig with
+zero new warnings or errors.
+
+Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
+Fixes: 69821638b274 ("team: add signed 32-bit team option type")
+Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+Reviewed-by: Jiri Pirko <jiri@nvidia.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261113090108.175889-1-sunwenbo@cmss.chinamobile.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cxl/core/region.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/net/team/team.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index cd53738a628de..1dad5c43aea1f 100644
---- a/drivers/cxl/core/region.c
-+++ b/drivers/cxl/core/region.c
-@@ -1206,9 +1206,6 @@ static int cxl_region_validate_position(struct cxl_region *cxlr,
- 		return -ENXIO;
- 	}
- 
--	if (p->targets[pos] == cxled)
--		return 0;
--
- 	if (p->targets[pos]) {
- 		struct cxl_endpoint_decoder *cxled_target = p->targets[pos];
- 		struct cxl_memdev *cxlmd_target = cxled_to_memdev(cxled_target);
+diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
+index c48a7038c0522..26c68b0b3bd74 100644
+--- a/drivers/net/team/team.c
++++ b/drivers/net/team/team.c
+@@ -2784,6 +2784,10 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
+ 			ctx.info = opt_inst_info;
+ 			switch (opt_type) {
+ 			case TEAM_OPTION_TYPE_U32:
++				if (nla_len(attr_data) != sizeof(u32)) {
++					err = -EINVAL;
++					goto team_put;
++				}
+ 				ctx.data.u32_val = nla_get_u32(attr_data);
+ 				break;
+ 			case TEAM_OPTION_TYPE_STRING:
+@@ -2803,6 +2807,10 @@ static int team_nl_cmd_options_set(struct sk_buff *skb, struct genl_info *info)
+ 				ctx.data.bool_val = attr_data ? true : false;
+ 				break;
+ 			case TEAM_OPTION_TYPE_S32:
++				if (nla_len(attr_data) != sizeof(s32)) {
++					err = -EINVAL;
++					goto team_put;
++				}
+ 				ctx.data.s32_val = nla_get_s32(attr_data);
+ 				break;
+ 			default:
 -- 
 2.53.0
 
