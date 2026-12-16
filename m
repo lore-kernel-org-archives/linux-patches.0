@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443699;
-	b=kxgLpGWbJw8SsfhuuSpCh7jsXyud7KLm2JwmCAH7tvqbM17LyXQCcG05/9gaVdc2Xbjh
-	 hpIJVFYqa/Sm+2FnZitMHSQj1moSjvW3aTjvNUtiHCAdMsZbaO5SM8nBA1lVvDy3yNlO8
-	 QnvVx0UTmUT+qhmSaA3qcCVAO85rltHrkKv+fKMwy+aFvnNaD61ImT+ctpHxzZARgM54A
-	 aIPJu/qWHQ3gqKvEJEsZGGgacGoMTs7d8z8P+l2BcDtBJboBeDSRGvNlcE0+3P5VVWNOK
-	 89733o34bMR1igSkiQ9C7clfbBX3uC5AJ7Pk6JKJCS5qfz6CXfcZf8KDqR/p27cNMdw==
+	t=1797443702;
+	b=ogPM5jJxqd4XjYFwbnmjbESg/qn/JqZIhi9FIAuu1X1j0KLuvCAOY5z3xikp1PA81YYU
+	 j8Ll7/Dn/XoWXBA4EjFk/iyPIp28Pwy5FmXRJKiXw1S2ButoCYiiu3Qp7h8ywrENSvbBr
+	 ogtOVtRB0NnTqgNFRD7d/gQwnIlXKNgUsSLoATDvAM/XJ2UqFn1ZMPmdy4Dn+t1GLMxEZ
+	 +VUI8VQeHfj5E5MAhJtRhl22RZyyJmtqCb+PEix/ZNmGN4+iCcoMI8XCCUlJ+k1HmwbTi
+	 trCZsTgHJffr0u/vh34+qYN2LV4k7aqrb0FFeiaW93thqYQpp4Vnjkk4TiVB9r7SUDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2bOcFpfhsw8R3HzHrZMS00vdcesvnsWBu+Qjz8V6W+8=;
-	b=GlC5OjcpCQRAVcocWZoTdxBsp8i6UGxI9erGsmuFd3Pv1Of2Dd8VULmj3FQ3qLhl7k+R
-	 96xKvdipGKJxXDwKF8TgHaxxJXs+cFtLdNrNvu55K3qCSjMec1lOP4DWtQ/vM8/UdR7Lt
-	 9MtnfOL9714uwJ5qgdsL9VZBafANW97eShsk7I2xVeV0d732deqQDCMM0jVi+QWhpVnMn
-	 CDA+Qig+1aLmx6mpk6yaZc/cNeT/UQ32dTUD19aWvRpBig4GGVMk/sN+sabis6p24MvDQ
-	 KHhbxRWFc/NsEGF3NTz6OeFJOhz16J/MMsCjuamHvejaMx96odlXM5Qmzc9CLKBo+Fw==
+	bh=wW8tI/nc+RVdMUBVqXZu+g5IEkmkHWNLtKasIOXMxOo=;
+	b=DbhSNkR8rFPCMy8tPVKyowXncUGidYu25eh1ic/UaneEy6pGhSLAZtOUAz8PAE90/HEO
+	 zmU4AY4TXSD7+E+gUPSxfmBTg70A5lsMNhij+KWXs74f4+ftnYZB/dGtFFUqQfDRkTTC6
+	 htmg6VG5QGJ5zcdIPzCQHlNiTcixW7NLvHKVnoBT+BuqbrCrhRMPlsvkwuDiIeu3fhRNy
+	 aR1hGD8WOSgzcSum0w/bNna3FVnBRP+bsY2jXhstNMcEIpKdWhLTQo0wjRMRzlrHCEb7z
+	 I3fbDLZ+r2q2XdMTpewrRWQ9QJSFUvXlb8gczxzqih3ngIbvimAKcfukAVM2zXUL89g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oKCC6hPM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xz6rtoiG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493DE606A322;
-	Wed, 16 Dec 2026 17:54:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B49606A326;
+	Wed, 16 Dec 2026 17:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oKCC6hPM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E53A1F00936;
-	Wed, 16 Dec 2026 17:54:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xz6rtoiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674041F01568;
+	Wed, 16 Dec 2026 17:55:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443699;
-	bh=2bOcFpfhsw8R3HzHrZMS00vdcesvnsWBu+Qjz8V6W+8=;
+	s=korg; t=1797443701;
+	bh=wW8tI/nc+RVdMUBVqXZu+g5IEkmkHWNLtKasIOXMxOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oKCC6hPMNEgxgcCuZiNc1fnKRc7K2yT2fXHCcYOM83kkJSfS9C4HJ7mPJmgG7POSc
-	 ITa4jwqNWZR+qSen9pEcjKAShLYk+IxoVcVIjRg51DORwCWtSxQ0VeVFQHWU/0HOj7
-	 EVWLcF9pzL3xhVFRY6bA1rBFNBzrQoVt/HFTee3A=
+	b=xz6rtoiGsr+oFohTix7j1P2ZiAJ3L8Hi+ua+EgHzJfNY2q6bopx8akRRl/FciR7nt
+	 VrBxlw8/0OGzHkX3fAz5gCEpHnBjPgllaU/QuzAY4nKKV9n5AUhvNNEs7/h6GL2In5
+	 pWUvgQSkjx7nkDDap9FMuBW4zt/mOAiqTBd936cM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>
-Subject: [PATCH 6.6 478/631] usb: gadget: r8a66597: fix NULL dereference for unmapped endpoints
-Date: Wed, 16 Dec 2026 15:50:54 +0100
-Message-ID: <20261216145306.777224615@linuxfoundation.org>
+	Aleksei Berezin <8967858b87@gmail.com>,
+	stable <stable@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Subject: [PATCH 6.6 479/631] usb: typec: ucsi: acpi: Add quirk for ASUS ROG Zephyrus Duo 16 GX650PI
+Date: Wed, 16 Dec 2026 15:50:55 +0100
+Message-ID: <20261216145306.809185258@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,73 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fang Xieyan <fangxy@xiaopeng.com>
+From: Aleksei Berezin <8967858b87@gmail.com>
 
-commit c303c716cac30f9358ac68f754483914778e80de upstream.
+commit 4edb1f316c7a1eb56e0ede5bf01360ee7e670231 upstream.
 
-The epaddr2ep[] table is initialized with EP0 at probe time and
-populated for other endpoints when the gadget driver successfully
-enables them.  Entries for endpoint numbers that have never been
-enabled remain NULL.  The table is indexed by endpoint number and the
-lookup mask is USB_ENDPOINT_NUMBER_MASK, so the access itself stays in
-bounds; what is missing is the check for the NULL entry.
+On the ASUS ROG Zephyrus Duo 16 (GX650PI, BIOS GX650PI.314) the firmware
+loads the EC-based variant of the AMD CPM UCSI SSDT ("CPMUCSI"). Its _DSM
+read function only copies MESSAGE_IN and CCI from the EC into the shared
+mailbox and never fills in the VERSION field. The only code that sets the
+version (M31F) lives in the "UCSIPLT" SSDT of the I2C-based variant, which
+is present in the firmware image but not loaded on this machine.
 
-get_status(), clear_feature() and set_feature() index this table using
-the host-controlled wIndex and immediately dereference the result
-without checking it.  A malicious host can send a standard
-endpoint-recipient GET_STATUS, CLEAR_FEATURE or SET_FEATURE request for
-an unmapped endpoint number, triggering a NULL pointer dereference and
-crashing the kernel.
+As a result ucsi_register() reads a zero version and the probe fails
+silently with -ENODEV, so neither Type-C port is registered and no
+typec, usb_power_delivery or ucsi-source-psy devices are created.
 
-Check the looked-up endpoint before using it.  If the entry is NULL,
-stall the control pipe (pipe_stall(r8a66597, 0)) and abort the request,
-matching the existing handling of unsupported recipients.
+Reuse the existing zero-version workaround from the Acer Nitro ANV15-41
+quirk and assume UCSI 1.2 on this machine. With this change both ports,
+the PD partner and the UCSI power supplies are registered and report the
+connected USB PD charger correctly.
 
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
-Cc: stable@kernel.org
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-Link: https://patch.msgid.link/20261111030206.64608-1-fangxy@xiaopeng.com
+Assisted-by: Claude Opus 5.5 iasl
+Signed-off-by: Aleksei Berezin <8967858b87@gmail.com>
+Cc: stable <stable@kernel.org>
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Link: https://patch.msgid.link/20261009-usb-next-v1-1-95a2288ad9b2@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/r8a66597-udc.c |   12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/usb/typec/ucsi/ucsi_acpi.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1174,6 +1174,10 @@ __acquires(r8a66597->lock)
- 		break;
- 	case USB_RECIP_ENDPOINT:
- 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
-+		if (!ep) {
-+			pipe_stall(r8a66597, 0);
-+			return;		/* exit */
-+		}
- 		pid = control_reg_get_pid(r8a66597, ep->pipenum);
- 		if (pid == PID_STALL)
- 			status = 1 << USB_ENDPOINT_HALT;
-@@ -1210,6 +1214,10 @@ static void clear_feature(struct r8a6659
- 		u16 w_index = le16_to_cpu(ctrl->wIndex);
- 
- 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
-+		if (!ep) {
-+			pipe_stall(r8a66597, 0);
-+			break;
-+		}
- 		if (!ep->wedge) {
- 			pipe_stop(r8a66597, ep->pipenum);
- 			control_reg_sqclr(r8a66597, ep->pipenum);
-@@ -1270,6 +1278,10 @@ static void set_feature(struct r8a66597
- 		u16 w_index = le16_to_cpu(ctrl->wIndex);
- 
- 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
-+		if (!ep) {
-+			pipe_stall(r8a66597, 0);
-+			break;
-+		}
- 		pipe_stall(r8a66597, ep->pipenum);
- 
- 		control_end(r8a66597, 1);
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -258,6 +258,13 @@ static const struct dmi_system_id ucsi_a
+ 	},
+ 	{
+ 		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_BOARD_NAME, "GX650PI"),
++		},
++		.driver_data = (void *)&ucsi_acer_ops,
++	},
++	{
++		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
+ 		},
 
 
