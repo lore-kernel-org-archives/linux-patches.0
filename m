@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436238;
-	b=ITpfq8oAkGlqjODJrCsGKFA8Jrlu+1nhEMQLOWq7uOdEmWxl4fw9nBmrvm5NYrjzzyOm
-	 ZxUTjtvvg9Yz1KAhhG5wQm/ptRCaOJAAy+zPvLbZumGeENC6iQjRp68ioqisvbxApfoM5
-	 K2wia28+haFJwn4J5eqZpMpIMtMQFyFRlhAOoQ24GXsQ4a9A6Xg01PdhK8uOdNh8pwT0v
-	 nX/+7zRCtceWR7RAVIO5/RkWF/RnxslsufXlph9g0JnhNfFQxUqZ6H0Hym8RPoM2eBoos
-	 OwdEbjA+Mc+yhFhTYU/oUEYqrWK77VioRPM7CsXv0M26DBbDXrGzKxg7kRwqiPiKKwQ==
+	t=1797436241;
+	b=oGBfOL119HWJv4bnVq2Mu4d5pOR1xQnk5qqHK1ugRJBQKw929T6BRd1ZYaOCAKZeZdJD
+	 N2ivmKmGgvPFHmvtN75JbtRZL11Rg2PoZAbDN2NcYtv4aTg19cM6wn28cBxc+m1Mz5F9y
+	 4Z3KWprEN+GqtxvCgMZy2ncazFZtJ6ww4TTvh3UemaLgIeS2faicXBu8l5XfhU/LDvMda
+	 HW53PLANEqiWyRYQ9O97fpNGOvv4Xjqi+8wPdiRco/674fYTz1peZY1Yd/2Qg/MFE6b1g
+	 4UQWmxm2LCMhLKRUBKFbRSCtGvpFtRDI3Zaj1/xIniB55kII6eJQXqUgNJHRY70hahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436241;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s7f6FbQbgYZx9JnMFGkd1vU/vAB4DR5ae7lyCjUSMqI=;
-	b=YSkvbY18R+UbNjWHq14KRBDzoxmboKy+4SNXTM7zvb0oIcmw8oPM5MbPUvT9pRYm5yZm
-	 ypcUPzERN4d4n91lDh9/OXHr0s0cJ+/RXxn2MAmMGyNghL3qjYtPVFfKCvXStB+aJ3qvC
-	 F4/LrST+9Y4LLQYwBI20XXuYNZuMKNzbPkDdXooESd7WgRJCzx3kt0UpCO6aJNXU9Ip0x
-	 Iol3YCkqR8U9gnv0XL/onuf+YGQwQqngQzf9LM3aljDwMeIlsba+bzo7JpqoJfqvaz0rn
-	 Exr26wkd0K+Ij3o5hBUZF8teUXWO6R+NWg3xZCc7MWetEuojq2D9h1ECEqUfRoljr/g==
+	bh=XRjNmqsJxutvp1ufUqjoY3zMWradfiSp+Wdcm5X63yA=;
+	b=4J3o65UoYaN9cXfXtidDMdh4OeA0LeXTx6+hFMW2haUAQqSk74XGGPqhohIN+mZRGRKu
+	 I59jXumoylf0SODbaaT3peciMg79+Iov7AJFLS/L0EWM/Lyd2xD1co8QLNSAqaBNqujgB
+	 TPUn8LCn/1nnHkt0ssAL5G4iwIfKRhqT1a1GQ3DSyzM11/hlU0cJ/lFgSES0Cj1K5rZaC
+	 BkAAvpzgUBY2yIUHEDJmFCwhjsemO31RijjHXlPDC/j3J90WVK0XB5Nq34XGhNrropXds
+	 qU1aTnDrHIIZjZ/XdoH6GVlXxa1jQZTBVOtckcjtYjqBfm62Cna0EFbv5N3gFdpCH2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZNQI/3xQ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2POEkRX+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312B1606A6A8;
-	Wed, 16 Dec 2026 15:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED43B606A69B;
+	Wed, 16 Dec 2026 15:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNQI/3xQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA781F01569;
-	Wed, 16 Dec 2026 15:50:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2POEkRX+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A55C1F0156D;
+	Wed, 16 Dec 2026 15:50:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436237;
-	bh=s7f6FbQbgYZx9JnMFGkd1vU/vAB4DR5ae7lyCjUSMqI=;
+	s=korg; t=1797436240;
+	bh=XRjNmqsJxutvp1ufUqjoY3zMWradfiSp+Wdcm5X63yA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZNQI/3xQ0iGhUFNTqWUCAXDy//lV5HMuLbs7s+hFde80iY6gAWYN5tzu2WCcsUQSK
-	 7KvjfpY1nw73cT6cCyhyB5oURFNJrDlr/nxUfXNEeAWIPr18wLgG37CFdRQ2Yh1LEB
-	 wbcF7OCu5GkbYom+S3rDfi+b6KiyAAXdJON3WSGE=
+	b=2POEkRX+AwnInE9h4Fj/BclGjoTg/Jt+VYyrnSBMxPY25kqbZkY0ELKfN9NZG6dVb
+	 Zwgi2W3YqUMhyXnrYs+m4vLgIGBcUMmRY9dAKflIOJBPJkwdPIs2oLOHRTQKN7K637
+	 w0c2N78hHuJuICxjDuDe836ZyKjUEvEbELrwJ/xA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Matt Turner <mattst88@gmail.com>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 0946/1124] parisc: align the boot wrappers page-aligned BSS
-Date: Wed, 16 Dec 2026 15:51:27 +0100
-Message-ID: <20261216145406.505153874@linuxfoundation.org>
+Subject: [PATCH 7.3 0947/1124] parisc: Dont enable interrupts in ipi_interrupt()
+Date: Wed, 16 Dec 2026 15:51:28 +0100
+Message-ID: <20261216145406.529104745@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,43 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Matt Turner <mattst88@gmail.com>
 
-commit 9241cebd55f90cf3a8de1b91f3dcf8d62c6c4e1b upstream.
+commit 644c62060ecd36f913771428d11f3d232d611864 upstream.
 
-real2.S puts real_stack, the stack the boot wrapper uses for firmware
-calls, in __PAGE_ALIGNED_BSS. In assembly that is only a .section
-directive, and aligning the section is the linker script's job, which
-the main kernel's BSS_SECTION() does. The boot wrapper's linker script
-has no rule for .bss..page_aligned, so the catch-all *(.bss.*) sweeps
-it up wherever the preceding input section happened to end.
+ipi_interrupt() briefly enables interrupts between IPI operations to
+"let in any pending interrupts". That dates from commit 7085689ed135
+("[PARISC] Allow nested interrupts"), before commit e58aa3d2d0cc
+("genirq: Run irq handlers with interrupts disabled") made every
+handler run with interrupts disabled.
 
-In a gcc build of the boot wrapper for a C8000, real_stack lands at
-0x1506168, which is aligned to 8 bytes rather than to a page. Where
-it lands depends on the sizes of everything placed before it. An
-experimental clang build put it at an address that was not even
-doubleword aligned, and real64_call()'s first store to it took an
-unaligned data reference trap before the kernel had been decompressed.
+Enabling interrupts in hardirq context lets other interrupts nest on
+the IRQ stack, and lockdep rejects it:
 
-Align the section and name it explicitly, ahead of the catch-all.
+  DEBUG_LOCKS_WARN_ON(lockdep_hardirq_context())
+  WARNING: kernel/locking/lockdep.c:4448 at lockdep_hardirqs_on_prepare+0x378/0x490, CPU#0: systemd-sysctl/993
+  ...
+  Backtrace:
+   trace_hardirqs_on+0x108/0x2dc
+   ipi_interrupt+0x268/0x448
+   __handle_irq_event_percpu+0x10c/0x95c
+   handle_irq_event_percpu+0x34/0xc8
+   handle_percpu_irq+0x10c/0x154
+   generic_handle_irq+0x64/0xb0
+   execute_on_irq_stack+0x88/0x100
+   do_cpu_irq_mask+0x408/0x5c8
+   intr_return+0x0/0xc
 
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Handle all pending IPIs with interrupts disabled.
+
+Fixes: 7085689ed135 ("[PARISC] Allow nested interrupts")
 Cc: stable@vger.kernel.org
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/boot/compressed/vmlinux.lds.S |    3 +++
- 1 file changed, 3 insertions(+)
+ arch/parisc/kernel/smp.c |    6 ------
+ 1 file changed, 6 deletions(-)
 
---- a/arch/parisc/boot/compressed/vmlinux.lds.S
-+++ b/arch/parisc/boot/compressed/vmlinux.lds.S
-@@ -76,6 +76,9 @@ SECTIONS
- 	. = ALIGN(8);
- 	.bss : {
- 		_bss = . ;
-+		/* __PAGE_ALIGNED_BSS is only a .section directive in assembly. */
-+		. = ALIGN(PAGE_SIZE);
-+		*(.bss..page_aligned)
- 		*(.bss)
- 		*(.bss.*)
- 		*(COMMON)
+--- a/arch/parisc/kernel/smp.c
++++ b/arch/parisc/kernel/smp.c
+@@ -181,12 +181,6 @@ ipi_interrupt(int irq, void *dev_id)
+ 					this_cpu, which);
+ 				return IRQ_NONE;
+ 			} /* Switch */
+-
+-			/* before doing more, let in any pending interrupts */
+-			if (ops) {
+-				local_irq_enable();
+-				local_irq_disable();
+-			}
+ 		} /* while (ops) */
+ 	}
+ 	return IRQ_HANDLED;
 
 
