@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445016;
-	b=HrUMyUOGnSdSVtAtNabOE0t+EGQQeDucEixRGuYqt5MZiuDJPld/s9Ti5cIQNv+9Kycs
-	 h1DarWHFjnb/KZ0etSNbREiasHXVrENBm85HQ2hu4wtAZP/2DK7QM/MEACUn7p3Ch7TAg
-	 jLre61G/3xROnGXBCbTITLVSbBET7ToGJv1BE2pawUMUwOwCydUixzEQjEnQvyNx9DoPP
-	 eJkIHOH65R/oq7aWxAZ6fcyckRtEYK8my1hTQNyRMoxO5/I6kPNYQoNeq51o9sMazjKDP
-	 YYtDNJWJJgt/AyPAGLn7RwuC/HLNILkRaRzQvwBAiJdimicXWk2xFrZK0xUBVC3w2oQ==
+	t=1797445019;
+	b=q9QRN6x1bskwFslkyfa7WlkykfZggoOtsAExr0UkqLRympCpLh2JeqXyS7Q31xtbvpSJ
+	 E4FDk/DzEIMWSPV6A88HHbse953BwDo48TA9sXu6ySGgOI0RGQrpMva0dk2x8tSrbdOmx
+	 SSFkOxR8Jfnt86V67dUwE3YvRa6IpLB0Fb4OrvWyJIWsBCGW4KQg7DN7D82wZKzUnpCu/
+	 zGnq6dEBRCXbkP3ajwBIs4X5ZIGP8JTtak7XN8QOMy9wGW8i9dY9rwRuyy0SnxWhV3BSg
+	 wVuUQ0QbBwVjA2TQLzSFke/18VFrhG8gusLSf+bq7RfSVip/M+F98ehg+ZKrPde1Y0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qdItUAY3VATAlt9aQgFepiQ1FME5aQnA7ZOJjCqYYUg=;
-	b=rUl90CTf40e8sKnqzdiHQGgUyp0nur49Irn3PZ0+UhxqZZLVP//Dp6EGuh72t4tT2g/t
-	 HJ85T68s4WZ0ep2YM8LyeLJwYoGAGRetQ0TSX6oP+BAnMP10H586/wYWDAQVNIISoENwY
-	 FUq9IN+hFjtk7HRfQYvBMwpR1Uts+rKgmuAg+gupTwS/fM9f1WV5NDm+8XMKKnSya3RhE
-	 cgJ3+reErI2ZcW6uSETlsaqslBl8uJ+Oaqc9CnCju2aagg9LJlz3uBAzmrywYT/edfc3F
-	 GMkPBv7hTY57KLzLesyC9dDCn+SoRESMPYLo9/UqRBfbExiipFtSntTSFbXAd4U3S/g==
+	bh=mcWCWSFLgSOvk0VMVCJzkJcV+Qs9xfNzztVuf9yjSn4=;
+	b=WFlAJ9xsHnEVF5+PnwNRXROf8GVR/e029kVaswjfl9nr5JZyH7jxd/G9H2Xt8aUOhy4E
+	 kf+rXRdkJnUnGFAMmqhqDbdqCS4+7jkMiDCt07of+abJ/hpItEs7J+eUivAEbJQToGXJM
+	 BgMd3ucRFy4EmZ450EocBFRFdsa0MCvfDapD4sZsKPS4XsnkSxGD2pfAw9Xv2vp2lSCjn
+	 edzQdUharbNZeT8spVkv9OK8LgKVQjmvOMQyGZ28DlKCMmN3p+gaZtuO8AWsccNsIvsih
+	 KJLhMsw4eH28lRcuKf2NSqbSg6Ot7rlrSwKdlAvYyJFFuOSXsZ4iT2O1B0Doy7f4K9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RJibqm8O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xEH3NGOH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B5D606A32C;
-	Wed, 16 Dec 2026 18:16:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0840606A688;
+	Wed, 16 Dec 2026 18:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RJibqm8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD0B1F00936;
-	Wed, 16 Dec 2026 18:16:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xEH3NGOH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED421F01562;
+	Wed, 16 Dec 2026 18:16:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445016;
-	bh=qdItUAY3VATAlt9aQgFepiQ1FME5aQnA7ZOJjCqYYUg=;
+	s=korg; t=1797445019;
+	bh=mcWCWSFLgSOvk0VMVCJzkJcV+Qs9xfNzztVuf9yjSn4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RJibqm8OnWFrmWk2VES9Kw3fO+oLs14tpeN7ZzZraF+3HG66Ju2peNo+midGyi14V
-	 R7NzgNXTRyUSC6cAbKpHpgBOhvZTXzcsYDFQ2qsG/ko1dTVetNmM1YnnT1Y7/Khmz3
-	 XNMJKBV/7HQgJu0RivkwSQePiNaA5Y3y07TLRPuU=
+	b=xEH3NGOH209/HBvL51qoKgusKy+vqGIdaNj/8lPiMm5xUw/97eKFwiou2eZwsjngf
+	 heyZlaLinQzcyCBqhaj9DnrRLTuUDJmBY+fnndrnE1R4Oxp9Z7u90dmL6GjJggAtWh
+	 WR5C6O4aXiBQUB1oq7X5zPnnvj05QXrRS+g5evfo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kent Gibson <warthog618@gmail.com>,
-	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.1 312/540] gpiolib: cdev: dont report a failed line read as an edge
-Date: Wed, 16 Dec 2026 15:49:29 +0100
-Message-ID: <20261216145254.873948340@linuxfoundation.org>
+Subject: [PATCH 6.1 313/540] gpio: twl6040: Fix firmware node reference count underflow
+Date: Wed, 16 Dec 2026 15:49:30 +0100
+Message-ID: <20261216145254.900912593@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,78 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-commit dcd5d2c2da6ed732b8e7eb415349d043018bc6c8 upstream.
+commit c34e9d5ef37bc50fd37dbb4667c6314140ce8336 upstream.
 
-With both edges requested, the IRQ threads read the line to tell a
-rising edge from a falling one, and treat an error as a high level.
+gpo_twl6040_probe() attaches the parent MFD device's firmware node to
+the child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() drops a firmware node
+reference and removes any attached software node, underflowing the
+parent's reference count and prematurely tearing down a parent software
+node.
 
-The read fails when the chip is gone. A driver's ->get() returns an
-error once its device stops answering: pcf857x when the I2C transfer
-fails, dln2 when the USB adapter is unplugged. Since gdev->chip became
-SRCU-protected, the read also returns -ENODEV between gpiochip_remove()
-and the IRQ being freed.
+Pass the parent device's firmware node directly via gpio_chip.fwnode
+while keeping the platform device as the GPIO chip parent. This avoids
+mutating the registered platform device during probe, preventing
+re-probe reference leaks and platform_device_set_fwnode() warnings on
+software or secondary nodes while remaining backportable to older stable
+kernels.
 
-Drop the event when the read fails, as debounce_work_func() does.
-
-Tested with gpio-sim removal (test delay in the IRQ threads) and a
-test chip whose ->get() returns -EIO: both reported a rising edge, none
-with this change. The HTE path was compile-tested.
-
-Fixes: 61f922db7221 ("gpio: userspace ABI for reading GPIO line events")
-Fixes: d83cee3d2bb1 ("gpio: protect the pointer to gpio_chip in gpio_device with SRCU")
+Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261020-gpiolib-chip-removal-v3-0-aambrozewicz@nvidia.com?part=6
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-6-aambrozewicz@nvidia.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-4-3899179bf9d1@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib-cdev.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-twl6040.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -799,6 +799,8 @@ static enum hte_return process_hw_ts_thr
- 		level = (line->raw_level >= 0) ?
- 				line->raw_level :
- 				gpiod_get_raw_value_cansleep(line->desc);
-+		if (level < 0)
-+			return HTE_CB_HANDLED;
+--- a/drivers/gpio/gpio-twl6040.c
++++ b/drivers/gpio/gpio-twl6040.c
+@@ -80,8 +80,6 @@ static int gpo_twl6040_probe(struct plat
+ 	struct twl6040 *twl6040 = dev_get_drvdata(twl6040_core_dev);
+ 	int ret;
  
- 		if (edflags & GPIO_V2_LINE_FLAG_ACTIVE_LOW)
- 			level = !level;
-@@ -899,6 +901,7 @@ static irqreturn_t edge_irq_thread(int i
- 	struct line *line = p;
- 	struct linereq *lr = line->req;
- 	struct gpio_v2_line_event le;
-+	int level;
+-	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
+-
+ 	twl6040gpo_chip.base = -1;
  
- 	/* Do not leak kernel stack to userspace */
- 	memset(&le, 0, sizeof(le));
-@@ -919,7 +922,10 @@ static irqreturn_t edge_irq_thread(int i
+ 	if (twl6040_get_revid(twl6040) < TWL6041_REV_ES2_0)
+@@ -90,6 +88,7 @@ static int gpo_twl6040_probe(struct plat
+ 		twl6040gpo_chip.ngpio = 1; /* twl6041 have 1 GPO */
  
- 	switch (READ_ONCE(line->edflags) & GPIO_V2_LINE_EDGE_FLAGS) {
- 	case GPIO_V2_LINE_FLAG_EDGE_BOTH:
--		le.id = line_event_id(gpiod_get_value_cansleep(line->desc));
-+		level = gpiod_get_value_cansleep(line->desc);
-+		if (level < 0)
-+			return IRQ_HANDLED;
-+		le.id = line_event_id(level);
- 		break;
- 	case GPIO_V2_LINE_FLAG_EDGE_RISING:
- 		le.id = GPIO_V2_LINE_EVENT_RISING_EDGE;
-@@ -2164,6 +2170,8 @@ static irqreturn_t lineevent_irq_thread(
- 	    && le->eflags & GPIOEVENT_REQUEST_FALLING_EDGE) {
- 		int level = gpiod_get_value_cansleep(le->desc);
+ 	twl6040gpo_chip.parent = &pdev->dev;
++	twl6040gpo_chip.fwnode = dev_fwnode(twl6040_core_dev);
  
-+		if (level < 0)
-+			return IRQ_HANDLED;
- 		if (level)
- 			/* Emit low-to-high event */
- 			ge.id = GPIOEVENT_EVENT_RISING_EDGE;
+ 	ret = devm_gpiochip_add_data(&pdev->dev, &twl6040gpo_chip, NULL);
+ 	if (ret < 0) {
 
 
