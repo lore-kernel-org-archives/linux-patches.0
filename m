@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434597;
-	b=pLuI08YFWyIMTOLJvAx01f1rdXAGEfcYt6nI+YPR8vd3OR1gCR2qvJ6GejgnERSvwI6b
-	 pGhXP/n3CoXqNZBtk4FuAdD4l0t5Gry+jlGDuJ8E0d2j8GdJbg/J2JEBZ6Px0V/pyhDHT
-	 DyNH+iZh4JU5iXjGsdHB+SMrZo/Ybk/lq+V//fE27/tw5/fXqgVDpgeTKbt706hLADYCG
-	 1q1nxEsZG+/rf39Kzg+mBxspX0S9bmu22M7HjiOmh6NzVgugqzSc1MMay7/mv5g+9IJas
-	 4LIiBkT8L3CDwW387WUNOioBhNhU1BSwgstM6DL+P49labvIV8E3i0SD+s2ymClYLLg==
+	t=1797434600;
+	b=QUOohZM4d9zr0Yoz71LgjeBCzNtmgXCLgw6NIrb1Y8rTKoh7XUHkyg7AqsEPMe4x1kTU
+	 fSj1JfDUfgHAqbUCfHhMpUV4P03VNQvCCrlEhfShm5F93TMLfvlHc6JYWBKr8Vw2OZlnD
+	 bMVEiYvzNlUjzAg/2Lbz8OH7dphkxCY6tDDGsaCEFkElEdBVqJfMRUoWu6iAifERc5a9I
+	 62dp+9PoF3Cs2OhAq3OvgySx1+mrjaPkcnzJOcVnPsdSD/V/SdLlqrLNK+Cp5c5bcH2dC
+	 xn6ay3gGjfPLTZ3LmZriDbbKfgYxqwlBBTJ38HovMcrrY9reI9uCocB/sqxQWaZ7R+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HrwTTWLAAIU6yMEee7gjjxo+OdN++xAeWwiO4ARmpng=;
-	b=pGAgJoF/oP8azs5zRqNn/B22Z0McMw21ZLaymDasTHvDqAM66i7up+ETxZdrQPsg2kk6
-	 MeSBSrCDNSQKorQYNhRcu1CNQhJx7E0D/3+0f4jHv5ik2JVfLpvlNWjihQ1zRXVE48v2z
-	 rEX8w0RBiwQXqo4rEmVcJ2TMoBlG/Ts7spRzKCrXvh7/A+GXrOGE8rn81mcdORwx2ZHnp
-	 zqn5+mcbmNRHJd2wrYVJiNA9A5mnVtU0sdeXvahc51mBF9/t8yvBTMetJRRL4nw72hMyy
-	 pVEcssTcl0uE8kHOkJmLQaOArvKyladQZxi8jMknHW+56aUVaDvTe+17LehuMq/6oRA==
+	bh=3THCwJkIvvXYIq4GP/F1BjobamoLu4KZbS/k8yYSmE0=;
+	b=oNwoaC+ZhDBMokiVsU++BAd+jZ7M7sJp2HJiPrD0ZN1Fz0qwXkzi2P8UCQrLJcEJ0NQm
+	 RRyO3y7dMF8eIdOVhAiVSC/OnzfRBxI14QLOyOienvbo2DaemUfgQeG2ga+ixJeUe6b2M
+	 DVsqY+H64G9da/+5kx5GkPK9LkUMfU2OaF7p8Icg5eQrcee3I4wg+L8IXhkXLduUJk8u8
+	 z5RsAAfKYfpYuZlHYxgMBQ3NMiuNh3t30bHi0m66MPi3RjGV1yPrRU1LncYSEc+F5hFAu
+	 9BHT1hLZ1xIxdy3YDJUClJWXLBxh9HC0rpfgiPuaQ2228l+BOopiNSh9YvCGsNCtqgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h1npNfbv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgbntcLW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08CD9606A31D;
-	Wed, 16 Dec 2026 15:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED44A606A31D;
+	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h1npNfbv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A55A1F00936;
-	Wed, 16 Dec 2026 15:23:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UgbntcLW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446221F01562;
+	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434596;
-	bh=HrwTTWLAAIU6yMEee7gjjxo+OdN++xAeWwiO4ARmpng=;
+	s=korg; t=1797434599;
+	bh=3THCwJkIvvXYIq4GP/F1BjobamoLu4KZbS/k8yYSmE0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h1npNfbv6wsGFoQTFQY+qm/tXZOJJJGVOaNVttMHY7G/ZsrJ4f+70EMM8yY56BUf3
-	 a4IXC1puGcIhU2XrIfcdweiW4pOZ6J/fiBn/dKVqqvs4YZfUsHvUbRUkS5AuDljbXF
-	 yEizGbZdjqWhvsCSzzv6FFc7XzHGkODV7sFd9aTs=
+	b=UgbntcLWyAhjqgvC3HfHFpLAoPFH9AVigPWOHWsz+4ofdDsmamO885+yzrK+Ds8j6
+	 D+Dn+RHPecomJtkKUTd/zSfuw89UUUZMPPls0lM4KxEbPoVDPq4vf9unGtXjZ69XX+
+	 df4w/b1P6DUcfTfCfE6W5ZY4vHbdw4kbNB/pHB2I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiaming Zhang <r772577952@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0400/1124] ext4: clear in-inode xattr space before adding the first xattr
-Date: Wed, 16 Dec 2026 15:42:21 +0100
-Message-ID: <20261216145352.414396283@linuxfoundation.org>
+	Lukas Czerner <lukas@czerner.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0401/1124] ext4: fix failed migrate freeing extent tree blocks
+Date: Wed, 16 Dec 2026 15:42:22 +0100
+Message-ID: <20261216145352.441477145@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,80 +68,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Zhang <r772577952@gmail.com>
+From: Lukas Czerner <lukas@czerner.cz>
 
-commit 356c926061758e4a578f3d42069eca65f13d1e80 upstream.
+commit 6bda1a98b7ce2f88a0e206756999f608f8437722 upstream.
 
-An inode can hold extended attributes in the space that follows its extra
-fields, whose size is given by i_extra_isize.  When ext4 loads an inode,
-ext4_iget_extra_inode() validates that space only if it starts with the
-xattr magic, and only then sets EXT4_STATE_XATTR.  Without the magic, the
-space is treated as empty and is not checked.
+In case ext4_ext_swap_inode_data() fails it will clean up a failed
+migration by freeing the extent tree in the tmp_inode. However, in
+case we already copied the temporary inode's extent tree root into
+the original inode, the process has been functionally finished.
+The error case clean up calls free_ext_block() which will free those
+extent tree blocks while the original inode already points at them and
+the filesystem ends up with multiply claimed blocks.
 
-ext4_xattr_ibody_set() passes the space to ext4_xattr_set_entry() whether
-or not EXT4_STATE_XATTR is set.  ext4_xattr_set_entry() walks the entries
-there to find min_offs, the lowest value offset.  That offset decides
-whether the new value fits and where the value is copied:
+Fix it by resetting the temporary inode's root to an empty tree right
+after copying i_data to the original inode, so free_ext_block() won't
+free the original inode extent tree blocks. Move temporary inode's
+i_blocks as well so eviction won't try to truncate metadata blocks the
+tmp_inode no longer owns.
 
-	free = min_offs - ((void *)last - s->base) - sizeof(__u32);
-	...
-	void *val = s->base + min_offs - new_size;
-
-A crafted image can leave non-zero bytes in that space without the magic
-where ext4 looks for it, for example by shrinking i_extra_isize.  Those
-bytes are parsed as entries, and an entry that claims an in-inode value at
-offset 0 sets min_offs to 0.  Because free is a size_t, the subtraction
-then wraps around to a huge value, and the free space check passes although
-the value does not fit.  The value is copied new_size bytes before the
-start of the space, over the inode's own fields and, for a large value, the
-memory in front of the inode.
-
-On a kernel without KASAN, the copy corrupts memory: it overwrites the
-inode's own fields and, for a large value, also the memory in front of the
-inode.  The bytes and their length are decided by the setxattr() caller.
-Nothing is freed and reused here, so the use-after-free in the report only
-reflects where the write happened to land.
-
-Triggering this issue requires mounting a crafted image, which needs
-CAP_SYS_ADMIN or automounting of removable media; after that, any
-setxattr() on the file reaches this path.  The issue was found by fuzzing
-and has not been seen in production; a reproducer is available in the
-linked report.
-
-When EXT4_STATE_XATTR is not set, zero the first 32 bits of the space in
-ext4_xattr_ibody_set() before calling ext4_xattr_set_entry().  These are
-the bits IS_LAST_ENTRY() reads, so the space is treated as empty and the
-walk stops before reading any stale entry.
-
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Closes: https://lore.kernel.org/lkml/CANypQFZzxTAH=4QRRDoqH6VAw1daAq88NDWiQKoM7QTOnP40sg@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Assisted-by: Claude Code:claude-opus-5-5
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261021085635.3633692-1-r772577952@gmail.com
+Signed-off-by: Lukas Czerner <lukas@czerner.cz>
+Link: https://patch.msgid.link/20261025201803.3043712-2-lukas@czerner.cz
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/xattr.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/ext4/ext4.h    |    1 +
+ fs/ext4/extents.c |   11 ++++++++++-
+ fs/ext4/migrate.c |   13 ++++++++++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -2286,6 +2286,14 @@ int ext4_xattr_ibody_set(handle_t *handl
- 		if (IS_ERR(ea_inode))
- 			return PTR_ERR(ea_inode);
- 	}
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -3911,6 +3911,7 @@ struct ext4_extent;
+  */
+ #define EXT_MAX_BLOCKS	0xffffffff
+ 
++extern void ext4_ext_init_root(struct inode *inode);
+ extern void ext4_ext_tree_init(handle_t *handle, struct inode *inode);
+ extern int ext4_ext_index_trans_blocks(struct inode *inode, int extents);
+ extern int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -869,7 +869,11 @@ ext4_ext_binsearch(struct inode *inode,
+ 
+ }
+ 
+-void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
++/*
++ * Initialize the extent tree of inode. This only changes the in-memory
++ * inode, the caller has to mark the inode dirty.
++ */
++void ext4_ext_init_root(struct inode *inode)
+ {
+ 	struct ext4_extent_header *eh;
+ 
+@@ -879,6 +883,11 @@ void ext4_ext_tree_init(handle_t *handle
+ 	eh->eh_magic = EXT4_EXT_MAGIC;
+ 	eh->eh_max = cpu_to_le16(ext4_ext_space_root(inode, 0));
+ 	eh->eh_generation = 0;
++}
 +
++void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
++{
++	ext4_ext_init_root(inode);
+ 	ext4_mark_inode_dirty(handle, inode);
+ }
+ 
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -322,6 +322,12 @@ static int ext4_ext_swap_inode_data(hand
+ 	 */
+ 	ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
+ 	memcpy(ei->i_data, tmp_ei->i_data, sizeof(ei->i_data));
 +	/*
-+	 * Make sure xattr space is properly initialized so that
-+	 * IS_LAST_ENTRY() returns true for its first entry
++	 * The extent tree belongs to the inode now. Make tmp_inode's extent
++	 * tree empty, so that cleaning up tmp_inode can't free the tree
++	 * blocks, if we fail to finish the migration.
 +	 */
-+	if (!ext4_test_inode_state(inode, EXT4_STATE_XATTR))
-+		*(__u32 *)s->first = 0;
-+
- 	error = ext4_xattr_set_entry(i, s, handle, inode, ea_inode,
- 				     false /* is_block */);
- 	if (error) {
++	ext4_ext_init_root(tmp_inode);
+ 
+ 	/*
+ 	 * Update i_blocks with the new blocks that got
+@@ -331,10 +337,13 @@ static int ext4_ext_swap_inode_data(hand
+ 	 * While converting to extents we need not
+ 	 * update the original inode i_blocks for extent blocks
+ 	 * via quota APIs. The quota update happened via tmp_inode already.
++	 * Clear tmp_inode i_blocks to avoid truncating original data blocks
++	 * in case we fail to finish the migration.
+ 	 */
+ 	spin_lock(&inode->i_lock);
+ 	inode->i_blocks += tmp_inode->i_blocks;
+ 	spin_unlock(&inode->i_lock);
++	tmp_inode->i_blocks = 0;
+ 	up_write(&EXT4_I(inode)->i_data_sem);
+ 
+ 	/*
+@@ -561,7 +570,9 @@ err_out:
+ 		if (retval)
+ 			/*
+ 			 * if we fail to swap inode data free the extent
+-			 * details of the tmp inode
++			 * details of the tmp inode.  If the tree was already
++			 * moved to the original inode, the tmp_inode has an
++			 * empty tree and there is nothing to free.
+ 			 */
+ 			free_ext_block(handle, tmp_inode);
+ 	}
 
 
