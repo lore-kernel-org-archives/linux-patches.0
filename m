@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438020;
-	b=hYZbaPOV+gC2qTYQ7wzCMbkDRkf9dEdqPwVJVF0aWVa0RrAtChSCZxmVg1H+WHTw3PK8
-	 lZ4ZVk41FjQYjqaQKm9eYNqStXdkD+hdHrpqhfPsnxalynreILR7D/s9h2+Cug0/NOIm0
-	 hJtcJqPgNZjaRz7QRhoGK2Dwcpavh9hGyo/qOaRT8NMZDWYkjTmn7ALfyLIsSb1mpyAtO
-	 2WeIoBKjnlO6SzsjBDuO2fIK+hjskZ+pCDqwKqwJrkQW9OFU2x5LYzK4nL+0cc6L9am9n
-	 eAYx/W8JPA5fZsWjYOfGwdRfNEGWEvlnPGsOyAj/wEthBeYN2NyN4J1zq8WPBi6qH/w==
+	t=1797438023;
+	b=SyrZIYrFceCBYTpJxZJj5buh7EbYfLp7PeALEjxmv+nmnk0CjdJY8Baf5H659AmDpf2+
+	 S+JILIzX+IYZpDNAqta+6fJpGK0XniYP+dKucy8UqtwK5d2XkZLlHvp8nIpgukpKUqGjI
+	 y9+HQnV0SB+/utU7CNLH053Xi8wTAzkBa/mx23Jo43uXziPmIFETJgobYKgy5ioEVCgsK
+	 OXsqh7KQILZLib4Qlr1Tprkl6lhuyltPuqTXsGU4ryEMN0hHGUeOGxMtdJrsu00MLbH+p
+	 BEOG6znK1NSTD7tZhr24oGoYMrqXX2Wz63jS//zSn55yhqr6Risf4lTXvCIphd0KZVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438023;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pL7ZtGIxXaKCe+sjAT8xcjFHeKduPJVwJV0JNHIC+08=;
-	b=mOWM8J4FPyh75l9J5urNG24s4jOMIZbuyW5RrFWlssy9zObaXAAsx3dB6oBR4YnKL5Ez
-	 LSVt3SDMy2sfuZDnceuVzDmInudad3jBPGDDyj9vIKeSNSgEgdymNkrUh5qRpXJcANpXh
-	 kjWPmB2qF1hJpE5RCJWaa6+lrZt8AEXZr8POyPhqwizmR2tBjwqjmtdkeh6N/VwtXR+vZ
-	 OmTDsRy6PYkwa5J5exadAjffUf7Klk2WmvPzvK0wSTaerWxqG48yKCxqCqZW4GPLYjN5V
-	 SJud3SuI48743KD7yqh+MM4UdTNdfk1ZOUmJW5snuYW3IzCAc8obK2yc0yQlsrAgOLg==
+	bh=b9vsjnhn92WHeWBTPLWDiN4bfBELwaeKBCpUNO8WWwA=;
+	b=hlRvOvH33HHDwuwka8ImgslRQtRm3a1x0iuQpDa8HBajDyRgLNvzgucmLpHi++QRX0Ut
+	 bNrkU1BocChEeijFzjfVqzu5AHZJGXVnp1191r3qbjJKJQr/vTWcCgF3qDQsTi/jVIUVF
+	 Qm2YLBg2OJ5lInxGRYCwmz4222QbnDWjBxCZIemw7nUlji1I+C2UT8dVREY+8/nkPT5fM
+	 fKtGEhkczdn4CPDtmgv6W08SsvmV+lFtz/HfYA3T72P/lwtJQFlgx3i96iO8ptino4HxL
+	 kkE0Cm0lwcTcpeNKSTB0YCpTaX+NsnC/1PZFfq1jUGhenln+py8dECBdb2vVglil++A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYeKOzk5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FucFd/IR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49E29606A31D;
-	Wed, 16 Dec 2026 16:20:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADF6606A321;
+	Wed, 16 Dec 2026 16:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYeKOzk5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AD581F00936;
-	Wed, 16 Dec 2026 16:20:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FucFd/IR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5751F00936;
+	Wed, 16 Dec 2026 16:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438020;
-	bh=pL7ZtGIxXaKCe+sjAT8xcjFHeKduPJVwJV0JNHIC+08=;
+	s=korg; t=1797438023;
+	bh=b9vsjnhn92WHeWBTPLWDiN4bfBELwaeKBCpUNO8WWwA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zYeKOzk5A6N5VsVMxA5NTviv3V+jLOjV1RmPXzsHS5U3F2qTVg1EszKnf8tRBfIEh
-	 W35V8HQdDXjoG6MXYBXjmh+ZQ3zhxeo/frIo6RpY5WYqd2TJdufzzcxJRFdhnbf5gE
-	 W7ralohaTT2tgUvk928OxI0poMaYLXtn1X+jGk1c=
+	b=FucFd/IRpvEDR83w9EcI6xY0tLmVaKjpdOLDW+XAgl9id8qP1QA9ZxbsYMeJFIOgJ
+	 oQF97YAxC9Cz1GX/b7w6oIrm8/ZuuVyxWomqz3I8OJIY7B0WrHaglqI1QpdxE97Wjm
+	 ZuYNj596BHJXbeyiVlTd1PQii7RGAU9wHfPWEG/M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jacob Moroni <jmoroni@google.com>,
+	Nikolaos Gkarlis <nickgarlis@gmail.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 194/986] RDMA/irdma: Do not allow rereg_mr to revive defunct MRs
-Date: Wed, 16 Dec 2026 15:40:53 +0100
-Message-ID: <20261216145334.139538597@linuxfoundation.org>
+Subject: [PATCH 6.18 195/986] RDMA/nldev: Reply to RDMA_NLDEV_CMD_PORT_GET with its own command
+Date: Wed, 16 Dec 2026 15:40:54 +0100
+Message-ID: <20261216145334.162178363@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,49 +68,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jacob Moroni <jmoroni@google.com>
+From: Nikolaos Gkarlis <nickgarlis@gmail.com>
 
-[ Upstream commit 6b5c8236e3008f7795ce558a9235c38f829a94a4 ]
+[ Upstream commit 8cf5406b86249af4c95956cc9ea0805375fa2033 ]
 
-An MR can become "defunct" if a previous rereg_mr happened
-to fail in between deregistering the old MR in HW and
-reregistering it (e.g., due to ib_umem_get_va() failing
-in the IB_MR_REREG_TRANS case).
+nldev_port_get_doit() replies with RDMA_NLDEV_CMD_GET, while the dump
+replies with RDMA_NLDEV_CMD_PORT_GET. Use RDMA_NLDEV_CMD_PORT_GET for
+both.
 
-In this case, the MR is left in a state where the umem may
-have already been released.
-
-If rereg_mr then runs again, but without IB_MR_REREG_TRANS,
-it will end up reregistering the MR with stale translation
-info.
-
-Fix this by rejecting any attempt to reregister an MR that
-has previously failed during rereg_mr after the point where
-the MR has been deregistered in HW.
-
-Fixes: 5ac388db27c4 ("RDMA/irdma: Add support to re-register a memory region")
-Signed-off-by: Jacob Moroni <jmoroni@google.com>
-Link: https://patch.msgid.link/20261029133121.1204636-1-jmoroni@google.com
+Fixes: c3f66f7b0052 ("RDMA/netlink: Implement nldev port doit callback")
+Assisted-by: LLM
+Signed-off-by: Nikolaos Gkarlis <nickgarlis@gmail.com>
+Link: https://patch.msgid.link/20261101141521.2426198-2-nickgarlis@gmail.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/irdma/verbs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/infiniband/core/nldev.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 9ee59f0ca9c79..27fd057e5f845 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -3812,6 +3812,9 @@ static struct ib_mr *irdma_rereg_user_mr(struct ib_mr *ib_mr, int flags,
- 	if (ret)
- 		return ERR_PTR(ret);
+diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
+index b3b1d5c9f6f60..b1a6a61490a13 100644
+--- a/drivers/infiniband/core/nldev.c
++++ b/drivers/infiniband/core/nldev.c
+@@ -1246,7 +1246,8 @@ static int nldev_port_get_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	}
  
-+	if (!iwmr->is_hwreg)
-+		return ERR_PTR(-EINVAL);
-+
- 	ret = irdma_hwdereg_mr(ib_mr);
- 	if (ret)
- 		return ERR_PTR(ret);
+ 	nlh = nlmsg_put(msg, NETLINK_CB(skb).portid, nlh->nlmsg_seq,
+-			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV, RDMA_NLDEV_CMD_GET),
++			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV,
++					 RDMA_NLDEV_CMD_PORT_GET),
+ 			0, 0);
+ 	if (!nlh) {
+ 		err = -EMSGSIZE;
 -- 
 2.53.0
 
