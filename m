@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442582;
-	b=LOCrEPOJI2nc9rKpbjdJUZCTvJJLjQjSGHpybe1JXnvQhhbsybNUgJVx2fYP6XriUMXU
-	 0/sa2ygUu6Vyeh2IuEr1BvQHV3TnTlxwxxdB9B0LXTxyr5waaAiN7GSzU7NJ49xEhIVsv
-	 I/PLABUPjSdfTOQlkiOui/Z7bzz+b9GGamtKDcRIgc2WN2S6DXOfCewjWDFsHxanuL1CZ
-	 s0wIyca/ZnMlrdjNh5p/Pta3MvcmsPH5h2RsVZBf7ZZbYGgJycdoGB5UNEKmBWb2YP67n
-	 UEXFroYcvy0Hj5xYeSoKH0eTGdGfgUkejU11hWGP83SuJeqv8EzBD1DsHF0WGEsfyxw==
+	t=1797442585;
+	b=JtJYetkNvBvEJ47o4kBIwkbIvOzaYdZMAf6RwA3mKy6tF2Q7yV7+gHlhme0EPrzhJlhp
+	 GQcRtXYqM4+GQeO0wax1YdVDyyV67nVFSeVdAtK/ytgbDZSNNYzo5d8cU6DdMZKaYarVt
+	 XkiaU9KMC6cVWLzk+rVxjrubWY9Tb2Fm3rTgvaXqwr/FXlk9GWgCsJGuxY+B0alXkXv+n
+	 Ur7cxF5aXy2nKaQojFXGkdmN92NkboFaAB9wjN54tMsgHoB5w4DRiQ2LJXxbp6mNoV8GS
+	 CHacACmbGEYJhiGyCeMhTpKjGrs+54QSFadeO6+67Fo6bZUuippsJLB4Xzqr07BYkCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442585;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WoW+W65dzWD+Sdyhxt2JDgx9ReVSBqoAZ+MLwKOL7/k=;
-	b=ErlJOb/pvHSX+F4MqozQTdvqnEZg2PWElKJeYFF5oh6oTWLJgyTjq3whjxXXrtF94d78
-	 N/D88M77ZVmrgDd805MMPGUjPvM/nEBAEaN/AfNmScVXoFYc5qZh1LLy6jaRo7uLzeRlK
-	 C+/aXo2/+u5i4li1c3gRedGwZXedv8o4tR30Fund29qVIQBQMEWiX2/t71PNGwWHOtxwx
-	 sQr2wbUxJW8LPk8Pr7TYRHz6j1nZeD6LFMC9ixAsGdPgiY8dbLGMzMNgOWMGjhqvrDGx8
-	 xp196kIMG8BQlcRRJnwfbwiW3J04Q6ZZ2iaZvSbvwPc0NNTDsdodiVsfkkdd0tbQLnw==
+	bh=FKKodaRvEyAFz3Riddz0JvHv5RHosvjTZTqeJfkkUIg=;
+	b=knWJYHNIKDCx5bzUSJ8h7RWA9sKCbQME1LCw651mU2tAYS37yeDtPMrkKcT34ndZLBTj
+	 iH0wF1Nb3cuXRfuOwBtfo+qgkGzXChcbA95gHE40/i/pEHfKRMDdBPuZyGHopLjOnH1+1
+	 78o8ecK5U+39o2cmFZZHyuf1q+27BDCcyUUUU5e4hSxIFAam9xbVcObJWJ3MNKtGFCzr0
+	 y6G3lgiPMrBlZmNDbtGMTzRmwnzWOLMDOehhqYaTgugorwiMyY6P1axfoDgkvX6TbN27t
+	 sPM7X/01rPGYGGrSRGX8QPnrtrflyomQ/1rR3p1q5nARYlCSMuct9TVlue8EruS7m8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nRXPD0pU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbW8w1EP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C0E606A31D;
-	Wed, 16 Dec 2026 17:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C58606A31D;
+	Wed, 16 Dec 2026 17:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nRXPD0pU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FAC1F00936;
-	Wed, 16 Dec 2026 17:36:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbW8w1EP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636061F00936;
+	Wed, 16 Dec 2026 17:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442582;
-	bh=WoW+W65dzWD+Sdyhxt2JDgx9ReVSBqoAZ+MLwKOL7/k=;
+	s=korg; t=1797442584;
+	bh=FKKodaRvEyAFz3Riddz0JvHv5RHosvjTZTqeJfkkUIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nRXPD0pULdeJUUoMyi8hFyjW0jD/zfHkjUQUAQPJcGEJNI2JHdIP62gbY2gxXygp+
-	 Ff9KaFITjZv+C/i0hA8rS/LS9GcHJnWMYu1kmH5Su+vH6r3xED49S0yMe1k9ROBul+
-	 tcSLja+SYhVgIOVEeTeS4mhIqD25bb88lLANGTdo=
+	b=FbW8w1EPVgEbnClLd1bwL7RDvQWBfBhBEtGk+zDOzI+wXePktX/ExSpX4AA+cJvkp
+	 LVz0LB8QKTKqXfxTa7kNBZRmuLh8OKv0sjDKmExstsvhZ8CHx3aSvr8To2fnlndWfi
+	 3nBGBUfS/NfSZ1N/sWsEC3lhj0rdhUHbvv2JUIHs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohammad Shahid <mdshahid03@gmail.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 088/631] tcp: fix division by zero in tcp_cong_avoid_ai()
-Date: Wed, 16 Dec 2026 15:44:24 +0100
-Message-ID: <20261216145256.406635192@linuxfoundation.org>
+Subject: [PATCH 6.6 089/631] net/mlx5e: Copy back only replay_esn after an IPsec ESN update
+Date: Wed, 16 Dec 2026 15:44:25 +0100
+Message-ID: <20261216145256.432903227@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,46 +70,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohammad Shahid <mdshahid03@gmail.com>
+From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit 19727ac1afdaa3dac66e0f75daca7c3d156e1ca9 ]
+[ Upstream commit 3af1d1597021988c9c078938160cff335f6ac0f1 ]
 
-The tcp_cong_avoid_ai() function divides tp->snd_cwnd_cnt by
-the argument w without checking whether w is zero.
+The ESN paths rebuild a full set of attrs from the xfrm state, and
+mlx5_accel_esp_modify_xfrm() copies all of them over sa_entry->attrs
+although the hardware modify changes only the ESN fields. The rebuilt
+attrs do not carry what changed at run time, so an ESN update undoes:
 
-Since w is an unsigned value, the condition tp->snd_cwnd_cnt
->= w does not prevent division by zero when w is zero.
+- attrs.drop, set when the lifetime worker expires the SA;
+- lft.soft_packet_limit, reset by mlx5e_ipsec_handle_limits();
+- the MACs and the drop state programmed by the neighbour event
+  worker, which runs on the same unbound workqueue and can also race
+  the copy.
 
-The function is also exposed as BPF kfunc through the bpf-tcp-cc
-allowlist. The BPF verifier does not enforce a nonzero value for
-this argument.
+The software state then differs from the installed rules.
 
-Return early when w is zero to prevent division by zero.
+Copy back only replay_esn.
 
-Fixes: e78aea8b2170 ("bpf: tcp: Put some tcp cong functions in allowlist for bpf-tcp-cc")
-Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261126164150.8838-1-mdshahid03@gmail.com
+Discovered by code inspection in review of the next patch. Not
+reproduced. The ESN update was tested on ConnectX-7 (fw 28.48.1000)
+with SAs starting just below sequence number 2^31 and 2^32: no loss
+across either boundary.
+
+Fixes: b2f7b01d36a9 ("net/mlx5e: Simulate missing IPsec TX limits hardware functionality")
+Fixes: d05971a413d3 ("net/mlx5e: Add SW implementation to support IPsec 64 bit soft and hard limits")
+Fixes: 4c24272b4e2b ("net/mlx5e: Listen to ARP events to update IPsec L2 headers in tunnel mode")
+Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261126215614.792598-8-tariqt@nvidia.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_cong.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-index 723ef29d20737..1f5e816f39fa2 100644
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -474,6 +474,9 @@ EXPORT_SYMBOL_GPL(tcp_slow_start);
-  */
- __bpf_kfunc void tcp_cong_avoid_ai(struct tcp_sock *tp, u32 w, u32 acked)
- {
-+	if (unlikely(!w))
-+		return;
-+
- 	/* If credits accumulated at a higher w, apply them gently now. */
- 	if (tp->snd_cwnd_cnt >= w) {
- 		tp->snd_cwnd_cnt = 0;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c
+index 004cf295eb249..1db85468d0474 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_offload.c
+@@ -298,7 +298,7 @@ void mlx5_accel_esp_modify_xfrm(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 	if (err)
+ 		return;
+ 
+-	memcpy(&sa_entry->attrs, attrs, sizeof(sa_entry->attrs));
++	sa_entry->attrs.replay_esn = attrs->replay_esn;
+ }
+ 
+ static void mlx5e_ipsec_aso_update(struct mlx5e_ipsec_sa_entry *sa_entry,
 -- 
 2.53.0
 
