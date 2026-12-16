@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443422;
-	b=ow2uF9qtlOGX9g862pCRv25FctvenEwNOBZ6fmQn0n7QKdxfuMeZqZL945+Qvzo+ymFd
-	 YyPuXaPbVyFfvsjmxck0HIje0xz5LCwt2SFEdhCf6GqIq/5XrbgXIoz2P/15jJ5mas26U
-	 jgxGWhLMcYgokBlRcuUmYadncfTqsW2T+DGHTBrtW6EleB9+AYFEnghjLTV53nGSAE48X
-	 e7Vzxpi52C6XRstoHjARhukVnZLcUpW3giVBxK1F7lojEdeX4qOogeO9XM/lD4HAd0Qda
-	 HORo4LWVWCleAMeOReJ7XgPIyBXXuK+dNBqJTE5mOrqsMBwnnezhrlZKpTlvyOP3T1A==
+	t=1797443425;
+	b=uSIdRPFDzp/gYB7STWa4Yhnc5j0yWMvuOln0fb6m6R7EYb7YkQu5xJN+FKKTcz3l3m9S
+	 VEIApBZrwLd/IqUgZbNzCIdq76C7sGZ6C7snLoMRd1/uGKXhb6rc9SHFZhsqSZhRrzgsv
+	 z8twoi/fj7pnXDyrHTSarWbZlkxIn1IfrgXosMztrPfJhbSyt1TwvKR+iY08qjoB8etPH
+	 j5ynuC1Ub+X4weQyBUrRXtCs1Tzn/mfsmpYe2tO5lPHWQzYGWxrWygxPU4X2fgqfVkH16
+	 6YLe38boaZDN0cmiSWM7O/FKrn/5M17pacFp//m0cof2OtmPQEPKV75A126zD65YDGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nysYdkHg0kQIC3qgg1UW5sdjBunRC9ytGtypBrfX9yo=;
-	b=LAPMUB0sIBJsQW3EjKpz14Nq2q06oPyU/Bb4FdgSjTLmOzVD5Ls8T9/tX5DAQkxpJCTI
-	 IbHwQ/+iRPMICKIsvrs19WxFO6onqUl7TZsvAWO4ORPakqLI5EUSA/CBIycKEeS89yjBK
-	 wKr9UutUkgZaFKswpKrpvM8gktND4aJ+wK4yt22s5p6N8cPlhpAR0fwj47NHSXZHMUCOm
-	 QfjPDRCd2v4aYfqIp8TgdaQVeQuUpyew5kKEfllolVScUqpnDPvTT6ykNvC4mmUOlkYD1
-	 Zsd+eHbCU+2FM+uxMyUQZDjxxXQAWSoFpRsfzid+5ArJBYnp+rjgLUEj62kYtXJJTvg==
+	bh=rGjNiDJDGbhZ8K+Afy1HGFR3tub2/9rc1Bqzo6IzMMg=;
+	b=ihWHDc/JQmjpwDPIcqghuZaEiBLao76LuKH9za2lQ1cjMGWfUOL2eORGdAPuWClIc6Yg
+	 A7cCNePOMJm+wJjDdEfnXV8+IB/Tq6HMZpxSdvPpHskg3EM4NS8HLb1y8m+ZxpjBnMFIX
+	 Ef8jEX5bbM/yTs3BcDwsPjcBMNWIgk/Onn9tWWeTDy1eqdLSWNwUpUSJj5pnCG6+WNdY8
+	 u5wHCAXeat23hDP/0WZFA6eRESs3WSUXRxfRVZb0d8TI/GWMUuIaWzoqvF+zK+69V0i/l
+	 7xAIoqCurVYEBIaABK/pgLF8SkDxSjhZkHOhq1K2sc2teAYZfNy9gw42ayNdGgk2CRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sZY/RB02";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0zNul9q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A685A606A321;
-	Wed, 16 Dec 2026 17:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888B5606A31D;
+	Wed, 16 Dec 2026 17:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZY/RB02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31F91F01567;
-	Wed, 16 Dec 2026 17:50:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0zNul9q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64001F00936;
+	Wed, 16 Dec 2026 17:50:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443422;
-	bh=nysYdkHg0kQIC3qgg1UW5sdjBunRC9ytGtypBrfX9yo=;
+	s=korg; t=1797443425;
+	bh=rGjNiDJDGbhZ8K+Afy1HGFR3tub2/9rc1Bqzo6IzMMg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sZY/RB02gFdRRxNi7nc/lp2pdOI4Q6V2EKH5zQILMbUIOpw5oxnMttl9FhA/+tCrM
-	 7ReufblsxPYJVr7pm3P7iZbooVKuGd07FYO48uGq5WW8M652uIMIXSBf7/m+dPKkAS
-	 K8MSczeScu19PYZgZcjc0sfDL43M/lPbzuGUmi5k=
+	b=b0zNul9qTs64r70tK3ETStwIlW+BQISpthKKYjOuWUrNKbFdxccL53TbT82Qksfe7
+	 tYz+H6EHgbDv23qWJRH4vmXgDhUpg+r6z1+9J0ao4V2tymDCPBMoG9DCEwP89WDmXU
+	 d2J65aGdltpVgxBlbo81AU++w9wae6TYZXiIit1A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aarrayy <lp610mh@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 363/631] ata: libata-core: Add ATA_HORKAGE_NOLPM for Crucial CT240BX500SSD1
-Date: Wed, 16 Dec 2026 15:48:59 +0100
-Message-ID: <20261216145303.722352940@linuxfoundation.org>
+Subject: [PATCH 6.6 381/631] btrfs: fix return value to report partial success for direct IO writes
+Date: Wed, 16 Dec 2026 15:49:17 +0100
+Message-ID: <20261216145304.167135975@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,62 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 86aaa7e9d641c1ad1035ed2df88b8d0b48c86b30 ]
+[ Upstream commit d7e82cd9c99ecc0deedce8f90e2ecd558e3c3255 ]
 
-Commit 7627a0edef54 ("ata: ahci: Drop low power policy board type")
-dropped the board_ahci_low_power board type, and instead enables LPM if:
--The AHCI controller reports that it supports LPM (Partial/Slumber), and
--CONFIG_SATA_MOBILE_LPM_POLICY != 0, and
--The port is not defined as external in the per port PxCMD register, and
--The port is not defined as hotplug capable in the per port PxCMD
- register.
+When a direct IO write in btrfs_direct_write() is only partially
+successful, the remaining data may trigger a page fault retry or a
+fallback to buffered I/O. If this subsequent operation encounters an
+error (for example -ENOSPC, -EFAULT, or -EAGAIN if we are in a NOWAIT
+context), the  current error handling logic drops the count of already
+successfully written bytes and returns the negative error code to
+user space:
 
-Partial and Slumber LPM states can either be initiated by HIPM or DIPM.
+    return ret < 0 ? ret : written;
 
-For HIPM (host initiated power management) to get enabled, both the AHCI
-controller and the drive have to report that they support HIPM.
+This goes against the write(2) semantics, which dictate that if some data
+was successfully written before an error occurs, the system call should
+return the number of bytes written.
 
-For DIPM (device initiated power management) to get enabled, only the
-drive has to report that it supports DIPM. However, the HBA will reject
-device requests to enter LPM states which the HBA does not support.
+By returning the error code instead of the short write count, user space
+applications are misled into believing the entire write operation failed
+and that no data was persisted to disk. For append-only workloads that
+blindly retry the entire buffer upon receiving an error, this results in
+a silent data duplication and corruption, as the initial partially
+successful direct IO write is repeated.
 
-The problem is that Crucial CT240BX500SSD1 drives do not handle low power
-modes correctly. The problem was most likely not seen before because no
-one had used this drive with a AHCI controller with LPM enabled.
+Fix this by always returning the number of written bytes if we wrote
+anything, otherwise return an error.
 
-Add a quirk so that we do not enable LPM for this drive, since we see
-command timeouts if we do (even though the drive claims to support DIPM).
-
-Fixes: 7627a0edef54 ("ata: ahci: Drop low power policy board type")
-Cc: stable@vger.kernel.org
-Reported-by: Aarrayy <lp610mh@gmail.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=218832
-Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Stable-dep-of: eca06bf59235 ("ata: libata-core: Disable LPM on ADATA SU650 with firmware XD0R3C0F")
+Fixes: 51bd9563b678 ("btrfs: fix deadlock due to page faults during direct IO reads and writes")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Applied the change to btrfs_direct_write() in its original location, retaining the existing err variable and btrfs_fdatawrite_range() argument. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/btrfs/file.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index e2221d4408485..40cd3ad32bdd2 100644
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -4227,8 +4227,9 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
- 	{ "PIONEER BD-RW   BDR-207M",	NULL,	ATA_HORKAGE_NOLPM },
- 	{ "PIONEER BD-RW   BDR-205",	NULL,	ATA_HORKAGE_NOLPM },
+diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
+index 729df45bc5e47..7cb539a63e4a1 100644
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -1616,20 +1616,36 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 	/*
+ 	 * Ensure all data is persisted. We want the next direct IO read to be
+ 	 * able to read what was just written.
++	 * On success btrfs_buffered_write() incremented iocb->ki_pos already.
+ 	 */
+ 	endbyte = pos + written_buffered - 1;
+ 	err = btrfs_fdatawrite_range(inode, pos, endbyte);
+-	if (err)
++	if (err) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	err = filemap_fdatawait_range(inode->i_mapping, pos, endbyte);
+-	if (err)
++	if (err) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	written += written_buffered;
+-	iocb->ki_pos = pos + written_buffered;
+ 	invalidate_mapping_pages(file->f_mapping, pos >> PAGE_SHIFT,
+ 				 endbyte >> PAGE_SHIFT);
+ out:
+-	return err < 0 ? err : written;
++	if (err == -EIOCBQUEUED)
++		return err;
++	/*
++	 * Always report partial writes if we wrote something, otherwise it
++	 * could lead to silent corruption for some applications: for example
++	 * if an application does writes to a file opened with append only mode,
++	 * in case we succeed doing a part of the write and then fallback to
++	 * buffered IO and that fails (or return -EAGAIN because we are in a
++	 * NOWAIT context), we mislead the application into trying to write the
++	 * whole buffer again, resulting in duplicating part of the data and
++	 * therefore a corruption at the application level.
++	 */
++	return written > 0 ? written : err;
+ }
  
--	/* Crucial BX100 SSD 500GB has broken LPM support */
-+	/* Crucial devices with broken LPM support */
- 	{ "CT500BX100SSD1",		NULL,	ATA_HORKAGE_NOLPM },
-+	{ "CT240BX500SSD1",		NULL,	ATA_HORKAGE_NOLPM },
- 
- 	/* 512GB MX100 with MU01 firmware has both queued TRIM and LPM issues */
- 	{ "Crucial_CT512MX100*",	"MU01",	ATA_HORKAGE_NO_NCQ_TRIM |
+ static ssize_t btrfs_encoded_write(struct kiocb *iocb, struct iov_iter *from,
 -- 
 2.53.0
 
