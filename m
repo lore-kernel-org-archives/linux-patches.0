@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444873;
-	b=tXS1D2fZxSGAf8Iu2ulFghhNBDYXiXhVZCQ4o66z6MuqiTA80/2HfFcEYgJX6kiZy+oH
-	 OD0dUo9N7XNCmNbliEqWvhJ2w8Y5SRwpvuqVaKGB9RbZwbdJYnT7XkvnrBBHkeUE+S0dQ
-	 YypK1knv+xXzR+EC1HoqXCDRt/bKMEDtZS37LolU744nRVntlFn7mmoH/kG79qEYLw9Ld
-	 F8YtFpDBNKG1BdgFvqfO0jv6a9XvPJj9mkysdDsOo903Gh2X7ohMMwOW7euIZVfps5j92
-	 QTHnTVBLD+trvKtyafqmNZRPT7m0ZVEiuNBXvd6BKAWu4+5cag2KD5Rlo3bbTpmTJ+Q==
+	t=1797444876;
+	b=LWFQS7dHIvpWTjwytyMioRVIyj8QYYvBoSWiHxb0nzeDIfFIlHtRIxvWTblm5eiqO3tN
+	 RrruzjwCTUvSrHd8IpqpSkuYOmS/3LELFMAVB+Mm9lmKlp9vXkBWw1y7t0DFyHp3HKVbs
+	 DQi+mtBR4/4pI1956OMBqADK8yBn3uk/Jm30GwdaGGBhKhu4llgPf9jAMr0JorHE8CL7S
+	 BXkvu+D+7fkBrcPBGzbqJf0xx/Jx2VCwkFguyjjocJhNcB2eidtCDQT08NTSKeJuvlVif
+	 DEd/WSuf7YiTcZKobTtLOP590tjbPF5wZbVtTnkeZVOHCz49J3WKIMyTlS6XRgOvjBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pmf32Rx+EuDVK4UGKCgDf4o7G0lN9q+/Lzv8JbZZwPI=;
-	b=jhzPqLWSyDC2pIl5MXflx+ZCA9OW181RD06D8UTzaw0/UX+2CVe0ehS7A/oj+Y9DQXXQ
-	 FyZrOrX7pS49uaD3cohxMfBijdWzjGHcMmrgA22RfdcTEaRNuyc19+AjQRsFxrl6+GIGu
-	 lbZQvOnVqA51Orb/6y0+E4KwdRTCcR4wLncUCcj1cYJdRdzEQgXKZx/bhJdL3hdFYhzTL
-	 ShFNoPCcR2gfFfpiB00v938CDmPV5JFQzJFjw7bjguoIlDyh8MJfzozaVwBdGTNxM2o6U
-	 c8xhSFLd/ULfz8a+7yLyIUlAefUgnGPvidavjExBy9RE2JGSUcaf37b3lAQq1/JIIdQ==
+	bh=V8AkVxAQe/HvYgqZiy5Lpve9xEqThTwSgZLJnaeAJN8=;
+	b=GTHH0v1l0XB5HjGIf7CYTKSzuUh+KgZOqPIOFbUQhtCZBZGlciKpWLZh759pHD4g3fCn
+	 vxYaQrNdnrzDGrHfSL4Xs+d7lnuZDZ31jjFowyJueozpLaKPzKCqcniPXLXEko61AbKpk
+	 DMwTRzDFLMvzDVJUjq+jnhlq5wE10pg5DbylX5FV5ip4IGnGvCDs5LGYlhAH3sTJRpZaC
+	 FksGKt/wkdE1i3waoE1SK0zPR32wY9icVlelJnMEITy4GfVoV+yv/see6KDPdFBeoPmpG
+	 UZzeJjnFTCbhCxtAMznjRAZvHQRlYuMhA/9QpmUw4YEMwlJ8iBl2H5iWLVshvNDKvSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIre2qNM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULUsBaJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657FF606A32F;
-	Wed, 16 Dec 2026 18:14:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58860606A33D;
+	Wed, 16 Dec 2026 18:14:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIre2qNM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8DB1F00936;
-	Wed, 16 Dec 2026 18:14:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ULUsBaJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B821F00936;
+	Wed, 16 Dec 2026 18:14:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444873;
-	bh=Pmf32Rx+EuDVK4UGKCgDf4o7G0lN9q+/Lzv8JbZZwPI=;
+	s=korg; t=1797444876;
+	bh=V8AkVxAQe/HvYgqZiy5Lpve9xEqThTwSgZLJnaeAJN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YIre2qNMwGTxXlb7WVhVyjCk0ORzp4IZ65vBfcld+BLGKx/DDCUdeOBJ0RGbLc8w7
-	 /P3jmiZfWqsVaPLwKlU0i/X5Yp4SCQMT4YSmdoKyZ3YWY0ojA3a1XD4FI92vnfqu+U
-	 ic6Bug/NFlrymZH+z+2x9pdr9h4zWl7novuMfMx8=
+	b=ULUsBaJILBfFf2kDEHVGPp8T0M2vpu1ngToHSt4cllIN29C6tD2iJBi4gzlJTJiyl
+	 WOz2mN4u7HWlJ3CjMyu8InH3qdlsp8k7lmzhoJPATwEJxy3uEDTsE2274Us5S4H2UB
+	 NPJTE1SBnC8YF4xcGuKuA5m4w92XRPvSNRWFPZJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Yichong Chen <chenyichong@uniontech.com>,
 	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 262/540] ext4: drop tmp inode ownership before migration cleanup
-Date: Wed, 16 Dec 2026 15:48:39 +0100
-Message-ID: <20261216145253.448583414@linuxfoundation.org>
+	stable@kernel.org,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.1 263/540] ext4: fix the logical block counter overflow in indirect migration
+Date: Wed, 16 Dec 2026 15:48:40 +0100
+Message-ID: <20261216145253.473767191@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,57 +71,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Yichong Chen <chenyichong@uniontech.com>
 
-commit bfb8f5ce8815bb99770e355a916348df98181f18 upstream.
+commit 4e04e396207027060055119ed45925bc89843a12 upstream.
 
-After the extent tree is transferred to the original inode,
-ext4_journal_ensure_credits() can fail before tmp_inode is cleared. The
-subsequent iput(tmp_inode) may then free the transferred tree.
+update_tind_extent_range() advances lb->curr_block, an ext4_lblk_t, by
+max_entries * max_entries for every empty triple-indirect slot.  One
+triple-indirect block spans max_entries^3 logical blocks, which exceeds
+2^32 as soon as the block size is 8K or larger (16384^3 = 2^42 with 64K
+blocks), so the counter wraps while that block is walked.
 
-Move the existing resets of tmp_inode's size, block count and checksum
-seed before ext4_journal_ensure_credits(). This leaves the temporary inode
-ready for eviction even if obtaining journal credits fails. Keep
-ext4_ext_tree_init(), which marks the inode dirty, after the credits check.
+A wrapped counter makes the migration store a block number that is 2^32
+blocks away from the one the pointer block describes.  Two ranges can then
+end up with the same ee_block, which trips
+BUG_ON(newext->ee_block == nearex->ee_block) in ext4_ext_insert_extent(),
+and without that collision the data is still moved to the wrong logical
+block while the migration reports success.
 
-Fixes: a413036791d0 ("ext4: Provide function to handle transaction restarts")
+Keep the counter in 64 bit so that it cannot wrap, and refuse the
+migration with -EOPNOTSUPP once a data block would land on EXT_MAX_BLOCKS
+or beyond: an extent may not cover that block, because
+ext4_valid_extent() rejects a wrapping ee_block + ee_len, and only a
+corrupt block map has data there.
+
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
 Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261022070235.17849-1-chenyichong@uniontech.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Link: https://patch.msgid.link/20260914082516.3442815-1-chenyichong@uniontech.com
 Cc: stable@kernel.org
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/migrate.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ fs/ext4/migrate.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 --- a/fs/ext4/migrate.c
 +++ b/fs/ext4/migrate.c
-@@ -571,13 +571,6 @@ err_out:
- 			free_ext_block(handle, tmp_inode);
- 	}
+@@ -14,7 +14,7 @@
+  * represented by a single extent
+  */
+ struct migrate_struct {
+-	ext4_lblk_t first_block, last_block, curr_block;
++	u64 first_block, last_block, curr_block;
+ 	ext4_fsblk_t first_pblock, last_pblock;
+ };
  
--	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
--	err = ext4_journal_ensure_credits(handle, 1, 0);
--	if (err < 0) {
--		if (!retval)
--			retval = err;
--		goto out_stop;
--	}
+@@ -65,6 +65,10 @@ static int update_extent_range(handle_t
+ 			       ext4_fsblk_t pblock, struct migrate_struct *lb)
+ {
+ 	int retval;
++
++	if (lb->curr_block >= EXT_MAX_BLOCKS)
++		return -EOPNOTSUPP;
++
  	/*
- 	 * Mark the tmp_inode as of size zero
+ 	 * See if we can add on to the existing range (if it exists)
  	 */
-@@ -594,6 +587,13 @@ err_out:
- 	tmp_inode->i_blocks = 0;
- 	EXT4_I(tmp_inode)->i_csum_seed = tmp_csum_seed;
- 
-+	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
-+	err = ext4_journal_ensure_credits(handle, 1, 0);
-+	if (err < 0) {
-+		if (!retval)
-+			retval = err;
-+		goto out_stop;
-+	}
- 	/* Reset the extent details */
- 	ext4_ext_tree_init(handle, tmp_inode);
- out_stop:
 
 
