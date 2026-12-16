@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442371;
-	b=E93heoZ2G/haN0nwgrXxrJ7wn7CkG7WHGpIIA6GVlwizRCJOzWYEi3NrriBBngbI8tlk
-	 K+X6+XAQXcRH+HALrKFY45JB6gvxQxggNNATWT424b1n5FpE5e8DZh0E8XSJ1njTkmsuM
-	 TO83yOuVTtsiUhD8fx6cRpl2oLcu2Qn7GUiJIdaA2uJ5a2p5ikGaleYigmCpxzlITLNNH
-	 ho9CG3BjKjHRIp3sMhtlcttajMu3l1HNPnjPxiyg3uzrmW1I/apANBb+SE881Zu+nJTHZ
-	 jpQMcZMpElTcJx6ZGU09zqKu0xzJPHTWZm23avuqpr4C/nf24cLhglmliFSgxPObCSg==
+	t=1797442374;
+	b=Whe3n75RrtK/sju6D4ahua61nwcy+Dx+Q942hRsl8HhMonuUc6vYRjNZGv2bdl5mAZAv
+	 ot2S0VCpmacXF/OG1WYNmD0AXvK+kJR91ciqMwJt6Qt/1kL3M9sxrgs4CrCYCfWFDs1z8
+	 hqNxiP5/SjZmXm0vyT94WG51ZYqt5VjcO/bQLuupyShxots+tm3fzso7gOgdq0vwt3Uso
+	 +hnP8ime0YAsRU0IAtwrYJLL54yuYFdOztXVu1V/uitG6YVQAFMXnOVvegDRKNSvUDT5Y
+	 VLs9Q/HJv59HFF213mk50nkXi7KQUdix9dTa/UamdWKm5WWTTIvq+QCuBWY3TWL+VAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442374;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LGk1us16zNk1nHUxVYttKP6dz4XP7rU/1t4AkHEY3fs=;
-	b=D4PnKE7/Zt7rY3XJOd6Qlfrp5LM99uke2EU6DZgnIbtCDf0A2qHcmZZuNxmVOXUFVYoG
-	 GIepaoeHBJ9WNSewTZ4KcdujzAr/sUbnNRG6MIXPLJUMi9Tfh86swzvH2cQwoeA0NoyR0
-	 JtA8uzS904w+LAGmA1Wcbh5aKETm0Ugnefwe+HIQx1ALsz6Zi83Z6LbunulPSpYGsrsd/
-	 Iwzv7eVk41LQnUYb/P8YRrxR9LRzao5d0eUcx6SKNb+JH4kIkm5SjrVy2MGMTo19Bddas
-	 E7u9elNUao1kazSTfkuvKh58UlZViuimW+1VYEoQNSzc64LLFxWT6Lht7a8drRCvnwg==
+	bh=ztuZcryuai8KaGfZoP3CYxHIst6uZzB+IHSu6sy90e4=;
+	b=PWXFVwUHInmh7OLtMPmXw0r2Q3FwyZAvDh5AM8bBCuaCx0KdEyOcByqN9NN8kgKJtaPF
+	 5022mQaQWkYiSWtSST2nvWSeqwbCWoRBMYVSMe6bGuRNWlP60CSTbPJ7vlvdNI3aE3unb
+	 BFvGWA3p9AlFyb8N7zDP5rD6nYt6GIL6Qp/q7NvoqHVhcivr0OgNt00a3iHntTiCxSeEu
+	 4MrPbhciBzRzYFx/nZf9WomMccmjX4pHWhqeN/eVF9L+FhaENuucdAi6fi3SDvmm48IS5
+	 YG7bon17AByMChMiEHSzS+LRU76LkGRyQI7jFMbRc6ec76XGHQ81QsX6W+30EDcVFDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zUhXOu1K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eqicJxin;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835F8606A31D;
-	Wed, 16 Dec 2026 17:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BD9606A31D;
+	Wed, 16 Dec 2026 17:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zUhXOu1K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3AD01F00936;
-	Wed, 16 Dec 2026 17:32:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eqicJxin
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21E41F00936;
+	Wed, 16 Dec 2026 17:32:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442371;
-	bh=LGk1us16zNk1nHUxVYttKP6dz4XP7rU/1t4AkHEY3fs=;
+	s=korg; t=1797442374;
+	bh=ztuZcryuai8KaGfZoP3CYxHIst6uZzB+IHSu6sy90e4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zUhXOu1Ke4F6UnxiwZHYqDmIeq159yiPAzuVsaZdk0AoEo7ReCyAx2aRQoFtuKgjE
-	 ty26WM9oWEqYi9PC55Ctci62M6okD1wmU4dAxmDSlABYMTGSclQfw4Qgl8tIX3qjGg
-	 Avm0vcbag6n1GCrChbhcwV1BcahmB5TxX/fcyYlk=
+	b=eqicJxinJZ70C4uVNj4/KM4X5ZxVul4eXR+lynHqL5WBDoov5hzbtEbIbQDWv+MCV
+	 F58mQLzU+F/us4JoOHTLI/9qN3gMN8L7Oy5d+47dV62/Q1a2my3+D1XISkc384coCP
+	 ang8bxfSGVtMdHIVtZ7+NB3csPLkq4TAuLjb5W4o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 013/631] fs: reintroduce SB_I_MULTIROOT
-Date: Wed, 16 Dec 2026 15:43:09 +0100
-Message-ID: <20261216145254.211209239@linuxfoundation.org>
+Subject: [PATCH 6.6 014/631] lsm: put the copy up creds when an LSM hook fails
+Date: Wed, 16 Dec 2026 15:43:10 +0100
+Message-ID: <20261216145254.237902462@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,137 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
+[ Upstream commit 1868b4bac64325bf0059bd141d0185c0de5469c7 ]
 
-On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
-well (again).
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
 
-path_connected() makes ".." fail with ENOENT when the parent isn't
-reachable from the root of the mount anymore. It was added in
-commit 397d425dc26d ("vfs: Test for and handle paths that are
-unreachable from their mnt_root") for directories that get renamed out
-from under a bind mount. To avoid calling is_subdir() for every ".." it
-takes a shortcut. If the root of the mount is the root of the superblock
-every dentry is assumed to be reachable and the check is skipped.
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
 
-That doesn't hold for nfs. By default the client shares a single
-superblock between mounts of the same server filesystem, i.e. mounts
-that report the same filesystem identifier and use the same mount
-options. Those mounts can be of disjoint subtrees, e.g. two
-subdirectories of one export. NFSv2 and NFSv3 provide no way to find
-the common root of these trees so s_root is simply the root of whatever
-subtree got mounted first. For that mount mnt_root == s_root and
-path_connected() never calls is_subdir().
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
 
-This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
-handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
-which nfs raised on every superblock it might share, and
-path_connected() stopped taking the shortcut for such superblocks.
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
 
-When nfs was converted to the new mount api in commit f2aedb713c28
-("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
-into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
-lost on the way. The changelog doesn't mention it. Nothing else raised
-the flag so from v5.6 onwards path_connected() took the shortcut for nfs
-again.
-
-Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
-noticed that the flag was dead, named the fs_context conversion as the
-commit that removed its last user, and removed the flag together with
-the check in path_connected().
-
-But the flag was only unused because the conversion had dropped it by
-accident. Et voila, we're back in 2018. Mount two disjoint
-subdirectories of the same export with vers=3 and without nosharecache:
-
-    mount -t nfs -o vers=3 srv:/export/a /mnt/a
-    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
-
-Both mounts share a superblock and s_root is the root of /mnt/a. A
-process sits in /mnt/a/D1/D. Someone with write access to both trees
-renames D into b/sub, either on the server, through another client or
-through a mount of a common parent on the same client. For a rename on
-the server it's enough that anyone looks up /mnt/b/D afterwards.
-nfs_lookup() finds the cached directory inode and d_splice_alias()
-moves the existing dentry under the root of /mnt/b.
-
-Now ".." from the old working directory lands in /mnt/b which isn't
-reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
-as well. And if the root of the export is mounted too and someone walks
-down to b/sub through it then the root of /mnt/b gets spliced in below
-it and ".." climbs all the way up to the root of the exported
-filesystem.
-
-This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
-knfsd and both subdirectories mounted over loopback. With this patch
-applied ".." fails with ENOENT instead.
-
-Only mounts whose root is s_root are affected, i.e. the subtree that got
-mounted first and bind mounts of its root. Mounts with nosharecache get
-their own superblock.
-
-Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
-where nfs_fs_mount_common() used to raise it. Like before nfs raises it
-on every superblock it may share, independent of the protocol version.
-That means ".." on such superblocks always goes through is_subdir()
-again.
-
-Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Defined SB_I_MULTIROOT in the general filesystem header alongside the existing superblock flags. ]
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+[ sashal: Retained the explicit default return value of 0 required by call_int_hook() in security_inode_copy_up(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/namei.c         | 4 ++--
- fs/nfs/super.c     | 2 ++
- include/linux/fs.h | 1 +
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ security/security.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/fs/namei.c b/fs/namei.c
-index bdca82064d3d5..28bf6cebd96c4 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -659,8 +659,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
+diff --git a/security/security.c b/security/security.c
+index 517bd61269456..7c17766c79d26 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -2532,18 +2532,26 @@ void security_inode_getsecid(struct inode *inode, u32 *secid)
+ /**
+  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
+  * @src: union dentry of copy-up file
+- * @new: newly created creds
++ * @new: newly created creds, must point to NULL on entry
+  *
+  * A file is about to be copied up from lower layer to upper layer of overlay
+  * filesystem. Security module can prepare a set of new creds and modify as
+  * need be and return new creds. Caller will switch to new creds temporarily to
+  * create new file and release newly allocated creds.
+  *
+- * Return: Returns 0 on success or a negative error code on error.
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
+  */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
  {
- 	struct super_block *sb = mnt->mnt_sb;
+-	return call_int_hook(inode_copy_up, 0, src, new);
++	int rc = call_int_hook(inode_copy_up, 0, src, new);
++
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
++	}
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
  
--	/* Bind mounts can have disconnected paths */
--	if (mnt->mnt_root == sb->s_root)
-+	/* Bind mounts and multi-root filesystems can have disconnected paths */
-+	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
- 		return true;
- 
- 	return is_subdir(dentry, mnt->mnt_root);
-diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 5c14c30a84c0e..fca0d69347400 100644
---- a/fs/nfs/super.c
-+++ b/fs/nfs/super.c
-@@ -1313,6 +1313,8 @@ int nfs_get_tree_common(struct fs_context *fc)
- 		error = nfs_get_cache_cookie(s, ctx);
- 		if (error < 0)
- 			goto error_splat_super;
-+		if (!(server->flags & NFS_MOUNT_UNSHARED))
-+			s->s_iflags |= SB_I_MULTIROOT;
- 	}
- 
- 	error = nfs_get_root(s, fc);
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 9e8cc75adceef..6c1628b4aa9ae 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -1170,6 +1170,7 @@ extern int send_sigurg(struct fown_struct *fown);
- #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
- #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
- #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
-+#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
- 
- /* Possible states of 'frozen' field */
- enum {
 -- 
 2.53.0
 
