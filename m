@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438246;
-	b=324pBaY9QsJJ4xo5wPSjT9OWBwbKDP1Rq7eB9MMowdlZ+LrMIcV6tRH+Wm00dKjEMfRb
-	 UzwzFEPqDfmP1YXwoa61PnaC9j2ILxcWctWLqlyy5LwzytHuhZpu3MLbKXY8DQFPwdLg6
-	 4Vo6MDOxhnj0ezGA/yL7e1ArcwK/imUYdPfAtVK6w4uAe30ZP5mCNbEs6uYyWfxgSZfyy
-	 731sSPAhXFBs5Wv6ahMfWKbM+KCQnbTWVjzuzvT3/bvMZn4mo+t7fNHLZdssuAXz7TzXj
-	 yRsSXQmB05FhtlKNDqrjywiTY5h1PHvdiv0jNS7cUrQ5YcgrUjhvy5vQNmycPQPvPDQ==
+	t=1797438249;
+	b=H98gYFrDfSper2hWdXuFFiZ7Z4vSWTSkAwbkaLGGtcV1BOuOK7ue5PyJ80kTMWR78ueI
+	 61m57rQf0Xyi/LYObHo/d4q6k6gRLjq4lys4vcFUIdlWF1arE0/E9j4pCFi5DqQy8v1tL
+	 RXcSLVZXdgMj1+Z5yaQFcCJFAqUon/NX+xxoqid4nsvt0iDIKfne+sB+w4/3e66qvyQUF
+	 3PZDx4Y9QNshA6WOVYYxdyTCIz4Rg83knwTRwpNMYjlKQeuMBRUjwWSVEpnVUtdsJxm95
+	 RYrQH4qJu3ZM74j6jDnsNZ1VK3nTm4oYwAy9yPfi1yAvNAXFtiLat0KM3WPdNWfM94g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=awkaYVLWZuzxGusstMtHepjMOTdk4pNukZ+A4plm25o=;
-	b=HSuWp2MmcLvk1TrRclqDdkcvjOUHuXDgIxBYEvhFL1A40PV/DQRRNHGwjUuuaoa48T75
-	 LKE16Bhe3OV/fqFIlRAi0buwuveFLN406PYNZAneLWttfklnSqy+Zt717aSxLzGll65KL
-	 6APVuabHd+P62TQh0bLGHPdUJ5Z/6/UBQQj3ouv98Ojtvwd/vH7DMzXXn0LoWox7nPHF5
-	 K2CwCOTONHfctLyAfcdoTRUe8AAkyIRxdbDHae36JYyZ7BXvGtaiZi4p07ORmAbVt1SJO
-	 cKfvDbUppb24xMHTc1OANewcbOLuHERLHCpCHaCUh/rrLcgK2fTvUKHafSdmYLIhpAw==
+	bh=KL/crx8B7FvQnOxkkf7VGDv/+56WlHkCpF+TFZU2oZ0=;
+	b=IAvT2TgjLoS8RpRDXOTZI+BzMeBxGo9vSKW5ULAC2CFtLz6uAnLslg2oR8lq/LvtQetd
+	 ph+T7UUlUXSVYyg0GtwMv10QmyqbQkAT4vDtCjWdoGhmnumwTyBNGYN6LMHKeWx5cOwjp
+	 uuoah2fU9OzecYXr5CaDhTrev8NL1YPhIObwiNXHOBr+eID8FfDq17AvkO/L4OYA2ZJcD
+	 n/izDGth1aAs8U43c8LonpPG8iJaXHs70kvVsDcrIxlXz5T8C2QMrgTpPJQ4EgdmmJdD4
+	 On2isft+aAWgvaqgtpLiL9CuZaDRbP+2TfA1VwQ6zNuz3FUvhtpqUrs0vRUe4/NX5dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u39abANO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDSaAIJC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFBD606A327;
-	Wed, 16 Dec 2026 16:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED4C606A334;
+	Wed, 16 Dec 2026 16:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u39abANO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FBE11F01567;
-	Wed, 16 Dec 2026 16:24:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDSaAIJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A1F1F01567;
+	Wed, 16 Dec 2026 16:24:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438246;
-	bh=awkaYVLWZuzxGusstMtHepjMOTdk4pNukZ+A4plm25o=;
+	s=korg; t=1797438249;
+	bh=KL/crx8B7FvQnOxkkf7VGDv/+56WlHkCpF+TFZU2oZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u39abANOvljnTR8HcnuvE75HfmJkFProv2SPv8FH97QFSLdNJ2q2MvumZIa3w4VQd
-	 tgF8pNCIF1FEluD8Q94OJkdN/iu3iNVr8lKPwaMijdTWUvb2cEUiuuLU/k/5KZ5YKA
-	 pcUuA+0E8Es35qXw/ZVJu+ypddQAm6vK/tj2EHlI=
+	b=NDSaAIJC4ZXIJD7QWaT0PKdzJsFA/iuxQxAddwa5uy7gjGwvzSVd0VTo7cePWpz0D
+	 D6PvA745jIe8MvPKGti+UxoROR4ZN1Fv690RfMDeLtGkgParAsxm5gk+Hbt2mIQqgP
+	 VhAj26sRIXMJzm85lIhYEJV0pxaVmf0IbEjT/Lr4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Ben Grisdale <bengris32@protonmail.ch>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 275/986] ASoC: cs35l56: Only write ASP1TXn registers when widget is powered-up
-Date: Wed, 16 Dec 2026 15:42:14 +0100
-Message-ID: <20261216145335.950486451@linuxfoundation.org>
+Subject: [PATCH 6.18 276/986] regulator: tps65132: Fix incorrect bits for VNEG/VPOS discharge
+Date: Wed, 16 Dec 2026 15:42:15 +0100
+Message-ID: <20261216145335.972898308@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,246 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-[ Upstream commit 0085428e834ccd7d1dda72bd1e3bd3f74d93645f ]
+[ Upstream commit e9bc5937517b64b0ed34b3e73e4b1630a4505ecf ]
 
-Cache the value written to the "ASP1 TXn Source" controls and write them
-to registers only when the widget is powered-up. Remove them from the
-regmap defaults table so regmap won't write them during a regcache_sync().
+According to the TPS65132 datasheet [1], DISN (VNEG active discharge) is
+bit 0 of register 0x03, while DISP (VPOS active discharge) is bit 1, as
+described in Table 6. The driver currently has them swapped around, so
+setting the active discharge of one output changes it on the other.
 
-The ASP registers have multiple ownership, depending on the hardware
-design. They can be owned by the firmware, or by a MCU on a secondary
-control interface, or by the driver. If the driver doesn't own control
-of the ASP it must not overwrite the registers.
+Swap the bit definitions to be consistent with the datasheet.
 
-ALSA control read/write now goes to cached values in struct
-cs35l56_private. The values are written out if the widget powers up,
-which can only happen if the machine driver has connected the ASP DAI in
-a DAIlink. If the control value is changed while the widget is powered
-the change will be deferred until the next widget power-up. Changing
-the hardware mux on-the-fly while active is not supported.
-
-Fixes: 9351cf3fd92dc ("ASoC: cs35l56: Only patch ASP registers if the DAI is part of a DAIlink")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261113112935.2926431-2-rf@opensource.cirrus.com
+Fixes: 77c129bfefc8 ("regulator: tps65132: add regulator driver for TI TPS65132")
+Link: https://www.ti.com/lit/ds/symlink/tps65132.pdf [1]
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Link: https://patch.msgid.link/20261111-tps65132-discharge-fix-v1-1-c796428a5d43@protonmail.ch
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/cs35l56-shared.c |  12 ----
- sound/soc/codecs/cs35l56.c        | 104 ++++++++++++++++++++++++------
- sound/soc/codecs/cs35l56.h        |   1 +
- 3 files changed, 86 insertions(+), 31 deletions(-)
+ drivers/regulator/tps65132-regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/codecs/cs35l56-shared.c b/sound/soc/codecs/cs35l56-shared.c
-index 3001ec45a72de..e91ba13bac7bd 100644
---- a/sound/soc/codecs/cs35l56-shared.c
-+++ b/sound/soc/codecs/cs35l56-shared.c
-@@ -29,10 +29,6 @@ static const struct reg_sequence cs35l56_asp_patch[] = {
- 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
- 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
- 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
--	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
- };
+diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
+index 9c2f0dd42613d..5c693c3f93612 100644
+--- a/drivers/regulator/tps65132-regulator.c
++++ b/drivers/regulator/tps65132-regulator.c
+@@ -37,8 +37,8 @@
+ #define TPS65132_VOUT_VMAX		6000000
+ #define TPS65132_VOUT_STEP		100000
  
- int cs35l56_set_asp_patch(struct cs35l56_base *cs35l56_base)
-@@ -109,10 +105,6 @@ static const struct reg_default cs35l56_reg_defaults[] = {
- 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
- 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
- 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
--	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
- 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
- 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
-@@ -139,10 +131,6 @@ static const struct reg_default cs35l63_reg_defaults[] = {
- 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
- 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
- 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
--	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
--	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
- 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
- 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
-diff --git a/sound/soc/codecs/cs35l56.c b/sound/soc/codecs/cs35l56.c
-index 69976761ffa50..5de7d6ba3cd45 100644
---- a/sound/soc/codecs/cs35l56.c
-+++ b/sound/soc/codecs/cs35l56.c
-@@ -103,41 +103,91 @@ static const struct snd_kcontrol_new cs35l63_controls[] = {
- 		       cs35l56_dspwait_get_volsw, cs35l56_dspwait_put_volsw),
- };
+-#define TPS65132_REG_APPS_DIS_VPOS		BIT(0)
+-#define TPS65132_REG_APPS_DIS_VNEG		BIT(1)
++#define TPS65132_REG_APPS_DIS_VNEG		BIT(0)
++#define TPS65132_REG_APPS_DIS_VPOS		BIT(1)
  
-+static int cs35l56_asp_tx_get(struct snd_kcontrol *kcontrol,
-+			      struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_dapm_context *dapm = snd_soc_dapm_kcontrol_to_dapm(kcontrol);
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(dapm);
-+	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
-+	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
-+
-+	snd_soc_dapm_mutex_lock(dapm);
-+	ucontrol->value.enumerated.item[0] =
-+		snd_soc_enum_val_to_item(e, cs35l56->asp_tx_input[e->shift_l]);
-+	snd_soc_dapm_mutex_unlock(dapm);
-+
-+	return 0;
-+}
-+
-+static int cs35l56_asp_tx_put(struct snd_kcontrol *kcontrol,
-+			      struct snd_ctl_elem_value *ucontrol)
-+{
-+	struct snd_soc_dapm_context *dapm = snd_soc_dapm_kcontrol_to_dapm(kcontrol);
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(dapm);
-+	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
-+	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
-+	unsigned int item = ucontrol->value.enumerated.item[0];
-+	unsigned int val;
-+	bool change = false;
-+
-+	if (item >= e->items)
-+		return -EINVAL;
-+
-+	val = snd_soc_enum_item_to_val(e, item);
-+
-+	snd_soc_dapm_mutex_lock(dapm);
-+	if (cs35l56->asp_tx_input[e->shift_l] != val)
-+		change = true;
-+
-+	cs35l56->asp_tx_input[e->shift_l] = val;
-+	snd_soc_dapm_mutex_unlock(dapm);
-+
-+	if (change)
-+		snd_soc_dapm_mux_update_power(dapm, kcontrol, item, e, NULL);
-+
-+	return change;
-+}
-+
-+/* The shift field of each virtual enum holds the ASP TX channel index. */
- static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx1_enum,
--				  CS35L56_ASP1TX1_INPUT,
-+				  SND_SOC_NOPM,
- 				  0, CS35L56_ASP_TXn_SRC_MASK,
- 				  cs35l56_tx_input_texts,
- 				  cs35l56_tx_input_values);
- 
- static const struct snd_kcontrol_new asp1_tx1_mux =
--	SOC_DAPM_ENUM("ASP1TX1 SRC", cs35l56_asp1tx1_enum);
-+	SOC_DAPM_ENUM_EXT("ASP1TX1 SRC", cs35l56_asp1tx1_enum,
-+			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
- 
- static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx2_enum,
--				  CS35L56_ASP1TX2_INPUT,
--				  0, CS35L56_ASP_TXn_SRC_MASK,
-+				  SND_SOC_NOPM,
-+				  1, CS35L56_ASP_TXn_SRC_MASK,
- 				  cs35l56_tx_input_texts,
- 				  cs35l56_tx_input_values);
- 
- static const struct snd_kcontrol_new asp1_tx2_mux =
--	SOC_DAPM_ENUM("ASP1TX2 SRC", cs35l56_asp1tx2_enum);
-+	SOC_DAPM_ENUM_EXT("ASP1TX2 SRC", cs35l56_asp1tx2_enum,
-+			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
- 
- static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx3_enum,
--				  CS35L56_ASP1TX3_INPUT,
--				  0, CS35L56_ASP_TXn_SRC_MASK,
-+				  SND_SOC_NOPM,
-+				  2, CS35L56_ASP_TXn_SRC_MASK,
- 				  cs35l56_tx_input_texts,
- 				  cs35l56_tx_input_values);
- 
- static const struct snd_kcontrol_new asp1_tx3_mux =
--	SOC_DAPM_ENUM("ASP1TX3 SRC", cs35l56_asp1tx3_enum);
-+	SOC_DAPM_ENUM_EXT("ASP1TX3 SRC", cs35l56_asp1tx3_enum,
-+			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
- 
- static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx4_enum,
--				  CS35L56_ASP1TX4_INPUT,
--				  0, CS35L56_ASP_TXn_SRC_MASK,
-+				  SND_SOC_NOPM,
-+				  3, CS35L56_ASP_TXn_SRC_MASK,
- 				  cs35l56_tx_input_texts,
- 				  cs35l56_tx_input_values);
- 
- static const struct snd_kcontrol_new asp1_tx4_mux =
--	SOC_DAPM_ENUM("ASP1TX4 SRC", cs35l56_asp1tx4_enum);
-+	SOC_DAPM_ENUM_EXT("ASP1TX4 SRC", cs35l56_asp1tx4_enum,
-+			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
- 
- static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_sdw1tx1_enum,
- 				CS35L56_SWIRE_DP3_CH1_INPUT,
-@@ -207,6 +257,16 @@ static int cs35l56_play_event(struct snd_soc_dapm_widget *w,
- 	}
- }
- 
-+static int cs35l56_asp_tx_event(struct snd_soc_dapm_widget *w,
-+				struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
-+
-+	return regmap_write(cs35l56->base.regmap, CS35L56_ASP1TX1_INPUT + (4 * w->shift),
-+			    cs35l56->asp_tx_input[w->shift]);
-+}
-+
- static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
- 	SND_SOC_DAPM_REGULATOR_SUPPLY("VDD_B", 0, 0),
- 	SND_SOC_DAPM_REGULATOR_SUPPLY("VDD_AMP", 0, 0),
-@@ -224,14 +284,18 @@ static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
- 			    CS35L56_ASP_RX1_EN_SHIFT, 0),
- 	SND_SOC_DAPM_AIF_IN("ASP1RX2", NULL, 1, CS35L56_ASP1_ENABLES1,
- 			    CS35L56_ASP_RX2_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_OUT("ASP1TX1", NULL, 0, CS35L56_ASP1_ENABLES1,
--			     CS35L56_ASP_TX1_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_OUT("ASP1TX2", NULL, 1, CS35L56_ASP1_ENABLES1,
--			     CS35L56_ASP_TX2_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_OUT("ASP1TX3", NULL, 2, CS35L56_ASP1_ENABLES1,
--			     CS35L56_ASP_TX3_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_OUT("ASP1TX4", NULL, 3, CS35L56_ASP1_ENABLES1,
--			     CS35L56_ASP_TX4_EN_SHIFT, 0),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX1", NULL, 0, CS35L56_ASP1_ENABLES1,
-+			       CS35L56_ASP_TX1_EN_SHIFT, 0,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX2", NULL, 1, CS35L56_ASP1_ENABLES1,
-+			       CS35L56_ASP_TX2_EN_SHIFT, 0,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX3", NULL, 2, CS35L56_ASP1_ENABLES1,
-+			       CS35L56_ASP_TX3_EN_SHIFT, 0,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX4", NULL, 3, CS35L56_ASP1_ENABLES1,
-+			       CS35L56_ASP_TX4_EN_SHIFT, 0,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
- 
- 	SND_SOC_DAPM_MUX("ASP1 TX1 Source", SND_SOC_NOPM, 0, 0, &asp1_tx1_mux),
- 	SND_SOC_DAPM_MUX("ASP1 TX2 Source", SND_SOC_NOPM, 0, 0, &asp1_tx2_mux),
-@@ -944,6 +1008,8 @@ static int cs35l56_component_probe(struct snd_soc_component *component)
- 		return -ENODEV;
- 	}
- 
-+	memset(&cs35l56->asp_tx_input, 0, sizeof(cs35l56->asp_tx_input));
-+
- 	cs35l56->dsp.part = kasprintf(GFP_KERNEL, "cs35l%02x", cs35l56->base.type);
- 	if (!cs35l56->dsp.part)
- 		return -ENOMEM;
-diff --git a/sound/soc/codecs/cs35l56.h b/sound/soc/codecs/cs35l56.h
-index 40a1800a45851..03c26bce6a6fe 100644
---- a/sound/soc/codecs/cs35l56.h
-+++ b/sound/soc/codecs/cs35l56.h
-@@ -46,6 +46,7 @@ struct cs35l56_private {
- 	int speaker_id;
- 	u32 rx_mask;
- 	u32 tx_mask;
-+	u8 asp_tx_input[4];
- 	u8 asp_slot_width;
- 	u8 asp_slot_count;
- 	bool tdm_mode;
+ #define TPS65132_REGULATOR_ID_VPOS	0
+ #define TPS65132_REGULATOR_ID_VNEG	1
 -- 
 2.53.0
 
