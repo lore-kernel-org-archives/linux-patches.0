@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444218;
-	b=MyHfA+N+2WOv85h+4XDclJdJkO79UYU5GHV0RaoZXLif3H2VZBxpRfNDIKvUJj+ATQXe
-	 UMTvZpAqAmlKXHAVfUKXxgAd6Id0dYHOWpcE10fhjz6thcbtHShFFr2jJCqiGoNSz7q5/
-	 8Rz0wNAyGNY3B3WYhsOXq+7JC35nRbmUh8LYse3L5U43stODOekBMfPO7xpljZ1f07Tcd
-	 l9Z5pIAqOhI+W9TcSHYAX21WWSjE1jUGicfzfqJO2twJiAatXrfUcrQy49uQSnASwAQcs
-	 DoWctRwREHkxMXO3xL5/HhFjNP+yn8JYzZZWMJ6Ae9dLvUP12GMc6lr1duu6+tYt1Zw==
+	t=1797444220;
+	b=RueAsaguGJl15FPZUk7TmxIASd0csiIy2wn+S2B+vykTSqzWWkC7fa8U2lHcB4C3dvuD
+	 366zYo/tyLpXYs0lwFiUOYfO0G8SYWDwtTFJbGcnn2XpHEYDWkZY/IxR1XdZKnqZTLolm
+	 J/fVU9Q8aT6ukddRMJlQser8QmgLJYlgOKmYZ9e/sRt9FbseU5jEPTrYR7FBhlVRQ6sYb
+	 rWI8pUzTpyw13Pbom5KkdJ+eU4vm2r+/Kl+SQoZYgDEsPbAjIMwcr1QCwlm6BnvJLQEVb
+	 7SmQFTYFszWOIuYNq6Hho6sDTPHdCnBwCLtNeIxJ9KibFX1NnWRv2v/p27BPcAAzQzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9ko++5WgDVxc3pGBXCmoByIuWzkhF8NdfC6/P8CrW8U=;
-	b=YrCU1k/BLqf23O4fC5mCABrWJUP/mmeV4ldMdXrfpNHsIhbe/HSJfYeg5Z5YmOQOXxYq
-	 bE7wOqE38KC2GpOg1/lIw1hS/hCZBpgi2hCpvSc7ST6vGPcCgbmYY4p2jsce2NH8LxjqU
-	 9qXKY6P2z2HeRTia3O5rgoVFE11KxVjDJ/IKQdMEXDUHP8QvgqY7U9x1XpvhpYNlyn7jb
-	 8cjctrZOyKxZfFMjJ2MLF4tzJXSf7vnCzsWWISDDoXa5z8NdtjscWPkpDoR6un/f3RK7S
-	 DcEg3ruHDMfxmpBsWhNqT5u7w/z4IAC1jZliRvvA4ep2p65MrJovBhvbI3j3D9gHj7w==
+	bh=h76yYjPF2dcTWzwGlXFGouuvpbOh5Z1uQQw7jmJximU=;
+	b=2xDARMA+LfqXSADJ8UfpGowmEBOf3uH+DG6yuHJVJxDcxT7GMcfWPp/9KKO59nPWiheJ
+	 Xe8zatamk5Rx9DBGD9lhhx3gctBEEWrY7b/TyrUnhCltGNMg4Yf676PRWmSMOI0hn7Aeu
+	 oWfT1jDle7Jns83aJUuE7zUUmutYC3vssVsWMoEcLsgQrI2p/IWbTaq0cbtvt57OAGgoQ
+	 Mwt/Kzvjpkyw4ZL0vTA4MyIECaEGEHw79leHUDDsBJdpUNtf0Owdb90xoCKMHrqJhnVKV
+	 q+2uNvv2J50CwNAJEQGiy4rClpozHRpOuZe4tj/QTNrtw9mD9Rtw2MHGCW57UKYWOTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFquNwFf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mPwyIBti;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00376606A6AA;
-	Wed, 16 Dec 2026 18:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC11960A2615;
+	Wed, 16 Dec 2026 18:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFquNwFf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0361F01565;
-	Wed, 16 Dec 2026 18:03:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mPwyIBti
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD60D1F0156E;
+	Wed, 16 Dec 2026 18:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444217;
-	bh=9ko++5WgDVxc3pGBXCmoByIuWzkhF8NdfC6/P8CrW8U=;
+	s=korg; t=1797444220;
+	bh=h76yYjPF2dcTWzwGlXFGouuvpbOh5Z1uQQw7jmJximU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PFquNwFfIBQOS0F2H8DBlTZhAiKn8zTwHD04hoGJN3mHu9ssEZVRHZ3hClOEshhFV
-	 alvnnfmqSRmnyLhan6QqxddPrFJPWFLZpmXe3Iw6r04Q9+5rXRspJIG7bGpdKxHzCu
-	 hlc7hyLKryVJ/xTUV77FQCJOkiQdJwGbsSHA0FJY=
+	b=mPwyIBtiL06hqSrdeTbjX8hFvuVC1ctpl+6HrPFLWvFXEByMUNZABDuX3Fuv5n6gE
+	 IjLjMvq8ZVvKilHhleh0YYWyEqzRKZzuuHavHGU6aQsZI6vT2j1l4HOaSrqd+Dqpxs
+	 Ft3hV1Zh3kx93rFEBkovtuRsN/u6i6URQdsg2bIk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ming-Hung Tsai <mtsai@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
+	Chao Yu <chao@kernel.org>,
+	Yongpeng Yang <yangyongpeng@xiaomi.com>,
+	Jaegeuk Kim <jaegeuk@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 033/540] block: fix discard alignment for non-power-of-two granularities
-Date: Wed, 16 Dec 2026 15:44:50 +0100
-Message-ID: <20261216145247.127019067@linuxfoundation.org>
+Subject: [PATCH 6.1 034/540] f2fs: fix incorrect FI_NO_EXTENT handling in __destroy_extent_node()
+Date: Wed, 16 Dec 2026 15:44:51 +0100
+Message-ID: <20261216145247.152718222@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -72,100 +70,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Yongpeng Yang <yangyongpeng@xiaomi.com>
 
-[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
+commit 1f70ddb28a3c71df124da5fa4040c808116d6bb9 upstream.
 
-bio_discard_limit() uses round_up() and round_down(), which require a
-power-of-two alignment. However, discard_granularity need not be a power
-of two. For example, dm-thin supports data block sizes that are arbitrary
-multiples of 64 KiB and advertises the block size as its granularity.
+When __destroy_extent_node() sets the inode flag FI_NO_EXTENT, it does
+not reset the length of the largest extent to 0 and update the inode
+folio. Since modifications to the extent tree are disallowed afterward,
+the cached largest extent may become stale. This can trigger the
+following error in xfstests generic/388:
 
-With a 192 KiB granularity, discarding one complete block at offset
-384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
-thin block, so dm-thin ignores both and the mapping remains allocated.
+F2FS-fs (dm-0): sanity_check_extent_cache: inode (ino=1761) extent info [220057, 57, 6] is incorrect, run fsck to fix
 
-Use div_u64_rem() to find the starting sector's remainder without
-modifying the sector. Round the maximum bio size down with rounddown()
-and subtract the remainder so that the next bio starts on a granularity
-boundary. This handles non-power-of-two granularities and avoids a small
-initial bio when a large discard starts at an unaligned sector.
+In the f2fs_drop_inode path, __destroy_extent_node() does not need to
+guarantee that et->node_cnt is 0, because concurrency with writeback
+is expected in this path, and writeback may update the extent cache.
 
-When discard is unsupported or disabled, discard_granularity can be zero.
-Return BIO_MAX_SECTORS in that case so the existing bio submission checks
-can handle unsupported discard requests without dividing by zero.
+This patch reverts commit ed78aeebef05 ("f2fs: fix node_cnt race between
+extent node destroy and writeback"), and remove the unnecessary zero
+check of et->node_cnt.
 
-Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
-Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
-Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Fixes: ed78aeebef05 ("f2fs: fix node_cnt race between extent node destroy and writeback")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Tested-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Retained UINT_MAX in bio_discard_limit() in place of the equivalent BIO_MAX_SIZE. ]
-[ sashal: Divide by max(discard_granularity >> SECTOR_SHIFT, 1U): this tree
-  does not floor the discard granularity at the physical block size, so a
-  granularity below 512 bytes would divide by zero. ]
+Reported-by: Chao Yu <chao@kernel.org>
+Suggested-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Yongpeng Yang <yangyongpeng@xiaomi.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-lib.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ fs/f2fs/extent_cache.c | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index e59c3069e8351..49f3069ea761c 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -3,6 +3,7 @@
-  * Functions related to generic helpers functions
-  */
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/bio.h>
- #include <linux/blkdev.h>
-@@ -13,26 +14,25 @@
- static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- {
- 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
--	sector_t granularity_aligned_sector;
-+	u32 unaligned_sectors;
-+
-+	if (!discard_granularity)
-+		return BIO_MAX_SECTORS;
+diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
+index b4c14efc83cd8..c55d7d3305fc5 100644
+--- a/fs/f2fs/extent_cache.c
++++ b/fs/f2fs/extent_cache.c
+@@ -76,10 +76,9 @@ static bool __may_extent_tree(struct inode *inode, enum extent_type type)
+ 	if (!__init_may_extent_tree(inode, type))
+ 		return false;
  
- 	if (bdev_is_partition(bdev))
- 		sector += bdev->bd_start_sect;
+-	if (is_inode_flag_set(inode, FI_NO_EXTENT))
+-		return false;
+-
+ 	if (type == EX_READ) {
++		if (is_inode_flag_set(inode, FI_NO_EXTENT))
++			return false;
+ 		if (is_inode_flag_set(inode, FI_COMPRESSED_FILE) &&
+ 				 !f2fs_sb_has_readonly(F2FS_I_SB(inode)))
+ 			return false;
+@@ -624,14 +623,10 @@ static unsigned int __destroy_extent_node(struct inode *inode,
  
--	granularity_aligned_sector =
--		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+ 	while (atomic_read(&et->node_cnt)) {
+ 		write_lock(&et->lock);
+-		if (!is_inode_flag_set(inode, FI_NO_EXTENT))
+-			set_inode_flag(inode, FI_NO_EXTENT);
+ 		node_cnt += __free_extent_tree(sbi, et, nr_shrink);
+ 		write_unlock(&et->lock);
+ 	}
+ 
+-	f2fs_bug_on(sbi, atomic_read(&et->node_cnt));
 -
--	/*
--	 * Make sure subsequent bios start aligned to the discard granularity if
--	 * it needs to be split.
--	 */
--	if (granularity_aligned_sector != sector)
--		return granularity_aligned_sector - sector;
--
- 	/*
--	 * Align the bio size to the discard granularity to make splitting the bio
--	 * at discard granularity boundaries easier in the driver if needed.
-+	 * Align the bio size to the discard granularity to make splitting the
-+	 * bio at discard granularity boundaries easier in the driver if needed.
-+	 *
-+	 * If the current sector is not aligned, shorten the range so that the
-+	 * next one is aligned.
- 	 */
--	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
-+	div_u64_rem(sector, max(discard_granularity >> SECTOR_SHIFT, 1U),
-+		    &unaligned_sectors);
-+	return (rounddown(UINT_MAX, discard_granularity) >> SECTOR_SHIFT) -
-+		unaligned_sectors;
+ 	return node_cnt;
  }
  
- int __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
+@@ -657,12 +652,12 @@ static void __update_extent_tree_range(struct inode *inode,
+ 						tei->blk, 0);
+ 	write_lock(&et->lock);
+ 
+-	if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
+-		write_unlock(&et->lock);
+-		return;
+-	}
+-
+ 	if (type == EX_READ) {
++		if (is_inode_flag_set(inode, FI_NO_EXTENT)) {
++			write_unlock(&et->lock);
++			return;
++		}
++
+ 		prev = et->largest;
+ 		dei.len = 0;
+ 
 -- 
 2.53.0
 
