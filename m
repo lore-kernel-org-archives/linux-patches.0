@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440100;
-	b=EavJcndXKgAqqfcYa+OTUny4xz45uROg89hP4FoHXY4i6tEzUyNtDq9zG3p5Lho4zA32
-	 0U4SnBVlLo5MitEII+AMoGOppoien/OqDc6ALEuajrWTAj+gyZO8EDcVsaWjs79kpjAyT
-	 5biAEbg8EpyPdUZWhlIQAnGP1/0q5zAOKJc+F7LRVRV/qbridZ6pVabhEkYQ1rdLytnKQ
-	 D53pvSGsgIeoh/1l2HQLqPl+ygOHJiJ9GvKS9rTZP1t5GqFpXhKPRy8RFqDw/x6j6MKFd
-	 vmtcXeJJIRBbzevzPMdYMBSYkNenwmZkutlwSxZItiQUI/1rgI3NyLkEq066v3z5I7w==
+	t=1797440103;
+	b=0MJ3n+MOcv3Plhyj7nE+wCNii8MKo6JV/CjvrTAYy3dPcGmIVUu8QSOlxU0T0+PYghqv
+	 uxpwQS2qBv4p+uT/6BZjcJhqBwdQv1sH8CPVlbg8KHqbGi55M2RW3YQr7/SvmqxsrmkvZ
+	 6LXaNO2ZDFxGJ7jkMBxPm6E1STXuCc7RWgdsDTSdbqUgFFfpvQZZ+lHH+aC4pmdWZfJ+5
+	 d4jfbGHJ2cYORzHXZkR9UF6CPcPyaOlj7sR6/fsmi0ULH0jYegJNSUDgDRWTTpsiWOQzP
+	 hckfmjkBfj2C9kRpcAHbrt5b7yrUKl9vznRJksWOdFXsAvqAj1haXm8RtQzAY51bNFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440103;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YsnmLPndO3cn4h2d1aggs23CrRzm8UFqoN867kahEd8=;
-	b=sBahSKQaYN6kwFqvi0ci3C9bck3m3QWbEtrsVXsm2xD1XTQj3GAStiPzZXzCs/7d+v2G
-	 vmKP0pDLztE1q80hD5bdrrBoQDx7cm9O60ygnqaITuc+BFHfDgyk8nmHG+8bDbWqICPmE
-	 lCaIhNjmol3+IU4lMpvmZBJO1bIpGdlUsQfzhAb9ccPVdsIj4WnhGlSuBM/bmi8mdLuBN
-	 I7H9IInMA5MySCXWioghphmaujK9m1rigrUdHXMPmRBF2wKiFP9c+5deoxOc4Igx1XBGp
-	 mH4KfgOnB2/WkaPd798stAVq8vtSVd48yE2nPjyHfLF8/ylkXd1Wh8d6QslkM3AK9aA==
+	bh=NJOY86qCHjIW/U3BitaZKV1BoVYynOIy/naIgWJLufg=;
+	b=rCoNbmVLL+9WvFPCv7BH/l33XVC5DMokF/1DYvCj1nga3u4GdWSe9UzmUhRwvkWI9eRZ
+	 P7KV3oLjz/1LXnxWqoV4tUw9+fcgYrN4Y9J2267nvVlBG8EiTbqJ+/KelGENhusyB6EFO
+	 E570n7PsaneRsNOXLzqJPBc3Ae15YlwJYm6LZ429nwbNMqUdmxGhhHCEgaqHHZzd3jGLM
+	 DJ9JoH8kTsTBp+VxspXAcZrNbfzXaNzeoGytEix0Lpn4m1iZTOORyk2OdqVBKDU5HN+8j
+	 PoUCcylj6Ryzp1QFIlsjB+cr0hINBSofoXB9ysdlLYraMCHz3cDPIypKIMjcEDDY4sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmgLPbCE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kA+ceOqv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7134C606A320;
-	Wed, 16 Dec 2026 16:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25918606A31D;
+	Wed, 16 Dec 2026 16:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmgLPbCE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996CD1F00936;
-	Wed, 16 Dec 2026 16:54:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kA+ceOqv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1FE21F00936;
+	Wed, 16 Dec 2026 16:55:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440100;
-	bh=YsnmLPndO3cn4h2d1aggs23CrRzm8UFqoN867kahEd8=;
+	s=korg; t=1797440103;
+	bh=NJOY86qCHjIW/U3BitaZKV1BoVYynOIy/naIgWJLufg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JmgLPbCEPC/FcPRbJNCSocjWaCD+nz4nHcfiJWyoWngDnZ1sSVm05WgGgxvnq9I6B
-	 w+ZazbXIaTaUTkXc+BDtHkrm1n85G4nqoAcEeaqEgiCpWifKQfagTw2ZuWbExPmswP
-	 t/iIsXv+qTz+jI4Xu1RmDbeW33KEMco6/QyIN4jc=
+	b=kA+ceOqvPcUVlh5xLp37TT7tdxwJzZBd1fYuM6138FODAmEGrXGSe9WnheO3Ui1Kd
+	 ANwZcFB31ObbW82P51cjVUkfvl7tfWJVYX+L8JCgN+Lrm9aft5I8rtzW/kmeiUCctH
+	 X/06/46y8ElgTXZbWpXI7GNu8ICd228+7q6XjA7Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 933/986] drm/msm/adreno: Move adreno_gpu_func to catalogue
-Date: Wed, 16 Dec 2026 15:53:12 +0100
-Message-ID: <20261216145351.347023365@linuxfoundation.org>
+Subject: [PATCH 6.18 934/986] drm/msm/adreno: Move gbif_halt() to adreno_gpu_func
+Date: Wed, 16 Dec 2026 15:53:13 +0100
+Message-ID: <20261216145351.369893144@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,1138 +71,97 @@ Content-Transfer-Encoding: 8bit
 
 From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-[ Upstream commit 491fadb2b818e1d900229a1f8243de6458381306 ]
+[ Upstream commit d46b25b8c1e8dd82edd78032e51c913a08ed62c4 ]
 
-In A6x family (which is a pretty big one), there are separate
-adreno_func definitions for each sub-generations. To streamline the
-identification of the correct struct for a gpu, move it to the
-catalogue and move the gpu_init routine to struct adreno_gpu_funcs.
+Move the gbif halt fn to adreno_gpu_func so that we can call different
+implementation from common code. This will come handy when we implement
+A8x layer.
 
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/689003/
-Message-ID: <20251118-kaana-gpu-support-v4-6-86eeb8e93fb6@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/689005/
+Message-ID: <20251118-kaana-gpu-support-v4-7-86eeb8e93fb6@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Stable-dep-of: 0989920b0904 ("drm/msm/a6xx: Fix stale boot up BW vote")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/adreno/a2xx_catalog.c  |    7 -
- drivers/gpu/drm/msm/adreno/a2xx_gpu.c      |   50 +++----
- drivers/gpu/drm/msm/adreno/a2xx_gpu.h      |    2 
- drivers/gpu/drm/msm/adreno/a3xx_catalog.c  |   13 +
- drivers/gpu/drm/msm/adreno/a3xx_gpu.c      |   52 +++----
- drivers/gpu/drm/msm/adreno/a3xx_gpu.h      |    2 
- drivers/gpu/drm/msm/adreno/a4xx_catalog.c  |    7 -
- drivers/gpu/drm/msm/adreno/a4xx_gpu.c      |   54 ++++---
- drivers/gpu/drm/msm/adreno/a4xx_gpu.h      |    2 
- drivers/gpu/drm/msm/adreno/a5xx_catalog.c  |   17 +-
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c      |   61 ++++----
- drivers/gpu/drm/msm/adreno/a5xx_gpu.h      |    1 
- drivers/gpu/drm/msm/adreno/a6xx_catalog.c  |   48 +++---
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c      |  202 ++++++++++++++---------------
- drivers/gpu/drm/msm/adreno/a6xx_gpu.h      |    4 
- drivers/gpu/drm/msm/adreno/adreno_device.c |    2 
- drivers/gpu/drm/msm/adreno/adreno_gpu.h    |   11 -
- 17 files changed, 275 insertions(+), 260 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c   |    4 ++--
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c   |    7 +++++--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h |    1 +
+ 3 files changed, 8 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/msm/adreno/a2xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a2xx_catalog.c
-@@ -7,6 +7,7 @@
-  */
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -1056,7 +1056,7 @@ static void a6xx_gmu_force_off(struct a6
+ 	/* Halt the gmu cm3 core */
+ 	gmu_write(gmu, REG_A6XX_GMU_CM3_SYSRESET, 1);
  
- #include "adreno_gpu.h"
-+#include "a2xx_gpu.h"
+-	a6xx_bus_clear_pending_transactions(adreno_gpu, true);
++	adreno_gpu->funcs->bus_halt(adreno_gpu, true);
  
- static const struct adreno_info a2xx_gpus[] = {
- 	{
-@@ -19,7 +20,7 @@ static const struct adreno_info a2xx_gpu
- 		},
- 		.gmem  = SZ_256K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a2xx_gpu_init,
-+		.funcs = &a2xx_gpu_funcs,
- 	}, { /* a200 on i.mx51 has only 128kib gmem */
- 		.chip_ids = ADRENO_CHIP_IDS(0x02000001),
- 		.family = ADRENO_2XX_GEN1,
-@@ -30,7 +31,7 @@ static const struct adreno_info a2xx_gpu
- 		},
- 		.gmem  = SZ_128K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a2xx_gpu_init,
-+		.funcs = &a2xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x02020000),
- 		.family = ADRENO_2XX_GEN2,
-@@ -41,7 +42,7 @@ static const struct adreno_info a2xx_gpu
- 		},
- 		.gmem  = SZ_512K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a2xx_gpu_init,
-+		.funcs = &a2xx_gpu_funcs,
- 	}
- };
- DECLARE_ADRENO_GPULIST(a2xx);
---- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
-@@ -489,39 +489,18 @@ static u32 a2xx_get_rptr(struct msm_gpu
- 	return ring->memptrs->rptr;
- }
- 
--static const struct adreno_gpu_funcs funcs = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a2xx_hw_init,
--		.pm_suspend = msm_gpu_pm_suspend,
--		.pm_resume = msm_gpu_pm_resume,
--		.recover = a2xx_recover,
--		.submit = a2xx_submit,
--		.active_ring = adreno_active_ring,
--		.irq = a2xx_irq,
--		.destroy = a2xx_destroy,
--#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
--		.show = adreno_show,
--#endif
--		.gpu_state_get = a2xx_gpu_state_get,
--		.gpu_state_put = adreno_gpu_state_put,
--		.create_vm = a2xx_create_vm,
--		.get_rptr = a2xx_get_rptr,
--	},
--};
--
- static const struct msm_gpu_perfcntr perfcntrs[] = {
- /* TODO */
- };
- 
--struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
-+static struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
- {
- 	struct a2xx_gpu *a2xx_gpu = NULL;
- 	struct adreno_gpu *adreno_gpu;
- 	struct msm_gpu *gpu;
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct platform_device *pdev = priv->gpu_pdev;
-+	struct adreno_platform_config *config = pdev->dev.platform_data;
- 	int ret;
- 
- 	if (!pdev) {
-@@ -542,7 +521,7 @@ struct msm_gpu *a2xx_gpu_init(struct drm
- 	gpu->perfcntrs = perfcntrs;
- 	gpu->num_perfcntrs = ARRAY_SIZE(perfcntrs);
- 
--	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
-+	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
+ 	/* Reset GPU core blocks */
+ 	a6xx_gpu_sw_reset(gpu, true);
+@@ -1228,7 +1228,7 @@ static void a6xx_gmu_shutdown(struct a6x
  	if (ret)
- 		goto fail;
+ 		goto force_off;
  
-@@ -561,3 +540,26 @@ fail:
+-	a6xx_bus_clear_pending_transactions(adreno_gpu, a6xx_gpu->hung);
++	adreno_gpu->funcs->bus_halt(adreno_gpu, a6xx_gpu->hung);
  
- 	return ERR_PTR(ret);
- }
-+
-+const struct adreno_gpu_funcs a2xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a2xx_hw_init,
-+		.pm_suspend = msm_gpu_pm_suspend,
-+		.pm_resume = msm_gpu_pm_resume,
-+		.recover = a2xx_recover,
-+		.submit = a2xx_submit,
-+		.active_ring = adreno_active_ring,
-+		.irq = a2xx_irq,
-+		.destroy = a2xx_destroy,
-+#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
-+		.show = adreno_show,
-+#endif
-+		.gpu_state_get = a2xx_gpu_state_get,
-+		.gpu_state_put = adreno_gpu_state_put,
-+		.create_vm = a2xx_create_vm,
-+		.get_rptr = a2xx_get_rptr,
-+	},
-+	.init = a2xx_gpu_init,
-+};
---- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.h
-@@ -19,6 +19,8 @@ struct a2xx_gpu {
- };
- #define to_a2xx_gpu(x) container_of(x, struct a2xx_gpu, base)
- 
-+extern const struct adreno_gpu_funcs a2xx_gpu_funcs;
-+
- struct msm_mmu *a2xx_gpummu_new(struct device *dev, struct msm_gpu *gpu);
- void a2xx_gpummu_params(struct msm_mmu *mmu, dma_addr_t *pt_base,
- 		dma_addr_t *tran_error);
---- a/drivers/gpu/drm/msm/adreno/a3xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a3xx_catalog.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include "adreno_gpu.h"
-+#include "a3xx_gpu.h"
- 
- static const struct adreno_info a3xx_gpus[] = {
- 	{
-@@ -18,7 +19,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem  = SZ_128K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x03000520),
- 		.family = ADRENO_3XX,
-@@ -29,7 +30,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem  = SZ_256K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x03000600),
- 		.family = ADRENO_3XX,
-@@ -40,7 +41,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem  = SZ_128K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x03000620),
- 		.family = ADRENO_3XX,
-@@ -51,7 +52,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem = SZ_128K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(
- 			0x03020000,
-@@ -66,7 +67,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem  = SZ_512K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(
- 			0x03030000,
-@@ -81,7 +82,7 @@ static const struct adreno_info a3xx_gpu
- 		},
- 		.gmem  = SZ_1M,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a3xx_gpu_init,
-+		.funcs = &a3xx_gpu_funcs,
- 	}
- };
- DECLARE_ADRENO_GPULIST(a3xx);
---- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
-@@ -508,29 +508,6 @@ static u32 a3xx_get_rptr(struct msm_gpu
- 	return ring->memptrs->rptr;
- }
- 
--static const struct adreno_gpu_funcs funcs = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a3xx_hw_init,
--		.pm_suspend = msm_gpu_pm_suspend,
--		.pm_resume = msm_gpu_pm_resume,
--		.recover = a3xx_recover,
--		.submit = a3xx_submit,
--		.active_ring = adreno_active_ring,
--		.irq = a3xx_irq,
--		.destroy = a3xx_destroy,
--#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
--		.show = adreno_show,
--#endif
--		.gpu_busy = a3xx_gpu_busy,
--		.gpu_state_get = a3xx_gpu_state_get,
--		.gpu_state_put = adreno_gpu_state_put,
--		.create_vm = adreno_create_vm,
--		.get_rptr = a3xx_get_rptr,
--	},
--};
--
- static const struct msm_gpu_perfcntr perfcntrs[] = {
- 	{ REG_A3XX_SP_PERFCOUNTER6_SELECT, REG_A3XX_RBBM_PERFCTR_SP_6_LO,
- 			SP_ALU_ACTIVE_CYCLES, "ALUACTIVE" },
-@@ -538,13 +515,14 @@ static const struct msm_gpu_perfcntr per
- 			SP_FS_FULL_ALU_INSTRUCTIONS, "ALUFULL" },
- };
- 
--struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
-+static struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
- {
- 	struct a3xx_gpu *a3xx_gpu = NULL;
- 	struct adreno_gpu *adreno_gpu;
- 	struct msm_gpu *gpu;
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct platform_device *pdev = priv->gpu_pdev;
-+	struct adreno_platform_config *config = pdev->dev.platform_data;
- 	struct icc_path *ocmem_icc_path;
- 	struct icc_path *icc_path;
- 	int ret;
-@@ -569,7 +547,7 @@ struct msm_gpu *a3xx_gpu_init(struct drm
- 
- 	adreno_gpu->registers = a3xx_registers;
- 
--	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
-+	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
- 	if (ret)
- 		goto fail;
- 
-@@ -613,3 +591,27 @@ fail:
- 
- 	return ERR_PTR(ret);
- }
-+
-+const struct adreno_gpu_funcs a3xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a3xx_hw_init,
-+		.pm_suspend = msm_gpu_pm_suspend,
-+		.pm_resume = msm_gpu_pm_resume,
-+		.recover = a3xx_recover,
-+		.submit = a3xx_submit,
-+		.active_ring = adreno_active_ring,
-+		.irq = a3xx_irq,
-+		.destroy = a3xx_destroy,
-+#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
-+		.show = adreno_show,
-+#endif
-+		.gpu_busy = a3xx_gpu_busy,
-+		.gpu_state_get = a3xx_gpu_state_get,
-+		.gpu_state_put = adreno_gpu_state_put,
-+		.create_vm = adreno_create_vm,
-+		.get_rptr = a3xx_get_rptr,
-+	},
-+	.init = a3xx_gpu_init,
-+};
---- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.h
-@@ -23,4 +23,6 @@ struct a3xx_gpu {
- };
- #define to_a3xx_gpu(x) container_of(x, struct a3xx_gpu, base)
- 
-+extern const struct adreno_gpu_funcs a3xx_gpu_funcs;
-+
- #endif /* __A3XX_GPU_H__ */
---- a/drivers/gpu/drm/msm/adreno/a4xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a4xx_catalog.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include "adreno_gpu.h"
-+#include "a4xx_gpu.h"
- 
- static const struct adreno_info a4xx_gpus[] = {
- 	{
-@@ -19,7 +20,7 @@ static const struct adreno_info a4xx_gpu
- 		},
- 		.gmem  = SZ_256K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a4xx_gpu_init,
-+		.funcs = &a4xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x04020000),
- 		.family = ADRENO_4XX,
-@@ -30,7 +31,7 @@ static const struct adreno_info a4xx_gpu
- 		},
- 		.gmem  = (SZ_1M + SZ_512K),
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a4xx_gpu_init,
-+		.funcs = &a4xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x04030002),
- 		.family = ADRENO_4XX,
-@@ -41,7 +42,7 @@ static const struct adreno_info a4xx_gpu
- 		},
- 		.gmem  = (SZ_1M + SZ_512K),
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init  = a4xx_gpu_init,
-+		.funcs = &a4xx_gpu_funcs,
- 	}
- };
- DECLARE_ADRENO_GPULIST(a4xx);
---- a/drivers/gpu/drm/msm/adreno/a4xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a4xx_gpu.c
-@@ -627,37 +627,14 @@ static u32 a4xx_get_rptr(struct msm_gpu
- 	return ring->memptrs->rptr;
- }
- 
--static const struct adreno_gpu_funcs funcs = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a4xx_hw_init,
--		.pm_suspend = a4xx_pm_suspend,
--		.pm_resume = a4xx_pm_resume,
--		.recover = a4xx_recover,
--		.submit = a4xx_submit,
--		.active_ring = adreno_active_ring,
--		.irq = a4xx_irq,
--		.destroy = a4xx_destroy,
--#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
--		.show = adreno_show,
--#endif
--		.gpu_busy = a4xx_gpu_busy,
--		.gpu_state_get = a4xx_gpu_state_get,
--		.gpu_state_put = adreno_gpu_state_put,
--		.create_vm = adreno_create_vm,
--		.get_rptr = a4xx_get_rptr,
--	},
--	.get_timestamp = a4xx_get_timestamp,
--};
--
--struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
-+static struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
- {
- 	struct a4xx_gpu *a4xx_gpu = NULL;
- 	struct adreno_gpu *adreno_gpu;
- 	struct msm_gpu *gpu;
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct platform_device *pdev = priv->gpu_pdev;
-+	struct adreno_platform_config *config = pdev->dev.platform_data;
- 	struct icc_path *ocmem_icc_path;
- 	struct icc_path *icc_path;
- 	int ret;
-@@ -680,7 +657,7 @@ struct msm_gpu *a4xx_gpu_init(struct drm
- 	gpu->perfcntrs = NULL;
- 	gpu->num_perfcntrs = 0;
- 
--	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
-+	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
- 	if (ret)
- 		goto fail;
- 
-@@ -726,3 +703,28 @@ fail:
- 
- 	return ERR_PTR(ret);
- }
-+
-+const struct adreno_gpu_funcs a4xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a4xx_hw_init,
-+		.pm_suspend = a4xx_pm_suspend,
-+		.pm_resume = a4xx_pm_resume,
-+		.recover = a4xx_recover,
-+		.submit = a4xx_submit,
-+		.active_ring = adreno_active_ring,
-+		.irq = a4xx_irq,
-+		.destroy = a4xx_destroy,
-+#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
-+		.show = adreno_show,
-+#endif
-+		.gpu_busy = a4xx_gpu_busy,
-+		.gpu_state_get = a4xx_gpu_state_get,
-+		.gpu_state_put = adreno_gpu_state_put,
-+		.create_vm = adreno_create_vm,
-+		.get_rptr = a4xx_get_rptr,
-+	},
-+	.init = a4xx_gpu_init,
-+	.get_timestamp = a4xx_get_timestamp,
-+};
---- a/drivers/gpu/drm/msm/adreno/a4xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a4xx_gpu.h
-@@ -20,4 +20,6 @@ struct a4xx_gpu {
- };
- #define to_a4xx_gpu(x) container_of(x, struct a4xx_gpu, base)
- 
-+extern const struct adreno_gpu_funcs a4xx_gpu_funcs;
-+
- #endif /* __A4XX_GPU_H__ */
---- a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include "adreno_gpu.h"
-+#include "a5xx_gpu.h"
- 
- static const struct adreno_info a5xx_gpus[] = {
- 	{
-@@ -21,7 +22,7 @@ static const struct adreno_info a5xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
- 			  ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05000600),
- 		.family = ADRENO_5XX,
-@@ -38,7 +39,7 @@ static const struct adreno_info a5xx_gpu
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
- 			  ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a506_zap.mdt",
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05000800),
-@@ -55,7 +56,7 @@ static const struct adreno_info a5xx_gpu
- 		 */
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a508_zap.mdt",
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05000900),
-@@ -72,7 +73,7 @@ static const struct adreno_info a5xx_gpu
- 		 */
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		/* Adreno 509 uses the same ZAP as 512 */
- 		.zapfw = "a512_zap.mdt",
- 	}, {
-@@ -89,7 +90,7 @@ static const struct adreno_info a5xx_gpu
- 		 * the GDSC which appears to make it grumpy
- 		 */
- 		.inactive_period = 250,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05010200),
- 		.family = ADRENO_5XX,
-@@ -105,7 +106,7 @@ static const struct adreno_info a5xx_gpu
- 		 */
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a512_zap.mdt",
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(
-@@ -127,7 +128,7 @@ static const struct adreno_info a5xx_gpu
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
- 			ADRENO_QUIRK_FAULT_DETECT_MASK,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a530_zap.mdt",
- 	}, {
- 		.chip_ids = ADRENO_CHIP_IDS(0x05040001),
-@@ -145,7 +146,7 @@ static const struct adreno_info a5xx_gpu
- 		 */
- 		.inactive_period = 250,
- 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
--		.init = a5xx_gpu_init,
-+		.funcs = &a5xx_gpu_funcs,
- 		.zapfw = "a540_zap.mdt",
- 	}
- };
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1734,34 +1734,6 @@ static uint32_t a5xx_get_rptr(struct msm
- 	return ring->memptrs->rptr = gpu_read(gpu, REG_A5XX_CP_RB_RPTR);
- }
- 
--static const struct adreno_gpu_funcs funcs = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a5xx_hw_init,
--		.ucode_load = a5xx_ucode_load,
--		.pm_suspend = a5xx_pm_suspend,
--		.pm_resume = a5xx_pm_resume,
--		.recover = a5xx_recover,
--		.submit = a5xx_submit,
--		.active_ring = a5xx_active_ring,
--		.irq = a5xx_irq,
--		.destroy = a5xx_destroy,
--#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
--		.show = a5xx_show,
--#endif
--#if defined(CONFIG_DEBUG_FS)
--		.debugfs_init = a5xx_debugfs_init,
--#endif
--		.gpu_busy = a5xx_gpu_busy,
--		.gpu_state_get = a5xx_gpu_state_get,
--		.gpu_state_put = a5xx_gpu_state_put,
--		.create_vm = adreno_create_vm,
--		.get_rptr = a5xx_get_rptr,
--	},
--	.get_timestamp = a5xx_get_timestamp,
--};
--
- static void check_speed_bin(struct device *dev)
- {
- 	struct nvmem_cell *cell;
-@@ -1794,7 +1766,7 @@ static void check_speed_bin(struct devic
- 	devm_pm_opp_set_supported_hw(dev, &val, 1);
- }
- 
--struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
-+static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
- {
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct platform_device *pdev = priv->gpu_pdev;
-@@ -1824,7 +1796,7 @@ struct msm_gpu *a5xx_gpu_init(struct drm
- 	if (config->info->revn == 510)
- 		nr_rings = 1;
- 
--	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, nr_rings);
-+	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, nr_rings);
- 	if (ret) {
- 		a5xx_destroy(&(a5xx_gpu->base.base));
- 		return ERR_PTR(ret);
-@@ -1849,3 +1821,32 @@ struct msm_gpu *a5xx_gpu_init(struct drm
- 
- 	return gpu;
- }
-+
-+const struct adreno_gpu_funcs a5xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a5xx_hw_init,
-+		.ucode_load = a5xx_ucode_load,
-+		.pm_suspend = a5xx_pm_suspend,
-+		.pm_resume = a5xx_pm_resume,
-+		.recover = a5xx_recover,
-+		.submit = a5xx_submit,
-+		.active_ring = a5xx_active_ring,
-+		.irq = a5xx_irq,
-+		.destroy = a5xx_destroy,
-+#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
-+		.show = a5xx_show,
-+#endif
-+#if defined(CONFIG_DEBUG_FS)
-+		.debugfs_init = a5xx_debugfs_init,
-+#endif
-+		.gpu_busy = a5xx_gpu_busy,
-+		.gpu_state_get = a5xx_gpu_state_get,
-+		.gpu_state_put = a5xx_gpu_state_put,
-+		.create_vm = adreno_create_vm,
-+		.get_rptr = a5xx_get_rptr,
-+	},
-+	.init = a5xx_gpu_init,
-+	.get_timestamp = a5xx_get_timestamp,
-+};
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
-@@ -133,6 +133,7 @@ struct a5xx_preempt_record {
-  */
- #define A5XX_PREEMPT_COUNTER_SIZE (16 * 4)
- 
-+extern const struct adreno_gpu_funcs a5xx_gpu_funcs;
- 
- int a5xx_power_init(struct msm_gpu *gpu);
- void a5xx_gpmu_ucode_init(struct msm_gpu *gpu);
---- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
-@@ -681,7 +681,7 @@ static const struct adreno_info a6xx_gpu
- 		.gmem = (SZ_128K + SZ_4K),
- 		.quirks = ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gmuwrapper_funcs,
- 		.zapfw = "a610_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a612_hwcg,
-@@ -712,7 +712,7 @@ static const struct adreno_info a6xx_gpu
- 		},
- 		.gmem = (SZ_128K + SZ_4K),
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gmuwrapper_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a612_hwcg,
- 			.protect = &a630_protect,
-@@ -730,7 +730,7 @@ static const struct adreno_info a6xx_gpu
- 		.gmem = SZ_512K,
- 		.quirks = ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a615_hwcg,
-@@ -761,7 +761,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a615_hwcg,
-@@ -788,7 +788,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.protect = &a630_protect,
- 			.gmu_cgc_mode = 0x00000222,
-@@ -811,7 +811,7 @@ static const struct adreno_info a6xx_gpu
- 		.gmem = SZ_512K,
- 		.quirks = ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a615_hwcg,
-@@ -836,7 +836,7 @@ static const struct adreno_info a6xx_gpu
- 		.gmem = SZ_512K,
- 		.quirks = ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a615_hwcg,
-@@ -861,7 +861,7 @@ static const struct adreno_info a6xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a615_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a615_hwcg,
-@@ -887,7 +887,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a620_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a620_hwcg,
-@@ -910,7 +910,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a690_hwcg,
- 			.protect = &a650_protect,
-@@ -947,7 +947,7 @@ static const struct adreno_info a6xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a630_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a630_hwcg,
-@@ -967,7 +967,7 @@ static const struct adreno_info a6xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a640_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a640_hwcg,
-@@ -991,7 +991,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a650_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a650_hwcg,
-@@ -1017,7 +1017,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a660_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a660_hwcg,
-@@ -1036,7 +1036,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a690_hwcg,
- 			.protect = &a660_protect,
-@@ -1059,7 +1059,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a660_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a660_hwcg,
-@@ -1086,7 +1086,7 @@ static const struct adreno_info a6xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_4GB_VA,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a640_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a640_hwcg,
-@@ -1105,7 +1105,7 @@ static const struct adreno_info a6xx_gpu
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gpu_funcs,
- 		.zapfw = "a690_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a690_hwcg,
-@@ -1441,7 +1441,7 @@ static const struct adreno_info a7xx_gpu
- 		.gmem = SZ_128K,
- 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
- 		.quirks = ADRENO_QUIRK_HAS_HW_APRIV,
--		.init = a6xx_gpu_init,
-+		.funcs = &a6xx_gmuwrapper_funcs,
- 		.zapfw = "a702_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a702_hwcg,
-@@ -1467,7 +1467,7 @@ static const struct adreno_info a7xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_HAS_HW_APRIV |
- 			  ADRENO_QUIRK_PREEMPTION,
--		.init = a6xx_gpu_init,
-+		.funcs = &a7xx_gpu_funcs,
- 		.zapfw = "a730_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a730_hwcg,
-@@ -1488,7 +1488,7 @@ static const struct adreno_info a7xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_HAS_HW_APRIV |
- 			  ADRENO_QUIRK_PREEMPTION,
--		.init = a6xx_gpu_init,
-+		.funcs = &a7xx_gpu_funcs,
- 		.zapfw = "a740_zap.mdt",
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a740_hwcg,
-@@ -1522,7 +1522,7 @@ static const struct adreno_info a7xx_gpu
- 			  ADRENO_QUIRK_HAS_HW_APRIV |
- 			  ADRENO_QUIRK_PREEMPTION |
- 			  ADRENO_QUIRK_IFPC,
--		.init = a6xx_gpu_init,
-+		.funcs = &a7xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a740_hwcg,
- 			.protect = &a730_protect,
-@@ -1563,7 +1563,7 @@ static const struct adreno_info a7xx_gpu
- 			  ADRENO_QUIRK_HAS_HW_APRIV |
- 			  ADRENO_QUIRK_PREEMPTION |
- 			  ADRENO_QUIRK_IFPC,
--		.init = a6xx_gpu_init,
-+		.funcs = &a7xx_gpu_funcs,
- 		.zapfw = "gen70900_zap.mbn",
- 		.a6xx = &(const struct a6xx_info) {
- 			.protect = &a730_protect,
-@@ -1596,7 +1596,7 @@ static const struct adreno_info a7xx_gpu
- 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
- 			  ADRENO_QUIRK_HAS_HW_APRIV |
- 			  ADRENO_QUIRK_PREEMPTION,
--		.init = a6xx_gpu_init,
-+		.funcs = &a7xx_gpu_funcs,
- 		.a6xx = &(const struct a6xx_info) {
- 			.hwcg = a740_hwcg,
- 			.protect = &a730_protect,
+ 	/* tell the GMU we want to slumber */
+ 	ret = a6xx_gmu_notify_slumber(gmu);
 --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
 +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
-@@ -2573,100 +2573,7 @@ static int a6xx_set_supported_hw(struct
- 	return 0;
- }
+@@ -1601,7 +1601,7 @@ static void a6xx_recover(struct msm_gpu
  
--static const struct adreno_gpu_funcs funcs = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a6xx_hw_init,
--		.ucode_load = a6xx_ucode_load,
--		.pm_suspend = a6xx_gmu_pm_suspend,
--		.pm_resume = a6xx_gmu_pm_resume,
--		.recover = a6xx_recover,
--		.submit = a6xx_submit,
--		.active_ring = a6xx_active_ring,
--		.irq = a6xx_irq,
--		.destroy = a6xx_destroy,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.show = a6xx_show,
--#endif
--		.gpu_busy = a6xx_gpu_busy,
--		.gpu_get_freq = a6xx_gmu_get_freq,
--		.gpu_set_freq = a6xx_gpu_set_freq,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.gpu_state_get = a6xx_gpu_state_get,
--		.gpu_state_put = a6xx_gpu_state_put,
--#endif
--		.create_vm = a6xx_create_vm,
--		.create_private_vm = a6xx_create_private_vm,
--		.get_rptr = a6xx_get_rptr,
--		.progress = a6xx_progress,
--		.sysprof_setup = a6xx_gmu_sysprof_setup,
--	},
--	.get_timestamp = a6xx_gmu_get_timestamp,
--};
--
--static const struct adreno_gpu_funcs funcs_gmuwrapper = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a6xx_hw_init,
--		.ucode_load = a6xx_ucode_load,
--		.pm_suspend = a6xx_pm_suspend,
--		.pm_resume = a6xx_pm_resume,
--		.recover = a6xx_recover,
--		.submit = a6xx_submit,
--		.active_ring = a6xx_active_ring,
--		.irq = a6xx_irq,
--		.destroy = a6xx_destroy,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.show = a6xx_show,
--#endif
--		.gpu_busy = a6xx_gpu_busy,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.gpu_state_get = a6xx_gpu_state_get,
--		.gpu_state_put = a6xx_gpu_state_put,
--#endif
--		.create_vm = a6xx_create_vm,
--		.create_private_vm = a6xx_create_private_vm,
--		.get_rptr = a6xx_get_rptr,
--		.progress = a6xx_progress,
--	},
--	.get_timestamp = a6xx_get_timestamp,
--};
--
--static const struct adreno_gpu_funcs funcs_a7xx = {
--	.base = {
--		.get_param = adreno_get_param,
--		.set_param = adreno_set_param,
--		.hw_init = a6xx_hw_init,
--		.ucode_load = a6xx_ucode_load,
--		.pm_suspend = a6xx_gmu_pm_suspend,
--		.pm_resume = a6xx_gmu_pm_resume,
--		.recover = a6xx_recover,
--		.submit = a7xx_submit,
--		.active_ring = a6xx_active_ring,
--		.irq = a6xx_irq,
--		.destroy = a6xx_destroy,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.show = a6xx_show,
--#endif
--		.gpu_busy = a6xx_gpu_busy,
--		.gpu_get_freq = a6xx_gmu_get_freq,
--		.gpu_set_freq = a6xx_gpu_set_freq,
--#if defined(CONFIG_DRM_MSM_GPU_STATE)
--		.gpu_state_get = a6xx_gpu_state_get,
--		.gpu_state_put = a6xx_gpu_state_put,
--#endif
--		.create_vm = a6xx_create_vm,
--		.create_private_vm = a6xx_create_private_vm,
--		.get_rptr = a6xx_get_rptr,
--		.progress = a6xx_progress,
--		.sysprof_setup = a6xx_gmu_sysprof_setup,
--	},
--	.get_timestamp = a6xx_gmu_get_timestamp,
--};
--
--struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
-+static struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
- {
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct platform_device *pdev = priv->gpu_pdev;
-@@ -2676,7 +2583,7 @@ struct msm_gpu *a6xx_gpu_init(struct drm
- 	struct msm_gpu *gpu;
- 	extern int enable_preemption;
- 	bool is_a7xx;
--	int ret;
-+	int ret, nr_rings = 1;
+ 	if (adreno_has_gmu_wrapper(adreno_gpu) || adreno_has_rgmu(adreno_gpu)) {
+ 		/* Drain the outstanding traffic on memory buses */
+-		a6xx_bus_clear_pending_transactions(adreno_gpu, true);
++		adreno_gpu->funcs->bus_halt(adreno_gpu, true);
  
- 	a6xx_gpu = kzalloc(sizeof(*a6xx_gpu), GFP_KERNEL);
- 	if (!a6xx_gpu)
-@@ -2716,14 +2623,9 @@ struct msm_gpu *a6xx_gpu_init(struct drm
+ 		/* Reset the GPU to a clean state */
+ 		a6xx_gpu_sw_reset(gpu, true);
+@@ -2330,7 +2330,7 @@ static int a6xx_pm_suspend(struct msm_gp
+ 	mutex_lock(&a6xx_gpu->gmu.lock);
  
- 	if ((enable_preemption == 1) || (enable_preemption == -1 &&
- 	    (config->info->quirks & ADRENO_QUIRK_PREEMPTION)))
--		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_a7xx, 4);
--	else if (is_a7xx)
--		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_a7xx, 1);
--	else if (adreno_has_gmu_wrapper(adreno_gpu) ||
--		 of_device_is_compatible(node, "qcom,adreno-rgmu"))
--		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_gmuwrapper, 1);
--	else
--		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
-+		nr_rings = 4;
-+
-+	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, nr_rings);
- 	if (ret) {
- 		a6xx_destroy(&(a6xx_gpu->base.base));
- 		return ERR_PTR(ret);
-@@ -2769,3 +2671,97 @@ struct msm_gpu *a6xx_gpu_init(struct drm
+ 	/* Drain the outstanding traffic on memory buses */
+-	a6xx_bus_clear_pending_transactions(adreno_gpu, true);
++	adreno_gpu->funcs->bus_halt(adreno_gpu, true);
  
- 	return gpu;
- }
-+
-+const struct adreno_gpu_funcs a6xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a6xx_hw_init,
-+		.ucode_load = a6xx_ucode_load,
-+		.pm_suspend = a6xx_gmu_pm_suspend,
-+		.pm_resume = a6xx_gmu_pm_resume,
-+		.recover = a6xx_recover,
-+		.submit = a6xx_submit,
-+		.active_ring = a6xx_active_ring,
-+		.irq = a6xx_irq,
-+		.destroy = a6xx_destroy,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.show = a6xx_show,
-+#endif
-+		.gpu_busy = a6xx_gpu_busy,
-+		.gpu_get_freq = a6xx_gmu_get_freq,
-+		.gpu_set_freq = a6xx_gpu_set_freq,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.gpu_state_get = a6xx_gpu_state_get,
-+		.gpu_state_put = a6xx_gpu_state_put,
-+#endif
-+		.create_vm = a6xx_create_vm,
-+		.create_private_vm = a6xx_create_private_vm,
-+		.get_rptr = a6xx_get_rptr,
-+		.progress = a6xx_progress,
-+	},
-+	.init = a6xx_gpu_init,
-+	.get_timestamp = a6xx_gmu_get_timestamp,
-+};
-+
-+const struct adreno_gpu_funcs a6xx_gmuwrapper_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a6xx_hw_init,
-+		.ucode_load = a6xx_ucode_load,
-+		.pm_suspend = a6xx_pm_suspend,
-+		.pm_resume = a6xx_pm_resume,
-+		.recover = a6xx_recover,
-+		.submit = a6xx_submit,
-+		.active_ring = a6xx_active_ring,
-+		.irq = a6xx_irq,
-+		.destroy = a6xx_destroy,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.show = a6xx_show,
-+#endif
-+		.gpu_busy = a6xx_gpu_busy,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.gpu_state_get = a6xx_gpu_state_get,
-+		.gpu_state_put = a6xx_gpu_state_put,
-+#endif
-+		.create_vm = a6xx_create_vm,
-+		.create_private_vm = a6xx_create_private_vm,
-+		.get_rptr = a6xx_get_rptr,
-+		.progress = a6xx_progress,
-+	},
-+	.init = a6xx_gpu_init,
-+	.get_timestamp = a6xx_get_timestamp,
-+};
-+
-+const struct adreno_gpu_funcs a7xx_gpu_funcs = {
-+	.base = {
-+		.get_param = adreno_get_param,
-+		.set_param = adreno_set_param,
-+		.hw_init = a6xx_hw_init,
-+		.ucode_load = a6xx_ucode_load,
-+		.pm_suspend = a6xx_gmu_pm_suspend,
-+		.pm_resume = a6xx_gmu_pm_resume,
-+		.recover = a6xx_recover,
-+		.submit = a7xx_submit,
-+		.active_ring = a6xx_active_ring,
-+		.irq = a6xx_irq,
-+		.destroy = a6xx_destroy,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.show = a6xx_show,
-+#endif
-+		.gpu_busy = a6xx_gpu_busy,
-+		.gpu_get_freq = a6xx_gmu_get_freq,
-+		.gpu_set_freq = a6xx_gpu_set_freq,
-+#if defined(CONFIG_DRM_MSM_GPU_STATE)
-+		.gpu_state_get = a6xx_gpu_state_get,
-+		.gpu_state_put = a6xx_gpu_state_put,
-+#endif
-+		.create_vm = a6xx_create_vm,
-+		.create_private_vm = a6xx_create_private_vm,
-+		.get_rptr = a6xx_get_rptr,
-+		.progress = a6xx_progress,
-+	},
-+	.init = a6xx_gpu_init,
-+	.get_timestamp = a6xx_gmu_get_timestamp,
-+};
---- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
-@@ -216,6 +216,10 @@ struct a7xx_cp_smmu_info {
- #define A6XX_PROTECT_RDONLY(_reg, _len) \
- 	((((_len) & 0x3FFF) << 18) | ((_reg) & 0x3FFFF))
- 
-+extern const struct adreno_gpu_funcs a6xx_gpu_funcs;
-+extern const struct adreno_gpu_funcs a6xx_gmuwrapper_funcs;
-+extern const struct adreno_gpu_funcs a7xx_gpu_funcs;
-+
- static inline bool a6xx_has_gbif(struct adreno_gpu *gpu)
- {
- 	if(adreno_is_a630(gpu))
---- a/drivers/gpu/drm/msm/adreno/adreno_device.c
-+++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
-@@ -235,7 +235,7 @@ static int adreno_bind(struct device *de
- 	priv->has_cached_coherent =
- 		!!(info->quirks & ADRENO_QUIRK_HAS_CACHED_COHERENT);
- 
--	gpu = info->init(drm);
-+	gpu = info->funcs->init(drm);
- 	if (IS_ERR(gpu)) {
- 		dev_warn(drm->dev, "failed to load adreno gpu\n");
- 		return PTR_ERR(gpu);
---- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
-@@ -71,8 +71,11 @@ enum adreno_family {
- 	(((_c) >> 8)  & 0xff), \
- 	((_c) & 0xff)
- 
-+struct adreno_gpu;
-+
- struct adreno_gpu_funcs {
- 	struct msm_gpu_funcs base;
-+	struct msm_gpu *(*init)(struct drm_device *dev);
- 	int (*get_timestamp)(struct msm_gpu *gpu, uint64_t *value);
+ 	if (adreno_is_a619_holi(adreno_gpu))
+ 		a6xx_sptprac_disable(gmu);
+@@ -2702,6 +2702,7 @@ const struct adreno_gpu_funcs a6xx_gpu_f
+ 	},
+ 	.init = a6xx_gpu_init,
+ 	.get_timestamp = a6xx_gmu_get_timestamp,
++	.bus_halt = a6xx_bus_clear_pending_transactions,
  };
  
-@@ -101,7 +104,7 @@ struct adreno_info {
- 	const char *fw[ADRENO_FW_MAX];
- 	uint32_t gmem;
- 	u64 quirks;
--	struct msm_gpu *(*init)(struct drm_device *dev);
-+	const struct adreno_gpu_funcs *funcs;
- 	const char *zapfw;
- 	u32 inactive_period;
- 	union {
-@@ -683,12 +686,6 @@ OUT_PKT7(struct msm_ringbuffer *ring, ui
- 	OUT_RING(ring, PKT7(opcode, cnt));
- }
+ const struct adreno_gpu_funcs a6xx_gmuwrapper_funcs = {
+@@ -2732,6 +2733,7 @@ const struct adreno_gpu_funcs a6xx_gmuwr
+ 	},
+ 	.init = a6xx_gpu_init,
+ 	.get_timestamp = a6xx_get_timestamp,
++	.bus_halt = a6xx_bus_clear_pending_transactions,
+ };
  
--struct msm_gpu *a2xx_gpu_init(struct drm_device *dev);
--struct msm_gpu *a3xx_gpu_init(struct drm_device *dev);
--struct msm_gpu *a4xx_gpu_init(struct drm_device *dev);
--struct msm_gpu *a5xx_gpu_init(struct drm_device *dev);
--struct msm_gpu *a6xx_gpu_init(struct drm_device *dev);
--
- static inline uint32_t get_wptr(struct msm_ringbuffer *ring)
- {
- 	return (ring->cur - ring->start) % (MSM_GPU_RINGBUFFER_SZ >> 2);
+ const struct adreno_gpu_funcs a7xx_gpu_funcs = {
+@@ -2764,4 +2766,5 @@ const struct adreno_gpu_funcs a7xx_gpu_f
+ 	},
+ 	.init = a6xx_gpu_init,
+ 	.get_timestamp = a6xx_gmu_get_timestamp,
++	.bus_halt = a6xx_bus_clear_pending_transactions,
+ };
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+@@ -77,6 +77,7 @@ struct adreno_gpu_funcs {
+ 	struct msm_gpu_funcs base;
+ 	struct msm_gpu *(*init)(struct drm_device *dev);
+ 	int (*get_timestamp)(struct msm_gpu *gpu, uint64_t *value);
++	void (*bus_halt)(struct adreno_gpu *adreno_gpu, bool gx_off);
+ };
+ 
+ struct adreno_reglist {
 
 
