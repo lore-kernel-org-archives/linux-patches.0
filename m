@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434642;
-	b=sbc+2MukR7HEoaekTjUxF85t/3vIhuizjc42mZI2ukI3Z279GiiyfmftR0hvQnkJDSQo
-	 +jPvUo6orwyy8HqV9iq3zG7DhCruw30qF/o/snr1DJTuBji78Utw5vwMgej1enYn4vKGD
-	 GrgDM1B0HP3rHEgtxfb8XegZR60w48cJbvkRt0TuQRnXh5CxM+6vu7O2GvmODfjl9E7kK
-	 JFgsHrPzybwVeaJj6oyY8gNFj6Eg3UIt/LlwCoNY+Yzyn0rI9/Mza/nX827oF/l16XPxe
-	 2H0Huzn8WCols07wvQxRpVgT8WZ8Ah8NnDJAsbI5popnvCmpvnLfVxlq/lgwY881KHA==
+	t=1797434645;
+	b=tYs7fR2kEW7CNT9xkmqnTkT6sn19UE3rqT60ZRx2fSbBJ1D/qlRBvjdZ6JghvAnL+T6L
+	 Ofiez646QkBavFtwmc4CL3QCxuvH8sF9UXZv6ih3LV2Igh14bIBjBl+ti2bI7ftdNqrOc
+	 qXPKidqsAmS8fD14BsHdTQWxWjyMYBtiPxXC9nlMbmLTdQFRDefJJpmI82DIhPVlT7TNG
+	 bDeSwxps0Tb7KqWiP1S3Zm8YNfUtZbwqBCR8B3LtZZ7ta4Aan02Kv1lDHfHs1vh8XEguz
+	 Wv60qiorNV+1wO1IDqWthtI4N/RMLZkGSwNs5eWXVjfLQCQyUf1UV8pWcp+D+mGPyTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sSKrsvoi6Ro2XWIEGn0MSZD4GgMfpyP8V2PCZQL4W+M=;
-	b=wdM4DzgyvPD3JFJbxMytIV97PXFV53W7eSCSyxdCQGqovbrUy0XqdE2SVV51ImWFuE4j
-	 BnrdPiKU3ekCP1Jel3qP8hag2Q0C0O5cPhhnU5r0R2jpf+398BuA/0rL0+tll1XPd9N5t
-	 XFjfWLllVNgd1bi2Oqvbu5PlKODKtFzsP44MSk142BPk2h9z1GMxwhdbAIuxzoM8uyXCw
-	 SJob0Iee3F2OCRc4ra5LDJ0Gkk4tI1EzQERV7PCoEtcS7kW9g+ZczLiSjiHd8cF3qz8L5
-	 XLkBk233GkgS7hL6XQyeKl17WQwkml0E5STfBR0FM4YCF8pMnbaMpI8sCxS/ftxMplQ==
+	bh=OMceR5x4wZjaSEVo1EzwI6aBxZ4VlBVXBPD3ixcDbrA=;
+	b=U9j6fXkScUg8cBLXNJp+p1wqeTWscm4ZrbuJbohdG9eDgd8t2n8Qqjbz2+cr1xOlIHHZ
+	 o3084iR3NJJwUHP2vUxV+R8NsweeWosT4mpTUkMNWdZdhhg7fCABs3XxdzYJyQfUOl5ZK
+	 6LmFiEgPx0iEIEwW2SfW/NA6i2pO7W3A26tb0wYXHiPQVcjI6AtLcg68Pj8wiphE6UaLF
+	 MkrjRbCCGdufeWyvUnicoDJWi5u7Wmhr1YrOFtCb2rwk3z96Ln/Fci78KpIVujqQqHcEx
+	 qpht7Td2A/763DUDV2BhX2gUaT+Qens8V/AAtWS5S12ynxGe+WmMAZoCLnv8rIlRpVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGf3ccid;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AWDcvnP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E5F606A33F;
-	Wed, 16 Dec 2026 15:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EF4606A32C;
+	Wed, 16 Dec 2026 15:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGf3ccid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E891F00936;
-	Wed, 16 Dec 2026 15:24:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AWDcvnP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627781F01562;
+	Wed, 16 Dec 2026 15:24:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434642;
-	bh=sSKrsvoi6Ro2XWIEGn0MSZD4GgMfpyP8V2PCZQL4W+M=;
+	s=korg; t=1797434644;
+	bh=OMceR5x4wZjaSEVo1EzwI6aBxZ4VlBVXBPD3ixcDbrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OGf3ccid6BY4DE5uT2aV02EaulMBz7zj+9qq6FC7QbPm7I2FxZbL2sPF9NZSpAQRE
-	 r0se/RPD3hrmNOKVATTGWl169YQcPfEKmJ5IyF+EQX2f0UOkbpBWoSMbtacamcpwY3
-	 oxZ3Kn37WIo3Jx+C8CILyyVM6UimQDSlWJmVvYws=
+	b=AWDcvnP2GOy4lJqAdJxePOYXamh/BE7vIAQnNRrlv7Gai08AwWvJ9OJKB4xPnPiQr
+	 rEJxB48avWlbHklpnc6KQk55Lz6p0lcebBy/1zWAhGbzBxyp/XwXxy719ERs0JY1W1
+	 Y9ScyBw2SDe6Kizy6oIxXYcRr4GdN5oJF4jTdBjc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
+	syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com,
+	Deepanshu Kartikey <kartikey406@gmail.com>,
 	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0418/1124] ext4: return an error when a journal block is not mapped
-Date: Wed, 16 Dec 2026 15:42:39 +0100
-Message-ID: <20261216145352.865248017@linuxfoundation.org>
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0419/1124] ext4: add bounds check for e_value_offs in ext4_read_inline_data
+Date: Wed, 16 Dec 2026 15:42:40 +0100
+Message-ID: <20261216145352.891062860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,47 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Deepanshu Kartikey <kartikey406@gmail.com>
 
-commit 2cfcd9fa8734c1c526de8a17bda00db0a454e276 upstream.
+commit 3b9f870a75492c1704448cd27ec13781948033ed upstream.
 
-If the internal journal inode contains a hole, ext4_map_blocks() returns
-0. ext4_journal_bmap() logs "journal bmap failed" and aborts the
-journal, but also returns 0 and leaves *block unchanged.
+ext4_read_inline_data() reads the location of an inline data xattr
+value directly from entry->e_value_offs without validating it against
+the actual bounds of the inode's xattr area. A corrupted filesystem
+image can set e_value_offs to an out-of-range value, causing the
+subsequent memcpy() to read from an address far outside the inode
+buffer, including memory that has already been freed and reused for
+something else. This mirrors the check already performed in
+ext4_xattr_ibody_get(), which is missing here.
 
-jbd2_journal_bmap() takes that as success and uses the unchanged logical
-journal block number as a physical filesystem block number. Journal I/O
-can then overwrite filesystem blocks outside the journal despite the
-abort.
+Add a bounds check on the computed source pointer against the end of
+the inode's xattr area before the memcpy, and reject the read with
+-EFSCORRUPTED if it would go out of bounds.
 
-Return -EFSCORRUPTED for a hole, matching the error passed to
-jbd2_journal_abort(). Keep propagating negative mapping errors.
-
-Fixes: 62913ae96de7 ("ext4, jbd2: add an optimized bmap for the journal inode")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
+Reported-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=085a394c92518a04fd09
+Tested-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261016103726.98553-1-kmehltretter@gmail.com
+Link: https://patch.msgid.link/20260918010558.8210-1-kartikey406@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/super.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/ext4/inline.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5990,7 +5990,9 @@ static int ext4_journal_bmap(journal_t *
- 		ext4_msg(journal->j_inode->i_sb, KERN_CRIT,
- 			 "journal bmap failed: block %llu ret %d\n",
- 			 *block, ret);
--		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
-+		if (!ret)
-+			ret = -EFSCORRUPTED;
-+		jbd2_journal_abort(journal, ret);
- 		return ret;
- 	}
- 	*block = map.m_pblk;
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -187,6 +187,8 @@ static int ext4_read_inline_data(struct
+ 	struct ext4_xattr_ibody_header *header;
+ 	int cp_len = 0;
+ 	struct ext4_inode *raw_inode;
++	void *end, *p;
++	u16 offset;
+ 
+ 	if (!len)
+ 		return 0;
+@@ -205,13 +207,21 @@ static int ext4_read_inline_data(struct
+ 		goto out;
+ 
+ 	header = IHDR(inode, raw_inode);
++	end = ITAIL(inode, raw_inode);
+ 	entry = (struct ext4_xattr_entry *)((void *)raw_inode +
+ 					    EXT4_I(inode)->i_inline_off);
+ 	len = min_t(unsigned int, len,
+ 		    (unsigned int)le32_to_cpu(entry->e_value_size));
+ 
+-	memcpy(buffer,
+-	       (void *)IFIRST(header) + le16_to_cpu(entry->e_value_offs), len);
++	offset = le16_to_cpu(entry->e_value_offs);
++	p = (void *)IFIRST(header) + offset;
++
++	if (unlikely(p + len > end)) {
++		EXT4_ERROR_INODE(inode, "corrupt inline xattr entry");
++		return -EFSCORRUPTED;
++	}
++
++	memcpy(buffer, p, len);
+ 	cp_len += len;
+ 
+ out:
 
 
