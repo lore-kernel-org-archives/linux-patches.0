@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445050;
-	b=xomuvS+6g6y4wNhd9GL5OG92BSVU8K7sz6DMzvGjngAnPePZsV5WSpNNDkZJDTI3q5XO
-	 ppPfi+D/KnI88cp1xFYRp+TAPtRxr/RjLr+K0xbAbRGHvomYGCIeemwOENukOhViH5qmx
-	 VXmSeGilVuqYU43ulEwHbTM0ceazLNl5reb+hMFl9Egs4KwxGo/0p6L5zb/B0davjiTJm
-	 Ev32bfqVo+XaQtH931r8LuTAQglz0ahJHrpUYKfzHQtkG39BRje80cxp8sn+D4qNkhCxO
-	 Y2EbecCXvnSmYnCkOfUkWAKkLtfmX0FCBkwgHMl/oUmBZxjrl5x97YX6QYAzv0jUVSw==
+	t=1797445053;
+	b=wABVAW9nPwKb9XosZGgKkAGkh4eqdyM3NEPYDz7wdl5dnTaji8Y0Q+lnAzT/uwO0XbBw
+	 bKSqidAcGAleudNeq7kQVuia7H6vJW2brWNtmzk9cyYaPnEn4/TeWmRdswK5XJ/8/2XI4
+	 hZbEDXAAEIt7jDvrOXHGhmT7DEetMKn1la7nByHnLR6ANpkQkhF5yW95QaGpSh2lFzmum
+	 UiRGxj9wTEHPLYA3mrhVynyc0RfV7+c29vgbkHYrH57oZ8R4PT6R90sWF8RutXmdiZ7jU
+	 SXRLmXN6PkLQVJaoCECl+a+7H8OOX7odpVPMFx8Ww30mNtxE/yLX6m5P41oPh0gSTHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Nu2/A4ClO0KAmjCR9qKxw4VhDHo0y1YF+E2ab3CZtnw=;
-	b=Ce2rz3iyg5ySjZ5ZlyWKUZtRU3zPY3zWjwChj+DtgbReYBNRShSx7fXNngNwxbO5IRZ/
-	 08sXUhoGxHQEtR6tp8EBArA78niktOE7f4W344P2HhTO+2qNHCGToAgQA6vbTzf9osPS+
-	 H+CL9QaBPYxk3AALyr6HjFvsUzICD6SazR3jM8jQrEZ447MgUqXY7ToZZxfDoAuSlyWpt
-	 SKbKS7pMgNA1DgcVdWLj9sbQhasFN/KBpSbERsPkG1Bl4VCAgkvfWQQrBbLQiOpNIAiqU
-	 K90baxED7LJoHLn4KyKioTPGiETaNBAlfIKa190vBEOzYS0CQpxICsdK8L/xmzb7GSg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+KiHe/SXBUjh2XsBIMb9VKv0j++5fNBZinHPyPcIUHY=;
+	b=Hj+g2UKFgnMOpejV6QziuPTxvfktwrxG1w1/WfzHP4FBuZ0kP4wJdF0lDZ7poBTMCuE7
+	 hntYSyKIehRCHogPZv0nMA/TayFTZ65NsxgEAx4y9SkOBbjko2fz8i7MTPXiItyB9MQLn
+	 Wyri/9AjjBpq1qgkqjukl/u1jeO9Yxx/jdTzqzN7MHSzGcnDkdtmIRSRdmkMQVEzzdJmd
+	 cuxpLXr82uP4nSWtpWR2XAdhxUoPOXj/WmaUfiTfaCMsyxa9jecX7WHZstkgaCp96ZAT7
+	 wY0QcFY/E0anDsIGVoik463s/+9a1KadtYCREjvaFBr68AnWJ1yNWsmlGF2+3MsEnGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKRQ7f8T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vdd2aenW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B550606A326;
-	Wed, 16 Dec 2026 18:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECA28606A322;
+	Wed, 16 Dec 2026 18:17:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKRQ7f8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5081F01562;
-	Wed, 16 Dec 2026 18:17:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vdd2aenW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B5E1F00936;
+	Wed, 16 Dec 2026 18:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445050;
-	bh=Nu2/A4ClO0KAmjCR9qKxw4VhDHo0y1YF+E2ab3CZtnw=;
+	s=korg; t=1797445052;
+	bh=+KiHe/SXBUjh2XsBIMb9VKv0j++5fNBZinHPyPcIUHY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nKRQ7f8T7zTnDBlvFaLB1AGAHehiMbM4lqf4fCAj/E25Nsui0g4fCJRiEl+8rhh9y
-	 Ot/HDH13zhQSGbSmyfoGGN4ir9FefIVIIWwHyA4pPUcYXI+RFSUv5Z51gihZt1LSXN
-	 D0Jb9Yo1oBFZz3yIlv4AP2MQpAdvqAEJVEOhTegg=
+	b=Vdd2aenWnU2MbBml+rZ5dpIM2bwcXqY/SQiWjgXbUY64V8pXnjS48BP0qkIRYAsoL
+	 LJzdrNQI5d4lO4VWrQFuhT27fokSZMGTNXhWIOn9pWKDT4ARoc3S0+iVPS6J1IcfMr
+	 pFU5i6JMyMd5djKf/NgwMoa+DwrB9uo1/pxdje+0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Woodhouse <dwmw@amazon.co.uk>,
+	Michal Luczaj <mhal@rbox.co>,
 	Paolo Bonzini <pbonzini@redhat.com>,
+	David Woodhouse <dwmw@amazon.co.uk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 323/540] KVM: x86/xen: Compatibility fixes for shared runstate area
-Date: Wed, 16 Dec 2026 15:49:40 +0100
-Message-ID: <20261216145255.220627601@linuxfoundation.org>
+Subject: [PATCH 6.1 324/540] KVM: x86/xen: Fix SRCU/RCU usage in readers of evtchn_ports
+Date: Wed, 16 Dec 2026 15:49:41 +0100
+Message-ID: <20261216145255.247050878@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,608 +63,175 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Woodhouse <dwmw@amazon.co.uk>
+From: Paolo Bonzini <pbonzini@redhat.com>
 
-[ Upstream commit 5ec3289b31ab9bb209be59cee360aac4b03f320a ]
+[ Upstream commit 70eae03087a3101493d9a1cf60c86c5f65600822 ]
 
-The guest runstate area can be arbitrarily byte-aligned. In fact, even
-when a sane 32-bit guest aligns the overall structure nicely, the 64-bit
-fields in the structure end up being unaligned due to the fact that the
-32-bit ABI only aligns them to 32 bits.
+The evtchnfd structure itself must be protected by either kvm->lock or
+SRCU. Use the former in kvm_xen_eventfd_update(), since the lock is
+being taken anyway; kvm_xen_hcall_evtchn_send() instead is a reader and
+does not need kvm->lock, and is called in SRCU critical section from the
+kvm_x86_handle_exit function.
 
-So setting the ->state_entry_time field to something|XEN_RUNSTATE_UPDATE
-is buggy, because if it's unaligned then we can't update the whole field
-atomically; the low bytes might be observable before the _UPDATE bit is.
-Xen actually updates the *byte* containing that top bit, on its own. KVM
-should do the same.
+It is also important to use rcu_read_{lock,unlock}() in
+kvm_xen_hcall_evtchn_send(), because idr_remove() will *not*
+use synchronize_srcu() to wait for readers to complete.
 
-In addition, we cannot assume that the runstate area fits within a single
-page. One option might be to make the gfn_to_pfn cache cope with regions
-that cross a page — but getting a contiguous virtual kernel mapping of a
-discontiguous set of IOMEM pages is a distinctly non-trivial exercise,
-and it seems this is the *only* current use case for the GPC which would
-benefit from it.
+Remove a superfluous if (kvm) check before calling synchronize_srcu()
+in kvm_xen_eventfd_deassign() where kvm has been dereferenced already.
 
-An earlier version of the runstate code did use a gfn_to_hva cache for
-this purpose, but it still had the single-page restriction because it
-used the uhva directly — because it needs to be able to do so atomically
-when the vCPU is being scheduled out, so it used pagefault_disable()
-around the accesses and didn't just use kvm_write_guest_cached() which
-has a fallback path.
-
-So... use a pair of GPCs for the first and potential second page covering
-the runstate area. We can get away with locking both at once because
-nothing else takes more than one GPC lock at a time so we can invent
-a trivial ordering rule.
-
-The common case where it's all in the same page is kept as a fast path,
-but in both cases, the actual guest structure (compat or not) is built
-up from the fields in @vx, following preset pointers to the state and
-times fields. The only difference is whether those pointers point to
-the kernel stack (in the split case) or to guest memory directly via
-the GPC.  The fast path is also fixed to use a byte access for the
-XEN_RUNSTATE_UPDATE bit, then the only real difference is the dual
-memcpy.
-
-Finally, Xen also does write the runstate area immediately when it's
-configured. Flip the kvm_xen_update_runstate() and …_guest() functions
-and call the latter directly when the runstate area is set. This means
-that other ioctls which modify the runstate also write it immediately
-to the guest when they do so, which is also intended.
-
-Update the xen_shinfo_test to exercise the pathological case where the
-XEN_RUNSTATE_UPDATE flag in the top byte of the state_entry_time is
-actually in a different page to the rest of the 64-bit word.
-
-Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+Co-developed-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
+Message-Id: <20221226120320.1125390-3-dwmw2@infradead.org>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+
+Keep the existing guest argument read in the send hypercall.  The VM
+exit path holds SRCU across the lookup and delivery.
+
+The shared_info cache still needs external serialization against GPA
+changes.  Scope the mutex to each retry so that both the recheck and
+the refresh run under the lock, and the borrowed mm can be released
+directly after the loop.
+
 Stable-dep-of: d6d94b952ac4 ("KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/include/asm/kvm_host.h               |   1 +
- arch/x86/kvm/xen.c                            | 370 +++++++++++++-----
- arch/x86/kvm/xen.h                            |   6 +-
- .../selftests/kvm/x86_64/xen_shinfo_test.c    |  12 +-
- 4 files changed, 276 insertions(+), 113 deletions(-)
+ arch/x86/kvm/xen.c | 45 ++++++++++++++++++++++-----------------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 6c1e9c6dc42ff..148d9fdca19ef 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -633,6 +633,7 @@ struct kvm_vcpu_xen {
- 	struct gfn_to_pfn_cache vcpu_info_cache;
- 	struct gfn_to_pfn_cache vcpu_time_info_cache;
- 	struct gfn_to_pfn_cache runstate_cache;
-+	struct gfn_to_pfn_cache runstate2_cache;
- 	u64 last_steal;
- 	u64 runstate_entry_time;
- 	u64 runstate_times[4];
 diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-index baa0c6d180962..f8547fa17a9c5 100644
+index f8547fa17a9c5..57c4f2ef4b7f0 100644
 --- a/arch/x86/kvm/xen.c
 +++ b/arch/x86/kvm/xen.c
-@@ -170,112 +170,44 @@ static void kvm_xen_init_timer(struct kvm_vcpu *vcpu)
- 	vcpu->arch.xen.timer.function = xen_timer_callback;
- }
+@@ -1640,16 +1640,6 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		mm_borrowed = true;
+ 	}
  
--static void kvm_xen_update_runstate(struct kvm_vcpu *v, int state)
-+static void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, bool atomic)
- {
- 	struct kvm_vcpu_xen *vx = &v->arch.xen;
--	u64 now = get_kvmclock_ns(v->kvm);
--	u64 delta_ns = now - vx->runstate_entry_time;
--	u64 run_delay = current->sched_info.run_delay;
--
--	if (unlikely(!vx->runstate_entry_time))
--		vx->current_runstate = RUNSTATE_offline;
--
 -	/*
--	 * Time waiting for the scheduler isn't "stolen" if the
--	 * vCPU wasn't running anyway.
+-	 * For the irqfd workqueue, using the main kvm->lock mutex is
+-	 * fine since this function is invoked from kvm_set_irq() with
+-	 * no other lock held, no srcu. In future if it will be called
+-	 * directly from a vCPU thread (e.g. on hypercall for an IPI)
+-	 * then it may need to switch to using a leaf-node mutex for
+-	 * serializing the shared_info mapping.
 -	 */
--	if (vx->current_runstate == RUNSTATE_running) {
--		u64 steal_ns = run_delay - vx->last_steal;
--
--		delta_ns -= steal_ns;
--
--		vx->runstate_times[RUNSTATE_runnable] += steal_ns;
--	}
--	vx->last_steal = run_delay;
--
--	vx->runstate_times[vx->current_runstate] += delta_ns;
--	vx->current_runstate = state;
--	vx->runstate_entry_time = now;
--}
--
--void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, int state)
--{
--	struct kvm_vcpu_xen *vx = &v->arch.xen;
--	struct gfn_to_pfn_cache *gpc = &vx->runstate_cache;
--	uint64_t *user_times;
-+	struct gfn_to_pfn_cache *gpc1 = &vx->runstate_cache;
-+	struct gfn_to_pfn_cache *gpc2 = &vx->runstate2_cache;
-+	size_t user_len, user_len1, user_len2;
-+	struct vcpu_runstate_info rs;
- 	unsigned long flags;
--	size_t user_len;
--	int *user_state;
--
--	kvm_xen_update_runstate(v, state);
--
--	if (!vx->runstate_cache.active)
--		return;
--
--	if (IS_ENABLED(CONFIG_64BIT) && v->kvm->arch.xen.long_mode)
--		user_len = sizeof(struct vcpu_runstate_info);
--	else
--		user_len = sizeof(struct compat_vcpu_runstate_info);
--
--	read_lock_irqsave(&gpc->lock, flags);
--	while (!kvm_gfn_to_pfn_cache_check(v->kvm, gpc, gpc->gpa,
--					   user_len)) {
--		read_unlock_irqrestore(&gpc->lock, flags);
--
--		/* When invoked from kvm_sched_out() we cannot sleep */
--		if (state == RUNSTATE_runnable)
--			return;
--
--		if (kvm_gfn_to_pfn_cache_refresh(v->kvm, gpc, gpc->gpa, user_len))
--			return;
--
--		read_lock_irqsave(&gpc->lock, flags);
--	}
-+	size_t times_ofs;
-+	uint8_t *update_bit;
-+	uint64_t *rs_times;
-+	int *rs_state;
- 
- 	/*
- 	 * The only difference between 32-bit and 64-bit versions of the
--	 * runstate struct us the alignment of uint64_t in 32-bit, which
-+	 * runstate struct is the alignment of uint64_t in 32-bit, which
- 	 * means that the 64-bit version has an additional 4 bytes of
--	 * padding after the first field 'state'.
--	 *
--	 * So we use 'int __user *user_state' to point to the state field,
--	 * and 'uint64_t __user *user_times' for runstate_entry_time. So
--	 * the actual array of time[] in each state starts at user_times[1].
-+	 * padding after the first field 'state'. Let's be really really
-+	 * paranoid about that, and matching it with our internal data
-+	 * structures that we memcpy into it...
- 	 */
- 	BUILD_BUG_ON(offsetof(struct vcpu_runstate_info, state) != 0);
- 	BUILD_BUG_ON(offsetof(struct compat_vcpu_runstate_info, state) != 0);
- 	BUILD_BUG_ON(sizeof(struct compat_vcpu_runstate_info) != 0x2c);
- #ifdef CONFIG_X86_64
-+	/*
-+	 * The 64-bit structure has 4 bytes of padding before 'state_entry_time'
-+	 * so each subsequent field is shifted by 4, and it's 4 bytes longer.
-+	 */
- 	BUILD_BUG_ON(offsetof(struct vcpu_runstate_info, state_entry_time) !=
- 		     offsetof(struct compat_vcpu_runstate_info, state_entry_time) + 4);
- 	BUILD_BUG_ON(offsetof(struct vcpu_runstate_info, time) !=
- 		     offsetof(struct compat_vcpu_runstate_info, time) + 4);
-+	BUILD_BUG_ON(sizeof(struct vcpu_runstate_info) != 0x2c + 4);
- #endif
--
--	user_state = gpc->khva;
--
--	if (IS_ENABLED(CONFIG_64BIT) && v->kvm->arch.xen.long_mode)
--		user_times = gpc->khva + offsetof(struct vcpu_runstate_info,
--						  state_entry_time);
--	else
--		user_times = gpc->khva + offsetof(struct compat_vcpu_runstate_info,
--						  state_entry_time);
+-	mutex_lock(&kvm->lock);
 -
  	/*
--	 * First write the updated state_entry_time at the appropriate
--	 * location determined by 'offset'.
--	 */
--	BUILD_BUG_ON(sizeof_field(struct vcpu_runstate_info, state_entry_time) !=
--		     sizeof(user_times[0]));
--	BUILD_BUG_ON(sizeof_field(struct compat_vcpu_runstate_info, state_entry_time) !=
--		     sizeof(user_times[0]));
--
--	user_times[0] = vx->runstate_entry_time | XEN_RUNSTATE_UPDATE;
--	smp_wmb();
--
--	/*
--	 * Next, write the new runstate. This is in the *same* place
--	 * for 32-bit and 64-bit guests, asserted here for paranoia.
-+	 * The state field is in the same place at the start of both structs,
-+	 * and is the same size (int) as vx->current_runstate.
+ 	 * It is theoretically possible for the page to be unmapped
+ 	 * and the MMU notifier to invalidate the shared_info before
+@@ -1661,13 +1651,16 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 	 * fault and have to wait again, repeatedly.
+ 	 *
+ 	 * Conversely, the page could also have been reinstated by
+-	 * another thread before we even obtain the mutex above, so
++	 * another thread before we even obtain the mutex, so
+ 	 * check again *first* before remapping it.
  	 */
- 	BUILD_BUG_ON(offsetof(struct vcpu_runstate_info, state) !=
- 		     offsetof(struct compat_vcpu_runstate_info, state));
-@@ -284,34 +216,228 @@ void kvm_xen_update_runstate_guest(struct kvm_vcpu *v, int state)
- 	BUILD_BUG_ON(sizeof_field(struct compat_vcpu_runstate_info, state) !=
- 		     sizeof(vx->current_runstate));
+ 	do {
+ 		struct gfn_to_pfn_cache *gpc = &kvm->arch.xen.shinfo_cache;
+ 		int idx;
  
--	*user_state = vx->current_runstate;
-+	/*
-+	 * The state_entry_time field is 64 bits in both versions, and the
-+	 * XEN_RUNSTATE_UPDATE flag is in the top bit, which given that x86
-+	 * is little-endian means that it's in the last *byte* of the word.
-+	 * That detail is important later.
-+	 */
-+	BUILD_BUG_ON(sizeof_field(struct vcpu_runstate_info, state_entry_time) !=
-+		     sizeof(uint64_t));
-+	BUILD_BUG_ON(sizeof_field(struct compat_vcpu_runstate_info, state_entry_time) !=
-+		     sizeof(uint64_t));
-+	BUILD_BUG_ON((XEN_RUNSTATE_UPDATE >> 56) != 0x80);
- 
- 	/*
--	 * Write the actual runstate times immediately after the
--	 * runstate_entry_time.
-+	 * The time array is four 64-bit quantities in both versions, matching
-+	 * the vx->runstate_times and immediately following state_entry_time.
- 	 */
- 	BUILD_BUG_ON(offsetof(struct vcpu_runstate_info, state_entry_time) !=
--		     offsetof(struct vcpu_runstate_info, time) - sizeof(u64));
-+		     offsetof(struct vcpu_runstate_info, time) - sizeof(uint64_t));
- 	BUILD_BUG_ON(offsetof(struct compat_vcpu_runstate_info, state_entry_time) !=
--		     offsetof(struct compat_vcpu_runstate_info, time) - sizeof(u64));
-+		     offsetof(struct compat_vcpu_runstate_info, time) - sizeof(uint64_t));
- 	BUILD_BUG_ON(sizeof_field(struct vcpu_runstate_info, time) !=
- 		     sizeof_field(struct compat_vcpu_runstate_info, time));
- 	BUILD_BUG_ON(sizeof_field(struct vcpu_runstate_info, time) !=
- 		     sizeof(vx->runstate_times));
- 
--	memcpy(user_times + 1, vx->runstate_times, sizeof(vx->runstate_times));
-+	if (IS_ENABLED(CONFIG_64BIT) && v->kvm->arch.xen.long_mode) {
-+		user_len = sizeof(struct vcpu_runstate_info);
-+		times_ofs = offsetof(struct vcpu_runstate_info,
-+				     state_entry_time);
-+	} else {
-+		user_len = sizeof(struct compat_vcpu_runstate_info);
-+		times_ofs = offsetof(struct compat_vcpu_runstate_info,
-+				     state_entry_time);
-+	}
++		/* Serialize the refresh with changes to the shared_info GPA. */
++		guard(mutex)(&kvm->lock);
 +
-+	/*
-+	 * There are basically no alignment constraints. The guest can set it
-+	 * up so it crosses from one page to the next, and at arbitrary byte
-+	 * alignment (and the 32-bit ABI doesn't align the 64-bit integers
-+	 * anyway, even if the overall struct had been 64-bit aligned).
-+	 */
-+	if ((gpc1->gpa & ~PAGE_MASK) + user_len >= PAGE_SIZE) {
-+		user_len1 = PAGE_SIZE - (gpc1->gpa & ~PAGE_MASK);
-+		user_len2 = user_len - user_len1;
-+	} else {
-+		user_len1 = user_len;
-+		user_len2 = 0;
-+	}
-+	BUG_ON(user_len1 + user_len2 != user_len);
-+
-+ retry:
-+	/*
-+	 * Attempt to obtain the GPC lock on *both* (if there are two)
-+	 * gfn_to_pfn caches that cover the region.
-+	 */
-+	read_lock_irqsave(&gpc1->lock, flags);
-+	while (!kvm_gfn_to_pfn_cache_check(v->kvm, gpc1, gpc1->gpa, user_len1)) {
-+		read_unlock_irqrestore(&gpc1->lock, flags);
-+
-+		/* When invoked from kvm_sched_out() we cannot sleep */
-+		if (atomic)
-+			return;
-+
-+		if (kvm_gfn_to_pfn_cache_refresh(v->kvm, gpc1, gpc1->gpa, user_len1))
-+			return;
-+
-+		read_lock_irqsave(&gpc1->lock, flags);
-+	}
-+
-+	if (likely(!user_len2)) {
-+		/*
-+		 * Set up three pointers directly to the runstate_info
-+		 * struct in the guest (via the GPC).
-+		 *
-+		 *  • @rs_state   → state field
-+		 *  • @rs_times   → state_entry_time field.
-+		 *  • @update_bit → last byte of state_entry_time, which
-+		 *                  contains the XEN_RUNSTATE_UPDATE bit.
-+		 */
-+		rs_state = gpc1->khva;
-+		rs_times = gpc1->khva + times_ofs;
-+		update_bit = ((void *)(&rs_times[1])) - 1;
-+	} else {
-+		/*
-+		 * The guest's runstate_info is split across two pages and we
-+		 * need to hold and validate both GPCs simultaneously. We can
-+		 * declare a lock ordering GPC1 > GPC2 because nothing else
-+		 * takes them more than one at a time.
-+		 */
-+		read_lock(&gpc2->lock);
-+
-+		if (!kvm_gfn_to_pfn_cache_check(v->kvm, gpc2, gpc2->gpa, user_len2)) {
-+			read_unlock(&gpc2->lock);
-+			read_unlock_irqrestore(&gpc1->lock, flags);
-+
-+			/* When invoked from kvm_sched_out() we cannot sleep */
-+			if (atomic)
-+				return;
-+
-+			/*
-+			 * Use kvm_gpc_activate() here because if the runstate
-+			 * area was configured in 32-bit mode and only extends
-+			 * to the second page now because the guest changed to
-+			 * 64-bit mode, the second GPC won't have been set up.
-+			 */
-+			if (kvm_gpc_activate(v->kvm, gpc2, NULL, KVM_HOST_USES_PFN,
-+					     gpc1->gpa + user_len1, user_len2))
-+				return;
-+
-+			/*
-+			 * We dropped the lock on GPC1 so we have to go all the
-+			 * way back and revalidate that too.
-+			 */
-+			goto retry;
-+		}
-+
-+		/*
-+		 * In this case, the runstate_info struct will be assembled on
-+		 * the kernel stack (compat or not as appropriate) and will
-+		 * be copied to GPC1/GPC2 with a dual memcpy. Set up the three
-+		 * rs pointers accordingly.
-+		 */
-+		rs_times = &rs.state_entry_time;
-+
-+		/*
-+		 * The rs_state pointer points to the start of what we'll
-+		 * copy to the guest, which in the case of a compat guest
-+		 * is the 32-bit field that the compiler thinks is padding.
-+		 */
-+		rs_state = ((void *)rs_times) - times_ofs;
-+
-+		/*
-+		 * The update_bit is still directly in the guest memory,
-+		 * via one GPC or the other.
-+		 */
-+		if (user_len1 >= times_ofs + sizeof(uint64_t))
-+			update_bit = gpc1->khva + times_ofs +
-+				sizeof(uint64_t) - 1;
-+		else
-+			update_bit = gpc2->khva + times_ofs +
-+				sizeof(uint64_t) - 1 - user_len1;
-+
-+#ifdef CONFIG_X86_64
-+		/*
-+		 * Don't leak kernel memory through the padding in the 64-bit
-+		 * version of the struct.
-+		 */
-+		memset(&rs, 0, offsetof(struct vcpu_runstate_info, state_entry_time));
-+#endif
-+	}
-+
-+	/*
-+	 * First, set the XEN_RUNSTATE_UPDATE bit in the top bit of the
-+	 * state_entry_time field, directly in the guest. We need to set
-+	 * that (and write-barrier) before writing to the rest of the
-+	 * structure, and clear it last. Just as Xen does, we address the
-+	 * single *byte* in which it resides because it might be in a
-+	 * different cache line to the rest of the 64-bit word, due to
-+	 * the (lack of) alignment constraints.
-+	 */
-+	*update_bit = (vx->runstate_entry_time | XEN_RUNSTATE_UPDATE) >> 56;
- 	smp_wmb();
- 
- 	/*
--	 * Finally, clear the XEN_RUNSTATE_UPDATE bit in the guest's
--	 * runstate_entry_time field.
-+	 * Now assemble the actual structure, either on our kernel stack
-+	 * or directly in the guest according to how the rs_state and
-+	 * rs_times pointers were set up above.
- 	 */
--	user_times[0] &= ~XEN_RUNSTATE_UPDATE;
-+	*rs_state = vx->current_runstate;
-+	rs_times[0] = vx->runstate_entry_time | XEN_RUNSTATE_UPDATE;
-+	memcpy(rs_times + 1, vx->runstate_times, sizeof(vx->runstate_times));
-+
-+	/* For the split case, we have to then copy it to the guest. */
-+	if (user_len2) {
-+		memcpy(gpc1->khva, rs_state, user_len1);
-+		memcpy(gpc2->khva, ((void *)rs_state) + user_len1, user_len2);
-+	}
- 	smp_wmb();
- 
--	read_unlock_irqrestore(&gpc->lock, flags);
-+	/* Finally, clear the XEN_RUNSTATE_UPDATE bit. */
-+	*update_bit = vx->runstate_entry_time >> 56;
-+	smp_wmb();
- 
--	mark_page_dirty_in_slot(v->kvm, gpc->memslot, gpc->gpa >> PAGE_SHIFT);
-+	if (user_len2)
-+		read_unlock(&gpc2->lock);
-+
-+	read_unlock_irqrestore(&gpc1->lock, flags);
-+
-+	mark_page_dirty_in_slot(v->kvm, gpc1->memslot, gpc1->gpa >> PAGE_SHIFT);
-+	if (user_len2)
-+		mark_page_dirty_in_slot(v->kvm, gpc2->memslot, gpc2->gpa >> PAGE_SHIFT);
-+}
-+
-+void kvm_xen_update_runstate(struct kvm_vcpu *v, int state)
-+{
-+	struct kvm_vcpu_xen *vx = &v->arch.xen;
-+	u64 now = get_kvmclock_ns(v->kvm);
-+	u64 delta_ns = now - vx->runstate_entry_time;
-+	u64 run_delay = current->sched_info.run_delay;
-+
-+	if (unlikely(!vx->runstate_entry_time))
-+		vx->current_runstate = RUNSTATE_offline;
-+
-+	/*
-+	 * Time waiting for the scheduler isn't "stolen" if the
-+	 * vCPU wasn't running anyway.
-+	 */
-+	if (vx->current_runstate == RUNSTATE_running) {
-+		u64 steal_ns = run_delay - vx->last_steal;
-+
-+		delta_ns -= steal_ns;
-+
-+		vx->runstate_times[RUNSTATE_runnable] += steal_ns;
-+	}
-+	vx->last_steal = run_delay;
-+
-+	vx->runstate_times[vx->current_runstate] += delta_ns;
-+	vx->current_runstate = state;
-+	vx->runstate_entry_time = now;
-+
-+	if (vx->runstate_cache.active)
-+		kvm_xen_update_runstate_guest(v, state == RUNSTATE_runnable);
- }
- 
- void kvm_xen_inject_vcpu_vector(struct kvm_vcpu *v)
-@@ -594,23 +720,57 @@ int kvm_xen_vcpu_set_attr(struct kvm_vcpu *vcpu, struct kvm_xen_vcpu_attr *data)
- 			kvm_make_request(KVM_REQ_CLOCK_UPDATE, vcpu);
- 		break;
- 
--	case KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADDR:
-+	case KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_ADDR: {
-+		size_t sz, sz1, sz2;
-+
- 		if (!sched_info_on()) {
- 			r = -EOPNOTSUPP;
+ 		rc = kvm_xen_set_evtchn_fast(xe, kvm);
+ 		if (rc != -EWOULDBLOCK)
  			break;
- 		}
- 		if (data->u.gpa == GPA_INVALID) {
-+			r = 0;
-+		deactivate_out:
- 			kvm_gpc_deactivate(vcpu->kvm,
- 					   &vcpu->arch.xen.runstate_cache);
--			r = 0;
-+			kvm_gpc_deactivate(vcpu->kvm,
-+					   &vcpu->arch.xen.runstate2_cache);
- 			break;
- 		}
+@@ -1677,8 +1670,6 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
+ 		srcu_read_unlock(&kvm->srcu, idx);
+ 	} while(!rc);
  
-+		/*
-+		 * If the guest switches to 64-bit mode after setting the runstate
-+		 * address, that's actually OK. kvm_xen_update_runstate_guest()
-+		 * will cope.
-+		 */
-+		if (IS_ENABLED(CONFIG_64BIT) && vcpu->kvm->arch.xen.long_mode)
-+			sz = sizeof(struct vcpu_runstate_info);
-+		else
-+			sz = sizeof(struct compat_vcpu_runstate_info);
-+
-+		/* How much fits in the (first) page? */
-+		sz1 = PAGE_SIZE - (data->u.gpa & ~PAGE_MASK);
- 		r = kvm_gpc_activate(vcpu->kvm, &vcpu->arch.xen.runstate_cache,
--				     NULL, KVM_HOST_USES_PFN, data->u.gpa,
--				     sizeof(struct vcpu_runstate_info));
--		break;
-+				     NULL, KVM_HOST_USES_PFN, data->u.gpa, sz1);
-+		if (r)
-+			goto deactivate_out;
-+
-+		/* Either map the second page, or deactivate the second GPC */
-+		if (sz1 >= sz) {
-+			kvm_gpc_deactivate(vcpu->kvm,
-+					   &vcpu->arch.xen.runstate2_cache);
-+		} else {
-+			sz2 = sz - sz1;
-+			BUG_ON((data->u.gpa + sz1) & ~PAGE_MASK);
-+			r = kvm_gpc_activate(vcpu->kvm, &vcpu->arch.xen.runstate2_cache,
-+					     NULL, KVM_HOST_USES_PFN,
-+					     data->u.gpa + sz1, sz2);
-+			if (r)
-+				goto deactivate_out;
-+		}
+-	mutex_unlock(&kvm->lock);
+-
+ 	if (mm_borrowed)
+ 		kthread_unuse_mm(kvm->mm);
  
-+		kvm_xen_update_runstate_guest(vcpu, false);
-+		break;
-+	}
- 	case KVM_XEN_VCPU_ATTR_TYPE_RUNSTATE_CURRENT:
- 		if (!sched_info_on()) {
- 			r = -EOPNOTSUPP;
-@@ -1879,6 +2039,7 @@ void kvm_xen_init_vcpu(struct kvm_vcpu *vcpu)
- 	timer_setup(&vcpu->arch.xen.poll_timer, cancel_evtchn_poll, 0);
- 
- 	kvm_gpc_init(&vcpu->arch.xen.runstate_cache);
-+	kvm_gpc_init(&vcpu->arch.xen.runstate2_cache);
- 	kvm_gpc_init(&vcpu->arch.xen.vcpu_info_cache);
- 	kvm_gpc_init(&vcpu->arch.xen.vcpu_time_info_cache);
- }
-@@ -1889,6 +2050,7 @@ void kvm_xen_destroy_vcpu(struct kvm_vcpu *vcpu)
- 		kvm_xen_stop_timer(vcpu);
- 
- 	kvm_gpc_deactivate(vcpu->kvm, &vcpu->arch.xen.runstate_cache);
-+	kvm_gpc_deactivate(vcpu->kvm, &vcpu->arch.xen.runstate2_cache);
- 	kvm_gpc_deactivate(vcpu->kvm, &vcpu->arch.xen.vcpu_info_cache);
- 	kvm_gpc_deactivate(vcpu->kvm, &vcpu->arch.xen.vcpu_time_info_cache);
- 
-diff --git a/arch/x86/kvm/xen.h b/arch/x86/kvm/xen.h
-index 500d9593a5a38..66a275dd7e1c6 100644
---- a/arch/x86/kvm/xen.h
-+++ b/arch/x86/kvm/xen.h
-@@ -161,11 +161,11 @@ int kvm_xen_hypercall(struct kvm_vcpu *vcpu);
- #include <asm/xen/interface.h>
- #include <xen/interface/vcpu.h>
- 
--void kvm_xen_update_runstate_guest(struct kvm_vcpu *vcpu, int state);
-+void kvm_xen_update_runstate(struct kvm_vcpu *vcpu, int state);
- 
- static inline void kvm_xen_runstate_set_running(struct kvm_vcpu *vcpu)
+@@ -1801,20 +1792,23 @@ static int kvm_xen_eventfd_update(struct kvm *kvm,
  {
--	kvm_xen_update_runstate_guest(vcpu, RUNSTATE_running);
-+	kvm_xen_update_runstate(vcpu, RUNSTATE_running);
+ 	u32 port = data->u.evtchn.send_port;
+ 	struct evtchnfd *evtchnfd;
++	int ret;
+ 
+ 	if (!port || port >= max_evtchn_port(kvm))
+ 		return -EINVAL;
+ 
++	/* Protect writes to evtchnfd as well as the idr lookup.  */
+ 	mutex_lock(&kvm->lock);
+ 	evtchnfd = idr_find(&kvm->arch.xen.evtchn_ports, port);
+-	mutex_unlock(&kvm->lock);
+ 
++	ret = -ENOENT;
+ 	if (!evtchnfd)
+-		return -ENOENT;
++		goto out_unlock;
+ 
+ 	/* For an UPDATE, nothing may change except the priority/vcpu */
++	ret = -EINVAL;
+ 	if (evtchnfd->type != data->u.evtchn.type)
+-		return -EINVAL;
++		goto out_unlock;
+ 
+ 	/*
+ 	 * Port cannot change, and if it's zero that was an eventfd
+@@ -1822,20 +1816,21 @@ static int kvm_xen_eventfd_update(struct kvm *kvm,
+ 	 */
+ 	if (!evtchnfd->deliver.port.port ||
+ 	    evtchnfd->deliver.port.port != data->u.evtchn.deliver.port.port)
+-		return -EINVAL;
++		goto out_unlock;
+ 
+ 	/* We only support 2 level event channels for now */
+ 	if (data->u.evtchn.deliver.port.priority != KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL)
+-		return -EINVAL;
++		goto out_unlock;
+ 
+-	mutex_lock(&kvm->lock);
+ 	evtchnfd->deliver.port.priority = data->u.evtchn.deliver.port.priority;
+ 	if (evtchnfd->deliver.port.vcpu_id != data->u.evtchn.deliver.port.vcpu) {
+ 		evtchnfd->deliver.port.vcpu_id = data->u.evtchn.deliver.port.vcpu;
+ 		evtchnfd->deliver.port.vcpu_idx = -1;
+ 	}
++	ret = 0;
++out_unlock:
+ 	mutex_unlock(&kvm->lock);
+-	return 0;
++	return ret;
  }
  
- static inline void kvm_xen_runstate_set_preempted(struct kvm_vcpu *vcpu)
-@@ -180,7 +180,7 @@ static inline void kvm_xen_runstate_set_preempted(struct kvm_vcpu *vcpu)
- 	if (WARN_ON_ONCE(!vcpu->preempted))
- 		return;
+ /*
+@@ -1928,8 +1923,7 @@ static int kvm_xen_eventfd_deassign(struct kvm *kvm, u32 port)
+ 	if (!evtchnfd)
+ 		return -ENOENT;
  
--	kvm_xen_update_runstate_guest(vcpu, RUNSTATE_runnable);
-+	kvm_xen_update_runstate(vcpu, RUNSTATE_runnable);
- }
+-	if (kvm)
+-		synchronize_srcu(&kvm->srcu);
++	synchronize_srcu(&kvm->srcu);
+ 	if (!evtchnfd->deliver.port.port)
+ 		eventfd_ctx_put(evtchnfd->deliver.eventfd.ctx);
+ 	kfree(evtchnfd);
+@@ -2014,8 +2008,13 @@ static bool kvm_xen_hcall_evtchn_send(struct kvm_vcpu *vcpu, u64 param, u64 *r)
+ 		return true;
+ 	}
  
- /* 32-bit compatibility definitions, also used natively in 32-bit build */
-diff --git a/tools/testing/selftests/kvm/x86_64/xen_shinfo_test.c b/tools/testing/selftests/kvm/x86_64/xen_shinfo_test.c
-index 0668ec542cccd..b77243e7c11bb 100644
---- a/tools/testing/selftests/kvm/x86_64/xen_shinfo_test.c
-+++ b/tools/testing/selftests/kvm/x86_64/xen_shinfo_test.c
-@@ -26,17 +26,17 @@
- #define SHINFO_REGION_GPA	0xc0000000ULL
- #define SHINFO_REGION_SLOT	10
- 
--#define DUMMY_REGION_GPA	(SHINFO_REGION_GPA + (2 * PAGE_SIZE))
-+#define DUMMY_REGION_GPA	(SHINFO_REGION_GPA + (3 * PAGE_SIZE))
- #define DUMMY_REGION_SLOT	11
- 
- #define SHINFO_ADDR	(SHINFO_REGION_GPA)
--#define PVTIME_ADDR	(SHINFO_REGION_GPA + PAGE_SIZE)
--#define RUNSTATE_ADDR	(SHINFO_REGION_GPA + PAGE_SIZE + 0x20)
- #define VCPU_INFO_ADDR	(SHINFO_REGION_GPA + 0x40)
-+#define PVTIME_ADDR	(SHINFO_REGION_GPA + PAGE_SIZE)
-+#define RUNSTATE_ADDR	(SHINFO_REGION_GPA + PAGE_SIZE + PAGE_SIZE - 15)
- 
- #define SHINFO_VADDR	(SHINFO_REGION_GVA)
--#define RUNSTATE_VADDR	(SHINFO_REGION_GVA + PAGE_SIZE + 0x20)
- #define VCPU_INFO_VADDR	(SHINFO_REGION_GVA + 0x40)
-+#define RUNSTATE_VADDR	(SHINFO_REGION_GVA + PAGE_SIZE + PAGE_SIZE - 15)
- 
- #define EVTCHN_VECTOR	0x10
- 
-@@ -450,8 +450,8 @@ int main(int argc, char *argv[])
- 
- 	/* Map a region for the shared_info page */
- 	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS,
--				    SHINFO_REGION_GPA, SHINFO_REGION_SLOT, 2, 0);
--	virt_map(vm, SHINFO_REGION_GVA, SHINFO_REGION_GPA, 2);
-+				    SHINFO_REGION_GPA, SHINFO_REGION_SLOT, 3, 0);
-+	virt_map(vm, SHINFO_REGION_GVA, SHINFO_REGION_GPA, 3);
- 
- 	struct shared_info *shinfo = addr_gpa2hva(vm, SHINFO_VADDR);
+-	/* The evtchn_ports idr is protected by vcpu->kvm->srcu */
++	/*
++	 * evtchnfd is protected by kvm->srcu; the idr lookup instead
++	 * is protected by RCU.
++	 */
++	rcu_read_lock();
+ 	evtchnfd = idr_find(&vcpu->kvm->arch.xen.evtchn_ports, send.port);
++	rcu_read_unlock();
+ 	if (!evtchnfd)
+ 		return false;
  
 -- 
 2.53.0
