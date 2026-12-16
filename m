@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435490;
-	b=00t2Dt8g/9QZmKvPcL66MIQnDy7o5sP//cvpPccm0I2ZNTVKl1e23AFdOoVwZabtpo/0
-	 0SMNVjk5iACBgpwZ4uRknDTy5yNsOPCofoCANtWM9slVzY4muel8MTBMpnwspXca9mzFb
-	 h3sImAKruaDq5yMFjJpDHvNkYbQBQDqLby3HPrB2kkkFcseQduzYkfrDANIlOGIOR5hnG
-	 gCnyokFnl6ZDn58hrD6L84J2qqRghuDVKXC/UKne8Xf5aM6eKW/GJClW00cOQRbWxmKE6
-	 3zxkkDrVdSzmKur4wFwQUnmhhClO3JFpqfI7o+8RTWUWb5XnQDS2rVuo3JL0+AdimKw==
+	t=1797435493;
+	b=XqDSV5dhtbtWcUOlmqxnT7A23y6GRk7eULv3eO4p40d3jvrVkMmJ/jSZRnYXF5w8ZxxU
+	 tc0xqZ7sUmyIvfO4b8/faV1DPMRNWdvYuG3nhBTTAcRvncTfXWrZYO7nI8kh/OUp7eWKs
+	 xm7+Dpoed4lSUgFMZJtqH+MK50sI88stms4/r/7n2ypMjEBi0FKFTXBIxAork0Go98U27
+	 SuSEMQGdEH4yaQ6jGS7TQk38+QUtKmfxvWAPQ1VDd8PzMM1ot9dCzRYD68s8s4yR05d7z
+	 NNtd85jR+Hwd3/yQhgaSLpKkhbMco8QuAiq4QgEERZLcBFO+TBrXbfxt0R+BnBzYjrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435493;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cwB+sxCwiy8afBSpdz8SlMKsjoihcpi2zSHwK3SQ/Ks=;
-	b=nX42eIo6TG7wMOIGBZYCHZR78TlFX8gWm19LiCvcCxwj9v4APqoWgoKvx6EtJp/7ICYB
-	 3qq+ZbNCduUGRQ1DJ142DIxjaeIyVlCzcszfNBsbftVsOd8t1J7C6eCg+58W8xDDJfCp2
-	 oTmyEuaypHJZkw76jva8fwmNKuh2RuVMgIufYj/yqaGZoAhNThDGnOuGzEJTHElK/r2Tv
-	 SQqkd90qKgxQMnMmJcxsWJAApb2Xkd/Mtn/+ISKk0qWzZqbxaUo5nYksugSPEUzi8V73g
-	 MqK9kPeHgv6Bikdi7BT0MC2H5uJhONTkq/DZBx5CbtAXOQycciPyZXeCUeyNwgPFfpg==
+	bh=UnbrZpQsJ+jx+/6DcwIi9juag4hQDRJBikxkCkugBb0=;
+	b=1j56tg4G1gUUfUnq7nEZj0NE9/PhO+VHta5m810sg+2nS9JgrDc5a8/trLT7fuzet2o2
+	 zngRX0ajoBNwtIoQhgbD9RYz9X8IiFE4H/9dy+M6V64MvoRXU3j9rrNjNHAq3Cwq0rE0O
+	 1k+MnER//LijkRZU+cmLFdKEkVGhvoGa8av1O1v8Yqg1wVO6NKQc/vl5HgDhz4CMpQzmP
+	 t2vl7LgLzVkP65vcxMtVcffg2syVnl5Ov2ydj3v4DsT5iXAwYwN+LPy7uJSkUpDHh2n9Z
+	 +h68No4jnMQ9MXyw3lOkXWOnGOh9CDRbEIJd3PBBzCTh8ZW2kiOx3lJQXq2+qctUyIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cUw6M/KB";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqGEF4vl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF4E606A320;
-	Wed, 16 Dec 2026 15:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49C38606A320;
+	Wed, 16 Dec 2026 15:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cUw6M/KB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6421F00936;
-	Wed, 16 Dec 2026 15:38:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqGEF4vl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6541F00936;
+	Wed, 16 Dec 2026 15:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435490;
-	bh=cwB+sxCwiy8afBSpdz8SlMKsjoihcpi2zSHwK3SQ/Ks=;
+	s=korg; t=1797435492;
+	bh=UnbrZpQsJ+jx+/6DcwIi9juag4hQDRJBikxkCkugBb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cUw6M/KBh0CrbTS/60DvZjogaw+jrgJZFz9NLU7u9fHwYeWoFpTFmN2NZ8BjGsJAo
-	 6O6/Zt2s4giCCA5f3dX7nCo4sREx++noxNAqYKct09kpW5vkb5Fq2wg+IURXf8WaJ3
-	 zGrB3U1nfoCVCVmzPEr63k4lcROuEnrGQQXoHYKM=
+	b=zqGEF4vloQbfDq574ipFcAyTn/bhx1u2prOu1uaKYNVhg467ASL9xMYy569PGR5Ua
+	 V47boSyTx55NAtH2TQP0fUcvH6dBThN48/fSFjlzOJkLJEpiCIrG2lDqGY7RQ6kdwb
+	 iNp/yIzKkgehQnGnWcvI2EsHE2FEFbuMTuIq3jCg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Priyanka Mani <priyankamani2100@gmail.com>
-Subject: [PATCH 7.3 0718/1124] usb: gadget: uvc: fix dwFrameInterval array leak on frame removal
-Date: Wed, 16 Dec 2026 15:47:39 +0100
-Message-ID: <20261216145400.763855231@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 0719/1124] usb: gadget: uvc: fix oops on a premature STREAMON
+Date: Wed, 16 Dec 2026 15:47:40 +0100
+Message-ID: <20261216145400.788077241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,78 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Priyanka Mani <priyankamani2100@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 8709574b038995b47a473dd4073ee62baf02f87c upstream.
+commit e97963853647730d1bfa170afd95c30a683b6f02 upstream.
 
-uvcg_frame_dw_frame_interval_store() allocates the frame interval array
-and stores it in uvcg_frame::dw_frame_interval. The array is only freed
-when it is replaced by a later write to the dwFrameInterval attribute.
+VIDIOC_STREAMON ends in uvc_video_prep_requests(), which looks at the
+descriptor of the streaming endpoint. video->ep->desc is NULL after
+usb_ep_autoconfig(). It is set by config_ep_by_speed() when the host
+selects alternate setting 1 of the streaming interface, and UDC drivers
+such as dwc3 clear it again when the endpoint is disabled. An
+application which allocates buffers and calls STREAMON without waiting
+for the UVC_EVENT_STREAMON event dereferences a NULL pointer.
 
-Frame items use the generic uvcg_config_item_release(), which frees the
-frame itself but not the interval array, so the array is leaked every
-time a frame directory is removed after dwFrameInterval was written.
-This happens on every normal teardown of a configfs UVC gadget, and
-kmemleak reports it as:
+Return -ENODEV, as for a function which is not bound.
 
-  unreferenced object 0xffff8881027f5040 (size 8):
-    comm "uvc-frame-inter", pid 281, jiffies 4294827366
-    hex dump (first 8 bytes):
-      15 16 05 00 00 00 00 00                          ........
-    backtrace (crc 60980708):
-      __kmalloc_noprof+0x4ca/0x7a0
-      uvcg_frame_dw_frame_interval_store+0x299/0x440 [usb_f_uvc]
-      configfs_write_iter+0x2ac/0x490
-      vfs_write+0x60f/0x1100
-      ksys_write+0xf9/0x1d0
-      do_syscall_64+0xfa/0x5e0
-
-Give frames their own release callback that frees the interval array
-together with the frame.
-
-The leak was found with kmemleak while exercising configfs gadget
-functions in a VM.
-
-Fixes: 46919a23ee87 ("usb: gadget: uvc: configfs support in uvc function")
+Fixes: 48dbe731171e ("usb: gadget: uvc: set req_size and n_requests based on the frame interval")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
-Link: https://patch.msgid.link/7f7db2bcb2c5d248cf72a270bd18afc71cf01559.1793687064.git.priyankamani2100@gmail.com
+Cc: Neill Kapron <nkapron@google.com>
+Cc: Xu Yang <xu.yang_2@nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-8-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/uvc_configfs.c |   16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/function/uvc_video.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -2143,14 +2143,26 @@ static struct configfs_attribute *uvcg_f
- 	NULL,
- };
+--- a/drivers/usb/gadget/function/uvc_video.c
++++ b/drivers/usb/gadget/function/uvc_video.c
+@@ -770,6 +770,10 @@ int uvcg_video_enable(struct uvc_video *
+ 		return -ENODEV;
+ 	}
  
-+static void uvcg_frame_release(struct config_item *item)
-+{
-+	struct uvcg_frame *frm = to_uvcg_frame(item);
++	/* Set while the host has selected the streaming alternate setting. */
++	if (!video->ep->desc)
++		return -ENODEV;
 +
-+	kfree(frm->dw_frame_interval);
-+	kfree(frm);
-+}
-+
-+static const struct configfs_item_operations uvcg_frame_item_ops = {
-+	.release	= uvcg_frame_release,
-+};
-+
- static const struct config_item_type uvcg_frame_type1 = {
--	.ct_item_ops	= &uvcg_config_item_ops,
-+	.ct_item_ops	= &uvcg_frame_item_ops,
- 	.ct_attrs	= uvcg_frame_attrs1,
- 	.ct_owner	= THIS_MODULE,
- };
- 
- static const struct config_item_type uvcg_frame_type2 = {
--	.ct_item_ops    = &uvcg_config_item_ops,
-+	.ct_item_ops    = &uvcg_frame_item_ops,
- 	.ct_attrs       = uvcg_frame_attrs2,
- 	.ct_owner       = THIS_MODULE,
- };
+ 	/*
+ 	 * Safe to access request related fields without req_lock because
+ 	 * this is the only thread currently active, and no other
 
 
