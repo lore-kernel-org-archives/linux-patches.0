@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440658;
-	b=HF+FMqij8+vhvSOLUltnhMJ+KR7mZ5UAxsVDUcMYF5xCDhjqS17o+c4lGdhFGDVj9V9y
-	 cvDNkuJeNWfmrRJNGprkOrTVaVLAY7CyUa7ZfjV+77E1OYsjjiQh57Y04qW4IVCp5xn4W
-	 cftlq3p/WDE1zIQbkjB5g9X7N2767ZE4NMfHKHAbpnApWmrYQ4nVJGRNXDlQEIYxvF7iV
-	 NakhqME5SH5VJf39DA1+0aLnY7nBXDbPSGFCY8n1awPOUEehQj3gLphBQLkTzB5S35yw2
-	 ljldjcXNDWZnjsqWqpTzhjQ7XPQSJ8hT4sG/SKiHVW5g8cPYavz+dCORN0nMOcftJOQ==
+	t=1797440661;
+	b=luUvy2BCsiBPz9KntWRgsic6H44mbRVEJYZlYFSUoCXKCITYa2mzJqxr+IU7lwJ7Gs5X
+	 a14xyHPYYMQfdjF5xvy0Me9rfjhDyqmUewwxpLGM1aFyZfTdopKb/lfEigF15fNtYROEI
+	 oInLsRNrQR6/mo8hSJ0gVOGy445GhPjloaZBYfbt675NApvT1fNT+dxJQ1nDpfTpwW+DF
+	 DCRkLOlM6OUUuz/m8CAtW/ektd+dWEcPGsyBgv3KRsaOLVhdalgI9aJflDOGOIEkyg7x+
+	 MhCXfHuer+V5WjPZ4HqW9Vv8EtFwsU0zDTChbbfRfk+vkT09r+KbauOnJe+5tRX6Veg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gop26MMznd6snKMQzr8B9Ks0zHjbPPFYXtdP0C5Mjro=;
-	b=XZTVNw8Bw5iVbQJaUNP5WnbvfMlS8gIhLZAZAncteY5IMOtXO7hbY2mtXfX86HgRBBN2
-	 F5g+rEKeOK3w6dlm5XULm5wZUasmc5bt74bXbaILCk6dKK+kk6z3tB51MFOqjmS0J1R8z
-	 9pbQpCfsDEgRfi0erB8hWb703o9u4XhOxidBWAFj5xmiWy5mkIiVGK2ZJ5wACoBqVKaBC
-	 /3UflHxRPtU+u971MKsEqUbjAaztnkFNj0p3KzGICyla4KugdTLScgrLAOGxQG0t5Y8rw
-	 w18JvZzMnwpLvvqP3+wyjHm8BA3CYunxhd5oKxW/oz9H+08SjFkUOsJcE7zfStucrTg==
+	bh=4YC/1/RTlpSajDlYkeocSblY/kAZV1SZ/uPVJXh3FSM=;
+	b=Vl6LeB7biUHCqb0U28QKz+mCZpdXHOTY1204NXukvu9bPEeNVS15c77a3XNDtO5agBjL
+	 RgIE/Wz11TcVWcv7i7bUOywBavbHR/EgnOAgXpuUeYg9CaJJBo4bofb5cQiuKzTy63AIm
+	 kURX5Hn75k2Tn16I7BgJrerAxvZD4LN70eqCN4wnbIUledPeOFj0yDxeK/lrSOyT3bgCh
+	 lOaIiU/GX0TF02j8tm7/woNx+I8KTFSOHmMQC73IxTjqP0nqOKFSR8bFnZNnYL90JeSb7
+	 DyX20LqCwK0PX+Y9cSDp5uZJRFjM65qaMOJFuTvmlfw6zA96ukbSJVV8qPIs8tkS1lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFrBmZzQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inSvQdla;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2247606A31D;
-	Wed, 16 Dec 2026 17:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41285606A31D;
+	Wed, 16 Dec 2026 17:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QFrBmZzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F57A1F01565;
-	Wed, 16 Dec 2026 17:04:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inSvQdla
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40CAF1F01566;
+	Wed, 16 Dec 2026 17:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440657;
-	bh=gop26MMznd6snKMQzr8B9Ks0zHjbPPFYXtdP0C5Mjro=;
+	s=korg; t=1797440660;
+	bh=4YC/1/RTlpSajDlYkeocSblY/kAZV1SZ/uPVJXh3FSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QFrBmZzQTG708sdEKx49NSdq1UEELRy6CVkDNF2unhZOO1H6Sk0UsBkll1bhahx9C
-	 9/X8U2h6iztLFIrN8mvHVc6pQ5VO/nVe+z1CYxPLsWum6dydXvC7EBJ1DfuIidYITl
-	 yxRyPMctkNOM92Qht8DyvflDRJB+EUXnFm5w186s=
+	b=inSvQdlaZ4wlf0cKvLycSe9EOC4sQGGfpntc1xxPgCF0xBqZpvNI2A7H5jP9A3h9g
+	 56fX/s24RPLhfOgnA+K+HQ6jc6KsGnNnH6qVrBwMURMTrEfhAYDu1Y99DaZ2N9lJDX
+	 Wryi5XIoiVjmNwhRrP2ND2gK5pLXypYw7yMC6WrI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Zinan Zhou <zinan@mieulab.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 148/747] tools/bootconfig: Reject extra positional operands
-Date: Wed, 16 Dec 2026 15:43:38 +0100
-Message-ID: <20261216145309.664292795@linuxfoundation.org>
+Subject: [PATCH 6.12 149/747] drm/meson: constrain the DW-HDMI regmap range
+Date: Wed, 16 Dec 2026 15:43:39 +0100
+Message-ID: <20261216145309.689292917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,60 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Zinan Zhou <zinan@mieulab.com>
 
-[ Upstream commit 2e0832921f48605fc64fc526fb7173cbde7bae9e ]
+[ Upstream commit 8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079 ]
 
-The bootconfig CLI accepts one input path but only checks whether a path
-is missing. Commands with several operands act on the first one and can
-report successful completion. For example, bootconfig -d first.img
-second.img removes bootconfig from only the first image and exits zero.
+The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
+register. A regmap traversal can consequently read one byte past the
+directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
+from offset 0x8000 as DWC registers. On the older indirect interface, the
+address is truncated to 16 bits and aliases register zero.
 
-Reject surplus operands before calling the command handler. Add tests
-for list, apply and delete with an extra path.
+Limit the regmap to 0x7e12, the last register defined by the supported
+Synopsys HDMI controller. This also keeps register iteration below the
+Meson TOP register window at offset 0x8000.
 
-Link: https://lore.kernel.org/all/6e1358cefd6ed85c1c264cfbe195b913a8a0aca1.1795650002.git.edumucelli@gmail.com/
-
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
+Assisted-by: gpt-5.6-sol
+Signed-off-by: Zinan Zhou <zinan@mieulab.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260718090710.70534-1-zinan@mieulab.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c             | 5 +++++
- tools/bootconfig/test-bootconfig.sh | 5 +++++
- 2 files changed, 10 insertions(+)
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index fea5181aac7ae..3afda52355a1f 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -561,6 +561,11 @@ int main(int argc, char **argv)
- 		return usage();
- 	}
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index 5565f7777529f..195728c85e7a3 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -100,6 +100,8 @@
+ #define HDMITX_DWC_ADDR_REG	0x10
+ #define HDMITX_DWC_DATA_REG	0x14
+ #define HDMITX_DWC_CTRL_REG	0x18
++/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
++#define HDMITX_DWC_MAX_REGISTER	0x7e12
  
-+	if (argc - optind > 1) {
-+		pr_err("Error: Specify only one input path.\n");
-+		return usage();
-+	}
-+
- 	path = argv[optind];
- 
- 	if (apply)
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 3d1e5c38ed70f..2bb5286575432 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -72,6 +72,11 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
- echo "File size check"
- xpass test $new_size -eq $(stat -c %s $INITRD)
- 
-+echo "Reject an extra positional path"
-+xfail $BOOTCONF -l $INITRD $OUTFILE
-+xfail $BOOTCONF -a $TEMPCONF $INITRD $OUTFILE
-+xfail $BOOTCONF -d $INITRD $OUTFILE
-+
- echo "Delete command check"
- xpass $BOOTCONF -d $INITRD
+ /* HHI Registers */
+ #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
+@@ -578,7 +580,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
+ 	.val_bits = 8,
+ 	.reg_read = meson_dw_hdmi_reg_read,
+ 	.reg_write = meson_dw_hdmi_reg_write,
+-	.max_register = 0x10000,
++	.max_register = HDMITX_DWC_MAX_REGISTER,
+ 	.fast_io = true,
+ };
  
 -- 
 2.53.0
