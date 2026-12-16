@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438837;
-	b=HPQV81viD8uPkoiZkv5OTXwmCUM3qY9GomqI7Qi+hBQNaHEYnnBLXeikQ2SG/k57OeY2
-	 7zYNg3c2xi1AL7BJS6BlczBFAhbjEeaOTlwUdJ++9grbSmUejmKmRqNnvxNC7pbFoWLY0
-	 crQaYq0Y8ALHfNQ1jUc22lzxGnF2iI0AzOQFZ8UXHRq4zQDg7J0CwLcUepKk+P7s5ZP/i
-	 O416bzs5BhaVeH7db2XU52lEsIi1o3MDsbJIdjL3gECeFaJeeC/MSi3/o2s3gnwqE/jO3
-	 455p/Wgye/sRrxQuJSgo0BTw4gQHEGaUubSz50WNTzxjvj4kcXHGKHf7c4JgeNGxCdg==
+	t=1797438840;
+	b=2bxM2IxlpOXiAtzTi0lIynhiKq1xyyKVf84W9rYiB3U24eBqd1HYXZN9HuLxTJjKuayL
+	 Nq/6hDpTZYkMOvOlCOzUX29LaHlFEbj0NlIO/w5rfoW7yi8zj7kh+UgmKKuxqodAIILYg
+	 avKN3YFWj9doOk2dFYwN9Dfx4oRcC3vA8DnjkZYvViYMsWtfcI/eOiqBN/yLeksot5mHD
+	 1aFy+TlyV6py5KSljv7ziwkrKRoSvNW0OXYq8RYfm2x8GrMaTWbhBh1SLwU4JYw8GBzc5
+	 ejEqRlGnUYKTbKdxwIPZAyq33jpJJpx8GrrDNlWXA7AI0TbxPi7JnHmnab8XqZgb0tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438840;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ROpu1k7i07+H+V+OMkooGOKT+h5Ff2/KcyfOOhemfcM=;
-	b=chMgvAgkS8q3hMZyV3NQPJOiaNgl5WgNnL7Nqa+6+qjfe9A8IbyVn9MQZOeAqHO7Kojn
-	 LoT5Hjvc57m/DwSkf0Qfko4kpQ4oop30fLFlyqOUA3Qzrj5zhD7RVdqSa06XYukNOTS+o
-	 EcizW7JMbHLQ4t84VuOcgCjFsk1JFh8JUT47r95KgypKHkPt3eVQOKjUGgcl/H+7xLkWu
-	 Tp0ti/Z1NVyOxeSt71AubFn6AIAH1fZCHx+wvkjmRn2azUyMrzM7xaS4Mphok5LgGYrcm
-	 21nXGMW3TFlfl3WlE2qsfFQE4TTlzkk+3OXpXN8Fi27bEz1xGFF2utLusMTj1SUrElw==
+	bh=TTalGyba3b4d/7SiryWpt7FKq5+aovKwhWqjwGR9m3o=;
+	b=HULDHq5KVuvhUzbt+U8K0c4xzfm5Cq5Qes1onTx5xU1w2+K4DHOlmEomo7nRuDcfkArI
+	 qQJwbI1ZiID+oKxxPKtmhMQYpD1Q1rV1OAkoQsX1+6SRBRyLWPisNrW1+Nt7KUBmlhSyN
+	 lKAci2Xq8uXqSP2IZuQLAOvFL4xRI7zhIkyMy+P+krMV5Swazdqa5AaARj7fhO7khOQ4T
+	 1BxfPpoPm555saAcmEAQDN92bjkSPfnUNyIpQCN+ToqCShbk34qkx8UazMHJWRo+mJdqv
+	 Txwwt99TYj9HM2aNPNsK2Dxx3hBLXoH0nJmhfTwsUNDuwimAJNf/YRcQWXR/OZWitgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U6VIf4n1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IR9cHpB+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0506606A31D;
-	Wed, 16 Dec 2026 16:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFC1606A31D;
+	Wed, 16 Dec 2026 16:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U6VIf4n1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99B61F0156B;
-	Wed, 16 Dec 2026 16:33:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IR9cHpB+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D521F01568;
+	Wed, 16 Dec 2026 16:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438837;
-	bh=ROpu1k7i07+H+V+OMkooGOKT+h5Ff2/KcyfOOhemfcM=;
+	s=korg; t=1797438840;
+	bh=TTalGyba3b4d/7SiryWpt7FKq5+aovKwhWqjwGR9m3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U6VIf4n1ziKOFx9zev69P+oSwmkaKWYlD1ARfONKrhLh7fJ+W3Mts6ixJrCezpY/Y
-	 UUtcsqf+WEK9+PNIBU4K/QmUTX6wPeSQOW41WRPVfI/boM6jeel63Cyfl5iN21Z4aE
-	 i8j7/uYxJGHfMTeP93l/sbJtCi4UiE103l43m5Ho=
+	b=IR9cHpB+sxDlpxUYmshbsrye4u/IOsjiHCKAOFBjS8EW+feROlrBig+hq34F5YQa8
+	 k4SfMH0Jp9vX+h8pGxhfb49saAw9da6d3nhPYQpQSpCs0WNHaDXkKvAxhMxZJyyX0x
+	 aGSAhlN2Xb8Xp473XUGiwsR6L1HXojlFDaXqgdWI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>,
-	Shukai Ni <shukai.ni@kuleuven.be>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-Subject: [PATCH 6.18 486/986] tee: fix page count in register_shm_helper() error path
-Date: Wed, 16 Dec 2026 15:45:45 +0100
-Message-ID: <20261216145340.684518417@linuxfoundation.org>
+	Kalesh Singh <kaleshsingh@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	SJ Park <sj@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Christopher Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	android-mm@google.com,
+	"Gustavo A. R. Silva" <gustavo@embeddedor.com>
+Subject: [PATCH 6.18 487/986] mm: swap: make swap_header badpages a flexible array
+Date: Wed, 16 Dec 2026 15:45:46 +0100
+Message-ID: <20261216145340.707837990@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,40 +79,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shukai Ni <shukai.ni@kuleuven.be>
+From: Kalesh Singh <kaleshsingh@google.com>
 
-commit 12f2ff98369b3b1072e8ceb98f3bdc13154304bd upstream.
+commit ef6d4a0d79c2841c397f4b60c8a49916a3356044 upstream.
 
-iov_iter_extract_pages() returns the number of bytes extracted and sets off
-to the offset into the first page. For the iterator, the number of pages
-pinned is therefore DIV_ROUND_UP(len + off, PAGE_SIZE).
+The swap header declares its list of bad pages as a one-element array,
+even though the list can fill the rest of the header page.  Since the
+kernel is built with -fstrict-flex-arrays=3, the compiler takes that size
+literally, so with UBSAN bounds checking, swapon() of a swap area with two
+or more bad pages reports an out-of-bounds access:
 
-The partial-extraction error path instead records len / PAGE_SIZE. For an
-unaligned buffer this can undercount by one, causing unpin_user_pages() to
-leave a page pinned.
+  UBSAN: array-index-out-of-bounds in mm/swapfile.c:3674:26
+  index 1 is out of range for type '__u32[1]' (aka 'unsigned int[1]')
 
-Fixes: d5cf5b37064b ("tee: fix register_shm_helper()")
-Cc: stable@vger.kernel.org
-Co-developed-by: Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>
-Signed-off-by: Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>
-Signed-off-by: Shukai Ni <shukai.ni@kuleuven.be>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Kernels that trap on UBSAN reports and panic on oops, such as Android GKI
+kernels, crash instead.
+
+Declare the list as a flexible array. The layout of the swap header
+does not change.
+
+Link: https://patch.msgid.link/20261120061750.2973004-1-kaleshsingh@google.com
+Fixes: df8fc4e934c1 ("kbuild: Enable -fstrict-flex-arrays=3")
+Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: <android-mm@google.com>
+Cc: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
+Cc: <stable@vger.kernel.org> # 6.6.y, 6.12.y, 6.18.y
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+ include/linux/swap.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 ---
- drivers/tee/tee_shm.c |    2 +-
+ include/linux/swap.h |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/tee/tee_shm.c
-+++ b/drivers/tee/tee_shm.c
-@@ -458,7 +458,7 @@ register_shm_helper(struct tee_context *
- 		 * If we only got a few pages, update to release the
- 		 * correct amount below.
- 		 */
--		shm->num_pages = len / PAGE_SIZE;
-+		shm->num_pages = DIV_ROUND_UP(len + off, PAGE_SIZE);
- 		ret = ERR_PTR(-ENOMEM);
- 		goto err_put_shm_pages;
- 	}
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -142,7 +142,7 @@ union swap_header {
+ 		unsigned char	sws_uuid[16];
+ 		unsigned char	sws_volume[16];
+ 		__u32		padding[117];
+-		__u32		badpages[1];
++		__u32		badpages[];
+ 	} info;
+ };
+ 
 
 
