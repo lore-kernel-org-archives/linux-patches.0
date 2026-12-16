@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445476;
-	b=FWDPDZug5gONEgZgHnAsQwSclCS/IUVrRUiZHF6hP1kwtWV4p/qxqVGQ3ejGkCQXpV+J
-	 6XpEAhea/bTu1N4618xtJ5JZDDBnU4DrD4zEzg25ZTop28YD/zCbMPcJSWWomUm+Q/HCK
-	 yFgod8RNPpR3K/lahTBgOSOhzUhH0xm1kY/zruN4HdGkXfpoMe7OopffRe+uC/ayDwDKg
-	 wr6DxjJHb9vflczhZzY5W2cLZPMmfneptE4g5UXzAbKdbLN5G9aoqMLwzjgwOlKu7RP/M
-	 Z0yWi55qPPKfDOvds8dYTMPwM1c2ThBssnxplJaZyrENjEp8MJ8HjFgT96fA2QrSBzg==
+	t=1797445478;
+	b=TJliQbSXbrvogX+BttevLDhhFQ7JnicDZroJYYDdwXHxl8Q0BnQDXovv7okiVe6TgYKX
+	 ctgforWQ/2LraaIxHdbICnkhfy5yP8QtA3pQ19QJXnJ1a4CbSE9fEYFWylyLBKF1SG9ZM
+	 1Uf/5vE81DBYn4B/SoMp00rm20kswiECY9g+ZgYdn/eNXXI4kfwPMu6A94SuglbFIXcbl
+	 WazW5Y/Cc0DBBDXno5s1VUaP8VEoBTt8QSUTH6so3ZcxB6RmDlfN590CxYiY68Nri1tc2
+	 9le37Zt6FltDW2CytZWRlQ1U45aSM1WjG54h0WPpvAFkIOYWd+7jFdO2AsvjM0EQ7qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ahlOX53hhR2rdP6UtiR1u6SvChZT9aDIRf8K3cthRkg=;
-	b=yYZZjqugVCtiMJtnkzwfKOMCv6XAongK2A6dh00cVGnLnqpar4iYWBtxHCKanjPtENjW
-	 pgdE85RfSRhw+ZqqwaIbnGHCfZOvY/4emp2FMr8VK1F654ADDYTIQjrYQKAcjlldxxonM
-	 sWMGLeiWmW4IJy6FrwKFgHv1c70p4cG3A8B9ofDA5Ip+On6U6VDDLQH4s41ep8vUlZMJh
-	 VEOQ/FA7DgZi28KY3xbFH30nlyv99gqx6SEyfxeSZsXTKLzWN5oAT2o/EfezHKuSfRXF/
-	 6bkZ46qi7CmmEAaMb3/p1TjZ9g9siQl+0bPq2JuQgoVHaHa3KAhSvg1m1Kz/zpOmqHg==
+	bh=diiwuh6fV2RG9E7q/QnCyHsyEngsFZW3lBQwY0+jwIE=;
+	b=fXewbdk41JmUbUcTmuA4G1x+/QcNg5dmbDw3sgPoHk1d74Rx2QQs15AQZE4AYBl4FJ+d
+	 uN9gnSaiDKstztOIXlGHv0D7HTsAcmXGaSVYGu5LAZa+s4Iv1ugDg/wjLMt9sCdYflUJC
+	 h/CSyk3VtAsj/4MrzyIDAH3tiLb7FRCcUXi/j1CLFIgR9J6xpCshrC11sUx3K47qRlRqF
+	 TjbSwoAQsphHf+YUBzytB3RyOBwsxRaDLkBSetI61EtzweAw+5Nmjwyg5FYKWbxbjn1SX
+	 ijqGFILBNXJGqKytb2q4GVhI73pl9SWSonR5Ppp66b6ls+FP807nCW4eOq9thJobZgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWxzSmSw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcWFos+2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B00606A31D;
-	Wed, 16 Dec 2026 18:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C002A606A31D;
+	Wed, 16 Dec 2026 18:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWxzSmSw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FDF51F00936;
-	Wed, 16 Dec 2026 18:24:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FcWFos+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F77F1F00936;
+	Wed, 16 Dec 2026 18:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445475;
-	bh=ahlOX53hhR2rdP6UtiR1u6SvChZT9aDIRf8K3cthRkg=;
+	s=korg; t=1797445478;
+	bh=diiwuh6fV2RG9E7q/QnCyHsyEngsFZW3lBQwY0+jwIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OWxzSmSwlcXxzYYfFHbZn420+YHIwMac29lrsLEjjutrtMNlwWqdL4WGsazmrk//p
-	 RFrD9ORlywaxiVt2oLSTii12Nc9mQMYYskYZ2Wq0NiIUH880q5ZLnwnGPYJU1WrLwq
-	 Rx9TPWfTj/PQzqyvIAvp9U/pOneOjnVOkN9o4bw8=
+	b=FcWFos+21/JpKw01bgzNHy3RXql10knBEyn8A250DpPMvfNVNLwzNpiaF2htlRN5H
+	 FOSHcbj+csgm97lg0bow+veG/QIrlx6gGBMFr7J00h0oHEqpARdCjlfv/couvl8GGN
+	 GlTQ3KzXzArLstzH2btPT4jHbBIqe29/Oy6jJCG8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Laurence Oberman <loberman@redhat.com>,
-	Sashiko <sashiko-dev@google.com>,
-	Nilesh Javali <njavali@marvell.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 474/540] scsi: qla2xxx: Take the port from ISP control/status
-Date: Wed, 16 Dec 2026 15:52:11 +0100
-Message-ID: <20261216145259.349384966@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 6.1 475/540] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Wed, 16 Dec 2026 15:52:12 +0100
+Message-ID: <20261216145259.374777395@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,185 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nilesh Javali <njavali@marvell.com>
+From: Lee Jones <lee@kernel.org>
 
-[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
+commit fbfde1cf74356d8f400ca672c4930f475a9b3fc6 upstream.
 
-Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
-port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-Read physical port from passed-through ctrl_status after iospace_config:
-27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
-ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
-when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
-while bare metal keeps the valid pin path from
-set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
-PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
-0x019a/0x019b.
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
 
-Cc: stable@vger.kernel.org
-Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
-Reported-by: Laurence Oberman <loberman@redhat.com>
-Reported-by: Sashiko <sashiko-dev@google.com>
-Signed-off-by: Nilesh Javali <njavali@marvell.com>
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ loberman: 6.1.y has no ISP29xx support; dropped the IS_QLA29XX() check
-  and the 29xx portnum hunk. ]
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: <stable@vger.kernel.org> # v5.12+
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208163248.1658285-3-lee@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
- drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
- drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
- 3 files changed, 76 insertions(+), 5 deletions(-)
+ drivers/i2c/busses/i2c-qcom-geni.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
-index 487172ff249c4..af2af84ee5e7e 100644
---- a/drivers/scsi/qla2xxx/qla_dbg.c
-+++ b/drivers/scsi/qla2xxx/qla_dbg.c
-@@ -10,7 +10,7 @@
-  * ----------------------------------------------------------------------
-  * |             Level            |   Last Value Used  |     Holes	|
-  * ----------------------------------------------------------------------
-- * | Module Init and Probe        |       0x0199       |                |
-+ * | Module Init and Probe        |       0x019b       |                |
-  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
-  * | Device Discovery             |       0x2134       | 0x210e-0x2115  |
-  * |                              |                    | 0x211c-0x2128  |
-diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
-index e7ded95afb9a8..cb342da9166af 100644
---- a/drivers/scsi/qla2xxx/qla_fw.h
-+++ b/drivers/scsi/qla2xxx/qla_fw.h
-@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
- #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
- #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
- #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
--#define CSRX_FUNCTION		BIT_15	/* Function number. */
-+#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
-+/* Physical port 0-3 on 27xx/28xx/29xx. */
-+#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
-+#define CSRX_PORT_SHIFT		12
- 					/* PCI-X Bus Mode. */
- #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
- #define PBM_PCI_33MHZ		(0 << 8)
-diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index d1d42e03adbfc..663c5e49a51f7 100644
---- a/drivers/scsi/qla2xxx/qla_os.c
-+++ b/drivers/scsi/qla2xxx/qla_os.c
-@@ -2643,6 +2643,68 @@ static struct isp_operations qla27xx_isp_ops = {
- 	.initialize_adapter	= qla2x00_initialize_adapter,
- };
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -386,6 +386,7 @@ static void geni_i2c_rx_msg_cleanup(stru
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
  
-+/*
-+ * Physical port from the ISP control/status register.
-+ *
-+ * The register is in the MMIO block mapped by iospace_config (BAR0 on
-+ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
-+ * still names the port when DDA presents every function as function 0
-+ * and forces PCI_INTERRUPT_PIN to 0.
-+ *
-+ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
-+ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
-+ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
-+ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
-+ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
-+ * Read this after
-+ * iospace_config() and before qla24xx_reset_risc() writes
-+ * ctrl_status. Do not decrement.
-+ */
-+static void
-+qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
-+{
-+	struct device_reg_24xx __iomem *reg;
-+	u32 csr, port;
-+	u8 pin = 0;
-+
-+	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
-+		return;
-+
-+	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
-+	if (pin)
-+		return;
-+
-+	reg = &ha->iobase->isp24;
-+	csr = rd_reg_dword(&reg->ctrl_status);
-+	if (csr == ISP_REG_DISCONNECT)
-+		return;
-+
-+	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
-+		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
-+		if (port > 3) {
-+			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
-+			    "port %u from ctrl_status=0x%x is out of range.\n",
-+			    port, csr);
-+			return;
-+		}
-+		ha->port_no = port;
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
-+		    port, csr);
-+		return;
-+	}
-+
-+	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
-+	if (IS_QLA25XX(ha))
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
-+		    ha->port_no, csr);
-+	else
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
-+		    csr, ha->port_no);
-+}
-+
- static inline void
- qla2x00_set_isp_flags(struct qla_hw_data *ha)
- {
-@@ -2814,7 +2876,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
- 		/* Get adapter physical port no from interrupt pin register. */
- 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
- 		if (ha->port_no == 0) {
--			/* None of INT[A|B|C|D] may be virtualized by vfio */
-+			/*
-+			 * vfio and Hyper-V DDA clear or force the pin to 0;
-+			 * PCI_FUNC() is not the physical port on quad adapters.
-+			 * 25xx/27xx/28xx/29xx replace port_no from
-+			 * ctrl_status in qla2x00_port_no_from_csrx() when
-+			 * the INTx pin reads 0.
-+			 */
- 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
- 		} else {
- 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
-@@ -3180,7 +3248,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 		ha->mr.host_info_resend = false;
- 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
- 	} else if (IS_QLA27XX(ha)) {
--		ha->portnum = PCI_FUNC(ha->pdev->devfn);
- 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
- 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
- 		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3197,7 +3264,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 		ha->nvram_conf_off = ~0;
- 		ha->nvram_data_off = ~0;
- 	} else if (IS_QLA28XX(ha)) {
--		ha->portnum = PCI_FUNC(ha->pdev->devfn);
- 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
- 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
- 		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3234,6 +3300,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (ret)
- 		goto iospace_config_failed;
+@@ -398,6 +399,7 @@ static void geni_i2c_tx_msg_cleanup(stru
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
  
-+	qla2x00_port_no_from_csrx(ha);
-+
- 	ql_log_pci(ql_log_info, pdev, 0x001d,
- 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
- 	    pdev->device, pdev->irq, ha->iobase);
--- 
-2.53.0
-
 
 
