@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434710;
-	b=HXF0Qzsq6dGbfqqDk80o9TNczrpau7TTGsMb+FI2JeHo7THp69jq0bz1JwAEuzQjXP+e
-	 HxMo3LudLmvWcf1nIu/FwOBJkGRpJvJZCCO2XbVytPxIi9kfYoQ3tBo8mc+TaM0tlcGOb
-	 f1YCC3oqvSgini+wsVoyRppxZI63sAi24AsvdVEF9cetrpbk5zyXsaLHf9Oj5j62Mld2K
-	 /KICU0w3jmOnjq8IbGPEeubPbQBdpNhk1tx1whDnj5bXeQzt/ZbSb0r7yw3s/8kQ35+Mv
-	 mtCI22Fidya4FT1dvVnCxS3jIt6hHqnpyIcoEBUPmNtJqZs/pHjTP49lZAgGYdDC9Kw==
+	t=1797434713;
+	b=dnBfoRznh5Cd3L98rpYS1HaIJ1URT9FnvnEafxErXUNeQyOk8IA8zsz172mZBYSoUwwA
+	 JdoHCGngrTjAQ32ih/g4LbSzWoaA8qVsY0QOXnmHBMzv4DBz/m4yC2TmGpYm00I7xz7Ye
+	 3qi/0hWhOjbJi/iWg52zkEDiemGKiFDEK3FVcbu3Hr/KHTrdRVRXEVdU58C9wjCPoAybE
+	 JPhIQT1hcGH+7jrQsx5Wzv6FWlqYdy5dIGZB+CP6NzogAcNBuZp7kkVYQFE9fuawItVME
+	 OxIM3/l3ZYlFKfN8c4XUK2NsvLfxYfUrShFsOSdB79YLtwO8PXr1YUqN36Quwln1RZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434713;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vCGiOb07norWmSsg6X188P1Jcujl0hPxGY261Yl1ABo=;
-	b=5aabPv294n1Ejcl3M8jeHSQn5edbdYpWZ2bogR/MM2AfdFd1hrp2Vpuaukk2OcLh2BwO
-	 4N9TbLsIrqyJZfGwXJvnc+/LyViW03B1gqUl8B21IsshbODH11MT5YfcCRXDxj4VcBPHI
-	 d90vv+jSK06sSFtmWewDpJXlDr+AAtihE8W8O0xMbf0saj6dxYZLst+jtVa1eAcBnHkcB
-	 a98euqm4Ny3eTSZHRi3Q3Af2rf5hJHk6qO4xcCUI/mYWVSi60zihrSWA+P0ZKbLoooL7z
-	 y947yf9a37OxnxQIfniSbHgCNmBRsGT8R2ekBRFN5ecVwp5p0XfDEX/vAfMR3r0ZzVQ==
+	bh=RFMVkjmpNvNF4LzUAeSlOtixuqsHFbNQsxCZISPEdYc=;
+	b=WVOrJf7PC0vCi/1PVl/5HGsdQLrfFPyJftQgJsFpQw7APzwcXYqF3HR5jjdEILlxijlO
+	 hyweLJOh8XWrvpqwEBaFv+NKy1z1/i9Rw0kGBFkxloPPCtQ2XO9Y9DSV0MVcgN1AC0AvC
+	 hG5BWogRCaImt+qDrk2Am38i0M4TnUNAOwg/h7YBkUuxN5mqAPEDZ1Mq2eVCGF/R7fOMf
+	 pG7g62FtOSA/d+XPJaNmqD/lQ1NYQdRvxElsYx2eqLZycQFJz0Pe8Hz8Y848HfqjX7DwF
+	 3Bhj3b4R8UVfePFNxm1ceSG2kEeyg25OOrKZew06Xh9QzH0DTK8w5JaWkU/S8lRDyzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HjvLPlbb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=brU4UUbo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89255606A31D;
-	Wed, 16 Dec 2026 15:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15305606A31D;
+	Wed, 16 Dec 2026 15:25:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HjvLPlbb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8987B1F00936;
-	Wed, 16 Dec 2026 15:25:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=brU4UUbo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6404C1F00936;
+	Wed, 16 Dec 2026 15:25:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434710;
-	bh=vCGiOb07norWmSsg6X188P1Jcujl0hPxGY261Yl1ABo=;
+	s=korg; t=1797434712;
+	bh=RFMVkjmpNvNF4LzUAeSlOtixuqsHFbNQsxCZISPEdYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HjvLPlbb5KjXppFsYgiba3o9j2EIuO1P0qNA2zM/4eGQSMbRIk9f9Fn7Oc1e+i/28
-	 5GPg6KhXbLxI/vLTt/1jYk1hfLSMynqs8IEkS+0K14whLOr6fd3ZTRV3YEb1xhaegV
-	 FTMLYpT9RITUSusszsT6aiOXvyfPRkx9YjPWwzWQ=
+	b=brU4UUboAPAbcs6XlmuPe7L/Z+kUd+XAgKVREpCqPgbVwaPty7HLjVMeQH64ocDY2
+	 Meoig5B58jrCDV3SmOx3qnvD3JNyihQjlZjCsB78yNCi2/639nw6I6QAj8ZSB5faug
+	 muT5WqfDVNWwgTZXLiuN7rfvPNt/MKyLDj+m3mEI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Miroslav Cimerman <mc@raidlab.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Mani Tofigh <mt4022@columbia.edu>,
 	David Sterba <dsterba@suse.com>
-Subject: [PATCH 7.3 0440/1124] btrfs: zoned: skip missing devices when releasing active zone reservations
-Date: Wed, 16 Dec 2026 15:43:01 +0100
-Message-ID: <20261216145353.460606710@linuxfoundation.org>
+Subject: [PATCH 7.3 0441/1124] btrfs: fix loss of fsynced file after link into new dir and unlink
+Date: Wed, 16 Dec 2026 15:43:02 +0100
+Message-ID: <20261216145353.486744670@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,64 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miroslav Cimerman <mc@raidlab.org>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-commit e599b1a2275f9b8a4ac79fdd9ac8cf5f0c9ba5eb upstream.
+commit c0c1d820ec6485511775521d7b9368a5ca5ef901 upstream.
 
-On a degraded mount of a zoned filesystem with a missing device, mount
-can crash in btrfs_check_active_zone_reservation():
+If we create a file, add a hard link to it in a new directory, remove
+its old name and then fsync the file through a file descriptor opened
+before the unlink, the file is gone after a power failure.  Example:
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:btrfs_check_active_zone_reservation+0x369/0x5b0
-  Call Trace:
-   open_ctree+0x377d/0x4140
-   btrfs_get_tree.cold+0xb/0x1de
-   vfs_get_tree+0x80/0x2d0
+  mkdir /mnt/A
+  fd = open("/mnt/A/foo", O_CREAT | O_WRONLY)
+  mkdir /mnt/A/B
+  ln /mnt/A/foo /mnt/A/B/bar
+  unlink /mnt/A/foo
+  fsync(fd)
+  <power fail>
 
-The first loop of the function skips devices without a block device,
-but the second one, which releases the reservation for the stripes of
-the active metadata and system block groups, uses the zone_info of
-every stripe's device. A missing device has no zone_info, so a RAID1
-metadata block group with a stripe on it crashes the mount.
+After log replay, B and B/bar don't exist and the file is gone.
 
-Skip stripes on devices without a block device, as the first loop does.
-The same was fixed for zone activation and zone finishing in
-commit 2bbc4a45e5eb ("btrfs: zoned: fix zone activation with missing
-devices") and commit 35fec1089ebb ("btrfs: zoned: fix zone finishing
-with missing devices").
+The fsync uses the file's dentry, which is still the unlinked A/foo.
+The inode is new, so btrfs_log_all_parents() finds no parent in the
+commit root, and log_all_new_ancestors() then takes the fast path for a
+single link.  That path walks up from the dentry's parent A and never
+logs B.  On log replay the inode ref for B/bar is skipped because B
+doesn't exist, and the inode ends up with no links.
 
-Reproducer: two zoned null_blk devices, "mkfs.btrfs -d raid1 -m raid1
--O raid-stripe-tree", write and sync a file, unmount, remove the second
-device, mount the first with -o degraded.
+Fix this by not taking the fast path when the inode had a link, unlink
+or rename in the current transaction.  The slow path finds the parents
+from the inode refs in the subvolume tree and logs B and A.  Also return
+early for an inode with a link count of 0, which has no parents to log.
 
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-CC: stable@vger.kernel.org # 6.7+
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-Reviewed-by: David Sterba <dsterba@suse.com>
+The problem is old, e.g., v7.1 has it.  It was hidden by a transaction
+commit fallback between commit 0f24ea456ae1 ("btrfs: tracepoints: add
+trace event for btrfs_log_all_parents()") and
+commit 36f9aafa46f5 ("btrfs: fix unnecessary transaction commit fallback
+from btrfs_log_all_parents()").
+
+With the fix, the file survives log replay.
+
+CC: stable@vger.kernel.org
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/btrfs/zoned.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ fs/btrfs/tree-log.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -3164,9 +3164,14 @@ void btrfs_check_active_zone_reservation
- 			continue;
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -7510,11 +7510,18 @@ static int log_all_new_ancestors(struct
  
- 		for (int i = 0; i < map->num_stripes; i++) {
--			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
-+			struct btrfs_device *device = map->stripes[i].dev;
-+			struct btrfs_zoned_device_info *zinfo = device->zone_info;
- 			u64 physical = map->stripes[i].physical;
+ 	trace_btrfs_log_all_new_ancestors_enter(trans, inode);
  
-+			/* A missing device has no zone_info. */
-+			if (!device->bdev)
-+				continue;
++	if (inode->vfs_inode.i_nlink == 0) {
++		ret = 0;
++		goto out;
++	}
 +
- 			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
- 				continue;
- 
+ 	/*
+ 	 * For a single hard link case, go through a fast path that does not
+-	 * need to iterate the fs/subvolume tree.
++	 * need to iterate the fs/subvolume tree. But not if the inode had a
++	 * link, unlink or rename in the current transaction, since the dentry
++	 * used for the fsync may then be an unlinked one.
+ 	 */
+-	if (inode->vfs_inode.i_nlink < 2) {
++	if (inode->vfs_inode.i_nlink < 2 && inode->last_unlink_trans < trans->transid) {
+ 		ret = log_new_ancestors_fast(trans, inode, parent, ctx);
+ 		goto out;
+ 	}
 
 
