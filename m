@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439799;
-	b=CgD9LZO6u8OLzn/C3fcmbHM63DXJOfqmg/XSQO2iWuPpsU+GcH6MbS25qIMJ6H3HCkY8
-	 HHIUduMXR5W+Wrmo9WwTNoo8uS/QgeeXEAe+azfft5FCLQlwDmVHkfQfUt2AQilndXX/r
-	 4agTtz+XfmeFMTOfC2em9f79/7LAlUMh6C5C9rOSlDxfecW3UkOzbFWqcGbGibTVogTlK
-	 ZzkUK1BIvHeZOVRoqMMAp8utOmi/5hBSKnQMkyaNMiUgL48SgBt2UJtKhNZgFBNf41BZd
-	 KF0LGHk+smSd6OxUXq41POzUMh2wTcTU1t5MStsxJ/vvQCu3kh+tu8oIwAyXsinVU9A==
+	t=1797439802;
+	b=fU+Q9bppIEi/VojnN6FWqQfRTN/4UDZyA5V8TbQIvu0qni9+oQA7WLKUbv90a6mEAKHO
+	 NP0kr2JGvWcWsCQQRBLF1alBvSjyYigQmRovwnI3e5nQe3j15bmHOeZLXy1Ky/YlkXDXA
+	 /b36KTPnQUWcnZG70JlD33DRYUA+ohuR+Dqj6TJmk11bEJQUKk5rI3fVj87Y4BRE5rS+e
+	 wW2qMT7/nfWZRT13R2pHk3n1HddPZ4zAQPVIHfnlQqJzeM414BllYvhclnu0p+uCTZ23c
+	 vYzjVzfIij90ovSOWaxSx8+2XY/GyvVtthSnifdDFQOcAaMaDzn6jw3TffEel/WwZmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439799;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WAAnq6wMOri4iDb2lP5od9R4TbY82BpvfgqsAn6VFz0=;
-	b=iaTmLu6jAfc1vjnejcRDclmtrnjkGf97vpqNU4SqwlPBPDj9nsXpLd3R591c8jDREW4s
-	 fEsln1g/dtuzDXNM4c6GSHgBBP4N7EYPEt5PyymmBvtlZcoZCRRINe2zWowKiwgFDoBGD
-	 uZKea834z5dXPSutJmhlLNjwwWzAIboVXUpBzSWfNx+HikQIAuIWEGivWfp1t6Tjlso7u
-	 WsV3SncI0BmmMQ+3+EUuiOq5vAZVTpUA+jQbUkVB05O+JbRUPfqQWdjhKPCo4LachG6GX
-	 DfXytppcx7rhVfLZPM/9NTfFhn6waJY4+8K8RxXk56C/IzHcJMuNIZPJJxmdxAviYvA==
+	bh=YkvRvfCWAUyataPW+bAg3nQlFgjLVZ2pYkk0tKkyA/c=;
+	b=FIbUdvCrwDuayUcZdKjTUA+tZ5KXHABPpwUBQuY3OFkTUvox4SSDSElJfaPsL7IpOng7
+	 cbBiKsXnUyfERV2K3VwDcQG9PVtDLX1XerfNMnsgiefXiP6m41mayH1ohbBjrG4NS/IBY
+	 yW5qjigS/WkVFR9dRofdk8dPbQxIWjgeCVC2ZPeZPCSeSze73tAzx/mvcBbzOCKW0DMAP
+	 ERkQLMBrVZdMZk6B2XVXPSQAeWlvfJJWnG5ZiK7BAEf6AFwxjTFSrVZMbhORZHpxV4VcU
+	 OVdxE/aY1XdZByooxrCbP8FOJopbBRzBFAd4DGPHQvJ5fgMVaTASvbY9NT/QnH2nuvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuzXI477;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHeciCl9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AB8A606A31D;
-	Wed, 16 Dec 2026 16:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 561DB606A31D;
+	Wed, 16 Dec 2026 16:50:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuzXI477
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6E31F00936;
-	Wed, 16 Dec 2026 16:49:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mHeciCl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3BA1F00936;
+	Wed, 16 Dec 2026 16:50:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439799;
-	bh=WAAnq6wMOri4iDb2lP5od9R4TbY82BpvfgqsAn6VFz0=;
+	s=korg; t=1797439802;
+	bh=YkvRvfCWAUyataPW+bAg3nQlFgjLVZ2pYkk0tKkyA/c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BuzXI477QrO7FBaIElvaMY4RcK5nvH0hnG6NPPCv26I3koWiUvaPPVnKuXq3maL7v
-	 FE44M00LSr4alFW7E8PS96LfqteM3KAdv6LiSMDtiadDr7AIFrsb/bzWyiIUAj1YXb
-	 I9FADQBxPmU8pqaA56akkVucE/RQ+ASi3BvqI70E=
+	b=mHeciCl9S4aeAyUNLxEGhKO5+ZHOLdG214pHk15hZ97xlEHdnnIDfbZahLE3rK6gD
+	 rlCi1qJLV4OtaTjNeA8QN0f3L9knc5f46qtCLlm901Bcv0p+g6nuCii3PfIKgkXbE6
+	 PVEd/6JygNdge9YB438i408uhje57QaCNdVzJ/N0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>
-Subject: [PATCH 6.18 825/986] misc: fastrpc: fix NULL rpdev dereference when session alloc fails
-Date: Wed, 16 Dec 2026 15:51:24 +0100
-Message-ID: <20261216145348.693281595@linuxfoundation.org>
+	Hanxiang Xu <xuhx@hust.edu.cn>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 6.18 826/986] perf/core: Cancel hrtimer on perf_pmu_unregister()
+Date: Wed, 16 Dec 2026 15:51:25 +0100
+Message-ID: <20261216145348.717908155@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,74 +68,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-commit 85f055e32e9fdb2059a281d2898666c442f839b7 upstream.
+commit 35fbc5a85891b2550425c7365ee3e011b505760b upstream.
 
-When a fastrpc client process dies abnormally without closing its file
-descriptor, fastrpc_device_release() is never called and the compute-cb
-session slot is never freed. The abnormal client death on the DSP side
-triggers a glink channel teardown which propagates up through the rpmsg
-bus and calls fastrpc_rpmsg_remove().
+Since perf_pmu_register() initializes the hrtimer, make sure
+perf_pmu_unregister() cancels the timer before freeing the memory
+it lives in.
 
-fastrpc_rpmsg_remove() nulls cctx->rpdev before calling
-misc_deregister(). If a concurrent open() enters fastrpc_device_open()
-in this window and fastrpc_session_alloc() returns NULL (sessions
-exhausted by the leaked slot), the error path dereferences
-cctx->rpdev->dev causing a NULL pointer dereference:
-
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
-  pc : fastrpc_device_open+0x1b8/0x258 [fastrpc]
-  Call trace:
-   fastrpc_device_open+0x1b8/0x258 [fastrpc] (P)
-   misc_open+0xd8/0x1a0
-
-Fix by moving misc_deregister() before rpdev = NULL. misc_open() and
-misc_deregister() both take misc_mtx, so misc_deregister() will either
-block until fastrpc_device_open() completes or prevent new opens from
-entering it entirely.
-
-Fixes: 7c11df42d0c7 ("misc: fastrpc: Fix device_open when no session is available")
-Cc: stable@vger.kernel.org
-Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
-Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
-Fixes: 46248400d81e ("misc: fastrpc: reject new invocations during device removal")
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-2-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 9e6302056f80 ("perf: Use hrtimers for event multiplexing")
+Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/fastrpc.c |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ kernel/events/core.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2464,6 +2464,12 @@ static void fastrpc_rpmsg_remove(struct
- 	struct fastrpc_user *user;
- 	unsigned long flags;
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12828,6 +12828,7 @@ static void perf_pmu_free(struct pmu *pm
+ 			struct perf_cpu_pmu_context *cpc;
  
-+	if (cctx->fdevice)
-+		misc_deregister(&cctx->fdevice->miscdev);
-+
-+	if (cctx->secure_fdevice)
-+		misc_deregister(&cctx->secure_fdevice->miscdev);
-+
- 	/* No invocations past this point */
- 	spin_lock_irqsave(&cctx->lock, flags);
- 	cctx->rpdev = NULL;
-@@ -2471,12 +2477,6 @@ static void fastrpc_rpmsg_remove(struct
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->fdevice)
--		misc_deregister(&cctx->fdevice->miscdev);
--
--	if (cctx->secure_fdevice)
--		misc_deregister(&cctx->secure_fdevice->miscdev);
--
- 	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
- 		list_del(&buf->node);
- 
+ 			cpc = *per_cpu_ptr(pmu->cpu_pmu_context, cpu);
++			hrtimer_cancel(&cpc->hrtimer);
+ 			if (!cpc)
+ 				continue;
+ 			if (cpc->epc.embedded) {
 
 
