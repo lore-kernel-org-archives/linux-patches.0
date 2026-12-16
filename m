@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439022;
-	b=ued+yVHQLoCe6j8wRREoDF3HMzPLjRrxfjPW+8tqzBpdquN+ZCbJ4h1ojgwjO0xYaVPw
-	 FwbSrFMsFHaM6h+F0GqxuFxHegYkRCe5gx4Me98EaYGFQ8f7v5QBYPAJ0t+l4F61ixu9o
-	 kwnS7hSLJ4R0FetloNiQ0CPi0drzIampE75XVZhXJCxt6F/a5Hiz8LYF0/gj98VdADH7W
-	 YQQCT+F1fKJWg3PRuIsJuH3ex4rcn+QM0oQQctDxTabZ5/g43fy9tQHBKc1n9antJiAIs
-	 6OMK7B47TG4dQyEhhu5iCFMG55wcuudHhVew4OSihiknDWDWOhHoBuGqWnw3HMU7gXw==
+	t=1797439025;
+	b=hENgYOKDBolBkuMkJJ/uerOwlNVKUCZmDLy9EamWGknlECSDXqVPszAXsfRDAmN2vtIT
+	 wRvLe9jAEKxzmTI/go8qeAUXHxrqr9qOgz+q3b8cH+BBvq3ifACfq93+dhSS2zffchms/
+	 kXp/uFscZWXnironJ08x6MvLSYBkGGfiXpv0wIn6k4ZYhcwygP4PfRFNTkwB4lFHCblDT
+	 Bh7I8cLTMMRA4Mr3kORffzb3vxZvIfR7ojwaqWkMHKn5QeW2Chb+upSnaht4D+fLtxu/R
+	 Jx3HvPI/NIgtLveOLnQzvXMz0YMvufYXA2Bk4/L2AMi6j6iLH+zQdrbcHWdVMa65Wtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439025;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=supoBq8d4QgxhjRH3tYALUPcK7NGgRIcQNvl6cYZg9Y=;
-	b=TbX+BIH6yQl83zXwyvNYlu44OaEE8stbVm1lURIwMzUUgccBGqaaRwHghyo+jwdPEenw
-	 KKC+DFoxUNiZhx7LToup8kg/Qdcc6RTMtVgjQT37Ig7K9lRpuuWtq+w0yIqRWnwGKPPQE
-	 U1VEVCvoZbZLLB2tp3HmK1dHWGJwSfIENplYL3gKLwZ85o2CswR0n5/sKhEyDcjN9yilD
-	 bCK5TBVdf/PVFPCiCIDckraFMsqRwEV+9m5I61de3YcKBi+M46d0VihspeBczvQy3+HJS
-	 ZcgLqWskMEy9ex+bf0/UXvpugIUQERazZSO2EKYQw0VkoTqRbmYV+9paSttEK5TEqfQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HRxIdlv7vzYLBj4+g3Ruj5sPWZVPuaKiNRUm+bF10RI=;
+	b=KW3ywLxxKskJAU6Reb9aDq4mxwh2wwgIuFtmdqOz9XCvpvbvdQhisn7vsXXwXcF/0yfy
+	 ykNzaSAJs1/NaYLbrA0ospHrkuoxgmxpWW7I33NjmmlcknAaG9gtJLpKFvpkOATkcimoS
+	 VE340HWTOO1Q1BHLl6AGmzUcim3s8tLTbeaNp79ExPi8ToXzW937sE5O8VdPizh6HZyzS
+	 VENF5TwRHabXCm+JyMSP/03bHgrM64gkbkJ0SMJjHmT1EHSBISiMtPuwdTfFGibMy5w6o
+	 /1orrvXp5vjRmIFNMEvxwqaVxgYd9AVUiA/9kH60efoUzzE9U7YIMe+nl1rgiiInC6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSZxKest;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1B9g/Wq8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED2A606A321;
-	Wed, 16 Dec 2026 16:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC161606A31D;
+	Wed, 16 Dec 2026 16:37:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSZxKest
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341AD1F00936;
-	Wed, 16 Dec 2026 16:37:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1B9g/Wq8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052FB1F00936;
+	Wed, 16 Dec 2026 16:37:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439022;
-	bh=supoBq8d4QgxhjRH3tYALUPcK7NGgRIcQNvl6cYZg9Y=;
+	s=korg; t=1797439025;
+	bh=HRxIdlv7vzYLBj4+g3Ruj5sPWZVPuaKiNRUm+bF10RI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tSZxKest+qL4wsOZJH7LKYmCeG8SDRohmHeEjV+YNkXBM42PGwytdjfMwVCEgoXMU
-	 709UGR1dZNy37fUVUBlkoY+lj+o3j+tPNNelY3MMlRB79dvftpeKf9EElyqD5Dwmuo
-	 O6Sml3QiL03nDH8DvERcxETU9UptqZwD/9qiEzC0=
+	b=1B9g/Wq8lhBlVjAIvN1q/RkDiY48Dbyx+Gv9hjhx3MaMwBRSeVNqMG3HjsDWpGFiu
+	 5pUMtCOJ7tIem4b2MDxVr4btqSJ2b0Ma+RvWN5X6qq4efbijHKYvWwN8APxpQn1Ot1
+	 VMZYjepMELDIhnnXJ1EKiJs8D/ftjRx6hW2PLLBs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH 6.18 549/986] drm/amdgpu: Fix timestamp misordering
-Date: Wed, 16 Dec 2026 15:46:48 +0100
-Message-ID: <20261216145342.104089047@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 550/986] drm/amdgpu: reject userptr BOs at address 0
+Date: Wed, 16 Dec 2026 15:46:49 +0100
+Message-ID: <20261216145342.127283526@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,52 +62,55 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit 676839977bdf84243392fe4b5439952e03e9bc32 upstream.
+commit 969fb2be04314c2d0f9071ab511d8ab71035cd05 upstream.
 
-dma_fence timestamps could so far be written and read without any memory
-ordering, a bug that presumably got overlooked because x86 is strongly
-ordered.
+amdgpu_gem_userptr_ioctl() accepts a userptr at address 0 and registers
+the MMU notifier for it, but the rest of the driver treats
+gtt->userptr == 0 as no userptr. amdgpu_vm_bo_del() then frees its
+bo_vas without the notifier_lock:
 
-The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-to be read as true before the union containing the timestamp actually
-gets the timestamp set. Thus, amdgpu could interpret the list-head
-pointer in the union as a timestamp value by accident.
+  BUG: KASAN: slab-use-after-free in amdgpu_vm_bo_needs_update+0x5d9/0x6a0 [amdgpu]
+   amdgpu_vm_bo_invalidate
+   amdgpu_hmm_invalidate_gfx
+   __mmu_notifier_invalidate_range_start
+   madvise_vma_behavior
+  Freed by:
+   kfree
+   amdgpu_vm_bo_del
+   amdgpu_gem_object_close
+   drm_gem_close_ioctl
 
-Fix amdgpu's manual timestamp evaluation with test_bit_acquire().
+Reject address 0, as KFD already does.
 
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit e0bbd4360522b17a66251789d1d158ece22325ac)
 Cc: stable@vger.kernel.org
-Fixes: af0b54167009 ("drm/amdgpu: Convert to common fdinfo format v5")
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261201091712.716354-5-phasta@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-@@ -176,11 +176,11 @@ static ktime_t amdgpu_ctx_fence_time(str
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -526,7 +526,7 @@ int amdgpu_gem_userptr_ioctl(struct drm_
  
- 	/* When the fence is not even scheduled it can't have spend time */
- 	s_fence = to_drm_sched_fence(fence);
--	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
- 		return ns_to_ktime(0);
+ 	args->addr = untagged_addr(args->addr);
  
- 	/* When it is still running account how much already spend */
--	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
- 		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
+-	if (offset_in_page(args->addr | args->size))
++	if (!args->addr || offset_in_page(args->addr | args->size))
+ 		return -EINVAL;
  
- 	return ktime_sub(s_fence->finished.timestamp,
+ 	/* reject unknown flag values */
 
 
