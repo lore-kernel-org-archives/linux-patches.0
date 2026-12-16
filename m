@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440811;
-	b=svFPXu3QNEKMCNzaDAZdC5kXZNzLdbZM7kVYU0ip0w0EwszIuxiuPPSZ3r286Quq+DUk
-	 mMv23JBMF/Hn7Jw1ZqjsFzNRAei83jBmg8D5ZvE4tS+x8VBwfzRYs6XSLGTdL3bzYNwmM
-	 8AkvEZLOAUvDmOSgOPvB4noIHKQt1FW5YfkM+BS0c4UfTwOHzixmCrzwMUYU4taHRCCVX
-	 ffudDkeiFX17P0btT+QtPCiqCHSg8/fFa8S1km7udy/sk5ZyC5ixYnYugxOfPnbvuMP/2
-	 oRdzv8spe8gtEbzsYmf8Sx9VhsfdOvArc+IhXD6b4ieS5qRPym/A7VF+rbhtMHqOpeg==
+	t=1797440813;
+	b=yPdQzBt3lJVDMGnUI/Xzx9hUWsa3KSQjWjOhRvgnD0WA2QqF36qSumE4zU5oBjtmzUhL
+	 atHywpc96SZ3pPlerBmt/zJlo4GC+B0UNJl4J/knHNGNSWWnjmL7SDDo/Q7pUkQkkJNFg
+	 L3k2eIWrK7Bfl2c6CCqx0VjPeIxc34XgP9ln3CM99xPH4h7FszJ7l0DF+04AQZqAk0KKE
+	 GiaC+EOrWohARdhximm5AG4PvtD5bTddt+q7n7lr5QeRi8RET3wEMQPnueHF08Y4n5qrA
+	 GaSkPNC8cFp5yGwFzWgE8wbTnIDRVS3/pJopm0TLYwiIKB368VLnzgYpLRPXBeE65vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440813;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h6YMTSYzQ+bsLOKT7He8t0a3jves5yrwJiYJ8moX4Tg=;
-	b=5TQfRjo9TN+I83gV5hPrE5NzPcBw58GxX7sRsh7kf86m6LBZvxe3tlYB4v1/2maIXXqG
-	 xQubM24SxL54jT5U1jIBH8UJdAPO5vAinwh7wrW1Xea1vm6qAmLP2GBQVhzZixlea79Uc
-	 YuGlNBQiGT58hhX9ARqu/OyVwS24T94F87tiugSfflOPuC4r/ADN1xsw6aMysicv+SYzO
-	 wrfzwOa+ucFb+SIhm+Nk8wfNB1pd71N9Yrrg/DoWYcmVMkfGP43Qiw8VhAv+jLxByqARD
-	 zbEMODbwuN6xMgpAN1DfstN2gon5WpjmtBFIQBKfl1oiLnDFpiG59ww3uScVPfBmr5w==
+	bh=HpAgZ/XUbyCQLw4AqHRD1U0a2A9HW1AjIF9w8CKGS9M=;
+	b=JkiPg9rs+Po0hDrMAyegTYB8T12Ht6MvrJiqepx41Gwef+X+Vq/wxE/joh3gNXEuoMLZ
+	 Br5VFBW5DNcm8zzoL7Wq9Ze/mvMe3flAmszvg1K041n3OHmb1B1J6iVAcvZY2QyIh6mfc
+	 OQppnHaPBzgS3o9Hn00roZT7iYJRiWrhBVm6TWBLnFLOCj/qMXwZ2zsk6DWrk7vZ2YLt4
+	 nqCbsf6faqq0vf9/vIIzdRpVnIxpncpRAGDRrgiSZ0tRHYzvI4bjj4IfXz6MTqWkG/JRY
+	 /FRfnDwUfJjWx16g39zlMshdcumP9SSnr53Ns5DqsVkS+KnK5koELy0LRGPNOpe6amw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0iWaaE3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hA3llTkP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1369F606A31D;
-	Wed, 16 Dec 2026 17:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE060606A320;
+	Wed, 16 Dec 2026 17:06:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0iWaaE3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 675C61F00936;
-	Wed, 16 Dec 2026 17:06:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hA3llTkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C8A91F00936;
+	Wed, 16 Dec 2026 17:06:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440810;
-	bh=h6YMTSYzQ+bsLOKT7He8t0a3jves5yrwJiYJ8moX4Tg=;
+	s=korg; t=1797440813;
+	bh=HpAgZ/XUbyCQLw4AqHRD1U0a2A9HW1AjIF9w8CKGS9M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p0iWaaE3vB3rMfk/FyoRuar8o0zZO32Wh3fGwugLCKoQKqsazsZexPQzi2ddNjEQy
-	 /c8kRH+Y25MKBufdOp4ykVjjzYDrqjgshYIpRTJzewzHwMxPwvnG0IkrqkM9JBqiYQ
-	 t/u+rXPuHH5NoV090VhGvCQeHPzqEAfZbW/ej5tc=
+	b=hA3llTkPYfDtvYky43N/a1W/gwkB6ozoVwu587eMXp1YzEsTApgkwipIFirpCQOVC
+	 Iir25DI0aNwteBP6ZhpzAvy9Dwv9uLzKVbDiRkc9VkHwu+en0pYTgXc252lsptWZSN
+	 yg6D50JTB2np1WFEgsVdHNOuAzRhPbZX3pNXv/qg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Haoran <haoranwangsec@gmail.com>,
-	Li Ximo <lixicaicai@gmail.com>,
+	Serhat Kumral <serhatkumral1@gmail.com>,
+	Chenguang Zhao <zhaochenguang@kylinos.cn>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 201/747] IB/usnic: fix wild pointer dereference in usnic_ib_qp_grp_dump_rows()
-Date: Wed, 16 Dec 2026 15:44:31 +0100
-Message-ID: <20261216145311.222812579@linuxfoundation.org>
+Subject: [PATCH 6.12 202/747] RDMA/mthca: Fix off-by-one in mthca_map_user_db()
+Date: Wed, 16 Dec 2026 15:44:32 +0100
+Message-ID: <20261216145311.259664253@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,74 +69,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Haoran <haoranwangsec@gmail.com>
+From: Serhat Kumral <serhatkumral1@gmail.com>
 
-[ Upstream commit 289ea23b7bdeea303d3ac16a0f24a684cb48bdca ]
+[ Upstream commit 0246639e79a4132b68cb41ba28e41333d7c742d0 ]
 
-While auditing list_first_entry() users we found that
-usnic_ib_qp_grp_dump_rows() calls list_first_entry() on
-qp_grp->flows_lst without checking whether the list is empty.
-list_first_entry() never returns NULL: on an empty list head->next ==
-head, so container_of() yields a bogus non-NULL pointer derived from
-the list head address. The function then dereferences it twice through
-"default_flow->flow->flow_id", which reads a garbage pointer out of
-the enclosing structure and dereferences that in turn, almost
-certainly causing a kernel oops.
+db_tab->page[] has uarc_size / MTHCA_ICM_PAGE_SIZE elements, so valid
+doorbell indices are in the range [0, uarc_size / 8 - 1]. Allowing
+index == uarc_size / 8 results in an out-of-bounds access at
+db_tab->page[npages]. Use '>=' instead of '>' in the bounds check.
 
-The empty-list state is reachable on a normal path: transitioning a QP
-group to IB_QPS_RESET via usnic_ib_qp_grp_modify() calls
-release_and_remove_all_flows(), which empties flows_lst, while
-disable_qp_grp() only disables the hardware queues and does not
-release the VNIC resources, so res->owner still points at the qp_grp.
-A later usnic_ib_create_qp() on the same VF unconditionally dumps the
-whole VF via usnic_ib_log_vf() -> usnic_vnic_dump(), which invokes
-this callback for every res->owner != NULL - including the reset
-qp_grp with an empty flows_lst. The existing "if (obj)" guard does not
-help because obj (the qp_grp itself) is non-NULL; nothing checks the
-flow list.
-
-Fix it by switching to list_first_entry_or_null() and printing "N/A"
-for the flow ID column when the qp_grp has no flow, mirroring the
-existing all-"N/A" formatting used for a NULL obj. This was found by
-code audit; we do not have Cisco usNIC hardware to reproduce it, but
-the triggering sequence (create QP, modify to RESET, create another QP
-on the same VF) is a plain libibverbs flow.
-
-Fixes: 256d6a6ac52e ("IB/usnic: Port over usnic_ib_qp_grp.[hc] to new usnic_fwd.h")
-Reported-by: Wang Haoran <haoranwangsec@gmail.com>
-Reported-by: Li Ximo <lixicaicai@gmail.com>
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
-Link: https://patch.msgid.link/20261023073349.1287022-1-lixicaicai@gmail.com
+Fixes: 56483ec1b702 ("[PATCH] IB uverbs: add mthca user doorbell record support")
+Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
+Link: https://patch.msgid.link/20261023192348.11070-1-serhatkumral1@gmail.com
+Reviewed-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/mthca/mthca_memfree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-index 59bfbfaee3255..a9cab1893d93f 100644
---- a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-+++ b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-@@ -78,8 +78,17 @@ int usnic_ib_qp_grp_dump_rows(void *obj, char *buf, int buf_sz)
- 	struct usnic_ib_qp_grp *qp_grp = obj;
- 	struct usnic_ib_qp_grp_flow *default_flow;
- 	if (obj) {
--		default_flow = list_first_entry(&qp_grp->flows_lst,
--					struct usnic_ib_qp_grp_flow, link);
-+		default_flow = list_first_entry_or_null(&qp_grp->flows_lst,
-+							struct usnic_ib_qp_grp_flow,
-+							link);
-+		if (!default_flow)
-+			return scnprintf(buf, buf_sz,
-+					"|%d\t|%s\t|%d\t|%hu\t|N/A",
-+					qp_grp->ibqp.qp_num,
-+					usnic_ib_qp_grp_state_to_string(
-+							qp_grp->state),
-+					qp_grp->owner_pid,
-+					usnic_vnic_get_index(qp_grp->vf->vnic));
- 		return scnprintf(buf, buf_sz, "|%d\t|%s\t|%d\t|%hu\t|%d",
- 					qp_grp->ibqp.qp_num,
- 					usnic_ib_qp_grp_state_to_string(
+diff --git a/drivers/infiniband/hw/mthca/mthca_memfree.c b/drivers/infiniband/hw/mthca/mthca_memfree.c
+index f2734a5c5f26f..7ce36ed1c5fef 100644
+--- a/drivers/infiniband/hw/mthca/mthca_memfree.c
++++ b/drivers/infiniband/hw/mthca/mthca_memfree.c
+@@ -453,7 +453,7 @@ int mthca_map_user_db(struct mthca_dev *dev, struct mthca_uar *uar,
+ 	if (!mthca_is_memfree(dev))
+ 		return 0;
+ 
+-	if (index < 0 || index > dev->uar_table.uarc_size / 8)
++	if (index < 0 || index >= dev->uar_table.uarc_size / 8)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&db_tab->mutex);
 -- 
 2.53.0
 
