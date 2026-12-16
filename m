@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440070;
-	b=s7NxbLYHr4pzQfm6rr3hbaFPLI5rlSC/mIROSw1vkJTXukGKdwCAO2spelindbPUZWYG
-	 Nac7REGTbfEuwP+hxAn72vS+uGiy6VhbMBKD01nAfW4/sJ8Ia55GeXMjGojQuGSiS6PZ7
-	 urscz2i2vPJw3XWm/Vf/9c05C7sEocBYx2bB8VTmWxx0GklYj9qNXKcmYBsdRgWzSDwvL
-	 wjPiWTZlHzrxjPW/z3kP7n1vWtr4FZMZLuD4ZHbWGlvKsQNJ9HyEAnJDLI/fSi/XwBsEc
-	 mvMenyF6d20Rk8j7y0MD6jLyRWbdL8upRhT9LHb9KRcGNhvq5GwsOIXteqdljJA2DLQ==
+	t=1797440073;
+	b=a19mqAf5QtV1xJdH/ASpMlzyYdutqbzvLiJU/7Kw7qIYUcVuXo7W1+oN+ickfWFkiA2f
+	 dYfksjBdWD9x+MSTqgeIA3lS+i+vHAaPB4NTYDM49vQZdrG26hoMkevVZSb6bkxWThLTg
+	 myODnB0LqLQ7BlxgvDNPZfUAiaFryoxlwUQcLUVildz8HEqcxUaJYhbe0N8fXuJe/SuYQ
+	 DriTOhE99aYkFKrwOyjGXtc3+/bfesMf2bFodwyGcimdl6+kPFsT+aJATm+PQW1N9TL8m
+	 FwFMrLqyHfGEiSfLWyivG/zwH44a+fsCEgM7JUmfhW70N4JR6ICVOCWeSEUrFFRekYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fmJKcsQvtvTasZVSdff+T86Bok7AH+CvDSBM4c+IIIA=;
-	b=1NnyzBsJzSLEyrk0NEW/e79JP87iwM93SXDzgXHYTocsYyndDAIbCmoFv8l5qdahNcKF
-	 BYWM6hKVer6Qwkf/iYRvunnrjd/5bb2FFE3WAfqUyPR15FYpwtlt4YpL/krzaJOsa54Nn
-	 PY1vWHu/831xwogAWEVsn1tGA9ZDitpm2jMFY6nbeQS+YnM/T9nhDMNvzbmboyWZC7Abj
-	 M6oPZMG5Ufz1Nc5RC5ZzBS0JdpSHQek8rdzWVMuUJeIz6eBvJniP6A8+2Qg+WHp43ASGj
-	 rekplY3k3R6BUl3MRDlicEZFdfgm00eFBeLuyxLAwTuCNMIhHzPtQCa7DccjBarx+2Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=y3PEWRmSB30fm502kb+jm5xfp/c5l8Rvu6Pe7po5+JQ=;
+	b=ZZVVaWuAR31Ee0yPyijntMi9LPZ52dBaHqUAoN04MOSiP74NzEgZhKHj/1Fm8Ev4jq3b
+	 QVTkN8B74FCpC17BOa2PrfyvRQzHT2bHzpocILFyEgZcbZba/ewh0wat9xTKgl827lbTL
+	 Bq8bQGJiYShZp/LUbYUR24fjL6G/ZV+SLnPxEmVmPZ0DetJoeb2s/gvdbwNt9ZKVRVk2I
+	 4e3kNBHE2t182BOPsQgkL36e9DC4lIzKHX1neihd0Bv/dD/LVdZzsmvhxgAX2ZEMIxeP3
+	 1TJWxBwZEQBh6zp08iEdGfE1/VA9BfH2yo6ji6ljZE6OBezJGNZLruXFPKaXVfVc8xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RdNltE5S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VYaM9VuS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71777606A326;
-	Wed, 16 Dec 2026 16:54:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814AE606A320;
+	Wed, 16 Dec 2026 16:54:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RdNltE5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA90C1F01567;
-	Wed, 16 Dec 2026 16:54:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VYaM9VuS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F18A1F01562;
+	Wed, 16 Dec 2026 16:54:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440070;
-	bh=fmJKcsQvtvTasZVSdff+T86Bok7AH+CvDSBM4c+IIIA=;
+	s=korg; t=1797440073;
+	bh=y3PEWRmSB30fm502kb+jm5xfp/c5l8Rvu6Pe7po5+JQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RdNltE5SUMRbNeu8ZviDS5DpbbilTo0SReNXaqcfTLvRkZCUiegMt12rQavxoM/9R
-	 Hn39HIV2I9sR94aPwx5GvEwTJoRuZDnqPtQu9T2iKn1rRZG8eWCZifBLzpSSiAFdMc
-	 gNJbaAXpNlSNsx3YyldeC1DPaYaZf86VJwFHVYJ8=
+	b=VYaM9VuS5AoKVFmDkuDg6HqP2WLdim052ocK53IM92K/WlJZkGGSKZtNF7PKs5Vzh
+	 X7JHV+qnjP52KIh95Eu+yupK27v7MTYge2qkLTGiQa1cDqSI43KrjICYxkV9rf6PFX
+	 FKNZvPjUwY+JYF0zhWY+OG/ziLpAT4tECRUn/eNI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mahdi Yari <m.yary16@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 885/986] usbnet: dont lose rx mode updates that arrive during set_rx_mode()
-Date: Wed, 16 Dec 2026 15:52:24 +0100
-Message-ID: <20261216145350.169358068@linuxfoundation.org>
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 886/986] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+Date: Wed, 16 Dec 2026 15:52:25 +0100
+Message-ID: <20261216145350.192816122@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,112 +62,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Mahdi Yari <m.yary16@gmail.com>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-commit 90184cf628a974db485023fa033338c56cfb51c7 upstream.
+[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
 
-usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
-minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
-may sleep in a control transfer. If the rx mode changes meanwhile,
-usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
-trailing clear_bit() wipes that request, so the rerun finds the bit
-clear and the new filter is never sent.
+Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-This was observed on a machine in real use: an OpenWrt router whose LAN
-port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
-AP. After boot or a USB replug, WiFi clients could not reach hosts
-behind the USB port. The bridge enables allmulti and promisc while the
-first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
-request as the only one, without promisc:
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-  S Co:1:009:0 s 21 43 000e 0000 0000 0
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
 
-so the adapter keeps dropping unicast for other MACs. Setting promisc
-by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
-it. The cause was found by reading usbmon traces and the code, with
-the help of an AI coding assistant (Claude), which also helped write
-and test this patch.
+[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
+  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
 
-Reproducing it needs no kernel changes: add the cdc_ncm port to a
-bridge, replug the adapter (or reload the usbnet modules) and watch
-usbmon for "s 21 43" requests. The race does not hit every time.
+  For reference, the error looks like:
 
-Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
-so a request made while it runs is handled by the requeued kevent.
-No retry is lost: the bit was already cleared whether or not
-set_rx_mode() succeeded.
+    module flag identifiers must be unique (or of 'require' type)
+    !"indirect_branch_cs_prefix"
+    llvm-link: error: linked module is broken!
+    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
 
-test_and_clear_bit() is fully ordered, but the set_bit() in
-usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
-already running could see the bit before the rx mode change behind it,
-such as a new multicast address, clear the bit and send the old
-filter, and the requeued kevent would then skip the update. Add
-smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
-test_and_clear_bit(). It goes there rather than in
-usbnet_defer_kevent() so the other events are unchanged.
-usbnet_defer_kevent() starts with the set_bit(), so no access sits
-between the barrier and the atomic.
+      - Miguel ]
 
-Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
-AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
-this change backported. In runs where the race hit, the unpatched
-kernel never sent promisc (4 of 4 module reloads) and bridged traffic
-failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
-2 replugs) and bridged traffic worked. Those runs were without the
-barrier, which compiles to nothing on x86. Not tested on a
-weakly ordered CPU, not run-tested on net and not tested with kernel
-selftests. On net, usbnet.o builds with W=1 for allmodconfig and
-allyesconfig without new warnings.
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
 
-Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 Cc: stable@vger.kernel.org
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
-Link: https://patch.msgid.link/20261203111359.36444-1-m.yary16@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ This tree writes "test_bit (" with a space, so the old lines of the
-  last hunk differ from upstream. The added lines are identical. ]
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
+Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
+[ Reworded for typos. - Miguel ]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+[ sashal: adjusted context because RETPOLINE_CFLAGS uses cc-option instead of CONFIG_CC_OPT_INDIRECT_BRANCH_CS_PREFIX ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/usb/usbnet.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ arch/x86/Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -1162,6 +1162,10 @@ void usbnet_set_rx_mode(struct net_devic
- {
- 	struct usbnet		*dev = netdev_priv(net);
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
+-RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
++RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
  
-+	/* order the rx mode change before the bit, pairs with
-+	 * test_and_clear_bit() in usbnet_deferred_kevent()
-+	 */
-+	smp_mb__before_atomic();
- 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
- }
- EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
-@@ -1170,8 +1174,6 @@ static void __handle_set_rx_mode(struct
- {
- 	if (dev->driver_info->set_rx_mode)
- 		(dev->driver_info->set_rx_mode)(dev);
--
--	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
- }
- 
- /* work that cannot be done in interrupt context uses keventd.
-@@ -1281,7 +1283,7 @@ skip_reset:
- 	if (test_bit (EVENT_LINK_CHANGE, &dev->flags))
- 		__handle_link_change(dev);
- 
--	if (test_bit (EVENT_SET_RX_MODE, &dev->flags))
-+	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
- 		__handle_set_rx_mode(dev);
- 
- 
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
 
 
