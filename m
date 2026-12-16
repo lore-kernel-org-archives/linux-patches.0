@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434849;
-	b=xkq7fNgbTa0pWVkeWnl0UnbtZ1GpDYhOw7z6mZESjXjmuBb/NynjxLez4yd38XhGlKq5
-	 jvpk9hQQOt2d/eN/DlLfJ+oUK/ecsFtTlhIraLLs96VwOxdN9Kcs4Xj6bdUyRAH9PV5Jv
-	 VFHQhEHeDMIbz/Wtb5BwTsRRbfJwAdBuX1uDWgFmnu2vIeB0NMudg5tealKLpWeoNY2r5
-	 Nvk1x6DZAAuQKs16/Vu5n8TxUAtYk5F+qua8w/gBjegP/2Vyc/ocNTihN9YGvw3SwtHwo
-	 Soec8Q1XbO2fps6of71ZOaz/bcowfrio9HWJ+wqCac7rPzZO4grStTRn1r40FtHgK4w==
+	t=1797434852;
+	b=OGzBgUhZraW6ZLKS8aFfPjqZQIU8yqPCteElacnUFXUapB/KLelv0TDdHRLBz2iJsCNP
+	 jy0PH5vkq4NvE0zkQRHSC8qa8sh15xDDz+THGJhYpvEocg/UBYvDoUAMXGRBOHy9RirFW
+	 z8zAwmgWH5j/BXQzzuc9pJOPvNGOWx3iLkqy7/K131x1JqO0nyUbYqMzkjBzBD+mSOoiV
+	 L/kQPUfjzYvyLsPdF5YRSLX/deEiyytRGBnyGe+MHZIQ6ady6eH7fo7Oh7dx21pqEY4gC
+	 iKlph3mOc57b06TIjDZZjy+ZydyhkKWOJofVTd/d2H43FL/JiCZ2z6j1xwH7E6oqVgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W8Io34rzr0KhWrCU5oLseD4Q20QwwsRtq/cJhyjMB8E=;
-	b=vGmFnWLx1dH6bIwr1ynUhcU3UB9DhC7QIH4xmZegBH08jDiGyFzjEaKkaBu0cJMlbxlv
-	 uQ66u7Zsb1+F6J86GDmlC+IOxBue9xLFvy9vK+cuZrG8RP4WTGW9MynRRC75QSowK2ETn
-	 hQCa4ics8OWdUy7VlxtRyUqIDfwgJbp2++YSayceO0Bclz+vl76caRP+fIRfRzMT+Fp4i
-	 LrIzGR9CrXqAB8HO0JbAjTnKsWyfBiOhxMEv1x165UpAKmAVWrvZ38xgrbjJhj4Kw0Pas
-	 Abg8e5EC5q3755do+TyTuHqT9I+OUdcfDw/cRkHyc8FwdYBHuDBhy9MkTeH6vlLDgaw==
+	bh=c4NSCfGUHz008alJAffbthj/nACj9LVTBCKd62p6sRs=;
+	b=zhdBysh64TFbIJtQk8NRxtdU9ECg+9Vn1qCFIOnBPBHBCmis2C7JfJPtT9be6D4DuFkO
+	 qDo7ciu/QByo/1yzIQ9pubIftW1h+beXLR2M53HVse+1e5dJlX/BNro8ZJNUl/BiYPifH
+	 FHDljcSx08ewb7oyAt8tokJoZKMROtMml2GXMLpOfQvinKig58ai6Sv0v9sG3/y9sIBA3
+	 biIX6ZSArRa4v2Krhpf5Mzvdws+FPoIRWA029xjQyfHT6DYQ+MLQoEL/YWZBzpXZwN+rm
+	 8AU9vDQqEDTY4o6BZwt6ckSAAzBUE1gUP+DLmRl0tTA0eMHI53cRPKCFQExCQWdWnTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSjXZeHw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YETJi1zD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA0C606A31D;
-	Wed, 16 Dec 2026 15:27:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8AF606A31D;
+	Wed, 16 Dec 2026 15:27:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSjXZeHw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6201F00936;
-	Wed, 16 Dec 2026 15:27:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YETJi1zD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4101F00936;
+	Wed, 16 Dec 2026 15:27:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434849;
-	bh=W8Io34rzr0KhWrCU5oLseD4Q20QwwsRtq/cJhyjMB8E=;
+	s=korg; t=1797434852;
+	bh=c4NSCfGUHz008alJAffbthj/nACj9LVTBCKd62p6sRs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sSjXZeHwSVQLXAfLS8LUKzE7alcmN9/nfMPvrNBJNCt/TX2w6xf4U+cTtfJaSYzZ6
-	 NWVOrl+/6a4oaXtYDq8q1vKR92pLqDS0iuLLQZ44qvBJ8Sz9gaODxQUyDkvJ2kVcCd
-	 3nexyoRVePpbJLIAm1VJNhVFlLnp0Ge5sWwcFrgk=
+	b=YETJi1zDLJty887C6ieSHpcuyrR38PBTufrE7Ya/djCU7Jb2iSROztNRXt1VTt9i6
+	 Rcplvi4enK6kRo7R2K2ygjl0gesiBAdFJkZF/wAaxxaw3y6GR7eGK4AfLrd1l+XEuF
+	 lauBxERxG27nI48eHu4FKxbu3a+2BGNs72p8SFAU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0489/1124] ALSA: pcm: Reject hw_params with buffer size changes while mmapped
-Date: Wed, 16 Dec 2026 15:43:50 +0100
-Message-ID: <20261216145354.723050480@linuxfoundation.org>
+	Jingyi Sun <1045704958@qq.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 7.3 0454/1124] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+Date: Wed, 16 Dec 2026 15:43:15 +0100
+Message-ID: <20261216145353.821799321@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,53 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Jingyi Sun <1045704958@qq.com>
 
-commit 3fc55e92b5ab921591f128f3dbac141de888dca7 upstream.
+commit da4a6f99fd04a91f5e27b829668a726df8bbf376 upstream.
 
-Due to its design, OSS emulation allow switching the access type, etc,
-during the buffer is mmapped, but the actual buffer shouldn't change;
-when its is changed and the buffer is re-allocated, the mapped memory
-may point to a bogus page.  Even a period size or number of periods
-shouldn't be changed, either, as this can influence on the buffer
-allocation in the driver side, too (e.g. cs46xx driver).
+In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
+but both `load` and `runnable` are unsigned long and `contrib` is u32:
 
-Add a sanity check to restrict the buffer changes with the mmap, and
-avoid the buffer reallocation when mmapped.
+    sa->load_sum += load * contrib;
+    sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
 
-Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
-Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+On 32-bit architectures, both right-hand expressions are evaluated in
+32-bit unsigned long before widening to u64:
+
+- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
+  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
+  capacity = 1024 overflows 32 bits as soon as contrib >= 4096 (~4 ms).
+  In __update_load_avg_cfs_rq(), h_nr_runnable >= 88 with saturated
+  contrib also overflows 32 bits.
+- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
+  (NICE_0_LOAD = 1024), so `load * contrib` overflows 32 bits with
+  >= 90 nice-0 tasks (or even two nice -20 tasks).
+
+Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
+delta = 5 * 1024 (contrib = 4795), load = 1024, runnable = 1024
+produced sa->runnable_sum = 732954624 instead of 5027921920 (wrapped
+modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
+
+Cast `load` and `runnable` to u64 before multiplying and shifting so
+the intermediate arithmetic does not truncate on 32-bit kernels.
+
+Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261203113424.1222171-3-tiwai@suse.de
+Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_native.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ kernel/sched/pelt.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -845,7 +845,19 @@ static int snd_pcm_hw_params(struct snd_
- 	if (err < 0)
- 		goto _error;
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -140,9 +140,9 @@ accumulate_sum(u64 delta, struct sched_a
+ 	sa->period_contrib = delta;
  
--	if (substream->managed_buffer_alloc) {
-+	/* OSS still allows hw_params change during mmap -- except for the case
-+	 * where the buffer needs reallocation (that can go wrong with mmap)
-+	 */
-+	if (atomic_read(&substream->mmap_count)) {
-+		if (params_format(params) != runtime->format ||
-+		    params_channels(params) != runtime->channels ||
-+		    params_period_size(params) != runtime->period_size ||
-+		    params_buffer_size(params) != runtime->buffer_size) {
-+			err = -EBADFD;
-+			goto _error;
-+		}
-+		runtime->buffer_changed = 0;
-+	} else if (substream->managed_buffer_alloc) {
- 		err = snd_pcm_lib_malloc_pages(substream,
- 					       params_buffer_bytes(params));
- 		if (err < 0)
+ 	if (load)
+-		sa->load_sum += load * contrib;
++		sa->load_sum += (u64)load * contrib;
+ 	if (runnable)
+-		sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
++		sa->runnable_sum += (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
+ 	if (running)
+ 		sa->util_sum += contrib << SCHED_CAPACITY_SHIFT;
+ 
 
 
