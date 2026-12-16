@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445194;
-	b=37KWIQEZA3H/dRKLW89m7QFq33H9gA13qoy5xdHrE3v9lJEdJZGBtwBp7KgubqEnR+9y
-	 oYxHShrwkfpw5/AD9fScJ0k9eVbu28eXUGhZf8emmNpd0Fkfn5oPP0QJcs/rxi1ndZITn
-	 nwdF1nU+fqWGjasmOZYgXDo9DuR9cUab6pYmpeBFthnuKtX6xEg0apnN/JASStxJOXMLM
-	 O6QyjwuRFpsB7jnY7kF9RayE5n1Wtj/SEVw3mrkymruYyOrshLky+BN5frqUJThW1VHMe
-	 bSEXka75Cr6knXC+aL4fvwfaAtJIjEX3xNW3APo6jeyfhbQ7Du52CIKex7R6ggEBm3w==
+	t=1797445197;
+	b=VuIvDlHYpyM91BW53dI35q8S8F2jUvW0nEybcPzqfC7WjzI775RdArThiQiPwbAtcJYA
+	 lIEu5mdXd6pkHL9zn7z/9JOt06HadMBocb7V7c63vbMqRZgyn02kcJIHN1SjGdpw1kPn1
+	 S6dewhST/R166BzEfjcU5Yd6/PLWlLMYeKXvemjTHpfxQP0SJAjfDRMJ+gtTiimTjnOGQ
+	 aJCzVbdf3NaagPGrRcb5nxxAP0QdwPCPmfy4WIYZiO65Uqf35SuexCZbbFsJ4M3dTG+y6
+	 RF8E9dX0L+GD41LTNwG6Nw2V2SfC3CP2Xw1KzNmC+S/OI3NxamVBTlhUf6qk9cBeJgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445197;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lkdXQJExX6VqL7Won/WVd46202z0DL2S1XbzoVIRdiI=;
-	b=0Z46GdtZh6jrKrnrECaQwjjhRSrQP9Mqz8OyV0n/bPCJHEmEnW48K8Ue5vVz8Lqnboil
-	 iGT85xhWrYdHzXHEYP4GqhYYM8WxNA/Xg4TZusuYuk5IAqf+NqipIFyxedkGBT0STeMLA
-	 eEz8RUZy/SmO2ZCxiZTmuAerv7Zilm0fUvlVUA0I39TtGBjm57D2f1oqjueRy29Ixzi5J
-	 /A7dEyR/8gBOXpae3PQNM+vz0gYFY23eYnmoyPIcQOWvHSWy5JdtHW90s8YUEQnBv6GcG
-	 Plxiyg9pKm87vaJPnjIX2/g2+AHS7lTjLmuzSrA0V0exxsEX0ljVE54v9Vh5E3a6YYQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LJJzddQr05DPRIfoMgyDmDU0THW0bSYGYO7DsO/uetY=;
+	b=a5+B4kR6ctSKmPa74SXkVRnVyTAoViJQxS1coqtWrGP5WAhOR5CgV+7DAU3PaJidagDX
+	 pXxWejkOHItC6ZsQb3nz+EeFn5t4bV8wJf5Vr0+gN7iUPFtpwyXqq9auHrF8eqlpK6EOT
+	 FztcyxAio8ITVQkNgRdo6nceK76kdk5ZCYtg/39AOQ00ZvB7HgT6LKLJD1VUQnX79YJJJ
+	 e80tnOfFfDOWisJ3yg3/5BbvPam+N5LYFXu+Pp/ShPbRS07DTrB8uMKQwqwv9RMTBIHAN
+	 TWsjjzcbJQWcmygz3RAf/hHGR2cCvO+aZqkyGKXMsYKJvkHa5oGPjmGYtFuQ+svh+bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCWZjcQE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEGMhorH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F54606A31D;
-	Wed, 16 Dec 2026 18:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6B5606A320;
+	Wed, 16 Dec 2026 18:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCWZjcQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58DD1F00936;
-	Wed, 16 Dec 2026 18:19:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEGMhorH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB1A1F00936;
+	Wed, 16 Dec 2026 18:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445194;
-	bh=lkdXQJExX6VqL7Won/WVd46202z0DL2S1XbzoVIRdiI=;
+	s=korg; t=1797445197;
+	bh=LJJzddQr05DPRIfoMgyDmDU0THW0bSYGYO7DsO/uetY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FCWZjcQEwrtf27HFicvZAaVvy9DO/QzgrmPHnZ+NHp8+53sM4dt42B7TV4CtFCudh
-	 Ys7N2O9HjqyYGw4bwUnKhEcyeP06k4BwDoHp+o5D+6Z+TM8pI3UWjoe1TGicSzYtTo
-	 aNd45e08hiqIMIiWpVpE9+GELJ76NjE2iP6lKAvA=
+	b=vEGMhorHiATIksnO1BUs6aghTiYHR2mcFU+k/0fTkHKouCsYF9CfhjqDC5efwWY1q
+	 VCxE7umemFrPx0ptvtcVTTdZ1JWpsFtqrHe5SATX7NdrvZLk9cONQiCRyLwP5ymGr5
+	 sQAMzM8OcifA5tXG1ABZ38E/v8/TzXYA+bnPkGko=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Carlos Maiolino <cmaiolino@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 374/540] bpf: Destroy inode storage after an RCU grace period
-Date: Wed, 16 Dec 2026 15:50:31 +0100
-Message-ID: <20261216145256.657024079@linuxfoundation.org>
+Subject: [PATCH 6.1 375/540] xfs: force all shared extent swap to use rmap shared path
+Date: Wed, 16 Dec 2026 15:50:32 +0100
+Message-ID: <20261216145256.684473734@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,223 +64,127 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Carlos Maiolino <cem@kernel.org>
 
-[ Upstream commit f6f85b59efbda05fcc03472f57012759879f9875 ]
+[ Upstream commit c4f79502c168f1694109ab91afa5e57a678787e1 ]
 
-BPF inode storage hits a use-after-free on the inode if an RCU path walk
-creates an element after security_inode_free().
+Currently when swapping inodes with shared extents in a rmap enabled FS,
+we enforce the rmap updates to use the rmap_shared path only when the
+target inode has shared extents, but we should also be using the
+rmap_shared path for the case when only the source inode's extent is
+shared.
 
-bpf_local_storage_destroy() expects that BPF programs and syscalls can no
-longer add or delete elements. But bpf_inode_storage_free() calls it from
-security_inode_free(), and an RCU path walk can still run a BPF LSM
-program on that inode until a grace period has passed:
-
-    RCU path walk                       evict()
-    =============                       =======
-    security_inode_permission()
-                                        security_inode_free()
-                                          bpf_inode_storage_free()
-      bpf_inode_storage_get(F_CREATE)
-        storage->owner = inode
-                                        call_rcu(i_callback)
-
-bpf_local_storage_map_free() later dereferences the stale storage->owner.
-
-The fix used here is to destroy the storage from the
-inode_free_security_rcu() hook, and to make the LSM blob its owner.
-
-Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203163706.50213-1-mason@kernel.org
-[ sashal: Used the existing inode_free_by_rcu() callback in place of the missing inode_free_security_rcu() hook. ]
+Reported-by: Lauri Gates <lauri.gates@gmail.com>
+Fixes: 1f08af52e7c9 ("xfs: implement swapext for rmap filesystems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
+[ sashal: Inlined the upstream reflink flag helper’s logic into xfs_swap_extents() because the helper was missing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf_lsm.h        |  4 ++--
- kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
- security/bpf/hooks.c           |  1 -
- security/security.c            |  3 +++
- 4 files changed, 27 insertions(+), 21 deletions(-)
+ fs/xfs/xfs_bmap_util.c | 49 +++++++++++++++++++++---------------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
 
-diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
-index e775990d66133..0fdf77e1c4d6d 100644
---- a/include/linux/bpf_lsm.h
-+++ b/include/linux/bpf_lsm.h
-@@ -42,7 +42,7 @@ static inline struct bpf_storage_blob *bpf_inode(
+diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
+index fc72957ae4af3..dabcba2068730 100644
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1401,17 +1401,6 @@ xfs_swap_extent_rmap(
+ 	xfs_filblks_t			ilen;
+ 	xfs_filblks_t			rlen;
+ 	int				nimaps;
+-	uint64_t			tip_flags2;
+-
+-	/*
+-	 * If the source file has shared blocks, we must flag the donor
+-	 * file as having shared blocks so that we get the shared-block
+-	 * rmap functions when we go to fix up the rmaps.  The flags
+-	 * will be switch for reals later.
+-	 */
+-	tip_flags2 = tip->i_diflags2;
+-	if (ip->i_diflags2 & XFS_DIFLAG2_REFLINK)
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
  
- extern const struct bpf_func_proto bpf_inode_storage_get_proto;
- extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
--void bpf_inode_storage_free(struct inode *inode);
-+void bpf_inode_storage_free(void *inode_security);
- 
- void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
- 
-@@ -67,7 +67,7 @@ static inline struct bpf_storage_blob *bpf_inode(
- 	return NULL;
- }
- 
--static inline void bpf_inode_storage_free(struct inode *inode)
-+static inline void bpf_inode_storage_free(void *inode_security)
- {
- }
- 
-diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
-index e24cec2a4795b..496821834728e 100644
---- a/kernel/bpf/bpf_inode_storage.c
-+++ b/kernel/bpf/bpf_inode_storage.c
-@@ -21,15 +21,12 @@
- 
- DEFINE_BPF_STORAGE_CACHE(inode_cache);
- 
-+/* The owner is the blob: the inode can be freed ahead of it. */
- static struct bpf_local_storage __rcu **
- inode_storage_ptr(void *owner)
- {
--	struct inode *inode = owner;
--	struct bpf_storage_blob *bsb;
-+	struct bpf_storage_blob *bsb = owner;
- 
--	bsb = bpf_inode(inode);
--	if (!bsb)
--		return NULL;
- 	return &bsb->storage;
- }
- 
-@@ -54,15 +51,13 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
- 	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
- }
- 
--void bpf_inode_storage_free(struct inode *inode)
-+void bpf_inode_storage_free(void *inode_security)
- {
- 	struct bpf_local_storage *local_storage;
- 	bool free_inode_storage = false;
- 	struct bpf_storage_blob *bsb;
- 
--	bsb = bpf_inode(inode);
--	if (!bsb)
--		return;
-+	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
- 
- 	rcu_read_lock();
- 
-@@ -101,6 +96,7 @@ static int bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
- 					 void *value, u64 map_flags)
- {
- 	struct bpf_local_storage_data *sdata;
-+	struct bpf_storage_blob *bsb;
- 	struct file *f;
- 	int fd;
- 
-@@ -108,12 +104,13 @@ static int bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
- 	f = fget_raw(fd);
- 	if (!f)
- 		return -EBADF;
--	if (!inode_storage_ptr(f->f_inode)) {
-+	bsb = bpf_inode(f->f_inode);
-+	if (!bsb) {
- 		fput(f);
- 		return -EBADF;
+ 	offset_fsb = 0;
+ 	end_fsb = XFS_B_TO_FSB(ip->i_mount, i_size_read(VFS_I(ip)));
+@@ -1504,12 +1493,10 @@ xfs_swap_extent_rmap(
+ 		offset_fsb += ilen;
  	}
  
--	sdata = bpf_local_storage_update(f->f_inode,
-+	sdata = bpf_local_storage_update(bsb,
- 					 (struct bpf_local_storage_map *)map,
- 					 value, map_flags, GFP_ATOMIC);
- 	fput(f);
-@@ -153,29 +150,35 @@ BPF_CALL_5(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
- 	   void *, value, u64, flags, gfp_t, gfp_flags)
- {
- 	struct bpf_local_storage_data *sdata;
-+	struct bpf_storage_blob *bsb;
+-	tip->i_diflags2 = tip_flags2;
+ 	return 0;
  
- 	WARN_ON_ONCE(!bpf_rcu_lock_held());
- 	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
- 		return (unsigned long)NULL;
+ out:
+ 	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
+-	tip->i_diflags2 = tip_flags2;
+ 	return error;
+ }
  
--	/* explicitly check that the inode_storage_ptr is not
-+	if (!inode)
-+		return (unsigned long)NULL;
+@@ -1663,7 +1650,6 @@ xfs_swap_extents(
+ 	struct xfs_bstat	*sbp = &sxp->sx_stat;
+ 	int			src_log_flags, target_log_flags;
+ 	int			error = 0;
+-	uint64_t		f;
+ 	int			resblks = 0;
+ 	unsigned int		flags = 0;
+ 
+@@ -1796,6 +1782,31 @@ xfs_swap_extents(
+ 	src_log_flags = XFS_ILOG_CORE;
+ 	target_log_flags = XFS_ILOG_CORE;
+ 
++	/*
++	 * If either file has shared blocks, both may own shared blocks
++	 * once the extents are exchanged, so set the reflink flag on
++	 * both and init the CoW fork.
++	 *
++	 * rmap code chooses how to process each extent based on the
++	 * reflink flag on the inode being remapped, both at runtime
++	 * and when log recovery attempts to replay deferred bmap intents.
++	 */
++	if (xfs_is_reflink_inode(ip) != xfs_is_reflink_inode(tip)) {
++		ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++		xfs_ifork_init_cow(ip);
++		xfs_ifork_init_cow(tip);
++		xfs_trans_log_inode(tp, ip, XFS_ILOG_CORE);
++		xfs_trans_log_inode(tp, tip, XFS_ILOG_CORE);
 +
-+	/* explicitly check that the blob is not
- 	 * NULL as inode_storage_lookup returns NULL in this case and
- 	 * bpf_local_storage_update expects the owner to have a
- 	 * valid storage pointer.
- 	 */
--	if (!inode || !inode_storage_ptr(inode))
-+	bsb = bpf_inode(inode);
-+	if (!bsb)
- 		return (unsigned long)NULL;
++		error = xfs_trans_roll(&tp);
++		if (error)
++			goto out_trans_cancel;
++
++		xfs_trans_ijoin(tp, ip, 0);
++		xfs_trans_ijoin(tp, tip, 0);
++	}
++
+ 	if (xfs_has_rmapbt(mp))
+ 		error = xfs_swap_extent_rmap(&tp, ip, tip);
+ 	else
+@@ -1804,16 +1815,6 @@ xfs_swap_extents(
+ 	if (error)
+ 		goto out_trans_cancel;
  
- 	sdata = inode_storage_lookup(inode, map, true);
- 	if (sdata)
- 		return (unsigned long)sdata->data;
- 
--	/* This helper must only called from where the inode is guaranteed
--	 * to have a refcount and cannot be freed.
-+	/* This helper must only be called from places where the lifetime of the
-+	 * inode is guaranteed. Either by being refcounted or by being protected
-+	 * by an RCU read-side critical section.
- 	 */
- 	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
- 		sdata = bpf_local_storage_update(
--			inode, (struct bpf_local_storage_map *)map, value,
-+			bsb, (struct bpf_local_storage_map *)map, value,
- 			BPF_NOEXIST, gfp_flags);
- 		return IS_ERR(sdata) ? (unsigned long)NULL :
- 					     (unsigned long)sdata->data;
-@@ -191,8 +194,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
- 	if (!inode)
- 		return -EINVAL;
- 
--	/* This helper must only called from where the inode is guaranteed
--	 * to have a refcount and cannot be freed.
-+	/* This helper must only be called from places where the lifetime of the
-+	 * inode is guaranteed. Either by being refcounted or by being protected
-+	 * by an RCU read-side critical section.
- 	 */
- 	return inode_storage_delete(inode, map);
- }
-diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
-index f52ddcea0bd05..8fcf15e23ade7 100644
---- a/security/bpf/hooks.c
-+++ b/security/bpf/hooks.c
-@@ -13,7 +13,6 @@ static struct security_hook_list bpf_lsm_hooks[] __lsm_ro_after_init = {
- 	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
- 	#include <linux/lsm_hook_defs.h>
- 	#undef LSM_HOOK
--	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
- 	LSM_HOOK_INIT(task_free, bpf_task_storage_free),
- };
- 
-diff --git a/security/security.c b/security/security.c
-index 388d6b802b963..67a3536327a57 100644
---- a/security/security.c
-+++ b/security/security.c
-@@ -11,6 +11,7 @@
- #define pr_fmt(fmt) "LSM: " fmt
- 
- #include <linux/bpf.h>
-+#include <linux/bpf_lsm.h>
- #include <linux/capability.h>
- #include <linux/dcache.h>
- #include <linux/export.h>
-@@ -1056,6 +1057,8 @@ static void inode_free_by_rcu(struct rcu_head *head)
- 	/*
- 	 * The rcu head is at the start of the inode blob
- 	 */
-+	if (bpf_lsm_initialized)
-+		bpf_inode_storage_free(head);
- 	kmem_cache_free(lsm_inode_cache, head);
- }
- 
+-	/* Do we have to swap reflink flags? */
+-	if ((ip->i_diflags2 & XFS_DIFLAG2_REFLINK) ^
+-	    (tip->i_diflags2 & XFS_DIFLAG2_REFLINK)) {
+-		f = ip->i_diflags2 & XFS_DIFLAG2_REFLINK;
+-		ip->i_diflags2 &= ~XFS_DIFLAG2_REFLINK;
+-		ip->i_diflags2 |= tip->i_diflags2 & XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 &= ~XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 |= f & XFS_DIFLAG2_REFLINK;
+-	}
+-
+ 	/* Swap the cow forks. */
+ 	if (xfs_has_reflink(mp)) {
+ 		ASSERT(!ip->i_cowfp ||
 -- 
 2.53.0
 
