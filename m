@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441547;
-	b=mXgQQH1z+q7NU14q9qTWnBZib8yPw809+2stbVcdn4sUuLX4K1JgeM9Pe5x/oVEwBWwf
-	 7fHN2zyhnVpo+3HNTwg41BGtMspUrnNBeRlyjkD10Ogvgi3iOYAcRPEEByLhFPCB1LvLU
-	 h9VccPrAZCVtMHiFR1EGBAz/mKQbZVrqaJVeJEdqfWgVjCvglDyKDN8pypu+4BxzbTpyZ
-	 MQiiG0jvZcHLkOF8D2DxpiTYbeaoVvu9ZsKdct3GrDHbbxcnRCo8wjj9sMkQBYCr/7h3v
-	 6zGR6dCVms3jRQggt80/b3XFlz+x94mzq8USDUOqsWzBlh5QZ4RYDd0OavR1meUXW9Q==
+	t=1797441549;
+	b=GERNjMO0ES1gOGod5AdVBRKj8xz6qM/ar/IyOaaa0DAOJeLrp3+JiCFlHn3KwbZhydU3
+	 hRY1lvjJG3qY1v4TKDq0VSweiuNZ8UgzGIg5RpA0dBmFS6us9cvAGlVX9QS6kQsiE5Y/O
+	 oHZ5e8o7BhbTdM5MILHmhX7YVGV2MoNgcetZ0zU1Vshg+QBicjeLsj15ys/dY6zWczTcA
+	 bPtFP0AHo7DNWkrNdjqs6Qpco286lQrvPrSMnvVapqfQ7kQkKWk3Pi89hXP/GetsuatcE
+	 9oVUjPlRA07YKBMfUt6ILJRon0ztDBLYsQO1uM5VMduhDsHWbSMUNSKhiJwg9vzjnOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=byEMV+WBfzhBo6OyELg8dWfjilWTSe3reAT4z15yOVA=;
-	b=S3q5+QMxIJczWfhw9iCiIFBWNL+mNEgdYKP4e38Y3ZS7rEOWUq3vXN5+2MtCC4ahKl6r
-	 bDynUAKpFfaL21aL6q9BW03UhzsgYimi656PJBIJZPYJG3bj+7odendf05BdInlE8ocdE
-	 oJng6rcz78N9NecnJ+cTcFPGM5Tqcsz7wc8UPIrxVL2U1BG5f6CeiAzhUkzZrpNfiG3cu
-	 R36M5PwLAsWqPHFov/XAfZtuMU6ltNZDZ4FAslBY1ZZjCmsUB904eZclGUUc1xL4GLpgx
-	 zmzZ09DZTLtTT6HPI5lfG5ua+YDBE0PcA2up9AYaiRuVwdD1hcauSY2iNPThFrzfqEw==
+	bh=/X+foaS3g0pan69RqpmAwxDyYanD1tZNvEkq9KOT8WQ=;
+	b=sjC87rhwmNVjHohrnRiLlpd+fPNft5HAgT/FcphvACBktUypPhIwZeQalVJf1Xf+A5dO
+	 /RSbVyGSQ2nCA5kQKkUBJ59zy93+00vxfUJqZP5NaIdfIK+Dr63pMLzJhOvWBDZCbBDob
+	 TSwR5hCS7O4Pd9aqyJan1N7zEFsDhN/+btDCHOGv0x0Z88YXbbyfnvFu14ewRi0ZhPGQl
+	 d/X+k3h0I46jJ9bf3qpp8hKTLux6gjY93Af4ZHak+pfqXXxM+3HUxAWzMfEpI+of5wy5+
+	 7DbPsP1Zc87VjaM6Vis38LmflFDbQJIm5dvalgfoHrVJ6MRKCB9wu1/LK8O1VgDV/dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BcfzNwtk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCIezPff;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F162B606A31D;
-	Wed, 16 Dec 2026 17:19:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA12606A322;
+	Wed, 16 Dec 2026 17:19:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BcfzNwtk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F2DA1F01568;
-	Wed, 16 Dec 2026 17:19:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCIezPff
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F54D1F01568;
+	Wed, 16 Dec 2026 17:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441546;
-	bh=byEMV+WBfzhBo6OyELg8dWfjilWTSe3reAT4z15yOVA=;
+	s=korg; t=1797441549;
+	bh=/X+foaS3g0pan69RqpmAwxDyYanD1tZNvEkq9KOT8WQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BcfzNwtkH1SYgpGqKpM/kKd7G/lkSHs09gnODldPUCVz3vK1gS3N4jmW4LoWNzHfi
-	 w/hVtax7yWIeFoBO6Oq4Xx9S3S+pIUXYQspFQNK34M91LJc+gG4GQl1usfIAdlR9dQ
-	 JmtWb8yqVffMul5qGdH9lVHHTVSh5iNICu7Pv7gY=
+	b=bCIezPff/2YoU+q+LD/ksrU3V9AfNmZX+UC8fn0Pqo7ug0sB46XHqxxpQfWZavk41
+	 VeOf1lRx2XRI2+UsaqloQPd30qJJvIam7UwTzC2/2vsFZaYgnEBgCkJLuJi8HfZx0b
+	 IoBC077Z6yo2yCvJz3plkcqJLIjsnXWt4nTHLJhU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
 	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
-	Cristian Marussi <cristian.marussi@arm.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 462/747] pinctrl: scmi: send the settings without argument as enabled
-Date: Wed, 16 Dec 2026 15:48:52 +0100
-Message-ID: <20261216145318.558132458@linuxfoundation.org>
+Subject: [PATCH 6.12 463/747] pinctrl: scmi: refuse an inexact drive strength in milliamperes
+Date: Wed, 16 Dec 2026 15:48:53 +0100
+Message-ID: <20261216145318.581734292@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -72,57 +72,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Clément Le Goffic <clegoffic@baylibre.com>
 
-[ Upstream commit 9d69679d7d48c2a122f158185422392e576c3374 ]
+[ Upstream commit 721850a3086d109c7ea5841673766a393747e4f1 ]
 
-bias-bus-hold, bias-disable, bias-high-impedance, drive-open-drain,
-drive-open-source and drive-push-pull take no argument in Linux, so
-they were sent with the value 0, which the protocol reads as disabled.
-Send 1.
+A get of PIN_CONFIG_DRIVE_STRENGTH truncated a value that is not a whole
+milliampere, and a set did not check the conversion to microamperes for
+an overflow.
+Return -EINVAL in both cases instead of truncating or wrapping.
+PIN_CONFIG_DRIVE_STRENGTH_UA still reads the exact value.
 
-Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
+Fixes: cc2f90768e97 ("pinctrl: scmi: send the drive strength in microamperes")
+Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
+Closes: https://lore.kernel.org/all/CAMuHMdWwp4RtKnBpFNJPHdigzrQ-wf3yt-pBZGG9QKs9tcd_Ow@mail.gmail.com/
 Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
-Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-[ sashal: Inlined the helper's condition in both pin and group setters because pinctrl_scmi_map_pinconf_type_set() is missing. ]
+[ sashal: Applied the checks directly in four pin and group callbacks because the two shared configuration helpers are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-scmi.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/pinctrl/pinctrl-scmi.c | 27 +++++++++++++++++++++------
+ 1 file changed, 21 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
-index d4b4601630a52..7e80f0e122391 100644
+index 7e80f0e122391..5651cc3a42d72 100644
 --- a/drivers/pinctrl/pinctrl-scmi.c
 +++ b/drivers/pinctrl/pinctrl-scmi.c
-@@ -375,6 +375,14 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
- 			goto free_config;
- 		}
- 		p_config_value[i] = pinconf_to_config_argument(configs[i]);
-+		if (param == PIN_CONFIG_BIAS_BUS_HOLD ||
-+		    param == PIN_CONFIG_BIAS_DISABLE ||
-+		    param == PIN_CONFIG_BIAS_HIGH_IMPEDANCE ||
-+		    param == PIN_CONFIG_DRIVE_OPEN_DRAIN ||
-+		    param == PIN_CONFIG_DRIVE_OPEN_SOURCE ||
-+		    param == PIN_CONFIG_DRIVE_PUSH_PULL)
-+			p_config_value[i] = 1;
-+
- 		if (param == PIN_CONFIG_DRIVE_STRENGTH)
- 			p_config_value[i] *= MILLI;
- 	}
-@@ -420,6 +428,14 @@ static int pinctrl_scmi_pinconf_group_set(struct pinctrl_dev *pctldev,
- 		}
+@@ -12,6 +12,7 @@
+ #include <linux/module.h>
+ #include <linux/mod_devicetable.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
+ #include <linux/scmi_protocol.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
+@@ -306,8 +307,12 @@ static int pinctrl_scmi_pinconf_get(struct pinctrl_dev *pctldev,
+ 	    type <= SCMI_PIN_DRIVE_PUSH_PULL)
+ 		return -EINVAL;
  
- 		p_config_value[i] = pinconf_to_config_argument(configs[i]);
-+		if (param == PIN_CONFIG_BIAS_BUS_HOLD ||
-+		    param == PIN_CONFIG_BIAS_DISABLE ||
-+		    param == PIN_CONFIG_BIAS_HIGH_IMPEDANCE ||
-+		    param == PIN_CONFIG_DRIVE_OPEN_DRAIN ||
-+		    param == PIN_CONFIG_DRIVE_OPEN_SOURCE ||
-+		    param == PIN_CONFIG_DRIVE_PUSH_PULL)
-+			p_config_value[i] = 1;
+-	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
++	if (config_type == PIN_CONFIG_DRIVE_STRENGTH) {
++		if (config_value % MILLI)
++			return -EINVAL;
+ 		config_value /= MILLI;
++	}
 +
- 		if (param == PIN_CONFIG_DRIVE_STRENGTH)
- 			p_config_value[i] *= MILLI;
+ 	*config = pinconf_to_config_packed(config_type, config_value);
+ 
+ 	return 0;
+@@ -383,8 +388,11 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
+ 		    param == PIN_CONFIG_DRIVE_PUSH_PULL)
+ 			p_config_value[i] = 1;
+ 
+-		if (param == PIN_CONFIG_DRIVE_STRENGTH)
+-			p_config_value[i] *= MILLI;
++		if (param == PIN_CONFIG_DRIVE_STRENGTH &&
++		    check_mul_overflow(p_config_value[i], MILLI, &p_config_value[i])) {
++			ret = -EINVAL;
++			goto free_config;
++		}
  	}
+ 
+ 	ret = pinctrl_ops->settings_conf(pmx->ph, pin, PIN_TYPE, num_configs,
+@@ -436,8 +444,11 @@ static int pinctrl_scmi_pinconf_group_set(struct pinctrl_dev *pctldev,
+ 		    param == PIN_CONFIG_DRIVE_PUSH_PULL)
+ 			p_config_value[i] = 1;
+ 
+-		if (param == PIN_CONFIG_DRIVE_STRENGTH)
+-			p_config_value[i] *= MILLI;
++		if (param == PIN_CONFIG_DRIVE_STRENGTH &&
++		    check_mul_overflow(p_config_value[i], MILLI, &p_config_value[i])) {
++			ret = -EINVAL;
++			goto free_config;
++		}
+ 	}
+ 
+ 	ret = pinctrl_ops->settings_conf(pmx->ph, group, GROUP_TYPE,
+@@ -484,8 +495,12 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
+ 	    type <= SCMI_PIN_DRIVE_PUSH_PULL)
+ 		return -EINVAL;
+ 
+-	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
++	if (config_type == PIN_CONFIG_DRIVE_STRENGTH) {
++		if (config_value % MILLI)
++			return -EINVAL;
+ 		config_value /= MILLI;
++	}
++
+ 	*config = pinconf_to_config_packed(config_type, config_value);
+ 
+ 	return 0;
 -- 
 2.53.0
 
