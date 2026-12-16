@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439908;
-	b=xOit+TxF8g15fJvyVtL6GVnza8pF5jiebmfhG1jxSY+pHiy5s/Kj5RrjfyyaD1hWO5Gk
-	 zRQgaPNDmpta+xS1qbGP5080iMb8/e+83B5sTUmNhc4TCRixorjVY+iH71JKx8pC8YS+d
-	 roE93I3uR/5T79SLLxxJRvqDkhHS/gAiTFSheiHbGPp0RQO7FNvtKmuGSU574wAKLrsWH
-	 yUOYoNhwh4S1DTPQf6ouNsy9bUd+Fl8QUjjetBL0U/VboHy08Ky4I1zs4J27X2s3sxRzX
-	 HpsciJNGhsGe6Qk+IhJDG/attrd17NPWGFtTqlWyKubqB9K2yCK7xMVt6DkJJdagd0Q==
+	t=1797439911;
+	b=HTl0VW8U8bUBwrmq3tAfAh362ULZcJm2Zy8UEjjF6ggra0rESqmX9YIz686l37qvZV97
+	 WAcVuJXsgrsNqBLVrS+S5V4E3pU3x0Rw+SSDwGCT7DzGs1t7ogq85bKoRFaDcKA6XzhvA
+	 wtM7Yxy0V7MI8q4pyTgcsRo8yN+Y+uMsLRa94QBRTRCmm0v38Y7epC4m/GdIZwfEkoYm+
+	 lwz9W+KagO/FtWhPzJl4PtBCAcxhvieq89wo0eY+vLuv32aoY9kZxlatmGUEkwk4BQHEk
+	 C2yS+LeXNoJ5EyZXt1Du6N1N2mS5aPTeeTRUfP+RVgF+86IADXjhyfG++j6z9sT/0FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439911;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GkiAlfecMsDhxpPzqOQbsZ4i8LxweHXfyrcQt7eH9ng=;
-	b=eS8zoLefaXYcEhxX7xtViKCZE9Yo9ctvZHUC3sOMD8pkCI/dlrIC0+We4eZdm9ntIbys
-	 b5Op2TPxj0gUf1/MbnLqLjWa7dVWi96So0+/tu1tWb3KVWU0GkuzVB6OwcEKCpx9cA+Lh
-	 OLcXN4JqHVSvnReIG7pDQ/nmQNAQzFZNCxp91/E0XZMatF/IXW3YJNs7t+kl/68Hk1U5q
-	 /F4qMnUy2X0COwPF/1V5tEfpJxuWD0/ueGsAI+mIPSznavIKoqOcRMwtEJmkUYuPNnqeX
-	 88CTQ+yjG3kZz2g+a47FPxr1TVGidZXXxWlLRIKQHHnmyUdpqMhem8kjBPJtvCCUNUg==
+	bh=hdnB4VXa9AB0GwMu+NRv6qji4d6ltSjDJpdRdq1aZFw=;
+	b=kgSf1OqNqQIbdsz1gQ61DtWR7n+R6P/kzjAhYp32cToandLfWev6TjNvP55hGpQ5Az9R
+	 AMLPutrBSDpQW8P8Y5ZiNxXl02J1YRw9CJsOpK9zZvJFaOdTx2tEyE7hS4+2neciOxkLc
+	 BPmtcqSgEF7y90XtZrYHm2dgxi0IjdOtsI3qCIhWf6nxe9Applsq+Wizau2gH0rIxcnhr
+	 Z6JloXhGkJlSRaxSS+gIJjgmuhzt2dmJdqcUUoi69pOxNZWuAmsUM526CvAJvFoEtLq9S
+	 xVUqw9lWAGrWywbDmlIV1cFn/Yy0Q/h+GrJMaZym78HZy8+DP7HRKEBH5YUhDKDiocg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7YT6KsT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKBhPajy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486B1606A320;
-	Wed, 16 Dec 2026 16:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DAF606A320;
+	Wed, 16 Dec 2026 16:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d7YT6KsT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B4F31F00936;
-	Wed, 16 Dec 2026 16:51:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wKBhPajy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D2131F01565;
+	Wed, 16 Dec 2026 16:51:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439908;
-	bh=GkiAlfecMsDhxpPzqOQbsZ4i8LxweHXfyrcQt7eH9ng=;
+	s=korg; t=1797439910;
+	bh=hdnB4VXa9AB0GwMu+NRv6qji4d6ltSjDJpdRdq1aZFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d7YT6KsTiu/3z2ocpXQ0A24IxBUukMYf+jbsjj/5aqcxGVa7T6dVxUe10OSTJIEZB
-	 Q6BDo5lW3qHG0MO5VKc+ncY7n5sYz+IMY4YpmQbsdyRW1e6pknDVE8S7wOe0QHae4K
-	 sk+lNIzUSPqr5bsS0o96Y8zKfNiGy+cHdTco0pBw=
+	b=wKBhPajyu++S+2ST6tXI9mhYP/21SQeq/U2apAQlIREIKqQpmfQL1GnkhuEr/MMmq
+	 EIWytE3htD3TFl/bMsQEdXs62drLQ6gw6wkZszsihh1+9w/Gh8XeY5aWZTxbF7p14s
+	 FzVZIzxVk/KqdJ4rBF1815TBzCIFH+eABU3D4Cgc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
+	Zhenwen Liang <zhenwenliang@google.com>,
 	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 6.18 864/986] smb: client: use a counter for the nonce of encrypted messages
-Date: Wed, 16 Dec 2026 15:52:03 +0100
-Message-ID: <20261216145349.632998782@linuxfoundation.org>
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.18 865/986] smb: client: use clear_and_wake_up_bit() for the inode flag bits
+Date: Wed, 16 Dec 2026 15:52:04 +0100
+Message-ID: <20261216145349.656274553@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -74,167 +68,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit 00f21240b7d35885ecc74437232e56523e04ad3f upstream.
+commit f5ed6b20ad03c3de05d90f998401041e5715372d upstream.
 
-The nonce of an encrypted message must not be used for any other
-encrypted message within the session (MS-SMB2 3.1.4.3).
-fill_transform_hdr() filled it with random bytes, which only makes a
-collision unlikely: with 11 random bytes for AES-CCM and 12 for AES-GCM
-the probability of a collision after n messages is about n^2 / 2^89 or
-n^2 / 2^97. But with AES-CCM and AES-GCM a reused nonce reveals the XOR
-of the two plaintexts and, for AES-GCM, the authentication key, which
-allows forging messages.
+cifs_done_oplock_break() clears CIFS_INODE_PENDING_OPLOCK_BREAK with
+clear_bit() and then calls wake_up_bit(). clear_bit() does not return a
+value and is unordered, and wake_up_bit() checks for waiters with a
+lockless waitqueue_active(). The comment on wake_up_bit() requires a full
+barrier after the bit is cleared and before wake_up_bit() is called; the
+comment on waitqueue_active() explains why: without it, the
+waitqueue_active() load can be satisfied before the cleared bit is
+visible. The waiter, wait_on_bit() in cifs_get_writer(), adds itself to
+the wait queue, sets its task state (a full barrier) and then tests the
+bit. The waker can therefore see an empty wait queue while the waiter
+still sees the bit set, and the wakeup is lost. The writer then sleeps in
+TASK_KILLABLE, with no timeout, until it gets a fatal signal or until
+another oplock break completes on the inode.
 
-Like Samba, use a 64-bit counter of the session for the first 8 bytes
-of the nonce, followed by random bits chosen when the session is
-allocated, 32 bits for AES-GCM and 24 bits for AES-CCM. This makes the
-nonce unique for the session, also
-when several channels encrypt in parallel, see smb3_new_enc_nonce().
+cifs_get_writer() and cifs_put_writer() clear and wake
+CIFS_INODE_PENDING_WRITERS in the same way, for the wait_on_bit() in
+cifs_oplock_break(). Holding writers_lock does not help there, because
+the waiter does not take it.
 
-fill_transform_hdr() now fails if the session isn't found, like
-crypt_message() does when it looks up the encryption key.
+Use clear_and_wake_up_bit(), which is clear_bit_unlock(), then
+smp_mb__after_atomic(), then wake_up_bit(). This also makes the clear a
+release operation, which pairs with the acquire semantics of a
+successful wait_on_bit().
 
-Fixes: 026e93dc0a3e ("CIFS: Encrypt SMB3 requests before sending")
+A 2024 RFC series converted these three sites in "[PATCH 9/9] Use
+clear_and_wake_up_bit() where appropriate." (link below), but that patch
+was dropped from later versions of the series; this completes the change
+from that RFC that was not merged.
+
+The outcome is allowed by the Linux kernel memory model for a litmus test
+derived from the code, and by the AArch64 and PPC models for a litmus
+test of the same pattern. The fix was checked with herd7 on these litmus
+tests with the barrier added (LKMM, AArch64, PPC models: forbidden).
+
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
+
+Fixes: c11f1df5003d ("cifs: Wait for writebacks to complete before attempting write.")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Link: https://lore.kernel.org/all/20240819053605.11706-10-neilb@suse.de/
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsglob.h |    3 +
- fs/smb/client/misc.c     |    2 +
- fs/smb/client/smb2ops.c  |   73 +++++++++++++++++++++++++++++++++++++++++------
- 3 files changed, 69 insertions(+), 9 deletions(-)
+ fs/smb/client/misc.c |   11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1104,6 +1104,9 @@ struct cifs_ses {
- 	__u16 session_flags;
- 	__u8 smb3signingkey[SMB3_SIGN_KEY_SIZE];
- 	__u8 smb3encryptionkey[SMB3_ENC_DEC_KEY_SIZE];
-+	/* see smb3_new_enc_nonce() */
-+	atomic64_t enc_nonce_low;
-+	u32 enc_nonce_high;
- 	__u8 smb3decryptionkey[SMB3_ENC_DEC_KEY_SIZE];
- 	__u8 preauth_sha_hash[SMB2_PREAUTH_HASH_SIZE];
- 
 --- a/fs/smb/client/misc.c
 +++ b/fs/smb/client/misc.c
-@@ -84,6 +84,8 @@ sesInfoAlloc(void)
- 		spin_lock_init(&ret_buf->iface_lock);
- 		INIT_LIST_HEAD(&ret_buf->iface_list);
- 		spin_lock_init(&ret_buf->chan_lock);
-+		get_random_bytes(&ret_buf->enc_nonce_high,
-+				 sizeof(ret_buf->enc_nonce_high));
+@@ -622,8 +622,8 @@ start:
+ 	if (test_bit(CIFS_INODE_PENDING_OPLOCK_BREAK, &cinode->flags)) {
+ 		cinode->writers--;
+ 		if (cinode->writers == 0) {
+-			clear_bit(CIFS_INODE_PENDING_WRITERS, &cinode->flags);
+-			wake_up_bit(&cinode->flags, CIFS_INODE_PENDING_WRITERS);
++			clear_and_wake_up_bit(CIFS_INODE_PENDING_WRITERS,
++					      &cinode->flags);
+ 		}
+ 		spin_unlock(&cinode->writers_lock);
+ 		goto start;
+@@ -637,8 +637,8 @@ void cifs_put_writer(struct cifsInodeInf
+ 	spin_lock(&cinode->writers_lock);
+ 	cinode->writers--;
+ 	if (cinode->writers == 0) {
+-		clear_bit(CIFS_INODE_PENDING_WRITERS, &cinode->flags);
+-		wake_up_bit(&cinode->flags, CIFS_INODE_PENDING_WRITERS);
++		clear_and_wake_up_bit(CIFS_INODE_PENDING_WRITERS,
++				      &cinode->flags);
  	}
- 	return ret_buf;
+ 	spin_unlock(&cinode->writers_lock);
  }
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -4629,9 +4629,64 @@ smb2_dir_needs_close(struct cifsFileInfo
- 	return !cfile->invalidHandle;
- }
+@@ -673,8 +673,7 @@ void cifs_queue_oplock_break(struct cifs
  
--static void
--fill_transform_hdr(struct smb2_transform_hdr *tr_hdr, unsigned int orig_len,
--		   struct smb_rqst *old_rq, __le16 cipher_type)
-+/*
-+ * The nonce of an encrypted message must not be used for any other encrypted
-+ * message within the session (MS-SMB2 3.1.4.3), a random nonce only makes a
-+ * collision unlikely, but with AES-GCM and AES-CCM a reused nonce reveals the
-+ * XOR of the plaintexts and allows forgeries.
-+ *
-+ * So, like Samba, the nonce is a 64-bit counter of the session followed by
-+ * random bits chosen when the session is allocated, 32 bits for AES-GCM and
-+ * 24 bits for AES-CCM.
-+ */
-+static int smb3_new_enc_nonce(struct TCP_Server_Info *server,
-+			      __u64 ses_id, __le16 cipher_type, u8 *nonce)
-+{
-+	struct cifs_ses *ses;
-+	bool found = false;
-+	u32 high = 0;
-+	u64 low = 0;
-+
-+	if (SERVER_IS_CHAN(server))
-+		server = server->primary_server;
-+
-+	spin_lock(&cifs_tcp_ses_lock);
-+	list_for_each_entry(ses, &server->smb_ses_list, smb_ses_list) {
-+		if (ses->Suid == ses_id) {
-+			low = atomic64_inc_return(&ses->enc_nonce_low);
-+			high = ses->enc_nonce_high;
-+			found = true;
-+			break;
-+		}
-+	}
-+	spin_unlock(&cifs_tcp_ses_lock);
-+
-+	if (!found) {
-+		trace_smb3_ses_not_found(ses_id);
-+		return -EAGAIN;
-+	}
-+
-+	/* the counter can't wrap in practice, but never reuse a nonce */
-+	if (WARN_ON_ONCE(low == 0))
-+		return -EIO;
-+
-+	put_unaligned_le64(low, nonce);
-+	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
-+	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM)) {
-+		put_unaligned_le32(high, nonce + 8);
-+	} else {
-+		nonce[8] = high;
-+		nonce[9] = high >> 8;
-+		nonce[10] = high >> 16;
-+	}
-+
-+	return 0;
-+}
-+
-+static int fill_transform_hdr(struct TCP_Server_Info *server,
-+			      struct smb2_transform_hdr *tr_hdr,
-+			      unsigned int orig_len,
-+			      struct smb_rqst *old_rq)
+ void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
  {
- 	struct smb2_hdr *shdr =
- 			(struct smb2_hdr *)old_rq->rq_iov[0].iov_base;
-@@ -4640,12 +4695,10 @@ fill_transform_hdr(struct smb2_transform
- 	tr_hdr->ProtocolId = SMB2_TRANSFORM_PROTO_NUM;
- 	tr_hdr->OriginalMessageSize = cpu_to_le32(orig_len);
- 	tr_hdr->Flags = cpu_to_le16(0x01);
--	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
--	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM))
--		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_GCM_NONCE);
--	else
--		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_CCM_NONCE);
- 	memcpy(&tr_hdr->SessionId, &shdr->SessionId, 8);
-+
-+	return smb3_new_enc_nonce(server, le64_to_cpu(shdr->SessionId),
-+				  server->cipher_type, tr_hdr->Nonce);
+-	clear_bit(CIFS_INODE_PENDING_OPLOCK_BREAK, &cinode->flags);
+-	wake_up_bit(&cinode->flags, CIFS_INODE_PENDING_OPLOCK_BREAK);
++	clear_and_wake_up_bit(CIFS_INODE_PENDING_OPLOCK_BREAK, &cinode->flags);
  }
  
- static void *smb2_aead_req_alloc(struct crypto_aead *tfm, const struct smb_rqst *rqst,
-@@ -4971,7 +5024,9 @@ smb3_init_transform_rq(struct TCP_Server
- 	}
- 
- 	/* fill the 1st iov with a transform header */
--	fill_transform_hdr(tr_hdr, orig_len, old_rq, server->cipher_type);
-+	rc = fill_transform_hdr(server, tr_hdr, orig_len, old_rq);
-+	if (rc)
-+		goto err_free;
- 
- 	rc = crypt_message(server, num_rqst, new_rq, 1, server->secmech.enc);
- 	cifs_dbg(FYI, "Encrypt message returned %d\n", rc);
+ bool
 
 
