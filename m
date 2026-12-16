@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435906;
-	b=rB3pzNATTxx8l6vSCjdrbEudUjk1wFKxSkL99Q600M5gGMv9isfyy49R2h932e0I4I3v
-	 ihuJOpU9VmtfbpKsFIA7iUvakah/xBCSTdIsdwdFuzPHQB/66uxc/Mjes/ivz1x2ghzh4
-	 iImK1A0LdhEb9tbiVzwUCr+Bv0opEwGwrZrBzcMfMC+p9Jvb1eckitzoghe0F2c3XYNvU
-	 Ic9M+DwiojVzr2lgwq5s/k3tva9rC8+3A5QZEDzmLXG1JnXaLJTrYDyQI1a4HgYnNSQFy
-	 DhoOJo6axDVJ9DzJjP/joeUzCq2OeAkO2QlSfw/HP5TTZm3kQ0TzLYoPotl9Y+vM5NQ==
+	t=1797435909;
+	b=BEVIaTEoypC6oC0iTJKWVRsiWjh6aZndEnrb1bR2rJucTWRprN3iNY4Bcr+CRYswn322
+	 052OTBk3DnVLAzTJx4ddjY79/+eBycO8DNpjcvsjFpRMNn4aeD+DAWkrUWvFZC6V89ODV
+	 eE8qkFDMXiQRnhpd8LSMwyyTzNu3fwrV8qgi/kEcxe8DvO+Y5IMqNMT4y4EKBqp0g7OAw
+	 ToShsG8rea7Rv3kgShZqgaREDbZvjJpWBaeAc+m8PFCOqZUHlsyt9262hh3xVSNptuRkL
+	 bFFl0oMCrWe6Dfktw57HawRgoBPxTiGtiL9Fevme9rTu+ptgodGpjEKcOl5HQDURjwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7xdl3r6bGf1x64bf8YfyXUTf6KlN2FG9QBDhX47ZkyE=;
-	b=COX+56ai4VGiLrc/cixK8rFSmBvQRnYN6ituiAAKw0H6jr3X5da4/D4a/M/nUG4Fx5Wo
-	 ykf3vpiVVVjT/mLP98aYRv8Uby1Nr1BpQbE/4f+jxUt2DeeMEe6SOB748c2uZ13cUuPdc
-	 4WUwTs2OnisqcLhcld40gCeGATakLkEZx4D1uAhzFXhVAn2LUUhGP3yXTEmnOzmVVj62D
-	 XmWaSoFq/fGcChdNABapY4xOSOJarlypYNKzfK5WArSefIGEb0y83vbza5YL87HNINMF+
-	 n6zvayJUFX2fZv7Y1oQn1uMgIMSQkXcviAxaS34NAJwyLvnXNv41J5yrfwW8+t30nQw==
+	bh=6DEw90tCrPY1wnWa+zQB64tVJX+pTgaX3ZJ5RO93DtY=;
+	b=x03+Vvtsyg5YEXknFobG+vFfNALHcoO+WX+5JaQpODis/GmPlBgjCJqM3dZzNuOgRPCT
+	 z/TEo7ihr1dSjB/zts+i/jUt30uo6HW169DKh9Noh6SkERv3iomz2GoSCH0XWzXovmgAL
+	 G7n7A3UCkgrR8ngo60GP4xEb9OlMwveM6580oEQ7+ShcsjEl+3g1ouIEOHWxDvdq/Mwdq
+	 Md1THiaen43t4rJ83OkmUslMEnj0ZB5DyfBoCD6Q9FqxN1BpeUWkPdFejHzrIY1gpOg9s
+	 fYzQljpWsMdztRSNoVBj/SwmMqV6+o9J/FAvSQAx71pi1TISYro36PP5B5yxY2AwT7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPmz59HV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNhL6OBt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58B8606A329;
-	Wed, 16 Dec 2026 15:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7661606A322;
+	Wed, 16 Dec 2026 15:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPmz59HV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 150D51F00936;
-	Wed, 16 Dec 2026 15:45:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNhL6OBt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26501F01562;
+	Wed, 16 Dec 2026 15:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435906;
-	bh=7xdl3r6bGf1x64bf8YfyXUTf6KlN2FG9QBDhX47ZkyE=;
+	s=korg; t=1797435909;
+	bh=6DEw90tCrPY1wnWa+zQB64tVJX+pTgaX3ZJ5RO93DtY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dPmz59HVcCG5GeXn3Ac1KfOVcBA/6fjWrbbUI5/sSUcYSinfWXolgHZCbkYO+s+o2
-	 X2e8VJjxR3WE0PITu6++FS/6doz71vyeNHZgiaf+hMou9ZZG0F+vblzIplflT5Su7Q
-	 /6+NAgFazRQTdQ9z0kugep+6gFs8W9D+hOEqnvMk=
+	b=wNhL6OBtA/ablRzFLfjfggEtbTzxqCmQ1utjKSpSEq40mi8GfyztvZqh2PhtvZb/r
+	 3bRaqEqyyy814ZT7TDC1dnL2BBfrWzNrZuOPJoZddU6QSwvqB0oNAMyFUlQ62O2XJq
+	 LOLl6oZrbC18n32DpbcIRQnccp8VGXskfv2+R/Hk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cong Nguyen <congnt264@gmail.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>
-Subject: [PATCH 7.3 0859/1124] i2c: omap: do not deselect the mux-state twice in remove()
-Date: Wed, 16 Dec 2026 15:50:00 +0100
-Message-ID: <20261216145404.359925685@linuxfoundation.org>
+	Igor Sousa <contato@igorsousa.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 7.3 0868/1124] Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 15IWC11 (83WA)
+Date: Wed, 16 Dec 2026 15:50:09 +0100
+Message-ID: <20261216145404.577255147@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,40 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cong Nguyen <congnt264@gmail.com>
+From: Igor Sousa <contato@igorsousa.com>
 
-commit 02f579047f0fa46e0a03548e76f3621fd8925592 upstream.
+commit b4700c019394f0fbd37cf638fd1a945de1e97d14 upstream.
 
-omap_i2c_probe() gets the mux-state with
-devm_mux_state_get_optional_selected(). The helper selects the mux and
-deselects it again when the device is released.
+The Lenovo IdeaPad Slim 3 15IWC11 (DMI code 83WA) requires skipping
+keyboard deactivation in atkbd, similar to the existing "83RR" variant,
+otherwise the internal keyboard won't work unless the
+i8042.dumbkbd=1 option is passed.
 
-omap_i2c_remove() also calls mux_state_deselect(), so the mux is
-deselected twice for one select. Drop the call from remove().
+Added a DMI quirk for the "83WA" variant using atkbd_deactivate_fixup.
+Tested on the hardware without i8042.dumbkbd=1.
+Fixes typing and keyboard LEDs even after suspend/resume.
 
-This issue was found by auditing the driver with an LLM coding assistant.
-
-Fixes: 43c00f2bcff7 ("i2c: omap: switch to new generic helper for getting selected mux-state")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-Cc: <stable@vger.kernel.org> # v7.1+
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261124092202.3766910-1-congnt264@gmail.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Igor Sousa <contato@igorsousa.com>
+Link: https://patch.msgid.link/20261118013902.10467-1-contato@igorsousa.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-omap.c |    3 ---
- 1 file changed, 3 deletions(-)
+ drivers/input/keyboard/atkbd.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1520,9 +1520,6 @@ static void omap_i2c_remove(struct platf
- 
- 	i2c_del_adapter(&omap->adapter);
- 
--	if (omap->mux_state)
--		mux_state_deselect(omap->mux_state);
--
- 	ret = pm_runtime_get_sync(&pdev->dev);
- 	if (ret < 0)
- 		dev_err(omap->dev, "Failed to resume hardware, skip disable\n");
+--- a/drivers/input/keyboard/atkbd.c
++++ b/drivers/input/keyboard/atkbd.c
+@@ -1947,6 +1947,14 @@ static const struct dmi_system_id atkbd_
+ 		.callback = atkbd_deactivate_fixup,
+ 	},
+ 	{
++		/* Lenovo IdeaPad Slim 3 15IWC11 (83WA) */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83WA"),
++		},
++		.callback = atkbd_deactivate_fixup,
++	},
++	{
+ 		/* Xiaomi Book Pro 14 (TM2424) */
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "XIAOMI"),
 
 
