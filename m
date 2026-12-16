@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433873;
-	b=O+d4riHmeQ6YnISWE2Yjkfyf8O834iM/vO+QrYcJWNU1GJtKSkKhlrvbmXsA0Zct22KO
-	 MUkVDgXMFItiXvpT2zbrXB8xTDk3lr3IRRLsv9MsjrLEZhPQFZ5Pp/tYxhQDii5lqMgaU
-	 UJJqQ+xUlF9UKrPmh6uMniJJdYmhZ6vWOwS3vCdcxPbF09spZJmHkT0k45TTAo9RWb0yV
-	 3rpiGsxXapcoDpofZftK9Fy89uNr/nRh2FQDv5MeJxwevwQe43P329FfL2OSzSZ69FLIH
-	 K5zLN/WhKtZd0otyuTkeqw0LU8qvhsO5g44caiA8+jbC+JWvpZ9mE2yHlS9PByxwhAA==
+	t=1797433876;
+	b=hp/G51tvYryp+2hhZDbOjpBTt9PBSvlhBDKyS6WmpV7VsIjL4ITfbt8txmXjzoOpwfpF
+	 sbKCHRRw0uefj1Yq9SSR89QY4QGLwTo1kLa09MlBluyAA/5SVrOWZnBqjpwmIGcMTiHTS
+	 IleALDS90ML4Y0o+j1Re6i6r6M88JTsJ/zueIA5OMu3v2dP4Yv/qzXYxmG2lRynkalbvC
+	 VpUUXPsFR/3a3MWHvEAaYTw5T6OSbDEMNb+y5TBpooqW8GB8mjh09tS5uERRYh3YYsrgL
+	 xyGcbl+yVLQGzeR44Qoi9Q+/7CQWcc34CEVB/RkxuoyIUaOdQHUHGfhBpPr0LSzqfdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nh6+qC1kY//DWqcArk36GDNAfODsfyY2tGV7zt2Fr94=;
-	b=L+Pqu/LAeI9lV+Z3GemKB+W/LoFJtlJbckgzXV/XYxytv9py+4pJL35HEsH91gRF8pxS
-	 yNWnQiVLSHrlJz6RgfeZtjNuXE5OSWK0PNswwJ6OwCiHznO0KnEw9wxS6ZNSeN6fwfwbi
-	 tkHlj7qZRcELVenSWDpUVWH6WInQ3F5Uw43u/WgnAi0z1ycRXdOWlPxEtVgFLmrtUfxLm
-	 yT7S/jSjRH0Ir95MyN2wgYET55uMz1/ZMsydPL6rbsoCfpwf0jXu+JMMlA3n2+I1VKsth
-	 5KYLlNlzIdv0uOBnMmEHzezRp58oHWOpIsM04OA6PUh+2nHK97L8rlKm8CZ+aWXhEMw==
+	bh=8dlkAiKy/J7beV5VWGPQtd6I00P6FxFml7/noVnSB70=;
+	b=zKrChWUMgIKVuy7mUKo/6u4tvIV64c2macL5mc2OAJP8AlNX0k+IFmVQVcBsNofmq71r
+	 trbH7VxbroDw30J+9d73EriXcKY/oRqXEHA3lkdYqGL1vRHNZ3wJm/7Z225KPuBAvQgC3
+	 viecZx2QK1Nx+MDARO07P1ZemWPEE6MSge9nlTh2yDosy/8cow3QnGVeSd9vEGQdVUuWb
+	 PCarszrm/BZGqfaHgD+SI71uOsnzobYgkFVQp9aaiAHebFvNv8jD/JPyHbXPVRy5twAfe
+	 e0uqJ+UsYmfq2xmMUnNR9ORvSi068sin5ohtvqC1I8ypLWH+fk2YedERw3okXFeEfXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogjObJUo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JVJgMFZc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABDC606A31D;
-	Wed, 16 Dec 2026 15:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213F0606A31D;
+	Wed, 16 Dec 2026 15:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogjObJUo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985171F01562;
-	Wed, 16 Dec 2026 15:11:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JVJgMFZc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718C11F00936;
+	Wed, 16 Dec 2026 15:11:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433873;
-	bh=Nh6+qC1kY//DWqcArk36GDNAfODsfyY2tGV7zt2Fr94=;
+	s=korg; t=1797433876;
+	bh=8dlkAiKy/J7beV5VWGPQtd6I00P6FxFml7/noVnSB70=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ogjObJUoTTfNbFGySHwRZFFD9knUtHhtiMbPPSxRjEvZkNcbAHCZmEddNlMn58b4g
-	 TZFhTAW8gl31IbZJ1ssysrR2y/m8qhxdXWYI5jVpzb3JujZI1dOBq8wqDIWY6cugyF
-	 fAPYIyTNUF6G9pAAkyrnrH00ETo2fi9j6Bk+jznk=
+	b=JVJgMFZczrjo14DPCsapXrXS1OYtKzXv63idRSpud3UGtT+Z+OVbjQzzcq1Bm3YBX
+	 BD84Ze2KEfcKFMoSwbSR0LQAAatBnf+NJ3NxUm4oy0C+zcvVU2daO+ao3JqbM0RrZR
+	 +9Zfcai2OMSTq1bOULfKxMX45bEp2WQegA6+o0Xo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tianyi Gao <tianyi@cloudflare.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0351/1124] veth: wake a stopped peer txq beyond real_num_tx_queues
-Date: Wed, 16 Dec 2026 15:41:32 +0100
-Message-ID: <20261216145351.223183937@linuxfoundation.org>
+Subject: [PATCH 7.3 0352/1124] veth: wake the peer txq when deleting NAPI
+Date: Wed, 16 Dec 2026 15:41:33 +0100
+Message-ID: <20261216145351.245998231@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,50 +71,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Simon Schippers <simon.schippers@tu-dortmund.de>
 
-[ Upstream commit 8a0b03058ff700deb74f4b38f5a254238bdf4e07 ]
+[ Upstream commit b2f4c44d7d83770ee1f235a732d8e1fd831c4926 ]
 
 Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
 ptr_ring to reduce TX drops"), only the peer's veth_poll() wakes a txq
-that veth_xmit() stopped on a full ptr_ring. veth_poll() skips txqs at
-or above the peer's real_num_tx_queues.
+that veth_xmit() stopped on a full ptr_ring.
 
-If the peer shrinks its TX channels while such a txq is stopped, nothing
-wakes it. netif_set_real_num_tx_queues() keeps its state, so once the
-channels are grown back, its first skb is requeued forever. With a single
-root qdisc this blocks all transmission of the device.
+If veth_xmit() stops the txq after the last poll before napi_disable(),
+its __veth_xdp_flush() can no longer schedule NAPI. Nothing wakes the
+txq, also not after NAPI is added back, so the device stops transmitting
+for good. This can happen whenever the peer deletes its NAPI: when it
+goes down, turns GRO off, detaches XDP or reduces its RX channels.
 
-Look the txq up below num_tx_queues instead. Waking a txq that is not in
-use is harmless.
+Wake the peer txq in veth_napi_del_range() once NAPI is deleted, also
+when the peer is down, as opening it does not restart its queues.
 
-Reproduced in virtme-ng with a UDP flood from veth0 into veth1, which has
-GRO, while switching veth0 between one and two TX channels: without this
-patch veth0 stopped transmitting within 11 cycles in 3 of 3 runs, with
-it veth0 kept transmitting through 30 cycles in 3 of 3 runs.
+Reproduced in virtme-ng with a pktgen flood while toggling GRO on the
+peer, with a udelay() before netif_tx_stop_queue() to widen the race:
+the txq got stuck within four toggles without this patch, and not in 300
+with it. Without the udelay() it was not hit in 1200 toggles.
 
-Fixes: 08f566e8f83b ("veth: fix OOB txq access in veth_poll() with asymmetric queue counts")
+Fixes: dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce TX drops")
 Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
 Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
 Tested-by: Tianyi Gao <tianyi@cloudflare.com>
-Link: https://patch.msgid.link/20261113104648.225983-2-simon.schippers@tu-dortmund.de
+Link: https://patch.msgid.link/20261113104648.225983-3-simon.schippers@tu-dortmund.de
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/veth.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/veth.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index e5ea979005d2a..5d49ee56a71d2 100644
+index 5d49ee56a71d2..2b28448cf9a43 100644
 --- a/drivers/net/veth.c
 +++ b/drivers/net/veth.c
-@@ -984,7 +984,7 @@ static int veth_poll(struct napi_struct *napi, int budget)
+@@ -1087,6 +1087,7 @@ static int __veth_napi_enable(struct net_device *dev)
+ static void veth_napi_del_range(struct net_device *dev, int start, int end)
+ {
+ 	struct veth_priv *priv = netdev_priv(dev);
++	struct net_device *peer;
+ 	int i;
  
- 	/* NAPI functions as RCU section */
- 	peer_dev = rcu_dereference_check(priv->peer, rcu_read_lock_bh_held());
--	peer_txq = (peer_dev && queue_idx < peer_dev->real_num_tx_queues) ?
-+	peer_txq = (peer_dev && queue_idx < peer_dev->num_tx_queues) ?
- 		   netdev_get_tx_queue(peer_dev, queue_idx) : NULL;
+ 	for (i = start; i < end; i++) {
+@@ -1099,11 +1100,17 @@ static void veth_napi_del_range(struct net_device *dev, int start, int end)
+ 	}
+ 	synchronize_net();
  
- 	xdp_set_return_frame_no_direct();
++	peer = rtnl_dereference(priv->peer);
++
+ 	for (i = start; i < end; i++) {
+ 		struct veth_rq *rq = &priv->rq[i];
+ 
+ 		rq->rx_notify_masked = false;
+ 		ptr_ring_cleanup(&rq->xdp_ring, veth_ptr_free);
++
++		/* veth_poll() can no longer wake a txq stopped on a full ring */
++		if (peer && i < peer->num_tx_queues)
++			netif_wake_subqueue(peer, i);
+ 	}
+ 
+ 	for (i = start; i < end; i++) {
 -- 
 2.53.0
 
