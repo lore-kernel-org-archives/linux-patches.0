@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436479;
-	b=W/fH5vpRX8U+kG2xezAGMuUDK3E3DCLFbkcadf8aVNmzTABM8rk9VJaeVf2b5ZR6iM50
-	 TcnWrflbZ+Fk34LP1PZrNDZ+mqIbmWc3r4svgVG9OdUnqCsL6wuLUD2LmlMudFDp4Vq1T
-	 BVrtfwWKmQqrpCbwT5+7WI2KjNg1+AItDgiqVo1egpUcb9ljipMDpf3O1uUyWsz0W9yr6
-	 +2VbmEJpnrn4blCHLbOjyZ16KdL0AC450WxskqwbV4A7yCf4EE34JNQArMhhUOxQmJhXL
-	 b21iREwOpP+puvOsjGww1uCFbjG1Nt8BufYg1JglmfhcTcmYRwpmWnD59do4UJNKM6g==
+	t=1797436482;
+	b=hP24gt7AvCsY1bdMhzt4mNMJKsnh9XCVJu4BpAvx5z5xr5cE7pH9mUsb20jL+aPQSbYe
+	 uvQYI2KLU1HWS03edXv9rCXbSp8jWEedYANMngcXbO8qUDoKviDtdkXkse3Mze79vu7gX
+	 EyIAqgR/gKYqd0e0znoWggsANsTNDmdY9uBdkjiQxcyr1KXGPc/I9tqQOYJlAdJ9uf7Yo
+	 hOOIhwa8B+MDqZ82eXFsiW4lyt/z6+1FJhPBzMNjHQD4P0MKX+CyzTbu0KIt8jzuLE7u5
+	 QVHWaFUIAECINmLDNunJBpHjL5QuVEbUal5JX/9F5smeJnQYV1sTjwyq7FN392O1xgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
-	b=xJtfnlfs9F/8Ucsnl0tZvhByw2P6mO5nuedJYyUjmGRSeaPmDXhnXKHh2oZUCg1q9s4r
-	 BD8Gf6k8iWuvPtq5W3D4VjIusQUzTONGmaZ8LkW49X/DzmZU1sQ5esIvYlkwfZYRYQajV
-	 NzOITuBASp37jjVsXDBoKNPJXYc4YLZFMJyJgc0Ppa0qfAVpjDA1/tJAZNPEjSw0iQTYE
-	 AH5K8qmorp3/zcMMRkSoqhkDOdUfsoyxPwT4ZYwarkbjC2on24OiU/kETjRbgo1HFuAaA
-	 dWztfKAQ4Davd6kb3K4Ly71Ih8jLct4siAQMgGzMMOES1Qo4qSV35MZWUJjXt2+K2oQ==
+	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
+	b=cyusYMQSEEAKv6UDUO7ItaOzcYswEyiXDSovniyz5NhDRE8gSHjlXY2dm3GHsD+K1qI7
+	 4R/622w661t2jRdVTcpNdoMrOW7gjMcKci8EpLr1MBx2c5U33qWIjZlNDeGDh9dRkOPF+
+	 2EMagIRRLIeze3I16YamMAGdgZde4cIClgjUjgoytuma7KlDAVhb0t25bQemaxlkFfNQW
+	 zLPzPn8vbiZcLB+aB2ksJblm25VNdAJQ86qc9Jb/XXBjueMOpbnhgnbks1+6JCZ+H1+Tz
+	 xdLsc6cCDReRFR7ba9mAIXboHdPx1qneqPgzrh1X8YB4DEISEwq1UuBTV2v+BF17X6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3E9606A31D;
-	Wed, 16 Dec 2026 15:54:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0184A606A324;
+	Wed, 16 Dec 2026 15:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D11F00936;
-	Wed, 16 Dec 2026 15:54:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D6E1F00936;
+	Wed, 16 Dec 2026 15:54:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436478;
-	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
+	s=korg; t=1797436481;
+	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OLi72y46nqxD9lwsLmcde42sEEmn6RKuIjesFKerTK7YQoUUZZQUyOP6iWaNejvou
-	 0ET0RZiAzMqyTPEdQJbiqmxOS/WIpQKZtmNVKhzGWLJ53YHC16HtvIEOByuNV/yGH7
-	 YEIZLLNeCxYF6bHXW1KlimQHANp2XYgTc9A2nzs8=
+	b=suq4lg1w8+93Kp/wEFZAgty6iH4s1Dj2B0vetbSHCeNIhDKdQP5LB7RDC15Pnm1Hj
+	 KzzXCtbTjYhWaF41Mk4dTrYB/f0pVlCc2V2jpGapBBvKx6xrAUkAG359uA8mcyzDl4
+	 BeGH2Vwjm4JELTnLsod62UJjIUGyUu0B/4LPawxA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1022/1124] selinux: fix uninit-value in selinux_socket_connect_helper()
-Date: Wed, 16 Dec 2026 15:52:43 +0100
-Message-ID: <20261216145408.359782688@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1064/1124] smb: smbdirect: dont warn about a status changed by a concurrent teardown
+Date: Wed, 16 Dec 2026 15:53:25 +0100
+Message-ID: <20261216145409.442613188@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,89 +72,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-commit 1b1cc7056350690d9408bdd7c097777b29774282 upstream.
+commit c6173c363f6cf1d61a2182593d7d02aeac5968bf upstream.
 
-During fuzz testing, the following issue was discovered:
+syzbot reported this warning:
 
-BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
- net/netlabel/netlabel_kapi.c:1144
- netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
- selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569
- selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597
- selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
- selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
- security_socket_connect+0x83/0x130 security/security.c:4708
- __sys_connect_file net/socket.c:2049 [inline]
- __sys_connect+0x19f/0x270 net/socket.c:2066
- __x64_sys_connect+0x3e/0x50 net/socket.c:2072
+  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
+  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
+  Workqueue: rdma_cm cma_work_handler
+  Call Trace:
+   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
+   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
 
-Local variable address created at:
- __sys_connect+0x94/0x270 net/socket.c:2061
+The waiter in smbdirect_connection_wait_for_connected() was interrupted
+by a signal, so it called smbdirect_socket_schedule_cleanup(), which
+sets first_error and changes the status, without the handler lock of
+the rdma cm id, while smbdirect_connect_rdma_event_handler() was
+running.
 
-selinux_socket_connect_helper() does not validate addrlen against
-sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
-A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
-uninitialized sin_addr from the kernel stack.
+SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
+the status, but there was nothing that made sure the first_error
+written before the status is also seen before it, the compiler could
+even reuse the value of the first_error check at the start of the
+event handler. So the handler saw first_error == 0 and the status
+changed by the teardown, which is not unexpected.
 
-Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
-block, folding in the existing AF_UNSPEC early return. Drop the
-now-redundant checks from inside the TCP/SCTP block.
+Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
+itself, smbdirect_socket_cleanup_work() write first_error with
+WRITE_ONCE() and order it before the status changes with smp_wmb() and
+__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
+checks first_error again, after smp_rmb(), if the status is not the
+expected one, so such a status change is handled like an error
+without a warning.
 
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
+Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
-[PM: backtrace trim due to line length, drop bogus 'Fixes:' tag]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |   22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ fs/smb/smbdirect/socket.c |   21 ++++++++++++++++++---
+ fs/smb/smbdirect/socket.h |   18 +++++++++++++++---
+ 2 files changed, 33 insertions(+), 6 deletions(-)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -5316,11 +5316,21 @@ static int selinux_socket_connect_helper
- 	if (addrlen < offsetofend(struct sockaddr, sa_family))
- 		return -EINVAL;
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+ 		if (error)
+-			sc->first_error = error;
++			WRITE_ONCE(sc->first_error, error);
+ 		else
+-			sc->first_error = -ECONNABORTED;
++			WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
  
--	/* connect(AF_UNSPEC) has special handling, as it is a documented
--	 * way to disconnect the socket
--	 */
--	if (address->sa_family == AF_UNSPEC)
-+	switch (address->sa_family) {
-+	case AF_UNSPEC:
-+		/* connect(AF_UNSPEC) has special handling, as it is a documented
-+		 * way to disconnect the socket
-+		 */
- 		return 0;
-+	case AF_INET:
-+		if (addrlen < sizeof(struct sockaddr_in))
-+			return -EINVAL;
-+		break;
-+	case AF_INET6:
-+		if (addrlen < SIN6_LEN_RFC2133)
-+			return -EINVAL;
-+		break;
-+	}
+ 		/*
+@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
- 	/*
- 	 * If a TCP or SCTP socket, check name_connect permission
-@@ -5343,14 +5353,10 @@ static int selinux_socket_connect_helper
- 		switch (address->sa_family) {
- 		case AF_INET:
- 			addr4 = (struct sockaddr_in *)address;
--			if (addrlen < sizeof(struct sockaddr_in))
--				return -EINVAL;
- 			snum = ntohs(addr4->sin_port);
- 			break;
- 		case AF_INET6:
- 			addr6 = (struct sockaddr_in6 *)address;
--			if (addrlen < SIN6_LEN_RFC2133)
--				return -EINVAL;
- 			snum = ntohs(addr6->sin6_port);
- 			break;
- 		default:
++	/*
++	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
++	 * may run concurrently without our locks, they need
++	 * to see first_error before the status changes below,
++	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
++	 */
++	smp_wmb();
++
+ 	if (was_first)
+ 		___smbdirect_log_generic(sc, func, line,
+ 			lvl,
+@@ -471,7 +479,7 @@ static void smbdirect_socket_cleanup_wor
+ 	 */
+ 	spin_lock_irqsave(&sc->cleanup_lock, flags);
+ 	if (!sc->first_error) {
+-		sc->first_error = -ECONNABORTED;
++		WRITE_ONCE(sc->first_error, -ECONNABORTED);
+ 		was_first = true;
+ 
+ 		disable_work(&sc->connect.work);
+@@ -482,6 +490,13 @@ static void smbdirect_socket_cleanup_wor
+ 	}
+ 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ 
++	/*
++	 * Like in __smbdirect_socket_schedule_cleanup(),
++	 * first_error needs to be seen before the status
++	 * changes below.
++	 */
++	smp_wmb();
++
+ 	if (was_first)
+ 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
+ 			"%s called with first_error==0\n",
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -692,14 +692,26 @@ static __always_inline void smbdirect_so
+ 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
+ }
+ 
++/*
++ * A concurrent __smbdirect_socket_schedule_cleanup() or
++ * smbdirect_socket_cleanup_work() sets first_error before it changes
++ * the status, so if the status is not the expected one, it may only
++ * have changed because of that, which is not unexpected. That's why
++ * first_error is checked again after smp_rmb().
++ */
+ #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
+ 	bool __failed = false; \
+-	if (unlikely((__sc)->first_error)) { \
++	if (unlikely(READ_ONCE((__sc)->first_error))) { \
+ 		__failed = true; \
+ 		__error_cmd \
+-	} else if (unlikely((__sc)->status != (__expected_status))) { \
++	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
+ 		__failed = true; \
+-		__unexpected_cmd \
++		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
++		if (READ_ONCE((__sc)->first_error)) { \
++			__error_cmd \
++		} else { \
++			__unexpected_cmd \
++		} \
+ 	} \
+ 	__failed; \
+ })
 
 
