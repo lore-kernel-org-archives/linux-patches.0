@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441266;
-	b=2twy0zVpCYPRUWm6CgJ9iAJ4OC9RMt36T+3De2fL5b6tQ3P9qDHgKl8xdXdId5uKvEB5
-	 qKaRGxf7OApj64r2M2H1IHCmfH10eTBKfsvvfPsxfJeUMQ6n/G0JpPl2cUhcB9Nzp8N7U
-	 2vrqlaSMEjNWv1y2arHKeLCzPbACEPuE9mpUAJi3r+Ouv0d51o4phkHKFkHZaSLMWsK3v
-	 aHAEIVoZGwRaFqR/TNoSnS0LLuoDeTTu8EEuhXZ994HJnnbU6/qx2AfVWucMJ1heZ/Rcp
-	 W5bfH6lmCZffPQCAMx58XbOXwcTqXKal/9fBPKn7w39bcXK2ZJWV3TDHXFiz1zb6L3Q==
+	t=1797441269;
+	b=SZlq1UpD/b3mJ+9YPQ9QRpRpc4ejUa+o5mgRci53hxNr908v/hN+WZfq7pIAuNPJb61K
+	 DaythOSTGOEMpI53i4U/dttrfEpEbAbY1KcXb2Uf1in77qub9FybTZX3Ax8o9aSeHFlQX
+	 w2/gAFqlVFVnyo6X2astKep+Ah6/Khd/8b7PGcPSR8f56k+U9oIP5YN5eZRpWmb2lhuae
+	 i78LVhpa+krMFGOSvXCRLQV73ieTFa0yyLtkI/jlUzcxzW/C1ciaumcHuXMgIvdzjqq2X
+	 xVLXoOsV4YyW/ndDiU0yAw0EkVEtEaqjqeqYhkdUgq82f0A3x3Nb9dd1bP/BWFXG4Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BXnGf6uwqB/Pg780IybuTtuxSEu4N7u9mpF88DDmrds=;
-	b=UCAvgYq4E4KNoEY3Bx59PyeGeNiSfcCaUehffKwc8ay0BcVXdjtqZa4N+nVJPX9XFJ5O
-	 pFyVv6IkcpVFYJ1CjDque6Bwa20Y+mbcCmkE5zRBJduesJrUpsvTS0Sgt9WzwX7JwsXU8
-	 1pLZAK2on7QFTreQAVRJloFYx+TlRmjCX+oM81SJUtM5DtxVxi62K051Vn7Ub1ig0Pdfx
-	 2U9y9vig9xo+hTfP1wv+wY8yUt4SgbYeREXkk3Nq5g4sxIn//8GpWYC7U8E/jqMZB/4Vl
-	 0u77Hq2S4zL43AZojXYU+xvGqbIg7/rSTKNLkvuLNsvnfvOlZgZtsLcrvhgotmBe0EA==
+	bh=nhdGgASTQCfVvEasrQwDx2VT7eWktg4oyVZ21P0KP+Q=;
+	b=PtPRM9xvfta7csikEwK75oBu8QQiEhXURa3ErkWI6Z6mGY+RlrGm5QnPXLfU830VfKOS
+	 Sv0AUzXysPNxWn21W+yZ03Eyz+h8OAuGmPdhhX5PqBCq9x2qAg6avqtKCF04DqqniVpuR
+	 RHAWmbO7CGhydwSf3edH+gs0B2louSOAq+LD+1uJA2f5bPUjucQwGMBCBcGNAmaKpHRp1
+	 zPKAZBKVi6g011K7Fd3bDdIiQwRL0DYcZ0CyPoFSsN3DcDC4XJ7/dK1bxudfF0/shRWgR
+	 v/aw10ZofrRAkLDnK3ZBTZpGph2vQVkASJ/KJinmeaAr7K6tNnTXejGVr+hlbGTuE4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="S3/iMIOe";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPk04m7T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C84606A326;
-	Wed, 16 Dec 2026 17:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3528606A320;
+	Wed, 16 Dec 2026 17:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3/iMIOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1271F00936;
-	Wed, 16 Dec 2026 17:14:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPk04m7T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53BE11F00936;
+	Wed, 16 Dec 2026 17:14:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441266;
-	bh=BXnGf6uwqB/Pg780IybuTtuxSEu4N7u9mpF88DDmrds=;
+	s=korg; t=1797441268;
+	bh=nhdGgASTQCfVvEasrQwDx2VT7eWktg4oyVZ21P0KP+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S3/iMIOeanZcQo7Cy6Nmf6WgjthPlEqfo2xp3HHR/tZTN6Me6DTERo7OBQscfrIWG
-	 3aG82jDq+8BOCsxoMBNR6D4zbhNKz/Pm4rVb2RRHkVXisP0lRFq01y7toHeAMZg8SH
-	 9+VZg0RKK9RMbyLdOpBiWZxhTIq5OgJnzRdNjhXo=
+	b=oPk04m7TdL/FqVSEdvjdwE2bTd6CvlaUOP0BYyK9aF9/0z1VNQfQT/1vr4IMSW67i
+	 nBJqqYY6sLssE6i5s4+Dl4tksawCLzbOzNxVWh9sy1R0obUr0lg8GsW+KvrU8wc2Ij
+	 HNXfVrEA/aps12khmiucUg2FJ1nILphBqKDIQ4xc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Ibrahim Elshahed <lshahed@amazon.de>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 6.12 363/747] sched/core: Dont take the idle fast path while the core is forced idle
-Date: Wed, 16 Dec 2026 15:47:13 +0100
-Message-ID: <20261216145315.808056388@linuxfoundation.org>
+Subject: [PATCH 6.12 364/747] sched/core: Clear a stale rq->core_pick after dequeue
+Date: Wed, 16 Dec 2026 15:47:14 +0100
+Message-ID: <20261216145315.833524739@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,103 +71,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Ibrahim Elshahed <lshahed@amazon.de>
 
-commit 029c90c449bfe0e200cdeb24c5b1a775764c0006 upstream.
+commit b704f052aa943903be7140fa8bd805b1de9d5afb upstream.
 
-Since v6.12, with commit 3dcac251b066 ("sched/core: Introduce SM_IDLE
-and an idle re-entry fast-path in __schedule()"), an idle CPU with an
-empty runqueue skips pick_next_task() when it is rescheduled. Under
-core scheduling that pick also ends or re-examines the core's forced
-idle.
+A core-wide selection leaves the task chosen for each sibling in that
+sibling's rq->core_pick until pick_next_task() on the sibling consumes
+it. If the task is dequeued before the sibling consumes it, for example
+migrated away, the pointer stays until the sibling's next
+pick_next_task() overwrites it. Until then
+__sched_core_account_forceidle() keeps charging forced idle time to a
+task that no longer runs there and, with schedstats enabled, to its
+cgroup, even after the task has exited.
 
-A core-wide selection chooses a task for an idle sibling and reschedules
-it. If the chosen task is migrated away before the sibling schedules
-and it was the sibling's only task, the sibling goes back to idle
-through the fast path. When that selection also forced the other
-sibling idle, because its runnable tasks did not match the chosen
-task's cookie, the core stays forced idle with nothing running on it,
-and two things go wrong:
+Clear rq->core_pick and rq->core_dl_server in sched_core_dequeue() once
+the pending pick is dequeued, and don't wait for pick_next_task() to
+overwrite them.
 
-- Without the previous patch, the idle sibling's rq->core_pick keeps
-  pointing at the migrated task, and with schedstats enabled the forced
-  idle accounting keeps writing through it, even after the task and its
-  cgroup are freed:
-
-  BUG: unable to handle page fault for address: ffff8d6b205f7018
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  RIP: 0010:__cgroup_account_cputime_field+0x3c/0x70
-  Call Trace:
-   __sched_core_account_forceidle+0xd8/0x140
-   __schedule+0x1390/0x18d0
-   schedule_idle+0x1a/0x30
-   cpu_startup_entry+0x29/0x30
-   start_secondary+0x11e/0x140
-
-- The forced-idle sibling keeps waiting with runnable tasks until some
-  unrelated event reschedules the core. Likewise, when the forced-idle
-  CPU itself loses its last task, the reschedule that
-  sched_core_dequeue() sends to end the forced idle also ends in the
-  fast path.
-
-Take the SM_IDLE fast path only when the core is not forced idle. A
-pending rq->core_pick needs no check of its own: the previous patch
-clears it when the picked task is dequeued, so a CPU with an empty
-runqueue has none.
-
-Fixes: 3dcac251b066 ("sched/core: Introduce SM_IDLE and an idle re-entry fast-path in __schedule()")
+Fixes: 4feee7d12603 ("sched/core: Forced idle accounting")
 Co-developed-by: Roman Kagan <rkagan@amazon.de>
 Signed-off-by: Roman Kagan <rkagan@amazon.de>
 Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261120105822.7770-3-lshahed@amazon.de
+Link: https://patch.msgid.link/20261120105822.7770-2-lshahed@amazon.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/core.c |   19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ kernel/sched/core.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -305,6 +305,15 @@ void sched_core_dequeue(struct rq *rq, s
- 		resched_curr(rq);
- }
+@@ -296,6 +296,15 @@ void sched_core_dequeue(struct rq *rq, s
+ 	}
  
-+/*
-+ * An idle CPU with an empty runqueue must still call pick_next_task() while
-+ * the core is forced idle. Only that pick ends or re-examines the forced idle.
-+ */
-+static inline bool sched_core_idle_needs_pick(struct rq *rq)
-+{
-+	return sched_core_enabled(rq) && rq->core->core_forceidle_count;
-+}
+ 	/*
++	 * @p left this rq, so it can no longer be the pick a sibling made.
++	 * This also avoids forced idle accounting charging it once it is gone.
++	 */
++	if (rq->core_pick == p) {
++		rq->core_pick = NULL;
++		rq->core_dl_server = NULL;
++	}
 +
- static int sched_task_is_throttled(struct task_struct *p, int cpu)
- {
- 	if (p->sched_class->task_is_throttled)
-@@ -504,6 +513,7 @@ void sched_core_put(void)
- static inline void sched_core_enqueue(struct rq *rq, struct task_struct *p) { }
- static inline void
- sched_core_dequeue(struct rq *rq, struct task_struct *p, int flags) { }
-+static inline bool sched_core_idle_needs_pick(struct rq *rq) { return false; }
- 
- #endif /* CONFIG_SCHED_CORE */
- 
-@@ -6703,8 +6713,13 @@ static void __sched notrace __schedule(i
- 	 */
- 	prev_state = READ_ONCE(prev->__state);
- 	if (sched_mode == SM_IDLE) {
--		/* SCX must consult the BPF scheduler to tell if rq is empty */
--		if (!rq->nr_running && !scx_enabled()) {
-+		/*
-+		 * SCX must consult the BPF scheduler to tell if rq is empty,
-+		 * and core scheduling may need pick_next_task() to end forced
-+		 * idle.
-+		 */
-+		if (!rq->nr_running && !scx_enabled() &&
-+		    !sched_core_idle_needs_pick(rq)) {
- 			next = prev;
- 			goto picked;
- 		}
++	/*
+ 	 * Migrating the last task off the cpu, with the cpu in forced idle
+ 	 * state. Reschedule to create an accounting edge for forced idle,
+ 	 * and re-examine whether the core is still in forced idle state.
 
 
