@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438628;
-	b=wpaLrWFXWgkTo6YgsiaThagIupxYIdILLh7w8uguXfn0e9ypIPHAcq+ePqWjHCxo4jNI
-	 MxXv3WM9lJHHPdFSW4wiEksIfHh5k8YDLnuhfDy/AziYjzsXrasD6BH9rxVZT/vXhSdZv
-	 35H4clJq1dhouEYCS1Syq5EqtghVx34hRTy0Epin2CevXP7R+T+LbO4bEJfUGC2EEq3X3
-	 YQydluwNSspsctXpaVpMSv5Yw8z/oEODaNUa9uvhG0oyoAdF03O1x4HFoSK13ISGw6VmA
-	 j8jcHScv+91ONvMJKx5qCssiJNmtljKuYjqCqiGRbKyhPhtzCvmnonK33w0dk7OWFWA==
+	t=1797438631;
+	b=HQU750PH8D6dUoU8qDwXIc4lXYAyAOrLIQ6KwYw6m+nNif1pebylhhZwwYNjj4XEI1O6
+	 yvzeUThIqa48siwB455Fcuqf/DnL49w2RQ0O709PT8d4gofPJJAR8DRV+UOPd9atSe0vH
+	 wE9Rv2v2OaXK08nGFdNb5nTuuIo/PgO6uQdxpHFFi02B7K/97L+lQTE4tXqbjwbY7T89v
+	 QNtklIDqOS5oA/RyIPW5EikfdZwmWL7ZlXOo6cWV+ixwpXPAPRDnL1+tr0oZ4woykbRJr
+	 jABwGxtqRa906QWSKRMOlyXOddjhnXi+4aa0Z0Mq2zK7VMC9tqgZofe2za/Z8GTLB5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438631;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/vcIbl8rxNkFsXqEziMI+LeBKlvJH7oc8alOIKjrk74=;
-	b=5RltMe4sDUtTWBJiT3zDNbJ+C+8mb6/RStI5nlc54QMFEdKzKLYiGpSmGyfOERLofHYq
-	 GReJwRzrj/VMQPW3Z96puxIN493iEH1RKP+SMKGxzweuwqqbtPPqpFSyWcwS+4kFvH1OM
-	 +2Z/9m3Tua6eS0AHf+HcPb3yKSgjC/CsXtF7/I+OZ1x/lE5Lbcf09dAj0RdJ3xGH4mwYQ
-	 JsIN7l2f2eI+GqHjLTRAtkJ+SeM2jo/Zq4DdR/gsXhrgkNTRi4ZkwYk5yGdaXiDbE5oTf
-	 WkdqCUo6sGb7uCK/cclmt4Y1QojjfOG/WLp9d6n+kJIWIC812W+2Umj4JxhQla8NKNA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qJKIpg6sAHvl+SBTXEc9zp5nnYREkdg2wPo/IS7rMZ0=;
+	b=iDApKxRRKseRlkdCE0Kg2wjsYFz3GBDXeg8LZgts2NgVwV9weMEmQp+xfODKSCQmFKk/
+	 DJe5u+mnN97O+PpL8TaeSy4/m0csGGDWc6oqHnhzfhA2/gci4D5hdLmQ5CQ6h3XaEG4Ow
+	 JYAqJpNDAD6ATbvMoZ1kQMbUvlTWcE1CUaH8pUH0bd5yhN40uXYa/lgoSmIyHbkhU12Kr
+	 iFfudYs1X514TlMuu7LiE6nkLb40GqrL7hVesbvT6i48XNjjmG0lMsi1QGTTiQBN0/FSM
+	 2bSNPbkeeDwrl/TawoHgLEjsVImQ8VdhkFCUEPfkDS9xw+nTnoDkTP2990u83udaYeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YU58Cq22;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ry5vTCS6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19511606A321;
-	Wed, 16 Dec 2026 16:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BB0606A31D;
+	Wed, 16 Dec 2026 16:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YU58Cq22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ABF01F00936;
-	Wed, 16 Dec 2026 16:30:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ry5vTCS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575CF1F00936;
+	Wed, 16 Dec 2026 16:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438627;
-	bh=/vcIbl8rxNkFsXqEziMI+LeBKlvJH7oc8alOIKjrk74=;
+	s=korg; t=1797438630;
+	bh=qJKIpg6sAHvl+SBTXEc9zp5nnYREkdg2wPo/IS7rMZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YU58Cq22jnenvP9iL++R9l1BBtCQLym1/WwU1nYjPL+MonyqVcd8+CjUDkQ7E+IvZ
-	 MY2Z2NyOvYN8y/1b6xRMjgLtWMqIJvYANL0RpG2Qha4HxEmBa03qn9++5+wKCH+XZ/
-	 W2xEblVV9HpvjQ4pEBBObelzqZyeRGI0hSdtSZ2A=
+	b=ry5vTCS6AnxhqHEHhIjyN71hg22RKSEIc9eoLCf+odpATRq9bD2/wJW9vNh9zYrZu
+	 rvsiukth5ZFAqWlI4UMh1htE8g6LduBdfwgQUTePl2ym8UDRZRaKWXOO/dIbS5tWbf
+	 7ou55u9iAGzAkVRa++bRQMIAEJRo+s5bGUi0ig+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vincent Jardin <vjardin@free.fr>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>,
 	Ido Schimmel <idosch@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 410/986] ipv6: check the scope of the best source address candidate in a VRF
-Date: Wed, 16 Dec 2026 15:44:29 +0100
-Message-ID: <20261216145338.983858783@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 411/986] ipv6: Do not insert a route whose nexthop device left the netns
+Date: Wed, 16 Dec 2026 15:44:30 +0100
+Message-ID: <20261216145339.005546280@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,89 +64,102 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Vincent Jardin <vjardin@free.fr>
+From: Ido Schimmel <idosch@nvidia.com>
 
-commit b026cc5ce2f1049486fd4a12b97311e65c51cdf8 upstream.
+commit 542ad8622023155ced4f0b57d24226563a89d405 upstream.
 
-When a packet is sent through a device of a VRF, ipv6_dev_get_saddr()
-first checks the addresses of that device and of the VRF device.
-It stops there when the best of them has a scope that fits the
-destination.
+Since commit 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in
+inet6_rtm_newroute()."), nothing prevents the nexthop device of a route
+from being moved to another netns between the time the device is looked
+up and the time the route is inserted into the FIB. If the route is
+inserted after __dev_change_net_namespace() flushed the routes using the
+device from the old netns, the route is left in the old netns pointing
+to a device in another netns.
 
-Since the commit abb9a68d2c64 ("ipv6: take care of scope when
-choosing the src addr"), that is what the scopedist of the best
-candidate is tested for.
+Such a route is never flushed, so the device reference is leaked and
+the route's cached dsts can be used after the device's netns is freed.
+An unprivileged user can trigger a use-after-free of the freed netns
+from its own network namespace [1].
 
-scopedist is only written when the rule scope compares 2 candidates.
-With a single candidate, the rules stop at the first one, which only
-tells that there was no candidate yet, then scopedist is read without
-having been written.
+Fix by checking under the table lock that the nexthop device is still
+listed in the netns before inserting the route. The device is unlisted
+before the routes are flushed and both the flush and the insertion take
+the table lock, so either the insertion sees the device as unlisted or
+the flush sees the route. Checking dev_net(dev) is not enough as it is
+only updated after the routes are flushed.
 
-It is 0 with CONFIG_INIT_STACK_ALL_ZERO, which passes the test:
-a device that only has an IPv6 link-local address sends to
-global destinations with that link-local address,
-although another device of the VRF has a global address.
+Do the check in fib6_add() so that it covers all the RTNL-less callers:
+RTM_NEWROUTE (single path and multipath), SIOCADDRT and anycast joins.
+fib6_add() is called with BH disabled, so dev_get_by_index_rcu() can be
+used without rcu_read_lock().
 
-  # ip link add site2 type vrf table 30
-  # ip link set site2 up
-  # ip link add dummy0 type dummy
-  # ip link set dummy0 master site2 up
-  # ip addr add fd00:91::1/64 dev dummy0 nodad
-  # ip link add dummy1 type dummy
-  # ip link set dummy1 master site2 up
-  # ip -6 route add fd00:93::/64 vrf site2 dev dummy1
-  # ip -6 route get fd00:93::1 vrf site2
-  fd00:93::1 dev dummy1 table 30 src fe80::5cb7:13ff:fe96:87ac metric 1024 pref medium
+[1]
+BUG: KASAN: slab-use-after-free in xfrm_lookup_with_ifid (net/xfrm/xfrm_policy.c:3189)
+Read of size 2 at addr ffff88811665af40 by task ip6rt_netns_uaf/155
 
-When the scope rule does run, scopedist is negative, whether the scope
-fits or not: the test fails, and the other devices of the VRF are
-checked too. One of their addresses can then win on a later rule,
-the longest matching prefix for instance, over the address of the VRF
-device, which the first lookup is meant to prefer.
+CPU: 0 UID: 1000 PID: 155 Comm: ip6rt_netns_uaf [...]
+Call Trace:
+ <TASK>
+ kasan_report (mm/kasan/report.c:595)
+ xfrm_lookup_with_ifid (net/xfrm/xfrm_policy.c:3189)
+ xfrm_lookup_route (net/xfrm/xfrm_policy.c:3355)
+ ip6_dst_lookup_flow (net/ipv6/ip6_output.c:1299)
+ udpv6_sendmsg (net/ipv6/udp.c:1705)
+ __sys_sendto (net/socket.c:2283)
+ [...]
 
-So let's compare the scope of the best candidate with the scope of the
-destination instead.
+Allocated by task 155:
+ copy_net_ns (net/core/net_namespace.c:571)
+ create_new_namespaces (kernel/nsproxy.c:132)
+ unshare_nsproxy_namespaces (kernel/nsproxy.c:234)
+ ksys_unshare (kernel/fork.c:3321)
+ [...]
 
-This issue was found for a development of a UDP tunnel device with
-IPv6 addresses in a VRF selecting an IPv6 link-local source
-address for a global destination: then it was confirmed with the
-fib_tests.sh case of the next commit, whose first two checks fail without
-this fix on a CONFIG_INIT_STACK_ALL_ZERO=y kernel.
+Freed by task 59:
+ cleanup_net (net/core/net_namespace.c:722)
+ process_one_work (kernel/workqueue.c:3497)
+ worker_thread (kernel/workqueue.c:3580)
+ [...]
 
-Fixes: abb9a68d2c64 ("ipv6: take care of scope when choosing the src addr")
+The buggy address belongs to the object at ffff88811665a240
+ which belongs to the cache net_namespace of size 8320
+
+Fixes: 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in inet6_rtm_newroute().")
+Fixes: eb1ac9ff6c4a ("ipv6: anycast: Don't hold RTNL for IPV6_JOIN_ANYCAST.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20261123-for-upstream-ipv6-vrf-saddr-scope-v1-v1-1-f667ab150ade@free.fr
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
+Signed-off-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261207160121.679151-1-idosch@nvidia.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/addrconf.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/ipv6/ip6_fib.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/net/ipv6/addrconf.c
-+++ b/net/ipv6/addrconf.c
-@@ -1899,8 +1899,10 @@ int ipv6_dev_get_saddr(struct net *net,
- 							    master, &dst,
- 							    scores, hiscore_idx);
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -1476,6 +1476,13 @@ int fib6_add(struct fib6_node *root, str
+ 	if (!allow_create && !replace_required)
+ 		pr_warn("RTM_NEWROUTE with no NLM_F_CREATE or NLM_F_REPLACE\n");
  
--			if (scores[hiscore_idx].ifa &&
--			    scores[hiscore_idx].scopedist >= 0)
-+			hiscore = &scores[hiscore_idx];
-+			if (hiscore->ifa &&
-+			    __ipv6_addr_src_scope(hiscore->addr_type) >=
-+			    dst.scope)
- 				goto out;
- 		}
- 
++	if (!rt->nh &&
++	    dev_get_by_index_rcu(info->nl_net, rt->fib6_nh->fib_nh_oif) !=
++	    rt->fib6_nh->fib_nh_dev) {
++		NL_SET_ERR_MSG(extack, "Nexthop device has been removed");
++		return -ENODEV;
++	}
++
+ 	fn = fib6_add_1(info->nl_net, table, root,
+ 			&rt->fib6_dst.addr, rt->fib6_dst.plen,
+ 			offsetof(struct fib6_info, fib6_dst), allow_create,
 
 
