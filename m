@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439404;
-	b=0/Fdmlwbgxe8iJIkFH+nyKvBAeksuSUG5vVDG5u4TBa+9E05IcEKmhDW++a1Rq3S2LGR
-	 4YengGw1GLFZ45ymAO6Mp6gxvA+bIojPmWuI6ngcPtYheGK26KVICykHD+Qs/0TTycL3K
-	 3YNEyali1gGMdaLe1xDm5PkHuMIa3z5JC7NxiPoTPruy8C2oWQ7Bv7EVGS/i89/cT0fkP
-	 pDuktmE6BN7sLzKjFBkxyh/bnnoimWrR53KaVoMZ3ZhEpLbwYGERJgobRGeBSkUOw5BxU
-	 9waNrDIsH3Kpx3vbYRmAjGQ6yRq3dCEG9c+Zdb0FFXOrbRCFkEXSkkQIto0Ety9E0bA==
+	t=1797439406;
+	b=KtYYMeu2mo8xbSx3YvbmHFs/jNsfer23ESFB3y5ldxrT1H2X7FFqpotYTeQu3T4fmgCn
+	 yLXQYpsQR58iubOtl47R/XGJsg/cmgefgxv9NDee0WJPj1sTJJmsqSsmIjnch95roUpQl
+	 hW1NsxfdwsDJzUTMl0kGx2LWbATmJuxSUl1ByBrOme2ByEXSchsmoqwZ5OS4Jf7gIoLuW
+	 t6w8Jw8vsOwuPUmVZ6ietjPCE7+HOgoXRDnpUheMrufaixjg4cNWRJttVIlwxGFHLEDqd
+	 +pXCU1twrms0AJBQSm8oBQ7u199rCkqr4kZKXqn15cJkxLZL6We8yOzUNYicob65fDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h1uDo1YAmS+pkirT3i+tc7Z1AgXAvT/pumyh8n/IK9M=;
-	b=V1uddeiAEXIun1btE1ACWDykY14ViZJ8LfJpfaAJ4DRJ1Ni703Qke0q+S3jcdwPZHK0T
-	 SRgVtOmjnTFAtfLFRwEbqxJ+JZgT0AAzUrBOfV4DZeCQLfd9eGmf4Tq9qnUMAbVd6jlsP
-	 bBg3GdSpahKxKcU94OAOkRuhm/wKQB3EzFQSrMc07d/+YddStqlO4AjmO7QTmbzZ1/9UH
-	 xDFIMMCmSRbS8Bm4Dv344hgNsbRijffQyv1EapHK1YfKY6bYtBQnjDBn18PWg1eVJD9d5
-	 DiNpWvsBm7R5dfxzGqrZTPTqo3puAtWhIG+vgoQYeMNh1uOrN+IvenWt33J9N51AUrw==
+	bh=RJP0WXtXoH9SzDe6VGLxyohGlJMnX1+n/ZX7f0YJjnY=;
+	b=RVvW/rNQEuVuHOFhRYnlMWaAgacy4Cg2ZbLrgJW5r9OB8xvXUPcgmAj0/RHEWroO7gQM
+	 0CvuSNwNEyoGLltrTSJPGq9Pgv/ICFJniiF2KZGZkgokCr3a7ApwaACP50t0Ujbi2qsHH
+	 89ydQukz1UeUOAkM38/xhXgntzzsn0Tyly41rz1nFMX1TQyrgvhBWNH0yyMiH4sSyxgJN
+	 aygBaTXNsk4zXbaIo4qFK2qcHy5HTpu/6qmWnyTK3k0AxI1aF04AF3eR65Mtl9k69KyB5
+	 7fxFGAfb9PNAq7UAZ4EkYPNTYXPrkrBtGOjkuzFDvg6AlYYcrCGNb03djfYxAIpHu9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vo4AR6YV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fa0B49KN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0451A606A31D;
-	Wed, 16 Dec 2026 16:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F11606A321;
+	Wed, 16 Dec 2026 16:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vo4AR6YV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58D0C1F00936;
-	Wed, 16 Dec 2026 16:43:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fa0B49KN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B4D1F01562;
+	Wed, 16 Dec 2026 16:43:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439403;
-	bh=h1uDo1YAmS+pkirT3i+tc7Z1AgXAvT/pumyh8n/IK9M=;
+	s=korg; t=1797439406;
+	bh=RJP0WXtXoH9SzDe6VGLxyohGlJMnX1+n/ZX7f0YJjnY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vo4AR6YV5TeVzDkG1J3kNYicteDYbwuVeFrTo9nPtA7xpzG112xDjvNde8gCIwiXM
-	 AxfB8vQ76LLJXfkCaDuTz1ypx6OpAXrs5S+iXkJwA1NID1C8k5zCnt6Pr4/ahkfX5w
-	 ddAickJq7uzrlmcpZ/9TfgwWu9q1p0owUUZ8YAzQ=
+	b=fa0B49KNFFSlASkGvPDcVoW2hm3EfBq3GOEbndIajvA0ZOvfD+exe8qC6zKY5FJk+
+	 mO9NElXGhtcsEyxeiDzmWxQT3Sn/MWtXPkk1t/U7GazJClcGkSsXhwbBpYVppC2dKW
+	 jrkzUjqlYSLwTRNjQcftmpanQsqHxlEQI7vJ9zQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	TencentOS Corvus AI <corvus@tencent.com>,
-	Lin Jiapeng <jiapenglin@tencent.com>,
-	Xin Long <lucien.xin@gmail.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 686/986] sctp: preserve the peer transport during INIT error cleanup
-Date: Wed, 16 Dec 2026 15:49:05 +0100
-Message-ID: <20261216145345.350463613@linuxfoundation.org>
+Subject: [PATCH 6.18 687/986] seg6: check segments_left in the pulled SRH to fix an out-of-bounds read
+Date: Wed, 16 Dec 2026 15:49:06 +0100
+Message-ID: <20261216145345.374483724@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,59 +71,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Jiapeng <jiapenglin@tencent.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit df41f9ba1ab171d598044a353b96e5f8dfceb988 upstream.
+commit 229a3df3965f65d673a40b89433518812091eee5 upstream.
 
-sctp_process_init() removes non-ACTIVE peer transports when INIT processing
-fails. The transport matching peer_addr may itself be UNCONFIRMED, because
-sctp_assoc_add_peer() only promotes an existing UNKNOWN transport to
-ACTIVE.
+get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
+to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
+reads the field where the packet data is, which can be a page
+fragment. seg6_get_srh() then pulls the header into the linear area,
+and nothing checks the field in that copy.
 
-If no ACTIVE transport remains, the cleanup can remove the last transport.
-sctp_assoc_rm_peer() then interprets the empty list head as a transport and
-passes the invalid replacement to sctp_assoc_set_primary(). KASAN reports a
-null-ptr-deref in sctp_ulpevent_notify_peer_addr_change() through
-sctp_assoc_rm_peer() and sctp_process_init().
+A sender that can still write to the fragment, as with an AF_PACKET TX
+ring, can change the field from 1 to 0 between the two reads.
+advance_nextseg() then decrements it to 255 and copies
+srh->segments[255] into the IPv6 destination address, an out-of-bounds
+read 4088 bytes past the start of the SRH:
 
-Keep the transport matching peer_addr while removing the other non-ACTIVE
-transports. This preserves a valid replacement path without retaining an
-arbitrary UNCONFIRMED address from failed INIT processing. On a live
-COOKIE_WAIT association, T1-init remains armed and can continue using the
-retained transport until association teardown. Successful INIT processing
-is unchanged.
+  BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
+  Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
 
-Fixes: add52379dde2 ("sctp: Fix oops when INIT-ACK indicates that peer doesn't support AUTH")
+An unprivileged user can trigger this from a user and network
+namespace, with a seg6local End route and a TX ring on loopback. The
+16 bytes are returned in the ICMPv6 error sent for the new destination
+address: a kernel heap memory disclosure.
+
+get_and_validate_srh() used to check the pulled header. Commit
+fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
+0") replaced that check with the lookup flag.
+
+Fix this by checking segments_left in the pulled header again. The
+other SRH fields are already validated there, by seg6_validate_srh().
+A header that the lookup skips is still skipped, so a packet with a
+second SRH is handled as before.
+
+Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
 Cc: stable@vger.kernel.org
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Link: https://lore.kernel.org/netdev/20261112092114.12458-1-ljp1205831794@gmail.com/
-Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20261124022107.32283-1-ljp1205831794@gmail.com
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Link: https://patch.msgid.link/20261202063404.6809-1-juanagusnicco@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/sm_make_chunk.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ net/ipv6/seg6_local.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -2525,10 +2525,14 @@ int sctp_process_init(struct sctp_associ
- 	return 1;
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -235,6 +235,13 @@ static struct ipv6_sr_hdr *get_and_valid
+ 	if (!srh)
+ 		return NULL;
  
- clean_up:
--	/* Release the transport structures. */
-+	/*
-+	 * Release non-ACTIVE transports except the one for peer_addr.
-+	 * Keep it so sctp_assoc_rm_peer() always has a replacement path.
++	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
++	 * possibly in a page fragment that the sender can still write to.
++	 * Check it again now that the SRH is in the linear area.
 +	 */
- 	list_for_each_safe(pos, temp, &asoc->peer.transport_addr_list) {
- 		transport = list_entry(pos, struct sctp_transport, transports);
--		if (transport->state != SCTP_ACTIVE)
-+		if (transport->state != SCTP_ACTIVE &&
-+		    !sctp_cmp_addr_exact(&transport->ipaddr, peer_addr))
- 			sctp_assoc_rm_peer(asoc, transport);
- 	}
- 
++	if (srh->segments_left == 0)
++		return NULL;
++
+ #ifdef CONFIG_IPV6_SEG6_HMAC
+ 	if (!seg6_hmac_validate_skb(skb, srh))
+ 		return NULL;
 
 
