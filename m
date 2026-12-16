@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433867;
-	b=wdmRtELwuybJKWsqzwEgQYykFfY5br4yaFtsMvONIi1fmImxLo07XhLMN8oX0HgfEIC6
-	 7GGV9pma8a55WWijg5cJXVpKPWW34e8vHFeIMrNKK4a4r/xycn8MR1oXJdq3fyrz4TqNH
-	 lLy9CMlr8KeJn84UvbiFsKuZg68fxWCVg1Q8dqLq68poW6SCzFW0ulXZlkcLMUMLGtr7R
-	 qGQnsDyEsBEsx+Ev5p/zePgt5eGfGu4xgTk5byF9yOuJLAqXh1S5Ax3EaE+/u1Emwocva
-	 scJqYPVtDLKT+5BwTILYzzODA3TpbFFmtO3R82CcRIiXVdMVfKif6d1Zipu47cr7RfA==
+	t=1797433870;
+	b=GuCajzWVwYtG/Go+gVZjLLJvOWiRkk7Nwadu8KX9A2P2qwSAjz8O/Rjd/QkeJINdR8kn
+	 Zx1NR26SIHfDNi1F44qhcrJr4IytsbxBge+2oGxmr7Yfjjhh+hMj34bDvyaOltbgXa59+
+	 bly/LsJoDqYJ0OenVOk4kTOufQpsgIfysArI0SG2AnjSGXI5pT4mS+8fuPKlfzJMvF61J
+	 mBDfm4uaHwnm+IUMuElbwXiiXYhCNoV0eSXzWIJGHD0bkMVzKFWfg/VmMYMTBINXm7MEQ
+	 044PSqepDQ+ZaCQNPyPOHoEiCZv4e31ygafXqZ+pBtG8QlUsgrIfbY4Gn7IMa8gYmcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433870;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gb5xmzBNGGn9A3DDlJDx1a9cZUIEDKvyksgavNjtvZc=;
-	b=KDlmvlMscW7rCP0awu6XtbWLLmheRmWRfs5To8j+FqiRtH0YOeX08vNP+LG+xBpj9sSd
-	 d4cgPCZNZ4fLOfOehS87baXTQG587g9UqoEUYZk47nnL4gXw6OTwx6y062vbIW9f9taxR
-	 O6j6fw+Ph//oNuN6WP0RZ3aDT8Q44O/Auvbr4eLB6pjsXx8LVeLw9olcPsXtD0PeViWy2
-	 qdtr8NdTYU5jYBtvveLQiztWL9QPI3bYrigH3GwRseXsGjTwKBOrp1KE7MFr8Hi/IV9BC
-	 5R3QxjB2XlF56GejvcqyT3lDtWtH0JfO9Pa2Zx1P3fhoDWuEMIL8SE47SK42eHLJcMw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IVxIrx7I0AKO4j4taSuYUKdZqUO/v1nnbQd9tT/YGr0=;
+	b=Q2XY5x/9nrcwjc6T6gxgh/RZzc2jDKDHo8eN3W1Y6T5Eh1ri2u89LpqpANpL90y3qi8Z
+	 poIabPi0Lv/OlsWHZ7S4GKdKndLCjgQvFoz3tjbe8lyCokyIGLB/L3e7qQMqIAtLoPvRk
+	 Hvbgqec+uACI46Eh8/JVnLuDIER756oVOBWa28Ywsie15FmC08B6WowSsuEQ5M6DmuNpY
+	 TSLTaAQZBNzYYfCQnaY8r/I+nSStMn6h7B+PUlTJ4KGVvpRJclsrDHXVgDBaJT2G2XX1w
+	 mZ3R7RsDb6BC8z9pG4QKVOqLFVrLKd94nB1wvU+o0XEbfvAQWMo5bK9blB0TKCJv5Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZMgxO9h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T4kZGu9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63D2606A327;
-	Wed, 16 Dec 2026 15:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD5606A31D;
+	Wed, 16 Dec 2026 15:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZMgxO9h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDCD1F00936;
-	Wed, 16 Dec 2026 15:11:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T4kZGu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4AF1F01565;
+	Wed, 16 Dec 2026 15:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433867;
-	bh=gb5xmzBNGGn9A3DDlJDx1a9cZUIEDKvyksgavNjtvZc=;
+	s=korg; t=1797433870;
+	bh=IVxIrx7I0AKO4j4taSuYUKdZqUO/v1nnbQd9tT/YGr0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vZMgxO9hWdNXqq9lN+CYkr5A/Ila8VD+mqZzz7wlTmkObzF0anLPhJHAOX/nwz+4b
-	 u9j/GuU0SiJT9+zWvIwShMV9+JEsNrK+5D0frbWK1GU+GLSV40vRwYfjY/cRb7zgDp
-	 Rr5X8GyUj6+q956tb7UZcT7vlSz33jCcqtdlmsBw=
+	b=1T4kZGu9x00s5j61tVfle4swJ6dus+U+P7ZO4MVl9fPxP52tEFrFGPYQjzzhXPuMt
+	 E0S2GEPxcjxdLSwP2/k6wF7Q8lpZZZpALspMBPCBaiBi0VPrjIIUTmJ/NQYcI3IpJJ
+	 wg/PNevyYlCnjkyBw50kMQJWBd8IWzgHhUfKlU2Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matthew Brost <matthew.brost@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Arvind Yadav <arvind.yadav@intel.com>,
-	Tejas Upadhyay <tejas.upadhyay@intel.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Jiawen Liu <1298662399@qq.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0349/1124] drm/xe/irq: Always free requested IRQs on uninstall
-Date: Wed, 16 Dec 2026 15:41:30 +0100
-Message-ID: <20261216145351.173492362@linuxfoundation.org>
+Subject: [PATCH 7.3 0350/1124] gpio: omap: handle debounce clock preparation failure
+Date: Wed, 16 Dec 2026 15:41:31 +0100
+Message-ID: <20261216145351.198956286@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,59 +65,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arvind Yadav <arvind.yadav@intel.com>
+From: Jiawen Liu <1298662399@qq.com>
 
-[ Upstream commit 388cdd4571edff6942e7c794540b347b4c04ec2c ]
+[ Upstream commit 9df982f1f283d2f2a9aad764dff92e36ed764e16 ]
 
-xe_irq_suspend() clears irq.enabled after disabling and synchronizing the
-interrupts. irq_uninstall() currently returns when that flag is clear, so
-a suspended device can skip free_irq() during teardown.
+omap_gpio_probe() ignores the return value of clk_prepare() for the
+debounce clock. If preparation fails, the driver still treats debounce as
+available and may use or unprepare a clock that was not prepared.
 
-The managed uninstall action is registered only after the IRQ request
-succeeds. Reset the interrupt registers only when interrupts are still
-enabled, but always free the requested IRQs.
+Use devm_clk_get_prepared() and disable debounce if the clock cannot be
+obtained or prepared. This keeps the existing behavior for clock lookup
+failures. Remove both manual clk_unprepare() calls because the managed
+clock is released on probe failure and device removal.
 
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Arvind Yadav <arvind.yadav@intel.com>
-Link: https://patch.msgid.link/20261020040211.496778-1-arvind.yadav@intel.com
-Signed-off-by: Tejas Upadhyay <tejas.upadhyay@intel.com>
-(cherry picked from commit 54dcaa48768b6e7761692f0fa10284d6b13636d1)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Fixes: 5d9452e7c52a ("gpio: omap: fix clk_prepare/unprepare usage")
+Suggested-by: Andreas Kemnade <andreas@kemnade.info>
+Link: https://lore.kernel.org/r/tencent_B4F504456790E8BA3C4EAB80F4BFB6954E08@qq.com
+Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2412.2/00414.html
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Tested-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/tencent_D8A4B6EE90931660EB6F586543FD58110E06@qq.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_irq.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-omap.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_irq.c b/drivers/gpu/drm/xe/xe_irq.c
-index b394c8edf89c9..f3964c6eca17c 100644
---- a/drivers/gpu/drm/xe/xe_irq.c
-+++ b/drivers/gpu/drm/xe/xe_irq.c
-@@ -786,10 +786,8 @@ static void irq_uninstall(void *arg)
- {
- 	struct xe_device *xe = arg;
+diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
+index 98a88dfda1954..f646b8513db50 100644
+--- a/drivers/gpio/gpio-omap.c
++++ b/drivers/gpio/gpio-omap.c
+@@ -1458,13 +1458,11 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	}
  
--	if (!atomic_xchg(&xe->irq.enabled, 0))
--		return;
--
--	xe_irq_reset(xe);
-+	if (atomic_xchg(&xe->irq.enabled, 0))
-+		xe_irq_reset(xe);
+ 	if (bank->dbck_flag) {
+-		bank->dbck = devm_clk_get(dev, "dbclk");
++		bank->dbck = devm_clk_get_prepared(dev, "dbclk");
+ 		if (IS_ERR(bank->dbck)) {
+ 			dev_err(dev,
+-				"Could not get gpio dbck. Disable debounce\n");
++				"Could not get or prepare gpio dbck. Disable debounce\n");
+ 			bank->dbck_flag = false;
+-		} else {
+-			clk_prepare(bank->dbck);
+ 		}
+ 	}
  
- 	if (xe_device_has_msix(xe))
- 		xe_irq_msix_free(xe);
+@@ -1488,8 +1486,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		pm_runtime_put_sync(dev);
+ 		pm_runtime_disable(dev);
+-		if (bank->dbck_flag)
+-			clk_unprepare(bank->dbck);
+ 		return ret;
+ 	}
+ 
+@@ -1510,8 +1506,6 @@ static void omap_gpio_remove(struct platform_device *pdev)
+ 	cpu_pm_unregister_notifier(&bank->nb);
+ 	gpiochip_remove(&bank->chip);
+ 	pm_runtime_disable(&pdev->dev);
+-	if (bank->dbck_flag)
+-		clk_unprepare(bank->dbck);
+ }
+ 
+ static int omap_gpio_runtime_suspend(struct device *dev)
 -- 
 2.53.0
 
