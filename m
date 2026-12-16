@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442690;
-	b=uJNDM0GKxcafneJMRvfKSJeGhWCfGEQATD4SEMCI9tHjvDmDFwoopOD49FMXTaOtq5lg
-	 EsKgwBUeJERmc/u86cKp8druSmzfQwBip6ALwBJ63l887QXnSpmD+inLQqQH0rHPh/1Me
-	 AJPm8ILU6GgKZrytOW+orHYNpjgKIDscxV2VUYAYPGGHyLDN9j6Fxynnyo9Ik7m+FczCP
-	 ugK2CM7qNLDx/kOPjCjYTfwWmL3bdZwLqs5kP0LnyxCHeUVFH03guBhiPOGennQNp2lzh
-	 X1aIHwO4DRPb9G/38w4MMgEuXuTXEtApE07BVwODAIy+t4fPNagX+KIW/5KvW2eKSfw==
+	t=1797442693;
+	b=nNO5N45US8Tvif60cEZ5u1BfbqIdXA1pvwXylR+rHiCfHXSxSfY9jUtIi5Kq3s/L8XwA
+	 PyR9hrYb2xPpIzNrjyM3nCjXe4d5jX76j+z35OT/ClL3XndOpPYK9boHIhA9kRknTE5DD
+	 JNSZr45ZKwAATQhhuNQMZq0VggIyqi75TCsb96uLdSQh8s7XkkOSDVHRh02A60/BzThMh
+	 MjYSQWQxGEWk/FzsgpPozRJv+EegPQDh0bNSAlPjBZPAfg44NsNAzOMOacZNgZ+E0tBLT
+	 HtA/pRALqolZnDwdVbZzl+xzkv+Zrz5DFUJTYrOA9CU962VqGUcYjWOGoanKSgpA1GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442693;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=I/Xmq8MR0z78+gAOxEXqHs4IKCum8xTciC+5qaoLlFA=;
-	b=VcVVE1d3PtNsNHMraOdQWR0hoCBi3478xwnsXlDaczffp21KOEWiI9qLMuP3VJ2GN514
-	 c/J1lxMENIEf8/ZVOHGAbffKMunDrtBAFKiao/Thn7/yvSyvBo6ts9KY/32VE0v8dGD2o
-	 ePN+xejqYWEnj8gbSrBlax+YQxrxoywjmIeAYPunggg+hsCHX8yAXHJ6/1Ka9u6LVDiMt
-	 M1kObTdmyb+r+4iRov9vUSxzFFZsoh+6zc0qQRMjFABnHS+cYS31ZGCiQRH8KxXtItwUG
-	 uAvEX8D95srZcFG33UF8tEdqoe/3zilfrb69nAmlxVRs9iz78dqXK0mSmT/0MLP9E3A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1YH60VIQjgSbv0w2ETwXK/oEZwnyUCjQpcxiB3zayR8=;
+	b=WezFqhl1VSNgLG8alaBDWR0SezYjyRIXVj3rwavjKnBCqlwc0CK9DJB0P+YrbqIfg9yx
+	 eTtNEL+e4r1pQplKGJg0AitwXGmZlYMvvXgjkyVaw85ocd3ZcEnQgis+gDVym5RyYA3Jw
+	 WNGUaElxVLisbyYwAuxIh2EtaqiTb8fBqt47WAEsrYM1CvlzN3L8VgRWbSJ8QpF6oSOHZ
+	 YspLpDYVRRWpOl2Mjq/hgtMHfOy9/fhITyNx5epvxZEK92dIyPGxeJn+aB8XCBss75p7c
+	 8cVO9V0XsnBn8HmGUVzOB1jzWQlsK7ibqOt+lyxPBBeQBkHKSPa66ZfuCCT40zLmTIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pxde8y15;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bd87393x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDE6606A31D;
-	Wed, 16 Dec 2026 17:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE54606A31D;
+	Wed, 16 Dec 2026 17:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pxde8y15
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEF31F00936;
-	Wed, 16 Dec 2026 17:38:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bd87393x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E153A1F00936;
+	Wed, 16 Dec 2026 17:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442690;
-	bh=I/Xmq8MR0z78+gAOxEXqHs4IKCum8xTciC+5qaoLlFA=;
+	s=korg; t=1797442693;
+	bh=1YH60VIQjgSbv0w2ETwXK/oEZwnyUCjQpcxiB3zayR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pxde8y15lq1fcw2tp4rBr33Nz/u4FmLT6Eo4wMj6y+N/J1QWtLxDM+Gs0VTJ1Wnmt
-	 TtYrwL1uH3bJhLkkhoQvELlgv459cqGtLKXpENNSYZ1tGGNZQC0QkV0rIfyTH5FR++
-	 xCEkxP/P/iAFEdTUGvAJOQnjffPcmfGjO0Fjeoow=
+	b=bd87393x+iHQ1msj4yrklWWZBOsska4NfGSaSj8a0yNvswsIwRYSEnl7biM8Osg7r
+	 JvstjTg4e7rzIsDUqM0pksa8CoiUXaFmqcgGSLkf5aO+8vAiet8rE2LV1oOZlFjZLf
+	 3jr1NQ5ZULv+zsa5D32CAih+QpRD7w3P72lminUo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sungwoo Kim <iam@sung-woo.kim>,
-	Takashi Iwai <tiwai@suse.de>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>,
+	=?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 127/631] ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
-Date: Wed, 16 Dec 2026 15:45:03 +0100
-Message-ID: <20261216145257.469852207@linuxfoundation.org>
+Subject: [PATCH 6.6 128/631] drm/stm: select REGMAP_MMIO
+Date: Wed, 16 Dec 2026 15:45:04 +0100
+Message-ID: <20261216145257.526292213@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -62,62 +63,51 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Sungwoo Kim <iam@sung-woo.kim>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit e93088bd28c79c86290ea1c6e8460cf67aa09001 ]
+[ Upstream commit 35501a67cc2390291ecff8f0e5cfbbd9010720a8 ]
 
-Fix two incorrect fixup definitions in alc269_fixups[].
+ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+DRM_STM does not select REGMAP_MMIO. The driver can therefore be
+enabled without the required register-transport implementation and
+fail to build.
 
-The pin configuration table is missing a zero-initialized terminating
-entry, which can cause the pin fixup handler to read beyond the end
-of the array.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Additionally, ALC236_FIXUP_DELL_DUAL_CODECS incorrectly specifies
-HDA_FIXUP_PINS instead of HDA_FIXUP_FUNC while providing a function
-pointer in v.func. This causes the fixup handler to interpret the
-function pointer as a pin configuration table.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Add the missing terminating entry and correct the fixup type.
-
-Fixes: 35fdc6e1c160 ("ALSA: hda/realtek: Add subwoofer quirk for Acer Predator G9-593")
-Fixes: a4517c4f3423 ("ALSA: hda/realtek: Apply dual codec fixup for Dell Latitude laptops")
-Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
-Link: https://patch.msgid.link/20261208222448.2933219-1-iam@sung-woo.kim
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Link: https://patch.msgid.link/20261130130601.79220-1-hppiscas@163.com
+Signed-off-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/stm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index ab8b6f424eacd..fb7747cfdfdc1 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -9008,7 +9008,8 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
- 			{ 0x17, 0x90170151 }, /* use as internal speaker (LFE) */
--			{ 0x1b, 0x90170152 } /* use as internal speaker (back) */
-+			{ 0x1b, 0x90170152 }, /* use as internal speaker (back) */
-+			{ }
- 		}
- 	},
- 	[ALC299_FIXUP_PREDATOR_SPK] = {
-@@ -9935,7 +9936,7 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE,
- 	},
- 	[ALC236_FIXUP_DELL_DUAL_CODECS] = {
--		.type = HDA_FIXUP_PINS,
-+		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc1220_fixup_gb_dual_codecs,
- 		.chained = true,
- 		.chain_id = ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
+diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
+index fa49cde43bb29..3592174e33ba2 100644
+--- a/drivers/gpu/drm/stm/Kconfig
++++ b/drivers/gpu/drm/stm/Kconfig
+@@ -7,6 +7,7 @@ config DRM_STM
+ 	select DRM_PANEL_BRIDGE
+ 	select VIDEOMODE_HELPERS
+ 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
++	select REGMAP_MMIO
+ 
+ 	help
+ 	  Enable support for the on-chip display controller on
 -- 
 2.53.0
 
