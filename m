@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435118;
-	b=Y7G5pDE40Q5PBOMN9ebQQX685nd4hWVbCKZQMpSSv8C2SXm4jwtdg1YxEFkAKF17f0Ct
-	 OA+woYwwveteAEih9eNg3bZ4pw0LdoXuqGdL7WLCHBuVDbIXsECs3Fyy+1KnBmXlg3YqY
-	 m/MAv4WwppmOc2ieV679vRIPOe5JMi1XGRV2cCuU1liZ3uSq9QHLWGLCr4puGyBY+8viy
-	 Cdx1DGbof6Um0IQ1RQM+TI0GVJeLxfc6ZWfCi/2iMnEnHNG0FX1AmdLK5uAU4Q3LftUd4
-	 FaLOsgTjl+8xRsgwKMXBwMzOXpuCcThKZddLJKZOrlaT0b9C6ECekdLNM/12AZf6uVA==
+	t=1797435120;
+	b=WRiSuG2tdfdcH1pD81NXdvjmOqbJ0sI6MY7ywWjnU3zXYL2inIbh6Gk6LDQA4tfbiAQe
+	 GrjGYc+gwsUT0q44Z1XrwB1jXaWBUTiu+Wrf61Pd0kHdCP7PsJckIF46YXZ7ALT/bCogr
+	 NZSe2GvKhj6d7lF1JF4kS1NWykBy/8++VWRB317neJXDS/DXYQhL2brr196vj9F9IvKLo
+	 pNz+8JL6JFGMbddVIZDuIeK3NI95FgN0p5LUsAhZgMKo2ZBT6nc4H8G/lQdJb4tT+aVmg
+	 MR0HwTorACBYm6gnTBrSgQZ0w7w27SrsQZr+go5UgSzs/+DmSdGRpg9YlZE4S27AT8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i0MIzC0CHm7jQjrNo9tw55oev3Ar6gqGRLkIfei14iM=;
-	b=WFoo0x4SW5SwukoHSF7PJu1e1CJ1njJfPCcrZVFVEd58fE2kALlw0dHzijX2dk9biJks
-	 7tbk6vq+3dDRduTjrdXG41mpX3OkRZFN7Ao0yJlRZ9368kMZXQgNrxd8zQ3bHUiucpE8q
-	 j3jmemrOlJ6BYiQLry7MP6XTpkWZ8pQeWLFt0ZlfLOtGdcECE8+KxP0llT/o692viaHDW
-	 5UkSUAHKXD1GkYBaRsAOKJaIB6cLCfuFtkuwQMqzReTBql3eEvdhgQioOnPAmOlrMnlr7
-	 jxgvxl1oOAixYVpm6sp/gTtoAX9a0PLWhb8LxqKWdWSWSMGWvEFXLsHi1J0zAq1PRrg==
+	bh=ePE+KD+UTrsh4HnbDYwVUs9SOor7/HAJaknafYRMU5g=;
+	b=4l3YcZzGK4O7B6G2OIC8/2zGyjFGhpBRr/RSDN6pNBdVv0BJEW5UMId1oaQ9dI2jMnSI
+	 QI2T5nrGMivifCFrHw6TQpc2NtCQZKeh8/JvEHjAERi7R8MzajY6lhFvZiHD3318ShWay
+	 c/SfMSn0LZ7FE2Kw/+2bQqawV87tMKP8cVgI/ZZvDUroI1/fWf0GMs8USw9S/nVIrD/HO
+	 owdoZBX9LD6l6yn6dBaV4vgB1z+wIqmdKHWINplcC/groimww74/ddhALGyU/L53fIqWm
+	 Z943IpLLqkgIzMvSQ1T6M4hbcctUpCBH4HvlYH+2iP7VMleAGaSFYFhm5mXBc/oa1mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wsc9ecbV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LSzb2FJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBD2606A31D;
-	Wed, 16 Dec 2026 15:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4A9B606A31D;
+	Wed, 16 Dec 2026 15:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wsc9ecbV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8BC1F00936;
-	Wed, 16 Dec 2026 15:31:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LSzb2FJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35F8A1F00936;
+	Wed, 16 Dec 2026 15:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435118;
-	bh=i0MIzC0CHm7jQjrNo9tw55oev3Ar6gqGRLkIfei14iM=;
+	s=korg; t=1797435120;
+	bh=ePE+KD+UTrsh4HnbDYwVUs9SOor7/HAJaknafYRMU5g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wsc9ecbVY0Q1363wss9gwQbdTlemn36ktuUZZLqGFZmI/qVrkdEiCl3dq/KJeIUoy
-	 oOSTnSUy30Pb8XWyPkc4vfdbr9xKb+4Bc2D/0nBQlCfHtj3w78VnxZztfyp6KcNlfG
-	 kgHZpXhnbSRrmBDsaqLgDbzuewSI16PyWi02pj60=
+	b=LSzb2FJztBVUD7KXexFp6c2XZCCMEd/nBuLn1llfCwmZ14jlCV0R9qHV/8CpbMumz
+	 WegkvIW+mbYJG9mOvgqIr7K3lfi+/Y/9+OWRbGwqzo0Nn0SjWNk8dPtZJ7/fua77dq
+	 UTo/3+vJFiRTVCBh4+DgSPuSdE38VFlQL1AjrOa8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-	Kent Gibson <warthog618@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0587/1124] gpiolib: remove the shared GPIO proxies before freeing the remaining IRQs
-Date: Wed, 16 Dec 2026 15:45:28 +0100
-Message-ID: <20261216145357.296177035@linuxfoundation.org>
+Subject: [PATCH 7.3 0588/1124] gpio: sysfs: free the chip attribute group name on unexport
+Date: Wed, 16 Dec 2026 15:45:29 +0100
+Message-ID: <20261216145357.322228222@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,59 +67,32 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-commit 1f7d535465a5568187cbdfec3beb734bfb5e5015 upstream.
+commit 5ba3a9580adaa9ad1cf7b0af497934f3d7496307 upstream.
 
-gpio_shared_proxy_to_irq() returns the parent chip's IRQ, so an edge
-request on a proxy line holds an IRQ of the parent.
+gpiod_export() allocates chip_attr_group.name but gpiod_unexport()
+never frees it, leaking it on every unexport.
 
-When the parent is removed, gpiochip_remove() frees the IRQs still
-requested on its lines before it removes the proxies in
-gpio_device_teardown_shared(). The release of a proxy line request is
-serialized only with the proxy's own removal notifier, so if
-gpiod_free_irqs() frees the IRQ between the release's irq_has_action()
-check and its free_irq(), free_irq() warns:
-
-  Trying to free already-free IRQ 22
-
-Remove the proxies first, so the character device on each proxy frees
-its IRQs before the rest are forcibly freed.
-
-Reproduced on arm64 QEMU with a shared gpio-sim line and a test delay
-before the release's free_irq(): 3 of 3 runs warned; with this change,
-none.
-
-Fixes: 1e4f6db614a3 ("gpiolib: support shared GPIOs in core subsystem code")
+Fixes: 4fa93223e03e ("gpio: sysfs: export the GPIO directory locally in the gpiochip<id> directory")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261103-gpiolib-chip-removal-v5-0-aambrozewicz@nvidia.com?part=7
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-8-aambrozewicz@nvidia.com
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Link: https://patch.msgid.link/20261130-gpio-sysfs-unexport-leak-v1-1-cbee5951fb00@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/gpio/gpiolib-sysfs.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -1461,12 +1461,12 @@ void gpiochip_remove(struct gpio_chip *g
+--- a/drivers/gpio/gpiolib-sysfs.c
++++ b/drivers/gpio/gpiolib-sysfs.c
+@@ -959,6 +959,7 @@ static void gpiod_unexport_unlocked(stru
  
- 	/*
- 	 * No new interrupts can be requested through the character device now.
--	 * Have it free the ones it holds before forcibly freeing the rest, and
--	 * both before the irqchip and its mappings go away.
-+	 * Have it free the ones it holds, also on the shared proxies, before
-+	 * forcibly freeing the rest and removing the irqchip.
- 	 */
- 	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
--	gpiochip_free_remaining_irqs(gc);
- 	gpio_device_teardown_shared(gdev);
-+	gpiochip_free_remaining_irqs(gc);
- 	gpiochip_irqchip_remove(gc);
- 	acpi_gpiochip_remove(gc);
- 	of_gpiochip_remove(gc);
+ 	sysfs_remove_groups(desc_data->parent,
+ 			    desc_data->chip_attr_groups);
++	kfree(desc_data->chip_attr_group.name);
+ 
+ 	mutex_destroy(&desc_data->mutex);
+ 	kfree(desc_data);
 
 
