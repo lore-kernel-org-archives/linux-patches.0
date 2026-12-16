@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438173;
-	b=ps78HwsMTK6Pc9WY24RkN5oUyYnKzSdwzL5DiS4UYzmuuGhqdW+cD2K1dYzcdBGmuG5z
-	 sZ0CWjoib8egvXMI1BttSjai8thknuyD0dH4Chj89EdFcQACMBi1r9/Go2ngqVy2MO8Or
-	 HaRG+aPkXYr+tdB+8zrfBaasiqg3cQ49SzXeRFkQwXEuSMUDMhcJ+/skWRSYfdq82m/Rp
-	 p0yPtUw4WZC7/2mqqCWFSzeV8hIQe+enFds+nGhfrJmVBE8n6z/Tk2PH4F9hXWjGhZbuz
-	 mcaDEXZMX0eh9Jmiy83Tgy2QMEKYdT7Gbb9wZtk5S0cMkV/aAOOaAEKaHmYxw7NYyeA==
+	t=1797438175;
+	b=3weYHGoRxBlr7++hWmBRGX2QyDp2+Y0XKgfD94IxkHV74qONH+AMqXONZJFeKNdyhf9C
+	 R53bQXW1z3Y7KIri8XqnWbceC8t/4pV6ChYc3RV02zllXS8ZzO+9vubryD2/rQSHhS9c+
+	 sVVWiCVkzkv1oLUk0YesbHWvYS++B18gPG+lnokaFbM79THDcSPHOpGLon92kI0RSDS9s
+	 Ena95IokNpBBKm6o9Ukt+dNGYb6J1+TDEG1cdeNCP7pXu+1C61BWN47mGG2yiyQze3W26
+	 FyjvzckJdVTk8+QqU5EMXa+hghHuW2t2kta1LkXx6llcyD/4EKc72ZYoK18KBDoAvUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438175;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3xRwkW+ZIIjdp14PCePWyzLQFRX5u+iTLGf9sgZ6dpY=;
-	b=21TAAp56oE8bx1H/xFfoEkfUXIG6byt2CzCjtfUHxnIw4rn0coOJSKEPt+JzxHuEx4/U
-	 iH59NOte9U+TwSg94VW/GwxMvrQwOoVCAKzHGnnaTJCIiXViQqUwQGpQ9+UQjIv0UVfRG
-	 iL6BrEu8yXIbHIlGhcyrasukvaW2lM/yt/9Ag9mUAlcKNRyS7vdTB/zrS/IHvkgw+pYbN
-	 KdBxiBu3h86LrPmLL3VjXWT5McgzwZ4SqnD7X0JoqrmBAPaoAvEcHyJlt0mIWdQbA5xkz
-	 FFe0A/KpPBbPN/jJ9fokki8LQsHyLi2xwijepF+0Z2ZmFflXv1XAsJoKkvfAkWyTvuw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=11nxmS5ST79FG6aYIRCW4jcUq5+bctzrQDmPhmEMRss=;
+	b=AC/X0yT3dcnD8o5eV+Ppptse11PonLfzzjB4Vj23lnH44nxVtqgnHzVgt6e9fFWJUXJd
+	 FPiYmG9bPfvyaHQndsKg2bzhTIVVtO66k26PJaYL6fTnyY70JGQ91UwKCjm+mKu3cMZLw
+	 R0kxVFToK6F4qnY8ug2uw35FD2urQ/dRqSeIqnGt0fcdA85V6YyIovbJhWM+Wjtofw+Te
+	 LSaqj0AgiQEz3IMMCmYBFfyCVPxWv+e7jzeVmtTsdwv8Bv6j8s5wtJMxapOdWYNbfv4VC
+	 f7Fxd7kXCpvnpVMryyXuN+xv/jn33PZDI0jsCTZEK/ijRDA708qzrRm/xativUnPbXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Za6OLRFi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zoSS7sm/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5723606A31D;
-	Wed, 16 Dec 2026 16:22:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD578606A320;
+	Wed, 16 Dec 2026 16:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Za6OLRFi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446971F01566;
-	Wed, 16 Dec 2026 16:22:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zoSS7sm/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17BB11F01562;
+	Wed, 16 Dec 2026 16:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438172;
-	bh=3xRwkW+ZIIjdp14PCePWyzLQFRX5u+iTLGf9sgZ6dpY=;
+	s=korg; t=1797438175;
+	bh=11nxmS5ST79FG6aYIRCW4jcUq5+bctzrQDmPhmEMRss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Za6OLRFi8aUQ9kYQsgii1RJPIFL/GdADluYVPIx96BcGpsG96UhWjLiNtaCEcyUfd
-	 zTnAVN4W45q8843canoqhVFbZfW65lPtWGs3QL7WXEtXpuqZgPHp3DOixtLsom0ycd
-	 boGJ5Bp1pZRtrn3In/MGm4t6NlfwNSjZiAAYiv0c=
+	b=zoSS7sm/DvjEc0JFe/fc0Wz7fRkFkSPwruCty/6Gf3igPogD//gxB5+t9JOitimn8
+	 235H8W9eVLREisWqlMhl2W/+V0arhyASLkl3NMf2e1fsQCutF1P3opn083UW0ENmfM
+	 WfWnsBCLoFG1hitmLHVsFlPTxuVmEZoITNwhliSE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Keegan Freyhof <keegan.freyhof@broadcom.com>,
-	Michael Chan <michael.chan@broadcom.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 248/986] bnxt_en: Wait for the PF in bnxt_resume()
-Date: Wed, 16 Dec 2026 15:41:47 +0100
-Message-ID: <20261216145335.355278483@linuxfoundation.org>
+Subject: [PATCH 6.18 249/986] pinctrl: scmi: map the schmitt trigger enable to its SCMI type
+Date: Wed, 16 Dec 2026 15:41:48 +0100
+Message-ID: <20261216145335.376855913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,110 +63,49 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Keegan Freyhof <keegan.freyhof@broadcom.com>
+From: Clément Le Goffic <clegoffic@baylibre.com>
 
-[ Upstream commit 5ab726ff726b76b12f0594657ca5f49ba74d3241 ]
+[ Upstream commit 5786097b380d053310ee8a63d8adc047b480bebb ]
 
-When bnxt_resume() is called on a VF with the PF running in the
-same kernel, the initial FW message may timeout if the PF has not
-been initialized.  Use the more appropriate bnxt_hwrm_poll() with
-the silent flag to suppress warning messages and loop up to 10 times
-if the error code warrants additional polling.  This initial polling
-is done without the rtnl_lock() to allow the PF running in the same
-kernel (which will also require the rtnl_lock) to finish its
-initialization.
+PIN_CONFIG_INPUT_SCHMITT_ENABLE was sent as INPUT_MODE, which drives
+the input buffer, and PIN_CONFIG_INPUT_SCHMITT, a threshold, as
+INPUT_SCHMITT, which only takes 0 or 1. Send the enable as
+INPUT_SCHMITT and refuse the threshold, the protocol has no type for
+it.
 
-This fixes a failure found in the lab when running system hibernate
-on a BCM57608 NIC with 64 VFs created.  The FW version is 238.1.59.0.
-
-bnxt_en 0000:23:08.5 eno4v5: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.5: PM: dpm_run_callback(): pci_pm_restore returns -19
-bnxt_en 0000:23:08.5: PM: failed to restore async: error -19
-bnxt_en 0000:23:08.3 eno4v3: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.4 eno4v4: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.7 eno4v7: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.3: PM: dpm_run_callback(): pci_pm_restore returns -19
-bnxt_en 0000:23:08.4: PM: dpm_run_callback(): pci_pm_restore returns -19
-
-Tested on dual-port BCM57608 with 64 VFs on each port.  The polling
-loop provides adequate margins.
-
-Fixes: f65a2044a8c9 ("bnxt_en: Add suspend/resume callbacks.")
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Keegan Freyhof <keegan.freyhof@broadcom.com>
-Signed-off-by: Michael Chan <michael.chan@broadcom.com>
-Link: https://patch.msgid.link/20261110174943.2106347-3-michael.chan@broadcom.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
+Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
+Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 37 ++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 4 deletions(-)
+ drivers/pinctrl/pinctrl-scmi.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 047483a771a82..309bb18b1ba43 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -17399,21 +17399,50 @@ static int bnxt_suspend(struct device *device)
- 	return rc;
- }
- 
-+#define BNXT_RESUME_MAX_RETRY	10
-+
- static int bnxt_resume(struct device *device)
- {
- 	struct net_device *dev = dev_get_drvdata(device);
- 	struct bnxt *bp = netdev_priv(dev);
--	int rc = 0;
-+	int i, rc;
- 
--	rtnl_lock();
--	netdev_lock(dev);
- 	rc = pci_enable_device(bp->pdev);
- 	if (rc) {
- 		netdev_err(dev, "Cannot re-enable PCI device during resume, err = %d\n",
- 			   rc);
--		goto resume_exit;
-+		return rc;
- 	}
- 	pci_set_master(bp->pdev);
-+	if (BNXT_VF(bp)) {
-+		for (i = 0; i < BNXT_RESUME_MAX_RETRY; i++) {
-+			rc = bnxt_hwrm_poll(bp);
-+			if (rc != -EAGAIN && rc != -EBUSY && rc != -ECOMM)
-+				break;
-+
-+			/* Wait briefly for -EAGAIN (FW busy), a bit longer for
-+			 * -ECOMM (PF down) to allow the PF to fully initialize.
-+			 * For -EBUSY, the message typically has timed out, so
-+			 * try again immediately.
-+			 */
-+			if (i < BNXT_RESUME_MAX_RETRY - 1) {
-+				if (rc == -EAGAIN)
-+					msleep(250);
-+				else if (rc == -ECOMM)
-+					msleep(750);
-+			}
-+		}
-+		if (rc) {
-+			netdev_err(dev,
-+				   "Firmware not responding during resume, rc = %d\n",
-+				   rc);
-+			return -ENODEV;
-+		}
-+	}
-+
-+	rtnl_lock();
-+	netdev_lock(dev);
-+
- 	if (bnxt_hwrm_ver_get(bp)) {
- 		rc = -ENODEV;
- 		goto resume_exit;
+diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
+index a98ed20ab3e70..4968379bcf3de 100644
+--- a/drivers/pinctrl/pinctrl-scmi.c
++++ b/drivers/pinctrl/pinctrl-scmi.c
+@@ -246,11 +246,8 @@ static int pinctrl_scmi_map_pinconf_type(enum pin_config_param param,
+ 	case PIN_CONFIG_INPUT_ENABLE:
+ 		*type = SCMI_PIN_INPUT_MODE;
+ 		break;
+-	case PIN_CONFIG_INPUT_SCHMITT:
+-		*type = SCMI_PIN_INPUT_SCHMITT;
+-		break;
+ 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
+-		*type = SCMI_PIN_INPUT_MODE;
++		*type = SCMI_PIN_INPUT_SCHMITT;
+ 		break;
+ 	case PIN_CONFIG_MODE_LOW_POWER:
+ 		*type = SCMI_PIN_LOW_POWER_MODE;
 -- 
 2.53.0
 
