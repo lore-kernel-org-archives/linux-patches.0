@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444939;
-	b=QDqcKyujGk65KCNiieRXsHinZcSTwzQpnUdhFxs3GyRXTSKOG4QvqxS7OEz3MkNNTOeY
-	 iQJXWGO3s8Sz99SKgNNeuW6zkbI/xBdlvcwtCCE6o7Bn3CiofZi9eSWCvaVofR2g+87TS
-	 zRS70eOkQjMSd0EtT3R3+FZPsOPioLmin5FePLHzxqBtaHsBlWO+ySzxUZIXU32HfTNrF
-	 A+rffK6edHsAX2pph3vnVVmyxzQZvLFqDe02h7111KeL5yj0jjryLLaT0a4gVLphxhLBS
-	 PtLVvMwQ8Wt3iuKSdh4bQsyspRMghd7q4YkC1mgXgoGtQ5zI+Zt800PyYqC9lTncEDA==
+	t=1797444942;
+	b=5QsJ6TGNUEZLMm/0Un5CflxdBPpWPvP6rNx52LBN9rCQw4+4z+zdYsZ3cu+6M2uCeqsh
+	 pvvoLoDTc28oMYq+F9H+LqUdJi34v0Eh+7sxTtUYkwMPXsWjmu1p7ssq8BvAaQAJIp11Z
+	 vPW1siu+ko00qxCcd6YsqF9ejCR4kiSqPAyiyb72YUSQkMTxl8vpOtAIOvCeyxGRQEqw3
+	 xT1++SmNUjCjRSgnGtsK0zAJU9GAFVo5nBsUmBxDbNX2Nvik0bkMwiullFRmMLq3YZHdn
+	 HHMBmVkL16HyYxlBlbFmVIt6ndLyf6DNAJYiTzsq1/r5A+dsksEZ871hmgoSizMUIaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444942;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w/OqUSR9Kb1ioynAvHu9uOc9zVKe4ZMKCPS9TeIlKvM=;
-	b=JDayBs7ikHtPwhFYtW/NuFRFBwikQMHs9Ku92T0V1tDXwEAyNp8KODeHySBVLVJB/MXe
-	 oh0ZgCnOf17B1IHtPTWCJTfs8cZQznxWJ56L9kmwFSbwl92e8TEG4Kxu9lgDWZzFhZT5D
-	 AM8Axb2JwbPqtwKxveIV/PZwiXLxM/R2/O/adXKDbcxddNlpY1EGyUUxyRJUJQTEVoMaK
-	 Mcv6GsuActWGPW8EZketTMOjW68RnAsSznadNqclaFSViPK23TD09PTgPdVPEUQSBdFn9
-	 E+bUcA8TFbY8oLc8UmtBDfRKMGijsW7/ETdarME6zhjovmgLpkdMmSWcINLp9VTpb/g==
+	bh=O0B4Ot+XhTPmJWM5PsmmbIC83uSeXtmaRTDWTUCMbi8=;
+	b=nPo0pxoRArnAe1QTsUbKC13OsoEyTCWZRFfEXfiFSnZ+JKcKhQnfQgn3iHW1VUOCMIIx
+	 oxlDiMqahTZEN4QJezhWICvC6WdYwl/TwviMdUFP7go0q7GUQThdSTZcd5gl5LqFtA8L5
+	 ol++8R34NJ2z9RKlIKd0XU2xj3vs7pxwn4Py82kXzLJPsfrAG0yd/zOKwc6B7rYCbIUJT
+	 9m61usdRA2PSjjiu2UmfrvNNEe4MDsfpmSLcLFHrPwZ3EOzZcJHgLoE9Drn2WgAzvrVBN
+	 DhTA1ozsnezJUe6KY3h2X68+R1z9dEWX9Hgn/nolwbXaeqHw7cy7w4O/LwBIne/PX4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMb3pAal;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RIREJ2O7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5907F606A337;
-	Wed, 16 Dec 2026 18:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B27606A320;
+	Wed, 16 Dec 2026 18:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMb3pAal
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5881F00936;
-	Wed, 16 Dec 2026 18:15:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RIREJ2O7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A01B1F00936;
+	Wed, 16 Dec 2026 18:15:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444939;
-	bh=w/OqUSR9Kb1ioynAvHu9uOc9zVKe4ZMKCPS9TeIlKvM=;
+	s=korg; t=1797444941;
+	bh=O0B4Ot+XhTPmJWM5PsmmbIC83uSeXtmaRTDWTUCMbi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMb3pAal7304JNfkJHgXtAbJj4jP/la72T6RoTbmYq6Atc2T0MXNuXRjoPBxIwKos
-	 ASSN1VMRziFLE1ox8X1meM1wwQMPVQ0PKs4YPpzJuhD1L3oigwd5SUJlzX0yQOvZ9n
-	 x1HOcQI4aVHADJEPBLidr29PdCAg/II4/IEDJhoc=
+	b=RIREJ2O7lvklQaPhoeyC7ytKc5Mc4Hr5rrMp6BLbDGlp2AZRwPhNKNvh5uL8eNp4n
+	 K/3x3TnQFmoUzu9K+BW8ykiPZsFbBGzDf2Su+TefBgzxbB/l7FLSlsUFy2mANwvErZ
+	 +jZ8C/Tyv8WyCKLJWQDPqzErn9NEpe11l+McvqeY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.1 283/540] can: bcm: copy the CAN frames outside of lock_sock()
-Date: Wed, 16 Dec 2026 15:49:00 +0100
-Message-ID: <20261216145254.010573571@linuxfoundation.org>
+Subject: [PATCH 6.1 284/540] can: mcp251x: deliver the TX echo before RX frames of the same pass
+Date: Wed, 16 Dec 2026 15:49:01 +0100
+Message-ID: <20261216145254.040408850@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,143 +67,132 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
 
-commit a2bdc43c05f92628c824fbee497d0f1e7bc47893 upstream.
+commit 73d308830c6f624695c4a69991e01605d8ce4205 upstream.
 
-bcm_sendmsg() copies the CAN frames of TX_SETUP, RX_SETUP and TX_SEND
-from user space while holding lock_sock(). A copy that faults or
-stalls, e.g. on a FUSE backed mapping, holds lock_sock() for its whole
-duration.
+mcp251x_can_ist() hands the frames of both receive buffers to the stack
+first and returns the echo of a completed transmission only at the end
+of the pass. When our frame has completed and the peer's reply is
+already in a receive buffer, the reply reaches the stack before the echo
+of the frame it answers. The handler returned the echo first until
+commit bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead
+of workqueues.") moved the receive buffers to the front of the loop.
 
-bcm_notify() takes lock_sock() of every CAN_BCM socket in the namespace
-of a vanishing CAN device while holding RTNL, independent of the
-binding of the socket. So a stalled copy on any CAN_BCM socket can
-block RTNL on the unregistration or namespace change of a CAN device in
-this namespace, e.g. of a vcan device in an unprivileged user and
-network namespace.
+Since commit 4b7fe92c0690 ("can: isotp: add local echo tx processing for
+consecutive frames") can-isotp enters ISOTP_WAIT_FC only on the echo of
+the last consecutive frame of a block, and isotp_rcv_fc() ignores a flow
+control frame that arrives while the sender is still in ISOTP_SENDING.
+With a non-zero block size and a peer that answers quickly, the transfer
+stalls:
 
-Copy the CAN frames that the opcode handler reads to kernel memory
-before lock_sock() and hand them to the handlers with a kvec based
-msghdr. bcm_tx_setup(), bcm_rx_setup() and bcm_tx_send() keep their
-checks and read the frames with memcpy_from_msg() as before. Up to
-sizeof(struct canfd_frame) bytes, i.e. a single CAN FD frame or up to
-four CAN CC frames, are copied to a buffer on the stack, more frames to
-a kvmalloc() buffer of up to MAX_NFRAMES + 1 CAN FD frames.
+  bus                  mcp251x_can_ist()         can-isotp
+  CF 8 sent (TXIF)
+  FC in RXB0 (RX0IF)
+                       read CANINTF
+                       RX0: FC to the stack  ->  SENDING, FC ignored
+                       TX: echo to the stack ->  WAIT_FC
+                                                 FC timeout after 1 s
 
-As the frames are copied before lock_sock() now, a failing copy is
-reported before the error conditions that are checked under
-lock_sock(). This is in line with POSIX, which does not define an
-order in which multiple error conditions are detected and reported.
+Seen with an MCP2515 (SPI at 1 MHz, CAN at 500 kbit/s) on an RK3566
+board talking to an STM32 bootloader that answers each block of
+consecutive frames with a flow control frame (BS 8, STmin 5 ms). In
+candump on the gateway the flow control frame came 0.27 ms before the
+echo and the UDS download timed out. With this change, in the gateway's
+candump captures of 25 downloads, all 5225 flow control frames sent
+after a full block came after the echo of the frame they answer.
 
-The generic SOL_SOCKET options in sk_setsockopt() and sk_getsockopt(),
-e.g. SO_ATTACH_FILTER, still access user space under the socket lock.
-This is not specific to CAN_BCM and not addressed by this patch.
+Return the echo whenever TXIF has been seen, before the receive buffers
+that follow: at the start of the pass, and again after the CANINTF
+re-read that follows RXB0, before RXB1. In the second case the frame in
+RXB0 was there before our frame completed and still goes first, while a
+reply that rolled over into RXB1 now comes after the echo. The MCP251x
+has no RX timestamps, so the bus order of a completed transmission and
+a frame received around the same time is unknown either way. A reply
+can only come after our frame; the cost is that an unrelated frame
+received just before it may now be delivered after the echo. The TX
+block at the end of the pass only wakes the queue.
 
-Fixes: ffd980f976e7 ("[CAN]: Add broadcast manager (bcm) protocol")
+As a side effect, the echo of a completed frame is now also returned
+when the pass ends in bus-off with restart-ms 0, where the loop used to
+break out before the TX block.
+
+Fixes: bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead of workqueues.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-1-f6b84f5257b1@hartkopp.net
+Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+Link: https://patch.msgid.link/20261128054815.1586-1-congthanh.ml.2509@gmail.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/bcm.c |   55 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 52 insertions(+), 3 deletions(-)
+ drivers/net/can/spi/mcp251x.c |   36 ++++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
---- a/net/can/bcm.c
-+++ b/net/can/bcm.c
-@@ -1593,6 +1593,11 @@ static int bcm_sendmsg(struct socket *so
- 	struct bcm_sock *bo = bcm_sk(sk);
- 	int ifindex;
- 	struct bcm_msg_head msg_head;
-+	struct msghdr fmsg = {};	/* CAN frames copied to kernel memory */
-+	struct kvec kv;
-+	struct canfd_frame sframe;	/* stack buffer for up to CANFD_MTU bytes */
-+	void *frames = &sframe;
-+	size_t flen = 0;
- 	int cfsiz;
- 	int ret; /* read bytes or error codes as return value */
- 
-@@ -1613,6 +1618,47 @@ static int bcm_sendmsg(struct socket *so
- 	if ((size - MHSIZ) % cfsiz)
- 		return -EINVAL;
- 
-+	/* Copy the CAN frames from user space before lock_sock(), so a
-+	 * stalled copy can not block bcm_notify() waiting for lock_sock()
-+	 * under RTNL. Only the frames the opcode handler reads are copied.
-+	 * The handlers keep their checks and read the frames from fmsg.
-+	 */
-+	switch (msg_head.opcode) {
-+	case TX_SETUP:
-+		if (msg_head.nframes >= 1 && msg_head.nframes <= MAX_NFRAMES)
-+			flen = msg_head.nframes * cfsiz;
-+		break;
-+
-+	case RX_SETUP:
-+		if (!(msg_head.flags & RX_FILTER_ID) &&
-+		    msg_head.nframes <= MAX_NFRAMES + 1)
-+			flen = msg_head.nframes * cfsiz;
-+		break;
-+
-+	case TX_SEND:
-+		if (msg_head.nframes == 1 && size == cfsiz + MHSIZ)
-+			flen = cfsiz;
-+		break;
-+	}
-+
-+	/* a message with missing frames still fails in the handler */
-+	flen = min(flen, msg_data_left(msg));
-+
-+	if (flen > sizeof(sframe)) {
-+		frames = kvmalloc(flen, GFP_KERNEL);
-+		if (!frames)
-+			return -ENOMEM;
-+	}
-+
-+	if (!copy_from_iter_full(frames, flen, &msg->msg_iter)) {
-+		ret = -EFAULT;
-+		goto out_free;
-+	}
-+
-+	kv.iov_base = frames;
-+	kv.iov_len = flen;
-+	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
-+
- 	lock_sock(sk);
- 
- 	/* Re-validate under the socket lock: a concurrent bcm_notify()
-@@ -1671,11 +1717,11 @@ static int bcm_sendmsg(struct socket *so
- 	switch (msg_head.opcode) {
- 
- 	case TX_SETUP:
--		ret = bcm_tx_setup(&msg_head, msg, ifindex, sk);
-+		ret = bcm_tx_setup(&msg_head, &fmsg, ifindex, sk);
- 		break;
- 
- 	case RX_SETUP:
--		ret = bcm_rx_setup(&msg_head, msg, ifindex, sk);
-+		ret = bcm_rx_setup(&msg_head, &fmsg, ifindex, sk);
- 		break;
- 
- 	case TX_DELETE:
-@@ -1709,7 +1755,7 @@ static int bcm_sendmsg(struct socket *so
- 		if ((msg_head.nframes != 1) || (size != cfsiz + MHSIZ))
- 			ret = -EINVAL;
- 		else
--			ret = bcm_tx_send(msg, ifindex, sk, cfsiz);
-+			ret = bcm_tx_send(&fmsg, ifindex, sk, cfsiz);
- 		break;
- 
- 	default:
-@@ -1719,6 +1765,9 @@ static int bcm_sendmsg(struct socket *so
- 
- out_release:
- 	release_sock(sk);
-+out_free:
-+	if (frames != &sframe)
-+		kvfree(frames);
- 
- 	return ret;
+--- a/drivers/net/can/spi/mcp251x.c
++++ b/drivers/net/can/spi/mcp251x.c
+@@ -1055,6 +1055,18 @@ static void mcp251x_restart_work_handler
+ 	mutex_unlock(&priv->mcp_lock);
  }
+ 
++static void mcp251x_tx_echo(struct mcp251x_priv *priv)
++{
++	struct net_device *net = priv->net;
++
++	if (!priv->tx_busy)
++		return;
++
++	net->stats.tx_packets++;
++	net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
++	priv->tx_busy = false;
++}
++
+ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ {
+ 	struct mcp251x_priv *priv = dev_id;
+@@ -1070,6 +1082,14 @@ static irqreturn_t mcp251x_can_ist(int i
+ 
+ 		mcp251x_read_2regs(spi, CANINTF, &intf, &eflag);
+ 
++		/* Return the echo of a completed transmission before the
++		 * frames received in this pass. Without RX timestamps their
++		 * bus order is unknown, but a reply to our frame, such as an
++		 * ISO-TP flow control frame, can only follow it.
++		 */
++		if (intf & CANINTF_TX)
++			mcp251x_tx_echo(priv);
++
+ 		/* receive buffer 0 */
+ 		if (intf & CANINTF_RX0IF) {
+ 			mcp251x_hw_rx(spi, 0);
+@@ -1093,6 +1113,12 @@ static irqreturn_t mcp251x_can_ist(int i
+ 			}
+ 		}
+ 
++		/* Our frame may have completed while RXB0 was read, with the
++		 * reply rolled over into RXB1.
++		 */
++		if (intf & CANINTF_TX)
++			mcp251x_tx_echo(priv);
++
+ 		/* receive buffer 1 */
+ 		if (intf & CANINTF_RX1IF) {
+ 			mcp251x_hw_rx(spi, 1);
+@@ -1184,15 +1210,9 @@ static irqreturn_t mcp251x_can_ist(int i
+ 		if (intf == 0)
+ 			break;
+ 
+-		if (intf & CANINTF_TX) {
+-			if (priv->tx_busy) {
+-				net->stats.tx_packets++;
+-				net->stats.tx_bytes += can_get_echo_skb(net, 0,
+-									NULL);
+-				priv->tx_busy = false;
+-			}
++		/* the echo has already been returned above */
++		if (intf & CANINTF_TX)
+ 			netif_wake_queue(net);
+-		}
+ 	}
+ 	mutex_unlock(&priv->mcp_lock);
+ 	return IRQ_HANDLED;
 
 
