@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437959;
-	b=VLq2+j21JEE/WAIeayoThV7ZlHBNKvaRNdsd1okVCfMNPcEUFggMFxjyhjTwAL4W5cfv
-	 09wbJDCLAh/DSIMIiWKDto5wHRTqwGMxpIR6Y6ce2mG0drmvgUph+OXBVKZP5VHOZLoJ1
-	 t2bHzmv4HfU8z6XKF0np45Lh32Pum7IKUCpd6WKGoLHsd0oukoQko5reOi8GxLvmUuJgO
-	 PU4Nw7sCBOe9mEfBBXoEI1qFyCxyVcJc3IrM6T5w0E4MB1Zq3M0Gmbykag9SfWy0MD2Yh
-	 bUd4RaDyiSdqxQ8Yk3uo1ZCj6AwkWfbKnV7S+EZ3gAe0r0djHVw+jAhxpiZ07yInDNw==
+	t=1797437962;
+	b=jXZZQuDSLgFxv54TODgKfl52YaaikpLJZLl9qCD+gaHCgfPFqXVNKKav1VH4SAEFMAmi
+	 2jxoRivW72d17onF2jbc6PlN9YPTm5s6tnQz/PmX0O8nPcpYdtVCaPhdCg2iwJWBCV7pb
+	 SwNufYHisgqNbJ2F7EmEOqETxhcwZCYMj0ynyF8I01goZHARdDyJ1pDMYZKk4HmF8QGrI
+	 jDwwvkoSZ85nbhXpz/cYCulRrlW0Yqqp3rLroqv7lv0RgY864++oHGkBsNYVXZ+G4z9Ng
+	 /zknelHv+e5X9vD8qFL3SnBIguKHpJJEnYmB0+/EJzPddHcoTise4kDXgTXVcHsSAAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437962;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j3Nlq8aULe3gh2+BJ4MMVyDsdaD13GuQfH3e8JneQhs=;
-	b=sW18Dlx2VuyC+e6mXOW0KpijvRZhIE9uBGGAOloPFi7MH+rCGs65nSP7bMnOKqxpJal/
-	 M5SRt2Vzscgjk6rmB4ySJRgBnsdJSvvDjUZet1PCOozf40xgUjNjIglwvj93+AuozH15P
-	 oNpz6WFOE2A6RJD2QfKYMdxKk6pB9VMUIizQIzJ1upo5vnm6aSHD1MzdHdJ9j+4mshau7
-	 0MTdiSqShVd7JHCwkHPuakFlPTAgwO0mTVDhwbWiQaqEeYq9MJ5rLNxzaeIm9rQsWfAWC
-	 7h+tg6pPpz/7BJXoF1A4r/60qBZQxLUEmeQJK3EpglRIdPQK2h967paE6xSWnE+KH6Q==
+	bh=BSrckW1Bwp7UlosrEuShiaC6DyUHchKZ6GqtoOkCYDA=;
+	b=h8mYRHatwZC6+T2VPJlrM9Hl1lhD+K6+S09ShG6Y5l/WOElMfPZAOYnRWon0O+Kmn7Ee
+	 FXIui3wQQ8JRHCx3R9BjprmS4uxyx8mqwdQ/8VqM8Cz33cxaPvL8pjb+t57VWsVJjpzC6
+	 HSfUsIvKN+2CYuEVYPOLryN5YLCU3hVGBNUUNRTxmeVkh8Xqcjok2MBNS1tLB4eQUDojS
+	 h+XiNm+JXyR7DAFDiYKi73Bspvc0+d1nayXIFUfbqgyXbxT0/Emxwnv9Xvpor0YeyUWB1
+	 QP8So0tHEe2VmWC4cbjsnKW1BjPaJ7C6JYfax2eFqyJXo4t8knENDLxsose7FxTgnfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGstn8on;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3dOZ3fC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9023606A326;
-	Wed, 16 Dec 2026 16:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FAF606A320;
+	Wed, 16 Dec 2026 16:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGstn8on
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CF01F00936;
-	Wed, 16 Dec 2026 16:19:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3dOZ3fC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FA81F01567;
+	Wed, 16 Dec 2026 16:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437958;
-	bh=j3Nlq8aULe3gh2+BJ4MMVyDsdaD13GuQfH3e8JneQhs=;
+	s=korg; t=1797437961;
+	bh=BSrckW1Bwp7UlosrEuShiaC6DyUHchKZ6GqtoOkCYDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HGstn8onYPRcC7hr+8Zk5j9cFMuQoOPRMalKoe2dbZQzOkD7AjbzLz0nt/Bj7HQ44
-	 /AMdG3Jy5KdwrhZs52fd6d+NicbgnxSVdG77XeDXXl/k7puTZplceswPHzOWAKEL/+
-	 qbcHo2UBpYTFEYOaRALEH9REYuG8UVr0oVOP/SJ8=
+	b=K3dOZ3fCfclX2Qz11zZzqaYdYRGszDoKoDXw4C8DzNr1qzc8tfgqVaJC5qk2gRRAX
+	 pGW4fi4dxegTi8PsEZ2OX5q4ZG2TC02kawEl+T62xmTLeq9LVwFHoWnboV+6omVrbW
+	 1IMWV/nH5qQnf1gsvey56ZXJrYxNDN7Nir2gyLYw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Damato <joe@dama.to>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	co+6bf73c6ff8ad908c@bugs.sh,
+	Weiming Shi <bestswngs@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 144/986] bnxt_en: check HWRM response if completion never arrives
-Date: Wed, 16 Dec 2026 15:40:03 +0100
-Message-ID: <20261216145333.029761194@linuxfoundation.org>
+Subject: [PATCH 6.18 171/986] perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS
+Date: Wed, 16 Dec 2026 15:40:30 +0100
+Message-ID: <20261216145333.631589974@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,98 +69,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Damato <joe@dama.to>
+From: Weiming Shi <bestswngs@gmail.com>
 
-[ Upstream commit bb47ec7f8e18b0d505cdf9d10ef3aeefa73a5537 ]
+[ Upstream commit d4cfe088dab780abde3a00e0ae9c34a143aedfda ]
 
-When HWRM_RING_FREE is sent over a completion ring, __hwrm_send() waits
-for NAPI to consume the completion and gives up if it never arrives,
-without looking at the response.
+It is possible for the perf_skip_pmu_ctx() filter conditions to change between
+perf_ctx_{dis,en}able()), causing an imbalance in perf_pmu_{dis,en}able()
+calls.
 
-If a completion is not posted within the timeout, check the response
-before giving up. If resp_len is set, the sequence id matches, and the
-valid byte is set then the firmware completed the command and only the
-notification was lost. The firmware stops DMA for the ring before it
-writes the response. Fall through to the normal error_code handling in
-that case.
+Therefore mark the state on disable and keep iterating the same set until enable.
 
-This check runs only after the full command timeout. A response that is
-still being written reads a zero valid byte, so the command is still
-treated as failed. The rest of the response is read only after the valid
-byte has been seen.
-
-Log the response state on both paths so there is more data when this rare
-event occurs.
-
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
-Link: https://patch.msgid.link/20261202185628.847699-3-joe@dama.to
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[peterz: rewrote everything]
+Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
+Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
+Tested-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261208112650.GU2668564@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/broadcom/bnxt/bnxt_hwrm.c    | 47 +++++++++++++++++--
- 1 file changed, 43 insertions(+), 4 deletions(-)
+ include/linux/perf_event.h |  2 ++
+ kernel/events/core.c       | 29 ++++++++++++++++++++++++-----
+ 2 files changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-index 5ce190f50120d..d2a94bfdd1be4 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-@@ -582,11 +582,50 @@ static int __hwrm_send(struct bnxt *bp, struct bnxt_hwrm_ctx *ctx)
- 		}
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index 5fcefc430d61e..6e3db2f37908f 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -973,6 +973,7 @@ struct perf_event_pmu_context {
  
- 		if (READ_ONCE(token->state) != BNXT_HWRM_COMPLETE) {
--			hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
--				 req_type);
--			goto exit;
-+			__le16 resp_seq_id;
-+			u8 valid_byte = 0;
+ 	/* Used to identify the per-cpu perf_event_pmu_context */
+ 	unsigned int			embedded : 1;
++	unsigned int			disabled : 1;
+ 
+ 	unsigned int			nr_events;
+ 	unsigned int			nr_cgroups;
+@@ -1017,6 +1018,7 @@ struct perf_event_context {
+ 	 * nr_active, and the list:
+ 	 */
+ 	raw_spinlock_t			lock;
++	int				disabled;
+ 	/*
+ 	 * Protect the list of events.  Locking either mutex or lock
+ 	 * is sufficient to ensure the list doesn't change; to change
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 77a72239d9913..3a3d399810147 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -795,20 +795,28 @@ do {									\
+ 	___p;								\
+ })
+ 
+-static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
+-			      enum event_type_t event_type)
++static inline bool perf_skip_pmu_ctx(struct perf_event_context *ctx,
++				     struct perf_event_pmu_context *pmu_ctx,
++				     enum event_type_t event_type)
+ {
++	if (ctx->disabled) {
++		WARN_ON_ONCE((ctx->disabled & EVENT_FLAGS) != (event_type & EVENT_FLAGS));
++		return !pmu_ctx->disabled;
++	}
 +
-+			/* Only HWRM_RING_FREE checks the response here. The
-+			 * other users of a completion ring depend on the
-+			 * completion itself: the IRQ self test, and
-+			 * HWRM_RING_RESET, which reuses the ring. A cancelled
-+			 * wait means the device is being torn down.
-+			 */
-+			if (req_type != HWRM_RING_FREE ||
-+			    READ_ONCE(token->state) == BNXT_HWRM_CANCELLED) {
-+				hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
-+					 req_type);
-+				goto exit;
-+			}
+ 	if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
+ 		return true;
 +
-+			/* The completion was not delivered, but the firmware
-+			 * may still have freed the ring. Check the response
-+			 * before giving up and log the state.
-+			 */
-+			resp_seq_id = READ_ONCE(ctx->resp->seq_id);
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-+			if (len && resp_seq_id == ctx->req->seq_id)
-+				valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
+ 	if ((event_type & EVENT_GUEST) &&
+ 	    !(pmu_ctx->pmu->capabilities & PERF_PMU_CAP_MEDIATED_VPMU))
+ 		return true;
 +
-+			if (!valid_byte) {
-+				hwrm_err(bp, ctx,
-+					 "Resp cmpl intr err msg: 0x%x len:%d seq:0x%x/0x%x\n",
-+					 req_type, len,
-+					 le16_to_cpu(resp_seq_id),
-+					 le16_to_cpu(ctx->req->seq_id));
-+				goto exit;
-+			}
+ 	return false;
+ }
+ 
+ #define for_each_epc(_epc, _ctx, _pmu, _event_type)			\
+ 	list_for_each_entry(_epc, &((_ctx)->pmu_ctx_list), pmu_ctx_entry) \
+-		if (perf_skip_pmu_ctx(_epc, _event_type))		\
++		if (perf_skip_pmu_ctx(_ctx, _epc, _event_type))		\
+ 			continue;					\
+ 		else if (_pmu && _epc->pmu != _pmu)			\
+ 			continue;					\
+@@ -819,8 +827,15 @@ static void perf_ctx_disable(struct perf_event_context *ctx,
+ {
+ 	struct perf_event_pmu_context *pmu_ctx;
+ 
+-	for_each_epc(pmu_ctx, ctx, NULL, event_type)
++	WARN_ON_ONCE(ctx->disabled);
 +
-+			/* Read the rest of the response after the valid byte */
-+			dma_rmb();
-+			if (!(ctx->flags & BNXT_HWRM_CTX_SILENT))
-+				netdev_warn(bp->dev,
-+					    "Resp cmpl intr not delivered, msg: 0x%x completed anyway (len:%d valid:0x%x err:0x%x)\n",
-+					    req_type, len, valid_byte,
-+					    le16_to_cpu(ctx->resp->error_code));
-+		} else {
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
- 		}
--		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
- 		valid = ((u8 *)ctx->resp) + len - 1;
- 	} else {
- 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
++	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
++		WARN_ON_ONCE(pmu_ctx->disabled);
++		pmu_ctx->disabled = 1;
+ 		perf_pmu_disable(pmu_ctx->pmu);
++	}
++
++	ctx->disabled = EVENT_ALL | (event_type & EVENT_FLAGS);
+ }
+ 
+ static void perf_ctx_enable(struct perf_event_context *ctx,
+@@ -828,8 +843,12 @@ static void perf_ctx_enable(struct perf_event_context *ctx,
+ {
+ 	struct perf_event_pmu_context *pmu_ctx;
+ 
+-	for_each_epc(pmu_ctx, ctx, NULL, event_type)
++	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
++		pmu_ctx->disabled = 0;
+ 		perf_pmu_enable(pmu_ctx->pmu);
++	}
++
++	ctx->disabled = 0;
+ }
+ 
+ static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type);
 -- 
 2.53.0
 
