@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444988;
-	b=y/yZRxiN0FeSMHUD8a83Agwj1bLooL3ve3HaCzV63q8JeH19C1JmYjHlj3Dz3at9Xeuq
-	 +r4zULODaK1gq0w6XHeQtx6SLUa4ovLobTF6UCEJEELvygki3dHLPeJ9x/nZ2u8nK2o47
-	 ilL9XqRNXtar4IitGYxXBBM7n7To/A2wrH4mBZ3lJ6yQI0qPL/hFN+9jZK6jt02/+VPBW
-	 +rmFrvg7Ay83tT3dOPHmQ4fcmOVW3oh8+3pGjLCv89mE+Aubb7hs7m72gCIZ7k+HlaSzZ
-	 biEZgevxI2cWbtx1VSVaKQqc83MqiGWlgwkud11KLqzg/7ee5nPmO6vJ9VVe4J7/eGw==
+	t=1797444991;
+	b=DVzUoPtHJYHhSjzGKhN+SuouwRyl3/ouM6K2B1RuRTOtQTiwCak+vfTKf/xnaJRVnp6b
+	 H3thrJPPQep9V5OwfIfVJqsY2ChH3qIcdl8WBl7WbNoYDty47LYAejHhkvAjsopTW5Bna
+	 u2LXlw8hVHbInFQUxo8P6NorW5oPu9gVMVBfBrdF33Wv0wvEk+O7MD05n3f0XOFxUHH9h
+	 K7hzC6oftpF8t9XZ68qgaziBlDpBAOkLVYRxcD8VHSFcLDiiN2hSe7MchBQWJGVCqC+FX
+	 S6pHDouD6z7h51hwqovWzLm8QXMBl2ZDkAiR0c4V3XokIKsobtdSneYAVCJ1nXb5IFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M/tC1LbQN/MoLKZTmPPnYEnxY+zX0Hf5ejnyRZnsMcM=;
-	b=mPaxTkvhYGZ15Np2YACrOglTziQXjMYkeLv8D71iOqcEx38geY0kWIXYj/s8JKIalEfV
-	 Yc0ZKPCsh1TvvBTJQwNL4JvRVFZrWKEXpzeQL88GJ65qKAzYB7EMsHZlX+wJibtOtKtvD
-	 woFdKblYzQUWATXnP2ddqvNqXc4ENUxusogcLM462vRDy52UqnJD3Tx1NbLT7OiNzGNuv
-	 PdWE5mXfPmloL3MdD0v9QjYmm4Yx3XYgckLY56a/cCu3HMJb7cd9zV3vq9wtumWdKKMcL
-	 wdvb5BDkqVYVV7Sne2Tx999zCgWQAD2/pCWhDZmJAMcV4uV2tLZBXlFLPFSVDN+wWoQ==
+	bh=Bab3P6s04KpDAIG60kUkLPjHo2STVtKfBwv4ABhqtdc=;
+	b=krJ5DU5hmqC/G/DwglEIrtcD925+Ncp6Q6pse8MaXm5NqKNLT2ZwrrsSe5DLP1wiv68x
+	 NgLpjMpIlfSwxu5ME0I/7k786LF4IQIOuv23MbpeUBBq21c47JMQT3ohq6Yk2WPi2VGDY
+	 2MphN2A2dbcpuQQln1z/dI0NzGU3KhEY+4NysY2rHk+VNN9kgjw/XKTQyZgZi0uIJ48dx
+	 DC6I45ITrcOAdhOtO8ExGO1vL1wakDbcsaTpdmdP6QjYYYVm8OxZhkNB3rdFItCnoiVoj
+	 8o/158+XmU7SrRPy9lCZ2ZEdE+Y/f9eE+PYf4MnHgQoNFo5xBd/4jdas+5ls3cqJtoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RjYtZDKT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+SnUwUO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAD4606A33C;
-	Wed, 16 Dec 2026 18:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DDF606A31D;
+	Wed, 16 Dec 2026 18:16:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RjYtZDKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7821F00936;
-	Wed, 16 Dec 2026 18:16:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+SnUwUO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9579A1F00936;
+	Wed, 16 Dec 2026 18:16:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444988;
-	bh=M/tC1LbQN/MoLKZTmPPnYEnxY+zX0Hf5ejnyRZnsMcM=;
+	s=korg; t=1797444991;
+	bh=Bab3P6s04KpDAIG60kUkLPjHo2STVtKfBwv4ABhqtdc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RjYtZDKTMOuXhVhrehsyBkBupStMAejHy+ki5uWoA/zKjWJY/AAUmkk9ZaXeLTS1Z
-	 iH4NKfgTbO2+lOPKS1QEoNwpK85Sl74MWSMMgqeHEKWNZE39n6L4kQpq0excdNBz0i
-	 jOqGj51A55+NYa4HUFXCuWbCXVpxkFXpNpnw8qj8=
+	b=N+SnUwUOAS852yqG/RgCuLZcJvfyglYR7of0yRnVGx2cRIN5gkDCueBY62P5rFiPM
+	 dnuOMto9uWAX1Aj63HUreQFGMIcJmG2+X33hm7x+dHvlLmd3BoHxJr9q6DHj3on0eT
+	 y/MQtNPtbacUJPEiXnOLJShOpXjPdm8BExFviRbA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weidong Wang <weidongw@illinois.edu>,
-	Hannes Reinecke <hare@kernel.org>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 298/540] scsi: libfc: Fix rport kref leak in fc_rport_enter_ready()
-Date: Wed, 16 Dec 2026 15:49:15 +0100
-Message-ID: <20261216145254.434943704@linuxfoundation.org>
+Subject: [PATCH 6.1 299/540] scsi: ufs: ufs-pci: Check hba->vops in system PM callbacks
+Date: Wed, 16 Dec 2026 15:49:16 +0100
+Message-ID: <20261216145254.460845972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,67 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weidong Wang <weidongw@illinois.edu>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-commit cbd9818ebed38fd8ddd6af7335d60908aceb93f4 upstream.
+commit 947d8e9a4d1ea6cc71427e7f701e5c2cf35391c9 upstream.
 
-fc_rport_enter_ready() takes a reference on the rport unconditionally, but
-only queues event_work, whose handler drops that reference, when no event
-is pending. If rdata->event is already set, the && short-circuits past both
-queue_work() and the compensating kref_put(), so the reference is leaked
-and the fc_rport_priv is never freed.
+ufshcd_pci_tbl[] defines the Samsung 0xC00C and AMD 0x1B29 PCI IDs with
+.driver_data set to 0, so ufshcd_pci_probe() leaves hba->vops NULL. Both
+ufshcd_pci_suspend_prepare() and ufshcd_pci_resume_complete() dereference
+hba->vops->name without checking hba->vops:
 
-This is reachable from the wire: a PLOGI from a well-known address goes
-straight to fc_rport_enter_ready(), and a second PLOGI for the same S_ID
-while RPORT_EV_READY is still pending enters it again. After the rport is
-logged out, kmemleak reports:
+ 1. System suspend on an AMD 0x1B29 or Samsung 0xC00C host enters the PM
+    prepare phase and calls ufshcd_pci_suspend_prepare().
 
-  unreferenced object 0xffff888... (size 512):
-  backtrace:
-    __kmalloc_noprof
-    fc_rport_create
-    fc_rport_recv_req
-    fc_lport_recv_els_req
-    fc_lport_recv
-    fcoe_receive_work
+ 2. ufshcd_pci_suspend_prepare() evaluates strcmp(hba->vops->name,
+    "intel-pci"), dereferences NULL, and triggers a kernel oops in the
+    suspending task.
 
-Commit 823a65409c89 ("scsi: libfc: Skip additional kref updating work
-event") fixed the same pattern in fc_rport_enter_delete(). Do the same
-here: only take the reference when no event is pending, i.e. when the work
-is actually going to be queued.
+Check that hba->vops is non-NULL before reading hba->vops->name in both
+callbacks so hosts without variant operations use the generic
+ufshcd_suspend_prepare() and ufshcd_resume_complete() paths.
 
-The issue was found with an LLM-based bug-finding tool; the reproducer, fix
-and changelog were drafted with AI assistance (Claude), then reviewed and
-tested by the submitter.
-
-Fixes: 4d2095cc42a2 ("scsi: libfc: Revisit kref handling")
+Fixes: bb44826c3bdb ("scsi: ufs: ufs-pci: Fix S0ix/S3 for Intel controllers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Link: https://patch.msgid.link/20261108-h123-send-v1-1-b7672ff849f0@illinois.edu
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
+Link: https://patch.msgid.link/20261111084853.3530107-1-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/libfc/fc_rport.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/ufs/host/ufshcd-pci.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/scsi/libfc/fc_rport.c
-+++ b/drivers/scsi/libfc/fc_rport.c
-@@ -550,10 +550,11 @@ static void fc_rport_enter_ready(struct
+--- a/drivers/ufs/host/ufshcd-pci.c
++++ b/drivers/ufs/host/ufshcd-pci.c
+@@ -589,7 +589,7 @@ static int ufshcd_pci_suspend_prepare(st
+ {
+ 	struct ufs_hba *hba = dev_get_drvdata(dev);
  
- 	FC_RPORT_DBG(rdata, "Port is Ready\n");
+-	if (!strcmp(hba->vops->name, "intel-pci"))
++	if (hba->vops && !strcmp(hba->vops->name, "intel-pci"))
+ 		return ufs_intel_suspend_prepare(dev);
  
--	kref_get(&rdata->kref);
--	if (rdata->event == RPORT_EV_NONE &&
--	    !queue_work(rport_event_queue, &rdata->event_work))
--		kref_put(&rdata->kref, fc_rport_destroy);
-+	if (rdata->event == RPORT_EV_NONE) {
-+		kref_get(&rdata->kref);
-+		if (!queue_work(rport_event_queue, &rdata->event_work))
-+			kref_put(&rdata->kref, fc_rport_destroy);
-+	}
+ 	return ufshcd_suspend_prepare(dev);
+@@ -599,7 +599,7 @@ static void ufshcd_pci_resume_complete(s
+ {
+ 	struct ufs_hba *hba = dev_get_drvdata(dev);
  
- 	rdata->event = RPORT_EV_READY;
- }
+-	if (!strcmp(hba->vops->name, "intel-pci")) {
++	if (hba->vops && !strcmp(hba->vops->name, "intel-pci")) {
+ 		ufs_intel_resume_complete(dev);
+ 		return;
+ 	}
 
 
