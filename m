@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439624;
-	b=wVkk/jX6knc+NZ9VhOYGeqA4Gq9Qe308EIdNjRnkgCk7zbWn9VpfDve3NJMC9lyopfrS
-	 PpEnGq7h3VufLa6dTCEMBtPnch5bIuMbjdpMKsJ7MIEeFXznvTjKbZGDamCYpRzB0cZOU
-	 2375i5UvI4/Ku83ZtKla6uSb+dBLTaKksJmzk9VSPzmQs43JotBJCYo8ppa/y89Ufod+d
-	 o8mjUoATD+mrS5kobDdxir4MDztWr2geNgCh2I7b5uz94BifOPLZI44pU9bfIRujyC36y
-	 uEFP7h/U1EJSU837EGwOnu/xP6UJGk1+24q36T99opgMC0mbs7J9qzYGCMCDJS5xcGQ==
+	t=1797439626;
+	b=pQoM2SBLL2BWsn0upfrBEnFUvCSFaPwbk+1RUCmNZC5bR9niiBlqpHvjG2qGaClaoc+G
+	 uj/2iTNz1hI3wuzpr4RCe1kAhq+gNM2zl33onFRxJIs1eVLNsZgtOoOhDcMq33ZXvzxsy
+	 9SvUVg8MP5MRyEaFrxOacl68eQ7rhaeR8Cm/xC4MOPbFyOROlQr48RpSj9N1TcoHNWp7N
+	 hc9KC+MvgqDLbC3ri+Cm7frQOuoXHEfGMd/lHfOQ++wpP6Z4/z/mLSJa618uq3n4QP08v
+	 GPqrijawQSZ5+g1m1zBNKholbJ7Tys6BDTpqbl5ui6WIH5wTCR4eQaSAUip3y7u09qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MPql8s1rvgxN+ekQPk2MxXfkei1xHipYzjYM/8AjTuU=;
-	b=T7HRiT8CZw5UmNi+nou2UxWxIyvp5CaQuC1Tw1FkAwAHi9UVerh4Xk3dID5wKkPOul2l
-	 bvE1zgzjxZC7NLI6VVpkEhGwBTRdNhRXi7h0qUkXMwngT/Bu9kJEB+KIxrrfTJzjfuiWR
-	 6/WnFBSFYzrxsWZJE1Ff6d8rwVW671Pn73EBYBvSf+G6IGS//LCeS+dIS8Q8aXrVehhtO
-	 x40clMx7Hjj8KxJMzafvm4TsZ5Yc5esKryZuW710n6SKG7QoMseRZXHNr8TXMHRv/LLTD
-	 CoGkwsEKamx8SbXg7FcgwkrM75FkZedB0twCxNPS49zScGZ/a2rlYxk/soewTdN0tRw==
+	bh=HOQyQoAqcJrVdfRdOWbputykjGgQ6UivJwQcskvYWs4=;
+	b=IYPIuBNpJywiJ8cypJUoahakhrD/aZ/j+TIRqNrd5rsSadHR3eDnuY44BjWTD7ciEGXt
+	 aP82cgG+MyWsY/gTPBvq5Mq75SeTVOZIIh1f+TINSeupnBSHkqfLGjW+sQ7ezuaL1v+nN
+	 a5OJtiMg3ntbt8zG21aHrDpsFZPxt/pb+ohaagrPZTCzciwSQjFwkcXKJOakfJSW4e1KY
+	 4I6aMwFnIyCe2iaE+6bs+D4gtjoJUgPYHu9H/BgHBVdm8lipAGae4dnCIzs8WQCvq2vIx
+	 9yItvYOtgXoPUrmGoIP1ob/8uiSAJ4zudxyuRa2ppx5kovGVtM3Y/lt21mUaRivswGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZnabP7T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+bD1wnk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F35A606A31D;
-	Wed, 16 Dec 2026 16:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E2B606A31D;
+	Wed, 16 Dec 2026 16:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NZnabP7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A5D1F00936;
-	Wed, 16 Dec 2026 16:47:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+bD1wnk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240241F00936;
+	Wed, 16 Dec 2026 16:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439623;
-	bh=MPql8s1rvgxN+ekQPk2MxXfkei1xHipYzjYM/8AjTuU=;
+	s=korg; t=1797439626;
+	bh=HOQyQoAqcJrVdfRdOWbputykjGgQ6UivJwQcskvYWs4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NZnabP7Tk+euHevyE/lvB/UQaixkNKArj2Rxr1GaOhayFkkqlDdcvewjVHp3mitDc
-	 rXW/Kpo1MVMI7bK+59ZbZSc+uq5SCAUljrNFOjP/szfy3k2iL7PHM27yxhlzyf3QVN
-	 7wKaHbyuT5XTljCpQqvjYQo2HMiuY/fuS35v54zc=
+	b=j+bD1wnk2q9ZB46/T+fiNWguPiAh0DVh2HT5molhfztWo4C9cKuBIkullyn08ny5E
+	 fkNfGxV1my7x8vloOfqklJ5Wb4fn4zJSgVySP5nXa1Fa00pENRLWb0xKdD9HAQy3qM
+	 H8IXkzlLjkxrSmRlyxLeZYP0ejUN6Wd/KjtLJw38=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	stable@kernel.org
-Subject: [PATCH 6.18 715/986] EDAC/versalnet: Use designated initializer for rpmsg_channel_info
-Date: Wed, 16 Dec 2026 15:49:34 +0100
-Message-ID: <20261216145346.050256786@linuxfoundation.org>
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Valerii Sokolov <valerii.sokolov@pm.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 6.18 757/986] media: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()
+Date: Wed, 16 Dec 2026 15:50:16 +0100
+Message-ID: <20261216145347.065826440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,67 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+From: Valerii Sokolov <valerii.sokolov@pm.me>
 
-commit 348730838f0f742ad496d1165eb011b7ecaab031 upstream.
+commit 06ace3d487f622b41f80026414c71c1a3d837afc upstream.
 
-Replace field-by-field assignment of struct rpmsg_channel_info with
-a designated initializer. The old strscpy() call used strlen() as the
-destination size, which truncated the channel name. Use the string literal
-(via EDAC_RPMSG_CHAN_NAME) in the initializer so the full name is passed to
-rpmsg_create_ept().
+ipu6_isys_vidioc_try_fmt_vid_cap() rejected calls with -EBUSY when
+buffers were allocated on the queue (vb2_is_busy()), although the V4L2
+specification states that VIDIOC_TRY_FMT can be called at any time and
+never returns EBUSY.
 
-  [ bp: Drop EDAC_ prefix and align members vertically. ]
+Conversely, ipu6_isys_vidioc_s_fmt_vid_cap() lacked the vb2_is_busy()
+check (unlike ipu6_isys_vidioc_s_fmt_meta_cap()) and ignored the return
+value of ipu6_isys_vidioc_try_fmt_vid_cap(). As a result, when a client
+issued VIDIOC_S_FMT while the queue was busy, try_fmt returned -EBUSY
+before clamping fields or computing bytesperline and sizeimage, and
+s_fmt copied the unvalidated user format into av->pix_fmt.
 
-Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261118142213.100581-3-shubhrajyoti.datta@amd.com
+Corrupting av->pix_fmt while buffers are allocated breaks subsequent
+buffer preparation in ipu6_isys_buf_prepare(): if user-space left
+sizeimage as 0, the size > vb2_plane_size(vb, 0) check is bypassed and a
+mismatched bytesperline * height passed to vb2_set_plane_payload() can
+trigger WARN_ON_ONCE(size > vb->planes[plane_no].length), or if
+VIDIOC_STREAMON follows, program the firmware to DMA a larger frame into
+smaller buffers.
+
+Move the vb2_is_busy() check from ipu6_isys_vidioc_try_fmt_vid_cap() to
+ipu6_isys_vidioc_s_fmt_vid_cap(), matching the meta capture callbacks.
+
+Fixes: 3c1dfb5a69cf ("media: intel/ipu6: input system video nodes and buffer queues")
+Cc: stable@vger.kernel.org
+Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
+Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/edac/versalnet_edac.c |   14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-isys-video.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -70,6 +70,8 @@
- #define XDDR5_BUS_WIDTH_32		1
- #define XDDR5_BUS_WIDTH_16		2
- 
-+#define RPMSG_CHAN_NAME	"error_ipc"
-+
- /**
-  * struct ecc_error_info - ECC error log information.
-  * @burstpos:		Burst position.
-@@ -713,21 +715,21 @@ static int rpmsg_cb(struct rpmsg_device
- }
- 
- static struct rpmsg_device_id amd_rpmsg_id_table[] = {
--	{ .name = "error_ipc" },
-+	{ .name = RPMSG_CHAN_NAME },
- 	{ },
- };
- MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
- 
- static int rpmsg_probe(struct rpmsg_device *rpdev)
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
+@@ -276,9 +276,6 @@ static int ipu6_isys_vidioc_try_fmt_vid_
  {
--	struct rpmsg_channel_info chinfo;
-+	struct rpmsg_channel_info chinfo = {
-+		.src	= RPMSG_ADDR_ANY,
-+		.dst	= rpdev->dst,
-+		.name	= RPMSG_CHAN_NAME,
-+	};
- 	struct mc_priv *pg;
+ 	struct ipu6_isys_video *av = video_drvdata(file);
  
- 	pg = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
--	chinfo.src = RPMSG_ADDR_ANY;
--	chinfo.dst = rpdev->dst;
--	strscpy(chinfo.name, amd_rpmsg_id_table[0].name,
--		strlen(amd_rpmsg_id_table[0].name));
+-	if (vb2_is_busy(&av->aq.vbq))
+-		return -EBUSY;
+-
+ 	__ipu6_isys_vidioc_try_fmt_vid_cap(av, f);
  
- 	pg->ept = rpmsg_create_ept(rpdev, rpmsg_cb, NULL, chinfo);
- 	if (!pg->ept)
+ 	return 0;
+@@ -310,6 +307,9 @@ static int ipu6_isys_vidioc_s_fmt_vid_ca
+ {
+ 	struct ipu6_isys_video *av = video_drvdata(file);
+ 
++	if (vb2_is_busy(&av->aq.vbq))
++		return -EBUSY;
++
+ 	ipu6_isys_vidioc_try_fmt_vid_cap(file, fh, f);
+ 	av->pix_fmt = f->fmt.pix;
+ 
 
 
