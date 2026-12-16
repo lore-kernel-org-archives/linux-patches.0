@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441318;
-	b=d/BNlRkraWlxRzFlUnTRAftgzVMO84Bm6t6O67KSef6xfiqxeYIDJPC7O5ZB7X7GEkCJ
-	 OIr4EzElLDTfblUEzPD1IET/2ErR2x1EgqLnVphkpE97/n4aV9/H6u2uZ1VzMFrMKa/VM
-	 YF3hkhYi7VeNRMmVyvc9vgTO+DDFHOvb2CN2BVl3vcO6ZcIKq+7Y2PsMdwxYsiJ+w2fI0
-	 9i5SIQbjxuzPoYF1T1/KN38jOWvH7Vm62BrA87kWHizBP75H+RT/AIhYd83WTnbzk+Uej
-	 VXIMUjnKkfpqTASFbq+HD7OaC4pSmjWSc23waXGpYKvdvkOrfi03wUk75DIfC4NS1NQ==
+	t=1797441321;
+	b=VQBY1LjgypU1sSnVT66p3SYyd35xDee3iPThr4rFTGwhubq0VXm04SsXKa6vpPnEQShH
+	 7SGK7xnNlbqs7TtpWW8DLkOmj47JlsQ8XieI4wbLiWnYTsOmpdnkEArWrkYfiOVXkUbBe
+	 QoCdvZqzHCiwyIYBXz0SuoPWK6n9Bp4Z6pxrwW49Fp8ETae1c27jNEaQqcvMMU9UD6Y26
+	 lv/uQ5SvPbVGiXupTj0+6Jlc8rIfTynvsjPRcxPc2ptkkn9pinhjsWibiSHE/FG7IVPcz
+	 JhA0DlNmHtDbuuf8kBTQD5yaMxI28L8u4th1/0GINUf0cb5EHrbWA7wUx09hgf05peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QWpHcQXG4GwKmpo0/QYOV2nwyBiuUb4jnYPJAuaHs8E=;
-	b=oNt0p2L5v/E/5AToENRsd8uSr2SbO51Zf8pafEo9hHtYu94+ONGfIWmALockajW4OseJ
-	 X86c/0nYKAhTd65ckOcO3bEAFJZMlSNLvNDk364u7DCEL0SRsGQIbP8C4VVUlk0+rI6+W
-	 uwdh+XjNM+a0hYXATpLe25WsAYvm49n3cPllioq3CwfSsmE5iKGdUAAOsipmHEJ0S+sUJ
-	 z8BK/CB+W4oCtlODNvj/0PU/BIFQ3vRrM2KrT0D6OQnWlOOHSXporUpYfmuzy7GCtOFaS
-	 t8TkCMoEnBveySUXyV/xK58Zt4k9AArm3mbh6nqUyOaQunxuHZxybrN1oRJGwBAHmBg==
+	bh=5v97dMx07Pz6JVhgmFQb3Bt/VbW9blKlRhiXzspyPi4=;
+	b=emd1S2kfYOgaid1X7lyUSMnZr6/KWxq4gPV9R/G0t1ztc/XUGcxZWW5ceLzJtSTWv84N
+	 BWMx0ffczFeUV6owekEiXC9q0IZ/5GCjQpu+6quA9TXz8qkzbjt/3EXKmd4I2jayNfjrW
+	 MMQDHuRAjsbQC1zfDzp5lOvQxYptDvSPEu1v13aTJvYAcVggrpgNt8GjgJov224Gm6EhB
+	 6RCkx2CY80Vu1DRJtz9inTtXs07MdVbNk7P7kcPWYQHzdxXHVgk250xHRp5RW1V3/hTqp
+	 KSXHDgIFTF9GJI8ccQazwBsPtbkMyNw7beWunveHhutPyKnPadQFWbW53h8sS/zj70A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ORoXoFjP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oqc64z1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAF2606A31D;
-	Wed, 16 Dec 2026 17:15:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39AB3606A31D;
+	Wed, 16 Dec 2026 17:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ORoXoFjP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07741F01567;
-	Wed, 16 Dec 2026 17:15:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oqc64z1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ACAC1F01562;
+	Wed, 16 Dec 2026 17:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441318;
-	bh=QWpHcQXG4GwKmpo0/QYOV2nwyBiuUb4jnYPJAuaHs8E=;
+	s=korg; t=1797441321;
+	bh=5v97dMx07Pz6JVhgmFQb3Bt/VbW9blKlRhiXzspyPi4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ORoXoFjPXKh0xVJqp+3jyZLGgp030BnHvloC1P5UmQQaFjAQLdN9uWzCxxKcHJeuO
-	 ZmMetZu3m1a/Igz9bCYGvawgbdaB7GSZrVfNb/8cDXBRVvwqok0huh+F/B4sPeSwoT
-	 MOPtlhWmLag6O0sKmSc7jRxl06CBQqYJyIRJRp4M=
+	b=oqc64z1VgST+XlVCkn0Tje7+LNoT2dop/p/4axkjz/nyFCwwOGFmWgMwapu+r2OV8
+	 J4ut2pSaLoA88o+/qkTAnrEBWrL51Co3q96AwoJzsG3QYTWamghqh7BlnspsV6Cc7J
+	 UDIGrjXEmCEMlIdfn3XizphnAxpb2Wvjba/ietp0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.12 380/747] Bluetooth: btrtl: Propagate errors if btrtl_vendor_read_reg16() fails
-Date: Wed, 16 Dec 2026 15:47:30 +0100
-Message-ID: <20261216145316.264138689@linuxfoundation.org>
+	Hao Ge <hao.ge@linux.dev>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.12 381/747] ALSA: pcm: derive the audio timestamp for the DEFAULT type
+Date: Wed, 16 Dec 2026 15:47:31 +0100
+Message-ID: <20261216145316.290465354@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,61 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tzung-Bi Shih <tzungbi@kernel.org>
+From: Hao Ge <hao.ge@linux.dev>
 
-commit c3cdaaa5cb5bd4c256fd0944a5df938529eb8dce upstream.
+commit d3c629d40d87696adbcf5b7ae46fe86f5d33ffbb upstream.
 
-A NULL pointer dereference is observed in btrtl_download_firmware():
+snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
+audio_tstamp_config.type_requested is not DEFAULT, while
+update_audio_tstamp() derives the timestamp from the buffer position
+only when audio_tstamp_report.actual_type is DEFAULT. The two
+conditions do not line up for a stream that requests the DEFAULT
+type. The callback is never called for such a stream, so actual_type
+stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
+kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
+local audio_tstamp that was never written. This path never reaches a
+driver, so it cannot be fixed driver-side.
 
-  [ 2592.730992] Bluetooth: btrtl_vendor_read_reg16() hci0: RTL: RTL: Read reg16 failed (-110)
-  [ 2592.731005] Bluetooth: btusb_rtl_alloc_devcoredump() hci0: RTL: Failed to generate devcoredump
-  [ 2592.731060] BUG: kernel NULL pointer dereference, address: 0000000000000000
-  ...
-  [ 2592.731906] RIP: 0010:btrtl_download_firmware+0x19/0xb10 [btrtl]
-  ...
-  [ 2592.732791] Call Trace:
-  [ 2592.732883]  <TASK>
-  [ 2592.732935]  btrtl_setup_realtek+0x30/0x60 [btrtl]
+  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
+   update_audio_tstamp+0x728/0x880 [snd_pcm]
+   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
+   snd_pcm_delay+0x258/0x890 [snd_pcm]
+   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
+   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
+   __se_sys_ioctl+0x1be/0x340
+   do_syscall_64+0x138/0x4b0
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  Local variable audio_tstamp created at:
+   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
 
-When btrtl_vendor_read_reg16() for RTL_SEC_PROJ fails in
-btrtl_initialize(), the error code is stored in `rc` instead of `ret`,
-causing the err_free path to return ERR_PTR(0) (NULL).  As a result,
-IS_ERR(btrtl_dev) in btrtl_setup_realtek() evaluates to false and NULL
-is passed to btrtl_download_firmware(), leading to a NULL pointer
-dereference.
+The reports come from a PipeWire stream querying
+SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
+period elapsed interrupt.
 
-Store the return value in `ret` so the error is properly propagated to
-the caller.
+Also take the requested type into account in
+update_audio_tstamp(), and derive the timestamp from the buffer
+position when the caller asked for DEFAULT, which is what the type
+means.
 
-Fixes: cd8dbd9ef600 ("Bluetooth: btrtl: Avoid loading the config file on security chips")
+Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Hao Ge <hao.ge@linux.dev>
+Link: https://patch.msgid.link/20261203100109.170640-1-hao.ge@linux.dev
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/btrtl.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ sound/core/pcm_lib.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/bluetooth/btrtl.c
-+++ b/drivers/bluetooth/btrtl.c
-@@ -1073,7 +1073,6 @@ struct btrtl_device_info *btrtl_initiali
- 	u16 hci_rev, lmp_subver;
- 	u8 hci_ver, lmp_ver, chip_type = 0;
- 	int ret;
--	int rc;
- 	u8 key_id;
- 	u8 reg_val[2];
+--- a/sound/core/pcm_lib.c
++++ b/sound/core/pcm_lib.c
+@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct s
+ 		return;
  
-@@ -1187,8 +1186,8 @@ next:
- 		goto err_free;
- 	}
+ 	if (!(substream->ops->get_time_info) ||
++		(runtime->audio_tstamp_config.type_requested ==
++			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
+ 		(runtime->audio_tstamp_report.actual_type ==
+ 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
  
--	rc = btrtl_vendor_read_reg16(hdev, RTL_SEC_PROJ, reg_val);
--	if (rc < 0)
-+	ret = btrtl_vendor_read_reg16(hdev, RTL_SEC_PROJ, reg_val);
-+	if (ret < 0)
- 		goto err_free;
- 
- 	key_id = reg_val[0];
 
 
