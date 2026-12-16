@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445324;
-	b=apJinN70XcSCkAJ8aqFAttBzSxdQuZVk/3PnUXOGIr5qanuUFqMzQp9QKBIwvdNldmES
-	 S5VznAwlkZs3npl4sFusmGiP2xP68xYjI4y4U5ukR4h15FODCJzQ7BD/UjPOphqULGPxJ
-	 4BzKN6TSum085HW2UlEWfcw5c3zAAzE52IBHlKoqxzVqWAGKQV7p4BQDGFEzFel408rXi
-	 ip+t9ZnujvKxOKWWZVGZnQnrIg2hHLggrx0SAhSZBBx4IxjWK3X3nAqmoIi0x2catPkCB
-	 V0jwLDUBztCC4YIRAlEvRsvHF0K1fUNoW9L9O7ANNruRNaYfXkedvDV/sGVNJYiRIIg==
+	t=1797445327;
+	b=BsumukmB+M07RjRvax/15rRUz8IzhHn8UWcRKep1s6lC8l9cVhZUoz2awhpI+UoFVzz4
+	 YlaXzh7wglzO3V0wLfC7xa7CRTqEXtXdiDVhdGbC1SANhBEFTelQas8u9hOV3s39+iK33
+	 cVPa0gpvN9+UPbX/LmZG1GYKuI7Ze47+oNxgZRBPhAsPv6Nyby2CocTKmW0jUwt1Ff4F7
+	 v3EPTTYxacNfOX6ECpKXvHfnTIR7t3SAvwTFKjIgBNVjn+ahXdaOxzvq5DK2sqovoMjnq
+	 ZwG9ldi9O6dJ3bxbmf5k0c/kAZQdMa+WrpInmt4SZUcCFPaAcl9TEFd3pI+qdLamjxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AV4vk935Ls8R8IMmtEA+gKBYd9l/WCttIrENXduTLdw=;
-	b=iw6RU6xMu+jy8bYRl4pC8uO3XEwA3ROyc6FjaxE64ZXajl5lJqrIUOFysm2RQKteS9XH
-	 722E4pzii4evORgqOTTU4Q6cUaZk43iwWAXXy54jK6F3h3DsZYxZyHsSCQGg9tUr8I/tJ
-	 gMWEcB74+KIY5Y3LvH0bPiMRERvTEXXwmFwjphcKAJ3Y9QaaTvBt3C97UcVDoOJXZjoiF
-	 /JZXpUKhfZOIoiaVs+d/qJDPw/4AYqBhLO+GMPqmkTJV4HWVnoAzq8UvQaldOSqrvmGAk
-	 /zxV6H4iebUybBtaucCCRxGmBfzeHrH6uiw00/+PRaZguTP/qAq3kL1RESC8p7sVRbA==
+	bh=k3RQHaCd1w5CKpIDxfBxsyvdu3CBi6NZRz7iruLHq1s=;
+	b=sjQI6ltvcuC5Rc5WsSejd7095JYq5vpY55yX/WzvrfbOMLfZhjN4huJowac6NPUMOS2X
+	 bp1ZOzh+1xZC/xS1TWWrYPGFtIZ5z7YnLWGZDmqtKWpT6dMt0C6WVvW3WQpBieH0amwC1
+	 ZxVQTcS7ZxdjymLR6GwL1JE7/EaAybHhr2gTdPAdlMTzoU8HWEUSsWbBHAiTzeUb57/ws
+	 V279t/kSZISoDVk5HZHqWtxnh/52YkHiu9d7wnEl246IvQw6GYph+kgAxPUO0exwirWYI
+	 0P+2uDVVx6gSFLu8s3bCLpQfPkwC/P7hUKSbDxiLU6lrPr9Sn0+gc0h/HJQcUCyGtxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR4avdHD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EXiAqGmp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A0B606A31D;
-	Wed, 16 Dec 2026 18:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A1FE606A320;
+	Wed, 16 Dec 2026 18:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR4avdHD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EF51F00936;
-	Wed, 16 Dec 2026 18:22:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EXiAqGmp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD5A1F00936;
+	Wed, 16 Dec 2026 18:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445324;
-	bh=AV4vk935Ls8R8IMmtEA+gKBYd9l/WCttIrENXduTLdw=;
+	s=korg; t=1797445327;
+	bh=k3RQHaCd1w5CKpIDxfBxsyvdu3CBi6NZRz7iruLHq1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wR4avdHD5OKuVeey4N8UYy2bpP146SERFNro8dMCGpbNsK7lcR39zm0XYzoQYkNu1
-	 mHTrQNvEjIe+gNdfpFXoydZVHKpZdTCTXied1lQIntyLJB5a/X2NluZfXBMA1gw7Yt
-	 2/2viiyt6OVXMiIohiXGG9va+wZzePjQEcsE2GF8=
+	b=EXiAqGmpOS5aKrKaxk2kdWyRNnjlZJHhPS0C2ncc62IygyvRAhB34NHIuqMWnEhg6
+	 oGHsH/ia7kSum9UvVJI7ks4xkaiXPdnxDOKeV/SLsJnPzlFy6LIYWBc6MUy5hNoN0H
+	 smlDfpf6P+mRZv4oWiqG1hwQ5zjBcVZIsxoIQ4HY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable@kernel.org,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 6.1 421/540] usb: gadget: ncm: validate the NDP chain before parsing
-Date: Wed, 16 Dec 2026 15:51:18 +0100
-Message-ID: <20261216145257.950648551@linuxfoundation.org>
+	Liu Chao <liuc63@xiaopeng.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>
+Subject: [PATCH 6.1 422/540] usb: gadget: r8a66597: fix NULL dereference for unmapped endpoints
+Date: Wed, 16 Dec 2026 15:51:19 +0100
+Message-ID: <20261216145257.977198595@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,98 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Fang Xieyan <fangxy@xiaopeng.com>
 
-commit 46c53aa3b831135fdcb5893d0885b1bc43394c00 upstream.
+commit c303c716cac30f9358ac68f754483914778e80de upstream.
 
-The (d)wNextNdpIndex fields form a linked chain supplied entirely by
-the USB host.  ncm_unwrap_ntb() follows this chain in a do-while loop
-without cycle detection, so a malicious host can force the gadget to
-repeatedly parse the same NDP and allocate datagram skbs until a
-GFP_ATOMIC allocation fails.  This causes avoidable memory pressure
-and allows a malicious host to deny service to the gadget receive path.
+The epaddr2ep[] table is initialized with EP0 at probe time and
+populated for other endpoints when the gadget driver successfully
+enables them.  Entries for endpoint numbers that have never been
+enabled remain NULL.  The table is indexed by endpoint number and the
+lookup mask is USB_ENDPOINT_NUMBER_MASK, so the access itself stays in
+bounds; what is missing is the check for the NULL entry.
 
-Example: a 64-byte NTB16 from the host with a single NDP whose
-wNextNdpIndex points back to its own offset:
+get_status(), clear_feature() and set_feature() index this table using
+the host-controlled wIndex and immediately dereference the result
+without checking it.  A malicious host can send a standard
+endpoint-recipient GET_STATUS, CLEAR_FEATURE or SET_FEATURE request for
+an unmapped endpoint number, triggering a NULL pointer dereference and
+crashing the kernel.
 
-  Offset  0: NTH16  dwSignature     = "NCMH"
-                     wHeaderLength   = 12
-                     wBlockLength    = 64
-                     wNdpIndex       = 12        <- first NDP at byte 12
+Check the looked-up endpoint before using it.  If the entry is NULL,
+stall the control pipe (pipe_stall(r8a66597, 0)) and abort the request,
+matching the existing handling of unsupported recipients.
 
-  Offset 12: NDP16  dwSignature     = "NCM0"
-                     wLength         = 16
-                     wNextNdpIndex   = 12        <- points to itself
-
-  Offset 20: DPE16[0]  wDatagramIndex  = 32
-                        wDatagramLength = 14
-
-  Offset 24: DPE16[1]  wDatagramIndex  = 0       <- terminator
-                        wDatagramLength = 0
-
-  Offset 32: 14-byte Ethernet frame (payload)
-
-The existing do-while loop reads this NDP, processes the datagram
-entry, reads wNextNdpIndex (12), and jumps back to the same NDP
-indefinitely.
-
-Fix this by prewalking the NDP chain using only bounded header reads
-before parsing any NDP.  NDP offsets must be four-byte aligned, so
-following more than block_len / 4 valid offsets proves that the chain
-contains a cycle.  This terminates cyclic chains without imposing an
-arbitrary limit on valid NTBs or allocating skbs before the chain is
-known to terminate.  The prewalk is safe for both NDP16 and NDP32.
-
-Fixes: 370af734dfaf ("usb: gadget: NCM: RX function support multiple NDPs")
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
 Cc: stable@kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260915110833.2721086-1-qwe.aldo@gmail.com
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Link: https://patch.msgid.link/20261111030206.64608-1-fangxy@xiaopeng.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_ncm.c |   25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/usb/gadget/udc/r8a66597-udc.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1185,6 +1185,7 @@ static int ncm_unwrap_ntb(struct gether
- 	unsigned	dg_len, dg_len2;
- 	unsigned	ndp_len;
- 	unsigned	block_len;
-+	unsigned int	ndp_count, next_ndp_index;
- 	struct sk_buff	*skb2;
- 	int		ret = -EINVAL;
- 	unsigned	ntb_max = le32_to_cpu(ntb_parameters.dwNtbOutMaxSize);
-@@ -1230,6 +1231,30 @@ parse_ntb:
- 	}
- 
- 	ndp_index = get_ncm(&tmp, opts->ndp_index);
-+	next_ndp_index = ndp_index;
-+	ndp_count = 0;
-+
-+	/* Validate the NDP chain before allocating datagram skbs. */
-+	while (next_ndp_index) {
-+		if (next_ndp_index % 4 ||
-+		    next_ndp_index < opts->nth_size ||
-+		    next_ndp_index > block_len - opts->ndp_size) {
-+			INFO(port->func.config->cdev, "Bad index: %#X\n",
-+			     next_ndp_index);
-+			goto err;
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1174,6 +1174,10 @@ __acquires(r8a66597->lock)
+ 		break;
+ 	case USB_RECIP_ENDPOINT:
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			return;		/* exit */
 +		}
-+
-+		/* More aligned offsets than fit in the NTB imply a cycle. */
-+		if (++ndp_count > block_len / 4) {
-+			INFO(port->func.config->cdev, "NDP chain cycle\n");
-+			goto err;
-+		}
-+
-+		tmp = (__le16 *)(ntb_ptr + next_ndp_index);
-+		tmp += 3; /* skip the signature and length */
-+		tmp += opts->reserved1;
-+		next_ndp_index = get_ncm(&tmp, opts->next_ndp_index);
-+	}
+ 		pid = control_reg_get_pid(r8a66597, ep->pipenum);
+ 		if (pid == PID_STALL)
+ 			status = 1 << USB_ENDPOINT_HALT;
+@@ -1210,6 +1214,10 @@ static void clear_feature(struct r8a6659
+ 		u16 w_index = le16_to_cpu(ctrl->wIndex);
  
- 	/* Run through all the NDP's in the NTB */
- 	do {
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			break;
++		}
+ 		if (!ep->wedge) {
+ 			pipe_stop(r8a66597, ep->pipenum);
+ 			control_reg_sqclr(r8a66597, ep->pipenum);
+@@ -1270,6 +1278,10 @@ static void set_feature(struct r8a66597
+ 		u16 w_index = le16_to_cpu(ctrl->wIndex);
+ 
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			break;
++		}
+ 		pipe_stall(r8a66597, ep->pipenum);
+ 
+ 		control_end(r8a66597, 1);
 
 
