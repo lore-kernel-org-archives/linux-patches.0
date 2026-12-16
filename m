@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436251;
-	b=TtFQhkrxl/8F9E1tMia5QyDg2g+XF7/HtfjliFWZKNOM2Q/BlCiNoUwIozGp1PMiHiDW
-	 t3+No4J2wNkIG0FL+1DwxwdwYfOOmemp0VZ6XCdd+W13f9Ef1vLDpXYVXiSSg6Hz5d1op
-	 3vKe5TYm+oEwkkUEK5dBoelZau7J4X8oao1PkmahXhT4R55VQWYnr0qFz56E+EaNxH/KK
-	 0EPxVoA7xXDinXEhGZ56qxb4p5hPm39Ls0Iox9cgRrLBlxHWu46PBbJM54nZyLVyhnOJk
-	 O1LJQNZzoyma9pC+UJYE0NzYpYKWZWf/7ouy8yR9GlSTEAb31UXoO67zjbGG57rW63g==
+	t=1797436254;
+	b=rd/jIe2yWiZaX+7VCBG5y5QVG0zKfoHDKMiGS28MpAQTWFaY6ojBBpzshCjZcN3d1gVp
+	 vnZb+eqBGzjSTYL/N2Wy7+hCKQJjel94Rj76GWzgacaPAjUTjBR8P13DG/14KBsLI7siS
+	 /s7s51LZ1umJN9esBiegHUiYcyowVG6y5x0QqH/zPkyaMZyZepX2Jq/NYFd4rPhDlQqVC
+	 t3caFoFaPqh9aaCK79xfZzzz0uoEPRtdEr8bQjWBhLdUo5uNlZOM/1j4/Gt7egHYSsTrx
+	 HOE1vEnEhiwnTIKYzcojCZ55zECtez8q/QM99yHfAAnJPlMfdP6N79AmBVDyC2TUUvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436254;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0503hiGzaKrOOoY5sBRjTpq6IEtE+B4/fzSz4Rba+aI=;
-	b=nPWPHZcd2nXTlcOfVbVlOeA2GWuB5xxuvJxP6X9z0aItrNmX6WnoNSmJwn0qaNLtUgMu
-	 uki8vniqsxKZaAiaZvYJuG/lWzUmnvQPJMAglZhSTNhXiquT/67w+OrgsAFI4Id5pgD33
-	 8icoFJnDGp2/2Pb4cdBT8hsLb8j2aa5wQgZP0TSA1spgMLtAIqTuf/S0a05lFkSv9Weri
-	 cIcw6hxvmUdUt4pUwQvdma23yo9vGXAsoBaz0NOSciuzEKPAgYFZ5rkDGTSEDG5PGSJAp
-	 NT3rvqv+TvbRiGFsKRRv2iQ8DO7xny6PI6OJnZJ8F9HKHsBZ0efN/0jzsMu85ycvm1w==
+	bh=CMKLrt5uYi3B134gBfk3/07TRmceAv4gzmkzLdz0Z9g=;
+	b=BwvDE2pc865Az3AlczD3+NYLdn6b7mXioHAB/7MvETp7SG+SZkDK2+Gle+zmZ55CyWas
+	 d4kf5cxPEYh/Kn/BOmwzPrzKjmrNpulN0P3BMtmwSqbphxzIxRH/Kd/WqJIb8T/rCSMBw
+	 7uAkdfbv/1ipUFWpgY7gDsO0W+O6McZs3MwtIiua8PNkJrapWGncamSiaelfDuV9lqeBK
+	 y7W+1msrAd6OpmFLNj8LaTbnExxY5KQzQMQVVm7+30cjVnN0roMbBzjo+LSb1wII/bLz/
+	 wC/a8GAHV+EmK0jxaeBBI8TbhqQxbjwWFavw3KKp5YCfRUIF+bcQOCLptem+TRMUQ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls1Qz9Wo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxE7b1cC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE6F60A381B;
-	Wed, 16 Dec 2026 15:50:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEA8606A337;
+	Wed, 16 Dec 2026 15:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls1Qz9Wo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3149A1F01562;
-	Wed, 16 Dec 2026 15:50:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxE7b1cC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A8E1F00936;
+	Wed, 16 Dec 2026 15:50:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436251;
-	bh=0503hiGzaKrOOoY5sBRjTpq6IEtE+B4/fzSz4Rba+aI=;
+	s=korg; t=1797436254;
+	bh=CMKLrt5uYi3B134gBfk3/07TRmceAv4gzmkzLdz0Z9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ls1Qz9WoG3AgyNifYUKNgTkb9ez/YFuOopWtdMB83U2bHPYqSAY/FP1DUbVfCY5VM
-	 Kv7aKzLp3DwV4Q1uAe7+7FhDyDJtMUgETG9NLBxUQcK+/SnkQAW0dTMCSCLYPACVTr
-	 UYnyiCMovVxOD1CGyo88FUBNWKoMTCyQBOS5qQQQ=
+	b=VxE7b1cCUy+5aoJwuNckgitGFBP3tkOwV3b9I48bqTvwUisqoppQQS8nsA2oOEZG1
+	 m6B003EQxwrn0CZtrqn1gMSA46LgCH+E3wk7ujXl6QI0mNYXl8FK0Ald4fXc/Nw4Ex
+	 1XEDqmAj3SMbrcRxiqZ1fwbSGNFBtUj7wII04ubw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 7.3 0982/1124] misc: fastrpc: drop the DSP-response reference on channel removal
-Date: Wed, 16 Dec 2026 15:52:03 +0100
-Message-ID: <20261216145407.402610445@linuxfoundation.org>
+	Usama Arif <usama.arif@linux.dev>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 7.3 0991/1124] perf/core: Fix perf_sample_data reuse across software events
+Date: Wed, 16 Dec 2026 15:52:12 +0100
+Message-ID: <20261216145407.614947996@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,56 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+From: Usama Arif <usama.arif@linux.dev>
 
-commit 5cb8f2410bee3fe47bb152d0878cfce0ed716930 upstream.
+commit b57e800b6e70a0957642ab2bf1db3e176ac229b5 upstream.
 
-fastrpc_invoke_send() takes a second reference on the invoke context
-before calling rpmsg_send(), to be dropped later by whichever side
-consumes the eventual DSP response: fastrpc_rpmsg_callback() for a
-real reply, via schedule_work(&ctx->put_work).
+do_perf_sw_event() passes one on-stack struct perf_sample_data to every
+matching event. perf_prepare_sample() fills in the fields an event
+samples, marks them in data->sample_flags and skips fields that are
+already marked, and those marks survive from one event to the next.
 
-fastrpc_notify_users(), called from fastrpc_rpmsg_remove() when the
-rpmsg channel goes away (e.g. on subsystem restart), only completes
-each pending context with -EPIPE so its waiter can return - it never
-schedules the matching put. Since the channel is gone, no response
-will ever arrive to trigger it through the normal callback path
-either. Every context that was genuinely in flight (successfully
-sent, not yet answered) at the time of an SSR therefore leaks that
-second reference, and with it the context, its DMA maps, and the
-reference it holds on fl and cctx.
+So a sampling event later in the list emits the sample ID, timestamp,
+pid/tid and callchain prepared for an earlier one. Its record size is
+computed from the earlier event's dynamic fields as well and can come
+out smaller than what is written, in which case the kernel writes past
+its ring-buffer reservation over the records that follow.
 
-Schedule the same put_work that a real response would have
-triggered, exactly as fastrpc_rpmsg_callback() does. rpmsg guarantees
-.callback and .remove are mutually exclusive for a given device, so
-there is no concurrent real response that could race with this.
+Two "perf record -e page-faults,context-switches -c 1 -a" sessions
+running at the same time hit this: the one started first gets the
+other's sample IDs and fails with "Bad address".
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Cc: stable@kernel.org
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-5-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Commit:
+
+   1d1bfe30dad5 ("perf/core: Fix perf_sample_data not properly initialized for different swevents in perf_tp_event()")
+
+fixed the same problem for tracepoints. Do the same here: initialize
+the struct for each matching event. While at it, drop the unused 'data'
+argument of perf_swevent_match().
+
+Fixes: bb447c27a467 ("perf/core: Set data->sample_flags in perf_prepare_sample()")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261119211235.99805-2-usama.arif@linux.dev
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/fastrpc.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/events/core.c |   17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2690,6 +2690,13 @@ static void fastrpc_notify_users(struct
- 	list_for_each_entry(ctx, &user->pending, node) {
- 		ctx->retval = -EPIPE;
- 		complete(&ctx->work);
-+		/*
-+		 * fastrpc_invoke_send() took a second reference for the
-+		 * DSP response that will now never arrive since the
-+		 * channel is gone; schedule the matching put the same
-+		 * way a real response would via fastrpc_rpmsg_callback().
-+		 */
-+		schedule_work(&ctx->put_work);
- 	}
- 	spin_unlock(&user->lock);
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -11187,7 +11187,6 @@ int perf_exclude_event(struct perf_event
+ static int perf_swevent_match(struct perf_event *event,
+ 				enum perf_type_id type,
+ 				u32 event_id,
+-				struct perf_sample_data *data,
+ 				struct pt_regs *regs)
+ {
+ 	if (!perf_pmu_enabled(event->pmu))
+@@ -11255,11 +11254,10 @@ find_swevent_head(struct swevent_htable
  }
+ 
+ static void do_perf_sw_event(enum perf_type_id type, u32 event_id,
+-				    u64 nr,
+-				    struct perf_sample_data *data,
+-				    struct pt_regs *regs)
++				    u64 nr, struct pt_regs *regs, u64 addr)
+ {
+ 	struct swevent_htable *swhash = this_cpu_ptr(&swevent_htable);
++	struct perf_sample_data data;
+ 	struct perf_event *event;
+ 	struct hlist_head *head;
+ 
+@@ -11269,8 +11267,10 @@ static void do_perf_sw_event(enum perf_t
+ 		goto end;
+ 
+ 	hlist_for_each_entry_rcu(event, head, hlist_entry) {
+-		if (perf_swevent_match(event, type, event_id, data, regs))
+-			perf_swevent_event(event, nr, data, regs);
++		if (perf_swevent_match(event, type, event_id, regs)) {
++			perf_sample_data_init(&data, addr, 0);
++			perf_swevent_event(event, nr, &data, regs);
++		}
+ 	}
+ end:
+ 	rcu_read_unlock();
+@@ -11291,13 +11291,10 @@ void perf_swevent_put_recursion_context(
+ 
+ void ___perf_sw_event(u32 event_id, u64 nr, struct pt_regs *regs, u64 addr)
+ {
+-	struct perf_sample_data data;
+-
+ 	if (WARN_ON_ONCE(!regs))
+ 		return;
+ 
+-	perf_sample_data_init(&data, addr, 0);
+-	do_perf_sw_event(PERF_TYPE_SOFTWARE, event_id, nr, &data, regs);
++	do_perf_sw_event(PERF_TYPE_SOFTWARE, event_id, nr, regs, addr);
+ }
+ 
+ void __perf_sw_event(u32 event_id, u64 nr, struct pt_regs *regs, u64 addr)
 
 
