@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438422;
-	b=VA251Z+HqgZWldj6zuiaLmM39QYoQyLmHkyEcMZ7Asu8dtVqSpebPwiVNNxW0fBJmlJ1
-	 fanCcvtZ+ptoZAsUdlJVyE9OtWzr9LGzJfv9n+TenHf5tVBVKfJ1GOWgE7HSCWmxkO6Er
-	 +9ZSuuIbBP0yeyCi1riLcjtbD7K6pddsrWeMh6G7NqgQ1Bgx9BbfoGnWNnthm1V0JIscQ
-	 ZieFP/+3ZGybm6PEVSp6Xecw3MpNRazu2Iza7P6EOrks6dlMW2A8P+SbU1gpG0Y/wi+0J
-	 lIXJDbH7qWSbFzNXsH6BZXEMBimc0fS7sS1Rrr1hDVulo75s+M3yWcKYfsprXiR6CWg==
+	t=1797438424;
+	b=KqLcVvb4g0+jlG3QNqE7B/DmIqGQXlbUPFoAc8cM7EriLelY/6wbpfp6ADgBXhJm5pz2
+	 LFJntw051TmsEoGlUMg9aS6gkp8Wm/pHl+dl3gRASf51n/cVYtD/isRYf33BZ3eHnbaeJ
+	 qxDmPKo6bMPQ5h/+nrIWkVDuTmWF/IoPBOMO77uIoxilCGWJGbYT+T8n/i7st2r2hzA7x
+	 rXN1Gt1gHD11JYzzP3LDg5hppO2DD1sb8rtdv91ZoMnwAglJWo0CTEuL+YGdiMUMT9hyQ
+	 yJ1a/G9gmz+xtedTKjqVq4mV45kkjmyyTuRXbMegkW0YTGMDW//RugFam/a20KOeb/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iZE+gN41Iw9RyAY/PT9rWNYQD0H12A455YUEbNLn4qQ=;
-	b=JQVJBL9e0Pr++O0EPU14u5IFe9t9pn+oalhua/D/nHcF7SPypkFSIDA5in7J/BNI1SAv
-	 9JYhukPEhZ83BhKOt85gh1k5fZwQRwDHWCs/Mg+a18l7lmQiMGzhjaK+kL4qHGv5BBtTK
-	 25+D/x5R628lBPA799r+6A5n1KIXnbvy22EjQL5UIF2mPbbjIE/7EZkHpTmVL1UKHcCmG
-	 Rnqxiy0gqckBCInEeWGSu7jcx9M95AthE+LJtIamiXIAnGiZbg4RUzR6XolNJ81wwhlKS
-	 PIzSN/SMG3l0zew36Q5xgx/cvNXTrjrzoXc+Q1fwlDiE2p8ibR9EFvu6UFAcV7CWgWA==
+	bh=YfUddpOJCl0tzQlJao6yk+45dCcbCetF8CKM/HDWivM=;
+	b=u9/VvN02enhXNq0nHzeropR7MmfcwocQin0EDgwT7Rco6gGsUvDUwNG5pHS5Z3c120pa
+	 2GKZnTTpOSjOh4QInFfUld7vo011fL8QkEHXn9kgGN7EyUN7SFeQtHChbmzlqySrkupZ9
+	 wqAul46vVfV9yCWNHrCo6dKfzl6N/P0DgcR+jr7BcILlsIMtfjun/ViLgjj/cmQ70lvdx
+	 1gbVf7ewsxtPs7apHCQCXqcpxbeDDNioq3RA02SINaRWasR620ybIgGfpMmyBOAVwOhb2
+	 JC4SajATBc/RwKvAAc/UKust4M37+6CTSDhi3s6jEvBe3J6ipIfw0t27vK/k4HyXcBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFO5Ic++;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kai4qzTp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA51606A320;
-	Wed, 16 Dec 2026 16:27:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96BC606A320;
+	Wed, 16 Dec 2026 16:27:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFO5Ic++
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B6BD1F01569;
-	Wed, 16 Dec 2026 16:27:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kai4qzTp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6AD1F01562;
+	Wed, 16 Dec 2026 16:27:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438421;
-	bh=iZE+gN41Iw9RyAY/PT9rWNYQD0H12A455YUEbNLn4qQ=;
+	s=korg; t=1797438424;
+	bh=YfUddpOJCl0tzQlJao6yk+45dCcbCetF8CKM/HDWivM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YFO5Ic++cxTRBh8NzEouSkS6fiD5axrq6EAaDuClr7ofWb4E2Q8VNH77/C3kxdrMX
-	 J5uJZfFBf56RU+0HOwABt7RbMm/uHcFjiPDR18iDBBrBIKMUk5XcVpfMjrZXZnKO2J
-	 MPBDbnlGXdmweY8JFaMhNFAviSi0wAPL+4nZQ4gw=
+	b=Kai4qzTpNePpMLLsKrz0TzMz5ad9JO7fI0bG0eAXqxy9auu1qb0QEQVLg7X5nC8+V
+	 86r9QC2o836YrvA7VnJwtJuCcksCxtrwXG8ceSj8DXt42UVkURZxENkbHnkI2BE3GH
+	 VIDNUzT8BQZAD2uDSzxCQzlna3TZxGenrUNkn/5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cong Nguyen <congnt264@gmail.com>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	David Carlier <devnexen@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 336/986] gpio: omap: do not unprepare the debounce clock twice on probe failure
-Date: Wed, 16 Dec 2026 15:43:15 +0100
-Message-ID: <20261216145337.356473313@linuxfoundation.org>
+Subject: [PATCH 6.18 337/986] tracing/filters: Fix MATCH_END_ONLY on dynamic char arrays
+Date: Wed, 16 Dec 2026 15:43:16 +0100
+Message-ID: <20261216145337.378027919@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,45 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cong Nguyen <congnt264@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-[ Upstream commit f90e53a046cea6eaec0e50efb50a9f3957ba9f16 ]
+[ Upstream commit 0007fdb4c997937d7c89f945c718f0605f9b7d04 ]
 
-The debounce clock is now obtained with devm_clk_get_prepared(), so
-devres unprepares it when probe fails or the device is unbound. The error
-path added for a failing pm_runtime_resume_and_get() still calls
-clk_unprepare() on the same clock by hand.
+regex_match_end() assumes the length counts a trailing NUL, which is
+wrong for a __dynamic_array() of char. On xfs_lookup,
+'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
 
-When pm_runtime_resume_and_get() fails and a debounce clock is present,
-the clock is unprepared twice. The second clk_unprepare() warns that the
-clock is already unprepared.
+Replace it with regex_match_end_str(), which uses strnlen(), for all
+MATCH_END_ONLY filters and give that the regex_match_end() name.
+Rename regex_match_end_dynstr() to regex_match_end_dyn() to match.
+The char pointer path passes strlen() + 1, so it is unaffected.
 
-Drop the manual clk_unprepare().
-
-Fixes: 9df982f1f283 ("gpio: omap: handle debounce clock preparation failure")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Reviewed-by: Andreas Kemnade <andreas@kemnade.info>
-Link: https://patch.msgid.link/20261124085231.3696739-1-congnt264@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261204040238.5221-1-devnexen@gmail.com
+Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-omap.c | 2 --
- 1 file changed, 2 deletions(-)
+ kernel/trace/trace_events_filter.c | 24 ++++--------------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index 07487424f4da8..368523d035038 100644
---- a/drivers/gpio/gpio-omap.c
-+++ b/drivers/gpio/gpio-omap.c
-@@ -1473,8 +1473,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	ret = pm_runtime_resume_and_get(dev);
- 	if (ret < 0) {
- 		pm_runtime_disable(dev);
--		if (bank->dbck_flag)
--			clk_unprepare(bank->dbck);
- 		return ret;
- 	}
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index 3dab3d2132b14..36beb7a5170fa 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1065,16 +1065,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
+ }
  
+ static int regex_match_end(char *str, struct regex *r, int len)
+-{
+-	int strlen = len - 1;
+-
+-	if (strlen >= r->len &&
+-	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
+-		return 1;
+-	return 0;
+-}
+-
+-static int regex_match_end_str(char *str, struct regex *r, int len)
+ {
+ 	int slen;
+ 
+@@ -1088,7 +1078,7 @@ static int regex_match_end_str(char *str, struct regex *r, int len)
+ 	return 0;
+ }
+ 
+-static int regex_match_end_dynstr(char *str, struct regex *r, int len)
++static int regex_match_end_dyn(char *str, struct regex *r, int len)
+ {
+ 	int slen = strlen(str);
+ 
+@@ -1986,18 +1976,12 @@ static int parse_pred(const char *str, void *data,
+ 
+ 		if (field->filter_type == FILTER_COMM) {
+ 			pred->fn_num = FILTER_PRED_FN_COMM;
+-			if (pred->regex->match == regex_match_end)
+-				pred->regex->match = regex_match_end_str;
+-
+ 		} else if (field->filter_type == FILTER_STATIC_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRING;
+ 			pred->regex->field_len = field->size;
+-			if (pred->regex->match == regex_match_end) {
+-				if (!field->size)
+-					pred->regex->match = regex_match_end_dynstr;
+-				else
+-					pred->regex->match = regex_match_end_str;
+-			}
++			if (pred->regex->match == regex_match_end &&
++			    !field->size)
++				pred->regex->match = regex_match_end_dyn;
+ 
+ 		} else if (field->filter_type == FILTER_DYN_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRLOC;
 -- 
 2.53.0
 
