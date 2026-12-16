@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433557;
-	b=AQyp7sQlem+rKqCynVj6GFjse/RAwHqRlQpT4mc7FmVJ0zr/0lKwleyV/sBxG3VW9PvF
-	 3wlzBMZx4vOE8d9Ym2l4ZPQpOwt3HTlmIkzVrBxV3u170viWawT8/63SBLSwGsvx2+2iS
-	 TRz+dBMyB6gWAPLn/jx6wfwe3kE7JJ6f8IcVAjDK9yHfYPPe/JF6RAlm+f2tVAUk6w5WM
-	 maqKmH5Y7BbM710qBz/il7/t8v0F6hA0L0LsvbDmzyGouSkAp4UXulKIGpRwm05FJxePa
-	 t1jzdr8ARVdTDbRfvd52kG1tBHbxibR5j/jg5Bwt2efoQmBKMi1nsQ85E4omMc9kuTQ==
+	t=1797433560;
+	b=clX+aJP6KnGVGvi8P0k/I6FZHVX3Hp1k47p044B4j622653C2MiZS8LU+kUel/W9J2+I
+	 MsYtJyDrgfxjdSdv6kM4q1DxmnUihlOjb6jsTcRQFQzk24QQFMIP8dv8nPN+Q+m1cibnB
+	 AN0azVDCfG5kgqdeDHb7IUCJu5BZmkEkUbvf2Tpv85I1Pxu7/EjvnJFKFF6Q9Y7/Hm7Qv
+	 bt1dL19OQl0IxiBr/mg1Y6mK/p64M/+BNwrWZn4Kd7W9tuEE+NpmSNf8S944wr0I/nn5d
+	 EO37k87xeI0vRrjHMO7ml33SiFwf3z2es3srXskEL1rW49Wu+gsCw3VgbWjitxdqV2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vsANO1gpiJNQu4oEZcElw9PRX1et0BPV9V2FT5xPCTw=;
-	b=EeJLh+Olc2tpQrdg0c+zjDLxPCEvpJZvzx/zXXU0Ryd+iY6/noXyLqsIatsB75sa0JSL
-	 //GlcNnxngEH8Hu4GeMOiq0/COfBrpgRJT9hGgLQQDN62b6lQDr1Pfeiylfx2FBexKORp
-	 6+hQBxdxbzloNvmH7Bmef70a/WOagWF3yDlP/KYCzB2isI7pvvuSgEtBY2dBFsdZ5xyEp
-	 GntE8fsxUtTISCSknuIOAtVKJo0on9crMp5n4NITLuuzC0Ko/3Mtw7+q1BMOnU81/5Y/2
-	 8aEsld8Klzn1tzLujzpYYWqOPvKul4V6tY+zU/TAEA9vCzLakdIqTyTsg4XB2vMpWvg==
+	bh=IlRgDw70HPGPNJNEJdrHDY/Uqd9AI/Ok+Lo3RxqR//4=;
+	b=EZABbOFkt0sQ7CBWtL6IG25oR666MIXgeuCEZ6qcTg0HrhQ3a2Fb0cEt5nNeeIibcGdX
+	 YUptqt4BiqMLMt9l8lzVJX74XmyPGecitbuurNEJUggQSpT3gnGKRneo5dJoSq8oA9Xlw
+	 8Ul7HAcWdq7vfUBh8LMKBiPo6AHS5cYGzO8BSGrIzNUUyw1t7FZDuuxIyAdjOCYkRgjGO
+	 Mw16Jf9y1lF05MxQ/dl+nuBZq502KVqL/mZqfmRR95kDR6O5wR+566ei7vSTJhmPytShy
+	 X/oE2UhQp/k/kwgbzw3tfs7g45AohvTEYoybECSoV4pRlgAsSq8PjEr1vJQlA+du2lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4Qiyb4O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bm+NEPrN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B81C606A31D;
-	Wed, 16 Dec 2026 15:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBE8606A31D;
+	Wed, 16 Dec 2026 15:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4Qiyb4O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0FB1F00936;
-	Wed, 16 Dec 2026 15:05:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bm+NEPrN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607F21F00936;
+	Wed, 16 Dec 2026 15:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433557;
-	bh=vsANO1gpiJNQu4oEZcElw9PRX1et0BPV9V2FT5xPCTw=;
+	s=korg; t=1797433559;
+	bh=IlRgDw70HPGPNJNEJdrHDY/Uqd9AI/Ok+Lo3RxqR//4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E4Qiyb4OvIA4iGg2QUywzT/koR5GTWEptR287tb01VpYBshlpGdhjXH+WAgx9uVmT
-	 OVRzkbBeBDfM7vpwJOU8a/CcTEEBVdwUbDSvEZDwebB92rgugPRHRHcVaATDlAoGct
-	 XxPEY0tOl1t55015A2eMd5FUjQ0JyYwqLrvgVuLI=
+	b=Bm+NEPrNX51TOR1dt8C0D1WfIL1ewzJny5+74/zAcugM9j6slY70DPWrKyaatXaLG
+	 Q+4MM1GflMJZ3bIOns5s4Az2iY3mg8nLMMzCHV5aZ+p186r3m0b+sZqIj+nja4CVCi
+	 LEDH1hXw4xh6ov0ljYSB/JPu3or1BXz1/wQRn50U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0206/1124] bpf, sockmap: Subtract all dropped bytes from the return value
-Date: Wed, 16 Dec 2026 15:39:07 +0100
-Message-ID: <20261216145347.686792927@linuxfoundation.org>
+Subject: [PATCH 7.3 0197/1124] RDMA/irdma: Do not change mr->pd in driver during rereg_mr
+Date: Wed, 16 Dec 2026 15:38:58 +0100
+Message-ID: <20261216145347.470505283@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,50 +68,165 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit fa84be67b5bc2999c6962e18c5deee2e90483bfb ]
+[ Upstream commit ab5389ccf8bcd312a620f974ef94c174067ac1c8 ]
 
-When an sk_msg prog returns SK_DROP, tcp_bpf_send_verdict() frees the full
-message. It then subtracts tosend bytes from *copied, the return value of
-sendmsg(). But tosend is the number of bytes that the verdict applies to.
-After bpf_msg_apply_bytes() tosend can be less than the message size. Then
-sendmsg() reports dropped bytes as sent.
+Previously, IB_MR_REREG_PD would cause the driver to set
+iwmr->ibmr.pd to the new PD before reregistering with HW because
+irdma_hwreg_mr() retrieves the PD from there.
 
-Subtract the number of bytes that sk_msg_free() frees. After an error the
-SK_PASS branch already does this. The SK_REDIRECT branch does the same if
-the message is not the cork. Nothing changes when tosend is equal to the
-message size. Otherwise sendmsg() now returns -EACCES if it sends nothing.
+ib_uverbs_rereg_mr() only moves the PD usecnt from the old PD to
+the new one and updates mr->pd itself after the driver's
+rereg_user_mr() call succeeds.
 
-Fixes: ca70b8baf2bd ("tcp_bpf: Fix the sk_mem_uncharge logic in tcp_bpf_sendmsg")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-5-alexei.starovoitov@gmail.com
+So, if the rereg_user_mr() call fails, the MR is left pointing at
+a PD that does not account for it while the old PD keeps the reference,
+which means the old PD can never be deallocated, while the new PD can
+be deallocated even though the MR still points at it.
+
+Fix this by removing the PD update from the driver and just letting
+the core handle it. This required plumbing the PD as an argument
+through a few functions. This works because the core passes the
+PD unconditionally and provides the current PD if IB_MR_REREG_PD is
+not set.
+
+Fixes: 5ac388db27c4 ("RDMA/irdma: Add support to re-register a memory region")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Link: https://patch.msgid.link/20261029135306.1372393-1-jmoroni@google.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/irdma/verbs.c | 34 ++++++++++++-----------------
+ 1 file changed, 14 insertions(+), 20 deletions(-)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index e78cf6073dfad..4e0e6fad120cc 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -523,12 +523,12 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
- 		break;
- 	case __SK_DROP:
- 	default:
--		sk_msg_free(sk, msg);
-+		/* All of it is thrown away, not only tosend bytes */
-+		*copied -= sk_msg_free(sk, msg) + delta;
- 		sk_msg_apply_bytes(psock, tosend);
- 		/* The verdict holds for apply_bytes, not for ever */
- 		if (!psock->apply_bytes)
- 			psock->eval = __SK_NONE;
--		*copied -= (tosend + delta);
- 		return -EACCES;
+diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
+index cea890930206c..a99d89cc72e31 100644
+--- a/drivers/infiniband/hw/irdma/verbs.c
++++ b/drivers/infiniband/hw/irdma/verbs.c
+@@ -3340,14 +3340,14 @@ static int irdma_map_mr_sg(struct ib_mr *ibmr, struct scatterlist *sg,
+  * irdma_hwreg_mr - send cqp command for memory registration
+  * @iwdev: irdma device
+  * @iwmr: irdma mr pointer
++ * @pd: protection domain to register the MR with
+  * @access: access for MR
+  */
+ static int irdma_hwreg_mr(struct irdma_device *iwdev, struct irdma_mr *iwmr,
+-			  u16 access)
++			  struct ib_pd *pd, u16 access)
+ {
+ 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
+ 	struct irdma_reg_ns_stag_info *stag_info;
+-	struct ib_pd *pd = iwmr->ibmr.pd;
+ 	struct irdma_pd *iwpd = to_iwpd(pd);
+ 	struct irdma_pble_alloc *palloc = &iwpbl->pble_alloc;
+ 	struct irdma_cqp_request *cqp_request;
+@@ -3401,8 +3401,8 @@ static int irdma_hwreg_mr(struct irdma_device *iwdev, struct irdma_mr *iwmr,
+ 	return ret;
+ }
+ 
+-static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
+-				      bool create_stag)
++static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, struct ib_pd *pd,
++				      int access, bool create_stag)
+ {
+ 	struct irdma_device *iwdev = to_iwdev(iwmr->ibmr.device);
+ 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
+@@ -3447,7 +3447,7 @@ static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
+ 		iwmr->ibmr.lkey = stag;
  	}
  
+-	err = irdma_hwreg_mr(iwdev, iwmr, access);
++	err = irdma_hwreg_mr(iwdev, iwmr, pd, access);
+ 	if (err)
+ 		goto err_hwreg;
+ 
+@@ -3678,7 +3678,7 @@ static struct ib_mr *irdma_reg_user_mr(struct ib_pd *pd, u64 start, u64 len,
+ 			goto error;
+ 		break;
+ 	case IRDMA_MEMREG_TYPE_MEM:
+-		err = irdma_reg_user_mr_type_mem(iwmr, access, true);
++		err = irdma_reg_user_mr_type_mem(iwmr, pd, access, true);
+ 		if (err)
+ 			goto error;
+ 
+@@ -3758,7 +3758,7 @@ static struct ib_mr *irdma_reg_user_mr_dmabuf(struct ib_pd *pd, u64 start,
+ 		goto err_release;
+ 	}
+ 
+-	err = irdma_reg_user_mr_type_mem(iwmr, access, true);
++	err = irdma_reg_user_mr_type_mem(iwmr, pd, access, true);
+ 	if (err)
+ 		goto err_iwmr;
+ 
+@@ -3826,6 +3826,7 @@ static int irdma_hwdereg_mr(struct ib_mr *ib_mr)
+ /*
+  * irdma_rereg_mr_trans - Re-register a user MR for a change translation.
+  * @iwmr: ptr of iwmr
++ * @pd: protection domain to register the MR with
+  * @start: virtual start address
+  * @len: length of mr
+  * @virt: virtual address
+@@ -3833,11 +3834,10 @@ static int irdma_hwdereg_mr(struct ib_mr *ib_mr)
+  * Re-register a user memory region when a change translation is requested.
+  * Re-register a new region while reusing the stag from the original registration.
+  */
+-static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, u64 start, u64 len,
+-				u64 virt)
++static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, struct ib_pd *pd,
++				u64 start, u64 len, u64 virt)
+ {
+ 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
+-	struct ib_pd *pd = iwmr->ibmr.pd;
+ 	struct ib_umem *region;
+ 	int err;
+ 
+@@ -3847,11 +3847,10 @@ static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, u64 start, u64 len,
+ 
+ 	iwmr->region = region;
+ 	iwmr->ibmr.iova = virt;
+-	iwmr->ibmr.pd = pd;
+ 	iwmr->len = region->length;
+ 	iwpbl->user_base = virt;
+ 
+-	err = irdma_reg_user_mr_type_mem(iwmr, iwmr->access, false);
++	err = irdma_reg_user_mr_type_mem(iwmr, pd, iwmr->access, false);
+ 	if (err)
+ 		goto err;
+ 
+@@ -3915,11 +3914,6 @@ static struct ib_mr *irdma_rereg_user_mr(struct ib_mr *ib_mr, int flags,
+ 	if (flags & IB_MR_REREG_ACCESS)
+ 		iwmr->access = new_access;
+ 
+-	if (flags & IB_MR_REREG_PD) {
+-		iwmr->ibmr.pd = new_pd;
+-		iwmr->ibmr.device = new_pd->device;
+-	}
+-
+ 	if (flags & IB_MR_REREG_TRANS) {
+ 		if (iwpbl->pbl_allocated) {
+ 			irdma_free_pble(iwdev->rf->pble_rsrc,
+@@ -3932,9 +3926,9 @@ static struct ib_mr *irdma_rereg_user_mr(struct ib_mr *ib_mr, int flags,
+ 			iwmr->region = NULL;
+ 		}
+ 
+-		ret = irdma_rereg_mr_trans(iwmr, start, len, virt);
++		ret = irdma_rereg_mr_trans(iwmr, new_pd, start, len, virt);
+ 	} else {
+-		ret = irdma_hwreg_mr(iwdev, iwmr, iwmr->access);
++		ret = irdma_hwreg_mr(iwdev, iwmr, new_pd, iwmr->access);
+ 	}
+ 
+ 	return ret ? ERR_PTR(ret) : NULL;
+@@ -3983,7 +3977,7 @@ struct ib_mr *irdma_reg_phys_mr(struct ib_pd *pd, u64 addr, u64 size, int access
+ 	iwmr->pgaddrmem[0] = addr;
+ 	iwmr->len = size;
+ 	iwmr->page_size = SZ_4K;
+-	ret = irdma_hwreg_mr(iwdev, iwmr, access);
++	ret = irdma_hwreg_mr(iwdev, iwmr, pd, access);
+ 	if (ret) {
+ 		irdma_free_stag(iwdev, stag);
+ 		goto err;
 -- 
 2.53.0
 
