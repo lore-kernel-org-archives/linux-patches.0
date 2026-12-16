@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399976;
-	b=QlsZg6IpZfyWX0auGhw7LG22YsMqsDColJ5FForZfGa75elToSbgY2ABZxjVxIVqw0Rt
-	 tIhEGp9iRV80u7uUnqwWpzKDXaAPnY6SWPPDsuXn3WeLz1dHHFrND9/4tnf3yYRWq50jf
-	 4Tz3jf+S+Fy6APOYd4a8pJvtqxrMLcQL8wBH52H62P1uiQ1Ot5SSClzga+TvNz8B7c4FG
-	 jmnQmk8yFuVd45IovspCIbECYlfWIwhXZJLvRFR+VChSbo6saE9q4A8KCV6xoush0flGU
-	 mngrrZ96RK4f7sMUpDIWwahL0Gy2OWNrd6qDX9Eki8tKa6tRUgFnUfuYj5LoccFJifg==
+	t=1797399990;
+	b=VM94GTvA70uzXNLC7cZuPUPtiY7OhByRpgnLwmCvztQ7PCIzqlbbgXWZGtgprR/dQtA+
+	 i8skHM26KETPYaUCBmx3BIq6l3/BBjQj5euMsJIS/5E/5D3WldC58l0SZnAc06SsOR6Ff
+	 21sdcBktU3UJHGeQByfIArLexVBd+Vs6WSJlCHQNhAD6psC/yttW/gGWTzav/7eMD8Km/
+	 uMBIiPHaD1zGRFwvQQxz0KoquBcJBNOra8uGBYbfbeF8pgvheqL9fuX5xcmmxJD8gs0D2
+	 I5xuc5UyXzHmm1H+ANo3mjxiWiiQgo1OPYDHQM7H0t8R7OH0uBOrIUR7CnroNpCN1vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1oQLBCZDR7gbBlrBhpa7eYVMozrpKqWzCLt0BOK5kes=;
-	b=10RFzWPdrS90S4Yk0UHp+A/0nA2J0uSvfQtCNsQNi26wnjhjGLyOsmPxHIW6Eje4Wv/x
-	 sRc1j0iimVvFsoWW//WQigzqQBVHkrY1sl3rNaTzVCY0BUs7dHBINjcDTWC3uYCm5qIHW
-	 5+6HzbIcylSHmNxlRkCk7aJRuJLlTJlexf4M8I2UjDLSAHNNY8SUzi7IgflyS+DTVRRUL
-	 miHZKVF4X9l1ncV+Td/mQtQiZRQDNEaLSRt3BZN/h1dZQupZZgK9fZYLJBQiWe3wJJfYw
-	 TIn+VhGC3wFhvRhvz7DdmLDUe5OJGA5pygZv2UmA0u4CB+qwRofY3Y7z6Tdv4TtZSlg==
+	bh=MDXi2PFqqHA5LvwT+JWkRrmfELngks7bLJGJPOomrN4=;
+	b=08FdnIpYJas4h0fWg8sV/E33gQ/Bo65H2jBY+u9AZoRE4BBCk/Jgt/boWciGWIkezGYt
+	 Ib4Te8n72lHe/4xjSmz//EKsvp6kIfnWLw48cy+6JxLwkDXN+TyghY245V6UxIzZmPEY5
+	 umZ8Q/gvONSGfbUQE1XW/XezdzStWCEKVh6l+GUWTyAxpwmJ5y9A93hOAnA3544+wlIBS
+	 JiptRkk/QKGGaFmLU72mch9G6C+4AQ95wCXHLvvfIwy8tbzzA/z+oCB79GmwmSpXA4k5D
+	 MHrGJxLdCR7zCnBZ1QWS7YNn+sTrlvJasIZ33nQzi9Je8+8uE+O4JTL8eS1VAHBBhow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BT49k2gX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/RIZvjy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0127D606A31F;
-	Wed, 16 Dec 2026 05:46:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36377606A31F;
+	Wed, 16 Dec 2026 05:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BT49k2gX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDD251F00936;
-	Wed, 16 Dec 2026 05:46:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/RIZvjy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46AA81F00936;
+	Wed, 16 Dec 2026 05:46:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399975;
-	bh=1oQLBCZDR7gbBlrBhpa7eYVMozrpKqWzCLt0BOK5kes=;
+	s=k20260515; t=1797399990;
+	bh=MDXi2PFqqHA5LvwT+JWkRrmfELngks7bLJGJPOomrN4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BT49k2gXKBIx3n4tjzhUjH6TNC/8FHlvHqZ+ikEAWE+hgehxduyyWB8NKYrvogZqC
-	 Du9L3bRXZApiNkhMU+BzUSg6Y7lv+UAFg37LZZLlPvPfWxeNKHlht2dk4AgFIEmUxu
-	 nWLB8qNPIqaIqu4N7vGsnhksxtAVkiBsB0XcXO2Keeuzm1A38Add01XYlpW6sUcxx+
-	 wTEL5dWQffUbFjAa9IB6w1zknmtrbHyu6qe1IK0E3UxOmFCyiW0uKV1L27BzLtWQya
-	 ZjLysNH/aE4sayaagSuI2NPyxOAp7C6fd2OadMcxsqHfhyPgrYSUb9IpbxVYoekmm/
-	 8mggIJ6jbEBiQ==
+	b=H/RIZvjy1fxzA1m2lXdmFP/++BAADgmI8t2WLdajYoOPwac37iUuEhImvEn8BAFb4
+	 nIVtX/SXc+HZD+ZgJPFuFG3gNgdUqjd2rrPfRyGj/6l40bnEVQX43UyE1KGS79QHrn
+	 gevY+aB0VW/kMyg8lFfFCWa/Se49OqgbwvPU8gjvW7fNt7dVSot5AoN60Gpgc1cTPa
+	 bE4dAcVeAix8C1ffn2Ep/a+ynbmm8k/PL2FqCG2VhrPS8KfuRTdBCKNclZ2Q5zDo1O
+	 RMahvS9vGpxdJ0mbaWVhOgmBPPFO1fbA70pfpcvV67n4QCZJGwRBWqsu3Bpl0mpN1L
+	 6XzrCPyh1W4Vw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 32/37] swiotlb: Use CoCo transition helpers for early pools
-Date: Wed, 16 Dec 2026 11:08:02 +0530
-Message-ID: <20261216053807.127524-33-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 33/37] swiotlb: Avoid redundant clearing of shared pools
+Date: Wed, 16 Dec 2026 11:08:03 +0530
+Message-ID: <20261216053807.127524-34-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,39 +100,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use cc_make_shared() and cc_make_private() for early default-pool
-transitions. These helpers validate alignment and size.
+The shared-memory transition helpers now return zero-filled memory. Pass
+the shared state to swiotlb_init_io_tlb_pool() so shared pools do not
+get cleared again. For early shared pools, defer clearing until the
+private-to-shared transition, which happens before the pool is used.
+Retain explicit clearing for pools that remain private.
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- kernel/dma/swiotlb.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ kernel/dma/swiotlb.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 6aac6947890d..87902ae26a40 100644
+index 87902ae26a40..18ed9652aeb1 100644
 --- a/kernel/dma/swiotlb.c
 +++ b/kernel/dma/swiotlb.c
-@@ -375,8 +375,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
+@@ -383,9 +383,9 @@ void __init swiotlb_update_mem_attributes(void)
+ 	}
+ }
  
--		ret = set_memory_decrypted((unsigned long)mem->vaddr,
--					   bytes >> PAGE_SHIFT);
-+		ret = cc_make_shared(mem->vaddr, bytes);
- 		if (ret) {
- 			pr_warn("Failed to decrypt default memory pool, disabling it\n");
- 			swiotlb_mark_pool_used(mem);
-@@ -707,7 +706,7 @@ void __init swiotlb_exit(void)
- 		bool leak_pages = false;
+-static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
+-		void *vaddr, unsigned long nslabs, bool late_alloc,
+-		unsigned int nareas)
++static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem,
++		phys_addr_t start, void *vaddr, unsigned long nslabs,
++		bool late_alloc, unsigned int nareas, bool cc_shared)
+ {
+ 	unsigned long bytes = nslabs << IO_TLB_SHIFT, i;
  
- 		if (io_tlb_default_mem.cc_shared &&
--		    set_memory_encrypted(tbl_vaddr, tbl_size >> PAGE_SHIFT))
-+		    cc_make_private((void *)tbl_vaddr, tbl_size))
- 			leak_pages = true;
+@@ -410,7 +410,10 @@ static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
+ 		mem->slots[i].pad_slots = 0;
+ 	}
  
- 		memblock_free(mem->areas,
+-	memset(vaddr, 0, bytes);
++	/* Shared pools are zeroed when transitioned to shared memory. */
++	if (!cc_shared)
++		memset(vaddr, 0, bytes);
++
+ 	mem->vaddr = vaddr;
+ 	return;
+ }
+@@ -526,7 +529,8 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+ 		return;
+ 	}
+ 
+-	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas);
++	swiotlb_init_io_tlb_pool(mem, __pa(tlb), tlb, nslabs, false, nareas,
++				 cc_platform_has(CC_ATTR_MEM_ENCRYPT));
+ 	add_mem_pool(&io_tlb_default_mem, mem);
+ 
+ 	if (flags & SWIOTLB_VERBOSE)
+@@ -648,7 +652,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 		goto error_slots;
+ 
+ 	swiotlb_init_io_tlb_pool(mem, virt_to_phys(vstart), vstart, nslabs, true,
+-				 nareas);
++				 nareas, io_tlb_default_mem.cc_shared);
+ 	add_mem_pool(&io_tlb_default_mem, mem);
+ 
+ 	swiotlb_print_info();
+@@ -915,7 +919,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		goto error_slots;
+ 
+ 	swiotlb_init_io_tlb_pool(pool, page_to_phys(tlb), tlb_vaddr, nslabs,
+-				 true, nareas);
++				 true, nareas, mem->cc_shared);
+ 	return pool;
+ 
+ error_slots:
+@@ -2111,7 +2115,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		}
+ 
+ 		swiotlb_init_io_tlb_pool(pool, rmem->base, phys_to_virt(rmem->base),
+-					 nslabs, false, nareas);
++					 nslabs, false, nareas, mem->cc_shared);
+ 		mem->force_bounce = true;
+ 		mem->for_alloc = true;
+ #ifdef CONFIG_SWIOTLB_DYNAMIC
 -- 
 2.43.0
 
