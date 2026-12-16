@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433285;
-	b=bybOXx+zbn8luLmeteHuJEzF10akh7X+9os8qcBgFp3C1QxjkTmNIaYy/HSk3F58sLFy
-	 frJOMrIp2O+h+jWrf2AahPueKTDDogvY76CNXgaCQzoI0rXhYmNaigRxxlMRZHmIXkrv7
-	 2se70E8ms4KKOmMldV2XoX+HVCZ25rWhJXtXnb/nfP9Zhr5Pux/G4+84at9JB+pdRTztM
-	 od7hPkxbr+KG7qTIX4yGeFnNIZsJZHvZXoB9Oxt94D/ZWBz2bhUN4wUkS0BkWEjEn0ign
-	 6pOKSTalKfBDgFjqjVOID/xYRw10JWHaVdV5MlAznjPxFbo+e9CCZjxz9k8OifsrzFw==
+	t=1797433288;
+	b=hJ7ycEgUe+tusCO28/csgQErR/OSsyqG4h4zNJXXN/9+kYsfXxP19OzBeRGPLEjGM/6g
+	 bvtIeRHaeopp5TpyLWyJq7vlUivXLWzzXWJQ20HKRggf9NJBGKKWKDdY7ni6AtTG7FgUc
+	 IbgLuQFg5lFPbeoL8WNDmDgREDJqz04W6fQ1Cimc2YYagdVbvyFk8rBrvtDBeOuy1rNV8
+	 E5UQmCgbfzLSqwRoOgkmojG8cT1IxYTrADYrb3K6P/8UMGCWAEtdOyyPY87FEyrBKTGCZ
+	 vjnSQ5+y6IZVBHdYLcyOrQZ1o6joThDECI/Ge/VDjNlDAnSjGT5nC5F/h3a6X8OgoDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=P+HxVKuDO35uQB4WGyDCp21N0kFF+SJgoHxb181b/rE=;
-	b=y5pxyHgfmYzaL/lFRbG4ziVDwfTJnFW5WNTqeF/8IW7GO6f2VMFuHJ3or2bi0INQqzCS
-	 SATn3FctE1aN6X5SLbzmKYsK++GdzZ82fnO4RQirHz/iD+yPvb/S2FDMYLByz6J5l2V1S
-	 P2Lu94JVX/ZhFQGWXmPSRgAyRg4jfCe0AHTc5ADYqAXfUjn5b7NkIYd7FGqeSdN6OVGQx
-	 mFAt/03YBj4NPtySumBDSUyD6o3h56SaATsALPr+zU7E9fiG9hWEu7nWrv/QfefRv0JGF
-	 a1D3X56HSjvaknvPx6dZ93JCyYQ426skYmfsGswOO0Ii7LIMJ9rynDeUVnY+sm85odg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GtC4BoN6SoAAocYu8/zYE89GYxvNz5PbGwKYeY+pJCw=;
+	b=HyiQ1yVHaFf5kJUMiflXEHDRwb3i3DE/mbHjdOaeoSptGhwxPmcLmpyjQTQQOmqvgDr+
+	 YFUmzTrFtO3MRsXbB51dIed1nLV/G3QEMCLvvjh3zj7mHdIcjhstasE5eZgAXINfYgpbQ
+	 DWG2DmKUFX85Led+W1+x/oUo3roxIfw7jfbcmSlzArLQ0b7TK1O4JnpiI0X9gZCTm2uYd
+	 9GXTnc9hwrJTOowKy9dUKgTLyruCgmtX0mh6A2K+fDgHzPdSVhFi4GyOzoCn+dSUd+3hh
+	 go1dgIv0dFMNwzpuUAPsHMAQ8pyRFEd3UyiTFZ8+Q66UhR0OzbCTfTfFHoHB1DE45vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gwNTB5sB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TEADsrZT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012D0606A31D;
-	Wed, 16 Dec 2026 15:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE2F606A31D;
+	Wed, 16 Dec 2026 15:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gwNTB5sB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5738C1F00936;
-	Wed, 16 Dec 2026 15:01:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TEADsrZT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386D41F00936;
+	Wed, 16 Dec 2026 15:01:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433284;
-	bh=P+HxVKuDO35uQB4WGyDCp21N0kFF+SJgoHxb181b/rE=;
+	s=korg; t=1797433287;
+	bh=GtC4BoN6SoAAocYu8/zYE89GYxvNz5PbGwKYeY+pJCw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gwNTB5sBjlOWl2olWbgX3aYi3jWtaZvRc0HnYso59bmGQuEk0HQHblZiHXy6X9QaJ
-	 m4hvL0KVssN4tvc5SecuPODMErqcy19zz23mQ0kejX0w8yC4RG8suSQj5Mi7XFFVn8
-	 yTcgGF0Vu3WsZTiouE99Bbk+TnsMN37GYHu/NUeQ=
+	b=TEADsrZTJrI6axScxUsjlKLDCOdZVX5PI1ELuA/zfyEcwV5fqEq39vhFyF2hUVP/u
+	 +47zRF+K5vGGoK9fuN8MC1qtt+5/VZ/jRaMxL79Xon1hrPaDoQn95teJHV++UMVFfQ
+	 C9Plj1qHbMOqHBlzXkAnSieUG4/DcTVlE03pKFaY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhenwen Liang <zhenwenliang@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Tomasz Lis <tomasz.lis@intel.com>,
+	Adam Miszczak <adam.miszczak@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0149/1124] tracing: Order var_set against the variable value in tracing_map
-Date: Wed, 16 Dec 2026 15:38:10 +0100
-Message-ID: <20261216145346.313760241@linuxfoundation.org>
+Subject: [PATCH 7.3 0150/1124] drm/xe: Delay preempt fence retries during VF migration recovery
+Date: Wed, 16 Dec 2026 15:38:11 +0100
+Message-ID: <20261216145346.339427678@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,74 +64,120 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Zhenwen Liang <zhenwenliang@google.com>
+From: Tomasz Lis <tomasz.lis@intel.com>
 
-[ Upstream commit bde71e1d3d0548474616697e2dc1869451e4b48d ]
+[ Upstream commit 4001f16b511d6618e544fc004ba2b393c50082d8 ]
 
-tracing_map_set_var() stores a variable's value and then sets its
-var_set flag; resolve_var_refs() tests the flag with
-tracing_map_var_set() and then reads the value. Nothing orders these
-accesses, so a histogram trigger on another CPU can see the flag set
-but read the old value (0 on a fresh element) and record a wrong
-user-visible value, such as a wrong latency. This needs two events
-with the same key on different CPUs that are not otherwise ordered,
-so it should be rare.
+While VF post-migration recovery is pending, the queue suspend wait in
+guc_exec_queue_wait_suspend_done() returns -EAGAIN immediately.
+preempt_fence_work_func() then requeues itself on the ordered preempt
+fence workqueue with no delay, so it spins for the whole recovery.
 
-Set the flag with smp_store_release(), test it with smp_load_acquire(),
-and use WRITE_ONCE() for the clear in tracing_map_read_var_once().
+This keeps a worker busy at 100% for the duration of the recovery.
+On a VM with few vCPUs, this competes with the recovery worker for
+CPU and makes the recovery take several times longer than it should.
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+Make the preempt fence work a delayed work and requeue it with a 100 ms
+delay on -EAGAIN. The first run is still queued with no delay, so the
+normal preemption path is unchanged.
 
-Link: https://patch.msgid.link/20261205132441.3471472-1-zhenwenliang@google.com
-Fixes: 2734b629525a ("tracing: Add per-element variable support to tracing_map")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+The 100 ms is enough to perform recovery in typical operation, that is
+other than stress testing. During stress tests with many active exec
+queues, the recovery can take longer - however, even then, repeating
+the immediately exiting worker few times should not have measurable
+influence on the migration recovery duration.
+
+Signed-off-by: Tomasz Lis <tomasz.lis@intel.com>
+Tested-by: Adam Miszczak <adam.miszczak@linux.intel.com>
+Fixes: a4dae94aad6a ("drm/xe/vf: Wakeup in GuC backend on VF post migration recovery")
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261201163329.2766164-1-tomasz.lis@intel.com
+Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+(cherry picked from commit cdf839f7c5fc3c6279f17673d1d3a9101babeda8)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/tracing_map.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/xe/xe_preempt_fence.c       | 19 ++++++++++++++-----
+ drivers/gpu/drm/xe/xe_preempt_fence_types.h |  4 ++--
+ 2 files changed, 16 insertions(+), 7 deletions(-)
 
-diff --git a/kernel/trace/tracing_map.c b/kernel/trace/tracing_map.c
-index d7922f40dbe20..035527f991d9d 100644
---- a/kernel/trace/tracing_map.c
-+++ b/kernel/trace/tracing_map.c
-@@ -71,7 +71,8 @@ u64 tracing_map_read_sum(struct tracing_map_elt *elt, unsigned int i)
- void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
+diff --git a/drivers/gpu/drm/xe/xe_preempt_fence.c b/drivers/gpu/drm/xe/xe_preempt_fence.c
+index 4aa570fe745d3..40a0f882978b0 100644
+--- a/drivers/gpu/drm/xe/xe_preempt_fence.c
++++ b/drivers/gpu/drm/xe/xe_preempt_fence.c
+@@ -12,11 +12,14 @@
+ #include "xe_guc_exec_queue_types.h"
+ #include "xe_vm.h"
+ 
++/* Delay between retries while the suspend wait can't complete (VF recovery) */
++#define PREEMPT_FENCE_RETRY_DELAY_MS	100
++
+ static void preempt_fence_work_func(struct work_struct *w)
  {
- 	atomic64_set(&elt->vars[i], n);
--	elt->var_set[i] = true;
-+	/* Pairs with smp_load_acquire() in tracing_map_var_set() */
-+	smp_store_release(&elt->var_set[i], true);
+ 	bool cookie = dma_fence_begin_signalling();
+ 	struct xe_preempt_fence *pfence =
+-		container_of(w, typeof(*pfence), preempt_work);
++		container_of(to_delayed_work(w), typeof(*pfence), preempt_work);
+ 	struct xe_exec_queue *q = pfence->q;
+ 
+ 	if (pfence->error) {
+@@ -27,8 +30,14 @@ static void preempt_fence_work_func(struct work_struct *w)
+ 		if (err == -EAGAIN) {
+ 			xe_gt_dbg(q->gt, "PREEMPT FENCE RETRY guc_id=%d",
+ 				  q->guc->id);
+-			queue_work(q->vm->xe->preempt_fence_wq,
+-				   &pfence->preempt_work);
++			/*
++			 * Don't retry back to back: we get EAGAIN immediately
++			 * while VF recovery is pending, so an immediate requeue
++			 * would spin the ordered wq and could starve the recovery.
++			 */
++			queue_delayed_work(q->vm->xe->preempt_fence_wq,
++					   &pfence->preempt_work,
++					   msecs_to_jiffies(PREEMPT_FENCE_RETRY_DELAY_MS));
+ 			dma_fence_end_signalling(cookie);
+ 			return;
+ 		}
+@@ -81,7 +90,7 @@ static bool preempt_fence_enable_signaling(struct dma_fence *fence)
+ 	 */
+ 	if (!pfence->error)
+ 		WRITE_ONCE(q->lr.suspended, true);
+-	queue_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work);
++	queue_delayed_work(q->vm->xe->preempt_fence_wq, &pfence->preempt_work, 0);
+ 	return true;
  }
  
- /**
-@@ -85,7 +86,8 @@ void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
-  */
- bool tracing_map_var_set(struct tracing_map_elt *elt, unsigned int i)
- {
--	return elt->var_set[i];
-+	/* Pairs with smp_store_release() in tracing_map_set_var() */
-+	return smp_load_acquire(&elt->var_set[i]);
- }
+@@ -113,7 +122,7 @@ struct xe_preempt_fence *xe_preempt_fence_alloc(void)
+ 		return ERR_PTR(-ENOMEM);
  
- /**
-@@ -121,7 +123,7 @@ u64 tracing_map_read_var(struct tracing_map_elt *elt, unsigned int i)
-  */
- u64 tracing_map_read_var_once(struct tracing_map_elt *elt, unsigned int i)
- {
--	elt->var_set[i] = false;
-+	WRITE_ONCE(elt->var_set[i], false);
- 	return (u64)atomic64_read(&elt->vars[i]);
- }
+ 	INIT_LIST_HEAD(&pfence->link);
+-	INIT_WORK(&pfence->preempt_work, preempt_fence_work_func);
++	INIT_DELAYED_WORK(&pfence->preempt_work, preempt_fence_work_func);
  
+ 	return pfence;
+ }
+diff --git a/drivers/gpu/drm/xe/xe_preempt_fence_types.h b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
+index ac125c697a410..fb24dc39720aa 100644
+--- a/drivers/gpu/drm/xe/xe_preempt_fence_types.h
++++ b/drivers/gpu/drm/xe/xe_preempt_fence_types.h
+@@ -23,8 +23,8 @@ struct xe_preempt_fence {
+ 	struct list_head link;
+ 	/** @q: exec queue for this preempt fence */
+ 	struct xe_exec_queue *q;
+-	/** @preempt_work: work struct which issues preemption */
+-	struct work_struct preempt_work;
++	/** @preempt_work: work which issues preemption, delayed on retry */
++	struct delayed_work preempt_work;
+ 	/** @lock: dma-fence fence lock */
+ 	spinlock_t lock;
+ 	/** @error: preempt fence is in error state */
 -- 
 2.53.0
 
