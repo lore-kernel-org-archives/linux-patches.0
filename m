@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435457;
-	b=GiaRUr107QeyH2piWAqg2PunbHPEV2pzeS0eLCRn4oV2VpKzBI4pleYpYruE+Ml5S+5Z
-	 Ml30QFnDbDoR79lVtRqiSF25uJNM8Eh9v8lE9dP7X3dfwchYhTeilfOWvTmGMMCtkMvFO
-	 MevNdv6snoMbK+TpXDcA0/SInYXMtbQRLqPieMoYVkODuxVUzCnbo8M7agPmcdXQnbC2V
-	 tgzmL5nMZ80cLM7tqSgrDUSeXQeWXa2MHQXcqqioSLEGYC0QwRFqxXVIFdJ7UuMfPRrMN
-	 8Au30QJCpQLk8hozd3yPGVhyWJDuz8Z1hIqh5zzTd6urXN9fv5CgZzy3BId+jWNmyLg==
+	t=1797435460;
+	b=rpK7lP5b3z0nJco8oxVfr1epWFJiGoAT4b8tkphI9pZjVBQ+OI59ieGolm5PCOb5hfze
+	 UOYRmqotmzirRRWuwsLaScNl/iGld1OYOEDeKHosdXmWbxhpgjpBUbz9Pd0MclOarGwUz
+	 xHhvGEf0IU3NdZKYFxqbp/3C0Yf6iQLxJIhVJiT4NiqIrw0UreapjTWLIU54Jutdy1N0d
+	 FW1L+ScZ5EV+abxyJI54GjowW+nMbll2937k8M8URc98f3Dew8/swrBEzeMrpzxOfpJhn
+	 w2fbE+7ks4iLIqZSMxsSam7r6YXjrmzK17Q3VVJwvs1DVW2Bbm/evuvPz8S8++SjCxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435460;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2lAUxpr76uOpxVQESPL/PxZytGBpt/4jqbZYeiM9TQw=;
-	b=pJ+I7a/sJA8LATAFx3fSu75G9BdoMKoEwBNeZ7LNEWZEfueNUUnyd1lsysJagGBhoP9G
-	 63h2OZyTY8Slc5FUeVLFRPYdVfNLc1EzH6Do8igm88a2fpCX7tQn/u/LiCOZwo6xqX02X
-	 rtqmE5D2r0vD8n6a58asg4O1jjdENVyR6Z4+mhC4amddnXI5H86aupFvmL7sGbN+jNgaU
-	 RLS81M+31Rv2P2Kk6QOH8LVZnoTgeDnpNzWoXcnhNGMCzgg+JxdmdJAf0/53eWEP6jNd5
-	 BfhjCh269MHXGL+8uR9He3nRJ0gwwzA7KGD1VAnCO3RJM5TfM/GgqeY/Iar9Cjcv8Rg==
+	bh=15PcDqF5L4Qrf0CeGW8612xOLeMIJKF1exHwgY5f+do=;
+	b=sfdbo1TPdkdVr2RmAji64bxjzlA2/foPmmYMkVg/q+PqNASQZNdIo/R0CcubYWtbiPq5
+	 /YXXIBey9hIX3EqEkbhaX5eadMGHg24e69iWJfcE8JQx9Wd0puwvpBHLAZbRA5hn6Rug9
+	 e0MhS9yGUieXuE6HkBW9yNjoBSLuVkRDK/HrjSUv7OFpCkZyRpyHBxzO5bHYer5A41OpV
+	 Fri1DFPwZVLW4npfKMrbWAwTiveSUpD33/3N1c3hDIzmwdEz4nZJcLamSSpJuXHdQjx7Z
+	 a85kVKpWSFf498BeEvE6ey18dzb5nncMRSdMO5BmA8UFGX6G11MD0KFBVJhebf9sp5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V+UEvJod;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBFou5zh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B41E606A320;
-	Wed, 16 Dec 2026 15:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD67606A31D;
+	Wed, 16 Dec 2026 15:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V+UEvJod
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0BD11F01562;
-	Wed, 16 Dec 2026 15:37:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBFou5zh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DFA1F01562;
+	Wed, 16 Dec 2026 15:37:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435457;
-	bh=2lAUxpr76uOpxVQESPL/PxZytGBpt/4jqbZYeiM9TQw=;
+	s=korg; t=1797435460;
+	bh=15PcDqF5L4Qrf0CeGW8612xOLeMIJKF1exHwgY5f+do=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V+UEvJodQuKul0gVM/YKX8Ivs0+pDKXMqSdq1W+/+1tocQ1xDNmLGVH0UQPz8cg4J
-	 fL3rltsZnLTeaRqh7f3uj6zAW+1bFaWEgigFxMuX8J+NDB6DaB6pSnUeJxSuswIyEr
-	 37EYFiEg8Ki7texbyahF85p8zqmjP0PT/UvZfUfA=
+	b=uBFou5zh1a0PIt0BbUG0a2DantJdwCJmHkznd72Y4CHu7QbnBnO7Q0LteXlELNKNP
+	 XSWk7qVtzzqkTU7Dlo8Ok1BAe6kIznx6rE0IqHoHlYCEEJv/KQp6aR0+aXHX7yuup1
+	 GWlZfzLtuLnhO3N1TjsarW3nSVOW3KjAw0DhkU+o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Pieters <davidpieters1978@gmail.com>,
+	Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>,
 	stable <stable@kernel.org>
-Subject: [PATCH 7.3 0708/1124] USB: quirks: add USB_QUIRK_NO_LPM for ELECOM DEFT Pro TrackBall
-Date: Wed, 16 Dec 2026 15:47:29 +0100
-Message-ID: <20261216145400.501363126@linuxfoundation.org>
+Subject: [PATCH 7.3 0709/1124] usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
+Date: Wed, 16 Dec 2026 15:47:30 +0100
+Message-ID: <20261216145400.526633816@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,41 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Pieters <davidpieters1978@gmail.com>
+From: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
 
-commit 4b47b2c660a698c8b4982bd883d4d0cf81760184 upstream.
+commit 37e473bce2c908ad276cd1d3ce0e2aba42db2f3a upstream.
 
-The 2.4GHz wireless USB receiver of the ELECOM DEFT Pro TrackBall
-(056e:0132) and its wired counterpart (056e:0131) fail to handle USB
-Link Power Management (LPM / USB 2.0 L1 sleep states) during initial
-enumeration on modern USB host controllers. When LPM negotiation occurs
-at boot, the device stalls and fails to register any input events until
-it is physically unplugged and replugged.
+The Razer BlackShark V3 and V3 Pro wireless dongles fingerprint the
+USB host by its configuration-descriptor read pattern during
+enumeration. Unless they see a single full-length (wLength=255)
+request like Windows sends, they refuse to bring up the wireless
+telemetry relay and battery, charging and EQ state all read back as
+zero.
 
-Applying USB_QUIRK_NO_LPM prevents LPM negotiation and allows the device
-to initialize properly at system boot.
+USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE already implements exactly this
+behaviour, so just register it for the four BlackShark V3 PIDs:
 
-Signed-off-by: David Pieters <davidpieters1978@gmail.com>
+  0x0576  V3 Pro (wired USB-C)
+  0x0577  V3 Pro (2.4GHz dongle)
+  0x0579  V3     (wired USB-C)
+  0x057a  V3     (2.4GHz dongle)
+
+Both the dongle and the wired transport enumerate the same firmware
+and need the quirk. Verified on 0x057a and 0x0577: with the quirk the
+vendor channel answers and battery/charging/EQ read correctly;
+without it every vendor GET returns zero.
+
+Tested-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
+Signed-off-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/CAJ3h-bPBQf20naK5VNOMkTR_5opJO9oKg9QvGMiGDvjOtH55XA@mail.gmail.com
+Link: https://patch.msgid.link/20261128061910.742824-1-memobayoglu2007@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/core/quirks.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -329,6 +329,10 @@ static const struct usb_device_id usb_qu
- 	{ USB_DEVICE(0x04f3, 0x21b8), .driver_info =
- 			USB_QUIRK_DEVICE_QUALIFIER },
- 
-+	/* ELECOM DEFT Pro TrackBall */
-+	{ USB_DEVICE(0x056e, 0x0131), .driver_info = USB_QUIRK_NO_LPM },
-+	{ USB_DEVICE(0x056e, 0x0132), .driver_info = USB_QUIRK_NO_LPM },
-+
- 	/* Roland SC-8820 */
- 	{ USB_DEVICE(0x0582, 0x0007), .driver_info = USB_QUIRK_RESET_RESUME },
+@@ -508,6 +508,11 @@ static const struct usb_device_id usb_qu
+ 	/* Razer - Razer Blade Keyboard */
+ 	{ USB_DEVICE(0x1532, 0x0116), .driver_info =
+ 			USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL },
++	/* Razer - Razer BlackShark V3 / V3 Pro (wired and dongle) */
++	{ USB_DEVICE(0x1532, 0x0576), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x1532, 0x0577), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x1532, 0x0579), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x1532, 0x057a), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+ 	/* Razer - Razer Kiyo Pro Webcam */
+ 	{ USB_DEVICE(0x1532, 0x0e05), .driver_info = USB_QUIRK_NO_LPM },
  
 
 
