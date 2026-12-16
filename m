@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441224;
-	b=OR3JFL/8BjLv4L75PAGjiQzlHowe87D3pfjmg1YlXnO2gbAivjgXte+9QTB/3qoR9EHc
-	 4Houq/qheqq9ulc7zQ5ZzQ94bw7zR7uD+OLUD6G8f1Vst6eSMPbDt/qnyzQluzMHHelrk
-	 v8bAJqwAcr87eUX4d1dAk06hnBEyp9elYv/KIFu+zdU1H6PZpWDYGePWh9sKRSjfiRjQK
-	 JJbn/HDACO78w2JlQFvQOJPHOpL51kY1794k1vvTIyKHJZk3BdpLkiA5Vx9plOyQQRzpi
-	 iVl2vhuraxNt6dIA/9MtKqAb9gixWQoOh87I7lnVuKun4xsPID1Ub/DNljT1Y+I821g==
+	t=1797441227;
+	b=Cz2Vc1KMTL1ZGwIKd3MHOb47guZc6FeCMXEW73pRZaY8gnOagI7iyBz1ZKFP1TCBr6ma
+	 m//RGufhjZF/6zZV/RSO6NWlRpZ/Ao80j45Ur8CYBIrZBdHh8NQfP9+cgILrEnpH6h3QD
+	 X99BPTtPfVfxinET10uhna3J5buh7q5MrEquSjC17r/DREzHea58UTCH1H8SsGTTVW6qP
+	 RsryOWJZguKyDvspBlYn8nhOmWfUUuVBpDUr2tB2lY74SdBKLUXQ/Xy7OQT0ouyaDvDtG
+	 6pj0yGBNF/BHekZoyD7HX++dB4hAK1SgNu4M+TSstAZZPTfVvRw1wtcRx0N1dasJ2Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QoVUVs1+kdn/NFnQCzdOiCyqg46b8F8O7XrhKHKtGHg=;
-	b=Uot1y72+9diYjf8jYj1kg2R5bl92AsxIu47FHR0oCCPDqlst3MJ/AULtJ9uoH8zBFIfg
-	 9s0en4Mtnie8ZW/4Yk7hHtVLqPUrJ+WvSjYzKzqM9r3/bbuHk/3IRNs26Pkfr2d7eAZe9
-	 G9ZsP6AviGlB/BM1soE2NZK9HK7N2xNmTEvc/gcsvcGAAmb5XrmrU58KV/3RN44vGXoYC
-	 m49Hpc4d5kGAm7cKcVqW7D0dOBlyCczLTjV5uD8LV2JJDoVJJfkx6AId/HG6+/PbjFzeJ
-	 H98h0lZG7chf1hanYKGcMzBcFw1xdCJsnaS1x6Dj+9ro6Y9S8c1jYyQ0HaY+hpv3Kvg==
+	bh=7E+bkEe74ieU8hRGf81uaqp9CGdlOM4t1U/svx+jitA=;
+	b=VDSMGcu9VV6F7Nenb7wXG8XR2UX88Ki7R5zZUuopwjuGONqkUTVyGwzR5TGagfX9P+ab
+	 q98grEquyJd4Sl5WSV30lLBAwLcrCQym7FDnXXPM9EGF33PVOEyhOGVtaUXhDPg8xQ7jV
+	 sodR9nR7SOSw3xyUYXL/fBxsgRxYoWz7ct4aAwno4C1paReeMnfv1y6ROPzt3gz3qfya4
+	 ehtyZ9Sye0IHQ2kKfPiZAiOeQ1FVnYiDyrRKB8ozXAT0dO0Lrq0XZ+cldRt1bT6Zm0W0T
+	 Ief7qyXe44VbRLOwDSq1Do06ist+w91GCgvn3oko+l//oRiYmLxtlR5HlZn7ZUWEPzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hE9TqBaN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YSa/ry8W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF888606A6AC;
-	Wed, 16 Dec 2026 17:13:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9D7606A32F;
+	Wed, 16 Dec 2026 17:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hE9TqBaN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00131F00936;
-	Wed, 16 Dec 2026 17:13:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YSa/ry8W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2E61F00936;
+	Wed, 16 Dec 2026 17:13:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441224;
-	bh=QoVUVs1+kdn/NFnQCzdOiCyqg46b8F8O7XrhKHKtGHg=;
+	s=korg; t=1797441227;
+	bh=7E+bkEe74ieU8hRGf81uaqp9CGdlOM4t1U/svx+jitA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hE9TqBaN8XxRlXDoHdU2Ij3DFwV/RpYjnUheCQfjQ1O/0rl4/eaR198OmLrOV9mcJ
-	 ENHHTzCzSjYZ742dmmbh5m8ju3s51qaMZbniTQrXjmZ9KP7/4SyQ5wGfx7ScUnevuD
-	 mxPoMQv3nOj+M4Sqw7EnqpKc2cLbsI9MsSFIZ3ZQ=
+	b=YSa/ry8WBjXBvWxleZnUOlzY82LOydbeobl4YU9tIfgFku5KYQV4okKsfMTXzmORx
+	 kmj5/T+171k8L4qMjUUsfsA7FrIsLZ6ovTqKFtB2Z2zbReo57BKkABggV0CtXqYCU4
+	 DFzU6Dtvcf4bteHYll3i1QBWuO8eyzMcOQQfCasg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Hou Tao <houtao1@huawei.com>,
+	Jingbo Xu <jefflexu@linux.alibaba.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 310/747] tcp: bound the rto_min of a route in tcp_rto_min()
-Date: Wed, 16 Dec 2026 15:46:20 +0100
-Message-ID: <20261216145314.307559212@linuxfoundation.org>
+Subject: [PATCH 6.12 311/747] virtiofs: use GFP_NOFS when enqueuing request through kworker
+Date: Wed, 16 Dec 2026 15:46:21 +0100
+Message-ID: <20261216145314.332375569@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,67 +69,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Hou Tao <houtao1@huawei.com>
 
-[ Upstream commit 314b35c8173cb5726ae4c3dd401d982e16de9482 ]
+[ Upstream commit 86b74eb5a11e878151eb429c3810f1dcda090b8c ]
 
-For a route with a locked RTAX_RTO_MIN, tcp_rto_min() returns the metric
-as it is, and that can be any 32-bit number of milliseconds. All other
-ways to set the minimum RTO have a nonzero floor: the tcp_rto_min_us
-sysctl, TCP_RTO_MIN_US and TCP_BPF_RTO_MIN.
+When invoking virtio_fs_enqueue_req() through kworker, both the
+allocation of the sg array and the bounce buffer still use GFP_ATOMIC.
+Considering the size of the sg array may be greater than PAGE_SIZE, use
+GFP_NOFS instead of GFP_ATOMIC to lower the possibility of memory
+allocation failure and to avoid unnecessarily depleting the atomic
+reserves. GFP_NOFS is not passed to virtio_fs_enqueue_req() directly,
+GFP_KERNEL and memalloc_nofs_{save|restore} helpers are used instead.
 
-Both ends of that range give us trouble.
+It may seem OK to pass GFP_NOFS to virtio_fs_enqueue_req() as well when
+queuing the request for the first time, but this is not the case. The
+reason is that fuse_request_queue_background() may call
+->queue_request_and_unlock() while holding fc->bg_lock, which is a
+spin-lock. Therefore, still use GFP_ATOMIC for it.
 
-With an rto_min of 0, tcp_init_metrics() can start a connection with an
-RTO of 0, if the cached RTT is below one jiffy:
-
-    icsk_rto = crtt + max(2 * crtt, tcp_rto_min(sk)) = 0
-
-It sets icsk_rto itself, so the lower bound in __tcp_set_rto() does not
-help here.
-
-At the other end, tcp_rto_min_us() and the sum in __tcp_set_rto() are
-u32 values in usec, so an rto_min of more than about 71 minutes does not
-fit.
-
-Clamp a locked rto_min to the range from one jiffy to TCP_RTO_MAX in
-tcp_rto_min().
-
-ip_metrics_convert() could reject these values instead, as it does for a
-locked cwnd of 0. But a route with "rto_min lock 0" is accepted today
-and mostly works, so that would break existing setups.
-
-A route still shows the rto_min that it was given, while TCP uses one
-jiffy or 120 s.
-
-Found by LLM code inspection, and confirmed with LLM generated
-reproducers on an unmodified kernel. Fixed by LLM, and tested with
-the reproducers and existing kernel selftests.
-
-Fixes: 05bb1fad1cde ("[TCP]: Allow minimum RTO to be configurable via routing metrics.")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118155144.18393-6-mason@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Hou Tao <houtao1@huawei.com>
+Reviewed-by: Jingbo Xu <jefflexu@linux.alibaba.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Stable-dep-of: 0d2eb896e634 ("virtiofs: zero the reply region of the argument buffer")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/fuse/virtio_fs.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 44fce87431633..6855450a64941 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -788,7 +788,8 @@ static inline u32 tcp_rto_min(const struct sock *sk)
- 	u32 rto_min = inet_csk(sk)->icsk_rto_min;
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index 992d609c91517..d85a28c516af3 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -97,7 +97,8 @@ struct virtio_fs_req_work {
+ };
  
- 	if (dst && dst_metric_locked(dst, RTAX_RTO_MIN))
--		rto_min = dst_metric_rtt(dst, RTAX_RTO_MIN);
-+		rto_min = clamp(dst_metric_rtt(dst, RTAX_RTO_MIN),
-+				1, TCP_RTO_MAX);
- 	return rto_min;
+ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+-				 struct fuse_req *req, bool in_flight);
++				 struct fuse_req *req, bool in_flight,
++				 gfp_t gfp);
+ 
+ static const struct constant_table dax_param_enums[] = {
+ 	{"always",	FUSE_DAX_ALWAYS },
+@@ -577,6 +578,8 @@ static void virtio_fs_request_dispatch_work(struct work_struct *work)
+ 
+ 	/* Dispatch pending requests */
+ 	while (1) {
++		unsigned int flags;
++
+ 		spin_lock(&fsvq->lock);
+ 		req = list_first_entry_or_null(&fsvq->queued_reqs,
+ 					       struct fuse_req, list);
+@@ -587,7 +590,9 @@ static void virtio_fs_request_dispatch_work(struct work_struct *work)
+ 		list_del_init(&req->list);
+ 		spin_unlock(&fsvq->lock);
+ 
+-		ret = virtio_fs_enqueue_req(fsvq, req, true);
++		flags = memalloc_nofs_save();
++		ret = virtio_fs_enqueue_req(fsvq, req, true, GFP_KERNEL);
++		memalloc_nofs_restore(flags);
+ 		if (ret < 0) {
+ 			if (ret == -ENOSPC) {
+ 				spin_lock(&fsvq->lock);
+@@ -688,7 +693,7 @@ static void virtio_fs_hiprio_dispatch_work(struct work_struct *work)
  }
  
+ /* Allocate and copy args into req->argbuf */
+-static int copy_args_to_argbuf(struct fuse_req *req)
++static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
+ {
+ 	struct fuse_args *args = req->args;
+ 	unsigned int offset = 0;
+@@ -702,7 +707,7 @@ static int copy_args_to_argbuf(struct fuse_req *req)
+ 	len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args) +
+ 	      fuse_len_args(num_out, args->out_args);
+ 
+-	req->argbuf = kmalloc(len, GFP_ATOMIC);
++	req->argbuf = kmalloc(len, gfp);
+ 	if (!req->argbuf)
+ 		return -ENOMEM;
+ 
+@@ -1421,7 +1426,8 @@ static unsigned int sg_init_fuse_args(struct scatterlist *sg,
+ 
+ /* Add a request to a virtqueue and kick the device */
+ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+-				 struct fuse_req *req, bool in_flight)
++				 struct fuse_req *req, bool in_flight,
++				 gfp_t gfp)
+ {
+ 	/* requests need at least 4 elements */
+ 	struct scatterlist *stack_sgs[6];
+@@ -1442,8 +1448,8 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	/* Does the sglist fit on the stack? */
+ 	total_sgs = sg_count_fuse_req(req);
+ 	if (total_sgs > ARRAY_SIZE(stack_sgs)) {
+-		sgs = kmalloc_array(total_sgs, sizeof(sgs[0]), GFP_ATOMIC);
+-		sg = kmalloc_array(total_sgs, sizeof(sg[0]), GFP_ATOMIC);
++		sgs = kmalloc_array(total_sgs, sizeof(sgs[0]), gfp);
++		sg = kmalloc_array(total_sgs, sizeof(sg[0]), gfp);
+ 		if (!sgs || !sg) {
+ 			ret = -ENOMEM;
+ 			goto out;
+@@ -1451,7 +1457,7 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
+ 	}
+ 
+ 	/* Use a bounce buffer since stack args cannot be mapped */
+-	ret = copy_args_to_argbuf(req);
++	ret = copy_args_to_argbuf(req, gfp);
+ 	if (ret < 0)
+ 		goto out;
+ 
+@@ -1545,7 +1551,7 @@ static void virtio_fs_send_req(struct fuse_iqueue *fiq, struct fuse_req *req)
+ 		 queue_id);
+ 
+ 	fsvq = &fs->vqs[queue_id];
+-	ret = virtio_fs_enqueue_req(fsvq, req, false);
++	ret = virtio_fs_enqueue_req(fsvq, req, false, GFP_ATOMIC);
+ 	if (ret < 0) {
+ 		if (ret == -ENOSPC) {
+ 			/*
 -- 
 2.53.0
 
