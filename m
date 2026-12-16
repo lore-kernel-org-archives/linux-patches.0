@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439295;
-	b=xSTuWJ39OUs+HQz3h8to/r6rt2UGYt4Ojb4GQtdg/49ccgRM9VOJtyUwnREheAQeqUUY
-	 Nulf+5QYmextYqp7x2a6lhSns0D2humPc4CcR5kysMLozX8f1ng84KPe6CMspyzoWz0Mz
-	 P3CSlhludkZDzv7w9uds1mbmTZzGHjMzcw0H/zAnn+yayw8us8aaicGfpGQIXXwxyt8XK
-	 It5Kx8/ej4QNA+nhW+h1hXq1CE9+rw6rWKZ6qeGhkwJ2pAN81QbHc/q0ZGeJ/ElEpxo4l
-	 /oTRhoQBERnm7imutrFToS2iYysa4wDb2ijd6gl+Dhaf6ezNLNscdY/3tQdZ+kAyqSw==
+	t=1797439298;
+	b=JqnS+yW1mWoH149xfDLH+l8rwNNgyv9SS3e3tQYRPoNzvQj+xuFx8gGLc8dVms4uprHB
+	 45atbicK39ApEkIeL+QH68vLmXG932AOp4PBkuTOczUeyJExzM1CYl7xzqHX2ZZTnJVwD
+	 TwrEgn1zQRnQqq8SXRtU6OL3T+EdQ2Z42Dqt8/jZ4JnWO7G4hDUJwJO+wgIqD2JUvk2dq
+	 RpRtRqMPzmuzTBPmp9Q7lr1WRV8gUIgP8oiSfpWRoT5UIXGpDP1ZFVs24e/+kf8ZextRZ
+	 dkOh0vEO0+k3jfhG/RAbJpCBWVdkoO1wrnoR1KUBV7Y5n8AEkS5sATnIAaq80FCsKDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439298;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pOjzTrn02xVsvLAJC/EsxM0oYp8Mq6yopPcwEggLjqg=;
-	b=IiaWus8kr7wO7O47CLWEXoTe3fwNA7FRqHg9xFS6cOTr/AyZu9nU71+N/7lPWS6+/Y2j
-	 2MOCzAz7hr6ph2C9n6XWGcUfEgb3j5as2R4dgdqVaISukbzGm1zpoRjvpmtnU/7IkeKq7
-	 CORaWe2xVhYfK7d0nX56NzN9DIrYafsCFEn8xCOKl60S8MOQF19PyQf+LZIa6p89sRl1L
-	 3mBHTPc+4Kb+dYPak99b6tiBCeWN7Ofaof05Uj/zIPAK9rX9WZ9nsnWRWUJCUKaS+Hejz
-	 CYJmx6WyE7XAznc/pEcL9ig7xRKD4mveMueW2B82NjlPcB+2Y1l2PxQ0rW1/4aMZSYg==
+	bh=ZgHL0qkFMLqpvYatGJj+Bk5jGe+doFX9B6rk0CyOGko=;
+	b=2nu8ifm6wbXvAbLCyZ5e/qnGLSmCarsjuCaPc7t14N1lx+kubbPEOfTD+053yCSMHuCQ
+	 yv80W0qpGZ5GKrji/l4hSST43vJ1wxicHwDe/ahFEiQ5soxvVVLOi56owfkZroiAj/yh6
+	 fQfhAOD3ZRM8BQBZRL+KJ7xyqJ4jNMWmBuSS84Zlw38uZlxXVOdahG7qBhr48CgQ0uWGH
+	 olIeakLpF1d+Q4PEU8SmZMl8EkX5gIbXqf/2mazvOkkmzvk0VQe3cFTC2O2kfY6pO/eNG
+	 h1XIn1dH1D9nKo9FrAM5qgiJgkL1Mh63nxjFN002L6nFzJcm3V+s5EfzKEoY/L1Y8mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fcMGnB9r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O2y6pIq4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499CB606A31D;
-	Wed, 16 Dec 2026 16:41:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29658606A320;
+	Wed, 16 Dec 2026 16:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fcMGnB9r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3511F00936;
-	Wed, 16 Dec 2026 16:41:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O2y6pIq4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768281F00936;
+	Wed, 16 Dec 2026 16:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439295;
-	bh=pOjzTrn02xVsvLAJC/EsxM0oYp8Mq6yopPcwEggLjqg=;
+	s=korg; t=1797439298;
+	bh=ZgHL0qkFMLqpvYatGJj+Bk5jGe+doFX9B6rk0CyOGko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fcMGnB9rs6vaI/7yaAF0r4VUFkZTp27vUue8U2UDQOWTWdODy0VB3vfgmq3eFSOud
-	 CpxdV0MOxE+GY+nCufMEgJDsADEdjgI2Gtsi4sBQFIQD4Ipyg35n0DB+Gjg0d0vx3m
-	 xLF0jwgoK4RM9hBHlpJVegtdpDVQJBcFsMAocmQs=
+	b=O2y6pIq4GOfHEraT+Gvh4yXhGuYhIRksG/6Ub/6K/pvQ27yliPGlxXNt+wnKezBRS
+	 0UbAocNEBbHpNT0dZw7EomXawekRaydxykcwvK0tuPGLYkISLvzCFnI5Ls5DGXWv9p
+	 FDFOqNzFcxkZ8HTU3NUS8XZeYHLmId6JPjoH6s+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Pecio <michal.pecio@gmail.com>,
-	Alex Kononov <alex@albefly.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.18 647/986] usb: xhci: Demote isoch buffer overrun message to debug level
-Date: Wed, 16 Dec 2026 15:48:26 +0100
-Message-ID: <20261216145344.406249206@linuxfoundation.org>
+Subject: [PATCH 6.18 648/986] xhci: fix use-after-free for errors mid TD on empty halted rings
+Date: Wed, 16 Dec 2026 15:48:27 +0100
+Message-ID: <20261216145344.430602843@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,51 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Kononov <alex@albefly.com>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-commit dfc1860a283ceb44abe1a2b7b98a3047dad5bc0e upstream.
+commit a8e5706313d8bb3bce0aadd7ccf675cf16f8c34d upstream.
 
-An isochronous Buffer Overrun event means the device sent more
-data than the TD could hold.
-This is triggered by the device, not by a driver bug, and the
-error is already reported to the class driver as
--EOVERFLOW in iso_frame_desc[].status.
+If a TD with an error mid TD is followed by an event that doesn't point
+to that TD, handle_tx_event() gives back the TD with xhci_dequeue_td().
+If this was the last TD of the URB, the URB is given back and the TD,
+part of the freed urb_priv, is freed with it.
 
-Logging it with xhci_warn() can flood the kernel log.
-A USB S/PDIF adapter (262a:9123) whose S/PDIF input loses its
-signal produces this event on nearly every microframe,
-about 7,200 messages per second, keeping systemd-journald
-busy at 100% of a CPU.
+If the TD list is then empty and the endpoint is halted, handle_tx_event()
+jumps to check_endpoint_halted and passes the now dangling td pointer to
+xhci_handle_halted_endpoint(), which adds it to the endpoint's cancelled
+TD list. This causes a use-after-free and corrupts the cancelled TD list.
 
-Use xhci_dbg() like the other device-triggerable completion codes.
+Set td to NULL after giving it back. xhci_handle_halted_endpoint()
+handles a NULL td, and td is reassigned if there are more TDs on the
+ring.
 
-[mn: remove the "WARN" part of the debug message as well]
-
-Cc: stable@vger.kernel.org
-Suggested-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Alex Kononov <alex@albefly.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-2b321b4d-f99f-4acd-9590-8dd98a82ebb5
+Fixes: f42a36bae064 ("usb: xhci: Fix handling errors mid TD followed by other errors")
+Cc: stable@vger.kernel.org # 6.12+
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-9-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-10-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci-ring.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/usb/host/xhci-ring.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -2798,9 +2798,9 @@ static int handle_tx_event(struct xhci_h
- 			  slot_id, ep_index);
- 		break;
- 	case COMP_ISOCH_BUFFER_OVERRUN:
--		xhci_warn(xhci,
--			  "WARN: buffer overrun event for slot %u ep %u on endpoint",
--			  slot_id, ep_index);
-+		xhci_dbg(xhci,
-+			 "buffer overrun event for slot %u ep %u on endpoint",
-+			 slot_id, ep_index);
- 		break;
- 	case COMP_RING_UNDERRUN:
- 		/*
+@@ -2872,6 +2872,7 @@ static int handle_tx_event(struct xhci_h
+ 	if (td && td->error_mid_td && !trb_in_td(td, ep_trb_dma)) {
+ 		xhci_dbg(xhci, "Missing TD completion event after mid TD error\n");
+ 		xhci_dequeue_td(xhci, td, ep_ring, td->status);
++		td = NULL;
+ 	}
+ 
+ 	/*
 
 
