@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436224;
-	b=aBK8unaIsBxGbZV6zCoCfIoPkn3PNa46elYovpy+eLH4RKJbe+caxcxP4RDMtvguuQQJ
-	 D1G5UlCDvzSKX9ZSwIuGCfhwhazLIvrPzOnUGs8RRS2ggKDHO+HEZBAS6Wtb0P9ysOpfY
-	 1+9fAvZmPIATlhe1vqYvompyIDsxHTu3cy+Oztd35QKx5ewuEouXh1e6BWrpEvSEk0k91
-	 TNffYPW5ZIwSNRXbVBPvykLuxf7NjwHx99zK/Ara/Xl+Q7NVPDpNa8OGPp2f+vhac4KYO
-	 ysVA7tc2iqjtAsjIR9vV5toDyeo+wzcbAIV+VGIItyCkVTEJeDnUZ7crw1rE5giLJFg==
+	t=1797436226;
+	b=CoEtdHTkvT71QKIuqOBDNT/cRov4VySF/ogpumYa/dyobOBPq14NhmF6cWFIBrds82eG
+	 Fvf9ZKQO9GibRaReFAEOGFNpcpcc9ZtsoLNbcDlrl3qB4HxNtOMXURxtDzKValWQZ0cG8
+	 YsI6rFBRZ0GoXH6TgpNwsDPnzaZ7aa+hd6l5uKq73/LvtiwwgT8k2PI3x7NukWz2upIQp
+	 6XxY7oncx2gVbW1nYiLZNqx78Zl0UARuKMSQYM/DuVW3sQiVBoajBM9Gh+FvRphNWxTlW
+	 ffzOxNB98x2AssDiNRZaN9fOBngzmX80irysiHN1M4ql54f9h8u73DvnfyUShycgLTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436226;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gQJvooBarupRIh936IzNdB+RisuEKlNAhKLw00oJAGw=;
-	b=l9nTYOSklAT3VmfI/ByHQR+3S2/bRgpZHTmd46yQKr6f/s7bXFCNTTHwK8eIK+Uq4g7l
-	 0CbP3e6SScvRAKM550KWL32Xb3Y4RmzN9sgSWgvOkCy2VBVzV2lf1z0gXWXM7sAGXq+4i
-	 Hn/xeUkUBMIaB94SDi7u1/0pzSq9Kso4vQctiMLIECEx3JJ1PsIqgfqpOAmEcEi2hXJDO
-	 u1s9IFJAxdMV6F2UN+X2+4TSbQXJzc50mtGR1jXbhYrGf94IRBLcWXTlblF0EOEM5IA6H
-	 q8XFKj414f7f+QhrEGryVo99Kwtcq1LTzBTrAtmD1EzHJc9ViIaNPx/sVCwl/vbYvsg==
+	bh=vMT5cVk8SxDXYZwCj7DT+wKXTmdXWmyEkflY1oQeMv8=;
+	b=QXuQwLq5ahBRd5wUn1SIj6VYv43zxoBFVTgl0tkd1ng7Z7SxNGgcC7dzJYXrawsvMZ0O
+	 Xa15BPVR1IQ9ptLb2iiz3yws34OXrVnHb2uTN4RQJBCFEhSQljD48/JBYvMnFhCmQArh/
+	 ZELlIv7KUurS0Ydg5psFgzQYNRMCM5lKCeNgWdpYl0RaWVFIuAZ0k6nXm7YcH9SipiUpu
+	 gu/pUbyb4JLL4c5nHCw0iOsJTbsPOLTvqxtvDb4A+PAim3654y66mERozwBEv78EgHFXg
+	 Ula0F/xWIQ/IHXobzh9P1uDrupR+aJrX/7Hnp/G/kvCsNBVHwwNZ0kA8s1C33Ahs62Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=meZ1ZSuD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXzw3iUQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8C2606A334;
-	Wed, 16 Dec 2026 15:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7BD606A68C;
+	Wed, 16 Dec 2026 15:50:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=meZ1ZSuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178F11F0156B;
-	Wed, 16 Dec 2026 15:50:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXzw3iUQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6501F0157E;
+	Wed, 16 Dec 2026 15:50:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436223;
-	bh=gQJvooBarupRIh936IzNdB+RisuEKlNAhKLw00oJAGw=;
+	s=korg; t=1797436226;
+	bh=vMT5cVk8SxDXYZwCj7DT+wKXTmdXWmyEkflY1oQeMv8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=meZ1ZSuDSafS/5XjgYMTFvGjN4GgnvoRwak4fuzozX+JBY2G07ZLPULIRX8NUr/aO
-	 ne35aJIpFIA+BNBwYDCF7tnOfc8vrCP0q8iBzN2zRWsxnlm+kaHKoLGQ6FnP+nY1Ea
-	 YKKPtoqy/gi7TgoXU5Bwuu7BzL92wJU+H07G5wGY=
+	b=AXzw3iUQRZv6WZ5BGWsPN73AVJnsMyXr5IAzBX10icz3iqm4FL6ykv3DlL/PS06mu
+	 3pk8Am33CxsEMfJk283E/2zxNQMyLurMs38attJG0OQricj9Gb91aO7ZqVPvt7XRrB
+	 U9dOBz0SFfzBQUDn4DswhCWM2YoCYMQKoHhYQLJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tristan Madani <tristan@talencesecurity.com>,
+	Luo Yifan <luoyifan@cmss.chinamobile.com>,
 	Jeff Chen <jeff.chen_1@nxp.com>
-Subject: [PATCH 7.3 0978/1124] wifi: nxpwifi: validate ext_scan buf_size against event buffer length
-Date: Wed, 16 Dec 2026 15:51:59 +0100
-Message-ID: <20261216145407.302772852@linuxfoundation.org>
+Subject: [PATCH 7.3 0979/1124] wifi: nxpwifi: validate TID in ADDBA and DELBA command responses
+Date: Wed, 16 Dec 2026 15:52:00 +0100
+Message-ID: <20261216145407.326076647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,44 +67,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tristan Madani <tristmd@gmail.com>
+From: Luo Yifan <luoyifan@cmss.chinamobile.com>
 
-commit 16c49b85ee7ac5f63eb4c2ae99d30a66774042d6 upstream.
+commit 7433b6cc9afcd26fb2211a837f977770efdf9033 upstream.
 
-nxpwifi_handle_event_ext_scan_report() uses the firmware-provided
-buf_size to determine how much scan response data to parse, but never
-checks it against the actual event buffer length. A firmware response
-with an inflated buf_size causes reads past the event buffer.
+The TID field in ADDBA and DELBA management frames is four bits wide, so a
+peer can put any value in the range 0-15 in it.  The firmware forwards the
+parsed frames to the driver as command responses and events, and
+nxpwifi_ret_11n_delba(), nxpwifi_ret_11n_addba_req() and
+nxpwifi_11n_delete_ba_stream() use that TID without validating it.
 
-Add a check that the declared buf_size plus the event header does not
-exceed the event skb length before parsing scan results.
+The TID is then used to index arrays that only have MAX_NUM_TID (8)
+entries: rx_reorder_tbl_ptr[], rx_reorder_tbl_lock[],
+tx_ba_stream_tbl_ptr[], tx_ba_stream_tbl_lock[] and aggr_prio_tbl[].  A
+TID in the range 8-15 therefore reads or writes past the end of these
+arrays.  In particular, nxpwifi_del_ba_tbl() takes a spinlock at
+priv->tx_ba_stream_tbl_lock[tid] and nxpwifi_get_ba_tbl() walks a list at
+priv->tx_ba_stream_tbl_ptr[tid], so a peer can make the driver operate on
+unrelated memory.
+
+Reject out-of-range TIDs at the entry of the three handlers.  This covers
+the DELBA response, the ADDBA response and the DELBA event paths; the RX
+reorder data path has its own checks.
 
 Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Signed-off-by: Luo Yifan <luoyifan@cmss.chinamobile.com>
 Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/nxp/nxpwifi/scan.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/wireless/nxp/nxpwifi/11n.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -2454,6 +2454,15 @@ int nxpwifi_handle_event_ext_scan_report
- 	u8 *scan_resp = buf + sizeof(struct nxpwifi_event_scan_result);
- 	u16 scan_resp_size = le16_to_cpu(event_scan->buf_size);
+--- a/drivers/net/wireless/nxp/nxpwifi/11n.c
++++ b/drivers/net/wireless/nxp/nxpwifi/11n.c
+@@ -99,6 +99,12 @@ int nxpwifi_ret_11n_delba(struct nxpwifi
+ 	u16 del_ba_param_set = le16_to_cpu(del_ba->del_ba_param_set);
  
-+	if (sizeof(struct nxpwifi_event_scan_result) + scan_resp_size >
-+	    adapter->event_skb->len) {
-+		nxpwifi_dbg(adapter, ERROR,
-+			    "EXT_SCAN: buf_size %u exceeds event length %u\n",
-+			    scan_resp_size, adapter->event_skb->len);
-+		ret = -EINVAL;
-+		goto check_next_scan;
+ 	tid = del_ba_param_set >> DELBA_TID_POS;
++	if (tid >= MAX_NUM_TID) {
++		nxpwifi_dbg(priv->adapter, ERROR,
++			    "DELBA: invalid tid %d\n", tid);
++		return -EINVAL;
 +	}
 +
- 	if (num_of_set > NXPWIFI_MAX_AP) {
- 		nxpwifi_dbg(adapter, ERROR,
- 			    "EXT_SCAN: Invalid number of AP returned (%d)!!\n",
+ 	if (del_ba->del_result == BA_RESULT_SUCCESS) {
+ 		nxpwifi_del_ba_tbl(priv, tid, del_ba->peer_mac_addr,
+ 				   TYPE_DELBA_SENT,
+@@ -143,6 +149,11 @@ int nxpwifi_ret_11n_addba_req(struct nxp
+ 			& SSN_MASK);
+ 
+ 	tid = u16_get_bits(block_ack_param_set, IEEE80211_ADDBA_PARAM_TID_MASK);
++	if (tid >= MAX_NUM_TID) {
++		nxpwifi_dbg(priv->adapter, ERROR,
++			    "ADDBA RSP: invalid tid %d\n", tid);
++		return -EINVAL;
++	}
+ 
+ 	tid_down = nxpwifi_wmm_downgrade_tid(priv, tid);
+ 	ra_list = nxpwifi_wmm_get_ralist_node(priv, tid_down,
+@@ -624,6 +635,11 @@ void nxpwifi_11n_delete_ba_stream(struct
+ 	int tid;
+ 
+ 	tid = del_ba_param_set >> DELBA_TID_POS;
++	if (tid >= MAX_NUM_TID) {
++		nxpwifi_dbg(priv->adapter, ERROR,
++			    "DELBA event: invalid tid %d\n", tid);
++		return;
++	}
+ 
+ 	nxpwifi_del_ba_tbl(priv, tid, cmd_del_ba->peer_mac_addr,
+ 			   TYPE_DELBA_RECEIVE, INITIATOR_BIT(del_ba_param_set));
 
 
