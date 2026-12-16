@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433249;
-	b=4vwd58R1VvgPRaFKn/+rIIUKSthvcCqxkoV3jR2Z5VmwybKMEc9EMHoqXB3oWlWMYWXX
-	 y2p0ZacpYdTpjWDC/RbAWlZvfxsaPRzba3FjEV0rvHLh2rJ9Zhh8XjwvNqfxzSIWH3DxI
-	 OSheVjNkszALIQFFXlkhS0cQ/12wawHt+3HlXOgHcP2QOBek9ZJmxbsL9o/CAHwY2XwjD
-	 4PO3upFiizOasF5hPPLLuGJR81jybcBTwq0M4EfE8k0CRLcIBOT4RTR35gzBt6nST/ddu
-	 TVVqACQ0eUScQJ0aRH1tWuBQbB8b/wfGHsuO9OnhyI8ARBiecP1uI0rdUtTUAmyRBxg==
+	t=1797433251;
+	b=HbHi1QTkXNXljP2Wnjg74Ly/x5IZxmkqkNVtyc7WSPLvFhrkxBKrUdo99hwXNtv0L19U
+	 Isg645Ak1ZhVSh7ficWCG2YiPfeN8T2m5pTRde9+Ch9osolrShkqE7VAi8njoM44Bk0EG
+	 79ULj+mJj5xkKDj+T+C236N3fhMQDsOPYdu8JTinsnTgYPiU2QeMJk0UYDE+6sx9iT5zG
+	 IzTau99VU99QBoDXRn0Jn4yi/G/4oYfeV2T9V6UB3J5r83r1WLoEn3vOQTliQ3RbiYfJp
+	 4RHX07QoXfTdBSGQatJiJyzbFv4iO3d2fURxCutgFjQ4Q0b8pw9uswtKsjZQ6VF2s/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jlw0Qc8iLjPg3t4C7l22THIwOl9jQ1WZ/pWGTXHJfDM=;
-	b=vRWn5YjRWtJJm8NBK9CJh2ZQM96+3ioZN0AkhTBjFef1QJYm3UpkqvzemX9ZS7tKs9gT
-	 6DTtisvH9S5AAgAwbWSYd+2yytk0ZB3R5yE8Q9XgaXbvc/xfH9eaQPHRYIeYykFEpkxEx
-	 lFQJ7ZPoAKc88TernoM9n705ll4Bwrmi0u2XUyIZoQ8tJG3UCgTz8uHMchXfCGkgV3ZOV
-	 pEstOe+zikZyEx/zpz5fxsKzdSdyepg0dj0X4SvDwDs/hGKZ+iyh+qwSC0yNPFgytfLQ5
-	 vHJMJmN4HmaSo55WY13LKqNCkKuMuWlAUFiCqSgSWGBpsadiklVogn2bv7cfNknRVaw==
+	bh=ii5ekjTNWiGSrG044imrGlwV/LQJFtWJ84hgmocTg+8=;
+	b=lboHWCV+FNwSJ13E2vXc+cXW7ZgCaSF5W0BP5BEAUJ4lzZ4UrR4GFQ36Lv9k9vyK8ND/
+	 aznyQ/AZBDAJAH+KyOH+ssrfgrAjkRmz80PrDE3I1lqbS2OfbMoap85jPXy8Cyo/WF9Hc
+	 blY3BZeEc+463S3oNiiln4OcwpH1KK9PC/bJiFA70cSvpQqU/kvlCF0RcfoGISDp/Mclv
+	 AZ3kvbEytm2rg70jJou8rbbJPJzyQggtIPI/K/n3HCEkXYbOIa2+7t6IQTXu+uJel15Xk
+	 ZzXMsU6XxTSFP3M0u6iOp9EFJXwqftpuKo/Jnu79E+GB72NEWK2Cqqhx6wsoYGdtt7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jP6kSdjl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1PPRVqY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3738606A33C;
-	Wed, 16 Dec 2026 15:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED23606A31D;
+	Wed, 16 Dec 2026 15:00:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jP6kSdjl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8901F01566;
-	Wed, 16 Dec 2026 15:00:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1PPRVqY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D74E1F01576;
+	Wed, 16 Dec 2026 15:00:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433248;
-	bh=jlw0Qc8iLjPg3t4C7l22THIwOl9jQ1WZ/pWGTXHJfDM=;
+	s=korg; t=1797433251;
+	bh=ii5ekjTNWiGSrG044imrGlwV/LQJFtWJ84hgmocTg+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jP6kSdjlE6pnPn0ZuoGyOo+2RALdxAEtIibYPa6EUYgx6+lXcJpEuiAqGC4oUr99r
-	 ZDAMb1ru6+i2zxoEbsIpCgf6RhJRAKzXXNF8VPfSKhrF6dsuTrsEURCbiGFLNEuIh9
-	 szP/RdX4vDl7jLWyashuwJjUyInz9QJLLclIKxcg=
+	b=D1PPRVqY4RgiSiU+K6OZvR1+nFj+cBlWEDPp/z7L/Gg1kpOXTk4FLezpSsw8Vll36
+	 u5GFNmnAnjCFaUW3RLP9KXeTB9pOICyX6N2YXFn+KMO7GPuag3fuNj+dA9KjxkrVhm
+	 1aEQP5tta16YF3GOb19pt9hsjPeuirhpZu89IiZY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Pavan Chebbi <pavan.chebbi@broadcom.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0137/1124] bnxt_en: check HWRM response if completion never arrives
-Date: Wed, 16 Dec 2026 15:37:58 +0100
-Message-ID: <20261216145346.022583852@linuxfoundation.org>
+Subject: [PATCH 7.3 0138/1124] bnxt_en: stop DMA before releasing rings the firmware did not free
+Date: Wed, 16 Dec 2026 15:37:59 +0100
+Message-ID: <20261216145346.049541762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,96 +71,170 @@ Content-Transfer-Encoding: 8bit
 
 From: Joe Damato <joe@dama.to>
 
-[ Upstream commit bb47ec7f8e18b0d505cdf9d10ef3aeefa73a5537 ]
+[ Upstream commit a21be382802e7307eb74384253223caf3f098cbd ]
 
-When HWRM_RING_FREE is sent over a completion ring, __hwrm_send() waits
-for NAPI to consume the completion and gives up if it never arrives,
-without looking at the response.
+When HWRM_RING_FREE is not answered, bnxt_hwrm_ring_free() clears
+fw_ring_id and __bnxt_close_nic() goes on to call bnxt_free_mem(), which
+unmaps the ring memory and the RX buffers that the FW may still be
+using.
 
-If a completion is not posted within the timeout, check the response
-before giving up. If resp_len is set, the sequence id matches, and the
-valid byte is set then the firmware completed the command and only the
-notification was lost. The firmware stops DMA for the ring before it
-writes the response. Fall through to the normal error_code handling in
-that case.
+This is reachable in production. On a BCM57504 the first sign is the TX
+watchdog; the close that follows times out a subset of its RING_FREEs and
+the driver releases those rings anyway:
 
-This check runs only after the full command timeout. A response that is
-still being written reads a zero valid byte, so the command is still
-treated as failed. The rest of the response is read only after the valid
-byte has been seen.
+  05:30:12  NETDEV WATCHDOG: transmit queue 0 timed out 6073 ms
+  05:30:12  Resp cmpl intr err msg: 0x51                  x20
+  05:30:12  hwrm_ring_free type 1 failed                  x12
+  05:30:12  hwrm_ring_free type 2 failed                  x8
+  05:30:12  AMD-Vi: IO_PAGE_FAULT  x3
 
-Log the response state on both paths so there is more data when this rare
-event occurs.
+Count the TX, RX and AGG rings whose RING_FREE got no response and
+report that to the caller, which stops DMA before the ring memory is
+released. This is skipped during a firmware reset or after a fatal
+firmware error, where the reset path already handles the device.
+
+The device stays unusable until the driver is rebound.
 
 Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
 Signed-off-by: Joe Damato <joe@dama.to>
-Link: https://patch.msgid.link/20261202185628.847699-3-joe@dama.to
+Link: https://patch.msgid.link/20261202185628.847699-4-joe@dama.to
 Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/broadcom/bnxt/bnxt_hwrm.c    | 47 +++++++++++++++++--
- 1 file changed, 43 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 61 ++++++++++++++++++-----
+ 1 file changed, 48 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-index 5bfabdca7d0e2..2efb196534c26 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-@@ -582,11 +582,50 @@ static int __hwrm_send(struct bnxt *bp, struct bnxt_hwrm_ctx *ctx)
- 		}
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 415d65c8a4621..dd4b911d9287b 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -7783,21 +7783,31 @@ static void bnxt_clear_one_cp_ring(struct bnxt *bp, struct bnxt_cp_ring_info *cp
+ 			memset(cpr->cp_desc_ring[i], 0, size);
+ }
  
- 		if (READ_ONCE(token->state) != BNXT_HWRM_COMPLETE) {
--			hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
--				 req_type);
--			goto exit;
-+			__le16 resp_seq_id;
-+			u8 valid_byte = 0;
+-static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
++static int bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
+ {
++	int stuck = 0;
+ 	u32 type;
+ 	int i;
+ 
+ 	if (!bp->bnapi)
+-		return;
++		return 0;
+ 
++	/* -EBUSY means the firmware never answered, so it may still own
++	 * the ring.
++	 */
+ 	for (i = 0; i < bp->tx_nr_rings; i++)
+-		bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i], close_path);
++		if (bnxt_hwrm_tx_ring_free(bp, &bp->tx_ring[i],
++					   close_path) == -EBUSY)
++			stuck++;
+ 
+ 	bnxt_cancel_dim(bp);
+ 	for (i = 0; i < bp->rx_nr_rings; i++) {
+-		bnxt_hwrm_rx_ring_free(bp, &bp->rx_ring[i], close_path);
+-		bnxt_hwrm_rx_agg_ring_free(bp, &bp->rx_ring[i], close_path);
++		struct bnxt_rx_ring_info *rxr = &bp->rx_ring[i];
 +
-+			/* Only HWRM_RING_FREE checks the response here. The
-+			 * other users of a completion ring depend on the
-+			 * completion itself: the IRQ self test, and
-+			 * HWRM_RING_RESET, which reuses the ring. A cancelled
-+			 * wait means the device is being torn down.
-+			 */
-+			if (req_type != HWRM_RING_FREE ||
-+			    READ_ONCE(token->state) == BNXT_HWRM_CANCELLED) {
-+				hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
-+					 req_type);
-+				goto exit;
-+			}
-+
-+			/* The completion was not delivered, but the firmware
-+			 * may still have freed the ring. Check the response
-+			 * before giving up and log the state.
-+			 */
-+			resp_seq_id = READ_ONCE(ctx->resp->seq_id);
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-+			if (len && resp_seq_id == ctx->req->seq_id)
-+				valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
-+
-+			if (!valid_byte) {
-+				hwrm_err(bp, ctx,
-+					 "Resp cmpl intr err msg: 0x%x len:%d seq:0x%x/0x%x\n",
-+					 req_type, len,
-+					 le16_to_cpu(resp_seq_id),
-+					 le16_to_cpu(ctx->req->seq_id));
-+				goto exit;
-+			}
-+
-+			/* Read the rest of the response after the valid byte */
-+			dma_rmb();
-+			if (!(ctx->flags & BNXT_HWRM_CTX_SILENT))
-+				netdev_warn(bp->dev,
-+					    "Resp cmpl intr not delivered, msg: 0x%x completed anyway (len:%d valid:0x%x err:0x%x)\n",
-+					    req_type, len, valid_byte,
-+					    le16_to_cpu(ctx->resp->error_code));
-+		} else {
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
++		if (bnxt_hwrm_rx_ring_free(bp, rxr, close_path) == -EBUSY)
++			stuck++;
++		if (bnxt_hwrm_rx_agg_ring_free(bp, rxr, close_path) == -EBUSY)
++			stuck++;
+ 	}
+ 
+ 	/* The completion rings are about to be freed.  After that the
+@@ -7827,6 +7837,26 @@ static void bnxt_hwrm_ring_free(struct bnxt *bp, bool close_path)
+ 			bp->grp_info[i].cp_fw_ring_id = INVALID_HW_RING_ID;
  		}
--		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
- 		valid = ((u8 *)ctx->resp) + len - 1;
- 	} else {
- 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
+ 	}
++
++	if (!stuck)
++		return 0;
++
++	netdev_err(bp->dev, "Firmware did not free %d ring(s)\n", stuck);
++	return -EIO;
++}
++
++static void bnxt_stop_dma(struct bnxt *bp)
++{
++	/* A firmware reset resets the device, and the fatal error path
++	 * already disables it.
++	 */
++	if (test_bit(BNXT_STATE_IN_FW_RESET, &bp->state) ||
++	    test_bit(BNXT_STATE_FW_FATAL_COND, &bp->state))
++		return;
++
++	netdev_err(bp->dev,
++		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
++	pci_clear_master(bp->pdev);
+ }
+ 
+ static int __bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
+@@ -10898,16 +10928,19 @@ static void bnxt_clear_vnic(struct bnxt *bp)
+ 		bnxt_hwrm_vnic_ctx_free(bp);
+ }
+ 
+-static void bnxt_hwrm_resource_free(struct bnxt *bp, bool close_path,
+-				    bool irq_re_init)
++static int bnxt_hwrm_resource_free(struct bnxt *bp, bool close_path,
++				   bool irq_re_init)
+ {
++	int rc;
++
+ 	bnxt_clear_vnic(bp);
+-	bnxt_hwrm_ring_free(bp, close_path);
++	rc = bnxt_hwrm_ring_free(bp, close_path);
+ 	bnxt_hwrm_ring_grp_free(bp);
+ 	if (irq_re_init) {
+ 		bnxt_hwrm_stat_ctx_free(bp);
+ 		bnxt_hwrm_free_tunnel_ports(bp);
+ 	}
++	return rc;
+ }
+ 
+ static int bnxt_hwrm_set_br_mode(struct bnxt *bp, u16 br_mode)
+@@ -11429,15 +11462,15 @@ static int bnxt_init_chip(struct bnxt *bp, bool irq_re_init)
+ 	return 0;
+ 
+ err_out:
+-	bnxt_hwrm_resource_free(bp, 0, true);
++	if (bnxt_hwrm_resource_free(bp, 0, true))
++		bnxt_stop_dma(bp);
+ 
+ 	return rc;
+ }
+ 
+ static int bnxt_shutdown_nic(struct bnxt *bp, bool irq_re_init)
+ {
+-	bnxt_hwrm_resource_free(bp, 1, irq_re_init);
+-	return 0;
++	return bnxt_hwrm_resource_free(bp, 1, irq_re_init);
+ }
+ 
+ static int bnxt_init_nic(struct bnxt *bp, bool irq_re_init)
+@@ -13513,7 +13546,8 @@ int bnxt_half_open_nic(struct bnxt *bp)
+  */
+ void bnxt_half_close_nic(struct bnxt *bp)
+ {
+-	bnxt_hwrm_resource_free(bp, false, true);
++	if (bnxt_hwrm_resource_free(bp, false, true))
++		bnxt_stop_dma(bp);
+ 	bnxt_del_napi(bp);
+ 	bnxt_free_skbs(bp);
+ 	bnxt_free_mem(bp, true);
+@@ -13592,7 +13626,8 @@ static void __bnxt_close_nic(struct bnxt *bp, bool irq_re_init,
+ 	if (BNXT_SUPPORTS_MULTI_RSS_CTX(bp))
+ 		bnxt_clear_rss_ctxs(bp);
+ 	/* Flush rings and disable interrupts */
+-	bnxt_shutdown_nic(bp, irq_re_init);
++	if (bnxt_shutdown_nic(bp, irq_re_init))
++		bnxt_stop_dma(bp);
+ 
+ 	/* TODO CHIMP_FW: Link/PHY related cleanup if (link_re_init) */
+ 
 -- 
 2.53.0
 
