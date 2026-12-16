@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445244;
-	b=IlRUCcdPJgKwr0Y9JhI0AjwacGEtPByhoW5iwuL1yFMgrBS+o+u5ImmcHWaRUvovYUAM
-	 0xxK9bfpt0qWYz42K8oitMpDh06Gf7RxjBJUIiU8bh5LtzlDkgRt99n/L6ginM+rfqxBc
-	 aPnPAWNtSg5WFlucNgG4squJU0yKiifygblVY7X7pqSAyP5wYqrqtUOanWVyGyI9IRNSR
-	 TURUhclAP1tKxioiWG4AFroceLjKe8fAMbHnfjSC11uliTEqTw7s5BHqf3iMCPTY7uoEl
-	 aZZ5Yj4PY9uTaZauA9cyUnsYyUBGOzymb0tXNHezrRCiJjP3Hw2HsYxT6UMtxvPZ56A==
+	t=1797445247;
+	b=nbpv+qrvSfmIKi3tZZzJGnFx6nf7+qOKG01BwnMjavM9R41W8svM9YcVo/YlZSYug15t
+	 ptGUrj5xz5/+OVcTLWWsuIdUKM8xhCUkWZHHyl/K+DbJA2vmZFcQt4xS8Ry2xAx2gdFt0
+	 y72pR1KimXTRMlLz+GUj1ZzJIRVcs4yLoUmi9gofzDUOf2LlS29xZ7mEWlWiGHiUYPCBR
+	 /NFdxo/JHCXJVoGzR1CfElHA97nQkNVO35JanoUtTqhmUwwcm/nqAq6T4N8+CTKLkSn2x
+	 dtd41yhNll40f1oQefrhhokaFBTiRTGwH078nzFMzajNNys/GLXw9Pi0u/shOtCGmpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445247;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rIx3JyeYv5d8QHkY/OrwD2YCOCYxiqKyFq4wswmxfuA=;
-	b=RIFlZ0HUcIkUNvlEOXwrpyQunCe+IV2s2jiLcYxKUTUdhvj4VQKkqGQ+JwOflth5OIfS
-	 TDMWb2kKGT07seBXLawk/4ORUPxRqabQGA8fczrLz1Xf/oJ0dl/bjkkPCba/ZyPiPyFQe
-	 Ar46pYWSVGe2Mz+GFjlM695wt54S53G9MepqRVdgWaOjLOrE15ymK0Upx9SGaY/1qHjra
-	 LFdb3hjQ3z2v5KTOlUcjUPPh2iIExXel6HvEV77RHXGrA6SQmBXy2clnBVfCMmyIwrNcX
-	 aEz0vOPG8Et3CC1OfqeHEw86BnXVTu3fgKKRV7VFHYx9zzdB39ojdkDz25drCmbBglQ==
+	bh=JPEqL8/KUUhm9PTjo3XPDKmvCFLXSEldHoeptH+gcpQ=;
+	b=TeuOUPrugSTnbhxMUMeK+EuJATcJ7T2SgnqJfBFB5onIzUYRaCgGeqKnJ4clnqo4dm08
+	 U6j6TxlWz7jamC8aXNlnw1K6ZvZkGpgRxqowVIHRebSiCJ78HtQEatx30jOVPXM5h49+E
+	 UlHMHq6D1DY2BTsfujVVZiHU6ImuHw3DYua/E1UcyzRoipqzlssXO/SOcCfv9G0uC5cOG
+	 hOSaymXOVdnmJHpfWq+jFe0Sm/KjO7FZCTuWlRocrsIIkpT2zwhKBBsRNJWNbro9tBdfK
+	 Xm3bvUYk7g3o0yCHl+UU4RiLPexTMFoYUkp+VIMfjEsojEgAAMnYQLqBr5YsxTEOWBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuRaeF33;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFu5lcwn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C25606A31D;
-	Wed, 16 Dec 2026 18:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93ACF606A31D;
+	Wed, 16 Dec 2026 18:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XuRaeF33
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F861F01565;
-	Wed, 16 Dec 2026 18:20:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFu5lcwn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E257C1F00936;
+	Wed, 16 Dec 2026 18:20:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445244;
-	bh=rIx3JyeYv5d8QHkY/OrwD2YCOCYxiqKyFq4wswmxfuA=;
+	s=korg; t=1797445247;
+	bh=JPEqL8/KUUhm9PTjo3XPDKmvCFLXSEldHoeptH+gcpQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XuRaeF33tZV4VUiGaCVKsKVW9zrAzKKHnV3mDjoKs97KkvtorthcoWaT655f7pdqJ
-	 RF0+t3JOwn/ZeZfxA9LtAhoEGKKkivRi0ya8uHZWxaZ/GJrTpTc40yrygy4LmLaAC3
-	 pSAnESbD/T/Av0dh4xCejMo2r9GS7tussSBkdbeg=
+	b=vFu5lcwndmBA1Ux0J2XMrP0WRLyM+3pN81bLaYS7x18mWcXc4dU0L6FoUpq7AcOFk
+	 qf+o+TG5I6tdRMtQMOkgI6TZtcGUd3Czzirdvn78QqTJfC33nz8J2cLbxVoYRQm8Vs
+	 mbBkmzrWpHd4PCeEF3SPpdXqL4ocYE+CrpbXAIPU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jie Zhang <jie.zhang@oss.qualcomm.com>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 6.1 391/540] drm/msm/devfreq: Record idle_time at GPU idle onset
-Date: Wed, 16 Dec 2026 15:50:48 +0100
-Message-ID: <20261216145257.099511269@linuxfoundation.org>
+	Beomseok Kim <dilddream31@gmail.com>,
+	Marek Czernohous <marek@czernohous.de>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH 6.1 392/540] drm/nouveau: Clear fence channel in no-signaling path
+Date: Wed, 16 Dec 2026 15:50:49 +0100
+Message-ID: <20261216145257.126399960@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,48 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
+From: Beomseok Kim <dilddream31@gmail.com>
 
-commit 393dc23e41040a0ceba474135dc3f1fe23c2de59 upstream.
+commit 91b0c2dc7d3b958e954ce0cc6479545c91290670 upstream.
 
-Setting df->idle_time in msm_devfreq_idle_work() means a cancelled
-idle_work leaves a stale timestamp, causing idle_time to accumulate
-across idle cycles and potentially trigger a spurious devfreq boost.
+nouveau_fence_signal() clears fence->channel before dropping its
+reference.  nouveau_fence_no_signaling(), however, removes an already
+signaled fence from fctx->pending without clearing the pointer.
 
-Move the assignment to msm_devfreq_idle() so the timestamp always
-reflects the actual GPU idle onset.
+The fence can remain attached to a BO reservation object and be used
+later in nouveau_fence_sync() after channel teardown has freed the
+channel.  This leaves a stale channel pointer that the sync path can
+dereference.
 
-Fixes: 658f4c829688 ("drm/msm/devfreq: Add 1ms delay before clamping freq")
+A diagnostic build with concurrent short-lived Wayland GL clients
+observed nouveau_fence_no_signaling() with a fence pointing to channel
+C, nouveau_channel_del(C) returning, and then nouveau_fence_sync()
+attempting to read C->cli.  A no-fault read failed after teardown.
+
+Clear the pointer in nouveau_fence_no_signaling() to match
+nouveau_fence_signal(), so the sync path uses the fence wait fallback.
+
+Fixes: 29ba89b2371d ("drm/nouveau: rework to new fence interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762797/
-Message-ID: <20261024-assorted-fixes-oct-v1-4-2977f974ddb7@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Signed-off-by: Beomseok Kim <dilddream31@gmail.com>
+Reviewed-by: Marek Czernohous <marek@czernohous.de>
+Link: https://patch.msgid.link/20260928081450.19340-1-dilddream31@gmail.com
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/msm_gpu_devfreq.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nouveau_fence.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/msm/msm_gpu_devfreq.c
-+++ b/drivers/gpu/drm/msm/msm_gpu_devfreq.c
-@@ -348,7 +348,6 @@ static void msm_devfreq_idle_work(struct
- 	if (priv->gpu_clamp_to_idle)
- 		msm_devfreq_target(&gpu->pdev->dev, &target_freq, 0);
+--- a/drivers/gpu/drm/nouveau/nouveau_fence.c
++++ b/drivers/gpu/drm/nouveau/nouveau_fence.c
+@@ -472,6 +472,7 @@ static bool nouveau_fence_no_signaling(s
+ 	 */
+ 	if (nouveau_fence_is_signaled(f)) {
+ 		list_del(&fence->head);
++		rcu_assign_pointer(fence->channel, NULL);
  
--	df->idle_time = ktime_get();
- 	df->idle_freq = idle_freq;
- 
- 	mutex_unlock(&df->devfreq->lock);
-@@ -361,6 +360,8 @@ void msm_devfreq_idle(struct msm_gpu *gp
- 	if (!has_devfreq(gpu))
- 		return;
- 
-+	df->idle_time = ktime_get();
-+
- 	msm_hrtimer_queue_work(&df->idle_work, ms_to_ktime(1),
- 			       HRTIMER_MODE_REL);
- }
+ 		dma_fence_put(&fence->base);
+ 		return false;
 
 
