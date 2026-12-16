@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433862;
-	b=OhIEoSOlejYJts6SiodAovUtg9gyzJ3IyC+vwkHeTwnF3+3P5JSvWDWqqUy4PAQcvMM/
-	 7BMf9am3i0+QVgptTMFMOQPdNA8JK9HeR2bu7K7MhjT5am3mDBAl7YbUClQn+smjVT+My
-	 fCcRePq/hvmXnWUlhqiJY7IhVj37hbVRgnbpDOF0r9he5InlNIgMiU7gZIHTHSkWqUCLo
-	 gY1yTFN3ao6xr58mEM+sCfziLwHeiMJHC9TltXEt6Rzq1tt/qrbzPBLCJDbTiOS3alUya
-	 5bkZuxLmQLm2X2rL85dwznOdNgofUgliXKDf7WiCkktZSnmbgiHWh/HSJlK5DJGawdg==
+	t=1797433865;
+	b=Kk7m9xUTzz3SSPt92bqEyeHEi+GvmMx741mEnAsUe5kzIuoXSU9xRjWrRNdq7xcOGref
+	 PCLjZmRG13NCJ/HUJEUZwqHM1ExOEj/nUPlrOUPuPam+jh1a1kiYU59jxUTcdAfelTh/s
+	 Tf32XlRC2NEV00mAhr1aFOhdcFmnMWXujIwwRorQtRHvw+D4lR01VMoTqWl6NcIjwDmYS
+	 JQ537HD0QXBqiilQi1+5pnNvHkjAdcTrSC6xMNg1Dzxbxy5gFE56bYU7GkklNO24RkCKe
+	 PcSXTpsDuwQibqq00WziCSr49fiNP/z9OKEkeUYWktzQjSMgKcBV8X+woTS84fBtgTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433865;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=W2Sw9/PixwVRyCKB33QNIJpF+ra+0a+ew+BJeQJKjvk=;
-	b=M74FpJErqVDs6ISgmsuvz+SUvdbHf4ryIKZs9hXpR4xaV8hY6u47/YoTbi/CmgY+Qv9T
-	 1pJlA4EmVAXzt+RVcGKOHd5UWdLHEO5VwDA5uRU+ncS5H+e3RK0YmIMNPhiJw3AojD/uG
-	 8DTK16R4/TYRMxBQjwlpaEds+ayvQM8/lvRPU41OVnQTSgOuptlm/7qXKxbuzdUSyCVJS
-	 KcY2zwnNNlU7i1Whx4L54lhtj+3T56xEyuevIMWd7McrO5bl7mwlhyiiiCE/1gel+qC0K
-	 3I9PRlJBip/mnSOhY38LsXD4wvsjtD26DGkaIYAW3dXxZzVE4R6iZOF9mHbze4CkE8w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aP9EaLR3rSmDfFTak1tDJKJisQmDqrx/E3FWmNJifdI=;
+	b=1JeXiU9kLJ60vsQPMJMA10vIKf61GL+E8lzsrWzB//OpIhi9/w4TLrTIHom5x9To813d
+	 tgg1LryND78g72bsLH+nolNBbq1wVO4Zk5dJ6ZxEsmQ2wPlCSr7KDCjPZTT5RuQGP5rCG
+	 BNvnQZ3U1ETXcww14WaEoVpQxXX1zXOIUNyU7+SnyOSC7VqItejS364yN9K7kZI0H3Jzn
+	 tJu9IA3cR6jxZY1npy0GsUiqAlxknCTuIw0MU46td571DAwjyu2rJR3fPpG1DfEMopQjt
+	 xyEjhQwGR1rOMDFmm8kF8o+VP+kBFwjL47EJa2eIseYmkgVHsx3tzfYdh4xiCC/VJ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y2BsIbhQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=onB3PMaD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270A9606A336;
-	Wed, 16 Dec 2026 15:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00DB4606A321;
+	Wed, 16 Dec 2026 15:11:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y2BsIbhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E93A1F00936;
-	Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=onB3PMaD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495B51F0156A;
+	Wed, 16 Dec 2026 15:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433862;
-	bh=W2Sw9/PixwVRyCKB33QNIJpF+ra+0a+ew+BJeQJKjvk=;
+	s=korg; t=1797433864;
+	bh=aP9EaLR3rSmDfFTak1tDJKJisQmDqrx/E3FWmNJifdI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y2BsIbhQ1DvYQwbUqYnadRnyr1lMhoVTPZt9mVw0BHHwKRoHRynv05gBb7nlfbGg+
-	 OuRxUoD+XaIr7s8T0N179JpCQGNiukPxy5StSZhcUbH0p0gf6mHf5ASagEtbH6i70h
-	 j/EcVuDRC7Fg91CQDLdvH3S4F4ZZoJEkXAYNdHTM=
+	b=onB3PMaDELSS23yTowCPlebPdrO+bZ/WopBG7B+p3C7P5mHp37Y/1tXty9eX8YCbm
+	 pKs9prxoVXzhEsjRU0aob7bJpE8FTXBRD1dkYApo70PvGS9VrIx6mh10BaDxfGXn0s
+	 Yyk5nQzJWYeuI8PyS8hvIKhDFPSdv8UprdpJOYuA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
-	Riana Tauro <riana.tauro@intel.com>,
+	Fei Yang <fei.yang@intel.com>,
+	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0347/1124] drm/xe/ras: Treat non-fatal PCIe errors as recovered
-Date: Wed, 16 Dec 2026 15:41:28 +0100
-Message-ID: <20261216145351.124618625@linuxfoundation.org>
+Subject: [PATCH 7.3 0348/1124] drm/xe/guc: Reset TLB invalidation state in submit fini
+Date: Wed, 16 Dec 2026 15:41:29 +0100
+Message-ID: <20261216145351.148038548@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,45 +63,59 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Riana Tauro <riana.tauro@intel.com>
+From: Piotr Piórkowski <piotr.piorkowski@intel.com>
 
-[ Upstream commit ffb03b2068bdc3bc11b61b7b3fb2c46735b0e859 ]
+[ Upstream commit 6ba5651b46864f38c0a58afce458744b565a31c7 ]
 
-On systems lacking RAS capability, only PCIe errors are reported, via
-AER, not device errors. Non-fatal PCIe errors reported at the Upstream
-Switch Port (USP) have no impact on link or device state, so treat
-them as recovered without requiring a secondary bus reset (SBR).
+guc_submit_fini() stops the CT but does not complete pending TLB
+invalidation fences. If an invalidation was sent right before the stop,
+its done message from GuC is dropped and the fence only completes when
+it times out, leaving its waiter stuck for several seconds.
 
-Fixes: 25913a062cd4 ("drm/xe/xe_ras: Add support for uncorrectable core-compute errors")
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Link: https://patch.msgid.link/20261112060701.3327125-14-riana.tauro@intel.com
-Signed-off-by: Riana Tauro <riana.tauro@intel.com>
-(cherry picked from commit f416c3899d2a0fe5f05921567164c10e5e36dbde)
+We hit this while disabling VFs, where the VF removal was blocked until
+the TLB invalidation fence timed out.
+
+Let's reset the TLB invalidation state right after stopping the CT,
+as is already done on GT reset.
+
+Fixes: a6ab444a111a ("drm/xe: Forcefully tear down exec queues in GuC submit fini")
+Reviewed-by: Fei Yang <fei.yang@intel.com>
+Link: https://patch.msgid.link/20261106110620.2065903-1-piotr.piorkowski@intel.com
+Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+(cherry picked from commit c20678d43df7666c9493832a03677e735bbc374c)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_ras.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
-index d98ff9453f609..227730193e5be 100644
---- a/drivers/gpu/drm/xe/xe_ras.c
-+++ b/drivers/gpu/drm/xe/xe_ras.c
-@@ -386,7 +386,7 @@ enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe)
- 	int ret;
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index 28f7eeb109f9d..6bbb7f8abbef7 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -43,6 +43,7 @@
+ #include "xe_ring_ops_types.h"
+ #include "xe_sched_job.h"
+ #include "xe_sleep.h"
++#include "xe_tlb_inval.h"
+ #include "xe_trace.h"
+ #include "xe_uc_fw.h"
+ #include "xe_vm.h"
+@@ -260,6 +261,7 @@ static void guc_submit_fini(void *arg)
  
- 	if (!xe->info.has_sysctrl)
--		return XE_RAS_RECOVERY_ACTION_RESET;
-+		return XE_RAS_RECOVERY_ACTION_RECOVERED;
- 
- 	/* Default action */
- 	final_action = XE_RAS_RECOVERY_ACTION_RECOVERED;
+ 	/* Forcefully kill any remaining exec queues */
+ 	xe_guc_ct_stop(&guc->ct);
++	xe_tlb_inval_reset(&guc_to_gt(guc)->tlb_inval);
+ 	guc_submit_reset_prepare(guc);
+ 	xe_guc_softreset(guc);
+ 	xe_guc_submit_stop(guc);
 -- 
 2.53.0
 
