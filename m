@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439208;
-	b=gmZT6ncrw4vjCpkNJRcJeFYioormy1fLcOXki6ThILsQer08zBYMlRhS6i4qxjy6iX7Y
-	 1hIo3ypnA71VA2xF8+ybUlbJUew29xSt0WRvpYL2OSWAIN09LBN7BRsTZdGORXgKp8SzO
-	 OPCaP6j+/3nZSPhS/9pptugmZzFB8HU51hdDr9YHuYjrkE+qFQJRk0lCTKgVp4KU2TZhw
-	 NgJnSkzapCxaN5qL+1p+sVg9Ot7SPUc1/p5ea/vjAKhEUN3Y+E9bzg55SfyCoMo/Vd5hH
-	 hGsiYTE/LfaGnuHUaUoSco0MGSnMcinmwwqmnZgq/8TggjMoz1zaNqFq0iXFOqr/L9w==
+	t=1797439211;
+	b=FHm6tOtSRvTg5rl9r+xAhZEU1tidUz4XJ4HUz/qJPyyT5ZKujekIkIkgFIuKBC1o3zhL
+	 BveVqnPc0iywHIro/g61XpzWolkYUhLvQKDG09PLSDI7QZcjP77xg8Ydj+Cem9Pd3RMDr
+	 1xvsJ6P68KgssAZiXp3gLJhS5ajzSjxZXa9yn/yl+DX3SMW3Bh7ziIrwwooUxX+Q62rmm
+	 4AZaBAfvrzKL/Ur+4DWrmbxw+vN6g7KjvkCsP13qKDyedzmHICKDba1JbRXPDVmtwgktj
+	 UMHlHNt7+2dUfszmB8Euuf6LO4OV+SoxI2tENMw/T0IBrRM0b6AehhG8nI047E0sBpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZxBg7K4XoorWJCRmTuvTGZ8593O4/BOFAfztVrT/8wQ=;
-	b=nrvkUlriMBN1flEDoNd7b2huTV1RvGJlp4Cg58CTyULa7acaixbXy+rMVSJiMCMbPdp+
-	 g2tQL5SvnYOtamdPVYO2/K7fZehzBI926zUsrWIoCJXe+xtFab5LZXKGI6Fexyl6L3dzK
-	 Xl6doRJ4jPKUQxX/ag/yIiBnOYsentqosiKi5Zb5mm6MY6HWVT1dXMH3pajyqADCgtebU
-	 Ak0+07A21t1pC9LIK2gkJNMbsgMPYSUK63Uia7kq204J+hHoSgxBZgEhbpS4ZLbJaF/m9
-	 g34/plYSDoifyNz7zy0dqhHAC0OvNY5nQ4vg/YVgoJIcdHYB1NgVMXg2n5NQUgX3jKw==
+	bh=bYcVmZM5JJKMDNfgdMifvugADd67vSrAA688UIi5O+U=;
+	b=4h8uJlnj2kwMAujpgheHB4U56X1e0i8Y3rk6pkzPleLTD56QGRzJcioxXOAfcsnbRB4c
+	 itA6rsHHTSWkxyi/OW8xgsf/hUM/OD3zS/p22NQXh13YraH0AMEs4Ty1jQsYMUzSKHZJe
+	 nizkBYpgJEUpPV9z8D9Kso5t9r0LcOxk0kdWHDHu3Mwmgu8A6QKAohjD3jKpCkqKKDolu
+	 ZvhMbi1PF9EPq3UdPT7C5rtM/5Clvxw/ZW0vTCIB1knou5AwBikdWR4H2e1Icpbqs2od3
+	 eJR1hTKYpZImd5V7wmCZjLnno8ILbLAv6zUWAZ3wsd3eujpv64Ow4CFIqZ3Woi/xplA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5gNq0dJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ca4TG88V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F71606A331;
-	Wed, 16 Dec 2026 16:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DEA606A321;
+	Wed, 16 Dec 2026 16:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G5gNq0dJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95AD41F00936;
-	Wed, 16 Dec 2026 16:40:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ca4TG88V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8270A1F01568;
+	Wed, 16 Dec 2026 16:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439208;
-	bh=ZxBg7K4XoorWJCRmTuvTGZ8593O4/BOFAfztVrT/8wQ=;
+	s=korg; t=1797439211;
+	bh=bYcVmZM5JJKMDNfgdMifvugADd67vSrAA688UIi5O+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G5gNq0dJEEIeqmkpZqcbsAauiBJ11acMaQUEjiAZ0Q+ZfqWxBoaC7yJbIfNSAaefK
-	 PLmglLsrkT4S6PUdXz/CwMHTrsxIlJKD78Lf0KFL52Z8WPlSeOeIVhhCSkg1aisS0t
-	 TFIOOMJPF3zlRCMg/l8GghP5l5iiMZ7PlHtk7fCw=
+	b=ca4TG88VbuoV8TIRkVB/5kRKzbJbzPzKr3jU6NV1DKaRcbFsPHapWKfhzysT4mrdU
+	 e/oPTAEDvEzt/d0Mqj5TxO+NOLwU2SiUXODrJuLtWzzWL5tMIAFOMsFfRk0Etmuu2g
+	 t+D6guZqhxKwpWmrqiLBUR/QLSnVC9NFl32YVOqA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lyude Paul <lyude@redhat.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.18 615/986] usb: core: Add quirk for Gigabyte Aorus Waterforce X II AIO coolers
-Date: Wed, 16 Dec 2026 15:47:54 +0100
-Message-ID: <20261216145343.647929656@linuxfoundation.org>
+	stable@kernel.org,
+	Lennard Kittner <lennard@kittner.dev>
+Subject: [PATCH 6.18 616/986] usb: core: Add quirk for HyperX Cloud III S Wireless dongle
+Date: Wed, 16 Dec 2026 15:47:55 +0100
+Message-ID: <20261216145343.672758546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,64 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lyude Paul <lyude@redhat.com>
+From: Lennard Kittner <lennard@kittner.dev>
 
-commit 5940f76c05c4cef02f4c36f3920d22a6c2114a78 upstream.
+commit bccbcbf4de77fc35b4aed0ff2740d1be24b5d79a upstream.
 
-The "Aorus Waterforce" is one of those fancy gaming water coolers that
-comes with fun LEDs and an entire dedicated LCD screen. A minor issue I've
-noticed with this cooler on Linux, is that we fail to actually
-reset the device when coming out of standby, ish:
+Add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for the HyperX Cloud III S
+Wireless dongle (03f0:02cc, 03f0:06be). The quirk was introduced in
+commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial
+config read"). It makes the dongle see the same initial request as
+on Windows.
 
-  [  281.652184] usb 7-10.4: reset high-speed USB device number 7 using xhci_hcd
-  [  287.179843] usb 7-10.4: PM: dpm_run_callback(): usb_dev_resume returns -5
-  [  287.179854] usb 7-10.4: PM: failed to resume async: error -5
+The dongle changes its firmware mode depending on the wLength of
+the first GET_DESCRIPTOR(CONFIGURATION) request after power-up.
+Windows requests 255 bytes, while Linux requests 9 bytes.
 
-Generally this isn't fatal, as even when the water cooler doesn't resume it
-will still reconnect itself moments later:
+With 9 bytes, everything coming from the headset (replies to state
+queries and state change notifications) is dropped until the next
+power cycle. Audio and commands to the headset still work, but
+userspace tools are unable to query information such as the battery
+level.
 
-  15:48:12 GoldenWind kernel: usb 7-10.4: USB disconnect, device number 14
-  15:48:12 GoldenWind kernel: usb 7-10.4: new high-speed USB device number
-     15 using xhci_hcd
-  15:48:14 GoldenWind kernel: usb 7-10.4: New USB device found,
-     idVendor=0414, idProduct=7a5e, bcdDevice= 2.00
-  15:48:14 GoldenWind kernel: usb 7-10.4: New USB device strings: Mfr=1,
-     Product=2, SerialNumber=0
-  15:48:14 GoldenWind kernel: usb 7-10.4: Product: Castor3
-  15:48:14 GoldenWind kernel: usb 7-10.4: Manufacturer: ITE Tech.
-  15:48:14 GoldenWind kernel: hid-generic 0003:0414:7A5E.000D:
-     hiddev98,hidraw2: USB HID v1.01 Device [ITE Tech. Castor3] on
-     usb-0000:74:00.0-10.4/input0
+A Windows ETW/xHCI trace shows the 255-byte request. USBPcap starts
+recording too late to see it.
 
-My guess here is that the device simply doesn't support resets properly -
-since that seems to be the only quirk I've found that actually works. Note
-that the device still ends up disconnecting and reconnecting after resume,
-but this seems to be normal behavior.
+Tested with 03f0:02cc on 7.2.9, using a kernel built with this
+patch: after power-cycling the dongle (unplug, wait 5 s, replug),
+and when the dongle is already plugged in at boot, the headset
+reports battery state and link notifications.
 
-So, let's fix this by adding the USB_QUIRK_RESET quirk for this USB device.
-This seems to work perfectly fine and prevents us from getting the
-aforementioned errors on resume.
+Tested with 03f0:06be by a user on 7.3 using the equivalent
+usbcore.quirks=03f0:06be:r parameter: without it the headset did
+not respond to queries, with it the headset responds. A second user
+with 03f0:06be confirmed that it works with the quirk on 7.3.
 
-Signed-off-by: Lyude Paul <lyude@redhat.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20260824195419.234898-1-lyude@redhat.com
+Cc: stable@kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lennard Kittner <lennard@kittner.dev>
+Link: https://patch.msgid.link/20261129132659.1193398-1-lennard@kittner.dev
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/core/quirks.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -218,6 +218,9 @@ static const struct usb_device_id usb_qu
- 	{ USB_DEVICE(0x03f0, 0xa31d), .driver_info =
- 			USB_QUIRK_DISCONNECT_SUSPEND },
+@@ -207,6 +207,12 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x0218, 0x0401), .driver_info =
+ 			USB_QUIRK_CONFIG_INTF_STRINGS },
  
-+	/* Gigabyte ITE Tech. Castor3 (Aorus Waterforce X II AIO coolers) */
-+	{ USB_DEVICE(0x0414, 0x7a5e), .driver_info = USB_QUIRK_RESET },
++	/* HyperX Cloud III S Wireless dongle */
++	{ USB_DEVICE(0x03f0, 0x02cc), .driver_info =
++			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	{ USB_DEVICE(0x03f0, 0x06be), .driver_info =
++			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
 +
- 	/* Creative SB Audigy 2 NX */
- 	{ USB_DEVICE(0x041e, 0x3020), .driver_info = USB_QUIRK_RESET_RESUME },
- 
+ 	/* HP 5300/5370C scanner */
+ 	{ USB_DEVICE(0x03f0, 0x0701), .driver_info =
+ 			USB_QUIRK_STRING_FETCH_255 },
 
 
