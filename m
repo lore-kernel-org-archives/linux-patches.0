@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443593;
-	b=hczaO3oPDcFcNemmskEF/y/y1w3orjpc+55pv45rqPLMYKkabctl9e3GHExnVGuF0FIf
-	 2x3THd/O01qbQYxP3Cny97nMgRpsFM+KybPzdtIHFtCF9il6bVyXx5CQBD4ulU62urJu5
-	 uua/Qhce8Y+AiEyTsSwjjSKXo8fEFy08ZoqGgME/u8b3OAXY6/ZSiDlc+CDTz1IjDYGIU
-	 1XU9XG2Kq27iYWUrT20ZG/lFFyEEzdABgy/WiRMyNzuLIpBI5CPTQQ+fnHFb7tulQc7lK
-	 Z7c4M9fYkQqNHm2jmOHeSZwXfJP7GkKbgW73oKcoNuyJixNTzh5LnSffKBhv4z61JRQ==
+	t=1797443596;
+	b=TnIvsUKBsShfKRTTmC6kAeMqzE3TFYjMl7e+fhQxWb7z2EVWfUix89JjYnLCQrsdah1s
+	 L7rRK24ZkNRZF97DO2ikauVLMol/oq2TGFHk+fHiensbpnGkmKwZduGKHIbsmLTQ/wNOU
+	 zUGclwG7dx+3YAD/0379pGOK9kTninv10TFNq7zsUFk/OWtklBFE944PLxgBzUmmkxSrf
+	 EFWsSjSg1qtI3UBUl8BGaAuc1G5ojFqnUP75fArj5bgQq7f3zBkWFyfM/e6mxR80CDEOA
+	 Z7YxWuCxQTgDI6qrKbyTcEa3d7S1G/bdK1qPAiTugLl3UPPAijNOC2U6ZIoZgBgGUlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443596;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bDDEI60vBoyKo9syfTa3mnlI5S6yX91FVOEkvpZ4Alw=;
-	b=oUSlcqiYYMEH7aqrU9SqTYoevN2JoEpAuLChBk9dvydZ0iZAccN/Lsc/Ng/gMnSN/7Xk
-	 4CnWNZ620jP3j+SoYjxu42fFUM4jmnElLHoUMGj09HVGehIeeDoabNtmEqgXd0+g3UsIM
-	 QRWa35k8Zc+4lWelbx4+clHk6Dd1P7kqSjs4uwm4bDGJmTXHsN8l23NoS6K6EiiSWWvWN
-	 cCkVlM6PDns8nyQU2lRnaU++DVSB2VJ9suvYyEbHZvWzEJweEN5KBe7O/tdbSF/uEfm9Q
-	 u9EhaOySsFT3JdH7MEFUxB6gCq2ie/G1CSB0Z7I7+yTRqK7MQ6GSg2gvoBSVl1SRdZw==
+	bh=B+q3RKlskhu8A0iV9OrtfG102XopqURMpc3NUQ5Uj98=;
+	b=HVlzxI4SWbwYEVmekOBF71jtIICdVhItDmcLKMk2TIF9nFMBhvTFwxGrR6+zXkNI/MqM
+	 lVeoxyImTEBT5SPKF/2fYt6qumr6FowO4NRNkUFJDnc9hIoffYOOHDWh/h8YqNU8aBTD4
+	 V1P4yNySfHZCX0TLMyeKQtP3n+YciizPs1yQZzcNckyeTkqLxi9cgxxUCE9eZ3Wis3I5e
+	 RZS3AOIToaaogfG53DgA8euBxAsfzCIors58O6idCBd921wzSQ/+/+IwmtLWAw3vYEEhO
+	 sqlhcNL0eJyJa7tgpzg7fOKjjgTzBMIMxma2C7W3cUJ1x9BnJ2tZQxmxO9EpDxuP0qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHFWZboz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rHWS7Un;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A338D606A321;
-	Wed, 16 Dec 2026 17:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD83606A321;
+	Wed, 16 Dec 2026 17:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHFWZboz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1001F00936;
-	Wed, 16 Dec 2026 17:53:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rHWS7Un
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17D71F00936;
+	Wed, 16 Dec 2026 17:53:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443593;
-	bh=bDDEI60vBoyKo9syfTa3mnlI5S6yX91FVOEkvpZ4Alw=;
+	s=korg; t=1797443596;
+	bh=B+q3RKlskhu8A0iV9OrtfG102XopqURMpc3NUQ5Uj98=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LHFWZbozLhI81TzWFRuKa0pU2ymSI+0zfM/AjzBHQM+m2GFzXsjPpU7Ihp/0bXmwJ
-	 XbU9gHBbUxNEo5TKEdKT/QfwaV/kTSzUiBdZkjy6JJRT0pLuQqxjEIeJwmjflVrXFQ
-	 ht+a4BSfENauJZdngiU9XfIfK1XRAJA0uD+7QbrQ=
+	b=2rHWS7UnyhKqiramV1b7eS0HDGHI1mKQNqK/7vykXbVZzEugspYGzB+q0DMuw6gnS
+	 1L5Oa2Lpj/7XUHeg+iDhVQAznoq9NMM0VG0HRdEqfBbafHYeuhnz+vmX2vhhaaN2eH
+	 0c7ksyMcKIWPZWdXpt2Qvp5F5p65bUwmx/T66VIo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ben Grisdale <bengris32@protonmail.ch>,
+	Yige Jiang <yigejiang86@gmail.com>,
 	CK Hu <ck.hu@mediatek.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Subject: [PATCH 6.6 440/631] drm/mediatek: dsi: Fix handling of long packet reads
-Date: Wed, 16 Dec 2026 15:50:16 +0100
-Message-ID: <20261216145305.685949590@linuxfoundation.org>
+Subject: [PATCH 6.6 441/631] drm/mediatek: Keep the mutex node reference across deferred binds
+Date: Wed, 16 Dec 2026 15:50:17 +0100
+Message-ID: <20261216145305.718769847@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,53 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-commit cabef82ea8fe03327c35590c2e55625e2874720f upstream.
+commit 1b1dbdb20548d5f100b00ac14eed793196a9d2ff upstream.
 
-mtk_dsi_host_transfer() decides where the payload starts in the
-received data based on the byte count returned by mtk_dsi_recv_cnt(),
-treating anything longer than 2 bytes as a long packet.
+mtk_drm_probe() acquires private->mutex_node and releases that reference
+on probe failure or in mtk_drm_remove(). The component bind callback does
+not acquire another reference, so it must not put the node when the mutex
+platform device is not available.
 
-This breaks long read responses with a 1 or 2 byte payload: they are
-treated as short packets, so the word count from the packet header is
-copied into rx_buf instead of the payload.
+If this bind failure propagates through component_master_add_with_match(),
+the probe error path puts the same reference again. A bind attempted after
+probe has returned can also leave the stored node without its reference
+for a later bind or remove.
 
-Fix this by checking the packet's data type instead of inferring it
-from the length.
+Remove the bind-time put and leave the node reference with its probe/remove
+owner.
 
-Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
+Fixes: 119f5173628a ("drm/mediatek: Add DRM Driver for Mediatek SoC MT8173.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261105-mtk-dsi-long-read-v1-1-0b6d9b67c011@protonmail.ch/
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/confirmed-20261105-38-2e09963f1b23@gmail.com/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dsi.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/drivers/gpu/drm/mediatek/mtk_dsi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -153,6 +153,10 @@
- 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
- 	(type == MIPI_DSI_DCS_READ))
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -613,7 +613,6 @@ static int mtk_drm_bind(struct device *d
+ 	if (!pdev) {
+ 		dev_err(dev, "Waiting for disp-mutex device %pOF\n",
+ 			private->mutex_node);
+-		of_node_put(private->mutex_node);
+ 		return -EPROBE_DEFER;
+ 	}
  
-+#define MTK_DSI_IS_LONG_RESP(type) \
-+	(((type) == MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE) || \
-+	((type) == MIPI_DSI_RX_DCS_LONG_READ_RESPONSE))
-+
- struct mtk_phy_timing {
- 	u32 lpx;
- 	u32 da_hs_prepare;
-@@ -1055,7 +1059,7 @@ static ssize_t mtk_dsi_host_transfer(str
- 
- 	recv_cnt = mtk_dsi_recv_cnt(read_data[0], read_data);
- 
--	if (recv_cnt > 2)
-+	if (MTK_DSI_IS_LONG_RESP(read_data[0]))
- 		src_addr = &read_data[4];
- 	else
- 		src_addr = &read_data[1];
 
 
