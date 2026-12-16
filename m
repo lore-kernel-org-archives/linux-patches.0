@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444538;
-	b=U/ajSDbYdWhURBjpbvLIyKoSymYuip0DqKTsAaw4yRjrQQ+4Rsjn7GwygWBh9zPRe5NC
-	 lYPH6c1rF9e1PMEYGADQTQlbmI+BQ+sJws07KTVAKo00x7wUKK6A32Nuf+cNfA0EcXyWJ
-	 B49VIqHgKcFuzPcM3eQ2u+WqFWBV5aPXJQcA05C3bGiFYeejJhyCOyglZgL68wxHYRVfp
-	 SZcH6kLUzoc+nhfBh3v6H4LqCh4gCIH5oynVlX3jAa9cdRg9bEcTCs0YHXqB4yNQo07xh
-	 V+/PESBh/2y+YW8TAxDrSZUmoo3iDwwdex/SXXYaYlR9I0FJ3MRPKkfhia8y8HlqGEw==
+	t=1797444541;
+	b=ih+IisC2xe5NnNd5zaHy1c/x+e2L3cWLOEEf0j7bLr2w11IeEHPs11EB/du1QHPFSsGU
+	 NUbDnpEGGSWbsv3AJ+pgATE+SOhbC4pYjpVpEKGvpCiSecE14x7wYdEq35s+EPzgmp3oG
+	 3cMNswWHMg0cq7Gd9m3743bOl0WHaQbcLtyQdhE80H67jHtOnniMgpIuVNFtamSPO/BBf
+	 qvsq1yytSVGusPbg1/5faTttlDXdVs/BTYGhDwRlcLv4+vCJ+a+YESRANpPohoWUX3eX7
+	 9vgZl5OhUnE8tnDcAV4cmIA7ShmSOOjuaNyNHgqblvD6JkOLuLrfZV/vYG6ma4Oty3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k7zhain1Nwxj2nE5bJan8kKCsetsJUua+gtuVSWBcBc=;
-	b=Rf608bsSwuEZlNbQiBAtBrELST5ZnndvK9nxmXcWH5uC8JxZVxdXmjlmiGRMFl9/749b
-	 OGSSdmOQx7OuBgpWH0NSpiiWwBWoLiSMsHG/BfuiDDrLS5dn2oH5o7YrgWY7aU93XKQXb
-	 kjMf6fj8qH47z/vAJcp+EZBh+NhKLYT9cQmCuI9GFrJrf5kDRtnCXY0037AZhUkwTbxI6
-	 8fzNAM+RVUVHNLHzNmQCvlozruGZrzxvAWzwnLLsWA8qQTHWaZPgJ99enlXZT/FDDQBug
-	 IlXy1SelW2lmpgytJoKYpSJKkNxR7aRU8m78RpgKuZmFDjPkN64T7qzqIn52IQEyYiA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OzFjpYh0a9jdX6PClJ0WhKmMwXSQZVlhiSc11Zh+luY=;
+	b=mx2ns8mnAyCmbJjAlFq7uBAQfW88zfPrwRFBvjsxoXajwdEwGw+sYQuVMgEwUfuQL2MQ
+	 ANSjHX7wCcYcvDB13gvdk2egsywPZyK9YSxgeRlIoNxpA3cpRnRY5ib7ToF71/zhil1+0
+	 yYddYQgVKeJILx0iFetlJQju8vPhB0FtmslM99e8kwFOYZirZ6s9ly12RrDlxI6D5jRc4
+	 wMr21oM9tUroq+iL7ynt8cAtWUdReLd1MoCMi0kE3gqbWR4Dv1KODiqNX4sHhu+zyYaJ0
+	 cphhJ6OJV7XNIWEpyXqBVlCWD0m9sGtVhknbLDYBXiFFUPjGWgW0e+re9TUaPbAJYAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgP4jYJw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p1O6Y661;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548C3606A6AB;
-	Wed, 16 Dec 2026 18:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE21606A680;
+	Wed, 16 Dec 2026 18:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgP4jYJw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12F81F01566;
-	Wed, 16 Dec 2026 18:08:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p1O6Y661
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F401F01567;
+	Wed, 16 Dec 2026 18:09:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444538;
-	bh=k7zhain1Nwxj2nE5bJan8kKCsetsJUua+gtuVSWBcBc=;
+	s=korg; t=1797444541;
+	bh=OzFjpYh0a9jdX6PClJ0WhKmMwXSQZVlhiSc11Zh+luY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kgP4jYJwyuWPcwceg65ArimLSwEidXlIZ/yI2NHGueFhXHxlLJ0sHOAdGO5ns2I1S
-	 4tm4PoavVDjCl2i3WryU8iZPovaXORRT1KmCHmzRfpPJAnsXQlOqD0iGo7imTKHo84
-	 Y1bUAl55yH2rJB+uKcGS9rXebMs1kUEneGGqV/3c=
+	b=p1O6Y661p4X2oQtoGe6bgUiEOqqEm8kT7Kjw3la/VfKISCeUg9FgW5DhHHFDm2ot4
+	 TitX4yTB5RyJyieNYtHYdhWzc1cF9KehKBUCCPzncchHu/OULN5D5kQ40gLuQbIxPV
+	 +z+h5CVqZTx7aOo+/mztbkxQhLTocf38PIOoE4zk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Arka Mondal <arka@arkamondal.net>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 144/540] iio: common: cros_ec_sensors: use sensor_scale union member for CALIBSCALE
-Date: Wed, 16 Dec 2026 15:46:41 +0100
-Message-ID: <20261216145250.174882541@linuxfoundation.org>
+Subject: [PATCH 6.1 145/540] iio: dac: ad5758: Fix the 4 mA to 20 mA current range
+Date: Wed, 16 Dec 2026 15:46:42 +0100
+Message-ID: <20261216145250.201824321@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,61 +63,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
+From: Arka Mondal <arka@arkamondal.net>
 
-[ Upstream commit 0f8945d5da179594ed7ba058eeb363964438d2d7 ]
+[ Upstream commit a6cae12024949f19b0b0a7296ea4bc52be2d5b38 ]
 
-The IIO_CHAN_INFO_CALIBSCALE read and write paths send
-MOTIONSENSE_CMD_SENSOR_SCALE, but set the flags through the
-sensor_offset member of the request union, while the scale values in
-the write path are filled through sensor_scale.
+Range code 1010 selects 4 mA to 20 mA (data sheet Rev. B, Table 32),
+but the driver describes it as 4 uA to 24 mA. With the reported scale
+and offset, userspace converts raw code 0 to about 0 mA instead of
+4 mA, and full scale to about 23 mA instead of 20 mA.
 
-This only works because the sensor_offset and sensor_scale structs of
-struct ec_params_motion_sense happen to place flags at the same offset.
-Use the sensor_scale member that matches the command, so all fields of
-the request are set through the same struct.
+Describe the range as 4000 to 20000 uA and rename the enum entry to
+match. A device tree that still has <4 24000> no longer matches any
+entry in the table, so probe fails with "range invalid".
 
-No functional change.
-
-Fixes: ed1f2e85da79 ("iio: cros_ec: Add calibscale for 3d MEMS")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Fixes: 28d1a7ac2a0d ("iio: dac: Add AD5758 support")
+Signed-off-by: Arka Mondal <arka@arkamondal.net>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/iio/dac/ad5758.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-index 66153b1850f10..b91dfc21bfaa6 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
-@@ -71,7 +71,7 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
- 		break;
- 	case IIO_CHAN_INFO_CALIBSCALE:
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
--		st->core.param.sensor_offset.flags = 0;
-+		st->core.param.sensor_scale.flags = 0;
- 
- 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
- 		if (ret == -EPROTO || ret == -EOPNOTSUPP) {
-@@ -179,8 +179,7 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
- 		/* Send to EC for each axis, even if not complete */
- 
- 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
--		st->core.param.sensor_offset.flags =
--			MOTION_SENSE_SET_OFFSET;
-+		st->core.param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
- 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
- 			st->core.param.sensor_scale.scale[i] =
- 				st->core.calib[i].scale;
+diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
+index b444c21719853..6be3ceaac5013 100644
+--- a/drivers/iio/dac/ad5758.c
++++ b/drivers/iio/dac/ad5758.c
+@@ -142,7 +142,7 @@ enum ad5758_output_range {
+ 	AD5758_RANGE_PLUSMINUS_10V,
+ 	AD5758_RANGE_0mA_20mA = 8,
+ 	AD5758_RANGE_0mA_24mA,
+-	AD5758_RANGE_4mA_24mA,
++	AD5758_RANGE_4mA_20mA,
+ 	AD5758_RANGE_PLUSMINUS_20mA,
+ 	AD5758_RANGE_PLUSMINUS_24mA,
+ 	AD5758_RANGE_MINUS_1mA_PLUS_22mA,
+@@ -165,7 +165,7 @@ static const struct ad5758_range ad5758_voltage_range[] = {
+ static const struct ad5758_range ad5758_current_range[] = {
+ 	{ AD5758_RANGE_0mA_20mA, 0, 20000},
+ 	{ AD5758_RANGE_0mA_24mA, 0, 24000 },
+-	{ AD5758_RANGE_4mA_24mA, 4, 24000 },
++	{ AD5758_RANGE_4mA_20mA, 4000, 20000 },
+ 	{ AD5758_RANGE_PLUSMINUS_20mA, -20000, 20000 },
+ 	{ AD5758_RANGE_PLUSMINUS_24mA, -24000, 24000 },
+ 	{ AD5758_RANGE_MINUS_1mA_PLUS_22mA, -1000, 22000 },
 -- 
 2.53.0
 
