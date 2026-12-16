@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445358;
-	b=u8LzFBL6lu7ojTnnIUGNdwIa5KvnsDpeTbXBvzslr3NKdD4K1AhGu+m1VASJLm7O36fN
-	 zHt2McNaBx9+DJXmkm2n1cNvjoivPF2GZYLoSz7C5PwZjVwB2rS6qm6jjcnhIdg6ijijq
-	 Oj92Xg0Cv9KExz0lC9stcWI6u6M828eRA3f/CLZOW4R0G366xn+pYkEO9VMEDHQrN40rq
-	 gMgR790oUPM9w3e3Rha407aa0NhfLRbalQumsIM0U7lkZs5PKpj4/dzMlrRWr6PPpXBDA
-	 bxgx/jbp/cUedgjlNOJxYLVbV2qV15z6itZ4hT+CteZeE5YUSrBf11avf9HQHU27/OA==
+	t=1797445361;
+	b=vk+OFpebfenDQYMW+pUsPoCZCPariY/2W5zBmRCLdDpPTGfXCREbg9lazm0DXsG9CMVH
+	 PgGtLmSPBg4kM3q3NuUCHBWh0XgaVip7KXkhs4JLjUX5mCzO97npbtMryySxG99PNI+tJ
+	 /P/qfu64aXC1QFcwm5QSHbKli0jiNGacloU/YWQzxIKoyNOTGAYNSwgsLR0rc4Vx6Rpfs
+	 mqgi9mvs9+Cm1QqdiaN96fs2v0ZCD8eaGAuyNEBLuORSbBNbGCQWnRnjl6WYBSbNQggR8
+	 HkKcV/UkB0XETvU4Zvi0P7s+ObIpxyadS+qc6yHDGk9XG4y9x7pL8kttbnKYs4lnDRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cb5ItooClQ48hFUw1bP75W8SiaqZevHRH1e0KLec3Cc=;
-	b=RcrC7SaqRrBZEKGwVJ3tyMfrDHaXhw/jblQUDb0OTUyM2jtL+embEEUYZfqWkSLSRuMi
-	 Qz/HAIBcf8cCMmDZaZuBho4qLzjjl67JT/+nOTkhZxibuEp0ARQtHmLFT7mzedV7q616x
-	 9v1utiaDNwFKXR4LIjR3KeAneAAcs/LZ3kkuTUTJzXSJz0K1gDhTgy83AMHEneSX4uEh6
-	 hH6fnwIYt24aSXzXcW9zSOlQmtCbG0vD34wW89gxkinSi8Y+bY2+a1vKhX7Iyx66B0GIx
-	 gMEnnw9SDxYg2v/zm6khHNgL68E4MZtZ+sDuThc3WJBDz1zW/LuGztSwlFsIP5/uY6g==
+	bh=8QDp3y6O4nYVE13rolxZd2TXjOL6VGDRzx72Q5FHDo8=;
+	b=cfr7Rw5x+eKCMEmwqM9nc+EGhhHAsFyG+x2j3M3manTIxK0VzhrhTwu7Cb3EhycB+uR3
+	 DnMf0pupEBinVkyu1mT9LkLIS1q8pvGS5YNsIN9gsXVPB70TjbNZWAesH2cJlmFJUg5Hl
+	 h1LN0NZOboHZqAVdpCB88KTgFHsn0j/KJdmgw7+HLhYpkWtSpAPgASMo0BomGOIFWlPK7
+	 xd8w8HLwcVLQk/1rmetEVjS+YbNHCySOh0rwMzj1mLilU7L/eIbRUfhOMtEEJqg+33zal
+	 ecFkKuj2rJ7W3qYFwh6PAJpZ0H4ei34iaT5q8okqfMwDLwCzirPLp5FOk7MlWj9nCFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hj5lg58p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j8RKRV0z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E91606A31D;
-	Wed, 16 Dec 2026 18:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC1A606A32D;
+	Wed, 16 Dec 2026 18:22:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hj5lg58p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDC71F00936;
-	Wed, 16 Dec 2026 18:22:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j8RKRV0z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564A81F00936;
+	Wed, 16 Dec 2026 18:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445358;
-	bh=cb5ItooClQ48hFUw1bP75W8SiaqZevHRH1e0KLec3Cc=;
+	s=korg; t=1797445360;
+	bh=8QDp3y6O4nYVE13rolxZd2TXjOL6VGDRzx72Q5FHDo8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hj5lg58pfoFJ2I3RKpAnMpRs2lH+TfMvAsgbqRfYhspM/6JW4zyCKfHmOCLPC+Aix
-	 8jV96TBGTZKfr1qDLEbDvN7IEt9GWwRxZYMy8uFSQoh7rr2oiLAAjyOJ2Dhuf+PAhy
-	 fEFPNgCy+4TCNTfhFvbhKgYE0PpIuv5HK4zD+Cn0=
+	b=j8RKRV0zZM5kNhUtGUgJcoqlF5KSWFr2NmNLY81uJhxp9/k+jtja8XYZi9m5xImWo
+	 lXyxWGXnTMd8sxgl2RELs2x0soedxS2vWV9JOrKIE2EBiflV6XKB+WKj3R0O0qUK/Y
+	 a1AM3dXhLIwXJTlU8LKiIT3qTY9XH7Yyxs5ycY5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Weibin Liu <liuwb@xiaopeng.com>,
-	Fang Xieyan <fangxy@xiaopeng.com>
-Subject: [PATCH 6.1 432/540] usb: gadget: f_printer: clamp GET_DEVICE_ID pnp_string to ep0 buffer
-Date: Wed, 16 Dec 2026 15:51:29 +0100
-Message-ID: <20261216145258.234550077@linuxfoundation.org>
+	Chien Kun Niu <rickyniu@google.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>
+Subject: [PATCH 6.1 433/540] xhci: Give back URB under lock in xhci_urb_dequeue()
+Date: Wed, 16 Dec 2026 15:51:30 +0100
+Message-ID: <20261216145258.258991027@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,45 +67,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fang Xieyan <fangxy@xiaopeng.com>
+From: Chien Kun Niu <rickyniu@google.com>
 
-commit 2e46e41432edc540bb5e47a3e0b76a5892cd7ec9 upstream.
+commit 2249ae4ff9bda7eb7ed6899c2a5cac53db40b2d8 upstream.
 
-The GET_DEVICE_ID request handler in printer_func_setup() copies
-the configfs-provided pnp_string into the EP0 request buffer.
+Before commit 36dc01657b49 ("usb: host: xhci: Support running urb
+giveback in tasklet context") set HCD_BH, usb_hcd_giveback_urb() ran
+urb->complete() synchronously, so xHCI had to drop xhci->lock before
+giving back an URB. That commit updated xhci_giveback_urb_in_irq() to
+keep xhci->lock held across usb_hcd_giveback_urb(), covering normal
+completions, xhci_process_cancelled_tds(), and xhci_hc_died(), while
+the open-coded err_giveback path in xhci_urb_dequeue() was missed.
 
-The pnp_string length is bounded by the configfs page size, but
-is not limited by the size of the EP0 buffer. Since the first
-two bytes of the buffer are used for the length field, a
-pnp_string longer than USB_COMP_EP0_BUFSIZ - 2 causes memcpy()
-to write beyond the end of the EP0 buffer.
+Dropping xhci->lock between usb_hcd_unlink_urb_from_ep() and
+usb_hcd_giveback_urb() breaks per-endpoint giveback serialization: a
+concurrent xhci_urb_dequeue() or xhci_hc_died() can acquire xhci->lock
+and queue a later URB onto bh->head ahead of this one, completing URBs
+out of order. When spinlocks disable interrupts, unlocking first also
+causes a redundant IRQ restore/save bounce into bh->lock, and without
+an IRQ-safe bh->lock it exposed task-context unlinks to a same-CPU
+deadlock.
 
-Limit the copied string length to USB_COMP_EP0_BUFSIZ - 2,
-ensuring that both the length field and the string fit within
-the EP0 buffer.
+Move usb_hcd_giveback_urb() before spin_unlock_irqrestore(&xhci->lock,
+flags) in err_giveback to match xhci_giveback_urb_in_irq().
 
-Fixes: 24b7ba2f88e0 ("usb: gadget: function: fix dangling pnp_string in f_printer.c")
-Cc: stable <stable@kernel.org>
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
-Link: https://patch.msgid.link/20261105092712.27838-1-fangxy@xiaopeng.com
+Fixes: 36dc01657b49 ("usb: host: xhci: Support running urb giveback in tasklet context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chien Kun Niu <rickyniu@google.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-4-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_printer.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/host/xhci.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1031,7 +1031,8 @@ static int printer_func_setup(struct usb
- 				value = 0;
- 				break;
- 			}
--			value = strlen(*dev->pnp_string);
-+			value = min_t(int, strlen(*dev->pnp_string),
-+				      USB_COMP_EP0_BUFSIZ - 2);
- 			buf[0] = (value >> 8) & 0xFF;
- 			buf[1] = value & 0xFF;
- 			memcpy(buf + 2, *dev->pnp_string, value);
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1948,8 +1948,8 @@ err_giveback:
+ 	if (urb_priv)
+ 		xhci_urb_free_priv(urb_priv);
+ 	usb_hcd_unlink_urb_from_ep(hcd, urb);
+-	spin_unlock_irqrestore(&xhci->lock, flags);
+ 	usb_hcd_giveback_urb(hcd, urb, -ESHUTDOWN);
++	spin_unlock_irqrestore(&xhci->lock, flags);
+ 	return ret;
+ }
+ 
 
 
