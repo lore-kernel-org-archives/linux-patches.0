@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444456;
-	b=3uXImbi+mKUy26A2auMi8t25ZNn5jOcdhZCf/L+ozj59rLfQzi+JZOk8E5ZL9jrYY8l1
-	 bU13puXzQ6HBb3KJkEoQKWIzcXfR94vbpqk4mH0Mqfr7e6sub9yRKLvN/igixA2gx7kr1
-	 ac5W3je8Ugm5l6tS8NgGSvZKD163gZB/OHIPg/De7mAtCY/7R+649k5hE2IoiG2FyNevG
-	 3RhQ2mBy+PpeNNpiz/P3a7wbgFdYYoKP6hF1o53atdSdYGNC2cikle0pAk6l/t+1NffvV
-	 YvW2SBnXEtWRq6zmvDoi3C6UvzlrvgRU2kwDvcOi2P0bmI9x1PZ/GTS5oulPbsxCfpQ==
+	t=1797444459;
+	b=nUDrue0UEhZmGCpqLzzAXo6IEN3IMaF3qAtz8Xly9XhpsLHenEFGEgQqm2iDJs++iICg
+	 HRDOR6CXhr+zQZubtqbGmv/SZ06xBizXcNELOTMxIpxUazbETMpHWWMnE3f7FLLSFcCgp
+	 Ah0NXRYLKTvdTXNR1F17GQgx91hwegFalxaS1Ym2yxihlJfnmB/YiLdi4iHx47/TQotjG
+	 qJfmeshfFPHMdenpSCAYyJUYh+6WYnWUJ9MQXLUJFxoXeIBb8WMUy38GrINtoT/iWI2b6
+	 oBF3GM3vk+9QUch3zf9cy0BZFR+BzjQ24cfQOEFg6cqpGlDK8MJrsWHN+XBsRWw3ZKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uCBrb6q3ZbHf8c/mKnZOyKw2sknMgcduVb+Vmljtz+A=;
-	b=rivAOQxLxE33uLNsxv9WF9tim83vp/ZowIrMyGK3W3vETLaB2ZpfmFjFVV6ZMMQXT/5s
-	 JnFzEnSDZ9lNTpDdQ7tVjsuYMOFdT9zzRlotL4z6cJfds6NYq/1A/BSeIuGqPVGLW0DI1
-	 f9hB+I2S+Aqa7lEprmpel4cDTklQ1lGW5e+vrSW9TiRanWm8KwB7ZftmdxgHil77Kiq1h
-	 4gKqyIG/bAGxziZ+D5mxZpYW9HoUeeMSqd6ws1tVMKxcb2bDgSjckwFmwNZOt7VYgKjHA
-	 lemfCHFZiKjgONEVuR5crTEi17pdchH+VmsWda+svYNoW1zWSWWkV67B1lLv44MNsbw==
+	bh=REtpmBqDP9+7HNiSFTfs4+sh+X+9OdEbbEqonvYgTVI=;
+	b=z7k34ovxLko2rhLqDFhlt/k48OT1lYQfvqEgmESxTZkcdJ/K9MQP1vOAvXpBK9ultkgv
+	 UrpOd6HHHNWVS6xOCrNsLT4a/IVEsHmZxYzNa2F9S5kxirlvUh92PKSxs0K1TUgQq2ni1
+	 0yryo3eVQxltPaksCG5rDoMQrq/TMOm7jY6mr3j7xPlv4/iryx5eIDpzGj2Si1H57fUfM
+	 FAIMuUOIoZzWUZCQkF3zrAXXgHo/jgpnW1ibr6tjx6XfYfMysMlCmMMo3HAPQL7hEjGwB
+	 UHqCXXFKgpWZnMHpTIvjGa5tmpLt+D9zWC7JA9LQe46jMH/kwmwstYqEsxmAe+N1+Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Xk/Gj1JD";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8lTryHs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A56606A68B;
-	Wed, 16 Dec 2026 18:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1CF606A329;
+	Wed, 16 Dec 2026 18:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xk/Gj1JD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3891F00936;
-	Wed, 16 Dec 2026 18:07:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c8lTryHs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 894051F01562;
+	Wed, 16 Dec 2026 18:07:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444456;
-	bh=uCBrb6q3ZbHf8c/mKnZOyKw2sknMgcduVb+Vmljtz+A=;
+	s=korg; t=1797444459;
+	bh=REtpmBqDP9+7HNiSFTfs4+sh+X+9OdEbbEqonvYgTVI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xk/Gj1JDU2lyT8+dcNlsWiF4SWP6c4UtuWH/wXiWy9mY3OT3iN4Qeupar7ctvuP6M
-	 VRiYK2e+jXB8OWjvfu0pnJapzq8eEmJd5JKokAm9sMFBpdyu8SVdmHHO/aNrjqXEJA
-	 w0n+YF1c+P8GKGS/4n2IOI+Gb7EkuggSy5MnK/Rg=
+	b=c8lTryHsDwH4jAB3mx7wF8e4Kw96moS1YWC6Get1R8jR4M17+aXO7LuQzbBYx8muT
+	 SBQzZcor6aybe78ab+9Q9Wz6DRC/kTfKOI/e+CXiUK6W1geUK85PRULBTFEeNUZbag
+	 ondHeMrcS/g4PfZnYdWmih1eKY1u3ptZe/vsGvhw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Breno Leitao <leitao@debian.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 114/540] i2c: sh_mobile: Disable runtime PM on probe failure
-Date: Wed, 16 Dec 2026 15:46:11 +0100
-Message-ID: <20261216145249.184451751@linuxfoundation.org>
+Subject: [PATCH 6.1 115/540] net: gtp: Leverage core stats allocator
+Date: Wed, 16 Dec 2026 15:46:12 +0100
+Message-ID: <20261216145249.208758400@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,56 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
+[ Upstream commit 660e5aaea11d5ffb6ff2e95f662e38bf1a9c88b9 ]
 
-sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
-setup and before i2c_add_numbered_adapter(). Both can fail, for example
-the setup returns -EINVAL when the timing can't be met. These error paths
-return without pm_runtime_disable(). This leaves runtime PM enabled
-after the failed probe. If the device is probed again,
-pm_runtime_enable() warns that it is unbalanced.
+With commit 34d21de99cea9 ("net: Move {l,t,d}stats allocation to core and
+convert veth & vrf"), stats allocation could be done on net core
+instead of in this driver.
 
-Call pm_runtime_disable() on both error paths, as remove() does.
+With this new approach, the driver doesn't have to bother with error
+handling (allocation failure checking, making sure free happens in the
+right spot, etc). This is core responsibility now.
 
-Found with a static analysis tool and checked by hand.
+Remove the allocation in the gtp driver and leverage the network
+core allocation instead.
 
-Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Link: https://lore.kernel.org/r/20240305121524.2254533-1-leitao@debian.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: a9b43e10b3b7 ("gtp: don't account echo responses to the ingress device")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/gtp.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 29330ee64c9c0..54e59a58fc761 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -920,8 +920,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	}
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 841cd3220c2bd..d9778d25a0d2b 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -728,10 +728,6 @@ static int gtp_dev_init(struct net_device *dev)
  
- 	pm_runtime_put_sync(&dev->dev);
--	if (ret)
-+	if (ret) {
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
-+	}
+ 	gtp->dev = dev;
  
- 	/* Init DMA */
- 	sg_init_table(&pd->sg, 1);
-@@ -948,6 +950,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
- 	ret = i2c_add_numbered_adapter(adap);
- 	if (ret < 0) {
- 		sh_mobile_i2c_release_dma(pd);
-+		pm_runtime_disable(&dev->dev);
- 		return ret;
- 	}
+-	dev->tstats = netdev_alloc_pcpu_stats(struct pcpu_sw_netstats);
+-	if (!dev->tstats)
+-		return -ENOMEM;
+-
+ 	return 0;
+ }
  
+@@ -740,7 +736,6 @@ static void gtp_dev_uninit(struct net_device *dev)
+ 	struct gtp_dev *gtp = netdev_priv(dev);
+ 
+ 	gtp_encap_disable(gtp);
+-	free_percpu(dev->tstats);
+ }
+ 
+ static inline void gtp0_push_header(struct sk_buff *skb, struct pdp_ctx *pctx)
+@@ -984,6 +979,7 @@ static void gtp_link_setup(struct net_device *dev)
+ 	dev->type = ARPHRD_NONE;
+ 	dev->flags = IFF_POINTOPOINT | IFF_NOARP | IFF_MULTICAST;
+ 
++	dev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
+ 	dev->priv_flags	|= IFF_NO_QUEUE;
+ 	dev->features	|= NETIF_F_LLTX;
+ 	netif_keep_dst(dev);
 -- 
 2.53.0
 
