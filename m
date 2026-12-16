@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433203;
-	b=FF60Vp8slzWK7VlthP8rp9Em6lsEs5+oXGjHZBIjzXNmotRScLhIhXtizAK04n/3k93g
-	 8LLbhqC/H9Ppo7yjXjs7b0ElFhJFOFw+IdIeZfoWqMUi/dCWV+kezyr71SWnBx4ajVJ1B
-	 iS5GDoyjZknNu6dbNF8zv5n+3q4PR6JJGW6+SJpGPGg+Lz+am6uyqvfbMEdNxbOLPtWiQ
-	 2VLM2+oW1PAK9ZhHTiwRT1uDkR6+GCB7aCu/sR6F2Cfr5TOFwdWFA0nD41gpO4qhmmLXA
-	 4+ke8lXx1VRZXan8z/0XLUusdjrU47aj86Gj7OHqKGldvqO6EmENOasO1xpE7z8sLMw==
+	t=1797433206;
+	b=4RTYNMA0saHzkOmUpPU3ezfWtENqTYkegBGzg4gEd13vK12bhSMPBT3xVer8D6m6XgfW
+	 nXV8TriGhl07zSqQd+OOFo8FYWZqYPftJB21zeoV/M++6FnVQGhjn2U0gSyvaicQ2grvU
+	 3cC2ykO8nkBcX1XkEwafMYuGqUpSMqHRmAc6jE0N7tJHNCy42nngnKWc/5zUpqcdT20Mh
+	 BdVLXHCsDYbtC5+L0/PDkks8fImAMbXUwAiISx5e3yurkq00Yj50VDAuZLNNYCxOUVJ9J
+	 iSAl0DWTWQbfal1En4QmRcYYzp4pgOOVjP8r/QBoJK2sk2U1bs5Z+/XR9YrFgJ+MbVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h+keHxaBKffqKiMtSJMfXdZ0gWGQdGVZAhG8ZuJt/IY=;
-	b=Stz7maFw13Pz1mBqGI4i+65ipdL9Ki2+fhT3lvtKXGO4KaM68Dt+UF71jD5IjIHzPIih
-	 YTQUfDwh4LW+m8ttNKzt9SoTID1iu3EVqjBSUs41ETgy1TVy66obHdAueSg9Zo977l+Pq
-	 9Rdlvy6hdM7BOCy3SCgZfx/flS4Alrz6hmimpVk8tHu2kvLpzzKLCY1nuUQneH5UDL1No
-	 17sRhQ3FfCygQgSAZ8LhJXeEYFOoaHTVF2hzmk9Je8pRXIindflyCXSr81c7Day60KtKs
-	 4FNjwDB9oXXTMIbsx0iYxpDyFFrTKYqXZloYFyx/XMFcmmOW3zMeFfI+smjY9Naiy+A==
+	bh=y3biU5v2H+KE5BfBdUq9ww13cceuHNW1gxWdBCVQONk=;
+	b=VbgCCjTeATHjADF/0myW4o6K5l/swC4eiPEPwwRZklbEz/G4zbYIwTYU7ckaTvxKPVfM
+	 2+EpEIS2cxydSD09wUkP1DPjUR1KDUO336TViM5+alk3nlOqERMJyhsno7vZME8MQ9z6a
+	 dXvh2X9CMZKPbbU+6Pf6L8fc9S+7UGuzTZZ7kYOnyevMlSq5DxxkkjmQre6kpeozypsmS
+	 oxvCA+Dq0HrQI+EkZqHJXkcaN7q0YKTY1XwPOthJ6eyyDN9gcinYDqXjHsgPu1jCL37W+
+	 FDQ1S7vgoUkayDSBSTVg7m42Jz5e+njSiscGGBL5uDzvBv4mtVKc4/CSyGRF08W0Ebg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y40Hv52P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtl0MQ5j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F79606A320;
-	Wed, 16 Dec 2026 15:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99032606A322;
+	Wed, 16 Dec 2026 15:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y40Hv52P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265EB1F00936;
-	Wed, 16 Dec 2026 15:00:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jtl0MQ5j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB7841F00936;
+	Wed, 16 Dec 2026 15:00:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433203;
-	bh=h+keHxaBKffqKiMtSJMfXdZ0gWGQdGVZAhG8ZuJt/IY=;
+	s=korg; t=1797433206;
+	bh=y3biU5v2H+KE5BfBdUq9ww13cceuHNW1gxWdBCVQONk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y40Hv52P2zh9SNi53Sq4jopD3aGFKlYZuKTXhVRJBC7teoyk9x5POV4XdbC539KQn
-	 E2mx25f3BQANNAC1oqUl0fIUszglKBtqwC9o9Ja9JYWnlIRFnz176KixQ90zXhdhx3
-	 NrtbEGPE0WWiKLabbAHqy46465cch+lF07D/1owE=
+	b=jtl0MQ5jhWkQWIyk+whCrsBft0tac1BqY226gt1MUm0vd99XeVqwvRjc+62kSLX/j
+	 Zq2iQbtyZ70IukZGxtLVqPgc5Xi/oKDuty3yABQU1mNU5jo4afRCJqHaeZ2aTMJHbb
+	 6DeixajLiUEj+5WZNMlo/LUlflqB/Tb80opwSYEA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0073/1124] tcp: Pass inet6_iif() to __inet6_lookup_established() in tcp_v6_err().
-Date: Wed, 16 Dec 2026 15:36:54 +0100
-Message-ID: <20261216145344.478507920@linuxfoundation.org>
+Subject: [PATCH 7.3 0115/1124] cgroup/freezer: test the freeze trap bit under siglock
+Date: Wed, 16 Dec 2026 15:37:36 +0100
+Message-ID: <20261216145345.495886473@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,62 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit 1c634da101e31ff65c055ac1fe0534f9184a9345 ]
+[ Upstream commit 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe ]
 
-tcp_v6_err() passes skb->dev->ifindex to __inet6_lookup_established().
+When a task leaves the frozen state while its cgroup is still freezing,
+for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
+and TIF_SIGPENDING so that the task traps again. It tests
+JOBCTL_TRAP_FREEZE without siglock.
 
-When ICMP is sent to a local address not on loopback device,
-ip6_rt_get_dev_rcu() sets dst->dev to lo and ip6_rt_copy_init()
-sets rt6i_idev to the actual device.
+cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
+siglock. If the task sees only the first store, it can return to user
+space while it is counted as frozen, until the wakeup kick arrives. Take
+siglock before the test. The window is a few instructions wide, and this
+was not reproduced.
 
-In ip6_rcv_core(), skb->dev is still lo, but IP6CB(skb)->iif
-is set to ip6_dst_idev(skb_dst(skb))->dev->ifindex.
-
-So skb->dev->ifindex is 1 while inet6_iif(skb) points to the
-actual device.
-
-Since tcp_v6_err() passes the wrong ifindex, such an ICMP error
-is not delivered.
-
-For example, this script creates a socket bound to tun0 and
-generates ICMPv6 Port Unreachable to it, but the socket cannot
-receive it and getsockopt() fails:
-
-  --ip_version=ipv6
-   0 `ip link set lo up`
-  +0 `ip6tables -A OUTPUT -p tcp -j REJECT`
-  +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-  +0 setsockopt(3, SOL_SOCKET, SO_BINDTODEVICE, "tun0", 4) = 0
-  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
-  +0 getsockopt(3, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
-
-Let's pass inet6_iif() to __inet6_lookup_established().
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261128080700.3828378-9-kuniyu@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/tcp_ipv6.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/cgroup/freezer.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index c15a106fb1e8d..79a7825b32404 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -418,7 +418,7 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 
- 	sk = __inet6_lookup_established(net, &hdr->daddr, th->dest,
- 					&hdr->saddr, ntohs(th->source),
--					skb->dev->ifindex, inet6_sdif(skb));
-+					inet6_iif(skb), inet6_sdif(skb));
- 
- 	if (!sk) {
- 		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev),
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index 6c18854bff348..96f05dacb23ff 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -136,10 +136,17 @@ void cgroup_leave_frozen(bool always_leave)
+ 		cgroup_update_frozen(cgrp);
+ 		WARN_ON_ONCE(!current->frozen);
+ 		current->frozen = false;
+-	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++	} else {
++		/*
++		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
++		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
++		 * parent returns to user space right after this.
++		 */
+ 		spin_lock(&current->sighand->siglock);
+-		current->jobctl |= JOBCTL_TRAP_FREEZE;
+-		set_thread_flag(TIF_SIGPENDING);
++		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++			current->jobctl |= JOBCTL_TRAP_FREEZE;
++			set_thread_flag(TIF_SIGPENDING);
++		}
+ 		spin_unlock(&current->sighand->siglock);
+ 	}
+ 	spin_unlock_irq(&css_set_lock);
 -- 
 2.53.0
 
