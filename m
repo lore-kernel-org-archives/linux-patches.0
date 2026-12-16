@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443963;
-	b=mSGHRsUFQsGIh2ZcZcGJF02axK6h8t8IdvQdbhg9bRCoBj8aPtrOJWE4VfY5LEZkqMGW
-	 MLYs/2o7VU6NsVOwpw1kuujvAb3mf8KzD9cn5Kd55LHeN5JRlsWh0dpGZSxK6xMA6M+d2
-	 9eeTjnwrLjd1z0Ekm3nGqhMJHM/qJP7lfiW3KnExIrtPVkV2OH8dez1EPJJjkaSefV+gf
-	 hcS4ipDl0y2mwtrivqyHRdCsw4MR4O91JK/qxcq2muJb1qHMKhBTghOOf0bqzKWs9jIqn
-	 uZj48cJ5boIdAntouRY+G2YqH3TQMcXawp3JyewsWP2l+Mh3Dnte2bRBR082PRY7+dA==
+	t=1797443966;
+	b=IZrYYNOK5Ak6eHay5q4R4dO1EetQbLvn1fNFgqEzCweG9bimy7Mx3ZKyjlTos9CPoTlj
+	 I7v1icgagv/pudyA8R0d34JAEmk10l1D+iqdW5Pg2/8bhP+Sf4JFIa7p/4DmDUN5/s9xB
+	 TgIbojAbEz/ACZ4YyBRzcOxQbT1gO4ecjcib30zJYZVaTU8zvp7sLxGfG4JcE3wrgy1Lc
+	 JLQA/YuFQzLbgfjts4DiADmcBrqlfl+yrbNigJHOCZbmO51t/W/OclsXusZz/J/Hj0lBL
+	 Qhe4kMzoBaUZjTv4ntqB1Ty6WvsuSKnRHWyP8456YjjWWxKAqSFc0JNldgq+VtDCqug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e1SbyxokgcIUM4HTYVDJLOFDDfrABjI+H9eejgKhAPY=;
-	b=Up2recBmlmax0rRNQUF7utjrPCMqB3JDaVmyevuf5a0vhkQdA9zPrjt6RTuDmzys361Y
-	 7uSD9vTj8jzyfSOECLCr576g7z6LAUNuVgQQagRlfiAbdYooCw7VQMST1gEM8yQ1lnfEg
-	 UU78c03DzWjAPi/sbCBlR6WmNdylPwgvIK1mrOniTefW5Wzx9qxYZhCGWoBYliy8W9G1O
-	 iTfnEUCZ/fAVbz31v3Lo3aaJxvpNYkpsTTxpWSUsXw8Ds3EjGK4jJGAAT5GCEylD2PArU
-	 XioYdv2IVbs0V6SVYQCfSaPHlxxNQdBSBG2gzS/ikrLqG2qQVwkAlWjhlzV6qzKHYIA==
+	bh=fS1n1BXDdPT3oUSHzMy+BZIhmE+DAD9hH9vL94zRm0Y=;
+	b=gt2bDwKzEZRPyyrzsyU7+Xhnu3TQfjqeDUSh3Iah+0Knjt6W9GAz5Ev9Ij3t9dtfU0wc
+	 5wW4vSi19xsa2RXjOH632I9ivXrilP/mopz0+1tH5ZnJtA+fkq/DQ5dA1R0aALxxfeO71
+	 Frm3UnEkUw6uLoMf8CuHNqDxZL1dexz9Ho78DfoHvPyMBmPpNk1eY+V9mlYuEYvJTLJJe
+	 LF12BZBRd2tGj3PwNmlgSwkI7gfERgHdXUkDzJPDHqMZQIxN8wQ2eEvEpZYU5WnbQgriI
+	 zkdjrucZyQNrSJyefpfCPB4rEWBNgQ+flf2uWzANIPtVUJvLlJd8aogUEG8E4uP8zQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZaXAPnOk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZ6KPdfw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC75606A327;
-	Wed, 16 Dec 2026 17:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67944606A332;
+	Wed, 16 Dec 2026 17:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZaXAPnOk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF691F01562;
-	Wed, 16 Dec 2026 17:59:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZ6KPdfw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1381F00936;
+	Wed, 16 Dec 2026 17:59:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443963;
-	bh=e1SbyxokgcIUM4HTYVDJLOFDDfrABjI+H9eejgKhAPY=;
+	s=korg; t=1797443966;
+	bh=fS1n1BXDdPT3oUSHzMy+BZIhmE+DAD9hH9vL94zRm0Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZaXAPnOkpVyNHAGUhdSZlCd3I5Z2hAhMxyRxJHsLWGkO0CJQfS+573ERscaFbqgF6
-	 JXZeiWB32If5+YIn+xUt6G1Wwq8EST9bjKLIKG39cHGh+cMsz94BpWtc+uxPLz93BJ
-	 /WyDKLDuXZ1oKI4+M0b3bVFFd1xrvgZapZd12CNU=
+	b=eZ6KPdfwiF3owY/wO5OtO7/b5/ucXBOu1+s/LPuf6Dsx/AP3eNd6yG2xUuLMyPAlY
+	 3t05EZHMg3YIw4qiJBnvsLnE10EhqxtB3SawAN4vWVMwpx6dfhED0I/8+aOD5wKsEg
+	 frZGu7pv7S4s/+ltjlXgTcZKLecEJSi5y6PjCpk0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 6.6 534/631] clk: samsung: exynos5-subcmu: Use pm_runtime_get_sync() during probe
-Date: Wed, 16 Dec 2026 15:51:50 +0100
-Message-ID: <20261216145308.398101645@linuxfoundation.org>
+	syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com,
+	shaos <shawnq1@163.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 525/631] net/sched: act_gate: bound the cycle time and start time arithmetic
+Date: Wed, 16 Dec 2026 15:51:41 +0100
+Message-ID: <20261216145308.159992554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,36 +70,150 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 73cb3b59548acce1d9fcf6d5a8c3468391dc4580 upstream.
+commit 836cbd7b947f195b65c8818b7d9c24da6657cb9d upstream.
 
-The clocks are registered right after pm_runtime_get(), which only
-schedules a resume asynchronously and doesn't guarantee the device (and
-its power domain) is active yet. Use pm_runtime_get_sync() to ensure the
-power domain is really on while the clock registers are accessed during
-the registration.
+The issue:
+TCA_GATE_BASE_TIME and TCA_GATE_CYCLE_TIME are u64 attributes read into a
+signed ktime_t; a value above S64_MAX turns negative and the cycle
+arithmetic wraps instead of saturating.
 
-Fixes: b06a532bf1fa ("clk: samsung: Add Exynos5 sub-CMU clock driver")
+With base_time = 1 and cycle_time = 0xffffffffffffffff the start time
+comes out as 0: the timer is armed in the past and every expiry recomputes
+it, so the softirq never finishes.  Neither attribute has ever been
+bounded, so one request stalls a CPU on any kernel that has the action.
+
+Reported by syzbot and independently by shaos; the request below
+reproduces the stall.
+
+The Fix:
+Cap base_time and cycle_time at KTIME_MAX in the policy.  Both keep NLA_U64
+and 0 stays accepted (a 0 cycle time derives from the entries); the _EXT
+attribute does not drive the timer and stays unbounded.
+
+Work out the part of the cycle still ahead of now and add it with
+ktime_add_safe(), so an unrepresentable expiry saturates instead of
+wrapping into the past.  gate_timer_func() reuses that helper, stores the
+boundary it computes, and restarts the walk at the first entry.
+
+Conditions to recreate the bug:
+CONFIG_NET_ACT_GATE=y.  The action can also be created from a filter,
+where the only capability check is netns-scoped, so a user namespace of
+its own is enough:
+
+  unshare -Urn
+  ip link set lo up
+  tc qdisc add dev lo clsact
+  tc filter add dev lo ingress matchall action gate base-time 1 \
+      cycle-time -1 sched-entry close 1000000
+
+iproute2 parses the attribute as a signed 64-bit value, so -1 reaches the
+kernel as 0xffffffffffffffff.  The raw RTM_NEWACTION path also tests
+netlink_capable() against the init ns; the reproducer writes those values.
+
+The send never returns and the CPU stays in the timer softirq.  With
+softlockup_panic=1 and watchdog_thresh=5 the kernel reports
+
+  watchdog: BUG: soft lockup - CPU#0 stuck for 13s! [poc:832]
+
+with tcf_gate_init() on the stack; on the fixed kernel both requests are
+refused.
+
+Fixes: a51c328df310 ("net: qos: introduce a gate control flow action")
+Reported-by: syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0054fed3dc9085390f51
+Reported-by: shaos <shawnq1@163.com>
+Link: https://lore.kernel.org/netdev/20261022144732.61188-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20260827191547.4004973-2-kuba@kernel.org/
+Link: https://lore.kernel.org/netdev/20260827121751.33dac8aa@kernel.org/
+Link: https://lore.kernel.org/netdev/DN37NBGPJJG9.2DSVDCKS3UYTV@gmail.com/
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261030075325.517182-3-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/ACT-WEXM.v5.r0.20261127063407-1@mojatatu.com
+Acked-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/clk/samsung/clk-exynos5-subcmu.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/sched/act_gate.c |   34 +++++++++++++++++++---------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
---- a/drivers/clk/samsung/clk-exynos5-subcmu.c
-+++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
-@@ -104,7 +104,7 @@ static int __init exynos5_subcmu_probe(s
+--- a/net/sched/act_gate.c
++++ b/net/sched/act_gate.c
+@@ -38,8 +38,8 @@ static void gate_get_start_time(struct t
+ 				const struct tcf_gate_params *param,
+ 				ktime_t *start)
+ {
+-	ktime_t now, base, cycle;
+-	u64 n;
++	ktime_t now, base;
++	u64 cycle, rem;
  
- 	pm_runtime_set_suspended(dev);
- 	pm_runtime_enable(dev);
--	pm_runtime_get(dev);
-+	pm_runtime_get_sync(dev);
+ 	base = ns_to_ktime(param->tcfg_basetime);
+ 	now = gate_get_time(gact);
+@@ -51,8 +51,8 @@ static void gate_get_start_time(struct t
  
- 	ctx->dev = dev;
- 	samsung_clk_register_div(ctx, info->div_clks, info->nr_div_clks);
+ 	cycle = param->tcfg_cycletime;
+ 
+-	n = div64_u64(ktime_sub_ns(now, base), cycle);
+-	*start = ktime_add_ns(base, (n + 1) * cycle);
++	div64_u64_rem(ktime_sub_ns(now, base), cycle, &rem);
++	*start = ktime_add_safe(now, ns_to_ktime(cycle - rem));
+ }
+ 
+ static void gate_start_timer(struct tcf_gate *gact, ktime_t start)
+@@ -87,8 +87,8 @@ static enum hrtimer_restart gate_timer_f
+ 	gact->current_entry_octets = 0;
+ 	gact->current_max_octets = next->maxoctets;
+ 
+-	gact->current_close_time = ktime_add_ns(gact->current_close_time,
+-						next->interval);
++	gact->current_close_time = ktime_add_safe(gact->current_close_time,
++						  next->interval);
+ 
+ 	close_time = gact->current_close_time;
+ 
+@@ -101,13 +101,10 @@ static enum hrtimer_restart gate_timer_f
+ 	now = gate_get_time(gact);
+ 
+ 	if (ktime_after(now, close_time)) {
+-		ktime_t cycle, base;
+-		u64 n;
+-
+-		cycle = p->tcfg_cycletime;
+-		base = ns_to_ktime(p->tcfg_basetime);
+-		n = div64_u64(ktime_sub_ns(now, base), cycle);
+-		close_time = ktime_add_ns(base, (n + 1) * cycle);
++		gate_get_start_time(gact, p, &close_time);
++		gact->current_close_time = close_time;
++		next = list_first_entry(&p->entries,
++					struct tcfg_gate_entry, list);
+ 	}
+ 
+ 	gact->next_entry = next;
+@@ -166,13 +163,20 @@ static const struct nla_policy entry_pol
+ 	[TCA_GATE_ENTRY_MAX_OCTETS]	= { .type = NLA_S32 },
+ };
+ 
++static struct netlink_range_validation gate_time_range = {
++	.min = 0,
++	.max = KTIME_MAX,
++};
++
+ static const struct nla_policy gate_policy[TCA_GATE_MAX + 1] = {
+ 	[TCA_GATE_PARMS]		=
+ 		NLA_POLICY_EXACT_LEN(sizeof(struct tc_gate)),
+ 	[TCA_GATE_PRIORITY]		= { .type = NLA_S32 },
+ 	[TCA_GATE_ENTRY_LIST]		= { .type = NLA_NESTED },
+-	[TCA_GATE_BASE_TIME]		= { .type = NLA_U64 },
+-	[TCA_GATE_CYCLE_TIME]		= { .type = NLA_U64 },
++	[TCA_GATE_BASE_TIME]		=
++		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
++	[TCA_GATE_CYCLE_TIME]		=
++		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
+ 	[TCA_GATE_CYCLE_TIME_EXT]	= { .type = NLA_U64 },
+ 	[TCA_GATE_FLAGS]		= { .type = NLA_U32 },
+ 	[TCA_GATE_CLOCKID]		= { .type = NLA_S32 },
 
 
