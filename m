@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439334;
-	b=cEXi4Uz2ljlPra7jluk3W1kYLf3qlwwVod3x6st1qjJdlXirv1UmDCje7apl8ILJVjur
-	 3hl4LKUPj1a8sB2P8WqtB2rplbYzNQOR27igN7eCLptMpgVo4E5zZZPu93sq7EViNBjHf
-	 JE/EKrv6+Cu+Ej1DKpm/wmANRApQEQlOJHgYRBV8dAG/oHypYdHsmlykOtAnprBMLROZA
-	 SXjz330pxsmECIFJvLJHjcL/YUT7U0D9ACggmr8p+q/ShN+qJx6161kZ4ZWqHnb2YRw7X
-	 U0eNg2lQMIpIFn5aRXXAnYKz4liKE57TPibNcokbMIKLedkll24IlINMpgkfZlL4Ybw==
+	t=1797439337;
+	b=BQ8o+fyot/sDY+z7RDT1IVSOfHXZtBxIqUplc5J3F4h3MQJePsFHDtmvTW45ToL6R8Dn
+	 cny7qdt6xDD5nfMM7k2mnwYlCWk0BAMhtxzmgKoo/SjFYSDfUu2SrBYP0z3YIEImayEZC
+	 kU4wsc9ft8qfV26kjRkJkd0nmVdu93TPtPmVOw5DNxWLYS9oYFPr/YVbTdEFxgqsoDadj
+	 WIQZ4oPIWoMN941uad0hmpW7kNBTKWVeLQxwnki5VKCQaRPCHki0t9hwLEYdEucDIblg0
+	 Y6gEwniZUxEeuNkbrducf4oDHXGK6SLWsryAb+ToBEcLQ2COC5W4QyuGoorXsRDpdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U5VWnyBsUYkEJzaCCLRovNA65UoEXjFWNYg408hwd/M=;
-	b=N/yWWgRK3INeFgUGiReS3hG1I2Bu4owa6w5sNpPIljW95nw1Y73agH5LmxDPTU1phEms
-	 ryixICckar4vY3a/D00seCRpEh7ZJEive2pQhvWWQ+pM+cCkuEQurioJjOY0P1jYIzDJi
-	 6TUVFPfwoE2jej5i5OQFS8z7gLjDZjud2z0EINJ9SBFCwpZRe5jydktELLyM5CSaoa59E
-	 rQPeu7FWJyLo8wkknLZsQjPB4Qfu3B9/Rft5eftdikUlg0RxcnUiZ3NIL+fGQdLs2rSow
-	 18ZeSxnSP4tB5o2ljyV6Bsmjv48MA0zZqV+GHheSTmHFpxtb2ANfO7Vkc/8nxm62A6g==
+	bh=KK+1ac0DWxP8wCD6xN5FH8UBF1+yPMm6QHGlwrekHJk=;
+	b=xO+atmuTxo3VbBlEz63nbXIaaG0AZlb++vFDjYRfnB70tf+142MlJK+AZe4crFElC6c+
+	 jP2cSU5MoCVq6Dn2pu299JXpOAIPx2RszO/rAEZLVPWrvS8CDOpvS27pjIiyJOZ4rlfug
+	 Rj6CsMdO/A6r8OvF9kM8sjndearslcg56v+Qc+eNucyJhAHswNetwsADV2892OIJMIaet
+	 oOyluUKakEjY+FCIvjYzGj4wrzC4eP9XQudBJqVATOg3j00vHnWuieAj7FLDSb/f16vXN
+	 aLJwEWcp581au7madePeqZ2z938R7Ek/nUBe54b//gH2umSVd3JZbKOpxdANU+/pYjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l9DT9CBa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F16BFEXa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D134606A31D;
-	Wed, 16 Dec 2026 16:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8B9606A31D;
+	Wed, 16 Dec 2026 16:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l9DT9CBa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A01EA1F01562;
-	Wed, 16 Dec 2026 16:42:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F16BFEXa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBC81F00936;
+	Wed, 16 Dec 2026 16:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439334;
-	bh=U5VWnyBsUYkEJzaCCLRovNA65UoEXjFWNYg408hwd/M=;
+	s=korg; t=1797439337;
+	bh=KK+1ac0DWxP8wCD6xN5FH8UBF1+yPMm6QHGlwrekHJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l9DT9CBacvUoP9iyZ1vqFZ/m9hllYPbinI8dzdUVd2OdKYGyH1Hi+Pla3RPOViwNX
-	 NrcbPirM/gqc7dVMBNCG3ktBWLGwSKeJUSUzjhmyecBeydrpp8nKk3ASsCa/Oga7Vs
-	 os438MyOQMkQ6Oa1MpsSS0ZQR3HoS32DbsB+PVIE=
+	b=F16BFEXaX1ntWKQV6HEbDQb2vWW4Kvp0h1ejEdNOJoyavUxSry6tSgN1g+fB8tDTi
+	 3sDEkR1d5y7/CtGZkRYewGrBRE4KD4GWwjKJEFqDv71CH+AkaG/2HMjJBopFFWLqWI
+	 aY193tTEJjsBP9KCw/IBFifoGEAKE8GRrqBTA994=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Micah Morton <mortonm@chromium.org>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.18 660/986] safesetid: use real GID for GID policy lookup
-Date: Wed, 16 Dec 2026 15:48:39 +0100
-Message-ID: <20261216145344.718515680@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 661/986] ring-buffer: Avoid reader_lock deadlock during panic
+Date: Wed, 16 Dec 2026 15:48:40 +0100
+Message-ID: <20261216145344.742117394@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,76 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sung Byeongchan <tjdqudcks0424@naver.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-commit 6fcbf4d870209160f85553f3c8dacef771cec0c0 upstream.
+commit 19a9a8c4c63bd4335e70d0771463c88f76048e77 upstream.
 
-SafeSetID policies constrain the ID transitions available to a task for
-each source ID.  id_permitted_for_cred() always builds that source key
-from the old real UID, even when it is checking a GID transition.  If the
-real UID and real GID differ, the policy attached to the real GID is
-therefore missed and the lookup can return the unconstrained default.
-
-On current mainline, a test task with real UID 1000, real GID 2000 and
-only CAP_SETGID obtained non-allowlisted GID 2002 despite a 2000:2001 GID
-policy.  The bypass reproduced for setgid(), setegid(), setregid(),
-setresgid(), setfsgid() and setgroups() across three clean QEMU boots,
-and enabled access to a synthetic group-protected resource.  This shows
-a SafeSetID GID policy bypass and group privilege expansion; it does not
-show direct UID 0 elevation or a universal local privilege escalation.
-
-Build the source key from the old real UID for UID policy checks and the
-old real GID for GID policy checks.  In three fixed-kernel boots, all
-tested non-allowlisted transitions were blocked while the allowed target,
-existing-ID, no-policy and UID-policy controls, and the existing SafeSetID
-selftest continued to pass.
+Although reader_lock is taken with IRQs disabled, panic shutdown can
+stop CPUs with NMIs (most likely if the first attempt with maskable
+interrupts failed). Those NMIs may stop a CPU while it holds the
+reader_lock. Use trylock when panic_on_this_cpu() just like in_nmi().
 
 Cc: stable@vger.kernel.org
-Fixes: 5294bac97e12 ("LSM: SafeSetID: Add GID security policy handling")
-Assisted-by: OpenAI Codex
-Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-Reviewed-by: Serge Hallyn <serge@hallyn.com>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Acked-by: Micah Morton <mortonm@chromium.org>
-[PM: corrected the subject line]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261130152335.2304881-3-vdonnefort@google.com
+Fixes: 289a5a25c5d0 ("ring-buffer: Give NMIs a chance to lock the reader_lock")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-trace-kernel/20260924151509.23AEE1F000FF@smtp.kernel.org/
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/safesetid/lsm.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ kernel/trace/ring_buffer.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/security/safesetid/lsm.c
-+++ b/security/safesetid/lsm.c
-@@ -148,13 +148,16 @@ static int safesetid_security_capable(co
- static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum setid_type new_type)
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -20,6 +20,7 @@
+ #include <linux/kthread.h>	/* for self test */
+ #include <linux/module.h>
+ #include <linux/percpu.h>
++#include <linux/panic.h>
+ #include <linux/mutex.h>
+ #include <linux/delay.h>
+ #include <linux/slab.h>
+@@ -5913,7 +5914,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_peek)
+ 
+ static inline bool rb_reader_lock(struct ring_buffer_per_cpu *cpu_buffer)
  {
- 	bool permitted;
-+	kid_t source_id;
- 
- 	/* If our old creds already had this ID in it, it's fine. */
- 	if (new_type == UID) {
-+		source_id.uid = old->uid;
- 		if (uid_eq(new_id.uid, old->uid) || uid_eq(new_id.uid, old->euid) ||
- 			uid_eq(new_id.uid, old->suid))
- 			return true;
- 	} else if (new_type == GID){
-+		source_id.gid = old->gid;
- 		if (gid_eq(new_id.gid, old->gid) || gid_eq(new_id.gid, old->egid) ||
- 			gid_eq(new_id.gid, old->sgid))
- 			return true;
-@@ -162,11 +165,10 @@ static bool id_permitted_for_cred(const
- 		return false;
- 
- 	/*
--	 * Transitions to new UIDs require a check against the policy of the old
--	 * RUID.
-+	 * Transitions require a check against the policy of the old real ID.
- 	 */
- 	permitted =
--	    setid_policy_lookup((kid_t){.uid = old->uid}, new_id, new_type) != SIDPOL_CONSTRAINED;
-+	    setid_policy_lookup(source_id, new_id, new_type) != SIDPOL_CONSTRAINED;
- 
- 	if (!permitted) {
- 		if (new_type == UID) {
+-	if (likely(!in_nmi())) {
++	if (likely(!in_nmi() && !panic_on_this_cpu())) {
+ 		raw_spin_lock(&cpu_buffer->reader_lock);
+ 		return true;
+ 	}
 
 
