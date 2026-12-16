@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440344;
-	b=aJyNjttL31zSF+Hiqu+fjISM7Lkb3rqTT4e8Xxo8CFDXYQj3YoMmd2rz2yzljwv5HFyE
-	 rqUHxCDP4ldP3y39LMMBifIjJVcPWGjWggHX2dMf1fkDraq4mcmyGk0ZA1CI58Blbsan0
-	 Ih/EasTQowgoTejsgr1Wyl/T0QT+dkiqBUEBjPWwuXBmopIyAdv15r0gZItvLo97kX8/z
-	 9HiEFgdakgSZaQIb918HVHX7Z/CznVTGP3O0o4h1iUXGXXPi5R2pR8+gvbTX5Hruu8L4q
-	 AMtDXLMDUbFXWuTqDE29qpOZ9m+cUTdNfM3kOmjvWr2b7jBXHQooy4Y8P+AU7IA69RQ==
+	t=1797440347;
+	b=WR5JUWYtT+SlB1iZmOev4qaGhgM/+Uxkx5OiIksNBXMZC5W7fspqJzvLMPlvrh+5Lr2p
+	 18uz2rCc6YDPbhI6/p5sUiBAn9mc6BO4m6UN24yrCGn8yvHi05255/EtvKrp3JtG2AKuu
+	 t9m8zYhDOE5y+Zudf6H2veSHKwXyRuBI4liz6/JOk9jSulsCvLKjUcyTrg/mq8mUp+1mD
+	 HVMAWZWT1VQsSRTHIh4rgpV1tCW7qaproW+nFv5bxNeQHXp+y4hBs0jCHzJXCIIWRwrwQ
+	 QYcDkA5bYzYXIMFbzYqCHgGReQICrhpEyCoBBCZvlhuEK9EO8NgMYsaSfkcc2eQQNaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPcJZAffK5LwyodsePO18Et/KXHnUlLhyyk7gx402Ws=;
-	b=FF2cdl17XfsRvd06rONEm+labiwxZizyTiEe/eGb0CXhmWKNYWpQ9NKaO9HoeVn1iX4e
-	 /EheRf/n8lO9f+0cQG1ndJLVT0CCpNLopCU1Le5UCy6HqoFrLUjFqGlDig7aJIb27ECm6
-	 Nwu471BDPLECG6Nv7GH7eBw2PCfNNN9/aMokkAyLbgasP4IqO5F5vyK6HAI0D2i9YCt1c
-	 /ZB+y+yM8gRNw8kuiEfKPTKMW6BWN+UtCnobNKIpTXJ1T4nFclyUrHsd/Jgs5L//ySFcN
-	 pla0Bbo8HgG+wHdDGq11+jyMdi71+7RvoH15hMRXZ26vWX7U/E89HeHDU7MrY7kG4yQ==
+	bh=ibTRXA2p32koiJ68JKX/heSnHDDR7dWKyHTvo+mKwzs=;
+	b=f0mHXJBIen0cgkKpxKNg3CPV7/Jl00WD1K7qzhNofuNa0G59ZF8eoKY7YItz9375civP
+	 ysJpRGnqe+kC0RlqKW6ASLz0BIfpuPttdXif43+fFRTOIO6N61d3TCsr2CjShgRiWRCll
+	 ThuKXekcEtoSN0MLMVFyANUdd9t+cCIVzSBPHdRcafOv452yYGahndqBDM/f1gBliwgT1
+	 ghhuOjM61acjmNscS/znHwhwFdmQ40jYmehCrbuzQ00nlwW5a1Y4ojMwNbV8H0sluB2dc
+	 +T2SLuPvmGhBspA7tvUj+0HYFXWoSw7TUj0FETAsWF8D1NcoppvVCNXZtAXxyfu9kRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vA24Unj9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eejg0MYC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51679606A321;
-	Wed, 16 Dec 2026 16:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7782F606A31D;
+	Wed, 16 Dec 2026 16:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vA24Unj9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A423F1F01567;
-	Wed, 16 Dec 2026 16:59:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eejg0MYC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7602A1F01562;
+	Wed, 16 Dec 2026 16:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440344;
-	bh=LPcJZAffK5LwyodsePO18Et/KXHnUlLhyyk7gx402Ws=;
+	s=korg; t=1797440347;
+	bh=ibTRXA2p32koiJ68JKX/heSnHDDR7dWKyHTvo+mKwzs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vA24Unj9I44FZKek/ddf/CGr6FnueNH4AXf6VZDXZgbTGvOj3tKhbPa23XseGI+i+
-	 86gxwUMxCCoOLvX+A3YFmVqeQXrSZdAuUy9DURdmOOXMlBrACr3MYZs6YdHcGK+o+F
-	 eIlVJ7OoBN4P/AELB21rBj47AzTpQUMoSNRGKwZ0=
+	b=eejg0MYCCg5Ilg0sTc5BhowRnTLSII4kiAn7Kfmqbo2EkqspfHmG3wG5KFJJZn1Xf
+	 rPYybwcn/ykAEJhWN+9YV6Aa9wJEx9OzkXtgwkEvfbHRF0F8dLocfbNTamBUWJog/F
+	 gyFK+jXA4zu5Jh7yZ/uk94uz2blrat7LsWhCy7v4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Vineet Gupta <vineet.gupta@linux.dev>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 035/747] net: dont leak pidfds through a short SO_PEERPIDFD optlen
-Date: Wed, 16 Dec 2026 15:41:45 +0100
-Message-ID: <20261216145306.498259576@linuxfoundation.org>
+Subject: [PATCH 6.12 036/747] kbuild: move gccs -Wconstant-logical-operand to W=2
+Date: Wed, 16 Dec 2026 15:41:46 +0100
+Message-ID: <20261216145306.525050693@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,65 +70,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-[ Upstream commit fa827805a62967723f5a962da1849c627f8ad509 ]
+[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
 
-sk_getsockopt_peerpidfd() caps the caller's optlen at sizeof(int) but
-never checks that it is at least that large. sk_getsockopt() only
-rejects a negative optlen. So with an optlen of 0 to 3 we still
-allocate a pidfd via pidfd_prepare(), copy zero to three bytes of the
-fd number to userspace, write the short optlen back and then
-fd_install() the pidfd anyway.
+GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
+of && or || folds to a constant other than 0 or 1. Unlike clang's version,
+it also checks constant left operands and operators that come from a
+macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
+prepare0:
 
-getsockopt() reports success but the caller only got part of the fd
-number or none of it at all. It has no sane way to find out which fd it
-has to close and the pidfd stays in its file descriptor table until the
-process exits. Calling it in a loop fills up the table.
+  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
 
-scm_pidfd_recv() deals with the same problem for SCM_PIDFD. Since
-put_cmsg() doesn't fail on truncation it checks the size of the control
-buffer itself and sets MSG_CTRUNC before it allocates a pidfd.
+The warning is meant to catch && written for &. Kernel history has no
+such catch. Of the 13 earlier kernel fixes for clang's version, only
+commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
+max31335_volatile_reg()") fixed a bug that the warning found. Commit
+394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
+& written for &&, which the warning cannot see. The other fixes rewrote
+correct code. In GCC's own tree, the warning found two sites since it
+was added, and both were false positives.
 
-There's no point in handing out part of a file descriptor number. So
-fail with EINVAL if optlen is smaller than sizeof(int) before we
-prepare a pidfd. Since commit e10899b2a098 ("net: add
-SO_PEERPIDFD_THREAD to get a thread-specific pidfd") SO_PEERPIDFD and
-SO_PEERPIDFD_THREAD share the helper and the latter inherited the bug,
-so this fixes both.
+Disable the warning for GCC unless W=2 is given. Keep clang's version,
+which skips macros and constant left operands.
 
-Fixes: 7b26952a91cf ("net: core: add getsockopt SO_PEERPIDFD")
+Suggested-by: Borislav Petkov <bp@alien8.de>
+Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-205984@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261117-work-net-peerpidfd_short_optlen-v1-1-a93f56288501@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Moved the length check from sk_getsockopt_peerpidfd() to the inline SO_PEERPIDFD case in sk_getsockopt(). ]
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+[ sashal: Replaced the Kconfig flag lookup with a direct cc-option check in the extra-warning Makefile. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ scripts/Makefile.extrawarn | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index fd313ad445ba7..f405f56abb3ce 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -1867,8 +1867,10 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
- 		struct file *pidfd_file = NULL;
- 		int pidfd;
+diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
+index 5652d90352320..f1cd2f4292dbb 100644
+--- a/scripts/Makefile.extrawarn
++++ b/scripts/Makefile.extrawarn
+@@ -181,6 +181,7 @@ endif
  
--		if (len > sizeof(pidfd))
--			len = sizeof(pidfd);
-+		/* Userspace can't close a pidfd whose number it didn't get. */
-+		if (len < sizeof(pidfd))
-+			return -EINVAL;
-+		len = sizeof(pidfd);
+ ifdef CONFIG_CC_IS_GCC
+ KBUILD_CFLAGS += -Wno-maybe-uninitialized
++KBUILD_CFLAGS += $(call cc-option, -Wno-constant-logical-operand)
+ endif
  
- 		spin_lock(&sk->sk_peer_lock);
- 		peer_pid = get_pid(sk->sk_peer_pid);
+ endif
 -- 
 2.53.0
 
