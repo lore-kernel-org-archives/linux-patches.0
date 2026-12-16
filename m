@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435588;
-	b=bZINm0Sno5DI5qWqu2VxO2axJB45MoV3ixmb8MgXLpPLoE8nuze/AyLMcRj7gGdFBcL0
-	 nN1FOcOk9G0/sfzfwVGKhLjfGQBy0MofUSO9miylqS7mZWVviSywFRnjFXbdUv+jhdIF9
-	 P97UQGy5XsYUt7GP/GNdVt4JKYQC4wN0iI/efrCbhpOcydJ7aRBkOXrHP4LDCL1/iUk3t
-	 J6Lewsv+mW9lWqW62BYUjX0QFugna1QjAYcRNnXzhqIn2/m79rB5+8UPD5rNVEK0TGMLQ
-	 LcZTKrnEAM30B3bFgdNsL7NxOM4S2b+69s2mRhDdZTHEUi3WTBNQxIHtUL9vF29gKbw==
+	t=1797435590;
+	b=3fslJSqnAaM+413lr1j7QImB2zZ7eveJACpelBp4dF7VXKFl+mKK9HPsmVqZFj/5FVdJ
+	 dme/66NXNKuMIWntfyClPbKTfi4mzFXobskFaz0XLv1BHBXvOp/qWIBJerNXrtdkux1pu
+	 wovnyuIiN2hr1IPjV7ndxvYmy09Wn/nwU8E7aZ0XVZQtXTxEaCFWk9eC31TQnC6cxSxKg
+	 5ijgk3PpBIWhvrRM51JETfVyX9vIjbO/o58J7efbpRe060avBF5YFWrZiK4OYiUJrQups
+	 cJf7sy0MvGbCftLQihOGJGS5sA0FoRvUeZrmyd/fYsmKxXJ1SHVSgconGASr5xQv1yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l/tDd1TuHYf4GNc5WxBq/8Vax0fbBTYaGlmmIKsYJXo=;
-	b=0EdfuQFLOCSm2Pc4yVbV4oa4Xk9KAGUuSn1OF8EvDRGjtR1M8GTQd5hnNxdsO4xhFA+Y
-	 w1FA8LbFXA71OCfB0fwxGrMfnLJyJIxc0zQ9sOwhu2njJ3GztPdGlzAsDlyUjdM274FLX
-	 fb+IIe/NNdV4AWwI6m16tdmVZSZ27OLXnu1TTd4OQOXXMldMquf3pux4uzOA09N+gHr/U
-	 x9svznMTYM1fOpNaVjSBsQKaQpDFmuvraITUpmeXZfuPW2mQVZBzsnJuLLALS1Lp3ZGsj
-	 YXHbZfDWGAPKRhOh3CwOtnwchOms7AIythC8Zv+GUSMquNEFCpKcvVfg8nzn6i73ouQ==
+	bh=EGhChYkhqTkslqvLv5i1VjES/haK5o/P7CQ9sNtdnpA=;
+	b=EZSsjGwjgQe7LTwBKbRNEJhyNFevXEu8gOUQwPCQMSphx0ozboVgsoS8+ltbANy0bB2C
+	 n5Am26omfwPxz3topC30HIlvjF4q3iW2xMvkuyTgUPEIphcIJclaU2OChVLyl+0ASERWC
+	 0uD1XOtl3ODLsKbsy/hLZFtVAXZWlNHY9jMbt4sV0zhhAeehYwXrwtsvC6Q+Ej84MFS0t
+	 bLRJJpyJjQhXm/IA1aEy/PkU31QIeoJuzNsx2JyZD1yobOTPUn214XaqGSgCv58cJ9HgZ
+	 DCh9pVTnPSwIfgcyVUPBy5j0AHYCgFtJdadz0jcwR5tEArjCH6pL7M7YyKJSR+J8/ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rTG5zG3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsjTluzB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBE7606A31D;
-	Wed, 16 Dec 2026 15:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73A5606A31D;
+	Wed, 16 Dec 2026 15:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2rTG5zG3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CA5C1F00936;
-	Wed, 16 Dec 2026 15:39:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WsjTluzB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E61F1F01562;
+	Wed, 16 Dec 2026 15:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435587;
-	bh=l/tDd1TuHYf4GNc5WxBq/8Vax0fbBTYaGlmmIKsYJXo=;
+	s=korg; t=1797435590;
+	bh=EGhChYkhqTkslqvLv5i1VjES/haK5o/P7CQ9sNtdnpA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2rTG5zG3j+ak7l4ZcO0w2A1HgwBDQ+ByL7YQ0WihGnX2ohn1Dqq54rOtByCu6Mm1Y
-	 MaE0rusfw1RJ0s7ciIQoG1eM3XbOA8fwfp3pi3+B+KsElA+/UGnhOIohM4a2FIl5Un
-	 jaeu/Ysq0l1P+SnpQdbsqP1t2kEtg5F9rOHsZ+IU=
+	b=WsjTluzBexWQwutAA6mC0buL5uvLpt7LQT94EU2fl3iwkLiXBueMc9eeyYfeWPv0W
+	 0ZiWErVpHS0mf0QiOA+bDgyKzJW04UIZiSnVZgKHZm0t1ia4cMixQKGT6Edyc0rV5T
+	 BV5z9CcFDnVNRUABku7R2IIs+885MzpDTC/UuMAo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ingo Rohloff <ingo.rohloff@lauterbach.com>
-Subject: [PATCH 7.3 0754/1124] usb: gadget: f_fs: register cancellation handler only after request queueing
-Date: Wed, 16 Dec 2026 15:48:15 +0100
-Message-ID: <20261216145401.678412748@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 7.3 0755/1124] usb: gadget: f_printer: use the active RX list in soft reset
+Date: Wed, 16 Dec 2026 15:48:16 +0100
+Message-ID: <20261216145401.701383997@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,129 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ingo Rohloff <ingo.rohloff@lauterbach.com>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit 7d242cc34b6f96e5f726754d746721ffc40318bb upstream.
+commit b1b2382b2df42e5ea347b952ea7211aed7853cd3 upstream.
 
-Call kiocb_set_cancel_fn() only after usb_ep_queue() completes
-successfully.
+printer_soft_reset() tests rx_reqs_active in its second draining loop but
+retrieves the next entry from rx_buffers. If rx_reqs_active is non-empty
+after endpoint shutdown, this operates on the wrong list and never removes
+the active entry, leading to list corruption and a non-terminating loop.
 
-This also undoes commit e78dcb1f7ec2 ("usb: gadget: f_fs: Fix
-Use-After-Free in AIO error path"): The described error is avoided by
-making sure the cancellation handler is only registered, if there is
-something to cancel.
+Retrieve the request from the list named by the loop condition.
 
-Registering the cancellation handler adds the kiocb to the context's
-active request list (active_reqs in aio.c).  If usb_ep_queue() fails, the
-request was never actually submitted to the hardware, which means the
-request is not active.  The aio framework already deals with calling the
-completion function ki_complete() automatically if you do not return
--EIOCBQUEUED.
-
-Fixes: e78dcb1f7ec2 ("usb: gadget: f_fs: Fix Use-After-Free in AIO error path")
-Link: https://lore.kernel.org/linux-usb/20261110171222.22633-3-ingo.rohloff@lauterbach.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Ingo Rohloff <ingo.rohloff@lauterbach.com>
-Link: https://patch.msgid.link/20261119151942.44304-2-ingo.rohloff@lauterbach.com
+Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20260915125657.2849779-1-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_fs.c |   30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ drivers/usb/gadget/function/f_printer.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -246,6 +246,7 @@ struct ffs_buffer {
- struct ffs_io_data {
- 	bool aio;
- 	bool read;
-+	bool aio_active;
- 
- 	struct kiocb *kiocb;
- 	struct iov_iter data;
-@@ -887,6 +888,8 @@ static void ffs_user_copy_worker(struct
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -940,8 +940,8 @@ static void printer_soft_reset(struct pr
  	}
- 	mmdrop(io_data->mm);
  
-+	/* Make sure kiocb_set_cancel_fn() was already called. */
-+	smp_cond_load_acquire(&io_data->aio_active, VAL == true);
- 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
- 
- 	if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
-@@ -1014,8 +1017,11 @@ static struct ffs_ep *ffs_epfile_wait_ep
- 	return ep;
- }
- 
-+static int ffs_aio_cancel(struct kiocb *kiocb);
-+
- static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
- {
-+	struct kiocb *kiocb = io_data->kiocb;
- 	struct ffs_epfile *epfile = file->private_data;
- 	struct usb_request *req;
- 	struct ffs_ep *ep;
-@@ -1205,6 +1211,14 @@ static ssize_t ffs_epfile_io(struct file
- 			usb_ep_free_request(ep->ep, req);
- 			goto error_lock;
- 		}
-+		kiocb->private = io_data;
-+		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
-+		/*
-+		 * prevent ffs_user_copy_worker() from calling
-+		 *    io_data->kiocb->ki_complete()
-+		 * before kiocb_set_cancel_fn() was called.
-+		 */
-+		smp_store_release(&io_data->aio_active, true);
- 
- 		ret = -EIOCBQUEUED;
- 		/*
-@@ -1285,21 +1299,15 @@ static ssize_t ffs_epfile_write_iter(str
- 	p->data = *from;
- 	p->mm = current->mm;
- 
--	kiocb->private = p;
--
--	if (p->aio) {
-+	if (p->aio)
- 		mmgrab(p->mm);
--		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
--	}
- 
- 	res = ffs_epfile_io(kiocb->ki_filp, p);
- 	if (res == -EIOCBQUEUED)
- 		return res;
- 	if (p->aio) {
--		kiocb->ki_complete(kiocb, res);
- 		mmdrop(p->mm);
- 		kfree(p);
--		return -EIOCBQUEUED;
- 	} else {
- 		*from = p->data;
- 	}
-@@ -1335,23 +1343,17 @@ static ssize_t ffs_epfile_read_iter(stru
- 	}
- 	p->mm = current->mm;
- 
--	kiocb->private = p;
--
--	if (p->aio) {
-+	if (p->aio)
- 		mmgrab(p->mm);
--		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
--	}
- 
- 	res = ffs_epfile_io(kiocb->ki_filp, p);
- 	if (res == -EIOCBQUEUED)
- 		return res;
- 
- 	if (p->aio) {
--		kiocb->ki_complete(kiocb, res);
- 		mmdrop(p->mm);
- 		kfree(p->to_free);
- 		kfree(p);
--		return -EIOCBQUEUED;
- 	} else {
- 		*to = p->data;
+ 	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
+-		req = container_of(dev->rx_buffers.next, struct usb_request,
+-				list);
++		req = list_first_entry(&dev->rx_reqs_active,
++				       struct usb_request, list);
+ 		list_del_init(&req->list);
+ 		list_add(&req->list, &dev->rx_reqs);
  	}
 
 
