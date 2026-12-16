@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443901;
-	b=aU86X11YZiDxj4CgH9N991IUMcrm2o4lVQxuDhJFAfSUcHMlQs4/hmFpPYDsSXs9bxq3
-	 fungdu/ffxghf3YNv4AjmT+8aw7o+ZuZD8AQco7CC0PCZB7Gtr70mnDo6APPEkQxI910P
-	 QoPNo9s+YYj4ZtZ5GFPcCvEwic5/3hiu/i7KnZN1sHKz1kJVl8qtNdJTrPB45FC29OQbR
-	 ZHHnnML1vttOKtUcDG/qPHm4vekL6srBgdRnZY/F5aOQkg9kz0qaFMQXRRiWVMq+u51IM
-	 Wls3x5iyKZZOM/cpVaYMtNLBo3u/g2J2F8SVEX4N/rDp9wIDrZjX9F0vQA6mtfLS5Ig==
+	t=1797443904;
+	b=GOCZCmbxpoihHQobcusY5Dv6jVjHgLuLVqStVrvg5pN74xLsdcnULKNsBS/hVxEFm0j5
+	 jhrsQDt5rImP+AHxIGlr6BxYFYCm97JryxJLGMfVgCA9LE/ABwzdlOjddAAM8NMkOieeR
+	 5bBhmPhFndMNcgToMdk5rN7S5WZhsddF/Ikv4Lt0sCN6vqaPspdPpUttd5qevcknPRuKj
+	 uJoADbpXqGM/0xdmnFiPijh2vZRpSb5kVR+Rh7P8b7jFwAYWxAG9qhGS6i5NFCJ595fiY
+	 Hz1nZouFdgpnNp097GEy41hFB7QJFTJxD+QJN98tdia8InBzsi73uLGUaZIpPvi0+bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443904;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vBHbE9OUunNZ996jQTRtYjD+MF9LYY62q2GzjCjVtBs=;
-	b=VVM/S65uY5LnS4Z84o1eOqr0G3ZrEJpJAiQLxJYDldz+6nRaXyYFSvGNPs0Tk6aoHHgY
-	 Y2vWwRJv01YCZ5Ygxztz0jFZ9XmLUPIJ0M9w2XPU5RSgXfmFrcwnmBt13QgAJrT5XiGEl
-	 SMVWOM4AkIih793Ad0vwqaoc3aiM6KKZahI6+ecrbi9qCGBcr3hHos9fX4npKRyWKyMPu
-	 uz+3D49DeeHa4cMeFJTrw5mwUsbgQqS6B6eGEjZRNwmJijnqQh38KOiEXWPDZKu/vlETB
-	 hSdgoqSMQYM2KzL5UTMjXYVEeTFTU0HxKX6/UnAnjivIA0Iq2fhMT9DIxWJOcywNHlA==
+	bh=2+sGFR7oP9AHdJm/TlMsRJsN7X+w9/vUMPAJsgs29U8=;
+	b=zUSWJBGrGOwsd72c4Lx2TMeo/jxeSl/ppcYRYVPlIWCDctP51JH6W2MurpFMmZwgC9ns
+	 hB++IpVasxMv8XbM2PKX3MUa3NiK1O3fO1Fn0XWHJ8ddh26AiA3ZN1Vrmm9cz2wZHRBF9
+	 HHKGGROm1Xaviil/vrYhthaaWcHlTX4+HFdo1AJBAonosJjconsuLe3d+GR3u6/hagAm6
+	 /35WRGlQKzwKnKAJOAjxd3aLWhVK0PxbclZ6GoFixOe3YnebpAdhU8+xqidCcFCF0PoKV
+	 RWEfICAckVPVNkuOp86fMdCWHQHqOar9uX9aQrkEfQb8tVtVteYSsIK0CtOXXivw1TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Vs3fFUk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sT9twmJ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BF5606A33A;
-	Wed, 16 Dec 2026 17:58:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DF6606A33A;
+	Wed, 16 Dec 2026 17:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Vs3fFUk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221881F00936;
-	Wed, 16 Dec 2026 17:58:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sT9twmJ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB1F21F00936;
+	Wed, 16 Dec 2026 17:58:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443901;
-	bh=vBHbE9OUunNZ996jQTRtYjD+MF9LYY62q2GzjCjVtBs=;
+	s=korg; t=1797443904;
+	bh=2+sGFR7oP9AHdJm/TlMsRJsN7X+w9/vUMPAJsgs29U8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0Vs3fFUkmUnlR8OvJx5z8RecjiCNF528cbeXAmOP3dJomrE20bqfpY7kfBQ2a6GYy
-	 1mcjLyG2p2epCSDvV7ocYf3Izj5rR2BY9Aw/xaThF7vAg74yOhBpSQSG+NkbrtVqHX
-	 cIrYHA1fAIAxDeG71dh7eh7OP8fBn098Vakfjydc=
+	b=sT9twmJ6keVRoNf8EmOnnVWqZN27XjTuI+0bsXezs9WWQP7VYcdfE8zyeEm5To+II
+	 6joKQGhUsjPrAA8bONnxU/Yut934EX2fKlITFf1Ez0nte0roC6dL2NgORRtiN5nZrC
+	 FgCw8TRfsCEWZ8cfN36SzHZvVzfGGMqaMiXDsPjo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
+	Guo Zihao <guozh23@xiaopeng.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.6 551/631] Input: wacom_w8001 - use reinit_completion() in w8001_command()
-Date: Wed, 16 Dec 2026 15:52:07 +0100
-Message-ID: <20261216145308.843611025@linuxfoundation.org>
+Subject: [PATCH 6.6 552/631] Input: xen-kbdfront - bound the backend-supplied keycode
+Date: Wed, 16 Dec 2026 15:52:08 +0100
+Message-ID: <20261216145308.869707928@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,42 +67,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Guo Zihao <guozh23@xiaopeng.com>
 
-commit 31cd0ac1267c93c9838e596c1fb21d32db7932fa upstream.
+commit 141bafd1ff19e080676accff7ece4ca8e91017b6 upstream.
 
-w8001->cmd_done is already initialised in w8001_connect() before opening
-the serio port, yet w8001_command() calls init_completion() again for
-each command.
+Keycodes arrive from the shared ring the backend writes:
 
-Calling init_completion() on an active completion reinitialises its
-internal waitqueue spinlock, triggering lockdep warnings and racing with
-complete() in w8001_interrupt() if a late response to a previously
-timed-out command arrives concurrently.
+	if (test_bit(key->keycode, info->ptr->keybit)) {
+		dev = info->ptr;
+	} else if (test_bit(key->keycode, info->kbd->keybit)) {
+		...
+	} else {
+		pr_warn("unhandled keycode 0x%x\n", key->keycode);
+		return;
+	}
 
-Use reinit_completion() in w8001_command() instead.
+The keycode is a plain u32 from the ring page, while the keybit
+bitmaps it is tested against are sized for the KEY_CNT keycode bits
+declared to the input core. A backend that sends a keycode at or
+above KEY_CNT makes test_bit() read past the bitmap to decide which
+device gets the event, and no keycode at or above KEY_MAX is a valid
+EV_KEY code in the first place.
 
-Fixes: 3eb1aa43ef5c ("Input: add support for Wacom W8001 penabled serial touchscreen")
-Closes: https://sashiko.dev/#/bug/linux-002efaac-c345-4827-8f1c-7b9d9226c713
+Since the event sits in memory the backend keeps writing access to,
+the keycode must also be fetched exactly once: re-reading key->keycode
+after the bounds check would let a concurrent backend write feed an
+unchecked value to test_bit() and input_event(). Snapshot the keycode
+into a local variable with READ_ONCE() before validating it, and use
+the snapshot (as well as the already snapshotted pressed value)
+throughout.
+
+Ignore keycodes the bitmaps cannot hold.
+
+Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and pointer driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-11-lee@kernel.org
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Link: https://patch.msgid.link/20261106020217.48481-1-guozh23@xiaopeng.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/touchscreen/wacom_w8001.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/input/misc/xen-kbdfront.c |   16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
---- a/drivers/input/touchscreen/wacom_w8001.c
-+++ b/drivers/input/touchscreen/wacom_w8001.c
-@@ -362,7 +362,7 @@ static int w8001_command(struct w8001 *w
- 	int rc;
+--- a/drivers/input/misc/xen-kbdfront.c
++++ b/drivers/input/misc/xen-kbdfront.c
+@@ -91,22 +91,28 @@ static void xenkbd_handle_key_event(stru
+ {
+ 	struct input_dev *dev;
+ 	int value = key->pressed;
++	u32 keycode = READ_ONCE(key->keycode);
  
- 	w8001->response_type = 0;
--	init_completion(&w8001->cmd_done);
-+	reinit_completion(&w8001->cmd_done);
+-	if (test_bit(key->keycode, info->ptr->keybit)) {
++	if (keycode >= KEY_MAX) {
++		pr_warn("unhandled keycode 0x%x\n", keycode);
++		return;
++	}
++
++	if (test_bit(keycode, info->ptr->keybit)) {
+ 		dev = info->ptr;
+-	} else if (test_bit(key->keycode, info->kbd->keybit)) {
++	} else if (test_bit(keycode, info->kbd->keybit)) {
+ 		dev = info->kbd;
+-		if (key->pressed && test_bit(key->keycode, info->kbd->key))
++		if (value && test_bit(keycode, info->kbd->key))
+ 			value = 2; /* Mark as autorepeat */
+ 	} else {
+-		pr_warn("unhandled keycode 0x%x\n", key->keycode);
++		pr_warn("unhandled keycode 0x%x\n", keycode);
+ 		return;
+ 	}
  
- 	rc = serio_write(w8001->serio, command);
- 	if (rc == 0 && wait_response) {
+ 	if (unlikely(!dev))
+ 		return;
+ 
+-	input_event(dev, EV_KEY, key->keycode, value);
++	input_event(dev, EV_KEY, keycode, value);
+ 	input_sync(dev);
+ }
+ 
 
 
