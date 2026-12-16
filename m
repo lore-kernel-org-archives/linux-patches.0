@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436926;
-	b=bEWOdLv+WasptmkuDADIrmZZ4+2Vq/dwjuUX6taN0KIqq9U+1RUNVJH4nficshxZB44i
-	 bDpdf/rsxwTefdvgOMPKFy4VT7fs/1B3zQXJLLTLcismoyNAWGPyTr0FONUeEBlWB3iNW
-	 eYLItfk37n+MARcEZsZL6DZz5ossDTuQRjMBrV8h0XtBGAE9TdCAr1VGJsgYtcHp8xMNC
-	 KftFLSJXa5hMc3IB8eTKJ9oToA3XuPkdyXZngTHAdpt0EFQihPlAIbsCjRd5Ap/RuV0tQ
-	 vNLyQL2qkkfxZXrX/tEcSCN9/1IA95tYBMLFxt52JnvgJCjsk6R/ywd4WebLHKPzZEg==
+	t=1797436928;
+	b=kjZn2DUZ+aDVDQNUAvDi2j0Jb7TAOB+ipOYH+qV/cxSW7L3AbNhkJX357NRxF4BNJXji
+	 FjAYe5tIEBPbQuIPKXLje22kl70cyVm368kFnZJTQ9mSzqn2BKAfAHAIkgsBQjqsug3uo
+	 3cwRUh3fM6KUT4btjqypYnCFg6j4ItsWQugBBq/mPp4Dg68PKn7mwC1B9r0RJsCFZllqQ
+	 zb7/W1+GwLHfHLibDGRuWmwgB7zy1jBQN59ruWDCnoqJ4kH2rLKefh7UG4VVh3oEJKQyV
+	 ZnSqS5VZ4pYTWJ9rU0xkkU6V5vm24Z8TG6Q5HTC+o7g5atm5U0TJeIk/GDUBT9EmVfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436928;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZaVQ7tBaZ4wND+dQvNfyAReNHSowoEagmRW2KHKiFWg=;
-	b=uGZ3ZCiGNNCxTBN/GobZ6t0xV9X8X027ypD04P0SPm5IF4xPuqUKp5+KA95gptw9uVqp
-	 f3wsEO49S5Yv7bgjPXzfKdRnbwTZydxYdQmq9wbMA6s5aAKW4QyE+qddOPz7Z1lt4885M
-	 cdcDSyWd4vwRikdT9ClL/QdZVaKbe4ROpu3T7oZoxnnM6gC+M7ZepGYN1BOU4+S9gA+3d
-	 V+1VfPyIW4GbP6HW6lX7am3iuGQbHHi1rknV0SEMfMecCS4EHoxbPieX/yJZqbWUvv7Z7
-	 s1lT+88aw1wpkbyh9wqj5MYh05SqZCT5auYrJvsAk+m/zeYd2YnTwgfYg0XxkoZe2Fg==
+	bh=+vCzLfXhoCzSaaYapAT6SottT4rZNdvYvf7dXoHT6AI=;
+	b=Gyc0C+TGQQCdFS7+Zx/P+LhfSNA/Z9ww6oxEewnbzPlJQz0nrE+0FI8R9hnQ1V3QhbjC
+	 wkaC1AICPTmi1e3CeMhdxEkohy7spNMJzh71h6me8h+0eRB4FBt858F1ckUuj+UOsCAWd
+	 +OSpGpqmHeK3S3fqniv7AocXVOACoKpXxullMOwlED+ZyE+eR2uJltTknQFepcT+/h7BR
+	 znt9IJP5EybV6Vbu8AVPeRHVKvm81BabAK+a9x0GF47L+XvuBR08Tf4PkyXFIp8z5jycE
+	 wEGTRglWGlxXXi+4Av1TqBnEXLpX64jcAOl35L1NWVbJ8lXRyCnKKltdPPVRl4llZzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqICpVQu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XiHDwSPz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD54606A31D;
-	Wed, 16 Dec 2026 16:02:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFC3606A31D;
+	Wed, 16 Dec 2026 16:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqICpVQu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445711F00936;
-	Wed, 16 Dec 2026 16:02:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XiHDwSPz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 191681F00936;
+	Wed, 16 Dec 2026 16:02:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436925;
-	bh=ZaVQ7tBaZ4wND+dQvNfyAReNHSowoEagmRW2KHKiFWg=;
+	s=korg; t=1797436928;
+	bh=+vCzLfXhoCzSaaYapAT6SottT4rZNdvYvf7dXoHT6AI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vqICpVQurygaZUir1LUg7v+UInpircNtdaKY+llUINZjFIZ+FMc3ubAkbMEaGP+eE
-	 hHROYkiHRJqi6cYFz+7Hwbb1aBgA2I4hxXSFSqaziKroJ9MjYXosIBpa64jSQJFki1
-	 KXemkWW91VTAi+yCiFF3UZOqr9P8EBlN042H14BE=
+	b=XiHDwSPzFOhoEcXBn5HShc68QqiW/dP+jfS1FxjYN9NjMMgIj6/0EJ9BfGv1fjPt1
+	 v4B8/9zO0nCZKbB2qptK4r9pnHSh/sr3e6oWlJCNbovHHoX+Krqbuvb2osgSwFsesX
+	 gSg6Xo77BiqmgSyhUAWS2FYBsWwQvYnS4ijaecUE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ido Schimmel <idosch@nvidia.com>,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Yuchung Cheng <ycheng@google.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 100/986] ip6_gre: clear the optional GRE fields in ip6gre_header()
-Date: Wed, 16 Dec 2026 15:39:19 +0100
-Message-ID: <20261216145332.031513386@linuxfoundation.org>
+Subject: [PATCH 6.18 109/986] tcp: Skip active TFO blackhole detection for passive sockets.
+Date: Wed, 16 Dec 2026 15:39:28 +0100
+Message-ID: <20261216145332.234297772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,42 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit aac2d3a2eb42e55f0e13e42c1d093600a1ef81d4 ]
+[ Upstream commit a315bda185d4b0b50a387162370ee0b7cca86faf ]
 
-ip6gre_header() pushes the outer IPv6 header and t->hlen bytes of GRE
-header, but fills in only the IPv6 header and the base GRE header. When
-the tunnel sends a checksum, a key or a sequence number, those fields
-keep whatever was in the skb's headroom, and a packet socket bound to
-the device copies them to user space.
+tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
+tp->syn_data, and tp->syn_data_acked to pause active Fast Open
+globally when an outbound TFO connection hits consecutive timeouts.
 
-Clear the whole header before filling it in.
+However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
+to 1 on passive child sockets when accepting data in SYN.
 
-Fixes: c12b395a4664 ("gre: Support GRE over IPv6")
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/17e06d085fe6b995d91ebea6e46965820acfcb52.1795755931.git.kyuwoncho18@gmail.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+When such a passive socket later hits consecutive RTOs,
+tcp_fastopen_active_detect_blackhole() misidentifies it as an
+active client socket and calls tcp_fastopen_active_disable(),
+disabling active TFO for the entire netns.
+
+This can be reproduced with the script below:
+
+    0 `sysctl -q net.ipv4.tcp_fastopen=0x203 \
+       net.ipv4.tcp_fastopen_blackhole_timeout_sec=3600 \
+       net.ipv4.tcp_early_retrans=0`
+   +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+   +0 bind(3, ..., ...) = 0
+   +0 listen(3, 1) = 0
+   +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) = 0
+   +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
+   +0 > S. 0:0(0) ack 1001 <...>
+   +0 accept(3, ..., ...) = 4
+   +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) != 0, tcpi_options }%
+   +0 read(4, ..., 1024) = 1000
+   +0 < . 1001:1001(0) ack 1 win 5840
+   +0 write(4, ..., 1000) = 1000
+   +0 > P. 1:1001(1000) ack 1001
+  +.2 > P. 1:1001(1000) ack 1001
+  +.4 > P. 1:1001(1000) ack 1001
+  +.8 > P. 1:1001(1000) ack 1001
+   +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail \
+       | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
+
+Without the fix, the last nstat shows these incremented by
+a passive TFO sk:
+
+  TcpExtTCPFastOpenActiveFail     1                  0.0
+  TcpExtTCPFastOpenBlackhole      1                  0.0
+
+Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
+
+Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
+tp->syn_data so there is no path where only tp->syn_data_acked
+is set to 1 on the active side.
+
+We could check tp->syn_fastopen_child and return early but removing
+tp->syn_data_acked check is stable-friendly.
+
+Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecutive timeout")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Yuchung Cheng <ycheng@google.com>
+Link: https://patch.msgid.link/20261201104011.2286047-1-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_gre.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/ipv4/tcp_fastopen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 17c5e9440bfa3..a3020853e9e50 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1372,6 +1372,7 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 		return -needed;
- 
- 	ipv6h = skb_push(skb, needed);
-+	memset(ipv6h, 0, needed);
- 	ip6_flow_hdr(ipv6h, 0, ip6_make_flowlabel(dev_net(dev), skb,
- 						  t->fl.u.ip6.flowlabel,
- 						  true, &t->fl.u.ip6));
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index 1b0f367f9dfc8..07a0b35ea3a5f 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -597,7 +597,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock *sk, bool expired)
+ 	 * Fast Open globally after hitting the third consecutive timeout or
+ 	 * exceeding the configured timeout limit.
+ 	 */
+-	if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
++	if ((tp->syn_fastopen || tp->syn_data) &&
+ 	    (timeouts == 2 || (timeouts < 2 && expired))) {
+ 		tcp_fastopen_active_disable(sk);
+ 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFAIL);
 -- 
 2.53.0
 
