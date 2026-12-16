@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439236;
-	b=Bc/25Bc4f7+TSRhDOUG3wpDEq9NaK0GRifZ0Igmm8PJLxlZg0bPAIKT3wshhQmmcq1HV
-	 haj8QkTgXrXs1RrrmTWby7W0YtPAqT96VuxpdVq3kBi6sthaON1O4nYJqHn4BOrl32Sjp
-	 ziQUKvq6wJCrm/giiu7yHmWByCra092yyaMZ0EQkINYaFHmJhyOXdiG5jVD5Bbl5+Vzib
-	 aCYbJgmxb61MmsfYi9NWqCWt82gkw+BpKzMHx7NyljS6OMpR174T99RcSn8qhtgcX9D41
-	 VPnNrW2nyA/JQR9oFEex3jxK0EwAOcSE0OSO4l3HCHyxWeisHy6Mh2ORf3Fb+omMPAQ==
+	t=1797439239;
+	b=fzRrylV0sApb/jpeVzmXFJ2KAxAoNR/kG5W+E7wDLXreEugSIv+E/O1wTMPqB5pd/KNp
+	 TNzPKHO8fQ1XtqrF3UalpD+JVRBur5wYlFQc3oEiJXebiBXwUdixTkPIa0PLOCTDFVtQB
+	 uw1GqVE0Ow5m7dA/JC430t7XwgzT19itQRVbb6wFqo8RdFfWaBEfVqf0kHZqUw7eHCXtl
+	 niGU2F1QTZDjLe982uaKWrErbU8kBuo3kj0uKl3s6Pyl4+0hA4SFAkOVtfZaZRDyvRl6U
+	 X1VPd0YC8afeTnQRI8jJL695QDWtMMpf0nKfNfo+1cQkpEDo6k2nEZepcixc31JDkzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hECroiMjD5MUowPwfftgNAROrGAnEZn7Hc7nMGXTUno=;
-	b=CYDqt5m/a++IHZJCm+Ps1R21Q+xu3116ZwJklspVkqTKLGMa/EX5+Ooeb60E7xtrI4OU
-	 +uyMGt/p+8y7idtmFg4FZTaBWzMIJRq1EeoWHVwpDXtWQoRy+3RpwvjadsoUbPmdDlZdh
-	 uXD/vc/4yvhdTrvJGV0KPapMEfJUKbzOsuQSYE51BZgc6s+IYSXEd3XOZp3I7oDhRgdbP
-	 wuwBDf2oEdN61fjwu6EorXN5fL0xWqyDZ6drU95mK4SzuCYdhZC7bLf0ZIrl+sc1K1fA1
-	 sF/DyeOyG5mPItDwZPIKKIlxm/bgzDWL792LObUZy6eIq0FR1VRYgEzjnoNSyUaXHRA==
+	bh=ebHm6cRVBe5YY48kcixefNlSI52eVRdCbpHjQSMfUpM=;
+	b=akTgO9BLvk0Yv1l7oxndIFk7bYG5N4h3jDLdUFblO7EMfJUxcBlW8Lhbry3dX4G0Y8SH
+	 wP1YiyGPZjePfFsTEZDkquBBjngIu08z0DrpG2Znllhd8G5HwJYxfSeLx5UwnT4zBbn2i
+	 dmYLqRFJ8hwL8mae2qo0WJ6tr3UEX4tMGj9hhZaPFCUbkWy/qm+W2TP/4EWSEKU22ubDE
+	 fMznjI3f/rRuLpyUKWiO7/5L8bwXQeo+eaRXnpKQ10ZE/h6oHBcSHMUlCoyXVp7C1Y2Ol
+	 D8NC6HT4Tu193i51nnNT5/4OV9M9GIPZOKdVJFcYRD95Rfcre5+mSDqsFSEp10EeqUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xxN3eV0f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIVTHlhk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79D8606A33E;
-	Wed, 16 Dec 2026 16:40:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B750606A320;
+	Wed, 16 Dec 2026 16:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xxN3eV0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24971F0156B;
-	Wed, 16 Dec 2026 16:40:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIVTHlhk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C69B1F0156B;
+	Wed, 16 Dec 2026 16:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439236;
-	bh=hECroiMjD5MUowPwfftgNAROrGAnEZn7Hc7nMGXTUno=;
+	s=korg; t=1797439239;
+	bh=ebHm6cRVBe5YY48kcixefNlSI52eVRdCbpHjQSMfUpM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xxN3eV0ftbAGA57a0q1/E4GYQ+llY6qZN31gXVeQLhY4qt4zf2CJirhszS1YPcfDn
-	 mwMzl7m3d611ziOLVxSP60UfAgR7a5A7DILWq91922SgwM+SYVjIMN3ELnLEk5rgYf
-	 o3epl65O1fJVaKQ114yXUiO0FYPOrJERpcZxCauk=
+	b=kIVTHlhkFQ7xLYp/iwbyoNcZ8emJIjnAfQ4DP8gZIKX250H9uM2sIJFPxreBwTrEJ
+	 NrXRq5TmGtiTiP2gZydKFo1EJV8+15ZP1eQHW66MXgQBwGQ5RTuuF6M5hgnQ6OT2H/
+	 bVMBmW8tWmA52T3iTkTRAD95qriwH5Hy6MaA41CQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com,
-	Alexander Bendezu <alexanderbendezu10@gmail.com>
-Subject: [PATCH 6.18 624/986] usb: gadget: f_phonet: dont call gether_get_ifname() on a non-u_ether netdev
-Date: Wed, 16 Dec 2026 15:48:03 +0100
-Message-ID: <20261216145343.855897384@linuxfoundation.org>
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Subject: [PATCH 6.18 625/986] usb: gadget: f_tcm: put the overlapped commands request back on ep_cmd
+Date: Wed, 16 Dec 2026 15:48:04 +0100
+Message-ID: <20261216145343.882223889@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,94 +67,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Bendezu <alexanderbendezu10@gmail.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-commit ee7b2cade62ff4565049b0abdd6359645fb7999b upstream.
+commit 9c655fa88d2948929c34a94efffe9abf57813ff2 upstream.
 
-The f_phonet_ifname_show() function incorrectly used gether_get_ifname(),
-which casts the net_device private data to 'struct eth_dev'. Since the
-Phonet gadget only allocates a small 'struct phonet_port' for its private
-data, this resulted in a KASAN slab-out-of-bounds read when accessing
-dev->ifname_set.
+When usbg_cmd_work() confirms an overlapped command tag it returns the
+duplicate command's slot to the session tag pool and cancels the active
+command's transfer, but it never hands the duplicate's own request back to
+ep_cmd.  The two sanity exits just above it pass that request to
+usbg_submit_command(), and the status path gives the active command's
+request back once its response has been sent, so only this path drops one.
 
-  BUG: KASAN: slab-out-of-bounds in gether_get_ifname+0xda/0x100
-  Read of size 1 at addr ffff8880091feaea by task cat/190
+The request is not leaked - it stays in fu->cmd[] until uasp_free_cmdreq()
+frees it - but it stops being posted, so the gadget can receive one COMMAND
+IU fewer for the rest of the alternate setting.  There are USBG_NUM_CMDS of
+them, and a host spends one by sending two COMMAND IUs with the same tag,
+so the command endpoint ends up with nothing posted and no command is
+received at all.  There is no memory error to catch here, so count the
+posted requests instead: on a dummy_hcd gadget in UAS mode the count falls
+by one per overlap and reaches 0 after 32, and the gadget then answers none
+of four following commands, while with this patch 33 overlaps leave the
+count at 33 and all four are answered.  Three fresh boots per arm.
 
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x4d/0x70
-   print_report+0x153/0x4c6
-   kasan_report+0xda/0x110
-   gether_get_ifname+0xda/0x100
-   f_phonet_ifname_show+0x3a/0x60
-   configfs_read_iter+0x2ea/0x600
-   vfs_read+0x6da/0xa40
-   ksys_read+0xfd/0x200
-   do_syscall_64+0xe0/0x5a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+Take the request pointer before the slot goes back to the pool, because
+from then on it can belong to a new command, and queue it after the abort
+so that nothing else in the path moves.  A queue that fails leaves the
+request in fu->cmd[] for uasp_free_cmdreq(), as at the other two sites that
+post to ep_cmd after setup.
 
-  Allocated by task 189:
-   kasan_save_stack+0x30/0x50
-   kasan_save_track+0x14/0x30
-   __kasan_kmalloc+0x7f/0x90
-   __kvmalloc_node_noprof+0x1c2/0x5b0
-   alloc_netdev_mqs+0x78/0x12d0
-   phonet_alloc_inst+0x9e/0x1d0
-   try_get_usb_function_instance+0xf9/0x1a0
-   usb_get_function_instance+0xd/0x50
-   function_make+0x163/0x340
-   configfs_mkdir+0x47d/0xfc0
-
-  The buggy address is located 154 bytes to the right of
-   allocated 2640-byte region [ffff8880091fe000, ffff8880091fea50)
-
-Fix this by reading the network device name directly with sysfs_emit(),
-avoiding the invalid struct cast. The u_ether.h include is no longer
-needed and is dropped.
-
-No locking is needed: opts->net is established before the config group is
-initialised, so the attribute cannot exist without a valid netdev, and
-holding rtnl_lock() across the read would not prevent a rename from taking
-effect before userspace sees the buffer.
-
-It went unnoticed because the helper function is reached only through
-USB_ETHERNET_CONFIGFS_ITEM_ATTR_IFNAME(), which is used exclusively by
-u_ether functions, so phonet was the only caller passing a netdev u_ether
-did not create.
-
-Fixes: 83408745b202 ("usb: gadget: f_phonet: add configfs support")
+Fixes: 29ed17053872 ("usb: gadget: f_tcm: Check overlapped command")
 Cc: stable <stable@kernel.org>
-Reported-by: syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3a0d6aa450317f25e501
-Signed-off-by: Alexander Bendezu <alexanderbendezu10@gmail.com>
-Link: https://patch.msgid.link/20260913000546.99778-1-alexanderbendezu10@gmail.com
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261119140641.2768465-1-yhlee@isslab.korea.ac.kr
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_phonet.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/function/f_tcm.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/usb/gadget/function/f_phonet.c
-+++ b/drivers/usb/gadget/function/f_phonet.c
-@@ -23,7 +23,6 @@
- #include <linux/usb/composite.h>
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -1275,6 +1275,7 @@ skip:
+ 		struct uas_stream *stream = NULL;
+ 		struct hlist_node *tmp;
+ 		struct usbg_cmd *active_cmd = NULL;
++		struct usb_request *req;
  
- #include "u_phonet.h"
--#include "u_ether.h"
+ 		se_sess = cmd->fu->tpg->tpg_nexus->tvn_se_sess;
  
- #define PN_MEDIA_USB	0x1B
- #define MAXPACKET	512
-@@ -600,7 +599,9 @@ static struct configfs_item_operations p
+@@ -1319,6 +1320,12 @@ skip:
+ 		}
  
- static ssize_t f_phonet_ifname_show(struct config_item *item, char *page)
- {
--	return gether_get_ifname(to_f_phonet_opts(item)->net, page, PAGE_SIZE);
-+	struct net_device *net = to_f_phonet_opts(item)->net;
+ 		/*
++		 * Take the request before the slot goes back to the pool; it
++		 * is queued on ep_cmd below.
++		 */
++		req = cmd->req;
 +
-+	return sysfs_emit(page, "%s\n", netdev_name(net));
- }
++		/*
+ 		 * The command isn't submitted to the target core, so we're safe
+ 		 * to remove the bitmap index from the session tag pool.
+ 		 */
+@@ -1333,6 +1340,8 @@ skip:
+ 		active_cmd->tmr_rsp = RC_OVERLAPPED_TAG;
+ 		usbg_aborted_task(&active_cmd->se_cmd);
  
- CONFIGFS_ATTR_RO(f_phonet_, ifname);
++		usb_ep_queue(fu->ep_cmd, req, GFP_ATOMIC);
++
+ 		/* Send the response after the transfer is aborted. */
+ 		return;
+ 	}
 
 
