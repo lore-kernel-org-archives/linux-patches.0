@@ -1,64 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440954;
-	b=a2jfDaJOpxXZDN1fmziRtPCy3uqcogDEv3QjD1i9eCKzPnoJriGRjuqNywg5IDtcN0vM
-	 inCOoCPS4HQ8A+LLg9YMXWAWR0VbdTdNTCrXUOuXXxhiq+SVOOr6iKZkouXxiVjEHxYum
-	 FPVcY6kpHNEyLvspk+DAAmW+wPDSB+iyuVGmYPC0N32XJQlaJmQ8noyVruCID8/1fbRPT
-	 6c7cReUGixHQ0IkU+VsrNSbLujX3ToW3sTfHQ/0KhHPhLTYjBVjQIauBh+A2DWHD56GZY
-	 12jyDJnbDmU9RxYijaeb1Dj+K/C9z/CJPLduNv1qHeIVj52bG09C2CcvwzUbpeUAEeA==
+	t=1797440957;
+	b=Ty9NQjmmFukvKDvPZWZ9KTseI+4RaoeO9nH+ztXJlRSU4B6bNLqMfZ7jWutYaLzORdOS
+	 oGJHSC8p2fF/w84knakXUP1T9zsXCwAXYVZm+wMFicfcJzqa9zv1A87M7JP0Xg9vzYT0A
+	 2jPN8zNmfzYEdrf0EB9Va3z4QZQdG0Mz2DvWc3GhPf3yK8pZ3VazD2SQkZlmYpp0k89K8
+	 hFkOZzXW/Hft0vGlmlxUoznwVdJN75C9rUh8npjqaCdmyaJpyU6Ucb7UNmAFBXnBNXxez
+	 mCTETbKphc6HJzAN1WlYklUMivxLyhOLPL+EE9Z4oXBL1PvPQupayo4KptUX3hPlqVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zg/Ngykpr28Rqhd7WMDHw8sOd6qfyHdZLu+Wth/wkz0=;
-	b=nOrxJrT1kjnsYnY8h5n1MMJ7V0ap/3sn5uHTo9tfHGHTk0F7NlJnzP5EQzRBnjjrn1x2
-	 /XVc1kha+45EF7HXRV7U71Y/L9zxauVLeNQDmn+AmZRdUMp8sZ3oeb6O6skugQXxLRbM7
-	 Ro9KPipK4OXP3NfIyxBPLXiIVrveG2xq0Vt/JaWVGcS7kWFcS750PfN7AdcgP5IPVhuNs
-	 CpD3MFJypYiuhK6/y2rzHHWcFT1hYpuU4ZOLG4+2zzePzQxa8Qa6r99udOcSAL5dbxUJB
-	 b/hu6xVS0lQPMJqZm+hzMWUk6Lx7/gsvN6wtyz2VE7yVAYS3Bbjgms2gnvWs9O/3T0w==
+	bh=qnlA5X4isXrfJ+vWQChnVS9kejIulSeZvaHzz5XqOZM=;
+	b=spLkSzBB6PwqzIPs9CXKYN2K4vFXT76nh7z0yEoHJW0Y7JnQbyYxhRyoGitiga3JXCpg
+	 0mFjg1oImY5OE/hoOZTVnXies9szMhpA7Y2HL4f871hAMWkSJaxFCxRyPHKxKFoP0xM1d
+	 JbHPxnTD9Yh3vuo6ZLYqckyawJdQe/O8eiAm5oICPxTAI9iRE9AisH6yOQcFaTO4uyXAS
+	 9wXM9/QxnHBXuzWjXOzUlZokJmwQH/ZmAZiAACJgyB9ScQotjXEEmiManu1ImuJRYc8/d
+	 l6dcREOCLTfnNvrSH0GSIIdeykgdAeCCDu7ocpiVqpJCzQU6naAOv/1DHfRP1ZGwENA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXngU1QL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="b/A3gLXm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910B4606A32E;
-	Wed, 16 Dec 2026 17:09:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5310F606A33B;
+	Wed, 16 Dec 2026 17:09:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXngU1QL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B508E1F00936;
-	Wed, 16 Dec 2026 17:09:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b/A3gLXm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75101F01562;
+	Wed, 16 Dec 2026 17:09:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440954;
-	bh=Zg/Ngykpr28Rqhd7WMDHw8sOd6qfyHdZLu+Wth/wkz0=;
+	s=korg; t=1797440957;
+	bh=qnlA5X4isXrfJ+vWQChnVS9kejIulSeZvaHzz5XqOZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SXngU1QL57c0IAJqxDmx64qbpbr0IFwCFpxs82o57wkf2ydgTExscyeZuRySVtmwH
-	 7C7JB4pxfYHvyxxSQQKAulPEkEVT0rglPU15jYcwwppUGJG4X+cbdV9ElxLr/EbM7e
-	 aMgcPKn8pJCyI2NKaP1wRw6dchhH1oOTaZDlPiDk=
+	b=b/A3gLXmTmz+zqJYOybXQZ8vCObY32rCXpsnGQgZmS5iPJO1lxEhxLrYuBgAAWe/p
+	 dxGkz4qYIkipyvfCSmJZ6MOKrVVj93lHM4chOkF1YTzonyMsfnHeVFyiJjlTR22TwQ
+	 7X4Dgkl0RkqdUDpDcaB/O9kqNnftJOE4p+0RYS5w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Uros Bizjak <ubizjak@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
 	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	KP Singh <kpsingh@kernel.org>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Hao Luo <haoluo@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 251/747] bpf: Include <linux/prandom.h> instead of <linux/random.h>
-Date: Wed, 16 Dec 2026 15:45:21 +0100
-Message-ID: <20261216145312.645935216@linuxfoundation.org>
+Subject: [PATCH 6.12 252/747] bpf: Use dedicated workqueue for freeing BPF programs
+Date: Wed, 16 Dec 2026 15:45:22 +0100
+Message-ID: <20261216145312.671991223@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -80,47 +69,156 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uros Bizjak <ubizjak@gmail.com>
+From: Emil Tsalapatis <emil@etsalapatis.com>
 
-[ Upstream commit aaedc2ff9785be2a995b3258995a12dc272c71ce ]
+[ Upstream commit bd59a58663895778da607fd02a8f17a93db97d16 ]
 
-Substitute the inclusion of <linux/random.h> header with
-<linux/prandom.h> to allow the removal of legacy inclusion
-of <linux/prandom.h> from <linux/random.h>.
+BPF program freeing currently runs from the system workqueue. With BPF
+program pack allocations, freeing the last program in a pack can take
+pack_mutex and call into execmem/vmalloc code to change page permissions.
+That path may queue a vmalloc purge helper to the same CPU and wait for it
+to finish.
 
-Signed-off-by: Uros Bizjak <ubizjak@gmail.com>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: John Fastabend <john.fastabend@gmail.com>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Song Liu <song@kernel.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Stanislav Fomichev <sdf@fomichev.me>
-Cc: Hao Luo <haoluo@google.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
-Stable-dep-of: bd59a5866389 ("bpf: Use dedicated workqueue for freeing BPF programs")
+If enough other BPF program free workers are already active on that CPU,
+they can all block on pack_mutex and consume the system workqueue active
+slots. The worker holding pack_mutex then waits for the vmalloc purge work,
+but that purge work cannot run because the queue is full of pack_mutex
+waiters:
+
+[   24.646667] INFO: task kworker/0:4:1291 blocked for more than 10 seconds.
+[   24.646669]       Not tainted 7.3.0-00001-gdeaa120a9b25-dirty #11
+[   24.646670] "echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+[   24.646671] task:kworker/0:4     state:D stack:0     pid:1291  tgid:1291  ppid:2      task_flags:0x4208060 flags:0x00080000
+[   24.646675] Workqueue: events bpf_prog_free_deferred
+[   24.646678] Call Trace:
+[   24.646680]  <TASK>
+[   24.646686]  __schedule+0x5bc/0x1430
+[   24.646702]  schedule+0x3f/0x100
+[   24.646706]  schedule_timeout+0x106/0x110
+[   24.646711]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646713]  ? mark_held_locks+0x49/0x80
+[   24.646720]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646723]  ? lockdep_hardirqs_on_prepare+0xdc/0x190
+[   24.646726]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646732]  __wait_for_common+0xc1/0x1d0
+[   24.646735]  ? __pfx_schedule_timeout+0x10/0x10
+[   24.646748]  ? __flush_work+0x1f8/0x550
+[   24.646751]  __flush_work+0x309/0x550
+[   24.646759]  ? __pfx_wq_barrier_func+0x10/0x10
+[   24.646783]  __purge_vmap_area_lazy+0x3e4/0x440
+[   24.646796]  _vm_unmap_aliases+0x2d5/0x330
+[   24.646810]  change_page_attr_set_clr+0xb9/0x580
+[   24.646817]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646833]  set_memory_nx+0x3b/0x50
+[   24.646838]  __execmem_cache_free+0x35/0xb0
+[   24.646848]  execmem_free+0x98/0x160
+[   24.646864]  bpf_prog_pack_free+0x152/0x190
+[   24.646871]  bpf_jit_binary_pack_free+0x17/0x90
+[   24.646876]  bpf_jit_free+0x5e/0x130
+[   24.646882]  process_one_work+0x289/0x790
+[   24.646886]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646888]  ? srso_alias_return_thunk+0x5/0xfbef5
+[   24.646902]  worker_thread+0x1b3/0x370
+[   24.646908]  ? __pfx_worker_thread+0x10/0x10
+[   24.646911]  kthread+0xf7/0x130
+[   24.646914]  ? __pfx_kthread+0x10/0x10
+[   24.646920]  ret_from_fork+0x293/0x300
+[   24.646923]  ? __pfx_kthread+0x10/0x10
+[   24.646927]  ret_from_fork_asm+0x1a/0x30
+[   24.646947]  </TASK>
+
+Move deferred freeing of BPF programs, program images, and trampoline
+images to a dedicated workqueue to avoid this deadlock.
+
+Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
+Reported-by: Andrii Nakryiko <andrii@kernel.org>
+Signed-off-by: Emil Tsalapatis <emil@etsalapatis.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261109181610.7027-1-emil@etsalapatis.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/bpf.h     |  1 +
+ kernel/bpf/core.c       | 20 ++++++++++++++++++--
+ kernel/bpf/trampoline.c |  2 +-
+ 3 files changed, 20 insertions(+), 3 deletions(-)
 
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index 0066e0984c5dd..cac489b97dad8 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -63,6 +63,7 @@ extern spinlock_t btf_idr_lock;
+ extern struct kobject *btf_kobj;
+ extern struct bpf_mem_alloc bpf_global_ma, bpf_global_percpu_ma;
+ extern bool bpf_global_ma_set;
++extern struct workqueue_struct *bpf_prog_free_wq __ro_after_init;
+ 
+ typedef u64 (*bpf_callback_t)(u64, u64, u64, u64, u64);
+ typedef int (*bpf_iter_init_seq_priv_t)(void *private_data,
 diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index f51f5fb88f93d..c54ecf2d2b477 100644
+index c54ecf2d2b477..3224db53add7b 100644
 --- a/kernel/bpf/core.c
 +++ b/kernel/bpf/core.c
-@@ -21,7 +21,7 @@
+@@ -21,6 +21,7 @@
  #include <linux/filter.h>
  #include <linux/skbuff.h>
  #include <linux/vmalloc.h>
--#include <linux/random.h>
-+#include <linux/prandom.h>
++#include <linux/workqueue.h>
+ #include <linux/prandom.h>
  #include <linux/bpf.h>
  #include <linux/btf.h>
- #include <linux/objtool.h>
+@@ -2931,6 +2932,17 @@ static void bpf_free_used_btfs(struct bpf_prog_aux *aux)
+ 	kfree(aux->used_btfs);
+ }
+ 
++struct workqueue_struct *bpf_prog_free_wq __ro_after_init;
++
++static int __init bpf_prog_free_wq_init(void)
++{
++	bpf_prog_free_wq = alloc_workqueue("bpf_prog_free", WQ_PERCPU, 1);
++	if (!bpf_prog_free_wq)
++		panic("Failed to allocate BPF program free workqueue\n");
++	return 0;
++}
++early_initcall(bpf_prog_free_wq_init);
++
+ static void bpf_prog_free_images(struct work_struct *work)
+ {
+ 	struct bpf_prog_aux *aux;
+@@ -2985,7 +2997,7 @@ static void bpf_prog_free_deferred(struct work_struct *work)
+ 	/* The symbols are looked up under rcu_read_lock() */
+ 	INIT_RCU_WORK(&aux->rwork, bpf_prog_free_images);
+ 	if (ksyms)
+-		queue_rcu_work(system_percpu_wq, &aux->rwork);
++		queue_rcu_work(bpf_prog_free_wq, &aux->rwork);
+ 	else
+ 		bpf_prog_free_images(&aux->rwork.work);
+ }
+@@ -2998,7 +3010,11 @@ void bpf_prog_free(struct bpf_prog *fp)
+ 		bpf_prog_put(aux->dst_prog);
+ 	bpf_token_put(aux->token);
+ 	INIT_WORK(&aux->work, bpf_prog_free_deferred);
+-	schedule_work(&aux->work);
++	/*
++	 * Free BPF programs on a dedicated workqueue to avoid blocking or slowing
++	 * down the system workqueue.
++	 */
++	queue_work(bpf_prog_free_wq, &aux->work);
+ }
+ EXPORT_SYMBOL_GPL(bpf_prog_free);
+ 
+diff --git a/kernel/bpf/trampoline.c b/kernel/bpf/trampoline.c
+index ffd150e5027b3..c24e47bda50bd 100644
+--- a/kernel/bpf/trampoline.c
++++ b/kernel/bpf/trampoline.c
+@@ -281,7 +281,7 @@ static void __bpf_tramp_image_put_rcu(struct rcu_head *rcu)
+ 
+ 	im = container_of(rcu, struct bpf_tramp_image, rcu);
+ 	INIT_WORK(&im->work, __bpf_tramp_image_put_deferred);
+-	schedule_work(&im->work);
++	queue_work(bpf_prog_free_wq, &im->work);
+ }
+ 
+ /* callback, fexit step 2. Called after percpu_ref_kill confirms. */
 -- 
 2.53.0
 
