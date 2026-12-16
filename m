@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440490;
-	b=kHF9f/VDgGS6vV2lc5MkDgZa25i5BIKlZAluwlkn3DqMgSML2NFpMlg6xS3HDVFGMLkG
-	 vhYu+skkmjdwA0aXZr0KZh+iqtwS6WiimjjucOqETh0fdFzqbA/doBSS04mRg3+ouV0l+
-	 AkG3hFI/BztmgtVCBc6Iz/N+CCYJCKisljP4YoLXNuJrFfGK3TSCf7tUdcgvqsfs2KubS
-	 7l8xasaYXAWFCAH7n2NVoNaCJXw9sOQ8NGdCUstNRJoA3XtBby/2Sl0KT6+VLBhIMQ3RV
-	 Bw/szi8I6F3gqFUP9qrxFyPC89ExzkUytbZdeV7acVhwQvhREbz4hqnP12cTjQ9I+lA==
+	t=1797440493;
+	b=R2TLY7J1Cv1wEnK976mVmNdYX1VsUDRX8tocVP9v8wZU7bhySKVWsdhkqjuQeiBpwFLm
+	 p+oadQmabVfWOZaRKghxLL7qc8pFqfvAX6oDbf8c0oVVeK8WXEkfEt8/6iM4YUlbrF+/2
+	 d9RwlXXyqM5XxZhrf+3ZfQwCoK3GZ0I05O0ecfove9LHN0zsXc1Jj6E1UHg5eeWVcWH/c
+	 sSIMfXVcVt7hZq/G4CVmAH0pqgKcCHXhrHFqRKz577uGc/zfKqipD/SLZgdwi4LJwmmTF
+	 POb2mYPTpxO4Ea6uaLQ6R9xJ9DdVjUmXVsZYIJzpYWulw/dGL84864S8GHdSJbK14uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440493;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ggx+7OipiAzavi3o2nPi3XBbnVU3lXGiUztpzvaJZDI=;
-	b=3XP0ywVu/aWYb+eAhV1P/O7qDu6Ecs5Q27W4bBNH9b88VVkiQa7jT+uWpLIpPmTVq9lP
-	 933M1EYgXNPx0Cif2aQ8/ig3ydM2dkMdXB1GFd+xG1095FhnZYcwZ6hzD9Fqm43/ppDr2
-	 RJ3xIzZqQhL46WxEYZzpzeC5NYBAotBLMLdh8aW/uJcvq+Es+sllMJDGDGE22IOz+hxzV
-	 rod5y3SAtdQEAyeHZTCfF1dPVfrrXz2y5aQIS3rRdObOncdKYZtKVP1RFIH90TyqPm8sm
-	 k6zDCSdRxJCAe7utlc9Atm2dC8GVq4w8w2XciNWaRa48kmcUet4kgra68TmCoSlFIJw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=67Bkc4DPjLOi+jBrMnOjTEz94lzgmcGYft+HfR/5FAM=;
+	b=wWwfh3+/k5LPrvhCyJf+KDTMor+i4NBtxxXZAtoHO9+cxRdpNlQjQLAEpSYs2BRuehlR
+	 2lzjCSKj5jmGYMzNL6dfh0n3WD+gn4hwT0Iu6kU1f51nOMlVlIYmZfmnjkB+DGM9IOrnU
+	 yfUXpoRZF6y5tAmqqQyZtqrW62nMEKRJ0a0jfhxpQNqLU9qHBmo0mPoVvY0NoO/8Wc9Gg
+	 e1Q5I3SSBNkVsCWg/1Hru1RWSFIbXlE7ghcX3MpAjnq4BGgAtVx48mKiuIyEjUZxD10q+
+	 Fb511VC5joEiKVFBWSTWuV/7wxKuhysWRz+T0jsjwieBUwkQrTe0+2PmTApzlJZAbQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2lYNw286;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="m28p/VgQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4652606A338;
-	Wed, 16 Dec 2026 17:01:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A017606A327;
+	Wed, 16 Dec 2026 17:01:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2lYNw286
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FC091F01568;
-	Wed, 16 Dec 2026 17:01:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m28p/VgQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDDDC1F01566;
+	Wed, 16 Dec 2026 17:01:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440490;
-	bh=Ggx+7OipiAzavi3o2nPi3XBbnVU3lXGiUztpzvaJZDI=;
+	s=korg; t=1797440493;
+	bh=67Bkc4DPjLOi+jBrMnOjTEz94lzgmcGYft+HfR/5FAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2lYNw286RQvd8LMsK6njNDKW36YWt4MoHmLJr/qNooNjtE9KSub3aSjV9orVIj56r
-	 xyNZz6MoazIRlHxFsDaTgC7aNMp7pHIKxx+/AiNaupfM00S9syn/H6SEmI1bkdRIbj
-	 9WGgrwUgg9Pk+5pf/kz2EHzwG1PUnnS9wWMketl4=
+	b=m28p/VgQsWaTJKsiWDwoqjFDQkEnEzjrv07u7NDC9+YeLmL1Rdb7nF+pTVj3nbkMR
+	 T74rBiMP7EKxCqr89RIGzXVBeMjEituT5oZBX5PpQDVghWbdE6JK5lIJ41Ud45Tghd
+	 xewQW1kVBSeW6spEPgEEGcSKIGZVfe/u2+tar9yQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Tom=C3=A1s=20Senart?= <ts@perfloop.ai>,
+	Pavel Begunkov <asml.silence@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.12 086/747] io_uring/net: recheck buffer exhaustion after bundled receives
-Date: Wed, 16 Dec 2026 15:42:36 +0100
-Message-ID: <20261216145307.988757147@linuxfoundation.org>
+Subject: [PATCH 6.12 087/747] io_uring/rsrc: export io_check_coalesce_buffer
+Date: Wed, 16 Dec 2026 15:42:37 +0100
+Message-ID: <20261216145308.024414958@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -61,88 +61,123 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tomás Senart <ts@perfloop.ai>
+From: Pavel Begunkov <asml.silence@gmail.com>
 
-Commit 493c207696962f0914aadeaf14ae6e423f34bfce upstream.
+Commit 7427b0b49ad51304c041ffb8c413f342e148cdea upstream.
 
-A bundle preview can reach the published tail without consuming all of
-its buffers. A short receive into an incremental buffer can leave that
-same buffer available, yet REQ_F_BL_EMPTY ends the multishot request
-without IORING_CQE_F_MORE. A short receive can also leave unused
-ordinary ring entries from a multi-entry preview.
+io_try_coalesce_buffer() is a useful helper collecting useful info about
+a set of pages, I want to reuse it for analysing ring/etc. mappings. I
+don't need the entire thing and only interested if it can be coalesced
+into a single page, but that's better than duplicating the parsing.
 
-Validate the empty hint against the committed head before ending a
-bundled receive. Keep the ring check in kbuf and leave buffer
-consumption and the other receive completion paths unchanged. An empty
-hint left by an -EAGAIN attempt also no longer ends the request after
-the application adds buffers.
-
-This affects single-shot bundles too: with 8192 bytes queued and one 64
-KiB incremental buffer, a receive with len 4096 now returns 8192 instead
-of stopping at 4096. With len 2048 and a 6144-byte multishot limit, the
-first two completions keep MORE and the third is terminal, instead of
-requiring a new SQE for each completion.
-
-Commit 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties
-the buffer ring") also made these bounded receives end early, so this is
-in part a v7.4-rc1 regression. Real exhaustion and other terminal
-conditions still end the request. No CPU or latency improvement is
-claimed.
-
-Tested the bounded cases in QEMU with the liburing-based
-recv-bundle-exhaustion.c reproducer. Bundle/incremental testing was also
-performed in QEMU on master and for-next.
-
-Fixes: 2f9c9515bdfd ("io_uring/net: support bundles for recv")
-Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
-Link: https://patch.msgid.link/20261210-hjct-bundle-exhaustion-v1-1-d2cb10e55d91@perfloop.ai
+Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
+Link: https://lore.kernel.org/r/353b447953cd5d34c454a7d909bb6024c391d6e2.1732886067.git.asml.silence@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/kbuf.h |   12 ++++++++++++
- io_uring/net.c  |    2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ io_uring/rsrc.c |   22 ++++++++++++----------
+ io_uring/rsrc.h |    4 ++++
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
---- a/io_uring/kbuf.h
-+++ b/io_uring/kbuf.h
-@@ -120,6 +120,18 @@ struct io_buffer_list *io_pbuf_get_bl(st
- 				      unsigned long bgid);
- int io_pbuf_mmap(struct file *file, struct vm_area_struct *vma);
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -877,11 +877,12 @@ static int io_buffer_account_pin(struct
+ 	return ret;
+ }
  
-+/* Validate a selection's empty hint after committing the consumed buffers. */
-+static inline bool io_kbuf_is_empty(struct io_kiocb *req,
-+				    struct io_buffer_list *bl)
-+{
-+	if (!(req->flags & REQ_F_BL_EMPTY))
-+		return false;
-+	if (!bl || !(bl->flags & IOBL_BUF_RING))
-+		return true;
-+	/* Paired with the producer's release-store of the tail. */
-+	return bl->head == smp_load_acquire(&bl->buf_ring->tail);
-+}
-+
- static inline bool io_kbuf_recycle_ring(struct io_kiocb *req,
- 					struct io_buffer_list *bl)
+-static bool io_do_coalesce_buffer(struct page ***pages, int *nr_pages,
+-				struct io_imu_folio_data *data, int nr_folios)
++static bool io_coalesce_buffer(struct page ***pages, int *nr_pages,
++				struct io_imu_folio_data *data)
  {
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -889,7 +889,7 @@ static inline bool io_recv_finish(struct
- 		if (sr->retry_flags & IO_SR_MSG_RETRY)
- 			cflags = req->cqe.flags | (cflags & CQE_F_MASK);
- 		/* bundle with no more immediate buffers, we're done */
--		if (req->flags & REQ_F_BL_EMPTY)
-+		if (io_kbuf_is_empty(req, sel->buf_list))
- 			goto finish;
- 		/*
- 		 * If more is available AND it was a full transfer, retry and
+ 	struct page **page_array = *pages, **new_array = NULL;
+ 	int nr_pages_left = *nr_pages, i, j;
++	int nr_folios = data->nr_folios;
+ 
+ 	/* Store head pages only*/
+ 	new_array = kvmalloc_array(nr_folios, sizeof(struct page *),
+@@ -918,15 +919,14 @@ static bool io_do_coalesce_buffer(struct
+ 	return true;
+ }
+ 
+-static bool io_try_coalesce_buffer(struct page ***pages, int *nr_pages,
+-					 struct io_imu_folio_data *data)
++bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
++			      struct io_imu_folio_data *data)
+ {
+-	struct page **page_array = *pages;
+ 	struct folio *folio = page_folio(page_array[0]);
+ 	unsigned int count = 1, nr_folios = 1;
+ 	int i;
+ 
+-	if (*nr_pages <= 1)
++	if (nr_pages <= 1)
+ 		return false;
+ 
+ 	data->nr_pages_mid = folio_nr_pages(folio);
+@@ -939,7 +939,7 @@ static bool io_try_coalesce_buffer(struc
+ 	 * Check if pages are contiguous inside a folio, and all folios have
+ 	 * the same page count except for the head and tail.
+ 	 */
+-	for (i = 1; i < *nr_pages; i++) {
++	for (i = 1; i < nr_pages; i++) {
+ 		if (page_folio(page_array[i]) == folio &&
+ 			page_array[i] == page_array[i-1] + 1) {
+ 			count++;
+@@ -967,7 +967,8 @@ static bool io_try_coalesce_buffer(struc
+ 	if (nr_folios == 1)
+ 		data->nr_pages_head = count;
+ 
+-	return io_do_coalesce_buffer(pages, nr_pages, data, nr_folios);
++	data->nr_folios = nr_folios;
++	return true;
+ }
+ 
+ static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
+@@ -980,7 +981,7 @@ static int io_sqe_buffer_register(struct
+ 	size_t size;
+ 	int ret, nr_pages, i;
+ 	struct io_imu_folio_data data;
+-	bool coalesced;
++	bool coalesced = false;
+ 
+ 	*pimu = (struct io_mapped_ubuf *)&dummy_ubuf;
+ 	if (!iov->iov_base)
+@@ -996,7 +997,8 @@ static int io_sqe_buffer_register(struct
+ 	}
+ 
+ 	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
+-	coalesced = io_try_coalesce_buffer(&pages, &nr_pages, &data);
++	if (io_check_coalesce_buffer(pages, nr_pages, &data))
++		coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
+ 
+ 	imu = kvmalloc(struct_size(imu, bvec, nr_pages), GFP_KERNEL_ACCOUNT);
+ 	if (!imu)
+--- a/io_uring/rsrc.h
++++ b/io_uring/rsrc.h
+@@ -56,6 +56,7 @@ struct io_imu_folio_data {
+ 	/* For non-head/tail folios, has to be fully included */
+ 	unsigned int	nr_pages_mid;
+ 	unsigned int	folio_shift;
++	unsigned int	nr_folios;
+ 	unsigned long	first_folio_page_idx;
+ };
+ 
+@@ -85,6 +86,9 @@ int io_register_rsrc_update(struct io_ri
+ int io_register_rsrc(struct io_ring_ctx *ctx, void __user *arg,
+ 			unsigned int size, unsigned int type);
+ 
++bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
++			      struct io_imu_folio_data *data);
++
+ static inline void io_put_rsrc_node(struct io_ring_ctx *ctx, struct io_rsrc_node *node)
+ {
+ 	lockdep_assert_held(&ctx->uring_lock);
 
 
