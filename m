@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442096;
-	b=WY1UkD/6ZMZNCfOw/DIBDMfOHbxU+DpeCa3Q/ZwEXT7csIHhwlU5CO5rsaSQ4ZzXP4dW
-	 Odgy72HA846yGEVmu15wJBkBeBQmZauWxfJ9OvbeNe68unQcYPIPc17+3erWy8B8rmBQ4
-	 0h7/9yy9tVIphPQnZUNTQw6LVOgR4TP48Uj2bcF4W8+TgqNVyP77FeWduFrjXT1bvCZad
-	 Wx2kAEatS8xsvLr6mfA60R0FKF2p+ISbUj2NqCuwsXcu77uTm48gA1QGoimRr9AQyHLb1
-	 0m7zqlPMbHVHTXJeVUUpHObnR2JRlZZgrYzUQa42nwa68zILbcIgzfZ+5fYW+Imxb+w==
+	t=1797442099;
+	b=mx2CycTm8NVsKLqxIeC89W9QI8A7UQan5m/xdkrEit/C558qpqiULsCjOQZSjirI53QE
+	 xU4fYc2v8mphGFoJfKi+B62gClxnwCEoI4OtdZHEv7KuWY6K0pVFlCDWoI8tBsM1MyRCx
+	 mavLHvs5srfavsGiAbNDFMKeayV+sqkasV+Qgylc0XCqnaag2borpCtZryFnSVuIPy4dy
+	 GA2JoOpy1JH3mr9d2h98BIygnoujfy3X9/7gCssuH9mK22AhcWez03w6LUzE3l2SaCNGv
+	 Sybk/LryITLrorxmzqs00jxXegXQta1BzVSqIifbD5De52+AL/taoO+f9nCw5T22+og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IYkzFBWF5z2UaSyWM3P/AQwVlWDhv17vptqytdkIGhE=;
-	b=AB70uHEprk8iswN/KxtMCu8SaqyxoHpy7An0IZl+MBNOQWYMeUY3qMhlIfr+PUxVX9Au
-	 aD4M/sRGube4m5WpsySuVl+14w6fHpLggVkrNRfZuoYL+iXN1HSA/85PaGhRkkqB2Oo6d
-	 lgCXwatrpyHjaqRVoAvg2alovL8Kx0Pxcx/kswdmfN3/1bYtVyRwQ9VFaWbN1E3BBF8A8
-	 daKZb6hbZZZg8FfhjdAmtmNeV34LHcUVCId6XpJZ8CbY+RxK63poVt0jPokIOqqoE2aq8
-	 9f8aIgwOf+vY2sjojq50Kz16YXvAY16/BDs2anpmZXpN6nDJ+QMZGJvFjFZ/d8PpbbA==
+	bh=mvtzFhhfcYeP0SlslLhRuGbUun/Xbsl8ZcHLTl7Kin8=;
+	b=anil4jJ25XnnaSL/V56SFKRkntKFDXAlMjdTBLHpNQrkjx7niay4js19dyRfBTNktjbZ
+	 uqLrBLeYClp8AYklOzBH8mI7Xil7ilOvO1W8JsDX64NEzEIwClmXN37x8yGkAfi71D17S
+	 if+eeWHpNWYVc23btvi5bNgguwiKAsEhYVgFQj/3k/M5s2nqNxI8My0KUukohTAnOdVBc
+	 Nzeuzc3Ppb9WZPUberaXOFp2MFcEOXcnN4SmBSOv5aGvFOXaE1X4oWuAkXuA2UVex1h1p
+	 n1dcKSBUZkQDPaFzd2V5YbAbNIP7Q+1ZKcYlippS7wDefL8pHpQWL6oQ0FQodBw9sJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ihKjpeSt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEWWyVSx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE94E606A31D;
-	Wed, 16 Dec 2026 17:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96407606A320;
+	Wed, 16 Dec 2026 17:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ihKjpeSt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF0E1F00936;
-	Wed, 16 Dec 2026 17:28:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEWWyVSx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99171F00936;
+	Wed, 16 Dec 2026 17:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442096;
-	bh=IYkzFBWF5z2UaSyWM3P/AQwVlWDhv17vptqytdkIGhE=;
+	s=korg; t=1797442099;
+	bh=mvtzFhhfcYeP0SlslLhRuGbUun/Xbsl8ZcHLTl7Kin8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ihKjpeStvNyugumvna3ChWJ1+/dOnFZe8mHpaPpfyaVKq/7tE6Wmx0EvTCpgJ4rqg
-	 YbzmtqcgStLys2SZ2TUgRNQ0AdWt9TTxB1/5rN59Dn9e+4kTAdzmBFrFPY5mZavuJf
-	 3AmLOouXm3G9y7f+nXHXAa19YtZ4x4IDeUCLJyms=
+	b=rEWWyVSx2hG8NG54Oj9HdjxXpxq4NCQEyiBu3Vt6F6mPM/3i4X147czwMVHzEe49r
+	 sNdT5TzsXn1a7v36cZcG/3akRzD7frp1FyKhsH1RrxH6ffYA7CXU8krdNhJnvrGUAV
+	 Ha+cbvCvmbY0eOCxdGbTNzeOA/LesUPoK6PZllGg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Valerii Sokolov <valerii.sokolov@pm.me>,
+	Manik Bajpai <manik.bajpai@intel.com>,
 	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.12 658/747] media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
-Date: Wed, 16 Dec 2026 15:52:08 +0100
-Message-ID: <20261216145323.174487661@linuxfoundation.org>
+Subject: [PATCH 6.12 659/747] media: intel/ipu6: serialize vma_list accesses in the DMA ops
+Date: Wed, 16 Dec 2026 15:52:09 +0100
+Message-ID: <20261216145323.197724589@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,48 +68,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valerii Sokolov <valerii.sokolov@pm.me>
+From: Manik Bajpai <manik.bajpai@intel.com>
 
-commit b4fdacb0244b87fbadb230819a0a42a5b1ecb324 upstream.
+commit 870d766e75582759e2cb3d214a4c39aad4b031ea upstream.
 
-In ipu6_isys_csi2_set_sel(), sel->r.height is clamped with:
+The ipu6 driver's vma_list data structure may be accessed from several
+processes simultaneously but there was no attempt made to serialise access
+to it. Do that now to avoid possible corruption.
 
-    clamp(sel->r.height & ~1, IPU6_ISYS_MIN_HEIGHT,
-          sink_ffmt->height - sel->r.top);
-
-However, user space supplies sel->r.top (__s32) without bounds checking,
-while sink_ffmt->height is __u32. If sel->r.top is negative or greater
-than sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT, the unsigned upper bound
-sink_ffmt->height - sel->r.top either becomes 0 (smaller than the lower
-bound IPU6_ISYS_MIN_HEIGHT, violating clamp()'s lo <= hi invariant) or
-wraps around in u32 to a value larger than sink_ffmt->height (allowing
-sel->r.height to exceed sink_ffmt->height and storing an out-of-bounds
-crop->top offset).
-
-Clamp sel->r.top to [0, sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT] before
-aligning it and calculating the allowed crop height range.
-
-Fixes: a11a5570a09d ("media: intel/ipu6: add IPU6 CSI2 receiver v4l2 sub-device")
+Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
 Cc: stable@vger.kernel.org
-Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
-Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
+Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/media/pci/intel/ipu6/ipu6-dma.c |   44 ++++++++++++++++++--------------
+ drivers/media/pci/intel/ipu6/ipu6-mmu.c |    2 +
+ drivers/media/pci/intel/ipu6/ipu6-mmu.h |    2 +
+ 3 files changed, 30 insertions(+), 18 deletions(-)
 
---- a/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
-@@ -434,6 +434,8 @@ static int ipu6_isys_csi2_set_sel(struct
- 	/* Only vertical cropping is supported */
- 	sel->r.left = 0;
- 	sel->r.width = sink_ffmt->width;
-+	sel->r.top = clamp_t(s32, sel->r.top, 0,
-+			     sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT);
- 	/* Non-bayer formats can't be single line cropped */
- 	if (!ipu6_isys_is_bayer_format(sink_ffmt->code))
- 		sel->r.top &= ~1;
+--- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <linux/cacheflush.h>
++#include <linux/cleanup.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/iova.h>
+ #include <linux/list.h>
+@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bu
+ 	struct vm_info *info;
+ 	struct ipu6_mmu *mmu = sys->mmu;
+ 
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
++
++		offset = dma_handle - info->ipu6_iova;
++		if (WARN_ON(size > (info->size - offset)))
++			return;
+ 
+-	offset = dma_handle - info->ipu6_iova;
+-	if (WARN_ON(size > (info->size - offset)))
+-		return;
++		vaddr = info->vaddr + offset;
++	}
+ 
+-	vaddr = info->vaddr + offset;
+ 	clflush_cache_range(vaddr, size);
+ }
+ EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, INTEL_IPU6);
+@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_dev
+ 	info->pages = pages;
+ 	info->ipu6_iova = *dma_handle;
+ 	info->size = size;
+-	list_add(&info->list, &mmu->vma_list);
++	scoped_guard(mutex, &mmu->vma_lock)
++		list_add(&info->list, &mmu->vma_list);
+ 
+ 	return info->vaddr;
+ 
+@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_devic
+ 	if (WARN_ON(!iova))
+ 		return;
+ 
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
+ 
+-	if (WARN_ON(!info->vaddr))
+-		return;
++		if (WARN_ON(!info->vaddr))
++			return;
+ 
+-	if (WARN_ON(!info->pages))
+-		return;
++		if (WARN_ON(!info->pages))
++			return;
+ 
+-	list_del(&info->list);
++		list_del(&info->list);
++		pages = info->pages;
++	}
+ 
+ 	size = PAGE_ALIGN(size);
+ 
+-	pages = info->pages;
+-
+ 	vunmap(vaddr);
+ 
+ 	for (i = 0; i < PHYS_PFN(size); i++) {
+@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device
+ 	size_t i;
+ 	int ret;
+ 
++	guard(mutex)(&mmu->vma_lock);
++
+ 	info = get_vm_info(mmu, iova);
+ 	if (!info)
+ 		return -EFAULT;
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
+@@ -829,6 +829,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct de
+ 	mmu->tlb_invalidate = tlb_invalidate;
+ 	mmu->ready = false;
+ 	INIT_LIST_HEAD(&mmu->vma_list);
++	mutex_init(&mmu->vma_lock);
+ 	spin_lock_init(&mmu->ready_lock);
+ 
+ 	mmu->dmap = alloc_dma_mapping(isp);
+@@ -849,4 +850,5 @@ void ipu6_mmu_cleanup(struct ipu6_mmu *m
+ 	iova_cache_put();
+ 	put_iova_domain(&dmap->iovad);
+ 	kfree(dmap);
++	mutex_destroy(&mmu->vma_lock);
+ }
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
+@@ -8,6 +8,7 @@
+ #define PSYS_MMID 0
+ 
+ #include <linux/list.h>
++#include <linux/mutex.h>
+ #include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ 
+@@ -47,6 +48,7 @@ struct ipu6_mmu {
+ 
+ 	struct ipu6_dma_mapping *dmap;
+ 	struct list_head vma_list;
++	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
+ 
+ 	struct page *trash_page;
+ 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
 
 
