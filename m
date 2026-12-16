@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435934;
-	b=oUVNYw4gsjpbL7LPygIo02cudw+4alXjc+H56IaMwkzzkJuvt7EJLr8h/Os/RBnVPLkd
-	 N0WjeFJHFiugbZFff99hnX5rH9HPNFizNt0krQCEpCfQCkZJrVaJdrp6VWZyO40lvZ0Dn
-	 jux+BR7vjV1bRVxGEbDaBlCCECIf+00qzG39U/Tp6z2J+fAoRz/p6OjlabDBEy0duae1s
-	 5RX3s/eu57e2DrDqvDcb/PD8pKMdOiSckQEXKt9kk5ifQ2aa2jD0DLBW/YL0M+N5MFZ7a
-	 Lx80YQGsAMxCU6IIQmm0un2zb661pKl2mYiJBTBT0AiIqiuCSGbaXT34eqI4/a5mleg==
+	t=1797435937;
+	b=F4bEuM0SD1/fYeYTZSphQx50NZg2C7HX0a4yWULflZVlUlXkgnD90d6D/MnzrSRnAukk
+	 XhMmA5szMa6+tSXHBxkBzu0czhcxWw200QOq4nTM/Q5MjgcJsnuU/km6FrdypGRjjltZ8
+	 3Anam+XW3dAp/BXj0Nlq4pRp/hwrX7XRYFCMi43eVCgHP5SOYne0bK+TbKdA/2HPxsJc0
+	 nutfNn59h+F8xxZnzfIt75Ub7O5ZgYHu0G4AGhsQjywwFyuas170GCCJSJ2I3nREUyf8N
+	 u++cNZXf+K30iMWnXkVv/U+1hJ5xzUPfgoNVfZcFg7WhXsxzt0hEYqMxGc0kcd9smmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435937;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UaqLIgjHeZXJsLl21NrDkG8TFt19lIMZefi6P7zXmWU=;
-	b=1YIRAdcMCRXnIMYMkLMC5a2mtd7f96LHvA6oiAhSrqZQ0/cPGImwV8288XJ7d3wh8dBa
-	 X8qFkaq2HFRhOnxpUijEgHhrioCMAVXUN7T3XJRftcM8s1ef14QDnhmmgrwzsxY5m/BtQ
-	 TS3wY/fEbLHgA3wUjHAs+1UGx8qMElApLE0CrQQNyeV70FcfCyMJJ/hGezegDB0JDGkZ6
-	 fMiVJhkgbc6ZMStkK87tn9CbtJ3RHlVd5lBtiGd2YA8nHfxs8rjL4ofnWf5zA9ivK1XOY
-	 Oj7H3+LgUwa9Pm953b9rNWApfNHtdCfRuy0lO32N3T9DULXqMLK6rXn/ka2AQVoyINg==
+	bh=SZBrJ09g0sPpUK7wa0qxm9Qfdeek3wLoOvHIZ19TXjY=;
+	b=2qE2JqovMqIbY+jrolY8u/icDeyqAQrFqoncao9uoSd8Jnl5gD9Dyk7sPmEpaHCXoZO+
+	 8TNbKa1QCF3kbVZMzV7931JVYVX6G07lNRlH1gYeEuxFsyrjN2+4ftbn2J6m+O7GUiLr/
+	 sal5VSWh77ICyC4XiEYjzqDgHqol7uNNRY6jMIm6aR3MqlWkNN3ZmaiKjDmj3QcsYmk80
+	 BF/HKY+YGW8u8K1ohSTt4c557JO9rgtlD/r0vSq04I8VAS22WHV/pxNZXXSCudRg8uYrf
+	 W6ZduLxiCqIVQFQ3tgeteZtEpMj9gHjAt4eo7CYJPKtQ7Fq4Yuuss/Qy7rRMKmDgKWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XAk7jHh+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/jXdrjC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF94606A321;
-	Wed, 16 Dec 2026 15:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932AA606A320;
+	Wed, 16 Dec 2026 15:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XAk7jHh+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FE681F00936;
-	Wed, 16 Dec 2026 15:45:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/jXdrjC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A371F00936;
+	Wed, 16 Dec 2026 15:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435934;
-	bh=UaqLIgjHeZXJsLl21NrDkG8TFt19lIMZefi6P7zXmWU=;
+	s=korg; t=1797435937;
+	bh=SZBrJ09g0sPpUK7wa0qxm9Qfdeek3wLoOvHIZ19TXjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XAk7jHh+CpWKRhpraOaoGCLG2TP/nrJ2TC4VqMKmFhJobwnuCZ5rk1Ezz6PIokyb4
-	 dU5g/YjuZFGv47BNR9jmR91SuOubTw6kCj5Z96VDUndejh+UAEL+3GAfMF2J9zbt0R
-	 z7maUy0O8A1b0rlGPqwjHwPzezWrEkw/Y7eRMhvI=
+	b=v/jXdrjCKx4eewd8ogHa7TQXbN7OQJC9QhD1j22bXKn7Bv3TdbXK4/fuC1VjS0cd7
+	 ik/R8HGGGSEEi9DTp7T8nB0NPdEDBm64RMvWNp5b+TgxSxf9HtDUbh6DTe1us147nS
+	 aHRDtAGkH1trpFFPQaEROBqnuMdG6ntDhzDE2JZ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Pooyan Azad <pooyan.azadparvar@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 7.3 0877/1124] Input: raydium_i2c_ts - validate report parameters
-Date: Wed, 16 Dec 2026 15:50:18 +0100
-Message-ID: <20261216145404.784282329@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 0860/1124] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Wed, 16 Dec 2026 15:50:01 +0100
+Message-ID: <20261216145404.384495508@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,95 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pooyan Azad <pooyan.azadparvar@gmail.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 47d15cbc6b0d602f237108e415f15e57640fb7c7 upstream.
+commit fbfde1cf74356d8f400ca672c4930f475a9b3fc6 upstream.
 
-The controller supplies packet and per-contact sizes used to allocate and
-parse touch reports. The driver trusts these values without validation.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-A packet size smaller than the two-byte checksum makes report_size wrap,
-allowing the IRQ handler to read beyond the report buffer. A zero or
-undersized contact size can cause a divide by zero or make the contact
-parser read beyond a record.
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
 
-Validate both sizes before publishing them, and reject reports that
-describe more contacts than the input device has slots. Return main
-firmware query errors from initialization as well; otherwise rejecting
-invalid parameters would not stop probe or firmware update.
-
-Fixes: 48a2b783483b ("Input: add Raydium I2C touchscreen driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
-Link: https://patch.msgid.link/26ac42dd18a98c4928cbe7f6b6adb4b396be4c8e.1790612085.git.pooyan.azadparvar@gmail.com
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: <stable@vger.kernel.org> # v5.12+
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208163248.1658285-3-lee@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/touchscreen/raydium_i2c_ts.c |   18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ drivers/i2c/busses/i2c-qcom-geni.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/input/touchscreen/raydium_i2c_ts.c
-+++ b/drivers/input/touchscreen/raydium_i2c_ts.c
-@@ -21,6 +21,7 @@
- #include <linux/interrupt.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/overflow.h>
- #include <linux/pm_wakeirq.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
-@@ -64,6 +65,7 @@
- #define RM_CONTACT_PRESSURE_POS	5
- #define RM_CONTACT_WIDTH_X_POS	6
- #define RM_CONTACT_WIDTH_Y_POS	7
-+#define RM_MIN_CONTACT_SIZE	(RM_CONTACT_WIDTH_Y_POS + 1)
- 
- /* Bootloader relative info */
- #define RM_BL_WRT_CMD_SIZE	3	/* bl flash wrt cmd size */
-@@ -332,6 +334,7 @@ static int raydium_i2c_query_ts_info(str
- 	struct i2c_client *client = ts->client;
- 	struct raydium_data_info data_info;
- 	__le32 query_bank_addr;
-+	u8 report_size;
- 
- 	int error, retry_cnt;
- 
-@@ -341,6 +344,17 @@ static int raydium_i2c_query_ts_info(str
- 		if (error)
- 			continue;
- 
-+		if (check_sub_overflow(data_info.pkg_size, RM_PACKET_CRC_SIZE,
-+				       &report_size) ||
-+		    data_info.tp_info_size < RM_MIN_CONTACT_SIZE ||
-+		    data_info.tp_info_size > report_size ||
-+		    report_size / data_info.tp_info_size > RM_MAX_TOUCH_NUM) {
-+			dev_err(&client->dev,
-+				"invalid report sizes: packet=%u contact=%u\n",
-+				data_info.pkg_size, data_info.tp_info_size);
-+			return -EINVAL;
-+		}
-+
- 		/*
- 		 * Warn user if we already allocated memory for reports and
- 		 * then the size changed (due to firmware update?) and keep
-@@ -352,7 +366,7 @@ static int raydium_i2c_query_ts_info(str
- 				 ts->pkg_size, data_info.pkg_size);
- 		} else {
- 			ts->pkg_size = data_info.pkg_size;
--			ts->report_size = ts->pkg_size - RM_PACKET_CRC_SIZE;
-+			ts->report_size = report_size;
- 		}
- 
- 		ts->contact_size = data_info.tp_info_size;
-@@ -428,7 +442,7 @@ static int raydium_i2c_initialize(struct
- 	if (ts->boot_mode == RAYDIUM_TS_BLDR)
- 		raydium_i2c_query_ts_bootloader_info(ts);
- 	else
--		raydium_i2c_query_ts_info(ts);
-+		error = raydium_i2c_query_ts_info(ts);
- 
- 	return error;
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -500,6 +500,7 @@ static void geni_i2c_rx_msg_cleanup(stru
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
  }
+ 
+@@ -512,6 +513,7 @@ static void geni_i2c_tx_msg_cleanup(stru
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 
 
