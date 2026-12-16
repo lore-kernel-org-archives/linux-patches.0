@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441954;
-	b=MEBR9IrBdsTxUHSclird8/CS5e8pcHzAwo7X8zx2DdQiPfaKd57WMpvRiOENbxV3oxmB
-	 DRBQQRQIATL6mV3Nd5p8L8RpJmCUkr3wOz/0tIoHWKJXG1WAEK5KSgYrHmf6YxH/LrSYw
-	 1xS8f8QJGx7LUkDnt7WGiXz3z4fir4jQXBBCxK37w76W4E9zzL/XzI2vBC1CN/8G6fnQl
-	 kJHp+HCsNXlisIqCYtfJG1M9Ey2gP84VXzJqlOaR1IzOaHMWP2pr/hIUxk6hlg6lYpdUa
-	 LBKDSodPtl0dWYigr5VDBFytNPH7JG1pXI+6FERL2wGchE20dlZh4EH0qdZzvoDgQYQ==
+	t=1797441957;
+	b=HJGh5G2c+xrvyqHSJJq5/dIRlVWzTtN+NlEIM2XmOidVlMjp6+hfVH56MMJ1T5bN9CPv
+	 jMNoE3+/KzlC+5Am29l2IwZvrlbWcNlpURFS0oUIE1JZGOF9n/1Wzn8Y896AABOYTXY+/
+	 1h1b4TH135frEl35MNZJjsql4r/jGYbK0yjk3m4jR/8Vgq359ttheDCZI2akLw/MpTerL
+	 kN+tyM7x9tM4xLhDBe/6o5PPebZTgxstGow6RXWfKjC3GUwdxniLWAg2aFsJ6n4sDjGpL
+	 7ijg5S38CMbpRbfX1+zU1oO0MVi5/XTwMPtyWVTqr1wV8hngsVLqc+OVXCnxPcL//xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a/9PJuOwdXwqP3QEDFiumHRLT/qCmkz8vhPn62/oYn0=;
-	b=0FzfojBJ2I7e1L6b12MonLtBafHpPUXF17O2ONoQGPOGE026LnTj01WDdjp7IoVAkHTl
-	 QKw3hy+R4h2YHiZ/fQnEpDoKAwJ1smroX3FHhdxqxSPlqK970Bn0b7XRRtYQGifpTeHRv
-	 bF/PhT96mFUCPqmHW3a/REhFCwuHunGBq87x+BVkVHKx6FQeJ+bEc+gp+jF9qR0aAaE23
-	 892+YAsFYBlIs3WiXum9cdOItbLcT4oPtsSwhTotXZeQqabAeZ9Zq2pM2NvpDMlnKzcRF
-	 M/1c8ul9ENLKi+vYQsDPm6DlZxgJ53rCus0VDfufMoRlgu3iMRvDbN1yqfNv7f8CXVw==
+	bh=PDvtIjziw/pmSzXfaYCPx+ZSUK/Q5fxn/zQRUplvLxU=;
+	b=oGc0uJ/dqzA4BMCACgst8M073FSphfmsEWwetcNyzifmTycUdqHc27uC4z7a/xvD1o9n
+	 yDngw8iuiylUQKknbFNUjexX/QcS9F5/hm9idEGC7+dyb8OJhRTp+Id+ovEoeP0l9wMkl
+	 QKmKE3/Aq/31y/8KL8yGY416mk0lXtCCUJi9IQd322fr5/OG5kpagBaLrgWxhOQ/WGJrg
+	 ZXsTwv8darm8sLaVrILIHinhk6cj5eEtYY4tS/zVSpMnl0MM8ztnk3UZrp/s62UpTDodk
+	 ZoDZ8HLAIcj34p3GeXHujhvi5D1Yozd+G4gzanIgl6WQzX7WFfoEbwZUp7nHo4fLvQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FxGsZN9Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R90sTNI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92238606A31D;
-	Wed, 16 Dec 2026 17:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A8E606A320;
+	Wed, 16 Dec 2026 17:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FxGsZN9Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E575F1F00936;
-	Wed, 16 Dec 2026 17:25:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R90sTNI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A55E61F00936;
+	Wed, 16 Dec 2026 17:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441954;
-	bh=a/9PJuOwdXwqP3QEDFiumHRLT/qCmkz8vhPn62/oYn0=;
+	s=korg; t=1797441957;
+	bh=PDvtIjziw/pmSzXfaYCPx+ZSUK/Q5fxn/zQRUplvLxU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FxGsZN9QNYlpz3f/apQuwdqKiphaAUYaDM5DhlTUUkaXqsjDTFxgqniEL7tqaqIzC
-	 m5Le5CPQmNgTdOOWg2FniBl3tXvwatrGwoeT2X3/rgS79Jv/b0vj02nYWcQmh2EBho
-	 KbL8s/6tXy3+GQj2Mc2iSl/JLJz34oHoLn1mRzxI=
+	b=R90sTNI4FV36lPzyuFu2l1sCKviEhEZ8EmjRrMKQZJFVBrV2WEfeGZw5YhV0LlZmq
+	 +DRXSvLjqS2i4frnl/ZAqbMOc1hdP04IITRX/JUuOY7yB4y53BvdkdmuYGV1TJHq0G
+	 YroyefFVti/AbvHrmFTtzwRu9z+T8fQkY/lucQ2o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.12 608/747] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
-Date: Wed, 16 Dec 2026 15:51:18 +0100
-Message-ID: <20261216145321.987971267@linuxfoundation.org>
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH 6.12 609/747] soc/tegra: pmc: Support nested PMC power domains
+Date: Wed, 16 Dec 2026 15:51:19 +0100
+Message-ID: <20261216145322.011788827@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,72 +68,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Mikko Perttunen <mperttunen@nvidia.com>
 
-commit 177918ccb90a468fd9b0890b507990278851a03c upstream.
+commit c6935858d13498f24b305aff53bd1123da6a8671 upstream.
 
-DMA teardown terminates transfers and releases the channels but leaves
-the coherent message buffers allocated. A subsequent initialization
-overwrites their addresses, and removal loses them permanently.
+The PMC power domain provider implementation currently supports having
+parent domains for its domains, but only if the parent domain is
+registered before any of the PMC power partitions. In practice, this is
+the core power domain.
 
-Free the buffers after terminating DMA. Clear channels released during
-initialization failure so teardown cannot free the same resources again.
+On Tegra210, the TRM documents that part of the NVDEC hardware unit is
+in the NVJPG power domain, and that the NVJPG power domain must be kept
+powered while the NVDEC domain is powered on. Hence, we should model the
+NVDEC power domain as a subdomain of NVJPG.
 
-This issue was found by our static analysis tool under development.
+To enable this, support one level of self-referential subdomains in the
+driver, by registering all power domains first before adding subdomain
+links, and correspondingly removing all subdomain links before removing
+power domains. Without this, a non-topological ordering of power domains
+in the device tree would cause a probe deferral that would never be
+resolved.
 
-Fixes: 917809e2280b ("slimbus: ngd: Add qcom SLIMBus NGD driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232815.537957-3-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Link: https://patch.msgid.link/20261015-b4-t210-pd_nvdec-nesting-v1-1-39a36b622eac@nvidia.com
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/slimbus/qcom-ngd-ctrl.c |   12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/soc/tegra/pmc.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
---- a/drivers/slimbus/qcom-ngd-ctrl.c
-+++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -701,9 +701,12 @@ static int qcom_slim_ngd_init_rx_msgq(st
- 	return 0;
+--- a/drivers/soc/tegra/pmc.c
++++ b/drivers/soc/tegra/pmc.c
+@@ -1475,8 +1475,11 @@ static int tegra_powergate_init(struct t
+ 	for_each_child_of_node_scoped(np, child) {
+ 		err = tegra_powergate_add(pmc, child);
+ 		if (err < 0)
+-			break;
++			goto put;
++	}
  
- rx_post_err:
-+	dmaengine_terminate_sync(ctrl->dma_rx_channel);
- 	dma_free_coherent(dev, size, ctrl->rx_base, ctrl->rx_phys_base);
-+	ctrl->rx_base = NULL;
- rel_rx:
- 	dma_release_channel(ctrl->dma_rx_channel);
-+	ctrl->dma_rx_channel = NULL;
- 	return ret;
- }
++	/* A parent powergate may come after its subdomains in DT order. */
++	for_each_child_of_node_scoped(np, child) {
+ 		if (of_parse_phandle_with_args(child, "power-domains",
+ 					       "#power-domain-cells",
+ 					       0, &parent_args))
+@@ -1491,6 +1494,7 @@ static int tegra_powergate_init(struct t
+ 			break;
+ 	}
  
-@@ -738,6 +741,7 @@ static int qcom_slim_ngd_init_tx_msgq(st
- 	return 0;
- rel_tx:
- 	dma_release_channel(ctrl->dma_tx_channel);
-+	ctrl->dma_tx_channel = NULL;
- 	return ret;
- }
++put:
+ 	of_node_put(np);
  
-@@ -1133,11 +1137,19 @@ static int qcom_slim_ngd_exit_dma(struct
+ 	return err;
+@@ -1514,6 +1518,7 @@ static void tegra_powergate_remove(struc
+ 
+ static void tegra_powergate_remove_all(struct device_node *parent)
  {
- 	if (ctrl->dma_rx_channel) {
- 		dmaengine_terminate_sync(ctrl->dma_rx_channel);
-+		dma_free_coherent(ctrl->dev,
-+				  QCOM_SLIM_NGD_DESC_NUM * SLIM_MSGQ_BUF_LEN,
-+				  ctrl->rx_base, ctrl->rx_phys_base);
-+		ctrl->rx_base = NULL;
- 		dma_release_channel(ctrl->dma_rx_channel);
- 	}
++	struct of_phandle_args child_args, parent_args;
+ 	struct generic_pm_domain *genpd;
+ 	struct device_node *np, *child;
  
- 	if (ctrl->dma_tx_channel) {
- 		dmaengine_terminate_sync(ctrl->dma_tx_channel);
-+		dma_free_coherent(ctrl->dev,
-+				  (QCOM_SLIM_NGD_DESC_NUM + 1) * SLIM_MSGQ_BUF_LEN,
-+				  ctrl->tx_base, ctrl->tx_phys_base);
-+		ctrl->tx_base = NULL;
- 		dma_release_channel(ctrl->dma_tx_channel);
- 	}
+@@ -1521,6 +1526,20 @@ static void tegra_powergate_remove_all(s
+ 	if (!np)
+ 		return;
+ 
++	/* A parent powergate cannot be removed while it has subdomains. */
++	for_each_child_of_node(np, child) {
++		if (of_parse_phandle_with_args(child, "power-domains",
++					       "#power-domain-cells",
++					       0, &parent_args))
++			continue;
++
++		child_args.np = child;
++		child_args.args_count = 0;
++
++		of_genpd_remove_subdomain(&parent_args, &child_args);
++		of_node_put(parent_args.np);
++	}
++
+ 	for_each_child_of_node(np, child) {
+ 		of_genpd_del_provider(child);
  
 
 
