@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438084;
-	b=GE0mnhMefliMW5CvZAMEVTfm5fhFO3WASHnvuTZRCH/9//WGda2MQ2MYwcu0Dh/3FbnF
-	 sXGR35grBRIVmAy+zSzMX4BcTVJW6smpF+JWkLoL1uahcAS2OoijCIEqfebk+1Y4nxiDL
-	 PU/2YvokPaMXpztxRPatHFVEJW9d9DN3vD94Eqd4Tt7wxLLX6bhNmZlGt+j3VDt3k/9E0
-	 v8Wjy4f8AywxCUr8/eoX91NA5zdGkoQmK+jCQDq7W0rRSKElculOdt1GzI8MmgCH8fftE
-	 ys9j33Ip7UeEWcu35ygr5ieMCBVvfntcW84GrDJszzRikt8wqwU+54mxMJAjYoDMKCA==
+	t=1797438087;
+	b=3Hp4xKbtE1X9f2BSd9OszNv4IOuFEyOa6f+INDRpKsOSgqOc48kXbX+ZNS14W9orTnO4
+	 o1crMRwBY6hgdIbbOB/LdZylTvFlhPmNFwymmm3aKnNEnhC288dFHcnGjU5IWwO+KTWa7
+	 90o5ChXV8nORXrP2ETe5zvcqxgflkDIB8qc463unCOBJlk7eVHlHoYZAsnj55w7AJ60Er
+	 FyI7mr0JlZiacnxMC4Y5TT57T7v/Y0FktUjNgjfOA9ks97MeGTXyHpYgCv8dDIQXx9/20
+	 3R1o9B6RtnXWBzpPdf8Q0A3Dnt/AvN3IvQwdxVdqL1O28xBDKvTHpR2N8onqK9Z1cgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438087;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kteyL5Vzsu9TjxF9D4gy6Senm75BUV25k4nTFNja2bM=;
-	b=xHEqH/yI4mu4Rl35k07IVJVR7wELifHvhmodNHNWeOO7065u02Tfi5g8R9pwZKGALVZ3
-	 Daz9yPbtys/V1Ei6DMeBOTi+JzvromiUzPygXbI1CEzOKTAaXbHXuq1Q2TKCT7ARpuyng
-	 bCTwcrFldOO8LhYcvPswc4RCSYzmCD37dHj8RXtC47GmfMO0xqwarbgPXmhw0rKtsIH0k
-	 qyNh1KkxN32isSvTKwIRdBminhcx8nGYUMo7EsK3RJ4Roho9gaUKxJ51MRHLb4NtyipIS
-	 vKQxLfTyZzX7lcjVigHvDyCLiRJH6O76fVlB0q1ZwdvmM5WYcyCLMBUzW9X58gYnjxQ==
+	bh=b18aIkdO0X5gCzj4nR9l4uKsDi0G8+LH6sC1O/eOdhM=;
+	b=sbIs8gzXQ7tVykEdIMCWoHzSzvmjPuWZVLDOxbVTOJoxScVElGVWIy2PPm9h1n+gtDfV
+	 6zj+Q6T7rUhe6Hhsji6mFHe/Xpm20vMuSIijfAyj3oZ3an7SX9MckwFU29dpTqVMfnCIL
+	 m05YI+EWDT6DUHXKptXKlC87gkqpEoREUmDZ1duadA1rpTliNKUzSIrfkPPv7p5xEcFfw
+	 HU5gql4yIJDKrqso/uPniCyDGsZ0nxdvbM/BxG0G/B4K7X1MCRIS8Xh4hbMnQLdT5/PxL
+	 n67agxkaCt4MmeF//6OEspKdvxQAvhfP+fr2p1pKlR449JktheFfj4eoWI2glYCUeEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dyN0JxlV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hLxCsBja;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31040606A31D;
-	Wed, 16 Dec 2026 16:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F119D606A31D;
+	Wed, 16 Dec 2026 16:21:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dyN0JxlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F49B1F01565;
-	Wed, 16 Dec 2026 16:21:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hLxCsBja
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EE61F00936;
+	Wed, 16 Dec 2026 16:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438084;
-	bh=kteyL5Vzsu9TjxF9D4gy6Senm75BUV25k4nTFNja2bM=;
+	s=korg; t=1797438086;
+	bh=b18aIkdO0X5gCzj4nR9l4uKsDi0G8+LH6sC1O/eOdhM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dyN0JxlV+hjp1ZX9gqlOy+g3yAPyao6kfNWi6hkuF3ivGcv4MpoLIGneuVAwpL5ND
-	 ZM8jzR9+FTz+tMb6z+97JuKbf5GZrFMfJE/y2RHfUS6UiYcuYQ44asBT+WN/Pdlc20
-	 5SVhKofh3NbjAZ78UuaTKNsiG/XmDuz3E6vyWk3g=
+	b=hLxCsBja7t/WOSbrPLW3RG0RfFTAgvcgYUupbtxPJmbDxsF67EUb8A1SNpditFaW0
+	 YAVE3HPd6naL8Voafp8mh/sJjpXp/tN286dlEt8Zmo05NrY7iVFYMjk9WNeZBgsUcc
+	 puNfVe2rkzAey6v3x/TQb94PVtgBBm152r+F8XdQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
 	Li RongQing <lirongqing@baidu.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
 	Ian Rogers <irogers@google.com>,
 	Ingo Molnar <mingo@redhat.com>,
-	James Clark <james.clark@linaro.org>,
 	Jiri Olsa <jolsa@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
 	Namhyung Kim <namhyung@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 215/986] perf intel-pt: Free the old snapshot reference array after growing it
-Date: Wed, 16 Dec 2026 15:41:14 +0100
-Message-ID: <20261216145334.615908025@linuxfoundation.org>
+Subject: [PATCH 6.18 216/986] perf intel-bts: Free the old snapshot reference array after growing it
+Date: Wed, 16 Dec 2026 15:41:15 +0100
+Message-ID: <20261216145334.640822917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -79,23 +79,22 @@ Content-Transfer-Encoding: 8bit
 
 From: Li RongQing <lirongqing@baidu.com>
 
-[ Upstream commit a583680672ad8a3c010cfed0218042db0ffe336d ]
+[ Upstream commit e48155a1bbf1a867d76241c66bac270aa0509dde ]
 
-Growing snapshot_refs allocates a new array and copies the old entries,
-then overwrites the only pointer to the old array. Snapshot recording
-with more than sixteen AUX mappings leaks that allocation on expansion.
+The snapshot reference array grows when a mapping index exceeds its
+capacity. Its old entries are copied into a new allocation, but the old
+array is abandoned when snapshot_refs is replaced.
 
-Free the old array after copying its entries. The reference buffers are
-still owned by the entries copied into the replacement array.
+Release the old array after copying it so expanding past sixteen
+mappings does not leak it.
 
-Fixes: 90e457f7be087005 ("perf tools: Add Intel PT support")
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
+Fixes: d0170af7004dce9c ("perf tools: Add Intel BTS support")
+Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Li RongQing <lirongqing@baidu.com>
 Cc: Adrian Hunter <adrian.hunter@intel.com>
 Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
 Cc: Ian Rogers <irogers@google.com>
 Cc: Ingo Molnar <mingo@redhat.com>
-Cc: James Clark <james.clark@linaro.org>
 Cc: Jiri Olsa <jolsa@kernel.org>
 Cc: Mark Rutland <mark.rutland@arm.com>
 Cc: Namhyung Kim <namhyung@kernel.org>
@@ -103,20 +102,20 @@ Cc: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/arch/x86/util/intel-pt.c | 1 +
+ tools/perf/arch/x86/util/intel-bts.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util/intel-pt.c
-index add33cb5d1da8..d4b0dc8ce5d05 100644
---- a/tools/perf/arch/x86/util/intel-pt.c
-+++ b/tools/perf/arch/x86/util/intel-pt.c
-@@ -938,6 +938,7 @@ static int intel_pt_alloc_snapshot_refs(struct intel_pt_recording *ptr, int idx)
+diff --git a/tools/perf/arch/x86/util/intel-bts.c b/tools/perf/arch/x86/util/intel-bts.c
+index 85c8186300c8a..b356de2c2e487 100644
+--- a/tools/perf/arch/x86/util/intel-bts.c
++++ b/tools/perf/arch/x86/util/intel-bts.c
+@@ -295,6 +295,7 @@ static int intel_bts_alloc_snapshot_refs(struct intel_bts_recording *btsr,
  
- 	memcpy(refs, ptr->snapshot_refs, cnt * sz);
+ 	memcpy(refs, btsr->snapshot_refs, cnt * sz);
  
-+	free(ptr->snapshot_refs);
- 	ptr->snapshot_refs = refs;
- 	ptr->snapshot_ref_cnt = new_cnt;
++	free(btsr->snapshot_refs);
+ 	btsr->snapshot_refs = refs;
+ 	btsr->snapshot_ref_cnt = new_cnt;
  
 -- 
 2.53.0
