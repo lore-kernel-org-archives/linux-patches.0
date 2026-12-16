@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443977;
-	b=rt9k0NSjTrGtgdS2CI8DvS0G/SOLC36CnalHHVr4WAFWOc2WtKpvpWglCL+0gNkuhgh2
-	 BKe6tfhZM+M5FmEvyMqDuV6PXKHMZaPpK5vCBF/j5fdmunShdCoVYXerYo//AIQphfG7V
-	 RFHLmS2VyaYwH2vFMtlOtL4inRWKj1qBMdKiwnxuDSmjyBcLO2aqH5M7m6JbZnWvsXuXN
-	 XfS+M+OnNcoBsivtu0vp9OcwdwBhwdSwakt9cA9zW+T3qhYLRM49EH43OoZS5FsrrDhk9
-	 py3/Hb1HLwRBT8YyUP0tpN4NzJSe/VTy0h1G+CA8qwBEFsCSat7SydTE5uZNC8wGDmg==
+	t=1797443980;
+	b=0j+AQXDtSnTgWO3OeRY9kV9fyRhVFr+R9829Fk54TmNXcAcVPJl14v8mmAsF+N93oeFp
+	 A4z/i/9L5C4pR+nQEhN/td9i6z0c8uSYNRuYM8w1V9tOD22f/SnbvGY0ondxwrrd3uJ3b
+	 sKMBCQYmoGQnwvYmUwuZ6ZcXvJasFDnNwToiL9gvIFiTnP7gbLSjOCc53P1DeodtKNbCO
+	 CMbxsD3sO5mf4zvtoKJT6VEmIq4VvMBbgsq+f+oGbaLWgQi8guuLPGroBB5I86v/Yeqya
+	 /sAPkoUGjZy3+HHksa79kZH+4XF+qFNMbavGDFtbX9I6ac0Js0bYczpa9BnC1RhWjAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nm8irwg7BE9BnfzgGbqvxmkunVP3u+DWs9fNmkJtVXU=;
-	b=BjRxc6r4CvEv7+4WsTUjRab7m1dz7B6Zw0FJNFViI6zeHt8bQHRkwq59CNYA5uebwQnq
-	 EdSAjAQcxxb3USDHtLWWZi1ni8xfDj/Jc0JkDsoHFLRbrxZAA3Qi2m6a2vZoRl2DQLZXD
-	 4qaI3NkpTD3PmWpSH1g6+RA4gdB5NCKkvmM9TZjL0ZbtsQrGgf2qREJWxycBPPe4o1vST
-	 zBBuSkC5UZ3wl9FK4nq1h7v+z26qIHfEUaKk00leX1crE3O7bNAKU/9zqLOKYTn5xHs7Z
-	 RUIk17j4KVyr3c42CB5YajXobnVji44nPnCHJDolwxVNhBvwEXzC8wJedO5UwGd5e/w==
+	bh=MlJrgO1KjYcar2+xKFxjaKfRW917CwpEvux5u/+onl8=;
+	b=p4T1c3V5thcth7n0/0jIOzvhAt+ZcH1Zup4oaWXFjM2s74P3LiyVOi+RopWzraD0dKSx
+	 Ku7YVcOS8dYEqJToll/fs16EpoIS3ex/dtCA4HXSY2wLhd63MgolCHTX7XpvFtfEP63pb
+	 W8wEHeK3APZxLlwadCjHWaa2sokAhbLUMwMzBg9+LuK4OXSeLwAWtC3FUomWaFRNtpdOl
+	 +UKrHSRFcZKIBu2pVHe1jLeq8/+rITR1Mue7r9CNQq2wnVRx3q8cTRWCfH8nr67GbsWcN
+	 JTtt9xchBodm9Y/y9buVEq78Sj3eOtqSn20GjYiz+RC5z3kkT0imVAvskwA3QYuKv8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KA06OFoL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SYUelzu1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEBD606A339;
-	Wed, 16 Dec 2026 17:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D35C606A326;
+	Wed, 16 Dec 2026 17:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KA06OFoL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44411F00936;
-	Wed, 16 Dec 2026 17:59:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SYUelzu1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C915A1F00936;
+	Wed, 16 Dec 2026 17:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443977;
-	bh=nm8irwg7BE9BnfzgGbqvxmkunVP3u+DWs9fNmkJtVXU=;
+	s=korg; t=1797443980;
+	bh=MlJrgO1KjYcar2+xKFxjaKfRW917CwpEvux5u/+onl8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KA06OFoLkV7zyBZY5bueXqNrr8ZWY9cK44zqZ1Rb+3N2h9VasLcR3x3KuufuWID68
-	 TIt/EfcVMvMFMZxBT2bu6VGJhqkmm86mvHF16ZLkjQwNne0EfF/6Rgk0dMwdGiRxpT
-	 w6h0d3KUd9p4aLZJkcQVNOX8IZIALdTD54NRcjlQ=
+	b=SYUelzu16qHgvTAi02XmZtMbJlIzMpCAYHROZH8Tnyzw+diW7WXx7RvPliwMmD4Bs
+	 BHxOgNfJ3ZJaLaUH9JQJUol2hINX3Xv0U7UQAP0yel5f8xU1Jo1EXvm35inoOKI8x1
+	 AWO9eNuTIogufvXsM42VbltnVZ+xCdDD3qhzdILg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhenwen Liang <zhenwenliang@google.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.6 579/631] nvme-tcp: avoid overflow in the R2T length check
-Date: Wed, 16 Dec 2026 15:52:35 +0100
-Message-ID: <20261216145309.605768682@linuxfoundation.org>
+Subject: [PATCH 6.6 580/631] nvme: bound the reservation report retry loop
+Date: Wed, 16 Dec 2026 15:52:36 +0100
+Message-ID: <20261216145309.629474221@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,39 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhenwen Liang <zhenwenliang@google.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 08be423d20e892e2606172cf69015d34ac170786 upstream.
+commit e02b31c13e4e19e41daee4920f427b3800b7f28d upstream.
 
-nvme_tcp_handle_r2t() checks the R2T length with
+nvme_pr_read_reservation() first reads the reservation status header to
+learn the number of registrants, allocates a buffer of that size, and
+then reads the full status.  If the registrant count changed in between,
+it frees the buffer and jumps back to get_num_regs.  There is no limit on
+the number of retries:
 
-	if (unlikely(req->data_sent + r2t_length > req->data_len))
+	if (num_regs != get_unaligned_le16(&rse->regctl)) {
+		kfree(rse);
+		goto get_num_regs;
+	}
 
-data_sent is a size_t, which is 32 bits wide on 32-bit architectures,
-and r2t_length comes from the controller. A large r2t_length can make
-the sum wrap around and pass the check. Compare against the remaining
-length instead; data_sent never exceeds data_len, so the subtraction
-cannot underflow.
+The count comes from the controller and a target that keeps flipping it
+(possible for a malicious NVMe-oF target) makes the ioctl loop forever.
+Each iteration issues two Reservation Report commands and allocates up
+to struct_size(..., 65535) bytes, and the calling process ends up in an
+uninterruptible loop that cannot be killed.  Daemons that issue this
+ioctl, such as cluster lock managers, get stuck with it.
 
-Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
+Allow the retry only a few times and report -EAGAIN when the controller
+still does not provide a consistent report.
+
+Fixes: 28c97ba38ff9 ("nvme: Add pr_ops read_reservation support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/tcp.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/nvme/host/pr.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -745,7 +745,7 @@ static int nvme_tcp_handle_r2t(struct nv
- 		return -EPROTO;
+--- a/drivers/nvme/host/pr.c
++++ b/drivers/nvme/host/pr.c
+@@ -255,7 +255,7 @@ static int nvme_pr_read_reservation(stru
+ 		struct pr_held_reservation *resv)
+ {
+ 	struct nvme_reservation_status_ext tmp_rse, *rse;
+-	int ret, i, num_regs;
++	int ret, i, num_regs, retries = 0;
+ 	u32 rse_len;
+ 	bool eds;
+ 
+@@ -285,6 +285,8 @@ get_num_regs:
+ 
+ 	if (num_regs != get_unaligned_le16(&rse->regctl)) {
+ 		kfree(rse);
++		if (++retries >= 3)
++			return -EAGAIN;
+ 		goto get_num_regs;
  	}
  
--	if (unlikely(req->data_sent + r2t_length > req->data_len)) {
-+	if (unlikely(r2t_length > req->data_len - req->data_sent)) {
- 		dev_err(queue->ctrl->ctrl.device,
- 			"req %d r2t len %u exceeded data len %u (%zu sent)\n",
- 			rq->tag, r2t_length, req->data_len, req->data_sent);
 
 
