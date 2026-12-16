@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445069;
-	b=gu5TLLZjyIq31cZSn47KZbXqEU8QURdNsLXp+v3fblYOolh+VT8jZrZ1YsrXrhyFhAP1
-	 Qvhu4BOAmGW0dPJtv6Xh1Zyt2xTVdtwJnxM4afzMSrisJfaM55PbwrCfrAyEESiWBa+Y6
-	 JHpnSwtPAPdo/g4SPQdsMkPk+fhGr9GCPpG47rLs7C64wxvbKALZd1/QDISjdgneww9EK
-	 XaQ9IUUpZk6cbSjkXdFyi9UxW8VsDlWV3XEnBdexrV7nMzUUPrlZ9V8+21d3NKzyqjMm4
-	 CbgVNQHzlefr5+bW7xuUwVUtaxrZlJSSuqzrTdNdnH9SLFZLaZf/VqTj1cCJ8fMHNSA==
+	t=1797445072;
+	b=JczQfnSnlgOMnP1wm82kLrmOvwHnlNka4rmKqJg/Ol9jpyOdSZ2CbPzOBfTtRJQFKSNL
+	 DxaashN/fcsFfvKxbdlOL7P3GZLWKQL3EBS5I+0guIuYw+e0Cp8ayZYBAwwPOspUp3AcG
+	 A9P9Yarlw/0s0yvfIEdbrUV8+0vMt8zOMRDV0UOiACbtd1BgCRGULnEGYaumSxwy+U/Op
+	 VlSU2Q3R2mQWUOUpTvfxD4wl0opVjW6U8GShhPk47AaUR7Vs+Q0cyaqQ3GML+75KKzHTk
+	 wCAr5/Ip4GmU9TqhLAsz27pRgIqSwZnY+VcDFdV0CFVuhNKSlCOgTq8E3UkIrJG/RPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445072;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nei45AEPo3EwKRvAtYWF2xGm7YAqCrwYXykdjxZ3vKg=;
-	b=3hfPsdY0A40I1C+l92PdmRCEQDEGM94p4WpvTrImJuF1+wirYRWZhdju/KVanPZbbD/H
-	 Lu9iAmuDs+3+tsWfTi/wLUigaKW59AXJtw/LdobsGJ5FtEq0s2Q9Wcduc9ikcnbcHs5hL
-	 yFmC4ywEpSNu3bYis99Y0s6sHqs44YMro0pUpZOufmZ13R5NTeWQIx2Vge2ETlrSLYmI3
-	 ODIn5qcxQzzP9As70uffxAfMtEXdQ+Vfg076bmubwVxCqLuUW2n4Ok+gDJfJWSiI0QSgu
-	 1wFyKp81JIfRK85a2eIi7/BbtCdpEpirtvVUhNJJD7byv8RwwGY8zyb2vUVaAICPscg==
+	bh=fwv40aG88Ao2oTQEkbgPmn2qckaLzO/mKK1rSCnRBfs=;
+	b=z6XTAPBm2ZZ0mgQvvJt8NK0esPhSQfmsFkUxRJwXy5zIBYASlMklSJDaQsl7ncTKiTSV
+	 mV3bxFYyDcFdwcKL7alhPhJCbcpowViITTnwXmVy5Fo4UXrVSTBVpeJvHLaVAVfwY76y1
+	 05bD5EJfgzjDXYceq9y3yvrbLwhgm7NYplRZlpDtA8OPcakjt1HLQYY+SlsjDEkc6Uugn
+	 9++nciB7B2JjstKVPXAyxx9JDi52xYsmcgm0WkBdLvVkHTnakHU+U+kCL0/HAfHi6uWrq
+	 P99ExEyyT3m84fJxLj4ErSmaeO7jvh2ouRZdT5Y7FAbbkEyT2GDToADlMefhAMu4FGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeQYgQRq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P8l2Twks;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FA4606A338;
-	Wed, 16 Dec 2026 18:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF315606A338;
+	Wed, 16 Dec 2026 18:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeQYgQRq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242D11F00936;
-	Wed, 16 Dec 2026 18:17:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P8l2Twks
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05D911F00936;
+	Wed, 16 Dec 2026 18:17:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445069;
-	bh=Nei45AEPo3EwKRvAtYWF2xGm7YAqCrwYXykdjxZ3vKg=;
+	s=korg; t=1797445072;
+	bh=fwv40aG88Ao2oTQEkbgPmn2qckaLzO/mKK1rSCnRBfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LeQYgQRqoDTpFnslVP+6ZNs/S4oFLfakszIMyLKcTkmb72G26cUrQxyFUXnuKOyRI
-	 RtlYUQkAWT1r1MjIk7F2wpHytSHFvK/aNLwvklUwoleFp0/y/LsAGGe37/hikRQ/3+
-	 xzP4EFKKGmiA56uVBrFw/XJyrJwABiPbJU3ZInaE=
+	b=P8l2Twkst0zU8BWJh2VKKJ2oVX/OXNMDtXgPKMXY1nfDy76//VdJSqRV/ouMhFmY4
+	 sl9R9SF8wQkvtUBqoUuV0xXYZH6sZjto2WkJWLfJVCR7y/YGrNepU8LbZA5xfobyEg
+	 sPJnF6nH953Ty4DdBo7i3mxkmsGe6hO9NUv/vmrI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Wade <danjwade95@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 303/540] scsi: target: iscsi: Queue login_work under sk_callback_lock
-Date: Wed, 16 Dec 2026 15:49:20 +0100
-Message-ID: <20261216145254.628886074@linuxfoundation.org>
+	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
+	Chris Mason <mason@kernel.org>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 330/540] KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
+Date: Wed, 16 Dec 2026 15:49:47 +0100
+Message-ID: <20261216145255.426263987@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,95 +70,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Wade <danjwade95@gmail.com>
+From: Sean Christopherson <seanjc@google.com>
 
-commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
+[ Upstream commit c4424cbaaf04f3d3113d838ef836529a533b390a ]
 
-iscsi_target_sk_state_change() drops sk_callback_lock before queueing
-conn->login_work:
+Invalidate all GPCs in kvm_flush_shadow_all(), i.e. when a VM or its owning
+process is dying, to ensure a GPC can't be used after the associated mm has
+exited, e.g. via a timer callback.  Take care to invalidate the caches
+before notifying arch code that memory has been reclaimed, as all in-flight
+accesses must complete before KVM SEV performs cache maintenance on the
+affected memory.
 
-	write_unlock_bh(&sk->sk_callback_lock);
-	orig_state_change(sk);
-	if (!state)
-		schedule_delayed_work(&conn->login_work, 0);
-
-Racing this, iscsi_target_do_login_rx() can take its err: path, which
-restores the socket callbacks, calls cancel_delayed_work() and then frees
-conn. The cancel does not help: the callback read conn from
-sk->sk_user_data before the unlock, so clearing it changes nothing, and
-cancel_delayed_work() cannot cancel a queueing that has not happened
-yet. Nor can the err: path wait for it, being itself login_work.
-
-The callback can therefore queue login_work after the cancel has run, and
-conn is freed with that work still linked on a worker pool's list.  The
-core then unlinks it, reading the list pointers out of the freed object and
-writing through them:
-
-  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
-  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
+  BUG: KASAN: use-after-free in kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
+  Write of size 8 at addr ffff88852702c800 by task swapper/4/0
+  CPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-rc3-master-g587858367581-dirty-kasan #1 PREEMPT(lazy)
+  Hardware name: LENOVO 21HMCTO1WW/21HMCTO1WW, BIOS N3XET48W (1.23 ) 11/01/2023
   Call Trace:
-   move_linked_works+0xa7/0x2a0
-   assign_work+0x168/0x3c0
-   worker_thread+0x3f2/0xd10
-  Freed by task 32:
-   kfree+0x179/0x530
-   iscsi_target_do_login_rx+0x3b7/0x7e0
-  Last potentially related work creation:
-   queue_delayed_work_on+0x80/0x90
-   tcp_fin+0x238/0x470
+   <IRQ>
+   dump_stack_lvl+0x91/0xf0
+   print_report+0xd1/0x630
+   kasan_report+0xf3/0x130
+   kasan_check_range+0x11c/0x200
+   __kasan_check_write+0x14/0x30
+   kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
+   xen_timer_callback+0x1eb/0x2b0 [kvm]
+   __hrtimer_run_queues+0x43e/0x8b0
+   hrtimer_interrupt+0x3aa/0xa00
+   __sysvec_apic_timer_interrupt+0xc1/0x3a0
+   sysvec_apic_timer_interrupt+0x8d/0xd0
+   </IRQ>
+   <TASK>
+   asm_sysvec_apic_timer_interrupt+0x1b/0x20
+  The buggy address belongs to the physical page:
+  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x7965608db pfn:0x52702c
+  flags: 0x17ffffc0000000(node=0|zone=2|lastcpupid=0x1fffff)
+  raw: 0017ffffc0000000 ffffea0014864108 ffffea001c118e48 0000000000000000
+  raw: 00000007965608db 0000000000000000 00000000ffffffff 0000000000000000
+  page dumped because: kasan: bad access detected
 
-CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
+Alternatively, invalidate_all() could reuse invalidate_start(), but that'd
+require tweaking invalidate_start() to special case "all", as simply
+in 0=>ULONG_MAX is subtly misleading/wrong.  Because invalidate_start()
+takes an exclusive @end, using ULONG_MAX wouldn't strictly guarantee that
+all GPCs are invalidated.  That's somewhat of a moot point since GPCs only
+ever deal with user addresses and CONFIG_HAVE_KVM_PFNCACHE is only selected
+by x86, which guarantees ULONG_MAX is a kernel address.  But getting the
+logic "right" the first time is easy enough.
 
-The window is a couple of microseconds against an idle target, but it
-widens to milliseconds while many logins are in flight. An unauthenticated
-initiator looping logins against 64 portals faulted an unmodified 6.12.117
-once in 19577 attempts, on a stock config with no sanitizers, that time
-inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
-the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
-user reaching the portal on loopback hits it far more often, about once per
-258 attempts.
+Reusing invalidate_start() would also be suboptimal, as it requires taking
+the per-GPC lock twice.  That's extremely unlikely to matter in practice,
+but again, open coding invalidate_all() isn't complex, and avoids making
+invalidate_start() itself (slightly) more complex.
 
-Either path oopses in a kworker. With panic_on_oops set the machine goes
-down with it. No credentials are needed: the race is in login negotiation,
-so any host able to reach the portal can trigger it.
-
-iscsi_target_sk_data_ready() already queues login_work while holding
-sk_callback_lock. Doing the same here makes the read of conn and the
-queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
-sk->sk_user_data under the same lock. Either the work is queued first and
-the following cancel_delayed_work() finds it, or the clear happens first
-and the callback returns at the !conn check without
-queueing. orig_state_change() is still called after the unlock.
-
-With the patch applied that local reproducer makes 11212 attempts without a
-fault.
-
-Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
+Fixes: 982ed0de4753 ("KVM: Reinstate gfn_to_pfn_cache with invalidation support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Closes: https://lore.kernel.org/all/20261017193911.40182-1-amirmohammad.eftekhar@cispa.de
+Suggested-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261120195742.55768-6-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Replaced the unavailable guard(write_lock_irq) with explicit write_lock_irq() and write_unlock_irq() calls. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ virt/kvm/kvm_main.c |  1 +
+ virt/kvm/kvm_mm.h   |  2 ++
+ virt/kvm/pfncache.c | 13 +++++++++++++
+ 3 files changed, 16 insertions(+)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -721,12 +721,12 @@ static void iscsi_target_sk_state_change
- 		pr_debug("iscsi_target_sk_state_change got failed state\n");
- 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
- 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
-+		if (!state)
-+			schedule_delayed_work(&conn->login_work, 0);
- 		write_unlock_bh(&sk->sk_callback_lock);
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index aa42979faedd7..1617731c7ff45 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -923,6 +923,7 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
  
- 		orig_state_change(sk);
+ 	idx = srcu_read_lock(&kvm->srcu);
+ 	kvm_arch_flush_shadow_all(kvm);
++	gfn_to_pfn_cache_invalidate_all(kvm);
+ 	kvm_arch_guest_memory_reclaimed(kvm);
+ 	srcu_read_unlock(&kvm->srcu, idx);
+ }
+diff --git a/virt/kvm/kvm_mm.h b/virt/kvm/kvm_mm.h
+index 41da467d99c95..3b21b82c13237 100644
+--- a/virt/kvm/kvm_mm.h
++++ b/virt/kvm/kvm_mm.h
+@@ -32,6 +32,7 @@ void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
+ 				       unsigned long start,
+ 				       unsigned long end,
+ 				       bool may_block);
++void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm);
+ #else
+ static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
+ 						     unsigned long start,
+@@ -39,6 +40,7 @@ static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
+ 						     bool may_block)
+ {
+ }
++static inline void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm) { }
+ #endif /* HAVE_KVM_PFNCACHE */
  
--		if (!state)
--			schedule_delayed_work(&conn->login_work, 0);
- 		return;
- 	}
- 	write_unlock_bh(&sk->sk_callback_lock);
+ #endif /* __KVM_MM_H__ */
+diff --git a/virt/kvm/pfncache.c b/virt/kvm/pfncache.c
+index 7c248193ca26e..93380fe2aec7a 100644
+--- a/virt/kvm/pfncache.c
++++ b/virt/kvm/pfncache.c
+@@ -19,6 +19,19 @@
+ 
+ #include "kvm_mm.h"
+ 
++void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm)
++{
++	struct gfn_to_pfn_cache *gpc;
++
++	guard(spinlock)(&kvm->gpc_lock);
++
++	list_for_each_entry(gpc, &kvm->gpc_list, list) {
++		write_lock_irq(&gpc->lock);
++		gpc->valid = false;
++		write_unlock_irq(&gpc->lock);
++	}
++}
++
+ /*
+  * MMU notifier 'invalidate_range_start' hook.
+  */
+-- 
+2.53.0
+
 
 
