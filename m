@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433407;
-	b=mHj6csA6KZ8j17DhGIhMz0lj62zDTYczIYPf74CuKRPb+nibLeufbTl9mnFaWh/sykcD
-	 YROQAWQz6/8mGHd2ApY8HBMgaQvKPnH5Dcf3fc9SycgUfKvUgfa9Oy0VDPkpheAAsffyM
-	 1cmXmHSloreL0v/pN6FnRXU8PFG7LctVQoO6nNgXpS0RosKRui1LrQ3gwAcHU2iUozqhQ
-	 GYbj6SnlXKNUm27cJzd02/0/mWioS6F2ADiK5FJVBPgGhwnQU1HEbx76MpgbotoBNN1dc
-	 rlYc2DFoOR6p1DlkuZz+HskNEiLd1B9TtnQJaoU+9NNy5gewBNcesfi678lQrlUkF/Q==
+	t=1797433409;
+	b=XHAHp0L/y/5v+zT2pyu77WLCjYfQ0QJkLMC4ixsyt1OUyvGGPVl3wDmE721/iSRdLwRb
+	 LgJkidVtRdZiEc3ZuOoL/Hj68O3nZXpwrvSUVb8gZbQ07bx2LAzpWRUfI1DqykNGSx02b
+	 fAF7CGBcNV95ij0/0Vm4dPOLgIGREVeVhpQ/wV6uybupJ0fiNNnl7N2aoG4VtfuzFhac/
+	 sarfdkXhcLSmdcyN4C+3XBtQFu5E01nJ7E8HMfhCJNO9u76CRf05A7wfAA8TN2yNPo3da
+	 OiXwQ3BqCBR45o8sginACbzoNDTMJ2XDtwkL7c5fMXfnBSTWUFIhLzxSAMWPKBQWWmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433409;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ulAKMWWXYLY+DgRFsy5d1XslpbkwdI44WMk6p8KDTYE=;
-	b=2bE8Puji87A8hdEG6bFg4xYiaQ0KXYkjhLN2S4cGjz4JT003quh6Yg0U2eJXG2qXEalo
-	 mschCDG+qFWHHjros5cKooaQjsS+1QWKOhsA6yMciLFuHxEYexoDyZAZ+ZRG7Y8+m1dOW
-	 RFoumF7X4zIVUa8Iq4p3orw0ue44Hkal18PGBTqZkrgzJq2cJDG3hXJutMt8JOoALk7M2
-	 GUBFWYhVdza7ZLunQ/HiONgXDcPZO+udBzYwHUOq+CkgGrMYlKQMPbE2ZB0JaijSy/l84
-	 Z+rReUmTqUiWETi0Bx4F6RvHJdiINmd0LhrbTwi/p+t8LriC51ucQh+hzzJqVP7eAug==
+	bh=YrzAI3tsCUStrcmcFRA6+WYH1HLPXzq6NxTtSGtB2w0=;
+	b=JCn0sBz7dDeCJlCWRqlFxgGBx2aGcAsmaJxJpdkIt29+rkaIKhxziXSy883i5Cw9UAQR
+	 CtgBvepvf+dhIeokvcYsQ9+SDgzhMVT4hHDBX135tKonRCwr869PWjGl6ngx246o/ORUk
+	 ajDarUVLN8Mp3tsKyV8nq7UYxx+gSxmcSw0qIALsXkAV+QIYkvmH1HJ77FXzOsU7hr7c8
+	 wiXElxoNI7+X0fCz+yQ3EVn1pFPqS6UdW64BlMsR747skK4cniCefW2FE0BCupqHp5nw9
+	 wnNQ66/5Ge98x8n74kuum6lC+waZT4O8iN+zCL2vH9IWJqwC6FfsiCmTu979/5rU9yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UEb3BGb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gEFJmcE0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57DD606A31D;
-	Wed, 16 Dec 2026 15:03:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E10606A320;
+	Wed, 16 Dec 2026 15:03:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UEb3BGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 445DD1F00936;
-	Wed, 16 Dec 2026 15:03:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gEFJmcE0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F981F00936;
+	Wed, 16 Dec 2026 15:03:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433406;
-	bh=ulAKMWWXYLY+DgRFsy5d1XslpbkwdI44WMk6p8KDTYE=;
+	s=korg; t=1797433409;
+	bh=YrzAI3tsCUStrcmcFRA6+WYH1HLPXzq6NxTtSGtB2w0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0UEb3BGb37X3rSgzLmn6z0nEHp2iWGMTtzbSTFWu8mVzwIJZb2CeYtgyPTKDmalsm
-	 iAglD724FkZ9x6biP4ZqYENXfVOZjvvJNNrwaY1RMTbngSecEWKF73rUv2QRoWOcjF
-	 DO9CylLcK0LScV0t5cDdiDnhHoMSc5S7WE5yWO/A=
+	b=gEFJmcE05BBKgbKAqwOwzn37U78+89U4w0A4k3LT+4/abLMaZF+bgHnC+x03/6ZOf
+	 7R56wS4oQNOB6Gaa4I6rM91w3uSNGtlMgB97dgtJaa43/r1gh9UBTirqKbdtaLX3DR
+	 bxrExMp/VP3kues+aiG3bXL8qLqI+hs0xX4p2764=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0192/1124] RDMA/irdma: Fix FRWR logic for PAGE_SIZE > 4K
-Date: Wed, 16 Dec 2026 15:38:53 +0100
-Message-ID: <20261216145347.348844028@linuxfoundation.org>
+Subject: [PATCH 7.3 0193/1124] RDMA/irdma: Fix paged PBLE and virtual AEQ for PAGE_SIZE > 4K
+Date: Wed, 16 Dec 2026 15:38:54 +0100
+Message-ID: <20261216145347.375127312@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,152 +72,124 @@ Content-Transfer-Encoding: 8bit
 
 From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit d706625c62b45135ffd6f40b669081c4896dde6f ]
+[ Upstream commit cefc2270e42baed46d64d7d79fa23172bbad9533 ]
 
-The HW only supports 1G, 2M, and 4K page sizes, but some ULPs
-pass PAGE_SIZE to ib_map_mr_sg(), and PAGE_SIZE can be some
-multiple of 4K (64K arm kernels, etc.). The HW can still support
-these scenarios, but we must force it to use 4K pages. The
-max_fast_reg_page_list_len and page_cnt during MR allocation
-must also be scaled to accommodate for the additional PBLEs
-that will be used when ib_sg_to_pages() ends up producing
-more pages than what would have otherwise been required with
-the original page size. It is worth noting that this change
-avoids this over-allocation/cracking in the off chance that
-a 1G or 2M PAGE_SIZE is ever used; it's only applicable when
-PAGE_SIZE is some power of 2 multiple of 4K that is not
-currently supported by HW.
+HMC page descriptors and the virtual AEQ PBL always assume 4K
+HW pages, but irdma_map_vm_page_list() returns one DMA address
+per PAGE_SIZE page and irdma_pble_get_paged_mem() sizes the chunk
+as PAGE_SIZE * pg_cnt.
 
-This was discovered by encountering SMMU faults when running
-kernel NFS/RDMA on a 64K kernel, which was due to the page
-list holding PAGE_SIZE entries while the WQE was indicating
-4K, so HW was translating every access after the first 4K
-incorrectly.
+This breaks when PAGE_SIZE is greater than 4K. For example, with
+a 64K PAGE_SIZE, the second HW page points to vaddr+64K whereas
+the driver assumes it to be at vaddr+4096, etc.
 
-Fixes: b48c24c2d710 ("RDMA/irdma: Implement device supported verb APIs")
+It also ends up using an incorrect chunk size which causes each
+paged chunk to claim 16x more PBL entries than what actually exist.
+
+Fix these issues by taking into account the potential difference
+between the HW page size (4K) and the system PAGE_SIZE during
+allocation and mapping (so on a 64K kernel, each page ends up
+populating 16 PDs, etc.).
+
+Fixes: 44d9e52977a1 ("RDMA/irdma: Implement device initialization definitions")
+Fixes: 915cc7ac0f8e ("RDMA/irdma: Add miscellaneous utility definitions")
 Tested-by: Leah Li <leahlijuan@google.com>
 Signed-off-by: Jacob Moroni <jmoroni@google.com>
-Link: https://patch.msgid.link/20261022210650.1182000-2-jmoroni@google.com
+Link: https://patch.msgid.link/20261022210650.1182000-3-jmoroni@google.com
 Acked-by: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/irdma/ctrl.c  |  4 +++-
- drivers/infiniband/hw/irdma/defs.h  |  1 +
- drivers/infiniband/hw/irdma/verbs.c | 36 +++++++++++++++++++++++++++--
- 3 files changed, 38 insertions(+), 3 deletions(-)
+ drivers/infiniband/hw/irdma/hw.c    |  4 ++--
+ drivers/infiniband/hw/irdma/utils.c | 22 +++++++++++++---------
+ 2 files changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/infiniband/hw/irdma/ctrl.c b/drivers/infiniband/hw/irdma/ctrl.c
-index ade451a4eb23e..450fd22f86bee 100644
---- a/drivers/infiniband/hw/irdma/ctrl.c
-+++ b/drivers/infiniband/hw/irdma/ctrl.c
-@@ -1705,8 +1705,10 @@ int irdma_sc_mr_fast_register(struct irdma_sc_qp *qp,
- 		page_size = IRDMA_PAGE_SIZE_1G;
- 	else if (info->page_size == 0x200000)
- 		page_size = IRDMA_PAGE_SIZE_2M;
--	else
-+	else if (info->page_size == 0x1000)
- 		page_size = IRDMA_PAGE_SIZE_4K;
-+	else
-+		return -EINVAL;
+diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
+index 554f5d8962b9d..32e62ee16ac57 100644
+--- a/drivers/infiniband/hw/irdma/hw.c
++++ b/drivers/infiniband/hw/irdma/hw.c
+@@ -700,7 +700,7 @@ static void irdma_destroy_cqp(struct irdma_pci_f *rf)
+ static void irdma_destroy_virt_aeq(struct irdma_pci_f *rf)
+ {
+ 	struct irdma_aeq *aeq = &rf->aeq;
+-	u32 pg_cnt = DIV_ROUND_UP(aeq->mem.size, PAGE_SIZE);
++	u32 pg_cnt = DIV_ROUND_UP(aeq->mem.size, IRDMA_HW_PAGE_SIZE);
+ 	dma_addr_t *pg_arr = (dma_addr_t *)aeq->palloc.level1.addr;
  
- 	sq_info.wr_id = info->wr_id;
- 	sq_info.signaled = info->signaled;
-diff --git a/drivers/infiniband/hw/irdma/defs.h b/drivers/infiniband/hw/irdma/defs.h
-index d6a3152959dde..eb91796648842 100644
---- a/drivers/infiniband/hw/irdma/defs.h
-+++ b/drivers/infiniband/hw/irdma/defs.h
-@@ -159,6 +159,7 @@ enum irdma_protocol_used {
+ 	irdma_unmap_vm_page_list(&rf->hw, pg_arr, pg_cnt);
+@@ -1479,7 +1479,7 @@ static int irdma_create_virt_aeq(struct irdma_pci_f *rf, u32 size)
+ 	if (!aeq->mem.va)
+ 		return -ENOMEM;
  
- #define IRDMA_HW_PAGE_SIZE	4096
- #define IRDMA_HW_PAGE_SHIFT	12
-+#define IRDMA_HW_PAGES_PER_PAGE	(PAGE_SIZE >> IRDMA_HW_PAGE_SHIFT)
- #define IRDMA_CQE_QTYPE_RQ	0
- #define IRDMA_CQE_QTYPE_SQ	1
+-	pg_cnt = DIV_ROUND_UP(aeq->mem.size, PAGE_SIZE);
++	pg_cnt = DIV_ROUND_UP(aeq->mem.size, IRDMA_HW_PAGE_SIZE);
+ 	status = irdma_get_pble(rf->pble_rsrc, &aeq->palloc, pg_cnt, true);
+ 	if (status) {
+ 		vfree(aeq->mem.va);
+diff --git a/drivers/infiniband/hw/irdma/utils.c b/drivers/infiniband/hw/irdma/utils.c
+index 290ad02ed6575..3efc4125bb59c 100644
+--- a/drivers/infiniband/hw/irdma/utils.c
++++ b/drivers/infiniband/hw/irdma/utils.c
+@@ -2199,20 +2199,24 @@ int irdma_map_vm_page_list(struct irdma_hw *hw, void *va, dma_addr_t *pg_dma,
+ 			   u32 pg_cnt)
+ {
+ 	struct page *vm_page;
+-	int i;
++	dma_addr_t dma;
++	u32 i, j;
+ 	u8 *addr;
  
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index 2820d94a5e8df..b149c9bf384b1 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -2,6 +2,21 @@
- /* Copyright (c) 2015 - 2021 Intel Corporation */
- #include "main.h"
+ 	addr = (u8 *)(uintptr_t)va;
+-	for (i = 0; i < pg_cnt; i++) {
++	for (i = 0; i < pg_cnt; i += IRDMA_HW_PAGES_PER_PAGE) {
+ 		vm_page = vmalloc_to_page(addr);
+ 		if (!vm_page)
+ 			goto err;
  
-+/**
-+ * irdma_fmr_pages_per_page() - HW pages needed per PAGE_SIZE page in an FRWR.
-+ * @dev: sc device
-+ *
-+ * If PAGE_SIZE is one of the HW supported page sizes, then it can be directly
-+ * used. Otherwise, we need to break PAGE_SIZE into multiple HW (4K) pages.
-+ */
-+static u32 irdma_fmr_pages_per_page(struct irdma_sc_dev *dev)
-+{
-+	if (PAGE_SIZE & dev->hw_attrs.page_size_cap)
-+		return 1;
+-		pg_dma[i] = dma_map_page(hw->device, vm_page, 0, PAGE_SIZE,
+-					 DMA_BIDIRECTIONAL);
+-		if (dma_mapping_error(hw->device, pg_dma[i]))
++		dma = dma_map_page(hw->device, vm_page, 0, PAGE_SIZE,
++				   DMA_BIDIRECTIONAL);
++		if (dma_mapping_error(hw->device, dma))
+ 			goto err;
+ 
++		for (j = 0; j < IRDMA_HW_PAGES_PER_PAGE && i + j < pg_cnt; j++)
++			pg_dma[i + j] = dma + j * IRDMA_HW_PAGE_SIZE;
 +
-+	return IRDMA_HW_PAGES_PER_PAGE;
-+}
-+
+ 		addr += PAGE_SIZE;
+ 	}
+ 
+@@ -2225,9 +2229,9 @@ int irdma_map_vm_page_list(struct irdma_hw *hw, void *va, dma_addr_t *pg_dma,
+ 
+ void irdma_unmap_vm_page_list(struct irdma_hw *hw, dma_addr_t *pg_dma, u32 pg_cnt)
+ {
+-	int i;
++	u32 i;
+ 
+-	for (i = 0; i < pg_cnt; i++)
++	for (i = 0; i < pg_cnt; i += IRDMA_HW_PAGES_PER_PAGE)
+ 		dma_unmap_page(hw->device, pg_dma[i], PAGE_SIZE, DMA_BIDIRECTIONAL);
+ }
+ 
+@@ -2254,7 +2258,7 @@ void irdma_pble_free_paged_mem(struct irdma_chunk *chunk)
  /**
-  * irdma_query_device - get device attributes
-  * @ibdev: device pointer from stack
-@@ -58,7 +73,8 @@ static int irdma_query_device(struct ib_device *ibdev,
- 	props->max_mcast_grp = rf->max_mcg;
- 	props->max_mcast_qp_attach = IRDMA_MAX_MGS_PER_CTX;
- 	props->max_total_mcast_qp_attach = rf->max_qp * IRDMA_MAX_MGS_PER_CTX;
--	props->max_fast_reg_page_list_len = IRDMA_MAX_PAGES_PER_FMR;
-+	props->max_fast_reg_page_list_len =
-+		IRDMA_MAX_PAGES_PER_FMR / irdma_fmr_pages_per_page(&rf->sc_dev);
- 	props->max_srq = rf->max_srq - rf->used_srqs;
- 	props->max_srq_wr = IRDMA_MAX_SRQ_WRS;
- 	props->max_srq_sge = hw_attrs->uk_attrs.max_hw_wq_frags;
-@@ -3247,12 +3263,16 @@ static struct ib_mr *irdma_alloc_mr(struct ib_pd *pd, enum ib_mr_type mr_type,
- 				    u32 max_num_sg)
+  * irdma_pble_get_paged_mem -allocate paged memory for pbles
+  * @chunk: chunk to add for paged memory
+- * @pg_cnt: number of pages needed
++ * @pg_cnt: number of HW (4K) pages needed
+  */
+ int irdma_pble_get_paged_mem(struct irdma_chunk *chunk, u32 pg_cnt)
  {
- 	struct irdma_device *iwdev = to_iwdev(pd->device);
-+	u32 pages_per_page = irdma_fmr_pages_per_page(&iwdev->rf->sc_dev);
- 	struct irdma_pble_alloc *palloc;
- 	struct irdma_pbl *iwpbl;
- 	struct irdma_mr *iwmr;
- 	u32 stag;
- 	int err_code;
+@@ -2265,7 +2269,7 @@ int irdma_pble_get_paged_mem(struct irdma_chunk *chunk, u32 pg_cnt)
+ 	if (!chunk->dmainfo.dmaaddrs)
+ 		return -ENOMEM;
  
-+	if (max_num_sg > IRDMA_MAX_PAGES_PER_FMR / pages_per_page)
-+		return ERR_PTR(-EINVAL);
-+
- 	iwmr = kzalloc_obj(*iwmr);
- 	if (!iwmr)
- 		return ERR_PTR(-ENOMEM);
-@@ -3272,7 +3292,12 @@ static struct ib_mr *irdma_alloc_mr(struct ib_pd *pd, enum ib_mr_type mr_type,
- 	iwpbl->iwmr = iwmr;
- 	iwmr->type = IRDMA_MEMREG_TYPE_MEM;
- 	palloc = &iwpbl->pble_alloc;
--	iwmr->page_cnt = max_num_sg;
-+	/* Some ULPs pass PAGE_SIZE to ib_map_mr_sg() but PAGE_SIZE can be some
-+	 * multiple of 4K that the HW does not natively support. We can work
-+	 * around this by cracking the larger page into multiple 4K pages, but
-+	 * page_cnt needs to be scaled.
-+	 */
-+	iwmr->page_cnt = max_num_sg * pages_per_page;
- 	/* Use system PAGE_SIZE as the sg page sizes are unknown at this point */
- 	iwmr->len = max_num_sg * PAGE_SIZE;
- 	err_code = irdma_get_pble(iwdev->rf->pble_rsrc, palloc, iwmr->page_cnt,
-@@ -3336,8 +3361,15 @@ static int irdma_set_page(struct ib_mr *ibmr, u64 addr)
- static int irdma_map_mr_sg(struct ib_mr *ibmr, struct scatterlist *sg,
- 			   int sg_nents, unsigned int *sg_offset)
- {
-+	struct irdma_device *iwdev = to_iwdev(ibmr->device);
- 	struct irdma_mr *iwmr = to_iwmr(ibmr);
- 
-+	/* HW only supports 4K, 2M and 1G pages, but some ULPs pass PAGE_SIZE
-+	 * which can be some multiple of 4K that we do not support, so force 4K.
-+	 */
-+	if (!(ibmr->page_size & iwdev->rf->sc_dev.hw_attrs.page_size_cap))
-+		ibmr->page_size = SZ_4K;
-+
- 	iwmr->npages = 0;
- 
- 	return ib_sg_to_pages(ibmr, sg, sg_nents, sg_offset, irdma_set_page);
+-	size = PAGE_SIZE * pg_cnt;
++	size = pg_cnt * IRDMA_HW_PAGE_SIZE;
+ 	va = vmalloc(size);
+ 	if (!va)
+ 		goto err;
 -- 
 2.53.0
 
