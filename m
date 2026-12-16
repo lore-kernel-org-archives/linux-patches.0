@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441210;
-	b=LAr1BSJciQZA3gmLQpzmKZmbmnqa8mciM0nEVce8yKuDsSnhNBXPp/Tp1MDHMF7idWan
-	 9ismLGJrCkli02U5BSmffnorm7Gce6Lcqpu3H5SR09NCiXnLmFnqQ02xlXNkIs/aeBEgB
-	 wqoIHvDH3D23S63MUGSYBVll7Quz0Zn9FrpplNDBm5XnduBnbrd/69CQ5Fs7iw1bAcj/Q
-	 SRQniyN12QuEWIfOBT/PyASGFNMh0b8AI2bXv06q1zdPeIJxIu5dWXC76nyM7DIEPgwui
-	 oiw9uXFbdjX25TX0BcR6GM/rrmCUWdQ0rpO6teFbXsNgv9HF+Y7FJlzfjWf87URJP1Q==
+	t=1797441213;
+	b=FoQdrRTu3IxrECZBjXvipknnjxnDYlx8ErxFuEL3LdpnB9NZpcxdDz3vsv56RZI8tt8o
+	 VhN8qwZim0mSInYo8AO6bOZ0h4c95/xOZsCzpSB9jh0CRGWYE3z/TFQqRw0KmbhD3yQAT
+	 vOFaO+/p6dg4l/jCiuJLf+RmYUHWdKLiBt2isIMlD3IMr4G0kIF0709OoVryU+Ma/DscK
+	 ymtSIvGLgE613gKOLs805HOdfKDm40El8cF7Cr4ZIyoHWiTUwUbFgXfapLjM1KhrO33vb
+	 Z7X393jb2/4FiybXST6h0sbPhY/1YIPRZbZ5+soX84PPXdmYZY3yDNcAxw4SLpIckmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441213;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EAPcRjP44j6V/c9mMyBPXYNo0B7Q1FMNO3J8X84CGVE=;
-	b=qH7mOdiQbZY3z0UscOMsuxYY1rGQkS5/heZ1iPrbzfNRP+SEPAz304eyYRo3vsmSFmAf
-	 ZvGvx/+I1Yky/ZdDSfuRFLPyV9BWEkkaMCTtDQDX3y/F64sDp3dgD8qOIAfYwZlJG+dVU
-	 efR/1XKSs0bZXEVnba1uwHAMAPjfBq5jRMb3wzJm7NZ3bGqBUot/a237iUQ/BFTY7Xjg0
-	 7YSWxZjCVGW0HaEWmkCfTXgYoMjFH2FgqMydmy/qsK/Sx3hhMg0G/g20Km1Kqi0DGVrvj
-	 gHDeDxRWJ7LBXZ1akmEUtfu6jJgSKyXV4JUwcnnO9h6xsi8PVuv7u1CLXurZrQNwikA==
+	bh=qxwT+sAaUWaksClJOioAVmlTkZinJJl4BFtBJGYVw58=;
+	b=G0SO99io1XqdFvoyeRZ0RltcvesTlD2kzB2t0vM2m3mXGwaK9ObPlZ9Sl2Misv9y2Nye
+	 O3rykVczUSX6TlfZfbsbkOQXnSwSaCsAlZb5jccRYChLxyNU5XvOD1w5UUzE3cxyTTtoo
+	 iLiIK7ErzxPta3tbaXKHEJeVKIY02o27t7WxgeduuU79humDeuaGcqhmzk/DfqHrcbYW+
+	 gywVrkVQBRV/ojJZh7pEIISc5tsci7SXsBWjy0qdDz2giD7RqRk5rOvIAsyCGiM4slWL8
+	 L+0p1hgqkXOHCpE41Gh2MkcdRPezNukqbF3pDOWEJLebyp5W1mtCdESl41CNOTxxn2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2egSJI88;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BH7OUpWP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF856606A6A4;
-	Wed, 16 Dec 2026 17:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD69606A68F;
+	Wed, 16 Dec 2026 17:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2egSJI88
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98DD1F01567;
-	Wed, 16 Dec 2026 17:13:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BH7OUpWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB66B1F01569;
+	Wed, 16 Dec 2026 17:13:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441210;
-	bh=EAPcRjP44j6V/c9mMyBPXYNo0B7Q1FMNO3J8X84CGVE=;
+	s=korg; t=1797441213;
+	bh=qxwT+sAaUWaksClJOioAVmlTkZinJJl4BFtBJGYVw58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2egSJI88U2mAjnLM7chMNjKBw9hDCIxFNWziIox1ohXLXbmGc7pUusTwNH+Qc4Wzz
-	 L63o/11qt/FRaLKSqf5S7Ybrn/CZH0E8XUhqfPKip7l6IUCDglO/Y3xzpmUftsksiW
-	 LVwds7DtejdayQITlPtINFhbR9p8s/1eeiGRsak8=
+	b=BH7OUpWPf/OceeOcRkt3vINu8eXxDb1K2R6l+hcOV36A+JeHu0gMw/qoE2mH5U6lt
+	 rCXMALDj5OxBJI3lPZeiiCao7xl9JCNlr1W9kilSsdCAhR36HfQEVoIrF2N+J05f+x
+	 +w94NFkneY5+L96XD4EzP7bpYiOuBVUGO8Hc7Awc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Schippers <simon.schippers@tu-dortmund.de>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 306/747] veth: wake the peer txq when deleting NAPI
-Date: Wed, 16 Dec 2026 15:46:16 +0100
-Message-ID: <20261216145314.194342998@linuxfoundation.org>
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.12 342/747] ext4: cap migration extent length at EXT_INIT_MAX_LEN
+Date: Wed, 16 Dec 2026 15:46:52 +0100
+Message-ID: <20261216145315.219934289@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,71 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Schippers <simon.schippers@tu-dortmund.de>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-[ Upstream commit b2f4c44d7d83770ee1f235a732d8e1fd831c4926 ]
+commit b0a3f2c102e8c718e03be45f831e279ba9f6b112 upstream.
 
-Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
-ptr_ring to reduce TX drops"), only the peer's veth_poll() wakes a txq
-that veth_xmit() stopped on a full ptr_ring.
+update_extent_range() keeps merging physically and logically contiguous
+blocks without limiting the accumulated range.  The maximum length of an
+initialized extent is EXT_INIT_MAX_LEN, because the MSB of the 16-bit
+ee_len field is used to mark unwritten extents.
 
-If veth_xmit() stops the txq after the last poll before napi_disable(),
-its __veth_xdp_flush() can no longer schedule NAPI. Nothing wakes the
-txq, also not after NAPI is added back, so the device stops transmitting
-for good. This can happen whenever the peer deletes its NAPI: when it
-goes down, turns GRO off, detaches XDP or reduces its RX channels.
+finish_range() can therefore store a range longer than EXT_INIT_MAX_LEN
+in ee_len.  A range of 32769 blocks is stored as 0x8001, which
+ext4_ext_is_unwritten() treats as an unwritten extent and
+ext4_ext_get_actual_len() reports as 1 block, so the migrated file
+silently loses its data.
 
-Wake the peer txq in veth_napi_del_range() once NAPI is deleted, also
-when the peer is down, as opening it does not restart its queues.
+Stop merging once the accumulated range reaches EXT_INIT_MAX_LEN, so
+migration creates several valid extents instead.
 
-Reproduced in virtme-ng with a pktgen flood while toggling GRO on the
-peer, with a udelay() before netif_tx_stop_queue() to widen the race:
-the txq got stuck within four toggles without this patch, and not in 300
-with it. Without the udelay() it was not hit in 1200 toggles.
-
-Fixes: dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce TX drops")
-Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
-Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
-Tested-by: Tianyi Gao <tianyi@cloudflare.com>
-Link: https://patch.msgid.link/20261113104648.225983-3-simon.schippers@tu-dortmund.de
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260910034000.3155420-1-chenyichong@uniontech.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/veth.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/ext4/migrate.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index a5bc4cfc02080..e499028d1f23a 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -1086,6 +1086,7 @@ static int __veth_napi_enable(struct net_device *dev)
- static void veth_napi_del_range(struct net_device *dev, int start, int end)
- {
- 	struct veth_priv *priv = netdev_priv(dev);
-+	struct net_device *peer;
- 	int i;
- 
- 	for (i = start; i < end; i++) {
-@@ -1098,11 +1099,17 @@ static void veth_napi_del_range(struct net_device *dev, int start, int end)
- 	}
- 	synchronize_net();
- 
-+	peer = rtnl_dereference(priv->peer);
-+
- 	for (i = start; i < end; i++) {
- 		struct veth_rq *rq = &priv->rq[i];
- 
- 		rq->rx_notify_masked = false;
- 		ptr_ring_cleanup(&rq->xdp_ring, veth_ptr_free);
-+
-+		/* veth_poll() can no longer wake a txq stopped on a full ring */
-+		if (peer && i < peer->num_tx_queues)
-+			netif_wake_subqueue(peer, i);
- 	}
- 
- 	for (i = start; i < end; i++) {
--- 
-2.53.0
-
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -70,7 +70,8 @@ static int update_extent_range(handle_t
+ 	 */
+ 	if (lb->first_pblock &&
+ 		(lb->last_pblock+1 == pblock) &&
+-		(lb->last_block+1 == lb->curr_block)) {
++		(lb->last_block+1 == lb->curr_block) &&
++		(lb->last_block - lb->first_block + 1 < EXT_INIT_MAX_LEN)) {
+ 		lb->last_pblock = pblock;
+ 		lb->last_block = lb->curr_block;
+ 		lb->curr_block++;
 
 
