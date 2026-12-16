@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440878;
-	b=OdAiQGyJ+t9u4qJzw8/Px86/jh6GJZeh1Z3y2dRw7kItZVFAM3/ZAZ4EjNNjx8t4AU0D
-	 yAQYk3dGPyAbggggohej9qb70z/JVrE5oL4iMgjSysltYfM1qxe+U5g6/ZKhgI7yg53Xl
-	 h3imam+3/Nfd3LcfY0hhRnefZ+oc7mLJnxcknff43HhjXHZ0LDhJoKx9Z25x7er93e2VV
-	 505Lp8oRJ/+mDPLL7siH07AGuOL7R72jXix5HhdjuBAIGuJJoTAqmKh5ErOvpFTi8nBkf
-	 oV9sxkYMFqWp4bx9SnSoOUqH50bEe6LU4YwOmLxhq/lbLu4fA0ISPmSUWdbSwr5B8cg==
+	t=1797440881;
+	b=z7yFx+He6m22r4Fer3mSmMw6rxareoj2BZxIIbyslMADKOSRFdKdopDlIlm5rcn3xbK8
+	 KWuGm7LyrPgwuS7fg+hidz8BqvQAGOTeyi33ZafFSWXHiMKfrfNV1R8RZk7m4XNb7R0b1
+	 MLP/Jm3OBWSk7C1i/5yu0q91eYa741UrhSjx0gvJ/8MGkjewyIWeGuT/V9rwhOXWsDjt/
+	 Gz2IvATn8BPJSK9HbznQ8XDvYKh0eOyZhPTf6wUQSOqt330IcJKgL7+BtE0GE1UcZ4eun
+	 yLc7ANMyA0hdxSGq2ZJbuFKdrDhwZk+8bEHW83GfzsqbubXxZ2FzxCDdJ5Ispm8d+qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440881;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lkZ9MEhY8Bfx2kMzlznJMIqbW4pCvKn1/K25txXpDTQ=;
-	b=ZJXR+uxOHmhlLMoRfYlmurS9ji9q1iPwRzabtvMZnZvF3dMo8oJbGsbKMOwod8QZXj8q
-	 8AP1aAhRhbOaUzpoGvt8Hdvpykb5hBEbLH+lu2IUUMhnyvZ744KLkGurxqKDQ3YJgLLy4
-	 GAQhLd/DqjHSg14QBpkilDI5rbjhkeSKA8SGr00qmPsUnEK0oYNpilFKxZS9lzOKyf57A
-	 /HTHuM28Yfzk9wRKcWltER/pkntZea8G4GoMaEDpszdKej7HD7NdCoUaP95qGfvlc/Kso
-	 ARaq1fPK3op/0ZTzevn4jOWuBJO8BLjO9LFPOZb9662uoFHjvPnW5LptQd3Ib2sD3NQ==
+	bh=Ow8jzLm7NnrmryxYEMyePZpgsrVmIvQyonya7KYx2oc=;
+	b=SomJe2Xvnx59E02sAmWwcHU6dih1EGs/Z0d6hotomqBvMmYbZvAhnvY+1htnPz0UK5R5
+	 ndJldKlyx49quXQjdpS1orR1zvV+vCTyTMyDK3WnE2cHu7usl6xq/Mx/VcatZ1Mbtmk9t
+	 YGP7IDkRV38ly69uvD35lB6jceWJ/l6TcSlySzHDcxdixT3KMrVfk34MHdA2yHhaIUy25
+	 zfwRBtBmIK4cKtsfTndaJmPmYFvumLR/AD7GKb542PL3CY38cjbDFMC37qEVVVD9oSC02
+	 jQm9wDEh3YTCPK/MNfHVep6VeKfBO3C8RgQLJ6X47hwxTjs1ePWkWAmGc3ToQ8wmYxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CW9gyjLh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mxQN41t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71E0606A31D;
-	Wed, 16 Dec 2026 17:07:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A543606A322;
+	Wed, 16 Dec 2026 17:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CW9gyjLh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149941F00936;
-	Wed, 16 Dec 2026 17:07:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mxQN41t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB71D1F01562;
+	Wed, 16 Dec 2026 17:08:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440878;
-	bh=lkZ9MEhY8Bfx2kMzlznJMIqbW4pCvKn1/K25txXpDTQ=;
+	s=korg; t=1797440881;
+	bh=Ow8jzLm7NnrmryxYEMyePZpgsrVmIvQyonya7KYx2oc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CW9gyjLhE6gyy5GAKwBN3RD1NkFXSRG/pXxDietUROjPTC+ZPP9GMpQ2oUyQrd4gX
-	 5MA4ZZeo0lJpr8o+XoKMBZ1uW6TvRbNmADMIJPfHzE3H4V8TMka8B4zNelkRtt4v8j
-	 mzTtHhkUSalgv+HdGFwOjqZZUTF5Ndlh8N3Ioa1U=
+	b=2mxQN41tm7ilwCwbCYf1nbnWFj07QkKdqviCiyS9SZSSsFxJSW/GSftxc2MxuH9cQ
+	 VVoVR2H96bXAax24ckglqyWJxOYN73kZhynRrGpdxhZKsu1iuMpbL6njODEm4Bzrnz
+	 J0HYo2TE91lvXizjaf30AjQUSWwmonVM7/XQmsYE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwon.cho@skku.edu>,
-	Xin Long <lucien.xin@gmail.com>,
+	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 187/747] sctp: use GFP_ATOMIC for ASCONF primitives
-Date: Wed, 16 Dec 2026 15:44:17 +0100
-Message-ID: <20261216145310.755151389@linuxfoundation.org>
+Subject: [PATCH 6.12 188/747] fou: unclone skb before changing the outer header on receive
+Date: Wed, 16 Dec 2026 15:44:18 +0100
+Message-ID: <20261216145310.783618236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,54 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit c6200c8035ef341800264128530210056f498f15 ]
+[ Upstream commit 89ca1693647dd3118c4185a02044ec913a3e890b ]
 
-The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
-timer while holding the address work queue and socket spinlocks.  The
-generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
-allocation can enter reclaim from softirq context:
+fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
+payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
+holds a copy), that copy sees a wrong outer length.
 
-  BUG: sleeping function called from invalid context at
-    include/linux/sched/mm.h:322
-  Call Trace:
-   <IRQ>
-   __alloc_skb (net/core/skbuff.c:705)
-   sctp_packet_transmit (net/sctp/output.c:604)
-   sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
-   sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
-   sctp_primitive_ASCONF (net/sctp/primitive.c:198)
-   sctp_send_asconf_add_ip (net/sctp/socket.c:695)
-   sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
+Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
+guehdr afterwards in gue_udp_recv().
 
-Use GFP_ATOMIC for the ASCONF primitive.  Keep GFP_KERNEL for the other
-primitive wrappers, which are not called by this timer path.
+Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
+and IPv6 while an AF_PACKET socket holds the received frames: the outer
+length it reads is no longer modified.
 
-Fixes: 9f7d653b67ae ("sctp: Add Auto-ASCONF support (core).")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/179634185399.673697.10672277502364413487@skku.edu
+Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
+Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/primitive.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/ipv4/fou_core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/sctp/primitive.c b/net/sctp/primitive.c
-index 782d673c3fba5..fb35db7122024 100644
---- a/net/sctp/primitive.c
-+++ b/net/sctp/primitive.c
-@@ -48,7 +48,8 @@ int sctp_primitive_ ## name(struct net *net, struct sctp_association *asoc, \
- 	ep = asoc ? asoc->ep : NULL; \
- 	\
- 	error = sctp_do_sm(net, event_type, subtype, state, ep, asoc,	\
--			   arg, GFP_KERNEL); \
-+			   arg, SCTP_PRIMITIVE_ ## name == SCTP_PRIMITIVE_ASCONF ? \
-+			   GFP_ATOMIC : GFP_KERNEL); \
- 	return error; \
- }
+diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
+index f4c012ad79d3f..0ecdda549b24a 100644
+--- a/net/ipv4/fou_core.c
++++ b/net/ipv4/fou_core.c
+@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
  
+ static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
+ {
++	if (skb_unclone(skb, GFP_ATOMIC))
++		return -ENOMEM;
++
+ 	/* Remove 'len' bytes from the packet (UDP header and
+ 	 * FOU header if present).
+ 	 */
+@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
+ 	if (validate_gue_flags(guehdr, optlen))
+ 		goto drop;
+ 
++	if (skb_unclone(skb, GFP_ATOMIC))
++		goto drop;
++
++	/* guehdr may change after unclone */
++	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
++
+ 	hdrlen = sizeof(struct guehdr) + optlen;
+ 
+ 	if (fou->family == AF_INET)
 -- 
 2.53.0
 
