@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436545;
-	b=1IBizuGHo/625zCQZ5kRBLGizVDthaFs+uhwaVV74+gcM3PbErWWwwCEMz24IwR19tBa
-	 //yrQVIP6V2pPqPOSWpWaAB27KGNDH4GVc/VGIRXS0qwfqNtTQDEeD/nP3+xVCHJjzqWo
-	 7nIyfQ/Hc+t7Z6T9DY2vIOmYJaVpjRlDQafznuIyVfA3QdV5y43Y2KcFSxGuzWjqq69j1
-	 1cDHkOJCL6mnbYrls8vk/MZKcFaBVd2cBa1lnEcxFv0lzdd2MfWAGdn3hdkgY5YHjscqL
-	 jLF10yzL5d5rUYaXRYn4hlp1WkzUyAarKvGkaJmMUaMK7vajt/K54q0G+uNi4bCT8QA==
+	t=1797436548;
+	b=GHWo9nOPARyFSto45u3ZEhIMdH33k2DCqjmro3u6gQflpo2vXlbzV5oVD8b3n4JiD7T/
+	 hMLm+KLj+TT/5nAqgrHZ16hG1kgL949Ci2/nGYmRby5YK4IwjguhUYQD+2urfU4B1bVRc
+	 FlIjGWGiUwkE3TasYadNaTo7SxLuR1O6GNgeRgwh/OPCP1j42MFcgCX7yzOQ6YIDTiJlH
+	 0/q/Ql2TpCZ80wz3YQnAjiwaB6ZWlPau1Aisu+WE+N9+9i4iRJAypZR1OXh/MStBLG8Se
+	 XwFBWFUQIZHd90dP63LtvgTwBK9cxFqJmqK+n9QNsjTcT8qn8kQjzvPC0CK7SE7zpxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436548;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vzmQgNmqGUubc8r7oPXuX7Ey7VMCDD2zMn/xvKyO2X4=;
-	b=In/jZA/2n/BGCQw0QKUC2vJKRUha44r2Y2koo0VvtmVwCjzievu+CrEazjldkENaDLiV
-	 qqVeo2VyGXo+JC0ySnqV6JcWZW0kpl9ldDy6y4wpWIOkOCRh8iM1wYPE6yzRA2CMwjGy3
-	 RuSVAU9qkiCXZO0IeKU44K/phpOoPgTrbCdIiifPMrguA/RpR4xrbgoS1Qw3ykmv7IFWt
-	 1AsESVFWH9XAJlKep1VSu9Qnslw1Y1WXszJsKkx8HPmEYW0SUoaJgg845R9OUfpAyfd8m
-	 uiEjEfNV41ueSQnwnazbeesNhmz53Jjeb8OLtQjNyOiumx0vRmRBv9bB6gre14XTkgw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8zz7x37FVhXaoHabdQZWXFTPlHsewwXtda8Lo0Z7sUc=;
+	b=J/l4dB5mktHm5hA6LUEnwx0vl0nUjnxWyEZgpx/iSBw5cNVnNSApY9ckrGLW3diwRmlH
+	 BXChlvbNMPB7S13nahtrD3FbKNTEwcarS+f8RTk7v+2QTYqbj2NSbyIaxYWByEWsaLUoZ
+	 XTEJwjY/W9rvo3UCrBc+S0uk2olqfjWX+xU8wvzInItbmGvNkFeteAMb1YNhnHLJCyCm5
+	 JgDNyrirWGaxhcM07OiDkH0JNFnRUvs7kIJEoVTDqtR1bKrbTfcD0A0/MtFRdI/AMfaAA
+	 ojD8chx0DP6bXa60tpCo31ENwY4Qqcr/3/0XPTsS2ZCZF0HzTctNBmkReEfoyIUIo7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vV0Tzcog;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E5+9mRo1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60A7606A31D;
-	Wed, 16 Dec 2026 15:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D272606A320;
+	Wed, 16 Dec 2026 15:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vV0Tzcog
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F671F00936;
-	Wed, 16 Dec 2026 15:55:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E5+9mRo1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D06D71F00936;
+	Wed, 16 Dec 2026 15:55:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436545;
-	bh=vzmQgNmqGUubc8r7oPXuX7Ey7VMCDD2zMn/xvKyO2X4=;
+	s=korg; t=1797436548;
+	bh=8zz7x37FVhXaoHabdQZWXFTPlHsewwXtda8Lo0Z7sUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vV0TzcogOVoAQXoU3RqotIclyjOLosPCIO9KpLzeeLT9+KWofcKPvudX5+PBzFm7C
-	 tDPz2QsgohYeguC0T1y/vULpCyNRzuSgywyA2tNZB2cXx4vxQuSEKx8xZKPQCmKXfI
-	 iIqRbBTJUI+yjbub1s0nldg1QWinW255eC+tHpyk=
+	b=E5+9mRo1arsi7VcgdZ7Q5FMYvbF/j1RYhQ8mSf0tT6y4mjPV1grcOgN9b4q9sIJ6S
+	 /YkaNTIhsXtRbEuUasmSN6/vJ5AeA8zGSF0tKC0O0IekY91lwtRNgGmNvxq3HiSvBr
+	 j6NYkoo5gwewzXMQ7V43KDLqnvJcr7PfZuUpimOc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	"Li, Chong(Alan)" <Chong.Li@amd.com>,
-	chong li <chongli2@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1093/1124] drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
-Date: Wed, 16 Dec 2026 15:53:54 +0100
-Message-ID: <20261216145410.214128651@linuxfoundation.org>
+Subject: [PATCH 7.3 1094/1124] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG Strix SCAR 18
+Date: Wed, 16 Dec 2026 15:53:55 +0100
+Message-ID: <20261216145410.240472558@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -64,432 +64,111 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian König <christian.koenig@amd.com>
+From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
 
-[ Upstream commit 512bf5c2e57d4b4a139fdc3ab055e069630ac897 ]
+[ Upstream commit 202103f76df364623ef3f64303f4ed070d41476b ]
 
-The vm->tlb_seq handling for per VMID based TLB invalidation was always
-rather fragile and relied on grabbing the dma_fence spinlock to make sure
-that callbacks executed in the right order. Otherwise it could happen that
-different callbacks raced with each other (e.g. callback 1 starting
-worker while callback 2 incremented the sequence which is read by
-worker).
+On Arrow Lake, VBT defaults the eDP pipe joiner enable bit to
+disabled, and commit 650471948e49 ("drm/i915/dp: Avoid joiner for
+eDP if not enabled in VBT") made the driver honor that default.
 
-Alan now pointed out that even this doesn't work correctly because
-different PTDE/PTE updates might use different locks and their signaling
-is not necessarily in the same order and on the same GPU.
+On the ASUS ROG Strix SCAR 18 (G835LXG), the bit in VBT is left to
+the platform default instead of enabling it, even though the
+3840x2400@240Hz panel requires the joiner to reach its native
+mode. As a result the mode is pruned and the panel is limited to
+120Hz.
 
-Ditch the whole approach and drop the callback, instead use a
-dma_fence_chain to track all PDE/PTE updates and just iterate over them
-to get the last completed one when asked. Also make sure that PDE updates
-use the same path as PTE updates for consistency.
+Since the VBT bit cannot be relied upon globally for ARL (it is
+needed to block the joiner on at least one other machine), add a
+machine-specific quirk, to bypass the VBT restriction and allow the
+joiner on this machine.
 
-This not only fixes rare GPU page faults in the kernel queues but also
-potentially issues with the user queues should a PDE update make a TLB
-invalidation necessary.
+v2: set panel->vbt.edp.pipe_joiner_enable directly in intel_bios.c
+(Jani)
 
-v2: also handle the case where the chain head is already signaled as
-    pointed out by Alan.
-v3: keep stub fence and add NULL pointer check for CPU update
-v4: fix memory leak in amdgpu_vm_update_pdes and improve GC.
-
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6077
-Signed-off-by: Christian König <christian.koenig@amd.com>
-Reported-by: Li, Chong(Alan) <Chong.Li@amd.com>
-Reviewed-by: chong li <chongli2@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)
-Cc: stable@vger.kernel.org
-[ sashal: Used existing eviction lock helpers with an explicit vm->evicting check in place of the missing critical section helpers. ]
+Fixes: 650471948e49 ("drm/i915/dp: Avoid joiner for eDP if not enabled in VBT")
+Cc: Suraj Kandpal <suraj.kandpal@intel.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: <stable@vger.kernel.org> # v7.1+
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16854
+Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Link: https://patch.msgid.link/20261113121106.3241899-1-ankit.k.nautiyal@intel.com
+(cherry picked from commit 6d00cec4c9becea6540f75820bc0837d14ea7611)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  180 ++++++++++++-----------
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   32 ----
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c       |    6 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c      |    3 
- drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c |    2 
- 5 files changed, 104 insertions(+), 119 deletions(-)
+ drivers/gpu/drm/i915/display/intel_bios.c   |    5 +++++
+ drivers/gpu/drm/i915/display/intel_quirks.c |   13 +++++++++++++
+ drivers/gpu/drm/i915/display/intel_quirks.h |    1 +
+ 3 files changed, 19 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-@@ -27,6 +27,7 @@
-  */
+--- a/drivers/gpu/drm/i915/display/intel_bios.c
++++ b/drivers/gpu/drm/i915/display/intel_bios.c
+@@ -40,6 +40,7 @@
+ #include "intel_display_types.h"
+ #include "intel_display_utils.h"
+ #include "intel_gmbus.h"
++#include "intel_quirks.h"
+ #include "intel_rom.h"
+ #include "intel_vdsc.h"
  
- #include <linux/dma-fence-array.h>
-+#include <linux/dma-fence-chain.h>
- #include <linux/interval_tree_generic.h>
- #include <linux/idr.h>
- #include <linux/dma-buf.h>
-@@ -113,21 +114,6 @@ struct amdgpu_prt_cb {
+@@ -1570,6 +1571,10 @@ parse_edp(struct intel_display *display,
+ 	if (display->vbt.version >= 261)
+ 		panel->vbt.edp.pipe_joiner_enable =
+ 			panel_bool(edp->pipe_joiner_enable, panel_type);
++
++	/* Some machines need the joiner regardless of what VBT says */
++	if (intel_has_quirk(display, QUIRK_ALLOW_EDP_JOINER))
++		panel->vbt.edp.pipe_joiner_enable = true;
+ }
+ 
+ static void
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -108,6 +108,16 @@ static void quirk_enable_dpcd_backlight(
+ 	drm_info(display->drm, "Applying Enable DPCD Backlight quirk\n");
+ }
+ 
++/*
++ * VBT on some machines defaults the eDP pipe joiner to disabled even though
++ * the panel requires it to achieve its native mode, so allow it regardless.
++ */
++static void quirk_allow_edp_joiner(struct intel_display *display)
++{
++	intel_set_quirk(display, QUIRK_ALLOW_EDP_JOINER);
++	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
++}
++
+ struct intel_quirk {
+ 	int device;
+ 	int subsystem_vendor;
+@@ -271,6 +281,9 @@ static struct intel_quirk intel_quirks[]
+ 	/* Xiaomi Book Pro 14 2026 */
+ 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
+ 	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
++
++	/* ASUS ROG Strix SCAR 18 G835LXG */
++	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
  };
  
- /**
-- * struct amdgpu_vm_tlb_seq_struct - Helper to increment the TLB flush sequence
-- */
--struct amdgpu_vm_tlb_seq_struct {
--	/**
--	 * @vm: pointer to the amdgpu_vm structure to set the fence sequence on
--	 */
--	struct amdgpu_vm *vm;
--
--	/**
--	 * @cb: callback
--	 */
--	struct dma_fence_cb cb;
--};
--
--/**
-  * amdgpu_vm_assert_locked - check if VM is correctly locked
-  * @vm: the VM which schould be tested
-  *
-@@ -997,6 +983,74 @@ uint64_t amdgpu_vm_map_gart(const dma_ad
- }
+ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
+--- a/drivers/gpu/drm/i915/display/intel_quirks.h
++++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+@@ -24,6 +24,7 @@ enum intel_quirk_id {
+ 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
+ 	QUIRK_DISABLE_PSR2,
+ 	QUIRK_ENABLE_DPCD_BACKLIGHT,
++	QUIRK_ALLOW_EDP_JOINER,
+ };
  
- /**
-+ * amdgpu_vm_tlb_seq - return tlb flush sequence number
-+ * @vm: the amdgpu_vm structure to query
-+ *
-+ * Returns the tlb flush sequence number which indicates that the VM TLBs needs
-+ * to be invalidated whenever the sequence number change.
-+ */
-+uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
-+{
-+	struct dma_fence *fence;
-+	u64 tlb_seq = 0;
-+
-+	rcu_read_lock();
-+	fence = dma_fence_get_rcu_safe(&vm->last_seq_flush);
-+	rcu_read_unlock();
-+
-+	if (dma_fence_is_signaled(dma_fence_chain_contained(fence))) {
-+		tlb_seq = fence->seqno;
-+		dma_fence_put(fence);
-+	} else {
-+		do {
-+			tlb_seq = to_dma_fence_chain(fence)->prev_seqno;
-+			fence = dma_fence_chain_walk(fence);
-+		} while (fence);
-+	}
-+	return tlb_seq;
-+}
-+
-+/**
-+ * amdgpu_vm_tlb_flush - prepare TLB flush
-+ *
-+ * @params: parameters for update
-+ * @chain: dma_fence_chain for the signaling callback
-+ * @fence: input fence to sync TLB flush with
-+ *
-+ * Increments the tlb sequence to make sure that future CS execute a VM flush.
-+ */
-+static void
-+amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
-+		    struct dma_fence_chain *chain,
-+		    struct dma_fence *fence)
-+{
-+	struct amdgpu_vm *vm = params->vm;
-+	struct dma_fence *prev;
-+
-+	++vm->tlb_seq;
-+	prev = rcu_dereference_protected(vm->last_seq_flush,
-+					 lockdep_is_held(&vm->eviction_lock));
-+	dma_fence_chain_init(chain, prev, dma_fence_get(fence), vm->tlb_seq);
-+	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
-+
-+	/* Unlink chain nodes which have already signaled and drop initial ref */
-+	dma_fence_put(dma_fence_chain_walk(&chain->base));
-+
-+	/* Prepare a TLB flush fence to be attached to PTs */
-+	/* The check for need_tlb_fence should be dropped once we
-+	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
-+	 */
-+	if (!params->unlocked && vm->need_tlb_fence) {
-+		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
-+					   &vm->last_tlb_inv);
-+
-+		/* Makes sure no PD/PT is freed before the flush */
-+		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
-+				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
-+	}
-+}
-+
-+/**
-  * amdgpu_vm_update_pdes - make sure that all directories are valid
-  *
-  * @adev: amdgpu_device pointer
-@@ -1013,6 +1067,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_
- {
- 	struct amdgpu_vm_update_params params;
- 	struct amdgpu_vm_bo_base *entry, *tmp;
-+	struct dma_fence_chain *chain;
- 	bool flush_tlb_needed = false;
- 	int r, idx;
- 
-@@ -1024,11 +1079,23 @@ int amdgpu_vm_update_pdes(struct amdgpu_
- 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
- 		return -ENODEV;
- 
-+	chain = dma_fence_chain_alloc();
-+	if (!chain) {
-+		r = -ENOMEM;
-+		goto error_dev_exit;
-+	}
-+
- 	memset(&params, 0, sizeof(params));
- 	params.adev = adev;
- 	params.vm = vm;
- 	params.immediate = immediate;
- 
-+	amdgpu_vm_eviction_lock(vm);
-+	if (vm->evicting) {
-+		r = -EBUSY;
-+		goto error;
-+	}
-+
- 	r = vm->update_funcs->prepare(&params, NULL,
- 				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
- 	if (r)
-@@ -1047,75 +1114,25 @@ int amdgpu_vm_update_pdes(struct amdgpu_
- 	if (r)
- 		goto error;
- 
--	if (flush_tlb_needed)
--		atomic64_inc(&vm->tlb_seq);
-+	if (flush_tlb_needed) {
-+		amdgpu_vm_tlb_flush(&params, chain, vm->last_update);
-+		chain = NULL;
-+	}
- 
- 	list_for_each_entry_safe(entry, tmp, &vm->kernel.needs_update,
- 				 vm_status)
- 		amdgpu_vm_bo_idle(entry);
- 
- error:
-+	dma_fence_chain_free(chain);
-+	amdgpu_vm_eviction_unlock(vm);
-+
-+error_dev_exit:
- 	drm_dev_exit(idx);
- 	return r;
- }
- 
- /**
-- * amdgpu_vm_tlb_seq_cb - make sure to increment tlb sequence
-- * @fence: unused
-- * @cb: the callback structure
-- *
-- * Increments the tlb sequence to make sure that future CS execute a VM flush.
-- */
--static void amdgpu_vm_tlb_seq_cb(struct dma_fence *fence,
--				 struct dma_fence_cb *cb)
--{
--	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
--
--	tlb_cb = container_of(cb, typeof(*tlb_cb), cb);
--	atomic64_inc(&tlb_cb->vm->tlb_seq);
--	kfree(tlb_cb);
--}
--
--/**
-- * amdgpu_vm_tlb_flush - prepare TLB flush
-- *
-- * @params: parameters for update
-- * @fence: input fence to sync TLB flush with
-- * @tlb_cb: the callback structure
-- *
-- * Increments the tlb sequence to make sure that future CS execute a VM flush.
-- */
--static void
--amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
--		    struct dma_fence *fence,
--		    struct amdgpu_vm_tlb_seq_struct *tlb_cb)
--{
--	struct amdgpu_vm *vm = params->vm;
--
--	tlb_cb->vm = vm;
--	if (fence && !dma_fence_add_callback(fence, &tlb_cb->cb,
--					     amdgpu_vm_tlb_seq_cb)) {
--		dma_fence_put(vm->last_seq_flush);
--		vm->last_seq_flush = dma_fence_get(fence);
--	} else {
--		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
--	}
--
--	/* Prepare a TLB flush fence to be attached to PTs */
--	/* The check for need_tlb_fence should be dropped once we
--	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
--	 */
--	if (!params->unlocked && vm->need_tlb_fence) {
--		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
--					   &vm->last_tlb_inv);
--
--		/* Makes sure no PD/PT is freed before the flush */
--		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
--				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
--	}
--}
--
--/**
-  * amdgpu_vm_update_range - update a range in the vm page table
-  *
-  * @adev: amdgpu_device pointer to use for commands
-@@ -1147,16 +1164,16 @@ int amdgpu_vm_update_range(struct amdgpu
- 			   struct ttm_resource *res, dma_addr_t *pages_addr,
- 			   struct dma_fence **fence)
- {
--	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
- 	struct amdgpu_vm_update_params params;
- 	struct amdgpu_res_cursor cursor;
-+	struct dma_fence_chain *chain;
- 	int r, idx;
- 
- 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
- 		return -ENODEV;
- 
--	tlb_cb = kmalloc_obj(*tlb_cb);
--	if (!tlb_cb) {
-+	chain = dma_fence_chain_alloc();
-+	if (!chain) {
- 		drm_dev_exit(idx);
- 		return -ENOMEM;
- 	}
-@@ -1260,14 +1277,14 @@ int amdgpu_vm_update_range(struct amdgpu
- 		goto error_free;
- 
- 	if (params.needs_flush) {
--		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
--		tlb_cb = NULL;
-+		amdgpu_vm_tlb_flush(&params, chain, *fence);
-+		chain = NULL;
- 	}
- 
- 	amdgpu_vm_pt_free_list(adev, &params);
- 
- error_free:
--	kfree(tlb_cb);
-+	dma_fence_chain_free(chain);
- 	amdgpu_vm_eviction_unlock(vm);
- 	drm_dev_exit(idx);
- 	return r;
-@@ -2789,7 +2806,6 @@ void amdgpu_vm_fini(struct amdgpu_device
- 	struct amdgpu_bo_va_mapping *mapping, *tmp;
- 	bool prt_fini_needed = !!adev->gmc.gmc_funcs->set_prt;
- 	struct amdgpu_bo *root;
--	unsigned long flags;
- 	int i;
- 
- 	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
-@@ -2798,10 +2814,6 @@ void amdgpu_vm_fini(struct amdgpu_device
- 	amdgpu_bo_reserve(root, true);
- 	dma_fence_wait(vm->last_unlocked, false);
- 	dma_fence_put(vm->last_unlocked);
--	dma_fence_wait(vm->last_seq_flush, false);
--	/* Make sure that all fence callbacks have completed */
--	dma_fence_lock_irqsave(vm->last_seq_flush, flags);
--	dma_fence_unlock_irqrestore(vm->last_seq_flush, flags);
- 	dma_fence_put(vm->last_seq_flush);
- 	dma_fence_put(vm->last_tlb_inv);
- 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
-@@ -402,8 +402,8 @@ struct amdgpu_vm {
- 	struct drm_sched_entity	delayed;
- 
- 	/* Last TLB seq/fence */
--	atomic64_t		tlb_seq;
--	struct dma_fence	*last_seq_flush;
-+	u64			tlb_seq;
-+	struct dma_fence __rcu	*last_seq_flush;
- 	atomic64_t		kfd_last_flushed_seq;
- 	uint64_t		tlb_fence_context;
- 	struct dma_fence	*last_tlb_inv;
-@@ -625,33 +625,6 @@ int amdgpu_vm_pt_map_tables(struct amdgp
- 
- bool amdgpu_vm_is_bo_always_valid(struct amdgpu_vm *vm, struct amdgpu_bo *bo);
- 
--/**
-- * amdgpu_vm_tlb_seq - return tlb flush sequence number
-- * @vm: the amdgpu_vm structure to query
-- *
-- * Returns the tlb flush sequence number which indicates that the VM TLBs needs
-- * to be invalidated whenever the sequence number change.
-- */
--static inline uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
--{
--	unsigned long flags;
--	spinlock_t *lock;
--
--	/*
--	 * Workaround to stop racing between the fence signaling and handling
--	 * the cb. The lock is static after initially setting it up, just make
--	 * sure that the dma_fence structure isn't freed up.
--	 */
--	rcu_read_lock();
--	lock = dma_fence_spinlock(vm->last_seq_flush);
--	rcu_read_unlock();
--
--	spin_lock_irqsave(lock, flags);
--	spin_unlock_irqrestore(lock, flags);
--
--	return atomic64_read(&vm->tlb_seq);
--}
--
- /*
-  * vm eviction_lock can be taken in MMU notifiers. Make sure no reclaim-FS
-  * happens while holding this lock anywhere to prevent deadlocks when
-@@ -683,6 +656,7 @@ void amdgpu_vm_update_fault_cache(struct
- 				  uint64_t addr,
- 				  uint32_t status,
- 				  unsigned int vmhub);
-+uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm);
- void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
- 				struct amdgpu_vm *vm,
- 				struct dma_fence *dep,
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-@@ -121,8 +121,10 @@ static int amdgpu_vm_cpu_commit(struct a
- {
- 	struct amdgpu_device *adev = p->adev;
- 
--	if (p->needs_flush)
--		atomic64_inc(&p->vm->tlb_seq);
-+	if (fence) {
-+		dma_fence_put(*fence);
-+		*fence = dma_fence_get_stub();
-+	}
- 
- 	mb();
- 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-@@ -116,9 +116,6 @@ static int amdgpu_vm_sdma_commit(struct
- 	WARN_ON(ib->length_dw == 0);
- 	amdgpu_ring_pad_ib(ring, ib);
- 
--	if (p->needs_flush)
--		atomic64_inc(&p->vm->tlb_seq);
--
- 	WARN_ON(ib->length_dw > p->num_dw_left);
- 	f = amdgpu_job_submit(p->job);
- 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
-@@ -112,7 +112,7 @@ void amdgpu_vm_tlb_fence_create(struct a
- 	spin_lock_init(&f->lock);
- 
- 	dma_fence_init64(&f->base, &amdgpu_tlb_fence_ops, &f->lock,
--			 vm->tlb_fence_context, atomic64_read(&vm->tlb_seq));
-+			 vm->tlb_fence_context, vm->tlb_seq);
- 
- 	/* TODO: We probably need a separate wq here */
- 	dma_fence_get(&f->base);
+ void intel_init_quirks(struct intel_display *display);
 
 
