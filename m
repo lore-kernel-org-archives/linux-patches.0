@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443590;
-	b=cdwxAILQUGyQqLnti7PT9N/GxRAbroK6y9Zywwuq+5LuhXYFrsp24rqCFNyUAt34y5dU
-	 zIujIOJq6Nah5QQru3snphz2EvrH3tyX6Yj0cBuBvOPH9QMFVpRM47fKRWe2VYrUoAfm4
-	 9sOphysgiw+3fp1W9BYwoqnzR5e7+6iylL5vppDuKGzPTxf4XqPzWJcPMIlywxLPS/j2m
-	 ccKXm/Jc51sigiQY81fOVR/TdnzaYKZt13cYjTtbrJHtwy+kkUb2GtIUNIaNyR5UKxKv5
-	 8GIOcX2u6daQ+SdlzXpZKIjwScwKV9KfCac+hZaIVV/KP2QWH1L2FE5Df2lguaJuwFw==
+	t=1797443593;
+	b=hczaO3oPDcFcNemmskEF/y/y1w3orjpc+55pv45rqPLMYKkabctl9e3GHExnVGuF0FIf
+	 2x3THd/O01qbQYxP3Cny97nMgRpsFM+KybPzdtIHFtCF9il6bVyXx5CQBD4ulU62urJu5
+	 uua/Qhce8Y+AiEyTsSwjjSKXo8fEFy08ZoqGgME/u8b3OAXY6/ZSiDlc+CDTz1IjDYGIU
+	 1XU9XG2Kq27iYWUrT20ZG/lFFyEEzdABgy/WiRMyNzuLIpBI5CPTQQ+fnHFb7tulQc7lK
+	 Z7c4M9fYkQqNHm2jmOHeSZwXfJP7GkKbgW73oKcoNuyJixNTzh5LnSffKBhv4z61JRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rph3H+ImbMys8wkLPxO76Hq5JSaothWpSPjgPd9DxKE=;
-	b=YWrJB6++S01hv4+85siYfSNjDmBwVL4yI+TZcE+pdYEVfa9p29exT/QMKMH09vwYho4G
-	 dzgpgL6Wa6tO9QRdvqKhIsvaNjsL1uHoU36wjBEmjda16x5UNlgpB98LVjYbyCG+zCZ5n
-	 F2U0+vvzGZLRMv/qQBqiVlnMsy6mcjoF2hS5o28EiKKwTN7b2UAJzW5zAJGdFv8IQ8U33
-	 mI1uKpC/GTY9JXlpegZnpC+z1v40L86chZezUevTs+ZHcfx9N54ocG8os8aLR8seN5r8R
-	 oF722DsY39qA5mXlIK29zDH2kei88bsY9iZSoin2tJbwIddDCj+giWO1iGLqn6yCxKQ==
+	bh=bDDEI60vBoyKo9syfTa3mnlI5S6yX91FVOEkvpZ4Alw=;
+	b=oUSlcqiYYMEH7aqrU9SqTYoevN2JoEpAuLChBk9dvydZ0iZAccN/Lsc/Ng/gMnSN/7Xk
+	 4CnWNZ620jP3j+SoYjxu42fFUM4jmnElLHoUMGj09HVGehIeeDoabNtmEqgXd0+g3UsIM
+	 QRWa35k8Zc+4lWelbx4+clHk6Dd1P7kqSjs4uwm4bDGJmTXHsN8l23NoS6K6EiiSWWvWN
+	 cCkVlM6PDns8nyQU2lRnaU++DVSB2VJ9suvYyEbHZvWzEJweEN5KBe7O/tdbSF/uEfm9Q
+	 u9EhaOySsFT3JdH7MEFUxB6gCq2ie/G1CSB0Z7I7+yTRqK7MQ6GSg2gvoBSVl1SRdZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEgp7T9B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHFWZboz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F36606A32C;
-	Wed, 16 Dec 2026 17:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A338D606A321;
+	Wed, 16 Dec 2026 17:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEgp7T9B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC6D1F00936;
-	Wed, 16 Dec 2026 17:53:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHFWZboz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1001F00936;
+	Wed, 16 Dec 2026 17:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443590;
-	bh=rph3H+ImbMys8wkLPxO76Hq5JSaothWpSPjgPd9DxKE=;
+	s=korg; t=1797443593;
+	bh=bDDEI60vBoyKo9syfTa3mnlI5S6yX91FVOEkvpZ4Alw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oEgp7T9BjPwlWo8Mvz4Hy6f9w1tbUe0ycVOc5AEytNZzu9gjEKjDvuDlXSIYbdhYW
-	 qdiDPaXcW2oQHpux0/pL1vX14IZJ9zLr8cXalKwTS9eEPVJGQFUy727VzxXFxA/ytQ
-	 JEZQoPMVLZqLXcw6QW9vL8i0KPJftSjC7UKbSYsI=
+	b=LHFWZbozLhI81TzWFRuKa0pU2ymSI+0zfM/AjzBHQM+m2GFzXsjPpU7Ihp/0bXmwJ
+	 XbU9gHBbUxNEo5TKEdKT/QfwaV/kTSzUiBdZkjy6JJRT0pLuQqxjEIeJwmjflVrXFQ
+	 ht+a4BSfENauJZdngiU9XfIfK1XRAJA0uD+7QbrQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	Matthew Auld <matthew.william.auld@gmail.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH 6.6 439/631] drm/i915: Reject relocation writes to RO userptr
-Date: Wed, 16 Dec 2026 15:50:15 +0100
-Message-ID: <20261216145305.660903451@linuxfoundation.org>
+	Ben Grisdale <bengris32@protonmail.ch>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Subject: [PATCH 6.6 440/631] drm/mediatek: dsi: Fix handling of long packet reads
+Date: Wed, 16 Dec 2026 15:50:16 +0100
+Message-ID: <20261216145305.685949590@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,51 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-commit 236c9d89ca546c554ba19ee5b2caa66ec236b0b1 upstream.
+commit cabef82ea8fe03327c35590c2e55625e2874720f upstream.
 
-Read-only userptr BOs shouldn't be allowed to have relocation
-addresses written back to them. Enforce that.
+mtk_dsi_host_transfer() decides where the payload starts in the
+received data based on the byte count returned by mtk_dsi_recv_cnt(),
+treating anything longer than 2 bytes as a long packet.
 
-The relocation slow path where this could have happened has been
-in place, reverted and then re-introduced. GPU relocations path
-protected against this via ppGTT flags was also reverted at point.
+This breaks long read responses with a 1 or 2 byte payload: they are
+treated as short packets, so the word count from the packet header is
+copied into rx_buf instead of the payload.
 
-There's no legimate use-case for this, so instead of trying to track
-which kernel versions were impacted and which not, just outright
-reject with EFAULT on all kernels with RO userptr support.
+Fix this by checking the packet's data type instead of inferring it
+from the length.
 
-Reported-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Fixes: 0b100760e3e8 ("drm/i915/userptr: Enable read-only support on gen8+")
-Cc: <stable@vger.kernel.org> # v4.19+
-Cc: Matthew Auld <matthew.william.auld@gmail.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Tvrtko Ursulin <tursulin@ursulin.net>
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Tested-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Link: https://patch.msgid.link/20261126094444.52858-1-joonas.lahtinen@linux.intel.com
-(cherry picked from commit 52d8717d2afd46db583674b1743797f9ddfc5e95)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261105-mtk-dsi-long-read-v1-1-0b6d9b67c011@protonmail.ch/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/mediatek/mtk_dsi.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-@@ -510,6 +510,10 @@ eb_validate_vma(struct i915_execbuffer *
- 	if (unlikely(entry->flags & eb->invalid_flags))
- 		return -EINVAL;
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -153,6 +153,10 @@
+ 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
+ 	(type == MIPI_DSI_DCS_READ))
  
-+	if (unlikely(i915_gem_object_is_readonly(vma->obj) &&
-+		     entry->relocation_count))
-+		return -EFAULT;
++#define MTK_DSI_IS_LONG_RESP(type) \
++	(((type) == MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE) || \
++	((type) == MIPI_DSI_RX_DCS_LONG_READ_RESPONSE))
 +
- 	if (unlikely(entry->alignment &&
- 		     !is_power_of_2_u64(entry->alignment)))
- 		return -EINVAL;
+ struct mtk_phy_timing {
+ 	u32 lpx;
+ 	u32 da_hs_prepare;
+@@ -1055,7 +1059,7 @@ static ssize_t mtk_dsi_host_transfer(str
+ 
+ 	recv_cnt = mtk_dsi_recv_cnt(read_data[0], read_data);
+ 
+-	if (recv_cnt > 2)
++	if (MTK_DSI_IS_LONG_RESP(read_data[0]))
+ 		src_addr = &read_data[4];
+ 	else
+ 		src_addr = &read_data[1];
 
 
