@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433218;
-	b=vGsVIdCYNEYN0Ou9ePTCbWB27nk2kLJa04nNwaw1P+B/6D/IbVNpv9WsvpMkFUpMAD5v
-	 eJDXagUP03GRNIRIaNtxV+mbmP537c31ysUiPUxVyOKzj1uvJcSSIl/UB32YmgR3vz5aZ
-	 nFEvuMTETpfmLXSEFP6w1ssMqQOsiDjj9xM+3FJ9DnhvTRd1vPOvff/NpMamcXm8+bJTC
-	 eA8v1rN8x06LUq6barynAcojbMCTS102Ut9XWyNjiEaVyuvbhVVfJF1c9mO7TS/1UmnR0
-	 UmOqg1/ZBfTPZ6X4KodGMPNAgHd3Cee0eMO+IUzGAYyY4Hh5rCzmyWpmFv7XICN8/qA==
+	t=1797433220;
+	b=M9wlTt16HcFR5/D1x3gZiViv9jgxP4B2eP+UTvNEqOYS7qStUjIIlju1XiXNUhMxp/57
+	 qL+BrTNgAoNuxjg0zk2Snj17zYHvTwhemhRYXl3pOKmgITuwEKaaDSzkPgoiT+jAVar5S
+	 21Mm8fq5+ATkrXrli2wGgpTHidz8AbR0fxp/eT8pW1fp9WnF+mMZt9Z3uQ8ETmF0p9aj3
+	 SkULgZbzgOvT4Wn7OV61MQya82mTu86WayVd2RuB12ydj4kXTI2XHB3LXJJ/Pf9704RXw
+	 e9d2Z3dCGIvT3orHwebN/T8/AXfmYvjtXCMmCRV1ZvdyfTTMJVrbFg9NU9BrKb2jTJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1ceH6y//sMkfhwrsPOSGEn4hWuXcZUyj3BtT615WHTo=;
-	b=r8M1BqZ+IIT3iHjDWkM4M3DjtJLF1b2EHQkIee+Y76xleh4pEnbaZfbAQQVyLn9omDyI
-	 ZIurbgOPg9o/v/04/VSwSTM1zOAQanNE5bqm5+0qMqsgyulxSl3cHVmmYCgmqnsW+sBDP
-	 pJC23xIrz+md1ZbkbbH0M3VhyHAV8kpM8AxRn4TIRvQRXWFLQOstYsvxRnXPkRXab3Vq1
-	 SzA4Cxkm0iaku3ecQ/fo159APrJ7JGJ65TrllIEaDSShAc8RMf5l7Vdt9S66Lo91dVZFm
-	 TsnAmJbxZuBfgibCuKw4XtpcVjZzqLqWw8Y3zlFbqAhuG8xC9HthfxPTkruPgGu+sQA==
+	bh=2RqlvEFR3QALgQkNYo8TRtHheS+OE34o0jGWrK7TPRA=;
+	b=fHzP+HOFGxo5YDp35zeoqvPJtyLwvx1pnzJC2FeLSgFCxNj6wIY+8A3NSd9AzSn9VE3W
+	 XktOaHMmtHbIM+1AvNdF8Bm65ZNDBXp8xb4T5KmG+tL22xURDDWkpN/TsZunQLLyVxefi
+	 SFo990i4ad/ycoEnXwA2WRMFySzdYItU0cc6wCREGc9e+CVFJ4k/6Ix7mjBN7N5aW8lyN
+	 0UfHCh5UsI3M0aLwKMfee2dIXv0n4W9Ywdndagz0KKTYmxSZ152XJSAyn9x/RY5VHKxtp
+	 ajHU3DVTwS5UdxCYYts/sEcW334q6juvmaxx6iYNwq0Jp4XimFZOiJm5ahTZq4Ux8GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lmy04le+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FVunMdaO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31978606A321;
-	Wed, 16 Dec 2026 15:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BA8606A326;
+	Wed, 16 Dec 2026 15:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lmy04le+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45CD61F01577;
-	Wed, 16 Dec 2026 15:00:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FVunMdaO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2AA1F01568;
+	Wed, 16 Dec 2026 15:00:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433217;
-	bh=1ceH6y//sMkfhwrsPOSGEn4hWuXcZUyj3BtT615WHTo=;
+	s=korg; t=1797433220;
+	bh=2RqlvEFR3QALgQkNYo8TRtHheS+OE34o0jGWrK7TPRA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lmy04le+oWyb5NsIkkJlBzC8PzINjm/zXzoOL8mUvL901PuunyK4cfoCxJDY/x2Ul
-	 fZZoif5t6ts7sghRBI0ouE68UdfvBolxkhLD7izrA4o0Wb+lXCo4tdYl/X7UT0elIC
-	 SEaakRKj7/InXIC7zglByrjLm7UkLx3+eQj54vgU=
+	b=FVunMdaOcsDLlirUGkimZR/osYV+FW/p4VtCiSdO9DomfrmfymITN1o/oEobMYP98
+	 df99BiHEGduI5k1NW7J4oXlmXqTmlmPs5bmPu05f1S/81PtDVc5i55hh0sNeYkDSUB
+	 eUggNUagysqt5wu8D2nRFwgnKIKw7XDfqTV5cxyk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Rongguang Wei <weirongguang@kylinos.cn>,
+	Daniel Machon <daniel.machon@microchip.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0127/1124] tun: keep the socket filter on the device
-Date: Wed, 16 Dec 2026 15:37:48 +0100
-Message-ID: <20261216145345.782118551@linuxfoundation.org>
+Subject: [PATCH 7.3 0128/1124] net: sparx5/lan969x: dont report host FDB entries to the bridge
+Date: Wed, 16 Dec 2026 15:37:49 +0100
+Message-ID: <20261216145345.805647879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,264 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rongguang Wei <weirongguang@kylinos.cn>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 615814dda4752c03c7b5d1a942e6051c9d1ce97a ]
+[ Upstream commit 8a1263432522e04e3e56b2af6925cae8ab271566 ]
 
-TUNATTACHFILTER copies only the sock_fprog header, so tun->fprog.filter
-stays a pointer into the address space of the process that issued the
-ioctl, and tun_attach() reads it again whenever a queue is attached later.
-That is not limited to persistent devices: the re-attach block is gated on
-tun->filter_attached, which TUNATTACHFILTER sets on any TAP, and
-tun_set_queue() always passes skip_filter == false, so adding a queue to a
-multiqueue TAP and every TUNSETQUEUE with IFF_ATTACH_QUEUE get there too.
+Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
+managing fdb entries"), the driver handles the FDB events of every
+netdev in the system. The entries of a netdev that is not a sparx5 port
+are trapped to the CPU as host entries, and, like port entries,
+reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
+netdev.
 
-When the read succeeds, tun_attach() returns early and leaves the queue
-unpublished, so the ioctl reports success for a queue that was never
-attached. When the read fails, the inverted check swallows the error and
-the queue is attached without a filter. On a detached tfile the error
-survives, so the ioctl reports failure for a queue that was attached.
+For a foreign bridge port, such as a veth or tap in the offloaded
+bridge, or a port of an unrelated software bridge, the report makes the
+bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
+maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
+instead. The bridge does not age extern_learn entries, and the driver
+never deletes them, so the learned entries of software bridges
+accumulate, and `bridge fdb show` lists them as offloaded, although they
+are bridged in software.
 
-Keep the program on the device instead: TUNATTACHFILTER builds it once with
-bpf_prog_create_from_user() and stores it in tun->cbpf_prog, and
-tun_net_xmit() runs it from there. A per-queue flag records whether the
-queue was attached with IFF_NOFILTER, so a queue attached later does not
-depend on the caller's buffer at all.
+Only report the entries of sparx5 ports. Host entries are trapped to
+the CPU and forwarded by the software bridge, so they are not
+offloaded.
 
-The program now runs with bpf_prog_run_clear_cb() and pskb_trim() instead
-of sk_filter_trim_cap(), which also drops pfmemalloc skbs, runs the cgroup
-ingress hook and security_sock_rcv_skb(), runs the program with skb->sk set
-and saves and restores skb->cb. Those belong to the socket receive path
-that TUNATTACHFILTER used as an implementation detail; the tun eBPF filters
-already run with the cb cleared. TUNATTACHFILTER is also no longer limited
-by net.core.optmem_max, because bpf_prog_create_from_user() charges the
-program to the memory cgroup.
+The issue was found by Sashiko while preparing LAG support for sparx5
+and lan969x. It was reproduced on a lan9698 EV board with a static entry
+on a veth in a software bridge, which `bridge fdb show` then lists as
+"vlan 1 extern_learn offload":
 
-The inverted check was discovered by manual code inspection first.
+  ip link add br1 type bridge
+  ip link add veth0 type veth peer name veth1
+  ip link set veth0 master br1
+  ip link set br1 up
+  ip link set veth0 up
+  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
+  bridge fdb show dev veth0
 
-Fixes: 54f968d6efdb ("tuntap: move socket to tun_file")
-Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Signed-off-by: Rongguang Wei <weirongguang@kylinos.cn>
-Link: https://patch.msgid.link/20261202072158.115822-2-clementwei90@163.com
+An entry the bridge learns on the veth is listed the same way.
+
+Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 93 ++++++++++++++++++++++-------------------------
- 1 file changed, 43 insertions(+), 50 deletions(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index 30d5dc4c15671..fc2f0d56bb921 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -136,6 +136,7 @@ struct tun_file {
- 	struct fasync_struct *fasync;
- 	/* only used for fasnyc */
- 	unsigned int flags;
-+	bool nofilter;			/* attached with IFF_NOFILTER */
- 	union {
- 		u16 queue_index;
- 		unsigned int ifindex;
-@@ -177,8 +178,8 @@ struct tun_prog {
- };
- 
- /* Since the socket were moved to tun_file, to preserve the behavior of persist
-- * device, socket filter, sndbuf and vnet header size were restore when the
-- * file were attached to a persist device.
-+ * device, sndbuf and vnet header size were restore when the file were attached
-+ * to a persist device.
-  */
- struct tun_struct {
- 	struct tun_file __rcu	*tfiles[MAX_TAP_QUEUES];
-@@ -197,9 +198,7 @@ struct tun_struct {
- 	int			vnet_hdr_sz;
- 	int			sndbuf;
- 	struct tap_filter	txflt;
--	struct sock_fprog	fprog;
--	/* protected by rtnl lock */
--	bool			filter_attached;
-+	struct sock_fprog	fprog;		/* header, for TUNGETFILTER */
- 	u32			msg_enable;
- 	spinlock_t lock;
- 	struct hlist_head flows[TUN_NUM_FLOW_ENTRIES];
-@@ -214,6 +213,7 @@ struct tun_struct {
- 	struct bpf_prog __rcu *xdp_prog;
- 	struct tun_prog __rcu *steering_prog;
- 	struct tun_prog __rcu *filter_prog;
-+	struct tun_prog __rcu *cbpf_prog;	/* from TUNATTACHFILTER */
- 	struct ethtool_link_ksettings link_ksettings;
- 	/* init args */
- 	struct file *file;
-@@ -743,7 +743,7 @@ static void tun_force_wake_queue(struct tun_struct *tun,
- }
- 
- static int tun_attach(struct tun_struct *tun, struct file *file,
--		      bool skip_filter, bool napi, bool napi_frags,
-+		      bool nofilter, bool napi, bool napi_frags,
- 		      bool publish_tun)
- {
- 	struct tun_file *tfile = file->private_data;
-@@ -769,15 +769,6 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
- 
- 	err = 0;
- 
--	/* Re-attach the filter to persist device */
--	if (!skip_filter && (tun->filter_attached == true)) {
--		lock_sock(tfile->socket.sk);
--		err = sk_attach_filter(&tun->fprog, tfile->socket.sk);
--		release_sock(tfile->socket.sk);
--		if (!err)
--			goto out;
--	}
--
- 	if (!tfile->detached &&
- 	    ptr_ring_resize(&tfile->tx_ring, dev->tx_queue_len,
- 			    GFP_KERNEL, tun_ptr_free)) {
-@@ -831,6 +822,7 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
- 	 * initialized tfile; otherwise we risk using half-initialized
- 	 * object.
- 	 */
-+	WRITE_ONCE(tfile->nofilter, nofilter);
- 	if (publish_tun)
- 		rcu_assign_pointer(tfile->tun, tun);
- 	rcu_assign_pointer(tun->tfiles[tun->numqueues], tfile);
-@@ -1083,6 +1075,7 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
- 	int txq = skb->queue_mapping;
- 	struct netdev_queue *queue;
- 	struct tun_file *tfile;
-+	struct tun_prog *prog;
- 	int len = skb->len;
- 	int ret;
- 
-@@ -1108,10 +1101,20 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
- 		goto drop;
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+index 2bf9c5f64151c..64e954d5597d1 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+@@ -328,8 +328,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	/* New entry? */
+ 	if (mact_entry->flags == 0) {
+ 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
+-		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
+-					  dev, true);
++		/* Host entries are bridged in software, don't report them */
++		if (sparx5_netdevice_check(dev))
++			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
++						  addr, vid, dev, true);
  	}
  
--	if (tfile->socket.sk->sk_filter) {
--		drop_reason = sk_filter_reason(tfile->socket.sk, skb);
--		if (drop_reason)
-+	/* Classic filter set with TUNATTACHFILTER.  A queue attached with
-+	 * IFF_NOFILTER does not run it.
-+	 */
-+	prog = rcu_dereference(tun->cbpf_prog);
-+	if (prog && !READ_ONCE(tfile->nofilter)) {
-+		/* A filter returning 0 drops the packet, any other value is
-+		 * the length to keep.  pskb_trim() does nothing when that
-+		 * length is larger than the skb.
-+		 */
-+		len = bpf_prog_run_clear_cb(prog->prog, skb);
-+		if (!len || pskb_trim(skb, len)) {
-+			drop_reason = SKB_DROP_REASON_SOCKET_FILTER;
- 			goto drop;
-+		}
- 	}
- 
- 	len = run_ebpf_filter(tun, skb, len);
-@@ -2447,6 +2450,7 @@ static void tun_free_netdev(struct net_device *dev)
- 	security_tun_dev_free_security(tun->security);
- 	__tun_set_ebpf(tun, &tun->steering_prog, NULL);
- 	__tun_set_ebpf(tun, &tun->filter_prog, NULL);
-+	__tun_set_ebpf(tun, &tun->cbpf_prog, NULL);
- }
- 
- static void tun_setup(struct net_device *dev)
-@@ -3016,7 +3020,6 @@ static int tun_set_iff(struct net *net, struct file *file, struct ifreq *ifr)
- 		tun->vnet_hdr_sz = sizeof(struct virtio_net_hdr);
- 
- 		tun->align = NET_SKB_PAD;
--		tun->filter_attached = false;
- 		tun->sndbuf = tfile->socket.sk->sk_sndbuf;
- 		tun->rx_batched = 0;
- 		RCU_INIT_POINTER(tun->steering_prog, NULL);
-@@ -3120,39 +3123,34 @@ static int set_offload(struct tun_struct *tun, unsigned long arg)
- 	return 0;
- }
- 
--static void tun_detach_filter(struct tun_struct *tun, int n)
-+static int tun_attach_filter(struct tun_struct *tun, void __user *data)
- {
--	int i;
-+	struct sock_fprog fprog;
- 	struct tun_file *tfile;
-+	struct bpf_prog *prog;
-+	int i, ret;
- 
--	for (i = 0; i < n; i++) {
--		tfile = rtnl_dereference(tun->tfiles[i]);
--		lock_sock(tfile->socket.sk);
--		sk_detach_filter(tfile->socket.sk);
--		release_sock(tfile->socket.sk);
--	}
-+	if (copy_from_user(&fprog, data, sizeof(fprog)))
-+		return -EFAULT;
- 
--	tun->filter_attached = false;
--}
-+	ret = bpf_prog_create_from_user(&prog, &fprog, NULL, false);
-+	if (ret)
-+		return ret;
- 
--static int tun_attach_filter(struct tun_struct *tun)
--{
--	int i, ret = 0;
--	struct tun_file *tfile;
-+	ret = __tun_set_ebpf(tun, &tun->cbpf_prog, prog);
-+	if (ret) {
-+		bpf_prog_destroy(prog);
-+		return ret;
-+	}
- 
- 	for (i = 0; i < tun->numqueues; i++) {
- 		tfile = rtnl_dereference(tun->tfiles[i]);
--		lock_sock(tfile->socket.sk);
--		ret = sk_attach_filter(&tun->fprog, tfile->socket.sk);
--		release_sock(tfile->socket.sk);
--		if (ret) {
--			tun_detach_filter(tun, i);
--			return ret;
--		}
-+		WRITE_ONCE(tfile->nofilter, false);
- 	}
- 
--	tun->filter_attached = true;
--	return ret;
-+	/* Only TUNGETFILTER reads it */
-+	tun->fprog = fprog;
-+	return 0;
- }
- 
- static void tun_set_sndbuf(struct tun_struct *tun)
-@@ -3348,7 +3346,7 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 
- 		if (tfile->detached)
- 			ifr.ifr_flags |= IFF_DETACH_QUEUE;
--		if (!tfile->socket.sk->sk_filter)
-+		if (tfile->nofilter || !rcu_access_pointer(tun->cbpf_prog))
- 			ifr.ifr_flags |= IFF_NOFILTER;
- 
- 		if (copy_to_user(argp, &ifr, ifreq_len))
-@@ -3502,11 +3500,7 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 		ret = -EINVAL;
- 		if ((tun->flags & TUN_TYPE_MASK) != IFF_TAP)
- 			break;
--		ret = -EFAULT;
--		if (copy_from_user(&tun->fprog, argp, sizeof(tun->fprog)))
--			break;
--
--		ret = tun_attach_filter(tun);
-+		ret = tun_attach_filter(tun, argp);
- 		break;
- 
- 	case TUNDETACHFILTER:
-@@ -3514,8 +3508,7 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 		ret = -EINVAL;
- 		if ((tun->flags & TUN_TYPE_MASK) != IFF_TAP)
- 			break;
--		ret = 0;
--		tun_detach_filter(tun, tun->numqueues);
-+		ret = __tun_set_ebpf(tun, &tun->cbpf_prog, NULL);
- 		break;
- 
- 	case TUNGETFILTER:
+ 	return ret;
 -- 
 2.53.0
 
