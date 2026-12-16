@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435039;
-	b=K29ARbpzrRAEvKBMMcA8dglH0xexHyIhhhwMNmVt3JJNRPgP77gDICzjEpHzTgGD5scN
-	 mqQQQ1q/o97+ob1UHl6GSMup1dB73m84YPRMEXA8s4crxgpOOhLwTVsorcUlAzz0KLL2H
-	 pIKrfUItN5WOKddmgCL+BHdYUXoRErajxW/NzBPvqUiARqwSANXh3AZ1dQIjnZkuWtvWL
-	 SdUcLZRkNXCBEfWPyq4KgndVejMpeTf9EWOJHfZBcbd3ZtCzwa60GrHfIfal7+41+G9Gl
-	 sOZwkYhcCWjrsL8cNqry+4BDRxhF3HhjYigFvI5iVdV3C3jXzJW3r+xUmSbAfmg10hQ==
+	t=1797435042;
+	b=vkxB4LIIqayrexSvWhOzNTuj2jqitvhb/QafG9c/Qx6krnoWmlYK3TVEnfKp/DU1cViz
+	 E96Nj3Tymq/gjgTAEXdWsgYwA/0CDbkO8LoMTtWekRACOohTBYJUNlmqSXoGSucIMclpz
+	 H8by8smdncXrpSRrQEWSeDbam/+11IOfLukoHmgajrT24S5s69f8iTzAiLDs/VE17m4Q8
+	 pPMn2TLyh2hWqbL+nOT5P9ekilTwy1onwKUEGcrujSgT3ygNmhHhernDhLUzQwgF6nicQ
+	 C80Dvxe3UGtXv2DLJxTAqgZQn4/KI2ls4CucAt/AkuzYHSOGfEaztLD/EAmDKVWl+3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435042;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7GFJL7S1qBue9Cx1tQ0Ow+W15EBf+uD63aBWzvZ44Q4=;
-	b=vqRILOvEFIg/uk1qMc1w+9pyQJuOznkZC7bTahwqTBITT4s8YaG6z0WHRNfVHWTnASCK
-	 oxrN9GeyP4O6iVcrNXkK1IOfSaLVJd8F8aLopiA+QvK0WOp8cw0+t/HX0GWTHlhR1nAWz
-	 2zYmKphEs+s54/ExH/6KmZhI+SloKE7JQY+kEY5csJ74sPZRVbYi1BzhXOTTj0Gisjh9t
-	 nsGEas0/Xqp9aRCPXylLtOndOc1wTZ+t2L96b06D2BGL6L+6GuZD8mQRzDM7bYNr+7oej
-	 rPHOD9xq3o9wPILnqogHBzSUiU1Rx4B5gqx/eMYKsTPmJu8Fkk6i3CHS0hG9yBUTwJA==
+	bh=lLcoR9JmvN6vwEBj47iDhfM13KlFn1VNMdbTLk6mYf4=;
+	b=pNVl+dm1TlwVLwnc/g/gtGyNPtE5DCkNO0FEQtREbZJ3x0cJHaeZWmNrzpTt1xE0zTBR
+	 I5ZiOk3HB+qkaQvWYHptiZbDaIjrdaNo3Ug9sqHa+CEQ3WloubqO73WMbMR534ibJuXsC
+	 WJywdQHyYNQZzt2mclMvrmagiE67zLJDOFmFej0Wcv/RCYwc8TYfqRtdmqwtvZIcVcp/x
+	 CFlq6eluMhEu9VI6Ia7n2Vg2Kf3FHVplPKeBoIzxii1T0MMJofRE5oLaBrRuJKK+mYcDy
+	 IL167eUdZ05DHUFLMO+NposOH7IG3fMm/iaqfmjjM3I4tGJpNh05oq5U/pNtLBqlHOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjyCJLkp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MtrUzoNy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15ED606A320;
-	Wed, 16 Dec 2026 15:30:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB50F606A31D;
+	Wed, 16 Dec 2026 15:30:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjyCJLkp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D4B1F01565;
-	Wed, 16 Dec 2026 15:30:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MtrUzoNy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 039BA1F0156A;
+	Wed, 16 Dec 2026 15:30:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435039;
-	bh=7GFJL7S1qBue9Cx1tQ0Ow+W15EBf+uD63aBWzvZ44Q4=;
+	s=korg; t=1797435042;
+	bh=lLcoR9JmvN6vwEBj47iDhfM13KlFn1VNMdbTLk6mYf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mjyCJLkpM7zBR1JHxz3987sXaGG/JRj/DZ18A97b8EgaOjQuYXOstoKFEZpy6eh97
-	 KeSMCy3wRiCMLIh2vzrUNmQP1lN/uvVKAuI8C65ZS30fNPSpB7JVyfC65kvAhq4dzm
-	 4y+c4F+AGkn8E1AZlweNYff4UFOVfaNC7Tb+fmws=
+	b=MtrUzoNyA364iYLETO+anWAuSYV+gy04s20U06yN+vWWMv1kAnJ6MZcSIog9x4Lny
+	 Nfibq4QYJUAKl9EzB32JwJMi9LPSyOrXR5ILK4a1U7O0OXcluS7syWRnksdzKOs3Sk
+	 8E8e2cI+U2bNRKGjQrk3y/5xrLHEH5oFwXHJ1bnY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	Yadong Qi <yadong.qi@linux.alibaba.com>,
 	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 7.3 0558/1124] arm64: mm: Dont defer the barriers when installing a fixmap entry
-Date: Wed, 16 Dec 2026 15:44:59 +0100
-Message-ID: <20261216145356.513542719@linuxfoundation.org>
+Subject: [PATCH 7.3 0559/1124] arm64: fixmap: fix missing break-before-make in __set_fixmap()
+Date: Wed, 16 Dec 2026 15:45:00 +0100
+Message-ID: <20261216145356.541647746@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,46 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fuad Tabba <fuad.tabba@linux.dev>
+From: Yadong Qi <yadong.qi@linux.alibaba.com>
 
-commit bb60ce2c3674ebdb803ff2bce0c0b6f30c80de4c upstream.
+commit 18817028301de963a3a25f6d7d652d1d3b79f570 upstream.
 
-In lazy MMU mode, __set_pte(), which __set_fixmap() uses, only queues
-its DSB and ISB, but a caller can dereference the slot as soon as
-__set_fixmap() returns. On a CPU with BBML3, runtime changes to the
-linear map are made in lazy MMU mode. With 4K pages and 39-bit VAs, for
-example, such a change can update a top-level entry, which
-set_swapper_pgd() writes through FIX_PGD. That store can fault, and the
-kernel then warns about a spurious translation fault. When kgdb stops a
-CPU in lazy MMU mode, in_interrupt() is false and its breakpoint writes
-through FIX_TEXT_POKE0 can fault the same way, and fail. The kgdb
-problem predates BBML3 support.
+__set_fixmap() installs a new PTE with __set_pte() but never invalidates
+the TLB; only the clear path calls flush_tlb_kernel_range(). The
+dsb(ishst)/isb that __set_pte() emits makes the new PTE visible to the
+table walker but does not invalidate stale TLB entries. Overwriting a
+still-valid slot therefore leaves the old translation cached and
+violates break-before-make: accesses may keep hitting the old output
+address, and changing the attributes of a cached entry can trigger TLB
+conflict aborts or CONSTRAINED UNPREDICTABLE behaviour.
 
-Emit the barriers directly in __set_fixmap().
+Two in-tree callers overwrite a valid FIX_EARLYCON_MEM_BASE slot:
 
-Fixes: 5fdd05efa1cd ("arm64/mm: Batch barriers when updating kernel mappings")
+ - earlycon: earlycon_map() maps the UART before match->setup() runs.
+   If setup fails, con->write is unset, or the DT reg-io-width is
+   unsupported, the slot stays valid but no console is registered. The
+   console_is_registered() guard only blocks successful registrations,
+   so a later attempt (e.g. a failed DT earlycon followed by earlycon=
+   on the command line) remaps the slot to a different UART.
+
+ - samsung_tty: apple_s5l_early_console_setup() overrides the
+   just-installed entry from PROT_DEVICE_nGnRE (FIXMAP_PAGE_IO) to
+   PROT_DEVICE_nGnRnE on the normal successful boot path.
+
+Both are valid-to-valid changes (different output address or memory
+type), which arm64 requires to be break-before-make.
+
+Fix this in __set_fixmap() by invalidating any existing valid mapping
+up front: clear the old PTE and flush the TLB, then install the new PTE
+only when setting. The old translation is gone before the new one is
+created, so the two can never coexist in the TLB. A first-time mapping
+(old entry invalid) skips the invalidation and pays no extra cost, and
+clearing a slot is handled by the same step.
+
+A clear (!flags) always clears and flushes, even when the PTE is already
+invalid. An invalid PTE does not imply an invalid TLB: another CPU may
+have cleared the PTE but not yet completed its TLB flush, leaving a stale
+entry cached locally. Take KVM arm64 VNCR unmap path as example: in
+this_cpu_reset_vncr_fixmap(), a CPU that loses the atomic_xchg_relaxed()
+ownership race in unmap_l1_vncr() still calls clear_fixmap() on its own
+slot. Gating that flush on pte_valid() would let vcpu_put() return while
+the winner's TLB flush is still in flight, so a vCPU from another VM
+could remap the slot with the old translation still cached. The
+unconditional flush preserves clear_fixmap()'s TLB shootdown guarantee.
+
+This belongs in the callee, as on x86: __set_fixmap() there calls
+set_pte_vaddr(), which flushes the TLB unconditionally after writing the
+PTE. x86 can flush after the write because it has no break-before-make
+requirement; arm64 must invalidate and flush before installing the new
+valid entry to avoid TLB conflict aborts.
+
+Fixes: bf4b558eba92 ("arm64: add early_ioremap support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
+Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/mm/fixmap.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ arch/arm64/mm/fixmap.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 --- a/arch/arm64/mm/fixmap.c
 +++ b/arch/arm64/mm/fixmap.c
-@@ -127,7 +127,9 @@ void __set_fixmap(enum fixed_addresses i
+@@ -126,13 +126,20 @@ void __set_fixmap(enum fixed_addresses i
+ 
  	ptep = fixmap_pte(addr);
  
++	/*
++	 * Break-before-make if the slot holds a valid mapping. Always
++	 * flush on clear since another CPU may have cleared the pte
++	 * without completing its TLBI yet.
++	 */
++	if (pte_valid(__ptep_get(ptep)) || !pgprot_val(flags)) {
++		__pte_clear(&init_mm, addr, ptep);
++		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++	}
++
  	if (pgprot_val(flags)) {
--		__set_pte(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
-+		/* The slot must be usable on return, even in lazy MMU mode. */
-+		__set_pte_nosync(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
-+		emit_pte_barriers();
- 	} else {
- 		__pte_clear(&init_mm, addr, ptep);
- 		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
+ 		/* The slot must be usable on return, even in lazy MMU mode. */
+ 		__set_pte_nosync(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
+ 		emit_pte_barriers();
+-	} else {
+-		__pte_clear(&init_mm, addr, ptep);
+-		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
+ 	}
+ }
+ 
 
 
