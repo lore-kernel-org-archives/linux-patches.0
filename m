@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443022;
-	b=2UM/wmTfa5bZAW33Asd4XbIB5FVhK4OZX+Bc1tBP5Eg/h3wuQLtbPxI+9uURdNjZLw76
-	 SpWpKwRPY2SFEmr2PT3NpJHwm9gjv++tylL6aHf4JOJQfkJkt58feLVnwUW7lZ/DpS2B/
-	 VPk5+zCnwWrcl8Nd7ANZt/8rhmwt0DJnZZgJBCKcUX+qSa0ef7Rvlm6GYSJ/qM53beVLu
-	 XfYjpcvq0o/vwceBBjiW2lIhCOvbLoihfKTWGigKN0CyYIK4ReJrqAsBO4hD31JZI1Egy
-	 bimqyV0LJiC3nu/b73B6exiUHoM2NI18MANxkaUo35TlX3no6Mv07zHjsgGgHI8xBQQ==
+	t=1797443024;
+	b=tq/lyd4Rwbmm4Fpudxg7+Z9rxRG3f6LTELfKfOHcnZIM9Poia05oFbo6w27+GF/g7mEJ
+	 GtItvN1zLdDPA+YUqivHdMDeTOMFa/Jg7QeIXPxKFsyk8V5p3bxkaBIDexeufljq2axhC
+	 glJ1vdE1XJiHYprnDPYKnR26IdFCmHWLWoLySYA7XoGmQONGaDCMgDfDVkXUU4nviUUcz
+	 oEx88VvEPyPcYdlzcIAPuZe5Rk2i3Mu4rlBpWX4hcmPda8AKxmJqX6ewEduGwA+pqE202
+	 jTIa8r5hEMmL7sZvuKRy2k4PXI8k5b+XzgOOvaOGpylZdySua5zq7VFfPhwZiiNzl3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443024;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YkOngUUt5CnrVBEXSPnRm+GHpKeIY9+T8/GuesOppOI=;
-	b=Geo14Io6iHqYVHshT1vq2K02WN9XzrjtfQJI0+gxjhD2aejSOgQ3te517srt3sx55NHH
-	 dWc9/ti+XLxCNYKN4axl0brILgYUUEGUE/8BcDXnv+UQpCBK73bsr3z3dg1ofNyuBHTGQ
-	 cWZTLuO2WLotwRMjL2e+mzO1zHEDgXs81S3MyNKvt4NhlDBucZzZdA+ve25voMzcIIxsS
-	 C5gaGTabtazOSQ1ZLBpJMl/arZJe998cXcSXqg/1rC7bpFtHFMQupp69quwExVWbFkpz8
-	 vjVW663XNmdTuqvpoqvD/2XDmNQSxBmGE9HtP6UGEsNhE4bbuLNt02mVlyeoSgBFOBA==
+	bh=SKFh0PO/YXPDpVlHgPxEXgsBsPb5iz6PcB5dytfm6Hw=;
+	b=3ouG+9jJ6CtawX46wigOYbf0DelZ/v5H6wYSZ+ZM48nkvrQSL2yxhAooGEWavYK1s6ey
+	 ytluDiI7EAzroJMXCG+fhssRxuQV1GMp0KaLp+8e9TIwXUsWhHG5DBxok212dFBBNj5yF
+	 uTOAQz6xovz9ZQnVLoCEyQdO8scIuV0MAN2g3xKL07oh2tO/NV91z1p5792kq4Vzd3qk2
+	 TZ/HDiSOgrAbcG/vms7wGOOea1NqYNGGYNCQjiBrKFKUTMcrDh1v9ZED9QS1g0oU3WkR7
+	 ZEZSN5CCNJnjzf2Z5guSKWQW4SCIQF6IYfj/nsFHOJI4n+QFBMjwl1rAoCbF4fePwbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ze2bf/Ko";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kjd73oEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F032F606A320;
-	Wed, 16 Dec 2026 17:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C43606A31D;
+	Wed, 16 Dec 2026 17:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ze2bf/Ko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D861F00936;
-	Wed, 16 Dec 2026 17:43:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kjd73oEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128CD1F00936;
+	Wed, 16 Dec 2026 17:43:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443021;
-	bh=YkOngUUt5CnrVBEXSPnRm+GHpKeIY9+T8/GuesOppOI=;
+	s=korg; t=1797443024;
+	bh=SKFh0PO/YXPDpVlHgPxEXgsBsPb5iz6PcB5dytfm6Hw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ze2bf/Ko6qlU8/x5TbhgLkwUlNshPNaoi9UoTInhRsuv/uKbWPpsYMyLy9R4b1/Cs
-	 tBof/WC5w0ZCb6k+/+nS0fdyIpY+KUTXNiUQQPlRYYuS7kN6GXw+UgvlkaHEL07Xij
-	 i/lGDnPu5vbZrCaQ0uTZU24TPpQuiM06tEQAtwlQ=
+	b=Kjd73oEAA8uTzRi3jU4ZIOLvQARlSC0NDljz3zygzH7p5Jc/2ZDYp5U/FSlG+n5k/
+	 2lHCKx9PpzybxEEuP2hM8CZklGZyarlsSX6fQEDuqbmqz9Khpp9PWMeRS1mPZcSXNY
+	 /3vZJ3xkOZ77qtdwWRepptynYh3V4fDFMLb6OQtU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
-	Takashi Iwai <tiwai@suse.de>,
+	Bo Cao <treebacker@foxmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 206/631] ALSA: usx2y: Account for every period a URB completes
-Date: Wed, 16 Dec 2026 15:46:22 +0100
-Message-ID: <20261216145259.610492566@linuxfoundation.org>
+Subject: [PATCH 6.6 197/631] bpf, sockmap: Fix ring capacity invariant break in bpf_msg_push_data()
+Date: Wed, 16 Dec 2026 15:46:13 +0100
+Message-ID: <20261216145259.381144180@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,59 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Bo Cao <treebacker@foxmail.com>
 
-[ Upstream commit ae78fd83cc14f2a3cefd56bd6553e0c6d81031e4 ]
+[ Upstream commit f6562cd116a013a5a9b549e51d79ba658f9f8981 ]
 
-usx2y_urb_capt_retire() and usx2y_urb_play_retire() add the frames of a
-whole URB to transfer_done and subtract one period_size when it is
-reached. With a period of 1 ms, which snd_usx2y_pcm_open() allows, a
-URB of nr_of_packs() packets covers several periods, so transfer_done
-grows by the difference on every URB. snd_pcm_period_elapsed() is
-called once per URB instead of once per period, and transfer_done
-overflows after about 16 hours, after which period wake-ups stop.
+A push at msg->size on a full ring reads the length of the free slot.
+It is 0, so nothing is copied and sg.end moves onto sg.start.
+The ring looks empty and the next push overwrites live elements.
+The prog needs CAP_BPF and CAP_NET_ADMIN.
 
-Keep only the remainder modulo period_size. ALSA's position comes from
-the pointer callback, so one call per URB that crosses a period is
-enough.
-
-Measured on 7.3-rc7 with an emulated US-122 over USB/IP and a debug
-print of transfer_done every 1024 capture URBs, 45-frame periods and
-48-frame packets: before, transfer_done is 150573 after 1024 URBs and
-8580141 after 58368; after, it never exceeds a period plus one URB and
-the stream runs for 30 s as before.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Link: https://patch.msgid.link/20261115121638.168-1-enscrpt@pm.me
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 15ab0548e310 ("bpf, sockmap: Several fixes to bpf_msg_push_data")
+Signed-off-by: Bo Cao <treebacker@foxmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/tencent_F9A4094B6B79A77230BD540754D65D17BD0A@qq.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/usx2y/usbusx2yaudio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/core/filter.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
-index 32272f9f91f6c..d5f59023578f2 100644
---- a/sound/usb/usx2y/usbusx2yaudio.c
-+++ b/sound/usb/usx2y/usbusx2yaudio.c
-@@ -84,7 +84,7 @@ static int usx2y_urb_capt_retire(struct snd_usx2y_substream *subs)
- 	subs->transfer_done += lens;
- 	/* update the pointer, call callback if necessary */
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
+diff --git a/net/core/filter.c b/net/core/filter.c
+index e40806b2c14bf..2052cb58dd2d0 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2843,6 +2843,10 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	if (start > offset + l)
+ 		return -EINVAL;
+ 
++	/* A push at the end of the msg works on the last element */
++	if (i == msg->sg.end && start != offset)
++		sk_msg_iter_var_prev(i);
++
+ 	space = MAX_MSG_FRAGS - sk_msg_elem_used(msg);
+ 
+ 	/* If no space available will fallback to copy, we need at
+@@ -2852,7 +2856,7 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	 * offset case because its the common case for inserting a
+ 	 * header.
+ 	 */
+-	if (!space || (space == 1 && start != offset))
++	if (!space || (space == 1 && start != offset && start < offset + l))
+ 		copy = msg->sg.data[i].length;
+ 
+ 	if (unlikely(copy + len < copy))
+@@ -2868,8 +2872,6 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 
+ 		raw = page_address(page);
+ 
+-		if (i == msg->sg.end)
+-			sk_msg_iter_var_prev(i);
+ 		psge = sk_msg_elem(msg, i);
+ 		front = start - offset;
+ 		back = psge->length - front;
+@@ -2891,8 +2893,6 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
  	}
- 	return 0;
-@@ -184,7 +184,7 @@ static void usx2y_urb_play_retire(struct snd_usx2y_substream *subs, struct urb *
- 	if (subs->hwptr_done >= runtime->buffer_size)
- 		subs->hwptr_done -= runtime->buffer_size;
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
- 	}
- }
+ 
+ 	if (start - offset) {
+-		if (i == msg->sg.end)
+-			sk_msg_iter_var_prev(i);
+ 		psge = sk_msg_elem(msg, i);
+ 		rsge = sk_msg_elem_cpy(msg, i);
+ 		rsge_copy = test_bit(i, msg->sg.copy);
 -- 
 2.53.0
 
