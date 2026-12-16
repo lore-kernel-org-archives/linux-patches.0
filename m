@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441826;
-	b=kG2uelTs2jOQT7/3HJleL58wMsq4dc4W8uupMce2yIjK6d3xc7qZrLd+sWBjDDEgHWcS
-	 kHq2vXGKSb6Rl2PZ0aRgZQkOyzDN/ddSzLaI202IPr/mmCVaHgO6jjBboZWE4Fxn5fESv
-	 ATnICT42ibKkrESZiKYo/8A2TWPtR5cFJIBrnRk2ZrX8c62569vH4cI3mlq4nKipuVvgo
-	 76Y95xO4/933KA0NOH3/t4qWQzU7/oHbyJQbZowhLHlC9GLnAl/ZMm/ZErRPYcEOnCXhH
-	 I/KXV8hXyeXGpRl1B0ERVCFrTSr137olbX6svbQ2EEUJRc5nrwFZNfAXIRxNBoM+Zzw==
+	t=1797441829;
+	b=WQsXU00Ig53nD1Heb+An7Y2GFL/wuwdYRD0c7b0NZIzlVzqJkyN2hHIv3Wq9ZdR3VE7X
+	 VrUzE0L5TN3MTIcUgvaOyxtt5Ypv0DR0Wv5e+Lqe09Rj8lw1GRkaz3G/jt1A0cQSiorRq
+	 EkEOOJPWi9LmXWafOAh8Ndx13Wq/yPUNHZtd98TMxpZs5lGussusv0Epkikc3UzlVAm61
+	 nYTZZ7Ji8Bcnq+WJ2QaT9A5iPFvB6k8ZsEIUkjdqhUvLLC3FDftfKZMOl0VHk8Vu0tm8j
+	 cdvfw1rPmCH/pfnmFV52yBSWt+PWnkfk8iNkJjMRi3CCEHtHCF9XOwyua2csX0yX25w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ioRf2pPAsMAjWQcshy12XQt5PT6QaAcvTAqLNYuUsmE=;
-	b=4OFZAxjDV+lW92GeqTRSRB73JXdzld9w1lbC3gV7WKcYgem8aNe9eHSXyiReowBfwTmm
-	 MUl/EFc55vXdbef0Z/fLCEYIDMtzYqoLYJXcoZMsaP79GSGZXv5/vDcj2MVSkfxS5LaAm
-	 X0pm1nQuXATO1zTW8f1p88j23Z0ok2T6j0Tn7PXWlJf/0daQD0ilwxdudzq3YT2gKZGdf
-	 mJezmRW4wRym6zB9fIP73ejFE0km4gAfFDN9CyPPqQHgmT/8E2JKvohbykF9zzl5wg1AM
-	 8yhdFSmywbeUDAUmShHVLB6JgUvehyWWWTEKAMSb4tNVOZaJn3EcVjfgt+lAf3qQYYg==
+	bh=NDK89qZHV9SAFrzvxhj1q5w+FYeJuNF/4fdnzZhQmcw=;
+	b=t5NtSgRjEMH8jFuACOFaHpSKvZMoOAf3mhO+NB/s3ujDfbJ2tZYxjOznn0YG/YdTIHZO
+	 r9cCrR5ZIq+Ra4fvzBZki5MjlikOjNSUUuw2T7R2aeibIS5oYvV6cs/R+6RxFX1M9CGM4
+	 EK13Bb8ZxmiFaNme5Qo1FFPJl/NPJKT0OXows1VrH5jxrd76iZR56Par7B+SPTb7NOTeq
+	 sMlOb42k4AU2x0Cz+Qp+VbZJLrU3j7w3XiCkPJHHFhuVOK3yCNl5AnwxoEZA9kMYav0yO
+	 hQTuS1GLjhmLwa9BVXpND9BlcgVUvT248sGdZ2WXa9/Yb+G4kJf3J1YWMgXhWpDyQ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cazgPgs/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoQp+x27;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B46606A321;
-	Wed, 16 Dec 2026 17:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C05606A322;
+	Wed, 16 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cazgPgs/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5711F01562;
-	Wed, 16 Dec 2026 17:23:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eoQp+x27
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60201F01562;
+	Wed, 16 Dec 2026 17:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441826;
-	bh=ioRf2pPAsMAjWQcshy12XQt5PT6QaAcvTAqLNYuUsmE=;
+	s=korg; t=1797441829;
+	bh=NDK89qZHV9SAFrzvxhj1q5w+FYeJuNF/4fdnzZhQmcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cazgPgs/np1HxibJZl4NFMFrcdQrnF1Ydy1NwMsp5eI7wy7tZ8h4/022sUF0UnY/X
-	 DkP1wfoLzTRQn+qAmrW8O+teMw2IC+u2I5P42WtC1pYfPNshoigjqeQYfbKK7mNu1J
-	 5OWyAaMoOBM1/p5zfuLCnTEI62uPHehpz3Me4NQA=
+	b=eoQp+x27gJXeht/w0VD3ZMR8l6kbKZ6IgaIpcGdVWf9roH2b9gzpnxqGrO+rlGoaS
+	 vCkAL+M8JlRH2NI8coo0nFQA+pAQpcQJUtJT0yfe08ZhVlpnAW1gAOfxsrOMyB0tCQ
+	 7ed9z9vytFF3hxzTcGOK1Qfc+qIIga5+E0q+YdJE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ingo Rohloff <ingo.rohloff@lauterbach.com>,
 	stable <stable@kernel.org>,
-	Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Subject: [PATCH 6.12 564/747] usb: gadget: f_ncm: prevent double-free of OS descriptor table
-Date: Wed, 16 Dec 2026 15:50:34 +0100
-Message-ID: <20261216145320.948128934@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH 6.12 565/747] usb: gadget: f_fs: Fix mmgrab()/mmdrop() balance.
+Date: Wed, 16 Dec 2026 15:50:35 +0100
+Message-ID: <20261216145320.970847127@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,47 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+From: Ingo Rohloff <ingo.rohloff@lauterbach.com>
 
-commit 0f02f0a79b33c3e1ce210837b6fcf26819306d5a upstream.
+commit 101813b8015a53f0e7d118f4e201ec368e7902fa upstream.
 
-ncm_bind() allocates an OS descriptor table only when
-cdev->use_os_string is enabled. However, ncm_unbind() frees the
-table and resets f->os_desc_n without clearing f->os_desc_table,
-leaving a dangling pointer.
+This fixes commit 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime
+handling").  The problem is that the previous patch calls mmgrab() for
+reads and writes, but it only calls mmdrop() for reads.  So with each
+completed async IO write (via an USB IN endpoint) the number of mm_count
+increases.
 
-When a ConfigFS gadget is unbound, the function object can be reused
-for a subsequent bind. The OS descriptor support can be toggled
-through the ConfigFS os_desc/use attribute, which determines
-cdev->use_os_string on the next bind. If this flag changes from true
-to false between binds, ncm_bind() skips the allocation and leaves
-f->os_desc_table pointing to the previously freed memory.
-
-A subsequent unbind may therefore free the stale pointer again,
-resulting in a double-free.
-
-Set f->os_desc_table to NULL after freeing it to prevent the stale
-pointer from being reused across bind/unbind cycles.
-
-Fixes: 793409292382 ("usb: gadget: f_ncm: Add OS descriptor support")
+Signed-off-by: Ingo Rohloff <ingo.rohloff@lauterbach.com>
+Link: https://lore.kernel.org/r/20260901120908.14386-4-ingo.rohloff@lauterbach.com
+Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Link: https://patch.msgid.link/20261109061110.80422-1-xinsheng.zhu.ny@gmail.com
+Acked-by: Neill Kapron <nkapron@google.com>
+Reviewed-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261109103714.4000-1-ingo.rohloff@lauterbach.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_ncm.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/gadget/function/f_fs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1772,6 +1772,7 @@ static void ncm_unbind(struct usb_config
- 	hrtimer_cancel(&ncm->task_timer);
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -883,8 +883,8 @@ static void ffs_user_copy_worker(struct
+ 		} else {
+ 			ret = -EFAULT;
+ 		}
+-		mmdrop(io_data->mm);
+ 	}
++	mmdrop(io_data->mm);
  
- 	kfree(f->os_desc_table);
-+	f->os_desc_table = NULL;
- 	f->os_desc_n = 0;
+ 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
  
- 	ncm_string_defs[0].id = 0;
 
 
