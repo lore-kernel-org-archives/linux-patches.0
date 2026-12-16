@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435763;
-	b=yY5kZOfUnWXldJhdLOCvv09vpRcLciPRtAjW84gtJGykHQhzMjbQnN9c3TmRIapFW8ao
-	 YeDD8lpTbLnTvYA6Z5PaEBVQW9U67JPvXa5myovfgEIv3TYlrCX5V0hFbb9aw802DbVkE
-	 B3khRqQbU7c/kvEF15seOaaQLwKcRkh/gKFHlqeyb4dLaGGGpj0Djya7fG5XNXB3qBWEb
-	 VP8WScCHKrO0BtvvxnKoO+Y/8zvrd4qqODzH5eh+WOPKomb7PsTcOpWJlvHUcy30QDmhR
-	 mWtcYXpdE+ly17ziIbirUkmBrjXjRB4zGg5KojlZ8uPufGgtOb5QR917VxqbeEcaong==
+	t=1797435765;
+	b=p9sKMbYndINWhKEHvL6F3NCV49U3yNVH4EHnzDg8Gz81V7kEl9L3T3yYhfnoEXVzqjnU
+	 chkPnXP/6ZnRz4h81Gz9WkistOXq3WZ97el+q6/mkQShh/amLFGX6UA4MwHofiiLGhXt7
+	 USwvt6J71jn75INJxgMCzS40jNyALg1Qw1AyYTSWYpZav8TMUo7tHbfCGdWE8y8k5T+SP
+	 DP3IA7VZLCXpOEwXrPAHcQ+DYbnBCTz9IIhe06HE5145+R9ne2bIqLQlMnFfpcsENgwOV
+	 F6QjuH3YoTTnf1CWCaeRZn6wTCmtvoL6vkMm1iQ2j2ZfNCCdv0J7jLxSUaqIY3JzMmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435765;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2DSF3xCek0bzIjFN6MommUp2TKcBNmNCn30by93nGgE=;
-	b=JwkHSbOgU8SXw2BD1wVWNMqLNDwDXJINJpWoLJeOSytU8oB173GPO3BGJda/nDItVj/C
-	 FFX9dM6n6jnbKRDgrRHe3WvlU1EtlINoUwM8AqQMY5b0ICIOTFHU4WdJsAWP0l3fHa2f5
-	 t3LnOAcD+cVCon8qBEUnADdA4lL+kX7g9uDfeCS2M4yG9uWA+pjvuwp0o+00eWVEoIYTB
-	 Tg0s+JxXydEs91UuhjfsLWC7vTDgvivQM6VSrzgznum330/+VVY/vTOaYBqLsMiX92pxp
-	 nnxfg1Y/jbR2Rs7lrt7Cu6kr2pZoIC/sOWTLMzM+hH03YIsQ/okRc3Qq4DQpU6oOUqA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CRFXwUKV8RGmdHmSTbJh5Kp43quVMBCMeQJhTQO6vX4=;
+	b=puTRHzZexdli6L864F3pOVy0OeVv67520joMbiwHy5RNseoAF5hQru6XeouP+UBAQQhe
+	 J9rD1cnQI1+J+Upu+7xMcTDLd+bdnMzDUQJLBgBiRNkeSO4yrae7kEEHPzsmA5fn5dfum
+	 TcLo/cVVbP/wVNDpf1IRh46WBLALA/IXZcC2yyWVIdtGvrWJSbaYAYdDVYs+JC/gnICyB
+	 kyAP9zem4BCqrMHLTSDqlhGNW5yGgLCeNB4bmXYMma3hsXAtHitYnQwPlyUP5Vm5ytFUC
+	 XwBb3JQGEcKAElsgiDaEYBw6u6x/rrP001J5ikcosW4lrEFIeuuAHt76ClJd/Ecs9bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0S+9kKP1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqw2ux0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A8E606A321;
-	Wed, 16 Dec 2026 15:42:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB9B606A324;
+	Wed, 16 Dec 2026 15:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0S+9kKP1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24AE41F01568;
-	Wed, 16 Dec 2026 15:42:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqw2ux0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D107D1F00936;
+	Wed, 16 Dec 2026 15:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435762;
-	bh=2DSF3xCek0bzIjFN6MommUp2TKcBNmNCn30by93nGgE=;
+	s=korg; t=1797435765;
+	bh=CRFXwUKV8RGmdHmSTbJh5Kp43quVMBCMeQJhTQO6vX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0S+9kKP1feKnvgtlWui4wN59WEVOTYSirJhrOJzmRmXQa2m1lx6giEKH7uVjXufK4
-	 ZE9Yv2Zd2JiURBoSqo+o/gfU097k0ce5Wv+TOjVNic2LFrt2YlrFizDUcXlgrRfYma
-	 0RTbkydO6w+Qoyie2rsz6bpDsFPsTbpGLUox8V9s=
+	b=tqw2ux0AgJ+QtIWeZu3c1H6cTI+4fQfO3Fcoo2al/AeLrLBc/9hbi2pVs5wE6JwBp
+	 YGVsP/ZNFiIgaQ2gR5KwhsbmGsyuTFxxFC7QnDMJAPRUoWoPIQ7Za6NCfg4W82iC5L
+	 4FgGMFQDha8Jex5HFWtACF+JO7BsOUEsTxkN6D6A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0814/1124] seg6: check segments_left in the pulled SRH to fix an out-of-bounds read
-Date: Wed, 16 Dec 2026 15:49:15 +0100
-Message-ID: <20261216145403.218378641@linuxfoundation.org>
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: [PATCH 7.3 0815/1124] power: supply: core: fix use-after-free of supplier names
+Date: Wed, 16 Dec 2026 15:49:16 +0100
+Message-ID: <20261216145403.241629947@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -65,74 +61,129 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: André Draszik <andre.draszik@linaro.org>
 
-commit 229a3df3965f65d673a40b89433518812091eee5 upstream.
+commit ae66bd41b86fd8f69950054d5de8c721550161da upstream.
 
-get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-reads the field where the packet data is, which can be a page
-fragment. seg6_get_srh() then pulls the header into the linear area,
-and nothing checks the field in that copy.
+A consumer's psy->supplied_from[] array keeps pointing at the supplier's
+desc->name after the supplier is unregistered. That pointer dangles once
+the name is freed or when the name lives in the supplier's module
+.rodata and the module is unloaded.
 
-A sender that can still write to the fragment, as with an AF_PACKET TX
-ring, can change the field from 1 to 0 between the two reads.
-advance_nextseg() then decrements it to 255 and copies
-srh->segments[255] into the IPv6 destination address, an out-of-bounds
-read 4088 bytes past the start of the SRH:
+Every subsequent power_supply_changed() passes that freed pointer to
+strcmp() in __power_supply_is_supplied_by(), triggering a
+use-after-free. If the freed memory is poisoned or reused, consumers
+also fail to match the supplier when it is bound again:
 
-  BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
-  Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
+    BUG: KASAN: slab-use-after-free in strcmp+0x40/0x80
+    Read of size 1 at addr ffff0008039e8840 by task kworker/4:2/173
+    Workqueue: events power_supply_changed_work
+    Call trace:
+     kasan_report+0xb0/0x108
+     __asan_load1+0x98/0xa0
+     strcmp+0x40/0x80
+     __power_supply_is_supplied_by+0x98/0x160
+     __power_supply_changed_work+0x2c/0x68
+     psy_for_each_psy_cb+0x44/0x60
+     class_for_each_device+0x178/0x1c0
+     power_supply_changed_work+0x100/0x238
+     process_one_work+0x4a0/0x960
 
-An unprivileged user can trigger this from a user and network
-namespace, with a seg6local End route and a TX ring on loopback. The
-16 bytes are returned in the ICMPv6 error sent for the new destination
-address: a kernel heap memory disclosure.
+    Allocated by task 60:
+     devm_kmalloc+0x6c/0x180
+     tcpm_register_port+0x840/0xd30 [tcpm]
+     tcpci_register_port+0x2a8/0x400 [tcpci]
+     max_tcpci_probe+0x224/0x430 [tcpci_maxim]
+     i2c_device_probe+0x254/0x4c0
 
-get_and_validate_srh() used to check the pulled header. Commit
-fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
-0") replaced that check with the lookup flag.
+    Freed by task 238:
+     kfree+0x228/0x5f0
+     dr_node_free+0x18/0x38
+     release_nodes+0xb4/0xe8
+     devres_release_group+0x1ec/0x248
+     i2c_device_remove+0x70/0x138
+     device_remove+0x74/0xc0
+     device_release_driver_internal+0x2b0/0x330
+     driver_detach+0x78/0x100
+     bus_remove_driver+0xa4/0x160
+     driver_unregister+0x4c/0x88
+     i2c_del_driver+0x5c/0xb0
+     max_tcpci_i2c_driver_exit+0x18/0x5a8 [tcpci_maxim]
 
-Fix this by checking segments_left in the pulled header again. The
-other SRH fields are already validated there, by seg6_validate_srh().
-A header that the lookup skips is still skipped, so a packet with a
-second SRH is handled as before.
+__power_supply_populate_supplied_from() stores epsy->desc->name directly
+in psy->supplied_from[] without duplicating the string, so the consumer
+borrows memory tied to the supplier's device or module lifetime.
 
-Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
-Cc: stable@vger.kernel.org
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20261202063404.6809-1-juanagusnicco@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Make psy->supplied_from const char ** (removing the now-redundant cast
+in power_supply_check_supplies_by_name()), duplicate the supplier name
+with devm_kstrdup_const() on the consumer device, and return -ENOMEM
+(releasing the fwnode reference) on allocation failure.
+
+Fixes: f6e0b081fb30 ("power_supply: Populate supplied_from hierarchy from the device tree")
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Link: https://patch.msgid.link/20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/seg6_local.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/power/supply/power_supply_core.c |   12 +++++++++---
+ include/linux/power_supply.h             |    2 +-
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -235,6 +235,13 @@ static struct ipv6_sr_hdr *get_and_valid
- 	if (!srh)
- 		return NULL;
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -209,8 +209,7 @@ static int power_supply_check_supplies_b
+ 		return -ENOMEM;
  
-+	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-+	 * possibly in a page fragment that the sender can still write to.
-+	 * Check it again now that the SRH is in the linear area.
-+	 */
-+	if (srh->segments_left == 0)
-+		return NULL;
-+
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (!seg6_hmac_validate_skb(skb, srh))
- 		return NULL;
+ 	ret = device_property_read_string_array(parent, "supplied-from",
+-						(const char **)psy->supplied_from,
+-						nval);
++						psy->supplied_from, nval);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -224,6 +223,7 @@ static int __power_supply_populate_suppl
+ {
+ 	struct power_supply *psy = data;
+ 	struct fwnode_handle *np;
++	const char *name;
+ 	int i = 0;
+ 
+ 	do {
+@@ -232,9 +232,15 @@ static int __power_supply_populate_suppl
+ 			break;
+ 
+ 		if (np == epsy->dev.fwnode) {
++			name = devm_kstrdup_const(&psy->dev, epsy->desc->name,
++						  GFP_KERNEL);
++			if (!name) {
++				fwnode_handle_put(np);
++				return -ENOMEM;
++			}
+ 			dev_dbg(&psy->dev, "%s: Found supply : %s\n",
+ 				psy->desc->name, epsy->desc->name);
+-			psy->supplied_from[i-1] = (char *)epsy->desc->name;
++			psy->supplied_from[i - 1] = name;
+ 			psy->num_supplies++;
+ 			fwnode_handle_put(np);
+ 			break;
+--- a/include/linux/power_supply.h
++++ b/include/linux/power_supply.h
+@@ -334,7 +334,7 @@ struct power_supply {
+ 	char **supplied_to;
+ 	size_t num_supplicants;
+ 
+-	char **supplied_from;
++	const char **supplied_from;
+ 	size_t num_supplies;
+ 
+ 	/* Driver private data */
 
 
