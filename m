@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439135;
-	b=nK2+QR+qMaiJoXYcdWm1tsCXweFaV4AeDFBCqRNPMpkGhZm11DPxCErEFISCPNyLvG9m
-	 jSqrgqzaash8kOgWEvtLPv2eXcJrCb+uvl6Dgbr4DbPMgg8qHdko6Yf12Y09BrNyeDiUy
-	 1+ojxDgoKjYBmR2OdlXCoYHKHdPPl5SMAJpo+h7n6zMinxT3u/C+Eg3IQJD2CrurZUVA6
-	 O3weypl89HmUx1HLBNTJCCkbvJSAkYhR4rSrTcorDaYeBArZYs+PiKpnsmphxXWm3jAK8
-	 ckD8ZTmfZBIGIUEyvARle8qv8+kWNM9IpQSm+LNk68r9J1JcDt8YQLvo/3fGc4EwvOQ==
+	t=1797439139;
+	b=lM74rq7iqgcdLD6DCupyKJ7RCRdbW1eGw3Fv3EY5WZvapFteZejZH5gj0oCNKb4z+kwC
+	 dGHFP2IungbpNUUdSSLJrrPzLQA2m4JUkpua+ldoLgmpr1our7B4OmkTaZgQcGs3tWHPE
+	 Ay5IqmDf7/MAaC/n4NbqwAAd/4PCDTKmLyGQ/0/sRZjmnfW92pCi+xEGOLCISEo0VLZa8
+	 aiSpE43xCbdE+QSF2BvScEvHUt1p9uD4N0fkEYQW/inho790y5/0orE0qDhf/kj0e6nDa
+	 4c1JJZbefnol/HLmBRAFVYSyHSM4At1DwdqviN/d+vsjP2X17EL8dwT8drz2aoV29oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oid8INWZDZLzY0nJ3LKdgZ0Rqhqis0h/i+KyuCkyF7g=;
-	b=LtHRyN1O+6pICQhrRjLZwiWhlqeHH2tQxBigy9VAn3L4L6m45groqaxHFmVa7UyUZj6e
-	 azDCJtqTMvuTVzIidyzb/mMaec7oejtC/wbAU0DfXRbEH4cyWtCKo1B+lEMmYLqwkICuO
-	 tz9PTqtWEQN5Rm/wCO1KmJ4O4oyL6GvOBVgTR5HFN/ow98bSGGJqC1Ex4t0M3UnGGdsDA
-	 WpUBuV1XkTdv0k5ZJsPKDlAcsm9KjjdHjDrLpa4095BZ1wMj7syOFxi/4nALLWKSRJL9P
-	 F18hq7FkTfC0P0/I3SqMMa7KUyXVAJeimGthi19/4UTjOb+6UyrIeW4yqaxFKasAbng==
+	bh=hGRmrDNR8gxvBsPehHe30/XXLLnWNlabSfpCqOHrKfQ=;
+	b=uA20z/uRW0pZaHcw/RU0YOcf+9rDXYos2Cg3yEW7BvyW3ET/86ugfJyN+TbJNoP25fCz
+	 FrMa/1lJfqB9wafTuxx//j1aCSpwIsH4PgQqeR4/ReLp65YRN/hiIvhWYtZwnSp+HI+8D
+	 gmAoTJJCpoAdM1FQ56FoeKkwoT7lURBAlxFTZ7pbRapAstr/zxhF7OuNhlyOqE3qqEX6C
+	 ctaAcXRbnNsZX9Km5K06FDdDVO8GCh+2WhKbY1ysTvxHF6m+wYxelPTAwpPq3ll0CU8BZ
+	 /x+nHyoLK+00Mg8MkEYSYR9qfjdR+tb2onbd74Hf2s3+oEjdQId/29ZdQrLpVLIyxtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVL25sZa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3C+9JDn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A19606A320;
-	Wed, 16 Dec 2026 16:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C88606A326;
+	Wed, 16 Dec 2026 16:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZVL25sZa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E451F01562;
-	Wed, 16 Dec 2026 16:38:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i3C+9JDn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA121F00936;
+	Wed, 16 Dec 2026 16:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439135;
-	bh=oid8INWZDZLzY0nJ3LKdgZ0Rqhqis0h/i+KyuCkyF7g=;
+	s=korg; t=1797439138;
+	bh=hGRmrDNR8gxvBsPehHe30/XXLLnWNlabSfpCqOHrKfQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZVL25sZaXo5z5sHOYW5znJZ5BBQOGGy6JuR8KbXAZRyjOoyve9tJynY0FEvlYj/lU
-	 ay21LWtH8D5p/GskftIU2MNyzS+kAeC7ZSb4zGIrkxADaWGjIyJWoeuKgEWB2WWc88
-	 NA1NB8jLS+g/LZuS6hwGnkGPiqfwuxpHKG31O2/4=
+	b=i3C+9JDneqcHPzz7KmtF7ADUvryH6lcYnL9ucl/3+HD6ctycf4ivUXqZfsw8mPKGQ
+	 9s90W7CmR4G6LWU5JSCfhoRQ4+jNjOkEQC6oBmRoPL22yz7jIGlURWtB4o3iOhuwrt
+	 pJrWrIajLz9H0JuhMsTstUbrpkQxX+bMmDfMdjOY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+58b2d8b19cd6761a395b@syzkaller.appspotmail.com,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.18 589/986] USB: serial: mct_u232: fix NULL-deref on open() failure
-Date: Wed, 16 Dec 2026 15:47:28 +0100
-Message-ID: <20261216145343.023638282@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Thomas Touhey <thomas@touhey.fr>,
+	Artem Novak <artem122novak@gmail.com>
+Subject: [PATCH 6.18 590/986] usb: storage: add quirks for CASIO calculators
+Date: Wed, 16 Dec 2026 15:47:29 +0100
+Message-ID: <20261216145343.047494574@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,37 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Thomas Touhey <thomas@touhey.fr>
 
-commit 748ea6c389c01af93a1d372876ab4176e3f0a916 upstream.
+commit 04aed9e674be821274b78d8a9c42ecba8ddd9471 upstream.
 
-The driver uses a second interrupt endpoint for reading but still
-dereferences the port bulk-in URB pointer, which is no longer overridden
-by the driver, in an error path.
+CASIO calculators using USB Mass Storage, bearing
+product IDs 6102 and 6103, always report non-zero
+dCSWDataResidue for requested transfer length
+>4096 bytes while bCSWStatus == 0.
 
-Fix the dev_err() on failure to submit the read interrupt URB to avoid
-dereferencing a NULL-pointer.
+Information about an fx-CG50 (OS 3.11):
+T:  Bus=03 Lev=01 Prnt=01 Port=06 Cnt=03 Dev#= 24 Spd=480  MxCh= 0
+D:  Ver= 2.00 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+P:  Vendor=07cf ProdID=6102 Rev= 1.00
+S:  Manufacturer=CASIO MassStorage Device
+S:  Product=CASIO MassStorage Device
+S:  SerialNumber=0000xdPUBVUq
+C:* #Ifs= 1 Cfg#= 1 Atr=c0 MxPwr=100mA
+I:* If#= 0 Alt= 0 #EPs= 2 Cls=08(stor.) Sub=06 Prot=50 Driver=usb-storage
+E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
 
-Fixes: 35807187e4b3 ("USB: mct_u232: clean up read implementation")
-Reported-by: syzbot+58b2d8b19cd6761a395b@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/6aed834c.dadc8e63.45095.0003.GAE@google.com
-Cc: stable@vger.kernel.org	# 3.10
-Signed-off-by: Johan Hovold <johan@kernel.org>
+Information about an fx-9750GIII (OS 3.71):
+T:  Bus=03 Lev=01 Prnt=01 Port=06 Cnt=03 Dev#= 25 Spd=480  MxCh= 0
+D:  Ver= 2.00 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+P:  Vendor=07cf ProdID=6103 Rev= 1.00
+S:  Manufacturer=CASIO MassStorage Device
+S:  Product=CASIO MassStorage Device
+S:  SerialNumber=000000000001
+C:* #Ifs= 1 Cfg#= 1 Atr=c0 MxPwr=100mA
+I:* If#= 0 Alt= 0 #EPs= 2 Cls=08(stor.) Sub=06 Prot=50 Driver=usb-storage
+E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+E:  Ad=82(I) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+
+Cc: stable <stable@kernel.org>
+Signed-off-by: Thomas Touhey <thomas@touhey.fr>
+Tested-by: Artem Novak <artem122novak@gmail.com>
+Link: https://patch.msgid.link/20261105151348.19009-1-thomas@touhey.fr
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/serial/mct_u232.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/storage/unusual_devs.h |   19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
---- a/drivers/usb/serial/mct_u232.c
-+++ b/drivers/usb/serial/mct_u232.c
-@@ -459,7 +459,7 @@ static int  mct_u232_open(struct tty_str
- 	if (retval) {
- 		dev_err(&port->dev,
- 			"usb_submit_urb(read) failed pipe 0x%x err %d\n",
--			port->read_urb->pipe, retval);
-+			priv->read_urb->pipe, retval);
- 		goto error;
- 	}
+--- a/drivers/usb/storage/unusual_devs.h
++++ b/drivers/usb/storage/unusual_devs.h
+@@ -1168,6 +1168,25 @@ UNUSUAL_DEV( 0x07cf, 0x1167, 0x0100, 0x0
+ 		"EX-N1 DigitalCamera",
+ 		USB_SC_8070, USB_PR_DEVICE, NULL, 0),
  
++/*
++ * CASIO calculators using UMS for "USB Key" mode always
++ * reports non-zero residue when the transfer length is larger
++ * than 4096 bytes.
++ *
++ * Reported by Thomas Touhey <thomas@touhey.fr>
++ * and augmented by 0v0katai <0v0katai@gmail.com>
++ */
++UNUSUAL_DEV( 0x07cf, 0x6102, 0x0100, 0x0100,
++	     "Casio",
++	     "fx-CP400",
++	     USB_SC_DEVICE, USB_PR_DEVICE, NULL,
++	     US_FL_IGNORE_RESIDUE ),
++UNUSUAL_DEV( 0x07cf, 0x6103, 0x0100, 0x0100,
++	     "Casio",
++	     "fx-CG50",
++	     USB_SC_DEVICE, USB_PR_DEVICE, NULL,
++	     US_FL_IGNORE_RESIDUE ),
++
+ /* Submitted by Hartmut Wahl <hwahl@hwahl.de>*/
+ UNUSUAL_DEV( 0x0839, 0x000a, 0x0001, 0x0001,
+ 		"Samsung",
 
 
