@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440476;
-	b=Ozve3HHGAmP0u20iKHF6ddf7r62yS+bSoHC9Wg/ZxibWX7DoAtJEszR/OmShbIC/tn1F
-	 xHMrMby56uhc0DvsYjJm4bfVU/W5IcjuBsFVokuemhXqTdEx1omQDwv8tTLlFZv3R2DX+
-	 DjmxnLMQH6XGqpejW8pAtHktzS1Uza7RL3+ecOSvRJOBW7n/vBuo+9TmZpCo1UmMXR+AE
-	 HYr/ZoGXA0gYb0ick0pJuf7Mtl59qTCYyRG9kTKeMuVXdwoYhglTxjAiswdI19Zu3K9Pf
-	 6uhPGK5CNaG8wOYPob/W9cmd2DzQ/FcwG5Cd/a4wPgmth4vsY8tdhUhW6FocpoI5Y6Q==
+	t=1797440479;
+	b=aNz2vJnpdcJP/jz3SktqTJLxAkqUmjA69LvwHlyK5Zq3NwFxGe2/0HQw42w0rBZcdifK
+	 5NFoCWxuWzbvFHDzX2m1NBRRZ3uu1+hVaTUbHmIXZRGsE4HU50RuSM7VW+gRhlaFRkIwM
+	 jACuws4FM19pPxe7lNNwTXyhEL6sTGYlBQStiN4fUsOKL3h+DHICQaoSeYIpvWZl51w7d
+	 WCpCaZgYGoziyuy+IKtTgc0nKehnSK8VIPdyjX0Fmglx3Lp4hc0lWY4AvZYErkC3ROOdv
+	 qD5zTczHw9vSNitXUFP/6zIt3JqYXbZij23GI9VbombMoyfPo1HW0PxEfSugsF+LWyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Jl6/t2hHKhUMlVW5uCjRzGCXums1khblRYjgpKJ33c=;
-	b=GMT+zpgrDNM78WOPmOSaqO4TZPO0rP/haUKD3OaxC/C56pcHjGcAk3B+Of7Nlnk5a/QW
-	 4PtCSUxV/OhBlkSzRRcx/LbQKJm0qOJMJfzhx1X7DdAR2bkRiop0yJHQbSQP80caefT3K
-	 ml0oJAqnKNY0qBoa8x4pad33kZyB0jnGsx/+SOxfpCgcxrj8Vyb6BPRM+qM7HZYak2sm1
-	 k8e/zkILRcLU6gYrMLcpt4yACsIan+DF+Q5eMUc9hXRNT0eWffA7PFVeH4FTmYsoPQ9EG
-	 NcmUknTgB8hxQvR1PUc1FMcG0kg8pRv1GjyOxYRxLaWSIhUKX//7lFnhLRZDb+rouwg==
+	bh=J02AP03eT7hXqGYgLYFyVBSOejR6Y85bzuFgkwh7N2k=;
+	b=Ow/BQisJuLXq/hymmhsV4YSE0sjXgfcI2C9BaKtoc6K0w+eAseHo16upDrCZfnK9XSLw
+	 uA0sSEUO3QppMW4cGvBsQoekWl4+NVOLuaDZJBMGiTGl+V8h15Q8EBbKkOGCM9N9QKDet
+	 Ijuwli2S3NT7Zgbmu2qqqxCJkxWQdlH33N3Z27MiRNiQLX86HHic7vL0ROwBeC8jDg3Cv
+	 24bzjmzJPkwyt8rjXUqnmzWYjupdUqIRNcZ1YUaCr+vIBgGbw2NGHBDRV1SEJieAlCcw8
+	 4OArfvFgtTFAZFFP4dHOJjy9NcC0TiuV7xoQvLY2ot9THJ55yhoRmmf5iYcGzH32zBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DlMHhGET;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tvATvaMJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A07606A686;
-	Wed, 16 Dec 2026 17:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93116606A31D;
+	Wed, 16 Dec 2026 17:01:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DlMHhGET
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AD51F0156A;
-	Wed, 16 Dec 2026 17:01:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tvATvaMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F3F1F01562;
+	Wed, 16 Dec 2026 17:01:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440476;
-	bh=7Jl6/t2hHKhUMlVW5uCjRzGCXums1khblRYjgpKJ33c=;
+	s=korg; t=1797440479;
+	bh=J02AP03eT7hXqGYgLYFyVBSOejR6Y85bzuFgkwh7N2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DlMHhGET1Nb1tyDnr7XURQQ5f8jMYuqM609Swj7cbl4jAyznq2dgLhzL+YvIdgL3J
-	 TLdcp6LMpySy3LGKOnLEH6wara+KikKk95xDEqjmFlwEpH9+Cguzi3TXyrIa2oYrSM
-	 w+FtNNwWIPyFSp18QhwiJdqLkkaWjbWXS4x+ZcWQ=
+	b=tvATvaMJwqYzDqMQHPxKJOJpA9Hzedq8shxgv0A05Wn8ZW8y7MbaBcA3lq8c5vwi4
+	 hAOht4S66HQ6VyNu1/NyatN+LHd3kycpuBxi9ozQvusJqPjBw/8QByBhwgdWuSlNNJ
+	 r9rPAfEsdhKsS3aCCuEuWVigNWq/dI2IIcTKbWt0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Alex Williamson <alex.williamson@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Alex Williamson <alex@shazbot.org>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 082/747] vfio: Reject a second cdev open before mutating shared device state
-Date: Wed, 16 Dec 2026 15:42:32 +0100
-Message-ID: <20261216145307.883186031@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Steve French <stfrench@microsoft.com>,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: [PATCH 6.12 083/747] smb: move create_durable_reconn to common/smb2pdu.h
+Date: Wed, 16 Dec 2026 15:42:33 +0100
+Message-ID: <20261216145307.908220347@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,88 +69,179 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Williamson <alex.williamson@nvidia.com>
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-commit 258ba46543abdd36844f04bba8b4022a5731d873 upstream.
+commit 5003ad718af7705d6a519445a897843fac88167a upstream.
 
-The cdev single-open check lives in vfio_df_open(), which runs at the
-end of the bind ioctl, after vfio_df_ioctl_bind_iommufd() has already
-updated state shared across all opens: vfio_df_check_token() can set
-the PF vf_token and vfio_df_get_kvm_safe() records the caller's KVM
-pointer in device->kvm and takes a reference.
+The fields in struct create_durable_reconn_req and struct create_durable
+are exactly the same, so remove create_durable_reconn_req from server,
+and use typedef to define both create_durable_req_t and
+create_durable_reconn_t for a single struct.
 
-A second cdev bind of an already-open device runs both, only to be
-rejected in vfio_df_open().  The error path clears device->kvm and
-drops the reference, tearing down the current opener's KVM association
-and potentially resulting in an unbalanced reference on close or
-premature release, while the vf_token remains clobbered.
+Rename the following places:
 
-Move the single-open check into vfio_df_ioctl_bind_iommufd() ahead of
-both mutations, so a bind that cannot complete leaves the current
-opener's state untouched.  df->group is NULL on this path, so a
-non-zero open_count is exactly what vfio_df_open() rejected.  The test
-in vfio_df_open() becomes redundant and is removed.
+  - struct create_durable -> create_durable_req_t
+  - struct create_durable_reconn_req -> create_durable_reconn_t
 
-Return -EBUSY rather than -EINVAL here.  The arguments are not invalid,
-the device is in use, which could be a transient condition due to a
-delayed fput if the prior user is terminated.  This provides
-compatibility with the group path, where a group open returns -EBUSY,
-and users may choose bounded polling to detect such a transient
-condition.
+The documentation references are:
 
-Fixes: 839e692fa4eb ("vfio: Make vfio_df_open() single open for device cdev path")
-Fixes: 5fcc26969a16 ("vfio: Add VFIO_DEVICE_BIND_IOMMUFD")
-Fixes: 86624ba3b522 ("vfio/pci: Do vf_token checks for VFIO_DEVICE_BIND_IOMMUFD")
-Assisted-by: LLM
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
-Reviewed-by: Kevin Tian <kevin.tian@intel.com>
-Link: https://lore.kernel.org/r/20260911170429.1642480-2-alex.williamson@nvidia.com
-Signed-off-by: Alex Williamson <alex@shazbot.org>
-[ adapted to 6.12.y: place the guard before iommufd lookup ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+  - SMB2_CREATE_DURABLE_HANDLE_REQUEST   in MS-SMB2 2.2.13.2.3
+  - SMB2_CREATE_DURABLE_HANDLE_RECONNECT in MS-SMB2 2.2.13.2.4
+  - SMB2_FILEID in MS-SMB2 2.2.14.1
+
+Descriptions of the struct fields:
+
+  - __u8  Reserved[16]: DurableRequest field of SMB2_CREATE_DURABLE_HANDLE_REQUEST.
+                        A 16-byte field that MUST be reserved.
+  - __u64 PersistentFileId: Persistent field of 2.2.14.1 SMB2_FILEID
+  - __u64 VolatileFileId: Volatile field of 2.2.14.1 SMB2_FILEID
+  - struct Fid: Data field of SMB2_CREATE_DURABLE_HANDLE_RECONNECT.
+                An SMB2_FILEID structure, as specified in section 2.2.14.1.
+
+Suggested-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Acked-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: 73cd6295d01d ("ksmbd: fix durable reconnect context parsing")
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/vfio/device_cdev.c | 5 +++++
- drivers/vfio/vfio_main.c   | 7 -------
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ fs/smb/client/smb2pdu.c |   23 +++++++++++------------
+ fs/smb/common/smb2pdu.h |    4 ++--
+ fs/smb/server/smb2pdu.c |    6 +++---
+ fs/smb/server/smb2pdu.h |   12 ------------
+ 4 files changed, 16 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/vfio/device_cdev.c b/drivers/vfio/device_cdev.c
-index bb1817bd4ff31..e6bd6fa332801 100644
---- a/drivers/vfio/device_cdev.c
-+++ b/drivers/vfio/device_cdev.c
-@@ -93,6 +93,11 @@ long vfio_df_ioctl_bind_iommufd(struct vfio_device_file *df,
- 		goto out_unlock;
- 	}
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -2273,21 +2273,20 @@ SMB2_tdis(const unsigned int xid, struct
+ 	return rc;
+ }
  
-+	if (device->open_count) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
- 	df->iommufd = iommufd_ctx_from_fd(bind.iommufd);
- 	if (IS_ERR(df->iommufd)) {
- 		ret = PTR_ERR(df->iommufd);
-diff --git a/drivers/vfio/vfio_main.c b/drivers/vfio/vfio_main.c
-index 5dd0d6cea86c1..686e3ba14cfc7 100644
---- a/drivers/vfio/vfio_main.c
-+++ b/drivers/vfio/vfio_main.c
-@@ -566,13 +566,6 @@ int vfio_df_open(struct vfio_device_file *df)
- 
- 	lockdep_assert_held(&device->dev_set->lock);
- 
--	/*
--	 * Only the group path allows the device to be opened multiple
--	 * times.  The device cdev path doesn't have a secure way for it.
--	 */
--	if (device->open_count != 0 && !df->group)
--		return -EINVAL;
 -
- 	device->open_count++;
- 	if (device->open_count == 1) {
- 		ret = vfio_df_device_first_open(df);
--- 
-2.53.0
-
+-static struct create_durable *
++static create_durable_req_t *
+ create_durable_buf(void)
+ {
+-	struct create_durable *buf;
++	create_durable_req_t *buf;
+ 
+-	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
++	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
+ 	if (!buf)
+ 		return NULL;
+ 
+ 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
+-					(struct create_durable, Data));
++					(create_durable_req_t, Data));
+ 	buf->ccontext.DataLength = cpu_to_le32(16);
+ 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
+-				(struct create_durable, Name));
++				(create_durable_req_t, Name));
+ 	buf->ccontext.NameLength = cpu_to_le16(4);
+ 	/* SMB2_CREATE_DURABLE_HANDLE_REQUEST is "DHnQ" */
+ 	buf->Name[0] = 'D';
+@@ -2297,20 +2296,20 @@ create_durable_buf(void)
+ 	return buf;
+ }
+ 
+-static struct create_durable *
++static create_durable_req_t *
+ create_reconnect_durable_buf(struct cifs_fid *fid)
+ {
+-	struct create_durable *buf;
++	create_durable_req_t *buf;
+ 
+-	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
++	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
+ 	if (!buf)
+ 		return NULL;
+ 
+ 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
+-					(struct create_durable, Data));
++					(create_durable_req_t, Data));
+ 	buf->ccontext.DataLength = cpu_to_le32(16);
+ 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
+-				(struct create_durable, Name));
++				(create_durable_req_t, Name));
+ 	buf->ccontext.NameLength = cpu_to_le16(4);
+ 	buf->Data.Fid.PersistentFileId = fid->persistent_fid;
+ 	buf->Data.Fid.VolatileFileId = fid->volatile_fid;
+@@ -2618,7 +2617,7 @@ add_durable_context(struct kvec *iov, un
+ 		iov[num].iov_base = create_durable_buf();
+ 	if (iov[num].iov_base == NULL)
+ 		return -ENOMEM;
+-	iov[num].iov_len = sizeof(struct create_durable);
++	iov[num].iov_len = sizeof(create_durable_req_t);
+ 	*num_iovec = num + 1;
+ 	return 0;
+ }
+--- a/fs/smb/common/smb2pdu.h
++++ b/fs/smb/common/smb2pdu.h
+@@ -1265,7 +1265,7 @@ struct create_posix {
+ } __packed;
+ 
+ /* See MS-SMB2 2.2.13.2.3 and MS-SMB2 2.2.13.2.4 */
+-struct create_durable {
++typedef struct {
+ 	struct create_context_hdr ccontext;
+ 	__u8   Name[8];
+ 	union {
+@@ -1275,7 +1275,7 @@ struct create_durable {
+ 			__u64 VolatileFileId;
+ 		} Fid;
+ 	} Data;
+-} __packed;
++} __packed create_durable_req_t, create_durable_reconn_t;
+ 
+ /* See MS-SMB2 2.2.13.2.5 */
+ struct create_mxac_req {
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2880,7 +2880,7 @@ static int parse_durable_handle_context(
+ 		}
+ 		case DURABLE_RECONN:
+ 		{
+-			struct create_durable_reconn_req *recon;
++			create_durable_reconn_t *recon;
+ 
+ 			if (dh_info->type == DURABLE_RECONN_V2 ||
+ 			    dh_info->type == DURABLE_REQ_V2) {
+@@ -2890,12 +2890,12 @@ static int parse_durable_handle_context(
+ 
+ 			if (le16_to_cpu(context->DataOffset) +
+ 				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_reconn_req)) {
++			    sizeof(create_durable_reconn_t)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+ 
+-			recon = (struct create_durable_reconn_req *)context;
++			recon = (create_durable_reconn_t *)context;
+ 			persistent_id = recon->Data.Fid.PersistentFileId;
+ 			dh_info->fp = ksmbd_lookup_durable_fd(persistent_id);
+ 			if (!dh_info->fp) {
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -68,18 +68,6 @@ struct preauth_integrity_info {
+ 
+ #define DURABLE_HANDLE_MAX_TIMEOUT	300000
+ 
+-struct create_durable_reconn_req {
+-	struct create_context_hdr ccontext;
+-	__u8   Name[8];
+-	union {
+-		__u8  Reserved[16];
+-		struct {
+-			__u64 PersistentFileId;
+-			__u64 VolatileFileId;
+-		} Fid;
+-	} Data;
+-} __packed;
+-
+ struct create_alloc_size_req {
+ 	struct create_context_hdr ccontext;
+ 	__u8   Name[8];
 
 
