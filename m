@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436343;
-	b=Hf2JxQM4mEcQDkmznYmj3IbTe3IXzo6MElRG12YD4mKpECF1CFxdssVxi+6Kah3Rl53J
-	 KzIOlA/5SFis3gqPpltsaEyfzjyfNEQssxALSSz5BQl3oX243S6dhjhNwpCDM5YF/bxV0
-	 4hmbchf1DOLgK2jHW6dkdILFbfByvnLppoyiY5CsHdn9+Nr6sYCT5Drmt3qIZnmbtFsJf
-	 AqNNhldnkpIhI4tXdgE+dciOYOZVLuVC+Tn6bGRWFieKhT/YWxY7u4JdDzBC5RUudT0nk
-	 +hQfVJH8GRiX3iBKPB5DswOmojJzPEn1Bq5iLCWGKP+ZxQxPW2uke1A7QKb9Nj4w/dw==
+	t=1797436345;
+	b=IOc+tSYokibp8IoQdQxBH/hd1sA4dkjOm0fZG4cqAFLowzVnKjV9vT+nhBKVoBo0vhgM
+	 CoLpxaipQX3nmLPfQwoFXOKhoRJ65J1L0GchHa431I7JUqmTYaEHPsz554W2LASpVPAXz
+	 ryTGSBoJZVN5iazE8haPBNOaRSywqskcsK5hQUawg8FK6CPEwOJiIjndVNZYeiqKUt2LE
+	 UU4x9CgWoi3nZ1m6YILMfK8wfsugwN0MHETphX/2cjU3mQrd2ktBI3kDimUfmaOgw/un2
+	 ykwfCtIbEtIA48amZ0Bfxx0hFisxcPqGa/8hvQxzmJQDAHb5ZRHqPIYuOmAyNMMjKkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oeDwXhDytuQCMEiLZkKOlXSDKq0y1Idos4gyhPKX/1o=;
-	b=qLSQ7uPzsv9cc78kJe8pOwMTMblUzLHhLS5Ou2pZEVcambb9kAFrHfM3P0otdgH7Dc1+
-	 8PQ+GQNp2yT5r3wTEVavPIE7KciuNyElyQ/fR/a0YuhTe+gM92b1Xpcw0m8ILNUHYPQG3
-	 zRV2B8yDM4DEMeK/Le3PhNl8JPTs3/Wn6Fa8uMjTUarKMjENsFFiunLpimJbCAefzPtQG
-	 DI7956q4qcw0sKeoFSlzXGPpC+d3lFEcCR705ubrOyoR6f5GSMDox7va9FTBdQo9kNh2R
-	 sT8VXMLRy7MfD6eQ1677JCDWCiFJorJPRgQoF0x37IsXCXBx6XeAwoHf5EBsy8GYzLg==
+	bh=TIws+9YGn8rFyYXyDB/rlEE8crCa610yZAwvM7Y6WHg=;
+	b=Jw0I7rhg4KpTkokvEqrhIw0tGjR5Zry557WFtA+2cgEe3//MJyVhxBaNjRMdZj69JgGj
+	 JxLx3Be8+/POnOq8OQVpvYhOcbd9IG3tFrNYYVnfRxlwIdsi+Q3PKL05K2nTQQIpDNtyL
+	 HfjWQacKxSNPmk7QETOL02b4v0Aym13SsG2Q3clZP84h6EY3fsaYxM72OuVUUuARNxqlK
+	 gq6BXJoaC90uiMrkGHSWwnlFEd0FgcNxITVrudSnLRT6TKfQ2pK2X6rQG3lWSREWTyJRu
+	 Ak+eNUhxvmKZBa4CHwQMAcCDfxZqwrJO32fZ282ML36Bou5diH5yJzn2hNWrUC19YIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kVdPnPqh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lj5TuMmn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0557B606A31D;
-	Wed, 16 Dec 2026 15:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B746E606A31D;
+	Wed, 16 Dec 2026 15:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kVdPnPqh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3491F00936;
-	Wed, 16 Dec 2026 15:52:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lj5TuMmn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F1B1F01562;
+	Wed, 16 Dec 2026 15:52:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436342;
-	bh=oeDwXhDytuQCMEiLZkKOlXSDKq0y1Idos4gyhPKX/1o=;
+	s=korg; t=1797436345;
+	bh=TIws+9YGn8rFyYXyDB/rlEE8crCa610yZAwvM7Y6WHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kVdPnPqhDC0VoN5tDZ0JWpGyE1znEn8OglgphgfBy20tRwSbg2DY/gQPVsJ7xVh7V
-	 xaxby2HGX//WfFkCsWLNRewqwSQG9hNj8yIt/mpeHvKCxMD9rkVIFq8G1vCsl4tsL/
-	 gLQTkzne5t5VL3kJqJ3hainMRPfdLf75uuF2fw/U=
+	b=lj5TuMmn32E5kur+GExJu2/wwxVdJaG+AnksnDfdbPqXYu7yNfAu8B+YZtuhbC2VZ
+	 8XGUOufzlwn7IjhYVeYznSY+E88tZK49mPwZZPmQC5AVvZWJfuuAWW5DdXDhBiP1UC
+	 DVVB3P1Rwi2OS2TtUhLhHDmWkx8bjvihP2exyuJw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingyi Sun <1045704958@qq.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 7.3 0985/1124] perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
-Date: Wed, 16 Dec 2026 15:52:06 +0100
-Message-ID: <20261216145407.473343843@linuxfoundation.org>
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 1021/1124] selinux: do not include the creator sid as part of the superblock context comparison
+Date: Wed, 16 Dec 2026 15:52:42 +0100
+Message-ID: <20261216145408.333636672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,54 +67,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingyi Sun <1045704958@qq.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-commit c9ff120c9d6f2f38b029552bb24bd9d8158766bf upstream.
+commit 257e60b24dd9ae827f5d2b57d070f6488a3bae81 upstream.
 
-In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
-32-bit architectures), while `aux_offset` is a 64-bit u64 read from
-rb->user_page->aux_offset:
+commit 5473a722f782 ("selinux: add support for BPF token access control")
+introduced a superblock creator_sid field for use in BPF token access
+controls based on the mounter of bpffs. This change added a comparison
+of the creator_sid to selinux_cmp_sb_context() when comparing the
+security options for two superblocks. However, this breaks mount(2)
+with EBUSY when mounters in differing security contexts mount the same
+superblock, as is the case for NFS submounts and exercised in the
+selinux-testsuite. Remove this comparison; the superblocks need not be
+identical in creator_sid, only in their security options.
 
-    if (aux_offset != pgoff_start << PAGE_SHIFT)
-        return -EINVAL;
-
-On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
-with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
-PAGE_SHIFT bits before promoting to u64. As a result:
-
-1. A valid AUX mapping with aux_offset >= 4 GiB matching vma->vm_pgoff
-   is falsely rejected with -EINVAL.
-2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
-   (e.g., pgoff_start = 0x100002 with aux_offset = 0x2000) wraps to
-   0x2000 and bypasses the offset check.
-
-Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff = 0x100002:
-perf_mmap_aux() returned -EINVAL for aux_offset = 0x100002000 and
-returned 0 for mismatched aux_offset = 0x2000. With the u64 cast,
-ARM32 returns 0 and -EINVAL respectively, matching ARM64.
-
-Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
-
-Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/tencent_40A131780634A296AB532F77305DD80A5B07@qq.com
+Fixes: 5473a722f782 ("selinux: add support for BPF token access control")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ security/selinux/hooks.c | 2 --
+ 1 file changed, 2 deletions(-)
 
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -7439,7 +7439,7 @@ static int perf_mmap_aux(struct vm_area_
- 	if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
- 		return -EINVAL;
- 
--	if (aux_offset != pgoff_start << PAGE_SHIFT)
-+	if (aux_offset != (u64)pgoff_start << PAGE_SHIFT)
- 		return -EINVAL;
- 
- 	/* already mapped with a different offset */
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index d538336d8d70..d1be82c27909 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -921,8 +921,6 @@ static int selinux_cmp_sb_context(const struct super_block *oldsb,
+ 		if (oldroot->sid != newroot->sid)
+ 			goto mismatch;
+ 	}
+-	if (old->creator_sid != new->creator_sid)
+-		goto mismatch;
+ 	return 0;
+ mismatch:
+ 	pr_warn("SELinux: mount invalid.  Same superblock, "
+-- 
+2.56.1
+
 
 
