@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444771;
-	b=EO/Is3w6egJqD70sd7/LQOKtg5FcG0M+AgTU0MUKhzUOJSgyeaTwL3Bfg7hjyyQfYRjG
-	 r2ZYPH5x475wazo0vby+lfnS8hfistINWRpccSAkITSlY1P1hlx1OtBGzP+hRIDRyWXdy
-	 v5V4LpP7e8cHvUSh1r1/lWxGJ25TCwskuFkyXiIi7Y0TeFMPCKTxni9IbiHc69n0XqQq6
-	 fPWZLTmsq91WjvoZ2QR4DmXiYKOhCQxjpS3sgXbqyRlmFpz0CgrhYRUHKRvExx0P6kIuI
-	 4CtQ+aAyBxRxSFyEBazpuI1Symr0C5gulnOmwRxb0tuAsrHvQwImhj12Tv+foZ0a0YA==
+	t=1797444774;
+	b=k+ktljqzhVBl4LGDGJEfCfud5m0nh54O51or+x3vCOO3OWdgUVNlx9csOqS7RskdooEr
+	 LqUy58txklPPATOcItXyZrOixHhfCfcGXPTyFZHVOLz29ik6oxvTATVuXcwFL5vZ0+NRi
+	 xge83obKM9wMbYVB7FJoDnfcMzQhRT/e9uTm3VYPU5rZZQQjsUpfIHHNNWGKhY9G6e/Mo
+	 Ha0Pny014+1Szy4Hbffi/VrZSWRJBz8l1VMgPqTifFTtNvxu196/b5aELpfiS5Y6+ripV
+	 LRDkbljol82y0qzeDsm+9p/YQODWVPW8RUgdmjth+8Uryj+hE3Drv+mLXqBUPa2kXqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tTubGOBzSvlhMXkQwv7NCWeITVGe7phdY9tJsVMxe7w=;
-	b=c6/V94ve+vMLlvqLUKgyLU6eeC5jVIgQzmETUhijhlBKqEyWGiG1ylO9PotiLFPKL1GZ
-	 meE6YzOFIhHOTFgL+K/H7IVJC5U6BquONvCjyead1qdhR+hkRHxvPBwd5JkaqVEBJiqRX
-	 KhtOeY7oOTwX7CMaFOPOBA1CuHoQqRuZK3uvx24LQKJSfOuKYm7feUiHh+wnClJWFvCTA
-	 ZzQN6XMaZjBaBW6ybEyrVZWYK/ywOMEfzV2iLTnW6zBT5kbvX80ScBeZTObVTiAgP5qRA
-	 pGdSq9+Jzt93B4POzdTn+2vaL5pe7A9FoGFvKboIsjd1cgwr883IEfxRS48Lq/BJgzQ==
+	bh=LqMah/PRdXxyeUEOPMPqCXb/yKKNzRW//f5D/F4Fx+I=;
+	b=jI9PcNxBMl/pJuV88v88V4TebS6kPeq1htLpzJ09Hd895BwJ0fmiXk0faUdQLOo0hH/0
+	 Z0z66TFY4BmQiP6hI957nVkVmGcEr9jbFU8P1ulyyeT4Tyb7SgdXLLaMGETJTRY9Rq5pP
+	 jVT7JzeH/sNFN/ZC3eC4ZAZApMU2o+ssP7gue71eXlRttqXCoweksEaLG9riohXOudrhc
+	 bP4IwfKB5hq6/+RMORREpCCLaIC8SwqAVt0b8S4CrQEdRougC/KVWn3CBU3edGokLTrlY
+	 x/kHxGevrmheJDzHSF47UwJ5mbpJoEvvirbjhqhwj6mocTnRLryHOz+DZvXEswnRypg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbKWURTT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AiPmjXqG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C110606A32C;
-	Wed, 16 Dec 2026 18:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E76606A33F;
+	Wed, 16 Dec 2026 18:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbKWURTT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99F721F00936;
-	Wed, 16 Dec 2026 18:12:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AiPmjXqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DE31F00936;
+	Wed, 16 Dec 2026 18:12:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444771;
-	bh=tTubGOBzSvlhMXkQwv7NCWeITVGe7phdY9tJsVMxe7w=;
+	s=korg; t=1797444773;
+	bh=LqMah/PRdXxyeUEOPMPqCXb/yKKNzRW//f5D/F4Fx+I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lbKWURTTbDzW5tdqyeNInUWQVt7gGRb+1fnPuNstn4ZSpwynaK+SAdn9Ra/YmdHjd
-	 oNMQQINj0elZw3wy+Bw1cL3L6nGk8OXUCfvW8HVH+vOcaEdqS5gIq5FDLrWtPtwPNs
-	 myqbPW3BMlqPVBgYGb2q8i7Yt7v5xayYgqI6QOGA=
+	b=AiPmjXqG/jn6B/LssM2lSBlUTpy4o+UYs14257ceCMu3x8VceW8Q9FcfyD7ux/8iv
+	 LehZ0d0HmRfKuqM2E3Zm2euneiqkGDBDtqeHi+hJ2fN8GFw6yenXftSl5le0QvoAL7
+	 VcTCjW+yk/qpo0XBSZKRKw45/C8unb0znptwLMZM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 225/540] net: make room for the tunnel header in skb_segment_list()
-Date: Wed, 16 Dec 2026 15:48:02 +0100
-Message-ID: <20261216145252.478388883@linuxfoundation.org>
+Subject: [PATCH 6.1 226/540] ALSA: memalloc: Fix DMA allocation retry cleanup
+Date: Wed, 16 Dec 2026 15:48:03 +0100
+Message-ID: <20261216145252.523984630@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,46 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julius Bairaktaris <julius@bairaktaris.de>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit abccf171fa8e97954e74934bde811d76a5410cbd ]
+[ Upstream commit 9a4a81718b057eb8768ea87aceacafdfaf3a8b38 ]
 
-skb_segment_list() pushes each frag_list member back to the outer MAC
-header and copies the tunnel headers in front of it, but never checks
-that the member has the headroom. A fraglist GRO packet forwarded into
-a tunnel and segmented in software then hits skb_under_panic() on IPIP,
-and on VXLAN the copy writes before the member's head (KASAN:
-slab-out-of-bounds write in skb_segment_list()).
+do_alloc_pages() retries allocation with lower DMA zones when the
+allocated address exceeds the device's coherent DMA mask.
 
-Call skb_cow_head() on each member before pushing it.
+However, the previous allocation is not freed before retrying,
+leaking the allocated pages.
 
-Fixes: 3a1296a38d0c ("net: Support GRO/GSO fraglist chaining.")
-Tested-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-Link: https://patch.msgid.link/c976a72586cda383b3e42486ee3d0176033b973c.1794151759.git.julius@bairaktaris.de
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Also, if no suitable DMA zone is available, the function can return
+an allocation outside the device's DMA mask.
+
+Avoid retrying GFP_DMA32 after GFP_DMA has been selected, and skip
+the DMA mask check when the coherent DMA mask is unset.
+
+Free the allocated pages before retrying and return NULL when no
+suitable allocation can be obtained.
+
+Fixes: dd164fbfdc20 ("ALSA: memalloc: Drop special handling of GFP for CONTINUOUS allocation")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Link: https://patch.msgid.link/20261119104859.2807-1-sreekuttan2156239@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ sound/core/memalloc.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 9b8dcf61ff3dc..f7b2611f0dbf2 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4109,6 +4109,10 @@ struct sk_buff *skb_segment_list(struct sk_buff *skb,
- 			}
+diff --git a/sound/core/memalloc.c b/sound/core/memalloc.c
+index 11ff1ee51345c..aa543d2a99ad2 100644
+--- a/sound/core/memalloc.c
++++ b/sound/core/memalloc.c
+@@ -289,17 +289,21 @@ static void *do_alloc_pages(struct device *dev, size_t size, dma_addr_t *addr,
+ 	if (!p)
+ 		return NULL;
+ 	*addr = page_to_phys(virt_to_page(p));
+-	if (!dev)
++	if (!dev || !dev->coherent_dma_mask)
+ 		return p;
+ 	if ((*addr + size - 1) & ~dev->coherent_dma_mask) {
+-		if (IS_ENABLED(CONFIG_ZONE_DMA32) && !(gfp & GFP_DMA32)) {
++		if (IS_ENABLED(CONFIG_ZONE_DMA32) && !(gfp & (GFP_DMA32 | GFP_DMA))) {
++			free_pages_exact(p, size);
+ 			gfp |= GFP_DMA32;
+ 			goto again;
  		}
- 
-+		if (!err)
-+			err = skb_cow_head(nskb, offset + tnl_hlen -
-+					   skb_network_offset(nskb));
-+
- 		if (!tail)
- 			skb->next = nskb;
- 		else
+ 		if (IS_ENABLED(CONFIG_ZONE_DMA) && !(gfp & GFP_DMA)) {
++			free_pages_exact(p, size);
+ 			gfp = (gfp & ~GFP_DMA32) | GFP_DMA;
+ 			goto again;
+ 		}
++		free_pages_exact(p, size);
++		return NULL;
+ 	}
+ #ifdef CONFIG_X86
+ 	if (wc)
 -- 
 2.53.0
 
