@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433390;
-	b=n2VFl/SHxKoctX+T62YAQ6Vj9RnRU+urEAVKzDFM7f6wktfy9xK+g9M1TfZnQeUKUMyp
-	 PG0R+B338c+H6SAzx51Y/RtoWej21luPVFfzDPCFm32eT24rmDrxecAELiRnofe0HP0ug
-	 Pop16dhCWoWzzUBdrUPKffvKZET4CqbiHk4t7zvV4Xn+mts90TDz66ieR/ZSVG/p+YmWV
-	 DOkWKBKe80EVsXu238C/Qp0iZ5Nl9RWaMD7dksS41vJ3IsEwbbjydVbbk7+e1ZaXpvkNg
-	 hTct9nLU1HeGrNu1GrTV2+0K9UEXGjAIDGbfQuiB9xJXy0Ke2rUVoJBaPEMGfHPCoQg==
+	t=1797433392;
+	b=BE25QO1XdAXJcH+zfJSajL1cAHnIMY9oE9if6nDjTEdZfEG0R1L44ige0wO3R22uuatx
+	 LMAJnv3wjnTCeJ+iPn+oXOjIBoXvTera+2v23WYpEThSJiSSxidZMKkt5SvZu7yj1Pl+8
+	 ubGmUlxSwJdLQFUsjYWEqbPsbLsj3rAoilex30jVCEaUBvjMeRLPTKhMePNcQh+L8YFL5
+	 +Wlex7AhPvrJSxP5WQC97o37iVVIyUG/C6LCaE17k7uWBGEBHv7fwVwt2d+D+XiYLo3DY
+	 HYPwayGgvGuBvSFqRtLgee/JQMFS/wmpzsZtTg9UnkFSYmhEek93mfguk4EjGVV5bMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JRBcSc/pqiryHCcSBsdkjDvTIDHN18ONRWQ/SvVPnU8=;
-	b=q1dYIzvAWU9Tzz2hhPgLJX8JkaEO6ku8mIW064kYvkKw2WKBEVwxYnCXLEMxLie3kUcr
-	 +XJAYMho+rtHg7Vf5EXp4hCcxZLpnbtbu0JzcuZdFTsq8XzMAroMOdbHUjTx/kbBk6PDZ
-	 PEzkHZchPLyHYr2gVk1wAiQQ/Zz9gn/h/hh/pFcQJHOM6j/Yn7b/jGo3zg0wIeRAhaQ4h
-	 6DQM8q679rVe3EHEKNa2vlhf30zbRXBUh3BESldJHICGS/kIgxCqToJV9GUWa1Y88laXs
-	 iCEaQt+Cm7F7bzgino39D9DkCNPbSaFMzkegTVBs7BimX2sExzRpFMxBsiIcs2AVUDA==
+	bh=EBG0rBkyxYGEaMS3B7bDFoRx1HIcTa4BT/3JGGgOL3g=;
+	b=UNZNqXzCW078DocxCC5y7zBEYQFQU8O+DpemVTMp/sxn/6RjJg0iOUUkkjwNJLprs/Hg
+	 AhHPJoR7sJidZwtTlCVBraJmbED7SG3xAavj53dKawJSbqwks62pKHPAyN3mLDeMRlk3K
+	 W5i5jRiDL4nkodkeGq6yvFyihAZYgmwyjS54PTvDbRPEyxfpXxDPjlONYuTpy4F47hUlk
+	 uezERRV96akC6hPGocxmqOWW8UkjiXDS3wHz/g+4khM01QlLz+cZoIqmobbQFvBDnVLP/
+	 4QeXgzbvTJZMRuDtGPd5HuBDUasATDS6qzM/deLXMk6M0pMYMdnC2Y9Y+16Lot4279w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PGRpCWc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ilJxuhCb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C782606A31D;
-	Wed, 16 Dec 2026 15:03:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D820A606A31D;
+	Wed, 16 Dec 2026 15:03:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2PGRpCWc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ED941F00936;
-	Wed, 16 Dec 2026 15:03:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ilJxuhCb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379CA1F00936;
+	Wed, 16 Dec 2026 15:03:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433390;
-	bh=JRBcSc/pqiryHCcSBsdkjDvTIDHN18ONRWQ/SvVPnU8=;
+	s=korg; t=1797433392;
+	bh=EBG0rBkyxYGEaMS3B7bDFoRx1HIcTa4BT/3JGGgOL3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2PGRpCWcAXRlBxdSBIiVuJ7B+eulc5AWXI2+hAnfXxtpgH2PcTmQMq+otIW0cfYw1
-	 Em6zTLV+ucH7vhCPLddkFSEp3EMgTu248RanU9ym8ynCOyj23cJ48pqiarQS3fc/Iv
-	 CUZSe1n0FfnXx0G/2FCzkDg+d4xciNsiAaGbaNPA=
+	b=ilJxuhCbQSvdaTLzOl9Ou+N9vPvu+CqMT7taxJKokbstQddN509qed5CVimj5Or5G
+	 cJ4azWiIX8Wdyq6DYEVA4iUSx6iIxxvuqO7B2X6iQWYh4zsypb5V/NCiIU/WxhcEiY
+	 yGddjaSVqzOC5nqqjA4p7GCfW99+EtnKoh1Vx8MY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Selvin Xavier <selvin.xavier@broadcom.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0186/1124] RDMA/bnxt_re: Honor a completion that races with a wait timeout
-Date: Wed, 16 Dec 2026 15:38:47 +0100
-Message-ID: <20261216145347.207966551@linuxfoundation.org>
+Subject: [PATCH 7.3 0187/1124] RDMA/bnxt_re: Do not treat CQ error notification as a command completion
+Date: Wed, 16 Dec 2026 15:38:48 +0100
+Message-ID: <20261216145347.233464488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,114 +70,52 @@ Content-Transfer-Encoding: 8bit
 
 From: Selvin Xavier <selvin.xavier@broadcom.com>
 
-[ Upstream commit 5ea08e2dcf736a7c81cd3c33683a76cc66de10be ]
+[ Upstream commit 02df984377d14381cdddb3d94bfc263486590d5b ]
 
-If the wait helper gives up (timeout or firmware stall) and the CREQ
-tasklet processes the command before the waiter takes hwq->lock, the
-response is already copied into the caller's buffer and is_in_used is
-clear. The waiter still returns -ETIMEDOUT and may set
-FIRMWARE_STALL_DETECTED, and for CREATE_AH the handler skips
-destroy_timedout_ah() because the waiter was alive, so the AH leaks in
-firmware.
+creq_cq_error_notification has the same type as creq_qp_event, and its
+cq_err_reason (1-6) sits where creq_qp_event carries the cookie. With
+no case for the event in bnxt_qplib_process_qp_event(), it is handled
+as a completion for cookie 1-6 and can corrupt an outstanding command.
 
-Under the lock, if the slot no longer holds this command's response
-buffer, a completion was delivered. Use its status instead of failing.
+Handle the event explicitly and do not touch crsqe_tbl. The event is
+intentionally not reported to the stack for now; that will be handled
+in a later series.
 
-To keep that check valid, never reuse a cookie slot that is still in
-use: __send_message() returns -EAGAIN and __send_message_no_waiter()
-drops the internal command.
-
-A slot stays in use only while its completion is outstanding. If that
-completion never arrives, the cause is a PCI error or firmware still
-processing the command, so there is no point in posting more commands.
-Continuing to return -EAGAIN until firmware completes the command in
-order is intended; otherwise recovery is initiated.
-
-An internal destroy_ah dropped for the same reason leaks the AH in
-firmware; this is accepted and the comment in
-bnxt_qplib_service_creq() is updated to say so.
-
-Fixes: 691eb7c6110f ("RDMA/bnxt_re: handle command completions after driver detect a timedout")
+Fixes: 1ac5a4047975 ("RDMA/bnxt_re: Add bnxt_re RoCE driver")
 Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-3-selvin.xavier@broadcom.com
+Link: https://patch.msgid.link/20261028113404.33289-4-selvin.xavier@broadcom.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 31 ++++++++++++++++++----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-index 707687a8f3011..1676262468004 100644
+index 1676262468004..da6c7779ff873 100644
 --- a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
 +++ b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-@@ -223,7 +223,7 @@ static int __block_for_resp(struct bnxt_qplib_rcfw *rcfw, u16 cookie)
-  * Current design of this function is -
-  * user must hold the completion queue hwq->lock.
-  * user must have used existing completion and free the resources.
-- * this function will not check queue full condition.
-+ * the command is dropped if the cookie slot is in use or the queue is full.
-  * this function will explicitly set is_waiter_alive=false.
-  * current use case is - send destroy_ah if create_ah is return
-  * after waiter of create_ah is lost. It can be extended for other
-@@ -245,9 +245,17 @@ static void __send_message_no_waiter(struct bnxt_qplib_rcfw *rcfw,
- 	u8 *preq;
- 
- 	cookie = cmdq->seq_num & RCFW_MAX_COOKIE_VALUE;
--	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
- 	crsqe = &rcfw->crsqe_tbl[cookie];
- 
-+	if (crsqe->is_in_used ||
-+	    bnxt_qplib_get_cmd_slots(msg->req) >= HWQ_FREE_SLOTS(hwq)) {
-+		dev_warn_ratelimited(&rcfw->pdev->dev,
-+				     "CMDQ cookie %#x busy or CMDQ full, dropping internal command\n",
-+				     cookie);
-+		return;
-+	}
-+	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
-+
- 	/* Set cmd_size in terms of 16B slots in req. */
- 	bsize = bnxt_qplib_set_cmd_slots(msg->req);
- 	/* GET_CMD_SIZE would return number of slots in either case of tlv
-@@ -314,6 +322,12 @@ static int __send_message(struct bnxt_qplib_rcfw *rcfw,
- 		spin_unlock_bh(&hwq->lock);
- 		return -EAGAIN;
- 	}
-+	if (crsqe->is_in_used) {
-+		dev_info_ratelimited(&pdev->dev,
-+				     "CMDQ cookie %#x still in use\n", cookie);
-+		spin_unlock_bh(&hwq->lock);
-+		return -EAGAIN;
-+	}
- 	if (msg->block)
- 		cookie |= RCFW_CMD_IS_BLOCKING;
- 	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
-@@ -520,6 +534,11 @@ static int __bnxt_qplib_rcfw_send_message(struct bnxt_qplib_rcfw *rcfw,
- 		pending = true;
- 		crsqe->is_waiter_alive = false;
- 		crsqe->resp = NULL;
-+	} else if (rc) {
-+		/* The completion was processed after the wait gave up but
-+		 * before the lock was taken. The response is valid.
-+		 */
-+		rc = 0;
- 	}
- 	if (rc == -ENODEV)
- 		set_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
-@@ -726,9 +745,11 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
- 		 * so let's destroy the same address vector since it is
- 		 * no more used in stack. We don't care about completion
- 		 * in __send_message_no_waiter.
--		 * If destroy_ah is failued by firmware, there will be AH
--		 * resource leak and relatively not critical +  unlikely
--		 * scenario. Current design is not to handle such case.
-+		 * If destroy_ah is failed by firmware, or is dropped locally
-+		 * because the cookie slot is in use or the CMDQ is full,
-+		 * there will be AH resource leak and relatively not
-+		 * critical + unlikely scenario. Current design is not to
-+		 * handle such case.
- 		 */
- 		if (!is_waiter_alive && !qp_event->status &&
- 		    qp_event->event == CREQ_QP_EVENT_EVENT_CREATE_AH)
+@@ -647,6 +647,7 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
+ 				       struct creq_qp_event *qp_event,
+ 				       u32 *num_wait)
+ {
++	struct creq_cq_error_notification *cq_err_event;
+ 	struct creq_qp_error_notification *err_event;
+ 	struct bnxt_qplib_hwq *hwq = &rcfw->cmdq.hwq;
+ 	struct bnxt_qplib_crsqe *crsqe;
+@@ -661,6 +662,13 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
+ 	pdev = rcfw->pdev;
+ 	print_hex_dump_bytes("event: ", DUMP_PREFIX_OFFSET, qp_event, sizeof(*qp_event));
+ 	switch (qp_event->event) {
++	case CREQ_QP_EVENT_EVENT_CQ_ERROR_NOTIFICATION:
++		cq_err_event = (struct creq_cq_error_notification *)qp_event;
++		dev_dbg(&pdev->dev,
++			"Received CQ error notification cqid 0x%x, reason 0x%x\n",
++			le32_to_cpu(cq_err_event->xid),
++			cq_err_event->cq_err_reason);
++		break;
+ 	case CREQ_QP_EVENT_EVENT_QP_ERROR_NOTIFICATION:
+ 		err_event = (struct creq_qp_error_notification *)qp_event;
+ 		qp_id = le32_to_cpu(err_event->xid);
 -- 
 2.53.0
 
