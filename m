@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433150;
-	b=cIeQXbN5l0Jd9k77r8naQBB0z/xlvtzWtm2umM0wk0gJw9LqDkY2S7ZJEj88+XW3GD5x
-	 1Df2REjhDHxDfnCWmETQohoV73MXyyElM4TpInje4HgX2kEtiiyvrZ2qb2Xu5ooR+0eQc
-	 PDK8HMxXDDTFmL2K8rmgwgMHeO4dz5TF9z/q+gUtwKKD/G8Xfsd4MmeU5qFk5HSfgSq3h
-	 XyCf1uuQNEWeHSbw4REG7FdFK5a+M0WrtJ6mqjdWEHw5hrTayXJy6/IypcbFK2itGtRvk
-	 azrGqJT015NbcN6dQ+FVgC+ISHA/66ECb8BUXTPgQcON9QTP8arXatUTZ5Qw49HLXrw==
+	t=1797433153;
+	b=HawLoiFV/mMI5pJF5fTbxecozZkiNApzPq479BSlRclc0I7IE1dvm7p4nYzakSzfVF/Q
+	 KHJKXs9MhrQD23K7sCVGUTRgxCIFacwy2lZDzxsA/rfKyoBLWxlqDVD8VunYJ/ahKMzds
+	 zDzq2WoRRcolCyOM520VjR/KTwlUiaYMdXaIgiFMAWSFNYPAx6E42WgS6P8wCRUxIh9Aq
+	 xrIqWmxhf7vYInLFPvaY7wFJASASHIwiJN+DvOoEMShV/+LJ3fmve2K+GfgzcuIwA8o0y
+	 Rbs0xTz5+gQXq2ftbdYKUioag05ozu9bEOkISwqRzV1tN8h7zzAIPzQTUL4mu+yCxHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433153;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
-	b=2q6AvnFzNjS7HuNWSyiyKLbWacLBs+qeLN6Qlo+yUsUZmYTAjyHMvwV0h+vSC0FCsw42
-	 XPUeTGxusnvUk+CNpRTjhpOqlOf8J5bp60Ri81r8y4RE7zXh7fhR43Uhufgl2azD62syB
-	 9vmbdHPj4+Fv7pwOL9nEOZj8OZDVFN0dG2VvlDLs1j3I26tjUP9pOTCUiEV9BINZPjVHq
-	 9oA7IFdGzclxBYQtETmePLfEzPZr5ctg1YFSiYGsh80uYFJLBAjyYazSL59J4Lb4/M/FE
-	 eC5GA74dR75o5GivjdTgC80wiciiIA51F4xqQ7X6G0c5U0DJx8a9cESMItqpzt/Tr7w==
+	bh=4QnMrJlao3gPBQGfQ08yIfAegeUBvlmJBbkXsfMx+do=;
+	b=Z4beUQL4meaIvRj2zJx9kYq9BO0JOf7l39OgEo+vY+EM/XDBknePi4ZcRtAysypW7slK
+	 FuOKratAfpW44Aq9zxXnXEr+di92Gl7cC1ITvT+3w8An5ieIY+088KORIuQd6wrqjESYC
+	 YOI2UOnK21sEIDSnGjcHGEPq37080/YiTPWIlYe0c7uOLp1XGdUy6qUOXJIRHBie2nGnT
+	 ZRUk8Fkp6stQJxGVYL8VCxS46G42N0cCqAzl8WwnOZGZVTYGSZ0b8z27aznhM+lEvCiLL
+	 xLyTJDWnHIaafrZdKJDzcE/xjSbftGye0/AnnnvgS/ku6M8cbcZhJAj7iPiYCdqS91g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2pE0PJA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6B0606A326;
-	Wed, 16 Dec 2026 14:59:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AE1606A33E;
+	Wed, 16 Dec 2026 14:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1911F01567;
-	Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2pE0PJA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586331F01566;
+	Wed, 16 Dec 2026 14:59:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433150;
-	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
+	s=korg; t=1797433152;
+	bh=4QnMrJlao3gPBQGfQ08yIfAegeUBvlmJBbkXsfMx+do=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=USktE3chRdzyx3+Q1U9JsqSGHPTMROtC+uHYxWhWFLDnZhOOW5+B0gSQ+sleH/HIC
-	 /bJrc1y8xN3qfZQB9K2y1XWgEiLe9Y//NYTA79U5aj0bDHy5zuNNkY45RHfQ7v++2Q
-	 CircW6QRu4ClN5a2wTRslI+wlWJkyJUMeQuwcyuU=
+	b=s2pE0PJAGWSbNMYhQMlt/zyY8otT7tor5sySK6rW0u9tR0ok9aJfwveQfXvxSULoc
+	 fiT/2qbLifH0GrXK3BLSscrFKMd7NoDf5bcTs/+aM6yS/cUZ+V17T5NGNxULjkg36s
+	 DgVfaHh16EjZ7hdNBFwxN5JVRv8V4ZujHED1WSCs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xaver Hugl <xaver.hugl@kde.org>,
-	Melissa Wen <mwen@igalia.com>,
+	Lukas Herbolt <lherbolt@redhat.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0102/1124] drm/atomic: reject colorop property changes in async flips
-Date: Wed, 16 Dec 2026 15:37:23 +0100
-Message-ID: <20261216145345.180175285@linuxfoundation.org>
+Subject: [PATCH 7.3 0076/1124] scsi: target: core: Keep Block Limits VPD page 64 bytes without atomic writes
+Date: Wed, 16 Dec 2026 15:36:57 +0100
+Message-ID: <20261216145344.549440532@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,47 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Melissa Wen <mwen@igalia.com>
+From: Lukas Herbolt <lherbolt@redhat.com>
 
-[ Upstream commit f07e7628efe815fb7e4b17eeb3f0f00b7abeafd4 ]
+[ Upstream commit aa4c3f7f1c683cbe2da332774e439376d651faa0 ]
 
-Commit 0e26cc72c71c ("drm: Refuse to async flip with atomic prop
-changes") only allows async flip with plane's framebuffer and a few
-related plane property changes and don't include color management
-properties.
+Commit 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+changed the Block Limits VPD page (0xb0) length reported by LIO from 0x3c
+(64 bytes including the 4-byte header) to 40 (44 bytes total) when thin
+provisioning is enabled and the backend does not support atomic writes,
+which is always the case for fileio.
 
-Apply the same rule to colorops: accept a value that matches the current
-state, so userspace can keep resubmitting its whole color pipeline with
-every flip, and reject any change with -EINVAL.
+The SCSI disk driver only reads the thin provisioning fields of the Block
+Limits VPD page when the page is at least 64 bytes long (see
+sd_read_block_limits() in drivers/scsi/sd.c; this requirement dates back to
+the original "buffer[3] == 0x3c" check added in 2011).  With a 44-byte page
+the MAXIMUM UNMAP LBA COUNT, MAXIMUM UNMAP BLOCK DESCRIPTOR COUNT, OPTIMAL
+UNMAP GRANULARITY and MAXIMUM WRITE SAME LENGTH fields are ignored by the
+initiator and sdkp->max_ws_blocks and sdkp->max_unmap_blocks remain zero.
 
-Fixes: cfc27680ee20 ("drm/colorop: Introduce new drm_colorop mode object")
-Reviewed-by: Xaver Hugl <xaver.hugl@kde.org>
-Signed-off-by: Melissa Wen <mwen@igalia.com>
-Link: https://patch.msgid.link/20261124183532.1335786-1-mwen@igalia.com
+As a result, for LIO fileio LUNs (and iblock LUNs whose backing device does
+not support atomic writes) the SCSI disk driver falls back to
+SD_MAX_WS16_BLOCKS and advertises a discard limit of 4 GiB - 512 bytes
+instead of the max_write_same_len-based limit of the target, so WRITE SAME
+based discards larger than max_write_same_len fail with
+TCM_INVALID_CDB_FIELD:
+
+  WRITE_SAME sectors: 4097 exceeds max_write_same_len: 4096
+
+Discards are also silently disabled for LUNs that only advertise
+emulate_tpu, because sd_discard_mode() requires max_unmap_blocks to be
+non-zero to select UNMAP mode.
+
+Restore the pre-710ad826e300 behavior and keep declaring a 60-byte (64
+bytes total) page when thin provisioning is enabled, with the atomic write
+fields left zero-filled.  The buffer is allocated with kzalloc() in
+spc_emulate_inquiry(), so no explicit zeroing is needed.
+
+Fixes: 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
+Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
+Link: https://patch.msgid.link/20261204141731.1482104-1-lherbolt@redhat.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_atomic_uapi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/target/target_core_spc.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
-index 68d59e17ffc2d..5f5feddd55bb7 100644
---- a/drivers/gpu/drm/drm_atomic_uapi.c
-+++ b/drivers/gpu/drm/drm_atomic_uapi.c
-@@ -1315,6 +1315,14 @@ int drm_atomic_set_property(struct drm_atomic_commit *state,
- 			break;
- 		}
+diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
+index f964a531e053a..3fe81eb0ceccd 100644
+--- a/drivers/target/target_core_spc.c
++++ b/drivers/target/target_core_spc.c
+@@ -598,7 +598,15 @@ spc_emulate_evpd_b0(struct se_cmd *cmd, unsigned char *buf)
+ 	 */
+ 	put_unaligned_be64(dev->dev_attrib.max_write_same_len, &buf[36]);
  
-+		if (async_flip) {
-+			/* no-op changes are always allowed */
-+			ret = drm_atomic_colorop_get_property(colorop, colorop_state,
-+							      prop, &old_val);
-+			ret = drm_atomic_check_prop_changes(ret, old_val, prop_value, prop);
-+			break;
-+		}
-+
- 		ret = drm_atomic_colorop_set_property(colorop, colorop_state,
- 						      file_priv, prop, prop_value,
- 						      &replaced);
+-	put_unaligned_be16(40, &buf[2]);
++	/*
++	 * The thin provisioning fields end at byte 43, but the SCSI disk
++	 * driver only reads them if the page is at least 64 bytes long
++	 * (see sd_read_block_limits()). Keep declaring the full page
++	 * length including the (zeroed) atomic write fields when atomic
++	 * writes are not supported, as was done before atomic write
++	 * support was added.
++	 */
++	put_unaligned_be16(60, &buf[2]);
+ 
+ try_atomic:
+ 	/*
 -- 
 2.53.0
 
