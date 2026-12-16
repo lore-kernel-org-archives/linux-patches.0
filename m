@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445330;
-	b=nUvw7KCeFssCcKTgTxPcPgWNs1TVzX/PSw27mP6xTWfSWUWNwpu6k50HUVnjDaE6YkcM
-	 cSdbt/rsmYPm4QMyylGLxFU+BLee6cb8m0XeJP2Y2yMhLCUEOPvwrh2rdQcSsqcgzR8Bv
-	 7VVwfRXV2+85Pl3PcWqAUlCn9WYVzFVDxBJ+NC1xmVv6TJWXxzBzWQIN+nnSCsd8maIZ6
-	 oAD00U9DWJBc/PuA1aBHwOYBYGeVC4TIZoTGaaJ+iCy/vaHOJcrQ/EIDn5FD7enpQcNUH
-	 2jf3C5pMm/agrdm3pci1jT+XBU57BUFmC4p3YZZs6MNUMPqvx32jJjHz5FTHp2i5g/w==
+	t=1797445333;
+	b=WAMIql5w+JFHukg+GLSnyi+1bJ0t1E4aRdqRhCfDXv8OatK8b10KV6STH44qnQ1S2sFs
+	 Llot+kE8jl36WEnHqhmz5qBDRNgZ/4+WRaVglf8Gibj6EQsll6vUPnac0VR/bTxHCvZtN
+	 uKIryjyn73xQs5am9uC3zUrys23NN7z8ZEoLDErs/U9OTl6+wRG53/wqGrxHf2HZbiukZ
+	 x07TygFbUK87OQMiUXSQ2q1kByuIDNJ+wtmhN8gDgIn7PvVWGziMY6iS0JeQPAcAS0Sy/
+	 mt752cnvNnRDyP8IdFhv62b/+LplFEbSgEpw/BCB8PHEGEK7tF8aT4FxT4oPZJQmepw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=51A6HmVPZVBJ+3cYi+14bNs/QVHV5mVUrBFA9c/FLqg=;
-	b=MMZaQHPPZ6EOnXJjvYIj+UwLOKTw5u2+WNby0B6AtgpgwUvkNvNnyXJ+t1jYhRNg2g6h
-	 7dkAkyj6JxSpky+V9OgvkPpY7gDKvaMwX6uSndEPifzdXQ71aGSKhBFqclOfg3CCDLMDO
-	 6TcAkH0J0CrmWIdnoqi6A//qyja1Boh2hUfmDABpAkQ9X3fAo4OSdldX9QsT2t77hhsoH
-	 XKQt2UG45gvFtXsHNCX4Yf3C5TNaXRjNQu+wQ13rAiZ9j5oPCNnkZmkk28ksp3/qFYMbY
-	 hFkbRZ//D8MUVh53ZEVhSPJDIaQiCThGx3FFOMwSP3JsuolCs82ahFxtCaIN+MQfZLA==
+	bh=A3WgAuqXNnhcMC1mrsy8heUqvqpX1EvDE8Rwcxa9hK8=;
+	b=zlKYSwXCkxAXtKcCK6CIU0yWtzUGyxsplI3LzYioqQfiB4WhZa234iHcMeQ5k5tqE0TB
+	 i62blduhzLGfPJWzz8oNeQhcIf+YkqlX6aKh8MQ8vLb179BXPF/aK29IVOG3WgtHSqBN5
+	 WvxvG0RF21HyKUa9Z5IxcpOGvrtm2ofeJyIrG1QjJC8G4YMRn9igSu6jAjUju6ZfAjNIa
+	 Yqs6Wp3Hu/9nQYsvh6fYJK8fe4GN8mwRvqnEqp/Bl3Yq8vrwY//u48H1L23SI26QYCrH2
+	 rfNo3v1ALwlV5pySl0oq/XhhENiNVLRNvmk8xn9LEvf9ttOmJ3cNAWExg2cmp/gl1Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3LDbQbD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUDTHXKI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44362606A320;
-	Wed, 16 Dec 2026 18:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AEA606A31D;
+	Wed, 16 Dec 2026 18:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e3LDbQbD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E011F00936;
-	Wed, 16 Dec 2026 18:22:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUDTHXKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB7D1F00936;
+	Wed, 16 Dec 2026 18:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445330;
-	bh=51A6HmVPZVBJ+3cYi+14bNs/QVHV5mVUrBFA9c/FLqg=;
+	s=korg; t=1797445332;
+	bh=A3WgAuqXNnhcMC1mrsy8heUqvqpX1EvDE8Rwcxa9hK8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e3LDbQbDr3i8O3zI78+ob15KZ30zE7EJlqpvmWbmvBMHQId2pypk454XHDyZ2FS3r
-	 pmNEyLQ9MFm/1XXFoM5Vd0yulU+i4OxDJtR3fwUhoWZMpnEjfo0WAopHs79WQ6hgrE
-	 +5cgivQwV+ajVExUH51t7W3wh7AsW/Aii4sNPFcA=
+	b=FUDTHXKIju4quLn+WvVtiz4sny+t5lRqDEWae1NJwkjj1yr1FeDQuN4dNdYvsyT39
+	 SULX97S1/pFCo3/2jvrDICyF7rjS3MCCLQuK4kdjllDvzFGJZxh/4Vkr0e7m3PJoQ0
+	 Tjjph8WOfnP79i5eqpgEYXzEBZ5ks2H3tg7R69nk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksei Berezin <8967858b87@gmail.com>,
 	stable <stable@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Subject: [PATCH 6.1 423/540] usb: typec: ucsi: acpi: Add quirk for ASUS ROG Zephyrus Duo 16 GX650PI
-Date: Wed, 16 Dec 2026 15:51:20 +0100
-Message-ID: <20261216145258.000854390@linuxfoundation.org>
+	Kyle Farrell <kaf@nwlink.com>,
+	Neill Kapron <nkapron@google.com>
+Subject: [PATCH 6.1 406/540] usb: gadget: u_audio: dont exceed maxpacket when adding a residue frame
+Date: Wed, 16 Dec 2026 15:51:03 +0100
+Message-ID: <20261216145257.569489282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,52 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aleksei Berezin <8967858b87@gmail.com>
+From: Kyle Farrell <kaf@nwlink.com>
 
-commit 4edb1f316c7a1eb56e0ede5bf01360ee7e670231 upstream.
+commit d14ac98f16a6bcb9d0b8ec49bfd39e4eef793c7d upstream.
 
-On the ASUS ROG Zephyrus Duo 16 (GX650PI, BIOS GX650PI.314) the firmware
-loads the EC-based variant of the AMD CPM UCSI SSDT ("CPMUCSI"). Its _DSM
-read function only copies MESSAGE_IN and CCI from the EC into the shared
-mailbox and never fills in the VERSION field. The only code that sets the
-version (M31F) lives in the "UCSIPLT" SSDT of the I2C-based variant, which
-is present in the firmware image but not loaded on this machine.
+u_audio_iso_complete() clamps the base packet size to ep->maxpacket
+and accumulates fractional-frame residue in p_residue_mil. Once a
+whole frame has accumulated, it is appended to the packet without
+checking whether it fits within ep->maxpacket.
 
-As a result ucsi_register() reads a zero version and the probe fails
-silently with -ENODEV, so neither Type-C port is registered and no
-typec, usb_power_delivery or ucsi-source-psy devices are created.
+Only append the extra frame if it fits. Consume the accumulated
+residue whether or not the frame is sent, preventing it from growing
+when the additional frame cannot fit. When the frame fits, behavior
+is unchanged. Otherwise, the stream cannot sustain the requested
+sample rate.
 
-Reuse the existing zero-version workaround from the Acer Nitro ANV15-41
-quirk and assume UCSI 1.2 on this machine. With this change both ports,
-the PD partner and the UCSI power supplies are registered and report the
-connected USB PD charger correctly.
+For example, with 27 channels of 32-bit samples at 19200 Hz on a
+high-speed link with p_hs_bint=3, the required packet size of 1080
+bytes is capped at 1024. The base packet is 972 bytes, but appending
+a residue frame increases it to 1080 bytes, exceeding the allocated
+request buffer by 56 bytes.
 
-Assisted-by: Claude Opus 5.5 iasl
-Signed-off-by: Aleksei Berezin <8967858b87@gmail.com>
+Fixes: 9bb87f168931 ("usb: gadget: f_uac2: send reasonably sized packets")
 Cc: stable <stable@kernel.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20261009-usb-next-v1-1-95a2288ad9b2@gmail.com
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-174688@kernel.org/
+Signed-off-by: Kyle Farrell <kaf@nwlink.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261026231026.721536-1-kaf@nwlink.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/gadget/function/u_audio.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -257,6 +257,13 @@ static const struct dmi_system_id ucsi_a
- 	},
- 	{
- 		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_BOARD_NAME, "GX650PI"),
-+		},
-+		.driver_data = (void *)&ucsi_acer_ops,
-+	},
-+	{
-+		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
- 			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
- 		},
+--- a/drivers/usb/gadget/function/u_audio.c
++++ b/drivers/usb/gadget/function/u_audio.c
+@@ -230,9 +230,13 @@ static void u_audio_iso_complete(struct
+ 		do_div(div_result, uac->p_interval);
+ 		do_div(div_result, 1000000);
+ 		if ((unsigned int) div_result >= uac->p_framesize) {
+-			req->length += uac->p_framesize;
++			/* req->length is bounded by ep->maxpacket above. */
++			if (uac->p_framesize <= ep->maxpacket - req->length) {
++				req->length += uac->p_framesize;
++				pr_debug("increased req length to %d\n", req->length);
++			}
++
+ 			uac->p_residue_mil -= uac->p_framesize * p_interval_mil;
+-			pr_debug("increased req length to %d\n", req->length);
+ 		}
+ 		pr_debug("remains uac->p_residue_mil %llu\n", uac->p_residue_mil);
+ 
 
 
