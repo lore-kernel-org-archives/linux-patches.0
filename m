@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433310;
-	b=BW5s1qFttonJuUlcxBhKevWNzQw128nL9pByoM5oTQZsakb80H26MThnz2XJIIddTMjU
-	 VSc0wuKYutYwar90AtGguDTHLwFTMq+CkEqKks2BTExZoCEzdka67+gxfx9MNF8mZjpdU
-	 VWZej8vnSFc6aGVELCYr5371SRmu/hpnjaNQ8HxiyKmP/V6t9JmhGIKMz3zewaw8snIFZ
-	 9HDi42aGZE5ww0vNMuy5uYBfOjI9rSazMXO3i0HlylEt1UfehZPZZfISlr1goteJSgUfc
-	 sziW2pw6ONdlRyTO6pmGoQuIM2iQ2TQ4Y/yLW3lF4m/1mgkGhPkE3lFiGwBnu2hFQOw==
+	t=1797433313;
+	b=laOtiuoqxakdGiONQTf93YUp+AGuViMGexef/AXNRm49cmUmwFjCMrbyjIVpvMWUrGPm
+	 SVhfyGy1hY9KIyBJJuCiEhqngOHOW13NRUguWaxDyHMLy13vj392szdx39+ZPZDJgSlPK
+	 7jIL5qhWdpY2zEGk7pe3D1DIKUMPpgcdSVeopWOd0XjU7/CAfYWtoMUaRk/Z0nz7yFHxL
+	 V4b6o717/uiWycdJ2H9yG9SG3IqdRSDk9My5FZOhUFO/e26UvGIt/LbWyvrWA1RVwQ1PK
+	 0UOmcsIeBOs/M7tVBFRoh+nHr3zEz2GI01aO5Re5WnrC6vFKuWzhcn82UH67P3iQ/tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OxipP4MvjnmnlKpy7Gd1zPuapoX9+96JtL1+4OMVEzs=;
-	b=REiyfDFKWNHTNRXZDAYlm0V4eIFex9pV9M4+Gfqzs4MQxi1/NedSGlcq33CSfGMrLQ36
-	 2npagKOW1k13qL2hNlxFRx66aRuLeOYmsVCBKuXAoryccdNm7LUFMuu/+ar564nCjJ7Jj
-	 hv6Zwu8SYtD2oqftSv7F9jacxlZdA+lyNJlKfJHH7AmchII1IGTKaTSw8B2XYP0tZS+OK
-	 zN1YFBBX/O2igRLtZXDTQKBE3zr2iBEMTd0gpAs2NBUaNVWZl3+hUEc0gtkhFcHl2RRxV
-	 fLgUCrx8QiuP8gC3VxFaaq2NVIr/6kpzNrd9V0dlzcLnQiQTQQVlT9/09kVvF/pVNvw==
+	bh=7JfvthFwCV9eA8Sb0L889xthjoNjYCmRHVM0eZvBBgU=;
+	b=tFR2RTa9aKDAFNfrS/nsQAVoz0ASD1ANBwEBteJdc8Ogd6Ixe0kgVHXqncTVudsNKbQh
+	 fe1F+hKS4w8EtO+KeN2ZkZa2D5YNYevgT+dAisVVBmae2/yIAqCChO+ey152BGVGJDESS
+	 nd9qNKl2ZvvTtUHvzyG6L4U0Tn9L2EdDmlAeedrVKH6ITjEPtoh84A+D3k9L2p048ed9f
+	 LfrYKoYUNA8cbyxqjSKU1k61zIFHXZEyswv+82cTnkkUpsLkBeCuDSacis0aLKIoTViaP
+	 YDlUjXZN2y4QZQ+4D6fLOH7KOz8FoivTSt+rX8VwEtC31uJLJeXc/wHEOEO9M/PPcxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dfnyba4H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXsEfTbD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE69606A31D;
-	Wed, 16 Dec 2026 15:01:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2873F606A31D;
+	Wed, 16 Dec 2026 15:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dfnyba4H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B06BC1F00936;
-	Wed, 16 Dec 2026 15:01:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXsEfTbD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE0F1F00936;
+	Wed, 16 Dec 2026 15:01:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433310;
-	bh=OxipP4MvjnmnlKpy7Gd1zPuapoX9+96JtL1+4OMVEzs=;
+	s=korg; t=1797433313;
+	bh=7JfvthFwCV9eA8Sb0L889xthjoNjYCmRHVM0eZvBBgU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dfnyba4Hkk6lJMs07u3Ou7aMeoaW+14N5LD73TM0QukGKp1oF4fJR5Thu7aDmEUaw
-	 mbvOR556pchpmfPO0TimArzTS6zeaeWEryQdnQ14BEJyfIiU1vcj6KBaJKJfAQv+gc
-	 gWUH1YkVf4b6OLLRmCCIL9Z5rciV5i/dEvn1DwWY=
+	b=pXsEfTbD0C1lIBgFAG9OGQGdo3huCHFENBxn7WkpqUZjzH+REmOZQszv0sXjLYe+s
+	 MaEjwZN31PrBn+XK6Kt6ARr4r+ncUjxrW6hdwfgEPsKFlaTIqtp6ysT4zlYyqNE8X5
+	 dbPWvjTH/gMxzD39FsDPWBYp4oXk0zU9I9gvIX7w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Uri Dar <udar@nvidia.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0120/1124] net/mlx5: Enter error state on surprise removal
-Date: Wed, 16 Dec 2026 15:37:41 +0100
-Message-ID: <20261216145345.615988497@linuxfoundation.org>
+Subject: [PATCH 7.3 0121/1124] gtp: dont account echo responses to the ingress device
+Date: Wed, 16 Dec 2026 15:37:42 +0100
+Message-ID: <20261216145345.641247255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,84 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uri Dar <udar@nvidia.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 2a8133b10d21cd65ccdf0cba9279b8fae2938297 ]
+[ Upstream commit a9b43e10b3b7747fcd25598537cdbfd0699fbbba ]
 
-On PCI surprise removal, remove_one() drains the health work before
-tearing the device down, so the fatal health work never puts the dead
-device in error state. Work already posted to the device, such as the
-IPoIB multicast leave MADs sent during IB unregister, then never
-completes and the removal hangs in mcast_remove_one().
+gtp0_send_echo_resp_ip() and gtp1u_send_echo_resp() turn the received
+skb into the echo response and pass it to udp_tunnel_xmit_skb() with
+skb->dev still set to the device the request arrived on. iptunnel_xmit()
+then calls iptunnel_xmit_stats() on that device, which only handles
+NETDEV_PCPU_STAT_TSTATS and NETDEV_PCPU_STAT_DSTATS. A request received
+on lo, which has NETDEV_PCPU_STAT_LSTATS, hits the WARN_ON_ONCE() there:
 
-On remove_one(), after draining the health work, enter error state if
-the device is dead. Do it without the "previous error is still being
-handled" check of mlx5_enter_error_state(): once the health work is
-drained, nobody else will handle an error that poll_health() already
-marked. Skip it when the device is not loaded, for example after a
-failed reload: the command interface may not be set up, and no driver
-is left waiting on the device.
+  WARNING: include/net/ip_tunnels.h:701 at iptunnel_xmit+0x646/0xb50
+  Call Trace:
+   <IRQ>
+   gtp_encap_recv+0x14ae/0x22e0
+   udp_queue_rcv_one_skb+0x60c/0xc50
+   udp_unicast_rcv_skb+0xc1/0x2c0
+   ip_protocol_deliver_rcu+0x1e6/0x360
+   ip_local_deliver_finish+0x35a/0x5b0
 
-Fixes: 41798df9bfca ("net/mlx5: Drain wq first during PCI device removal")
-Signed-off-by: Uri Dar <udar@nvidia.com>
-Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261202194317.3593082-1-tariqt@nvidia.com
+Before commit 8431c602f551 ("ip_tunnel: adapt iptunnel_xmit_stats() to
+NETDEV_PCPU_STAT_DSTATS"), iptunnel_xmit_stats() updated dev->tstats of
+the ingress device whatever stats type it had. On such kernels, such as
+linux-6.1.y, a request received on lo writes 16 bytes past lo's per-CPU
+pcpu_lstats.
+
+The response is not traffic of the ingress device. Clear skb->dev before
+sending it: iptunnel_xmit() skips the stats update for a NULL skb->dev,
+and ip_output() takes the egress device from the route.
+
+Fixes: 9af41cc33471 ("gtp: Implement GTP echo response")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/179607412886.627476.9845250289077797086@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/health.c    | 12 ++++++++++++
- drivers/net/ethernet/mellanox/mlx5/core/main.c      |  1 +
- drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h |  1 +
- 3 files changed, 14 insertions(+)
+ drivers/net/gtp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/health.c b/drivers/net/ethernet/mellanox/mlx5/core/health.c
-index aeeb136f5ebc7..622c9e0f065d9 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/health.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/health.c
-@@ -224,6 +224,18 @@ void mlx5_enter_error_state(struct mlx5_core_dev *dev, bool force)
- 	mutex_unlock(&dev->intf_state_mutex);
- }
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 88c8d9831aaa1..4fff66288e949 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -450,6 +450,7 @@ static int gtp0_send_echo_resp_ip(struct gtp_dev *gtp, struct sk_buff *skb)
+ 		return -1;
+ 	}
  
-+/* Caller must drain the fw_reset and health work before calling this */
-+void mlx5_health_enter_error_state_drained(struct mlx5_core_dev *dev)
-+{
-+	if (!mlx5_health_check_fatal_sensors(dev))
-+		return;
-+
-+	mutex_lock(&dev->intf_state_mutex);
-+	if (test_bit(MLX5_INTERFACE_STATE_UP, &dev->intf_state))
-+		enter_error_state(dev, false);
-+	mutex_unlock(&dev->intf_state_mutex);
-+}
-+
- void mlx5_error_sw_reset(struct mlx5_core_dev *dev)
- {
- 	unsigned long end, delay_ms = mlx5_tout_ms(dev, PCI_TOGGLE);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/main.c b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-index fe98e35d15d21..8cd86c2222a2f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/main.c
-@@ -2010,6 +2010,7 @@ static void remove_one(struct pci_dev *pdev)
- 	set_bit(MLX5_BREAK_FW_WAIT, &dev->intf_state);
- 	mlx5_drain_fw_reset(dev);
- 	mlx5_drain_health_wq(dev);
-+	mlx5_health_enter_error_state_drained(dev);
- 	mlx5_sriov_disable(pdev, false);
- 	mlx5_uninit_one(dev);
- 	mlx5_shd_uninit(dev);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-index d6713a2ce6769..d9ac89317b8a6 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h
-@@ -231,6 +231,7 @@ int mlx5_cmd_teardown_hca(struct mlx5_core_dev *dev);
- int mlx5_cmd_force_teardown_hca(struct mlx5_core_dev *dev);
- int mlx5_cmd_fast_teardown_hca(struct mlx5_core_dev *dev);
- void mlx5_enter_error_state(struct mlx5_core_dev *dev, bool force);
-+void mlx5_health_enter_error_state_drained(struct mlx5_core_dev *dev);
- void mlx5_error_sw_reset(struct mlx5_core_dev *dev);
- u32 mlx5_health_check_fatal_sensors(struct mlx5_core_dev *dev);
- int mlx5_health_wait_pci_up(struct mlx5_core_dev *dev);
++	skb->dev = NULL;
+ 	udp_tunnel_xmit_skb(rt, gtp->sk0, skb,
+ 			    fl4.saddr, fl4.daddr,
+ 			    iph->tos,
+@@ -713,6 +714,7 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 		return -1;
+ 	}
+ 
++	skb->dev = NULL;
+ 	udp_tunnel_xmit_skb(rt, gtp->sk1u, skb,
+ 			    fl4.saddr, fl4.daddr,
+ 			    iph->tos,
 -- 
 2.53.0
 
