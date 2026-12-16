@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433141;
-	b=Zz6fUMb5VgsZWDjT4A80RxZRJ8N3BokijsFp+a37ZnAiJJKfKyioEsyFqUClB8ztnBlu
-	 GHKrImUNFMCCYdWvsQI0WdCjGpfz1LLXYW38Rm7aRwFnpZk92KPDUo8I5d/FjMQy4TyL/
-	 avcVZIIKSlJNJjGSFV5zWsKRCf9T6Njbk1xRPU+fMz3ajJsiyqPTfnTOXLKAehqwJW8SR
-	 S+V4DHbtTHf/RyNA4qxYCuRJ5IGpgZh/C8JxNd32wFzrdUsQ+LEUrzTbpRG6EpfeYdlU1
-	 sJh8GZAGqssbBUlS9lGXt5Z8jfKED+A68V5V4tIcDZj5X1vn11TH5gIa7C3WuN8vugw==
+	t=1797433144;
+	b=nYDaF7zNkogJfkPdOgMCSSnEnmoiVoX0Mr0ELB1fx5plE6Lz07/aT9EVWba2CRwul3IY
+	 ha+KnXivCEPkzF13XFFSlddog9jOTvHH6bPlpUNM3zzkEal2TO7KiZVOCrLXdhUGE3iUW
+	 l4Py6DnVXllG4AJ8JInR1cMLLlsKcx2WMHRVolaFhZjBwsPFr5WcytIzoXffO8YUHl/bb
+	 DEKARMUsR/l/RO9tK1Wy0l81cz52xOoL5PnFhJohfcM0+yPnBcelJrs1EekXj1jTasBoH
+	 zErI7xQBAA6Yf/u08zcbay1TswmmY5Cd9TOB2PrXcRtQfhTW32LC0XrlFLIOKMl3MMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433144;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7KZ02/MFJqWoRAt3tj0cHOV7aRyhoXXO0QRBtDr/xLc=;
-	b=3zJDWiQJl937GihrreIV63twKjFFZYJqDDEQFtlMSVwTSA0nZvFV1vIL0gE4nKIEBqvm
-	 CUOu8ZesgiOd2n3GUlu0bz0wilAE8guslSQDOSONxHzIPIfmCXjw9ZKImphg55BX8tgbQ
-	 pwq9jJM/MAEE91b9BGzJQ6FgVNPR8IUQuFReg54QAj0fhW5WMOvrigDfVJyuZlEfjH5OY
-	 UyUTtgEWDKbiPmxWi2c/6n/+8/wuIwxrs44BPEC4knykf5JoziqCFfYx2joCwESVXiUuk
-	 ViK+nVx9pf+Ee7ntbJmmkFVtyixgamazQjPAFObh4+V7XdmJ8iXOtv3aiOvcB2YrpbA==
+	bh=skktDwtytlQxvpH6tXsjUGV1RBaBw1l18kFCDfUMWs4=;
+	b=aQuL5NSVlHjzNb7ASfmRq2a/Gz70/P3SXp3I6ij8P3MoYm72uHqYajN9yuYq8QN6fQXS
+	 9azgMh2VYBYNb3keJz15L4G78hS54GquhCB6eNJaC9TyjOODqy41inQVQ4aJXFD+HmnHf
+	 rJHkI8EBW6yE6a5TyGWtB8kjAWxcfYJSnqvpn9EKMbWaVtqtg1ZFrzYUpFH1R7Vkfetai
+	 uz4p/hlMG3jsggd3AaGdwhLg/wOU5WnCZ50Gs96nJoDQdWyAIo8Ck0dKnWvQI9er3r6lC
+	 90H7TkQU7Nhf0QY3w9Cu7n15Zz68BDW+ECFARMHvQuvW3VE0txuM1PGELsXOlWrWdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MUe4DsOo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5pNY25p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB372606A321;
-	Wed, 16 Dec 2026 14:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF12606A322;
+	Wed, 16 Dec 2026 14:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MUe4DsOo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8B21F01562;
-	Wed, 16 Dec 2026 14:59:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5pNY25p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC32A1F00936;
+	Wed, 16 Dec 2026 14:59:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433141;
-	bh=7KZ02/MFJqWoRAt3tj0cHOV7aRyhoXXO0QRBtDr/xLc=;
+	s=korg; t=1797433144;
+	bh=skktDwtytlQxvpH6tXsjUGV1RBaBw1l18kFCDfUMWs4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MUe4DsOowwJZ4DBLUrx/cb/QNQiulPYoPifgweT7qv9Y+cnbOq7oolB/hfhJdnJFz
-	 Ay/ZJxpDNXWJcWpkI23iNoEXgqIrVYRwyeI3WP5wrY/gVj1Q6gluWdXw3IeDAUo/Kr
-	 cb/B4vmxIfY5ZPqJmmVEU4kgQRvzdjWnmD5g3IM0=
+	b=I5pNY25pfVlzCPak2FHPasIQa7zwwFCrUfzXNxknyVC8JbDeO0s2x3uhg0XahK/hT
+	 zJD5HKEwINieUMTT7iDn5v5BQSba+VVstMIud28vsdYaOMYvuI1GMorbgF5Qaa2vXN
+	 sGr70DZCHpFVF0uFRplHxgD0ZfWCi8j8rCpALKZ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paolo Abeni <pabeni@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0099/1124] tls: avoid recursion in tls_rx_rec_wait()
-Date: Wed, 16 Dec 2026 15:37:20 +0100
-Message-ID: <20261216145345.110996258@linuxfoundation.org>
+Subject: [PATCH 7.3 0100/1124] tcp: Correct wscale mismatch in tcp_acceptable_seq().
+Date: Wed, 16 Dec 2026 15:37:21 +0100
+Message-ID: <20261216145345.134610436@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,76 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dickson Wu <dickson.wu@certik.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit fa381479d45d84171c19aa0d4ed7335030fe0c71 ]
+[ Upstream commit 16b0459c5be9f7fc9343af374e2674273e23eefe ]
 
-When a ready record disappears from the TCP receive queue while the
-socket lock is released, tls_strp_msg_load() returns false and
-tls_rx_rec_wait() retries by calling itself.
+tcp_acceptable_seq() returns SEQ for ACK or RST.
 
-The wait-queue helpers receive a pointer to a wait entry on this
-function's stack. The compiler cannot tell whether they still have
-that pointer after the entry is removed, so it keeps the stack frame
-when the function calls itself again. GCC 14.2.0 and 15.3.0 and Clang
-19.1.7 and 20.1.8 all emit a call on x86_64 defconfig with CONFIG_TLS=y,
-both with and without KASAN. Each retry adds 128 to 288 bytes to the
-kernel stack.
+Before the cited commit, when tcp_wnd_end() is smaller than
+tp->snd_nxt, it thinks the window size is shrunk and returned
+tcp_wnd_end() instead of tp->snd_nxt.
 
-A local user can keep draining the queue with TCP_ZEROCOPY_RECEIVE while
-a reader waits and overflow the kernel stack. With CONFIG_VMAP_STACK
-that hits the guard page and panics.
+However, with Window Scaling, the peer's buffer size could look
+smaller than actual, e.g. with wscale=7, 1000 bytes is advertised
+as 896 bytes ((1000 >> 7) << 7).
 
-Go back to the top of the function instead, as suggested when the
-retry was added, resetting released and ret to what the recursive call
-used.
+So, the cited commit started to return tp->snd_nxt when
+tp->snd_nxt - tcp_wnd_end(tp) is smaller than 1 scaled value.
 
-Suggested-by: Paolo Abeni <pabeni@redhat.com>
-Link: https://lore.kernel.org/netdev/b3a83032-8ed4-4d5d-9df9-6dbd02acac1c@redhat.com/
-Fixes: 6db015fc4b5d ("tls: handle data disappearing from under the TLS ULP")
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
-Link: https://patch.msgid.link/20261201-ktls-recwait-v2-1-12d374acc0ae@certik.com
+But it used tp->rx_opt.rcv_wscale, which is the host's wscale
+instead of the peer's wscale, tp->rx_opt.snd_wscale.
+
+This results in ACK/RST with left-shifted SEQ if the peer's
+wscale is larger, or out-of-bound SEQ if the peer's wscale
+is smaller, triggering challenge ACK.
+
+Let's use the peer's wscale.
+
+This can be reproduced with the following script.
+
+  --strict_segments
+    0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+   +0 setsockopt(3, SOL_TCP, 10, [65535], 4) = 0 // TCP_WINDOW_CLAMP
+   +0 bind(3, ..., ...) = 0
+   +0 listen(3, 1) = 0
+  +.1 < S  0:0(0) win 32768 <mss 1000,nop,wscale 7>
+   +0 > S. 0:0(0) ack 1 <mss 1440,nop,wscale 0>
+   +0 < .  1:1(0) ack 1 win 100
+  +.1 accept(3, ..., ...) = 4
+  +.1 write(4, ..., 1000) = 1000
+   +0 > P. 1:1001(1000) ack 1
+  +.1 write(4, ..., 1000) = 1000
+   +0 > P. 1001:2001(1000) ack 1
+  +.1 < P. 1:2(1) ack 1001 win 7
+   +0 > . 1897:1897(0) ack 2
+
+Without the patch, the last ACK is sent with SEQ being 1897,
+which should be 2001.
+
+Fixes: a4ecb15a2432 ("tcp: accommodate sequence number to a peer's shrunk receive window caused by precision loss in window scaling")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261203031139.1898493-1-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tls/tls_sw.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ net/ipv4/tcp_output.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index ea76a45956e15..8f2b25d3af1b3 100644
---- a/net/tls/tls_sw.c
-+++ b/net/tls/tls_sw.c
-@@ -1112,12 +1112,13 @@ void tls_sw_splice_eof(struct socket *sock)
- static int
- tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
- {
--	struct tls_context *tls_ctx = tls_get_ctx(sk);
--	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
-+	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_get_ctx(sk));
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
--	int ret = 0;
- 	long timeo;
-+	int ret;
+diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
+index 9f47b6644ed4d..fffae85f8b388 100644
+--- a/net/ipv4/tcp_output.c
++++ b/net/ipv4/tcp_output.c
+@@ -116,7 +116,7 @@ static inline __u32 tcp_acceptable_seq(const struct sock *sk)
  
-+retry:
-+	ret = 0;
- 	/* a rekey is pending, let userspace deal with it */
- 	if (unlikely(ctx->key_update_pending))
- 		return -EKEYEXPIRED;
-@@ -1178,8 +1179,10 @@ tls_rx_rec_wait(struct sock *sk, bool nonblock, bool released, bool has_copied)
- 			return sock_intr_errno(timeo);
- 	}
- 
--	if (unlikely(!tls_strp_msg_load(&ctx->strp, released)))
--		return tls_rx_rec_wait(sk, nonblock, false, has_copied);
-+	if (unlikely(!tls_strp_msg_load(&ctx->strp, released))) {
-+		released = false;
-+		goto retry;
-+	}
- 
- 	return 1;
- }
+ 	if (!before(tcp_wnd_end(tp), tp->snd_nxt) ||
+ 	    (tp->rx_opt.wscale_ok &&
+-	     ((tp->snd_nxt - tcp_wnd_end(tp)) < (1 << tp->rx_opt.rcv_wscale))))
++	     ((tp->snd_nxt - tcp_wnd_end(tp)) < (1 << tp->rx_opt.snd_wscale))))
+ 		return tp->snd_nxt;
+ 	else
+ 		return tcp_wnd_end(tp);
 -- 
 2.53.0
 
