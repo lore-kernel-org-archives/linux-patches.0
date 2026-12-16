@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442881;
-	b=ysiJRVRtdGPvR4QwAuJI1hLxZCQeU41snnMDlT++dG7VHQRi1pWY96voWIXnbiOaQgp7
-	 eWzBHRlqkvKCcZ+JitS44PxlKz3AiRlrsf5HvqFQGWp4qv/kwWZxXSVUxUbCuRbaAsxp0
-	 jiZDdPUdRB5OtTiTbqlVjJLMcohbVRMKL5t3oyd0Iw+h4UswIOC9/gHz0QaCxlDKXjaVo
-	 rANmaGNw0OWA75rdA7tbe8jerQs77FR9N5yFwkLVdUXXcKR/jjeWuX5r+faacKE/XjFRh
-	 CpBo1xf7T6aljHBnQv+aM/B03qsIOTqWgZ4nvb5NROp3Vszrc72wrknjjHaf4JngZmw==
+	t=1797442884;
+	b=hCk+kjB5RD98Mi0DDC6JmU4zVhtj1ctmSbAMCnQBtT34ptCMDbvgslK3PxY9abZl2hlb
+	 cGl/9G56GHrf/FSkR+DBjqYetT/Ioq1aEWbs4UxAxbQOgDkG5/fZPKC2ZZyEVuo4vkFAP
+	 b9/w60FT2gJc9qLUCgb+maIMwigRls3NQgycDRfk9INeE23XyuvC6peMMEft/f2yjBkDH
+	 aWYitcbO/ybCgLonzF2fm1Y30Jc03zBmWDScHClx2T5gcn8FhpIZzDa5RGKFsSNJ+dNMN
+	 JMcpaasR4eK4Uq9sdzIsKoZPpodA+DyeZr+gk38foNYujlS1vz2a2NnE0tmf8RjuD8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442884;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/VAlF48lDgXFqBdoOneqIxranHGApjnQr+8lYcvslZg=;
-	b=xUrOROR9yIQhtSyFCN7LRREJKA0pKu7JkuazGUoZnqd01nkXiZg3RefkNKMzUhgyn/CW
-	 Mz8OK2twYUCtZvtvxUjmt0dCpeeMGmP780fby7GehAmmUP7hrJSQG96aPMzx7OWr9IPgZ
-	 oRUK99qwey+OkRzYXP4oui9V718TtZ364ze8h9mXK8TpRmzAxxOpYxEgMH7JC8yYY+Lso
-	 I4YPRe0wT5PUqyZKrRVOp1dwI3Z8bCva3Cfy/OLzDsyNZBeKP3Z1KRmE8kdUOqa75OlRs
-	 37lPAycUEHgzdM6c9Y9bQY2Dqkf5ytqc6YogTVU8T7Ti0QHkvymyQPVXOrPBLlf3uRA==
+	bh=ECkG/9SqwzJZbkkZRsdmrUJ6mVEO0HIDRU33sMpGyQ4=;
+	b=iRGWfeJo2lZyZFrrUjO3bV3te3+qCc8HeSG7DRsJ9KL1CZ1z4iB18Mf5vhoH1f2+CaTJ
+	 gdDdtXfo9jgcieabOYo51fMvH9etiLUFnWSbMAuhE6f6lXpVJ+/VOybXZ4zFWuY3eLeBo
+	 JUzOuWfu7f+LacMkPPXfrOeaL0PyVyogi5Wjh06ae2mGYCLsxFpBNLIWFAi5JyKcbMW8u
+	 wxf/ClO0B9PuO1uldeFXx5eaAOIViAKx0DqnGd7A9L9KBhmBYDuhz1fBP0csbu581EDHs
+	 wS000ueUHZuTGpXzUlkoC7gqRHBxpJCMazBOYuaYfDj//sqTvR/GNTnom7aYmOVzP3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05rTheln;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUs1C+VQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7697606A321;
-	Wed, 16 Dec 2026 17:41:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89ADF606A334;
+	Wed, 16 Dec 2026 17:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05rTheln
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 295301F01565;
-	Wed, 16 Dec 2026 17:41:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUs1C+VQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC231F00936;
+	Wed, 16 Dec 2026 17:41:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442881;
-	bh=/VAlF48lDgXFqBdoOneqIxranHGApjnQr+8lYcvslZg=;
+	s=korg; t=1797442884;
+	bh=ECkG/9SqwzJZbkkZRsdmrUJ6mVEO0HIDRU33sMpGyQ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=05rTheln7XXb7uRcH2g++iJUwSrlmZuL47A1vSkTKTicYPyOc/MAN/2LwUuRaSleN
-	 STuhvGhIfObJNoGvavSrtfoFrYgwntjAwq0EJwuaGWRG5aANNTJLdT1wJvY/UIxL1m
-	 yDrG9wuNomTgDn8UWP33FbH/qqxryGhAH95fqq2c=
+	b=lUs1C+VQezL6oArn/pZV2JvTu2YhzVw+DRZ+rK8EgYS1usiOw1pmiVWZGKmmmv87y
+	 MjmggkwV6HcSfzPjMbIt4qsos4IFS8bwDeH0ZBY1+OM0AyP40Le9CZS8yP91lLVXBr
+	 w6zo2a3+NIJNayamXPH56SeZJ+ZWiTfrhRKx4L6U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Michael Ellerman <mpe@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.6 193/631] selftests/powerpc: override EMIT_TESTS instead of the emit_tests rule
-Date: Wed, 16 Dec 2026 15:46:09 +0100
-Message-ID: <20261216145259.276273751@linuxfoundation.org>
+	Chun-Yi Lee <jlee@suse.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 194/631] Bluetooth: SMP: Fail if local and remote public key X coords match
+Date: Wed, 16 Dec 2026 15:46:10 +0100
+Message-ID: <20261216145259.304431667@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,99 +68,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-[ Upstream commit 6648db997a0b8223fefbee3b4d5391c0d90d0422 ]
+From: Chun-Yi Lee <jlee@suse.com>
 
-The powerpc Makefiles include lib.mk and then define their own
-emit_tests rule, so every selftests build that includes powerpc warns,
-on any architecture:
+[ Upstream commit fd038b82c71baa8dfb80e1781e53c0dbbda84e70 ]
 
-  Makefile:60: warning: overriding recipe for target 'emit_tests'
-  ../lib.mk:183: warning: ignoring old recipe for target 'emit_tests'
+The commit 6d19628f539f ("Bluetooth: SMP: Fail if remote and local public keys are identical")
+ patch be introduced since v5.13. Looks this patch can handle the
+CVE-2021-37577 issue. However, it only checks if the full 64-byte
+public key (X and Y coordinates) is identical, which is insufficient.
 
-lib.mk used to keep the recipe in an EMIT_TESTS variable that Makefiles
-could override, as they still do with RUN_TESTS, INSTALL_RULE and
-CLEAN. Commit d4e59a536f50 ("selftests: Use runner.sh for emit
-targets") dropped the variable, and commit 58b33e78a317
-("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
-then replaced the powerpc EMIT_TESTS definitions with rules.
+In CVE-2021-37577:
+Bluetooth LE and BR/EDR Secure Connections pairing and Secure Simple
+Pairing using the Passkey entry protocol in Bluetooth Core
+Specifications 2.1 through 5.3 may permit an unauthenticated
+man-in-the-middle attacker to identify the Passkey used during pairing
+by reflection of a crafted public key with the same X coordinate as the
+offered public key and by reflection of the authentication evidence of
+the initiating device, potentially permitting this attacker to complete
+authenticated pairing with the responding device using the correct
+Passkey for the pairing session. This is a related issue to
+CVE-2020-26558.
 
-Bring EMIT_TESTS back in lib.mk and override it in the powerpc Makefiles
-again. Mark the lib.mk recipe with '+', so that the powerpc sub-makes
-still get the jobserver, as they did when $(MAKE) was in the rule
-itself. The emitted test lists don't change.
+Furthermore, according to the Bluetooth Core Specification, the remote
+and local public keys should not have the same X coordinate:
 
-Fixes: 58b33e78a317 ("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Acked-by: Michael Ellerman <mpe@kernel.org>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261103232307.1924618-3-sashal@kernel.org
+Bluetooth Core Specification Version: v5.4
+(7.1 PHASE 1: PUBLIC KEY EXCHANGE)
+"If the two public keys have the same X coordinate and neither is the
+debug key (see [Vol 4] Part E, Section 7.6.4), each device should fail
+the pairing process."
+
+Bluetooth Core Specification Version: v6.0
+(7.1 Phase 1: Public key exchange)
+"If the two public keys have the same X coordinate and neither is the
+debug key (see [Vol 4] Part E, Section 7.6.4), each device shall fail
+the pairing process."
+
+To ensure both initiator and responder roles strictly enforce this rule:
+- In smp_cmd_public_key(), restrict the check for the initiator to
+  compare only the 32-byte X coordinate of the public keys rather than
+  the full 64 bytes.
+- In sc_send_public_key(), add the corresponding check for the responder
+  to verify that the 32-byte X coordinate of remote_pk does not match
+  local_pk before transmitting its own public key.
+
+This makes the validation compliant with the specification and mitigates
+CVE-2021-37577 across both pairing roles.
+
+Fixes: 6d19628f539f ("Bluetooth: SMP: Fail if remote and local public keys are identical")
+Link: https://nvd.nist.gov/vuln/detail/cve-2021-37577
+Signed-off-by: Chun-Yi Lee <jlee@suse.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/lib.mk               | 6 +++++-
- tools/testing/selftests/powerpc/Makefile     | 3 ++-
- tools/testing/selftests/powerpc/pmu/Makefile | 3 ++-
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ net/bluetooth/smp.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
-index 01db65c0e84ca..9206bdf1bbf45 100644
---- a/tools/testing/selftests/lib.mk
-+++ b/tools/testing/selftests/lib.mk
-@@ -134,11 +134,15 @@ else
- 	$(error Error: set INSTALL_PATH to use install)
- endif
+diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
+index d9a03e45a876d..1275c49fb1e8d 100644
+--- a/net/bluetooth/smp.c
++++ b/net/bluetooth/smp.c
+@@ -1936,6 +1936,16 @@ static u8 sc_send_public_key(struct smp_chan *smp)
+ 	}
  
--emit_tests:
-+define EMIT_TESTS
- 	for TEST in $(TEST_GEN_PROGS) $(TEST_CUSTOM_PROGS) $(TEST_PROGS); do \
- 		BASENAME_TEST=`basename $$TEST`;	\
- 		echo "$(COLLECTION):$$BASENAME_TEST";	\
- 	done
-+endef
+ done:
++	/* Check if remote and local public keys are the same and debug key is
++	 * not in use.
++	 */
++	if (!test_bit(SMP_FLAG_DEBUG_KEY, &smp->flags) &&
++	    !test_bit(SMP_FLAG_INITIATOR, &smp->flags) &&
++	    !crypto_memneq(smp->remote_pk, smp->local_pk, 32)) {
++		bt_dev_err(hdev, "Remote and local public keys are identical");
++		return SMP_DHKEY_CHECK_FAILED;
++	}
 +
-+emit_tests:
-+	+$(EMIT_TESTS)
+ 	SMP_DBG("Local Public Key X: %32phN", smp->local_pk);
+ 	SMP_DBG("Local Public Key Y: %32phN", smp->local_pk + 32);
  
- # define if isn't already. It is undefined in make O= case.
- ifeq ($(RM),)
-diff --git a/tools/testing/selftests/powerpc/Makefile b/tools/testing/selftests/powerpc/Makefile
-index 7ea42fa02eabd..23f3929ca70b8 100644
---- a/tools/testing/selftests/powerpc/Makefile
-+++ b/tools/testing/selftests/powerpc/Makefile
-@@ -59,11 +59,12 @@ override define INSTALL_RULE
- 	done;
- endef
- 
--emit_tests:
-+override define EMIT_TESTS
- 	+@for TARGET in $(SUB_DIRS); do \
- 		BUILD_TARGET=$(OUTPUT)/$$TARGET;	\
- 		$(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET $@;\
- 	done;
-+endef
- 
- override define CLEAN
- 	+@for TARGET in $(SUB_DIRS); do \
-diff --git a/tools/testing/selftests/powerpc/pmu/Makefile b/tools/testing/selftests/powerpc/pmu/Makefile
-index 48edd0af66f1e..28266a5c6ab55 100644
---- a/tools/testing/selftests/powerpc/pmu/Makefile
-+++ b/tools/testing/selftests/powerpc/pmu/Makefile
-@@ -36,7 +36,7 @@ override define RUN_TESTS
- 	done;
- endef
- 
--emit_tests:
-+override define EMIT_TESTS
- 	for TEST in $(TEST_GEN_PROGS); do \
- 		BASENAME_TEST=`basename $$TEST`;	\
- 		echo "$(COLLECTION):$$BASENAME_TEST";	\
-@@ -45,6 +45,7 @@ emit_tests:
- 		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
- 		$(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests; \
- 	done;
-+endef
- 
- DEFAULT_INSTALL_RULE := $(INSTALL_RULE)
- override define INSTALL_RULE
+@@ -2784,7 +2794,8 @@ static int smp_cmd_public_key(struct l2cap_conn *conn, struct sk_buff *skb)
+ 	 * not in use.
+ 	 */
+ 	if (!test_bit(SMP_FLAG_DEBUG_KEY, &smp->flags) &&
+-	    !crypto_memneq(key, smp->local_pk, 64)) {
++	    test_bit(SMP_FLAG_INITIATOR, &smp->flags) &&
++	    !crypto_memneq(key, smp->local_pk, 32)) {
+ 		bt_dev_err(hdev, "Remote and local public keys are identical");
+ 		return SMP_DHKEY_CHECK_FAILED;
+ 	}
 -- 
 2.53.0
 
