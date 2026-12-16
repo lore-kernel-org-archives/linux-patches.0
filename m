@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442632;
-	b=3G2tD7K6xfA+mlF0IpfEf1gixVrXTSte0sCdH80O/POAbSV3mAswvkCVwpF/F5iAnElE
-	 Es9MvakHTMOvflOKAZ5PMgzJ0ab5D9eOOiGgL5tJ8CNFy5w9YAcOS6yJjA0Kg6xV/Hdzg
-	 PYMVqsM+WfQ3Ty6eSRuXKTH9tOKFAqtT9Wx1hLJSSb4OTxn6cuIZEQW6045cQmk1wGP+Y
-	 PnsRU/9eCDGM/tOpNipRJz4pMCcUCfeUS1wDrKmmGTQO/dNQ3MKBzBs1wqeQK/BcnEsFp
-	 jSTU/55GWbEQ1VM4y9pEMBsw0RDo8/VqEKNTX6Ie8ZC4VRY93BmYibP3afr4OJdNNGw==
+	t=1797442635;
+	b=JFGCz/7Qf1TS9n9hQXGZe3joIrRqaOJJQF8zRdYAOaAY9BtuvNCCvRQfNHd8KY++noGX
+	 E41D95wjUbI5hiDJY5Aju9U+mWkn8WMfgPKhV7xJKrjD73HHT8fWg3b/mHWjnX/xXlMxD
+	 W8Ppi8bOXd7AlUvuykATWXMwwHXyK03GjaGixHafXqN7O9xhPJJlVnHfjiqV4NXBr40PD
+	 3BZihYUeyseqSFkpG/jPiFDveYBQ/VZHquVzPkcYn9WNXzld0PFiufr52bV+eQG/W7UuT
+	 lCEbdffsHbD1i5xjTjesuSvcoXxxEhLuj8w64TnaMLfsmK76N1YUbBtnTE4lcKoxkUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qU8zJQszMfYVKF9aOGCHrsBXLLmHZ4vS970KdJt2tqw=;
-	b=qMEfa9cskvLSb7SumaAh1FS3uubB3bRFgsR3k1slyV8a0wlqtiIhkp23Nl3dLp5jF6aX
-	 rPNpou/+UOcfYGX10PrYhJhN2J2EXjhRVf00N6CKdXVMDKhmns65qW1yPtamepYGlAVha
-	 VuXBrUtASqBiAcgVXN5qd5u3Cl7KSNmhm4Qw8I/jdUsYRuA4ix8kLuAUu1o3epVWJb/Nd
-	 4qIsupdy3hWUsZr+wVdEjRRyoPgIGsZdy2goK6zXW3se4CYF3uWKPQRfNDoMbzbTMp7hY
-	 9bV7ajysS5O1yhI64NVZVSYxjfaGjuZoaS9HambQNTL2fptoKorzR3BoZ5jqIHPWVNA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/rKW/UDQAMeHVBaVDDWDGpu8H9aM0v/sjp+KQjQBcyA=;
+	b=FzmASphVlgK3eVKEXZk1WF5697TS3A4e5ZSgd4dPEy+JnXTe2Ph8S2Smb5LPGHLrQ5z7
+	 I7gMhLA0IROp5OfMgFnPcwgnLvq8C/CCPJRurSO1uPcKRTF/pEwud8nYtG9VBE8+0hB/Y
+	 YlaPsjqqCbEfWhG128Kb9TX+yXIF2WHpTZ1ivIzOkWCOJER+YxSaqUtKJq/KZ0zee+mC/
+	 TUJ18ZOdYeiYXmrjXazC35NWJaW33Mc4EkYoCmk2IevHAxGZqTyBEWSmxkRwqS3LHcX3n
+	 wuR0KYrZ88xtuwhQAGbMuqpwe6F+oCpFpX6TThep4j5HSV4QZXHldEMy6yKZqKL4pyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXMrdRMo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3qkDWDx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7562A606A31D;
-	Wed, 16 Dec 2026 17:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B94F606A320;
+	Wed, 16 Dec 2026 17:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SXMrdRMo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CABCD1F00936;
-	Wed, 16 Dec 2026 17:37:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3qkDWDx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88DAE1F00936;
+	Wed, 16 Dec 2026 17:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442632;
-	bh=qU8zJQszMfYVKF9aOGCHrsBXLLmHZ4vS970KdJt2tqw=;
+	s=korg; t=1797442635;
+	bh=/rKW/UDQAMeHVBaVDDWDGpu8H9aM0v/sjp+KQjQBcyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SXMrdRMoEfcNKR5Zvkd6O8XE3P+NogqRZizbKx0vX2ShN7TE/Azr33GxiLA7YGxsE
-	 J09HljmSlHEz4M3A1qj9u20/rO2z2DkGwJSCVq3KRlaGx6Oq9FCJnO0VkDwtTdFAOf
-	 KiAvoigQfAOfQkr4EYlFGl+ylh3OMgK0Don1+t8Q=
+	b=h3qkDWDxathZb+lVXi1uRCiYttgNC/VZQVyOVNu6LNjV8oL/hBY3WspWbe5LV6M81
+	 DOxBJly34uUlLJti7gCneoP2THDu9C4GKBo4Z/xqZRQDXEo/AcQuwSkvqAlLQGcSJ8
+	 /hCxqXz5DQNHbBGaCSgVE9jNntlImKCLQVWYQZUA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Martin Hodo <martin.hodo@intel.com>,
+	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 104/631] bnxt_en: Acknowledge the NQ before completing NAPI
-Date: Wed, 16 Dec 2026 15:44:40 +0100
-Message-ID: <20261216145256.847588359@linuxfoundation.org>
+Subject: [PATCH 6.6 105/631] drm/i915/pxp: access the component data under lock when sending IO messages
+Date: Wed, 16 Dec 2026 15:44:41 +0100
+Message-ID: <20261216145256.873898753@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -63,65 +65,59 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Björn Töpel <bjorn@kernel.org>
+From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-[ Upstream commit bde171e8b8ed1479aec7df741595b15e53c77e35 ]
+[ Upstream commit 7e0b3d43fd0ae839bcc8370efdf9780247df9dd0 ]
 
-On P5 and newer chips, NAPI tells the device how far it read the NQ
-with a doorbell. Currently, a poll that finds the NQ empty does so
-only with the IRQ re-arm, after napi_complete_done() returns true. It
-returns false while busy polling or deferring IRQs, so a NAPI that
-completes without re-arming never frees the notifications it reads.
-Once the NQ is full, the device stops notifying of RX and TX
-completions. TX times out, the reset fails to free and allocate rings,
-and the device stays down.
+When the mei_pxp component is removed, the pxp_component pointer is
+cleared (under lock) and the pointed memory released by the
+i915_pxp_tee_component_unbind function. The component is not normally
+removed during active driver usage, but a privileged user can explicitly
+remove it with rmmod, so we need to make sure we only access the pointer
+under lock.
 
-Acknowledge what was read before completing NAPI, while the poll still
-owns it. In IRQ mode the re-arm follows with the same index.
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
 
-Found from the console logs of a BCM57504 in real use. Normal traffic
-with deferred IRQs, e.g napi_defer_hard_irqs 100, gro_flush_timeout
-200000, lost the device in 19 seconds at 0.1 Mpps of 1500B UDP to one
-queue. Also seen on the WIP AF_XDP series running preferred busy
-polling. Both pass with this patch.
-
-Fixes: 0fcec9854ab4 ("bnxt_en: Add new NAPI poll function for 57500 chips.")
-Signed-off-by: Björn Töpel <bjorn@kernel.org>
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Link: https://patch.msgid.link/20261203112343.3524699-1-bjorn@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Fixes: cbbd3764b239 ("drm/i915/pxp: Create the arbitrary session after boot")
+Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20261202215920.420788-5-daniele.ceraolospurio@intel.com
+(cherry picked from commit e7c482727f7e2141e0a68aa1c78eb94b8da8684f)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 34f20cf2ed8a2..6b1d8396304a2 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -2862,7 +2862,14 @@ static int bnxt_poll_p5(struct napi_struct *napi, int budget)
+diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+index 80bb001898652..aa3f2fc5d7dd6 100644
+--- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
++++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+@@ -57,11 +57,13 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
+ 				    u32 *msg_out_rcv_size)
+ {
+ 	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
+-	struct i915_pxp_component *pxp_component = pxp->pxp_component;
++	struct i915_pxp_component *pxp_component;
+ 	int ret = 0;
  
- 			__bnxt_poll_cqs_done(bp, bnapi, DBR_TYPE_CQ_ARMALL,
- 					     budget);
--			cpr->cp_raw_cons = raw_cons;
-+			/* Busy polling and deferred IRQs keep the NQ disarmed.
-+			 * Free what was read while the NAPI is still ours, or
-+			 * the NQ fills up and the device stops notifying.
-+			 */
-+			if (raw_cons != cpr->cp_raw_cons) {
-+				cpr->cp_raw_cons = raw_cons;
-+				BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
-+			}
- 			if (napi_complete_done(napi, work_done))
- 				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
- 						  cpr->cp_raw_cons);
+ 	mutex_lock(&pxp->tee_mutex);
+ 
++	pxp_component = pxp->pxp_component;
++
+ 	/*
+ 	 * The binding of the component is asynchronous from i915 probe, so we
+ 	 * can't be sure it has happened.
 -- 
 2.53.0
 
