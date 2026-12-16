@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440271;
-	b=Q7MfskTtDSWgMd5uQcVC9NpmWLQZ34j+O7TZp7RzLshoWJhf0FDuLXkPaFQ6jEh26KKP
-	 QrApGTx1cvAdThTjwxx77Svjikn3Q0Zpw9SJnALH7oBRmdt5k/4kpaKq7yVUsgwgV47QV
-	 7JYmpkZifh8dZh7oYrfoqR3c6LSt77CnuEScJQP6hG7e2bi7a9w6CYkKdQvjvqXiarvdo
-	 +7VokhAnffA8hnz4mtjyh76MB62yNyq2h1jcCSk/whHFDI0tC2ztZAgFLIsFYoYqCuiLP
-	 7Q/rUz1af+NN/pmWpHZsdLMOQbT8Zf0o0EPi0mGCC654lrV9+kNJiu7mGGzRVBlSDYA==
+	t=1797440274;
+	b=f8k0WI/hDbfexEv5sCGPRI0K0+LUDN62Xa9RBVdOAnNI/ZmZWiaitmKUAMTIZBcnEwuA
+	 IiRDrepTQG8oWqvFbV3igH6HJ43hkJ9CFxh7qAAgFFFN/FUOehw0O7hRaQYQyRxcJI+r0
+	 S2G5I2h0MSTd/7EOrhIqtl215W3Lkt9B3qln8yhyXXuFHjJ9w3f68HI3jDjpLXDiwE+re
+	 HpWmOvWKpHfyMwjjJRDdLsWAeVBd6yF3b3OWeFMsWWMH7pHn3NF1/rkj1EQHax0nCmkuu
+	 fstOanQ+FOAaD2DhEirZIhpUU2juNGQ5lyhSH5GWiVExDea+QE6f06u38aOIFw0tQag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440274;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r0nVaVsjL7SXu4bO+TVaI2br6fQoDwpo/YkavR1yucQ=;
-	b=uuQ012zAfoDENAOelo7GSC+obwTZgFX7j+7HO4SlrLGvSc6aETgBqU+ztXL5kaBfeEWl
-	 vEQpz9SrOWMhbrP3oN5GWcXSVFPS6eF8p9dL27aE4RZD4hmiJBeo1rM20m5Ag3uqQzkO+
-	 5lFDx+QWzY8B42Vgd35Vy4hV+8gbqSo9cK6BUCaLakRUL7YLdWi8obnGj83FRcZKlFmdJ
-	 uYd8JCbDYgnm0oo782kPtkyhgIW+3Wchwbj0kmBylANz4unMziSPuLFSdMrlD6y9s/MeU
-	 0RdQQ/Y3cTxSeEAO2y/KRFHkXcjxmCNlmhJnPr2NRTq0xEEU3J3oq20ZrI6LsKVoPew==
+	bh=11bJBSYkchkBzwawDx/c5jdognllYOnLW6ACUTgyGf0=;
+	b=xLz2aEY0+5KdmY/szvc6Rz+PZZwhJaS+XkWRYL3kkwjlnYbuKp9POKIDkqDVzHxJdq7S
+	 Uv9Bmdd2rgQmOKYXWJfBsJJoMw9aOuGC3SNHtXLoeABUVm1ABME7fk0cNpaQMmBGegck4
+	 fivfaIXuUOt43rmTaIfVgAME6Ucf2kgGwrs5wbC2Tp3DQ9MGvkd0alzAr3IrpyB5SLTYi
+	 ybYdFLjSywE/9prN4iG+lcckDjKbUeJbv6TPq2XVpPM1kX5LJNjLx2fTDO0p0oIljJi3f
+	 e9nGlzgjnmcCnLA+mlzMUDcooCYEoSEAgRu2aQ8p1kInJe724h8Cpq5JAE34F7O58gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jc4lsD3S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMiFdZdZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6975E606A324;
-	Wed, 16 Dec 2026 16:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E067606A31D;
+	Wed, 16 Dec 2026 16:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jc4lsD3S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56241F00936;
-	Wed, 16 Dec 2026 16:57:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMiFdZdZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D9C1F00936;
+	Wed, 16 Dec 2026 16:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440271;
-	bh=r0nVaVsjL7SXu4bO+TVaI2br6fQoDwpo/YkavR1yucQ=;
+	s=korg; t=1797440274;
+	bh=11bJBSYkchkBzwawDx/c5jdognllYOnLW6ACUTgyGf0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jc4lsD3SnTj5JqXU9KWAYaa9Y8M0liSLXtCBOktYhJagZEL16qT3voEhpg3JnxxOW
-	 GsSAMPZuNK8wuYL73gH2Kyvq+m2+Nbo9eOCi7RPtpSDKYn300DyCi9lNYD+Wde5dEX
-	 rqWGclLXQp4qaly+PwghxKwF3rtS0N+2134jeneQ=
+	b=tMiFdZdZw5qv3AUaieXgRRUc2MCxPIeD7WoUPZPRZdVl+ELCZvcZbj5fcREWgJoO5
+	 q89rYhwClQDhi8D/U/ceq2fXOAlkpqAhNhMvwXUi73TlP5yAPOoXAUvL7ypCf8PAYc
+	 WJQUoRDuGwdGv3caS6rzd+4lYx4lhMoevNNM4AOM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tal Zussman <tz2294@columbia.edu>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Diogo Ivo <diogo.ivo.sx@renesas.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 968/986] fuse: convert fuse_add_dirent_to_cache() to use folios
-Date: Wed, 16 Dec 2026 15:53:47 +0100
-Message-ID: <20261216145352.195834535@linuxfoundation.org>
+Subject: [PATCH 6.18 959/986] tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H
+Date: Wed, 16 Dec 2026 15:53:38 +0100
+Message-ID: <20261216145351.974599063@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,95 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tal Zussman <tz2294@columbia.edu>
+From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 
-[ Upstream commit b8ada80b9d6909c2fdb43f05cdd0ac3133ea776d ]
+[ Upstream commit 36a24da143782e640e9ab17f2919a9ba29df809d ]
 
-Replace find_lock_page() and find_or_create_page() with
-filemap_lock_folio() and filemap_grab_folio(), and switch the remaining
-page helpers to their folio equivalents.
+The RSCI port types ask for a RX FIFO trigger equal to their FIFO size,
+which rsci_scif_set_rtrg() clamps to fifosize - 1. RDRF is raised once
+the FIFO holds at least RTRG bytes, so the receive interrupt arrives
+with a single byte of space left, causing overruns at 1152000 baud on
+RZ/T2H.
 
-Each index of the readdir cache holds one page of dirents. fuse does not
-enable large folios, so these folios are always a single page.
+Every other port with a FIFO triggers at half of it, SCIF at 8 of 16 and
+HSCIF at 64 of 128. The only exceptions are SCIFA and SCIFB which set it
+to 1 because they have no hardware FIFO timeout and a higher trigger
+would leave bytes in the FIFO.
 
-Also write the dirent with folio_fill_tail() and memcpy_to_folio()
-instead of open-coding it.
+Trigger at half the FIFO (8 of 16) for RSCI_PORT_SCIF16.
 
-This removes two hidden calls to compound_head() and one of the last
-callers of find_lock_page().
-
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-Stable-dep-of: 0c3202996b79 ("fuse: fix readdir cache size overflow on 32-bit")
+Cc: stable@vger.kernel.org # needs adjustments for 6.18 (rx_trigger = 15)
+Fixes: 0666e3fe95ab ("serial: sh-sci: Add support for RZ/T2H SCI")
+Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Co-developed-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Link: https://patch.msgid.link/20261127-divo-ssgrlpcsrc-2996-rsci-rx-fixes-v1-1-cad6ce9f83bc@renesas.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |   32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ drivers/tty/serial/sh-sci.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -36,11 +36,11 @@ static void fuse_add_dirent_to_cache(str
- 	struct fuse_inode *fi = get_fuse_inode(file_inode(file));
- 	size_t reclen = FUSE_DIRENT_SIZE(dirent);
- 	pgoff_t index;
--	struct page *page;
-+	struct folio *folio;
- 	loff_t size;
- 	u64 version;
- 	unsigned int offset;
--	void *addr;
-+	size_t folio_offset;
- 
- 	/* Dirent doesn't fit in readdir cache page?  Skip caching. */
- 	if (reclen > PAGE_SIZE)
-@@ -66,13 +66,11 @@ static void fuse_add_dirent_to_cache(str
- 	}
- 	spin_unlock(&fi->rdc.lock);
- 
--	if (offset) {
--		page = find_lock_page(file->f_mapping, index);
--	} else {
--		page = find_or_create_page(file->f_mapping, index,
--					   mapping_gfp_mask(file->f_mapping));
--	}
--	if (!page)
-+	if (offset)
-+		folio = filemap_lock_folio(file->f_mapping, index);
-+	else
-+		folio = filemap_grab_folio(file->f_mapping, index);
-+	if (IS_ERR(folio))
- 		return;
- 
- 	spin_lock(&fi->rdc.lock);
-@@ -81,19 +79,21 @@ static void fuse_add_dirent_to_cache(str
- 	    WARN_ON(fi->rdc.pos != pos))
- 		goto unlock;
- 
--	addr = kmap_local_page(page);
-+	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
- 	if (!offset) {
--		clear_page(addr);
--		SetPageUptodate(page);
-+		folio_fill_tail(folio, folio_offset, (const char *)dirent,
-+				reclen);
-+		folio_mark_uptodate(folio);
-+	} else {
-+		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
-+				reclen);
- 	}
--	memcpy(addr + offset, dirent, reclen);
--	kunmap_local(addr);
- 	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
- 	fi->rdc.pos = dirent->off;
- unlock:
- 	spin_unlock(&fi->rdc.lock);
--	unlock_page(page);
--	put_page(page);
-+	folio_unlock(folio);
-+	folio_put(folio);
- }
- 
- static void fuse_readdir_cache_end(struct file *file, loff_t pos)
+--- a/drivers/tty/serial/sh-sci.c
++++ b/drivers/tty/serial/sh-sci.c
+@@ -3155,7 +3155,7 @@ static int sci_init_single(struct platfo
+ 			sci_port->rx_trigger = 8;
+ 		break;
+ 	case RSCI_PORT_SCIF16:
+-		sci_port->rx_trigger = 16;
++		sci_port->rx_trigger = 8;
+ 		break;
+ 	default:
+ 		sci_port->rx_trigger = 1;
 
 
