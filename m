@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435845;
-	b=MUcaUjJNDCPZfIMqGVNzplsqrBFNiv/iBu4HGte5U5UYa/GM+QaZ/JxLr7nARxq3Fk9l
-	 nimpVj5bqC+aAQirv9LYIm+VlqcwzG1rsUOOpn5QzPmSYBabApoIvVmID0gxKl27Hr8Uu
-	 R93n6vbDEWLzOAJa1R+Kq8/5zKSjOXcvi3p6xDqsC631Gwh7h6uxmPmK1qsM/l2/vLfFD
-	 b6ZeYPmfH1NWLrtENwKCBmn9Kx/nVPYTxO0N4dDezvgD+O9I022kmoIOylsgdquluaozz
-	 YeHyXYMLIuMgS1R3vAcQeVBhdzn4Fg7vM56PsFwuCpuz1F/kZbssnprQBQGhryKToqw==
+	t=1797435848;
+	b=lqcENCYScAiJg+bPUuTustU9aDOLEhrnevg8J5Tj6RFjl5VxR6DGkD64lnWnW5M7F7ND
+	 USSXTwIhX3TEMU3zPrUxA9nl0tZv2Nlx7P7WFRYhLZOb6uzS5WY9iCxXFpqm27ZDqTWgp
+	 TkHBWOat1IvBQfDKWPGIB+pqyWtoKDodxpp9DrWQ/4IWX3/6LTtX3Zp/bTr2Vor69BDIQ
+	 xfnrbvUKWYdiNHdXFAhmE99gH2DHv8No0yN//37RSekxGCqKieWs7KYwATbjhnsTtw8j+
+	 9tekr3UKWWGzIR6ZWn2+8dHXaQAoZOdc4/DoYv5vNXN5AIo0ncx2/oyGrndnC1x5m8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wg8hqXo8koFf4zgt1iMSgBaBjI2Z44y6KPSxv4qNeiA=;
-	b=c7JwPEvtmu4V4iX1Uv0Q8DYcnnQLvDBjBpG6IlAuooFwMZDWZA+0qwCHeuHTuJbvO2YD
-	 JablPUWBkI75sdUdax7bfIYT/frTNZzRQAhDz6wjQnHiBMVJj7q+R8ovTygYT4wL63ngp
-	 ggE+o7ylmLdri4DjaanJGhacfeglZil6jQ7a4ovndflcHTtTEuCdMmw4DakF33x6Qt8Up
-	 fPbocedK0ldL5JJlLR3Pn/plTmRsWBJEpnKLOLbADE7JScJq8ysdXwP3K+ENiBWqlvBWC
-	 sW3hXce3Ew20xA1C2yYCyaSapdEAGd1iTfwCmFyXOqV49oZxitvnZ+nhuaLvGU1JhwQ==
+	bh=2qjfJ9mOutWaW6S6UiKfaGS78Lx9mN4vqfYFAe58diU=;
+	b=vpZK0XPPRnog1cCLtqbCZqITcYiWaBeE/hvtg2rC+RPbYXjHIQMMts4KyGhFTevBTzDJ
+	 NtHab9jwFH+Km9haokbklrA4iPgx0u8vrJJMQupbhuqxTMrlZynHk6occYRS1n59LMcsz
+	 ZHue/ed/x1tLy8cU2A/Yvha97PjQ4g0aLw9D7OHMe1yN2OM2WOYnoB3diOWvJAND95fuS
+	 lYvyLrIvlFwk5jDPI6hGmivBVb/Tvag1c6mEr8jZaZUOjulPzKxUlArxVP8LZitg3Ef60
+	 LmhtM4SZFwFsc7e/BRMgSoSRhmtkqCcE9TRBmKs9LXCs5gu1O3YAQN8g3ZhzDEenYJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fp9bL3fh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLPHHfcj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A44606A31D;
-	Wed, 16 Dec 2026 15:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26405606A31D;
+	Wed, 16 Dec 2026 15:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fp9bL3fh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA3A11F01567;
-	Wed, 16 Dec 2026 15:44:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LLPHHfcj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4C51F00936;
+	Wed, 16 Dec 2026 15:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435845;
-	bh=wg8hqXo8koFf4zgt1iMSgBaBjI2Z44y6KPSxv4qNeiA=;
+	s=korg; t=1797435848;
+	bh=2qjfJ9mOutWaW6S6UiKfaGS78Lx9mN4vqfYFAe58diU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fp9bL3fhVgycZBlFoOrPF7iP6ZYMSWYyPKnKEQ45A9b2/sC8LsNlyFuSGIlkq4Y5V
-	 SCRehddFIkb/mh8I5ivh69cOtKdX/+JcyymRRYNLaBCp2kPILWb62D30qps4/6R1ia
-	 DU4OfqEL1mvkQbenXdeR3WFhvpxz32ptFSIqRKvk=
+	b=LLPHHfcjr3P1TJfpKoopL6fvd39vfYOFODazHLzC/HpYSm4TvX+pIrMuZRfcupaCr
+	 XSgogSmHVuLNfOZLwBIFiNn32VELRE4e9U0dpfYcUd+KrmQdJEug7ISA+uYGUwpNaB
+	 Zo/99xtbriNP6lAqwW4GPEWMmk2csjiw7EoG9128=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Li RongQing <lirongqing@baidu.com>,
-	Baoquan He <bhe@redhat.com>,
-	Ye Liu <liuye@kylinos.cn>,
-	Dev Jain <dev.jain@arm.com>,
-	Hillf Danton <hdanton@sina.com>
-Subject: [PATCH 7.3 0844/1124] mm/vmalloc: use dedicated unbound workqueues for vmap drain
-Date: Wed, 16 Dec 2026 15:49:45 +0100
-Message-ID: <20261216145403.978992585@linuxfoundation.org>
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 7.3 0845/1124] clk: samsung: exynos-audss: Propagate -EPROBE_DEFER from input clocks
+Date: Wed, 16 Dec 2026 15:49:46 +0100
+Message-ID: <20261216145404.005340180@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,195 +67,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Uladzislau Rezki (Sony) <urezki@gmail.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit dbbff8e499fc6ded2195e3cd719bf153009d60aa upstream.
+commit e7fbde7216d28b3638120457ab830d22f7b83156 upstream.
 
-drain_vmap_area_work() function can take >10ms to complete when there are
-many accumulated vmap areas in a system with high CPU count, causing
-workqueue watchdog warnings when run via schedule_work():
+exynos_audss_clk_probe() fetches the optional pll_ref/pll_in/cdclk/
+sclk_audio/sclk_pcm_in input clocks with devm_clk_get() and only
+checks IS_ERR() before falling back to a default parent clock name.
+This means a transient -EPROBE_DEFER (e.g. because the clock provider
+behind "pll_in" has not registered its real clock yet) is silently
+treated the same as the clock simply not being present, so the
+mout_audss/mout_i2s muxes get permanently registered with the wrong
+parent name.
 
-  workqueue: drain_vmap_area_work hogged CPU for >10000us
+Fix this by checking for -EPROBE_DEFER on each of these clocks right
+after fetching them, before anything is registered, and bailing out
+of probe so it gets retried once the real clocks are available.
 
-Move the top-level drain work to a dedicated WQ_UNBOUND workqueue so the
-scheduler can run this background work on any available CPU, improving
-responsiveness.  Use the WQ_MEM_RECLAIM to ensure forward progress under
-memory pressure.
-
-Move purge helpers to separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue.
-This allows drain_vmap_work to wait for helpers completion without
-creating dependency on the same rescuer thread and avoid a potential
-parent/child deadlock.
-
-Simplify purge helper scheduling by removing cpumask-based iteration to
-iterating directly over vmap nodes checking work_queued state.
-
-Link: https://patch.msgid.link/20260905152717.11711-1-urezki@gmail.com
-Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Li RongQing <lirongqing@baidu.com>
-Closes: https://lore.kernel.org/all/20260319074307.2325-1-lirongqing@baidu.com/
-Reviewed-by: Baoquan He <bhe@redhat.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Hillf Danton <hdanton@sina.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 547f33509ccc ("clk: exynos-audss: allow input clocks to be specified in device tree")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261030075325.517182-2-m.szyprowski@samsung.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
 ---
- mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++++++++---------------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
+ drivers/clk/samsung/clk-exynos-audss.c |   33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -972,6 +972,7 @@ static struct vmap_node {
- 	struct list_head purge_list;
- 	struct work_struct purge_work;
- 	unsigned long nr_purged;
-+	bool work_queued;
- } single;
+--- a/drivers/clk/samsung/clk-exynos-audss.c
++++ b/drivers/clk/samsung/clk-exynos-audss.c
+@@ -152,7 +152,25 @@ static int exynos_audss_clk_probe(struct
+ 	clk_table = clk_data->hws;
  
- /*
-@@ -1090,6 +1091,8 @@ static void reclaim_and_purge_vmap_areas
- static BLOCKING_NOTIFIER_HEAD(vmap_notify_list);
- static void drain_vmap_area_work(struct work_struct *work);
- static DECLARE_WORK(drain_vmap_work, drain_vmap_area_work);
-+static struct workqueue_struct *drain_vmap_helpers_wq;
-+static struct workqueue_struct *drain_vmap_wq;
- 
- static __cacheline_aligned_in_smp atomic_long_t vmap_lazy_nr;
- 
-@@ -2351,6 +2354,16 @@ static void purge_vmap_node(struct work_
- 	reclaim_list_global(&local_list);
- }
- 
-+static bool
-+schedule_drain_vmap_work(struct workqueue_struct *wq,
-+		struct work_struct *work)
-+{
-+	if (wq)
-+		return queue_work(wq, work);
+ 	pll_ref = devm_clk_get(dev, "pll_ref");
++	if (PTR_ERR(pll_ref) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
 +
-+	return false;
-+}
+ 	pll_in = devm_clk_get(dev, "pll_in");
++	if (PTR_ERR(pll_in) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
 +
- /*
-  * Purges all lazily-freed vmap areas.
-  */
-@@ -2358,19 +2371,12 @@ static bool __purge_vmap_area_lazy(unsig
- 		bool full_pool_decay)
- {
- 	unsigned long nr_purged_areas = 0;
-+	unsigned int nr_purge_nodes = 0;
- 	unsigned int nr_purge_helpers;
--	static cpumask_t purge_nodes;
--	unsigned int nr_purge_nodes;
- 	struct vmap_node *vn;
--	int i;
- 
- 	lockdep_assert_held(&vmap_purge_lock);
- 
--	/*
--	 * Use cpumask to mark which node has to be processed.
--	 */
--	purge_nodes = CPU_MASK_NONE;
--
- 	for_each_vmap_node(vn) {
- 		INIT_LIST_HEAD(&vn->purge_list);
- 		vn->skip_populate = full_pool_decay;
-@@ -2390,10 +2396,9 @@ static bool __purge_vmap_area_lazy(unsig
- 		end = max(end, list_last_entry(&vn->purge_list,
- 			struct vmap_area, list)->va_end);
- 
--		cpumask_set_cpu(node_to_id(vn), &purge_nodes);
-+		nr_purge_nodes++;
++	cdclk = devm_clk_get(dev, "cdclk");
++	if (PTR_ERR(cdclk) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
++	sclk_audio = devm_clk_get(dev, "sclk_audio");
++	if (PTR_ERR(sclk_audio) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
++	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
++	if (PTR_ERR(sclk_pcm_in) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
+ 	if (!IS_ERR(pll_ref))
+ 		mout_audss_p[0] = __clk_get_name(pll_ref);
+ 	if (!IS_ERR(pll_in)) {
+@@ -169,6 +187,12 @@ static int exynos_audss_clk_probe(struct
+ 			}
+ 		}
  	}
++	if (!IS_ERR(cdclk))
++		mout_i2s_p[1] = __clk_get_name(cdclk);
++	if (!IS_ERR(sclk_audio))
++		mout_i2s_p[2] = __clk_get_name(sclk_audio);
++	if (!IS_ERR(sclk_pcm_in))
++		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
  
--	nr_purge_nodes = cpumask_weight(&purge_nodes);
- 	if (nr_purge_nodes > 0) {
- 		flush_tlb_kernel_range(start, end);
+ 	/*
+ 	 * Enable runtime PM here to allow the clock core using runtime PM
+@@ -185,12 +209,6 @@ static int exynos_audss_clk_probe(struct
+ 				CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_SRC, 0, 1, 0, &lock);
  
-@@ -2401,29 +2406,31 @@ static bool __purge_vmap_area_lazy(unsig
- 		nr_purge_helpers = atomic_long_read(&vmap_lazy_nr) / lazy_max_pages();
- 		nr_purge_helpers = clamp(nr_purge_helpers, 1U, nr_purge_nodes) - 1;
+-	cdclk = devm_clk_get(dev, "cdclk");
+-	sclk_audio = devm_clk_get(dev, "sclk_audio");
+-	if (!IS_ERR(cdclk))
+-		mout_i2s_p[1] = __clk_get_name(cdclk);
+-	if (!IS_ERR(sclk_audio))
+-		mout_i2s_p[2] = __clk_get_name(sclk_audio);
+ 	clk_table[EXYNOS_MOUT_I2S] = clk_hw_register_mux(dev, "mout_i2s",
+ 				mout_i2s_p, ARRAY_SIZE(mout_i2s_p),
+ 				CLK_SET_RATE_NO_REPARENT,
+@@ -224,9 +242,6 @@ static int exynos_audss_clk_probe(struct
+ 				 "sclk_pcm", CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_GATE, 4, 0, &lock);
  
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+		for_each_vmap_node(vn) {
-+			vn->work_queued = false;
-+
-+			if (list_empty(&vn->purge_list))
-+				continue;
- 
- 			if (nr_purge_helpers > 0) {
- 				INIT_WORK(&vn->purge_work, purge_vmap_node);
-+				vn->work_queued = schedule_drain_vmap_work(
-+					READ_ONCE(drain_vmap_helpers_wq), &vn->purge_work);
- 
--				if (cpumask_test_cpu(i, cpu_online_mask))
--					schedule_work_on(i, &vn->purge_work);
--				else
--					schedule_work(&vn->purge_work);
--
--				nr_purge_helpers--;
--			} else {
--				vn->purge_work.func = NULL;
--				purge_vmap_node(&vn->purge_work);
--				nr_purged_areas += vn->nr_purged;
-+				if (vn->work_queued) {
-+					nr_purge_helpers--;
-+					continue;
-+				}
- 			}
--		}
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+			/* Sync path. Process locally. */
-+			purge_vmap_node(&vn->purge_work);
-+			nr_purged_areas += vn->nr_purged;
-+		}
- 
--			if (vn->purge_work.func) {
-+		/* Wait for completion if queued any. */
-+		for_each_vmap_node(vn) {
-+			if (vn->work_queued) {
- 				flush_work(&vn->purge_work);
- 				nr_purged_areas += vn->nr_purged;
- 			}
-@@ -2487,7 +2494,8 @@ static void free_vmap_area_noflush(struc
- 
- 	/* After this point, we may free va at any time */
- 	if (unlikely(nr_lazy > nr_lazy_max))
--		schedule_work(&drain_vmap_work);
-+		schedule_drain_vmap_work(READ_ONCE(drain_vmap_wq),
-+			&drain_vmap_work);
- }
- 
- /*
-@@ -5600,3 +5608,20 @@ void __init vmalloc_init(void)
- 	vmap_node_shrinker->scan_objects = vmap_node_shrink_scan;
- 	shrinker_register(vmap_node_shrinker);
- }
-+
-+static int __init vmalloc_init_workqueue(void)
-+{
-+	struct workqueue_struct *drain_wq, *helpers_wq;
-+	unsigned int flags = WQ_UNBOUND | WQ_MEM_RECLAIM;
-+
-+	drain_wq = alloc_workqueue("vmap_drain", flags, 0);
-+	WARN_ON_ONCE(drain_wq == NULL);
-+	WRITE_ONCE(drain_vmap_wq, drain_wq);
-+
-+	helpers_wq = alloc_workqueue("vmap_drain_helpers", flags, 0);
-+	WARN_ON_ONCE(helpers_wq == NULL);
-+	WRITE_ONCE(drain_vmap_helpers_wq, helpers_wq);
-+
-+	return 0;
-+}
-+early_initcall(vmalloc_init_workqueue);
+-	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
+-	if (!IS_ERR(sclk_pcm_in))
+-		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
+ 	clk_table[EXYNOS_SCLK_PCM] = clk_hw_register_gate(dev, "sclk_pcm",
+ 				sclk_pcm_p, CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_GATE, 5, 0, &lock);
 
 
