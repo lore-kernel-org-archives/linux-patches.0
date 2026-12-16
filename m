@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436715;
-	b=Tj2aMzxzmh1pw12OGRWVvtswSmFDIN4/X+WFYAJlZSzTild4Nh+YfcjKYB5ZjiYeW5wU
-	 LBovVmDY8bdEkV6mFHFVmN2rxsvmmNXp0FlKPA3/dFzPVksk3d+hBDALkzjnf9lETsn3M
-	 a58WWDzawy3NFDVE6ya2VNOjYiJJwVbhZRqP1gccv/98nndHur99zLcso5HA3OJa3Hxab
-	 vzozZwRMrYl+f0JgbJtVvkC5NGsQK2K+u76PBmh+fXxybgItTDjpDpMkS+F/RlxkoDyOz
-	 UhcGoqRC+3elwe6pMxbOzTPwi72nu/GEikaFVkRYEeQ7rxyH0fhUxQNXovQbsvsL5oA==
+	t=1797436717;
+	b=jGzviVouKrg+j5VqBopPtopJoM4ckIVIK4wToEnA5NFuZi2b0IlMNfS/Ao5AnLUEPQra
+	 JYS8fRaoLLidpiv0AXbCtTvklOTJRG6uVBuaMF/toT7qCm/HS4GraVv411uZSPQ/9SQfx
+	 AgBjtm1mR6TGVfjPeHjbIdMltlvcEboy+uRg1/fdBaeYe+h0dSbHFnu4FL8E7neMaWX07
+	 g9JlXdiqDfC/WbMU4Mp5poAwuqFu39y3f+uciz9dx233xQ6DpuWBA6rK99YrxVfc/lmtP
+	 yzTX/zWTNVjCNs7FxHREjFqoCCOxZ3Et3v6wXGUI1CC3Ni6SDNn9i6Kd7FZffumtJiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436717;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YXJjkjyyxht4bOiRWIYqnxz0oZxVvWA8QrBHbytmXEM=;
-	b=aMHiBXIrKDVC4+XCe8MRN6cqefhmkLkPHtIKUESMdJhbFRoQ8Rj/yFaWffiaw891nT1M
-	 hWs9TIyExHFkmrJLvg20JanZYgMo/B5dQtG3iIFkbb9xdwBWz22MgYsJ2yniiZlktIMGw
-	 6jEMBDDMRz5+QgOaIxU+q9KNhrwguC13dgCyt3XSQUYbGQt5AxsBFnPEYDuL5JKJgWUiN
-	 Tf2APkjkjgU+MBFDCVsI9ij8UzJ/kuCwg/D1PX3EGCbdBZcbRHwtpLO0u3em2p0RxSvTZ
-	 TdrWyTOjyaUN52w/uR9xsRzF8TcUYfeQtG92leikoOmVl4FpDkakIT5lSsf0VusWanw==
+	bh=w1l8gKPLtNNVL1QPEiVsLh9vmucY1jdFF4tDcM6y9ug=;
+	b=BXnAvUQy88K+ut4PisDVVv93y6hntN4AXJmzdL+4JU+z1VU+1PcFbQ3ksBn0ncZCNUyx
+	 jvYc5W8qQ/l5q3oZMJ+E2RNB2yw3IPedQSTlaXgnBaPGCa+5JXqNn/uT/oNhY6gEWkvo5
+	 76iWDKgjkomwY9VshmF9wTyYXbQkjBHDszSLaGiaje5fMVfFpV7t3yikq7U16JlXkIup6
+	 8VVrGD80Q/en0wd+aQ1A7lw1tlmBi3PjH+4CHGvIQD3RmZRVfivOfgJFJio3INSd6hAIf
+	 TFoYYuj1VTTrX48rET1Vn4v99+w2S6juHL/N0BOeF5UBCvYWHk6aRLmnFVrmQVXa6+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UDo4anC0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iGZ5T5+A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EBD606A31D;
-	Wed, 16 Dec 2026 15:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53C1606A320;
+	Wed, 16 Dec 2026 15:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UDo4anC0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A1901F00936;
-	Wed, 16 Dec 2026 15:58:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iGZ5T5+A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076041F01565;
+	Wed, 16 Dec 2026 15:58:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436714;
-	bh=YXJjkjyyxht4bOiRWIYqnxz0oZxVvWA8QrBHbytmXEM=;
+	s=korg; t=1797436717;
+	bh=w1l8gKPLtNNVL1QPEiVsLh9vmucY1jdFF4tDcM6y9ug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UDo4anC0W9x40xtf/cLIh3VWxnj9aTq2ote7O9qq5PlUQVpSAwuNu5zNLRtVHtp7P
-	 Z4d/EPxPkSFhJxoxDotvSNFA86IoU/klXjQ38QnGHBGxLzCS5Y2UZVPM1vh6HE8NPz
-	 xAcZM4XolRBQA+vmGpo8k0ufXV4hb4CL6jlcUpfw=
+	b=iGZ5T5+ALLdc++QHDHWy7cWDJ2dy19QWZSSBix0yygqvgaAzDIXohH8WHM2hRgZtL
+	 jM+y34OC5hor8Tpl+FNh22drJ6pf/tHWAsdNCMUtrJU68O+JslGdjD/07wEjOe3GS9
+	 BbUIDmE0mSRIQVCPOAdLeq5+7JtDdBkQRdKPL5Q8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 033/986] mptcp: leave an orphans DATA_FIN to the worker
-Date: Wed, 16 Dec 2026 15:38:12 +0100
-Message-ID: <20261216145330.318175740@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Sasha Levin <sashal@kernel.org>,
+	"Claude Opus 5.5" <noreply@anthropic.com>
+Subject: [PATCH 6.18 034/986] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
+Date: Wed, 16 Dec 2026 15:38:13 +0100
+Message-ID: <20261216145330.344069752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,87 +70,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 7f1c51dce304a19ea03580f4ddcb5c2b3c0229bc ]
+[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
 
-Closed MPTCP sockets can leak until reboot, with the data in their
-receive queues, which can exhaust tcp_mem and stall other TCP
-connections.
+dwc3_gadget_exit() destroys dwc->connect_mutex before calling
+usb_del_gadget(), which unbinds the gadget driver and ends up in
+dwc3_gadget_pullup() taking that already destroyed mutex. With
+CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
 
-Once close() has returned, only mptcp_worker() destroys an orphaned msk,
-and only in the run that moves it to TCP_CLOSE: a later run returns at
-once, and mptcp_schedule_work() queues no work for an msk in that state.
-The receive path, in softirq, puts data on the backlog while the msk is
-owned, and release_sock() calls mptcp_release_cb(), which passes the
-backlog to __mptcp_move_skbs(). But __mptcp_move_skbs() calls
-mptcp_check_data_fin(), which can move the msk to TCP_CLOSE, and by then
-the lock owner, here the worker, no longer looks at the state:
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
+ ...
+ Call trace:
+  __mutex_lock+0x4bc/0xb88 (P)
+  mutex_lock_nested+0x24/0x30
+  dwc3_gadget_pullup+0x88/0x150
+  usb_gadget_disconnect_locked+0x44/0x1f0
+  gadget_unbind_driver+0x48/0x124
+  device_remove+0x4c/0x80
+  device_release_driver_internal+0x1e0/0x23c
+  device_release_driver+0x18/0x24
+  bus_remove_device+0xe8/0x1a0
+  device_del+0x14c/0x414
+  usb_del_gadget+0x90/0xe8
+  dwc3_gadget_exit+0x40/0x9c
+  dwc3_drd_exit+0xe4/0x14c
+  dwc3_core_remove+0x140/0x17c
+  dwc3_qcom_remove+0x38/0x120
+  platform_shutdown+0x24/0x34
+  device_shutdown+0x158/0x260
+  kernel_restart+0x44/0xa4
+  __do_sys_reboot+0x118/0x24c
+  ...
 
-    receive path, softirq             mptcp_worker()
-    =====================             ==============
-                                      not in TCP_CLOSE: no destroy
-    last data, with the DATA_FIN
-      the msk is owned: backlog
-                                      release_sock()
-                                        mptcp_release_cb()
-                                          __mptcp_move_skbs()
-                                            mptcp_check_data_fin()
-                                              TCP_CLOSE, never destroyed
+Fix this by initializing dwc->connect_mutex together with dwc->mutex in
+dwc3_core_probe().
 
-The fix used here is to queue the worker in __mptcp_move_skbs() if an
-orphaned msk has a DATA_FIN to handle, instead of calling
-mptcp_check_data_fin().
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-200,000 connections in which the server accept()s and close()s, while
-the client reads the end of file, sends one byte, and closes. Without
-this patch, some MPTCP sockets of the server stayed in the CLOSE state
-for good, with their network namespace:
-
-  === connections so far : MPTCP sockets of the server in the state CLOSE: 200000:722,
-  [...]
-  RESULT [...] | left 300 s behind the end: slab_MPTCP=722 sockets_MPTCP=722 [...]
-  [...] | veth_end_left=1 slab_net_namespace_left=2 | [...]
-
-Fixes: bc68b0efa1bf ("mptcp: move the whole rx path under msk socket lock protection")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: how the issue was found, and its
-  symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-5-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Used ret instead of moved in the early-return check. ]
+Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
+Cc: stable <stable@kernel.org>
+Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted the context in dwc3_gadget_init() for the existing kzalloc() call in place of kzalloc_obj(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/usb/dwc3/core.c   | 1 +
+ drivers/usb/dwc3/gadget.c | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index fc7eb44f085e1..b1f5860e304ed 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2190,9 +2190,15 @@ static bool __mptcp_move_skbs(struct sock *sk)
- 	}
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index f0a9bb5754a39..8ed81a05da124 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2302,6 +2302,7 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
  
- 	__mptcp_ofo_queue(msk);
--	if (ret)
--		mptcp_check_data_fin((struct sock *)msk);
--	return ret;
-+	if (!ret)
-+		return false;
-+
-+	/* Only the worker can close an orphan, as it must then destroy it */
-+	if (!sock_flag(sk, SOCK_DEAD))
-+		mptcp_check_data_fin(sk);
-+	else if (mptcp_pending_data_fin(sk, NULL))
-+		mptcp_schedule_work(sk);
-+	return true;
- }
+ 	spin_lock_init(&dwc->lock);
+ 	mutex_init(&dwc->mutex);
++	mutex_init(&dwc->connect_mutex);
  
- static unsigned int mptcp_inq_hint(const struct sock *sk)
+ 	pm_runtime_get_noresume(dev);
+ 	pm_runtime_set_active(dev);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index 96a9930a20d81..65dc47edd3b11 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -4918,7 +4918,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+ 
+ 	init_completion(&dwc->ep0_in_setup);
+ 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
+-	mutex_init(&dwc->connect_mutex);
+ 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
+ 	if (!dwc->gadget) {
+ 		ret = -ENOMEM;
+@@ -5015,7 +5014,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 		return;
+ 
+ 	cancel_work_sync(&dwc->err_recovery_work);
+-	mutex_destroy(&dwc->connect_mutex);
+ 	dwc3_enable_susphy(dwc, true);
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
 -- 
 2.53.0
 
