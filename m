@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442627;
-	b=HN5RATyN420BlVcX1HiCbWr5wRiYk7wuuZwygfy50wmtiQdzK7yoKbff9CNb61AI+rV8
-	 waNj5lO8GxnngK6X+0WVgXR78IQWdvAmnbyDtF1rk+P3HBJ0z/GZPuEKH7Xt0K8W14SNM
-	 bZYYrEb1ezhyzh7sTAQkFanhys0HPG6NiL6uUxZIfJV1OFfuUsxXdI3m7ld9PiIBRPuxq
-	 +Z7TE0Zu3hAkMDKQODHNPhNG7FDjFbxZ7v2Fy7bEq1HUpJ5cUt+c2ULI54AyrImTFYJKW
-	 eZYkbzjPxlDpiSKOhJxkLRIuOYszrogNNTzZSF4H6n3POa2jCMRTxOS3SiHDVTk9ugQ==
+	t=1797442629;
+	b=0xwiixOcOx9jJ5LVmBSFzx2jHScPTplGgPPQ7zu6xOvFnBogQlVxMIK3eOEqklx+wy8k
+	 mJ2LUptQwDhs7vqwANELnkyTzI1ut9m+ar6BWAsQ13d+MSg0U91hBa+WXJCOMNC2tx6/L
+	 vcOPa6O6nrZntGjvRBmn9q1hP97+MmPJW9jYP1PjMAXvV2GvIaOlWsAzMVqSNqcJifM2T
+	 ChPRCe/syAWBvRtO5OUN7p9xlxqDoVJjFA6+33qmMkVmV/g7qiTBPjaUWKUYfrKWmTStT
+	 GE5XXg965WBW0dgtPYMkmgUjuGXSHzHTs52KBbRwEAU/3PaI+OXXoQpBDbamkG37K/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+yzHcPi1IfM6aqr/PZlrkCkcWoF0ZPJ63qghGiQ6Ho0=;
-	b=3xB4F8IlTU69ngiHvV/WR6mDhvC2uYTcRF4T3Tzubst0pVYEDEFOi8bOXf3UbmXrl9uP
-	 193GEVDezxWOw6h50zwJaffybduIWny1ydmURW6LnIt9eIbclA1e1nVx7cAA3veo7MN6S
-	 i3XHphimZ5UvX+5W9kvFwO7C2+CFe++WR9JiPNhrOAQsuZ6S6U6yF+DHMJp3+dU1ypQr9
-	 z4s2HxppedRislfyWmaFtdL6OMIpomC4uCE35qqOCYZxsNEddNHbNOc1uBIc8XEKATczv
-	 OEfVyD3hlaYDEy8Cxq6H0Q5W/8PZFZ9iMnQRBpgX31FAB2amVUKC5v80kErLjtUlAKg==
+	bh=AjGDdGBxHYWpWYdCdrbtma0imdnXNxYBNIDqUGcahF0=;
+	b=aCCX6bqjsXlMzXTDSH+21S0e5oa876rvM58vrpQo+WqkDI8xIHzWzhST6IcI/cnQfhhE
+	 iW/YbRmwm0Z4i9IM55zTvdk9q+hIs4RTQm75A+f192vqO0jlKSwzkBD/WeZ6NAhW6vR/N
+	 dkch1upcejzvxt7siA0Li45VEmrtS/5zqFqdAXgw9ZShmYyhcwfRtNucx51ZLVO97d99Q
+	 iqDfGkthDLCxtfuTwCn1Ifk5dLge2xaJwg/xrs5veb4xi8ag8YpHG6s3lU1Rh7Dcp/6v3
+	 ej3x5JjksBHhdgpaYqqtWMWdbQGhYCz7Lg9tjFgDUJSxVQN3mCwwy9DasL3RmLCj9+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lzEmlhPJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lr6dxez7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0128C606A31D;
-	Wed, 16 Dec 2026 17:37:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91B1606A31D;
+	Wed, 16 Dec 2026 17:37:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lzEmlhPJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5564A1F00936;
-	Wed, 16 Dec 2026 17:37:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lr6dxez7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18A601F00936;
+	Wed, 16 Dec 2026 17:37:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442626;
-	bh=+yzHcPi1IfM6aqr/PZlrkCkcWoF0ZPJ63qghGiQ6Ho0=;
+	s=korg; t=1797442629;
+	bh=AjGDdGBxHYWpWYdCdrbtma0imdnXNxYBNIDqUGcahF0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lzEmlhPJtrDrXNxX31+xsqzFyw8HwH6Ob8AysNnspiAHQXHK4bFcO23T3+LwYx03O
-	 7HzQsH8tXfZcO6k9P/r7qGNFn52dAt9cL6nDN4ncmkWhs+DqPmStZIQsBbfEr5VivM
-	 br+ht5vHVgptO+ZJbQPBmAk/YsPyp+1UhjmqO8js=
+	b=Lr6dxez7Fom6LkqniBULWsHfl2z1TzBNIaQ6gb86rbkDS+65xc/mdrauvTSthH6tF
+	 Ni8mSzb8UiLaEiLRQ4sgwFZneOAtGzXFsn0t5XE2WhXwFZwLeHKrWPB9haXVwu+Dog
+	 HjPow4o8wOhv0aM/UDTuZ5zjkUAQfCSvpMja2WvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 103/631] ip6_gre: return the full header length from ip6gre_header()
-Date: Wed, 16 Dec 2026 15:44:39 +0100
-Message-ID: <20261216145256.822234353@linuxfoundation.org>
+	Sil What <silwhat96@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 6.6 077/631] io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop
+Date: Wed, 16 Dec 2026 15:44:13 +0100
+Message-ID: <20261216145256.102671194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,74 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Jens Axboe <axboe@kernel.dk>
 
-[ Upstream commit 52c4864252b005693930fad3b4596be78ccee930 ]
+Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream.
 
-Since commit 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing
-the header in ip6gre_header"), ip6gre_header() pushes the outer IPv6
-header and the GRE header, t->hlen + sizeof(struct ipv6hdr) bytes, but
-it still returns t->hlen. packet_snd() copies the user's payload at the
-offset dev_hard_header() returns, so an AF_PACKET SOCK_DGRAM send on an
-ip6gre device with header_ops (remote any) writes the payload over the
-outer IPv6 header and leaves the last 40 bytes of the packet
-uninitialized. A packet tap on the device then copies those bytes to
-user space:
+RCU Tasks only takes a voluntary context switch, the idle loop, or
+running in userspace as a quiescent state. An SQPOLL thread that always
+finds work does none of them. It never sleeps and never returns to
+userspace, being preempted doesn't count, and neither does the
+cond_resched() it calls when need_resched() is set. As long as it stays
+busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
+grace period, like attaching a BPF trampoline or unregistering dynamic
+ftrace ops, is stuck until the thread goes idle:
 
-  BUG: KMSAN: kernel-infoleak in _copy_to_iter (lib/iov_iter.c:197)
-   _copy_to_iter (lib/iov_iter.c:197)
-   __skb_datagram_iter (net/core/datagram.c:402)
-   packet_recvmsg (net/packet/af_packet.c:3573)
-   sock_recvmsg (net/socket.c:1176)
-   __sys_recvfrom (net/socket.c:2333)
-  Uninit was created at:
-   __alloc_skb (net/core/skbuff.c:716)
-   alloc_skb_with_frags (net/core/skbuff.c:6940)
-   sock_alloc_send_pskb (net/core/sock.c:3096)
-   packet_sendmsg (net/packet/af_packet.c:3023 af_packet.c:3209)
-  Bytes 68-107 of 108 are uninitialized
+rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+INFO: rcu_tasks detected stalls on tasks:
+000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
+Call Trace:
+ <TASK>
+ ? tctx_task_work_run+0x118/0x270
+ ? io_sq_tw+0x3b/0x80
+ ? io_sq_thread+0x2d5/0x800
+ ? ret_from_fork+0x197/0x2a0
+ ? ret_from_fork_asm+0x1a/0x30
+ </TASK>
 
-Return the length that was pushed, as ipgre_header() does. With the
-payload in place, the tap also shows that ip6gre_header() never sets
-payload_len, so set it as well.
+Report a quiescent state at the top of each loop iteration. No request
+is being submitted or completed there, and all it costs is a check of
+->rcu_tasks_holdout in the task. This is the same issue that commit
+1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
+for threaded NAPI busy polling.
 
-Fixes: 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing the header in ip6gre_header")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/d44228785f9c0173d8671caa36b9c551075e2c8c.1795755931.git.kyuwoncho18@gmail.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
+Reported-by: Sil What <silwhat96@gmail.com>
+Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6_gre.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ io_uring/sqpoll.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 8f2983bc6e429..32b439db9f2af 100644
---- a/net/ipv6/ip6_gre.c
-+++ b/net/ipv6/ip6_gre.c
-@@ -1393,6 +1393,7 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 	ip6_flow_hdr(ipv6h, 0, ip6_make_flowlabel(dev_net(dev), skb,
- 						  t->fl.u.ip6.flowlabel,
- 						  true, &t->fl.u.ip6));
-+	ipv6h->payload_len = htons(t->hlen + len);
- 	ipv6h->hop_limit = t->parms.hop_limit;
- 	ipv6h->nexthdr = NEXTHDR_GRE;
- 	ipv6h->saddr = t->parms.laddr;
-@@ -1411,9 +1412,9 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 	if (daddr)
- 		memcpy(&ipv6h->daddr, daddr, sizeof(struct in6_addr));
- 	if (!ipv6_addr_any(&ipv6h->daddr))
--		return t->hlen;
-+		return needed;
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -312,6 +312,12 @@ static int io_sq_thread(void *data)
+ 	while (1) {
+ 		bool cap_entries, sqt_spin = false;
  
--	return -t->hlen;
-+	return -needed;
- }
- 
- static const struct header_ops ip6gre_header_ops = {
--- 
-2.53.0
-
++		/*
++		 * Ensure that even a busy thread will schedule voluntarily
++		 * when needed, so that RCU quiescent states are handled.
++		 */
++		rcu_tasks_qs(current, false);
++
+ 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
+ 			if (io_sqd_handle_event(sqd))
+ 				break;
 
 
