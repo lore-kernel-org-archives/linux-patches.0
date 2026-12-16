@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440050;
-	b=gqVnKwVUwpHc6xNaXURjL6HY1Fvp8I3OqOj+LeJamxL5fwbBeONDWLN8PNRMgvRA92wV
-	 8+yqkktCdKaNz6snwVTVHcbl591tEK6ucpm6M0USJZDsi/vgUncVfmcTZ4eI7jvD7wAbY
-	 rKZQwoQgx+idYpwX75JktLxrghPMxz3ES7TZqGzYAIrAmcUiZIFiDDEUMkmxclgnd6ztg
-	 lyyXdhtRmLBFS9M4ZrvfrEcu4V9AXz3NmyvcL3tqUVBKZu/1L6iux83zf/KYPFylepQmu
-	 LRIJOhQG2LJ1hsk7eijE2ozGf8s0peNp2zRsENdgxHLBvOPUcHis0Tlln4BxwbnxXWQ==
+	t=1797440053;
+	b=U/4SZVSOtloIs3GKPiARM9t/XDKuIFsejGGXjzalwmleOmw0fWsb1dnO63D2c5TJfCk3
+	 4vhXly9T0/uFv0wSnVxDebqOSek0OYTaYqogseSrA501Y1UoSU6BwQd9Mb7NnEW8n9hfK
+	 7dX8SXA316PyvUxKMW5pVC5mqVwhwJaxaSAtf2WGmICApViuJQl7AAkb+/KIlF+3PX5gA
+	 RhNi2E0qShp1cfVSvtTaidMSgxNDvHM8gInSftuRDr7h1TCv+fCrGsG7YWdJ4ly2GkJWq
+	 SFCbqliMGYLcdjcJXwaETyJ7z6WXLbuvRNiHQOuWFBj611CA9yWwi15KwlA+gHYVbbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SQsCE69JnLLB67KHdBE+BEUdzi0hB8irW8ALDQfF8/o=;
-	b=Tmal77G6LcAjAV6vjCsP7hwDeIhpxflAmX9P0O8BZ3Zoh7usmWoiAgZXZuLMK6zhAOkW
-	 W1O758piCQbCFv658g3se6nSLg+C7y+1uOlYJpinEDDG4HUevDBd92Gxsmec91g5qTdVV
-	 3OJu9y/ZCnYRVTvxdZT/96SjgZXtG+60BcTXbLSpox4AwAZisiuZpQLfg8C1oM478MRhQ
-	 Qikk6Mtc1+WqbeR/hq6eA8O1SLV2uyD5A1m7u6pCQdze37XfOI0te66o4lLzBMQe3lB10
-	 TTgeLAttcPxoqn9obJGs+fZbE3U4bMiH6q01oTwdDIv4Q7tf7uDMo2QER1q5QRFUo7A==
+	bh=DrH+3yORczWkjQOetJ3HSkQ9LrBbz3LnHUuT7aUp4es=;
+	b=SSeX9J0dTNw4MQjY+ZDembzQLXcW6FLfAmo3Wk/vfcN5Pzt8v0koiOwtuXciMVi9oyPh
+	 JEKGldPATlkZXnNQI3HD26PChgoQiZI8JvriEy5+XFDiKAZfMmESs7YNoYbk664jmO6ou
+	 3pfFwVnPNv8Rt8BRgyWYVZ4ssrKNu0k3Xjgs023DhJHPnhjXF7I8O226KCzWYWc/88umL
+	 GQu3B03+FbOlF8iD7OHECFgNZeMyhdLG8HS1lGmyopp10SSZV1qOgAkyMJ0IgyNJKzRzj
+	 8g/OAFURLhlY6NN8M7S3g1wJslzeccCEf2+qERZ54Nvgf/VK9/5h4JwOdJ83pj453AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="am/MaeSe";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQRHCXgL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1009606A31D;
-	Wed, 16 Dec 2026 16:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A765D606A31D;
+	Wed, 16 Dec 2026 16:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=am/MaeSe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FDDD1F00936;
-	Wed, 16 Dec 2026 16:54:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQRHCXgL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F261F00936;
+	Wed, 16 Dec 2026 16:54:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440050;
-	bh=SQsCE69JnLLB67KHdBE+BEUdzi0hB8irW8ALDQfF8/o=;
+	s=korg; t=1797440053;
+	bh=DrH+3yORczWkjQOetJ3HSkQ9LrBbz3LnHUuT7aUp4es=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=am/MaeSeDd9QzJbM9RQArDl1BGbeDiyeNgonzKlIQEaJPb9Zje5Yvddp2QIspVMpY
-	 p5M+WcYoPD2L5QvBcnuWAqyq3rVbPPNmt+M5XWXCa6hR/1f+DcTdhTqX9Ln+HRUAkx
-	 E7GxDTRUzAwxVLtTh2Y7/azn9oh3GHjOBhghYbTE=
+	b=iQRHCXgLHN6DxF0KYZ+o9vf9IMeqg8/TVC814w++z0H9q4K5qnn6bwG0OK0TubvF6
+	 bHtsv6Q+LOtzi1dsNeMc50rZ9MDkfhpNRZRNuTztkNkbWsXLwq2KqX9nYW3tGPi1wQ
+	 nr2BGlanS8qxT+NNP5TAeAJfTtKdgVcIQgQOMtRs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	superm1@kernel.org,
 	Alex Deucher <alexander.deucher@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 914/986] drm/amd: Move dynamic PCIe switching quirks to X86_MATCH_* macros
-Date: Wed, 16 Dec 2026 15:52:53 +0100
-Message-ID: <20261216145350.882403617@linuxfoundation.org>
+Subject: [PATCH 6.18 915/986] drm/amdgpu: add helper for determining removable devices (USB4, TB)
+Date: Wed, 16 Dec 2026 15:52:54 +0100
+Message-ID: <20261216145350.907085841@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,91 +68,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Alex Deucher <alexander.deucher@amd.com>
 
-[ Upstream commit a57c68224d73901a6ebc1da8f96cb4f07bcb5bd8 ]
+[ Upstream commit 5ea445d4ac85931fc73a6f65a307a1de3cfd328b ]
 
-Use the X86_MATCH_VENDOR_FAM() and X86_MATCH_VENDOR_FAM_MODEL() macros
-to make the quirks for dynamic speed switching more scalable.
+Apparently some Intel TB ports don't set dev_is_removable() on attached
+devices and thus the current check fails.  Add a helper to check both
+dev_is_removable() and TB attached.
 
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Link: https://patch.msgid.link/20260713172431.1599801-1-mario.limonciello@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Cc: superm1@kernel.org
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6163
+Fixes: d9b3a066dfcd ("drm/amd: Exclude dGPUs in eGPU enclosures from DPM quirks")
+Fixes: 7b1c6263eaf4 ("drm/amdgpu: don't use pci_is_thunderbolt_attached()")
+Fixes: 432e664e7c98 ("drm/amdgpu: don't use ATRM for external devices")
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 5ea445d4ac85 ("drm/amdgpu: add helper for determining removable devices (USB4, TB)")
+(cherry picked from commit b11c2bd60f0bba17c14a91b208ccb3071dc07520)
+Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   49 ++++++++++++++++-------------
- 1 file changed, 28 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu.h        |    2 ++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c   |    2 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   24 ++++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c     |    4 ++--
+ 4 files changed, 21 insertions(+), 11 deletions(-)
 
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -1437,6 +1437,8 @@ int amdgpu_do_asic_reset(struct list_hea
+ 
+ int amdgpu_device_reinit_after_reset(struct amdgpu_reset_context *reset_context);
+ 
++bool amdgpu_device_is_removable(struct amdgpu_device *adev);
++
+ int emu_soc_asic_init(struct amdgpu_device *adev);
+ 
+ /*
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
+@@ -303,7 +303,7 @@ static bool amdgpu_atrm_get_bios(struct
+ 	bool found = false;
+ 
+ 	/* ATRM is for on-platform devices only */
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		return false;
+ 
+ 	while ((pdev = pci_get_base_class(PCI_BASE_CLASS_DISPLAY, pdev))) {
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -1864,37 +1864,44 @@ bool amdgpu_device_seamless_boot_support
+@@ -466,8 +466,7 @@ void amdgpu_device_detect_runtime_pm_mod
+ 	int bamaco_support;
+ 
+ 	adev->pm.rpm_mode = AMDGPU_RUNPM_NONE;
+-	if (pci_is_thunderbolt_attached(adev->pdev) ||
+-	    dev_is_removable(&adev->pdev->dev)) {
++	if (amdgpu_device_is_removable(adev)) {
+ 		dev_info(adev->dev,
+ 			 "Runtime PM disabled for externally attached device\n");
+ 		return;
+@@ -1864,6 +1863,16 @@ bool amdgpu_device_seamless_boot_support
  	return amdgpu_ip_version(adev, DCE_HWIP, 0) >= IP_VERSION(3, 0, 0);
  }
  
--/*
-- * Intel hosts such as Rocket Lake, Alder Lake, Raptor Lake and Sapphire Rapids
-- * don't support dynamic speed switching. Until we have confirmation from Intel
-- * that a specific host supports it, it's safer that we keep it disabled for all.
-- *
-- * https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processors-datasheet-volume-1-of-2/005/pci-express-support/
-- * https://gitlab.freedesktop.org/drm/amd/-/issues/2663
-- */
--static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
--{
- #if IS_ENABLED(CONFIG_X86)
--	struct cpuinfo_x86 *c = &cpu_data(0);
-+static const struct x86_cpu_id amdgpu_pcie_dynamic_switching_quirks[] = {
-+	/*
-+	 * Intel hosts such as Rocket Lake, Alder Lake, Raptor Lake and Sapphire Rapids
-+	 * don't support dynamic speed switching. Until we have confirmation from Intel
-+	 * that a specific host supports it, it's safer that we keep it disabled for all.
-+	 *
-+	 * https://edc.intel.com/content/www/us/en/design/products/platforms/details/raptor-lake-s/13th-generation-core-processors-datasheet-volume-1-of-2/005/pci-express-support/
-+	 * https://gitlab.freedesktop.org/drm/amd/-/issues/2663
-+	 */
-+	X86_MATCH_VENDOR_FAM(INTEL, X86_FAMILY_ANY, NULL),
-+	/*
-+	 * AMD Ryzen Pinnacle Ridge (Zen+, family 0x17 model 0x08) CPUs don't
-+	 * support PCIe dynamic speed switching.
-+	 * https://gitlab.freedesktop.org/drm/amd/-/work_items/5436
-+	 */
-+	X86_MATCH_VENDOR_FAM_MODEL(AMD, 0x17, 0x08, NULL),
-+	{}
-+};
- 
-+static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
++bool amdgpu_device_is_removable(struct amdgpu_device *adev)
 +{
- 	/* eGPU change speeds based on USB4 fabric conditions */
- 	if (dev_is_removable(adev->dev))
++	/* older TB systems don't set dev_is_removable so check both here */
++	if (dev_is_removable(adev->dev) ||
++	    pci_is_thunderbolt_attached(adev->pdev))
++		return true;
++
++	return false;
++}
++
+ #if IS_ENABLED(CONFIG_X86)
+ static const struct x86_cpu_id amdgpu_pcie_dynamic_switching_quirks[] = {
+ 	/*
+@@ -1886,8 +1895,8 @@ static const struct x86_cpu_id amdgpu_pc
+ 
+ static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
+ {
+-	/* eGPU change speeds based on USB4 fabric conditions */
+-	if (dev_is_removable(adev->dev))
++	/* eGPU change speeds based on USB4/TB fabric conditions */
++	if (amdgpu_device_is_removable(adev))
  		return true;
  
--	if (c->x86_vendor == X86_VENDOR_INTEL)
-+	/* Hosts have problems with dynamic speed switching */
-+	if (x86_match_cpu(amdgpu_pcie_dynamic_switching_quirks))
- 		return false;
+ 	/* Hosts have problems with dynamic speed switching */
+@@ -2904,7 +2913,7 @@ static int amdgpu_device_ip_early_init(s
+ 	    (amdgpu_is_atpx_hybrid() ||
+ 	     amdgpu_has_atpx_dgpu_power_cntl()) &&
+ 	    ((adev->flags & AMD_IS_APU) == 0) &&
+-	    !dev_is_removable(&adev->pdev->dev))
++	    !amdgpu_device_is_removable(adev))
+ 		adev->flags |= AMD_IS_PX;
  
--	/*
--	 * AMD Ryzen Pinnacle Ridge (Zen+, family 0x17 model 0x08) CPUs don't
--	 * support PCIe dynamic speed switching.
--	 * https://gitlab.freedesktop.org/drm/amd/-/work_items/5436
--	 */
--	if (c->x86_vendor == X86_VENDOR_AMD && c->x86 == 0x17 &&
--	    c->x86_model == 0x08)
--		return false;
--#endif
- 	return true;
- }
-+#else
-+static inline bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
-+{
-+	return true;
-+}
-+#endif
- 
- static bool amdgpu_device_aspm_support_quirk(struct amdgpu_device *adev)
+ 	if (!(adev->flags & AMD_IS_APU)) {
+@@ -4484,9 +4493,8 @@ static void amdgpu_device_set_mcbp(struc
+ static bool
+ amdgpu_device_should_register_switcheroo(struct amdgpu_device *adev, bool px)
  {
+-	return !pci_is_thunderbolt_attached(adev->pdev) &&
+-	       (px || (!dev_is_removable(&adev->pdev->dev) &&
+-		       apple_gmux_detect(NULL, NULL)));
++	return !amdgpu_device_is_removable(adev) &&
++		(px || apple_gmux_detect(NULL, NULL));
+ }
+ 
+ /**
+--- a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
++++ b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
+@@ -357,7 +357,7 @@ static void nbio_v2_3_enable_aspm(struct
+ 
+ 		data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
+ 
+-		if (dev_is_removable(&adev->pdev->dev))
++		if (amdgpu_device_is_removable(adev))
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 		else
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+@@ -476,7 +476,7 @@ static void nbio_v2_3_program_aspm(struc
+ 
+ 	def = data = RREG32_PCIE(smnPCIE_LC_CNTL);
+ 	data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 	else
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
 
 
