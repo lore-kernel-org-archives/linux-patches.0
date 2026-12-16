@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437926;
-	b=nWOIr+Fhbo8upFtgdu1z4Nb9bXcqfls1eQbmwZmc4eCzK1XNvWayhTmrgsJXcVVALvD4
-	 e4PsLW8Tq11K85l701cj2/s3F36PmlQQEQB9PK+7A/ptbLjO3S5/Fy/ANbBV6W6+xtWVe
-	 4IFTRSGuLNMCveG+ly855R4mLW0MaqNnmHOE+sCULiwZcR9pblo6h0N9tCOJqSKoCxrD5
-	 454mq6izyJZjsTaplz0d6TrN6bcFFvI5EzmURuunYHEa2iLB8iN1faoQzDC8zryZl04YM
-	 QWVnA6TNF7RvAqM2DIUzsox3OvC9YWOFJsejgV1N5HDUQKOZtz0yW+zsxIfERIqF0AQ==
+	t=1797437930;
+	b=V8I8kVY69Js+FNYcFRwDfdIudtoQn7SEmKEFDG1u7XzxEk17IC8SdhcLRBXmXhM3c6UO
+	 DyxklT8E1ofe6EuK7O8QSHz7xcnOiTOmyXd6S6Yv1GMiVkQWo0X5HywQB+7/IlIeGC6l1
+	 lew5hJ+89lmLneukdN0y4PiRq9OwsfFBSbsKw9eU9ZiqrnbNi/b+0mrnpMFXCEhIPZkf1
+	 ky1qwTcljBg7Rn+mHco/6SgT1Irnej7klf7rd14fcWnvufMlWP2Pbu8gUUDEtx7mhK9TX
+	 x7aBPtKFaLG8xwlpttNoGcy/pA2bZI04OthE9Ew2r48H4hPjDop83cyaX0JVnxyibAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437930;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VC4wBvmW6MGSVMXe2bD7PEdpZJ7yHHSXK5sPAAoUpUc=;
-	b=ddLN6ZytcOk6oYACuixjXk8TVqznSuN6UFODlHzeoys3t3b5YuspcG2WwS4PiJLS6oJK
-	 QVipcF9pJ297dkmFGs8TsrpmQlwwLmW0AO2x0mf8Kxv0Grls0qqzeLRi43ekePaHKdH9Z
-	 LCik7ade9HcbAsk+9qH+LPAS65Y3IvEn6H+s3qZRdYDmhqop7/vT3HHYjGJV54b9HT/yT
-	 YykTGEWrStv+9gMQm5hCmYRfis/OyHnF4y5EmSI+S4J/LfuGLhX/9wjM0XjYC5gS1IK4u
-	 HBJ4BanlLl9pCsFazznIlCBAjWaJMBLSimwKXgfP0exA51Ch4UN5WkSiAAvm3JIYVCw==
+	bh=OcevxzWGMJ2K8q8VIfU2p2yxV0M8/kBcwX0dEJhA9Gc=;
+	b=4drY7o3HqcAvzLFNzg0rJNvnAmJLChZn/rhnRNKI3Qv2j5wg3lCmtiy4+vBYZ0nR1mPB
+	 JG5F3U102LEqzzoxIMZMztkVkM4h2JkB6Ff7lnPrOQovICyqrOknsDfZxTH7lMz3XYIp+
+	 YGoLcMHqmtUQpCCBICAH6dWDZh2vIDH1awVVPlp59+w1llKw6duZRoUuOOH1tDciXDJfm
+	 xo45uQfwYv2HW8BJQVEKxXPDzpA3lWP9d62QpeubwgkpATR01FcR4dh3R3fewGFyy1+x2
+	 l7toErxvsfam26ZGZEhuS4A/hY6igX/n1A7Y3wzvGexC0kR7hsJBem/hQJZFLEoRihQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lwXTmYar;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0RPxO0o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EC0606A334;
-	Wed, 16 Dec 2026 16:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E999F606A332;
+	Wed, 16 Dec 2026 16:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lwXTmYar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824841F01565;
-	Wed, 16 Dec 2026 16:18:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W0RPxO0o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC611F01570;
+	Wed, 16 Dec 2026 16:18:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437926;
-	bh=VC4wBvmW6MGSVMXe2bD7PEdpZJ7yHHSXK5sPAAoUpUc=;
+	s=korg; t=1797437929;
+	bh=OcevxzWGMJ2K8q8VIfU2p2yxV0M8/kBcwX0dEJhA9Gc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lwXTmYarnZBivLC6UkW4PoxIBjAI23WNPtt+Ojolp5muf90zEUtp4svZffXTGf5+j
-	 Iu2tt4+i8pDdOmrx/fbvj3gQUQRCan6ZxuYUNRf6tuqHikWRM0LFGmLwhE7VwYpavc
-	 7BQuPYP7iY9kmU0sIj83JJLgESwPeFTxfsBNVO0Q=
+	b=W0RPxO0oeOyckuSvxvV93DmjF1qwMQNjMHtwHNCxkKrDtxhSlvXbtZ3cER1NLjs9A
+	 fpI0MDC1Es1sZxaZQTpHM9IcJ9Yi5NJkfd1MbW4giheGHJ8vjG48Wbd3iYzYi8/JgS
+	 c+ifGSopemvcDhBnrzTQxSAViAh0c/RdGpDcsZ3c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Damato <joe@dama.to>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Andrew Stellman <astellman@stellman-greene.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 143/986] bnxt_en: return the RING_FREE status to callers
-Date: Wed, 16 Dec 2026 15:40:02 +0100
-Message-ID: <20261216145333.008068849@linuxfoundation.org>
+Subject: [PATCH 6.18 161/986] tipc: reject implicit connection using service-range sent from connection-oriented socket
+Date: Wed, 16 Dec 2026 15:40:20 +0100
+Message-ID: <20261216145333.404072156@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,137 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Damato <joe@dama.to>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 2588a4508ceb7d31480d32302ef26c00c0ba837f ]
+[ Upstream commit c6a428a9770d6f8a0c66760452fc207d1788b82f ]
 
-hwrm_ring_free_send_msg() reports failure to its caller, but always as
--EIO, so a caller cannot tell whether the firmware rejected
-HWRM_RING_FREE or never answered it. The TX, RX and AGG ring free
-helpers discard the value.
+For connection-oriented messaging, the address types that can be used are
+service addresses or socket addresses on the client side, and service addresses
+or service ranges on the server side.
 
-Return the errno instead. -EBUSY means the request was sent but no
-response arrived: the wait timed out or was abandoned. An error reported
-by the firmware keeps its own errno, for example a firmware BUSY reply
-becomes -EAGAIN. An error from hwrm_req_init() is returned as is. Return
-the value from the TX, RX and AGG ring free helpers.
+However, the current implementation allows a client to send an implicit
+connection message using a service range. This violates the TIPC protocol
+specification.
 
-No caller acts on it yet, so there is no functional change.
+The issue can be reproduced as follows:
+1. Run a connection-oriented server that binds to a service range.
+2. Run a connection-oriented client that sends (via sendto()) an implicit
+   connection message using a service range to the server.
+3. Read from the server socket. The server still receives the connection
+   message, which is unexpected behavior.
 
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
-Link: https://patch.msgid.link/20261202185628.847699-2-joe@dama.to
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fix this by returning -EINVAL when a client uses a service range to establish
+a connection.
+
+Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
+Reported-by: Andrew Stellman <astellman@stellman-greene.com>
+Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261207051503.97059-2-tung.quang.nguyen@est.tech
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 50 +++++++++++++----------
- 1 file changed, 29 insertions(+), 21 deletions(-)
+ net/tipc/socket.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 373026630ada7..e1a16c09879fe 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7545,55 +7545,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
- 	if (rc || error_code) {
- 		netdev_err(bp->dev, "hwrm_ring_free type %d failed. rc:%x err:%x\n",
- 			   ring_type, rc, error_code);
-+		if (rc)
-+			return rc;
- 		return -EIO;
- 	}
- 	return 0;
- }
- 
--static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
--				   struct bnxt_tx_ring_info *txr,
--				   bool close_path)
-+static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
-+				  struct bnxt_tx_ring_info *txr,
-+				  bool close_path)
- {
- 	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
- 	u32 cmpl_ring_id;
-+	int rc;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
--		return;
-+		return 0;
- 
- 	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
- 		       INVALID_HW_RING_ID;
--	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
--				cmpl_ring_id);
-+	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
-+				     cmpl_ring_id);
- 	ring->fw_ring_id = INVALID_HW_RING_ID;
-+	return rc;
- }
- 
--static void bnxt_hwrm_rx_ring_free(struct bnxt *bp,
--				   struct bnxt_rx_ring_info *rxr,
--				   bool close_path)
-+static int bnxt_hwrm_rx_ring_free(struct bnxt *bp,
-+				  struct bnxt_rx_ring_info *rxr,
-+				  bool close_path)
- {
- 	struct bnxt_ring_struct *ring = &rxr->rx_ring_struct;
- 	u32 grp_idx = rxr->bnapi->index;
- 	u32 cmpl_ring_id;
-+	int rc;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
--		return;
-+		return 0;
- 
- 	cmpl_ring_id = bnxt_cp_ring_for_rx(bp, rxr);
--	hwrm_ring_free_send_msg(bp, ring,
--				RING_FREE_REQ_RING_TYPE_RX,
--				close_path ? cmpl_ring_id :
--				INVALID_HW_RING_ID);
-+	rc = hwrm_ring_free_send_msg(bp, ring,
-+				     RING_FREE_REQ_RING_TYPE_RX,
-+				     close_path ? cmpl_ring_id :
-+				     INVALID_HW_RING_ID);
- 	ring->fw_ring_id = INVALID_HW_RING_ID;
- 	bp->grp_info[grp_idx].rx_fw_ring_id = INVALID_HW_RING_ID;
-+	return rc;
- }
- 
--static void bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
--				       struct bnxt_rx_ring_info *rxr,
--				       bool close_path)
-+static int bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
-+				      struct bnxt_rx_ring_info *rxr,
-+				      bool close_path)
- {
- 	struct bnxt_ring_struct *ring = &rxr->rx_agg_ring_struct;
- 	u32 grp_idx = rxr->bnapi->index;
- 	u32 type, cmpl_ring_id;
-+	int rc;
- 
- 	if (bp->flags & BNXT_FLAG_CHIP_P5_PLUS)
- 		type = RING_FREE_REQ_RING_TYPE_RX_AGG;
-@@ -7601,14 +7608,15 @@ static void bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
- 		type = RING_FREE_REQ_RING_TYPE_RX;
- 
- 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
--		return;
-+		return 0;
- 
- 	cmpl_ring_id = bnxt_cp_ring_for_rx(bp, rxr);
--	hwrm_ring_free_send_msg(bp, ring, type,
--				close_path ? cmpl_ring_id :
--				INVALID_HW_RING_ID);
-+	rc = hwrm_ring_free_send_msg(bp, ring, type,
-+				     close_path ? cmpl_ring_id :
-+				     INVALID_HW_RING_ID);
- 	ring->fw_ring_id = INVALID_HW_RING_ID;
- 	bp->grp_info[grp_idx].agg_fw_ring_id = INVALID_HW_RING_ID;
-+	return rc;
- }
- 
- static void bnxt_hwrm_cp_ring_free(struct bnxt *bp,
+diff --git a/net/tipc/socket.c b/net/tipc/socket.c
+index 45fd6fed8a585..2345011ad973a 100644
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -1457,6 +1457,8 @@ static int __tipc_sendmsg(struct socket *sock, struct msghdr *m, size_t dlen)
+ 			return -EISCONN;
+ 		if (tsk->published)
+ 			return -EOPNOTSUPP;
++		if (atype == TIPC_SERVICE_RANGE)
++			return -EINVAL;
+ 		if (atype == TIPC_SERVICE_ADDR)
+ 			tsk->conn_addrtype = atype;
+ 		msg_set_syn(hdr, 1);
 -- 
 2.53.0
 
