@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445349;
-	b=ugVXUaV739dSZABVgWJNb5oVDMxRLmQ1DBXeY25IYYbZz9S2M/H5b+8Axo8Na/YPxqoL
-	 k1LpKkNC4MM2bonlTbv/XuZurQH08+9lqPSB4cUyogZbSAJYlvwVTouzQQP/bOwVmnYMn
-	 C3X/lQReRMDc4+v1mKGlhhGkiquxe1FxR940SalhuH2m8JK87Yq5Aemzzx4GAtC1XUUAX
-	 ZKZAn4VoEdaigRhkI1RvsSEUNLRz8nvO4xjnh+6cUFdTA2w3j5akd7UYhiMDkpp3QgN/9
-	 0w8dA5JGgq3j3ynERBMRTywso/kWBGxTDuP25Sdqbm9ViI35FA7j7EQGfO1FJj0pz2w==
+	t=1797445352;
+	b=H4kIbvenNZIt10+ifFh+AI7mJY7kIzONTb7CU/sBwLGVfd0ZEM2BE3ruExb2xnI6V4mM
+	 rauhWeav4CwM9p/5vrakT6IsOV0j+w2U+fSc6yb3IHWok+bFw6pu/KRjHhISDQ+17WhWF
+	 aEbg6P7pOwLr507kR1vapLd5XqBf20mIbEeaWkbm8VunVtz5fUI6xkdBxXYCIeM2rwP8/
+	 kI9tfg/J46MZpxcoKndftBMGmj5viYwyRR8cFexhzp8oQgpkac3ntMeuRs8TN47mgUWLl
+	 RfrRsahjZobD/VOz9nmqWFwFx7qxpLSvrYHxFsNOB2qEQWY5TTkRpaMKttoHYwDsTdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445352;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JFqvGJlnNkN602Ut7aJ7kRgxY7LhdOIFL7bfHSMlhng=;
-	b=OLtTVWoiodomaiGr8VCil9pQYX5R++docMNE56N2wFIN3jlyF8mije8BtfSnsutMPTr9
-	 o4YbJnMvPIizqewhREYExPsAinfrPSqLtdXHbIrS+W78Ms3eH1CxZuzPaHMYCacQnHfGe
-	 IYrHaiGQ8NoasG2ZZ1sHgqsQXjSOtaRpAqIDA3DwbHdAvsCvAhTOvq5XdyiZTzP5BJMYP
-	 9ui/F3ECyB+bLfjTZoR048G1YR922eW+XVY1ia678KHS+15A6RrorJNjVUOd9pR8T+3g0
-	 N0d6MBzkAqxmYwHhLSRqPIxD+YaoARkBOaxm/6TD5SEqZG7MwAXZkHXIrcj/gSu1chw==
+	bh=kemgkOzD9oA8pAl9sSJNTOY5+7HGgaJ+W1V6cLD+3Uk=;
+	b=1FiinyM1N2/qK53EFmsd3UxRyRfRidaxjGoRJ+uO0JnD2Qe2BBWbUjQsj10j2i6N0QWa
+	 Te8mZveNsJM0OY5jA0/kQn6LgyrIy4fa/oYdtiDvcCqGvYnpMLwn2onqWJW3eZ0T7rbhX
+	 +xlyC3RhznY4LCVLqWMKNdem8djI/FZskRbgTlHyC1+7sInDWXos09nNNk0DdWiotsJQR
+	 wRWO3W+WSUPWumszsrX63yZ6jQcNnH6/6vJ403rr8lxWhikslm7047lsKFdfYyF9Riu0Z
+	 Z31HjLgkMKVexyicYzU8bRwVp8Oah6mcdtbnyrTTIhYG6C0cQqi4eLbMlsNol4yclgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7oRmCl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoIapOEp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3019606A31D;
-	Wed, 16 Dec 2026 18:22:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887C6606A31D;
+	Wed, 16 Dec 2026 18:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SX7oRmCl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 218A71F00936;
-	Wed, 16 Dec 2026 18:22:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QoIapOEp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9BDD1F00936;
+	Wed, 16 Dec 2026 18:22:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445349;
-	bh=JFqvGJlnNkN602Ut7aJ7kRgxY7LhdOIFL7bfHSMlhng=;
+	s=korg; t=1797445352;
+	bh=kemgkOzD9oA8pAl9sSJNTOY5+7HGgaJ+W1V6cLD+3Uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SX7oRmCl70x/4rZ6fyZNX3Ik3k14u55Se19xgEXboqEbp5YBrFM4ObW3Wr1B2VNCr
-	 xmTVzzN0tnxtL7AC7MH67Kf0n/ii2zbmbMWGnpeL/MVWuFoViAkSBtmPchojRy2oEC
-	 Mayr/A8TCR7YpN9Wnb/7ZQ2oaCRxpwx1rP+cHUTo=
+	b=QoIapOEpsRV268cBp8Zi1g1nDLRrS/7/R/2GAQbVaKdF5ki6G8zgFo8iMKs/2ISH5
+	 YmE1UuCuIPXefrxH+zhqFlHaODlyjVdMQzobX6iL7FQLJ1D+33JrPzmzBo/y5kau0M
+	 BpKqou8P8EhTIZpUyNfQZc7Y2rIG02HaYxLFmobA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 6.1 429/540] usb: gadget: f_printer: use the active RX list in soft reset
-Date: Wed, 16 Dec 2026 15:51:26 +0100
-Message-ID: <20261216145258.151391640@linuxfoundation.org>
+	Xu Rao <raoxu@uniontech.com>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.1 430/540] usb: gadget: f_printer: Fix fsync waiting for active transfers
+Date: Wed, 16 Dec 2026 15:51:27 +0100
+Message-ID: <20261216145258.177421487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,39 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Xu Rao <raoxu@uniontech.com>
 
-commit b1b2382b2df42e5ea347b952ea7211aed7853cd3 upstream.
+commit da946f52ce0f548db158e9863cdd2c1cca8fc218 upstream.
 
-printer_soft_reset() tests rx_reqs_active in its second draining loop but
-retrieves the next entry from rx_buffers. If rx_reqs_active is non-empty
-after endpoint shutdown, this operates on the wrong list and never removes
-the active entry, leading to list corruption and a non-terminating loop.
+printer_fsync() checks the list of free TX requests before deciding
+whether to wait for all data to be sent. Once a write queues a request,
+it is removed from the free list and placed on tx_reqs_active, so the
+free list can be empty while a USB transfer is still in progress.
 
-Retrieve the request from the list named by the loop condition.
+This allows fsync() to return before the queued data has completed.
+Check tx_reqs_active instead, matching the wait condition and the
+completion callback that wakes tx_flush_wait.
 
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Signed-off-by: Xu Rao <raoxu@uniontech.com>
 Cc: stable <stable@kernel.org>
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260915125657.2849779-1-qwe.aldo@gmail.com
+Link: https://patch.msgid.link/09D38BF2C904A309+20261110031832.219431-1-raoxu@uniontech.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_printer.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/function/f_printer.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/drivers/usb/gadget/function/f_printer.c
 +++ b/drivers/usb/gadget/function/f_printer.c
-@@ -937,8 +937,8 @@ static void printer_soft_reset(struct pr
+@@ -733,7 +733,7 @@ printer_fsync(struct file *fd, loff_t st
+ 		return -ENODEV;
  	}
  
- 	while (likely(!(list_empty(&dev->rx_reqs_active)))) {
--		req = container_of(dev->rx_buffers.next, struct usb_request,
--				list);
-+		req = list_first_entry(&dev->rx_reqs_active,
-+				       struct usb_request, list);
- 		list_del_init(&req->list);
- 		list_add(&req->list, &dev->rx_reqs);
- 	}
+-	tx_list_empty = (likely(list_empty(&dev->tx_reqs)));
++	tx_list_empty = (likely(list_empty(&dev->tx_reqs_active)));
+ 	spin_unlock_irqrestore(&dev->lock, flags);
+ 
+ 	if (!tx_list_empty) {
 
 
