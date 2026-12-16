@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439774;
-	b=q6jCkWu0WPcAoN6P1ijh/CfeCZvpcKe4SHi/oJZsog3c9EYgaWma+v6GqyBS+H8Qdq/d
-	 hzV99AOa9ShHKfZeVeQmKNm7OY6/utioUqsEOeKwVXG6OqyDNTj9ITZXtemf9fglvuZbY
-	 e0WhfyRdUXXhv2c4sVcPm51GPGSnjgtLjAWT3tZUXF2hl7X/ETgM5sv2UwDq3FGOIoY56
-	 cDUr3/q9h/atfhIBik8Q69fMX8tzCWJ7w3XKX2IqCG+uN01dUH6UXpSyMoBhKfqikVNda
-	 ABs+t9d7tsTTUSeetxzYctbTal/aOYYn9AD456cqj+6jQ3jM8Am6RUdKSds5GEbTkFA==
+	t=1797439777;
+	b=pk0aGYTTQvGKGedWa6vAa6/7uSijM0uZEaygIbI3r16aSImP8yYB/bkCt4e92GM1r4/0
+	 NcELyUJIombRQ9rvYO/RGJvAZDPcm7Z7e3hMgEMpx+VJ8/j1eKImVKwprS0HggemRGy0Y
+	 fQTZrGmQPwweVSqqvDiu39bIWCyTS5C6hCbjfUItFbqNFroloe2g4BL1JH5Bvuf+kIrsB
+	 1WCu9GI6LJ7f/R/CdFQxZfcIUclA/SYKEQ0ta7JLmI8n8yRaCAK5xiOh0O3FIeW9Jm/i6
+	 eCiz5wDeas+4k9l8PzE7Ab0PgdOwWpG1Exe+5qyP0t7Jeu6vTwp+0/XAJUu+CGn/Bgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439777;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hy/xg3VIVxl+tDl+qybcE4U8FPu9ZcwoE39AOd9esIg=;
-	b=qvfi92Yvs6bfR9MJLo6wRdc9B7r4bnS0hKUvWcKyjWWHN76B3HniMCTzEXiE67ZUFYqA
-	 YELLchJSF68TNlIR3sJHVmG1iGkN90SVPNuvCV59BjYCowxN1xFoJuezs4q85eX9sXpac
-	 Wn6jDJb/AybSB4Jxm+YZe2wL8CMAsuP+dZnZEMf78Zj7vaAz1zE7KqlDf6xDsFfi5kiw6
-	 Ol18T1lHTiCA9WcdRGwZ01d8vGTNUT0NOalkGXvRpZbIvPC6JLARr+RFMybRu5K5OOTIy
-	 Nnz+/6dJ9K/mgRhpLPwE5SYv+UKFv6Wfj8caa5sW1YFM1WVAWSsELqYK060EtlhDKuw==
+	bh=yymmoTzhWOlMmyid1eJ0pc1pokRE/NETYnWiv+zzdX4=;
+	b=P8hCuUHyqP+gEt3AAg18VpJ2yNreX3xW5o0MnQIS04OiJ2j3iMLJmjvFqxtWvnmJltq3
+	 In0o/rLO71ECln2KnXyFHdlhyOsER4OOOoTKM/BOnmMeh56/3M1fT1A0BXSDoXqmyQEkr
+	 5b9Ej/CBDx68pV6Veek2/kTfgAe5zAAwM1w5HR4TK80kDCllfCy7bkObd4xdXw7AmhJSF
+	 TDwYpU2evrkfI8qn65a3r0aYBHU453ZgA1y6nlwPMgxiUEwTqYmOkMFdsbuDIcQbWiIFp
+	 ZVmGqcVZ6i5cnsBKQF+Iqq3Lt7U0+ZwYE+jHIndetmahNEQ5GkCTKGlV13I4GBVNNEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WELgXJRW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=khzV+UiI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B9D606A331;
-	Wed, 16 Dec 2026 16:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25229606A320;
+	Wed, 16 Dec 2026 16:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WELgXJRW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58F01F0156A;
-	Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=khzV+UiI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799B81F00936;
+	Wed, 16 Dec 2026 16:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439774;
-	bh=Hy/xg3VIVxl+tDl+qybcE4U8FPu9ZcwoE39AOd9esIg=;
+	s=korg; t=1797439777;
+	bh=yymmoTzhWOlMmyid1eJ0pc1pokRE/NETYnWiv+zzdX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WELgXJRWPjGWgLsrrNaT63LdaXUIrjyORzasfxa6brYoTXhoH/NCtFaH48M4CM+Dk
-	 WXQ/3BFFPQsDsnfvPsXhnYVgh/oF35cZd/b/NYdAi3YMpfa6hEd1fYdDwNUOl0cqQe
-	 eQasXMhYBZTa6zSXtXgJ2hMCpW11yurr2eDccXS8=
+	b=khzV+UiIZaKQtOQ3REzJ41DPyltLcZMmvAERPeLqNDdG1cDZq4H+vNtGRBiUm8jRE
+	 GzJ2N/hJk7m9E0SnrL+Laibv3Gtz0hAIc5rd/Fb1jW9VfS2bI3utgIT2FNRu2jckPM
+	 CNaZBP0g0ZmARd0deFaoGVjTTW/nToiAgRxGztQc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.18 799/986] nvmem: layouts: onie-tlv: check both field header and value bounds
-Date: Wed, 16 Dec 2026 15:50:58 +0100
-Message-ID: <20261216145348.069413766@linuxfoundation.org>
+	Tristan Madani <tristan@talencesecurity.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.18 817/986] wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary
+Date: Wed, 16 Dec 2026 15:51:16 +0100
+Message-ID: <20261216145348.505038184@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,49 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Tristan Madani <tristan@talencesecurity.com>
 
-commit 9ebb9064ed8d9532e0f47d2799e6b89c7f2874d7 upstream.
+commit f935e48bd9a6006dca4d755459dc428e14d5ee86 upstream.
 
-The table CRC does not validate individual field lengths. The field
-iterator can read a two-byte header when only one byte remains. Its
-value length check also counts the header as available space and can
-publish a cell extending beyond the table.
+brcmf_sdiod_skbuff_write() rounds skb->len up to the next 4-byte
+boundary and passes the larger size to sdio_memcpy_toio().  The 1-3
+extra bytes come from heap memory past skb->data, leaking stale kernel
+data to the wireless device.
 
-Check the remaining space before reading the header and exclude the
-header from the space available for the value. Stop at the first
-truncated field, keeping any complete cells already registered.
+Zero-fill the padding before the SDIO write.
 
-Fixes: d3c0d12f6474 ("nvmem: layouts: onie-tlv: Add new layout driver")
+Fixes: 8f13c87ccc49 ("brcmfmac: Split brcmf_sdiod_buffrw function up.")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-2-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20261102122311.181075-2-tristmd@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/layouts/onie-tlv.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvmem/layouts/onie-tlv.c
-+++ b/drivers/nvmem/layouts/onie-tlv.c
-@@ -110,8 +110,15 @@ static int onie_tlv_add_cells(struct dev
- 		return -ENOENT;
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
+@@ -323,6 +323,9 @@ static int brcmf_sdiod_skbuff_write(stru
+ 	req_sz = skb->len + 3;
+ 	req_sz &= (uint)~3;
  
- 	while (offset < data_len) {
-+		size_t remaining = data_len - offset;
++	if (req_sz > skb->len)
++		memset(skb->data + skb->len, 0, req_sz - skb->len);
 +
-+		if (remaining < sizeof(tlv)) {
-+			dev_err(dev, "Truncated field header at 0x%x\n", hdr_len + offset);
-+			break;
-+		}
-+
- 		memcpy(&tlv, data + offset, sizeof(tlv));
--		if (offset + tlv.len >= data_len) {
-+		if (tlv.len > remaining - sizeof(tlv)) {
- 			dev_err(dev, "Out of bounds field (0x%x bytes at 0x%x)\n",
- 				tlv.len, hdr_len + offset);
- 			break;
+ 	err = sdio_memcpy_toio(func, addr, ((u8 *)(skb->data)), req_sz);
+ 
+ 	if (err == -ENOMEDIUM)
 
 
