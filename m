@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444215;
-	b=g/m0O63WURMdx7ycyclga4gA4m8saBRsccQJxxt1MDZF6dzI6n4Uv5zsPbNmSRnR8kTp
-	 a58DyE4rm/R6bU10wW6MMlxpblw4TIB9NQ5LqteJdbHynvUXXDWJl3Dc/YRkInqIkrZzx
-	 rrecZ3L7JRsiSPLrJhU/qPzQ+F4lUcIXLnCCGXqC4QPCGQ9TvjtcWK/VYO+3xH8GBo56n
-	 d5WI2hYf8Fv8y83TxYzCxZaHZgFiUoxjPjEPgDbU94QONrjzpsD3RTvVzgF0ekbbeg11L
-	 VaH5uBVI9MFj+N+zg3Gi04wNtWvC5K8hPy23uLRJkeQgZgaH16Livt2vYU3rtUs8zOg==
+	t=1797444218;
+	b=MyHfA+N+2WOv85h+4XDclJdJkO79UYU5GHV0RaoZXLif3H2VZBxpRfNDIKvUJj+ATQXe
+	 UMTvZpAqAmlKXHAVfUKXxgAd6Id0dYHOWpcE10fhjz6thcbtHShFFr2jJCqiGoNSz7q5/
+	 8Rz0wNAyGNY3B3WYhsOXq+7JC35nRbmUh8LYse3L5U43stODOekBMfPO7xpljZ1f07Tcd
+	 l9Z5pIAqOhI+W9TcSHYAX21WWSjE1jUGicfzfqJO2twJiAatXrfUcrQy49uQSnASwAQcs
+	 DoWctRwREHkxMXO3xL5/HhFjNP+yn8JYzZZWMJ6Ae9dLvUP12GMc6lr1duu6+tYt1Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=InrTYLgOS6DlCaMB2AiAcsATWNrBHGbWtoxB6PhINEA=;
-	b=D92J3bINECzBTrl9tQOQCK/LmV8BBCyn8UNoWzewnnIYVU6PIbNCC7HdmmmnnCVD0Zv1
-	 HnpJXueECCbCpM2MUzrXNGSPA5pPXof0Lzk8vwLmjJoFKBynhkORJUZQaUeoLaylqajEh
-	 ta5Xky8Bl5H+Z19hh+Vd5uVCj/MtcoF40bJX2M6sYNhpq8GXRJeIlEk1P/sv3zOFIb6ap
-	 /mnrkS3IY5bV8O9dfd9/cESzOvRv2SK6deo1lyBLdzppQFABKXvawr6VNdwgaZCvGPpzI
-	 9axvyNpI8B1a7ouezRElQwvRX8Ruaen+LbtI83zgByAikl2FVM9ND5qbmiSmecrAJUg==
+	bh=9ko++5WgDVxc3pGBXCmoByIuWzkhF8NdfC6/P8CrW8U=;
+	b=YrCU1k/BLqf23O4fC5mCABrWJUP/mmeV4ldMdXrfpNHsIhbe/HSJfYeg5Z5YmOQOXxYq
+	 bE7wOqE38KC2GpOg1/lIw1hS/hCZBpgi2hCpvSc7ST6vGPcCgbmYY4p2jsce2NH8LxjqU
+	 9qXKY6P2z2HeRTia3O5rgoVFE11KxVjDJ/IKQdMEXDUHP8QvgqY7U9x1XpvhpYNlyn7jb
+	 8cjctrZOyKxZfFMjJ2MLF4tzJXSf7vnCzsWWISDDoXa5z8NdtjscWPkpDoR6un/f3RK7S
+	 DcEg3ruHDMfxmpBsWhNqT5u7w/z4IAC1jZliRvvA4ep2p65MrJovBhvbI3j3D9gHj7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNk1xCMy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFquNwFf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C4760A261B;
-	Wed, 16 Dec 2026 18:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00376606A6AA;
+	Wed, 16 Dec 2026 18:03:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNk1xCMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA0C1F01566;
-	Wed, 16 Dec 2026 18:03:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFquNwFf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0361F01565;
+	Wed, 16 Dec 2026 18:03:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444214;
-	bh=InrTYLgOS6DlCaMB2AiAcsATWNrBHGbWtoxB6PhINEA=;
+	s=korg; t=1797444217;
+	bh=9ko++5WgDVxc3pGBXCmoByIuWzkhF8NdfC6/P8CrW8U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wNk1xCMyeYyYkg+wMEHbqhT+VlJ9f+oPELDlhw8/c+FmVqzdPewhgz1dWEYICvMgb
-	 f3OqUs3YdP0pY7BOePMQonFbmKg+4O0n+YXinsFhOPdyXCqONErLj/zUS+HBGXwg3d
-	 +z3E7Q4550HAA4UpA78iaYlBk2D2Om/HSsyQDmf4=
+	b=PFquNwFfIBQOS0F2H8DBlTZhAiKn8zTwHD04hoGJN3mHu9ssEZVRHZ3hClOEshhFV
+	 alvnnfmqSRmnyLhan6QqxddPrFJPWFLZpmXe3Iw6r04Q9+5rXRspJIG7bGpdKxHzCu
+	 hlc7hyLKryVJ/xTUV77FQCJOkiQdJwGbsSHA0FJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Ming-Hung Tsai <mtsai@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 006/540] net: initialize sk_peer_lock in cloned sockets
-Date: Wed, 16 Dec 2026 15:44:23 +0100
-Message-ID: <20261216145246.390836738@linuxfoundation.org>
+Subject: [PATCH 6.1 033/540] block: fix discard alignment for non-power-of-two granularities
+Date: Wed, 16 Dec 2026 15:44:50 +0100
+Message-ID: <20261216145247.127019067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,50 +72,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit ff73a2bb558f1279aa7d9c83285f93d2d644e558 ]
+[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
 
-sock_copy() clones a struct sock with two memcpys that both include
-sk_peer_lock.  sk_clone() re-initializes sk_lock, but nothing resets
-sk_peer_lock, so a clone created while the parent's sk_peer_lock is held
-inherits the lock in the locked state.
+bio_discard_limit() uses round_up() and round_down(), which require a
+power-of-two alignment. However, discard_granularity need not be a power
+of two. For example, dm-thin supports data block sizes that are arbitrary
+multiples of 64 KiB and advertises the block size as its granularity.
 
-The first getsockopt(SO_PEERCRED) on such a child spins forever in
-queued_spin_lock_slowpath().  spin_lock() disables preemption, so the
-task never schedules and its CPU stops reporting quiescent states; RCU
-grace periods then stop and callers of synchronize_rcu(), such as
-expand_files() from accept(), hang.
+With a 192 KiB granularity, discarding one complete block at offset
+384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
+thin block, so dm-thin ignores both and the mapping remains allocated.
 
-Initialize sk_peer_lock explicitly for the clone.
+Use div_u64_rem() to find the starting sector's remainder without
+modifying the sector. Round the maximum bio size down with rounddown()
+and subtract the remainder so that the next bio starts on a granularity
+boundary. This handles non-power-of-two granularities and avoids a small
+initial bio when a large discard starts at an unaligned sector.
 
-This issue was discovered by Tencent CodeBuddy Security.
+When discard is unsupported or disabled, discard_granularity can be zero.
+Return BIO_MAX_SECTORS in that case so the existing bio submission checks
+can handle unsupported discard requests without dividing by zero.
 
-Fixes: 35306eb23814 ("af_unix: fix races in sk_peer_pid and sk_peer_cred accesses")
+Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
+Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
+Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261118101752.1989502-1-bsdhenrymartin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the sk_clone() hunk to sk_clone_lock(), where bh_lock_sock() is unconditional. ]
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Tested-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Retained UINT_MAX in bio_discard_limit() in place of the equivalent BIO_MAX_SIZE. ]
+[ sashal: Divide by max(discard_granularity >> SECTOR_SHIFT, 1U): this tree
+  does not floor the discard granularity at the physical block size, so a
+  granularity below 512 bytes would divide by zero. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock.c | 1 +
- 1 file changed, 1 insertion(+)
+ block/blk-lib.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 90d0c50f83e26..7c7dd844a1bfa 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2273,6 +2273,7 @@ struct sock *sk_clone_lock(const struct sock *sk, const gfp_t priority)
- 	}
- 	sk_node_init(&newsk->sk_node);
- 	sock_lock_init(newsk);
-+	spin_lock_init(&newsk->sk_peer_lock);
- 	bh_lock_sock(newsk);
- 	newsk->sk_backlog.head	= newsk->sk_backlog.tail = NULL;
- 	newsk->sk_backlog.len = 0;
+diff --git a/block/blk-lib.c b/block/blk-lib.c
+index e59c3069e8351..49f3069ea761c 100644
+--- a/block/blk-lib.c
++++ b/block/blk-lib.c
+@@ -3,6 +3,7 @@
+  * Functions related to generic helpers functions
+  */
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/bio.h>
+ #include <linux/blkdev.h>
+@@ -13,26 +14,25 @@
+ static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
+ {
+ 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
+-	sector_t granularity_aligned_sector;
++	u32 unaligned_sectors;
++
++	if (!discard_granularity)
++		return BIO_MAX_SECTORS;
+ 
+ 	if (bdev_is_partition(bdev))
+ 		sector += bdev->bd_start_sect;
+ 
+-	granularity_aligned_sector =
+-		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+-
+-	/*
+-	 * Make sure subsequent bios start aligned to the discard granularity if
+-	 * it needs to be split.
+-	 */
+-	if (granularity_aligned_sector != sector)
+-		return granularity_aligned_sector - sector;
+-
+ 	/*
+-	 * Align the bio size to the discard granularity to make splitting the bio
+-	 * at discard granularity boundaries easier in the driver if needed.
++	 * Align the bio size to the discard granularity to make splitting the
++	 * bio at discard granularity boundaries easier in the driver if needed.
++	 *
++	 * If the current sector is not aligned, shorten the range so that the
++	 * next one is aligned.
+ 	 */
+-	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
++	div_u64_rem(sector, max(discard_granularity >> SECTOR_SHIFT, 1U),
++		    &unaligned_sectors);
++	return (rounddown(UINT_MAX, discard_granularity) >> SECTOR_SHIFT) -
++		unaligned_sectors;
+ }
+ 
+ int __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
 -- 
 2.53.0
 
