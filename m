@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439099;
-	b=daL7TnhrD1sOO6OgatGhNlqBR3FiEDIQBKFNrYbFEkH8kjiW5YD0qCWBPzeh4ue2auZH
-	 e/i1zj6Bo9g1XZzRO2kr0QKBTm5RK6saRRpivvLdg3YMzgLUTcGUzCkXiXZrZbzibYdkO
-	 dITfjayKk0Jfxqpav0ltq4gY+b57zeDKS5jJRiGLTWeHkOEeIiCOp9J/mKat9FbpJCLk4
-	 xkqTTgnzbpgwT3Jw8rEqhO1fO9DVxhKtml/nKjOwPear/e+GZxLXrnQ459x1UQz6/H8Z4
-	 huV/TqQUnSGRlIlw/23XzdYTypxv9Ma5pznAGnQy4bLd6qZY+cxXwLxAnu9gQsSnfFg==
+	t=1797439102;
+	b=owSwpTgesAMwWBDSiIPWs2oVkGB2PkvuVvGpwggszKIqm69Ash0l+Yd9ao37MDRqYAZB
+	 2tNb40FD0ZL8dBfn5m3oHoqCBh+Yj8pKsmzPrJZQ7zDgd5o+UUoRlGH+3tc3f3z8wJE9E
+	 SC/HGwxf+4Svm2dZMpMk1W/ylNavH3WFqTyFOMGNcOerOPm+OoJKd5qy6sDkfVkGDwRyq
+	 SZHqfHhgUkwQfwDBwR34qx6+oXVqNuU5rB4greW6SgPBDMHy12jrrOuPFqVP76JLubtsJ
+	 Eco8j08SUwR25eXN/6UEVCr7BZThLAB+K7aCQfpUk81Xr7eFKHn7/ODX5q74x3LlYGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439102;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lZub3ugtPFlMJFZ86LVUVPRLVivpNsuG4uyGITHfrds=;
-	b=zjzyCJtJYJaJWAsXu+kkmNrrox9SD1OdrZVCfqeS86pAo9V9XMTsN/6z1ZRjJSolWiWW
-	 I5NJBLKxuwPkA165mZXTQam5lyZ6Ga8UNKaOiqfLKtgkcFQPACKRf7wNO6xsBt86eGNDG
-	 B6IBbvE7iLfmSdn/PtAu4BBc7ldXZjP3NOKVvQKvBmTXd/2he12xzqFv8Wznvb/CIQXyY
-	 2xmtr9qXx2mlEqA8u5poJqqdPx75NKOAa2eAlpt2ID100Asu3QnKgQg309m963iK8QYsj
-	 oV7OCQAene62c4AQw4ZsVswMh6uM7U/CoAW8c1Qe1xvVIBbKffTS9Svcikl+xMNHyow==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=U8BF2Qzu3m29I0wBK68E7gNqnkYyFwWkPS86POxvQa4=;
+	b=YfF8uX9hXP6yqt2ZuyrXWrUx3AiiSF6VML4rXv+G4WqdH7Sp3FklmuCjsbf24jN96Do/
+	 +fEjmRkVeQn4Wk+JgUVJju3C9uudwO0W3KZGTxv2jyb11wo7mCyAKmy70RrNN92eQ6s8k
+	 I225H1A8zt1qHaw53Cudy0JGcRcMgQf33sadsWyprJcXjvr08SYLWoEFK8sgMY7N0mEX9
+	 CCTJj0voEVj5dFzfDUkMqv0i4qwisA73qZoi4T+RWPkCUicJFfUkNjcnWeXQJQ0z/bIML
+	 5pK88jXP1vVZrmnhxCcGR+zPKVFxPY/gzu92v1ZrW71J6MgvkN2DZQcyjy0dxvrX6IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TtB0xaCm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lDtwG9SJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA54606A321;
-	Wed, 16 Dec 2026 16:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303D7606A31D;
+	Wed, 16 Dec 2026 16:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TtB0xaCm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443C81F00936;
-	Wed, 16 Dec 2026 16:38:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lDtwG9SJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37A011F00936;
+	Wed, 16 Dec 2026 16:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439098;
-	bh=lZub3ugtPFlMJFZ86LVUVPRLVivpNsuG4uyGITHfrds=;
+	s=korg; t=1797439101;
+	bh=U8BF2Qzu3m29I0wBK68E7gNqnkYyFwWkPS86POxvQa4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TtB0xaCmfD6LG19qlWvcfhHXhYP1XJJmu3TtzbbGGyg6PerKF9E/Jt0UVuBIX5i0d
-	 Nxvudv2ias33iatrEH0OLqKFISJL11+cHvSNks0kSG1URdZOrcof37uS9heua0Vl4X
-	 idmB6skBrW1NOoeJ406biIeMoYgJ2KAZvqGzhlTE=
+	b=lDtwG9SJpoK2NFXU7xJb13rvoQjbwzivu0+H1xcWpYEyb9dljmZ5e/qVXcwQpEouQ
+	 kqH+FQ05EdBSrEaZJmZzBnr9k/WZBz7aEkJTak74jvtyS31NLPhs73fDAffmYBcqFn
+	 NlKlfUOffrcGqIavmkYjrjzfjzL5/AV4MHNBtfgw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jie Zhang <jie.zhang@oss.qualcomm.com>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 6.18 577/986] drm/msm: Fix sched_prio inversion within a ring
-Date: Wed, 16 Dec 2026 15:47:16 +0100
-Message-ID: <20261216145342.732562401@linuxfoundation.org>
+	=?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH 6.18 578/986] drm/nouveau/disp/nv50-: dont divide by zero when the DP link is not trained
+Date: Wed, 16 Dec 2026 15:47:17 +0100
+Message-ID: <20261216145342.755560650@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,96 +61,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
+From: Frédéric Mahé <frederic.mahe@cirad.fr>
 
-commit 3c3050df314ad790baa5aa719f2c266434bd4dce upstream.
+commit 449c2357bad7868654a987423f2d73ceb5f809a7 upstream.
 
-Commit 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
-reversed the values of each sched priority. But it didn't update
-msm_gpu_convert_priority() to match the new order. This results in
-incorrect sched priorities within a ring.
+Since link training moved out of the supervisor, ior->dp.nr is copied
+from the lane count chosen by the DRM side, and it stays 0 when training
+fails: no lane/rate combination fits the mode, or the sink does not
+answer on AUX.  nouveau_dp_train()'s result is ignored by
+nv50_sor_atomic_enable(), so the modeset goes on, and supervisor 2.2
+divides by ior->dp.nr in nv50_disp_super_2_2_dp():
 
-To fix this, remove the inversion logic and add an offset of
-DRM_SCHED_PRIORITY_HIGH to keep the range within [HIGH..LOW], reserving
-KERNEL for internal submissions.
+  Oops: divide error: 0000 [#1] SMP PTI
+  Workqueue: nvkm-disp nv50_disp_super [nouveau]
+  RIP: 0010:nv50_disp_super_2_2_dp+0xa4/0x340 [nouveau]
+   nv50_disp_super_2_2+0xcc/0x140 [nouveau]
+   nv50_disp_super+0x137/0x250 [nouveau]
 
-Fixes: 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
+Seen on a Quadro 600 (GF108) when Xorg set 3840x2160@60 (533 MHz) on a
+DP 1.1 output, and when setting 1024x768 on a forced-on DP connector
+whose monitor was asleep.
+
+Skip the transfer unit and watermark setup with a warning when the link
+has no lanes.  Before the change below, the training loop never left
+ior->dp.nr at 0.
+
+Fixes: 3147ce0d07aa ("drm/nouveau/disp: move link training out of supervisor")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762800/
-Message-ID: <20261024-assorted-fixes-oct-v1-5-2977f974ddb7@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Signed-off-by: Frédéric Mahé <frederic.mahe@cirad.fr>
+Link: https://patch.msgid.link/20261123101659.600247-2-frederic.mahe@cirad.fr
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/msm_gpu.h         |   24 ++++++++++--------------
- drivers/gpu/drm/msm/msm_submitqueue.c |    2 +-
- 2 files changed, 11 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -503,17 +503,18 @@ msm_context_is_vmbind(struct msm_context
-  * @sched_prio: [out] the gpu scheduler priority level which the userspace
-  *              priority maps to
-  *
-- * With drm/scheduler providing it's own level of prioritization, our total
-+ * With drm/scheduler providing its own level of prioritization, our total
-  * number of available priority levels is (nr_rings * NR_SCHED_PRIORITIES).
-- * Each ring is associated with it's own scheduler instance.  However, our
-- * UABI is that lower numerical values are higher priority.  So mapping the
-- * single userspace priority level into ring_nr and sched_prio takes some
-- * care.  The userspace provided priority (when a submitqueue is created)
-- * is mapped to ring nr and scheduler priority as such:
-+ * Each ring is associated with its own scheduler instance.  Both the MSM
-+ * UABI and drm/scheduler use lower-numeric = higher-priority, so the mapping
-+ * from a single userspace priority level into ring_nr and sched_prio is:
-  *
-  *   ring_nr    = userspace_prio / NR_SCHED_PRIORITIES
-- *   sched_prio = NR_SCHED_PRIORITIES -
-- *                (userspace_prio % NR_SCHED_PRIORITIES) - 1
-+ *   sched_prio = (userspace_prio % NR_SCHED_PRIORITIES) + DRM_SCHED_PRIORITY_HIGH
-+ *
-+ * The offset by DRM_SCHED_PRIORITY_HIGH keeps the range within [HIGH..LOW],
-+ * intentionally excluding DRM_SCHED_PRIORITY_KERNEL which is reserved for
-+ * kernel-internal submissions.
-  *
-  * This allows generations without preemption (nr_rings==1) to have some
-  * amount of prioritization, and provides more priority levels for gens
-@@ -526,16 +527,11 @@ static inline int msm_gpu_convert_priori
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/nv50.c
+@@ -1166,6 +1166,16 @@ nv50_disp_super_2_2_dp(struct nvkm_head
+ 	u32 best_diff = 64 * symbol;
+ 	u64 h, v;
  
- 	rn = div_u64_rem(prio, NR_SCHED_PRIORITIES, &sp);
- 
--	/* invert sched priority to map to higher-numeric-is-higher-
--	 * priority convention
--	 */
--	sp = NR_SCHED_PRIORITIES - sp - 1;
--
- 	if (rn >= gpu->nr_rings)
- 		return -EINVAL;
- 
- 	*ring_nr = rn;
--	*sched_prio = sp;
-+	*sched_prio = sp + DRM_SCHED_PRIORITY_HIGH;
- 
- 	return 0;
- }
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -136,7 +136,7 @@ get_sched_entity(struct msm_context *ctx
- 		 unsigned ring_nr, enum drm_sched_priority sched_prio)
- {
- 	static DEFINE_MUTEX(entity_lock);
--	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + sched_prio;
-+	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + (sched_prio - DRM_SCHED_PRIORITY_HIGH);
- 
- 	/* We should have already validated that the requested priority is
- 	 * valid by the time we get here.
++	/* Link training failed or was never done (e.g. mode too fast for the
++	 * link, or no sink answering): there is no link to configure, and
++	 * the calculations below would divide by zero.
++	 */
++	if (!ior->dp.nr || !ior->dp.bw) {
++		nvkm_warn(subdev, "head-%d: DP link not trained (nr %d bw %d)\n",
++			  head->id, ior->dp.nr, ior->dp.bw);
++		return;
++	}
++
+ 	/* symbols/hblank - algorithm taken from comments in tegra driver */
+ 	h = head->asy.hblanke + head->asy.htotal - head->asy.hblanks - 7;
+ 	h = h * linkKBps;
 
 
