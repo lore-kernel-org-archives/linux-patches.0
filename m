@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433305;
-	b=El4H1o3E2oopkRfgVm16yl4MfvUmoywregKOcRZznp8Q26rQe92bwYqXpOv3vbpgvXio
-	 D9Bj8z/BQ1dKrV4fz5vC4y8CHleeuaxdHpf7fQdBcbqMZ9Ha3R8oL1UvQEk7bpZvCUrYy
-	 ZDcqtMuyRGdsWpQ6hqhCX6hQnBBDixfYwxxs7OnPF65dzmVPPsq0nhMFeug5lJKszrd97
-	 VQbJUMYCxtIAD5/0lVmds0DdU39BsgIb6NeBWErOJOwRhMSeQQfOgTBBEnu7UE/chlFI8
-	 6l1xCOQ1fln8sVhsefDv/C1F48AE1+YRH1t3Wf2yuFiw4F9NVjAUYgxRdUQjMDII0wg==
+	t=1797433307;
+	b=bSEjMiKJjLT459/UFSeWKjAmWqCkp/DO80GogmEZ6XZ95F7GbyvnAhTnea0n7M4JDdoo
+	 HlX/nEwWs1aGlJ+q6EPXwaxVmPSby7BpsLlV34kCCVtfZTZLPiFwHVzYHiRn/J4CTgsx8
+	 ihMjAa2i+UziAXSlTRC3Zc6RHDMtZPmnH975meuzQVrIOrXQtLC8JuX3WBAts+OxxcdVI
+	 vPCGBPd4QALp727w5H/peMqEuaqC+rgpwCK0pJZ3LcL2ohsmnlYX0xxodyvcwAnIVqHGg
+	 +WptadcZxHQv31DkMpbV2PJoqvV+CB6MZtGhqeqNDsD8huhRTH3w7dWvnwlz0IMlaLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fEEIr4EwORrVjupSFduZuhgmIAeayRUvhCiiayvCvP0=;
-	b=tIr665K5lsmtBQdEHInVG0YvSlOoVgVTQYonArimuLA5Txt6uDBxGQbHKHWFN6dyOWDR
-	 9LmpMYPDeyPTiRwxItVAvFPNaAQV027pej0qzbtN6Cd8bpb5lZrjkHL2b+WFBAMkLbyJl
-	 IjMHuSexfaWHLj7D3hlzb2W9vyw+XldTvAy4c0dcGalSKnDiV8TifpAXmd15pSDf0yArR
-	 /qR/hxL45sHSdebWBazVWP0/EzIZkmynEA0mb8aFTJtP0W29iGMpxMSKOyx1wxrTYko+6
-	 T408l9dcOQ7dVyD8q80YPoahjy8uYwKhfWcZkmU72uYMX83htTHknzhlRWTHDUndXJQ==
+	bh=v+gPkBkwgxc2iSe+QTCxD9rbYqFY49tDr1FV5vJjZ/k=;
+	b=W33dpZZbkYvoCXJc4RSHD4LrETlC6M5qseOHokCFigILB3gLdyOS3K3pXZBsjPlCUS+0
+	 g1+wjkZI/WkPqPBO9TK/30VaFpj0UfWrCpLusAFhStlYc3pkreis5ocA0wzlUxsUhUoVs
+	 qypyim9ESVX/YY9F08Uz0I80bf29xNXBZS301Ag+2DlJRR5VqJEK+ASW0H/8IL3O0Bm6+
+	 I6uCBb7BddSn1eGx9mowFnQaiAiNmkTnIvW1MVEabUopj1SmfU/UtOhvcrjoVKCHGMwqk
+	 eQDHORUoVCeHJ6MME/5GhAjbVlejfrT0PAzO6rXCoca56aIg391Dt0b+UYWZAvXMeww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXu9C5C5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OduSxvth;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F55606A31D;
-	Wed, 16 Dec 2026 15:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FC9606A31D;
+	Wed, 16 Dec 2026 15:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXu9C5C5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24E4D1F01562;
-	Wed, 16 Dec 2026 15:01:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OduSxvth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA0AD1F00936;
+	Wed, 16 Dec 2026 15:01:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433304;
-	bh=fEEIr4EwORrVjupSFduZuhgmIAeayRUvhCiiayvCvP0=;
+	s=korg; t=1797433307;
+	bh=v+gPkBkwgxc2iSe+QTCxD9rbYqFY49tDr1FV5vJjZ/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wXu9C5C5TolI6HF/YxpmCrtXzSueDxdiHgnNKiiwj0X7Arqp4gPH6NK6P+3ap02e3
-	 QnuGom8RD+RTuetqMhMQWaybOkNHgyjXhvTmwAWTaDaClVExqqpGQ32CIyUuTTAmr+
-	 CbqC2CH9ONs47ghK0KlxoI+H/+pdoXsDJSapVjjY=
+	b=OduSxvthcUhDwjSpGMd+d5k4Ht2MRZQfKnTH0wFIRyp07bUVc3lwO56JsY8ag2L2c
+	 0JocPssR4Ecy2AhoSJo34dF5Xm7AsLBLXVlGvcuj0on8Khj3XagwgZTRaNWDHub0z2
+	 VlGiuzNav8NP8eIYFM6AxphAXVBQYiMGWfGDoX0g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0155/1124] tipc: check the monitor record length before reading it
-Date: Wed, 16 Dec 2026 15:38:16 +0100
-Message-ID: <20261216145346.461428311@linuxfoundation.org>
+Subject: [PATCH 7.3 0119/1124] i2c: sh_mobile: Disable runtime PM on probe failure
+Date: Wed, 16 Dec 2026 15:37:40 +0100
+Message-ID: <20261216145345.592769653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,82 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit 8fe5b963ebd5b51df301f70ce2c686987df3af32 ]
+[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
 
-tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
-record before it checks that dlen covers the record header. A node
-whose monitor is not active sends its STATE messages without a record
-(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
-cluster below the monitoring threshold, so the receiver reads these
-fields past the end of every such message:
+sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+setup and before i2c_add_numbered_adapter(). Both can fail, for example
+the setup returns -EINVAL when the timing can't be met. These error paths
+return without pm_runtime_disable(). This leaves runtime PM enabled
+after the failed probe. If the device is probed again,
+pm_runtime_enable() warns that it is unbalanced.
 
-  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_link_proto_rcv (net/tipc/link.c:2301)
-   tipc_link_rcv (net/tipc/link.c:1773)
-   tipc_rcv (net/tipc/node.c:2174)
-   tipc_udp_recv (net/tipc/udp_media.c:389)
-   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
-  Uninit was created at:
-   __alloc_skb (net/core/skbuff.c:716)
-   tipc_msg_create (net/tipc/msg.c:104)
-   tipc_link_build_proto_msg (net/tipc/link.c:1857)
-   tipc_link_proto_rcv (net/tipc/link.c:2311)
+Call pm_runtime_disable() on both error paths, as remove() does.
 
-Read the fields only after the dlen check.
+Found with a static analysis tool and checked by hand.
 
-Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/179636224074.1014632.10566081812466493344@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/monitor.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
-index 1a438e312d66b..5398ed3b6d0ae 100644
---- a/net/tipc/monitor.c
-+++ b/net/tipc/monitor.c
-@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
- 		  struct tipc_mon_state *state, int bearer_id)
- {
- 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
-+	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
- 	struct tipc_mon_domain *arrv_dom = data;
- 	struct tipc_mon_domain dom_bef;
-+	bool probing = state->probing;
-+	int i, applied_bef, new_dlen;
- 	struct tipc_mon_domain *dom;
- 	struct tipc_peer *peer;
--	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
--	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
--	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
--	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
--	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
--	bool probing = state->probing;
--	int i, applied_bef;
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index dae8967f87490..55ade8666bc28 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -911,8 +911,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	}
  
- 	state->probing = false;
+ 	pm_runtime_put_sync(&dev->dev);
+-	if (ret)
++	if (ret) {
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
++	}
  
- 	/* Sanity check received domain record */
--	if (new_member_cnt > MAX_MON_DOMAIN)
--		return;
- 	if (dlen < dom_rec_len(arrv_dom, 0))
- 		return;
-+	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
-+	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
-+	new_gen = mon_le16_to_cpu(arrv_dom->gen);
-+	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
-+	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
-+	if (new_member_cnt > MAX_MON_DOMAIN)
-+		return;
- 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
- 		return;
- 	if (dlen < new_dlen || arrv_dlen != new_dlen)
+ 	/* Init DMA */
+ 	sg_init_table(&pd->sg, 1);
+@@ -939,6 +941,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
+ 	}
+ 
 -- 
 2.53.0
 
