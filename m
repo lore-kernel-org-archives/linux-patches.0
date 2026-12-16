@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438502;
-	b=u+/zK+qxKRZndvnn5BlasrPRdexppyWgXpA/meR2L5SjB4hBTySdAjNdlimykO54sCTS
-	 9E2CLGdKUFBtFU01lOeC/UfLZRxa9mkWQ8jLhuCUMjSJejcRr5Re8XW+w3/NTwstzCg+k
-	 hBybQude/BEg+yq7aXU+spoJW5WeQPjzh0rb/Gnj1iy4zKgtYiHQ6VwPdKmENa6gvirWT
-	 g5xmMUhlTzfWHSlBZuij7Vqctwb3NMFzVByEbF+/o5HAlQl/N1xPpdNVJRK/b7Bbh/kkT
-	 zgjp4/FAG3gwdIX+LtfERNsXaIFEEpPBq6VSLkQfGWHLivEvJEB8rWNxKv5XJ9MGksQ==
+	t=1797438505;
+	b=ol+kE0fNOpOzh2SHXgt4fY2oLfo++LSDG+34hxBN5B8ouc4zT9FelcHtiMtXrZUZ/sdI
+	 2gzHOqLopSI940QX9LRD2uDIp2HLyHdBYhgMjoIj6DWVkeUEPctBXmEBxqI+yl6AIfknf
+	 5Bpm9JqnW2FU9H/s4v7e2QFmWa41jxS8GXvzDQWIDzqG0gqeFoXrBYdTXgBeVND1Sirly
+	 s3S6MD2DSqoddT9+p7lXP0yoGKMo8Bs7ZTM3Btqw7j/Qj0ovIxvCKCsufi/zFNF5X9zM/
+	 7yxSl08LDSBoobqSEQ9M+2BnP5Hiu4kRbN2vGuqEkVzi9HCC9936NdiuVcLdhIB8A+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HcnrrtI7tlxDXV3xn57QjWymmP5kjlOot9xIJ4wlMk8=;
-	b=t959sdW/uS2cKAGvUhakDvrpUcsS8MliQvWdCizzenHcNqSkq4KESSdoebw7mI3OpoFe
-	 tQu5dSXuy1q+jcSvot8enR9LyIwgedNVtp4tNA6oirgnrZOOmi8YMb0umaLL6fuRZ2oH4
-	 +0lVkY2NuMMq/7f1zItNkV7buLEfpGfEMacpJw8xdPhlDhjtcfn+eNcfosTUHGU1YlaG3
-	 +30Hd6mgXVPrpekDptehOCg3PjYZr8IEQQ9Ut3xp3h7ycHzA+KA+ocOlgMOwuWDNL/6r/
-	 mmtD26fBhv6XIug/T1iu2JfSIFhpzNNfjGIPjUSwcdWEeqL+xr+mk7ZK52t8BUQTAbw==
+	bh=jpYDyT3KoatMhO7+JKHA4gsAzGJlbk4FFtZXS6dOGqo=;
+	b=Hnh6Bk2wWCMB0E8HJhST10Y/UqNLlOwoBlueUy/rS6j1U0iwmgNBZssGfeZc2wgt2y8C
+	 BKrsS8nzA+xv2+P/Z3EjeNJD1kHL4+M+wBeUmNRDWo6gQZD3Cvbm72kT4JMv+VEapnQ9I
+	 axXrtUtD8ByjZW8fxb8kW7FBSpTDVtt16MzvIeWKuDRAUf+sXQh+qbwmnBcVgL5IV3gYk
+	 z6d1oXksB0JeJZQ1XWkP+AnoPwqkdaB4cV+PkHtL+ZvTbpZkWsj30L5jlEG1EVGW3FV9L
+	 aSwVS32zPTq33hzVLeJ/hXslNoD5rZ0tLY3meGtamFJPFFrbNsdn+fhh06yVZ3IowRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcE3ZNEQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cNZt7SU7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F89606A31D;
-	Wed, 16 Dec 2026 16:28:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63F6606A31D;
+	Wed, 16 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcE3ZNEQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12EC81F00936;
-	Wed, 16 Dec 2026 16:28:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cNZt7SU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF6AE1F00936;
+	Wed, 16 Dec 2026 16:28:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438502;
-	bh=HcnrrtI7tlxDXV3xn57QjWymmP5kjlOot9xIJ4wlMk8=;
+	s=korg; t=1797438505;
+	bh=jpYDyT3KoatMhO7+JKHA4gsAzGJlbk4FFtZXS6dOGqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GcE3ZNEQ7gMgoyHXTfzYWuVGckvcj1KVzxy9Tfj3+vMcd+lPuCyMGOQSylmpDepdR
-	 3iXTYtw+sTyRkaMtsGNoqSRQdZVruucHYfqG7ks1hvnaX8eleLjtuRN3Pu6c4gTzLC
-	 F2p5SYGiiL4ZhlZ7pbg8Vz/dTLr37YBPsP/9//+E=
+	b=cNZt7SU7e/YoL1No5jNgMwFilYqcbaHvKDRw07oZ3xp8u7lpg49xS/meqTx4e9+Z6
+	 y4dNMfKUyTj/iWAUpFioQN7RhrLRGQK+KBw9O+b037lv1fc0l/zj+r3e2aCO+PfIQT
+	 SoPmrIBiiu0Y5hh/+OZHMQP5hhT0j2ZxVLR10VzY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Daejun Park <daejun7.park@samsung.com>,
 	Jan Kara <jack@suse.cz>,
-	Song Li <songl@zju.edu.cn>,
-	Fan Wu <fanwu01@zju.edu.cn>,
+	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 367/986] ext4: fix discard work use-after-free on failed mount
-Date: Wed, 16 Dec 2026 15:43:46 +0100
-Message-ID: <20261216145338.033589488@linuxfoundation.org>
+Subject: [PATCH 6.18 350/986] jbd2: dont start a fast commit while the journal is marked empty
+Date: Wed, 16 Dec 2026 15:43:29 +0100
+Message-ID: <20261216145337.665103212@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,86 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit 7d7c94601664d19cea230601f377e5fb8a2ec4fe upstream.
+commit 543341eba8f4f2c6de0aa7b74b3c50dd2c5825b4 upstream.
 
-ext4_put_super() shuts the journal down before it releases the mballoc
-structures, but the failure unwind of __ext4_fill_super() runs the two
-steps in the opposite order: failed_mount6 calls ext4_mb_release(),
-which flushes sbi->s_discard_work, and the journal is destroyed only
-later, just above failed_mount3a.
+jbd2_journal_flush() checkpoints everything, and
+jbd2_mark_journal_empty() then writes the journal superblock with
+s_start == 0 and the fast commit feature cleared. It sets JBD2_FLUSHED
+so that the next commit writes the log tail and the feature back, but
+only jbd2_journal_commit_transaction() looks at that flag. A fast commit
+started before the next full commit writes its blocks while the
+superblock on disk still says the log is empty: jbd2_journal_recover()
+returns at once and the fast commit is never replayed.
 
-With -o discard, that journal destroy re-arms the work after the flush:
-ext4_journal_destroy() calls ext4_force_commit(), and the commit
-callback, registered once mballoc is initialized, queues s_discard_work
-whenever the discard option is set, even with an empty freed-data list.
-A running transaction can be live at that point: replaying the orphan
-list is the easiest way to get one, and the quota paths on
-failed_mount8/failed_mount9 can leave one too. The final force commit
-is not necessarily a no-op.
+On ext4 with -O fast_commit this happens after ext4_freeze(), and after
+a remount to read-only, which flushes the journal in
+ext4_mark_recovery_complete(), once the file system is read-write again.
+EXT4_IOC_CHECKPOINT and online resize flush it as well. An fsync that a
+fast commit handles after one of them is lost if the system crashes
+before the next full commit, which can be up to the commit interval
+later:
 
-Nothing drains s_discard_work after that point: failed_mount3 flushes
-only s_sb_upd_work and the s_err_report timer, and ext4_fill_super()
-then frees sbi with a plain kfree() through ext4_free_sbi(). If the
-system_dfl_wq worker is delayed across the rest of the unwind,
-ext4_discard_work() then accesses the freed sbi, first through
-sbi->s_sb and then while taking sbi->s_md_lock.
+  mount -o commit=60 (-O fast_commit file system)
+  echo first > a; sync
+  fsfreeze -f; fsfreeze -u      # or: remount ro, then rw
+  write b; fsync b              # one fast commit, s_start still 0
+  crash (kill the VM), mount
+  b is missing
 
-This is the pattern fixed for the s_err_report timer in commit
-0ce160c5bdb6 ("ext4: fix timer use-after-free on failed mount"):
-async state armed after the unwind's last drain point.
+Refuse to start a fast commit while JBD2_FLUSHED is set, as is already
+done before the first full commit. ext4 then falls back to a full
+commit, which writes the log tail, and the fast commits after it are
+recovered again. fc_info counts the refused fast commit as ineligible,
+as it does for the existing check.
 
-Force the commit at failed_mount6, before ext4_mb_release(), so that
-the discard work its commit callback queues is normally already
-pending when the flush_work() in ext4_mb_release() runs.
-disable_work_sync() there then makes this airtight: it also drains an
-instance the flush missed, and no later commit, including the force
-commit inside the journal destroy further down the unwind, can
-requeue the work. The journal destroy stays at its existing position.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 55cdd0af2bc5 ("ext4: get discard out of jbd2 commit kthread contex")
-Cc: stable@vger.kernel.org # v6.10+
+Fixes: ff780b91efe9 ("jbd2: add fast commit machinery")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Assisted-by: Codex:gpt-5.6
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260909113703.698544-1-fanwu01@zju.edu.cn
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261007-jbd2-fc-after-flush-v1-1-548bd91cd959@samsung.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/mballoc.c |    2 ++
- fs/ext4/super.c   |    6 ++++++
- 2 files changed, 8 insertions(+)
+ fs/jbd2/journal.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -3894,6 +3894,8 @@ void ext4_mb_release(struct super_block
- 	 * wait the discard work to drain all of ext4_free_data
- 	 */
- 	flush_work(&sbi->s_discard_work);
-+	/* Prevent the later journal teardown from requeueing discard work. */
-+	disable_work_sync(&sbi->s_discard_work);
- 	WARN_ON_ONCE(!list_empty(&sbi->s_discard_list));
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -697,7 +697,8 @@ int jbd2_log_wait_commit(journal_t *jour
+  * it to complete. Returns 0 if a new fast commit was started. Returns -EALREADY
+  * if a fast commit is not needed, either because there's an already a commit
+  * going on or this tid has already been committed. Returns -EINVAL if no jbd2
+- * commit has yet been performed.
++ * commit has yet been performed, or none since the journal was last marked
++ * empty.
+  */
+ int jbd2_fc_begin_commit(journal_t *journal, tid_t tid)
+ {
+@@ -716,6 +717,16 @@ int jbd2_fc_begin_commit(journal_t *jour
+ 		return -EALREADY;
+ 	}
  
- 	group_info = rcu_access_pointer(sbi->s_group_info);
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5685,6 +5685,12 @@ failed_mount8: __maybe_unused
- failed_mount7:
- 	ext4_unregister_li_request(sb);
- failed_mount6:
 +	/*
-+	 * We can have a running transaction from orphan replay or quota
-+	 * setup. Commit it so that discard work after commit runs before
-+	 * we shutdown mballoc.
++	 * The log was emptied and the superblock on disk says so, which makes
++	 * recovery skip the fast commit area as well. Only a full commit
++	 * records the log tail again.
 +	 */
-+	ext4_force_commit(sb);
- 	ext4_mb_release(sb);
- 	ext4_flex_groups_free(sbi);
- failed_mount5:
++	if (journal->j_flags & JBD2_FLUSHED) {
++		write_unlock(&journal->j_state_lock);
++		return -EINVAL;
++	}
++
+ 	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
+ 	    (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)) {
+ 		DEFINE_WAIT(wait);
 
 
