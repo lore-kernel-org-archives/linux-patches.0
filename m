@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441073;
-	b=iFEQt3ujux7LzqIxaGNS/8gOzO1nkZT2GrI4oDk4IPcfA3RNdtJK8RZR8LeB3W7n69h4
-	 I7tCVpcvnZs0IWN2LgyZcd0FO9LzhDtOKTsxkUOPkOeH+1RPEj8sltKZCAlfYam1Ny38b
-	 ljJOi1CfTNMmm3SIH70cBnyeuoQXz2P5rC7q3+cf+a1YYU8iSRNS2z8KljJYt+z7N5dMj
-	 5Kye792SG65ZkB1LM+CtFr0whLd5OXqdg59+ouqXzh09PCnADZq4UX56tdQEDs1R5Yo9f
-	 cQ7w2EQsjtR8g4tAsQ5W3z9QpYIpZZJ5R3C0EyFZ5OeFOGX4zeMNgLmBXm5CX87kF8g==
+	t=1797441076;
+	b=mzBilkZ9HEujGkMG3bNqhpx+YmQNVkbZItUpIdu0v0AGy8XLlaWh2FxTGjq6vOJfVK0Z
+	 cq4XOEAutPJvLpx7dKT9YO0FY61bjJ0ZbqJEOZ1AjsdAr5fcSvtMs4TT6Q743qDW8gJvy
+	 jGW6wZDZEDBWSVXgKe1RHgTs2If8YKARpwJiPHoMwDmR0LrIve8AG+S0rhGdbADZUZw3/
+	 LDD3O/IOpojkfVrkj84rXMs9TiXW3myInppDxV9tnyOnURgFBVJr+Q12WKTAoR+D8atBl
+	 2rRCNgew5cK6jRmhfuB5fx7LCbDneNVJfgrL7E4BOOF65rzjXGGpkl2BM0OWXXe78qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=190hLnu5qh/75pYL4LyBGRd7BVZ7wLnyZL4857NmPBE=;
-	b=m/Eg14jTmHBJTzNJJ0dYGFZljj64b8g/SxCmNUkkWrrM3amAbGFnedglNyXoZX/XX1LR
-	 1RZPFOXEHcCWmvaya6/UM1ym7W8aHfaLhQXiHzY+R3ujOX+RxY5QH7+KsOMVuQuuC5gPp
-	 SVOxCse1I6sVzFLJEtoHrFvz/6io1+h/dFEuV0hrtaXklCdYdQXXca/WYKuclBDWP2Ji/
-	 KUJRlEksoX8NZqEdV0D1uGbBYLhuNLtTSi27nhzSArOnGSjqISvqUXbJ/78ONqrV97uU0
-	 rFaDLUARSw776X1v/Ed43MtSePX8WNySe34YqraOmFCoaY8ib2uESzDpouE+YlNmm2g==
+	bh=gfm6cQZe8WvrN5WpuRXyb8Eh+jDGMRf2bcIgDKD4BPc=;
+	b=YZQcP9XEw764F71tMnZ8QIgnyXV241Tt9YXYikDGhIruXxm2FukOXvo2xzBY++qimMVC
+	 GZprtg0Zai+3AHc508nJNMZFLxk7A4qJRqfSAIWIwz69UiHYXIeEhu5Sg3xKxv2+WjKeq
+	 ADvI6Q/ctHZ40WHjRV5YbOl+Jz8XKB05s5GhPDBXaj9unmWL0yqz5hDV3wPCQA0f5cuUD
+	 DR+3X4wrqBPbScZXg4oqM10rzkzUYPVv3W0+fy6+oyaf0Bg/PoGTZQ8/HXq/ySbxvQNil
+	 KgfymmUbn5FwBl0ajalNYnZa0iWvJ5l+Yr0Aqn4Z4/ZkxHx4nJZcE+3ocedKb51X7Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4CCLCZC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D0K096/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B48606A31D;
-	Wed, 16 Dec 2026 17:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85318606A31D;
+	Wed, 16 Dec 2026 17:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4CCLCZC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23D0A1F00936;
-	Wed, 16 Dec 2026 17:11:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D0K096/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2AD1F00936;
+	Wed, 16 Dec 2026 17:11:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441073;
-	bh=190hLnu5qh/75pYL4LyBGRd7BVZ7wLnyZL4857NmPBE=;
+	s=korg; t=1797441076;
+	bh=gfm6cQZe8WvrN5WpuRXyb8Eh+jDGMRf2bcIgDKD4BPc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A4CCLCZClbJrW98H2+CuZD3XgE7tAdPkE+GSKV0J2GuJDTmQfjfJenQ+Xlq1ppP2I
-	 bbQeUsfcGklRqMipkUV3qstrdr3lleUuKcbab2uorZWwIg9CzHh6gHlf86WjElSBcu
-	 TkeFj52mMh5oVmenTFL25oOwO9L4dbSKo8uxG0jw=
+	b=D0K096/QLvSCQw+GZvSx6JQIn85XeIpjFLAaVMN60DbKemNLwvDUGqhTuOK5Am/K4
+	 3M9ITOBm9CYxbWhY2GoTTPrPbaxqECmdF7ZJA6yJAGWCZukMilHiVg6s3X0TJKzyWI
+	 9F5USoM3L8LEFBqdAs4dN/oROs90ucVowY8i5gFQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wajeeh Atrash <atrwajee@amazon.com>,
-	Avi Weiss <thnkslprpt@gmail.com>,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 293/747] net: ena: set admin device pointer before queue allocations
-Date: Wed, 16 Dec 2026 15:46:03 +0100
-Message-ID: <20261216145313.835843252@linuxfoundation.org>
+Subject: [PATCH 6.12 294/747] tun: disallow setting ARPHRD_MCTP link type via TUNSETLINK
+Date: Wed, 16 Dec 2026 15:46:04 +0100
+Message-ID: <20261216145313.862465762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,52 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wajeeh Atrash <atrwajee@amazon.com>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit c5e5ac57b559962498886435394b9cbcef20d553 ]
+[ Upstream commit 0a3778b93be43f80ac529a1305a521ac55207a95 ]
 
-On the first probe, ena_com_admin_init() allocates the completion
-contexts and admin SQ/CQ buffers before setting admin_queue->ena_dev.
-Their allocation failure paths log through this pointer, which is
-still NULL. A failed allocation therefore dereferences NULL instead
-of returning -ENOMEM.
+When an IFF_TUN device is registered as ARPHRD_NONE, mctp_register()
+attaches an mctp_dev context to it. For ARPHRD_NONE and ARPHRD_LOOPBACK
+devices, incoming packets in mctp_pkttype_receive() invoke __mctp_cb(skb),
+which initializes cb->magic = 0x4d435450 and zeros cb->halen.
 
-Set admin_queue->ena_dev before the first allocation so the helpers
-can log errors and return -ENOMEM normally.
+If a userspace process sets the link type of the TUN device to ARPHRD_MCTP
+via ioctl(fd, TUNSETLINK, ARPHRD_MCTP) and transmits a frame carrying
+protocol ETH_P_MCTP, mctp_pkttype_receive() evaluates dev->type ==
+ARPHRD_MCTP and calls mctp_cb(skb). Because frames allocated in
+tun_get_user() have a cleared skb->cb and were not constructed by an MCTP
+hardware driver, mctp_cb() trips:
 
-This issue has already been fixed in Amazon's standalone ENA driver
-(commit 7d1dc4341d4f).
+    WARN_ON(cb->magic != 0x4d435450);
 
-Fixes: da580ca8de2c ("net: ena: add device distinct log prefix to files")
-Signed-off-by: Wajeeh Atrash <atrwajee@amazon.com>
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Link: https://patch.msgid.link/20261115114239.2308017-2-thnkslprpt@gmail.com
+On systems configured with panic_on_warn=1, an unprivileged user in a
+user+net namespace can trigger a denial-of-service kernel panic.
+
+MCTP communication over TUN interfaces is designed to use ARPHRD_NONE.
+Setting ARPHRD_MCTP on TUN is invalid and has never functioned. Disallow
+ARPHRD_MCTP in TUNSETLINK by returning -EINVAL.
+
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Link: https://patch.msgid.link/20261112131056.234801-1-skalpesh942@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/amazon/ena/ena_com.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/tun.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
-index b23331ea2478a..f887582d2dd7f 100644
---- a/drivers/net/ethernet/amazon/ena/ena_com.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_com.c
-@@ -1717,6 +1717,7 @@ int ena_com_admin_init(struct ena_com_dev *ena_dev,
- 
- 	admin_queue->q_depth = ENA_ADMIN_QUEUE_DEPTH;
- 
-+	admin_queue->ena_dev = ena_dev;
- 	admin_queue->q_dmadev = ena_dev->dmadev;
- 	admin_queue->polling = false;
- 	admin_queue->curr_cmd_id = 0;
-@@ -1770,7 +1771,6 @@ int ena_com_admin_init(struct ena_com_dev *ena_dev,
- 	if (ret)
- 		goto error;
- 
--	admin_queue->ena_dev = ena_dev;
- 	admin_queue->running_state = true;
- 
- 	return 0;
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index 9662d2a8cd9de..75746b67e8e58 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3315,7 +3315,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			ret = -EBUSY;
+ 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
+ 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
+-			   (unsigned short)arg == ARPHRD_6LOWPAN) {
++			   (unsigned short)arg == ARPHRD_6LOWPAN ||
++			   (unsigned short)arg == ARPHRD_MCTP) {
+ 			ret = -EINVAL;
+ 		} else {
+ 			unsigned char addr_len = tun_get_addr_len(arg);
 -- 
 2.53.0
 
