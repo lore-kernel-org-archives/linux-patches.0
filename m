@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439967;
-	b=pm9+Dn/PKNlIlbrl9uLxouOdptKG9FI1xp4eqUM0YoTpyRAAACTEsdD/AGvjWOfrlnbY
-	 UCVUSefDiCE9RIac9yBYKpqTeevNNry4HxHfwDDoczRIbpRRF7ZJAu//CShP+NejeLwUk
-	 ymUZkN2oDGDOLNbfWGK3/WV4t4/q5uIknELOOKdtd+ca+ojJ+Unz+HQYZs8gE8cKHRz5N
-	 MY5pHDA3fLhKinqF4AH5pf69CluVm3llzeLEYuE46lNEw84bOP7vek4i/QT/NAPVGnZmA
-	 qCU0iq5QgwoGqBuLPkT6Cl/hb8tAuJ/T++f2HQ3ydbgqbb+4OUJpPwmJMu0BX3BmAOg==
+	t=1797439969;
+	b=gT9JHcaiC+NqCJltR7NIElJMGAymvV4ThPhesjrjnxdpdf4uwVocYmoEmqFU5vMQ9f33
+	 7kToPPg6jI30tsEO7PoWVj34P06i3UOcY66py4LR3nnZhxvxKAhQNP2LFznC5TFR+tLq0
+	 mvDSWgHBFfvMcUCPkAB9qVDRBkHKD1Lt+++5RlDppCuATm40rn37JwSmgxhQ4aBRWwcdu
+	 26jeS6+Ppux5YjQgpCEGV2J1UdR/PrDeH/1QtqWmqkzlcsXLZIHrH2FvAOeyWm+vrW8h4
+	 jkdMWVNsbrgb43h4vkiFiHglNjurdP7xZanj36eG8RKXfyvLVk+PFsZ3wu1rSFSVq2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GwaAi7kq26tWKBvbboJWIRLlBQhBkknnzhX4qvkbXXc=;
-	b=J5t7EmJKyGdNrqlxvgWuzoFtDS1j9aPaKFtNoq3zzdO88t4fvQd4KiTLdFn7YY191ztd
-	 7xdVASOvvGmUHoGDsH3U4rDlEi4QAAq+bXN9rzicm9hDr6FiESyrG7yhzsCivX9G4U/sk
-	 B1g02NvAtv+vYBtHDMfo05XNqcIVlSGN1SswSjWRAMTX9jLbFEfmP4igbc9r0a7CA6KSO
-	 1Db2RFwQUkIhjHfJVEefWBWAKZMFF+9+S7N45HuA/nqmnG7CsskmgJ+C8wFYd18nqVN+f
-	 faHtVJJbzQ+ctnJaLarNws+oxuEJTGsxbGCr7bgpppQgEEgh/E559xPapmoPScQqWkg==
+	bh=DHjK49Rdmfn4etpYzYvAysVRy5Oy9kkmHT5SjDQ+hNE=;
+	b=yJ8gt0XVvCniO9Kz3eb+CB4HB3hXL0VVCUCRjm/vt54nMkSUFu/xv1u+4UbCmgWxq/CB
+	 O6JBvANlORzkH4cD0w9qAjqFe+QD2aKGdOS5yxiod6ab/xiBE5bJtF3TvtuoLvcy+/GEl
+	 TQddthqStmmGeVNLuH6Qn5K7teh2Xm9lqpQCAnYAct7KaEWrvxbYmOBsAZKhMIrH7bCUH
+	 ciGOAHc23nqcNCB1snSFeFIvahw7Tg1140CogHkylB4zGL8cxDvkuOGFNxO5zLKo1ykGW
+	 ZaVDYYuIca9/QOP5bV3zIHr5e+V1B4w7NgHgay48kJ0viPiCYdSv1Ib6aEPz2Crl1bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y1WWPucD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gbc38ikG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBB99606A31D;
-	Wed, 16 Dec 2026 16:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4FD7606A31D;
+	Wed, 16 Dec 2026 16:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y1WWPucD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448F61F00936;
-	Wed, 16 Dec 2026 16:52:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gbc38ikG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 124991F01562;
+	Wed, 16 Dec 2026 16:52:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439966;
-	bh=GwaAi7kq26tWKBvbboJWIRLlBQhBkknnzhX4qvkbXXc=;
+	s=korg; t=1797439969;
+	bh=DHjK49Rdmfn4etpYzYvAysVRy5Oy9kkmHT5SjDQ+hNE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y1WWPucDQnkNH2bwAyJgGz/3iXIK+AqHyDB53XOqwh1kTa8RKkHum6A19vFUl7Onl
-	 oPtD3koG3Z1XiRLUdxaSrThXgPo/1jK0bIYoqRxszKw/7ZQTCdvDvSvkozrm0mFw/M
-	 b07LY41iwnPQ/3Vtn1uIgbKpOjgN4EQk4dTd3WYA=
+	b=Gbc38ikG87dacTur1hyxhTK/yYCOivgbDucmni7m7CqsDMmhW2MjAphUizd9nj1P5
+	 2szNvYDJw8Yyd8LCrYNX9VihbZiaJ7QQRisgs+TL6EHXhNQCdrW6vIubCqp10sKbdV
+	 ouMtyKV9Do/POAps0u5Ak8rB7RSjnjB873dwvabM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mat Martineau <martineau@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 847/986] mptcp: count orphans as TCP does
-Date: Wed, 16 Dec 2026 15:51:46 +0100
-Message-ID: <20261216145349.226003085@linuxfoundation.org>
+	Yuho Choi <oss.patchbox@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.18 838/986] pmdomain: renesas: rcar-sysc: Fix CPG/MSTP node reference leak
+Date: Wed, 16 Dec 2026 15:51:37 +0100
+Message-ID: <20261216145349.009112678@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,109 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-commit 8d0127f2d6f4e1e9c72649e76bde3953516bb163 upstream.
+commit 81b7efb1926f9a21cac85d906481830b9bb072db upstream.
 
-The MPTCP sockets orphaned by close() were not counted in
-tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
-and they were not visible in /proc/net/sockstat.
+rcar_sysc_pd_init() checks whether the device tree has a
+"renesas,cpg-mstp-clocks" node by storing the result of
+of_find_compatible_node() in the bool has_cpg_mstp. The returned node
+has its reference count raised, and the reference is lost when the
+pointer is converted to a bool. rcar_sysc_pd_init() runs once as an
+early initcall, so this leaks a single reference at boot.
 
-This is all the more needed since commit "mptcp: keep an orphan while it
-can send its data": an orphan can then be kept longer than its close
-timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
-level only, without moving the DATA_ACK.
+Keep the node in a local variable and put it after the check.
 
-Count them, and as TCP does, reset an orphan when there are too many
-orphans, or when TCP uses too much memory: at close(), and when its
-close timeout expires while it is kept to send its data. This is similar
-to what tcp_out_of_resources() does from the TCP timers, without the
-stricter limit for the stalled orphans. These resets are counted in
-TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
-share the TCP orphan count and limits.
-
-This has been found by a review agent, and validated with a script
-closing 8 connections whose peer doesn't read, with tcp_max_orphans set
-to 4: the MPTCP orphans were all kept, without being counted, while
-other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
-which also checks the limit from the timers of its orphans.
-
-Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
+Fixes: 1c8c77f52d10 ("soc: renesas: rcar-sysc: Enable Clock Domain for I/O devices")
 Cc: stable@vger.kernel.org
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |   24 ++++++++++++++++++++++--
- net/mptcp/protocol.h |    1 +
- 2 files changed, 23 insertions(+), 2 deletions(-)
+ drivers/pmdomain/renesas/rcar-sysc.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2662,6 +2662,16 @@ static bool mptcp_subflow_probe_timed_ou
- 	return ret;
- }
- 
-+/* As TCP orphans: limited in number and memory */
-+static bool mptcp_orphan_oom(struct sock *sk)
-+{
-+	if (!tcp_check_oom(sk, 0))
-+		return false;
-+
-+	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-+	return true;
-+}
-+
- /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
- static bool mptcp_orphan_keep(struct sock *sk)
- {
-@@ -2679,7 +2689,7 @@ static bool mptcp_orphan_keep(struct soc
- 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
- 		    2 * TCP_RTO_MAX &&
- 		    !mptcp_subflow_probe_timed_out(ssk))
--			return true;
-+			return !mptcp_orphan_oom(sk);
+--- a/drivers/pmdomain/renesas/rcar-sysc.c
++++ b/drivers/pmdomain/renesas/rcar-sysc.c
+@@ -350,7 +350,7 @@ static int __init rcar_sysc_pd_init(void
+ 	const struct rcar_sysc_info *info;
+ 	const struct of_device_id *match;
+ 	struct rcar_pm_domains *domains;
+-	struct device_node *np;
++	struct device_node *np, *cpg_np;
+ 	void __iomem *base;
+ 	unsigned int i;
+ 	int error;
+@@ -367,8 +367,9 @@ static int __init rcar_sysc_pd_init(void
+ 			goto out_put;
  	}
  
- 	return false;
-@@ -3218,6 +3228,9 @@ static void __mptcp_destroy_sock(struct
- 	sk_stream_kill_queues(sk);
- 	xfrm_sk_free_policy(sk);
+-	has_cpg_mstp = of_find_compatible_node(NULL, NULL,
+-					       "renesas,cpg-mstp-clocks");
++	cpg_np = of_find_compatible_node(NULL, NULL, "renesas,cpg-mstp-clocks");
++	has_cpg_mstp = cpg_np;
++	of_node_put(cpg_np);
  
-+	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
-+		tcp_orphan_count_dec();
-+
- 	sock_put(sk);
- }
- 
-@@ -3307,8 +3320,15 @@ cleanup:
- 	/* all the subflows are closed, only timeout can change the msk
- 	 * state, let's not keep resources busy for no reasons
- 	 */
--	if (subflows_alive == 0)
-+	if (subflows_alive == 0) {
- 		mptcp_set_state(sk, TCP_CLOSE);
-+	} else if (sk->sk_state != TCP_CLOSE) {
-+		/* as TCP orphans: counted, and limited */
-+		tcp_orphan_count_inc();
-+		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
-+		if (mptcp_orphan_oom(sk))
-+			mptcp_do_fastclose(sk);
-+	}
- 
- 	sock_hold(sk);
- 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -117,6 +117,7 @@
- #define MPTCP_FALLBACK_DONE	2
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
-+#define MPTCP_ORPHAN_COUNTED	5
- 
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
+ 	base = of_iomap(np, 0);
+ 	if (!base) {
 
 
