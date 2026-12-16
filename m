@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436232;
-	b=3Twk5bfpAt47Fcins0w7PUu2K8xfwKQi2XmQVi/6EVqFigflmOY0mN7zRyr30yk/ao4b
-	 mX2hxEoMP8Tfsom5WZ5r0dlKvV7fclSxNxEj0V2GTCpYmKzndo/5WrHB/rAAcM6+mXuvc
-	 O8imy/DbMY4Dwi4w4VIfZVfgHj6cycgXwHjsQDCdtMqHdV7IbyAFoKcM9RVqK2HRlrzp9
-	 fyfx9P0Iv/z+Da7v4NQgAE3Sp89MWOZ2hwJ6qOyI9h5Bhsr6PEJNbZOFkcCF2lj+OmyUF
-	 LjtNkKzmkxSn4350LDDJfGiLgruO2Rj2nJWJA/1PeOJS4+q/VdZ1oZkc3KtOOEUB/7Q==
+	t=1797436235;
+	b=Eax8fMjilcuXO5oqgPjkxWBfSmrYWLInl56w29WXif/pKxZ+Dc/Va/eq7PV4X73ODZ19
+	 bhFc4P2CtEUV6+s9CKr2p7c7djoQqNMGewh6RezLQhc2S1XY2ZfFmyFLQ0eVOXFc7Kw2y
+	 h6W4DECbrzZrAYGAUbpW3u7mnHjsgWnCapXmVj1FAV165p7WC/nyZZ+HHaIFehMCfoPa8
+	 wC81U0uvXrTNB+yJRyvo2+WhX44RIvM91swoAJjikD2rdkEfmw1Dp4zCu78amoJmI/KJG
+	 2uZDIuaayVzQ1JwKGjc6pvp3rvi5HujvgZDFIr54A3SyNkIIaCdgP4pnpwC4FZJ5/uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436235;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2oZ5J+GWU6dd3LKhO6NqI1jLS9WppW85GyqDEL24PU0=;
-	b=zJP4Oz2i3ruOj4ifyMGqV3hf8OhRQ8ieLG2TE8+801H3gZCkKSpcmHYH4ELZxfIMlUUA
-	 sdZS7ol2n2HIAHrLY1rD7QZgBe3oelwYYd+zLMThmm5j5TWT2AYQvz2u12WxNAJPhD/Nv
-	 1Hi0ruyLiDutiCRCX+gZv6cnS4UWds4/Ud4gPF7QaZ3CsFd2C+YoreanNc7KXaXW5fBXX
-	 XKPa+RbDScW+/S0dUherE5ccwmeo5XaNZ2EI+ikczIoVFmg9E/Y6xwuMpSQ4uuzLfx2pr
-	 SOa2eXF/68ZIM2NTjtuIe31ZywQkKYXS2jYgwJCa6YBoiiVsnUHKNCHuLEOY3XpBG1A==
+	bh=fBSyXsvisMSmwMVzeEEN98LMG0+pXh4FtjpAKNboTKk=;
+	b=4cYOYKpbR+pRQOUBqY/D4BWCzkb6SSWhumG0puV0uuZwfa9+xBpooQYlsIi5UB04g1gD
+	 LTDy2VB7gLubCbXeuM8C4Ho8M3/zTkHrfajYJmHDmCaCXKqbU8Aa1TdguAMZEWWT4NgAi
+	 ZJL1I6g0KAbDHqDl9sIH7J25VIJStTIW0y3BYYwu/mIvv47+MU+7ZTGcEuytUZZQOGW1h
+	 AARJU0HLgmumRDjUBnxj24Ue5dmMtnYpanepdXuYdTX2bqzJ288FRe9RLKEqLrEs6erug
+	 u3+WgeeOOzsldwz5b6LrD8Fo3YeH3zTAQkLsf1z/lTeCOkWiMp59vqqgbKUTGb1cOmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Jy/+Ia3Z";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jclsscsO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4CF60A2604;
-	Wed, 16 Dec 2026 15:50:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025E6606A338;
+	Wed, 16 Dec 2026 15:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jy/+Ia3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908751F01567;
-	Wed, 16 Dec 2026 15:50:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jclsscsO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E281F0156B;
+	Wed, 16 Dec 2026 15:50:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436232;
-	bh=2oZ5J+GWU6dd3LKhO6NqI1jLS9WppW85GyqDEL24PU0=;
+	s=korg; t=1797436234;
+	bh=fBSyXsvisMSmwMVzeEEN98LMG0+pXh4FtjpAKNboTKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jy/+Ia3Zo/2cSKKsTpSDxZk4t85YH/g7hAR7UAu0bBlpR9TaE1T/9R40lOVE0azkH
-	 lSF2Uz/Y1Q1Ab+7f6XvW7Tw42FmrDH1PfV2Rd7gIVSK90tCd8KyDAFWmyWlUcyeJks
-	 6JQ/kfK3dK++hgSgnRl1wwYKAgHzCKCNKB1SQfAE=
+	b=jclsscsOG9CyMpn0y5HyUfveGIEaR/qA9j3HR3aCdK7RWPquslcQOdIn9Cega42wG
+	 TzeRJfJizMgr6DgPH29oxBoayjlCK1Hk1RGgFp3/zpMhD8FxmenzQvZszCuxbQBX3K
+	 Oa1/3bQ2bH8kjhxCm15A4h2kIeD+h6xtsDH+dtFc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guohongyu <guohongyu@cmss.chinamobile.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>
-Subject: [PATCH 7.3 0980/1124] wifi: nxpwifi: validate tid in the RX reorder-table lookup
-Date: Wed, 16 Dec 2026 15:52:01 +0100
-Message-ID: <20261216145407.350677238@linuxfoundation.org>
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 7.3 0945/1124] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
+Date: Wed, 16 Dec 2026 15:51:26 +0100
+Message-ID: <20261216145406.482162498@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,71 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guohongyu <guohongyu@cmss.chinamobile.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit 50c68a1b51426e00c6b27cb2361947708287f85a upstream.
+commit b7fda3af3d58f99f17b1d4503945f6174b6ae93d upstream.
 
-The RX reorder code uses the tid passed by its callers to index the
-MAX_NUM_TID-sized rx_reorder_tbl_ptr[] and rx_reorder_tbl_lock[]
-arrays.  Several callers take the tid from a received frame or from a
-firmware event and never validate it, so a tid >= MAX_NUM_TID accesses
-the arrays out of bounds.
+Avoid getting error messages at startup like the following on i.MX8QXP,
+i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
 
-Validate tid in nxpwifi_11n_get_rx_reorder_tbl() itself, so that every
-caller is covered.  Also validate it at the entry of
-nxpwifi_11n_create_rx_reorder_tbl(): when the lookup returns NULL, the
-create path adds a new entry to the tid-indexed rx_reorder_tbl_ptr[]
-list, which the lookup check cannot cover.
+nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
 
-In nxpwifi_11n_rx_reorder_pkt(), the out-of-window drop check bounds
-seq_num by TWOPOW11 rather than by win_size.  The window advance that
-follows keeps the computed pkt_index within win_size, but it does not
-trigger when win_size == 1, so pkt_index can still run past the
-win_size-sized tbl->rx_reorder_ptr[] flex array.  Bound pkt_index by
-win_size before the array access.
+The same was already done for imx-ocotp and imx-ocotp-ele by commit
+48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
+SCU based driver was not covered.
 
-Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
+This shouldn't cause any functional change as this alignment would
+otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
+
+Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
 Cc: stable@vger.kernel.org
-Signed-off-by: guohongyu <guohongyu@cmss.chinamobile.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-9-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/nxp/nxpwifi/11n_rxreorder.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/nvmem/imx-ocotp-scu.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/net/wireless/nxp/nxpwifi/11n_rxreorder.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/11n_rxreorder.c
-@@ -182,6 +182,9 @@ nxpwifi_11n_get_rx_reorder_tbl(struct nx
- {
- 	struct nxpwifi_rx_reorder_tbl *tbl, *found = NULL;
+--- a/drivers/nvmem/imx-ocotp-scu.c
++++ b/drivers/nvmem/imx-ocotp-scu.c
+@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *con
+ 	return res.a0;
+ }
  
-+	if (tid >= MAX_NUM_TID)
-+		return NULL;
++static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
++					     struct nvmem_cell_info *cell)
++{
++	cell->raw_len = round_up(cell->bytes, 4);
++}
 +
- 	guard(rcu)();
+ static struct nvmem_config imx_scu_ocotp_nvmem_config = {
+ 	.name = "imx-scu-ocotp",
+ 	.add_legacy_fixed_of_cells = true,
+@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp
+ 	.owner = THIS_MODULE,
+ 	.reg_read = imx_scu_ocotp_read,
+ 	.reg_write = imx_scu_ocotp_write,
++	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
+ };
  
- 	list_for_each_entry_rcu(tbl, &priv->rx_reorder_tbl_ptr[tid], list) {
-@@ -266,6 +269,9 @@ nxpwifi_11n_create_rx_reorder_tbl(struct
- 	u16 last_seq = 0;
- 	struct nxpwifi_sta_node *node;
- 
-+	if (tid >= MAX_NUM_TID)
-+		return;
-+
- 	/* Existing TID/TA: flush and move window to SSN. */
- 	tbl = nxpwifi_11n_get_rx_reorder_tbl(priv, tid, ta);
- 	if (tbl) {
-@@ -492,6 +498,11 @@ int nxpwifi_11n_rx_reorder_pkt(struct nx
- 		else
- 			pkt_index = (seq_num + MAX_TID_VALUE) - start_win;
- 
-+		if (pkt_index >= tbl->win_size) {
-+			ret = -EINVAL;
-+			goto done;
-+		}
-+
- 		if (tbl->rx_reorder_ptr[pkt_index]) {
- 			ret = -EINVAL;
- 			goto done;
+ static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
 
 
