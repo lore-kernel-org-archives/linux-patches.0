@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439356;
-	b=BN2EufXvv6+u58AzFk8BdOYtv1leMyiatK4+dQkUbjt4vzJayP+zzHuXmNkfr9Ilv7jz
-	 +2aerJG5oGd+j08grXypUQ2Ww1rrmgXByobQ9SfLotOAzQfIJikOxA+3ogugdtLrQaQET
-	 kcIciGHIDiqdsbnfNMJJ23fEkdpajZOTQQ3WGhk/sG2LEgTb8jlPH+Mx3s7kjxKIwt+Kr
-	 OmYKXfbITTHDvgof6gtDYT5FIUxFHFalmE6jK+cFoVDLwfxBO9tUbCUw11pXQi01rpIim
-	 Kfah441318FDoc12KoQe690rx7d+X1mKGCej0uPx1AA44b6Th3zDB9GiDmkHAaRPIKA==
+	t=1797439359;
+	b=rE/Kv47rqum6W51JwKKH6n/OTwA6j/oAkB7hBOJLJwnBhyhLRsUi4ZY4Rb2DNhqUxjaB
+	 Z4ciCxMkQ90zcBz9PSYca6nPAEf69fPvTXMRAvoXDTqJ2Q0R5sec6qApIbFBAJmcBBEVh
+	 U6j4moo0xKh/FwmZuPaNx73YkSRqcX+RfkK6ZoMHx6d+7HCoPR9lABufVPSCGm331GELi
+	 FP3AFoWntRG5abOq5xPLtzs9MGMmEm+eZj1UBAB8kbGL7os+6JA4PGChgZPVzNAux7hPp
+	 r35Nk2pfc1bs6MUlI4f4Mt+o0AXyAQSnhSbBGoykCFPEhqcQKiZ/kvtDp8iGbaNJ5tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439359;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SSXzu5KevCOQ7ILNkJAvHgfJUZ44GXD/WUb3hhH+YaA=;
-	b=jZJznMTqowpkk6/adZnohCDj39ptoXXzNxkNF8DObRmxpbwuH4ttHNA3qQgCscrYFcaw
-	 np7SeNMJhYhvEJAzimBPYgziOJJiMfdpjQpzQAJmBcUKSVYeCr/XcoxG6/6n1zyeBYY6J
-	 9WUyQsa78oEq2Jc0BpyuwqgP6HbQ97JiYlvhDMpLBMahANarTL5x7eyQwUteYPOiz1Kcr
-	 hSomxYfySF/e2QUvB4yDycrbeg5J+FrXsm8rOwGtU3L+9yTHQHjkRzl4s3sCy44UjzwDF
-	 swvTuCtR/DHPe7fU5D53v9JnVUYhQbubHZMqZozl++THtj5pY8S+YUC9hIozWEBNLIA==
+	bh=dbrzt3U9HBQnEJ+N3OEOOVCouTyF1KagzdiwmdFc9mc=;
+	b=3EKav+XZzLr9sY+h4TeYr3ROa2Kffbz1AfUG1GioWpuN7vKNBCKM+7EEDINrIzTmlV+5
+	 fMAN0SN9qcqsPSA6i1V49DgbS91NlIBzc4R5+Wi92VJ49UKmLvUl1Pe4jGEV0pa1W6SK8
+	 4rSHHprMZzRhlXJnnv640E9xMM5tdSExSyyWuapMjy31kmpUlsWZ4DNodeUpABObFgGoA
+	 g41cLUIsjwNsosfqIkGCwwJClQX3zkDI5phqctxGgTK8eLVj0ci+tWQwjHD4hh2lOdSAJ
+	 /9aPIdE278EynpApv0M7BofNKLYSk6lxDuYKF4z+J+eJZCz4uHJelBPRtIpmL6Dox2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KqhkCxQs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z+V9t1Ho;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB508606A320;
-	Wed, 16 Dec 2026 16:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FCC606A31D;
+	Wed, 16 Dec 2026 16:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KqhkCxQs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 082CF1F01565;
-	Wed, 16 Dec 2026 16:42:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z+V9t1Ho
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22561F00936;
+	Wed, 16 Dec 2026 16:42:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439356;
-	bh=SSXzu5KevCOQ7ILNkJAvHgfJUZ44GXD/WUb3hhH+YaA=;
+	s=korg; t=1797439359;
+	bh=dbrzt3U9HBQnEJ+N3OEOOVCouTyF1KagzdiwmdFc9mc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KqhkCxQsVWeF7eFyjHE7D1gzH81phUr8gW4liYqNIuxwHifEShuvC8ds6IK+J3qbL
-	 3z43FKfnzYCQl8St1zxvufcfUUh6sI1UQ2u5tSmr0x5A/X+gEqBx5Yg2+O/AEZ0gYa
-	 KCpA8InVxiYuedSKh1XL9uhsw0kXMCmfhttJZuOo=
+	b=z+V9t1HoQSD8iGkX6IdveF6zvaaz3/xIPII++qKNnTgLKeSb6pAN1PH/SYVGmsvzd
+	 bsGP+oZQn2zz3rq7i2Ji35d7RFOiK8qIG+Nu7XjlEajHBntotUJRILocqrGM7yD2Fx
+	 K1vTESue4AozACZtATkwqcfkIEI5sx42GWiNkVnk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 6.18 667/986] cgroup/freezer: check own tasks and descendants for the frozen state
-Date: Wed, 16 Dec 2026 15:48:46 +0100
-Message-ID: <20261216145344.893936033@linuxfoundation.org>
+	Tejun Heo <tj@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Qingye Zhao <zhaoqingye@honor.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>
+Subject: [PATCH 6.18 668/986] cgroup: dont lose a task in css_task_iter when a migration fails
+Date: Wed, 16 Dec 2026 15:48:47 +0100
+Message-ID: <20261216145344.918545481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,126 +71,94 @@ Content-Transfer-Encoding: 8bit
 
 From: Shakeel Butt <shakeel.butt@linux.dev>
 
-commit 4e381a1ef59ed36fbfcbb2061bad057a3b496d92 upstream.
+commit 32c7f8ae3bba90b86d2b93bc8bbcf97879be5bfb upstream.
 
-A cgroup with its own tasks and child cgroups can report frozen=1 while
-part of its subtree still runs. cgroup2 allows this layout in threaded
-cgroups, and in domain cgroups that don't enable a domain controller for
-their children.
+A cgroup.procs reader can miss a process that never left the cgroup.
+With processes 148, 150 and 151 in src:
 
-cgroup_update_frozen() only looks at the cgroup's own tasks, and
-cgroup_propagate_frozen() only looks at its descendants. So a parent can
-become frozen when only one of the two is frozen. The wrong state can also
-stay after a thaw: cgroup_do_freeze() skips the update while a descendant
-is unfrozen, and a stopped task is not woken to fix it.
+  read one byte of src/cgroup.procs
+  echo 151 > empty/cgroup.procs        fails with ENOSPC
+  read the rest                        "148 150", 151 is missing
 
-Use one test everywhere: CGRP_FREEZE is set, all own tasks are frozen and
-all descendants are frozen. Merge cgroup_propagate_frozen() into
-cgroup_update_frozen() and always call it from cgroup_do_freeze().
+Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
+iteration"), cgroup_migrate_add_task() skips an iterator past a task
+before it moves the task to mg_tasks. If the task was the last one on
+->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
+next. If the migration then fails, out_release_tset splices mg_tasks
+back onto the tail of ->tasks. The iterator finds mg_tasks empty and
+moves on to the next css_set, so it never returns the task.
 
-Reproduced in a VM with a task stuck in D state, writing to an fsfreeze'd
-filesystem. With the stuck task in the child or in the parent, the parent
-reported frozen=1. With a stopped task moved into the parent, the parent
-still reported frozen=1 after the thaw. With this patch it reports
-frozen=0 in all three cases.
+Any task walk that doesn't hold cgroup_mutex can miss a task this way.
+cgroup.procs reads are the easiest case, because they keep the iterator
+between reads. A ->can_attach() callback can fail the migration, for
+example cpuset's for a cgroup without CPUs.
 
-Fixes: 76f969e8948d ("cgroup: cgroup v2 freezer")
-Cc: stable@vger.kernel.org # v5.2+
+Point such an iterator at the first task that is moved back. The
+iterator can then return a task twice, which a migration to a css_set
+it hasn't walked yet can already cause.
+
+The selftest added later in this series fails without this patch.
+
+Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
+Reported-by: Tejun Heo <tj@kernel.org>
+Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
+Cc: Qingye Zhao <zhaoqingye@honor.com>
+Cc: stable@vger.kernel.org
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/cgroup/freezer.c |   63 ++++++++++++++++++------------------------------
- 1 file changed, 24 insertions(+), 39 deletions(-)
+ kernel/cgroup/cgroup.c |   31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -31,53 +31,39 @@ static bool cgroup_update_frozen_flag(st
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -852,6 +852,35 @@ static void css_set_skip_task_iters(stru
  }
  
- /*
-- * Propagate the cgroup frozen state upwards by the cgroup tree.
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * its own tasks are frozen and/or stopped, and all of its descendants are
-+ * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-+ * can, and domain cgroups can while no domain controller is enabled in their
-+ * subtree_control.
-  */
--static void cgroup_propagate_frozen(struct cgroup *cgrp, bool frozen)
-+static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	int desc = 1;
--
--	/*
--	 * If the new state is frozen, some freezing ancestor cgroups may change
--	 * their state too, depending on if all their descendants are frozen.
--	 *
--	 * Otherwise, all ancestor cgroups are forced into the non-frozen state.
--	 */
--	while ((cgrp = cgroup_parent(cgrp))) {
--		if (frozen) {
--			cgrp->freezer.nr_frozen_descendants += desc;
--			if (!test_bit(CGRP_FREEZE, &cgrp->flags) ||
--			    (cgrp->freezer.nr_frozen_descendants !=
--			    cgrp->nr_descendants))
--				continue;
--		} else {
--			cgrp->freezer.nr_frozen_descendants -= desc;
--		}
--
--		if (cgroup_update_frozen_flag(cgrp, frozen))
--			desc++;
--	}
-+	/* __cgroup_task_count() walks the css_sets, test it last */
-+	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
-+	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
- }
- 
- /*
-- * Revisit the cgroup frozen state.
-- * Checks if the cgroup is really frozen and perform all state transitions.
-+ * Revisit the frozen state of @cgrp and propagate a change to the ancestors.
-+ * delta counts the cgroups below the one being looked at whose frozen state
-+ * changed in this update, negative if they were unfrozen.
-  */
- void cgroup_update_frozen(struct cgroup *cgrp)
- {
--	bool frozen;
-+	int delta = 0;
- 
--	/*
--	 * If the cgroup has to be frozen (CGRP_FREEZE bit set),
--	 * and all tasks are frozen and/or stopped, let's consider
--	 * the cgroup frozen. Otherwise it's not frozen.
--	 */
--	frozen = test_bit(CGRP_FREEZE, &cgrp->flags) &&
--		cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
+ /**
++ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
++ * @cset: css_set of interest
++ *
++ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
++ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
++ * This happens when cgroup_migrate_add_task() skipped the iterator past the
++ * last task on @cset->tasks and the migration then failed.  Point such an
++ * iterator at the first task that is moved.  It may return tasks that it
++ * returned before, as it may when a task migrates to a css_set it hasn't
++ * walked yet.
++ */
++static void css_set_splice_mg_tasks(struct css_set *cset)
++{
++	struct css_task_iter *it;
++
 +	lockdep_assert_held(&css_set_lock);
 +
-+	do {
-+		bool frozen;
- 
--	/* If flags is updated, update the state of ancestor cgroups. */
--	if (cgroup_update_frozen_flag(cgrp, frozen))
--		cgroup_propagate_frozen(cgrp, frozen);
-+		cgrp->freezer.nr_frozen_descendants += delta;
-+		frozen = cgroup_frozen_state(cgrp);
-+		if (cgroup_update_frozen_flag(cgrp, frozen))
-+			delta += frozen ? 1 : -1;
-+	} while (delta && (cgrp = cgroup_parent(cgrp)));
- }
- 
- /*
-@@ -220,8 +206,7 @@ static void cgroup_do_freeze(struct cgro
- 	 * and cgroups which descendants are already in the desired state.
- 	 */
++	if (list_empty(&cset->mg_tasks))
++		return;
++
++	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
++	list_for_each_entry(it, &cset->task_iters, iters_node)
++		if (it->task_pos == &cset->tasks)
++			it->task_pos = cset->mg_tasks.next;
++
++	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++}
++
++/**
+  * css_set_move_task - move a task from one css_set to another
+  * @task: task being moved
+  * @from_cset: css_set @task currently belongs to (may be NULL)
+@@ -2721,7 +2750,7 @@ out_release_tset:
  	spin_lock_irq(&css_set_lock);
--	if (cgrp->nr_descendants == cgrp->freezer.nr_frozen_descendants)
--		cgroup_update_frozen(cgrp);
-+	cgroup_update_frozen(cgrp);
+ 	list_splice_init(&tset->dst_csets, &tset->src_csets);
+ 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
+-		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++		css_set_splice_mg_tasks(cset);
+ 		list_del_init(&cset->mg_node);
+ 	}
  	spin_unlock_irq(&css_set_lock);
- }
- 
 
 
