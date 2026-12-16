@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445495;
-	b=gxnX57Un24zZviqO8CoE4T9nHYjrKdfz7TO+09Hs8w3Kxg271tgkAZdRsnl4NUneN2pQ
-	 CJMQOANGYpdwI9tU6G28ABeyw+1shaa5H286JOrO8hdDMT2Y9UbMsjTzHYHCz0bNN8PYj
-	 LSMLJmC57SuThGpJa2QSW/KopyRS+3TI3XgzKIEcqohS1Mg5e38nUmzxFucNCe2ARuRsU
-	 waO70UCad+sieGust38o0Iv0ZNQ6KEPN7T/Pf2MN5snnnIgDZsZ1eee4+HIxf+waHcgRi
-	 nHJwf+M8/bXYU9gTO1Umyui78YB46PpMW9sC36nG3p/q8bKE+LfDrrdQXAOOXVMh7pg==
+	t=1797445498;
+	b=uILdTAQciibeCswXoxvdDDUxDY3ZhbiLL6fRQYQXVs3gZQlNoXm7t+hJbTb/Ao0YKkyU
+	 HASN8eh0BRamC8y6B2w/lBHru4GUBDshiQKE829lYcNciUBB0LZOlr73vdob+xGrEE7Wh
+	 ssWFJJNhPRh8uK45ddAJ/hDtqshj5G5yGsJb9ojQWfK5orPFp5MUQ8ALzNsIQD2KlW9ba
+	 95JL37Qf9s9gvWqCvcwPUiPkRMu71gW6R968C8zZXGM9Zgt+nzyg8w7f2zIc+JYu5IGoB
+	 cd+2ObjMFAUtlN/WdcVPJGGdR97apmy4r+ab+dl+o/lvSJfGI43uGnzb/Bj+7ZJrUQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kaW+Mmxjv7qYrCKrG4kQSgFUXMGIVoIQf5jkmWzi6d4=;
-	b=btFnWKxQG+xV1qPN7ITBqw6Q53/NubQ9zhuw3YDvYAJqqxgjk7oBn4UmTURJ7KAoggkp
-	 nYk6LWHLSjovubSW1KAnbHojur3kRoFkrY/7oHv8ryAOjqeqVEZRcJnHrp7eH1R+oyMLK
-	 JuJcK6WFmRP4UGya4XbxomT7J4+xvgNXEtoDR97gp6Fir/ETCnJguCZXwvUGSN0Mm+dTZ
-	 oZ9RM3YC/FbAdiEhEfUIjrYMVh/O29aFXpWh6ofWpvugsF2LciI1aR/JFf6VyCXJDopJA
-	 8OGRDhsqxkMS3JNWasB05YfjZJacB0ptgXDW/XuCuCWmwp5xqP9r9DYhOO4jtMJI3yQ==
+	bh=84SGuovDQp0aaoi6Mx2BSUJBTyrVC/UPrNT33CFKnI8=;
+	b=qMIXiIZ7MxhTrc8S7d7q2E2HXkfaECuRG7nOVdude9HvrnSi+vCRglk/L7hK7WBL1YTr
+	 TIsbsmnbsPseRSYtXyfPy2QJfVQmx1dOIWgNRtZNVdyLdXVMIcCVqP2Ar/myk1vqKpm3y
+	 wOPdxtv5HFw9iMPeXtGr2bRRew2vJfiwivhs/rMkEpPedn3GHXCVNhygXne3UaYu8XB2E
+	 7uUkMQsguDvDk/+p2U/TnW9PZQeezMkPO9YC5/wpt0+t7BWcEnd4xJeLFRj9j8ztrCHfT
+	 BGb3IIbKPVyIXRW5EB87DOh35mjplfi0bXYtFMw7zl8SkC+ttp26kMKmqvzgj+fbTDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LhAPQS5D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZr4NUOU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96E5606A320;
-	Wed, 16 Dec 2026 18:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797A6606A320;
+	Wed, 16 Dec 2026 18:24:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LhAPQS5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093D91F01562;
-	Wed, 16 Dec 2026 18:24:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eZr4NUOU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99651F01562;
+	Wed, 16 Dec 2026 18:24:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445495;
-	bh=kaW+Mmxjv7qYrCKrG4kQSgFUXMGIVoIQf5jkmWzi6d4=;
+	s=korg; t=1797445498;
+	bh=84SGuovDQp0aaoi6Mx2BSUJBTyrVC/UPrNT33CFKnI8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LhAPQS5DQ3tE9TL9gsXESjF5hwisvcOFKaZ8+3sp2tgHFuqieMkhDeV6g+uZYrfe5
-	 WHMKR2uBfn/dvhwbANsZ+sJHK4h4/S2ZGLBcn0G6WD6mHG5J3C3iHJ2zPCtw/FpzOx
-	 XXJJlcMwQFKrWGxWiMgox6BbhoGzAsiEwFCtU5D0=
+	b=eZr4NUOUQsd/mG0HE4l2Ay1qH4Kx/D7QNMi71B7azeMo37B9gnRzo9iJjp3JEiSCe
+	 QHEprTgELccX2S6FEDDL/MH9biChd42BRRQLQGbigQ4KxXTbYfz1+z8v0blWiMD1Tp
+	 l5Du/GMkLvSm1bl2gStTq1Lrh2IEGu3JgP56Vxd4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.1 480/540] Input: cyapa - validate firmware image size in cyapa_pip_check_fw()
-Date: Wed, 16 Dec 2026 15:52:17 +0100
-Message-ID: <20261216145259.500756353@linuxfoundation.org>
+Subject: [PATCH 6.1 481/540] Input: matrix_keypad - only stop and start active device across sleep
+Date: Wed, 16 Dec 2026 15:52:18 +0100
+Message-ID: <20261216145259.525840773@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,101 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 084816d2c8c16e45ce208a5a245355912deff644 upstream.
+commit 853cdc5a9518cf7db444dff499ffcb530fe99560 upstream.
 
-cyapa_pip_check_fw() parses the firmware header, the trailing
-application integrity record, and the application rows without verifying
-that the supplied firmware buffer is large enough to hold them.
+matrix_keypad_suspend() and matrix_keypad_resume() unconditionally call
+matrix_keypad_stop() and matrix_keypad_start() without holding
+input_dev->mutex or checking whether the input device is active.
 
-A truncated firmware image smaller than struct cyapa_tsg_bin_image_head
-causes an out-of-bounds read in cyapa_pip_fw_head_check() and can
-underflow the unsigned size subtraction in
-cyapa_get_image_record_data_num().  An image containing a valid header
-but zero complete flash records causes image_records[flash_records_count
-- 1] to read before the start of fw->data.  Finally, an image whose
-metadata specifies an app_len exceeding the available application
-records reads past the end of fw->data while computing app_crc.
+When the keypad has no open users (or is inhibited), row interrupts are
+already disabled and keypad->stopped is true.  Suspending calls
+disable_row_irqs() a second time, unbalancing the IRQ disable depth, and
+resuming clears keypad->stopped and schedules keypad->work.  If the
+device is subsequently unbound while still unopened, Input core skips
+the close callback (matrix_keypad_stop()) during unregistration, leaving
+keypad->work pending or running after devres frees struct matrix_keypad.
 
-Validate the header size, ensure at least one flash record is present,
-and bound the application row count against the non-integrity record
-count before dereferencing image_records.
+Acquire input_dev->mutex in both sleep callbacks and only stop or start
+scanning when input_device_enabled() is true.
 
-Fixes: 5812d3067294 ("Input: cyapa - add gen5 trackpad firmware update support")
-Closes: https://sashiko.dev/#/bug/linux-cc76de59-950f-4e64-b49e-7605164e02a9
+Fixes: bab7614d6d1b ("Input: add support for generic GPIO-based matrix keypad")
+Closes: https://sashiko.dev/#/bug/linux-340f2a74-becb-415d-b1c2-6da8f05a8bd8
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-3-lee@kernel.org
+Link: https://patch.msgid.link/20261127145209.2884170-4-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/mouse/cyapa_gen5.c |   31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ drivers/input/keyboard/matrix_keypad.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/drivers/input/mouse/cyapa_gen5.c
-+++ b/drivers/input/mouse/cyapa_gen5.c
-@@ -1206,7 +1206,7 @@ int cyapa_pip_bl_enter(struct cyapa *cya
+--- a/drivers/input/keyboard/matrix_keypad.c
++++ b/drivers/input/keyboard/matrix_keypad.c
+@@ -276,7 +276,10 @@ static int matrix_keypad_suspend(struct
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
+ 
+-	matrix_keypad_stop(keypad->input_dev);
++	guard(mutex)(&keypad->input_dev->mutex);
++
++	if (input_device_enabled(keypad->input_dev))
++		matrix_keypad_stop(keypad->input_dev);
+ 
+ 	if (device_may_wakeup(&pdev->dev))
+ 		matrix_keypad_enable_wakeup(keypad);
+@@ -289,10 +292,13 @@ static int matrix_keypad_resume(struct d
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
+ 
++	guard(mutex)(&keypad->input_dev->mutex);
++
+ 	if (device_may_wakeup(&pdev->dev))
+ 		matrix_keypad_disable_wakeup(keypad);
+ 
+-	matrix_keypad_start(keypad->input_dev);
++	if (input_device_enabled(keypad->input_dev))
++		matrix_keypad_start(keypad->input_dev);
+ 
+ 	return 0;
  }
- 
- static int cyapa_pip_fw_head_check(struct cyapa *cyapa,
--		struct cyapa_tsg_bin_image_head *image_head)
-+				   const struct cyapa_tsg_bin_image_head *image_head)
- {
- 	if (image_head->head_size != 0x0C && image_head->head_size != 0x12)
- 		return -EINVAL;
-@@ -1239,8 +1239,9 @@ static int cyapa_pip_fw_head_check(struc
- int cyapa_pip_check_fw(struct cyapa *cyapa, const struct firmware *fw)
- {
- 	struct device *dev = &cyapa->client->dev;
--	struct cyapa_tsg_bin_image_data_record *image_records;
-+	const struct cyapa_tsg_bin_image_data_record *image_records;
- 	const struct cyapa_tsg_bin_image_data_record *app_integrity;
-+	const struct cyapa_tsg_bin_image_head *image_head;
- 	const struct tsg_bl_metadata_row_params *metadata;
- 	int flash_records_count;
- 	u32 fw_app_start, fw_upgrade_start;
-@@ -1249,16 +1250,25 @@ int cyapa_pip_check_fw(struct cyapa *cya
- 	u16 app_integrity_crc;
- 	int i;
- 
-+	if (fw->size < sizeof(*image_head)) {
-+		dev_err(dev, "%s: firmware image is too small.\n", __func__);
-+		return -EINVAL;
-+	}
-+
-+	image_head = (const void *)fw->data;
-+
- 	/* Verify the firmware image not miss-used for Gen5 and Gen6. */
--	if (cyapa_pip_fw_head_check(cyapa,
--		(struct cyapa_tsg_bin_image_head *)fw->data)) {
--		dev_err(dev, "%s: firmware image not match TP device.\n",
--			     __func__);
-+	if (cyapa_pip_fw_head_check(cyapa, image_head)) {
-+		dev_err(dev, "%s: firmware image not match TP device.\n", __func__);
- 		return -EINVAL;
- 	}
- 
--	image_records =
--		cyapa_get_image_record_data_num(fw, &flash_records_count);
-+	image_records = cyapa_get_image_record_data_num(fw, &flash_records_count);
-+	if (flash_records_count <= 0) {
-+		dev_err(dev, "%s: firmware image has no flash records.\n",
-+			__func__);
-+		return -EINVAL;
-+	}
- 
- 	/*
- 	 * APP_INTEGRITY row is always the last row block,
-@@ -1295,6 +1305,11 @@ int cyapa_pip_check_fw(struct cyapa *cya
- 		return -EINVAL;
- 	}
- 
-+	if (fw_app_len / CYAPA_TSG_FW_ROW_SIZE > flash_records_count - 1) {
-+		dev_err(dev, "%s: invalid firmware app length.\n", __func__);
-+		return -EINVAL;
-+	}
-+
- 	/* Verify application image CRC. */
- 	app_crc = 0xffffU;
- 	for (i = 0; i < fw_app_len / CYAPA_TSG_FW_ROW_SIZE; i++) {
 
 
