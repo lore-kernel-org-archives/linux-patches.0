@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439744;
-	b=32DAe6Iw46fthq5aSGDoVG7sgkRBVqSgQIPnw29oMqTj6semvXFGIpJ928SBB10zB6OZ
-	 oufdY8GOGYXOCgPsCJlbw8gc1YBryWB4RWNIGgF/cwmTOoV6CGgKr18vOYbNlSNrtWUnc
-	 vw7rQSaVFPqWI0I14qNRplZd+7y5m9CjXCDCp1tO1eda8OCq/TsPfByHUA0n09vvYyK2q
-	 x1/AN8U5Unhi4/BrpUrlz3NFt5p7XnKX363VRJif8AAD/qbAkFNbo4nCHAhQtxkgFcxVy
-	 3IizW9XZz9p4njNdnte38hwmtkcFXqzxHEZfOR2AbeeoqR3BQ7NA1pw1l/OIsA8M2dg==
+	t=1797439747;
+	b=VBrN0zzzuHf6V6pOa9na1wpVd7WHrCrBmB6JCN1yKN5yiLz/5navlq3AHz9uYddxpDZT
+	 MEimyf8uptblM6dSdK4qIPIKtx4m5BD/VGAX069u0+tHAP25QpPl+JSA9IRIicm7x5AC9
+	 ID0M92OeR3QxoYpimNLFkBAPPwqKuE1KmKW/sDpzPRu5adOEUvGhX/I2nZOuvZ4+11y0C
+	 iDD9bLad5MGNiyARXn5P+JhhjmTraXsVOB7BrM2+Q+ABcBqEQtDeJord5pSufOlD6HF1l
+	 tn4Os785vN3uVYsHSkXfQGDP31rSgXSuxj2+fvKrLSLrgTW8wddWFF7ejLN0Gaw2SKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7SD+7wRPQQGOKMg5a7R/z+kHds3O2QkbotQs5cDVk1Y=;
-	b=IUQHgyX3zqQ5MN+idM6iuQ1bLdH/tuExpSOiULV0BpicJ6JVBYw0QnpX4T5XRB+UxOAU
-	 9rkd4go2p0vZNiFv5w3aVqXQriVLJO/nKuApbBylSkXFqJWfPsGjZlwPwN6BgtocLBHTZ
-	 amt6qY1cgyS30Nb9rJeZXe2Eh2lEKVxsBAMI7C3gDcwShb+9WfpqwgV3xr/dBpGN5rrOM
-	 KO2DT6gIwKw+QDJQuazmIZd83SFRcvmSCe0M3Q4AnSRPVIxVSBFtFq11yOCp0sttczaJk
-	 zc6rpndKXWN5stTs5tarmRY+YpLYSOIq9vMlTLhsFzrUXrswtIoPcq0WsXiqc2UavbQ==
+	bh=nvAAT2vchFfcoWlyI7Hkh5lgJqqZ9CfokrEpWfEYm84=;
+	b=o6cxzzfqVlnE7CQzffczKdpiJUYhGJmmJb+G8kgQEvDPIlSdJE5s4OqVFkNFoNkH2meI
+	 Pihfo6DyzXDvV21b22qLS6vKotOg124lWGxx74ctsiyn8daaonwMXn1j9trQJC5AeQsQK
+	 xUtSi/DmccDU/q7BsIfFBllFuc24J9PKjM9wxEPB4+l7I3UInOMtd2L7xl/bcap6eN7ju
+	 EslBJMyFLDvxQaGiekwcDLFXIPfV5KQGIx6AY3ZFfIRzAh4Lk7yVNVoX5u/X6FulATyoX
+	 37HUUDwP+gttKJgQyzDlunHE/uUdIO7hG7deZopD6HBfWxDSXi5kv4PU5XJMcb0mnFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLooXZ72;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NG6h9KDN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91043606A31D;
-	Wed, 16 Dec 2026 16:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25E1606A31D;
+	Wed, 16 Dec 2026 16:49:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLooXZ72
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4BD31F00936;
-	Wed, 16 Dec 2026 16:49:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NG6h9KDN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC72F1F00936;
+	Wed, 16 Dec 2026 16:49:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439744;
-	bh=7SD+7wRPQQGOKMg5a7R/z+kHds3O2QkbotQs5cDVk1Y=;
+	s=korg; t=1797439747;
+	bh=nvAAT2vchFfcoWlyI7Hkh5lgJqqZ9CfokrEpWfEYm84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oLooXZ72JqVpWpDqyy8xjMEyyhtflfbbqRC+VvDmdyH0rL2WbgiWHliKM8baJ83s+
-	 3oMwzBUSBmTv5siGEOkPcxJvjXZRzqwYYwxVwIQsvntvVgrywAJ13o2Tp9w1AMxtYL
-	 ilnitXoo+1PIFKI0JKDUAobDEu3wNk7nbSWsNHJc=
+	b=NG6h9KDNZ2/1V0weJvjga0Pu/SZ5UP4nFbGxeTKjlgGJuewdKVYautjFm9BMtKp7f
+	 vDlxN3hkRFctoIQbN0tIMx7HJTAiNV1u2o8Xbj+QG3sP8LNl2YoBa/1uTVu3iymgfe
+	 oRBx9M/lVbh1SqtKYFd25YxCFh4++WftMCjQmbyA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.18 807/986] parisc: Use inc_irq_stat() for the FP assist and unaligned counters
-Date: Wed, 16 Dec 2026 15:51:06 +0100
-Message-ID: <20261216145348.265780753@linuxfoundation.org>
+	Li Wang <liwang@kylinos.cn>,
+	Miklos Szeredi <mszeredi@redhat.com>
+Subject: [PATCH 6.18 808/986] virtiofs: fix potential unmount or device removal hang due to stuck FORGETs
+Date: Wed, 16 Dec 2026 15:51:07 +0100
+Message-ID: <20261216145348.290008574@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,64 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: Li Wang <liwang@kylinos.cn>
 
-commit 6a923ca66ddd55f09b8005cd6968a715f0501015 upstream.
+commit 74dc246d03885123395dd253c27841b5be10d09d upstream.
 
-handle_interruption() enables interrupts when the trapping context had
-them enabled, so the FP assist trap (code 14) and the unaligned access
-handler can run preemptible. Both bump a per-CPU counter with
-__inc_irq_stat(), which is only safe with preemption disabled. A task
-can migrate in the middle of the read-modify-write and lose an update
-to another CPU's count, and with CONFIG_DEBUG_PREEMPT it warns:
+virtqueue_add_outbuf() returns -ENOSPC when the virtqueue is full.  On
+this path it can also return -ENOMEM, when a split-ring DMA mapping
+fails, or -EIO, when the virtqueue is broken or a packed-ring mapping
+fails.  send_forget_request() turns only -ENOSPC into 1, so
+virtio_fs_hiprio_dispatch_work() stops and waits for a completion.  Any
+other error frees that FORGET and drops its in_flight count, then
+returns the negative errno.  The worker treats every non-zero return as
+a reason to stop, so the rest of queued_reqs is left unexamined.
 
-  BUG: using __this_cpu_add() in preemptible [00000000] code: systemd-timesyn/1338
-  caller is __this_cpu_preempt_check+0x38/0x4c
-  ...
-  Backtrace:
-   show_stack+0x68/0x80
-   dump_stack_lvl+0x1a8/0x260
-   dump_stack+0x34/0x48
-   check_preemption_disabled+0x18c/0x194
-   __this_cpu_preempt_check+0x38/0x4c
-   handle_interruption+0x674/0x106c
+hiprio dispatch_work is scheduled only from
+virtio_fs_hiprio_done_work(), which runs from that virtqueue interrupt.
+Once no descriptor is outstanding, the device raises no interrupt and
+nothing walks the list.  virtio_fs_send_forget() submits a new FORGET
+directly and does not schedule the worker.  The queued entries are
+reached again only if that new FORGET is placed on the virtqueue and
+the device completes it.  A new FORGET that itself gets -ENOSPC,
+-ENOMEM or -EIO does not schedule dispatch_work.
 
-(The rest of the trace is garbage from the unwinder bug fixed by
-"parisc: unwind: Stop at interruptions from user space".)
+-EIO stays -EIO for every later add.  New FORGETs never enter the ring,
+so they never produce the completion that would run the worker.
+Entries already queued still hold in_flight.  virtio_fs_drain_queue()
+waits for in_flight to reach zero before it flushes dispatch_work, and
+unmount or device removal hangs.  -ENOMEM can succeed on a later
+attempt, but with an empty ring the same entries wait until some later
+FORGET both enters the ring and completes.  Each such completion
+retries only the head of the list and stops again when that head fails.
 
-Use inc_irq_stat() instead.
+After the FORGET is dropped, return 0 so this same worker invocation
+continues with the rest of queued_reqs.  A full queue still returns 1.
 
-Fixes: d0c3be806a3f ("parisc: show number of FPE and unaligned access handler calls in /proc/interrupts")
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/kernel/traps.c     |    2 +-
- arch/parisc/kernel/unaligned.c |    2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/fuse/virtio_fs.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/arch/parisc/kernel/traps.c
-+++ b/arch/parisc/kernel/traps.c
-@@ -633,7 +633,7 @@ void notrace handle_interruption(int cod
- 	case 14:
- 		/* Assist Exception Trap, i.e. floating point exception. */
- 		die_if_kernel("Floating point exception", regs, 0); /* quiet */
--		__inc_irq_stat(irq_fpassist_count);
-+		inc_irq_stat(irq_fpassist_count);
- 		perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, regs, 0);
- 		handle_fpe(regs);
- 		return;
---- a/arch/parisc/kernel/unaligned.c
-+++ b/arch/parisc/kernel/unaligned.c
-@@ -378,7 +378,7 @@ void handle_unaligned(struct pt_regs *re
- 	int modify = 0;
- 	int ret = ERR_NOTHANDLED;
- 
--	__inc_irq_stat(irq_unaligned_count);
-+	inc_irq_stat(irq_unaligned_count);
- 	perf_sw_event(PERF_COUNT_SW_ALIGNMENT_FAULTS, 1, regs, regs->ior);
- 
- 	/* log a message with pacing */
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -654,6 +654,8 @@ static int send_forget_request(struct vi
+ 			kfree(forget);
+ 			if (in_flight)
+ 				dec_in_flight_req(fsvq);
++			/* Dropped.  Let the worker keep going. */
++			ret = 0;
+ 		}
+ 		goto out;
+ 	}
 
 
