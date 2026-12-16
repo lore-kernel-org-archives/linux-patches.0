@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442040;
-	b=1OLmyZZi+PiMDN+w7NMDhv9hDDA/MpbtKtWIjdCUyvVYWkOIN3BWnx8Qq4p35/FA9gBM
-	 /MqLgZnV2qmUED5K+4WaUlbKT/NbhMFsqUCHEeu6xpytzKU2LWClzzTiChD+uaguaXSZP
-	 FK8mCGQ5TJKd9ZdPqZwjoxCyZ7iT7PCrsinADowz0O9UiRSOI9aG8XtRYxKqdaj4SOjJA
-	 R/c+6O9YKnilUffv8xVdofNbBhmCtABjFU7GjiB3xHZ5IK2w9bTrSF9JsPQO3Q/6tC5LB
-	 7wM8c0VUuhScWn9ZwmK9ROFIK0NyrG8T6A8rmG0COWAi8oCaX5LjGW3sGpuunJEHy6Q==
+	t=1797442043;
+	b=0bYH4TMBaLtgDAAADHiQ36/X6rlL4BKUfLah9R6Tnt/96hzcY3kPzFDY20JHRu4Zyvc7
+	 8tg7iQz3UNY5tQ14XhTJ0jMCj8zsCxJ2Pch1ECxxxjMvcV6mcj/tzmwJic8VB66kL0Xs0
+	 90/ClMNmXaGMljUG6db7R/ccrtqxA+UrQGO4K65lZnZ7wXZHtxmuEYHmvXTMxlZD2Zujk
+	 PqS1H+KoDHxp2fe5iMm9Eyqe8UXk+LNYbgNblmUNlgEUAXK7OnQdCu1TDBT6imE7n2dOg
+	 aVQZX//ZU3OPi02/KdWX9tqWfEW70FclCi+4fKAwGPvEBXY+9QHP26aMr/k/v6hWiPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XsSIduRIMb1A7Co2sfxyYK46/VxNID0+J6khCl/7WxU=;
-	b=nOwZzA5E5Vo+2fZ8fk3g8rKeFo2jtPzTwwRoTXg8m74YBSv9H1WTjGbRWYxd4tJtxYZf
-	 AQalthQk1U919mEBqxNy7fkw0b1Sp5wB3M3xo1Pm55y6+7qtIqhDbkOXOiF7qJaFqjckh
-	 bQ0ApV4NwL3Ous5JwQiPCecH5P+yglK09WGc0tcbpqZDPhj5A7GDP47o6Z3Ye6btqFS69
-	 Jh/YHLtIaeQ38lUr4Tah72V033Hln3lSLD0xHIMga7/iicvqyB4WntJTjRIH8ZuH/tvJa
-	 Rv093atjpKfSkYgMYw/SeL7XkvKRKVRTHBWkei8Ep6bNnP16gEL3qIq3iopsCzI/HuA==
+	bh=NGwCAaZ8PHOeAeAnwKBtgm4ruL3B+RMOci/oq69kO3M=;
+	b=dMenxQc5wAQgiATfcCAbVuvlQ5PpxG5zw/5YXVgNqmQW/07iT85W//4EcfjyHt/aSbxA
+	 El20H3RCpKgvK/rCI3p6XvWuQoub9chFfQFYfu0wei6mufFCBlQlBLkyfSAHWMMuARyWW
+	 RCSTI4tAfuAT8g+NBqGdzA/wcAQDeRYJzpBqt9SZB8wKJxZFvL9SYkYYtKVCiJhRK2YMP
+	 kOUkW7rZ/xie97YU1weCNyAyItw3q1KgZKUTBz3E2m0PExex7NXWydOEBRRqljCm6trMS
+	 ZKjKygauYRIA5+SXZmWjE6QknssMTpcuFhbydoGH8PL76anU4WQCOM1qiqUr0aGB9Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H3uGMTih;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZaMwShG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E69606A31D;
-	Wed, 16 Dec 2026 17:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F3F606A31D;
+	Wed, 16 Dec 2026 17:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H3uGMTih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2FBC1F00936;
-	Wed, 16 Dec 2026 17:27:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KZaMwShG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C49AA1F00936;
+	Wed, 16 Dec 2026 17:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442040;
-	bh=XsSIduRIMb1A7Co2sfxyYK46/VxNID0+J6khCl/7WxU=;
+	s=korg; t=1797442043;
+	bh=NGwCAaZ8PHOeAeAnwKBtgm4ruL3B+RMOci/oq69kO3M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H3uGMTih/gvQBWk1Mbh3PVVaNpBhliDg1bW/hqDhKf2n473E+Bfm4Vw13NX3UXEEe
-	 Gm0bP2GN2sudI/KIypyqJcyNm6AFT+RE8RFA5DcJ9WoEDUA2PI8EWSPR706ch7n9PO
-	 i3Qdvop8l8/niSFR4iL9btW0XA9O8no6OQQYEEeY=
+	b=KZaMwShGbY00spnbKDjA7JpR4foBd6nT4ciiCTZDBOb9rIqXeK//onJa2NYv2G/Ov
+	 udHlGNAmRmnO4CWQrGLgDkaXJXZIS4RBNMvpFHm+nlpHyhSkTB6FstgDgZ1xzKIkgd
+	 WaefYSMc+JjFNjBp4Agp/7vDg2VSNt/iMGwJ8u/I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.12 640/747] Input: matrix_keypad - only stop and start active device across sleep
-Date: Wed, 16 Dec 2026 15:51:50 +0100
-Message-ID: <20261216145322.746950092@linuxfoundation.org>
+Subject: [PATCH 6.12 641/747] Input: mt6779-keypad - enable keypad clock before programming registers
+Date: Wed, 16 Dec 2026 15:51:51 +0100
+Message-ID: <20261216145322.770429837@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,62 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 853cdc5a9518cf7db444dff499ffcb530fe99560 upstream.
+commit 5ceb392b2f932617960eca362c7d1aeceddc4f37 upstream.
 
-matrix_keypad_suspend() and matrix_keypad_resume() unconditionally call
-matrix_keypad_stop() and matrix_keypad_start() without holding
-input_dev->mutex or checking whether the input device is active.
+mt6779_keypad_pdrv_probe() writes the debounce and matrix selection
+registers over MMIO before acquiring and enabling the "kpd" clock via
+devm_clk_get_enabled().
 
-When the keypad has no open users (or is inhibited), row interrupts are
-already disabled and keypad->stopped is true.  Suspending calls
-disable_row_irqs() a second time, unbalancing the IRQ disable depth, and
-resuming clears keypad->stopped and schedules keypad->work.  If the
-device is subsequently unbound while still unopened, Input core skips
-the close callback (matrix_keypad_stop()) during unregistration, leaving
-keypad->work pending or running after devres frees struct matrix_keypad.
+When the keypad clock is gated off at boot or its clock provider defers
+probe, accessing unclocked keypad MMIO registers can trigger a bus abort
+or silently drop the configuration writes.
 
-Acquire input_dev->mutex in both sleep callbacks and only stop or start
-scanning when input_device_enabled() is true.
+Acquire and enable the "kpd" clock before accessing the keypad
+registers.
 
-Fixes: bab7614d6d1b ("Input: add support for generic GPIO-based matrix keypad")
-Closes: https://sashiko.dev/#/bug/linux-340f2a74-becb-415d-b1c2-6da8f05a8bd8
+Fixes: f28af984e771 ("Input: mt6779-keypad - add MediaTek keypad driver")
+Closes: https://sashiko.dev/#/bug/linux-fc15622a-407a-48b2-88db-195cdb311dbf
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261127145209.2884170-4-lee@kernel.org
+Link: https://patch.msgid.link/20261123183200.3900004-9-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/keyboard/matrix_keypad.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/input/keyboard/mt6779-keypad.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/input/keyboard/matrix_keypad.c
-+++ b/drivers/input/keyboard/matrix_keypad.c
-@@ -244,7 +244,10 @@ static int matrix_keypad_suspend(struct
- 	struct platform_device *pdev = to_platform_device(dev);
- 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
+--- a/drivers/input/keyboard/mt6779-keypad.c
++++ b/drivers/input/keyboard/mt6779-keypad.c
+@@ -195,6 +195,10 @@ static int mt6779_keypad_pdrv_probe(stru
  
--	matrix_keypad_stop(keypad->input_dev);
-+	guard(mutex)(&keypad->input_dev->mutex);
+ 	input_set_capability(keypad->input_dev, EV_MSC, MSC_SCAN);
+ 
++	keypad->clk = devm_clk_get_enabled(&pdev->dev, "kpd");
++	if (IS_ERR(keypad->clk))
++		return PTR_ERR(keypad->clk);
 +
-+	if (input_device_enabled(keypad->input_dev))
-+		matrix_keypad_stop(keypad->input_dev);
+ 	regmap_write(keypad->regmap, MTK_KPD_DEBOUNCE,
+ 		     (debounce * (1 << 5)) & MTK_KPD_DEBOUNCE_MASK);
  
- 	if (device_may_wakeup(&pdev->dev))
- 		matrix_keypad_enable_wakeup(keypad);
-@@ -257,10 +260,13 @@ static int matrix_keypad_resume(struct d
- 	struct platform_device *pdev = to_platform_device(dev);
- 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
+@@ -208,10 +212,6 @@ static int mt6779_keypad_pdrv_probe(stru
+ 	regmap_update_bits(keypad->regmap, MTK_KPD_SEL, MTK_KPD_SEL_COL,
+ 			   MTK_KPD_SEL_COLMASK(keypad->n_cols));
  
-+	guard(mutex)(&keypad->input_dev->mutex);
-+
- 	if (device_may_wakeup(&pdev->dev))
- 		matrix_keypad_disable_wakeup(keypad);
- 
--	matrix_keypad_start(keypad->input_dev);
-+	if (input_device_enabled(keypad->input_dev))
-+		matrix_keypad_start(keypad->input_dev);
- 
- 	return 0;
- }
+-	keypad->clk = devm_clk_get_enabled(&pdev->dev, "kpd");
+-	if (IS_ERR(keypad->clk))
+-		return PTR_ERR(keypad->clk);
+-
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
 
 
