@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436198;
-	b=d46+qBAK41rRx601LhfNdKzmyrLAmL3SyUqLJlnWhpnjXJAuXzt/3ZjwoCtY5FnzV9sX
-	 KgyogRWvbDUB3GP9pMdPh3sLvhAeJGjBG8NfFcQT9I1vJk2G17BbBAcklVn96SywVfOWR
-	 S2Y1BWp/weiEb3o5Ta/lUBFFjiQnFFLZTvceT3SbK5BfqsEaC9BQcSmDj+pu4TKzChZxk
-	 P1SA/OsD03f0+acwtHZMLDrpmqkpH0VKbrcj3D6IoX5CXDEDz6HMI2X47RS5scRwgxszJ
-	 hP7jkDz2umwhBzhcev+2PxO0kkNk7cj9lfWb5+pSUGGD+CSL/9jR9AHLNO2uCm/ehqQ==
+	t=1797436201;
+	b=zXHH097r/h7Xo2OsOIvNO0XL9zwDP5E6Yx8BDSfhtFkXTuuUwjpQPaKTLz995t8BvKVO
+	 xdciqu1pxpbiky+QuvBdy1f6YL7IMnMgsXz+pqOIjTq0OzIrwcDqgRjU+WxJC7UZkboB3
+	 BGVVovvBVqYis3Lhui1LJlcUTL9jvuN1VS9hA73zmjjQuwaM8m3CnKOr2bkVESmDaajg8
+	 KoY4MbwI4Qw5565BCgTeqN7id+fqLdss5pynO163Adc4S4SaCZA22Spwq+BzoMePilfEE
+	 8PFAMv+9veAuJdSSM8FOgRscAS7n1BySxCyiNcoJikKb2/37N+e8UcRmHwKStUUd+0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436201;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AV+RwtCeZINVJ41sdrRaaivuVJeoLGAjxqc4jMEzy9U=;
-	b=ycfqsUetEbGRVFqmohTY+DvCXu05J9kQ/PlDod/jAyebkqvFQqUeqgUAuGFfNKegvqTU
-	 c10qlIUnVLmTSXRxMw6gWE6AHFbZPoZr1Y8H2A444r9KbI48fk8vG/Y7BMv1je+j9ruMu
-	 1yW2WjAp/MORjH2vHzhZBGZdzMFyqnO3hoAjugfGtYqymHsGmUACR9xHCWtAl/JHwO380
-	 5TALxUsODYfR81Pgkk8tjmIf2ErjEi5wFr01p1vSWhRpXN0t9e7qawC56SHY4Gn79Meoi
-	 lOI42D1BThElZbIdnsBzD/nT0QmlcoQpRFl9i5d3Y+D/n3vKd1uFtHl8MIiDDfrMEig==
+	bh=sTPe4Q0qIniDzkqhlpqTV2EpnvWvxezl0NvpoKpSOSk=;
+	b=U6I/fWgDPym/oAJHEPUkdFlpIzsZ/cbojxH6q+p6ypnE5oRgKqh/qO48PElYTSkipuzR
+	 HwUSuvjzGS8GVs2BfsaUfGdy7w/w9ym6dCiAMZF0hg6ge0e553w99qJayKLmoMqhFm329
+	 GHiF1TmIbyvBByvqdERqYo6woMjGecL7QUZkxrWxfb7hrlOzd+r3vheWJTyxxTfl+eKzG
+	 ondJ0XMTg21vN5w1RsDMHjBAJVWXv7txY3R8Pt7nehZAuAnk7/Sms9Y0nRCscNGAl+N0T
+	 JszSV1PWc9omafjcsnT8NNDRfaRIC0cNMQLmZBjOeRyk7i3qFR0kuc1LmBpb/JMIBqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEKgFrC9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWbaZAAQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5E8606A331;
-	Wed, 16 Dec 2026 15:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0110606A31D;
+	Wed, 16 Dec 2026 15:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEKgFrC9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E3F1F00936;
-	Wed, 16 Dec 2026 15:49:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWbaZAAQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A0C1F00936;
+	Wed, 16 Dec 2026 15:50:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436198;
-	bh=AV+RwtCeZINVJ41sdrRaaivuVJeoLGAjxqc4jMEzy9U=;
+	s=korg; t=1797436201;
+	bh=sTPe4Q0qIniDzkqhlpqTV2EpnvWvxezl0NvpoKpSOSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WEKgFrC9s3n13SmnDYzTExsZGM3VlnjwaO5mBQVmKwq1AhRGd8OiAk7VMZmYN/7dE
-	 T4b1s/IpxXwBge5qe8xo3096lU9aC/o2Y+rgNQrkeX2fTXanpfCLNvPbsrFN7nzFrt
-	 OFivFwD4RAgXt/a33QXmak9WTmh3rZub91nJICfs=
+	b=LWbaZAAQjjDtYzqYYF2ku22d6rbSQQV6Tc95eKJ31FwI3mIFxshI7GNGXNMyY+s+L
+	 b/f+q2v1Iu6sON1X1qOaUKsc/UG+gHlTwWGF5RZuKwixUn51239I1cqm9SjuD83q42
+	 bHWzKVojyPhovUSSEVRWRsJyuhd1Al/4XpMXM2s4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 7.3 0943/1124] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
-Date: Wed, 16 Dec 2026 15:51:24 +0100
-Message-ID: <20261216145406.431820330@linuxfoundation.org>
+	Vishal Gupta <vishal.gupta_1@philips.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>
+Subject: [PATCH 7.3 0970/1124] wifi: nxpwifi: fix race on scan_processing in nxpwifi_scan_networks()
+Date: Wed, 16 Dec 2026 15:51:51 +0100
+Message-ID: <20261216145407.097688322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,78 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sanman Pradhan <psanman@juniper.net>
+From: Vishal Gupta <vishal.gupta_1@philips.com>
 
-commit 7d30099b8b784aa9c4b6505317ebd0c45c0bf57a upstream.
+commit 5eae3863d328497d943becbbc26ecac4fe5333e6 upstream.
 
-sprd_efuse_read() reads a single four-byte block into the stack variable
-"data" and then copies the caller's full "bytes" length from it. The
-provider advertises word_size and stride of 1, so a whole-device sysfs
-read reaches the callback as a single 96-byte request, and
-__nvmem_cell_read() likewise submits cell->raw_len in one call.
+nxpwifi_scan_networks() tests adapter->scan_processing without holding
+any lock and only sets it later under nxpwifi_cmd_lock. The test and the
+set are not atomic, so two callers can both observe the flag clear and
+both start a scan.
 
-Reading the whole device (96 bytes for ums312_data) therefore copies 92
-bytes past the end of the four-byte stack variable into the caller's
-buffer. The read is reachable from the nvmem sysfs file when
-CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
-bytes. Only the first block is read, so the returned data is also
-incorrect: later blocks are never fetched.
+This is reachable because the function has two callers in different
+contexts: nxpwifi_cfg80211_scan() runs under the wiphy mutex, while
+nxpwifi_active_scan_req_for_passive_chan() runs from the driver's main
+work via nxpwifi_check_next_scan_command(), which is not serialized
+against cfg80211 ops.
 
-Read and copy one block at a time, capping each copy to the bytes left
-in the block so it cannot exceed sizeof(data), and account for an
-unaligned starting offset.
+After the last scan command completes, nxpwifi_check_next_scan_command()
+clears scan_processing and then starts the follow-up hidden SSID scan;
+a scan request from user space arriving in that window passes the unlocked
+check as well. Both scans then queue commands on scan_pending_q and share
+priv->scan_request, so one can clear scan_processing or call
+cfg80211_scan_done() while the other is still running.
 
-Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
+Move the scan_processing check under nxpwifi_cmd_lock, in the same
+critical section that sets it, so that test and set are atomic.
+
+Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-11-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/sprd-efuse.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/scan.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/drivers/nvmem/sprd-efuse.c
-+++ b/drivers/nvmem/sprd-efuse.c
-@@ -5,6 +5,7 @@
- #include <linux/delay.h>
- #include <linux/hwspinlock.h>
- #include <linux/io.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/nvmem-provider.h>
- #include <linux/of.h>
-@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context
- 	bool blk_double = efuse->data->blk_double;
- 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
- 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
-+	u8 *buf = val;
- 	u32 data;
- 	int ret;
+diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
+index 4eeba6700aa7..8ae55d5e5896 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/scan.c
++++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
+@@ -1336,12 +1336,6 @@ int nxpwifi_scan_networks(struct nxpwifi_private *priv,
+ 	u8 scan_current_chan_only;
+ 	u8 max_chan_per_scan;
  
-@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context
- 	if (ret)
- 		goto unlock;
- 
--	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
--	if (!ret) {
-+	while (bytes) {
-+		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
-+		size_t count = min(bytes, avail);
-+
-+		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
-+		if (ret)
-+			break;
-+
- 		data >>= blk_offset;
--		memcpy(val, &data, bytes);
-+		memcpy(buf, &data, count);
-+		buf += count;
-+		bytes -= count;
-+		blk_offset = 0;
+-	if (adapter->scan_processing) {
+-		nxpwifi_dbg(adapter, WARN,
+-			    "cmd: Scan already in process...\n");
+-		return -EBUSY;
+-	}
+-
+ 	if (priv->scan_block) {
+ 		nxpwifi_dbg(adapter, WARN,
+ 			    "cmd: Scan is blocked during association...\n");
+@@ -1356,6 +1350,12 @@ int nxpwifi_scan_networks(struct nxpwifi_private *priv,
  	}
  
- 	clk_disable_unprepare(efuse->clk);
+ 	spin_lock_bh(&adapter->nxpwifi_cmd_lock);
++	if (adapter->scan_processing) {
++		spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
++		nxpwifi_dbg(adapter, WARN,
++			    "cmd: Scan already in process...\n");
++		return -EBUSY;
++	}
+ 	adapter->scan_processing = true;
+ 	spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
+ 
+-- 
+2.56.1
+
 
 
