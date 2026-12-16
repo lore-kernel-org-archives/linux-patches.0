@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442682;
-	b=V1d94WaioX6jN1FPq/AGv9OQTKA0Yf0Ku5YdL+XOdoypjyEbq6vzZyJcqI1iEOUlvpCY
-	 3g3ayi1CX4q+cAsDSO2sOLE2gkG9+yMIzjNrl2inw2EU6rSwtsobXXbNjwinpDuP7L+8G
-	 xVuwh9PUd+KWBhvUNNQvFUD2oVgVPC1I46g6XYa9CmqlnXEG8bzvW8+DHmBO69qfzCc79
-	 cZU+lqq6b1geQQtJ5EzAc1C++skgM5PnBRvULzVJFLcMdgMfqihLH9Iba8bvleAuAGynw
-	 9/NZChv+AAiOqMh1xGrXce7JX3Gd53W1r6TzWQVynuQOJoW55FwMj5ROH/7f/SLs61Q==
+	t=1797442685;
+	b=EQYbM0fyfsF3gLIRUkI+1/looxXPbVVpdMGq1UQtJViMK6IzXZeQXIs2Vwz+HNF26J7m
+	 4CANa3grwjwg7Q+0CrzeardjuQi4sZe5wm0h2TTaUgWSYTM/H6y6uS9ctwkFHvvQM0I8/
+	 7Dx/Tt0/q87PPMHqJ6FAETZNIjt1h0h38izpkHXDtB7BpLegk0rtWYcrslcd930c2j/do
+	 x/euhvn0Kajp9zhLQJPLB1yz7h4CJqOiOJEO5KlEAoKrmzQ2PLaIX+P/ONM82ciKHwh57
+	 +bQmd8xStR4pq6nNiR6F7ztDw2QjUtfE73xlmwUHLZvHg7vUeBHWtrzE7JirVB2d39A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442685;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wi1FMC5V6+5nj11qor7P7jWOYbUBuNoOYDqF9pQa/7M=;
-	b=VTqsYyILhGqlDoaFewVAT1B3rClwFG70QgACzTyo00Ps2+QRlvWoTWVOnGTzWGHaJ40N
-	 4HpaLo6k5J1WxQzqNKMH1QYLJAph4TtW+gGAlppjVwCapejMxxpJXi+ih3XKAc0bWWZog
-	 WFUSDQjQPfUcgzSdmyqTKixGZ2VtdAM+dPxw/tgcmJJimsEw3oXXzqOw/eHE4oZ66FVCh
-	 dieKvPWcZMw5S7Ky9FkbVp7l8C4/4lnVwEKKK9BJe8JBtL8c56h7IJIj2MQdDzcaZoiIg
-	 PpzOQffTe3yQ3xDJY0k1g4pXNFFNw63PFKbuok2KtSEnJpmo4RsZExSvYmaQryT6+/A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xuyM6OD7TTPNo4CKXRqfMCkOgL9VQRb0qW/ZOP/dHcQ=;
+	b=ECgfrlDljQeGACMfEVqo3GyNELK7E5PbZJSV5Vghi9ZonwGSKb+bqXt8epWrIiADKTMh
+	 9klL9WlAVIe8EQ9QG5QV0/xMqoS2HQybzksVe9mtvpICgw5mpQUInXHl3TheKra7vlFgN
+	 egPS418lHpg7PNb0V5Zl2zGcERwyr838baCz+0sibsDe7XfFq+KwZkxo0c4Ly3KSyB8Wn
+	 RznodhUwZPy4nv5uBl10LcYs14MZzcKoRYbJFPeehpsRiY5a401lRb8TpY6QGaBDW15pg
+	 W7vvb8npP5ZmTZiV8ZWsjjhthKPFYpkH1ZGnleZtmI3Iqfjo1lSNRjDbCBczM7cMWyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PcxIphpb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXL1gbLd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A79606A31D;
-	Wed, 16 Dec 2026 17:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26556606A31D;
+	Wed, 16 Dec 2026 17:38:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PcxIphpb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C281F00936;
-	Wed, 16 Dec 2026 17:38:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tXL1gbLd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBC51F00936;
+	Wed, 16 Dec 2026 17:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442682;
-	bh=Wi1FMC5V6+5nj11qor7P7jWOYbUBuNoOYDqF9pQa/7M=;
+	s=korg; t=1797442685;
+	bh=xuyM6OD7TTPNo4CKXRqfMCkOgL9VQRb0qW/ZOP/dHcQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PcxIphpb7MA2VwSHUwIvuC1RZjxzOHWr2UiM2lu7BPd1qD/MfYUAUUNsJsxo70O+W
-	 lwi1Cfykfh8oD6ywsKET21mxXCKOM7U+LEoPvS2hds5aesx03++HA3SjrOnnHu7veb
-	 TnaV2fE8WYcfdxLE+TsWzfilXfYA1R69uxgokw+E=
+	b=tXL1gbLdO73vRflOX/rg5/qa2bywY373vO+Y1GRwkyVQrUbj8p1VVmK8FyLZTFwEt
+	 Fg6uKMCaNyHrPIu3y9DTlWHqaww2nyu2KQ65roveRcwfZlynCFkBqCeAf4Ta0BqGbv
+	 eGRnyFLbC6YXmVzFWYc2TAtWe87mLAmyN1Q5uCe8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zinan Zhou <zinan@mieulab.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	Martin Hodo <martin.hodo@intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Jesus Narvaez <jesus.narvaez@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 116/631] drm/meson: constrain the DW-HDMI regmap range
-Date: Wed, 16 Dec 2026 15:44:52 +0100
-Message-ID: <20261216145257.160187546@linuxfoundation.org>
+Subject: [PATCH 6.6 125/631] drm/i915/guc: Range check GuC-provided engine class and instance
+Date: Wed, 16 Dec 2026 15:45:01 +0100
+Message-ID: <20261216145257.413218087@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -62,59 +64,65 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Zinan Zhou <zinan@mieulab.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079 ]
+[ Upstream commit 8f8c07d1eeaac8e41f41b2acc86f48d7d8a8b7cd ]
 
-The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
-register. A regmap traversal can consequently read one byte past the
-directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
-from offset 0x8000 as DWC registers. On the older indirect interface, the
-address is truncated to 16 bits and aliases register zero.
+intel_guc_lookup_engine() indexes gt->engine_class[][] with a class and
+instance pair that originates from the GuC, guarded only by GEM_BUG_ON.
+That compiles out on production builds, so nothing validates either index
+at runtime.
 
-Limit the regmap to 0x7e12, the last register defined by the supported
-Synopsys HDMI controller. This also keeps register iteration below the
-Meson TOP register window at offset 0x8000.
+Range check both indices and return NULL when either is out of range.
+Callers already handle a NULL return, so no caller changes are
+needed.
 
-Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
-Assisted-by: gpt-5.6-sol
-Signed-off-by: Zinan Zhou <zinan@mieulab.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20260718090710.70534-1-zinan@mieulab.com
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
+
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Fixes: f7957e603cbc ("drm/i915/guc: Handle engine reset failure notification")
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
+Link: https://patch.msgid.link/20260908232323.1220407-5-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit 10ebb61d287d80200f637a80ca3c98c755aeb671)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-index 5565f7777529f..195728c85e7a3 100644
---- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-+++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-@@ -100,6 +100,8 @@
- #define HDMITX_DWC_ADDR_REG	0x10
- #define HDMITX_DWC_DATA_REG	0x14
- #define HDMITX_DWC_CTRL_REG	0x18
-+/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
-+#define HDMITX_DWC_MAX_REGISTER	0x7e12
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+index 9f8afffbfccb1..e61db18787945 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+@@ -4914,10 +4914,16 @@ struct intel_engine_cs *
+ intel_guc_lookup_engine(struct intel_guc *guc, u8 guc_class, u8 instance)
+ {
+ 	struct intel_gt *gt = guc_to_gt(guc);
+-	u8 engine_class = guc_class_to_engine_class(guc_class);
++	u8 engine_class;
  
- /* HHI Registers */
- #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
-@@ -578,7 +580,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
- 	.val_bits = 8,
- 	.reg_read = meson_dw_hdmi_reg_read,
- 	.reg_write = meson_dw_hdmi_reg_write,
--	.max_register = 0x10000,
-+	.max_register = HDMITX_DWC_MAX_REGISTER,
- 	.fast_io = true,
- };
+-	/* Class index is checked in class converter */
+-	GEM_BUG_ON(instance > MAX_ENGINE_INSTANCE);
++	/*
++	 * Both indices come from the GuC, so range check them here rather than
++	 * relying on the debug-only assertions in the class converter.
++	 */
++	if (guc_class > GUC_LAST_ENGINE_CLASS || instance > MAX_ENGINE_INSTANCE)
++		return NULL;
++
++	engine_class = guc_class_to_engine_class(guc_class);
  
+ 	return gt->engine_class[engine_class][instance];
+ }
 -- 
 2.53.0
 
