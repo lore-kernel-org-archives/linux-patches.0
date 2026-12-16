@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438394;
-	b=z0zbq/GchBZNC1S7IA1hpFBm7BLNoXwoFhpP4zG3Y6mdFE/ahsT2sXgd6GVydyZfGe+0
-	 cPQy/ZCg52oSCGlh/OwtXK7+rdmqoGhBoGzCbkjGdYFT9ORmh+8+fJVd5dyjwp+nPq9s2
-	 NLKE4Qk7a8EvHG5C6f+wBEbflmM8pTj9y6FnDBd3AGkoiS4VbfhjxujgcBY0+AQpMyh/9
-	 +9C58fFb/KfN8/V92HDC1+FofbcFdbwur7yUzodIh/+g8wuo14FPEVNghBMWLuyzf6ljI
-	 D5O4FepNYQCCi5g29Q5SbCyXzKUhmAdrRJqa47TfUrm+E0in66CyDlADNa7p/7gQ4TA==
+	t=1797438396;
+	b=A8QgcRtjoUeuE0FFkKCh2GzLK/eFyabzykcebrucSBeXuOdOCwZZF+3bWb+gQdjhntR8
+	 G0QPnCWMFMu1+OGE5BzshT47HSNHpveHHMjogHb8zbWVzFpXdhM0+k+aqMnTWsvL0ECaf
+	 UbGTVE8AOwg9Xk51ow5dgb7Ss7EKXmOlyjvJ6iWlsjk6noKTiAJIfUKJQncdYObAuJ/cK
+	 +PlvtJEV5IjlVVgJ10GPlozP93iy5n5uW7Q0E/tLvfSyS4MZCNxoxczQcvm1v4JFh0k0K
+	 twR8JsaA7kWm0bi11qWhfjScVCVW5PmphP8QB2GPIfQjIbkB2ZhpoJtHa4CdczKYy0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438394;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438396;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qDuECZHmC8Up81N8VkjF22mkYl6YrnC7t9of9ilZ8bA=;
-	b=vR1HWxZ20qypa8fa9mEPib4dFpDBwXeW25sbgzhNHxspwZeaoMfnouNtNJ1layWvewuK
-	 EBitkrN4SoAeHDwm6d3CPB/ZAg7inBE6tMEaRFQChoJFCfHrIGHIvb9gvWN1XDS4pohLZ
-	 CLeqZp0+/j11N4WMkjhbPNJUHNkvOyGuXQ7j4dMcDjzMCgIc2rqpCgPz8fC8cWVVDlPXy
-	 YJFVvB5KSfDz+M+uxBDuizi5Wa3U1/GWkFlyJs2t7dMdnFFtzSunDewXmLlgn8pMIXnlW
-	 k66uM8xiR9ndkFiR27IDx8S7zNhCq9TvTSgwpUgQb3SkOZUDtcq8MgzkRcU07E2XOOg==
+	bh=TYrGgDt8y8aSPbNPywMJQhk5vWLlUppZIfX8czn68V8=;
+	b=lluCSs4wXaCDtfJRfqOXUTyRn0Z4YYtjrG1qMpntsrvkTKu9+1KJ19vlnjkDWNzJowSD
+	 usqdl2MbzTZQ8w1LqDTUB0HYWu1rU2k8nrGK/xq+LrIs/dNccJnZxSVaUkWrtBCSNdB2C
+	 j/Qvtd033TdHDouI1I3JJX18eDjZZJPsI1wYC9YVOmFEgWFN61mE0SVnan2vubEy5Blld
+	 61ieSI95iW6iIzzEKormqbkXds8Gmf0e7xrEayDi3u90vGovqXCSaW/rNWmBlMifq1uyi
+	 9bV1vRAvE9ii4YFcAO7cn3MjoWOmdepdBhhHzGLWt3KLxxBJafC5sGrmYwPI2UHgyEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weBbJDIR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SReW+mKh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D55606A320;
-	Wed, 16 Dec 2026 16:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3440606A32E;
+	Wed, 16 Dec 2026 16:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weBbJDIR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728911F01562;
-	Wed, 16 Dec 2026 16:26:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SReW+mKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360BE1F00936;
+	Wed, 16 Dec 2026 16:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438394;
-	bh=qDuECZHmC8Up81N8VkjF22mkYl6YrnC7t9of9ilZ8bA=;
+	s=korg; t=1797438396;
+	bh=TYrGgDt8y8aSPbNPywMJQhk5vWLlUppZIfX8czn68V8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=weBbJDIRoN/vZByjyfLPzkyC2Mk0fAx8neYBwm+VOBgogo6S/G8mCoDoLbAu+Vyz4
-	 ol/vvPCTvxrjBbay2p6IuFDM2wewPIg9udp7lV3yAgxOrKlxaK+1DpqsmUal269MwK
-	 xfnmkLOml5eh4Su/F9z1/YbDJRFsYGc96THoIsJM=
+	b=SReW+mKheMLprDcPhHn5WgHOb/avEiZt+q1y6ZkzSCeBZSY9GRw9xZa7AAgJHahPa
+	 2uU6e6Web2npTAd/fxuQxUwqHFr87xobHvSbPAv8oB/RK2bgxgkWlNOX47+XhJTubt
+	 2MV1BOtsmvINS4CwoJf1felEc0nZ07/n0FQ9PUdk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 327/986] tcp: clamp RTT samples in tcp_rtt_estimator()
-Date: Wed, 16 Dec 2026 15:43:06 +0100
-Message-ID: <20261216145337.156433443@linuxfoundation.org>
+Subject: [PATCH 6.18 328/986] tcp: reject RTT samples from TSecr above 120 s
+Date: Wed, 16 Dec 2026 15:43:07 +0100
+Message-ID: <20261216145337.178867242@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,81 +71,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit fa472d53d9b7aaff384d25f4ca86540d63815113 ]
+[ Upstream commit 1b91d9c09aa703d19995412ad41f23b8886bc608 ]
 
-tcp_rtt_estimator() keeps its state in u32 fields, in microseconds.
-srtt_us holds 8 times the smoothed RTT, so it wraps at an RTT of
-536.9 s. Samples can be larger than that:
+tcp_rtt_tsopt_us() returns the timestamp clock minus TSecr as an RTT
+sample, and accepts up to 2,147 s. If TSecr echoes an old timestamp,
+the sample is the age of that timestamp, not an RTT.
 
-- For an ACK of retransmitted data, the sample is the timestamp clock
-  minus TSecr, and tcp_rtt_tsopt_us() accepts a sample of up to 2,147 s.
+tcp_ack_update_rtt() takes this sample for an ACK of retransmitted data.
+tcp_rtt_estimator() clamps it to 120 s. The congestion control gets the
+sample unclamped, in rs->rtt_us.
 
-- For a SACK of a segment that was never retransmitted, the sample is
-  the age of that segment.
+tcp_rcv_rtt_measure_ts() takes the same sample for the RTT estimate of
+the receive side.
 
-Samples from TSecr could wrap these fields when they still held jiffies.
-The age of a segment can wrap them since commit 740b0f1841f6 ("tcp:
-switch rtt estimations to usec resolution"), which took the wrap of the
-smoothed RTT from 2^29 jiffies to 2^29 us.
+The fix used here is to reject a sample from TSecr above 120 s, for both
+callers of tcp_rtt_tsopt_us().
 
-The fix used here is to clamp each sample to 120 s, the largest possible
-RTO, in tcp_rtt_estimator(), where the samples of all sources meet.
+An ACK of retransmitted data whose TSecr is more than 120 s old now
+gives no RTT sample. So it no longer resets the backoff, as on a
+connection without timestamps.
 
-The smoothed RTT now saturates at 120 s. A path with a larger real RTT
-sees that in TCP_INFO, in the pacing rate and in the metrics cache. BPF
-programs on the RTT callback get the clamped sample too.
-
-Found by code inspection (Eric Dumazet), and confirmed with LLM
-generated reproducers on an unmodified kernel. Fixed by LLM, and
-tested with the reproducers and existing kernel selftests.
+Found by LLM code inspection, and confirmed with LLM generated
+reproducers on an unmodified kernel. Fixed by LLM, and tested with
+the reproducers and existing kernel selftests.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 740b0f1841f6 ("tcp: switch rtt estimations to usec resolution")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118155144.18393-3-mason@kernel.org
+Link: https://patch.msgid.link/20261118155144.18393-4-mason@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 7 +++++++
- net/ipv4/tcp_input.c | 5 ++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_input.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index ad7637341e17b..4085e28f4273b 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -164,6 +164,13 @@ static_assert((1 << ATO_BITS) > TCP_DELACK_MAX);
- 
- #define TCP_TIMEOUT_MIN_US (2*USEC_PER_MSEC) /* Min TCP timeout in microsecs */
- 
-+/* Max RTT sample for tcp_rtt_estimator(). srtt_us holds 8 times the RTT, and
-+ * mdev_us and rttvar_us up to 4 times its deviation, all in u32, like the sum
-+ * in __tcp_set_rto(). A larger sample could not raise the RTO, which
-+ * TCP_RTO_MAX bounds.
-+ */
-+#define TCP_RTT_MAX_US	(TCP_RTO_MAX_SEC * USEC_PER_SEC)
-+
- #define TCP_TIMEOUT_INIT ((unsigned)(1*HZ))	/* RFC6298 2.1 initial RTO value	*/
- #define TCP_TIMEOUT_FALLBACK ((unsigned)(3*HZ))	/* RFC 1122 initial RTO value, now
- 						 * used as a fallback RTO for the
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 985dc2f4c0ce5..8167735b255a7 100644
+index 8167735b255a7..f143ea3b8a826 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -1056,8 +1056,11 @@ static void tcp_event_data_recv(struct sock *sk, struct sk_buff *skb)
- static void tcp_rtt_estimator(struct sock *sk, long mrtt_us)
- {
- 	struct tcp_sock *tp = tcp_sk(sk);
--	long m = mrtt_us; /* RTT */
- 	u32 srtt = tp->srtt_us;
-+	long m; /* RTT */
-+
-+	mrtt_us = min(mrtt_us, TCP_RTT_MAX_US);
-+	m = mrtt_us;
+@@ -875,15 +875,16 @@ static inline void tcp_rcv_rtt_measure(struct tcp_sock *tp)
+ 	tp->rcv_rtt_est.time = tp->tcp_mstamp;
+ }
  
- 	/*	The following amusing code comes from Jacobson's
- 	 *	article in SIGCOMM '88.  Note that rtt and mdev
++/* A sample from TSecr above TCP_RTT_MAX_US is bogus, not large. */
+ static s32 tcp_rtt_tsopt_us(const struct tcp_sock *tp, u32 min_delta)
+ {
+ 	u32 delta, delta_us;
+ 
+ 	delta = tcp_time_stamp_ts(tp) - tp->rx_opt.rcv_tsecr;
+ 	if (tp->tcp_usec_ts)
+-		return delta;
++		return delta <= TCP_RTT_MAX_US ? delta : -1;
+ 
+-	if (likely(delta < INT_MAX / (USEC_PER_SEC / TCP_TS_HZ))) {
++	if (likely(delta <= TCP_RTT_MAX_US / (USEC_PER_SEC / TCP_TS_HZ))) {
+ 		if (!delta)
+ 			delta = min_delta;
+ 		delta_us = delta * (USEC_PER_SEC / TCP_TS_HZ);
 -- 
 2.53.0
 
