@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438291;
-	b=5At2tnj1c8q3p4GtxS/RZOEeMGCm/+nM2STfcZVfxY1LLnY7pcYQ+jHiUhb4yyjaF26M
-	 08jjUMXS0QDFkUdYt29txXBNQbCi6glHW5s/0yEXMQ51e1zFh9CdxceiTsBCWxm1QJhhK
-	 JHfFTK8QHElLT7KA7DLSUN1Ggd2dtaOOxXs6JTeT6TMzHTlAlXD5ZMM5e5AxtXvvcldjh
-	 vOIyfXQm4P4zJw5QdwlMd29YlaabOTGufxw2sdYVmSc8RYnsjXbFRKmHGNkhqfak3qzYL
-	 7OFqbJUhfyY1W4PyUessxDIR/iddAUOylIgXMMegulJ/uuOVeu/Sq8Vmk8VVYDUj2ug==
+	t=1797438294;
+	b=0aXHzleczNjW8v9cJSjR+Qh0oLEuOZQyD6xe9gedGcO6R2WqzsufRRyT90F+ptMWno2H
+	 a4etm3+LTenfq1Siwi3rwl69nIIJ84vygK381CHvCp+Hvpz1dJu1+wpKW9XxwjxubV5dN
+	 JOe/2vI/9WnIFLfKcTxSp8RvpAa21h87mNao7LMtpIQuSVDRn8hvqldwJRRGabsvZQUTd
+	 /XX8OMmVtAfqtYgOQW3GoGSiizr/5gs4hoB3rw2Qz1Z2nWDT7EJsa37P7DXW8USrXvWh1
+	 qAZAVRVHXFr/qftQIHGF0OTh2Lw3CJVJ1s5/cC/DFjHKE3KHRYGnS0VHk2aPF+qXs4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qHrY1lpheVFPN+TuoQSjWUX8j0Y01gehAuot+a0d0A4=;
-	b=P8ftOZY3VTiTXs4uUJUoeIj1DWuuTjUbBiuK49d2AV4LMC8zcUdPHtnfJ4JufZ6iIpjb
-	 aMPY2YO963gwBx1RsL3BrWCWCZ43oOEkPkAIX+l1ooiV4IxQMXad+KQVS/qasnZ8v5OLW
-	 EW0vbIYOD3JwIt7VdegXKvucVh7ftu+0X2NvlutBxPylmCvk8AcE9LW2rfuotw0M47vlf
-	 UYKBQphg2J809iywUVXny7RbkuU6PaHIf13rR3i4s83sWN4PONPXIjqRqfXjOzgLCJTqR
-	 VT2l037qfL4m9e26Lqt2qrkNbuthKSrevkG1uawfcpFLQjM/GqisvHvDdUcBo060M9g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=S00WJy9k1Q9mHg/db+g+2w/uUnORp20E/JeXKbxP8QY=;
+	b=MZPJDHcEiRKErhYKSLPusldhPuL3F3Q7AA05RDbnjQjBIXJ0LryCH1fTtG1Kdcgad1SI
+	 3mxSEIzUCdzw8ty9pWQ57NN3Gk4rMig1E4zCzfSdVS1TqDee2ijNUKYwq1ac7aK0AjOXY
+	 IKPcwMQiqSiCtkHynYXvErerr/zAX63GBfcA/v1QI+7hgK+v21eoQU6DcVcsngdKZbbSR
+	 287H5UeijCvmhAUuQkOUlNwdK1JkPSn7JmKoluBTrg3lQacWqyi9LqCy9F01wq3Udi7OG
+	 U+81/YC8TFo+iCWmhwmZbi+JPJAo54q+Wbfq8PlOTpwI2UFrgATj1VDpLSY9Bz72YXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fpy2reOV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOs3QVhE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CAC606A31D;
-	Wed, 16 Dec 2026 16:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25808606A31D;
+	Wed, 16 Dec 2026 16:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fpy2reOV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721FA1F00936;
-	Wed, 16 Dec 2026 16:24:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOs3QVhE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661701F00936;
+	Wed, 16 Dec 2026 16:24:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438291;
-	bh=qHrY1lpheVFPN+TuoQSjWUX8j0Y01gehAuot+a0d0A4=;
+	s=korg; t=1797438294;
+	bh=S00WJy9k1Q9mHg/db+g+2w/uUnORp20E/JeXKbxP8QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpy2reOVPkpJPrsXZQnc/n7MTqZAiUt7guVggaW3BBaeeskcqZWgkCevykiUjAU1m
-	 VDH6Fble4R8md2AehwOHaEMbxUxqNy6MAkPeEXTYCg6EpGt0iB7LbWBFf1ZX1MhFKD
-	 RlWuOufeIxrx9s2zymI+ySfkJnNCawQ5rtam62jI=
+	b=nOs3QVhEDz8X3KMemSF+1Ul3wAhr7m1gRELOWkO6nRsuibZ3+WMHjhynWBmA8Ko40
+	 R0vjEXY9/SafmCS46/hFnZYDEeAP1xN8k2wPhmdyyk4h9wLDXfEw6tDn1ZWISpnKFL
+	 D81ZSzvwkSUDnbHUmVwLzNlQnDMNHEXj74M71Kxc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jens=20Emil=20Schulz=20=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>,
-	Colin Foster <colin.foster@in-advantage.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 290/986] pinctrl: ocelot: do not use the chained irqchip behind a sleeping bus
-Date: Wed, 16 Dec 2026 15:42:29 +0100
-Message-ID: <20261216145336.285516102@linuxfoundation.org>
+Subject: [PATCH 6.18 291/986] regulator: axp20x: AXP313A: set ramp_delay
+Date: Wed, 16 Dec 2026 15:42:30 +0100
+Message-ID: <20261216145336.307754995@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,80 +63,64 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+From: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-[ Upstream commit 5cf0969621bc014b5305e6ff8b7e28f20060c3e8 ]
+[ Upstream commit 29219e5254abb48aa98feb1b5d7e7002bc917cec ]
 
-Since the driver can use a regmap on a bus that can sleep, as for
-VSC7512 attached over SPI, it still registers the gpiochip as not
-sleeping and adds the chained irqchip when the node has an interrupt.
-The chained handler and the irq_chip callbacks run in atomic context and
-access the registers through that regmap, and consumers may use the
-lines of a gpiochip that is not marked as sleeping from atomic context.
+The AXP313A DCDC outputs need time to reach a new voltage, but the
+driver reports no ramp delay. cpufreq thus raises the CPU clock before
+the higher voltage is reached, which causes oopses and hangs within
+minutes of DVFS activity on H616 boards like the Orange Pi Zero3.
 
-Mark the gpiochip as sleeping when the regmap can sleep, and do not
-register the chained irqchip in that case.
+The datasheet doesn't specify the slew rate. The vendor device trees
+wait 25 us per 10 mV step, so set a ramp delay of 400 uV/us for all
+three DCDCs.
 
-The issue was found by code inspection and reproduced on a lan9668
-board (pcb8385) with a lan9645x attached over SPI, whose pinctrl node
-has an interrupt, by requesting an edge interrupt on one of its GPIOs
-through the GPIO character device:
-
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 128, non_block: 0, pid: 420, name: gpiomon
-  preempt_count: 1, expected: 0
-  locks held by gpiomon/420: 3, last CPU#0:
-   #0: 84463cd0 (&gdev->srcu){.+.+}-{0:0}, at: lineinfo_get+0x13f/0x140
-   #1: 838bbd30 (request_class){+.+.}-{4:4}, at: __setup_irq+0xe8/0x5c0
-   #2: 838bbc70 (lock_class){-...}-{2:2}, at: __setup_irq+0x104/0x5c0
-  ...
-  Call trace:
-  ...
-   mutex_lock_nested from regmap_update_bits_base+0x1c/0x80
-   regmap_update_bits_base from ocelot_irq_unmask+0x42/0x80
-   ocelot_irq_unmask from irq_enable+0x1e/0x80
-   irq_enable from irq_startup+0x64/0xc0
-   irq_startup from __setup_irq+0x38c/0x5c0
-   __setup_irq from request_threaded_irq+0x86/0x140
-   request_threaded_irq from edge_detector_setup+0x1d8/0x240
-   edge_detector_setup from linereq_create+0x3e2/0x540
-   linereq_create from gpio_ioctl+0xa4/0x240
-
-With the fix the lan9645x gpiochip is registered as sleeping and
-without the chained irqchip, the request fails with -ENXIO instead and
-without lockdep reports.
-
-Fixes: 181f604b33cd ("pinctrl: ocelot: add ability to be used in a non-mmio configuration")
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-Reviewed-by: Colin Foster <colin.foster@in-advantage.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Fixes: 60fd7eb89670 ("regulator: axp20x: Add support for AXP313a variant")
+Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Acked-by: Chen-Yu Tsai <wens@kernel.org>
+Link: https://patch.msgid.link/20261115150758.16650-1-jernej.skrabec@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-ocelot.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/regulator/axp20x-regulator.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-ocelot.c b/drivers/pinctrl/pinctrl-ocelot.c
-index 22ff2330ac534..063f767e95a5d 100644
---- a/drivers/pinctrl/pinctrl-ocelot.c
-+++ b/drivers/pinctrl/pinctrl-ocelot.c
-@@ -2189,8 +2189,9 @@ static int ocelot_gpiochip_register(struct platform_device *pdev,
- 	gc->parent = &pdev->dev;
- 	gc->base = -1;
- 	gc->label = "ocelot-gpio";
-+	gc->can_sleep = regmap_might_sleep(info->map);
+diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
+index da891415efc0b..f6c3f5e77f7ca 100644
+--- a/drivers/regulator/axp20x-regulator.c
++++ b/drivers/regulator/axp20x-regulator.c
+@@ -744,18 +744,18 @@ static const struct linear_range axp313a_dcdc3_ranges[] = {
+ };
  
--	irq = platform_get_irq_optional(pdev, 0);
-+	irq = gc->can_sleep ? 0 : platform_get_irq_optional(pdev, 0);
- 	if (irq > 0) {
- 		girq = &gc->irq;
- 		gpio_irq_chip_set_chip(girq, &ocelot_irqchip);
+ static const struct regulator_desc axp313a_regulators[] = {
+-	AXP_DESC_RANGES(AXP313A, DCDC1, "dcdc1", "vin1",
++	AXP_DESC_RANGES_DELAY(AXP313A, DCDC1, "dcdc1", "vin1",
+ 			axp313a_dcdc1_ranges, AXP313A_DCDC1_NUM_VOLTAGES,
+ 			AXP313A_DCDC1_CONTROL, AXP313A_DCDC_V_OUT_MASK,
+-			AXP313A_OUTPUT_CONTROL, BIT(0)),
+-	AXP_DESC_RANGES(AXP313A, DCDC2, "dcdc2", "vin2",
++			AXP313A_OUTPUT_CONTROL, BIT(0), 400),
++	AXP_DESC_RANGES_DELAY(AXP313A, DCDC2, "dcdc2", "vin2",
+ 			axp313a_dcdc2_ranges, AXP313A_DCDC23_NUM_VOLTAGES,
+ 			AXP313A_DCDC2_CONTROL, AXP313A_DCDC_V_OUT_MASK,
+-			AXP313A_OUTPUT_CONTROL, BIT(1)),
+-	AXP_DESC_RANGES(AXP313A, DCDC3, "dcdc3", "vin3",
++			AXP313A_OUTPUT_CONTROL, BIT(1), 400),
++	AXP_DESC_RANGES_DELAY(AXP313A, DCDC3, "dcdc3", "vin3",
+ 			axp313a_dcdc3_ranges, AXP313A_DCDC23_NUM_VOLTAGES,
+ 			AXP313A_DCDC3_CONTROL, AXP313A_DCDC_V_OUT_MASK,
+-			AXP313A_OUTPUT_CONTROL, BIT(2)),
++			AXP313A_OUTPUT_CONTROL, BIT(2), 400),
+ 	AXP_DESC(AXP313A, ALDO1, "aldo1", "vin1", 500, 3500, 100,
+ 		 AXP313A_ALDO1_CONTROL, AXP313A_LDO_V_OUT_MASK,
+ 		 AXP313A_OUTPUT_CONTROL, BIT(3)),
 -- 
 2.53.0
 
