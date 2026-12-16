@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441533;
-	b=DlMigSs704+SS7v9HUp2jbAXAMJfb6cT+dpC13GamXMPwjTyLk7wgMq97dvcRfnY0oLa
-	 DpP3Ebwl/Le81wCTPHkQSBA9ADKkOYAAQvRrcDtmXDzzaVDZVmH6/FCEUrcTTtnIoNd0A
-	 rhlZavdOUbW58gVBB8JE1x+EnviRyH+hBSuqQdLwY1mghytwYcI6lPyIbJTlsjqvpKamb
-	 WTmOy6Q0/iSJ8LkTwypl6M/FPBRwu8X/WGf6s6BLqBCH+888pgS3lGwI0cxcs32fImdFn
-	 5CxsXy4F3zQ9hx/+CDFlwHSYqjtyV7WeM5rrbSBXWLemPwumrrzpjH6G66nWezyUcWQ==
+	t=1797441536;
+	b=Yuvdj6VyMA7cpH5lO2FgZkwvuK6iJSvs1FuCsu6kQ9csuCHxBe6e9MoxoJmEQrv/Ox9g
+	 t4NiW4L2WI32hWnw0FigoJIwQ2eIIP2JW5FOoZmb9n8bm+MMXf6zFzFKTG/JdyE4TanTb
+	 HkqZSqBLgQ3fYKgL7CJgNJETNtcNUrz3ATCLSww0qB7rtuW9P7bnfioXr19PaSIMBlWah
+	 xWsmnpYilzLBJRrA+ulD7z0x+1Qnwa8vbhNWdpg+P7UuLZOxijirholQKuRM+kTgEOJ7e
+	 ZHurFxiWm81iRw+o5ZoZKh6AARqdrG97BaoMlDg+4MJBfFK4WncMaFurAuA/g73t6CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j9hvX0ccu6AIHNRq+T8NpKlniFfNdVsbV2iFu7hly54=;
-	b=2otpq/pR6hhnwjDtXvBSwlACCBrprPO6v0YyUHNe5cjXx/BUT9vsBUIbXT9fQyR9WQHX
-	 2cXWw6c0PNmQ28FEntAXppw3+Tg/8o9Q2RsuukWsKN6tdY+QEiXQwQZXWMQT2t+mR0qaK
-	 GKHNPWJQ0NERQQCOqAC4pIewx6owxcdcwJE3ANmNwkYzr2pXPYXLrXhUWv/xJH5PUteGC
-	 CHkpCRUmQPMrxNfJSWM+9GErrsaMrePxaPAPE7F9cB3vyNLKxRhTAR/znnYwnnFwRq5Te
-	 TGTefg2VxB4cF0n5r2DfLooqIvM71JCes2UDjH+GU6FJzA0SwbVNZTmY4JWuv6P7gBA==
+	bh=HtCh5e9YHzNIbZ9h6sQrx/GyjiZIUxqRbQBt6sAI6xI=;
+	b=cCMY9tLBXzFGJfVyDeU5GqyKNu7tD4BAfay3a4CDe8T7IY/lVxFvPbAo0S7KzI1nbAVg
+	 Jrsc2HSqHy/5oRxCUqd5QrjUPFl3BeOQdbC5D+fCzKfWhW1i/7WhAoTt37Rm9BMj/7x39
+	 Ke8BsOQSh1mKFS0tGzd7NYZqk+9P8qk4BME8/8crQRmamyFKFIBf4fSZPn3kC4V5c9ZqX
+	 +DK2BJzGZOMrE1rYUx0URmu8QzT9DSqfXisx5Agp047vmnJ861LWDRmfLCDUUdCss+B5n
+	 PzUTU4jzgY0xOVnRNTYgOZ5yqDpP7tzREACr2aiNnIfjVsK24azk4UxTUdXcGDXZatg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1sbogHxi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ll51aEj9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFF5606A31D;
-	Wed, 16 Dec 2026 17:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01234606A31D;
+	Wed, 16 Dec 2026 17:18:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1sbogHxi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878091F01562;
-	Wed, 16 Dec 2026 17:18:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ll51aEj9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564021F00936;
+	Wed, 16 Dec 2026 17:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441533;
-	bh=j9hvX0ccu6AIHNRq+T8NpKlniFfNdVsbV2iFu7hly54=;
+	s=korg; t=1797441535;
+	bh=HtCh5e9YHzNIbZ9h6sQrx/GyjiZIUxqRbQBt6sAI6xI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1sbogHxiO54+CMPUpoKLM/hvvksszg93VNnVQpJ/z+SLGbDqz6N3Y2pWMB8gXAbwC
-	 7RCyxslmLbTETFzJDDU31OD1zx3E29J3h+/LwaT1tR6HAIEx4IDeEI1KOX4Ok8A9+i
-	 G98rAL3HZw27JvsG/E9lo+5V9X2/rE9HfpQQ+790=
+	b=Ll51aEj9lDxrnhc6zjL4vR+rnx39sqJ/aZ0Qy+XHkZ+6c09S2cMYyEq1TgvJzY92D
+	 U44F+yy+WJo9eGFL2BH4c+2RY1zvKY4t9gPJE7y1RWiXHSSXj/1qmBjRFVOjuEm7qy
+	 jL1GtmeAtebvKRj3LtV8gEVUneRmiJZoLRPq22iw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Simon Mikuda <simon.mikuda@streamunlimited.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 457/747] Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
-Date: Wed, 16 Dec 2026 15:48:47 +0100
-Message-ID: <20261216145318.441505946@linuxfoundation.org>
+Subject: [PATCH 6.12 458/747] Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load length
+Date: Wed, 16 Dec 2026 15:48:48 +0100
+Message-ID: <20261216145318.465106948@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,56 +70,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 28c476588666636008cf27af4f6a3df2c3b9cff5 ]
+[ Upstream commit 59d19fc7ecedc1156af8f27e428c16076b20977b ]
 
-hci_le_big_terminate() keeps a PA sync while another connection with
-HCI_CONN_PA_SYNC has the same BIG. The PA syncs a scan makes to read each
-BASE all have the same unset BIG, so one closed while another is open is
-never terminated:
+The length in an ISO data packet header has 14 bits and 2 RFU bits, but
+h4_recv_skb() reads all 16. Some controllers, for example an NXP one,
+set the RFU bits in the first ISO packets after a BIG sync, so the
+packet is rejected and the rest of the receive buffer is lost. If that
+holds the Command Complete of the second LE Setup ISO Data Path, the
+second BIS never gets ready and its channel stays silent.
 
-    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
-    > LE Periodic Advertising Sync Established  Sync handle: 40
-    < LE Periodic Advertising Create Sync  5C:B4:7E:26:20:81
-    > LE Periodic Advertising Sync Established  Sync handle: 41
-      (both sync sockets closed)
-    < LE Periodic Advertising Terminate Sync  Sync handle: 0x0029
+First bytes of such packets, handle 148 and 149 with length 108:
 
-A later join to the first broadcaster then fails and the BIG sync never
-starts:
+    94 60 6c c0  (handle 148, PB 10 and TS 1, length 108, RFU bits 11)
+    95 e0 6c 80  (handle 149, PB 10, TS 1 and RFU 1, length 108,
+                  RFU bits 10)
 
-    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
-    > Command Status  ACL Connection Already Exists (0x0b)
+Kernel log of a failing join:
 
-    bluetoothd: iso_do_big_sync() bt_io_bcast_accept: bind: File
-    descriptor in bad state (77)
+    Bluetooth: hci0: Frame reassembly failed (-90)
+    Bluetooth: hci0: Frame reassembly failed (-90)
+    Bluetooth: hci0: command tx timeout
 
-Count only the connections of the same BIG that have the same sync handle.
+Steps to reproduce:
+1. Start a broadcast with two BISes on another device.
+2. Join it with such a controller on H:4. Often there is no sound or
+   only the left channel.
 
-Fixes: fcb89f120376 ("Bluetooth: ISO: Fix bcast listener cleanup")
+Fixes: ef564119ba83 ("Bluetooth: hci_h4: Add support for ISO packets")
 Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Folded find_pa_sync() matching logic into the existing find_bis() callback. ]
+[ sashal: Applied the change to both copies of h4_recv_buf() because the shared Bluetooth core implementation is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_conn.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/bluetooth/h4_recv.h | 5 +++++
+ drivers/bluetooth/hci_h4.c  | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index cd740a35202c7..be814985acd9f 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -859,8 +859,9 @@ static void find_bis(struct hci_conn *conn, void *data)
- {
- 	struct iso_list_data *d = data;
+diff --git a/drivers/bluetooth/h4_recv.h b/drivers/bluetooth/h4_recv.h
+index 28cf2d8c2d48e..674b12054f622 100644
+--- a/drivers/bluetooth/h4_recv.h
++++ b/drivers/bluetooth/h4_recv.h
+@@ -124,6 +124,11 @@ static inline struct sk_buff *h4_recv_buf(struct hci_dev *hdev,
+ 				/* Double octet variable length */
+ 				dlen = get_unaligned_le16(skb->data +
+ 							  (&pkts[i])->loff);
++
++				/* The top two bits of the ISO length are RFU */
++				if (hci_skb_pkt_type(skb) == HCI_ISODATA_PKT)
++					dlen &= 0x3fff;
++
+ 				hci_skb_expect(skb) += dlen;
  
--	/* Ignore if BIG doesn't match */
--	if (d->big != conn->iso_qos.bcast.big)
-+	/* Ignore if BIG or PA sync doesn't match */
-+	if (d->big != conn->iso_qos.bcast.big ||
-+	    (conn->type == PA_LINK && d->sync_handle != conn->sync_handle))
- 		return;
+ 				if (skb_tailroom(skb) < dlen) {
+diff --git a/drivers/bluetooth/hci_h4.c b/drivers/bluetooth/hci_h4.c
+index 9070e31a68bfd..de689ed62679b 100644
+--- a/drivers/bluetooth/hci_h4.c
++++ b/drivers/bluetooth/hci_h4.c
+@@ -238,6 +238,11 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
+ 				/* Double octet variable length */
+ 				dlen = get_unaligned_le16(skb->data +
+ 							  (&pkts[i])->loff);
++
++				/* The top two bits of the ISO length are RFU */
++				if (hci_skb_pkt_type(skb) == HCI_ISODATA_PKT)
++					dlen &= 0x3fff;
++
+ 				hci_skb_expect(skb) += dlen;
  
- 	d->count++;
+ 				if (skb_tailroom(skb) < dlen) {
 -- 
 2.53.0
 
