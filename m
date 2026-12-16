@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443834;
-	b=ks+cRiq/3bJMcqwJxpCig4nLPEPsuoxBf5AsHN/hZpanffaPZfWkkguUeXXmPbGIH+m6
-	 mzcGmhODYmrz0A3C9+9yKYSvQ1uAe0k4x3kk8jER12K/kEs66LEtd00rlalBp8EX+Qo1M
-	 G40pkFQLWHZwx7ZupFL+0lyNQJzwrBWNOr0GG66TkEH8Icm8Gr2JdqTBUijzzg1MCwEoP
-	 WcHOvQhzrC17xQyWDeMN04XwvnYG/o8b7epFAKFebdKRpcMVoGbc907JWpCyKbFvTwMOo
-	 mqhSQ0I6RoTFdnJ3zbzowTbfijToV3LwkwUJn2BzkuTfMtSkucSsAPXRQsc6JbNvT8w==
+	t=1797443837;
+	b=a6s+ctOMvZ5JNvbxNIj9Ln1z3rE+r+tRRM4c9bIwM5TtObgaQ+hb/Nwhn0iVA3rdyXcm
+	 PGRHRJPYsgLPlrbfhCs8qEFGZyLf+LCdr+H4o3AfJnPj7mq63dYeB4RFvKhl36teaFAJ9
+	 1fS7lD+RT0tQIsS0f0YtlHu0ow3iGSDQbnFZuLYU3l6BSDiP8GUqCSY7NwoKLhBYRqu9b
+	 AY7Kl7SYA+X4riks62mRrSZXEpVnFg0SzShutgFV2c7ZBnv/X1mRXqURSO8hpy+QHKL9p
+	 m6r6yrmOXAEfF5bc1rcBRVxaD8/gSaxOnHr25UUjXbEddcgdjoTLROBb1tFkO9ncJhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443837;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1vHGCb8nQSwJ0J9ZtAep3FAhSlVP8D+DqPhOm/Q9YGU=;
-	b=S1AZSCR1NOtIi56aPRogZKEv3u/14G0+e9Y4U2buAy+g5QLrHjNGYSB/YWDnhfuZeIxN
-	 B8yRm8hZPPSYf9KcfJQ3PEniApFSll/0DA7LKwV70hj77wcoFMWehROB5hrV7eRhmRgyC
-	 /cjZGCtEHbda/D0WTVic8+WYxgE50wlbjLgFXwqJKIp+BxHX/IkYJyecOEnm2RCCMhyK7
-	 24ktMw8kfkPPa811egRKgUET9XTR+JtNb5pdy2XQj7mP2Dy2UBGDJFJGTayY5JYlu22+k
-	 YOFqMk79KOp03k/X+3bLpRDdIuYTYdYpWLH17H7w1N7dP1WGx4OIIAhQOG6EH9YdlNw==
+	bh=/fbPyfzEIlbOa/DmrvseUxlS3eoerzlR9Uk6nsTLiME=;
+	b=N6Qpwk3mjQlaBCpxpArr73v1i9OUp0TNzLZoOW6768iwqmZQxRGgHFUGqUVSbtnlDOrG
+	 b8zmXIqm65g8XnadHSQA6vBV3Z9uIz9EI/+sx+83plE+fyUHtAdGhesnKmDDHNS0heQpY
+	 Sn6eCP8KhF/FVeU4dm3GJ9Z1kbQUK7oSXpgNGlovICNYRcT75eq1ghsjLwgaooOHM8Fai
+	 aEqhOPMFF4O+5bFI23ehvQOUlqoBUuPecaE4rKrP09NaG9g13KtGEXk7Pkx5xhc6nvsXG
+	 zcMymTKA02TvZxmOKfsYGUrHTrOOv934gOPSMoSzZjvcfdDHvPTRk+gHhHqWViYuLXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6efro+i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bh/X+Yas";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8FA606A333;
-	Wed, 16 Dec 2026 17:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735E6606A682;
+	Wed, 16 Dec 2026 17:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6efro+i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAAB41F01562;
-	Wed, 16 Dec 2026 17:57:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bh/X+Yas
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABEA21F01568;
+	Wed, 16 Dec 2026 17:57:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443834;
-	bh=1vHGCb8nQSwJ0J9ZtAep3FAhSlVP8D+DqPhOm/Q9YGU=;
+	s=korg; t=1797443837;
+	bh=/fbPyfzEIlbOa/DmrvseUxlS3eoerzlR9Uk6nsTLiME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6efro+iqxthJ8Lufjf8kxPDQ101qqtbMEsrxRT9fw448wP/0wpvKwHHx7gvFZ+Xk
-	 gyoSlMW0Tz2QmfpDT4S9etPwq7/DP6ajitXVJhboVIKFAxt0G2IPGcVD0Mn3CGqupI
-	 EfoFG9wnalqsCxu74vEEGiOQvc25//lD53yBWRLs=
+	b=bh/X+YasBMdm9OMGAaP3bd649VcBBCTXTEAUjuXmxCjvvAiAbBmsxdXm7/vC2F9iT
+	 p5Gz1+//rDB02CzE+lSH78aU9OH1Sx0mHaWKYPYeE0K+Cpk7Ks/YGuSgWj1giZgWB4
+	 pVlq+jmSCYxIuzJzkFS0eDQEFFyy4aug0zVaoMsc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chien Kun Niu <rickyniu@google.com>,
+	Michal Pecio <michal.pecio@gmail.com>,
+	Alex Kononov <alex@albefly.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.6 489/631] xhci: Give back URB under lock in xhci_urb_dequeue()
-Date: Wed, 16 Dec 2026 15:51:05 +0100
-Message-ID: <20261216145307.089675994@linuxfoundation.org>
+Subject: [PATCH 6.6 490/631] usb: xhci: Demote isoch buffer overrun message to debug level
+Date: Wed, 16 Dec 2026 15:51:06 +0100
+Message-ID: <20261216145307.117051640@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,52 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chien Kun Niu <rickyniu@google.com>
+From: Alex Kononov <alex@albefly.com>
 
-commit 2249ae4ff9bda7eb7ed6899c2a5cac53db40b2d8 upstream.
+commit dfc1860a283ceb44abe1a2b7b98a3047dad5bc0e upstream.
 
-Before commit 36dc01657b49 ("usb: host: xhci: Support running urb
-giveback in tasklet context") set HCD_BH, usb_hcd_giveback_urb() ran
-urb->complete() synchronously, so xHCI had to drop xhci->lock before
-giving back an URB. That commit updated xhci_giveback_urb_in_irq() to
-keep xhci->lock held across usb_hcd_giveback_urb(), covering normal
-completions, xhci_process_cancelled_tds(), and xhci_hc_died(), while
-the open-coded err_giveback path in xhci_urb_dequeue() was missed.
+An isochronous Buffer Overrun event means the device sent more
+data than the TD could hold.
+This is triggered by the device, not by a driver bug, and the
+error is already reported to the class driver as
+-EOVERFLOW in iso_frame_desc[].status.
 
-Dropping xhci->lock between usb_hcd_unlink_urb_from_ep() and
-usb_hcd_giveback_urb() breaks per-endpoint giveback serialization: a
-concurrent xhci_urb_dequeue() or xhci_hc_died() can acquire xhci->lock
-and queue a later URB onto bh->head ahead of this one, completing URBs
-out of order. When spinlocks disable interrupts, unlocking first also
-causes a redundant IRQ restore/save bounce into bh->lock, and without
-an IRQ-safe bh->lock it exposed task-context unlinks to a same-CPU
-deadlock.
+Logging it with xhci_warn() can flood the kernel log.
+A USB S/PDIF adapter (262a:9123) whose S/PDIF input loses its
+signal produces this event on nearly every microframe,
+about 7,200 messages per second, keeping systemd-journald
+busy at 100% of a CPU.
 
-Move usb_hcd_giveback_urb() before spin_unlock_irqrestore(&xhci->lock,
-flags) in err_giveback to match xhci_giveback_urb_in_irq().
+Use xhci_dbg() like the other device-triggerable completion codes.
 
-Fixes: 36dc01657b49 ("usb: host: xhci: Support running urb giveback in tasklet context")
+[mn: remove the "WARN" part of the debug message as well]
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Chien Kun Niu <rickyniu@google.com>
+Suggested-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Alex Kononov <alex@albefly.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-4-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-9-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/host/xhci-ring.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1821,8 +1821,8 @@ err_giveback:
- 	if (urb_priv)
- 		xhci_urb_free_priv(urb_priv);
- 	usb_hcd_unlink_urb_from_ep(hcd, urb);
--	spin_unlock_irqrestore(&xhci->lock, flags);
- 	usb_hcd_giveback_urb(hcd, urb, -ESHUTDOWN);
-+	spin_unlock_irqrestore(&xhci->lock, flags);
- 	return ret;
- }
- 
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -2827,9 +2827,9 @@ static int handle_tx_event(struct xhci_h
+ 			  slot_id, ep_index);
+ 		break;
+ 	case COMP_ISOCH_BUFFER_OVERRUN:
+-		xhci_warn(xhci,
+-			  "WARN: buffer overrun event for slot %u ep %u on endpoint",
+-			  slot_id, ep_index);
++		xhci_dbg(xhci,
++			 "buffer overrun event for slot %u ep %u on endpoint",
++			 slot_id, ep_index);
+ 		break;
+ 	case COMP_RING_UNDERRUN:
+ 		/*
 
 
