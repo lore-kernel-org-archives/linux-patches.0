@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438829;
-	b=jqtONKZKM+ayQJCo4uUzRGdj/Q0XC97N/7CizV/QMm7pcSKPC82iL1UEIBUHdPy08JGz
-	 U4sJNzJuqbQfzdHFIBe2BkQzSFSnMzhVzVuJINaJ3uxvkv7fuZ5t5/ut2FLfV/y/fmVEJ
-	 RpJdA6nPzf1ilhauYLHvtdt6YjLeWmRk2DYBaTyj/NhctKoz9acQPkjgwsImxMd71uevH
-	 X04vYbhzfzKXDuH3ZtWY9mr+j3iXkrCsaFz8P4PBQJIfpCQ/wCML5vdSHvDQHmHHK5cqB
-	 8CizOX9vksKci8nsNJ/cyu6/hG34b18y5VXGOrsYXITHBktwgpY40SbQcK+TPj5temw==
+	t=1797438832;
+	b=uL8fGtw1yFdgRA8XiwQvS9F026/lCh6uMJz61rGbt7HPFjrbudoGOsUksiifJOyqWF6q
+	 WzWHVYPoezQ2dLMZWBMinBjt4Hj5JkFPnF0sPBlTabzi4jmBagh7faJL7NVgTmegF7pSh
+	 KdHK2hOCJ0ppovE0kpJ850iXmAJZir9pqAWAxO2U934wxI/cd2uX6AxPHryOHVYSMUQ1O
+	 CChugsnz6OMMcafk7RJpB6ICCy3PWIAolM7i04X/6WSDfqaR+/0KbvAX+RKOzn+kFl3rI
+	 pSJq3DcG3Vwig4SI0KLKnHwI2uo48jRhjm+p07IRdiU2POdOqhqip3M7h0gt4xepnHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438832;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CoHaRNt/eVa+PXBqIDjGwNXG4cDfXpFpyDTYhL9Xtf4=;
-	b=YL4ZMSooca1YBmIN/KDEuJKr/9ynMwolCJ0TWB1BUPf7n8UFEtds5b5pv3W32c8Xq0I3
-	 RVfj4eYwAHhXhDyp8j47TVxB1V7F2LkVi2OGehV5L4kyH4Qpyl2n/KXRCVTZ/+NibEqfM
-	 FfZ0zMc81PqZ8UdFlimufGDacZmaCvqmZN3bfk6aECrFzPmUjPx3ibWKOVACm2/PNABVt
-	 gg3P9KOulzTrxNptL8BSvrIHoZzz5LZ6VhyNyQm21EctYeuHvrsYPzsyR2mTJg/Orwi+/
-	 8P924K5q70yy0+PMC6QzdVQFMYy6ABw0fF3e3eSnrYjM2SR2Tq87jMGDlkLIKPwH6/Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=w7pkBqzLEqMWBsNrTCehrMtG9ao7AX/XSGSKYwVP1rg=;
+	b=MV874q5OLCdgpdfz2LvxOp5bXNjjD3d38IiNV9VPWIr2fhlrjQcyX7JRKxht7YqDE/8G
+	 mx611eWBGK9ZuYVlKcNUjmVj9wB0zj27+mWjCgxcJvwEgw70l3m1V3OPOnwWZeRO/SHNC
+	 0mZyzl2z9u5q+r18PVpdtFiR65p7ZLAv/HwgKw/sgd3nq0waOLLrAKvnTLrN8n360zKp7
+	 /i3NNo6Jza3W4cKKJo9a/DtaiqsyQc11GEq+hXsHNKqZlCRj0UV7Lc/6fSodXYCNOH3G8
+	 sIEld9Vu1OebQN50adTqaSQ4M4m6blbyrMcGTAh6U+t6ezOSlyeLETvdrxqZFE/D1Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esczG31R;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGKEkf8Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358AC606A31D;
-	Wed, 16 Dec 2026 16:33:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBC8606A31D;
+	Wed, 16 Dec 2026 16:33:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esczG31R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886BE1F00936;
-	Wed, 16 Dec 2026 16:33:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGKEkf8Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AEA21F01568;
+	Wed, 16 Dec 2026 16:33:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438829;
-	bh=CoHaRNt/eVa+PXBqIDjGwNXG4cDfXpFpyDTYhL9Xtf4=;
+	s=korg; t=1797438831;
+	bh=w7pkBqzLEqMWBsNrTCehrMtG9ao7AX/XSGSKYwVP1rg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=esczG31RojK6guu9oEzkFUpy9TSsZHRMEiaMzEmGEpQ8WJ5BTBdGa1fE2VEjewHCN
-	 O06TSHwtFOAiQ5EdFAt8WBqFQdRq2I8ThOYkJy4pdlE03JTgy74s24x1Txo46ZLXja
-	 SeF0IUPvhqBGImgig2vfhaIVcJ7p2LyP0wQo8q9o=
+	b=OGKEkf8QU0SY1dh2XmbI/OArpZ3zx+5SA8dhJr8MFKg6d9auSE3hGtKiKqBMsdKka
+	 WxjzfFKfwiclvEgoiKKVPHjAYquY4GNORqS4YwM+07aiLTnkhREiRRXdiZo+zwZHHh
+	 H85SOkFAy84yXnOKi1Lqxydou1KEl6obXMsOY2bc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zhangchujun <zhangchujun@cmss.chinamobile.com>,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: [PATCH 6.18 483/986] efivarfs: fix off-by-one in efivar_validate() variable name matching
-Date: Wed, 16 Dec 2026 15:45:42 +0100
-Message-ID: <20261216145340.614768418@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH 6.18 484/986] dma-buf: dma-fence: Fix timestamp misordering
+Date: Wed, 16 Dec 2026 15:45:43 +0100
+Message-ID: <20261216145340.639650648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,43 +62,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: zhangchujun <zhangchujun@cmss.chinamobile.com>
+From: Philipp Stanner <phasta@kernel.org>
 
-commit 044f27a852ba0658da793f9a45feb9474974674a upstream.
+commit 22b496b8716a7083d63357014918bd60b2af9121 upstream.
 
-efivar_validate() passes utf8_size + 1 to variable_matches(),
-including the terminating NUL in the name length. However,
-variable_matches() expects the number of non-NUL characters.
+fence timestamps can be written and read without any memory ordering
+since, presumably, forever. This can cause real bugs for parties whose
+algorithms depend on valid timestamp values.
 
-As a result, exact-name entries in variable_validate[] fail to
-match, causing some variables to use the wrong validator or
-bypass their intended validation.
+The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+to be read as true before the union containing the timestamp actually
+gets the timestamp set. Thus, a reader could interpret the list-head in
+the union as a timestamp value by accident.
 
-Fixes: 630ba0cc7a6d ("efi: Fix out-of-bounds read in variable_matches()")
+So currently, both direct users of dma_fence_timestamp() and parties
+that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+which is especially likely to produce bugs on weakly ordered
+architectures.
+
+Fix the problem for now by adding appropriate memory barriers to ensure
+ordering.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: zhangchujun <zhangchujun@cmss.chinamobile.com>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20261201091712.716354-3-phasta@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/efivarfs/vars.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma-buf/dma-fence.c |    9 +++++++++
+ include/linux/dma-fence.h   |    6 +++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
---- a/fs/efivarfs/vars.c
-+++ b/fs/efivarfs/vars.c
-@@ -273,7 +273,7 @@ efivar_validate(efi_guid_t vendor, efi_c
- 		if (efi_guidcmp(vendor, variable_validate[i].vendor))
- 			continue;
+--- a/drivers/dma-buf/dma-fence.c
++++ b/drivers/dma-buf/dma-fence.c
+@@ -380,6 +380,15 @@ int dma_fence_signal_timestamp_locked(st
+ 	list_replace(&fence->cb_list, &cb_list);
  
--		if (variable_matches(utf8_name, utf8_size+1, name, &match)) {
-+		if (variable_matches(utf8_name, utf8_size, name, &match)) {
- 			if (variable_validate[i].validate == NULL)
- 				break;
- 			kfree(utf8_name);
+ 	fence->timestamp = timestamp;
++	/*
++	 * TODO:
++	 * This is a (temporary?) fix to prevent misordering until we can
++	 * completely remove the TIMESTAMP bit.
++	 *
++	 * The counterpart of this barrier is the test_bit_acquire() in
++	 * dma_fence_timestamp().
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
+ 	trace_dma_fence_signaled(fence);
+ 
+--- a/include/linux/dma-fence.h
++++ b/include/linux/dma-fence.h
+@@ -601,7 +601,11 @@ static inline ktime_t dma_fence_timestam
+ 	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+ 		return ktime_get();
+ 
+-	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
++	/*
++	 * The test_bit_acquire() calls order against the
++	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
++	 */
++	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+ 		cpu_relax();
+ 
+ 	return fence->timestamp;
 
 
