@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433952;
-	b=h92fvhBs6khnbGfm2OaNeWyhIN68xmM6diG/ZdBaNuaFZGwxnfRHpfF8vxsUlUJCUxKF
-	 RKLtCqOlsLPiEuGqqtJm/gkPSkYmjJUmc4h+UJnFuGwENSG9IF76t1wmBZvrpkOOxdxtA
-	 NR3RDrKjrYjw6FHAgfTyiMYHuRULrbaw08LEjF45Ecx1GE3CRbSZUsFinWI00i5XlME+M
-	 O/LiI0hqCxLD/kToo2XHCfJFJPsTJv1/AFBkIqTs2WK8LIpFtOxTcelu+CaGmj4G26tts
-	 /0lQhe7tIW7CsN4VBQ4hK09we8jlGtgXOq25C6DAVq/lTnx3sPMfW1Sa8RgjXvbyLGg==
+	t=1797433955;
+	b=KrEQJpNMkgc6uEW7CGYcbvEEib0u7T5wXKysEo77AST7s7YxGy1wi9tQq5R1Zvi7i3jr
+	 tOAHIftiIlF6h1V+3OSanm6nwLSR7egaubwt9TKG/VOsrFKOovNaruG5Xh6A2YU5l0+MB
+	 vVEhsX9GUiJj8EzTkqdjmKm9gA8BKS4lgTqQ/ZAoRT/SrEECSZlUyWEBvCAYZTrpkblR2
+	 19rup0y0ccdXCQl4/uJbRCt1muHtA83/pJeO9Wjn4C24cqfiv45AM+TKrBQIGBs3CORLr
+	 1ECNpDmIIWEXxI9UDZUIIRCBhVWD2m2HZbFpjj3As13WE8h+bvk0NBwokGFvyYkt5Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433955;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ja4drjWM8yO4uadgju3EiZLXYPqnOxTtGAe6Y9drVEU=;
-	b=1WWvO6xOq9VBTCPlw0/jC0rQRAlLCdQKAvecCQvfzWeMhF2+BEH1T0Z8fdw9FFORO9mS
-	 dM3ogMwNahAGwzpPz/aMW89d8Fu9Z1X/jk9Ihi2jIflm7bTMl1uxcdC5c/MEU+dOboMsz
-	 l5FjIKuejnrG8GTIdPaDJV75wE0vnlkisoD7cd5826z6AzmRhRRvxdFrgzWQbEKibsbDp
-	 axNGYDxJtfnft6K33DzCDHd81i1N8JXRe5dcNQsjF8XlmHwoiKLkFVB2kLerRvjWozCpS
-	 ujuRU4n6OBj/LRJ9F1ILIHCeECQ/AalvuXmFsxp9S+MuDIRE+p7p8swDs+an6LV3X1A==
+	bh=D+yXTJPxBVdlnRJfRxjglRyI38x1/kjQTlFWn1Yyk5I=;
+	b=36IDqRGVuc5PC0x+J0z0nICJX+tZjiv9cwB+4ihT3MG+8mws5Bgg4DRDEjDKAQE+Mc3h
+	 g8B7VhkCaUcgJ1cuxnviWK5QhNxD6siegGlzJqCyXB/lyJAwnfOdc6tn6l7XOCXZG/Job
+	 j6DuhJBfXimHqHtwh9y/bcCuSrd1ne7yp9UFJj9hUvaaHaagIhEBQ7G+TMEUX8ESDvbKZ
+	 2z47N/th+pOFpAYlNq+8KWyKDa3qG8NxV4EAzH9Xa/Q2SkFCbX4qDrYXvuwqyUJuUfmUP
+	 xFFyyF+XNekNz/9LYt+1A4xExLm2F8evMQgtQ6ZMXhN2Ch4+BG6M4RW3+uQt9z0Pgtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSyiQRLl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJHUqRQA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54FC606A321;
-	Wed, 16 Dec 2026 15:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD658606A321;
+	Wed, 16 Dec 2026 15:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSyiQRLl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35FCA1F01566;
-	Wed, 16 Dec 2026 15:12:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJHUqRQA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BFD1F01562;
+	Wed, 16 Dec 2026 15:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433952;
-	bh=ja4drjWM8yO4uadgju3EiZLXYPqnOxTtGAe6Y9drVEU=;
+	s=korg; t=1797433955;
+	bh=D+yXTJPxBVdlnRJfRxjglRyI38x1/kjQTlFWn1Yyk5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sSyiQRLlO9y0S0SBD2WH/qEVBCduxqCb1/m5v89zgTn9l5B7kAvDyLwsMT9zijcKN
-	 3eigWw8JrrfeyUey/0qF5ibjq8JLgO5zU8OkzapRptzi7Z2yiVoEHo0ZOp1bNE49RO
-	 r8YppeCGNIHoS9/Bf30t2Aji8V2gSDsX2KusjAH0=
+	b=uJHUqRQAR2Ck3UoQYphoYjtJAEhL2IRRp+b41bHYsK2mtLU8sP/Wi1QhGFXBvDWBO
+	 i00r9jWA0fb9zQJzCg9V9IHTrD6qvyDU3AG+ymXocYk5Nblgd2lZ5l6CTgn4TArPJh
+	 ekhiIRy4cqq3zEjU1v0OBTqXYpYXJA+91YAlfleI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
+	Daejun Park <daejun7.park@samsung.com>,
+	Jan Kara <jack@suse.cz>,
 	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0387/1124] ext4: do not advance i_size on a buffered write that copied nothing
-Date: Wed, 16 Dec 2026 15:42:08 +0100
-Message-ID: <20261216145352.097186398@linuxfoundation.org>
+Subject: [PATCH 7.3 0388/1124] jbd2: dont start a fast commit while the journal is marked empty
+Date: Wed, 16 Dec 2026 15:42:09 +0100
+Message-ID: <20261216145352.120502044@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,143 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit e5db68ec43e9afc56ca3141ed16c70f0c6a48b0f upstream.
+commit 543341eba8f4f2c6de0aa7b74b3c50dd2c5825b4 upstream.
 
-Commit 665575cff098 ("filemap: move prefaulting out of hot write path")
-made generic_perform_write() call ->write_begin() and ->write_end()
-before it finds out that the source buffer cannot be read.  In that
-case ->write_end() is called with copied == 0.
+jbd2_journal_flush() checkpoints everything, and
+jbd2_mark_journal_empty() then writes the journal superblock with
+s_start == 0 and the fast commit feature cleared. It sets JBD2_FLUSHED
+so that the next commit writes the log tail and the feature back, but
+only jbd2_journal_commit_transaction() looks at that flag. A fast commit
+started before the next full commit writes its blocks while the
+superblock on disk still says the log is empty: jbd2_journal_recover()
+returns at once and the fast commit is never replayed.
 
-However, ext4_write_end(), ext4_journalled_write_end() and
-ext4_da_do_write_end() set i_size to pos + copied without checking
-copied.  As of now, a buffered write() past EOF that fails with EFAULT
-grows the file to the write offset, and the new size can reach the
-disk.
+On ext4 with -O fast_commit this happens after ext4_freeze(), and after
+a remount to read-only, which flushes the journal in
+ext4_mark_recovery_complete(), once the file system is read-write again.
+EXT4_IOC_CHECKPOINT and online resize flush it as well. An fsync that a
+fast commit handles after one of them is lost if the system crashes
+before the next full commit, which can be up to the commit interval
+later:
 
-The issue can be reproduced on an ext4 mount with:
+  mount -o commit=60 (-O fast_commit file system)
+  echo first > a; sync
+  fsfreeze -f; fsfreeze -u      # or: remount ro, then rw
+  write b; fsync b              # one fast commit, s_start still 0
+  crash (kill the VM), mount
+  b is missing
 
-    char *p = mmap(NULL, 4096, PROT_NONE,
-                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    int fd = open("/mnt/ext4/file", O_CREAT | O_TRUNC | O_RDWR, 0600);
-    pwrite(fd, p, 4096, 1024 * 1024);   /* fails with EFAULT */
-    fstat(fd, &st);
+Refuse to start a fast commit while JBD2_FLUSHED is set, as is already
+done before the first full commit. ext4 then falls back to a full
+commit, which writes the log tail, and the fast commits after it are
+recovered again. fc_info counts the refused fast commit as ineligible,
+as it does for the existing check.
 
-Before that commit, the result is st_size = 0.
-After it, the result is st_size = 1048576.
-
-This patch will leave i_size alone when nothing was copied, as
-ext4_write_inline_data_end() already does.  Unlike ext4_write_end(),
-the delalloc path does not trim after a short write, so the folio and
-the delayed blocks that ->write_begin() set up beyond i_size are left
-behind, and the blocks stay reserved until the inode is evicted.  When
-the write ends beyond i_size, drop them as well.
-
-Fixes: 665575cff098 ("filemap: move prefaulting out of hot write path")
+Fixes: ff780b91efe9 ("jbd2: add fast commit machinery")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
 Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261030040520.4138904-1-hengyul@cs.unc.edu
+Link: https://patch.msgid.link/20261007-jbd2-fc-after-flush-v1-1-548bd91cd959@samsung.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |   39 ++++++++++++++++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 7 deletions(-)
+ fs/jbd2/journal.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -1453,15 +1453,18 @@ static int ext4_write_end(const struct k
- 	 * it's important to update i_size while still holding folio lock:
- 	 * page writeout could otherwise come in and zero beyond i_size.
- 	 *
-+	 * If nothing was copied (e.g. the source buffer was unreadable), do
-+	 * not move i_size up to pos.
-+	 *
- 	 * If FS_IOC_ENABLE_VERITY is running on this inode, then Merkle tree
- 	 * blocks are being written past EOF, so skip the i_size update.
- 	 */
--	if (!verity)
-+	if (copied && !verity)
- 		i_size_changed = ext4_update_inode_size(inode, pos + copied);
- 	folio_unlock(folio);
- 	folio_put(folio);
- 
--	if (old_size < pos && !verity)
-+	if (copied && old_size < pos && !verity)
- 		pagecache_isize_extended(inode, old_size, pos);
- 
- 	/*
-@@ -1572,13 +1575,13 @@ static int ext4_journalled_write_end(con
- 		if (!partial)
- 			folio_mark_uptodate(folio);
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -696,7 +696,8 @@ int jbd2_log_wait_commit(journal_t *jour
+  * it to complete. Returns 0 if a new fast commit was started. Returns -EALREADY
+  * if a fast commit is not needed, either because there's an already a commit
+  * going on or this tid has already been committed. Returns -EINVAL if no jbd2
+- * commit has yet been performed.
++ * commit has yet been performed, or none since the journal was last marked
++ * empty.
+  */
+ int jbd2_fc_begin_commit(journal_t *journal, tid_t tid)
+ {
+@@ -715,6 +716,16 @@ int jbd2_fc_begin_commit(journal_t *jour
+ 		return -EALREADY;
  	}
--	if (!verity)
-+	if (copied && !verity)
- 		size_changed = ext4_update_inode_size(inode, pos + copied);
- 	EXT4_I(inode)->i_datasync_tid = handle->h_transaction->t_tid;
- 	folio_unlock(folio);
- 	folio_put(folio);
  
--	if (old_size < pos && !verity)
-+	if (copied && old_size < pos && !verity)
- 		pagecache_isize_extended(inode, old_size, pos);
- 
- 	if (size_changed) {
-@@ -3211,6 +3214,24 @@ static int ext4_da_should_update_i_disks
- 	return 1;
- }
- 
-+/*
-+ * Delalloc counterpart of ext4_truncate_failed_write(): ->write_begin() only
-+ * reserved delayed blocks, so drop the page cache and the delayed extents
-+ * beyond i_size and leave the blocks that are allocated there alone.
-+ */
-+static void ext4_da_truncate_failed_write(struct inode *inode)
-+{
-+	struct address_space *mapping = inode->i_mapping;
-+	ext4_lblk_t lblk = EXT4_B_TO_LBLK(inode, inode->i_size);
++	/*
++	 * The log was emptied and the superblock on disk says so, which makes
++	 * recovery skip the fast commit area as well. Only a full commit
++	 * records the log tail again.
++	 */
++	if (journal->j_flags & JBD2_FLUSHED) {
++		write_unlock(&journal->j_state_lock);
++		return -EINVAL;
++	}
 +
-+	filemap_invalidate_lock(mapping);
-+	truncate_inode_pages(mapping, inode->i_size);
-+	down_write(&EXT4_I(inode)->i_data_sem);
-+	ext4_es_remove_extent(inode, lblk, EXT_MAX_BLOCKS - lblk);
-+	up_write(&EXT4_I(inode)->i_data_sem);
-+	filemap_invalidate_unlock(mapping);
-+}
-+
- static int ext4_da_do_write_end(struct address_space *mapping,
- 			loff_t pos, unsigned len, unsigned copied,
- 			struct folio *folio)
-@@ -3248,12 +3269,12 @@ static int ext4_da_do_write_end(struct a
- 	 * checked, we need to update i_disksize here as certain
- 	 * ext4_writepages() paths not allocating blocks and update i_disksize.
- 	 */
--	if (new_i_size > inode->i_size) {
-+	if (copied && new_i_size > inode->i_size) {
- 		unsigned long end;
- 
- 		i_size_write(inode, new_i_size);
- 		end = offset_in_folio(folio, new_i_size - 1);
--		if (copied && ext4_da_should_update_i_disksize(folio, end)) {
-+		if (ext4_da_should_update_i_disksize(folio, end)) {
- 			ext4_update_i_disksize(inode, new_i_size);
- 			disksize_changed = true;
- 		}
-@@ -3262,9 +3283,13 @@ static int ext4_da_do_write_end(struct a
- 	folio_unlock(folio);
- 	folio_put(folio);
- 
--	if (pos > old_size)
-+	if (copied && pos > old_size)
- 		pagecache_isize_extended(inode, old_size, pos);
- 
-+	/* Drop what ->write_begin() prepared beyond the resulting i_size. */
-+	if (pos + len > inode->i_size)
-+		ext4_da_truncate_failed_write(inode);
-+
- 	if (!disksize_changed)
- 		return copied;
- 
+ 	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
+ 	    (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)) {
+ 		DEFINE_WAIT(wait);
 
 
