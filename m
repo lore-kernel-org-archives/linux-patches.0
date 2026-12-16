@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436436;
-	b=P/NORUFDW/lSCoNeri1Q+9jP0N2fdmwb3tNqWeicJsMoYsanSu3el/zNDXMe+juRtxRu
-	 xa3zX2ka8WBSnjUtEh0Gd+cw+NYaC3AGDgK0Tzg9+goYhLmjZeWVFfYev1ea03qe0c0rC
-	 rfz5ygoZlCqjCRFe3hyYCsG8xyn+OXvgSzprmb8q6oSO4VAm4fanNokP00ibgAOJIBGSi
-	 xYsP/+3/UF8Su12pjQyFP0zfeCqXHzna8Ink/LqMrUCuNSERsniO2vsevMImb5G7cye0g
-	 kjYTtocgCcMEH9+EYi5ZaD6MWmFVf2fD5pFR/H/iVxAODliLY1D+JQXf6mtRKpqDbWg==
+	t=1797436439;
+	b=kmIeahBbkLTz7IDPF2EbC+m0Xq8V/o0bmJzHYzUjNlRYfHlsLbARD1cA+RyH8hPF2eim
+	 Z7x5RP9EV1M86f+MFXi3XEwpj5ykuJUH8xTTJDZtj/7OD+IViQukHmNob3tLkvYcqNGV0
+	 Hab7tkMzui2J5sWs9ur7y7Iv+TzruSvtqSVXJMWd7U2xHdwhuFHS3Tmqm4yrbt0hdzQ3U
+	 Y1Lq3rPJ3zEoKciJcQ+D+Z3gzu5JYgB3s2UoGTYp5YhBZSXMwjDzOPdy44LlPvTpa/k8T
+	 jcnvlvyqkgcPR4vWzJZNfpVr3zbFa+o43SRcSqbV10OF6cj9n0mxk6Krm6Jn4x1Fbmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436439;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qn5bmjQU43KMJv0i+0sxSj+lvEn22vWw7xvhkrJW/WI=;
-	b=5UF4/3Bzopyvwct6oPyg3lr2JuqPM/oEQpbT5UEJ3plahEOcXnjFkDWto8Fu3L1D7sDi
-	 NuAnIJ/A5BiGfUUe0Xk81nn1EdKossgCqktQkDveLevQ/AuFpJ9SrvdiC0FDwTrY20FvU
-	 HERyj1ZdZQ4cAlLyVM42tciw7snnFqeUp3xOKqNcFKuei7HI+YpVq7BpweyYJ+eC85l6R
-	 xuQLiJi9z9UciAy+fNS89kT5yKAmWe0xQCeFF3DB7rmGcg8kDUerDZLlIXwnAdeMoc22Y
-	 5HSg3Qy/6Qfvmc5YOozlkIgjsZjG83gF51DdqcsFPlDLcxO5n6p0Ti9GPSWqZseR6YQ==
+	bh=xZwUn3vZPM/PuP2hyY9m7MVDzGkwoV2Xik8/o+/Sixo=;
+	b=qpM2s4IKoRXW4iJhG9ks2Ygy/ylxo6Iwm1QgKXH9WTDVHctASoJfZVM/9cgwIe5hznW0
+	 ha6kQmZ1Mfry0Z5ohEW14N7b9cWdsZ68ylj57RtM8/SFajBjzZVEfqLsra2qsQBlxDK05
+	 cwW/vyhvQpwsofl2mZf2e612rk13hYtlliJrWuP5AmDhMVxkm1DxZGn2z+q7zwnOU1Bn7
+	 EsWxyKe4/J4io+HecP8/CaltUIvPQK2pDMAwOL9/K6kVczMNMr0tS/gQZQWJCv443hgLP
+	 SejyPZWVnowm6Y9sTT2VwJvlo6Fhgmmr93PEGJwa30rZ9hCImqzQI/u1K9TkLswSQvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jUYEFrH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygiygjPn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEB6606A31D;
-	Wed, 16 Dec 2026 15:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5559F606A32F;
+	Wed, 16 Dec 2026 15:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jUYEFrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E505E1F01562;
-	Wed, 16 Dec 2026 15:53:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygiygjPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8BF1F01562;
+	Wed, 16 Dec 2026 15:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436436;
-	bh=Qn5bmjQU43KMJv0i+0sxSj+lvEn22vWw7xvhkrJW/WI=;
+	s=korg; t=1797436439;
+	bh=xZwUn3vZPM/PuP2hyY9m7MVDzGkwoV2Xik8/o+/Sixo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0jUYEFrH6hsS/vas90E2zL7/tFIwPoFJEH7X1svozQVJCcQ20mDmcFfRFUg00e8UA
-	 lPHe+qVTVgI3gmEWKkjWw2ZOkc8YFj1vLeB9qIntkJ2wbe0WMlt6AStZePHr4niDDf
-	 rSMENp4MHZixO/RrTU4TyHyq/LW8YwlPYbRR/XFs=
+	b=ygiygjPnwWfmxRdf3D73kaAel4jrg1OsvID7fnW1pmejPjCBchdcmcW8xqettM4UC
+	 RrpomjkmMwYzlKbZY2C8loyvu1mGpDtvIRtUabQJcCC+km84NseNR3/Z08Vm41Zsef
+	 yfG+GNpqHqYHPkR+it7ClPqoEgj/SEtugHFpW0os=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,13 +44,15 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
-	Sashiko <sashiko-bot@kernel.org>,
+	linux-rdma@vger.kernel.org,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1054/1124] smb: smbdirect: dont deregister an MR before its registration completed
-Date: Wed, 16 Dec 2026 15:53:15 +0100
-Message-ID: <20261216145409.184579471@linuxfoundation.org>
+Subject: [PATCH 7.3 1055/1124] smb: smbdirect: dont expose DMA addresses as iova of our MRs
+Date: Wed, 16 Dec 2026 15:53:16 +0100
+Message-ID: <20261216145409.207873577@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -74,203 +76,99 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit 889adf190f6b1796d3c665d787d3e001f255d4af upstream.
+commit bb1a167d17eba1a77efe02e128424500bd956081 upstream.
 
-If the connection is no longer connected,
-smbdirect_connection_deregister_mr_io() disables the mr right away,
-which deregisters mr->mr and unmaps its pages. But the QP is only
-drained later by smbdirect_socket_destroy(), so the IB_WR_REG_MR that
-smbdirect_connection_register_mr_io() posted for it may still be
-pending:
+ib_map_mr_sg() uses the DMA address of the first page as iova of the
+MR and smbdirect sends that iova to the peer as offset of the buffer
+descriptor, so the peer learns our DMA addresses, without an IOMMU
+these are the physical addresses of the buffers.
 
-CPU0                                  CPU1
-smbdirect_connection_register_mr_io()
-  ib_post_send(IB_WR_REG_MR)
-                                      smbdirect_socket_schedule_cleanup()
-                                        sc->status = SMBDIRECT_SOCKET_ERROR
-smbdirect_connection_deregister_mr_io()
-  smbdirect_mr_io_disable_locked()
-    ib_dereg_mr(mr->mr)
-    ib_dma_unmap_sg()
-                                      the device processes or flushes
-                                      the IB_WR_REG_MR of the freed mr
+The peer just uses the offset as base address of its RDMA READs and
+WRITEs, so the value is up to us, the hardware only needs the offset
+within the first page in the low bits of the iova. So keep these bits,
+leave the rest of the low 24 bits zero (more for a page size above
+16 MiB), so that the addresses the peer uses show the position within
+the MR in traces, and put random bits above them up to bit 55, which
+also makes it harder to reuse an old offset with a token whose key
+wrapped around.
 
-E.g. the cifs client deregisters the mr of a read or write that failed
-to send its request because the connection is being torn down, before
-smbd_destroy() drained the QP. Providers like rxe keep the ib_mr
-pointer of a pending IB_WR_REG_MR and use it when processing it.
+The top byte is always 0, so iova + length stays far below 2^64 even
+for a length of U32_MAX. This also avoids a problem with irdma: with
+an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
+a device ends exactly at 2^64. If that is the buffer of an MR,
+iova + length is 0 and irdma rejects the RDMA READ of the peer with
+IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
+at 2^64 - 1, so the connection is torn down.
 
-The same happens if posting the IB_WR_LOCAL_INV fails.
-
-As the IB_WR_REG_MR is signaled, count the posted ones that are not
-yet completed in mr->reg_pending and wait until it's 0 without holding
-mr->mutex before the mr is disabled. It's a counter and not a
-completion, as the IB_WR_REG_MR of an earlier registration of the same
-mr may not be polled yet, if the peer invalidated the mr remotely and
-it was registered again. The completions come from the device or from
-the drain in smbdirect_socket_destroy(), which can take mr->mutex while
-we wait.
-
-Also read mr->socket only under mr->mutex, after checking that the mr
-is not disabled, as smbdirect_connection_destroy_mr_list() clears it.
-
-Fixes: b0432201a11b ("smb: client: let destroy_mr_list() keep smbdirect_mr_io memory if registered")
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
+Cc: Jacob Moroni <jmoroni@google.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-200f771b-df1a-475d-9279-29e23b8f6c3e
+Cc: linux-rdma@vger.kernel.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/mr.c     |   60 ++++++++++++++++++++++++++++++++++++++++++----
- fs/smb/smbdirect/socket.h |    5 +++
- 2 files changed, 61 insertions(+), 4 deletions(-)
+ fs/smb/smbdirect/mr.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 --- a/fs/smb/smbdirect/mr.c
 +++ b/fs/smb/smbdirect/mr.c
-@@ -36,6 +36,7 @@ int smbdirect_connection_create_mr_list(
- 
- 		kref_init(&mr->kref);
- 		mutex_init(&mr->mutex);
-+		atomic_set(&mr->reg_pending, 0);
- 
- 		mr->mr = ib_alloc_mr(sc->ib.pd,
- 				     sc->mr_io.type,
-@@ -165,6 +166,16 @@ void smbdirect_connection_destroy_mr_lis
- 		smbdirect_mr_io_disable_locked(mr);
- 		list_del(&mr->list);
- 		mr->socket = NULL;
-+		/*
-+		 * Wake a smbdirect_connection_deregister_mr_io()
-+		 * waiting for reg_pending, the mr is disabled now.
-+		 * wake_up_var() checks the waitqueue without a lock,
-+		 * so the store of SMBDIRECT_MR_DISABLED needs to be
-+		 * visible before, otherwise the waiter may miss it
-+		 * and the wake up.
-+		 */
-+		smp_mb();
-+		wake_up_var(&mr->reg_pending);
- 
- 		/*
- 		 * No kref_put_mutex() as it's already locked.
-@@ -251,6 +262,7 @@ static void smbdirect_connection_mr_io_r
- 			ib_wc_status_msg(wc->status), wc->opcode);
- 		smbdirect_socket_schedule_cleanup(sc, -ECONNABORTED);
- 	}
-+	atomic_dec_and_wake_up(&mr->reg_pending);
- }
- 
- static void smbdirect_connection_mr_io_local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
-@@ -387,6 +399,7 @@ smbdirect_connection_register_mr_io(stru
- 	mr->need_invalidate = true;
- 	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
- 
-+	atomic_inc(&mr->reg_pending);
- 	/*
- 	 * There is no need for waiting for complemtion on ib_post_send
- 	 * on IB_WR_REG_MR. Hardware enforces a barrier and order of execution
-@@ -407,6 +420,7 @@ smbdirect_connection_register_mr_io(stru
- 	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
- 	mr->need_invalidate = false;
- 	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+	atomic_dec_and_wake_up(&mr->reg_pending);
- 
- 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
- 		"ib_post_send failed ret=%d (%1pe) reg_wr->key=0x%x\n",
-@@ -469,7 +483,7 @@ EXPORT_SYMBOL_GPL(smbdirect_mr_io_fill_b
+@@ -5,6 +5,7 @@
   */
- void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- {
--	struct smbdirect_socket *sc = mr->socket;
-+	struct smbdirect_socket *sc;
- 	bool need_invalidate;
+ 
+ #include "internal.h"
++#include <linux/random.h>
+ 
+ /*
+  * Allocate MRs used for RDMA read/write
+@@ -326,6 +327,8 @@ smbdirect_connection_register_mr_io(stru
+ 	struct smbdirect_mr_io *mr;
+ 	int ret, num_pages, num_mapped;
+ 	struct ib_reg_wr *reg_wr;
++	u64 random_bits, page_offset;
++	unsigned int shift;
  	unsigned long flags;
- 	int ret = 0;
-@@ -479,7 +493,40 @@ lock_again:
- 	if (mr->state == SMBDIRECT_MR_DISABLED)
- 		goto put_kref;
  
-+	/*
-+	 * Only valid while the mr is not disabled,
-+	 * smbdirect_connection_destroy_mr_list()
-+	 * clears it under mr->mutex.
-+	 */
-+	sc = mr->socket;
-+
- 	if (sc->status != SMBDIRECT_SOCKET_CONNECTED) {
-+		/*
-+		 * The QP is only drained by smbdirect_socket_destroy(),
-+		 * so our IB_WR_REG_MR may still be pending and the
-+		 * device may still use mr->mr and the mapped pages.
-+		 * Wait for its completion before
-+		 * smbdirect_mr_io_disable_locked()
-+		 * deregisters mr->mr and unmaps the pages.
-+		 * reg_pending also counts the IB_WR_REG_MR of an
-+		 * earlier registration of this mr, whose completion
-+		 * may not be polled yet, if the peer invalidated it.
-+		 *
-+		 * We still hold the reference to mr
-+		 * so we can unlock while waiting,
-+		 * smbdirect_socket_destroy() waits for mr->mutex
-+		 * before it drains the QP, which completes it.
-+		 * smbdirect_connection_destroy_mr_list() also
-+		 * wakes us after it disabled the mr, so we
-+		 * don't depend on the completions alone.
-+		 */
-+		if (atomic_read(&mr->reg_pending)) {
-+			mutex_unlock(&mr->mutex);
-+			wait_var_event(&mr->reg_pending,
-+				       !atomic_read(&mr->reg_pending) ||
-+				       READ_ONCE(mr->state) == SMBDIRECT_MR_DISABLED);
-+			goto lock_again;
-+		}
- 		smbdirect_mr_io_disable_locked(mr);
- 		goto put_kref;
+ 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
+@@ -380,6 +383,32 @@ smbdirect_connection_register_mr_io(stru
+ 		goto map_mr_error;
  	}
-@@ -506,9 +553,15 @@ lock_again:
- 			smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
- 				"ib_post_send failed ret=%d (%1pe)\n",
- 				ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
--			smbdirect_mr_io_disable_locked(mr);
-+			/*
-+			 * This changes the status, so we disable
-+			 * the mr above once our IB_WR_REG_MR
-+			 * completed.
-+			 */
- 			smbdirect_socket_schedule_cleanup(sc, ret);
--			goto done;
-+			atomic_dec(&sc->mr_io.used.count);
-+			mutex_unlock(&mr->mutex);
-+			goto lock_again;
- 		}
  
- 		/*
-@@ -537,7 +590,6 @@ lock_again:
- 	if (atomic_inc_return(&sc->mr_io.ready.count) == 1)
- 		wake_up(&sc->mr_io.ready.wait_queue);
- 
--done:
- 	atomic_dec(&sc->mr_io.used.count);
- 
- put_kref:
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -849,6 +849,11 @@ struct smbdirect_mr_io {
- 	};
- 
- 	bool need_invalidate;
 +	/*
-+	 * The number of posted IB_WR_REG_MR that are not yet
-+	 * completed, see smbdirect_connection_deregister_mr_io().
++	 * ib_map_mr_sg() uses the DMA address of the first page as
++	 * iova, which goes to the peer as offset of the buffer
++	 * descriptor. Don't expose DMA addresses (without an IOMMU
++	 * physical addresses) to the peer, the hardware only needs
++	 * the offset within the first page in the low bits, all
++	 * other bits are up to us.
++	 *
++	 * The low 24 bits (or more for a page size above 16 MiB) are
++	 * only that page offset, so in traces they show the position
++	 * within the MR plus that offset (an SMB3 READ/WRITE is at
++	 * most 16 MiB). The bits above up to bit 55 are random, which
++	 * makes it harder to reuse an old offset with a token whose
++	 * key wrapped around.
++	 *
++	 * The top byte is always 0, so iova + length stays far below
++	 * 2^64 even for a length of U32_MAX. irdma rejects the access
++	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
++	 * which happened with an IOMMU that allocates the first
++	 * 64-bit IOVA range at the very top.
 +	 */
-+	atomic_t reg_pending;
- 	struct completion invalidate_done;
- };
- 
++	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
++	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
++	mr->mr->iova = random_bits | page_offset;
++
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	if (mr->mr->rkey == mr->base_tag)
+ 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
 
 
