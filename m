@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443943;
-	b=236FxQb66djZIfNFRpwqhF1u6cU/gRsCljyIw3n3koKKPcGQy6/RnVL3ZRxnGxml0eof
-	 GN6l2aL6obMRc7pkrG+5NFOrAKknFmoMSpB7p4wzTaX2wXdXvnpnIxL/oxHW/mBJfqpSQ
-	 cj7SzeT2EFC4XHoOU63PTZRvb5GUcSFV+LdWxz6LaMiGlONkxvegr8BcrOfARlctmHsMj
-	 kpzqYScOiSxQh/iunueoAWm/z2vKzdlJb0OaAi5M7syVFsYJYk5WJCYTqTyVvAw/7ahTU
-	 PUtfsbcSMqMk3KIww+kh0NzHORObavsrVoQY4GKZtMcPS3ql03lauAe+XMmQ8WueebQ==
+	t=1797443946;
+	b=emz/HaNd3fbNQwWaBr4TOks1Uhuwn2RQLnil7XUZojUDFngnKqAYLqAgtf/XnIvE7SPb
+	 V3mDc4SERuHSkhuCsE3IKPsnH5Jez5DUlirW2VHa5itr3dbEgHCyNSPkS8OdDvIfsGqAr
+	 h5/dM0yATvH5kou7F3lk7YU3qtWnlV44U+Gr+x8zI1f5LrEVdAP892GfY/Rz6GrzBqV+P
+	 XAE5rOlbLkEIVzv8tZ2nOtYUAve6Fow6wDw73+ZwUafeYxBLx01imFa3G+hfv+1pfSiYA
+	 p1VBmRIU9hhAE4pTYznG/2A9yBGOesJFkYA7FoxG92Vd/yJ3kx9iyRxJqmMcWmFFX7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wN4yD/VwtkhXh/6O+TTcSllrNE4HWAXLBdDMHu8Ag/E=;
-	b=CA6JHojYf0EsLn/Vxiuc5LW8dXksxjfXOfa1MYYADkmXEBkZuOU/3ekrO5PA1PoPpzMl
-	 yehb99/SLTCiWTFqiwNZpVGuMq6uDsIPJltyJbQ7QKHb3yNYaFbHOR8E8qltdUDkWcP2X
-	 yjdQPZjeMi7naR8jKpIrxhOXdPDEM0EGdBMs9SEGouoORnC5ggTfXb84UP+7a3WwJYoqS
-	 GORrVyttoppQnC0TJfwSq5MuM17YXWe2bxffozPDVix5pe1/Uduz/Pbos1GzsApAXAj4c
-	 IgIsQCKPfZqt3P9yj77kmljxtcCa8V+oyiaRK7iO4pR/rp/3VaZ9yYLa0C6tMH2oI5w==
+	bh=i5FkZmR+gqVcorVO6T76iJTbRmDmX2z8U8brKgCv39I=;
+	b=0wt+Tg3UYqreN2r+4SX1ympruS3haEkjceFG6uwpyvo7tYKakP4oGGyw91yp792aeDrP
+	 qfucv46jEkQCqW3Xc/fluruLxPP0V/qryfBPI9mKSCJGnUVFlSL+rmQmA+gs8RxOYaKeS
+	 SMGf5YaAbqOk4qycbc1BNXa0CsaLKigna+/2lIYuUk5lNl+Mr/2/ptnsGsvmW3Djm65Pa
+	 zvarn9C7X73GV4bUKxe7lIYlFdBNPS1cAxGo/GnemUZ442dfn686MobG+1Ugn+PpB8J0M
+	 3ktRySgk/OJ4NSP2zaEyrx40PTkS+pNXVjlIhWit4F4TuTB2iX4EoQn+M2NHOV6+CMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KuhjFcow;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PhwwVQ74;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EE3606A337;
-	Wed, 16 Dec 2026 17:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98395606A32E;
+	Wed, 16 Dec 2026 17:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KuhjFcow
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CC91F00936;
-	Wed, 16 Dec 2026 17:59:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PhwwVQ74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9A81F00936;
+	Wed, 16 Dec 2026 17:59:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443943;
-	bh=wN4yD/VwtkhXh/6O+TTcSllrNE4HWAXLBdDMHu8Ag/E=;
+	s=korg; t=1797443946;
+	bh=i5FkZmR+gqVcorVO6T76iJTbRmDmX2z8U8brKgCv39I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KuhjFcowhp5Y1/A2ywalDIrWCTBfR1j8q4tHolLLIgX/GJjZ6MVRCxFkp2HYqglFD
-	 DkcuwQjyurJXWvZ0rgYX+cZ0juAvIe39w33hMOIjPunvhJ6jfVnKQB9+h3bxsiyGj0
-	 Jq61PGU/1UaJ9ajuUSHM6RbDXTL0QqzZpUJyQNYI=
+	b=PhwwVQ74j82sOZ/tABRppWRl3Plk6B6F02Zo0jsQagG/0cDwQocW8UA6rPrbflCZ6
+	 9+m3+MeHgEa21zF2zIPrHhyp/llvOsswo31YZm66FksItH0rAZAJrdYcySn4lUPP2r
+	 S/l8KW3MpmLs+rxEdLVLZ2Ja71du6bkzxD7QmdXs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Curtis McBurney <cmcburney@telcobridges.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 529/631] net: keep txq->trans_start on repeated netif_tx_stop_queue()
-Date: Wed, 16 Dec 2026 15:51:45 +0100
-Message-ID: <20261216145308.266031880@linuxfoundation.org>
+	Ho Jie Feng <hjf3108@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.6 565/631] memstick: ms_block: dont erase the old block of an unmapped LBA
+Date: Wed, 16 Dec 2026 15:52:21 +0100
+Message-ID: <20261216145309.233257234@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,104 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Curtis McBurney <cmcburney@telcobridges.com>
+From: Ho Jie Feng <hjf3108@gmail.com>
 
-commit 593142f8baa58b5b06ee35f4e15cf0f490f9695b upstream.
+commit a4b78fd9dd7aea9fe5a4e471de883b81563fc3f8 upstream.
 
-Since commit 95ecba62e2fd ("net: fix races in
-netdev_tx_sent_queue()/dev_watchdog()"), netif_tx_stop_queue() writes
-txq->trans_start on every call, also when the queue is already stopped.
+msb_update_block() checks for MS_BLOCK_INVALID before it sets the update
+flag on the old block, but then erases the old block unconditionally. For
+an LBA without a block, this tries to erase block 65535.
 
-Several drivers stop the queue from their periodic Tx hang check and
-leave the recovery to dev_watchdog(). e1000, e1000e, igb and igc call
-netif_stop_queue() or netif_stop_subqueue() each time the hang check,
-requested every 2 seconds by the driver watchdog, finds the hang again,
-and do not wake the queue. Each call now moves trans_start forward, so
-dev_watchdog() never sees the queue stopped for longer than
-watchdog_timeo (5 seconds for these drivers). ndo_tx_timeout() is never
-called and the adapter is never reset: the driver logs "Detected Tx Unit
-Hang" every 2 seconds while the NIC stays hung.
+msb_erase_block() then calls msb_mark_block_unused() and sets the bit in
+erased_blocks_bitmap with pba 65535, so used_blocks_bitmap,
+free_block_count[] and erased_blocks_bitmap are accessed out of bounds.
 
-Return early from netif_tx_stop_queue() when __QUEUE_STATE_DRV_XOFF is
-already set, so a stop on a queue that the driver already stopped
-writes neither trans_start nor the bit. A queue stopped only by BQL
-(__QUEUE_STATE_STACK_XOFF) still gets a new trans_start when the driver
-stops it. On the path that sets the bit, trans_start is still written
-before set_bit(), which keeps the ordering against dev_watchdog() added
-by 95ecba62e2fd. The early return issues smp_mb(), so callers that
-follow the stop with smp_mb__after_atomic(), such as
-netif_txq_try_stop(), still get a full barrier.
+UBSAN reported free_block_count[127] on the int[16] array.
 
-netif_tx_wake_queue() can clear the bit between test_bit() and the
-return. The queue is then running, as if the wake had come after the
-stop, and the next stop writes a new trans_start. Setting the bit
-without writing trans_start would instead leave a newly stopped queue
-with the trans_start of an earlier stop, from any time before if the
-caller is preempted, and dev_watchdog() could report a spurious
-timeout. netif_tx_stop_queue() is the only function that sets
-DRV_XOFF, so every transition of the bit from 0 to 1 follows a
-trans_start write by the same caller. The time between that write and
-set_bit() is unchanged from 95ecba62e2fd.
+Only erase the old block if there is one.
 
-The issue was observed on a system in real use: a hung NIC kept
-reporting a Tx unit hang and was never reset. Code inspection then
-pointed to 95ecba62e2fd.
-
-I reproduced the issue and tested the fix on an AlmaLinux 10 kernel
-(6.12.0-211.74.2.el10_2, which contains 95ecba62e2fd) with the e1000
-driver on a VMware-emulated Intel 82545EM. Reproducing required
-modifying the driver: a test-only module parameter makes
-e1000_clean_tx_irq() report a Tx unit hang on every hang check of one
-interface. netif_tx_stop_queue() is inlined into the driver, so the
-patched variant was e1000 built out of tree against the 6.12 headers
-with this change applied. With the fake hang held for 30 seconds:
-
-  unpatched: 15 "Detected Tx Unit Hang", no NETDEV WATCHDOG,
-             tx_timeout 0 -> 0
-  patched:   first "NETDEV WATCHDOG ... timed out 5052 ms" 5 seconds
-             after the first stop, followed by an adapter reset; the
-             cycle repeated 5 times (5052 to 5584 ms), each time
-             followed by a reset; tx_timeout 0 -> 5
-
-This patch was not booted on the net tree. The KUnit tests added in the
-next patch pass with this change and fail without it.
-
-I wrote the first version of the fix. Claude Code (Anthropic) reviewed
-it, wrote the current change, built the e1000
-reproducer and wrote this changelog.
-
-Fixes: 95ecba62e2fd ("net: fix races in netdev_tx_sent_queue()/dev_watchdog()")
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
-Link: https://patch.msgid.link/20261126160117.652865-2-cmcburney@telcobridges.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/netdevice.h |   14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/memstick/core/ms_block.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3433,6 +3433,20 @@ static inline void netif_tx_wake_all_que
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -1149,8 +1149,10 @@ static int msb_update_block(struct msb_d
+ 		if (error)
+ 			goto out;
  
- static __always_inline void netif_tx_stop_queue(struct netdev_queue *dev_queue)
- {
-+	/* A queue already stopped by the driver keeps the trans_start of
-+	 * the stop that set DRV_XOFF, so repeated stops from a driver hang
-+	 * check do not postpone dev_watchdog(). Neither the stamp nor the
-+	 * bit is written: a wake racing with this call leaves the queue
-+	 * running, as if it came after the stop.
-+	 */
-+	if (test_bit(__QUEUE_STATE_DRV_XOFF, &dev_queue->state)) {
-+		/* Full barrier, as given by set_bit() followed by
-+		 * smp_mb__after_atomic(), see netif_txq_try_stop()
-+		 */
-+		smp_mb();
-+		return;
-+	}
-+
- 	/* Paired with READ_ONCE() from dev_watchdog() */
- 	WRITE_ONCE(dev_queue->trans_start, jiffies);
- 
+-		dbg_verbose("block update: erasing the old block");
+-		msb_erase_block(msb, pba);
++		if (pba != MS_BLOCK_INVALID) {
++			dbg_verbose("block update: erasing the old block");
++			msb_erase_block(msb, pba);
++		}
+ 		msb->lba_to_pba_table[lba] = new_pba;
+ 		return 0;
+ 	}
 
 
