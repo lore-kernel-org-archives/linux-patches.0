@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441779;
-	b=QisH5Eh2GZr40DR9Gi3B3nXDf0wmY9sMPIsNcB5HKkgRmWvrg4AlbBmEEqBf3K1goMZS
-	 pjuWJ8ObdrR33o7P5XQM6oiNBhki+42Mt6imliXjZteOVdH5KNul5KXhG6YHLvnRmHG5R
-	 HY4asyb1SLl0O7HBgU8kTkrd8/tn6Mo9eLZt+pT/78WsrVSNnIXYhIyhluO8sBM7maG60
-	 4vVy7O0P1topjVRc+lAb1RBb7dp2O6H7bT7OoNx+Zow6gBg3dDiZOiGuvIevV27irpp4x
-	 ugYhzTvVJxTRLz0dQY/aiK3vfUpMBAcz85aqoP7q4gwvyabOU3N0hpfamwFw+CYJrRQ==
+	t=1797441782;
+	b=RTjoiWJGCWdv1WYgKzQWoo17GUdjd8JZ1rOYXzJQhXh8FgQXJNl2L5GIALULnUVH5ATB
+	 eSujRRYBSviEjLOopoSQ4AvuiLjC77S0IviJeP/WAgCb7VsEVtJY0yp/9zozLpofMzf89
+	 fHIvW/s0qyC4Oth2VBfMukuQGLVojcZ5pkJcjzFkuujge4ApdDKbsMujReL9S/I68t0nn
+	 ZyZ4QmJsRhyJP7rMAnpHO/loFtGbqllZeay8f7egQHO4+XoABLYcO7doSfSel1gyMAhz4
+	 9RDejAAvqpaHvp+qT94KJMKgs30cynun3S5BEeRtPVIDqZ8kyx9TajNyQxVIbWi6Fqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sDZM6hwo+dsv6CnqGAaz+5JBHMxGSR3C1u7ZU9kGJd4=;
-	b=SLGb+8GoXCfgPXlR+sU08GkA3wUrFkjqMAGb9XQWxa6a/7RogbnGxbFlyRKpash1Lh23
-	 kaoSjodnAt8h+yg19l9G8DPuFDt06PC9Ekg92oA0J1g0Ea0tawoHbaedQrQ3DEJapbBzL
-	 +rFhm2wT99IY2zTBzYcY3tbM6sNNtY+RPQSyRLBhyVxuybUyhH/P5Yw3x+3x1MKV/aCOB
-	 FY7xQpSPJaBnd19HsJ8KSlSBfuO/T6SqrEb2TpLKIK6K2WhdjtWhvJ1qSeRHXBY+zeBx/
-	 WmWWrz4iiMnQmWJmIY/JqHDrcVysNlxgduwt4xPDRXmRFqOMQGfSirC6pKLmHbVI48Q==
+	bh=lUMos1hAs9gtf/v0vg42w/LLFpevA2pxOq1w6mrudWk=;
+	b=MiXTxWnyODHaKaGXNjnjfK1mWikT70WuynmPLuYKd+mMfcdrh85AJpGH8hJU31UJm1CW
+	 ZDmlox6VT0igUlkc6lvup4XoeEXzZRmLcxyYIX0jHyPRLDv/HUQ13cSsC5tr1AqSymhlX
+	 LYeWNDjWWhh0rWv3/Cqtz8TyY9oj7NpFjGbz2NHVqA4VKQUlCM6ldrvvvZWalxUPfMoW8
+	 h69hrLuVA3I0nlZQEtPvjOY23bhu4VQqZoEsfNPwhElGUZUBThQWcQbp+pqb+ZC9JO2we
+	 A13fQqEYhnpH+aWjZ3mcyB52DFFRh+b6mf+HukM8oUkWJUTFNFB5luvpeOoSCOdnebw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yj5FoJw8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkahn9DX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B48A606A31D;
-	Wed, 16 Dec 2026 17:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1337B606A31D;
+	Wed, 16 Dec 2026 17:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yj5FoJw8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A078D1F00936;
-	Wed, 16 Dec 2026 17:22:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkahn9DX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A8B1F00936;
+	Wed, 16 Dec 2026 17:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441779;
-	bh=sDZM6hwo+dsv6CnqGAaz+5JBHMxGSR3C1u7ZU9kGJd4=;
+	s=korg; t=1797441781;
+	bh=lUMos1hAs9gtf/v0vg42w/LLFpevA2pxOq1w6mrudWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yj5FoJw8FGlaAYEmTM8+eCOQge0IEqDXZmPU6mv8lyKEVfwVW7wtoz4l9eCKNxgu0
-	 i7jzKXpV4Xj7C1FBQWLKYR00Knb4tmMpXJJwq2Hp5HanZ6anU2NKsLiieB6ayRu0AB
-	 ieCGGwDbCh/l2qUcCYT5yyP42iq7UoeQL5fSq8/g=
+	b=tkahn9DXHnbBBWfkiQ+Ncl1zzffoTLmL/iGZr/0zEmguUFv3TIen43KJ3sAhfRmCp
+	 AI+c6spRZ3JzFMoz3sD9tSzuRMEYxq3lGTAjeIIlDA0zReFzdNCOSjw8Q2f8H0FDR0
+	 aAUhDepiRgYlLeEe/4k+6yM7eoGQwCsGNn42nRwI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Daniel Quolke <daniel.quolke@mailbox.org>
-Subject: [PATCH 6.12 545/747] USB: core: Add RESET_RESUME quirk for Keychron Ultra-Link 8K receiver
-Date: Wed, 16 Dec 2026 15:50:15 +0100
-Message-ID: <20261216145320.499318858@linuxfoundation.org>
+	Yige Jiang <yigejiang86@gmail.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Subject: [PATCH 6.12 510/747] drm/mediatek: Keep the mutex node reference across deferred binds
+Date: Wed, 16 Dec 2026 15:49:40 +0100
+Message-ID: <20261216145319.671753761@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,39 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Quolke <daniel.quolke@mailbox.org>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-commit ef03f7df332f785baa98714b0565688693ca2ab2 upstream.
+commit 1b1dbdb20548d5f100b00ac14eed793196a9d2ff upstream.
 
-The Keychron Ultra-Link 8K wireless receiver (3434:d028, firmware 1.06)
-disconnects from the bus on its own a few minutes after every system
-resume. No error is logged before the disconnect; the mouse freezes
-briefly while the receiver re-enumerates.
+mtk_drm_probe() acquires private->mutex_node and releases that reference
+on probe failure or in mtk_drm_remove(). The component bind callback does
+not acquire another reference, so it must not put the node when the mutex
+platform device is not available.
 
-Resetting the device on resume instead of resuming it normally avoids
-this. Booting with usbcore.quirks=3434:d028:b has kept it stable across
-suspend/resume cycles.
+If this bind failure propagates through component_master_add_with_match(),
+the probe error path puts the same reference again. A bind attempted after
+probe has returned can also leave the stored node without its reference
+for a later bind or remove.
 
-Cc: stable@kernel.org
-Signed-off-by: Daniel Quolke <daniel.quolke@mailbox.org>
-Link: https://patch.msgid.link/20261104164020.69235-1-daniel.quolke@mailbox.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Remove the bind-time put and leave the node reference with its probe/remove
+owner.
+
+Fixes: 119f5173628a ("drm/mediatek: Add DRM Driver for Mediatek SoC MT8173.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/confirmed-20261105-38-2e09963f1b23@gmail.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/mediatek/mtk_drm_drv.c |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -638,6 +638,9 @@ static const struct usb_device_id usb_qu
- 	/* ezcap401 - BOS descriptor fetch hangs at SuperSpeed Plus */
- 	{ USB_DEVICE(0x32ed, 0x0401), .driver_info = USB_QUIRK_NO_BOS },
- 
-+	/* Keychron Ultra-Link 8K receiver - disconnects after resume */
-+	{ USB_DEVICE(0x3434, 0xd028), .driver_info = USB_QUIRK_RESET_RESUME },
-+
- 	/* GameSir G7 SE */
- 	{ USB_DEVICE(0x3537, 0x10a0), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+--- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
++++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
+@@ -642,7 +642,6 @@ static int mtk_drm_bind(struct device *d
+ 	if (!pdev) {
+ 		dev_err(dev, "Waiting for disp-mutex device %pOF\n",
+ 			private->mutex_node);
+-		of_node_put(private->mutex_node);
+ 		return -EPROBE_DEFER;
+ 	}
  
 
 
