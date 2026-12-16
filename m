@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443823;
-	b=5iKEaPx6PO5kFA4MbJcLFx4lahWYS1klQh19DzeOc6isVvfpx3onxW4ttOsFjaXwduQy
-	 qWOo0UqDMyJCboCyb37lnRNLoJThScWfnCsMnBMLbn/NuBLwdMVVsEXBqz0FefEksy7oM
-	 jOUhmgapM3z5RAUfwDMTo4aGWXPKyk5ffFU3G8Jb7//MvP6fJiYcd+83FkAJoxUtskf4K
-	 +s3WefBOBc8NnsCQ+hQF5iysmXWxyD8wwiKY1zDA54RrPzvxhBCIQbpw+6P7jx77lwlnx
-	 d+DP4Sa3QMX//TlpGdIRmkZzGq5RSoCPCtWvpQm+Np0K4rs2CiUF7V1SBDw9fPGaGdg==
+	t=1797443826;
+	b=Z/8rEAXMmvZfovwGnGlQwezOmpHecGqc6ZJ15GchU/KnINh0ht43NB/15XGRCFWpOJcV
+	 2do/5IZvDCEGaXBsCkHwGMqwixkI9wedgT/rnNwi+JPMABMyEEjsiMU22dDIxWBmHzcjm
+	 nSz9N7a7hZkQoQWaMVFNBM7s/bxolPP2m4sXFNDcok65Kq9p8sEic4A2SmTDfdcu51dik
+	 F8hiZ65s0ZaUX6o6ZT4a0bbDiYhlVd7UQgbNxuSSQ3aQJ0Y/HtFCVLjqDrkz1wCkG+DCm
+	 O6mrHIg3VPviFG8eSnW3waAsXbWDMZs/E9IpLFbXMjQuAUrbnkMvsmgjW6usFHbbdog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443826;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4V/1SXinZ48IJnSzCCf7qg6WI1ciRAzgmv0fxl67stA=;
-	b=ea2+iWtMztuZQsMlKY7Tgevj6odEaIazT61aqTnonk3W4rtvlEFCXlhBczywhVBV2XgE
-	 iXgwhSgp9qpmYRt280GP+X3c8HvVrmQ0ALOzEy7vo138ygaRMHrR+KH4j3O17MjY658MK
-	 qAhe2Tt8QuLs2zcJDnHppCxkS8OcaFARAOiTjx9aC+XPLtRC6Bbbw8gpbv8XtfNfHbs0G
-	 LHRNv0Zt6y2isC97R+AOVyIntQb8gEEvGDpOLsYnUAMvc4+TGiPKBCWfihfw7Jn7NkHwl
-	 i+Rc9eFU4Pm9q5PEX2L/hLz7TMntbSFzOEi+PcaWC03nQGx+SXi0DuMOORD+Ja/Fq2g==
+	bh=Hrp5eqHhaUDAd7lIsTOinBbRWJRzudgLeTaUzmVF9eg=;
+	b=GZYr7WxrtOhIfOtW2GfVmN5SpbtuMBwiPn33jTl1uBQHbQiEfKcTCXuHmk4eSCbBOzFo
+	 bB3Xs39lKN6GPgfTFHw/jZEM8/cRbwf9pEQTbEBZl6YTM8sMPxlcLsg3E/rVZnOpqEX3E
+	 if0nmFj97KexUlPoDfnCyV49MN56JGGbwbFpRZ5gMulOnyCVwuVPSxmlUvJZ/ewUMNzRk
+	 59no4kun0qtDqDhqih2fYqK3w4YjcZS7c9MmWbDZBMEpVzvzVZocDVb7QhNtkWqXrA1SR
+	 tS6s8lH+Scp5tLoKuNIjQYdpKhQ/Z34aUW0vEklHLq7oZ9hmaLW7fhX+kvcg5oiPSUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gekCpfcI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DZXEwe4H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EC7606A338;
-	Wed, 16 Dec 2026 17:57:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADD7606A33A;
+	Wed, 16 Dec 2026 17:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gekCpfcI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C521F00936;
-	Wed, 16 Dec 2026 17:57:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DZXEwe4H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688811F01562;
+	Wed, 16 Dec 2026 17:57:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443823;
-	bh=4V/1SXinZ48IJnSzCCf7qg6WI1ciRAzgmv0fxl67stA=;
+	s=korg; t=1797443825;
+	bh=Hrp5eqHhaUDAd7lIsTOinBbRWJRzudgLeTaUzmVF9eg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gekCpfcIg65ZSRd7CYub40JHOM+5AzShEaDM9aeEuU3l3LaUdujjITaMKI2mYLVxk
-	 kIQV05+Bn8/vT/pklSFM7ZBJVhmrcTjkX0etkGQAU1P6qlrXjkWseIVwrCyY3h0avh
-	 wBCikJ9BYq5RWnZBFQra1lv2JWviW49b9IsK1T1g=
+	b=DZXEwe4H18/duV+J3FtaOvcINoygYYAKMvrONQQ7bi8bjo252f8FwAsnfKs5/D1Uw
+	 iEa/pWstQglHc77EbOmCN42hVKSgnInwfrO/DGAooRIl72wBWoFB0CXLlUDQF8hDtq
+	 lK6mucc6sLYN2nLMPjXKlouCbH170iIfJbuEpxHs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	Kevin Cernekee <cernekee@gmail.com>,
-	stable <stable@kernel.org>,
-	"Claude Opus 5.5" <noreply@anthropic.com>
-Subject: [PATCH 6.6 522/631] serial: rp2: remove ports on IRQ request failure in probe
-Date: Wed, 16 Dec 2026 15:51:38 +0100
-Message-ID: <20261216145308.079811152@linuxfoundation.org>
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 6.6 523/631] slimbus: qcom-ngd-ctrl: Fix potential DMA buffer leaks on teardown
+Date: Wed, 16 Dec 2026 15:51:39 +0100
+Message-ID: <20261216145308.108314928@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,48 +67,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-commit dd590dea30fb33bf016ad1302e56cccce515f946 upstream.
+commit 177918ccb90a468fd9b0890b507990278851a03c upstream.
 
-Since commit 016002848c82 ("serial: rp2: use 'request_firmware' instead
-of 'request_firmware_nowait'"), rp2_probe() loads the firmware and
-registers all the UART ports (via rp2_load_firmware()) before requesting
-the IRQ. But if devm_request_irq() fails, probe just returns the error
-and leaves the ports registered with the serial core.
+DMA teardown terminates transfers and releases the channels but leaves
+the coherent message buffers allocated. A subsequent initialization
+overwrites their addresses, and removal loses them permanently.
 
-rp2_remove() is not called for a failed probe, so the ports stay
-registered, pointing to a card whose devm-managed memory (card->ports
-included) and iomaps are freed. Any later access to the tty devices
-then results in a use-after-free.
+Free the buffers after terminating DMA. Clear channels released during
+initialization failure so teardown cannot free the same resources again.
 
-Call rp2_remove_ports() when the IRQ request fails.
+This issue was found by our static analysis tool under development.
 
-Fixes: 016002848c82 ("serial: rp2: use 'request_firmware' instead of 'request_firmware_nowait'")
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Cc: Kevin Cernekee <cernekee@gmail.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261125084059.84951-1-jirislaby@kernel.org
+Fixes: 917809e2280b ("slimbus: ngd: Add qcom SLIMBus NGD driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232815.537957-3-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/serial/rp2.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/slimbus/qcom-ngd-ctrl.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/drivers/tty/serial/rp2.c
-+++ b/drivers/tty/serial/rp2.c
-@@ -755,9 +755,9 @@ static int rp2_probe(struct pci_dev *pde
- 	rc = devm_request_irq(&pdev->dev, pdev->irq, rp2_uart_interrupt,
- 			      IRQF_SHARED, DRV_NAME, card);
- 	if (rc)
--		return rc;
-+		rp2_remove_ports(card);
+--- a/drivers/slimbus/qcom-ngd-ctrl.c
++++ b/drivers/slimbus/qcom-ngd-ctrl.c
+@@ -702,9 +702,12 @@ static int qcom_slim_ngd_init_rx_msgq(st
+ 	return 0;
  
--	return 0;
-+	return rc;
+ rx_post_err:
++	dmaengine_terminate_sync(ctrl->dma_rx_channel);
+ 	dma_free_coherent(dev, size, ctrl->rx_base, ctrl->rx_phys_base);
++	ctrl->rx_base = NULL;
+ rel_rx:
+ 	dma_release_channel(ctrl->dma_rx_channel);
++	ctrl->dma_rx_channel = NULL;
+ 	return ret;
  }
  
- static void rp2_remove(struct pci_dev *pdev)
+@@ -739,6 +742,7 @@ static int qcom_slim_ngd_init_tx_msgq(st
+ 	return 0;
+ rel_tx:
+ 	dma_release_channel(ctrl->dma_tx_channel);
++	ctrl->dma_tx_channel = NULL;
+ 	return ret;
+ }
+ 
+@@ -1132,11 +1136,19 @@ static int qcom_slim_ngd_exit_dma(struct
+ {
+ 	if (ctrl->dma_rx_channel) {
+ 		dmaengine_terminate_sync(ctrl->dma_rx_channel);
++		dma_free_coherent(ctrl->dev,
++				  QCOM_SLIM_NGD_DESC_NUM * SLIM_MSGQ_BUF_LEN,
++				  ctrl->rx_base, ctrl->rx_phys_base);
++		ctrl->rx_base = NULL;
+ 		dma_release_channel(ctrl->dma_rx_channel);
+ 	}
+ 
+ 	if (ctrl->dma_tx_channel) {
+ 		dmaengine_terminate_sync(ctrl->dma_tx_channel);
++		dma_free_coherent(ctrl->dev,
++				  (QCOM_SLIM_NGD_DESC_NUM + 1) * SLIM_MSGQ_BUF_LEN,
++				  ctrl->tx_base, ctrl->tx_phys_base);
++		ctrl->tx_base = NULL;
+ 		dma_release_channel(ctrl->dma_tx_channel);
+ 	}
+ 
 
 
