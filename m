@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444584;
-	b=5eYk+TKTls8e3fT9ULRcuAwvLDSmNx1ZZHvmmT4/eX2iA3jG79S6IRK5fZuzC/zs/PRX
-	 7LDSLGaPsf+xL75TOZVHUJJj9cZjDF/UEJ/tLDjq3SC1BP6e387Ri0WAKPk5fs89Ff5kx
-	 5Ah+b44UoLygkAD0o3yNNjxHD1EMYFb7jzoVnVG+jI+rRmmYOrSg96i+0YcWiJlTaKHNs
-	 BRt8ot3t0Lood1EKaFM8XL/6kGwuqpm6IpqDMJMR2RgnwZ/YcJDUehJZG0D4Bq9/5i1k6
-	 skH/9h1PwrnOSVwfsTCTGW/G/bQiAd5NrEYS7xXU8QS7m14N3vlMoK6OYaD4/U9ZDSQ==
+	t=1797444587;
+	b=OUfcjE/pUWeV+3WxM7GwxZ71yL+bknlK61GA8ysFhuIZH3J3bJHVLhFP4GzzPRZ26vDx
+	 jUb6e1RueF4PQsrdAcJxfu3JEjuqRWaMpNQWQnmde3TrpCkzzKkcFjk50iA8LmG4uh2GQ
+	 Y6kV0/fZtXC0ghaRhT8+XFJGcEWD5MDBlzv/GzMAe2QIy3WXSvChZEk61Byp6HWZaRep5
+	 T15b8jGERI/VGUFg6029P6skbJ+fPwV1dPT7kA01xI46h8bt8/wp+1q8aZPHcaRnFx1JA
+	 F0aX4bV4WVA2Sc/kZznlDethEoY+lRD2DvBNKSgcEK07pHYWFVxETx54t8lBv58qjkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444587;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+LUV5OFozN5dsOXnxdyBM1z7l8fWJMtMAFaootwj44I=;
-	b=GHhfxup4KeZsQKk59CYFHmpOB4CqrXfK1tXeVaSZIJxdqHL8QDmDQAsipeUK2aIiW0Kz
-	 W51uGi+/a49dclnSnMljY5G16kv83fxm5jMOpjXWcRrqBVpU/Nsn9ZkGEtbhz0qzJCjHy
-	 qKz3hI9StV7O84FS93bhitcfpX5bvGQWK4xgN8fk+IRwcyYeuOxTwDzDaIKXosAEUrTpP
-	 M0o2FmYU6j8C/PQo75lbsC0TTMTAJtCn+mgWxue2ElbdpNkFU3AnC2vZBb73SnaX+N1Jc
-	 XLrTQhPCFUR4++PrKJL/8ou5jRlODS0ZCz8S9qZFWKLWhqTwGgxuwTmnin1BVKSr9iA==
+	bh=oPdDJUtyiR3pFimZ10L3oMUP1VwGP+eIkmFGiGr+0nw=;
+	b=gxIgCKiGQ408nVcu0ZH2rpI1vQcs6zO+RoSe17IK5AYdqzf7ZbPzSmR/J8m48uzg1qHE
+	 PdiYFMQcphLPv7p2kn7MyJRS4Skdfpq3fctSsssxrQYzsKTrGwZPmDjst8poKkFq7qnhh
+	 alqrTV7egeYTvjNWuu1+JP4WgVyh2MxXc9caMKfs9dUi/nmB0mVxMveoYoVkALl5QM0Du
+	 l8o+0Uiq/4Y8WjTU+RMO78rCTo3/nGKpRL2Q4wMrEnIkjkuqx9tVU2mpVaSqeb/VjszBP
+	 O0ovL7/s2USAeN7VDYgbULXe+PufboIDb2k7Gj6KcO2HFEGVSmNkW1cuRDP8wA71FFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUwfAvxO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b62KfLSD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E570606A32D;
-	Wed, 16 Dec 2026 18:09:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3319606A69E;
+	Wed, 16 Dec 2026 18:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AUwfAvxO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0011F00936;
-	Wed, 16 Dec 2026 18:09:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b62KfLSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B5DC1F00936;
+	Wed, 16 Dec 2026 18:09:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444583;
-	bh=+LUV5OFozN5dsOXnxdyBM1z7l8fWJMtMAFaootwj44I=;
+	s=korg; t=1797444586;
+	bh=oPdDJUtyiR3pFimZ10L3oMUP1VwGP+eIkmFGiGr+0nw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AUwfAvxODsyq4aou8OwXK8V2Nx/AxLFH0cp/xD6Kj8hts4h+4+N1gUcsafGxfVlNv
-	 BV+swf+5n8eK8byNANZviHbjbXp14d1iyAXadk7aUec00xn6NIOSOPxGtVHKlzsQdj
-	 m7oy6jSHiyJ2TPqk4/TZR1WiYHAg303puZtTf3ow=
+	b=b62KfLSDqXHC5P6WbgrpeL8wqYbR87VApzCsPBPQfN4e04ai0KkyJ2Pw6I0YyQfL5
+	 lgtjdVuobDPBBrympNRocZQTW4+pHB4mzLWpGZwcvsRCA15mNYsoDklt6Ajc9JNpPU
+	 HHnh1zgbNKmgi95d0dMPdjP5pjo2ATER2s7ta/gM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Sungwoo Kim <iam@sung-woo.kim>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 158/540] bpf, sockmap: Dont let an SK_PASS verdict cover the next message
-Date: Wed, 16 Dec 2026 15:46:55 +0100
-Message-ID: <20261216145250.528784775@linuxfoundation.org>
+Subject: [PATCH 6.1 123/540] ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
+Date: Wed, 16 Dec 2026 15:46:20 +0100
+Message-ID: <20261216145249.412944469@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,67 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Sungwoo Kim <iam@sung-woo.kim>
 
-[ Upstream commit f4c044966d6c896c46ea0fd929df3b7c06529ef8 ]
+[ Upstream commit e93088bd28c79c86290ea1c6e8460cf67aa09001 ]
 
-tcp_bpf_send_verdict() keeps the verdict of the sk_msg prog in psock->eval
-and runs the prog only when eval is __SK_NONE. For __SK_PASS it resets eval
-only after tcp_bpf_push() returns 0. But the push can release the socket
-lock in sk_stream_wait_memory(), and it can fail. Then another
-tcp_bpf_sendmsg() sends its message and does not run the prog.
+Fix two incorrect fixup definitions in alc269_fixups[].
 
-With bpf_msg_apply_bytes() the verdict covers apply_bytes bytes. After a
-failed push, apply_bytes still includes the sent bytes. Thus the verdict
-covers more bytes than the prog requested.
+The pin configuration table is missing a zero-initialized terminating
+entry, which can cause the pin fixup handler to read beyond the end
+of the array.
 
-Reset eval before the push when apply_bytes is 0. If this push fails, the
-prog now runs for the rest of the message. The same already occurs when a
-message does not fit into one sk_msg.
+Additionally, ALC236_FIXUP_DELL_DUAL_CODECS incorrectly specifies
+HDA_FIXUP_PINS instead of HDA_FIXUP_FUNC while providing a function
+pointer in v.func. This causes the fixup handler to interpret the
+function pointer as a pin configuration table.
 
-When the push fails, subtract the sent bytes from apply_bytes. When
-apply_bytes is not 0, eval stays __SK_PASS during the push, and the prog
-does not run for another message, as today. The verdict must still cover
-the bytes that a failed push does not send. But such a message also lowers
-apply_bytes. Thus, if apply_bytes is 0 after the subtraction, end the
-verdict, as after a push that returns 0.
+Add the missing terminating entry and correct the fixup type.
 
-Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-4-alexei.starovoitov@gmail.com
+Fixes: 35fdc6e1c160 ("ALSA: hda/realtek: Add subwoofer quirk for Acer Predator G9-593")
+Fixes: a4517c4f3423 ("ALSA: hda/realtek: Apply dual codec fixup for Dell Latitude laptops")
+Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
+Link: https://patch.msgid.link/20261208222448.2933219-1-iam@sung-woo.kim
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ sound/pci/hda/patch_realtek.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index b9c7c569abaea..8f7d27d867d42 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -426,8 +426,22 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
- 
- 	switch (psock->eval) {
- 	case __SK_PASS:
-+		/* The push may sleep without the socket lock, and it may fail */
-+		if (!psock->apply_bytes)
-+			psock->eval = __SK_NONE;
-+		origsize = msg->sg.size;
- 		ret = tcp_bpf_push(sk, msg, tosend, flags, true);
- 		if (unlikely(ret)) {
-+			/* A part of it may have gone out */
-+			sk_msg_apply_bytes(psock, origsize - msg->sg.size);
-+			/* Another sender can use up the rest during the push */
-+			if (!psock->apply_bytes) {
-+				psock->eval = __SK_NONE;
-+				if (psock->sk_redir) {
-+					sock_put(psock->sk_redir);
-+					psock->sk_redir = NULL;
-+				}
-+			}
- 			*copied -= sk_msg_free(sk, msg);
- 			break;
+diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
+index f36c84105ed92..d2c9c49c80f9a 100644
+--- a/sound/pci/hda/patch_realtek.c
++++ b/sound/pci/hda/patch_realtek.c
+@@ -8868,7 +8868,8 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+ 			{ 0x17, 0x90170151 }, /* use as internal speaker (LFE) */
+-			{ 0x1b, 0x90170152 } /* use as internal speaker (back) */
++			{ 0x1b, 0x90170152 }, /* use as internal speaker (back) */
++			{ }
  		}
+ 	},
+ 	[ALC299_FIXUP_PREDATOR_SPK] = {
+@@ -9776,7 +9777,7 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE,
+ 	},
+ 	[ALC236_FIXUP_DELL_DUAL_CODECS] = {
+-		.type = HDA_FIXUP_PINS,
++		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc1220_fixup_gb_dual_codecs,
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
 -- 
 2.53.0
 
