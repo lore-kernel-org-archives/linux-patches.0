@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439031;
-	b=BqnPZ1Uu2eV3V29Xlf47SAQ7EEG33Cz6i1Mv3YsH7w1XhzUmpo+5pcoDESyX8idVJSw/
-	 fDn7wj/Ows0CYj8BT2YuTyRi2pwPGpcS2F5hblsayfGNK10Gyp22DCakzDmZuLtm+6W50
-	 XKKqIJb/GIWM01mP6JLFODvtEOnasA+6UWb/i8SoN24hNkA2rGeeHDkhP5i+mCpdoEMRn
-	 Sp6VLvYkET5E8dZhQAy0SwrR+NUqFenUA1/G+6NpoZybeOUot1q39UYsX5MPDrS5zTIep
-	 GaSM9FIu5UcT92db7SZ+KZWR39xXDYmm/nIWZpsco/A+wpL5nTb649DktjAtV+mhY2A==
+	t=1797439034;
+	b=0UUjP0LkgcqLcbPy2bQ5zTPQcyMFrzq3wj+epEb2mWHDfH26VQalRq7u8jLcIozdmA5s
+	 xSJ2PXKeipwEd+PAItmc4lDZqFDMZoQ7aGAdTV5n+LRq/8go0yA/K+H1yeJfExKRxrgWz
+	 8W/f2lfmWyhNN/ge6ejT7T99+Gx6AkSRtXbovEq0aEtle7XUCkXOj+PsBU5VUnqMhwVsJ
+	 VK6Ue8ihA9l0HaKd5twdBRhiQ4YVH7eGydj/adyPiz9MrWY2sSPdT3vUgkuXMgft9j/Dr
+	 n+nU0CdMA7qx53L69r8kzr4yH1iWIOvH0KZk1Zc2D/KCtksTaCBuC5vY57y6qLksa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439034;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6mlNiFmrHNHRO03Nm59wqiKXrAKlqr+FDRu9eJHninE=;
-	b=4juo2ceo4PJOc0RQDg+1QYmpZiI/AdmqXALknURP0vIFzYyTu0zZnAFuI0VmZINNPT6o
-	 FOt5/Bxim9EE+y7TyDrHztaFIWgoceZCOOwEQBzjIJVpqaCRpNUr2/fXNpFNG+z+hpyNn
-	 Kxhf/YaeTnOkxR6RJglWhtx6wT6knM1TB5nnuT3JGj1UIJbbf6lWyQa5aQME6N1jR5K3q
-	 MAdFgpawQWEJhBDw+NDPlA3Gh0JU/8LWAgTlAbHOOcy3Js7rqPUJN6CSshBpub5Apj7Nc
-	 6i33hzVDJ9EESA2OTajnf/9Wz7bihS7inIj6qZDC7iF88robLmTEtAI/R5JIaKYz+Ug==
+	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
+	b=gUYpO0aUuxJOiMxsGcwtFL6yVo1bq3kUeG1QIJnPveXmtme53G31EW60YmFwGQpQEG/8
+	 7cpFwonImvB8QgmbiduP8EAJhZjWDqTp0sDT2x9yWHYliAXIRVTHPCAUfZEY0xEXgdw+q
+	 TZ6jDZ0lTCtXd5w9Mc2KnP/1ISKQFp8YLkCJLGSGyPMzzJ9iCkXJwFORIzg1r59JyPFjH
+	 0j2JhYDCtEjigfLFr4N1OJdaFTGn3vfhEhnELoMBapg81+FoEn42RrkZIscYinf23vetB
+	 6pvxThqSDt0oMhxSSykawqgZ7liRZzqBoaHLoUl+xYda1d+w+SXZrMvNVw9fs3n7zKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=buGF8rRC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="knPc/r1+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA54606A31D;
-	Wed, 16 Dec 2026 16:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D3F606A322;
+	Wed, 16 Dec 2026 16:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=buGF8rRC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8C0B1F00936;
-	Wed, 16 Dec 2026 16:37:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knPc/r1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CECF1F01565;
+	Wed, 16 Dec 2026 16:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439031;
-	bh=6mlNiFmrHNHRO03Nm59wqiKXrAKlqr+FDRu9eJHninE=;
+	s=korg; t=1797439034;
+	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=buGF8rRCVECgAO0ubz5HM7Pw1owcwR97rm1Lt1knCcMgyt5dgYwyzenH9djRKn7cG
-	 qXzW4JLqFLbl1UNFK0yiDN88l8sibrSHrkR6n3oePiGck5pMtGobcjdgQM/vmDjt64
-	 8JjU4E+2NOr0pFB664lvY0SG3EFhHuIEz2uUMZ50=
+	b=knPc/r1+pKWbw87RDAlz+bOdDCDuMrbSUx13IswUHanzS/px0+YnlQFiVnyu0CYIG
+	 CPELdVYippKzl/XhziubTCJ0Sviirt8l7ymHSijkCrpMwTe2KPeXkdrUS6oGxF7O+A
+	 5ODVe1iZOWBwhqN+C3YJGUxj95+L+cGY9Qk9QvIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>
-Subject: [PATCH 6.18 551/986] drm/amdgpu: run prepare-phase eviction for hibernation on APUs
-Date: Wed, 16 Dec 2026 15:46:50 +0100
-Message-ID: <20261216145342.149119562@linuxfoundation.org>
+	Cen Zhang <zzzccc427@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 516/986] xfrm: hold migrated states through rollback
+Date: Wed, 16 Dec 2026 15:46:15 +0100
+Message-ID: <20261216145341.355432487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,61 +68,178 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-commit 8e81983738d6f3a494e0a7c7b2687f0e3b7ab1cd upstream.
+[ Upstream commit f0e68014f4ac1653b2980ab76744f4dfdffdbac5 ]
 
-amdgpu_pmops_prepare() returns early when neither s0ix nor s3 is
-active.  On an APU both helpers test pm_suspend_target_state, which is
-only set by suspend_devices_and_enter() and so is PM_SUSPEND_ON
-throughout hibernation_snapshot().  As a result amdgpu_device_prepare()
-is skipped for hibernation on APUs, and with it the VRAM eviction and
-ttm_device_prepare_hibernation() that the PM notifier sets in_s4 up for.
+xfrm_migrate() needs to keep each new state alive until it either commits
+or rolls back the migration. xfrm_state_migrate() publishes the successor
+using its initial reference as SAD ownership, then returns it without a
+caller reference. The pointer saved in x_new[] can therefore outlive the
+state.
 
-The eviction instead happens from amdgpu_pmops_freeze(), after
-hibernate_preallocate_memory() has already sized the image and after
-pm_restrict_gfp_mask() has made it impossible to swap anything out.
-Everything evicted into shmem/TTM pools at that point lands in the
-image unaccounted for, and under memory pressure snapshot creation
-fails:
+A legacy migration can find an existing policy with no matching templates,
+install a successor and then fail xfrm_policy_migrate() with -ENODATA. If
+the successor inherits a finite hard lifetime and the migration task is
+delayed before rollback, expiry and GC can finish first:
 
-  PM: hibernation: Not enough free memory for image creation
-  PM: hibernation: Error -12 creating image
+  Migration task                  Timer / GC
+  xfrm_state_migrate()
+    publish xc, arm mtimer
+  save xc in x_new[]
+  xfrm_policy_migrate()
+    return -ENODATA
+  <task delayed>                  xfrm_timer_handler(xc)
+                                    __xfrm_state_delete(xc)
+                                    drop SAD reference
+                                  xfrm_state_gc_task()
+                                    synchronize_rcu()
+                                    free xc
+  xfrm_states_delete(x_new)
+    xfrm_state_delete(xc)
+      spin_lock_bh(&xc->lock)
 
-Discrete GPUs are unaffected as amdgpu_acpi_is_s3_active() is
-unconditionally true for them.
+The control mutex does not serialize the timer or GC, and migration holds
+no RCU read lock across this interval. Rollback consequently accesses the
+freed state's lock. This also affects the PF_KEY migration entry, which
+uses the same helpers.
 
-Don't take the early return when adev->in_s4 is set, so the eviction
-runs in the prepare phase, before the image is preallocated.
+Take a caller reference before installing the successor, and release it
+on installation failure or after the transaction succeeds. On rollback,
+delete the successors before dropping their caller references. This keeps
+each allocation alive even if its timer has already removed it from the
+SAD.
 
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/4711
-Fixes: 06f2dcc241e7 ("drm/amdgpu: fix pm notifier handling")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Link: https://patch.msgid.link/20261204-amdgpu-apu-s4-prepare-v1-1-1658fb81d9c9@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 9d51c9ed1cd033a1aa7318dee554635ca4a6661e)
-Cc: stable@vger.kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The reported execution used trace probes and paused the netlink migration
+before the rollback lock access while the normal timer and GC ran. The
+userspace setup installed an SA with a five-second hard lifetime and a
+policy without templates using ordinary XFRM requests.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
+    Read of size 1 at addr ffff8881076d6248 by task python3/417
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     kasan_report+0xe0/0x110
+     __kasan_check_byte+0x36/0x50
+     lock_acquire+0x113/0x2f0
+     _raw_spin_lock_bh+0x38/0x50
+     xfrm_state_delete+0x26/0x60
+     xfrm_migrate+0x11af/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
+
+    Allocated by task 417:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_slab_alloc+0x89/0x90
+     kmem_cache_alloc_noprof+0x20b/0x5f0
+     xfrm_state_alloc+0x28/0x5d0
+     xfrm_state_migrate_create+0x55/0x2470
+     xfrm_state_migrate+0x37/0x450
+     xfrm_migrate+0x80b/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 11:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kmem_cache_free+0x242/0x580
+     xfrm_state_gc_task+0x533/0x730
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff8881076d61c0
+     which belongs to the cache xfrm_state of size 936
+    The buggy address is located 136 bytes inside of
+     freed 936-byte region [ffff8881076d61c0, ffff8881076d6568)
+    ==================================================================
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adapted reference handling to xfrm_state_migrate(), which still creates and installs states inline. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/xfrm/xfrm_policy.c | 5 ++++-
+ net/xfrm/xfrm_state.c  | 4 ++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
-@@ -2597,9 +2597,11 @@ static int amdgpu_pmops_prepare(struct d
- 		return 1;
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index ca08cca9d5ef0..774f89f533398 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4743,6 +4743,7 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 	/* Stage 5 - announce */
+ 	km_migrate(sel, dir, type, m, num_migrate, k, net, encap);
  
- 	/* if we will not support s3 or s2i for the device
--	 *  then skip suspend
-+	 *  then skip suspend, but not for hibernation: resources need to be
-+	 *  evicted here, before the hibernation image is sized.
- 	 */
--	if (!amdgpu_acpi_is_s0ix_active(adev) &&
-+	if (!adev->in_s4 &&
-+	    !amdgpu_acpi_is_s0ix_active(adev) &&
- 	    !amdgpu_acpi_is_s3_active(adev))
- 		return 1;
++	xfrm_states_put(x_new, nx_new);
+ 	xfrm_pol_put(pol);
  
+ 	return 0;
+@@ -4754,8 +4755,10 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 		xfrm_pol_put(pol);
+ 	if (nx_cur)
+ 		xfrm_states_put(x_cur, nx_cur);
+-	if (nx_new)
++	if (nx_new) {
+ 		xfrm_states_delete(x_new, nx_new);
++		xfrm_states_put(x_new, nx_new);
++	}
+ 
+ 	return err;
+ }
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index e76e6fd43e133..be62bd6345cd4 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2194,6 +2194,9 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+ 	if (xuo && xfrm_dev_state_add(net, xc, xuo, extack))
+ 		goto error;
+ 
++	/* Hold a reference for the caller before publishing the state. */
++	xfrm_state_hold(xc);
++
+ 	/* add state */
+ 	if (xfrm_addr_equal(&x->id.daddr, &m->new_daddr, m->new_family)) {
+ 		/* a care is needed when the destination address of the
+@@ -2206,6 +2209,7 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+ 
+ 	return xc;
+ error_add:
++	xfrm_state_put(xc);
+ 	if (xuo)
+ 		xfrm_dev_state_delete(xc);
+ error:
+-- 
+2.53.0
+
 
 
