@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436638;
-	b=jNcx+0+POh09hNIl4Ykqgq7tA3Z3oFODzj1ddqrm0d8AE4LEv/1NmtHBDz5CeF219GLb
-	 4YQoOf13Ji2k8pdQa/shTa+4X/s8zvZ0vSaPf2vVg8E554yroBtWdye3Fan5Hd0vgC1p8
-	 RILaC7j8HmdGdBaA5SZbiXR1S/UylqiddMDSm6VIInsMIKJ2n6b/LzUQZkkcLHVg65cDy
-	 tSaLE6jY75tpt4npjyIgR+rBMqGwY0Qjtxe+ZOVlc19QvRMhhDgu09dy1wniloNqo2KCJ
-	 AyKXztKnGZoCf1ZaKpKmpzTLd70uG452iqNUSmOitPmHlcmRgz6g3LmUO7XMd7SGkmQ==
+	t=1797436641;
+	b=2ne8donUbydEPRoZ3ZQU21YUE55h7ujPW1RLIcvfO3ABANxU7o77esF3Gmmy8+TmtxZ4
+	 HExyhgDlmOcTZ/DdCyqdhBDqK7BzZjIcwOTg4r5y00Su7SX+94PaJowiqnDki27Wxn4O9
+	 4XX7M7yKkBDniJ8rFyPlauZABCb+LIBwXctQvtODL/XorW99KlPbIhE9qnzNEC8BkDP6y
+	 v3zkxHgdqr4bQ6bh/Ll3RpP2XGio4C27fnjMrNXkxvDyXmdoluoSC+UEz7TVaqZmBWK2V
+	 EDdsaV4GYPt3EoYlAC/0tYwmMTzST4xbCwXIeGvcpXen5MR2Ht3/OWDVPuquhY1mmGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0SL8QteZVgVYMTkVQyxh2dBvv5Wt6KjnfT4PaEbnwTM=;
-	b=iXvPnAaPEh/ic0g39lVB9/lOQHBUK9ZdGC/OlmIPo8FoaUX8hMV4WZ5hWhrd71l79SQq
-	 nrzLeMi9h4fNaDvbJ3ftZi5Iq4ogtx9dn9U3YPwU15qHOi7nKFGFy2AP5LSwoL/vNl9eK
-	 nWbEZKyGwHaF4S+ETcKtnJN+ehW0DBC7lke59/NByDCWPg04tqoq0hAf7wPMTjeLTD8aL
-	 +rEOwR+CCPyC6v5wxujXcB6gN2PjB8dYMcCjK/0HQWY6kYqPZiqWZWMYEk5ClmADTH9Tn
-	 4RLDbLwpY2U/j/gwZ1GIrQnyBQRM+XYTGqjZn5G+CMFd2mBHzSbGYxvLjcSMmStIZeg==
+	bh=jrQmaR2ga/IsrfC0tsc0034ssssGDGqi9+VL7usooSs=;
+	b=ldMjzPAHcMWtX/gQFnVaJyiuG5zKsewvFKKMzVdrfQj+YP0/DxYf7zGXSFmKx9og2W68
+	 BpgD/Z4QYhufggs+3flmkjv489+y1wEvod3YcfkJYFBErYA+L4ohLnXSpOPtXfRIf7T4q
+	 GHiidoS5SWxyubxf1cD2I7IDhMaiFvlEkQbsx4AaIs0vlW7ykIjpU7EC8fa6nBx7zlS8H
+	 jzciorbWEJurfwXA1Jam8oNrgh5GHL+BwkH0akNc3cw68N1wxS3CJqJOPqnvZ9od/DmIQ
+	 LqPoKxx7Lb+nXVsEuOPuo0F/mv14MT7fEqNL9MhiPoUE03a1d+p8tTjNtWYLm7SUTbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psnPMAZo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v0bdYAnG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A9F606A31D;
-	Wed, 16 Dec 2026 15:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4FC606A31D;
+	Wed, 16 Dec 2026 15:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psnPMAZo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416AF1F01565;
-	Wed, 16 Dec 2026 15:57:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v0bdYAnG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136571F01567;
+	Wed, 16 Dec 2026 15:57:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436637;
-	bh=0SL8QteZVgVYMTkVQyxh2dBvv5Wt6KjnfT4PaEbnwTM=;
+	s=korg; t=1797436640;
+	bh=jrQmaR2ga/IsrfC0tsc0034ssssGDGqi9+VL7usooSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=psnPMAZodWilVvBImI+3ESeD359GO4qvQF54FL4FFdSWy6vr2LAEk+xhX+nliI60/
-	 M/BI2ytp/nZv8p/RXDG6mB3mi0HhrLUmhBRgqr5teApK3msZk2CpofpZivdMmGuR+8
-	 q541w8cQ92/3mdvD+ECXnxNWMY407CaVFn4+3iRA=
+	b=v0bdYAnGhws1m+svCcnvdI9QuJWjpEA6gLNJLCQQEP+xz8HRD8XXRw85Euqkp5qI2
+	 MYcc7EzXOibkpxoKH6O+iTfZcTnph9dgjSoasZzb0K4eyxi9aNLIcfKy72rA/gM+hT
+	 7EurlFJtOoP0o6VJHPEIDh/T3W7Z/TJvm+TLwop0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	YanXin Li <fadouse@pm.me>,
-	Gao Xiang <xiang.gao@docker.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1108/1124] erofs: validate fsoffset alignment and fix metadata reads
-Date: Wed, 16 Dec 2026 15:54:09 +0100
-Message-ID: <20261216145410.615532531@linuxfoundation.org>
+Subject: [PATCH 7.3 1109/1124] fuse: convert fuse_add_dirent_to_cache() to use folios
+Date: Wed, 16 Dec 2026 15:54:10 +0100
+Message-ID: <20261216145410.642221777@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,134 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YanXin Li <fadouse@pm.me>
+From: Tal Zussman <tz2294@columbia.edu>
 
-[ Upstream commit c9f1f6a547f699016bbe3425ea34828b042139c7 ]
+[ Upstream commit b8ada80b9d6909c2fdb43f05cdd0ac3133ea776d ]
 
-For block-backed mounts, fsoffset is validated too late, allowing
-out-of-bounds reads of the superblock, its checksum and compression
-configurations.  Metadata copies also ignore the backing offset.
+Replace find_lock_page() and find_or_create_page() with
+filemap_lock_folio() and filemap_grab_folio(), and switch the remaining
+page helpers to their folio equivalents.
 
-On a 4 KiB-page kernel with Generic KASAN, reproduce by placing a
-1 KiB-block image after a 3072-byte prefix in a loop backing file.
-With /dev/loopN exposing the whole file, run:
+Each index of the readdir cache holds one page of dirents. fuse does not
+enable large folios, so these folios are always a single page.
 
-  mount -t erofs -o fsoffset=3072 /dev/loopN /mnt
+Also write the dirent with folio_fill_tail() and memcpy_to_folio()
+instead of open-coding it.
 
-The superblock falls in the next page, past the mapped page:
+This removes two hidden calls to compound_head() and one of the last
+callers of find_lock_page().
 
-  BUG: KASAN: use-after-free in erofs_fc_fill_super+0x2b04/0x36c0
-  Read of size 4 at addr ffff88800f8c1000 by task test_erofs_fsof/102
-  ...
-  erofs_fc_fill_super
-  get_tree_bdev_flags
-  erofs_fc_get_tree
-  vfs_get_tree
-  fc_mount
-  path_mount
-  __x64_sys_mount
-
-Fix this by validating sector alignment upfront, mapping the superblock
-at its actual offset, checking block alignment before checksumming and
-including the backing offset when bounding metadata copies.
-
-Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
-Cc: stable@vger.kernel.org
-Signed-off-by: YanXin Li <fadouse@pm.me>
-[ Gao Xiang: adjust the logic a bit and refine the commit message. ]
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Stable-dep-of: 0c3202996b79 ("fuse: fix readdir cache size overflow on 32-bit")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/erofs/super.c |   31 +++++++++++++++++--------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+ fs/fuse/readdir.c |   32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -38,9 +38,9 @@ void _erofs_printk(struct super_block *s
- 	va_end(args);
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -34,11 +34,11 @@ static void fuse_add_dirent_to_cache(str
+ 	struct fuse_inode *fi = get_fuse_inode(file_inode(file));
+ 	size_t reclen = FUSE_DIRENT_SIZE(dirent);
+ 	pgoff_t index;
+-	struct page *page;
++	struct folio *folio;
+ 	loff_t size;
+ 	u64 version;
+ 	unsigned int offset;
+-	void *addr;
++	size_t folio_offset;
+ 
+ 	/* Dirent doesn't fit in readdir cache page?  Skip caching. */
+ 	if (reclen > PAGE_SIZE)
+@@ -64,13 +64,11 @@ static void fuse_add_dirent_to_cache(str
+ 	}
+ 	spin_unlock(&fi->rdc.lock);
+ 
+-	if (offset) {
+-		page = find_lock_page(file->f_mapping, index);
+-	} else {
+-		page = find_or_create_page(file->f_mapping, index,
+-					   mapping_gfp_mask(file->f_mapping));
+-	}
+-	if (!page)
++	if (offset)
++		folio = filemap_lock_folio(file->f_mapping, index);
++	else
++		folio = filemap_grab_folio(file->f_mapping, index);
++	if (IS_ERR(folio))
+ 		return;
+ 
+ 	spin_lock(&fi->rdc.lock);
+@@ -79,19 +77,21 @@ static void fuse_add_dirent_to_cache(str
+ 	    WARN_ON(fi->rdc.pos != pos))
+ 		goto unlock;
+ 
+-	addr = kmap_local_page(page);
++	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
+ 	if (!offset) {
+-		clear_page(addr);
+-		SetPageUptodate(page);
++		folio_fill_tail(folio, folio_offset, (const char *)dirent,
++				reclen);
++		folio_mark_uptodate(folio);
++	} else {
++		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
++				reclen);
+ 	}
+-	memcpy(addr + offset, dirent, reclen);
+-	kunmap_local(addr);
+ 	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
+ 	fi->rdc.pos = dirent->off;
+ unlock:
+ 	spin_unlock(&fi->rdc.lock);
+-	unlock_page(page);
+-	put_page(page);
++	folio_unlock(folio);
++	folio_put(folio);
  }
  
--static int erofs_superblock_csum_verify(struct super_block *sb, void *sbdata)
-+static int erofs_superblock_csum_verify(struct super_block *sb,
-+					struct erofs_super_block *dsb)
- {
--	struct erofs_super_block *dsb = sbdata + EROFS_SUPER_OFFSET;
- 	u32 len = 1 << EROFS_SB(sb)->blkszbits, crc;
- 
- 	if (len > EROFS_SUPER_OFFSET)
-@@ -109,8 +109,8 @@ void *erofs_read_metadata(struct super_b
- 	*lengthp = len;
- 
- 	for (i = 0; i < len; i += cnt) {
--		cnt = min_t(int, sb->s_blocksize - erofs_blkoff(sb, *offset),
--			    len - i);
-+		cnt = min_t(int, len - i, sb->s_blocksize -
-+				erofs_blkoff(sb, buf->off + *offset));
- 		ptr = erofs_bread(buf, *offset, true);
- 		if (IS_ERR(ptr)) {
- 			kfree(buffer);
-@@ -268,16 +268,14 @@ static int erofs_read_superblock(struct
- 	struct erofs_sb_info *sbi = EROFS_SB(sb);
- 	struct erofs_buf buf = __EROFS_BUF_INITIALIZER;
- 	struct erofs_super_block *dsb;
--	void *data;
- 	int ret;
- 
--	data = erofs_read_metabuf(&buf, sb, 0, false);
--	if (IS_ERR(data)) {
--		erofs_err(sb, "cannot read erofs superblock: %pe", data);
--		return PTR_ERR(data);
-+	dsb = erofs_read_metabuf(&buf, sb, EROFS_SUPER_OFFSET, false);
-+	if (IS_ERR(dsb)) {
-+		erofs_err(sb, "cannot read erofs superblock: %pe", dsb);
-+		return PTR_ERR(dsb);
- 	}
- 
--	dsb = (struct erofs_super_block *)(data + EROFS_SUPER_OFFSET);
- 	ret = -EINVAL;
- 	if (le32_to_cpu(dsb->magic) != EROFS_SUPER_MAGIC_V1) {
- 		erofs_err(sb, "cannot find valid erofs superblock");
-@@ -289,6 +287,11 @@ static int erofs_read_superblock(struct
- 		erofs_err(sb, "blkszbits %u isn't supported", sbi->blkszbits);
- 		goto out;
- 	}
-+	if (sbi->dif0.fsoff & ((1UL << sbi->blkszbits) - 1)) {
-+		erofs_err(sb, "fsoffset %llu is not aligned to block size %lu",
-+			  sbi->dif0.fsoff, 1UL << sbi->blkszbits);
-+		goto out;
-+	}
- 	if (dsb->dirblkbits) {
- 		erofs_err(sb, "dirblkbits %u isn't supported", dsb->dirblkbits);
- 		goto out;
-@@ -296,7 +299,7 @@ static int erofs_read_superblock(struct
- 
- 	sbi->feature_compat = le32_to_cpu(dsb->feature_compat);
- 	if (erofs_sb_has_sb_chksum(sbi)) {
--		ret = erofs_superblock_csum_verify(sb, data);
-+		ret = erofs_superblock_csum_verify(sb, dsb);
- 		if (ret)
- 			goto out;
- 	}
-@@ -569,6 +572,9 @@ static int erofs_fc_parse_param(struct f
- 			clear_opt(&sbi->opt, DIRECT_IO);
- 		break;
- 	case Opt_fsoffset:
-+		if (result.uint_64 & (SECTOR_SIZE - 1))
-+			return invalfc(fc, "fsoffset %llu is not " __stringify(SECTOR_SIZE) "-byte aligned",
-+				       result.uint_64);
- 		sbi->dif0.fsoff = result.uint_64;
- 		break;
- 	case Opt_inode_share:
-@@ -758,9 +764,6 @@ static int erofs_fc_fill_super(struct su
- 			return -EINVAL;
- 		}
- 	}
--	if (sbi->dif0.fsoff & (sb->s_blocksize - 1))
--		return invalfc(fc, "fsoffset %llu is not aligned to block size %lu",
--			       sbi->dif0.fsoff, sb->s_blocksize);
- 
- 	if (test_opt(&sbi->opt, DAX_ALWAYS) && sbi->blkszbits != PAGE_SHIFT) {
- 		erofs_info(sb, "unsupported blocksize for DAX");
+ static void fuse_readdir_cache_end(struct file *file, loff_t pos)
 
 
