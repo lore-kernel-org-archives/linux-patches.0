@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439429;
-	b=EpHKH1vVoWPeYObxB3lxxm6oin57JUFBxlzJ4FkiH4ytkkXBWU+ccqWk2HAcxV+d1iZY
-	 HTBtBHIby86lPitBQtsPJPGaFMkooapXr6xvoLswA+jMZV3sFI7mGWzqMMHg0GVDw7KSU
-	 WyDiCo39++BTxisEkp4zUHYXR6dL1gG3ffQdCGLPCzbEoVlfkn5noxB9Knl1nNI1NMl3h
-	 BTU3RzTcA9eXQjd6Nf7rQZxS982lshHOXGmtO3lrSgV1ib/urPagrjiziaPv22+IMDXhD
-	 Ws0P7Dxjwrgj/1lsI/sM5oGlwqDA2FUUCXWcgZ0gD6X+ufy9txhEGRr+nyfwASV69Sw==
+	t=1797439431;
+	b=4CQ7URN8DIHc5j3r0Ac1rkmUBCyiC1SbZ4k5M3RfxxgXf71Xmj4cO5VQ4iYfmIagc2a2
+	 P3JQ1iDlGpS+GtIKFDYSNhKTc9kIc/qGmDDgOXOcZJBA6yvJ5yUaKBSeM1/P+X3vWmnYS
+	 qE+Yo9y8saxOyZ924Q3zHdccMOcAXySWYy1Pf/E3Kf0Bw2ukkwujypKOthDjIzE1xLTN4
+	 YQeqps99Jo6VjPINdoy3S58QpihJTxNV5hbDOgJr/PK3SEAOSXTA1swWDCg70U4kQ8Ld+
+	 z59EdpFfN05k1iLv6ExZwoVemYYqlK0nGtzyrTYFny1vEuEE7i966sIdvcOidndX2iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yTiNXhyaSWSdtLjRbW5GTvG+9ALcNywYL1snImo43hE=;
-	b=0Aa7Gwu9qjI+zNywMlmaA8Ye/kFFvyVRWFFbSAlzPUCS3ZnXS/9porUrLgBFasxoZ7rk
-	 tWWnhfxtyT2lgdhAOikQ7uedFI4rc9oC2NB4JGwmXguMhFaGt0xLU7izd1ZH6Jzb9RF/V
-	 dWeaz38ubqYTM0pEpjrOVCOPX8BJqdEoFhLOMzBOWS9rlwSNhRZ0obH4r954SI25gJe9D
-	 O3lpdZldNyjq4uTkI6eT5PQDpuxmrH54xFZPofT1b9P0l/llaU5RWJ56FlXXV8fnqB5ML
-	 lnet50qT2Rap8aa6SAYGg68mn91xZnIUFiA8LQW6xMueMMve+QxAIuu1gV+G367kR1w==
+	bh=Bs30OWU3xNnlZXZsDxmYW+XKxkea91x4nnRRux2vlPc=;
+	b=V3C9KSF2+x3xmszAKKj/3Ebxp4ca4fFYHzUM+hLDmZauHcQjePmeZqdha6w8sGyuRP08
+	 r2Lsr05nNMNC8l5tKYJp1Dv3WncmMuISq98D9J5oX8NOGkcXw/raXQPAzS3VhXU2Jzq/J
+	 Nn/qI6TEZONrZxmX4J/E9h1E2bEeyX9qnEncSbp7ojQUfcXc9dYkBCiMT+AaCjsgQNbqz
+	 pBfOOwL2zTyetMN038QvKLalE7zYF01WxosfY8SixECD2eVGOcuMRgZbzVjJQ5cjtvuf8
+	 FrwDm40iJeqY3YDkph5qD6C22LEueAvT0W0gtqXt9OnakAC6Xw1deMEyL0N6Re8uRww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0dQOxGAf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DAc60NzK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD7E606A31D;
-	Wed, 16 Dec 2026 16:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D163C606A31D;
+	Wed, 16 Dec 2026 16:43:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0dQOxGAf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC661F00936;
-	Wed, 16 Dec 2026 16:43:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DAc60NzK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32DB91F00936;
+	Wed, 16 Dec 2026 16:43:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439429;
-	bh=yTiNXhyaSWSdtLjRbW5GTvG+9ALcNywYL1snImo43hE=;
+	s=korg; t=1797439431;
+	bh=Bs30OWU3xNnlZXZsDxmYW+XKxkea91x4nnRRux2vlPc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0dQOxGAf/g8eADK6e8zu/KiseA9ULiNgTQqgLEpYa5p8dBLXPpSxHGADc1ZtP1gQJ
-	 siLy1CETBgFjmwV7TvLo3NPo7BkcbUwQ2IxDwNM4avhGA+yMBNAlpHrvCRxwqdum4J
-	 Z5bxJoJnZlsHMsTCGCxGPLTlzvmzQYc45fe13o9o=
+	b=DAc60NzKh2MwxRE0IvrynUbWlP+mOaDEFh3StUTDo3jTtN1Zb0SNtAXZSTyYGq7aL
+	 1O250CJ+EG2nBjO93yjHuUT1AQf3BjcB3r0WJzVegXKmLoA66/GCqVxEBJDO1kFeYt
+	 LJrenR3Y2FanqN/twG4L7ptHLhF6TApDrUJUYMwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.18 677/986] mac802154: fix uninit-value in ieee802154_header_create()
-Date: Wed, 16 Dec 2026 15:48:56 +0100
-Message-ID: <20261216145345.134551876@linuxfoundation.org>
+	Daniel Zahka <daniel.zahka@gmail.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Todd Freed <toddfreed@meta.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 695/986] net/mlx5e: psp: tso: replace only the length in checksum seed
+Date: Wed, 16 Dec 2026 15:49:14 +0100
+Message-ID: <20261216145345.569127903@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,116 +69,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Todd Freed <toddfreed@meta.com>
 
-commit b2c0ed45f1eabd449b569b0b8d9f1ab0b46164a2 upstream.
+commit 2e45e2a99a7e93fcc48d679c13824f028f411f48 upstream.
 
-During fuzz testing, the following issue was discovered:
+For PSP TCP with TSO:
 
-BUG: KMSAN: uninit-value in ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
-BUG: KMSAN: uninit-value in ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
- ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:308
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ - __tcp_transmit_skb() -> tcp_v6_send_check() or tcp_v4_send_check()
+   computes the checksum seed using the addresses on the socket and the
+   total length, then
 
-Uninit was stored to memory at:
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:51 [inline]
- ieee802154_hdr_push+0xa5b/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:310
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ - mlx5e_psp_handle_tx_skb() recomputes the checksum seed using
+   addresses from the packet's L3 header, and the length of one segment.
 
-Both ieee802154_header_create() and mac802154_header_create() declare
-struct ieee802154_hdr hdr on the stack and clear only hdr.fc via
-memset. This leaves hdr.sec uninitialized.
+The length difference is expected by the device. However, the difference
+in addresses is incorrect in cases where the L3 header daddr is an
+intermediate hop, for example:
 
-There are two ways uninitialized hdr.sec fields can be read:
+ - IPv4 source route option (IP_OPTIONS with LSRR or SSRR)
+ - IPv6 IPV6_RTHDR header (conceptually; IPv6 extension headers are not
+   properly supported on this path yet)
 
-1. ieee802154_header_create() had a pre-existing assignment:
+In these cases every segment of the TSO packet goes out with a bad TCP
+checksum.
 
-       hdr.fc.security_enabled = cb->secen;
+The fix is to replace only the length in the seed which TCP had already
+computed. This is also what tcp_gso_segment() does.
 
-   This could set security_enabled = 1 from a stale cb->secen (e.g.,
-   after WPAN_SECURITY_ON followed by WPAN_SECURITY_DEFAULT), even when
-   mac802154_set_header_security() returns without initializing hdr.sec.
-   ieee802154_hdr_push_sechdr() would then read uninitialized hdr.sec.
+Tested on ConnectX-7, with a PSP TCP socket whose IPv4 loose source
+route's first hop isn't the final destination, and the peer checking
+TCP checksums in software.
 
-2. mac802154_set_header_security() never writes sec.frame_counter.
-   ieee802154_hdr_push_sechdr() copies it from the stack into the skb
-   before mac802154_llsec_encrypt() sets the real value. If encryption
-   fails, or via AF_PACKET taps in dev_queue_xmit_nit(), the
-   uninitialized bytes are exposed to userspace.
-
-Fix both issues by replacing memset(&hdr.fc, ...) with
-memset(&hdr, ...) in both functions, which zeros hdr.sec entirely
-before mac802154_set_header_security() is called. The stale
-hdr.fc.security_enabled assignment is also removed as it is now
-superseded by the full zero-initialization.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
-Closes: https://syzkaller.appspot.com/bug?extid=60a66d44892b66b56545
-Closes: https://syzkaller.appspot.com/bug?id=23f21e76e9d2d1ed587cb5e71515260d6d025b63
-Fixes: f30be4d53cad ("mac802154: integrate llsec with wpan devices")
+Fixes: e5a1861a298e ("net/mlx5e: Implement PSP Tx data path")
+Acked-by: Daniel Zahka <daniel.zahka@gmail.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261120084537.31991-1-petrvaganoff@gmail.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-10-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac802154/iface.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c |   19 +++++-------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
---- a/net/mac802154/iface.c
-+++ b/net/mac802154/iface.c
-@@ -366,9 +366,8 @@ static int ieee802154_header_create(stru
- 	if (!daddr)
- 		return -EINVAL;
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
+@@ -187,18 +187,15 @@ bool mlx5e_psp_handle_tx_skb(struct net_
+ 		return false;
+ 	}
+ 	if (skb_is_gso(skb)) {
+-		int len = skb_shinfo(skb)->gso_size + inner_tcp_hdrlen(skb);
+-		struct tcphdr *th = inner_tcp_hdr(skb);
++		u32 seg_len = skb_shinfo(skb)->gso_size + inner_tcp_hdrlen(skb);
++		u32 len = skb->len - skb_inner_transport_offset(skb);
  
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = cb->type;
--	hdr.fc.security_enabled = cb->secen;
- 	hdr.fc.ack_request = cb->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
+-		if (skb->protocol == htons(ETH_P_IP)) {
+-			const struct iphdr *ip = ip_hdr(skb);
+-
+-			th->check = ~tcp_v4_check(len, ip->saddr, ip->daddr, 0);
+-		} else {
+-			const struct ipv6hdr *ip6 = ipv6_hdr(skb);
+-
+-			th->check = ~tcp_v6_check(len, &ip6->saddr, &ip6->daddr, 0);
+-		}
++		/* update just the length component of the checksum seed
++		 * tcp computed the seed with the total length, but mlx5
++		 * devices are expecting the segment length
++		 */
++		inet_proto_csum_replace4(&inner_tcp_hdr(skb)->check, skb,
++					 htonl(len), htonl(seg_len), true);
+ 	}
  
-@@ -432,7 +431,7 @@ static int mac802154_header_create(struc
- 	if (!daddr)
- 		return -EINVAL;
- 
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = IEEE802154_FC_TYPE_DATA;
- 	hdr.fc.ack_request = wpan_dev->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
+ 	return true;
 
 
