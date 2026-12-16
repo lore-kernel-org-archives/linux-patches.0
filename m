@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444765;
-	b=hvtg9ENna4reQpO/vlg8tZsrOyGbp5FQWxKS947nGnpEFjDlxe8bzqcPez/RYePPgYxJ
-	 QblteCUCj39y3zM1QHie3hb3isF0PNPEAla/19HBjxTShGaKnyqnkx8DnfpQ38N5gclVQ
-	 T1WYLqpC5AQrRyeu46HKdjSTZ8cHw7ZSvGYbaJ1beBijWskg/P98R15LrN3J/jmRBLtSf
-	 MyK2wwsX8cdA+rLdUfQIsYG+FUnqQm5/Fjsi8gtWQfhF+5hkVw/oiF6lnU4kmZM3L5GTD
-	 vZiT2x3WrrZ6BKGC+65hUKMpNxRapyHEhTAEx5Upx8GzDs+EbdF0+59BBsKn3N8McZA==
+	t=1797444768;
+	b=vxv4MbAEWZsXVNM8Cb2alcg5cuHJTIKc6gSUmj5QUscnttVjva/yy4uHF2z4sXh+D4Mz
+	 OLYMDNLdIadG1kUUeYSeMapT7yYWluFzbk8J3SY3yJBBDKWGrUg+aWG5lvgVjEWw/YE9/
+	 vpdBGsThc/i5q4/RBJVxd/qY3kjQfMInDY6Mna7agS+qmTCPAZKaxLrifYZ2bop0YhUmE
+	 c10FkE149vHLojWkkyKVG9Tf6m8fuKU4zxQgfKWXNQs77R/qHZHwx7d5B2y9oz6tRyoZO
+	 V47XhmuM5TGxOB/z0FwgCn28nS//j/FVOJ7vh/6kDBYZkWIr1UVGefdBuDAFGybIrAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444768;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pKcTXZ2IVtWFv1urkZ1JkxKBUNDKOooGbYHVbIZjjLk=;
-	b=pmxd08Dh2fO/sJ7/PO71djoG/3hnXfUQYFhJUoRQiy1ZUkne5fto6B28sON/mdZc2UOy
-	 luAO+CduFDuWJGpPFWLkgfQqgdvuKtomXk1v8yW6Fu8yP6ygLjJZ3qbrqS0VWhjjtY90Z
-	 noXsyKoh99w0BOM6ueYzjbPx2QTRFw5ajyGK2mJjuR1Let9SxZjmo4TMQwSyVXnPRghPc
-	 f6CDmeafcIAtSVnu/2fwFE9ptY+kckNY6rmKvhdPcJoCTDX0gmclHBVReybvowFL7Zur5
-	 28vzjk0bwV1j1pjmjy45ZHJ85PkCP4S8eQTS1HIQIjoU6Gwao/vo0+y+v/NQZFGqQ3w==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VH59ORFO3hezt9pNN1L32WUETw4RsGiedCad79E+2P4=;
+	b=x0DZJTOX5DEUUXF3fuFlrDHI2xV1A0R8ksipH99rw65KOWrIXnFhVAbxong0fnLL1hh8
+	 Y+dMUGKQRvj5YGtmcQJ8lmPYqbArM9gC+Ib9T5A72xnFIbgSb7hH1Irj8OGLMD6ybUNnW
+	 3ABg4K3Tr4tqcx9whF7aXWyHLcmU1U/783bY0pqckRNY1m5NVzxLb+FmIbBPTJT5p4oTD
+	 8RKqGDqp9hQ3laXMIfH1mYzxi45IeDxrHwo5Sc05v0CXpCi4putZYTmhLi8kiqHPlfHez
+	 d94ZNXvJClpt524OWnnVOqnnBfdwn65M8EBozr8zrPlRjV6oSsDbdsCxjBOGdN4x95A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fpXPj0dU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YziCGe5o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7F2606A32F;
-	Wed, 16 Dec 2026 18:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B03F606A33C;
+	Wed, 16 Dec 2026 18:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fpXPj0dU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D061F00936;
-	Wed, 16 Dec 2026 18:12:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YziCGe5o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15101F00936;
+	Wed, 16 Dec 2026 18:12:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444765;
-	bh=pKcTXZ2IVtWFv1urkZ1JkxKBUNDKOooGbYHVbIZjjLk=;
+	s=korg; t=1797444768;
+	bh=VH59ORFO3hezt9pNN1L32WUETw4RsGiedCad79E+2P4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fpXPj0dURPpFWleMu5nGTz6lB4g4DGUvZTcTmpJU0j2n5c41kJHwiZaoWIB12ffd4
-	 zleaoXgF3ekSdmNlDLQfHQE9hYnQ2ngldWjnehG1TkNFftynbxC/+7cBlvbV9OVlUY
-	 qJQL7MPOorDaJ3VUXCIUNMkkaEFI+oOWitoXdH5c=
+	b=YziCGe5ooqs3ZeT9GUhCG+DK0ngm4z0hK4e957bOq8MEjEiBnyse/nJsNi+mLxbr1
+	 79iWdX+VliUXDNjONd7zBASUwkffpeXXCs2pCgbcSSi0oV2PEmhkWsMtOSglg7ixh9
+	 dg4KthRGxh3IAgDGQVUtZ9n7AB2a5svHolBt3Zfk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Jiawen Liu <1298662399@qq.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 223/540] gpio: omap: Convert to platform remove callback returning void
-Date: Wed, 16 Dec 2026 15:48:00 +0100
-Message-ID: <20261216145252.380844112@linuxfoundation.org>
+Subject: [PATCH 6.1 224/540] gpio: omap: handle debounce clock preparation failure
+Date: Wed, 16 Dec 2026 15:48:01 +0100
+Message-ID: <20261216145252.431070259@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -63,70 +65,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+From: Jiawen Liu <1298662399@qq.com>
 
-[ Upstream commit f822f46f30893beee6e9a0f4643cefd7d160f6ff ]
+[ Upstream commit 9df982f1f283d2f2a9aad764dff92e36ed764e16 ]
 
-The .remove() callback for a platform driver returns an int which makes
-many driver authors wrongly assume it's possible to do error handling by
-returning an error code. However the value returned is ignored (apart
-from emitting a warning) and this typically results in resource leaks.
+omap_gpio_probe() ignores the return value of clk_prepare() for the
+debounce clock. If preparation fails, the driver still treats debounce as
+available and may use or unprepare a clock that was not prepared.
 
-To improve here there is a quest to make the remove callback return
-void. In the first step of this quest all drivers are converted to
-.remove_new(), which already returns void. Eventually after all drivers
-are converted, .remove_new() will be renamed to .remove().
+Use devm_clk_get_prepared() and disable debounce if the clock cannot be
+obtained or prepared. This keeps the existing behavior for clock lookup
+failures. Remove both manual clk_unprepare() calls because the managed
+clock is released on probe failure and device removal.
 
-Trivially convert this driver from always returning zero in the remove
-callback to the void returning variant.
-
-Signed-off-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Stable-dep-of: 9df982f1f283 ("gpio: omap: handle debounce clock preparation failure")
+Fixes: 5d9452e7c52a ("gpio: omap: fix clk_prepare/unprepare usage")
+Suggested-by: Andreas Kemnade <andreas@kemnade.info>
+Link: https://lore.kernel.org/r/tencent_B4F504456790E8BA3C4EAB80F4BFB6954E08@qq.com
+Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2412.2/00414.html
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Tested-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/tencent_D8A4B6EE90931660EB6F586543FD58110E06@qq.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-omap.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-omap.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index 80aa94700a476..472352c341fe0 100644
+index 472352c341fe0..c355b3bb308f1 100644
 --- a/drivers/gpio/gpio-omap.c
 +++ b/drivers/gpio/gpio-omap.c
-@@ -1498,7 +1498,7 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	return 0;
- }
+@@ -1453,13 +1453,11 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	}
  
--static int omap_gpio_remove(struct platform_device *pdev)
-+static void omap_gpio_remove(struct platform_device *pdev)
- {
- 	struct gpio_bank *bank = platform_get_drvdata(pdev);
+ 	if (bank->dbck_flag) {
+-		bank->dbck = devm_clk_get(dev, "dbclk");
++		bank->dbck = devm_clk_get_prepared(dev, "dbclk");
+ 		if (IS_ERR(bank->dbck)) {
+ 			dev_err(dev,
+-				"Could not get gpio dbck. Disable debounce\n");
++				"Could not get or prepare gpio dbck. Disable debounce\n");
+ 			bank->dbck_flag = false;
+-		} else {
+-			clk_prepare(bank->dbck);
+ 		}
+ 	}
  
-@@ -1507,8 +1507,6 @@ static int omap_gpio_remove(struct platform_device *pdev)
+@@ -1483,8 +1481,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		pm_runtime_put_sync(dev);
+ 		pm_runtime_disable(dev);
+-		if (bank->dbck_flag)
+-			clk_unprepare(bank->dbck);
+ 		return ret;
+ 	}
+ 
+@@ -1505,8 +1501,6 @@ static void omap_gpio_remove(struct platform_device *pdev)
+ 	cpu_pm_unregister_notifier(&bank->nb);
+ 	gpiochip_remove(&bank->chip);
  	pm_runtime_disable(&pdev->dev);
- 	if (bank->dbck_flag)
- 		clk_unprepare(bank->dbck);
--
--	return 0;
+-	if (bank->dbck_flag)
+-		clk_unprepare(bank->dbck);
  }
  
  static int __maybe_unused omap_gpio_runtime_suspend(struct device *dev)
-@@ -1569,7 +1567,7 @@ static const struct dev_pm_ops gpio_pm_ops = {
- 
- static struct platform_driver omap_gpio_driver = {
- 	.probe		= omap_gpio_probe,
--	.remove		= omap_gpio_remove,
-+	.remove_new	= omap_gpio_remove,
- 	.driver		= {
- 		.name	= "omap_gpio",
- 		.pm	= &gpio_pm_ops,
 -- 
 2.53.0
 
