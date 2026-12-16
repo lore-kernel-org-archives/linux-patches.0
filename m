@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433398;
-	b=sBjSZtu8YGwgVNLa2g7b61qzUnbjMiEWBJvTJnScSbiuhIGP/WcYIiUs/M3s4/zo4Bt5
-	 eplR9THB24iyAoeFq9I2ankU9svOmjt2G7yWcKZKHLsAQjNp7Rn/82zPJzvGIMWqC8Jko
-	 glF3cXNP46Xj27nYRnbqVj6ZJljU0/3fIPWH0ZbQGyTZqJ04qwmz35UBE/ptlzcrJqE1g
-	 hpToPkkmXvmVaMEK9Jtz7jJSDLHMzm9PyI0XOw7q7e6AFbDb0M0/uzTe+yKJW5l2q4w2N
-	 9xc22nYfRidnxQFxxusCvcGSM/X8EYCEHvYDYXxPcwfPLuopsWGqRzDYDMNgjZwsD2Q==
+	t=1797433401;
+	b=Of+h5hIXw5EmWEYScGqDAeEKT7cVahEomqRSuj/yfzJ7NEmN3Ncln4XRZ6MjxlMIrXyx
+	 Rei9EcEfUxCGtxx1AJp1+mPAGmEUmJmDLchz6iM8wABzGXZLFmtQa6vkNBPjKPovhJI5q
+	 L9C4w0vnmVTLYLaAR3H7saFn3N6+LR4K9dGdNyfovnCU2Eq7e6HJ/Hu1sTU5aE4AwaLod
+	 dWS3AdQW2VwGb4K9zdebtqwVuDPMU/tt9rbhzSi1FlhLYf3IkEbApuzG/ZpgGrZ/Tdj6L
+	 mTTJZbpac1NuGKqH4ZgFATM3QTiQFNVvgV4vEBU6Wo+BvLheewD/hzY6mZfEneByXvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yWo7MF8iBr3C+iaN/g5T5ZrDFtZHKFP2Rcr2DfxaAPI=;
-	b=cISjTWQL2VjEFKsfHHQluH1cbkhVxHUvOvB8y77M/JoAnFr2TnPzo4wlZoZWP+xhDycn
-	 LmTrYas/30WyhKJVy7zvmvPZdqvKIaFR93nFn/aabBjEaDAOeOMn6/hpjSNI2Hkq2X51d
-	 IuMdcGo4ERjX7AmFqQVJEZryjdYq0o3cSMUzD6BTqg7w3crEHxuB8fo8kt95rLMla4Y9X
-	 jVQ0crwO/mQYTTk+rR/gikiQTiR6vP1p7NtZBkDHz42le33d6xjohfWnhno1ciSmfC2Ia
-	 n3a1G50EgNhawQV452ml2K8frzupWeatrzFy0eKT0fpQqvSgePAF0Ikf4nsKrUirM5w==
+	bh=dwsLX6d10GioWWFFaWKrPRZmuCushIN36/fkwlLVOaU=;
+	b=KVgz3Y0Nc7Qlc2+zYsWvx6IavIu/zTnNy6xtGzAAmtcnOcIyLXkVCPw3Ma0XmZPp9+dZ
+	 aGEeUUaoJmTKgQpq84pnboMfBvlVoZhT8fh35jrPbQX+BRe9xSMjgNbSdxRl4aeBuFTlb
+	 WpQz7QDRuNS0UtJgrfjrfOWK0wHD9XRDYOO+kgJr7WkHxHLSfzHa20b5vTYlQ4s51HdyW
+	 9cFZGGe7t3cjJQnsx3+vsbpU/tl81q+zHJfauPXOhuscEVFyyZNRWDKxxXDKrIV2h4fJn
+	 R40cxLgC859ZzF7Mi8YCkkVDGOo83vozdpuSNS3dAI7LdK1jJE0m50GAXCSB0boKlAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPUxoaKu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyJa1C2q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B70606A31D;
-	Wed, 16 Dec 2026 15:03:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78FB606A31D;
+	Wed, 16 Dec 2026 15:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GPUxoaKu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92D51F01562;
-	Wed, 16 Dec 2026 15:03:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zyJa1C2q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B47631F01565;
+	Wed, 16 Dec 2026 15:03:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433398;
-	bh=yWo7MF8iBr3C+iaN/g5T5ZrDFtZHKFP2Rcr2DfxaAPI=;
+	s=korg; t=1797433401;
+	bh=dwsLX6d10GioWWFFaWKrPRZmuCushIN36/fkwlLVOaU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GPUxoaKuWiN6LkqMac+/NE7IEih+liJljHoXGy6HoRouZ/oPyd/Ty3wkAU/wvPsBX
-	 7HHNFuj5nL/Nr8ps2xF7dYwFPu427R8B7TrU7XP9hpOGfuuP3yWrkUguapZ2Rzypbp
-	 3wjwyWjMGANFOkzkAR6UGtpCHmQnQ3fpNFtIEYLM=
+	b=zyJa1C2qjp4aWuZg70HKokOuX5N8zwTxevjKWC+XQ8jM+eaHBBNe0ZirZSqWsX89m
+	 Bqdpac90XboMhtHf3JAisbZM0loTulidaOzRCjqJUCKnhLuBTMJlZ1lgkqUJDRa7SZ
+	 k1Owty8YV1jzu0ZYwwc64FO5M82kkRE32Di6BP3M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Selvin Xavier <selvin.xavier@broadcom.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0189/1124] RDMA/bnxt_re: Reset cqe pointer each poll_cq iteration
-Date: Wed, 16 Dec 2026 15:38:50 +0100
-Message-ID: <20261216145347.279286229@linuxfoundation.org>
+Subject: [PATCH 7.3 0190/1124] RDMA/bnxt_re: Remove shared page mmap entry on alloc_ucontext failure
+Date: Wed, 16 Dec 2026 15:38:51 +0100
+Message-ID: <20261216145347.302658443@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,40 +70,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Selvin Xavier <selvin.xavier@broadcom.com>
 
-[ Upstream commit f7da2c5c60017d2c2bf3453d5aed68a3551e9e99 ]
+[ Upstream commit 6be33e5725ee7f0db72577104daaeb569f5938bb ]
 
-In bnxt_re_poll_cq(), cqe advances for every polled CQE, but budget is
-decremented only for completions reported to the caller. Skipped CQEs
-(looped-back QP1 receive, shadow-QP completions, unknown opcode) leave
-cqe ahead of where budget implies, so the next poll can write past the
-end of cq->cql[].
+The uverbs core does not call dealloc_ucontext() when alloc_ucontext()
+fails. If bnxt_re_alloc_ucontext() fails after inserting the shared page
+mmap entry, the entry is leaked. Remove it in the failure path.
 
-cql[] is only scratch space, so reset cqe to the start of the array on
-each iteration of the outer loop.
-
-Fixes: 1ac5a4047975 ("RDMA/bnxt_re: Add bnxt_re RoCE driver")
+Fixes: 24ce94782c48 ("RDMA/bnxt_re: Use the common mmap helper functions")
 Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-6-selvin.xavier@broadcom.com
+Link: https://patch.msgid.link/20261028113404.33289-7-selvin.xavier@broadcom.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/ib_verbs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/infiniband/hw/bnxt_re/ib_verbs.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-index 22583d2d361d8..3dbdea5f246a4 100644
+index 3dbdea5f246a4..03e33c0fd8344 100644
 --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
 +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-@@ -4327,8 +4327,8 @@ int bnxt_re_poll_cq(struct ib_cq *ib_cq, int num_entries, struct ib_wc *wc)
- 		ibdev_err(&cq->rdev->ibdev, "POLL CQ : no CQL to use");
- 		goto exit;
- 	}
--	cqe = &cq->cql[0];
- 	while (budget) {
-+		cqe = &cq->cql[0];
- 		lib_qp = NULL;
- 		ncqe = bnxt_qplib_poll_cq(&cq->qplib_cq, cqe, budget, &lib_qp);
- 		if (lib_qp) {
+@@ -4908,6 +4908,8 @@ int bnxt_re_alloc_ucontext(struct ib_ucontext *ctx, struct ib_udata *udata)
+ 
+ 	return 0;
+ cfail:
++	rdma_user_mmap_entry_remove(uctx->shpage_mmap);
++	uctx->shpage_mmap = NULL;
+ 	free_page((unsigned long)uctx->shpg);
+ 	uctx->shpg = NULL;
+ fail:
 -- 
 2.53.0
 
