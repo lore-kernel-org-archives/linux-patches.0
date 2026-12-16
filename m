@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435000;
-	b=zzJLV1hN+c9MK1Aoxqo6+htee0J26Aiq7fVi+rIrdwVozcP3CUowEEP7mG5wtxbaD1rc
-	 2E5pSJPOAZwbY4gOBTGAIkdEMLh1yuSXeuAZi2N3tCAsZePUmDmxd27XSxhbs6tywwl7F
-	 4JGiA0U2IWuZxfEUyO7G2VjNKZhpghe5smzJSnAFAtugaqoB1HkTcfuj0ZfqEWdQXK6Tk
-	 AXiGGZEoBW2DDDXBqnEJI3VbI73Xoa40hLq/r0Nc7Enr1Cs0wPfJgp3w6h4CyGFMHBDUe
-	 EdN7TdEjM0BLr3KfstyfC0Yd2YA7hLMi3/QCmF9FSIXpAqWJc9b3O7I9nKYGdSmyFGw==
+	t=1797435003;
+	b=b4wWeHihE2KrC2Mb9h+z90JXarjK0lSa7UQXN289eFn7KT3Ni/Hh9rUafJBL0I+xJ7IG
+	 k8lFweJLQxwc/R8eU4uxpmIpKHkp5B2MZzpJ9r260NZmE9hBGgRXXfxpF3Y+K2YVcU3MV
+	 A2ZX7jidrWsah4xgFtSenrhn1kitbGgttW8CWk7noxptI3mzoy+7Q1WwsCVVahAJSkgde
+	 VDluSL5N0p5EZ0Oy1u7hcvhzJQeFaPIRZbTq44EApYvEFwnR5UTlGxt1B2mCfZ544wgjy
+	 hNM5HUfs0GT1X67gO6mi6CRVgJP5cykIFcpObbRRCToSLuuRzlJeBVi+PhjMse0AiZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3FURqnIVr78VR8bfaMVCikIuE/jkgSrCVd8o2WI1eX0=;
-	b=DRyaHYNlz4fksNnu+XDezS98jsS7uR6pjVVQTg1k+kcDxAE4+/kJ3cC5qEGGmxxRawtZ
-	 EP2EO02Q7TVAfHHk2dQRDBaWkzRq++I3aZlI758/Td8uZhM8s1tEjzAnEddFyG+E+pyZh
-	 Tu0aQh1Xch7kK0ykDG6Lo0hRu41q0ClQIIg4OkJvE2Qvk/Y8iluKFrnNUC5KLlq7VovhJ
-	 Fdi3QqXNtZfZG/r3ohgqSmmcUeMpArBqA6BE5oqI7pUIgcnxfpq3OqGxWOyPa7Dx+rufJ
-	 oSBS6cD5nR9tPO41VOLsDDov1Wi1+umQk7b9E19rFJw9r6/0zoPpjXoaSK2kCNyMMcg==
+	bh=xui9MrmTa7ShcBB/MS+eiL8++Ant53RVJQFLQRNHm6I=;
+	b=RfsjRnGwfTkURgbVIDVmTTtAriUB3PiR+tQQVNDKsSQy7UoPA1h4RWKVZGR61+xWjvz2
+	 W9ZWe6G6ZUUxi1k+LmU4vzh7cyVzG23RPblW6QBpDzUHneEGbWskz8yQ7Gf6pYanjNcBN
+	 aGFX24YcpODj3eMTkQWFLrbT1LH05wayzTCNDliCBN+4dnPj9yrGYAlrFWdiJjGlDkac7
+	 N//2HkBQ5Ueas7vHru97KFx2kN7nXQ+tOBZ454zuEjPPXGmNuuefSjL37/qNVdThqfLQ7
+	 oXIPK0c/GeOUA8QYhWtA0fAEKVMqDl/Cv25vu+3W9IXJ0/yCTRs/hxwDbhc9AztPFsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aUWJqMRj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=djopElvX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61619606A31D;
-	Wed, 16 Dec 2026 15:30:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26309606A31D;
+	Wed, 16 Dec 2026 15:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aUWJqMRj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1E291F00936;
-	Wed, 16 Dec 2026 15:29:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=djopElvX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C4C41F00936;
+	Wed, 16 Dec 2026 15:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435000;
-	bh=3FURqnIVr78VR8bfaMVCikIuE/jkgSrCVd8o2WI1eX0=;
+	s=korg; t=1797435003;
+	bh=xui9MrmTa7ShcBB/MS+eiL8++Ant53RVJQFLQRNHm6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aUWJqMRjSsOawBUPdWlFSrCa8a8Ns1uUY6YLoEPdWFsuAHV4fIJeA6XNreIiwCNI1
-	 3H+O3kvaHVSJMtFDgEY+XKJytn1smHUIQXZx4kLyIV+NbVhw10/IHQJzb3/o731LqY
-	 VusfEV8Ul1WR696f9bK7wWRR5MRikm7hxIMUelio=
+	b=djopElvX939jWsKiJXfKk0paKsRaEdbPCNXS4X4s/t/oa/yqZXOC+UEfiXKa6IXkE
+	 ALYBq8V5+do/p4xEreMzXaLwOXid1sDQx1S3Qfwa1FWhi4rfooJk6f5PbK3QCfFb6R
+	 3ncrA9mOFpnZSTqzQMxlhPad+tU5mCvhchQDGjUs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>,
+	Weibin Liu <liuwb@xiaopeng.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 0545/1124] scsi: ufs: ufs-pci: Check hba->vops in system PM callbacks
-Date: Wed, 16 Dec 2026 15:44:46 +0100
-Message-ID: <20261216145356.169263783@linuxfoundation.org>
+Subject: [PATCH 7.3 0546/1124] scsi: mpt3sas: Validate data_out size before SMP link-reset check
+Date: Wed, 16 Dec 2026 15:44:47 +0100
+Message-ID: <20261216145356.194774746@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,56 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Weibin Liu <liuwb@xiaopeng.com>
 
-commit 947d8e9a4d1ea6cc71427e7f701e5c2cf35391c9 upstream.
+commit efd68f17acca65f581b9f2fa9ba50c8643ab544d upstream.
 
-ufshcd_pci_tbl[] defines the Samsung 0xC00C and AMD 0x1B29 PCI IDs with
-.driver_data set to 0, so ufshcd_pci_probe() leaves hba->vops NULL. Both
-ufshcd_pci_suspend_prepare() and ufshcd_pci_resume_complete() dereference
-hba->vops->name without checking hba->vops:
+_ctl_do_mpt_command() handles MPI2_FUNCTION_SMP_PASSTHROUGH by reading
+data[1] and data[10] of the data_out buffer to detect SMP link-reset
+requests. The non-IMMEDIATE path sets data = data_out after checking only
+for a NULL pointer, so a payload shorter than 11 bytes can read past the
+end of the buffer, and out-of-bounds bytes can unexpectedly set
+ioc_link_reset_in_progress and ignore_loginfos.
 
- 1. System suspend on an AMD 0x1B29 or Samsung 0xC00C host enters the PM
-    prepare phase and calls ufshcd_pci_suspend_prepare().
+However, a short SMP request is not invalid: SMP_REPORT_GENERAL, for
+example, can use an 8-byte payload. Rejecting every data_out smaller than
+11 bytes would break valid requests.
 
- 2. ufshcd_pci_suspend_prepare() evaluates strcmp(hba->vops->name,
-    "intel-pci"), dereferences NULL, and triggers a kernel oops in the
-    suspending task.
+Instead, require enough data only when checking for a link reset, and keep
+sending the request normally otherwise. The IMMEDIATE path reads from the
+request frame rather than data_out, so data_out_sz does not apply to it.
 
-Check that hba->vops is non-NULL before reading hba->vops->name in both
-callbacks so hosts without variant operations use the generic
-ufshcd_suspend_prepare() and ufshcd_resume_complete() paths.
-
-Fixes: bb44826c3bdb ("scsi: ufs: ufs-pci: Fix S0ix/S3 for Intel controllers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
-Link: https://patch.msgid.link/20261111084853.3530107-1-stanleyjhu@google.com
+Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
+Cc: stable@vger.kernel.org # 3.8+
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
+Link: https://patch.msgid.link/20261029073316.4188569-1-liuwb@xiaopeng.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/host/ufshcd-pci.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_ctl.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
---- a/drivers/ufs/host/ufshcd-pci.c
-+++ b/drivers/ufs/host/ufshcd-pci.c
-@@ -644,7 +644,7 @@ static int ufshcd_pci_suspend_prepare(st
- {
- 	struct ufs_hba *hba = dev_get_drvdata(dev);
+--- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
+@@ -57,9 +57,13 @@
+ #include <linux/io.h>
+ #include <linux/uaccess.h>
  
--	if (!strcmp(hba->vops->name, "intel-pci"))
-+	if (hba->vops && !strcmp(hba->vops->name, "intel-pci"))
- 		return ufs_intel_suspend_prepare(dev);
++#include <scsi/sas.h>
++
+ #include "mpt3sas_base.h"
+ #include "mpt3sas_ctl.h"
  
- 	return ufshcd_suspend_prepare(dev);
-@@ -654,7 +654,7 @@ static void ufshcd_pci_resume_complete(s
- {
- 	struct ufs_hba *hba = dev_get_drvdata(dev);
++/* PHY operation byte in an SMP PHY Control request */
++#define SMP_PHY_CONTROL_OP_OFFSET	10
  
--	if (!strcmp(hba->vops->name, "intel-pci")) {
-+	if (hba->vops && !strcmp(hba->vops->name, "intel-pci")) {
- 		ufs_intel_resume_complete(dev);
- 		return;
- 	}
+ static struct fasync_struct *async_queue;
+ static DECLARE_WAIT_QUEUE_HEAD(ctl_poll_wait);
+@@ -959,13 +963,17 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
+ 		Mpi2SmpPassthroughRequest_t *smp_request =
+ 		    (Mpi2SmpPassthroughRequest_t *)mpi_request;
+ 		u8 *data;
++		bool immediate;
+ 
+ 		if (!ioc->multipath_on_hba) {
+ 			/* ioc determines which port to use */
+ 			smp_request->PhysicalPort = 0xFF;
+ 		}
+-		if (smp_request->PassthroughFlags &
+-		    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE)
++
++		immediate = smp_request->PassthroughFlags &
++			    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE;
++
++		if (immediate)
+ 			data = (u8 *)&smp_request->SGL;
+ 		else {
+ 			if (unlikely(data_out == NULL)) {
+@@ -978,7 +986,11 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
+ 			data = data_out;
+ 		}
+ 
+-		if (data[1] == 0x91 && (data[10] == 1 || data[10] == 2)) {
++		if ((immediate ||
++		     data_out_sz >= SMP_PHY_CONTROL_OP_OFFSET + 1) &&
++		    data[1] == SMP_PHY_CONTROL &&
++		    (data[10] == PHY_FUNC_LINK_RESET ||
++		     data[10] == PHY_FUNC_HARD_RESET)) {
+ 			ioc->ioc_link_reset_in_progress = 1;
+ 			ioc->ignore_loginfos = 1;
+ 		}
 
 
