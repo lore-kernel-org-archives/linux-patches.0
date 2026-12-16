@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433091;
-	b=TunnTasn95LMTJAkCFFB3f5czLPT0yZM/YNBt7FQ8AdENPOTuAs2qaJ+3zOAwidbRDzV
-	 kJzBj05+q2XNiV/TeIYZPUPHAOyo9cVdrWXWcrNkFFW3mULEqSDiAZVjK/zSobndvXIR4
-	 IakvwGJJzlql2ijggcmlzjKEswzSJv/Am6n7aF8RWg382hQwS0RKdp0NRCJ7qos3mdDpQ
-	 Gj3/Mto6zFjZBeMJsNilGF4tDjiuHD1ZdoKFBj2Gi27f3S8aQO06D5bE3WF5Fon9lW0iB
-	 YlJugPHsnXw7C104qJjx1Z3vj3bDG1CFxECU+wliAuwQTmYHYgnOZLQ6DnEZxpfsJDw==
+	t=1797433094;
+	b=XPTkmyoiI02D3FykacMbcZkDhRLUN+civZZrESiVjtypORjGOcys/Zd1+MucOX2t0m/L
+	 AM3l5JB8XrcDbqtTcsCZgth8jFHXZ+8WFxyUjm7JpNyWeMMvA1X+XlJyUm93gSkj2cHR6
+	 ksUVKcwpwxIZURes8omAxzvAkf8m22G9c6TyzjRn8VrXsxd1VU8JvrLCvFJalPyunwYNg
+	 sv1Aj4hzt7S45a5oGGYZ/Rs4c3kF45JlI6I8HNCfPQrj2+Fpb8pEsjBhTX6j5p+hJXEWj
+	 Q3k11ldk4w0t96rANHuAmFJi0BaWbUCd87/V+x0SHh4gcn9Xs/04RPIIXpbj4IZvkIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433094;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6BqANIZwOpNdyTlmYV88Y7LTKN3EFB5oBu57EatC9iE=;
-	b=cVzeXQs4UakIzgLrx3mPwNY01Ftj8XRVXR1jB9oIzRa2aUW5uCyaXlmdE39ThtgH3B7b
-	 R9srIuhQhCavK5Y6Fc77RQ+L4Q/d5FR2+u8jvKi9Rl1GN7hC0mitaAxAeHcNBVZGb1LFY
-	 Abu1b9BqZ6CVedv0g4ngLIsMrA8crTxR70aY+AqdhWoUqok66lk3cjj/wPqJQJBz86tef
-	 6F8EvqqvD3iN9XTfqaFa5ojG4nqxRj7eXrEbXxDngkPyMdw9kH8O+xKRBFzStLKvs+2UU
-	 8MTjsmmhlFyDPVJ0h6XejbR3Iczbrqqt70zCElMfOl/aEjXRpdE3JOtN8tcWlYoRDmg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UDk+rIwhoEQHOsy5NTxWlPKNLoMLl0T84/e455YIZjY=;
+	b=Muwhz7dcZL0qytpnblyHZt/A5+h+Dy4x9fDl2yXhR2J70g/TnRZ/raHbX77PdT2ja5Mn
+	 tSKj7omlCBfe0tpwi+YgB1cl6WfBldvl1C/qicaMYljOJsEyvsPmYzlf3wNoj6mk66MQi
+	 evBlbPa8X3uwMBWxq3idFPGbHiA+mf5aVqWIwOIEz3YpSdp8HorsfSw4fXOxVGET9Q8uB
+	 lAiEalh/mIx60xhATaSjnKpTw7RmEVi7vvdRTr7QOYGwvIuPHugnTqEMzpUMtDi1RrnoX
+	 sSzqOTB7y2975i1NHXIVUOAlRkQuXwO4238u559qZMTuAlym6th46jUEfFclji49mUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmItemGj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0k09zQ+S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22364606A33B;
-	Wed, 16 Dec 2026 14:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415A6606A31D;
+	Wed, 16 Dec 2026 14:58:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmItemGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71ABA1F01562;
-	Wed, 16 Dec 2026 14:58:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0k09zQ+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539EF1F01565;
+	Wed, 16 Dec 2026 14:58:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433091;
-	bh=6BqANIZwOpNdyTlmYV88Y7LTKN3EFB5oBu57EatC9iE=;
+	s=korg; t=1797433093;
+	bh=UDk+rIwhoEQHOsy5NTxWlPKNLoMLl0T84/e455YIZjY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JmItemGjQSKRa91NkMAdPL0oVd65f3/TV5X+9B/oI97vUfjTU4u+CLJNGbUmXCKGB
-	 7+La69KfsukKsoubugpYAo+9fQOsV73r6CV1uqJ4GqR64M03JNxD7bby2frUkIFWFQ
-	 5EDVcAAOk9BItUlwOgI5dNPEgKEkbvXzbshZQ9Kg=
+	b=0k09zQ+S4XEid2zO3Wq9Zx7Q0cYFDj4TMeLG/TLgsAzOCHHahrMJn3mxZI0Egyxos
+	 C9ldjedPEIDW7NPRYe0TyrQ2DCQ/FdA3QC+Cz4P9sK2qfcUv0zF86rRUNjCDMkhg2q
+	 WUUSQnyH9fOltcf+3gPQksrhzEz6QdDfo/yx7K5g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Allison Henderson <achender@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0074/1124] rds: free zerocopy cookies when the socket is destroyed
-Date: Wed, 16 Dec 2026 15:36:55 +0100
-Message-ID: <20261216145344.503073225@linuxfoundation.org>
+Subject: [PATCH 7.3 0083/1124] bnxt_en: Acknowledge the NQ before completing NAPI
+Date: Wed, 16 Dec 2026 15:37:04 +0100
+Message-ID: <20261216145344.718387028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -64,76 +63,65 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Björn Töpel <bjorn@kernel.org>
 
-[ Upstream commit 43435bd91b77c5c5716a9e30c04a3d1a3734d2ca ]
+[ Upstream commit bde171e8b8ed1479aec7df741595b15e53c77e35 ]
 
-rds_release() frees the zerocopy completion cookies still queued on the
-socket, but more can be queued after that. A cookie is only queued when
-the last reference to its message is dropped, and rds_send_drop_to()
-does not wait for references held elsewhere:
+On P5 and newer chips, NAPI tells the device how far it read the NQ
+with a doorbell. Currently, a poll that finds the NQ empty does so
+only with the IRQ re-arm, after napi_complete_done() returns true. It
+returns false while busy polling or deferring IRQs, so a NAPI that
+completes without re-arming never frees the notifications it reads.
+Once the NQ is full, the device stops notifying of RX and TX
+completions. TX times out, the reset fails to free and allocate rings,
+and the device stays down.
 
- - over loopback, the receiver's queue holds the message itself, so it
-   outlives the sender if the sender closes first;
+Acknowledge what was read before completing NAPI, while the poll still
+owns it. In IRQ mode the re-arm follows with the same index.
 
- - rds_send_xmit() holds a reference to the message it is sending, and
-   may be running in a worker or in another socket's sendmsg().
+Found from the console logs of a BCM57504 in real use. Normal traffic
+with deferred IRQs, e.g napi_defer_hard_irqs 100, gro_flush_timeout
+200000, lost the device in 19 seconds at 0.1 Mpps of 1500B UDP to one
+queue. Also seen on the WIP AF_XDP series running preferred busy
+polling. Both pass with this patch.
 
-rds_message_purge() then adds the cookie to the closed socket and drops
-the message's socket reference. Nothing empties the queue again before
-the socket is freed, so the cookie is leaked:
-
-  unreferenced object 0xffff88812a3e1880 (size 64):
-    backtrace:
-      __kmalloc_cache_noprof
-      rds_message_copy_from_user
-      rds_sendmsg
-
-Free the cookies in rds_sock_destruct() instead. Each queued message
-holds a socket reference until its cookie has been queued, so none can
-be added after that. The purge doesn't sleep, so it is safe in the RCU
-callback that destroys bound sockets.
-
-Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with data")
-Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Reviewed-by: Allison Henderson <achender@kernel.org>
-Link: https://patch.msgid.link/20261130145025.123903-1-ngocthang2710.1999@gmail.com
+Fixes: 0fcec9854ab4 ("bnxt_en: Add new NAPI poll function for 57500 chips.")
+Signed-off-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Link: https://patch.msgid.link/20261203112343.3524699-1-bjorn@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rds/af_rds.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
-index fb6b8ddb2d111..2e4d7888c9851 100644
---- a/net/rds/af_rds.c
-+++ b/net/rds/af_rds.c
-@@ -78,7 +78,6 @@ static int rds_release(struct socket *sock)
- 	rds_send_drop_to(rs, NULL);
- 	rds_rdma_drop_keys(rs);
- 	rds_notify_queue_get(rs, NULL);
--	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index df8d8292b8142..9530ba978bccc 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -3419,7 +3419,14 @@ static int bnxt_poll_p5(struct napi_struct *napi, int budget)
  
- 	spin_lock_bh(&rds_sock_lock);
- 	list_del_init(&rs->rs_item);
-@@ -672,6 +671,9 @@ static void rds_sock_destruct(struct sock *sk)
- 
- 	WARN_ON((&rs->rs_item != rs->rs_item.next ||
- 		 &rs->rs_item != rs->rs_item.prev));
-+
-+	/* Messages hold a sock ref until they have queued their cookie. */
-+	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
- }
- 
- static int __rds_create(struct socket *sock, struct sock *sk, int protocol)
+ 			__bnxt_poll_cqs_done(bp, bnapi, DBR_TYPE_CQ_ARMALL,
+ 					     budget);
+-			cpr->cp_raw_cons = raw_cons;
++			/* Busy polling and deferred IRQs keep the NQ disarmed.
++			 * Free what was read while the NAPI is still ours, or
++			 * the NQ fills up and the device stops notifying.
++			 */
++			if (raw_cons != cpr->cp_raw_cons) {
++				cpr->cp_raw_cons = raw_cons;
++				BNXT_DB_NQ_P5(&cpr->cp_db, raw_cons);
++			}
+ 			if (napi_complete_done(napi, work_done))
+ 				BNXT_DB_NQ_ARM_P5(&cpr->cp_db,
+ 						  cpr->cp_raw_cons);
 -- 
 2.53.0
 
