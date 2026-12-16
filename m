@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438723;
-	b=z6SACIhBY09cKsp5MwI+hU43LLBVWlAaqTEPEAAsUj//2ZIFCHrr8AdTz3XQf6RM3DfM
-	 x7QAUXcPydLEKlu6Skde4zfQA/jtFg30Td5GmMo0CowgEVB36gcc/fG17VE21BkhhO3V+
-	 5XWS9uCa9N6duv+48YgfOOYKrsDjfS+rlzCLfD1Nfxc9B6LBPJ7F8LhDFk6bvJiiNnCcS
-	 FZi1xjLyRCbVmn5CD1g3jP4TMR7K+nu5dLzkzoUOYqsqqphL+osyaZ2khim3/aCThP3t+
-	 Zqbg4evkvAHt3HHJif+qB7WuxmJDWAvceNeWhjm2OW2Vs8xiRMc2xBd+0CUmnwG+atA==
+	t=1797438725;
+	b=NqB0n2u70QNLYRSyiNgJNxpeMIIBxgvYQ07hf6W/QFmbIRdug2sjX3305m8vHrS9/7SJ
+	 2EBBRNDWal5W2XpCZ44XtqkEssG6/zxjMpYuyBVJs1GJ6bzxqwvs7T0af1R2jax6j6MI6
+	 Qx6uSlME5ERjz7pWwOAgEaZ5sDzofxRR0jYCVjARCeIR8dt8KbOXjvsAyygMwshWM4l29
+	 7Vy524LZXu9+RQkVy1EPrkqKSRRYDoQSQWn5cESBwkmzVJUtssQciEoYHcojHGLOBmbGK
+	 870aOkegjMXtp/5gqUb1YkLIggjkG01yEhR28XshcN8MFeGhNnb9e0SnAcZkuiiTKqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438725;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mQB27SVpDkM9WVPabkvrU33957yLJUfSXXQN4QUj3cs=;
-	b=TBwR71c1/70nMCQ0XzlmGXFqtoppgi10d51AXpTeHJLaZAvuVKTNs025295LIzSro0KD
-	 IzbikWun0J6n0zv7bJ4eIOJkkfsPU1LhCKmhMMtrA3SM4hs7Yf/RNkHKJcmslFaOjG9zd
-	 rrohch/TD79GEnp0eEgRaHAhha3m1dcL1qPmkN44sAC+eQIT6A+BYPku5SzILdaD6BWYn
-	 zhk/bHMenRbvsMh75fyW4jye4FyMOD/wQz3tKlCqtz+onL+FCHG6WeKpTVyzSAQTUDjU3
-	 DvYSzDBqD6g5uztLTGRLxwhtJHkBEma9ltvREZbptAGNAdyxENv+N9q1MAvB986jLvw==
+	bh=GYZ6a8//8qV4q+lVigiz/BZDmgQmB3E+NpDceZ8rhTA=;
+	b=ohiwstsc3gma5+Jy0PaiXvBQR0R8qswfXDHKAhfWlRlKodM12ZEH4/j5DQ5DO3ppfzp3
+	 kvBsE22ZJaHRAjn8tXVpTnsAxihOskKQAf8OPiG1gcSAjo8gZ/lsjDQnOV6dwS38ApU9B
+	 Abvq28l16Fx6Z4kehGIwEMZCZKffiIuZD33NuAxvCS/ERjmsoj0zm5CQ0FM21N6eicQ2h
+	 m02wwV7YMkkYJ3qNXBMvEJkb49Ox1rpHMsqw9Tdpw6OUqLq3e9j1/gK08uieCz3/aJwFC
+	 h7IKzRwPq1mCTOnTJ1K96szVXpSEL5F6UVo3QAWO80tmaol71c7WkBxnzJ696+i+aXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FRLcWIjI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jtj6gEqy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F2A606A321;
-	Wed, 16 Dec 2026 16:32:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F24D606A320;
+	Wed, 16 Dec 2026 16:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FRLcWIjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 621851F0156B;
-	Wed, 16 Dec 2026 16:32:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jtj6gEqy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36361F01562;
+	Wed, 16 Dec 2026 16:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438722;
-	bh=mQB27SVpDkM9WVPabkvrU33957yLJUfSXXQN4QUj3cs=;
+	s=korg; t=1797438725;
+	bh=GYZ6a8//8qV4q+lVigiz/BZDmgQmB3E+NpDceZ8rhTA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FRLcWIjIs+uhJUygfTeTmO9sznxOy/FNUz+CIesc23nQF2Lq8guOYfGdg2f5elMSO
-	 5XJg+lVGCoA9BZZArXLpAMeScRd4QDLgI0PcAXt9qL1kttn/Iyb+g8BTpKB+UBGgyF
-	 r30fQvwfsbhLIFp4yb5D8ZAoXK5+firgLpf5vDo0=
+	b=Jtj6gEqyhNUYtfqjU1YBCsThZbrz/gqSfk50KWU93NKk6HwdogL591+RM0mUgWsgY
+	 OUFDM9APsCEWYYLgo+Tsv4xiSifBQhND8w2K2livFWg5YFk/EZVv4VdpKit1cW57UU
+	 C2B/I17TCmfWCnA8zSAAGcC9nx241Jxga5999hX8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	"Nikhil P. Rao" <nikhil.rao@amd.com>,
-	Brett Creeley <brett.creeley@amd.com>
-Subject: [PATCH 6.18 445/986] ionic: limit TSO segments to the minimum Tx ring size
-Date: Wed, 16 Dec 2026 15:45:04 +0100
-Message-ID: <20261216145339.764020911@linuxfoundation.org>
+	Shunsuke Nagashima <shunsuke@nagashi.ma>,
+	David Heidelberg <david@ixit.cz>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Subject: [PATCH 6.18 446/986] wifi: ath10k: fix status of bundled mgmt tx completions
+Date: Wed, 16 Dec 2026 15:45:05 +0100
+Message-ID: <20261216145339.789545518@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,115 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikhil P. Rao <nikhil.rao@amd.com>
+From: Shunsuke Nagashima <shunsuke@nagashi.ma>
 
-commit 0778833b9602b2f1b331e2a2d69243847aea95d0 upstream.
+commit 51222df62c7af2f0f11ec25c9fa8bcaa0f87fac8 upstream.
 
-ionic uses one Tx descriptor per TSO segment, and a Tx ring holds at
-most num_descs - 1 of them. The driver does not set tso_max_segs, so
-the stack can hand it GSO skbs with more segments than the Tx ring
-can hold. ionic_tx() then stops the queue waiting for descriptors
-that can never become free, and the netdev watchdog fires repeatedly.
+ath10k_wmi_event_mgmt_tx_bundle_compl() takes the completion status of
+each report from desc_ids[i] instead of status[i]. Any non-zero status
+is handled as "not acked", so a bundled report is marked as acked if
+and only if its descriptor id is 0, whatever status the firmware
+returned.
 
-This was hit in production: guest TCP traffic with an MSS below 64
-produced 64 KB GSO skbs on the default 1024-entry ring.
+Take the status from status[i].
 
-Raise the minimum Tx ring size to IONIC_MIN_TX_DESC (128), for the
-hwstamp and kdump Tx rings as well, and set tso_max_segs to
-IONIC_MIN_TX_DESC - 1 so that every Tx ring can hold the largest TSO
-skb. Larger GSO skbs are segmented in software. 127 segments still
-covers a 64 KB skb at the 536 byte default MSS.
+Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
 
-IONIC_MIN_TXRX_DESC now only applies to Rx, so rename it to
-IONIC_MIN_RX_DESC.
-
-Tested on an AMD Pensando NIC with GSO frames of about 1500 segments,
-injected through a tap with a virtio-net header and redirected to the
-ionic netdev with tc mirred: without this patch the Tx queue stalls and
-the watchdog fires, and with it they are sent.
-
-Cc: stable@vger.kernel.org # 6.18.x and older: be1b70ab21cb: net: init
-Fixes: 0f3154e6bcb3 ("ionic: Add Tx and Rx handling")
+Fixes: 4b816f170b1f ("ath10k: add support for ack rssi value of management tx packets")
 Cc: stable@vger.kernel.org
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
-Link: https://lore.kernel.org/all/20261112082753.6ee90fc8@kernel.org/
-Signed-off-by: Nikhil P. Rao <nikhil.rao@amd.com>
-Reviewed-by: Brett Creeley <brett.creeley@amd.com>
-Link: https://patch.msgid.link/20261117-b4-ionic-tso-max-segs-v2-2-f9792566c5d5@amd.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
+Reviewed-by: David Heidelberg <david@ixit.cz>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260927-ath10k-bundle-status-v1-1-a1eea048ada9@nagashi.ma
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/pensando/ionic/ionic_dev.h     |    3 ++-
- drivers/net/ethernet/pensando/ionic/ionic_ethtool.c |    4 ++--
- drivers/net/ethernet/pensando/ionic/ionic_lif.c     |   10 ++++++----
- 3 files changed, 10 insertions(+), 7 deletions(-)
+ drivers/net/wireless/ath/ath10k/wmi.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.h
-@@ -16,7 +16,8 @@
+--- a/drivers/net/wireless/ath/ath10k/wmi.c
++++ b/drivers/net/wireless/ath/ath10k/wmi.c
+@@ -2512,7 +2512,7 @@ int ath10k_wmi_event_mgmt_tx_bundle_comp
+ 	for (i = 0; i < num_reports; i++) {
+ 		memset(&param, 0, sizeof(struct mgmt_tx_compl_params));
+ 		param.desc_id = __le32_to_cpu(arg.desc_ids[i]);
+-		param.status = __le32_to_cpu(arg.desc_ids[i]);
++		param.status = __le32_to_cpu(arg.status[i]);
  
- #define IONIC_MAX_TX_DESC		8192
- #define IONIC_MAX_RX_DESC		16384
--#define IONIC_MIN_TXRX_DESC		64
-+#define IONIC_MIN_RX_DESC		64
-+#define IONIC_MIN_TX_DESC		128
- #define IONIC_DEF_TXRX_DESC		1024
- #define IONIC_RX_FILL_THRESHOLD		16
- #define IONIC_RX_FILL_DIV		8
---- a/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_ethtool.c
-@@ -695,10 +695,10 @@ static int ionic_set_ringparam(struct ne
- 		return -EINVAL;
- 	}
- 
--	if (ring->tx_pending < IONIC_MIN_TXRX_DESC) {
-+	if (ring->tx_pending < IONIC_MIN_TX_DESC) {
- 		NL_SET_ERR_MSG_FMT_MOD(extack,
- 				       "Tx descriptor count must be at least %d",
--				       IONIC_MIN_TXRX_DESC);
-+				       IONIC_MIN_TX_DESC);
- 		return -EINVAL;
- 	}
- 
---- a/drivers/net/ethernet/pensando/ionic/ionic_lif.c
-+++ b/drivers/net/ethernet/pensando/ionic/ionic_lif.c
-@@ -995,7 +995,7 @@ int ionic_lif_create_hwstamp_txq(struct
- 
- 	features = IONIC_Q_F_2X_CQ_DESC | IONIC_TXQ_F_HWSTAMP;
- 
--	num_desc = IONIC_MIN_TXRX_DESC;
-+	num_desc = IONIC_MIN_TX_DESC;
- 	desc_sz = sizeof(struct ionic_txq_desc);
- 	comp_sz = 2 * sizeof(struct ionic_txq_comp);
- 
-@@ -1060,7 +1060,7 @@ int ionic_lif_create_hwstamp_rxq(struct
- 
- 	features = IONIC_Q_F_2X_CQ_DESC | IONIC_RXQ_F_HWSTAMP;
- 
--	num_desc = IONIC_MIN_TXRX_DESC;
-+	num_desc = IONIC_MIN_RX_DESC;
- 	desc_sz = sizeof(struct ionic_rxq_desc);
- 	comp_sz = 2 * sizeof(struct ionic_rxq_comp);
- 	sg_desc_sz = sizeof(struct ionic_rxq_sg_desc);
-@@ -1637,6 +1637,8 @@ static int ionic_init_nic_features(struc
- 	netdev->features |= netdev->hw_features;
- 	netdev->vlan_features |= netdev->features & ~NETIF_F_VLAN_FEATURES;
- 
-+	netif_set_tso_max_segs(netdev, IONIC_MIN_TX_DESC - 1);
-+
- 	netdev->priv_flags |= IFF_UNICAST_FLT |
- 			      IFF_LIVE_ADDR_CHANGE;
- 
-@@ -3292,8 +3294,8 @@ int ionic_lif_alloc(struct ionic *ionic)
- 	lif->index = 0;
- 
- 	if (is_kdump_kernel()) {
--		lif->ntxq_descs = IONIC_MIN_TXRX_DESC;
--		lif->nrxq_descs = IONIC_MIN_TXRX_DESC;
-+		lif->ntxq_descs = IONIC_MIN_TX_DESC;
-+		lif->nrxq_descs = IONIC_MIN_RX_DESC;
- 	} else {
- 		lif->ntxq_descs = IONIC_DEF_TXRX_DESC;
- 		lif->nrxq_descs = IONIC_DEF_TXRX_DESC;
+ 		if (test_bit(WMI_SERVICE_TX_DATA_ACK_RSSI, ar->wmi.svc_map))
+ 			param.ack_rssi = __le32_to_cpu(arg.ack_rssi[i]);
 
 
