@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399628;
-	b=GPmBns7HYXWJVbfIl5YUWdi577wpj8vQOF8xqQmE1fMT6spMAZDaqVj7OywN1c2k4+Yf
-	 OXjNG45vyHfPaijD5E5CnJdPtGrjLMfSSWebEmYH1k+550U3I1U8yLmdLt9uoEM+5VU6a
-	 huv+lW5cA7G0Rgu+QPLGlANNRC79xJGXR7KpYXyvkOBLh4C9bLAIhCFJfU04MnatSnI0f
-	 v3wPJwMe7nYmd6ez8bE95YY+SgtA06HU7/q0E/N16g0hyINNWveN3sRqeqGBQvJLdWj5r
-	 bfx/gQT63IDu9GXMLZzbmKkUIZfjez1CMIiSS7lHubH0NS0Dx8SkA+U/DF6CxYZWLOA==
+	t=1797399642;
+	b=LefkUkh1UVdQP+VjHsns3DZaOqkq5ov2v8MM3NETs6LWtT7S5BKgHTstn1yKRQYrlf9J
+	 nl5pikUEFCmYXbXfikqSZUM/WpSOh7BqpEIDzjYDLrQudCRinP7kcd1M3A5Rrhi80CZLL
+	 5mSd1OBZxaJ8iOCtbThNwQwxmzU56Pt783LrgE/4Dh1EF607dfX/hqIqQ1svLsjtg7B0E
+	 f+Jhmy74FS/KuIB2gVubAfF4w+twMKp+KZVtbpL33KZ+e4yIfKVEsjTv+HeHg13fZv09h
+	 jJ9ACcRE/qhybjMa77DmGKDbKzb7gD8MDXloVgh96zr8XUDHlLzyU+Ajtc7jPisu6og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=;
-	b=XYmxu7pmFFyTBGgkWUGuaz1Y9Vaj4SI2GWni2T2IXEfvAs/iRBCzXlg1a6id2lkSRcae
-	 POztaLzjeRQmZb24dlqAGDBQt5ngG4CXbRQ4d5Z2Ohfcqm1H+E99SR8L7/0tiCSHRlk3n
-	 Mjq+a3aH2FWJ1m28KbL96TXTLRi6dgaSMogPIzwyu2IHzfOEByuH0Jb/oTYsvg8jFC4T3
-	 fdjuuFCvIXFKufD6fBNSNl/RJC8e6dfbmpGl4iyHoQoZxAb7/O5EdbcL7LkBZwAF0d9DR
-	 UROl3aWQe0YQGCCluK/27oVEkVbN2arJlGL/3Ja7pfHSdWVcJE6aaObnmOCoachfIPw==
+	bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=;
+	b=OnXnzYF/0TmHVIfnBbmOIg00qIZVvgV8IwLVyyPgUcIH5bgEot3r1jo31BF965gC2NA+
+	 wQ3AVdTRhDqy2ZfPRjzknSt219LRp9Z+agP3q3BakxZgbbrP0MpSbeJnU0IJLo9o22mFG
+	 HyXrt9NB11Hi3I/v6nV3s6R88ttw1h0X9XHRG1qCazadQvI72alwz3AMqnvFM27cvfqE1
+	 QBokJlVv+ioqHGgeEDt4AwZDhy+/hnIhYQxkT1vegvp+KjPjM6CY9iNSe3GifFuFiIK7V
+	 k2+MWc3RY4UvV2bQRfs+BIc4xD58qjQdBK7VlR4h9Otun6dJOLs8+PM30UOsY+PNdxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU47jOJ9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EpkxW/me";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B570606A31F;
-	Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1D6606A31D;
+	Wed, 16 Dec 2026 05:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nU47jOJ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75B511F0156B;
-	Wed, 16 Dec 2026 05:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpkxW/me
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B92E1F01562;
+	Wed, 16 Dec 2026 05:40:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399627;
-	bh=V52t8YUSz9ptK3atJLyRMXqBK4ID89bS9YGe7MarFV4=;
+	s=k20260515; t=1797399642;
+	bh=VHsLTIeZexubb5I2YUP9sK2kOfuoccyfSpY1SAnjt/A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nU47jOJ9E98rDKBvJZHIfxRdF6w5+QTQgjz+yymvUS2q3amTUrokjapmF1Ud+m9Ko
-	 vxeeSjOODwTWD/KwS07xfWEl8XkqyhCFugLyccT0VRKgqm8YNPgLZRS4jmlRQQakmg
-	 YaYFZrjcjFK7cNie+SI0ih/1DyfxCxGxrIBJGuZC4LccHOlVkyftF5akuVU5FCb6es
-	 nv4Xcl+kDYc2dJf5PsbRLlYq65Lex+XkCqV5wNDgORJzKSOOzjuWULLpVy7HBqloJy
-	 ezg3QEUgyBNDK97e3mfUOzPbgjrFBpOWBWF7viaYCve51C2M9yh/7M4dseYQ7KBAAY
-	 kG26Tfe2m705A==
+	b=EpkxW/meMcNXtc+yygs59z8//kvv3395zBjLM/Ikglb+ppOWtsFRhIY//IOZLhYws
+	 lwgYZ/vB8029udZ7lhq8DRNmza98eNUGhkUJjlTAZQElZcNITTY7a4+FcXsT/BqWJV
+	 H4rLDHIW12hk35NmH9YzBbxwmje3h+l/671CqfTaIyM3bxK50LbVXQn0YFTNULVhLK
+	 +l3/kuv0rrF+K+I6w7iHF2kRTDxXwLg14OAaoU1QNgDA83sZZFFkgwVbdmDCEc9UHZ
+	 UD0Uzr3cOyIMa69lij5XXrrI/CNUZY8jawHdP3++EXB5wkT3myUFkixo78y+mQjm/8
+	 RIP9xOIETxEJw==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 08/37] x86/sev: Preserve nonzeroing behavior for guest request buffers
-Date: Wed, 16 Dec 2026 11:07:38 +0530
-Message-ID: <20261216053807.127524-9-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 09/37] x86/mm: Clear memory after successful decryption transitions
+Date: Wed, 16 Dec 2026 11:07:39 +0530
+Message-ID: <20261216053807.127524-10-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,35 +100,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use set_memory_decrypted_nozero() for the SNP guest request and response
-buffers. These allocations did not previously request zeroed pages or
-explicitly clear them at allocation time. Preserve that behavior before
-set_memory_decrypted() starts clearing memory after successful
-transitions.
+Clear the final mapping after __set_memory_enc_dec() succeeds.
+Conversion may change the contents, so zeroing must follow the
+successful transition. This applies to the common x86 wrapper, including
+when no encryption change is needed.
 
-These guest allocations can possibly be switched to alloc_cc_shared().
-Defer that conversion, including its zeroing and transition failure
-handling, to keep this patch limited to preserving behavior.
-
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: x86@kernel.org
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/x86/coco/sev/core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
-index eb2e853e950a..30f86eb3c44d 100644
---- a/arch/x86/coco/sev/core.c
-+++ b/arch/x86/coco/sev/core.c
-@@ -1517,7 +1517,8 @@ static void *alloc_shared_pages(size_t sz)
- 	if (!page)
- 		return NULL;
+diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+index 2aea3c72dd75..17379586093e 100644
+--- a/arch/x86/mm/pat/set_memory.c
++++ b/arch/x86/mm/pat/set_memory.c
+@@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
  
--	ret = set_memory_decrypted((unsigned long)page_address(page), npages);
-+	ret = set_memory_decrypted_nozero((unsigned long)page_address(page),
-+					  npages);
- 	if (ret) {
- 		pr_err("failed to mark page shared, ret=%d\n", ret);
- 		__free_pages(page, get_order(sz));
+ int set_memory_decrypted(unsigned long addr, int numpages)
+ {
+-	return __set_memory_enc_dec(addr, numpages, false);
++	int ret = __set_memory_enc_dec(addr, numpages, false);
++
++	/*
++	 * Firmware may scrub pages with nonzero values during private-to-shared
++	 * conversion. Clear the final shared mapping after the transition so
++	 * that callers receive zeroed memory.
++	 */
++	if (!ret)
++		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
++
++	return ret;
+ }
+ EXPORT_SYMBOL_GPL(set_memory_decrypted);
+ 
 -- 
 2.43.0
 
