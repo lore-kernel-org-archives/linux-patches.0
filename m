@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439426;
-	b=ThurUJGCSkxKe6NieY8XKJ7KhieDfTgzJHdV3jZY8JRed7/54lA+nktXRyE8/bOnOTwO
-	 ffWOUXhcPiy1Xgg+6JA9q0OoxqHXEZm20U/f6Z+5I7oWmqaoz5l/gmGsTwQDL4Nl52jma
-	 b4qsgROZFgRVp7ARazSuvf9+KGV6SEOR5OqO4tLy7WF8LlqR4Ncp+55CqvXFl/tBCCOvD
-	 4JuFICmGKU0pvPVutxX2RzH9lWYlFj6XO6dWaKKovVgpRVBOQz4HCWN6k6VNnFW9NI6w5
-	 VgLf6gz3jaPer2Y/yOxr2rWg1sclxh0jm7ipPctBY6igbXsr7iwwj5X8KTLpHgcaRrg==
+	t=1797439429;
+	b=EpHKH1vVoWPeYObxB3lxxm6oin57JUFBxlzJ4FkiH4ytkkXBWU+ccqWk2HAcxV+d1iZY
+	 HTBtBHIby86lPitBQtsPJPGaFMkooapXr6xvoLswA+jMZV3sFI7mGWzqMMHg0GVDw7KSU
+	 WyDiCo39++BTxisEkp4zUHYXR6dL1gG3ffQdCGLPCzbEoVlfkn5noxB9Knl1nNI1NMl3h
+	 BTU3RzTcA9eXQjd6Nf7rQZxS982lshHOXGmtO3lrSgV1ib/urPagrjiziaPv22+IMDXhD
+	 Ws0P7Dxjwrgj/1lsI/sM5oGlwqDA2FUUCXWcgZ0gD6X+ufy9txhEGRr+nyfwASV69Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jrjjyowxS28uovDiEVZp1/xsM6GlxFhMYJ8jFOn4psE=;
-	b=GnIbhTt/FuOEqqB+sETgP1mlBlNIrldnccxR8Lyvzj5/tHC1EavPZYbW1wAY2+J0ZGsV
-	 DqRz4mrRxZcCYCQQoN6nQ69GngMsOo4MC+hWPFnznI3PYLDc+wVQkz3DiLMTSc/mz/C2A
-	 u4i1SYolOLG97PBYo1c4nujkNaLHjeAdRLio0DDBsqQ0SjpGTv9pQoP7fhQztZlKSfqsV
-	 JrqPj4n/jEm+14k6fUZpdJeQG9H5EtDsIj4n9n1ZuCTHBCF4KGeb4q4q5/4DubtNnoeY+
-	 V7Hb/c13VTWt8ADStF66MM2uObAipi1R9LpJoa/6FrHP/s/Enf+zgfm4R51cFq3huMQ==
+	bh=yTiNXhyaSWSdtLjRbW5GTvG+9ALcNywYL1snImo43hE=;
+	b=0Aa7Gwu9qjI+zNywMlmaA8Ye/kFFvyVRWFFbSAlzPUCS3ZnXS/9porUrLgBFasxoZ7rk
+	 tWWnhfxtyT2lgdhAOikQ7uedFI4rc9oC2NB4JGwmXguMhFaGt0xLU7izd1ZH6Jzb9RF/V
+	 dWeaz38ubqYTM0pEpjrOVCOPX8BJqdEoFhLOMzBOWS9rlwSNhRZ0obH4r954SI25gJe9D
+	 O3lpdZldNyjq4uTkI6eT5PQDpuxmrH54xFZPofT1b9P0l/llaU5RWJ56FlXXV8fnqB5ML
+	 lnet50qT2Rap8aa6SAYGg68mn91xZnIUFiA8LQW6xMueMMve+QxAIuu1gV+G367kR1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DW4kJlTl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0dQOxGAf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58611606A31D;
-	Wed, 16 Dec 2026 16:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD7E606A31D;
+	Wed, 16 Dec 2026 16:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DW4kJlTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA2241F00936;
-	Wed, 16 Dec 2026 16:43:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0dQOxGAf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FC661F00936;
+	Wed, 16 Dec 2026 16:43:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439426;
-	bh=jrjjyowxS28uovDiEVZp1/xsM6GlxFhMYJ8jFOn4psE=;
+	s=korg; t=1797439429;
+	bh=yTiNXhyaSWSdtLjRbW5GTvG+9ALcNywYL1snImo43hE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DW4kJlTlAsThlcqyU7F6m31O+dyLvpyvDffaYBVwZnfCU+VmiVZoG+OoG9vX4E1SP
-	 H3Vtnyboyqt80k3L9U/drAcXOKCzmLnloTIx6PNU5E4K7EAy9KTUnj7lqJ3wUYtWSI
-	 jj1oI5icLr0lKp9I4uamddFD1uqq2us2Kya5w4b8=
+	b=0dQOxGAf/g8eADK6e8zu/KiseA9ULiNgTQqgLEpYa5p8dBLXPpSxHGADc1ZtP1gQJ
+	 siLy1CETBgFjmwV7TvLo3NPo7BkcbUwQ2IxDwNM4avhGA+yMBNAlpHrvCRxwqdum4J
+	 Z5bxJoJnZlsHMsTCGCxGPLTlzvmzQYc45fe13o9o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH 6.18 694/986] soc/tegra: pmc: Support nested PMC power domains
-Date: Wed, 16 Dec 2026 15:49:13 +0100
-Message-ID: <20261216145345.543948364@linuxfoundation.org>
+	Petr Vaganov <petrvaganoff@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.18 677/986] mac802154: fix uninit-value in ieee802154_header_create()
+Date: Wed, 16 Dec 2026 15:48:56 +0100
+Message-ID: <20261216145345.134551876@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,88 +68,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikko Perttunen <mperttunen@nvidia.com>
+From: Petr Vaganov <petrvaganoff@gmail.com>
 
-commit c6935858d13498f24b305aff53bd1123da6a8671 upstream.
+commit b2c0ed45f1eabd449b569b0b8d9f1ab0b46164a2 upstream.
 
-The PMC power domain provider implementation currently supports having
-parent domains for its domains, but only if the parent domain is
-registered before any of the PMC power partitions. In practice, this is
-the core power domain.
+During fuzz testing, the following issue was discovered:
 
-On Tegra210, the TRM documents that part of the NVDEC hardware unit is
-in the NVJPG power domain, and that the NVJPG power domain must be kept
-powered while the NVDEC domain is powered on. Hence, we should model the
-NVDEC power domain as a subdomain of NVJPG.
+BUG: KMSAN: uninit-value in ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
+BUG: KMSAN: uninit-value in ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
+ ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
+ ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
+ ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
+ wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
+ dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
+ ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
+ sock_sendmsg_nosec net/socket.c:711 [inline]
+ __sock_sendmsg+0x2f3/0x360 net/socket.c:726
+ ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
+ ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
+ __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
+ __do_sys_sendmmsg net/socket.c:2751 [inline]
+ __se_sys_sendmmsg net/socket.c:2748 [inline]
+ __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
+ x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:308
+ do_syscall_x64 arch/x86/entry/common.c:47 [inline]
+ do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-To enable this, support one level of self-referential subdomains in the
-driver, by registering all power domains first before adding subdomain
-links, and correspondingly removing all subdomain links before removing
-power domains. Without this, a non-topological ordering of power domains
-in the device tree would cause a probe deferral that would never be
-resolved.
+Uninit was stored to memory at:
+ ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:51 [inline]
+ ieee802154_hdr_push+0xa5b/0xb20 net/ieee802154/header_ops.c:108
+ ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
+ wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
+ dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
+ ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
+ sock_sendmsg_nosec net/socket.c:711 [inline]
+ __sock_sendmsg+0x2f3/0x360 net/socket.c:726
+ ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
+ ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
+ __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
+ __do_sys_sendmmsg net/socket.c:2751 [inline]
+ __se_sys_sendmmsg net/socket.c:2748 [inline]
+ __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
+ x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:310
+ do_syscall_x64 arch/x86/entry/common.c:47 [inline]
+ do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Link: https://patch.msgid.link/20261015-b4-t210-pd_nvdec-nesting-v1-1-39a36b622eac@nvidia.com
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Both ieee802154_header_create() and mac802154_header_create() declare
+struct ieee802154_hdr hdr on the stack and clear only hdr.fc via
+memset. This leaves hdr.sec uninitialized.
+
+There are two ways uninitialized hdr.sec fields can be read:
+
+1. ieee802154_header_create() had a pre-existing assignment:
+
+       hdr.fc.security_enabled = cb->secen;
+
+   This could set security_enabled = 1 from a stale cb->secen (e.g.,
+   after WPAN_SECURITY_ON followed by WPAN_SECURITY_DEFAULT), even when
+   mac802154_set_header_security() returns without initializing hdr.sec.
+   ieee802154_hdr_push_sechdr() would then read uninitialized hdr.sec.
+
+2. mac802154_set_header_security() never writes sec.frame_counter.
+   ieee802154_hdr_push_sechdr() copies it from the stack into the skb
+   before mac802154_llsec_encrypt() sets the real value. If encryption
+   fails, or via AF_PACKET taps in dev_queue_xmit_nit(), the
+   uninitialized bytes are exposed to userspace.
+
+Fix both issues by replacing memset(&hdr.fc, ...) with
+memset(&hdr, ...) in both functions, which zeros hdr.sec entirely
+before mac802154_set_header_security() is called. The stale
+hdr.fc.security_enabled assignment is also removed as it is now
+superseded by the full zero-initialization.
+
+Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+
+Closes: https://syzkaller.appspot.com/bug?extid=60a66d44892b66b56545
+Closes: https://syzkaller.appspot.com/bug?id=23f21e76e9d2d1ed587cb5e71515260d6d025b63
+Fixes: f30be4d53cad ("mac802154: integrate llsec with wpan devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261120084537.31991-1-petrvaganoff@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/soc/tegra/pmc.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ net/mac802154/iface.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -1471,8 +1471,11 @@ static int tegra_powergate_init(struct t
- 	for_each_child_of_node_scoped(np, child) {
- 		err = tegra_powergate_add(pmc, child);
- 		if (err < 0)
--			break;
-+			goto put;
-+	}
+--- a/net/mac802154/iface.c
++++ b/net/mac802154/iface.c
+@@ -366,9 +366,8 @@ static int ieee802154_header_create(stru
+ 	if (!daddr)
+ 		return -EINVAL;
  
-+	/* A parent powergate may come after its subdomains in DT order. */
-+	for_each_child_of_node_scoped(np, child) {
- 		if (of_parse_phandle_with_args(child, "power-domains",
- 					       "#power-domain-cells",
- 					       0, &parent_args))
-@@ -1487,6 +1490,7 @@ static int tegra_powergate_init(struct t
- 			break;
- 	}
+-	memset(&hdr.fc, 0, sizeof(hdr.fc));
++	memset(&hdr, 0, sizeof(hdr));
+ 	hdr.fc.type = cb->type;
+-	hdr.fc.security_enabled = cb->secen;
+ 	hdr.fc.ack_request = cb->ackreq;
+ 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
  
-+put:
- 	of_node_put(np);
+@@ -432,7 +431,7 @@ static int mac802154_header_create(struc
+ 	if (!daddr)
+ 		return -EINVAL;
  
- 	return err;
-@@ -1510,6 +1514,7 @@ static void tegra_powergate_remove(struc
- 
- static void tegra_powergate_remove_all(struct device_node *parent)
- {
-+	struct of_phandle_args child_args, parent_args;
- 	struct generic_pm_domain *genpd;
- 	struct device_node *np, *child;
- 
-@@ -1517,6 +1522,20 @@ static void tegra_powergate_remove_all(s
- 	if (!np)
- 		return;
- 
-+	/* A parent powergate cannot be removed while it has subdomains. */
-+	for_each_child_of_node(np, child) {
-+		if (of_parse_phandle_with_args(child, "power-domains",
-+					       "#power-domain-cells",
-+					       0, &parent_args))
-+			continue;
-+
-+		child_args.np = child;
-+		child_args.args_count = 0;
-+
-+		of_genpd_remove_subdomain(&parent_args, &child_args);
-+		of_node_put(parent_args.np);
-+	}
-+
- 	for_each_child_of_node(np, child) {
- 		of_genpd_del_provider(child);
- 
+-	memset(&hdr.fc, 0, sizeof(hdr.fc));
++	memset(&hdr, 0, sizeof(hdr));
+ 	hdr.fc.type = IEEE802154_FC_TYPE_DATA;
+ 	hdr.fc.ack_request = wpan_dev->ackreq;
+ 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
 
 
