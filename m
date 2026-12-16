@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439615;
-	b=Dn/9N6nD/eBhfej0XB0lIvRkzJj8hJCEkOt5IeJ/zYz4kBuRH8fEvV3zrJmwzHTFPgc5
-	 q2uAQj+FRbdj/nqwmlzFDkdXnaeto2QH2qvwZG2hBHjaSZL58mmLuvC95Cg5flYnnvc8e
-	 dC2ufLdFmRWm8ISeJ93cqPx1/eNrYcqEgdOy4LTCNQHF974rcTSd1gEWeoHWHQEqfyh9x
-	 5m0wLxR7Ekebl9zbBFqJUubD8T7cTOLmXW26qK6tPmRIiPEtLdKOtSL66bN6rDWg2Oy35
-	 Z44mM20+9Kpp9Cx6PENczBaoncJsnOU2Ta9QXDfZ6umgdaX3WRMbp2JyDfd+nQEyywQ==
+	t=1797439618;
+	b=T2YgpQANjDQsHhpJ/FmvBbisuHiCWEdSvms8TPCVH7QWlvwtZxQJBGpZFdNgBGpVdGau
+	 QSWblgL8eT3BvNBwSSX2ZYOaXGZYE5QmmvNK4INZM+m1Ps/dvGD3Rp0InUwen56dXZMD5
+	 dd2mFjradpkV1SuPS6P4b8Ma5ch7yUqlgajrNy19qDABoioZjPKgTMEF2v6QJVcZgWArQ
+	 trDERu0dJvy2LDzu6VaF5TTYeNzItsYnIypeDhMsyjGb799ih81ZVvdkkkaHxew/c7qcv
+	 ldtRMSGFLJDKNpYoxX8zVTQ+aezgMkP6Wz98X3aZ3nciJh9EKQXgNS+iC3zEyqJ+yHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iXaQUDp+PEhhB6DsL4nrRUAupCqr1POgPNgQuohx7RQ=;
-	b=P13crcc44PaWhorrfC+61kYL/98Sn+WSOZauRjgMVW+FVNGPeZa2ns1foADSHHWsJnm8
-	 GHG+Zn0JW7DU5oRzzfDeVezAhiANTDLcGVMYTIsPckDM4e1rETVjWvUvh3KAzHi4Su5XB
-	 JyePlV5riqcM7nqp03AvTBAGZ+QajMGjfvjuAUyGK0KOkF3sUK7EhV40kFtbjy9rueh56
-	 QJkgspgDlE8IAnHR31609GOAXPx2ivdh+WNJshn4plaUYEjeAVtY7Jo3OUQDVkzJM6CWb
-	 uKaTtgklltGHTUXfRiqhCl3egtZMDDr7Wv3TtUEg4gcfWRjsj+etbjIRBpOZcRp9izQ==
+	bh=bwQ7FsEcVgB0MvBDtS20V7UXiDCvv6asUxMexy7gjko=;
+	b=GSBL5fSdSyM1lsVWw+vuOp0+Ba9d5UkOXhCH6ixZRcq2mv+WFNWsqFfcS1of5kfYDHa5
+	 GK821kzjW/G20oW9u43sacfuJQHdNE/UQg+YdzzPCmtsNEp/mNyMLD5Wfks3OU9HHLTUy
+	 3+ZMk9PNR/AsyHxIYbnS9I33XK5x9t5IPfJQH54nXJIxWIj+gWspzH3yctnaNeT4Apf3V
+	 tukPzZFOygFouT56cTkm+Zgg8FVh85isWguik2UBEKfIgGSRmeRi1Aqw8UplwGAGsKhLC
+	 LEcrk2V50WUT/ZrR/LTo0W70qbqjysH52RT2t0iCJZchOO+Jrt5YE9b8anDdQoaRhhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=boqUqGXD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EdKZ6nFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96634606A31D;
-	Wed, 16 Dec 2026 16:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D126606A31D;
+	Wed, 16 Dec 2026 16:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=boqUqGXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71981F00936;
-	Wed, 16 Dec 2026 16:46:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EdKZ6nFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA8B01F00936;
+	Wed, 16 Dec 2026 16:46:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439615;
-	bh=iXaQUDp+PEhhB6DsL4nrRUAupCqr1POgPNgQuohx7RQ=;
+	s=korg; t=1797439618;
+	bh=bwQ7FsEcVgB0MvBDtS20V7UXiDCvv6asUxMexy7gjko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=boqUqGXDoog5QD06iWcBQGr8XKwkyzBkcAuh9HgbA5s0y0m31UF74XeDR+WWfz24u
-	 RFUbUFfecBc2tZ6vzSipJWUXcm7kEOD1N3GUHxCtz7sKNWDwuPpId0XVCu/z382zj+
-	 me9llhIarCqH6NAF1rcsmZ/ewfCSZ0CxmP4kqvFo=
+	b=EdKZ6nFEejhDreKpy6k8v72gVyl9j23IcZANmmV1+Myl66W3sli01nuv2tsUEliMn
+	 1x1vGz3utb6qHV6wsM7etlU7venAa0wSR9IuUPkQQu9Q1qTVWN3kRcxoeAPFIrx/Jr
+	 yL8nfwBaAt2Mbj+oIpiVT4pxVshMJbIWxPo/C+Dw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Sashiko <sashiko-dev@google.com>,
+	Nilesh Javali <njavali@marvell.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 722/986] rust_binder: use u64 for node and handle reference counts
-Date: Wed, 16 Dec 2026 15:49:41 +0100
-Message-ID: <20261216145346.216431414@linuxfoundation.org>
+Subject: [PATCH 6.18 723/986] scsi: qla2xxx: Take the port from ISP control/status
+Date: Wed, 16 Dec 2026 15:49:42 +0100
+Message-ID: <20261216145346.241161599@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,125 +70,183 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Nilesh Javali <njavali@marvell.com>
 
-commit 89f33682b2c34b12b3a7a549ba94a808f0c7c98d upstream.
+[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
 
-On 32-bit platforms, node and handle reference counts currently use
-usize, so an unprivileged process can overflow them using repeated
-BC_ACQUIRE or BC_INCREFS commands. This triggers an overflow panic when
-overflow checks are enabled, or wraps around and corrupts reference
-counts when they are disabled. Thus, use u64 for node and handle
-reference counts to prevent overflow, and saturate the UAPI counts
-reported via BinderNodeInfoForRef at u32::MAX.
+Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
+port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
+
+Read physical port from passed-through ctrl_status after iospace_config:
+27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
+ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
+when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
+while bare metal keeps the valid pin path from
+set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
+PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
+0x019a/0x019b.
 
 Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-5-22fc21baf6f8@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve minor conflict in node.rs due to `as _` vs `as u32`]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
+Reported-by: Laurence Oberman <loberman@redhat.com>
+Reported-by: Sashiko <sashiko-dev@google.com>
+Signed-off-by: Nilesh Javali <njavali@marvell.com>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ loberman: 6.18.y has no ISP29xx support; dropped the IS_QLA29XX() check
+  and the 29xx portnum hunk. ]
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/android/binder/node.rs    | 22 +++++++++++-----------
- drivers/android/binder/process.rs |  4 ++--
- 2 files changed, 13 insertions(+), 13 deletions(-)
+ drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
+ drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
+ drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 76 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/android/binder/node.rs b/drivers/android/binder/node.rs
-index 087ec34c2e279..1dfe5cdac3d56 100644
---- a/drivers/android/binder/node.rs
-+++ b/drivers/android/binder/node.rs
-@@ -133,7 +133,7 @@ fn node_done(&mut self) {
+diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
+index 8f7fbaa1556e8..0dc277f3ffac2 100644
+--- a/drivers/scsi/qla2xxx/qla_dbg.c
++++ b/drivers/scsi/qla2xxx/qla_dbg.c
+@@ -10,7 +10,7 @@
+  * ----------------------------------------------------------------------
+  * |             Level            |   Last Value Used  |     Holes	|
+  * ----------------------------------------------------------------------
+- * | Module Init and Probe        |       0x0199       |                |
++ * | Module Init and Probe        |       0x019b       |                |
+  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
+  * | Device Discovery             |       0x2134       | 0x2112-0x2115  |
+  * |                              |                    | 0x2127-0x2128  |
+diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
+index e7ded95afb9a8..cb342da9166af 100644
+--- a/drivers/scsi/qla2xxx/qla_fw.h
++++ b/drivers/scsi/qla2xxx/qla_fw.h
+@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
+ #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
+ #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
+ #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
+-#define CSRX_FUNCTION		BIT_15	/* Function number. */
++#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
++/* Physical port 0-3 on 27xx/28xx/29xx. */
++#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
++#define CSRX_PORT_SHIFT		12
+ 					/* PCI-X Bus Mode. */
+ #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
+ #define PBM_PCI_33MHZ		(0 << 8)
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index 5b1fb7e5e0980..ee91fae681121 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -2633,6 +2633,68 @@ static struct isp_operations qla27xx_isp_ops = {
+ 	.initialize_adapter	= qla2x00_initialize_adapter,
+ };
  
- struct CountState {
-     /// The reference count.
--    count: usize,
-+    count: u64,
-     /// Whether the process that owns this node thinks that we hold a refcount on it. (Note that
-     /// even if count is greater than one, we only increment it once in the owning process.)
-     has_count: bool,
-@@ -381,7 +381,7 @@ pub(crate) fn update_refcount_locked(
-         self: &DArc<Node>,
-         inc: bool,
-         strong: bool,
--        count: usize,
-+        count: u64,
-         owner_inner: &mut ProcessInner,
-     ) -> Option<DLArc<Node>> {
-         let is_dead = owner_inner.is_dead;
-@@ -478,7 +478,7 @@ pub(crate) fn incr_refcount_allow_zero2one_with_wrapper(
-         }
-     }
++/*
++ * Physical port from the ISP control/status register.
++ *
++ * The register is in the MMIO block mapped by iospace_config (BAR0 on
++ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
++ * still names the port when DDA presents every function as function 0
++ * and forces PCI_INTERRUPT_PIN to 0.
++ *
++ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
++ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
++ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
++ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
++ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
++ * Read this after
++ * iospace_config() and before qla24xx_reset_risc() writes
++ * ctrl_status. Do not decrement.
++ */
++static void
++qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
++{
++	struct device_reg_24xx __iomem *reg;
++	u32 csr, port;
++	u8 pin = 0;
++
++	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
++		return;
++
++	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
++	if (pin)
++		return;
++
++	reg = &ha->iobase->isp24;
++	csr = rd_reg_dword(&reg->ctrl_status);
++	if (csr == ISP_REG_DISCONNECT)
++		return;
++
++	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
++		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
++		if (port > 3) {
++			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
++			    "port %u from ctrl_status=0x%x is out of range.\n",
++			    port, csr);
++			return;
++		}
++		ha->port_no = port;
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    port, csr);
++		return;
++	}
++
++	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
++	if (IS_QLA25XX(ha))
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    ha->port_no, csr);
++	else
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
++		    csr, ha->port_no);
++}
++
+ static inline void
+ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ {
+@@ -2804,7 +2866,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ 		/* Get adapter physical port no from interrupt pin register. */
+ 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
+ 		if (ha->port_no == 0) {
+-			/* None of INT[A|B|C|D] may be virtualized by vfio */
++			/*
++			 * vfio and Hyper-V DDA clear or force the pin to 0;
++			 * PCI_FUNC() is not the physical port on quad adapters.
++			 * 25xx/27xx/28xx/29xx replace port_no from
++			 * ctrl_status in qla2x00_port_no_from_csrx() when
++			 * the INTx pin reads 0.
++			 */
+ 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
+ 		} else {
+ 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
+@@ -3167,7 +3235,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->mr.host_info_resend = false;
+ 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
+ 	} else if (IS_QLA27XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3184,7 +3251,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->nvram_conf_off = ~0;
+ 		ha->nvram_data_off = ~0;
+ 	} else if (IS_QLA28XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3221,6 +3287,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret)
+ 		goto iospace_config_failed;
  
--    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: usize, strong: bool) {
-+    pub(crate) fn update_refcount(self: &DArc<Self>, inc: bool, count: u64, strong: bool) {
-         self.owner
-             .inner
-             .lock()
-@@ -491,8 +491,8 @@ pub(crate) fn populate_counts(
-         guard: &Guard<'_, ProcessInner, SpinLockBackend>,
-     ) {
-         let inner = self.inner.access(guard);
--        out.strong_count = inner.strong.count as _;
--        out.weak_count = inner.weak.count as _;
-+        out.strong_count = u32::try_from(inner.strong.count).unwrap_or(u32::MAX);
-+        out.weak_count = u32::try_from(inner.weak.count).unwrap_or(u32::MAX);
-     }
- 
-     pub(crate) fn populate_debug_info(
-@@ -793,15 +793,15 @@ fn debug_print(&self, m: &SeqFile, prefix: &str, _tprefix: &str) -> Result<()> {
- pub(crate) struct NodeRef {
-     pub(crate) node: DArc<Node>,
-     /// How many times does this NodeRef hold a refcount on the Node?
--    strong_node_count: usize,
--    weak_node_count: usize,
-+    strong_node_count: u64,
-+    weak_node_count: u64,
-     /// How many times does userspace hold a refcount on this NodeRef?
--    strong_count: usize,
--    weak_count: usize,
-+    strong_count: u64,
-+    weak_count: u64,
- }
- 
- impl NodeRef {
--    pub(crate) fn new(node: DArc<Node>, strong_count: usize, weak_count: usize) -> Self {
-+    pub(crate) fn new(node: DArc<Node>, strong_count: u64, weak_count: u64) -> Self {
-         Self {
-             node,
-             strong_node_count: strong_count,
-@@ -842,7 +842,7 @@ pub(crate) fn absorb(&mut self, mut other: Self) {
-         }
-     }
- 
--    pub(crate) fn get_count(&self) -> (usize, usize) {
-+    pub(crate) fn get_count(&self) -> (u64, u64) {
-         (self.strong_count, self.weak_count)
-     }
- 
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 55fbc1426ad46..83bafc9bfe533 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -219,7 +219,7 @@ pub(crate) fn update_node_refcount(
-         node: &DArc<Node>,
-         inc: bool,
-         strong: bool,
--        count: usize,
-+        count: u64,
-         othread: Option<&Thread>,
-     ) {
-         let push = node.update_refcount_locked(inc, strong, count, self);
-@@ -551,7 +551,7 @@ pub(crate) fn debug_print_stats(&self, m: &SeqFile, ctx: &Context) -> Result<()>
- 
-         {
-             let mut refs = self.node_refs.lock();
--            let (mut count, mut weak, mut strong) = (0, 0, 0);
-+            let (mut count, mut weak, mut strong) = (0usize, 0u64, 0u64);
-             for r in refs.by_handle.values_mut() {
-                 let node_ref = r.node_ref();
-                 let (nstrong, nweak) = node_ref.get_count();
++	qla2x00_port_no_from_csrx(ha);
++
+ 	ql_log_pci(ql_log_info, pdev, 0x001d,
+ 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
+ 	    pdev->device, pdev->irq, ha->iobase);
 -- 
 2.53.0
 
