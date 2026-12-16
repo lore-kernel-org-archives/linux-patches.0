@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435535;
-	b=tI1QfZDJepKl5dMqGFogl+PbQqA2GgYB7vi1+mXju0JVvCOK1ixf688jLkWCi20xzhgB
-	 sqTJqpiubqPs3kJEZgw/pTb5wFvF1l/q7BqEWC82mF2Pa5dQtc9LZWtigG5nhdef4LCjd
-	 vMFN43iE75qGi7GGS+hRjxeJhb3f91ezPcc9IznEPj6Tx8Zn9W/rP+SumbQ7ALReqE9Si
-	 cih09oeh00NpcZfngq5VgW30/5IxZqF4t/who0c4Gpuj9UbPs79fLUFzHcKnqmpA1oRQ2
-	 Kqe0meoOoRKiWpspmwIZ4ad8ObQ1dxQhGytpOywk57fAh/5neP5XvcPgjGMjHb6Ob/Q==
+	t=1797435537;
+	b=bzQyYjvivdjFjOSR1Hj0LHP5o2SOMF9abt4g8fWhL6WfvFVRJkTmCqVCIsgxcRHI3ydr
+	 KPvZNr7MHDnexNmzKoVW/+EvaIHYvTpvJuf9UM4xGFTWF6SMTC39exHiqKGcwISA9lY+T
+	 5qkDwlmuo4cLYmxpW2WACcu8VuYKecBQgr5j7UyDjNTDzPB1yOqDQvI+AbyLsOmctouKL
+	 CoJfm3oLHQVgbKfR5ahw9kxMme9n0er84EOEsCIordEL7B9j2LIgrkC1GTR4gnRV7QEgV
+	 lzAhOTef7npqOaQatvbG1Rwd5igbpuPf45ikLfraa08CbJtXIoEBp+w32UnkPz2fIkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=61dKmesQryvy1fo+ZayDtGY/REh/RF1YTYQnAIrXH8c=;
-	b=VVrBeUQh4QwIiVOmW0oP0Sk5fpewEZ7jRp7l2cPUcqHS/l5CXKcjEjjvJ+M7k+mhbZvi
-	 RuGUaTXE1PjswibuPxOCE9QqZD6/RQXtfr2FaVWoPpyE+0FvlGSYioGe/env2/A7oMGgf
-	 rUkicyLBd9faaMcbyewRj88BDM0zGeoquVWTGnoB/bV/Tg9oxKtV7NVIlmpAztj0/3YVP
-	 h8ABg77ilC1kaC36JYctNzQklOfSstarPbWcflfP5k+MDhxilh9GOZgpFZVsBNiozM/0R
-	 MBXHxz8FK/VjHElIJt9Je3YgMvEDOrJVgv6/QJe0fndJSASZkEx3Mf7kdM0gvGs0LAA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1MpjA1qcFF1L0kgSTYPGCO6TqsGSoD10aRUUKyocEgA=;
+	b=VwnVjXgl34Rg2wYVLeMEStDTWt3dc7l2TdDE8oI5xp0Uwkd6K7c21iiHbimsJ4pt9671
+	 116kC3OTmAd9Tp9v8Sqw3JglsgD30gWHSjwPlRZHN/Vs41hBNgdSLEp1IbNYPmzhXR7gu
+	 tt0rD9gtJL/l19KlS51Y9vhjYG1qVWQVR1Q5q4/jOuca8p8SnLl55WkJxwBjT7DDFXNAq
+	 mdA0OXMrKo8XZLQwE7HJ7GrqnpcgxntP5kZV64gwYvvSmKGDPTyuYXzfsa1NR5VXO6UZS
+	 XFNvrK7wkSlTpi2QuS8j/nY0Fas0TKHvMor73zBYLzdPsVoLmjJKTVB4aifwLX3teEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbc5erSO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tC6nq37A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F0B606A327;
-	Wed, 16 Dec 2026 15:38:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5765606A32C;
+	Wed, 16 Dec 2026 15:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lbc5erSO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4487C1F00936;
-	Wed, 16 Dec 2026 15:38:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tC6nq37A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2471F00936;
+	Wed, 16 Dec 2026 15:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435534;
-	bh=61dKmesQryvy1fo+ZayDtGY/REh/RF1YTYQnAIrXH8c=;
+	s=korg; t=1797435537;
+	bh=1MpjA1qcFF1L0kgSTYPGCO6TqsGSoD10aRUUKyocEgA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lbc5erSOrmY/snMWAO2plLbjx2PRKLGMinpNaUNRTChyHXGge2iGoe1yetQi4MJzf
-	 ++DdqydpJy0G3LWd5tHAu+3b3gBiwjT7SW+TFeEihfTEfBn91a0vsuHyS6LvZH6FhP
-	 W9NVYpviQC+x5Il25xzBUEKhcpZ+BiCr/95aIlBQ=
+	b=tC6nq37AYksDBKKVOMhB84P8pgp8fnkTQXV21G7oO4dl9vR+n1S/pMvoMT4SHUrWj
+	 e0uwvnBlTgPd5jb8X+ZSqAv6t9re4EqWlVZXSP3BqkLsYL0Y1ANxyr47QXaxi+zBkv
+	 /7+AKxyG33GiNA+Z4Lj66S9pEij/Y6oKDlPDLth0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	=?UTF-8?q?Petr=20Krac=C3=ADk?= <petrkr@petrkr.net>
-Subject: [PATCH 7.3 0733/1124] usb: cdc-acm: Restore CAP_BRK functionality to CH9102
-Date: Wed, 16 Dec 2026 15:47:54 +0100
-Message-ID: <20261216145401.140261333@linuxfoundation.org>
+	Bingquan Chen <patzilla007@gmail.com>,
+	stable <stable@kernel.org>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 7.3 0734/1124] usb: gadget: configfs: zero-terminate Unicode property data
+Date: Wed, 16 Dec 2026 15:47:55 +0100
+Message-ID: <20261216145401.165056219@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,45 +62,50 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Petr Kracík <petrkr@petrkr.net>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit 9479d2eba502d4fe3d895a155bde5cec2ee783fb upstream.
+commit 7a7d9a926501ff2c7a11d5cbd86d20b305b71bea upstream.
 
-Like the CH343, the CH9102 (1a86:55d4) does not advertise
-CAP_BRK. Apply the existing MISSING_CAP_BRK quirk to restore
-communication with DS2480B 1-Wire adapters.
+Unicode extended properties account for a trailing UTF-16 NUL in
+data_len.  The show and descriptor paths consequently consume one more
+source byte than ext_prop_data_store() allocates, exposing the byte
+immediately after the allocation.
 
-Tested successfully with DigiTemp and OWServer on Linux 6.12.117.
+Allocate an additional zeroed byte for the source string.  This preserves
+the descriptor length, supplies the terminator expected by both consumers,
+and prevents the one-byte out-of-bounds read.
 
-Fixes: 66aad7d8d3ec5 ("usb: cdc-acm: return correct error code on unsupported break")
-Cc: stable@kernel.org
-Signed-off-by: Petr Kracík <petrkr@petrkr.net>
-Link: https://patch.msgid.link/20261202-fix-ch9102-break-v1-1-ff254915e57d@petrkr.net
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
+Reported-by: Bingquan Chen <patzilla007@gmail.com>
+Link: https://lore.kernel.org/all/20260421141010.5607-1-patzilla007@gmail.com/
+Cc: stable <stable@kernel.org>
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20260915040725.2421387-1-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |    3 ++-
+ drivers/usb/gadget/configfs.c |    3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -2072,8 +2072,9 @@ static const struct usb_device_id acm_id
- 	.driver_info = IGNORE_DEVICE,
- 	},
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1351,9 +1351,10 @@ static ssize_t ext_prop_data_store(struc
  
--	/* CH343 supports CAP_BRK, but doesn't advertise it */
-+	/* CH343 and CH9102 support CAP_BRK, but don't advertise it */
- 	{ USB_DEVICE(0x1a86, 0x55d3), .driver_info = MISSING_CAP_BRK, },
-+	{ USB_DEVICE(0x1a86, 0x55d4), .driver_info = MISSING_CAP_BRK, },
- 	/* CH347F likewise; not its vendor interface */
- 	{ USB_DEVICE_INTERFACE_CLASS(0x1a86, 0x55de, USB_CLASS_COMM),
- 	  .driver_info = MISSING_CAP_BRK, },
+ 	if (page[len - 1] == '\n' || page[len - 1] == '\0')
+ 		--len;
+-	new_data = kmemdup(page, len, GFP_KERNEL);
++	new_data = kzalloc(len + 1, GFP_KERNEL);
+ 	if (!new_data)
+ 		return -ENOMEM;
++	memcpy(new_data, page, len);
+ 
+ 	if (desc->opts_mutex)
+ 		mutex_lock(desc->opts_mutex);
 
 
