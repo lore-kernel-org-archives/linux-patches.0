@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442088;
-	b=aH3lB4AIXRRk1VkPxy2Ahj58Bxiinj6yXXu2x4cfqojA0n0dMSs3N/EXnFWpwW9rja7n
-	 /eceGhHchydHKoIPNIt9JQ5eiJg4bKwol3gRDPQzynSKNi+Fmg3Kc0ceE6I1xVo0ejW0M
-	 I90Xj7aEWxxDbWoe+og0ULqEqPTl7vwJtWMbHcAd5473kLgOXj5KsFhbscZ7gzj+VjN/d
-	 +aw/HcW9dp3s/tUCShR7Q6Q6WETrb6gHlyewZliiREX27uZ7t+uVkO0rV5JsaeTkCJdv9
-	 iMFDbIR9bTYKhoOPCCJKIaXdKTu0Z9TqH1XXZzkIWk1EjM5XRFYXzayEzaEfTKj/h7A==
+	t=1797442091;
+	b=L7xhCLHoei37i6IeVzsajFfYFqPIwKNlW5lxAJAvWZEn6tF4WfKD+uY5hMxOW5EV8KMu
+	 59ROmpQbXUnlnm3oRq9N8vjhAhd6knZHdtOlP2SKv7/TPkzyR2fxykuVKz+wxGYc0zZB+
+	 EdiUrLoDQsh+55R/Yq3wFNFgkphLH8HQ+U7HkxbEiBeTJVUN+0ywsAU7h2U4koc3Zc1Sn
+	 IzCrlSxBdak49y5lQw9xZTsha/qihFYjzqALEnjb1l30SaAbnhQWQOYebRVv78Q7kNuqW
+	 ytGP5GgwrizjmKkWCbOeImtpv6eClKw0nQXxxzwBmOqjDaI8eW50pdINp6i/rmBngZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442091;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ni93vLlb/JrPtdyFW+F+0KIRItk6XplFL3lrwKkUfq0=;
-	b=RIGg8UNpTyXh+N21jAd7L3iNLCdXWTNR84jhZIRuzleB8wdbLJVi57njQxXVpTl6lpPu
-	 75s50edGo6Xnsq6DoZtek5J82PjFxXJWDv9cu3vMmDkvnL0xjJxlZurFQH9nOH5wJiaGM
-	 Rksx2V7HoqgUhuzTUVR+roIQSLClnWoUm1yXb958bqGTuoqzDuDLf7nLLYpTWbLpkqpKj
-	 Duexyf9R0keEQBEbxPb76th5D3yGPSuclQjKLaaDH/4s+V9Uz9ByKvCm5pVFAXz0vtgi0
-	 vi8Z2ZrQ7ly9vBu0QOs0LGXg2ZiryWGG0QXl39acaq2h8ogVJOVDNzMNunmdMkNXeCw==
+	bh=XAmx0teMPK+IIFJaf1dH6XIbguLN1O02M9G08AaiLCs=;
+	b=nrD4SMfNtwF0DVAgn/JuiQGokociyiOtUqmPYuU8GzlASN9OvGRi7jyIAsyw2+0XVH3j
+	 sA0/iA6oYpg+5DmWvtrhiv7LqM99XxIWZLCuUIcM798q1azgHI83Dqw1+im4Nb0nhr+IY
+	 cmVq0lZ8EBcuND0RbDphE+g3LRKvGJUHW9/VRLrJKoBYBx9DjANnZwsVCbHOfnTMhPcTs
+	 prAdpnBzvvELD5xeIhZxKSwrnC658IHeXM7SMKCTirX5M+DyMp6RNPqUeEpbk/hwhA9ZS
+	 EVnWZj/QJyHtKqEOW/YF/W14Wm4QxN2/ZAGiCff9FUAwdoxPrgAUDYO0YeDYDSlS4Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kW3tLFX3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dVM3x/mJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70697606A31D;
-	Wed, 16 Dec 2026 17:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDF2606A31D;
+	Wed, 16 Dec 2026 17:28:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kW3tLFX3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C42AA1F00936;
-	Wed, 16 Dec 2026 17:28:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dVM3x/mJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858D51F00936;
+	Wed, 16 Dec 2026 17:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442088;
-	bh=ni93vLlb/JrPtdyFW+F+0KIRItk6XplFL3lrwKkUfq0=;
+	s=korg; t=1797442091;
+	bh=XAmx0teMPK+IIFJaf1dH6XIbguLN1O02M9G08AaiLCs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kW3tLFX32Bkczt83Dlqxlscx5MI3RStTR1aayngIN6G1w520MmhjdGtNmZAS5SF/f
-	 ohrJBPEHULvPdwr3IbfdPdTfROTq6NIBs54KsksxO/HaikYRj/AvPrbOGPl1PyKO1n
-	 8f86lJGGc8hZbPKLJv290o/LSjBE71juIoQAiVCg=
+	b=dVM3x/mJ+U1hsdJXkS5HVvMPLJeOjZFXpL5XN6oRokg2gnxZz8nNXa7ZpS89h3bUd
+	 ZiDLAALHxAUrNk314pFlsrU4C/uk0JfNMMJzLWUqoiqaQ1UaCuVKdfNZSRAqz64sIY
+	 Y/EvvNXpbgBQInHXumkDkgmdf3sH+EXdg/ip1obg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Ricardo Ribalda <ribalda@chromium.org>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Valerii Sokolov <valerii.sokolov@pm.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.12 656/747] media: videobuf2: publish buffers in bufs_bitmap under mmap_lock
-Date: Wed, 16 Dec 2026 15:52:06 +0100
-Message-ID: <20261216145323.127217948@linuxfoundation.org>
+Subject: [PATCH 6.12 657/747] media: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()
+Date: Wed, 16 Dec 2026 15:52:07 +0100
+Message-ID: <20261216145323.151537210@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,209 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ricardo Ribalda <ribalda@chromium.org>
+From: Valerii Sokolov <valerii.sokolov@pm.me>
 
-commit 11f186f4d3138575ed0a1a4bf9a4974b92fbef1a upstream.
+commit 06ace3d487f622b41f80026414c71c1a3d837afc upstream.
 
-vb2_mmap() only takes q->mmap_lock, not the main queue lock (q->lock).
-To keep vb2_mmap() safe, newly allocated buffers must not become visible
-in vb2_get_buffer() until they are fully initialized and q->mmap_lock is
-held.
+ipu6_isys_vidioc_try_fmt_vid_cap() rejected calls with -EBUSY when
+buffers were allocated on the queue (vb2_is_busy()), although the V4L2
+specification states that VIDIOC_TRY_FMT can be called at any time and
+never returns EBUSY.
 
-Commit a286b0837e13 ("media: core: Add bitmap manage bufs array entries")
-started setting q->bufs_bitmap inside __vb2_queue_alloc() before buffer
-memory is allocated and without holding q->mmap_lock. As a result:
+Conversely, ipu6_isys_vidioc_s_fmt_vid_cap() lacked the vb2_is_busy()
+check (unlike ipu6_isys_vidioc_s_fmt_meta_cap()) and ignored the return
+value of ipu6_isys_vidioc_try_fmt_vid_cap(). As a result, when a client
+issued VIDIOC_S_FMT while the queue was busy, try_fmt returned -EBUSY
+before clamping fields or computing bytesperline and sizeimage, and
+s_fmt copied the unvalidated user format into av->pix_fmt.
 
-- A concurrent mmap() can find a half-initialized buffer, and if buffer
-  allocation or .buf_init() fails, __vb2_queue_alloc() frees that buffer
-  without holding q->mmap_lock, causing a use-after-free in vb2_mmap().
-- If fewer buffers are allocated than requested, they are already
-  counted as active in q->bufs_bitmap before .queue_setup() checks
-  whether the smaller count is acceptable.
+Corrupting av->pix_fmt while buffers are allocated breaks subsequent
+buffer preparation in ipu6_isys_buf_prepare(): if user-space left
+sizeimage as 0, the size > vb2_plane_size(vb, 0) check is bypassed and a
+mismatched bytesperline * height passed to vb2_set_plane_payload() can
+trigger WARN_ON_ONCE(size > vb->planes[plane_no].length), or if
+VIDIOC_STREAMON follows, program the firmware to DMA a larger frame into
+smaller buffers.
 
-Fix this by keeping new buffers only in q->bufs[] during allocation and
-setting their bits in q->bufs_bitmap under q->mmap_lock once allocation
-and .queue_setup() succeed, and let __vb2_queue_free() read q->bufs[]
-directly when cleaning up unexposed buffers.
+Move the vb2_is_busy() check from ipu6_isys_vidioc_try_fmt_vid_cap() to
+ipu6_isys_vidioc_s_fmt_vid_cap(), matching the meta capture callbacks.
 
-Fixes: a286b0837e13 ("media: core: Add bitmap manage bufs array entries")
+Fixes: 3c1dfb5a69cf ("media: intel/ipu6: input system video nodes and buffer queues")
 Cc: stable@vger.kernel.org
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
+Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/common/videobuf2/videobuf2-core.c |   66 ++++++++++++++++++++----
- include/media/videobuf2-core.h                  |    8 +-
- 2 files changed, 61 insertions(+), 13 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-isys-video.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -431,6 +431,9 @@ static void init_buffer_cache_hints(stru
-  * @q:	pointer to &struct vb2_queue with videobuf2 queue.
-  * @vb:	pointer to &struct vb2_buffer to be added to the queue.
-  * @index: index where add vb2_buffer in the queue
-+ *
-+ * The buffer is stored in @q->bufs[] but remains invisible to vb2_get_buffer()
-+ * until published with vb2_queue_publish_buffers().
-  */
- static void vb2_queue_add_buffer(struct vb2_queue *q, struct vb2_buffer *vb, unsigned int index)
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
+@@ -276,9 +276,6 @@ static int ipu6_isys_vidioc_try_fmt_vid_
  {
-@@ -439,7 +442,31 @@ static void vb2_queue_add_buffer(struct
- 	q->bufs[index] = vb;
- 	vb->index = index;
- 	vb->vb2_queue = q;
--	set_bit(index, q->bufs_bitmap);
-+}
-+
-+/**
-+ * vb2_queue_publish_buffers() - publish buffers staged by __vb2_queue_alloc()
-+ * @q:		pointer to &struct vb2_queue with videobuf2 queue.
-+ * @start:	index of the first buffer to publish.
-+ * @count:	number of buffers to publish.
-+ *
-+ * Set the @q->bufs_bitmap bits of the @count fully initialized buffers that
-+ * __vb2_queue_alloc() stored in @q->bufs[] starting at @start, which makes
-+ * them visible to vb2_get_buffer().
-+ */
-+static void vb2_queue_publish_buffers(struct vb2_queue *q, unsigned int start,
-+				      unsigned int count)
-+{
-+	unsigned int i;
-+
-+	lockdep_assert_held(&q->mmap_lock);
-+
-+	for (i = start; i < start + count; i++) {
-+		if (WARN_ON(i >= q->max_num_buffers || !q->bufs[i] ||
-+			    test_bit(i, q->bufs_bitmap)))
-+			continue;
-+		set_bit(i, q->bufs_bitmap);
-+	}
- }
+ 	struct ipu6_isys_video *av = video_drvdata(file);
  
- /**
-@@ -460,6 +487,11 @@ static void vb2_queue_remove_buffer(stru
-  * @first_index: index of the first created buffer, all newly allocated buffers
-  *		 have indices in the range [first_index..first_index+count-1]
-  *
-+ * The allocated buffers are stored in q->bufs[] but not published in
-+ * q->bufs_bitmap: the caller must either publish them with
-+ * vb2_queue_publish_buffers() or free them with __vb2_queue_free(), both under
-+ * q->mmap_lock.
-+ *
-  * Returns the number of buffers successfully allocated.
-  */
- static int __vb2_queue_alloc(struct vb2_queue *q, enum vb2_memory memory,
-@@ -562,7 +594,8 @@ static void __vb2_free_mem(struct vb2_qu
- 	struct vb2_buffer *vb;
+-	if (vb2_is_busy(&av->aq.vbq))
+-		return -EBUSY;
+-
+ 	__ipu6_isys_vidioc_try_fmt_vid_cap(av, f);
  
- 	for (i = start; i < start + count; i++) {
--		vb = vb2_get_buffer(q, i);
-+		/* See __vb2_queue_free() for why vb2_get_buffer() isn't used */
-+		vb = q->bufs[i];
- 		if (!vb)
- 			continue;
- 
-@@ -580,6 +613,11 @@ static void __vb2_free_mem(struct vb2_qu
-  * __vb2_queue_free() - free @count buffers from @start index of the queue - video memory and
-  * related information, if no buffers are left return the queue to an
-  * uninitialized state. Might be called even if the queue has already been freed.
-+ *
-+ * Buffers are looked up directly in q->bufs[] instead of through
-+ * vb2_get_buffer() so that buffers staged by __vb2_queue_alloc() that were
-+ * never published in q->bufs_bitmap (because a later .queue_setup() call
-+ * rejected the allocated number of buffers) are freed as well.
-  */
- static void __vb2_queue_free(struct vb2_queue *q, unsigned int start, unsigned int count)
+ 	return 0;
+@@ -310,6 +307,9 @@ static int ipu6_isys_vidioc_s_fmt_vid_ca
  {
-@@ -587,9 +625,13 @@ static void __vb2_queue_free(struct vb2_
+ 	struct ipu6_isys_video *av = video_drvdata(file);
  
- 	lockdep_assert_held(&q->mmap_lock);
- 
-+	/* q->bufs is NULL until vb2_core_allocated_buffers_storage() runs */
-+	if (!q->bufs)
-+		return;
++	if (vb2_is_busy(&av->aq.vbq))
++		return -EBUSY;
 +
- 	/* Call driver-provided cleanup function for each buffer, if provided */
- 	for (i = start; i < start + count; i++) {
--		struct vb2_buffer *vb = vb2_get_buffer(q, i);
-+		struct vb2_buffer *vb = q->bufs[i];
+ 	ipu6_isys_vidioc_try_fmt_vid_cap(file, fh, f);
+ 	av->pix_fmt = f->fmt.pix;
  
- 		if (vb && vb->planes[0].mem_priv)
- 			call_void_vb_qop(vb, buf_cleanup, vb);
-@@ -630,7 +672,7 @@ static void __vb2_queue_free(struct vb2_
- 		q->cnt_unprepare_streaming = 0;
- 	}
- 	for (i = start; i < start + count; i++) {
--		struct vb2_buffer *vb = vb2_get_buffer(q, i);
-+		struct vb2_buffer *vb = q->bufs[i];
- 		bool unbalanced;
- 
- 		if (!vb)
-@@ -682,7 +724,7 @@ static void __vb2_queue_free(struct vb2_
- 
- 	/* Free vb2 buffers */
- 	for (i = start; i < start + count; i++) {
--		struct vb2_buffer *vb = vb2_get_buffer(q, i);
-+		struct vb2_buffer *vb = q->bufs[i];
- 
- 		if (!vb)
- 			continue;
-@@ -1006,14 +1048,16 @@ int vb2_core_reqbufs(struct vb2_queue *q
- 
- 	if (ret < 0) {
- 		/*
--		 * Note: __vb2_queue_free() will subtract 'allocated_buffers'
--		 * from already queued buffers and it will reset q->memory to
-+		 * Note: the buffers allocated by __vb2_queue_alloc() were never
-+		 * published in q->bufs_bitmap, __vb2_queue_free() frees them
-+		 * straight from q->bufs[] and resets q->memory to
- 		 * VB2_MEMORY_UNKNOWN.
- 		 */
- 		__vb2_queue_free(q, first_index, allocated_buffers);
- 		mutex_unlock(&q->mmap_lock);
- 		return ret;
- 	}
-+	vb2_queue_publish_buffers(q, first_index, allocated_buffers);
- 	mutex_unlock(&q->mmap_lock);
- 
- 	/*
-@@ -1131,14 +1175,16 @@ int vb2_core_create_bufs(struct vb2_queu
- 
- 	if (ret < 0) {
- 		/*
--		 * Note: __vb2_queue_free() will subtract 'allocated_buffers'
--		 * from already queued buffers and it will reset q->memory to
--		 * VB2_MEMORY_UNKNOWN.
-+		 * Note: the buffers allocated by __vb2_queue_alloc() were never
-+		 * published in q->bufs_bitmap, __vb2_queue_free() frees them
-+		 * straight from q->bufs[] and resets q->memory to
-+		 * VB2_MEMORY_UNKNOWN if no buffers are left.
- 		 */
- 		__vb2_queue_free(q, *first_index, allocated_buffers);
- 		mutex_unlock(&q->mmap_lock);
- 		return -ENOMEM;
- 	}
-+	vb2_queue_publish_buffers(q, *first_index, allocated_buffers);
- 	mutex_unlock(&q->mmap_lock);
- 
- 	/*
---- a/include/media/videobuf2-core.h
-+++ b/include/media/videobuf2-core.h
-@@ -574,9 +574,11 @@ struct vb2_buf_ops {
-  * @mmap_lock:	private mutex used when buffers are allocated/freed/mmapped
-  * @memory:	current memory type used
-  * @dma_dir:	DMA mapping direction.
-- * @bufs:	videobuf2 buffer structures. If it is non-NULL then
-- *		bufs_bitmap is also non-NULL.
-- * @bufs_bitmap: bitmap tracking whether each bufs[] entry is used
-+ * @bufs:	videobuf2 buffer structures. Drivers must access it through
-+ *		vb2_get_buffer(), as an allocated buffer cannot be used
-+ *		until it is published.
-+ * @bufs_bitmap: bitmap tracking published buffers. Bits are set and cleared
-+ *		under @mmap_lock.
-  * @max_num_buffers: upper limit of number of allocated/used buffers.
-  *		     If set to 0 v4l2 core will change it VB2_MAX_FRAME
-  *		     for backward compatibility.
 
 
