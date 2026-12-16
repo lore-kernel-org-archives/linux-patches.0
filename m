@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435335;
-	b=sDJ9FoOKnKkrv+CgNJqzaOKOE2FlzEox/wYQrA1a7Ojg+B0jxJNaP1XMxbYp5lfyMhWv
-	 JQsPXt1LvCDP3n2vIW7J9SOcJEjDaVm5an5y7RgDlAzxuR2DDSD6wDtp5Sa/lavCs0nT+
-	 fOsos2je/jB2JStm9+2eRoUzo46dadTjx+WmNBRdec0apR+ZYz/kOGPvyqAhPv2ARUQwW
-	 VRswqI80xlE881YbrI65XD19dgxquekuU2HWYhSLIcOx6GqJ5inlxxleOvxt6/yxgKToo
-	 Ei51FzSUpXAxcxCk3JQ7tipwbQLjA9bLwsAOWanQOi6xWIT0D9iHIFBJWkHi6j+ej1Q==
+	t=1797435338;
+	b=3pCtoAHWNexWZksVf5nTHgpsx1TizjdCJIbChnrnzhBTekC/v7VYQ3hnJYtymooHt8Fk
+	 5xJDjNF40iKZKwphuQ3OnH7RS+CHzJrLFXv+FkpIJIRoAcu507K3BwRoiXxmD/3RhdphD
+	 93jOqp2kaZazr4InGtWzmIUW2YIzWJhNhX1Bbl4/dbacN2Xzrc9hyQagX5zE+JCfxbcJU
+	 Kpq0cgkgBGxGxZQP7Qhursbdd1+6JEcM5SYT5V0EMms0kcVS7bNv48mGHC5NG8C3qr+iF
+	 Kj234pd0FEnR63Y2oSzTNvWnLXEutNOmW6u9mme7Jw6T381QotBtG42ENjWBSe5kk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MU80qIVoVBrq2UBB8x4Q8w0uh+tlAUI+SFPpdFSQQS0=;
-	b=lZvfq37SO6sW0xvge47JUFf548eNrlZ8MupEHv+vXrxPZnrm9L+gaCpDmq8MV8OElJGg
-	 M+lFcQ3HjhkgmvZnfgP6I0VYfatgdS7rMsOVyVtsF75VPdr7QgxWi7J4Fuzak+YBhxEJc
-	 qNOl4xsrmM0JTe7+jf0dstoMI8TRNdqT4dYLAU26H7nJGfM5QTFQsAmlYuaqUfEyCmKxO
-	 bXlY/THYaH4OA8yQS0phCkfU1p0mhBN+3UuYdO208SFZ/8SN1xk/h8c5B+VNrxFcp4TYt
-	 EQYr59GgZ2cqlN86dFiiNr+vhsreuIm+p4UnRH/TZWh5YDQKCCgY3XAtzwkDrZLyVpA==
+	bh=2aFTd7+Kf5cfFHXH1NR9fdxMkAxO7rwh/9zr2MysCVw=;
+	b=W4pFzI4WSfYXfUbVt1+rwkt97IWrYH14s0fZ36XoCmhsH9uh+ZxczXvzaKkxJd0xZvJI
+	 lKEgyJldAeMbomdALKmO1bs5zxwHlOeLVEDhcZMdIbeQrVZZfAhcsYSvkhX/P6cZl+tNn
+	 N97xZxxkdrsYDlnaPXcXp1E1VKKhgZqm/waCtaWl+kt8f550ZsX8aZr6R3eqPE0t99JwA
+	 khnYYI9RzrAomhQwyQ/YFCAP0VXEKiKfQkbx5H0L5LQjR8toUi3VPUuGeLYGCToNlzSgY
+	 +Wj1AQuSW2V03Iku6xS74fFXsk6lqBOjbq7cRXmED7VXrEXWm7DozSj2ue3xxA96T8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kl2zgL5S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eM6E98/c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE74606A31D;
-	Wed, 16 Dec 2026 15:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E969606A31D;
+	Wed, 16 Dec 2026 15:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kl2zgL5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0491F00936;
-	Wed, 16 Dec 2026 15:35:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eM6E98/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C9C11F01566;
+	Wed, 16 Dec 2026 15:35:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435335;
-	bh=MU80qIVoVBrq2UBB8x4Q8w0uh+tlAUI+SFPpdFSQQS0=;
+	s=korg; t=1797435338;
+	bh=2aFTd7+Kf5cfFHXH1NR9fdxMkAxO7rwh/9zr2MysCVw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kl2zgL5SHcfHGej2WrHt8nSRzXw+w3eDfknxQJPSq9bkwr2qTo/zeAoKO5g/DC+sl
-	 oYuIUI2ZvP3thzgc5MSIDquIXneJZeiFUYX3GjQdJ5sy70TaCpJZ4QPiFKOBEsljQE
-	 b+46INfEJ0WUEBWNFfZh8dU+iOuT/7uYbI73zaAY=
+	b=eM6E98/cGXOuubiln+9Qaa4D4cl+9EvjBJo9YrUdirx/4tz9daHddoizv4JjFUt9F
+	 F2PBFBK/ySBlz1ucksg690GBA3LPfnMrLeEUywh0NSCtIC9Q6O1pqj5LOFRvfVHvpU
+	 vim8xPIOEWM2L3BIScYy+CkKVyD2W6c7iSF7zcjU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
 	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Arun R Murthy <arun.r.murthy@intel.com>,
+	Xiao Lu <xiaolu.xie@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 0664/1124] drm/i915/backlight: Convert GOP PWM level to nits for VESA luminance
-Date: Wed, 16 Dec 2026 15:46:45 +0100
-Message-ID: <20261216145359.312348769@linuxfoundation.org>
+Subject: [PATCH 7.3 0665/1124] drm/i915/dip: Write the DIP header last
+Date: Wed, 16 Dec 2026 15:46:46 +0100
+Message-ID: <20261216145359.340285439@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,70 +72,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suraj Kandpal <suraj.kandpal@intel.com>
+From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
 
-commit 876c9f9097e94af6d85b102d4b3487240c8aae5c upstream.
+commit 05a8c5ba73a4ff24b76dca0bc1d3bacb638d7def upstream.
 
-The panel target luminance is only meaningful when the panel is in
-DPCD backlight control mode. When GOP leaves the panel in PWM mode we
-read it as 0 and enable the backlight at 0 nits, leaving the screen
-black until userspace restores the brightness.
+On platforms with SDP transmission line registers, the packets anchored
+to them are double buffered in the transcoder (TC) clock domain. The packet
+registers are in the core display (CD) clock domain and the whole packet is
+clock crossed on the write of the header (dword 0), so Bspec requires the
+data to be programmed first and the header last.
 
-Read the luminance from DPCD only in DPCD mode. Otherwise convert the
-current PWM level to nits, falling back to max if the PWM is off.
+hsw_write_infoframe() writes the header first, so the packet is crossed
+before its payload is in place and the previous payload keeps being sent.
+This hits the AS SDP, and the VSC SDP whenever an AS SDP is enabled, which
+is whenever VRR is possible since commit 6a1712052859 ("drm/i915/dp: Enable
+AS SDP whenever VRR is possible or PR !async"). With CMN_SDP_TL, enabled by
+commit bfa597238073 ("drm/i915/dip: Enable Common SDP Transmission line"),
+it also hits the GMP and VSC SDPs: on NVL, entering HDR on an eDP panel
+leaves the image discoloured and scaled until the headers are rewritten.
 
-Fixes: 8d502933ac20 ("drm/i915/backlight: Setup nits based luminance via VESA")
-Cc: stable@vger.kernel.org # v6.18+
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15671
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Reviewed-by: Arun R Murthy <arun.r.murthy@intel.com>
-Link: https://patch.msgid.link/20261207064102.1508207-1-suraj.kandpal@intel.com
-(cherry picked from commit 996fd57f7904b1031a337eb37c09de2ba58e87a3)
+Write the payload, including the ECC zero fill, first and the header last
+for all packets. Packets double buffered in the CD domain have no ordering
+requirement and Bspec recommends using the same order for all packets, so
+use it on all platforms.
+
+v2: Always write the header last, without the platform check. (Ville)
+
+Bspec: 75640, 71197, 74384
+Fixes: e1123e617e51 ("drm/i915/vrr: Program EMP_AS_SDP_TL for DP AS SDP")
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17732
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9746
+Cc: <stable@vger.kernel.org> # v6.17+
+Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Cc: Suraj Kandpal <suraj.kandpal@intel.com>
+Cc: Xiao Lu <xiaolu.xie@intel.com>
+Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Link: https://patch.msgid.link/20261113074849.30768-1-chaitanya.kumar.borah@intel.com
+(cherry picked from commit ac7db76062c72cf95c713eb48788f08cbcf18f11)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c |   23 ++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_hdmi.c |   17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -528,6 +528,20 @@ static void intel_dp_aux_vesa_disable_ba
- 						    intel_backlight_invert_pwm_level(connector, 0));
- }
+--- a/drivers/gpu/drm/i915/display/intel_hdmi.c
++++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
+@@ -535,18 +535,27 @@ void hsw_write_infoframe(struct intel_en
+ 	val &= ~hsw_infoframe_enable(type);
+ 	intel_de_write(display, ctl_reg, val);
  
-+static u32 intel_dp_aux_vesa_level_from_pwm(struct intel_connector *connector, enum pipe pipe)
-+{
-+	struct intel_panel *panel = &connector->panel;
-+	u32 level;
+-	for (i = 0; i < len; i += 4) {
++	/* Program the payload first, the header (dword 0) is written last. */
++	for (i = 4; i < len; i += 4)
+ 		intel_de_write(display,
+ 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
+-			       *data);
+-		data++;
+-	}
++			       data[i >> 2]);
+ 	/* Write every possible data byte to force correct ECC calculation. */
+ 	for (; i < data_size; i += 4)
+ 		intel_de_write(display,
+ 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
+ 			       0);
+ 
++	/*
++	 * Packets double buffered in the transcoder clock domain are clock
++	 * crossed on the write of the header, so it has to come after the
++	 * payload. Packets double buffered in the core display clock domain
++	 * have no ordering requirement, so use the same order for all of them.
++	 */
++	intel_de_write(display,
++		       hsw_dip_data_reg(display, cpu_transcoder, type, 0),
++		       data[0]);
 +
-+	if (!panel->backlight.pwm_enabled)
-+		return panel->backlight.max;
-+
-+	level = intel_backlight_level_from_pwm(connector,
-+					       panel->backlight.pwm_funcs->get(connector, pipe));
-+
-+	return level > panel->backlight.min ? level : panel->backlight.max;
-+}
-+
- static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector, enum pipe pipe)
- {
- 	struct intel_display *display = to_intel_display(connector);
-@@ -578,8 +592,13 @@ static int intel_dp_aux_vesa_setup_backl
- 			panel->backlight.max = 512;
- 			panel->backlight.min = 0;
- 		}
--		panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
--		panel->backlight.enabled = panel->backlight.level != 0;
-+		if (current_mode == DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD) {
-+			panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
-+			panel->backlight.enabled = panel->backlight.level != 0;
-+		} else {
-+			panel->backlight.level = intel_dp_aux_vesa_level_from_pwm(connector, pipe);
-+			panel->backlight.enabled = false;
-+		}
- 	} else if (panel->backlight.edp.vesa.info.aux_set) {
- 		panel->backlight.max = panel->backlight.edp.vesa.info.max;
- 		panel->backlight.min = 0;
+ 	/* Wa_14013475917 */
+ 	if (!(IS_DISPLAY_VER(display, 13, 14) && crtc_state->has_psr &&
+ 	      !crtc_state->has_panel_replay && type == DP_SDP_VSC))
 
 
