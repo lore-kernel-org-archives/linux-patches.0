@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432999;
-	b=0yYmsCyaNlaNtNcIaK67+vxlvkh1IaIymg2MeVn0/3vheAFNsT02VdKLTMVh6KbHImMZ
-	 Yr/fO3G/nMXLQz9QEOuEZATEzm2T2T/3ZylMkwncCue/Oiv/ahA6OQB6TO0tEE7sWQkxU
-	 GYKnkRbtkdFaAEufi2Yua9BRTpyfvb9IXpC2C4RUCLm+lgmYKcsSPrfOagODHapvlITwA
-	 GoFnkFFKYACzk0m+qQhzoqipp0eQovZTkuUr1RoSfw6MmctBh3NHT35z1nTiNANVSFuVv
-	 R2Bsz+fjKQA5rZuw1Lql3oPKjXTh89i6HSVAKcGEHzEvuyx80ncWYf5AcjlhdbNyR7Q==
+	t=1797433002;
+	b=fb5XkLQaCfj5S7tVYT07sunIhCe7ulmTwzYkSj1D+OAmPVRH2X8m0QIDho3ACzzFiHaj
+	 oNozp/pHt60xF/u1Y+KnHDa+U8MhiqpiQq9Dxam+wlTa7kQMePEGm+jCyWa3hIXqYNo7D
+	 3cRN1oiuAFubF5HqwE8f6t8CKWxzoNOcxfc99Xj7HejlvgjfQvoTP+rZd8SPo+RaC1uPa
+	 QacSCkUZJuXNR+3n9LX+i2mjO1TueL4RcHjYLV1OtH06/99gMMOSkKdJCxQXQOKOLYqB0
+	 XSuTGWle3cCwbK8NWpZ9izfakf1Yk7OO9cA+Uzf0qAMDZAMd02CNtxTxhduUnxthDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433002;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WaIPA9MuM5RXF/kSRf6CsPZLpyDnMzss50bbtuoDDvI=;
-	b=t0Z/+fTmy2+EpUdukb0q4Lr+zq80MI9eEIdPVyeFEKJDFbZkMnEFttZKeiV+OKfaWR5C
-	 lVtVU0T1/gBHGxpVDW1u17mMa8FVp+0//ox6m6Gg+8ml1o4BjUpGhgArg0YW+pj6XjiB0
-	 mvmrW9qV3YvssZmuzgNl0ELkMWrkCUToUuP1ePJMKc4KpSdbHD5Bg5Mw0x6m7PdfZwiN4
-	 J7K+3BsJ1KNWfUmtoKDlOZqFUqjSo2q6NKugp1rLKlF9TTyxOc5w1a1QwfNyNKPlaKA7K
-	 TvXTyhq5ytLlEEaPoCATtXdLFVPjh86ac71DmrFwUBQceDdHvKkGKU/nuq7lce9WLWA==
+	bh=90M3GgQv5W4+VzvTDUU7xamxE/kihWaKTtVLZO8hLHY=;
+	b=JLy1eASCLAkGobMKE5C3Zmk2b0Wb9H24DltCaddCpFlLEGxfbJgNXecmyJgTITBAsddA
+	 x5Ao+vbZIcPlenhXnTVml4JgiWXAcNX7pbCcYujcUVwMEanMiYSqEZBzpTlVneHerd9ec
+	 tw4KBSDRkT0aEZGsjzAq6sh6nV2yvdLwJvLVIfqR0c+YsrLo8xKmF9xeFal9uRzZKnY9l
+	 j5xPpZt9f6lw4+cPEbE5tTW2D5Iqqbpc4I9lUm4y6ci8acE74YCetx+vEgBa6PwUVGCbk
+	 oadpAd1sbW9cyT6H+d9zQHvC/xaceDWivvYFktZ3QKABL0zR9hd5HD3dd2s0Agvq3sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vUQbphO6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jITqUOZr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB1C606A320;
-	Wed, 16 Dec 2026 14:56:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B57606A31D;
+	Wed, 16 Dec 2026 14:56:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vUQbphO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314621F00936;
-	Wed, 16 Dec 2026 14:56:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jITqUOZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76491F00936;
+	Wed, 16 Dec 2026 14:56:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432999;
-	bh=WaIPA9MuM5RXF/kSRf6CsPZLpyDnMzss50bbtuoDDvI=;
+	s=korg; t=1797433002;
+	bh=90M3GgQv5W4+VzvTDUU7xamxE/kihWaKTtVLZO8hLHY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vUQbphO6/btQV0D456ffnnJBHCNB/cr1Pbk1rQd2mAXQyaMAWsSmJ8L30doWdksc4
-	 Xta8EFRrXp3TeicwLeGsZ2+F6biDrTtYdr/vjECCKTjNOmairz50emAtyZ2TzSkVVd
-	 /AcicSDuq1aOa30QfEYYCr4SB2TYcr1JbwcPEG/I=
+	b=jITqUOZrWkgz/ex8NNmIDbghuIdmJz742ZsSQdABIfTQ0e4isq0CT+0j8Kpk+rZAJ
+	 YE/xHuFFH7U4Eb63htLLxwcX0lPRd/sgOsTzqGnDmk8o/yY9yhVUqPzdSdAtBhWQb6
+	 wdiSGnL6Q+7qjujR75qtNn7YE/gbov3MnaqO/4CA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifei Sun <yifei.sun@inria.fr>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Felix Fietkau <nbd@nbd.name>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0050/1124] ipv4: keep scanning the leaf when a nexthop object is unusable
-Date: Wed, 16 Dec 2026 15:36:31 +0100
-Message-ID: <20261216145343.933416163@linuxfoundation.org>
+Subject: [PATCH 7.3 0033/1124] wifi: mac80211: reject a monitor channel without a running interface
+Date: Wed, 16 Dec 2026 15:36:14 +0100
+Message-ID: <20261216145343.526076661@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,55 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifei Sun <yifei.sun@inria.fr>
+From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit 6f2096d28b9c14cadeafe4c30c6c841369a888ba ]
+[ Upstream commit df1506479c60da2b6ea247f69258053449ae4f90 ]
 
-With veth1 on 172.16.1.0/24 and veth3 on 172.16.2.0/24:
+With NO_VIRTUAL_MONITOR, ieee80211_set_monitor_channel() applies the
+channel to the interface of the request. While a monitor is running,
+nl80211_set_wiphy() can send a request without an interface, and sdata
+is then invalid. A request for another monitor that is down triggers
+the warning in check_sdata_in_driver().
 
-  # ip nexthop add id 12 via 172.16.1.2 dev veth1
-  # ip route add 10.0.0.0/24 nhid 12
-  # ip route add 10.0.0.0/16 via 172.16.2.2 dev veth3
-  # ip route get fibmatch 10.0.0.1 oif veth3
-  RTNETLINK answers: No route to host
+Reject both requests, since the channel can only be applied to a
+running monitor.
 
-When the /24's nexthop object has no path on veth3, fib_table_lookup()
-backtracks past the /16 in the same leaf. A socket bound to veth3 then
-ARPs for the destination instead of the gateway. Fix this by trying the
-next alias in the same leaf. The lookup already does this when no
-inline nexthop is usable.
-
-Fixes: af7888ad9edb ("ipv4: Refactor nhc evaluation in fib_table_lookup")
-Signed-off-by: Yifei Sun <yifei.sun@inria.fr>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261126162538.2509994-1-yifei.sun@inria.fr
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 9d40f7e32774 ("wifi: mac80211: add flag to opt out of virtual monitor support")
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Tested-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+Link: https://patch.msgid.link/20261110185436.2015505-4-nbd@nbd.name
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/fib_trie.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ net/mac80211/cfg.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/ipv4/fib_trie.c b/net/ipv4/fib_trie.c
-index e2d9b25950cfa..b9ddf07b16ab0 100644
---- a/net/ipv4/fib_trie.c
-+++ b/net/ipv4/fib_trie.c
-@@ -1588,7 +1588,7 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
- 						     &nhsel);
- 			if (nhc)
- 				goto set_result;
--			goto miss;
-+			continue;
- 		}
- 
- 		for (nhsel = 0; nhsel < fib_info_num_path(fi); nhsel++) {
-@@ -1618,7 +1618,6 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
- 			return err;
- 		}
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index 0444f5c735e37..afad1d0217b16 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -1081,6 +1081,10 @@ static int ieee80211_set_monitor_channel(struct wiphy *wiphy,
+ 		sdata = wiphy_dereference(wiphy, local->monitor_sdata);
+ 		if (!sdata)
+ 			goto done;
++	} else if (!dev) {
++		return -EOPNOTSUPP;
++	} else if (!ieee80211_sdata_running(sdata)) {
++		return -ENETDOWN;
  	}
--miss:
- #ifdef CONFIG_IP_FIB_TRIE_STATS
- 	this_cpu_inc(stats->semantic_match_miss);
- #endif
+ 
+ 	if (rcu_access_pointer(sdata->deflink.conf->chanctx_conf) &&
 -- 
 2.53.0
 
