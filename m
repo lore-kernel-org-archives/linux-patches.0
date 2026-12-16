@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440890;
-	b=kMGDg1FTIVqxOQe1ndfHgXFjB660rDH0bfttKq7bQqfJBHLQSHxbrdshpyZ4TgcFti3r
-	 jqOFEHZua0Oeqog7LynsjpQnLIMmPPIT2u1M7dEpqm6Lp958bQO3nUVHoZDi6uUmUnr7F
-	 Mb9ZwX4LahGmuxeR2ew8v0GTqXwyRAGCC49+e1NPj13HAf8RiPe2cZbIdET1QWOlI5elD
-	 wZdR9QhzvizWAekp4BdKtJVVboLVhCuFoyZhE+Yp4fD7v/MH4iaK4GTrAvyATaRS1uMHt
-	 sOAxPN9cZomWTbUFGSsLdphde3nEsd0wO+N/xe8YWCA6Mg3x22oBaUfBCMF17RMGRtA==
+	t=1797440893;
+	b=o2S0iiDsl3basDiBimOlewWDmESMGXLoEPtnbwxK7KfH26qvYNO71Ia3px/d6exbHQhm
+	 bk7Mei9m0YbrrrdZbKPWTRLK5sYb99DNEkptCyyy4rxTsLkBr/ugetSNdiwPsrWg0m228
+	 hEjvByaYpau2LEUo++qYwF9+8raP+k1cetMux6HwTdQ4FFgo1slSoGmlG37vQam4AWKKx
+	 4j9vR/VhmeNbUD8/DqFFLOAWyZnbsgxXcU+Z0D1qdEYMJGweGFUX2l0qfiDJ01uGaBg51
+	 8ZSzV0GtKpB+7TR8BKB4J4OdNywhAov3Sv4ljZMPDwsrIAFp3KWyG0fuTKSrDa4zQ2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1S3TgSS/XtolWK1jAAIuhsN1JsVT1qgqTVbKJ5zwHEY=;
-	b=htYOOU3KQI/guN3F5QWDYjl4aDWr/C2RaaSpES7JYguWaa5Mr9OohK6v0J+b2Byj5tdA
-	 2fmLLTYJ6/XuJhcdJWUVgjAIj3nzFxwT7odAMmUFWoaJkESS1vjKDFbxZLR6j54vjc6oB
-	 xswbpDcUubW391cFgH2ndmjOc7krCNsDkAhLLYuEq0co7ddTCN/AZ3Ge5no8kXY28V4If
-	 VFENhFo0U/0xXoiv+VYTLlvZIK8/uZ6Ff72U7jqeIDIb0Mltszg8rJmxHwDOztUiTJ8Sm
-	 oQRbYMSeTOds/YOQq4Lhylt/r0cm2GzbgMeUSwQfQ0Pc2ppRJVwzaDiehulZHCPJASw==
+	bh=8D1LFnbk5+7FfwP8SrozUffQHM022TdgMIBVipWNhnM=;
+	b=vvvJhnK6Jpit/VUBJ3ayrnaR1fPprW14gGHb8f9mxKmAwguQj1y1JsGnJmSQxPymrgid
+	 pBStFLKcCVyX6QPZHwpgfEowsA/um71Rku+gl1+FbAdq3Bpe02CHIhWlrorszHGI84/Qq
+	 tT01X7866x3mQfh6rTAHsZYLYw3G4d5hgj+iFLZNe/KueILGRONS7NZHhUN7yECWouuvB
+	 dHej9v5j68AErNXpRFIAV4ki2SAvoJ9QZgRVqr2ERgdu5j571OXJCHNMNgSvECZ+Msz+w
+	 c4iiZuJqKAEWfXx/qAoM+r0QhNHd4DPm+QqcF4pcD/AuFdXdxYZadbiuaTojNQzQjhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rM4FYCFv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="uDpT/RHg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B6E606A31D;
-	Wed, 16 Dec 2026 17:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5C0606A32E;
+	Wed, 16 Dec 2026 17:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rM4FYCFv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF961F01562;
-	Wed, 16 Dec 2026 17:08:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uDpT/RHg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3581F01565;
+	Wed, 16 Dec 2026 17:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440890;
-	bh=1S3TgSS/XtolWK1jAAIuhsN1JsVT1qgqTVbKJ5zwHEY=;
+	s=korg; t=1797440893;
+	bh=8D1LFnbk5+7FfwP8SrozUffQHM022TdgMIBVipWNhnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rM4FYCFvJUPSL82f+cn3VFshePyNmVXzC6lJ+gP0jA5cBqf8cKxfyHgG1dRdwG9Ox
-	 alq+vAnSUguU0whWx7QAxTZRrWwLPNbsAwo0WWJ0gxUjrf6k9J9YC1dIPkUBupdTDI
-	 p3/RhQ6xu061oIpUyH+VnlAL5nqvPBsa3PIiMgU4=
+	b=uDpT/RHgdvoDzn7tY4Vu63VjDE9YykpvbkPZtbLYTTm9ijPTiC8e8KNSkGVnVbcPc
+	 w/G9GHzAWDHpEDew+ag5k7Nb3hBdDxfFjFMYvDBx4lo3p/8YPTdzeoPDsLapTZ3xiS
+	 gWOhe76sMGbaj8GhKOERXmjwvnKKyagXqfJLVK6o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Hannes Reinecke <hare@kernel.org>,
+	Andrew Stellman <astellman@stellman-greene.com>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 230/747] nvme-tcp: wait for in-flight TLS handshake callback
-Date: Wed, 16 Dec 2026 15:45:00 +0100
-Message-ID: <20261216145312.041271171@linuxfoundation.org>
+Subject: [PATCH 6.12 231/747] nvmet: accept ANA group ID NVMET_MAX_ANAGRPS in configfs
+Date: Wed, 16 Dec 2026 15:45:01 +0100
+Message-ID: <20261216145312.068297140@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,49 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-[ Upstream commit 284894b212b5895047c4159525467510d707de5a ]
+[ Upstream commit f3c20e42ff5628b93ed0084154cf62082a2157b2 ]
 
-When nvme_tcp_start_tls() times out or is interrupted,
-tls_handshake_cancel() can return false after handshake_complete()
-marks the request completed, but before nvme_tcp_tls_done()
-finishes. Error cleanup can then release the queue while the
-callback still accesses it.
+nvmet_ns_ana_grpid_store() accepts an ANA group ID in the range
+1..NVMET_MAX_ANAGRPS, and nvmet_ana_groups_make_group() accepts
+2..NVMET_MAX_ANAGRPS (group 1 is the default group).  Both then pass the
+ID through array_index_nospec() with NVMET_MAX_ANAGRPS as the size.
+That helper treats the size as an exclusive upper bound, so the maximum
+valid ID, 128, is rewritten to 0.
 
-Wait for queue->tls_complete when cancellation loses, before
-continuing cleanup. Preserve the original timeout or signal error.
+nvmet_ana_group_enabled[] is NVMET_MAX_ANAGRPS + 1 entries wide, so
+index 128 is a valid slot, and the controller advertises ANAGRPMAX =
+NVMET_MAX_ANAGRPS.  NVMe Base Specification 2.4, section 8.1.1
+(Asymmetric Namespace Access Reporting), "ANA Groups", defines a valid
+ANA Group Identifier as "a non-zero value that is less than or equal to
+ANAGRPMAX".
 
-This follows the cancellation/completion synchronization used
-in SunRPC for:
-- commit d00e32f84ca1 ("sunrpc: wait for in-flight TLS handshake
-  callback when cancel loses race")
-- commit a89dd5974588 ("SUNRPC: wait for in-flight client TLS
-  handshake callback")
+There are two visible effects.  Writing 128 to a namespace's ana_grpid
+succeeds but the namespace lands in the reserved group 0, which Identify
+Namespace then reports.  Creating and removing ports/N/ana_groups/128
+increments slot 0 on create but decrements slot 128 on release, leaving
+nvmet_ana_group_enabled[128] at 0xffffffff, so every subsequent ANA log
+page reports a group 128 with no namespaces in the Inaccessible state.
 
-Fixes: be8e82caa685 ("nvme-tcp: enable TLS handshake upcall")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Use NVMET_MAX_ANAGRPS + 1 as the array_index_nospec() bound at both
+sites, matching the array's actual size.  A namespace assigned to group
+128 now follows the same path as any other group: its ANA state is
+Inaccessible until ports/N/ana_groups/128 is created and configured,
+where before it was placed in group 0, whose ana_state entry is never
+set.  That entry stays 0, which isn't a valid ANA state, so
+nvmet_check_ana_state() let I/O through.
+
+Fixes: 20dc66f2d76b ("nvme: prevent potential spectre v1 gadget")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/tcp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/nvme/target/configfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index bbecb613f237c..607c2175d2bc2 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -2111,7 +2111,8 @@ static int nvme_tcp_start_tls(struct nvme_ctrl *nctrl,
- 		dev_err(nctrl->device,
- 			"queue %d: TLS handshake failed, error %d\n",
- 			qid, ret);
--		tls_handshake_cancel(queue->sock->sk);
-+		if (!tls_handshake_cancel(queue->sock->sk))
-+			wait_for_completion(&queue->tls_complete);
- 	} else {
- 		if (queue->tls_err) {
- 			dev_err(nctrl->device,
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index e45c33354b121..6f26f6277e1ce 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -681,7 +681,7 @@ static ssize_t nvmet_ns_ana_grpid_store(struct config_item *item,
+ 
+ 	down_write(&nvmet_ana_sem);
+ 	oldgrpid = ns->anagrpid;
+-	newgrpid = array_index_nospec(newgrpid, NVMET_MAX_ANAGRPS);
++	newgrpid = array_index_nospec(newgrpid, NVMET_MAX_ANAGRPS + 1);
+ 	nvmet_ana_group_enabled[newgrpid]++;
+ 	ns->anagrpid = newgrpid;
+ 	nvmet_ana_group_enabled[oldgrpid]--;
+@@ -1966,7 +1966,7 @@ static struct config_group *nvmet_ana_groups_make_group(
+ 	grp->grpid = grpid;
+ 
+ 	down_write(&nvmet_ana_sem);
+-	grpid = array_index_nospec(grpid, NVMET_MAX_ANAGRPS);
++	grpid = array_index_nospec(grpid, NVMET_MAX_ANAGRPS + 1);
+ 	nvmet_ana_group_enabled[grpid]++;
+ 	up_write(&nvmet_ana_sem);
+ 
 -- 
 2.53.0
 
