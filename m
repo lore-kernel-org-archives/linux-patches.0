@@ -1,73 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443850;
-	b=mu6n9NUYv7FO32LG6j2IkRmVxmV4yFF1gOWRt9oVzjn0CPxVaLRe4JYwKjrcjSI/a3EU
-	 +LC1wruiadAmlZEZ+ERmJk1STTbYMTzuYHWtjqV9shhmSnOoIBQ7+CYhzBa9N50LbZsq0
-	 5CrxeInY4vmQshg94WoywPUHLzjp2sVaEETirwAxs7zRyROqVDzeVKvpULY/KfWufJsaV
-	 vY2xGASZEum4UOFp4hDX3OCrvXp/bGbLjlARRgI2SHANEhh5gZAcUgMQXYIPBXEqFUdNJ
-	 Q562/HVBh+mJcTsnaQMD78zuiXka3Emovhmk1cJe97tIu7LO4Xh7LJBetRl56Hb3JJw==
+	t=1797443851;
+	b=DJuCuwsBo/aGbSU4Cb9S1yMRnvNZZhh8pyjaW1xddNxhvJaaFXws9ZjLOQ11QA7NU9sQ
+	 DWsUjguygprCVt3uUtk+67a92WvQnXW4v2EBdYFSFipV0Fvac/2zvAA4prdrC1dWx1Eii
+	 fIcINsg3ArIXg94SwK6sRmGqklHTxxOYu9n6BYpmFKbFGqNHQwRTW9rkoF5GzCCdYctqs
+	 NoQKickXLhPbLOCych1LhJNCanqdcIGDqdMu8uEBo/CZotxhRu/jWpMuzO2tDMDGK3Gi+
+	 uioAtHE56uVSoQrqZQ/jkOQVcJtP6OjRK+jgDaIAhitl0J7ApniL+HHX4V11tJgSloQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443850;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443851;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OJNq6CjjnbbKUaE4Q+8CAcKEfQtkqc6TM5KDPtAPyoQ=;
-	b=3JbIcKBgVGvs/UFhPcXQpQg8O0mPGzc1g2Ft+hR93Gn5K9MNAlwSZWlATkHNLzQ3N+Da
-	 +z0k1LOaiXCr1O8D7p5BMsWyIVOeyW++olcSxEbjXDY2tbSd2cESoWWvl8R5R2qhG20F+
-	 xlRhBeQFZIPpyHDNfscQE8bZmwO2NgYDeIHO3f8jf4vtcwS1P+7CQPB8x2SWm3Z2ebkpM
-	 gwwb3/Iz7i5Lemm+dME9RKDkgNrB9m4DIS1ysfeQSUWXelMyFaJF56Fg/15b9O8OXdewp
-	 pFD0XEVCCeP1vH0eySRFiJhVRyXJYwsUiDDlhQBv9M7DqIygE3+BqR0YnUgNHh8cUqg==
+	bh=LJEQWVaPQMRpxJs5AD03EOR569NaBQV5lmZMo24Dt0g=;
+	b=G34z1TPyDGXhMgHolV0vfHT3YXkbn3FcXNYiKT7vTcq2rHG0E/opCU8bowyvmkeAi52X
+	 B0P/kn9vpTXjZcRfrEDtagDHoz8SRjGEh7T0cvjBxWQzDzytUKnt7G/VN4MWsYF6POQGA
+	 bKhbzvU2+8UyG+3IujA3i7nyD5jfn4wADUI/28fulIi7+uIGJZOI7dfDE4UcxBOyn1J/i
+	 XGW1//r45dLdyYo0J3uTkIHQlRvq1yD2pnlCzJeVoC3BCocIsL82hUE9ubPmpe0uHn7Tz
+	 yHzoQqA+GOXN8ITMdS7B4ekT6gPhsWAA90Bwm9MFh7FhLtmWBpXYKq3lhRZJW1vNB8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J+ouL/4p";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsMRUDnw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3028606A338;
-	Wed, 16 Dec 2026 17:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1DE606A321;
+	Wed, 16 Dec 2026 17:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ouL/4p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1497C1F01567;
-	Wed, 16 Dec 2026 17:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443849;
-	bh=OJNq6CjjnbbKUaE4Q+8CAcKEfQtkqc6TM5KDPtAPyoQ=;
-	h=From:To:Cc:Subject:Date;
-	b=J+ouL/4pT19KBW+DWgd3yWdhj7GCtYlAdC67b+zMNMyp9waLlxuB6f243EY9TOUzd
-	 2o5BEjRtKGykyBBwYrqF8+6zmS7JyjPPbr44ZbU1C26TsK6Pa1TQwKSWcAVezi2+gJ
-	 yaZaOoaDL5xlqfwI2Ie0MCdymJg9Q8B8Nll/44f4DwflJV1DjCYXBo7pKCOjAwYbB8
-	 c9ZZ6GEI/rhQ4+13yR8XcrE9Vi+BcCovWgHnAOmYjCFVBOuDmS6VrUzknswKwLB9cO
-	 O8CcVrkQSav1xcIah6soNc3rhmgXg78Fk46ZILuy3Ro2F1wLHmq54B0x3vC1a4e06f
-	 uNNuMLEXCRAZQ==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: driver-core@lists.linux.dev,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Zhi Wang <zhiw@nvidia.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsMRUDnw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 800AA1F01562;
+	Wed, 16 Dec 2026 17:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797443851;
+	bh=LJEQWVaPQMRpxJs5AD03EOR569NaBQV5lmZMo24Dt0g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SsMRUDnwFkrEO+mtAeMsg2amLnWeJQg5B4HrCd5bJ6h7xicXZsgUmIBHdKivmXTX3
+	 lm85XddGQF5zfu/8oMo3gYXXJesiN9AW9Ge9GI8ohLyyykfKNvY2w3P9RrFElKUfQs
+	 qJUDwMF0msgsro3jztTVybLPvGW7/A7MOTWnI2vQ=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] rust: device: fix `dead_code` expectation for `parent()`
-Date: Wed, 16 Dec 2026 18:57:14 +0100
-Message-ID: <20261216175714.22857-1-ojeda@kernel.org>
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Martin Schiller <ms@dev.tdt.de>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6 526/631] net/x25: release the route on a nonblocking connect
+Date: Wed, 16 Dec 2026 15:51:42 +0100
+Message-ID: <20261216145308.187164918@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -79,52 +64,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the PWM or the fwctl abstractions are enabled, `parent()` is not
-dead code:
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-    error: this lint expectation is unfulfilled
-       --> rust/kernel/device.rs:270:50
-        |
-    270 |     #[cfg_attr(not(CONFIG_AUXILIARY_BUS), expect(dead_code))]
-        |                                                  ^^^^^^^^^
-        |
-        = note: `-D unfulfilled-lint-expectations` implied by `-D warnings`
-        = help: to override `-D warnings` add `#[allow(unfulfilled_lint_expectations)]`
+------------------
 
-Thus add them to the condition.
+From: Wentao Liang <vulab@iscas.ac.cn>
 
+commit d7125270506fc835861b11c289d2202fea9fc777 upstream.
+
+x25_connect() takes a reference on the route with x25_get_route() and
+drops it at out_put_route.  The nonblocking path after
+x25_write_internal() jumps straight to out instead, so the reference
+is leaked on every nonblocking connect.
+
+That path cannot use out_put_neigh because the neighbour is still
+needed by the pending call, but the route is no longer referenced
+once the neighbour has been looked up.
+
+Jump to out_put_route so only the route reference is dropped.
+
+The leak is easy to trigger without kernel changes: after a single
+nonblocking connect() and deleting the route with SIOCDELRT, kmemleak
+reports the route, which was allocated in x25_route_ioctl():
+
+  unreferenced object 0xffff8880008cf940 (size 64):
+    comm "x25test", pid 26, jiffies 4294892916
+    backtrace (crc 40ba0c57):
+      __kmalloc_cache_noprof+0x3c/0x69
+      x25_route_ioctl+0xe8/0x1bf
+      sock_ioctl+0x2d4/0x35d
+      __x64_sys_ioctl+0x56a/0x77c
+
+With this patch, kmemleak reports nothing in the same test.
+
+Fixes: e21dba7a4df4 ("net/x25: fix nonblocking connect")
 Cc: stable@vger.kernel.org
-Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
-Fixes: e052daab94ee ("rust: introduce abstractions for fwctl")
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+[ms: describe how the leak shows up, drop the Assisted-by tag]
+Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+Link: https://patch.msgid.link/20261130-x25-route-leak-v2-1-dec62d76bfbc@dev.tdt.de
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-The alternative is a plain `allow`, but I think Danilo wanted to catch
-new users of this.
+ net/x25/af_x25.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- rust/kernel/device.rs | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -820,7 +820,7 @@ static int x25_connect(struct socket *so
+ 	/* Now the loop */
+ 	rc = -EINPROGRESS;
+ 	if (sk->sk_state != TCP_ESTABLISHED && (flags & O_NONBLOCK))
+-		goto out;
++		goto out_put_route;
+ 
+ 	rc = x25_wait_for_connection_establishment(sk);
+ 	if (rc)
 
-diff --git a/rust/kernel/device.rs b/rust/kernel/device.rs
-index 2291d85b6849..caf57a9ab63c 100644
---- a/rust/kernel/device.rs
-+++ b/rust/kernel/device.rs
-@@ -267,7 +267,14 @@ pub(crate) fn as_raw(&self) -> *mut bindings::device {
-     }
 
-     /// Returns a reference to the parent device, if any.
--    #[cfg_attr(not(CONFIG_AUXILIARY_BUS), expect(dead_code))]
-+    #[cfg_attr(
-+        not(any(
-+            CONFIG_AUXILIARY_BUS,
-+            CONFIG_RUST_FWCTL_ABSTRACTIONS,
-+            CONFIG_RUST_PWM_ABSTRACTIONS
-+        )),
-+        expect(dead_code)
-+    )]
-     pub(crate) fn parent(&self) -> Option<&Device> {
-         // SAFETY:
-         // - By the type invariant `self.as_raw()` is always valid.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
---
-2.56.1
