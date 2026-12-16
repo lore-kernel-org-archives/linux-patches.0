@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445087;
-	b=kKgCj5/gLxRcYs174QUIwVDS0VaDfJFibB7IGmaPHrk0CnBNeqZj9cgypEGrAS0mxnRm
-	 TDYLjCQg7+TMuvZbXN0LYx53BNtLzmSVemJi69M7+CD8HN7fibaQ0bQDdEuJ4vFOYwTQd
-	 fgkGIyRK/JEcWb3Ju4okbj8hBk+l9bSx/r2AJXN24wtDxfcXY70xDjnALbY+NaHdQMK0P
-	 5RkU9RRhR60yiM7Sse1c62ZvKbjz1+4mK7S+kUOxpax46QM/Dzk6ivTAlpv3tdB8dH9uM
-	 DIZq7ROV13tTc/kplnVdHTF2AeTyRrevia8e7thvrOXsS8epskYhewx85Zw/Du8xyIw==
+	t=1797445090;
+	b=DaBr4maSht8GS3rlc1dPdeJP4xUvH5LwfO8Pz14FIg9D2myaukLgsIMoTx3WJxxfWyY1
+	 lGgimTAV2OQMWUeJNNPhR9fLC/kmEkInDId24obhTPexFksywO+3H1DkkbEQsl78ShJku
+	 +PDin5pCFjI29n9ExmXBWCfa4Sh6ZsZNSqdwlRW3XL+ZVZnlcdq2eLE6OU0KrSGkFShyB
+	 Vmiy8MLnWpLWe6ibUcFCRdhPuD1DIchSAVwRDRdDmsI5FFG4ZjkNAK65BaBKeHJdV8JOk
+	 bj9Pwm6h8NhDqBUdcpFiEO2oBupiZUPymCoyRU1zfS1njIab+miOD61PsfL9iHNKyDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SW9oH7IDpYqMSxwPaq7hL1lZErlKgxZ2f4eyst/UksA=;
-	b=FPgf7v4i0QJrY1Q9f6lfw+QMhTlf4JNAMHupdAV+XjBkOGMnVh8C+Ru60bm/LQyCg+Mz
-	 +2uzvng74fcxDw85h6iqEno9phn+juA3/xlo3zZaRNRygiJlOLFemFL2SAZxAAgibpfbL
-	 4v3BzdXXFLjL63fJlh+LAc/W2hgvKSIq5YTnZnnVZOR+XKANVluthPukIEySlcui7nOKu
-	 MHfMDP3lJ4D2PsOBx6YS0mMA5asGt15UoarjBppx+eQM1EaEJxMeF+hcVIFhR+RtVd+zE
-	 OqZPAmmP40euVdHa9Wx911RnIa6ij+9BCcvi1f6So74JAGBgemEdZwZ72xwMo7ysDng==
+	bh=T738YaIECHuu9vJbpxp6AOL4o5ZRbXbj9zivWBgPlcI=;
+	b=xfFDoy97pcm4mJWWHzOzjEefhca8epbL//RYMXAX6Mj/crSWerBSkNkQEMfsxtCgj7m9
+	 3gCEPtg6It0D4I04F5S/BQAj8fbhNnagpgm8n1I8fwpBH7Zg9i3gyskI9zhFePuEVmFuE
+	 1QjEFhgsTKTQlFIRMNP4y8d2dLX3VM1TYE+ITL71pyEeE+Ujk+22UgdImhdTdE7b7/TxT
+	 Kxs72Z7Bd1GZpOhLZmqmYffivyOAUS+QElhsYEsFaoKnQZjh6ZOgcKIuLBTFiIL+LPLPr
+	 InSuwXV9qqbnIt7XXgqpmY+zTQDPbQ+aTXvufaJIzX8v7/BsHHfzs3fe26UKojLopmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOAUz8jf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D+tmy6w2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F4606A31D;
-	Wed, 16 Dec 2026 18:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF6C606A320;
+	Wed, 16 Dec 2026 18:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOAUz8jf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1871F00936;
-	Wed, 16 Dec 2026 18:18:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D+tmy6w2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4652D1F00936;
+	Wed, 16 Dec 2026 18:18:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445086;
-	bh=SW9oH7IDpYqMSxwPaq7hL1lZErlKgxZ2f4eyst/UksA=;
+	s=korg; t=1797445089;
+	bh=T738YaIECHuu9vJbpxp6AOL4o5ZRbXbj9zivWBgPlcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rOAUz8jfCIuZHwzNsKA1bc1e2b1ZhAwQpYx4zLwU6qgxv/hrykKeiIPBqQKr5Kks3
-	 jw9CNF0sN5KMqdW+fCfx7FsE9d0SkGaTlwVebuXhU7kEC7Um1DO8SMx4DtX/IeVDgm
-	 84rY8oNbPE9iYHMzJEs/oQCy2z2hKDsq1YaUlHY0=
+	b=D+tmy6w2b0Np6bVxKgAp6TxCuiHilt1+0GDM0pSs3Ddks/pXu2p3ZGBzI9Xj6WCei
+	 tkMtaTi3tb6khbCE2LG42k0V14UXZy+tzqHXMgEQP9COYIIgIau+BBhDhCAFQd2NfF
+	 v2HoJHl3OZsglwf0KdLh/QRZ6yuLLZYJwSm5PEUg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 335/540] PCI: Move pci_read_bridge_windows() below individual window accessors
-Date: Wed, 16 Dec 2026 15:49:52 +0100
-Message-ID: <20261216145255.564545183@linuxfoundation.org>
+Subject: [PATCH 6.1 336/540] PCI: Supply bridge device, not secondary bus, to read window details
+Date: Wed, 16 Dec 2026 15:49:53 +0100
+Message-ID: <20261216145255.591908857@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,139 +69,115 @@ Content-Transfer-Encoding: 8bit
 
 From: Bjorn Helgaas <bhelgaas@google.com>
 
-[ Upstream commit 6f32099a91720b6d91da961858d48173f01a729d ]
+[ Upstream commit 281e1f137a97dae4fe47a7d30635c5b83def790b ]
 
-Move pci_read_bridge_windows() below the functions that read the I/O,
-memory, and prefetchable memory windows, so pci_read_bridge_windows() can
-use them in the future.  No functional change intended.
+Previously we logged information about devices *below* the bridge before
+logging information about the bridge itself, e.g.,
+
+  pci 0000:00:01.0: [8086:1901] type 01 class 0x060400
+  pci 0000:01:00.0: [10de:13b6] type 00 class 0x030200
+  pci 0000:01:00.0: reg 0x10: [mem 0xec000000-0xecffffff]
+  pci 0000:00:01.0: PCI bridge to [bus 01]
+  pci 0000:00:01.0:   bridge window [io  0xe000-0xefff]
+
+This is partly because the bridge windows are read in this path:
+
+  pci_scan_child_bus_extend
+    for (devfn = 0; devfn < 256; devfn += 8)
+      pci_scan_slot(bus, devfn)       # scan below bridge
+    pcibios_fixup_bus(bus)
+      pci_read_bridge_bases(bus)      # read bridge windows
+        pci_read_bridge_io(bus)
+
+Remove the assumption that the secondary (child) pci_bus already exists by
+passing in the bridge device (instead of the pci_bus) and a resource
+pointer when reading bridge windows.  A future change can use this to log
+the bridge details before we enumerate the devices below the bridge.
+
+No functional change intended.
 
 Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Stable-dep-of: c5f687cb477c ("PCI: Cache bridge firmware secondary bus number")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pci/probe.c | 102 ++++++++++++++++++++++----------------------
- 1 file changed, 51 insertions(+), 51 deletions(-)
+ drivers/pci/probe.c | 21 ++++++---------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index f8ed6763dbc25..d576c9933a922 100644
+index d576c9933a922..0f42ea3cca513 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -343,57 +343,6 @@ static void pci_read_bases(struct pci_dev *dev, unsigned int howmany, int rom)
+@@ -343,13 +343,11 @@ static void pci_read_bases(struct pci_dev *dev, unsigned int howmany, int rom)
  	}
  }
  
--static void pci_read_bridge_windows(struct pci_dev *bridge)
--{
--	u16 io;
--	u32 pmem, tmp;
--
--	pci_read_config_word(bridge, PCI_IO_BASE, &io);
--	if (!io) {
--		pci_write_config_word(bridge, PCI_IO_BASE, 0xe0f0);
--		pci_read_config_word(bridge, PCI_IO_BASE, &io);
--		pci_write_config_word(bridge, PCI_IO_BASE, 0x0);
--	}
--	if (io)
--		bridge->io_window = 1;
--
--	/*
--	 * DECchip 21050 pass 2 errata: the bridge may miss an address
--	 * disconnect boundary by one PCI data phase.  Workaround: do not
--	 * use prefetching on this device.
--	 */
--	if (bridge->vendor == PCI_VENDOR_ID_DEC && bridge->device == 0x0001)
--		return;
--
--	pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
--	if (!pmem) {
--		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE,
--					       0xffe0fff0);
--		pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
--		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE, 0x0);
--	}
--	if (!pmem)
--		return;
--
--	bridge->pref_window = 1;
--
--	if ((pmem & PCI_PREF_RANGE_TYPE_MASK) == PCI_PREF_RANGE_TYPE_64) {
--
--		/*
--		 * Bridge claims to have a 64-bit prefetchable memory
--		 * window; verify that the upper bits are actually
--		 * writable.
--		 */
--		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &pmem);
--		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32,
--				       0xffffffff);
--		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &tmp);
--		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32, pmem);
--		if (tmp)
--			bridge->pref_64_window = 1;
--	}
--}
--
- static void pci_read_bridge_io(struct pci_bus *child)
+-static void pci_read_bridge_io(struct pci_bus *child)
++static void pci_read_bridge_io(struct pci_dev *dev, struct resource *res)
  {
- 	struct pci_dev *dev = child->self;
-@@ -509,6 +458,57 @@ static void pci_read_bridge_mmio_pref(struct pci_bus *child)
+-	struct pci_dev *dev = child->self;
+ 	u8 io_base_lo, io_limit_lo;
+ 	unsigned long io_mask, io_granularity, base, limit;
+ 	struct pci_bus_region region;
+-	struct resource *res;
+ 
+ 	io_mask = PCI_IO_RANGE_MASK;
+ 	io_granularity = 0x1000;
+@@ -359,7 +357,6 @@ static void pci_read_bridge_io(struct pci_bus *child)
+ 		io_granularity = 0x400;
+ 	}
+ 
+-	res = child->resource[0];
+ 	pci_read_config_byte(dev, PCI_IO_BASE, &io_base_lo);
+ 	pci_read_config_byte(dev, PCI_IO_LIMIT, &io_limit_lo);
+ 	base = (io_base_lo & io_mask) << 8;
+@@ -383,15 +380,12 @@ static void pci_read_bridge_io(struct pci_bus *child)
  	}
  }
  
-+static void pci_read_bridge_windows(struct pci_dev *bridge)
-+{
-+	u16 io;
-+	u32 pmem, tmp;
-+
-+	pci_read_config_word(bridge, PCI_IO_BASE, &io);
-+	if (!io) {
-+		pci_write_config_word(bridge, PCI_IO_BASE, 0xe0f0);
-+		pci_read_config_word(bridge, PCI_IO_BASE, &io);
-+		pci_write_config_word(bridge, PCI_IO_BASE, 0x0);
-+	}
-+	if (io)
-+		bridge->io_window = 1;
-+
-+	/*
-+	 * DECchip 21050 pass 2 errata: the bridge may miss an address
-+	 * disconnect boundary by one PCI data phase.  Workaround: do not
-+	 * use prefetching on this device.
-+	 */
-+	if (bridge->vendor == PCI_VENDOR_ID_DEC && bridge->device == 0x0001)
-+		return;
-+
-+	pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
-+	if (!pmem) {
-+		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE,
-+					       0xffe0fff0);
-+		pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
-+		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE, 0x0);
-+	}
-+	if (!pmem)
-+		return;
-+
-+	bridge->pref_window = 1;
-+
-+	if ((pmem & PCI_PREF_RANGE_TYPE_MASK) == PCI_PREF_RANGE_TYPE_64) {
-+
-+		/*
-+		 * Bridge claims to have a 64-bit prefetchable memory
-+		 * window; verify that the upper bits are actually
-+		 * writable.
-+		 */
-+		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &pmem);
-+		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32,
-+				       0xffffffff);
-+		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &tmp);
-+		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32, pmem);
-+		if (tmp)
-+			bridge->pref_64_window = 1;
-+	}
-+}
-+
- void pci_read_bridge_bases(struct pci_bus *child)
+-static void pci_read_bridge_mmio(struct pci_bus *child)
++static void pci_read_bridge_mmio(struct pci_dev *dev, struct resource *res)
  {
- 	struct pci_dev *dev = child->self;
+-	struct pci_dev *dev = child->self;
+ 	u16 mem_base_lo, mem_limit_lo;
+ 	unsigned long base, limit;
+ 	struct pci_bus_region region;
+-	struct resource *res;
+ 
+-	res = child->resource[1];
+ 	pci_read_config_word(dev, PCI_MEMORY_BASE, &mem_base_lo);
+ 	pci_read_config_word(dev, PCI_MEMORY_LIMIT, &mem_limit_lo);
+ 	base = ((unsigned long) mem_base_lo & PCI_MEMORY_RANGE_MASK) << 16;
+@@ -405,16 +399,13 @@ static void pci_read_bridge_mmio(struct pci_bus *child)
+ 	}
+ }
+ 
+-static void pci_read_bridge_mmio_pref(struct pci_bus *child)
++static void pci_read_bridge_mmio_pref(struct pci_dev *dev, struct resource *res)
+ {
+-	struct pci_dev *dev = child->self;
+ 	u16 mem_base_lo, mem_limit_lo;
+ 	u64 base64, limit64;
+ 	pci_bus_addr_t base, limit;
+ 	struct pci_bus_region region;
+-	struct resource *res;
+ 
+-	res = child->resource[2];
+ 	pci_read_config_word(dev, PCI_PREF_MEMORY_BASE, &mem_base_lo);
+ 	pci_read_config_word(dev, PCI_PREF_MEMORY_LIMIT, &mem_limit_lo);
+ 	base64 = (mem_base_lo & PCI_PREF_RANGE_MASK) << 16;
+@@ -526,9 +517,9 @@ void pci_read_bridge_bases(struct pci_bus *child)
+ 	for (i = 0; i < PCI_BRIDGE_RESOURCE_NUM; i++)
+ 		child->resource[i] = &dev->resource[PCI_BRIDGE_RESOURCES+i];
+ 
+-	pci_read_bridge_io(child);
+-	pci_read_bridge_mmio(child);
+-	pci_read_bridge_mmio_pref(child);
++	pci_read_bridge_io(child->self, child->resource[0]);
++	pci_read_bridge_mmio(child->self, child->resource[1]);
++	pci_read_bridge_mmio_pref(child->self, child->resource[2]);
+ 
+ 	if (dev->transparent) {
+ 		pci_bus_for_each_resource(child->parent, res, i) {
 -- 
 2.53.0
 
