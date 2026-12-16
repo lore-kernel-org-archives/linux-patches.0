@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439113;
-	b=wEKn9L0CJa++ZfEakMvP9+/gPBzq4eVDU9cvuUyXFcEj5rGm80NH4UIHObA59t1RZ1+e
-	 O50W0kZK3wLJ92b68nRI+FbnO7MWyCrJRzB/erYpOcwBRbn3WXGSBCttWATcUV6GkzVL/
-	 63Tmd4wZjdrH/4+XHMHjJTH/EVX6aIP+Gg6o9I502ivtH7GkMOGCtoCVlzHX8/gXQpuWt
-	 nrdYzIDauqP8HK2MHqKl/gg7K9osCH0WixGBzGOODkHD7ge0SWFhTiw9FRYgJzOjkLSgh
-	 pzGp81SsE6K3RRHSjA3PDe33QHixteaEL3pw/HpjIEl6HavrWkMa3fGWaL9r/SqVCLw==
+	t=1797439116;
+	b=G6n+2b8cFSbRYQkjwTCnJFV5NlQy8Drnd1wnbN7OPaDoHecP04oKx2uOSqeGeioZoUwV
+	 EKn82ZKFYukzHmYE7rIGZ/0k6wGuBjJoxdoUelbmicMqD5ueA6oz8TcYbw/gjzznGbDHG
+	 1MlvrtfY1VfvDUwpN8cvd4EpV//t/pgudU3rsuP2FHL7EzWsQY5ov+JQPMQcC9p/YKxMc
+	 tD4VjnG6DVf7WwYYdJwkCnUBSRA3wfMpFvj/S0pKB6HZE8Um83Dq0otnweLScDAXX1IWm
+	 Rmr7aIuFIQ5LZiUddEsWL9R4OC5VmC6sVpPbKPkz7gBdDIPThJQguDvI7XPmPksJi8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439116;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6PasV78ub6AppI0VLorE2KpR7hnewmG7cuYruZw8IDY=;
-	b=VZ00xm6TTNu+FcAlY722MMvF742nXkDdHjskqRPEf0Tg38wLHDg9pdD+7tJiFlTTMH9R
-	 T1lHeXKeevAVi8xnHmKnegbwcw+DIH6qeMUfEU4JY0JHrYZIvS8k2Pa2oZP7j/vaQ79Cm
-	 iNIj6iKChxxAniBRwhwaEAuhQMbFKlKREQ2xGbfAEt7+3yv9axvy6LGyEeue61jl1c325
-	 pk4kUzqP6w5cLrcTqpdccwM3Evyq+cAYrgZqSpKONR8di2v/TZpDdyR2YX6S8oA4O4FwG
-	 /6Pfqa+C4J6yHki5m0u3Acp+ZL7mPAU4mteikrCF0BB7sG3L5HD88zvvngYd5E0vT3w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FgZaNDzLuyrKvBqlGT9peU0Wiy/Uq+v7t2AmYqQoPAA=;
+	b=A85u1ZZ1HoZG3XtLe+FEaoEHFYBJO4kE+e6nl2DuM3OqJWcNLMdqbSQEBNQJCDzEcZ7h
+	 Nv1Wd2YNN175TiwJBOI4wszkDYN+3QSHZSTiHlKyKMJU0F3/cHso5jOigLZlJdxhpu8SD
+	 eIaY5NM+PjqoMtf1WjRrnS4JcxDqVhvcgPC+flCOx/n76YYoGV1i0t8hDyb9w6w0saVjH
+	 filaSnZ/SYtBXacAM+vCZQdSxVyBkGEYJsmk8nN+tlNpftLuAHbomEGVMwFyHimiH1zQx
+	 T68njq3k7e7yTa1s9IKJZ0HN56N3qMHHLpdArBcxyTlhLUJm3yz/t9KFMBIaKucsRFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5Y8Q5Uf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pMLmTnOu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A449606A31D;
-	Wed, 16 Dec 2026 16:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5877C606A331;
+	Wed, 16 Dec 2026 16:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5Y8Q5Uf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D7BD1F00936;
-	Wed, 16 Dec 2026 16:38:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pMLmTnOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB7D1F00936;
+	Wed, 16 Dec 2026 16:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439113;
-	bh=6PasV78ub6AppI0VLorE2KpR7hnewmG7cuYruZw8IDY=;
+	s=korg; t=1797439115;
+	bh=FgZaNDzLuyrKvBqlGT9peU0Wiy/Uq+v7t2AmYqQoPAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J5Y8Q5UfCR4zIB3+kLcLyw4jYm1TfZjVK9/b3+2b/UO5/xDcdepW1Jd93FxZHR4pc
-	 UqAAtz2sWauKUy7Ipp92MrhvnojmcKQf6hrCMSvT0HOrXY1FjeKZi0ukKi+A2/RVui
-	 alTgVosOM2SssOIC9mizZQJLSsznsW/HNsDZ01+U=
+	b=pMLmTnOuAtB5ggIQMF57dEMsczmdV+Ew/MdUYN7pCqjMgTfqR0ErOqCEjfCUvSHpB
+	 1LQD5bgO8dHTSVnWqyb/62j1ohrhTLl3K80SoVyqakHAQBralYv0xxEjhWLq9JrvBo
+	 SiTyXE4qlqhj/JjthhCTN/HXMPkxHHElq+7jdDlA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Perry Yuan <perry.yuan@amd.com>,
-	Yifan Zhang <yifan1.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 555/986] drm/amdkfd: fix units when unmapping a PROT_NONE VMA from GPUs
-Date: Wed, 16 Dec 2026 15:46:54 +0100
-Message-ID: <20261216145342.235349572@linuxfoundation.org>
+	Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	dri-devel@lists.freedesktop.org,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH 6.18 582/986] drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when its no longer needed
+Date: Wed, 16 Dec 2026 15:47:21 +0100
+Message-ID: <20261216145342.848483157@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -62,47 +65,100 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Perry Yuan <perry.yuan@amd.com>
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-commit 4731720b3dbc02990a08326afbb7beb0e1dde9f7 upstream.
+commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
 
-In svm_range_validate_and_map(), start and end are byte addresses
-while prange->start and prange->last are page numbers. Mixing them
-makes e >= s false in practice, so a VMA without VM_READ is never
-unmapped from the GPUs. The bounds also covered the whole request
-instead of the current VMA.
+The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
+VRAM. In that case the bo may still carry a ttm_tt that was created
+for its deferred placement, and it is left dangling on a bo whose new
+resource doesn't use a ttm_tt.
 
-Use the page numbers of the current VMA, [addr, next).
+Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
+or its memory type manager doesn't use a ttm_tt.
 
-Fixes: 0ed704d058ce ("drm/amdkfd: Handle lack of READ permissions in SVM mapping")
-Signed-off-by: Perry Yuan <perry.yuan@amd.com>
-Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f9886bfab9d623012c962598865a0a7273f3eb85)
-Cc: stable@vger.kernel.org
+ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
+exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
+export that instead.
+
+Patch and commit message was drafted using an LLM.
+
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
+ include/drm/ttm/ttm_bo.h          |   15 ++-------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -1770,8 +1770,8 @@ static int svm_range_validate_and_map(st
- 				svm_range_lock(prange);
- 				if (vma->vm_flags & VM_WRITE)
- 					pr_debug("VM_WRITE without VM_READ is not supported");
--				s = max(start, prange->start);
--				e = min(end, prange->last);
-+				s = max(addr >> PAGE_SHIFT, prange->start);
-+				e = min((next >> PAGE_SHIFT) - 1, prange->last);
- 				if (e >= s)
- 					r = svm_range_unmap_from_gpus(prange, s, e,
- 						       KFD_SVM_UNMAP_TRIGGER_UNMAP_FROM_CPU);
+--- a/drivers/gpu/drm/ttm/ttm_bo_util.c
++++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+@@ -202,6 +202,26 @@ out_src_iter:
+ }
+ EXPORT_SYMBOL(ttm_bo_move_memcpy);
+ 
++/**
++ * ttm_bo_move_null() - assign memory for a buffer object.
++ * @bo: The bo to assign the memory to.
++ * @new_mem: The memory to be assigned, or NULL.
++ *
++ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
++ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
++ * &struct ttm_tt, if any, is unpopulated and destroyed.
++ */
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem)
++{
++	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
++		ttm_bo_tt_destroy(bo);
++
++	ttm_resource_free(bo, &bo->resource);
++	ttm_bo_assign_mem(bo, new_mem);
++}
++EXPORT_SYMBOL(ttm_bo_move_null);
++
+ static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
+ {
+ 	struct ttm_transfer_obj *fbo;
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -341,19 +341,8 @@ static inline void ttm_bo_assign_mem(str
+ 	bo->resource = new_mem;
+ }
+ 
+-/**
+- * ttm_bo_move_null - assign memory for a buffer object.
+- * @bo: The bo to assign the memory to
+- * @new_mem: The memory to be assigned.
+- *
+- * Assign the memory from new_mem to the memory of the buffer object bo.
+- */
+-static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
+-				    struct ttm_resource *new_mem)
+-{
+-	ttm_resource_free(bo, &bo->resource);
+-	ttm_bo_assign_mem(bo, new_mem);
+-}
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem);
+ 
+ /**
+  * ttm_bo_unreserve
 
 
