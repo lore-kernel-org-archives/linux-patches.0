@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439676;
-	b=zinkW4QoUkddqSRLwVisNzNn3PFfFdm3O0JLjcW7CzxE5EH9jPtEvEPUKcHGwQXACTBZ
-	 M3yI//19lQi89OUa8sSI5/qzurJBxFuDY2PMQpL8Bb+Vn/Blq9SLS22BBzNLsR9qgJeG/
-	 FK9ViKQZ1PMLvyg1jcpyWT15r/0cuXgLSJouFh6ESj1oJusHFXB+M54dAZD3jGxj7zfIp
-	 oJ2/ZG8rvEI9XDR7mOLfjinHvHhhS72qvNmN6UAFY0vJLiQo/lX3y2o6Jwf395sZSYzsZ
-	 AhWVS4LWYO76eYXWUePlbQjLsLhu4gZO4Ef7uYTAGLbYWhPKzyqPUM9TPncW+aJ7zuQ==
+	t=1797439679;
+	b=L2uegnyef+irGEyjKoCzQqgQHAUmjeGPQLHSr6IVyBHbnFFPQ+DjvfYIT+jP1SObdBA/
+	 bnxux2WLEzqsh4Dx93wW9UeI5wqpa3CBUh36a/0lj1JwKzfajn04CujsCuJYITXLoGQov
+	 AMyiJj4P+OJiAwpJFcTP8BzF6lIXFVVnIFY740dQNUA0pZiwdSdxZW7603/AO9rDbYvsD
+	 Gpe1ChawUZc9EDoKiZjwt8woKmMOlCe8/gHv9I5hLhUgDeIVdJ3vLouT5VNsB+h0d+29u
+	 cKTeXXCR5VqG8Z4XeW2LuFTsftbS/CALYyAQ68EKRHtV/Vz+xKiqHmtclqFhRJiBhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439679;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TRqfPxd2I8F4C9vCDrVmH+uvH6/3gHJoludDKoZYdP4=;
-	b=gD4tlN7DGVhIFdRWjZLQeme3hhtUne4EJFv+HhVu6l2GTGmFta8j/PHJkIQnOMVVRsLf
-	 Cp9GUjf96Kq6+lgaAJFW8+LNi3ZxuqITMU5SfCMhz3LZBpNZdSN0aeW2RftiqnfLyG6xv
-	 rsxJm6F7odCwF5FMGAmVaGGK49sAYNp0cNAoESlox3BesZfKdCe4Wb9IySqfe5vrGmq2I
-	 m16vsBO0K3NYVd41GJWECpjdXGEPldpTWw49k0QI8U2ofU670Fvwnms7gleE03PxianS7
-	 4mHKTDaHWz3Z1qx3qCwB5brMQ4n/SCoP6aSb4A0/Q/2X9fmETS0ozALcXnSi1WW8+hA==
+	bh=DjfbK+5eaqU0DQLZsfX8/rRQY6ObsK3jfYI1TDT82vY=;
+	b=FLHACBAvb0iZXv18MfmYMZp2CYE475/gwRgtHqAugVY+pUmgPl/RhafilGuMW1sH0daP
+	 EWs8r6P0HFktt9Tf3/JmWzmlc74CyPDZYGOXQB8eiZrSYZhxxVHXW0XIARrWQ8wbPuuvW
+	 24XSpn85nFEAhl1tSRWIwh7EyfnFhqAhXZ+dVbJFq2ZpPKR9EWov1H0B2caLlOsfBcjOW
+	 p6iacxODzmN6MZKW3A6fEplHbMSksNDS/qx+NlK560WbnmSz9QrUdBmymC/mZcgIVt/hy
+	 Y5X+Z0BvNrWO4Qf9mt8EZCoE6dF7eqjAmr7FSfHbGJ6CnRaWHL56udDycT7TZROGAzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXMhDF8z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="10a/SDIV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DC4606A31D;
-	Wed, 16 Dec 2026 16:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797BD606A31D;
+	Wed, 16 Dec 2026 16:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXMhDF8z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18C551F00936;
-	Wed, 16 Dec 2026 16:47:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=10a/SDIV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9F91F00936;
+	Wed, 16 Dec 2026 16:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439676;
-	bh=TRqfPxd2I8F4C9vCDrVmH+uvH6/3gHJoludDKoZYdP4=;
+	s=korg; t=1797439679;
+	bh=DjfbK+5eaqU0DQLZsfX8/rRQY6ObsK3jfYI1TDT82vY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kXMhDF8za9+EEFBKOGMJ6x8ZzQDJgl/jzt3+KtuuUDL34zMwT4VCWb7sr5F7TP0W6
-	 YEfoUafjTQEMEmS07kB8tMiQjxPVlZuzhw+k2Ur4w8ztmx/C4bHvn+r2jWrWM1Ng/k
-	 R4qxdAMFDwXncVjGPq8lDZitVVwgC/s+1VyOurk8=
+	b=10a/SDIVigIkRglbNWPozVX42u2dfxLme+ksNCne3n9/DwXygYmNfazhVq98PyKCw
+	 q/0Nj6AUkKt+rs5xuFxQjOPqnWIbu36nIksk8EgTWeR/kre0sGsi4gsFVJhh+Lur+F
+	 y/ArgBuNI/gEg8yRiaA9tOsyS5zH4FPp1ONM9Hw8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 782/986] mmc: sunxi: Report manual stop errors correctly
-Date: Wed, 16 Dec 2026 15:50:41 +0100
-Message-ID: <20261216145347.662952263@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH 6.18 783/986] mm/damon/stat: avoid 32-bit overflow in idle time milliseconds
+Date: Wed, 16 Dec 2026 15:50:42 +0100
+Message-ID: <20261216145347.686078564@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,51 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jernej Skrabec <jernej.skrabec@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-commit 14dbf08fd8492086f375573dd1340992884ae03c upstream.
+commit c10a3664e3a67186413b5ed1d8e7dd0d70860bb3 upstream.
 
-When a data transfer fails, sunxi_mmc_finalize_request() sets the stop
-command error to -ETIMEDOUT and the threaded interrupt handler sends a
-manual stop command. This has two problems:
+Patch series "mm/damon: three fixes for idle_time overflow and damos_walk()
+hang".
 
-- If the manual stop command succeeds, its response is stored, but the
-  provisional -ETIMEDOUT error is left in place. The request thus
-  completes with a stop command error that didn't happen, and as the
-  block layer only checks the card status in the stop response when
-  the stop command didn't fail, errors reported there are ignored.
-- If the manual stop command fails, -ETIMEDOUT is stored in the
-  response instead of in the error field. The block layer then decodes
-  it as an R1 card status with random error bits set.
+Avoid 32-bit overflow of idle time calculation in DAMON_STAT, via
+patch 1 from David Carlier.  Fix a damos_walk() hang that can happen
+under certain watermarks setup and a watermarks commit internal state
+overwrite issue, via patches 2 and 3 from Yifan Feng.
 
-Store the error of a failed stop command in the error field, and clear
-the provisional error when the manual stop command succeeds.
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
 
-Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+
+This patch (of 3):
+
+On 32-bit, the region idle time in microseconds is computed in a long
+before the division to milliseconds. It wraps once a region has been
+idle for about 36 minutes regardless of the intervals, so the cold end
+of memory_idle_ms_percentiles reports wrong values with flipped signs.
+
+Do the multiplication in 64 bits and divide with div_s64() so the sign
+of recently accessed regions is kept.
+
+Link: https://lore.kernel.org/20261123150049.81317-1-sj@kernel.org
+Link: https://patch.msgid.link/20261123150049.81317-2-sj@kernel.org
+Fixes: e5d2585d9e85 ("mm/damon/stat: calculate and expose idle time percentiles")
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Aveline Noir <jm5905938@gmail.com>
+Cc: Yifan Feng <evanfengff@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/mmc/host/sunxi-mmc.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/mmc/host/sunxi-mmc.c
-+++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -471,10 +471,12 @@ static void sunxi_mmc_send_manual_stop(s
- 	if (!(ri & SDXC_COMMAND_DONE) || (ri & SDXC_INTERRUPT_ERROR_BIT)) {
- 		dev_err(mmc_dev(host->mmc), "send stop command failed\n");
- 		if (req->stop)
--			req->stop->resp[0] = -ETIMEDOUT;
-+			req->stop->error = -ETIMEDOUT;
- 	} else {
--		if (req->stop)
-+		if (req->stop) {
- 			req->stop->resp[0] = mmc_readl(host, REG_RESP0);
-+			req->stop->error = 0;
-+		}
+ mm/damon/stat.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+---
+ mm/damon/stat.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/mm/damon/stat.c
++++ b/mm/damon/stat.c
+@@ -129,8 +129,8 @@ static void damon_stat_set_idletime_perc
+ 		accounted_bytes += region->ar.end - region->ar.start;
+ 		while (next_percentile <= accounted_bytes * 100 / total_sz)
+ 			memory_idle_ms_percentiles[next_percentile++] =
+-				damon_stat_idletime(region) *
+-				(long)c->attrs.aggr_interval / USEC_PER_MSEC;
++				div_s64((s64)damon_stat_idletime(region) *
++				c->attrs.aggr_interval, USEC_PER_MSEC);
  	}
- 
- 	mmc_writel(host, REG_RINTR, 0xffff);
+ 	kfree(sorted_regions);
+ }
 
 
