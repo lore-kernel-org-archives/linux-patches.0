@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442677;
-	b=HzVGyceovefhqpCwDEBs14V25vTNDf9rlFCJ81nMn+BbZsxFdm61uJchNLGscEtp1W9Q
-	 KxtmKQRZWpi5DMpIL1TaNHl24Rp1QuhYzUh/kyKmxlam0kYV4UEGAqsiwaWwYPIG/Yn1F
-	 SYpGo8E4QCbuFqV/+5IwmEArx0sKhB5C/L99Y5PtczTaAk3bwp8OXTWTN6uGJ1NtSrdxH
-	 pH+Qlxe3Wd2p8hKDKY6ERGRwTAJQVAqLzchNZAVE8j2lubBmMC51l5HiHsvqtldIiRel/
-	 fUBBPMglNIoeYnRYATYgEMA5+Q3knYrST/UaCuzWWUb3opVtQj2vIS2+yA5xnX2i6Aw==
+	t=1797442679;
+	b=H21nrIOAZu/sx+qPvbNUm/91pKt0OCkwEmvYET9OqIt5laoKnvFTdP8M44GIbq4lxnCb
+	 Ernd40M0uGUXeMKam7+mUqAQF3Cbln1agi+g7EGSqFrBvKEfKFSKfHfoXsucc3mf3wI5W
+	 CezwZQ0s9HEBxsO6WRLbWoOEXbWKLbyWel6+oW6OrMbR2B1j0PoSWNLSu9DQxnIL85jMS
+	 txoOu8BSqZeNkVQLszOcLDBt2n9+nxu8RSP90RMXK44pg/N6l+3+lgb4cdgnpoTuSYBR0
+	 hpvY+QuJS9NUt23JMAz6Rp+fz230XLpemmFu1oHAprpVBm6VZwWIE6ruv+g11G4h4Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442679;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZMtcWFOX6hRnfZHXYsgdWlUIiEGEx9GibAwaScQP728=;
-	b=bEkp/y2ACWx4CtObZebHucA0k2J/PasQIAOrKz4uoCp5vPyvmmZcvigWs9M2tVqt2+NC
-	 MTfrI41UUiF99duv12DzzmJO15rTAOpDlvuKxuGGJVk5pfiSmqQsuBvLQo95WMakqcYQy
-	 WJcgcjhTk17wfwNfL8v+TddXqZ0iLotTzA8Xgpu0YBxT32BbRWHaMmgM7CFp8pZiF4Qzv
-	 Q4DY0rNmp2hxYZDYh0PWPS7A4irkyZ9AnAth09TBSFAm95CjrvEvx2Y70hfA/VzoMMMU6
-	 9flTeRBhmdFkYeqjujtrmq2iqQET92xQv70JsURQp8yh1RLvZG76dVywDsc9Yd2TmOQ==
+	bh=tQO2mublH2/cevUD89opfwVhaSHtkf1pyAUFd9Zg0XU=;
+	b=P7ux51Uit5LTr/XT1v1FIfh1qlEbjxiyNSl7Mtiqw8IVm5tTiqousPj99NwqzB08rsTv
+	 Qpwwe19wTUJxiSt7syUKRNg1kaTmAH6kpbKK8bgd/V2Ptwo+Ozne20m2sKTxWFTGQ34TF
+	 XTAhL//7AHR9D6+TzJ0zxMFw0K8LReDoh7yf6KoMkwGFX1riI2zeluG2u9QBT2jm7Z4J5
+	 tlFtZmRTL3tXwmmn/t9GM3nYgnbcb3+WFahMur8X+e/N6Eoc2g4MJ76NlkyiW7B0b+cgP
+	 vXnoerE51VD1JV5xpsZbAZvO4eiGQ+67yFahIBm+9OqYSZYsevI7rLBiSWs2ckL5pmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HwIwPc5d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFyq+NUH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3343D606A320;
-	Wed, 16 Dec 2026 17:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D82606A320;
+	Wed, 16 Dec 2026 17:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HwIwPc5d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CA131F00936;
-	Wed, 16 Dec 2026 17:37:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFyq+NUH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2E21F00936;
+	Wed, 16 Dec 2026 17:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442676;
-	bh=ZMtcWFOX6hRnfZHXYsgdWlUIiEGEx9GibAwaScQP728=;
+	s=korg; t=1797442679;
+	bh=tQO2mublH2/cevUD89opfwVhaSHtkf1pyAUFd9Zg0XU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HwIwPc5dHnpmVpQa4E3kuvCCaF160cG0hxwyeU0jbAwX+A61b/8/RryNKdTcKAxsX
-	 IVggrnJ/JhTnpxQEmjRewutnpD8pT7qKoURDoljkGc9MBraun+KLHvaWiHNU8PtYx8
-	 eCHjsmvuZhGK3BR6EZDbZl++zWWHAocWjWeLezOU=
+	b=eFyq+NUHEQaNePbdAqKznJmRGDmL23xHmwX+sDWk+VVCivsTrmOgMnm64tjym4rJL
+	 B/IIYKR3BFqcefba3ocK2LLAVkQNltn91u8nsiSfbKhZoIbyPWww9WhDjQJjF0BU+Y
+	 aynNUJ9a8cHQqFsQNMPmGjB6tqcZbAZXK4gar3Cs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Liyin Zhang <liyin.zhang.cn@windriver.com>,
-	Srikanth Boyapally <srikanth.boyapally@amd.com>,
-	Mark Brown <broonie@kernel.org>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 083/631] spi: spi-zynqmp-gqspi: Initialize padding in partial TX FIFO words
-Date: Wed, 16 Dec 2026 15:44:19 +0100
-Message-ID: <20261216145256.265254701@linuxfoundation.org>
+Subject: [PATCH 6.6 074/631] Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
+Date: Wed, 16 Dec 2026 15:44:10 +0100
+Message-ID: <20261216145256.019220247@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,47 +68,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Liyin Zhang <liyin.zhang.cn@windriver.com>
+From: ZhaoJinming <zhaojinming@uniontech.com>
 
-[ Upstream commit f1fcf7e295c6355ea54f186272ca113a7b14a7d3 ]
+[ Upstream commit 21139b3ac62ab1599d22e5b33cf571f9ea4193cf ]
 
-The TX FIFO takes 32-bit writes. When fewer than four bytes remain,
-zynqmp_qspi_filltxfifo() copies only those bytes into the last word.
-The remaining bytes can contain stale data from a previous iteration
-or be uninitialized if this is the first word.
+hci_uart_unregister_device() frees the HCI device (hci_free_dev)
+before cancelling write_work via cancel_work_sync(). If write_work
+is executing concurrently on another CPU, it can access hu->hdev
+and write to hdev->stat after the memory has been freed.
 
-Initialize the partial word to 0xff before copying the payload. Add
-the remaining byte count to count before clearing bytes_to_transfer,
-so the final bytes are included in the accounting.
+Additionally, HCI_UART_PROTO_READY is not cleared until after
+cancel_work_sync, so the write_wakeup serdev callback can still
+schedule write_work via hci_uart_tx_wakeup() even after
+hci_free_dev has freed the device.
 
-Fixes: 2530b3df4326 ("spi: spi-zynqmp-gqspi: Resolved slab-out-of-bounds bug")
-Signed-off-by: Liyin Zhang <liyin.zhang.cn@windriver.com>
-Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
-Link: https://patch.msgid.link/20261125-zynqmp_padding-v1-1-bc0f925fb898@amd.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fix this by mirroring the same ordering used in the tty/ldisc path
+(hci_uart_tty_close, hci_ldisc.c:565-593):
+1. Save the PROTO_READY state and clear it under the write lock so
+   a concurrent hci_uart_tx_wakeup() cannot re-schedule write_work
+2. Cancel write_work (no new work can be scheduled and no work is
+   in flight)
+3. Unregister the HCI device
+4. Close the protocol (may access hu->hdev and the serdev device)
+5. Close the serdev port (safe now that write_work is quiesced and
+   protocol is done)
+6. Free the HCI device
+
+Also free any partially transmitted frame (hu->tx_skb) left over by
+write_work once the transmit path is quiesced, since hci_uart_close()
+would skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
+
+Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-zynqmp-gqspi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_serdev.c | 46 +++++++++++++++++++++++++++++-----
+ 1 file changed, 40 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/spi/spi-zynqmp-gqspi.c b/drivers/spi/spi-zynqmp-gqspi.c
-index 635ff4506b96f..2c7f08e631970 100644
---- a/drivers/spi/spi-zynqmp-gqspi.c
-+++ b/drivers/spi/spi-zynqmp-gqspi.c
-@@ -623,11 +623,12 @@ static void zynqmp_qspi_filltxfifo(struct zynqmp_qspi *xqspi, int size)
- 			xqspi->bytes_to_transfer -= 4;
- 			count += 4;
- 		} else {
-+			intermediate = 0xFFFFFFFF;
- 			memcpy(&intermediate, xqspi->txbuf,
- 			       xqspi->bytes_to_transfer);
- 			xqspi->txbuf += xqspi->bytes_to_transfer;
--			xqspi->bytes_to_transfer = 0;
- 			count += xqspi->bytes_to_transfer;
-+			xqspi->bytes_to_transfer = 0;
- 		}
- 		zynqmp_gqspi_write(xqspi, GQSPI_TXD_OFST, intermediate);
- 	}
+diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
+index 753343ca84895..33ccf87623ea9 100644
+--- a/drivers/bluetooth/hci_serdev.c
++++ b/drivers/bluetooth/hci_serdev.c
+@@ -395,20 +395,54 @@ EXPORT_SYMBOL_GPL(hci_uart_register_device_priv);
+ void hci_uart_unregister_device(struct hci_uart *hu)
+ {
+ 	struct hci_dev *hdev = hu->hdev;
++	bool proto_ready;
+ 
++	/* Wait for init_ready to finish to prevent registration races */
+ 	cancel_work_sync(&hu->init_ready);
+-	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
+-		hci_unregister_dev(hdev);
+-	hci_free_dev(hdev);
+ 
++	proto_ready = test_bit(HCI_UART_PROTO_READY, &hu->flags);
++	if (proto_ready) {
++		/* Clear HCI_UART_PROTO_READY under the write lock so a
++		 * concurrent hci_uart_tx_wakeup() cannot re-schedule
++		 * write_work via the write_wakeup callback once the device
++		 * is torn down.
++		 */
++		percpu_down_write(&hu->proto_lock);
++		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
++		percpu_up_write(&hu->proto_lock);
++	}
++
++	/* Unconditionally cancel write_work AFTER clearing PROTO_READY.
++	 * This ensures that concurrent protocol timers cannot requeue
++	 * write_work, permanently preventing double-free races and UAFs,
++	 * and guarantees no write_work is in flight before the serdev
++	 * device is closed.
++	 */
+ 	cancel_work_sync(&hu->write_work);
+ 
++	/* Free any partially transmitted frame left over by write_work now
++	 * that the transmit path is fully quiesced. hci_uart_close() would
++	 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
++	 */
++	if (hu->tx_skb) {
++		kfree_skb(hu->tx_skb);
++		hu->tx_skb = NULL;
++	}
++
++	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
++		hci_unregister_dev(hdev);
++
++	/* Close the protocol before freeing hdev (intrinsically purges queues).
++	 * Some protocol close handlers (e.g. qca_close) may still access the
++	 * serdev device, so keep the serdev port open until this completes.
++	 */
+ 	hu->proto->close(hu);
+ 
+-	if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
+-		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
++	if (proto_ready)
+ 		serdev_device_close(hu->serdev);
+-	}
++
++	hci_free_dev(hdev);
++
+ 	percpu_free_rwsem(&hu->proto_lock);
+ }
+ EXPORT_SYMBOL_GPL(hci_uart_unregister_device);
 -- 
 2.53.0
 
