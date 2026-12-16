@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445590;
-	b=Et07PDwg/p0CheLFc5/7P8Ko3sSKYMLPZTP1nSV0mtjW58qOWttNzjJHRAsBkVH2Udd2
-	 UIORI1obIEKIl90RlaYbst5Fs5pECyXypxyjDsUhtse3djrzoA366nzLgLtc+1W7wDs5v
-	 J+4Uk0tRFaVatvIO6KETFA9nyJOcvIjiingsm61/meOtjT3th+SjPhYRc2PwLH3Dj/deu
-	 8UiJypoV6JARxH0xmx7FcTiIrjNGjj5y1mMAZujT3kUTRDoPCskIPHc+SYLA3e+cTHc1v
-	 eGQEypEzxVUz+pcBYUv3+gadykarONxd4prsDh8cOlvpVYG52v7h2XpMRlEX8ieyRlg==
+	t=1797445594;
+	b=KB/DlZf8S1TvqCQtXhHhk8LGVGr+mBPJc11HhjUS7DvrCK3uxxTziEqyp2yOYqGcRjfG
+	 XZfsLj+0DMNcCa0v/qK8Ej1pyeJpjESGVYLk3os2N04cuR+6JKphD1t0C+yqWWB4/PR27
+	 HW40IJVzxNDFzyD0ymO2I9IbR1ET59xYK/MszIkZ9qwC2nTgZUTqo+3zbIRqUM2DPEpE6
+	 wrlNGRBN2C0pA/WVPCd6U1IrWVtRPu7aMVVXXl65oMytsPgZL43RMxSU4ZUuQUmtBowYo
+	 Pvm+YtQLr25pyxY/Pj6Sq0gO5hviMvwE0I+eXXQVfxLzlVFhcWibP42q+FgLe7z3r7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bpKUAp6mBaL4op3P9F2E96VggDFGKWALFNKa5M1e6cY=;
-	b=d3gcMeBL58jA6Aa2S3lfDDHCekAin4fcSNAcKYEc9QxQEbZdRHzqJt/6ENPvVHRBcc0x
-	 GPVL4IqTPSXOGzuk0vC0pPRq/fMQK5wtaOfKvYKmFGBJFheCOKgvu3lPQP2O4r1LEhwUA
-	 uy3ECLCw5IqUOpIUXSk06dkSG8whSFTnM09mr74WHFciLS3JuOVp7wotNmp7EmMRChBTq
-	 6PH3Oi1aGutH+3Lf8OEUdBuA+OLsrU91JZX8mU1lIiNiUYlS0qy5+W3iH5Bx72Ldq0Cqv
-	 Ct6Awe2pmoGR48nGi6tH5XhW2jnr9mWEhD4jcL7DuknMMTM6CfxGBLudqScHn4gKETA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FCM5WW2e6mWmPeAkCUmt2mJKjdQ4NFAYLAXrkU+KVdI=;
+	b=ZxV3ye+b79qaopOw8iPUut0/n0vpVe7Q06V5o+CbABRa9P1jTRym1/A71wRNwNyX4N4A
+	 ScBnkj+xMSzO6CtfY6qLpJFOZMVargo8bbWpkgvKwWa8uYX2MC0xOlc3PXwrZAveShjFW
+	 u02VeLBm+tzf9DPTf32r9unngWX1K07byV05hOZbFJAFA5wEmj3XkE7ON/XShoVUc36Q6
+	 PAYw1X1FwYzbJ6/Ya6LYPHf4fNRlt96Lt1U+3yO9uFZJN+QpQ+1f1hQUGG0Vj1haMT0p6
+	 egjJ7MC1qd68DtLDTYRnMHS7j00yC4522qf9I2t/MNuCi7vZloBpT8help9uMGOS9rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o41j969K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DQAumPP7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED7A606A31D;
-	Wed, 16 Dec 2026 18:26:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B075C606A333;
+	Wed, 16 Dec 2026 18:26:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o41j969K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3084D1F00936;
-	Wed, 16 Dec 2026 18:26:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DQAumPP7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73661F01565;
+	Wed, 16 Dec 2026 18:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445590;
-	bh=bpKUAp6mBaL4op3P9F2E96VggDFGKWALFNKa5M1e6cY=;
+	s=korg; t=1797445594;
+	bh=FCM5WW2e6mWmPeAkCUmt2mJKjdQ4NFAYLAXrkU+KVdI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o41j969KharjVdXN9AUW+aQfbFFKacd3qZWLX46jTJmvi5FSpAMkW+35L2STA3mkf
-	 suOdOKVvBE4EHBHIZnQsMA22GpUhx1H00WRh6eurSVXc7GVLuWgegYpitokfR2+fK1
-	 rJyDYjQBhzDXtvtCYaP2DKYYd5I/3pbixaV7ybLg=
+	b=DQAumPP7v8aujRwFrDJBn2F+xRLCe8OA3p7ygSY6zeoNjarQYo0Hv3M61X+4UT4OO
+	 S+HhdVIE3sth5nW6YIX4XsSQNuoqx8Y9DQU7LJ7BsG/7nYdXKII/RaedpPEoeo5Cfh
+	 ujnOjw8X94xg+kJgZTO3uHtD7rU2LnYKI19dYOks=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhang Jiao <zhangjiao2@cmss.chinamobile.com>,
+	John David Anglin <dave.anglin@bell.net>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.1 515/540] parisc: fix incorrect resource flags assignment in eisa_probe()
-Date: Wed, 16 Dec 2026 15:52:52 +0100
-Message-ID: <20261216145300.429065441@linuxfoundation.org>
+Subject: [PATCH 6.1 516/540] parisc: uaccess: Avoid double evaluation of ptr in __get_user()
+Date: Wed, 16 Dec 2026 15:52:53 +0100
+Message-ID: <20261216145300.455262462@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -61,46 +61,62 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
+From: John David Anglin <dave.anglin@bell.net>
 
-commit 53648eb53ec5b2f0de93119a3204b0449d9abcfe upstream.
+commit f2bec61d798b56168af6d1ffdeec6eee7abcf181 upstream.
 
-The eisa_probe() function has a copy-paste error on line 318 where
-lmmio_space.flags is incorrectly set to IORESOURCE_IO instead of
-io_space.flags. This results in:
+In __get_user(val, ptr), the pointer argument `ptr` is passed directly to
+both __get_user_internal() and __probe_user_internal(). When callers pass
+an expression with side effects (such as a post-increment), `ptr` is
+evaluated twice: once during the load and a second time during the
+subsequent `proberi` check.
 
-1. lmmio_space.flags being overwritten from the correct
-   IORESOURCE_MEM to IORESOURCE_IO.
-2. io_space.flags remaining uninitialized (0), causing the
-   request_resource(&ioport_resource, ...) call to operate on an
-   io_space resource with incorrect flags.
+This causes callers such as compat_get_bitmap()—which invokes
+`unsafe_get_user(l1, umask++, Efault)` inside its loop when copying
+bitmaps larger than 32 bits—to advance the source pointer by two words
+per read and skip every other word. On 64-bit parisc kernels running a
+32-bit userspace, this breaks select()/pselect6() whenever any monitored
+file descriptor is >= 32, causing pselect6() to poll an empty fd_set and
+hang until timeout (manifesting as cascading DejaGnu timeouts in the GCC
+testsuite when Expect spawn_ids are not immediately closed).
 
-Fix by assigning IORESOURCE_IO to the correct io_space.flags field.
+Additionally, probing the incremented pointer can spuriously fail with
+-EFAULT if the original read occurred at the end of a mapped page.
 
-Signed-off-by: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
-Cc: stable@vger.kernel.org
+Cache `ptr` in a local `__ptr` variable in __get_user(), matching how
+__put_user() is already implemented.
+
+Fixes: 89f686a0fb6e ("parisc: Revise __get_user() to probe user read access")
+Cc: stable@vger.kernel.org # v5.12+
+Signed-off-by: John David Anglin <dave.anglin@bell.net>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/parisc/eisa.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/parisc/include/asm/uaccess.h |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/parisc/eisa.c
-+++ b/drivers/parisc/eisa.c
-@@ -315,7 +315,7 @@ static int __init eisa_probe(struct pari
- 	eisa_dev.hba.io_space.name = "EISA";
- 	eisa_dev.hba.io_space.start = 0;
- 	eisa_dev.hba.io_space.end = 0xffff;
--	eisa_dev.hba.lmmio_space.flags = IORESOURCE_IO;
-+	eisa_dev.hba.io_space.flags = IORESOURCE_IO;
- 	result = request_resource(&ioport_resource, &eisa_dev.hba.io_space);
- 	if (result < 0) {
- 		printk(KERN_ERR "EISA: failed to claim EISA Bus port space!\n");
+--- a/arch/parisc/include/asm/uaccess.h
++++ b/arch/parisc/include/asm/uaccess.h
+@@ -55,10 +55,11 @@
+ #define __get_user(val, ptr)					\
+ ({								\
+ 	register long __gu_err;					\
++	__typeof__(&*(ptr)) __ptr = (ptr);			\
+ 								\
+-	__gu_err = __get_user_internal(SR_USER, val, ptr);	\
++	__gu_err = __get_user_internal(SR_USER, val, __ptr);	\
+ 	if (likely(!__gu_err))					\
+-		__probe_user_internal(SR_USER, __gu_err, ptr);	\
++		__probe_user_internal(SR_USER, __gu_err, __ptr);\
+ 	__gu_err;						\
+ })
+ 
 
 
