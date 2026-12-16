@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439584;
-	b=0AYX1tBdwdgYIVJ1ty9Xq6vcwLGhXg0utb+NG0TqSSrzAViGDCkrdAkL8sJqnS1JrDWa
-	 G0qebRYz/4irdhKhGO52JU90eWoFLmJ5FafsiaEkKYowgpELaxNaSkAo65lnhETYrNlAE
-	 wesHWhEnqbkxCMrBNP+Ne4XchuUCM39cBAWELQdNcCfR2bwTdLAytdSguHY3xb9uErLKE
-	 tvADe35oy5Ym2DjwDzvtCT4sG2XXOMCrRmkH4Bnsu3m1FDT9Ia+w0rsSEw43Cct2YVbq0
-	 wViqQVh/Lu051rsYRlCKXeU+YzFf6ffO4qsRAQitAw0j4IAjqQ1+heDPQYbDzp2LhwA==
+	t=1797439587;
+	b=Jy7B2EaFzUsufuhtb4KKFpsrAEfplsqb8uzOTbtyta7LVXMdPmXzO3Cjg3SGF1fbWjEI
+	 /UrEzFrxoG926Qb64PO7WGNlT3TVmcED6C37zusWQJEL5GSF5htA6u+hYFrx1x9RyFKEU
+	 7ur30H2S05AQJZcOjX/eQJdUk29H4jECIB9t7Bt+IYjFanRXOouAbsZTMYzwFVnvTIWnh
+	 FxAMmcXRK/KFSeGPhJAK1dRktqGEqvyzVlT7ELHfdRbrzXcjemcjWwisJCMKy+aef6sSb
+	 1iz+RB/YfnxsqgH+jkf43AEPM/4Atf5LyJ5tFz9URIzMv45mOECS04S8W8q/3O0yBew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439587;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fB8+17hONTb1n939wvtLaZ+5ROgtT0O6BpsF8kVnNFE=;
-	b=y5Svc9EH72MQEOQv07NfBtLH39E/e/cNr6csVm4YskJ9zWM643hKQ187DPH3mNwWu/pn
-	 8C+aS1xd3yevW7OUjnolku9OYW4oBMkNm955KkmocDDvT6ssHv8eGf4kRuBggcr2dHX34
-	 heVSi7Aid28HpZNA9TcdD/flX8xugsHCDW5z7V4xgqE/pQLjNqfgbBjJz94fBEbEhLbDs
-	 64DAfXFD4kcTOyvIul8/h11OdrD9SzNs2xKe/lz9JVvYACRonsxb8WVXvn8VLqsJx2fxl
-	 nJsILKPtdOV2n6nKi9C3NCJv9/2v3wX2AgBBzIQGQT1raFJia8Ecp2OJxso6P5iA7Yw==
+	bh=zr2XozAf3ONnAcHKndVIqsBIP/hBle9HvEnF7/IbhnE=;
+	b=XdenhzaEpvGboemDmmVARGrx8YuLHtyf2CoraveZjxZHuQl1yG4KKk3FGchclAnyVgoZ
+	 NCDxo+gX7FTzyObuBl6mcRXOcFxMGJHoLWX6JLdjOnSPGPYFhf4aoZ3L2SuSx45iaARYx
+	 JfQDqMOUwT+KtKQ3aU/CtgrbQ5fY4kX1tCEZBiN4pYW37Q9seuF/nPSqS/KSDzr8KFSTU
+	 JRJRx/nLrSZbokdPvkAgi451Z2kxmgOrivaYDwZmzjSPi2m4ivT4NsgmqG2EFISug+6Vn
+	 3eMthGy4epd0+xK4WPpaMz1S9mrb4V7nALZ9o8SrWpGlUdgWUwb53vlIhEP0bDhjqZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nzQ+UzQ/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hhCw8247;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56BC606A31D;
-	Wed, 16 Dec 2026 16:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFB7606A31D;
+	Wed, 16 Dec 2026 16:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nzQ+UzQ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A031F00936;
-	Wed, 16 Dec 2026 16:46:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hhCw8247
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D832B1F00936;
+	Wed, 16 Dec 2026 16:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439584;
-	bh=fB8+17hONTb1n939wvtLaZ+5ROgtT0O6BpsF8kVnNFE=;
+	s=korg; t=1797439587;
+	bh=zr2XozAf3ONnAcHKndVIqsBIP/hBle9HvEnF7/IbhnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nzQ+UzQ/T8FgAcsxgzVog00mfjevTJYoOGgTDqUDowfXj/QWh8GPIwB8jJfPB7wPX
-	 XGj1WXthOPBoPYujqFj3K7OzY0tsArU8/cBEY1Nq1vPFcR5aM5xSfQXG5bU1EGqcRb
-	 Wi7yReYPFMeOLQc8gRVYMj04EtCMxQLYrBxiAV2w=
+	b=hhCw8247uWKSDj3lZJ/dGVJvVbCHrA/4gsBR1iw2osaxFXXr54Izh8/UO29zJFlpf
+	 bUwSPvrnS5dQh8EgDyuqB6SUguIBoecRSyqonHFqDdXFlB0tf7pfEwBWzRyZM9KjPz
+	 EqojH8CLwmTwazIveeEu5kt6FmnnXVUFnXeK2tNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guo Zihao <guozh23@xiaopeng.com>,
+	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.18 748/986] Input: xen-kbdfront - bound the backend-supplied keycode
-Date: Wed, 16 Dec 2026 15:50:07 +0100
-Message-ID: <20261216145346.842630984@linuxfoundation.org>
+Subject: [PATCH 6.18 749/986] Input: xen-kbdfront - check info->ptr and info->kbd before dereferencing
+Date: Wed, 16 Dec 2026 15:50:08 +0100
+Message-ID: <20261216145346.866463994@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,83 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guo Zihao <guozh23@xiaopeng.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 141bafd1ff19e080676accff7ece4ca8e91017b6 upstream.
+commit 19ac3e9cc71193de1036320cb2f6daaeb2feb905 upstream.
 
-Keycodes arrive from the shared ring the backend writes:
+When XenStore disables either the pointer or keyboard device,
+xenkbd_probe() leaves info->ptr or info->kbd as NULL.
+xenkbd_handle_key_event() dereferences info->ptr->keybit and
+info->kbd->keybit before checking whether those pointers are valid,
+causing a NULL pointer dereference in interrupt context on key events.
 
-	if (test_bit(key->keycode, info->ptr->keybit)) {
-		dev = info->ptr;
-	} else if (test_bit(key->keycode, info->kbd->keybit)) {
-		...
-	} else {
-		pr_warn("unhandled keycode 0x%x\n", key->keycode);
-		return;
-	}
+Check info->ptr and info->kbd before testing their keybit masks and
+remove the unreachable NULL check below.
 
-The keycode is a plain u32 from the ring page, while the keybit
-bitmaps it is tested against are sized for the KEY_CNT keycode bits
-declared to the input core. A backend that sends a keycode at or
-above KEY_CNT makes test_bit() read past the bitmap to decide which
-device gets the event, and no keycode at or above KEY_MAX is a valid
-EV_KEY code in the first place.
-
-Since the event sits in memory the backend keeps writing access to,
-the keycode must also be fetched exactly once: re-reading key->keycode
-after the bounds check would let a concurrent backend write feed an
-unchecked value to test_bit() and input_event(). Snapshot the keycode
-into a local variable with READ_ONCE() before validating it, and use
-the snapshot (as well as the already snapshotted pressed value)
-throughout.
-
-Ignore keycodes the bitmaps cannot hold.
-
-Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and pointer driver")
+Fixes: 3ef8a2eeb6dc ("Input: xen-kbdfront - allow better run-time configuration")
+Closes: https://sashiko.dev/#/bug/linux-9e0f9c2c-45ab-4045-80b4-47629154e917
 Cc: stable@vger.kernel.org
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-Link: https://patch.msgid.link/20261106020217.48481-1-guozh23@xiaopeng.com
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261127201050.3532488-7-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/misc/xen-kbdfront.c |   16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/input/misc/xen-kbdfront.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 --- a/drivers/input/misc/xen-kbdfront.c
 +++ b/drivers/input/misc/xen-kbdfront.c
-@@ -91,22 +91,28 @@ static void xenkbd_handle_key_event(stru
- {
- 	struct input_dev *dev;
- 	int value = key->pressed;
-+	u32 keycode = READ_ONCE(key->keycode);
- 
--	if (test_bit(key->keycode, info->ptr->keybit)) {
-+	if (keycode >= KEY_MAX) {
-+		pr_warn("unhandled keycode 0x%x\n", keycode);
-+		return;
-+	}
-+
-+	if (test_bit(keycode, info->ptr->keybit)) {
- 		dev = info->ptr;
--	} else if (test_bit(key->keycode, info->kbd->keybit)) {
-+	} else if (test_bit(keycode, info->kbd->keybit)) {
- 		dev = info->kbd;
--		if (key->pressed && test_bit(key->keycode, info->kbd->key))
-+		if (value && test_bit(keycode, info->kbd->key))
- 			value = 2; /* Mark as autorepeat */
- 	} else {
--		pr_warn("unhandled keycode 0x%x\n", key->keycode);
-+		pr_warn("unhandled keycode 0x%x\n", keycode);
+@@ -98,9 +98,9 @@ static void xenkbd_handle_key_event(stru
  		return;
  	}
  
- 	if (unlikely(!dev))
+-	if (test_bit(keycode, info->ptr->keybit)) {
++	if (info->ptr && test_bit(keycode, info->ptr->keybit)) {
+ 		dev = info->ptr;
+-	} else if (test_bit(keycode, info->kbd->keybit)) {
++	} else if (info->kbd && test_bit(keycode, info->kbd->keybit)) {
+ 		dev = info->kbd;
+ 		if (value && test_bit(keycode, info->kbd->key))
+ 			value = 2; /* Mark as autorepeat */
+@@ -109,9 +109,6 @@ static void xenkbd_handle_key_event(stru
  		return;
+ 	}
  
--	input_event(dev, EV_KEY, key->keycode, value);
-+	input_event(dev, EV_KEY, keycode, value);
+-	if (unlikely(!dev))
+-		return;
+-
+ 	input_event(dev, EV_KEY, keycode, value);
  	input_sync(dev);
  }
- 
 
 
