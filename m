@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443188;
-	b=jTHxV/vENFSj16nk8pMS5ZCBaYpL5d8JCtlmJTs/WsOT3NsRB0WO5qLtyJkGsG3Hpdru
-	 RYoi9pFc8zVmWmVHyWuHd909R7wk593mCWKlGKcu3ugKCnQWB648Mpmnic6V2PaKK17Jo
-	 F3b5goecz5o+ysBmEK1NnhwYpb12D8C1+bhpTwJMJWQZ19zXZUtYkUMRCdAFK3z2rjSC8
-	 vZfANetxIyU6c2lad/bUDEVL2M4LXac2svS/jd8c9wfA6Buza0UhLMKzSgan2tmAyKh26
-	 TO7IUxt6H92MJP7pWkJalkCNE1vHxwZfH3h9ch7A+6bWuoheDbo6/JvNC70Gdp2CH3Q==
+	t=1797443191;
+	b=fXg9QV2F4B544fMx4aTbm0sn6AMFGvaswgocXls2MTietSyDAK8BbpIrU6q1I3jrzwUy
+	 zl2QJQ7S2p4blPtQVQDV4SQ+oKjvd/5G7dIqvdpW5SWzRRUhwepreBCaBYlLJpnF7It/Z
+	 BKMjliDIAyV5iqco2xqrYk3/Mxxn3DHZgK/uhV8K73dYOHHEkCcg0xdq9WjuVnyhlmhzd
+	 pSX6Mvwt23IhuD8Uv85u+8dulAP979JvOoYzfjxwjaSAfPvVODjHS82SBAcLWacqMPhYs
+	 mwOPU6RRPgGrQ9WZHwoK6aIkbun2AcEAcu0yWaxVshzpYbwb8YnsatFjdW/Vf6M7NKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443191;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=enWpXRIo5vRChLXLlXvqDNbo/hNBvOZ0iYsJkxMdNlI=;
-	b=enFCx47AUFIqtONdKC3Aw93cRZHFzVIs4CxEIu9o6r2V/qMCQbla+kbNKWClkTEVcZja
-	 C29Y14tnAXqpn+8aMt8Pq7gQU7Pfs8/Jk8Jea6dJehTLxbQDipSGoDwj/2ylgl6JWzcaK
-	 QcDpbLQRamLG5mZ9dlZGCXMMCKs5K7vapFo8XEfOmqmY/w8NRPorM4OarfhVzim9VUvf9
-	 Lqdlg+fNogP2J5DUrLPQ41/eBGB50hfw2wmUsaBYdAA5ikOMRt994xY1FdMQHYjyC8OZF
-	 ujQpsHVOVvjQ4JgpGMNNXolEAjosNmKqcQhCfmF7Ps8euiewF1zQnfbWoySDP5HnSkA==
+	bh=lN5yYnwntsaaMfmFZUrP3tqPQ3zs4k1VgMqXR7RaF+g=;
+	b=bfPGLnld/fhpAdp9o7CXlLsklfHj2b3Le7zzEkU7mIOhGdZpXvqUt9rby4PBK4vFpWht
+	 v8Qf0ZhLg7FhRY3xX//titQxtzmImsdNPQhxekFycnCeLdfButOqpxSl10wFlIeWK8d01
+	 MSWo4XEh0XDKNy8kC/xyjy9v7TD6FipfWXqBr1mEolNa/OehGV1XYNq7mSNjoJmxuczVT
+	 DSfrWNvzEZvgQSMLFRCkUtAF1lKn+xWq8PvkvhxgPwq9ZMRuRMr+CKUjpHu6OHrG/6F7H
+	 tHLoaTW1v7Tdtw9uCpJpF7vEwNrzfoVPNTz70ZAdVMOWMUHNWNInLNztVeYFQgAUX4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDJt5KDG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2E3h5qvI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580A1606A31D;
-	Wed, 16 Dec 2026 17:46:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50993606A31D;
+	Wed, 16 Dec 2026 17:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mDJt5KDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FDA1F00936;
-	Wed, 16 Dec 2026 17:46:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2E3h5qvI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 988841F00936;
+	Wed, 16 Dec 2026 17:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443188;
-	bh=enWpXRIo5vRChLXLlXvqDNbo/hNBvOZ0iYsJkxMdNlI=;
+	s=korg; t=1797443191;
+	bh=lN5yYnwntsaaMfmFZUrP3tqPQ3zs4k1VgMqXR7RaF+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mDJt5KDG2YjIjYDFLWSZk41ZbpvoPp/GvnChnJjEVpdpcSp+bxzwCdqIbPfj0fUMD
-	 mB/cY1a25o8Q1zD4A/t/1vybhVsZbiLrR1YepToUgaM8+fyiydJY8e6HWoqng4QXPM
-	 TS28C8N6e/VlaArHa1tV8VAwjABx3nN54JBoLf3Y=
+	b=2E3h5qvILB6jcJV4D3usydenwKX34uJ/aGEFOCdkaDivj4+nGw4XXZRRs2NN/AgKO
+	 sHn+OVOMkDr9amxRSxhv/m1uAEiMg0MwQG+QTbv/tuHdmIggkzHNQAVxfcrFRLll8Q
+	 IFQRxe+84udik/MPAuF4YvV4wzco1kTN7H15jGBA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lty <781735889@qq.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.6 280/631] ext4: propagate errors from fast commit create replay
-Date: Wed, 16 Dec 2026 15:47:36 +0100
-Message-ID: <20261216145301.542452840@linuxfoundation.org>
+	co+24977a105aa177de@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 298/631] udp: unlink GSO segments before per-segment receive
+Date: Wed, 16 Dec 2026 15:47:54 +0100
+Message-ID: <20261216145301.990630866@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,65 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: lty <781735889@qq.com>
+From: Xiang Mei <xmei5@asu.edu>
 
-commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
+commit a5b9826329a6c87b12eab6f5b1ac342f3f85240f upstream.
 
-During fast-commit replay, ext4_fc_replay_create() can fail while
-looking up the parent directory, initializing a new directory, or
-dirtying the replayed inode.  The parent lookup error jumps to the
-cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
-are explicitly converted to zero, and the return value from
-ext4_mark_inode_dirty() is ignored.
+udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
+segments and pass them on one by one, but each segment still points to
+the next one via skb->next.  If the receiver sends the skb back out (the
+GTP echo responder does), the transmit path sends the whole chain, and
+the loop then uses segments it no longer owns:
 
-Consequently, replay can report success and mount the filesystem even
-though the directory creation was not completely replayed.  A failed
-parent lookup, for example, leaves an unconnected directory inode.
+  Oops: general protection fault, ... address 0xdffffc0000000021: ...
+  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
+  Call Trace:
+   <IRQ>
+   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
+   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
+   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:538)
+   ip6_input (... net/ipv6/ip6_input.c:549)
+   ipv6_rcv (... net/ipv6/ip6_input.c:351)
+   __netif_receive_skb_one_core (net/core/dev.c:6451)
+   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
+   __napi_poll (net/core/dev.c:8001)
+   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
+   handle_softirqs (kernel/softirq.c:669)
+   do_softirq.part.0 (kernel/softirq.c:569)
+   </IRQ>
+   ...
+   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
+   __dev_queue_xmit (... net/core/dev.c:5135)
+   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Propagate these errors so journal recovery aborts rather than completing
-with inconsistent metadata.
+Clear skb->next before passing each segment on, as the similar segment
+loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
+already do.
 
-Tested with QEMU fast-commit directory replay and injected failures in
-the parent lookup, directory initialization, and inode dirtying paths.
-Before the change, recovery completed and e2fsck reported an unconnected
-directory inode or inconsistent inode metadata.  With the change, JBD2
-reports recovery failure and the mount fails in all three cases.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
 Cc: stable@vger.kernel.org
-Signed-off-by: lty <781735889@qq.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
+Reported-by: co+24977a105aa177de@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Link: https://patch.msgid.link/20261129014848.3203646-1-xmei5@asu.edu
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/udp.c |    1 +
+ net/ipv6/udp.c |    1 +
+ 2 files changed, 2 insertions(+)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -1683,12 +1683,12 @@ static int ext4_fc_replay_create(struct
- 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
- 		if (IS_ERR(dir)) {
- 			ext4_debug("Dir %d not found.", darg.ino);
-+			ret = PTR_ERR(dir);
- 			goto out;
- 		}
- 		ret = ext4_init_new_dir(NULL, dir, inode);
- 		iput(dir);
- 		if (ret) {
--			ret = 0;
- 			goto out;
- 		}
- 	}
-@@ -1696,7 +1696,7 @@ static int ext4_fc_replay_create(struct
- 	if (ret)
- 		goto out;
- 	set_nlink(inode, 1);
--	ext4_mark_inode_dirty(NULL, inode);
-+	ret = ext4_mark_inode_dirty(NULL, inode);
- out:
- 	iput(inode);
- 	return ret;
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2286,6 +2286,7 @@ static int udp_queue_rcv_skb(struct sock
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, true);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
+ 
+ 		udp_post_segment_fix_csum(skb);
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -857,6 +857,7 @@ static int udpv6_queue_rcv_skb(struct so
+ 	__skb_push(skb, -skb_mac_offset(skb));
+ 	segs = udp_rcv_segment(sk, skb, false);
+ 	skb_list_walk_safe(segs, skb, next) {
++		skb_mark_not_on_list(skb);
+ 		__skb_pull(skb, skb_transport_offset(skb));
+ 
+ 		udp_post_segment_fix_csum(skb);
 
 
