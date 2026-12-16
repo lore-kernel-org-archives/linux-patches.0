@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438500;
-	b=TZ+rp5+hJ7HagHpAGaFGsyQ5YFOaScF2mw3jtX8bqm0u1og2+VUmTnfKFzOkaPDaXPWD
-	 VrTQPzCWz4AJjaBs8hSuqJiA9Ibx7TcITZs4G5tUPYExL2SNALDYFVrTSzDtyJ7+4PtHf
-	 DJhGgxD3vyEsB5Poitznehc3OAafZrZT9aXVwR76wyDSvicBHeRvRL8cxFjbHabI9QoBW
-	 zdGNaFBsY69e+L4DdKSdxBilTIG5IBJkIfMcbwP8vxOCZqfK8yFOHKd12E3vWBUO9MePR
-	 zVDY+WXfElTr3jgmc0QwuKW0muCKKBbOzXoyPiwm5oAMNSa892uMEfkYIAsCH2uOnVQ==
+	t=1797438502;
+	b=u+/zK+qxKRZndvnn5BlasrPRdexppyWgXpA/meR2L5SjB4hBTySdAjNdlimykO54sCTS
+	 9E2CLGdKUFBtFU01lOeC/UfLZRxa9mkWQ8jLhuCUMjSJejcRr5Re8XW+w3/NTwstzCg+k
+	 hBybQude/BEg+yq7aXU+spoJW5WeQPjzh0rb/Gnj1iy4zKgtYiHQ6VwPdKmENa6gvirWT
+	 g5xmMUhlTzfWHSlBZuij7Vqctwb3NMFzVByEbF+/o5HAlQl/N1xPpdNVJRK/b7Bbh/kkT
+	 zgjp4/FAG3gwdIX+LtfERNsXaIFEEpPBq6VSLkQfGWHLivEvJEB8rWNxKv5XJ9MGksQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0RLUVJBrilYAzM+Wr8eQtnyJMB03tB4oT1cjhQf2R6w=;
-	b=4acx+Z7qTdn5vBCy0Susk7hj8Hi6IqP9i4BHE/TypdHQrrJzFjiJOQy3B3XjcVB4/m2a
-	 33WBLagSSn4ylEKQq0emMcYKVjB+0Nh0L2EZU5YHUxxLbvMf0ydvuZ1P3aEx7RnLngu2J
-	 EA74feAXa0hIbzTdQH47EG1ok0rmJTR7wdiPKpPbhlt79Zr6BT18l9Bs0p0V9qgHF6gpz
-	 +y1PQQ3YlgChwf9ObIUad608MHYgDwNH59HefCLf0VBP3p9PvkWVlIEGBuLCCKCmzfNzG
-	 KHOV6jDoWxk7yqKJXvO9LAeJQYaVy8b6dTviP6DzBmAw1xmJuSJ0Em7ekuvLcu6fbhQ==
+	bh=HcnrrtI7tlxDXV3xn57QjWymmP5kjlOot9xIJ4wlMk8=;
+	b=t959sdW/uS2cKAGvUhakDvrpUcsS8MliQvWdCizzenHcNqSkq4KESSdoebw7mI3OpoFe
+	 tQu5dSXuy1q+jcSvot8enR9LyIwgedNVtp4tNA6oirgnrZOOmi8YMb0umaLL6fuRZ2oH4
+	 +0lVkY2NuMMq/7f1zItNkV7buLEfpGfEMacpJw8xdPhlDhjtcfn+eNcfosTUHGU1YlaG3
+	 +30Hd6mgXVPrpekDptehOCg3PjYZr8IEQQ9Ut3xp3h7ycHzA+KA+ocOlgMOwuWDNL/6r/
+	 mmtD26fBhv6XIug/T1iu2JfSIFhpzNNfjGIPjUSwcdWEeqL+xr+mk7ZK52t8BUQTAbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxaBxjD2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcE3ZNEQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F047C606A31D;
-	Wed, 16 Dec 2026 16:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F89606A31D;
+	Wed, 16 Dec 2026 16:28:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxaBxjD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D381F00936;
-	Wed, 16 Dec 2026 16:28:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcE3ZNEQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12EC81F00936;
+	Wed, 16 Dec 2026 16:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438499;
-	bh=0RLUVJBrilYAzM+Wr8eQtnyJMB03tB4oT1cjhQf2R6w=;
+	s=korg; t=1797438502;
+	bh=HcnrrtI7tlxDXV3xn57QjWymmP5kjlOot9xIJ4wlMk8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MxaBxjD28Svl41HKcaPWd899edlc30rInusAXj7RMUmDrK75+nobIX9jVUlt9UXAF
-	 U3kGQgmrq5GtmMeLmR3kSFtjjTY0UDOZAdN5StQNmEojhyW7RLE5UbkfqP/9UbXVp4
-	 Vg0YyAl7gZ8mFV7Qc9dCicupqix3F3QxnpJuwJ54=
+	b=GcE3ZNEQ7gMgoyHXTfzYWuVGckvcj1KVzxy9Tfj3+vMcd+lPuCyMGOQSylmpDepdR
+	 3iXTYtw+sTyRkaMtsGNoqSRQdZVruucHYfqG7ks1hvnaX8eleLjtuRN3Pu6c4gTzLC
+	 F2p5SYGiiL4ZhlZ7pbg8Vz/dTLr37YBPsP/9//+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com,
 	Jan Kara <jack@suse.cz>,
-	ThangNN99 <ngocthang2710.1999@gmail.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.18 366/986] ext4: avoid buffer/folio lock inversion in __ext4_get_inode_loc()
-Date: Wed, 16 Dec 2026 15:43:45 +0100
-Message-ID: <20261216145338.011778800@linuxfoundation.org>
+	Song Li <songl@zju.edu.cn>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.18 367/986] ext4: fix discard work use-after-free on failed mount
+Date: Wed, 16 Dec 2026 15:43:46 +0100
+Message-ID: <20261216145338.033589488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,76 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ThangNN99 <ngocthang2710.1999@gmail.com>
+From: Fan Wu <fanwu01@zju.edu.cn>
 
-commit bb94c7a5d31b9a5ea2237ef53d050ddd29e2cf74 upstream.
+commit 7d7c94601664d19cea230601f377e5fb8a2ec4fe upstream.
 
-__ext4_get_inode_loc() looks up the inode bitmap bh while holding the
-lock on the inode table bh:
+ext4_put_super() shuts the journal down before it releases the mballoc
+structures, but the failure unwind of __ext4_fill_super() runs the two
+steps in the opposite order: failed_mount6 calls ext4_mb_release(),
+which flushes sbi->s_discard_work, and the journal is destroyed only
+later, just above failed_mount3a.
 
-  __ext4_get_inode_loc()
-    lock_buffer(itable block)
-    sb_getblk(inode bitmap block)
-      __find_get_block_nonatomic()
-        folio_lock(bdev folio for bitmap block)
+With -o discard, that journal destroy re-arms the work after the flush:
+ext4_journal_destroy() calls ext4_force_commit(), and the commit
+callback, registered once mballoc is initialized, queues s_discard_work
+whenever the discard option is set, even with an empty freed-data list.
+A running transaction can be live at that point: replaying the orphan
+list is the easiest way to get one, and the quota paths on
+failed_mount8/failed_mount9 can leave one too. The final force commit
+is not necessarily a no-op.
 
-whereas block_read_full_folio() (e.g. userspace reading the bdev inode
-directly) takes the same two locks in the opposite order:
+Nothing drains s_discard_work after that point: failed_mount3 flushes
+only s_sb_upd_work and the s_err_report timer, and ext4_fill_super()
+then frees sbi with a plain kfree() through ext4_free_sbi(). If the
+system_dfl_wq worker is delayed across the rest of the unwind,
+ext4_discard_work() then accesses the freed sbi, first through
+sbi->s_sb and then while taking sbi->s_md_lock.
 
-  block_read_full_folio()
-    folio_lock(some folio)
-      lock_buffer(bh in folio)
+This is the pattern fixed for the s_err_report timer in commit
+0ce160c5bdb6 ("ext4: fix timer use-after-free on failed mount"):
+async state armed after the unwind's last drain point.
 
-With blocksize == foliosize this can't overlap, but once foliosize >
-blocksize the inode table block can land in the same folio as the
-inode bitmap block, and the two orders deadlock on each other's lock.
-Use the non-blocking cache lookup for the bitmap probe instead; a miss
-already falls back to make_io exactly as before.
+Force the commit at failed_mount6, before ext4_mb_release(), so that
+the discard work its commit callback queues is normally already
+pending when the flush_work() in ext4_mb_release() runs.
+disable_work_sync() there then makes this airtight: it also drains an
+instance the flush missed, and no later commit, including the force
+commit inside the journal destroy further down the unwind, can
+requeue the work. The journal destroy stays at its existing position.
 
-Only ext4_reserve_inode_write() reaches this probe with a real inode
-(ext4_iget() passes NULL, which skips it), and it normally runs right
-after the read that loaded that same inode, so the itable buffer is
-still warm and the early "already uptodate" return skips the probe.
-The window needs the folio reclaimed between load and writeback, which
-is why this is rare and why syzbot's bisection could not pin it down.
+This issue was found by an in-house static analysis tool.
 
-Reproduction status: root-caused from source and confirmed against
-both syzbot stacks (inode.c:__ext4_get_inode_loc vs.
-buffer.c:block_read_full_folio); the lock_buffer()/reserve_inode_write
-path was exercised live (orphan cleanup on mount) to confirm reachability
-and to confirm this patch introduces no regression there. The deadlock
-itself was not reproduced locally -- doing so needs the itable buffer
-genuinely reclaimed between inode load and writeback, which a small
-single-shot QEMU test doesn't naturally produce.
-
-Reported-by: syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=03afbb29537f0336b7ad
+Fixes: 55cdd0af2bc5 ("ext4: get discard out of jbd2 commit kthread contex")
+Cc: stable@vger.kernel.org # v6.10+
 Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: ThangNN99 <ngocthang2710.1999@gmail.com>
-Link: https://patch.msgid.link/20260907155017.75543-1-ngocthang2710.1999@gmail.com
+Assisted-by: Codex:gpt-5.6
+Co-developed-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
+Link: https://patch.msgid.link/20260909113703.698544-1-fanwu01@zju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/ext4/mballoc.c |    2 ++
+ fs/ext4/super.c   |    6 ++++++
+ 2 files changed, 8 insertions(+)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4906,8 +4906,12 @@ static int __ext4_get_inode_loc(struct s
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -3894,6 +3894,8 @@ void ext4_mb_release(struct super_block
+ 	 * wait the discard work to drain all of ext4_free_data
+ 	 */
+ 	flush_work(&sbi->s_discard_work);
++	/* Prevent the later journal teardown from requeueing discard work. */
++	disable_work_sync(&sbi->s_discard_work);
+ 	WARN_ON_ONCE(!list_empty(&sbi->s_discard_list));
  
- 		start = inode_offset & ~(inodes_per_block - 1);
- 
--		/* Is the inode bitmap in cache? */
--		bitmap_bh = sb_getblk(sb, ext4_inode_bitmap(sb, gdp));
-+		/*
-+		 * Is the inode bitmap in cache? Non-blocking lookup: bh above
-+		 * is locked, and blocking here would folio_lock() against a
-+		 * block_read_full_folio() that locks bh the other way round.
-+		 */
-+		bitmap_bh = sb_find_get_block(sb, ext4_inode_bitmap(sb, gdp));
- 		if (unlikely(!bitmap_bh))
- 			goto make_io;
- 
+ 	group_info = rcu_access_pointer(sbi->s_group_info);
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5685,6 +5685,12 @@ failed_mount8: __maybe_unused
+ failed_mount7:
+ 	ext4_unregister_li_request(sb);
+ failed_mount6:
++	/*
++	 * We can have a running transaction from orphan replay or quota
++	 * setup. Commit it so that discard work after commit runs before
++	 * we shutdown mballoc.
++	 */
++	ext4_force_commit(sb);
+ 	ext4_mb_release(sb);
+ 	ext4_flex_groups_free(sbi);
+ failed_mount5:
 
 
