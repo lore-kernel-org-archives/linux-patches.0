@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434733;
-	b=anUT5pO/StOmLswoRISLXVxiVpGyDTFO3kw+SNj6kTqUPEqrLpwBhQfLP2gIOPaxSZbs
-	 Hf4hY88MmoD/722Y6L7tMAwvTztbOg0Lc3VXPGTSiPTEcRsSS8GZcLdNeYKTEp2EjCJpP
-	 IrSIDMZki+6QGRYzyPKHjo8lRMy5v8I41Z/7x5SzAZo6loEZUQXbAXvzUvEBHw5CHqbzx
-	 61e0QpUFm0YRpkqHRMubDUBUIQbZgAPF6jsCfULgKFiPNfrwpXMEtyNzAkMXDVt8ZjfcC
-	 iRbhZ5CofSDePjvbe9xVHThvW89wiqsxeItsBdXAVtNPKvNtFt8mhRDvXWNLadbd/SA==
+	t=1797434735;
+	b=PQshi5yN/I5b459MUow0cmmGQt/CDBWrr4s0BYBCdC403iP3ttqWyll1o8hserlpTpbP
+	 WownBlIVIDJElkIgD4RTF0tbNvW8IUkF0d+fTHswFx59MpYdPszPHbTIoYNOrNB+UF2Nw
+	 JBpwP+3WWq70cem7r/CiUp04n1olnK3g2GzpyxJfU3JOYQKckfZ4ulWUj5/E02ois/UJH
+	 jMLRBG4A5507yBqhTYopCQPlV4amgxYjYXIJgqX10bvaSETe7rACEkz58Ou6Zwi51dmFv
+	 E8GG5jhWl7I9c/rot5YhqzNFW7lx1YXAhYGSKbKrSUY+oEpRORV43RomQTTgNdNlAtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NBYZVGZUXk5X2Yoz1r8tUq+JDNCeHKmH8jsAbGNsN2Q=;
-	b=tPf2dP135WEgvhuqXuZXaHdng8s1f9JvXx2DxXUUxf0ivnk/gEq6nqxgzgTRaJ9RWTjz
-	 C+gyvWWoaCJEydcY8yhZ3LAfW42t401Grb38iqT6W08rQsK8lUpAP1tNFhx7lNvoMvAr+
-	 +9turchXKs+YXcSBUB19tXdoG3IjPBDE0A0MrcMcN1dEZ13Sq5g8UT2cv9/I05SxkBChN
-	 Hxul+TV906gm0VP8Ow/DeoDtQBOr4x2oGKnxNco/OHIv/v1nXXoJR/KgU/otEan+bauP4
-	 5Qeh5KaY84sFx1LuJ7xp8mBTO851HJh+S8f7MNTxi/ytGG52/brpY4h1BTPgvXJZxMw==
+	bh=3g0tLEc8saEkEkF6E85I8EhOFzYw15om8eg4YUXtUwU=;
+	b=H1aWL6tFs0s2hUpeoiUlnaHWlr/bLglQYcKMdaATHFyzvcT12q5kSYnm9x0ghbok+PLz
+	 q9ygf4tr64gwhoytn/s+DESyVdkvMskW1eACqRMTN7PcVIIVoH20BD53iL7aiFCcClG3h
+	 nSPM+FlNXuc8TiAZnFypXH1PMgO8h5L2HJM5RDHLVDht9tsBADnBPHL8YNwpgglYJYUPK
+	 njtVo0Kegot42yxmzgv58+rov52cbBwg/pNCx5XSKTKcaP1h3Zz5SqgD6XJL4Hwn2oMmG
+	 D76oMxZjhr0+6N4QCJqHeZ1Zp1zVt+llEvSHpYSvqnNq9+6pj7qEav/xnJa93kO9Sqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7Tj7bKT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pe0vTIGh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A67606A320;
-	Wed, 16 Dec 2026 15:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8099606A31D;
+	Wed, 16 Dec 2026 15:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7Tj7bKT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47EE21F01562;
-	Wed, 16 Dec 2026 15:25:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pe0vTIGh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E521F01562;
+	Wed, 16 Dec 2026 15:25:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434732;
-	bh=NBYZVGZUXk5X2Yoz1r8tUq+JDNCeHKmH8jsAbGNsN2Q=;
+	s=korg; t=1797434735;
+	bh=3g0tLEc8saEkEkF6E85I8EhOFzYw15om8eg4YUXtUwU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y7Tj7bKTyKlFVpfMx83FMFGiokn443ijZrWidowm3KTkI0N7xbgh3m1vusgFMMoak
-	 X9X7C5E1jUq9ZTgrft5jPm9x+Nmhfe7Q2BIZAMeZtJxs7bHAYKlF7O9Hdruy8P8aKC
-	 KN3ejkLbTL71tC11bw9MNQf2v76qFsewAinL9K6E=
+	b=Pe0vTIGhsOCUMY6ruY2fZRc139fM8CoL9FcPQBOLJiJSe2TasmWFIAjklJ4IKjTgO
+	 Tj4uoNRj/jRopccKrZrI7kSB4OXJlJk+qq3g0xi3ZTkC9sAxotRKr/h0BgLsMHOrjM
+	 jM8hqUbLF1WMEK4TcBmYlq3A0mk/5C49wdWwcrfM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Roman Kagan <rkagan@amazon.de>,
-	Ibrahim Elshahed <lshahed@amazon.de>,
+	Fernand Sieber <sieberf@amazon.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 7.3 0447/1124] sched/core: Clear a stale rq->core_pick after dequeue
-Date: Wed, 16 Dec 2026 15:43:08 +0100
-Message-ID: <20261216145353.640575932@linuxfoundation.org>
+Subject: [PATCH 7.3 0448/1124] sched/deadline: Dont charge core-sched forced idle to the DL servers
+Date: Wed, 16 Dec 2026 15:43:09 +0100
+Message-ID: <20261216145353.665617322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,53 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ibrahim Elshahed <lshahed@amazon.de>
+From: Fernand Sieber <sieberf@amazon.com>
 
-commit b704f052aa943903be7140fa8bd805b1de9d5afb upstream.
+commit f4626e1c3c14306453e89bfc7799bd295f38b402 upstream.
 
-A core-wide selection leaves the task chosen for each sibling in that
-sibling's rq->core_pick until pick_next_task() on the sibling consumes
-it. If the task is dequeued before the sibling consumes it, for example
-migrated away, the pointer stays until the sibling's next
-pick_next_task() overwrites it. Until then
-__sched_core_account_forceidle() keeps charging forced idle time to a
-task that no longer runs there and, with schedstats enabled, to its
-cgroup, even after the task has exited.
+A deferred DL server is charged the idle time of its rq, on the premise
+that the time was available to the server's class and went unused. Core
+scheduling breaks that premise: a CPU is forced idle when a SMT sibling
+runs a task with an incompatible cookie, so that time was available to
+no class at all.
 
-Clear rq->core_pick and rq->core_dl_server in sched_core_dequeue() once
-the pending pick is dequeued, and don't wait for pick_next_task() to
-overwrite them.
+update_curr_dl_se() then runs the server's runtime out while it is
+throttled and calls replenish_dl_new_period(), pushing the activation a
+full period out. dl_defer_idle does not help, as idle_rq() is false on a
+forced-idle CPU: nr_running is not 0. Every period of forced idle pushes
+the activation again, the zero-laxity timer never fires, and the class
+the server reserves for gets nothing.
 
-Fixes: 4feee7d12603 ("sched/core: Forced idle accounting")
-Co-developed-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+Reproduction on 2 cores x 2 threads with the default fair server
+(50 ms / 1 s): a SCHED_FIFO spinner with a core-sched cookie on CPU0 and
+an uncookied CFS spinner on CPU1 force-idle CPU1, and the CFS task gets
+under 0.1% of a CPU instead of the reserved 5%. The ext server starves
+sched_ext tasks the same way, and there a plain CFS spinner on the
+sibling is enough.
+
+Don't charge forced idle. A server still only loses runtime to real
+execution or real idle, and one whose class has nothing to run still
+stops through dl_defer_idle once the rq is idle for real; with core
+scheduling off nothing changes. Getting the reserved bandwidth back also
+needs the server's pick to win the core-wide selection, which the
+preceding sched/core patches fix.
+
+Fixes: a110a81c52a9 ("sched/deadline: Deferrable dl server")
+Signed-off-by: Fernand Sieber <sieberf@amazon.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261120105822.7770-2-lshahed@amazon.de
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261112161548.78189-5-sieberf@amazon.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/core.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/sched/idle.c  |    7 +++++++
+ kernel/sched/sched.h |   15 +++++++++++++++
+ 2 files changed, 22 insertions(+)
 
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -338,6 +338,15 @@ void sched_core_dequeue(struct rq *rq, s
- 	}
+--- a/kernel/sched/idle.c
++++ b/kernel/sched/idle.c
+@@ -573,6 +573,13 @@ static void update_curr_idle(struct rq *
  
- 	/*
-+	 * @p left this rq, so it can no longer be the pick a sibling made.
-+	 * This also avoids forced idle accounting charging it once it is gone.
-+	 */
-+	if (rq->core_pick == p) {
-+		rq->core_pick = NULL;
-+		rq->core_dl_server = NULL;
-+	}
-+
+ 	se->exec_start = now;
+ 
 +	/*
- 	 * Migrating the last task off the cpu, with the cpu in forced idle
- 	 * state. Reschedule to create an accounting edge for forced idle,
- 	 * and re-examine whether the core is still in forced idle state.
++	 * Forced idle was not time available to any class on this rq, so
++	 * don't let the deferred servers consume their runtime on it.
++	 */
++	if (forced_idle_rq(rq))
++		return;
++
+ 	dl_server_update_idle(&rq->fair_server, delta_exec);
+ #ifdef CONFIG_SCHED_CLASS_EXT
+ 	dl_server_update_idle(&rq->ext_server, delta_exec);
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -1503,6 +1503,16 @@ static inline bool sched_core_disabled(v
+ }
+ 
+ /*
++ * True while core scheduling keeps @rq idle because a SMT sibling runs a task
++ * with an incompatible cookie, even though @rq has runnable tasks of its own.
++ */
++static inline bool forced_idle_rq(struct rq *rq)
++{
++	return sched_core_enabled(rq) && rq->core->core_forceidle_count &&
++	       rq->nr_running;
++}
++
++/*
+  * Be careful with this function; not for general use. The return value isn't
+  * stable unless you actually hold a relevant rq->__lock.
+  */
+@@ -1636,6 +1646,11 @@ static inline bool sched_core_disabled(v
+ 	return true;
+ }
+ 
++static inline bool forced_idle_rq(struct rq *rq)
++{
++	return false;
++}
++
+ static inline raw_spinlock_t *rq_lockp(struct rq *rq)
+ {
+ 	return &rq->__lock;
 
 
