@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443571;
-	b=TBCuI3t8bceHLGNW+5H3oPQ/2lMN/kP0c3og7XbeHsUIOgMDoIrU/4NlhZC6aWZf2VcR
-	 AANcrCM2r+ToEU+vZvwip+O6SAQhxz97WHTme1unCPLJzidz0xuduk3SbRlzF1PYxtYSk
-	 OcQ+OtWHOIhDz4xsB0qJ/c636iGQJLweCKViVMwCx/58r3Ca7DkQuOl+Fq8TrcXP4Rhdq
-	 YNkjtCGN4/u9f0XflTQIe6sCdLNcKd+yfAh8Mzc9iqOqZikVdjEtAHylKADSBcaB2wKBW
-	 c6L2nnDVCZ8mkHs2xZtLjueUQq/nAUX03MF3Cehm9309lq8D54NA8R9CFsZlUuO1VlA==
+	t=1797443574;
+	b=1WTfiaFZ+XZp7Zq89mQ9KSV88dKiXkzuj8H6dKR6a9+OcQom4Z3fuJXObyrV13NaR7MB
+	 hXpxd4l8mNXWH0U7/a4Vdx4aTp0eYrseduL8+KEkp3ojPX1cUHJwfOsGxLZFSzki48nzf
+	 BM3h+RbXq6YMcJ4mimFJBbyHWFVnY4toIgkv5GrOPcitYxqagPSGzmdCs+cvivdrcLF82
+	 Q1Ru+CxIdbgzCkax8cBQjiBe9YtbSjipfO0HOUiuBaN3mE1yfwGVQF578qJagT9kQ8gAx
+	 SpZlTyYprx1DlQ0aFc/Ia3n/WW76wdlERvgpQION7CQWmlyXc/BZzwtsvL1cUnkXkNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443574;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t29Z0yZGY02ql/jUUN2x5QRl8iHHVEpY2O65waeUB1w=;
-	b=2mdx7KjgqrT2JQ6Ar+CewUzx7Xi8lvm124TxYeGOq62JyBbPKuOYBOC3/4kV2L2Jttoo
-	 Ox0DIT6w9wXSWdV542cY4NJ1fCR4kO61DEYwqcH9yxNpcG4fks3WwykpPWS+Sawk4Kb1j
-	 FFMHCByYJ0NEMcWeE9pKd9QD5xVyPjMGg7/52pHEIM+nG3Hiv+6ixfDALKmXr9NQ2gEbH
-	 JNOuJI2sfvDCb8I9VCyd+B0H7feAZLSoh/jDCcdCrkME8CF6Fxoe7hKndLP/nFkP3Zwcf
-	 J63pDFRTafHEGbDEbUNiXUny/0YW91HiDIB3eqDW8tFuT2sO3hgT8rMFyi9HSgP8vjg==
+	bh=Tj2DiAZ7wXIefrrxf0lTgbHiZOTG/NqefhlJ0taN6WE=;
+	b=nHhNDsS9rSD1etZHjXIpP77nsSrCuGXZCkG8L+qMp2d4TY1I2ENAlVudWlNvBGxlUrII
+	 5xw5hkyLdvuDY9FKtzOJd52NTdz2zrUWf7wkgL7m74CpdHdDReKk3h4oqCpbXBlvO+fmv
+	 NMPervUSqBAPLZCn6kg98+KMAJ1DpPJFqEDUEYahUZwOAlyJ3OdyDrhb0w/D8rCi+a0fZ
+	 Iy3RzK1Ojkc3CnrzC+iYQ6AuanpMN5FsGxeLQx5MgP6NaD4tjBRV3+yH3bMz6xsWP+LfD
+	 N9UYKJm9MjVddaWVsaiGndecw8L1nVPx0B5n92+jZG/95fTNNjL2WDXOllUtwg2osyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=010Uv0Fn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxNNQbby;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67343606A31D;
-	Wed, 16 Dec 2026 17:52:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C69606A320;
+	Wed, 16 Dec 2026 17:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=010Uv0Fn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAEC91F01562;
-	Wed, 16 Dec 2026 17:52:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxNNQbby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCE91F00936;
+	Wed, 16 Dec 2026 17:52:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443571;
-	bh=t29Z0yZGY02ql/jUUN2x5QRl8iHHVEpY2O65waeUB1w=;
+	s=korg; t=1797443574;
+	bh=Tj2DiAZ7wXIefrrxf0lTgbHiZOTG/NqefhlJ0taN6WE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=010Uv0FnNXLp23aB7HNNoY90xpvBzM58KX6fkI7luJRdE0w/7kdTzfeIo6UvvbbQc
-	 carq4s9088jqUpDrpatwvpetHdIdSk1FVCahPvxck2Qn1/A0o+bs2hS8MPkz/WVS2/
-	 z7ycWFeXgFiWVCahp1JmemEREDwKAq8pboJR2sgQ=
+	b=RxNNQbbyzcq85Dfm2Zg0swmUS4ga/ZqOXddvj8o9tTr9ENL8bTV5JLCudfTCY/FE3
+	 /xIAg3gvhFXG45qRhAPCKDYhKOUpZ6tWw5E+ETiKbhEUmLzk7NjTQhC/3endXIzVBA
+	 UFx8BDrStQpsXXN6cpVI2ZXHmFNKHEz44ksGvVqM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Perry Yuan <perry.yuan@amd.com>,
 	Yifan Zhang <yifan1.zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6 432/631] drm/amdkfd: fix units when unmapping a PROT_NONE VMA from GPUs
-Date: Wed, 16 Dec 2026 15:50:08 +0100
-Message-ID: <20261216145305.475605527@linuxfoundation.org>
+Subject: [PATCH 6.6 433/631] drm/amdkfd: test copy_from_user() directly in kfd_criu_restore_svm()
+Date: Wed, 16 Dec 2026 15:50:09 +0100
+Message-ID: <20261216145305.500931601@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,39 +70,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Perry Yuan <perry.yuan@amd.com>
 
-commit 4731720b3dbc02990a08326afbb7beb0e1dde9f7 upstream.
+commit 78d6ce3c0ddd98fb2c96f7319a21ac9cdd82be26 upstream.
 
-In svm_range_validate_and_map(), start and end are byte addresses
-while prange->start and prange->last are page numbers. Mixing them
-makes e >= s false in practice, so a VMA without VM_READ is never
-unmapped from the GPUs. The bounds also covered the whole request
-instead of the current VMA.
+copy_from_user() returns the number of bytes not copied, not an errno.
+kfd_criu_restore_svm() stored that count in ret before overwriting it
+with -EFAULT. Test the return value directly so ret only ever holds an
+error code.
 
-Use the page numbers of the current VMA, [addr, next).
+v2:
+- split the original patch into two, one change per patch (Yifan)
 
-Fixes: 0ed704d058ce ("drm/amdkfd: Handle lack of READ permissions in SVM mapping")
 Signed-off-by: Perry Yuan <perry.yuan@amd.com>
 Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit f9886bfab9d623012c962598865a0a7273f3eb85)
+(cherry picked from commit ac886aaae63ef5e57c71ffc0b4177e1b09dd2b43)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -1736,8 +1736,8 @@ static int svm_range_validate_and_map(st
- 				svm_range_lock(prange);
- 				if (vma->vm_flags & VM_WRITE)
- 					pr_debug("VM_WRITE without VM_READ is not supported");
--				s = max(start, prange->start);
--				e = min(end, prange->last);
-+				s = max(addr >> PAGE_SHIFT, prange->start);
-+				e = min((next >> PAGE_SHIFT) - 1, prange->last);
- 				if (e >= s)
- 					r = svm_range_unmap_from_gpus(prange, s, e,
- 						       KFD_SVM_UNMAP_TRIGGER_UNMAP_FROM_CPU);
+@@ -4014,9 +4014,8 @@ int kfd_criu_restore_svm(struct kfd_proc
+ 		return -ENOMEM;
+ 	}
+ 
+-	ret = copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
+-			     svm_priv_data_size);
+-	if (ret) {
++	if (copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
++			   svm_priv_data_size)) {
+ 		ret = -EFAULT;
+ 		goto exit;
+ 	}
 
 
