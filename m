@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433915;
-	b=jWzOdTusK5aykY7jDDNKql/csl5pgr6fPHCQQIUQggRGCaagHnDdfwMJ5FpcM/Qyr8J+
-	 ScHpTfUACHyMRrfDHKxoHpoiym5cCxSYmXdyRF7oFrdiX9m+0IBte0Eknzf20aVIwZZbA
-	 8rdLAeZqExsCZL73uQhgFBLP2Dd2vcKgX+GmdB56DnNINAr1tXcGfwWzgrjyvLK8YNKeF
-	 sgKj19Lyv7jXiOeZLm+Xgw1qjIZlnGnKRm7b7KmCenvu9EHOvmljBiNwHFVn5c/HPTUs4
-	 DxD08Ug7hfEpe7bNN9EWVdMQLhRgL9sBdANEsKyi4cUF61H+nag9Uzr/pyPeAjUCr+A==
+	t=1797433917;
+	b=HXY73MxYfd5SB7H/ZqxPrp81IjNhmZ1avRQ/wrXMbn9jOrjfvLr5OGjmS+CUTvHRfeba
+	 Us0VCj5GGG3NGA54F2AoTDFpHeDQPn8qpzLse9X5+Uu0Q84GpcKdUT9XCdO/P0l88WdMm
+	 inklV/MidGArWn3xZoQMvu/FCUS29kX5zQpp912r6GmGcG6VzwNiSj8HMFY2OU2qOhi+X
+	 /F7/UkeBmrx+utOdiULecLbuUv4lYEWaRFEEtqm7lrfdx8NJwJ3mxWPYXmVAcnvIZtU4p
+	 vQRQ108BGLR78/h3SEo3Rm6uE12yQJJ4VtxIpf/6qxBkg0cWzJCkOLC/eA4teYTstrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433917;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=of06ofV1lmAWyioqMLaRuUbF3de8Av87KcmZwoFxlpo=;
-	b=vIEkAUiNcgraM/ukDd2KLmjuGReWoexridAHJRri2qbMu1iNaTtRe+vgRSiyYMBdEuVQ
-	 /WC/pJ5y8rkPxa3/qcGKNnfKrBiDHug22sAF+XPPbegXUfSIWnI8SFGSVCa3IIFNHTDe6
-	 /JmWxYdvp/+XBqiWz9UMxJVqlcmkfSVXNsWtcyuXKZLC9zWhVk8BeKDW/P7k+wTg41sG5
-	 M8iwK63jqew6IhuC9OdP5UyiwT823Kv07/LGsa3OansDnFT09+Y5pzI3tPqwp6DRHpGZj
-	 O6CYpyTKC3ZQlGG/33lf6ZzaKXJ32zgH40kBMkFaw9untbWibbpMhXQQ3332oaobz0w==
+	bh=pNUhLro2IgLFGzS2WnU8327H+alyiZFSfJhSxZstr4w=;
+	b=SGtAanLrcnlU22f5vHXu9aDUr9aJXQRXxBCR7r8jsBosIENKWwfL/sgKBqtQZcGMzL79
+	 nJ27rBl1HRik+nTAjdKZYxhl1S9DXN0FzSaXZ7AHbIbIy1APbPT3Gsug1rmtnJXvOWsQZ
+	 YelVnvPEbgh+DGCWVoCiwZio/r6FM3GrgefNVbCzJXhrXPoOfxXmY90HlKh/hrw1zc4i9
+	 FYwe3vw2ZNDtobgjVKsDCXq1Jr9lZp5eqV+bGeejh41iQ4G7AysGTNr4mxXCQMaxw4mMc
+	 zLBDK9hKZSTTqZ9w0YnrdqeE94Rw5naZbqnGbcJzcte/QG1dgsDNfJYLS/g4l8cfm3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxIdo3YS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bF/YPV5S";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDAF606A324;
-	Wed, 16 Dec 2026 15:11:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D533E606A31D;
+	Wed, 16 Dec 2026 15:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxIdo3YS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF761F01567;
-	Wed, 16 Dec 2026 15:11:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bF/YPV5S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31DCD1F00936;
+	Wed, 16 Dec 2026 15:11:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433915;
-	bh=of06ofV1lmAWyioqMLaRuUbF3de8Av87KcmZwoFxlpo=;
+	s=korg; t=1797433917;
+	bh=pNUhLro2IgLFGzS2WnU8327H+alyiZFSfJhSxZstr4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YxIdo3YSobKZv1rMs4D8SnSMBngD4Yl2PpEhLCH6kfzt80uwQ8MvopQGGItuDQJGL
-	 +jwXujsih2f6cgjg7Lgkx4hy7iKUW74byj3dMJpYITQFw/G1zjOUGeR6SBGJRKAuGs
-	 DDvO+zdgxybVnj6LxYhCZGXU7IPgwjMyIg+8oUkc=
+	b=bF/YPV5S7XbCtVfR1xYNJSbBivaFXAXoIn7veMsCj5lbucMIRhOtWbStrNqQMxYlL
+	 1X/3vYjzagi9bZC9lzgcF/ey5Eh9WXvSLcqXthaUH7IgQUW6RcTDlquAXEXGdI4XAT
+	 /5Snn+2+Bi5612jAVqHpNzROpdWwnCc6CK0NEU5E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaewon Jung <jaewon8868@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Luis Chamberalin <mcgrof@kernel.org>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	Gyokhan Kochmarla <gyokhan@amazon.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0367/1124] tracing: Keep copying markers when one instance is stopped
-Date: Wed, 16 Dec 2026 15:41:48 +0100
-Message-ID: <20261216145351.610061346@linuxfoundation.org>
+Subject: [PATCH 7.3 0376/1124] mm/execmem: handle potential allocation errors in the maple tree
+Date: Wed, 16 Dec 2026 15:41:57 +0100
+Message-ID: <20261216145351.828736386@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,57 +73,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaewon Jung <jaewon8868@gmail.com>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit 09ee6ce0a9496b39cb8682101912e8f9291df61d ]
+commit d80773cedde2eb66e5702d383b5eff0190e7693d upstream.
 
-When several instances enable copy_trace_marker, stopping one instance
-can prevent the remaining buffers from receiving markers.
+execmem_cache_clean() and execmem_cache_alloc_locked() ignore potential
+allocation failures in mas_store_gfp().
 
-Continue copying text and raw markers even if one copy fails. Return the
-largest successful write length, or -ENODEV if no write succeeds.
+While in practice they are unlikely to happen, it's better to handle those
+errors and ensure the integrity of the ROX cache.
 
-Link: https://patch.msgid.link/20261104232046.32519-1-jaewon8868@gmail.com
-Fixes: 7b382efd5e8a ("tracing: Allow the top level trace_marker to write into another instances")
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Preallocate the maple tree nodes for the stores that must not fail and
+order the maple tree updates so that there won't be any failures once a
+tree has been modified.
+
+Link: https://lore.kernel.org/20260903-execmem-rox-cache-pmd-v1-v1-2-11beb2a3d249@kernel.org
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Assisted-by: copilot:claude-opus-5
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Luis Chamberalin <mcgrof@kernel.org>
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+[ 7.3: 4c4b2ed5b783 ("mm/execmem: use VM_FLUSH_RESET_PERMS for ROX cache
+  allocations") is not in 7.3.y, so execmem_cache_clean() still calls
+  execmem_set_direct_map_valid(). Keep the call and move it after the new
+  mas_preallocate() check, so a failed preallocation leaves the chunk
+  unchanged. ]
+Signed-off-by: Gyokhan Kochmarla <gyokhan@amazon.de>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ mm/execmem.c | 32 ++++++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 43547e4165458..095f8111ec8ec 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -6360,9 +6360,10 @@ tracing_mark_write(struct file *filp, const char __user *ubuf,
- 	if (tr == &global_trace) {
- 		guard(rcu)();
- 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
--			written = write_marker_to_buffer(tr, buf, cnt, ip);
--			if (written < 0)
--				break;
-+			ssize_t w = write_marker_to_buffer(tr, buf, cnt, ip);
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 33e4e68f655f0..3857955e701b6 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -173,8 +173,16 @@ static void execmem_cache_clean(struct work_struct *work)
+ 		    IS_ALIGNED(mas.index, PMD_SIZE)) {
+ 			struct vm_struct *vm = find_vm_area(area);
+ 
++			/*
++			 * Preallocate to ensure mas_store does not fail
++			 * If there is no memory for the tree update, bail out,
++			 * next execmem_free() might be more lucky
++			 */
++			if (mas_preallocate(&mas, NULL, GFP_KERNEL))
++				break;
 +
-+			if (w >= 0 && w > written)
-+				written = w;
+ 			execmem_set_direct_map_valid(vm, true);
+-			mas_store_gfp(&mas, NULL, GFP_KERNEL);
++			mas_store_prealloc(&mas, NULL);
+ 			vfree(area);
  		}
- 	} else {
- 		written = write_marker_to_buffer(tr, buf, cnt, ip);
-@@ -6439,9 +6440,10 @@ tracing_mark_raw_write(struct file *filp, const char __user *ubuf,
- 	if (tr == &global_trace) {
- 		guard(rcu)();
- 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
--			written = write_raw_marker_to_buffer(tr, buf, cnt);
--			if (written < 0)
--				break;
-+			ssize_t w = write_raw_marker_to_buffer(tr, buf, cnt);
+ 	}
+@@ -244,30 +252,34 @@ static void *execmem_cache_alloc_locked(struct execmem_range *range, size_t size
+ 	addr = mas_free.index;
+ 	last = mas_free.last;
+ 
++	mas_set_range(&mas_free, addr, addr + size - 1);
++	if (mas_preallocate(&mas_free, NULL, GFP_KERNEL))
++		return NULL;
 +
-+			if (w >= 0 && w > written)
-+				written = w;
- 		}
- 	} else {
- 		written = write_raw_marker_to_buffer(tr, buf, cnt);
+ 	/* insert allocated size to busy_areas at range [addr, addr + size) */
+ 	mas_set_range(&mas_busy, addr, addr + size - 1);
+ 	err = mas_store_gfp(&mas_busy, (void *)addr, GFP_KERNEL);
+ 	if (err)
+-		return NULL;
++		goto err_destroy_mas_free;
+ 
+-	mas_store_gfp(&mas_free, NULL, GFP_KERNEL);
++	mas_store_prealloc(&mas_free, NULL);
+ 	if (area_size > size) {
+-		void *ptr = (void *)(addr + size);
+-
+ 		/*
+ 		 * re-insert remaining free size to free_areas at range
+ 		 * [addr + size, last]
++		 * the range matches an existing entry, so this cannot allocate
+ 		 */
++		ptr = (void *)(addr + size);
+ 		mas_set_range(&mas_free, addr + size, last);
+-		err = mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
+-		if (err) {
+-			mas_store_gfp(&mas_busy, NULL, GFP_KERNEL);
+-			return NULL;
+-		}
++		mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
+ 	}
+ 	ptr = (void *)addr;
+ 
+ 	return ptr;
++
++err_destroy_mas_free:
++	mas_destroy(&mas_free);
++	return NULL;
+ }
+ 
+ static void *__execmem_cache_alloc(struct execmem_range *range, size_t size)
 -- 
 2.53.0
 
