@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440546;
-	b=Yg4v+SOJkIGHFw0iSz/ESXSsH1psc+GARJXBqGxlA/TIVIj2yKIJ+OxidcoxcwKd17Nj
-	 JtjU9jhlHsg7dLty+ZrWbMszxkh20keU2hTfgl5duGbonccQviDw5xHroFVvhFBhNIw0D
-	 RnAoezWZ4eld33HF7krVwtmI7zAMgcICw66apIMfKIzuGP0WlBePSsm6wpc0yt+HT1Jd7
-	 bTD6wuTn8C+mkFXRlCE9brYaJn1UP8faABLWgosmisf9uQ0l5gVUYdSBI2PDlI8Yol+Eu
-	 xoCG5z7hht9hxovaDjwYXJ3+QEW46aoxq+Aa5ZYSU0Hmr/nrFrryDSTB54TScLIYymg==
+	t=1797440538;
+	b=Jo/n/7yfOmYHLaLM9TlMX6VzN36s+3oT1V8KzeLbSTn1fsJIe4X31tBG3nXnQM3rKaHy
+	 ReeR9fX+AUSp7nx7xTnEeyzf4l72vu0dlNFWyAfsU214oJpMMWQuApR7j97Vf6BIfInTT
+	 b35Zd3iBN4H8svLVeSP9ecNZsDYryO1yxy/0zfJQJ1rG52HTfFKV6PTHpnkhGNsmcoF/s
+	 g/zLqVgwZ6GjTakY9xynslK1gd8/l5EaCnVrYQGxam5MAUHBY1ob3lNr/uh82iSS9cbwJ
+	 VAau1pdTNbe+EKKMH+FYaAEABJWDQYM0nV6Z5CgwXpLHBMvlq4UZ17ZCW+Gf9StFISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rnyNLYRKH9uCUUsfHxMOiCs1JVeOd04xK89OTtPokQ8=;
-	b=quHaLk0ZEc5g57lAT9TdrX9XuHut9q6tJnHTQRd/43lODgpiOv8hHEW5pspFokgrH8Yu
-	 wPOjLgn7Hw8fdZ6RRamq513qaimDEGgEXIS+xuZT5zwbmcf9l6E/zwg8Oj4wGXRWvrjRy
-	 hVP9STOVudrKRBmBecm5Ws+boP8Jr5Pc+AQDQGU77qaCj5N60QRrt7Yf0P07T1kHvWXYL
-	 2mi9LsNE6MVQ7wqv9BhdaO1ieDt1M/O/oTJfixa3CYTZvU5vQ3o2nAFyUsh5FQKK2dAao
-	 shQup+qvr2zxr2k0wBxbYnXbp45iI0873jQETVSWX+ajoCW2rbzzKqvjWZelIP6X+5Q==
+	bh=UOckCMYpJNGRYLnLGw1WuARdTSB1w8z9b1Hx0cR2lUk=;
+	b=oWs+mUveXtvGYQ13N3B9GewNIeTHAmUFJqvaXaxVxaDEW2uHevkBayfjPO2Y79k4akCV
+	 BIxvey5SFDair1TLQhkQuJoqztWuiS2VXPkzcGmYW5VcjkVMbOl2kJrabM4ryITTyTHoA
+	 S4GaLW20OTgEI5onQMlC/r27h9JWxeKycMF4/AzBU2v98CZ9TrZr7bZRq1U9GGSf+sROT
+	 rSOqOjqJVFp0TGUM2+IYLI7FArZpxPVSWmH57yPOYINbJlS3DU5MVhmjTg1tdCc6hL1+s
+	 uGIZYGIuYctFsLd3LWg1b31UElJOk1pGj/V+yaeyUUW3BMydj0dnOhUQNQTc+3SruBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF93agl8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MEt/g6D/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CB5606A6A4;
-	Wed, 16 Dec 2026 17:02:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6980E606A320;
+	Wed, 16 Dec 2026 17:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF93agl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271CE1F01568;
-	Wed, 16 Dec 2026 17:02:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MEt/g6D/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCE81F01569;
+	Wed, 16 Dec 2026 17:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440546;
-	bh=rnyNLYRKH9uCUUsfHxMOiCs1JVeOd04xK89OTtPokQ8=;
+	s=korg; t=1797440538;
+	bh=UOckCMYpJNGRYLnLGw1WuARdTSB1w8z9b1Hx0cR2lUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yF93agl8vH/iwKOV6Ox92UQAvcEdP4O++wbQvbTQiMnVQJkncGKtkqYhP5A36hwUT
-	 CRm2digvyD6cry/BA0ue8zD6Lq2XUtbJaNHkl61qgBfv16v8sBOLbANBG5b6A+UXNx
-	 7uW0jzFhtl9DldDiSv9Pp9f4Z5JePxgG+B4Y0Z0w=
+	b=MEt/g6D/9cqJIoLRCudw9hK63zOfZF7ZhdvLiDsFyO9jyjZ8Ew3IK8kINMVlwWLBx
+	 PVJn9zuARecdywEFWugmw+hJWnaZXmQiof3Ye2DQxstWNxIJGNjYM5m73kStrwU7qC
+	 dwdFw6MctN70BdPhwXCMpfmrqe0V0UQWEs49DH20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Mohammad Shahid <mdshahid03@gmail.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 108/747] net/mlx5: hw counters: Use kvmalloc for bulk query buffer
-Date: Wed, 16 Dec 2026 15:42:58 +0100
-Message-ID: <20261216145308.580192392@linuxfoundation.org>
+Subject: [PATCH 6.12 105/747] tcp: fix division by zero in tcp_cong_avoid_ai()
+Date: Wed, 16 Dec 2026 15:42:55 +0100
+Message-ID: <20261216145308.501207578@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,167 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-[ Upstream commit 10cd92df833c3f6c35dc5e923651146d41332538 ]
+[ Upstream commit 19727ac1afdaa3dac66e0f75daca7c3d156e1ca9 ]
 
-The bulk query buffer starts out small (see [1]) and as soon as the
-number of counters goes past the initial threshold grows to max
-size (32K entries, 512KB) with a retry scheme.
+The tcp_cong_avoid_ai() function divides tp->snd_cwnd_cnt by
+the argument w without checking whether w is zero.
 
-This commit switches to using kvmalloc for the buffer, which has a near
-zero likelihood of failing, and thus the explicit retry scheme becomes
-superfluous and is taken out. On the low chance the allocation fails, it
-will still be retried every sampling_interval, when the wq task runs.
+Since w is an unsigned value, the condition tp->snd_cwnd_cnt
+>= w does not prevent division by zero when w is zero.
 
-[1] commit b247f32aecad ("net/mlx5: Dynamically resize flow counters
-query buffer")
+The function is also exposed as BPF kfunc through the bpf-tcp-cc
+allowlist. The BPF verifier does not enforce a nonzero value for
+this argument.
 
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20241001103709.58127-3-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: e0fc6ed75003 ("net/mlx5e: Stop counting packets dropped by IPsec RX SA rules")
+Return early when w is zero to prevent division by zero.
+
+Fixes: e78aea8b2170 ("bpf: tcp: Put some tcp cong functions in allowlist for bpf-tcp-cc")
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261126164150.8838-1-mdshahid03@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/fs_counters.c | 59 +++++++------------
- 1 file changed, 22 insertions(+), 37 deletions(-)
+ net/ipv4/tcp_cong.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
-index 7d6174d0f2604..9892895da9ee2 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
-@@ -38,7 +38,6 @@
- #include "fs_cmd.h"
- 
- #define MLX5_FC_STATS_PERIOD msecs_to_jiffies(1000)
--#define MLX5_FC_BULK_QUERY_ALLOC_PERIOD msecs_to_jiffies(180 * 1000)
- /* Max number of counters to query in bulk read is 32K */
- #define MLX5_SW_MAX_COUNTERS_BULK BIT(15)
- #define MLX5_INIT_COUNTERS_BULK 8
-@@ -263,39 +262,28 @@ static void mlx5_fc_release(struct mlx5_core_dev *dev, struct mlx5_fc *counter)
- 		mlx5_fc_free(dev, counter);
- }
- 
--static void mlx5_fc_stats_bulk_query_size_increase(struct mlx5_core_dev *dev)
-+static void mlx5_fc_stats_bulk_query_buf_realloc(struct mlx5_core_dev *dev,
-+						 int bulk_query_len)
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index eba40a8ab3fa1..c53392f8b8650 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -471,6 +471,9 @@ EXPORT_SYMBOL_GPL(tcp_slow_start);
+  */
+ __bpf_kfunc void tcp_cong_avoid_ai(struct tcp_sock *tp, u32 w, u32 acked)
  {
- 	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--	int max_bulk_len = get_max_bulk_query_len(dev);
--	unsigned long now = jiffies;
- 	u32 *bulk_query_out_tmp;
--	int max_out_len;
--
--	if (fc_stats->bulk_query_alloc_failed &&
--	    time_before(now, fc_stats->next_bulk_query_alloc))
--		return;
-+	int out_len;
- 
--	max_out_len = mlx5_cmd_fc_get_bulk_query_out_len(max_bulk_len);
--	bulk_query_out_tmp = kzalloc(max_out_len, GFP_KERNEL);
-+	out_len = mlx5_cmd_fc_get_bulk_query_out_len(bulk_query_len);
-+	bulk_query_out_tmp = kvzalloc(out_len, GFP_KERNEL);
- 	if (!bulk_query_out_tmp) {
- 		mlx5_core_warn_once(dev,
--				    "Can't increase flow counters bulk query buffer size, insufficient memory, bulk_size(%d)\n",
--				    max_bulk_len);
--		fc_stats->bulk_query_alloc_failed = true;
--		fc_stats->next_bulk_query_alloc =
--			now + MLX5_FC_BULK_QUERY_ALLOC_PERIOD;
-+				    "Can't increase flow counters bulk query buffer size, alloc failed, bulk_query_len(%d)\n",
-+				    bulk_query_len);
- 		return;
- 	}
- 
--	kfree(fc_stats->bulk_query_out);
-+	kvfree(fc_stats->bulk_query_out);
- 	fc_stats->bulk_query_out = bulk_query_out_tmp;
--	fc_stats->bulk_query_len = max_bulk_len;
--	if (fc_stats->bulk_query_alloc_failed) {
--		mlx5_core_info(dev,
--			       "Flow counters bulk query buffer size increased, bulk_size(%d)\n",
--			       max_bulk_len);
--		fc_stats->bulk_query_alloc_failed = false;
--	}
-+	fc_stats->bulk_query_len = bulk_query_len;
-+	mlx5_core_info(dev,
-+		       "Flow counters bulk query buffer size increased, bulk_query_len(%d)\n",
-+		       bulk_query_len);
- }
- 
- static void mlx5_fc_stats_work(struct work_struct *work)
-@@ -327,13 +315,14 @@ static void mlx5_fc_stats_work(struct work_struct *work)
- 		fc_stats->num_counters--;
- 	}
- 
--	if (fc_stats->bulk_query_len < get_max_bulk_query_len(dev) &&
--	    fc_stats->num_counters > get_init_bulk_query_len(dev))
--		mlx5_fc_stats_bulk_query_size_increase(dev);
--
- 	if (time_before(now, fc_stats->next_query) ||
- 	    list_empty(&fc_stats->counters))
- 		return;
++	if (unlikely(!w))
++		return;
 +
-+	if (fc_stats->bulk_query_len < get_max_bulk_query_len(dev) &&
-+	    fc_stats->num_counters > get_init_bulk_query_len(dev))
-+		mlx5_fc_stats_bulk_query_buf_realloc(dev, get_max_bulk_query_len(dev));
-+
- 	last = list_last_entry(&fc_stats->counters, struct mlx5_fc, list);
- 
- 	counter = list_first_entry(&fc_stats->counters, struct mlx5_fc,
-@@ -453,12 +442,11 @@ EXPORT_SYMBOL(mlx5_fc_destroy);
- int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- {
- 	struct mlx5_fc_stats *fc_stats;
--	int init_bulk_len;
--	int init_out_len;
- 
- 	fc_stats = kzalloc(sizeof(*fc_stats), GFP_KERNEL);
- 	if (!fc_stats)
- 		return -ENOMEM;
-+	dev->priv.fc_stats = fc_stats;
- 
- 	spin_lock_init(&fc_stats->counters_idr_lock);
- 	idr_init(&fc_stats->counters_idr);
-@@ -466,12 +454,10 @@ int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- 	init_llist_head(&fc_stats->addlist);
- 	init_llist_head(&fc_stats->dellist);
- 
--	init_bulk_len = get_init_bulk_query_len(dev);
--	init_out_len = mlx5_cmd_fc_get_bulk_query_out_len(init_bulk_len);
--	fc_stats->bulk_query_out = kzalloc(init_out_len, GFP_KERNEL);
-+	/* Allocate initial (small) bulk query buffer. */
-+	mlx5_fc_stats_bulk_query_buf_realloc(dev, get_init_bulk_query_len(dev));
- 	if (!fc_stats->bulk_query_out)
- 		goto err_bulk;
--	fc_stats->bulk_query_len = init_bulk_len;
- 
- 	fc_stats->wq = create_singlethread_workqueue("mlx5_fc");
- 	if (!fc_stats->wq)
-@@ -481,12 +467,11 @@ int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- 	INIT_DELAYED_WORK(&fc_stats->work, mlx5_fc_stats_work);
- 
- 	mlx5_fc_pool_init(&fc_stats->fc_pool, dev);
--	dev->priv.fc_stats = fc_stats;
- 
- 	return 0;
- 
- err_wq_create:
--	kfree(fc_stats->bulk_query_out);
-+	kvfree(fc_stats->bulk_query_out);
- err_bulk:
- 	kfree(fc_stats);
- 	return -ENOMEM;
-@@ -512,7 +497,7 @@ void mlx5_cleanup_fc_stats(struct mlx5_core_dev *dev)
- 
- 	mlx5_fc_pool_cleanup(&fc_stats->fc_pool);
- 	idr_destroy(&fc_stats->counters_idr);
--	kfree(fc_stats->bulk_query_out);
-+	kvfree(fc_stats->bulk_query_out);
- 	kfree(fc_stats);
- }
- 
+ 	/* If credits accumulated at a higher w, apply them gently now. */
+ 	if (tp->snd_cwnd_cnt >= w) {
+ 		tp->snd_cwnd_cnt = 0;
 -- 
 2.53.0
 
