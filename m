@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436604;
-	b=NEOyhMDLQRJnyYx1OuGkzxHm+JBo2AeyLgTpAGzY8rjDjJfOp+ri9Rp19TH/1W9yudM3
-	 dpR64uqZxXMBHiIjky7kSxFlBzdIciPQTCCWiX7e2Z7fy/HwjialT2Y9v78e3n/VbzUT2
-	 uJg767YrLsM/9wJxBfBx5aUfTMKtX69r3j0L6WL9pT4BBZYRJwJzaytEnMUs+ckLK18WI
-	 FURktf7Qfci0Ib8/S5vApGbYtOHwufr8qrHHBOLPR8CrqPWS28i3EtAMOnYcWghvAsVNi
-	 yg2Fz5YuAX1qZ/JHwM10C0cVEMByskvaWAarww3MTdTV7lCuvzgK3wqLZSCBbi3NcdQ==
+	t=1797436607;
+	b=w4wkwR2TdjPvOPf0JxpyZIbFPaw7jRGHigJNb96sEAPceYptfH+aSfx+b6go2JWJFJ6e
+	 9nSHm0tD0iyYE/Ca2cMKlGbbIhZctffbWaF0TUhQVM7qG53TIs/GbLwAuTqjSSmF/kjrr
+	 1gNFvCXpkBgEqWfXtUEe14d3TJ9buuqrtiN1WvPlA9KTxTrzzlVF/ql9rvzMSfbai0Y3i
+	 GwDhdQiXnk/4NV0Bu7OA7i5DQ+F+F9NC+XncFUH1E/rmDBr0dKBNtzvqmoD2AbLmtDWGl
+	 q+aFaEGK0s9zfZx1rW6EQoJpjVy1TSQ75CkutmXaIy1GZgoJgNCo4muvhuDA7A7fWGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tLhknR5LE7V8iiBLaLHom5/nfkly6Q2lpYqi3tUFFMA=;
-	b=F5da9cmqc/Gw4oKyzPaz8ID7AJG2WEWs2sVLcxk7EsbDGljE3JdChrq4AHR29v4POa6e
-	 HdYrv1q2hGgKE0EMW88DBzVmXe8M+qSfzPqS5OOMCZnZEsTk3c0pkzSa6CE7PFhQvEpL4
-	 4K6YMFgxOxzu39doVaVEX00OiU9XRcTqOYneOYyIRmFAZHFB2YZ5PzvxoThfSwlSLNEOq
-	 t7PntxlxJIvU+hiaM9gi1JKtLN/i4Wes6TMm0GM2SCIFVMbLfkzvHLCrMcDIRViEnHgB5
-	 BeR/NFialOz3yRnYcSNqoQhruoTkJ9laztvbPeGUgScY1YFxXE48BdlPRab2nqcTvyg==
+	bh=byPILq7WB09a7ObbO1vIzyAwu/6TiveVfKZJGVTj2Rc=;
+	b=kXZX07gWdBH4jJOWA95f4Ihg/eEyINhU75HL30/cIr8fZNhR/6jTo6EM+CovfbmMZ8Wj
+	 uVQVasCsqB57vN36ZRfMr2a1b5gkQlFxbtsWn5jXQIYGKp5pnzq6ipLy/8cV2zq0YD9Oa
+	 uGqDrwFRoXayK7YCqg+K3J9HjR+Nx/pAaztp4Kq+50n7zZs1a1Chz8UOAdXSvs1iHeX3T
+	 5pyKKGUWtqsQ1Z12AGrlPLv03Psjk4SjHoktucH0Vq60Xv1pbi5Lk3V6yvZuUuH3KBnM8
+	 1BPpfsSF/i7CBecmNaqGs9IUcndc1Ik9I+I1x2lJbDvVnmiKITW5AGQ4YrZygdgU7rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i1c0WmdO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxokr0px;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ABEA606A31D;
-	Wed, 16 Dec 2026 15:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD1C606A31D;
+	Wed, 16 Dec 2026 15:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i1c0WmdO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6D0D1F00936;
-	Wed, 16 Dec 2026 15:56:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxokr0px
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03AE1F00936;
+	Wed, 16 Dec 2026 15:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436604;
-	bh=tLhknR5LE7V8iiBLaLHom5/nfkly6Q2lpYqi3tUFFMA=;
+	s=korg; t=1797436607;
+	bh=byPILq7WB09a7ObbO1vIzyAwu/6TiveVfKZJGVTj2Rc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i1c0WmdOPY13ZtDNeahL02VCsrny0x/jUWuxoz+ni0E7A2eGUJ7SELgYW4ypvNdHy
-	 Rxc26AYVibojEa8ry4vrXxjy5533cG/yAUIjQL0UScOoRfstSEkJBx6dBQcThzHwJw
-	 TX8zOorPvCvhfLviVLE8jIorqJo6iBPzRbN1aRfo=
+	b=mxokr0pxK9889hR3IcyMeQ093wQ3f68UCfrrFka68oDHPc08s3Ty8a5+PW8n4w2Jc
+	 3X8hyct8TkTbcgrnm86h7cz3cSjXalyMm8oUaiBAoUhHQk0axgxsnvVPiXbPD9XfJv
+	 NrwQbgSw4pncVLM7B2tpkvY+LlsTBKkwLeWLNaKg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com,
-	Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1116/1124] lsm: dont call d_path() when current->fs is NULL
-Date: Wed, 16 Dec 2026 15:54:17 +0100
-Message-ID: <20261216145410.831844170@linuxfoundation.org>
+Subject: [PATCH 7.3 1117/1124] can: proc: remove pointers from CAN specific proc output
+Date: Wed, 16 Dec 2026 15:54:18 +0100
+Message-ID: <20261216145410.858018830@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,176 +69,272 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-[ Upstream commit cd045136b894113ca6e2a828738ba7c9a018723e ]
+commit b98179a6e1948c87539f77b387ac785beb5802c6 upstream.
 
-When the last reference to a file is put from exit_task_work(), the task
-has already run exit_fs(), so current->fs is NULL.
+The proc content in /proc/net/can/ and /proc/net/can-bcm/ is intended to
+check the internal filter lists (af_can, can_raw) and the efficiency and
+functionality of can_bcm jobs. While exposing kernel addresses was
+acceptable when this code was written the times have changed and multiple
+attempts have been made to hash or remove such now sensitive data.
 
-syzbot reported:
+This patch removes the disclosure of pointers and instead provides the
+function names and sock inode numbers when available. When the function
+name can not be resolved (e.g. KALLSYMS=n or stripped module symbols)
+%ps would fall back to the raw text address. Therefore (unknown) is
+printed instead in this case. As there's no known tooling around the CAN
+specific proc output breaking the ABI with this rework creates no issue.
 
-Call trace:
- get_fs_root_rcu fs/d_path.c:244 [inline]
- d_path+0x224/0x4dc fs/d_path.c:287
- audit_log_d_path+0xdc/0x19c kernel/audit.c:2221
- audit_log_lsm_data+0xe0/0x12d0 security/lsm_audit.c:199
- dump_common_audit_data security/lsm_audit.c:421 [inline]
-...
- security_file_open+0xec/0x258 security/security.c:2739
- do_dentry_open+0x2a8/0xfbc fs/open.c:973
- vfs_open+0x44/0x2dc fs/open.c:1101
- dentry_open+0x74/0xc0 fs/open.c:1124
-...
- security_file_release+0x84/0x148 security/security.c:2424
- __fput+0x2c4/0x74c fs/file_table.c:506
- ____fput+0x20/0x30 fs/file_table.c:541
- task_work_run+0x1cc/0x25c kernel/task_work.c:233
- exit_task_work include/linux/task_work.h:40 [inline]
- do_exit+0x58c/0x1a74 kernel/exit.c:986
-
-d_path() renders a path relative to current->fs->root.  After exit_fs()
-there is no such root, and no substitute root is meaningful: the
-record's pid/comm describe a task that can no longer name the file, and
-the file may have been opened by a different task entirely.  Falling
-back to another root would produce a well-formed but misleading path,
-so report the field as path=?
-
-Handle this in audit_log_lsm_data(), where the meaning of the field is
-known, for LSM_AUDIT_DATA_PATH (Smack file_open), LSM_AUDIT_DATA_FILE
-(SELinux file_open), LSM_AUDIT_DATA_IOCTL_OP and the AF_UNIX path in
-LSM_AUDIT_DATA_NET.
-
-Cc: stable@vger.kernel.org
-Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
-Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=975ace299d6ba2eb1cea
-Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261027-can-rx-lock-v12-7-eb5afc2d8b9b@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Stable-dep-of: 2caf66eca1bc ("can: bcm: do not remove the procfs entry in bcm_notify()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/lsm_audit.c |   70 ++++++++++++++++++++++-----------------------------
- 1 file changed, 31 insertions(+), 39 deletions(-)
+ Documentation/networking/can.rst |   16 ++++++++++------
+ include/linux/can/core.h         |    2 +-
+ net/can/af_can.c                 |    6 +++---
+ net/can/af_can.h                 |    2 +-
+ net/can/bcm.c                    |   14 +++++++-------
+ net/can/gw.c                     |    2 +-
+ net/can/isotp.c                  |    4 ++--
+ net/can/j1939/main.c             |    2 +-
+ net/can/proc.c                   |   26 ++++++++++++++++----------
+ net/can/raw.c                    |    4 ++--
+ 10 files changed, 44 insertions(+), 34 deletions(-)
 
---- a/security/lsm_audit.c
-+++ b/security/lsm_audit.c
-@@ -169,6 +169,27 @@ static inline void print_ipv4_addr(struc
- 		audit_log_format(ab, " %s=%d", name2, ntohs(port));
+--- a/Documentation/networking/can.rst
++++ b/Documentation/networking/can.rst
+@@ -1040,17 +1040,21 @@ As described in :ref:`socketcan-receive-
+ lists to deliver received CAN frames to CAN protocol modules. These
+ receive lists, their filters and the count of filter matches can be
+ checked in the appropriate receive list. All entries contain the
+-device and a protocol module identifier::
++CAN network device, the filter (can_id/can_mask), the number of filter
++matches, the inode number of the subscribing socket and the name of the
++receive function. A sock_inode of 0 denotes a kernel internal subscriber
++without a socket (e.g. CAN gateway or J1939). When the function name can
++not be resolved (e.g. with CONFIG_KALLSYMS=n) "(unknown)" is printed::
+ 
+     foo@bar:~$ cat /proc/net/can/rcvlist_all
+ 
+     receive list 'rx_all':
+-      (vcan3: no entry)
+-      (vcan2: no entry)
+-      (vcan1: no entry)
+-      device   can_id   can_mask  function  userdata   matches  ident
+-       vcan0     000    00000000  f88e6370  f6c6f400         0  raw
+       (any: no entry)
++      device   can_id   can_mask   matches  sock_inode  function
++       vcan0     000    00000000         0       63586  raw_rcv [can_raw]
++      (vcan1: no entry)
++      (vcan2: no entry)
++      (vcan3: no entry)
+ 
+ In this example an application requests any CAN traffic from vcan0::
+ 
+--- a/include/linux/can/core.h
++++ b/include/linux/can/core.h
+@@ -51,7 +51,7 @@ extern void can_proto_unregister(const s
+ int can_rx_register(struct net *net, struct net_device *dev,
+ 		    canid_t can_id, canid_t mask,
+ 		    void (*func)(struct sk_buff *, void *),
+-		    void *data, char *ident, struct sock *sk);
++		    void *data, u64 ino, struct sock *sk);
+ 
+ extern void can_rx_unregister(struct net *net, struct net_device *dev,
+ 			      canid_t can_id, canid_t mask,
+--- a/net/can/af_can.c
++++ b/net/can/af_can.c
+@@ -418,7 +418,7 @@ static struct hlist_head *can_rcv_list_f
+  * @mask: CAN mask (see description)
+  * @func: callback function on filter match
+  * @data: returned parameter for callback function
+- * @ident: string for calling module identification
++ * @ino: inode number of sock (0 = unknown)
+  * @sk: socket pointer (might be NULL)
+  *
+  * Description:
+@@ -443,7 +443,7 @@ static struct hlist_head *can_rcv_list_f
+  */
+ int can_rx_register(struct net *net, struct net_device *dev, canid_t can_id,
+ 		    canid_t mask, void (*func)(struct sk_buff *, void *),
+-		    void *data, char *ident, struct sock *sk)
++		    void *data, u64 ino, struct sock *sk)
+ {
+ 	struct receiver *rcv;
+ 	struct hlist_head *rcv_list;
+@@ -473,7 +473,7 @@ int can_rx_register(struct net *net, str
+ 	atomic_long_set(&rcv->matches, 0);
+ 	rcv->func = func;
+ 	rcv->data = data;
+-	rcv->ident = ident;
++	rcv->ino = ino;
+ 	rcv->sk = sk;
+ 
+ 	hlist_add_head_rcu(&rcv->list, rcv_list);
+--- a/net/can/af_can.h
++++ b/net/can/af_can.h
+@@ -55,7 +55,7 @@ struct receiver {
+ 	atomic_long_t matches;
+ 	void (*func)(struct sk_buff *skb, void *data);
+ 	void *data;
+-	char *ident;
++	u64 ino;
+ 	struct sock *sk;
+ 	struct rcu_head rcu;
+ };
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -222,9 +222,7 @@ static int bcm_proc_show(struct seq_file
+ 	struct bcm_sock *bo = bcm_sk(sk);
+ 	struct bcm_op *op;
+ 
+-	seq_printf(m, ">>> socket %pK", sk->sk_socket);
+-	seq_printf(m, " / sk %pK", sk);
+-	seq_printf(m, " / bo %pK", bo);
++	seq_printf(m, ">>> sock inode %s", bo->procname);
+ 	seq_printf(m, " / dropped %lu", bo->dropped_usr_msgs);
+ 	seq_printf(m, " / bound %s", bcm_proc_getifname(net, ifname, bo->ifindex));
+ 	seq_printf(m, " <<<\n");
+@@ -1527,7 +1525,7 @@ static int bcm_rx_setup(struct bcm_msg_h
+ 						      op->can_id,
+ 						      REGMASK(op->can_id),
+ 						      bcm_rx_handler, op,
+-						      "bcm", sk);
++						      sock_i_ino(sk), sk);
+ 
+ 				/* keep a tracked reference so that a later
+ 				 * unregister can safely reach the device even
+@@ -1551,7 +1549,8 @@ static int bcm_rx_setup(struct bcm_msg_h
+ 		} else {
+ 			err = can_rx_register(sock_net(sk), NULL, op->can_id,
+ 					      REGMASK(op->can_id),
+-					      bcm_rx_handler, op, "bcm", sk);
++					      bcm_rx_handler, op,
++					      sock_i_ino(sk), sk);
+ 		}
+ 
+ 		if (err) {
+@@ -2073,8 +2072,9 @@ static int bcm_connect(struct socket *so
+ 
+ #if IS_ENABLED(CONFIG_PROC_FS)
+ 	if (net->can.bcmproc_dir) {
+-		/* unique socket address as filename */
+-		sprintf(bo->procname, "%llu", sock_i_ino(sk));
++		/* use unique socket inode number as filename */
++		snprintf(bo->procname, sizeof(bo->procname),
++			 "%llu", sock_i_ino(sk));
+ 		bo->bcm_proc_read = proc_create_net_single(bo->procname, 0644,
+ 						     net->can.bcmproc_dir,
+ 						     bcm_proc_show, sk);
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -580,7 +580,7 @@ static inline int cgw_register_filter(st
+ {
+ 	return can_rx_register(net, gwj->src.dev, gwj->ccgw.filter.can_id,
+ 			       gwj->ccgw.filter.can_mask, can_can_gw_rcv,
+-			       gwj, "gw", NULL);
++			       gwj, 0, NULL);
  }
  
-+static void audit_log_lsm_inode(struct audit_buffer *ab, struct inode *inode)
-+{
-+	if (!inode)
-+		return;
+ static inline void cgw_unregister_filter(struct net *net, struct cgw_job *gwj)
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1651,13 +1651,13 @@ static int isotp_bind(struct socket *soc
+ 
+ 	/* register for echo skb's first (no echo traffic at this point) */
+ 	err = can_rx_register(net, dev, tx_id, SINGLE_MASK(tx_id),
+-			      isotp_rcv_echo, sk, "isotpe", sk);
++			      isotp_rcv_echo, sk, sock_i_ino(sk), sk);
+ 	if (err)
+ 		goto out_put_dev;
+ 
+ 	if (isotp_register_rxid(so)) {
+ 		err = can_rx_register(net, dev, rx_id, SINGLE_MASK(rx_id),
+-				      isotp_rcv, sk, "isotp", sk);
++				      isotp_rcv, sk, sock_i_ino(sk), sk);
+ 		if (err) {
+ 			/* unregister echo skb subscription */
+ 			can_rx_unregister(net, dev, tx_id, SINGLE_MASK(tx_id),
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -184,7 +184,7 @@ static int j1939_can_rx_register(struct
+ 
+ 	j1939_priv_get(priv);
+ 	ret = can_rx_register(dev_net(ndev), ndev, J1939_CAN_ID, J1939_CAN_MASK,
+-			      j1939_can_recv, priv, "j1939", NULL);
++			      j1939_can_recv, priv, 0, NULL);
+ 	if (ret < 0) {
+ 		j1939_priv_put(priv);
+ 		return ret;
+--- a/net/can/proc.c
++++ b/net/can/proc.c
+@@ -204,26 +204,32 @@ static void can_print_rcvlist(struct seq
+ 	struct receiver *r;
+ 
+ 	hlist_for_each_entry_rcu(r, rx_list, list) {
++		char symcheck[4];
+ 		char *fmt = (r->can_id & CAN_EFF_FLAG)?
+-			"   %-5s  %08x  %08x  %pK  %pK  %8ld  %s\n" :
+-			"   %-5s     %03x    %08x  %pK  %pK  %8ld  %s\n";
++			"  %6s  %08x  %08x  %8ld  %10llu" :
++			"  %6s     %03x    %08x  %8ld  %10llu";
+ 
+ 		seq_printf(m, fmt, DNAME(dev), r->can_id, r->mask,
+-			   r->func, r->data, atomic_long_read(&r->matches),
+-			   r->ident);
++			   atomic_long_read(&r->matches), r->ino);
 +
-+	audit_log_format(ab, " dev=");
-+	audit_log_untrustedstring(ab, inode->i_sb->s_id);
-+	audit_log_format(ab, " ino=%llu", inode->i_ino);
-+}
-+
-+static void audit_log_lsm_path(struct audit_buffer *ab, struct inode *inode,
-+			       const struct path *path)
-+{
-+	if (current->fs)
-+		audit_log_d_path(ab, " path=", path);
-+	else
-+		audit_log_format(ab, " path=?");
-+
-+	audit_log_lsm_inode(ab, inode);
-+}
-+
- /**
-  * audit_log_lsm_data - helper to log common LSM audit data
-  * @ab : the audit buffer
-@@ -194,60 +215,33 @@ void audit_log_lsm_data(struct audit_buf
- 		audit_log_format(ab, " capability=%d ", a->u.cap);
- 		break;
- 	case LSM_AUDIT_DATA_PATH: {
--		struct inode *inode;
--
--		audit_log_d_path(ab, " path=", &a->u.path);
-+		struct inode *inode = d_backing_inode(a->u.path.dentry);
- 
--		inode = d_backing_inode(a->u.path.dentry);
--		if (inode) {
--			audit_log_format(ab, " dev=");
--			audit_log_untrustedstring(ab, inode->i_sb->s_id);
--			audit_log_format(ab, " ino=%llu", inode->i_ino);
--		}
-+		audit_log_lsm_path(ab, inode, &a->u.path);
- 		break;
++		/* %ps falls back to the raw text address when the symbol
++		 * can not be resolved (KALLSYMS=n, stripped module symbols)
++		 */
++		snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
++		if (strncmp(symcheck, "0x", 2))
++			seq_printf(m, "  %ps\n", r->func);
++		else
++			seq_puts(m, "  (unknown)\n");
  	}
- 	case LSM_AUDIT_DATA_FILE: {
--		struct inode *inode;
--
--		audit_log_d_path(ab, " path=", &a->u.file->f_path);
-+		struct inode *inode = file_inode(a->u.file);
+ }
  
--		inode = file_inode(a->u.file);
--		if (inode) {
--			audit_log_format(ab, " dev=");
--			audit_log_untrustedstring(ab, inode->i_sb->s_id);
--			audit_log_format(ab, " ino=%llu", inode->i_ino);
--		}
-+		audit_log_lsm_path(ab, inode, &a->u.file->f_path);
- 		break;
- 	}
- 	case LSM_AUDIT_DATA_IOCTL_OP: {
--		struct inode *inode;
--
--		audit_log_d_path(ab, " path=", &a->u.op->path);
--
--		inode = a->u.op->path.dentry->d_inode;
--		if (inode) {
--			audit_log_format(ab, " dev=");
--			audit_log_untrustedstring(ab, inode->i_sb->s_id);
--			audit_log_format(ab, " ino=%llu", inode->i_ino);
--		}
-+		struct inode *inode = a->u.op->path.dentry->d_inode;
+ static void can_print_recv_banner(struct seq_file *m)
+ {
+ 	/*
+-	 *                  can1.  00000000  00000000  00000000
+-	 *                 .......          0  tp20
++	 *    device   can_id   can_mask   matches  sock_inode  function
++	 *     vcan0     000    00000000         0       43798  raw_rcv [can_raw]
+ 	 */
+-	if (IS_ENABLED(CONFIG_64BIT))
+-		seq_puts(m, "  device   can_id   can_mask      function          userdata       matches  ident\n");
+-	else
+-		seq_puts(m, "  device   can_id   can_mask  function  userdata   matches  ident\n");
++	seq_puts(m, "  device   can_id   can_mask   matches  sock_inode  function\n");
+ }
  
-+		audit_log_lsm_path(ab, inode, &a->u.op->path);
- 		audit_log_format(ab, " ioctlcmd=0x%x", a->u.op->cmd);
- 		break;
- 	}
- 	case LSM_AUDIT_DATA_DENTRY: {
--		struct inode *inode;
-+		struct inode *inode = d_backing_inode(a->u.dentry);
+ static int can_stats_proc_show(struct seq_file *m, void *v)
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -229,7 +229,7 @@ static int raw_enable_filters(struct net
+ 		cond_resched();
+ 		err = can_rx_register(net, dev, filter[i].can_id,
+ 				      filter[i].can_mask,
+-				      raw_rcv, sk, "raw", sk);
++				      raw_rcv, sk, sock_i_ino(sk), sk);
+ 		if (err) {
+ 			/* clean up successfully registered filters */
+ 			while (--i >= 0)
+@@ -250,7 +250,7 @@ static int raw_enable_errfilter(struct n
  
- 		audit_log_format(ab, " name=");
- 		spin_lock(&a->u.dentry->d_lock);
- 		audit_log_untrustedstring(ab, a->u.dentry->d_name.name);
- 		spin_unlock(&a->u.dentry->d_lock);
+ 	if (err_mask)
+ 		err = can_rx_register(net, dev, 0, err_mask | CAN_ERR_FLAG,
+-				      raw_rcv, sk, "raw", sk);
++				      raw_rcv, sk, sock_i_ino(sk), sk);
  
--		inode = d_backing_inode(a->u.dentry);
--		if (inode) {
--			audit_log_format(ab, " dev=");
--			audit_log_untrustedstring(ab, inode->i_sb->s_id);
--			audit_log_format(ab, " ino=%llu", inode->i_ino);
--		}
-+		audit_log_lsm_inode(ab, inode);
- 		break;
- 	}
- 	case LSM_AUDIT_DATA_INODE: {
-@@ -263,9 +257,7 @@ void audit_log_lsm_data(struct audit_buf
- 			audit_log_untrustedstring(ab, dentry->d_name.name);
- 			spin_unlock(&dentry->d_lock);
- 		}
--		audit_log_format(ab, " dev=");
--		audit_log_untrustedstring(ab, inode->i_sb->s_id);
--		audit_log_format(ab, " ino=%llu", inode->i_ino);
-+		audit_log_lsm_inode(ab, inode);
- 		rcu_read_unlock();
- 		break;
- 	}
-@@ -321,7 +313,7 @@ void audit_log_lsm_data(struct audit_buf
- 				if (!addr)
- 					break;
- 				if (u->path.dentry) {
--					audit_log_d_path(ab, " path=", &u->path);
-+					audit_log_lsm_path(ab, NULL, &u->path);
- 					break;
- 				}
- 				len = addr->len-sizeof(short);
+ 	return err;
+ }
 
 
