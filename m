@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399714;
-	b=x1Rq5WRotwlebg/x7SEnGKpI+RTnGoOuqFzNgNs20o5q2ioo6/ym+5RyEQHVmoTqJJQO
-	 4g0kufX4kYhPmOkz3WopjyPZgwDymZOJ7rjNzPclypqj1faTM1jxS867QA2hU2MiiEwsh
-	 VfmZlnoaynGihnYWEpJMYCFpk7QZ37qCxeJCDog7YrSSj7pQhU9iEzySQErcE866Ub0Cd
-	 mEbyCAsi3cleXMsgvPBLBLv9pGje7j0NLxMpMFZSb+wtkO6HBYg3e5VRAYBJGIZhQcC0e
-	 TZd2Y+JzE4mEukuhWCrMljtejKanW8KNKi2I3pkRzR/j39Jt4pskK/CzD3ngbzKmh3g==
+	t=1797399728;
+	b=bQo/gDpWLo+85xstwBM6syrvL/xqZgmgNDxXirPg3c1NB02npBgIRBiaTIhStrtvII0O
+	 Rb2d52sDJ3YvxB/V6gOAcycnu1mZdEl8kvtyJvW+1kh1JEzeytkV/EPVcboQkdrC35DBL
+	 WU9Zk04He7anUCBxbjf+5oP/z3Hj2Jy1CJXISGxS+af98gIXV9CVX1Ky4yOoe30ilqvo0
+	 csNyaftYs8eVg/CXx4VnmIMgi23SUnDCfrhoNKBxw0LEF/eiMBJ8buUngUfeaOaLm7aVs
+	 2leGtiWoOMW8yp71miYO3TT7nn4J+MgvyXFTukwUYEvq8HA3VTQeX7z2THlOtUZDfFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399728;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+Uo7VXX8uf+aXhZp6lDo9ukFFd0ZKh1vhY/i1Jy1umw=;
-	b=z5XSE+d4h/TFxRDBZHIez1LsfiYLcWW/oC1RM+moOODZMjc5rOn38ry1tT0h1v7/GBoX
-	 2ts9x0kPwaGky1n43Y1+i6DY+OJrH0+4l4Ze3m8brPw6XKVKpDyHoQ07tIZoRG+Tlq7TG
-	 hTsKp8je/WnG0Qi8i8fEbsFAtuItarUWtiyoJyfrgeN/77RzXgQqEy1c8FxE6yr4dRf8r
-	 kfgRnBEfqN00ISjFOvi69Lvi3K7ZJc+JvKfG9/3+O3go/j3/WPdyRwHDLf7O2058/oqlW
-	 hXunL/Cex1VEjbE26GWA/CrKp0oPLZMNPCcsEfZBBxqDKCpzOlWB8p7z89g/SGb/5yw==
+	bh=akglNamF/kLtbDMd8Bnc6bgnKpTojQka91kh//er1NE=;
+	b=qdIuS+N5o03lUN/+swQmbhy1qiHOJkQ/CW+87xvNBTunj+9jNG70V0Ie0nE8XUhUnVHf
+	 W/Qb/9DLS17d47qY1CoDj6/ir1SK2ap8PDD6bnJb0ryG2CcFQcFG7hO8wLM9Oo/7Avqfl
+	 PJQBPGCFqll/wwatir/O40OefEnAgZuTq0XspttzpcRw2RyIr/ZieSJ+vSnYUZVVrowFa
+	 MCJPRScFbjGvd5dmidNIKnso8vSZwntBE3FRzQ8d3sNSJ96Ft5t24JrZiuwCBtOg4lFhT
+	 8nGCk3FN+LqNBJWcWHa+mND4ir+4KxVNt5u6KRnVcgc8B1cXkpekkfsnuW+VeoUbAtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKO8JDLo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVvQgI4G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBB3606A31F;
-	Wed, 16 Dec 2026 05:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8457F606A31D;
+	Wed, 16 Dec 2026 05:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKO8JDLo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7E51F0156B;
-	Wed, 16 Dec 2026 05:41:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oVvQgI4G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB5C1F0156B;
+	Wed, 16 Dec 2026 05:41:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399713;
-	bh=+Uo7VXX8uf+aXhZp6lDo9ukFFd0ZKh1vhY/i1Jy1umw=;
+	s=k20260515; t=1797399728;
+	bh=akglNamF/kLtbDMd8Bnc6bgnKpTojQka91kh//er1NE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nKO8JDLovT3tQ8KuYqvks85wltpYEUmDrsF54I9QUG3bce8AfiLpqkdJy1yOnYmFv
-	 uELasz6UXj/FTG3WS3b8IgH0BRWV5j5Wief/PtRsW6WjAOeQTYxiz87zhccdkNcrxJ
-	 XRHUkSeJB6XpvT2HPG8kl02wZqU/9QXIoNzlt0goviegkT1ReyKDnSp5gMSShCaHgH
-	 vXDYzuI+TMXZ4F0hfz90w6rulQ6q6ufFij2ZB5wZtjzvfGijP4mWG3vxG0idOTrk+j
-	 qxk9Tf9pIEh5QF+DE4v0pKqha63pzM+BpPCKSmC1+umtiGbJHgNFNhYMvVQGkZkikv
-	 xCfzilSaElOIQ==
+	b=oVvQgI4GbFOw4gW0rjv8cJFb3Emby10BDTWU2/zlY+1pP1GtDPUnDCrGcViCoSZIf
+	 2L5AccvQevvgdT2Pv6qYNcLAivsB+FiThpIa9PvUVspu/s/R4mT6+gJriAIl/tVGxW
+	 SYJVOEOTCZK5SB582iP80GlP+sKZGOWbuzv6pSGNtg/UuNMwzoMGQQCnxoDa5lsJRU
+	 CaF/+LCpRWSP2oD924af0bkbNqHqrZF6brUdhK+LytFXoSgImisbUDbJ+xcOH8qhqp
+	 IhgCDDcm0vapLzNBbQyK/q7PUbLMO6+n4Ahof9OVg2QzcDBUfOeUta91hNumGrJ0h0
+	 8zbbnIZZWyLRg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 14/37] drivers: hv: Allocate shared VMBus chunks with alloc_cc_shared_node
-Date: Wed, 16 Dec 2026 11:07:44 +0530
-Message-ID: <20261216053807.127524-15-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 15/37] virt: tdx-guest: Allocate quote buffer with alloc_cc_shared
+Date: Wed, 16 Dec 2026 11:07:45 +0530
+Message-ID: <20261216053807.127524-16-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,124 +100,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use alloc_cc_shared_node() for VMBus chunks that need sharing,
-preserving NUMA placement and the fallback to smaller requested orders.
-Release each complete allocation with free_cc_shared() after removing
-the vmap. Keep vzalloc() for buffers that do not require decryption.
-
-Map only the requested pages from each chunk. If the sharing granule
-requires a larger allocation, retain the unused pages.
+Use alloc_cc_shared() and free_cc_shared() to handle allocation, zeroing
+and the shared/private transitions. The allocator rounds the requested
+byte count and records the full allocation size, so the driver no longer
+needs to calculate page counts for either transition or cleanup.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/hv/channel.c | 44 +++++++++++++-------------------------------
- 1 file changed, 13 insertions(+), 31 deletions(-)
+ drivers/virt/coco/tdx-guest/tdx-guest.c | 29 +++----------------------
+ 1 file changed, 3 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index 997e78182f8d..9f93cfeb17b9 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -8,6 +8,7 @@
-  */
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+diff --git a/drivers/virt/coco/tdx-guest/tdx-guest.c b/drivers/virt/coco/tdx-guest/tdx-guest.c
+index 11d741da3b35..a7c1cf71f7a6 100644
+--- a/drivers/virt/coco/tdx-guest/tdx-guest.c
++++ b/drivers/virt/coco/tdx-guest/tdx-guest.c
+@@ -7,13 +7,13 @@
+ 
+ #define pr_fmt(fmt)			KBUILD_MODNAME ": " fmt
  
 +#include <linux/cc_shared.h>
  #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
-@@ -634,15 +635,8 @@ void vmbus_free_buffer(void *addr, struct page **chunks, u32 chunk_cnt)
+ #include <linux/miscdevice.h>
+ #include <linux/mm.h>
+ #include <linux/module.h>
+ #include <linux/string.h>
+ #include <linux/uaccess.h>
+-#include <linux/set_memory.h>
+ #include <linux/io.h>
+ #include <linux/delay.h>
+ #include <linux/sockptr.h>
+@@ -227,35 +227,12 @@ static size_t get_quote_buf_size(void)
  
- 	vunmap(addr);
- 
--	for (i = 0; i < chunk_cnt; i++) {
--		unsigned long vaddr =
--			(unsigned long)page_address(chunks[i]);
--		unsigned int order = folio_order(page_folio(chunks[i]));
+ static void free_quote_buf(struct tdx_quote_buf *buf)
+ {
+-	size_t alloc_size = PAGE_ALIGN(get_quote_buf_size());
+-	unsigned int count;
 -
--		if (set_memory_encrypted(vaddr, 1U << order))
--			continue;
--		__free_pages(chunks[i], order);
+-	count = alloc_size >> PAGE_SHIFT;
+-
+-	if (set_memory_encrypted((unsigned long)buf, count)) {
+-		pr_err("Failed to restore encryption mask for Quote buffer, leak it\n");
+-		return;
 -	}
-+	for (i = 0; i < chunk_cnt; i++)
-+		free_cc_shared(page_address(chunks[i]));
- 
- 	kvfree(chunks);
+-
+-	free_pages_exact(buf, alloc_size);
++	free_cc_shared(buf);
  }
-@@ -661,9 +655,9 @@ EXPORT_SYMBOL_GPL(vmbus_free_buffer);
-  *
-  * Buffers requiring decryption are allocated as a series of
-  * physically-contiguous chunks, starting at MAX_PAGE_ORDER and falling back to
-- * smaller orders on allocation failure. Each chunk is transitioned to
-- * host-visible via set_memory_decrypted() on its direct-map address, then all
-- * chunks are combined into a virtually-contiguous range via vmap().
-+ * smaller orders on allocation failure. alloc_cc_shared_node() makes each
-+ * chunk host-visible and zeroes it, then the requested pages are combined
-+ * into a virtually-contiguous range via vmap().
-  *
-  * Return: the buffer's virtual address, or NULL on failure.
-  */
-@@ -681,7 +675,6 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 	u32 chunk_cnt = 0;
- 	void *addr;
- 	u32 i;
--	int ret;
  
- 	*chunks_out = NULL;
- 	*chunk_cnt_out = 0;
-@@ -704,6 +697,7 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 
- 	while (remaining) {
- 		struct page *page;
-+		void *chunk;
- 		gfp_t gfp;
- 
- 		order = min(order, ilog2(remaining));
-@@ -712,30 +706,20 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 		 * Use __GFP_NORETRY | __GFP_NOWARN to avoid OOM-killing,
- 		 * but try harder at order 0 since that is the final
- 		 * fallback.
--		 * __GFP_COMP stores order information in the page folio.
- 		 */
--		gfp = GFP_KERNEL | __GFP_ZERO;
-+		gfp = GFP_KERNEL;
- 		if (order)
--			gfp |= __GFP_COMP | __GFP_NORETRY | __GFP_NOWARN;
-+			gfp |= __GFP_NORETRY | __GFP_NOWARN;
- 
--		page = alloc_pages_node(cpu_to_node(channel->target_cpu),
--					gfp, order);
--		if (!page) {
-+		chunk = alloc_cc_shared_node(cpu_to_node(channel->target_cpu),
-+					     gfp, PAGE_SIZE << order);
-+		if (!chunk) {
- 			if (!order--)
- 				goto err;
- 			continue;
- 		}
- 
--		ret = set_memory_decrypted((unsigned long)page_address(page),
--					   1U << order);
--		if (ret) {
--			/*
--			 * set_memory_decrypted() failed; the page state is
--			 * unknown so it must be leaked rather than freed.
--			 */
--			goto err;
--		}
+ static struct tdx_quote_buf *alloc_quote_buf(void)
+ {
+-	size_t alloc_size = PAGE_ALIGN(get_quote_buf_size());
+-	struct tdx_quote_buf *buf;
+-	unsigned int count;
 -
-+		page = virt_to_page(chunk);
- 		chunks[chunk_cnt++] = page;
- 
- 		for (i = 0; i < (1U << order); i++)
-@@ -748,8 +732,6 @@ void *vmbus_alloc_buffer(struct vmbus_channel *channel,
- 	if (!addr)
- 		goto err;
- 
--	memset(addr, 0, nr_pages << PAGE_SHIFT);
+-	count = alloc_size >> PAGE_SHIFT;
 -
- 	kvfree(pages);
- 	*chunks_out = chunks;
- 	*chunk_cnt_out = chunk_cnt;
+-	buf = alloc_pages_exact(alloc_size, GFP_KERNEL | __GFP_ZERO);
+-	if (!buf)
+-		return NULL;
+-
+-	if (set_memory_decrypted((unsigned long)buf, count))
+-		return NULL;
+-
+-	return buf;
++	return alloc_cc_shared(GFP_KERNEL, get_quote_buf_size());
+ }
+ 
+ /*
 -- 
 2.43.0
 
