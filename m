@@ -1,50 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445027;
-	b=PCvyxSIguB/rsxvslT4UgsENcdP27hPR9L3ayiIdEF3gICT1GMYc2xVshJhCiYuCnk3J
-	 wc9fklDi9Jyh3avtS5EJqT0vUo9QSMgmEiR4dRADkmWPUQXYLq4cPI/eKaZy+TbXwJYC/
-	 aKiLwCS+dlrYevn16a2Xfsvx7H8jSlis/LxER7htMj1GwSP3y/+jnheRsYEcIKOCOxpOr
-	 pXxIKWtOTwdAZR8lUg3l5vIfiVQQ190QtY5DPmWRYjDFyeMvuxiQYwTt/oF8m8PUUwZW3
-	 vy9RM4+tqf05V79PmBg7buIf0hknLskPZbCtcvH0VSOwG7P6LRPeTBf+o1AyE/aju0Q==
+	t=1797445030;
+	b=AOtjL9di8aL1lavyh8Xho3wFHQHi3TPkRLgskvDVp7fahjNLVPfxBgK5o8yohDNuFViX
+	 zfeRRtjhZqKAuWiLvzFnB973kUN4smG9JNF3gCXwgX8EgTpUSjrlvJqs5r8dHAWKtvr3B
+	 LMEdI1GBpmqxC+Y5OVi+MmsoWnOXyqmU0tCzFl4oZKoxIOSdsoEzp8hkee5o6D8EXVVf8
+	 3e+3fdOathfPUlFlT1RaKNp4r6LfCr8N9pLeNNxmtjmzofhIZC9ax7CVeEbwYnBXEyDxj
+	 vEJTVR4NMmADflhvGFztMLs44z5O+Lsd/0RLdmgP2D1/NroQwnxf7up6r6mmAwXHSeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jpI+MNMRsCaJ8aFd1iAPDk5Qwa4Xl7M0SbTq9wTsqbU=;
-	b=ZsUG1DX6hxgonj2pETBVl0iRo7KQ6KtGXqfPDHyii6NqPVEUW2HD3ay971EZFTHasiBe
-	 IVBKLgqYpXwpa6VVczgD8v2hfwnKWTlHdmaFq5M982OVNFI53Ai5angB8+UVe/oGrJqTn
-	 VY9b8nWczKrvm/enmnkqtnS74ZTZla/77qXNom1O+CKdEYRToJ6oppjeuy3faI4iqRVQn
-	 woFkDxkQlhNx5q3hw2H6AHOSx89oizP54XfonmhHsw3TTgqzLZ3nkku8dwDgzULrgVS41
-	 MRuOceYlXb8yNmCnZuLfiGyN//cE0WDnVVMdola0LuNplEQqikmmaeeVXPB9k1TUaNQ==
+	bh=jIzW3ooqSpPtpsnmaLiobhHcqGVE31B3gwHQMNCPzy4=;
+	b=dY6XJZNar6kwI5f68y0m/l99oWRcyMA45YHvr7fFvJlB2VSj7VKCWAjt8QwLorxa4oXs
+	 ROaFIzQlKLJwmlY/0d38/+RBgC6RJ++WWfuWX02DjyADrFQKe2LhJxzqKla6EBGDtsUkA
+	 h/t5h0hWo8n4quPUnn3Y19QD/49bcJPGawbmYTuP0PopWR+TzFSOMQZ8a3tr2A9C56hZj
+	 vxiFNQwSfCMBgKs7rjvdboffCTa5ByLiklIFhGzlfqkSRe1tPqpwVbkHdX49qiWFmemfi
+	 UN2m3ReyVpHmgI5QSQNvWcrh7/Db3zgLNnmxDyB6vMuPm0CtIJfR5+B3TmbnJ99/fRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WW/tZcHU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BeQaXoYq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E19F606A33D;
-	Wed, 16 Dec 2026 18:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58459606A32C;
+	Wed, 16 Dec 2026 18:17:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WW/tZcHU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E453B1F0156A;
-	Wed, 16 Dec 2026 18:17:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BeQaXoYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA39F1F01566;
+	Wed, 16 Dec 2026 18:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445027;
-	bh=jpI+MNMRsCaJ8aFd1iAPDk5Qwa4Xl7M0SbTq9wTsqbU=;
+	s=korg; t=1797445030;
+	bh=jIzW3ooqSpPtpsnmaLiobhHcqGVE31B3gwHQMNCPzy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WW/tZcHUtl7/UwZBScyBhdlR1N9ua8X2jchwbQZ7Y90ftX7tzBoZWLpUsHFS4xI55
-	 1ZkR1Rv7Gk1FcDFIYcmQp+JMcvOFL8svmbs5oHZxcc1LS8ssiE6vsmUs6BNun+6QCN
-	 JYix3FY88j6olucBX1GunyMtTSbAazRL0vDsCbu8=
+	b=BeQaXoYqZRsUvaxxt3/hz7kgajQz9E2Di6i9qw95JuShMQeSiTaZGg1H/cIamV+XP
+	 5HpyOt/qUVjXargmDeU2Qx/5d14y0otBx+PWFPAq4S1N95CiWjOY4HWWjUuNuNPcp/
+	 QjYjgcdRr48ysoF2huiBU05HJO+SQUujQJFJdU6g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.1 316/540] pinctrl: qcom: spmi-gpio: dont cache new config until we know its applied
-Date: Wed, 16 Dec 2026 15:49:33 +0100
-Message-ID: <20261216145254.986474446@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Stefan Teodorescu <fane@google.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 317/540] KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+Date: Wed, 16 Dec 2026 15:49:34 +0100
+Message-ID: <20261216145255.016557690@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -66,59 +70,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Sean Christopherson <seanjc@google.com>
 
-commit 21d7ff7d6531b3420727539f04470ddae499592b upstream.
+[ Upstream commit d31322f7c0003c4b3cba9d44c85fd73aa877c9f9 ]
 
-pmic_gpio_config_set() modifies the in-memory settings cache before
-performing any register writes. If any of the calls to pmic_gpio_write()
-fails, the modifications are never reverted and the real state diverges
-from what linux stores in memory.
+Queue a TLB flush when eagerly splitting a huge SPTE and adding a child
+SPTE to the rmap fails due to hitting the recycle threshold.  If adding to
+the rmap fails, __rmap_add() zaps the entire list of rmaps, including the
+recently-added child SPTE.  Eliding the flush in that case is unsafe as the
+huge SPTE is still PRESENT, after the TLB flush  performed by __rmap_add(),
+i.e. can be (re)cached by running vCPUs.
 
-Work on a local copy of the relevant pad and only modify the cache after
-all writes succeeded.
+Push the TLB flush out from __rmap_add() to its two callers by returning a
+bool to indicate that a TLB flush is needed.  Return "TLB flush needed"
+instead of success/failuire so that a feature cleanup can simply return the
+result of kvm_zap_all_rmap_sptes() (which *should* always be true; if there
+isn't at least one rmap entry, then things have really gone sideways).
 
+Fixes: 0378739401cf ("KVM: x86/mmu: Avoid unnecessary flush on eager page split")
 Cc: stable@vger.kernel.org
-Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
-Closes: https://sashiko.dev/#/bug/linux-49f0403d-732b-497d-980c-109c36c92597
-Link: https://patch.msgid.link/20261110-qcom-spmi-gpio-cache-sync-v1-1-190440d0ef3e@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Stefan Teodorescu <fane@google.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261113155010.442816-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Replaced kvm_flush_remote_tlbs_gfn() with kvm_flush_remote_tlbs_with_address(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -475,12 +475,14 @@ static int pmic_gpio_config_set(struct p
- 				unsigned long *configs, unsigned nconfs)
- {
- 	struct pmic_gpio_state *state = pinctrl_dev_get_drvdata(pctldev);
--	struct pmic_gpio_pad *pad;
-+	struct pmic_gpio_pad *old, *pad, cpy;
- 	unsigned param, arg;
- 	unsigned int val;
- 	int i, ret;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 0a1318eee1ef8..9a85d762226e5 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1586,7 +1586,7 @@ static bool kvm_test_age_rmap(struct kvm *kvm, struct kvm_rmap_head *rmap_head,
  
--	pad = pctldev->desc->pins[pin].drv_data;
-+	old = pctldev->desc->pins[pin].drv_data;
-+	cpy = *old;
-+	pad = &cpy;
+ #define RMAP_RECYCLE_THRESHOLD 1000
  
- 	pad->is_enabled = true;
- 	for (i = 0; i < nconfs; i++) {
-@@ -646,8 +648,11 @@ static int pmic_gpio_config_set(struct p
- 	val = pad->is_enabled << PMIC_GPIO_REG_MASTER_EN_SHIFT;
- 
- 	ret = pmic_gpio_write(state, pad, PMIC_GPIO_REG_EN_CTL, val);
-+	if (ret < 0)
-+		return ret;
- 
--	return ret;
-+	*old = cpy;
-+	return 0;
+-static void __rmap_add(struct kvm *kvm,
++static bool __rmap_add(struct kvm *kvm,
+ 		       struct kvm_mmu_memory_cache *cache,
+ 		       const struct kvm_memory_slot *slot,
+ 		       u64 *spte, gfn_t gfn, unsigned int access)
+@@ -1606,9 +1606,9 @@ static void __rmap_add(struct kvm *kvm,
+ 		kvm->stat.max_mmu_rmap_size = rmap_count;
+ 	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
+ 		kvm_zap_all_rmap_sptes(kvm, rmap_head);
+-		kvm_flush_remote_tlbs_with_address(
+-				kvm, sp->gfn, KVM_PAGES_PER_HPAGE(sp->role.level));
++		return true;
+ 	}
++	return false;
  }
  
- static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
+ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+@@ -1616,7 +1616,11 @@ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+ {
+ 	struct kvm_mmu_memory_cache *cache = &vcpu->arch.mmu_pte_list_desc_cache;
+ 
+-	__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access);
++	if (__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access)) {
++		u64 pages = KVM_PAGES_PER_HPAGE(sptep_to_sp(spte)->role.level);
++
++		kvm_flush_remote_tlbs_with_address(vcpu->kvm, gfn & -pages, pages);
++	}
+ }
+ 
+ bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+@@ -6248,7 +6252,7 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 		 *
+ 		 * However, if a given SPTE points to a lower level page table,
+ 		 * that lower level page table may only be partially populated.
+-		 * Installing such SPTEs would effectively unmap a potion of the
++		 * Installing such SPTEs would effectively unmap a portion of the
+ 		 * huge page. Unmapping guest memory always requires a TLB flush
+ 		 * since a subsequent operation on the unmapped regions would
+ 		 * fail to detect the need to flush.
+@@ -6260,7 +6264,15 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
+ 
+ 		spte = make_huge_page_split_spte(kvm, huge_spte, sp->role, index);
+ 		mmu_spte_set(sptep, spte);
+-		__rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
++
++		/*
++		 * Queue a TLB flush if adding the SPTE to the rmap zapped the
++		 * child SPTE that was just added.  In that case, replacing the
++		 * huge SPTE with a shadow page will effectively unmap guest
++		 * memory (see above), as the huge SPTE is still PRESENT and
++		 * can be (re)cached in the TLB before it is replaced.
++		 */
++		flush |= __rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
+ 	}
+ 
+ 	__link_shadow_page(kvm, cache, huge_sptep, sp, flush);
+-- 
+2.53.0
+
 
 
