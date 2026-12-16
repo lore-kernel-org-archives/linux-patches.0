@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441043;
-	b=0NILRoBuR3TixKxFbsnBBlWqFaiISx7fU5ar8snZUoXNLFA0b0j1otXhlbpU24xdXf2H
-	 5MxHis/I9LN6Qo3EouA1oUjoesjGWtJ60Sc8t7/obvoL1XoexVMnQrVjALK2V1kq0rVEI
-	 yDMvj0gdwiSEdfDr3+o4bpTt5OnTG4LY6aHUKSxEJA+GtEhic5TeLZpGVfFjmQH8vzE2e
-	 8xXs3WV2mGub9c95monB0gSn0rdd3bbhpFsHx1sufie4iBJOreqS0jKot5RJm1ipqsxua
-	 eYelzmlarCJa0N32Kaobz2M68LlNJwL4X6jRP2kF3MlYBFfhet4ifS6CaR1/60UEeFA==
+	t=1797441045;
+	b=lIGP4CHHXwQQaCH7VyZW48KI+HQiH3yi1SrR8cKO/HipUWt6dmc48DsEuhZl+uS4MvyS
+	 nSerTTjzg11JYPxEKtcEAKQ0CrcGMSvtafQuq2IbqJiWeVf2f1WUvNE6gkMh7xx1J29tx
+	 sU9wNpx3VJyc0ll2veUuVKtYscIryF+6jiOV3l6wQ/1fkmK70nMPE+5ki50JTmZSIQdTV
+	 zploMT0EiK6yGsNaABU6SakBizzmtm+Q2oLijlshD8l8eQPOvcdowRFYHMZYz2F2wecra
+	 XiUmuROKUcSsEVhcF5lAhDNvVXmD/kZBl4Ff9WucN1/q6QSaSWCBLc6fy83u28oE0FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441045;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=katFc3lL0viBKrKfJ0wV3FirRi66rQGtza0KC9SlJLs=;
-	b=x428dcZcSBmkU0mR8A54m1ujTR8/zA8Wl2NaJeKyqECINtjju/Mk6p+U93QiMiv7WjVZ
-	 EunavnN3t66J5v8Wi/aA6/3ugOgZsy/RrD9ZY5HitigCH9tflHNRa3HDK1iPaTa8JNMHG
-	 qqcoZ97KqAgwGFLqr83tES3Ux3RgqkISGmUHofY20pymL0EfLnV5tfml4hnZ96/zR0+iO
-	 k/1/YGFBpI6pDx4OOK2+agSy2TrsdUTgPP1R8YXIDL9/yXIKrfyfZ6y5ygGiuy8jqUVak
-	 vreWMqRMHL2f0OcJRx9IzrDypnz4kqfazFxJvwgT2IwN48uxsDmfK54h0gcMPq+TB6Q==
+	bh=NMOTxPbdc5mtTSuMaIXKwuvli1ypqijE92z5fzvBikc=;
+	b=Z2B5zves272eG2myveW+l2ES4ZgWiEUo+QJB2PGmUIbRM/KL8dTDn9+oEJ9OGBi0R47R
+	 g0IGEOn9szjn+t/dUuyhH8GQjyy7tM0rUTBfVmqBjf9Yt/ITG04FvrDkdvVVUgT4Y0az8
+	 R64POPms7ew3+SduWumPa62jjf15J/1lr4dGpNbGvwmt1+Xj6dnJP/dbvnHGFiTYPqLwg
+	 qtwI0Z8Kvrk02l99iEpY+6oQDLt3FOpTnL/KxTYzI3Sbmbk9h2+3VQ3+s5Jl5xzSygqUO
+	 sj0Wz+XoGcwjGmyjIY7RGK7WTXvQBYW/4Jolu7u+96JKQcaMDlb7hSoXbuGVrpDMM0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uoJzNc75;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIMp36Bi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D4C606A321;
-	Wed, 16 Dec 2026 17:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB898606A320;
+	Wed, 16 Dec 2026 17:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uoJzNc75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 576841F00936;
-	Wed, 16 Dec 2026 17:10:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIMp36Bi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE7D1F00936;
+	Wed, 16 Dec 2026 17:10:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441042;
-	bh=katFc3lL0viBKrKfJ0wV3FirRi66rQGtza0KC9SlJLs=;
+	s=korg; t=1797441045;
+	bh=NMOTxPbdc5mtTSuMaIXKwuvli1ypqijE92z5fzvBikc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uoJzNc75Az8aMaVUZ6AsmPkJwSQT3kBe+mV6YhNRGKlsApICw5vyGwp1vkV/Yx7QK
-	 Qf68XAuwYdbf7RmUqcoaFz9X3pctkK3IesmTqo5WiTswzJ+Xxyp3PtYUyZw37lq6Qd
-	 P22QAfp5kMzD1sK7YKikfDYUqOkB/p382nrLBFqY=
+	b=UIMp36BiOhx78d+E1qDU1zdB5tyBBUraxQqEAD8KvS65PkAbVKtqYvVCqX0451d6I
+	 EZaV4oPQkvstevjQd09vbnw9GoFH3mn0cFtg2/uWc4E4kEhTpBbW94ID7ceFjpEMNC
+	 1K/rYp3NNQVHPSKW6ADVtp1MR847VERMxqmgGzy8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	=?UTF-8?q?Jens=20Emil=20Schulz=20=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>,
+	Colin Foster <colin.foster@in-advantage.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 283/747] pinctrl: ocelot: use a raw spinlock for the GPIO regmap
-Date: Wed, 16 Dec 2026 15:45:53 +0100
-Message-ID: <20261216145313.566108438@linuxfoundation.org>
+Subject: [PATCH 6.12 284/747] pinctrl: ocelot: do not use the chained irqchip behind a sleeping bus
+Date: Wed, 16 Dec 2026 15:45:54 +0100
+Message-ID: <20261216145313.590508342@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,69 +72,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 
-[ Upstream commit 754c5f89ae2eafd6aabb4ef01917211faa0485ce ]
+[ Upstream commit 5cf0969621bc014b5305e6ff8b7e28f20060c3e8 ]
 
-The irq_chip callbacks .irq_mask, .irq_unmask and .irq_ack access the
-GPIO regmap. genirq calls them with the raw spinlock irq_desc::lock
-held, for example from irq_startup() in __setup_irq(). The regmap is
-created with devm_regmap_init_mmio() and guarded by a spinlock_t, which
-is a sleeping lock on PREEMPT_RT and must not be taken under a raw
-spinlock.
+Since the driver can use a regmap on a bus that can sleep, as for
+VSC7512 attached over SPI, it still registers the gpiochip as not
+sleeping and adds the chained irqchip when the node has an interrupt.
+The chained handler and the irq_chip callbacks run in atomic context and
+access the registers through that regmap, and consumers may use the
+lines of a gpiochip that is not marked as sleeping from atomic context.
 
-Make the GPIO regmap use a raw spinlock. Its accesses are short MMIO
-reads and writes. The other regmaps of the driver are not used from the
-irq_chip callbacks and are left unchanged.
+Mark the gpiochip as sleeping when the regmap can sleep, and do not
+register the chained irqchip in that case.
 
-The issue was found with CONFIG_PROVE_RAW_LOCK_NESTING on a lan9668
-board (pcb8385), when a level low interrupt on one of its GPIOs is
-requested, and was seen on lan969x when a PHY interrupt on a GPIO is
-requested:
+The issue was found by code inspection and reproduced on a lan9668
+board (pcb8385) with a lan9645x attached over SPI, whose pinctrl node
+has an interrupt, by requesting an edge interrupt on one of its GPIOs
+through the GPIO character device:
 
-  =============================
-  [ BUG: Invalid wait context ]
-  -----------------------------
-  swapper/0/1 is trying to lock:
-  c3046c10 (pinctrl_ocelot:34:(config)->lock){....}-{3:3}, at: regmap_lock_spinlock+0xc/0x40
-  other info that might help us debug this:
-  context-{5:5}
-  locks held by swapper/0/1: 6, last CPU#0:
-   ...
-   #4: c3200b5c (request_class){+.+.}-{4:4}, at: __setup_irq+0x140/0x840
-   #5: c3200a7c (lock_class){....}-{2:2}, at: __setup_irq+0x168/0x840
-  stack backtrace:
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  in_atomic(): 1, irqs_disabled(): 128, non_block: 0, pid: 420, name: gpiomon
+  preempt_count: 1, expected: 0
+  locks held by gpiomon/420: 3, last CPU#0:
+   #0: 84463cd0 (&gdev->srcu){.+.+}-{0:0}, at: lineinfo_get+0x13f/0x140
+   #1: 838bbd30 (request_class){+.+.}-{4:4}, at: __setup_irq+0xe8/0x5c0
+   #2: 838bbc70 (lock_class){-...}-{2:2}, at: __setup_irq+0x104/0x5c0
   ...
-   _raw_spin_lock_irqsave from regmap_lock_spinlock+0xc/0x40
-   regmap_lock_spinlock from regmap_read+0x2c/0x80
-   regmap_read from ocelot_irq_unmask_level+0x6c/0x240
-   ocelot_irq_unmask_level from irq_enable+0x38/0xc0
-   irq_enable from __irq_startup+0x70/0xc0
-   __irq_startup from irq_startup+0xb8/0x180
-   irq_startup from __setup_irq+0x4d0/0x840
-   __setup_irq from request_threaded_irq+0xbc/0x180
-   request_threaded_irq from devm_request_threaded_irq+0x70/0x140
+  Call trace:
+  ...
+   mutex_lock_nested from regmap_update_bits_base+0x1c/0x80
+   regmap_update_bits_base from ocelot_irq_unmask+0x42/0x80
+   ocelot_irq_unmask from irq_enable+0x1e/0x80
+   irq_enable from irq_startup+0x64/0xc0
+   irq_startup from __setup_irq+0x38c/0x5c0
+   __setup_irq from request_threaded_irq+0x86/0x140
+   request_threaded_irq from edge_detector_setup+0x1d8/0x240
+   edge_detector_setup from linereq_create+0x3e2/0x540
+   linereq_create from gpio_ioctl+0xa4/0x240
 
-With the fix the report is gone on the lan9668 board.
+With the fix the lan9645x gpiochip is registered as sleeping and
+without the chained irqchip, the request fails with -ENXIO instead and
+without lockdep reports.
 
-Fixes: c297561bc98a ("pinctrl: ocelot: Fix interrupt controller")
+Fixes: 181f604b33cd ("pinctrl: ocelot: add ability to be used in a non-mmio configuration")
 Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+Reviewed-by: Colin Foster <colin.foster@in-advantage.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-ocelot.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pinctrl/pinctrl-ocelot.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pinctrl/pinctrl-ocelot.c b/drivers/pinctrl/pinctrl-ocelot.c
-index d1ab8450ea93e..d26957eff05eb 100644
+index d26957eff05eb..1592256b92d35 100644
 --- a/drivers/pinctrl/pinctrl-ocelot.c
 +++ b/drivers/pinctrl/pinctrl-ocelot.c
-@@ -2057,6 +2057,7 @@ static int ocelot_pinctrl_probe(struct platform_device *pdev)
- 		.reg_bits = 32,
- 		.val_bits = 32,
- 		.reg_stride = 4,
-+		.use_raw_spinlock = true,
- 	};
+@@ -1986,8 +1986,9 @@ static int ocelot_gpiochip_register(struct platform_device *pdev,
+ 	gc->parent = &pdev->dev;
+ 	gc->base = -1;
+ 	gc->label = "ocelot-gpio";
++	gc->can_sleep = regmap_might_sleep(info->map);
  
- 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
+-	irq = platform_get_irq_optional(pdev, 0);
++	irq = gc->can_sleep ? 0 : platform_get_irq_optional(pdev, 0);
+ 	if (irq > 0) {
+ 		girq = &gc->irq;
+ 		gpio_irq_chip_set_chip(girq, &ocelot_irqchip);
 -- 
 2.53.0
 
