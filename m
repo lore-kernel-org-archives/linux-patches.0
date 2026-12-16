@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442149;
-	b=y7AH7KJ7mpHx8DNVo0AkEXFSjRsrUYjDVcJ9Yp5i08LQTNDGY4lv94Q4nEL9pjHF7B1S
-	 dHaTauVkvcNIPIYgUorIB7reI86ZJXlNHQ+tS+6F9UVtWihYSlRcXBswsCE8ZoKBlePCh
-	 cck84g/VTe2r3Kmy3alsLuo6uVf8o/7RcCYfQoxh+DGw8XYnSOC84tWLDhr98zzrtW5Kf
-	 ayIYMbdTivHFJya4xmwhgjnzkraEi5vgmtdhXgdjeurwkHejxs51cH94aou+ZJUIkWr5A
-	 d46IPtTFZnm6NZlY5RQlx94mXyBhjZ1C7K0N8170AW5kxfXo4X83BKe5bzCiczsrWCA==
+	t=1797442151;
+	b=jD0xXqRK3fPvu7OHFRGZrTfmI3JMBMa3SQqWQNutp1cVrdT42X3hnsVKSYB4vf0QxEO5
+	 mi7vCiFDFo+Tc56ujcxeee/E0rj3hIkxYjSHVttDKAwQmKLG1bL6uqI0+BwiP75KqnExW
+	 tV1LH6Zcrcq4AMk5QJu/CpJR2YZk7v2kNU1sIIEtuikuxLWtPeSe/3RY3BPBlVzSHGDXF
+	 vAJqCj9Yr+9oVlWXz07QdNTCg8eapsDIB9W3m5YBbNpOPgZ1ErcOMB3K7CqDgoDDhvkLQ
+	 /CGDwSojFCL+MvBjpF2ydXQmJshjdk/dshnWa0Acn/shkXZ8o496Y+zmXYlAEh3rq0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=78yaBYUw7OIfNX1EDXSpWHYmXe7Jw098CYUaYHc+hUs=;
-	b=VrdlxFuOiNWkH9q01yel0GX4FxYfLck25I443nACz7iRzyPnJlqeQf/mrmM6fJPD7/D6
-	 d0mWV2UPWjD/FLDQj1OH13Z+9IT5vg9Bhjrve/uD3CD1W76e6rXpzWuG4xLkL1u3SVvd9
-	 dGEfWPct2DPifPV85E21cboST70UHmeNulb1W63ZeuNyfz/TUGxtCiELxnbkj/xDRh2Rw
-	 zeQqkvzr2jPxoCfV1ME7fgclj1w4R78H85IAYsmXE5Gs93+FQYi0FHaWsMd+psOKPQRvW
-	 pa9vVDY6Pic9B1p0xE10O+f1ItzfK5pO+D6w5p6MnEgKy0c3v9hARLLTgKVNYATtnEw==
+	bh=Ju3uxFz/+xtNrd34TZqVBX7T3JBNZzVbQ0oj4Tx63ig=;
+	b=3qWvkq/IxpEgsa5RjWTi75PdOsfcD+5XIQQApinPDw7eBT84lOPTYhUuEPD8556iHR+k
+	 1udEBPomro67btH8nGY5hVK2un9v5XGp2huw3p7IIfe65amCND6338iibyNWlrJ1s6/zt
+	 RNP0cvelEMGmhCcyo6kO1l09Z4BABStzIhkUcljBrExYJWhv7RYSUAo0ESrDahTghDFoK
+	 6q/6RpjK/y4RABYdPZeXZiB4GZnDYfLN3zPJ/b0/2ibR70ICFQ3lCc7zEuwCTzeChQYRn
+	 1bsOZCe4tSXQ15lS5lpJetLVZAcI6yZIXT36wrhWnjWJgUsnem13Bg6LGT/FIC5smfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GbvBwadJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJ7Dt2a9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226F6606A31D;
-	Wed, 16 Dec 2026 17:29:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6998606A31D;
+	Wed, 16 Dec 2026 17:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GbvBwadJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ABF1F00936;
-	Wed, 16 Dec 2026 17:29:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJ7Dt2a9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A831F00936;
+	Wed, 16 Dec 2026 17:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442149;
-	bh=78yaBYUw7OIfNX1EDXSpWHYmXe7Jw098CYUaYHc+hUs=;
+	s=korg; t=1797442151;
+	bh=Ju3uxFz/+xtNrd34TZqVBX7T3JBNZzVbQ0oj4Tx63ig=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GbvBwadJ19n7Hgojn82KupiuZjTnJH595wxUF5GGE2sPgvABYfdFLPSo+8F5ACVxy
-	 oJJE0E0alfMs8M061ubG5oiFnzVM1D6mDFF1VYZybmIqvQm+9OIPWTyLTQbUu7yeOZ
-	 /Eb528GRzC9pSiBftjInBzgskNmhqXUKsjkvRuWE=
+	b=IJ7Dt2a9FvNOL5RYESp9W6siEB2b5r6eNd2wCk7GpWzxy1xxAuOXQCK0FNjSOu60c
+	 ix6KGMdTJI2u+6towtZaNasAeu68w8C5tZ/liyGOs7N2UBW9Bi8yAUMJmVSJuKlhLv
+	 aafJivTt2T86h1PbKs6pJAQHjp2ilMDNwV8XP0R8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiaolei Wang <wangxiaolei01@kaihong.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 671/747] mmc: core: use GFP_NOIO for SD cache flush buffers
-Date: Wed, 16 Dec 2026 15:52:21 +0100
-Message-ID: <20261216145323.475772245@linuxfoundation.org>
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.12 680/747] nvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()
+Date: Wed, 16 Dec 2026 15:52:30 +0100
+Message-ID: <20261216145323.681721300@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,82 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit c6e5942759482e446b67f3ee4fd20e9e271d0d31 upstream.
+commit 02b9aa085f50f0a97d3e52a45a2eea86fbb79be2 upstream.
 
-sd_flush_cache() is called from mmc_blk_mq_issue_rq()'s REQ_OP_FLUSH
-branch, which runs in the block layer dispatch path with the queue usage
-counter held.  Both it and sd_write_ext_reg(), which it calls, allocate
-a 512-byte buffer with GFP_KERNEL.  Under memory pressure that
-allocation enters filesystem reclaim, and reclaim may submit I/O back to
-the same request queue, closing a cycle against queue freeze:
+Commit b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
+dropped the rport lock inside the loop to put the reference of a
+non-matching controller, because nvme_fc_ctrl_free() takes the rport
+lock to unlink the controller. But no iterator is sound across that
+drop: with list_for_each_entry_safe() the prefetched next entry can be
+freed in the window, and with a plain iterator the loop's own
+nvme_fc_ctrl_put() can be the final reference, freeing the current
+entry before the iterator reads its ->next pointer.
 
-      CPU0                              CPU1
-      ----                              ----
-  lock(&q->q_usage_counter(io));
-                              lock(fs_reclaim);
-                              lock(&q->q_usage_counter(io));
-  lock(&q->elevator_lock);
+The reference dance is unnecessary in the first place. An entry cannot
+leave ctrl_list while rport->lock is held, as the final put unlinks it
+under that very lock, so association_id can be inspected under
+ctrl->lock without holding a reference. Take a reference only for the
+matching controller, still under the rport lock, and hand it to the
+caller as before. The loop then no longer needs to drop the lock at
+all, which also removes the reason the lock was dropped for in the
+first place.
 
-lockdep reports it on an arm64 Raspberry Pi 5 that boots from an SD
-card, with the flush dispatched by blk_mq_requeue_work and the elevator
-switch in another thread:
-
-  -> #2 (fs_reclaim):
-       fs_reclaim_acquire <- __kmalloc_cache_noprof <- sd_flush_cache
-       <- mmc_blk_mq_issue_rq <- mmc_mq_queue_rq
-       <- blk_mq_dispatch_rq_list
-
-blk_alloc_queue() declares this ordering explicitly and teaches lockdep
-about it:
-
-  /* Teach lockdep about lock ordering (reclaim WRT queue freeze lock). */
-  fs_reclaim_acquire(GFP_KERNEL);
-  rwsem_acquire_read(&q->io_lockdep_map, 0, 0, _RET_IP_);
-  rwsem_release(&q->io_lockdep_map, _RET_IP_);
-  fs_reclaim_release(GFP_KERNEL);
-
-Taking q_usage_counter(io) and then entering reclaim is the reverse of
-that contract.  GFP_NOIO drops __GFP_FS and __GFP_IO, so neither the
-lockdep dependency nor the writeback that could resubmit to this queue
-can happen any more.
-
-sd_write_ext_reg() is also called from sd_enable_cache() (probe) and
-sd_poweroff_notify() (suspend).  NOIO costs nothing on those paths: the
-allocation is order-0 and 512 bytes, and reclaim without writeback is
-still available.  Keeping a single gfp flavour in the helper makes its
-semantics independent of the caller.
-
-Fixes: 130206a615a9 ("mmc: core: Add support for cache ctrl for SD cards")
+Fixes: b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/sd.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/nvme/host/fc.c |   22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
---- a/drivers/mmc/core/sd.c
-+++ b/drivers/mmc/core/sd.c
-@@ -1037,7 +1037,7 @@ static int sd_write_ext_reg(struct mmc_c
- 	struct scatterlist sg;
- 	u8 *reg_buf;
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -1462,29 +1462,31 @@ nvme_fc_match_disconn_ls(struct nvme_fc_
+ {
+ 	struct fcnvme_ls_disconnect_assoc_rqst *rqst =
+ 					&lsop->rqstbuf->rq_dis_assoc;
+-	struct nvme_fc_ctrl *ctrl, *tmp, *ret = NULL;
++	struct nvme_fc_ctrl *ctrl, *ret = NULL;
+ 	struct nvmefc_ls_rcv_op *oldls = NULL;
+ 	u64 association_id = be64_to_cpu(rqst->associd.association_id);
+ 	unsigned long flags;
  
--	reg_buf = kzalloc(512, GFP_KERNEL);
-+	reg_buf = kzalloc(512, GFP_NOIO);
- 	if (!reg_buf)
- 		return -ENOMEM;
+ 	spin_lock_irqsave(&rport->lock, flags);
  
-@@ -1331,7 +1331,7 @@ static int sd_flush_cache(struct mmc_hos
- 	if (!sd_cache_enabled(host))
- 		return 0;
+-	list_for_each_entry_safe(ctrl, tmp, &rport->ctrl_list, ctrl_list) {
+-		if (!nvme_fc_ctrl_get(ctrl))
+-			continue;
++	list_for_each_entry(ctrl, &rport->ctrl_list, ctrl_list) {
+ 		spin_lock(&ctrl->lock);
+ 		if (association_id == ctrl->association_id) {
+-			oldls = ctrl->rcv_disconn;
+-			ctrl->rcv_disconn = lsop;
+-			ret = ctrl;
++			/*
++			 * Entries cannot leave the list while rport->lock is
++			 * held, so they can be inspected without a reference.
++			 * Only the match needs one, for the caller.
++			 */
++			if (nvme_fc_ctrl_get(ctrl)) {
++				oldls = ctrl->rcv_disconn;
++				ctrl->rcv_disconn = lsop;
++				ret = ctrl;
++			}
+ 		}
+ 		spin_unlock(&ctrl->lock);
+ 		if (ret)
+ 			/* leave the ctrl get reference */
+ 			break;
+-		spin_unlock_irqrestore(&rport->lock, flags);
+-		nvme_fc_ctrl_put(ctrl);
+-		spin_lock_irqsave(&rport->lock, flags);
+ 	}
  
--	reg_buf = kzalloc(512, GFP_KERNEL);
-+	reg_buf = kzalloc(512, GFP_NOIO);
- 	if (!reg_buf)
- 		return -ENOMEM;
- 
+ 	spin_unlock_irqrestore(&rport->lock, flags);
 
 
