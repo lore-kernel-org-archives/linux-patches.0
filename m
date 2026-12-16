@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439618;
-	b=T2YgpQANjDQsHhpJ/FmvBbisuHiCWEdSvms8TPCVH7QWlvwtZxQJBGpZFdNgBGpVdGau
-	 QSWblgL8eT3BvNBwSSX2ZYOaXGZYE5QmmvNK4INZM+m1Ps/dvGD3Rp0InUwen56dXZMD5
-	 dd2mFjradpkV1SuPS6P4b8Ma5ch7yUqlgajrNy19qDABoioZjPKgTMEF2v6QJVcZgWArQ
-	 trDERu0dJvy2LDzu6VaF5TTYeNzItsYnIypeDhMsyjGb799ih81ZVvdkkkaHxew/c7qcv
-	 ldtRMSGFLJDKNpYoxX8zVTQ+aezgMkP6Wz98X3aZ3nciJh9EKQXgNS+iC3zEyqJ+yHA==
+	t=1797439621;
+	b=FmvxjpcYBv7DgHh7Ez9kDHCPvhSTmtvUh9U6nOZ0yZWqAB9EiRyF9hXWz7vdGthOl49O
+	 QRxK7+BnYQASvXxrKjh24Dn7qMq4ikKSeWoTOd186vHR+wYhDvDCTUvuM1hYhmWzQa4ja
+	 Vyb6LVZc8GJvYFUDefl8QKWDSsFcRa2KZ7gCV+vkRgre+XltP7YbzkhJ9zhCH8u14FQvI
+	 e8RebVP+97tkIq3CdfAOcCzw+xgJnW9daprorKD0cJK4QzcBmACM+i492Xt2/0ByGzsru
+	 KZFXh+ScgIHndwaxNotK+3TmjSHsMjiD+vYn1Hxy+bK9lFQM9lvJwYLEqCj5Nm1OwAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bwQ7FsEcVgB0MvBDtS20V7UXiDCvv6asUxMexy7gjko=;
-	b=GSBL5fSdSyM1lsVWw+vuOp0+Ba9d5UkOXhCH6ixZRcq2mv+WFNWsqFfcS1of5kfYDHa5
-	 GK821kzjW/G20oW9u43sacfuJQHdNE/UQg+YdzzPCmtsNEp/mNyMLD5Wfks3OU9HHLTUy
-	 3+ZMk9PNR/AsyHxIYbnS9I33XK5x9t5IPfJQH54nXJIxWIj+gWspzH3yctnaNeT4Apf3V
-	 tukPzZFOygFouT56cTkm+Zgg8FVh85isWguik2UBEKfIgGSRmeRi1Aqw8UplwGAGsKhLC
-	 LEcrk2V50WUT/ZrR/LTo0W70qbqjysH52RT2t0iCJZchOO+Jrt5YE9b8anDdQoaRhhw==
+	bh=xqt31L3LFO3c6VbGqRszXKkuX8WpAHbVK2MrxpXBJQ8=;
+	b=eJuNw54YIVdiUR/xfc6Lz+u8qFf5RaBiS1FbyAeFe2YKlQhdH1oWGifI09OupNW9X4KV
+	 urU4FoO3PSu8aONxg/TaasbE/oMxSznu578pXMS2D9Dde1zE3Dw8JWljGQxAwdW21l5/o
+	 kfDZePhFFj6MBe+bfZxtjUmpDwT6X3dkBo6wXzJvZJCtGNQJMn9+ZzoqryxZPCR5Lv7hC
+	 klcun5+F8YOWhv19O0SRCFAVqRHcXCTOlqJVClqN5QMKqdJian25ZQetDVVOBfkw0ZT4p
+	 H1U+nSB8kZXZ3CmJhUjNilc356evK5mWyi0UiCCDW8SqIR7VFdIsW+s4I46QTvrNcKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EdKZ6nFE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=17ZBdZCz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D126606A31D;
-	Wed, 16 Dec 2026 16:46:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D582B606A31D;
+	Wed, 16 Dec 2026 16:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EdKZ6nFE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA8B01F00936;
-	Wed, 16 Dec 2026 16:46:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=17ZBdZCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A06EF1F01562;
+	Wed, 16 Dec 2026 16:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439618;
-	bh=bwQ7FsEcVgB0MvBDtS20V7UXiDCvv6asUxMexy7gjko=;
+	s=korg; t=1797439621;
+	bh=xqt31L3LFO3c6VbGqRszXKkuX8WpAHbVK2MrxpXBJQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EdKZ6nFEejhDreKpy6k8v72gVyl9j23IcZANmmV1+Myl66W3sli01nuv2tsUEliMn
-	 1x1vGz3utb6qHV6wsM7etlU7venAa0wSR9IuUPkQQu9Q1qTVWN3kRcxoeAPFIrx/Jr
-	 yL8nfwBaAt2Mbj+oIpiVT4pxVshMJbIWxPo/C+Dw=
+	b=17ZBdZCzdcnyZvlTxeXynvYk1bmYbMP0xQ5EEYtOi3uuaiAAIZQ/MIzjWHdeslyIm
+	 butoSxK/r/3VPJzOvSze04fEl6uI5aApr2b6vjr7EXKOJ/xkHjGUUDt3sVx6KGfB+o
+	 tjpPM4A1XCrG9J6+Zgveiud3waWjU7p62rbJYryw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Laurence Oberman <loberman@redhat.com>,
-	Sashiko <sashiko-dev@google.com>,
-	Nilesh Javali <njavali@marvell.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Xiao Ni <xni@redhat.com>,
+	Yu Kuai <yukuai@fnnas.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 723/986] scsi: qla2xxx: Take the port from ISP control/status
-Date: Wed, 16 Dec 2026 15:49:42 +0100
-Message-ID: <20261216145346.241161599@linuxfoundation.org>
+Subject: [PATCH 6.18 724/986] md/raid5: Fix UAF on IO across the reshape position
+Date: Wed, 16 Dec 2026 15:49:43 +0100
+Message-ID: <20261216145346.265882526@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,183 +69,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nilesh Javali <njavali@marvell.com>
+From: Benjamin Marzinski <bmarzins@redhat.com>
 
-[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
+[ Upstream commit 418b3e64e4459feb3f75979de9ec89e085745343 ]
 
-Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
-port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
+If make_stripe_request() returns STRIPE_WAIT_RESHAPE,
+raid5_make_request() will free the cloned bio. But raid5_make_request()
+can call make_stripe_request() multiple times, writing to the various
+stripes. If that bio got added to the toread or towrite lists of a
+stripe disk in an earlier call to make_stripe_request(), then it's not
+safe to just free the bio if a later part of it is found to cross the
+reshape position. Doing so can lead to a UAF error, when bio_endio()
+is called on the bio for the earlier stripes.
 
-Read physical port from passed-through ctrl_status after iospace_config:
-27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
-ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
-when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
-while bare metal keeps the valid pin path from
-set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
-PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
-0x019a/0x019b.
+Instead, raid5_make_request() needs to wait until all parts of the bio
+have called bio_endio(). To do this, bios that cross the reshape
+position while the reshape can't make progress are flagged as needing to
+wait for all parts to complete. When raid5_make_request() has a bio that
+failed make_stripe_request() with STRIPE_WAIT_RESHAPE, it sets
+bi->bi_private to a completion struct and waits for completion after
+ending the bio.  When the bio_endio() is called for the last time on a
+clone bio with bi->bi_private set, it wakes up the waiter. This
+guarantees that raid5_make_request() doesn't return until the cloned bio
+needing a retry for io across the reshape boundary is safely cleaned up.
 
-Cc: stable@vger.kernel.org
-Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
-Reported-by: Laurence Oberman <loberman@redhat.com>
-Reported-by: Sashiko <sashiko-dev@google.com>
-Signed-off-by: Nilesh Javali <njavali@marvell.com>
-Tested-by: Laurence Oberman <loberman@redhat.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ loberman: 6.18.y has no ISP29xx support; dropped the IS_QLA29XX() check
-  and the 29xx portnum hunk. ]
-Signed-off-by: Laurence Oberman <loberman@redhat.com>
+There is a simple reproducer available at [1]. Compile the kernel with
+KASAN for more useful reporting when the error is triggered (this is not
+necessary to see the bug).
+
+[1] https://gist.github.com/bmarzins/e48598824305cf2171289e47d7241fa5
+
+Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
+Reviewed-by: Xiao Ni <xni@redhat.com>
+Link: https://lore.kernel.org/r/20260408043548.1695157-1-bmarzins@redhat.com
+Signed-off-by: Yu Kuai <yukuai@fnnas.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
- drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
- drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
- 3 files changed, 76 insertions(+), 5 deletions(-)
+ drivers/md/md.c    | 31 ++++++++-----------------------
+ drivers/md/md.h    |  1 -
+ drivers/md/raid5.c |  7 ++++++-
+ 3 files changed, 14 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
-index 8f7fbaa1556e8..0dc277f3ffac2 100644
---- a/drivers/scsi/qla2xxx/qla_dbg.c
-+++ b/drivers/scsi/qla2xxx/qla_dbg.c
-@@ -10,7 +10,7 @@
-  * ----------------------------------------------------------------------
-  * |             Level            |   Last Value Used  |     Holes	|
-  * ----------------------------------------------------------------------
-- * | Module Init and Probe        |       0x0199       |                |
-+ * | Module Init and Probe        |       0x019b       |                |
-  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
-  * | Device Discovery             |       0x2134       | 0x2112-0x2115  |
-  * |                              |                    | 0x2127-0x2128  |
-diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
-index e7ded95afb9a8..cb342da9166af 100644
---- a/drivers/scsi/qla2xxx/qla_fw.h
-+++ b/drivers/scsi/qla2xxx/qla_fw.h
-@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
- #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
- #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
- #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
--#define CSRX_FUNCTION		BIT_15	/* Function number. */
-+#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
-+/* Physical port 0-3 on 27xx/28xx/29xx. */
-+#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
-+#define CSRX_PORT_SHIFT		12
- 					/* PCI-X Bus Mode. */
- #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
- #define PBM_PCI_33MHZ		(0 << 8)
-diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
-index 5b1fb7e5e0980..ee91fae681121 100644
---- a/drivers/scsi/qla2xxx/qla_os.c
-+++ b/drivers/scsi/qla2xxx/qla_os.c
-@@ -2633,6 +2633,68 @@ static struct isp_operations qla27xx_isp_ops = {
- 	.initialize_adapter	= qla2x00_initialize_adapter,
- };
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c54f5f34b1dcc..ec86e9c8e254c 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -9319,9 +9319,11 @@ static void md_bitmap_end(struct mddev *mddev, struct md_io_clone *md_io_clone)
  
-+/*
-+ * Physical port from the ISP control/status register.
-+ *
-+ * The register is in the MMIO block mapped by iospace_config (BAR0 on
-+ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
-+ * still names the port when DDA presents every function as function 0
-+ * and forces PCI_INTERRUPT_PIN to 0.
-+ *
-+ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
-+ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
-+ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
-+ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
-+ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
-+ * Read this after
-+ * iospace_config() and before qla24xx_reset_risc() writes
-+ * ctrl_status. Do not decrement.
-+ */
-+static void
-+qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
-+{
-+	struct device_reg_24xx __iomem *reg;
-+	u32 csr, port;
-+	u8 pin = 0;
-+
-+	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
-+		return;
-+
-+	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
-+	if (pin)
-+		return;
-+
-+	reg = &ha->iobase->isp24;
-+	csr = rd_reg_dword(&reg->ctrl_status);
-+	if (csr == ISP_REG_DISCONNECT)
-+		return;
-+
-+	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
-+		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
-+		if (port > 3) {
-+			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
-+			    "port %u from ctrl_status=0x%x is out of range.\n",
-+			    port, csr);
-+			return;
-+		}
-+		ha->port_no = port;
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
-+		    port, csr);
-+		return;
-+	}
-+
-+	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
-+	if (IS_QLA25XX(ha))
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
-+		    ha->port_no, csr);
-+	else
-+		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
-+		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
-+		    csr, ha->port_no);
-+}
-+
- static inline void
- qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ static void md_end_clone_io(struct bio *bio)
  {
-@@ -2804,7 +2866,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
- 		/* Get adapter physical port no from interrupt pin register. */
- 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
- 		if (ha->port_no == 0) {
--			/* None of INT[A|B|C|D] may be virtualized by vfio */
-+			/*
-+			 * vfio and Hyper-V DDA clear or force the pin to 0;
-+			 * PCI_FUNC() is not the physical port on quad adapters.
-+			 * 25xx/27xx/28xx/29xx replace port_no from
-+			 * ctrl_status in qla2x00_port_no_from_csrx() when
-+			 * the INTx pin reads 0.
-+			 */
- 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
- 		} else {
- 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
-@@ -3167,7 +3235,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 		ha->mr.host_info_resend = false;
- 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
- 	} else if (IS_QLA27XX(ha)) {
--		ha->portnum = PCI_FUNC(ha->pdev->devfn);
- 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
- 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
- 		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3184,7 +3251,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 		ha->nvram_conf_off = ~0;
- 		ha->nvram_data_off = ~0;
- 	} else if (IS_QLA28XX(ha)) {
--		ha->portnum = PCI_FUNC(ha->pdev->devfn);
- 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
- 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
- 		req_length = REQUEST_ENTRY_CNT_83XX;
-@@ -3221,6 +3287,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (ret)
- 		goto iospace_config_failed;
+-	struct md_io_clone *md_io_clone = bio->bi_private;
++	struct md_io_clone *md_io_clone = container_of(bio, struct md_io_clone,
++						       bio_clone);
+ 	struct bio *orig_bio = md_io_clone->orig_bio;
+ 	struct mddev *mddev = md_io_clone->mddev;
++	struct completion *reshape_completion = bio->bi_private;
  
-+	qla2x00_port_no_from_csrx(ha);
+ 	if (bio_data_dir(orig_bio) == WRITE && md_io_clone->sectors &&
+ 	    md_bitmap_enabled(mddev, false))
+@@ -9334,7 +9336,10 @@ static void md_end_clone_io(struct bio *bio)
+ 		bio_end_io_acct(orig_bio, md_io_clone->start_time);
+ 
+ 	bio_put(bio);
+-	bio_endio(orig_bio);
++	if (unlikely(reshape_completion))
++		complete(reshape_completion);
++	else
++		bio_endio(orig_bio);
+ 	percpu_ref_put(&mddev->active_io);
+ }
+ 
+@@ -9363,7 +9368,7 @@ static void md_clone_bio(struct mddev *mddev, struct bio **bio)
+ 	}
+ 
+ 	clone->bi_end_io = md_end_clone_io;
+-	clone->bi_private = md_io_clone;
++	clone->bi_private = NULL;
+ 	*bio = clone;
+ }
+ 
+@@ -9374,26 +9379,6 @@ void md_account_bio(struct mddev *mddev, struct bio **bio)
+ }
+ EXPORT_SYMBOL_GPL(md_account_bio);
+ 
+-void md_free_cloned_bio(struct bio *bio)
+-{
+-	struct md_io_clone *md_io_clone = bio->bi_private;
+-	struct bio *orig_bio = md_io_clone->orig_bio;
+-	struct mddev *mddev = md_io_clone->mddev;
+-
+-	if (bio_data_dir(orig_bio) == WRITE && md_bitmap_enabled(mddev, false))
+-		md_bitmap_end(mddev, md_io_clone);
+-
+-	if (bio->bi_status && !orig_bio->bi_status)
+-		orig_bio->bi_status = bio->bi_status;
+-
+-	if (md_io_clone->start_time)
+-		bio_end_io_acct(orig_bio, md_io_clone->start_time);
+-
+-	bio_put(bio);
+-	percpu_ref_put(&mddev->active_io);
+-}
+-EXPORT_SYMBOL_GPL(md_free_cloned_bio);
+-
+ /* md_allow_write(mddev)
+  * Calling this ensures that the array is marked 'active' so that writes
+  * may proceed without blocking.  It is important to call this before
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index cab3d7360b098..31138744f6067 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -920,7 +920,6 @@ extern void md_finish_reshape(struct mddev *mddev);
+ void md_submit_discard_bio(struct mddev *mddev, struct md_rdev *rdev,
+ 			struct bio *bio, sector_t start, sector_t size);
+ void md_account_bio(struct mddev *mddev, struct bio **bio);
+-void md_free_cloned_bio(struct bio *bio);
+ 
+ extern bool __must_check md_flush_request(struct mddev *mddev, struct bio *bio);
+ void md_write_metadata(struct mddev *mddev, struct md_rdev *rdev,
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 06ae7a3ec49a1..764cfafe40bde 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -6265,7 +6265,12 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
+ 	if (rw == WRITE)
+ 		md_write_end(mddev);
+ 	if (res == STRIPE_WAIT_RESHAPE) {
+-		md_free_cloned_bio(bi);
++		DECLARE_COMPLETION_ONSTACK(done);
++		WRITE_ONCE(bi->bi_private, &done);
 +
- 	ql_log_pci(ql_log_info, pdev, 0x001d,
- 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
- 	    pdev->device, pdev->irq, ha->iobase);
++		bio_endio(bi);
++
++		wait_for_completion(&done);
+ 		return false;
+ 	}
+ 
 -- 
 2.53.0
 
