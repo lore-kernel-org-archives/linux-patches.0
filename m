@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443955;
-	b=uwu2kjXQ0KqbwUTEQwu/Wx72wOwn8J9u6PQgf2iGovgnmZfVrSFUsiIbdb4lLNiymGZS
-	 DeUB7ciFaNv7c6o1MyLJYdwpwIsjFd8PZjeTlqUlrrXDpK7FnBus+/VHG593MxeNkOdAY
-	 59XCZY3NenjMLjznvS0xYYlsnpv1x41EZ2O7bHlsOj4peyD9PFW9CqleDzaOXqIWUPvwL
-	 acyloLIvGEbMZ8bYgMw1Jg+fimVxavP/G+GDzQSmChoF2astE5+TmBaQGAYNnu+oSLlJs
-	 VuQdL6Zc8orvdKKYb4psOB7V4iD7F/2Kpi1cQnOTwW2sPIoANxR6fDyImQspJVu/kgw==
+	t=1797443958;
+	b=4AM1gKFjewdN3abMwXRSc8AArVsI5LYMoLfOSj0repMIOGGGTFE0NImwRMOMB12bxRM5
+	 lR2/KtjtFI8rOnYFyhfTqAqT+EsOcCzJaPVg5MjMKpkiiKgw0ASZrXsQWNzHZZ6cU88RL
+	 LO5YpnaMI8OdXN0ygsj7LH1kMIlnhEGBDJqbXoor39NV3/396weVsRYF+G9O0L5HOtPkz
+	 /Hb1JO1NaWWZw9ZSAydhX8UCA1dV/Z9bmyALfIpS+Fc23Sr8zRSWNGsiXmQ3J+6IiB/QM
+	 4XMkXiP9trokxAPLqzlAeaVKFEyIKaWRmIUsy5OO0VNnVHwgBiv5LD0kPoRUAjbZe4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a1TLBj4W6xp5xVfmMqp2vx36pZtRo3fbUghX8+KRBx0=;
-	b=k9hlfMsiYLlqLg8TwOPeIlRg1PvTxgKnPD3Mhrh7GJHuk4NPbMUh2+V7EugjJtNv0QK5
-	 k6wICzqWxU7EXrw11aTEp8BX0rbs5fUYCB+I/Jwb9m/kL8SKyJlvxmySJMtWtEu64H9TX
-	 /nExZSQxCXGJtd6i12ZCkx2i0r/FvUfwgcYqGoEbA9lhzLakcgl4Zu2Id561TiGcCWmsl
-	 FqdSgFfmgd+xtcEg9CuQ/v8O3Nb/ChWEEHfAg3JbLYNZLjsz4IKgWnVyqNQqSvb/9NW3X
-	 sWb597fq5k6EtqTD71PyDrd7epIlAWCwn5sj7xs7Cn6VzUgJ6QHfiUi7Y13QqI4vARw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PxLv3VQPmbKJm632hEDos8ZkcTRczY0dci68j5k9odY=;
+	b=n+xDD+D5KC/zK0DLxb5iIsjpBej/ZUsVYcTwH5+jIPHoFWDwCYME2V5jdpJW1VfhJOLw
+	 agwUVP9Nadb1DlDovf+cdWPlWenHhgAppnm+R+pCHWGB0EjHhKBpje/CeR7e3PWLaMo4Y
+	 o9JKfnuVt3Od0oZ/2HMxis4Z2yufMeyPMGwsUpaa6mPwf6ichn/JcenPD02DhFmNYrMy2
+	 CnUblNPfKGaGGP/O+x41pvRiRiFzU9FMwpLX9gEeLOfy5oSww89k3PoI1W4Y+gs98jTO2
+	 LoyEgUDqfHafLxGu1+TbI1rkivPawxdaJLXKAAEXzBDkki4f5r7giFr13cZsH0RyJew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFU2WFaM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LHrs/eEt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BCE606A32F;
-	Wed, 16 Dec 2026 17:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2260606A32D;
+	Wed, 16 Dec 2026 17:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFU2WFaM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490AB1F00936;
-	Wed, 16 Dec 2026 17:59:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LHrs/eEt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384DD1F01567;
+	Wed, 16 Dec 2026 17:59:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443954;
-	bh=a1TLBj4W6xp5xVfmMqp2vx36pZtRo3fbUghX8+KRBx0=;
+	s=korg; t=1797443957;
+	bh=PxLv3VQPmbKJm632hEDos8ZkcTRczY0dci68j5k9odY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vFU2WFaM3WTy4BDzF2X3VyvsbFDHCFRROoUO4r/+0djvZsJq0U7KG72PInW4xJ0JF
-	 fmCIfhomQ3rwZ+50B5BgMAKS+ZOR/9+lC7Mf2hhmLWZ4CnwsqhFu9y0MXiL26Rz+7A
-	 S1VAHDO5qsJgHXToQlyzuF4Xo3zYH+dCq13a4Yi0=
+	b=LHrs/eEtXb1teXlsSQ7rFUleBbI9h1/tFakZKhNunNyqLiEr8dfV8dendnqK4xh/S
+	 JiN2sOpSyfpkelvIZChJLUV8EX2xDttmX3rGFhiNbMcjtpMhHCYifmEVnP3XrLzoBE
+	 7XPdRVSG5f7SIUicNXIS3lfS7wdJXVStw2bowEmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Oros <poros@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 531/631] net: reset the mac header in __dev_direct_xmit()
-Date: Wed, 16 Dec 2026 15:51:47 +0100
-Message-ID: <20261216145308.317987388@linuxfoundation.org>
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 6.6 532/631] clk: samsung: exynos-audss: Propagate -EPROBE_DEFER from input clocks
+Date: Wed, 16 Dec 2026 15:51:48 +0100
+Message-ID: <20261216145308.344757416@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -64,62 +61,102 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jason Xing <kerneljasonxing@gmail.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-commit 748d6366ed6bd93dd4e5d0023b285ecf056e9d04 upstream.
+commit e7fbde7216d28b3638120457ab830d22f7b83156 upstream.
 
-Compared to __dev_queue_xmit(), __dev_direct_xmit() is the only open
-gate for skbs whose mac_header might not be initialized. A few months
-ago commit c2707480cfbf ("net/packet: reset the MAC header on the
-packet-socket transmit path") solves the case where AF_PACKET skb can
-miss resetting mac header if a few conditions in packet_parse_headers()
-are not satisified and it will cause out-of-bounds access.
+exynos_audss_clk_probe() fetches the optional pll_ref/pll_in/cdclk/
+sclk_audio/sclk_pcm_in input clocks with devm_clk_get() and only
+checks IS_ERR() before falling back to a default parent clock name.
+This means a transient -EPROBE_DEFER (e.g. because the clock provider
+behind "pll_in" has not registered its real clock yet) is silently
+treated the same as the clock simply not being present, so the
+mout_audss/mout_i2s muxes get permanently registered with the wrong
+parent name.
 
-Similarly, Petr reported an issue about AF_XDP path where copy mode
-can also trigger the uninitialized mac header problem.
+Fix this by checking for -EPROBE_DEFER on each of these clocks right
+after fetching them, before anything is registered, and bailing out
+of probe so it gets retried once the real clocks are available.
 
-In reply to Petr's patch, Eric suggested to add the reset logic in a
-general layer to stop future issues like this happening instead of
-dealing with scattered cases one by one[1]. So anchor the mac header in
-__dev_direct_xmit() exactly as __dev_queue_xmit() does, before
-validate_xmit_skb_list() so that ndo_features_check() and the vlan helpers
-see it too.
-
-For callers that already reset the header the operation is idempotent.
-
-[1]: https://lore.kernel.org/all/CANn89i+aacS2PfaMXnimzGgbCLz-JSnqo6QyoS122Gf+kxya3w@mail.gmail.com/
-
-Fixes: 35fcde7f8deb ("xsk: support for Tx")
+Fixes: 547f33509ccc ("clk: exynos-audss: allow input clocks to be specified in device tree")
 Cc: stable@vger.kernel.org
-Reported-by: Petr Oros <poros@redhat.com>
-Closes: https://lore.kernel.org/all/20260817153957.3177627-1-poros@redhat.com/
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Link: https://patch.msgid.link/20261201075731.36746-2-kerneljasonxing@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261030075325.517182-2-m.szyprowski@samsung.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/dev.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/clk/samsung/clk-exynos-audss.c |   33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4590,6 +4590,8 @@ int __dev_direct_xmit(struct sk_buff *sk
- 		     !netif_carrier_ok(dev)))
- 		goto drop;
+--- a/drivers/clk/samsung/clk-exynos-audss.c
++++ b/drivers/clk/samsung/clk-exynos-audss.c
+@@ -152,7 +152,25 @@ static int exynos_audss_clk_probe(struct
+ 	clk_table = clk_data->hws;
  
-+	skb_reset_mac_header(skb);
+ 	pll_ref = devm_clk_get(dev, "pll_ref");
++	if (PTR_ERR(pll_ref) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
 +
- 	skb = validate_xmit_skb_list(skb, dev, &again);
- 	if (skb != orig_skb)
- 		goto drop;
+ 	pll_in = devm_clk_get(dev, "pll_in");
++	if (PTR_ERR(pll_in) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
++	cdclk = devm_clk_get(dev, "cdclk");
++	if (PTR_ERR(cdclk) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
++	sclk_audio = devm_clk_get(dev, "sclk_audio");
++	if (PTR_ERR(sclk_audio) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
++	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
++	if (PTR_ERR(sclk_pcm_in) == -EPROBE_DEFER)
++		return -EPROBE_DEFER;
++
+ 	if (!IS_ERR(pll_ref))
+ 		mout_audss_p[0] = __clk_get_name(pll_ref);
+ 	if (!IS_ERR(pll_in)) {
+@@ -169,6 +187,12 @@ static int exynos_audss_clk_probe(struct
+ 			}
+ 		}
+ 	}
++	if (!IS_ERR(cdclk))
++		mout_i2s_p[1] = __clk_get_name(cdclk);
++	if (!IS_ERR(sclk_audio))
++		mout_i2s_p[2] = __clk_get_name(sclk_audio);
++	if (!IS_ERR(sclk_pcm_in))
++		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
+ 
+ 	/*
+ 	 * Enable runtime PM here to allow the clock core using runtime PM
+@@ -185,12 +209,6 @@ static int exynos_audss_clk_probe(struct
+ 				CLK_SET_RATE_NO_REPARENT | CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_SRC, 0, 1, 0, &lock);
+ 
+-	cdclk = devm_clk_get(dev, "cdclk");
+-	sclk_audio = devm_clk_get(dev, "sclk_audio");
+-	if (!IS_ERR(cdclk))
+-		mout_i2s_p[1] = __clk_get_name(cdclk);
+-	if (!IS_ERR(sclk_audio))
+-		mout_i2s_p[2] = __clk_get_name(sclk_audio);
+ 	clk_table[EXYNOS_MOUT_I2S] = clk_hw_register_mux(dev, "mout_i2s",
+ 				mout_i2s_p, ARRAY_SIZE(mout_i2s_p),
+ 				CLK_SET_RATE_NO_REPARENT,
+@@ -224,9 +242,6 @@ static int exynos_audss_clk_probe(struct
+ 				 "sclk_pcm", CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_GATE, 4, 0, &lock);
+ 
+-	sclk_pcm_in = devm_clk_get(dev, "sclk_pcm_in");
+-	if (!IS_ERR(sclk_pcm_in))
+-		sclk_pcm_p = __clk_get_name(sclk_pcm_in);
+ 	clk_table[EXYNOS_SCLK_PCM] = clk_hw_register_gate(dev, "sclk_pcm",
+ 				sclk_pcm_p, CLK_SET_RATE_PARENT,
+ 				reg_base + ASS_CLK_GATE, 5, 0, &lock);
 
 
