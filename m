@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444111;
-	b=3KddO9kFBfkqiyKjXDApnThP8ctiuMvI1dXeL9gtPVRr6FJRwG8izQ0wQ9zaKdzapFmB
-	 p47iVMsURVc0IcC7QCWmOinnRQv1h+SKPLCRHGewMLkQh7Kj891p3TAyM9PYg3StRlTid
-	 3E1Qi9esPS9gRukzxXPbWcU9fhRnWVgAF+RmH2ApW/0J2WH2r9IHJ9JA/Ci9G6cPXlsea
-	 yttNx+7+BqW9D2OrI5g3tq2u3zHAmgE4t94PkHPBpAjHP2mGyeDzWmm/5K4Rsvxp4ZV3a
-	 8vCWDXHUbUdeW+CQd0MREx9rLbJz2XmSrz6EiFxKQMRrpCPQlX30ZhHI5D3+LfH76Ww==
+	t=1797444114;
+	b=vkD05rSrWfo5WqUlcKrFDMAwOf5zrON2WqWddJtXT7UCWd7bvXYYzJCkPcmMcSV5nd+S
+	 4i1njSq/ACeh8NkEXp7xG+8Vx8kzODnu8wf88GyDSQLQHFCkT5PhG+1rDgtGHVx+t182t
+	 cO4nwqmvB2qGfAOuc6yxbXjbsnCPPCsoSaYFCBSRNoQogsmb9NcEcfhOJrFzZbJLMl8Rn
+	 aC5GOR9KXB8IiL/zl2l766rADNVR4M21g/QAC85jXs7yTeX/m3hDMT/5FG4L51QzsX8Sb
+	 aYbh/GBNvYlI5Ho06Zvd28yI2KZAyWAkYJEQCVWhTrNCLfgPiJK7Vt2L0Sje9p/qgfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cUoZBEd4QBGzQOZT0rHYv7hwiqsdfpH99qCzAdWy+vA=;
-	b=IH+lSnU6cysOF+FKymPCrPxA6dfDMMcRsi/SECpJ1bt+SuL8spzjJaMWqAO+JGSEwITQ
-	 Vq/WNab+MZzSrTVQMJZQ4b3drY6p7Dz3vmz9QnekCj2hEz1sUeMC4jq+wi3NexKZIrAqe
-	 5mrHSRwJTmM0sRp4Yka+pNcHTFvf7dLF8f0MZFdP4o4NxKFYoK1JD+sA0BuhPIh45JHzI
-	 lxkcgS4L5y8Ll5R7v7HmkIFQuFZ12Zd8aJr5PRc7n3pa2rFPsWwHymkFWlGQ+TTWVPg+p
-	 /YOoCL7igjSjQKemaVgXN/yfsIj0OJW456y1AMizcLtv41u4LPSBDvPgtf26UEUppqg==
+	bh=6rUaeMh55U9UTZYC2nPsR2NnXlzKLjIIeG8vYohi+34=;
+	b=U6i67v8AUtsxn/k2kpFjevS0W9wutxjaXy+v3Ovt5nKcWxChL5KoD8pzh5SI5ycMTcIu
+	 mLlHlXxbaVuBuV+1Q6L/VynhNRMOEwFiHzGfWYvlxIm4CcE9dtuW8l86dIEAODnlH+P/s
+	 PV4bFZlbm+j3xKCB2vlogwtPlEDBBpRM9EI7xt7bKa+z42kahTqv8gnziRSb/N6aQ49xv
+	 eUXQRFPpqw4e1HrSGXCDfroOYV3Q1wHC4ymXW7q29K2WKfr/IFctYbZlLzeiGSz3ylI+y
+	 gdJv7GMihlSrHx5NB3cJQ6TmbFcmLnwmI3X4EDV0krkiOxSjjpkMPQh69mupLjS4ovA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybjetfhX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DxyDMMm8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80430606A31D;
-	Wed, 16 Dec 2026 18:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A74A606A31D;
+	Wed, 16 Dec 2026 18:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybjetfhX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAAB01F00936;
-	Wed, 16 Dec 2026 18:01:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DxyDMMm8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD2B1F00936;
+	Wed, 16 Dec 2026 18:01:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444111;
-	bh=cUoZBEd4QBGzQOZT0rHYv7hwiqsdfpH99qCzAdWy+vA=;
+	s=korg; t=1797444114;
+	bh=6rUaeMh55U9UTZYC2nPsR2NnXlzKLjIIeG8vYohi+34=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ybjetfhXagJ+n3MR9CJ6NXhLNlpEtRlu8gaa0iyka/XDParXy1zYIuQ2+k2LZ+GgW
-	 GmG42vDgX+2rTd8opIGM9iQXxCL5qi+xq6EekbvlL+I9MfIoFF0pCAMSQMDzXNXJxy
-	 bPEw3klbKWwereIbcfcjkvDyGF9FRb2yBYrSDKuU=
+	b=DxyDMMm8YuyHs6EU8rT1HoEaGfMSvusqd3Q1pbtHCW9cSzQ4A+uV/cydkJ3f6RJVm
+	 WzMvR6be+Gbhg6NRh1oip3gqq8J+wSdrX1tb4B7l7qenlmafZzua6kP7CuQsXWsL/t
+	 PDCxgrVEF1PeeiqLlmKfBp6Da1Lf3snvBRoRclUA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
+	Elkin Cruz <elkin@google.com>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.6 626/631] smb: client: fix shift of SID authority[0] in sid_to_key_str()
-Date: Wed, 16 Dec 2026 15:53:22 +0100
-Message-ID: <20261216145310.920778907@linuxfoundation.org>
+Subject: [PATCH 6.6 627/631] smb: client: unlock reconnect_mutex before putting session on terminate
+Date: Wed, 16 Dec 2026 15:53:23 +0100
+Message-ID: <20261216145310.946936624@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,49 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Elkin Cruz <elkin@google.com>
 
-commit b2599ac91a8f489e7c65e3adf999d48cf060173b upstream.
+commit 61c581ea62ee3dcf348b5ba30448b993cf1c1c74 upstream.
 
-sid_to_key_str() builds the description of the cifs.idmap key from a
-SID. The identifier authority is a 48-bit big-endian number held in six
-bytes, and the function assembles it by shifting authority[5]..[1] by 0,
-8, 16, 24 and 32 bits. authority[0] is then shifted by 48 instead of 40,
-which leaves bits 40-47 empty and puts the top byte in bits 48-55.
+In smb2_reconnect_server(), when server->terminate is set, the early
+exit path calls cifs_put_tcp_session(server, true) while still holding
+pserver->reconnect_mutex and unlocks pserver->reconnect_mutex
+afterwards. Dropping the last session reference can free server (which
+equals pserver for primary channels), causing mutex_unlock() to touch
+freed memory; the normal done: label at the end of the same function
+explicitly unlocks reconnect_mutex before calling cifs_put_tcp_session().
 
-A SID whose first authority byte is not zero is therefore converted to
-the wrong string, and the idmap upcall is asked to map a SID other than
-the one the server sent.
+Unlock pserver->reconnect_mutex before calling cifs_put_tcp_session() in
+the server->terminate branch as well.
 
-The value can also need 14 hex digits, while SID_STRING_BASE_SIZE
-reserves room for "-0x" plus 12. With a revision of two or three digits
-the string no longer fits and sprintf() writes one or two bytes past
-the size requested from kmalloc().
-
-Shift authority[0] by 40 so that the authority is the 48-bit value the
-comment and the buffer size expect.
-
-Found by a static analysis tool.
-
-Fixes: 193cdd8a2930 ("cifs: fix SID binary to string conversion")
+Fixes: ee1d21794e55 ("cifs: handle when server stops supporting multichannel")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Elkin Cruz <elkin@google.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsacl.c |    2 +-
+ fs/smb/client/smb2pdu.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -149,7 +149,7 @@ sid_to_key_str(struct smb_sid *sidptr, u
- 	id_auth_val |= (unsigned long long)sidptr->authority[3] << 16;
- 	id_auth_val |= (unsigned long long)sidptr->authority[2] << 24;
- 	id_auth_val |= (unsigned long long)sidptr->authority[1] << 32;
--	id_auth_val |= (unsigned long long)sidptr->authority[0] << 48;
-+	id_auth_val |= (unsigned long long)sidptr->authority[0] << 40;
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4229,8 +4229,8 @@ void smb2_reconnect_server(struct work_s
  
- 	/*
- 	 * MS-DTYP states that if the authority is >= 2^32, then it should be
+ 	/* if the server is marked for termination, drop the ref count here */
+ 	if (server->terminate) {
+-		cifs_put_tcp_session(server, true);
+ 		mutex_unlock(&pserver->reconnect_mutex);
++		cifs_put_tcp_session(server, true);
+ 		return;
+ 	}
+ 
 
 
