@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434930;
-	b=lBGirsRlzKMnzb8oUDw8rOQmGxcQrtKK6t3RATN9lK0A++WxLOJ+8i/maMH+Oe/BVoEW
-	 UNdvRBHTiylt5hclM5FKFV82zv5ENgPjO27v4UAgicdVy4ckInvwvFgGUBq3wuU7oKYoP
-	 WfK3cOfTzjbYJHgTOJCKqprP2j39jZRrv5AC3TzhQcw3ox2xGv0/PnorPezJ5Bm9Yrsni
-	 sFRP99hjrct0s1XFZ5QlF+jstkpsUKYR9jJ8AmldWwmvE8zIvO3hEp/qDQxeHk9vR6g7Q
-	 MCBuahxa5U8rJ3V0RnbtYrfP68Hf3D9mJjNRmnWyMCHGVWhWf4ZC18JvUOfDqcenr4g==
+	t=1797434933;
+	b=gT0t7c+oNnD0UuUhft3S61z/Ef4KUYBVlz+iEAvRqtKedojS1BfdR6oF7oomW3Z8xtjC
+	 43g45XdoXMyoc/x5ETUwJRySl69+17ThxxyadfQp5vGf5N6KKrDINy1vu/v2jPiZEuYUx
+	 z40vqOXA/3YJVw2pLvHZq3njWAQ4cwDH2p88s04cupSKNxIkPMtX7KbrR9jd6V/THndGZ
+	 39NlYDHQvixOw+kj8kIbpCdq9Kf2kjzFBcW3XJdkupNSIPtGb3XhewR+7Y3J5OFLlrP6n
+	 g8GZHxk7uRCwiB542W/npFR/uFhtnp8E7R7BSpWr7upc4P1Na76XpemhXFWnx+6pCcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jr/jxHuhAFVN17UEJbKUDnRkcAd1bIRHInCUiOEh5aA=;
-	b=TyqxByFGilebiQIPCQmdxYPP9vxbBF42nwOXWKk0KtrQuDZg2/Q/mol/jeNaalUrNCbQ
-	 0yBPHVRidDR/QegHA45tWbQ+D8PQTUBvb2UA/QHISxOGAN4XMDQCRAi5yNRao0RjhyrJB
-	 o5kalRbd3JTLoxrmKdPmPyA2rUFLBWz2tFvB9kit3kBtST3XXMSn9EJ19lyN73imL/HX6
-	 Qoh8qPLv7P8BsAleMjL+KfZzfhNrd28gO/I8QMnibxOhJWjGvgnVPOQV3pt1ZGabUW1KG
-	 X4sjG7OQM3j8iYqitddU8Io/LQEpn90SSoM8O7vM9iaXXoy0QT7LNG2dJCB1wicvFgg==
+	bh=GjWnsytg++bgDMc+Ds4Pt1sveHJj6nXS5BQU/Fcs0c4=;
+	b=aBZ5SfSKmMfecksrfNBEYMOtSpIunFPVYAD2+PSroqGasKXZTar0e/8ctzacc6VYDJsW
+	 /qMTSxc3nVO+PsWBCzGj7Nu+MNnNFSMu8imdYGOPJVmvJWodGbeJEOZzzLd/w5eH+hs9c
+	 jdYMJ1SWcQA0h8nM03J9tEDyIx+nTEEacNHVdxVzZsRCfnxJIYm5UC6TppWYDsGDyTPgc
+	 bdn8fSjwTZMFK7f+R5+CKDXx12ubbD7xJVZRpVktueOSQP1aTBwvg0cFazFjiAHMXSoun
+	 UmJmsKH1Ex9gnh5jnnawSsqIKsOz3aTqxhSmx7gBAJhE5eDn5XJCJZk16EI+sx1tUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dG0R1ecZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LexhhZ9Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1791F606A31D;
-	Wed, 16 Dec 2026 15:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA8A606A31D;
+	Wed, 16 Dec 2026 15:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dG0R1ecZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616D41F00936;
-	Wed, 16 Dec 2026 15:28:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LexhhZ9Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499FE1F01562;
+	Wed, 16 Dec 2026 15:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434929;
-	bh=Jr/jxHuhAFVN17UEJbKUDnRkcAd1bIRHInCUiOEh5aA=;
+	s=korg; t=1797434932;
+	bh=GjWnsytg++bgDMc+Ds4Pt1sveHJj6nXS5BQU/Fcs0c4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dG0R1ecZkj6AU9dV+ejViDPPyZt10jAOoMGT24gsRRGtynWW6oak5hc98hWnthIK3
-	 NpT1M7YgUai1G4jZ6D8ATrNtLpUd8x6BdvexRTlDkFPEDX0hVzDRDkIayYhig5foxx
-	 cKHkeRo7D9KNmkQgBWrtM+PPQC4DFO73ssxVkhbg=
+	b=LexhhZ9ZRG6p+nPJHgq4Y1usGhuorpRRZvukAgv/42AAwgMHExVW/HBfNEEk50e0S
+	 OvGZLQixwbw1s4cMN/SeT7dO0tMdDz4Bo5VftSzPMUPFLp+Clt95kCUnF4I6JvsYAa
+	 o3T4EX/Kq2WpTGuyM2E7bDgA1pjxSgXcVpjWl1Yk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shunsuke Nagashima <shunsuke@nagashi.ma>,
-	David Heidelberg <david@ixit.cz>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: [PATCH 7.3 0519/1124] wifi: ath10k: fix status of bundled mgmt tx completions
-Date: Wed, 16 Dec 2026 15:44:20 +0100
-Message-ID: <20261216145355.483969437@linuxfoundation.org>
+	Walter Weber <walter.weber@rwth-aachen.de>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 0493/1124] ALSA: usb-audio: Fix Scarlett 8i6 Gen 1 router source numbering
+Date: Wed, 16 Dec 2026 15:43:54 +0100
+Message-ID: <20261216145354.821151829@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,42 +67,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+From: Walter Weber <walter.weber@rwth-aachen.de>
 
-commit 51222df62c7af2f0f11ec25c9fa8bcaa0f87fac8 upstream.
+commit 88b81036cdd3f0920fcc9e4317b854abfe2fc6a2 upstream.
 
-ath10k_wmi_event_mgmt_tx_bundle_compl() takes the completion status of
-each report from desc_ids[i] instead of status[i]. Any non-zero status
-is handled as "not acked", so a bundled report is marked as acked if
-and only if its descriptor id is 0, whatever status the firmware
-returned.
+The router source numbering in s8i6_info is identical to the 6i6 entry
+and was never verified on hardware (it is marked "untested..."). On a
+Scarlett 8i6 1st Gen everything after the analog inputs is off by two:
 
-Take the status from status[i].
+  - "SPDIF 1/2" select values 16/17, which carry no signal;
+  - "Mix A/B" select values 18/19, which are the actual S/PDIF inputs;
+  - "Mix C-F" select the actual Mix A-D, and Mix E/F cannot be
+    selected at all;
+  - the matrix inputs cannot be fed from S/PDIF.
 
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
+The real numbering was measured on the device by routing known signals
+(PCM test tones, mixes with distinct gains, an S/PDIF out-to-in
+loopback) and checking which source value arrives in the capture
+stream:
 
-Fixes: 4b816f170b1f ("ath10k: add support for ack rssi value of management tx packets")
+  PCM 1-12      0-11
+  Analog 1-4   12-15
+  (no signal)  16-17
+  S/PDIF 1-2   18-19
+  Mix A-F      20-25
+
+Correct the offsets and enum lengths accordingly, and update the
+(currently unused) matrix_mux_init table to match. Values 16/17
+remain as placeholders (shown as "Analog 5/6") since the enum maps
+items to source values linearly.
+
+The 6i6 entry uses the same layout and is also marked untested. It is
+left unchanged since I have no 6i6 to verify it.
+
+Tested on a Scarlett 8i6 1st Gen (bcdDevice 2.60) with v7.2.11.
+
+Fixes: 76b188c4b370 ("ALSA: usb-audio: Scarlett mixer interface for 6i6, 18i6, 18i8 and 18i20")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
-Reviewed-by: David Heidelberg <david@ixit.cz>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260927-ath10k-bundle-status-v1-1-a1eea048ada9@nagashi.ma
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Walter Weber <walter.weber@rwth-aachen.de>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261018112012.41807-1-walter.weber@rwth-aachen.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath10k/wmi.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/mixer_scarlett.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/drivers/net/wireless/ath/ath10k/wmi.c
-+++ b/drivers/net/wireless/ath/ath10k/wmi.c
-@@ -2512,7 +2512,7 @@ int ath10k_wmi_event_mgmt_tx_bundle_comp
- 	for (i = 0; i < num_reports; i++) {
- 		memset(&param, 0, sizeof(struct mgmt_tx_compl_params));
- 		param.desc_id = __le32_to_cpu(arg.desc_ids[i]);
--		param.status = __le32_to_cpu(arg.desc_ids[i]);
-+		param.status = __le32_to_cpu(arg.status[i]);
+--- a/sound/usb/mixer_scarlett.c
++++ b/sound/usb/mixer_scarlett.c
+@@ -999,7 +999,11 @@ static const struct scarlett_device_info
+ 	}
+ };
  
- 		if (test_bit(WMI_SERVICE_TX_DATA_ACK_RSSI, ar->wmi.svc_map))
- 			param.ack_rssi = __le32_to_cpu(arg.ack_rssi[i]);
+-/*  untested...  */
++/*
++ * Router source numbering, measured on hardware: PCM 1-12 = 0-11,
++ * Analog 1-4 = 12-15, 16-17 carry no signal (shown as "Analog 5/6"),
++ * S/PDIF 1-2 = 18-19, Mix A-F = 20-25.
++ */
+ static const struct scarlett_device_info s8i6_info = {
+ 	.matrix_in = 18,
+ 	.matrix_out = 6,
+@@ -1009,15 +1013,15 @@ static const struct scarlett_device_info
+ 
+ 	.opt_master = {
+ 		.start = -1,
+-		.len = 25,
+-		.offsets = {0, 12, 16, 18, 18},
++		.len = 27,
++		.offsets = {0, 12, 18, 20, 20},
+ 		.names = NULL
+ 	},
+ 
+ 	.opt_matrix = {
+ 		.start = -1,
+-		.len = 19,
+-		.offsets = {0, 12, 16, 18, 18},
++		.len = 21,
++		.offsets = {0, 12, 18, 20, 20},
+ 		.names = NULL
+ 	},
+ 
+@@ -1034,7 +1038,7 @@ static const struct scarlett_device_info
+ 
+ 	.matrix_mux_init = {
+ 		12, 13, 14, 15,                 /* Analog -> 1..4 */
+-		16, 17,                          /* SPDIF -> 5,6 */
++		18, 19,                          /* SPDIF -> 5,6 */
+ 		0, 1, 2, 3, 4, 5, 6, 7,     /* PCM[1..12] -> 7..18 */
+ 		8, 9, 10, 11
+ 	}
 
 
