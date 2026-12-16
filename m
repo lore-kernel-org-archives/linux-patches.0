@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444711;
-	b=hEcPo98U2xkzmqX/ROEco73UT8mwInJbX3cN82A0OD3GXhk21PnDl4GEGUR/w6gzgM2N
-	 KKv8TDs3prl9Qb4TEHFvuLs5zIgtsrNybaciNwrBiVymlJ0RubvWhbByHwk7t7xLu6yLD
-	 dG/CdiIztTP9Vkpa2PwvzfHbrXILkPTZOj8Umr2bqpibfWNtZJwWbE/i5RFX8Lr1rbwO3
-	 dhkzVhwBOrsUuMNtWZ4uPdquuag1YFByrSG5RtBSeVeiGkbH2wASzCFq1A6O0pb8ASNpj
-	 IOfVpoUOj/skqQ80LUsHCIwxLUdod3/gP1TfpTVZodR23QjKL/uTB+09lrhJm6oQc6A==
+	t=1797444714;
+	b=XASQB9+Xtl+Y7wX64TsxfvK/voIKTbrahf+sCVioaKbkmb8hWhR6gUoV3TlAycrzAd9O
+	 Y7d+3CKPuuUfHUS3UFv1x4Mugf3MGhuFZKKqQrQrm1N4tQmvk2//poWXIKBvV+vOTdlur
+	 93rmUO+xphUURPMsm6XzfzLXRqLz9JAv8igUjG/emKwZ4i7NFBWdyOeHIajx1bqAJqSp8
+	 SiZI+OElpA5qq2T4X9ljshYWhEeS5qlORG5MxdJ1J4P3ExRNrU2/UTBnMqQ2tUJYiCgvz
+	 WAgVAGP76JnaABoiaAOs2WD6aLZGxg/palx8FeU/uTA2mAtiPInFPrQ+yuP+7XMF0Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JTP73VG7SCIrIyTmd/AOT5r9KgjaYr8sNgpyebX7a6w=;
-	b=NcgvJCtn6wh9JBXv9ipsoHqRW9mYVCEi+uwZOgB7S2xmnsyU6NxBAngPND/QWHxzoe3X
-	 my4/ECOBQF3D7a1XTnWB4cpH73BlxCw3O55efxsbiyDW9V/we7VjelltvabNpAovOfdDt
-	 x9mXxV/6SdF5JaRhXUfxhuuvGxQQ8ya+5nXs4MbiC253VXl9hGgRfJGxUDvBQtW+oIeAY
-	 rkzVNN/WHur1lGlyZKJwj2RiPM4kZY0ZrXPu1UFDz4ryt38srUGrMHpIIA7PbWimtD8Xg
-	 3bqKWST0GzKpALxyg9SC2e8VaxqJDtYyh/VSqPT110DyvktD+JlfDydg1DHSTHWlg6w==
+	bh=pk7A4eV7KFjSNH/U7WPf/ZcM/KEA/OrOASOAf/jZdQE=;
+	b=Tw2h5JUNtFTFMUL2nVq835Wp/WKksaPpmVXoDdX1u9b/r0D3iM0WSHA3XxTnxUqYo9IT
+	 9C5lN3jhkbbVy+Nt117aMGzawpGWPcNrFlUP4OEJotXpMmOqcr3z8UDG6nito3BUJRRWY
+	 /exV4F72rxBvmB/hbv1L3dCL9E6CN3aZnXfpfMMbnvBsLB1XnWs7wz8U9hhjlYnT/dGFF
+	 g/pWyamXUy/HCFUhAFUWvo8WOWR69kMdOhSOdmUL3+5SAKhGw4isnbiCsaDHrTNXHGuQg
+	 7bOD8znyw95PZUfXS2mWL4SwmU/0HQmBkEia9jxW2u0glUHDobt6AY70q8MbkNDf0cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mdJaJE3G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UJMKI5cM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5FA606A333;
-	Wed, 16 Dec 2026 18:11:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955E9606A696;
+	Wed, 16 Dec 2026 18:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mdJaJE3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAC81F00936;
-	Wed, 16 Dec 2026 18:11:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UJMKI5cM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DFF1F00936;
+	Wed, 16 Dec 2026 18:11:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444711;
-	bh=JTP73VG7SCIrIyTmd/AOT5r9KgjaYr8sNgpyebX7a6w=;
+	s=korg; t=1797444714;
+	bh=pk7A4eV7KFjSNH/U7WPf/ZcM/KEA/OrOASOAf/jZdQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mdJaJE3G/T/o0XcTJb1U+9abCXoaVf4kddg0+KHB53Sk6RW75A8JBaZohrPi1th5C
-	 K+OEHYMia3nfYI2VuXhxJeFjttzQRS9ALLOVxwmXjQS7eqggBnPhzHlLM8xVqsbRm6
-	 cp87hgPaLq5w6OkL+k/tbCd9MlZseHFe/qqvgQ0s=
+	b=UJMKI5cMUF2oVCIoflZt9+W1tDT6zM4gV2NorI6p/CpE2Ovl5Favoqx2BwMY8JyDj
+	 +i5NN+3VepZA/jr8SqFuLdhxUi/wBGSrCkDzek1Xbn4zyTPHu6dg6sCffzwTWFSBrV
+	 czLpOLhPK+vPTHesInBwR6cSsyo5nZuUbT2F1fkI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 165/540] bpf, sockmap: Clear the redirect target before the sk_msg prog runs
-Date: Wed, 16 Dec 2026 15:47:02 +0100
-Message-ID: <20261216145250.703894633@linuxfoundation.org>
+Subject: [PATCH 6.1 166/540] bpf, sockmap: Check that the redirected message is the cork
+Date: Wed, 16 Dec 2026 15:47:03 +0100
+Message-ID: <20261216145250.728754481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,48 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit e4c2fe0b9a6206420cc71e1ba4675238b43cb18f ]
+[ Upstream commit 815cfc482e631f713d18944d4e81c1d41fe91fcb ]
 
-bpf_msg_redirect_{map,hash}() store the target in msg->sk_redir, without a
-reference. After the prog has run, sk_psock_msg_verdict() makes SK_PASS a
-redirect if this field is set. But tcp_bpf_send_verdict() runs the prog
-again on a cork, and on the rest of a partly sent message. Nothing clears
-the field between runs. Thus SK_PASS without a new target is a redirect to
-the old target. If that sock is already free, this is a use after free.
+In tcp_bpf_send_verdict(), msg is psock->cork or the sk_msg on the stack of
+tcp_bpf_sendmsg(). If psock->cork is not NULL, the SK_REDIRECT branch sets
+it to NULL before release_sock() and calls kfree(msg) after the redirect.
+Thus the branch assumes that a cork is msg.
 
-Clear msg->sk_redir before each run, as the skb verdict paths do with
-skb_bpf_redirect_clear(). Only SK_PASS without a target changes. It now
-sends the data on psock->sk. Then sendmsg() can return another value. A
-redirect that applies to more bytes uses psock->sk_redir, with its own
-reference. The counts msg->apply_bytes and msg->cork_bytes stay as today.
+This is not true after release_sock(), because a second sender on the same
+socket can make a cork. The first sender can run the branch again, and then
+psock->cork is not its msg. Nobody sends or frees the cork of the second
+sender. kfree() gets the sk_msg on the stack, and the kernel crashes.
 
-Fixes: e5cd3abcb31a ("bpf: sockmap, refactor sockmap routines to work with hashmap")
+Compare psock->cork with msg. Nothing changes for one sender, because
+psock->cork is then NULL or msg. The other branches do not change, and a
+cork is still not safe for two senders on one socket.
+
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261102072112.4160195-13-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261102072112.4160195-14-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/ipv4/tcp_bpf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 8048a347388d8..9be8c251d2fd8 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -932,6 +932,13 @@ int sk_psock_msg_verdict(struct sock *sk, struct sk_psock *psock,
- 
- 	sk_msg_compute_data_pointers(msg);
- 	msg->sk = sk;
-+	/*
-+	 * The prog may have run on this sk_msg before: it is a cork, or the
-+	 * rest of a message of which only a part was sent. The target of that
-+	 * run is not the target of this run, and the sk_msg holds no reference
-+	 * to it.
-+	 */
-+	msg->sk_redir = NULL;
- 	ret = bpf_prog_run_pin_on_cpu(prog, msg);
- 	msg->sk = NULL;
- 	ret = sk_psock_map_verd(ret, msg->sk_redir);
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 4a477691b2e29..c904943f06513 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -459,7 +459,11 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 			psock->eval = __SK_NONE;
+ 			psock->sk_redir = NULL;
+ 		}
+-		if (psock->cork) {
++		/*
++		 * Another thread can make a cork while this one sends msg
++		 * without the socket lock. Leave that cork alone.
++		 */
++		if (psock->cork == msg) {
+ 			cork = true;
+ 			psock->cork = NULL;
+ 		}
 -- 
 2.53.0
 
