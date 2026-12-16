@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439076;
-	b=r2YFQyTuKFxF+0zHbcTsGnkghkApadHa52UUXqvxsjKzLSNf7x1CyMnGNhSM7v05+lzF
-	 5wTX7TPlxFFu3RyYDqTCmuFJxHv1SFq2Pl+yx8vQ6WM1RFx12G/k5dut4Rgzf6EGUxK2E
-	 JvZC/ToyjEuqTdivxOJ8F4nfLnGTlL0Vpyk3zYFe6hbofiLm8BNmrIGTC706pTBOPJPjX
-	 zsDTaaCl0XLfBId+z2Fw3lO9SVP7Ed+2cCCvJcx4XVHgcSuiBLAb+ufwlzYPgKwg8BRSc
-	 eSgfcr5azifXxTlHFXRJob0K1mTpWgSQu7s48108yH7MtR1jK7N6gN8G+RQ67MRN4Zw==
+	t=1797439079;
+	b=l9i8uH/9kHbZ7WnLYX9/ketvpVvbSj5xgiAfBnMv23/malYhNo52eFq4yTN+jkbA6IIn
+	 Wk87OiM6AnZGxmyWOGx5yoBsXt8ZOkvy95wiQ4tZrEPGnpNbJtzF+nhTSueMOCQVEBJWq
+	 kSi2lLds9upWwQzkXeeMnkJMaqdw46AfCKyMwluhZYM1EPScPxMU2HNeneH8riX/RBQL0
+	 d2TXPqCwpunRgzvPeK6XKJIoBJPmks65OI12nmmAc3U156JOilF8DEegX2Duob7eDqE5A
+	 XKK7Rm5s1vgXg/KZ9HIbCHm99CgkoydyCJTP0ajFRDyFsqPTJcrN8Oa3Y+eSisG6ddQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439079;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XRnayiOYvG3xS0nz7/JrjpBL/PuXj/KXjoKKZzcM2fE=;
-	b=YnmBZHhxE/ko2YfYjnqXZGH2dJapPKct/bGfvStdAZsiWbVJtytBrCOXz16GPqKFV8DB
-	 42uBYpIrT+7CyDKLks70isyiz8rn4sXJm+8q9yH12Byh8DDl2V1oJXI60X4xj6WubkFcT
-	 PCh1KShSbYUZztnPVA0qBhYL4eUZ3cv3L3sICJOmVO11NtJBUQHbya4ShKlI8SVbTr72U
-	 4Q13y+rkXfm2eS100DGIfIuYX8Ocypj8IuAptIMpPXJkSHb2qO97VJeHWMjZwr9x8O+5U
-	 /zUWddJgdPzayXId7UUAZYU+0T9+Df6KdaqSXYdQ/Yh/maopzz1okmoc31+Wl3MwRQw==
+	bh=4tQTfr0HtcsFeYIXvJet+krQZRUjOSJvAcokEIw/s5o=;
+	b=wXbaSYJvMhiJ/KolRTua1Ce1ihedgOIJkLfjd1y14/1kWyXkSJy9TCcsw3of/yI3BxB/
+	 gLuWqhVr0Wl+LrFbZ/JcnKnD/8K2WoXNmYP4qldEHRvAlWbujriUGHPCdOQ0WpB/mwlLM
+	 ksqREPZHwipWs3YUX7KSsckAJpn2Afv7NiYmlz7k/IngLocPcXQgB9EZD8JazX8W47u3q
+	 D1Hqi9xlkn9D5icNYVWSb20f+Fl/I7AL2IdFM32ScXnD3YigcufzVpfwE5dxwrWnoMB1g
+	 pBksXOqZgxxDtTOVESTsq5Nf8hwkaQrOM+1PFc7npTmFKjq01zjb3SrU+HwCepV9mbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1FRtM9Ks;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REEU8AOm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9575F606A320;
-	Wed, 16 Dec 2026 16:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA55606A31D;
+	Wed, 16 Dec 2026 16:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1FRtM9Ks
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43C81F01573;
-	Wed, 16 Dec 2026 16:37:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REEU8AOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3531F00936;
+	Wed, 16 Dec 2026 16:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439076;
-	bh=XRnayiOYvG3xS0nz7/JrjpBL/PuXj/KXjoKKZzcM2fE=;
+	s=korg; t=1797439078;
+	bh=4tQTfr0HtcsFeYIXvJet+krQZRUjOSJvAcokEIw/s5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1FRtM9KsahG7g4L/3AjJ66QMm99eTgJCDNzFN8WGI6hUxr/LScJ7GBxfgg+QkFOvP
-	 cTawaWIQ77H6WNNlGDe9XcD1pWWjmdp18emawZFUY7x40bVDrg5yqmPwn5O4N07lXX
-	 F7IE/rzhA3wx2Me3vkIuufs0ZO+zDpCpQvPU9/Nc=
+	b=REEU8AOmTI8wUXZZKg8SFypEZHj3aUv+2cdp7WrPqpYRyuOsf3JsMvA0xzPcPU6mV
+	 I0sJ7YSunin9kf5eNPWovqn72NNLSJY9f+C/chGxgZ/mKZevftWsYGncLYf6Slz4ON
+	 Qi7YoscASlVtcp4Wp4zzmFuGJoCni/yuhHU9m2cs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	Matthew Auld <matthew.william.auld@gmail.com>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Subject: [PATCH 6.18 570/986] drm/i915: Reject relocation writes to RO userptr
-Date: Wed, 16 Dec 2026 15:47:09 +0100
-Message-ID: <20261216145342.575803558@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Luigi Santivetti <luigi.santivetti@imgtec.com>,
+	Alessio Belle <alessio.belle@imgtec.com>
+Subject: [PATCH 6.18 571/986] drm/imagination: Destroy the common FW object when HWRT data setup fails
+Date: Wed, 16 Dec 2026 15:47:10 +0100
+Message-ID: <20261216145342.598057219@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -72,51 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit 236c9d89ca546c554ba19ee5b2caa66ec236b0b1 upstream.
+commit 804817b9b4fba26c12fb8eb4edad4d4b99a2d848 upstream.
 
-Read-only userptr BOs shouldn't be allowed to have relocation
-addresses written back to them. Enforce that.
+If hwrt_data_init_fw_structure() fails in pvr_hwrt_dataset_create(),
+the error path frees the per-data FW structures and then jumps straight
+to err_fini_kernel_structure, skipping hwrt_fini_common_fw_structure().
+The common FW object created just before is never destroyed, and its
+init callback data is the hwrt that is then freed:
 
-The relocation slow path where this could have happened has been
-in place, reverted and then re-introduced. GPU relocations path
-protected against this via ppGTT flags was also reverted at point.
+	err = pvr_fw_object_create(pvr_dev, ...,
+				   hwrtdata_common_init, hwrt,
+				   &hwrt->common_fw_obj);
 
-There's no legimate use-case for this, so instead of trying to track
-which kernel versions were impacted and which not, just outright
-reject with EFAULT on all kernels with RO userptr support.
+Besides leaking the object, this leaves it on the device's FW object
+list, so a later pvr_fw_hard_reset() calls hwrtdata_common_init() with
+the freed hwrt, and pvr_fw_fini() warns that the list is not empty.
 
-Reported-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Fixes: 0b100760e3e8 ("drm/i915/userptr: Enable read-only support on gen8+")
-Cc: <stable@vger.kernel.org> # v4.19+
-Cc: Matthew Auld <matthew.william.auld@gmail.com>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Tvrtko Ursulin <tursulin@ursulin.net>
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Tested-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Link: https://patch.msgid.link/20261126094444.52858-1-joonas.lahtinen@linux.intel.com
-(cherry picked from commit 52d8717d2afd46db583674b1743797f9ddfc5e95)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Destroy the common FW object on that path, in the same order as
+pvr_hwrt_dataset_release().
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: f1f55ed3ffe4 ("drm/imagination: Fixed oops when misusing ioctl CREATE_HWRT_DATASET")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
+Link: https://patch.msgid.link/20261121-pvr-hwrt-common-v2-1-9f53bdf954de@gmail.com
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/imagination/pvr_hwrt.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
-@@ -510,6 +510,10 @@ eb_validate_vma(struct i915_execbuffer *
- 	if (unlikely(entry->flags & eb->invalid_flags))
- 		return -EINVAL;
+--- a/drivers/gpu/drm/imagination/pvr_hwrt.c
++++ b/drivers/gpu/drm/imagination/pvr_hwrt.c
+@@ -487,6 +487,8 @@ err_fini_data_structures:
+ 	while (--i >= 0)
+ 		hwrt_data_fini_fw_structure(hwrt, i);
  
-+	if (unlikely(i915_gem_object_is_readonly(vma->obj) &&
-+		     entry->relocation_count))
-+		return -EFAULT;
++	hwrt_fini_common_fw_structure(hwrt);
 +
- 	if (unlikely(entry->alignment &&
- 		     !is_power_of_2_u64(entry->alignment)))
- 		return -EINVAL;
+ err_fini_kernel_structure:
+ 	hwrt_fini_kernel_structure(hwrt);
+ 
 
 
