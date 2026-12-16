@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435709;
-	b=FW7+6ofY5ocEF+8rI/mkY9UvQ0Bd0ZzyZVgcVY6cj6YCDp4M5jWzh42KlqhTdP+FCE92
-	 IgzM8VylQg9ixfdM8jM2uzvpJD1yP/0MuLQYGmBsXeCyY45EQmlrC1bX//W8SteydDuQ6
-	 3wAQD23yYIy3K/4tOUmv9iM7+OoouLiEgqVVH4bkIb42pwo8LMQpAdqmVm2fgI9+hHw80
-	 qZCHs3xDV3lcwB/Pfk9+pOJa90hYric1lnNSRjLCFnVkEbqfMLdq1JLeFyfAeZHauqQa3
-	 I6gMoSx4PqdlZmKdXLBBVEXse6xb8GejvvsbEAUnXuC35bYQExX0GNb/xT8xTMdjOKw==
+	t=1797435712;
+	b=EJWtiMy3H+C//2q67/SVVXoUrxINgJ8+i+8TladVrO/QR1AFnAML0wbkl+pih5p65U1q
+	 WceLsTxBI5M0MBXqoG0hOjmFaJIx8DlELnlMMiYs0zI+fI8wM09qAwWjMMeYtS/8LV2xD
+	 FVMASCpHFNq1y1TVBWUbjNJVLm3ka3Me8z4g6Y/suBAnmlVufqO06mDlcvwtcSl9Ou84R
+	 Q1uVs7cQjhL2oMJFry+Sshl9cSVEuS/0lT1iKVyGoVFX9lbqcetwW3LzBsJuUpNqZCNuM
+	 dkyKkJc/312roBpN7+TZP6fXG5/8nxo+RNiuD9EAR80VNp4T+yC6OIdtJbAmQhPbUcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435712;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wawZMPSMbsW3DB0i1YOdjs/kdf4DaP8jf3dCIAS77+Y=;
-	b=f0CP61muaUWiZ1kBmGXzxHqd2WapS8KlW29kY91L0TwBCFm4io3HMetOxBktExKiMEoz
-	 JtHVyzAF5Dr7nzRPaAl+VAdde2XyCzZLnM28clVIZZAGr4nRQbzbEEFbyGMYPiD+DvQr6
-	 eKyvQB4kDyD5dvXHyer+vaH9pX1aulr2eEahL8PAfZskWPeTq8eJhcfobPOte9Fc7LxzU
-	 AWcRVVXsn/bwIZYgvnC2uuHmtatPt85iSL/rE1MUabWQqVyDP5mtmOclVFa+spbBy77jH
-	 m3++9DP4H9MdBtw9umCsqN4c6x4xxmjJD8SF75MlFPuBc9QwIcN0oe8SCgHZV/7x+8g==
+	bh=EJyUqQYuOG5/SmU4ctVXIn4oDrW6hjronJwIsKELUn8=;
+	b=5fuLTvo2SPscbiLEJaJ6gTrU6nKEXR/PjF6IBIFZ5u1yxICZ2V6fySEJ13rbh0pz9m1N
+	 HTz0IDcFHaGuaudpZH4n3UznaE/2oUzXz6LHAAVXA4lLnj2Z6Es6fM/LbcVqMd3Mppi9d
+	 2OamSxcxeKr1IYNeFzGSsj7OO8tzwyfqtzLPnTqTuUoyFygS/ja4OFCOfZtld9zltylJN
+	 tkkVWEh3DafaSqgQQG8kIiSH/eHzXABTcSLeQdE6KCbTrLrAa4BstVxMNU+JOs4hXd3vp
+	 e3GnC3h4RrOzhiMPgfLRhhf/aWFZ5Lts44IMA0H16yGaasFqDrb4CPtcfjLZMfGVTYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfenkCY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IdWZQmC1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A44606A31D;
-	Wed, 16 Dec 2026 15:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CA1606A321;
+	Wed, 16 Dec 2026 15:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfenkCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98A11F00936;
-	Wed, 16 Dec 2026 15:41:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IdWZQmC1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E9CB1F01562;
+	Wed, 16 Dec 2026 15:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435709;
-	bh=wawZMPSMbsW3DB0i1YOdjs/kdf4DaP8jf3dCIAS77+Y=;
+	s=korg; t=1797435712;
+	bh=EJyUqQYuOG5/SmU4ctVXIn4oDrW6hjronJwIsKELUn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mOfenkCYrApZ0vHyfe6ReW1Zc+yApXHq+jRB0i3F4otCiy6xnqqdMiTRcL1U4dtYI
-	 wMlTut4UCipW2BWfp6QbomSbKRlpp4lvabyh0kT02I7XMS3btBU64fx+q2R+kYlwjy
-	 CMVvOEaDpBrZqDnLuprCmr02kJGrt+2akxTJHAVQ=
+	b=IdWZQmC1+JtRNQ13Uhp3vc2uDEKOAJeWjXzAxGOHn14A30QpMKjDRMcdBcTQaF4rX
+	 T/SGF59r+jMHFCV8Bgr+DyuAKztR0baRahtR3V2aG3tbexNqAiRtDiPifi+9K/Y0M3
+	 m+wLLOLFyEhenPoEu10s4BLLHIhUHTYvxcYxgLUw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 0779/1124] ring-buffer: Let the reader spin on head page update
-Date: Wed, 16 Dec 2026 15:48:40 +0100
-Message-ID: <20261216145402.323737071@linuxfoundation.org>
+	Maoyi Xie <maoyixie.tju@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Chandru Gopi <chandru.gopi.dev@gmail.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 7.3 0797/1124] ieee802154: look up the wpan_phy dump ifindex in the callers netns
+Date: Wed, 16 Dec 2026 15:48:58 +0100
+Message-ID: <20261216145402.786899352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,180 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Donnefort <vdonnefort@google.com>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-commit 14424c3f2a05b3186174705dbbdd6f9eee7796c2 upstream.
+commit 680451326592b1c6e37197f6deaac34bd65f5d8a upstream.
 
-When a writer hits the head page, it needs to move it. The update
-happens in two steps: first it swaps the HEAD link for UPDATE and then
-swaps the following from NORMAL to HEAD. However, if a stale
-cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
-find HEAD directly and allow swapping.
+nl802154_dump_wpan_phy_parse() looks up NL802154_ATTR_IFINDEX in
+init_net, while the dump only returns phys in the caller's netns. For a
+caller outside init_net, the result depends on what the ifindex is in
+init_net. If no device there has it, the dump returns -ENODEV, even
+when the ifindex is one of the caller's own 802.15.4 interfaces. If an
+802.15.4 interface there has it, the dump is empty. If any other device
+there has it, the filter is ignored and the dump returns every phy in
+the caller's netns.
 
-This is where things get hairy. If an outer update is interrupted before
-setting HEAD, a nested writer finishes the update first. Another CPU
-running trace_pipe can swap that newly installed head page with its
-reader page. Now back to the outer writer. It resumes and tries to swap
-the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
-fatal for the ring buffer.
+GET_WPAN_PHY needs no privilege, so an unprivileged process outside
+init_net can use this to tell which ifindexes exist in init_net.
 
-To prevent the race, mark the newly moved head links with HEAD_UPDATE
-(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
-outer writer exits rb_handle_head_page(). This effectively keeps the
-reader spinning.
+Look the ifindex up in sock_net(skb->sk), as nl80211_dump_wiphy_parse()
+does. Commit 66e5c2672cd1 ("ieee802154: add netns support") added the
+netns check to the dump loop. It also removed the "TODO netns" comment
+above this lookup but kept init_net.
 
-Cc: stable@vger.kernel.org
-Fixes: 77ae365eca89 ("ring-buffer: make lockless")
-Reported-by: Breno Leitao <leitao@debian.org>
-Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
-Link: https://patch.msgid.link/20261210180542.276431-2-vdonnefort@google.com
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
+Cc: stable@vger.kernel.org # v4.8+
+Assisted-by: LLM codeql
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Tested-by: Chandru Gopi <chandru.gopi.dev@gmail.com>
+Link: https://lore.kernel.org/20261020065125.896530-1-maoyixie.tju@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/ring_buffer.c |   76 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 58 insertions(+), 18 deletions(-)
+ net/ieee802154/nl802154.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -1302,6 +1302,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_
- #define RB_PAGE_NORMAL		0UL
- #define RB_PAGE_HEAD		1UL
- #define RB_PAGE_UPDATE		2UL
-+#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
+--- a/net/ieee802154/nl802154.c
++++ b/net/ieee802154/nl802154.c
+@@ -581,7 +581,7 @@ static int nl802154_dump_wpan_phy_parse(
+ 		struct cfg802154_registered_device *rdev;
+ 		int ifidx = nla_get_u32(tb[NL802154_ATTR_IFINDEX]);
  
- 
- #define RB_FLAG_MASK		3UL
-@@ -1451,6 +1452,15 @@ static int rb_head_page_set_head(struct
- 				old_flag, RB_PAGE_HEAD);
- }
- 
-+static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
-+					struct buffer_page *head,
-+					struct buffer_page *prev,
-+					int old_flag)
-+{
-+	return rb_head_page_set(cpu_buffer, head, prev,
-+				old_flag, RB_PAGE_HEAD_UPDATE);
-+}
-+
- static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
- 				   struct buffer_page *head,
- 				   struct buffer_page *prev,
-@@ -3709,18 +3719,23 @@ rb_handle_head_page(struct ring_buffer_p
- 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
- 				       RB_PAGE_HEAD);
- 
-+	/* We have interrupted an update */
-+	if (type == RB_PAGE_HEAD_UPDATE)
-+		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
-+					       RB_PAGE_HEAD_UPDATE);
-+
- 	/*
- 	 * type can be one of four:
--	 *  NORMAL - an interrupt already moved it for us
--	 *  HEAD   - we are the first to get here.
--	 *  UPDATE - we are the interrupt interrupting
--	 *           a current move.
--	 *  MOVED  - a reader on another CPU moved the next
--	 *           pointer to its reader page. Give up
--	 *           and try again.
-+	 *  NORMAL      - an interrupt already moved it for us
-+	 *  HEAD	- we are the first to get here.
-+	 *  UPDATE |    - we are the interrupt interrupting a current move
-+	 *  HEAD_UPDATE
-+	 *  MOVED	- a reader on another CPU moved the next pointer to its
-+	 *		  reader page. Give up and try again.
- 	 */
- 
- 	switch (type) {
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_HEAD:
- 		/*
- 		 * We changed the head to UPDATE, thus
-@@ -3783,8 +3798,8 @@ rb_handle_head_page(struct ring_buffer_p
- 	new_head = next_page;
- 	rb_inc_page(&new_head);
- 
--	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
--				    RB_PAGE_NORMAL);
-+	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
-+					   RB_PAGE_NORMAL);
- 
- 	/*
- 	 * Valid returns are:
-@@ -3795,7 +3810,7 @@ rb_handle_head_page(struct ring_buffer_p
- 	 *               the page forward again.
- 	 */
- 	switch (ret) {
--	case RB_PAGE_HEAD:
-+	case RB_PAGE_HEAD_UPDATE:
- 	case RB_PAGE_NORMAL:
- 		/* OK */
- 		break;
-@@ -3809,7 +3824,7 @@ rb_handle_head_page(struct ring_buffer_p
- 	 * set the head up, then more interrupts came in
- 	 * and moved it again. When we get back here,
- 	 * the page would have been set to NORMAL but we
--	 * just set it back to HEAD.
-+	 * just set it back to HEAD_UPDATE.
- 	 *
- 	 * How do you detect this? Well, if that happened
- 	 * the tail page would have moved.
-@@ -3826,15 +3841,11 @@ rb_handle_head_page(struct ring_buffer_p
- 		    buffer_tail_page != next_page)
- 			rb_head_page_set_normal(cpu_buffer, new_head,
- 						next_page,
--						RB_PAGE_HEAD);
-+						RB_PAGE_HEAD_UPDATE);
- 	}
- 
--	/*
--	 * If this was the outer most commit (the one that
--	 * changed the original pointer from HEAD to UPDATE),
--	 * then it is up to us to reset it to NORMAL.
--	 */
--	if (type == RB_PAGE_HEAD) {
-+	/* If this commit set the UPDATE link, reset it to NORMAL */
-+	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
- 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
- 					      tail_page,
- 					      RB_PAGE_UPDATE);
-@@ -3843,6 +3854,35 @@ rb_handle_head_page(struct ring_buffer_p
- 			return -1;
- 	}
- 
-+	/*
-+	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
-+	 * to HEAD, effectively releasing the reader.
-+	 */
-+	if (type == RB_PAGE_HEAD) {
-+		struct buffer_page *prev_page = next_page;
-+
-+		while (1) {
-+			/* Interrupts might have moved the head further */
-+			while (!rb_is_head_page(new_head, &prev_page->list)) {
-+				prev_page = new_head;
-+				rb_inc_page(&new_head);
-+				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
-+					return -1;
-+			}
-+
-+			/* Try to release the reader */
-+			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
-+						    RB_PAGE_HEAD_UPDATE);
-+			if (ret == RB_PAGE_HEAD_UPDATE)
-+				break;
-+			if (ret == RB_PAGE_NORMAL)
-+				continue;
-+
-+			RB_WARN_ON(cpu_buffer, 1);
-+			return -1;
-+		}
-+	}
-+
- 	return 0;
- }
- 
+-		netdev = __dev_get_by_index(&init_net, ifidx);
++		netdev = __dev_get_by_index(sock_net(skb->sk), ifidx);
+ 		if (!netdev)
+ 			return -ENODEV;
+ 		if (netdev->ieee802154_ptr) {
 
 
