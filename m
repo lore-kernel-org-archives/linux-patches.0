@@ -1,72 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434743;
-	b=N2KCBzHnXFXby+utxifZO98pfu9MIGBD6ewawX5Vv4SMzUwKD1s9D84BYnXV5kGiYMFN
-	 1Ml0u3yDAMriUxR9q408SeYZc70BB8I/25kpkBTPKscb3qp6gXVYAcAQph/ffvbjo2H+Q
-	 mxR/aNE1vYML+RWZj+ty3bCmF82Y0jFcdh5B2pM7oYBoueU6GfWIvboLxw6B/TiT6Ezh1
-	 hC7Zs3NgUUNjqRMP7DpwGXjmOyw6HJHReUt0ND72XiIB3/aiMf/gQ6SKMJIgt08PMaQlK
-	 r1pJgfJAV9lbnhMZsvqosb3Pj9S2hG2DxQ3QAgrsrVkFbhr4qceEY6Ni+KQhVR/ubZQ==
+	t=1797434744;
+	b=JgwXQ50vc9fZwOBwW/IqFHrrJBtgDZt30/fClpCSxu4dRcxCnJH0pavxbF7VJdA9HCxQ
+	 jKJ/19OQjjbJl+0pO1dOwW9UFqhtToSCWNB4yNyQVdbYjL2sp+nUqOaWre80L2jBDM65G
+	 Q6PEnNbV51RWZzsut42iIjDgSWuCdX5Yp6/rBzFkcBpycHpg5f5yeMB6VFLGHRJ86Wp40
+	 Y382T9cL5lwIn1wUmrucCQz+B6Af+T+Tm0yhsrg9BEluA7Pkq6bLYr+K3t26uM/mFLe5M
+	 t6CHObbb5H0XWuiEJequnWEsYjbUFuTW1sYRPkGqzfIDiW7p9HLe05jcKvANH4Z2T4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sokalJK84LoTeF6HS/VwbvknPQfN+4fbjRBiWkNTCig=;
-	b=GAyIz1YiuKVBnwHx0aWAHFmSQCvYKnB7NKQCsQtPPCt7A+HLt99vW1502eAPsMeaF5xX
-	 jh2sRm7f2f5dU7c9C1Q95HoGZP1K30ZVrggfLiKl0GJ2616gOSSxbqc8u9L68VbZeiAX4
-	 jI6dS9Fd92XAQ3+7Qcm6/CI3Lmx9hCzre9f3usawnIqVFyEQ2qdpqWyDvfAUfkGoBQvT6
-	 fFIC/8FSYK0Gm9LEV9bkT4uN8a4/RAFzA9CSxMsCKuUwaUgM4kmpp4W7jCn3LQRf9eyjg
-	 bO0M4zKDTyID9PIuwEBtKm+gsdTkZtFdydvV0ilX3nCPyphTCTtAyinVO7i2hlbXIUA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OB8e+07DUFIWmPW2HcSZ6zfKlaBzg0QexU2uwbIMzOI=;
+	b=gpnkjmUbu5mwsJ3p/hC6L5t08Ags7fkWIdP/XH5JiJ0bF197BsTJ/CyeHX7lmrDVsh0S
+	 8uMq2+DnVgDnkEQuWkJY3XQcseGWeOB6PHVI0kOGMzZa+So6e3cIuUqaJ27Ftr2O5lTpF
+	 JAUbur2V03KDAQkQiusOTH7WZSIHxRLOa9wO6I2N8VU5HLYyPUmcz6a9tFJr3Y2e7HqPD
+	 NCHae7B2E7IGW+LjdDfvMMB4GTfhf688VXAG/FlFE7+u5kRYv38q7Y1W7jBpsTUZLMvxN
+	 dbCgNkpG4ffaJKZvwAwZOsl1M4rV9xS6LmxgiHRFI1L1GwUtnaFRyC86Ua2eRAsVDjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPQGT4GV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZASwkVF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C1B606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DC2606A32C;
 	Wed, 16 Dec 2026 15:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPQGT4GV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A661F00936;
-	Wed, 16 Dec 2026 15:25:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434743;
-	bh=sokalJK84LoTeF6HS/VwbvknPQfN+4fbjRBiWkNTCig=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZASwkVF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D5E1F01565;
+	Wed, 16 Dec 2026 15:25:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797434743;
+	bh=OB8e+07DUFIWmPW2HcSZ6zfKlaBzg0QexU2uwbIMzOI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NPQGT4GVCp62VMISOpVuhW6UHj6SKzdfET8Bc1t1CwZxdOgRaxmGr9moCTb4y7szv
-	 PSmna15pGO2C0Rqkk72f7Zz8sryL0Dwy4jG6ynUeJkCjBpRDsw2Uho1htz3DSyw/jW
-	 UxFBPYwGORronTPqxp1peVLiv2eJMhwXhZOa0/TpE2TruU0768SrLFK61nekyTx2aZ
-	 qmfKjcXJDXrB1w4i1SoIjvbybdJkZSoHNDVjKGvT3jlSaC+eZSHQ89p7tG0U0wjUno
-	 yFH0AP8EHArpE6S0gz4DMB4sS0flTdgaAqnx+rtfNvugULmOpU78tB6D+MYfjZxkdl
-	 1s25fGF1laVkg==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
+	b=BZASwkVFKRXrAlP2ZF5wQ1SQcJEquPWgZZl+HPe16YHMx8VeHjhvUVhasfXXfkJGw
+	 0TOsUHl+CRDrgCvOfJifItiVEKuPk1ojgPIaxZ+SrsZMIsbGlTLEimuGLJFXUa7rWC
+	 PHvCzVMe67eQGJ58Cpw3M+wFmgRPCLfa953r3a/g=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-Date: Wed, 16 Dec 2026 07:25:35 -0800
-Message-ID: <20261216152535.120299-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: 
+	Qiliang Yuan <odys.yuan@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0414/1124] ext4: fix shrinker scan budget accounting in ext4_es_scan()
+Date: Wed, 16 Dec 2026 15:42:35 +0100
+Message-ID: <20261216145352.759709852@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -78,21 +64,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:41:10 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+------------------
 
-This rc kernel passes DAMON functionality test [1] on my test machine.
+From: Qiliang Yuan <odys.yuan@gmail.com>
 
-Tested-by: SJ Park <sj@kernel.org>
+commit 020035ee8fea4b7ee0cac6197c4bc801c793d889 upstream.
 
-[1] https://github.com/damonitor/damon-tests/tree/next/corr
+do_shrink_slab() reads count_objects() once per invocation to derive
+a one-shot scan budget, then calls scan_objects() repeatedly until
+that budget is exhausted or scan_objects() returns SHRINK_STOP.
+include/linux/shrinker.h documents that scan_objects() "should track
+its actual progress" in sc->nr_scanned, so do_shrink_slab() can tell
+when there is nothing left to examine and stop early.
+
+ext4_es_scan() never updates sc->nr_scanned, so it defaults to the
+full sc->nr_to_scan on every call. do_shrink_slab() therefore always
+believes a full batch was examined, regardless of what __es_shrink()
+actually did, and keeps calling scan_objects() until the budget
+derived from the (possibly stale) percpu extent_status count is
+drained, even after sbi->s_es_list has nothing left to examine.
+
+Make __es_shrink() report the number of extent_status objects it
+actually examined through a new nr_scanned output parameter, derived
+from the existing per-extent nr_to_scan counter that
+es_reclaim_extents() already decrements as it walks the tree. Have
+ext4_es_scan() copy this into sc->nr_scanned, and return SHRINK_STOP
+once it comes back zero. Key this off nr_scanned rather than
+nr_shrunk: a batch that finds every extent still referenced
+correctly ages them without freeing any, and that is real progress
+nr_shrunk would miss.
+
+nr_scanned can come back zero for more than a genuinely empty list:
+es_stats_shk_cnt is a stale percpu count, an inode can be
+momentarily skipped (precached, lock contended), or durably have
+nothing shrinkable (i_es_shk_nr == 0) without es_reclaim_extents()
+ever touching nr_to_scan. Treat all of these alike: not stopping
+doesn't help the transient cases either, since do_shrink_slab()'s
+budget only decrements by nr_scanned, so retrying forever at
+nr_scanned == 0 never terminates.
+
+Tested by fallocate(2)-ing 10000 4K files (to populate the shrinker
+with reclaimable unwritten extents without also exercising the
+extent_status "referenced" second-chance path, which needs a
+separate two-pass accounting of its own) and triggering
+"echo 2 > /proc/sys/vm/drop_caches", while tracing the
+ext4_es_shrink* tracepoints:
+
+                      total scan_objects()   calls with
+                      calls                  nr_shrunk == 0
+  before this patch   429                    189 (44%)
+  after this patch    239                      1 (0.4%)
+
+Fixes: 1ab6c4997e04 ("fs: convert fs shrinkers to new scan/count API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261001-fix-ext4-es-scan-nr-scanned-v4-1-b13703714ce2@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/ext4/extents_status.c |   32 ++++++++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
+
+--- a/fs/ext4/extents_status.c
++++ b/fs/ext4/extents_status.c
+@@ -184,7 +184,7 @@ static int __es_remove_extent(struct ino
+ 			      struct extent_status *prealloc);
+ static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan);
+ static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
+-		       struct ext4_inode_info *locked_ei);
++		       struct ext4_inode_info *locked_ei, int *nr_scanned);
+ static int __revise_pending(struct inode *inode, ext4_lblk_t lblk,
+ 			    ext4_lblk_t len,
+ 			    struct pending_reservation **prealloc);
+@@ -1670,7 +1670,7 @@ error:
+ }
+ 
+ static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
+-		       struct ext4_inode_info *locked_ei)
++		       struct ext4_inode_info *locked_ei, int *nr_scanned)
+ {
+ 	struct ext4_inode_info *ei;
+ 	struct ext4_es_stats *es_stats;
+@@ -1679,6 +1679,7 @@ static int __es_shrink(struct ext4_sb_in
+ 	int nr_to_walk;
+ 	int nr_shrunk = 0;
+ 	int retried = 0, nr_skipped = 0;
++	int orig_nr_to_scan = nr_to_scan;
+ 
+ 	es_stats = &sbi->s_es_stats;
+ 	start_time = ktime_get();
+@@ -1738,6 +1739,8 @@ retry:
+ 		nr_shrunk = es_reclaim_extents(locked_ei, &nr_to_scan);
+ 
+ out:
++	*nr_scanned = orig_nr_to_scan - nr_to_scan;
++
+ 	scan_time = ktime_to_ns(ktime_sub(ktime_get(), start_time));
+ 	if (likely(es_stats->es_stats_scan_time))
+ 		es_stats->es_stats_scan_time = (scan_time +
+@@ -1774,15 +1777,36 @@ static unsigned long ext4_es_scan(struct
+ {
+ 	struct ext4_sb_info *sbi = shrink->private_data;
+ 	int nr_to_scan = sc->nr_to_scan;
+-	int ret, nr_shrunk;
++	int ret, nr_shrunk, nr_scanned;
+ 
+ 	ret = percpu_counter_read_positive(&sbi->s_es_stats.es_stats_shk_cnt);
+ 	trace_ext4_es_shrink_scan_enter(sbi->s_sb, nr_to_scan, ret);
+ 
+-	nr_shrunk = __es_shrink(sbi, nr_to_scan, NULL);
++	nr_shrunk = __es_shrink(sbi, nr_to_scan, NULL, &nr_scanned);
++	sc->nr_scanned = nr_scanned;
+ 
+ 	ret = percpu_counter_read_positive(&sbi->s_es_stats.es_stats_shk_cnt);
+ 	trace_ext4_es_shrink_scan_exit(sbi->s_sb, nr_shrunk, ret);
++
++	/*
++	 * Key SHRINK_STOP off nr_scanned (extents actually examined), not
++	 * nr_shrunk (extents actually freed): a batch that finds every
++	 * extent still referenced correctly ages them without freeing
++	 * any, and that is real progress nr_shrunk would miss.
++	 *
++	 * nr_scanned can come back 0 for more than a genuinely empty
++	 * sbi->s_es_list: es_stats_shk_cnt is a stale percpu count, an
++	 * inode can be momentarily skipped (precached, lock contended),
++	 * or durably have nothing shrinkable (i_es_shk_nr == 0) without
++	 * es_reclaim_extents() ever touching nr_to_scan. Treat all of
++	 * these alike: not stopping doesn't help the transient cases
++	 * either, since do_shrink_slab()'s budget only decrements by
++	 * nr_scanned, so retrying forever at nr_scanned == 0 never
++	 * terminates.
++	 */
++	if (nr_scanned == 0)
++		return SHRINK_STOP;
++
+ 	return nr_shrunk;
+ }
+ 
 
 
-Thanks,
-SJ
-
-[...]
