@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442304;
-	b=ObHNJwnvbFn1jQf04B0KvPn/w7/SHafuGlPx9gcrn2bfXZorQgPmsmf9nFxrz0GuJF76
-	 1K0+rVejTGZPNZdDFPAVU4zqRyxGe2YunGMV0tFhGbMCYDeij+p129q/GOvduBfo0D92R
-	 TMya66/Gm4xRZhsgky9Ky0WxmnK7tfv5mycxyT/biFWf4L3A7MfyRzmqdknFWL37sgp77
-	 krbCqIf1NGIGJZuLXGktVopbxAXQczxxlAfb0gg+U2JE4X5hjLIr9O+JiIU/KUM9SZPOF
-	 VUoER03CqG8y8aSLfyVuiaLBVfg1WoOaOhJXp3CJdBCy+jMraBeL7hBxujiat+jSkGA==
+	t=1797442307;
+	b=gmE/72uagZqwJeB2XPx5dbsEutQsPPJ97p4PJoQug0v97O4Ki5OKokLJn+WKz4RNdUmF
+	 9LhfIyZQA5GV87DJwau79Quh6NatIzX2FXJSBfnzR79CpRiu3Sblnj6XntLYpAKCrh+MU
+	 50/p+zENEP9xDrmZCP8fbYMg049FZ7IqAUDp66y9y8GDUi9a9ce1RAknuA/v1QO/BQLOR
+	 6Ga4d4jeqQtuubBxXbvEsSm82gLiTOGCpAmh6PAVB5y6xh19aFhQP5X6hE9hkFMK3CN1M
+	 TeFizNBYAeOMgUmWFthq7Q3Ki+lVTOOiUmukJzYFqWCsl9T73oOTTGXtzILGG/qFTaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V6oy3DIJwKTBJ6S6/3fFRf+jqwG8KQOFvyjfEPuHDr8=;
-	b=YGEhxPwE0Q9FyobxA0pzXPqY5LDaxaywL7NQm8CqqaUylgZLjXVCP71ZiWSwNjXBGhOp
-	 i9aT9sXIu53ot1PdZmgRgJKQozYOYFu2lsvMDMWnyJ01ijqzggBqJbaHGIZw6UEmIGDX1
-	 p/KDdeY1BvBpxAPGVExBq23cx8EI0lTjMY2xKUnGOxTJVSPf6PQJi4SgibKzAFv0B3sjB
-	 ztFgvuWVK8pjDS0tQuMNFfj/tqTXvgjqWdzWsxuA+fyPWQN0jye8Vw48LJ0nkLI9KVZLG
-	 l+J2HyEr+WuaQEWpj0Kd/bUcqZQ1fmCI1Q7UDTEYOd/VZnOuAJNoX2K8ha/wiCZ9E+g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/MT27+hLAUHKLQ+tDG8s1zE80hsceiWQ4av3Rtu0JQY=;
+	b=pIT52T6dvgrCzaxUPBc05f7JEWDtmyYvAEG8hGnAlOeHslZ2VzSpzYd0rqQWYYDiDCt+
+	 i0ElE/WY5kVdHTNBEvkE8jj5y3LEdg96MR5jBlsnbnuSL3wDtqueaCx9r0eZ3UaIJTuG7
+	 uu7+CYV36uTYR0X6BizFlepU86lkjk0r8nuYVoF4yA8L8loa83Pbhkm1TA82DXKHOMWHh
+	 /JRB0sGFEGoU3hK7jD8znOt8gE/WzBYqsDpLemH7C/+cQyTEIAkK900BztL7xZRCDz0Ig
+	 fBSqGBlyyglwXZ1LuS6kmaXKHUK62r4ofjUC0TQNYvdNlMsfiwUbEg+O8ElFF7OjXZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RiJgC1L7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbRNyvZn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB9D606A31D;
-	Wed, 16 Dec 2026 17:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237BB606A31D;
+	Wed, 16 Dec 2026 17:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RiJgC1L7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888BD1F00936;
-	Wed, 16 Dec 2026 17:31:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbRNyvZn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BE821F00936;
+	Wed, 16 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442304;
-	bh=V6oy3DIJwKTBJ6S6/3fFRf+jqwG8KQOFvyjfEPuHDr8=;
+	s=korg; t=1797442307;
+	bh=/MT27+hLAUHKLQ+tDG8s1zE80hsceiWQ4av3Rtu0JQY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RiJgC1L7U83rsIgtaN4wjBTmuKn2mt4p55QLNSeXYYicyyJS5lrm0HA+ybD/kTmh8
-	 TTCcHwvxb1tU+d4tLZPijG5/URCVVhAnN5nUv/2dlGHPaAbQCdrJ6q178rxq/TZkmj
-	 k3ac66Gf8lb82B+z/BWvIQWO0JsftYdjzTYBNBZI=
+	b=FbRNyvZnLFSxs7Tm9TxrgvrR18qTKImqDwPL9fBvthShTXtrpxZQqeCuwQ9YOr0qY
+	 VaoRIqX3N8eOCryT+U5Frq1wNaFh1Lb0AJiUxX7WbXHrXSeqyImeC8VH42GS+n+VzA
+	 W4xgac6g49fuboTrfmcAzmlmJAOsxPjj7xjVr758=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	miklos@szeredi.hu,
-	akpm@linux-foundation.org,
-	18670333770@163.com,
-	guoziyang25@nudt.edu.cn,
+	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 733/747] selinux: recheck backing files on remap_file_pages()
-Date: Wed, 16 Dec 2026 15:53:23 +0100
-Message-ID: <20261216145324.928503639@linuxfoundation.org>
+Subject: [PATCH 6.12 734/747] selinux: restore the context string on -ESTALE retry
+Date: Wed, 16 Dec 2026 15:53:24 +0100
+Message-ID: <20261216145324.952392754@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -64,140 +62,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ziyang Guo <guoziyang25@nudt.edu.cn>
+From: Christian Göttsche <cgzones@googlemail.com>
 
-commit e4c92daf5c50a040912f15ca47698f165bd85b5c upstream.
+commit ba99bb497c067d195a385f8d42e2db981776ca23 upstream.
 
-remap_file_pages() re-runs the mmap permission check on the file that is
-already installed in the VMA.  On a stacked filesystem that file is the
-backing file, but the check is still the plain mmap_file hook: it checks
-the backing inode with the caller's credentials instead of the mounter's,
-skips the intermediate backing layers, and can deny a valid remap with a
-spurious fd { use } check between the caller and the mounter domain.
+security_context_to_sid_core() retries the conversion when
+sidtab_context_to_sid() returns -ESTALE because a policy reload froze
+the sidtab in the meantime.  The retry passes scontext2 to
+string_to_context_struct() again, but that function mutates its input:
+it replaces the ':' separators with NUL bytes while parsing.  On the
+second pass the user field is followed by a NUL instead of a ':', so the
+parse fails with -EINVAL for any context, including a perfectly valid
+one.
 
-Reuse the backing-file recheck that mprotect() performs: check the user
-file with the caller's credentials, then every saved mounter and the
-lowest backing file with the mounter's credentials.  The helper is shared
-with selinux_file_mprotect() so the two paths cannot drift apart again.
+Without force this makes the caller see -EINVAL for a valid context.
+With force the (pristine) saved copy gets stored as an uninterpreted,
+unmapped context, so a valid context is treated as unlabeled until the
+next policy reload.
 
-With an overlayfs mount and a policy that grants the user access to the
-top-level file but no fd { use } to the mounter domain,
-remap_file_pages() fails with EACCES and logs the following denial, while
-it succeeds after this change:
-
-  avc:  denied  { use } for pid=123 comm="remap"
-    scontext=...user_t tcontext=...mounter_t tclass=fd
-
-Policies that deny the user file or a backing layer still deny the remap.
+Restore scontext2 from the caller's buffer before retrying, as
+services_convert_context() already does for the same reason.  The
+buffer was allocated by kmemdup_nul() with scontext_len + 1 bytes and
+the parser never writes past the terminating NUL, so copying
+scontext_len bytes restores it exactly.
 
 Cc: stable@vger.kernel.org
-Cc: miklos@szeredi.hu
-Cc: akpm@linux-foundation.org
-Cc: 18670333770@163.com
-Cc: guoziyang25@nudt.edu.cn
-Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
-Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
-Signed-off-by: Ziyang Guo <guoziyang25@nudt.edu.cn>
+Fixes: 9ad6e9cb39c6 ("selinux: fix race between old and new sidtab")
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |   56 ++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 41 insertions(+), 15 deletions(-)
+ security/selinux/ss/services.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -3972,6 +3972,29 @@ static inline int file_map_prot_check(co
- 	return __file_map_prot_check(file, prot, shared, mounter_check, false);
- }
- 
-+/*
-+ * Recheck a backing file that is already installed in a VMA.  Operations
-+ * which do not go through backing_file_mmap() (mprotect() and
-+ * remap_file_pages()) only have the lowest backing file at hand, so check
-+ * the user file with the caller's credentials and every saved layer, then
-+ * the backing file itself, with the mounter's credentials.
-+ */
-+static int selinux_backing_file_recheck(const struct file *file,
-+					unsigned long prot, bool shared)
-+{
-+	int rc;
-+
-+	rc = __file_map_prot_check(file, prot, shared, false, true);
-+	if (rc)
-+		return rc;
-+
-+	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
-+	if (rc)
-+		return rc;
-+
-+	return file_map_prot_check(file, prot, shared, true);
-+}
-+
- static int selinux_mmap_addr(unsigned long addr)
- {
- 	int rc = 0;
-@@ -4009,11 +4032,21 @@ static int selinux_mmap_file(struct file
- 			     unsigned long prot, unsigned long flags)
- {
- 	const unsigned long map_type = (flags & MAP_TYPE);
-+	bool shared = (map_type == MAP_SHARED ||
-+		       map_type == MAP_SHARED_VALIDATE);
- 
--	return selinux_mmap_file_common(file, prot,
--					(map_type == MAP_SHARED ||
--					 map_type == MAP_SHARED_VALIDATE),
--					false);
-+	/*
-+	 * remap_file_pages() passes the backing file that is installed in the
-+	 * VMA.  The regular mmap() path checks the user file and then calls
-+	 * selinux_mmap_backing_file() from backing_file_mmap(); re-run the
-+	 * backing checks here as well, otherwise the backing inode is checked
-+	 * with the caller's credentials, the intermediate layers are skipped
-+	 * and a valid mapping can be denied by a spurious fd { use } check.
-+	 */
-+	if (file && (file->f_mode & FMODE_BACKING))
-+		return selinux_backing_file_recheck(file, prot, shared);
-+
-+	return selinux_mmap_file_common(file, prot, shared, false);
- }
- 
- /**
-@@ -4057,7 +4090,6 @@ static int selinux_file_mprotect(struct
- 	int rc;
- 	const struct cred *cred = current_cred();
- 	u32 sid = cred_sid(cred);
--	u32 av;
- 	const struct file *file = vma->vm_file;
- 	bool backing_file;
- 	bool shared = vma->vm_flags & VM_SHARED;
-@@ -4113,18 +4145,12 @@ static int selinux_file_mprotect(struct
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -1566,6 +1566,8 @@ retry:
+ 			context.str = NULL;
  		}
+ 		context_destroy(&context);
++		/* string_to_context_struct() mutated scontext2, restore it */
++		memcpy(scontext2, scontext, scontext_len);
+ 		goto retry;
  	}
- 
--	rc = __file_map_prot_check(file, prot, shared, false, backing_file);
-+	if (backing_file)
-+		rc = selinux_backing_file_recheck(file, prot, shared);
-+	else
-+		rc = file_map_prot_check(file, prot, shared, false);
- 	if (rc)
- 		return rc;
--	if (backing_file) {
--		av = file_map_prot_to_av(prot, shared);
--		rc = backing_mounters_has_perm(file, av);
--		if (rc)
--			return rc;
--		rc = file_map_prot_check(file, prot, shared, true);
--		if (rc)
--			return rc;
--	}
- 
- 	return 0;
- }
+ 	context_destroy(&context);
 
 
