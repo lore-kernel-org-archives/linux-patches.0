@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444888;
-	b=RQkT/UndlDBTsQtTLtGrj/YCpvyLjd/jvPLF/KF1WaoXT8dt5VzfQLyLGjLv1A/S5403
-	 Pqr9NwHJnpIuvln02bKWgNrZROJWyCxHvoEgaBp8Vti0zjRHLSx8t/JYd/vH++NXGcpa+
-	 wqft6PANaISFbfNKSE7xurc25EtEdqCSxXQmzwJ9B+8jmPpIcPnLUg3NCqEXDYqKBzhNR
-	 J2XUxXzeEPcCEBWnZF5HUwo7UfYCGt8tEinAcguiTceHzx7BhLrtxA9OOHZxtdoG3vHJ2
-	 S6K08Rc9WxcPjv/McjaCoIEgXQlV+5K7MkGhAc2b0nsseYnTHf1aaDGY1D97q4xrbQA==
+	t=1797444891;
+	b=RarXKAngVctL8KjQh7xZ9Snc3jqgssZFkNgqxylzVpDCBSRi5re6y11AzMMQVjFO0WPN
+	 ZnXEiVE3dmLNWUPW/Zllw9XLMzbzxwkR3mNTImKFgyb0Hky48/edVm5BqDLvqcHhhgTlo
+	 WPtkZxjEESTR6N1dREKIO41KPOuaF0+dJm5qYmJjddIXS8fDjrSN8Hykdk6vxLdTy5wDE
+	 Sxcqx11mGt78aSwdQEoh4yUedRSa8mjXPV8R40Ze0TNX5/4RO/KW4qmP0wGrE3Fjav5LP
+	 tiaOEVt6CYU/ypk4AtmUxhipH0wou3QFFGgZrUHv4/1Wi4jekhWDqTDAEwlw6NFChYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FgDH7WGZhbExpGfjkbu/zH1wJNk8EyqdLqTpIfd7p40=;
-	b=2gQ2njp4DeYJdjOxvt6ryYlE+Q6qd20kEbAvaWyGx8fyOZUCwejMEL9oRs5dB4/Xb/0g
-	 JBIOevDtbpeSMbuDgeD1iD7ggK5aiSyeWY0dpydOeVhv0MldO5Q3F1ZAW1NLihL75yMCL
-	 RlwxWTMSCyS8D8MRoU8s0VrAf6pPVvqLxUOBcn5NcR2SAjvsO938se+/a6NDx9wAQgQqo
-	 sz0dBbmsknMG89HySkIqtEGpX0HSX/2TodiHqfx8b4FZSfS2QLW0UCyf0b4gTZJWdhW5e
-	 oBJaoLg3D78WQ5tqxtbb3gF2zhh2Bm4cyvbGZuXSWFLE2+dKNglCmygchr9vhw1aTMw==
+	bh=2eAiYU2bZQsaOxq9os+gHCU64kC1328qgCNsCG+V4Dc=;
+	b=2aVE5xe1CxhtUOJPyG2ve+p09ddSrLKI4lYAmWcJ6r876fzd0oKsdlTFYFkwt4jLGMx0
+	 gtZAAZU3KNlII0z4e6+kRMreUH0ZuvL0m00mzzFwORPfCBJmFzY1DEk2Fre0xxOSsUW6F
+	 VDGwnr998KJiKtkH8zGpggdx4lFX5GC5ZGHjI9wpYThPGwANJoXdwq97g3+7DCrJTenCY
+	 d6W/5Dv/rM9Cl0GvHaXkRF9tR5+8Z+8Ac9cgKZt5mI4ObVWR8qO/Don19rgkppHNwq5/f
+	 Tyq35EfzeU4mqGWSXOBY5lBlYeN1/J313Oiwz/lKXsdXZ2bvHjprqJvJro4NoUyV0QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsxIF5iT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jAml4W5s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DC4606A327;
-	Wed, 16 Dec 2026 18:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC72606A336;
+	Wed, 16 Dec 2026 18:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsxIF5iT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54CE71F00936;
-	Wed, 16 Dec 2026 18:14:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jAml4W5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2401F01566;
+	Wed, 16 Dec 2026 18:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444887;
-	bh=FgDH7WGZhbExpGfjkbu/zH1wJNk8EyqdLqTpIfd7p40=;
+	s=korg; t=1797444890;
+	bh=2eAiYU2bZQsaOxq9os+gHCU64kC1328qgCNsCG+V4Dc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SsxIF5iT3A9wt5gxiCktIkiqgPZEXUkgi/YesS71VgKqWeBAzBC+xFJFCJBmF/5p/
-	 oAp0kjjL0UUuVmMsn+4tgVAHj982m9aNEmZh/UvuwIgI9Pr51Fo3FyE3Si/Xa7pcXc
-	 QWPtkRxrurqsm/mdvw8xEkiSfXet+FdfTxzpUCjc=
+	b=jAml4W5sfLraUID77yQ92XJLuSJooenOad4Q/sLTosoxqt8iYJpnUa+hA7t42KxXi
+	 Wif525+gOxj/BU//SA29zcRqI2jyFf7m5UvUqMLE3DkI1rpRSbuFn4CifgpIHg9EjY
+	 94hMgsoQYC8utyJeYtyEwovbAhAeZ2Z8nhAVxm6c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuanli0131@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 249/540] ext4: dont read past the UAPI struct in GROUP_ADD
-Date: Wed, 16 Dec 2026 15:48:26 +0100
-Message-ID: <20261216145253.115880458@linuxfoundation.org>
+	Jingyi Sun <1045704958@qq.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 6.1 267/540] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+Date: Wed, 16 Dec 2026 15:48:44 +0100
+Message-ID: <20261216145253.573803065@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,61 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kaixuan Li <kaixuanli0131@gmail.com>
+From: Jingyi Sun <1045704958@qq.com>
 
-commit 46b2ccfab37b4040fa27da9d0b0cf068e5875db5 upstream.
+commit da4a6f99fd04a91f5e27b829668a726df8bbf376 upstream.
 
-EXT4_IOC_GROUP_ADD casts the user pointer to struct ext4_new_group_input,
-its UAPI type, but sizes the copy by struct ext4_new_group_data, the
-internal type:
+In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
+but both `load` and `runnable` are unsigned long and `contrib` is u32:
 
-	struct ext4_new_group_data input;
+    sa->load_sum += load * contrib;
+    sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
 
-	if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
-			sizeof(input)))
+On 32-bit architectures, both right-hand expressions are evaluated in
+32-bit unsigned long before widening to u64:
 
-The UAPI struct is 40 bytes, the internal one 48.  A caller that follows
-the UAPI and allocates 40 bytes gets 8 bytes read past its object, and the
-ioctl returns EFAULT when those bytes are unmapped.  The two structs have
-differed in size for as long as I can see back -- v6.12.9, v7.2.4 and
-current master all have 40 against 48 -- so the copy has been over-reading
-the UAPI object throughout.
+- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
+  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
+  capacity = 1024 overflows 32 bits as soon as contrib >= 4096 (~4 ms).
+  In __update_load_avg_cfs_rq(), h_nr_runnable >= 88 with saturated
+  contrib also overflows 32 bits.
+- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
+  (NICE_0_LOAD = 1024), so `load * contrib` overflows 32 bits with
+  >= 90 nice-0 tasks (or even two nice -20 tasks).
 
-The first 40 bytes of the two structs have the same layout, with the UAPI
-'unused' in the slot of mdata_blocks, so copying that much fills every
-field the UAPI defines.  free_clusters_count, the one field past it, is
-overwritten by verify_group_input(), and mdata_blocks is read only on the
-ext4_resize_fs() path, which builds its own group_data array.  Copy the
-UAPI size into a zero-initialised struct.
+Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
+delta = 5 * 1024 (contrib = 4795), load = 1024, runnable = 1024
+produced sa->runnable_sum = 732954624 instead of 5027921920 (wrapped
+modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
 
-Reproducible on v6.12.9 and v7.2.4 by placing a 40-byte struct at the end
-of a mapped page whose successor is unmapped: the ioctl returns EFAULT.
+Cast `load` and `runnable` to u64 before multiplying and shifting so
+the intermediate arithmetic does not truncate on 32-bit kernels.
 
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261019131655.2583227-1-kaixuanli0131@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ioctl.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/sched/pelt.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1382,10 +1382,10 @@ mext_out:
- 	}
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -139,9 +139,9 @@ accumulate_sum(u64 delta, struct sched_a
+ 	sa->period_contrib = delta;
  
- 	case EXT4_IOC_GROUP_ADD: {
--		struct ext4_new_group_data input;
-+		struct ext4_new_group_input __user *uinput = (void __user *)arg;
-+		struct ext4_new_group_data input = {};
+ 	if (load)
+-		sa->load_sum += load * contrib;
++		sa->load_sum += (u64)load * contrib;
+ 	if (runnable)
+-		sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
++		sa->runnable_sum += (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
+ 	if (running)
+ 		sa->util_sum += contrib << SCHED_CAPACITY_SHIFT;
  
--		if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
--				sizeof(input)))
-+		if (copy_from_user(&input, uinput, sizeof(*uinput)))
- 			return -EFAULT;
- 
- 		return ext4_ioctl_group_add(filp, &input);
 
 
