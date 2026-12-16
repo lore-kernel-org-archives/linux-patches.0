@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436332;
-	b=bTAP270gDGhxWZsUfKD5ig6xQKtp5dAfKE0EV55lfQg39i1jpK6zSE4C3YttOPPD/lcC
-	 FE/gEEDvDgyGBDpEi7RILmgDrQJtpeCImStmvfmnTXW3Xl1Uw4KtatnICFDbeZAzkVc21
-	 KguPlcIIIIu0Njk8Tr4PWwH0ycF/tg8Q4ul0fpCPIt4nN7FZKb7dPNUn9jkhCkfuxlc4V
-	 0GfmY+OVqiZNs2BmGZJRSQeCcb/keAFG1xcfHri+4eUTWspSBdLBsVB1OiEarlmAf/Hbx
-	 CoDv4hGWcSVrLMUJUnq/B1ySDDTXx/qI78AaHmelJKqPQUySG5cflapF4SBipU8IEZw==
+	t=1797436335;
+	b=GXTKrGxzNSXOUAKRC5J6rz+jlXJi0xkjKyZxXlEkftLWMahvAbZ3gI7btvyy/JiT6XhM
+	 0RREmoq07rxwoAk7S77Rvrfs9EeaYqKv4XOTlQrjnJ0hThcydn/7wj+zeB4tHQOa5PlKd
+	 CY3w8SKyGPD9cf/sNCJ1hzW1ELURtKLZLRWX4A4/NTCGppCTl3OjSJz5/M/R711uGpXNJ
+	 OPEJYptVJmSKCM5UdFs/6md89Uf3Qeis8+j8Fiun73ERalU5J+k5C9YKMNsJDam3VF9HY
+	 oY7L4G5s1wODBx2MyCML00yXWqbB5ZAGpe4MWU50CbkUFi8ecE9e7CtygCvuWwFe+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JSrgRlzBx+76hzFvEg/0PA2+rcH+6G/Hj5e2OCSPjkc=;
-	b=VwsSbftbtqbzq+ArS/5BAHbYIfsUq3RuVb18MxrPlKcL9ifTA+rKSKM7azQ2f4hjA8Zh
-	 /FHover5IMO3djs0/lJI//JC2vFLmdnlM2rxGHXrkxsuda2y7I4ksRrMaxHoZoS+wLU4I
-	 4DUglCvLyDeyT8CYN+QsiB/Iv11I+sKZi9pNUf6oPlW802+Ab4XLpuuixxQ491WZPHRmt
-	 YtohEu4F70fYRLbbGsdMTYBFHUu4cGDhNK19ScS/uXuTzdOU4MRbdsZuTuMw2bbz2h6gO
-	 ot2pJy576ksBmor4svgdEwn8C1BgfP68Ap39AuNN1zy/Utvj4AzDMF5tKu3VAN9X2Hw==
+	bh=kufsiNtlOkNUwG51nVSa+PvsdJ/D7D6pO59NjHzkrXw=;
+	b=up73Mcc4OLzFnwMu5W5/qxYKFEUo+bFlDXGdHcdnEOop1fZMYfPXzHaMRQsfbwHhBWPb
+	 +FMPYtS/3fK+COhZNKyRWEfDgJC5A5D8rGzAl1Sb1R5R5vjOHUEmhT4SmLOAfk5G/Jc31
+	 1eBNxKma+/8KDHSjAKhm5IZCeVoU9yER+MpXycHfIgv7tqo50vKk1FnCIKeiR/SuoD9m8
+	 dZJJTIkfu0f5W6XOkaA2ZPSfRXM21czzRG6FcI0edihysEfJ7jRHPn1D2a0mftnu3I8vH
+	 B0Mo5WiYj3T6FRVpusNs6vFl76ex55YRlYgexkccBRpp+METYVuJnjTM8FGKxZ8DzSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQSaayWf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=de4kwf+Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC91606A31D;
-	Wed, 16 Dec 2026 15:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D74F606A31D;
+	Wed, 16 Dec 2026 15:52:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQSaayWf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500BC1F00936;
-	Wed, 16 Dec 2026 15:52:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=de4kwf+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A6B1F00936;
+	Wed, 16 Dec 2026 15:52:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436331;
-	bh=JSrgRlzBx+76hzFvEg/0PA2+rcH+6G/Hj5e2OCSPjkc=;
+	s=korg; t=1797436334;
+	bh=kufsiNtlOkNUwG51nVSa+PvsdJ/D7D6pO59NjHzkrXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQSaayWfsfw4KVCLQcr2VsWsTKB437e2t2StdGknkYCy67ogebeYttqIhDM0mO982
-	 RIWwH4sxkueGc7DFQBCoalJmEugEV3aRbbq36yAHyv/nMWd3ijHIwwkJzl6TAmcLbP
-	 J58o50DRUVw2pFAPoaw+PRm+ztXgNVakmsexqGBA=
+	b=de4kwf+YyGJ2aB54LLNHK6jM7WNqfrew7Y/MFIHRPWeYBdDjbrHlmKrsbJm7LTHhc
+	 +EKLOU3GxCuCCglzcGzUmERpp1pDcuextCORbkXwfuOalYo5Y+JW/QyLHt0mguWhJM
+	 iNBr4ox1yb3SWYXQVftNRyEHC+CgudohC5enxCYE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+3857e9743aa17a4cd369@syzkaller.appspotmail.com,
-	Jiayi Zhang <zhangjiayi1014@gmail.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	miklos@szeredi.hu,
+	akpm@linux-foundation.org,
+	18670333770@163.com,
+	guoziyang25@nudt.edu.cn,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1017/1124] selinux: read the inode SID once in selinux_inode_permission()
-Date: Wed, 16 Dec 2026 15:52:38 +0100
-Message-ID: <20261216145408.239856333@linuxfoundation.org>
+Subject: [PATCH 7.3 1018/1124] selinux: recheck backing files on remap_file_pages()
+Date: Wed, 16 Dec 2026 15:52:39 +0100
+Message-ID: <20261216145408.263221363@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,266 +70,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+From: Ziyang Guo <guoziyang25@nudt.edu.cn>
 
-commit 8dfe78633ca298f3917c927019fbdd0d6381d431 upstream.
+commit e4c92daf5c50a040912f15ca47698f165bd85b5c upstream.
 
-selinux_inode_permission() reads isec->sid without isec->lock. On an
-AVD cache miss it reads it three times: in task_avdcache_search(), for
-avc_has_perm_noaudit(), and in task_avdcache_update(), which stores it
-as the key of the new cache entry. If the SID changes between the
-second and the third read, the new entry pairs the new SID with the
-decision computed for the old SID.
+remap_file_pages() re-runs the mmap permission check on the file that is
+already installed in the VMA.  On a stacked filesystem that file is the
+backing file, but the check is still the plain mmap_file hook: it checks
+the backing inode with the caller's credentials instead of the mounter's,
+skips the intermediate backing layers, and can deny a valid remap with a
+spurious fd { use } check between the caller and the mounter domain.
 
-The SID of an inode in use changes when selinux_task_to_inode() stores
-the task's current SID in its /proc/<pid> inodes, which pid_revalidate()
-does on every lookup; when a directory is relabeled through setxattr;
-and when an invalidated label is reloaded. For example, task A walks
-through /proc/<pid> of task B while B executes a program with a domain
-transition, and a lookup of /proc/<pid> by another thread stores B's
-new SID between A's two reads. A's cache then holds the decision for
-B's old SID under B's new SID. /proc/<pid> is a directory, the only
-class the cache holds, so A's later checks on directories with B's new
-SID use that decision until newer entries replace it, the policy
-sequence number changes, or A's own SID changes. Children that A forks
-in the meantime inherit the entry.
+Reuse the backing-file recheck that mprotect() performs: check the user
+file with the caller's credentials, then every saved mounter and the
+lowest backing file with the mounter's credentials.  The helper is shared
+with selinux_file_mprotect() so the two paths cannot drift apart again.
 
-KCSAN reports the unlocked accesses:
+With an overlayfs mount and a policy that grants the user access to the
+top-level file but no fd { use } to the mounter domain,
+remap_file_pages() fails with EACCES and logs the following denial, while
+it succeeds after this change:
 
-  BUG: KCSAN: data-race in selinux_inode_permission / selinux_task_to_inode
+  avc:  denied  { use } for pid=123 comm="remap"
+    scontext=...user_t tcontext=...mounter_t tclass=fd
 
-  write to 0xffff88810d82b7d4 of 4 bytes by task 4030 on cpu 0:
-   selinux_task_to_inode+0x160/0x1a0 security/selinux/hooks.c:4740
-   security_task_to_inode+0x39/0x50 security/security.c:3374
-   pid_update_inode fs/proc/base.c:2035 [inline]
-   pid_revalidate+0x82/0xb0 fs/proc/base.c:2057
-   ...
-
-  read to 0xffff88810d82b7d4 of 4 bytes by task 4029 on cpu 1:
-   selinux_inode_permission+0x3e6/0x740 security/selinux/hooks.c
-   security_inode_permission+0x73/0xb0 security/security.c:1865
-   inode_permission+0x1e3/0x3c0 fs/namei.c:661
-   ...
-
-Read isec->sid and isec->sclass once, with READ_ONCE(), and pass the
-values to the cache search, the AVC check, the cache update and the
-audit record. Mark the stores of the SID and the class on inodes that
-may be in use with WRITE_ONCE(). The two values do not need to be read
-together under isec->lock: only directories are cached, and the class
-of a directory is SECCLASS_DIR once its label is initialized.
+Policies that deny the user file or a backing layer still deny the remap.
 
 Cc: stable@vger.kernel.org
-Fixes: 5d7ddc59b3d8 ("selinux: reduce path walk overhead")
-Reported-by: syzbot+3857e9743aa17a4cd369@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b118362.8e3793c5.1bab8b.1377.GAE@google.com/
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: miklos@szeredi.hu
+Cc: akpm@linux-foundation.org
+Cc: 18670333770@163.com
+Cc: guoziyang25@nudt.edu.cn
+Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
+Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
+Signed-off-by: Ziyang Guo <guoziyang25@nudt.edu.cn>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |   66 +++++++++++++++++++++++++++--------------------
- 1 file changed, 39 insertions(+), 27 deletions(-)
+ security/selinux/hooks.c |   56 ++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 15 deletions(-)
 
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -1456,7 +1456,8 @@ static int inode_doinit_with_dentry(stru
- 		goto out_unlock;
- 
- 	if (isec->sclass == SECCLASS_FILE)
--		isec->sclass = inode_mode_to_security_class(inode->i_mode);
-+		WRITE_ONCE(isec->sclass,
-+			   inode_mode_to_security_class(inode->i_mode));
- 
- 	sbsec = selinux_superblock(inode->i_sb);
- 	if (!(sbsec->flags & SE_SBINITIALIZED)) {
-@@ -1600,7 +1601,7 @@ out:
- 			goto out_unlock;
- 		}
- 		isec->initialized = LABEL_INITIALIZED;
--		isec->sid = sid;
-+		WRITE_ONCE(isec->sid, sid);
- 	}
- 
- out_unlock:
-@@ -1611,7 +1612,7 @@ out_invalid:
- 	spin_lock(&isec->lock);
- 	if (isec->initialized == LABEL_PENDING) {
- 		isec->initialized = LABEL_INVALID;
--		isec->sid = sid;
-+		WRITE_ONCE(isec->sid, sid);
- 	}
- 	spin_unlock(&isec->lock);
- 	return 0;
-@@ -3154,16 +3155,16 @@ static int selinux_inode_follow_link(str
+@@ -4151,6 +4151,29 @@ static inline int file_map_prot_check(co
+ 	return __file_map_prot_check(file, prot, shared, mounter_check, false);
  }
  
- static noinline int audit_inode_permission(struct inode *inode,
-+					   u32 isid, u16 sclass,
- 					   u32 perms, u32 audited, u32 denied,
- 					   int result)
- {
- 	struct common_audit_data ad;
--	struct inode_security_struct *isec = selinux_inode(inode);
- 
- 	ad.type = LSM_AUDIT_DATA_INODE;
- 	ad.u.inode = inode;
- 
--	return slow_avc_audit(current_sid(), isec->sid, isec->sclass, perms,
-+	return slow_avc_audit(current_sid(), isid, sclass, perms,
- 			    audited, denied, result, &ad);
- }
- 
-@@ -3185,20 +3186,21 @@ static inline void task_avdcache_reset(s
- /**
-  * task_avdcache_search - Search the task's AVD cache
-  * @tsec: the task's security state
-- * @isec: the inode to search for in the cache
-+ * @isid: the inode SID to search for in the cache
-+ * @sclass: the inode security class, only SECCLASS_DIR is cached
-  * @avdc: matching avd cache entry returned to the caller
-  *
-- * Search @tsec for a AVD cache entry that matches @isec and return it to the
-+ * Search @tsec for an AVD cache entry that matches @isid and return it to the
-  * caller via @avdc.  Returns 0 if a match is found, negative values otherwise.
-  */
- static inline int task_avdcache_search(struct task_security_struct *tsec,
--				       struct inode_security_struct *isec,
-+				       u32 isid, u16 sclass,
- 				       struct avdc_entry **avdc)
- {
- 	int orig, iter;
- 
- 	/* focused on path walk optimization, only cache directories */
--	if (isec->sclass != SECCLASS_DIR)
-+	if (sclass != SECCLASS_DIR)
- 		return -ENOENT;
- 
- 	if (unlikely(current_sid() != tsec->avdcache.sid ||
-@@ -3209,7 +3211,7 @@ static inline int task_avdcache_search(s
- 
- 	orig = iter = tsec->avdcache.dir_spot;
- 	do {
--		if (tsec->avdcache.dir[iter].isid == isec->sid) {
-+		if (tsec->avdcache.dir[iter].isid == isid) {
- 			/* cache hit */
- 			tsec->avdcache.dir_spot = iter;
- 			*avdc = &tsec->avdcache.dir[iter];
-@@ -3224,26 +3226,27 @@ static inline int task_avdcache_search(s
- /**
-  * task_avdcache_update - Update the task's AVD cache
-  * @tsec: the task's security state
-- * @isec: the inode associated with the cache entry
-+ * @isid: the inode SID associated with the cache entry
-+ * @sclass: the inode security class
-  * @avd: the AVD to cache
-  *
-  * Update the AVD cache in @tsec with the @avd info associated
-- * with @isec.
-+ * with @isid and @sclass.
-  */
- static inline void task_avdcache_update(struct task_security_struct *tsec,
--					struct inode_security_struct *isec,
-+					u32 isid, u16 sclass,
- 					struct av_decision *avd)
- {
- 	int spot;
- 
- 	/* focused on path walk optimization, only cache directories */
--	if (isec->sclass != SECCLASS_DIR)
-+	if (sclass != SECCLASS_DIR)
- 		return;
- 
- 	/* update cache */
- 	spot = (tsec->avdcache.dir_spot + 1) & (TSEC_AVDC_DIR_SIZE - 1);
- 	tsec->avdcache.dir_spot = spot;
--	tsec->avdcache.dir[spot].isid = isec->sid;
-+	tsec->avdcache.dir[spot].isid = isid;
- 	tsec->avdcache.dir[spot].avd = *avd;
- 	tsec->avdcache.permissive_neveraudit =
- 		(avd->flags == (AVD_FLAGS_PERMISSIVE|AVD_FLAGS_NEVERAUDIT));
-@@ -3260,7 +3263,8 @@ static inline void task_avdcache_update(
- static int selinux_inode_permission(struct inode *inode, int requested)
- {
- 	int mask;
--	u32 perms;
-+	u32 perms, isid;
-+	u16 sclass;
- 	u32 sid = current_sid();
- 	struct task_security_struct *tsec;
- 	struct inode_security_struct *isec;
-@@ -3282,9 +3286,17 @@ static int selinux_inode_permission(stru
- 	isec = inode_security_rcu(inode, requested & MAY_NOT_BLOCK);
- 	if (IS_ERR(isec))
- 		return PTR_ERR(isec);
++/*
++ * Recheck a backing file that is already installed in a VMA.  Operations
++ * which do not go through backing_file_mmap() (mprotect() and
++ * remap_file_pages()) only have the lowest backing file at hand, so check
++ * the user file with the caller's credentials and every saved layer, then
++ * the backing file itself, with the mounter's credentials.
++ */
++static int selinux_backing_file_recheck(const struct file *file,
++					unsigned long prot, bool shared)
++{
++	int rc;
 +
-+	/*
-+	 * isec->sid can change under us (relabel, /proc/<pid> revalidation);
-+	 * read it once so the AVC check, the cache and the audit record
-+	 * all use the same SID.
-+	 */
-+	isid = READ_ONCE(isec->sid);
-+	sclass = READ_ONCE(isec->sclass);
- 	perms = file_mask_to_av(inode->i_mode, mask);
++	rc = __file_map_prot_check(file, prot, shared, false, true);
++	if (rc)
++		return rc;
++
++	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
++	if (rc)
++		return rc;
++
++	return file_map_prot_check(file, prot, shared, true);
++}
++
+ static int selinux_mmap_addr(unsigned long addr)
+ {
+ 	int rc = 0;
+@@ -4188,11 +4211,21 @@ static int selinux_mmap_file(struct file
+ 			     unsigned long prot, unsigned long flags)
+ {
+ 	const unsigned long map_type = (flags & MAP_TYPE);
++	bool shared = (map_type == MAP_SHARED ||
++		       map_type == MAP_SHARED_VALIDATE);
  
--	rc = task_avdcache_search(tsec, isec, &avdc);
-+	rc = task_avdcache_search(tsec, isid, sclass, &avdc);
- 	if (likely(!rc)) {
- 		/* Cache hit. */
- 		avdp = &avdc->avd;
-@@ -3294,9 +3306,8 @@ static int selinux_inode_permission(stru
- 			rc = -EACCES;
- 	} else {
- 		/* Cache miss. */
--		rc = avc_has_perm_noaudit(sid, isec->sid, isec->sclass,
--					  perms, 0, avdp);
--		task_avdcache_update(tsec, isec, avdp);
-+		rc = avc_has_perm_noaudit(sid, isid, sclass, perms, 0, avdp);
-+		task_avdcache_update(tsec, isid, sclass, avdp);
+-	return selinux_mmap_file_common(file, prot,
+-					(map_type == MAP_SHARED ||
+-					 map_type == MAP_SHARED_VALIDATE),
+-					false);
++	/*
++	 * remap_file_pages() passes the backing file that is installed in the
++	 * VMA.  The regular mmap() path checks the user file and then calls
++	 * selinux_mmap_backing_file() from backing_file_mmap(); re-run the
++	 * backing checks here as well, otherwise the backing inode is checked
++	 * with the caller's credentials, the intermediate layers are skipped
++	 * and a valid mapping can be denied by a spurious fd { use } check.
++	 */
++	if (file && (file->f_mode & FMODE_BACKING))
++		return selinux_backing_file_recheck(file, prot, shared);
++
++	return selinux_mmap_file_common(file, prot, shared, false);
+ }
+ 
+ /**
+@@ -4236,7 +4269,6 @@ static int selinux_file_mprotect(struct
+ 	int rc;
+ 	const struct cred *cred = current_cred();
+ 	u32 sid = cred_sid(cred);
+-	u32 av;
+ 	const struct file *file = vma->vm_file;
+ 	bool backing_file;
+ 	bool shared = vma->vm_flags & VM_SHARED;
+@@ -4292,18 +4324,12 @@ static int selinux_file_mprotect(struct
+ 		}
  	}
  
- 	audited = avc_audit_required(perms, avdp, rc,
-@@ -3305,7 +3316,8 @@ static int selinux_inode_permission(stru
- 	if (likely(!audited))
+-	rc = __file_map_prot_check(file, prot, shared, false, backing_file);
++	if (backing_file)
++		rc = selinux_backing_file_recheck(file, prot, shared);
++	else
++		rc = file_map_prot_check(file, prot, shared, false);
+ 	if (rc)
  		return rc;
+-	if (backing_file) {
+-		av = file_map_prot_to_av(prot, shared);
+-		rc = backing_mounters_has_perm(file, av);
+-		if (rc)
+-			return rc;
+-		rc = file_map_prot_check(file, prot, shared, true);
+-		if (rc)
+-			return rc;
+-	}
  
--	rc2 = audit_inode_permission(inode, perms, audited, denied, rc);
-+	rc2 = audit_inode_permission(inode, isid, sclass, perms, audited,
-+				     denied, rc);
- 	if (rc2)
- 		return rc2;
- 
-@@ -3521,8 +3533,8 @@ static void selinux_inode_post_setxattr(
- 
- 	isec = backing_inode_security(dentry);
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = newsid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, newsid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
- }
-@@ -3690,8 +3702,8 @@ static int selinux_inode_setsecurity(str
- 		return rc;
- 
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = newsid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, newsid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
  	return 0;
-@@ -4730,8 +4742,8 @@ static void selinux_task_to_inode(struct
- 	u32 sid = task_sid_obj(p);
- 
- 	spin_lock(&isec->lock);
--	isec->sclass = inode_mode_to_security_class(inode->i_mode);
--	isec->sid = sid;
-+	WRITE_ONCE(isec->sclass, inode_mode_to_security_class(inode->i_mode));
-+	WRITE_ONCE(isec->sid, sid);
- 	isec->initialized = LABEL_INITIALIZED;
- 	spin_unlock(&isec->lock);
  }
 
 
