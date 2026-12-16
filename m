@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433384;
-	b=ulB1GlN5eRhuO9O4bgvpodEaBUshn/GDickAI4A5IqL9xAZfPsBA+kTlCmSFAS+sB/aD
-	 Q8OIrZYUQGNISSaXEwKTPzIES8aL4D1TDUd186DP4dSjIEqqHeRxTRQzNJAd61JI0JrsT
-	 pPq+k6njDIwNinZFBlhAPlW3AHt0sTUmYhMGkZD92O3A3eXf1GI2SFOtr7G9t3VYLkXE1
-	 melDloe8UwA+CTUq0FBz8uuodHIYdJ/xZ3QzhAkOiiSUpLyMW7+QMCClOwLHNDQq8Dp8O
-	 mJE9KULBXM52lRyvBbYFuHnXigatIN+yXfZ4QWU5vM+sSAPXjNosfELONmtk9SN0TPA==
+	t=1797433387;
+	b=O70KoFJi3tYFQULyz1ARlj5UkA94bhIFzsrOYntDexglT3jok3zmq4W7mFD+28+j4FBs
+	 XC1of82w9YEeeO+zAVshenJrFlXeTDX5pMOtTmDSQ/e5VMVepNSQzAO8FPLKazgbu6cvW
+	 Z+YPPNuW4Ob4LVSd8xn3KLnVPZQW58hnf2fHo6EJdSU3tpXkYHS6kNUiZQCHHilxv96Kk
+	 /kbX0pswSopjYI00Z5Lf+L5l0Znsi/zADFRZ6s0r5rhkYgR/YWsNUm1UPHejm/hpFbHcP
+	 WEVqpWFj5r1joK87+v2/WhvCx0OWUM1yEdmSPTxKvnGLcYKFW+GC6DxjocabuMep6Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KRi3A29x+E0tXu0tZyJ/aq3Ag1MMhIhi5Vg6TaL1eeI=;
-	b=ZmHcEn0/SmTegkUU0a5yaolBnFH0u5BtT6SEgBnRe+/jLM4jDFuNmP4px+P2+M7nnBMj
-	 1HYU20zuRrvxYzd898fkus64XveAdG10GtRTnK/y8VYG2RiqaiSQACPpeEYiJ34xjEcAb
-	 GhXHtGpOBKSzisB3wExDgnN2Hpghkql6ERLKwuXGPtK8eSaM8qnrnAwuImOlfJh9+XShx
-	 gbkeE/BW/g7WWrNbjQtNqQMibDLz3M8GeM9jIr5ApVwRtPTHRQElUiwctJ8HAnZRmQjZr
-	 UhRxHcTBaXjUeDfcIsw0mfxhxZ1H30xY0Hg/AMcBfAwMydjI0vcZbbbc0WV9w253tIQ==
+	bh=gHLbLZcLRd+gDqFz9qDyj+Dh3EY3mvitfa13AFxpWc4=;
+	b=hdyQ6NdRyfVW5FqM5mc6fszd4GgYCmwcWRR32gn4yblOrWrRx737fDlF5NIhi0toAT5z
+	 kXWRFU4kR8r/O90laESyyZcNczvVNAInOGGiARgbVb1sY7ZikDdTetjryjfnoH3iUCAP0
+	 EygPj/wOwQ3TcWh9/tHdhSm1eV/ym9Bh/o+hplJ7TKT2ngKPl2H3b6yZCIy5hcOHtyvWS
+	 RhYg06ARUaDZEMBDc3cw3wCZsLwVuLuuIqWBpwG99GWI7ay1OroL2KGXmCyU7BUqRoUlQ
+	 5oG0ZKve43inLXh+weYdFS1iUmmmmjl8AGjWVdxkdhrZJZTTPUb1GI5ic1oCSJrRfBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCCWzdL8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vYDCbRee;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBD5606A31D;
-	Wed, 16 Dec 2026 15:03:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AD0606A31D;
+	Wed, 16 Dec 2026 15:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VCCWzdL8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB5C21F01562;
-	Wed, 16 Dec 2026 15:03:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vYDCbRee
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58671F00936;
+	Wed, 16 Dec 2026 15:03:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433384;
-	bh=KRi3A29x+E0tXu0tZyJ/aq3Ag1MMhIhi5Vg6TaL1eeI=;
+	s=korg; t=1797433387;
+	bh=gHLbLZcLRd+gDqFz9qDyj+Dh3EY3mvitfa13AFxpWc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VCCWzdL8HfeorPbb/RplIurePu12P9RI6cvMRlHuZNSpuXQFigR6kneV1riKhzvCc
-	 xdQVghFsv46b5YGTpEiYWOufVtHgxFxNHn/c7uQZCMjskoOcvKSM5mv1QllkX7CUoB
-	 XQFveqBPIk05sBL/N6jjPvUYFg26K0s8kksR7c2M=
+	b=vYDCbReehrORUlpUqcEB66TSt0mfF/IVQEmpAh3MZmsUqwEg9xo/LlN2EMdv1RAkJ
+	 EHLiDIlunUeBZgJ10Zjx+/TLqTfk6QSRyfsDCutUTEFRmQu5RPvCxykhpOL/+PkgMG
+	 vjTj5tgFVmpN4fUF4Puecj6WqIIA43MIjUqXmhMs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Andrew Stellman <astellman@stellman-greene.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0185/1124] RDMA/bnxt_re: Clear stale RCFW resp pointer when wait ends
-Date: Wed, 16 Dec 2026 15:38:46 +0100
-Message-ID: <20261216145347.183197442@linuxfoundation.org>
+Subject: [PATCH 7.3 0159/1124] tipc: reject SYN sent from a connection-oriented socket to a datagram server
+Date: Wed, 16 Dec 2026 15:38:20 +0100
+Message-ID: <20261216145346.557609752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,100 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Selvin Xavier <selvin.xavier@broadcom.com>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 756cfa339d1b117676107049f650dad5414d6ec4 ]
+[ Upstream commit 9cb17d13b7c6afbfa9e8e3d023b76decde88dcee ]
 
-If the wait ends with ERR_DEVICE_DETACHED, bnxt_qplib_map_rc() returns 0
-for destroy-type opcodes, so the caller sees a synthetic success without
-a CREQ. is_waiter_alive and resp are left set, resp keeps pointing at
-the caller's stack, and a late CREQ is copied into a dead frame.
+For connection-oriented messaging, the address types that can be used are
+service addresses or socket addresses on the client side, and service addresses
+or service ranges on the server side.
 
-After the wait, take hwq->lock and, if the slot still holds this
-command's response buffer, clear is_waiter_alive and resp. This also
-covers the timeout case, where it is only defensive since is_waiter_alive
-was already cleared there. Return success without checking evnt->status
-when the slot still holds the buffer, since no completion was processed.
+However, the current implementation allows a server socket that is neither
+SOCK_STREAM nor SOCK_SEQPACKET to receive a SYN or an implicit connection
+message. This violates the TIPC protocol specification.
 
-Also reset the slot in the completion handler, in the same critical
-section that clears is_in_used, so that a second CREQ for the same cookie
-cannot be copied into the caller's buffer. With this, resp == evnt under
-the lock means no completion was processed.
+The issue can be reproduced as follows:
+1. Run a datagram (connectionless) server that binds to a service range.
+2. Run a connection-oriented client that sends (via sendto()) an implicit
+   connection message to the server.
+3. Read from the server socket. The server still receives the connection
+   message, which is unexpected behavior.
 
-Clear crsqe->resp when __send_message_no_waiter() takes a slot as well, so
-a stale waiter can never match an internal command's slot by its own
-response buffer pointer.
+Fix this by sending a reject message (TIPC_ERR_NO_PORT) when the server socket
+is neither SOCK_STREAM nor SOCK_SEQPACKET.
 
-Fixes: 3022cc151197 ("RDMA/bnxt_re: Avoid the command wait if firmware is inactive")
-Fixes: 691eb7c6110f ("RDMA/bnxt_re: handle command completions after driver detect a timedout")
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-2-selvin.xavier@broadcom.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
+Reported-by: Andrew Stellman <astellman@stellman-greene.com>
+Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261207051503.97059-3-tung.quang.nguyen@est.tech
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 26 ++++++++++++++--------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ net/tipc/socket.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-index 34d8aa12265de..707687a8f3011 100644
---- a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-+++ b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-@@ -255,6 +255,7 @@ static void __send_message_no_waiter(struct bnxt_qplib_rcfw *rcfw,
- 	 */
- 	crsqe->is_internal_cmd = true;
- 	crsqe->is_waiter_alive = false;
-+	crsqe->resp = NULL;
- 	crsqe->is_in_used = true;
- 	crsqe->req_size = __get_cmdq_base_cmd_size(msg->req, msg->req_sz);
- 
-@@ -487,6 +488,7 @@ static int __bnxt_qplib_rcfw_send_message(struct bnxt_qplib_rcfw *rcfw,
- {
- 	struct creq_qp_event *evnt = (struct creq_qp_event *)msg->resp;
- 	struct bnxt_qplib_crsqe *crsqe;
-+	bool pending;
- 	u16 cookie;
- 	int rc;
- 	u8 opcode;
-@@ -511,15 +513,21 @@ static int __bnxt_qplib_rcfw_send_message(struct bnxt_qplib_rcfw *rcfw,
- 	else
- 		rc = __poll_for_resp(rcfw, cookie);
- 
--	if (rc) {
--		spin_lock_bh(&rcfw->cmdq.hwq.lock);
--		crsqe = &rcfw->crsqe_tbl[cookie];
-+	spin_lock_bh(&rcfw->cmdq.hwq.lock);
-+	crsqe = &rcfw->crsqe_tbl[cookie];
-+	pending = false;
-+	if (crsqe->resp == evnt) {
-+		pending = true;
- 		crsqe->is_waiter_alive = false;
--		if (rc == -ENODEV)
--			set_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
--		spin_unlock_bh(&rcfw->cmdq.hwq.lock);
--		return -ETIMEDOUT;
-+		crsqe->resp = NULL;
- 	}
-+	if (rc == -ENODEV)
-+		set_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
-+	spin_unlock_bh(&rcfw->cmdq.hwq.lock);
-+	if (rc)
-+		return -ETIMEDOUT;
-+	if (pending)
-+		return 0;
- 
- 	if (evnt->status) {
- 		/* failed with status */
-@@ -703,8 +711,8 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
- 		is_waiter_alive = crsqe->is_waiter_alive;
- 
- 		crsqe->req_size = 0;
--		if (!is_waiter_alive)
--			crsqe->resp = NULL;
-+		crsqe->resp = NULL;
-+		crsqe->is_waiter_alive = false;
- 
- 		crsqe->is_in_used = false;
- 
+diff --git a/net/tipc/socket.c b/net/tipc/socket.c
+index 4ed895b75bf3a..486620193a602 100644
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -2377,8 +2377,11 @@ static void tipc_sk_filter_rcv(struct sock *sk, struct sk_buff *skb,
+ 	/* Validate and add to receive buffer if there is space */
+ 	while ((skb = __skb_dequeue(&inputq))) {
+ 		hdr = buf_msg(skb);
++		mtyp = msg_type(hdr);
+ 		limit = rcvbuf_limit(sk, skb);
+ 		if ((sk_conn && !tipc_sk_filter_connect(tsk, skb, xmitq)) ||
++		    (!sk_conn && msg_is_syn(hdr) &&
++		    (mtyp == TIPC_NAMED_MSG || mtyp == TIPC_DIRECT_MSG)) ||
+ 		    (!sk_conn && msg_connected(hdr)) ||
+ 		    (!grp && msg_in_group(hdr)))
+ 			err = TIPC_ERR_NO_PORT;
 -- 
 2.53.0
 
