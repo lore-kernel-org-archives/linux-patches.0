@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444598;
-	b=UrboP1KTK81/aR9pJXAztJfQViGWDsPXBZyzsFQ1+J3664U8jFc/J4/EtHtq4MSyKpxX
-	 NUdhEgFIkRw/n418lPNg5bY9CXjqK52LX8wHZ2AU1Ki1K0N+VgVN4j2ZBMD2PBrH6Lvr0
-	 zOpIBn2nlVEa4NwPogIXd36xO3zcP6Kx0HQRRAJvNC70BoNO9VAivlQAZykdQheBuJnQq
-	 UWi5/AM0Ml1hlV3D1hNmXmwzVbLPKYV016JNzm00Egj0+93E/rLtNcySQQvSNFuULG4hE
-	 RBysUidYbi/KI/q51IigPXSScDT27jC5lGk1qjsEHPm18wNvb9kHwDk8+jrGCXmDc8g==
+	t=1797444601;
+	b=XeBEZtes0pXiZtMholj42vuqMulUMI7g1UjtVlDavUZHuax2Qwas6pH8ayfI9V9pLC9t
+	 2NIOmaEoNtvBibLFSQZm86soG2u0vIJFFcSSjWL9QoKDT3/7WJEmKT9HjMDrybF0Db1Bs
+	 cfx8tECfZCZuFzEr0mhHind51c/0y0WmryslD+knjrcKDmTMxD/m2nxfD+g2+8g04CmgO
+	 G0wx55d9J+fPzSNEDn5x8tilqsMI7wONHxnbOeq7xFAb/bixTlfYyXFxVuqTIxvtLfKkK
+	 FGkqY1vA6EXFPQxChOAammJHqwMLieg6gA5gxxG3vRsrGllZOuubeGNqATRILFrmtjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444601;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1Gr82+h7f4qPpmNSWyntA8gTqjtILfV6gs+oITmk6Fg=;
-	b=tMEXBBmTXzvFrzeBwKlIY6EIP0q6KC/0vFne/U3GGv8qWIzmYvs7GAvA1QmV8FlaqcEz
-	 aijd2l1SThT1hT6s9qhdubN+InRiSpb8e7vb5BdxVMoFDjarxIPCyagE0hxtd62F21QSb
-	 dBDtlB0wkWxe89/JdOHFMPMlU8Oa5a79sCZ2MA2A1osVP8bKf1J9CbPcrhSg08ktZF3a1
-	 9bgDldlDmXXIEvyKPBvKqmR+vcqCT2H5Oj1BtMI22HE99QsACPXUEWECxQTPvTxYj4qm/
-	 PM6eIA1+EtQ+00RmER8F4Jlz45bTnN21stI/eKOs8Kg3b71TMwPHW+jk0xU6VOpoVmA==
+	bh=fEqfU/P2QXTDeTEfNY5Z3FHULIfDa3j+QV+QFeAoKbQ=;
+	b=n30mpem7vRprG1IJ9IAa9PBsNzbBDYqlftME4iFfmHHlRIxEazV5RaijWqzpN+x552wu
+	 gbXmoUX7otZU0/JkUL/wFDqr2dqb0eim77m3G9BWmB46fdEegmb0gV+sW8HsN+LZGoXvw
+	 ovqMlhaFknuh3k5HAwSpqd9/v0mY92NuMGsBvob1ljVYhsbzdb6fFZ8ajobTg519ZhruS
+	 Jd3/qzcjjUo/t4zdxgpr+CebFsf29Coy1GJ3GBCBduxQ419YBThl+0iFIE25w8thKRJOz
+	 G1QWd2jMIumodnzT+PJhxYkA+zyoETWooVAcnbauP81BtLsOCCmsT4e3mEg01AduIig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sm9mvvsJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZUnMTMQ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8DB606A683;
-	Wed, 16 Dec 2026 18:09:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5CE606A681;
+	Wed, 16 Dec 2026 18:10:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sm9mvvsJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA1A1F00936;
-	Wed, 16 Dec 2026 18:09:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZUnMTMQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33CC1F00936;
+	Wed, 16 Dec 2026 18:10:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444598;
-	bh=1Gr82+h7f4qPpmNSWyntA8gTqjtILfV6gs+oITmk6Fg=;
+	s=korg; t=1797444601;
+	bh=fEqfU/P2QXTDeTEfNY5Z3FHULIfDa3j+QV+QFeAoKbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sm9mvvsJ3JcVRrgYozoHmm9cSoc4feAmye/cnMpKCRABb/odhb6lWZDcpHLIAu2Fm
-	 4aYOmOWvRbLV0uwfsEJFtXBBEWJShAnGegQZlIxGxZTQdEMwm5zfqekwG2dypNyQlZ
-	 gjrsEuetUE8eBNDH9DU5T211F3c+W9nqZ477T5SI=
+	b=ZUnMTMQ3DyVhhMg6j3zoyRde3V9JYDeOUFSA+a17HcwNNCxiHvwtHeiUBQ3oSC3yO
+	 7gcSQlZl6Z7f/j2z5eqeG7ilghEmZQzvtXnTjIPQj2aCkkgihO1igonCjiJcX/GcXL
+	 0+jH/FFU0CZ+VjZji17AmcPuEUmE95kJfK+ykg6Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 127/540] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
-Date: Wed, 16 Dec 2026 15:46:24 +0100
-Message-ID: <20261216145249.599707245@linuxfoundation.org>
+Subject: [PATCH 6.1 118/540] gtp: dont account echo responses to the ingress device
+Date: Wed, 16 Dec 2026 15:46:15 +0100
+Message-ID: <20261216145249.282643750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,83 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 8b666b6a7c6e70e22665ab082c5f7b1a15680def ]
+[ Upstream commit a9b43e10b3b7747fcd25598537cdbfd0699fbbba ]
 
-Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
-mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
-spinlocks, because the irq_chip mask/unmask callbacks write the mask
-registers while holding the generic chip's raw gc->lock.  That only
-covers the regmaps the driver creates itself.  On Armada 7K/8K
-("marvell,armada-8k-gpio") the GPIO block sits inside a system
-controller and the driver uses the parent's syscon regmap, which syscon
-creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
-masking or unmasking a GPIO interrupt there still sleeps in atomic
-context.
+gtp0_send_echo_resp_ip() and gtp1u_send_echo_resp() turn the received
+skb into the echo response and pass it to udp_tunnel_xmit_skb() with
+skb->dev still set to the device the request arrived on. iptunnel_xmit()
+then calls iptunnel_xmit_stats() on that device, which only handles
+NETDEV_PCPU_STAT_TSTATS and NETDEV_PCPU_STAT_DSTATS. A request received
+on lo, which has NETDEV_PCPU_STAT_LSTATS, hits the WARN_ON_ONCE() there:
 
-The syscon regmap's lock cannot be changed from here, and nothing else
-accesses the GPIO bank's registers at its offset, so the shared lock is
-not protecting anything this driver needs.  Map the parent's register
-range again and create a regmap of our own with the raw-locked
-mvebu_gpio_regmap_config, as the non-syscon path already does.  The
-mapping is not requested, as syscon does not request it either.
+  WARNING: include/net/ip_tunnels.h:701 at iptunnel_xmit+0x646/0xb50
+  Call Trace:
+   <IRQ>
+   gtp_encap_recv+0x14ae/0x22e0
+   udp_queue_rcv_one_skb+0x60c/0xc50
+   udp_unicast_rcv_skb+0xc1/0x2c0
+   ip_protocol_deliver_rcu+0x1e6/0x360
+   ip_local_deliver_finish+0x35a/0x5b0
 
-Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261206092341.951083-2-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Before commit 8431c602f551 ("ip_tunnel: adapt iptunnel_xmit_stats() to
+NETDEV_PCPU_STAT_DSTATS"), iptunnel_xmit_stats() updated dev->tstats of
+the ingress device whatever stats type it had. On such kernels, such as
+linux-6.1.y, a request received on lo writes 16 bytes past lo's per-CPU
+pcpu_lstats.
+
+The response is not traffic of the ingress device. Clear skb->dev before
+sending it: iptunnel_xmit() skips the stats update for a NULL skb->dev,
+and ip_output() takes the egress device from the route.
+
+Fixes: 9af41cc33471 ("gtp: Implement GTP echo response")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/179607412886.627476.9845250289077797086@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
- 1 file changed, 24 insertions(+), 2 deletions(-)
+ drivers/net/gtp.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 67dc9044fcaef..72cdc657393b5 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -41,8 +41,8 @@
- #include <linux/irq.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/irqdomain.h>
--#include <linux/mfd/syscon.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
- #include <linux/pinctrl/consumer.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-@@ -1141,7 +1141,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
- static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
- 				   struct mvebu_gpio_chip *mvchip)
- {
--	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
-+	struct device_node *np = pdev->dev.parent->of_node;
-+	void __iomem *base;
-+	struct resource res;
-+	int ret;
-+
-+	/*
-+	 * The GPIO registers live inside the parent system controller, but
-+	 * don't use its syscon regmap: that one is created with a normal
-+	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
-+	 * write the mask registers under the raw gc->lock. This driver is
-+	 * the only user of the registers at its offset, so map the parent's
-+	 * range again and access it through a raw-locked regmap of our own.
-+	 */
-+	ret = of_address_to_resource(np, 0, &res);
-+	if (ret)
-+		return ret;
-+
-+	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
-+	if (!base)
-+		return -ENOMEM;
-+
-+	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
-+					     &mvebu_gpio_regmap_config);
- 	if (IS_ERR(mvchip->regs))
- 		return PTR_ERR(mvchip->regs);
+diff --git a/drivers/net/gtp.c b/drivers/net/gtp.c
+index 318ef7b2a88de..766e7a86e06d5 100644
+--- a/drivers/net/gtp.c
++++ b/drivers/net/gtp.c
+@@ -322,6 +322,7 @@ static int gtp0_send_echo_resp_ip(struct gtp_dev *gtp, struct sk_buff *skb)
+ 		return -1;
+ 	}
  
++	skb->dev = NULL;
+ 	udp_tunnel_xmit_skb(rt, gtp->sk0, skb,
+ 			    fl4.saddr, fl4.daddr,
+ 			    iph->tos,
+@@ -562,6 +563,7 @@ static int gtp1u_send_echo_resp(struct gtp_dev *gtp, struct sk_buff *skb)
+ 		return -1;
+ 	}
+ 
++	skb->dev = NULL;
+ 	udp_tunnel_xmit_skb(rt, gtp->sk1u, skb,
+ 			    fl4.saddr, fl4.daddr,
+ 			    iph->tos,
 -- 
 2.53.0
 
