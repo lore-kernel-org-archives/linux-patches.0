@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433808;
-	b=l01oINOTH5tSUO2Yi9XIyz5qg5UVFxMwZ/JoY97fMNJouRq1D9aFNF15dqB2bBr4la0U
-	 uXb+WG/5W8w7l1rJZ2AwnqSQXmSYNB/dPew2mxfq+v8aY6UkvZbHop9r5ZYDe3gfu4YPV
-	 hT93BtwTZzuRjAwYxA3FnSMeu4B3+jDPIpBFQhmscBdUn9uO/uGkYZgkr/iUJbOVkGN0A
-	 eXk2KnlxGniOlv9Fjc1hysaG9asDybYdU9ZVZG4FM2yGrYVQvQceEa5gl826VbgbRCdMo
-	 0stbUJo0KIvNx5WKvZ8SzKoxFg9QXIsznB7Vt3MAwdbWIQ+btjo+71PPq6GTUzogBFw==
+	t=1797433811;
+	b=DCoEaFHZgNhV4JYYyOJc+cfUp86dngWNMc3FUc8w8cs7eyQS1UyJLvmVyefLnAeI8BeK
+	 UYmxzBqIc7f9JiVt04PBH77TBzq81DspLfqa6i/DTC+1IdT032/USGyPcBjQuHopDCgkp
+	 m/ulGvpSBZ1ukkMOpoDXOnhtGSJimZSRJhdNXkrCNthTEIA7P5P32DHU+pm13wSyuxn4b
+	 V7D+0gbehvtOJXIq9siP26mtxviJfb4+XUDMI3IBBAqRoQbzvj0EiGiZyVIMshFzNxRKl
+	 jhOuRXf2Obto53xoySMhJbclb7z5PMhgkfHoF/XwUnDRSn/oP0iRJcuyLtjSDlHJHEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bs6iINHtJwfrl7hc2lQa/pXRsPyigLR4oOE18hHdRe8=;
-	b=2N2EKjc6l13OLJRyn/P9N3Ey7ehLGHcPrja20YTEI5fvwvOTHWeabRaNk1zVLnFcR6tn
-	 VAacyhiQ0Z9Gm2jF2nykWOWaDYpYTFSGrPPEdaajBVRg353HanCNNk2FqQfe6f0A9g4k0
-	 VR5SMP7KTJRsqsf3ncrOQYAl53GE6ZADarjwqDilBweaCpUFgzA35S7+sDf60sq3Et+QB
-	 MLNRB33en0DyfcuTvQkIjiVGvGipvVcc8wH3N882adM+bTIbtpC9ANF9wQhi+OvsqodyF
-	 hNIJTIpNYveAkpjocO7SX1vm0igDVRoEGX8W39k455K2kNTdSyEuJ+bd8cH3tjzE2GQ==
+	bh=ng0hyFgF6x/JqI7K2CyqFX/Hz2aQcg9FqQbsWUo4u6s=;
+	b=XaRbS1N7VacheqdTn3aU/7OGIEpnyMUyJ5aXj8jPnoAUzH4ApTQDiieE7vTiTBzhOphF
+	 aJ+lRFE3THb0IKr9xf2boiM8irGaUplemiF5i/nmf9pBtb89cwbWLGiUgsObKpp8k6A+U
+	 5bjH0wY1S4aDdws9bim5gbXyZ2z3+VPO3bXdIPAhMWudIytlTogoMi+g2DNPUteD8MZpF
+	 pU56H1WktVGLEKXHWMyFoBHm5pJj7tqBgwLkQl7JUa+BZzqhOARv2TGjt5V2eP7b8MqcC
+	 OG92w8ggKkDw8QJ+FqYrssBRg3VraMwQ2PkJvOUgpdHKlWCRc7tyCPl0pnSd9cFgSJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GQ6hUhDj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCiYjooH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C02B606A31D;
-	Wed, 16 Dec 2026 15:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A2F606A31D;
+	Wed, 16 Dec 2026 15:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GQ6hUhDj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 863071F00936;
-	Wed, 16 Dec 2026 15:10:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCiYjooH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FC11F00936;
+	Wed, 16 Dec 2026 15:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433808;
-	bh=bs6iINHtJwfrl7hc2lQa/pXRsPyigLR4oOE18hHdRe8=;
+	s=korg; t=1797433810;
+	bh=ng0hyFgF6x/JqI7K2CyqFX/Hz2aQcg9FqQbsWUo4u6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GQ6hUhDj7rd4X66MHuakvWMM0b4GNDOVYeA2/+KDP7m+op3H4VzkhC2b591xRMPiT
-	 fAqHl0NPEWlnGs2McPVCMx2K6jcPdMh3lzrcaFBX/PzQo9KLx+mweKXiE9euOhdARb
-	 xbetK19oK9iK6skqOqLnl6oIeu97/1TemfhAl/Xo=
+	b=TCiYjooHYKOzf4GRdKfPvmaJc2gKZ/QjtWTDDMiKwETY5/1BDvuTJqbseKYDzJnEm
+	 GRJlVelSBdpmerCE7tl9I6LscevpZO9DTP+DHeriwYm89fukHtnfe73UcAjfHOkN44
+	 9lis0HQt3QgL4XkOhTydqC9pKQrnwzLzqwtEEuNk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0329/1124] af_unix: Fix scm_stat.nr_fds leak in unix_dgram_disconnected().
-Date: Wed, 16 Dec 2026 15:41:10 +0100
-Message-ID: <20261216145350.685775879@linuxfoundation.org>
+Subject: [PATCH 7.3 0330/1124] accel/rocket: Fix up sched array handling on open and close
+Date: Wed, 16 Dec 2026 15:41:11 +0100
+Message-ID: <20261216145350.709390598@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,119 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-[ Upstream commit 2c0d5e36aaf3cee1bc53c761704202b845be54d6 ]
+[ Upstream commit a23e1f240f4309013e8e7d877944748f24a64a73 ]
 
-When a connected SOCK_DGRAM socket disconnects (e.g. via connect() with
-AF_UNSPEC), reconnects to a different peer, or observes a dead peer in
-unix_dgram_sendmsg(), unix_dgram_disconnected() purges all unread
-datagrams from sk->sk_receive_queue via skb_queue_purge_reason().
+Don't WARN when drm_sched_entity_init() fails in rocket_job_open().
+It can return -ENOMEM, which is an allocation failure and not a
+driver bug, so it doesn't deserve a stack trace.
 
-Because skb_queue_purge_reason() frees each skb without calling
-scm_stat_del(sk, skb), any SCM_RIGHTS file descriptors attached to the
-purged skbs remain permanently accounted in u->scm_stat.nr_fds (reported
-as scm_fds in /proc/<pid>/fdinfo/<fd>) for the remaining lifetime of the
-socket.
+Also free the scheduler array in rocket_job_close() only after the entity
+has been destroyed, so that entity->sched_list never points to freed
+memory.
 
-Move scm_stat_add() and scm_stat_del() above unix_dgram_disconnected(),
-splice sk->sk_receive_queue onto a local list under the queue lock, and
-call scm_stat_del() before kfree_skb_reason() on each purged skb.
-
-Fixes: 3c32da19a858 ("unix: Show number of pending scm files of receive queue in fdinfo")
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261114162632.16346-2-sidchintamaneni@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: d341ef030f3c ("accel/rocket: Check allocations before use")
+Fixes: 9bca2b5f1a4f ("accel/rocket: Keep scheduler allocation in rocket_file_priv")
+Suggested-by: Sidong Yang <sidong.yang@furiosa.ai>
+Link: https://lore.kernel.org/all/20260826113538.42111-1-sidong.yang@furiosa.ai/
+Link: https://lore.kernel.org/all/20260826113538.42111-2-sidong.yang@furiosa.ai/
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://patch.msgid.link/20261118101901.253550-1-tomeu@tomeuvizoso.net
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/unix/af_unix.c | 59 +++++++++++++++++++++++++++-------------------
- 1 file changed, 35 insertions(+), 24 deletions(-)
+ drivers/accel/rocket/rocket_job.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
-index 6be50ef557d69..b34c733a3c5b1 100644
---- a/net/unix/af_unix.c
-+++ b/net/unix/af_unix.c
-@@ -609,6 +609,28 @@ static void unix_write_space(struct sock *sk)
- 	rcu_read_unlock();
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index ba07be2ac9cdb..f9f0afe69a74b 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -548,7 +548,7 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 				    DRM_SCHED_PRIORITY_NORMAL,
+ 				    scheds,
+ 				    rdev->num_cores, NULL);
+-	if (WARN_ON(ret))
++	if (ret)
+ 		kfree(scheds);
+ 	else
+ 		rocket_priv->scheds = scheds;
+@@ -560,8 +560,8 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ {
+ 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
+ 
+-	kfree(rocket_priv->scheds);
+ 	drm_sched_entity_destroy(entity);
++	kfree(rocket_priv->scheds);
  }
  
-+static void scm_stat_add(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct scm_fp_list *fp = UNIXCB(skb).fp;
-+	struct unix_sock *u = unix_sk(sk);
-+
-+	if (unlikely(fp && fp->count)) {
-+		atomic_add(fp->count, &u->scm_stat.nr_fds);
-+		unix_add_edges(fp, u);
-+	}
-+}
-+
-+static void scm_stat_del(struct sock *sk, struct sk_buff *skb)
-+{
-+	struct scm_fp_list *fp = UNIXCB(skb).fp;
-+	struct unix_sock *u = unix_sk(sk);
-+
-+	if (unlikely(fp && fp->count)) {
-+		atomic_sub(fp->count, &u->scm_stat.nr_fds);
-+		unix_del_edges(fp);
-+	}
-+}
-+
- /* When dgram socket disconnects (or changes its peer), we clear its receive
-  * queue of packets arrived from previous peer. First, it allows to do
-  * flow control based only on wmem_alloc; second, sk connected to peer
-@@ -616,8 +638,19 @@ static void unix_write_space(struct sock *sk)
- static void unix_dgram_disconnected(struct sock *sk, struct sock *other)
- {
- 	if (!skb_queue_empty(&sk->sk_receive_queue)) {
--		skb_queue_purge_reason(&sk->sk_receive_queue,
--				       SKB_DROP_REASON_UNIX_DISCONNECT);
-+		struct sk_buff_head tmp;
-+		struct sk_buff *skb;
-+
-+		__skb_queue_head_init(&tmp);
-+
-+		spin_lock(&sk->sk_receive_queue.lock);
-+		skb_queue_splice_init(&sk->sk_receive_queue, &tmp);
-+		spin_unlock(&sk->sk_receive_queue.lock);
-+
-+		while ((skb = __skb_dequeue(&tmp)) != NULL) {
-+			scm_stat_del(sk, skb);
-+			kfree_skb_reason(skb, SKB_DROP_REASON_UNIX_DISCONNECT);
-+		}
- 
- 		wake_up_interruptible_all(&unix_sk(sk)->peer_wait);
- 
-@@ -2055,28 +2088,6 @@ static bool unix_skb_scm_eq(struct sk_buff *skb,
- 	       unix_secdata_eq(scm, skb);
- }
- 
--static void scm_stat_add(struct sock *sk, struct sk_buff *skb)
--{
--	struct scm_fp_list *fp = UNIXCB(skb).fp;
--	struct unix_sock *u = unix_sk(sk);
--
--	if (unlikely(fp && fp->count)) {
--		atomic_add(fp->count, &u->scm_stat.nr_fds);
--		unix_add_edges(fp, u);
--	}
--}
--
--static void scm_stat_del(struct sock *sk, struct sk_buff *skb)
--{
--	struct scm_fp_list *fp = UNIXCB(skb).fp;
--	struct unix_sock *u = unix_sk(sk);
--
--	if (unlikely(fp && fp->count)) {
--		atomic_sub(fp->count, &u->scm_stat.nr_fds);
--		unix_del_edges(fp);
--	}
--}
--
- static void unix_orphan_scm(struct sock *sk, struct sk_buff *skb)
- {
- 	scm_stat_del(sk, skb);
+ int rocket_job_is_idle(struct rocket_core *core)
 -- 
 2.53.0
 
