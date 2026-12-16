@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436779;
-	b=ahxdg0Wxl3nJZYWjaPXqYVPe1f6P+Ziv/WueWq8rfZdeIdu4OaFxWSlxEeD8GwHWUEYH
-	 l+8t+OuzFAgASt+2UJ6GGJTGFdPLaIbrDGwJoKD/7I7vuTEGkPV4cwmbYJ2nj+lifN5AL
-	 WiQ37Bn57lsy1MKKg2dYgY2gy8VgPCy4krW6AxnApSateWWarNRY56Pl10CpyIeuTNEmh
-	 htez02316LeVUC0L+xt9LrFPqXImn25my1QmmaMEaCy0NW5TQTB1g/DkgY30hER12B9TL
-	 S/z4WEJfutKqh+z2P7E82ZqNvM+hf4m29NDr1bxqH18p8LGguukBGiBkxqnz/Ohv/IA==
+	t=1797436782;
+	b=5kv/vSb5Sf5cuzmID/6i3KhGze0gSesPwVRv9eBmOw1vZBFUjbvsCxS7zXKnyVJalF/j
+	 5CdAXbVhSEW2SrZNlabj2Z9+hj6FMDmMTwXjD2oppAWASA/krMXkCTtysPhG3/TDOavKt
+	 FTb/7AgPU/TkCDN+lPnaFRocGPIMes7RafqepqodhRoNdGSj83PgINRRKB01RLwnerzgC
+	 hYgQbUQ/QawwsifJBl3d4Zw4VLMi0kbt+m93YdaU6rZMN1pZpfplHpQ73KtsDNdC0GNL2
+	 5apCBKDzbv5m9SU4pjVbiPSXejwRZEDPGLRuePDVydfkYipiVN7qYBtVvwAuP7ZZ8tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J1+4RWL2MpgC+xKBobulI1rhGQZBOngcpw84evsJeuc=;
-	b=TSw10Tk/cqhhFZGkyOgNrZmkfr6HEpIomc+xA+G92fwxjcub1Su6AfDDoaL2lplPRWwN
-	 hJ0qAN4RlNvKyxvnnUZoo5uYuS7B0oocTVRblB0r3/s8hU9H/MWjB/NYIkse6GG9y13E6
-	 W8URJugibPZPVz9/glGMkBKTTyF28TJDs3HAMqUxr6Ra6JiLESrtxWW05sGclE4IF36za
-	 bJM0zP6CYeGbhURKSfBr/z2DQC8chnQh84vnaxivb3GXtRo+QN1HxniKxzX9wLirw5Qg3
-	 ecIReAnX1EdVCvHLMn3xLEANTmDKnaq8c1+afn6PinDgJsI791NtXHf2QFV5t8srB8Q==
+	bh=08v6Rpnnhf6oRNfp1+b1SWhlyVR5BNtXG20K5pXuFA8=;
+	b=4eQq9awY7bXuaFnUcbV/zw/qeb66p0rAhPdLb6eD7KfylkV+p7okRidpqFmo4v4wFBkG
+	 /iNzma0qIq6xECALoevunw+WWptS+p6IwlEBj1uMjX7S3owZjOQtm27eM7uhbLoxbmeW8
+	 qSgNpPzBsDgX3Sd/5o984VE9dL18Ina+ZWQ7Yfm0N7ugeOUu+J6fPy1Pa4OrYuzUB+U66
+	 nQbGyJWO0SXxaE1tlCkbu/s269Ef09US0BjFjBJBd/GcFqNMh7O9Qi2WdQ9u+aLzZVnmh
+	 kKFV3fgsKlgaJKw6rtkxQALExC367rcV1pAHsZZiGBBmykeZKWZyuVY8Lk/volrJ5cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ON/C/+Yc";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6wm1dL0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8779F606A31D;
-	Wed, 16 Dec 2026 15:59:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 507B5606A31D;
+	Wed, 16 Dec 2026 15:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ON/C/+Yc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAEBD1F00936;
-	Wed, 16 Dec 2026 15:59:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6wm1dL0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D081F00936;
+	Wed, 16 Dec 2026 15:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436779;
-	bh=J1+4RWL2MpgC+xKBobulI1rhGQZBOngcpw84evsJeuc=;
+	s=korg; t=1797436782;
+	bh=08v6Rpnnhf6oRNfp1+b1SWhlyVR5BNtXG20K5pXuFA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ON/C/+YcR+b9ECQ9Ebj/58q0hvW69ZemfgAXv57Fz5GNzYvfkbsSbSpT/6zMU5Y5Q
-	 WAA1fpVv2M8emUWpzF71064AUgvOpsIGLtlLkv2jZ4PmXYdmWmNwb9O+Fvizyah7lf
-	 rgtRvKKrqm8eDVFqYeZM5OS6gZtY4MaaSg5r0N4I=
+	b=d6wm1dL0l3EIbA45Aytqia7nyswrp82PJh4ninO91b1/Xn72n1d4SMum3iZKROU8X
+	 2dfFJuhTHtq4u0k/eO07em8nCAKrA7//5DtsTgc2bs7PSkQ87t9+Oz+U+P0EKuDz3s
+	 ivk0+8qCkb10FX2oataPBMxcsdjnRKcw/eB3IFuM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Devin Wittmayer <lucid_duck@justthetip.ca>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 054/986] wifi: mac80211: keep the monitor chanreq empty without a channel
-Date: Wed, 16 Dec 2026 15:38:33 +0100
-Message-ID: <20261216145330.875599040@linuxfoundation.org>
+Subject: [PATCH 6.18 055/986] wifi: mac80211: release monitor channels on suspend
+Date: Wed, 16 Dec 2026 15:38:34 +0100
+Message-ID: <20261216145330.906016011@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,56 +71,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit 6d8a03e39262e80426e8cb7097ecc028365edf17 ]
+[ Upstream commit 884b6cb3464827b411b59362e026a63c72274ab5 ]
 
-ieee80211_do_stop() releases the channel of a monitor, but leaves its
-chanreq filled. When the monitor comes back up it has no channel, yet
-the RX path still filters on the old chanreq and drops all frames
-received on other frequencies.
+A monitor with its own channel keeps its channel context across
+suspend, which triggers the warning in __ieee80211_suspend() about
+remaining channel contexts.
 
-Only keep the chanreq filled while a channel is set on the monitor.
+Release the channel on suspend and acquire it again on resume, like for
+the virtual monitor.
 
-Fixes: f92e0cf19ae0 ("wifi: mac80211: filter on monitor interfaces based on configured channel")
+Fixes: 9d40f7e32774 ("wifi: mac80211: add flag to opt out of virtual monitor support")
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 Tested-by: Devin Wittmayer <lucid_duck@justthetip.ca>
-Link: https://patch.msgid.link/20261110185436.2015505-1-nbd@nbd.name
+Link: https://patch.msgid.link/20261110185436.2015505-2-nbd@nbd.name
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/cfg.c   | 5 ++++-
- net/mac80211/iface.c | 2 ++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ net/mac80211/pm.c   |  2 ++
+ net/mac80211/util.c | 26 ++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 25bb1fed9b606..bb28774fba4f6 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1086,8 +1086,11 @@ static int ieee80211_set_monitor_channel(struct wiphy *wiphy,
- 	ieee80211_link_release_channel(&sdata->deflink);
- 	ret = ieee80211_link_use_channel(&sdata->deflink, &chanreq,
- 					 IEEE80211_CHANCTX_SHARED);
--	if (ret)
-+	if (ret) {
-+		memset(&sdata->vif.bss_conf.chanreq, 0,
-+		       sizeof(sdata->vif.bss_conf.chanreq));
- 		return ret;
-+	}
- done:
- 	local->monitor_chanreq = chanreq;
- 	return 0;
-diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index bdbf41def36c6..79ebb1cb65105 100644
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -727,6 +727,8 @@ static void ieee80211_do_stop(struct ieee80211_sub_if_data *sdata, bool going_do
- 			break;
+diff --git a/net/mac80211/pm.c b/net/mac80211/pm.c
+index f63676c448536..de0d7b093520f 100644
+--- a/net/mac80211/pm.c
++++ b/net/mac80211/pm.c
+@@ -151,7 +151,9 @@ int __ieee80211_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan,
+ 			continue;
+ 		switch (sdata->vif.type) {
+ 		case NL80211_IFTYPE_AP_VLAN:
++			continue;
+ 		case NL80211_IFTYPE_MONITOR:
++			ieee80211_link_release_channel(&sdata->deflink);
+ 			continue;
+ 		case NL80211_IFTYPE_STATION:
+ 			ieee80211_mgd_quiesce(sdata);
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 1b5a0ca31167f..0edc4ca8c9c9e 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1655,6 +1655,30 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
+ 	}
+ }
  
- 		ieee80211_link_release_channel(&sdata->deflink);
++static void ieee80211_reconfig_monitors(struct ieee80211_local *local)
++{
++	struct ieee80211_sub_if_data *sdata;
++
++	lockdep_assert_wiphy(local->hw.wiphy);
++
++	list_for_each_entry(sdata, &local->interfaces, list) {
++		struct ieee80211_chan_req chanreq = sdata->vif.bss_conf.chanreq;
++
++		if (sdata->vif.type != NL80211_IFTYPE_MONITOR ||
++		    !chanreq.oper.chan ||
++		    rcu_access_pointer(sdata->deflink.conf->chanctx_conf))
++			continue;
++
++		if (!ieee80211_link_use_channel(&sdata->deflink, &chanreq,
++						IEEE80211_CHANCTX_SHARED))
++			continue;
++
++		sdata_info(sdata, "failed to restore monitor channel\n");
 +		memset(&sdata->vif.bss_conf.chanreq, 0,
 +		       sizeof(sdata->vif.bss_conf.chanreq));
- 		fallthrough;
- 	default:
- 		if (!going_down)
++	}
++}
++
+ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
+ {
+ 	struct ieee80211_local *local = sdata->local;
+@@ -2210,6 +2234,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	    local->virt_monitors == local->open_count)
+ 		ieee80211_add_virtual_monitor(local, NULL);
+ 
++	ieee80211_reconfig_monitors(local);
++
+ 	if (!suspended)
+ 		return 0;
+ 
 -- 
 2.53.0
 
