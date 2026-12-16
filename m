@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443870;
-	b=WaHc1PCXzivB7DbNxaqfQy7scOgxIW+sE2ng5BBu+vjjG29NpbppO8rwY8pGO25zciRw
-	 uZ7/1IQQ7/9DtrCQiibcXvtpxfGWb2UI3/odaT1P1Gy4VLKvyi1Qn3P/wL3Jh5KDSqDbv
-	 mDPoh7O3KgdvkOP18QjxDJzoxYac1/upd8wrhfdT5i1uvmTj/zMxkVBxU3l2lbluhk28j
-	 ITqjXYLUyKCH5+8k5nvWjF8rHdzmINyu8+QYskbaxEIA4sgV0/4xd+BRy5Ser43l3oNBl
-	 hXDYdRCwIUVVlmqmFZBbN6hxDfZ1WhLtKaOU7KsY5+E8Y78CT2lhBsCTtAUWgJz3BsQ==
+	t=1797443873;
+	b=rgMBSs0IKyaJYyx5LTKLd/Gw7zzIV98DzZmX9oH3KLOYgOYSL9nzmIJ1mJxLwFFKTyjB
+	 aKXMYRJ7t5paq7W2hbhhoXdai6Tu46NXcGVFmuVt2Ae4UcJ91w70+beGgDZ92/Aj/OMea
+	 OEtKoQEdXV6sTR//1ZLCLw6JoccZJkZvo4wNB0uwgTnaj8P1EZtIDwlX3ciaKp8TBZgm2
+	 ZmaRmFg1rgJfskU9h32tose98odwvS7PbuTF7t0kBvzOeSgUD0c2JvYuzoHCYh/DXN/u8
+	 2NmgjBfZctt1UTm5lsZMt5JBHxQDtP49ZXVAwIayv24utuHNxddrjpRLKPJGreFPwuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A/s8eY03r+ePbXfEVidgEqVriAm4cfx9fa9YFLI6BPk=;
-	b=ipJFA++ieNTssZzvR63wiAmk7Q4wvLbvNEFt1UMmH9JFK8uWZxAbPMPSqGZcTWE9bK1U
-	 aaTnY2jjHj2cNU/7rKl/AmkKYPtbNlAPKWbKxC+ZiZCz3FUuB2oYv6bxLIvY19XdQ+Lm7
-	 82hqE4r0uHMdD9sZxKIS6iSZ2DpM5H7v3IYp8s9zFuLHVaQRC0ot83OHpOHXA4CcHlxdq
-	 SCeAOiPqRfcAwMusyMuQr1kco74Qwv6RM6cWw7guglMaqxdG3b3HUv/MTYS9AEw2q/JS5
-	 qEqdboKvGzx11UuLUcxEWIyTd+Lr/0Xe1roOXWRpU763essnB1j7I+1JmKZ3xtL5P1g==
+	bh=U7LKwDlAHCwXhFNdROPHGJScKQox2oYdUYwPyayPp0s=;
+	b=BrWQk5Jw0vwWLE2x+XOsoWFQ8GhrS+ax6aeMWnUbmcZ7LUWQi1GGHdQrxsY+oI3oKRMA
+	 MxyPpSIZ2eN6Cpu9BMcclGXPSilzbqGFuTkJwflDpInz+q8NeALkr95NYi+LT200ostcF
+	 p+qg7FDidflNppKiI/AEVyzp4fw7PzoI5fEs4S1jhbxcSAaQH5FnJe+rKHgDaMve1GBDt
+	 TOIOixYbAEoo6qnsfpSS+PfDhTW7Lg6pLrLRBsVCps79PHKcenpsoyEjPzBhlbRpNNkx0
+	 9WyISrG6aNXp4wqr1L1Lg98TDpfr/xwBZdPsU5dkjR+Ccdv2peZtVq/onvm9a+mPvSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX0aUIut;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WiSp9qJq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B80606A339;
-	Wed, 16 Dec 2026 17:57:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F570606A33A;
+	Wed, 16 Dec 2026 17:57:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iX0aUIut
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B411F01562;
-	Wed, 16 Dec 2026 17:57:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WiSp9qJq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E831F01562;
+	Wed, 16 Dec 2026 17:57:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443870;
-	bh=A/s8eY03r+ePbXfEVidgEqVriAm4cfx9fa9YFLI6BPk=;
+	s=korg; t=1797443873;
+	bh=U7LKwDlAHCwXhFNdROPHGJScKQox2oYdUYwPyayPp0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iX0aUIutpW8Fsyz+cp8nkCTJThFIfhJGObicDrsNlQcKW2n5vlgr5JopC8O2LsKtR
-	 j1WQqr/mv3SrphvZJnXP6zlyA8ojpghv7Lb21OR181AW3kYjXbYkhjkv7ytzh7zUzg
-	 W1aBCpsyuJieq+4Ll1RCCIMLFB7QubEHRkVvHJhM=
+	b=WiSp9qJqFrrerlwGjDM1sem1SjGmqUvqVccMJQY8bAD/+Jh+Htt2VsDG4GlOW1D8q
+	 YLVKA1D6WChZz9F1OvEmFqOp4id88BnA8Mk9txxU/V6eqlRB3iIMmNfBQhaIrm+9rP
+	 T93cCkMX7gPdUKgmZpXFr2kYU3yNFKF44W5W9vcs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eason <jaojame6@gmail.com>,
+	Igor Sousa <contato@igorsousa.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.6 541/631] Input: atkbd - skip deactivate for Xiaomi Redmi Book Pro 14 2026
-Date: Wed, 16 Dec 2026 15:51:57 +0100
-Message-ID: <20261216145308.580307147@linuxfoundation.org>
+Subject: [PATCH 6.6 542/631] Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 15IWC11 (83WA)
+Date: Wed, 16 Dec 2026 15:51:58 +0100
+Message-ID: <20261216145308.604400515@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,28 +67,22 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eason <jaojame6@gmail.com>
+From: Igor Sousa <contato@igorsousa.com>
 
-commit d9d5a6e06fb3d048e7facfade1b1180320b3701a upstream.
+commit b4700c019394f0fbd37cf638fd1a945de1e97d14 upstream.
 
-The built-in keyboard of the Xiaomi Redmi Book Pro 14 2026 (board TM2426)
-types in GRUB but stops delivering keystrokes once the kernel has booted.
-The same failure mode is already handled for the sibling machines
-"Xiaomi Book Pro 14" (TM2424) and "REDMI Book Pro 16 2026" (TM2425) by
-skipping ATKBD_CMD_RESET_DIS in atkbd_probe(), which the embedded
-controller that emulates the PS/2 keyboard does not survive.
+The Lenovo IdeaPad Slim 3 15IWC11 (DMI code 83WA) requires skipping
+keyboard deactivation in atkbd, similar to the existing "83RR" variant,
+otherwise the internal keyboard won't work unless the
+i8042.dumbkbd=1 option is passed.
 
-Add the TM2426 DMI entry with the same callback.  Testing without
-i8042.dumbkbd=1 on this machine, the built-in keyboard delivers key
-events again, and the driver now registers the LED class devices that
-dumbkbd used to remove (input3::capslock, input3::numlock,
-input3::scrolllock).  Writing input3::capslock/brightness round-trips and
-the Caps Lock lamp follows the key again.
+Added a DMI quirk for the "83WA" variant using atkbd_deactivate_fixup.
+Tested on the hardware without i8042.dumbkbd=1.
+Fixes typing and keyboard LEDs even after suspend/resume.
 
-Tested-by: Eason <jaojame6@gmail.com>
-Signed-off-by: Eason <jaojame6@gmail.com>
-Link: https://patch.msgid.link/CAN52AYs19_b749avEjT-1ZaNZs6qp+3YyTHJgxRiAJTLyhJedg@mail.gmail.com
 Cc: stable@vger.kernel.org
+Signed-off-by: Igor Sousa <contato@igorsousa.com>
+Link: https://patch.msgid.link/20261118013902.10467-1-contato@igorsousa.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
@@ -97,20 +91,20 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/input/keyboard/atkbd.c
 +++ b/drivers/input/keyboard/atkbd.c
-@@ -1998,6 +1998,14 @@ static const struct dmi_system_id atkbd_
- 		},
+@@ -1983,6 +1983,14 @@ static const struct dmi_system_id atkbd_
  		.callback = atkbd_deactivate_fixup,
  	},
-+	{
-+		/* Xiaomi Redmi Book Pro 14 2026 (TM2426) */
+ 	{
++		/* Lenovo IdeaPad Slim 3 15IWC11 (83WA) */
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "XIAOMI"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "REDMI Book Pro 14 2026"),
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83WA"),
 +		},
 +		.callback = atkbd_deactivate_fixup,
 +	},
- 	{ }
- };
- 
++	{
+ 		/* Xiaomi Book Pro 14 (TM2424) */
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "XIAOMI"),
 
 
