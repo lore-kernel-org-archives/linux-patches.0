@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436734;
-	b=Pmzvf3A64TvxUeZ025I+9692PO/zIPh9D72RbjudWS3OphCimdV3AWIpsKzq7tR840PO
-	 7Kbv5mwtqURS4e7kmUFWMXmACC7V2C86AB1PefYe2mhAMMajhw8eJL5IEuIRzK+IzmgzY
-	 zpAkLhMqP2IW2lmKcr//lU41PbCy6fw7ad+2HoRtYXW1J5sqPTUmDb+6128Y0cHQv8IoV
-	 AMcNIpgA1f4Wto5NLbfXZEg0v7/A0D5ZbHtRoJB/b2j+hooso3tukDtSfm27FsDQSYIE7
-	 UE/47u63RcLXGpY7QpNOZo0ENX7iJxrfRsS0m+3PFikmVGy3JgmcWI6NMgjaT0qMXCw==
+	t=1797436737;
+	b=jHmBwduBWZOnNMq+eNzFd2bS0n1tawGv10cK9gFPS2LhG0suwnejA9OyoK+HZnNRvJ9c
+	 Byqhhh8I9XIZiYIVb+5BQ0HAYT3r2X+pq8hIwehesbjjxpYF+WU2LRrJ5cIE4QhzOz1kK
+	 0gcIrqtC2oSFxxcdATwpUePOh5yYgfx/XAMQFMGuTJ/mUGngWxQayi7HJScfWkNBclZwA
+	 d0oTltfnqdkrwfEHq6M2DgaLDzCvL/LqMPcM6TBv20pgC/NPSWWjLvZPrGThWsRhkAXGk
+	 N8K5/sIUCYt/c1oOgxehFCp5ch7L0bijBjcSN+AzGO7QhjIlr2FkobpI0IptnfDqecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ThmkNCOKVdqGVXXkt8ekD113/11b+eeT+hVewCOKLlo=;
-	b=mPqnBiis30heeX9xu9Lh87Ew7QQOi7dYjUj0tMg1U3BkVcHRZaPAqlSDZYVb8XcO8L1q
-	 NKmpkUemhFEHorPp+FbdgIeKcUlFmlwbLAzUOXD0FWtscGPTaJfxOZkWV4C/05SKZscBk
-	 Ir6QpT4ihp3LHVIdXWRvhGqMKrV2si7YovcZaEdGvQsoetN4fBb2Dr4Vwl3jkM3+TJP9g
-	 SwEOewHUD3Alsl43fBZ7voXOFVZO/QqQ7UBt84yDa251Wlve3vvCAzpE6JvKJmKNIQ5pF
-	 JMea39yeY+kdXGIYKAOqCM39u5/leWAMn7n1uo9oH2/Zs2zcrEiP7htUzPMkkJ9802w==
+	bh=4sLl3m8O3U6CLGuyAmEriPAWy+bfk4FQBRBA2IyaiPE=;
+	b=ATqd7BM4RdvyEV2YBT/Xop2d6UF8Eg4HerzhOJOImuFJkMzISpmdlEd1epRX8YLYCDuN
+	 RSShp+1prcEyRq6DzBz8TBEsFYYSsB3EZy5MKXZ8fk0x7LmhHLPlWUl6wSVrZYtPz6SAO
+	 Pq0vW/xkNPCMCuvY3ttKlFYva0tb2DhOe09gMFxdR1Eikgsw82pr233YkcQff2WdwHnlk
+	 r5rkDZqu71tvHYXjCzLjPl6RswaqfIgBa/g6qVcKo20OwDWLiZRLtbGijFHX4bOkXY4tD
+	 19amHl2R9+8XmHeYR9Ee3zDuKF0txJ2QR1AFkfl1hmGIfaWm42AokhmgaM/KkUPPg2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C28zkDAY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DcpCkAh6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF2F606A31D;
-	Wed, 16 Dec 2026 15:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B6D3606A326;
+	Wed, 16 Dec 2026 15:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C28zkDAY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E9D1F00936;
-	Wed, 16 Dec 2026 15:58:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DcpCkAh6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9404F1F01562;
+	Wed, 16 Dec 2026 15:58:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436734;
-	bh=ThmkNCOKVdqGVXXkt8ekD113/11b+eeT+hVewCOKLlo=;
+	s=korg; t=1797436737;
+	bh=4sLl3m8O3U6CLGuyAmEriPAWy+bfk4FQBRBA2IyaiPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C28zkDAYg0ayqwGzAAbkEUiKMyHwYZkaSl/AxG2vyrUgWg9J02fIoAVc79wBLQOEI
-	 SjsGZHZWBfsT4wzGbMAUFDmTIAPnlp/RYC9MBVu5Fd8BqsUQ++xngVFjoRGVCCrctE
-	 ur4FvgxdnvklwD3OtyrW11BTrVQTzteIXKF2cgKI=
+	b=DcpCkAh6O/nYvvhYOAhnJyUq/tAKPMw+/hfDjxk9hRAMVFG312Y5pD8+WfZtPvzjI
+	 Qcs9Odaod5SIbZ7cgD/nlgDiaisfdPz9lC28SKRTwvVh24dSuj16/yr8Kec772z1CN
+	 GC0bZdmzokPXWOjW1UyZtzBDnEikCAveFrLofh34=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicholas Carlini <nicholas@carlini.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <stfrench@microsoft.com>,
+	Damiano Melotti <melotti@google.com>,
+	Eric Dumazet <edumazet@google.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Lee Seong Hyeon <ihopenre@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 039/986] ksmbd: fix share_conf UAF in tree_conn disconnect
-Date: Wed, 16 Dec 2026 15:38:18 +0100
-Message-ID: <20261216145330.482774035@linuxfoundation.org>
+Subject: [PATCH 6.18 040/986] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
+Date: Wed, 16 Dec 2026 15:38:19 +0100
+Message-ID: <20261216145330.509336012@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,63 +72,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicholas Carlini <nicholas@carlini.com>
+From: Eric Dumazet <edumazet@google.com>
 
-commit 5258572aa5fd5a7ed01b123b28241e0281b6fb9b upstream.
+commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
 
-__ksmbd_tree_conn_disconnect() drops the share_conf reference before
-checking tree_conn->refcount. When someone uses SMB3 multichannel and
-binds two connections to one session, a SESSION_LOGOFF on connection A
-calls ksmbd_conn_wait_idle(conn) which only drains connection A's
-request counter, not connection B's. This means there's a race condition:
-requests already dispatched on connection B hold tree_conn references via
-work->tcon. The disconnect path frees share_conf while those requests
-are still walking work->tcon->share_conf, causing a use-after-free.
+ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
+skb->head.
 
-This fix combines the share_conf put with the tree_conn free so it
-only happens when the last reference is dropped.
+Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
+the freed memory.
 
-Fixes: b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency")
-Signed-off-by: Nicholas Carlini <nicholas@carlini.com>
-Acked-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-[ Backport: drop the ksmbd_counter_dec() context that does not exist in 6.18.y. ]
+Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
+Reported-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/mgmt/tree_connect.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/ipv6/ip6_output.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/smb/server/mgmt/tree_connect.c b/fs/smb/server/mgmt/tree_connect.c
-index 6d8f3ebcbc53d..c769902ec5547 100644
---- a/fs/smb/server/mgmt/tree_connect.c
-+++ b/fs/smb/server/mgmt/tree_connect.c
-@@ -103,8 +103,10 @@ ksmbd_tree_conn_connect(struct ksmbd_work *work, const char *share_name)
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index d2a70cca87906..f683492f82ca0 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -449,6 +449,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
+ 		default:
+ 			break;
+ 		}
++		hdr = ipv6_hdr(skb);
+ 	}
  
- void ksmbd_tree_connect_put(struct ksmbd_tree_connect *tcon)
- {
--	if (atomic_dec_and_test(&tcon->refcount))
-+	if (atomic_dec_and_test(&tcon->refcount)) {
-+		ksmbd_share_config_put(tcon->share_conf);
- 		kfree(tcon);
-+	}
- }
- 
- static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
-@@ -114,9 +116,10 @@ static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
- 
- 	ret = ksmbd_ipc_tree_disconnect_request(sess->id, tree_conn->id);
- 	ksmbd_release_tree_conn_id(sess, tree_conn->id);
--	ksmbd_share_config_put(tree_conn->share_conf);
--	if (atomic_dec_and_test(&tree_conn->refcount))
-+	if (atomic_dec_and_test(&tree_conn->refcount)) {
-+		ksmbd_share_config_put(tree_conn->share_conf);
- 		kfree(tree_conn);
-+	}
- 	return ret;
- }
- 
+ 	/*
+@@ -563,6 +564,8 @@ int ip6_forward(struct sk_buff *skb)
+ 	if (READ_ONCE(net->ipv6.devconf_all->proxy_ndp) &&
+ 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev)) {
+ 		int proxied = ip6_forward_proxy_check(skb);
++
++		hdr = ipv6_hdr(skb);
+ 		if (proxied > 0) {
+ 			/* It's tempting to decrease the hop limit
+ 			 * here by 1, as we do at the end of the
 -- 
 2.53.0
 
