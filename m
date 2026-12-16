@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433351;
-	b=toUam3N+pZUdn9rgmtdJ6v+sv0VemKez2U6lgVGgi1rKAtZ3qLnbCgp6oN2ke7vgy+Hg
-	 JwY/bVZyNSEK6EUqoBwBx+usBezVPLk91vkz5ggrFUbtpoPn1Mt3HTQqj2vJtEmjFB7Fa
-	 ZOGzwoEcwNrnbJP1ZumlmhU3MBGcLlAoDPlOVrlXb5Fy+GF/JF0iVZQkxeShxKUvN9zOJ
-	 Al0OmjMkyU7BtVK3932tTK3G4/zoQY8uy+UczpG5QjQhC6w4eueivhMxIjXtP0DZBFSLU
-	 8qKRc4xux9S3JqtjM0UHh/UI190Sf7Plo7Fg0sC/9my8Za9hJ3YfjyG5EB5JDAHuTbA==
+	t=1797433353;
+	b=l211XBPa3TRw0LaKWxUw21/M/7X9MNfVpuV4XNsYX4r8ymKQctOory6e6FgvoykchH1H
+	 Dfs2n8yJ1p+wA5uJOlzKv8VXfXiWs6TEgdHraAd4u5wRfgc0BktDAnuyn55ZpLkCFdpBK
+	 cTuRiIsV/nRg68nFCHh56MfoNrJMirLd5QoccePFs3H2Yl0boPKACFu7RC5A1SCFXU/in
+	 b9Kz7RgVcBrF7xDRggZCpPmmLRDDmY/D3W5/RHsAj1fvNbay29ldnDjoNKtkM6RtvMNd6
+	 XozHfN+hin5PV4/+TqcRtcyhjuMWQDbk2C6cUiBZLYqc71Lt2tpHSaxYyDYgIS63nWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UHx9XTpe78QbO0B67iNgw7knv0cAvwNUPMM79mF4t5Y=;
-	b=qCKAmC2iG4GY7kGJkCxZ4uzyHgm4tS9dAKjZHACcSgjps69AKZU+8QSQCoA/Q1grNTS9
-	 i0JW9NJrvyHwF9uSptyDpEbSHzoZfMAH+DeJKd2YthR7YzUp8fsGmKt62a6K7+ZsNAjUt
-	 SNwB66sg6aDhhsCSRPPQcr09J2YJzXRQScNL6dHIw2ad/ng2WGJkSwtclxjhl32eHhiX0
-	 wpL5oXZUPDwA1AIO1QeCBaS9HrolSjFDJhiFMdxTDREwQd8xPvjQ4UC7sfhirGwotrZgD
-	 VjzviDDtenR7HmbO/S77+4HNz9cfYTxCAMLCucG17Q/4Ryq449K34Mgy6T3zmIFm7uw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tKOY2QoqTbNztb/eZoBlvj1Si/MfPAKk0WbGxuviquA=;
+	b=f+6BeERphcpOcCQkFcwwd5IPxou8W3EbK4xqqYe6E7FKxqvYnJqXFKmJucjAAdnBK3il
+	 7B5a/zYYn2bUSriSnnRLz95LB12oSAx0pPX7IqCa60IPdR2izTTb/t8rfJYwV5nIvN1C3
+	 HpovaS56g6TeG6i/ySgHorRSpEbVz+LqHK0mip1gjQg2ufrnPchji2YGdadoy9CWORKHV
+	 wy/xX99aItFUZ35EbThUgGyHI0GI41fqsrudvaXECwtqEsoBJDSkuZPHIiIYN0eNJD41T
+	 e8zObt1oPTV+66ql6VJ0zA70pjDI/FglngxWkUhvM6KQM4M+7FZJS+50BYyEvPfQKJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1UDEYv9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTkHPgKt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F27606A320;
-	Wed, 16 Dec 2026 15:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A31DE606A326;
+	Wed, 16 Dec 2026 15:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1UDEYv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CEF1F00936;
-	Wed, 16 Dec 2026 15:02:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTkHPgKt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04BF31F00936;
+	Wed, 16 Dec 2026 15:02:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433350;
-	bh=UHx9XTpe78QbO0B67iNgw7knv0cAvwNUPMM79mF4t5Y=;
+	s=korg; t=1797433353;
+	bh=tKOY2QoqTbNztb/eZoBlvj1Si/MfPAKk0WbGxuviquA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u1UDEYv9+eSerTvsQQ7HAw8OkKB6GI6/EW9sVGVeerkq8ZB50ajQ5+/FLkuPJvhFi
-	 iRH1mPAsUr3W0pL3lgrZSo/g1of8BiMhQxDo/3ALkptfQ5zkC4rc3uOiT466Uvl6v8
-	 MGbnjtnXq2pm5jCH1h5z763V/TjynjAroM8uub7s=
+	b=XTkHPgKtKZI5pnsMNMSp0WIRaBjJDR4vW6T7l6LGcow3ywfVkIUDoufTP/dbwBjgy
+	 B+5UPgIZuXjDT8Znel1dryU/TEQPq1fha5ylH9GnqWUHA8/iXrn0XInpnhgqUjZvND
+	 ouKOn1YHtWyFYuv/ZGM4ud6oIgrcoCOVJKWT50X8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joonhoe Kim <26rote@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0174/1124] pinctrl: qcom: kaanapali: add the I2C strong pull-up bit
-Date: Wed, 16 Dec 2026 15:38:35 +0100
-Message-ID: <20261216145346.917027506@linuxfoundation.org>
+Subject: [PATCH 7.3 0175/1124] iio: accel: adxl345: select IIO_BUFFER and IIO_KFIFO_BUF
+Date: Wed, 16 Dec 2026 15:38:36 +0100
+Message-ID: <20261216145346.941123419@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,48 +64,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Joonhoe Kim <26rote@gmail.com>
+From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
 
-[ Upstream commit 1df7f369075d7e8f7794981995a5103f1963bab7 ]
+[ Upstream commit a107ee273c65414bfcf680b0bf1e9cf3c3365ce1 ]
 
-The Kaanapali TLMM has the I2C pull-up control in bit 13 of the pin
-config register, like SM8550, SM8650 and X1E80100, but the driver does
-not describe it, so "bias-pull-up = <2200>" cannot select the strong
-pull-up.
+Since the addition of FIFO watermark support, adxl345_core.c calls
+devm_iio_kfifo_buffer_setup() and iio_push_to_buffers(), but the
+ADXL345 Kconfig entry does not select IIO_BUFFER and IIO_KFIFO_BUF.
+Building with CONFIG_ADXL345_I2C=y and CONFIG_IIO_BUFFER=n fails to
+link:
 
-The downstream kernel sets it on the camera CCI pins (config 0x2007).
-On a Lenovo TB323FU tablet, with only the weak pull-up every CCI
-transfer on the two sensor buses times out; with bit 13 set the sensors
-answer and their chip IDs read correctly.
+  ld: drivers/iio/accel/adxl345_core.o: in function `adxl345_irq_handler':
+  adxl345_core.c:(.text+0x145c): undefined reference to `iio_push_to_buffers'
+  ld: drivers/iio/accel/adxl345_core.o: in function `adxl345_core_probe':
+  adxl345_core.c:(.text+0x1db6): undefined reference to `devm_iio_kfifo_buffer_setup_ext'
 
-Fixes: 35ff9c6b318a ("pinctrl: qcom: add the tlmm driver for Kaanapali platforms")
-Assisted-by: LLM
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
-Link: https://patch.msgid.link/20261007124001.1724-1-26rote@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Add the missing selects on the hidden ADXL345 core symbol, as done for
+ADXL367, ADXL372 and ADXL380, so both the I2C and SPI front-ends are
+covered.
+
+Fixes: cf04212d1fe7 ("iio: accel: adxl345: add FIFO with watermark events")
+Signed-off-by: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
+Tested-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/qcom/pinctrl-kaanapali.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iio/accel/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-kaanapali.c b/drivers/pinctrl/qcom/pinctrl-kaanapali.c
-index b1644aca1197a..85ff2f165c004 100644
---- a/drivers/pinctrl/qcom/pinctrl-kaanapali.c
-+++ b/drivers/pinctrl/qcom/pinctrl-kaanapali.c
-@@ -37,6 +37,7 @@
- 		.mux_bit = 2,			\
- 		.pull_bit = 0,			\
- 		.drv_bit = 6,			\
-+		.i2c_pull_bit = 13,		\
- 		.egpio_enable = 12,		\
- 		.egpio_present = 11,		\
- 		.oe_bit = 9,			\
+diff --git a/drivers/iio/accel/Kconfig b/drivers/iio/accel/Kconfig
+index 7b5c1ce66e950..cbd297c94b9fb 100644
+--- a/drivers/iio/accel/Kconfig
++++ b/drivers/iio/accel/Kconfig
+@@ -63,6 +63,8 @@ config ADXL313_SPI
+ 
+ config ADXL345
+ 	tristate
++	select IIO_BUFFER
++	select IIO_KFIFO_BUF
+ 
+ config ADXL345_I2C
+ 	tristate "Analog Devices ADXL345 3-Axis Digital Accelerometer I2C Driver"
 -- 
 2.53.0
 
