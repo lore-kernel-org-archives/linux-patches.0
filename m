@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435737;
-	b=1SbQ/wqkX02bIso9spbieQWT5I6INRDsWKPGVK5qRvDIdQVredo2DzDaoWlSJG1QTrMH
-	 PVU76URk1ngLoU/t2sZcg2XxvWp6G8oYbZi4pRxA4LXoaNRd1vi97YSsd0MkxFVv3gaIV
-	 jcQd6ejDBreKbhWqm0dQXT7p5x5IkHTFycFFpITyc9LXh2K7df8PFu+ogpMCXKgg3AOMs
-	 xEoVphBADGf7XOnBTEUimPp4fNBwaI+yF2oQboai1Wl7FZvWhifPyGHr/FIyyE33TxMdb
-	 YehzZrpW/PQjAzSMP3K0qmmYcHg7CrW4Q+FPb759LdIrj/HRTsK6b7wJiQzg1JqoaNA==
+	t=1797435740;
+	b=QGbiAyG4Y2uH0EduE3vTuyg3tC3js4gD6iQMw++CXeWW8T3IdAV3s5EeeApruoMO7zTU
+	 p+VhhuDezWzWdESrv73fNdgr5ID7byhOHWDuqcVF1wxZvWhMHVou5z6cA3xvDEp+lRw/q
+	 Kyr2E25KsHTPJqvtRzJGvqaWeuy7GBXJfhHo4EwtcKwd8/oQVsGAp5h7N/LBhGXWc4szK
+	 WRitpwTlNC4Y2nsuDseJO6MBnOUU0mPt0ro59TukCE2Lrfmc+TYgJwGlveCh3oB9ahhgx
+	 GZL3FstC4A2Ir3hda6ixAvaFXx5IDkwS3o6m9JkeTBPBAI6ZKeEShzPDyxu5l8NgIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i0+ZlvRyYHJ0zFZvPJtnB4iT7qoQ5k9DqMTsYRJ6qDE=;
-	b=3N1rnK+4EV1cCYYiiwrTANs5SE4u1vVe6PZRiwiZ3XfmZ+BIxN+hPBB1UENp8GFuKH3a
-	 4WFCoN4GK0x8/ybXpX/ti4L3idcbPg2KtP1Kf8fqMBB3BdUboZq3oAFcof3V/Fkekx6Jo
-	 FRnhx8SYCAaV0zCWBb9Rm+NHp66F04lA5ALeSZ4disyrm/2T8EFfBHutCezB/A7NLG6Rm
-	 2HLwR0KpEFcQbtE7Cdyzap0twtPirDD2b4wNmgv+lg/nx1xJVgSh4BWfR8V9GmGzT5497
-	 E27Ow8mpUWx/oyijej9qEjWt7xOfAVumgkRoyLXVjihlA/S+1jfTrdmBQWjJqfSM+Wg==
+	bh=esrHGDkZ9pRdurdPj8xzgIcMzFjtLvHP7nxOvXqLSKg=;
+	b=15BOaH4R3SxqE/trWwZ01H7vaeN7xG9ztRYZb4n4bNQDBzJuRB1GlpNW4u5bA4jI9K9Q
+	 NmdWSqcGKTly3ff9mIfDkO36BKvmulNpRxXNJHWYWIE+s//qhhkwj0WarQ4TIG9j2jqNQ
+	 l13mN6T5NYV4S3WbxTXlhd2uxlcygNtrkOsGhdeMq7TUfR8WD9msNp9bDTJhncxwBK8kp
+	 zQmn9KI3kzZwplSp9ixMAJRa3m0iPvyk7uZlUbTdKNBeq5VUUEA/e1a2JJToe/ZUoijg8
+	 W1SHSJEHYLSTSEwUKjRjK+KDDL0cNnwKO5pGBEXjI2nguJbdrEdmM+oKD66tlTJhGpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iJQcOY2/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdOhZ1VU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6F3606A31D;
-	Wed, 16 Dec 2026 15:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D7606A320;
+	Wed, 16 Dec 2026 15:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iJQcOY2/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6EA1F0156C;
-	Wed, 16 Dec 2026 15:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdOhZ1VU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75751F01565;
+	Wed, 16 Dec 2026 15:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435737;
-	bh=i0+ZlvRyYHJ0zFZvPJtnB4iT7qoQ5k9DqMTsYRJ6qDE=;
+	s=korg; t=1797435740;
+	bh=esrHGDkZ9pRdurdPj8xzgIcMzFjtLvHP7nxOvXqLSKg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iJQcOY2/IQvVYX1BWcCf3rE76PRuOAltqt+xnyMOvZ59O2SoBTz+bGzQJKjBMjpbB
-	 mgnmJtlHMN1ZJ3ZcnVW/M7yY1ebOiU6PkQxdfHFs+SEEe3ud5qUeRjonwBi/9fNhsv
-	 NTyZa8uSkP3PO98kpmzjXEC78Y3Nfsi1iAsOUkBw=
+	b=XdOhZ1VUJaMJtN94+wWzI2q3gimJt27ilMqDEqt0IJbWzODmSz51sdk22eI1cxedl
+	 QR4Ipzu+DQc83rhPY/uS0Hi13gpniK/ioCfa+ngQewfHTc3mD1lSnk/rc9U7xjPBoO
+	 rHVUseWsNkDs2jV4xDRWUUy8RlzP+nzuX3uL54U8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mike Rapoport <rppt@kernel.org>,
-	Amir Hosseini <me@amir.fyi>,
-	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0806/1124] tcp: avoid table_perturb overflow on single node hosts
-Date: Wed, 16 Dec 2026 15:49:07 +0100
-Message-ID: <20261216145403.018467783@linuxfoundation.org>
+	"William A. Kennington III" <william@wkennington.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 7.3 0780/1124] tty: reset ldisc to N_TTY on reopen after hangup
+Date: Wed, 16 Dec 2026 15:48:41 +0100
+Message-ID: <20261216145402.349140341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,72 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Hosseini <me@amir.fyi>
+From: Johan Hovold <johan@kernel.org>
 
-commit e9d9699e23504269824e7dbb9272576ced3d3b64 upstream.
+commit 699fe2b4c55beea9c9a1e98cd429212eeee1fc36 upstream.
 
-Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
-allocate table_perturb"), table_perturb comes from
-alloc_large_system_hash(). On 64-bit hosts with more than one node with
-memory, hashdist is set and the table comes from vmalloc_huge().
-Everywhere else it needs one contiguous 256KB block.
+Line disciplines should not call into a TTY driver for a device that has
+been hung up as the underlying hardware may have been powered down or
+resources may have been freed.
 
-When that block isn't there, for example after many HugeTLB pages were
-reserved at boot, alloc_large_system_hash() retries with smaller sizes
-and ignores low_limit. The caller is never told. __inet_hash_connect()
-still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
-writes past the end of the table.
+Since commit 638b9648ab51 ("tty: Fix the ldisc hangup race") the line
+discipline is however reinitialised on hangup which means that ldiscs
+that register class devices on initialisation (e.g. N_SLIP) can call
+back into a TTY driver after hangup.
 
-I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
-to fail just this allocation. The table was halved to 32768 entries and
-the kernel crashed on the first connect().
+Commit 892d1fa7eaae ("tty: Destroy ldisc instance on hangup") later
+moved reinitialisation to open() but that still leaves a small window
+where an ldisc could call into the TTY driver before the device has been
+opened.
 
-Switch to kvmalloc_array(). If a contiguous block is free, the table
-comes from the linear map. If not, kvmalloc_array() falls back to
-vmalloc(). Either way the table keeps its full size.
+For hotpluggable devices, open() can also race with disconnect,
+reinitialise the ldisc and leave a class device registered indefinitely
+after the underlying device and its resources are gone.
 
-kvmalloc_array() was also proposed in 2022, but
-alloc_large_system_hash() was picked because it spread the table across
-NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
-large order pages from buddy allocator"). Now vmalloc() takes the whole
-table as one block from one node when it can, and only spreads the
-pages when there is no such block. That is the same case where
-kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
+Fix this by restoring the pre-2004 behaviour of always resetting the
+ldisc to N_TTY when a tty is reopened after hangup.
 
-Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+Note that console ldiscs are still reinitialised on hangup but consoles
+are special in that they are not shut down on hangup.
+
+Also note the line disciplines currently affected by this require
+CAP_NET_ADMIN.
+
+Fixes: 638b9648ab51 ("tty: Fix the ldisc hangup race")
+Reported-by: William A. Kennington III <william@wkennington.com>
+Link: https://lore.kernel.org/20261118145636.3534234-1-william@wkennington.com
 Cc: stable@vger.kernel.org
-Suggested-by: Mike Rapoport <rppt@kernel.org>
-Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Amir Hosseini <me@amir.fyi>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Link: https://patch.msgid.link/20261120112455.1353962-1-johan@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/inet_hashtables.c |   10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ drivers/tty/tty_io.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -1310,12 +1310,10 @@ void __init inet_hashinfo2_init(struct i
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -1323,7 +1323,7 @@ static int tty_reopen(struct tty_struct
+ 			return retval;
+ 
+ 		if (!tty->ldisc)
+-			retval = tty_ldisc_reinit(tty, tty->termios.c_line);
++			retval = tty_ldisc_reinit(tty, N_TTY);
+ 		tty_ldisc_unlock(tty);
  	}
  
- 	/* this one is used for source ports of outgoing connections */
--	table_perturb = alloc_large_system_hash("Table-perturb",
--						sizeof(*table_perturb),
--						INET_TABLE_PERTURB_SIZE,
--						0, 0, NULL, NULL,
--						INET_TABLE_PERTURB_SIZE,
--						INET_TABLE_PERTURB_SIZE);
-+	table_perturb = kvmalloc_array(INET_TABLE_PERTURB_SIZE,
-+				       sizeof(*table_perturb), GFP_KERNEL);
-+	if (!table_perturb)
-+		panic("TCP: failed to alloc table_perturb");
- }
- 
- int inet_ehash_locks_alloc(struct inet_hashinfo *hashinfo)
 
 
