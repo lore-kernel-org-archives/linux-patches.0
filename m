@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439239;
-	b=fzRrylV0sApb/jpeVzmXFJ2KAxAoNR/kG5W+E7wDLXreEugSIv+E/O1wTMPqB5pd/KNp
-	 TNzPKHO8fQ1XtqrF3UalpD+JVRBur5wYlFQc3oEiJXebiBXwUdixTkPIa0PLOCTDFVtQB
-	 uw1GqVE0Ow5m7dA/JC430t7XwgzT19itQRVbb6wFqo8RdFfWaBEfVqf0kHZqUw7eHCXtl
-	 niGU2F1QTZDjLe982uaKWrErbU8kBuo3kj0uKl3s6Pyl4+0hA4SFAkOVtfZaZRDyvRl6U
-	 X1VPd0YC8afeTnQRI8jJL695QDWtMMpf0nKfNfo+1cQkpEDo6k2nEZepcixc31JDkzw==
+	t=1797439242;
+	b=IlNOE6THOm5B+KYFoF5suD/zUZzFmiwwYy9oZRtPQuaKwJzJYxHRRsyY8MDq4i3iTrHy
+	 g8yIYtxCCKVMpY0f84R+NOXet4zMYcuM/HNEN2G99SZ/Tqq0pqZdPxozzoi85+MlgfBCZ
+	 3Oz1IgGZub2mRDIKUODZsxrap7fIh7nbfWty3rqmqBz2hqzBRE84kMGBu9UFTuRe32z75
+	 8zCx2dwvtFEgnQfg1j4taxi2BKrWOuaF52MQA76C6qv1ecM/klMMInjJc00vxhsqRaNO9
+	 pNQ+r/mJT6NQfwJXZAosw9dPfx1LI/Me/2yTAzfu2Emd6vBl75b2H1KaZWZluS84IuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ebHm6cRVBe5YY48kcixefNlSI52eVRdCbpHjQSMfUpM=;
-	b=akTgO9BLvk0Yv1l7oxndIFk7bYG5N4h3jDLdUFblO7EMfJUxcBlW8Lhbry3dX4G0Y8SH
-	 wP1YiyGPZjePfFsTEZDkquBBjngIu08z0DrpG2Znllhd8G5HwJYxfSeLx5UwnT4zBbn2i
-	 dmYLqRFJ8hwL8mae2qo0WJ6tr3UEX4tMGj9hhZaPFCUbkWy/qm+W2TP/4EWSEKU22ubDE
-	 fMznjI3f/rRuLpyUKWiO7/5L8bwXQeo+eaRXnpKQ10ZE/h6oHBcSHMUlCoyXVp7C1Y2Ol
-	 D8NC6HT4Tu193i51nnNT5/4OV9M9GIPZOKdVJFcYRD95Rfcre5+mSDqsFSEp10EeqUw==
+	bh=qHz0iOHMpgIMOAwNym0GiFRPPEd4DXQgNmjBFmYh/s0=;
+	b=cS5kiBw9qYTRoDYIvilNgqDtavO/c8Ta9W50co17PfV21BYjDKYP+9/ZIMFXXOS9jCYp
+	 Ac2cqwk6n9l3NFNir07x95syfy9OeEmh63P8P9Txn9guE7fIiqyyQFj71ArzbGUFNmsEt
+	 9JSG+cqRxIrM/ag+R19SlsKDRZ16oarBwt7bcagSQoXsTd/hzCBzUcIojtilgpoIHpR4G
+	 Pa8W7Hv0N6LtjANjooJ1ZsrPLMvLHuzcK42kjLsX4sMPc4AQYmgs3iP60cbxpYFwT1oAM
+	 E4pxa6U2qj+sKrEqLovH+u1BI3vcokPbVv43kFYgJ6jLJ2MT0qYvxPz1cgc/3WaTOng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIVTHlhk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qxiCMXT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B750606A320;
-	Wed, 16 Dec 2026 16:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC15606A322;
+	Wed, 16 Dec 2026 16:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kIVTHlhk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C69B1F0156B;
-	Wed, 16 Dec 2026 16:40:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qxiCMXT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603211F01566;
+	Wed, 16 Dec 2026 16:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439239;
-	bh=ebHm6cRVBe5YY48kcixefNlSI52eVRdCbpHjQSMfUpM=;
+	s=korg; t=1797439241;
+	bh=qHz0iOHMpgIMOAwNym0GiFRPPEd4DXQgNmjBFmYh/s0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kIVTHlhkFQ7xLYp/iwbyoNcZ8emJIjnAfQ4DP8gZIKX250H9uM2sIJFPxreBwTrEJ
-	 NrXRq5TmGtiTiP2gZydKFo1EJV8+15ZP1eQHW66MXgQBwGQ5RTuuF6M5hgnQ6OT2H/
-	 bVMBmW8tWmA52T3iTkTRAD95qriwH5Hy6MaA41CQ=
+	b=0qxiCMXTUlrtDZ+OR8uClHgMbX/Ssoo9J0mBRZ4bPmYEnXRXEl9DBbemBOQkcjVdU
+	 ZAjUmY2N89Rtylx0a2PJkWh3gySfd9SVk+GXc17x0cBtGZiDmMEyFO8eUVHgBLCDBr
+	 oEJHO20WcFGa8KRfVX2gEsLG/JWfMF9i1WxIFphA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Kyle Farrell <kaf@nwlink.com>,
 	stable <stable@kernel.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Subject: [PATCH 6.18 625/986] usb: gadget: f_tcm: put the overlapped commands request back on ep_cmd
-Date: Wed, 16 Dec 2026 15:48:04 +0100
-Message-ID: <20261216145343.882223889@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>
+Subject: [PATCH 6.18 626/986] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
+Date: Wed, 16 Dec 2026 15:48:05 +0100
+Message-ID: <20261216145343.908666241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,75 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Kyle Farrell <kaf@nwlink.com>
 
-commit 9c655fa88d2948929c34a94efffe9abf57813ff2 upstream.
+commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
 
-When usbg_cmd_work() confirms an overlapped command tag it returns the
-duplicate command's slot to the session tag pool and cancels the active
-command's transfer, but it never hands the duplicate's own request back to
-ep_cmd.  The two sanity exits just above it pass that request to
-usbg_submit_command(), and the status path gives the active command's
-request back once its response has been sent, so only this path drops one.
+When p_hs_bint or c_hs_bint is 0, the driver selects the largest
+bInterval from 4 down to 1 for which the required bandwidth fits the
+maximum packet size. The original implementation intends to keep
+bInterval at 1 when required bandwidth exceeds the single-packet maximum,
+but the search loop instead decrements bInterval to 0 in that case.
 
-The request is not leaked - it stays in fu->cmd[] until uasp_free_cmdreq()
-frees it - but it stops being posted, so the gadget can receive one COMMAND
-IU fewer for the rest of the alternate setting.  There are USBG_NUM_CMDS of
-them, and a host spends one by sending two COMMAND IUs with the same tag,
-so the command endpoint ends up with nothing posted and no command is
-received at all.  There is no memory error to catch here, so count the
-posted requests instead: on a dummy_hcd gadget in UAS mode the count falls
-by one per overlap and reaches 0 after 32, and the gadget then answers none
-of four following commands, while with this patch 33 overlaps leave the
-count at 33 and all four are answered.  Three fresh boots per arm.
+A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
+reports it and substitutes a default:
 
-Take the request pointer before the slot goes back to the pool, because
-from then on it can belong to a new command, and queue it after the abort
-so that nothing else in the path moves.  A queue that fails leaves the
-request in fu->cmd[] for uasp_free_cmdreq(), as at the other two sites that
-post to ep_cmd after setup.
+  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
 
-Fixes: 29ed17053872 ("usb: gadget: f_tcm: Check overlapped command")
+Stop the search at bInterval=1. Maintain existing clamping of
+wMaxPacketSize and warning about possible data loss when the required
+bandwidth cannot be accommodated.
+
+Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
+Signed-off-by: Kyle Farrell <kaf@nwlink.com>
 Cc: stable <stable@kernel.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261119140641.2768465-1-yhlee@isslab.korea.ac.kr
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_tcm.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/usb/gadget/function/f_uac2.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -1275,6 +1275,7 @@ skip:
- 		struct uas_stream *stream = NULL;
- 		struct hlist_node *tmp;
- 		struct usbg_cmd *active_cmd = NULL;
-+		struct usb_request *req;
- 
- 		se_sess = cmd->fu->tpg->tpg_nexus->tvn_se_sess;
- 
-@@ -1319,6 +1320,12 @@ skip:
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -728,11 +728,11 @@ static int set_ep_max_packet_size_bint(s
+ 			bint = opts_bint;
+ 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
+ 		} else {
+-			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
+-			for (bint = 4; bint > 0; --bint) {
++			/* select the largest bInterval that fits, or 1 if none fit */
++			for (bint = 4; ; --bint) {
+ 				max_size_bw = get_max_bw_for_bint(
+ 					uac2_opts, bint, 8000, is_playback);
+-				if (max_size_bw <= max_size_ep)
++				if (max_size_bw <= max_size_ep || bint == 1)
+ 					break;
+ 			}
  		}
- 
- 		/*
-+		 * Take the request before the slot goes back to the pool; it
-+		 * is queued on ep_cmd below.
-+		 */
-+		req = cmd->req;
-+
-+		/*
- 		 * The command isn't submitted to the target core, so we're safe
- 		 * to remove the bitmap index from the session tag pool.
- 		 */
-@@ -1333,6 +1340,8 @@ skip:
- 		active_cmd->tmr_rsp = RC_OVERLAPPED_TAG;
- 		usbg_aborted_task(&active_cmd->se_cmd);
- 
-+		usb_ep_queue(fu->ep_cmd, req, GFP_ATOMIC);
-+
- 		/* Send the response after the transfer is aborted. */
- 		return;
- 	}
 
 
