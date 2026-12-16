@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440025;
-	b=zEWaeucIcHB3qsmPW6yf0Tljfh7qO7oAB35I8GA7JXawd2SNlOv6vjOZPVAaAfcTm8pV
-	 ohbU4F4WnSTjQNwAbpk4qETr/qBjHu3Q/d2cmGot0wQhNcdcUWmD04k3Cm20Dth3dladB
-	 E8B/FrVtD6O0nf4BWXanMY+rNf+akyCCdgnvPTbr/Y5JNsbKwlbuUlwpE4E2GveI5owvX
-	 TcoYOAEwtSz+XZok5VvfT3dPtTmpHcLrMqnZhgYCjQ0d1/L5kwxZfN1lmjYedn4+1lYjh
-	 Gaa+eCTyjK5iircxTTe2XZ3ZXBcpwzJROwa0QLY+FsI98oWMMbugNcMR5Gp78o7iSxQ==
+	t=1797440028;
+	b=xs/yw/S4EDDNuPI1bGPw/36F8jaLPt68mn5ycDZAxJ0EhXrGC5It6uDdH3Hw6LPClb1v
+	 VKzAg/cMDkCVbDVh8COhBdXR6cB1OIe2X6fGUK2TxdHBN/D/EwyyQZ48Btycsk34cYM8X
+	 +D8EJHx2tzUFiIrzQ6NX2di1godKmM2bgzEcFKPO1rVxW2KUgGbIT9YJ4zTuaxfRgId0b
+	 tz6zp54Cp8jAyoAW7NbQcQqsFVJsihqTDBuGZTAFMGLUyfWDpfcK8B5wXtRWPp+O/pUrE
+	 tiOXU5xZ4Z7tZPqHTb9lhJcX83HCLPuVqht4cvk0qjgAKE8NwcyZe8e2V6Ne1zHq2JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440028;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6DloaxinKK5tJyBNZnRAtL9HdodFQUA4yJL6tkTY25I=;
-	b=01cIOZj+tJ1elKWmXcJXVwJqhxTH6Vk7xfh9OaNwnEcDgwoQodDDXVppRlITyBc7VKNF
-	 lpcGyFg4UWB5LN/3t2KZA7VFG1VjdMkZAVPDZle5YmeYPzQBt9fcHs7y5Fq1NMCIPw4kq
-	 Zfnv2Iz8tUNlfFPWhYTfmjgIW2GMFCgG3IiLvLcymln0LRs5yiMmN8pyQLHGpmQHMA16J
-	 XjK9n3GKqyQ22ATOiWIlcCNQXULsV0MQI35Ge7joKp1vGOmQAYJJYAa3xuYn6S1PJ8HPs
-	 uNfN1UoQQLfZmPsWWyOSvmtyh+eYP4+7gMuy1a+URgwufvQVy3by1bMDbUm3RehMnRw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rRq/J1qUT+lhkTpDtFZfEtaW61LEaicJpqEVe/VYqZ8=;
+	b=nDMJIDRETmCBv89VxU5ycsEyWNO/0ZizZVoNXpy7rNSzpK2svw2cCS5x7xFXHGJXpYUl
+	 ih45aVSkv+5CM8ZlgFVuUMqHSJD4T5RkYadI5rr1XUDFCxXLtGipAkYF/OzTJGnp2UiZe
+	 GJw1GdTw7uGtYm65ARDLkz6iNmA/OMR3OHW/iKo+slz2XG93kDOnPrSdSMhYu3AlgCai/
+	 Fi/BwzWqc99GExZvKCxMJUNk5XHmXDWZoeTmsit7HWxbXbxSjvNMZPrvanj4C/ZNce3wb
+	 BYTs+Ah4bzHD3HW9wmt40+JfBZGMkQs6Nl0B4m9+rmMRV9w2hyC0KhMaJVzjm9FdSnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iL1JuIEE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDZWbCUg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52B4606A320;
-	Wed, 16 Dec 2026 16:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92467606A31D;
+	Wed, 16 Dec 2026 16:53:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iL1JuIEE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A6B91F01568;
-	Wed, 16 Dec 2026 16:53:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDZWbCUg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4FAE1F01568;
+	Wed, 16 Dec 2026 16:53:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440025;
-	bh=6DloaxinKK5tJyBNZnRAtL9HdodFQUA4yJL6tkTY25I=;
+	s=korg; t=1797440028;
+	bh=rRq/J1qUT+lhkTpDtFZfEtaW61LEaicJpqEVe/VYqZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iL1JuIEEAkDJJngTikyUWWFWflzYa1rqOEIfpdGdh35p7/360t8ABqt6hol9uHeuH
-	 zBimGmUD2zLq+VyR4eBOtc9ydAyFaOMwsB2mqeSIobuiZ0+ndBlXkPFp1IUDDW/6Wo
-	 c0NbQPbpWrZhEiSLdLmauunfvt3OJK4xG0VL9wyw=
+	b=FDZWbCUg7rB5K0CoiqVbZoIzE+MDcLLmhQz/rwaH/kIG7aIq3Z5qJoWxAi8YHeRBp
+	 s+V4VCUhD60vmORqBaMrL9DkHYgT6NuH3hZYXgKTJ0kBibYRwVWyK115w1RY1LIlo9
+	 Uk5YzN2CgknPHEMqu0wkSEgeVbo5waZO8BCAXffc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 906/986] dma-buf/dma-fence: Prevent misordering for error checks
-Date: Wed, 16 Dec 2026 15:52:45 +0100
-Message-ID: <20261216145350.686480974@linuxfoundation.org>
+Subject: [PATCH 6.18 907/986] tee: shm: sync DMA memory for the device before it is lent
+Date: Wed, 16 Dec 2026 15:52:46 +0100
+Message-ID: <20261216145350.709674902@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -62,161 +63,55 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-[ Upstream commit 878c885830ef004a32e8974c4d1ae14e2ea30c5a ]
+[ Upstream commit 6a03553ffeb58e618b8938b11f59b8c8729f278c ]
 
-Many users of dma_fence do things like:
+tee_shm_alloc_dma_mem() returns dma_alloc_pages() memory without the
+dma_sync_single_for_device() that the DMA API requires before a device
+uses it. dma_alloc_pages() zeroes the pages through the cacheable
+linear map, so the zeroes can still be dirty in the cache when the
+optee protected memory pool lends the pages and a Secure Data Path TA
+writes them through its secure mapping. A later eviction of those
+lines overwrites the TA's data.
 
-// Thread A
-dma_fence_set_error(f, -EINVAL);
-dma_fence_signal(f); // <- test_and_set_bit() orders against the above.
+On an Eliza EVK with OP-TEE as the FF-A SPMC, a TA decrypts into a
+protected buffer, a read of all RAM through /proc/kcore evicts the
+lines, and the TA's digest of the buffer no longer matches:
 
-// Thread B
-if (dma_fence_is_signaled(f)) // <- Does test_bit(), no ordering.
-	pr_info("err: %i\n", f->error); // <- Can be loaded first.
+  frame 0: 0e534d8c..., reference d98ddba1...
 
-There is no memory ordering between reading of the signaled-bit and
-reading of the error code. This can result in outdated, wrong error
-codes being evaluated by the user. That's a significant bug when we
-consider that fences' purpose is to propagate the state of jobs running
-on hardware.
+Sync the allocation for the device before returning it.
 
-dma_fence_get_status() does take the fence lock, presumably to ensure
-ordering, but it is broken, too, because the read misordering can simply
-happen within the critical section.
-
-It's not entirely clear since when this bug exists, but at least since
-dma_fence_get_status() was added, which is why its birth commit is
-marked as the Fixes commit here.
-
-Ensure ordering for everyone evaluating the error code centrally by
-using test_bit_acquire() in dma_fence_test_signaled_flag().
-
+Fixes: ab09dd6d9201 ("tee: add tee_shm_alloc_dma_mem()")
 Cc: stable@vger.kernel.org
-Fixes: d6c99f4bf093 ("dma-fence: Wrap querying the fence->status")
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261120111615.2940647-2-phasta@kernel.org
-[ sashal: replaced ten test_bit() calls directly with test_bit_acquire() because dma_fence_test_signaled_flag() is absent ]
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+[ sashal: Adjusted context to retain kzalloc() instead of kzalloc_obj(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/dma-buf/dma-fence.c |   16 ++++++++--------
- include/linux/dma-fence.h   |    8 ++++++--
- 2 files changed, 14 insertions(+), 10 deletions(-)
+ drivers/tee/tee_shm.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/dma-buf/dma-fence.c
-+++ b/drivers/dma-buf/dma-fence.c
-@@ -554,7 +554,7 @@ void dma_fence_release(struct kref *kref
- 	trace_dma_fence_destroy(fence);
+--- a/drivers/tee/tee_shm.c
++++ b/drivers/tee/tee_shm.c
+@@ -297,6 +297,9 @@ struct tee_shm *tee_shm_alloc_dma_mem(st
+ 	if (!page)
+ 		goto err_put_teedev;
  
- 	if (!list_empty(&fence->cb_list) &&
--	    !test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
-+	    !test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
- 		const char __rcu *timeline;
- 		const char __rcu *driver;
- 		unsigned long flags;
-@@ -611,7 +611,7 @@ static bool __dma_fence_enable_signaling
- 	was_set = test_and_set_bit(DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT,
- 				   &fence->flags);
- 
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return false;
- 
- 	if (!was_set && fence->ops->enable_signaling) {
-@@ -675,7 +675,7 @@ int dma_fence_add_callback(struct dma_fe
- 	if (WARN_ON(!fence || !func))
- 		return -EINVAL;
- 
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
- 		INIT_LIST_HEAD(&cb->node);
- 		return -ENOENT;
- 	}
-@@ -792,7 +792,7 @@ dma_fence_default_wait(struct dma_fence
- 
- 	spin_lock_irqsave(fence->lock, flags);
- 
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		goto out;
- 
- 	if (intr && signal_pending(current)) {
-@@ -809,7 +809,7 @@ dma_fence_default_wait(struct dma_fence
- 	cb.task = current;
- 	list_add(&cb.base.node, &fence->cb_list);
- 
--	while (!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
-+	while (!test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
- 		if (intr)
- 			__set_current_state(TASK_INTERRUPTIBLE);
- 		else
-@@ -841,7 +841,7 @@ dma_fence_test_signaled_any(struct dma_f
- 
- 	for (i = 0; i < count; ++i) {
- 		struct dma_fence *fence = fences[i];
--		if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
-+		if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
- 			if (idx)
- 				*idx = i;
- 			return true;
-@@ -1117,7 +1117,7 @@ const char __rcu *dma_fence_driver_name(
- 	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
- 			 "RCU protection is required for safe access to returned string");
- 
--	if (!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return fence->ops->get_driver_name(fence);
- 	else
- 		return "detached-driver";
-@@ -1149,7 +1149,7 @@ const char __rcu *dma_fence_timeline_nam
- 	RCU_LOCKDEP_WARN(!rcu_read_lock_held(),
- 			 "RCU protection is required for safe access to returned string");
- 
--	if (!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return fence->ops->get_timeline_name(fence);
- 	else
- 		return "signaled-timeline";
---- a/include/linux/dma-fence.h
-+++ b/include/linux/dma-fence.h
-@@ -48,6 +48,10 @@ struct seq_file;
-  * atomic ops (bit_*), so taking the spinlock will not be needed most
-  * of the time.
-  *
-+ * Use test_bit_acquire() to check DMA_FENCE_FLAG_SIGNALED_BIT before
-+ * reading @error. This pairs with test_and_set_bit() in
-+ * dma_fence_signal_timestamp_locked().
-+ *
-  * DMA_FENCE_FLAG_SIGNALED_BIT - fence is already signaled
-  * DMA_FENCE_FLAG_TIMESTAMP_BIT - timestamp recorded for fence signaling
-  * DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT - enable_signaling might have been called
-@@ -418,7 +422,7 @@ const char __rcu *dma_fence_timeline_nam
- static inline bool
- dma_fence_is_signaled_locked(struct dma_fence *fence)
- {
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return true;
- 
- 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
-@@ -448,7 +452,7 @@ dma_fence_is_signaled_locked(struct dma_
- static inline bool
- dma_fence_is_signaled(struct dma_fence *fence)
- {
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return true;
- 
- 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
++	dma_sync_single_for_device(&teedev->dev, dma_addr,
++				   page_count * PAGE_SIZE, DMA_BIDIRECTIONAL);
++
+ 	dma_mem = kzalloc(sizeof(*dma_mem), GFP_KERNEL);
+ 	if (!dma_mem)
+ 		goto err_free_pages;
 
 
