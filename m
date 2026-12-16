@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434653;
-	b=LUDj8dkII3YSufL11P+sU+o8Z8Iv+tLqhfoYAW5Ta/1u+U5HG4am+iszZ+LC73yRgj6W
-	 iHAd2ofGJcSrB0V4nEHA/JOg3apCG8MvzJYo7ViZq8tcxqZb5aXuKm/TztNVOONP+JiqN
-	 D1rUapaiINwxn5WL/+ZfFKgjZxpEU11ThtlSy2U+F2SwkxzdFlNwl5HhwP1LP6wSln9cv
-	 cnZzlbne2kKFqhqsia6e93xjStZWWVYgAU/ld1LCEl3RlME+JgPFqR3S/TzbbS/+YabRZ
-	 dexxrxOmFuVR5B37g+vLODwf3AIfonSQNrs5oIUxasFq4SU08DmWeT3ZYYqeXvZs1aQ==
+	t=1797434656;
+	b=Q+bPmPZiv8GzhC6fKi8IXAyDn2pL2Xcp998kGsQq0sOK70YmyQT31TaHyWkPb0IotTzW
+	 1zmS36upndYsc8Iw6z1En2lpNsGuWVjAx7A8NSxfeYHZ7lO39DvPPXM97ItzQNMOAY/rR
+	 pWEVKynYiW1qkz1upIPOc67cC3728RxuRxBeWL9tmB+CTkQavgh4VJnwOQXHMyjIc+/ch
+	 t6DGPKmJqMeZvimCXGM8tHk31QtlvwbykJ9TBuV5IyaMDd8ToYeCoG5EROkpfo/rzJZQh
+	 8R6wMk6ddKggbObgMU75aBMQ1wDGU+tdiYQnxnZmFgLcVJR7buqvhkYEcv4CzaGdf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434656;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qY34Inqh0DkjBiLjxEnUDPM4+cGYicr0KsQAt8h7pgU=;
-	b=zeN70zHmaFM7UEHOHD/OIj3wa0ed7FUAbto9e43QOLs2XqgQDNpg4Q4Qnx9sHziQYcXH
-	 3HkmfN9ImvBovyKFKJ/tp04/ikwuL0rn9oMCWPnKQa0F7FR8xdhthHFu5GDpr/1CmMGvL
-	 /uCXnESP92v1N9y8uVmRBXCySdHeN5yLe1potEk0lsT0GJt3t0tJBPq3iNlqUgHh3BW20
-	 yGJq4/ey+tSV8hYfsNzcGqXGogNDXdbQKV/u8n5ZnAyxXRiDZybar0cC9p7+mdelKtS8Z
-	 Stes5jJOZJUenlw9UYNsEKVwqp4T3AskG+Kr1HkL3IctGX7AJkVetqJOjJCPnpK9r5g==
+	bh=HBwrdgXUCayfRGojySzTvZJQfxa7HgDzSvSozN+WFP4=;
+	b=4j+vpeV4sJa7tixJtrRzSAItLROF+QlS8LZhC9ME3uOKjKSouKUbcQkR9YmfFVuctyxc
+	 HrZhYh8u0y+IiGA2Vb6MJYNJhgIkJ8c+bw+EB8MMDJJGA8rrRn4mYqQjZDZeXBoHKkiuw
+	 6eDAuI+7dTf3yQi3XrUtVSWQ6QD/DoiwFM+2ELRiu+eNUq5bZTIa9GBe+w6mqxdK12nQo
+	 BYoXOkdrW0Y7N4Pptknr9A/TYtgXgq9YC7K8BCi3gDa5hfLw4j4lUa1e5SD256WedMpNB
+	 ad/05cD0hN8Bk8GJx8pf+z9D/UVz9+hQ70Tci5DtD9Ok4StDj9HhVmyVgSpFsGnusTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuB9CEb4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSeoynMB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC91F606A31D;
-	Wed, 16 Dec 2026 15:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD30606A31D;
+	Wed, 16 Dec 2026 15:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuB9CEb4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBDF91F00936;
-	Wed, 16 Dec 2026 15:24:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSeoynMB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC5EB1F00936;
+	Wed, 16 Dec 2026 15:24:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434653;
-	bh=qY34Inqh0DkjBiLjxEnUDPM4+cGYicr0KsQAt8h7pgU=;
+	s=korg; t=1797434656;
+	bh=HBwrdgXUCayfRGojySzTvZJQfxa7HgDzSvSozN+WFP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zuB9CEb4+gUVaXnr1DykeRvFA02S9YwFxpCgkQRN1cZ1hzhhVWl/BSk6tJ8z8DR6K
-	 fAH1u/nT3JnsCQYYfMr1PLmCYAIPLGD5JgTK8rQS1ySvNPht+go77XnzL35V/joduT
-	 wwLepBTGj+jiSqV/+jB2oTaCv9DsaycyWXIzWCx4=
+	b=BSeoynMBzbp2jkjxaf7TyBH8UCweP7Jbcyq/guHSQiVcTCHa2jCrmzVWqJyaJ+VVM
+	 sWm7Iwq+hUBGwIMmMfkcYobyatZqmdn96NoJCTqc2y5R896hcgQRRKv5YBN/elFPqX
+	 HVMlBheCBnq1uNuKBHYqCYA4VN0NtxbkpbBRsHPY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matthias Goergens <matthias.goergens@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0422/1124] ext4: drop extra ea_inode ref in cached-block reuse path
-Date: Wed, 16 Dec 2026 15:42:43 +0100
-Message-ID: <20261216145352.972091675@linuxfoundation.org>
+	lty <781735889@qq.com>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0423/1124] ext4: propagate errors from fast commit bitmap rebuild
+Date: Wed, 16 Dec 2026 15:42:44 +0100
+Message-ID: <20261216145353.001724293@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,81 +68,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthias Goergens <matthias.goergens@gmail.com>
+From: lty <781735889@qq.com>
 
-commit 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc upstream.
+commit 2c1c8c412bb801c12cd6931ff626e64c45ec9c15 upstream.
 
-ext4_xattr_block_set() takes a reference on the ea_inode via
-ext4_xattr_inode_lookup_create() before it builds the new xattr block.
-The new-block path drops that reference once
-ext4_xattr_inode_inc_ref_all() has counted every entry in the block.
-When a separately built block is discarded in favour of an identical
-cached block, the cached block already counts its entries and the
-lookup reference is left unbalanced.
+ext4_fc_set_bitmaps_and_counters() rebuilds block bitmaps for modified
+inodes during fast-commit replay. When ext4_map_blocks() fails, the helper
+stops scanning but previously returned success. Errors from
+ext4_find_extent() were also discarded, so replay continued after an
+incomplete bitmap rebuild.
 
-Each affected reuse leaks one on-disk reference, and the ea_inode and
-its data blocks stay allocated after the last xattr referring to them
-is gone.  Setting the same xattr on two files is enough when the value
-needs an EA inode and the entry does not fit in the inode body: the
-second set reuses the first file's block and leaves the ea_inode at
-refcount 2, and removing the xattr from both files leaves it at 1.
+Return errors from the helper and propagate them through both replay call
+sites so journal recovery aborts when bitmap reconstruction fails.
 
-Drop the reference when the entry was not written into the old block in
-place.  new_bh != bs->bh is not the right test: the in-place path can
-reach 'inserted' and match a different cached block, and there the
-reference belongs to the old block and ext4_xattr_release_block() drops
-it, so dropping it here too would under-count.  Conversely, new_bh ==
-bs->bh with a cloned s->base (re-setting an unchanged external value on
-a shared block) leaks the reference as well, so the check follows both
-branches.
+Testing: With CONFIG_EXT4_DEBUG, QEMU fast-commit replay was run using a
+temporary fault injection that forced -EIO in the bitmap rebuild mapping
+call. The unmodified kernel reported recovery complete and mounted the
+filesystem; the patched kernel reported journal recovery failure and mount
+returned EIO. Built fs/ext4/fast_commit.o and a complete x86 bzImage.
 
-If the decrement fails the filesystem is already broken: report the
-error and return it without rolling back, putting and clearing ea_inode
-first so that cleanup does not retry the decrement.  The reused block
-keeps its incremented refcount and its block quota charge; e2fsck
-corrects the refcount.
-
-Found by the Sashiko AI review bot while reviewing commit 54b6bd40898d
-("ext4: stop retrying saturated xattr cache entries"):
-https://sashiko.dev/#/patchset/20260802065941.1726052-1-matthias.goergens@gmail.com?part=1
-
-Fixes: 0a46ef234756 ("ext4: do not create EA inode under buffer lock")
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260916071046.2182813-1-matthias.goergens@gmail.com
+Signed-off-by: lty <781735889@qq.com>
+Link: https://patch.msgid.link/tencent_B320F7091730E06C02BAB57D87B0CE363107@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/xattr.c |   18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ fs/ext4/fast_commit.c |   26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -2125,6 +2125,24 @@ inserted:
- 			mb_cache_entry_touch(ea_block_cache, ce);
- 			mb_cache_entry_put(ea_block_cache, ce);
- 			ce = NULL;
-+			if (ea_inode && !(bs->bh && s->base == bs->bh->b_data)) {
-+				/*
-+				 * The cached block already owns its EA inode
-+				 * references.  For an in-place update the lookup
-+				 * reference belongs to the old block and is
-+				 * dropped when that block is released.
-+				 */
-+				error = ext4_xattr_inode_dec_ref(handle,
-+								 ea_inode);
-+				if (error) {
-+					EXT4_ERROR_INODE(inode,
-+							 "dec ref error=%d",
-+							 error);
-+					ext4_put_ea_inode(ea_inode);
-+					ea_inode = NULL;
-+					goto cleanup;
-+				}
-+			}
- 		} else if (bs->bh && s->base == bs->bh->b_data) {
- 			/* We were modifying this block in-place. */
- 			ea_bdebug(bs->bh, "keeping this block");
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2314,13 +2314,13 @@ out:
+ 	return ret;
+ }
+ 
+-static void ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
++static int ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
+ {
+ 	struct ext4_fc_replay_state *state;
+ 	struct inode *inode;
+ 	struct ext4_ext_path *path = NULL;
+ 	struct ext4_map_blocks map;
+-	int i, ret, j;
++	int i, ret = 0, j;
+ 	ext4_lblk_t cur, end;
+ 
+ 	state = &EXT4_SB(sb)->s_fc_replay_state;
+@@ -2348,13 +2348,14 @@ static void ext4_fc_set_bitmaps_and_coun
+ 
+ 			if (ret > 0) {
+ 				path = ext4_find_extent(inode, map.m_lblk, path, 0);
+-				if (!IS_ERR(path)) {
+-					for (j = 0; j < path->p_depth; j++)
+-						ext4_mb_mark_bb(inode->i_sb,
+-							path[j].p_block, 1, true);
+-				} else {
++				if (IS_ERR(path)) {
++					ret = PTR_ERR(path);
+ 					path = NULL;
++					break;
+ 				}
++				for (j = 0; j < path->p_depth; j++)
++					ext4_mb_mark_bb(inode->i_sb,
++							path[j].p_block, 1, true);
+ 				cur += ret;
+ 				ext4_mb_mark_bb(inode->i_sb, map.m_pblk,
+ 							map.m_len, true);
+@@ -2363,9 +2364,14 @@ static void ext4_fc_set_bitmaps_and_coun
+ 			}
+ 		}
+ 		iput(inode);
++		if (ret < 0)
++			goto out;
+ 	}
+ 
++	ret = 0;
++out:
+ 	ext4_free_ext_path(path);
++	return ret;
+ }
+ 
+ /*
+@@ -2600,8 +2606,7 @@ static int ext4_fc_replay(journal_t *jou
+ 	}
+ 	if (!sbi->s_fc_replay_state.fc_replay_num_tags) {
+ 		ext4_debug("Replay stops\n");
+-		ext4_fc_set_bitmaps_and_counters(sb);
+-		return 0;
++		return ext4_fc_set_bitmaps_and_counters(sb);
+ 	}
+ 
+ #ifdef CONFIG_EXT4_DEBUG
+@@ -2620,8 +2625,7 @@ static int ext4_fc_replay(journal_t *jou
+ 		val = cur + EXT4_FC_TAG_BASE_LEN;
+ 
+ 		if (state->fc_replay_num_tags == 0) {
+-			ret = JBD2_FC_REPLAY_STOP;
+-			ext4_fc_set_bitmaps_and_counters(sb);
++			ret = ext4_fc_set_bitmaps_and_counters(sb);
+ 			break;
+ 		}
+ 
 
 
