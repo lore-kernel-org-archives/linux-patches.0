@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441185;
-	b=yOsQTS4h97qJ4IXR/YVBCrn1PnliyQGlU9s7gaMULMElv//jIAhj9DhrKbZify85cbuB
-	 1uHzt1blHKkPj1AS5u5s5G7gMWwQGKxzei/Lz6O+HMA/V50xkQKhihhijcFZ17d4iIoQ/
-	 pJ+Nk1jur1CEQfCgoFqaCZBBVQU0gYgYtsgGBZIeROW+nYYZhukuc1MsmxdvbHNJh9BMK
-	 Jqs3OGv/a7prZLy9/SfhJGYd1BhUKL0SMse0MV3LiuwekA49gK0vHiU8PLntEYgAIMN57
-	 6cjdVXBkhMVbygNi3ghHpc3H2fggkuIKlLvjOAxGgMC9P/BnWRElywQOAW5PxMVCvbQ==
+	t=1797441188;
+	b=KtNNOgurh2JXdJgVFLceKmLALorS6/H0q9Xn5odwOc+r2VU7j8Pavf++YBu6JAPjEstm
+	 7/dnq7Q8KJbTMjs/Z7O08eCxecSn+i9xCIaTaVl7avpfs3ODVtZUZoMqJ71J2V23dgfwu
+	 IifjP4QKgds/WPvzWlsSy/X4Ae8T2C4+EcR6oiz3S/sCqXlZ+6hbp6J0MDcjFOquvZfxX
+	 KtSv1EDXQyXmfAXubj3He8wTeCGEheEV5/+uKDI6V6zeqH9cSAhiEuP0/DbmYLWU5AqJz
+	 7WxqMguOQTjIgY4j1UgdUgMLyWWYNAtOmaCesI/gvOIYmqyQB4jO0IuOMKgR07YA8mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6onlutUxx5ZXX8rDsr37zDx5pDSgrDRW7NQqQH+aHM4=;
-	b=cOCnibVEo/4jNItgF0bDYOOSCPMVhIFJAJPkGJi84u5hjr07qUJjbTjkluCC5KH1YuUy
-	 S9ewEXnYQtK6JQQQVlUqksrekPfVWsuf/L1uhOQjZa1YAQnsoSFDwI7H+SsULInAIJXcR
-	 S37WnmF/c/HQlJOqIIsXOCfwUYZJMT+eCDSs2kofVyxHfgKrUzsbdpX7jy4QKnATsg2AD
-	 oQfE0orOo7fK241elVJ3M65dD6GO8nFjs3N73MyduyJZ+7vA2N7Dc/e4HgFRV+aqqy9gX
-	 S2Qj/ZUClzOd00cIlg7PT/MTDIAM4Ne2xhuc49WICj2RY7NT8GDTOss8hQvB6nghNvg==
+	bh=q0NZmeoOgqfTb3IbIf8h7V+g0HXWRVoDUiyXmNUSL8Q=;
+	b=ORfSQvcOHGJseWMCMbLtzFUUOW+SgQcdJOmfsosCadtVddwhYWtQrFju8uTX3Nl9iSuX
+	 73bF//9dU0tNevfwvPwv61Ld+TVFEVmX3SH8lkYKZm0Hbf3NEHtR5vg0YC0N/DKmHhfjB
+	 ZwC3stAi4dXeHrZkIBcn1bm0vNvrZXaG+zsTt6MkDehGNZ+77gnAEhpBTGUPnXaT5tWfu
+	 yo5Lmefk/9oQ+10mSwA14olFFNjfKRL8R9MLm2rqRxMmqfyhAIkq6GSOSUuzUVFvCC09p
+	 jjQ0ek+YbneJdl/QgyhELLVGJuMZNmQpHx6foF2F4wmawLrJSEysURMb4tq63MUvQGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZI+YlBw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IL/uuTte";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D18606A320;
-	Wed, 16 Dec 2026 17:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ACB1606A321;
+	Wed, 16 Dec 2026 17:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xZI+YlBw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3D451F01562;
-	Wed, 16 Dec 2026 17:13:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IL/uuTte
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B86131F01562;
+	Wed, 16 Dec 2026 17:13:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441185;
-	bh=6onlutUxx5ZXX8rDsr37zDx5pDSgrDRW7NQqQH+aHM4=;
+	s=korg; t=1797441188;
+	bh=q0NZmeoOgqfTb3IbIf8h7V+g0HXWRVoDUiyXmNUSL8Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xZI+YlBw4KoxtuA0mbpq8w+LoergvezpnI3Y7rExFdhL8abO0ZJnihsQVWbtBEMvq
-	 30DdjZmz+4QbMISkKSchpz9n3mZaueaaL3xDPE3hUA3DPLxOwkqewRt1OW94LY4Qv5
-	 gJUasvatsybSK4M77ej4/AoepoZMCGH7Y7C/BKAE=
+	b=IL/uuTte5eQalEQrdqtgHdhlwOYgWEogZUBAN2chgl+FjqXW+UVoDePYRLivXxQWW
+	 3xP47Wqn3zv35sxBBf3OrhRH72ioi2q1+M2nkAxlbwd0ksR3udraOsfeRaiwcCJ8h+
+	 HffUMlTxolZ8zQT+Q8jKHfswU9qG5t8w7jpK74QE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	guolingxing <guolingxing@tju.edu.cn>,
 	Jan Kara <jack@suse.cz>,
-	Daejun Park <daejun7.park@samsung.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.12 333/747] ext4: dont cache unzeroed blocks as written after a failed zeroout
-Date: Wed, 16 Dec 2026 15:46:43 +0100
-Message-ID: <20261216145314.968355234@linuxfoundation.org>
+Subject: [PATCH 6.12 334/747] ext4: record writeback error when discarding pages on failed delalloc
+Date: Wed, 16 Dec 2026 15:46:44 +0100
+Message-ID: <20261216145314.993338294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,67 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 79906e00636e7e7831489e9c6a53dad1ec7a3399 upstream.
+commit 8eb922c5c4672aa872d1459d74ce5d6fa8846031 upstream.
 
-ext4_ext_convert_to_initialized() may zero out the blocks before and
-after the range being written and convert them to written together with
-it, instead of splitting them off the unwritten extent. If
-ext4_ext_zeroout() fails for one side, it falls back to splitting the
-extent, so the blocks on that side stay unwritten in the extent tree.
-But zero_ex1 or zero_ex2 keeps its length, and ext4_zeroout_es() still
-inserts those blocks into the extent status tree as written.
+When mpage_map_and_submit_extent() gives up on a failed block mapping,
+it sets give_up_on_write so that mpage_release_unused_pages() discards
+the remaining dirty folios. However, the error is not recorded in the
+mapping's writeback error state.
 
-Until that entry goes away, a read of those blocks returns whatever was
-on the disk before the extent was allocated. A write to them is mapped
-from the cache and goes in place without converting the extent, so its
-data would read back as zeroes once the entry is dropped. To reproduce
-on 4 KiB blocks with -o nodelalloc: fallocate 32 KiB, map the last seven
-blocks of that extent to dm-error, write the first block, restore the
-mapping and read the second block. It returns the old disk contents
-instead of zeroes.
+If this happens during background writeback, a later fsync() may
+report success even though the dirty data was discarded and never
+written. Returning the error from ext4_writepages() is not sufficient
+to notify a later fsync(). In addition, ext4_do_writepages() may clear
+-ENOSPC when committing the journal and retrying, even after the
+affected dirty folios have been discarded.
 
-Clear the length of an extent that could not be zeroed out, so that
-ext4_zeroout_es() skips it, as the comment at the out label intends.
+Call mapping_set_error() when deciding to give up on the write,
+before the dirty folios are invalidated, so that fsync() can report
+the writeback failure through the mapping's error state.
 
-Fixes: 308c57ccf431 ("ext4: if zeroout fails fall back to splitting the extent node")
+The give_up_on_write flag also persists across writeback loop
+iterations. After a fatal -ENOSPC failure sets it, ext4_do_writepages()
+may commit the journal and retry without clearing the flag. If a
+subsequent iteration encounters a transient error and leaves dirty
+folios pending, mpage_release_unused_pages() invalidates them instead
+of preserving them for retry. Initialize give_up_on_write inside the
+loop so that only a fatal failure in the current iteration causes
+the remaining dirty folios to be discarded.
+
+Fixes: c4a0c46ec92c ("ext4: invalidate pages if delalloc block allocation fails.")
+Fixes: cb530541182b ("ext4: fix up error handling for mpage_map_and_submit_extent()")
 Cc: stable@vger.kernel.org
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Link: https://patch.msgid.link/20261008-ext4-fc-zeroout-v2-1-55cab1e24fa3@samsung.com
+Link: https://patch.msgid.link/20261016110311.71391-1-guolingxing@tju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/extents.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/ext4/inode.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -3684,8 +3684,10 @@ ext4_ext_convert_to_initialized(handle_t
- 				ext4_ext_pblock(ex) + split_map.m_lblk +
- 				split_map.m_len - ee_block);
- 			err = ext4_ext_zeroout(inode, &zero_ex1);
--			if (err)
-+			if (err) {
-+				zero_ex1.ee_len = 0;
- 				goto fallback;
-+			}
- 			split_map.m_len = *allocated;
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -2307,6 +2307,12 @@ static int mpage_map_and_submit_extent(h
+ 				ext4_print_free_blocks(inode);
+ 		invalidate_dirty_pages:
+ 			*give_up_on_write = true;
++			/*
++			 * Record the error so that a subsequent fsync()
++			 * / errseq check can observe the data loss that
++			 * discarding these dirty pages implies.
++			 */
++			mapping_set_error(inode->i_mapping, err);
+ 			return err;
  		}
- 		if (split_map.m_lblk - ee_block + split_map.m_len <
-@@ -3698,8 +3700,10 @@ ext4_ext_convert_to_initialized(handle_t
- 				ext4_ext_store_pblock(&zero_ex2,
- 						      ext4_ext_pblock(ex));
- 				err = ext4_ext_zeroout(inode, &zero_ex2);
--				if (err)
-+				if (err) {
-+					zero_ex2.ee_len = 0;
- 					goto fallback;
-+				}
- 			}
+ 		progress = 1;
+@@ -2596,7 +2602,6 @@ static int ext4_do_writepages(struct mpa
+ 	int needed_blocks, rsv_blocks = 0, ret = 0;
+ 	struct ext4_sb_info *sbi = EXT4_SB(mapping->host->i_sb);
+ 	struct blk_plug plug;
+-	bool give_up_on_write = false;
  
- 			split_map.m_len += split_map.m_lblk - ee_block;
+ 	trace_ext4_writepages(inode, wbc);
+ 
+@@ -2715,6 +2720,8 @@ retry:
+ 		goto unplug;
+ 
+ 	while (!mpd->scanned_until_end && wbc->nr_to_write > 0) {
++		bool give_up_on_write = false;
++
+ 		/* For each extent of pages we use new io_end */
+ 		mpd->io_submit.io_end = ext4_init_io_end(inode, GFP_KERNEL);
+ 		if (!mpd->io_submit.io_end) {
 
 
