@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439457;
-	b=tv0RiMkBlHwwCa/ITx3TtlwzfyNIden2HOWdjyMd3seE9RHlBbHqmzStjim8BR2R00FX
-	 0TGszOy6bMTYHklOmmaAFPeZwLe/ZHqCxLq6+4EB+AKR0W0tFyd+7cmKOEm9br6g8YBdV
-	 vgYCnHOoj91iwx+ecNGU3ela/1jp0HCn+0JhY04APxDTybgp7+qndPxMHHTyZGr3/xOYM
-	 Q4RrqH/dyrkMje3Qxt+10CVDkcoZxyEDkU8imF6SGDmda2vbZCcUqBbHuGDh8/Z/o5V44
-	 9wVsTjSuaihh7a2OpqmVbXLk2siX1vxtjLJf+FxpvVwKrqbkjhI40dHCiZ0PKmtR7sA==
+	t=1797439460;
+	b=Rqm7gYCo5cstckRLC72yvD6jBiT/2E4CnvqrW0WBRf420uSOxWau1Z3nWXb1QxIbrsQV
+	 y0JzQ7czVHunpiBuywOw2/Y/ZkGidxAJt3oLWbL75UaJtDrt6Z5NfEyzhvvn/DotWO0vW
+	 FWGszJG9cJHBXlgJHhbQtLaQ6ocjJ2KnFWzn2/FNK6Ni+AbSwYKZkREN9qaCanlsxvuFS
+	 9ybFBvgO6m+uuEcyKZXNNzZtAQDU3PMxtj3peOVCh8T1WEcFriH1kGEqrw+n0BCh1U8Lb
+	 090pEroTb4aZjDUK2vnkMAd6KPZoCexUaXUq1BatuTt8gpLTtXoSZ9w6iIS7JQeqp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439460;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Btpd7dorEFIkRwEfJQC53ZK2YhlQLFLR2yyb3tCksTE=;
-	b=lSrJKI4DwF2k3AsQs/s2KUgKVMxmcGWF1RPm2oIo+JcmDtTNNDMNPZ5hbR1qB+B/iubx
-	 4cdmS0HhOjif+EyksHA2UkpMf87Be+DEwkfK2PCR51djx+UD3jSJMDfLVhS57oUOGXdcl
-	 0cL1xNNI2nfTH64pKm8GEx9PZRfoGfcBqLRX4xiXGdRcw/cgE08yjin3mm4fewtGqRH3u
-	 3bNuQITstHdxhrxOW1KvGR5GopD7q30lJPHzmuUIrGkib5kZ6h8AlujO7NeiPV3NPcnMc
-	 sqq0kM5PKRBeXHFZ02ALu+Qlsuymocb2cuWEtzXq8JKWJ7xGgX7TD6ZJcO3NzkKTMXg==
+	bh=OecnykIlO1rcYoQLu1+SaLU8hyAz7qqaPBSr49HHMTM=;
+	b=RpFnZtf5Ia4vpjeW2mWIl8b6AjdlofJcwB6vFDW8HLCOvXynYp7R0CCew8YiqPIozWcb
+	 zMCT7NVhnSEGYF4YldlgOY3+46xfmOOJytT4c3FzRAHJslITVKO37BNVQTwWTjW9gSdkM
+	 OdhLrrcFGsgPRpmKgHxzvmPbBlOn1wf+Mq2IGsnauRHRHyEdP0MrD6l7eyy7GUYRkdE9T
+	 uCXLk9DDp94AEHBaZzyddeXeewfW65iZA1WorJGDo8H1bNitQ0px58/DwqCKzU2xkAORg
+	 iPqlMv6enB/8f5UU4ya6iw7fHnv8FMQkSv7P5s+nRDHOrg5Id9wEhGptRkDR/KkZ10g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRsvWMKc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eggeDv+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C788606A31D;
-	Wed, 16 Dec 2026 16:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D62606A31D;
+	Wed, 16 Dec 2026 16:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRsvWMKc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFBBF1F00936;
-	Wed, 16 Dec 2026 16:44:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eggeDv+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD22B1F00936;
+	Wed, 16 Dec 2026 16:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439457;
-	bh=Btpd7dorEFIkRwEfJQC53ZK2YhlQLFLR2yyb3tCksTE=;
+	s=korg; t=1797439460;
+	bh=OecnykIlO1rcYoQLu1+SaLU8hyAz7qqaPBSr49HHMTM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gRsvWMKcJ6K/zLsF7Dmy3eC2gQXUkZvyFiZ7tmhCkWLUH0h2X6zK4DIhkYd5KK6jO
-	 usu7oogByX/16RY6iZlvCN/8L2vB5RQkUoVXxwhp2v0dlm42Asfn3Admbr+BkBVcLz
-	 dJF3qNsYtiIdgXRxW14tRi4YSg9CzMO1xxDoASG0=
+	b=eggeDv+DfuByGE2JIqttmpVqbRjmQVhyLgqEcSycRwscHo5yjZVyudaB0VmNPpKEU
+	 vYvZXxRgo4IJsY7CKQyImL6bKhY/1PAtM6165HQDubrKHL3L9IPKYczkpE9k2vGoXB
+	 h/ceTnWfLzheM1l7vfNRSWzaVFwbIdhVgVVwEhPE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Curtis McBurney <cmcburney@telcobridges.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 704/986] net: keep txq->trans_start on repeated netif_tx_stop_queue()
-Date: Wed, 16 Dec 2026 15:49:23 +0100
-Message-ID: <20261216145345.779441370@linuxfoundation.org>
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.18 678/986] mac802154: validate pinned interface before beacon transmission
+Date: Wed, 16 Dec 2026 15:48:57 +0100
+Message-ID: <20261216145345.156952964@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,104 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Curtis McBurney <cmcburney@telcobridges.com>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-commit 593142f8baa58b5b06ee35f4e15cf0f490f9695b upstream.
+commit 95f8663344549635ca33a5c7448139378f912ee8 upstream.
 
-Since commit 95ecba62e2fd ("net: fix races in
-netdev_tx_sent_queue()/dev_watchdog()"), netif_tx_stop_queue() writes
-txq->trans_start on every call, also when the queue is already stopped.
+mac802154_beacon_worker() selects a beacon request under RCU and pins
+the corresponding netdev before dropping the read lock.  The transmit
+helper used to read the request again, so a concurrent interface switch
+could make it dereference an unpinned netdev.
 
-Several drivers stop the queue from their periodic Tx hang check and
-leave the recovery to dev_watchdog(). e1000, e1000e, igb and igc call
-netif_stop_queue() or netif_stop_subqueue() each time the hang check,
-requested every 2 seconds by the driver watchdog, finds the hang again,
-and do not wake the queue. Each call now moves trans_start forward, so
-dev_watchdog() never sees the queue stopped for longer than
-watchdog_timeo (5 seconds for these drivers). ndo_tx_timeout() is never
-called and the adapter is never reset: the driver logs "Detected Tx Unit
-Hang" every 2 seconds while the NIC stays hung.
+Use the pinned wpan_dev throughout transmission.  Under RTNL, verify that
+the request still belongs to that interface and that the interface is
+running.  Build the beacon from the protected template while still
+holding RTNL, then hand it to the locked MLME transmit helper.  Free the
+skb only on errors before that handoff.
 
-Return early from netif_tx_stop_queue() when __QUEUE_STATE_DRV_XOFF is
-already set, so a stop on a queue that the driver already stopped
-writes neither trans_start nor the bit. A queue stopped only by BQL
-(__QUEUE_STATE_STACK_XOFF) still gets a new trans_start when the driver
-stops it. On the path that sets the bit, trans_start is still written
-before set_bit(), which keeps the ordering against dev_watchdog() added
-by 95ecba62e2fd. The early return issues smp_mb(), so callers that
-follow the stop with smp_mb__after_atomic(), such as
-netif_txq_try_stop(), still get a full barrier.
+This closes the interface-switch use-after-free without transmitting
+through a stopped interface or leaking the skb on the stopped-device
+path.
 
-netif_tx_wake_queue() can clear the bit between test_bit() and the
-return. The queue is then running, as if the wake had come after the
-stop, and the next stop writes a new trans_start. Setting the bit
-without writing trans_start would instead leave a newly stopped queue
-with the trans_start of an earlier stop, from any time before if the
-caller is preempted, and dev_watchdog() could report a spurious
-timeout. netif_tx_stop_queue() is the only function that sets
-DRV_XOFF, so every transition of the bit from 0 to 1 follows a
-trans_start write by the same caller. The time between that write and
-set_bit() is unchanged from 95ecba62e2fd.
-
-The issue was observed on a system in real use: a hung NIC kept
-reporting a Tx unit hang and was never reset. Code inspection then
-pointed to 95ecba62e2fd.
-
-I reproduced the issue and tested the fix on an AlmaLinux 10 kernel
-(6.12.0-211.74.2.el10_2, which contains 95ecba62e2fd) with the e1000
-driver on a VMware-emulated Intel 82545EM. Reproducing required
-modifying the driver: a test-only module parameter makes
-e1000_clean_tx_irq() report a Tx unit hang on every hang check of one
-interface. netif_tx_stop_queue() is inlined into the driver, so the
-patched variant was e1000 built out of tree against the 6.12 headers
-with this change applied. With the fake hang held for 30 seconds:
-
-  unpatched: 15 "Detected Tx Unit Hang", no NETDEV WATCHDOG,
-             tx_timeout 0 -> 0
-  patched:   first "NETDEV WATCHDOG ... timed out 5052 ms" 5 seconds
-             after the first stop, followed by an adapter reset; the
-             cycle repeated 5 times (5052 to 5584 ms), each time
-             followed by a reset; tx_timeout 0 -> 5
-
-This patch was not booted on the net tree. The KUnit tests added in the
-next patch pass with this change and fail without it.
-
-I wrote the first version of the fix. Claude Code (Anthropic) reviewed
-it, wrote the current change, built the e1000
-reproducer and wrote this changelog.
-
-Fixes: 95ecba62e2fd ("net: fix races in netdev_tx_sent_queue()/dev_watchdog()")
+Fixes: 5f26a690e8ef ("mac802154: fix netdev use-after-free in beacon worker")
 Cc: stable@vger.kernel.org
-Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
-Link: https://patch.msgid.link/20261126160117.652865-2-cmcburney@telcobridges.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/179378621331.55520.8126896786309171541@stu.pku.edu.cn
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/netdevice.h |   14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ net/mac802154/scan.c |   41 +++++++++++++++++++++++------------------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3687,6 +3687,20 @@ static inline void netif_tx_wake_all_que
- 
- static __always_inline void netif_tx_stop_queue(struct netdev_queue *dev_queue)
+--- a/net/mac802154/scan.c
++++ b/net/mac802154/scan.c
+@@ -354,35 +354,31 @@ static int mac802154_transmit_beacon(str
+ 				     struct wpan_dev *wpan_dev)
  {
-+	/* A queue already stopped by the driver keeps the trans_start of
-+	 * the stop that set DRV_XOFF, so repeated stops from a driver hang
-+	 * check do not postpone dev_watchdog(). Neither the stamp nor the
-+	 * bit is written: a wake racing with this call leaves the queue
-+	 * running, as if it came after the stop.
-+	 */
-+	if (test_bit(__QUEUE_STATE_DRV_XOFF, &dev_queue->state)) {
-+		/* Full barrier, as given by set_bit() followed by
-+		 * smp_mb__after_atomic(), see netif_txq_try_stop()
-+		 */
-+		smp_mb();
-+		return;
-+	}
-+
- 	/* Paired with READ_ONCE() from dev_watchdog() */
- 	WRITE_ONCE(dev_queue->trans_start, jiffies);
+ 	struct cfg802154_beacon_request *beacon_req;
+-	struct ieee802154_sub_if_data *sdata;
++	struct ieee802154_sub_if_data *sdata =
++		IEEE802154_WPAN_DEV_TO_SUB_IF(wpan_dev);
+ 	struct sk_buff *skb;
+ 	int ret;
  
+-	/* Update the sequence number */
+-	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
+-
+ 	skb = alloc_skb(IEEE802154_BEACON_SKB_SZ, GFP_KERNEL);
+ 	if (!skb)
+ 		return -ENOBUFS;
+ 
+-	rcu_read_lock();
+-	beacon_req = rcu_dereference(local->beacon_req);
+-	if (unlikely(!beacon_req)) {
+-		rcu_read_unlock();
+-		kfree_skb(skb);
+-		return -EINVAL;
++	rtnl_lock();
++	beacon_req = rtnl_dereference(local->beacon_req);
++	if (unlikely(!beacon_req || beacon_req->wpan_dev != wpan_dev ||
++		     !ieee802154_sdata_running(sdata) ||
++		     !netif_running(sdata->dev))) {
++		ret = -ECANCELED;
++		goto out_free;
+ 	}
+ 
+-	sdata = IEEE802154_WPAN_DEV_TO_SUB_IF(beacon_req->wpan_dev);
++	/* Update the sequence number */
++	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
+ 	skb->dev = sdata->dev;
+ 
+-	rcu_read_unlock();
+-
+ 	ret = ieee802154_beacon_push(skb, &local->beacon);
+-	if (ret) {
+-		kfree_skb(skb);
+-		return ret;
+-	}
++	if (ret)
++		goto out_free;
+ 
+ 	/* Using the MLME transmission helper for sending beacons is a bit
+ 	 * overkill because we do not really care about the final outcome.
+@@ -402,7 +398,16 @@ static int mac802154_transmit_beacon(str
+ 	 * transmissions, wich anyway does not have a huge impact on the
+ 	 * performances given the current design of the stack.
+ 	 */
+-	return ieee802154_mlme_tx(local, sdata, skb);
++	ret = ieee802154_mlme_tx_locked(local, sdata, skb);
++	rtnl_unlock();
++
++	return ret;
++
++out_free:
++	rtnl_unlock();
++	kfree_skb(skb);
++
++	return ret;
+ }
+ 
+ void mac802154_beacon_worker(struct work_struct *work)
 
 
