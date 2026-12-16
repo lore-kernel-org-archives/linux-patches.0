@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440918;
-	b=AT4Zi+7CLI3y3zIwMr4A58Gij801VlfmjiD6ojkDbfhOYauO6rlBgmHI2JpbWf0UvEer
-	 43TOa6XGd5yK/3dz3u5kklChLHAmUKSuHbSZuNfQumjdbtrCXRLlYscdTTiJPbUBEEgAx
-	 0FJajd1iRilHOvZ8U/LUQssYg0TfOD9Wgy3cPVmL5+Ps74ubCirYLuQcHjN/D4ISmg9iB
-	 v+qJexliD+xtdPJhWwL7sgl3urv0wQ8eUNgS+tQbPPU8NR5muG9luMVNBEg2VTOAk5YUz
-	 fpfWqhoyF6OwSbCMb7wQmvYbM7WVE3pPgVAVFyV2uXdgbZbvG2cjWkvilRj0TkSvICQ==
+	t=1797440920;
+	b=TrAGwep7kaWZOhOmtWnmrDpTa3Q6RXIajLmIbgxbvpYCZDzvMzv2fTd2s4v/sxdg83Hd
+	 D5wCsQJZworcy7fRFMeTNwAtTgEavD2ZorVtHu+QGi4h5lr31j8X/jCZkUplVDJuDTMdr
+	 GH662iwfscKaydKAe7KZKu0jTjcNcVEs1jr84EsLUrU60mMKvgJtRlHRKNCzKbwA9E7Gy
+	 IK75SmLnulsVNPVx45/cksAx4NwKFVjC/IRCRCaUNMYr7CTlKj0SNPtrILeRXDHgIck+k
+	 j7/qUzGUoAQU1OAOjYF0qerGFGgEKKXX0ndKcpaN1S4RUBaVMTVmUMVFirNQ6qptaIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440920;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=txoVVjpvpDV8YgNvmLSOyhEoT/RD/x4CH2GjAd7bIZk=;
-	b=btjdND4glvTnJ6cK2X/BgyBz3EzNG+sOPI/oc/ikx4C921gS4mJ1JSt7oyH/FCFtoz+u
-	 qbCbp7wcA71YxeFp4iw876c20ScQRXJwz+PNylAm4N04YW59QM3vKGohcTc8Ped+CC2RV
-	 pAU/dLx7g0Oor/ISTVapOprLK4iB5eBUHd2cTTropwWWCm0w7GtpePlrVJU3caU1j+kmO
-	 1zdvZDChOylsVljV1d+GXaXssaa0hP2VKAIXSlvwQL+gbPnNY0nSZHANYJdE1cryhz7Pw
-	 4o3f8ef9bOIgkdm1wviH5gR759QDKAeQLWasGbbmwQ9uNlOqfcciYNRf1gmtbk5MYMA==
+	bh=HDrXoh+qpj58tYECj+TneNAgpvBK7vxQpgE0S185W7E=;
+	b=Bh99edKoVLrUwKrcKUR1ab7AlwVqZBWsu0JwT6CnOMD5NqQFUpbWQYCp3t1rLmgEi/gn
+	 j+m6Zu18DvgHsTkFBP3xNQOKOBdwb1f022gkJLeoNRvugAl+XCOuZ8xovvSLgvKUFc0w5
+	 7FPrhNQZIeRhCM/eVhdsuJQV2wnzSlUeXE3XRFg2NQrlIB9Bv7Xh4n/PgaHFA6zEfvrrN
+	 7oRQeKyEHUhDj1lILqestOOrDl+RSiE1rYwaDwv+klo9eBxNZGJlvsF3y3ZumLDS71aU3
+	 jbyQS/cbqjgQTcJtCFxXlQnPi+YPWkw1wIwBZq1KQuDSzpmWhfVNIoPlMJiz8oV7sWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hL+Kki3L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdU4tRMo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDD8606A320;
-	Wed, 16 Dec 2026 17:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EC2606A33E;
+	Wed, 16 Dec 2026 17:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hL+Kki3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B751F00936;
-	Wed, 16 Dec 2026 17:08:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdU4tRMo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB11F00936;
+	Wed, 16 Dec 2026 17:08:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440917;
-	bh=txoVVjpvpDV8YgNvmLSOyhEoT/RD/x4CH2GjAd7bIZk=;
+	s=korg; t=1797440920;
+	bh=HDrXoh+qpj58tYECj+TneNAgpvBK7vxQpgE0S185W7E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hL+Kki3LpTWix8TEwR4oQy4w4Xj3JjYi2Ge4LeHFsaxKcBYSiy3Bx58/VHutRcs+A
-	 AfPRam34f3P8sDI7cLqPJP2Y99JwTwHdhNG7K/k/mP09YgyFMsDfE8rAEJw/7/ToFZ
-	 /qPgZmK4LwWRIWA7Xuw4jPmFJXBDAsoSMjLpHNlo=
+	b=BdU4tRMoiiMmdFAwz/7peAIWdSJQ0xfx8qipntBO47KCDpqtazPz6meVOHSNFU7aT
+	 jQwjGtJJ8m0iw8Jpwd8mur1KnuvEcB8KT2BVLKOr0mdLfiAeoE888rPhHUnwTzjuyg
+	 Ws6sBGruq9O5lnm6ev5sFWHQ+VCtb/XM1YIj4VN0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 222/747] bpf, sockmap: Check the TCP state in recvmsg()
-Date: Wed, 16 Dec 2026 15:44:52 +0100
-Message-ID: <20261216145311.816682198@linuxfoundation.org>
+Subject: [PATCH 6.12 240/747] Bluetooth: L2CAP: validate MPS and MTU in ECRED connection response
+Date: Wed, 16 Dec 2026 15:45:10 +0100
+Message-ID: <20261216145312.311222392@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,87 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-[ Upstream commit 9f5763e6287a7a35a807c527874e7033ba3038cc ]
+[ Upstream commit 1645edfa8c29e43239cca615cefcb19959d3aa36 ]
 
-With an sk_skb verdict prog, tcp_bpf_recvmsg_parser() copies data from the
-psock. Then it calls __tcp_cleanup_rbuf() to calculate the receive window
-and to send an ACK. The window and the ACK need a connection on the socket.
-But tcp_disconnect() keeps the socket in the sockmap and the data on the
-psock. For a TCP socket sock_map_redirect_allowed() rejects only
-TCP_LISTEN. Thus the psock can also get data after tcp_disconnect().
+l2cap_ecred_conn_rsp() stores the MTU and MPS from the peer without
+checking them against the minimums required for enhanced credit based
+channels.  The other LE and ECRED handlers (l2cap_le_connect_req(),
+l2cap_le_connect_rsp(), l2cap_ecred_conn_req(), l2cap_ecred_reconf_req())
+all reject values below the minimum.
 
-__tcp_select_window() divides by icsk_ack.rcv_mss, which can be 0 in
-TCP_CLOSE. In TCP_SYN_SENT the new peer can get an ACK with the sequence
-numbers of the old connection.
+With an MPS below L2CAP_SDULEN_SIZE, the pdu_len computation in
+l2cap_segment_le_sdu() wraps:
 
-Call __tcp_cleanup_rbuf() only when tcp_can_send_ack() returns true.
-recvmsg() returns the data as before. Move tcp_can_send_ack() from MPTCP to
-tcp.h. It also returns false for a fastopen child in TCP_SYN_RECV. From its
-peer the child has only the SYN data, and the SYN-ACK acknowledges it.
+	pdu_len = chan->remote_mps - L2CAP_SDULEN_SIZE;
 
-Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261102072112.4160195-10-alexei.starovoitov@gmail.com
+pdu_len is then clamped to the SDU length, which l2cap_chan_send() has
+already limited to chan->omtu, so nothing is over-allocated and there is
+no memory safety issue.  The result is that the whole SDU is sent as a
+single PDU, larger than the MPS the peer announced, and a channel is
+established with parameters the specification does not allow.
+
+Apply the same L2CAP_ECRED_MIN_MTU / L2CAP_ECRED_MIN_MPS checks that
+l2cap_ecred_conn_req() uses and drop the channel when the response
+carries smaller values.
+
+Found by LLM-assisted manual code review.
+
+Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 6 ++++++
- net/ipv4/tcp_bpf.c   | 3 ++-
- net/mptcp/protocol.c | 6 ------
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ net/bluetooth/l2cap_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 0cb5839682f74..7e71c03f16877 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -1605,6 +1605,12 @@ static inline void tcp_adjust_rcv_ssthresh(struct sock *sk)
- void tcp_cleanup_rbuf(struct sock *sk, int copied);
- void __tcp_cleanup_rbuf(struct sock *sk, int copied);
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index ca2f7095728cf..d1ef60d4a2bc0 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -5504,6 +5504,16 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
+ 				break;
+ 			}
  
-+/* Is the socket in a state in which TCP may send an ACK? */
-+static inline bool tcp_can_send_ack(const struct sock *sk)
-+{
-+	return !((1 << inet_sk_state_load(sk)) &
-+	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
-+}
- 
- /* We provision sk_rcvbuf around 200% of sk_rcvlowat.
-  * If 87.5 % (7/8) of the space has been consumed, we want to override
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index cb27295ec1712..1af8343feea42 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -346,7 +346,8 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
- 	if (!peek)
- 		WRITE_ONCE(tcp->copied_seq, seq);
- 	tcp_rcv_space_adjust(sk);
--	if (copied > 0)
-+	/* Data on the psock outlives the connection that it came in on */
-+	if (copied > 0 && tcp_can_send_ack(sk))
- 		__tcp_cleanup_rbuf(sk, copied);
- 
- unlock:
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 4f6cfdb5e9def..3f51d8f1c3e1f 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -561,12 +561,6 @@ static void mptcp_set_timeout(struct sock *sk)
- 	__mptcp_set_timeout(sk, tout);
- }
- 
--static inline bool tcp_can_send_ack(const struct sock *ssk)
--{
--	return !((1 << inet_sk_state_load(ssk)) &
--	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
--}
--
- void __mptcp_subflow_send_ack(struct sock *ssk)
- {
- 	if (tcp_can_send_ack(ssk))
++			/*
++			 * Validate MPS and MTU per BT Core Spec
++			 * Vol 3 Part A Sec 10.2
++			 */
++			if (mtu < L2CAP_ECRED_MIN_MTU ||
++			    mps < L2CAP_ECRED_MIN_MPS) {
++				l2cap_chan_del(chan, ECONNREFUSED);
++				break;
++			}
++
+ 			chan->ident = 0;
+ 			chan->dcid = dcid;
+ 			chan->omtu = mtu;
 -- 
 2.53.0
 
