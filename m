@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435382;
-	b=RRaNBPZb5m6aHCPqJXJtVitsd9FmcwQl82r5FV/uHP/QbSVXxfXKeiYyMdUi2Tam5POX
-	 2Dp5q7A3PGimDtWCUoShOltdyU5Puyaj+klI2aUtCpkW9Hr5pFENwXjulgMyk7tqYT/lB
-	 eaObyA4blZ7DVS0SJIbS4rYTqJ9Re2qyt337qlw2Zm9eN9HOG8GSRW/zo4rkSBYbOgOXM
-	 sOLrkyA7sHY82202Kxx5sCeiX1/R+qXlTerpDmMo1fZqJ4hXrADbVWMzJv45fFbGhR9EZ
-	 Eg9C3UEupxxXDnnxH0ICpEpnPKkAh7JZOIbAhp1M258yIw3DYrV6/Jr2aAqPiNBPrMg==
+	t=1797435385;
+	b=rOfhRVLyWvJptQhH3pFoa5k3uIp+lBuhqY31Oy/ihRN1z1wt5/zTrkRFTa7tncy8kCbd
+	 8QZnruIdjSIyS0/0Uwtuoh3oYMqS91ftA7zqjAAMvL8uxjM+xHQEGY98yJwGNbkuG5Tju
+	 M7GVfVN/0vVyebgw5ecBx6taDZN6c3ik16xtrf7Pi3fh3P7Fho/gxqSdjWf7k2tXAW8dr
+	 GdilnxyWTo4hJgrUvcqpVGcXSSKjnQhTSPiDaLN6VHLSBkId3AVeOWsiWzfvx02iw2gER
+	 Cs51k8GFXXRJZ065ILjixB6w3a6H+4yo89g11JjKkHXqhV/dYnx893wG4DgY5bIRl8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Tgjr9oCjjwwGZNo6cUPYxLi64Kh1YAFJKXOirBjqxNk=;
-	b=Z6qnQ88Aj+Ptf1Qu82ARAHoUzNDGTQf2mV0SGfacvBlz4FveNpHSq9Pw+PLaSST1u5+k
-	 0P4wG5PHua14NaCZ+c+7kQt5M69CvWuUl56Y3OY5v5WTOzOotM0u2jI2dOB5jKLuOC495
-	 /KS8tbVsmlddfVya10PL9oJhtd9ke4jWAC/zyfwODL3/y7l5HFdd4SEVikcPqyI8/Evxr
-	 coaB9VUkRFcN4H0odN5Ulx0IAGcJLw3dLlmdvV814i3f9GCYAB18MLmsPUTOvZl6Hvie2
-	 BcANRmF7t3m1uemOtfjA+sRFrXfR7fgg99unRYdfR+C3uIUMCUplN03+AxuZ9243cig==
+	bh=YbwEHzszgtB/YDk8rWt7Km+9THrWCFTA5l7DCXV75mw=;
+	b=zTkkDGbmD5XrNRnhBmaW4+Gs9ntBmMnrNy6xlHKIe2SjkBIQ0fbSUVbY2ZMBu5gzF8IY
+	 iUt9oVVMY4/9s/wxeWAVtBPI0FwwwIHiY6h0LxNEjzovjYoTeeC694vKebvy4CWu/qwmz
+	 WmDU1V52zPPhiHveroTYdT4ExrRplveO+fIkhMliBTLfYqUL6xevf8q5J1/IrVZwSjLx5
+	 wpCaErSn2pHonoR9UXyVH5AukKm+cA9R8dn5PyhQY1bX52wMn35kau5ApTEk8TckG6Zza
+	 A7Uld2B92a3+hMyHPGNSHlsLf2YkfqQD77Bwvrbo/XzyXLWdMn7zBMUNm8cHwr9z3Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXh1pB8S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BvsFlS3W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEFE606A326;
-	Wed, 16 Dec 2026 15:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2925606A31D;
+	Wed, 16 Dec 2026 15:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXh1pB8S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 949231F00936;
-	Wed, 16 Dec 2026 15:36:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BvsFlS3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528741F01569;
+	Wed, 16 Dec 2026 15:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435382;
-	bh=Tgjr9oCjjwwGZNo6cUPYxLi64Kh1YAFJKXOirBjqxNk=;
+	s=korg; t=1797435384;
+	bh=YbwEHzszgtB/YDk8rWt7Km+9THrWCFTA5l7DCXV75mw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oXh1pB8SahrTrvXD1N5yIusxPjEXeQoDsdbL33vgrEY6D0KlC2nEOgU9CK/DJxDp1
-	 ArmCHl/sJamS1Pi1G/JFNbgVRgJhgPhVzsCvMIZb6Z7U47gPQCIjfMkpDfEytwnkxg
-	 K5FvCWj8rf0A7g6SnBsycYktemkQoNQLBWPUJ0MY=
+	b=BvsFlS3Wmt/9FIp9zeTh54IL35Ts8TKwmvdjYMfl7nXuzHVxFO6Hcc9e9LHD57ur6
+	 UsZ/zKX3Wy+/BGKDEM0B9w6pxZB4Bg1TA2NQdbGCKbLfQZkC3aVgyMBYq2on4yWF5B
+	 HLurBDaTCyJcID4F4bbhGfc8Q6rLGsDeT/SmUqrs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jie Zhang <jie.zhang@oss.qualcomm.com>,
 	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Connor Abbott <cwabbott0@gmail.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 7.3 0680/1124] drm/msm/a6xx: Fix stale boot up BW vote
-Date: Wed, 16 Dec 2026 15:47:01 +0100
-Message-ID: <20261216145359.762740329@linuxfoundation.org>
+Subject: [PATCH 7.3 0681/1124] drm/msm/a6xx: Reset preemption records across suspend
+Date: Wed, 16 Dec 2026 15:47:02 +0100
+Message-ID: <20261216145359.787247164@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,102 +68,155 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
+From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-commit 0989920b0904cc27ee79dbcdc384aef49298bde3 upstream.
+commit 034b2e10481fa8900668eacea00bdb2efe2bc125 upstream.
 
-An initial bus bandwidth is voted during boot to bring up the GMU. In GPUs
-where the GMU drives bandwidth scaling, this boot-time BW vote is
-redundant and can be removed.
+The preemption records are initialised only once at probe time. On every
+resume, a6xx_preempt_hw_init() and a8xx_preempt_hw_init() refresh only a
+subset of the fields (rptr, wptr, rptr_addr, info, data, rbase). Whatever
+else the CP wrote into the record before the GPU was power-collapsed
+is left in place and gets consumed again by the CP on the next preemption,
+now carrying stale context state.
 
-Fixes: 7047e655a567 ("drm/msm: adreno: find bandwidth index of OPP and set it along freq index")
+To fix this, zero the whole preemption record on suspend and fully
+initialise every field in the hw_init path.
+
+Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762796/
-Message-ID: <20261024-assorted-fixes-oct-v1-3-2977f974ddb7@oss.qualcomm.com>
+Tested-by: Connor Abbott <cwabbott0@gmail.com>
+Patchwork: https://patchwork.freedesktop.org/patch/762801/
+Message-ID: <20261024-assorted-fixes-oct-v1-6-2977f974ddb7@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c |   16 +++++++++++++---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.h |    1 +
- drivers/gpu/drm/msm/adreno/a6xx_hfi.c |    2 +-
- 3 files changed, 15 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c     |    2 +
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.h     |    1 
+ drivers/gpu/drm/msm/adreno/a6xx_preempt.c |   37 +++++++++++++++++-------------
+ drivers/gpu/drm/msm/adreno/a8xx_preempt.c |   11 ++++++--
+ 4 files changed, 32 insertions(+), 19 deletions(-)
 
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -76,6 +76,13 @@ static irqreturn_t a6xx_hfi_irq(int irq,
- 	return IRQ_HANDLED;
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -2248,6 +2248,7 @@ static int a6xx_gmu_pm_suspend(struct ms
+ 		for (i = 0; i < gpu->nr_rings; i++)
+ 			a6xx_gpu->shadow[i] = 0;
+ 
++	a6xx_preempt_record_reset(gpu);
+ 	gpu->suspend_count++;
+ 
+ 	return 0;
+@@ -2287,6 +2288,7 @@ static int a6xx_pm_suspend(struct msm_gp
+ 		for (i = 0; i < gpu->nr_rings; i++)
+ 			a6xx_gpu->shadow[i] = 0;
+ 
++	a6xx_preempt_record_reset(gpu);
+ 	gpu->suspend_count++;
+ 
+ 	return 0;
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
+@@ -288,6 +288,7 @@ void a6xx_preempt_hw_init(struct msm_gpu
+ void a6xx_preempt_trigger(struct msm_gpu *gpu);
+ void a6xx_preempt_irq(struct msm_gpu *gpu);
+ void a6xx_preempt_fini(struct msm_gpu *gpu);
++void a6xx_preempt_record_reset(struct msm_gpu *gpu);
+ void a6xx_emit_set_pseudo_reg(struct msm_ringbuffer *ring,
+ 		struct a6xx_gpu *a6xx_gpu, struct msm_gpu_submitqueue *queue);
+ int a6xx_preempt_submitqueue_setup(struct msm_gpu *gpu,
+--- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+@@ -140,12 +140,17 @@ void a6xx_preempt_hw_init(struct msm_gpu
+ 	for (i = 0; i < gpu->nr_rings; i++) {
+ 		struct a6xx_preempt_record *record_ptr = a6xx_gpu->preempt[i];
+ 
+-		record_ptr->wptr = 0;
+-		record_ptr->rptr = 0;
+-		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
++		record_ptr->magic = A6XX_PREEMPT_RECORD_MAGIC;
+ 		record_ptr->info = 0;
++		record_ptr->errno = 0;
+ 		record_ptr->data = 0;
++		record_ptr->cntl = MSM_GPU_RB_CNTL_DEFAULT;
++		record_ptr->rptr = 0;
++		record_ptr->wptr = 0;
++		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
+ 		record_ptr->rbase = gpu->rb[i]->iova;
++		record_ptr->counter = 0;
++		record_ptr->bv_rptr_addr = rbmemptr(gpu->rb[i], bv_rptr);
+ 	}
+ 
+ 	/* Write a 0 to signal that we aren't switching pagetables */
+@@ -163,6 +168,19 @@ void a6xx_preempt_hw_init(struct msm_gpu
+ 	a6xx_gpu->cur_ring = gpu->rb[0];
  }
  
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu)
++void a6xx_preempt_record_reset(struct msm_gpu *gpu)
 +{
-+	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
++	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
++	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
++	int i;
 +
-+	return a6xx_gpu->base.info->a6xx->bcms && gmu->nr_gpu_bws > 1;
++	if (gpu->nr_rings == 1)
++		return;
++
++	for (i = 0; i < gpu->nr_rings; i++)
++		memset(a6xx_gpu->preempt[i], 0, a6xx_gpu->preempt_bo[i]->size);
 +}
 +
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu)
- {
- 	u32 val;
-@@ -156,7 +163,6 @@ void a6xx_gmu_set_freq(struct msm_gpu *g
- 		       bool suspended)
+ void a6xx_preempt_trigger(struct msm_gpu *gpu)
  {
  	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
--	const struct a6xx_info *info = adreno_gpu->info->a6xx;
- 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
- 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
- 	u32 perf_index;
-@@ -174,7 +180,7 @@ void a6xx_gmu_set_freq(struct msm_gpu *g
- 			break;
+@@ -302,8 +320,6 @@ static int preempt_init_ring(struct a6xx
+ 	a6xx_gpu->preempt_iova[ring->id] = iova;
+ 	a6xx_gpu->preempt[ring->id] = ptr;
  
- 	/* If enabled, find the corresponding DDR bandwidth index */
--	if (info->bcms && gmu->nr_gpu_bws > 1) {
-+	if (a6xx_gmu_scales_bw(gmu)) {
- 		unsigned int bw = dev_pm_opp_get_bw(opp, true, 0);
+-	struct a6xx_preempt_record *record_ptr = ptr;
+-
+ 	ptr = msm_gem_kernel_new(gpu->dev,
+ 		PREEMPT_SMMU_INFO_SIZE,
+ 		MSM_BO_WC | MSM_BO_MAP_PRIV | MSM_BO_GPU_READONLY,
+@@ -329,17 +345,6 @@ static int preempt_init_ring(struct a6xx
+ 	smmu_info_ptr->asid = 0xdecafbad;
+ 	smmu_info_ptr->context_idr = 0;
  
- 		for (bw_index = 0; bw_index < gmu->nr_gpu_bws - 1; bw_index++) {
-@@ -1380,6 +1386,10 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6x
- 	/* Set the GPU to the current freq */
- 	a6xx_gmu_set_initial_freq(gpu, gmu);
- 
-+	/* Clear the boot bus quota to allow GMU-driven BW scaling */
-+	if (a6xx_gmu_scales_bw(gmu))
-+		dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
-+
+-	/* Set up the defaults on the preemption record */
+-	record_ptr->magic = A6XX_PREEMPT_RECORD_MAGIC;
+-	record_ptr->info = 0;
+-	record_ptr->data = 0;
+-	record_ptr->rptr = 0;
+-	record_ptr->wptr = 0;
+-	record_ptr->cntl = MSM_GPU_RB_CNTL_DEFAULT;
+-	record_ptr->rbase = ring->iova;
+-	record_ptr->counter = 0;
+-	record_ptr->bv_rptr_addr = rbmemptr(ring, bv_rptr);
+-
  	return 0;
+ }
  
- disable_irq:
-@@ -1876,7 +1886,7 @@ static int a6xx_gmu_rpmh_votes_init(stru
- 		gmu->gmu_freqs, gmu->nr_gmu_freqs, "cx.lvl", "mx.lvl");
+--- a/drivers/gpu/drm/msm/adreno/a8xx_preempt.c
++++ b/drivers/gpu/drm/msm/adreno/a8xx_preempt.c
+@@ -121,12 +121,17 @@ void a8xx_preempt_hw_init(struct msm_gpu
+ 	for (i = 0; i < gpu->nr_rings; i++) {
+ 		struct a6xx_preempt_record *record_ptr = a6xx_gpu->preempt[i];
  
- 	/* Build the interconnect votes */
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		ret |= a6xx_gmu_rpmh_bw_votes_init(adreno_gpu, info, gmu);
+-		record_ptr->wptr = 0;
+-		record_ptr->rptr = 0;
+-		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
++		record_ptr->magic = A6XX_PREEMPT_RECORD_MAGIC;
+ 		record_ptr->info = 0;
++		record_ptr->errno = 0;
+ 		record_ptr->data = 0;
++		record_ptr->cntl = MSM_GPU_RB_CNTL_DEFAULT;
++		record_ptr->rptr = 0;
++		record_ptr->wptr = 0;
++		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
+ 		record_ptr->rbase = gpu->rb[i]->iova;
++		record_ptr->counter = 0;
++		record_ptr->bv_rptr_addr = rbmemptr(gpu->rb[i], bv_rptr);
+ 	}
  
- 	return ret;
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-@@ -238,6 +238,7 @@ bool a6xx_gmu_gx_is_on(struct adreno_gpu
- bool a7xx_gmu_gx_is_on(struct adreno_gpu *adreno_gpu);
- bool a8xx_gmu_gx_is_on(struct adreno_gpu *adreno_gpu);
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu);
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu);
- void a6xx_sptprac_disable(struct a6xx_gmu *gmu);
- int a6xx_sptprac_enable(struct a6xx_gmu *gmu);
- 
---- a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-@@ -810,7 +810,7 @@ static int a6xx_hfi_send_bw_table(struct
- 	if (!msg)
- 		return -ENOMEM;
- 
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		a6xx_generate_bw_table(info, gmu, msg);
- 	else if (adreno_is_a618(adreno_gpu))
- 		a618_build_bw_table(msg);
+ 	/* Write a 0 to signal that we aren't switching pagetables */
 
 
