@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444870;
-	b=eJ/u8dsjfXyrSFLbIbEqRbMqy0+/c3Xh5c7K3btjbw61/ELss4lKwjL71N0zQ5+mjVsA
-	 8W6TOgjesgBbIB4TIES1eLyZA5+h2VZmDLG6M7ye9zoI0PpTphNc9zgEi7ScxOPVwEOi1
-	 MMzsyQIv7BI221Y4z1vvEp7lfrhfSC8tRdwlaBgPF11Bkq6tKpmdGI2RwLZJa5ER5H3ZM
-	 iXxihk+YtNM0RX0XKAqwzo8rTv2wjSmvuysOGMNeXjgbPoyM46AZJMAo3cY/mO2mwWfai
-	 pcz5NYGVskEP99Uwx5DoN3JZ/xMk7muUm1zw6/aN9OBMiAPpGBUAxiGoIM+HxFJsG2A==
+	t=1797444873;
+	b=tXS1D2fZxSGAf8Iu2ulFghhNBDYXiXhVZCQ4o66z6MuqiTA80/2HfFcEYgJX6kiZy+oH
+	 OD0dUo9N7XNCmNbliEqWvhJ2w8Y5SRwpvuqVaKGB9RbZwbdJYnT7XkvnrBBHkeUE+S0dQ
+	 YypK1knv+xXzR+EC1HoqXCDRt/bKMEDtZS37LolU744nRVntlFn7mmoH/kG79qEYLw9Ld
+	 F8YtFpDBNKG1BdgFvqfO0jv6a9XvPJj9mkysdDsOo903Gh2X7ohMMwOW7euIZVfps5j92
+	 QTHnTVBLD+trvKtyafqmNZRPT7m0ZVEiuNBXvd6BKAWu4+5cag2KD5Rlo3bbTpmTJ+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qAVAopvumvZ2nEWfyzgalbKizwQyTSz8gLIad4hkBIc=;
-	b=XFfEtlzR4clsspXiJB2mWGkvJbInCpex/PxxuXdRptdOGjiB7XORBfVByngC7WLOMeXn
-	 OSxloJ/8HpjeGF2WhBDBU92yIdJdb5+W9eMBzW6lVzlbrj2shVC3ObQ04ZWU87VQOAnZn
-	 5L1LzFDcane+07/2y5zgH6KgULJG4R3ygo1+fqommNuME3NlsWor9gQOn3/vXpW3x8MHF
-	 7+MNjSYKjdtkttaO6vaOrVypzqwhmJNkPeku1AjKAgiINek6w/RbsRNZwmArxZK+AwMF/
-	 pJ/Ncshj36rFKDhunJWVQy5x2xZX5tjpVd0JHXwTxG3fQH7ro42YP01Mtp0t4ueTOQw==
+	bh=Pmf32Rx+EuDVK4UGKCgDf4o7G0lN9q+/Lzv8JbZZwPI=;
+	b=jhzPqLWSyDC2pIl5MXflx+ZCA9OW181RD06D8UTzaw0/UX+2CVe0ehS7A/oj+Y9DQXXQ
+	 FyZrOrX7pS49uaD3cohxMfBijdWzjGHcMmrgA22RfdcTEaRNuyc19+AjQRsFxrl6+GIGu
+	 lbZQvOnVqA51Orb/6y0+E4KwdRTCcR4wLncUCcj1cYJdRdzEQgXKZx/bhJdL3hdFYhzTL
+	 ShFNoPCcR2gfFfpiB00v938CDmPV5JFQzJFjw7bjguoIlDyh8MJfzozaVwBdGTNxM2o6U
+	 c8xhSFLd/ULfz8a+7yLyIUlAefUgnGPvidavjExBy9RE2JGSUcaf37b3lAQq1/JIIdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RsYRUGPk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIre2qNM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F115606A334;
-	Wed, 16 Dec 2026 18:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657FF606A32F;
+	Wed, 16 Dec 2026 18:14:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RsYRUGPk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDD371F01562;
-	Wed, 16 Dec 2026 18:14:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YIre2qNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8DB1F00936;
+	Wed, 16 Dec 2026 18:14:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444870;
-	bh=qAVAopvumvZ2nEWfyzgalbKizwQyTSz8gLIad4hkBIc=;
+	s=korg; t=1797444873;
+	bh=Pmf32Rx+EuDVK4UGKCgDf4o7G0lN9q+/Lzv8JbZZwPI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RsYRUGPk5a6VCPbpT0F/yxmIynBNJMFkPLNsHneRyvAFmfrbytv7Rr+VaxVjZp7IC
-	 HpBzJ2Cd1LT0WrFtGfy0fp4O3k/kRge+ABqlK2cdBnZrtVJm/yI/CtICcJWZZjJ1c1
-	 437BR5uUpGaR/afZHpEUMN/IfRMU73M3e9X8BmRE=
+	b=YIre2qNMwGTxXlb7WVhVyjCk0ORzp4IZ65vBfcld+BLGKx/DDCUdeOBJ0RGbLc8w7
+	 /P3jmiZfWqsVaPLwKlU0i/X5Yp4SCQMT4YSmdoKyZ3YWY0ojA3a1XD4FI92vnfqu+U
+	 ic6Bug/NFlrymZH+z+2x9pdr9h4zWl7novuMfMx8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.1 261/540] ext4: check return value of blkdev_issue_flush() when starting a fast commit
-Date: Wed, 16 Dec 2026 15:48:38 +0100
-Message-ID: <20261216145253.422515546@linuxfoundation.org>
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 262/540] ext4: drop tmp inode ownership before migration cleanup
+Date: Wed, 16 Dec 2026 15:48:39 +0100
+Message-ID: <20261216145253.448583414@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,55 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-commit 6025f9d156cfb6cd67186dbb14ce1e277f73cc66 upstream.
+commit bfb8f5ce8815bb99770e355a916348df98181f18 upstream.
 
-When the file system device differs from the journal device, a cache
-flush is issued on the file system device before fast commit blocks
-are written, but the return value is ignored.  If the cache flush
-fails, the fast commit blocks are written and the fast commit
-completes anyway, even though the updates covered by the preceding
-transactions may not be on stable storage yet, so the fast commit may
-provide guarantees it cannot keep.
+After the extent tree is transferred to the original inode,
+ext4_journal_ensure_credits() can fail before tmp_inode is cleared. The
+subsequent iput(tmp_inode) may then free the transferred tree.
 
-Check the return value of blkdev_issue_flush() and abort the fast
-commit if the cache flush fails.  ext4_fc_commit() will then fall back
-to a full journal commit, so the caller still gets the expected
-durability guarantees.
+Move the existing resets of tmp_inode's size, block count and checksum
+seed before ext4_journal_ensure_credits(). This leaves the temporary inode
+ready for eviction even if obtaining journal credits fails. Keep
+ext4_ext_tree_init(), which marks the inode dirty, after the credits check.
 
-Since a cache flush failure now aborts the fast commit, also issue
-the flush only when the journal barrier option is enabled, consistent
-with the file system device flush issued during a full journal commit
-and with the fast commit tail block flush.  This keeps file systems
-mounted with nobarrier working on devices with failing cache flushes.
-
-Fixes: da0c5d2695265 ("ext4: issue fsdev cache flush before starting fast commit")
-Cc: stable@vger.kernel.org
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
-Link: https://patch.msgid.link/20261013082331.2089623-3-guolingxing@tju.edu.cn
+Fixes: a413036791d0 ("ext4: Provide function to handle transaction restarts")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261022070235.17849-1-chenyichong@uniontech.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/ext4/migrate.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -1142,8 +1142,12 @@ static int ext4_fc_perform_commit(journa
- 	 * If file system device is different from journal device, issue a cache
- 	 * flush before we start writing fast commit blocks.
- 	 */
--	if (journal->j_fs_dev != journal->j_dev)
--		blkdev_issue_flush(journal->j_fs_dev);
-+	if (journal->j_fs_dev != journal->j_dev &&
-+	    journal->j_flags & JBD2_BARRIER) {
-+		ret = blkdev_issue_flush(journal->j_fs_dev);
-+		if (ret)
-+			return ret;
-+	}
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -571,13 +571,6 @@ err_out:
+ 			free_ext_block(handle, tmp_inode);
+ 	}
  
- 	blk_start_plug(&plug);
- 	if (sbi->s_fc_bytes == 0) {
+-	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
+-	err = ext4_journal_ensure_credits(handle, 1, 0);
+-	if (err < 0) {
+-		if (!retval)
+-			retval = err;
+-		goto out_stop;
+-	}
+ 	/*
+ 	 * Mark the tmp_inode as of size zero
+ 	 */
+@@ -594,6 +587,13 @@ err_out:
+ 	tmp_inode->i_blocks = 0;
+ 	EXT4_I(tmp_inode)->i_csum_seed = tmp_csum_seed;
+ 
++	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
++	err = ext4_journal_ensure_credits(handle, 1, 0);
++	if (err < 0) {
++		if (!retval)
++			retval = err;
++		goto out_stop;
++	}
+ 	/* Reset the extent details */
+ 	ext4_ext_tree_init(handle, tmp_inode);
+ out_stop:
 
 
