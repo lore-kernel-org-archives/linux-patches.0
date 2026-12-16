@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441213;
-	b=FoQdrRTu3IxrECZBjXvipknnjxnDYlx8ErxFuEL3LdpnB9NZpcxdDz3vsv56RZI8tt8o
-	 VhN8qwZim0mSInYo8AO6bOZ0h4c95/xOZsCzpSB9jh0CRGWYE3z/TFQqRw0KmbhD3yQAT
-	 vOFaO+/p6dg4l/jCiuJLf+RmYUHWdKLiBt2isIMlD3IMr4G0kIF0709OoVryU+Ma/DscK
-	 ymtSIvGLgE613gKOLs805HOdfKDm40El8cF7Cr4ZIyoHWiTUwUbFgXfapLjM1KhrO33vb
-	 Z7X393jb2/4FiybXST6h0sbPhY/1YIPRZbZ5+soX84PPXdmYZY3yDNcAxw4SLpIckmQ==
+	t=1797441216;
+	b=e9DMxWYGQQ96uh0O05Elqg1Sgaq1TtaScR0ZMz6HcMUpSdUnx+zjGM7P/70FAOmCW0Va
+	 KYjPVRwdAIYEECsUPBxb/N3ZYBmefHQ1673i7C3UUI4SvAoI/U0jARZuYLlr9VZmcIw0J
+	 mQihlqCpdNo6R4k9DPVVuYgO4BG3yaBTzji/VgNgt+5NTFAfJPpbbDuMJK9Gt9bpRzZNd
+	 X7ioI5DFseNsbK+WCjvcOG1880feY+/I4vDy0aJ0gX1emwiOT1A613NuSVuWQdQ2SYrOD
+	 L4OGNP7w9bODUtiJ3esrgr+bP41xqHrhV9q6+7WB/km/MGGG1vkh86W6iM+qCQJBgIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441216;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qxwT+sAaUWaksClJOioAVmlTkZinJJl4BFtBJGYVw58=;
-	b=G0SO99io1XqdFvoyeRZ0RltcvesTlD2kzB2t0vM2m3mXGwaK9ObPlZ9Sl2Misv9y2Nye
-	 O3rykVczUSX6TlfZfbsbkOQXnSwSaCsAlZb5jccRYChLxyNU5XvOD1w5UUzE3cxyTTtoo
-	 iLiIK7ErzxPta3tbaXKHEJeVKIY02o27t7WxgeduuU79humDeuaGcqhmzk/DfqHrcbYW+
-	 gywVrkVQBRV/ojJZh7pEIISc5tsci7SXsBWjy0qdDz2giD7RqRk5rOvIAsyCGiM4slWL8
-	 L+0p1hgqkXOHCpE41Gh2MkcdRPezNukqbF3pDOWEJLebyp5W1mtCdESl41CNOTxxn2Q==
+	bh=0D7jsNEMmnfAv04mABJUd1eLtEEulNI66eJOO9ueE5k=;
+	b=lGP1aNHVClqWbOu0g1+KoCFJnPuGpKSKaRcf/PBXvH4T0ucv0PYasA3BauCs4E/AtZhA
+	 qBpNFW21OYUeSe6YzCXf5dEExzc2VL7y+E8pgDuvBJ4Uf3gJjG0oUg/IHK6IM009O2abg
+	 uVeI+YLnubOfEkKX5bOT8ZlVnRlB6cQq3rEon6ngcthaWEq31WPENg7StYje5ZjMl4mso
+	 oIbbxqvaBWf1zrFkIVBSvMW0xXktaKmz3/0KoaXjIhK1Dz6humbFpPCoXKXhbOtv4pvSo
+	 lGRqNULBeamKTvUT/rHF8QkQw9oxfBJ2I/mtB8qmOmwgLAVXv8PRnDJPcWeR6xPJoXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BH7OUpWP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYfvvMha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD69606A68F;
-	Wed, 16 Dec 2026 17:13:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B6F606A334;
+	Wed, 16 Dec 2026 17:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BH7OUpWP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB66B1F01569;
-	Wed, 16 Dec 2026 17:13:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYfvvMha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79F391F01562;
+	Wed, 16 Dec 2026 17:13:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441213;
-	bh=qxwT+sAaUWaksClJOioAVmlTkZinJJl4BFtBJGYVw58=;
+	s=korg; t=1797441216;
+	bh=0D7jsNEMmnfAv04mABJUd1eLtEEulNI66eJOO9ueE5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BH7OUpWPf/OceeOcRkt3vINu8eXxDb1K2R6l+hcOV36A+JeHu0gMw/qoE2mH5U6lt
-	 rCXMALDj5OxBJI3lPZeiiCao7xl9JCNlr1W9kilSsdCAhR36HfQEVoIrF2N+J05f+x
-	 +w94NFkneY5+L96XD4EzP7bpYiOuBVUGO8Hc7Awc=
+	b=CYfvvMha0awERMjGdMS3eD6eMAGPI5CqNM3BtxWonttQcR5j9r+Qa0/YgeY/VIYQP
+	 XzFpMDwEj2uJEpsmJPCOrONxe1axXFa/h5g+SVdmvzA4G2AFcTJFwOlnXxNjet9Tan
+	 EPgzRZabbJhvpDEGxmJmDu3s99i62qxkV2LfoXRU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yichong Chen <chenyichong@uniontech.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.12 342/747] ext4: cap migration extent length at EXT_INIT_MAX_LEN
-Date: Wed, 16 Dec 2026 15:46:52 +0100
-Message-ID: <20261216145315.219934289@linuxfoundation.org>
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Julius Bairaktaris <julius@bairaktaris.de>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 307/747] net: make room for the tunnel header in skb_segment_list()
+Date: Wed, 16 Dec 2026 15:46:17 +0100
+Message-ID: <20261216145314.224165483@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,46 +71,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: Julius Bairaktaris <julius@bairaktaris.de>
 
-commit b0a3f2c102e8c718e03be45f831e279ba9f6b112 upstream.
+[ Upstream commit abccf171fa8e97954e74934bde811d76a5410cbd ]
 
-update_extent_range() keeps merging physically and logically contiguous
-blocks without limiting the accumulated range.  The maximum length of an
-initialized extent is EXT_INIT_MAX_LEN, because the MSB of the 16-bit
-ee_len field is used to mark unwritten extents.
+skb_segment_list() pushes each frag_list member back to the outer MAC
+header and copies the tunnel headers in front of it, but never checks
+that the member has the headroom. A fraglist GRO packet forwarded into
+a tunnel and segmented in software then hits skb_under_panic() on IPIP,
+and on VXLAN the copy writes before the member's head (KASAN:
+slab-out-of-bounds write in skb_segment_list()).
 
-finish_range() can therefore store a range longer than EXT_INIT_MAX_LEN
-in ee_len.  A range of 32769 blocks is stored as 0x8001, which
-ext4_ext_is_unwritten() treats as an unwritten extent and
-ext4_ext_get_actual_len() reports as 1 block, so the migrated file
-silently loses its data.
+Call skb_cow_head() on each member before pushing it.
 
-Stop merging once the accumulated range reaches EXT_INIT_MAX_LEN, so
-migration creates several valid extents instead.
-
-Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260910034000.3155420-1-chenyichong@uniontech.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 3a1296a38d0c ("net: Support GRO/GSO fraglist chaining.")
+Tested-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Link: https://patch.msgid.link/c976a72586cda383b3e42486ee3d0176033b973c.1794151759.git.julius@bairaktaris.de
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/migrate.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/core/skbuff.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -70,7 +70,8 @@ static int update_extent_range(handle_t
- 	 */
- 	if (lb->first_pblock &&
- 		(lb->last_pblock+1 == pblock) &&
--		(lb->last_block+1 == lb->curr_block)) {
-+		(lb->last_block+1 == lb->curr_block) &&
-+		(lb->last_block - lb->first_block + 1 < EXT_INIT_MAX_LEN)) {
- 		lb->last_pblock = pblock;
- 		lb->last_block = lb->curr_block;
- 		lb->curr_block++;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 833a0d24cf7f7..ac70dd81a5d5d 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4697,6 +4697,10 @@ struct sk_buff *skb_segment_list(struct sk_buff *skb,
+ 			}
+ 		}
+ 
++		if (!err)
++			err = skb_cow_head(nskb, offset + tnl_hlen -
++					   skb_network_offset(nskb));
++
+ 		if (!tail)
+ 			skb->next = nskb;
+ 		else
+-- 
+2.53.0
+
 
 
