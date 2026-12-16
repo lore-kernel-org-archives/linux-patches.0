@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436120;
-	b=wWH54bVZWARauNimsaMPRvNCm+Dp4NKR6TAWhkJ1jrNfK6lxJBz1H2ESPG3UBdz7r9/A
-	 wTZVajlaobA/sD1DD9M/CtCpollsOa4/ucLsJLbnvAgl8QymvGB8HVew9OejEIWuLM3Nv
-	 H+XfYzZaj2mc2y9FiGP9t7zLwUqkygTqlkAV6T76Oe9QS3H9wIKAP4RnbuGgMSLjMXGU1
-	 77FrWL/bs2C3HTAe9B9tYjaIOUeo9iiLHDr3NwR+r4jJOmk+WqLKRwDGwFg0YCXPyg1jE
-	 8i1VYYMOYTsiaxZxOyMv42jXkIEaGPmxZ3YkL+6fA7l3C8MwduCgclrvdH+qwwd98DQ==
+	t=1797436123;
+	b=kAUGiH3c9fucXhyMxAUsLAzcLnGCCuzHCcKZnsTCkvavimCNhg5tsYYU7pxF5/3a0+I5
+	 Y7U8rzLhO2aMtwbt/vadr60MoMyZD8ujyKuGz1786spylIiVkfAN8Fdb/5EVAAkeGHdK0
+	 EiiiogPQ6uDStZottb9UaebVIWhRbUjnhIpccYRN128TNdh2+7hzoxn+ATSoT3OsqZM8m
+	 9mQekg83kckX5g8DpMEbZVmUKccqoCq/571hjvPIwDd6Sf0p4CXalAp5ycSq7bG/kAjp2
+	 YqVaeas2lmL82Ot/ZcPNqWReSZwPD7Adw2RvT1bUBEf1OF0SupAL1/+h35QHabuU1+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436123;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NnkMxzqaxptspqETHO+8dUijPe0jaHALd3OUO5+7vvo=;
-	b=4O0PY9MDzUB1U8IIXCpV06mh/j/fjZYFczFsu5Kios3c7cXwDQEyz8ckPWUD+A3XUxLV
-	 WH9QEgepm4NMaUuEOO+0ZlqbhdwPJlEqiklWUsPLCmL9xd1fnMZQh3NND2kWCHaDau5EU
-	 AuLpy9xyTug2XwsH0k+YDtCHZU+sieVdi/O1Mv8ay/nfjzPQPLd9UuJh+Mx5nin1C+dt5
-	 jR4pZSdoSCuwvsJt1odD+gDsoSz8lKE/pwaB+wY8PdD9a9Hr9p0GdK6x0wdnRCfzxyCxm
-	 OcfIc//kstAAqwVyGjKgLoX1fIUvHyASYgmHxufsp411AEtyCeJTKRQx1LG7FAQjvMw==
+	bh=jq0/MMV2VLuZJNGtdn3s5lpZ9LXr+wBGvj+nX7H2kSs=;
+	b=nTAtGfcElZ3y6hHPW/HymbL5OJv9Q2P7PT4JZC8EmOa24ThGovA4Oy7MC/oBv25gGs42
+	 2QqkWJrUc4fDUkmDkhXcTFOKWDUHDYm22PSuseI/CYidmvJXLdM/ikpZ0cGhY/Q8Xm2iv
+	 fzNYxBRu/fLYgHamZT7hEW88Z1vbWgQgeLkI4paACg3W5ieth8U4GMBrLw2mk5XU0s1rb
+	 YCU69KOYv/JCTPgIHQLro4Vg7ohcGHntagFXojpvK/x9NNcZPva8rfxgyQRrBq7ppOjVe
+	 bUeXtkcw5U4QLTs3EgW46HVqSmFiU6tMqjZn00lSF8ATbwKfq9GLA2gZYoZBiTUhg9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgfIoRBl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="x+KD9rJ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3373D606A31D;
-	Wed, 16 Dec 2026 15:48:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A2ED606A320;
+	Wed, 16 Dec 2026 15:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgfIoRBl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874701F01562;
-	Wed, 16 Dec 2026 15:48:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+KD9rJ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B55F1F00936;
+	Wed, 16 Dec 2026 15:48:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436120;
-	bh=NnkMxzqaxptspqETHO+8dUijPe0jaHALd3OUO5+7vvo=;
+	s=korg; t=1797436122;
+	bh=jq0/MMV2VLuZJNGtdn3s5lpZ9LXr+wBGvj+nX7H2kSs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PgfIoRBl3BrSkkzhiz9Qyl2lBjM8a64BSaVbfZXMgQ4ALDVOwZ8bH1C2K8mE0kdyp
-	 lctDZkM4J41hmz//mULvVKLRggh5WHe15hFqcOmfkdeSCGf4TyGew1z6x+KTKFBDrH
-	 /84C5N8foMETFkIzaZW9nydCvtnL9h9ICqNeKb0E=
+	b=x+KD9rJ/tLPdw+o5Tlmofl4K4zBsgrbvnuqdHvZRRTAlJN50Ap+dU7BaxIKnydofK
+	 LduEhNuSDZiHg8rQ8QgjcIXGRaL0p07l2uYxmiCx+mDonif3+1tF8DwFCnet3Dt/DZ
+	 vMjSPVfGYf1+pGPYOMjMVCS9oL6P/qLBxGiMiC7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Fourier <fourier.thomas@gmail.com>,
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0904/1124] memstick: ms_block: fix double free in msb_ftl_initialize() error path
-Date: Wed, 16 Dec 2026 15:50:45 +0100
-Message-ID: <20261216145405.438263912@linuxfoundation.org>
+Subject: [PATCH 7.3 0905/1124] memstick: ms_block: Fix potential block buffer leak
+Date: Wed, 16 Dec 2026 15:50:46 +0100
+Message-ID: <20261216145405.464687739@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,45 +67,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thomas Fourier <fourier.thomas@gmail.com>
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-commit 28c026de19715af0cb170e067277bbfbd4e56c3e upstream.
+commit 5f68338613a7f1ec92abbc2f87df1b8bac46d564 upstream.
 
-When one of the allocations in msb_ftl_initialize() fails, the function
-frees msb->used_blocks_bitmap, msb->erased_blocks_bitmap and
-msb->lba_to_pba_table but leaves the pointers set. The caller
-msb_init_card() fails and both of its callers (msb_probe() and
-msb_resume()) call msb_data_clear(), which frees the same three pointers
-again.
+msb_init_card() allocates a block buffer, but msb_data_clear() does
+not free it. The buffer is leaked on probe failure, removal and
+when discarding the temporary card state used during resume.
 
-Do not free them in msb_ftl_initialize().
+Free it with the other allocations in msb_data_clear().
 
-This bug was found statically and is theoretical.
+This issue was found by our static analysis tool under development.
 
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
 Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/ms_block.c |    6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ drivers/memstick/core/ms_block.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/drivers/memstick/core/ms_block.c
 +++ b/drivers/memstick/core/ms_block.c
-@@ -1351,12 +1351,8 @@ static int msb_ftl_initialize(struct msb
- 			      GFP_KERNEL);
+@@ -1949,6 +1949,7 @@ static void msb_data_clear(struct msb_da
+ 	bitmap_free(msb->erased_blocks_bitmap);
+ 	kfree(msb->lba_to_pba_table);
+ 	kfree(msb->cache);
++	kfree(msb->block_buffer);
+ 	msb->card = NULL;
+ }
  
- 	if (!msb->used_blocks_bitmap || !msb->lba_to_pba_table ||
--						!msb->erased_blocks_bitmap) {
--		bitmap_free(msb->used_blocks_bitmap);
--		bitmap_free(msb->erased_blocks_bitmap);
--		kfree(msb->lba_to_pba_table);
-+						!msb->erased_blocks_bitmap)
- 		return -ENOMEM;
--	}
- 
- 	for (i = 0; i < msb->zone_count; i++)
- 		msb->free_block_count[i] = MS_BLOCKS_IN_ZONE;
 
 
