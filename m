@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434885;
-	b=RU8g4sZLvums5jyiI8efdyb2gdAg0C8/5XzxFyWXE7U1om9nigfqpJzTwdkaNOsGCUai
-	 KhtzKUG5idyAq1WdFp8UJNRs28kOooMy608ChZJv2XGtQSUodBnTitbcm48RSaqNQad8p
-	 VXrXDKiWoKoSvgfg6i/CXqMSrwipi3WXAn6eN5k8t6AnCUPWB2sIp/cnE/FQtghTvbTEf
-	 ebHXc1N37leHDycOaeVmRyRkeGfiEubZEyL2koXqwyO6F8hrHM9v9iw49K1579TWnVx0C
-	 XIyYp3+dbo+hPw4MkY6cCBpsC5hhpq1m2XmlVloUHT9Ct8FLVfjT32jJJkqjNOFLneg==
+	t=1797434887;
+	b=y0OyY1o/C86Ed77dbjl8PA0IQ3fpcJ4gRt6J2stEDD1UT4ajvSmcghxWImngTtWFobLs
+	 oNhLSa+aJ9NY/Sl57mx06enkwQ9UYCFQ4xnQuaTXFR64C87kbsWcFxHJejd6hh3r3TRun
+	 HjecI1reDs1zVkqVCHNC0ebMcR0uGThgjf2FXTiJmrSk8hNjo6wsXTTJbVeuDUdzJcaaB
+	 H6Pnor1tRcxcTBPuGyE2OKaZEaMSxG1ZpLFflhz39Qq0suAmLIPvFP5ydi8sKfXh0k3Gz
+	 KGzgs/I3hHQl1zvxVqH2VNDsyoBCyMeAsEePgO2Dn8mcZQ1dxXg2mOrsCAAHAbIUdUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
-	b=EZDnGhMXcog06XmmyJXryaDvb/TNuRGIaxKEpht/WAPtTynZkeQxLdlaKdHGR8h5dZ6O
-	 Gk7R7AraHjpXs4vIjhN/kmuJwUPH6SdKTwGZV9+EZtIlLqdf1/SsbtvLmxdrVs2NmtKIo
-	 oBZhRFgNaCbcQ8y93AxnzfBAW5O5btg8rx957NCKkTZSBnM4z7SyFCTNWgcBwLSpTx6Bk
-	 /mohzSBIDJYRWKZhqljp+nALH1MH11KpqqFtXov1IS+LaW8WmpskKcf9cuLSU/mCir96S
-	 9EyYfpbj1eSxK7bxm8BlKUyw6rNfyLlsq/pQzAeNPv24gQHhtVn1/PmL/uwyWrDA/EA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tXy3+oOeq+no0C/INNX/x6jNOwCTf2GAfgbsZCpL2Fk=;
+	b=D32efMydO+07hPaIw3iDY3YCP5bTPghQh0x08OgtQxo6Mr0lJJXuFfWLvkimhAGELz2D
+	 i+ZianYFEGieF3mfGYGD+XxQ7dB4uX3C139/DchgAzAEFT+F9ElDtheOrWScdtSx/iY1C
+	 1gOegGvbfBhBPybemMnZmsiUgFM44mt2vFfoPdec21+TfCj52lcZshqhVkKkr4lNNLrJA
+	 OkDJZK1EW1OWQuBxk9zWHnYcE0JRCR4GLR0gC9wPREGAw6Lb2KMswVmUMxwBX6LN2am+F
+	 1nrZjsKM8yrf4urZCA8sI0+zJg7RJ2Ydz7HUONUqCcBXHFg4bCCG9Yj6GU+8ItoQ83w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHX1PuWF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA48606A31D;
-	Wed, 16 Dec 2026 15:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF0606A32E;
+	Wed, 16 Dec 2026 15:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC0B1F00936;
-	Wed, 16 Dec 2026 15:28:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHX1PuWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B021F00936;
+	Wed, 16 Dec 2026 15:28:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434884;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
+	s=korg; t=1797434887;
+	bh=tXy3+oOeq+no0C/INNX/x6jNOwCTf2GAfgbsZCpL2Fk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbHhCCUmNdjFIPxS2xmhE0i3zG6eCUYQj0dvnYWdaGRvGVoRpH+ku8vnt4iCpeuGD
-	 SvLryaa8TrucoUxG/vp+ydH7vvqnn0fimsQcF9ANfzaAIi1tSMD+KrV8MmCUly+js7
-	 9Vplp+/s/8w+vQc+6SPxvFfnNgqn+7GrRCwGkw4I=
+	b=wHX1PuWFlEKIGELrSkr8wyuWMD5qT1yDvws1cQmPKKyWcLwH7/n5zQzmkiQiLh8WH
+	 BXxaj9MrbQmoHpZCa5QMyWEQWHUVmCcIRK92bd36ctrY9wmlqXwjqczPxRufzvqkDX
+	 YEJ8lh83TUJk6HUKvKnW/BMLHIR3I72YRRafPbgs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 7.3 0504/1124] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:44:05 +0100
-Message-ID: <20261216145355.102909550@linuxfoundation.org>
+	Zhu Ling <zhuling0805@qq.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 7.3 0505/1124] can: netlink: fix CAN XL PWM attribute sizing
+Date: Wed, 16 Dec 2026 15:44:06 +0100
+Message-ID: <20261216145355.127450409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,75 +62,63 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+From: Zhu Ling <zhuling0805@qq.com>
 
-commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
+commit 3949d692d64642d8921e4ad0d0e91ba73a668a4c upstream.
 
-When determining the device details was reworked in commit 5e6c3454b405
-("net: can: Use device_get_match_data()") there was no replacement for
-the previous handling of non-of instantiated devices via the device's
-id_entry which then results in a NULL pointer exception. The only
-in-tree provider of such a device is arch/m68k/coldfire/device.c.
+can_pwm_fill_info() emits the PWM capability limits whenever pwm_const is
+present, regardless of whether TMS is enabled. In contrast,
+can_pwm_get_size() currently returns 0 when TMS is disabled. It
+therefore underestimates the required netlink message size by the nested
+attribute header and 6 u32 attributes.
 
-Given the id_table only contains a single entry just hardcode the result
-of `platform_get_device_id(pdev)->driver_data` and drop the unused
-assignment to .driver_data from the table.
+Always account for the PWM capability attributes when pwm_const is present,
+and account for the 3 runtime PWM values only when TMS is enabled.
 
-While touching the id table, drop the unusual comma after the terminator
-entry.
-
-Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
+Fixes: 46552323fa67 ("can: netlink: add PWM netlink interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Link: https://patch.msgid.link/tencent_9A525E0656A4F7D4CA9CFA1AB1A4BFC6D706@qq.com
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3924d490-baed-49dc-880a-6fd1163cf08d
+Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/net/can/dev/netlink.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2077,10 +2077,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
- static const struct platform_device_id flexcan_id_table[] = {
- 	{
- 		.name = "flexcan-mcf5441x",
--		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
- 	}, {
- 		/* sentinel */
--	},
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -783,7 +783,7 @@ static size_t can_pwm_get_size(const str
+ {
+ 	size_t size;
+ 
+-	if (!pwm_const || !pwm_on)
++	if (!pwm_const)
+ 		return 0;
+ 
+ 	size = nla_total_size(0);			/* nest IFLA_CAN_PWM */
+@@ -795,9 +795,11 @@ static size_t can_pwm_get_size(const str
+ 	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO_MIN */
+ 	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO_MAX */
+ 
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMS */
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWML */
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO */
++	if (pwm_on) {
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWMS */
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWML */
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWMO */
 +	}
- };
- MODULE_DEVICE_TABLE(platform, flexcan_id_table);
  
-@@ -2148,6 +2147,15 @@ static int flexcan_probe(struct platform
- 		return PTR_ERR(regs);
- 
- 	devtype_data = device_get_match_data(&pdev->dev);
-+	if (!devtype_data)
-+		/*
-+		 * If the device was instantiated via the traditional platform
-+		 * mechanisms (i.e. not by device tree), device_get_match_data()
-+		 * returns NULL. The only remaining such device is mcf_flexcan0
-+		 * (defined in arch/m68k/coldfire/device.c). Pick the right
-+		 * device type for that.
-+		 */
-+		devtype_data = &fsl_mcf5441x_devtype_data;
- 
- 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
- 	    !((devtype_data->quirks &
+ 	return size;
+ }
 
 
