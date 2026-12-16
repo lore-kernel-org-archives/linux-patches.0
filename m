@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441914;
-	b=DDnkxeDfEYxyBGPx3IbHFHvSk7bW/XB1QcIB+XmjAipmgLUIkDY3QSKIFtZDEPiodXd8
-	 ndm2N7CbGFeGGG3836fjTgl06PoHG+Q2wbqWUBo2nPRG0QmDh6KR/1SzlIA4KiUoLCfpr
-	 pBugG095lesiFwbKS8KbhPEGNAX5m2Kp09UWDYnDf+bxo0+nO8hRIe00QpcDZaYjzPSAb
-	 r8/U55SDxEknXzefk7o+FkV2Qp/LgU/RPqLI8eeUJuq/0CUU2UkKiXghYbTRqJHt8G+yH
-	 6tH/19PuTT/aL3hkcpVTBan/Zd6wgxWU1AuY3IZREZVSztxGwvLsZAsePCSYivtvRIA==
+	t=1797441918;
+	b=1t99mApHIB6+pHBe/tGC3Yxab0D9MQtmIsR2BFAeShzduyp1WR6iKzAjEPGn53aAPNoL
+	 Q1AdGhNRCU8qo81MPvzmLSpjHqPSkRotHMeBukxFgNglN6x9u3+adUKIYeOw12nDVjtN0
+	 knj+z8V1RhGw6OmnWAZoIFv1gqmUlBS8Oh5CqfNqvnuk58Rafp5WgSID5RJ7+KjPfx82u
+	 y2UL1kD0DkPW3L+WaJPkzd1pNs+ttxN5cMYJfWsFHQlE6ACiRluCgoYX4AXtHwpQTzLkF
+	 6ZV1yRGZ3vMSpDhWP7y/AWNEPmRB25VzsRfDjV2irxmtH7U3bacJAoXp0MfEz9xyZwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eTua6Z2coR8l+8YFJFX2On8n61iOrgr5VERK5xI1CJU=;
-	b=fT5Z9/zZYymFz56yVfpxBmkbhLJMVz4f0xVvozUBZMqSpt/iH6eK7ppvOMDD+YeMt1xH
-	 rfF3NEbnae+9jDdRqu7YaSFleVDvgtqcVanrdNPrREYQh25Mx/Lq9fZBx/ht+rVdtRP5P
-	 HEDCx4er6Z8/c465dGguNrNxK9liKou6I8/nySh5jtW4bDh8cvGqTX//24M0SMVFGZbxr
-	 ydm3F6lgXng7/EMhaeg179PSqNpnBSwin6phJ8wg9DmtFS72Zj5FwNw5+Dxa+o/N/ujjF
-	 ZHeSmOErbGHl5cbjIpMpBhJiJnVNCrutN7RBQn2tsW1BEIwCH0BQI/SFnYi5oT0d3yA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kt9e06/bNAKleG/ellOCi83dAi262k02weAMzigJLEM=;
+	b=aZBQyWDMHPSGg4EXsXvaR1wnVDfvDHHRQS5xDG0ZqiN2E7kqKkdHj6hwYuSYI/gVnPQT
+	 1qY0qcRlNA5Qx8q2CQ5mHNQaUCS4Zg0Kbt9Z52YK3Lt3F1p55yy8YeS1IlvXYJQczjXo4
+	 5cUxCymfh/TUnt7JH8tJbpjOMWoIm7tj5ESmTK8Y9iAYsVmvVCw0Od9ANmXiBOzrXG9kT
+	 ZfJPzy9je5jYyjA1ZrRb6uEv/x0YLVuppqj3c5TEem34UvHsMJa8IXqSxDIt1F1XJmPWI
+	 XXQfnAi8jdNWsO2MUpHKqGRoHDU/mJN0UHRDETsUQ2cIUHddIIVCtaZarg19JWEP76w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ4aU+CO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOsIDgph;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BF5606A320;
-	Wed, 16 Dec 2026 17:25:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C53606A321;
+	Wed, 16 Dec 2026 17:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MZ4aU+CO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807B01F01566;
-	Wed, 16 Dec 2026 17:25:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOsIDgph
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1B31F01562;
+	Wed, 16 Dec 2026 17:25:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441914;
-	bh=eTua6Z2coR8l+8YFJFX2On8n61iOrgr5VERK5xI1CJU=;
+	s=korg; t=1797441918;
+	bh=kt9e06/bNAKleG/ellOCi83dAi262k02weAMzigJLEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MZ4aU+COzbnf3aRlVzoaGIOMI5LYJNRXVcMTfY1oxLzrN1iXQHalu7TnoLWog1kg1
-	 yqBWVCC8GmU1h+7n2JtiToZrURMWSIBtTMZ0bS4fXJFHJcjsZCmETtBP9LnahepMd5
-	 OeTKYo+EUYaNroDNKi+tVZOViCPxlwD+325Vnccg=
+	b=mOsIDgphUjRSEi+v4makroErw26XT6YuZt4YfhAQJNvTVHInYAOvlmOQlYFNKndk5
+	 T6Z4C1lpsBQInGE1T5TbuAoYlucVT7Z0yM0yeRSziFf34JamIrEOEERXECs2uUybxI
+	 X3ePBO8VQ0zLtxLT11GmUjKlX/ZrMtc/O+k0Yqpg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.12 547/747] USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
-Date: Wed, 16 Dec 2026 15:50:17 +0100
-Message-ID: <20261216145320.544460342@linuxfoundation.org>
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.12 588/747] cpuidle: psci: Skip SET_SUSPEND_MODE when OSI is unsupported
+Date: Wed, 16 Dec 2026 15:50:58 +0100
+Message-ID: <20261216145321.508244651@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -62,60 +61,53 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Weihong Guan <weihong.guan@gmail.com>
+From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-commit 5bd1507e726887d82629fb7653c63d61bf7405a6 upstream.
+commit 6cb66a7c4897f5011b954c7ed15ffa43c9a49bf9 upstream.
 
-The WCH CH347F (1a86:55de) presents its two UARTs as CDC ACM
-interfaces whose descriptors advertise only line coding
-(bmCapabilities 0x02), yet it carries out SEND_BREAK: on (0xffff)
-then off (0) drives a BREAK on the UART. Since 66aad7d8d3ec ("usb:
-cdc-acm: return correct error code on unsupported break"), cdc-acm
-refuses TIOCSBRK on such a device with -EOPNOTSUPP, so
-tcsendbreak() fails.
+The PSCI cpuidle domain probe calls psci_set_osi_mode(use_osi) after
+creating the power domains. When OSI is unsupported, this still calls
+SET_SUSPEND_MODE to select platform-coordinated mode. Firmware that
+does not implement this optional function may return NOT_SUPPORTED,
+causing the probe to fail with -EOPNOTSUPP.
 
-The CH343 had the same trouble and got MISSING_CAP_BRK in
-14ae24cba291 ("usb: cdc-acm: Restore CAP_BRK functionnality to
-CH343"). Give the CH347F the same quirk. Match its control
-interfaces by class: its interface 4 is vendor-specific (SPI, I2C,
-JTAG), and a plain USB_DEVICE() entry has cdc-acm probe it and fail.
+When OSI is unsupported, the PSCI specification allows the OS to assume
+platform-coordinated mode. Skip the call in that case, and request OSI
+mode only when psci_has_osi_support() is true.
 
-Tested on a CH347F EVT board, each UART wired to a CH583 whose
-serial bootloader is entered by a BREAK: without the quirk
-tcsendbreak() fails with -EOPNOTSUPP on both ttyACMs; with it the
-BREAK reaches the CH583 every time on either UART, and the
-bootloader's test suite passes on each, 61 of 61.
-
-Fixes: 66aad7d8d3ec ("usb: cdc-acm: return correct error code on unsupported break")
-Cc: stable@kernel.org
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-Acked-by: Oliver Neukum <oneukum@suse.com>
-Link: https://patch.msgid.link/20261130044249.178335-1-weihong.guan@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 12acb348fa45 ("cpuidle: psci: Move enabling OSI mode after power domains creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/cpuidle/cpuidle-psci-domain.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -2080,6 +2080,9 @@ static const struct usb_device_id acm_id
+--- a/drivers/cpuidle/cpuidle-psci-domain.c
++++ b/drivers/cpuidle/cpuidle-psci-domain.c
+@@ -172,10 +172,12 @@ static int psci_cpuidle_domain_probe(str
+ 	if (ret)
+ 		goto remove_pd;
  
- 	/* CH343 supports CAP_BRK, but doesn't advertise it */
- 	{ USB_DEVICE(0x1a86, 0x55d3), .driver_info = MISSING_CAP_BRK, },
-+	/* CH347F likewise; not its vendor interface */
-+	{ USB_DEVICE_INTERFACE_CLASS(0x1a86, 0x55de, USB_CLASS_COMM),
-+	  .driver_info = MISSING_CAP_BRK, },
+-	/* let's try to enable OSI. */
+-	ret = psci_set_osi_mode(use_osi);
+-	if (ret)
+-		goto remove_pd;
++	if (use_osi) {
++		/* let's try to enable OSI. */
++		ret = psci_set_osi_mode(true);
++		if (ret)
++			goto remove_pd;
++	}
  
- 	/*
- 	 * Lenovo Yoga Book 9 14IAH10 (83KJ) — INGENIC 17EF:6161 touchscreen
+ 	pr_info("Initialized CPU PM domain topology using %s mode\n",
+ 		use_osi ? "OSI" : "PC");
 
 
