@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435217;
-	b=HZDBBIIbs4Ez8VRQ5cwfLPkFf3fGWYJ4JjuXiW3nf+a52wCWOGzWF7zGmMok/kdXtNpT
-	 Up2APug9x0PuvbonEjmGiGQ7fVUCrN+fypp5eJQHg+1my4JAcWqb4zHyqi1AQO3mZ+8ri
-	 dPOjA6fO2/0A8JNq3b3modv4kjCb3em8R+nKt9dwYlWWG9TKafMKOON60Fo+UAHE8rEIL
-	 wj6uJ9UJMhcA6Tg+quAk25MzZCwYvtYzhggzYU6R74Ze1PPjdQxiSbfDzzF6SCIq4niDM
-	 Wc6BTjCdL4eIVN37MjdHSe10GC/7MAjux2e69SY6wYoXpNDPo05k6UdOSZFSPu+7UVg==
+	t=1797435220;
+	b=PIsenVSUoeuTrf0fJ5DdkQdbY1c6lg7xAkhTKExQ8lmOecjJPU8zKAgfqv62Y+1mSFgJ
+	 ADWXENNYLdfoScbd/CPRuy33Tg7ZhJBKCqYYH7S+UKEPRTT6Vr4qLB3hMs9iLI524jit0
+	 v25xhMExNouzTmsMWGZmEl72mhRN13UfP82mOcdTLLR3t09+WbLYWAod//WX1ZYlS5nhC
+	 9NNIKpds/SMucn9PPnHCCK3QN8jBpNy4nuFP0IafAAyNfBpv8100v3RTm6CI3NJV7HB6n
+	 dVDwGMt5Rw7kxkbBqWRpqONOIraCBAxjhiwzJcM3V2QXv4mviNNfW4fd2x2Sa52Y1zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z/TdV4LyptJfJPcNZY2yjbh1xrVaVcAx6QjG4/KCRgk=;
-	b=pOTlkhcwTp3CNOhkpi03OkAQ4TGKri2tlS6MD50WK+JjtFdvzF/Le6Oo+JuWXuUzjocY
-	 9DdvGH8a32OuqwIstXM9Ok66wlgRF2n736SCjcLEdyKGuoDZZYTwv6hCNhA6eVKXJiPlm
-	 NHztAG3CmYhTu8majX8l2DOXC9DbiHfD3iqhspiGywRjWLQtfr1SuxuA9xdmClVM09+PZ
-	 pX6NiQ5oqV1zNuugv11WaOuRBOcn3EiDmi29YKJo1GoR9BawUwiFxbSXGHFQ9LEJXkv0s
-	 Gb2/YgkmnnnmCP3UdQeYB5WRbD3XzFSiVk6v24cTiLOG4q0JXvCiHFU5TzOY40m7vDQ==
+	bh=aLCDTBxH5XBfVHeOMjB4cPFB/I2K6wFRBEO3bKPNHWk=;
+	b=CTf3IPaOiav4UJDXH5O7QPYTIm6kRm6jiPUZmx5CQxUA0ybnNycVToWkRRSx2x2k5F+4
+	 KPB8r2xpZv/1UpUHWIeOmZGLjM2Whz1AQ7xUHVaNwyeTJDqbZtmZtgCnULohuKuy8jxc2
+	 sOieJjI+CJcIz19lMf7JtCkyCGryfT7kAIdGW6XhnMKAgyU0vhgamcktG4PnhWLZyBzPy
+	 5v+sJT6CRG93FrDopu4ixdY0r/JfsQeoTzDijhx9vmYZhiH230q4vqZfq/81Rrp54906i
+	 PPRH2U/72HsYNwx+Jiq/qokXHsGBt1all3SSVXd/GBeP9CbfHnY8Z9nZOWaawz1VuCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Tn9/stbM";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ticKp/cQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D632B606A31D;
-	Wed, 16 Dec 2026 15:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BDE606A320;
+	Wed, 16 Dec 2026 15:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tn9/stbM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3573C1F00936;
-	Wed, 16 Dec 2026 15:33:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ticKp/cQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0104E1F00936;
+	Wed, 16 Dec 2026 15:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435217;
-	bh=Z/TdV4LyptJfJPcNZY2yjbh1xrVaVcAx6QjG4/KCRgk=;
+	s=korg; t=1797435220;
+	bh=aLCDTBxH5XBfVHeOMjB4cPFB/I2K6wFRBEO3bKPNHWk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tn9/stbMmgG9hcP8A8qFjnFpvAUw+QXbvWEiRIws+BFyseYZHNu2kbkoY3xrrhYDK
-	 cbnT61FSJJWk6Gne8aSTpbeVMDIbOqKCwvZNr2/Z2e2gB/R2n59bxi5k4fQAZZx8tm
-	 YvC6XZCO6GsHldG0WLn2cj2kuYsRV6MUxQOrPUys=
+	b=ticKp/cQsR1dP4uXHaMQ20+HWrl+nNdf5XUndkMn59UBSNO7niL5TybhSD6sK2ihw
+	 gkMaf2G++UwxmT2BkaXHcQVGnBiUw3XSbeUyoJMmxZvCof0WfB+9duFRnRJtpOnjtH
+	 cq+CyhNrW6Jm7oq3rwpEpC1SzAaCPoB1UPJhOMjE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Christoph Berliner <caberliner@gmail.com>
-Subject: [PATCH 7.3 0614/1124] drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
-Date: Wed, 16 Dec 2026 15:45:55 +0100
-Message-ID: <20261216145357.995509975@linuxfoundation.org>
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jocelyn Falempe <jfalempe@redhat.com>
+Subject: [PATCH 7.3 0623/1124] drm/ast: Add an option to disable Write-Combine
+Date: Wed, 16 Dec 2026 15:46:04 +0100
+Message-ID: <20261216145358.236742798@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,91 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christoph Berliner <caberliner@gmail.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-commit 6aa8bc0cd6f3d51df869ddb5201c062f6471f4c2 upstream.
+commit 204a4125a7e3c3e414448a1dd76d161ba4bf8797 upstream.
 
-MODE2 does not reset the CP HQD registers on gfx9 APUs. "drm/amdgpu/gfx9:
-deactivate all compute HQDs before MODE2 on APUs" deactivates all compute
-HQDs before MODE2 except the KIQ, on the assumption that
-gfx_v9_0_kiq_init_register() reprograms it on resume. It does, but the
-KIQ HQD is then still active, so kiq_init_register() takes its "disable
-the queue if it's active" branch and issues CP_HQD_DEQUEUE_REQUEST right
-after gfx_v9_0_cp_resume() has halted the MEC and put its pipes into
-reset. Recovery itself succeeds, but the CP fetcher never becomes idle
-again. Right after the KIQ setup CP_CPF_BUSY_STAT shows a pending HQD
-message (HQD_MESSAGE_BUSY, HQD_ROQ_ALIGN_BUSY, HQD_ROQ_PQ_BUSY,
-HQD_FETCHER_ARB_BUSY). From then on CP_CPF_STATUS keeps HQD_BUSY,
-CP_CPF_BUSY_STAT keeps HQD_ROQ_PQ_BUSY/HQD_FETCHER_ARB_BUSY and GRBM
-reports CP_BUSY, while CP_STAT and CP_CPC_BUSY_STAT are 0 and no HQD has
-pending work. The RLC therefore never sees the GFX block idle: clock
-gating and light sleep stay off (RLC_GPM_STAT), gpu_busy_percent reads 99
-and the sclk stays at the top DPM level until the next reboot.
+WC-mapped video memory presumably has PCI I/O bursts that interfere
+with real-time tasks. Seen on AST2600 hardware.
 
-On a fresh boot the KIQ HQD starts inactive and the CPF stays idle after
-the KIQ setup. Run the CAIL deinitialize sequence that is already used
-when unbinding the driver (gfx_v9_0_kiq_fini_register()) before MODE2 on
-APUs as well. The dequeue is then handled while the MEC is still running,
-exactly like on unbind, and the KIQ is set up after the reset the same
-way as on boot. Nothing uses the KIQ after this point of gfx hw_fini
-during a reset: KCQ unmapping and the GMC TLB flushes are skipped while
-the reset domain is locked, and KFD only uses the KIQ again in post-reset,
-after it has been set up again.
+Add an Kconfig option to ast for vmapping the video memory uncached
+if CONFIG_RT=y. If set, video-memory access is slower, but avoids
+I/O bursts on the PCI us. Mirrors a similar change to mgag200 in
+commit b593ea940623 ("drm/mgag200: Add an option to disable
+Write-Combine").
 
-Tested on Ryzen 5 5600G (Cezanne, gfx90c, GC 9.3.0), MEC firmware 0x1e3,
-HWS enabled, amdgpu.noretry=1, with forced MODE2 resets on an idle GPU via
-amdgpu_gpu_recover. Without this change the GPU stayed at 99 % / max sclk
-after every reset (5 forced resets, each from a fresh boot; one run
-instrumented: CPF idle at the start of gfx_v9_0_hw_init() and busy right
-after gfx_v9_0_kiq_resume()). With it (3 forced resets, two of them in the
-same boot without a reboot in between): the KIQ HQD is inactive at
-hw_init, the CPF is idle after the KIQ setup, and after the resets the GPU
-idles at 0 % / 400 MHz as after boot, with RLC_GPM_STAT back to its
-pre-reset value. HIP/rocBLAS and Vulkan work afterwards. Not tested on
-other gfx9 APUs, and not tested with a reset after a real hang.
-
-Fixes: c3988a7ad479 ("drm/amdgpu/gfx9: Fix Ring and IB test fail after mode2")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6206
-Assisted-by: Claude:Opus 5.5
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Christoph Berliner <caberliner@gmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 20f26c255b8269e346e9258954f721936f454a13)
-Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Fixes: f2fa5a99ca81 ("drm/ast: Convert ast to SHMEM")
+Cc: <stable@vger.kernel.org> # v6.2+
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20261120155821.119377-1-tzimmermann@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c |   13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/ast/Kconfig  |    9 +++++++++
+ drivers/gpu/drm/ast/ast_mm.c |   13 +++++++++++++
+ 2 files changed, 22 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -4111,7 +4111,8 @@ static bool gfx_v9_0_deactivate_hqd(stru
-  * active, because KFD cannot unmap/destroy them while the reset domain is
-  * locked. After MODE2 the MEC then resumes with stale HQDs and the HWS no
-  * longer answers (qcm fence timeout on the next KFD queue). Deactivate every
-- * active HQD of all MECs except the KIQ, which is reprogrammed on resume.
-+ * active HQD of all MECs except the KIQ, which gfx_v9_0_hw_fini() deactivates
-+ * separately with the CAIL deinitialize sequence.
-  */
- static void gfx_v9_0_deactivate_all_hqd(struct amdgpu_device *adev)
- {
-@@ -4181,9 +4182,15 @@ static int gfx_v9_0_hw_fini(struct amdgp
- 		gfx_v9_0_deactivate_all_hqd(adev);
+--- a/drivers/gpu/drm/ast/Kconfig
++++ b/drivers/gpu/drm/ast/Kconfig
+@@ -14,3 +14,12 @@ config DRM_AST
+ 	 is bound to the driver. These GPUs are commonly found
+ 	 in server chipsets.
  
- 	/* Use deinitialize sequence from CAIL when unbinding device from driver,
--	 * otherwise KIQ is hanging when binding back
-+	 * otherwise KIQ is hanging when binding back. MODE2 does not reset the
-+	 * HQD registers on APUs either, so do the same before MODE2: otherwise
-+	 * the KIQ HQD is still active after the reset, kiq_init_register()
-+	 * dequeues it while the MEC is halted, and the CPF stays busy, so GFX
-+	 * never goes idle again until reboot.
- 	 */
--	if (!amdgpu_in_reset(adev) && !adev->in_suspend) {
-+	if ((!amdgpu_in_reset(adev) && !adev->in_suspend) ||
-+	    ((adev->flags & AMD_IS_APU) && amdgpu_in_reset(adev) &&
-+	     amdgpu_asic_reset_method(adev) == AMD_RESET_METHOD_MODE2)) {
- 		mutex_lock(&adev->srbm_mutex);
- 		soc15_grbm_select(adev, adev->gfx.kiq[0].ring.me,
- 				adev->gfx.kiq[0].ring.pipe,
++config DRM_AST_DISABLE_WRITECOMBINE
++	bool "Disable Write Combine mapping of VRAM"
++	depends on DRM_AST && (PREEMPT_RT || COMPILE_TEST)
++	help
++	  The VRAM of AST GPUs is mapped with Write-Combine to improve
++	  performances. This can interfere with real-time tasks; even if they
++	  are running on other CPU cores than the graphics output.
++	  Enable this option only if you run real-time tasks on a server with
++	  Aspeed graphics.
+--- a/drivers/gpu/drm/ast/ast_mm.c
++++ b/drivers/gpu/drm/ast/ast_mm.c
+@@ -74,6 +74,18 @@ int ast_mm_init(struct ast_device *ast)
+ {
+ 	struct drm_device *dev = &ast->base;
+ 	struct pci_dev *pdev = to_pci_dev(dev->dev);
++#if defined(CONFIG_DRM_AST_DISABLE_WRITECOMBINE)
++	resource_size_t base;
++	u32 vram_size;
++
++	base = pci_resource_start(pdev, 0);
++
++	vram_size = ast_get_vram_size(ast);
++
++	ast->vram = devm_ioremap(dev->dev, base, vram_size);
++	if (!ast->vram)
++		return -ENOMEM;
++#else
+ 	resource_size_t base, size;
+ 	u32 vram_size;
+ 
+@@ -89,6 +101,7 @@ int ast_mm_init(struct ast_device *ast)
+ 	ast->vram = devm_ioremap_wc(dev->dev, base, vram_size);
+ 	if (!ast->vram)
+ 		return -ENOMEM;
++#endif
+ 
+ 	ast->vram_base = base;
+ 	ast->vram_size = vram_size;
 
 
