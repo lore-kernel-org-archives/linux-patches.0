@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442854;
-	b=ZWHUnnj3QfyEjdRonMuQBU9uMr4IzWotGWKhB4OXvhW7NivYkC3hNoDLBUSl8gaYDfQe
-	 lWOKIydkdIYQ8wBNL9BnN/1odF7PVBAn6coyU8V+3fta1twqSF//PTY8vb53ibdilrNvE
-	 dyLTe3hV1vETUDIpleZrdFSlUzvf0Z6HQ5p7xMaY65Gumc0m7ACLsVvFyyrO3RobUR/7p
-	 +vn+ykRX3beTX9peFbthj1Q4ne+W3UPWjDqbVq3HzFNjKuLZAfouoPcN75fJNM8yWBSWH
-	 GAxbsjaBauyIIZrJSzZYxKptQ6rgmPuezmUjfabZhcK93MttB8H7WKyqMQARuXieINg==
+	t=1797442856;
+	b=M6YnBp1+ynVjb6Fw5T1zAZbNGBVmGKBjkKkLQ54mQrKWRvnH/Bd+kp7y3VhugClgh07/
+	 d57CRIwzY9p9WcNzTaDZZVxaMmO//K0cI+pB33ZCkpPC0FiRhK59/ziWohXP8VKOGl4Mu
+	 box8gjKyQDpEyX6TdIXJ/m4f8RT9d48t9wQohwS+AJxmfp8U3o8y3hUTEszT2h3Bz2z2X
+	 pGgGFyh7TXHvCGQEFOi84apxoH2UKsvXQFupSJaZ9DYcZ7KyeOlRJSsPwroYFsQETF2I8
+	 GjWpDSWySi6ZXaAJ1NkRwKjE8EjrFaQq2Ff361peviYU+wKdiy0kJTK/t+36z1Rm8cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=weK0dcnrsrMjeFZ8DmfaIBiJLdnRh9fY9wHl704jaL0=;
-	b=O9OxU6Pci4IJTOpqB1EtjflryoNhH+bMxwgCM6K6D8aIK5HC+ES1XyUR7uWHxWezhbaO
-	 L9eCuhYFbJ8GXIbJayq33BXxTu3OfDIirdZVfVHd+ZsV3YeZI6MR7xlFhgloNQ2gs0S/Z
-	 f/0GYafcdLNJY+nfcnR/+b9ezedvrPkELZX+PxCDDLfkvVr/yq65E46MJO5DR4FDy4ThQ
-	 FYWP0zpXfAbpujdteiOD3pKIUFZ/3yqDRsuI2Kntjoonxk7SQYoWuQVlc8ia7HK8yBbqQ
-	 movC7RWaMSW1w+qBmdr6Yxv6Dca5nIqHE68KHAXZ1/JuZIncBPfzFFBvqv5TRNrMNnw==
+	bh=wb1TS4mlPJqEKO04F+3IJdVX88WlLCgRh6MnUG23rYM=;
+	b=Zex9OCuSOkEySaXa9z6yaeIOH7R4HMXYEJfxpFlKxBYKxGFf/ur93kmhmGJ5OlwvbuVm
+	 X9YhHm0CNFxpZup9KgqWTXVRNJvE6FSm/Bmq6n5+mZrOJTGY7TuZfV+10pLqrtVs0aie5
+	 BIDipFzXxSnJGoxyM/arCWBNMnEQEhLzztJyXB+5YIjYrmbu5qH4Cr7W+ep2hoa7FaVal
+	 GeFCQ9UH6Jfm4QOHTi0kxylk06csiTmOU28uZmGfQH9TtxCu0BJidnFUaGJj6wU5nQZ4Y
+	 +kBWi6GVLybgtn2vNoX9Yos/R3ICpQRoEzOZxzcMH93azYUyjOljGOkT5EgR2RsLBTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eEX7DO+q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajogbrW2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2075B606A336;
-	Wed, 16 Dec 2026 17:40:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FCF606A32D;
+	Wed, 16 Dec 2026 17:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eEX7DO+q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFD31F01562;
-	Wed, 16 Dec 2026 17:40:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajogbrW2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E941F0156C;
+	Wed, 16 Dec 2026 17:40:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442854;
-	bh=weK0dcnrsrMjeFZ8DmfaIBiJLdnRh9fY9wHl704jaL0=;
+	s=korg; t=1797442856;
+	bh=wb1TS4mlPJqEKO04F+3IJdVX88WlLCgRh6MnUG23rYM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eEX7DO+qJjFWK2U17gf0y0VeXSq1imZMSwFrOjGA6ovw4fCA/IaZBewK4CTK9m6hF
-	 lzRQVkHgBXRY1sTcX+E9Wp6nAamjZ3tiLyfj1T8FNXY8rJJDk72rDbqgfzaoMJFg2Q
-	 HK7oWMi7HUN9UZtsuByhJ9pdhbh9rnOYW+ZibV8Y=
+	b=ajogbrW2nUKt5sXhYHJuIJWkyYkQzPGhPgu5QafJcwKLQjkJ6TpQKS6XtXDORs6cW
+	 EMBLaDDSmotv4CRPsrC5Iu/IlMMtfEW0+IpBSBqQPwDriWsnmkrFoeYxTI5HgAxRl1
+	 aAPUH4VrwJjoffzmEFFrxjP1duSMvwQ5obHXCMB8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	James Clark <james.clark@linaro.org>,
-	Li RongQing <lirongqing@baidu.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	Andi Kleen <ak@linux.intel.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 184/631] perf intel-bts: Free the old snapshot reference array after growing it
-Date: Wed, 16 Dec 2026 15:46:00 +0100
-Message-ID: <20261216145259.039580281@linuxfoundation.org>
+Subject: [PATCH 6.6 185/631] perf hist: Fix branch_info index for sample weight
+Date: Wed, 16 Dec 2026 15:46:01 +0100
+Message-ID: <20261216145259.064361141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -77,46 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Li RongQing <lirongqing@baidu.com>
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-[ Upstream commit e48155a1bbf1a867d76241c66bac270aa0509dde ]
+[ Upstream commit 0e263803702d7cdc182f3f9f81f721cdf7569664 ]
 
-The snapshot reference array grows when a mapping index exceeds its
-capacity. Its old entries are copied into a new allocation, but the old
-array is abandoned when snapshot_refs is replaced.
+iter_add_next_branch_entry() is called once per branch and uses &bi[i]
+for the hist entry, but reads the weight from bi->flags.cycles (i.e.
+bi[0]) for every branch, so every entry is weighted with the first
+branch's cycle count.  This is incorrect when the branch stack contains
+more than one entry with different cycle counts, as the weight of each
+hist entry fails to reflect the cycles of its own branch.
 
-Release the old array after copying it so expanding past sixteen
-mappings does not leak it.
+Use bi[i].flags.cycles, as the surrounding code already does.
 
-Fixes: d0170af7004dce9c ("perf tools: Add Intel BTS support")
+Fixes: 0e332f033a8216fa ("perf tools: Add support for cycles, weight branch_info field")
 Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Cc: Andi Kleen <ak@linux.intel.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/arch/x86/util/intel-bts.c | 1 +
- 1 file changed, 1 insertion(+)
+ tools/perf/util/hist.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/arch/x86/util/intel-bts.c b/tools/perf/arch/x86/util/intel-bts.c
-index d2c8cac114702..044e859ca4b42 100644
---- a/tools/perf/arch/x86/util/intel-bts.c
-+++ b/tools/perf/arch/x86/util/intel-bts.c
-@@ -295,6 +295,7 @@ static int intel_bts_alloc_snapshot_refs(struct intel_bts_recording *btsr,
+diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+index aa450cc2648aa..6170cf94ca52b 100644
+--- a/tools/perf/util/hist.c
++++ b/tools/perf/util/hist.c
+@@ -963,7 +963,7 @@ iter_add_next_branch_entry(struct hist_entry_iter *iter, struct addr_location *a
+ 	 * and not events sampled. Thus we use a pseudo period of 1.
+ 	 */
+ 	sample->period = 1;
+-	sample->weight = bi->flags.cycles ? bi->flags.cycles : 1;
++	sample->weight = bi[i].flags.cycles ? bi[i].flags.cycles : 1;
  
- 	memcpy(refs, btsr->snapshot_refs, cnt * sz);
- 
-+	free(btsr->snapshot_refs);
- 	btsr->snapshot_refs = refs;
- 	btsr->snapshot_ref_cnt = new_cnt;
- 
+ 	he = hists__add_entry(hists, al, iter->parent, &bi[i], NULL, NULL,
+ 			      sample, true);
 -- 
 2.53.0
 
