@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438896;
-	b=WWz0k3xZstsV5jjq1GxLOY6a+6ijv3MyEtxoY2izWp5TDWmPHrAGuAiqvwieJvwcbe26
-	 GAZwohK2sokwibydX1SeynPGGNKBy17ElEmsIefZ+Ku74Yc1iURnUzjHTpFBsh6TQeWvI
-	 JuF3rh7zdKfAVA2BBkHoNi0QvL7YHcPdXiiHJxWtuEH2MxjHniOoJCmBg3YUlAFXQTzGT
-	 3owRPqZS16rzcEsk2zb5ICmVaNOTurIcDzJCSR5Zrc/Kr+sasMFYC115vX8K7cV/qbc3/
-	 f7GxLIzVBBxC+LKWj9uyhBnA6AjCBUHt53zIrr+uI3hCHzf/wB49py+uLL2eaOdSoAg==
+	t=1797438901;
+	b=0W86pEpGn2NFYj7gCbqQpKWonprFLk78QKqDoVEWLOEVzLu4Koj8ResAmcazlyYEYFuI
+	 bo7hQunjpvN55cQG8qMqQg2EWg4e2I+yAjrC6foU2mn2C313nNboKWhC9bkJaz9QeEsRz
+	 3ogDwC87Wbhyoqb2sz0g5tnL/aDMtUIt71gbYXGE3OhZoB/WCRdKlEnTlR5kGNRWiR/CZ
+	 DMrZTONFhOzlxFgrwM8UUGvyPr7KISBJyTAINkawwSCuTGQW3RkeX6m2PR9eJHzo5xnL3
+	 ylDC9dka42r4F+5ibhAg+qYila32Wbx39dHdDFErW0EUUNraESrH2LWpXzHRdJJqG9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438901;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AHpZ3AuR7dkDsztFJJIFNE+pFeH0EmVpcXH4HmoZrJ4=;
-	b=cRt3IOI9m58I6VyPFJrpgo0DTTp50eZC6Av3wPX21z+Ul3w21bbHpViaCh5wL1q2qOir
-	 1WBS01ERnZmpjilkX12R33sGznR3AdSBTP01HCUVCCdtLtd6hRH2T+HPDMVkz6VA48/7W
-	 ZGSZ2A22FCvN1pNay8ZeSXgagEUpq/T6bi67NqpPuKM6EH4ED/OJ0BneuULxNzjd0PbLn
-	 zch1KMy00UlNb8hCEiV9y94xnw4n7Az4p+tN8uJAYrovR9j2s1NiYgm/vRwmzaire1Tis
-	 rp9kTuSanW+pZ77ewJc5ibjoF41Ykpp7riyc4yvyGqyK1b8Daj/veo/dkK79Pbm+5cQ==
+	bh=odyupep9PCC0PC6KAzoAcT0x6qzHqktttJi/ZqrV/Ic=;
+	b=N4UMI9l6i/0kJJerK9YZ4WCtyC+eaS3r0woNhz6DTauXe+uUCnyzkDfq75QWN0oqamGB
+	 QN3MyswLPCIS7b+fBW2rQNumxbquQR92R6AdaIdb5KZaQcqSR6TCaQdhhbgxItPspUTsd
+	 ZWtuOgJtN+nLHcIDGTHI52YatLarDuARmTMel6BSLb+QQCQWfmyvy1VIMwEHKF0In+aYj
+	 42WJHRiCf4OfjoRoU3dsr+RXDYKkwRfPqBN9hrMXwZhnK5L9qtIOkAwFs5dKFxi/iH1TH
+	 xSlH0KlTKS1ejs+COppH9uDNUX6vQsI0q4xPXwBO1wYneIGZJ9e8YXNTkJ7aQRN/vkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bRUcPLM+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0swzS7e+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345FA606A322;
-	Wed, 16 Dec 2026 16:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1651606A333;
+	Wed, 16 Dec 2026 16:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bRUcPLM+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5025E1F01562;
-	Wed, 16 Dec 2026 16:34:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0swzS7e+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 028B11F01567;
+	Wed, 16 Dec 2026 16:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438895;
-	bh=AHpZ3AuR7dkDsztFJJIFNE+pFeH0EmVpcXH4HmoZrJ4=;
+	s=korg; t=1797438901;
+	bh=odyupep9PCC0PC6KAzoAcT0x6qzHqktttJi/ZqrV/Ic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bRUcPLM+GR+JBz8NuUt/JYcA3Vli0GYrMUarOSijzwztpmQoYxZTehQvqgwFDuNoo
-	 v/vc4R9siJ3s19ZmTJzaiXiZygJnNxDako2ZPopw6f1muQbX09p80EEsFAc7iYsuPY
-	 PDNuqoOcAxA/DcB8q8DA/ZOi824x2jx09AWbocLw=
+	b=0swzS7e+gFHkvPp4tvDdHiVB8LSwlB24GVsFPx0UmKTC0mU2CB7dXDUxYNQYXUp+N
+	 E3ILo0lH0k6bnLyyR+pPYH/DScvRaPWzMkTGGAbeFeXz7oCwuZhOwxTNAhjC5aztji
+	 8bsDYAWzGaEYwxQEj2YBQLjkBTZvpwc7m4zE8lpE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 504/986] gpio: tps6586x: Fix firmware node reference count underflow
-Date: Wed, 16 Dec 2026 15:46:03 +0100
-Message-ID: <20261216145341.093024221@linuxfoundation.org>
+Subject: [PATCH 6.18 506/986] pinctrl: qcom: fix a use-after-free bug in system shutdown path
+Date: Wed, 16 Dec 2026 15:46:05 +0100
+Message-ID: <20261216145341.135932356@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,54 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 50bba14282a4310dee292d6d915454bac4a94825 upstream.
+commit 6c940958950e5df52831fb8c78a045d426b09f1b upstream.
 
-tps6586x_gpio_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
-parent's reference count and prematurely tearing down a parent software
-node.
+msm_pinctrl_probe() allocates the pctrl structure via devm_kzalloc() and
+unconditionally populates the global variables poweroff_pctrl and
+pm_power_off.
 
-Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent. This avoids
-mutating the registered platform device during probe, preventing
-re-probe reference leaks and platform_device_set_fwnode() warnings on
-software or secondary nodes while remaining backportable to older stable
-kernels.
+If msm_pinctrl_probe() subsequently fails, devres resources - including
+the memory allocated for pctrl - are automatically freed. However, the
+global pointers are never cleared, resulting in a use-after-free during
+kernel_power_off().
 
-Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Schedule a devres action clearing the global pointers that runs before
+the pctrl memory is freed.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-2-3899179bf9d1@gmail.com
+Closes: https://sashiko.dev/#/bug/linux-0c3a18a4-3de8-489b-abc9-e9e3a8641ed2
+Fixes: ad64498762dd ("pinctrl: qcom: Hook pm_power_down for shutdown support")
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261105-pinctrl-qcom-uaf-v1-1-c9cbc0a93161@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-tps6586x.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-msm.c |   15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
---- a/drivers/gpio/gpio-tps6586x.c
-+++ b/drivers/gpio/gpio-tps6586x.c
-@@ -80,8 +80,6 @@ static int tps6586x_gpio_probe(struct pl
- 	struct tps6586x_platform_data *pdata;
- 	struct tps6586x_gpio *tps6586x_gpio;
+--- a/drivers/pinctrl/qcom/pinctrl-msm.c
++++ b/drivers/pinctrl/qcom/pinctrl-msm.c
+@@ -1486,9 +1486,15 @@ static void msm_ps_hold_poweroff(void)
+ 	msm_ps_hold_restart(&data);
+ }
  
--	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
--
- 	pdata = dev_get_platdata(pdev->dev.parent);
- 	tps6586x_gpio = devm_kzalloc(&pdev->dev,
- 				sizeof(*tps6586x_gpio), GFP_KERNEL);
-@@ -93,6 +91,7 @@ static int tps6586x_gpio_probe(struct pl
- 	tps6586x_gpio->gpio_chip.owner = THIS_MODULE;
- 	tps6586x_gpio->gpio_chip.label = pdev->name;
- 	tps6586x_gpio->gpio_chip.parent = &pdev->dev;
-+	tps6586x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
- 	tps6586x_gpio->gpio_chip.ngpio = 4;
- 	tps6586x_gpio->gpio_chip.can_sleep = true;
++static void msm_pinctrl_clear_poweroff(void *data)
++{
++	poweroff_pctrl = NULL;
++	pm_power_off = NULL;
++}
++
+ static void msm_pinctrl_setup_pm_reset(struct msm_pinctrl *pctrl)
+ {
+-	int i;
++	int i, ret;
+ 	const struct pinfunction *func = pctrl->soc->functions;
  
+ 	for (i = 0; i < pctrl->soc->nfunctions; i++)
+@@ -1502,6 +1508,13 @@ static void msm_pinctrl_setup_pm_reset(s
+ 					"failed to setup restart handler.\n");
+ 			poweroff_pctrl = pctrl;
+ 			pm_power_off = msm_ps_hold_poweroff;
++
++			ret = devm_add_action_or_reset(pctrl->dev,
++					msm_pinctrl_clear_poweroff, NULL);
++			if (ret)
++				dev_err(pctrl->dev,
++					"Failed to register the poweroff cleanup action.\n");
++
+ 			break;
+ 		}
+ }
 
 
