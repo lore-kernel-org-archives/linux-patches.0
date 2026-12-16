@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445129;
-	b=AsOmV3dr+AMfe6ImLkjNhlkpDA/VBOK0xo2JeoZGhrNULyp/Fpi1sHCrOK+QsSA/POaR
-	 +2rpMXd8h1ApTrRTttdnrWApO2f1kscti1VyCk9lPxVy6hW6t2mi5Vbx2S1nCG+LFYrxg
-	 nLq+wo46Lg4IyVIY+uw03zn0uYRSbF1Zw1cIVHefm33elSXx/8ldPB2K3Ko7v6+erf8ss
-	 f9gdVfPB2vF0oY+AgOEV2HXL15h4fEIIAak5iVP57PW6N8Q9Cx21qJTD9dkHw059q4S9Q
-	 PNrQ/9JqtovqeEStcOoDdzcfKDNPMh/HP1HTAey8iUICX0vO4IS84DiFWVJu/OPLpSA==
+	t=1797445132;
+	b=SS0j8sCP2eQCczMhSoQiBuBhP1HoTtN5ywTmRFPzmbSDwCEG5e/oF7pq2EIgRnNQTCm2
+	 5dsMIfo6WqVHf43VrxpXD/K+iSFd2voCC8CYqQp2IKJXbI8Lh6h865kI37Iu5AYtXl51s
+	 LKEDDCj1LR0qEvkyI1HwONRviuy3T88OV3WiNirju7IjlpyIorw22M+wh3jvlagNICA70
+	 d+pJOJS1HepFh/19d8sQgFSGmCTwBJp2p+AqpC2AgLNERHuTB481fvuQIaeb1M+0FwzMP
+	 KNQeV0Bhuxm9LawpD/861NviVqoJ7HrMK0I/7a9moGz+HgdvNFevUA/MQy4DabOpRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445132;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uCmu+XxPmToC2sE5X0c0+GgGdenjpIbZ+ytG0nZizzE=;
-	b=aTe0zU3kEoJTAM/XIndPjvVFU0O5HWfeQiXOfXplMLaH3YmEYokb35GhItHhGnvUvRvJ
-	 FOT5FlbniS6pEQbz/lVwa8g9j7Mqg8GfgkFsbdr2q2OioinITx9A3JFTCQL18pBvqDd7w
-	 wxh1JyrcX3OOpx3YSmkfXGW2vzb1tFxxzYjF4uKvZlneZEiTtnXYLCq7FFDF9WKtyB/YJ
-	 2zFxJrsY+Ii+rDzs2B2q5S3rmYpl+714alcjYCyQUWu9I0kcGYD2wmpOyb5xUoG75SKCO
-	 zeaE0BYJ5qV4KtxZSp9jdWKVuiID5wKrzn4LsqNiR7OETWqu+lzPqyA474ePDG/UOfg==
+	bh=XYkqrbHtqB0QjjZHY2bufPsaqnUlgH510tm7dlLGIfQ=;
+	b=ytkXRh7D6sVz3hoYDQxsKd55jDR8gwhgvCpxpaC/ZktAfHHMXt0cEOOz7+Vp2fZOmw1R
+	 1K6YS8vhtFhuh145AzRC4KxstYRzyVWlZafijqPcYO9VbHQdAfSCdNN/OXbAfTfJVrr8M
+	 7gElTK4ws7R4eUifAJEa7J/XGZQgQwc2qplffo+muhSprfgJKQNgJ0659T0XEX0/pLzQX
+	 SN1gB8kj3KPpT4Vu9dAaOn47+Jgo1L1ayrKtc1rXIzmN/J18IgUPLL8miywIXkvRDmiP0
+	 0cBtXiraUPF0kJflAPaD3oyZkW8Oih4nJAW6U5vJxJ8JumcySmHdiIJNOtOIiLhLK6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdwQ6L7X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lPDf9moI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5757606A31D;
-	Wed, 16 Dec 2026 18:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878E7606A31D;
+	Wed, 16 Dec 2026 18:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdwQ6L7X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5011F00936;
-	Wed, 16 Dec 2026 18:18:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lPDf9moI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9D81F00936;
+	Wed, 16 Dec 2026 18:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445129;
-	bh=uCmu+XxPmToC2sE5X0c0+GgGdenjpIbZ+ytG0nZizzE=;
+	s=korg; t=1797445132;
+	bh=XYkqrbHtqB0QjjZHY2bufPsaqnUlgH510tm7dlLGIfQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JdwQ6L7Xdt4ZD+C4C4QW+I8x9SfR5aGNCYDBfuDulYuL6FuZemiQVZkzjibqSZxl4
-	 fIuBoKBfEMZu8aXu/TaRW7i44Al6sO4akrlHgvmGQ8ZIx3KCPY5JSkERg/PbTcGzZG
-	 yjKRlXmhOR7aMsFddGVxEO8Dh2B+1lde8YlLdpto=
+	b=lPDf9moI+1zjXfJqOwC5dTPYrKJR4JpO9gaqesV5prAwRW2Zehq0hrMPwSw/HRt8H
+	 rDSjiOtoRrrVRLkH7R2uTH3ofSwu+m/IfW1yD5zEMyrbB1XUot4qNwgYpcMnf2SDyy
+	 a6jKC5hWKKsYFW/v2ErYbVbMAqdSMuoz6EvINESQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fei Shao <fshao@chromium.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 349/540] drm/mediatek: Validate gamma_lut size
-Date: Wed, 16 Dec 2026 15:50:06 +0100
-Message-ID: <20261216145255.966981717@linuxfoundation.org>
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH 6.1 305/540] arm64: tegra: Override ethernet FIFO sizes on Tegra194
+Date: Wed, 16 Dec 2026 15:49:22 +0100
+Message-ID: <20261216145254.691050877@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,63 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fei Shao <fshao@chromium.org>
+From: Mikko Perttunen <mperttunen@nvidia.com>
 
-[ Upstream commit 55852b30d5f76746cca7a183d237f2219d91e1a3 ]
+commit 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea upstream.
 
-The DRM core checks that a gamma_lut blob is aligned to
-sizeof(struct drm_color_lut) and at most GAMMA_LUT_SIZE entries, so
-shorter blobs still reach the driver. mtk_aal_gamma_set() and
-mtk_gamma_set() read up to the fixed hardware LUT size, which is an OOB
-read when the blob is shorter.
+The eqos ethernet device on Tegra194 has 36KiB of each of RX and TX FIFO
+memory. The hardware registers that report the sizes to the driver only
+work in powers of two, and are rounding up to 64KiB, causing
+intermittent network hangs.
 
-Add mtk_crtc_atomic_check() and reject gamma_lut if its entry count does
-not match crtc->gamma_size.
+Fix this by overriding the FIFO sizes to 36KiB here in the device tree.
 
-Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
-Signed-off-by: Fei Shao <fshao@chromium.org>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261106103932.1219696-1-fshao@chromium.org/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-[ sashal: Changed the callback parameter from struct drm_atomic_commit * to struct drm_atomic_state *. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f89b58ce71a9 ("arm64: tegra: Add ethernet controller on Tegra194")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/mediatek/mtk_drm_crtc.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi |    3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-index 8e72b3bb51eb9..91e2583a9b70a 100644
---- a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-@@ -757,6 +757,17 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
- 	mtk_crtc->enabled = false;
- }
+--- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+@@ -129,6 +129,9 @@
+ 			iommus = <&smmu TEGRA194_SID_EQOS>;
+ 			status = "disabled";
  
-+static int mtk_crtc_atomic_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
-+{
-+	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+	struct drm_property_blob *gamma_lut = crtc_state->gamma_lut;
++			rx-fifo-depth = <36864>;
++			tx-fifo-depth = <36864>;
 +
-+	if (gamma_lut && drm_color_lut_size(gamma_lut) != crtc->gamma_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
- 				      struct drm_atomic_state *state)
- {
-@@ -809,6 +820,7 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
- static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
- 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
- 	.mode_set_nofb	= mtk_drm_crtc_mode_set_nofb,
-+	.atomic_check	= mtk_crtc_atomic_check,
- 	.atomic_begin	= mtk_drm_crtc_atomic_begin,
- 	.atomic_flush	= mtk_drm_crtc_atomic_flush,
- 	.atomic_enable	= mtk_drm_crtc_atomic_enable,
--- 
-2.53.0
-
+ 			snps,write-requests = <1>;
+ 			snps,read-requests = <3>;
+ 			snps,burst-map = <0x7>;
 
 
