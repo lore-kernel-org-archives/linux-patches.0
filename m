@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432903;
-	b=3ygyBDgrqWBmzYmzUI+iRn9O6YPlbwPL5OOCiIGrYX39XPeTWhbV4GWIPtOXss+2c6k3
-	 fqoTcSPxWH7OlsfHHOavsALpW11WdreoFHkbBwLXnsGLqVoillW7xztIpF30lemLWX2B+
-	 ig6Ce4CRrafLknrTvfEEVaGqJ5ElyDgAtpQJBpWSTCUDHoBbcR6zmUeZRE4wItEwIbQHy
-	 Gi/QqwVEdjQmZZdAqGu+2FvaS9XFXu0SHycaMpKoCaIFphyBj629HBhdkt/WGvt9A9XVN
-	 C4z1TOAwcaapMOUGHqR1lHYuZRks2T2ti98+0v0GnKKAsOyJxsDb8XdGsqaSAzFxwtA==
+	t=1797432906;
+	b=ldVg5uB8Smrf790FLpV9rUcxVgQnf8o8y/I4NmpFUfDliUpqovBSMCCxCoTtPg1AxDod
+	 8NC713cYGXN1bGrmlXQ8MxqQQbBHMjwBt4j/yK0zihN0KI8SxSKFbw0MeHLeTYlccc7lN
+	 x/p4UHlPmFg+5HJrhDIobYtq2FuKMz94BVbPsl51unMjJkeqMwS+H7QkX5SptRMPL0hqP
+	 R3c/IgmAYtkl7DNAkaVARFNnksIc76k+MWvHiUPm+RSzCmGW9pmwG6NqYY0ib5zBKBoXg
+	 bxPHlqxS+EpQnqXc3nFNMn6H8XRDOr99zi1g0VfJBndxZo4eNEy49wxFnvDoQbUZa0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LiAmZ3usLWdra3/9M7scgKzskSMFjobQEaBFPmE9VSA=;
-	b=XV6WCHq0uy6Wz15hJXTnOXpBN4yUFJTzow17TAcc4nyNMZoxJYPUx8+/71MsZSXlbM3K
-	 ddr+EBm3lUhdVYEpcaprliplwPvtwAQYhBtbMqYHc3OEw+8Z2PjXnBhlO5AhLMsmRiGuS
-	 mUfNbp5qtIx2DVNCbkKjwjl/6BFrmVrvtto73ZND25daUJ+b8cVmaqDwNAB12SoaioFEQ
-	 3I/dLK5iIfLqdL8AnXDg7kYsvGpE0pcgU2dOhXOv4IKm8cmMd3XvzAHF40X7sOsn2fi5b
-	 i8CdBLVh+ng4zEIhzebQpatS81sgE66J00EyZbkGypuyptrw/GG9CB9ClrYkU1a+zcw==
+	bh=TETMtwXbFB/L0gaarnq8gaawfQ6/alQLqlZ0Ryzv95o=;
+	b=4q/YZvHmVCTMQ+X7lBYn4KDIgPnSaRvDt73ywMqqQsbs/iK83nPUe4QbpYtBxZXHurWC
+	 iBZ4TMF/Db08Da6sQ4f1trTlN+xyBihhSXtj6RGdHM/PI1ikvrMpXe5ICXd7DH9UxjB2d
+	 RpM7vRVwZiCehGinAgrXLwdrnW0s2rtEZAElWwgl2Yy7Hk3J3gdFVYQbtCSriU9wEQUjk
+	 woqwdN1LRN//Ay8gPuBTenE8o2iOp9++41H2/OFn/PslVHzIA+6+aCOjSo0cPss+/46eK
+	 RpJzHZg+3OSEiAjiQe94vF7E5INhHShIF180jY6xDlqQ5HlhZ5LY6zi/AM0kk0DpOFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWGFXyTc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2sHO5kXg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C97C606A320;
-	Wed, 16 Dec 2026 14:55:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B9B606A31D;
+	Wed, 16 Dec 2026 14:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWGFXyTc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97DDF1F01562;
-	Wed, 16 Dec 2026 14:55:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2sHO5kXg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37F651F01562;
+	Wed, 16 Dec 2026 14:55:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432903;
-	bh=LiAmZ3usLWdra3/9M7scgKzskSMFjobQEaBFPmE9VSA=;
+	s=korg; t=1797432905;
+	bh=TETMtwXbFB/L0gaarnq8gaawfQ6/alQLqlZ0Ryzv95o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OWGFXyTc0GiY/LvT6EWSDwJD0M5KiK0VBCaoQbnNaP/rkpXP3RzbaE/IxBV6FkV1+
-	 ckKGIiPiFvm05H01nW8XLbUxwUKuqyTFL0S2qK3oMLN5DiTexlQ7F4k2G9Tbs6qwW5
-	 9J50BmAgohPJaQjXWz1muE+EAc5n7vZ9obuPc6tE=
+	b=2sHO5kXgIAEYjJR3mruRPTcwoAtn1FG8JHceia1U14/8epCWij1m27m9Vosz05QAi
+	 l/npGt13SCCSh9pVrKFmgxzmsQBjWipUWWfXSBchH9cOb9kXufvdnlxAopAV1zTElP
+	 GNO09kekf9Yovy+MEIptUn1hrDPjcsTi+ldwBbpA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	HyeongJun An <sammiee5311@gmail.com>,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	Jianping Li <jianping.li@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0015/1124] tee: qcomtee: user: check the parameter count from the supplicant
-Date: Wed, 16 Dec 2026 15:35:56 +0100
-Message-ID: <20261216145343.094011603@linuxfoundation.org>
+Subject: [PATCH 7.3 0016/1124] arm64: dts: qcom: talos: Make the ADSP remote heap no-map
+Date: Wed, 16 Dec 2026 15:35:57 +0100
+Message-ID: <20261216145343.119007126@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,43 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: HyeongJun An <sammiee5311@gmail.com>
+From: Jianping Li <jianping.li@oss.qualcomm.com>
 
-[ Upstream commit 5f1bad1c10cbd008a6b2042cc4cb486f6b2e29e2 ]
+[ Upstream commit 99c8bf54fb62f458b4bd69fc7b42c6d344d16758 ]
 
-The qcomtee_cb_params_to_args() walks the argument array QTEE asked for and
-indexes the parameter array the supplicant supplied, but it never looks at
-num_params. A supplicant that answers TEE_IOC_SUPPL_SEND with fewer
-parameters than the request needs makes that walk read past the end of the
-allocation.
+The ADSP remote heap is declared as a reusable CMA pool. FastRPC
+assigns the entire region to the DSP through qcom_scm_assign_mem()
+during probe without allocating the pages from CMA. Consequently,
+the pages remain available for movable HLOS allocations even after
+HLOS access to the region has been revoked.
 
-To fix this, reject a response that is too short, the way ureq_select()
-already does for the receive direction.
+On Talos, GPU stress testing triggers a synchronous external abort
+when zram accesses pages within the ADSP remote heap.
 
-Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
-Reviewed-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Replace reusable with no-map to prevent the region from being reused
+for normal kernel allocations and exclude it from the kernel's
+standard memory mapping.
+
+Fixes: b0b51a5f1911f ("arm64: dts: qcom: talos: Add memory-region for audio PD")
+Link: https://lore.kernel.org/all/20260424-talosaudio-v3-1-9e2ad5d78a2e@oss.qualcomm.com/
+Signed-off-by: Jianping Li <jianping.li@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261014083820.468-1-jianping.li@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tee/qcomtee/user_obj.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ arch/arm64/boot/dts/qcom/talos.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
-index a06eb94e0bae4..ff424fc364b54 100644
---- a/drivers/tee/qcomtee/user_obj.c
-+++ b/drivers/tee/qcomtee/user_obj.c
-@@ -506,6 +506,10 @@ static int qcomtee_cb_params_to_args(struct qcomtee_arg *u,
- {
- 	int i;
- 
-+	/* Supplicant can not send fewer parameters than requested. */
-+	if (num_params < qcomtee_args_len(u))
-+		return -EINVAL;
-+
- 	qcomtee_arg_for_each(i, u) {
- 		switch (u[i].type) {
- 		case QCOMTEE_ARG_TYPE_IB:
+diff --git a/arch/arm64/boot/dts/qcom/talos.dtsi b/arch/arm64/boot/dts/qcom/talos.dtsi
+index eedfdce3c479e..163c14971374c 100644
+--- a/arch/arm64/boot/dts/qcom/talos.dtsi
++++ b/arch/arm64/boot/dts/qcom/talos.dtsi
+@@ -683,7 +683,7 @@ pil_gpu_mem: pil-gpu@97715000 {
+ 		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap {
+ 			compatible = "shared-dma-pool";
+ 			alloc-ranges = <0x0 0x80000000 0x0 0x80000000>;
+-			reusable;
++			no-map;
+ 			alignment = <0x0 0x400000>;
+ 			size = <0x0 0x800000>;
+ 		};
 -- 
 2.53.0
 
