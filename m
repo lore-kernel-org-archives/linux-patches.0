@@ -1,53 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434780;
-	b=Vw1KaQ1f2N56CdBYFrAQkmsacNX5Wnt0hQcjBE3VKmP90HnUMHOuIZ+nk2RNHEynpA/i
-	 3EPqo+VeESjsGduF6TIDC4aHL3ng9dEmAhPD2PrRzpwRAQQLvwpxHO0eeCMCwrnfgKZvz
-	 W2OvJjHkBCpZmqjO1z1A3A2G1DO0GvP4/hmV7Thj9x6zNBq+ECRelqmPLKfZRMfcGisyr
-	 ZDGBzsiZaTFAmaPKr6CNGTzv3ScWrm0KnjypvV/SmeqIHcjXorWQdUmxVqeom0PU81ONZ
-	 AHIFksLzjk1DfX8cwkKquMC8L+ZEXsYLs1v3YIL3+KRFDg8aQJzuCkDtR3PZ5ijTeyg==
+	t=1797434782;
+	b=RgJr3EJ+5202f69DeWQ64WUV1TMWvrkM2Gimfcw8o4ijn4koxivcH1HRq2UUxzNXzqll
+	 Asls/Ghm34EAmxJvrnAUOuAMEi99EGGcAh42Mpnfj6v7OfUgUlnql8RM8fHBIiuxWsDWD
+	 9z6l/IKh5JmcZif+tGPpzOOipXF//CiTEXMfJeY6ukFVqtFdBlRCSH2tGI2j6XGI75kvc
+	 8Ojk16+Dbl00wapfwoXgPLoJdDZIiBW9PxdJaKVUtR6KnS/P3yAY70e+z62rybdK8Ta9y
+	 YPgvIKN/djjKur++wC/8lkpuQIJxKNNRrBRiQlLas8YFHWJPrZGnSBDYZ46YM2vYFYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZNnW2VfZbK82nQyF2eY8fQUw1F1UqDcCcoGdYlDI8tw=;
-	b=dqxCIBt+ZiI4LeGmmtDcyf0nEQrjo1VJmZNEj42kZ7ZOPhFj8b2fIi9XvO/6mr+ZG6Zs
-	 qaSx8ud+zl+OLoBqq7un3zkmvmeWYn0QHNgo05Awypz/YS4Ls0JJRDQeHHtB2lU5kM1KJ
-	 XrQ9RGVevezJODoagzYnfTfI+++p/Pq7Ym6OvfF8UfWnvKrXsipHJH/qc/T6pv0JT0Zmv
-	 VpdmybNu1weaM5PxBRHDnQ29lSwkdseGiFwi6vOExFBlcrx8ztnA2IvNXNIYlxleWLZVr
-	 P2VuPe7RCyqYYxt65rNK7efwdGECt2kqSLnjk474gYY/OG11DtuEhqtCF6dzPWNZT+A==
+	bh=MGWyBWzyKKMB2CEwLVztIMe82mOd1qTUqjrpvPhPxJQ=;
+	b=Y628DMaqib7ia5RQQrRm8yZxGUeeh0H8hFG8WHgr7GvKw0/QOfXGMWICnR6QZmcxR01i
+	 U0m/xfcOoIq/Tkx5omOVufzcwh6BST9Sbj0KnH6l2PgtXbYJx5TYdG4qe5pMr7wevGYp6
+	 SgAIvnIhN6rMqBUvSDL/0f1nfQvJLIkQrl02V0IuqD+pxRSwefH7i+gVe5YG6VhB2n/pc
+	 lDdgRNmRDiTNI2djUXqsutsW6lfT+cCmnJzKJh8qMDGOd3bmmwwY5fn6j76aYLfdMbQfq
+	 +dfP8VZWfQ9T8UbgOb3tnYcroPKIjVmTFLGRf4nt6iesH6Gq5ZfYYuXSD0FvC5BZxmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DXnhciSE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JEBa8fo5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2213E606A31D;
-	Wed, 16 Dec 2026 15:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDA1606A31D;
+	Wed, 16 Dec 2026 15:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DXnhciSE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748411F00936;
-	Wed, 16 Dec 2026 15:26:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JEBa8fo5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138F31F00936;
+	Wed, 16 Dec 2026 15:26:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434780;
-	bh=ZNnW2VfZbK82nQyF2eY8fQUw1F1UqDcCcoGdYlDI8tw=;
+	s=korg; t=1797434782;
+	bh=MGWyBWzyKKMB2CEwLVztIMe82mOd1qTUqjrpvPhPxJQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DXnhciSEntrabtlkusGjLuHr0Et3XCQGTpfjSDkcb2Zsa0R6gKHs8VaaaOl5JOb9w
-	 LJOoABunQw42dCypJZYqXlMSbYXZdFTr9vPH5rM5quDCCMC9JkexQOX99Pddw7mWKE
-	 9vm5/b9xCvj5DP2g96pfo5PTKQRi1/XQ3odbRp4w=
+	b=JEBa8fo5HC5sWqcxhMDtFKq3bQB3pMmKWAEZPKKavpQTRqpzOAltE2KMgR8JHz3/V
+	 hlTmpM0C+NL5OcJwq3VCMrB4Y4+OFOR9tweXpdNArv7nQ/4OkneNBprlngVVR33wwH
+	 1Q8/qYwSIDCDvmpti88yfI1ZcBzcCxL0Vh1ZljeU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexandre Ghiti <alex@ghiti.fr>,
+	Oleksandr Natalenko <oleksandr@natalenko.name>,
 	Andrew Morton <akpm@linux-foundation.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Rafael Aquini <aquini@redhat.com>,
+	Christopher Li <chrisl@kernel.org>,
 	Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>
-Subject: [PATCH 7.3 0467/1124] mm, swap: only prefer nonfull clusters on synchronous devices
-Date: Wed, 16 Dec 2026 15:43:28 +0100
-Message-ID: <20261216145354.160722390@linuxfoundation.org>
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>
+Subject: [PATCH 7.3 0468/1124] mm/swapfile: really fix integer overflow in swap_show() and swapon()
+Date: Wed, 16 Dec 2026 15:43:29 +0100
+Message-ID: <20261216145354.186916536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,105 +75,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexandre Ghiti <alex@ghiti.fr>
+From: Oleksandr Natalenko <oleksandr@natalenko.name>
 
-commit 2ec6ad932675db84a55d0bce7543e80c5ba8351c upstream.
+commit 190936e7a5da594ffcc3bee75eabb586a3866443 upstream.
 
-Commit 9a42aed48421 ("mm, swap: prefer nonfull over free clusters") made
-the allocator fill nonfull clusters before taking free ones on swap
-devices without discard.  Commit 3cedb745d354 ("mm: clarify the
-folio_free_swap() for do_swap_page()") frees the swap slot on an exclusive
-write fault.  Such faults now leave holes in formerly full clusters,
-putting those clusters back on the nonfull list.  Reclaim allocates slots
-one folio at a time, scattering a batch across the holes instead of
-producing mergeable writes.  Later swapin can also require more read
-requests.
+One of the enterprise customers uses 6 TiB of swap, and the values
+reported in /proc/swaps as well as in dmesg are still not correct.
 
-On a mysql/sysbench workload in a 256 MiB memcg swapping to an NVMe
-partition, 7.3 compared with the previous version produced 59% more device
-read requests and 27% more write requests per transaction.  Throughput was
-unchanged without iocost and fell 19% with iocost.
+Cast si->pages to long explicitly so that the bitshift in K() doesn't
+truncate the value to 32 bits.
 
-Prefer free clusters first on nonsynchronous devices, preserving
-contiguous swap slots for merging I/O.  Keep nonfull-first on synchronous
-devices such as zram: they do not merge I/O, and filling holes saves free
-clusters for large folios.  Keep free-cluster preference on discard
-devices to spread writes.
+Also do the same in swapon() for the same reason.
 
-In the same workload, v2 reduced read requests per transaction by 14% and
-write requests by 48% against its base kernel.  Throughput was unchanged
-without iocost and improved 33% with iocost.  The RFC's batch-aware
-allocator also improved this workload, but this policy needs no batch
-information from reclaim.  Reverting the slot-freeing change would keep
-swap space pinned under dirty pages; a proposed 50% swap-usage cutoff for
-free-cluster preference was arbitrary and would stop helping as swap
-filled.
-
-The 7.0 to 7.2 kernels retained the swap slot after a write fault as a
-side effect of 4b34f1d82c65 ("mm, swap: free the swap cache after folio is
-mapped").  The observed regression requires both 9a42aed48421 and
-3cedb745d354; stable backports should target trees containing both.
-
-Link: https://lore.kernel.org/r/20261105155032.240457-1-alex@ghiti.fr
-Link: https://lore.kernel.org/r/20261105155032.240457-2-alex@ghiti.fr
-Link: https://lore.kernel.org/r/20261022145615.2184343-1-alex@ghiti.fr
-Link: https://lore.kernel.org/r/CAMgjq7BFbXEKEt9faj_rg5AStfLkpJ0j57EQOOJ+L3-w2xRvtg@mail.gmail.com
-Fixes: 9a42aed48421 ("mm, swap: prefer nonfull over free clusters")
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+Link: https://patch.msgid.link/20261118112610.122799-1-oleksandr@natalenko.name
+Fixes: 642929a2ded0 ("mm/swapfile: fix an integer overflow in swap_show()")
+Signed-off-by: Oleksandr Natalenko <oleksandr@natalenko.name>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kairui Song <kasong@tencent.com>
-Acked-by: Kairui Song <kasong@tencent.com>
 Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: Youngjun Park <youngjun.park@lge.com>
+Cc: Rafael Aquini <aquini@redhat.com>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/swapfile.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ mm/swapfile.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 ---
- mm/swapfile.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ mm/swapfile.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 --- a/mm/swapfile.c
 +++ b/mm/swapfile.c
-@@ -1024,6 +1024,17 @@ static bool __swap_cluster_alloc_entries
- 	return true;
- }
- 
-+/*
-+ * Prefer a new cluster over a nonfull one if the device needs discard, to
-+ * spread out the writes, or if it is not synchronous, to keep the slots
-+ * of a swapout batch contiguous so that its writes can be merged.
-+ */
-+static bool swap_prefer_free_cluster(struct swap_info_struct *si)
-+{
-+	return (si->flags & SWP_PAGE_DISCARD) ||
-+	       !(si->flags & SWP_SYNCHRONOUS_IO);
-+}
-+
- /* Try use a new cluster for current CPU and allocate from it. */
- static unsigned int alloc_swap_scan_cluster(struct swap_info_struct *si,
- 					    struct swap_cluster_info *ci,
-@@ -1194,11 +1205,7 @@ static unsigned long cluster_alloc_swap_
+@@ -3372,7 +3372,7 @@ static int swap_show(struct seq_file *sw
+ 		return 0;
  	}
  
- new_cluster:
--	/*
--	 * If the device need discard, prefer new cluster over nonfull
--	 * to spread out the writes.
--	 */
--	if (si->flags & SWP_PAGE_DISCARD) {
-+	if (swap_prefer_free_cluster(si)) {
- 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
- 		if (found)
- 			goto done;
-@@ -1210,7 +1217,7 @@ new_cluster:
- 			goto done;
- 	}
+-	bytes = K(si->pages);
++	bytes = K((unsigned long)si->pages);
+ 	inuse = K(swap_usage_in_pages(si));
  
--	if (!(si->flags & SWP_PAGE_DISCARD)) {
-+	if (!swap_prefer_free_cluster(si)) {
- 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
- 		if (found)
- 			goto done;
+ 	file = si->swap_file;
+@@ -3885,8 +3885,8 @@ SYSCALL_DEFINE2(swapon, const char __use
+ 	/* Sets SWP_WRITEOK, resurrect the percpu ref, expose the swap device */
+ 	enable_swap_info(si);
+ 
+-	pr_info("Adding %uk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
+-		K(si->pages), name->name, si->prio, nr_extents,
++	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
++		K((unsigned long)si->pages), name->name, si->prio, nr_extents,
+ 		K((unsigned long long)span),
+ 		(si->flags & SWP_SOLIDSTATE) ? "SS" : "",
+ 		(si->flags & SWP_DISCARDABLE) ? "D" : "",
 
 
