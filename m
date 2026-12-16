@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440805;
-	b=QcIWivqrDmdj1owpT46F9MC9yuInFED2yuCB0rVNzSoTOuhZOia35hIZvlW5dE94/gu3
-	 KQL3tXFdO8DI0mPW0kx3xWTu8LLEoO0QqFqvOdclj9InAzReCtqK2uhKi9AHKcFDK9tQg
-	 UEnAVK/v0JhGJEeqfpN3aiHxevjfXx7QAqQDsalUj0XTNYSjEQNxN6lWCIl5iZtpv9PPa
-	 TwNnTQ9rqIDE3jj08ElVgjxMambIEQwOnFqwmuGYsUyDvfaHv/8/tPfdpQcY5TAwh3mRs
-	 jIHlcZXTgnSfuZDc9E7PcwZc7EqDMkQB1jMTzFpweGJ662T+2qC0UUSrGKRvr4jMPZw==
+	t=1797440808;
+	b=oJNleBwD1Foyo9t0MR23Z+Hbq98niMA1AcpwM1fpvvbtpfTLcT1pDO6koBeDKXUTkuwu
+	 ip/PhSIo2usJ2sB2bQ4iKuy8gXr0W1rQyVJdgWBXIMAJZzZvpf7RsiWRXl/sPnun+CkeT
+	 w1IIjgQmAPhOSDgG0asiL5HfaTItVH4U6pE+ft+WC0CzZQg59y5CvLX79p2rsp3PaOT3a
+	 5j5jK9ukYMQXeKnIVYrzF+2Y3APMoxGr7U0m6e5TsTSm05DS9PmFDQ2XEDMuwuC2pjAEb
+	 Yb4ONNoGp6yVGWBtOX8vffq3VN8qz5SN251QNS/dQgWIcVmN++PGCe9d7lPmIvMJ+QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hngc/m+fdyCpowbpM0fSoF+jZ8WL1spaiuw+X6OFfug=;
-	b=WnxdxOWivbExXdh0zOQo9C4OrMTWTeqnPCSBKcWp3TqBuc+dU2PkrEHtVG/8DNkd3LIE
-	 AGso1g6DNBd9czz0a5buf2g0zTbbiiJnnkGe+qIJJzdtKLbJ15LXZKNDI0s3qoOgzFuc1
-	 lE6bdDUZ0kTtWAmVK4jmSC+IBEY8eHxFKj2a4ButjOb9gM/H7XorKjeJ6kEyMeXJF7ju1
-	 Vs13v7uxhSn+Qcoy6eO/HEQ60/5R86N5nMMYnFWZeTuku7eeknzADsNtaJBh02xsn2ItN
-	 jHbtyRDGSsrzl43fLwW11jKC0hXhvBPF7bETatKkrSrfJkeP1IPc6oOqKjo0kJ4E+BQ==
+	bh=vAd+wujUpW8aJv+3iErAxhZPVW9rmQg4esSObZlBzS0=;
+	b=phZx6YDlVVWhIrQ/0TWSVhJHZBWvVOIf6Hoky7wCATiD7stX+Fk/1gA5/2qQec6b00tc
+	 OckiKvuWJTQX1gtf0LxDMMvhTqS5ccqbpOPLdKeMLiJPeFPH2+s+Jr91ALumxHGXak2wx
+	 UrEpLNfEratXrpZopH1wYJSyjRoVb/en3/Lp6JCuWjzdsPXvkW2s1A7d8oiRCigLhdPuh
+	 ZPUU6dJbe6vwb/pvjiUVmXzpXHmWvTYeipyNSuifN2Ddvkw+EWrop1wJXYfV83kifNgtf
+	 ymPSSFpRoZkO84LZAhxOtSka21Qz87+tfiJQYis6gdKh5k5yP/suaULTOdurMVCHhFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJzdK980;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=omMKcr9f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8935D606A31D;
-	Wed, 16 Dec 2026 17:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C36C606A31D;
+	Wed, 16 Dec 2026 17:06:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJzdK980
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6981F00936;
-	Wed, 16 Dec 2026 17:06:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=omMKcr9f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EDE1F00936;
+	Wed, 16 Dec 2026 17:06:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440805;
-	bh=hngc/m+fdyCpowbpM0fSoF+jZ8WL1spaiuw+X6OFfug=;
+	s=korg; t=1797440808;
+	bh=vAd+wujUpW8aJv+3iErAxhZPVW9rmQg4esSObZlBzS0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uJzdK980fsF07qfOnYn4ZmF7wflP1wOWtVyDWBsODs++vn5qB69uryUgVr4MNZKU8
-	 jtBYBkoJkPbJ1FS83iT8TcSXsNBHVb/6uW3Vlwg0vtX49QGWrwejwXlWba8EqelhBi
-	 ZpCcfeFbLi+I24Rg9FdJXwPui093BuhJuVoJ78R4=
+	b=omMKcr9fJwzaWDqRxmlx+/VnYBg5t7+Oqjptz7B9gXJIR0nJF6kU/LxhcTZGNvrof
+	 Wb36MmBOERi4w8+p55hj5mtqZ8ZtV0Dy7MZUxhwWCnRfROlgggYBjs8VVMePhw3MgK
+	 BUrASizwIAeWM92962ID5Gwyfbt+Vpja7Su6fDy4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Daniel Schaefer <dhs@frame.work>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 199/747] iio: adc: mcp3564: reject devices without match data
-Date: Wed, 16 Dec 2026 15:44:29 +0100
-Message-ID: <20261216145311.152643633@linuxfoundation.org>
+Subject: [PATCH 6.12 200/747] iio: light: hid-sensor-als: Dont read past the end of short fields
+Date: Wed, 16 Dec 2026 15:44:30 +0100
+Message-ID: <20261216145311.186865305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,40 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
+From: Daniel Schaefer <dhs@frame.work>
 
-[ Upstream commit 1e50a03490120f1978c323741013457bc5c4582c ]
+[ Upstream commit c83cc7d7ed204245ec50d974aefcfcc66e910cd5 ]
 
-When the chip can't be identified from its ID registers, the driver
-falls back to spi_get_device_match_data() and dereferences the result
-unconditionally. That returns NULL for a device bound through
-driver_override whose name isn't in the id table, causing an oops.
+Reports are not guaranteed to be 4 bytes.
+On color ALS sensors there are fields that can be shorter than 4 bytes:
+16-bit illuminance, color temperature and chromaticity x/y.
 
-Return -ENODATA in that case.
+I don't have such a sensor right now, but I have emulated one in
+firmware. With this patch, no garbage data is read from the next report:
 
-Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+  before: 05dc02bc 05dc02bc 190005dc 0ce41900 00000ce4
+  after:  000002bc 000002bc 000005dc 00001900 00000ce4
+
+Same fix as commit ad02ca57e44e ("iio: hid-sensor-prox: Add support for
+16-bit report size").
+
+Fixes: ed5514c925a0 ("iio: hid-sensors: Added ALS")
+Signed-off-by: Daniel Schaefer <dhs@frame.work>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/adc/mcp3564.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/iio/light/hid-sensor-als.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
-index a68f1cd6883e8..dc989543607ba 100644
---- a/drivers/iio/adc/mcp3564.c
-+++ b/drivers/iio/adc/mcp3564.c
-@@ -1204,6 +1204,9 @@ static int mcp3564_config(struct iio_dev *indio_dev, bool *use_internal_vref_att
- 		 * try using fallback compatible in device tree to deal with some newer part number.
- 		 */
- 		adc->chip_info = spi_get_device_match_data(adc->spi);
-+		if (!adc->chip_info)
-+			return -ENODATA;
+diff --git a/drivers/iio/light/hid-sensor-als.c b/drivers/iio/light/hid-sensor-als.c
+index e97eb4ff6e0d2..0b28312d38576 100644
+--- a/drivers/iio/light/hid-sensor-als.c
++++ b/drivers/iio/light/hid-sensor-als.c
+@@ -281,7 +281,21 @@ static int als_capture_sample(struct hid_sensor_hub_device *hsdev,
+ 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
+ 	struct als_state *als_state = iio_priv(indio_dev);
+ 	int ret = -EINVAL;
+-	u32 sample_data = *(u32 *)raw_data;
++	u32 sample_data;
 +
- 		adc->have_vref = adc->chip_info->have_vref;
- 	} else {
- 		adc->chip_info = &mcp3564_chip_infos_tbl[ids];
++	switch (raw_len) {
++	case 1:
++		sample_data = *(u8 *)raw_data;
++		break;
++	case 2:
++		sample_data = *(u16 *)raw_data;
++		break;
++	default:
++		if (raw_len < sizeof(u32))
++			return -EINVAL;
++		sample_data = *(u32 *)raw_data;
++		break;
++	}
+ 
+ 	switch (usage_id) {
+ 	case HID_USAGE_SENSOR_LIGHT_ILLUM:
 -- 
 2.53.0
 
