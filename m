@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442704;
-	b=g5aFmSsJf5kO7Qav8NgBD+UAyAHLtLxTygZoxf/T1VkYlfqbI4l+pE/WMNv+A4NnRUFX
-	 ZVmvhFDLNAHt/MbOddKE8hCkAx95WBUDUWozoIR/kdYpHKOXZ5UP4ImwdhRly5vDAYprQ
-	 5Bs8IoZOF5Wpk60tvbfllikVoqRY25R88r1MoODZq+XNzjLcjJNxqXqPXm5K9Fk+Ijwi6
-	 zavCWAg5K2kViUttWVjBVD7zF0GLoNxvg2znhYoE+SNY7qdes00EKJRHp4XqZjZx4sNGN
-	 /ciE1CWoHuW6mQ8ShnMmz/8Dm7w5TVQ7C9XNv5Y6d/K9iHBnxcBQbiXajSyidWMmgvQ==
+	t=1797442707;
+	b=N2R2MURKNj5rKWF0+gerEuldJPTPU3SCnN0ZH76B1RllKPq66ORRpmcorwWJIMrDfY9l
+	 SUxhDpNDd+dV1M8Z3jZfuNs34JFYuH5AoIuUG4yXyMcW53li+ZWRFHHmUrmQv2Wxy4xw+
+	 f2teWB73FVdgsG5I50ucU/1yNUQduQVEc03LQcyc9UpQqAryXZZDTOkPCRTTD66kGkiRc
+	 1jvSLhc2DRcocZk5rlMQFS8QK2tlWLCsipwnpAUkvy0wPCnJ8dguj3NTSFMALX4CwPaOP
+	 BQu9lNbXH0k56cF6j+6lFDMkaCy5Y2LzMmoiDpI6DM5AZfz75NJQrdEuC1m92YWbrYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442707;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aLszOg5eKbkrCngTMZcaR4tHRkLg/zPeBEcwhhdA36o=;
-	b=CVsLb4CyrPG+4C22P/xVH+ZLQWqtNG8GzHPgvmwpYjjEZhSJVF1NGdvyloWodhxNHcND
-	 3ee77jNa9hw98Z4x6V/p95AHy7DMiNEogUmdl8lf6qDHl7bpnY5CmPa5vSSAMkjdz5TUs
-	 iZNWzbzIS5wFDBqJGO8Aa0MJwrmvEFQCI1jKEVPIjok3W+k6JT9e5kUU+Edgk1DqNafLv
-	 GCdNI3pcVdiu0XqwjLRt7RbdBqcfpdd/EqFebyLpugj9vvVVA2DsuBbrUOhmzi1BGcu6v
-	 ge5EP6cvyKnwCt0ds4iF9Z4snaPPqhHgCd7o6FZMAEI2vxlt2ZtWLImxIcCgCKG6huA==
+	bh=1YdLoJurEtk3eviz99Dl4w3W8nbluj2iuc0/C9gE61s=;
+	b=0xq67bqAplPwqY2+xeZzRZyiNcQlv5GOhN3FyiFmO3Z65A/2tERECSrWWgc8kUajYsdc
+	 4NqMXjaLy3+T/BB6UtDrdk8SLkYjno+WHUFgnJscsTHkKGaXL6Ft7WRTmD4z4EJf/N/v8
+	 KLgTY1fPOrvSauz2XpGWzufF+gtHmVPscC6InTZJNTvtek9K6+PIgjepvqaM+SsuWmBG0
+	 tAlN8dXZkfoAYgqVVypyDilhvHg6lYugHz+Dx9W6Xx867RTzMKK6YE2/IOTfdCOIxcLIB
+	 xYF4ERvOaTS9RzFlskj29WV+maz/P6cJRYZqs5JuffkGlbclZt3kKYqbpciin0nxLcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqfqkaOC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wMTYw0Du;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6D8606A329;
-	Wed, 16 Dec 2026 17:38:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D4F606A32F;
+	Wed, 16 Dec 2026 17:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqfqkaOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF45B1F00936;
-	Wed, 16 Dec 2026 17:38:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wMTYw0Du
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4B041F01562;
+	Wed, 16 Dec 2026 17:38:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442704;
-	bh=aLszOg5eKbkrCngTMZcaR4tHRkLg/zPeBEcwhhdA36o=;
+	s=korg; t=1797442707;
+	bh=1YdLoJurEtk3eviz99Dl4w3W8nbluj2iuc0/C9gE61s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fqfqkaOCabSOJas1faLN2D4FcjGBsqt5iVb07H0QgRn/hQxxRgfVGAjrVmu5heqna
-	 jvdgLvxBHvJmhhXIPsCuI1JrcftXIm3RoSeNQh1EZlJs1Y7JVTBAg6Udb34oHAoc1X
-	 SAblf20+6O8yAWZHkyP5LfYo2iTaRdKk883kmASM=
+	b=wMTYw0DuY7dLPceZ2fxXXToqaC4c08EOo30cNXIV3E9+ZikcZ0Q3uF9eogcyJtAXK
+	 HCtlJZqxfg2BF1MErJhIKKKLaqT1LUkQBcpK5xyIXC1MLIFSfyDS2WaFo0yuaL6G1v
+	 F/dDLduoyobZYNQUc8sDdvHLeaZcOfrsiQFxIpFo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 132/631] gpio: mvebu: fix Armada XP per-CPU mask register save/restore
-Date: Wed, 16 Dec 2026 15:45:08 +0100
-Message-ID: <20261216145257.648827600@linuxfoundation.org>
+Subject: [PATCH 6.6 133/631] gpio: mvebu: restore suspend-time irq masks under gc->lock
+Date: Wed, 16 Dec 2026 15:45:09 +0100
+Message-ID: <20261216145257.673163042@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,64 +71,156 @@ Content-Transfer-Encoding: 8bit
 
 From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit d8e27d04274746093f8d5a4e909efd9885262166 ]
+[ Upstream commit 9615e6b160d0a9d9f826bb155795b101a4ebd897 ]
 
-The Armada XP variant keeps the per-CPU edge/level mask registers in a
-second I/O window (percpu_regs) rather than in the main GPIO window.
-The suspend and resume paths however read and wrote them through
-mvchip->regs with the per-CPU offsets, which hits unrelated registers
-in the main window (including the global GPIO_EDGE_MASK /
-GPIO_LEVEL_MASK registers) instead. The per-CPU mask state was
-therefore never saved or restored, so interrupts the kernel had
-unmasked could stay masked after resume, while the main window was
-written with per-CPU mask values.
+mvebu_gpio_resume() snapshots the irqchip's mask_cache_priv under
+gc->lock, drops the lock, and only then writes the saved edge/level
+masks ANDed with that snapshot back to hardware.  A mask or unmask
+handler running in that window updates the cache and the register, and
+the restore then overwrites the register with the stale value.  A line
+masked in the window ends up unmasked behind genirq's back, so an
+asserted level line has nobody to ack it and the chained handler
+storms; a line unmasked in the window stays masked in hardware and
+loses its interrupts.
 
-Use mvchip->percpu_regs for the Armada XP per-CPU mask registers in
-both the suspend save and the resume restore paths, matching the
-mask/unmask handlers and the probe-time masking.
+Hold gc->lock for the whole restore, as the mask/unmask handlers
+already do for their cache update and register write, so the two
+cannot interleave.  Move the per-variant register writes into
+mvebu_gpio_restore_irq_masks() to keep the locked section readable,
+and replace the BUG() on an unknown SoC variant with WARN_ON_ONCE().
 
-Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
-Cc: stable@vger.kernel.org
+Controllers without an irq domain no longer have their mask registers
+written on resume.  Nothing unmasks lines on such a controller, so the
+registers it saved at suspend time are not ones the driver set.
+
+Fixes: 02af7eac17bc ("gpio: mvebu: keep resume masks within the irqchip cache")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261126001323.583722-1-rosenp@gmail.com
+Link: https://patch.msgid.link/20261206092341.951083-3-rosenp@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Stable-dep-of: 9615e6b160d0 ("gpio: mvebu: restore suspend-time irq masks under gc->lock")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 88 ++++++++++++++++++++-------------------
+ 1 file changed, 46 insertions(+), 42 deletions(-)
 
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 01a84a748c039..0e73a5410ea65 100644
+index 0e73a5410ea65..4ccbe98edac7b 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -1008,10 +1008,10 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
- 		for (i = 0; i < 4; i++) {
--			regmap_read(mvchip->regs,
-+			regmap_read(mvchip->percpu_regs,
- 				    GPIO_EDGE_MASK_ARMADAXP_OFF(i),
- 				    &mvchip->edge_mask_regs[i]);
--			regmap_read(mvchip->regs,
-+			regmap_read(mvchip->percpu_regs,
- 				    GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
- 				    &mvchip->level_mask_regs[i]);
- 		}
-@@ -1081,10 +1081,10 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
- 		for (i = 0; i < 4; i++) {
--			regmap_write(mvchip->regs,
+@@ -974,6 +974,45 @@ static const struct of_device_id mvebu_gpio_of_match[] = {
+ 	},
+ };
+ 
++static void
++mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
++			     u32 edge_cache)
++{
++	int i;
++
++	switch (mvchip->soc_variant) {
++	case MVEBU_GPIO_SOC_VARIANT_ORION:
++	case MVEBU_GPIO_SOC_VARIANT_A8K:
++		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
++			     mvchip->edge_mask_regs[0] & edge_cache);
++		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
++			     mvchip->level_mask_regs[0] & level_cache);
++		break;
++	case MVEBU_GPIO_SOC_VARIANT_MV78200:
++		for (i = 0; i < 2; i++) {
++			regmap_write(mvchip->regs,
++				     GPIO_EDGE_MASK_MV78200_OFF(i),
++				     mvchip->edge_mask_regs[i] & edge_cache);
++			regmap_write(mvchip->regs,
++				     GPIO_LEVEL_MASK_MV78200_OFF(i),
++				     mvchip->level_mask_regs[i] & level_cache);
++		}
++		break;
++	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
++		for (i = 0; i < 4; i++) {
 +			regmap_write(mvchip->percpu_regs,
- 				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
- 				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->regs,
++				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
++				     mvchip->edge_mask_regs[i] & edge_cache);
 +			regmap_write(mvchip->percpu_regs,
- 				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
- 				     mvchip->level_mask_regs[i] & level_cache);
- 		}
++				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
++				     mvchip->level_mask_regs[i] & level_cache);
++		}
++		break;
++	default:
++		WARN_ON_ONCE(1);
++	}
++}
++
+ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+ {
+ 	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
+@@ -1029,9 +1068,6 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+ static int mvebu_gpio_resume(struct platform_device *pdev)
+ {
+ 	struct mvebu_gpio_chip *mvchip = platform_get_drvdata(pdev);
+-	u32 edge_cache = ~0U, level_cache = ~0U;
+-	unsigned long flags;
+-	int i;
+ 
+ 	regmap_write(mvchip->regs, GPIO_OUT_OFF + mvchip->offset,
+ 		     mvchip->out_reg);
+@@ -1047,50 +1083,18 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
+ 	 * unmasking one behind its back leaves an asserted level line that
+ 	 * nobody masks. Restore only bits the irqchip cache still has set.
+ 	 *
+-	 * Snapshot the caches under the raw spinlock, but release it before
+-	 * the regmap writes below: regmap_write() takes a sleepable lock on
+-	 * PREEMPT_RT.
++	 * Hold gc->lock across the writes so the restore cannot race the
++	 * mask/unmask handlers, which update the cache and write the mask
++	 * registers under the same lock.
+ 	 */
+ 	if (mvchip->domain) {
+ 		struct irq_chip_generic *gc;
+ 
+ 		gc = irq_get_domain_generic_chip(mvchip->domain, 0);
+-		raw_spin_lock_irqsave(&gc->lock, flags);
+-		level_cache = gc->chip_types[0].mask_cache_priv;
+-		edge_cache = gc->chip_types[1].mask_cache_priv;
+-		raw_spin_unlock_irqrestore(&gc->lock, flags);
+-	}
+-
+-	switch (mvchip->soc_variant) {
+-	case MVEBU_GPIO_SOC_VARIANT_ORION:
+-	case MVEBU_GPIO_SOC_VARIANT_A8K:
+-		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
+-			     mvchip->edge_mask_regs[0] & edge_cache);
+-		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
+-			     mvchip->level_mask_regs[0] & level_cache);
+-		break;
+-	case MVEBU_GPIO_SOC_VARIANT_MV78200:
+-		for (i = 0; i < 2; i++) {
+-			regmap_write(mvchip->regs,
+-				     GPIO_EDGE_MASK_MV78200_OFF(i),
+-				     mvchip->edge_mask_regs[i] & edge_cache);
+-			regmap_write(mvchip->regs,
+-				     GPIO_LEVEL_MASK_MV78200_OFF(i),
+-				     mvchip->level_mask_regs[i] & level_cache);
+-		}
+-		break;
+-	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
+-		for (i = 0; i < 4; i++) {
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
+-				     mvchip->edge_mask_regs[i] & edge_cache);
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
+-				     mvchip->level_mask_regs[i] & level_cache);
+-		}
+-		break;
+-	default:
+-		BUG();
++		guard(raw_spinlock_irqsave)(&gc->lock);
++		mvebu_gpio_restore_irq_masks(mvchip,
++					     gc->chip_types[0].mask_cache_priv,
++					     gc->chip_types[1].mask_cache_priv);
+ 	}
+ 
+ 	if (IS_REACHABLE(CONFIG_PWM) && mvchip->mvpwm)
 -- 
 2.53.0
 
