@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443352;
-	b=cEceswJjaU0e5uysI0EsOGI0jMQ29u0flwdrzIGJilgg8YznoMdygk3KKC9BesLR8MJi
-	 DvwfEA0AEUZ9xzQu3tSTanZef6vjL6sU6HJZue2ncGwKL3XtbIeKnGq/CXTswT+urgRlS
-	 LRoBrw97pMqnUv1Fc11/wHHVghomHtlRyIF5aKXo5Q2EY1GNRMR1PhBXmrvZvpHnZIKE6
-	 nQaqwDZMF4fdsZZMz+MCSZR0+aigbecrB2CxR5bYe7Yo/qJ6xRPiv5dXu9I8t4vSQ9P2+
-	 uHz2feYRL+BwQdIZEgPM1brZFPhGLQwuxfw1BGTeVrZpX0WHW2tQrbXdMC9lRDclrAg==
+	t=1797443355;
+	b=YYMiH7yemadRBCMzEe6Q7kuEhonDqOHT2CMkVBx2JBXg77qgg9KqusD7iHkHmhT7ngSU
+	 t5WBR7GDbQLx13SjjdA+7+eblXKtQ+O4YwOrHCWFSRed6zNnROLhTnNLUMVyLhDc1fKbL
+	 fjtinJBefreocynhZTmPhiyEUGFXiSUAZUgBWyrs8X8K6IMygTcLtQdzBIIjGYKvYCjJB
+	 Vc9y9Na6byqmO3ItR5tKEPh2wYHL/ky6DhjWTLWI1Sa/fJf88DgEffl5ndN776Q4uYX6d
+	 +U5dqyP/e6Cn8+ONO8kRUv6tawyqFAwwcXu/U/8o92ZT9q6zzFS9pesZCVGApL2lEHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nE72P99KBHXh259pJWTVXGGGXxwGd0HyWFKfMD6XtBY=;
-	b=5QxsBkiwy9Sm9gGqU2yhJZ8Z1+544OFLMxCrPt+h3sNKKM9pqd8tB+VVRkDSYrzxBfgI
-	 YLfaUJEsBsOUZRqVleIqWYYVcc4VjdwQjqS2L/7MnaAxYwTwDIas0O9T1g+5RVwqHmMLS
-	 /G4nSWdsQLbbvBxG648OQ4ear/Bl2qNt255Re2seN57LNA59qL3/CXJNzyMqacx3F2xSt
-	 rEpEsHGf9RHVcrk2ByDPDwjBUSJOLtngKS6F30JvYb264Umg35FPVpHiJpnTeaVBeYvNe
-	 LRnhbfBb71rGt5z8B9af8uCnTt7n41zuDUpz+Ciopo92gF6Otc0rFG44kBmYJlQzEww==
+	bh=9DJt6rR/Bz5CBVAfWyskY3ZYRfxj7Q5/lulktvtsUgk=;
+	b=XrtHYdbfKdOkxfn3mlGl77hEP4yskEvmBpsAd9z/G6+EdGZ8knp0HQHW+zSYiVtwSM3W
+	 dRoh9I+vOfhx/b8K+ZeZBoft+FfvV587EWFNbPB1bKFYrsGagI4iZd1TwjEbXxYBOYbdz
+	 meyKXNl+Ihbu+REK2OPN0fqTAlavpSII2TbxWrTagV+Kdsfb7pCPay1MQWPDMJF8/0K+K
+	 vRFGju+17DY1fGYLAYeOEP+3S64jGs29XFlkEWj515Iefi0SDDuLFsAyQ+5rYtFcv9F/E
+	 9LQEiyitQgCSW6bkSijKQJT70ojMy+MNAb+ZyaZ0FWJaEprvChoeMR/OIYu3SaDWxaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hwJ6+W4S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJMaStgW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE19F606A321;
-	Wed, 16 Dec 2026 17:49:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D52606A31D;
+	Wed, 16 Dec 2026 17:49:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hwJ6+W4S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089781F00936;
-	Wed, 16 Dec 2026 17:49:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJMaStgW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D091F00936;
+	Wed, 16 Dec 2026 17:49:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443352;
-	bh=nE72P99KBHXh259pJWTVXGGGXxwGd0HyWFKfMD6XtBY=;
+	s=korg; t=1797443355;
+	bh=9DJt6rR/Bz5CBVAfWyskY3ZYRfxj7Q5/lulktvtsUgk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hwJ6+W4SwX9Q7BDKkN/npgqF3Dvs3TYzGgB29BRR9LoQgxgPOdh1xgxKCTAt76dK4
-	 KTom5S1NoXma6Hh/ZCIsGWXPTqh3iVgKgk0LLC7pDk65RhfrIisny/5Ee7v3CnIXAu
-	 vMQjxPzjqbt1zaEYmKCpzg1P29UhAHwGxwjJhu3Q=
+	b=AJMaStgWckuErhviaphht0f2Qw+Hh7xi9dQxrQ7PzGcfQBwPO3pRLckWtm4LQLIgR
+	 UaTGf8irYYPfJZEcLGejBZ7RWBPsnLG6vcUt1JXKR+7roLSLBuVxqGq9lHmuMu4aRH
+	 kxTwvaju3gcpU+7pYgLenCRCbYQ3MC+PFp2CZnVc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Haipeng Lin <jimmie.lin@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.6 354/631] pinctrl: qcom: fix a use-after-free bug in system shutdown path
-Date: Wed, 16 Dec 2026 15:48:50 +0100
-Message-ID: <20261216145303.500815953@linuxfoundation.org>
+Subject: [PATCH 6.6 355/631] pinctrl: qcom: sc8180x: Add missing dual edge GPIO IRQ errata flag
+Date: Wed, 16 Dec 2026 15:48:51 +0100
+Message-ID: <20261216145303.524662046@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,66 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-commit 6c940958950e5df52831fb8c78a045d426b09f1b upstream.
+commit a67b4f18ae1c0c8597e2e4804c6f5460450418e0 upstream.
 
-msm_pinctrl_probe() allocates the pctrl structure via devm_kzalloc() and
-unconditionally populates the global variables poweroff_pctrl and
-pm_power_off.
+Wakeup-capable GPIOs on SC8180X use the PDC as their parent interrupt
+chip. Like the SM8150, the PDC on SC8180X does not support dual-edge
+interrupts, so dual-edge GPIO interrupts only fire on a single edge
+unless emulated by the TLMM driver via wakeirq_dual_edge_errata.
 
-If msm_pinctrl_probe() subsequently fails, devres resources - including
-the memory allocated for pctrl - are automatically freed. However, the
-global pointers are never cleared, resulting in a use-after-free during
-kernel_power_off().
+On SC8180X boards with a gpio-keys lid switch (e.g., Lenovo Flex 5G,
+Surface Pro X) this causes the falling edge (lid close) to stop trig-
+gering interrupts after the first suspend/resume cycle, preventing the
+system from suspending again when the lid is closed.
 
-Schedule a devres action clearing the global pointers that runs before
-the pctrl memory is freed.
+Enables wakeirq_dual_edge_errata for SC8180X. Feature tested on a
+v7.3.3 tree for the Surface Pro X with this patch applied, the lid
+switch on TLMM GPIO 121 (PDC pin 89) now works after the first resume.
+Without this patch opening the lid raised an interrupt but not on
+close.
 
+Fixes: 97423113ec4b ("pinctrl: qcom: Add sc8180x TLMM driver")
 Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/bug/linux-0c3a18a4-3de8-489b-abc9-e9e3a8641ed2
-Fixes: ad64498762dd ("pinctrl: qcom: Hook pm_power_down for shutdown support")
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261105-pinctrl-qcom-uaf-v1-1-c9cbc0a93161@oss.qualcomm.com
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+Link: https://patch.msgid.link/20261114-up-sc8180x-pinctrl-dual-edge-v1-1-aaa31ad633f3@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pinctrl/qcom/pinctrl-msm.c |   15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/pinctrl/qcom/pinctrl-sc8180x.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/pinctrl/qcom/pinctrl-msm.c
-+++ b/drivers/pinctrl/qcom/pinctrl-msm.c
-@@ -1462,9 +1462,15 @@ static void msm_ps_hold_poweroff(void)
- 	msm_ps_hold_restart(&data);
- }
+--- a/drivers/pinctrl/qcom/pinctrl-sc8180x.c
++++ b/drivers/pinctrl/qcom/pinctrl-sc8180x.c
+@@ -1600,6 +1600,7 @@ static struct msm_pinctrl_soc_data sc818
+ 	.ngpios = 191,
+ 	.wakeirq_map = sc8180x_pdc_map,
+ 	.nwakeirq_map = ARRAY_SIZE(sc8180x_pdc_map),
++	.wakeirq_dual_edge_errata = true,
+ };
  
-+static void msm_pinctrl_clear_poweroff(void *data)
-+{
-+	poweroff_pctrl = NULL;
-+	pm_power_off = NULL;
-+}
-+
- static void msm_pinctrl_setup_pm_reset(struct msm_pinctrl *pctrl)
- {
--	int i;
-+	int i, ret;
- 	const struct pinfunction *func = pctrl->soc->functions;
- 
- 	for (i = 0; i < pctrl->soc->nfunctions; i++)
-@@ -1478,6 +1484,13 @@ static void msm_pinctrl_setup_pm_reset(s
- 					"failed to setup restart handler.\n");
- 			poweroff_pctrl = pctrl;
- 			pm_power_off = msm_ps_hold_poweroff;
-+
-+			ret = devm_add_action_or_reset(pctrl->dev,
-+					msm_pinctrl_clear_poweroff, NULL);
-+			if (ret)
-+				dev_err(pctrl->dev,
-+					"Failed to register the poweroff cleanup action.\n");
-+
- 			break;
- 		}
- }
+ static const struct msm_pinctrl_soc_data sc8180x_acpi_pinctrl = {
 
 
