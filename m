@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443507;
-	b=Hj5erMVP0qQTq/fH4kW2u4+2kdQ2rcVhYnJsh1pB1x8xfwDvyO8/6eZqe1BbO2RGqqKV
-	 baebOJl+5cYtJgnyKXDtU50xiAKJe2GGr8dI5QXMviwFYv27zdA9JXUq/cLI02ye1QK+C
-	 sJYpYEvun1U6wCasLkjYXKzMjVRL7TtmdweoyUW26Yd7KvN5gBChgjJBHZWZ7A8ErjF9M
-	 jEKa/56IuIKmJGCPibSwPqlfVLN9AGhD6N1SVVFUFc4knVNMUPH6vBlnzDiE4B2Umz8Bf
-	 uUlxLQdm2lKi+hIgeVERRvc4+l/XPnGGwtLJNZaa4hZ7qCaNTgXQ09ZRtGonnCfmGfw==
+	t=1797443510;
+	b=qBbTjbcwJ7hsl/rP7LKLWgQni9d+E+cNUMJJ7mfhlXcA52wtPwulgnzC9ycgEhhsjpNQ
+	 Pm/y8h4AZBWVz3KSuZIXUCHVWSR4HOZlLIrbMmih/o+38AelI8s/kuc/fC1hj5RBxx3zW
+	 rYAmBcmS1xbbNX4MIh1VZZazuzrtq+Oo275hmDmkfKTAPA4Qbkhnj/DBsvUqIFBLdt44t
+	 aMF90aWD3bBCZ4uU3eAriS0LBANrc7SBIqu7GuDsPzR5nsAaSk23NJxZ2bqo0zUuDyq/k
+	 UAW0+p3IW2fxVNnS8ZtcndkYUH9JV/AeaXnpsrdKV74ru6H00wXWCvCDvPw9fepsNbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iVijH77Er4l4RJXdKc76++x0wAmKixfKSSpc351ZSxE=;
-	b=RvXzn88N2SzOi9Z82ahYRgvQRUEm3hDlDsOSnELbcbMQ8wYVHGLzWkC/F36XCxsRHxqP
-	 4CIQ99ogNf2zxppseXeLrUPavptvZyz0XOgsdBsjxaK5fq2dGOPXptekcFzSUIbzsmYxn
-	 4Q7bZNWHraijrin6ObsTCZP+7mWaHiWkyZs+OXwoVVBT3GJrJEM2mlykSHN05WJIaJRRW
-	 6awhgpw5qIbk4JpKgkPNIAqrslNNkPzNoiB2RoJYevkVW1TVliyUjkoPxMHbkoQQyYwUU
-	 4OXtLVUsuKxoHem/80dHgmOos4h4H+m//inxp3V2RJQjbsrzTGhzxv1WN+v++GJS9RA==
+	bh=FtRtGAuUGIqXkHrjQXe2si/4F+zigo+h9ND39N9V1/o=;
+	b=MX0W219pFgzOvjd3yh+6sfZyUXUTWQ2SCXX6GYK9zyArj42s8Vp5uFV3rUtgn2HfY6ew
+	 8JBr9OI3rXCmIFLs5vmyRmvZ0/KUCYJ6d7j6g3qnxiMJHsZA7Ni2NWQP7j1/8o+/idC34
+	 C50U1G0Prh1laT+DncJg4vsixnBWu77o3/TOeKn8v6gZOIZLoBF3KQF+oc/jT4w3wPNNq
+	 jK1wkiaEOqRgHhovePbsGkdVuE9aNH3tdMdkMwZCKyeAWJWK0cvhO/SH/8Fgl+UlUIKPI
+	 tY7Pj76wa7qpJ3IQ64sSWq5s0GbBMaF6EfIyL23h3LG65jzoJRqIMT9CZCnTX2CpW+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rJkVMqT6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0yaDehF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F07E606A6B5;
-	Wed, 16 Dec 2026 17:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280DB60A380B;
+	Wed, 16 Dec 2026 17:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rJkVMqT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67A41F0156F;
-	Wed, 16 Dec 2026 17:51:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0yaDehF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 795A21F0180B;
+	Wed, 16 Dec 2026 17:51:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443507;
-	bh=iVijH77Er4l4RJXdKc76++x0wAmKixfKSSpc351ZSxE=;
+	s=korg; t=1797443510;
+	bh=FtRtGAuUGIqXkHrjQXe2si/4F+zigo+h9ND39N9V1/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rJkVMqT6eEqWESMmj7Ffmhhvme3PsovzaGI+Ll0yvqXmk6rHncRfLoMPiucukkYh0
-	 R83wIEqdJkLoeF5d+uVla2GBS0rhzqvA2/gfeqb7EieWbtb8iJjJ7kNI/I6+j53mBD
-	 /HwdRbSaM4Y3zgvPYvy5/5r6Cx5zTQzPxH135EeI=
+	b=u0yaDehFvScTGnDcokzrlG5qmfmWYtkTdzTJurYI5NY/hy2P5awnvW75WwvOzVVjD
+	 lpv+HInb2NyBTMFfaQIJAObPLuzbZ1ClI16qRU8n8bvvsIUAh5b45wB/kGGf039AvQ
+	 /N4IHOdLx+plHoL69QRg6zoZsFhjDbAlmC+YnYKQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
-	Linus Walleij <linus.walleij@linaro.org>,
+	Lauri Gates <lauri.gates@gmail.com>,
+	Carlos Maiolino <cmaiolino@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 403/631] gpiolib: reluctantly provide gpio_device_get_chip()
-Date: Wed, 16 Dec 2026 15:49:39 +0100
-Message-ID: <20261216145304.739660712@linuxfoundation.org>
+Subject: [PATCH 6.6 412/631] xfs: force all shared extent swap to use rmap shared path
+Date: Wed, 16 Dec 2026 15:49:48 +0100
+Message-ID: <20261216145304.975948729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,69 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+From: Carlos Maiolino <cem@kernel.org>
 
-[ Upstream commit 9b418780844c677669ab474f6f29940ef545c954 ]
+[ Upstream commit c4f79502c168f1694109ab91afa5e57a678787e1 ]
 
-The process of converting all unauthorized users of struct gpio_chip to
-using dedicated struct gpio_device function will be long so in the
-meantime we must provide a way of retrieving the pointer to struct
-gpio_chip from a GPIO device.
+Currently when swapping inodes with shared extents in a rmap enabled FS,
+we enforce the rmap updates to use the rmap_shared path only when the
+target inode has shared extents, but we should also be using the
+rmap_shared path for the case when only the source inode's extent is
+shared.
 
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
-Stable-dep-of: 539b7b053a24 ("gpio: avoid undersized array bitmap in get fastpath")
+Reported-by: Lauri Gates <lauri.gates@gmail.com>
+Fixes: 1f08af52e7c9 ("xfs: implement swapext for rmap filesystems")
+Cc: stable@vger.kernel.org
+Signed-off-by: Carlos Maiolino <cmaiolino@redhat.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
+[ sashal: Inlined xfs_extents_set_reflink() in xfs_swap_extents() to replace the old reflink flag swap. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c      | 21 +++++++++++++++++++++
- include/linux/gpio/driver.h |  2 ++
- 2 files changed, 23 insertions(+)
+ fs/xfs/xfs_bmap_util.c | 49 +++++++++++++++++++++---------------------
+ 1 file changed, 25 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 6e4a305f25163..c536b9bf451f6 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -198,6 +198,27 @@ struct gpio_chip *gpiod_to_chip(const struct gpio_desc *desc)
+diff --git a/fs/xfs/xfs_bmap_util.c b/fs/xfs/xfs_bmap_util.c
+index 8e1ac40a9bb2c..49fadcc6b5603 100644
+--- a/fs/xfs/xfs_bmap_util.c
++++ b/fs/xfs/xfs_bmap_util.c
+@@ -1401,17 +1401,6 @@ xfs_swap_extent_rmap(
+ 	xfs_filblks_t			ilen;
+ 	xfs_filblks_t			rlen;
+ 	int				nimaps;
+-	uint64_t			tip_flags2;
+-
+-	/*
+-	 * If the source file has shared blocks, we must flag the donor
+-	 * file as having shared blocks so that we get the shared-block
+-	 * rmap functions when we go to fix up the rmaps.  The flags
+-	 * will be switch for reals later.
+-	 */
+-	tip_flags2 = tip->i_diflags2;
+-	if (ip->i_diflags2 & XFS_DIFLAG2_REFLINK)
+-		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
+ 
+ 	offset_fsb = 0;
+ 	end_fsb = XFS_B_TO_FSB(ip->i_mount, i_size_read(VFS_I(ip)));
+@@ -1504,12 +1493,10 @@ xfs_swap_extent_rmap(
+ 		offset_fsb += ilen;
+ 	}
+ 
+-	tip->i_diflags2 = tip_flags2;
+ 	return 0;
+ 
+ out:
+ 	trace_xfs_swap_extent_rmap_error(ip, error, _RET_IP_);
+-	tip->i_diflags2 = tip_flags2;
+ 	return error;
  }
- EXPORT_SYMBOL_GPL(gpiod_to_chip);
  
-+/**
-+ * gpio_device_get_chip() - Get the gpio_chip implementation of this GPIO device
-+ * @gdev: GPIO device
-+ *
-+ * Returns:
-+ * Address of the GPIO chip backing this device.
-+ *
-+ * Until we can get rid of all non-driver users of struct gpio_chip, we must
-+ * provide a way of retrieving the pointer to it from struct gpio_device. This
-+ * is *NOT* safe as the GPIO API is considered to be hot-unpluggable and the
-+ * chip can dissapear at any moment (unlike reference-counted struct
-+ * gpio_device).
-+ *
-+ * Use at your own risk.
-+ */
-+struct gpio_chip *gpio_device_get_chip(struct gpio_device *gdev)
-+{
-+	return gdev->chip;
-+}
-+EXPORT_SYMBOL_GPL(gpio_device_get_chip);
+@@ -1663,7 +1650,6 @@ xfs_swap_extents(
+ 	struct xfs_bstat	*sbp = &sxp->sx_stat;
+ 	int			src_log_flags, target_log_flags;
+ 	int			error = 0;
+-	uint64_t		f;
+ 	int			resblks = 0;
+ 	unsigned int		flags = 0;
+ 	struct timespec64	ctime;
+@@ -1798,6 +1784,31 @@ xfs_swap_extents(
+ 	src_log_flags = XFS_ILOG_CORE;
+ 	target_log_flags = XFS_ILOG_CORE;
+ 
++	/*
++	 * If either file has shared blocks, both may own shared blocks
++	 * once the extents are exchanged, so set the reflink flag on
++	 * both and init the CoW fork.
++	 *
++	 * rmap code chooses how to process each extent based on the
++	 * reflink flag on the inode being remapped, both at runtime
++	 * and when log recovery attempts to replay deferred bmap intents.
++	 */
++	if (xfs_is_reflink_inode(ip) != xfs_is_reflink_inode(tip)) {
++		ip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++		tip->i_diflags2 |= XFS_DIFLAG2_REFLINK;
++		xfs_ifork_init_cow(ip);
++		xfs_ifork_init_cow(tip);
++		xfs_trans_log_inode(tp, ip, XFS_ILOG_CORE);
++		xfs_trans_log_inode(tp, tip, XFS_ILOG_CORE);
 +
- /* dynamic allocation of GPIOs, e.g. on a hotplugged device */
- static int gpiochip_find_base(int ngpio)
- {
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index 2bd02d3860580..11b073cab78f3 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -767,6 +767,8 @@ void gpiochip_free_own_desc(struct gpio_desc *desc);
- 
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- 
-+struct gpio_chip *gpio_device_get_chip(struct gpio_device *gdev);
++		error = xfs_trans_roll(&tp);
++		if (error)
++			goto out_trans_cancel;
 +
- #ifdef CONFIG_GPIOLIB
++		xfs_trans_ijoin(tp, ip, 0);
++		xfs_trans_ijoin(tp, tip, 0);
++	}
++
+ 	if (xfs_has_rmapbt(mp))
+ 		error = xfs_swap_extent_rmap(&tp, ip, tip);
+ 	else
+@@ -1806,16 +1817,6 @@ xfs_swap_extents(
+ 	if (error)
+ 		goto out_trans_cancel;
  
- /* lock/unlock as IRQ */
+-	/* Do we have to swap reflink flags? */
+-	if ((ip->i_diflags2 & XFS_DIFLAG2_REFLINK) ^
+-	    (tip->i_diflags2 & XFS_DIFLAG2_REFLINK)) {
+-		f = ip->i_diflags2 & XFS_DIFLAG2_REFLINK;
+-		ip->i_diflags2 &= ~XFS_DIFLAG2_REFLINK;
+-		ip->i_diflags2 |= tip->i_diflags2 & XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 &= ~XFS_DIFLAG2_REFLINK;
+-		tip->i_diflags2 |= f & XFS_DIFLAG2_REFLINK;
+-	}
+-
+ 	/* Swap the cow forks. */
+ 	if (xfs_has_reflink(mp)) {
+ 		ASSERT(!ip->i_cowfp ||
 -- 
 2.53.0
 
