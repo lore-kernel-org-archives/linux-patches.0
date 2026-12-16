@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436903;
-	b=hgmjeVL7J2ckjgxhumGkdxhnCnoK9D5GGPc2oGw8CA5s47kuvoO7fRZvSI1+78X/y5o+
-	 B1DJA2OLzod4HWpYmGJoaCYTK3Pai8Q3IR3u/w+t2g7ZrrZJMPJ/Pt4xlLhdm+yD+0xms
-	 JOmYiIcnatre3k/3flCSAz0Y6HjDRrqYOj2SvF+NG0e8Obgb4ECNH+1rIIJk2LLXPaQnG
-	 Ju8NqLbZKevMZgjjCQ3waj78qyzXsG7vg+lJtmqDB0vHvz5X5PJbREEm7nvPHBaUPiNrT
-	 omCl73szld6K2a5LWGgkANLNEFTovwRPDUgOyfg64kKgYMhOvBDz9wXh8XKNIuXIjuA==
+	t=1797436906;
+	b=ghs6ointUd/8SHB4zSctTn+7oncKtV64eIcqDJo2gf1oR65s9sAaPRTZF92OszqDM0I3
+	 /Nhdt4G7rhnCOcB02qapJXuz8tay7/SU/6nA/w9R2WVRpNwSIJso9b5NUmuOeyzh1ZHs/
+	 HzQo5722vQFZnKk34WbkwYFGoEiAvkRBY90Iy81qgBiFceKloLUWKWaWQtGtp+wIBj0Ok
+	 ZmJcTyyqZs04CfpiwHdlz7NnSgeP57JpSXLMht3YxSBzsdlywOGy7rWp/LNUw0BZJsVtd
+	 5hZxcgMlglPC3OAbFx8aH7PQuZQZK3InBy8QwFBScPC9nP2EyOS446lTLMPw5J8L25Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/tnxVdQnJBy92UZK6/071ezeTmcBLYw5Kp1y8u37+1A=;
-	b=35tdTpcKwyt0i+URERRD9rJCI1OI54pA79B1efo1tkLv+lgtnNMxjIELcGoSSCxM43j4
-	 0CaQof1RSs6lsLhoe4oKN0qFw+7GvOK9OHUSib6AeUFo57t819X8AdOKZzJO83hHarNzj
-	 XrxCmyoS16m03oiM2i9L0+uP1F9sF5KhIuYkB6bGzjoio1k6ksaTzaikwIK5TF/zcTGNJ
-	 +1ELq6wOh0GbS+9alDliBylXJNga+fsAB5Bik9edG5yqYNQlWIsy11wxJy5RhacM/X6Rv
-	 eslFJOwVK1fOEPM5h7A85Ww2o4s5hKcP4nHGqGZPdEAKm6Ox6XGGp7KvZQi7hXFjp5w==
+	bh=gy2/yI/Zxq6Jw+TzNXsuSbq45nYiqvGDPsYQtEShtQo=;
+	b=GiKsm3sND2kNEbRW4u1A5rzq+8TmZSWkW3JMrpWjYz8gpyomIPej+Eh0XiMzqrn1k+ak
+	 mqsiAfjmp/Y2mUY2q3cDUTUw8owMsvKpW/3mgAknbcGQsy6ZzJkeaMOpOb+Y1VP1OdChx
+	 co55MQ8xllrXV1FPpmIX2KGgIqajhXWD7voQNM4aGCSrDSlH8QF38sURxb0TAWSXwZnc5
+	 /CXi6jXN0DlePH5xQDDWPTAJK/SqZ5h8qeKsWUWTS1ghdFFE9AVUIuHIIpkiX62PiG1to
+	 jmHR9aIiS6sahqo6Sm6l/rJsrnvCBCVMa6itZi7h/xW7ZnciAbomBh8PDKqfUfgDVrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UdVSeGfw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t3q6nmQN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FE9606A31D;
-	Wed, 16 Dec 2026 16:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B70E606A31D;
+	Wed, 16 Dec 2026 16:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UdVSeGfw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35BEC1F01562;
-	Wed, 16 Dec 2026 16:01:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t3q6nmQN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9BA1F00936;
+	Wed, 16 Dec 2026 16:01:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436903;
-	bh=/tnxVdQnJBy92UZK6/071ezeTmcBLYw5Kp1y8u37+1A=;
+	s=korg; t=1797436906;
+	bh=gy2/yI/Zxq6Jw+TzNXsuSbq45nYiqvGDPsYQtEShtQo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdVSeGfwO8HW5cStNoyOLLMuVF0Rs3EjoCv5FbGpz0cKwz6IWUaPR+idmmdrhN/Fg
-	 osAJi958pNWvda75OdlFc9O3AXpeRWACDTqD+bpnvk7AV2FxVM/I6JJIDsMnKo8Ffb
-	 8+quX17fyinCR4e6d1kk+z9uXnsfa2LckAqX7F4o=
+	b=t3q6nmQNPcYtgFwqyRJmK6Ov2XBhcMDX8rSb5p6yyGJdZa2osBay3ZlgbLdfpC3Nu
+	 hJZ8EIYhmSCfCJ508hxQHYCPmaGWWAqpD9iHZXP+ZgY4ZbVGDP/9nNq3xkM8w2rMs2
+	 XDpJiL7NBMww39zFa4vc+5nwUAhPvulScD+/0eyY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 062/986] scsi: ufs: ufs-sprd: Fix vdd-mphy regulator leak on probe failure and remove
-Date: Wed, 16 Dec 2026 15:38:41 +0100
-Message-ID: <20261216145331.095305227@linuxfoundation.org>
+Subject: [PATCH 6.18 098/986] uprobes: avoid postponing return-probe SRCU lease expiration
+Date: Wed, 16 Dec 2026 15:39:17 +0100
+Message-ID: <20261216145331.988284407@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,55 +70,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 4be084ac36f95f95e21a1e39207e87326967a73d ]
+[ Upstream commit be4c8222d931dc63b69d242b843b44b46fa0b193 ]
 
-ufs_sprd_n6_init() enables the vdd-mphy regulator, but nothing ever
-disables it again: the driver has no .exit callback and no other path calls
-regulator_disable(), so the power rail stays enabled after a failed probe
-as well as after driver removal.
+prepare_uretprobe() reprograms the per-task return-instance timer on every
+successfully installed return probe. If a traced outer function remains
+active while nested traced calls arrive more frequently than the timeout,
+the shared timer keeps moving forward and the outer instance can hold its
+SRCU read-side lease indefinitely. This delays unrelated synchronous uprobe
+unregister operations that wait for the same SRCU grace period.
 
-The UFS core calls the vops .exit callback from ufshcd_hba_exit(), which
-runs on probe failure and on remove, so an .exit hook is the natural place
-to release the supply.  All other vendor drivers in drivers/ufs/host/
-already provide one.
+Keep the first pending expiry by arming the per-task timer only when it is
+not pending. prepare_uretprobe() is the only rearming producer for the
+current task's timer. Order return-instance publication before the pending
+check, and order the timer core's detach before the callback reads the
+return-instance list. These full barriers prevent both sides from missing
+an instance at the expiry boundary.
 
-Fixes: df7320bac37e ("scsi: ufs: ufs-unisoc: Add support for Unisoc UFS host controller")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261110065457.1280-1-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Link: https://lore.kernel.org/all/20261124091252.567037-1-thnkslprpt@gmail.com/
+
+Fixes: dd1a7567784e ("uprobes: SRCU-protect uretprobe lifetime (with timeout)")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-sprd.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/events/uprobes.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-index a5e8c591beadd..3c29caef4a7c7 100644
---- a/drivers/ufs/host/ufs-sprd.c
-+++ b/drivers/ufs/host/ufs-sprd.c
-@@ -266,6 +266,13 @@ static int ufs_sprd_n6_init(struct ufs_hba *hba)
- 	return 0;
- }
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index 6189f40a168e4..97495d6aed6d2 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -2059,6 +2059,13 @@ static void ri_timer(struct timer_list *timer)
+ 	 */
+ 	raw_write_seqcount_begin(&utask->ri_seqcount);
  
-+static void ufs_sprd_n6_exit(struct ufs_hba *hba)
-+{
-+	struct ufs_sprd_priv *priv = ufs_sprd_get_priv_data(hba);
++	/*
++	 * expire_timers() calls detach_timer() before invoking us.
++	 * Order its pending-state store before loading return_instances.
++	 * A publisher that saw the timer pending must be visible here.
++	 */
++	smp_mb();
 +
-+	regulator_disable(priv->vregi[SPRD_UFS_VDD_MPHY].vreg);
-+}
-+
- static int ufs_sprd_n6_phy_init(struct ufs_hba *hba)
- {
- 	int ret = 0;
-@@ -394,6 +401,7 @@ static struct ufs_sprd_priv n6_ufs = {
- 	.ufs_hba_sprd_vops = {
- 		.name = "sprd,ums9620-ufs",
- 		.init = ufs_sprd_n6_init,
-+		.exit = ufs_sprd_n6_exit,
- 		.hce_enable_notify = sprd_ufs_n6_hce_enable_notify,
- 		.pwr_change_notify = sprd_ufs_pwr_change_notify,
- 		.hibern8_notify = sprd_ufs_n6_h8_notify,
+ 	for_each_ret_instance_rcu(ri, utask->return_instances)
+ 		hprobe_expire(&ri->hprobe, false);
+ 
+@@ -2307,7 +2314,16 @@ static void prepare_uretprobe(struct uprobe *uprobe, struct pt_regs *regs,
+ 	ri->next = utask->return_instances;
+ 	rcu_assign_pointer(utask->return_instances, ri);
+ 
+-	mod_timer(&utask->ri_timer, jiffies + RI_TIMER_PERIOD);
++	/*
++	 * Order the return-instance store before timer_pending() loads
++	 * the pending state. Either the callback sees this instance or
++	 * we rearm the timer.
++	 */
++	smp_mb();
++	if (!timer_pending(&utask->ri_timer)) {
++		utask->ri_timer.expires = jiffies + RI_TIMER_PERIOD;
++		add_timer(&utask->ri_timer);
++	}
+ 
+ 	return;
+ free:
 -- 
 2.53.0
 
