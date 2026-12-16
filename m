@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442391;
-	b=GISM6ICNRCXPEEpOKMVnaoQz3xKZwKdqux9vJ5uxQAODJ/r6RtE4Irk58irYqh/jubj/
-	 jNfJdTmNh3VghIaCmi7xICXxhGyE5xyLBouq3vfXvsACDLt6KPNRTUuMN7cYQnP1tjoss
-	 8IBxwzYANTDD0imt/+f80bTlq8ijGOsCfs46E1i/trA7JZIQVdKa1+yVa+DdWHkJSA54l
-	 G8caBCTrhmjXkJQwy4uaQAwSSQNYx5DakPUnHBFr8YtK4y3SQ2h+GqYZZietyQbHlGcn+
-	 FMR4hRR70dZAHFfM7d7TDDWg7Shk6TcM5RgUHtt70moygC0DJJhVGXEfikmRBTPfKPg==
+	t=1797442393;
+	b=u72TaNJ+aJwfqhVBgi9jQI2ApkKGYLYwM196+gH2bPsFDSimT1e+4d5FKyGTICpeCfqK
+	 NW+7bl2aOw6DrWI7mVPzR/nJTquSRAH+7uYr4niq8y80NtHW5CvKBkL20KWwcxKiIiJre
+	 93TGXjqOCgrdKe5+CIB8EmPzUpxsVpHoiU+3+jH1HYnZVY6dgOL5e7WYTPWRB+w82w89j
+	 5JlHNC0Qx+ckywbQzOMzF/tL1NorXGDfb2mAPf9gglvXy/r1WjFRY+gvuyedZAKp4oi0x
+	 Smkp1jXnmvPtZFOnIOOV3DOd5wQBs4vv18kS2Rr8o2WPQidzuaTVHsrkN1aKM4sspdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eOb+/XfAJWqipkUg9krDb5Oce4HExbo/vGlC7xPLMbU=;
-	b=J/fORPNMy0aL69c8pKbqLnII9/1WMeMyKXHSLw7vg/N3Tfj42hdiOzMsESBVhnCKEk5Q
-	 fpt6ffeiD5RLYRnCgW5RhLkXeRmFB0fvtsCVIDSzZC1cpck7aszgCtRSUaqa2PpaC+ZtX
-	 Wemrb6oDcvU2yjVr/NTKOLgqZ392EXyfFAu1nOuF4UAgREuDYxwD2TZiqNwgBolHBATmH
-	 iM3b6LDfrA+2nnXk5E97pTqKriNonnvRK3q5MIBzXZs5JKJVYgAU1cMQzFITBaCT1vpIl
-	 H/5AnpalgCnpJPcWNDoLytLuFlYXagFf9RcKzCXp7e85GD6OZxTZ1W8Wu+nQXZw0r6g==
+	bh=8b6coN708s0f3sYfvP9Mafv4N8FhiiBiYvaPFHjijks=;
+	b=kVaV9OWJ0BXwwBKLrcztGcxR0rgjHWtAtHOVq9/oV9Vs3rqAa1e+QnF6Rd0BoJGBOaQU
+	 60brlIARB8Rv0nk4fcnertKKdaZeTWIBVCJue8+CjnJBsy8hM8a3kRMMqF/Y+gPDb9ZJ1
+	 VEkMwy0G01zln6C8W6C8oWNOaawR8WgyvxC9YoefFKhdWkXL3D1ttGn0bjhSFSkDE8fM7
+	 TCQrEgUoMmMQmemHTA8rSr8Ibs3Eg5W2NyWfupTU+DTxnPHNyZf2xw2+z4dL4EHqri9A9
+	 ZQGbF8xdoRv9DyV8A8jkZkdZRMJejFT7NgJBBGWcXkQYFYcMdRVSRNtKG5zz9a2R/UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjGTKWN0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O7SDGxo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E3EB606A31D;
-	Wed, 16 Dec 2026 17:33:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3131606A31D;
+	Wed, 16 Dec 2026 17:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjGTKWN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701DC1F00936;
-	Wed, 16 Dec 2026 17:33:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0O7SDGxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3498D1F00936;
+	Wed, 16 Dec 2026 17:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442391;
-	bh=eOb+/XfAJWqipkUg9krDb5Oce4HExbo/vGlC7xPLMbU=;
+	s=korg; t=1797442393;
+	bh=8b6coN708s0f3sYfvP9Mafv4N8FhiiBiYvaPFHjijks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mjGTKWN0oR2pXHsD0K4KUqEfDZEg3Wlq75aYAOpcpdeoQO0VBHtMuUE+CZ+Ugcfoo
-	 qdSkqRZVzCfQ0Ctch+K6sO/CxJNl5N9tq7q3J0P8Nlt3naza7H89tn48KSc405/7zb
-	 KBAKTq98dJ8mPou3CUnFjeVFmUeXHXVcK5meivIc=
+	b=0O7SDGxouON3Hp5Q4iofxI0KPhFIi8GAgPxhEW2dZnqTHOwDP6JKWIV57+QFr6KM5
+	 gC1yJLU7rEcpxcPAVKddUP4aZ/Hz+iAvrKnLpDX1t355BE83LHc6swkbGE8VuL/aUU
+	 q8aMlglZFbUN8jw7kla6xUGFut5VyAr85H0TCp8g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
+	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Hyunwoo Kim <imv4bel@gmail.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 020/631] inet: move reqsk_queue_alloc() to net/ipv4/inet_connection_sock.c
-Date: Wed, 16 Dec 2026 15:43:16 +0100
-Message-ID: <20261216145254.407957039@linuxfoundation.org>
+Subject: [PATCH 6.6 021/631] tcp: purge Fast Open RST queue when listen() fails
+Date: Wed, 16 Dec 2026 15:43:17 +0100
+Message-ID: <20261216145254.435150783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,92 +71,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit d5c539155431cfb93d3ea8080649ea093102a490 ]
+[ Upstream commit 342e62fd34c2674e82bffc89cb5c7091924986d9 ]
 
-Only called once from inet_csk_listen_start(), it can be static.
+inet_csk_listen_start() moves the socket to TCP_LISTEN before calling
+->get_port() and ->hash(). If one of them fails, the socket goes back
+to TCP_CLOSE without going through inet_csk_listen_stop().
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
+If the socket was a Fast Open listener in a previous life, and was
+stopped with shutdown(SHUT_RD) or connect(AF_UNSPEC) while an accepted
+Fast Open child was still in TCP_SYN_RECV state, the request_sock of
+this child still points to the listener.
+
+A valid RST received for this child while the listener is transiently
+in TCP_LISTEN state makes reqsk_fastopen_remove() queue the
+request_sock in rskq_rst_head. When listen() fails, for instance with
+-EADDRINUSE because another SO_REUSEADDR socket started listening on
+the same port, nothing reclaims it:
+
+- __tcp_close(), tcp_disconnect() and tcp_abort() only call
+  inet_csk_listen_stop() for sockets in TCP_LISTEN state.
+
+- A later successful listen() overwrites rskq_rst_head in
+  reqsk_queue_alloc().
+
+The request_sock is leaked, together with the reference it holds
+on the listener.
+
+Move the rskq_rst_head purge to a helper, and call it from the
+inet_csk_listen_start() error path as well, after the socket state
+has been set back to TCP_CLOSE: reqsk_fastopen_remove() checks
+sk_state under fastopenq.lock, so it either queued the request before
+the purge acquires the lock, or does not queue it at all.
+
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179450310167.2199510.18107423940014989443@kernel.org/
+Fixes: 0536fcc039a8 ("tcp: prepare fastopen code for upcoming listener changes")
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Hyunwoo Kim <imv4bel@gmail.com>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260204055147.1682705-2-edumazet@google.com
+Link: https://patch.msgid.link/20261114111247.21995-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/request_sock.h      |  2 --
- net/core/request_sock.c         | 24 ------------------------
- net/ipv4/inet_connection_sock.c |  9 +++++++++
- 3 files changed, 9 insertions(+), 26 deletions(-)
+ net/ipv4/inet_connection_sock.c | 35 ++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/include/net/request_sock.h b/include/net/request_sock.h
-index 7ed76b942f4ce..105a5458df9f5 100644
---- a/include/net/request_sock.h
-+++ b/include/net/request_sock.h
-@@ -188,8 +188,6 @@ struct request_sock_queue {
- 					     */
- };
- 
--void reqsk_queue_alloc(struct request_sock_queue *queue);
--
- void reqsk_fastopen_remove(struct sock *sk, struct request_sock *req,
- 			   bool reset);
- 
-diff --git a/net/core/request_sock.c b/net/core/request_sock.c
-index 63de5c635842b..9832f4490d2b6 100644
---- a/net/core/request_sock.c
-+++ b/net/core/request_sock.c
-@@ -16,30 +16,6 @@
- 
- #include <net/request_sock.h>
- 
--/*
-- * Maximum number of SYN_RECV sockets in queue per LISTEN socket.
-- * One SYN_RECV socket costs about 80bytes on a 32bit machine.
-- * It would be better to replace it with a global counter for all sockets
-- * but then some measure against one socket starving all other sockets
-- * would be needed.
-- *
-- * The minimum value of it is 128. Experiments with real servers show that
-- * it is absolutely not enough even at 100conn/sec. 256 cures most
-- * of problems.
-- * This value is adjusted to 128 for low memory machines,
-- * and it will increase in proportion to the memory of machine.
-- * Note : Dont forget somaxconn that may limit backlog too.
-- */
--
--void reqsk_queue_alloc(struct request_sock_queue *queue)
--{
--	queue->fastopenq.rskq_rst_head = NULL;
--	queue->fastopenq.rskq_rst_tail = NULL;
--	queue->fastopenq.qlen = 0;
--
--	queue->rskq_accept_head = NULL;
--}
--
- /*
-  * This function is called to set a Fast Open socket's "fastopen_rsk" field
-  * to NULL when a TFO socket no longer needs to access the request_sock.
 diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 554999680b878..d27e1a9981230 100644
+index d27e1a9981230..6a7961b35530d 100644
 --- a/net/ipv4/inet_connection_sock.c
 +++ b/net/ipv4/inet_connection_sock.c
-@@ -1304,6 +1304,15 @@ static int inet_ulp_can_listen(const struct sock *sk)
+@@ -1304,6 +1304,22 @@ static int inet_ulp_can_listen(const struct sock *sk)
  	return 0;
  }
  
-+static void reqsk_queue_alloc(struct request_sock_queue *queue)
++/* Free all the reqs queued in rskq_rst_head. */
++static void reqsk_fastopen_purge_rst(struct request_sock_queue *queue)
 +{
-+	queue->fastopenq.rskq_rst_head = NULL;
-+	queue->fastopenq.rskq_rst_tail = NULL;
-+	queue->fastopenq.qlen = 0;
++	struct request_sock *next, *req;
 +
-+	queue->rskq_accept_head = NULL;
++	spin_lock_bh(&queue->fastopenq.lock);
++	req = queue->fastopenq.rskq_rst_head;
++	queue->fastopenq.rskq_rst_head = NULL;
++	spin_unlock_bh(&queue->fastopenq.lock);
++	while (req != NULL) {
++		next = req->dl_next;
++		reqsk_put(req);
++		req = next;
++	}
 +}
 +
- int inet_csk_listen_start(struct sock *sk)
+ static void reqsk_queue_alloc(struct request_sock_queue *queue)
+ {
+ 	queue->fastopenq.rskq_rst_head = NULL;
+@@ -1353,6 +1369,12 @@ int inet_csk_listen_start(struct sock *sk)
+ 	}
+ 
+ 	inet_sk_set_state(sk, TCP_CLOSE);
++
++	/* A Fast Open child accepted before a previous shutdown() of this
++	 * listener might have queued its request in rskq_rst_head while
++	 * we were transiently in TCP_LISTEN state.
++	 */
++	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
+ 	return err;
+ }
+ EXPORT_SYMBOL_GPL(inet_csk_listen_start);
+@@ -1460,7 +1482,7 @@ void inet_csk_listen_stop(struct sock *sk)
  {
  	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct request_sock_queue *queue = &icsk->icsk_accept_queue;
+-	struct request_sock *next, *req;
++	struct request_sock *req;
+ 
+ 	/* Following specs, it would be better either to send FIN
+ 	 * (and enter FIN-WAIT-1, it is normal close)
+@@ -1516,16 +1538,7 @@ void inet_csk_listen_stop(struct sock *sk)
+ 		if (!has_current_bpf_ctx())
+ 			cond_resched();
+ 	}
+-	/* Free all the reqs queued in rskq_rst_head. */
+-	spin_lock_bh(&queue->fastopenq.lock);
+-	req = queue->fastopenq.rskq_rst_head;
+-	queue->fastopenq.rskq_rst_head = NULL;
+-	spin_unlock_bh(&queue->fastopenq.lock);
+-	while (req != NULL) {
+-		next = req->dl_next;
+-		reqsk_put(req);
+-		req = next;
+-	}
++	reqsk_fastopen_purge_rst(queue);
+ 	WARN_ON_ONCE(sk->sk_ack_backlog);
+ }
+ EXPORT_SYMBOL_GPL(inet_csk_listen_stop);
 -- 
 2.53.0
 
