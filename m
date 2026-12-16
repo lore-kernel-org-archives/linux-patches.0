@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444788;
-	b=yjhOAuViTpkDCuK7ZI/4ecjrEm4nW5lUwNSWW9+x73W+/gqBbfrjoc/ZwtsQHPyT7GY2
-	 rUbdjKArGTlrkU0pK7ZoWMOsXCvzkzLcjeFEn2dNKYOP4wZmCee+0B7mU16+qukKhJGRO
-	 J2pBFZSDKaHGMGXZDNAKSx+bosLx6Fq+dunCkxtcmN1pIP7/w74ve17vxw89ixg6MFiPH
-	 0z6LU4MpVl90UURoOtm3ON872NxrlIUvdXr8PaskCZFEphczkyGbey3U/OOvGCYPcbrQ/
-	 //4wpW4D2qoD1KakdhjeQ6AvK7N5R0kQRYuzv+a9qIgTdhyD4QULTn4eUjc6o8nkOyg==
+	t=1797444791;
+	b=pt+FU9TaYmtDsOaJ/mYiG5R4n6jvcBZMIfhPfjPg+OMhambhwQwc1gOgeYc+qHjluEw6
+	 ZRLJ4Im+Fi4SuNfs+aOngR4w4F1JVYP5D4pZyQdQzGhYGhSMocPK3I/2heEf1NgB2pZQ+
+	 9XM2SbUVrim1HZsmkIYB831amYNWdjcT8K4z8Xu6W0gsZ1hNCTAPrY14yWLPV6+EobnwI
+	 cIrB2bxTJOv2fxyI1uHggkOy0uhJ1c6oB6myBUXKszHCxZZkx17qISH8DJQqPZeRQUUdO
+	 /9AsShypMpBdOKCZ67YoN1ZmoSfzgeBgYzNCSV/sMMdjcfbYCn2H7m9AhFJIQqEoilg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CAn5GBtpgYB12Vr9uNo0Ogzg4xGE8HhrljWaXqtyYXM=;
-	b=awQG5H3gLlX50L2H/T5eX1ReZg6zG3MCKzPTquL7//MGYpDDq/y3YXtE+5XqDaefbYI3
-	 XYX1RhFjySCVx/J7qC4yv8+tC8wsVYeO7g3uKzHh80XhsgLjx1XvggfnME3VPrXi8Ke/R
-	 qk/jNBcKy3cH0KikVNKqU0e6jO81kIim+1Jk2fSMwdOTkLETcaUWp36x7Bj2FdV2FyzxV
-	 5ZDPSwx33GAO0ZEoG1+kwC+EZprnrQTuL6j30l2hHNeUOpf9hOL5lJOU4LcADG/VL+wYu
-	 cVmVCOMKWF2UbqjWdcUldBqsUk9vcl4zsvwLcquM6I+ACxVksI/jOBAXrGNJm1utY9A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NidyRYDVI3tBk8+VZ+KHUTP0VLmGIFMO7nxgiwIdCZ8=;
+	b=c9YXd+CePt9ndOXbJJOIY83RXNYXxnyNvtoJtr+zMH1szZyjm4XjgWLg1fgxEOPZiXwU
+	 I2xjjkJ8Xi6lh4a0z74ntDEhMgFwDRVtlrl4U0imL1v2Ju3E49z9sshAZmQOnA8s46O8l
+	 4Mg/rpxS5F5lq1IlQSghHhc6gvJp0Hd7s+kHzt9g98eMQb5nplSeyHOZHzRtajWVeuVNu
+	 N6GLTaOowEU3Tl8fhwaa18Br+/SXzIh7dID1zo2fjsY+rgxJTgtTpFLBrTOlwdmJGVTaG
+	 SYcJFYKxmTcVEfJjJUvSAO6NZwMKy5e5/+LY8DkUASXzQQwxJSF2EEHJOC6n1nkLLNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JPGq+Aah;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqNFwnwG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79824606A32E;
-	Wed, 16 Dec 2026 18:13:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E88E606A681;
+	Wed, 16 Dec 2026 18:13:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JPGq+Aah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B161F00936;
-	Wed, 16 Dec 2026 18:13:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqNFwnwG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74851F00936;
+	Wed, 16 Dec 2026 18:13:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444788;
-	bh=CAn5GBtpgYB12Vr9uNo0Ogzg4xGE8HhrljWaXqtyYXM=;
+	s=korg; t=1797444791;
+	bh=NidyRYDVI3tBk8+VZ+KHUTP0VLmGIFMO7nxgiwIdCZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JPGq+Aahr7c3XlM20A286Vqz6LdfdNvA4UdPYLhyiVzsVX58cqfT06QpLx04u59V5
-	 S6XeAQzDno5CS1AgIeADzXaKUvXnLPhV5AD5KQjqNZB77eYvlETXzrZwxUplhzaOXR
-	 ka0FzT+TikC2x+U2H1DMUWhUKwfmfQUXdc2huYXc=
+	b=qqNFwnwG38ohg6Ajw0V8UEBjMjKpPnjam/aHMp/JA4asYHWoN95eugVd4bxcFwTDx
+	 fUckjumn8K68Y2nfA8kW1aHaMLTeor+YygrGmO6dLYbhQ7EXLiCRzRG7mFoj5J7iNy
+	 uYZnFB8vFjf6BbvjOFfdAtt8dHvRfDMEMx4z+B3A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jens=20Emil=20Schulz=20=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Wenwu Hou <hwenwur@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 204/540] pinctrl: ocelot: use a raw spinlock for the GPIO regmap
-Date: Wed, 16 Dec 2026 15:47:41 +0100
-Message-ID: <20261216145251.833229690@linuxfoundation.org>
+Subject: [PATCH 6.1 231/540] tracing/hwlat: Do the latency calculations in nanoseconds
+Date: Wed, 16 Dec 2026 15:48:08 +0100
+Message-ID: <20261216145252.658968189@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,78 +62,159 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+From: Wenwu Hou <hwenwur@gmail.com>
 
-[ Upstream commit 754c5f89ae2eafd6aabb4ef01917211faa0485ce ]
+[ Upstream commit 210bc23d47088f4962df85a807b05c5c8fc99215 ]
 
-The irq_chip callbacks .irq_mask, .irq_unmask and .irq_ack access the
-GPIO regmap. genirq calls them with the raw spinlock irq_desc::lock
-held, for example from irq_startup() in __setup_irq(). The regmap is
-created with devm_regmap_init_mmio() and guarded by a spinlock_t, which
-is a sleeping lock on PREEMPT_RT and must not be taken under a raw
-spinlock.
+tr->max_latency is expected to hold nanoseconds: tracing_max_lat_read()
+converts it with nsecs_to_usecs() to print the usecs documented in
+hwlat_detector.rst, and the other latency tracers store nanoseconds there
+too.
 
-Make the GPIO regmap use a raw spinlock. Its accesses are short MMIO
-reads and writes. The other regmaps of the driver are not used from the
-irq_chip callbacks and are left unchanged.
+Do all the latency calculations in nanoseconds instead, and only convert
+the durations to microseconds when recording the hwlat event.
 
-The issue was found with CONFIG_PROVE_RAW_LOCK_NESTING on a lan9668
-board (pcb8385), when a level low interrupt on one of its GPIOs is
-requested, and was seen on lan969x when a PHY interrupt on a GPIO is
-requested:
+This also makes the backward-clock error paths reachable.
+Previously, time_to_us() passed the delta through unsigned div_u64(),
+so a negative delta became a positive value after division. These
+error paths jumped to out without clearing trace_hwlat_callback_enabled.
+Fix this as well.
 
-  =============================
-  [ BUG: Invalid wait context ]
-  -----------------------------
-  swapper/0/1 is trying to lock:
-  c3046c10 (pinctrl_ocelot:34:(config)->lock){....}-{3:3}, at: regmap_lock_spinlock+0xc/0x40
-  other info that might help us debug this:
-  context-{5:5}
-  locks held by swapper/0/1: 6, last CPU#0:
-   ...
-   #4: c3200b5c (request_class){+.+.}-{4:4}, at: __setup_irq+0x140/0x840
-   #5: c3200a7c (lock_class){....}-{2:2}, at: __setup_irq+0x168/0x840
-  stack backtrace:
-  ...
-   _raw_spin_lock_irqsave from regmap_lock_spinlock+0xc/0x40
-   regmap_lock_spinlock from regmap_read+0x2c/0x80
-   regmap_read from ocelot_irq_unmask_level+0x6c/0x240
-   ocelot_irq_unmask_level from irq_enable+0x38/0xc0
-   irq_enable from __irq_startup+0x70/0xc0
-   __irq_startup from irq_startup+0xb8/0x180
-   irq_startup from __setup_irq+0x4d0/0x840
-   __setup_irq from request_threaded_irq+0xbc/0x180
-   request_threaded_irq from devm_request_threaded_irq+0x70/0x140
-
-With the fix the report is gone on the lan9668 board.
-
-Fixes: c297561bc98a ("pinctrl: ocelot: Fix interrupt controller")
-Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261116032156.3138060-1-hwenwur@gmail.com
+Fixes: e7c15cd8a1133 ("tracing: Added hardware latency tracer")
+Fixes: 7b2c86250122d ("tracing: Add NMI tracing in hwlat detector")
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-ocelot.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/trace/trace_hwlat.c | 41 +++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-ocelot.c b/drivers/pinctrl/pinctrl-ocelot.c
-index 1152a83b76541..d600e63908b90 100644
---- a/drivers/pinctrl/pinctrl-ocelot.c
-+++ b/drivers/pinctrl/pinctrl-ocelot.c
-@@ -2064,6 +2064,7 @@ static int ocelot_pinctrl_probe(struct platform_device *pdev)
- 		.reg_bits = 32,
- 		.val_bits = 32,
- 		.reg_stride = 4,
-+		.use_raw_spinlock = true,
- 	};
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index bc437b6ce8969..d80816814c961 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -205,14 +205,12 @@ static int get_sample(void)
+ 	time_type start, t1, t2, last_t2;
+ 	s64 diff, outer_diff, total, last_total = 0;
+ 	u64 sample = 0;
+-	u64 sample_width = READ_ONCE(hwlat_data.sample_width);
++	u64 sample_width = READ_ONCE(hwlat_data.sample_width) * NSEC_PER_USEC;
+ 	u64 thresh = tracing_thresh;
+ 	u64 outer_sample = 0;
+-	int ret = -1;
++	int ret = 0;
+ 	unsigned int count = 0;
  
- 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
+-	do_div(thresh, NSEC_PER_USEC); /* modifies interval value */
+-
+ 	kdata->nmi_total_ts = 0;
+ 	kdata->nmi_count = 0;
+ 	/* Make sure NMIs see this first */
+@@ -231,28 +229,37 @@ static int get_sample(void)
+ 
+ 		if (time_u64(last_t2)) {
+ 			/* Check the delta from outer loop (t2 to next t1) */
+-			outer_diff = time_to_us(time_sub(t1, last_t2));
++			outer_diff = time_sub(t1, last_t2);
+ 			/* This shouldn't happen */
+ 			if (outer_diff < 0) {
+ 				hwlat_err(BANNER "time running backwards\n");
+-				goto out;
++				ret = -1;
++				break;
+ 			}
+ 			if (outer_diff > outer_sample)
+ 				outer_sample = outer_diff;
+ 		}
+ 		last_t2 = t2;
+ 
+-		total = time_to_us(time_sub(t2, start)); /* sample width */
++		total = time_sub(t2, start); /* sample width */
+ 
+ 		/* Check for possible overflows */
+ 		if (total < last_total) {
+ 			hwlat_err("Time total overflowed\n");
++			/* Keep ret == 0 to preserve any latencies already detected */
+ 			break;
+ 		}
+ 		last_total = total;
+ 
+ 		/* This checks the inner loop (t1 to t2) */
+-		diff = time_to_us(time_sub(t2, t1));     /* current diff */
++		diff = time_sub(t2, t1);     /* current diff */
++
++		/* This shouldn't happen: time went backwards between t1 and t2 */
++		if (diff < 0) {
++			hwlat_err(BANNER "time running backwards\n");
++			ret = -1;
++			break;
++		}
+ 
+ 		if (diff > thresh || outer_diff > thresh) {
+ 			if (!count)
+@@ -260,12 +267,6 @@ static int get_sample(void)
+ 			count++;
+ 		}
+ 
+-		/* This shouldn't happen */
+-		if (diff < 0) {
+-			hwlat_err(BANNER "time running backwards\n");
+-			goto out;
+-		}
+-
+ 		if (diff > sample)
+ 			sample = diff; /* only want highest value */
+ 
+@@ -275,10 +276,11 @@ static int get_sample(void)
+ 	trace_hwlat_callback_enabled = false;
+ 	barrier(); /* Make sure nmi_total_ts is no longer updated */
+ 
+-	ret = 0;
++	if (ret)
++		return ret;
+ 
+ 	/* If we exceed the threshold value, we have found a hardware latency */
+-	if (sample > thresh || outer_sample > thresh) {
++	if (count) {
+ 		u64 latency;
+ 
+ 		ret = 1;
+@@ -288,8 +290,8 @@ static int get_sample(void)
+ 			do_div(kdata->nmi_total_ts, NSEC_PER_USEC);
+ 
+ 		s.seqnum = atomic64_inc_return(&hwlat_data.count);
+-		s.duration = sample;
+-		s.outer_duration = outer_sample;
++		s.duration = time_to_us(sample);
++		s.outer_duration = time_to_us(outer_sample);
+ 		s.nmi_total_ts = kdata->nmi_total_ts;
+ 		s.nmi_count = kdata->nmi_count;
+ 		s.count = count;
+@@ -303,8 +305,6 @@ static int get_sample(void)
+ 			latency_fsnotify(tr);
+ 		}
+ 	}
+-
+-out:
+ 	return ret;
+ }
+ 
+@@ -840,7 +840,6 @@ static int hwlat_tracer_init(struct trace_array *tr)
+ 	tr->max_latency = 0;
+ 	save_tracing_thresh = tracing_thresh;
+ 
+-	/* tracing_thresh is in nsecs, we speak in usecs */
+ 	if (!tracing_thresh)
+ 		tracing_thresh = last_tracing_thresh;
+ 
 -- 
 2.53.0
 
