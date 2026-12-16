@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440976;
-	b=NPjAJS2jD1bbseFJ3zDL/x+eQidqfxSUNUrnXqG3BIWWCCJtsXGTeQ/revBN5DPgpnB6
-	 J3BiSnxazqVREcmLvX4L9+2BdktCTLSeAI76FN17ES3UBeCKD/eH+3+QGdOdmjh61ff5Y
-	 tEehjP4yq7cqZ3OBl9DhjjFBrjPR1tAFX6X5onTRRFGoxKiijfduiZLwqNqMJRtteolz7
-	 jj8OjHWMtVs4cj46RQTQlhs69QuQYRDu0K12eH4LrVlvvqW1M4Ey/fRBVINWSZcyCUOPH
-	 uUhTu31SNqELEtpsoi1v+NI2iyNglnDmAboO6JOPcqKE5Exdnt8//e7I1nNMlGdyeig==
+	t=1797440979;
+	b=mRkucO3pQFmvPMejdSvqgHQr7SGMc+gTdzgk6NVGAZLKL1wtqgtZ3uG7Arhwx9omejVt
+	 V182A7HTmNt9edDJyOkWSmzn35dD3KGHkYmOqLzYuFbrKJQ3+FnXiQZqgclnyaAE36HT3
+	 8oZm3rJl0p1pCL4Pe0mMbPcWE23FLtHdNuKeMG63YFg5knX8JP8qym8qMBvlojsK1OmMq
+	 JSO1iMLMt/fMK7gStM/X2Nqw2i2N9bm8Z0mh+CxLwRTKNr/tfri2t9nRJX6utnhGzfQ/u
+	 R3xh/TAC4SjPn5I17KaTrQ19lW/Py6fOs/mR4JlEvP7/WE/7GjH681pe9pwCR6HjNaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lGfwRMgQ6JqG2uhxF+3jZc9GRI+2cgi8ZJOvfHVlevs=;
-	b=TLGSDtnT5E7kw+fBln4H8UCqe4+VKUysQQSGgukmBS6DLvqZL3ZM+8PIRwZQwyb72UIH
-	 T+m0y2RrzNmC15KlXQWLrhy7/nHu2Txor/mGlAW9PqGgV7hXX535pS+56HWQ2L0ESx1Pr
-	 NnqkEQzmpPizM6VE7igHEE0CdmpBecep8tYTDXaKb1+BrPGt9oivHioA+Lu2JFh1Oeub0
-	 Fs4L0W/muY3e06w1OTMqenmd+S3rp4AZd2Kx/PsIDrHRMvi5Wl6S/Wx/GxC3m9Fea3JHB
-	 Ok3MjbSotsDD7s2MQ3qYqFEmXgHyLgBB2J1c61rfiC+oh4BMGU1XSQaRehxcdzmkS0Q==
+	bh=6jOl/bOkMO4owgaLgrWDqehu2V/bRdAKPq5ECU1quoQ=;
+	b=mSqXjnZ7wUgTXQmdFD4cSYe3qfDi/bvsWQT6xrHRx8Y0iz5d+s+V8rgtyOLXG6eQnk6b
+	 ykcmTk/unL+np/vOznAh0tGqq80PANMMQBZ+iAh/XmTUv6OYKn4G0zAoX0HA9cmuCKgk/
+	 Ga1ReSs2A4pcEkhfN5KGaHu94Bfw3EEJZvKWqNrPD7JCwqWdYJAjIwLZ2H/ChuOQYas7Q
+	 qMPM7LAJvxx1x/mA9zBwtbB69QxYTRpII9LUbefmlU3M0HPfh06eIHxhMREq2YHN813DA
+	 AmedvlUWkVCfMAxu8NMTF5B2CqMOctA+7DLsHju34HxDwgJLFIO4uPQLOOZg2YpAmwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y06SPeNH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UV4xhYbh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46CB606A320;
-	Wed, 16 Dec 2026 17:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D5E606A31D;
+	Wed, 16 Dec 2026 17:09:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y06SPeNH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21ED31F01565;
-	Wed, 16 Dec 2026 17:09:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UV4xhYbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFCF1F00936;
+	Wed, 16 Dec 2026 17:09:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440976;
-	bh=lGfwRMgQ6JqG2uhxF+3jZc9GRI+2cgi8ZJOvfHVlevs=;
+	s=korg; t=1797440979;
+	bh=6jOl/bOkMO4owgaLgrWDqehu2V/bRdAKPq5ECU1quoQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y06SPeNH2BozZoC6iYixB4jGxfGnU7sC9kH/AZAZo5wQ0EinL9rMbwxh/fEHWhDGn
-	 AuQzFwmQR6WZU8Ow+Yc2K0IrTvAQFlZ056kouguiTbWo9udGZGdJmapCnn6trHvmhG
-	 lR1hTKg9s7UmRBCsEsCbpsF3p5EOi8BByMaAf+tI=
+	b=UV4xhYbh7LhOyXOBjRTiLCTU1bKQbpb/0THJeIu6dXBEdbP26runHUqAc75lEo3sR
+	 uUxgQ4sCQZlcEBnnatt/nmuJCnYGGAsNvXTT4TKg3cUeNUH/tbOCUVL5J0bNkLzEh8
+	 wKtW/QneuMvbNLQbH3iWngj2F8/2qx0Tv3QKaF0k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Luigi Santivetti <luigi.santivetti@imgtec.com>,
-	Gyeyoung Baek <gye976@gmail.com>,
-	Alessio Belle <alessio.belle@imgtec.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 259/747] drm/imagination: use appropriate poll function for non-iomem
-Date: Wed, 16 Dec 2026 15:45:29 +0100
-Message-ID: <20261216145312.858434109@linuxfoundation.org>
+Subject: [PATCH 6.12 224/747] bpf, sockmap: Dont copy 0 bytes into a full cork
+Date: Wed, 16 Dec 2026 15:44:54 +0100
+Message-ID: <20261216145311.873128226@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,49 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luigi Santivetti <luigi.santivetti@imgtec.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit b1e4074bfd00bc7dcf760c8eeb9b694895e5296e ]
+[ Upstream commit a912358996f8f9ac16690c358b05bbcfc59f7666 ]
 
-pvr_power_send_command() checks the contents of some memory on the CPU
-that's written to by the firmware. readl_poll_timeout() expects the address
-to read from to be qualified with __iomem, that is generally used for
-registers or memory that is accessed through a bus and other than regular
-system memory.
+psock->cork is a ring. sk_msg_memcopy_from_iter() writes at sg.curr.
+sk_msg_alloc() adds room at sg.end, where a full ring has a spare element.
 
-For PowerVR in particular, __iomem is not accurate as the memory pointed to
-by can strictly be system memory only.
+When only a part of the data fits, tcp_bpf_sendmsg() copies this part and
+flushes the cork. If nothing fits, it copies 0 bytes. This copy writes
+nothing, but it moves sg.curr to sg.end and returns -ENOSPC. Thus sendmsg()
+fails without a flush. sg.curr stays at sg.end, and from there a copy moves
+it past the spare element. Then a copy can skip the first new element, and
+the peer gets memory that nobody wrote.
 
-Fix this by lifting one level of abstraction in the macro expansion chain
-and explicitly provide what routine should be used for reading.
+Skip the copy when sk_msg_alloc() adds nothing, as tls_sw_sendmsg_locked()
+does. This pass of the loop flushes the cork. The flush empties the element
+at sg.curr, thus the copy in the next pass starts at the first new element.
+Now sendmsg() on a full cork does not fail with ENOSPC. The prog runs on
+less data than it wants to cork, as it does when a part fits.
 
-Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202610302136.3nli2ijx-lkp@intel.com/
-Signed-off-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
-Tested-by: Gyeyoung Baek <gye976@gmail.com>
-Reviewed-by: Alessio Belle <alessio.belle@imgtec.com>
-Link: https://patch.msgid.link/20261105-fix-sparse-iomem-warning-v1-1-35c13069f271@imgtec.com
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+The first Fixes tag is for the -ENOSPC without a flush. The commit in the
+second tag added the spare element. Since then sg.curr can move past it.
+
+Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
+Fixes: 031097d9e079 ("net: skmsg: fix TLS 1.3 crash with full sk_msg")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261102072112.4160195-12-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/imagination/pvr_power.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_bpf.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
-index 077d2651798c8..fa30695ef2e14 100644
---- a/drivers/gpu/drm/imagination/pvr_power.c
-+++ b/drivers/gpu/drm/imagination/pvr_power.c
-@@ -53,7 +53,8 @@ pvr_power_send_command(struct pvr_device *pvr_dev, struct rogue_fwif_kccb_cmd *p
- 		return err;
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index ad6ff1d559d17..c55035a711ab9 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -618,8 +618,15 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 			copy = msg_tx->sg.size - osize;
+ 		}
  
- 	/* Wait for FW to acknowledge. */
--	return readl_poll_timeout(pvr_dev->fw_dev.power_sync, value, value != 0, 100,
-+	return readx_poll_timeout(READ_ONCE,
-+				  *pvr_dev->fw_dev.power_sync, value, value != 0, 100,
- 				  POWER_SYNC_TIMEOUT_US);
- }
- 
+-		ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
+-					       copy);
++		/*
++		 * copy is 0 if the ring of the cork was full already and its
++		 * last element could not be extended. Flush the cork below,
++		 * and let the next pass take the data.
++		 */
++		ret = 0;
++		if (copy)
++			ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter,
++						       msg_tx, copy);
+ 		if (ret < 0) {
+ 			sk_msg_trim(sk, msg_tx, osize);
+ 			goto out_err;
 -- 
 2.53.0
 
