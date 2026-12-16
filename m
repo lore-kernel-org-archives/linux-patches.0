@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439660;
-	b=sMimvJ9hyXwpebhwugVUutljA5Vh4/CumhQrn0xwVR24LNbtxid7wMV3xMS+2UHKRTMv
-	 vPCkksMH7ed+Rno54ICJ9FOUZ2R9SZu6E9X6O4l+rMUGGjWazeiSvtsKXFykF7nX8T2xi
-	 oKAU7GSXvfa+MhE8ODByFkV6E878NspKnKQLcS9bfrDKoC4u/I7lcu/1gSnvw4c0luHkt
-	 HYhPrkQNF4mWlxAJ3f83jP+el2clHFLW4A5skA0UKA3RyZ/V5hGtxFY0HjQfHRe/BBuKf
-	 17FoGZr7+PHDwT1a0XNFNTvacPzJSgoxuSCqsaGyoXmCuU3HvDjIwev0+Tnk4e4+1Iw==
+	t=1797439662;
+	b=Bus2qouOoBw9DFHX/iSUNlYC8v41apW8Q7c/PKC2xcqfoY6AQNJtNP0eLRUKQK8VNnD2
+	 soExfFL4L0l1+5YaMF03edC47d9K0Of6+5iydoo7IM/0xPkTFsDnD8vWjG4c9vDzYZIIO
+	 C7u2FXzlZebyCmy3ZjHPP0FB/b6Whf1Fd9reByPAUAfRQKrNggVs6JCnA+bIDKoMrBZkY
+	 2jrLc1GRF9Km0K+T5w62bkZHPMMhpXuAE6xAYJpqeoh7I79jk+A6aguijyebp75kEHaXm
+	 d/llisDZtieraOo9DTzoe52LQxI6ANKGo+Y9hITaaT1D/bFqokO6gLMgda1xPjFMn2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=obhNnwik5n5/ybfUQQS6ujFz8Y8AMOxIt7hLuX3QqmQ=;
-	b=O6ez/BzLQNpGjzmSAUqizjYFOiT+B1t4gTKPti2k8IgVWANJOAomn3OTnwkyvoljfHqP
-	 Rlf4P8gopqP4BRoaSwnmeO9NfAws5MINqvrb/jeCqu75qWk71BjssmNLI/tvOPrGbFXRe
-	 d9+ORVOafGLleXSUoeEo5+wmjkquqBsZSRZZhlXOcztCxGsa2sxf9pxmo6HzfRT89q63k
-	 JNshKRkF4uzcm/Kd4GziMgQu3Y1dsknmFBP1YSCYfmn6+7xPIFNSoOZ/EtStF3eczXKfx
-	 v/jW1kYJPjXE1r0AI5TzchDSmncPDaFfJFG1wFuobMwXE7QtiPqfhjdRHFLsvc9aLlQ==
+	bh=yMDkBjl/v+5fvBGlNG7knqtgaAnew5Euyol1zD57DPg=;
+	b=DbfkABA9WIznyytULdUdrrCYnY0DLmXfJkwDunrIEkFdsOy0DhRM7BSRJp5ox2+fGPME
+	 BdSWLXAvLiYsgkK7lO8oTsF+x6blVf9MKY+ut0Vxx9QXPZMqBKg5/nPQHqdihqRCxRYxI
+	 mG2K6sBDlxd2SaRIZotGvPW9KLSTqKL6u6MqBNRGusGZtwc1PHUa82Os4ZQYDzpSOBUif
+	 VBURVNe28MLQOQCESTBP+jyM6cRO6COZda7rH5l8cbcDRHq6PrYgVaZa9eBWYMGocQpzU
+	 1JiXO4+XBcsmMCDL0DGgLuYUrRPQe6X+ALzdE9e4lyVSbEpoz5pfaJUIznNYBSR1fsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VrJo1Q/3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R3bdl9jO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F106E606A320;
-	Wed, 16 Dec 2026 16:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A5F606A31D;
+	Wed, 16 Dec 2026 16:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrJo1Q/3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E931F00936;
-	Wed, 16 Dec 2026 16:47:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R3bdl9jO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207CF1F00936;
+	Wed, 16 Dec 2026 16:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439659;
-	bh=obhNnwik5n5/ybfUQQS6ujFz8Y8AMOxIt7hLuX3QqmQ=;
+	s=korg; t=1797439662;
+	bh=yMDkBjl/v+5fvBGlNG7knqtgaAnew5Euyol1zD57DPg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VrJo1Q/3BMd2wFl+Ldi2QN4EMVI5eDRzaVgYsfnllRhxh2yVdn2Habd1AcujqdIGY
-	 dNTbgjBDs29gJ2hdTNwR2Lxda3ttCgLqjE2zS7mVnNmyPsxT1ucj+yWRQH8b9sKpS2
-	 JFwr/GtCP1+bYXNSC4HyLIutAe6e5s0NmkUxHo+g=
+	b=R3bdl9jOxeKezVHDEdbE1zk3TNwyiQQaIl5ZIVW1NXSNfvaRRN7R074I1MwxQ1Ctq
+	 hfKVCpP917rv01vteCEvu/3baCtRFRtEeXheiLwBkdvE0yNR3DMYZJAddXgF9mGuaF
+	 kJ8pZZBR5iZodh/heSwUR9hUDCO2CXRdp0o8/g4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
-	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
+	Philipp Jonas <pjjonas@web.de>,
+	Sean Rhodes <sean@starlabs.systems>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 776/986] mmc: mmci: stm32: use the delay block above 100 MHz on stm32mp25 SoC
-Date: Wed, 16 Dec 2026 15:50:35 +0100
-Message-ID: <20261216145347.515748858@linuxfoundation.org>
+Subject: [PATCH 6.18 777/986] mmc: rtsx_usb_sdmmc: allow legacy SD init after CMD8 timeout
+Date: Wed, 16 Dec 2026 15:50:36 +0100
+Message-ID: <20261216145347.540805386@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,73 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christophe Kerello <christophe.kerello@foss.st.com>
+From: Sean Rhodes <sean@starlabs.systems>
 
-commit c2edaf1c2c273f863c254531e858f14026f8a1df upstream.
+commit b71754065395f87e89e7254f15f8f090c6327e1d upstream.
 
-On stm32mp25 SoC, the delay block has to be used only for an external
-data frequency above 100 MHz. Skip the tuning up to that frequency, keep
-50 MHz for stm32mp15 as before.
+According to the rts5139 staging driver, SD 1.x cards do not respond
+to SD_SEND_IF_COND. On an RTS5129, a preinserted 2 GB SD card times
+out on that command and the driver then rejects CMD55 and subsequent
+initialization requests with -ENOMEDIUM. This prevents MMC core from
+trying the legacy SD path.
 
-[Mateusz: reworded the commit message, check dlyb before reading
-min_freq, added Fixes and Cc stable]
+Do not suppress card detection on a timeout from a no-data CMD8.
+MMC SEND_EXT_CSD uses the same opcode with a data transfer, so retain
+the existing timeout handling for that command. Keep refreshing the
+physical card state and retain suppression on other discovery timeouts
+to stop repeated probes of an empty tray.
 
-Fixes: b5c3eb385797 ("mmc: mmci: stm32: add delay block support for STM32MP25")
+Fixes: 7185b6d33b17 ("mmc: rtsx_usb_sdmmc: suppress false CD after init timeout")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
-Reviewed-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Reported-by: Philipp Jonas <pjjonas@web.de>
+Closes: https://lore.kernel.org/r/523eb7d1cc0811df4a5e4c534538f3dd@web.de
+Tested-by: Philipp Jonas <pjjonas@web.de>
+Signed-off-by: Sean Rhodes <sean@starlabs.systems>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci_stm32_sdmmc.c |   16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/mmc/host/rtsx_usb_sdmmc.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/mmc/host/mmci_stm32_sdmmc.c
-+++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
-@@ -75,6 +75,7 @@ struct sdmmc_dlyb {
- 	void __iomem *base;
- 	u32 unit;
- 	u32 max;
-+	unsigned int min_freq;
- 	struct sdmmc_tuning_ops *ops;
- };
- 
-@@ -636,14 +637,16 @@ static int sdmmc_execute_tuning(struct m
- 	u32 clk;
- 	int ret;
- 
--	if ((host->mmc->ios.timing != MMC_TIMING_UHS_SDR104 &&
--	     host->mmc->ios.timing != MMC_TIMING_MMC_HS200) ||
--	    host->mmc->actual_clock <= 50000000)
-+	if (host->mmc->ios.timing != MMC_TIMING_UHS_SDR104 &&
-+	    host->mmc->ios.timing != MMC_TIMING_MMC_HS200)
- 		return 0;
- 
- 	if (!dlyb || !dlyb->base)
- 		return -EINVAL;
- 
-+	if (host->mmc->actual_clock <= dlyb->min_freq)
-+		return 0;
-+
- 	ret = dlyb->ops->dlyb_enable(dlyb);
- 	if (ret)
- 		return ret;
-@@ -749,10 +752,13 @@ void sdmmc_variant_init(struct mmci_host
- 		return;
- 
- 	dlyb->base = base_dlyb;
--	if (of_device_is_compatible(np, "st,stm32mp25-sdmmc2"))
-+	if (of_device_is_compatible(np, "st,stm32mp25-sdmmc2")) {
- 		dlyb->ops = &dlyb_tuning_mp25_ops;
--	else
-+		dlyb->min_freq = 100000000;
-+	} else {
- 		dlyb->ops = &dlyb_tuning_mp15_ops;
-+		dlyb->min_freq = 50000000;
-+	}
- 
- 	host->variant_priv = dlyb;
- 	host->mmc_ops->execute_tuning = sdmmc_execute_tuning;
+--- a/drivers/mmc/host/rtsx_usb_sdmmc.c
++++ b/drivers/mmc/host/rtsx_usb_sdmmc.c
+@@ -879,10 +879,12 @@ static void sdmmc_request(struct mmc_hos
+ finish_detect_card:
+ 	if (cmd->error) {
+ 		/*
+-		 * detect card when fail to update card existence state and
+-		 * speed up card removal when retry
++		 * SD 1.x cards can time out on SEND_IF_COND. Leave card
++		 * detection enabled for the legacy initialization sequence.
++		 * MMC SEND_EXT_CSD shares the opcode but carries data.
+ 		 */
+-		if (!mmc->card && cmd->error == -ETIMEDOUT)
++		if (!mmc->card && cmd->error == -ETIMEDOUT &&
++		    (cmd->opcode != SD_SEND_IF_COND || data))
+ 			WRITE_ONCE(host->suppress_cd, true);
+ 		sdmmc_get_cd(mmc);
+ 		dev_dbg(sdmmc_dev(host), "cmd->error = %d\n", cmd->error);
 
 
