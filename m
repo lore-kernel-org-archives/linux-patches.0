@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444689;
-	b=SzczylrUlGs1lV2QjOYaWqwII/QCc9h8mq4YOgeCWKRIWnzsiK2zwkU2tC3WiXr4f8wC
-	 Rrc86UkKReHu9WDKuBT9wTN23U/KvmmLD3HzGHzsI8K4UfTnhph3LJguxZtNcm6lo5ia2
-	 aTildhqb4ezMY7g9fXNUaV988igYDxk489aeRRSC/w8s8DoUKAHDwqys221fa0DvCOhI9
-	 csabrYoSVjy7L+iQWm5Qobzpkwpubn7Jmja2YtNGz6IW6+vhGYFblgxaMVSS06cn6iH7a
-	 aLUXSC4pzJe+x93A146wuPLdiQyy/ScEWwBuO3gELyWXCGFkGuNLxhNtXxpDi+fV7dQ==
+	t=1797444691;
+	b=C8isDPPWRI7DNKriKaPByP6NuS9e6i4UkPnYiMyJxJv9sihKLemzjUiaU3VqhDikizrc
+	 dvUKVrVlF99a6IPAU7EYD5eyRVw/lnFVNWgofNv3R3NhyavMg8HcNr7dLC3d//1OiijG5
+	 glDXH4xmxZ39RZk1ZJWPdIz6tHBN8kAAbQycuHWSR/3qalcp5webUWwGoFKAVuU21e9jD
+	 vVq51aLkfLkHwRRTbrwXRN2v2BEsDaqFBQojp9UxPGyee1/7/oo+7GEtVCdsN8X3N58rP
+	 RDtRS8oIl6WmaVEyXHcZ1J3DhU3BpYF5sw5xjwVbmWRybyXEPa/PfLViX6YqAwQRCVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xUIe/malmPPwoWH/V5tvUPurddraBQCfwj7tTSbjWFY=;
-	b=FZZ/WnzIlUQKReH8HT0a01I+xePRxeqiol1Qn2OfifLoR9lY5SQdwEQ8Rykl4kpe0QNd
-	 khrgKGinTzlUp0HmVcY41FFI/6puTkrP143PmrsgMSTq8O6cjSCoVOijCjggoZfrcIsnj
-	 COL82AN8Wx7qp9Ra3klVjuOqxauge03vRZQEeKlvEb109nd1VtvJUMCJMxFFtnI0OHNzd
-	 uYQR/kl58GB9uH5BV/ccEFuqk+kFdKeP7msK7jWW9MJLDw57hD/A3qv1+OaOa28GXwspn
-	 vtVV8+dARimZ2KdUeRjweJF657itFP7kPzrN6xuLKexk8Zl0Lnts0LlqH5BXslKBWSw==
+	bh=kWb4726OUD2b+Z6peAzh1umJ+u+shy0rucA5U/KZl+M=;
+	b=U3ZPYYJb75v7PzTfTYKneXDUJfO9TUh9NLbdHAAvBQI70RaAKp7tzmo5947p2Jz0rh/t
+	 iDkva/E3Xg6o3n2QR77eBTOMhfEfGx92NG8i9kYu6M9Gv3FW02lmMWkc/NpWE6NSGXzQg
+	 LM2DkeJ0bF5XDn2QH1rV9tIHLVw0EPSM33BkKLuDoMiyvSZp7q6UO60fRmuwO5pEafj7B
+	 V1Kb98ifnG7W3lTydOsgRfqOOXRLnH+2rgYkgIL8NqiJIFayTC0JYW8alFSNoqJTiVkTy
+	 Ce+3FZCLxz6MzUT0bSyjxPIlNzA0ZrcJrDjncOleqba9370OAe2RHvtF+/lEuvU9AXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAupIIll;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5sl4SjG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DBC606A332;
-	Wed, 16 Dec 2026 18:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76AC606A33D;
+	Wed, 16 Dec 2026 18:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAupIIll
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DB331F00936;
-	Wed, 16 Dec 2026 18:11:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5sl4SjG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250881F01565;
+	Wed, 16 Dec 2026 18:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444688;
-	bh=xUIe/malmPPwoWH/V5tvUPurddraBQCfwj7tTSbjWFY=;
+	s=korg; t=1797444691;
+	bh=kWb4726OUD2b+Z6peAzh1umJ+u+shy0rucA5U/KZl+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VAupIIllHv4dqN0HbBMepqd3pau+RCI2q4nlgfHbfH92ySQV6pGNiE+vpPzaeQUHQ
-	 Shxb11lygESz2pk9PA5A1pVi6432aVfDvn/1qa+hJ2cs+azZaen7X31ZAhEdxhn81+
-	 5FqJ1SJ7mIVKIWBFpYnA6RWPxg9DOpWn0vtk1b/U=
+	b=U5sl4SjGiUISP+FaQfmGaC8uSK8FIWiL71QcEfXSGwVnjctl0lpOvEd0UXKGR17cH
+	 w4JGU4ZdQcF5skVr0JKeBhLQ9fjezli6wN4Mg+Xlq+1I21mxg9GrvqjyF+cgxiTHxx
+	 F0RnSaC8i7HtG5R6RbRR8o1zZsNdIo6VxOD+FrpU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Zack Rusin <zack.rusin@broadcom.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 195/540] drm/vmwgfx: Check whether CRTC is active when updating planes
-Date: Wed, 16 Dec 2026 15:47:32 +0100
-Message-ID: <20261216145251.523683141@linuxfoundation.org>
+Subject: [PATCH 6.1 196/540] ASoC: add common snd_soc_ret() and use it
+Date: Wed, 16 Dec 2026 15:47:33 +0100
+Message-ID: <20261216145251.549114923@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,60 +68,239 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Forbes <ian.forbes@broadcom.com>
+From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-[ Upstream commit 0771ae93718bb016f80eb8e7d4b43135ad168999 ]
+[ Upstream commit 943116ba2a6ab472e8ad2d1e57a3f10f13485cc2 ]
 
-The IGT test kms_universal_plane triggers the error condition in this
-branch because the screen target is not defined.
+Each soc-xxx.c is using own snd_xxx_ret(), but we want to share it.
+Let's add common snd_soc_ret() for it.
 
-Also access the STDU via the plane since it's guaranteed to be non-null.
-
-Fixes: e05162c017e2 ("drm: Store new plane state in a variable for atomic_update and disable")
-Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260522195303.797091-1-ian.forbes@broadcom.com
+Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Link: https://patch.msgid.link/87frkt2qlx.wl-kuninori.morimoto.gx@renesas.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Stable-dep-of: 0d40a91ca56e ("ASoC: meson: aiu-fifo: prevent sleeping when spinlock is held")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ include/sound/soc.h       |  1 +
+ sound/soc/soc-card.c      | 14 ++------------
+ sound/soc/soc-component.c | 38 +++++++++++++-------------------------
+ sound/soc/soc-dai.c       | 18 ++----------------
+ sound/soc/soc-link.c      | 18 ++----------------
+ sound/soc/soc-pcm.c       | 18 ++----------------
+ sound/soc/soc-utils.c     | 26 ++++++++++++++++++++++++++
+ 7 files changed, 48 insertions(+), 85 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-index 2f775679a5076..9a0fa8f53cd8d 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-@@ -39,6 +39,8 @@
- 	container_of(x, struct vmw_screen_target_display_unit, base.encoder)
- #define vmw_connector_to_stdu(x) \
- 	container_of(x, struct vmw_screen_target_display_unit, base.connector)
-+#define vmw_primary_to_stdu(x) \
-+	container_of(x, struct vmw_screen_target_display_unit, base.primary)
+diff --git a/include/sound/soc.h b/include/sound/soc.h
+index 6c018deed162f..659c9cf4da99e 100644
+--- a/include/sound/soc.h
++++ b/include/sound/soc.h
+@@ -516,6 +516,7 @@ int snd_soc_calc_bclk(int fs, int sample_size, int channels, int tdm_slots);
+ int snd_soc_params_to_bclk(struct snd_pcm_hw_params *parms);
+ int snd_soc_tdm_params_to_bclk(struct snd_pcm_hw_params *params,
+ 			       int tdm_width, int tdm_slots, int slot_multiple);
++int snd_soc_ret(const struct device *dev, int ret, const char *fmt, ...);
+ 
+ /* set runtime hw params */
+ int snd_soc_set_runtime_hwparams(struct snd_pcm_substream *substream,
+diff --git a/sound/soc/soc-card.c b/sound/soc/soc-card.c
+index 285ab4c9c7168..c1bd8f2b96f3a 100644
+--- a/sound/soc/soc-card.c
++++ b/sound/soc/soc-card.c
+@@ -12,18 +12,8 @@
+ static inline int _soc_card_ret(struct snd_soc_card *card,
+ 				const char *func, int ret)
+ {
+-	switch (ret) {
+-	case -EPROBE_DEFER:
+-	case -ENOTSUPP:
+-	case 0:
+-		break;
+-	default:
+-		dev_err(card->dev,
+-			"ASoC: error at %s on %s: %d\n",
+-			func, card->name, ret);
+-	}
+-
+-	return ret;
++	return snd_soc_ret(card->dev, ret,
++			   "at %s() on %s\n", func, card->name);
+ }
+ 
+ struct snd_kcontrol *snd_soc_card_get_kcontrol(struct snd_soc_card *soc_card,
+diff --git a/sound/soc/soc-component.c b/sound/soc/soc-component.c
+index 35691c158e906..56f47617ad167 100644
+--- a/sound/soc/soc-component.c
++++ b/sound/soc/soc-component.c
+@@ -13,32 +13,20 @@
+ #include <sound/soc.h>
+ #include <linux/bitops.h>
+ 
+-#define soc_component_ret(dai, ret) _soc_component_ret(dai, __func__, ret, -1)
+-#define soc_component_ret_reg_rw(dai, ret, reg) _soc_component_ret(dai, __func__, ret, reg)
+-static inline int _soc_component_ret(struct snd_soc_component *component,
+-				     const char *func, int ret, int reg)
+-{
+-	/* Positive/Zero values are not errors */
+-	if (ret >= 0)
+-		return ret;
+-
+-	/* Negative values might be errors */
+-	switch (ret) {
+-	case -EPROBE_DEFER:
+-	case -ENOTSUPP:
+-		break;
+-	default:
+-		if (reg == -1)
+-			dev_err(component->dev,
+-				"ASoC: error at %s on %s: %d\n",
+-				func, component->name, ret);
+-		else
+-			dev_err(component->dev,
+-				"ASoC: error at %s on %s for register: [0x%08x] %d\n",
+-				func, component->name, reg, ret);
+-	}
++#define soc_component_ret(dai, ret) _soc_component_ret(dai, __func__, ret)
++static inline int _soc_component_ret(struct snd_soc_component *component, const char *func, int ret)
++{
++	return snd_soc_ret(component->dev, ret,
++			   "at %s() on %s\n", func, component->name);
++}
+ 
+-	return ret;
++#define soc_component_ret_reg_rw(dai, ret, reg) _soc_component_ret_reg_rw(dai, __func__, ret, reg)
++static inline int _soc_component_ret_reg_rw(struct snd_soc_component *component,
++					    const char *func, int ret, int reg)
++{
++	return snd_soc_ret(component->dev, ret,
++			   "at %s() on %s for register: [0x%08x]\n",
++			   func, component->name, reg);
+ }
+ 
+ static inline int soc_component_field_shift(struct snd_soc_component *component,
+diff --git a/sound/soc/soc-dai.c b/sound/soc/soc-dai.c
+index 8e12f1059e720..b4cc0a8af602e 100644
+--- a/sound/soc/soc-dai.c
++++ b/sound/soc/soc-dai.c
+@@ -14,22 +14,8 @@
+ static inline int _soc_dai_ret(struct snd_soc_dai *dai,
+ 			       const char *func, int ret)
+ {
+-	/* Positive, Zero values are not errors */
+-	if (ret >= 0)
+-		return ret;
+-
+-	/* Negative values might be errors */
+-	switch (ret) {
+-	case -EPROBE_DEFER:
+-	case -ENOTSUPP:
+-		break;
+-	default:
+-		dev_err(dai->dev,
+-			"ASoC: error at %s on %s: %d\n",
+-			func, dai->name, ret);
+-	}
+-
+-	return ret;
++	return snd_soc_ret(dai->dev, ret,
++			   "at %s() on %s\n", func, dai->name);
+ }
  
  /*
-  * Some renderers such as llvmpipe will align the width and height of their
-@@ -1666,7 +1668,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
- 	int ret;
+diff --git a/sound/soc/soc-link.c b/sound/soc/soc-link.c
+index 6c6624db5cd40..936e9188e778c 100644
+--- a/sound/soc/soc-link.c
++++ b/sound/soc/soc-link.c
+@@ -12,22 +12,8 @@
+ static inline int _soc_link_ret(struct snd_soc_pcm_runtime *rtd,
+ 				const char *func, int ret)
+ {
+-	/* Positive, Zero values are not errors */
+-	if (ret >= 0)
+-		return ret;
+-
+-	/* Negative values might be errors */
+-	switch (ret) {
+-	case -EPROBE_DEFER:
+-	case -ENOTSUPP:
+-		break;
+-	default:
+-		dev_err(rtd->dev,
+-			"ASoC: error at %s on %s: %d\n",
+-			func, rtd->dai_link->name, ret);
+-	}
+-
+-	return ret;
++	return snd_soc_ret(rtd->dev, ret,
++			   "at %s() on %s\n", func, rtd->dai_link->name);
+ }
  
- 	/* If case of device error, maintain consistent atomic state */
--	if (crtc && new_state->fb) {
-+	if (crtc && new_state->fb &&
-+	    drm_atomic_get_new_crtc_state(state, crtc)->active) {
- 		struct vmw_framebuffer *vfb =
- 			vmw_framebuffer_to_vfb(new_state->fb);
- 		stdu = vmw_crtc_to_stdu(crtc);
-@@ -1690,9 +1693,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
- 		if (ret)
- 			DRM_ERROR("Failed to update STDU.\n");
- 	} else {
--		crtc = old_state->crtc;
--		stdu = vmw_crtc_to_stdu(crtc);
--		dev_priv = vmw_priv(crtc->dev);
-+		stdu = vmw_primary_to_stdu(plane);
-+		dev_priv = vmw_priv(plane->dev);
+ /*
+diff --git a/sound/soc/soc-pcm.c b/sound/soc/soc-pcm.c
+index 5a0fec90ae259..1940a4814767c 100644
+--- a/sound/soc/soc-pcm.c
++++ b/sound/soc/soc-pcm.c
+@@ -31,22 +31,8 @@
+ static inline int _soc_pcm_ret(struct snd_soc_pcm_runtime *rtd,
+ 			       const char *func, int ret)
+ {
+-	/* Positive, Zero values are not errors */
+-	if (ret >= 0)
+-		return ret;
+-
+-	/* Negative values might be errors */
+-	switch (ret) {
+-	case -EPROBE_DEFER:
+-	case -ENOTSUPP:
+-		break;
+-	default:
+-		dev_err(rtd->dev,
+-			"ASoC: error at %s on %s: %d\n",
+-			func, rtd->dai_link->name, ret);
+-	}
+-
+-	return ret;
++	return snd_soc_ret(rtd->dev, ret,
++			   "at %s() on %s\n", func, rtd->dai_link->name);
+ }
  
- 		/* Blank STDU when fb and crtc are NULL */
- 		if (!stdu->defined)
+ static inline void snd_soc_dpcm_mutex_lock(struct snd_soc_pcm_runtime *rtd)
+diff --git a/sound/soc/soc-utils.c b/sound/soc/soc-utils.c
+index 941ba0639a4e6..e3e6c9b8ee231 100644
+--- a/sound/soc/soc-utils.c
++++ b/sound/soc/soc-utils.c
+@@ -15,6 +15,32 @@
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ 
++int snd_soc_ret(const struct device *dev, int ret, const char *fmt, ...)
++{
++	struct va_format vaf;
++	va_list args;
++
++	/* Positive, Zero values are not errors */
++	if (ret >= 0)
++		return ret;
++
++	/* Negative values might be errors */
++	switch (ret) {
++	case -EPROBE_DEFER:
++	case -ENOTSUPP:
++		break;
++	default:
++		va_start(args, fmt);
++		vaf.fmt = fmt;
++		vaf.va = &args;
++
++		dev_err(dev, "ASoC error (%d): %pV", ret, &vaf);
++	}
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(snd_soc_ret);
++
+ int snd_soc_calc_frame_size(int sample_size, int channels, int tdm_slots)
+ {
+ 	return sample_size * channels * tdm_slots;
 -- 
 2.53.0
 
