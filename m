@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435757;
-	b=Lvw5JSQU+W1qv/BkvR6SNewjQdTei7iLOXOxAQWMANYkC21wYUvyqdETQAAyxiwYPvvo
-	 UVicfUk3mztSJ0y6ytVFx6ejA+nHK2GyCIQ2WrNG7m/WtwaaA1kRkQCe3RzipE5tSr1mZ
-	 J/cxKSfSnbi2AK484ltm9rTsxH4DyuVsWHREbbN0KI3lgEo5aC5WYfFrdH7HbvrUPIPIN
-	 NCb2JCdZ6/ag1zmbqZOus33Nv44HUJaQIATltEPylvpmQ92vEAR+Wr5U26RSaQvAFYHcI
-	 YpqgoEPwLWWme/xLu3gjlzZR1ntFooSPv0E2mqgwe3PdDhQjNWQxXthqbxAm2r67M3Q==
+	t=1797435760;
+	b=VMOseLg141eTZ5vjLaBD6/2BoXitgd0GY8JKhrP66+qqCC96FkyFzhkTN6Fkstb6rkLi
+	 tQ32pt4nUvHzpAMcQ26ISCGoyKvukzlcT6h3B1oIih+5IKAF8SI/0Nya+oPRxiZNe5+J7
+	 oLEoV3vIcSKtlgVQSjWXFcUxu57qajd4J3HPbjvoYYyEunAOT+UyjuiW24hrzeX4+K7+4
+	 AOoFvxDZLLiqIlYALSIBuGRpp+E8HBYvXms4rURUnudBbWmaC4khHLpg6E+1rR8105HcK
+	 Csm8syClIM6bSYP9D9tpOIvkqukvMTgg0ZqU/m314UqT+nTU83qQh7ROlk9eKXkp1cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+5GpK+n6kXKZWKlNQVPC6wtzs3ZMtwn2CYRFadQ/fzQ=;
-	b=qTotoX8a1rZ1XosOHNEeAbFqaYKVzlL0egBGAemA9oUu/BCZrJaKEgvaQCbt6kICRlDZ
-	 EXXqINJl8boDk7QrGYfXDEqcwRCy8tz8PnQaT8ly/xEJOZCP+2uteiZ0R/D4agqbxPLbq
-	 T2ukmHeJelC7CQVZ8oOlAULoDRY5fvfJ9JMQSz++i12nH0VDikJEbv40Df3AD2mSQZV2h
-	 qxxTfA7mSaoot/dRTfhq19T6we7Ok9qS59Sk+3VllJnw+ecY+RWqTwhKBHbc/4Pj5JiWB
-	 rN7ZrsGnjz3EGITN6+DOtpFciA8rIDgLLZfOxuzO84isEBYhMy7WCxwl/6CKLcedgVQ==
+	bh=dpLOAQRrqysnJHsSZAHDHcS8KD7Ucq5KxuJZ3rOJiPk=;
+	b=z3YHqsutNj0jUBXl8Zt/VHQ0t1ENVZ4scXGH1WOQfY0x2c/5zs9DevPGcCZjvWKc+vtp
+	 taxjl7crE3Fq+ytFgbxKWsmtCyXdH7G7DiGOmRsFwKSfHZGH6nBQurnayS9xOM/FZyPBd
+	 GirhcPVQ62jDYhxdzzH9ooQ5xfUqGhd6kl+OhqW4I9Mce4ohhKsbtOaeukV8MXcaD+iV4
+	 XBnuK/2oapunpCh8cacpFBfIlCn9nBZlzzY97hJUaIt+msCLWJa6s4U5V57WB5n5cnxYG
+	 Pb39XlRGgMbqmyiYyBzaLSvosTw94Q22O2DBCAoZz0I7yPjzucWAXnSOJL+f9y4QLMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIdr+Wyt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4uCeD7C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F464606A31D;
-	Wed, 16 Dec 2026 15:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B20F606A31D;
+	Wed, 16 Dec 2026 15:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gIdr+Wyt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2AB1F00936;
-	Wed, 16 Dec 2026 15:42:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4uCeD7C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4501F00936;
+	Wed, 16 Dec 2026 15:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435757;
-	bh=+5GpK+n6kXKZWKlNQVPC6wtzs3ZMtwn2CYRFadQ/fzQ=;
+	s=korg; t=1797435759;
+	bh=dpLOAQRrqysnJHsSZAHDHcS8KD7Ucq5KxuJZ3rOJiPk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gIdr+WytSVxTYU3AJ6ZBAYo1/eRSEtEUtMQY+ZtrlIQOCAovkgr3QKUy3sK+9SLpM
-	 jy2MN9KubtcQfajIRhD2DFWR4SFfzJ39GGI1uYXOQ98DV1NMNfKKd2DlerHiYQSGx+
-	 Fi/ml6FDbPLhmF+QPGvZj6GICv2zyBRAV6Qzl+1c=
+	b=W4uCeD7Cc64o6//5lSA1tZ3ZMXpstcF1XlVebzJwFXWKQgVVb96UwjbH2CpisEaa5
+	 AQDDECMYdiuIZg7Dat3R5lEy9nyXdyk7k6rG4B4TaTOgpzrZXxVzR7YV5j8W14fdfH
+	 l2L6lfhqL5qEQwwczbE6035TJjO7HiXnPqq97/aE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Oleg Nesterov <oleg@redhat.com>
-Subject: [PATCH 7.3 0812/1124] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
-Date: Wed, 16 Dec 2026 15:49:13 +0100
-Message-ID: <20261216145403.169410506@linuxfoundation.org>
+	TencentOS Corvus AI <corvus@tencent.com>,
+	Lin Jiapeng <jiapenglin@tencent.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 0813/1124] sctp: preserve the peer transport during INIT error cleanup
+Date: Wed, 16 Dec 2026 15:49:14 +0100
+Message-ID: <20261216145403.194021337@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,79 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Lin Jiapeng <jiapenglin@tencent.com>
 
-commit 26ad5e531d98f084752eca22494ebcd320b9ba04 upstream.
+commit df41f9ba1ab171d598044a353b96e5f8dfceb988 upstream.
 
-install_breakpoint() only inserts a breakpoint via set_swbp() after
-prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in
-uprobe->flags.
+sctp_process_init() removes non-ACTIVE peer transports when INIT processing
+fails. The transport matching peer_addr may itself be UNCONFIRMED, because
+sctp_assoc_add_peer() only promotes an existing UNKNOWN transport to
+ACTIVE.
 
-If prepare_uprobe() fails (for example in copy_insn() or
-arch_uprobe_analyze_insn()) or was never called (for example when no
-matching VMA was present at registration time or consumers were filtered
-out), UPROBE_COPY_INSN stays unset and uprobe->arch.insn remains
-zero-initialized or unvalidated. During uprobe_register() error cleanup,
-unregistration, or uprobe_apply(..., false), register_for_each_vma()
-still calls remove_breakpoint() for any mm with MMF_HAS_UPROBES set
-(such as when other uprobes are active in the same process).
+If no ACTIVE transport remains, the cleanup can remove the last transport.
+sctp_assoc_rm_peer() then interprets the empty list head as a transport and
+passes the invalid replacement to sctp_assoc_set_primary(). KASAN reports a
+null-ptr-deref in sctp_ulpevent_notify_peer_addr_change() through
+sctp_assoc_rm_peer() and sctp_process_init().
 
-Because remove_breakpoint() calls set_orig_insn() without checking
-UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is
-present in an anonymous COW page at that address, verify_opcode() allows
-the write and overwrites the process text with zeroes from
-uprobe->arch.insn (and decrements ref_ctr if configured).
+Keep the transport matching peer_addr while removing the other non-ACTIVE
+transports. This preserves a valid replacement path without retaining an
+arbitrary UNCONFIRMED address from failed INIT processing. On a live
+COOKIE_WAIT association, T1-init remains armed and can continue using the
+retained transport until association teardown. Successful INIT processing
+is unchanged.
 
-Check UPROBE_COPY_INSN with test_bit_acquire() in remove_breakpoint()
-and return 0 early if it is not set, so stores to uprobe->arch from
-prepare_uprobe() are visible before set_orig_insn() reads them. Keep
-mm_flags_set(MMF_RECALC_UPROBES, mm) before the early return because a
-filtered-out uprobe in uprobes_tree can keep MMF_HAS_UPROBES set across
-an earlier mmf_recalc_uprobes(), and still needs to trigger
-recalculation when unregistered. Keep the check in remove_breakpoint()
-under mmap_write_lock(mm) so it serializes against concurrent
-uprobe_mmap() and covers uprobe_apply(..., false).
-
-Closes: https://sashiko.dev/#/bug/linux-fd7eba34-a37f-4278-b0b4-f3d7e399dfbe
-Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
+Fixes: add52379dde2 ("sctp: Fix oops when INIT-ACK indicates that peer doesn't support AUTH")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/179636412203.1272823.12091423498924657399.stgit@mhiramat.c.googlers.com
+Reported-by: TencentOS Corvus AI <corvus@tencent.com>
+Link: https://lore.kernel.org/netdev/20261112092114.12458-1-ljp1205831794@gmail.com/
+Signed-off-by: Lin Jiapeng <jiapenglin@tencent.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/20261124022107.32283-1-ljp1205831794@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/uprobes.c |   12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ net/sctp/sm_make_chunk.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -1127,7 +1127,7 @@ static int prepare_uprobe(struct uprobe
+--- a/net/sctp/sm_make_chunk.c
++++ b/net/sctp/sm_make_chunk.c
+@@ -2525,10 +2525,14 @@ int sctp_process_init(struct sctp_associ
+ 	return 1;
  
- 	/*
- 	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
--	 * prepare_uprobe() and handle_swbp().
-+	 * prepare_uprobe(), remove_breakpoint(), and handle_swbp().
- 	 */
- 	smp_mb__before_atomic();
- 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
-@@ -1193,6 +1193,16 @@ static int remove_breakpoint(struct upro
- 	struct mm_struct *mm = vma->vm_mm;
- 
- 	mm_flags_set(MMF_RECALC_UPROBES, mm);
-+
+ clean_up:
+-	/* Release the transport structures. */
 +	/*
-+	 * No breakpoint was ever installed if prepare_uprobe() never succeeded.
-+	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
-+	 * in prepare_uprobe() so stores to &uprobe->arch are visible before
-+	 * set_orig_insn() reads them.
++	 * Release non-ACTIVE transports except the one for peer_addr.
++	 * Keep it so sctp_assoc_rm_peer() always has a replacement path.
 +	 */
-+	if (!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
-+		return 0;
-+
- 	return set_orig_insn(&uprobe->arch, vma, vaddr);
- }
+ 	list_for_each_safe(pos, temp, &asoc->peer.transport_addr_list) {
+ 		transport = list_entry(pos, struct sctp_transport, transports);
+-		if (transport->state != SCTP_ACTIVE)
++		if (transport->state != SCTP_ACTIVE &&
++		    !sctp_cmp_addr_exact(&transport->ipaddr, peer_addr))
+ 			sctp_assoc_rm_peer(asoc, transport);
+ 	}
  
 
 
