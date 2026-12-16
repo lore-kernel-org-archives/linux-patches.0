@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443730;
-	b=S/mhe8yjVKYPN3gK9JLJm0sctfr/j2PMIllvpccuKsbEY690SIPICePZhWDG+LCR87XL
-	 naXpALODZ0w+JRTZnFuoEIX652074pYMUf1mc18EddFCHR7JNG1OzOXG5d63PijGOV3js
-	 N2k0sL+fyQQP0Rb+B7odnWYBK+OIajsCpSQdBureVAbIvHWnDSEyloS7OwzPlD/tzqyiW
-	 +qkQK2VqHJK41XCsqdkPnVhdfL78VoPU6KlJnQxPizUqmpZ3jDGUfFkYlRlBEMJubi0k9
-	 L08p6qv/lD+l2BTQI18GSTUwpJ0LYnl1WtyEq4C27qLXS2IM3PcYH0fKhmqzHVRWkXg==
+	t=1797443733;
+	b=PFF+y7wYLX6klMsjkn+4/DzgCaD8XeEhXhvR8BJI0Bun1gCr/lXAfxcRV5+X8VHxkogD
+	 WwZyi9snZvcM1zdzKh3Eumrz1WpX+hy9egrMyoXMSoB1UmYRjPSAxQlFfSM4xDFvtGVW+
+	 sdit+QNERGj1VmUzFqxHpnNT2OCfLrm7sWeSkMFCNberezeLzcmaGLS9J6f4nAYN8dORj
+	 fEXw+jHp9JyHXSQ+DmecvnVXiqHTOlM/eTNR1HrPMJScL0J/iJlLC3hLo9lGxlXFsSVAS
+	 ePVE/BILzzs3OxbJ0kMdIqLN28xjRvfAmZUMibbnbdARsIO2HMu+3YM9zNwFqxUzmMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ePPZFq9eiNzTgZrixv0eIRm0wAAJnRe0AckoPUUAQGs=;
-	b=ziGXryfikbe/QQH8+X5yLqR3QvzJJh0bItfT7CIY9//n2j9zbTGGrpOcGI3bLckZAo+e
-	 2QW+joj8/TV33jkhOSLOwWJZMSfol2+wQUV7EieWmEr7o6ktgQ3/LBrDWR+8jV43TV8I6
-	 znZpQwnA9qTaDvFo5Stx/JupJuSSueQgzfM4KLtpYVEzNDcys0smmNU8zl4IVeSJL/luT
-	 916Q7oCodH9gDGyy5dRN4RUoc0ElFtRi8umeQowlfCegB7v4wFyQekyH+oCwdOAM1Uem8
-	 e5CcFM0WDMfbKt1SViMX30bdcCq9u3FXVOWOf2jrMMlGM8chV0jHbUH0PzjoJGf1uNw==
+	bh=abaMRM8qqq0GOcCk8Qcl0xGfek42m9sVytsXyq9AhY8=;
+	b=hWdohB0Ab6p/b5I5ui/KUsgKhU6X8WOjzLTfcfhZTRuMKIBnQW9s3ob+WmxwJHDhG4DT
+	 iUjwAUrcSCMbxNLTN2Tp6cLGCglloD8Zq6jMCJ8daRLvHTx/p6WjqAaqjXvdBKPUgPwM/
+	 RRCOsXqmSjm/a5zGh7FaUh1ZFMkqjkSBPtXmDHR2Zr4e/7/Z9Gjprv0+5ELl2AkZutro7
+	 lxN9na7siyS/R76wnsxquWlu520C7rdmIXrOv2WUpw51PHSmdKo6x+E5wnLwS6cvDFWg5
+	 aDL8D/KPsj/UereT19HT3Rd9BMFRo+QACK1yuG+LXogL1Rcy0yZ/3svvz1y7XhtHJfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HY6X9/JX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KFDmvvKB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2CC606A327;
-	Wed, 16 Dec 2026 17:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DE9606A322;
+	Wed, 16 Dec 2026 17:55:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HY6X9/JX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589BF1F00936;
-	Wed, 16 Dec 2026 17:55:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KFDmvvKB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A2941F01562;
+	Wed, 16 Dec 2026 17:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443729;
-	bh=ePPZFq9eiNzTgZrixv0eIRm0wAAJnRe0AckoPUUAQGs=;
+	s=korg; t=1797443732;
+	bh=abaMRM8qqq0GOcCk8Qcl0xGfek42m9sVytsXyq9AhY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HY6X9/JXz7NQovDZn8HCWbBDjcXCnhRPI17Y3+G8Y53KgAxikaZBn1Jdfgrkcdr5z
-	 U1uWwPDEoXp1CMpi3cp2BM60UiaZ0kI5iQb6UnBykCk1jnt0DhrK53LNTY/lR88JuY
-	 iJo4Zr42wbPu9/4wi9xkO5dx6pK93/EwAjrYsRCU=
+	b=KFDmvvKBOjHAd78Wlx5BjHC4B7IZT9zEmI8ZymaefSIzgT7a6c9/mMruC/ISCVsJB
+	 0V3T8FU5fwNn6BRM23kzs18vkGzFSJ84Gz6XGmlBz30Yn4hpPhtEsBSZ42Jx4jQyMK
+	 mdkQAIf3lh1t07zAWMsqgrc6t5oZfzKkxrLxPOXo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.6 452/631] usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
-Date: Wed, 16 Dec 2026 15:50:28 +0100
-Message-ID: <20261216145306.062409358@linuxfoundation.org>
+	Beomseok Kim <dilddream31@gmail.com>,
+	Marek Czernohous <marek@czernohous.de>,
+	Danilo Krummrich <dakr@kernel.org>
+Subject: [PATCH 6.6 443/631] drm/nouveau: Clear fence channel in no-signaling path
+Date: Wed, 16 Dec 2026 15:50:19 +0100
+Message-ID: <20261216145305.771568701@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,53 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
+From: Beomseok Kim <dilddream31@gmail.com>
 
-commit 37e473bce2c908ad276cd1d3ce0e2aba42db2f3a upstream.
+commit 91b0c2dc7d3b958e954ce0cc6479545c91290670 upstream.
 
-The Razer BlackShark V3 and V3 Pro wireless dongles fingerprint the
-USB host by its configuration-descriptor read pattern during
-enumeration. Unless they see a single full-length (wLength=255)
-request like Windows sends, they refuse to bring up the wireless
-telemetry relay and battery, charging and EQ state all read back as
-zero.
+nouveau_fence_signal() clears fence->channel before dropping its
+reference.  nouveau_fence_no_signaling(), however, removes an already
+signaled fence from fctx->pending without clearing the pointer.
 
-USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE already implements exactly this
-behaviour, so just register it for the four BlackShark V3 PIDs:
+The fence can remain attached to a BO reservation object and be used
+later in nouveau_fence_sync() after channel teardown has freed the
+channel.  This leaves a stale channel pointer that the sync path can
+dereference.
 
-  0x0576  V3 Pro (wired USB-C)
-  0x0577  V3 Pro (2.4GHz dongle)
-  0x0579  V3     (wired USB-C)
-  0x057a  V3     (2.4GHz dongle)
+A diagnostic build with concurrent short-lived Wayland GL clients
+observed nouveau_fence_no_signaling() with a fence pointing to channel
+C, nouveau_channel_del(C) returning, and then nouveau_fence_sync()
+attempting to read C->cli.  A no-fault read failed after teardown.
 
-Both the dongle and the wired transport enumerate the same firmware
-and need the quirk. Verified on 0x057a and 0x0577: with the quirk the
-vendor channel answers and battery/charging/EQ read correctly;
-without it every vendor GET returns zero.
+Clear the pointer in nouveau_fence_no_signaling() to match
+nouveau_fence_signal(), so the sync path uses the fence wait fallback.
 
-Tested-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
-Signed-off-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261128061910.742824-1-memobayoglu2007@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 29ba89b2371d ("drm/nouveau: rework to new fence interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Beomseok Kim <dilddream31@gmail.com>
+Reviewed-by: Marek Czernohous <marek@czernohous.de>
+Link: https://patch.msgid.link/20260928081450.19340-1-dilddream31@gmail.com
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/gpu/drm/nouveau/nouveau_fence.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -503,6 +503,11 @@ static const struct usb_device_id usb_qu
- 	/* Razer - Razer Blade Keyboard */
- 	{ USB_DEVICE(0x1532, 0x0116), .driver_info =
- 			USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL },
-+	/* Razer - Razer BlackShark V3 / V3 Pro (wired and dongle) */
-+	{ USB_DEVICE(0x1532, 0x0576), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0577), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0579), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x057a), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
- 	/* Razer - Razer Kiyo Pro Webcam */
- 	{ USB_DEVICE(0x1532, 0x0e05), .driver_info = USB_QUIRK_NO_LPM },
+--- a/drivers/gpu/drm/nouveau/nouveau_fence.c
++++ b/drivers/gpu/drm/nouveau/nouveau_fence.c
+@@ -511,6 +511,7 @@ static bool nouveau_fence_no_signaling(s
+ 	 */
+ 	if (nouveau_fence_is_signaled(f)) {
+ 		list_del(&fence->head);
++		rcu_assign_pointer(fence->channel, NULL);
  
+ 		dma_fence_put(&fence->base);
+ 		return false;
 
 
