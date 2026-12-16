@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438263;
-	b=FtZNiF9Hym5w+XPOs8stHS/o/yU3Fji+rl+Ry7tKB375dPtJyJLMNL1jab7fKumxfO97
-	 NI9dnKKA6hRTPhYbpAxpTEOkSesljb4mKxSQN94uocFq+V18SDmnm9FXJStECBwczGg04
-	 g6QoBA91NG9FQmZ6fEm+k7Wz0OmuqZPbGCnaor9U0gOHX2vuqsC7sAdgOSIyFYK9NdKkk
-	 h0FK5Q2toIpoKM57cdBR8GaBxTFg8KaAiKTIGippF7ihQ0WX0AaBndeFnNGNMGRxsSTH7
-	 g5Dvdsw72VsHu5qwOfrmkvL1aD3F8gV/xqDo+v9G1aAYAMvQR+3Xs6aYndmDbEuyFag==
+	t=1797438266;
+	b=b75joff4Y9OgGOzyqwGlxQK9lexZc1u1bIzqmNsOa5iDCiIjoI5batCqJxW9CwUk+hZ3
+	 eGIpHhUcbkGGJTGN47fdk6Zt9GMe7rM3NRAhDnCt6QjuYtyclycaP5Ohsuz9+VuUmxXxy
+	 SGXyBrpEGwCad7gYwS86rBYClOm53sUDBMOWd8yHuqFPaZG73262svb/ozsff0oAWixNx
+	 LXpjaKH5uXxV3ARr7vXT1bGptG47OgMORrzqhRqepsi0mcdkGSATvhX+AQLaJiS2KuOtB
+	 FrOI5mr6kKCT+zxh1ZorkrFewXVrzjku/1bO1cv5YmQXPq7q+CV3SJwhhh65w8h/i9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZllSIXk0u2+SYTrd7nuGP3YeUdxGbiT+hhp8jd3tM8w=;
-	b=CtxBlqnPVBu60jEvI6tTL4RcQqAlZO8lwC+7Q6VKrcDfERb4FezJbuYlMh601HtrPlv3
-	 94zvJnR47CPim8P7TfZRZOgiX0RpGRHltMP9FP+GwR9VrhJhdLztqTAjH6IFfT94RqbNb
-	 EsOJEjtyjTp/2/4dKiy64dx5xdPP1PtRKmYfI69a/BZ8r4MmXM2gvsuzHrnn8BDSJP0XX
-	 0RAYbL4BnmGbZz0eF+mWEy4IcAXk+ZLTHout+5k3qSQnVQ2iWb7VX/mbzZJQr6qxSWqs9
-	 LwiVHZcTVRmXzuNAQglx9GFwa+EZhoRLrcs0ypm82mOjUYLYeAjlX2lCJI5skHkDD2w==
+	bh=48BsZvTiF3pk/3zB40K25wYRLS+kn6KsCTkSIH3hAv4=;
+	b=yQDvJIJBaGFmL9hrzkUv4s64rhTmTXmvD8iMXJDlIMkb/xvghSRx1wku07akByy7oXms
+	 KiZclu/0JVtnXucpqN/OWeXk+c7jFNye76c1GMYDlQc8TeiduuDxR+oEFKsuexhxn/PDj
+	 N9CsXDMU6S/zvotDfE4ToO5/EoL0lwuDD34P6f7Bsw7XB4/AQ62XHaRb5mTngkFzj4kTO
+	 B/q4nRlB6wivD1MLfZM6EuKbyFJZnxX9CAoYspX3kPWxTK2BlmHHxFJjRgcUtI/IT0GSp
+	 5N22Yn0Rw/yslRmTn5etMkYeAPLmMOjt4vRkNIW6ZgrxdAm24amV0cvMPeILHP/reYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2RB7ayV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiCWWdlt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72FAB606A31D;
-	Wed, 16 Dec 2026 16:24:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BC3606A31D;
+	Wed, 16 Dec 2026 16:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2RB7ayV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B141F00936;
-	Wed, 16 Dec 2026 16:24:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiCWWdlt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878B21F01562;
+	Wed, 16 Dec 2026 16:24:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438263;
-	bh=ZllSIXk0u2+SYTrd7nuGP3YeUdxGbiT+hhp8jd3tM8w=;
+	s=korg; t=1797438266;
+	bh=48BsZvTiF3pk/3zB40K25wYRLS+kn6KsCTkSIH3hAv4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H2RB7ayVsJdsGZ3bJ8rq26z7nToKIDpuVKkjrFWYhEDlBtfQc0RjQTm2n0TlxquWN
-	 RElYCZWNqBP13BWoxxQveuksa3g8DZ01XyPnrrSayywhxM3E0FSaIocBMIShC2cu6e
-	 HJEoQ3jTfeHl5Kd0IGPTNm6xW17Cm88PDK/+m/qw=
+	b=eiCWWdltqYv5rjZu56NpcN+KgoyPU7dafK00h7gygZzGLI/YynIuOA9fWgp9FGFMd
+	 GZHmxpe+6oLzMmMUnoOc+W9n+4nmxK2uc85o0pNaNStvk80hzuEZj5qA5LbDefOjtN
+	 8ncAt5PXEkgy1fq3kav2VXK9mzr6aDz7/4vHFNQI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
-	Jiri Pirko <jiri@nvidia.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 281/986] team: validate the length of U32 and S32 option data
-Date: Wed, 16 Dec 2026 15:42:20 +0100
-Message-ID: <20261216145336.082915531@linuxfoundation.org>
+Subject: [PATCH 6.18 282/986] virtio_net: Disable AF_XDP pools on queues above curr_queue_pairs
+Date: Wed, 16 Dec 2026 15:42:21 +0100
+Message-ID: <20261216145336.108663558@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,76 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit de9886cb02f3efeba86a9c6f5f9f6a31d8b006fe ]
+[ Upstream commit 1932779607d2fc895464c676a2a420aa07403976 ]
 
-In team_nl_options_set_doit(), the policy for TEAM_ATTR_OPTION_DATA in
-team_attr_option_nl_policy is NLA_BINARY because the payload layout
-varies with the option type.
+With an XDP program attached, virtnet_xdp_set() adds nr_cpu_ids queue
+pairs for XDP_TX and raises curr_queue_pairs and real_num_rx_queues to
+match. virtnet_xsk_pool_enable() accepts any queue below
+curr_queue_pairs, so an AF_XDP zero-copy socket can be bound to one of
+them.
 
-For TEAM_OPTION_TYPE_U32 and TEAM_OPTION_TYPE_S32, the payload is
-read directly with nla_get_u32(attr_data) and nla_get_s32(attr_data)
-without checking its attribute length. When userspace supplies a
-truncated attribute (0 to 3 bytes), nla_get_u32() or nla_get_s32()
-performs an out-of-bounds read past the attribute buffer. Conversely,
-oversized payloads (> 4 bytes) would also have trailing bytes
-silently ignored instead of being rejected as invalid input.
+When the program is removed, the queue count goes down again while the
+pool stays bound to the driver. When the socket is closed afterwards,
+virtnet_xsk_pool_disable() rejects the queue with -EINVAL, and the core
+frees the pool anyway:
 
-Validate that nla_len(attr_data) equals sizeof(u32) or sizeof(s32)
-for TEAM_OPTION_TYPE_U32 and TEAM_OPTION_TYPE_S32 respectively, and
-return -EINVAL otherwise, consistent with how NLA_U32/NLA_S32
-attributes are validated and similar to commit 5bef3ac184b5 ("team:
-better TEAM_OPTION_TYPE_STRING validation").
+  WARNING: net/xdp/xsk_buff_pool.c:160 at xp_disable_drv_zc+0x1ee/0x260
+  BUG: KASAN: slab-use-after-free in xp_alloc_batch+0x930/0xb40
+  Read of size 8 at addr ffff8880028eb400 by task ksoftirqd/0/14
+   xp_alloc_batch+0x930/0xb40
+   try_fill_recv+0xb27/0x26e0
 
-This issue was identified with the assistance of an LLM-based code
-review of Netlink option handlers in the team driver, confirmed by
-sending malformed U32 (notify_peers_count) and S32 (priority) option
-attributes on a UML kernel, and verified after the patch that
-invalid lengths (0..3, 5, and 8 bytes) are rejected with -EINVAL while
-valid 4-byte options still work as expected.
+as rq->xsk_pool still points to it and the queue is refilled from it.
 
-Built with W=1 on UML, x86_64 allmodconfig, and x86_64 allyesconfig with
-zero new warnings or errors.
+The device going away with XDP attached, e.g. on hot-unplug or driver
+unbind, ends the same way without an explicit removal:
+unregister_netdevice_many_notify() removes XDP before the xsk notifier
+unbinds the socket, so the pool is disabled on a queue above
+curr_queue_pairs there as well.
 
-Fixes: 3d249d4ca7d0 ("net: introduce ethernet teaming device")
-Fixes: 69821638b274 ("team: add signed 32-bit team option type")
-Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
-Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261113090108.175889-1-sunwenbo@cmss.chinamobile.com
+Removing XDP must not fail, so let virtnet_xsk_pool_disable() accept
+any queue the driver has, below max_queue_pairs. The receive and send
+queues above curr_queue_pairs still exist, so they are unbound as usual.
+
+This was pointed out by the Sashiko review of v1 of this series, and
+reproduced in QEMU by binding a socket to an XDP queue and then either
+removing XDP and closing the socket, or unbinding the device from
+virtio_net.
+
+Fixes: 09d2b3182c8e ("virtio_net: xsk: bind/unbind xsk for rx")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261110153003.23731-3-yanhaishuang@cmss.chinamobile.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/team/team_core.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/virtio_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/team/team_core.c b/drivers/net/team/team_core.c
-index f1d45e157efca..932c30d6c9470 100644
---- a/drivers/net/team/team_core.c
-+++ b/drivers/net/team/team_core.c
-@@ -2670,6 +2670,10 @@ int team_nl_options_set_doit(struct sk_buff *skb, struct genl_info *info)
- 			ctx.info = opt_inst_info;
- 			switch (opt_type) {
- 			case TEAM_OPTION_TYPE_U32:
-+				if (nla_len(attr_data) != sizeof(u32)) {
-+					err = -EINVAL;
-+					goto team_put;
-+				}
- 				ctx.data.u32_val = nla_get_u32(attr_data);
- 				break;
- 			case TEAM_OPTION_TYPE_STRING:
-@@ -2689,6 +2693,10 @@ int team_nl_options_set_doit(struct sk_buff *skb, struct genl_info *info)
- 				ctx.data.bool_val = attr_data ? true : false;
- 				break;
- 			case TEAM_OPTION_TYPE_S32:
-+				if (nla_len(attr_data) != sizeof(s32)) {
-+					err = -EINVAL;
-+					goto team_put;
-+				}
- 				ctx.data.s32_val = nla_get_s32(attr_data);
- 				break;
- 			default:
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index 254f7ff304399..70047c26cb2dd 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -6084,7 +6084,8 @@ static int virtnet_xsk_pool_disable(struct net_device *dev, u16 qid)
+ 	struct send_queue *sq;
+ 	int err;
+ 
+-	if (qid >= vi->curr_queue_pairs)
++	/* Removing XDP can leave the pool on a queue above curr_queue_pairs */
++	if (qid >= vi->max_queue_pairs)
+ 		return -EINVAL;
+ 
+ 	sq = &vi->sq[qid];
 -- 
 2.53.0
 
