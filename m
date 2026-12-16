@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441762;
-	b=RC12wA5zVviD7vW/odEtnEgDZ6EuithUo1lcGg6vXdBjS5CCQJkhDDjZlNGkNLOY6au5
-	 0RjqJQOEb2sb+jUJMZCW0WVyEj/qpJ2DzysoojGWuGQwt/wrbuj6PqxjZao10dCSX15WV
-	 Yf1agMRf271LvNxEBaLFY/o//HihTXol+9uk0K62NgMV4VMAG/4YC9fjOjJDiQQ3awMAy
-	 T1k4OKDJKQP69bVm2r4uHT5oNNr/o23MlrBM+TIZjDINBoWTDAsrqM6RFFeZ4BKpr72fb
-	 63hSi94UL8UmNVHN6ZYwYthK69L6EQN38aemJrwc6o4EdKJYgCnOtktOmLm10S4JuYA==
+	t=1797441765;
+	b=D0PaGxwCVY3F+fIEo4fPReJ1dajFl1CRDMpZx/C/PcgQ2qRiUbgRsAxyx6DVceuiZ89c
+	 3yMvU82eSCRwcFrjaooq5p2GsAbSMk+3lIyYjCHUbxcf8eVId3N31+MXnO+dJvpFV/KAw
+	 3xFs0xizN6+sZbAkZ2XAurl/QnA/Dqy2lkLLNtltGP6FvXgumiG7OpgRe1pW8NZdoiuE6
+	 iPp+Qaj+BBkDUgyt5NOPln4WgYFHtgP12btSDKLbRx31AUJBQn8o4xj+fuHI9OHt8EL2A
+	 AD1jtrBWAes/dqWQ6oPZfopYWoDiBqUc98ColAB/IwMJqakmXY9rnCpETxQbqw4CZow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441765;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Oi0hcdyP5cbCBFxvkhjASF/D5Dtav9KLCZ0+Yx4kuTY=;
-	b=tobGOdPhrYTnx8MzsnaVbJOlt/yLXcSrQKmA7YFi16zdnBw+hfhhV141xREeJ34mdmxO
-	 eZKtce/FIuqHalBrTMJUoOsNKW9hUCkXu5wDV+hhSzYbPHbpbccb4AojxxbsEY0U0tDIh
-	 X/FP9bJZN0Wmt+X+4O1phTbqLa5xdbAOS3STyzVjgj88PARA0yBdQAz1BPeqP5fjHUaCG
-	 Tu5DsDnnt2KnWjTJiEWc8w6YnnB0GMjzNwcICiuZBeuImcijqMRvDXg8Qo3UYXfBQ1Pi0
-	 44w+lRXqKqSJBNR0eD8kM4+HTsNBG37J5CX1Ffnj0Q7oaUumPaxDLp1E4EGeJ42gtXg==
+	bh=pBV/HZfU1l2Khzg7Qn4CsHc2e7vkUTN9oo0sJy0E3F0=;
+	b=IeTckt9CvtOQ9nsp533uBB91eraDXPEm3Gi7tlhbBc35qcfuN+7EHXJHoDGpdYlyoK8G
+	 lYt9WYBJSxnwyKqlJq7ByblSQl3wS1pd+/alngserMpQy8YxTv9n9ms4n+yc6rAKkOIZQ
+	 20APctENpirmU0Bw/jx0RiLG4fM0r3SWwCSldfhR9noJx9RK6FvH1OucMxJCqRozgEPeL
+	 Juko9rzSuBMb0+4O+bsGFPBBSgq6lnw2xORbnzHE5BYqEESgaKYmlsRHwwndLK07qSdcH
+	 NbYBIIvHXP2cmyGGSfN2OciNtqxQzArCJ1VGBoBBoKlDJpGKYdh5KA2gh4LXMuhSG6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UiupKVq3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2fjjEzqX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917C3606A31D;
-	Wed, 16 Dec 2026 17:22:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967DF606A31D;
+	Wed, 16 Dec 2026 17:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UiupKVq3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2ED81F00936;
-	Wed, 16 Dec 2026 17:22:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2fjjEzqX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A756F1F00936;
+	Wed, 16 Dec 2026 17:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441762;
-	bh=Oi0hcdyP5cbCBFxvkhjASF/D5Dtav9KLCZ0+Yx4kuTY=;
+	s=korg; t=1797441765;
+	bh=pBV/HZfU1l2Khzg7Qn4CsHc2e7vkUTN9oo0sJy0E3F0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UiupKVq35b5KUyCi2BJxR5zAO8PzqyA4SyCstlPPXPhnzvaDMrA651TDNd2835OXg
-	 uNBujl8tESbtpxDQPd13OhtC/c8lezTqUkX3AgbZqKkPcORrZC8xvVv/FuYe1tEPIY
-	 L7OdMUqg0pCnw9t1rM4de0EGBOIp28ICRUBmJwRc=
+	b=2fjjEzqXmdt5WZxZpDr8U7A/xiF4ZrlOIdO88hvA3Ghm5Bl0YSCPD7jzqbDitNP76
+	 CaPSOXhj6T5L5FhWIE4AulyoBO2/VKUrNQ48CEY8jCigibnLk3NS3g+A/as56OEalC
+	 jv+s+Xdy0Y8ja6hMtj3/rYpvd6trKJ7lpb/vNeHo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	stable@kernel.org
-Subject: [PATCH 6.12 539/747] usb: gadget: tegra-xudc: Disable reset delayed works
-Date: Wed, 16 Dec 2026 15:50:09 +0100
-Message-ID: <20261216145320.359933135@linuxfoundation.org>
+	syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com,
+	syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com,
+	stable@kernel.org,
+	Michal Pecio <michal.pecio@gmail.com>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.12 540/747] usb: hcd: Cancel BH giveback works on removal
+Date: Wed, 16 Dec 2026 15:50:10 +0100
+Message-ID: <20261216145320.383514992@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,45 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-commit e2fe662f2f10f1f46a1b00611b73411760609ed4 upstream.
+commit 9c50cfb39a4b73ba5eba4ec822d46bb1f2f84d88 upstream.
 
-The devm port-status IRQ stays registered through remove() and can
-queue port_reset_war_work and plc_reset_work after
-cancel_delayed_work_sync() returns.  remove() never stops the first.
+Turns out, we do actually need to flush them, because workers use the
+'high_prio_bh' and 'low_prio_bh' members of 'usb_hcd' for a brief time
+after all URBs are completed, to track pending completions and possibly
+reschedule themselves - see usb_giveback_urb_bh() implementation.
 
-disable_delayed_work_sync() drains both and rejects a later queue.
-usb_role_sw_work stays on cancel_work_sync().  The PHY notifier is its
-producer and is unregistered before this cancel.
+Flushing would suffice if the works don't reschedule themselves, but
+cancel_work_sync() is more robust against stray completions.
 
-This issue was identified during our ongoing static-analysis research
-while reviewing kernel code.
+Syzbot hit this issues twice, but not reproducibly yet. I needed a 3ms
+delay in usb_giveback_urb_bh() to get reliable UAF after unbinding an
+HCD. The works run in soft IRQ, so they can be preempted by hard IRQs,
+on PREEMPT_RT, or in a VM. The latter in particular seems to offer an
+opportunity for "unlimited" delays and may have affected syzbot.
 
-Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
-Cc: stable@kernel.org # 6.10+
-Assisted-by: LLM
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260921230849.502492-3-mhun512@gmail.com
+HCD unbinding can occur on hot removal of Thunderbolt peripherals like
+docks and monitors which contain xHCI controllers.
+
+Reported-by: syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-usb/6a8a5047.dbb3a75c.13dd47.003e.GAE@google.com/
+Reported-by: syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-usb/6abb3515.c6a7fab7.e5ea7.0459.GAE@google.com/
+Fixes: 8fea0c8fda30129b ("usb: core: hcd: Convert from tasklet to BH workqueue")
+Cc: stable@kernel.org
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261030072129.40d0d89c.michal.pecio@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/core/hcd.c |   13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
---- a/drivers/usb/gadget/udc/tegra-xudc.c
-+++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -3928,7 +3928,8 @@ static void tegra_xudc_remove(struct pla
- 						&xudc->vbus_nb);
- 	}
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -3053,14 +3053,13 @@ void usb_remove_hcd(struct usb_hcd *hcd)
+ 	mutex_unlock(&usb_bus_idr_lock);
  
--	cancel_delayed_work_sync(&xudc->plc_reset_work);
-+	disable_delayed_work_sync(&xudc->port_reset_war_work);
-+	disable_delayed_work_sync(&xudc->plc_reset_work);
- 	cancel_work_sync(&xudc->usb_role_sw_work);
+ 	/*
+-	 * flush_work() isn't needed here because:
+-	 * - driver's disconnect() called from usb_disconnect() should
+-	 *   make sure its URBs are completed during the disconnect()
+-	 *   callback
+-	 *
+-	 * - it is too late to run complete() here since driver may have
+-	 *   been removed already now
++	 * Hopefully no complete() callbacks are running anymore; disconnect()
++	 * routines should have waited for them to prevent UAF of driver data.
++	 * But we must wait for workers to finish accessing the hcd which is
++	 * about to be freed (and shamelessly drop any remaining completions).
+ 	 */
++	cancel_work_sync(&hcd->high_prio_bh.bh);
++	cancel_work_sync(&hcd->low_prio_bh.bh);
  
- 	usb_del_gadget_udc(&xudc->gadget);
+ 	/* Prevent any more root-hub status calls from the timer.
+ 	 * The HCD might still restart the timer (if a port status change
 
 
