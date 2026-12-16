@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438453;
-	b=bjz6B+E2uLgvMqF0bqg9Y6FzWgyMpYYvF1/lnEIn8jpNbqRjosh1BLLESvctXc/MFtXg
-	 qYgiVHMkYFRFUEMVC2sxKDd0N0IO9qB8DimEp5EZQ9JdHEhqnxOl+tEZmFrB1pldDTRbn
-	 w5dhQsrqjW7SaKdVAeYF/DNRGNhUSEbFCWFbEheITYk+PvEryOmcszTWVfDEUlvforNEk
-	 kxYTRaMC2fpbAhhHykl91IVtmM6PEPzVJSpS1ttFumJ/DOCD9EEhFV3bcu+uSWOEl73JR
-	 EYuHoMQEqxnQKdcx8MFkOKQg8pB7YoApzuy1Qm1MjKoa7RFkmJ5QyluTnwUDDmuvDiQ==
+	t=1797438458;
+	b=gBuGnY/Wc7DNNkfeUZqqzcJP9+fuuMeJMfME+Ve7v/Ej5G+f1qAN1yEviRzThlxf6ij/
+	 yWCcYFtckj39HEfvwxt4F+YsD73BNJYpvWOBlXtd6bXs2AsnKQKnGArUZ7up2B+eg0xpv
+	 T45sA1kKsoPJSNYe9nTyWRTDxzZc8pBuHi0EniugasdIO1qqY0tzwR8kg6AJodXMkeJnd
+	 1Q55HYMuFdsKty3S92U776jKdLTUMdVl+znX0MopmeIFNda8T758wa/WRMa488Ssrth35
+	 NF24agY2dsCx78FdoYie2fUkDQcCU3lYkTPU2xbqK2BlnoBmqBFNS8rqmNKu44atG5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ikG1ZlgiI8uKBvpp46e5+64AOuhPmGQ1FV/x2g4ezXU=;
-	b=MtbvecxXZb09v++MOaWyvhSe6gAqBV7e96XFTfiYU2K3cxeplzfbopMM9/2xqiobg8Jb
-	 nMKlmBKTSUJSeYdoT2D0dArnPpO1j9zQ8zqN6Yep+8Qe4+P8EAfv/DYeukrHjjgye3/S0
-	 WqsRrplDBcZTuF7ZiPiUhm08nsIod1qLxadXsjqm+vUlO7m4e5kGMja+Y7o6He10+Jn1w
-	 efJWdgXcWUFEDVwURiaY9/RZWNs/9/sMHCehnrGKYEQQJWq/6K0hBciVO3YJssamsJtx4
-	 xiMvYX6PL1k4AqqyVD4xStkomoqXX/eEwVSQMj73NYqlMrvxnuEzXqQKVkkMlCC5Utw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xx0oSMiY1s7Txi+kpzI97C58vxpyyoYqO4hZ7XIsn9A=;
+	b=lVlO9MOgJCH5b4F2sxKdXTh9vwM+D0n/vRCRxe7/oHvghL93FMQ/IEwCm6B+y0CBTIKY
+	 zQ7JqLuK6Fo35o0IxJvCWDGHJfzNDhc/6VH29McDXbeYOadFwP7JL9jqTv14RrtD7MhcT
+	 ONiYANKxO/fCL+aYRnybCU21mmaw3Usl6ZRPHS7zZjxiBUW81/iutUDU+LXZyy9g9KQhH
+	 /lR5DmAJHzCYfVTZyuZetHyuep5GSrbiZSiPiKhwE7/dzfT5Y+qFUXzixhNHQl6rXCeKP
+	 2+RJ/zsMMJIsL6qEh2zXuDiOsJupIfJJWDRbRZyFZ3M7Cff58/DsVBiUzLLVgnPpXfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s6Ehr6qk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rODeHXpb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E1F606A320;
-	Wed, 16 Dec 2026 16:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735BE606A320;
+	Wed, 16 Dec 2026 16:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s6Ehr6qk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CF4A1F01562;
-	Wed, 16 Dec 2026 16:27:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rODeHXpb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7D0D1F00936;
+	Wed, 16 Dec 2026 16:27:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438452;
-	bh=ikG1ZlgiI8uKBvpp46e5+64AOuhPmGQ1FV/x2g4ezXU=;
+	s=korg; t=1797438458;
+	bh=xx0oSMiY1s7Txi+kpzI97C58vxpyyoYqO4hZ7XIsn9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s6Ehr6qkmwyipL1jY+IcFCqGr7uBvZq4y3ZWpXgi7yIm6UVirZMqXolJCfJPPmz/6
-	 qzh+O2Wk2TT6S9loILczGOfqkPtWlWuJ+pzuECGBsqB6eD9eToxEdbMFJ/zoxxtgst
-	 /q578BzgnDhz52ZB8bU0S2LzRtlLus82RjSX050o=
+	b=rODeHXpbOg+MHhcQcl1hQ7QOGeyCm5Tz8dwpWOdfGfKvpE6xQIqWRbrZf0iPJVsGy
+	 B4Hxn+4CIwHG24CI44cNdsl1kPl4263FpTFfEnSzVOS1KkYU6rkooYAY96/L9B0qJk
+	 SrhAT2Pr3nSg+UYxrADxyLROl+1Evvz3mLRHqU4k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
-	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 346/986] ext4: report unwritten extent conversion failures as writeback errors
-Date: Wed, 16 Dec 2026 15:43:25 +0100
-Message-ID: <20261216145337.575337859@linuxfoundation.org>
+	Henry Zhang <henryzhang62@gmail.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 311/986] drm/vc4: dsi: Register the PHY clock provider with devm
+Date: Wed, 16 Dec 2026 15:42:50 +0100
+Message-ID: <20261216145336.801416720@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,51 +62,59 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Henry Zhang <henryzhang62@gmail.com>
 
-commit 7b42853f32d97febf8e71e6a07b805b61f7a108c upstream.
+[ Upstream commit db9a489077cbe9217b7bc2b47ebf0fabc5f1a56f ]
 
-When a data writeback bio completes successfully but the subsequent
-unwritten extent conversion fails, ext4_end_io_end() does not record
-the error in the inode's mapping writeback error state.
+vc4_dsi_init_phy_clocks() is called from the component bind. It
+allocates the clock data with devm_kzalloc() and registers the clocks
+with devm_clk_hw_register(), so both are released with the devres group
+that the component framework opens for the bind, when the bind fails
+later or the component is unbound. The OF clock provider that points at
+that data is added with of_clk_add_hw_provider() and never removed:
+after an unbind it stays registered with the freed data, and each new
+bind adds another provider for the same node. A later lookup of one of
+these clocks, such as <&dsi1 0>, would call of_clk_hw_onecell_get() on
+freed memory.
 
-Bio failures are already recorded by ext4_end_bio(), but conversion
-failures are not. When the conversion is processed asynchronously,
-its return value is not propagated to userspace, so fsync() may
-return success despite the failed conversion.
+Use devm_of_clk_add_hw_provider(), so that the provider is removed with
+the same devres group, before the clocks and their data.
 
-Record conversion errors with mapping_set_error() before
-ext4_release_io_end() ends folio writeback and wakes waiters. This
-allows fsync() to observe the failure.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Link: https://patch.msgid.link/20261101102145.647496-1-guolingxing@tju.edu.cn
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 4078f5757144 ("drm/vc4: Add DSI driver")
+Signed-off-by: Henry Zhang <henryzhang62@gmail.com>
+Reviewed-by: Maíra Canal <mcanal@igalia.com>
+Link: https://patch.msgid.link/20261117234107.1298575-1-henryzhang62@gmail.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/page-io.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/vc4/vc4_dsi.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -197,6 +197,8 @@ static int ext4_end_io_end(ext4_io_end_t
- 			jbd2_journal_abort(EXT4_SB(sb)->s_journal, ret);
- 	} else {
- 		ret = ext4_convert_unwritten_io_end_vec(handle, io_end);
-+		if (ret < 0)
-+			mapping_set_error(inode->i_mapping, ret);
+diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
+index 458e5d9879645..7397b702ddd7e 100644
+--- a/drivers/gpu/drm/vc4/vc4_dsi.c
++++ b/drivers/gpu/drm/vc4/vc4_dsi.c
+@@ -1598,9 +1598,8 @@ vc4_dsi_init_phy_clocks(struct vc4_dsi *dsi)
+ 		dsi->clk_onecell->hws[i] = &fix->hw;
  	}
- 	if (ret < 0 && !ext4_emergency_state(sb) &&
- 	    io_end->flag & EXT4_IO_END_UNWRITTEN) {
+ 
+-	return of_clk_add_hw_provider(dev->of_node,
+-				      of_clk_hw_onecell_get,
+-				      dsi->clk_onecell);
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
++					   dsi->clk_onecell);
+ }
+ 
+ static void vc4_dsi_dma_mem_release(void *ptr)
+-- 
+2.53.0
+
 
 
