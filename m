@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443338;
-	b=D+FLaAWifctm0Emf1SCeb0M/tbUK+JpmE5PQuZAiWL2s6MJksF7F2p9yPRpeYVKopoTz
-	 DnQCzJiJaxG+bnaXR3J6TYauMh68etgLJNA9UAYRU+I3/rUuPXuihjjGcOTHJrPX32OG4
-	 N0+ByaLD/TTRgw9tBXXqiZ1AarJ253oY9u7iocwSBLOfJsTS+czz+XNwWbqViIMM78AOC
-	 mtCeS5CKQtOb6WS9g05eJLod1DRvGKQcqg6tJIWBzxjhLoXWLwyJeOV+lsznk9ycvL/IT
-	 hxEvbAy0LAy1hgciDu7RwdBnlmOUKQArhSTtt4Y8SEVsLYJeJtg6Rya+ThL8gSpymxg==
+	t=1797443341;
+	b=jAwjtSjt1jCHBFbUNSDI2e+0szwxihJUpuHrb8TRseZdKiwL5gg0Qi8jSRry4Qw4904Q
+	 JvYmIhvLio5np0JRaROEUoO8y5PdpbJJN0WIj9FFy7PkavWNjc3No2PpE4CRujnXSlfb7
+	 LMm8E+RPqX8a3UaMqs0XCQ704tJlNtfDL/543nxNZqLjSgdHEX/wYDNbVuUOtszeVakHt
+	 sqmsmQvAMl8xOdWlYmM+pGMUpX5aHjeQsQnvjLxWk//UHXHyxLL9TgcoC1dzcFuhQXeH7
+	 yw6DmPcvHjza3WlI+nj1lehgtSrmaxJEDY/X3xz39zVUu8MbG0ORxmZfbICajKvRmMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ElkMvBhdKOGe9T8wJSbIo1wMD0MSOzTG7PrQWAyjTE0=;
-	b=iIGiBuKjfcMteg9OUeZ2mzZIXA2hYd/81O/v3r2b4qC/kiFr0Ds5Gl+IYHj5Pf9CtzLH
-	 7ZO7203mHEjM1ahKlC9n2TMeNoXYSHjHVSFHI1jDzvca5KFI/Cd5KODDZxnPzCmQqWAr9
-	 eSIJDfnimLBn3A7g+Fe8e5Ce5POyzRtumuX7tUkYl/qOEfpKqg4jS87IyT/7dQ3E4aFKR
-	 NXQ1ZifaKZ0FdB/5aKjNx9QNd5HKo5AJCqZInJaXE+mhtauW63Epc+PybfgV5DoBGqSx7
-	 ENkTanNTIcXCyzszKDglN+4JEx4nSIVv974PvCvY/SCxcBci4za0MlWoXdsyfkLJuag==
+	bh=GypU9C2TKQzpr+xrgupRjWiUIpYhQp0PTisngdkg93c=;
+	b=U/iJXOyId46Ujl2WEB5PUaNwzHzNeivhY0Md4X9o+7yLQOnqOI5tkDOtpfKb4cd6C5aL
+	 3rIH0CmzKjOfyTFVf7iUZwCdix1x1PJiihmDcDynNRUMZor01PCAY/i8u8qW1nd+mcYIc
+	 025bWHg2ckCpUEPw90+EEBW9ba8sOqC5nQA4c46WrFG6S8hC+qJn6R1Qx5RX9aFEt/Xp2
+	 pzdSlAb/sJ1bxTUFsmlqwfG9NIm4dWZVPPYKj9D7VN46cH3J3IRqq2w21OgRq/y8WwhJ8
+	 oOjO/M/PrWmE1q1Y1PHybW7AIxDI/LeDssAbSkVk/fM1hTrLW08ADEotsZ1MVXigJjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDxPqFje;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EKb/E580";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A701606A31D;
-	Wed, 16 Dec 2026 17:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B893606A31D;
+	Wed, 16 Dec 2026 17:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDxPqFje
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEC21F00936;
-	Wed, 16 Dec 2026 17:48:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EKb/E580
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD951F00936;
+	Wed, 16 Dec 2026 17:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443338;
-	bh=ElkMvBhdKOGe9T8wJSbIo1wMD0MSOzTG7PrQWAyjTE0=;
+	s=korg; t=1797443341;
+	bh=GypU9C2TKQzpr+xrgupRjWiUIpYhQp0PTisngdkg93c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NDxPqFjeHnEy5ns2wmuyhpVrE64ym8IwkHJREAU77lSM9qTPgIpq5rRCRz3PDwhVH
-	 ytXINySAlhTNB8S74kPgzve8KsIuEbnl7QAuLWnkMe6JUJtPs9G/8S0tZCfdeoP78h
-	 FMY1b+r6OTzPv+wIVkaYrXnj66aW/ZX4xQyEs0W8=
+	b=EKb/E580YU3zWV2Cdg7s0U+fnJbwsGNVUaH79cXg51aju0g+XFw7xbk4V+kQDv2lH
+	 0B5ICqxrWAOo4s0xESgNs8csrthNFaNFqKQdlz2wI5HgAtsuIckS6odd6LXK40gOVm
+	 R1oYH01INLUjXGAJq9EIsJa1slJU/luv93z/OET8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dean Sellers <dean@sellers.id.au>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.6 349/631] gpio: pca953x: restore output registers before direction on resume
-Date: Wed, 16 Dec 2026 15:48:45 +0100
-Message-ID: <20261216145303.375616370@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Chengyu Liu <lui2012qwq@gmail.com>
+Subject: [PATCH 6.6 350/631] usb: phy: gpio-vbus: free the interrupt before cancelling the work
+Date: Wed, 16 Dec 2026 15:48:46 +0100
+Message-ID: <20261216145303.402257025@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,65 +67,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dean Sellers <dean@sellers.id.au>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-commit 354e4d6f907ad7a60377bf817c700a674f063044 upstream.
+commit cee5aea1d1e98c1e29d74a72058013eb1cfec4f4 upstream.
 
-pca953x_regcache_sync() restores the direction registers before the
-output registers. If the chip lost power across suspend, it comes back
-with every line an input and its output registers at their power-on
-value, which is all-high on most of these parts. Restoring direction
-first turns the configured lines back into outputs while the output
-registers still hold that value. Every line programmed low is then
-driven high for the duration of the direction write and the output write
-that follows. Where those lines drive a load, there is potential for a
-spurious output.
+gpio_vbus_remove() cancels gpio_vbus->work while the VBUS sensing GPIO
+interrupt is still live: it is devm-managed and freed only at detach,
+and gpio_vbus_irq() schedules the work with a 100 ms debounce delay.
+A plug event landing after the cancel re-arms the work, and its timer
+then fires on the freed gpio_vbus_data.
 
-Restore output first, while the lines are still inputs, and direction
-second. This matches device_pca95xx_init(), which already writes
-output before direction when bringing the chip up at probe.
+Free the interrupt first, which also waits for any running handler,
+so nothing can re-arm the work past the cancel.
 
-Fixes: b76574300504 ("gpio: pca953x: Restore registers after suspend/resume cycle")
+Found by static analysis and confirmed with a KASAN reproducer:
+slab-use-after-free write in __run_timer_base() within one debounce
+interval of unregistering the device while its VBUS GPIO is toggled
+(object allocated by gpio_vbus_probe() via devm_kmalloc(), freed by
+devres_release_all() at unbind).
+
+Fixes: c2344f13b59e ("USB: gpio_vbus: add delayed vbus_session calls")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dean Sellers <dean@sellers.id.au>
-Link: https://patch.msgid.link/20261118070321.2557621-1-dean@sellers.id.au
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-5-lui2012qwq@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-pca953x.c |   15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ drivers/usb/phy/phy-gpio-vbus-usb.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -1224,20 +1224,23 @@ static int pca953x_regcache_sync(struct
- 	u8 regaddr;
+--- a/drivers/usb/phy/phy-gpio-vbus-usb.c
++++ b/drivers/usb/phy/phy-gpio-vbus-usb.c
+@@ -330,6 +330,14 @@ static void gpio_vbus_remove(struct plat
+ 	struct gpio_vbus_data *gpio_vbus = platform_get_drvdata(pdev);
  
- 	/*
--	 * The ordering between direction and output is important,
--	 * sync these registers first and only then sync the rest.
-+	 * The ordering between output and direction is important: restore
-+	 * the output levels while the lines are still inputs, and only then
-+	 * turn them into outputs. Restoring direction first would drive
-+	 * every output at the power-on output value until the output
-+	 * registers are written. Sync these first, then the rest.
- 	 */
--	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
-+	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
- 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
- 	if (ret) {
--		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
-+		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
- 		return ret;
- 	}
+ 	device_init_wakeup(&pdev->dev, 0);
++
++	/*
++	 * The VBUS sensing GPIO interrupt is devm-managed and freed only
++	 * at detach, and its handler schedules the work with a 100ms
++	 * delay; free the interrupt before cancelling the work so a
++	 * late plug event cannot re-arm it past the cancel.
++	 */
++	devm_free_irq(&pdev->dev, gpio_vbus->irq, pdev);
+ 	cancel_delayed_work_sync(&gpio_vbus->work);
  
--	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
-+	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
- 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
- 	if (ret) {
--		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
-+		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
- 		return ret;
- 	}
- 
+ 	usb_remove_phy(&gpio_vbus->phy);
 
 
