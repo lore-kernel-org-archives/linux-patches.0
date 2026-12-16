@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433791;
-	b=4P8R6bYatEYWADWg+OYootR2vN2hMZqa+rgoRNZbQMVOc5bRlRgeHmn6liI/WWG17zsk
-	 5jCFwvkKS4owCH+ooNfgVq8utkqrmPQ4j59H/7oKPUv9DuDCyhWK9qglWylNfElYpGe5+
-	 tONKka/wolH0Ft24yWZ7tebMa3gm1kpx0rmwoiPchTJGx0jflDE+NcveNuItswPlNNsRa
-	 kwgGq9IU0270XAkKfjd4q9UujvnXxY6RWL5f4P5hyTCEoDs00dHW4hfqO1OUgt0ZyxNMT
-	 xHvZV4HTtFLNsvxTVMFaW2rlpOHpgymTYKPeCcxLS7fiseJRbPURpe2tGsXginSmmQA==
+	t=1797433794;
+	b=hzHdiM1fV2wqtaIxUhSdV01KZjv3SDueOKpX8UQaPyr0qyVvwyCZu5FzbeAeXUYVPn6n
+	 OFphZkq0oodQ+4uCLveL2zgofEQEFbxp5fxbDop7rqEefM3in/gMvvou8h9ulsgDolg+L
+	 r++doJywgCz3ZYADvKKA/yhO6/5yVvMCrTGN/knC06PY44Ke+o+gG3qiDm8rQN83MJLfZ
+	 L9R5uBmjsTRRNm3hrBwEuY0nqAp1oEGl+cgZcH3bmDfTpo2Z/oUIWo+KTM69WrtHej5Qj
+	 7dlpxIv8006P/vDzrAMFZclO131L6Y0XOe1XUmtdTE5UVlQ/0FSnlNVDezURVNwuBhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433794;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9qiTHT8MjV6ZiMnVzPgaLkyak9H9gGWicjcVt2+tKGE=;
-	b=JgkZmXUkehMb2DbI4GGHxy2qjnbLLw26q1dFxphOgiFAOqmEAHKiYoBo4xZysuPrwX1w
-	 LIYPh/qG9ruU70Lxr5/RBh1vL0zc4YubPC27AdRu2sksXcp4c28FwTP146TweLm11ALZk
-	 1ldLJ52KlhjzFR8t0SBuPb2SLT+RNR+I9hPvh3jy4pWO9SOjNbqsRivaSuW1PH8xo6xgQ
-	 zU7rqMRB9xobFKRHePBv4kzAkFvTmv7aU3uQoc7GvSv+tLzKy0TWaqxVBwcjHyej1CO8I
-	 S58tSYjOMPzZ4+LGcfUv6sDO+GCKJM3jQNHDrF628+3lWlJhyvvH+ddWrIHzybSEzzw==
+	bh=+AIvjfY/RSPw9wC1Vo3HWR/N7xwnwMXliiEuBZK5EBo=;
+	b=UTInObpFgFs4DAbJIh5tK1zCO9Nqybha0ayivGVgze93p0SL68bU+LSD6uBUjVqKO0XM
+	 wLOLtelwi0GOQFZq8s6mXVh4xdBePRJRMRrr4/2x1485megQFXRbxd5Yj2LIfB+0vEtx1
+	 lJywl0EU9QfRYDG3wQngFt1H1SWK0IYi/BUJ87p4BLbpKg2e7bteMYyS71HI3CJPFrJgE
+	 5jfp2SfJPRbRWvEm75AwGenyN0d+v+q9ykHt7gVBAEL7VBJqH6gcEdrV0ElsPotAoTMtD
+	 91sv8sduFrY+q1U+dLI1CxJkllQRerZ9oaCUwrr2WH9QT91ltKAUXNAy5CKeFo7kUJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCked04W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9PpJrm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F76606A321;
-	Wed, 16 Dec 2026 15:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015E1606A31D;
+	Wed, 16 Dec 2026 15:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCked04W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD551F00936;
-	Wed, 16 Dec 2026 15:09:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9PpJrm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F141F00936;
+	Wed, 16 Dec 2026 15:09:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433790;
-	bh=9qiTHT8MjV6ZiMnVzPgaLkyak9H9gGWicjcVt2+tKGE=;
+	s=korg; t=1797433793;
+	bh=+AIvjfY/RSPw9wC1Vo3HWR/N7xwnwMXliiEuBZK5EBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bCked04WNQs82QrisrgZ79AaeBtCkOFTnCafKK5D8YxccFSE0Seh4H/qci9AnnHvh
-	 wVniTO5Nkd5I8m2hlWQ5DlvrodLGlPZujjV/uNYcJaWvv2bVYa7/w+Y/QWnvA5KpyQ
-	 /XWdXsHywpCiNU6NJjCrBw1UdoNFPGAWuLFHj7YQ=
+	b=YA9PpJrmCU8mn6Xe/E6HTdkL7c80rkQBKHLKJN9NlYXpQ0AN9vtZRp3LKXMzQRSBy
+	 Fxxi0q6SrpU+6AMDEc4VaR2CFbXXTtTZDdYP5K5gHOKCAuL60MbRf0xZ5SyXSOeHXP
+	 Bvkj2/SZJy0DpocOtX7i+ldkn60BMOEwUi2en1mI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ben Grisdale <bengris32@protonmail.ch>,
-	Mark Brown <broonie@kernel.org>,
+	Sinan Turunc <enscrpt@pm.me>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0292/1124] regulator: tps65132: Fix incorrect bits for VNEG/VPOS discharge
-Date: Wed, 16 Dec 2026 15:40:33 +0100
-Message-ID: <20261216145349.754601496@linuxfoundation.org>
+Subject: [PATCH 7.3 0283/1124] ALSA: usx2y: Count completions apart from the URB array length
+Date: Wed, 16 Dec 2026 15:40:24 +0100
+Message-ID: <20261216145349.538936422@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,42 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+From: Sinan Turunc <enscrpt@pm.me>
 
-[ Upstream commit e9bc5937517b64b0ed34b3e73e4b1630a4505ecf ]
+[ Upstream commit bd691dfae024059d79eae38230c883e52ce9842f ]
 
-According to the TPS65132 datasheet [1], DISN (VNEG active discharge) is
-bit 0 of register 0x03, while DISP (VPOS active discharge) is bit 1, as
-described in Table 6. The driver currently has them swapped around, so
-setting the active discharge of one output changes it on the other.
+usx2y_rate_set() allocates a snd_usx2y_urb_seq with len set to the
+number of URBs, and i_usx2y_04int() decrements len once per completed
+URB to know when all of them are done. Since len is also the
+__counted_by() bound of the urb[] array, every access to the array after
+the first completion is out of range for UBSAN, and the cleanup loop in
+usx2y_rate_set() trips it on every prepare:
 
-Swap the bit definitions to be consistent with the datasheet.
+  UBSAN: array-index-out-of-bounds in sound/usb/usx2y/usbusx2yaudio.c:694:18
+  index 0 is out of range for type 'urb *[*]'
 
-Fixes: 77c129bfefc8 ("regulator: tps65132: add regulator driver for TI TPS65132")
-Link: https://www.ti.com/lit/ds/symlink/tps65132.pdf [1]
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-Link: https://patch.msgid.link/20261111-tps65132-discharge-fix-v1-1-c796428a5d43@protonmail.ch
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Count the completions in a separate field and leave len as the array
+length.
+
+Tested on 7.3-rc7 with CONFIG_UBSAN_BOUNDS and an emulated US-122 over
+USB/IP: before, the report appears on every prepare; after, a 30 s
+capture stream prepares and runs without it and the rate sequence still
+completes.
+
+Fixes: f5cc9cdfc96f ("ALSA: usx2y: Annotate struct snd_usx2y_urb_seq with __counted_by")
+Signed-off-by: Sinan Turunc <enscrpt@pm.me>
+Link: https://patch.msgid.link/20261115121602.151-1-enscrpt@pm.me
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/tps65132-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/usb/usx2y/usbusx2y.h      | 1 +
+ sound/usb/usx2y/usbusx2yaudio.c | 7 ++++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
-index fecda3fd8ebc4..b56341b3f6a6b 100644
---- a/drivers/regulator/tps65132-regulator.c
-+++ b/drivers/regulator/tps65132-regulator.c
-@@ -37,8 +37,8 @@
- #define TPS65132_VOUT_VMAX		6000000
- #define TPS65132_VOUT_STEP		100000
+diff --git a/sound/usb/usx2y/usbusx2y.h b/sound/usb/usx2y/usbusx2y.h
+index 7b6deed17d4b1..17edafdcc8905 100644
+--- a/sound/usb/usx2y/usbusx2y.h
++++ b/sound/usb/usx2y/usbusx2y.h
+@@ -46,6 +46,7 @@ struct snd_usx2y_async_seq {
+ struct snd_usx2y_urb_seq {
+ 	int	submitted;
+ 	int	len;
++	int	pending;	/* completions still to come */
+ 	struct urb	*urb[] __counted_by(len);
+ };
  
--#define TPS65132_REG_APPS_DIS_VPOS		BIT(0)
--#define TPS65132_REG_APPS_DIS_VNEG		BIT(1)
-+#define TPS65132_REG_APPS_DIS_VNEG		BIT(0)
-+#define TPS65132_REG_APPS_DIS_VPOS		BIT(1)
+diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
+index 798c9bb5386a2..31e2313cb5026 100644
+--- a/sound/usb/usx2y/usbusx2yaudio.c
++++ b/sound/usb/usx2y/usbusx2yaudio.c
+@@ -672,7 +672,7 @@ static void i_usx2y_04int(struct urb *urb)
+ 	if (urb->status)
+ 		dev_err(&urb->dev->dev, "%s() urb->status=%i\n",
+ 			__func__, urb->status);
+-	if (!--usx2y->us04->len)
++	if (!--usx2y->us04->pending)
+ 		wake_up(&usx2y->in04_wait_queue);
+ }
  
- #define TPS65132_REGULATOR_ID_VPOS	0
- #define TPS65132_REGULATOR_ID_VNEG	1
+@@ -691,6 +691,7 @@ static int usx2y_rate_set(struct usx2ydev *usx2y, int rate)
+ 			goto cleanup;
+ 		}
+ 		us->len = NOOF_SETRATE_URBS;
++		us->pending = NOOF_SETRATE_URBS;
+ 		usbdata = kmalloc_objs(int, NOOF_SETRATE_URBS);
+ 		if (!usbdata) {
+ 			err = -ENOMEM;
+@@ -712,9 +713,9 @@ static int usx2y_rate_set(struct usx2ydev *usx2y, int rate)
+ 			goto cleanup;
+ 		us->submitted =	0;
+ 		usx2y->us04 =	us;
+-		wait_event_timeout(usx2y->in04_wait_queue, !us->len, HZ);
++		wait_event_timeout(usx2y->in04_wait_queue, !us->pending, HZ);
+ 		usx2y->us04 =	NULL;
+-		if (us->len)
++		if (us->pending)
+ 			err = -ENODEV;
+ 	cleanup:
+ 		if (us) {
 -- 
 2.53.0
 
