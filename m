@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433175;
-	b=rrSiKPqJ8JwOivF7dxt/F3mqO6b8FnxIB2Pi2njKEyU6niUPZ3DirChDXg2ks5SDR0et
-	 Ag/SXAjoyBD0xRxcLcxjq6zF2fhvzSMQuylj9UCo6WWG6fzGHjD3CHcCNa0Gto8cuSrXO
-	 wqwJL0x5NzBMV5NqaAskRlgHxujmBFzHiQkjuUOEbptC7B/zuS0Oi3XIYVKLNdAg34WzW
-	 tGxwsrPMunaZXPi1ms8C253/BwkLAookHqpKUMy1dqIIjNsdYTcSlRseCP0ddNLXroM6X
-	 mpGlKlAzvPDx5cMqkS7v+8uEzxIs+fj9f2cb1/GGfMV0lJ5XurO7ijbWs+zyDtl1FLA==
+	t=1797433178;
+	b=ZgV1hp5IJJHqa2Nwc+8IoDZyiKWW+/IEC9uBhoy+717TeiZUF8phJjVbF/IkH8mGt4Nz
+	 NNjsrMK0yAcwvgLT2MHrjWbTsHBGr9Rh91MkCRq1FCM66aCaqla2MsELs7PsgZwux0rOb
+	 w3vL332yjFNzYgfMvU4V3wzAVYelI9mR0XTcH79aofupwTTMaebXTTnLB8TuA1lPyZvbQ
+	 mBrjNRMn48pH708lEw31jaXu+QvNtUUKUIYncne2TSFqUzTvSPiQKeb7HY08T2xvTPe4b
+	 DNVQUB+/9TYlWVB7cl5RWVrcLAmh0TsKjo4DlWjiHZGhDbISTvhQcYaT56ykNLbMoqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433178;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fXOym9uHBAlQlu954/bvhErTSp5wxtYcZ9Q45FlgjhI=;
-	b=370DmJdGJ7H/bfeV6ZIHpKMfW07HNH4dD3s8FdbgGxvfoRYAUgmr5j8sIG1p6xZrsDNY
-	 TYy9ZHrjIeqNNCUfnZMnAI0tCnieJi1Qv3jPqmYxU7qLguVGpBOk3P3Ca+6vEd+L9Fhs7
-	 RaUQyBYOZffm03eTRE/2Mkqn5U2bgIUagJL0h2Atk19f9pg4amu8tOb8Yj9qhI3mJLOBO
-	 tyVU2qPXT2SgG7j1c1nRVv7ctho8lCzAUGRYCkRHVmfuFtX5GnzjGsH3IAphs47Sj2QOc
-	 0b9oI1HvO007GOiK0oS5Vzx0iW86Y7B0eJg7/bf3dtBmy0LIDggVv3lz4m0X3Rm99PQ==
+	bh=ynMuCcCSOJ0c+dbvmajUsKsG863kxajFXiEWQjuQhnI=;
+	b=J+Bdph0jpQwzQL/pwgdwWKDqIf6i8XnrhtvMrooxDXElpO3yLJJYinjuX3jzL0YPqsQp
+	 wmcGx1iBHDv+Y2zLKHdVwtvgfdVOHfkcOkhV/I2YLQWiMp48iFQqZIeOki4DoFchTmrqm
+	 7/AlywotcqYFJ8WgIWhNBo/55lp5Uz2lqxO0SN5cZOw/8of5gsaHrvRP4MCauGiKLC/WX
+	 ik0mA/xU8fXr1nSboE/n/S7LY9aB3zpFulIB/EL0KkraqF1g/WW7BmA2bjKAeOwQpnDyW
+	 tlJY7ML5l4BIWfC8wXKiYX6QDIv/DeJUXS6Wndxh7NtH/ltj+D8FcZXh7FZr0/aSp2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8mPBnV+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XMQxZblP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA99606A320;
-	Wed, 16 Dec 2026 14:59:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492F4606A321;
+	Wed, 16 Dec 2026 14:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8mPBnV+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAC651F00936;
-	Wed, 16 Dec 2026 14:59:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XMQxZblP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A861F00936;
+	Wed, 16 Dec 2026 14:59:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433175;
-	bh=fXOym9uHBAlQlu954/bvhErTSp5wxtYcZ9Q45FlgjhI=;
+	s=korg; t=1797433178;
+	bh=ynMuCcCSOJ0c+dbvmajUsKsG863kxajFXiEWQjuQhnI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H8mPBnV+OcH9pWBTUhZal/bGN5bjPQqa9iAPUz4b5t79E6OSmwHr/LYgpsWGi5mPk
-	 /Vs0TV7aRBRNr3oSA2kZJVd5MVcgmkdb3v48yb0mFL/ZixNd8BCMI0csDAJ5GT8WiI
-	 XGsNu2218KXbafjzOGgtClkeoUecctZXQTzacx9E=
+	b=XMQxZblPC9XmWIsR3Gfi7NOFe0nKlOW7666VthOArMIew6nJ/GgpB6tVD49ybOXkE
+	 nlx+460LXydAXShxflht28nPfVLXbYjLqr95oXeM+KoDGYy927lw8SjJVt1mzfY2Y7
+	 DjPQtixUSmdslYzaaaYuN2ABwQ1i2JbDQkORMMpE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
 	Javier Martinez Canillas <javierm@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0110/1124] drm/verisilicon: check old state CRTC in plane atomic_disable
-Date: Wed, 16 Dec 2026 15:37:31 +0100
-Message-ID: <20261216145345.374199890@linuxfoundation.org>
+Subject: [PATCH 7.3 0111/1124] drm/verisilicon: nuke planes atomic_disable hooks
+Date: Wed, 16 Dec 2026 15:37:32 +0100
+Message-ID: <20261216145345.399159777@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,74 +70,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
-[ Upstream commit e75c12ea2f5cdcd079aaedf800a419105aaf8cd3 ]
+[ Upstream commit 7f0cea520a82d1dcf2a16e6ae09c16a1d37cbdf2 ]
 
-As atomic_update hooks of both planes would utilize atomic_disable
-functions to disable the plane when it's set to invisible (even when
-technically enabled), the atomic_disable functions need to check whether
-the plane is really enabled before.
+As the plane disable routine is called in atomic_update hooks and the
+atomic_enable hooks doesn't exit any longer, having atomic_disable hooks
+seems to be meaningless and misleading.
 
-Add such a check to prevent NULL dereference.
+Nuke the hooks and leave the disabling routines as subroutines of
+atomic_update hooks.
 
 Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
 Fixes: 8c4ae2189125 ("drm: verisilicon: add support for cursor planes")
 Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Link: https://patch.msgid.link/20261118153448.375639-5-zhengxingda@iscas.ac.cn
+Link: https://patch.msgid.link/20261118153448.375639-6-zhengxingda@iscas.ac.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/verisilicon/vs_cursor_plane.c  | 13 ++++++++++---
- drivers/gpu/drm/verisilicon/vs_primary_plane.c | 13 ++++++++++---
- 2 files changed, 20 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/verisilicon/vs_cursor_plane.c  | 7 +++----
+ drivers/gpu/drm/verisilicon/vs_primary_plane.c | 7 +++----
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/gpu/drm/verisilicon/vs_cursor_plane.c b/drivers/gpu/drm/verisilicon/vs_cursor_plane.c
-index c67abf3873401..d6373c8568a49 100644
+index d6373c8568a49..f9d706f5286b0 100644
 --- a/drivers/gpu/drm/verisilicon/vs_cursor_plane.c
 +++ b/drivers/gpu/drm/verisilicon/vs_cursor_plane.c
-@@ -105,9 +105,16 @@ static void vs_cursor_plane_atomic_disable(struct drm_plane *plane,
+@@ -99,8 +99,8 @@ static void vs_cursor_plane_commit(struct vs_dc *dc, unsigned int output)
+ 			VSDC_CURSOR_CONFIG_IMG_UPDATE);
+ }
+ 
+-static void vs_cursor_plane_atomic_disable(struct drm_plane *plane,
+-					    struct drm_atomic_commit *atomic_state)
++static void vs_cursor_plane_disable(struct drm_plane *plane,
++				    struct drm_atomic_commit *atomic_state)
+ {
  	struct drm_plane_state *state = drm_atomic_get_old_plane_state(atomic_state,
  								       plane);
- 	struct drm_crtc *crtc = state->crtc;
--	struct vs_crtc *vcrtc = drm_crtc_to_vs_crtc(crtc);
--	unsigned int output = vcrtc->id;
--	struct vs_dc *dc = vcrtc->dc;
-+	struct vs_crtc *vcrtc;
-+	unsigned int output;
-+	struct vs_dc *dc;
-+
-+	if (!crtc)
-+		return;
-+
-+	vcrtc = drm_crtc_to_vs_crtc(crtc);
-+	output = vcrtc->id;
-+	dc = vcrtc->dc;
+@@ -136,7 +136,7 @@ static void vs_cursor_plane_atomic_update(struct drm_plane *plane,
+ 	dma_addr_t dma_addr;
  
- 	regmap_update_bits(dc->regs, VSDC_CURSOR_CONFIG(output),
- 			   VSDC_CURSOR_CONFIG_FMT_MASK,
+ 	if (!state->visible) {
+-		vs_cursor_plane_atomic_disable(plane, atomic_state);
++		vs_cursor_plane_disable(plane, atomic_state);
+ 		return;
+ 	}
+ 
+@@ -221,7 +221,6 @@ static void vs_cursor_plane_atomic_update(struct drm_plane *plane,
+ static const struct drm_plane_helper_funcs vs_cursor_plane_helper_funcs = {
+ 	.atomic_check	= vs_cursor_plane_atomic_check,
+ 	.atomic_update	= vs_cursor_plane_atomic_update,
+-	.atomic_disable	= vs_cursor_plane_atomic_disable,
+ };
+ 
+ static const struct drm_plane_funcs vs_cursor_plane_funcs = {
 diff --git a/drivers/gpu/drm/verisilicon/vs_primary_plane.c b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
-index a7ed3fc99ee5d..5d967a1e4d8f7 100644
+index 5d967a1e4d8f7..bc5509d6740b7 100644
 --- a/drivers/gpu/drm/verisilicon/vs_primary_plane.c
 +++ b/drivers/gpu/drm/verisilicon/vs_primary_plane.c
-@@ -66,9 +66,16 @@ static void vs_primary_plane_atomic_disable(struct drm_plane *plane,
+@@ -60,8 +60,8 @@ static void vs_primary_plane_commit(struct vs_dc *dc, unsigned int output)
+ 			VSDC_FB_CONFIG_EX_COMMIT);
+ }
+ 
+-static void vs_primary_plane_atomic_disable(struct drm_plane *plane,
+-					    struct drm_atomic_commit *atomic_state)
++static void vs_primary_plane_disable(struct drm_plane *plane,
++				     struct drm_atomic_commit *atomic_state)
+ {
  	struct drm_plane_state *state = drm_atomic_get_old_plane_state(atomic_state,
  								       plane);
- 	struct drm_crtc *crtc = state->crtc;
--	struct vs_crtc *vcrtc = drm_crtc_to_vs_crtc(crtc);
--	unsigned int output = vcrtc->id;
--	struct vs_dc *dc = vcrtc->dc;
-+	struct vs_crtc *vcrtc;
-+	unsigned int output;
-+	struct vs_dc *dc;
-+
-+	if (!crtc)
-+		return;
-+
-+	vcrtc = drm_crtc_to_vs_crtc(crtc);
-+	output = vcrtc->id;
-+	dc = vcrtc->dc;
+@@ -97,7 +97,7 @@ static void vs_primary_plane_atomic_update(struct drm_plane *plane,
+ 	dma_addr_t dma_addr;
  
- 	regmap_clear_bits(dc->regs, VSDC_FB_CONFIG_EX(output),
- 			  VSDC_FB_CONFIG_EX_FB_EN);
+ 	if (!state->visible) {
+-		vs_primary_plane_atomic_disable(plane, atomic_state);
++		vs_primary_plane_disable(plane, atomic_state);
+ 		return;
+ 	}
+ 
+@@ -149,7 +149,6 @@ static void vs_primary_plane_atomic_update(struct drm_plane *plane,
+ static const struct drm_plane_helper_funcs vs_primary_plane_helper_funcs = {
+ 	.atomic_check	= vs_primary_plane_atomic_check,
+ 	.atomic_update	= vs_primary_plane_atomic_update,
+-	.atomic_disable	= vs_primary_plane_atomic_disable,
+ };
+ 
+ static const struct drm_plane_funcs vs_primary_plane_funcs = {
 -- 
 2.53.0
 
