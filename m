@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441897;
-	b=tXed8IeqF54y5Psu5Yba6wNyipZX3BWOGPajImD50y6oOCZ6AJFlVqFbC97w43OtQt0Z
-	 rKQIeXHECbXLL7dz7AGDmcpqlIyvM1z9n6exFgPcriiahhmeGPjoQuppJ2UM7DWFSo+ov
-	 HVEoEuMXkO1kYkGuHOH/SESNObnOzXI3nLSJ725uZCsLdlOQTY4cr8pE6MZv9HTfYr3V2
-	 hPf4+U8X1v1Ph6vgFQ8InE3PhMftB1qowYKr+zwDxkvpjVdAaBbQt/5VxELFODU7YSI0u
-	 aYqzZeIkSEHySjX9O6XBWdOUdJmXj9197pdGAe4k6Z1B9QF/MPvUVWKukFDL7K8Xwdg==
+	t=1797441899;
+	b=CeFyLb9h0Tu6vSKvK3hETAcRkO0bGRSdSyPULSdweB0a/4P8XyzjuJAFdwJxJzB7k5UN
+	 1ETDBeQqo4P4Rmwgt46s5HLkN9hV5J5dyQbfu+D6JqPz/0j8Bjncy8L1lhMIirDdgh1RC
+	 iePqG5icMfB5oRbsjVEV3D9LlS3Xr21Y10XEbeuNiAJ0eyvcXz9CI1/dVvjAgS1+7tMaV
+	 lsc6rRvolunGVqcP8t97g3pCjPLt6l2BJUqND9DaGYM8c1f/zLhvwdmmIfbHNUuHPTm9y
+	 b6fVknOnpk2OKmTosCKqxJEpd9vmedMO4Bo3M9ds9K+qjZMMpo2rgk9zRQ4T7FZy5AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441899;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PlkosnJtOnKhGL2ecF70vK2YBSvudf6Js356Au1AshE=;
-	b=xSeVK119IyIHfM9mWWfmRQd3MYQc/jCwvt9lerK3IJiJnfcAhlzQ20ZOSTZL5vdKwY6w
-	 OHzJtNgUizxoExTsS37iDnhWf6IQn86viGNvOQzGhes47XIrnJ6M9iZ8/Ol9ODp5JIRG2
-	 xFiab+frQ/0rZ3lvwuMfRg6ucKdmDOzEstpMnabtcUa0x9rRZWJ7VdobAdMYdx99W0YIV
-	 PrLX7+lziZ8KLrOIJAeKO2NwBnFRd6g2V5wKHpnGc4s2S5zF5QF7KZrCsJZ8a5iKa8WkW
-	 dF6NWGONEw+MK+uw2Yy6jTW4PWS3cfQB2lHgHZ9mhDczjq5vSNWKwctyc9k1mW7SSpg==
+	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
+	b=T2BcokM0SVERLywW+icTjPNVCQPak5W7AbleWV2KJ8G+t2Mc2OlsB/Z7mMXd4fTxGVa5
+	 CmRQ2S25/yYjjgiDfMxNPJA96v6UJFWrs49eUvTEdS+kC+a6ul/97WayGVR/UDH5u5Ey9
+	 05xm8bGDCj+hGhmt2rN9GAyFaPt/deIFWXI+O3pDhQN4UABNoKwJk5+5GV5Y3Zbs/grOh
+	 hUaIbQNC3ME+nnbnWp+5Luu+k8++SDhh6yfa66qm/5toOhS/n6hJtFhT7hjseUoi4CL9K
+	 8/8bNti7/QIE4vOHtpGUZ7K4SF+vomku7UL0aQWp8aTsJfWEpMB28D7tsEZm3EbXIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=INKdYxqk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2189606A336;
-	Wed, 16 Dec 2026 17:24:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55F7606A321;
+	Wed, 16 Dec 2026 17:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=INKdYxqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B871F01568;
-	Wed, 16 Dec 2026 17:24:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F351F01565;
+	Wed, 16 Dec 2026 17:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441896;
-	bh=PlkosnJtOnKhGL2ecF70vK2YBSvudf6Js356Au1AshE=;
+	s=korg; t=1797441899;
+	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=INKdYxqk+0xvWJ/pcMe5LPepFShbOoNfKEFN1mqIZ5Uys//XmDoTXlxUb2llh9rGg
-	 vUvJ9f1TJiyBQ5Sc4eEGQSV+Y2kB5c7C5QnloXmVtqj0eba43sW3CbcvHXhEsVPiyR
-	 TASu+4jiyUWKCuK26Abo1vinB2vpe/Ov8pqlkqVk=
+	b=uZOT2SoV+SduVaoV6WlySSbYWL8WxHgg+inrN7e+DMIBV/rLAdtdRVSDw4YDSp/3H
+	 bdIvPhFQ260ZDzfnQd5Pe7cRVBNFPf7Q/+F7j4JkIJFCA491hXcYbXvnGvDk2dtXwY
+	 +XkBPzAsu49n+74A5mIMhz1/VuMQec8nP0O3xKMg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	syzbot+28cf08dec5895bd562e6@syzkaller.appspotmail.com,
-	Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
-Subject: [PATCH 6.12 551/747] usb: gadget: f_loopback: fix descriptor leak on unbind
-Date: Wed, 16 Dec 2026 15:50:21 +0100
-Message-ID: <20261216145320.634664379@linuxfoundation.org>
+	syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com,
+	Alexander Bendezu <alexanderbendezu10@gmail.com>
+Subject: [PATCH 6.12 552/747] usb: gadget: f_phonet: dont call gether_get_ifname() on a non-u_ether netdev
+Date: Wed, 16 Dec 2026 15:50:22 +0100
+Message-ID: <20261216145320.659035680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,86 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
+From: Alexander Bendezu <alexanderbendezu10@gmail.com>
 
-commit 3b6b2bb5170c0840fa0f68d6106aa79152b7ef56 upstream.
+commit ee7b2cade62ff4565049b0abdd6359645fb7999b upstream.
 
-loopback_bind() allocates descriptor copies through
-usb_assign_descriptors(), but f_loopback does not release them during
-the unbind path. On every bind/unbind cycle of the gadget (for example
-by repeatedly writing the UDC attribute through configfs) a new set of
-descriptors is allocated while the previous ones are leaked. syzbot
-reported this via kmemleak:
+The f_phonet_ifname_show() function incorrectly used gether_get_ifname(),
+which casts the net_device private data to 'struct eth_dev'. Since the
+Phonet gadget only allocates a small 'struct phonet_port' for its private
+data, this resulted in a KASAN slab-out-of-bounds read when accessing
+dev->ifname_set.
 
-  BUG: memory leak
-  unreferenced object 0xffff888016b8f180 (size 64):
-    comm "repro", pid 5613
-    backtrace:
-      __kmalloc_noprof+0x3bf/0x550
-      usb_copy_descriptors+0x6c/0x160
-      usb_assign_descriptors+0x48/0x180
-      loopback_bind+0xff/0x120
-      usb_add_function+0xca/0x270
-      configfs_composite_bind+0x667/0x9b0
-      gadget_bind_driver+0xed/0x390
+  BUG: KASAN: slab-out-of-bounds in gether_get_ifname+0xda/0x100
+  Read of size 1 at addr ffff8880091feaea by task cat/190
 
-Move descriptor cleanup to a new loopback_unbind() callback that frees
-them with usb_free_all_descriptors(), matching the lifecycle used by
-other gadget functions such as f_acm. With descriptors released during
-unbind, the usb_free_all_descriptors() call in lb_free_func() becomes
-redundant and can be removed.
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x4d/0x70
+   print_report+0x153/0x4c6
+   kasan_report+0xda/0x110
+   gether_get_ifname+0xda/0x100
+   f_phonet_ifname_show+0x3a/0x60
+   configfs_read_iter+0x2ea/0x600
+   vfs_read+0x6da/0xa40
+   ksys_read+0xfd/0x200
+   do_syscall_64+0xe0/0x5a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-Tested with CONFIG_DEBUG_KMEMLEAK=y, CONFIG_USB_CONFIGFS_F_LB_SS=y and
-CONFIG_USBIP_VUDC=y by running the syzbot reproducer in QEMU with
-kmemleak=on. The patched and unpatched kernels were built from the same
-tree, config and compiler, so this patch is the only difference between
-them. Without it, five reproducer iterations produce three leak reports,
-every one of them through loopback_bind(). With it applied, 25
-iterations produce none and kmemleak stays silent.
+  Allocated by task 189:
+   kasan_save_stack+0x30/0x50
+   kasan_save_track+0x14/0x30
+   __kasan_kmalloc+0x7f/0x90
+   __kvmalloc_node_noprof+0x1c2/0x5b0
+   alloc_netdev_mqs+0x78/0x12d0
+   phonet_alloc_inst+0x9e/0x1d0
+   try_get_usb_function_instance+0xf9/0x1a0
+   usb_get_function_instance+0xd/0x50
+   function_make+0x163/0x340
+   configfs_mkdir+0x47d/0xfc0
 
-Fixes: 10287baec761 ("usb: gadget: always update HS/SS descriptors and create a copy of them")
+  The buggy address is located 154 bytes to the right of
+   allocated 2640-byte region [ffff8880091fe000, ffff8880091fea50)
+
+Fix this by reading the network device name directly with sysfs_emit(),
+avoiding the invalid struct cast. The u_ether.h include is no longer
+needed and is dropped.
+
+No locking is needed: opts->net is established before the config group is
+initialised, so the attribute cannot exist without a valid netdev, and
+holding rtnl_lock() across the read would not prevent a rename from taking
+effect before userspace sees the buffer.
+
+It went unnoticed because the helper function is reached only through
+USB_ETHERNET_CONFIGFS_ITEM_ATTR_IFNAME(), which is used exclusively by
+u_ether functions, so phonet was the only caller passing a netdev u_ether
+did not create.
+
+Fixes: 83408745b202 ("usb: gadget: f_phonet: add configfs support")
 Cc: stable <stable@kernel.org>
-Reported-by: syzbot+28cf08dec5895bd562e6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=28cf08dec5895bd562e6
-Tested-by: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
-Assisted-by: Cursor:claude-opus-5
-Signed-off-by: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
-Link: https://patch.msgid.link/20260915084417.131614-1-nagachaithanya9911@gmail.com
+Reported-by: syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3a0d6aa450317f25e501
+Signed-off-by: Alexander Bendezu <alexanderbendezu10@gmail.com>
+Link: https://patch.msgid.link/20260913000546.99778-1-alexanderbendezu10@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_loopback.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_phonet.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/f_loopback.c
-+++ b/drivers/usb/gadget/function/f_loopback.c
-@@ -216,6 +216,11 @@ autoconf_fail:
- 	return 0;
- }
+--- a/drivers/usb/gadget/function/f_phonet.c
++++ b/drivers/usb/gadget/function/f_phonet.c
+@@ -23,7 +23,6 @@
+ #include <linux/usb/composite.h>
  
-+static void loopback_unbind(struct usb_configuration *c, struct usb_function *f)
-+{
-+	usb_free_all_descriptors(f);
-+}
-+
- static void lb_free_func(struct usb_function *f)
+ #include "u_phonet.h"
+-#include "u_ether.h"
+ 
+ #define PN_MEDIA_USB	0x1B
+ #define MAXPACKET	512
+@@ -600,7 +599,9 @@ static struct configfs_item_operations p
+ 
+ static ssize_t f_phonet_ifname_show(struct config_item *item, char *page)
  {
- 	struct f_lb_opts *opts;
-@@ -226,7 +231,6 @@ static void lb_free_func(struct usb_func
- 	opts->refcnt--;
- 	mutex_unlock(&opts->lock);
- 
--	usb_free_all_descriptors(f);
- 	kfree(func_to_loop(f));
+-	return gether_get_ifname(to_f_phonet_opts(item)->net, page, PAGE_SIZE);
++	struct net_device *net = to_f_phonet_opts(item)->net;
++
++	return sysfs_emit(page, "%s\n", netdev_name(net));
  }
  
-@@ -442,6 +446,7 @@ static struct usb_function *loopback_all
- 
- 	loop->function.name = "loopback";
- 	loop->function.bind = loopback_bind;
-+	loop->function.unbind = loopback_unbind;
- 	loop->function.set_alt = loopback_set_alt;
- 	loop->function.disable = loopback_disable;
- 	loop->function.strings = loopback_strings;
+ CONFIGFS_ATTR_RO(f_phonet_, ifname);
 
 
