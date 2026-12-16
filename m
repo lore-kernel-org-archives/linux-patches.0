@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435304;
-	b=SPqginn/NrpTE+HjeZJeUfBR3O79WQwt7X9YWJ6F0p5WMIJzIkwVxEdzW+X14GlRQypK
-	 77bxTqvYypw+Eq6o8GHeeza5DlqdocyeOMqgQIb0gwdPqju9v4wmQGBPUa0XGu6W71n1d
-	 14CtsCUf0pCeuDu3l5Am3XCu+7+mJoKaHZheKS6B91vT+llDsS0PamJnu/FyS8lM0GJip
-	 MqvVqHGhKCtcZQ/9fOBmbM6cehd/NQfrgPwMe0S5XFtc1fK3mbBeJ8aJYu0cdkTK9Xl8n
-	 AUg3x80VXk96aHcTOdfr9RfUPbx9gF1aicjFjl2JZkRBo54HUGOujdvHvepOg0p89dA==
+	t=1797435307;
+	b=IHXQJDmkm7JQjXqAIdZWnBnYmM3ik55FZkfhU3X7y6RFW+j9Wg92rRt+NNl56YU0A/V7
+	 2f3IT4fu9NdrMB5US+Zb9GWP9Lfo44pNUuuQ6NmabiXNolV50QPrJZswrlOF7H1QeKpLo
+	 HMrKrmurfGE3R9zmTw5OnEg7iX0+OICqYSUfYsVeVOcMRWV2+Ug9HxP7iBVP8Fq1H0OT0
+	 nJt04tAOa009hfLI+LKJxN1bGM5WaoS0k0n8mv5HHTM7ZsIi3koyTTo0CQW/Ad9ruv3vB
+	 EdjHTY/BtaPNyVev5/zrdwQHkGarXtFOu8Ez8DXn+EFPQ8nnuMDNGsgxobWLL2j9ADw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zufEUzGkpTim+1Nj1YzQM9G9qmNv74u11aZVAVsz9Gk=;
-	b=dCT25SJkaJ80PH52YdI2Bp95D9Hky6tBwTq7qmbhYC/3GhsALt28suhdLsvjgIm54u2e
-	 /bosGjy5thIArIGkMaTw0H6nz0CVYxcDfuk98ug5Xh3bX+ZRrsie4OlEJ84b7Y8k+v6WP
-	 hdWqmhldzKWvRMq5SVvuXH/UR+hT8BDK0CzWYDNOZGSLJghFuptIBcvk9FzS82YjyccyZ
-	 jI5AGUEdeJrYlZrrTOpMVQTFtTdoGC7fUx+WwOmR1f8Exbj4eIPADm6HV/3phPeNuXm79
-	 CVo+FtKda4lZ4X2iz5TdIcwlFwXmDcXKaTTi3RBPT+oRmVPs9Z1DissiBVu0GCPVbRw==
+	bh=AnCXDmVHtMAs3kHZYVAk6M4MGAoVNBPB7wVJXaPD8QY=;
+	b=A+PH/SmTSzX5tUA8sIlh7FgDrCuwCmB2lbI3YHxdvlVEEh9CxPs/8LGaoj8WDylWpale
+	 cAqB2g0LZfY1yVs4007ut4RJMZwQ/RyJem0H3Hqk4/CdPV0iNtCKu8sYbDwkXUATjYuQg
+	 XE3ncOxuBOrxdi+a0cTsCq/JRTPh289nRBH1feu8LXre0toiY2E4qBpwdE5kFjZxpNALp
+	 kIAJGAza23V5V4SBSgZMNxcxUHpPgfIX3MUN/QHAJIxAiUKFunc8czAhc0K04sCd4tWZR
+	 ol8Va0JBllTmFx9qeVENabg0Z3tB5S1ltuYMjkb5o7NAd/qfz98X2u/Q24/0JlubGFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5g5UOJz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eJmYq/Lk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97819606A324;
-	Wed, 16 Dec 2026 15:35:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB4C606A31D;
+	Wed, 16 Dec 2026 15:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J5g5UOJz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF931F01562;
-	Wed, 16 Dec 2026 15:35:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eJmYq/Lk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85AE1F01568;
+	Wed, 16 Dec 2026 15:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435304;
-	bh=zufEUzGkpTim+1Nj1YzQM9G9qmNv74u11aZVAVsz9Gk=;
+	s=korg; t=1797435307;
+	bh=AnCXDmVHtMAs3kHZYVAk6M4MGAoVNBPB7wVJXaPD8QY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J5g5UOJzqHtEmUglyAuyt9hPUnjuS0u8l4ZyTq6J+W50lkerFTO1Fz3726uzwUVMS
-	 CvHq07pcdBhaVmVIu1BnRBEoDFjcK0j0P/L06CK2Sq2owYkYX2voy6JNHrv0uiw7KF
-	 o8jIhTUflTegghMwJ6Bz5EotO0ep27pBb6VBAFT4=
+	b=eJmYq/LkgWzEw0rrOHbeuhN92xCFD6U7DrWqQRhCdwT/x/DKdi3MTI8gqIaM1jcJo
+	 Bfa5euf3XFdED9JLXBXUOuApbfgLybNOQhu2NkyFYplmycf9VIn7gem71eehmuTEmj
+	 9uPPaDzQMkGyaUJV/9M7uZg5cWdwnz8+l75yek0Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiaogang Chen <xiaogang.chen@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
+	Perry Yuan <perry.yuan@amd.com>,
+	Yifan Zhang <yifan1.zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0651/1124] drm/amdkfd: Swap order of svm_range_dma_unmap_dev and migrate_vma_finalize
-Date: Wed, 16 Dec 2026 15:46:32 +0100
-Message-ID: <20261216145358.963285673@linuxfoundation.org>
+Subject: [PATCH 7.3 0652/1124] drm/amdkfd: test copy_from_user() directly in kfd_criu_restore_svm()
+Date: Wed, 16 Dec 2026 15:46:33 +0100
+Message-ID: <20261216145358.990658404@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,69 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiaogang Chen <xiaogang.chen@amd.com>
+From: Perry Yuan <perry.yuan@amd.com>
 
-commit e88805eec2975dccf772d77c33c12da08b5305cb upstream.
+commit 78d6ce3c0ddd98fb2c96f7319a21ac9cdd82be26 upstream.
 
-svm_migrate_vma_to_vram() on success: migrate_vma_finalize() releases the old
-system-RAM source pages. Only after that they are DMA-unmapped.
+copy_from_user() returns the number of bytes not copied, not an errno.
+kfd_criu_restore_svm() stored that count in ret before overwriting it
+with -EFAULT. Test the return value directly so ret only ever holds an
+error code.
 
-svm_migrate_vma_to_ram() for slots that failed to migrate: finalize frees the
-newly allocated dpages, and the unmap comes afterwards.
+v2:
+- split the original patch into two, one change per patch (Yifan)
 
-Every mapping uses DMA_BIDIRECTIONAL. With swiotlb, that kind of unmap copies
-the bounce buffer back into the original page, and by wthen the page may belong
-to someone else. With an IOMMU, the IOVA stays valid for a short window after
-the page is freed. During the window GPU may write into the pages that may
-belong to someone else.
-
-So, swap svm_range_dma_unmap_dev and migrate_vma_finalize at both migration
-direction to make dma unmap happen before sys ram pages got released.
-
-Signed-off-by: Xiaogang Chen <xiaogang.chen@amd.com>
-Reviewed-by: Philip Yang <Philip.Yang@amd.com>
+Signed-off-by: Perry Yuan <perry.yuan@amd.com>
+Reviewed-by: Yifan Zhang <yifan1.zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 9129b06b4721b4bc96db3b0fb92bdc24f0360501)
+(cherry picked from commit ac886aaae63ef5e57c71ffc0b4177e1b09dd2b43)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c |   11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -456,14 +456,13 @@ svm_migrate_vma_to_vram(struct kfd_node
- 	migrate_vma_pages(&migrate);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -4252,9 +4252,8 @@ int kfd_criu_restore_svm(struct kfd_proc
+ 		return -ENOMEM;
+ 	}
  
- 	svm_migrate_copy_done(adev, mfence);
-+	svm_range_dma_unmap_dev(adev->dev, scratch, 0, npages);
- 	migrate_vma_finalize(&migrate);
- 
- 	mpages = svm_migrate_successful_pages(&migrate);
- 	pr_debug("migrated/collected/requested 0x%lx/0x%lx/0x%lx\n",
- 		 mpages, cpages, migrate.npages);
- 
--	svm_range_dma_unmap_dev(adev->dev, scratch, 0, npages);
--
- out_free:
- 	kvfree(buf);
- 	kfd_smi_event_migration_end(node, p->lead_thread,
-@@ -797,12 +796,12 @@ svm_migrate_vma_to_ram(struct kfd_node *
- 	mpages = svm_migrate_successful_pages(&migrate);
- 	pr_debug("migrated/collected/requested 0x%lx/0x%lx/0x%lx\n",
- 		 mpages, cpages, migrate.npages);
--	if (!r)
--		svm_migrate_copy_done(adev, mfence);
--	migrate_vma_finalize(&migrate);
- 
--	if (!r)
-+	if (!r) {
-+		svm_migrate_copy_done(adev, mfence);
- 		svm_range_dma_unmap_dev(adev->dev, scratch, 0, npages);
-+	}
-+	migrate_vma_finalize(&migrate);
- 
- out_free:
- 	kvfree(buf);
+-	ret = copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
+-			     svm_priv_data_size);
+-	if (ret) {
++	if (copy_from_user(&criu_svm_md->data, user_priv_ptr + *priv_data_offset,
++			   svm_priv_data_size)) {
+ 		ret = -EFAULT;
+ 		goto exit;
+ 	}
 
 
