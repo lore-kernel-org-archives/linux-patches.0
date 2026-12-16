@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445521;
-	b=GBDdksTppC+Bb3scyEDj58vYPA+p0ld3Kpkm2fZ+r97mqKvfbTsTF6FtzUR8/AjOItu3
-	 I/ACE9y47D8blqUV2X/LM2wA3IqBSzmQR6+F3m0/0MKQNAy3OxJ8GKZ6H6h184XyzEOPq
-	 l2z4zN8oL7CiObBSuz5z/h7LxrloxntbgzAQUnw8KZOhgeYrKIKTaHlW2zeAc2Zm58rTn
-	 3RA/6Jte0Zd96F268V1S5AWfN9dDKG0HmWVxM8WHIljha8kI8qwd7C6Aq1NCKWZGRnPcJ
-	 LbRP80ctipUzy1gytZQCT+eiC6YIc2/fLdVAPQlGF+UIk6oL9BA2Vs+krcuEe0NEdSg==
+	t=1797445523;
+	b=NVQfoMllHsfGF7DZM/Q7YRXYrQhjyLjOhvElEdgEHsFfhu6KzXxgyTxCNZW810DjOCqN
+	 6pgXEo3WX0dBuO+lQ3wwmcN7HLSsQwv6yxBmwMxHdVoNUcMrG3uwRRY87qgijTmaOdcnK
+	 rT5/YjpGZ7qaUiQUJgdHS+zW9X2+Zm6dLdvJck0VjdANr69Za7qCCRCu4SkhtpPwqMTI2
+	 YgWWPKrN0R0tbmSiUA4Ak/uLKQH2BWvWz81HsOb9rrk4lKq5F58q0UaRWZbE2+jIprmbp
+	 KtEOtdbPBPZVdgG90MhJczE+ik1AsdO0gXOyvRlqPysuyt0FJS5hIqUT255n890T7UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DNJJaRuxytLuktWyM9TLlOlDlp6seMHvybmTFw83aIo=;
-	b=KApeT7o5+UYHstC2SVBk3sBmGrvmqnjY3/k350dOvRdUJye+FAB5OeNDWBtBIJdenVQH
-	 VNMjada7xkg/BIhV6Q/gy7mo3jZvb0gFhsuLQYscHwxdLdyikaIztx8vmwaq6jCSsgsmd
-	 2alXr7gBM+v+sBfDZcfrjKlliRkeEmsn6qLJX83snjmii1tWlO5o5XL508jjui2nnYPdJ
-	 WM4sgug0p/OsyCHGAtJzHe/AACjccmwgspc+8S1sav9O6WZ3vLx6RNj1Q+d83cmWqJ/jw
-	 jkWCEd/feTEmoXa53uvjF6zU8VKJ373RPM0CfzflzpzK9IrWQcwvJisTN7i4JkgGq5g==
+	bh=kSEOQfpGVErPGJC8tPCgNgT4EhqoSQ8bwjsOQHpWXEU=;
+	b=39gKqWbXJVEAiMJNN1omZrnVdEoQtBzzw+rmK09C6gzWI5YfsaGCrdPUBqRISGRbBVRS
+	 WZE25uxt/zrTQwuyZ7Tgm7Ig56IF7iWzzE6nEGCIeovPCmVnv5ObHBd9w5oaQiXVfmtEb
+	 EeVxUHMvLwXVFJhX892SIhEeGjMGK7XY+emIwdg/+MWTSgn5qwSnPOVQgwBgFG+NBua9m
+	 sGjTGJ9IW+NqkYoqw9ht2B1rzGIwXxcCaQ7UGf0No3xeePKeM9idE6OwnkN8PXXTbAXka
+	 TrLtjiERFNOKjwwfMgVrG5Zcous+U42G7d22c9bGvwMPG/5+LaYaPFX9iiPwktRI/yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2V4Edmb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tJ+ennbG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB8606A320;
-	Wed, 16 Dec 2026 18:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02F4606A31D;
+	Wed, 16 Dec 2026 18:25:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2V4Edmb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B891F00936;
-	Wed, 16 Dec 2026 18:25:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tJ+ennbG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5891F00936;
+	Wed, 16 Dec 2026 18:25:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445520;
-	bh=DNJJaRuxytLuktWyM9TLlOlDlp6seMHvybmTFw83aIo=;
+	s=korg; t=1797445523;
+	bh=kSEOQfpGVErPGJC8tPCgNgT4EhqoSQ8bwjsOQHpWXEU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C2V4EdmbU+bFsaFYVQt023fxwAGC8n+k/Wp+3xIckAOGjgxDX2EHb9HLpN699bkoe
-	 JaEoQxPhwMBWZbnQVrEXbdAMDBF9SNJo1yW6rh/PDfqdyB2BuKSuEmRzbmxmgUhjcl
-	 7f0iLX/TYimR+sjrVvTy+oBA7pj1awq34l1/10Rk=
+	b=tJ+ennbGHhV6Bgkh+ISDvbcZM1s87DY3Su/DcKcnXWcZ64d/fbTOmvTwB4GnUNGBz
+	 36AdvndHqMiZbbtjGVDNMadg1FxKHqn4Kh+n/gq6HJ4VwFIMSpWk9wIMVbKhmOxoi4
+	 gHLdnGSw6imbuSfOG/PxDVswEuCFbRyh2WEjaiUo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.1 453/540] tracing: Do not cache the event across trace_pipe splice calls
-Date: Wed, 16 Dec 2026 15:51:50 +0100
-Message-ID: <20261216145258.805603036@linuxfoundation.org>
+	Zhenwen Liang <zhenwenliang@google.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.1 489/540] KEYS: encrypted: Wait for RCU callbacks before module unload
+Date: Wed, 16 Dec 2026 15:52:26 +0100
+Message-ID: <20261216145259.733120205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,63 +67,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit fcf0f6e4347a7e4e9f794bba6cc8c3440a2af49e upstream.
+commit 745776f37a149cbded01f22b0416d8e63e42302f upstream.
 
-tracing_fill_pipe_page() leaves iter->ent set when an event does not
-fit, and the next splice prints it without looking it up again. The
-reader page it points into can be freed in between, for instance by a
-write to buffer_subbuf_size_kb.
+encrypted_update() frees the old payload with call_rcu(), and the
+callback, encrypted_rcu_free(), is part of encrypted-keys.ko.
+cleanup_encrypted() only calls unregister_key_type(), which does not
+wait for callbacks that are already queued. If the module is removed
+shortly after a KEYCTL_UPDATE, the RCU core later calls
+encrypted_rcu_free() in freed module memory.
 
-Look the event up on every call under the reader locks and clear
-iter->ent before dropping them.
+No new callback can be queued once unregister_key_type() has returned:
+key_create_or_update() holds key_types_sem across __key_update(),
+key_update() checks key->type->update with key->sem held, and the
+garbage collector switches every remaining key of the type to
+key_type_dead under key->sem before unregister_key_type() returns. An
+rcu_barrier() at that point therefore waits for all pending
+encrypted_rcu_free() callbacks, as Documentation/RCU/rcubarrier.rst
+describes for modules that use call_rcu().
 
+Tested in QEMU (x86_64, TCG) on mainline (7.4-rc4+) with KASAN,
+ENCRYPTED_KEYS=m and CONFIG_RCU_LAZY=y, so that callbacks are deferred:
+add an encrypted key, update it 20 times, then call delete_module()
+right away. Without this patch, the rcuop kthread hit int3 at
+encrypted_rcu_free+0x1 in the freed module text in 5 of 5 runs. With
+it, 5 of 5 runs were clean, and the unload took about 30 ms longer.
+
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
+
+Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Link: https://lore.kernel.org/all/20261126023538.4160950-1-zhenwenliang@google.com/
 Cc: stable@vger.kernel.org
-Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
-Link: https://patch.msgid.link/20261204185056.207092-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261126200103.2806716-1-zhenwenliang@google.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ security/keys/encrypted-keys/encrypted.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -7035,14 +7035,20 @@ static ssize_t tracing_splice_read_pipe(
- 	if (ret <= 0)
- 		goto out_err;
+--- a/security/keys/encrypted-keys/encrypted.c
++++ b/security/keys/encrypted-keys/encrypted.c
+@@ -1043,6 +1043,7 @@ static void __exit cleanup_encrypted(voi
+ {
+ 	crypto_free_shash(hash_tfm);
+ 	unregister_key_type(&key_type_encrypted);
++	rcu_barrier();
+ }
  
--	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
-+	trace_event_read_lock();
-+	trace_access_lock(iter->cpu_file);
-+
-+	/*
-+	 * An event that did not fit in the previous call was not consumed
-+	 * so we look it up again in case the buffer changed in the meantime.
-+	 */
-+	if (!trace_find_next_entry_inc(iter)) {
-+		trace_access_unlock(iter->cpu_file);
-+		trace_event_read_unlock();
- 		ret = -EFAULT;
- 		goto out_err;
- 	}
- 
--	trace_event_read_lock();
--	trace_access_lock(iter->cpu_file);
--
- 	/* Fill as many pages as possible. */
- 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
- 		spd.pages[i] = alloc_page(GFP_KERNEL);
-@@ -7066,6 +7072,8 @@ static ssize_t tracing_splice_read_pipe(
- 		trace_seq_init(&iter->seq);
- 	}
- 
-+	/* Do not keep a pointer into the ring buffer */
-+	iter->ent = NULL;
- 	trace_access_unlock(iter->cpu_file);
- 	trace_event_read_unlock();
- 	mutex_unlock(&iter->mutex);
+ late_initcall(init_encrypted);
 
 
