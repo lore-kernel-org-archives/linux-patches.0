@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438528;
-	b=U76ggGeJqQt62sCxa42WBSb3ws8zDhhtIyvhMgOd30a3EJhKr43OYem7yNUrh6CAbt5w
-	 TJMBNkLXqHDm5aLBsE2bxaGq4TkAeWBchf4Mtuj4nTFLD8zEEa1BFFKAgfKK+7/NzKIj/
-	 8raXmCRT9TWjLxwEeeVXH9HBz2kFr/O2OIIsrt4JtfjmDBXy2xy5rQAZwKj0btLcO7KBR
-	 iwr2at/H4zWQcw0jf276myLDaSmVbgAGsfNvRHgGy3J+Qgi/QhJGbzEnseUloivKadSqf
-	 O3pV7tmQsFKVEs7Wug/vj7dwT+nYJmWO2XPTHCxP7tOUwMjy47eRQUIId4wRdG8lDKw==
+	t=1797438530;
+	b=fqaKyzh8CMQnnfihZyIUkr0oRn67kyxINlpdck+OhjOAEgBAE1V9R12g4UwRnGOlU8r7
+	 Z4L4+0OZ54Y3eZlbrH+qbBTrOf5FK/wj2oyPtSAWDKDu3Uam7vmjgMJWo2yP6Snsp4ZyX
+	 CD1TkM7hfLaXahSGgMF8AVA3PGEe15l1wuh/5oyO6pZsOdtfHD1ERBUQuCOhs9GPz95bM
+	 1aUimUOE6YN8k8HomocO6vJxHi5jX0l4+UXBdyQUWNBkgkM4A5lpl/gkpAQ8JSMBUDNMB
+	 x/0lwCpv2iKoF1w7BgYA5ddcrTXGafg0CGsZtSJoR4jhJwnsWNNghrEpwN14XD1SFDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vjzBNqS5lOpYr24F5PWjVDkaZLUkPZ7ZRDs1BtUf3aA=;
-	b=Rt9Il9LDvmUi1TIDQZiUVIlst4vZM8lYkQ1NCX5Csnjxrq3SoacfsXNRXvu/9776051c
-	 19IW0L9VgidgUrydqTH9kpFYZU+CdZl2SX2n0nIenpQ7cz2mwJEjw2wbPtlcyXoA587cu
-	 7S+wsblODAzpjwqepO/ch3iXOvgp+8nZYAVrQ+ieO0vpSsNWEQJcxvQiSrJazbhembcPl
-	 3sO6mO6M7K/XkU38bsJx+COjl75NSoRUaaRRmrqWH2LU7q1cawHbJBOV61PBoBO0KeMnh
-	 RwUFE9ikD9Kz13SRiI1pyY1qd3YKGzQOUbDhTQxQcwm9yZgcfRGhnf2bNmtHmUYlWWw==
+	bh=YK4VUiRBBGd8InUSRGTGD/UK3uyJYe1hSeCGodI2UbY=;
+	b=T1lBMpjO7q72NsX486CNl4x+bC+Lkf5TX4CYSAD1XCjh3Ckqo5mJpJ+a/Ucq/rUGMSn8
+	 Ir/HnwSdrNQ30BCvkA2DuiDY37g89/eRoC/2zi1H4xlHnTcS1UCQsMSFUREfKM1JA+48Z
+	 vIUqVariK6KSQRJtqknOKgt3L73QS4QWKGm2uSFOz/PHxdqRo5X7MxmsmMuznJl8vukH5
+	 crm2ppjmh7xE2i7EW6+o3rs5fj49djxWJMbeQ3mCywv9XunZTEStJ65oqYtpgzq/A2UrN
+	 YcSUYS60GliiupRuR8U4Bs5aBG349eg73xpaTWk8o1+7RxDttXWMVqF4VPrAUYXDNKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvlcnHkX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hhQikmsn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E90606A31D;
-	Wed, 16 Dec 2026 16:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9264606A31D;
+	Wed, 16 Dec 2026 16:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvlcnHkX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE0C1F00936;
-	Wed, 16 Dec 2026 16:28:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hhQikmsn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7B01F01562;
+	Wed, 16 Dec 2026 16:28:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438527;
-	bh=vjzBNqS5lOpYr24F5PWjVDkaZLUkPZ7ZRDs1BtUf3aA=;
+	s=korg; t=1797438530;
+	bh=YK4VUiRBBGd8InUSRGTGD/UK3uyJYe1hSeCGodI2UbY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AvlcnHkXasjE4+XfKi5zlW0+pgM82Y6lwVlLY9nxDO3Bn4wT2gaQcuBTf/fOxUeoV
-	 syG6b3gH7ZhyI5AimZcrvd44I+kwFYsVB6jMpIHB4HjxDbDITMEwErrSinde0H8yLk
-	 cwJvo+Ecj3ZTuOaNIR+IwYQgmE4YpCWLyc5PkqBI=
+	b=hhQikmsnIyn1DhueQNKI4TUbh8eWkQ1EBAk/fIjWh5+O+BSxf2Dt3yGPw4QVYw0Dy
+	 tV2wMYXfGWOh6Uwv2EsJUgsvqPBiHsbCzJmGXUCrzilvdCNnRbVWLOnTQtMm3mdvEE
+	 seDcbcDM82d47/y8usA7vEZehpLja7+djTGdiHro=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 375/986] ext4: check return value of blkdev_issue_flush() when initializing inode tables
-Date: Wed, 16 Dec 2026 15:43:54 +0100
-Message-ID: <20261216145338.204804598@linuxfoundation.org>
+	lty <781735889@qq.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.18 376/986] ext4: propagate errors from fast commit i_blocks replay
+Date: Wed, 16 Dec 2026 15:43:55 +0100
+Message-ID: <20261216145338.228802376@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,67 +69,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: lty <781735889@qq.com>
 
-commit 8a72b083d8bcdb37bff6d42da679df528b16b452 upstream.
+commit b28443aa879b2b5aefe8fb5b3f9b65c31233f5d7 upstream.
 
-When lazily zeroing an inode table, ext4_init_inode_table() issues a
-cache flush to make sure the zeroed blocks have reached the disk
-before setting the EXT4_BG_INODE_ZEROED flag, but the return value is
-ignored.  If the cache flush fails, the inode table is still marked as
-initialized, and a subsequent crash can leave the table containing
-stale data from the previous use of the disk, which may then be
-exposed to user space through newly allocated inodes.
+ext4_ext_replay_set_iblocks() breaks out of its mapping loop when
+ext4_map_blocks() fails, but then continues with a partial block count
+and unconditionally returns success. The fast commit replay caller also
+ignores the helper return value.
 
-Check the return value of blkdev_issue_flush() and leave
-EXT4_BG_INODE_ZEROED unset if the cache flush fails, so that the inode
-table zeroing is retried on the next mount.
+Stop the count immediately on mapping errors, leave i_blocks unchanged,
+and propagate the failure to abort inode replay.
 
-Since a cache flush failure now aborts the lazy inode table
-initialization, also pass the barrier mount option down to
-ext4_init_inode_table(), consistent with the other cache flushes in
-ext4 and jbd2 which are issued only when the barrier option is
-enabled.  This keeps file systems mounted with nobarrier working on
-devices with failing cache flushes.
-
-Fixes: a107e5a3a473a ("Merge branch 'next' into upstream-merge")
-Cc: stable@vger.kernel.org
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
-Link: https://patch.msgid.link/20261013082331.2089623-2-guolingxing@tju.edu.cn
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Signed-off-by: lty <781735889@qq.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/tencent_ECF4DA918377A7A0D8863B860B0F3025C106@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ialloc.c |    7 +++++--
- fs/ext4/super.c  |    3 ++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ fs/ext4/extents.c     |   26 ++++++++++++++++----------
+ fs/ext4/fast_commit.c |    7 +++++--
+ 2 files changed, 21 insertions(+), 12 deletions(-)
 
---- a/fs/ext4/ialloc.c
-+++ b/fs/ext4/ialloc.c
-@@ -1608,8 +1608,11 @@ int ext4_init_inode_table(struct super_b
- 	ret = sb_issue_zeroout(sb, blk, num, GFP_NOFS);
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -6152,7 +6152,7 @@ int ext4_ext_replay_set_iblocks(struct i
+ 		map.m_len = end - cur;
+ 		ret = ext4_map_blocks(NULL, inode, &map, 0);
+ 		if (ret < 0)
+-			break;
++			goto cleanup;
+ 		if (ret > 0)
+ 			numblks += ret;
+ 		cur = cur + map.m_len;
+@@ -6168,15 +6168,19 @@ int ext4_ext_replay_set_iblocks(struct i
+ 	cur = 0;
+ 	ret = skip_hole(inode, &cur);
  	if (ret < 0)
- 		goto err_out;
--	if (barrier)
--		blkdev_issue_flush(sb->s_bdev);
-+	if (barrier) {
-+		ret = blkdev_issue_flush(sb->s_bdev);
+-		goto out;
++		goto cleanup;
+ 	path = ext4_find_extent(inode, cur, path, 0);
+-	if (IS_ERR(path))
+-		goto out;
++	if (IS_ERR(path)) {
++		ret = PTR_ERR(path);
++		goto cleanup;
++	}
+ 	numblks += path->p_depth;
+ 	while (cur < end) {
+ 		path = ext4_find_extent(inode, cur, path, 0);
+-		if (IS_ERR(path))
+-			break;
++		if (IS_ERR(path)) {
++			ret = PTR_ERR(path);
++			goto cleanup;
++		}
+ 		ex = path[path->p_depth].p_ext;
+ 		if (!ex)
+ 			goto cleanup;
+@@ -6185,11 +6189,13 @@ int ext4_ext_replay_set_iblocks(struct i
+ 					ext4_ext_get_actual_len(ex));
+ 		ret = skip_hole(inode, &cur);
+ 		if (ret < 0)
+-			break;
++			goto cleanup;
+ 
+ 		path2 = ext4_find_extent(inode, cur, path2, 0);
+-		if (IS_ERR(path2))
+-			break;
++		if (IS_ERR(path2)) {
++			ret = PTR_ERR(path2);
++			goto cleanup;
++		}
+ 
+ 		for (i = 0; i <= max(path->p_depth, path2->p_depth); i++) {
+ 			cmp1 = cmp2 = 0;
+@@ -6210,7 +6216,7 @@ out:
+ cleanup:
+ 	ext4_free_ext_path(path);
+ 	ext4_free_ext_path(path2);
+-	return 0;
++	return ret;
+ }
+ 
+ int ext4_ext_clear_bb(struct inode *inode)
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -1621,8 +1621,11 @@ static int ext4_fc_replay_inode(struct s
+ 	 * crashing. This should be fixed but until then, we calculate
+ 	 * the number of blocks the inode.
+ 	 */
+-	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA))
+-		ext4_ext_replay_set_iblocks(inode);
++	if (!ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA)) {
++		ret = ext4_ext_replay_set_iblocks(inode);
 +		if (ret)
-+			goto err_out;
++			goto out_brelse;
 +	}
  
- skip_zeroout:
- 	ext4_lock_group(sb, group);
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -3748,7 +3748,8 @@ static int ext4_run_li_request(struct ex
- 	if (!ret) {
- 		start_time = ktime_get_ns();
- 		ret = ext4_init_inode_table(sb, group,
--					    elr->lr_timeout ? 0 : 1);
-+					    !elr->lr_timeout &&
-+					    test_opt(sb, BARRIER));
- 		trace_ext4_lazy_itable_init(sb, group);
- 		if (elr->lr_timeout == 0) {
- 			elr->lr_timeout = nsecs_to_jiffies((ktime_get_ns() - start_time) *
+ 	inode->i_generation = le32_to_cpu(ext4_raw_inode(&iloc)->i_generation);
+ 	ext4_reset_inode_seed(inode);
 
 
