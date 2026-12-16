@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433082;
-	b=MnQk6OGl0w6Ir5EnbI8CSBUio1w/aPPYwmAcvqigYL0fflxrw4psh7l7iB257QUzbeEg
-	 q+CJWd7SMcLHsIeVOyt0wxevEOedb0fnFirByeiv/WxgA2hXtUGxTtJrc/qc+ZiuWVHP3
-	 LXIfinLh7ROuBV5FBPvf5yX7diKq2VOPZjUryyHLgFTLIx4lEHHVTOTk0Xw8IMKOtIE2M
-	 wTZmlIWHStLmH3Lac6D7frQob0nT68sHgHsVoTJaRu6tz2gTjg/Xy8rqPNyqPl23SvECX
-	 nxsMpVSBMWfQJpaaniyQmA/4O+iKvcWKj/CgE22NOPVrvzGOVGRuK4qxOhMax06mPZg==
+	t=1797433085;
+	b=r9GhIJFeDb0iOfMim1+k2h/H6CwmLxq01XWgd+P6uGasQarK3/7zye8E7FOybCh+OVCJ
+	 tfAX8XIsyVQD2znEVjGHzATiVbjfkRhvvUmYPVl/3oA6n8OrgaABwlKBYZbtNQDdOCUPs
+	 iwLRycrQVpz/gS1cRl8GPPO+GiLh8zgHfY6ptmC2oHHQvdPSmTpj9v3qfRF4R/SkoB9qV
+	 rs9zT8bi6RnPJ7fWapmLbRenDWpxvBYfNlQqqP2DplDZReKNAmtpUPWpArklL63yHc8uE
+	 sH3PZ0ecM0gVOlpjUB7qciGdVK/XkEjx3E40uAW0f2R+CjC09Dtg6ydUNkfBXIBZp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VTUMDwUxb2Dz2tjnX8EC0AnJUhepa93ibXU8S0B6Op4=;
-	b=v+NVlVsY7QtsvaESyZXadpjbXFe9poG3vuargpzEjNV01yPyJx7nHMmOgPO8URIktqyW
-	 9O9uogzt07Mg0nWi84sBUu3IQywn8WW8Qnd6InaNXPbGjfs9b1nTLk7ouG0DB8MozW83W
-	 5TllgTAFv9Z0sshxbMSsOiqZDXAG23Pbsu09MHGjxIQ3CciywUTyeaDQiD4cj7dS3hdPL
-	 0f/sPM1O54mwV3aww/x/GI+hAlYjl6Q/DhT3MI3i8CaK5PFAh/88ttcoEuaaAxGF29txO
-	 QF8LeQPwTTP0iPuId0nokw8D9+Dp2qgRsuuKJap3oUz2eiptrwPlqJe1iPib2y+6kvA==
+	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
+	b=vZnD/lAz0AGKl0B0qe5+HiOHOPwYSY3gFE/rWK7AEvt42Pjac1PC5t4WTOPikfrqJ9CZ
+	 RNQID7OYkTVprnIAg9GQhMSIo3ke+JPTXZ0S36n3yhACRwe4AecAEDhGbzGdfvRq+w5kg
+	 9PPIHch31J6kGlMw31VWT42s0XhKvsezKZDmtBGLYvCHYIJSIE/kejL3jA54nHuas3jd2
+	 wr3h7dBaH0mzHebXFzEQ6gSdsw6vi6p7HDGiCV3+r3mLYPn+ePAnkcI23B/hgzann7Tn/
+	 94jiy9P3wRI/r5nt02c0zck7Ye+3V1LWz8T3UbXuwcThNfnYU87WzWgFFTNCQ2R562w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+w4k1OL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9223E606A32D;
-	Wed, 16 Dec 2026 14:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944B5606A333;
+	Wed, 16 Dec 2026 14:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+w4k1OL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C721F01565;
-	Wed, 16 Dec 2026 14:58:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46041F01565;
+	Wed, 16 Dec 2026 14:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433082;
-	bh=VTUMDwUxb2Dz2tjnX8EC0AnJUhepa93ibXU8S0B6Op4=;
+	s=korg; t=1797433085;
+	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B+w4k1OLux0FCDXsuFiraQ8J03qaNkkFbGqNu5YBuGBuEt6QGnlm6mlryY/wdNvLV
-	 x+3yOBogeSKXSX+eGwLSIEsrmnhAFJEh3wCBRroHnDphGEfKA9SqooX2Ibz++J3FuE
-	 kO/3BVkkB2XEcVdvcigLc2TFVhkwNf4ejWNBalXU=
+	b=Gkf2QR1L/dsVuoIeen7l7mlf8DXLeDmNVlnrd41xcP5htYblhOb5h9+tGwTClOwN+
+	 6B4tcC9pVc2abibQZCzdTFxcmOt3KuVDXwykx58k7TAZv0JhIxd+UkRJEfxD+ciWKJ
+	 MOwezsUld05JMQnL5ayQKwQ6csV9pzMS5o57MH0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0039/1124] scsi: ufs: ufs-sprd: Fix vdd-mphy regulator leak on probe failure and remove
-Date: Wed, 16 Dec 2026 15:36:20 +0100
-Message-ID: <20261216145343.672813529@linuxfoundation.org>
+Subject: [PATCH 7.3 0040/1124] s390/kdump: Write protect the crash kernel memory by its virtual address
+Date: Wed, 16 Dec 2026 15:36:21 +0100
+Message-ID: <20261216145343.695552663@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,55 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit 4be084ac36f95f95e21a1e39207e87326967a73d ]
+[ Upstream commit a07bc01bec2337151166442b15047b8861c4b23e ]
 
-ufs_sprd_n6_init() enables the vdd-mphy regulator, but nothing ever
-disables it again: the driver has no .exit callback and no other path calls
-regulator_disable(), so the power rail stays enabled after a failed probe
-as well as after driver removal.
+crash_protect_pages() passes crashk_res.start to set_memory_ro() and
+set_memory_rw(). That is a physical address. Since the identity mapping
+may start above zero, it is not the address of the crash kernel memory
+in the kernel page tables.
 
-The UFS core calls the vops .exit callback from ufshcd_hba_exit(), which
-runs on probe failure and on remove, so an .exit hook is the natural place
-to release the supply.  All other vendor drivers in drivers/ufs/host/
-already provide one.
+With CONFIG_RANDOMIZE_IDENTITY_BASE the page table walk finds no mapping
+at that address and fails. The error is ignored, and the crash kernel
+memory stays writable after "kexec -p" loads it.
 
-Fixes: df7320bac37e ("scsi: ufs: ufs-unisoc: Add support for Unisoc UFS host controller")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261110065457.1280-1-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Use the identity mapping address of the crash kernel memory.
+
+Fixes: c98d2ecae08f ("s390/mm: Uncouple physical vs virtual address spaces")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-sprd.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/s390/kernel/machine_kexec.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-index a5e8c591beadd..3c29caef4a7c7 100644
---- a/drivers/ufs/host/ufs-sprd.c
-+++ b/drivers/ufs/host/ufs-sprd.c
-@@ -266,6 +266,13 @@ static int ufs_sprd_n6_init(struct ufs_hba *hba)
- 	return 0;
+diff --git a/arch/s390/kernel/machine_kexec.c b/arch/s390/kernel/machine_kexec.c
+index baeb3dcfc1c8b..20ea3018462fa 100644
+--- a/arch/s390/kernel/machine_kexec.c
++++ b/arch/s390/kernel/machine_kexec.c
+@@ -151,15 +151,16 @@ void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
+ 
+ static void crash_protect_pages(int protect)
+ {
+-	unsigned long size;
++	unsigned long addr, size;
+ 
+ 	if (!crashk_res.end)
+ 		return;
++	addr = (unsigned long)__va(crashk_res.start);
+ 	size = resource_size(&crashk_res);
+ 	if (protect)
+-		set_memory_ro(crashk_res.start, size >> PAGE_SHIFT);
++		set_memory_ro(addr, size >> PAGE_SHIFT);
+ 	else
+-		set_memory_rw(crashk_res.start, size >> PAGE_SHIFT);
++		set_memory_rw(addr, size >> PAGE_SHIFT);
  }
  
-+static void ufs_sprd_n6_exit(struct ufs_hba *hba)
-+{
-+	struct ufs_sprd_priv *priv = ufs_sprd_get_priv_data(hba);
-+
-+	regulator_disable(priv->vregi[SPRD_UFS_VDD_MPHY].vreg);
-+}
-+
- static int ufs_sprd_n6_phy_init(struct ufs_hba *hba)
- {
- 	int ret = 0;
-@@ -394,6 +401,7 @@ static struct ufs_sprd_priv n6_ufs = {
- 	.ufs_hba_sprd_vops = {
- 		.name = "sprd,ums9620-ufs",
- 		.init = ufs_sprd_n6_init,
-+		.exit = ufs_sprd_n6_exit,
- 		.hce_enable_notify = sprd_ufs_n6_hce_enable_notify,
- 		.pwr_change_notify = sprd_ufs_pwr_change_notify,
- 		.hibern8_notify = sprd_ufs_n6_h8_notify,
+ void arch_kexec_protect_crashkres(void)
 -- 
 2.53.0
 
