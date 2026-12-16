@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442729;
-	b=A/R+Mq9MxPdQhTNMSna2bbeh5OlZWH7mwFlXWtPx70yFez8SrmJSaqZlWx4/hd3kJ3d4
-	 js5RMJhu5Mbrd582WTKGJFM53ElB2N7VJMjiCLnj+toQWyEzlXP2O8vvGE7ppPrQ92x8R
-	 n53THeMwrj0BOfo4VlIkkI0WLYuaQKB2ZSlH9X1+FHbqkpXjMZaknLskvY/TS1RRMRkzH
-	 RexJ3hmchKDJWciwq9gE90tSYxtd27pf/TjKWV1z1Bh4n80CaVADl8SHgOa4E45hSDc7C
-	 jb6qXS2JL/g1DFzmxKOaAcal6q4WYMW8yTREXMugKnTg6wSAFCX2u+lm3QTFMqhSh3w==
+	t=1797442732;
+	b=WwRM8l6B3eHgQpA7oxYqD5R+QWw8jMP3X54rqLkBSSNdFJ4qIk3FodkSrtaZic/DCdsO
+	 EpNybKIXFQCDjXt8hORDo1ClmGxqyGMZ3zr4MxvpWaQQ3bz/nlY/PqpvTofEXUCXZ2oX1
+	 L9aha0+3gUSBv9oql1yi/L4iBs3qQn+YOeXgKEk7T527O6J3z7AEvaHhP5MOF7tvAyGHR
+	 VywHHFoJ4+eZ8dBvLhFLXoyLWLXTi/2YWAVcaTq3wwIhvzjbpmw29oF1hHuXPXwoaCDAr
+	 3NVesZjQ9rYNm+2TAqWPMXt555RJ+LBjbHfl2zo6zwktnDuaiKUe88uS76TzxQmZCRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N/fWNdUBEEbTp9jvwzF6IlmFscvPtjqWEDgOJbmQkxM=;
-	b=ZubGbzL4HReNs6IYUz58m9w6OH8zlfaKGiiI0P/XcS7kh/bUUXShr8YMEhUrsYaVopdw
-	 gqe6SaDLd/lZngPGFAD1AiTn1cF0sqe3CRky9FuNGzJjtgm37PCBlu2vOb0A1GsYGGITY
-	 mhS1Xnussz29CQnr3eKHwYb8GjjwLvf6tFK/YFPo/T5Vg0oRruNnBToGMSvVhur3ZLHTH
-	 pbrUmFoSBPIlyxB80XW5szGVVmU2SiOi3dBbEfsjwP4qIZDRHFlu7CG4RaG7bv5S4+WMM
-	 917cIwlwXu6/vK52BV/sgWozv7Xw3Os1fkWoEqNLH/KY1jYjDcnMaFH8VdNb9qYH8gA==
+	bh=qwE/IPXRMYfA6b2rceq37teuqz46W6bfxg5pGsQBGfA=;
+	b=gGkLbZHcwdh837YFbaaDXKc2+AY8QPrhj41tFAGLxpo0GO+8I2TaoBx7EOY5F1BpIc3N
+	 CTU5khciN5/i7rnAuFIgkUBPIYMXf4EXvPJqFxAR2N5fMp0ssIixw5j0u42OoFDEiQ1zo
+	 IFpiN7vj8p1UCSgGCYmBR+rDfITNSUaEvfPiQal1mOKrfiwHF/86R1JP5zACfEE8UQRGR
+	 oBQZQIZF5BRHUPYyg3EHP7g9Sl52YJ+3+lrtkt6nRLBaF3WPSEAmrvDA4NB/18bC1/omC
+	 LstIEvM/vY/aZRC+N1NfJh/vapDjZJRjtYgRXmUUmlkr2t/eu33Km/rhwAjrvxQYwEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g68cEL0C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Je1ngXfw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9759A606A320;
-	Wed, 16 Dec 2026 17:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F27C606A327;
+	Wed, 16 Dec 2026 17:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g68cEL0C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE4B1F00936;
-	Wed, 16 Dec 2026 17:38:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Je1ngXfw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF8B1F01562;
+	Wed, 16 Dec 2026 17:38:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442729;
-	bh=N/fWNdUBEEbTp9jvwzF6IlmFscvPtjqWEDgOJbmQkxM=;
+	s=korg; t=1797442732;
+	bh=qwE/IPXRMYfA6b2rceq37teuqz46W6bfxg5pGsQBGfA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g68cEL0CFrxsFEs0/lGTRML53tgoZr8X93FmrYxf42BHhJKeUhumtHtCS1xE8AZ2N
-	 Yp+K2P7W8fdQZjznz1vmkDoY/ZLKIAVrcmPuJmPKoFz/oz7MW1KTzaCbapY2K83mh+
-	 djjajkZESs6R4hldHPPRefY1t4OK1wsINBgofdMk=
+	b=Je1ngXfwREctacxUSRM4aLYY1NU9OsIDobbx+eCOnJy9aktPODMeP5wbRvkr8dFhq
+	 g9lJLBlpEsroTepGfQPb1mxBjFCctYOZuXNW0+V/vCNRmyf2Ulsx1XmRrtt9GRI4ld
+	 44/o3vrP+6eccWPJUTpA6AulnBi181Nn4EUHeQmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Antoine Tenart <atenart@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 140/631] tipc: check the monitor record length before reading it
-Date: Wed, 16 Dec 2026 15:45:16 +0100
-Message-ID: <20261216145257.852930803@linuxfoundation.org>
+Subject: [PATCH 6.6 141/631] tracing/probes: Fix race between probe execution and event file removal
+Date: Wed, 16 Dec 2026 15:45:17 +0100
+Message-ID: <20261216145257.880371090@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,82 +70,138 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Antoine Tenart <atenart@kernel.org>
 
-[ Upstream commit 8fe5b963ebd5b51df301f70ce2c686987df3af32 ]
+[ Upstream commit 3d72601e0d97ef248b589ca9cd01ca6571526b01 ]
 
-tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
-record before it checks that dlen covers the record header. A node
-whose monitor is not active sends its STATE messages without a record
-(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
-cluster below the monitoring threshold, so the receiver reads these
-fields past the end of every such message:
+A probe being executed can race with its unregistration happening on a
+different CPU and lead to a UaF, which can trigger KASAN or crash the
+kernel.
 
-  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_link_proto_rcv (net/tipc/link.c:2301)
-   tipc_link_rcv (net/tipc/link.c:1773)
-   tipc_rcv (net/tipc/node.c:2174)
-   tipc_udp_recv (net/tipc/udp_media.c:389)
-   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
-  Uninit was created at:
-   __alloc_skb (net/core/skbuff.c:716)
-   tipc_msg_create (net/tipc/msg.c:104)
-   tipc_link_build_proto_msg (net/tipc/link.c:1857)
-   tipc_link_proto_rcv (net/tipc/link.c:2311)
+  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
+  Read of size 8 at addr ffff888173328390 by task hammer/1619
+  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
+  Call Trace:
+   kretprobe_trace_func+0x68d/0x7e0
+   kretprobe_dispatcher+0x128/0x220
+   kretprobe_rethook_handler+0x10f/0x1d0
+   rethook_trampoline_handler+0x181/0x510
+   arch_rethook_trampoline_callback+0xcd/0x160
+   arch_rethook_trampoline+0x2c/0x60
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-Read the fields only after the dlen check.
+The race is the following:
 
-Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/179636224074.1014632.10566081812466493344@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+          CPU 0                             CPU 1
+
+  kretprobe_dispatcher
+    kretprobe_trace_func
+      file = link->file
+                              disable_trace_kprobe
+                               trace_probe_remove_file
+                                 // Frees link after an RCU grace period.
+                                 kvfree_rcu_mightsleep(link)
+                              unregister_trace_kprobe
+                                unregister_kprobe_event
+                                  probe_remove_event_call
+                                    event_remove
+                                      remove_event_from_tracers
+                                        // Frees link->file.
+                                        event_file_put
+      // UaF.
+      file->...
+
+Looking back at history, disable_trace_kprobe used to have the following
+snippet:
+
+  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
+   * to ensure disabled (all running handlers are finished).
+   * This is not only for kfree(), but also the caller,
+   * trace_remove_event_call() supposes it for releasing
+   * event_call related objects, which will be accessed in
+   * the kprobe_trace_func/kretprobe_trace_func.
+   */
+   synchronize_rcu();
+   kfree(link);
+
+It made clear synchronize_rcu was not only there for link users, but
+also related objects. The comment was lost during refactoring in
+b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
+trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
+
+Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
+synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
+freeing the link but the side effect of protecting related objects was
+lost, leading to the UaF described here.
+
+We do not want to put back the synchronize_rcu call as it has a
+noticeable impact when removing probes. Instead, defer the freeing of
+the link after an RCU grace period.
+
+The other snippet of the commit mentioned in the Fixes tag was fixed in commit
+fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
+
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
+Link: https://patch.msgid.link/20261202162333.168965-1-atenart@kernel.org
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Antoine Tenart <atenart@kernel.org>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/monitor.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ kernel/trace/trace_probe.c | 11 ++++++++++-
+ kernel/trace/trace_probe.h |  1 +
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
-index 76606813c3052..8d627534525c5 100644
---- a/net/tipc/monitor.c
-+++ b/net/tipc/monitor.c
-@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
- 		  struct tipc_mon_state *state, int bearer_id)
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index 4b48b203133d3..1dcde990f557c 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -2138,6 +2138,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
+ 		return -ENOMEM;
+ 
+ 	link->file = file;
++	event_file_get(file);
+ 	INIT_LIST_HEAD(&link->list);
+ 	list_add_tail_rcu(&link->list, &tp->event->files);
+ 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+@@ -2157,6 +2158,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
+ 	return NULL;
+ }
+ 
++static void free_link_rcu(struct rcu_head *rcu)
++{
++	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
++
++	event_file_put(link->file);
++	kvfree(link);
++}
++
+ int trace_probe_remove_file(struct trace_probe *tp,
+ 			    struct trace_event_file *file)
  {
- 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
-+	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
- 	struct tipc_mon_domain *arrv_dom = data;
- 	struct tipc_mon_domain dom_bef;
-+	bool probing = state->probing;
-+	int i, applied_bef, new_dlen;
- 	struct tipc_mon_domain *dom;
- 	struct tipc_peer *peer;
--	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
--	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
--	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
--	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
--	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
--	bool probing = state->probing;
--	int i, applied_bef;
+@@ -2167,7 +2176,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+ 		return -ENOENT;
  
- 	state->probing = false;
+ 	list_del_rcu(&link->list);
+-	kvfree_rcu_mightsleep(link);
++	call_rcu(&link->rcu, free_link_rcu);
  
- 	/* Sanity check received domain record */
--	if (new_member_cnt > MAX_MON_DOMAIN)
--		return;
- 	if (dlen < dom_rec_len(arrv_dom, 0))
- 		return;
-+	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
-+	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
-+	new_gen = mon_le16_to_cpu(arrv_dom->gen);
-+	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
-+	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
-+	if (new_member_cnt > MAX_MON_DOMAIN)
-+		return;
- 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
- 		return;
- 	if (dlen < new_dlen || arrv_dlen != new_dlen)
+ 	if (list_empty(&tp->event->files))
+ 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
+diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
+index 735eb665055a0..0a7a223f194c9 100644
+--- a/kernel/trace/trace_probe.h
++++ b/kernel/trace/trace_probe.h
+@@ -269,6 +269,7 @@ struct trace_probe {
+ struct event_file_link {
+ 	struct trace_event_file		*file;
+ 	struct list_head		list;
++	struct rcu_head			rcu;
+ };
+ 
+ static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
 -- 
 2.53.0
 
