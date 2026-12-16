@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441121;
-	b=4PlvvcXMgZk8AWDOqKVC2dgIwV8pTH0Yl+VGKAzRwKdMmwjEt4VQStjG0kwu56WO4SKB
-	 9a/LgA79AWeH9W2W1oYMr47J6kcMBO98DIysOUZthJ23hmkhUQCuAsD5jv74KhiazUxHj
-	 2VNaA0BbZ63P5yFrtTxUHw5seqIZUoRbLivyJTef/RJZC5zXwdJxCZUbKmdleFSjpflwj
-	 uVNANqUUd4DkNh0VzRl63BpSqoEM19Xwlw4B5VNM22lVC8jWzTodb0C1IWOP5kpdjPzL2
-	 dI9aN5rqta3UQTlabdWy4424gySKdrSGaWsyuyoEsrA2IEw77dbOc3wNHLxCCzpvMGA==
+	t=1797441124;
+	b=PXkwPyeoqahcqFvK099tVpoZA/IMxyGqZxJ89akpNESo5vWCh4nM7ewwThQUcHduNgIL
+	 G70iwdU8xJNtoTOFDGPXm2G85/kQClpjIi27tcLDpblmRovy4nDSISX2KukUN27ED192/
+	 X0UQ46q+9UpREG+WWGG471PY5FIooNJQ4sry0Ue2vSEzQCyjNS5mvOWlzjppAARQzlEdg
+	 rrwpnVlm3jT2BgUidmRQgJjE/XpQVkWqlfBgYsWepGU55XIca1XsXqv1O7eIjwZXMJGmA
+	 Ns/beovECXpKiWgX3sREhgmcpOb86OmouNR+WVPnfOlgBDI+LgH1sAwEswUTJFITUOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441124;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tZwK/tuG3wqR6nyisNFAmpAlY1rlACbNWNGACzameF4=;
-	b=KLJuiOTft3xmTwR+2woMAZWZzTexHcYKGoSByPcqiJPBkZcG/CPqZbRHH+OKgIS7Ii+Z
-	 u49fEaf2YKrDQ06IrTOP2Kbvnwfs96PAmPg7habJ+zgJHTZtTyXWj/LWRCJyOa5qv29GU
-	 OvKCuQDJlWeU7DBOkEbxe5AhZAxM2dZCvxMTLUd9lO5uweKdd08fTkrGq9oxyzvsdPndu
-	 fqfNPibH7pdm+MjJzq8HZ169rL54G2xJFeijQPjCad7fMk+tjP/XlDwSS8Ygc0Qlp1Gkw
-	 b4Q+GZthwy3NEUHjQD7ELNb6mnPCcVNrL4pEGfRN4onFyR/B0HrAoY0Yn4fQF+Iwt6Q==
+	bh=zVmDoSC7QVyul5EjMth/vEa5ZII7mQMmTFrv7lWDyS0=;
+	b=n5eJCUiwMw3EXvE+DrFn3XYcqPpBZpNIR8Fq3o2p0hQCK2eIMAr+myN5T4XaoMrQnoM5
+	 eIbblMfdzc2d1p4drpeRiuL1VTdtMWiBvlQ/U2Q00Zb8mMWPyqB4yFwNSO90wgSwhStlc
+	 9hGFeVMp4I5ix7ve/RiYLlgCKbhs2M42xLY1kbyV5/JldbqtDcRAwC+zEVc+WJGPUJq6q
+	 Q7XE3xLaPuZOEIOCAWMIxIqhfLK7Z9HEF+uDcHX/nbsutJizatcK9WFzuXIDZEe5LtDci
+	 YS1QjJPmBq20gHnO2D/N800WTXpsk86w/MB+TgJMF5UVjpyVBzNwipgZ2/LnrT83K6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=POGapQYy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HOOYi+4W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D08606A31D;
-	Wed, 16 Dec 2026 17:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3851A606A31D;
+	Wed, 16 Dec 2026 17:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=POGapQYy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD79E1F01562;
-	Wed, 16 Dec 2026 17:12:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HOOYi+4W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89D481F01568;
+	Wed, 16 Dec 2026 17:12:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441121;
-	bh=tZwK/tuG3wqR6nyisNFAmpAlY1rlACbNWNGACzameF4=;
+	s=korg; t=1797441124;
+	bh=zVmDoSC7QVyul5EjMth/vEa5ZII7mQMmTFrv7lWDyS0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=POGapQYy5D6B23gTINsBGFkZYgvAK79UNpiO4K99Locm//nlyk3DeN430uwC31cjn
-	 dkFGIyuT9MdG3yImBVF+zGL1LOQPdzwv3C0xg4NtHsNZj8FCKooVJw6kBsrJZTxh/j
-	 LjBEb18cSrKc0cL4ParGaLI6TiszW9ohu+2hEXiY=
+	b=HOOYi+4W6MsWVFqe+mEv0s8vVm2RnYTXfZrgaFW5NLbkeXvgps9D/pZTBN25rTlVa
+	 EZ1pmGRudX2e0PnoLnqLQQZk5DUscOjQk/b+32iYgrwbbX4hkA53SqIxMRov5uSxBu
+	 iZ5aO+90YNrb09jNUnbSW4wGGxjvGvEabRazPdvA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 312/747] virtiofs: zero the reply region of the argument buffer
-Date: Wed, 16 Dec 2026 15:46:22 +0100
-Message-ID: <20261216145314.362437954@linuxfoundation.org>
+Subject: [PATCH 6.12 313/747] tracing: Restrict perf filters that read kernel strings
+Date: Wed, 16 Dec 2026 15:46:23 +0100
+Message-ID: <20261216145314.390529255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,77 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 0d2eb896e634c5c843600780164a9fc0f0cedf72 ]
+[ Upstream commit 9eb7e9068b26120b201e4b10237a5bbe5b95d855 ]
 
-copy_args_to_argbuf() allocates one buffer for the fixed in- and out-args
-and fills only the in-arg part.  The remainder is handed to the server as
-a device-writable buffer, and the server is under no obligation to write
-it: the used length it reports is its own claim and
-virtio_fs_verify_response() has nothing to cross-check it against.
+A task-bound, counting-only syscall tracepoint can be opened without
+permission to read raw kernel tracepoint data. Setting exclude_kernel
+does not prevent its filter from running: perf_syscall_enter() submits
+the saved user-mode registers.
 
-A reply that declares its full length without filling the buffer makes
-copy_args_from_argbuf() copy the uninitialized remainder to the caller,
-so a server that fails partway through writing a reply returns stale heap
-contents from e.g. fuse_statfs() or fuse_getxattr() instead of an error.
+Pointer-string filters use FILTER_PRED_FN_PCHAR by default, which reads
+through strncpy_from_kernel_nofault(). For sys_enter_openat, for example,
+the filename field comes directly from a syscall argument. An
+unprivileged caller can pass a kernel address, install a filter such as
+'filename ~ "Linux version*"', and use the event count to test the
+contents of kernel memory, even with perf_event_paranoid=2.
 
-Commit 5364d081125a ("virtiofs: validate fixed-output response length")
-covers the case where the declared length is short.  Zero the reply
-region so that the remaining case yields zeroes rather than whatever the
-allocator last held.  Only that region is zeroed; the in-arg part is
-overwritten by the copy below and the buffer can be as large as
-XATTR_SIZE_MAX.
+Check the compiled filter before installing it and require the same
+kernel and raw-tracepoint permissions as access to raw kernel tracepoint
+data for FILTER_PRED_FN_PCHAR. Inspect every predicate so that other
+events, operators, and boolean expressions cannot bypass the check.
+Return the permission error through the existing cleanup path before
+publishing the filter.
 
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-f0d6d4a3-f5df-4f72-ab09-802e5aab49a6
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Keep user-pointer (.ustring) and record-local predicates available under
+the existing policy. This leaves tracefs filtering and authorized kernel
+string filtering unchanged.
+
+Link: https://patch.msgid.link/20261006224005.49636-1-kylebot@openai.com
+Fixes: 5967bd5c4239 ("tracing: Let filter_assign_type() detect FILTER_PTR_STRING")
+Assisted-by: Codex:gpt-6-astra
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ kernel/trace/trace_events_filter.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d85a28c516af3..721d2488322cd 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -699,15 +699,16 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 	unsigned int offset = 0;
- 	unsigned int num_in;
- 	unsigned int num_out;
--	unsigned int len;
-+	unsigned int in_len;
-+	unsigned int out_len;
- 	unsigned int i;
- 
- 	num_in = args->in_numargs - args->in_pages;
- 	num_out = args->out_numargs - args->out_pages;
--	len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args) +
--	      fuse_len_args(num_out, args->out_args);
-+	in_len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args);
-+	out_len = fuse_len_args(num_out, args->out_args);
- 
--	req->argbuf = kmalloc(len, gfp);
-+	req->argbuf = kmalloc(in_len + out_len, gfp);
- 	if (!req->argbuf)
- 		return -ENOMEM;
- 
-@@ -718,6 +719,14 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 		offset += args->in_args[i].size;
- 	}
- 
-+	/*
-+	 * The server is not required to fill the reply region and the length
-+	 * it reports in the used ring cannot confirm that it did.  Zero the
-+	 * region so that an unwritten reply yields zeroes rather than stale
-+	 * heap contents.
-+	 */
-+	memset(req->argbuf + in_len, 0, out_len);
-+
- 	return 0;
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index e7cdef7ce8a67..b549783225870 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -2652,6 +2652,28 @@ static int ftrace_function_set_filter(struct perf_event *event,
  }
+ #endif /* CONFIG_FUNCTION_TRACER */
  
++static int ftrace_profile_filter_perm(struct event_filter *filter)
++{
++	struct prog_entry *prog = rcu_dereference_protected(filter->prog,
++						lockdep_is_held(&event_mutex));
++	int i, err;
++
++	for (i = 0; prog[i].pred; i++) {
++		if (prog[i].pred->fn_num != FILTER_PRED_FN_PCHAR)
++			continue;
++
++		/*
++		 * Even a counting filter can reveal kernel string data.
++		 * Require the same access as raw kernel tracepoints.
++		 */
++		err = perf_allow_kernel();
++		if (err)
++			return err;
++		return perf_allow_tracepoint();
++	}
++	return 0;
++}
++
+ int ftrace_profile_set_filter(struct perf_event *event, int event_id,
+ 			      char *filter_str)
+ {
+@@ -2675,6 +2697,10 @@ int ftrace_profile_set_filter(struct perf_event *event, int event_id,
+ 	if (err)
+ 		goto free_filter;
+ 
++	err = ftrace_profile_filter_perm(filter);
++	if (err)
++		goto free_filter;
++
+ 	if (ftrace_event_is_function(call))
+ 		err = ftrace_function_set_filter(event, filter);
+ 	else
 -- 
 2.53.0
 
