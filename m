@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437892;
-	b=nN5JRGkjit4UVcVsHY3u6vqcuMx+D5EeUbN8CIllDgrkhUT+BaIeoSnq1fLeIxFDGpAX
-	 w51Gw4XAAwcSWtJbY/cTQrLskpVZpDXChuPnZosfXkcMwHNeap4PEVnOdnPv38x4tjxuL
-	 vSjEngn6AoxmmMDSU88fz0bzuKWqCJpvByyjupKftAF8HBCFtaBaLfaj4FkV8isKTNTl7
-	 TBShHromXzgxALFsktjcuRagDQM26ir0KE7vyqp1HKcUIi5YR4xnwyXfYYvydE8cZ+ZLk
-	 1sz6NT5FLSSG8A3/aMtlAnHsgEF6u0SMT+19UjTVIPPCM1I7iCw7EdmEgYNfaxyMnWQ==
+	t=1797437895;
+	b=taEtwTTwaY/1OY6PddQLuR6G25MiSGA9Ze0eKRyGDo4hzqQit3ZIBNYjNiNzAg/v30QH
+	 KATKBkYrne5iwh8eJsYz2qYVwiu9R+PAU3mPoyV7kE54G7umKTKmL2XLhjvoJMLKJhxJr
+	 FnCqVXcAec23KCDqln09IS7n7uOQ9Ha4RvE6p5adnS8/TaZTjf7geDNM6/ZGYckdwikJt
+	 H+IJUtvwZbdkoklxcLImkKcCz8YxMllaBYnXBCF6lCqA1bnxr3MN/+AVka0PciRfkl/vO
+	 WWIA13KpgqZnVrb90sqnd2oDROQlEC2Vf3bFETSyJCjGIb7EgVUC9dOQfMguazNRxrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RdpbS6jyaptALMHskGlHZlAGO0tbwqzHHvViRiQNliY=;
-	b=0O1OD/AUzVg8Gn2GqhvUSsfOk4Nj8CSzzG+NikDTx07ESVB8nwtcJtG+y5REdtb64BuV
-	 ouqr2BeksYPaZUgOsC+nt8Q1JML2AwhzDR7qLxcO9cODjhi531OHBXooFTx9HPzUfCnGD
-	 zDeilmjvY3yz9Aj1uLicadDtlvBblX0C9mXXZSnOu4ZIxkF4VjqGnSD8ejkCL19OVOqYx
-	 Y8/twKRTBQiHHr3Jhs5c9lM6hgS6Vec1zegX7qtTYdwBmTrnRLs3BX596evVm8yN8AMR4
-	 MsQBXIllLS5YigSZ29a7dIacbB2z7Dn0gBLbKcHOvFgrspPDLYa4uh+Q+uqbKKHP8Lw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZQVK+TcoccE0XeIDPTCZLG7l8m2Ip1d8jlZLANBCqqo=;
+	b=zhFh5DRAVJVvs0zq2pXXlYRsVXbc1u3PgirqQpctlP/aqlcXLgMBy1yoIjHKY3srfxAF
+	 jm54WhGn86NgtMWmqpFA8OCSxD3hi3fxbpawLol0kmB552+5DncfvvlZTVhRcUwsk00/2
+	 q5Bxwiu63wMyZgNmBTrEhFipWbkXRqkmJdmF+zS7BSUG9OCK2b1KkkFd7CpleELegMo51
+	 QjUjIyCUkTmn/kHZyxIG9XyLEYpun99m3mdCFKNVXFygjz+hOYGJVr8fS+d7jzKW5ltVa
+	 5VK0sv3WZIugJb6IHpRbGnn58+asYOK5WWmS0RQN2Fgzw3mw11TlZrKYDto/P3tmsCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a8s+CJgP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o8HYN5pA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6ED606A32E;
-	Wed, 16 Dec 2026 16:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE20C606A327;
+	Wed, 16 Dec 2026 16:18:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a8s+CJgP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 157501F01562;
-	Wed, 16 Dec 2026 16:18:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o8HYN5pA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA531F01570;
+	Wed, 16 Dec 2026 16:18:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437892;
-	bh=RdpbS6jyaptALMHskGlHZlAGO0tbwqzHHvViRiQNliY=;
+	s=korg; t=1797437895;
+	bh=ZQVK+TcoccE0XeIDPTCZLG7l8m2Ip1d8jlZLANBCqqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a8s+CJgPBgQ2WJR+MP7vm3DAH+UJRvkj+hZ2YA3yAiFCqNg3R2UL3xUhdLF7BkNnM
-	 EMzeDl4u/y4N5/uDyORvLEnsDUJ7W/JsxapwI7kFny50fd3AFXMwh8QH8F00nwZ09v
-	 /Z6O9/ec1frTu8XqETtBAao4uch0AxwXX5+NDzkY=
+	b=o8HYN5pAWlBusIKPLZcBGoZ+/WRq4I9kLwZBh4PyHPJlODRZy29vj3AvQQQe88jR3
+	 cOCAlC8HKsCWpBau7ovHpTCKBdqazDlyAF384iTUqSCv0j13ap93vL22yNXIRS+3S3
+	 jz3EybMMNLcXOhO0rsZgHr/PzZwsISMK1y8csJes=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ido Schimmel <idosch@nvidia.com>,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Pengpeng Hou <hppiscas@163.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>,
+	=?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 099/986] ip_gre: clear the optional GRE fields in ipgre_header()
-Date: Wed, 16 Dec 2026 15:39:18 +0100
-Message-ID: <20261216145332.010721061@linuxfoundation.org>
+Subject: [PATCH 6.18 142/986] drm/stm: select REGMAP_MMIO
+Date: Wed, 16 Dec 2026 15:40:01 +0100
+Message-ID: <20261216145332.982937219@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,48 +63,51 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Pengpeng Hou <hppiscas@163.com>
 
-[ Upstream commit 480e4c7108fbb9f6487ccaf7d3ca1b7cbfbb3224 ]
+[ Upstream commit 35501a67cc2390291ecff8f0e5cfbbd9010720a8 ]
 
-ipgre_header() pushes the outer IPv4 header and t->hlen bytes of GRE
-header, but fills in only the IPv4 header and the base GRE header. When
-the tunnel sends a checksum, a key or a sequence number, those fields
-keep whatever was in the skb's headroom, and a packet socket bound to
-the device copies them to user space.
+ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+DRM_STM does not select REGMAP_MMIO. The driver can therefore be
+enabled without the required register-transport implementation and
+fail to build.
 
-Clear the whole header before filling it in.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/f47cbe20b0581760174e281f0b457d2cd8f57337.1795755931.git.kyuwoncho18@gmail.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Link: https://patch.msgid.link/20261130130601.79220-1-hppiscas@163.com
+Signed-off-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/ip_gre.c | 1 +
+ drivers/gpu/drm/stm/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
-index 7df1ada13c2a1..d600d7c44ff51 100644
---- a/net/ipv4/ip_gre.c
-+++ b/net/ipv4/ip_gre.c
-@@ -906,6 +906,7 @@ static int ipgre_header(struct sk_buff *skb, struct net_device *dev,
- 		return -needed;
+diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
+index 635be0ac00afa..25afa6a96046d 100644
+--- a/drivers/gpu/drm/stm/Kconfig
++++ b/drivers/gpu/drm/stm/Kconfig
+@@ -9,6 +9,7 @@ config DRM_STM
+ 	select DRM_PANEL_BRIDGE
+ 	select VIDEOMODE_HELPERS
+ 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
++	select REGMAP_MMIO
  
- 	iph = skb_push(skb, needed);
-+	memset(iph, 0, needed);
- 	greh = (struct gre_base_hdr *)(iph+1);
- 	greh->flags = gre_tnl_flags_to_gre_flags(t->parms.o_flags);
- 	greh->protocol = htons(type);
+ 	help
+ 	  Enable support for the on-chip display controller on
 -- 
 2.53.0
 
