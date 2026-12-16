@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436543;
-	b=ltblwmwld+G+sS7GJOU66hGv8AFzAGyA3fpk0HVCHyuptdHLj42ytnW4H+wpYH0cPdnW
-	 HVRSgb1E0KaN5/I7qKJJDdnbfOrLz3FtbAtqfubmnWGcq5VYzaRoIed2I4aRwQtArkKn3
-	 r2Wp+Wncnh6tFcvwSeNCLfkyPF9y4++SQ0A/A+0rV6Can7cBBNGXDMXOTOZImgE8c6Smk
-	 r6fQ7JUKNH/JX32+0c9/7UAM5ba4L+Ttegfir6xR0Uo8bmkaG1JvN3xmFgTHBtrROTQx0
-	 uBaUJFrhQ5Xdl1x96Lfq8qYYLGbC3VYWH85uRBj+jP/TeM+XucsGy91fd5kA2pr7yww==
+	t=1797436545;
+	b=1IBizuGHo/625zCQZ5kRBLGizVDthaFs+uhwaVV74+gcM3PbErWWwwCEMz24IwR19tBa
+	 //yrQVIP6V2pPqPOSWpWaAB27KGNDH4GVc/VGIRXS0qwfqNtTQDEeD/nP3+xVCHJjzqWo
+	 7nIyfQ/Hc+t7Z6T9DY2vIOmYJaVpjRlDQafznuIyVfA3QdV5y43Y2KcFSxGuzWjqq69j1
+	 1cDHkOJCL6mnbYrls8vk/MZKcFaBVd2cBa1lnEcxFv0lzdd2MfWAGdn3hdkgY5YHjscqL
+	 jLF10yzL5d5rUYaXRYn4hlp1WkzUyAarKvGkaJmMUaMK7vajt/K54q0G+uNi4bCT8QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436545;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3IXKKB5pnV+XPGyHmgp3yqM35lGMkhM8VSmC980ZTks=;
-	b=23eeKbIcCZ6uyJVY5tX6lvNPwQhW/aKTOtiZ8L8mFuGHZHKWUunO1lCIqi84ZNMKlk0f
-	 XCqd5Ku6PoI7620IsQxYaIWLdpy8w1Ez+87v1I4+FtESVmhQ4w/bIIGQPTAG4Ic5pfzzu
-	 GE+ChSCj7qOk5lsn/Yc3K0T6bmF4ZIQPoXxFhgmK6ycX3aS5B2AIqZGhblpiNodUc/WfZ
-	 cO87VRCf8VC/lqL/koHb0rIg6kYsY0X60ckitwo2kJtDe1kIakrOj+h2qHxdvdZ50fa5t
-	 Jg1miCVVEZ7W9HEtLlEy31TZI3zZb/aKVSyaI4PTX4S4aMO8wLJgcVp74jgaXtfEWGg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=vzmQgNmqGUubc8r7oPXuX7Ey7VMCDD2zMn/xvKyO2X4=;
+	b=In/jZA/2n/BGCQw0QKUC2vJKRUha44r2Y2koo0VvtmVwCjzievu+CrEazjldkENaDLiV
+	 qqVeo2VyGXo+JC0ySnqV6JcWZW0kpl9ldDy6y4wpWIOkOCRh8iM1wYPE6yzRA2CMwjGy3
+	 RuSVAU9qkiCXZO0IeKU44K/phpOoPgTrbCdIiifPMrguA/RpR4xrbgoS1Qw3ykmv7IFWt
+	 1AsESVFWH9XAJlKep1VSu9Qnslw1Y1WXszJsKkx8HPmEYW0SUoaJgg845R9OUfpAyfd8m
+	 uiEjEfNV41ueSQnwnazbeesNhmz53Jjeb8OLtQjNyOiumx0vRmRBv9bB6gre14XTkgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuzC9cMJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vV0Tzcog;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BE9606A320;
-	Wed, 16 Dec 2026 15:55:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60A7606A31D;
+	Wed, 16 Dec 2026 15:55:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuzC9cMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDCE1F00936;
-	Wed, 16 Dec 2026 15:55:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vV0Tzcog
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14F671F00936;
+	Wed, 16 Dec 2026 15:55:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436542;
-	bh=3IXKKB5pnV+XPGyHmgp3yqM35lGMkhM8VSmC980ZTks=;
+	s=korg; t=1797436545;
+	bh=vzmQgNmqGUubc8r7oPXuX7Ey7VMCDD2zMn/xvKyO2X4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xuzC9cMJbxJhdKZrbs6rkF+0T2LwvMAeOUeDpTKH49e1t5R1uDQDpIOpRad14S00r
-	 ZhOq01pu4CKglGsbxGhS/Z7HGiEHwtsmhTnczh/isTtKfU1XFNlcU5tXK9IelTsAWR
-	 cGJXoP/1mLfXHlwLfJKVk3tEQAlTLYGnoZTc3rbE=
+	b=vV0TzcogOVoAQXoU3RqotIclyjOLosPCIO9KpLzeeLT9+KWofcKPvudX5+PBzFm7C
+	 tDPz2QsgohYeguC0T1y/vULpCyNRzuSgywyA2tNZB2cXx4vxQuSEKx8xZKPQCmKXfI
+	 iIqRbBTJUI+yjbub1s0nldg1QWinW255eC+tHpyk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1066/1124] smb: smbdirect: dont let concurrent teardowns move the status backwards
-Date: Wed, 16 Dec 2026 15:53:27 +0100
-Message-ID: <20261216145409.496985338@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	"Li, Chong(Alan)" <Chong.Li@amd.com>,
+	chong li <chongli2@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 1093/1124] drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
+Date: Wed, 16 Dec 2026 15:53:54 +0100
+Message-ID: <20261216145410.214128651@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,398 +64,432 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: Christian König <christian.koenig@amd.com>
 
-commit 571b54ba0fd217c5e14bb446fa54c7489362f88a upstream.
+[ Upstream commit 512bf5c2e57d4b4a139fdc3ab055e069630ac897 ]
 
-__smbdirect_socket_schedule_cleanup() and smbdirect_socket_cleanup_work()
-read and change sc->status without any lock, while they may run
-concurrently, e.g. a send or receive error racing with
-RDMA_CM_EVENT_DISCONNECTED:
+The vm->tlb_seq handling for per VMID based TLB invalidation was always
+rather fragile and relied on grabbing the dma_fence spinlock to make sure
+that callbacks executed in the right order. Otherwise it could happen that
+different callbacks raced with each other (e.g. callback 1 starting
+worker while callback 2 incremented the sequence which is read by
+worker).
 
-CPU0                              CPU1
-schedule_cleanup()
-  reads CONNECTED
-                                  schedule_cleanup()
-                                    status = DISCONNECTED
-                                  cleanup_work()
-                                    disable_work(disconnect_work)
-  status = ERROR
-  queue_work(disconnect_work) is a noop
+Alan now pointed out that even this doesn't work correctly because
+different PTDE/PTE updates might use different locks and their signaling
+is not necessarily in the same order and on the same GPU.
 
-The status went backwards and nobody moves it to
-SMBDIRECT_SOCKET_DISCONNECTING anymore, so smbdirect_socket_destroy()
-warns about it. If CPU0 overwrites the status before
-smbdirect_socket_cleanup_work() looks at it, rdma_disconnect() is
-called for an already disconnected cm_id.
+Ditch the whole approach and drop the callback, instead use a
+dma_fence_chain to track all PDE/PTE updates and just iterate over them
+to get the last completed one when asked. Also make sure that PDE updates
+use the same path as PTE updates for consistency.
 
-Change the status in __smbdirect_socket_schedule_cleanup() and
-smbdirect_socket_cleanup_work() in the same cleanup_lock section that
-sets first_error, like smbdirect_socket_set_status() checks first_error
-and changes the status under that lock. With separate sections, a
-second caller could still change the status before the caller that set
-first_error, which then forces its own status, as it was first. Keep
-the smp_wmb() between the two stores, for the readers without the lock.
-smbdirect_socket_destroy() also changes the status under cleanup_lock.
+This not only fixes rare GPU page faults in the kernel queues but also
+potentially issues with the user queues should a PDE update make a TLB
+invalidation necessary.
 
-As rdma_disconnect() may sleep, smbdirect_socket_cleanup_work() only
-decides under the lock if it's needed and calls it afterwards.
+v2: also handle the case where the chain head is already signaled as
+    pointed out by Alan.
+v3: keep stub fence and add NULL pointer check for CPU update
+v4: fix memory leak in amdgpu_vm_update_pdes and improve GC.
 
-Fixes: d85614860184 ("smb: smbdirect: introduce smbdirect_socket_schedule_cleanup[{_lvl,_status}]()")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6077
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Reported-by: Li, Chong(Alan) <Chong.Li@amd.com>
+Reviewed-by: chong li <chongli2@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-f94f1a82-7d57-4986-8f96-28f3bd02767d
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: Used existing eviction lock helpers with an explicit vm->evicting check in place of the missing critical section helpers. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/socket.c | 230 ++++++++++++++++++++++----------------
- fs/smb/smbdirect/socket.h |   4 +-
- 2 files changed, 135 insertions(+), 99 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c           |  180 ++++++++++++-----------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h           |   32 ----
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c       |    6 
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c      |    3 
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c |    2 
+ 5 files changed, 104 insertions(+), 119 deletions(-)
 
-diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
-index 551c0ce5dfda..2a21eeebe466 100644
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -268,6 +268,7 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- 					 enum smbdirect_socket_status *force_status)
- {
- 	struct smbdirect_socket *psc, *tsc;
-+	enum smbdirect_socket_status old_status;
- 	unsigned long flags;
- 	bool was_first = false;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -27,6 +27,7 @@
+  */
  
-@@ -296,7 +297,6 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- 		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
- 		disable_delayed_work(&sc->idle.timer_work);
- 	}
--	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ #include <linux/dma-fence-array.h>
++#include <linux/dma-fence-chain.h>
+ #include <linux/interval_tree_generic.h>
+ #include <linux/idr.h>
+ #include <linux/dma-buf.h>
+@@ -113,21 +114,6 @@ struct amdgpu_prt_cb {
+ };
  
- 	/*
- 	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
-@@ -306,53 +306,16 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- 	 */
- 	smp_wmb();
- 
--	if (was_first)
--		___smbdirect_log_generic(sc, func, line,
--			lvl,
--			SMBDIRECT_LOG_RDMA_EVENT,
--			"%s(%1pe%s%s) called from %s in line=%u status=%s\n",
--			macro_name,
--			SMBDIRECT_DEBUG_ERR_PTR(error),
--			force_status ? ", " : "",
--			force_status ? smbdirect_socket_status_string(*force_status) : "",
--			func, line,
--			smbdirect_socket_status_string(sc->status));
+ /**
+- * struct amdgpu_vm_tlb_seq_struct - Helper to increment the TLB flush sequence
+- */
+-struct amdgpu_vm_tlb_seq_struct {
+-	/**
+-	 * @vm: pointer to the amdgpu_vm structure to set the fence sequence on
+-	 */
+-	struct amdgpu_vm *vm;
 -
- 	/*
--	 * In case we were a listener we need to
--	 * disconnect all pending and ready sockets
--	 *
--	 * First we move ready sockets to pending again.
--	 *
--	 * Only a socket that was a listener (listen.backlog != -1) owns a
--	 * populated listen.ready/pending list.  Guarding on that also keeps
--	 * lockdep quiet: without it, the listener holds sc->listen.lock while
--	 * the loop recurses into each child psc, which takes psc->listen.lock.
--	 * Those are always different instances of the same lock class -- a
--	 * child never listens, so the nesting is strictly listener -> child
--	 * and cannot really deadlock -- but lockdep only sees the class and
--	 * reports "possible recursive locking".  A child has empty listen
--	 * lists and nothing to do here, so skipping it loses nothing, and a
--	 * pending child stays on its listener's list for the free path
--	 * (smbdirect_socket_destroy) to reap.
-+	 * The status is changed together with first_error under
-+	 * cleanup_lock, so concurrent callers and
-+	 * smbdirect_socket_cleanup_work() can't move it backwards,
-+	 * e.g. from SMBDIRECT_SOCKET_DISCONNECTED to
-+	 * SMBDIRECT_SOCKET_ERROR, and only the caller that set
-+	 * first_error decides the error status, later callers
-+	 * only move it forward.
- 	 */
--	if (sc->listen.backlog != -1) { /* was a listener */
--		/*
--		 * We don't move them to the orphaned list here,
--		 * each child does that itself at the end of its
--		 * smbdirect_socket_cleanup_work(), see
--		 * smbdirect_listen_orphan_socket(). Only that checks
--		 * accept.listener, which is still NULL for a child
--		 * that smbdirect_listen_connect_request() is still
--		 * setting up and will release itself on failure.
--		 */
--		spin_lock_irqsave(&sc->listen.lock, flags);
--		list_splice_init(&sc->listen.ready, &sc->listen.pending);
--		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
--			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
--		spin_unlock_irqrestore(&sc->listen.lock, flags);
--	}
+-	/**
+-	 * @cb: callback
+-	 */
+-	struct dma_fence_cb cb;
+-};
 -
-+	old_status = sc->status;
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
- 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
-@@ -399,6 +362,55 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+-/**
+  * amdgpu_vm_assert_locked - check if VM is correctly locked
+  * @vm: the VM which schould be tested
+  *
+@@ -997,6 +983,74 @@ uint64_t amdgpu_vm_map_gart(const dma_ad
+ }
  
- 	if (force_status && (was_first || *force_status > sc->status))
- 		sc->status = *force_status;
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ /**
++ * amdgpu_vm_tlb_seq - return tlb flush sequence number
++ * @vm: the amdgpu_vm structure to query
++ *
++ * Returns the tlb flush sequence number which indicates that the VM TLBs needs
++ * to be invalidated whenever the sequence number change.
++ */
++uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
++{
++	struct dma_fence *fence;
++	u64 tlb_seq = 0;
 +
-+	if (was_first)
-+		___smbdirect_log_generic(sc, func, line,
-+			lvl,
-+			SMBDIRECT_LOG_RDMA_EVENT,
-+			"%s(%1pe%s%s) called from %s in line=%u status=%s\n",
-+			macro_name,
-+			SMBDIRECT_DEBUG_ERR_PTR(error),
-+			force_status ? ", " : "",
-+			force_status ? smbdirect_socket_status_string(*force_status) : "",
-+			func, line,
-+			smbdirect_socket_status_string(old_status));
++	rcu_read_lock();
++	fence = dma_fence_get_rcu_safe(&vm->last_seq_flush);
++	rcu_read_unlock();
 +
-+	/*
-+	 * In case we were a listener we need to
-+	 * disconnect all pending and ready sockets
-+	 *
-+	 * First we move ready sockets to pending again.
-+	 *
-+	 * Only a socket that was a listener (listen.backlog != -1) owns a
-+	 * populated listen.ready/pending list.  Guarding on that also keeps
-+	 * lockdep quiet: without it, the listener holds sc->listen.lock while
-+	 * the loop recurses into each child psc, which takes psc->listen.lock.
-+	 * Those are always different instances of the same lock class -- a
-+	 * child never listens, so the nesting is strictly listener -> child
-+	 * and cannot really deadlock -- but lockdep only sees the class and
-+	 * reports "possible recursive locking".  A child has empty listen
-+	 * lists and nothing to do here, so skipping it loses nothing, and a
-+	 * pending child stays on its listener's list for the free path
-+	 * (smbdirect_socket_destroy) to reap.
++	if (dma_fence_is_signaled(dma_fence_chain_contained(fence))) {
++		tlb_seq = fence->seqno;
++		dma_fence_put(fence);
++	} else {
++		do {
++			tlb_seq = to_dma_fence_chain(fence)->prev_seqno;
++			fence = dma_fence_chain_walk(fence);
++		} while (fence);
++	}
++	return tlb_seq;
++}
++
++/**
++ * amdgpu_vm_tlb_flush - prepare TLB flush
++ *
++ * @params: parameters for update
++ * @chain: dma_fence_chain for the signaling callback
++ * @fence: input fence to sync TLB flush with
++ *
++ * Increments the tlb sequence to make sure that future CS execute a VM flush.
++ */
++static void
++amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
++		    struct dma_fence_chain *chain,
++		    struct dma_fence *fence)
++{
++	struct amdgpu_vm *vm = params->vm;
++	struct dma_fence *prev;
++
++	++vm->tlb_seq;
++	prev = rcu_dereference_protected(vm->last_seq_flush,
++					 lockdep_is_held(&vm->eviction_lock));
++	dma_fence_chain_init(chain, prev, dma_fence_get(fence), vm->tlb_seq);
++	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
++
++	/* Unlink chain nodes which have already signaled and drop initial ref */
++	dma_fence_put(dma_fence_chain_walk(&chain->base));
++
++	/* Prepare a TLB flush fence to be attached to PTs */
++	/* The check for need_tlb_fence should be dropped once we
++	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
 +	 */
-+	if (sc->listen.backlog != -1) { /* was a listener */
-+		/*
-+		 * We don't move them to the orphaned list here,
-+		 * each child does that itself at the end of its
-+		 * smbdirect_socket_cleanup_work(), see
-+		 * smbdirect_listen_orphan_socket().
-+		 * smbdirect_listen_connect_request() sets
-+		 * accept.listener before it adds a child to the
-+		 * pending list, so a child whose setup fails is
-+		 * orphaned the same way.
-+		 */
-+		spin_lock_irqsave(&sc->listen.lock, flags);
-+		list_splice_init(&sc->listen.ready, &sc->listen.pending);
-+		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
-+			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
-+		spin_unlock_irqrestore(&sc->listen.lock, flags);
++	if (!params->unlocked && vm->need_tlb_fence) {
++		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
++					   &vm->last_tlb_inv);
++
++		/* Makes sure no PD/PT is freed before the flush */
++		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
++				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
++	}
++}
++
++/**
+  * amdgpu_vm_update_pdes - make sure that all directories are valid
+  *
+  * @adev: amdgpu_device pointer
+@@ -1013,6 +1067,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_
+ {
+ 	struct amdgpu_vm_update_params params;
+ 	struct amdgpu_vm_bo_base *entry, *tmp;
++	struct dma_fence_chain *chain;
+ 	bool flush_tlb_needed = false;
+ 	int r, idx;
+ 
+@@ -1024,11 +1079,23 @@ int amdgpu_vm_update_pdes(struct amdgpu_
+ 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
+ 		return -ENODEV;
+ 
++	chain = dma_fence_chain_alloc();
++	if (!chain) {
++		r = -ENOMEM;
++		goto error_dev_exit;
++	}
++
+ 	memset(&params, 0, sizeof(params));
+ 	params.adev = adev;
+ 	params.vm = vm;
+ 	params.immediate = immediate;
+ 
++	amdgpu_vm_eviction_lock(vm);
++	if (vm->evicting) {
++		r = -EBUSY;
++		goto error;
++	}
++
+ 	r = vm->update_funcs->prepare(&params, NULL,
+ 				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
+ 	if (r)
+@@ -1047,75 +1114,25 @@ int amdgpu_vm_update_pdes(struct amdgpu_
+ 	if (r)
+ 		goto error;
+ 
+-	if (flush_tlb_needed)
+-		atomic64_inc(&vm->tlb_seq);
++	if (flush_tlb_needed) {
++		amdgpu_vm_tlb_flush(&params, chain, vm->last_update);
++		chain = NULL;
 +	}
  
- 	/*
- 	 * Wake up all waiters in all wait queues
-@@ -457,6 +469,8 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
- 	struct smbdirect_socket *psc, *tsc;
-+	enum smbdirect_socket_status old_status;
-+	bool disconnect = false;
- 	bool was_first = false;
- 	unsigned long flags;
+ 	list_for_each_entry_safe(entry, tmp, &vm->kernel.needs_update,
+ 				 vm_status)
+ 		amdgpu_vm_bo_idle(entry);
  
-@@ -488,49 +502,16 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
- 		disable_delayed_work(&sc->idle.timer_work);
+ error:
++	dma_fence_chain_free(chain);
++	amdgpu_vm_eviction_unlock(vm);
++
++error_dev_exit:
+ 	drm_dev_exit(idx);
+ 	return r;
+ }
+ 
+ /**
+- * amdgpu_vm_tlb_seq_cb - make sure to increment tlb sequence
+- * @fence: unused
+- * @cb: the callback structure
+- *
+- * Increments the tlb sequence to make sure that future CS execute a VM flush.
+- */
+-static void amdgpu_vm_tlb_seq_cb(struct dma_fence *fence,
+-				 struct dma_fence_cb *cb)
+-{
+-	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
+-
+-	tlb_cb = container_of(cb, typeof(*tlb_cb), cb);
+-	atomic64_inc(&tlb_cb->vm->tlb_seq);
+-	kfree(tlb_cb);
+-}
+-
+-/**
+- * amdgpu_vm_tlb_flush - prepare TLB flush
+- *
+- * @params: parameters for update
+- * @fence: input fence to sync TLB flush with
+- * @tlb_cb: the callback structure
+- *
+- * Increments the tlb sequence to make sure that future CS execute a VM flush.
+- */
+-static void
+-amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+-		    struct dma_fence *fence,
+-		    struct amdgpu_vm_tlb_seq_struct *tlb_cb)
+-{
+-	struct amdgpu_vm *vm = params->vm;
+-
+-	tlb_cb->vm = vm;
+-	if (fence && !dma_fence_add_callback(fence, &tlb_cb->cb,
+-					     amdgpu_vm_tlb_seq_cb)) {
+-		dma_fence_put(vm->last_seq_flush);
+-		vm->last_seq_flush = dma_fence_get(fence);
+-	} else {
+-		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
+-	}
+-
+-	/* Prepare a TLB flush fence to be attached to PTs */
+-	/* The check for need_tlb_fence should be dropped once we
+-	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
+-	 */
+-	if (!params->unlocked && vm->need_tlb_fence) {
+-		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
+-					   &vm->last_tlb_inv);
+-
+-		/* Makes sure no PD/PT is freed before the flush */
+-		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
+-				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
+-	}
+-}
+-
+-/**
+  * amdgpu_vm_update_range - update a range in the vm page table
+  *
+  * @adev: amdgpu_device pointer to use for commands
+@@ -1147,16 +1164,16 @@ int amdgpu_vm_update_range(struct amdgpu
+ 			   struct ttm_resource *res, dma_addr_t *pages_addr,
+ 			   struct dma_fence **fence)
+ {
+-	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
+ 	struct amdgpu_vm_update_params params;
+ 	struct amdgpu_res_cursor cursor;
++	struct dma_fence_chain *chain;
+ 	int r, idx;
+ 
+ 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
+ 		return -ENODEV;
+ 
+-	tlb_cb = kmalloc_obj(*tlb_cb);
+-	if (!tlb_cb) {
++	chain = dma_fence_chain_alloc();
++	if (!chain) {
+ 		drm_dev_exit(idx);
+ 		return -ENOMEM;
  	}
--	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+@@ -1260,14 +1277,14 @@ int amdgpu_vm_update_range(struct amdgpu
+ 		goto error_free;
  
- 	/*
- 	 * Like in __smbdirect_socket_schedule_cleanup(),
- 	 * first_error needs to be seen before the status
--	 * changes below.
-+	 * changes below and the status is changed together
-+	 * with first_error under cleanup_lock.
- 	 */
- 	smp_wmb();
+ 	if (params.needs_flush) {
+-		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
+-		tlb_cb = NULL;
++		amdgpu_vm_tlb_flush(&params, chain, *fence);
++		chain = NULL;
+ 	}
  
--	if (was_first)
--		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
--			"%s called with first_error==0\n",
--			smbdirect_socket_status_string(sc->status));
+ 	amdgpu_vm_pt_free_list(adev, &params);
+ 
+ error_free:
+-	kfree(tlb_cb);
++	dma_fence_chain_free(chain);
+ 	amdgpu_vm_eviction_unlock(vm);
+ 	drm_dev_exit(idx);
+ 	return r;
+@@ -2789,7 +2806,6 @@ void amdgpu_vm_fini(struct amdgpu_device
+ 	struct amdgpu_bo_va_mapping *mapping, *tmp;
+ 	bool prt_fini_needed = !!adev->gmc.gmc_funcs->set_prt;
+ 	struct amdgpu_bo *root;
+-	unsigned long flags;
+ 	int i;
+ 
+ 	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
+@@ -2798,10 +2814,6 @@ void amdgpu_vm_fini(struct amdgpu_device
+ 	amdgpu_bo_reserve(root, true);
+ 	dma_fence_wait(vm->last_unlocked, false);
+ 	dma_fence_put(vm->last_unlocked);
+-	dma_fence_wait(vm->last_seq_flush, false);
+-	/* Make sure that all fence callbacks have completed */
+-	dma_fence_lock_irqsave(vm->last_seq_flush, flags);
+-	dma_fence_unlock_irqrestore(vm->last_seq_flush, flags);
+ 	dma_fence_put(vm->last_seq_flush);
+ 	dma_fence_put(vm->last_tlb_inv);
+ 
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -402,8 +402,8 @@ struct amdgpu_vm {
+ 	struct drm_sched_entity	delayed;
+ 
+ 	/* Last TLB seq/fence */
+-	atomic64_t		tlb_seq;
+-	struct dma_fence	*last_seq_flush;
++	u64			tlb_seq;
++	struct dma_fence __rcu	*last_seq_flush;
+ 	atomic64_t		kfd_last_flushed_seq;
+ 	uint64_t		tlb_fence_context;
+ 	struct dma_fence	*last_tlb_inv;
+@@ -625,33 +625,6 @@ int amdgpu_vm_pt_map_tables(struct amdgp
+ 
+ bool amdgpu_vm_is_bo_always_valid(struct amdgpu_vm *vm, struct amdgpu_bo *bo);
+ 
+-/**
+- * amdgpu_vm_tlb_seq - return tlb flush sequence number
+- * @vm: the amdgpu_vm structure to query
+- *
+- * Returns the tlb flush sequence number which indicates that the VM TLBs needs
+- * to be invalidated whenever the sequence number change.
+- */
+-static inline uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
+-{
+-	unsigned long flags;
+-	spinlock_t *lock;
 -
 -	/*
--	 * In case we were a listener we need to
--	 * disconnect all pending and ready sockets
--	 *
--	 * First we move ready sockets to pending again.
--	 *
--	 * Guarded on listen.backlog != -1 for the same reason as in
--	 * __smbdirect_socket_schedule_cleanup(): only a listener owns a
--	 * populated listen list, and skipping the block for a child avoids
--	 * nesting psc->listen.lock under a listener's listen.lock (different
--	 * instances of one class -- harmless, but lockdep cannot tell).
+-	 * Workaround to stop racing between the fence signaling and handling
+-	 * the cb. The lock is static after initially setting it up, just make
+-	 * sure that the dma_fence structure isn't freed up.
 -	 */
--	if (sc->listen.backlog != -1) { /* was a listener */
--		/*
--		 * We don't move them to the orphaned list here,
--		 * each child does that itself at the end of its
--		 * smbdirect_socket_cleanup_work(), see
--		 * smbdirect_listen_orphan_socket(). Only that checks
--		 * accept.listener, which is still NULL for a child
--		 * that smbdirect_listen_connect_request() is still
--		 * setting up and will release itself on failure.
--		 */
--		spin_lock_irqsave(&sc->listen.lock, flags);
--		list_splice_init(&sc->listen.ready, &sc->listen.pending);
--		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
--			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
--		spin_unlock_irqrestore(&sc->listen.lock, flags);
--	}
+-	rcu_read_lock();
+-	lock = dma_fence_spinlock(vm->last_seq_flush);
+-	rcu_read_unlock();
 -
-+	old_status = sc->status;
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
- 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
-@@ -538,20 +519,7 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 	case SMBDIRECT_SOCKET_CONNECTED:
- 	case SMBDIRECT_SOCKET_ERROR:
- 		sc->status = SMBDIRECT_SOCKET_DISCONNECTING;
--		/*
--		 * Make sure we hold the callback lock
--		 * im order to coordinate with the
--		 * rdma_event handlers, typically
--		 * smbdirect_connection_rdma_event_handler(),
--		 * and smbdirect_socket_destroy().
--		 *
--		 * So that the order of ib_drain_qp()
--		 * and rdma_disconnect() is controlled
--		 * by the mutex.
--		 */
--		rdma_lock_handler(sc->rdma.cm_id);
--		rdma_disconnect(sc->rdma.cm_id);
--		rdma_unlock_handler(sc->rdma.cm_id);
-+		disconnect = true;
- 		break;
+-	spin_lock_irqsave(lock, flags);
+-	spin_unlock_irqrestore(lock, flags);
+-
+-	return atomic64_read(&vm->tlb_seq);
+-}
+-
+ /*
+  * vm eviction_lock can be taken in MMU notifiers. Make sure no reclaim-FS
+  * happens while holding this lock anywhere to prevent deadlocks when
+@@ -683,6 +656,7 @@ void amdgpu_vm_update_fault_cache(struct
+ 				  uint64_t addr,
+ 				  uint32_t status,
+ 				  unsigned int vmhub);
++uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm);
+ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
+ 				struct amdgpu_vm *vm,
+ 				struct dma_fence *dep,
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+@@ -121,8 +121,10 @@ static int amdgpu_vm_cpu_commit(struct a
+ {
+ 	struct amdgpu_device *adev = p->adev;
  
- 	case SMBDIRECT_SOCKET_CREATED:
-@@ -577,6 +545,68 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 	case SMBDIRECT_SOCKET_DESTROYED:
- 		break;
- 	}
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+
-+	if (was_first)
-+		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
-+			"%s called with first_error==0\n",
-+			smbdirect_socket_status_string(old_status));
-+
-+	/*
-+	 * In case we were a listener we need to
-+	 * disconnect all pending and ready sockets
-+	 *
-+	 * First we move ready sockets to pending again.
-+	 *
-+	 * Guarded on listen.backlog != -1 for the same reason as in
-+	 * __smbdirect_socket_schedule_cleanup(): only a listener owns a
-+	 * populated listen list, and skipping the block for a child avoids
-+	 * nesting psc->listen.lock under a listener's listen.lock (different
-+	 * instances of one class -- harmless, but lockdep cannot tell).
-+	 */
-+	if (sc->listen.backlog != -1) { /* was a listener */
-+		/*
-+		 * We don't move them to the orphaned list here,
-+		 * each child does that itself at the end of its
-+		 * smbdirect_socket_cleanup_work(), see
-+		 * smbdirect_listen_orphan_socket().
-+		 * smbdirect_listen_connect_request() sets
-+		 * accept.listener before it adds a child to the
-+		 * pending list, so a child whose setup fails is
-+		 * orphaned the same way.
-+		 */
-+		spin_lock_irqsave(&sc->listen.lock, flags);
-+		list_splice_init(&sc->listen.ready, &sc->listen.pending);
-+		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
-+			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
-+		spin_unlock_irqrestore(&sc->listen.lock, flags);
-+	}
-+
-+	if (disconnect) {
-+		/*
-+		 * Make sure we hold the callback lock
-+		 * im order to coordinate with the
-+		 * rdma_event handlers, typically
-+		 * smbdirect_connection_rdma_event_handler(),
-+		 * and smbdirect_socket_destroy().
-+		 *
-+		 * So that the order of ib_drain_qp()
-+		 * and rdma_disconnect() is controlled
-+		 * by the mutex.
-+		 */
-+		rdma_lock_handler(sc->rdma.cm_id);
-+		/*
-+		 * The rdma_event handlers run under the handler
-+		 * lock and may have moved the status forward to
-+		 * SMBDIRECT_SOCKET_DISCONNECTED after we dropped
-+		 * cleanup_lock, on RDMA_CM_EVENT_DISCONNECTED or
-+		 * RDMA_CM_EVENT_DEVICE_REMOVAL, then
-+		 * rdma_disconnect() is not needed anymore.
-+		 */
-+		if (READ_ONCE(sc->status) == SMBDIRECT_SOCKET_DISCONNECTING)
-+			rdma_disconnect(sc->rdma.cm_id);
-+		rdma_unlock_handler(sc->rdma.cm_id);
+-	if (p->needs_flush)
+-		atomic64_inc(&p->vm->tlb_seq);
++	if (fence) {
++		dma_fence_put(*fence);
++		*fence = dma_fence_get_stub();
 +	}
  
- 	/*
- 	 * Wake up all waiters in all wait queues
-@@ -605,6 +635,7 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
- 	struct smbdirect_recv_io *recv_tmp;
- 	LIST_HEAD(all_list);
- 	LIST_HEAD(pending_list);
-+	bool changed;
- 	unsigned long flags;
+ 	mb();
+ 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+@@ -116,9 +116,6 @@ static int amdgpu_vm_sdma_commit(struct
+ 	WARN_ON(ib->length_dw == 0);
+ 	amdgpu_ring_pad_ib(ring, ib);
  
- 	smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
-@@ -687,10 +718,13 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
- 	 * will be a noop when calling smbdirect_socket_schedule_cleanup*
- 	 * ib_drain_qp() also won't be called.
- 	 */
--	if (sc->status < SMBDIRECT_SOCKET_DISCONNECTED) {
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	changed = sc->status < SMBDIRECT_SOCKET_DISCONNECTED;
-+	if (changed)
- 		sc->status = SMBDIRECT_SOCKET_DISCONNECTED;
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+	if (changed)
- 		smbdirect_socket_wake_up_all(sc);
--	}
+-	if (p->needs_flush)
+-		atomic64_inc(&p->vm->tlb_seq);
+-
+ 	WARN_ON(ib->length_dw > p->num_dw_left);
+ 	f = amdgpu_job_submit(p->job);
  
- 	/*
- 	 * An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
-diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
-index 285c90a2e36f..9203b8d404e3 100644
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -115,7 +115,9 @@ struct smbdirect_socket {
- 	 * still 0. INIT_[DELAYED_]WORK() resets the disable count,
- 	 * so without the lock an activation could undo a disable of
- 	 * a concurrent teardown. All other writers of first_error
--	 * also hold cleanup_lock.
-+	 * also hold cleanup_lock. The teardown also changes the status
-+	 * in the same cleanup_lock section that sets first_error, so
-+	 * concurrent teardowns can't move it backwards.
- 	 */
- 	spinlock_t cleanup_lock;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+@@ -112,7 +112,7 @@ void amdgpu_vm_tlb_fence_create(struct a
+ 	spin_lock_init(&f->lock);
  
--- 
-2.56.1
-
+ 	dma_fence_init64(&f->base, &amdgpu_tlb_fence_ops, &f->lock,
+-			 vm->tlb_fence_context, atomic64_read(&vm->tlb_seq));
++			 vm->tlb_fence_context, vm->tlb_seq);
+ 
+ 	/* TODO: We probably need a separate wq here */
+ 	dma_fence_get(&f->base);
 
 
