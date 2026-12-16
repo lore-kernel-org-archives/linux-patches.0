@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445322;
-	b=bvkLIMG4nXQGfpshjBJ8FILJ8CNEAjPxZHEJb0asqdjmbS0sY4CRjpzBSeXqVP5UL/Ch
-	 5fyHIvvA3ZWktr+a9fnduqhS6bnxaIKBoaRSdDSxOdQwELhWEyn+BsgYgL0NPCULS9JU7
-	 od4shApNccvHsWLBpzlFrsK42J7bEKKiUa0mWkJPPYtiZNFkveVkFjWmqK7ibs78ypxI0
-	 Cy/QoVu+AvJBlHADePjUpktTMvA/WUVgKE1O866uOLQdOoWqT6hlNPG8MK9lqnLkb8zV7
-	 BOnDr7PeOUVKK26vbnj6UqsKRU9XqqhP3CbjFsPnRp9UHhQ3GsvvD4kK8OexVXFYJUQ==
+	t=1797445324;
+	b=apJinN70XcSCkAJ8aqFAttBzSxdQuZVk/3PnUXOGIr5qanuUFqMzQp9QKBIwvdNldmES
+	 S5VznAwlkZs3npl4sFusmGiP2xP68xYjI4y4U5ukR4h15FODCJzQ7BD/UjPOphqULGPxJ
+	 4BzKN6TSum085HW2UlEWfcw5c3zAAzE52IBHlKoqxzVqWAGKQV7p4BQDGFEzFel408rXi
+	 ip+t9ZnujvKxOKWWZVGZnQnrIg2hHLggrx0SAhSZBBx4IxjWK3X3nAqmoIi0x2catPkCB
+	 V0jwLDUBztCC4YIRAlEvRsvHF0K1fUNoW9L9O7ANNruRNaYfXkedvDV/sGVNJYiRIIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6fBA8IOJ7p9wFKI+iVVPvy5vJq+tmO1AWE3YVIqcnWM=;
-	b=pfXXNsuKXvaGgx84W1g2JcjKZqZgVJxXC0671HJ9q7ubqY7YMXkiuu3DDBVqXZ2yr87R
-	 wT/Ho/9u8n1+ZVqNUhwU9Mntk+y0PiplNJuZUkV2fm1KgcqNHz+4P5iriT9zgsifhOg49
-	 6aHeH8EmHSnmMVfakIsTHPLAhnYq8XbM6A3ApD2NJ+BZr92tHC6/l6tRNMrZyFmaGIdeo
-	 li2kVCFSHLUs6GObgFKdZkan96cg7CDzd0mYKSkNT9f0GA345/WINwaZ9hybQJZVtwMe6
-	 AZ8sWBgZM8IZQjqVWh+7V8GR5q0tViucHw8S0vHq75qPWI9s7EXVvxPv9SLibYPPwsQ==
+	bh=AV4vk935Ls8R8IMmtEA+gKBYd9l/WCttIrENXduTLdw=;
+	b=iw6RU6xMu+jy8bYRl4pC8uO3XEwA3ROyc6FjaxE64ZXajl5lJqrIUOFysm2RQKteS9XH
+	 722E4pzii4evORgqOTTU4Q6cUaZk43iwWAXXy54jK6F3h3DsZYxZyHsSCQGg9tUr8I/tJ
+	 gMWEcB74+KIY5Y3LvH0bPiMRERvTEXXwmFwjphcKAJ3Y9QaaTvBt3C97UcVDoOJXZjoiF
+	 /JZXpUKhfZOIoiaVs+d/qJDPw/4AYqBhLO+GMPqmkTJV4HWVnoAzq8UvQaldOSqrvmGAk
+	 /zxV6H4iebUybBtaucCCRxGmBfzeHrH6uiw00/+PRaZguTP/qAq3kL1RESC8p7sVRbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzPBiU89;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR4avdHD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025ED606A31D;
-	Wed, 16 Dec 2026 18:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A0B606A31D;
+	Wed, 16 Dec 2026 18:22:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UzPBiU89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5706E1F00936;
-	Wed, 16 Dec 2026 18:22:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR4avdHD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EF51F00936;
+	Wed, 16 Dec 2026 18:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445321;
-	bh=6fBA8IOJ7p9wFKI+iVVPvy5vJq+tmO1AWE3YVIqcnWM=;
+	s=korg; t=1797445324;
+	bh=AV4vk935Ls8R8IMmtEA+gKBYd9l/WCttIrENXduTLdw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UzPBiU89NFCNdh3rO0j8KVDTab8KGUMd6xWQJ68fz5gNaGqTfY/zSY4mVWBTSKAtJ
-	 utB0vCyqgM7vIkS5h3us97O2do7F5dmQJFjnyoreqe16NvqJvpo7bZZZemRfIzeeoJ
-	 6Dgm0DZ8/q4fYpDEi4X8M6zSBIclCDl7cHi65i3A=
+	b=wR4avdHD5OKuVeey4N8UYy2bpP146SERFNro8dMCGpbNsK7lcR39zm0XYzoQYkNu1
+	 mHTrQNvEjIe+gNdfpFXoydZVHKpZdTCTXied1lQIntyLJB5a/X2NluZfXBMA1gw7Yt
+	 2/2viiyt6OVXMiIohiXGG9va+wZzePjQEcsE2GF8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Farrell <kaf@nwlink.com>,
-	stable <stable@kernel.org>,
-	Neill Kapron <nkapron@google.com>
-Subject: [PATCH 6.1 420/540] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
-Date: Wed, 16 Dec 2026 15:51:17 +0100
-Message-ID: <20261216145257.925504298@linuxfoundation.org>
+	stable@kernel.org,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.1 421/540] usb: gadget: ncm: validate the NDP chain before parsing
+Date: Wed, 16 Dec 2026 15:51:18 +0100
+Message-ID: <20261216145257.950648551@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,52 +67,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Farrell <kaf@nwlink.com>
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
 
-commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
+commit 46c53aa3b831135fdcb5893d0885b1bc43394c00 upstream.
 
-When p_hs_bint or c_hs_bint is 0, the driver selects the largest
-bInterval from 4 down to 1 for which the required bandwidth fits the
-maximum packet size. The original implementation intends to keep
-bInterval at 1 when required bandwidth exceeds the single-packet maximum,
-but the search loop instead decrements bInterval to 0 in that case.
+The (d)wNextNdpIndex fields form a linked chain supplied entirely by
+the USB host.  ncm_unwrap_ntb() follows this chain in a do-while loop
+without cycle detection, so a malicious host can force the gadget to
+repeatedly parse the same NDP and allocate datagram skbs until a
+GFP_ATOMIC allocation fails.  This causes avoidable memory pressure
+and allows a malicious host to deny service to the gadget receive path.
 
-A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
-reports it and substitutes a default:
+Example: a 64-byte NTB16 from the host with a single NDP whose
+wNextNdpIndex points back to its own offset:
 
-  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
+  Offset  0: NTH16  dwSignature     = "NCMH"
+                     wHeaderLength   = 12
+                     wBlockLength    = 64
+                     wNdpIndex       = 12        <- first NDP at byte 12
 
-Stop the search at bInterval=1. Maintain existing clamping of
-wMaxPacketSize and warning about possible data loss when the required
-bandwidth cannot be accommodated.
+  Offset 12: NDP16  dwSignature     = "NCM0"
+                     wLength         = 16
+                     wNextNdpIndex   = 12        <- points to itself
 
-Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
-Signed-off-by: Kyle Farrell <kaf@nwlink.com>
-Cc: stable <stable@kernel.org>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
+  Offset 20: DPE16[0]  wDatagramIndex  = 32
+                        wDatagramLength = 14
+
+  Offset 24: DPE16[1]  wDatagramIndex  = 0       <- terminator
+                        wDatagramLength = 0
+
+  Offset 32: 14-byte Ethernet frame (payload)
+
+The existing do-while loop reads this NDP, processes the datagram
+entry, reads wNextNdpIndex (12), and jumps back to the same NDP
+indefinitely.
+
+Fix this by prewalking the NDP chain using only bounded header reads
+before parsing any NDP.  NDP offsets must be four-byte aligned, so
+following more than block_len / 4 valid offsets proves that the chain
+contains a cycle.  This terminates cyclic chains without imposing an
+arbitrary limit on valid NTBs or allocating skbs before the chain is
+known to terminate.  The prewalk is safe for both NDP16 and NDP32.
+
+Fixes: 370af734dfaf ("usb: gadget: NCM: RX function support multiple NDPs")
+Cc: stable@kernel.org
+Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20260915110833.2721086-1-qwe.aldo@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_uac2.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/usb/gadget/function/f_ncm.c |   25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
---- a/drivers/usb/gadget/function/f_uac2.c
-+++ b/drivers/usb/gadget/function/f_uac2.c
-@@ -741,11 +741,11 @@ static int set_ep_max_packet_size_bint(s
- 			bint = opts_bint;
- 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
- 		} else {
--			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
--			for (bint = 4; bint > 0; --bint) {
-+			/* select the largest bInterval that fits, or 1 if none fit */
-+			for (bint = 4; ; --bint) {
- 				max_size_bw = get_max_bw_for_bint(
- 					uac2_opts, bint, 8000, is_playback);
--				if (max_size_bw <= max_size_ep)
-+				if (max_size_bw <= max_size_ep || bint == 1)
- 					break;
- 			}
- 		}
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1185,6 +1185,7 @@ static int ncm_unwrap_ntb(struct gether
+ 	unsigned	dg_len, dg_len2;
+ 	unsigned	ndp_len;
+ 	unsigned	block_len;
++	unsigned int	ndp_count, next_ndp_index;
+ 	struct sk_buff	*skb2;
+ 	int		ret = -EINVAL;
+ 	unsigned	ntb_max = le32_to_cpu(ntb_parameters.dwNtbOutMaxSize);
+@@ -1230,6 +1231,30 @@ parse_ntb:
+ 	}
+ 
+ 	ndp_index = get_ncm(&tmp, opts->ndp_index);
++	next_ndp_index = ndp_index;
++	ndp_count = 0;
++
++	/* Validate the NDP chain before allocating datagram skbs. */
++	while (next_ndp_index) {
++		if (next_ndp_index % 4 ||
++		    next_ndp_index < opts->nth_size ||
++		    next_ndp_index > block_len - opts->ndp_size) {
++			INFO(port->func.config->cdev, "Bad index: %#X\n",
++			     next_ndp_index);
++			goto err;
++		}
++
++		/* More aligned offsets than fit in the NTB imply a cycle. */
++		if (++ndp_count > block_len / 4) {
++			INFO(port->func.config->cdev, "NDP chain cycle\n");
++			goto err;
++		}
++
++		tmp = (__le16 *)(ntb_ptr + next_ndp_index);
++		tmp += 3; /* skip the signature and length */
++		tmp += opts->reserved1;
++		next_ndp_index = get_ncm(&tmp, opts->next_ndp_index);
++	}
+ 
+ 	/* Run through all the NDP's in the NTB */
+ 	do {
 
 
