@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435481;
-	b=QMITBnHiHEbNTjUCoC97TkO3BdBKDYEGqgVfbCNS3hwmrTpnMBkrzlaguBgmDGbcL8tw
-	 Wrk1FXRBtOU/0Npj9R3M2Pxa2BrXthb9fMYbW+ZMt+412iFjydG1XShhoGChepbuKVH/q
-	 c36d4GjyZMYzWMHRNlhe/VSg1YS3Jqo2w4QpNV7/zXWBhObxLm2Ag9hpatr/fGgXNAPHV
-	 iivvU7RAzjKU0+3t6ZwRAWlxPs+pZADyjOjbv++jzFYoOCJUrpv22v0EdRizvIOhX/D0P
-	 Y5P0CtgdgJj9oysx4aNc2uo8xO6MkLGfsqZCNY+hwFd30GFLAf+OQeFK3GtDFQoOnaQ==
+	t=1797435484;
+	b=J4toDlFK4lzNatJf/GRlwhvjmZDUgenUKlhfAPklIuJ9jSBFrwWem3+I6XJbYkAzXkxm
+	 OYi8aOM09/Q3yieL/eIYXD7LnDE6sxs6l4ziLsDGcH2nv7Y17LK6vRAk7tDSEaAEwv0V5
+	 gruIK0VSKbnTZ1qvaaguWwbIomGpJc4ivg7IwlPK9plm74Hldm8NwrXsmUo0uaMoWcYV5
+	 gNWoxU8pjZg2TuZlQr2CyvN235qIxqA8g3mY0POdY1nfZaq+pnTRSTT+opeIZicsXbuIJ
+	 djgqLuiWAI0CcsKfcbecy9QzqRPWPiSVCXlJsF258OP8iuNwpRsOJyTjtLgjAOCSybQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rZhmVVLHyooe6CNzdcAlyKg0KQFG7L9ZxTghpixMrb8=;
-	b=hi91Qi94Y7RVHgNEUlYVuQXArySXzK5i4PMVTYJndYuscVvuG1ahfl9qnuN+8y1F/gYU
-	 g/CShW/79l/AI+k5zFt/vHV2GBh/ehJzA1Pc6/j3clwTFacDV0XvAKBZS1DUVRKJDbziX
-	 nCgxjRWxvYK2tjc9ZV5VSoFovsj7wT75cLAfDZBS3tbj2JAei5a/onU+YBXy6hJfx1xu/
-	 MBwC0hJSQuP0x0MR/FbLwpcfBhkdpdzmMGy9dWYDqD0MY89Xc4AxkourS9PZsWP0HnrAz
-	 SkiUbFJZPfJMPSoL02Mvl4jQqKQKR1NibzWhkdVrs6MANsJZZ3s3sX7jVKQ71c1BD9g==
+	bh=ALcV8l7M37AF6n3LF8QgETLCayrrHiCid4M7+yEeBA0=;
+	b=G+rsuBWSfo6YaKwiKQz+fnMqqt8BBjYZMcFEsoMxWSBXaBm79ElNqQ9wfNrsgwW0kphW
+	 IAivUbt5q9AAGLP1OxMcWtXDQ7kNZXH0A55G9DV4KFCE9rYUboJ2F2+x1+qpSM8BVq67n
+	 nT4vigI36PRdiXPYgPpGQRgxWHlBT5Wf7PsvSkQ8hVPgAyt+HEkar3E3iIhAMJZqTCdyh
+	 6JfAOpzKhPpILOQs0AIqJLXOr2nX7mpN3oFCY4s1uiLxTyyQQIFbFOUe39taFnObEIVzg
+	 sJGYfmmIx/Zjun2jO+cmhiacFFlHq0dpUzeaLp5v01LVVu8rXPCAy60CZ/E3kwru0eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX0ajc3Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HHWM6/Oh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F2E606A320;
-	Wed, 16 Dec 2026 15:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38CA606A320;
+	Wed, 16 Dec 2026 15:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bX0ajc3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51F41F01562;
-	Wed, 16 Dec 2026 15:38:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHWM6/Oh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97A11F01566;
+	Wed, 16 Dec 2026 15:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435481;
-	bh=rZhmVVLHyooe6CNzdcAlyKg0KQFG7L9ZxTghpixMrb8=;
+	s=korg; t=1797435484;
+	bh=ALcV8l7M37AF6n3LF8QgETLCayrrHiCid4M7+yEeBA0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bX0ajc3Zo0gXMWSyhCYKUsDI2Vw1Tr+Qac4PAmUmsxFm7PQK7S2eX0cBrBPUE+hr3
-	 RyLB9Q9qfxITvNA2gCVErpS35n9x+UECHsJi5yhiif89QDWIh8cLLgPpHvECROjuJx
-	 V05FXLjHdnm+F6mT6tQndoqcFK/g8ILjeRixB+W0=
+	b=HHWM6/OhqX4l5LiFDbTvx0iGU7RJpwqC7ifvyb7JjtTSztUbpUoqjpLzrD/2ZdF6n
+	 Wu4Va/BC9YLE72l7PK3ie8zOJONwSyTS//VJDlDHvL426aDNcQFqkOu9Fb4Hpu8/0Z
+	 SSSGzkMqPpus2EhB4H7CwaJzrSInsenG6D+2ie8c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 7.3 0715/1124] usb: musb: dsps: free the VBUS interrupt before the child teardown
-Date: Wed, 16 Dec 2026 15:47:36 +0100
-Message-ID: <20261216145400.689768512@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Weibin Liu <liuwb@xiaopeng.com>,
+	Liu Chao <liuc63@xiaopeng.com>
+Subject: [PATCH 7.3 0716/1124] usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()
+Date: Wed, 16 Dec 2026 15:47:37 +0100
+Message-ID: <20261216145400.713732236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,53 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Liu Chao <liuc63@xiaopeng.com>
 
-commit 689f6a638d2e0dd977ac1fe0986a9399ba242504 upstream.
+commit 087ed08145e406535a6613aef5607ceef2ade518 upstream.
 
-dsps_remove() unregisters the musb child, which deletes
-musb->dev_timer and frees the structure, while the glue's VBUS
-interrupt is devm-managed and only freed after dsps_remove() returns.
-dsps_vbus_threaded_irq() re-arms the timer via dsps_mod_timer(), so
-a VBUS event in between re-arms dev_timer past its deletion and
-otg_timer() runs on freed memory.
+v4l2_fraction_to_interval() returns 0 when the caller passes
+numerator == 0 with a non-zero denominator.  If this zero value is
+stored in video->interval, the isoc path in uvc_video_prep_requests()
+computes:
 
-Free the VBUS interrupt first, which also waits for any in-flight
-handler, so nothing can re-arm the timer once the child teardown
-runs.
+    nreq = DIV_ROUND_UP(video->interval, interval_duration);  /* 0 */
+    req_size = DIV_ROUND_UP(video->imagesize + header_size, nreq);
 
-Found by static analysis.
+The second DIV_ROUND_UP divides by zero, crashing the kernel.
 
-Fixes: 369469a92393 ("usb: musb: Add support for optional VBUS irq to dsps glue layer")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-3-lui2012qwq@gmail.com
+Any local process that can open the UVC gadget's /dev/videoN and issue
+VIDIOC_S_PARM with timeperframe.numerator = 0 followed by
+VIDIOC_STREAMON triggers this immediately.
+
+Reject a zero interval in uvc_v4l2_s_parm() before it is stored.
+
+Cc: stable <stable@kernel.org>
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Link: https://patch.msgid.link/20260917103122.3045458-1-liuc63@xiaopeng.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_dsps.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/usb/gadget/function/uvc_v4l2.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/usb/musb/musb_dsps.c
-+++ b/drivers/usb/musb/musb_dsps.c
-@@ -917,6 +917,17 @@ static void dsps_remove(struct platform_
- {
- 	struct dsps_glue *glue = platform_get_drvdata(pdev);
+--- a/drivers/usb/gadget/function/uvc_v4l2.c
++++ b/drivers/usb/gadget/function/uvc_v4l2.c
+@@ -368,6 +368,11 @@ static int uvc_v4l2_s_parm(struct file *
+ 	video->interval = v4l2_fraction_to_interval(timeperframe.numerator,
+ 						    timeperframe.denominator);
  
-+	/*
-+	 * The VBUS interrupt handler re-arms musb->dev_timer via
-+	 * dsps_mod_timer(); the IRQ is devm-managed and would only be
-+	 * freed after this function returns, while the child teardown
-+	 * below deletes the timer and frees the musb structure.  Free
-+	 * the interrupt first so no VBUS event can re-arm the timer
-+	 * past that point.
-+	 */
-+	if (glue->vbus_irq)
-+		devm_free_irq(glue->dev, glue->vbus_irq, glue);
++	if (!video->interval) {
++		uvcg_dbg(&uvc->func, "Invalid zero interval, rejecting\n");
++		return -EINVAL;
++	}
 +
- 	platform_device_unregister(glue->musb);
- 
- 	pm_runtime_disable(&pdev->dev);
+ 	uvcg_dbg(&uvc->func, "Setting frame interval to %u/%u (%u)\n",
+ 		 timeperframe.numerator, timeperframe.denominator,
+ 		 video->interval);
 
 
