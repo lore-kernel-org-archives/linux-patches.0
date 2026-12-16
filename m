@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444326;
-	b=Ny26rl+X940tZg8qlLXmzFy++baDGnF0/zTnpqaUaYzrbO8Ym+9ubcUO/Ojn6ooASEf6
-	 +HrZAkRvRdtGm6azNgA8f+XWSsOH2LA8yrvej6dBomN8kaXm/Ni/lyydQbE3+l5j+dHI7
-	 k7vkaXUlc6BsNXzpxDA9UPNVRqDdLSuzhn/yyA9rf3J4NA/lhvi9VcuTLDTSxTw2OCVbj
-	 1Qsvc8JtmTNOdA3wkgTMXEq4TS9S2nOEDH3s9BNDgT09a9hbf9k1tIZ9J/mExkKEyIoMD
-	 UnOd4Gk2Sp6tSPm9xm5mxc1Oo5RjQakBQ7UhI5EB7k/B67LmmLLuHjB7wZxNghaO9qw==
+	t=1797444329;
+	b=0yENUkzllHjVFSekJ+JEzewwpICNtxY/tcr51gkiiOraBQ9G5YUVX+qMqMGYFlFT9r+5
+	 LEaCQCmh8pzJwc4p0vOyCT7ROzGfqs4z3S+cgUkLN685mTGa4zRaUjadp94Jztc0G1mZs
+	 UQfWktNvgQ7lo3SvqnkR94TliJ5adAEszcYDN3eb8At4YMPLgEIm/EmZA2IK+V5BT2mh+
+	 T+hAZgjJuT40GiKNZE/kmJPX+opy+uvBYvyGsHfYNLsZI42KjHrhV2jIMfn3MWh0rvBOO
+	 pDPYEf4tPGvCPzcEbVh4kwSlHml+EdvbOFr5I9bLZ77GNhksSt1gOa2TlWi+SGrPJYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444329;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sZenVBblKNlXHNNvtthRFx9Q+KVNoGC1yq1/rYlayNc=;
-	b=RAtPiqdTh8lKMRwFL7Kn4gvS5Z9lbuHAYnm5FQmeDkJnhzecFB+FFSXn1Yw6NJp0/U5k
-	 ZkpFFrEFRf6q2hznHRc9Brkd9lzGcQ6AhfUaw9gvRdifINk2CbKKF37E78ZnYLQa83UiB
-	 eM917ceQHpcUFOyAkUZCDPomrulQMHNxsEDpm361hm6QxqiR+kRtx5LTLbQXprkNM6NE0
-	 BCzcdc9jkhOvQYhqpRQg+Ux6iaZeaMd+xzXHLE5O1UEQhz6nelKMIzYgZOxQqTVTrzPil
-	 NQaULmQzL+4seLymbXkapiHCfVemI8M7ClNJtFoMQVbYdXNAZbp3fe/AG8NdQK6k/Vg==
+	bh=ch26vkGWiPMgF9etFXtVnoVEitQk/Mbqba8fpDUr648=;
+	b=oY1Y14PNgxokC3HR1PRtgtzC6oFlUSGocUaTtjoGqkB+j+veR7BR4WKfQGvFWXXf67U4
+	 gNc4EnE+lCMXT6KKWfPs7FHmUjmLcQEaOf9zrFVc+kx7NZdkK0UuB7j9N0IRQSYjsjkze
+	 L8EfNJ+my6r++tm1MlDEUeHdy+vfltgirpaWYBLQfaJCS9fGZeLhJ1JvLJfNzF88/IGtU
+	 icNEOrp7DhOTyplQaCaKAIvx9offhUVKuX8iG5jqKUgohe427SOXSMl8zBbKAsmiIQC8B
+	 b3bx1Kafv7THYLad3D4/VPqRbXZmmV09fRFokDnYx8wP8SWf1d/RCPNz1Q1PNtkjeTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvUwwiQr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBY9jnGc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5C4606A6A5;
-	Wed, 16 Dec 2026 18:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5183E606A6A8;
+	Wed, 16 Dec 2026 18:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvUwwiQr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFAE1F00936;
-	Wed, 16 Dec 2026 18:05:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RBY9jnGc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95A3E1F00936;
+	Wed, 16 Dec 2026 18:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444326;
-	bh=sZenVBblKNlXHNNvtthRFx9Q+KVNoGC1yq1/rYlayNc=;
+	s=korg; t=1797444329;
+	bh=ch26vkGWiPMgF9etFXtVnoVEitQk/Mbqba8fpDUr648=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hvUwwiQruR9+yuqtL8nt+jsTFKjpct6zs3YIF0NUae4082r/OkCXDyAf7h2IZXq1q
-	 w4y4q2lZUUgzFcWfzekmjpD+x6GeXaSsd+ySWWoRl8CK+G8Aue/EuuZzyJis9gqG/6
-	 9lbX0bi13pwY9cfs5GXAHaItAQalQYmgRW5zNKWQ=
+	b=RBY9jnGcG9ZEia20Bd1j2WSRYm2RWEyK27nVN33zrTNwcVw+V81jiKeqOgJZBBP8M
+	 BfoCjo3JD4BRbQSsepT3zv1+QQf8xxipea9b5ab8bltDTPqolvTYOj1pP9S2EcFPKk
+	 3faNlBvkL5JACrumns6wnu01lvJtxDeOk0EnMdnY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
+	stable <stable@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: [PATCH 6.1 072/540] workqueue: Fix drain_workqueue() missing work items chained across pwqs
-Date: Wed, 16 Dec 2026 15:45:29 +0100
-Message-ID: <20261216145248.106559520@linuxfoundation.org>
+	"Claude Opus 5.5" <noreply@anthropic.com>
+Subject: [PATCH 6.1 073/540] usb: dwc3: fix use of destroyed dwc->connect_mutex on gadget exit
+Date: Wed, 16 Dec 2026 15:45:30 +0100
+Message-ID: <20261216145248.133150381@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,116 +70,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
+[ Upstream commit b2fdb6d0bb146b84479262492cc94796b4d528a6 ]
 
-drain_workqueue() flushes the workqueue, then checks each pwq under its
-pool's lock and returns once a pass finds every pwq empty. Only chained
-queueing is allowed meanwhile, and a chained work item can land on a pwq
-other than the one the queueing work item is executing on. The pass misses
-it when:
+dwc3_gadget_exit() destroys dwc->connect_mutex before calling
+usb_del_gadget(), which unbinds the gadget driver and ends up in
+dwc3_gadget_pullup() taking that already destroyed mutex. With
+CONFIG_DEBUG_MUTEXES this triggers the following warning on reboot:
 
-1. The pass finds pwq A empty.
-2. A work item executing on pwq B queues a work item on pwq A.
-3. The work item on pwq B finishes.
-4. The pass finds pwq B empty.
+ DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+ WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x4bc/0xb88, CPU#1: systemd-shutdow/1
+ ...
+ Call trace:
+  __mutex_lock+0x4bc/0xb88 (P)
+  mutex_lock_nested+0x24/0x30
+  dwc3_gadget_pullup+0x88/0x150
+  usb_gadget_disconnect_locked+0x44/0x1f0
+  gadget_unbind_driver+0x48/0x124
+  device_remove+0x4c/0x80
+  device_release_driver_internal+0x1e0/0x23c
+  device_release_driver+0x18/0x24
+  bus_remove_device+0xe8/0x1a0
+  device_del+0x14c/0x414
+  usb_del_gadget+0x90/0xe8
+  dwc3_gadget_exit+0x40/0x9c
+  dwc3_drd_exit+0xe4/0x14c
+  dwc3_core_remove+0x140/0x17c
+  dwc3_qcom_remove+0x38/0x120
+  platform_shutdown+0x24/0x34
+  device_shutdown+0x158/0x260
+  kernel_restart+0x44/0xa4
+  __do_sys_reboot+0x118/0x24c
+  ...
 
-drain_workqueue() returns with the work item on pwq A pending, and
-destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
-workqueue.
+Fix this by initializing dwc->connect_mutex together with dwc->mutex in
+dwc3_core_probe().
 
-Add pwq->nr_started, which counts the work items a pwq has started
-executing, and check the pwqs twice after each flush. The drain is complete
-only if both passes find every pwq empty and no work item started in
-between. The counter is updated and read under pool->lock, and the queueing
-path is not touched.
-
-Verified with reproducers of both shapes: self-requeueing work items on an
-unbound workqueue and chained queue_work_on() of another work item on a
-per-cpu workqueue.
-
-Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
-Cc: stable@vger.kernel.org # v2.6.38+
-Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
-Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Adapted both scans in drain_workqueue() to use the existing inline pool emptiness check. ]
+Fixes: 1ff77cbefe5a ("usb: dwc3: gadget: fix IRQ storm on invalid event buffer count")
+Cc: stable <stable@kernel.org>
+Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20261001213905.3290308-1-m.szyprowski@samsung.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted the patch context for dwc3_probe() in place of dwc3_core_probe() and the existing kzalloc() call in dwc3_gadget_init(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ drivers/usb/dwc3/core.c   | 1 +
+ drivers/usb/dwc3/gadget.c | 2 --
+ 2 files changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 70d6e7779c2e6..3723b34c4ec29 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -206,6 +206,7 @@ struct pool_workqueue {
- 	int			refcnt;		/* L: reference count */
- 	int			nr_in_flight[WORK_NR_COLORS];
- 						/* L: nr of in_flight works */
-+	unsigned long		nr_started;	/* L: see drain_workqueue() */
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index dbddc1d45fdcc..b34aa36019bf6 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2023,6 +2023,7 @@ static int dwc3_probe(struct platform_device *pdev)
  
- 	/*
- 	 * nr_active management and WORK_STRUCT_INACTIVE:
-@@ -2262,6 +2263,7 @@ __acquires(&pool->lock)
- 	 */
- 	set_work_pool_and_clear_pending(work, pool->id);
+ 	spin_lock_init(&dwc->lock);
+ 	mutex_init(&dwc->mutex);
++	mutex_init(&dwc->connect_mutex);
  
-+	pwq->nr_started++;
- 	raw_spin_unlock_irq(&pool->lock);
+ 	pm_runtime_get_noresume(dev);
+ 	pm_runtime_set_active(dev);
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index bb73fdd666559..ffad8ee4209c8 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -4745,7 +4745,6 @@ int dwc3_gadget_init(struct dwc3 *dwc)
  
- 	lock_map_acquire(&pwq->wq->lockdep_map);
-@@ -2965,8 +2967,11 @@ EXPORT_SYMBOL(__flush_workqueue);
-  */
- void drain_workqueue(struct workqueue_struct *wq)
- {
-+	unsigned long started[2];
- 	unsigned int flush_cnt = 0;
- 	struct pool_workqueue *pwq;
-+	unsigned int pass;
-+	bool drained;
+ 	init_completion(&dwc->ep0_in_setup);
+ 	INIT_WORK(&dwc->err_recovery_work, dwc3_err_recovery_work);
+-	mutex_init(&dwc->connect_mutex);
+ 	dwc->gadget = kzalloc(sizeof(struct usb_gadget), GFP_KERNEL);
+ 	if (!dwc->gadget) {
+ 		ret = -ENOMEM;
+@@ -4837,7 +4836,6 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 		return;
  
- 	/*
- 	 * __queue_work() needs to test whether there are drainers, is much
-@@ -2982,16 +2987,29 @@ void drain_workqueue(struct workqueue_struct *wq)
- 
- 	mutex_lock(&wq->mutex);
- 
--	for_each_pwq(pwq, wq) {
--		bool drained;
--
--		raw_spin_lock_irq(&pwq->pool->lock);
--		drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
--		raw_spin_unlock_irq(&pwq->pool->lock);
-+	/*
-+	 * A pass isn't atomic across pwqs, so a chained work item can land on
-+	 * a pwq it already found empty. Anything slipping past the second pass
-+	 * needs a work item that was in flight at its pwq's first check, or
-+	 * that started between its pwq's two checks. The first makes the first
-+	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
-+	 * pwqs stable across both passes.
-+	 */
-+	drained = true;
-+	for (pass = 0; pass < ARRAY_SIZE(started) && drained; pass++) {
-+		started[pass] = 0;
-+		for_each_pwq(pwq, wq) {
-+			raw_spin_lock_irq(&pwq->pool->lock);
-+			drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
-+			started[pass] += pwq->nr_started;
-+			raw_spin_unlock_irq(&pwq->pool->lock);
- 
--		if (drained)
--			continue;
-+			if (!drained)
-+				break;
-+		}
-+	}
- 
-+	if (!drained || started[0] != started[1]) {
- 		if (++flush_cnt == 10 ||
- 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
- 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
+ 	cancel_work_sync(&dwc->err_recovery_work);
+-	mutex_destroy(&dwc->connect_mutex);
+ 	dwc3_enable_susphy(dwc, true);
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
 -- 
 2.53.0
 
