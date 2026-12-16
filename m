@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437956;
-	b=QCaNid3yOqMg+9RMW9I2iaODQDCyXLscUS03MRrogXHG2/V4NTLgVIUA2uRHEpkADINa
-	 fj8O3EATfVLfA8wi0Nq+R17irOkMTOnJY0fi3ILAFfJbM+J6QqXxlq9mh/RPNJPHIdszf
-	 ZVIjW/nCbX4f21yXwERaBPzu1ezvqmsjvhsWIF6RZrhb3HVqdN73cUEGI49T/6vc+9oxA
-	 rKW3Bs2vwu2yZ7mVhUm78Qs0klerboVlbyDYjQuRR8sDIpCUPPbWa8D5CMRJfodNFvXUo
-	 jky4bmKU60iu+sBiOdjTHC/2e68fBOGBuF0vFueRi/Vj/+8CvZRfnDl9COodJUMb5Sw==
+	t=1797437959;
+	b=VLq2+j21JEE/WAIeayoThV7ZlHBNKvaRNdsd1okVCfMNPcEUFggMFxjyhjTwAL4W5cfv
+	 09wbJDCLAh/DSIMIiWKDto5wHRTqwGMxpIR6Y6ce2mG0drmvgUph+OXBVKZP5VHOZLoJ1
+	 t2bHzmv4HfU8z6XKF0np45Lh32Pum7IKUCpd6WKGoLHsd0oukoQko5reOi8GxLvmUuJgO
+	 PU4Nw7sCBOe9mEfBBXoEI1qFyCxyVcJc3IrM6T5w0E4MB1Zq3M0Gmbykag9SfWy0MD2Yh
+	 bUd4RaDyiSdqxQ8Yk3uo1ZCj6AwkWfbKnV7S+EZ3gAe0r0djHVw+jAhxpiZ07yInDNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437959;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gv9XEwtdpmHigta0eInPtMsdXQsTYaUBLRvXUgEO4/g=;
-	b=ZvUOod63rxTvixG+t6Elpl8Yn5V12419Sml1gxiYy6VPbYuoQHvJbtpnhRIblzuvhgtf
-	 5Ps7gI6VLM23D3GxhNhVOiO5FlF64sXKVMoADaO9Vck3/urXnZ4Ds2IzuztML0FGuBL4B
-	 RNaWeEZeAGTfnbKs3cduZCpbP87wk2DRXBTFgFBd6bbjkYx1NOKGYbQwJRpfJmv+JqABr
-	 32kPY6LM4ZF2X53OZI6JfON0AqoN4Tm1Mbk4tss+BU8X4NekZhcA2v1RZE/TpYT9w8pjP
-	 AGd9MfIYhC16Wpx3+5Hs0eka5BFJHvxgcaSVmsZxC3wXInrdVeEsL9z1bBUqC/x/j2g==
+	bh=j3Nlq8aULe3gh2+BJ4MMVyDsdaD13GuQfH3e8JneQhs=;
+	b=sW18Dlx2VuyC+e6mXOW0KpijvRZhIE9uBGGAOloPFi7MH+rCGs65nSP7bMnOKqxpJal/
+	 M5SRt2Vzscgjk6rmB4ySJRgBnsdJSvvDjUZet1PCOozf40xgUjNjIglwvj93+AuozH15P
+	 oNpz6WFOE2A6RJD2QfKYMdxKk6pB9VMUIizQIzJ1upo5vnm6aSHD1MzdHdJ9j+4mshau7
+	 0MTdiSqShVd7JHCwkHPuakFlPTAgwO0mTVDhwbWiQaqEeYq9MJ5rLNxzaeIm9rQsWfAWC
+	 7h+tg6pPpz/7BJXoF1A4r/60qBZQxLUEmeQJK3EpglRIdPQK2h967paE6xSWnE+KH6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sl9LPtFi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGstn8on;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE1D606A32F;
-	Wed, 16 Dec 2026 16:19:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9023606A326;
+	Wed, 16 Dec 2026 16:19:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sl9LPtFi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDD91F00936;
-	Wed, 16 Dec 2026 16:19:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGstn8on
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CF01F00936;
+	Wed, 16 Dec 2026 16:19:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437956;
-	bh=Gv9XEwtdpmHigta0eInPtMsdXQsTYaUBLRvXUgEO4/g=;
+	s=korg; t=1797437958;
+	bh=j3Nlq8aULe3gh2+BJ4MMVyDsdaD13GuQfH3e8JneQhs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sl9LPtFiNZSdebgrA7GOrTO5PlKFNa8FY8s4ZfCZR+QBaD9eiLlZJMVqgGnlD6awS
-	 7WID1RwJmeuo5PndFLTzVcw5XW2FZp01bF9SUcyQlv8iV42seNt+LxEz+b+Sj8qCW8
-	 u5V+1usCvl9lgQqQ+8N1/Zjj3DoLjozijPT4GN+g=
+	b=HGstn8onYPRcC7hr+8Zk5j9cFMuQoOPRMalKoe2dbZQzOkD7AjbzLz0nt/Bj7HQ44
+	 /AMdG3Jy5KdwrhZs52fd6d+NicbgnxSVdG77XeDXXl/k7puTZplceswPHzOWAKEL/+
+	 qbcHo2UBpYTFEYOaRALEH9REYuG8UVr0oVOP/SJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Sean Christopherson <seanjc@google.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Xudong Hao <xudong.hao@intel.com>,
+	Joe Damato <joe@dama.to>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 170/986] perf: Add a EVENT_GUEST flag
-Date: Wed, 16 Dec 2026 15:40:29 +0100
-Message-ID: <20261216145333.609044795@linuxfoundation.org>
+Subject: [PATCH 6.18 144/986] bnxt_en: check HWRM response if completion never arrives
+Date: Wed, 16 Dec 2026 15:40:03 +0100
+Message-ID: <20261216145333.029761194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,537 +69,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kan Liang <kan.liang@linux.intel.com>
+From: Joe Damato <joe@dama.to>
 
-[ Upstream commit 4593b4b6e218a0f21afbacc8124cf469d2d04094 ]
+[ Upstream commit bb47ec7f8e18b0d505cdf9d10ef3aeefa73a5537 ]
 
-Current perf doesn't explicitly schedule out all exclude_guest events
-while the guest is running. There is no problem with the current
-emulated vPMU. Because perf owns all the PMU counters. It can mask the
-counter which is assigned to an exclude_guest event when a guest is
-running (Intel way), or set the corresponding HOSTONLY bit in evsentsel
-(AMD way). The counter doesn't count when a guest is running.
+When HWRM_RING_FREE is sent over a completion ring, __hwrm_send() waits
+for NAPI to consume the completion and gives up if it never arrives,
+without looking at the response.
 
-However, either way doesn't work with the introduced mediated vPMU.
-A guest owns all the PMU counters when it's running. The host should not
-mask any counters. The counter may be used by the guest. The evsentsel
-may be overwritten.
+If a completion is not posted within the timeout, check the response
+before giving up. If resp_len is set, the sequence id matches, and the
+valid byte is set then the firmware completed the command and only the
+notification was lost. The firmware stops DMA for the ring before it
+writes the response. Fall through to the normal error_code handling in
+that case.
 
-Perf should explicitly schedule out all exclude_guest events to release
-the PMU resources when entering a guest, and resume the counting when
-exiting the guest.
+This check runs only after the full command timeout. A response that is
+still being written reads a zero valid byte, so the command is still
+treated as failed. The rest of the response is read only after the valid
+byte has been seen.
 
-It's possible that an exclude_guest event is created when a guest is
-running. The new event should not be scheduled in as well.
+Log the response state on both paths so there is more data when this rare
+event occurs.
 
-The ctx time is shared among different PMUs. The time cannot be stopped
-when a guest is running. It is required to calculate the time for events
-from other PMUs, e.g., uncore events. Add timeguest to track the guest
-run time. For an exclude_guest event, the elapsed time equals
-the ctx time - guest time.
-Cgroup has dedicated times. Use the same method to deduct the guest time
-from the cgroup time as well.
-
-[sean: massage comments]
-Co-developed-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Kan Liang <kan.liang@linux.intel.com>
-Signed-off-by: Mingwei Zhang <mizhang@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Tested-by: Xudong Hao <xudong.hao@intel.com>
-Link: https://patch.msgid.link/20251206001720.468579-7-seanjc@google.com
-Stable-dep-of: d4cfe088dab7 ("perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS")
+Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
+Signed-off-by: Joe Damato <joe@dama.to>
+Link: https://patch.msgid.link/20261202185628.847699-3-joe@dama.to
+Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/perf_event.h |   6 +
- kernel/events/core.c       | 230 +++++++++++++++++++++++++++++--------
- 2 files changed, 185 insertions(+), 51 deletions(-)
+ .../net/ethernet/broadcom/bnxt/bnxt_hwrm.c    | 47 +++++++++++++++++--
+ 1 file changed, 43 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 6230f440fa1b2..5fcefc430d61e 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1045,6 +1045,11 @@ struct perf_event_context {
- 	 */
- 	struct perf_time_ctx		time;
- 
-+	/*
-+	 * Context clock, runs when in the guest mode.
-+	 */
-+	struct perf_time_ctx		timeguest;
-+
- 	/*
- 	 * These fields let us detect when two contexts have both
- 	 * been cloned (inherited) from a common ancestor.
-@@ -1177,6 +1182,7 @@ struct bpf_perf_event_data_kern {
-  */
- struct perf_cgroup_info {
- 	struct perf_time_ctx		time;
-+	struct perf_time_ctx		timeguest;
- 	int				active;
- };
- 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 280e3c862a583..77a72239d9913 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -164,7 +164,19 @@ enum event_type_t {
- 	/* see ctx_resched() for details */
- 	EVENT_CPU	= 0x10,
- 	EVENT_CGROUP	= 0x20,
--	EVENT_FLAGS	= EVENT_CGROUP,
-+
-+	/*
-+	 * EVENT_GUEST is set when scheduling in/out events between the host
-+	 * and a guest with a mediated vPMU.  Among other things, EVENT_GUEST
-+	 * is used:
-+	 *
-+	 * - In for_each_epc() to skip PMUs that don't support events in a
-+	 *   MEDIATED_VPMU guest, i.e. don't need to be context switched.
-+	 * - To indicate the start/end point of the events in a guest.  Guest
-+	 *   running time is deducted for host-only (exclude_guest) events.
-+	 */
-+	EVENT_GUEST	= 0x40,
-+	EVENT_FLAGS	= EVENT_CGROUP | EVENT_GUEST,
- 	/* compound helpers */
- 	EVENT_ALL         = EVENT_FLEXIBLE | EVENT_PINNED,
- 	EVENT_TIME_FROZEN = EVENT_TIME | EVENT_FROZEN,
-@@ -457,6 +469,11 @@ static cpumask_var_t perf_online_pkg_mask;
- static cpumask_var_t perf_online_sys_mask;
- static struct kmem_cache *perf_event_cache;
- 
-+static __always_inline bool is_guest_mediated_pmu_loaded(void)
-+{
-+	return false;
-+}
-+
- /*
-  * perf event paranoia level:
-  *  -1 - not paranoid at all
-@@ -783,6 +800,9 @@ static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
- {
- 	if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
- 		return true;
-+	if ((event_type & EVENT_GUEST) &&
-+	    !(pmu_ctx->pmu->capabilities & PERF_PMU_CAP_MEDIATED_VPMU))
-+		return true;
- 	return false;
- }
- 
-@@ -833,6 +853,39 @@ static inline void update_perf_time_ctx(struct perf_time_ctx *time, u64 now, boo
- 	WRITE_ONCE(time->offset, time->time - time->stamp);
- }
- 
-+static_assert(offsetof(struct perf_event_context, timeguest) -
-+	      offsetof(struct perf_event_context, time) ==
-+	      sizeof(struct perf_time_ctx));
-+
-+#define T_TOTAL		0
-+#define T_GUEST		1
-+
-+static inline u64 __perf_event_time_ctx(struct perf_event *event,
-+					struct perf_time_ctx *times)
-+{
-+	u64 time = times[T_TOTAL].time;
-+
-+	if (event->attr.exclude_guest)
-+		time -= times[T_GUEST].time;
-+
-+	return time;
-+}
-+
-+static inline u64 __perf_event_time_ctx_now(struct perf_event *event,
-+					    struct perf_time_ctx *times,
-+					    u64 now)
-+{
-+	if (is_guest_mediated_pmu_loaded() && event->attr.exclude_guest) {
-+		/*
-+		 * (now + times[total].offset) - (now + times[guest].offset) :=
-+		 * times[total].offset - times[guest].offset
-+		 */
-+		return READ_ONCE(times[T_TOTAL].offset) - READ_ONCE(times[T_GUEST].offset);
-+	}
-+
-+	return now + READ_ONCE(times[T_TOTAL].offset);
-+}
-+
- #ifdef CONFIG_CGROUP_PERF
- 
- static inline bool
-@@ -869,12 +922,16 @@ static inline int is_cgroup_event(struct perf_event *event)
- 	return event->cgrp != NULL;
- }
- 
-+static_assert(offsetof(struct perf_cgroup_info, timeguest) -
-+	      offsetof(struct perf_cgroup_info, time) ==
-+	      sizeof(struct perf_time_ctx));
-+
- static inline u64 perf_cgroup_event_time(struct perf_event *event)
- {
- 	struct perf_cgroup_info *t;
- 
- 	t = per_cpu_ptr(event->cgrp->info, event->cpu);
--	return t->time.time;
-+	return __perf_event_time_ctx(event, &t->time);
- }
- 
- static inline u64 perf_cgroup_event_time_now(struct perf_event *event, u64 now)
-@@ -883,9 +940,21 @@ static inline u64 perf_cgroup_event_time_now(struct perf_event *event, u64 now)
- 
- 	t = per_cpu_ptr(event->cgrp->info, event->cpu);
- 	if (!__load_acquire(&t->active))
--		return t->time.time;
--	now += READ_ONCE(t->time.offset);
--	return now;
-+		return __perf_event_time_ctx(event, &t->time);
-+
-+	return __perf_event_time_ctx_now(event, &t->time, now);
-+}
-+
-+static inline void __update_cgrp_guest_time(struct perf_cgroup_info *info, u64 now, bool adv)
-+{
-+	update_perf_time_ctx(&info->timeguest, now, adv);
-+}
-+
-+static inline void update_cgrp_time(struct perf_cgroup_info *info, u64 now)
-+{
-+	update_perf_time_ctx(&info->time, now, true);
-+	if (is_guest_mediated_pmu_loaded())
-+		__update_cgrp_guest_time(info, now, true);
- }
- 
- static inline void update_cgrp_time_from_cpuctx(struct perf_cpu_context *cpuctx, bool final)
-@@ -901,7 +970,7 @@ static inline void update_cgrp_time_from_cpuctx(struct perf_cpu_context *cpuctx,
- 			cgrp = container_of(css, struct perf_cgroup, css);
- 			info = this_cpu_ptr(cgrp->info);
- 
--			update_perf_time_ctx(&info->time, now, true);
-+			update_cgrp_time(info, now);
- 			if (final)
- 				__store_release(&info->active, 0);
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
+index 5ce190f50120d..d2a94bfdd1be4 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
+@@ -582,11 +582,50 @@ static int __hwrm_send(struct bnxt *bp, struct bnxt_hwrm_ctx *ctx)
  		}
-@@ -924,11 +993,11 @@ static inline void update_cgrp_time_from_event(struct perf_event *event)
- 	 * Do not update time when cgroup is not active
- 	 */
- 	if (info->active)
--		update_perf_time_ctx(&info->time, perf_clock(), true);
-+		update_cgrp_time(info, perf_clock());
- }
  
- static inline void
--perf_cgroup_set_timestamp(struct perf_cpu_context *cpuctx)
-+perf_cgroup_set_timestamp(struct perf_cpu_context *cpuctx, bool guest)
- {
- 	struct perf_event_context *ctx = &cpuctx->ctx;
- 	struct perf_cgroup *cgrp = cpuctx->cgrp;
-@@ -948,8 +1017,12 @@ perf_cgroup_set_timestamp(struct perf_cpu_context *cpuctx)
- 	for (css = &cgrp->css; css; css = css->parent) {
- 		cgrp = container_of(css, struct perf_cgroup, css);
- 		info = this_cpu_ptr(cgrp->info);
--		update_perf_time_ctx(&info->time, ctx->time.stamp, false);
--		__store_release(&info->active, 1);
-+		if (guest) {
-+			__update_cgrp_guest_time(info, ctx->time.stamp, false);
+ 		if (READ_ONCE(token->state) != BNXT_HWRM_COMPLETE) {
+-			hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
+-				 req_type);
+-			goto exit;
++			__le16 resp_seq_id;
++			u8 valid_byte = 0;
++
++			/* Only HWRM_RING_FREE checks the response here. The
++			 * other users of a completion ring depend on the
++			 * completion itself: the IRQ self test, and
++			 * HWRM_RING_RESET, which reuses the ring. A cancelled
++			 * wait means the device is being torn down.
++			 */
++			if (req_type != HWRM_RING_FREE ||
++			    READ_ONCE(token->state) == BNXT_HWRM_CANCELLED) {
++				hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
++					 req_type);
++				goto exit;
++			}
++
++			/* The completion was not delivered, but the firmware
++			 * may still have freed the ring. Check the response
++			 * before giving up and log the state.
++			 */
++			resp_seq_id = READ_ONCE(ctx->resp->seq_id);
++			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
++			if (len && resp_seq_id == ctx->req->seq_id)
++				valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
++
++			if (!valid_byte) {
++				hwrm_err(bp, ctx,
++					 "Resp cmpl intr err msg: 0x%x len:%d seq:0x%x/0x%x\n",
++					 req_type, len,
++					 le16_to_cpu(resp_seq_id),
++					 le16_to_cpu(ctx->req->seq_id));
++				goto exit;
++			}
++
++			/* Read the rest of the response after the valid byte */
++			dma_rmb();
++			if (!(ctx->flags & BNXT_HWRM_CTX_SILENT))
++				netdev_warn(bp->dev,
++					    "Resp cmpl intr not delivered, msg: 0x%x completed anyway (len:%d valid:0x%x err:0x%x)\n",
++					    req_type, len, valid_byte,
++					    le16_to_cpu(ctx->resp->error_code));
 +		} else {
-+			update_perf_time_ctx(&info->time, ctx->time.stamp, false);
-+			__store_release(&info->active, 1);
-+		}
- 	}
- }
- 
-@@ -1158,7 +1231,7 @@ static inline int perf_cgroup_connect(pid_t pid, struct perf_event *event,
- }
- 
- static inline void
--perf_cgroup_set_timestamp(struct perf_cpu_context *cpuctx)
-+perf_cgroup_set_timestamp(struct perf_cpu_context *cpuctx, bool guest)
- {
- }
- 
-@@ -1581,16 +1654,24 @@ static void perf_unpin_context(struct perf_event_context *ctx)
-  */
- static void __update_context_time(struct perf_event_context *ctx, bool adv)
- {
--	u64 now = perf_clock();
-+	lockdep_assert_held(&ctx->lock);
- 
-+	update_perf_time_ctx(&ctx->time, perf_clock(), adv);
-+}
-+
-+static void __update_context_guest_time(struct perf_event_context *ctx, bool adv)
-+{
- 	lockdep_assert_held(&ctx->lock);
- 
--	update_perf_time_ctx(&ctx->time, now, adv);
-+	/* must be called after __update_context_time(); */
-+	update_perf_time_ctx(&ctx->timeguest, ctx->time.stamp, adv);
- }
- 
- static void update_context_time(struct perf_event_context *ctx)
- {
- 	__update_context_time(ctx, true);
-+	if (is_guest_mediated_pmu_loaded())
-+		__update_context_guest_time(ctx, true);
- }
- 
- static u64 perf_event_time(struct perf_event *event)
-@@ -1603,7 +1684,7 @@ static u64 perf_event_time(struct perf_event *event)
- 	if (is_cgroup_event(event))
- 		return perf_cgroup_event_time(event);
- 
--	return ctx->time.time;
-+	return __perf_event_time_ctx(event, &ctx->time);
- }
- 
- static u64 perf_event_time_now(struct perf_event *event, u64 now)
-@@ -1617,10 +1698,9 @@ static u64 perf_event_time_now(struct perf_event *event, u64 now)
- 		return perf_cgroup_event_time_now(event, now);
- 
- 	if (!(__load_acquire(&ctx->is_active) & EVENT_TIME))
--		return ctx->time.time;
-+		return __perf_event_time_ctx(event, &ctx->time);
- 
--	now += READ_ONCE(ctx->time.offset);
--	return now;
-+	return __perf_event_time_ctx_now(event, &ctx->time, now);
- }
- 
- static enum event_type_t get_event_type(struct perf_event *event)
-@@ -2451,20 +2531,23 @@ group_sched_out(struct perf_event *group_event, struct perf_event_context *ctx)
- }
- 
- static inline void
--__ctx_time_update(struct perf_cpu_context *cpuctx, struct perf_event_context *ctx, bool final)
-+__ctx_time_update(struct perf_cpu_context *cpuctx, struct perf_event_context *ctx,
-+		  bool final, enum event_type_t event_type)
- {
- 	if (ctx->is_active & EVENT_TIME) {
- 		if (ctx->is_active & EVENT_FROZEN)
- 			return;
-+
- 		update_context_time(ctx);
--		update_cgrp_time_from_cpuctx(cpuctx, final);
-+		/* vPMU should not stop time */
-+		update_cgrp_time_from_cpuctx(cpuctx, !(event_type & EVENT_GUEST) && final);
- 	}
- }
- 
- static inline void
- ctx_time_update(struct perf_cpu_context *cpuctx, struct perf_event_context *ctx)
- {
--	__ctx_time_update(cpuctx, ctx, false);
-+	__ctx_time_update(cpuctx, ctx, false, 0);
- }
- 
- /*
-@@ -3531,7 +3614,7 @@ ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 	 *
- 	 * would only update time for the pinned events.
- 	 */
--	__ctx_time_update(cpuctx, ctx, ctx == &cpuctx->ctx);
-+	__ctx_time_update(cpuctx, ctx, ctx == &cpuctx->ctx, event_type);
- 
- 	/*
- 	 * CPU-release for the below ->is_active store,
-@@ -3557,7 +3640,18 @@ ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 			cpuctx->task_ctx = NULL;
- 	}
- 
--	is_active ^= ctx->is_active; /* changed bits */
-+	if (event_type & EVENT_GUEST) {
-+		/*
-+		 * Schedule out all exclude_guest events of PMU
-+		 * with PERF_PMU_CAP_MEDIATED_VPMU.
-+		 */
-+		is_active = EVENT_ALL;
-+		__update_context_guest_time(ctx, false);
-+		perf_cgroup_set_timestamp(cpuctx, true);
-+		barrier();
-+	} else {
-+		is_active ^= ctx->is_active; /* changed bits */
-+	}
- 
- 	for_each_epc(pmu_ctx, ctx, pmu, event_type)
- 		__pmu_ctx_sched_out(pmu_ctx, is_active);
-@@ -4021,10 +4115,15 @@ static inline void group_update_userpage(struct perf_event *group_event)
- 		event_update_userpage(event);
- }
- 
-+struct merge_sched_data {
-+	int can_add_hw;
-+	enum event_type_t event_type;
-+};
-+
- static int merge_sched_in(struct perf_event *event, void *data)
- {
- 	struct perf_event_context *ctx = event->ctx;
--	int *can_add_hw = data;
-+	struct merge_sched_data *msd = data;
- 
- 	if (event->state <= PERF_EVENT_STATE_OFF)
- 		return 0;
-@@ -4032,13 +4131,22 @@ static int merge_sched_in(struct perf_event *event, void *data)
- 	if (!event_filter_match(event))
- 		return 0;
- 
--	if (group_can_go_on(event, *can_add_hw)) {
-+	/*
-+	 * Don't schedule in any host events from PMU with
-+	 * PERF_PMU_CAP_MEDIATED_VPMU, while a guest is running.
-+	 */
-+	if (is_guest_mediated_pmu_loaded() &&
-+	    event->pmu_ctx->pmu->capabilities & PERF_PMU_CAP_MEDIATED_VPMU &&
-+	    !(msd->event_type & EVENT_GUEST))
-+		return 0;
-+
-+	if (group_can_go_on(event, msd->can_add_hw)) {
- 		if (!group_sched_in(event, ctx))
- 			list_add_tail(&event->active_list, get_event_list(event));
- 	}
- 
- 	if (event->state == PERF_EVENT_STATE_INACTIVE) {
--		*can_add_hw = 0;
-+		msd->can_add_hw = 0;
- 		if (event->attr.pinned) {
- 			perf_cgroup_event_disable(event, ctx);
- 			perf_event_set_state(event, PERF_EVENT_STATE_ERROR);
-@@ -4062,11 +4170,15 @@ static int merge_sched_in(struct perf_event *event, void *data)
- 
- static void pmu_groups_sched_in(struct perf_event_context *ctx,
- 				struct perf_event_groups *groups,
--				struct pmu *pmu)
-+				struct pmu *pmu,
-+				enum event_type_t event_type)
- {
--	int can_add_hw = 1;
-+	struct merge_sched_data msd = {
-+		.can_add_hw = 1,
-+		.event_type = event_type,
-+	};
- 	visit_groups_merge(ctx, groups, smp_processor_id(), pmu,
--			   merge_sched_in, &can_add_hw);
-+			   merge_sched_in, &msd);
- }
- 
- static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
-@@ -4075,9 +4187,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
- 	struct perf_event_context *ctx = pmu_ctx->ctx;
- 
- 	if (event_type & EVENT_PINNED)
--		pmu_groups_sched_in(ctx, &ctx->pinned_groups, pmu_ctx->pmu);
-+		pmu_groups_sched_in(ctx, &ctx->pinned_groups, pmu_ctx->pmu, event_type);
- 	if (event_type & EVENT_FLEXIBLE)
--		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu);
-+		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
- }
- 
- static void
-@@ -4094,9 +4206,11 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 		return;
- 
- 	if (!(is_active & EVENT_TIME)) {
-+		/* EVENT_TIME should be active while the guest runs */
-+		WARN_ON_ONCE(event_type & EVENT_GUEST);
- 		/* start ctx time */
- 		__update_context_time(ctx, false);
--		perf_cgroup_set_timestamp(cpuctx);
-+		perf_cgroup_set_timestamp(cpuctx, false);
- 		/*
- 		 * CPU-release for the below ->is_active store,
- 		 * see __load_acquire() in perf_event_time_now()
-@@ -4112,7 +4226,23 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 			WARN_ON_ONCE(cpuctx->task_ctx != ctx);
- 	}
- 
--	is_active ^= ctx->is_active; /* changed bits */
-+	if (event_type & EVENT_GUEST) {
-+		/*
-+		 * Schedule in the required exclude_guest events of PMU
-+		 * with PERF_PMU_CAP_MEDIATED_VPMU.
-+		 */
-+		is_active = event_type & EVENT_ALL;
-+
-+		/*
-+		 * Update ctx time to set the new start time for
-+		 * the exclude_guest events.
-+		 */
-+		update_context_time(ctx);
-+		update_cgrp_time_from_cpuctx(cpuctx, false);
-+		barrier();
-+	} else {
-+		is_active ^= ctx->is_active; /* changed bits */
-+	}
- 
- 	/*
- 	 * First go through the list and put on any pinned groups
-@@ -4120,13 +4250,13 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 	 */
- 	if (is_active & EVENT_PINNED) {
- 		for_each_epc(pmu_ctx, ctx, pmu, event_type)
--			__pmu_ctx_sched_in(pmu_ctx, EVENT_PINNED);
-+			__pmu_ctx_sched_in(pmu_ctx, EVENT_PINNED | (event_type & EVENT_GUEST));
- 	}
- 
- 	/* Then walk through the lower prio flexible groups */
- 	if (is_active & EVENT_FLEXIBLE) {
- 		for_each_epc(pmu_ctx, ctx, pmu, event_type)
--			__pmu_ctx_sched_in(pmu_ctx, EVENT_FLEXIBLE);
-+			__pmu_ctx_sched_in(pmu_ctx, EVENT_FLEXIBLE | (event_type & EVENT_GUEST));
- 	}
- }
- 
-@@ -6672,22 +6802,22 @@ void perf_event_update_userpage(struct perf_event *event)
- 		goto unlock;
- 
- 	/*
--	 * compute total_time_enabled, total_time_running
--	 * based on snapshot values taken when the event
--	 * was last scheduled in.
-+	 * Disable preemption to guarantee consistent time stamps are stored to
-+	 * the user page.
-+	 */
-+	preempt_disable();
-+
-+	/*
-+	 * Compute total_time_enabled, total_time_running based on snapshot
-+	 * values taken when the event was last scheduled in.
- 	 *
--	 * we cannot simply called update_context_time()
--	 * because of locking issue as we can be called in
--	 * NMI context
-+	 * We cannot simply call update_context_time() because doing so would
-+	 * lead to deadlock when called from NMI context.
- 	 */
- 	calc_timer_values(event, &now, &enabled, &running);
- 
- 	userpg = rb->user_page;
--	/*
--	 * Disable preemption to guarantee consistent time stamps are stored to
--	 * the user page.
--	 */
--	preempt_disable();
-+
- 	++userpg->lock;
- 	barrier();
- 	userpg->index = perf_event_index(event);
-@@ -8150,13 +8280,11 @@ static void perf_output_read(struct perf_output_handle *handle,
- 	u64 read_format = event->attr.read_format;
- 
- 	/*
--	 * compute total_time_enabled, total_time_running
--	 * based on snapshot values taken when the event
--	 * was last scheduled in.
-+	 * Compute total_time_enabled, total_time_running based on snapshot
-+	 * values taken when the event was last scheduled in.
- 	 *
--	 * we cannot simply called update_context_time()
--	 * because of locking issue as we are called in
--	 * NMI context
-+	 * We cannot simply call update_context_time() because doing so would
-+	 * lead to deadlock when called from NMI context.
- 	 */
- 	if (read_format & PERF_FORMAT_TOTAL_TIMES)
- 		calc_timer_values(event, &now, &enabled, &running);
++			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+ 		}
+-		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
+ 		valid = ((u8 *)ctx->resp) + len - 1;
+ 	} else {
+ 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
 -- 
 2.53.0
 
