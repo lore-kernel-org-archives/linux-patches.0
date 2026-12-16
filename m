@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438009;
-	b=0aVSGHFQyIbX0LOPIo+nae9AtRaXZetHQ41qa5dIB8k7mEoMQ6wcKjXS2W/kyGmZli/v
-	 8mnD7BptxwlyLCFVjSAJ1ckqyWr7s6r8YE1VO4Ef6alt1Mu5PWWh8NvzPAipXJ1fG0KT2
-	 vp8TqqTN4Hn1EGqKl1xWZ7AEC8walNEfB6w3OvqPe0dlcUm/vTgBHSXEtCGC4vI97TT0b
-	 vnnZjuUm36ymqNpiODA0ra61LLX3GASwgASDyRFp35vtM9sw8IkK//OO9UEnTm2kKEd2V
-	 iJBermyw8l5pVwr1qjnOzEjeBYFXJc/MAcvHhrLyVVjc9lsgQGBcGp+pBO3cUb5CnmQ==
+	t=1797438012;
+	b=YP49VQI7xeLwS2qbe23U4mHUyCDlxVLPrjCrbzw8CmB+hSlhTGWMKJVIa6VttGXBcq4A
+	 6IuDOw5THjgSluzMVWO8JEgAyvlAJLQ6jxPf8/uR9wvOPrQ5dIqN4oFSVNu2wW2gfN03l
+	 XTsbQ2JHVm9Y2bB0k7e8MiduGY7iB5ZFgDzX44HNMntH7o3Fd/msImbjG4ecUCsX9UYQk
+	 2g0Ax9l7pfGtR9XGGI4JEVv6oVaIiJBGgdh0DyTaQXnptpC8CUjvwwk1TSw4GZqCPIiyL
+	 JwGfiJB0NC4a/sPoPLYMR/yO+zkuqkRCln7ko5rnHcmCV6xdjzUZN/tHzxmUcVkLppA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z8heJuPWBHvHcAmo9QRRBvDrtN6ATB+6oHGC5tfAwdo=;
-	b=DEjAqi4nFMxYXumV1ZkKhqxfxLLdlmmv+G0BjmAUNMvCl4+6o+bEOx4mUwMrsKQZd06q
-	 mP5RvIUXJeg/K4JNHjqiUMiZIElmvM0P1xDpX1dXGf3mTVqyzbrSQ2K4ZmGiNXisam+SM
-	 f3FJF73SoMgyziBitqwftJQS3RDqzAg2UuPatTtXvJdw6NnnWJNGGmC1ci+4ghpZzDGQp
-	 Q+sw12Vreh6QQCIp7jT3xJLRL0l2vFO6JF+6M+3M1vn1NDcg15I32lnl8RUl0V0Hhb6Nd
-	 cQW19J6nrc9aZnMyYK+vI3BQZlasB2MJ1GeUdlQyntBjykbeUUd6jAUM5+BCsoxGiNw==
+	bh=UZCr8icveGdaswP0jjCxvs8ctGQ3+mrSSPq81FkgE3A=;
+	b=n6zvlE+xn//zV4d87dmeOr6uGRWdO6dgebxJ4cF6Cgmgp627AZg0+Sk0yrv08fuH/M0E
+	 KIe3So3EV1CrJee3iksoogjzFMFFNnmjbl4owWb55ziOcDvxkZOrVfM9UQNaboWomoF8p
+	 Yw5oq69fwwvZehuCc/W1kNJ7jtHDEp00DG7VrUwj16lRb1CXWg6M6a62SscFdMTIOJ+ea
+	 BXxSbP6B7UXiH9ZgTP//yw4e/JsMLfAEnkv9zvR07O7+PvCkcIMqb3F5uvTPHPZxJMDEb
+	 gR5VTMWK5KHwCP/coPz6SXUx5KCYu1VyBI2TQ3lIQkDJYAUl2QL8XU4Zixk8wsWRXqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lfG7fa/u";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKgCs8EM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADA9606A322;
-	Wed, 16 Dec 2026 16:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4116606A324;
+	Wed, 16 Dec 2026 16:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lfG7fa/u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947FF1F01565;
-	Wed, 16 Dec 2026 16:20:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKgCs8EM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 557BE1F01565;
+	Wed, 16 Dec 2026 16:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438009;
-	bh=Z8heJuPWBHvHcAmo9QRRBvDrtN6ATB+6oHGC5tfAwdo=;
+	s=korg; t=1797438011;
+	bh=UZCr8icveGdaswP0jjCxvs8ctGQ3+mrSSPq81FkgE3A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lfG7fa/uh9/Ca1NOdNQstLSob798FrDquGFHMOfXqpz3wtEos/wmRW5Mjl+3Fuxxe
-	 IilMFDwiWwAGOXVJ35uAHECYKE5S0eCB3c/2bqVd3peN+BmUolQl2HOQoTcHPyf7h1
-	 qhhZBH1HkeayaiGJgBpuk9qqAS48hdiWL+jH+UyA=
+	b=IKgCs8EMphNBWws5sTsI5JL+YbppyvIJuQjBNW0v2BZhaynixf8MXCSaMfY9b2+70
+	 ezVJ8ysSSy1/NcUb51tNjm9lwRaCu6KpzNPynpQrCrwudnbxFZDFHioKS3SsEjES/+
+	 QOgowCIyYTo6KjSCrypU71D8OHHUCngnr9o4mBkk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sungwoo Kim <iam@sung-woo.kim>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 150/986] gpio: mvebu: dont re-mask irqs unmasked during early resume
-Date: Wed, 16 Dec 2026 15:40:09 +0100
-Message-ID: <20261216145333.166017828@linuxfoundation.org>
+Subject: [PATCH 6.18 141/986] ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
+Date: Wed, 16 Dec 2026 15:40:00 +0100
+Message-ID: <20261216145332.957901691@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,120 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Sungwoo Kim <iam@sung-woo.kim>
 
-[ Upstream commit e0c5493e4b3963d56077859f1c3bfcf915a8f185 ]
+[ Upstream commit e93088bd28c79c86290ea1c6e8460cf67aa09001 ]
 
-mvebu_gpio_resume() writes back the mask registers saved at suspend
-time, ANDed with the irqchip mask cache.  A line that was masked at
-suspend time and unmasked before mvebu_gpio_resume() runs, for example
-by enable_irq() in another driver's resume_noirq callback, is set in
-both the cache and the hardware, but not in the saved value.  The
-restore then masks it again behind genirq's back and its interrupts
-are lost.
+Fix two incorrect fixup definitions in alc269_fixups[].
 
-Include the current register value when restoring: keep a line
-unmasked if it was unmasked at suspend time or is unmasked now, and
-only while the cache still has it unmasked.  After a power loss the
-mask registers come back as zero, so this changes nothing there.
+The pin configuration table is missing a zero-initialized terminating
+entry, which can cause the pin fixup handler to read beyond the end
+of the array.
 
-Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261206092341.951083-4-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Additionally, ALC236_FIXUP_DELL_DUAL_CODECS incorrectly specifies
+HDA_FIXUP_PINS instead of HDA_FIXUP_FUNC while providing a function
+pointer in v.func. This causes the fixup handler to interpret the
+function pointer as a pin configuration table.
+
+Add the missing terminating entry and correct the fixup type.
+
+Fixes: 35fdc6e1c160 ("ALSA: hda/realtek: Add subwoofer quirk for Acer Predator G9-593")
+Fixes: a4517c4f3423 ("ALSA: hda/realtek: Apply dual codec fixup for Dell Latitude laptops")
+Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
+Link: https://patch.msgid.link/20261208222448.2933219-1-iam@sung-woo.kim
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 55 +++++++++++++++++++++++++++------------
- 1 file changed, 38 insertions(+), 17 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 18402d57dda7f..fbe0ebd9e3864 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -968,6 +968,20 @@ static const struct of_device_id mvebu_gpio_of_match[] = {
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2c26bdcb3bb64..69ed93dbff6a9 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -5466,7 +5466,8 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = (const struct hda_pintbl[]) {
+ 			{ 0x17, 0x90170151 }, /* use as internal speaker (LFE) */
+-			{ 0x1b, 0x90170152 } /* use as internal speaker (back) */
++			{ 0x1b, 0x90170152 }, /* use as internal speaker (back) */
++			{ }
+ 		}
  	},
- };
- 
-+/*
-+ * Keep a line unmasked if it was unmasked at suspend time or has been unmasked
-+ * since, for example by enable_irq() from another driver's resume_noirq
-+ * callback, and only while the irqchip cache still has it unmasked.
-+ */
-+static void mvebu_gpio_restore_mask(struct regmap *map, unsigned int reg,
-+				    u32 saved, u32 cache)
-+{
-+	u32 cur;
-+
-+	regmap_read(map, reg, &cur);
-+	regmap_write(map, reg, (saved | cur) & cache);
-+}
-+
- static void
- mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 			     u32 edge_cache)
-@@ -977,29 +991,35 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 	switch (mvchip->soc_variant) {
- 	case MVEBU_GPIO_SOC_VARIANT_ORION:
- 	case MVEBU_GPIO_SOC_VARIANT_A8K:
--		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
--			     mvchip->edge_mask_regs[0] & edge_cache);
--		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
--			     mvchip->level_mask_regs[0] & level_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_EDGE_MASK_OFF + mvchip->offset,
-+					mvchip->edge_mask_regs[0], edge_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_LEVEL_MASK_OFF + mvchip->offset,
-+					mvchip->level_mask_regs[0], level_cache);
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_MV78200:
- 		for (i = 0; i < 2; i++) {
--			regmap_write(mvchip->regs,
--				     GPIO_EDGE_MASK_MV78200_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->regs,
--				     GPIO_LEVEL_MASK_MV78200_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_EDGE_MASK_MV78200_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_LEVEL_MASK_MV78200_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
- 		for (i = 0; i < 4; i++) {
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_EDGE_MASK_ARMADAXP_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	default:
-@@ -1075,7 +1095,8 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
- 	/*
- 	 * genirq skips mask_irq() for a line it already considers masked, so
- 	 * unmasking one behind its back leaves an asserted level line that
--	 * nobody masks. Restore only bits the irqchip cache still has set.
-+	 * nobody masks. Restore only bits the irqchip cache still has set; see
-+	 * mvebu_gpio_restore_mask().
- 	 *
- 	 * Hold gc->lock across the writes so the restore cannot race the
- 	 * mask/unmask handlers, which update the cache and write the mask
+ 	[ALC299_FIXUP_PREDATOR_SPK] = {
+@@ -6437,7 +6438,7 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE,
+ 	},
+ 	[ALC236_FIXUP_DELL_DUAL_CODECS] = {
+-		.type = HDA_FIXUP_PINS,
++		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc1220_fixup_gb_dual_codecs,
+ 		.chained = true,
+ 		.chain_id = ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
 -- 
 2.53.0
 
