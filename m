@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433235;
-	b=i6nyS4/mPW3cdsDnt1PInWtdz0y6zaCOjwmmg49nFtEGnxRHOriaKHm+m6pQlpkIh3c7
-	 3owHodd7GnkSCjxvGauMPpQhlOzfCtNJTZoMs4BdO0FBDTwun6o+/NDiQxp61+uHjw14m
-	 CqLy7vas7kehQES/2B+kbvr2cIzZtChKPJ9ebQM5LfUtRpkwfxe+A5SsC480s56s5vzAV
-	 Shlzbxe2i4Bi8WhQdm0yGQZdPDZFuyC3ECkeLgaQ2Df3F88dMwe4n5x37Hvk2V3oapYoK
-	 P2fVbtglnGqZ9mEhY7OxDMPK97usvXwJwes/2IlHU9jUrC9OjCk+sxkv2cZXU7n5tGw==
+	t=1797433238;
+	b=FjG6zTt6G6R/Kazn8DN21yoiiJy9ACMiiuG8Clu9Yt8U3dWtmb4E09DzPtORg3Y25l9k
+	 KsuQGy2uyNOKh/EI22Ox4psZ3D1aHjEYEqn5AXZreu4+8yNIJC7ef07ziwWJC5EWR91YI
+	 GN8/LExo4zUJZ/epZC5ljzArASgXztHWx/QvpwvvUNunBeHPw3xO3iRS/fhTJU3CzLwY/
+	 NVOn8QYIUTiNW+rNh04LPq1nTAo8UZm5ntU3NvIm8axAasJmAxN5plsbPRaZwpWMxYFGm
+	 EdzjlWe/kU1C3m4+6jaOf5xIdafBYJLrzjRxYtjoHiMn5JBSE8MVqX8E5X2EptFgMkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QLjBxG3ioh/5IHCQ06xKhXCP/f8MdMpww2B3mjdVaU8=;
-	b=rI2bHcMyViM1K8q74avkCYd67ZeGTzYDAPYo4jKPdsxQ7SE/OcK4lKfnTeSTrwCYvwan
-	 pZlPa1Wr9NKN33S4LUVe3FNhrvyQrNzrdGsQrjZKFqj39YHul9nnvyItq2fc8KlyuHsOJ
-	 7kstwt2Mvdf8X3tut04XB6dHAiHabA1ugFXLD4hYfnUPuNddhOd93ShWaBnyZPiLnk/sF
-	 At0b5nnSdOxSw2X9Yeay/COVIGQP/BLEGXCr5/dMkuIkLXRZvGLm422fCPxXSNnauEzVJ
-	 m+PmtyuST82vMbEN+N8A3O40YDA99J3dAtp2k7DwUqG6JZJHQLy/DECeXTvP8iJGbpA==
+	bh=xm88r8EhWVSU53MGk1JV8x+/JD+t4IUS5jM+c16OEtQ=;
+	b=qyM+F3ZGtwgGU9NsgQq/mS5yWjNTI7D2oTnka8ask0kqEOHp3lTJoEh6MMvt2m23/PK4
+	 zJ+oy34CgTOpsgH5PEooAUflNPHH70KIKMkzY8nHbwSTNMKyhq1aBsTGREGBwuYxg85a9
+	 TsI1PYrRRLBbGn+Kv2V3jbUAD//EDcCMzb61UcAU29hDZuP+RuyFzVfINlqc0eb+B936J
+	 nyHK3f9jSpRQeGYfnwTs4WDDW9kiOp/EHUw2Njvl8SaWVzYZF9TStQoWWw51bL0wTtsi7
+	 sCgqHD0WysE93NXZUQ+vm9x9pwyzWw/N/K2gAFolL7hGPwzwa+ozUse5DeUiv1+V1PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMRqtloo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZDVh/+md";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C928606A31D;
-	Wed, 16 Dec 2026 15:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216C2606A31D;
+	Wed, 16 Dec 2026 15:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMRqtloo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53BB01F00936;
-	Wed, 16 Dec 2026 15:00:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZDVh/+md
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A3551F00936;
+	Wed, 16 Dec 2026 15:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433234;
-	bh=QLjBxG3ioh/5IHCQ06xKhXCP/f8MdMpww2B3mjdVaU8=;
+	s=korg; t=1797433237;
+	bh=xm88r8EhWVSU53MGk1JV8x+/JD+t4IUS5jM+c16OEtQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IMRqtloo+c2NS6zNg/ZgIVpFLRaKqHhi8JiQcLJjbUBJoo2I7Of6YqzEydoKEUIAi
-	 hPlP+b3iBZZRacvP6GmReE1R9frlqAdJp4Tfddx6kvcQ3PbRwEgfO/0SkvG9jp0DPu
-	 sMqbQjFnSwi6Mdw4u95Fza0fBeD7fhQWVv2b78+g=
+	b=ZDVh/+mdF55VuoGkmi9zMdJKCztqGA42UGyDg0cDfRB/8kaGsXCu5yasGrdTByOJ4
+	 vCtYDPB26sGJ4YEWzkobAF3jZ3rXHKmFto2yLpwYclovwIcQ8o/UKV8K+Qmp1vr1su
+	 AgSKi7okiDxYptUa6Em5es+BLkzRunUhJl+yMwhg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Oros <poros@redhat.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0133/1124] ice: lock VF config while changing its MSI-X vector count
-Date: Wed, 16 Dec 2026 15:37:54 +0100
-Message-ID: <20261216145345.927677697@linuxfoundation.org>
+Subject: [PATCH 7.3 0116/1124] netfilter: nfnetlink_queue: drain cleanup work on netns exit
+Date: Wed, 16 Dec 2026 15:37:37 +0100
+Message-ID: <20261216145345.519470413@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,103 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-[ Upstream commit 3ce88c9ab2caa47497304451bcb34a00db43cb3b ]
+[ Upstream commit 60c6d3f41fd2dc22e1782f2a1ba9cf1cd498cb1b ]
 
-ice_sriov_set_msix_vec_count() rebuilds the VF VSI and rewrites the VF
-queue and interrupt mappings without vf->cfg_lock. The PCI core only
-makes sure that no driver is bound to the VF, the PF can still reset the
-VF at the same time, e.g. from ndo_set_vf_mac() or ndo_set_vf_vlan().
-Such a reset rebuilds the same VSI under vf->cfg_lock, and one rebuild
-frees the VSI arrays that the other one still uses. Reproducer, with one
-VF that has no driver bound:
+NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its
+destruction through queue_rcu_work(). The RCU callback queues
+instance_destroy_work() on nfq_cleanup_wq. Queued entries retain
+entry->state.net, but nf_queue_entry_get_refs() pins only their
+sockets and network devices.
 
-  while :; do
-          ip link set $PF vf 0 mac 02:00:00:00:02:01
-          ip link set $PF vf 0 mac 02:00:00:00:02:02
-  done &
-  while :; do
-          echo 33 > /sys/bus/pci/devices/$VF/sriov_vf_msix_count
-          echo 17 > /sys/bus/pci/devices/$VF/sriov_vf_msix_count
-  done
+A migratable device can return to init_net as the old namespace exits.
+cleanup_net() waits for the RCU callback but not the work it queued.
+It can free the namespace before instance_destroy_work() calls
+nfqnl_reinject(entry, NF_DROP), which dereferences the old state.net
+in nf_hook_entries_head().
 
-The first MAC change already oopses, with RTNL held:
+A reproducer on unmodified mainline with KASAN and lockdep enabled
+reported:
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  RIP: 0010:ice_free_q_vector+0x16/0x140 [ice]
-  Call Trace:
-   ice_vsi_free_q_vectors+0x20/0x40 [ice]
-   ice_vsi_decfg+0x59/0xc0 [ice]
-   ice_reset_vf+0x38f/0x5a0 [ice]
-   __ice_set_vf_mac+0x10a/0x160 [ice]
-   do_setvfinfo+0x5d/0x450
-   do_setlink.constprop.0+0x57f/0xd20
-   rtnl_newlink+0x4a4/0x9b0
+  BUG: KASAN: slab-use-after-free in nfqnl_reinject
+  Workqueue: nfq_workqueue instance_destroy_work
 
-Take vf->cfg_lock for the whole change, like the other paths that
-reconfigure a VF do. It nests in the device locks of the PF and the VF,
-which the PCI core holds here; the reset paths take vf->cfg_lock without
-any device lock.
+The free stack included cleanup_net(). The trigger used
+initial-namespace CAP_NET_ADMIN and a migratable virtio-net device;
+it required no kernel modification or fault injection.
 
-Fixes: 05c16687e0cc ("ice: set MSI-X vector count on VF")
-Reported-by: Petr Oros <poros@redhat.com>
-Closes: https://lore.kernel.org/netdev/20261126094321.40071-1-poros@redhat.com
-Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Link: https://patch.msgid.link/20261202124956.18277-3-przemyslaw.kitszel@intel.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Drain NFQUEUE cleanup in the pernet exit batch. rcu_barrier() waits
+for pending RCU callbacks to enqueue their work; flush_workqueue()
+then completes that work before cleanup_net() frees the namespace.
+The batch hook avoids a barrier for each exiting namespace.
+
+Fixes: 936206e3f6ff ("netfilter: nfnetlink_queue: make hash table per queue")
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reviewed-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_sriov.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/netfilter/nfnetlink_queue.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/ethernet/intel/ice/ice_sriov.c
-index f893dff39aac6..7488a8c1c01ff 100644
---- a/drivers/net/ethernet/intel/ice/ice_sriov.c
-+++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
-@@ -957,14 +957,18 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
- 	if (!vf)
- 		return -ENOENT;
+diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
+index 90eab03572b64..ec40bf5e94559 100644
+--- a/net/netfilter/nfnetlink_queue.c
++++ b/net/netfilter/nfnetlink_queue.c
+@@ -2164,9 +2164,17 @@ static void __net_exit nfnl_queue_net_exit(struct net *net)
+ 		WARN_ON_ONCE(!hlist_empty(&q->instance_table[i]));
+ }
  
-+	mutex_lock(&vf->cfg_lock);
++static void __net_exit nfnl_queue_net_exit_batch(struct list_head *net_exit_list)
++{
++	/* Wait for RCU callbacks to queue instance cleanup work. */
++	rcu_barrier();
++	flush_workqueue(nfq_cleanup_wq);
++}
 +
- 	vsi = ice_get_vf_vsi(vf);
- 	if (!vsi) {
-+		mutex_unlock(&vf->cfg_lock);
- 		ice_put_vf(vf);
- 		return -ENOENT;
- 	}
- 
- 	/* No need to rebuild if we're setting to the same value */
- 	if (msix_vec_count == vf->num_msix) {
-+		mutex_unlock(&vf->cfg_lock);
- 		ice_put_vf(vf);
- 		return 0;
- 	}
-@@ -998,6 +1002,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
- 		 vf->vf_id, vf->num_msix, vf->num_vf_qs);
- 
- 	ice_ena_vf_mappings(vf);
-+	mutex_unlock(&vf->cfg_lock);
- 	ice_put_vf(vf);
- 
- 	return 0;
-@@ -1012,6 +1017,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
- 
- 	vf->first_vector_idx = ice_virt_get_irqs(pf, vf->num_msix);
- 	if (vf->first_vector_idx < 0) {
-+		mutex_unlock(&vf->cfg_lock);
- 		ice_put_vf(vf);
- 		return -EINVAL;
- 	}
-@@ -1024,6 +1030,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
- 	}
- 
- 	ice_ena_vf_mappings(vf);
-+	mutex_unlock(&vf->cfg_lock);
- 	ice_put_vf(vf);
- 
- 	return -EINVAL;
+ static struct pernet_operations nfnl_queue_net_ops = {
+ 	.init		= nfnl_queue_net_init,
+ 	.exit		= nfnl_queue_net_exit,
++	.exit_batch	= nfnl_queue_net_exit_batch,
+ 	.id		= &nfnl_queue_net_id,
+ 	.size		= sizeof(struct nfnl_queue_net),
+ };
 -- 
 2.53.0
 
