@@ -1,55 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440906;
-	b=pbju+MAsDl4B/14bfNX+gGblRgrhkHynU58K7WqbzXVUwG7kMvHWGkoL5T7HRKbAZjKO
-	 F7fewdq5LAD7NqLqxbo+Ihib29/bEX3lYr4PvLlQXmsC5TZOaJFxPe9U5GdPCZJCoeeaK
-	 XVxKyRKCbWdBiXM+3kB5UDR2G+N7PGXvTa3N1Kk58ecdTgj7wPr3CR5VPF9H+kyiQVyIg
-	 3IYlywZ7Wcu4cYhMoUaPZIa99KtcSzwhkLZvQZt5yPzjk0OL7uxPSCjCa764uGvXeqIQ4
-	 A72XwVwnsEVcJs/DcIN2ONh5OGPX3Q3F2WHec296UoJ/NzHqj8vxWdu+0Cebu0mGvBw==
+	t=1797440909;
+	b=XgMS37TqgpB6G4NO9A1f14U/l7aHAGgCIs5raerlDRLAm7ZmUB69yYkDld6xsdZZLaf2
+	 YxMNKtVBhOekWvbm/LxzXkTakFG337k5fxYSrg7I9lwfueENtPmLPdN36GtQIPOnWeYJe
+	 yhpV72iZWgJNBRJxt/V99DCOAvhSfash9EftkdqS+r2mA3iph6uA70W65lFL8YUNlp6fK
+	 ALeu5ynL0VUPij0lQP2s1Yigu7yHCCrJVrLLywS6Kdz23uB3JoPFhng/iuU/gLfwH16D0
+	 UlJpycmeLU2r3OEfvhiKcMPRSWELWtXaDxYEi8APcLI/IK1cICHn/rJEECOjGTwnKfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gKiBcpLXPTz6ZnJyta/vrnyhnzlUwvZcFaTpuvZsKZQ=;
-	b=MCcuQpk+6cXnf+tA+D38mbnyzcVuVTjE5oX4/JMnRYY/HivrroaoW378FOj11ZkccPJk
-	 k4Zb6yZrwa9jPHoTvNH7HbCUCyV+nU88Y942r6xIypki223deZar/bix4VYcJRGcXLLad
-	 mW7tuc/BFU9/iagK+jIWhwD6u5hesbZ0AXcQOBjeIIgLLJUor+YiBxoNZaNOW+2UjsuSi
-	 JcuXQFx6NhF8JJLKb0pBfaLwNy/WcuQZNydYtdCnMo8QfepAPqrDZiP9+WP//xCkEdN+C
-	 Z9LpHuGd4VFac3hc5wutuItkwUmPuHE62D2URIVoKetCLPPylRFYzMltrnO2PP9RYyg==
+	bh=iONJP9MivfMlvrIakerSaq3QcntQgp+g92zeP6Ps49U=;
+	b=atPE12we6NiwUp1nz8QM50xer+sFMRTY4SBQieQijMdCgul4w0FhIbNw3xD6b3vaF4gt
+	 uzziVfTM0mInJbd9J/zZueUPKrgc8bu8RbXVpToAjFKNya+AP5Cw/kaTYNTKXT0ZZ/j2B
+	 AafLDC2stytDzZ8zZg5YUZ3oi4xVF8l6oscOzmFotrsWl48opi5gwBh6q8vVUtsmeMXsy
+	 9Qw2X4ajZv3CSlsUNLUw88r3oPHlklRiZeKuMvT6V/+cEurnWzQZxtddMowPn4w0qE+Js
+	 L/N7qamdnkFtRzjg+kzPV9bNOa6DRgPdF7To9SbAQkAqcfX9m7M6bC1gM79vGF8w/HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="GYzq/ZUH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sJkyC1yI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90DD606A31D;
-	Wed, 16 Dec 2026 17:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CD3606A31D;
+	Wed, 16 Dec 2026 17:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYzq/ZUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3321F01562;
-	Wed, 16 Dec 2026 17:08:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sJkyC1yI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70A51F00936;
+	Wed, 16 Dec 2026 17:08:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440906;
-	bh=gKiBcpLXPTz6ZnJyta/vrnyhnzlUwvZcFaTpuvZsKZQ=;
+	s=korg; t=1797440909;
+	bh=iONJP9MivfMlvrIakerSaq3QcntQgp+g92zeP6Ps49U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GYzq/ZUH2ADAV5zwa7b1Of1vdo103+blCrw9f9Q2xPPVPTAUGYzSaOt6k9Aop5vA8
-	 vQ6lNVM60LWpwqSvc6TO/zJMb8aty2ODSVAosTB1QcepfyfdXcFXwjSJkC75rc9xia
-	 NJfA4rRH/4ELzxkVJ63Fp9o2QWO2JVob14tOg8d4=
+	b=sJkyC1yIox5CYf56Ljm/ffRAlUg/nqLpzVCjA4LtDzDKEWIk6/l2yCkZucmXLpISq
+	 r8yBkFaVq+2bCW3VTcF7umByWrLhLm8mz4Z5lUn79zRuZxhNbViAOOIOR9j6A1a9J1
+	 lSZTkbd3lc/6zgDmHebUp9UTlqQ5xJmO30L5zAgc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <yi1.lai@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
+	Paul Moses <p@1g4.org>,
 	Namhyung Kim <namhyung@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexey Budankov <alexey.budankov@linux.intel.com>,
+	Ian Rogers <irogers@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 236/747] perf jevents: Dont encode MSRs with no value
-Date: Wed, 16 Dec 2026 15:45:06 +0100
-Message-ID: <20261216145312.200737221@linuxfoundation.org>
+Subject: [PATCH 6.12 237/747] perf record: Skip affinity for per-thread mmap buffers
+Date: Wed, 16 Dec 2026 15:45:07 +0100
+Message-ID: <20261216145312.227401720@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,39 +78,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Paul Moses <p@1g4.org>
 
-[ Upstream commit 1c264cb18f718bd30f9763de2f0fc65ecc0073fb ]
+[ Upstream commit 82838789646f9f5881dd1c8b3a3c960ee2a28772 ]
 
-Fixes the events mem_trans_retired.load_latency (EMR) and
-mem_inst_retired.latency_above_threshold_0 (NHM, WSM) that were having
-their ldlat= value encoded as python's None.
+Per-thread mmap buffers use CPU -1 to mean any CPU. Combining --per-thread
+with --affinity=cpu passes this value to __set_bit() when constructing the
+reader affinity mask, causing an out-of-bounds bitmap access and SIGSEGV.
 
-Fixes: ffc606ada3d7d8b2 ("perf jevents: Add python converter script")
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202611050801.67bb4af4-lkp@intel.com
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
+Program received signal SIGSEGV, Segmentation fault.
+0x0000555555f3488e in mmap.mmap ()
+#0  0x0000555555f3488e in mmap.mmap ()
+#1  0x0000555555e2f7bf in mmap_per_evsel (evlist=evlist@entry=0x7fffedcc1150, ops=ops@entry=0x7fffffffaf50, idx=idx@entry=0, mp=mp@entry=0x7fffffffaf70, cpu_idx=cpu_idx@entry=0, thread=thread@entry=0, _output=0x7fffffffaf08, _output_overwrite=0x7fffffffaf04, nr_mmaps=0x7fffffffaf0c) at evlist.c:598
+#2  0x0000555555e2ef96 in mmap_per_thread (evlist=0x7fffedcc1150, ops=0x7fffffffaf50, mp=0x7fffffffaf70) at evlist.c:650
+#3  perf_evlist__mmap_ops (evlist=0x7fffedcc1150, ops=0x7fffffffaf50, mp=0x7fffffffaf70) at evlist.c:748
+#4  0x0000555555f2150d in evlist.mmap_ex ()
+#5  0x0000555555db0b0a in record.open ()
+#6  0x0000555555dadea7 in __cmd_record ()
+#7  0x0000555555daca89 in cmd_record ()
+#8  0x0000555555e27d53 in run_builtin ()
+#9  0x0000555555e277cf in main ()
+rip            0x555555f3488e      0x555555f3488e <mmap.mmap+382>
+rax            0x7fffef9e9bd0      140737213537232
+rbx            0x7fffedd249a0      140737183369632
+rcx            0x3ffffffffffffff   288230376151711743
+rdx            0x8000000000000000  -9223372036854775808
+rsi            0x0                 0
+rdi            0x7fffef9e9bd0      140737213537232
+   0x555555f34876 <mmap__mmap+358>:	movswq 0x10(%rbx),%rcx
+   0x555555f3487b <mmap__mmap+363>:	mov    0xb8(%rbx),%rax
+   0x555555f34882 <mmap__mmap+370>:	mov    $0x1,%edx
+   0x555555f34887 <mmap__mmap+375>:	shl    %cl,%rdx
+   0x555555f3488a <mmap__mmap+378>:	shr    $0x6,%rcx
+=> 0x555555f3488e <mmap__mmap+382>:	or     %rdx,(%rax,%rcx,8)
+   0x555555f34892 <mmap__mmap+386>:	lea    0x17711b(%rip),%r14        # 0x5555560ab9b4 <verbose>
+   0x555555f34899 <mmap__mmap+393>:	cmpl   $0x2,(%r14)
+   0x555555f3489d <mmap__mmap+397>:	jne    0x555555f348f7 <mmap__mmap+487>
+   0x555555f3489f <mmap__mmap+399>:	mov    0xb8(%rbx),%rdi
+   0x555555f348a6 <mmap__mmap+406>:	mov    0xc0(%rbx),%esi
+   0x555555f348ac <mmap__mmap+412>:	lea    -0x430(%rbp),%r12
+
+Only construct and apply reader affinity masks for buffers with a
+nonnegative CPU. Skip the reader-side bitmap operations as well, since
+per-thread buffers no longer allocate an affinity mask.
+
+Fixes: 8384a2600c7ddfc8 ("perf record: Adapt affinity to machines with #CPUs > 1K")
+Signed-off-by: Paul Moses <p@1g4.org>
 Acked-by: Namhyung Kim <namhyung@kernel.org>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexey Budankov <alexey.budankov@linux.intel.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/pmu-events/jevents.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/perf/builtin-record.c | 2 +-
+ tools/perf/util/mmap.c      | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 87cbbafb41e08..854ac355bf780 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -384,7 +384,7 @@ class JsonEvent:
-         event += f',{value}{canonicalize_value(jd[key])}'
-     if filter:
-       event += f',{filter}'
--    if msr:
-+    if msr and msrval:
-       event += f',{msr}{msrval}'
-     if self.desc and extra_desc:
-       self.desc += extra_desc
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index c281718fc6a10..a1b06f6b50d3c 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -1514,7 +1514,7 @@ static struct perf_event_header finished_init_event = {
+ 
+ static void record__adjust_affinity(struct record *rec, struct mmap *map)
+ {
+-	if (rec->opts.affinity != PERF_AFFINITY_SYS &&
++	if (map->core.cpu.cpu >= 0 && rec->opts.affinity != PERF_AFFINITY_SYS &&
+ 	    !bitmap_equal(thread->mask->affinity.bits, map->affinity_mask.bits,
+ 			  thread->mask->affinity.nbits)) {
+ 		bitmap_zero(thread->mask->affinity.bits, thread->mask->affinity.nbits);
+diff --git a/tools/perf/util/mmap.c b/tools/perf/util/mmap.c
+index 3033b454643b4..4bd77fd5cae2b 100644
+--- a/tools/perf/util/mmap.c
++++ b/tools/perf/util/mmap.c
+@@ -281,8 +281,8 @@ int mmap__mmap(struct mmap *map, struct mmap_params *mp, int fd, struct perf_cpu
+ 		return -1;
+ 	}
+ 
+-	if (mp->affinity != PERF_AFFINITY_SYS &&
+-		perf_mmap__setup_affinity_mask(map, mp)) {
++	if (cpu.cpu >= 0 && mp->affinity != PERF_AFFINITY_SYS &&
++	    perf_mmap__setup_affinity_mask(map, mp)) {
+ 		pr_debug2("failed to alloc mmap affinity mask, error %d\n",
+ 			  errno);
+ 		return -1;
 -- 
 2.53.0
 
