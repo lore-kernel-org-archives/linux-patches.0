@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442743;
-	b=x6qPsqDhsC57Yjv76uMizlqCZphHsAyafe3ebcyzRgfEOG1Egnr01AXGiCTq5hhz77vi
-	 gLkVq61pYe0odi9F3+qkqJnzsrYsblgJVhRak3pZZc4OO6ZVGEWw0uLv2Oqs8PZMa7bxk
-	 nHHh4hAYlJggkyzMptKwwDH2NOUVXo0G01i9xBbghXVDzIsdtGfGPKxE90x4FC33THmYJ
-	 TzryQR5Q9pp+UHddmQYt0T03UJ80fTks+D3sKkDWdlm8UxIPzJDp7msCKMgCv/q8rUbFs
-	 upAlVuQd7IJmiLUF9QIk31ERGNDySbBd8VEmkXldc4uoXI3rodXjMVQJxCGALn8UyIw==
+	t=1797442746;
+	b=H79JzH7ki2AgI0BW23xrXFyatVZWbrI74XHWfC+L3H2eRE4McnZ18vtewWapheqUei3T
+	 tuLM8seIpPpLivOis0X6MDZNY455q2T0Q6SMM7yYLaSNBdJz0ZvynZwCidEdfapwy/Eis
+	 wbzknuWOO8YZaS6ir5ycftaKheoAKshT3ZZfvZqqt2l2aQaV41pfvLWKK6NgGWjaqtgNo
+	 j1DB+d0nLqVmH9MSNNa3W09GtZwH0Xy7HKCVv6Ae3ZszfqKHZ2o499CIjM/HFaRJa8U5p
+	 fWnNPVT1BnfbpUtDrdFKFequlGhwVzEUfpjB8fqs2ism6ssHOx139REEtimbEx6v2Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rIIjDilL1P9UcpXtxQ5OOSLKfbZrbcJYLGucaYWaN0w=;
-	b=LWDXvlFdKv8ZeL3EQDINRJ6sn/peHaCi1Uv2qDK0zz4ueKIxeCgclzo/2wLvyK3fsHIW
-	 ifNnZcg7U8OM6arfoQa1fx0aRm+7ZmpTgWsjyfxlAyUCYlThal19YoVK3rcAkrNXPU2MV
-	 t/97WZiO8FU9P1AqFJe5n+ZhtvXwFp+O8y7/Z5Z2d9PBi03dyMiieBzV0T2FSyTPu+u6t
-	 GKM1M8T6pQyIdIVnDpAj+8LVT/4xoDjMSwOQwwm12ryuwF65hZXd0GQqwSxDX40Tp/8mI
-	 nmJGRM2m0uQJ6iy+y19Tk/c+GJAS9/r6NZf8zmq/It6fJg/tH5KkYW1rBrL9lE2eYLQ==
+	bh=UJN2Fium/UPbRGPQTqU2HSCGezgsy2/yUlosHtei33s=;
+	b=yx0vCc2GH+x34kzg+3WrV4MpFwg4GJtzZRgLai/eB9WsGvE0vECVJDHczd0pNQswlg5t
+	 U92sQJCk55b751e1a14ijK7KUmiMzlq5FkSvrugpZo2uqPPZLKZCpkPUE3dxKi3eHOujd
+	 fE6zKtWsZLV2tuKYhUbzF/NDCWUMA5/z7mp3jgN5iVysmFkNkgHLU+qomHiNd2zhDNYNV
+	 ez+1g/QEWd1vKVSUlXVK6FFK2Z5KAxxbskO/QpoqC6YoAdqyHS6JKtqi1zAHrshOT1t1c
+	 pjQn+OD4JAdJvmfO2i/4yWJ7ERltRNaY8zF/NL67OeFKHrKlBjtrQakY2f8T8B44m1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yc6DKoMs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUnxn6sr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5257606A31D;
-	Wed, 16 Dec 2026 17:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7952B606A31D;
+	Wed, 16 Dec 2026 17:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yc6DKoMs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD9F1F00936;
-	Wed, 16 Dec 2026 17:39:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUnxn6sr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D042C1F00936;
+	Wed, 16 Dec 2026 17:39:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442743;
-	bh=rIIjDilL1P9UcpXtxQ5OOSLKfbZrbcJYLGucaYWaN0w=;
+	s=korg; t=1797442746;
+	bh=UJN2Fium/UPbRGPQTqU2HSCGezgsy2/yUlosHtei33s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yc6DKoMsCd6/rMQRobHX8FaBanIWG+OAQDd60SW5FEydDMjO2brdyKRM9qlHcYKzK
-	 mRL8e5eMpHYH2RH3g6bcdtQZm0QGxZQuCrV4fUBzAsgCK6qwsSas+u9gDjKnUumXCs
-	 wVcSlDT+AoERxREwlaZupDkNqgMOwWTPvajEyR/c=
+	b=rUnxn6srbsJf06oVgQTRaoZCoRwycZaAiSGQbcUwgAD6bdx0oY99gQ1G2gU1yXF6w
+	 mCa57iuruH/mixEtRvowQpB9sRv/TdjKTy5muOStpKXjMSHMMqpl/Iqq7lyORif8G7
+	 GVCgxx+gj1gDG7DKJXS8yR+JVkOnE6nT6JvWfAng=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryosuke Iwahashi <ryosuke@ikotaslabs.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 118/631] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
-Date: Wed, 16 Dec 2026 15:44:54 +0100
-Message-ID: <20261216145257.207306265@linuxfoundation.org>
+Subject: [PATCH 6.6 145/631] fou: unclone skb before changing the outer header on receive
+Date: Wed, 16 Dec 2026 15:45:21 +0100
+Message-ID: <20261216145257.989206070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,108 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 
-[ Upstream commit e048a66805d89abb1694a6cdb3353a0ec2322792 ]
+[ Upstream commit 89ca1693647dd3118c4185a02044ec913a3e890b ]
 
-nf_ct_frag6_reasm() resets the transport header to the fragment header,
-this is confusing the stack in case an IPv6 extension header precedes
-the fragment header.
+fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
+payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
+holds a copy), that copy sees a wrong outer length.
 
-Do not use the transport header when dealing with fragments, simply
-adjust the transport header after the frag_hdr is removed on reassembly
-if it was set.
+Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
+guehdr afterwards in gue_udp_recv().
 
-Heavily based on patch by Ryosuke Iwahashi.
+Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
+and IPv6 while an AF_PACKET socket holds the received frames: the outer
+length it reads is no longer modified.
 
-Reported-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Link: https://patch.msgid.link/d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com/
-Fixes: 6aafeef03b9d ("netfilter: push reasm skb through instead of original frag skbs")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
+Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/netfilter/nf_conntrack_reasm.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ net/ipv4/fou_core.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 1898c3bfb859a..7c4f8f0c1ed55 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -321,8 +321,9 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 			     struct sk_buff *prev_tail, struct net_device *dev,
- 			     int *refs)
+diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
+index d9ca9c1f24a37..db3a3bee72026 100644
+--- a/net/ipv4/fou_core.c
++++ b/net/ipv4/fou_core.c
+@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
+ 
+ static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
  {
-+	int payload_len, unfrag_len;
-+	struct frag_hdr *fhdr;
- 	void *reasm_data;
--	int payload_len;
- 	u8 ecn;
- 
- 	inet_frag_kill(&fq->q, refs);
-@@ -349,14 +350,20 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
--	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-+	fhdr = (struct frag_hdr *)skb->data - 1;
-+	skb_network_header(skb)[fq->nhoffset] = fhdr->nexthdr;
- 	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
- 		(skb->data - skb->head) - sizeof(struct frag_hdr));
- 	if (skb_mac_header_was_set(skb))
- 		skb->mac_header += sizeof(struct frag_hdr);
- 	skb->network_header += sizeof(struct frag_hdr);
- 
--	skb_reset_transport_header(skb);
-+	/* Adjust transport_header if it points to the memmove'd area. */
-+	if (skb_transport_header_was_set(skb) &&
-+	    skb_transport_header(skb) < skb->data)
-+		skb->transport_header += sizeof(struct frag_hdr);
++	if (skb_unclone(skb, GFP_ATOMIC))
++		return -ENOMEM;
 +
-+	unfrag_len = -skb_network_offset(skb);
+ 	/* Remove 'len' bytes from the packet (UDP header and
+ 	 * FOU header if present).
+ 	 */
+@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
+ 	if (validate_gue_flags(guehdr, optlen))
+ 		goto drop;
  
- 	inet_frag_reasm_finish(&fq->q, skb, reasm_data, false);
++	if (skb_unclone(skb, GFP_ATOMIC))
++		goto drop;
++
++	/* guehdr may change after unclone */
++	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
++
+ 	hdrlen = sizeof(struct guehdr) + optlen;
  
-@@ -369,8 +376,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* Yes, and fold redundant checksum back. 8) */
- 	if (skb->ip_summed == CHECKSUM_COMPLETE)
--		skb->csum = csum_partial(skb_network_header(skb),
--					 skb_network_header_len(skb),
-+		skb->csum = csum_partial(skb_network_header(skb), unfrag_len,
- 					 skb->csum);
- 
- 	fq->q.rb_fragments = RB_ROOT;
-@@ -449,7 +455,6 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 
- int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- {
--	u16 savethdr = skb->transport_header;
- 	u8 nexthdr = NEXTHDR_FRAGMENT;
- 	int fhoff, nhoff, ret;
- 	struct frag_hdr *fhdr;
-@@ -478,9 +483,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
- 		return -ENOMEM;
- 
--	skb_set_transport_header(skb, fhoff);
- 	hdr = ipv6_hdr(skb);
--	fhdr = (struct frag_hdr *)skb_transport_header(skb);
-+	fhdr = (struct frag_hdr *)(skb->data + fhoff);
- 
- 	rcu_read_lock();
- 	fq = fq_find(net, fhdr->identification, user, hdr,
-@@ -494,10 +498,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	spin_lock_bh(&fq->q.lock);
- 
- 	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff, &refs);
--	if (ret == -EPROTO) {
--		skb->transport_header = savethdr;
-+	if (ret == -EPROTO)
- 		ret = 0;
--	}
- 
- 	spin_unlock_bh(&fq->q.lock);
- 	rcu_read_unlock();
+ 	if (fou->family == AF_INET)
 -- 
 2.53.0
 
