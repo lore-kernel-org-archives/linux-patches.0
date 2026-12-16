@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442613;
-	b=jjkvG8DlZQI0Y9XVjwqaf02vJ00j5pGYbK/51iTJSWnnspYeyULOSUIVjLVkAFnctyK2
-	 gX/CfgZZiNvtFlpsrl+gaDqMgh/SKCsvh3c+AFqc8oR6PMA2Xk68H3L5Yx45mFianrTlF
-	 IuGaMHFwftZAyBYGe7kDxc/6ROe0E4Zyp56W3ZnizsbmB3+6xN0rLz6OgAY8bPYPtNxjm
-	 xVwG3EQ1ayA+55N2XiS4n/e1EVHKy+JM+EwSAFl/alCrptPadWt/fpTKyBdPWZHsgYejT
-	 oZiQjv2+vbaZkOLbkYqxfBXBVjaHhUxl2BAbjrIr0F4s4ilSuSkFITT0UXafBdJTlDw==
+	t=1797442615;
+	b=TT/nvYmbWKjD/bK7v16hjFPLPiM7V0FP3OZCVyJssscRLobhwZy5gZ6MqI9P5Dom1SQM
+	 k6BTcuRukYJDQaeNtlRiBWBD1P7bvWA1sMW5VJdXhaFO1fBKkscwXKKUaaecoMSojKwhc
+	 Dlup/OSH+nbAuIz3W6iDLb7H9z4TxpoJ6Ae87RCbSf5ke+dyIqcxNQnMCe+46RZ18FYFw
+	 JpRcfSqNuGyNHT+pmYU0/WXFJt+Rhx95xKJ1ZdwIHWapXwQnOvHcLMTvV6HZjo+qRPA/b
+	 q82K7PeKwwMKa48+dz6y+rFw3z1nJrLEPJPKDYC4Xc4YSGDXSyNx3J1EVSe+jRWDidw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442615;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RA9Alnglad4VbGnz2ObVFhcBK7U+XxBQOS+J2Qyk/Dg=;
-	b=b8Vuc52249tZgRo4+rDN3F3qh1PeB9lKKs3O9GYnozbKU1UASomkuZYYWsWaQkClXdwy
-	 bvE03vQuK3ukcZzL+lfFvIjXLN9kjeqs4rek/fGCaMXj7M6iHa9v80DYSmWM3h94xAd8t
-	 zbmJTc0MQ+YaFyZSm26DqU1TRx2umhNvyONVa/5ph+5PDG4im9WSOxvxbmpAG7CB/bBHT
-	 Iun+c0u2xTr9hv3fp/YzEoCPaDDNY7vGaMSbq7FbGToRMm3D+6ehiRC+c0aihVzmxaAad
-	 QU1RWqBgtoPZaTBlsSmGi4CzTn9Dw8vGtC2KRRLO4RHbH3VzvKPrF+7EkDRVcAt892w==
+	bh=uJzjVYSB7LoIDNQ+EdgcK/8Ay7nQx2bdzV6bRoAA6uk=;
+	b=wa5qAbBhCc8r58qcIwIEJsbpY8fPBr2NzWm+It9ThkLkDO2HVJsdeAX0MnhS3avfrsSg
+	 a+OOdM88yh7q/wSE0U2t0nfpqKGAAwK1CRe9/IZK3R1Es4m9sF5+Nz/94fKOshCznkVUW
+	 cvZrdtxAt/5j6iLa2441gPvgMc9kl5ssOMWtFDTr8KXosKK65adQE2qog+kq9EoP5wlrt
+	 WkNsgsSBzFFjNVKuQ1DwZOChP4ZYXmQ0xS6N1vn/A+9lbUjm1dQs8ttsbcBN8LZ4nejOn
+	 p0T3zXH6e4HOnXBYwrwY/isl+Eu2CPQIl1nhMC7tUqPhz4jaFd3zyIlfzvKXMt+RJ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujbIg0jL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cED/7F9z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDA1606A31D;
-	Wed, 16 Dec 2026 17:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA769606A31D;
+	Wed, 16 Dec 2026 17:36:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujbIg0jL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CB791F00936;
-	Wed, 16 Dec 2026 17:36:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cED/7F9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30C2A1F00936;
+	Wed, 16 Dec 2026 17:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442612;
-	bh=RA9Alnglad4VbGnz2ObVFhcBK7U+XxBQOS+J2Qyk/Dg=;
+	s=korg; t=1797442615;
+	bh=uJzjVYSB7LoIDNQ+EdgcK/8Ay7nQx2bdzV6bRoAA6uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ujbIg0jL8JYvc3iB1S9PT6UBh+7NxrouS01jr8Su/wFusSPvFEDcFGw5UHuEuGMI5
-	 Vs46oYxaJg3IdUZyyp6+qYiRYX/xQuVQvV6b5xs0kEL5eKeAxGlVhxC/mtoIIXqUiq
-	 Vhx2efuQkssguTTWohPpBjbRTlq9qD3/wWyodbIk=
+	b=cED/7F9zbXRrvZL1Vhn8rBa+hqUxGls7KRc+mKOkX71PpP/gherePMO8TwCJzJ1tj
+	 PvkBK7NDVvdCEUMYekDbZ/Ol9ivKuXf7ICV6K8SlGGHUiRWAdg+fbjC07RhTJTDv+z
+	 HsQ5EIObQQ4gUUNAOc3ywT6DvUn1KiHqlbEzieHw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
+	syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Allison Henderson <achender@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 098/631] tcp: Pass inet6_iif() to __inet6_lookup_established() in tcp_v6_err().
-Date: Wed, 16 Dec 2026 15:44:34 +0100
-Message-ID: <20261216145256.694097870@linuxfoundation.org>
+Subject: [PATCH 6.6 099/631] rds: free zerocopy cookies when the socket is destroyed
+Date: Wed, 16 Dec 2026 15:44:35 +0100
+Message-ID: <20261216145256.719439213@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,62 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit 1c634da101e31ff65c055ac1fe0534f9184a9345 ]
+[ Upstream commit 43435bd91b77c5c5716a9e30c04a3d1a3734d2ca ]
 
-tcp_v6_err() passes skb->dev->ifindex to __inet6_lookup_established().
+rds_release() frees the zerocopy completion cookies still queued on the
+socket, but more can be queued after that. A cookie is only queued when
+the last reference to its message is dropped, and rds_send_drop_to()
+does not wait for references held elsewhere:
 
-When ICMP is sent to a local address not on loopback device,
-ip6_rt_get_dev_rcu() sets dst->dev to lo and ip6_rt_copy_init()
-sets rt6i_idev to the actual device.
+ - over loopback, the receiver's queue holds the message itself, so it
+   outlives the sender if the sender closes first;
 
-In ip6_rcv_core(), skb->dev is still lo, but IP6CB(skb)->iif
-is set to ip6_dst_idev(skb_dst(skb))->dev->ifindex.
+ - rds_send_xmit() holds a reference to the message it is sending, and
+   may be running in a worker or in another socket's sendmsg().
 
-So skb->dev->ifindex is 1 while inet6_iif(skb) points to the
-actual device.
+rds_message_purge() then adds the cookie to the closed socket and drops
+the message's socket reference. Nothing empties the queue again before
+the socket is freed, so the cookie is leaked:
 
-Since tcp_v6_err() passes the wrong ifindex, such an ICMP error
-is not delivered.
+  unreferenced object 0xffff88812a3e1880 (size 64):
+    backtrace:
+      __kmalloc_cache_noprof
+      rds_message_copy_from_user
+      rds_sendmsg
 
-For example, this script creates a socket bound to tun0 and
-generates ICMPv6 Port Unreachable to it, but the socket cannot
-receive it and getsockopt() fails:
+Free the cookies in rds_sock_destruct() instead. Each queued message
+holds a socket reference until its cookie has been queued, so none can
+be added after that. The purge doesn't sleep, so it is safe in the RCU
+callback that destroys bound sockets.
 
-  --ip_version=ipv6
-   0 `ip link set lo up`
-  +0 `ip6tables -A OUTPUT -p tcp -j REJECT`
-  +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-  +0 setsockopt(3, SOL_SOCKET, SO_BINDTODEVICE, "tun0", 4) = 0
-  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
-  +0 getsockopt(3, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
-
-Let's pass inet6_iif() to __inet6_lookup_established().
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261128080700.3828378-9-kuniyu@google.com
+Fixes: 401910db4cd4 ("rds: deliver zerocopy completion notification with data")
+Reported-by: syzbot+b3f058b8e3b0d80d5bfb@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=b3f058b8e3b0d80d5bfb
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Allison Henderson <achender@kernel.org>
+Link: https://patch.msgid.link/20261130145025.123903-1-ngocthang2710.1999@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/tcp_ipv6.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/rds/af_rds.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 6c41e0d18bec1..8fac727f7061c 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -389,7 +389,7 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 	sk = __inet6_lookup_established(net, net->ipv4.tcp_death_row.hashinfo,
- 					&hdr->daddr, th->dest,
- 					&hdr->saddr, ntohs(th->source),
--					skb->dev->ifindex, inet6_sdif(skb));
-+					inet6_iif(skb), inet6_sdif(skb));
+diff --git a/net/rds/af_rds.c b/net/rds/af_rds.c
+index 942ee11c67a9f..82577773766d8 100644
+--- a/net/rds/af_rds.c
++++ b/net/rds/af_rds.c
+@@ -77,7 +77,6 @@ static int rds_release(struct socket *sock)
+ 	rds_send_drop_to(rs, NULL);
+ 	rds_rdma_drop_keys(rs);
+ 	rds_notify_queue_get(rs, NULL);
+-	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
  
- 	if (!sk) {
- 		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev),
+ 	spin_lock_bh(&rds_sock_lock);
+ 	list_del_init(&rs->rs_item);
+@@ -668,6 +667,9 @@ static void rds_sock_destruct(struct sock *sk)
+ 
+ 	WARN_ON((&rs->rs_item != rs->rs_item.next ||
+ 		 &rs->rs_item != rs->rs_item.prev));
++
++	/* Messages hold a sock ref until they have queued their cookie. */
++	rds_notify_msg_zcopy_purge(&rs->rs_zcookie_queue);
+ }
+ 
+ static int __rds_create(struct socket *sock, struct sock *sk, int protocol)
 -- 
 2.53.0
 
