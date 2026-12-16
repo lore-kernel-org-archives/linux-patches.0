@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444237;
-	b=2g6d4C/37d77g/UI4G2MNdC55GMKagGVkSXEx0h70W0+JRfVP0rxJL/IEnfcHbhM6f4S
-	 wy7aZORDSpIfJ1cL2AWHI9gUSfOHEG+V9o3KEND7DGezM2eoyCUBwBioOS31RsHhJUbfU
-	 qVcR/kxttIm7n7oCXDHWjmk+CsW5q30eejO1/2W4OV58mMDRJCTsSgmkuvu1/PWrKPrzk
-	 Af2h1whSpfDR4OQQwaVffGDajMTzLGw0qgE34EY/4GYUEgiDU2I8z6AobQj+j6or5fEJL
-	 SqdmrKV4okqHEDnl+FFZJKvmD8BewlD4ijhUznwIsAG1qkoZI2Gjox7UM1UhzbXlqkQ==
+	t=1797444240;
+	b=4MTm3A/sv/BEWXSWmjL0CFe+96fBJ4yipun+wvY8/B8rrufVZPenCcZ2Zhg4fUeD5qP/
+	 FtBgRDnDbwTqJvmJCTPyY77vsBzc7rm9EkslRAJtelKl6JGjMozxGP7rKBQsGdbRfafS/
+	 vPzSEHVT9H1IOlKzZu3X6eNQ+t8GWugnyu1Lam034Rviell5yOCANg4MsdebB6Metq8wg
+	 zmxYPRIjZxx6Hq0HZIJlZ1gT8t5SQeuT2xGDHK6MWhj8UcKQ5GhStX4y6V4T+iBp67tdu
+	 NpT4FpKHQoAW8Yc/L8Aom4JvB9BZVNO4GWgMWF1pMrcG8Z9Q/AeyRV/qtjn3Pv7Nayg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VrAZc9d73j7mAS7Jv0x5nysDW89RWOLIXYl4EGxPZQc=;
-	b=sKmFsTTn7bmIXMbG8iiBluWL+yVYq7I63CUVbLGN6CsnSQJelnyx3a0f3Vt/wNWMBQ+R
-	 Ms4Lfb13MLn3SHNNAww0txtm1ks/Ige5j3qx7l9WvPe5aIZpYLowPzB1uCOYwH/CV3wJM
-	 TKIr4pEAqZkzIhRBGV8/Qoy/hQ2FWOvGMN+9fiO7R8jbPcCfAcvz++kQmaGr0kocmKaW6
-	 j2D1zRqwq0KFOrMBaIJrWz9OOBg7pn+9h8ZRI2Y8ynLjnl0ur9T2gD43zs467vn727OBb
-	 34p2lMpSYdvGeUMjsTeZ2Nb0peWpY0fRiGJpdbtAewkbEW8h0uGDe8FxedIeqf33Lxg==
+	bh=omz7wsIWFSOjDhWox8cqCYgLAopbvmKm741fqTnCtlQ=;
+	b=hWFnVtt50KFMj2SXjKELlwyX66RHM3u3jVa/KraL09ktuhExE0M8d2vtS4SCmHuyvh7s
+	 FTxB7enGoLWmN4E5hkOUto174KXEl71VzLzav/RnE0FKhl7DdL2V/33i9AHf3r176l5lY
+	 mamtRhw7x4MP7gCnCNBT2teTA8QjAaWabFN93dnynbPlgVNB7hR0WWyede1Pw9HkNJQ+S
+	 LKAvF20hea7Pc1dKuSQBYPPMvA6idBINYJk2+jrEygxR777R6wlPFAInfGrJYzHrb7tWi
+	 HoYPiuLkhDopOfNOSQc752VnHZW2ss4kZZrxP2xyaNqp7K//u2iJPelr1G0B4fs2Iyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LP+wKn3C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=naSwFkcL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FC6606A6AF;
-	Wed, 16 Dec 2026 18:03:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF0E606A326;
+	Wed, 16 Dec 2026 18:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LP+wKn3C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7DE1F02804;
-	Wed, 16 Dec 2026 18:03:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=naSwFkcL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D58C1F01808;
+	Wed, 16 Dec 2026 18:03:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444237;
-	bh=VrAZc9d73j7mAS7Jv0x5nysDW89RWOLIXYl4EGxPZQc=;
+	s=korg; t=1797444240;
+	bh=omz7wsIWFSOjDhWox8cqCYgLAopbvmKm741fqTnCtlQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LP+wKn3CUP2Kao4mq1EKQbQ/LB1v5ftgTiIA2xQNRuCo0PnWSEFkRvbLEua8ENqDr
-	 kfBHMT6lIbUE3Xp8m4crwEgvQAaiyV3WF7UcMHN7HGPTpLybWe1FDc+cu0UB4IVMCF
-	 OP0Pi6ZbN9Eu5C3GoaT13lSO4Nocx5351Ly8QkQI=
+	b=naSwFkcLMBFyLAm6m6DApbiyP2OlBsf2NnZ3J4LSY1/loKPhqOQtpDmvwW6HB4w66
+	 CcbO/ZleIbLyWAp3WwIEFh0cBgFRllC/e2mI34iYcjwOxwedH+SBx+CRx1ReOX5kK/
+	 ipF4oB4TH6HaHQYkKY6Pg54CkuBNNJhitTTdE9Xo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kiryl Shutsemau <kas@kernel.org>,
 	Chris Mason <mason@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Zi Yan <ziy@nvidia.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Chris Down <chris@chrisdown.name>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Alistair Popple <apopple@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 011/540] mm/huge_memory: flush dirty file PMDs before removing rmap
-Date: Wed, 16 Dec 2026 15:44:28 +0100
-Message-ID: <20261216145246.528940000@linuxfoundation.org>
+Subject: [PATCH 6.1 012/540] mm/migrate_device: fix use-after-free of the anon rmap
+Date: Wed, 16 Dec 2026 15:44:29 +0100
+Message-ID: <20261216145246.556739983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -74,157 +73,128 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-[ Upstream commit c818150bf00b0b42ff02bffc6a2c36d4f0ff7a52 ]
+[ Upstream commit 11990871862e699dd41f16a77cd5bcefe33883db ]
 
-Unmapping a file PMD can lose concurrent stores when it races with
-writeback. zap_huge_pmd() removes rmap and drops the PMD lock before the
-gather flushes the TLB. Writeback can then clean the folio while another
-thread can still write through a stale writable TLB entry. Those stores
-do not fault and dirty the folio again. Filesystem DAX has the same
-problem with its dirty tags.
+A munmap() of anonymous memory can result in a use-after-free of the
+anonymous rmap if a concurrent device memory migration occurs and the
+migration runs without the mmap_lock held.
 
-Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
-has been flushed") fixed the same race for PTEs by adding delayed rmap
-removal to the mmu_gather infrastructure. The PMD path still removes
-rmap before flushing.
+This can occur for a long-term pin of device-coherent memory, or a driver
+evicting its device memory by PFN.
 
-Flush the TLB under the PMD lock before removing rmap for dirty file
-PMDs. Skip the early flush at address-space teardown, when no users
-remain, and for mappings without writeback, including shmem and device
-DAX.
+Consider:
 
-Use tlb_can_delay_rmap() to share the PTE path's architecture checks.
-On s390, clearing the entry already handles TLB synchronization, and
-__tlb_remove_page_size() immediately drops the mapping reference, so
-rmap must be removed first. Make the predicate side-effect-free and set
-the gather's delayed_rmap flag when an entry is actually queued for
-delayed rmap removal.
+    eviction                        munmap()
+    ========                        ========
+    migrate_device_range()
+      migrate_device_unmap()
+        try_to_migrate()
+                                    zap the migration entry
+                                    unlink_anon_vmas()
+                                      last VMA: free the anon_vma
+    migrate_device_finalize()
+      remove_migration_ptes()
+        /* locks and walks the freed anon_vma */
 
-Queue the folio before the early flush, while the gather still has a
-valid range. Keep batching references and drain a full batch only after
-dropping the PMD lock. The early flush resets the gather's TLB state,
-so draining the batch does not flush that range again.
+If munmap() runs before try_to_migrate() instead, the folio is no longer
+mapped and gets no migration entry. The walk still runs, and follows the
+stale folio->mapping to the freed anon_vma.
 
-Although writing to files through mmap is generally discouraged,
-unmapping such mappings may become slower: each dirty file PMD now
-requires a TLB flush under the PMD lock. Future work should properly
-extend the delayed-rmap machinery to PMDs and hold the PMD spinlock
-across multiple entries, so their TLB invalidations and rmap removals
-can be batched.
+Resolve this by pinning the anon rmap of each folio which possesses one in
+migrate_device_range(), migrate_device_pfns() and
+migrate_device_coherent_folio() before its PTEs are replaced, and
+unpinning it once the walk is done.
 
-Fixes: 4b4bb46d00b3 ("dax: clear dirty entry tags on cache flush")
-Cc: stable@vger.kernel.org
-Reported-by: Kiryl Shutsemau <kas@kernel.org>
-Closes: https://lore.kernel.org/linux-mm/aoWw_iKEDLjKL2jr@thinkstation/
+A folio which is no longer mapped cannot be pinned and has no migration
+entries to remove, so skip it rather than migrating it.
+
 Reported-by: Chris Mason <mason@kernel.org>
-Link: https://git.kernel.org/linus/5df397dec7c4c08c23bd14f162f1228836faa4ce
-Suggested-by: Lance Yang <lance.yang@linux.dev>
-Suggested-by: Usama Arif <usama.arif@linux.dev>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Fixes: 2d6692e642e7 ("drm/i915: Start writeback from the shrinker")
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Fixes: e778406b40db ("mm/migrate_device.c: add migrate_device_range()")
+Cc: stable@vger.kernel.org
 Reviewed-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-2-571883053174@kernel.org
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-9-50a2ed382b61@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Used the existing gather configuration in place of the missing delayed-rmap flag in the page-based zap_huge_pmd(). ]
+[ sashal: Inlined the anon rmap pin and unpin helpers in the page-based migration paths. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/asm-generic/tlb.h |  2 ++
- mm/huge_memory.c          | 25 ++++++++++++++++++++++---
- 2 files changed, 24 insertions(+), 3 deletions(-)
+ include/linux/migrate.h |  1 +
+ mm/migrate_device.c     | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
-diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
-index ac0c89a6df2c6..1efe6c510e59b 100644
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -265,6 +265,8 @@ extern bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page,
- 				   int page_size);
- #endif
+diff --git a/include/linux/migrate.h b/include/linux/migrate.h
+index 7376074f2e1e3..dc4acf1bb40c7 100644
+--- a/include/linux/migrate.h
++++ b/include/linux/migrate.h
+@@ -153,6 +153,7 @@ static inline int migrate_misplaced_page(struct page *page,
+ #define MIGRATE_PFN_VALID	(1UL << 0)
+ #define MIGRATE_PFN_MIGRATE	(1UL << 1)
+ #define MIGRATE_PFN_WRITE	(1UL << 3)
++#define MIGRATE_PFN_ANON_RMAP	(1UL << 5)	/* mm internal */
+ #define MIGRATE_PFN_SHIFT	6
  
-+#define tlb_can_delay_rmap() (!IS_ENABLED(CONFIG_MMU_GATHER_NO_GATHER))
-+
- /*
-  * struct mmu_gather is an opaque type used by the mm code for passing around
-  * any data needed by arch specific code for tlb_remove_page.
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 08ea68bcf7461..95884406feb65 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1653,6 +1653,7 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- {
- 	pmd_t orig_pmd;
- 	spinlock_t *ptl;
-+	bool flush_early;
+ static inline struct page *migrate_pfn_to_page(unsigned long mpfn)
+diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+index cd7248a2c8c23..37c817399fdff 100644
+--- a/mm/migrate_device.c
++++ b/mm/migrate_device.c
+@@ -430,6 +430,8 @@ static unsigned long migrate_device_unmap(unsigned long *src_pfns,
  
- 	tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
+ 		folio = page_folio(page);
+ 		remove_migration_ptes(folio, folio, false);
++		if (src_pfns[i] & MIGRATE_PFN_ANON_RMAP)
++			put_anon_vma(folio_anon_vma(folio));
  
-@@ -1668,16 +1669,26 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 	orig_pmd = pmdp_huge_get_and_clear_full(vma, addr, pmd,
- 						tlb->fullmm);
- 	tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
-+	/*
-+	 * Stale writable translations must be gone before writeback can
-+	 * observe that this dirty file PMD has been unmapped.
-+	 */
-+	flush_early = tlb_can_delay_rmap() && !tlb->fullmm &&
-+		      pmd_present(orig_pmd) && pmd_dirty(orig_pmd) &&
-+		      vma->vm_file && mapping_can_writeback(vma->vm_file->f_mapping);
- 	if (vma_is_special_huge(vma)) {
- 		if (arch_needs_pgtable_deposit())
- 			zap_deposited_table(tlb->mm, pmd);
-+		if (flush_early && vma_is_fsdax(vma))
-+			tlb_flush_mmu_tlbonly(tlb);
- 		spin_unlock(ptl);
- 	} else if (is_huge_zero_pmd(orig_pmd)) {
- 		zap_deposited_table(tlb->mm, pmd);
- 		spin_unlock(ptl);
- 	} else {
- 		struct page *page = NULL;
--		int flush_needed = 1;
-+		bool queue_page = true;
-+		bool force_flush = false;
+ 		src_pfns[i] = 0;
+ 		folio_unlock(folio);
+@@ -861,6 +863,8 @@ void migrate_device_finalize(unsigned long *src_pfns,
+ 		if (!folio_is_zone_device(dst))
+ 			folio_add_lru(dst);
+ 		remove_migration_ptes(src, dst, false);
++		if (src_pfns[i] & MIGRATE_PFN_ANON_RMAP)
++			put_anon_vma(folio_anon_vma(src));
+ 		folio_unlock(src);
+ 		folio_put(src);
  
- 		if (pmd_present(orig_pmd)) {
- 			page = pmd_page(orig_pmd);
-@@ -1688,7 +1699,7 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 			VM_BUG_ON(!is_pmd_migration_entry(orig_pmd));
- 			entry = pmd_to_swp_entry(orig_pmd);
- 			page = pfn_swap_entry_to_page(entry);
--			flush_needed = 0;
-+			queue_page = false;
- 		} else
- 			WARN_ONCE(1, "Non present huge pmd without pmd migration enabled!");
+@@ -928,6 +932,16 @@ int migrate_device_range(unsigned long *src_pfns, unsigned long start,
+ 		}
  
-@@ -1702,6 +1713,12 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 
- 			if (pmd_present(orig_pmd) && pmd_dirty(orig_pmd))
- 				folio_mark_dirty(page_folio(page));
-+			if (flush_early) {
-+				force_flush = __tlb_remove_page_size(tlb, page,
-+								     HPAGE_PMD_SIZE);
-+				queue_page = false;
-+				tlb_flush_mmu_tlbonly(tlb);
+ 		src_pfns[i] = migrate_pfn(pfn) | MIGRATE_PFN_MIGRATE;
++		/* Keep the anon_vma alive until remove_migration_ptes(). */
++		if (PageAnon(page) && !PageKsm(page)) {
++			if (!folio_get_anon_vma(page_folio(page))) {
++				unlock_page(page);
++				put_page(page);
++				src_pfns[i] = 0;
++				continue;
 +			}
- 		}
- 
- 		/* Remove the rmap after transferring the dirty bit to the folio. */
-@@ -1711,8 +1728,10 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 		}
- 
- 		spin_unlock(ptl);
--		if (flush_needed)
-+		if (queue_page)
- 			tlb_remove_page_size(tlb, page, HPAGE_PMD_SIZE);
-+		else if (force_flush)
-+			tlb_flush_mmu(tlb);
++			src_pfns[i] |= MIGRATE_PFN_ANON_RMAP;
++		}
  	}
- 	return 1;
- }
+ 
+ 	migrate_device_unmap(src_pfns, npages, NULL);
+@@ -950,6 +964,14 @@ int migrate_device_coherent_page(struct page *page)
+ 
+ 	lock_page(page);
+ 	src_pfn = migrate_pfn(page_to_pfn(page)) | MIGRATE_PFN_MIGRATE;
++	if (PageAnon(page) && !PageKsm(page)) {
++		if (!folio_get_anon_vma(page_folio(page))) {
++			unlock_page(page);
++			put_page(page);
++			return -EBUSY;
++		}
++		src_pfn |= MIGRATE_PFN_ANON_RMAP;
++	}
+ 
+ 	/*
+ 	 * We don't have a VMA and don't need to walk the page tables to find
 -- 
 2.53.0
 
