@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434910;
-	b=ynq9+bYu8zi0hZ0xJaC4riskCBMTRfDq4RH2tSq9FP0bymuSaKInTLF8yyLWbWZtBIZM
-	 addGXe226JInrz+ztYQyx81azMIkBFIS5X7OH3G4ZmrKrjvV/G97m8rkzY0A0kRGbzTKD
-	 fB3fCt9MvuSP3haNqxaiW6R9Y7sJsZ2x0WWVvMakm6ExIM03SWKRKPSyOjGOfyQK3XONc
-	 in7meHD7M6IkZvG7tZ4V6RHsqka99SXHzjGA3cPXO53p/Qdwc4gJ5naVpmyqbSwuonhnX
-	 5+LaDDAuZU8Qj1ZbEord8tChva/db4/JYqkclK/p3Lsi+0G7eEJ+FgmsWrx6c9q8DXg==
+	t=1797434913;
+	b=sEbi9QzdBJ/6vMLXbnKBieJRfW7lVqhaRF852mswUv6BWHhvBqj2nkb0UOUkZbYCXoNT
+	 8mH94alJIHVkh7To8ol6NumMszLt0heDVBkxYx+NlKdUzZAcXbg4GO7EXLSBOKTgdI4x9
+	 4/lKHzys8QZUGt0GLljkvhlcxZXuJ1RkcQz/ad3F7UyjjwQCOrQNOHoCRAmVR0DMOuLyD
+	 42oMAZD5A1T85aT4V/CR9dL6dzbAIrFISNCDv/HppnWPIcYGqvi9t2/Fez4nxuEdA7JSn
+	 2Q3U5xRIEg7p6kVEwVQCf2T+FVEihUGrc27vKW8HO5CDwlmRzUoUNjBGwrPdvyAU/lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434913;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MHz79fjL1IJLq2fQpkiUZYNlZwoqoZj1OgO/pnNxG4U=;
-	b=ISjNpA1HgXz5woIRkZDC2XwhIuoyuOQclDujCss+AQiyoeSZa1LQ3Npl59gfIl8Uz6Kw
-	 CJky03/g+nHUxoq4j214STF0gcwgFDzRzjaOv4aRdvwOrtzHnehJ+JJXuXl/sMW2t9khr
-	 5NWpT0atnk6MP0IUJEHurNIuHdgHBzFB4Axnf1hTLBdZ1wDj6BhCStafYVAV433mQ4NG+
-	 /SeO08FMu2JC3F/rtNP2hWf3bIunZ2OFivaN+72Jb7+N98Q4AvO7rhCB8sALZyKQ3q2p/
-	 EUbKgnSAtjmhwLNmlS6jTggrwJ/cMtpkTt+rluSAHNGWPdxBxzmIgmqhbPJS0xLJibg==
+	bh=nI9fy0EkLQjUMuP5UGDIi1Co/rPuWetyc36mjIwNyI4=;
+	b=1tVB51gqQRw41b9RjIUVvs4K25byV3wIgc6vKEKXYIACPly0e9hKQwhE5xfGDCJhzGZc
+	 xFXZFVjs8cPs0e3lyoiXfVjykdNOeQhIcbBFZxABAoxjM03mbKudaCIzrbYmcUQ4zyTTc
+	 Zl43aBH0E/cgn4cNT9F2GbxOrf6+6lerPHXRHK34Lg2TrgbxSiiOxh8xF9Un3QYFFCeie
+	 NldzuKhObP6ZRJTE4YFWs27wTa75FoFJO3u3/p7YbHsECFSkNfY6af/KWKX+G9rgdWQfY
+	 Jhw6wIIHZgM4/ImV7KxxtI5YUzKsBFclo5bSUNjmaGJtvU0LsO6Jd1Qm+5jQQJ8ze2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f5Gu/8li";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SefXzwW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3271F606A31D;
-	Wed, 16 Dec 2026 15:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC114606A31D;
+	Wed, 16 Dec 2026 15:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f5Gu/8li
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 801BC1F00936;
-	Wed, 16 Dec 2026 15:28:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SefXzwW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C62E1F01562;
+	Wed, 16 Dec 2026 15:28:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434910;
-	bh=MHz79fjL1IJLq2fQpkiUZYNlZwoqoZj1OgO/pnNxG4U=;
+	s=korg; t=1797434912;
+	bh=nI9fy0EkLQjUMuP5UGDIi1Co/rPuWetyc36mjIwNyI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f5Gu/8liU8HJzk83OdqfcHxRZOLzBg7/iqIAg8eW3FFhfhiFh47tQ6tZqjcZbVxC5
-	 9fuaiKEPi2nCwzKaNJFO84Dt9x3JcRD+ViwkKoKLSxA55CAbJo8ekDY8xxJ1UdagL/
-	 0DwSMhZrGeMNHUHxR9SyQt7ToT3/2BUHwwSxQ8W4=
+	b=SefXzwW0xVfgawPzQtBt7QE+4ZZKHMlCiX63yGx1zP/0jSnzPkuauaop1KAcIiXk1
+	 ln7q11GLl1t1asUZYkQaF8M5lS51WdXybyBoIctqM20CfQvmIVDNL2KcjtTNaKkDKu
+	 kLGRD2iXjIiyfMG5y44zwBNJNOAudQXj9YF4SxWE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
+	Zhu Ling <zhuling0805@qq.com>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 7.3 0512/1124] can: isotp: reject socket options while a transfer is active
-Date: Wed, 16 Dec 2026 15:44:13 +0100
-Message-ID: <20261216145355.302600855@linuxfoundation.org>
+Subject: [PATCH 7.3 0513/1124] can: netlink: fix static FD-NON-ISO mode validation
+Date: Wed, 16 Dec 2026 15:44:14 +0100
+Message-ID: <20261216145355.326642296@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,85 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+From: Zhu Ling <zhuling0805@qq.com>
 
-commit da0eaf6fd9bba61000508a4f84127e7c63b92861 upstream.
+commit 36da93199869c9a04091f2000efa24d5fa18aff8 upstream.
 
-isotp_setsockopt_locked() only checks so->bound before it changes the
-CAN_ISOTP socket options. When the bound CAN device is unregistered,
-isotp_notify() clears so->bound, but a transmission or reception that
-is already in progress is not stopped and may still be draining.
+Controllers with a static CAN_CTRLMODE_FD_NON_ISO mode (M_CAN v3.0.x and
+v3.1.x, PEAK pcan_usb_fd with firmware < 2.x) do not require the
+'fd-non-iso' option to be provided when CAN FD is not switched on by the
+IFLA_CAN_CTRLMODE request.
 
-isotp_sendmsg() claims so->tx.state and rechecks so->bound. After that
-it can block in sock_alloc_send_skb(), while the device is unregistered
-and so->bound is cleared. A concurrent setsockopt() can then change
-so->opt, so->ll and so->tx.ll_dl, before isotp_sendmsg() reads so->ll.mtu
-and so->tx.ll_dl again to build the CAN frame for the skb that has been
-allocated with the former so->ll.mtu.
+Since commit 6742ca18cb41 ("can: netlink: add userland error messages")
+ctrlstatic_missing is calculated before this exception is applied to
+ctrlstatic, which is not evaluated afterwards. As a result every
+IFLA_CAN_CTRLMODE request on such controllers that does not contain
+'fd-non-iso on' is rejected with -EOPNOTSUPP and "missing required
+FD-NON-ISO static control mode", e.g. 'fd off', 'loopback on' or
+'one-shot on', regardless of the current CAN FD state.
 
-isotp_bind() already rejects a new binding while so->tx.state or
-so->rx.state are not ISOTP_IDLE for the same reason. Add this check to
-isotp_setsockopt_locked() and return -EAGAIN, so the socket options can
-only be changed when no transfer is active. As the transmission and
-the reception always end by their timeouts at the latest, this state
-is only temporary.
+Apply the exception to ctrlstatic_missing instead.
 
-isotp_sendmsg() reads the CAN_ISOTP_EXTEND_ADDR and
-CAN_ISOTP_WAIT_TX_DONE flags at its beginning, before the transfer is
-claimed. Read them after the claim and the so->bound recheck instead,
-so that all socket options used by isotp_sendmsg() are covered by this
-check.
+The exception must only relax the requirement to *provide* the static
+FD-NON-ISO mode. It must not allow to *switch off* a static mode: before
+the above mentioned commit a request like 'fd-non-iso off' passed the
+check and removed the static CAN_CTRLMODE_FD_NON_ISO bit from
+priv->ctrlmode. As can_get_static_ctrlmode() derives the static modes
+from priv->ctrlmode, this information was lost permanently. Therefore
+reject any request that explicitly switches off a static control mode
+with a dedicated error message. With this check in place a static mode
+can never be cleared by the 'priv->ctrlmode &= ~cm->mask' operation as
+every static bit in cm->mask is also set in maskedflags.
 
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d1d3ef49-c24e-4f3a-91ce-20f8fb222684
+The request is rejected independent of the resulting CAN FD state, as
+accepting it while CAN FD is switched off would remove the static mode
+from priv->ctrlmode as well.
+
+Older kernels without the above mentioned commit do not need this fix.
+They can lose the static FD-NON-ISO mode by an explicit 'fd-non-iso off'
+too, but this only changes the reported control mode while the hardware
+keeps using non-ISO CAN FD.
+
+[Hartkopp: reject switching off static control modes instead of restoring
+ them, extend the commit message (Sashiko review)]
+
+Fixes: 6742ca18cb41 ("can: netlink: add userland error messages")
 Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Link: https://lore.kernel.org/all/tencent_3A964832542399A780E646D6A6246335C409@qq.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261115095746.709371-1-mkl%40pengutronix.de
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-7-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-8-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/isotp.c |   16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/net/can/dev/netlink.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -1128,8 +1128,8 @@ static int isotp_sendmsg(struct socket *
- 	struct can_skb_ext *csx;
- 	struct net_device *dev;
- 	struct canfd_frame *cf;
--	int ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
--	int wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
-+	int ae;
-+	int wait_tx_done;
- 	s64 hrtimer_sec = ISOTP_ECHO_TIMEOUT;
- 	struct hrtimer *tx_hrt = &so->echotimer;
- 	u32 new_state = ISOTP_SENDING;
-@@ -1188,6 +1188,10 @@ static int isotp_sendmsg(struct socket *
- 		goto err_out_drop;
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -330,9 +330,17 @@ static int can_ctrlmode_changelink(struc
+ 		return -EOPNOTSUPP;
  	}
  
-+	/* read the options after the claim of the transfer */
-+	ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
-+	wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
++	/* static control modes can not be switched off */
++	if (deactivated & ctrlstatic) {
++		NL_SET_ERR_MSG_FMT(extack,
++				   "static control mode %s can not be switched off",
++				   can_get_ctrlmode_str(deactivated & ctrlstatic));
++		return -EOPNOTSUPP;
++	}
 +
- 	/* PDU size > default => try max_pdu_size */
- 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
- 		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
-@@ -1726,6 +1730,14 @@ static int isotp_setsockopt_locked(struc
- 	if (so->bound)
- 		return -EISCONN;
+ 	/* do not check for static fd-non-iso if 'fd' is disabled */
+ 	if (!(maskedflags & CAN_CTRLMODE_FD))
+-		ctrlstatic &= ~CAN_CTRLMODE_FD_NON_ISO;
++		ctrlstatic_missing &= ~CAN_CTRLMODE_FD_NON_ISO;
  
-+	/* A transmission or reception that outlived a previous binding
-+	 * (unbound by NETDEV_UNREGISTER) may still be draining and uses the
-+	 * socket options, see isotp_bind().
-+	 */
-+	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
-+	    READ_ONCE(so->rx.state) != ISOTP_IDLE)
-+		return -EAGAIN;
-+
- 	switch (optname) {
- 	case CAN_ISOTP_OPTS:
- 		memcpy(&so->opt, val, sizeof(so->opt));
+ 	if (ctrlstatic_missing) {
+ 		NL_SET_ERR_MSG_FMT(extack,
 
 
