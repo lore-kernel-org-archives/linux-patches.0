@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445683;
-	b=dxssZCk+Ew/miIFufPvBzWAWVBROGNtOUDuuGr1uGKjQALLmugkVSv0+AylRV6AYlaa7
-	 JU9/Qf+I7rfVVAb2wbinLabkmQH1SpXo6ib4rSyMIUkR3Fti+fWPC9rgL/I70ECoPpbYJ
-	 HcMmzdX9ObV+rC8tDp4KY+0uoYY6iXgNN3kZOEtAe2vhlzB8RGzrKb3euzgG8jHfDA22s
-	 2oqlbocZE+6dNpt3g5WlHfcDEFqBgCigNd/Uu0sdj+OGXibBL+WHtdpB5GPHBiP0DnmXx
-	 fB22tmeTMWCyhLUtTWndOCTC/mZF3rFF1mF1cL21E/R8pDJ2/SJhrpqD6a0HH9CbAnw==
+	t=1797445686;
+	b=GGxX9RxqkHg+F+HhuRm2GXTGetnMsbgwJXON/WHE97+8AoHl/Ka8AQIK2Er0cUMLMKDF
+	 qA3732Oqqz/0Jn3gIzFhN5NwciEc/zUyEwL0QFC0k+vMSZvCxPOkgBVzkvVqofJm7vIF1
+	 wpUEZU3uBwy+QKaCsDFCDXSUOYgdZSKXfjh/SdCJfNhahv1himF+vEhwWq7q5fUXCCol5
+	 oElyqd0g4Cy6Nt+idUFJNQKlBFpqeoAp5zOmCDELP/sbtw8vZnkfGm6LQUDeLfcTEngOz
+	 I3ZEbNKQuwNKbLfmO9KpwmttCn67lWW4J9uFLNQf+CaYcjdKlxQfknr3sRzvaWsVb4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445686;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lMEW3Rnu+jSJh/UGlbO7lM6znuAMpS0UvzS5VGkdPqM=;
-	b=BbmuQUqNvj+ZCpD0Ad9spXSoQE9aXbkDx6vU8HYkMlCGkqym07nfmvwLJSQKwAQHWx9A
-	 S4yMwbTe+A9Hv/LcNSuzIqq1aHmr3t/QjhYSd0LaiOAbx5zrAwvzDJ6EejMiz+jafOCPe
-	 N9qBVsJMjzi36B/4yB+L7BmCj0tgD3gTfruT0snfRrqlWJfAlAQg+N6Pw+LSSOULl3uDb
-	 ovdwRsOnt26XQaWhf8tlKEhfKMj6L2nHDlq4ueu1FIwEahz22DypWymLLB8sncirNZwQ7
-	 s4ErHUKpnvna3s+sVZgSRTtU/T7eZDj5ymkkPFP+4wriW/Qn9VsgEV1tcMs73OBAeqA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bEJLvdqaycyUw3BwnSkwCZ6DNnpsNxq7eDi6AR1kqvA=;
+	b=u7yLR3JHpkz1vnUEFWuodeRD/ydLdnJ2S3WDZTnxMmc9JNbwkNabyRjN+bchfp9AaWgM
+	 CI1il26IiMZk7j1c4rXpvFm+r7lwblL3YoqSmbFWMXfmG/IfLtIz/np7AB6zZWlDZMWMM
+	 irh3LQ/mJOrOFD6ihuGvBA4v2cpGzVbgEJP8rFBcAvFWftbHZQOsxzZHrpGK2txSDf2Co
+	 gJjbQI1YVKt2mJTs1596M7RtBXUXNj3o19i1T5eMyh9o8cAuWlXbbMAvUVMRjcO+fpDOi
+	 9sDd+qKfPtd4WkuGKWXZda6i49IwqyPKVhyYQFrJUB0/K5CRFtrwEKzLQ+8g+q1Zg8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffoMjjNj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bMnJUNGX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58292606A324;
-	Wed, 16 Dec 2026 18:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2738606A322;
+	Wed, 16 Dec 2026 18:28:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffoMjjNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C021F00936;
-	Wed, 16 Dec 2026 18:28:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bMnJUNGX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39B3E1F00936;
+	Wed, 16 Dec 2026 18:28:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445682;
-	bh=lMEW3Rnu+jSJh/UGlbO7lM6znuAMpS0UvzS5VGkdPqM=;
+	s=korg; t=1797445685;
+	bh=bEJLvdqaycyUw3BwnSkwCZ6DNnpsNxq7eDi6AR1kqvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ffoMjjNjcoLxwEwIpoaASe2cazj1hsxAw+zcOW0JM4i/RC1IDWbOrml0itOimWHJK
-	 78SxzQWQAit6GyBnxiZPJaCV12pwF2EQACU6zv9Nnnf/4Enaa39+NLdP+R6t70iTdV
-	 A4/7tbfTt1+i57TcVoO+bIoxWgOUUx9OwqnLnkDo=
+	b=bMnJUNGX6OABNnFOCbXxQ8cbaSMpqCjTRtynVnxv7VPCZdvCpurdqB9ZQrCgVh35c
+	 L0ZPh9a8j0Ikk4nPv7L6ROoqqCyQBD9QYAxB/Y4SVEbaXiNJPT7ws9hjZ8ISfqxr/g
+	 0mYPYBycxla1uVwyE34EeQTn5zBsrb7TgL7poE3I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>,
-	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
-	Eduard Zingerman <eddyz87@gmail.com>
-Subject: [PATCH 6.1 540/540] bpf: Simplify sanitize_err() signature
-Date: Wed, 16 Dec 2026 15:53:17 +0100
-Message-ID: <20261216145301.075990424@linuxfoundation.org>
+	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.1 533/540] selinux: restore the context string on -ESTALE retry
+Date: Wed, 16 Dec 2026 15:53:10 +0100
+Message-ID: <20261216145300.892854784@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,102 +62,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eduard Zingerman <eddyz87@gmail.com>
+From: Christian Göttsche <cgzones@googlemail.com>
 
-commit a15970d916b39acc7c60a0a99c27a6e378690aa9 upstream.
+commit ba99bb497c067d195a385f8d42e2db981776ca23 upstream.
 
-The sanitize_err() function is called when:
-- ptr += scalar
-- scalar += ptr
-- scalar += scalar
-ALU operations are processed.
+security_context_to_sid_core() retries the conversion when
+sidtab_context_to_sid() returns -ESTALE because a policy reload froze
+the sidtab in the meantime.  The retry passes scontext2 to
+string_to_context_struct() again, but that function mutates its input:
+it replaces the ':' separators with NUL bytes while parsing.  On the
+second pass the user field is followed by a NUL instead of a ':', so the
+parse fails with -EINVAL for any context, including a perfectly valid
+one.
 
-This commit drops offset and pointer registers parameters from its
-signature to simplify the follow-up changes for 'scalar += ptr' case.
-regs[src].type is safe to access, as it is not mutated by the callers.
+Without force this makes the caller see -EINVAL for a valid context.
+With force the (pristine) saved copy gets stored as an uninterpreted,
+unmapped context, so a valid context is treated as unlabeled until the
+next policy reload.
 
-Signed-off-by: Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>
-Acked-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-Link: https://patch.msgid.link/20260729-c3-035-public-bpf-v4-v4-1-8ee297e2346b@mails.tsinghua.edu.cn
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
-Stable-dep-of: a4c6f804b44c ("bpf: Preserve pointer state for commuted arithmetic")
-[ With upstream commit a4c6f804b44c ("bpf: Preserve pointer state for commuted
-  arithmetic"), the 'scalar += pointer' case now passes a stack copy of dst_reg
-  as off_reg, so the 'off_reg == dst_reg' comparison in sanitize_err() can no
-  longer be true, and printing the wrong register name.
-  This causes BPF selftests' verifier_bounds_deduction and verifier_map_ptr to
-  fail, e.g.
-    2: (1f) r0 -= r1
-    R0 has pointer with unsupported alu operation, ...
-    EXPECTED MSG: 'R1 has pointer with unsupported alu operation' ]
-Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+Restore scontext2 from the caller's buffer before retrying, as
+services_convert_context() already does for the same reason.  The
+buffer was allocated by kmemdup_nul() with scontext_len + 1 bytes and
+the parser never writes past the terminating NUL, so copying
+scontext_len bytes restores it exactly.
+
+Cc: stable@vger.kernel.org
+Fixes: 9ad6e9cb39c6 ("selinux: fix race between old and new sidtab")
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/bpf/verifier.c |   16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ security/selinux/ss/services.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -8333,23 +8333,21 @@ static void sanitize_mark_insn_seen(stru
- 		env->insn_aux_data[env->insn_idx].seen = env->pass_cnt;
- }
- 
--static int sanitize_err(struct bpf_verifier_env *env,
--			const struct bpf_insn *insn, int reason,
--			const struct bpf_reg_state *off_reg,
--			const struct bpf_reg_state *dst_reg)
-+static int sanitize_err(struct bpf_verifier_env *env, const struct bpf_insn *insn, int reason)
- {
- 	static const char *err = "pointer arithmetic with it prohibited for !root";
- 	const char *op = BPF_OP(insn->code) == BPF_ADD ? "add" : "sub";
- 	u32 dst = insn->dst_reg, src = insn->src_reg;
-+	struct bpf_reg_state *regs = cur_regs(env);
- 
- 	switch (reason) {
- 	case REASON_BOUNDS:
- 		verbose(env, "R%d has unknown scalar with mixed signed bounds, %s\n",
--			off_reg == dst_reg ? dst : src, err);
-+			regs[src].type == SCALAR_VALUE ? src : dst, err);
- 		break;
- 	case REASON_TYPE:
- 		verbose(env, "R%d has pointer with unsupported alu operation, %s\n",
--			off_reg == dst_reg ? src : dst, err);
-+			regs[src].type == SCALAR_VALUE ? dst : src, err);
- 		break;
- 	case REASON_PATHS:
- 		verbose(env, "R%d tried to %s from different maps, paths or scalars, %s\n",
-@@ -8531,7 +8529,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, ptr_reg, off_reg, dst_reg,
- 				       &info, false);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -1580,6 +1580,8 @@ retry:
+ 			context.str = NULL;
+ 		}
+ 		context_destroy(&context);
++		/* string_to_context_struct() mutated scontext2, restore it */
++		memcpy(scontext2, scontext, scontext_len);
+ 		goto retry;
  	}
- 
- 	switch (opcode) {
-@@ -8668,7 +8666,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, dst_reg, off_reg, dst_reg,
- 				       &info, true);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	return 0;
-@@ -9300,7 +9298,7 @@ static int adjust_scalar_min_max_vals(st
- 	if (sanitize_needed(opcode)) {
- 		ret = sanitize_val_alu(env, insn);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, NULL, NULL);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	/* Calculate sign/unsigned bounds and tnum for alu32 and alu64 bit ops.
+ 	context_destroy(&context);
 
 
