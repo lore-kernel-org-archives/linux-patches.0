@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436411;
-	b=eU8v7jfUqWkyydv9DNHKxrqwp/jUWeEa0/8DmSLtCwk3TF+3u7kok7UNZZwwxUjX+2PW
-	 1GKCbfjZ0OAsE6/I4woX7lPj3JdIt+8TofJ/De4MDd4xOHbZr8BJ7VgD5UyPK03bQjrXk
-	 rgDomDBHjAw5v5nGpx1gEpUrFtR57nYSL58QnqsRentXwe/OAwZZOACbG50f1lWNX11Zu
-	 HGpVS9HO4ZyD9EVwQSVAWnZyYFw95OYMkEZYFpmwk8qkvDrkD7Hx9WeKzVF+9hE3suBWX
-	 /15t2iuSPuwtF1+PcuapQnQWbOo6RuX5htlNthst8hIu4VmtN3UKz4N6+mUox1GKCBQ==
+	t=1797436414;
+	b=t27pA3lwHnbfP6gu8fdXjuR4EO9Z7xPc9Ap8nt7gVbbKGms6KBYwmFHMdGO72m+5T5/S
+	 EoCJupmk6cRpqHJNgj5ou5K+ja4F6iSa2HNRdxfvid9aigPwwd97/bSxxPSzwGtK/6vb+
+	 oKfaPSF+fnLQmhYeUWcO2q7oQqofD4l0FWU/HfLbf1Wu2F9eDzdrUY302c6H3Y/P4EkRZ
+	 TVt4BJbYhIjCWnq85EJJszLZYuQHjjhuzEE2IEMWFxXXOdi/vJl+J8FQAoLdMM86oGWnr
+	 Pnf+agtbKN6Rzj8GE8MB1FsrrW9fh8ABarOUqgCf6BqanIiHGnoQJKSYPW1XCm3rrdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436414;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xP8alaO4Z9wraFDORO4YxRT0LIJ5BofGpjDU7quhwVs=;
-	b=yM9qBhB0E+B5MNqihfWr6au9P4wp9Zy/jmyIn2+19cqKwByif6YYY9SVrwny2rz495BC
-	 iHZUT7P46FW1SGyy8NWq+nZCueXp6km9J3E/hc7GOYnOuD3w+pG7PvM35a+F5qhg3Xe5h
-	 KDlWS01mJZniiw7aIpU6QSf+HbE38zziTxNUoCuAU5gHPzGPak3ugz8HbIZ0Odb/axz8G
-	 ATrNQusa9VNlSdSVGMZIxREB/HXmHPzhEFunzM8i9iFpoeWie/+uyO8chSMLvUD7Jwk1P
-	 b3aN0ny9H+Fpazar/ivZmOzjga6dDGE6EVQ4BZvNXFgkqNYn5Xn6eCXHHEoSIrCOsbw==
+	bh=Bzx/WcAX4Ha9vdcYs8OqA61R634jdHVyQtIP0iW8dqI=;
+	b=HWazKsDVI23KLCu/qw4BtaaM77X1laBBNj6g7vg6/luTFSUdRlqCWSwHik3ov6Q6srRh
+	 EtWgyYzqey3jJb61yKIWgBi66AinDk8e59fpEAZ5UWEd1AMiMnrd0Y+xQpUVeEUCAD8Tw
+	 xm1QqwsIB+t4Aq6JliFe110h7NTjOXekcz8aHOMGs55UYYt0oYqJ2GVgJLRYwFw7AQcFt
+	 1FRjWywMBTeKeu0/i5FTRqm03T0MeTFV+9sqDRpUo4X2ELUWMsAT/CBDs3Hps+ANTSm2D
+	 7kuTOUve36/xPYceZkzy02LMALbuSG2E2cH6+g+oIgFQsZTwT5DWyuszjdFRMvNwYxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpvQEVMJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QP70h0wm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC1D606A339;
-	Wed, 16 Dec 2026 15:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2876B606A32D;
+	Wed, 16 Dec 2026 15:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpvQEVMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5DCE1F01562;
-	Wed, 16 Dec 2026 15:53:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QP70h0wm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827281F01562;
+	Wed, 16 Dec 2026 15:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436411;
-	bh=xP8alaO4Z9wraFDORO4YxRT0LIJ5BofGpjDU7quhwVs=;
+	s=korg; t=1797436414;
+	bh=Bzx/WcAX4Ha9vdcYs8OqA61R634jdHVyQtIP0iW8dqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cpvQEVMJv31BkyN+OKHyS/Z53aIC1MgM8CkQ2cJepMvMQWnut4UKlVvjZ2pddYzmT
-	 m1JTjmU38ciHVqdczOggRM4IF41yyj1Rsb2VIfGdIxdGl+9U94PIUzU7Yysh/Bmmsg
-	 7TS11J1xyrLKXowrMoiEbPyKYkdDgY4WFgWLkGQs=
+	b=QP70h0wm95bAb6H1WIsZeRdWmlxvffrhODB2mYvg0HZjRR+lyJ2cjnePIZtWGiice
+	 ACLQpmEJp5w6X25F6z2ymUjYECIu7qlberxZF+yeXzbadrGhbVO9tDqIQ3XBMSlt5Z
+	 AhIt60hWJXBIZItDid9PVaNHCqSTTUeR8kxk/08k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
+	David Howells <dhowells@redhat.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1046/1124] smb: smbdirect: add smbdirect_socket_get() and smbdirect_socket_put()
-Date: Wed, 16 Dec 2026 15:53:07 +0100
-Message-ID: <20261216145408.974579002@linuxfoundation.org>
+Subject: [PATCH 7.3 1047/1124] smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+Date: Wed, 16 Dec 2026 15:53:08 +0100
+Message-ID: <20261216145408.999979656@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,87 +74,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit 9b1e32cdc7acff17d09e30bc1b238d389d309c07 upstream.
+commit 212c013e74c4eb2406ff84149dba69b07df2c8eb upstream.
 
-These take and drop a reference on sc->refs.destroy, which only keeps
-the memory of the socket alive. smbdirect_socket_release() still
-disconnects and destroys the socket, after that it is no longer
-connected and all functions fail gracefully.
+smbdirect_connection_register_mr_io() ignored the return value of
+smbdirect_iter_to_sgt(), so a failing extract_iter_to_sg() went on
+with an incomplete or empty sg table. Fail the registration instead.
 
-This will be used by the smb client in order to use the socket,
-e.g. for smbdirect_connection_register_mr_io(), while
-cifs_abort_connection() may release it at the same time.
-
-Fixes: b8aef8c8808c ("smb: client: make use of smbdirect_socket_create_kern()/smbdirect_socket_release()")
+Fixes: d08089f649a0 ("cifs: Change the I/O paths to use an iterator rather than a page list")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
+Cc: David Howells <dhowells@redhat.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/socket.c | 27 +++++++++++++++++++++++++++
- include/linux/smbdirect.h |  3 +++
- 2 files changed, 30 insertions(+)
+ fs/smb/smbdirect/mr.c |   21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
-index e270e36b3145..13cf50b96bc9 100644
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -851,6 +851,33 @@ void smbdirect_socket_release(struct smbdirect_socket *sc)
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -242,15 +242,24 @@ static int smbdirect_iter_to_sgt(struct
+ 				 struct sg_table *sgt,
+ 				 unsigned int max_sg)
+ {
+-	int ret;
++	size_t len = iov_iter_count(iter);
++	ssize_t ret;
+ 
+ 	memset(sgt->sgl, 0, max_sg * sizeof(struct scatterlist));
+ 
+-	ret = extract_iter_to_sg(iter, iov_iter_count(iter), sgt, max_sg, 0);
++	ret = extract_iter_to_sg(iter, len, sgt, max_sg, 0);
+ 	WARN_ON(ret < 0);
+ 	if (sgt->nents > 0)
+ 		sg_mark_end(&sgt->sgl[sgt->nents - 1]);
+ 
++	/*
++	 * Kernel iterators return the bytes extracted so far if the
++	 * extraction stopped early, an MR covering only a part of the
++	 * buffer must not be registered.
++	 */
++	if (ret >= 0 && ret != len)
++		return -EIO;
++
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(smbdirect_socket_release);
  
-+/*
-+ * smbdirect_socket_get() and smbdirect_socket_put() only keep
-+ * the memory of the socket alive, they don't prevent
-+ * smbdirect_socket_release() from disconnecting and destroying
-+ * it, after that the socket is no longer connected and
-+ * all functions fail gracefully.
-+ *
-+ * This allows a caller to use the socket, e.g. for
-+ * smbdirect_connection_register_mr_io(), while another
-+ * thread may call smbdirect_socket_release() at the same time.
-+ *
-+ * smbdirect_socket_put() may free the socket,
-+ * so it must be called from process context.
-+ */
-+void smbdirect_socket_get(struct smbdirect_socket *sc)
-+{
-+	kref_get(&sc->refs.destroy);
-+}
-+EXPORT_SYMBOL_GPL(smbdirect_socket_get);
-+
-+void smbdirect_socket_put(struct smbdirect_socket *sc)
-+{
-+	might_sleep();
-+	kref_put(&sc->refs.destroy, smbdirect_socket_release_destroy);
-+}
-+EXPORT_SYMBOL_GPL(smbdirect_socket_put);
-+
- int smbdirect_socket_wait_for_credits(struct smbdirect_socket *sc,
- 				      enum smbdirect_socket_status expected_status,
- 				      int unexpected_errno,
-diff --git a/include/linux/smbdirect.h b/include/linux/smbdirect.h
-index 97f5ba730fa7..7f0b1ed6cf16 100644
---- a/include/linux/smbdirect.h
-+++ b/include/linux/smbdirect.h
-@@ -111,6 +111,9 @@ void smbdirect_socket_shutdown(struct smbdirect_socket *sc);
+@@ -298,7 +307,13 @@ smbdirect_connection_register_mr_io(stru
+ 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
+ 		"num_pages=%u count=%zu depth=%u\n",
+ 		num_pages, iov_iter_count(iter), sp->max_frmr_depth);
+-	smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	ret = smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	if (ret < 0) {
++		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
++			"smbdirect_iter_to_sgt() num_pages=%u dir=%x ret=%d (%1pe)\n",
++			num_pages, mr->dir, ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
++		goto dma_map_error;
++	}
  
- void smbdirect_socket_release(struct smbdirect_socket *sc);
- 
-+void smbdirect_socket_get(struct smbdirect_socket *sc);
-+void smbdirect_socket_put(struct smbdirect_socket *sc);
-+
- int smbdirect_connection_send_batch_flush(struct smbdirect_socket *sc,
- 					  struct smbdirect_send_batch *batch,
- 					  bool is_last);
--- 
-2.56.1
-
+ 	num_mapped = ib_dma_map_sg(sc->ib.dev, mr->sgt.sgl, mr->sgt.nents, mr->dir);
+ 	if (!num_mapped) {
 
 
