@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443276;
-	b=z9+ymjdh39JrpOBec9DtSPzu8xntEfVll5cyOKKakc3fKFfcEEAZ6v0FZRQP3Yb/+Eoc
-	 hR5TuNQoCajiloAlJ4RtsXHST6nF9OfcWmdhQid0481TajXiEFA1JLM0hvcFA82xPrris
-	 r1GOuMLdFKy9RpdyeG6ma7aqPLWZJ5BIJwiDk6U9g49rkFgD1YrHtMApVqs8W+gKtCxWr
-	 6cH95CeB4BIZ63fVAQaxlRsC+WAvcpbN9RTie/04H2/MZu/+tPMi1ngrCZ0t+fg0M7qVN
-	 5b9Oc8oH2reZ+OyTm7qMkY2fxiKD4M1VEYxZbGgZ/aQxhhmp4E/5Rt/aCOH2z+2IZRA==
+	t=1797443279;
+	b=jHWrQqGhggweuNSXPwgfuMQb02OXl45N1oepG9htRrCFqpTbvHxc4UqXE/QS0y5V+LtX
+	 SF7i5L6xVN1FnzyAt5SqyR1FJdMjRTwj6ERxYvw9fujLG0LqfF7uFftDdWOWebCvan6qf
+	 myhxi6EBxMW43jabecbTKQCZOaeyMVlnu4IsNE/Uy22wGGjup24Y51JAjIfrAyT57+W5p
+	 L9QEmaccGycGOcqj5iZTqXaQXWSuzoFU6pQpMgxlGhJ433aiauSKtnw+ncVTEmSYzT+Af
+	 dz483Iz+IWNJkGv8gVm8FrUur8UR1egcKVpLD8XsVZjEq/bbEIuJhKPiz4hG2Kzl0IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YcE9OFMSZx2rLx3gEy3EAntl1JEIVPuJRkZywiYszvg=;
-	b=HGnLPJM7fYNR3SJWW2jbB16NFJ4QaphZX4RQ3tq0l3wkmKs76sSDk4JVJxXZyHcnt4ns
-	 4kYAr4lzOtOArl9oQJRdzigEXF2lWvIUacBp5grLUGriB19/d9SwC1IiYIke6dC/RF2pw
-	 XXpAQ1vz/14mTbBki6agQngim7IuM2XctieZd8tDI9DpJmf7w2UxFIH7C2mQbNWQ8eAoC
-	 2r2hvLpHkMsku8lGC9K8MwtOs+jCn/vIFEI5+HSIu6IAUCnFF5/QQ+yfsqSrJ9/hXCT64
-	 Hzg45kUjV2/W9oAAWHebFwpeTetZk1FCSiD9+4DT3BCka232z8LeXSc5gGpVXpX62VQ==
+	bh=Prgs3wNJNqMxuVC5JKRETepk7togvmCxgv0GFZoFV2o=;
+	b=SdJ9JIgwPfZhDJPRvOot18dg/5+9TcN209I/2VHZ5D51SZGdC6G3d9gZQOoRTbIFQq6j
+	 0FFe4NXF4f6W9JGhaeS7ZKpnarHMrTd2jmudZeINtDeFTz/1NbcabSfaL63E5p23nToPi
+	 RLmDBqgS0RtnZ5UGi/GzHxX6SMo6ALFh/74UnYujk2hVyKMzWAQynkjTfiefQBHYlVbAw
+	 l39M9HNUnfEYi0VdJKPxYL1Z7wVgbyUbHpelY1W0N9g/37p0WNki7MeENsRf4S7P3pb15
+	 YP5+ONvlU5M2DqesYRK7mCI+H/HcjQ/sCHxMPLLuJ5IEXar0dgmHk7Ar83nVcSfgW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdJUsq4f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=COhNRgNz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEFC606A31D;
-	Wed, 16 Dec 2026 17:47:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16EFC606A31D;
+	Wed, 16 Dec 2026 17:47:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdJUsq4f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF81C1F00936;
-	Wed, 16 Dec 2026 17:47:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=COhNRgNz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8331F00936;
+	Wed, 16 Dec 2026 17:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443276;
-	bh=YcE9OFMSZx2rLx3gEy3EAntl1JEIVPuJRkZywiYszvg=;
+	s=korg; t=1797443278;
+	bh=Prgs3wNJNqMxuVC5JKRETepk7togvmCxgv0GFZoFV2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdJUsq4f9m1dqHF1IfLaWEbsKkxS9NPA/DfIeoAWJCCBsUZIkeHBLWIG4SaUvdcTn
-	 l1miUfjxYKbVrQpsgeeBQGT846rln7zijeKvsis5Y2oBWLkTcML7ebyZhDQTXorlaB
-	 P2aHBF5nhzrdsP8k0c+4RWs3iXC5UCfDO7YQdyNs=
+	b=COhNRgNzqbshf07Xk170z1gBsyTPpgnEVJsrcdLtrCxHSzkrHTTMlfqWCj9gciHEi
+	 Kac2tQASMmF88cNg5LEhMBnWUFmisF5DmnNgfwJyv4UUjtYnangIaG5x9oEMCIUsQn
+	 KWeZV3lSnj/6nlwCdJSKituRhlOxqp3NhnhIT/hE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Pengpeng Hou <hppiscas@163.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 329/631] hwmon: (lan966x) Select the MMIO regmap backend
-Date: Wed, 16 Dec 2026 15:48:25 +0100
-Message-ID: <20261216145302.848753926@linuxfoundation.org>
+Subject: [PATCH 6.6 330/631] hwmon: (ltq-cputemp) depend on HWMON=y
+Date: Wed, 16 Dec 2026 15:48:26 +0100
+Message-ID: <20261216145302.873316045@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,23 +69,21 @@ Content-Transfer-Encoding: 8bit
 
 From: Pengpeng Hou <hppiscas@163.com>
 
-commit 432dccc439e82c8cde4ba5e52f820ae356564229 upstream.
+commit 76a954d9a215edc64a394bfdf3aa5091f4438c6a upstream.
 
-lan966x-hwmon.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+The XWAY temperature driver is selected by a boolean option under HWMON.
+With HWMON=m the selected built-in object is not included by that
+directory descent.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Require HWMON=y for this platform driver. This avoids advertising an
+unbuilt sensor; it does not implement a loadable XWAY sensor.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
+Fixes: 7074d0a92758 ("hwmon: (ltq-cputemp) add cpu temp sensor driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/20261130132053.82864-1-hppiscas@163.com
+Link: https://patch.msgid.link/179634928168.74470.5781132422211450535@163.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
@@ -94,14 +92,14 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/hwmon/Kconfig
 +++ b/drivers/hwmon/Kconfig
-@@ -855,7 +855,7 @@ config SENSORS_POWR1220
- config SENSORS_LAN966X
- 	tristate "Microchip LAN966x Hardware Monitoring"
- 	depends on SOC_LAN966 || COMPILE_TEST
--	select REGMAP
-+	select REGMAP_MMIO
- 	select POLYNOMIAL
+@@ -1011,7 +1011,7 @@ config SENSORS_LTC4261
+ 
+ config SENSORS_LTQ_CPUTEMP
+ 	bool "Lantiq cpu temperature sensor driver"
+-	depends on SOC_XWAY
++	depends on SOC_XWAY && HWMON=y
  	help
- 	  If you say yes here you get support for temperature monitoring
+ 	  If you say yes here you get support for the temperature
+ 	  sensor inside your CPU.
 
 
