@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443630;
-	b=r+z4FqjPuZgZCkqVNLAZRFLq530GNTBSS2+rEJd5luqZI/RyvqSDyKTOntqylWSkiQps
-	 Do6HheNpHYu2VqaaXHkyfOP5AClBZP2rU4KEclNXbtKmEe8j6xYhnnAAMR1TNCEZa4uE5
-	 BIIXsLbDimQXTC2nPHh2mWEfWm+mJYkWJYKMlLjsERQZb0L7gIfMWtOCiXUFK9/YRbxgY
-	 M3PYlpvSxJ8IPVQmMpnNaOyf/MZ+WpQXI11v5X1KEO8kqRSbqt3DY1thRKlXlRY2BTPJX
-	 /vJ0w+vVO8pZfxSdB3HsJ6QLYhbk0id9B5fpFZUzn3KpJ5+/vgKgm261NUMR9LpTOvg==
+	t=1797443632;
+	b=ybxolkqk3WoYKed6LfxVJBj9QRfa8pDO+Y8tpQwqewOv8Npi0odyQ//0Zxr7J2pK8yJ8
+	 MFqoZBt+y+G6+nlBKN044LOtK6zzKHF4lmY51Z8UkLIALPe6gGWCMcI/PhB3iAdYStGfH
+	 a4WlAJvSg2539u2ACnaIOUv5TXhFw6eFdK4aKvyeUJuU5TfJskzt1RISBcwLCfVpef9Vf
+	 lgUqzOCFjfRyjYC+AHEEeR2ZDLmiFxXnytiAICpvkAsAmXjY375JnjaWfgzbUIanywUZ8
+	 dux7AfN6o89oVVrCjkyEZ+/JP2fq3r8wdeG3XDj5S23qeWvy3B3tybZll/Z7zx2iUTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JZak9hzpv/kxk92Z+7dp8HHWgVU7a4SCSOW/LB0EgqQ=;
-	b=LGoQYmNa5INSY9Wi4YlsVQ13Fh99W554TkKjVs0UmHWoAs/xkApN3cAUxAzLHSUfMHu2
-	 BNtc6QnithmjEvX8a83jg9Xtf3jMogBrVFyrqCIfB5RtUzcmurRKV+rkbmdaWCkUld2wK
-	 n9RmYM64GcmlPy1gT2xaG+49KSJrSZQnsxRagoenM+L2lUzSDpOYcRYOLqCI8Wor45YPl
-	 NE0/vD9pGNes2UZ4VM84CLdxdvHRVkfVPI3NBY359nxHsnMuk5sdQGYdoPTa80zaR0Vm+
-	 Gn054AmQDXAftq23Ao1Vd7Ymp9NQcGDP5x/ZyJ/Cqlh1A+gHjFYJmZ44jVoqg1lXsEw==
+	bh=mgkCxxKaEs5qoijTG2EAM59o2TxqN3oF/CYaCcPV/sQ=;
+	b=IZxzYJ1htHrEApKtBxzwVim47KjlXb9nONHA/6CbOs3VMY0iA+7FQrdoX+rH9ODQ6xIR
+	 JZZZxmfzgGO7NNVfFAajc4+CLzFzLpqysYgV+WuyvDhZjjJoMZc1fFsde6futogoLSsQl
+	 ISY1gwZC/wj65eIxDlS7d1e4oJ8WQ77VbeZuMwSeJg0M/86+5YKFNBEqcpb0lL10ioDag
+	 mm3Xr5vUmZBv/5SjCWwUuFUqxh75JwERc4iIHGsq013DXJWgNDuzWW5rDVsug5duS+XEt
+	 SrCd28P39X9R/Q96X8jiAtzRllT3MKQ370RL2vZeVHoWyB/aZwXkdpeNH8hgtePVgiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApDEgIz0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GiZrd7B2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0716606A31D;
-	Wed, 16 Dec 2026 17:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0A2606A31D;
+	Wed, 16 Dec 2026 17:53:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApDEgIz0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D091F00936;
-	Wed, 16 Dec 2026 17:53:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GiZrd7B2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB6F1F00936;
+	Wed, 16 Dec 2026 17:53:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443629;
-	bh=JZak9hzpv/kxk92Z+7dp8HHWgVU7a4SCSOW/LB0EgqQ=;
+	s=korg; t=1797443632;
+	bh=mgkCxxKaEs5qoijTG2EAM59o2TxqN3oF/CYaCcPV/sQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ApDEgIz0e3k15Nzrof5Z74/e9myIAOO+UbCYiUOty2PT+eJakI38JXazGa6T+bjUl
-	 +8VXAedi21joMLzSvGdJimDabIP4w9eZ0zUEw84yOY2sQ4Bi+7sU4eSkhfgXlfVOuJ
-	 jm9zCWiXnlR3XIDcoOABMAiL5FcQx8++iVoFi4iY=
+	b=GiZrd7B2KHBzpMlTfP9fXcuK9K2kNiLyZ+GOCDfixm0rwP+JR7aMyaL8cN2Le+mE0
+	 bfFmP/QLQz1gDFWzZNsOpo/d4pThEG8aq1YFHz0oUf1xqb6As0Vqu2MUFeF3azST+t
+	 28VmkdKwGQ8tmPLdP24SYZG5RVTGfbLhbTGFcL8w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Subject: [PATCH 6.6 455/631] usb: musb: Disable the D+ pullup during system suspend
-Date: Wed, 16 Dec 2026 15:50:31 +0100
-Message-ID: <20261216145306.150545749@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Chengyu Liu <lui2012qwq@gmail.com>
+Subject: [PATCH 6.6 456/631] usb: musb: dsps: free the VBUS interrupt before the child teardown
+Date: Wed, 16 Dec 2026 15:50:32 +0100
+Message-ID: <20261216145306.178187766@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,66 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-commit 37f9e28baa834d488095c7676c617dfa509c0bd0 upstream.
+commit 689f6a638d2e0dd977ac1fe0986a9399ba242504 upstream.
 
-When musb_suspend() clears DEVCTL, the host sees a disconnect. But VBUS
-is still there, so the controller can start a new session on its own
-and, with SOFTCONN still set, pull D+ up again while its interrupts are
-masked. The host then fails to enumerate the gadget ("unable to
-enumerate USB device") and gives up, and nothing at resume makes it try
-again. On a T113-S3 board the gadget link never survived an s2idle
-cycle.
+dsps_remove() unregisters the musb child, which deletes
+musb->dev_timer and frees the structure, while the glue's VBUS
+interrupt is devm-managed and only freed after dsps_remove() returns.
+dsps_vbus_threaded_irq() re-arms the timer via dsps_mod_timer(), so
+a VBUS event in between re-arms dev_timer past its deletion and
+otg_timer() runs on freed memory.
 
-Clear SOFTCONN once the context is saved; musb_restore_context() puts
-it back on resume. This is what the FIXME asked for, as USB can't wake
-us in time with the interrupts masked. Platforms that power the PHY off
-during suspend, like the AM335x, never showed the problem: D+ drops
-with the PHY.
+Free the VBUS interrupt first, which also waits for any in-flight
+handler, so nothing can re-arm the timer once the child teardown
+runs.
 
-Fixes: 6fc6f4b87cb3 ("usb: musb: Disable interrupts on suspend, enable them on resume")
-Cc: stable@kernel.org
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Link: https://patch.msgid.link/20261008155402.66266-1-tien.nguyenminh@embeddedlinux.blog
+Found by static analysis.
+
+Fixes: 369469a92393 ("usb: musb: Add support for optional VBUS irq to dsps glue layer")
+Cc: stable@vger.kernel.org
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-3-lui2012qwq@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_core.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/usb/musb/musb_dsps.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/drivers/usb/musb/musb_core.c
-+++ b/drivers/usb/musb/musb_core.c
-@@ -2837,18 +2837,26 @@ static int musb_suspend(struct device *d
+--- a/drivers/usb/musb/musb_dsps.c
++++ b/drivers/usb/musb/musb_dsps.c
+@@ -917,6 +917,17 @@ static void dsps_remove(struct platform_
+ {
+ 	struct dsps_glue *glue = platform_get_drvdata(pdev);
  
- 	spin_lock_irqsave(&musb->lock, flags);
- 
-+	musb_save_context(musb);
++	/*
++	 * The VBUS interrupt handler re-arms musb->dev_timer via
++	 * dsps_mod_timer(); the IRQ is devm-managed and would only be
++	 * freed after this function returns, while the child teardown
++	 * below deletes the timer and frees the musb structure.  Free
++	 * the interrupt first so no VBUS event can re-arm the timer
++	 * past that point.
++	 */
++	if (glue->vbus_irq)
++		devm_free_irq(glue->dev, glue->vbus_irq, glue);
 +
- 	if (is_peripheral_active(musb)) {
--		/* FIXME force disconnect unless we know USB will wake
--		 * the system up quickly enough to respond ...
-+		/*
-+		 * We can't answer a host with the interrupts off, so disable
-+		 * the D+ pullup. musb_restore_context() puts back the state
-+		 * saved above. Where the PHY is powered off during suspend
-+		 * (AM335x, for one), D+ drops anyway; where it stays powered,
-+		 * as on sunxi, the host would see a device that can't answer.
- 		 */
-+		u8 power = musb_readb(musb->mregs, MUSB_POWER);
-+
-+		musb_writeb(musb->mregs, MUSB_POWER,
-+			    power & ~MUSB_POWER_SOFTCONN);
- 	} else if (is_host_active(musb)) {
- 		/* we know all the children are suspended; sometimes
- 		 * they will even be wakeup-enabled.
- 		 */
- 	}
+ 	platform_device_unregister(glue->musb);
  
--	musb_save_context(musb);
--
- 	spin_unlock_irqrestore(&musb->lock, flags);
- 	return 0;
- }
+ 	pm_runtime_disable(&pdev->dev);
 
 
