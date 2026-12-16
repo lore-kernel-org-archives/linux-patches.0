@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438407;
-	b=QRtBesku/1SFzTsooo9oswGXiU//hUmArMV84PlTH4GESzigc2iS8yzV3JOLxfEhxYPf
-	 0AcSUcWxHAtl59cRQcO5Vd40qxJOPNRGtCgp2ym4JYNEPn/r37BQz8U0t+ytx2nWVykQs
-	 oBPmp0VrBcRf4jySJYJgAJ4BNVZ7xXr8n84fXv6JykxlkB3iJnEKmnF5bnjEOROHCOPh4
-	 Qh2ahGVQWrqH8ugDHBgM0+WqDfRP5W+3UNJ9VlRNX1kx65EYAWGbc7g3xsls81MWlePEi
-	 0qwaZA0HCIzL/NGRJaST+Oh4RK18iaBH36sFkx17r47tpSdVaE8b54fvNfiwIfEanBQ==
+	t=1797438410;
+	b=HbIkziUoLfYhhsW9l0OMsy8HhSpFK46wzEsaU/pqgvpz135vHqQ+BKqI5eFA6b15qUtH
+	 4NeW85hnPKPyAENP9ooqoADNFgA/hoO5S6cL9Azp0rHAyoxTTMWsBx3CsaDJ04oH4P+Wc
+	 WxoRLJhM/hFd4sBcf9sj+Fg7UzDjd5bXlfy1bXGFMHL/zMyQ+dftK3fxRa92FttlcqmXg
+	 ym2zSDF3f97hbHWnwRwJwpH8pXvgVeZbxcoD5FfYmS6aj6InefQ8Mp98bCp0hOgeIp3RV
+	 RwXnfsEpdpkTBXqAx299l58BZzy3ptoaRumlPc7pVcg3CN598FzlGa5LUJXwKFQQc7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438410;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/656tDbtBdekledPlEQACYvk5y/wMDay+lACB1dMg0=;
-	b=MYZ81o6A/tNZSSWsGVaAc4H8FxEpbqwQ3SDeSQt2qm53vVIgyHLGg0PBmGFVYQMJa1MH
-	 tXtXgBuDivq984La1WUKxM3sNKKcsxpQWHkacIhJgkzFYLcs0a3mCTiCyyPYZrnN8/HCq
-	 Ewjfgp+JyDJzjfjEetEyisOnyHqELh1PSlq4i+OFhPl/drNwWtJByT53YKCEEHrhAd7wF
-	 BtiSwtFXmXLg2IZ+5wqpZpXE6H+Il0j3zow5eeaft6Ya0V80itkV7QOvNaNdk3d9NzOHM
-	 WAcq69mkpYetJkCYXQhNKjptr8yh2HOEb8Y65Do183m/jQBpDjVVfqQ5vpXB18ORdwA==
+	bh=Shk1eTR5TkZANlP+/RscmRJk5C6cYe1ItJLDoMT+z/g=;
+	b=iGwm8DnKqzqCP3z9sWG5NnWqid5jbj0cK6sWw2juQia5VTWcpT+2AxQCXFrneJzPFmNd
+	 hbjOgbbqTvsH0B1Ro9DvMVEAfCKjqCXZyH2Fi3ZvE5m1mmKnDsC1V6f0Ng12AuYKkEhN1
+	 qtUgWSKaQWISYUyWz90LmV9D2rqG5eBBWOkgLIah8gMuyWJOnrmvuNRfiAPsWAqGcS61H
+	 4pLqJwddF/sfBzCWOVlujDhCHR6PID01UD0HANbNbT0KRKPBdFZ1EcDaWjGXbMTQyPxiE
+	 /BDlcG3OWQ6fyKdcDeDQF8l3emQL1kC/+IavBf/sdZLT+bF9R8+EWlViUmmeMzibNQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kQiWV5JZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdfQvw3W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35C6606A320;
-	Wed, 16 Dec 2026 16:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DBD606A321;
+	Wed, 16 Dec 2026 16:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kQiWV5JZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319441F00936;
-	Wed, 16 Dec 2026 16:26:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdfQvw3W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6E91F00936;
+	Wed, 16 Dec 2026 16:26:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438407;
-	bh=r/656tDbtBdekledPlEQACYvk5y/wMDay+lACB1dMg0=;
+	s=korg; t=1797438410;
+	bh=Shk1eTR5TkZANlP+/RscmRJk5C6cYe1ItJLDoMT+z/g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kQiWV5JZK+ZXL9RA9qqcA4Syku0muhsyGOBKpDW43cbsVD6lLX5eu8N3pkRib5BVh
-	 /jsFMXeERJmxrd9I0VPsuPkx5l+6uoBLWt/REvn3eF0R3HkwIRT1Zi2aUd4NS9GJRa
-	 5qEaJszL3dQ3HzxVoo99jET88XXIjp4CMqTDqSSU=
+	b=AdfQvw3WPf6ifM11+nyRfXug4ykBOAK5OF5KDzq49lvP9arNFmBGFyG24YKak2jHM
+	 YojnSbvnEPIF2/ssPnkWnt/2QbVrJFKEjVkYIGCfF9DhSUrcx4RaMcFyKguvUcdl6u
+	 f3aJw9o301SB1iiHrFewDMajGYt4XF1iFtWWCzxs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaewon Jung <jaewon8868@gmail.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 332/986] tracing: Keep copying markers when one instance is stopped
-Date: Wed, 16 Dec 2026 15:43:11 +0100
-Message-ID: <20261216145337.266857530@linuxfoundation.org>
+Subject: [PATCH 6.18 333/986] tracing: Restrict perf filters that read kernel strings
+Date: Wed, 16 Dec 2026 15:43:12 +0100
+Message-ID: <20261216145337.290405062@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,57 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaewon Jung <jaewon8868@gmail.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-[ Upstream commit 09ee6ce0a9496b39cb8682101912e8f9291df61d ]
+[ Upstream commit 9eb7e9068b26120b201e4b10237a5bbe5b95d855 ]
 
-When several instances enable copy_trace_marker, stopping one instance
-can prevent the remaining buffers from receiving markers.
+A task-bound, counting-only syscall tracepoint can be opened without
+permission to read raw kernel tracepoint data. Setting exclude_kernel
+does not prevent its filter from running: perf_syscall_enter() submits
+the saved user-mode registers.
 
-Continue copying text and raw markers even if one copy fails. Return the
-largest successful write length, or -ENODEV if no write succeeds.
+Pointer-string filters use FILTER_PRED_FN_PCHAR by default, which reads
+through strncpy_from_kernel_nofault(). For sys_enter_openat, for example,
+the filename field comes directly from a syscall argument. An
+unprivileged caller can pass a kernel address, install a filter such as
+'filename ~ "Linux version*"', and use the event count to test the
+contents of kernel memory, even with perf_event_paranoid=2.
 
-Link: https://patch.msgid.link/20261104232046.32519-1-jaewon8868@gmail.com
-Fixes: 7b382efd5e8a ("tracing: Allow the top level trace_marker to write into another instances")
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Check the compiled filter before installing it and require the same
+kernel and raw-tracepoint permissions as access to raw kernel tracepoint
+data for FILTER_PRED_FN_PCHAR. Inspect every predicate so that other
+events, operators, and boolean expressions cannot bypass the check.
+Return the permission error through the existing cleanup path before
+publishing the filter.
+
+Keep user-pointer (.ustring) and record-local predicates available under
+the existing policy. This leaves tracefs filtering and authorized kernel
+string filtering unchanged.
+
+Link: https://patch.msgid.link/20261006224005.49636-1-kylebot@openai.com
+Fixes: 5967bd5c4239 ("tracing: Let filter_assign_type() detect FILTER_PTR_STRING")
+Assisted-by: Codex:gpt-6-astra
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ kernel/trace/trace_events_filter.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index a0db559b37220..e8dc86ec0dbe7 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -7459,9 +7459,10 @@ tracing_mark_write(struct file *filp, const char __user *ubuf,
- 	if (tr == &global_trace) {
- 		guard(rcu)();
- 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
--			written = write_marker_to_buffer(tr, buf, cnt, ip);
--			if (written < 0)
--				break;
-+			ssize_t w = write_marker_to_buffer(tr, buf, cnt, ip);
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index f11cdc3b1828c..1d0138c77ee72 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -2698,6 +2698,28 @@ static int ftrace_function_set_filter(struct perf_event *event,
+ }
+ #endif /* CONFIG_FUNCTION_TRACER */
+ 
++static int ftrace_profile_filter_perm(struct event_filter *filter)
++{
++	struct prog_entry *prog = rcu_dereference_protected(filter->prog,
++						lockdep_is_held(&event_mutex));
++	int i, err;
 +
-+			if (w >= 0 && w > written)
-+				written = w;
- 		}
- 	} else {
- 		written = write_marker_to_buffer(tr, buf, cnt, ip);
-@@ -7539,9 +7540,10 @@ tracing_mark_raw_write(struct file *filp, const char __user *ubuf,
- 	if (tr == &global_trace) {
- 		guard(rcu)();
- 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
--			written = write_raw_marker_to_buffer(tr, buf, cnt);
--			if (written < 0)
--				break;
-+			ssize_t w = write_raw_marker_to_buffer(tr, buf, cnt);
++	for (i = 0; prog[i].pred; i++) {
++		if (prog[i].pred->fn_num != FILTER_PRED_FN_PCHAR)
++			continue;
 +
-+			if (w >= 0 && w > written)
-+				written = w;
- 		}
- 	} else {
- 		written = write_raw_marker_to_buffer(tr, buf, cnt);
++		/*
++		 * Even a counting filter can reveal kernel string data.
++		 * Require the same access as raw kernel tracepoints.
++		 */
++		err = perf_allow_kernel();
++		if (err)
++			return err;
++		return perf_allow_tracepoint();
++	}
++	return 0;
++}
++
+ int ftrace_profile_set_filter(struct perf_event *event, int event_id,
+ 			      char *filter_str)
+ {
+@@ -2719,6 +2741,10 @@ int ftrace_profile_set_filter(struct perf_event *event, int event_id,
+ 	if (err)
+ 		goto free_filter;
+ 
++	err = ftrace_profile_filter_perm(filter);
++	if (err)
++		goto free_filter;
++
+ 	if (ftrace_event_is_function(call))
+ 		err = ftrace_function_set_filter(event, filter);
+ 	else
 -- 
 2.53.0
 
