@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441351;
-	b=lWLvW89azdPhNWfs7V3FTNtKYCzHSuhJc8qG0TA4xaRaHyA9RGMytsQfsCvtYS4v1pTa
-	 atg25wd07BsV1tiuAib8DRrV9mAvJniVwsf52OghvdU8cILGEVcOSSWB/DJA8s1yOGjr7
-	 SJdjdqRFa5y1nairE8GDQEd1Bhmfh5Mfbfkxnugkween+Uzwg/i0zOIcHCDYG5c4/RRMr
-	 0iewbmcC0CcTVd2NXzptBKtmVKrodC6BiT0PCmr3ZWelCYxLyEBzKqlahk+TaEP3LwenZ
-	 0yMSPKkh8lRBmve8YbpbSjkCK0sLbrdxPATHOX8MhbbCGc42TezpGdW6FUWSF4e+Z0w==
+	t=1797441354;
+	b=b0CWtsp1gVIxLRzTKJqawtyb67cY3u1sqgUr3V6/hx8jigC+5tBCHUFyuURt/YkGJ1Y6
+	 mtLllbqLDv+h1JChMU+rHUxqtse4DF9HLgrzCAwYnOVkj2fh93VE/woFc3QHarjufnGJC
+	 0947FtpGz07bcpXLwaa2YH5Pcz1Cp+Y1LcmQa9aSPATa9NsKuO5esy+cpbtmnW//kaNXt
+	 Yu6bXSf/nQMwbjmwBJwkBvbc5DedqJwSYedxTnOuBx1m6rjhQUIqcMjKJbGjsdTVbPg8v
+	 7CSzYgYHvFDQ2QdcBjqQq1OobT3WzbAA5sV/ifYBzFkbtupldlm4dm5rtQBsefJj11Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441354;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BFknfFNda/FZVx74fEcwLu1qAU5MGFpg0uvOEvz1gK4=;
-	b=n7VszftYq0TF0wGPiaCiCKRH2edxxZ4N8SWBtyJ4Ps6XQVpjpYEjm1c9XTX3QqTd8bzH
-	 /L+tqm5CAWv5u/2dYd3Mu5Szo8fyd/+t9+BTNZccrNpE//rOSQeXPvm/jtogHGz//AEKM
-	 +nK9LvYR/N5MkQpCwAqNu9vLaq9jUZ9xB3pYHD60BJDHdZoZXdS+bgRDsnMA9Sp/ZLaYU
-	 KZ0gK6dxnVelJjoB1Hlql1sA6kKiGAJ5eUy/KodA3O0ITvEeUnYGFkY0AyrgDiJ9zx0qd
-	 3G7+ofsH+V05La/Zdad/fbgX2Uaj1Fl8FpLUR16XcLVf7h4wy8bvR8ESpUOFcSNTIbA==
+	bh=FAdZ9FemGwNicL/oatvewd1FCYomDFUvGNUxJCfjuU0=;
+	b=cU2QGd5OnNGpnRnL3vOQww6XP00KJL2mr03hmuUyjG84gEP538VeDOd8O1doE8pKZWZt
+	 td0AFCYSnresEhBNYvMs6AiqjbXc2p8v+kvNZxh5I2W/5ciamQYByB03TSZboW9wjjQMl
+	 GrI5GFAiUYeCnMly5XMcLImCObz5JuZbz4kg0U9PRhAft/+ID6m9QSq5P1rPW767lqrCq
+	 5DEVq65B13PElqgkJPkRMqZqECxEHvnAjWWCwFDx5FAeCOs8LK99Z8+NwOsuB7KNcvMCt
+	 tXZ8IVmI2sMxP3QOsjg71J2L49cm2WO350ZbBwKGiCorTig0V3FcQqJJUKjlhatxB0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBqopIOw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ggy//rpD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0F6606A31D;
-	Wed, 16 Dec 2026 17:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4A1606A321;
+	Wed, 16 Dec 2026 17:15:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tBqopIOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310AE1F01562;
-	Wed, 16 Dec 2026 17:15:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ggy//rpD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1EDA1F01565;
+	Wed, 16 Dec 2026 17:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441351;
-	bh=BFknfFNda/FZVx74fEcwLu1qAU5MGFpg0uvOEvz1gK4=;
+	s=korg; t=1797441354;
+	bh=FAdZ9FemGwNicL/oatvewd1FCYomDFUvGNUxJCfjuU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tBqopIOwUbtIiQyZKerjzNGDtTHGqDOTIwZ1MYKCfvAa/8gQzE7G/fBUQvqQK8wt4
-	 DakdEPCmXKFI5TmtZelqkv9IcyGbRgaZI6oxrxlMtO6iwQTHmupRif2rw1nR46KMxu
-	 ItE/bIEnZwfSbCD/+4mwlbDtBMYuDKGtzIvvzpIM=
+	b=Ggy//rpDv+kjm0KUW2sP4tBCb4eRyAqoJ2jf1YnTR4kkffT1U0n8T2KP5JToyrsVU
+	 yxMfo7gWXDKIThz/k2avnOy45ENjAuFsF6IUnteeW9d9XVU29wzOTwK070yxOwX1+4
+	 cAjNoJG5CuAYbHz3yVldRlO5IO+ErR2O58x1iB5Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>,
+	Felix Hoffmann <f3lix.dev@gmx.de>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.12 394/747] can: mcp251x: deliver the TX echo before RX frames of the same pass
-Date: Wed, 16 Dec 2026 15:47:44 +0100
-Message-ID: <20261216145316.670940589@linuxfoundation.org>
+Subject: [PATCH 6.12 395/747] can: j1939: avoid address-claim timer deadlock
+Date: Wed, 16 Dec 2026 15:47:45 +0100
+Message-ID: <20261216145316.697713322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,132 +68,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+From: Felix Hoffmann <f3lix.dev@gmx.de>
 
-commit 73d308830c6f624695c4a69991e01605d8ce4205 upstream.
+commit 32ef7b4de77b3462b1d784efecd2fcfd79ac9884 upstream.
 
-mcp251x_can_ist() hands the frames of both receive buffers to the stack
-first and returns the echo of a completed transmission only at the end
-of the pass. When our frame has completed and the peer's reply is
-already in a receive buffer, the reply reaches the stack before the echo
-of the frame it answers. The handler returned the echo first until
-commit bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead
-of workqueues.") moved the receive buffers to the front of the loop.
+j1939_ac_process() holds priv->lock while synchronously canceling an
+ECU's address-claim hrtimer. The timer callback takes the same lock. If the
+callback starts on another CPU after the receive path takes the lock, the
+callback waits for priv->lock while hrtimer_cancel() waits for the callback
+to finish. This deadlocks both CPUs and makes the system unresponsive.
 
-Since commit 4b7fe92c0690 ("can: isotp: add local echo tx processing for
-consecutive frames") can-isotp enters ISOTP_WAIT_FC only on the echo of
-the last consecutive frame of a block, and isotp_rcv_fc() ignores a flow
-control frame that arrives while the sender is still in ISOTP_SENDING.
-With a non-zero block size and a peer that answers quickly, the transfer
-stalls:
+Replace the callback's blocking lock acquisition with write_trylock(). If
+the lock is busy, move the expiry forward and restart the timer. This lets
+a concurrent hrtimer_cancel() observe the callback finish and remove the
+requeued timer. Without a cancellation, address mapping is retried shortly.
 
-  bus                  mcp251x_can_ist()         can-isotp
-  CF 8 sent (TXIF)
-  FC in RXB0 (RX0IF)
-                       read CANINTF
-                       RX0: FC to the stack  ->  SENDING, FC ignored
-                       TX: echo to the stack ->  WAIT_FC
-                                                 FC timeout after 1 s
+The failed write trylock does not necessarily mean that the address-claim
+writer owns priv->lock. Receive processing also takes its read side for
+other frames, and an active reader prevents write_trylock() from
+succeeding. Document both the address-claim writer and receive-path readers
+as possible sources of contention.
 
-Seen with an MCP2515 (SPI at 1 MHz, CAN at 500 kbit/s) on an RK3566
-board talking to an STM32 bootloader that answers each block of
-consecutive frames with a flow control frame (BS 8, STmin 5 ms). In
-candump on the gateway the flow control frame came 0.27 ms before the
-echo and the UDS download timed out. With this change, in the gateway's
-candump captures of 25 downloads, all 5225 flow control frames sent
-after a full block came after the echo of the frame they answer.
+Name the 1 ms retry interval J1939_ECU_TIMER_RETRY_DELAY_MS instead of
+using a literal in the callback. Track consecutive failures per ECU, reset
+the counter when its timer starts, and emit a warning guarded by
+net_ratelimit() on the fifth retry. Five is a pragmatic threshold for
+detecting unusual delay; it is not specified by J1939.
 
-Return the echo whenever TXIF has been seen, before the receive buffers
-that follow: at the start of the pass, and again after the CANINTF
-re-read that follows RXB0, before RXB1. In the second case the frame in
-RXB0 was there before our frame completed and still goes first, while a
-reply that rolled over into RXB1 now comes after the echo. The MCP251x
-has no RX timestamps, so the bus order of a completed transmission and
-a frame received around the same time is unknown either way. A reply
-can only come after our frame; the cost is that an unrelated frame
-received just before it may now be delivered after the echo. The TX
-block at the end of the pass only wakes the queue.
+The timer uses HRTIMER_MODE_REL_SOFT, so its callback runs from
+HRTIMER_SOFTIRQ with bottom halves already disabled. write_trylock() does
+not change bottom-half state and must therefore pair with write_unlock() on
+success. The write_lock_bh()/write_unlock_bh() pair is unnecessary in this
+context.
 
-As a side effect, the echo of a completed frame is now also returned
-when the pass ends in bus-off with restart-ms 0, where the loop used to
-break out before the TX block.
+This patch was created with LLM assistance.
 
-Fixes: bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead of workqueues.")
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-Link: https://patch.msgid.link/20261128054815.1586-1-congthanh.ml.2509@gmail.com
+Signed-off-by: Felix Hoffmann <f3lix.dev@gmx.de>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20260803101503.21023-1-f3lix.dev@gmx.de
+[mkl: convert Assisted-by: tag into prose]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/spi/mcp251x.c |   36 ++++++++++++++++++++++++++++--------
- 1 file changed, 28 insertions(+), 8 deletions(-)
+ net/can/j1939/bus.c        |   34 ++++++++++++++++++++++++++++++++--
+ net/can/j1939/j1939-priv.h |    1 +
+ 2 files changed, 33 insertions(+), 2 deletions(-)
 
---- a/drivers/net/can/spi/mcp251x.c
-+++ b/drivers/net/can/spi/mcp251x.c
-@@ -1054,6 +1054,18 @@ static void mcp251x_restart_work_handler
- 	mutex_unlock(&priv->mcp_lock);
- }
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -10,10 +10,19 @@
+  * Since rtnetlink, no real bus is used.
+  */
  
-+static void mcp251x_tx_echo(struct mcp251x_priv *priv)
-+{
-+	struct net_device *net = priv->net;
++#include <linux/net.h>
 +
-+	if (!priv->tx_busy)
-+		return;
+ #include <net/sock.h>
+ 
+ #include "j1939-priv.h"
+ 
++#define J1939_ECU_TIMER_RETRY_DELAY_MS 1
++/*
++ * J1939 does not specify a lock-contention retry count. Five retries are a
++ * pragmatic threshold for warning about an unusual address-claim delay.
++ */
++#define J1939_ECU_TIMER_RETRY_WARN 5
 +
-+	net->stats.tx_packets++;
-+	net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
-+	priv->tx_busy = false;
-+}
-+
- static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ static void __j1939_ecu_release(struct kref *kref)
  {
- 	struct mcp251x_priv *priv = dev_id;
-@@ -1069,6 +1081,14 @@ static irqreturn_t mcp251x_can_ist(int i
+ 	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
+@@ -109,6 +118,8 @@ void j1939_ecu_unmap_all(struct j1939_pr
  
- 		mcp251x_read_2regs(spi, CANINTF, &intf, &eflag);
- 
-+		/* Return the echo of a completed transmission before the
-+		 * frames received in this pass. Without RX timestamps their
-+		 * bus order is unknown, but a reply to our frame, such as an
-+		 * ISO-TP flow control frame, can only follow it.
-+		 */
-+		if (intf & CANINTF_TX)
-+			mcp251x_tx_echo(priv);
+ void j1939_ecu_timer_start(struct j1939_ecu *ecu)
+ {
++	ecu->ac_timer_retries = 0;
 +
- 		/* receive buffer 0 */
- 		if (intf & CANINTF_RX0IF) {
- 			mcp251x_hw_rx(spi, 0);
-@@ -1092,6 +1112,12 @@ static irqreturn_t mcp251x_can_ist(int i
- 			}
- 		}
+ 	/* The ECU is held here and released in the
+ 	 * j1939_ecu_timer_handler() or j1939_ecu_timer_cancel().
+ 	 */
+@@ -131,7 +142,26 @@ static enum hrtimer_restart j1939_ecu_ti
+ 		container_of(hrtimer, struct j1939_ecu, ac_timer);
+ 	struct j1939_priv *priv = ecu->priv;
  
-+		/* Our frame may have completed while RXB0 was read, with the
-+		 * reply rolled over into RXB1.
-+		 */
-+		if (intf & CANINTF_TX)
-+			mcp251x_tx_echo(priv);
+-	write_lock_bh(&priv->lock);
++	/*
++	 * j1939_ac_process() cancels this timer while holding priv->lock.
++	 * Don't block here, otherwise the timer and receive paths can
++	 * deadlock waiting for each other on different CPUs. Retry shortly
++	 * if the lock is held by the address claim writer or by a reader on
++	 * the receive path.
++	 */
++	if (!write_trylock(&priv->lock)) {
++		ecu->ac_timer_retries++;
++		if (ecu->ac_timer_retries == J1939_ECU_TIMER_RETRY_WARN &&
++		    net_ratelimit())
++			netdev_warn(priv->ndev,
++				    "address claim timer retried %u times due to lock contention, name: 0x%016llx\n",
++				    ecu->ac_timer_retries, ecu->name);
 +
- 		/* receive buffer 1 */
- 		if (intf & CANINTF_RX1IF) {
- 			mcp251x_hw_rx(spi, 1);
-@@ -1183,15 +1209,9 @@ static irqreturn_t mcp251x_can_ist(int i
- 		if (intf == 0)
- 			break;
++		hrtimer_forward_now(hrtimer,
++				    ms_to_ktime(J1939_ECU_TIMER_RETRY_DELAY_MS));
++		return HRTIMER_RESTART;
++	}
++
+ 	/* TODO: can we test if ecu->addr is unicast before starting
+ 	 * the timer?
+ 	 */
+@@ -141,7 +171,7 @@ static enum hrtimer_restart j1939_ecu_ti
+ 	 * j1939_ecu_timer_start().
+ 	 */
+ 	j1939_ecu_put(ecu);
+-	write_unlock_bh(&priv->lock);
++	write_unlock(&priv->lock);
  
--		if (intf & CANINTF_TX) {
--			if (priv->tx_busy) {
--				net->stats.tx_packets++;
--				net->stats.tx_bytes += can_get_echo_skb(net, 0,
--									NULL);
--				priv->tx_busy = false;
--			}
-+		/* the echo has already been returned above */
-+		if (intf & CANINTF_TX)
- 			netif_wake_queue(net);
--		}
- 	}
- 	mutex_unlock(&priv->mcp_lock);
- 	return IRQ_HANDLED;
+ 	return HRTIMER_NORESTART;
+ }
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -36,6 +36,7 @@ struct j1939_ecu {
+ 
+ 	/* indicates that this ecu successfully claimed @sa as its address */
+ 	struct hrtimer ac_timer;
++	unsigned int ac_timer_retries;
+ 	struct kref kref;
+ 	struct j1939_priv *priv;
+ 	netdevice_tracker priv_dev_tracker;
 
 
