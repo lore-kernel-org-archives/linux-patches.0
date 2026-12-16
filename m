@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439071;
-	b=fUQlSjJ/0zKToWpw7Tv7QSNmstBwoPcFS3vNnoZ3jjMJvo8ncYb6mrNOnEYM+RFU1KyL
-	 kbVsUavg9eQxHyvljuts22EOBRsiYiw5VWf/UECNjSyjDc2xvlLwZ6zvDajE4B9sGCX1w
-	 YR3le5bka8Z6+TdZOJbKzGN0LXZGWwrRiRY6Y0bGHoX83YJWe2hrfvsQTHd97DY5GxRjV
-	 zwGZ//wsQ1xYwrrAq6vDti1fMGmAMDDjkyJRCKMm3YTMm/sYC9XrH3qrDaDLHXAhrkIu+
-	 bnc1VyZ202phGcbc4azhF0cdVOqnJfovp/9V2YYa6CH9S4PUmr9lHQUnnyIY4z9wLBQ==
+	t=1797439073;
+	b=2L6HfsJs+3nB0FHNGRi17NggTNiNRPLacvRfdrY/QawfwhYnNyb+Gcx6pXbli1wMHygC
+	 7IcFczistFQShv9PoYv6L23DfTcj7WpWDhnBfGwaC+5aFjQcBzNYJf6cLN1qhpAooblNl
+	 srug6FHytTug/ekaAKSIpI3yiGnpzesd5aQXPFMwRk3rEWBGLMliPQOVczfX7vGKtclzR
+	 PTO6QlObaf/82fvAmQPlsximgrN/WjENAXZ3kLOHXR3FEj0Kff1HFU+Owdbmoeu/DOCm3
+	 vQz6gp59ItxWnsUOibOMnqJxd1p77ThQosS/7s1uOnIpcIHAGqjjszT06kyVhR122yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AO37SLDjM51LxaTIDrNNd9Rj5Mubm39sA8rXC0cMFZg=;
-	b=os2Gdz3dqVeVCEitEpf5mEV08TQ4HUiGT9U6IP/JSGEjGkkAfgmbtr1jytOfMI3hhn2f
-	 wNy4eWN4ygf2KRD4djMVB0aC8iWckLASok0GpDGbK5HQj4cHWi8L8M9m/E1N1zOZyZjHi
-	 W3TQqrS+S5EfDiHVG5oC01vUavmDhCnAeXu+ke8TQ5ro+U0dZOCyAibknLFDLXJlaTqqn
-	 bRwgwkqkMbWzeLORFP/O6raGxx6ItfwGtlSEo0M5+ggjnVt8qPoZZ3B63Y0iJyMXpGsn7
-	 hGnSoSCINYUBopc+NY/h99bRY2hDhbMfqi4Fa5qC5WZb3EkVEMGw6g6F3JvqeYPsL+A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qIcE+p4SkaEDvFjoIeqVpNFnNHExw4vF4csKSPcFJLk=;
+	b=a11GCneujWaLYkWm6tVFZlsMoKDPY5Xo6cELBpXlYTVLLx17Qk7VLPZ397ceKSLLGwrc
+	 aaT+SHYc66Xc1P5iurVV3A3xXn9316mEz1SQLmdfw8BmtkWG/TQEV1QARZB3b/3u8pKj7
+	 +dwEQUw7kvD8HUmv5u/EpujGAq18rBmuQiLRj4CowEA3LLXPUSVdphbe0Iw4VDsKFd+i6
+	 mpKYCIHJkM/13cKyXUmhUre71TuA2R70eNpXGaNmKICVOttRkUJNUwzX4JRPoLLZX8SNn
+	 0l01ljkC3fwvMJPbHaMq4r6Aun8zzfajLE3L3ZSknauMasopPglozS/8GwUvSvfIFug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxRFtMXE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xK8uIGkT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072E4606A321;
-	Wed, 16 Dec 2026 16:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39C6606A338;
+	Wed, 16 Dec 2026 16:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxRFtMXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045301F00936;
-	Wed, 16 Dec 2026 16:37:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xK8uIGkT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFFAF1F0156E;
+	Wed, 16 Dec 2026 16:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439070;
-	bh=AO37SLDjM51LxaTIDrNNd9Rj5Mubm39sA8rXC0cMFZg=;
+	s=korg; t=1797439073;
+	bh=qIcE+p4SkaEDvFjoIeqVpNFnNHExw4vF4csKSPcFJLk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SxRFtMXEJ5d6g5Y0RIGcfJMHW+JQcpddUtaLxw0jZvc1A3U4Ufyc9zQX6hmRa9KYR
-	 bXHvhfVY1Alc/6pDZWjant05pxk2MSvhdmWphYtWUnQHQwC3OmbacqzjShaaWyFwSv
-	 /tjTc5h7VtrnZNpe79Uo15/2swNy0b1QSBtwuSpo=
+	b=xK8uIGkT6V5axqXsVxL3SPtfutReZmOOJBfmJ/+pmHkKV7J83+RD5fs8W9fVwRKOX
+	 KwyQxnGNKMRFnq4aREc+mij0bW8nJfomlaRXjI3Y+1go8XsPEQsemwxqQ2b+smoBqx
+	 0WW6thlbReO8sWFrci1Mm0AOJTq2tg5OAbSTKzR8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krzysztof Karas <krzysztof.karas@intel.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>,
-	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.18 568/986] drm/i915/gem: Free sg table on failure to acquire second folio
-Date: Wed, 16 Dec 2026 15:47:07 +0100
-Message-ID: <20261216145342.532091631@linuxfoundation.org>
+Subject: [PATCH 6.18 569/986] drm/i915/psr: Adjust Xiaomi Book Pro 14 2026 psr2 disable quirk
+Date: Wed, 16 Dec 2026 15:47:08 +0100
+Message-ID: <20261216145342.553611343@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,43 +63,44 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Krzysztof Karas <krzysztof.karas@intel.com>
+From: Jouni Högander <jouni.hogander@intel.com>
 
-commit 4d6c459103197d6a7fe77919b11cf2c682fdc0ed upstream.
+commit b03f2f48069e9a62176e82f732c5645b5e0ced9c upstream.
 
-We should release folios if the first entry was populated, but
-loop failed before sg advanced (st->nents == 1 && sg == st->sgl).
+We want to apply psr2 disable quirk on  Xiaomi Book Pro 14 2026 with
+differing device ID.
 
-Fixes: 957ad9a02be6 ("drm/i915/gem: Avoid iterating an empty list")
-Cc: stable@vger.kernel.org
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-4-krzysztof.karas@intel.com
-(cherry picked from commit fafc6928a0626d637a2ff8f055c88534236838c5)
+Fixes: 5e79af5db00b ("drm/i915/psr: Disable PSR2 on Xiaomi Book Pro 14 2026 as a quirk")
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9575
+Cc: Jani Nikula <jani.nikula@intel.com>
+Cc: Mika Kahola <mika.kahola@intel.com>
+Cc: <stable@vger.kernel.org> # v7.2+
+Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
+Reviewed-by: Mika Kahola <mika.kahola@intel.com>
+Link: https://patch.msgid.link/20261118110220.77370-1-jouni.hogander@intel.com
+(cherry picked from commit 5bb277d94021fc6d19934a11d79333b996213fb1)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/i915/display/intel_quirks.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -186,7 +186,7 @@ int shmem_sg_alloc_table(struct drm_i915
- 	return 0;
- err_sg:
- 	sg_mark_end(sg);
--	if (sg != st->sgl) {
-+	if (st->nents) {
- 		shmem_sg_free_table(st, mapping, false, false);
- 	} else {
- 		mapping_clear_unevictable(mapping);
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -262,6 +262,7 @@ static struct intel_quirk intel_quirks[]
+ 
+ 	/* Xiaomi Book Pro 14 2026 */
+ 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
++	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
+ };
+ 
+ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
 
 
