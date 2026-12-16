@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440527;
-	b=R1rDB032MmT3WcH7WRZ2ooviYcTt0LmbXjtgzkOdHweYgMqs1FtwtGpwfwJYQwn8LJji
-	 0NttLuhww8uYF/kUOOduo6/jUwEbcCW5LCqgnJMq+BQv0yIsOpxDStuKWTJs1lrwNKkZy
-	 7pocA4B0l1bhpVZtKZaAhNBiw+doDt+e5NqYkeYKQkVY+FK9wbg0UlFvhhU7HuOJ8xX2z
-	 qj7l+gme+aj3Xlg7UwqN+40HFnCC+TrE3B+U9Msf+/B2I95zp4YddM0vUiXXyj6v7Ch3c
-	 6SYMoMOtF/oKXZSuE4yd8McCpXYkmVZNxElpHyY5ZYbe8vxhEkw2ex8RsTn/vbkG0tg==
+	t=1797440530;
+	b=iGxiR3cVkCuTReLwq7mbTVJo6czVDGB302CKABlUZwhZU2S72b+qllvVWyCxXEeuC59Z
+	 6cMm0otDxD9vYw6fzklrgWgubUy42tRbuftF5d5GIrWohr0Qyy/AAiKQrclFCuIKwKrQd
+	 /6enoxzMFHDwXeZFygkus6wGD4h4G+q4dmIeALvu2c2McFqrW3pGlfNr0eLmMsxkl/T8u
+	 qMSLCci4g5rWiBOIp8tBl4/YvuAgAM+Xp6VMIXU1sPwiw9a6Rp6RdsWVmgVrJ/my7/FGj
+	 Cf2Zeqnt1GL4gp7668WVbkKOAz3c+t7YnsJkxCioql1xR5qO17dyouo/VLRz/aoyQJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gSKRWCL0N2n5kdU65itQXFiZchMa8QEACfYZ4dW62zw=;
-	b=QlmIvBhLWwqV9e9VGH5rQ2qioFk+SBuqxlrAHeHjN7sGxP5XlJZQoBf0kEMUd6zDfMct
-	 ODX+fyANHMDNepVd6CQzvEHfxTzMlrRn316UnMqdZDNKoZ6IqSxbxxutRG2sq69FiyidE
-	 /wQx992/TSas4MisotlfKQyx+GIACQZCzF7YIUW79raYv9C1HLwbptKu7ZbWo8sXPhBgB
-	 sItiXRAukI8ERTB4WLKQ5SOAZDagv7FmdwbXOnQX+ht7EkLFjjaru499nziX8hu34p3aW
-	 dubk9UscHYXTe1y5tK4Vm8HX7Nk69Wflsy0Ur0HRZU5S1puDwTqu7//Ugqaym3HOQXw==
+	bh=Fy/SNiMRwkqdUIBOEIOKMV2t6WIGYC6R/OhwSi1WxG4=;
+	b=0gVXbEsQRGfBMTrg/Izg7awvzpXwp0cOrORA7pFuGMfy3AkP33iY15FzP1FRZRK9qfAW
+	 dkMXIdH2GJKzRq4HxuFv1gbk4U0hWqAv+XqZU1qZvQkLHz0F9CeIZMwkjKW2FeQ3u+xGQ
+	 oyYi3CVAtT31Juq6xBKw2J7Lh3vYjOAh7fmqJS4/UYSG+SwIc1+LyKSa/QKcKIkMPH8WP
+	 ZfJqNZWpeC1rnsUEOOetcmEglUv5l+u5nW+EGtHOg3VQinmTxW6+5v473Yafa0nAwS83N
+	 0KpN35ffAp6HXoVPi4yOnT3t1yQj+mpRPwSyOw58RKE2Gmdv2Pxk0NVP/wWJIZotVkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JAAlMMa7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yrf2O+QN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89524606A31D;
-	Wed, 16 Dec 2026 17:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26020606A31D;
+	Wed, 16 Dec 2026 17:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JAAlMMa7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6C81F01562;
-	Wed, 16 Dec 2026 17:02:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yrf2O+QN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9B21F00936;
+	Wed, 16 Dec 2026 17:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440527;
-	bh=gSKRWCL0N2n5kdU65itQXFiZchMa8QEACfYZ4dW62zw=;
+	s=korg; t=1797440530;
+	bh=Fy/SNiMRwkqdUIBOEIOKMV2t6WIGYC6R/OhwSi1WxG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JAAlMMa7t+mnW6B+BzwaXJvPheJ4VARcwf9+uomJDmJA7KQV7N/V6mDXiXrzEANcR
-	 bIV69/7609tA24C1+kmmYzAxCV6WtnfothgMx9Lwth9P2i/deS65FLEJ7zn8wDRK+W
-	 rpx6zGBc/GFhwPuyvBdI9VXwz2sO9kLX0siGAoZ8=
+	b=Yrf2O+QNaLC2demDsh4x/ALki4NS2O7yfErfRpVILRcDELRKOxJwzop+BUODJPv9Z
+	 eBYVHUEBQANahRWoi97ASSCce6JeONeZR0iPcD+NQ9gwVUjyvHH6vnJTqNgY2lYFhP
+	 qPt/bfiUHWp9vnnUqyDAcWMM5k64TfdvfQI9gSNo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guenter Roeck <linux@roeck-us.net>,
-	Nhat Tran <nhat.tranminhk2@gmail.com>,
+	James Burton <jamesburton@meta.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 062/747] watchdog: core: Dont report time left for a stopped watchdog
-Date: Wed, 16 Dec 2026 15:42:12 +0100
-Message-ID: <20261216145307.320549657@linuxfoundation.org>
+Subject: [PATCH 6.12 063/747] af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().
+Date: Wed, 16 Dec 2026 15:42:13 +0100
+Message-ID: <20261216145307.345364461@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,83 +71,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nhat Tran <nhat.tranminhk2@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
+commit 4a4263dfeabad72f95e8ab6e15146861fa4144dd upstream.
 
-watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
-of whether the watchdog is running. It is reachable through the sysfs
-timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
-and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
-WDIOS_DISABLECARD while the device is still open.
+Commit bfdb01283ee8 ("af_unix: Assign a unique index to SCC.")
+changed Tarjan's algorithm to update lowlink with lowlink,
+which is called lowpoint (unix_vertex.scc_index).
 
-Drivers may not be able to access the hardware while the watchdog is
-stopped. omap_wdt only holds a runtime PM reference while the watchdog
-is running, so on a BeagleBone Black (AM335x) reading the counter of a
-stopped watchdog triggers an external abort. Any unprivileged user can
-hit it through sysfs:
+unix_vertex_dead() assumes all vertices in an SCC share the same
+lowpoint, but this is not always true if an SCC has two or more
+back edges, depending on the order of DFS.
 
-  $ cat /sys/class/watchdog/watchdog0/timeleft
-  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
-  Internal error: : 1028 [#1] SMP ARM
-  PC is at omap_wdt_get_timeleft+0x4/0x14
-  LR is at watchdog_get_timeleft+0x24/0x130
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from timeleft_show+0x3c/0x80
-   timeleft_show from dev_attr_show+0x18/0x4c
-   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
-   ...
+For example, the graph below has two back edges from B to A
+and from C to B.
 
-and the same happens with WDIOS_DISABLECARD followed by
-WDIOC_GETTIMELEFT on the open device, once the module has idled:
+  A --> B --> C
+  ^    | ^    |
+  `----' `----'
 
-  Call trace:
-   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
-   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
-   watchdog_ioctl from sys_ioctl+0x128/0xbcc
-   sys_ioctl from ret_fast_syscall+0x0/0x54
+If DFS walks through A -> B -> C -> B (-> C -> B) -> A (-> B -> A),
+each index and scc_index will be updated as follows.
 
-If the ioctl comes before the module has idled, the read succeeds but
-reports 59 seconds left for a watchdog that is stopped.
+  A --> B --> C    C = (3, 3)  (index, scc_index)
+                   B = (2, 2)
+                   A = (1, 1)
 
-A stopped watchdog will not reboot the system, so report 0 time left
-when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
-into the driver. This matches the software fallback for drivers without
-->get_timeleft(), which already decays to 0 once the watchdog is no
-longer pinged.
+  A ... B ... C    C = (3, 2)<-.
+         ^    |    B = (2, 2) -'
+         `----'    A = (1, 1)
 
-Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
-attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
-the watchdog started through /dev/watchdog0, timeleft counts down as
-before (59, then 56 three seconds later).
+  A ... B ... C    C = (3, 2)
+  ^    | .    .    B = (2, 1)<-.
+  `----'  ....     A = (1, 1) -'
 
-Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
-Cc: stable@vger.kernel.org
-Suggested-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
-Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 to match its int return type. ]
+Then, unix_vertex_dead() thinks that B is passed to another
+SCC with scc_index 2, and the SCC is not garbage-collected.
+
+This does not happen if DFS walks in a different order below
+or starts from B.
+
+    1      3
+  A --> B --> C
+  ^    | ^    |
+  `----' `----'
+     2      4
+
+Let's unify scc_index across the SCC when finalising it.
+
+Note that updating v->index was previously done in unix_scc_dead(),
+when called from __unix_walk_scc(), just to save one loop.  Since
+__unix_walk_scc() now iterates over the SCC anyway, the update is
+moved back to __unix_walk_scc() and 'fast' argument is dropped.
+
+Fixes: 4090fa373f0e ("af_unix: Replace garbage collection algorithm.")
+Reported-by: James Burton <jamesburton@meta.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260912030852.1467872-2-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ adapted to 6.12.y: retain unix_graph_maybe_cyclic fast path ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+[ sashal: Adjusted context for the u64 GC vertex indexes on this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/watchdog_dev.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/unix/garbage.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
-index 4190cb800cc45..fc0df6ff8b549 100644
---- a/drivers/watchdog/watchdog_dev.c
-+++ b/drivers/watchdog/watchdog_dev.c
-@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
+diff --git a/net/unix/garbage.c b/net/unix/garbage.c
+index 229c77f0b7e1a..ad12968eb16a3 100644
+--- a/net/unix/garbage.c
++++ b/net/unix/garbage.c
+@@ -359,7 +359,7 @@ static bool unix_vertex_dead(struct unix_vertex *vertex)
+ static LIST_HEAD(unix_visited_vertices);
+ static u64 unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
+ 
+-static bool unix_scc_dead(struct list_head *scc, bool fast)
++static bool unix_scc_dead(struct list_head *scc)
  {
- 	*timeleft = 0;
+ 	struct unix_vertex *vertex;
+ 	bool scc_dead = true;
+@@ -371,10 +371,6 @@ static bool unix_scc_dead(struct list_head *scc, bool fast)
+ 		/* Don't restart DFS from this vertex. */
+ 		list_move_tail(&vertex->entry, &unix_visited_vertices);
  
-+	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
-+		return 0;
+-		/* Mark vertex as off-stack for __unix_walk_scc(). */
+-		if (!fast)
+-			vertex->index = unix_vertex_grouped_index;
+-
+ 		if (scc_dead)
+ 			scc_dead = unix_vertex_dead(vertex);
+ 	}
+@@ -504,6 +500,7 @@ static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
+ 	}
+ 
+ 	if (vertex->index == vertex->scc_index) {
++		struct unix_vertex *v;
+ 		struct list_head scc;
+ 
+ 		/* SCC finalised.
+@@ -513,7 +510,13 @@ static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
+ 		 */
+ 		__list_cut_position(&scc, &vertex_stack, &vertex->scc_entry);
+ 
+-		if (unix_scc_dead(&scc, false)) {
++		list_for_each_entry_reverse(v, &scc, scc_entry) {
++			/* Mark vertex as off-stack and assign a unique ID. */
++			v->index = unix_vertex_grouped_index;
++			v->scc_index = vertex->scc_index;
++		}
 +
- 	if (!wdd->ops->get_timeleft)
- 		return -EOPNOTSUPP;
++		if (unix_scc_dead(&scc)) {
+ 			unix_collect_skb(&scc, hitlist);
+ 		} else {
+ 			if (unix_vertex_max_scc_index < vertex->scc_index)
+@@ -565,7 +568,7 @@ static void unix_walk_scc_fast(struct sk_buff_head *hitlist)
+ 		vertex = list_first_entry(&unix_unvisited_vertices, typeof(*vertex), entry);
+ 		list_add(&scc, &vertex->scc_entry);
  
+-		if (unix_scc_dead(&scc, true))
++		if (unix_scc_dead(&scc))
+ 			unix_collect_skb(&scc, hitlist);
+ 		else if (!unix_graph_maybe_cyclic)
+ 			unix_graph_maybe_cyclic = unix_scc_cyclic(&scc);
 -- 
 2.53.0
 
