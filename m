@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433811;
-	b=DCoEaFHZgNhV4JYYyOJc+cfUp86dngWNMc3FUc8w8cs7eyQS1UyJLvmVyefLnAeI8BeK
-	 UYmxzBqIc7f9JiVt04PBH77TBzq81DspLfqa6i/DTC+1IdT032/USGyPcBjQuHopDCgkp
-	 m/ulGvpSBZ1ukkMOpoDXOnhtGSJimZSRJhdNXkrCNthTEIA7P5P32DHU+pm13wSyuxn4b
-	 V7D+0gbehvtOJXIq9siP26mtxviJfb4+XUDMI3IBBAqRoQbzvj0EiGiZyVIMshFzNxRKl
-	 jhOuRXf2Obto53xoySMhJbclb7z5PMhgkfHoF/XwUnDRSn/oP0iRJcuyLtjSDlHJHEQ==
+	t=1797433814;
+	b=1uMzv4B64m1WqtY9TCfP5mLuFOIU+97sIvtPV8cNVDww6VO1HuDTsuP+63wGYGEj44Fh
+	 TdchCgVs28uFslZridzZddX9Hri0s6FM0BycCuMWJ3SuaS5xL5B8xmxhSUXjrvGu30nIT
+	 kummmS096Y6+E6qZ7Xp9n5Gqs+QfOQ3ZuzF5w1XcoZIFItbSogyj98NYUQjSorQPsIB+u
+	 JYw5/XVXkpT0A0SNXpF+q+pCmXAETzSepUK4JVV1jJBbIHw09cvojgpBBB0Oo6iHJzHGu
+	 RFQp3UiD8ab1f3M4c7cAUDidfCR2hx4917oGn2/GnoQUSkSWlUECHkzQdRz1bB806Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433814;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ng0hyFgF6x/JqI7K2CyqFX/Hz2aQcg9FqQbsWUo4u6s=;
-	b=XaRbS1N7VacheqdTn3aU/7OGIEpnyMUyJ5aXj8jPnoAUzH4ApTQDiieE7vTiTBzhOphF
-	 aJ+lRFE3THb0IKr9xf2boiM8irGaUplemiF5i/nmf9pBtb89cwbWLGiUgsObKpp8k6A+U
-	 5bjH0wY1S4aDdws9bim5gbXyZ2z3+VPO3bXdIPAhMWudIytlTogoMi+g2DNPUteD8MZpF
-	 pU56H1WktVGLEKXHWMyFoBHm5pJj7tqBgwLkQl7JUa+BZzqhOARv2TGjt5V2eP7b8MqcC
-	 OG92w8ggKkDw8QJ+FqYrssBRg3VraMwQ2PkJvOUgpdHKlWCRc7tyCPl0pnSd9cFgSJg==
+	bh=h81znaK6EMKAEBVXyjo00F47AU4hu5wvUcBehDF7Q1s=;
+	b=bG6l+cZmUE6KO9Bl6mNZz8uPqZGM08WTAtIYZUvT/IIkcEcY7Q95JiZRcx+WpBG/RkYU
+	 IQHvWXkukamN0DGl4P5/vuD9AK6wS+N0iah+ELceloTOQMrZp9gbthKxsFF0tif+3/IeP
+	 tVLSaLKa0bm619bib/ijLOqeode+399ZL+CjCVPHMemzyKr/PPxKL413nbMOsKtF7KNEd
+	 8+bmwkml3n+oxdNgt6pOynMCEwK+MxJFtpVrnezEnz9Zg32Z1Nj2K00tKB1k0Z69qB3ly
+	 1vFkKjkL0gZ+TqwwimiS1sdxr5ZxZiyli6oDb91+zRk0JQL94uDlap8P2AB5WiFhNOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCiYjooH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZMmEvNU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A2F606A31D;
-	Wed, 16 Dec 2026 15:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19EA8606A31D;
+	Wed, 16 Dec 2026 15:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TCiYjooH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FC11F00936;
-	Wed, 16 Dec 2026 15:10:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bZMmEvNU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA391F01562;
+	Wed, 16 Dec 2026 15:10:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433810;
-	bh=ng0hyFgF6x/JqI7K2CyqFX/Hz2aQcg9FqQbsWUo4u6s=;
+	s=korg; t=1797433813;
+	bh=h81znaK6EMKAEBVXyjo00F47AU4hu5wvUcBehDF7Q1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TCiYjooHYKOzf4GRdKfPvmaJc2gKZ/QjtWTDDMiKwETY5/1BDvuTJqbseKYDzJnEm
-	 GRJlVelSBdpmerCE7tl9I6LscevpZO9DTP+DHeriwYm89fukHtnfe73UcAjfHOkN44
-	 9lis0HQt3QgL4XkOhTydqC9pKQrnwzLzqwtEEuNk=
+	b=bZMmEvNUFvty4K6So5IX8a8DAadzRjokj82NuAOO2sydPtgLs76nXNod7Ygk1Ux26
+	 yklIZRlLxbrl2TPidJ48XSBt4Q4KGW9ERvfbitwEwcY5blb/bsM37azb0ihtH7eA0m
+	 MDgn6dlmTFF/kK8hQxQpiMZb+a7XrmnhC+a5ncfI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sidong Yang <sidong.yang@furiosa.ai>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Michal Blaszczyk <michalblk@google.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0330/1124] accel/rocket: Fix up sched array handling on open and close
-Date: Wed, 16 Dec 2026 15:41:11 +0100
-Message-ID: <20261216145350.709390598@linuxfoundation.org>
+Subject: [PATCH 7.3 0331/1124] sched: Lift cgroup update locking to core to prevent CFS/SCX divergence
+Date: Wed, 16 Dec 2026 15:41:12 +0100
+Message-ID: <20261216145350.733609271@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,54 +70,238 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+From: Michal Blaszczyk <michalblk@google.com>
 
-[ Upstream commit a23e1f240f4309013e8e7d877944748f24a64a73 ]
+[ Upstream commit 342fe98c34311969950fa58a840fd0b95a16c9dd ]
 
-Don't WARN when drm_sched_entity_init() fails in rocket_job_open().
-It can return -ENOMEM, which is an allocation failure and not a
-driver bug, so it doesn't deserve a stack trace.
+Concurrent writes to cgroup control files (such as cpu.shares or
+cpu.weight) can lead to state divergence between CFS and SCX.
 
-Also free the scheduler array in rocket_job_close() only after the entity
-has been destroyed, so that entity->sched_list never points to freed
-memory.
+For instance, in cpu_shares_write_u64(), the CFS update is serialized
+by shares_mutex (internal to fair.c), but this lock is dropped before
+scx_group_set_weight() is called. The latter only acquires a read
+semaphore (scx_cgroup_ops_rwsem), allowing multiple threads to evaluate
+and act on the sched_ext update concurrently.
 
-Fixes: d341ef030f3c ("accel/rocket: Check allocations before use")
-Fixes: 9bca2b5f1a4f ("accel/rocket: Keep scheduler allocation in rocket_file_priv")
-Suggested-by: Sidong Yang <sidong.yang@furiosa.ai>
-Link: https://lore.kernel.org/all/20260826113538.42111-1-sidong.yang@furiosa.ai/
-Link: https://lore.kernel.org/all/20260826113538.42111-2-sidong.yang@furiosa.ai/
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Link: https://patch.msgid.link/20261118101901.253550-1-tomeu@tomeuvizoso.net
-Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+This serialization gap allows concurrent writes to interleave.
+As a result, the recorded state in CFS, the SCX internal bookkeeping
+(e.g., tg->scx.weight), and the BPF scheduler itself can end up operating
+on completely distinct parameters (pairwise distinct values).
+
+Similar races are present in tg_set_bandwidth(), cpu_idle_write_s64(),
+cpu_weight_write_u64(), and cpu_weight_nice_write_s64().
+
+Fix this by moving the CFS locking up into the core layer in
+`kernel/sched/core.c`. By acquiring these locks directly in the core
+write handlers, both the CFS and SCX callbacks are executed atomically
+under the same lock.
+
+Fixes: 819513666966 ("sched_ext: Add cgroup support")
+Signed-off-by: Michal Blaszczyk <michalblk@google.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Acked-by: Tejun Heo <tj@kernel.org>
+Link: https://patch.msgid.link/20261110151857.1864222-1-michalblk@google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/accel/rocket/rocket_job.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/sched/core.c  | 35 +++++++++++++++++++++++------------
+ kernel/sched/fair.c  | 19 ++++++++++++-------
+ kernel/sched/sched.h |  7 +++++++
+ 3 files changed, 42 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index ba07be2ac9cdb..f9f0afe69a74b 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -548,7 +548,7 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
- 				    DRM_SCHED_PRIORITY_NORMAL,
- 				    scheds,
- 				    rdev->num_cores, NULL);
--	if (WARN_ON(ret))
-+	if (ret)
- 		kfree(scheds);
- 	else
- 		rocket_priv->scheds = scheds;
-@@ -560,8 +560,8 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
- {
- 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 9c518ba210c14..8c08af2fc33e7 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -9878,6 +9878,8 @@ static int cpu_uclamp_max_show(struct seq_file *sf, void *v)
+ }
+ #endif /* CONFIG_UCLAMP_TASK_GROUP */
  
--	kfree(rocket_priv->scheds);
- 	drm_sched_entity_destroy(entity);
-+	kfree(rocket_priv->scheds);
++DEFINE_MUTEX(cpu_weight_mutex);
++
+ #ifdef CONFIG_GROUP_SCHED_WEIGHT
+ static unsigned long tg_weight(struct task_group *tg)
+ {
+@@ -9895,7 +9897,10 @@ static int cpu_shares_write_u64(struct cgroup_subsys_state *css,
+ 
+ 	if (shareval > scale_load_down(ULONG_MAX))
+ 		shareval = MAX_SHARES;
+-	ret = sched_group_set_shares(css_tg(css), scale_load(shareval));
++
++	guard(mutex)(&cpu_weight_mutex);
++
++	ret = sched_group_set_shares_locked(css_tg(css), scale_load(shareval));
+ 	if (!ret)
+ 		scx_group_set_weight(css_tg(css),
+ 				     sched_weight_to_cgroup(shareval));
+@@ -9910,8 +9915,6 @@ static u64 cpu_shares_read_u64(struct cgroup_subsys_state *css,
+ #endif /* CONFIG_GROUP_SCHED_WEIGHT */
+ 
+ #ifdef CONFIG_CFS_BANDWIDTH
+-static DEFINE_MUTEX(cfs_constraints_mutex);
+-
+ static int __cfs_schedulable(struct task_group *tg, u64 period, u64 runtime);
+ 
+ static int tg_set_cfs_bandwidth(struct task_group *tg,
+@@ -9930,13 +9933,6 @@ static int tg_set_cfs_bandwidth(struct task_group *tg,
+ 
+ 	burst = (u64)burst_us * NSEC_PER_USEC;
+ 
+-	/*
+-	 * Prevent race between setting of cfs_rq->runtime_enabled and
+-	 * unthrottle_offline_cfs_rqs().
+-	 */
+-	guard(cpus_read_lock)();
+-	guard(mutex)(&cfs_constraints_mutex);
+-
+ 	ret = __cfs_schedulable(tg, period, quota);
+ 	if (ret)
+ 		return ret;
+@@ -10188,6 +10184,8 @@ static u64 cpu_period_read_u64(struct cgroup_subsys_state *css,
+ 	return period_us;
  }
  
- int rocket_job_is_idle(struct rocket_core *core)
++static DEFINE_MUTEX(cpu_max_mutex);
++
+ static int tg_set_bandwidth(struct task_group *tg,
+ 			    u64 period_us, u64 quota_us, u64 burst_us)
+ {
+@@ -10230,6 +10228,13 @@ static int tg_set_bandwidth(struct task_group *tg,
+ 					burst_us + quota_us > max_bw_runtime_us))
+ 		return -EINVAL;
+ 
++	/*
++	 * Prevent race between setting of cfs_rq->runtime_enabled and
++	 * unthrottle_offline_cfs_rqs().
++	 */
++	guard(cpus_read_lock)();
++	guard(mutex)(&cpu_max_mutex);
++
+ #ifdef CONFIG_CFS_BANDWIDTH
+ 	ret = tg_set_cfs_bandwidth(tg, period_us, quota_us, burst_us);
+ #endif /* CONFIG_CFS_BANDWIDTH */
+@@ -10328,6 +10333,8 @@ static int cpu_idle_write_s64(struct cgroup_subsys_state *css,
+ {
+ 	int ret;
+ 
++	guard(mutex)(&cpu_weight_mutex);
++
+ 	ret = sched_group_set_idle(css_tg(css), idle);
+ 	if (!ret)
+ 		scx_group_set_idle(css_tg(css), idle);
+@@ -10504,7 +10511,9 @@ static int cpu_weight_write_u64(struct cgroup_subsys_state *css,
+ 
+ 	weight = sched_weight_from_cgroup(cgrp_weight);
+ 
+-	ret = sched_group_set_shares(css_tg(css), scale_load(weight));
++	guard(mutex)(&cpu_weight_mutex);
++
++	ret = sched_group_set_shares_locked(css_tg(css), scale_load(weight));
+ 	if (!ret)
+ 		scx_group_set_weight(css_tg(css), cgrp_weight);
+ 	return ret;
+@@ -10541,7 +10550,9 @@ static int cpu_weight_nice_write_s64(struct cgroup_subsys_state *css,
+ 	idx = array_index_nospec(idx, 40);
+ 	weight = sched_prio_to_weight[idx];
+ 
+-	ret = sched_group_set_shares(css_tg(css), scale_load(weight));
++	guard(mutex)(&cpu_weight_mutex);
++
++	ret = sched_group_set_shares_locked(css_tg(css), scale_load(weight));
+ 	if (!ret)
+ 		scx_group_set_weight(css_tg(css),
+ 				     sched_weight_to_cgroup(weight));
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 71877f750fa87..df9a38cdfd6a0 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -15748,13 +15748,11 @@ void init_tg_cfs_entry(struct task_group *tg, struct cfs_rq *cfs_rq,
+ 	se->parent = parent;
+ }
+ 
+-static DEFINE_MUTEX(shares_mutex);
+-
+ static int __sched_group_set_shares(struct task_group *tg, unsigned long shares)
+ {
+ 	int i;
+ 
+-	lockdep_assert_held(&shares_mutex);
++	lockdep_assert_held(&cpu_weight_mutex);
+ 
+ 	/*
+ 	 * We can't change the weight of the root cgroup.
+@@ -15786,16 +15784,16 @@ static int __sched_group_set_shares(struct task_group *tg, unsigned long shares)
+ 	return 0;
+ }
+ 
+-int sched_group_set_shares(struct task_group *tg, unsigned long shares)
++int sched_group_set_shares_locked(struct task_group *tg, unsigned long shares)
+ {
+ 	int ret;
+ 
+-	mutex_lock(&shares_mutex);
++	lockdep_assert_held(&cpu_weight_mutex);
++
+ 	if (tg_is_idle(tg))
+ 		ret = -EINVAL;
+ 	else
+ 		ret = __sched_group_set_shares(tg, shares);
+-	mutex_unlock(&shares_mutex);
+ 
+ 	return ret;
+ }
+@@ -15837,17 +15835,24 @@ static int tg_set_idle_up(struct task_group *tg, void *data)
+ 	return 0;
+ }
+ 
++int sched_group_set_shares(struct task_group *tg, unsigned long shares)
++{
++	guard(mutex)(&cpu_weight_mutex);
++	return sched_group_set_shares_locked(tg, shares);
++}
++
+ int sched_group_set_idle(struct task_group *tg, long idle)
+ {
+ 	int i;
+ 
++	lockdep_assert_held(&cpu_weight_mutex);
++
+ 	if (tg == &root_task_group)
+ 		return -EINVAL;
+ 
+ 	if (idle < 0 || idle > 1)
+ 		return -EINVAL;
+ 
+-	guard(mutex)(&shares_mutex);
+ 	if (tg->idle == idle)
+ 		return 0;
+ 
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index 80e72b01b718c..7f04ea0fe89e9 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -599,7 +599,10 @@ extern void sched_release_group(struct task_group *tg);
+ extern void sched_move_task(struct task_struct *tsk, bool for_autogroup);
+ 
+ #ifdef CONFIG_FAIR_GROUP_SCHED
++extern struct mutex cpu_weight_mutex;
++
+ extern int sched_group_set_shares(struct task_group *tg, unsigned long shares);
++extern int sched_group_set_shares_locked(struct task_group *tg, unsigned long shares);
+ 
+ extern int sched_group_set_idle(struct task_group *tg, long idle);
+ 
+@@ -607,6 +610,10 @@ extern void set_task_rq_fair(struct sched_entity *se,
+ 			     struct cfs_rq *prev, struct cfs_rq *next);
+ #else /* !CONFIG_FAIR_GROUP_SCHED: */
+ static inline int sched_group_set_shares(struct task_group *tg, unsigned long shares) { return 0; }
++static inline int sched_group_set_shares_locked(struct task_group *tg, unsigned long shares)
++{
++	return 0;
++}
+ static inline int sched_group_set_idle(struct task_group *tg, long idle) { return 0; }
+ #endif /* !CONFIG_FAIR_GROUP_SCHED */
+ 
 -- 
 2.53.0
 
