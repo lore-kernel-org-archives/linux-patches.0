@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442543;
-	b=DnVjg3kWYvWeZRMZGHsyMVt+qjkTLpjVm8hInScgnem5yOBrH7yWt4mSqN0oTn1/noz0
-	 wPViYBdeK5etTIdmynoB47Cu6mNLRgZ/Tugc5kHpQOBiZIwhDn0XrpkL4hdlJELs/gzYj
-	 +Xmh7YOZPPpwdcDKHWYs/AI6HwQDkNJzRFUyNCUhuj4GeBpyDrH4Xgu93EoRHyUG3htyz
-	 yqFPqs2rfAKfyhJrZmZIS3qlDB7M+Ofga1JEqtHJ3iggppWU6Zxcafbt/TjeOz4hL+R5J
-	 ZrZYtqrigtRt2xlozOrSCQkIvNTTCOAeRlIK7cHHmWbT6ZuDD8sXuWejldHNRx0XhTw==
+	t=1797442546;
+	b=Kp/VZoCZDqH6/iwGj+MG3j5Y2gISjnqDyNV/vSw4BqeFG4suzWqANIqX7yiVke/O9htt
+	 sj6G4u/FqQTVkXj1LzB9ctOvkjPXxuJXBHT6/Q0Wdy4e/ADjKCHygz78Sm4Jx05nCt+jm
+	 IY9WX6ngTdC+FKN7krn2pJ9ChbZA0tkQ3z5xEvYwbKayQA/HajUpxoxHxRcGdjeqibSZ/
+	 ndLrTMR5ZSpCDj2PXw2/27GQqzZ7pNUTWgHjOLDjNdjmlvx1MdW3Y7wmNM1uJHDokPvLS
+	 xoWOU+9ZqHauxgwa18dWVFGQR6Tux8aONI8C/Vfh11DMhZKKckWlrogFNHUBJdt7/FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VMwT3w1N+Sv/+GTdp6qDUBIXqy1KTcdYP8Nw408LaXg=;
-	b=d89sMaYNWwfK/+SWmaKYbHmYhQA4PwVErE/GGK++iF5I5JXPxs88ly8LUm2jECe2mjaR
-	 YLrNWOxvX0itEyhz4ZICjiRnNT9YJIXWWQRYZjrvOfZNON+bXAPbh3cpyThZarypep2Sx
-	 TgAcMUgBL8HNYkD96/qkiTOF+hLEdQDG3dreKnS4iyB6xbdKpf99qBjdrosjqfSk3N3hx
-	 PPWsKXOpjz+b7jtpcRVOMI/oNj4NeadH7uhg1LPqdtCEMeyk3eHTc4pQDEMMyrt9SH4GB
-	 uqf2L3oPpC6ZkSkQVwaNEA6Be38HZ41lu3vlUT3aH6EOsa0tYIghsUroRANW4Ad/8Ng==
+	bh=6tlbD6vCAYNbaeG9fe8XkjQoIMd58UAy/AHzBVck7Og=;
+	b=eFaWuM7nd9hoSs+BtFCvZoyeTI9teD6fP+/I3UnEXi0fXx9cepSoaaigK6x4bC52wqFu
+	 10IWbtjN8HIV0rrJBajlJOUjcjxh9Tuk3rsmF/hxEkoWRxXL+dPf8WNzh4gH6OzFkZEw9
+	 D9MjygUjASrH1hJaGfUCln50kavZKwXVweHhgFIixso6dinx5rQOSbKQkrlCcPS8J3w5D
+	 kHN9A2rx9NXZNcfdScJMIfIYZKVOjfUJKJEzpnXrlgZtUNBIyU2w2mNrMZj1zhKdK71o7
+	 SVAuPiiPezwkFbCDSKZPlHs/52WG8G8HkcdwQnCCTwR66SQXuyoX9C04dFGdIYFDgNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EA5Np3zP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IPRFHl9o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E64606A322;
-	Wed, 16 Dec 2026 17:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13166606A32E;
+	Wed, 16 Dec 2026 17:35:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EA5Np3zP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96AEF1F00936;
-	Wed, 16 Dec 2026 17:35:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IPRFHl9o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64A6D1F0156D;
+	Wed, 16 Dec 2026 17:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442543;
-	bh=VMwT3w1N+Sv/+GTdp6qDUBIXqy1KTcdYP8Nw408LaXg=;
+	s=korg; t=1797442545;
+	bh=6tlbD6vCAYNbaeG9fe8XkjQoIMd58UAy/AHzBVck7Og=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EA5Np3zP2e70+nCiWRbby1plowW9bQ2J00nVTbYpB3Of7CGXy7yrkBZDlzgn2t06m
-	 W2sPBJxaSVSjdtDId/TomHPMjT40sDhuVKaK6CvxblOnFIefVQfG9D9XFNhVTBksud
-	 x7V6ATsHQ1Wh4dMycdBvKXGsb0OC9j5tqs3Q1kZA=
+	b=IPRFHl9oQ7yiQfx/P6cvBYnhRyaFOlv0hInc8qAsCaW4rgp0gzWx7ZiPFaW56JQsw
+	 g8DhNULeg8h73/TFpZ+A9rpk9aaxnODXSjFjb5+0WiIYosb0WOgx53XPGzKx/VZrAs
+	 0Y2W4avTcxhtofpvkw/EDSAqqxBKMnhaBkyVd6tQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Sorenson <sorenson@redhat.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 072/631] smb: client: fix UAF and buffer leak in cifs_check_trans2() for malformed secondary T2
-Date: Wed, 16 Dec 2026 15:44:08 +0100
-Message-ID: <20261216145255.965442625@linuxfoundation.org>
+Subject: [PATCH 6.6 037/631] xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code
+Date: Wed, 16 Dec 2026 15:43:33 +0100
+Message-ID: <20261216145254.921881779@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,64 +70,267 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Frank Sorenson <sorenson@redhat.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-commit 730d0bb19507b9e19c2fe5343109ac618e2fbce5 upstream.
+commit 14e3460321430a3f9ed2260f3c6198bdeaba5792 upstream.
 
-When a valid primary TRANSACT2 response has been received (mid->resp_buf
-set, mid->multiRsp true) and a subsequent secondary response causes
-cifs_check_trans2() to return false -- either because the SMB header is
-invalid (malformed != 0) or because check2ndT2() rejects the PDU --
-handle_mid() overwrites mid->resp_buf with the new buffer (leaking the
-primary buffer) and, because mid->multiRsp is set, skips the
-server->smallbuf/bigbuf NULL-out.  When the user thread frees
-mid->resp_buf, server->smallbuf or server->bigbuf is left dangling; the
-demux thread reuses it for the next packet, resulting in a use-after-free.
+The NEON intrinsics code in xor-neon.c and arm64/xor-eor3.c includes xor_impl.h
+for the definition of __DO_XOR_BLOCKS(), which pulls in <linux/types.h> via
+<linux/init.h> and <linux/minmax.h>. This only works because
+asm/neon-intrinsics.h overrides the compiler's predefined macros that
+<stdint.h> uses to define the C99 types, so that they match the kernel's
+definitions in <linux/types.h>.
 
-Combine both early-exit conditions and, when mid->multiRsp is already
-set, abort the pending transaction inline: set multiEnd, call
-dequeue_mid() with malformed=true, and return true so handle_mid() exits
-without touching mid->resp_buf or the server buffer pointers.
+So instead, follow the approach taken by LoongArch, and instantiate the
+dispatch routines using DO_XOR_BLOCKS() in the glue code, which already
+includes the kernel headers, and does not use NEON intrinsics itself.  This
+requires the NEON routines that handle a fixed number of sources to be exposed
+to the glue code, which means that the arm64 glue code can use __xor_neon_2()
+directly for the EOR3 flavor as well, and so the __xor_eor3_2() alias can be
+dropped.
 
-Fixes: 316cf94a910f ("CIFS: Move trans2 processing to ops struct")
-Cc: stable@vger.kernel.org # cifs_check_trans2() is in smb1ops.c on kernels < 7.0
-Signed-off-by: Frank Sorenson <sorenson@redhat.com>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ Backport: cifs_check_trans2() lives in smb1ops.c before the SMB1 split, and dequeue_mid() takes (mid, malformed). ]
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+This makes the NEON intrinsics code independent of the kernel's own headers,
+which will allow the macro overrides in asm/neon-intrinsics.h to be removed.
+
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Tested-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+[nathan: Completely rework for older stable branches, as the
+         lib/raid/xor consolidation does not exist yet. Perform the same
+         separation for arch/arm64/lib/xor-neon.c by turning it into a
+         composite module to allow the code that includes
+         neon-intrinsics.h to avoid linux/types.h as the original
+         upstream patch does]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb1ops.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ arch/arm64/lib/Makefile        |  3 ++-
+ arch/arm64/lib/xor-neon-init.c | 40 ++++++++++++++++++++++++++++
+ arch/arm64/lib/xor-neon.c      | 48 +++++++---------------------------
+ arch/arm64/lib/xor-neon.h      | 37 ++++++++++++++++++++++++++
+ 4 files changed, 89 insertions(+), 39 deletions(-)
+ create mode 100644 arch/arm64/lib/xor-neon-init.c
+ create mode 100644 arch/arm64/lib/xor-neon.h
 
-diff --git a/fs/smb/client/smb1ops.c b/fs/smb/client/smb1ops.c
-index c43b75128e0c8..720dce6a5324b 100644
---- a/fs/smb/client/smb1ops.c
-+++ b/fs/smb/client/smb1ops.c
-@@ -405,10 +405,18 @@ static bool
- cifs_check_trans2(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		  char *buf, int malformed)
- {
--	if (malformed)
--		return false;
--	if (check2ndT2(buf) <= 0)
-+	if (malformed || check2ndT2(buf) <= 0) {
-+		/* mid->multiRsp blocks the server buf detach in handle_mid();
-+		 * returning false here would leak resp_buf and leave a dangling
-+		 * server->smallbuf/bigbuf after the user thread frees resp_buf.
-+		 */
-+		if (mid->multiRsp) {
-+			mid->multiEnd = true;
-+			dequeue_mid(mid, true);
-+			return true;
-+		}
- 		return false;
+diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
+index d1c2254e4fd1c..2663ce0afa56b 100644
+--- a/arch/arm64/lib/Makefile
++++ b/arch/arm64/lib/Makefile
+@@ -10,7 +10,8 @@ lib-y		:= clear_user.o delay.o copy_from_user.o		\
+ 		   strnlen.o strchr.o strrchr.o tishift.o
+ 
+ ifeq ($(CONFIG_KERNEL_MODE_NEON), y)
+-obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon.o
++obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon-arm64.o
++xor-neon-arm64-y := xor-neon-init.o xor-neon.o
+ CFLAGS_REMOVE_xor-neon.o	+= -mgeneral-regs-only
+ CFLAGS_xor-neon.o		+= -ffreestanding
+ # Enable <arm_neon.h>
+diff --git a/arch/arm64/lib/xor-neon-init.c b/arch/arm64/lib/xor-neon-init.c
+new file mode 100644
+index 0000000000000..5cb8a660056df
+--- /dev/null
++++ b/arch/arm64/lib/xor-neon-init.c
+@@ -0,0 +1,40 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * arch/arm64/lib/xor-neon-init.c
++ *
++ * Authors: Jackie Liu <liuyun01@kylinos.cn>
++ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
++ */
++
++#include <linux/raid/xor.h>
++#include <linux/module.h>
++#include "xor-neon.h"
++
++struct xor_block_template xor_block_inner_neon __ro_after_init = {
++	.name	= "__inner_neon__",
++	.do_2	= xor_arm64_neon_2,
++	.do_3	= xor_arm64_neon_3,
++	.do_4	= xor_arm64_neon_4,
++	.do_5	= xor_arm64_neon_5,
++};
++EXPORT_SYMBOL(xor_block_inner_neon);
++
++static int __init xor_neon_init(void)
++{
++	if (IS_ENABLED(CONFIG_AS_HAS_SHA3) && cpu_have_named_feature(SHA3)) {
++		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
++		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
++		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
 +	}
- 	mid->multiRsp = true;
- 	if (mid->resp_buf) {
- 		/* merge response - fix up 1st*/
++	return 0;
++}
++module_init(xor_neon_init);
++
++static void __exit xor_neon_exit(void)
++{
++}
++module_exit(xor_neon_exit);
++
++MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
++MODULE_DESCRIPTION("ARMv8 XOR Extensions");
++MODULE_LICENSE("GPL");
+diff --git a/arch/arm64/lib/xor-neon.c b/arch/arm64/lib/xor-neon.c
+index f9a53b7f9842f..c75868e76b9f0 100644
+--- a/arch/arm64/lib/xor-neon.c
++++ b/arch/arm64/lib/xor-neon.c
+@@ -6,11 +6,10 @@
+  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
+  */
+ 
+-#include <linux/raid/xor.h>
+-#include <linux/module.h>
+ #include <asm/neon-intrinsics.h>
++#include "xor-neon.h"
+ 
+-static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2)
+ {
+ 	uint64_t *dp1 = (uint64_t *)p1;
+@@ -37,7 +36,7 @@ static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3)
+ {
+@@ -73,7 +72,7 @@ static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+ 	const unsigned long * __restrict p4)
+@@ -118,7 +117,7 @@ static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+ 	const unsigned long * __restrict p4,
+@@ -172,15 +171,7 @@ static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
+ 	} while (--lines > 0);
+ }
+ 
+-struct xor_block_template xor_block_inner_neon __ro_after_init = {
+-	.name	= "__inner_neon__",
+-	.do_2	= xor_arm64_neon_2,
+-	.do_3	= xor_arm64_neon_3,
+-	.do_4	= xor_arm64_neon_4,
+-	.do_5	= xor_arm64_neon_5,
+-};
+-EXPORT_SYMBOL(xor_block_inner_neon);
+-
++#ifdef CONFIG_AS_HAS_SHA3
+ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
+ {
+ 	uint64x2_t res;
+@@ -191,7 +182,7 @@ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
+ 	return res;
+ }
+ 
+-static void xor_arm64_eor3_3(unsigned long bytes,
++void xor_arm64_eor3_3(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3)
+@@ -226,7 +217,7 @@ static void xor_arm64_eor3_3(unsigned long bytes,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_eor3_4(unsigned long bytes,
++void xor_arm64_eor3_4(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+@@ -270,7 +261,7 @@ static void xor_arm64_eor3_4(unsigned long bytes,
+ 	} while (--lines > 0);
+ }
+ 
+-static void xor_arm64_eor3_5(unsigned long bytes,
++void xor_arm64_eor3_5(unsigned long bytes,
+ 	unsigned long * __restrict p1,
+ 	const unsigned long * __restrict p2,
+ 	const unsigned long * __restrict p3,
+@@ -316,23 +307,4 @@ static void xor_arm64_eor3_5(unsigned long bytes,
+ 		dp5 += 8;
+ 	} while (--lines > 0);
+ }
+-
+-static int __init xor_neon_init(void)
+-{
+-	if (IS_ENABLED(CONFIG_AS_HAS_SHA3) && cpu_have_named_feature(SHA3)) {
+-		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
+-		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
+-		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
+-	}
+-	return 0;
+-}
+-module_init(xor_neon_init);
+-
+-static void __exit xor_neon_exit(void)
+-{
+-}
+-module_exit(xor_neon_exit);
+-
+-MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
+-MODULE_DESCRIPTION("ARMv8 XOR Extensions");
+-MODULE_LICENSE("GPL");
++#endif
+diff --git a/arch/arm64/lib/xor-neon.h b/arch/arm64/lib/xor-neon.h
+new file mode 100644
+index 0000000000000..f0a30af1ef335
+--- /dev/null
++++ b/arch/arm64/lib/xor-neon.h
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * arch/arm64/lib/xor-neon.h
++ *
++ * Authors: Jackie Liu <liuyun01@kylinos.cn>
++ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
++ */
++
++void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2);
++void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3);
++void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4);
++void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4,
++	const unsigned long * __restrict p5);
++void xor_arm64_eor3_3(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3);
++void xor_arm64_eor3_4(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4);
++void xor_arm64_eor3_5(unsigned long bytes,
++	unsigned long * __restrict p1,
++	const unsigned long * __restrict p2,
++	const unsigned long * __restrict p3,
++	const unsigned long * __restrict p4,
++	const unsigned long * __restrict p5);
 -- 
 2.53.0
 
