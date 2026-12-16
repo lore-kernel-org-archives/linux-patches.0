@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440053;
-	b=U/4SZVSOtloIs3GKPiARM9t/XDKuIFsejGGXjzalwmleOmw0fWsb1dnO63D2c5TJfCk3
-	 4vhXly9T0/uFv0wSnVxDebqOSek0OYTaYqogseSrA501Y1UoSU6BwQd9Mb7NnEW8n9hfK
-	 7dX8SXA316PyvUxKMW5pVC5mqVwhwJaxaSAtf2WGmICApViuJQl7AAkb+/KIlF+3PX5gA
-	 RhNi2E0qShp1cfVSvtTaidMSgxNDvHM8gInSftuRDr7h1TCv+fCrGsG7YWdJ4ly2GkJWq
-	 SFCbqliMGYLcdjcJXwaETyJ7z6WXLbuvRNiHQOuWFBj611CA9yWwi15KwlA+gHYVbbg==
+	t=1797440056;
+	b=3MAWSn/H6ZeOIGUhzGLD4/l6wbVzNSXasN8ceOaKQdJ+zXtUvPv7ksi9Rv3oIsi7b9Sp
+	 j9ygzYTlp1vgg986aOXwRTI7TvZfJfNTQbvFMoZiyOaFybv02L9onBsBbJ8rBcPHMXWks
+	 UxdTYNn6ba7c7IuCHFa+30xSN6nutno6cp35nHMSBvPTu5gVn096wmoRoC5ofeAndTpJK
+	 FuTfu5niD+UdMk8cvH1KwYHyAb67q5+A/3+tL1t75iILkszJZukQJrcHJU5U0/1bmdCG2
+	 gY3dv1IIR0IpqcF+wpWWfZ9uSXTg6qSok1RXkPpL2zJ1IzYYQVf+2D1gtysq9ZkY9Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440053;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DrH+3yORczWkjQOetJ3HSkQ9LrBbz3LnHUuT7aUp4es=;
-	b=SSeX9J0dTNw4MQjY+ZDembzQLXcW6FLfAmo3Wk/vfcN5Pzt8v0koiOwtuXciMVi9oyPh
-	 JEKGldPATlkZXnNQI3HD26PChgoQiZI8JvriEy5+XFDiKAZfMmESs7YNoYbk664jmO6ou
-	 3pfFwVnPNv8Rt8BRgyWYVZ4ssrKNu0k3Xjgs023DhJHPnhjXF7I8O226KCzWYWc/88umL
-	 GQu3B03+FbOlF8iD7OHECFgNZeMyhdLG8HS1lGmyopp10SSZV1qOgAkyMJ0IgyNJKzRzj
-	 8g/OAFURLhlY6NN8M7S3g1wJslzeccCEf2+qERZ54Nvgf/VK9/5h4JwOdJ83pj453AQ==
+	bh=Y+9Xc+DGmIowBIJ7HeqCQWhuYhlFWvK7wk5zx8BpJgM=;
+	b=YKvFkPgTHb4SeaeTmgZbeoeAUJhoNwL5ZDwLQmubrzHZJzsfG6PA76O6tDF8L+TzbIz7
+	 KVRfOT0jlcVu1LJ080neQ70LvsIW0o/CP99z7gHhFrljeViOc19zxld6x2V68mV+lCW53
+	 7XcOQrsAtKzO9/ZdA/6RY6TIy5ov494HXh6ope6PRt9mi1ZxBEBhQcIjyrao86CMyZsmv
+	 MngXA2NLTMDPmWL54suvTAGa8KTOLHzhaKgUt2iks+5+//5L/yA0Dwn/NIEYCaGbVkO1q
+	 WHJOxZBzYE7/qFRC8bjfxY8SCBKK2Kuhkf6UnTvGwzyKCsHf+6GYXVkaC/bja8sGyKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQRHCXgL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fldmuHpW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A765D606A31D;
-	Wed, 16 Dec 2026 16:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BE7606A31D;
+	Wed, 16 Dec 2026 16:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iQRHCXgL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F261F00936;
-	Wed, 16 Dec 2026 16:54:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fldmuHpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD5031F00936;
+	Wed, 16 Dec 2026 16:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440053;
-	bh=DrH+3yORczWkjQOetJ3HSkQ9LrBbz3LnHUuT7aUp4es=;
+	s=korg; t=1797440056;
+	bh=Y+9Xc+DGmIowBIJ7HeqCQWhuYhlFWvK7wk5zx8BpJgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iQRHCXgLHN6DxF0KYZ+o9vf9IMeqg8/TVC814w++z0H9q4K5qnn6bwG0OK0TubvF6
-	 bHtsv6Q+LOtzi1dsNeMc50rZ9MDkfhpNRZRNuTztkNkbWsXLwq2KqX9nYW3tGPi1wQ
-	 nr2BGlanS8qxT+NNP5TAeAJfTtKdgVcIQgQOMtRs=
+	b=fldmuHpWSFOo++phDG3ijdo+3vrKnpFHsXrI4W1zZAxZwfWUJSvxKoSbUd5X++uLr
+	 ghTYNyy2vPojyuryJrM8PgESurb7a5mDgrhYL+c/dWhzZfx7EqE3JVNMxg+Fufpaqo
+	 J0CDLKLTYaSdGY2Z5v99p2vZfA4GF/zIob/8T5PY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	superm1@kernel.org,
+	Kevin Wang <kevin.wang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 915/986] drm/amdgpu: add helper for determining removable devices (USB4, TB)
-Date: Wed, 16 Dec 2026 15:52:54 +0100
-Message-ID: <20261216145350.907085841@linuxfoundation.org>
+Subject: [PATCH 6.18 916/986] drm/amdgpu: preserve userqueue WPTR BO relative offset
+Date: Wed, 16 Dec 2026 15:52:55 +0100
+Message-ID: <20261216145350.932072839@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,134 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Deucher <alexander.deucher@amd.com>
+From: Kevin Wang <kevin.wang@amd.com>
 
-[ Upstream commit 5ea445d4ac85931fc73a6f65a307a1de3cfd328b ]
+[ Upstream commit e78ada799a1bb8b459054c0337e874cfcae80318 ]
 
-Apparently some Intel TB ports don't set dev_is_removable() on attached
-devices and thus the current check fails.  Add a helper to check both
-dev_is_removable() and TB attached.
+The WPTR producer word may live at a non-zero offset inside its backing BO,
+e.g. when the user shares the BO with RPTR or the queue buffers.
+MES polled the start of the BO instead of the actual producer word,
+so pending work incorrectly appeared idle.
 
-Cc: superm1@kernel.org
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6163
-Fixes: d9b3a066dfcd ("drm/amd: Exclude dGPUs in eGPU enclosures from DPM quirks")
-Fixes: 7b1c6263eaf4 ("drm/amdgpu: don't use pci_is_thunderbolt_attached()")
-Fixes: 432e664e7c98 ("drm/amdgpu: don't use ATRM for external devices")
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Track the offset of the producer word in the queue and apply it
+when computing the WPTR GPU address at mapping and restore time.
+
+Fixes: 5fb2f7fc21a3 ("drm/amdgpu: map wptr BO into GART")
+Signed-off-by: Kevin Wang <kevin.wang@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit b11c2bd60f0bba17c14a91b208ccb3071dc07520)
+(cherry picked from commit 1e3f8ba397302173d1642805b2da535fe0717856)
 Cc: stable@vger.kernel.org
+[ sashal: Adapted the WPTR mapping lookup to use GPU page units. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |    2 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c   |    2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   24 ++++++++++++++++--------
- drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c     |    4 ++--
- 4 files changed, 21 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h  |    2 ++
+ drivers/gpu/drm/amd/amdgpu/mes_userqueue.c |    8 +++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -1437,6 +1437,8 @@ int amdgpu_do_asic_reset(struct list_hea
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq.h
+@@ -65,6 +65,8 @@ struct amdgpu_usermode_queue {
+ 	struct amdgpu_userq_obj	db_obj;
+ 	struct amdgpu_userq_obj fw_obj;
+ 	struct amdgpu_userq_obj wptr_obj;
++	/* Byte offset of the producer word in the retained WPTR BO. */
++	u64 wptr_offset;
+ 	struct xarray		fence_drv_xa;
+ 	struct amdgpu_userq_fence_driver *fence_drv;
+ 	struct dma_fence	*last_fence;
+--- a/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_userqueue.c
+@@ -51,7 +51,7 @@ mes_userq_create_wptr_mapping(struct amd
+ 		if (unlikely(ret))
+ 			goto fail_lock;
  
- int amdgpu_device_reinit_after_reset(struct amdgpu_reset_context *reset_context);
+-		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr >> PAGE_SHIFT);
++		wptr_mapping = amdgpu_vm_bo_lookup_mapping(vm, wptr >> AMDGPU_GPU_PAGE_SHIFT);
+ 		if (!wptr_mapping) {
+ 			ret = -EINVAL;
+ 			goto fail_lock;
+@@ -65,10 +65,12 @@ mes_userq_create_wptr_mapping(struct amd
+ 	}
  
-+bool amdgpu_device_is_removable(struct amdgpu_device *adev);
-+
- int emu_soc_asic_init(struct amdgpu_device *adev);
+ 	wptr_obj->obj = amdgpu_bo_ref(wptr_mapping->bo_va->base.bo);
+-	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE) {
++	if (wptr_obj->obj->tbo.base.size > PAGE_SIZE || !IS_ALIGNED(wptr, sizeof(u64))) {
+ 		ret = -EINVAL;
+ 		goto fail_map;
+ 	}
++	queue->wptr_offset = wptr - (wptr_mapping->start << AMDGPU_GPU_PAGE_SHIFT);
++	queue->wptr_offset += wptr_mapping->offset;
  
- /*
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
-@@ -303,7 +303,7 @@ static bool amdgpu_atrm_get_bios(struct
- 	bool found = false;
+ 	ret = amdgpu_ttm_alloc_gart(&wptr_obj->obj->tbo);
+ 	if (ret) {
+@@ -76,7 +78,7 @@ mes_userq_create_wptr_mapping(struct amd
+ 		goto fail_map;
+ 	}
  
- 	/* ATRM is for on-platform devices only */
--	if (dev_is_removable(&adev->pdev->dev))
-+	if (amdgpu_device_is_removable(adev))
- 		return false;
+-	queue->wptr_obj.gpu_addr = amdgpu_bo_gpu_offset_no_check(wptr_obj->obj);
++	wptr_obj->gpu_addr = amdgpu_bo_gpu_offset_no_check(wptr_obj->obj) + queue->wptr_offset;
  
- 	while ((pdev = pci_get_base_class(PCI_BASE_CLASS_DISPLAY, pdev))) {
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -466,8 +466,7 @@ void amdgpu_device_detect_runtime_pm_mod
- 	int bamaco_support;
- 
- 	adev->pm.rpm_mode = AMDGPU_RUNPM_NONE;
--	if (pci_is_thunderbolt_attached(adev->pdev) ||
--	    dev_is_removable(&adev->pdev->dev)) {
-+	if (amdgpu_device_is_removable(adev)) {
- 		dev_info(adev->dev,
- 			 "Runtime PM disabled for externally attached device\n");
- 		return;
-@@ -1864,6 +1863,16 @@ bool amdgpu_device_seamless_boot_support
- 	return amdgpu_ip_version(adev, DCE_HWIP, 0) >= IP_VERSION(3, 0, 0);
- }
- 
-+bool amdgpu_device_is_removable(struct amdgpu_device *adev)
-+{
-+	/* older TB systems don't set dev_is_removable so check both here */
-+	if (dev_is_removable(adev->dev) ||
-+	    pci_is_thunderbolt_attached(adev->pdev))
-+		return true;
-+
-+	return false;
-+}
-+
- #if IS_ENABLED(CONFIG_X86)
- static const struct x86_cpu_id amdgpu_pcie_dynamic_switching_quirks[] = {
- 	/*
-@@ -1886,8 +1895,8 @@ static const struct x86_cpu_id amdgpu_pc
- 
- static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
- {
--	/* eGPU change speeds based on USB4 fabric conditions */
--	if (dev_is_removable(adev->dev))
-+	/* eGPU change speeds based on USB4/TB fabric conditions */
-+	if (amdgpu_device_is_removable(adev))
- 		return true;
- 
- 	/* Hosts have problems with dynamic speed switching */
-@@ -2904,7 +2913,7 @@ static int amdgpu_device_ip_early_init(s
- 	    (amdgpu_is_atpx_hybrid() ||
- 	     amdgpu_has_atpx_dgpu_power_cntl()) &&
- 	    ((adev->flags & AMD_IS_APU) == 0) &&
--	    !dev_is_removable(&adev->pdev->dev))
-+	    !amdgpu_device_is_removable(adev))
- 		adev->flags |= AMD_IS_PX;
- 
- 	if (!(adev->flags & AMD_IS_APU)) {
-@@ -4484,9 +4493,8 @@ static void amdgpu_device_set_mcbp(struc
- static bool
- amdgpu_device_should_register_switcheroo(struct amdgpu_device *adev, bool px)
- {
--	return !pci_is_thunderbolt_attached(adev->pdev) &&
--	       (px || (!dev_is_removable(&adev->pdev->dev) &&
--		       apple_gmux_detect(NULL, NULL)));
-+	return !amdgpu_device_is_removable(adev) &&
-+		(px || apple_gmux_detect(NULL, NULL));
- }
- 
- /**
---- a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
-+++ b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
-@@ -357,7 +357,7 @@ static void nbio_v2_3_enable_aspm(struct
- 
- 		data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
- 
--		if (dev_is_removable(&adev->pdev->dev))
-+		if (amdgpu_device_is_removable(adev))
- 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
- 		else
- 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
-@@ -476,7 +476,7 @@ static void nbio_v2_3_program_aspm(struc
- 
- 	def = data = RREG32_PCIE(smnPCIE_LC_CNTL);
- 	data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
--	if (dev_is_removable(&adev->pdev->dev))
-+	if (amdgpu_device_is_removable(adev))
- 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
- 	else
- 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 	drm_exec_fini(&exec);
+ 	return 0;
 
 
