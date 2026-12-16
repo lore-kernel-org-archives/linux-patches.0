@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436345;
-	b=IOc+tSYokibp8IoQdQxBH/hd1sA4dkjOm0fZG4cqAFLowzVnKjV9vT+nhBKVoBo0vhgM
-	 CoLpxaipQX3nmLPfQwoFXOKhoRJ65J1L0GchHa431I7JUqmTYaEHPsz554W2LASpVPAXz
-	 ryTGSBoJZVN5iazE8haPBNOaRSywqskcsK5hQUawg8FK6CPEwOJiIjndVNZYeiqKUt2LE
-	 UU4x9CgWoi3nZ1m6YILMfK8wfsugwN0MHETphX/2cjU3mQrd2ktBI3kDimUfmaOgw/un2
-	 ykwfCtIbEtIA48amZ0Bfxx0hFisxcPqGa/8hvQxzmJQDAHb5ZRHqPIYuOmAyNMMjKkQ==
+	t=1797436348;
+	b=3hPmnyE7XVAzxr8u4VaK+VdFtq4gWKjzQMwRaM+xpR1gdGebiubSBKPC5lB/t01CtXlr
+	 xXY4jvd4+ewDuiq+IFhrHgkz2ESrMdelq0PFH6MMG+Va8S6upTYrZ4soAL0IIs+EhZAN8
+	 vqAhq3MEyN0S8PmF3eREmIzJe1gXLCdr0Ml88R58AF8VZscXnYfJH+tSlmq7XAAidEZam
+	 zKUGiev9eBMCIo7iieh6oqt6MwcVwrOs9XR6mQdzZGAXJfqSRVKtojcuDdyPIhzbJ0noA
+	 oYbdF6ieklmWnN9zZDLsLbs8XNvw8rf332ym2hlMbAJ4XKNKfP0jLyT/5DTtNaG7qFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TIws+9YGn8rFyYXyDB/rlEE8crCa610yZAwvM7Y6WHg=;
-	b=Jw0I7rhg4KpTkokvEqrhIw0tGjR5Zry557WFtA+2cgEe3//MJyVhxBaNjRMdZj69JgGj
-	 JxLx3Be8+/POnOq8OQVpvYhOcbd9IG3tFrNYYVnfRxlwIdsi+Q3PKL05K2nTQQIpDNtyL
-	 HfjWQacKxSNPmk7QETOL02b4v0Aym13SsG2Q3clZP84h6EY3fsaYxM72OuVUUuARNxqlK
-	 gq6BXJoaC90uiMrkGHSWwnlFEd0FgcNxITVrudSnLRT6TKfQ2pK2X6rQG3lWSREWTyJRu
-	 Ak+eNUhxvmKZBa4CHwQMAcCDfxZqwrJO32fZ282ML36Bou5diH5yJzn2hNWrUC19YIQ==
+	bh=l7/qrA+Slc+0cdWh/cqsXgjUPlbh6oi1dLLtNDRghPY=;
+	b=xWEsUNC1WHzp1cZ2TPllJ9AM9m1ZzW8MRoBZA7uooGnIOjzVG29i26Nof/IlntNDjJFU
+	 aN/bxRtohDtxrSqJC5Ju2UFWahnVwlAQdxK7J7dwgcYlqkawTsSWIbkDsI5SXJvtWW5yr
+	 rPK3+BHh8hrekXvnvcy3FHALiQ6PZjeFVGEeaOR3dgiS4+CnxTu/wZwjB9St01FX4wDcz
+	 hMj+tNJPmH0cGbiOrzojLa1QS1Qvxy98F97cxr8DyrG0d7qu63hjVG8SunQXnE+S5vX4M
+	 Ph8VRdUCn0m6JVoYZ5E7+IaHn8UO2jXuDCY+KuUCUrynvIhv1/LpNqn22EhtFQFYTKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lj5TuMmn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9VJCneh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B746E606A31D;
-	Wed, 16 Dec 2026 15:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FBC606A324;
+	Wed, 16 Dec 2026 15:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lj5TuMmn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F1B1F01562;
-	Wed, 16 Dec 2026 15:52:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n9VJCneh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43BC1F00936;
+	Wed, 16 Dec 2026 15:52:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436345;
-	bh=TIws+9YGn8rFyYXyDB/rlEE8crCa610yZAwvM7Y6WHg=;
+	s=korg; t=1797436348;
+	bh=l7/qrA+Slc+0cdWh/cqsXgjUPlbh6oi1dLLtNDRghPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lj5TuMmn32E5kur+GExJu2/wwxVdJaG+AnksnDfdbPqXYu7yNfAu8B+YZtuhbC2VZ
-	 8XGUOufzlwn7IjhYVeYznSY+E88tZK49mPwZZPmQC5AVvZWJfuuAWW5DdXDhBiP1UC
-	 DVVB3P1Rwi2OS2TtUhLhHDmWkx8bjvihP2exyuJw=
+	b=n9VJCnehoir6W3DRMLXcr1q488bKBwIljm5Cx0DhxxnYavXm01Sq7zd56xuLfo4JC
+	 hHj7KICLyswDY5frnuLNsOJt0VuZmPfIc4hqRvpo3fQKr561tJ85cOClg96oilVUr9
+	 E0w/fND0vBJy8LN8KBsT3T9vHaK/9lj7SFljTGrQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1021/1124] selinux: do not include the creator sid as part of the superblock context comparison
-Date: Wed, 16 Dec 2026 15:52:42 +0100
-Message-ID: <20261216145408.333636672@linuxfoundation.org>
+	Hanxiang Xu <xuhx@hust.edu.cn>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 7.3 0986/1124] perf/core: Cancel hrtimer on perf_pmu_unregister()
+Date: Wed, 16 Dec 2026 15:52:07 +0100
+Message-ID: <20261216145407.496237797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,44 +68,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
+From: Peter Zijlstra <peterz@infradead.org>
 
-commit 257e60b24dd9ae827f5d2b57d070f6488a3bae81 upstream.
+commit 35fbc5a85891b2550425c7365ee3e011b505760b upstream.
 
-commit 5473a722f782 ("selinux: add support for BPF token access control")
-introduced a superblock creator_sid field for use in BPF token access
-controls based on the mounter of bpffs. This change added a comparison
-of the creator_sid to selinux_cmp_sb_context() when comparing the
-security options for two superblocks. However, this breaks mount(2)
-with EBUSY when mounters in differing security contexts mount the same
-superblock, as is the case for NFS submounts and exercised in the
-selinux-testsuite. Remove this comparison; the superblocks need not be
-identical in creator_sid, only in their security options.
+Since perf_pmu_register() initializes the hrtimer, make sure
+perf_pmu_unregister() cancels the timer before freeing the memory
+it lives in.
 
-Cc: stable@vger.kernel.org
-Fixes: 5473a722f782 ("selinux: add support for BPF token access control")
-Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Fixes: 9e6302056f80 ("perf: Use hrtimers for event multiplexing")
+Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c | 2 --
- 1 file changed, 2 deletions(-)
+ kernel/events/core.c |    1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-index d538336d8d70..d1be82c27909 100644
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -921,8 +921,6 @@ static int selinux_cmp_sb_context(const struct super_block *oldsb,
- 		if (oldroot->sid != newroot->sid)
- 			goto mismatch;
- 	}
--	if (old->creator_sid != new->creator_sid)
--		goto mismatch;
- 	return 0;
- mismatch:
- 	pr_warn("SELinux: mount invalid.  Same superblock, "
--- 
-2.56.1
-
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -13014,6 +13014,7 @@ static void perf_pmu_free(struct pmu *pm
+ 			struct perf_cpu_pmu_context *cpc;
+ 
+ 			cpc = *per_cpu_ptr(pmu->cpu_pmu_context, cpu);
++			hrtimer_cancel(&cpc->hrtimer);
+ 			if (!cpc)
+ 				continue;
+ 			if (cpc->epc.embedded) {
 
 
