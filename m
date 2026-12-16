@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438142;
-	b=cetZiZEYl6YAvTXXCRH1je/UC2koZhAPAkaxawNTT3zr8pBL7pUGVeJ9+V0ui3EBLxeP
-	 et2bhMpYHD5SCu9vvlZBtjBLrRUEL/HsHTokOA6Vr2ml6u37oxoyVItOfXZt274P4+PVu
-	 sgQNMEkTDF+apEnsBra0gd3orQTDHreId6+EWhsDRcIXDa+NJgrrUp7fP+Er2MtSsBukB
-	 bG72Iyl7ER0XtocG/AZCO9JyKmJ77XyzXu5mzd/uluN0YizgygD+TbRq5Y3WEfrgQstOU
-	 yMd73z/ww0A0NsN4r6k9E+ZiFS6whbTMj/9JmcTw2l6Bfx3TEP85ajxDJiwpc4qkpUg==
+	t=1797438144;
+	b=Mf05KhegOM4iq/eQapKKJUwXvfNjjzvxziPHI1OLCqY0ISj92SP4vrmIxk4loDOHD10w
+	 Au0fhAyZ6KpSA1SekeGYfUuef9uRY3MKnFk04tZ8k52D4HaoxBwI0YAKC1QJ7JSEVaKd5
+	 sjX+69BNj7vKhyFcOonecBZifJ573hZcOFl/scsnivbbfQ1LV0FxzAk0Mxrolb3fon1VP
+	 PqkkYYmOTsfJdxSSmGXm4Y/Yf67fb10lpHuCBak/Up2O5dDTwwGDV61DDj30eRlyDjJFR
+	 m17dTyMwqEK7inNFhxMp36YtX8c0vlMXtBEclNShRSNPV0UNM3bYuZm/RI7m3hHe16Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438144;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eIis3X0hRH6k9L4ZE2Vwjj4iCqzM+5L0YaR6yGblKTg=;
-	b=xVT/nkTjZtxeeO7oHPSP3R31YbRgWJuKvKsArZqpTTwgDSQXeUaHwRlY/mMDbSWG/1rB
-	 0B+ishxpVpq3gjpztzSNr45H1jBKmH9YwaohsD3lpthUdWb8YoNouo6jGodn7InAn797+
-	 Lez3aB9HroTYRel3GHL8zDkdA5iDtBSE7bbsBn1kEgNKQ61kBwGjgck1l15C2PgpuV7H8
-	 iNFHcRiFLiHn/d1f/PIanBlypGfd97OZWVLJ/Dj6GDTabeLn1BwJBsiKZ6zTWJ1hFOaon
-	 lvyOVbd0Aian5TGjNwkxqWjy6+5AQQmWNwMJ9RrsgbB4wAVqNYyEnpyjTbB0Yep1j0Q==
+	bh=ysBzmzJRgxK4D3UThIKCKobHJYapA9bdLd9OAe32tfI=;
+	b=gcnxCWtujWxyhg58GXYJ5UaIpxaP5V8S8C7AcD3svgNqX5vvW9ghjJf+kCuOQuyoHBLf
+	 MCTejljXFHU9czgjldKoq3drTKVyGt9ryl9TQQCmRLbPwv4FkcKaPWxVdEx05Bnr9Xl5m
+	 8U45+egVgL+KN9KY8Ak9+Uwyn7l13uEwGr9WbbwX7QzmLKujTPQHieuLpUR4bCndjK8Of
+	 QqBPRlECd1p66MnXsRBMYsjBnb5qK8NOgj79Krfw4C41IxJ+2gFuN8mZQz5iAPv8voZh0
+	 U6Bj1S1AC5H2fyTqOOTX3NxZ8HqLNQLT3bs1nQbiTZZOsVjXvXSz9bQzMiv6kqSUmdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Kz+7o/7y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ANFPJn3z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111B9606A31D;
-	Wed, 16 Dec 2026 16:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A3B606A31D;
+	Wed, 16 Dec 2026 16:22:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kz+7o/7y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CB0B1F00936;
-	Wed, 16 Dec 2026 16:22:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ANFPJn3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EED91F00936;
+	Wed, 16 Dec 2026 16:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438141;
-	bh=eIis3X0hRH6k9L4ZE2Vwjj4iCqzM+5L0YaR6yGblKTg=;
+	s=korg; t=1797438144;
+	bh=ysBzmzJRgxK4D3UThIKCKobHJYapA9bdLd9OAe32tfI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kz+7o/7yJo59oOvXrqEPS9CvQVQkL8OReRTxDhOfhWBM4PaLv/ypEtSyM2KunAy5e
-	 NP2Qx9myB/4yrO3z1W+3cY3+O6Z/KYKG0unQ2pG1RFD02+L4exNwY147Mq8I+NmoXF
-	 4fnCqcl8CWesWVhMBqGsHeIHCgsfbYpRoteveJLs=
+	b=ANFPJn3zKHyJLzleydlr3GGbeue87xDJmcZ6kdjykoz1RWgTyiyh0XpFb+KXOsC38
+	 V8J9vbzzwpeWYKMVQkVLmulYd5QhHqm66inGxoYaNQko2owE1FJsznimmGMZgSjnUO
+	 szWdyn5TpphOWBxz5dT27iDV0i/5aGXLT+wqBqsg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohammad Shahid <mdshahid03@gmail.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 238/986] powerpc/perf/vpa-dtl: use GFP_ATOMIC for DTL buffer allocation
-Date: Wed, 16 Dec 2026 15:41:37 +0100
-Message-ID: <20261216145335.131795337@linuxfoundation.org>
+Subject: [PATCH 6.18 239/986] Bluetooth: hci_sync: Set random address on the sets handle
+Date: Wed, 16 Dec 2026 15:41:38 +0100
+Message-ID: <20261216145335.154646491@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,44 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohammad Shahid <mdshahid03@gmail.com>
+From: Weihong Guan <weihong.guan@gmail.com>
 
-[ Upstream commit 9500416c8aa7c271b85be6a0d5856da62b60223a ]
+[ Upstream commit daf949c968d485badd6c1fc5b6965ea8175e7dda ]
 
-The DTL buffer is allocated while holding dtl_global_lock, which
-is spinlock.
+When the controller supports a single advertising set,
+hci_add_adv_instance() gives instance 1 handle 0x00, and the parameters,
+data and enable commands for an instance use adv->handle. LE Set
+Advertising Set Random Address, from hci_set_adv_set_random_addr_sync(),
+still sends the instance number, 0x01, a set the controller doesn't
+have, so an instance using a random address, such as a non-connectable
+one, never starts:
 
-GFP_KERNEL allow direct memory reclaim and may sleep. Combining
-GFP_KERNEL with GFP_ATOMIC does not remove the direct reclaim.
+  $ btmgmt add-adv -d 0A09434841445654455354 1
+  Add Advertising failed with status 0x0d (Invalid Parameters)
 
-Use GFP_ATOMIC alone to ensure the allocation does not sleep
-while the spinlock is held.
+  < HCI Command: LE Set Extended Advertising Parameters  Handle: 0x00
+  < HCI Command: LE Set Extended Advertising Data        Handle: 0x00
+  < HCI Command: LE Set Advertising Set Random Address
+        Advertising handle: 0x01
 
-The issue is reported by script coccinelle call_kern.cocci.
+Send the instance's handle, looked up with hdev->lock held.
 
-Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
-Fixes: 4708fba19ade ("powerpc/vpa_dtl: Add interface to expose vpa dtl counters via perf")
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261102143719.165508-1-mdshahid03@gmail.com
+hci_cc_le_set_adv_set_random_addr() records the address in the instance
+numbered as the handle and leaves handle 0x00 alone, as that handle's
+address is hdev->random_addr for instance 0. Instance 1's address on
+handle 0x00 would then go unrecorded, and its RPA timer never start, so
+record it in hci_set_adv_set_random_addr_sync() once the command
+succeeds, as the completion does for the other handles.
+
+Fixes: e77f43d531af ("Bluetooth: hci_core: Fix not handling hdev->le_num_of_adv_sets=1")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/perf/vpa-dtl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bluetooth/hci_sync.c | 39 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 3 deletions(-)
 
-diff --git a/arch/powerpc/perf/vpa-dtl.c b/arch/powerpc/perf/vpa-dtl.c
-index 3c1d1c28deb9a..ac8c94a9ef953 100644
---- a/arch/powerpc/perf/vpa-dtl.c
-+++ b/arch/powerpc/perf/vpa-dtl.c
-@@ -338,7 +338,7 @@ static int vpa_dtl_mem_alloc(int cpu)
- 	if (!dtl_cache)
- 		return -ENOMEM;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 656f7566cbec9..70a0b6d1f812b 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1307,6 +1307,8 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 					    bdaddr_t *random_addr)
+ {
+ 	struct hci_cp_le_set_adv_set_rand_addr cp;
++	struct adv_info *adv;
++	u8 handle = instance;
+ 	int err;
  
--	buf = kmem_cache_alloc_node(dtl_cache, GFP_KERNEL | GFP_ATOMIC, cpu_to_node(cpu));
-+	buf = kmem_cache_alloc_node(dtl_cache, GFP_ATOMIC, cpu_to_node(cpu));
- 	if (!buf) {
- 		pr_warn("buffer allocation failed for cpu %d\n", cpu);
- 		return -ENOMEM;
+ 	if (!instance) {
+@@ -1318,15 +1320,46 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 		err = hci_set_random_addr_sync(hdev, random_addr);
+ 		if (err)
+ 			return err;
++	} else {
++		hci_dev_lock(hdev);
++		adv = hci_find_adv_instance(hdev, instance);
++		if (adv)
++			handle = adv->handle;
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
+-	cp.handle = instance;
++	cp.handle = handle;
+ 	bacpy(&cp.bdaddr, random_addr);
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err || handle == instance)
++		return err;
++
++	/* hci_cc_le_set_adv_set_random_addr() records the address of the
++	 * instance numbered as the handle, and leaves handle 0x00 to
++	 * hdev->random_addr, so record it here for an instance using another
++	 * handle: instance 1 on handle 0x00, on a controller supporting a
++	 * single advertising set.
++	 */
++	hci_dev_lock(hdev);
++
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv) {
++		bacpy(&adv->random_addr, random_addr);
++		if (!bacmp(&hdev->rpa, random_addr)) {
++			adv->rpa_expired = false;
++			queue_delayed_work(hdev->workqueue,
++					   &adv->rpa_expired_cb,
++					   secs_to_jiffies(hdev->rpa_timeout));
++		}
++	}
++
++	hci_dev_unlock(hdev);
++
++	return 0;
+ }
+ 
+ static int
 -- 
 2.53.0
 
