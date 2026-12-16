@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434961;
-	b=cH3yLkWAO1N3TGrJ6IEORicSdk7TfkUsKydNYX3thEVIkakMrBqe+yXSKpJyLgux3T7w
-	 VLdA8qstIaSn1AgwpSSPoAKVAadcu0u/1gMQ2pnPi830Kt3/+n4ljYNs8Xolqj+iGc4OT
-	 UhwcWW7IN6nOQLBvlGVtDt7jnoY6U1d8GR6toyazm5jA8tA0Pr0tK6nKooHlwzwo5FpLR
-	 A1DXdwoSmFY7fGWJe0CZrNysAxlj/sQjlfsU621lMS/qIWbvsC1AYn5g5WgAAMqapZ+O9
-	 gXJ/7JN916P3kBV2cz6yqvIW8bOl8nQPhAiD7i+mBrmr2+Gkrkg11yLb4klfXrZlngg==
+	t=1797434964;
+	b=d6KA4Qg46IBnFYQVTcfBW8+cFrRjI1tpM7mAGjp/W3yl2qUwpTgGI43hI2O2YrBCWc/4
+	 SsWGfQQ9nYdPazqQ9IgQs7Ga4mVFtaVDPSAFJnSLlOBzZxLEd9Fq599icg/CoSbAopi+r
+	 0n/vOrG/I8XSdxbfGbZUByknlote+h7wu3ff64Vpql2+v38TSbAGhgBJ03XahK9+wr8En
+	 QMvRWfwsScq8vbp5noCV02XdZ85GdkTmsiF4zgc2MYrQj3Q7RS7duAMTQjpJOF2EN18mk
+	 YSFBz1WAQ+HEhWXQySZxqJLdByK20uqL0F5AxUfTQFcY19PIQaZ+y7aKOWw0ZJr00rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434964;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Q8NcG0Y3lTH56fgQuXnIDtH+ifgW0iJdo5jvRYG03Sc=;
-	b=vp9iimi0LfpOni10VrxVIML1y3KI7nI3FTuuY9T6/0WYqqXHD3P0gNJqb5yZlvXqTwJW
-	 NjNnJTf8WbVNIk+k81imkyN6ZHW4YQjinJbF3Sfwy9zGUYer0Pz4RmMvMakolZLm05jST
-	 SzZzzJ5jWC9tQCnm/tRvaGKrY0OHvC+Revg88rMXtL4uAqYy/AJxa/NM8BnUNcE9kfGIA
-	 3RKTwqBCxglTm20VN1K/7lALC0Wz5zWoKb3zE0OTDqYcudbPD95Nx4MtuM5ZmEPL35IrQ
-	 orBSIHdqfJMQuRVfGXNjIEQshpQZec7cI0vC/3zq2S9HT6Ja0oy+wrqyTu7wqTdve3Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oMm3zf19NTLa/RCRwUBvRQCfBcxDNsnulyozxp/TOgI=;
+	b=ngkURJuXT9lU4/1WkxWQg2gpqHafh1IbJlX+xolCHreaGJmy92cZalo9D9vjalGdBIsW
+	 aTj31BAQQcwXcjK+WMo1lYxS15obnmb6HfyMvF2DbHMKtgU5tDy51nlRMkvBaHcl2dOoF
+	 UPqKxHhCThakWfVPGIU7O1Gyq84dhsezhkn7+1ztt9F4JCwndffRboxUTMas7mEXQJMJ6
+	 MqqSSgUiXHhqt6nJPleIezl2jBtZv4CGwfAvatvA+CJcJXAfr7LTH0Rz6ZRmaxk1RK1mq
+	 0bhOnfF+yDEpBe0PXymVj1PbaaJbArnQ3nBTO631nhf3DITNQkGqDKstCB5f1L0Wnzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nhWiJFK4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ete3xKHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22139606A322;
-	Wed, 16 Dec 2026 15:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C517606A31D;
+	Wed, 16 Dec 2026 15:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nhWiJFK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A461F01565;
-	Wed, 16 Dec 2026 15:29:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ete3xKHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544441F00936;
+	Wed, 16 Dec 2026 15:29:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434961;
-	bh=Q8NcG0Y3lTH56fgQuXnIDtH+ifgW0iJdo5jvRYG03Sc=;
+	s=korg; t=1797434963;
+	bh=oMm3zf19NTLa/RCRwUBvRQCfBcxDNsnulyozxp/TOgI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nhWiJFK41Bj5C6FHRxde7qQy09TqcxWg490XmZx91ZoGx1bD8/Ej3VVPfyyJqabio
-	 CAzRYiKN6ek2z9V98KifA4d1H9QZRKgnBdVm7NzaQiiApqt4CtCjYmqVrA8LYNQqHA
-	 QlVSPP9TS81EScpQCF6Tpc0TYm8ZSvFiuQBjgJqI=
+	b=Ete3xKHjuBXOHx9oj5UaDZ4/2yHSgXeYR51QRh9ihCg/51Qk5ktfWlnjWX3YFnGkj
+	 K7dEorTbVkHqWU2myf8QIpBmaDptt8JxTkMkMdbEwPb+X0EwO7362H1HecE//F+Sjt
+	 5xhMc7PAAt3HxfX0+ZKsMjOQ9WYfj0sDq0WRQvDM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	=?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 0529/1124] hwmon: (coretemp) Fix missing sensors with uneven core counts
-Date: Wed, 16 Dec 2026 15:44:30 +0100
-Message-ID: <20261216145355.737376769@linuxfoundation.org>
+	Seyediman Seyedarab <imandevel@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 0494/1124] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
+Date: Wed, 16 Dec 2026 15:43:55 +0100
+Message-ID: <20261216145354.847804637@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,77 +61,55 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Aveline Noir <jm5905938@gmail.com>
+From: Seyediman Seyedarab <imandevel@gmail.com>
 
-commit 19ed1ea2376ae7b3b36b96c0965ec1c918060360 upstream.
+commit baaa4f9067f4281d3c54ddd9fe960cab411a9343 upstream.
 
-topology_num_cores_per_package() returns the core count of the package
-with the lowest APIC ID. If another package has more cores, e.g. because
-the BIOS disabled cores on only one CPU, the extra cores get no
-temperature sensors and "Adding Core N failed" is logged.
+The microphone of the Razer Kiyo X webcam (1532:0e06) is a UAC1 device.
+Its capture endpoint (0x86) advertises the Sampling Frequency control,
+but the firmware stalls every GET_CUR request on it, so each probe logs:
 
-Use num_possible_cpus() as the limit instead, and allocate the array
-with kvzalloc_objs() so large systems don't need a high-order
-allocation.
+  usb 1-3.3: 3:1: cannot get freq at ep 0x86
+  usb 1-3.3: 3:2: cannot get freq at ep 0x86
+  usb 1-3.3: 3:3: cannot get freq at ep 0x86
 
-Fixes: b89e1255c92b ("hwmon: (coretemp) replace hardcoded core count with dynamic value")
+usbmon shows that the request is well formed (bmRequestType 0xa2,
+GET_CUR, wValue 0x0100, wIndex 0x0086) and is sent after the alternate
+setting is selected and a SET_CUR has succeeded. The device answers
+with a STALL (-EPIPE) at every one of its eight fixed rates, both at
+probe time and when the PCM is opened. SET_CUR itself is accepted:
+capturing at 8000, 16000 and 48000 Hz returns the expected number of
+frames, so the requested rate is in effect and only the readback is
+unsupported.
+
+Add the device to the quirk table with QUIRK_FLAG_GET_SAMPLE_RATE so
+the readback is skipped.
+
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-hwmon/20260516121622.1E9DAC19425@smtp.kernel.org/
-Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
-Link: https://patch.msgid.link/20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Seyediman Seyedarab <imandevel@gmail.com>
+Link: https://patch.msgid.link/20261210054628.23447-1-imandevel@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/coretemp.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ sound/usb/quirks.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
-index 96d57fe12de6..936c16310c10 100644
---- a/drivers/hwmon/coretemp.c
-+++ b/drivers/hwmon/coretemp.c
-@@ -491,9 +491,10 @@ init_temp_data(struct platform_data *pdata, unsigned int cpu, int pkg_flag)
- 	struct temp_data *tdata;
- 
- 	if (!pdata->core_data) {
--		int nr_cores = topology_num_cores_per_package();
-+		/* Packages can have different numbers of cores */
-+		int nr_cores = num_possible_cpus();
- 
--		pdata->core_data = kzalloc_objs(struct temp_data *, nr_cores);
-+		pdata->core_data = kvzalloc_objs(struct temp_data *, nr_cores);
- 		if (!pdata->core_data)
- 			return NULL;
- 		pdata->nr_cores = nr_cores;
-@@ -531,7 +532,7 @@ static void destroy_temp_data(struct platform_data *pdata, struct temp_data *tda
- {
- 	if (is_pkg_temp_data(tdata)) {
- 		pdata->pkg_data = NULL;
--		kfree(pdata->core_data);
-+		kvfree(pdata->core_data);
- 		pdata->core_data = NULL;
- 		pdata->nr_cores = 0;
- 	} else {
-@@ -659,7 +660,7 @@ static void coretemp_device_remove(int zoneid)
- 	struct platform_data *pdata = platform_get_drvdata(pdev);
- 
- 	ida_destroy(&pdata->ida);
--	kfree(pdata->core_data);
-+	kvfree(pdata->core_data);
- 	kfree(pdata);
- 	platform_device_unregister(pdev);
- }
--- 
-2.56.1
-
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2443,6 +2443,8 @@ static const struct usb_audio_quirk_flag
+ 		   0), /* Doesn't have the vendor quirk which would otherwise apply */
+ 	DEVICE_FLG(0x1532, 0x055e, /* Razer Nommo V2 X */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
++	DEVICE_FLG(0x1532, 0x0e06, /* Razer Kiyo X */
++		   QUIRK_FLAG_GET_SAMPLE_RATE),
+ 	DEVICE_FLG(0x154e, 0x1002, /* Denon DCD-1500RE */
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
+ 	DEVICE_FLG(0x154e, 0x1003, /* Denon DA-300USB */
 
 
