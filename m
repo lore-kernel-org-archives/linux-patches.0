@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434972;
-	b=y8Ed+rGZaQ/8Tz9xmN/t0KjJKUhIeCvnS2mBxfyQj+FNSbCTHvmShmjAUNv8bTxcomVB
-	 D42b9dK8fm2L4s38PD2nxC6MMd4HGPjz1flE2BrF/aCI0xjbsEnjtMCekN62w0uRzSkJO
-	 +mi1HWrSlBfKH3xovlq2AqDGbt92EQ4fOjvo/9oQOTzcHgyWo05X2mv8yWi332gFv/pT/
-	 x1OvY50kvhTGpy+qg59p2ZyJX5Nq12M/Pi0O3pEgCF/B4I+JdcE4WXDN5/s5dXp6SvWM4
-	 j+R2CmMCElzubDljyFyinz/kaZQwi57YRUZmc1bS48ZCK8BV6pVMEJWkcdE8Qb6hz9w==
+	t=1797434975;
+	b=Z4VGDN0rNWH782wv8pNgep8lQzE9NcG59jQtXTbdRWKngSWmDzk6bA2R/hvW4VcJxhmj
+	 BFJxtjqgZTQKrDsP0ijcaaXjko4nzH2Q7C/qecU4Pr1fauJYPN1FxDKsmivmjkpq5eV9P
+	 xpmZtRcqtutDrJup7GfJrSsiAuA7wGNCCt/JmK2FzrZ+jPuhDyYJKXyAXB6FYLu62CitS
+	 O3/qAF3hFJfHttsQQHFR/H9m98vnYkdjbhmzt4aSdkdG+b+vLAuZyjNYnuql4Jgn2qyGy
+	 9GXA0OTj16R2ENFp74E9W6Y19As9C6m6XZL1POUz3uqkWoj8GUgyJ77HkizbX8bIpEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434975;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2qtBF4hTB3cZ9PU3HBkIn6yYCQgleTEZqtMz5twP2NM=;
-	b=vn1lT5ikfgvGEB0YsslF+5NNb5RvtHoxK2dUP0FL8U4/DkUQE51oC8HzMnyFZ+RWJZvS
-	 zl0OhQZ3T4PVVNfV/IjrpOGIHOzFHxdq9Xoajqot121NrhpoCEejrfanwXlkW0A14u3wG
-	 jsCdjv11bs773sfd0SLKQphVqYYdS28iTwdqfb0r6tFX+nz5FYINz0tr+NF97lpP+FSPD
-	 BtfgL94Q+WeFKgackamFZSY0G/y84gRv7W0tjAo+yfxs9nhDDZSerZ5n0uF1CGcf4jZDU
-	 QG23bVbFkzF99cVyO4LW/1HJzoNiz7zLTFOxOhVk4zLRZTyrsd1ZmlvIwsDjqoOq2Hg==
+	bh=hPNSEBnWGBc9XRCM2qruOE0VlOF68TkbWPKnpSRvh4g=;
+	b=vX4wCJGlq7gNFKeRRpOu9Nn1dHqAFOOi6U44XC/O0c3Ud9/lvlJKal/IchYPCSYNojox
+	 rhOEqCRa8XYsv93GbmV/2BFgeiq40lZ1bHVYN7PipwnTb81fx1jajiBD9pT7quoUVvxoJ
+	 UoxXytJncNTOoygj6RzqJb+TZ+HTyaplXTXl2DszVzrdpl7pjKfuuLsY/CcOB2OW/PFbv
+	 QG4VvdDRMK1dRB5mcTS1MJPzta56MEO6q6gJ0jqij03qQR+c75yaa/xZHD2woeqDThvX5
+	 k4mOo6xEvc2hqPK2E7cAg0dbSyGlBn/1tivX/d+zk9uH2wD9obxTaKbD3nD+8VU3HoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k+X6mE8x;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4bTj5V8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97531606A332;
-	Wed, 16 Dec 2026 15:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CC8606A32D;
+	Wed, 16 Dec 2026 15:29:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k+X6mE8x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3F91F01565;
-	Wed, 16 Dec 2026 15:29:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4bTj5V8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9261F01568;
+	Wed, 16 Dec 2026 15:29:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434972;
-	bh=2qtBF4hTB3cZ9PU3HBkIn6yYCQgleTEZqtMz5twP2NM=;
+	s=korg; t=1797434975;
+	bh=hPNSEBnWGBc9XRCM2qruOE0VlOF68TkbWPKnpSRvh4g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k+X6mE8x8wrwM9sp3TE9TGJ1EAMY+2void+b5ZwCDpmarcrTBkaXfSLhLD+h2kgYP
-	 LO/WeF131PuZcO1kU7tGY7xLC/ATv3znY6WIvDLBtvLo4sAnZbuCyE0t4J7/S4hFn0
-	 3HaHmcooPidTwweBYoputC+DQxyJUMAur8wRu2s0=
+	b=B4bTj5V8ss2C2n542XOcCkpxWj5L/agkjXxvoKCeNji/pgJ6APdapUTbb8TGRBzju
+	 O2bQ3h2bPV5Q/qdYdHDH9zwvPY5anXg2AVcePrk5BW+umGnOHLzcNGxg7ssc2BMziz
+	 81QB/YzE/s+DVjUW4VVZ7brOFuAFvUDHlq7B09w8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	J Sangster <jdsangster24@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0496/1124] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-Date: Wed, 16 Dec 2026 15:43:57 +0100
-Message-ID: <20261216145354.901500897@linuxfoundation.org>
+Subject: [PATCH 7.3 0497/1124] ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
+Date: Wed, 16 Dec 2026 15:43:58 +0100
+Message-ID: <20261216145354.928801332@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,83 +66,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: J Sangster <jdsangster24@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 627cd316a87bc3565058d8fdec33cc1274827f92 upstream.
+commit ffe0f6f3e264b2b1893b02b6568d1192833b651d upstream.
 
-Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
-unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
-when the bmMixerControls bitmap doesn't fit in the descriptor.  The
-error propagates to the feature unit that takes the mixer as its
-source: parse_audio_feature_unit() returns before building any control,
-so the whole output path loses its volume and mute.  Before that
-commit, the parser stopped at the overflow and returned 0, and the
-units after the mixer got their controls.
+snd_seq_ioctl_set_queue_timer() for SET_QUEUE_TIMER ioctl closes and
+reopens the timer for the given queue by calling
+snd_seq_queue_timer_open() and *_close() with its queue ID.
+Meanwhile, when this queue is deleted and another queue is created
+concurrently, the new queue object may take the very same queue ID
+with the currently running queue for SET_QUEUE_TIMER ioctl.  Since
+those are different queue objects, the protection via q->timer_mutex
+doesn't cover with each other, hence they can collide and may
+eventually lead to an unexpected closing of a new queue's timer, which
+could result in a UAF.
 
-The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
-such mixer units, 36 and 42: 3 input pins, 2 output channels and
-bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
-requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
-and FU 30 (Speaker OT 22).  Since the backport of the commit above
-(v7.3.6) the card logs
+Instead of re-taking the queue from the queue ID, just pass the
+current queue object to snd_seq_queue_timer_open() and *_close(): this
+works around the race above.
 
-  usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
-  usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
-
-and has no playback volume or mute at all.
-
-Treat a missing or too short bitmap like a mixer without programmable
-controls: parse the sources, but create no mixer controls, so the
-bitmap is never read.  Unlike the parser before the commit above,
-which stopped at the first input pin, all sources are parsed now, so
-the feature units on the other input pins (on the AE-X, the mic
-monitor mute/volume units 35/38/41/44) get controls as well.  The
-limit of 256 matrix entries stays a hard error.
-
-Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
+Reported-by: Minseo Kim (neck392) working with TrendAI Zero Day Initiative
 Cc: <stable@vger.kernel.org>
-Signed-off-by: J Sangster <jdsangster24@gmail.com>
-Link: https://patch.msgid.link/20261207165548.334403-1-jdsangster24@gmail.com
+Link: https://patch.msgid.link/20261210165215.1285217-1-tiwai@suse.de
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/mixer.c |   20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ sound/core/seq/seq_clientmgr.c |    4 ++--
+ sound/core/seq/seq_queue.c     |    8 ++------
+ sound/core/seq/seq_queue.h     |    4 ++--
+ 3 files changed, 6 insertions(+), 10 deletions(-)
 
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -2498,15 +2498,29 @@ static int parse_audio_mixer_unit_v2(str
- 	struct usb_audio_term iterm;
- 	int pin, och, err;
+--- a/sound/core/seq/seq_clientmgr.c
++++ b/sound/core/seq/seq_clientmgr.c
+@@ -1779,13 +1779,13 @@ static int snd_seq_ioctl_set_queue_timer
+ 			return -ENXIO;
+ 		guard(mutex)(&q->timer_mutex);
+ 		tmr = q->timer;
+-		snd_seq_queue_timer_close(timer->queue);
++		snd_seq_queue_timer_close(q);
+ 		tmr->type = timer->type;
+ 		if (tmr->type == SNDRV_SEQ_TIMER_ALSA) {
+ 			tmr->alsa_id = timer->u.alsa.id;
+ 			tmr->preferred_resolution = timer->u.alsa.resolution;
+ 		}
+-		result = snd_seq_queue_timer_open(timer->queue);
++		result = snd_seq_queue_timer_open(q);
+ 	} else {
+ 		return -EPERM;
+ 	}	
+--- a/sound/core/seq/seq_queue.c
++++ b/sound/core/seq/seq_queue.c
+@@ -402,12 +402,10 @@ int snd_seq_queue_set_owner(int queueid,
+  * q->use mutex should be down before calling this function to avoid
+  * confliction with snd_seq_queue_use()
+  */
+-int snd_seq_queue_timer_open(int queueid)
++int snd_seq_queue_timer_open(struct snd_seq_queue *queue)
+ {
+ 	int result = 0;
+ 	struct snd_seq_timer *tmr;
+-	struct snd_seq_queue *queue __free(snd_seq_queue) =
+-		queueptr(queueid);
  
--	if (input_pins * num_outs > 256 ||
--	    mixer_bitmap_overflow(desc, state->mixer->protocol,
--				  input_pins, num_outs)) {
-+	if (input_pins * num_outs > 256) {
- 		usb_audio_err(state->chip,
- 			      "invalid channels for MIXER UNIT %d: input=%d, output=%d\n",
- 			      unitid, input_pins, num_outs);
+ 	if (queue == NULL)
  		return -EINVAL;
- 	}
+@@ -423,11 +421,9 @@ int snd_seq_queue_timer_open(int queueid
+ /* close timer -
+  * q->use mutex should be down before calling this function
+  */
+-int snd_seq_queue_timer_close(int queueid)
++int snd_seq_queue_timer_close(struct snd_seq_queue *queue)
+ {
+ 	int result = 0;
+-	struct snd_seq_queue *queue __free(snd_seq_queue) =
+-		queueptr(queueid);
  
-+	/*
-+	 * Some devices have no or a too short bmMixerControls bitmap.
-+	 * Failing here would drop the controls of the units that take
-+	 * this mixer as their source (e.g. the output volume), too, so
-+	 * treat it as a mixer without programmable controls: parse the
-+	 * sources, but don't create mixer controls.
-+	 */
-+	if (num_outs &&
-+	    mixer_bitmap_overflow(desc, state->mixer->protocol,
-+				  input_pins, num_outs)) {
-+		usb_audio_info(state->chip,
-+			       "MIXER UNIT %d: bmMixerControls too short (input=%d, output=%d), no mixer controls\n",
-+			       unitid, input_pins, num_outs);
-+		num_outs = 0;
-+	}
-+
- 	for (pin = 0; pin < input_pins; pin++) {
- 		err = parse_audio_unit(state, desc->baSourceID[pin]);
- 		if (err < 0)
+ 	if (queue == NULL)
+ 		return -EINVAL;
+--- a/sound/core/seq/seq_queue.h
++++ b/sound/core/seq/seq_queue.h
+@@ -85,8 +85,8 @@ void snd_seq_check_queue(struct snd_seq_
+ int snd_seq_queue_check_access(int queueid, int client);
+ int snd_seq_queue_timer_set_tempo(int queueid, int client, struct snd_seq_queue_tempo *info);
+ int snd_seq_queue_set_owner(int queueid, int client, int locked);
+-int snd_seq_queue_timer_open(int queueid);
+-int snd_seq_queue_timer_close(int queueid);
++int snd_seq_queue_timer_open(struct snd_seq_queue *queue);
++int snd_seq_queue_timer_close(struct snd_seq_queue *queue);
+ int snd_seq_queue_use(int queueid, int client, int use);
+ int snd_seq_queue_is_used(int queueid, int client);
+ 
 
 
