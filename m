@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439559;
-	b=1wTfh70x4Ar7Au7jrHL1rsPRWhlRNjBOW0L40Z1m4J1zBfpKs17UoDzUhFY8kvlkUz6I
-	 PcOW3Ux4nT9iGz8ciqyotao1plakVSTlioy6lRLhkeufTpKMf0qprxaKHQtm1X9gk3g0j
-	 2xInQkIoMpv1gv/gpa3KpnvHcrW7RC6am2wlZKaH2burN8V62mVgSWdG5hGeKtKKWAVXx
-	 IEsW9EjiqbO36pz+SgM33J+xc8fB3XsOYXk3E4shLIRjiz4qvAbvUCNksDxqcRsrNc6uC
-	 cdfHCynn/jV2gojTC6Y5BTtgA7xv2sE3AraKvb3PF466U3dHrf79VRm/PBmAU5DkVYQ==
+	t=1797439562;
+	b=06ziqGKx9KpJ9kgMxo4tGnbZq4XiXu08OOKqsqy0XjdxBw40L1QIYe6a5waMWS5UKBXK
+	 UzF9Tn3ch29ziEk/xVbIkDEAtJ9xnZ8zTWLcQHAcf4D+ArZMxKO2ag+BkAFlCrEJxEXLT
+	 q2CrlSs1IVC+1ZN6ZczwLWPnXkpgfe1P4s9fiZex9KsaX6rgQILWEgtiyQ2Jek0bhUjyP
+	 7Rg89LKtZB75kNe3Wj9IUsUhg8cKZhPzv9fY27XZrAZLR0JtrscuvsfZoFyLS2jSS1JP/
+	 2i+ETx5dbWFNeGu8CLnNc0gYSc20sE2HqK4IiWmtiMbcLA5x6albdmXj1U9qatrOdpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439562;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9/Nq0S6mEfpl6IJhuxeYu2mo92FiDyFzJ99bMoL2yio=;
-	b=AjgBcilAEcDBjdkp2uh7Wd7Z6sp3E11L30UUYPaBrR1ETxYyyT/sbaaOdj8hs5/fj+3i
-	 PXTxkkjZc4ZLfy4H9fR1eBFChaciqemblRv3L31OoN4/6qq8Y065T9jI1ehZ/wkJ09EeC
-	 9rcu4Wdvg9PLgzh1zhuXmV4QnuR8pxKZ6a867OVaV3AoAOujBXx5j4GFapDz+qS2i9bEd
-	 kb+rXMMg7baFw6NsdNWs2Z5jd5tWFXebuB7LRJexgsqrntJwhpKINa8puYUYabI6CyEZu
-	 AVJHkReJA3bZKP2O1zo7d/Zdc4azI6ZHX46RapkHLOy/Py/XZa8Z12hlfy4S5XhlUQQ==
+	bh=PcjBviwTMD2eGZnmJiOq0FaZI+XGXpQ1lqZ8rE4Z7UE=;
+	b=U9HkFAL/yK/MnucEqdUKw8Azx66Pu9zU5WsfxF1n17bWVMUug5g2SSv5nhkVeMb+XS0Y
+	 JWPJMP9XE1TjdiLc3dWaFtkqnNBoYWhKs/9QiTqfbF+1e+1XGO1tb8XAln9h1xX/mvOSJ
+	 xQ79ud8orcZcA5DMeLFDSdktm6VtlVESzEyhSdOxPgWnL2uAICazW7smCf59ldMtWCu+H
+	 VFvAfAW/zf4IdXxebb0TF1rUCdWTJPIIpYxgFsmAu0PEpfULZo/7ZD4DklF9X17Ut0i+3
+	 VfDKzERUEs4Nar6F8litNcQf13VZakSufa0vIj2KyoTv5rfjIcyl6JGDKy5NEQfqimQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MG0WZP6m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="y6+Jw/Qj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBA0606A31D;
-	Wed, 16 Dec 2026 16:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B53D3606A31D;
+	Wed, 16 Dec 2026 16:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MG0WZP6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C86C1F00936;
-	Wed, 16 Dec 2026 16:45:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y6+Jw/Qj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03281F00936;
+	Wed, 16 Dec 2026 16:46:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439559;
-	bh=9/Nq0S6mEfpl6IJhuxeYu2mo92FiDyFzJ99bMoL2yio=;
+	s=korg; t=1797439562;
+	bh=PcjBviwTMD2eGZnmJiOq0FaZI+XGXpQ1lqZ8rE4Z7UE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MG0WZP6mIy2o05CCjoIi6V/SY2rvV/FKw/CRS1lBetqIXSEuM6STsP/ejNxIDRWzf
-	 r3sRCmH3g8tyO7+i1Dn/I5h2nWcZI4ejMeb6ddBox1A9DV0M7SzI5xONFXzZ3PK/op
-	 lUSOA2UWAg66tbKvHIuCJsqQIR5r4uWsnVjYQZSs=
+	b=y6+Jw/Qj3aMD8IThweCPXYnr3bNDJMaFd/si4sRKlFMf1S+d8OPunAJ2wkQj1DDC9
+	 xmgfXPfNA/mp3yBk/pUlqoF3t+GGeNvn4unfcRTusQlO3eu9kl2lNd8E3n/tHKhfj8
+	 aZIJ4Ot2lXKqgH2I79tlI1+JsjOkARypoWSaFQmg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.18 740/986] Input: mt6779-keypad - enable keypad clock before programming registers
-Date: Wed, 16 Dec 2026 15:49:59 +0100
-Message-ID: <20261216145346.651448581@linuxfoundation.org>
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Wentao Liang <vulab@iscas.ac.cn>
+Subject: [PATCH 6.18 741/986] Input: pinephone-keyboard - fix firmware node reference leak
+Date: Wed, 16 Dec 2026 15:50:00 +0100
+Message-ID: <20261216145346.675907466@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,55 +67,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-commit 5ceb392b2f932617960eca362c7d1aeceddc4f37 upstream.
+commit 7b4177c6edc89f3626798007704cb730d225fd94 upstream.
 
-mt6779_keypad_pdrv_probe() writes the debounce and matrix selection
-registers over MMIO before acquiring and enabling the "kpd" clock via
-devm_clk_get_enabled().
+of_get_child_by_name() returns a reference which is stored in the
+adapter's device but never released, leaking one reference on every
+probe.
 
-When the keypad clock is gated off at boot or its clock provider defers
-probe, accessing unclocked keypad MMIO registers can trigger a bus abort
-or silently drop the configuration writes.
+The adapter device needs its firmware node while it is registered, so keep
+the reference for as long as the adapter lives: register the release as a
+devres action before the adapter is added, so that it runs after the
+adapter has been removed.
 
-Acquire and enable the "kpd" clock before accessing the keypad
-registers.
+While here, use device_set_node() so that dev.fwnode and dev.of_node point
+to the same node.
 
-Fixes: f28af984e771 ("Input: mt6779-keypad - add MediaTek keypad driver")
-Closes: https://sashiko.dev/#/bug/linux-fc15622a-407a-48b2-88db-195cdb311dbf
+Fixes: 63c5eb157cfd ("Input: pinephone-keyboard - support the proxied I2C bus")
+Reported-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Closes: https://lore.kernel.org/all/aqwBtYAcIiwSSMmK@google.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-9-lee@kernel.org
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/20261106110332.422167-1-vulab@iscas.ac.cn
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/keyboard/mt6779-keypad.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/input/keyboard/pinephone-keyboard.c |   18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
---- a/drivers/input/keyboard/mt6779-keypad.c
-+++ b/drivers/input/keyboard/mt6779-keypad.c
-@@ -195,6 +195,10 @@ static int mt6779_keypad_pdrv_probe(stru
+--- a/drivers/input/keyboard/pinephone-keyboard.c
++++ b/drivers/input/keyboard/pinephone-keyboard.c
+@@ -318,13 +318,18 @@ static void ppkb_close(struct input_dev
+ 	ppkb_set_scan(client, false);
+ }
  
- 	input_set_capability(keypad->input_dev, EV_MSC, MSC_SCAN);
- 
-+	keypad->clk = devm_clk_get_enabled(&pdev->dev, "kpd");
-+	if (IS_ERR(keypad->clk))
-+		return PTR_ERR(keypad->clk);
++static void ppkb_put_fwnode(void *data)
++{
++	fwnode_handle_put(data);
++}
 +
- 	regmap_write(keypad->regmap, MTK_KPD_DEBOUNCE,
- 		     (debounce * (1 << 5)) & MTK_KPD_DEBOUNCE_MASK);
+ static int ppkb_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+ 	unsigned int phys_rows, phys_cols;
+ 	struct pinephone_keyboard *ppkb;
+ 	u8 info[PPKB_MATRIX_SIZE + 1];
+-	struct device_node *i2c_bus;
++	struct fwnode_handle *fwnode;
+ 	int ret;
+ 	int error;
  
-@@ -208,10 +212,6 @@ static int mt6779_keypad_pdrv_probe(stru
- 	regmap_update_bits(keypad->regmap, MTK_KPD_SEL, MTK_KPD_SEL_COL,
- 			   MTK_KPD_SEL_COLMASK(keypad->n_cols));
+@@ -372,15 +377,20 @@ static int ppkb_probe(struct i2c_client
  
--	keypad->clk = devm_clk_get_enabled(&pdev->dev, "kpd");
--	if (IS_ERR(keypad->clk))
--		return PTR_ERR(keypad->clk);
--
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
+ 	i2c_set_clientdata(client, ppkb);
+ 
+-	i2c_bus = of_get_child_by_name(dev->of_node, "i2c");
+-	if (i2c_bus) {
++	fwnode = device_get_named_child_node(dev, "i2c");
++	if (fwnode) {
+ 		ppkb->adapter.owner = THIS_MODULE;
+ 		ppkb->adapter.algo = &ppkb_adap_algo;
+ 		ppkb->adapter.algo_data = client;
+ 		ppkb->adapter.dev.parent = dev;
+-		ppkb->adapter.dev.of_node = i2c_bus;
+ 		strscpy(ppkb->adapter.name, DRV_NAME, sizeof(ppkb->adapter.name));
+ 
++		error = devm_add_action_or_reset(dev, ppkb_put_fwnode, fwnode);
++		if (error)
++			return error;
++
++		device_set_node(&ppkb->adapter.dev, fwnode);
++
+ 		error = devm_i2c_add_adapter(dev, &ppkb->adapter);
+ 		if (error) {
+ 			dev_err(dev, "Failed to add I2C adapter: %d\n", error);
 
 
