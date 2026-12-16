@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433153;
-	b=HawLoiFV/mMI5pJF5fTbxecozZkiNApzPq479BSlRclc0I7IE1dvm7p4nYzakSzfVF/Q
-	 KHJKXs9MhrQD23K7sCVGUTRgxCIFacwy2lZDzxsA/rfKyoBLWxlqDVD8VunYJ/ahKMzds
-	 zDzq2WoRRcolCyOM520VjR/KTwlUiaYMdXaIgiFMAWSFNYPAx6E42WgS6P8wCRUxIh9Aq
-	 xrIqWmxhf7vYInLFPvaY7wFJASASHIwiJN+DvOoEMShV/+LJ3fmve2K+GfgzcuIwA8o0y
-	 Rbs0xTz5+gQXq2ftbdYKUioag05ozu9bEOkISwqRzV1tN8h7zzAIPzQTUL4mu+yCxHw==
+	t=1797433155;
+	b=dV2Z3xTI9P5vmJqebOR+6B+NxL2QwAcM4MDNWyYfXgM1MlnisS0EobK4rFZEUJrNpqI8
+	 b3bxEs3C3cPWQzRhWwnhJpLiqHwc3HdpCALsLLShPK+HZGzt9YptHSp6S1cH9fdv5p7GF
+	 1CnJ/STbkwTncsX6aOwmQHjgriOFB7Ma4w54Pbueyv+ttZNR6uEQ6BZ/i0yjEgEnFmhKI
+	 h19mXffXzqz5vOh7NYNvgAMbkX8YnxDZqsGN4z9FX2947rRnA7CcctrwyqXSzrSZzBF4M
+	 ekEmbxuhK+M3pieSBtySDe8ZNIXzoS4Xr807O0y6Ornmw4/i3m+r+eqjwswtevOFD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433155;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4QnMrJlao3gPBQGfQ08yIfAegeUBvlmJBbkXsfMx+do=;
-	b=Z4beUQL4meaIvRj2zJx9kYq9BO0JOf7l39OgEo+vY+EM/XDBknePi4ZcRtAysypW7slK
-	 FuOKratAfpW44Aq9zxXnXEr+di92Gl7cC1ITvT+3w8An5ieIY+088KORIuQd6wrqjESYC
-	 YOI2UOnK21sEIDSnGjcHGEPq37080/YiTPWIlYe0c7uOLp1XGdUy6qUOXJIRHBie2nGnT
-	 ZRUk8Fkp6stQJxGVYL8VCxS46G42N0cCqAzl8WwnOZGZVTYGSZ0b8z27aznhM+lEvCiLL
-	 xLyTJDWnHIaafrZdKJDzcE/xjSbftGye0/AnnnvgS/ku6M8cbcZhJAj7iPiYCdqS91g==
+	bh=bgv+TMOZyjnOna6LtJpOZfgOhMC2p/Kp58ohW8/k+ko=;
+	b=PBxCoKC2bMqCsJ6l88rVLjvCJSPJAnr03P4pgYJ2vvkeV+3VqeZN57FRAN2NUzZSjJiI
+	 n9ZyjZmipl7Xa1N3udR4poLGu53uQfPb9vL6UFCtrFx6gUs0zpIMu48jbLZJaP29hYz/v
+	 cswUGd9Pn4m0NQeAVXF437svQeTsXT2oI8xBCuiGZM7elVSTx7czcjq0N/uO7VJOUoXb0
+	 isivvn6YeSCpcZAaRAiaGyxtm6Q/5i52Jhj+vIv+YbvblxAc2p6KTkksHWuDkEH34kgkr
+	 MPjrIcT1VX/3x2T52y+wv1mC0K09EhQMJ1nv9FqrgEC2S65EhTmTklq5H6RsShIKjaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2pE0PJA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HeBCM6a6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AE1606A33E;
-	Wed, 16 Dec 2026 14:59:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF244606A322;
+	Wed, 16 Dec 2026 14:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s2pE0PJA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586331F01566;
-	Wed, 16 Dec 2026 14:59:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HeBCM6a6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F16D1F00936;
+	Wed, 16 Dec 2026 14:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433152;
-	bh=4QnMrJlao3gPBQGfQ08yIfAegeUBvlmJBbkXsfMx+do=;
+	s=korg; t=1797433155;
+	bh=bgv+TMOZyjnOna6LtJpOZfgOhMC2p/Kp58ohW8/k+ko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s2pE0PJAGWSbNMYhQMlt/zyY8otT7tor5sySK6rW0u9tR0ok9aJfwveQfXvxSULoc
-	 fiT/2qbLifH0GrXK3BLSscrFKMd7NoDf5bcTs/+aM6yS/cUZ+V17T5NGNxULjkg36s
-	 DgVfaHh16EjZ7hdNBFwxN5JVRv8V4ZujHED1WSCs=
+	b=HeBCM6a69prTpBm562vYWBwoIpTP527MV736U5VpgCxHnfIq/lODYmv0SVrv9R763
+	 c+UYw0KK0RXhhS79nTS0T3B7mrB2R0fVRysOtUhRZI+D/xPG7Yv0fTQbbXtsQ8+BFm
+	 eSsLN0eKYyeMZzxC3enBa3yOlyWlul44ZD6WPazE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Herbolt <lherbolt@redhat.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Mihail Mihov <mihovmihailp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0076/1124] scsi: target: core: Keep Block Limits VPD page 64 bytes without atomic writes
-Date: Wed, 16 Dec 2026 15:36:57 +0100
-Message-ID: <20261216145344.549440532@linuxfoundation.org>
+Subject: [PATCH 7.3 0103/1124] sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+Date: Wed, 16 Dec 2026 15:37:24 +0100
+Message-ID: <20261216145345.205184965@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,72 +70,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lukas Herbolt <lherbolt@redhat.com>
+From: K Prateek Nayak <kprateek.nayak@amd.com>
 
-[ Upstream commit aa4c3f7f1c683cbe2da332774e439376d651faa0 ]
+[ Upstream commit ff8007b7c4a1c44253b9768ad665192e34254a63 ]
 
-Commit 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
-changed the Block Limits VPD page (0xb0) length reported by LIO from 0x3c
-(64 bytes including the 4-byte header) to 40 (44 bytes total) when thin
-provisioning is enabled and the backend does not support atomic writes,
-which is always the case for fileio.
+Prior to the introduction of flat cgroup pick, each cfs_rq with queued
+entity used to track the zero_vruntime at the force idle sequence. This
+information at common cgroup ancestor was used to select core-wide pick
+amongst the fair tasks.
 
-The SCSI disk driver only reads the thin provisioning fields of the Block
-Limits VPD page when the page is at least 64 bytes long (see
-sd_read_block_limits() in drivers/scsi/sd.c; this requirement dates back to
-the original "buffer[3] == 0x3c" check added in 2011).  With a 44-byte page
-the MAXIMUM UNMAP LBA COUNT, MAXIMUM UNMAP BLOCK DESCRIPTOR COUNT, OPTIMAL
-UNMAP GRANULARITY and MAXIMUM WRITE SAME LENGTH fields are ignored by the
-initiator and sdkp->max_ws_blocks and sdkp->max_unmap_blocks remain zero.
+With flattened pick, all the vruntime tracking is done exclusively at
+the root cfs_rq which should be the only entity tracking the
+zero_vruntime_fi to drive preemption / core-wide pick.
 
-As a result, for LIO fileio LUNs (and iblock LUNs whose backing device does
-not support atomic writes) the SCSI disk driver falls back to
-SD_MAX_WS16_BLOCKS and advertises a discard limit of 4 GiB - 512 bytes
-instead of the max_write_same_len-based limit of the target, so WRITE SAME
-based discards larger than max_write_same_len fail with
-TCM_INVALID_CDB_FIELD:
+Rename se_fi_update() to cfs_rq_fi_update() which now updates the
+rq->cfs.zero_vruntime_fi. Rest of the core-wide pick already uses
+rq->cfs for all the decisions.
 
-  WRITE_SAME sectors: 4097 exceeds max_write_same_len: 4096
+During the conversion to flattened pick, the zero_vruntime_fi update in
+cfs_prio_less() was lost. Re-introduce it since cfs_prio_less() can be
+called during from task enqueue path when a new task is queued onto the
+rbtree via:
 
-Discards are also silently disabled for LUNs that only advertise
-emulate_tpu, because sd_discard_mode() requires max_unmap_blocks to be
-non-zero to select UNMAP mode.
+  rb_sched_core_less()
+    __sched_core_less()
+      prio_less()
+        __prio_less()
+          cfs_prio_less()
 
-Restore the pre-710ad826e300 behavior and keep declaring a 60-byte (64
-bytes total) page when thin provisioning is enabled, with the atomic write
-fields left zero-filled.  The buffer is allocated with kzalloc() in
-spc_emulate_inquiry(), so no explicit zeroing is needed.
+The first enqueue to an idle CPU must ensure the zero_vruntime_fi is
+reflected correctly in case the wakeup / migration doesn't preempt the
+core-wide pick readily.
 
-Fixes: 710ad826e300 ("scsi: target: Report atomic values in INQUIRY")
-Signed-off-by: Lukas Herbolt <lherbolt@redhat.com>
-Link: https://patch.msgid.link/20261204141731.1482104-1-lherbolt@redhat.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Following are tail latency results from cyclictest with these changes:
+
+o i7-1185G7 (4C/8T) (PREEMPT_LAZY, HZ=300) credits to Mihail:
+
+  kernel              no cookie  cookie
+  v7.4-rc3            53         3290
+  v7.4-rc3 + patch    53         54
+
+o 4th Generation AMD EPYC (PREEMPT_LAZY, HZ=250, HRTICK):
+
+  kernel              no cookie cookie
+  v7.4-rc6            63        3160
+  v7.4-rc6 + patch    63        64
+
+Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
+Closes: https://lore.kernel.org/lkml/avt_mdiPQ5gwAisa@lima-fedora/
+Debugged-by: Mihail Mihov <mihovmihailp@gmail.com>
+Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Tested-by: Mihail Mihov <mihovmihailp@gmail.com>
+Link: https://patch.msgid.link/62eceff0-a653-4511-b87a-6df547c78ef5@amd.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/target_core_spc.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ kernel/sched/fair.c | 28 +++++++++++-----------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index f964a531e053a..3fe81eb0ceccd 100644
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -598,7 +598,15 @@ spc_emulate_evpd_b0(struct se_cmd *cmd, unsigned char *buf)
- 	 */
- 	put_unaligned_be64(dev->dev_attrib.max_write_same_len, &buf[36]);
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 178aeeaae6dc6..71877f750fa87 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -15288,32 +15288,23 @@ static inline void task_tick_core(struct rq *rq, struct task_struct *curr)
+  */
  
--	put_unaligned_be16(40, &buf[2]);
-+	/*
-+	 * The thin provisioning fields end at byte 43, but the SCSI disk
-+	 * driver only reads them if the page is at least 64 bytes long
-+	 * (see sd_read_block_limits()). Keep declaring the full page
-+	 * length including the (zeroed) atomic write fields when atomic
-+	 * writes are not supported, as was done before atomic write
-+	 * support was added.
-+	 */
-+	put_unaligned_be16(60, &buf[2]);
+ /*
+- * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
++ * cfs_rq_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
+  */
+-static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
+-			 bool forceidle)
++static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)
+ {
+-	for_each_sched_entity(se) {
+-		struct cfs_rq *cfs_rq = cfs_rq_of(se);
+-
+-		if (forceidle) {
+-			if (cfs_rq->forceidle_seq == fi_seq)
+-				break;
+-			cfs_rq->forceidle_seq = fi_seq;
+-		}
++	if (forceidle && cfs_rq->forceidle_seq == fi_seq)
++		return;
  
- try_atomic:
+-		cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
+-	}
++	cfs_rq->forceidle_seq = fi_seq;
++	cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
+ }
+ 
+ void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi)
+ {
+-	struct sched_entity *se = &p->se;
+-
+ 	if (p->sched_class != &fair_sched_class)
+ 		return;
+ 
+-	se_fi_update(se, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(&rq->cfs, rq->core->core_forceidle_seq, in_fi);
+ }
+ 
+ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
+@@ -15331,10 +15322,13 @@ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
+ 	cfs_rqa = &task_rq(a)->cfs;
+ 	cfs_rqb = &task_rq(b)->cfs;
+ 
++	cfs_rq_fi_update(cfs_rqa, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(cfs_rqb, rq->core->core_forceidle_seq, in_fi);
++
  	/*
+ 	 * Find delta after normalizing se's vruntime with its cfs_rq's
+ 	 * zero_vruntime_fi, which would have been updated in prior calls
+-	 * to se_fi_update().
++	 * to cfs_rq_fi_update().
+ 	 */
+ 	delta = vruntime_op(sea->vruntime, "-", seb->vruntime) +
+ 		vruntime_op(cfs_rqb->zero_vruntime_fi, "-", cfs_rqa->zero_vruntime_fi);
 -- 
 2.53.0
 
