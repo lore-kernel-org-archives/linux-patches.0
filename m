@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434641;
-	b=5Q9FhI6nNCtMzcJgW1Pwfz8sY27kHMIaUSvCCJa61h2/t4Ti9iWQ7kn27adASNG5E+dV
-	 Hc7g+Anv+HNdaD+r3wPHvpTScv4Bvbdl54vkY0V+tzJdS1RWaZKZv62Rh3DMnjr4OL8EI
-	 KKmeqf1WILszIUZTe1/vNkc0OIWHXrNkl9nLemavS+zEexDnXjwXq/u82U/yH6E4QZR3z
-	 5N+aFHNFWbIYnaRSEr2Ow0m+H9qWIC5TxhZnJqgeZzcFBxPtDHjqSBQy2WuEPCDvddDHv
-	 V+Fheo04XsvJsfOP0U8c108gUSH9RHUlXqPQcOn1ifnQBAv+TsLnA90n8AoWhTf88hg==
+	t=1797434642;
+	b=sbc+2MukR7HEoaekTjUxF85t/3vIhuizjc42mZI2ukI3Z279GiiyfmftR0hvQnkJDSQo
+	 +jPvUo6orwyy8HqV9iq3zG7DhCruw30qF/o/snr1DJTuBji78Utw5vwMgej1enYn4vKGD
+	 GrgDM1B0HP3rHEgtxfb8XegZR60w48cJbvkRt0TuQRnXh5CxM+6vu7O2GvmODfjl9E7kK
+	 JFgsHrPzybwVeaJj6oyY8gNFj6Eg3UIt/LlwCoNY+Yzyn0rI9/Mza/nX827oF/l16XPxe
+	 2H0Huzn8WCols07wvQxRpVgT8WZ8Ah8NnDJAsbI5popnvCmpvnLfVxlq/lgwY881KHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kUo2IZ/Z0lMm1q1Z9QAps4ESYfPG6NCPvZDU84fUUXM=;
-	b=JazOXC62PxlSWcmpKETl2pUABpSjsywaQljNGvUPG842BiJy1fYtIASzp1gxHZK2LB3G
-	 aftzwiujSZHFD/TiO6J/mlcGlyoGOLzBDLa35uHDvFXTOavtpcq+gjjM/aJtTrjAuYKbl
-	 vE4iMkFzJ8ai0+7tlbxqJpGSFpv4Xyv2IE9WFtx4Fizqsrfvu6hJZ0imTVZO8bHkhCDuT
-	 r6d1/3xg05AU7Ju9hJWs04b8s8T5flvOojqOFJcGZldQGeQ3INChfFq6FWJU4b6YyvTJZ
-	 gWKBL/OpjEaA9RAw4tvRJ6Vq2+iwg3skdeuEvHzty2X6xTgHITvy8ZQdyv7XpEq0Nrg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sSKrsvoi6Ro2XWIEGn0MSZD4GgMfpyP8V2PCZQL4W+M=;
+	b=wdM4DzgyvPD3JFJbxMytIV97PXFV53W7eSCSyxdCQGqovbrUy0XqdE2SVV51ImWFuE4j
+	 BnrdPiKU3ekCP1Jel3qP8hag2Q0C0O5cPhhnU5r0R2jpf+398BuA/0rL0+tll1XPd9N5t
+	 XFjfWLllVNgd1bi2Oqvbu5PlKODKtFzsP44MSk142BPk2h9z1GMxwhdbAIuxzoM8uyXCw
+	 SJob0Iee3F2OCRc4ra5LDJ0Gkk4tI1EzQERV7PCoEtcS7kW9g+ZczLiSjiHd8cF3qz8L5
+	 XLkBk233GkgS7hL6XQyeKl17WQwkml0E5STfBR0FM4YCF8pMnbaMpI8sCxS/ftxMplQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcpFnve;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGf3ccid;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FD4606A33A;
-	Wed, 16 Dec 2026 15:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E5F606A33F;
+	Wed, 16 Dec 2026 15:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcpFnve
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64341F01565;
-	Wed, 16 Dec 2026 15:24:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434641;
-	bh=kUo2IZ/Z0lMm1q1Z9QAps4ESYfPG6NCPvZDU84fUUXM=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGf3ccid
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0E891F00936;
+	Wed, 16 Dec 2026 15:24:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797434642;
+	bh=sSKrsvoi6Ro2XWIEGn0MSZD4GgMfpyP8V2PCZQL4W+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iWcpFnve1ep+S9NeUn26RU1v/oFshyewY4qP4U3/U9S4XYW2crc1CznM0iZnFuJkj
-	 CgfgnVQMyyP2O7/BvIP5Z9Xze0cIGiLy0q6SNdn3HmBO6UMfriWeWabwKHj+haezPF
-	 4dbVClOxDkudziN6kVnb8aeDYevs/z8oWtO6uPH32p6pwkrPsCuihXc/LMrmKP/HwA
-	 BfW7bTvid+Im6a8QFC7sJze0iK8zel5H3iT0Zysd6adYeZLOeB6IGPX24m3vdcnidF
-	 7IuGk3Q8J4HCvnkGd+ecRNaJZxgx0wb8Kc/m9zXf352DkkJ15lSrDofyycd0qT+sAh
-	 UmgnAK2R3ibuA==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
+	b=OGf3ccid6BY4DE5uT2aV02EaulMBz7zj+9qq6FC7QbPm7I2FxZbL2sPF9NZSpAQRE
+	 r0se/RPD3hrmNOKVATTGWl169YQcPfEKmJ5IyF+EQX2f0UOkbpBWoSMbtacamcpwY3
+	 oxZ3Kn37WIo3Jx+C8CILyyVM6UimQDSlWJmVvYws=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-Date: Wed, 16 Dec 2026 07:23:48 -0800
-Message-ID: <20261216152348.119967-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0418/1124] ext4: return an error when a journal block is not mapped
+Date: Wed, 16 Dec 2026 15:42:39 +0100
+Message-ID: <20261216145352.865248017@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: 
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -78,21 +65,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:35:41 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-> This is the start of the stable review cycle for the 7.3.10 release.
-> There are 1124 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+------------------
 
-This rc kernel passes DAMON functionality test [1] on my test machine.
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-Tested-by: SJ Park <sj@kernel.org>
+commit 2cfcd9fa8734c1c526de8a17bda00db0a454e276 upstream.
 
-[1] https://github.com/damonitor/damon-tests/tree/next/corr
+If the internal journal inode contains a hole, ext4_map_blocks() returns
+0. ext4_journal_bmap() logs "journal bmap failed" and aborts the
+journal, but also returns 0 and leaves *block unchanged.
+
+jbd2_journal_bmap() takes that as success and uses the unchanged logical
+journal block number as a physical filesystem block number. Journal I/O
+can then overwrite filesystem blocks outside the journal despite the
+abort.
+
+Return -EFSCORRUPTED for a hole, matching the error passed to
+jbd2_journal_abort(). Keep propagating negative mapping errors.
+
+Fixes: 62913ae96de7 ("ext4, jbd2: add an optimized bmap for the journal inode")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261016103726.98553-1-kmehltretter@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/ext4/super.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5990,7 +5990,9 @@ static int ext4_journal_bmap(journal_t *
+ 		ext4_msg(journal->j_inode->i_sb, KERN_CRIT,
+ 			 "journal bmap failed: block %llu ret %d\n",
+ 			 *block, ret);
+-		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
++		if (!ret)
++			ret = -EFSCORRUPTED;
++		jbd2_journal_abort(journal, ret);
+ 		return ret;
+ 	}
+ 	*block = map.m_pblk;
 
 
-Thanks,
-SJ
-
-[...]
