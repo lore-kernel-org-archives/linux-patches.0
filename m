@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441530;
-	b=gllw1LJzdrsITbBqsp+M2oTa+rmVrtj+v0LLHtxeNsLfgZ/fkja05Qjhhp8aaMoZ0Gki
-	 /DJSr2JT4VTIcrhYWaJfWphG0VPUH8YP9Mf21cmSndaJ1UU1EjUeGlB4C8GvnLHRhb4DE
-	 RBzMxpVQAllE+v6vYn06x7rGBD47xzRSz608IWQ1MwRDu+NcPsry+OkcPJEXfMg5NpPlH
-	 uqRXLN7MTsNdvpPi2GtLo9j9/nIpsnawEvBVhF/nqkt8Ou+XgiAA45OGkFaV9Fil+eqmy
-	 T+KP6S54Hfmv72eXRCo1o5X/Blt0+K61JrmIIFXEkYXnGv6lTxvelqFFu3RehJwluqQ==
+	t=1797441533;
+	b=DlMigSs704+SS7v9HUp2jbAXAMJfb6cT+dpC13GamXMPwjTyLk7wgMq97dvcRfnY0oLa
+	 DpP3Ebwl/Le81wCTPHkQSBA9ADKkOYAAQvRrcDtmXDzzaVDZVmH6/FCEUrcTTtnIoNd0A
+	 rhlZavdOUbW58gVBB8JE1x+EnviRyH+hBSuqQdLwY1mghytwYcI6lPyIbJTlsjqvpKamb
+	 WTmOy6Q0/iSJ8LkTwypl6M/FPBRwu8X/WGf6s6BLqBCH+888pgS3lGwI0cxcs32fImdFn
+	 5CxsXy4F3zQ9hx/+CDFlwHSYqjtyV7WeM5rrbSBXWLemPwumrrzpjH6G66nWezyUcWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KqOUAvTvY/4ijQqdj081zrz/iISzxPjdzK0smo4QpV4=;
-	b=1hd3jTpZHKMKmjU0ybQTbtVwzLUgl0+Qc9bfP5WoLtTUWRVLGkXP12aXoP5/kGs3ccQa
-	 OkcrVq+9Qv2pR4/+mfkfwgoCTHHWYkUa6g90hlGDYZe2soAuegrrVFBkopu4cuVtNtnGr
-	 hNhr+SEk7bF5ZSpNgCaTkWt7ougLOW3Voqa6s0eA95kZ/l0fVhmR+NI+55gLeFNC12JTd
-	 YW13G25Atv15Q0htKn3P08kSuoc4MzSL/ceRA8yye4SuPfBu3Gad9xAy/X+2Rlwc6oPyf
-	 OvGlsplVV/Q3r5SY5nzw478GrVeQfsbavYEM7xB6Ga6K7Hq0Mfw88d+/tT5BC3t614A==
+	bh=j9hvX0ccu6AIHNRq+T8NpKlniFfNdVsbV2iFu7hly54=;
+	b=2otpq/pR6hhnwjDtXvBSwlACCBrprPO6v0YyUHNe5cjXx/BUT9vsBUIbXT9fQyR9WQHX
+	 2cXWw6c0PNmQ28FEntAXppw3+Tg/8o9Q2RsuukWsKN6tdY+QEiXQwQZXWMQT2t+mR0qaK
+	 GKHNPWJQ0NERQQCOqAC4pIewx6owxcdcwJE3ANmNwkYzr2pXPYXLrXhUWv/xJH5PUteGC
+	 CHkpCRUmQPMrxNfJSWM+9GErrsaMrePxaPAPE7F9cB3vyNLKxRhTAR/znnYwnnFwRq5Te
+	 TGTefg2VxB4cF0n5r2DfLooqIvM71JCes2UDjH+GU6FJzA0SwbVNZTmY4JWuv6P7gBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLS5MAiL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1sbogHxi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E64606A31D;
-	Wed, 16 Dec 2026 17:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFF5606A31D;
+	Wed, 16 Dec 2026 17:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLS5MAiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4FDC1F00936;
-	Wed, 16 Dec 2026 17:18:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1sbogHxi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878091F01562;
+	Wed, 16 Dec 2026 17:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441530;
-	bh=KqOUAvTvY/4ijQqdj081zrz/iISzxPjdzK0smo4QpV4=;
+	s=korg; t=1797441533;
+	bh=j9hvX0ccu6AIHNRq+T8NpKlniFfNdVsbV2iFu7hly54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oLS5MAiLcuMjciqHpakSHfnSvf5TjJdBywhy1n6MSQWHRWBGGu69ekJ6E+AicbtuQ
-	 ZENt1W8PdMbCg9M+vE4Ro+eHlo5/KKCOw++5I7/PZSOhce6SQvv1X3jk7oGIqjuIWR
-	 ReMKRYChgs5DGZMDaLdjLoR3sKoD5Hwt8ZTwAhNQ=
+	b=1sbogHxiO54+CMPUpoKLM/hvvksszg93VNnVQpJ/z+SLGbDqz6N3Y2pWMB8gXAbwC
+	 7RCyxslmLbTETFzJDDU31OD1zx3E29J3h+/LwaT1tR6HAIEx4IDeEI1KOX4Ok8A9+i
+	 G98rAL3HZw27JvsG/E9lo+5V9X2/rE9HfpQQ+790=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fei Shao <fshao@chromium.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 456/747] drm/mediatek: Validate gamma_lut size
-Date: Wed, 16 Dec 2026 15:48:46 +0100
-Message-ID: <20261216145318.418729934@linuxfoundation.org>
+Subject: [PATCH 6.12 457/747] Bluetooth: hci_conn: Terminate a PA sync while other PA syncs are open
+Date: Wed, 16 Dec 2026 15:48:47 +0100
+Message-ID: <20261216145318.441505946@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,61 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fei Shao <fshao@chromium.org>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 55852b30d5f76746cca7a183d237f2219d91e1a3 ]
+[ Upstream commit 28c476588666636008cf27af4f6a3df2c3b9cff5 ]
 
-The DRM core checks that a gamma_lut blob is aligned to
-sizeof(struct drm_color_lut) and at most GAMMA_LUT_SIZE entries, so
-shorter blobs still reach the driver. mtk_aal_gamma_set() and
-mtk_gamma_set() read up to the fixed hardware LUT size, which is an OOB
-read when the blob is shorter.
+hci_le_big_terminate() keeps a PA sync while another connection with
+HCI_CONN_PA_SYNC has the same BIG. The PA syncs a scan makes to read each
+BASE all have the same unset BIG, so one closed while another is open is
+never terminated:
 
-Add mtk_crtc_atomic_check() and reject gamma_lut if its entry count does
-not match crtc->gamma_size.
+    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
+    > LE Periodic Advertising Sync Established  Sync handle: 40
+    < LE Periodic Advertising Create Sync  5C:B4:7E:26:20:81
+    > LE Periodic Advertising Sync Established  Sync handle: 41
+      (both sync sockets closed)
+    < LE Periodic Advertising Terminate Sync  Sync handle: 0x0029
 
-Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
-Signed-off-by: Fei Shao <fshao@chromium.org>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261106103932.1219696-1-fshao@chromium.org/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-[ sashal: Replaced struct drm_atomic_commit with struct drm_atomic_state in mtk_crtc_atomic_check(). ]
+A later join to the first broadcaster then fails and the BIG sync never
+starts:
+
+    < LE Periodic Advertising Create Sync  50:1E:2D:9E:E7:92
+    > Command Status  ACL Connection Already Exists (0x0b)
+
+    bluetoothd: iso_do_big_sync() bt_io_bcast_accept: bind: File
+    descriptor in bad state (77)
+
+Count only the connections of the same BIG that have the same sync handle.
+
+Fixes: fcb89f120376 ("Bluetooth: ISO: Fix bcast listener cleanup")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Folded find_pa_sync() matching logic into the existing find_bis() callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_crtc.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/bluetooth/hci_conn.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
-index b723ce2123866..10ae945a1475e 100644
---- a/drivers/gpu/drm/mediatek/mtk_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -837,6 +837,17 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
- 	mtk_crtc->enabled = false;
- }
- 
-+static int mtk_crtc_atomic_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
-+{
-+	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+	struct drm_property_blob *gamma_lut = crtc_state->gamma_lut;
-+
-+	if (gamma_lut && drm_color_lut_size(gamma_lut) != crtc->gamma_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,
- 				  struct drm_atomic_state *state)
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index cd740a35202c7..be814985acd9f 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -859,8 +859,9 @@ static void find_bis(struct hci_conn *conn, void *data)
  {
-@@ -890,6 +901,7 @@ static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
- 	.mode_fixup	= mtk_crtc_mode_fixup,
- 	.mode_set_nofb	= mtk_crtc_mode_set_nofb,
- 	.mode_valid	= mtk_crtc_mode_valid,
-+	.atomic_check	= mtk_crtc_atomic_check,
- 	.atomic_begin	= mtk_crtc_atomic_begin,
- 	.atomic_flush	= mtk_crtc_atomic_flush,
- 	.atomic_enable	= mtk_crtc_atomic_enable,
+ 	struct iso_list_data *d = data;
+ 
+-	/* Ignore if BIG doesn't match */
+-	if (d->big != conn->iso_qos.bcast.big)
++	/* Ignore if BIG or PA sync doesn't match */
++	if (d->big != conn->iso_qos.bcast.big ||
++	    (conn->type == PA_LINK && d->sync_handle != conn->sync_handle))
+ 		return;
+ 
+ 	d->count++;
 -- 
 2.53.0
 
