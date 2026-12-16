@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433579;
-	b=O7y/JF/PaFe0oPUeUkdsWcbQnhx4Q7F6HilrDnurHuur8JZavmfW3XE9m7kxeWIYbMCG
-	 TVdGzR73cIACstt0u8egxp1tkOVBWSPkaZI5fGmXgL7VfyWP066His8rrmfEmqAkDTtwA
-	 MFXcZAZH2SrzZ8sRA/MDJfZ+gdr63M1xWz0cFujWC2EK9SpV6OmbKQg12X3gnItaZsgF6
-	 wMukdJdYFGSkVQLqHLTKpbBi9jwWyT1OK4QsjdXla6/aAyIOI4gpiVWHMCk6kMq0qyqDy
-	 4nygUOv4ORLt5gso3AhWn74oGw1FZK/2b+tBd7Wcz0EKTADbojoASge9PO/97T4nHmw==
+	t=1797433582;
+	b=mckckpD4W0yg6j21ncTNyjCH7lKe3ub4Aw93sY/N2mHVNoMHQNeHZ8H4lGyJa0bWV7y3
+	 kBGssa5aPVZ5alqIGLcCf+4gCPkq22w+jtMAmSoO+wSOV0z4Rr71baxTzfTOOY1hO18O2
+	 gpQrZ1CUrWKK4S3BrBcpwJQFs2oGiYAomTEhNIFcJoRtrZyAnW2wWSf4bpC8YmKH4GYcU
+	 Sp9hL8s7yAjcS5M9rFVPLLQBsyPLr5dYESRy6zkdU1fW9m2YRJyoujIfA8V2F6vJVZHav
+	 kavLL+O3SMjFrBXKCNRPLiysQQdj52lOzeyPcL3pGxg8MJJPoOXWDGhqcL1JLtnGCGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433582;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x42/OjvG4IwiDMHUmNrvmzjMbsWZo9jE2FVwQCUwDJQ=;
-	b=Yc6e14YyLoN2MlxVh/YAQmk/4PS1q2IodLnGZRyR/3fMr33A0GVrmgrMh6gZPx6+Hc41
-	 DWrl7/N1BlWm+NpvwaUTeOmPwLP60k5cdsb4XTj3K/ILr5Sm41OtALZbX8ETmxzlWShqz
-	 DaqBpU3ZdfviejljELLCezs5yq1cKeAAkh8Whpg73TntiU+r2o9j2fV/sEfI6QWNG+sTu
-	 s2cpPRDkLlVek1JmvZfG4LLRJ6rCTFwMT7v5RbiBrnD9r7/RB4KwJQCBz3rKwU1vrfls4
-	 dXjxd8Lyc8LqBLlWXp+kQHPHnL2zd18tnF46+CMRHa3CvLFeRy1X2KxhjSGhH5Khx+g==
+	bh=HHW2Xq0HYt+BAXB+wAsW1zTfUWJA2dEnvmhg1uXj+jc=;
+	b=v4EcvLw8tSawtfM7PxVMskgMwFqwS1y4PcZxf7jwpCz0aEgzSTyBvzCpRagDATADOiY/
+	 htDIdqfQikwjWbbMCWY5wr7TxVxs/68EywVLiKsu40YcAunvGY3rljLBfTEwkelaWRq4G
+	 K+RROain663EPhgG+v6joYdXHH2gcTdsJ/+Jl3lnIt7i0DMSoOXhY8+MsFVyxMC5PufSR
+	 +ljE8FEsOUfboX+zFcjx0UNpp5fXY1rFr/D8QBhBSlvI2oqywGfW9HRtu1VNktntSRKB2
+	 EMQigcPy7dOCXIqdzVpkvbVpnQP3HqL3P8qXwP95BB4EOQd/3jWaBFAFiA5kEULtufw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktVbhvWE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=euWGG0CI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AC1606A32D;
-	Wed, 16 Dec 2026 15:06:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68691606A31D;
+	Wed, 16 Dec 2026 15:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ktVbhvWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F6B1F00936;
-	Wed, 16 Dec 2026 15:06:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=euWGG0CI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA5F1F00936;
+	Wed, 16 Dec 2026 15:06:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433579;
-	bh=x42/OjvG4IwiDMHUmNrvmzjMbsWZo9jE2FVwQCUwDJQ=;
+	s=korg; t=1797433582;
+	bh=HHW2Xq0HYt+BAXB+wAsW1zTfUWJA2dEnvmhg1uXj+jc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ktVbhvWE0EpMcRr81LTSonFvmvp4uTtJ8MPzbkHnUV+f4WwoISNuMM8vUKZY+g2BY
-	 bvO1en6ugp/LOrG3IxscQMHxY+KYQOWkyMTzOfo4OzkiyghcjiPHFxIdhW1UB8+MpV
-	 dTGjo8b9+SBglSgp3xB5h0hbTd8ddxCTphTOCMdU=
+	b=euWGG0CIm2t8UfuUotkXkvcRu7tBSX0Ikr6Xv87gB8+k75qxDzb7QpuMR+PV783yl
+	 jz0mm3+6X11GD5wiOTk6sBzcjPHQJ9O6gGvKn1lF1wJC94u4S1r7JWq1KR0sBM1HW3
+	 wRxZ+vvVey8VWgDGBidAwsBI1VprVPnhMxiIcKlM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Abudubai <amirabudubai@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Bo Cao <treebacker@foxmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0256/1124] Bluetooth: L2CAP: Fix size check for receive buffer space
-Date: Wed, 16 Dec 2026 15:39:57 +0100
-Message-ID: <20261216145348.889575886@linuxfoundation.org>
+Subject: [PATCH 7.3 0257/1124] bpf, sockmap: Fix ring capacity invariant break in bpf_msg_push_data()
+Date: Wed, 16 Dec 2026 15:39:58 +0100
+Message-ID: <20261216145348.913020935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,45 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Abudubai <amirabudubai@gmail.com>
+From: Bo Cao <treebacker@foxmail.com>
 
-[ Upstream commit 3b069de8a5d688c7e8381b99d6cdb7467fcae0de ]
+[ Upstream commit f6562cd116a013a5a9b549e51d79ba658f9f8981 ]
 
-Check that available receive space covers a full MTU-sized SDU and its
-overhead, rather than just the overhead. Otherwise, credits can be
-exhausted before an SDU is completed. This could result in a deadlock under
-some configurations and SDU combinations.
+A push at msg->size on a full ring reads the length of the free slot.
+It is 0, so nothing is copied and sg.end moves onto sg.start.
+The ring looks empty and the next push overwrites live elements.
+The prog needs CAP_BPF and CAP_NET_ADMIN.
 
-This follows the SDU-sized credit policy from commit 96cd8eaa131f
-("Bluetooth: L2CAP: Derive rx credits from MTU and MPS"). Clarify the
-comment by replacing "packet" with "SDU".
-
-Fixes: ce60b9231b66 ("Bluetooth: compute LE flow credits based on recvbuf space")
-Signed-off-by: Amir Abudubai <amirabudubai@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 15ab0548e310 ("bpf, sockmap: Several fixes to bpf_msg_push_data")
+Signed-off-by: Bo Cao <treebacker@foxmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/tencent_F9A4094B6B79A77230BD540754D65D17BD0A@qq.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_sock.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/core/filter.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index c7fe12445df42..cb35370310300 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1229,11 +1229,11 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
+diff --git a/net/core/filter.c b/net/core/filter.c
+index f9e488951fb56..cb5078d6e8d0a 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2890,6 +2890,10 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	if (start > offset + l)
+ 		return -EINVAL;
  
- 	/* Correct available memory by estimated sk_buff overhead.
- 	 * This is significant due to small transfer sizes. However, accept
--	 * at least one full packet if receive space is non-zero.
-+	 * at least one full SDU if receive space is non-zero.
++	/* A push at the end of the msg works on the last element */
++	if (i == msg->sg.end && start != offset)
++		sk_msg_iter_var_prev(i);
++
+ 	space = MAX_MSG_FRAGS - sk_msg_elem_used(msg);
+ 
+ 	/* If no space available will fallback to copy, we need at
+@@ -2899,7 +2903,7 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	 * offset case because its the common case for inserting a
+ 	 * header.
  	 */
- 	expected_skbs = DIV_ROUND_UP(avail, chan->mps);
- 	skb_overhead = expected_skbs * sizeof(struct sk_buff);
--	if (skb_overhead < avail)
-+	if (avail - skb_overhead >= chan->imtu + L2CAP_SDULEN_SIZE)
- 		l2cap_chan_rx_avail(chan, avail - skb_overhead);
- 	else
- 		l2cap_chan_rx_avail(chan, -1);
+-	if (!space || (space == 1 && start != offset))
++	if (!space || (space == 1 && start != offset && start < offset + l))
+ 		copy = msg->sg.data[i].length;
+ 
+ 	if (unlikely(copy + len < copy))
+@@ -2915,8 +2919,6 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 
+ 		raw = page_address(page);
+ 
+-		if (i == msg->sg.end)
+-			sk_msg_iter_var_prev(i);
+ 		psge = sk_msg_elem(msg, i);
+ 		front = start - offset;
+ 		back = psge->length - front;
+@@ -2938,8 +2940,6 @@ BPF_CALL_4(bpf_msg_push_data, struct sk_msg *, msg, u32, start,
+ 	}
+ 
+ 	if (start - offset) {
+-		if (i == msg->sg.end)
+-			sk_msg_iter_var_prev(i);
+ 		psge = sk_msg_elem(msg, i);
+ 		rsge = sk_msg_elem_cpy(msg, i);
+ 		rsge_copy = sk_msg_elem_is_copy(msg, i);
 -- 
 2.53.0
 
