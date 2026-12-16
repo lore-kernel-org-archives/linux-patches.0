@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433065;
-	b=O0l0QziERGtw6bn2Wur67sfhB9M/J3dhRLAgKR8yhIgHCvL2hPzGLiJ4Ik77S0SGPuO+
-	 eqyb0YI+KQJyT6o5U+w5CPt64IBCkXAAoKR9Mo6nXSzehis/PimL2pOkx48B9w6tKXCPu
-	 Ck2NwazNMpWfmpzmSLl+xPaveslm9+ejwWTLDGyOteSpgWjCGvUkB9AgF/qYpeAnvfvJy
-	 tQVvcX48ApmMMdX4Dp6kxU1iApYwgOLdPjaWs7e17yZ2Q6xP212GJkGinukAhuvXyJwI0
-	 qlurRlPgz0WlR+mZ31KkWULqGBq5p2tXWW6Fc+PtXYIeUqs4RexFcgZ9fQxqYZbvfYA==
+	t=1797433068;
+	b=R3w7DC1HddN6YdETl8Kba0voqXPF4m2e6SpqCLvxkHq8B51QWrxrdoBlbr7plogO3UDg
+	 KMLfFeDJ9+gwn2+AFrL5/rQ5xIemNUK8vtPNWOY5FbrHvSXD24aUJCms+oDU1m2Qi1NCB
+	 ziobJuMmqoo5os2/S1M8EoS10b0GN9c6wGG6qR8AUn3OwN7mtbMQPstd2kumu7QCv5EGo
+	 n1b7UCPsVmVJTFZ2H0FlSVqV5HTtB/ofwMwf4tmhVgzMey7mda8DezWk9pi9vJq4ZGH8/
+	 i90VIsN9siLUIRz+ZRJrYcyDafwfJxes2LkAurJEk+Hk0HMGqnF6ePQK+wnxoyUpasA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433068;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2BeUuAeXXeRDjlu23Sl5zZ4SW8ciopf/ntQaZSb2QDo=;
-	b=mppRSA50j+OF+n1Lza/WIKG/B3jYOHLDnVae45DcHaB25gLKq2UUByoBMJK1ho0IAg6R
-	 hu+vNoPo9zjfFjTNercIUOGq7jj0hoS6c9JIcmtOjs6+8grRHaPeQlVPGr838wEG1Nk/N
-	 nRMYxd1G3fryK7riVak+LgfLgU6Rd/fXJkcGBNHFGfkO4GJTXegyO16s+FRsi39nXpnWk
-	 M5EDaAf/bzMTWGb6Yc7NrcptIf2FbniMqFv6rw5lqpb8OvT5S9jRdnRrSJj+DFKFK3IGk
-	 zTfWKDF+BvpFJvvvi9AHBisdDwCu+PTDeiq8zWluq40PXwTq6pjYniOa0XyT4RmktoQ==
+	bh=OQwt6NRZM9uV/PeLMOBJwF7PbCuOgX44/bohXqc1rX0=;
+	b=Ob+0SNriC1Fx2osR5UGA9GuZS5cIrXEV0qemRgbeIWu2ZEnYi9GC9kgiHhg+Fqtz+saV
+	 sV/QJHxXa9bct4tYn1eZ7SCI5tjGqKrNrGwG8WBWK4kF6baPk0NjNb4Ln8iFpGoUEn/wQ
+	 SQQeL7WMiUP6DZX0iUMLLASCEFVMiqACWmHfjE/Cr9WIP0ZnjFTgHcu2WEs7CCVc0COFx
+	 HOxNzzvQD7mvPigKPrKRyL3jgJeqoWYs9iHc8Ty+vwq5MxNADDA4ZrF+WqHjLqL3VHX0E
+	 iXM3Hl9jgpkGXbE/INc0TxXfr1aDMjqlLz1iQJZvPGTpycXmlS7bSmSblFgI8S2i3qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVHIHhWm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okEQEomO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5785606A31D;
-	Wed, 16 Dec 2026 14:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7882E606A31D;
+	Wed, 16 Dec 2026 14:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVHIHhWm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9421F00936;
-	Wed, 16 Dec 2026 14:57:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=okEQEomO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0371F01565;
+	Wed, 16 Dec 2026 14:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433065;
-	bh=2BeUuAeXXeRDjlu23Sl5zZ4SW8ciopf/ntQaZSb2QDo=;
+	s=korg; t=1797433068;
+	bh=OQwt6NRZM9uV/PeLMOBJwF7PbCuOgX44/bohXqc1rX0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sVHIHhWmgqwFICPJLwqcVdrUgIZL9hY5NnD79rJOI9cCQaqy4t09dXHHSfEZdvT1M
-	 90bSO13ib4y5xGT1BLXH+UaeE/Wj+T97UyQ9w1LEHjyrVkIAiv5thw4TPc+5lx5Vke
-	 s+Dpk9Ue2LPF5GyDchCrNfdhJu2a17pJLpjnnhf8=
+	b=okEQEomOwn4E24WWH28ptAsVwWq6H2bjQmy97uMYEv7XRnRfbN/eJxciwvq4NfXP3
+	 XAN8qM+ZnfQM7Ac7D5jgDvR0MXJLvSjo96pv4Jx+A5HfoZIsGs8MngZqLKQUKNwW8c
+	 +odpEJ5+RsK/hKmo8BF8F7UxWSmHf2YdCtYuwgY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0035/1124] wifi: mac80211: Return 0 from ieee80211_reconfig_nan_offload_de()
-Date: Wed, 16 Dec 2026 15:36:16 +0100
-Message-ID: <20261216145343.573906566@linuxfoundation.org>
+Subject: [PATCH 7.3 0071/1124] tcp: Check ip_sk_accept_pmtu() in tcp_v4_err().
+Date: Wed, 16 Dec 2026 15:36:52 +0100
+Message-ID: <20261216145344.429430951@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,53 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 534ce87562e97c81285e356e8b64d230393a4606 ]
+[ Upstream commit a5da643d2a8ada9b842901b70644683c1a9c94eb ]
 
-Commit 589c06e8fdee ("wifi: mac80211: add NAN local schedule support")
-factored ieee80211_reconfig_nan_offload_de() out of
-ieee80211_reconfig_nan() and added 'return res;' at the end without
-initializing res.
+Currently, tcp_v4_mtu_reduced() checks ip_sk_accept_pmtu()
+after calling inet_csk_update_pmtu(), which is too late.
 
-When an active NAN interface with offloaded Discovery Engine has no
-registered NAN functions in function_inst_ids, the drv_add_nan_func()
-loop executes zero iterations and returns uninitialized stack memory
-to ieee80211_reconfig_nan(), triggering spurious WARN_ON()s and
-reconfig failures during hardware restart or resume. Moreover,
-per-function drv_add_nan_func() errors are already handled inside the
-loop via ieee80211_nan_func_terminated().
+Even if we configure a socket not to perform Path MTU
+Discovery with IP_PMTUDISC_INTERFACE, ICMP_FRAG_NEEDED
+can overwrite MTU.
 
-Return 0 after processing the NAN function array, restoring the
-pre-589c06e8fdee behavior.
+The last getsockopt() returns 1200 MTU:
 
-Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
-build. Verified by building net/mac80211/util.o with LLVM=1 W=1
-(-Werror) and -Wconditional-uninitialized; not runtime-tested on NAN
-hardware.
+  --ip_version=ipv4
+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
+  +0 bind(3, ..., ...) = 0
+  +0 listen(3, 1) = 0
+  +0 < S 0:0(0) win 65535 <mss 1460,sackOK,nop,nop,nop,wscale 8>
+  +0 > S. 0:0(0) ack 1 <mss 1460,nop,nop,sackOK,nop,wscale 9>
+  +0 < . 1:1(0) ack 1 win 257
+  +0 accept(3, ..., ...) = 4
+  +0 setsockopt(4, SOL_IP, IP_MTU_DISCOVER, [4], 4) = 0
+  +0 getsockopt(4, SOL_IP, IP_MTU, [1500], [4]) = 0
+  +0 write(4, ..., 1000) = 1000
+  +0 > P. 1:1001(1000) ack 1
+  +0 < icmp unreachable frag_needed mtu 1200 [1:1001(1000)]
+  +0 getsockopt(4, SOL_IP, IP_MTU, [1500], [4]) = 0
 
-Fixes: 589c06e8fdee ("wifi: mac80211: add NAN local schedule support")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Link: https://patch.msgid.link/97716b88b986cdfd77a6d90cd4c159a79f96b9bd.1795106967.git.irogers@google.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Let's check ip_sk_accept_pmtu() in tcp_v4_err() as done
+in tcp_v6_err().
+
+Note that inet_sk(sk)->pmtudisc is configured locklessly,
+so we do not recheck it in tcp_v4_mtu_reduced().  This is
+same with tcp_v6_mtu_reduced() too.
+
+Fixes: 482fc6094afa ("ipv4: introduce new IP_MTU_DISCOVER mode IP_PMTUDISC_INTERFACE")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261128080700.3828378-6-kuniyu@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/tcp_ipv4.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index c46a11d100af4..671e2715f710b 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -1802,7 +1802,7 @@ ieee80211_reconfig_nan_offload_de(struct ieee80211_sub_if_data *sdata)
- 	}
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 78fa17918a3e6..c52d4d598678e 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -391,7 +391,6 @@ void tcp_v4_mtu_reduced(struct sock *sk)
+ 		WRITE_ONCE(sk->sk_err_soft, EMSGSIZE);
  
- 	kfree(funcs);
--	return res;
-+	return 0;
- }
+ 	if (inet->pmtudisc != IP_PMTUDISC_DONT &&
+-	    ip_sk_accept_pmtu(sk) &&
+ 	    inet_csk(sk)->icsk_pmtu_cookie > dmtu) {
+ 		tcp_sync_mss(sk, dmtu);
  
- static int ieee80211_reconfig_nan(struct ieee80211_sub_if_data *sdata)
+@@ -587,6 +586,9 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ 			if (sk->sk_state == TCP_LISTEN)
+ 				goto out;
+ 
++			if (!ip_sk_accept_pmtu(sk))
++				goto out;
++
+ 			WRITE_ONCE(tp->mtu_info, info);
+ 			if (!sock_owned_by_user(sk)) {
+ 				tcp_v4_mtu_reduced(sk);
 -- 
 2.53.0
 
