@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439702;
-	b=wi5CdeIhlzuzAL9XB2+b1VgTM4OnlcTA6K/L7pa6IlDk0OcJL+bNQtYs8JBW5KcEm0v2
-	 Q387rpqqvQJMlapXOX+zzhmkYR35WJgQilcDCf5jl2FxMmzo62qWUbZa/A590sBeCjSbE
-	 nrdiapuYL+LQcl9Pt/QXlSoH7s9od4GYrTmaQQ07C7VX24diuYe4fn3uIg6sV6qbfddUl
-	 zLchTrjnhIWZlvk9clx9JVVzSrng6c76StNqq8vK30cAB9RUdNUfQJWJmssteiKXOj+Ul
-	 bZu56FIlycUYjck2AGqdYEZzR6T9ewGE70CANfA6yMvs1zu1ou4jQVsEwE0Hggs1FSw==
+	t=1797439705;
+	b=4bV5I4D86SFBwjPXuR1mOs1uoU0SFzkCrjEgw3XCSP9Nb55lPTciFfgp4WZ/lFPPA/nd
+	 21WkSbI9mB6PSFrKbWZjUUevp873TrhpmdutBUm50oVMIqbrqw12YxW932sJPNJUlGhQ8
+	 ZarwfDZvtxK9c6FJh2/IpxwyP+4uVL2L+4fGrsJ0xzACjSkoH+mG1bUlybduw4qC9UtVs
+	 3alOfOZ2cArM0zayu0aTXHqIwSgtr/h9+Di56zQ8gttCxl6KdsunFZnp8Jh8soFCHHZDC
+	 az8OUq4CdcqYgzfHMFhWY+Uz8PVPSQ6z4e3j8rVOg+/EcQAj0GwzIHboz4AehX5lGKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439705;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DST7f6pUu4CZlda+1dBlSSiDJjAOBKBOQTDee3GyzGc=;
-	b=FPbSyO3tacqzJgfpXhUQaU0/Obx9DgSVAXeTz/sSRxre+Sl39woSDYtlBQd5pwf/bMAa
-	 BJ8vBIgUhlME8/4WVihSDBEVczCH4KmOa8q1Ur3Orpu/wCe115aW2RmbESohMA9lfJKKO
-	 QOMuMsE4Tqyzx7oB62o8S+vHZ85A2JbTRVPMGZbut2WkSv8KpRMcw6xGkQDYiGqQvjR9q
-	 0FBYJH4YN1X5+XixZF8CuADyQAQiJ4G1lKDofV3jzkcP6nDLeMHXj0XgCwfILdJOhIXyh
-	 lR0CotKwWO4YZWj1MObRMZZpAgSYwiPn2g6VP46N/RFl+6+Hzu3gNtMghsTV1RhVAZA==
+	bh=i9G0wWMXB43zHhD/U+Cf+v2RMz5a8n+1M/0AQfYEblY=;
+	b=fQkPi9v0riAqCxAbXsCMWcxvVeZ1U375bKHYRigsKHsGJF9cLl4OTnLew2lcN7yHam0o
+	 ctQxRZOKq5+rsRer+V1T2+5szMiE2w2UC2ZjfVTehZE/gyOT5mDBqQI/VJvMSXM5X0na5
+	 x5WAGVEER6xXmdBR360vHmsHTAxtBOR0k5cX/+j8Cb9ZjTLLpB9hYMWsnWPdYtzx0uC1G
+	 xvKwDG5Kxk5cXc4oh9+EBpD06oy01hryhdPvQLMC4BLN7SCH9YNp3+D+Hp/oglbMxK+Xm
+	 fOaaYMHjBrXJlM2HnBihenNOf5DzFywo0fTM6osJ1LovfDua4+gu9CZnN+cKXIFDN4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KBUf+z+D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXDD9lXE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291B1606A31D;
-	Wed, 16 Dec 2026 16:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FE3606A329;
+	Wed, 16 Dec 2026 16:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KBUf+z+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D23C1F0156B;
-	Wed, 16 Dec 2026 16:48:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXDD9lXE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495B71F01562;
+	Wed, 16 Dec 2026 16:48:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439702;
-	bh=DST7f6pUu4CZlda+1dBlSSiDJjAOBKBOQTDee3GyzGc=;
+	s=korg; t=1797439704;
+	bh=i9G0wWMXB43zHhD/U+Cf+v2RMz5a8n+1M/0AQfYEblY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KBUf+z+D60tBqzzUlVB6A8WU2UwSXGAn388tZ6F4g9JrL1CLx9a+mcHnEbUYkarCU
-	 2/D60g+HdV+Km8htc75G7URbvZhVEBS5mWvj0XhaxYCZHRc93hMUYnAo1KFebRu9FH
-	 8CxEYesBcrXm5vLVoV2pq4zJpeXcQX6HroBtt89E=
+	b=TXDD9lXEHqHDf3bnsBGtK5wbKt6f3slVq+izmLZ0+AnLU/IR1JYNIPXNxLOWq9pzt
+	 v2k/q4hKiKUEmjLKJ04Qf7G0OY0o1XtMLF72KN1+ggn4rD7ub9nXM6uxF2thpssWPC
+	 poWA9eEhO7AtqLtTn69OC9v9JnTEHgw6NP/5tBfk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@kernel.org>,
-	Nilay Shroff <nilay@linux.ibm.com>,
+	Zhenwen Liang <zhenwenliang@google.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 790/986] nvme-multipath: delete the ANATT timer after draining ana_work
-Date: Wed, 16 Dec 2026 15:50:49 +0100
-Message-ID: <20261216145347.856406307@linuxfoundation.org>
+Subject: [PATCH 6.18 791/986] nvme-tcp: avoid overflow in the R2T length check
+Date: Wed, 16 Dec 2026 15:50:50 +0100
+Message-ID: <20261216145347.881056852@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,54 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit 083775310ce4fa21fa80f82b852f85de05f30329 upstream.
+commit 08be423d20e892e2606172cf69015d34ac170786 upstream.
 
-nvme_mpath_stop() deletes the ANATT timer before cancelling ana_work.
-An ana_work that is already past its controller state check can still
-read the ANA log and arm the timer after the timer was deleted. The
-controller is then freed with the timer armed, and nvme_anatt_timeout()
-dereferences the freed controller when it fires.
+nvme_tcp_handle_r2t() checks the R2T length with
 
-Cancel ana_work before deleting the timer so it cannot be armed again.
-Also delete the timer in nvme_mpath_uninit() after draining ana_work:
-commit 9b657c565984 ("nvme: stop asynchronous event work before ANA
-teardown") added the work drain there because ana_work has multiple
-producers and nvme_mpath_stop() is skipped once ana_log_buf is NULL.
-The timer needs the same treatment before the ANA resources are freed.
+	if (unlikely(req->data_sent + r2t_length > req->data_len))
 
-Fixes: 0d0b660f214d ("nvme: add ANA support")
+data_sent is a size_t, which is 32 bits wide on 32-bit architectures,
+and r2t_length comes from the controller. A large r2t_length can make
+the sum wrap around and pass the check. Compare against the remaining
+length instead; data_sent never exceeds data_len, so the subtraction
+cannot underflow.
+
+Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/multipath.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/nvme/host/tcp.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -1024,8 +1024,8 @@ void nvme_mpath_stop(struct nvme_ctrl *c
- {
- 	if (!nvme_ctrl_use_ana(ctrl))
- 		return;
--	timer_delete_sync(&ctrl->anatt_timer);
- 	cancel_work_sync(&ctrl->ana_work);
-+	timer_delete_sync(&ctrl->anatt_timer);
- }
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -843,7 +843,7 @@ static int nvme_tcp_handle_r2t(struct nv
+ 		return -EPROTO;
+ 	}
  
- #define SUBSYS_ATTR_RW(_name, _mode, _show, _store)  \
-@@ -1429,6 +1429,7 @@ void nvme_mpath_uninit(struct nvme_ctrl
- 	 * resources.
- 	 */
- 	cancel_work_sync(&ctrl->ana_work);
-+	timer_delete_sync(&ctrl->anatt_timer);
- 
- 	kvfree(ctrl->ana_log_buf);
- 	ctrl->ana_log_buf = NULL;
+-	if (unlikely(req->data_sent + r2t_length > req->data_len)) {
++	if (unlikely(r2t_length > req->data_len - req->data_sent)) {
+ 		dev_err(queue->ctrl->ctrl.device,
+ 			"req %d r2t len %u exceeded data len %u (%zu sent)\n",
+ 			rq->tag, r2t_length, req->data_len, req->data_sent);
 
 
