@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434864;
-	b=tyFI9sDj8pyYyQr/N9eOa6CeA20uOMOLbUMSH2Xfd00Fo4uRw/DtW7Gd4f8B7RqpDji/
-	 jDEViJC3lDbdrdAsP5kTVYvBTPQjA7Osen+gAy5ICAx70qjzH9WbLOsb972l040loYpFh
-	 xiq3+GvSpPeQGI3BQKW9YCJavodPRoxQ+W8v5vk0pWyzjIqB1X91yji1PUTtZkdsnUiEQ
-	 Xody7qCOdnvOhDjNufulr9VGb+1AdiCi18sZRi2b/Pca4HtqTyoAyVI4uITOHyPSQczZ9
-	 zAHCq+0yCXsgjHvHbOR73gT6WWVMuAZevBE11oOArBY0IdHFQ7zwe7stTH7lREtddgg==
+	t=1797434868;
+	b=TMhHl2WhvlocHqy7XOaNcbFhj2ijKjNIl+I9qSYhikjBO9d1Z1jC5YvqChgK3FZSn3+T
+	 WwrdbG4w+5WzR16jI607iBAaeCixA9lV/0NqUtirqgslEqCQs8rFLjoKvNlfAKCcSpzwr
+	 /AAXWG3JTONGGCr6CpHEm9l4JlrPYIoJjvldKh+AhFStdcxBHW11WSgb6BSYXvNp9PPBd
+	 mB5HQw8Q5ZvBq5fsTGavq1iiBGsAlU/3tb12o6oJ5CADtOvLXr5oR4FWz2hNBcESYbwV1
+	 G6FpoiZnrez8aZiFRTxACcH+BEZmj3OgIPXo48BIkUw9Xd9WgyXarad2SMEUBWcQd1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jPbr/6oj3qzjogCwi0EbPhdM4aVCA68UsBGPjluisT0=;
-	b=xbzggHswoCV1in3LWPglLJOVHyGG5evee8kfUs1MfSEIImhzT+aFRRVIlBO99vWz37Tm
-	 vNfEp/JTdz8UzyM8sTxAMVvcQ9+ybn3jytrwYIBwFqQIe+h+YXWV8e/mhcQ/RhaYWKd2v
-	 1M5Kf8Uoz0aglV+9MNhs+RgHqedr3HwmPtBPLL/7FF22JT9nmYOswUNTl4Dyi9w6kI81L
-	 Me82azoz0rSWFaZANwu6Zmmf/R8Z4UzpCsjpXtqr6o7KpiW6JymDEFqOSrLE5nXjLL6oO
-	 EvCCUJJv5eAPlB6GHhM8hbvmUonSQ2HItJeUf19I8kFcPHXdgwUVbR/Ubnil64ebn0g==
+	bh=ln6Ud0hoRP/jsyg9z3rzr7kFv+8fEmFvX3Kbozwzyyg=;
+	b=PGy98OXG8Phc5AXAES5kmnTPHCth32tR3uEVjk2pF3rUvgMe0j7WqoucBw1LbSaM8bdB
+	 h6CfMwrwtQ3dh+7lnFtLmjStvscozoCasxk8lEckhJ59lA8406eaQbAxhoVDlvMAOAVtj
+	 OaI886BARI0OGPSRKcVTzxpzimbxGN+2i+g+RDvFk+ngwgP1s/N9iQ8x/oKERPsGXDq8o
+	 xCIN/G57tpEdaCmmRyfpohAvZgUgSNGgHxVMD51xhIsjTkWqhP0M2gdAmjFWHOPgfXert
+	 le8XYAbu785vxMIqhbs9fm4RyDRP0CYTdJH2hAtcCo8GOBK+elHJbC7hZOSeVCxB+pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6sSJA2O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=svfLEP+2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE2D606A31D;
-	Wed, 16 Dec 2026 15:27:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFC2606A31D;
+	Wed, 16 Dec 2026 15:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6sSJA2O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D171F00936;
-	Wed, 16 Dec 2026 15:27:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=svfLEP+2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659C31F01562;
+	Wed, 16 Dec 2026 15:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434864;
-	bh=jPbr/6oj3qzjogCwi0EbPhdM4aVCA68UsBGPjluisT0=;
+	s=korg; t=1797434867;
+	bh=ln6Ud0hoRP/jsyg9z3rzr7kFv+8fEmFvX3Kbozwzyyg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A6sSJA2O2LEc+teIhBq90UPrH+BPBTRqUDZKMtKpxauzNVvws1Y9pOvUqh6TwMrrX
-	 hNnDHXmCxh/CneRLFhIdxmPwFAUqIYJSObLR/DWq5qNrJBKvAVbZeyEiX4FVxatSYT
-	 omSwxI/XzP7gXIxwjChq9pgpwlmfDoaQji04QQl0=
+	b=svfLEP+2hkUpmNDGgfCE8c+D/czWzciyNBgHLNb3U3JiLedjz1BZ0WHio0DWv6A4n
+	 tqa2MHCHzBmXWhsSADmPka7CIxd0LIA5PxW2SST1Yd4PKpio8KKkSYi+KSHF0KffaH
+	 KynTGr7ApRG0bWHsi3XD/i0MH+QDn+e2FtvMxwzs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Nguyen Le Duy <inguyen@fit.vut.cz>
-Subject: [PATCH 7.3 0458/1124] rust_binder: make work items of a deleted node a no-op
-Date: Wed, 16 Dec 2026 15:43:19 +0100
-Message-ID: <20261216145353.926914781@linuxfoundation.org>
+	Fernand Sieber <sieberf@amazon.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 7.3 0449/1124] sched/deadline: Clear stale rq->dl_server when core-sched replaces a pick
+Date: Wed, 16 Dec 2026 15:43:10 +0100
+Message-ID: <20261216145353.690168179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,137 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Le Duy <inguyen@fit.vut.cz>
+From: Fernand Sieber <sieberf@amazon.com>
 
-commit 5ebc1e7ee2e906e93bba17e74de264f92819e348 upstream.
+commit d2583cb031135d3e2f6eeec9049fc2066fd3655c upstream.
 
-When a node has no references left, do_work_locked() removes it from
-the owner's nodes tree. However, a Node work item may still be queued
-at that point. This happens when a strong zero2one increment is
-scheduled through a NodeWrapper while the Node is already queued, all
-references are dropped again, and the wrapper runs first and deletes
-the node.
+With core scheduling and the fair server, the forced-idle accounting
+warns from an idle core:
 
-When the stale work item runs later, do_work_locked() calls
-remove_node(self.ptr) again. If userspace has created a new node with
-the same ptr in the meantime, this removes the new node from the tree.
-The owner can then no longer look it up, so BR_RELEASE and BR_DECREFS
-are never sent for it, and the next BINDER_TYPE_BINDER with that ptr
-creates yet another node. Since update_node() looks nodes up by ptr,
-freeing a buffer that refers to the hidden node decrements the other
-one, and a later NodeRef::absorb() hits:
+  WARNING: kernel/sched/core_sched.c:263 at __sched_core_account_forceidle+0x1d6/0x1f0, CPU#0: swapper/0/0
 
-  rust_kernel: panicked at drivers/android/binder/node.rs:822:17:
-  assertion `left != right` failed
-    left: 0
-   right: 0
-  kernel BUG at rust/helpers/bug.c:7!
-  Call Trace:
-   NodeRef::absorb
-   Process::insert_or_update_handle
-   AllocationView::transfer_binder_object
-   Thread::copy_transaction_data
-   Transaction::new
-   Thread::transaction
+The core is in forced idle with no sibling running a task. The reason
+is a stale rq->dl_server causing the idle task to incorrectly be
+considered as carried by the deadline server. The idle task then wins
+over a runnable sibling task and the whole core is idle despite having
+runnable tasks.
 
-No race is needed, and with CONFIG_USER_NS=y an unprivileged user can
-trigger this with a binderfs mount in its own user namespace.
+The timeline below describes the issue:
 
-Fix this by tracking in NodeInner whether the node has been deleted,
-and making Node::do_work() and Node::cancel() only clear the delivery
-state of a deleted node. A node is only deleted once it has no
-references, so any BR_RELEASE and BR_DECREFS were already sent, and no
-new reference can be taken on it. NodeWrapper::do_work() does not need
-the check, since the node is never deleted while the wrapper is queued.
+  Setup. CPU0 and CPU1 are SMT siblings.
+  - CPU1 runs R, a SCHED_FIFO task with cookie X.
+  - CPU0 has C, a CFS task with no cookie, which has been starved.
+    So CPU0's fair server is due to step in.
 
-The delivery state is cleared by a new DeliveryState::node_done(), which
-also replaces the open-coded reset that Node::do_work() already had.
+  t0, CPU0 picks for the core.
+  - pick_task(rq0) goes through the deadline class, which picks the
+    fair server, which picks C. As a side effect it sets
+    rq0->dl_server = &rq0->fair_server.
+  - pick_task(rq1) picks R.
 
-Found with the Kani model checker. Tested with a reproducer on v7.4-rc3
-in QEMU, x86_64 only.
+  t1, ranking. C->dl_server is only set once C is switched in, so C
+  ranks as CFS. R (RT) beats C (CFS), so the core cookie becomes X.
 
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Cc: stable <stable@kernel.org>
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Nguyen Le Duy <inguyen@fit.vut.cz>
-Link: https://patch.msgid.link/20261124211809.3692554-1-inguyen@fit.vut.cz
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  t2, matching. CPU0's pick C has cookie 0, not X, so it is replaced.
+  There is no cookie-X task on CPU0, so the replacement is idle, and
+  CPU0 is forced idle.
+  - The code sets rq0->core_pick = idle and rq0->core_dl_server = NULL.
+  - The bug: it leaves rq0->dl_server pointing at CPU0's fair server,
+    even though idle didn't come through any server.
+
+  t3, CPU0 switches. CPU0 is the selecting CPU, so next = idle, and
+  put_prev_set_next_task() hands the stale rq0->dl_server to it. Now
+  idle->dl_server is CPU0's fair server.
+
+  t4, C leaves. Load balancing moves C to another core, so CPU0 has
+  nothing runnable. The stale link stays on idle.
+
+  t5, the next core-wide selection (when CPU1 reschedules, say on a
+  wakeup).
+  - CPU0's pick is idle, and the ranking sees idle->dl_server set, so
+    it ranks idle as a deadline task.
+  - idle now beats R, and the core cookie becomes idle's cookie, 0.
+  - CPU1's R has cookie X, not 0, so CPU1 is forced idle.
+
+  t6, result. The whole core is idle. R is runnable but can't run, and
+  nothing runs on either CPU. That's the WARN in
+  __sched_core_account_forceidle(): forced idle with no sibling running
+  a task. It lasts until CPU0 goes through a full schedule that resets
+  its server link.
+
+With this patch, step t2 also does rq0->dl_server = NULL. At t3 idle
+gets no server, and at t5 it ranks as plain idle, so R wins and keeps
+running on CPU1.
+
+Fixes: bd9bbc96e835 ("sched: Rework dl_server")
+Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261112161548.78189-2-sieberf@amazon.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/android/binder/node.rs |   28 +++++++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
+ kernel/sched/core.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/android/binder/node.rs
-+++ b/drivers/android/binder/node.rs
-@@ -124,6 +124,13 @@ impl DeliveryState {
-         self.has_pushed_wrapper = true;
-         self.has_strong_zero2one = true;
-     }
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6449,10 +6449,15 @@ restart:
+ 				p = sched_core_find(rq_i, cookie);
+ 			if (!p)
+ 				p = idle_sched_class.pick_task(rq_i, rf);
 +
-+    /// The `Node` was delivered or dropped, and the wrapper is not scheduled.
-+    fn node_done(&mut self) {
-+        self.has_pushed_node = false;
-+        self.has_weak_zero2one = false;
-+        self.has_strong_zero2one = false;
-+    }
- }
++			/*
++			 * Neither a core tree pick nor idle comes through a
++			 * DL server; drop the one the replaced pick left.
++			 */
++			rq_i->core_dl_server = rq_i->dl_server = NULL;
+ 		}
  
- struct CountState {
-@@ -178,6 +185,8 @@ struct NodeInner {
-     active_inc_refs: u8,
-     /// List of `NodeRefInfo` objects that reference this node.
-     refs: List<NodeRefInfo, { NodeRefInfo::LIST_NODE }>,
-+    /// Set when `do_work_locked` removes the node from the owner's `nodes` tree.
-+    is_deleted: bool,
- }
+ 		rq_i->core_pick = p;
+-		rq_i->core_dl_server = NULL;
  
- use kernel::bindings::rb_node_layout;
-@@ -238,6 +247,7 @@ impl Node {
-                     has_oneway_transaction: false,
-                     active_inc_refs: 0,
-                     refs: List::new(),
-+                    is_deleted: false,
-                 },
-             ),
-             debug_id: super::next_debug_id(),
-@@ -640,6 +650,7 @@ impl Node {
-         }
-         if no_active_inc_refs && !weak {
-             // Remove the node if there are no references to it.
-+            inner.is_deleted = true;
-             guard.remove_node(self.ptr);
-         }
-         drop(guard);
-@@ -731,9 +742,13 @@ impl DeliverToRead for Node {
-             return Ok(true);
-         }
- 
--        inner.delivery_state.has_pushed_node = false;
--        inner.delivery_state.has_weak_zero2one = false;
--        inner.delivery_state.has_strong_zero2one = false;
-+        inner.delivery_state.node_done();
-+
-+        if inner.is_deleted {
-+            // Nothing is pending for a deleted node, and userspace may already have reused its
-+            // address for a new node, so leave the tree alone.
-+            return Ok(true);
-+        }
- 
-         self.do_work_locked(writer, owner_inner)
-     }
-@@ -747,6 +762,13 @@ impl DeliverToRead for Node {
-             return;
-         }
- 
-+        let inner = self.inner.access_mut(&mut owner_inner);
-+        if inner.is_deleted {
-+            // A deleted node has nothing to deliver, so don't requeue it.
-+            inner.delivery_state.node_done();
-+            return;
-+        }
-+
-         // If BINDER_THREAD_EXIT is invoked on a thread with a pending node refcount update, we
-         // should move ourselves to ensure the refcount update is still delivered.
-         if let Some(node) = ListArc::try_from_arc_borrow(self.as_arc_borrow()) {
+ 		if (p == rq_i->idle) {
+ 			if (rq_i->nr_running) {
 
 
