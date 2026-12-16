@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438067;
-	b=spH44CidYXDmRD0yM4qNk1Fs7HemPHO3LYj9m+vNaB4S2vIU+ZxLKufWIMxci7kVN00S
-	 X2CsAQBQiTja+vbOKj5mu3I4lO/vrw7d0xkqsXaklTe9a30zfOv3fUPoEPn9sTCTIyJGv
-	 qq+qUr3GRFlyZtoGR8z6lzUBQxteXN2qutCv0hKtNhYZNZec0FeCjiYKZpTzrPWA2Nq73
-	 xFmDbZ1tTS8/unNPpwJIw3hlukyqyXSFB3h/EaKNfN462im1Z2n6KfDZ2BTMaWW7VGy6K
-	 8uAV9eMNXq/ctqQNC5xSMNyQ2Ec26Ll/m8ndUIEM2lGkvEsky8Sb+iCSIl4yul+bqxA==
+	t=1797438070;
+	b=5sYFaIYviE0MGOoiVGvAfVhqFOad8hpnJjAfBdobNaiqBtbjjvPTd2iJCgfXEV7V+3X4
+	 Lmx+eMx96XaKZ3Hjh4R4zViBKCn00nzQl5hJ1wdkIxLUuOBslg8KPjRl2uEuEX6a938UZ
+	 MWIvahwcB1TnzzT5iJhqY82h0hkq3qp/NnVOUQOIoFAIkiRffwEBxiFikWpTBeGb4GLy/
+	 8kPEhRTUPcu22nLK0hQEb/VMkxKrCqb9GqWwcjyxDdsA1Y1Sib1bkFjlK/J+N3CmaV/yY
+	 Kahsn1prgLADYRrBqMQknmCbBhfzf9Zu9RafG5i696Yg7Qn0R9TsqxjX5ACXdmMhNjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ijKuxE2gj/fqSMXW42OUgatMiqzeqfxUipOcmlGZLMg=;
-	b=vHLbMgUu2xaxTjui1VQ0BPt7E4FKwSEeeOmj5aroLX7PKpn9arwptyIXxvDTnbOw7uZA
-	 R3zZ7psyw39iM4fuGtkPh4plvRZ7zXVQKzOfnPIniGb29m8SzyeN+ANSn7B+zMsN+XZ62
-	 0tdWRF7/wWITjNKNNcTbRetkLzUk+xRb/pYlgGAm2OX3KcxewCArqt/QCvqv0F1dVQ+rA
-	 ATsu+KTo8fLRwtr+v0r2VKUy5ijSI3ywyfPaUzsHHjDvQKhg0aVoLAV7nL0FlIhxoQO0p
-	 b4LD84MeGjAiaIhn4raN59KVgMV4+uiTCBPFCq8IlzltB9uaBZ9okXCAoFFCbPkdySw==
+	bh=AP9M83BW6hY2Zz6qmMNFvfacn0rZswfXhyep4gLb3Vs=;
+	b=zqPsoIkVpfRWVQK5kNtcbLhQ7k6Z56dpfUeioal01+JudDI0r/GFCDq0rcx2xitvczdV
+	 SEW0Ev32Ok5qsyEapcknvcp4LhkbY4UwszUyAe78VYgGleLt6xH3o/EEzZaI7um1ZHsh2
+	 m2W/m75W0A1Eqf7Pa8mWfJw3daXT4/2k8FrmpQoNru+Qlw8gHCZqecMfySmFCdOVsrsOl
+	 FfZ6KbQmnUJEPrz605sdV4eBfaS/Go31Ed4o8VUKtNRJ1WmyDUSx9hAokKVrzjHkUXkdK
+	 HYHvjMNih9bt3HQ4iCHOj1b4g7DhUbu7aNZUHHqIQmrqNXCklvdG4zZVlGBzczejzZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wfSdOsL5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdMkf6zc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B59606A31D;
-	Wed, 16 Dec 2026 16:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E87606A31D;
+	Wed, 16 Dec 2026 16:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wfSdOsL5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56941F00936;
-	Wed, 16 Dec 2026 16:21:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdMkf6zc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59441F00936;
+	Wed, 16 Dec 2026 16:21:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438067;
-	bh=ijKuxE2gj/fqSMXW42OUgatMiqzeqfxUipOcmlGZLMg=;
+	s=korg; t=1797438070;
+	bh=AP9M83BW6hY2Zz6qmMNFvfacn0rZswfXhyep4gLb3Vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wfSdOsL55gl5bWduOHyGxzEkh0EEBRjSreCeqP1Hn+pjfxLwFDTgudKCT082aT6kr
-	 XYIV57l45q0Ie+pyC/IrQuD2s1LYjDMf0eyJrcIDDFCI4oNOUUw26zmdhST8qcUXS3
-	 cSIYlfIKc/LqHMjeKR3NKYg3GPfFhk3rPP0o5BaA=
+	b=BdMkf6zcmLE7ix8SPk5vPnbcCkwJD5RGcGK8JRVpLzo8TwI/vJ3EDV3Nlr70+GI9c
+	 Dr5YK6onU7ldeYW6JamLavMROpISH/5XwCYQXuuG8M1br14Tb43qXC3hl57HFLrHHe
+	 uoHVrsLAhRq6LoGmGF9Z+X5UDCaW2RZNR3bN063Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Muchun Song <muchun.song@linux.dev>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 210/986] bpf, sockmap: Keep the rest of the cork after a redirect
-Date: Wed, 16 Dec 2026 15:41:09 +0100
-Message-ID: <20261216145334.503902206@linuxfoundation.org>
+Subject: [PATCH 6.18 211/986] riscv: mm: Define PAGE_KERNEL_RO
+Date: Wed, 16 Dec 2026 15:41:10 +0100
+Message-ID: <20261216145334.524968685@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,53 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-[ Upstream commit 13c41b87e4a7f587cfec463c7b02bdbb543caa80 ]
+[ Upstream commit 551bdd6fcaba4ffc98fd95c4d969d4470eae580f ]
 
-After bpf_msg_apply_bytes() a verdict can apply to a part of the message.
-Then tcp_bpf_send_verdict() sends this part and goes to more_data, and the
-sk_msg prog runs on the rest. The SK_REDIRECT branch does not go there if
-the message is the cork. It removes the cork from the psock before it
-releases the socket lock. After the redirect it frees the cork together
-with the rest. Thus the rest is lost, and sendmsg() reports it as sent.
+Kernel mappings that generic code creates read-only are writable on
+riscv. With HugeTLB vmemmap optimization (selected by riscv and on by
+default with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON), the tail
+vmemmap pages of every optimized huge page are remapped to one shared
+page with PAGE_KERNEL_RO so that a stray write to a tail struct page
+faults. On riscv that remap keeps _PAGE_WRITE, so such a write silently
+changes the struct pages of every optimized huge page instead.
+early_memremap_ro() (EFI system and configuration tables), the
+firmware loader's vmap() of the loaded image, and acpi_os_ioremap() for
+EFI runtime code and NOMAP regions, which asks for a read-only mapping
+precisely to avoid a writable mapping of executable code, are affected
+the same way.
 
-If bytes remain after the redirect, put the cork back into the psock. Then
-the prog runs on the rest, as after SK_PASS. If the new verdict is SK_DROP
-or the push fails, sendmsg() now returns a smaller value or the error.
+riscv defines PAGE_KERNEL_READ but not PAGE_KERNEL_RO, so
+include/linux/pgtable.h falls back to "#define PAGE_KERNEL_RO
+PAGE_KERNEL". Define PAGE_KERNEL_RO as PAGE_KERNEL_READ. FIXMAP_PAGE_RO
+then follows from asm-generic/fixmap.h: early_memremap_ro() now passes
+0xe3 instead of 0xe7 to __early_ioremap().
 
-msg->cork_bytes keeps its value, thus the rest can stay in the cork. If the
-psock has a new cork after lock_sock(), the kernel still frees the rest. If
-the redirect of a cork fails, sendmsg() still returns success and frees it.
+Tested on QEMU virt (riscv64, defconfig with
+CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON and CONFIG_PTDUMP_DEBUGFS,
+booted with hugepages=8): before, every vmemmap entry in
+/sys/kernel/debug/kernel_page_tables has W set; after, the 28K of tail
+vmemmap of each huge page is mapped R without W.
 
-Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261102072112.4160195-15-alexei.starovoitov@gmail.com
+Fixes: a3c7d6b642e4 ("riscv: mm: hugetlb: Enable ARCH_WANT_HUGETLB_PAGE_OPTIMIZE_VMEMMAP")
+Assisted-by: LLM
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
+Link: https://patch.msgid.link/20261018023649.798595-1-nickolai@csail.mit.edu
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/riscv/include/asm/pgtable.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 296c7c41aebb0..21a26aa9ef504 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -541,6 +541,14 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
- 			if (!cork)
- 				*copied -= free;
- 		}
-+		/*
-+		 * The verdict was for tosend bytes. The rest goes back, unless
-+		 * another thread made a new cork while the lock was released.
-+		 */
-+		if (cork && msg->sg.size && !psock->cork) {
-+			psock->cork = msg;
-+			cork = false;
-+		}
- 		if (cork) {
- 			sk_msg_free(sk, msg);
- 			kfree(msg);
+diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
+index bbe1bbe5e8037..a500c47ec4a4d 100644
+--- a/arch/riscv/include/asm/pgtable.h
++++ b/arch/riscv/include/asm/pgtable.h
+@@ -203,6 +203,7 @@ extern struct pt_alloc_ops pt_ops __meminitdata;
+ 
+ #define PAGE_KERNEL		__pgprot(_PAGE_KERNEL)
+ #define PAGE_KERNEL_READ	__pgprot(_PAGE_KERNEL & ~_PAGE_WRITE)
++#define PAGE_KERNEL_RO		PAGE_KERNEL_READ
+ #define PAGE_KERNEL_EXEC	__pgprot(_PAGE_KERNEL | _PAGE_EXEC)
+ #define PAGE_KERNEL_READ_EXEC	__pgprot((_PAGE_KERNEL & ~_PAGE_WRITE) \
+ 					 | _PAGE_EXEC)
 -- 
 2.53.0
 
