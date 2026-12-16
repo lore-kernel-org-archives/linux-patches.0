@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435432;
-	b=wFq3Niq9PrnWY3EMN9+WiqSojPrX6csK2SIGwNIn8o6yGxx9MW+vL7l96cgt/OZrAVzV
-	 kS5wg9V6ZX5A2NBUqOIOsNbRF2oExJQ/OnXzn4Opifv5Vm9sdGuq0EWlssMt6ivqARGjD
-	 Q9Yoi2QVaMmp+gJl/3SLI6CTVT289bGi58iZXas9kms8s9ZIqW1hWARrIqWGqRBYFIAhw
-	 XRBBZv33RZLVje5ZmKE5S9NZx3zfWNjSGMRKv3R5sTUtsjpBCmJ+3+3v+qgccYq0xs5tm
-	 sHnEUZj6ofq2OXGLfpEY+bzaxNLinCsaLMj3q1GiiZxv5O3U92bEOeCf5YsnJmMlEcw==
+	t=1797435435;
+	b=VO5FV0BU3A6P00mEUD2YMXUpNjIVti2PSiLCa1nEkY+/O/qowHLs4/lNCpSeD58Nkg18
+	 EKZbJX7qe8UuOo1hDoymzybQH2PCp4q8rkPGm7xu4a+AYI1rzFrpPBytgRZaoQ6B/JAgb
+	 J1laaNfsUax7F2HelAZ67KxeOAN16hs8ha/SqlhbrubsiKq3wZUZ9AxAyc+XO23JDlLCT
+	 N4OAsikjXTTcZ3irzyKzYdtC1DvtvkF5SVtCvi/a9EQeuwX+Fp2YYnVY9+MlGJxvnI/F7
+	 lrNu4UrEwJqMrDnu6aDsvkxjfrSpcjJsJKWIkZTL28XsNd4MfBs+dE7v8fOc1U7yXow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rEraLIj+dXpw3yibwFm9cDPpkiLgs9JOo4Ps9pE1E2E=;
-	b=tmsbb3OhtURc9TcOlV2iaQ247jd72eZ48f9TcecSoPz12pXOnmyPiLYSEu5X7hIEeRz2
-	 AOJXWc/sWLhxFa8/mSCwbx3xIIIPgFSnGlvGF8elIsNepHsCAdSEXHRAMRoYg62W/QZhf
-	 dRn/uWYDKFAKhL++LGDyYUXiYQwWC67OdhqWdhgysrOUJk8ZF4S7685CMZ2ERzl4smfL1
-	 uxntP0OlRUU9NLZzOcJ6j/iD+NoEQ72Yg3v1YkTdeeYvykg32ss2Ci71v4rvsyU1NOfEr
-	 zJ4h5r3Hjj4ecfpXGTMZPWRzrBPFYQKqrz6iNZzEdUQhFjmBm+/C0k/UhmYzgyc7DCg==
+	bh=r57UQJSphJO+2Fyf15otHCZ70J9ygJPFVRiaPsE/25o=;
+	b=i48mZOBh+ElfPwvKqRIiDu9sx4EnqpDnu9MS/EHCVamih8i3mDwatV45HJnN3BQV1Y4v
+	 ZzABBgLBDZJ6J6er9YIGY7EqRj2XOP6E52xac+5X+LjjWU6qTCZUi7Y4bbggpuHU8fCW5
+	 I+YqBXbCAtY3OqKIVGBHZ32XweKQhf+OD4hjAhaBDpwzUedm/oIL7kMROouJytKpWXcat
+	 XNPUGpM5dzp2HKNIY8XCTZIkXAack1oG0DixOWqw4xBiHtusErpRkiWc1uwM1XmWchM9M
+	 gy03LUOAnEuP94P+sz5Z98MZD+sgwtI3ZYSLsmU+n16QnJi/rcgkQEN8xKZXVCCFavg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wv7qKQYw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cK42CrO7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A85606A33B;
-	Wed, 16 Dec 2026 15:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB6E606A337;
+	Wed, 16 Dec 2026 15:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wv7qKQYw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72F51F00936;
-	Wed, 16 Dec 2026 15:37:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cK42CrO7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749331F00936;
+	Wed, 16 Dec 2026 15:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435432;
-	bh=rEraLIj+dXpw3yibwFm9cDPpkiLgs9JOo4Ps9pE1E2E=;
+	s=korg; t=1797435435;
+	bh=r57UQJSphJO+2Fyf15otHCZ70J9ygJPFVRiaPsE/25o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wv7qKQYw2y1kGN1V72O7/wsnbY2Ishe6gyu1FKBTpXf5oRMb1nUgiZ3l5C+6zXvOz
-	 nDF6zbQiOtAAEcc9kM0W/Mf7Hg2Up0vUxPqMaxvXq4oW/gGmR08bKmiu+9D3iUzqo/
-	 j04Uka4WAtcbnl0PrqHPuqzB07dDj/O3CIz6dx9g=
+	b=cK42CrO78JyN1F91T5BzDblbO8PhHnm3G2dr/fVzS0jX6MJD6bGCmjrEgITvswIw5
+	 YHx1TJPsXOwgWOyYdB86bM2BAotuNtX0zE7pVakR2uxh4YkMwXcihuc/CkBIYd8LY3
+	 +daEVyhm6JbiqQymc1Oiipunjs3r83VVpijRWU1g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yige Jiang <yigejiang86@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>
-Subject: [PATCH 7.3 0660/1124] drm/exynos: hdmi: put bridge reference on probe failure
-Date: Wed, 16 Dec 2026 15:46:41 +0100
-Message-ID: <20261216145359.206748417@linuxfoundation.org>
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org,
+	Christian Gmeiner <cgmeiner@igalia.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>
+Subject: [PATCH 7.3 0661/1124] drm/etnaviv: Release context id on failure
+Date: Wed, 16 Dec 2026 15:46:42 +0100
+Message-ID: <20261216145359.232941641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,61 +72,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yige Jiang <yigejiang86@gmail.com>
+From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-commit 766c402ebe98abf355319ee2fbbaf205f8be5814 upstream.
+commit f6764fb95e197944bdacfdc718a43d7fd6529ee0 upstream.
 
-hdmi_resources_init() ends with hdmi_bridge_init(), which takes a
-reference on the next bridge with of_drm_find_and_get_bridge(). That
-reference is only dropped in hdmi_remove(). When hdmi_probe() fails
-after hdmi_resources_init(), including the -EPROBE_DEFER returns for
-the DDC adapter, the PHY and the syscon lookups, the reference is
-leaked, once per failed probe attempt.
+Cleanup on the etnaviv_open() failure path is incomplete in that the
+context id is left allocated. Fix it by adding proper onion unwind.
 
-The sashiko AI review bot pointed this out on dri-devel on 2026-07-16,
-in its review of an unrelated exynos_hdmi patch.
+Failure mode is that when more than ETNAVIV_PTA_ENTRIES files are opened,
+subsequent open attempts leak kernel memory via dangling XArray entries.
 
-Drop the reference at the end of the probe error path and route the two
-early returns after hdmi_resources_init() through it. drm_bridge_put()
-ignores NULL, which covers boards without a bridge on port 1.
-
-Fixes: 2db0d298f22d ("drm/exynos: hdmi: convert to of_drm_find_and_get_bridge()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260716132919.A3EA81F000E9@smtp.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Link: https://patch.msgid.link/rc-b1-20261110-vc-19-b220c856ecbb@gmail.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Fixes: d306788b6e1b ("drm/etnaviv: allocate unique ID per drm_file")
+Cc: Lucas Stach <l.stach@pengutronix.de>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>
+Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
+Cc: etnaviv@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.3+
+Reviewed-by: Christian Gmeiner <cgmeiner@igalia.com>
+Signed-off-by: Tvrtko Ursulin <tursulin@ursulin.net>
+Link: https://lore.kernel.org/r/20261203143607.7351-1-tvrtko.ursulin@igalia.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/exynos/exynos_hdmi.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/etnaviv/etnaviv_drv.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/exynos/exynos_hdmi.c
-+++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
-@@ -1998,12 +1998,12 @@ static int hdmi_probe(struct platform_de
- 	hdata->regs = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(hdata->regs)) {
- 		ret = PTR_ERR(hdata->regs);
--		return ret;
-+		goto err_bridge;
+--- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
+@@ -79,7 +79,7 @@ static int etnaviv_open(struct drm_devic
+ 					      priv->cmdbuf_suballoc);
+ 	if (!ctx->mmu) {
+ 		ret = -ENOMEM;
+-		goto out_free;
++		goto out_id;
  	}
  
- 	ret = hdmi_get_ddc_adapter(hdata);
- 	if (ret)
--		return ret;
-+		goto err_bridge;
+ 	for (i = 0; i < ETNA_MAX_PIPES; i++) {
+@@ -98,6 +98,8 @@ static int etnaviv_open(struct drm_devic
  
- 	ret = hdmi_get_phy_io(hdata);
- 	if (ret)
-@@ -2080,6 +2080,8 @@ err_hdmiphy:
- 		iounmap(hdata->regs_hdmiphy);
- err_ddc:
- 	i2c_put_adapter(hdata->ddc_adpt);
-+err_bridge:
-+	drm_bridge_put(hdata->bridge);
+ 	return 0;
  
++out_id:
++	xa_erase(&priv->active_contexts, ctx->id);
+ out_free:
+ 	kfree(ctx);
  	return ret;
- }
 
 
