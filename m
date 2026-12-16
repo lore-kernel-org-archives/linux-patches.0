@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434664;
-	b=ezMnrBG9Vpn6INfTmuWTvieU/OE8WgLH9ZSZP5TaWZJhAqZKWxVVg67o4tiHyY2TKkmy
-	 hJfTZAFJCeprFVAIJ/OAaMsLBn21QUyzHt990FAKEvmqPlXTiw+0ZWsrlfpKi9D4ap4TQ
-	 VcuzfzzQWuBPEBz5C6xEzlJfQsFjDlxtFqfmM4ey4H1dsBZ1y/RiJIkkkYjsAPdjaPowm
-	 x/BHioDyY8XHFmJ3ErrCTOBQZKDv4jT2DTxJvZtf82xw2q4/XIaM/V/2ZWOlchjsnziQn
-	 6b1wOiqSH16kYLCBAOKSetLE8RY0OITIHJIrj06cileXbcY1r1tRMfYkyrJCHQb3ncw==
+	t=1797434668;
+	b=B1Fn88UyBNvZifDJPZShLso3bYvVrqqe5pvYMwSJ4mQwyP7burN6QJIt5nbDTRPUMeTx
+	 bPjY2L6QFn8lfBXHDxv3pLRo09lUn6lGCarVxT5SaFM/+9irt3d1FDTalYTmbyBr+YNxj
+	 EXh95mruN3K0PQHJxkRlbJfyzolAYcxWcUNN2oUa58zpj8EQWg7zGDtKmrqple2LmP6nD
+	 1ljgj8MB7KBEV0eo/sOv1XMF0Bdkc/phref/B6lh8s+IBnHu2A1xK3l+VkC9O9JH8a4N0
+	 E5oGtLJMP+4Z7P83x7dmYZTnr5aVoHa3TudQFUfas08sGG/Gie1pCkdZ1uqosNKKQwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s43k49heFnS/Gl6ezXgMEJvCBWiksVKo+a44KlS5wYc=;
-	b=RhTZCWtOQQLOkCgZ8hs2Sy2WbZipj7prwvY14rB+cELUL85d167wOjcQyLw1TfaJI3Uh
-	 H2vkLJo76aAUlDyzqfZgMmQR6ofTZbynkFsd8iYU9hOQjFaWQG7ak4V+t9pe3R5QpJhBr
-	 J9l/C9cHIHvs9Rk3CiI2/fSiweu8s+k8+bEvAFlLqUVllUwZ6S/G1V5riHC+SG33nXIJ6
-	 sdF+uosfE7MQ4Fc33uBF8WgWjHQ20sr++G5hqn7/75Jsgp5K9QgNLIIDskJPXoVaAOiZo
-	 ovkr8rceP0YswK6RxnIAOzMrTCDOyj1h8A3qd1LOyW2mTvGH5gI/pdRsCJAAf8mdwnw==
+	bh=vXNJh8FMLz6N86s6YhQHIZy+qSluT3RhaO+AG49FPWI=;
+	b=tWIM5C9eN0L7kjEOywsZbXbeOeeId9XHzJtm5LOLAabn6BOR0SvcAn6iXNgEff2k8D7H
+	 8LsowlqUbaumC7tp1cb3tmu1OqW6uxsJj2Ojy96AW7L+aYXnLMHrqtdxNqfmH0NZzlxSU
+	 W+vOO4wgGklLaGDOpXiciDLntX9jlW0lkquMxf4j+JQ4c8jejaBIBpDISba5Z37sZZ1Ke
+	 cpbc2tcUXYnSw+fnCFrldBEhncPpx0dqS5GcJqId9soLsQNHl9PkPrKh56fT7u3ekNse4
+	 fB+94/bZkAX2c53BPlUEfHYyvVy2iTDz1vboEygQZSVVT+X/f+ukHvpzzfXFyC0EUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLMtmPR3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUu6Dzbh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F4E606A338;
-	Wed, 16 Dec 2026 15:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253B4606A33A;
+	Wed, 16 Dec 2026 15:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jLMtmPR3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34E641F00936;
-	Wed, 16 Dec 2026 15:24:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUu6Dzbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39571F00936;
+	Wed, 16 Dec 2026 15:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434664;
-	bh=s43k49heFnS/Gl6ezXgMEJvCBWiksVKo+a44KlS5wYc=;
+	s=korg; t=1797434667;
+	bh=vXNJh8FMLz6N86s6YhQHIZy+qSluT3RhaO+AG49FPWI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jLMtmPR3fGqR15mJLngY0E0XSqqBhNPe1RLHQUf3DNi9dlcEB5dHIrJmRvHFMGjtX
-	 5Yx9q7ZBNC85bhc12lIoB8KEHnaYRlNgucDOPZEdbTrV7YUItA8JufXsiJ10WRZHaH
-	 trDZ6iAGIgeGnMZQa8Ol+gQeP8ilhsYTFuSWWanw=
+	b=sUu6Dzbh8wgEvJ1rLmBRNxne2P1d/guau5VQD1zS/B4AMIX2zL5jSd+PIfdoU+oGV
+	 mljHDYQU8hplQtcdByJIRmFZ87DOP1WUEvqONwEYiXgOyQ9C/ClL87m+/TKyOfp/SZ
+	 kIEwrKO9r6mkBdSLmZ4wt3y3KNpK91aDfMOAtvGM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com,
 	Jan Kara <jack@suse.cz>,
-	Farhad Alemi <farhad.alemi@berkeley.edu>,
-	shuo chen <1289151713@qq.com>,
+	ThangNN99 <ngocthang2710.1999@gmail.com>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 7.3 0426/1124] ext4: fix WARNING in ext4_journalled_invalidate_folio
-Date: Wed, 16 Dec 2026 15:42:47 +0100
-Message-ID: <20261216145353.079559147@linuxfoundation.org>
+Subject: [PATCH 7.3 0409/1124] ext4: avoid buffer/folio lock inversion in __ext4_get_inode_loc()
+Date: Wed, 16 Dec 2026 15:42:30 +0100
+Message-ID: <20261216145352.632109936@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,46 +70,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: shuo chen <1289151713@qq.com>
+From: ThangNN99 <ngocthang2710.1999@gmail.com>
 
-commit 263f338d312a7a57ce50591142e743e5782c628f upstream.
+commit bb94c7a5d31b9a5ea2237ef53d050ddd29e2cf74 upstream.
 
-Call the ext4_wait_for_tail_page_commit() helper before
-ext4_truncate_failed_write() from ext4_journalled_write_end(),
-which avoids invalidating the folio while it is being committed.
+__ext4_get_inode_loc() looks up the inode bitmap bh while holding the
+lock on the inode table bh:
 
-Closes: https://lore.kernel.org/linux-ext4/CA+0ovCgxFN3TLpdS_O_Z48sARuQ-WR-JLDCqQWEmd9ELtkzddA@mail.gmail.com/T/
-Suggested-by: Jan Kara <jack@suse.cz>
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Signed-off-by: shuo chen <1289151713@qq.com>
+  __ext4_get_inode_loc()
+    lock_buffer(itable block)
+    sb_getblk(inode bitmap block)
+      __find_get_block_nonatomic()
+        folio_lock(bdev folio for bitmap block)
+
+whereas block_read_full_folio() (e.g. userspace reading the bdev inode
+directly) takes the same two locks in the opposite order:
+
+  block_read_full_folio()
+    folio_lock(some folio)
+      lock_buffer(bh in folio)
+
+With blocksize == foliosize this can't overlap, but once foliosize >
+blocksize the inode table block can land in the same folio as the
+inode bitmap block, and the two orders deadlock on each other's lock.
+Use the non-blocking cache lookup for the bitmap probe instead; a miss
+already falls back to make_io exactly as before.
+
+Only ext4_reserve_inode_write() reaches this probe with a real inode
+(ext4_iget() passes NULL, which skips it), and it normally runs right
+after the read that loaded that same inode, so the itable buffer is
+still warm and the early "already uptodate" return skips the probe.
+The window needs the folio reclaimed between load and writeback, which
+is why this is rare and why syzbot's bisection could not pin it down.
+
+Reproduction status: root-caused from source and confirmed against
+both syzbot stacks (inode.c:__ext4_get_inode_loc vs.
+buffer.c:block_read_full_folio); the lock_buffer()/reserve_inode_write
+path was exercised live (orphan cleanup on mount) to confirm reachability
+and to confirm this patch introduces no regression there. The deadlock
+itself was not reproduced locally -- doing so needs the itable buffer
+genuinely reclaimed between inode load and writeback, which a small
+single-shot QEMU test doesn't naturally produce.
+
+Reported-by: syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=03afbb29537f0336b7ad
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_87F5A404ED65B0B1349C60E830C485716705@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: ThangNN99 <ngocthang2710.1999@gmail.com>
+Link: https://patch.msgid.link/20260907155017.75543-1-ngocthang2710.1999@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    2 ++
- 1 file changed, 2 insertions(+)
+ fs/ext4/inode.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 --- a/fs/ext4/inode.c
 +++ b/fs/ext4/inode.c
-@@ -56,6 +56,7 @@ static void ext4_journalled_zero_new_buf
- 					    struct inode *inode,
- 					    struct folio *folio,
- 					    unsigned from, unsigned to);
-+static void ext4_wait_for_tail_page_commit(struct inode *inode);
+@@ -4990,8 +4990,12 @@ static int __ext4_get_inode_loc(struct s
  
- static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
- 			      struct ext4_inode_info *ei)
-@@ -1610,6 +1611,7 @@ static int ext4_journalled_write_end(con
- 	if (!ret)
- 		ret = ret2;
- 	if (pos + len > inode->i_size && !verity) {
-+		ext4_wait_for_tail_page_commit(inode);
- 		ext4_truncate_failed_write(inode);
- 		/*
- 		 * If truncate failed early the inode might still be
+ 		start = inode_offset & ~(inodes_per_block - 1);
+ 
+-		/* Is the inode bitmap in cache? */
+-		bitmap_bh = sb_getblk(sb, ext4_inode_bitmap(sb, gdp));
++		/*
++		 * Is the inode bitmap in cache? Non-blocking lookup: bh above
++		 * is locked, and blocking here would folio_lock() against a
++		 * block_read_full_folio() that locks bh the other way round.
++		 */
++		bitmap_bh = sb_find_get_block(sb, ext4_inode_bitmap(sb, gdp));
+ 		if (unlikely(!bitmap_bh))
+ 			goto make_io;
+ 
 
 
