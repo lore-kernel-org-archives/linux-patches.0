@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433839;
-	b=H/7R7i+jdCtVDLpGRGUBFpxqNXIwVN8Xxv2e2gi/gEeGT9g6bSTi6n/Pbg7/6Lk1nZF1
-	 28/NmJQPF4ws6rStds6/ORI4I0W6nTpxdD8GGLkiyiX6GadP8P2utyPlZCXrMn9aWhmmk
-	 LpgbjyZl+khz+jbr0tszuuoKxl97dzqGyEHzEmoxPiBr6v4wMWWAM2dT5GkeYL4SPRZ7p
-	 TYN3sh52xlPSnTspvZrA8p+uM6ndgw3v8wNEnfzubZUNRC9B/nQx3XBGypekiUOUsSR8H
-	 E5a2zf4IYd4ZDcgFP6aczMP+VVvJP71q+TpRqfGF4eIEJmi4dJbT5UazHWt3ko3bP5Q==
+	t=1797433842;
+	b=OUT4+Qh4GGFOQJxG9wa1tDjR0h9+1hseoeExgVcEJlG321oY6+ZADTxzJutUBB1Jj6Qp
+	 +UibqmFIUj8MejsRLcvkO+PHaL4ewX7uIfLXsLozAU7vVDY/N4SBtx/Zve+/ZBbNjrGeW
+	 iYyzq8sOFUOcMJjLMwxmyenj7IXPdnV9nNiKF3h1Thy4jflj7aTWiJAk1ruIWA/Kw0BJJ
+	 jTJXeqJ9d2xpftuiSmB2rrEzXczhZKjlAca5iZvhX6pdj2gxRUhYB6I8fyeOknW14HNEv
+	 7bsM6/CFqjSyhUpeNX0Bm+qDWM+52SqiHUhKC5eA8Ez5RMT0P8WKqXs8LQ7GdCAeeNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433842;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L/Li9JrY/b9iKJ/Attonbgn6F6ydZqgAHEtVH1rtgPg=;
-	b=SiQge/elYHlTXe1l5aGoYGBaw+pOlpa2Y6YKAwNHBTmzKcCGCIunA0BizxabGCjZo7f5
-	 7M3v2B6c2JF7mRPuhzdZhRAIxaxsjh8KlX8pjiD4UNC7KbZc8A1pgx6qX5Y1e/ASKAnup
-	 Wucy3aD9b6OGmVBaRZHKfJzlbXMWUHoYhk1HdqnYgP7/gF8nDYT5wHfndaXJBZHHtOfuA
-	 pqSm1ObmjbUprtM2jPiUfjciqplOYBy6lw4WhprxFx5Ef0yam9OOb5CeC8ZVSer9rXFT9
-	 uuDu35E2MhHJYQoAig9rBKh1yHsvzmGhmuGgSuWOZFP3fEaj7g5ssziGPD6XcuSjCIQ==
+	bh=qJjA8aQvmRFA9uBGLHo65JedOrXAHgCLtXhCw5GzBIw=;
+	b=1FViDTu9eovIAUwQxyUmDN0XQOe4qF62IiFTS1O1kwKQxYT5dXKNqsexF5O7ZbQZzWfJ
+	 I+JFXXTcHCMPif5n0ErCb5Yta0O7AVWoXDYqoAFFk6VEEdDJXMus1IBqnll1idozlx5g1
+	 WNv/LT2MIYWYRfKVnfnSYG++s7RFNejr6Bg+Ci/bDkVLlRUuf4qc5X7/FRe7jmPwvWU+N
+	 mSK1fObaDr14y3LN0JoEm5hmNIYmrfW/bNOHlglSX6Zi7CfGQ6BIMJGmAV6skYaS1vlWK
+	 DUBX99mvhJ+44bloLadPR6V+1cBHtJ2T0hjKpjtW2I0bmyEvdXQR8Eux5GjhlV4JMPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1vOUPxEI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OOhsKO+m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 600B0606A320;
-	Wed, 16 Dec 2026 15:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4421B606A31D;
+	Wed, 16 Dec 2026 15:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1vOUPxEI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A8A1F00936;
-	Wed, 16 Dec 2026 15:10:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OOhsKO+m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901841F00936;
+	Wed, 16 Dec 2026 15:10:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433839;
-	bh=L/Li9JrY/b9iKJ/Attonbgn6F6ydZqgAHEtVH1rtgPg=;
+	s=korg; t=1797433842;
+	bh=qJjA8aQvmRFA9uBGLHo65JedOrXAHgCLtXhCw5GzBIw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1vOUPxEIjyFkiUTbm0N5+mORJC0yBzbFR9XckfI0Vu7ERjeJFoVUdrNpc2E/u1wc7
-	 LUxeDCQXVGihcJ+SeaTLG/lc8QXBL1pf/U2KUZqZIKv2gsRrVBMY0H65tcD41KKrlG
-	 cGk5fgmGljlYsFYyyobqjFjI4bAz9dFVU4SiOw5o=
+	b=OOhsKO+m+4AqzADuQZ/GbGL5I2G5KrCP4jKw/Wpy3rRNTnrfFiGpVLZyuUU78QkN9
+	 GJ8didGLM2Hk49ZqYSj7hGHG654VFuYj++gwf4INfz2FbTee8XFhthhYv0TP7Thehr
+	 EDJviAkm636lHPgp5HRMoJdpe//uqtP0vVCn/VvM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Alexey Charkov <alchark@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0339/1124] net/mlx5e: Hold sync_lock while resetting VXLAN ports
-Date: Wed, 16 Dec 2026 15:41:20 +0100
-Message-ID: <20261216145350.929652380@linuxfoundation.org>
+Subject: [PATCH 7.3 0340/1124] net: via-rhine: Stop the NIC on platform device shutdown
+Date: Wed, 16 Dec 2026 15:41:21 +0100
+Message-ID: <20261216145350.955276655@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,88 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Alexey Charkov <alchark@gmail.com>
 
-[ Upstream commit d61480a622be17e5aa981f7ef4e6a0230b1d9049 ]
+[ Upstream commit 3d10dc3ae1f7c85375fb25f5e32bde0adb75089e ]
 
-mlx5_vxlan_reset_to_default() walks vxlan->htable without sync_lock
-and calls mlx5_vxlan_del_port() for each user port. mlx5e_nic_disable()
-and mlx5e_uplink_rep_disable() call it after rtnl_unlock(), so the
-udp_tunnel_nic work can run mlx5e_vxlan_unset_port() at the same time.
-If that removes and frees the entry saved as the next one in
-hash_for_each_safe(), the walk then reads freed memory.
+Close a running interface on platform device shutdown, so that the chip
+stops its receive DMA before kexec hands its memory to the next kernel.
+Do it in the driver, as the platform (OF) variant lacks a .shutdown
+callback and nothing else stops it, unlike for PCI, where the core
+clears bus mastering ahead of kexec.
 
-Hold sync_lock over the whole walk, and add __mlx5_vxlan_del_port() for
-callers that already hold it.
+Keep incoming frames from landing in receive buffers the old kernel had
+allocated: on a WonderMedia WM8950 board, broadcast traffic alone
+corrupts the next kernel at random points as it decompresses and boots,
+hanging about a third of kexec attempts early on, e.g. with
+"unrecognized/unsupported processor variant".
 
-Fixes: c5eb51adf06b ("net/mlx5e: Fix VXLAN synchronization after function reload")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261113040323.2090829-1-lcy8047@gmail.com
+Fixes: 2d283862dc62 ("net: via-rhine: add OF bus binding")
+Signed-off-by: Alexey Charkov <alchark@gmail.com>
+Link: https://patch.msgid.link/20261113-vt8500-rhine-shutdown-v1-1-9448ea9548ec@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/lib/vxlan.c   | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ drivers/net/ethernet/via/via-rhine.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-index c2292cab4592d..b953bbc4925c5 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-@@ -121,25 +121,29 @@ int mlx5_vxlan_add_port(struct mlx5_vxlan *vxlan, u16 port)
- 	return 0;
+diff --git a/drivers/net/ethernet/via/via-rhine.c b/drivers/net/ethernet/via/via-rhine.c
+index e56ebbdd428d5..dbbbaf7f20ac9 100644
+--- a/drivers/net/ethernet/via/via-rhine.c
++++ b/drivers/net/ethernet/via/via-rhine.c
+@@ -2461,6 +2461,17 @@ static void rhine_remove_one_platform(struct platform_device *pdev)
+ 	free_netdev(dev);
  }
  
--int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+static int __mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
- {
- 	struct mlx5_vxlan_port *vxlanp;
--	int ret = 0;
- 
--	mutex_lock(&vxlan->sync_lock);
-+	lockdep_assert_held(&vxlan->sync_lock);
- 
- 	vxlanp = vxlan_lookup_port(vxlan, port);
--	if (WARN_ON(!vxlanp)) {
--		ret = -ENOENT;
--		goto out_unlock;
--	}
-+	if (WARN_ON(!vxlanp))
-+		return -ENOENT;
- 
- 	hash_del_rcu(&vxlanp->hlist);
- 	synchronize_rcu();
- 	mlx5_vxlan_core_del_port_cmd(vxlan->mdev, port);
- 	kfree(vxlanp);
-+	return 0;
++static void rhine_shutdown_platform(struct platform_device *pdev)
++{
++	struct net_device *dev = platform_get_drvdata(pdev);
++
++	rtnl_lock();
++	netif_device_detach(dev);
++	if (netif_running(dev))
++		dev_close(dev);
++	rtnl_unlock();
 +}
 +
-+int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+{
-+	int ret;
- 
--out_unlock:
-+	mutex_lock(&vxlan->sync_lock);
-+	ret = __mlx5_vxlan_del_port(vxlan, port);
- 	mutex_unlock(&vxlan->sync_lock);
- 	return ret;
- }
-@@ -185,12 +189,14 @@ void mlx5_vxlan_reset_to_default(struct mlx5_vxlan *vxlan)
- 	if (!mlx5_vxlan_allowed(vxlan))
- 		return;
- 
-+	mutex_lock(&vxlan->sync_lock);
- 	hash_for_each_safe(vxlan->htable, bkt, tmp, vxlanp, hlist) {
- 		/* Don't delete default UDP port added by the HW.
- 		 * Remove only user configured ports
- 		 */
- 		if (vxlanp->udp_port == IANA_VXLAN_UDP_PORT)
- 			continue;
--		mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
-+		__mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
- 	}
-+	mutex_unlock(&vxlan->sync_lock);
- }
+ static void rhine_shutdown_pci(struct pci_dev *pdev)
+ {
+ 	struct net_device *dev = pci_get_drvdata(pdev);
+@@ -2580,6 +2591,7 @@ static struct pci_driver rhine_driver_pci = {
+ static struct platform_driver rhine_driver_platform = {
+ 	.probe		= rhine_init_one_platform,
+ 	.remove		= rhine_remove_one_platform,
++	.shutdown	= rhine_shutdown_platform,
+ 	.driver = {
+ 		.name	= DRV_NAME,
+ 		.of_match_table	= rhine_of_tbl,
 -- 
 2.53.0
 
