@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439171;
-	b=kZGGYERlpzD6ZsuBuVqielK0L3jXxb1DUaoMU+h+9uqIASFmS90teTyC5//uDASMS5c3
-	 gHUhyVa3wKuR3UMG5flmD+3+2Ms5LWP1w8TDFd6a+z0+jm037y3qxKDCeLAI+f3lOZBDD
-	 r/myjXQHP30xBMpChLjDwEEzRAivXmXQ2xkdIO8nWgitVJbTZROo8qstx+JJSM1Do7+nh
-	 eejl+gs7RrJ5KGb5zrEs638E2vBDRe/NJuFT2sQPU5VfdqDuNt3IubYUyvnlDysScvc16
-	 cJdVFwFAUbDA1rcgDqWCidAG7uZjpOKBIyEAzcOi9JzRMp48+PHufw6wEt8fzM9JA+w==
+	t=1797439174;
+	b=fLwHXCE7agw003wzeiCtgvCD6+ZHXcK75yClICUKT8D8BDS2QhsoTfsjF8UeR8evjTcs
+	 iIZgx5aKww5jgh+5mq2BumnzJqFyP08h/92NMG264BbQxjeWc4m6SAyF/9Sg/RAcS7xop
+	 rOQoxCvfdUSdTESKBNJOEda9uvFHXDj6n2BgBxzh/cKFYCwzEf3JoiHGJn7IbCZB7FsBU
+	 QuH4jp/xxHrxa61/q6lMWXnwp8fJN7eo8nqbBcXWHupZ3tsBKQWc6gOqfacnu31/Puczw
+	 I2qH005MQhrn9uWhM8bLLC+fOroa2cyU9oHkfmbrkR/AN1Pi+SvYpEiTDSKsrO8MhDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KnxCtYTma2zfUmYHEYtPOFgJcxT71Q55a3KtmkIEaC8=;
-	b=pNczClHzcjlAopzGaODk3rVVXZj4Q6XPzrQkHqbEzm/FAh3EzL53Ip9BINGhI0EfVEvi
-	 PBoJTgUCPFkvfcOvgq0qcYLmyfz0ISqde4WhNtQ8+B3jwC4699mYvhnk5GJy4cyEP+Scm
-	 Q2jv+vdxHNbWtUX5CvZAAII3q7Yq6Ou8MCyhBWblOHQM1KMWwQ5F1DYf9Vyk7tzaI7rw6
-	 V8XwKWVE1cEMjiLtyL6Tw6CVcLteVVV+Z3ZXHaklNNuDGC8QfD/laufGy+mgqzQkaHuMo
-	 9wOEUsSKPduj18Pug1AkcGQGmehjGDD0hphI2IYiqTuCNNRGnf11xLdtT1mbCKHWWkA==
+	bh=pWJT0N6A9FzZPnNhRnB8y/javmFR0rIXDKfziOQ0kHc=;
+	b=j7L/icS69T/LSSZl1G6+xMpiKuEOUbJ086FQzUCNXWPmHAhka3kbKcWC2b9F/t3mQo+g
+	 tf5/+XrXfSHfz9O2mjpTq9nIOQU16be6CpVUDldRb3tM6MAvO+HQbybY1KD9G8Vkio+dG
+	 lHqHON/WrFASxUXjwjGpLKw1NJgX+BDLcBeSgL7tHEZBvQWO+Bwa7LMZWd/F9ulmhGRTm
+	 8qEbGO/VzTVbsOQ3pumdl6RW6mznjEYilgcGl5kq/3F5CmvCrkJZUWyCBplW1e2zrA6u7
+	 RmfBG5x/hToqb+AKcX9uCMgHh1xdLPttqifq5cKzm4Sys+16DJy3BrxyK7r+YVhW27Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HXFeB2jJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SkTUQ8E6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3446F606A31D;
-	Wed, 16 Dec 2026 16:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FF1606A31D;
+	Wed, 16 Dec 2026 16:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HXFeB2jJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6421F01562;
-	Wed, 16 Dec 2026 16:39:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SkTUQ8E6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CCB21F01562;
+	Wed, 16 Dec 2026 16:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439171;
-	bh=KnxCtYTma2zfUmYHEYtPOFgJcxT71Q55a3KtmkIEaC8=;
+	s=korg; t=1797439174;
+	bh=pWJT0N6A9FzZPnNhRnB8y/javmFR0rIXDKfziOQ0kHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HXFeB2jJ0bQluXzGcPFUf9CojV4UnPAXUX12h4FZhTf/sBsl1qN+EjfkuIDSdrUvo
-	 9FPOOiL9mm3QBXW3tm9np+ouqNTdwfplRtFVvFfXXfCNdQU6YbWN0ox+xIlIGxYJra
-	 F6F1lxxewmuvYKzvD8PA7F+Et6XbdpIFapDt3Af0=
+	b=SkTUQ8E65S2QlHUiW0Ha/y3N/LjPL5D+dt5AR/ivR4mYQlkbaFIvNy23shg70j0WE
+	 xlziJBicMpAN0y7KX0uULIoDEtZ0E57PfDIgHvw0xas9Auy58XNZQqFTlvpwjkJlGT
+	 /d1fg36hiSl4G7ZvNDMrllA+npS/YAm7nPpJKlWo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	syzbot+f093afc4e90b1908abdc@syzkaller.appspotmail.com,
 	stable <stable@kernel.org>,
-	Weibin Liu <liuwb@xiaopeng.com>,
-	Liu Chao <liuc63@xiaopeng.com>
-Subject: [PATCH 6.18 603/986] usb: gadget: uvc: reject zero interval in uvc_v4l2_s_parm()
-Date: Wed, 16 Dec 2026 15:47:42 +0100
-Message-ID: <20261216145343.358078506@linuxfoundation.org>
+	Anuj Bolewar <bolewara@gmail.com>
+Subject: [PATCH 6.18 604/986] usb: gadget: uvc: fix use-after-free in uvcg_extension_drop
+Date: Wed, 16 Dec 2026 15:47:43 +0100
+Message-ID: <20261216145343.382516091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,49 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Liu Chao <liuc63@xiaopeng.com>
+From: Anuj Bolewar <bolewara@gmail.com>
 
-commit 087ed08145e406535a6613aef5607ceef2ade518 upstream.
+commit 640c2b7b2d5f215d76a670048ab1dc174400097f upstream.
 
-v4l2_fraction_to_interval() returns 0 when the caller passes
-numerator == 0 with a non-zero denominator.  If this zero value is
-stored in video->interval, the isoc path in uvc_video_prep_requests()
-computes:
+uvcg_extension_drop() releases the configfs item reference with
+config_item_put() and then removes the extension unit from the list and
+frees its dynamic descriptor fields. When the put is the last reference,
+config_item_cleanup() runs uvcg_extension_release(), which kfree()s the
+struct uvcg_extension, so the subsequent list_del() and kfree() calls
+dereference freed memory.
 
-    nreq = DIV_ROUND_UP(video->interval, interval_duration);  /* 0 */
-    req_size = DIV_ROUND_UP(video->imagesize + header_size, nreq);
+The configfs mkdir error path calls drop_item() on an item whose only
+reference is the one held by the configfs hierarchy, so the put inside
+drop_item() frees the unit synchronously and list_del() reads freed
+memory (KASAN: slab-use-after-free Read in uvcg_extension_drop).
 
-The second DIV_ROUND_UP divides by zero, crashing the kernel.
+Do all the list and field cleanup while the item is still alive, and
+release the reference as the last step.
 
-Any local process that can open the UVC gadget's /dev/videoN and issue
-VIDIOC_S_PARM with timeperframe.numerator = 0 followed by
-VIDIOC_STREAMON triggers this immediately.
-
-Reject a zero interval in uvc_v4l2_s_parm() before it is stored.
-
+Reported-by: syzbot+f093afc4e90b1908abdc@syzkaller.appspotmail.com
 Cc: stable <stable@kernel.org>
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Link: https://patch.msgid.link/20260917103122.3045458-1-liuc63@xiaopeng.com
+Closes: https://syzkaller.appspot.com/bug?extid=f093afc4e90b1908abdc
+Fixes: 0525210c9840 ("usb: gadget: uvc: Allow definition of XUs in configfs")
+Assisted-by: deepseek:v4-pro
+Signed-off-by: Anuj Bolewar <bolewara@gmail.com>
+Link: https://patch.msgid.link/20260804-uvc-extension-drop-uaf-v1-1-4a5db42150af@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/uvc_v4l2.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/gadget/function/uvc_configfs.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/function/uvc_v4l2.c
-+++ b/drivers/usb/gadget/function/uvc_v4l2.c
-@@ -368,6 +368,11 @@ static int uvc_v4l2_s_parm(struct file *
- 	video->interval = v4l2_fraction_to_interval(timeperframe.numerator,
- 						    timeperframe.denominator);
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -1255,11 +1255,12 @@ static void uvcg_extension_drop(struct c
  
-+	if (!video->interval) {
-+		uvcg_dbg(&uvc->func, "Invalid zero interval, rejecting\n");
-+		return -EINVAL;
-+	}
+ 	mutex_lock(&opts->lock);
+ 
+-	config_item_put(item);
+ 	list_del(&xu->list);
+ 	kfree(xu->desc.baSourceID);
+ 	kfree(xu->desc.bmControls);
+ 
++	config_item_put(item);
 +
- 	uvcg_dbg(&uvc->func, "Setting frame interval to %u/%u (%u)\n",
- 		 timeperframe.numerator, timeperframe.denominator,
- 		 video->interval);
+ 	mutex_unlock(&opts->lock);
+ }
+ 
 
 
