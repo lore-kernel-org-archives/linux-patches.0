@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443912;
-	b=jOJwmORsqe3t8bS/QCLJYaL1PT+LoM3jLRUT0n5Ps7Ha1C4dtjNxroudK/6MfTUafJ3A
-	 ICUjdvjFzizfCN0wJQ2sSJkA5vmIhhUmHC48dW7i332K3jDPDsMciQDEZzm7pSl/K/mUU
-	 fb6BuWy1YyX0BJU0x+InRSc6Vg201lQ2Vn5XRtAGqaeVVePE2HFfrv/HD8s8Xc7Eh1x10
-	 OMorOtLNsat30KES9nDhPhR8wW2cKpaRAmuhOov5vYl01hXbPOL4cuKjzi74YoIweyMN2
-	 IRwOq4TTEmUKyI0Vaq8KgjDOEVfT7smB4KM7K3qajsQXzB0HitSSxf5u21MDV98xwxg==
+	t=1797443915;
+	b=dSDq2LOg/C8fF3trsva0EGABp4d8PU52KzblWabrxfokVSHh1wlLoRTfTK2R0hDqTTRz
+	 6kh+SimiKAkGMxwLhXB82UxM2OffCTdEhJmMuVfOnpVwo2r3+GWZyBd2qmWMTGLALhhdK
+	 8O3XBYlKLWozd6biW4g5vsS6IgSZepJSluyHJz/qbVWKLS/QmJ02TBBmbjayJWIlT6JYB
+	 4SIv5M6Z7lTgU9tdz1c9bNCQBd5GBAYgrkO3dRCxw10Cg1esRygITe6f5AkgUkdAoupYT
+	 vpOpesFQfrl9H2BOv6bo9TitAX7vw10LK4HAjg7mewRCRKmVdIfKlhUn1Gq2KcMFbtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tSZRtZB316m2nZMSrMLbHr38cIHKl9NC/XGU4Nrg5Yg=;
-	b=D7qtFIubyOS6k0Ya2suGiQS9hLIV2AC32M2qV94dumLTTWO26XW85waix9e2PrSR7qGr
-	 4fGThOl+3EbxPKRcK65NzoiEFb51+zKC3bEb74hM9G59Nt8Oj0JFXoNk3ysjpijF4SVeE
-	 qUnVWrJq+Dqn+L6xw0gW31BMwVaJ/jXAs2mfP6vH2NK5iQC3eoT++Zmy2d0HIyAxsxxbE
-	 Kop77XICJ80cG6zPHfRbEiBhePaaCttozW4i3Y8pfXmP68sAytj5MqHvRfPyohHKD5F5e
-	 kYCaXm39U2PQU3mqa35CwHl6N/dm9icnBvMGXiCjrq0xkn7Txoho9coimu+OlUz8J7g==
+	bh=5vk3PiuscDU4iuSszeD+wE+wDkjBY3iQTG1DcJP+5zw=;
+	b=VZlcOnZy4FcZTJdrbbtARHoY1Y3Qh3BS7h+6Xel14eSNeKnQZ1gRC0CtJcINLz3O3ZBp
+	 SMFW15dH/uuYfMuPGIvYEGrK+U0Pu0nIlYBcSCWVngQZ8iRUNPIODbIhat2AOGTZ/TmsQ
+	 o/eUV7Z/sQsHsWtMLRmur442ga5n+Q7SX35Zsd7W+TFFfBsI5NG1WYsjTtE50rMwwDpv+
+	 2O5puIbTjLjHLGVn4JM1W6bd9YfOTyUND/RAWu9efoPTjiyCYLR2l4YIHrzmdNQmIwfJd
+	 xg+htyj7C7dEFQ/L1eRmMlOt6tTvfwrgo5D2RfGrHTmAJUPfZVyr00GX4SrUS/EP6PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RUDYV/xW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oENMpKdg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA29A606A33B;
-	Wed, 16 Dec 2026 17:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF48E606A332;
+	Wed, 16 Dec 2026 17:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RUDYV/xW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5361F00936;
-	Wed, 16 Dec 2026 17:58:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oENMpKdg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C7D1F01565;
+	Wed, 16 Dec 2026 17:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443912;
-	bh=tSZRtZB316m2nZMSrMLbHr38cIHKl9NC/XGU4Nrg5Yg=;
+	s=korg; t=1797443915;
+	bh=5vk3PiuscDU4iuSszeD+wE+wDkjBY3iQTG1DcJP+5zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RUDYV/xWBt1hSO5qdcX8htnnveO/teTwzaykNiAY/wc7FOyQV3UigkWx67cQ9Y0tj
-	 ZYVmjWQr2Mb709iVOSb9yShhyf2lLmuyIqtEFuTWVYYDvc1kMot7VsTC8XyAsG8RXW
-	 zgtjX7u4bFJeQTWXANfmxt52B595yurYjLTNJA3o=
+	b=oENMpKdgnVV2HBsD1HbGcIkpJEu25b2I/Sv2VczjZIH+03PwbCBVR2OkKNgvT9vE6
+	 NuiTlFW92vJIfe86ctZ7gZa6Oh2DJVgUfjsBQkB3zy+dyi7J04EKtIMjc+s9BF9PgK
+	 MJKordFuHD3IU7hWn6s9HyyqxaWNQ/Cl3udHdEx0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Keisuke Tsukuda <tkdkei@outlook.jp>,
-	Wei Fang <wei.fang@nxp.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 528/631] net: fec: fix TSO DMA mapping failure handling
-Date: Wed, 16 Dec 2026 15:51:44 +0100
-Message-ID: <20261216145308.239997655@linuxfoundation.org>
+	Zhenwen Liang <zhenwenliang@google.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.6 555/631] KEYS: encrypted: Wait for RCU callbacks before module unload
+Date: Wed, 16 Dec 2026 15:52:11 +0100
+Message-ID: <20261216145308.950418645@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,121 +67,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit ca35739fb53ea494c12e82a5fada934b4cec1fc8 upstream.
+commit 745776f37a149cbded01f22b0416d8e63e42302f upstream.
 
-The TSO descriptor helpers free the skb and return NETDEV_TX_OK when
-dma_map_single() fails. As this is zero, fec_enet_txq_submit_tso()
-continues after the failure. A failed data mapping then reaches
-tso_build_data() with the freed skb, causing a use-after-free.
+encrypted_update() frees the old payload with call_rcu(), and the
+callback, encrypted_rcu_free(), is part of encrypted-keys.ko.
+cleanup_encrypted() only calls unregister_key_type(), which does not
+wait for callbacks that are already queued. If the module is removed
+shortly after a KEYCTL_UPDATE, the RCU core later calls
+encrypted_rcu_free() in freed module memory.
 
-Return -ENOMEM from the helpers without freeing the skb. The caller
-can unmap staged descriptors, free the skb once, and return
-NETDEV_TX_OK after consuming the failed packet.
+No new callback can be queued once unregister_key_type() has returned:
+key_create_or_update() holds key_types_sem across __key_update(),
+key_update() checks key->type->update with key->sem held, and the
+garbage collector switches every remaining key of the type to
+key_type_dead under key->sem before unregister_key_type() returns. An
+rcu_barrier() at that point therefore waits for all pending
+encrypted_rcu_free() callbacks, as Documentation/RCU/rcubarrier.rst
+describes for modules that use call_rcu().
 
-That cleanup must retain BD_ENET_TX_WRAP at the end of the ring.
-It must also avoid touching descriptors already owned by the MAC:
-the helpers currently set READY as each descriptor is built, so a
-prior transmission can advance into a partly mapped TSO packet before
-a later mapping fails. Leave the first descriptor unready until all
-mappings succeed, then publish it after dma_wmb().
+Tested in QEMU (x86_64, TCG) on mainline (7.4-rc4+) with KASAN,
+ENCRYPTED_KEYS=m and CONFIG_RCU_LAZY=y, so that callbacks are deferred:
+add an encrypted key, update it 20 times, then call delete_module()
+right away. Without this patch, the rcuop kthread hit int3 at
+encrypted_rcu_free+0x1 in the freed module text in 5 of 5 runs. With
+it, 5 of 5 runs were clean, and the unload took about 30 ms longer.
 
-The error cleanup in fec_enet_txq_submit_tso() came from commit
-61dc1fd9205b ("net: fec: implement TSO descriptor cleanup").
-Backports to older trees need that cleanup or an equivalent.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-The mismatch was found by inspecting the TSO error path. On an i.MX6Q
-board, test-only 7.4.0-rc2 RAM kernels injected a failure before
-the first data DMA mapping using an unregistered netdev and fake TX
-ring. The unfixed full caller produced a KASAN use-after-free in
-tso_build_data(). With this change, a ring-end test kept the first
-descriptor unready, retained WRAP, and freed the skb once without a
-KASAN report. The probes performed no real DMA map or transmission.
-The hardware race and header mapping failure were not reproduced.
-Network selftests were not run.
-The updated FEC object built under ARM allyesconfig and allmodconfig
-with W=1 using GCC 13.3.
-
-Fixes: 06a4df5863f7 ("net: fec: fix improper use of NETDEV_TX_BUSY")
+Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Link: https://lore.kernel.org/all/20261126023538.4160950-1-zhenwenliang@google.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Reviewed-by: Wei Fang <wei.fang@nxp.com>
-Link: https://patch.msgid.link/20261128120520.20974-1-tkdkei@outlook.jp
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261126200103.2806716-1-zhenwenliang@google.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/freescale/fec_main.c |   21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ security/keys/encrypted-keys/encrypted.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/ethernet/freescale/fec_main.c
-+++ b/drivers/net/ethernet/freescale/fec_main.c
-@@ -733,10 +733,9 @@ fec_enet_txq_put_data_tso(struct fec_ene
- 
- 	addr = dma_map_single(&fep->pdev->dev, data, size, DMA_TO_DEVICE);
- 	if (dma_mapping_error(&fep->pdev->dev, addr)) {
--		dev_kfree_skb_any(skb);
- 		if (net_ratelimit())
- 			netdev_err(ndev, "Tx DMA memory map failed\n");
--		return NETDEV_TX_OK;
-+		return -ENOMEM;
- 	}
- 
- 	bdp->cbd_datlen = cpu_to_fec16(size);
-@@ -779,8 +778,11 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
- 	unsigned int estatus = 0;
- 
- 	status = fec16_to_cpu(bdp->cbd_sc);
--	status &= ~BD_ENET_TX_STATS;
--	status |= (BD_ENET_TX_TC | BD_ENET_TX_READY);
-+	status &= ~(BD_ENET_TX_STATS | BD_ENET_TX_READY);
-+	status |= BD_ENET_TX_TC;
-+	/* Keep the first descriptor unavailable until all mappings succeed. */
-+	if (bdp != txq->bd.cur)
-+		status |= BD_ENET_TX_READY;
- 
- 	bufaddr = txq->tso_hdrs + index * TSO_HEADER_SIZE;
- 	dmabuf = txq->tso_hdrs_dma + index * TSO_HEADER_SIZE;
-@@ -795,10 +797,9 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
- 		dmabuf = dma_map_single(&fep->pdev->dev, bufaddr,
- 					hdr_len, DMA_TO_DEVICE);
- 		if (dma_mapping_error(&fep->pdev->dev, dmabuf)) {
--			dev_kfree_skb_any(skb);
- 			if (net_ratelimit())
- 				netdev_err(ndev, "Tx DMA memory map failed\n");
--			return NETDEV_TX_OK;
-+			return -ENOMEM;
- 		}
- 	}
- 
-@@ -888,6 +889,10 @@ static int fec_enet_txq_submit_tso(struc
- 	txq->tx_buf[index].buf_p = skb;
- 
- 	skb_tx_timestamp(skb);
-+	dma_wmb();
-+	txq->bd.cur->cbd_sc |= cpu_to_fec16(BD_ENET_TX_READY);
-+	/* Make the READY update visible before advancing the ring cursor. */
-+	dma_wmb();
- 	txq->bd.cur = bdp;
- 
- 	/* Trigger transmission start */
-@@ -914,7 +919,7 @@ err_release:
- 					 DMA_TO_DEVICE);
- 
- 		/* Clear standard buffer descriptor fields */
--		tmp_bdp->cbd_sc = 0;
-+		tmp_bdp->cbd_sc &= cpu_to_fec16(BD_ENET_TX_WRAP);
- 		tmp_bdp->cbd_datlen = 0;
- 		tmp_bdp->cbd_bufaddr = 0;
- 
-@@ -929,7 +934,7 @@ err_release:
- 
- 	dev_kfree_skb_any(skb);
- 
--	return ret;
-+	return NETDEV_TX_OK;
+--- a/security/keys/encrypted-keys/encrypted.c
++++ b/security/keys/encrypted-keys/encrypted.c
+@@ -1043,6 +1043,7 @@ static void __exit cleanup_encrypted(voi
+ {
+ 	crypto_free_shash(hash_tfm);
+ 	unregister_key_type(&key_type_encrypted);
++	rcu_barrier();
  }
  
- static netdev_tx_t
+ late_initcall(init_encrypted);
 
 
