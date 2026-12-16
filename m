@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439788;
-	b=rn/Y5FLye2zQtyQIDmCyTL+nVtkUP2KuGaV1XWBXp2BqKQIkdS4jJ8P3gTt3kEJi5yUX
-	 cIsmHh6mhq5FudAoYlzAUABd8QdQAtmFOpeFzsgMncKcHJJDU6BfeaY1xtRPqAUKu2xIr
-	 jZD9SHGu2oOkSt/nJM7/jOxmQn/qI157+Md3eAGfBDVzxDmTMrHxyW0CbKZ2bh9zLO+di
-	 rVJ0VWslg3MIvpk9WSeksvsEZsjN/Xf0DwMCP6+HSJp0jpfR6cy5jQyAfZmVm/VoPzWVG
-	 fqkxzmnhcqL/g/3x+WDodgPlSyWc4xvXnyyKYa9YfzfD7UEzjd2cjZQ2vNGJD1B4LKw==
+	t=1797439791;
+	b=0Uch612WILwIQ3KXmtpcVAFvhLxMw41CF5JxqOVfs+FfAJBAgWmBTBx/YA4b4KpRJlY2
+	 uO/IV9sIDULvrXG6hMnEjyzVqHyHHBKIhoeVmgFE+Zk2zAb7aIoKfpSAQ9/1a9/shXJgq
+	 vilHIByR51TJ5Akmhp6AsEhMl257LyUtDeYVKoJATTyOneVjNgTHshCv06pKByPl5EYZv
+	 iLkkgT+41p+Edid7lFFJhA94j52yvhE35LcohEPFnOPqiJFaFLjchf66V93T1SLZ7bZq8
+	 DPQFr6MUjH3PC4EsVV5W/EH+DHB1jEAuGe57amUzSD+raSi94LWyIdhCqK71oyOrOxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nQKlp5bKQn/QyAqaQ29gYqTMUQ01vRhmRHHEtfc1zR8=;
-	b=S1PvvDoJF2sEUvFT0stOUgpTymxcUMbx5hgfU30f4gyqEVceM6nQvZAd+dQfzImuYYF5
-	 lPHj5Hc9ht/5np5rDfFYRvj9h5sn0GGkD8a0FCx1zNpXqNFUh1y+EZqIUd6c30vjVyDJG
-	 aIWZvgDJsFJp0lLKVxHwsghDg0GFCT83r7Lnat0QdzdcNhdF9HAs+Tv508cAT5NeMN28A
-	 tOUEK5DzWvifa+f7y8IFxOEmHQH0YQk7u8DXerVVHqbHjzwpc8QBNMJdZDLvXxsvClx0m
-	 GY/LZDxyg4oGbSl+ASBeCTZnFh28PK48+xGIPP/APWo1Yz4+1bycCGMugGiAf0/jrLQ==
+	bh=qDmrUfnXvc3CnhhW/U/sExu5D1GYltmsjFkRSxhVl34=;
+	b=nvyK2osWwU8kdqZOCvoQnnaTioaGUn7VAwSy6Oir6DJ09F0Oz2sDqnBVyTcAuUqE7tAl
+	 nT+C/k+dPZiMO20+LMxLxH3gIciJ6eNHbwv+jZA6SncuT/iukVAgfqTqnUaTweS76k0yV
+	 2uFr/dK6F1N1IZMQ6CZenFQa/20L3Vq8ZETUugJGxJSNQ9OpTkPr0WWp+14ZmSWL0fLsp
+	 m+EvPEABHkipMPHw/sEJcl0LwQnUm39BW5R9NhbtABaSEHAD/CGUc5xH8SxA5IWh4A1yL
+	 lxJQrd0KHx2GlvhdMuwZfY2n1MdxcLBWfy+p1b5tZGwyW4wo/4dzxRNWHV5JKbnlq0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/DCsGAn";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYqDWBJg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552AE606A31D;
-	Wed, 16 Dec 2026 16:49:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189EB606A31D;
+	Wed, 16 Dec 2026 16:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/DCsGAn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76161F01566;
-	Wed, 16 Dec 2026 16:49:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYqDWBJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BD551F01566;
+	Wed, 16 Dec 2026 16:49:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439788;
-	bh=nQKlp5bKQn/QyAqaQ29gYqTMUQ01vRhmRHHEtfc1zR8=;
+	s=korg; t=1797439790;
+	bh=qDmrUfnXvc3CnhhW/U/sExu5D1GYltmsjFkRSxhVl34=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D/DCsGAncYyw6nel1oCWvSpZlDj9DFLHJSJ04pOoJ7BpNP3C3MbV0qVgkjSfCwsJ7
-	 nf78cNa27X6KjaPsSXzZesTJIMkSft6J9pOOH7EHrcuNTYtD8PU+JGyzrV6NO1Rvbn
-	 3uwuHi66Iw4HsN9P6ncMdNov58pnXhpo0g20McI4=
+	b=cYqDWBJgf0rsfaDWiDm3ldapGpRPawsCAYNPEDTgXJ0/IuVQ/HxJylsLbS/IJbUil
+	 y3EzDLf1P60guI0++GicxNlzKjbU1xZelsE++W9q80jXYMity5qvYE0qatYPFseTUu
+	 EdP2jmixwv9EKMs50No0WqwuCJvfl28TSFDYkG9E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.18 821/986] wifi: mac80211: fix TPE in channel switch wrapper parsing
-Date: Wed, 16 Dec 2026 15:51:20 +0100
-Message-ID: <20261216145348.600718043@linuxfoundation.org>
+Subject: [PATCH 6.18 822/986] wifi: mac80211: parse wrapper TPE elements without an extension offset
+Date: Wed, 16 Dec 2026 15:51:21 +0100
+Message-ID: <20261216145348.622926419@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -66,34 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit d160663ca2fadfa0ffbb674f8b3141c064c1d546 upstream.
+commit 14ab0b8767778b8f6a277a5f21d1d7a0e5184fe0 upstream.
 
-WLAN_EID_TX_POWER_ENVELOPE is a regular (non-extended) element,
-but I accidentally used cfg80211_find_ext_elem for it, and it
-should be a loop since multiple can be given. Fix both issues.
+Commit d160663ca2fa ("wifi: mac80211: fix TPE in channel switch wrapper
+parsing") replaced cfg80211_find_ext_elem() with for_each_element_id() for
+Transmit Power Envelope elements inside a Channel Switch Wrapper, but kept
+the offset that skipped the Extension ID. The parser now drops the first
+byte of each element and misreads the rest.
 
-Link: https://patch.msgid.link/20260928193832.a3deb0415eaf.I8b07b323ba83173b570bc07ed61f4130b8aff04f@changeid
+ieee80211_parse_tpe() takes a u8 length, so for a zero-length element
+0 - 1 wraps around to 255 and the parser reads past the element. Received
+beacons are parsed this way when the BSS table is updated, with or without
+a connection, so a frame sent over the air can trigger it.
+
+Pass the element body and length unchanged, as for a top-level Transmit
+Power Envelope element.
+
+AI assistance was used.
+
+Fixes: d160663ca2fa ("wifi: mac80211: fix TPE in channel switch wrapper parsing")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261115155000.82185-1-enderaoelyther@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/parse.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ net/mac80211/parse.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 --- a/net/mac80211/parse.c
 +++ b/net/mac80211/parse.c
-@@ -626,9 +626,8 @@ _ieee802_11_parse_elems_full(struct ieee
- 						IEEE80211_PARSE_ERR_BAD_ELEM_SIZE;
- 			}
- 
--			subelem = cfg80211_find_ext_elem(WLAN_EID_TX_POWER_ENVELOPE,
--							 pos, elen);
--			if (subelem)
-+			for_each_element_id(subelem, WLAN_EID_TX_POWER_ENVELOPE,
-+					    pos, elen)
+@@ -629,8 +629,8 @@ _ieee802_11_parse_elems_full(struct ieee
+ 			for_each_element_id(subelem, WLAN_EID_TX_POWER_ENVELOPE,
+ 					    pos, elen)
  				ieee80211_parse_tpe(&elems->csa_tpe,
- 						    subelem->data + 1,
- 						    subelem->datalen - 1);
+-						    subelem->data + 1,
+-						    subelem->datalen - 1);
++						    subelem->data,
++						    subelem->datalen);
+ 			break;
+ 		case WLAN_EID_COUNTRY:
+ 			elems->country_elem = pos;
 
 
