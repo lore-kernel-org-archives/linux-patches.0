@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442463;
-	b=yfD3AS1t3e47nk3Rvc6C0Emz/TPJ1DgfePkGQlXbdxZk7AhbV88zhB2NR5vnd7BHdbcI
-	 s73G5My1zIStSCmhOVySgnRT0gzJUgjrqDOsWaN8C/6RJYGf67s84IFwwT6teLg5sfAlb
-	 QVZtErG2bXXMwDbwxvuk34lDTzilcMaHKfENQVjbUCANFkC9hUurPfJZ8UYNlBbYrdCia
-	 soQ+wXLNeVFoo7PMxVKLRBUdCml95ToV91k/mvqgNMU/p55oGInpu4pFXRiZOM+v6VkKg
-	 jNgchcNtBrbBk2VDQq6NxSo4gf491XbOUiwDpr1ShS/zPG9nKujhEEYeTCSp1ypYwKQ==
+	t=1797442466;
+	b=Hln+3yMRnIAG4+VgC2DcVBWX0grsg2ZeiQf06Li+vKSdkQyEbDRLbAFyMtWKLT7wv/Qu
+	 X833ZvmRsuMlMuBwb8VPGWRVq9PxPnd1n0VC8M6a+MS/WgNQ2RhfsCfIK900TALozmByr
+	 HXgnFZ2IUJdQLCa4aXNAYMI+llRtBQjTSeMNcjjZMoFJocKB/ZtXUntMH952SgxvPiQmS
+	 e0bh/DIYbMnw3CbyhR4Vw4FW+q6TOKLHRPZfEcGpGzg4UMX+ezTgBYKamIm0pMaQdvD7R
+	 314i0F9yCJw5mOy6TQZFfYeholnPrqLI+to+Vuq5bc9QtzfyuLZ5ENISGvbpf/VZxoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tYIaJqA1wkeHrX1ZOWfA5HSynM+fm4BK7jx3XuO1WTM=;
-	b=Dvnud0AnnuVSytTWE7AXbT/zva7CsxUHjerpNs18AWbQAphrqVwAVz8jDUk2m08Bl0fB
-	 kiO0R3CF3416b0ddVrmnEh9mLov2i+9YNu4YsXdAoWenGdFvxRx7bMI7LQyX7isE5kcB1
-	 Fgn5lhGSzjY+HPSdgcmVMD4U1F2BbsjXUzdo9RC6omZ6KYjJxbnOVs5ZomIwkZzWeDaZa
-	 iKE9mUAPjcWFOwfRkSKeUPaAJ5IRdlq0d1soZtmJ6M6t85nMBCgPNOawUgIJTe9Bw+e96
-	 Ahyp7LVAuITDEjLSxSD5PuU1BV2bUq9HsfE0NhgeDuGXDY0yr7KWxBFcKVEDcBwn8XQ==
+	bh=dDT4LTzfsqZ1YZXgkfFeax/8rWJk+L3RKb/PaJueDcI=;
+	b=L7202HAEW5neQ2EvA1tWfmIFbz3+HR3N/DqHIIL6vgV2gKPk+zhA3zSCM1foN4rEA38E
+	 cR0w1mEeucb2/lN2liyQtDRl88nLPCUmxblkIBB1injMqgwrR9PjSZIfKRhPj9pfsrUHp
+	 23eiKVRPfXBBnktVkmoqIflPHAPz+jrIkdD8R9q7I9AaxgigBG1c0e+Lm6h/mYk1e3Awe
+	 L5fWdbhv0x+pDme00s3RQj0/9j2Pym3CHgOy/JB63yE9Aa9hOZEmv2f/D73hYwugGLZcI
+	 XgmaToLsB/bCtFnF16EzzPJigAvId7lGalqaK3YJ+xPbKVIhPlG0pPi28zF8XVgHcJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bwDw3oBh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVnFXWEm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC30606A321;
-	Wed, 16 Dec 2026 17:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BB5606A31D;
+	Wed, 16 Dec 2026 17:34:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bwDw3oBh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71D01F00936;
-	Wed, 16 Dec 2026 17:34:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BVnFXWEm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A91C41F01562;
+	Wed, 16 Dec 2026 17:34:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442463;
-	bh=tYIaJqA1wkeHrX1ZOWfA5HSynM+fm4BK7jx3XuO1WTM=;
+	s=korg; t=1797442466;
+	bh=dDT4LTzfsqZ1YZXgkfFeax/8rWJk+L3RKb/PaJueDcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bwDw3oBhcgstBAiG87R49LVDpDIBc4MoFmAapGPB2iW7xv2fRwdPeK5Zvxd2EGud6
-	 8QdDov4lgkUkmDfeCBGZuqOcod0iAzc9i6n3hrtIKRc5U1HCVyeGxdRGC/A1ldzO4t
-	 KiMWe/ZO81ytLeoIRUis5saXyy1tRvxgAgF/HUoE=
+	b=BVnFXWEmIoAz+O45axqwi71JZdbyGTTAVJ7zL497Pc/xrZi4W6oesoElzMXetUIhu
+	 u20zflIlWaElaxphGIXZBv77Dl+tQSemk0jVpijgHojgmrV2bQj+aGpm3upGJgFQX7
+	 N2TYdY2iqazc13rbNouFl2JoJfye69ggGpRUHrDs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolas Brainez <nicolas@brainez.net>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Petar Sakic <petar.sakic@ink.fish>,
+	T S Rameshkumar <rameshkumar.t@phytecembedded.in>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 046/631] efistub/x86: Fix the size type of the Apple properties protocol
-Date: Wed, 16 Dec 2026 15:43:42 +0100
-Message-ID: <20261216145255.220491325@linuxfoundation.org>
+Subject: [PATCH 6.6 047/631] mptcp: push queued data on passive TFO subflows becoming established
+Date: Wed, 16 Dec 2026 15:43:43 +0100
+Message-ID: <20261216145255.247581405@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,102 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Brainez <nicolas@brainez.net>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-[ Upstream commit b2210d8ad09eaad479a91835493cfbc54e5384f3 ]
+[ Upstream commit d7c650916aa1db338b39aa527594d18d557436fe ]
 
-The size argument of the get(), set() and get_all() methods of the
-Apple device properties protocol is a UINTN, not a u32. The reverse
-engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
-and assign Apple device properties") uses u32, and
-retrieve_apple_device_properties() passes the address of a u32 on the
-stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
-pointer, so the upper half of the store lands on whatever the compiler
-placed next to the variable. OpenCore's
-Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
-methods with UINTN, and a u32 canary placed right after the u32 size
-is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
+With TCP Fast Open, the data written by an MPTCP server before the 3rd
+ACK is not sent when this ACK arrives, but only when another event
+triggers a push, e.g. new data from the peer. With a request/response
+protocol, the client waits for the reply, which can then stay stuck.
 
-With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
-pointer p: the first get_all() call zeroes its low half, the second
-call jumps through the corrupted pointer, and the machine powers off
-before printing anything. A GCC build leaves padding in that slot, and
-a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
-there; neither crashes, so the bug went unnoticed since 2016. Talos
-Linux, which builds its kernel with clang, reported it on several Mac
-generations.
+A SYN with a valid TFO cookie creates a child socket right away, which
+can be accepted while its subflow is still in the SYN_RECV state. The
+MPTCP socket is already in the ESTABLISHED state: send() puts the data
+in its write queue, but this data cannot be pushed to the subflow before
+it is established, see __mptcp_subflow_active(). When the third ACK,
+with the MP_CAPABLE option, arrives, check_fully_established() marks
+the subflow as fully established, but nothing pushes the pending data:
+this ACK has no DSS option, so ack_update_msk() is not called.
 
-Declare the size as unsigned long, as the stub does for every other
-UINTN. No mixed mode argument mapping is needed: 32-bit firmware
-writes the low 32 bits of the zero-initialised value, and the upper
-half stays zero across both calls.
+The fix used here is to push the pending data when a passive TFO subflow
+becomes fully established. Checking subflow->is_mptfo is not enough:
+since commit e00b63056fb4 ("mptcp: fastopen: only mark MPTFO subflows
+with SYN data"), it is not set when the SYN has no data, while a child
+is also created in this case. syn_fastopen_child is then used instead.
 
-Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
-CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
-off without the patch and boots with it. Builds with clang and GCC,
-with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
-32-bit EFI Mac at hand).
+This issue has been reported by a user of proxies over MPTCP: the
+clients put their requests in the SYN, and the replies from the targets
+close to the server were stuck. It has been reproduced with new
+Packetdrill tests, where the server writes data before the third ACK,
+after a SYN with and without data. Without this patch, and before the
+earlier commit "mptcp: arm the rtx timer if a push leaves data behind",
+this data was not sent:
 
-Claude Code assisted with reading the disassembly, writing the debug
-patches and drafting this changelog; the tests ran on the hardware
-above.
+  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: Timed out waiting for packet
 
-Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Since this earlier commit, this data is sent, but only when the MPTCP
+retransmission timer fires, here after one second, as the tests increase
+its interval:
+
+  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: timing error: expected outbound packet at 0.237174 sec but happened at 1.181857 sec; tolerance 0.100000 sec
+
+Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
 Cc: stable@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>
-Link: https://github.com/siderolabs/talos/issues/13231
-Link: https://github.com/siderolabs/talos/issues/13579
-Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-[ sashal: Adjusted the context in retrieve_apple_device_properties() to keep the protocol GUID as an automatic local variable. ]
+Suggested-by: Petar Sakic <petar.sakic@ink.fish>
+Suggested-by: T S Rameshkumar <rameshkumar.t@phytecembedded.in>
+Reported-by: Petar Sakic <petar.sakic@ink.fish>
+Closes: https://lore.kernel.org/mptcp/CAFPPu1gU2Y-D+d4i3F0MoNkYK+e1U+=X3qf6QycjfKBw+8snPg@mail.gmail.com/
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-4-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Replaced the missing syn_fastopen_child flag check with !is_active_ssk(subflow). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/efi/libstub/efistub.h  | 8 +++++---
- drivers/firmware/efi/libstub/x86-stub.c | 4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ net/mptcp/options.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index ccce54356a457..d27d104ab0192 100644
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -806,15 +806,17 @@ union apple_properties_protocol {
- 		unsigned long version;
- 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32 *);
-+					     efi_char16_t *, void *,
-+					     unsigned long *);
- 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32);
-+					     efi_char16_t *, void *,
-+					     unsigned long);
- 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
- 					     efi_char16_t *);
- 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
--						 void *buffer, u32 *);
-+						 void *buffer, unsigned long *);
- 	};
- 	struct {
- 		u32 version;
-diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
-index 7bea03963b281..6e1ba3dd864d6 100644
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -178,10 +178,10 @@ static void setup_efi_pci(struct boot_params *params)
- static void retrieve_apple_device_properties(struct boot_params *boot_params)
- {
- 	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
-+	apple_properties_protocol_t *p;
- 	struct setup_data *data, *new;
-+	unsigned long size = 0;
- 	efi_status_t status;
--	u32 size = 0;
--	apple_properties_protocol_t *p;
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 4770dafef9d92..77b749461b98e 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1063,6 +1063,9 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
  
- 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
- 	if (status != EFI_SUCCESS)
+ 	mptcp_data_lock(sk);
+ 	__mptcp_subflow_fully_established(msk, subflow, mp_opt);
++	/* Only Fast Open children reach this step on passive subflows. */
++	if (!is_active_ssk(subflow))
++		__mptcp_check_push(sk, ssk);
+ 	mptcp_data_unlock(sk);
+ 
+ check_notify:
 -- 
 2.53.0
 
