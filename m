@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438447;
-	b=Sx2OXhiXL0MrF85amaBA1d+0h6fP3pUYhXNjS4YMWAF6bK6P4RgP3vV26KsGcEtrGgyO
-	 XfI2q5skKSEq+c9buR8xRc2mnO5GBiP8Nav6PFjY1N8OG6KjIspkS5X72M2fwm58OyXfD
-	 iVJvg6e2SsEGURuX+N+BHjZf9yfw1JEmYnpT3QJkxY6pNcEiFgsm3Q6lX0I51O753tWpl
-	 dA0lRTEwH86X5Wk3hCjguVN93BfxTTP6ZY6CgdBQAGdDmhPmy5AR8mdieAwmWj7FKyzq2
-	 tK5aEguNj7GR7Kg7DVD2hLTcYuWMer5qGQct3zCbQaET7l55kd/UceT38EzPE2ai47Q==
+	t=1797438450;
+	b=f8wQqUhD0cFS5B7FrCK9/9GJ9GR8+IoFGD7/Hx96ktcGIESpEt0QH1eHTkhpeenMTKh8
+	 3CMQUtrrdv9tLQ4/4eR+/xBDW8o8q3NycCKeyavzDfUwxE9mICV2+OBYwCZdrsW6BIFTr
+	 NpRiC0zkkxC7qd26UWlp0mA58t3C8ou2QOpm6CU1mhQcoRgWZXHCi3GwKF8i9Eh39jHKh
+	 kl0eMtNLtqzCFVAgkz0hNbkJCGrAkFXyAq9kq1OHTtDKGuRaOsKwG3/r2copz1ytQQbUf
+	 rkfPPTnTQEZMw5gshYya7GB5psr7y4y/KrQXTQro9gHRJlS0zy+FLQh8Uii6UXHoYXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438450;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tv4k3Ev1c+tIHId0acMLUq1klyF4x+fGmsoFMRvFJeY=;
-	b=rCTLx2b+dZQr1m7vovF7X+g2CM15rcCFOfT5ObpJllOxgtk1pft8FMmOrEPKM7Bn7Wsq
-	 b0frlFFPMomWo+NQEUm7wDKnueHZfK5pTUicrcSoK5CNxKRhyPBzt7u0zyjNviU+mOK2R
-	 ltKn+YXrp0wQmXP21wlmF2qg8y9H6jvEE/iIofpMmnNmkP99CaBREokTStfXVVmLupTFp
-	 B5iUM6S+nyfvmtYfF4s9D6gQzvwanyghp6M1CvY9utQULzg3R+kPK3Kok06BaodAFvEOS
-	 IO+DRDLwDKf3yDVNFP68u/2WpMyhlq/Kbo8QO8X17dafKmAIFSsd2w3ouEl88q7WNbw==
+	bh=fG7SmpRCPZCtjmkolLTn1b/5gq7wWPr9Y3b8BBvwVZk=;
+	b=01tqRIh/C5mUNvYw0la37jYyYyJwVWkK0oMd4ZF/fqiVWIrQixGaiApEFh8vZvQWEjZD
+	 qiXyfWxly2E0Od3/JahIEBpgACBiPZu/bpoDMSUMnHIPYBsEG2hcisW1iVOW4Hlhf1zjX
+	 Cehwlmf5yN77XtZ8JiIY8J3Qyr6J2HxftlAQFeFmKaNiimoHXUc8pZuyhcQXvv5Octo8p
+	 7OU23litd/T08u/C12dArb6BQpQtQkhGn6e3fi02+LLa4dvlp0qi2pxhHI/i8faq2Uyb6
+	 D4EcnV0MMai804PuO69C7o5vZpRGKyUjAjIKxRTpT24e4JlfC7DgN6cV/f9UYRUfm2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lkef37d8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gzGmiH/7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42EA6606A320;
-	Wed, 16 Dec 2026 16:27:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D8C606A320;
+	Wed, 16 Dec 2026 16:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lkef37d8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A154E1F01565;
-	Wed, 16 Dec 2026 16:27:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gzGmiH/7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597581F01565;
+	Wed, 16 Dec 2026 16:27:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438447;
-	bh=tv4k3Ev1c+tIHId0acMLUq1klyF4x+fGmsoFMRvFJeY=;
+	s=korg; t=1797438449;
+	bh=fG7SmpRCPZCtjmkolLTn1b/5gq7wWPr9Y3b8BBvwVZk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lkef37d8O6UZA+KaArLts740Z/MT2E4E+FL0roLDfnf1GtND43q5Scxv3Mp1M1v4b
-	 1Rn914RY2aJJg5AfbF1eSVXJCFrfIdjo1OgrCWS5JhpGeOHqVJJ4t3g88vYzdJGwNl
-	 77+QNN2p1zz6Jv/X+gLu88euYM3CRV9sZHhC8C9Y=
+	b=gzGmiH/7qAGmC7Wfnhi7nkvhpJSZVIFEfQtgWsoHhOCVmvDgoo1WtAAK3Rj+U8BqE
+	 wq20oH6qPyLJ+fF3bEhB88ycvnog7KYCNIYn7dLa55aFa6i0mQjU7fhDOpvZgtheWj
+	 LdZKxD8iRTSEcR8Y6HOXGPVRTmnSCl8Zs6TveU5A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Jan Kara <jack@suse.cz>,
-	syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.18 345/986] ext4: fix extent status cache clearing when truncating inline data
-Date: Wed, 16 Dec 2026 15:43:24 +0100
-Message-ID: <20261216145337.554008235@linuxfoundation.org>
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 310/986] accel/rocket: Fix up sched array handling on open and close
+Date: Wed, 16 Dec 2026 15:42:49 +0100
+Message-ID: <20261216145336.778771133@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,75 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhang Yi <yi.zhang@huawei.com>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
-commit d5fd7d0564d800d42302c6750b74b78f655fe81d upstream.
+[ Upstream commit a23e1f240f4309013e8e7d877944748f24a64a73 ]
 
-ext4_inline_data_truncate() clears the whole extent status tree of the
-inode when it truncates the inline data, with
+Don't WARN when drm_sched_entity_init() fails in rocket_job_open().
+It can return -ENOMEM, which is an allocation failure and not a
+driver bug, so it doesn't deserve a stack trace.
 
-	ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
+Also free the scheduler array in rocket_job_close() only after the entity
+has been destroyed, so that entity->sched_list never points to freed
+memory.
 
-It does that when the inode still carries inline data while the
-EXT4_STATE_MAY_INLINE_DATA state bit is already cleared.  This is the
-case once an inline-to-extent conversion has been initiated, which is
-triggered by a delalloc buffered write larger than the inline space in
-ext4_da_convert_inline_data_to_extent().
-
-The clear is meant to drop stale extent status entries of such an inode
-to prevent stale extents and stale reserved space after the conversion,
-but the range is too wide.  It also drops the entries of the blocks
-below the new end of file, that is the blocks that stay in the file.
-
-When writeback of these blocks starts later, the lookup of such a block
-misses the extent status tree, falls back to the extent tree and caches
-a hole entry for it.  Those blocks then have dirty, mapped and delayed
-buffers together with a hole extent status entry.  This is an
-unexpected inconsistency.
-
-This problem has been hidden so far because we allocate blocks and new
-extents for them during writeback.  But once '244392197bb9 ("ext4: skip
-block allocation for holes in the data submission path")' is merged
-during the iomap conversion, the writeback behavior will be normalized,
-and it will no longer allocate blocks for holes, thus exposing this
-problem.
-
-Therefore, restrict the range to the blocks that are actually truncated
-away, and pass EXT_MAX_BLOCKS minus lblk as the length.
-
-Reported-by: syzbot ci <syzbot+ci46f64f7b6a2a188e@syzkaller.appspotmail.com>
-Closes: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
-Fixes: 0add491df4e5 ("ext4: remove extent cache entries when truncating inline data")
-Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reported-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
-Tested-by: syzbot+97fbc97fdd4e4fa2ed3a@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/linux-ext4/20261009103033.2920530-9-yi.zhang@huaweicloud.com/
-Link: https://lore.kernel.org/linux-ext4/6ac92a4c.70ed5d86.2ac85.0072.GAE@google.com/
-Link: https://patch.msgid.link/20261030021338.1768292-3-yi.zhang@huaweicloud.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: d341ef030f3c ("accel/rocket: Check allocations before use")
+Fixes: 9bca2b5f1a4f ("accel/rocket: Keep scheduler allocation in rocket_file_priv")
+Suggested-by: Sidong Yang <sidong.yang@furiosa.ai>
+Link: https://lore.kernel.org/all/20260826113538.42111-1-sidong.yang@furiosa.ai/
+Link: https://lore.kernel.org/all/20260826113538.42111-2-sidong.yang@furiosa.ai/
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Link: https://patch.msgid.link/20261118101901.253550-1-tomeu@tomeuvizoso.net
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/inline.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/accel/rocket/rocket_job.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -1914,8 +1914,12 @@ int ext4_inline_data_truncate(struct ino
- 		 * the extent status cache must be cleared to avoid leaving
- 		 * behind stale delayed allocated extent entries
- 		 */
--		if (!ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
--			ext4_es_remove_extent(inode, 0, EXT_MAX_BLOCKS);
-+		if (!ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) {
-+			ext4_lblk_t lblk = EXT4_B_TO_LBLK(inode, i_size);
-+
-+			ext4_es_remove_extent(inode, lblk,
-+					      EXT_MAX_BLOCKS - lblk);
-+		}
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 090700869aa2e..d0b3df0e82009 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -549,7 +549,7 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 				    DRM_SCHED_PRIORITY_NORMAL,
+ 				    scheds,
+ 				    rdev->num_cores, NULL);
+-	if (WARN_ON(ret))
++	if (ret)
+ 		kfree(scheds);
+ 	else
+ 		rocket_priv->scheds = scheds;
+@@ -561,8 +561,8 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
+ {
+ 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
  
- 		/* Clear the content in the xattr space. */
- 		if (inline_size > EXT4_MIN_INLINE_DATA_SIZE) {
+-	kfree(rocket_priv->scheds);
+ 	drm_sched_entity_destroy(entity);
++	kfree(rocket_priv->scheds);
+ }
+ 
+ int rocket_job_is_idle(struct rocket_core *core)
+-- 
+2.53.0
+
 
 
