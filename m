@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442385;
-	b=OZPBR3+O+cBPAV4Od8FfEye7uiGeW6h9UTELVTkJlbnDe4nLejrzDkWFFoCaWg6P5Nnv
-	 /dgOeWd93RcG3ak05N2LbAaBRxjERKZcmce86a4hBeOzURmbuN80XhgtpBmCFu8gKIv9B
-	 rrsBi/SdJaaacMDkuUkI9METFxsbG2IHvYezjayNdspk3dFU8fzyVrcQtdyV1yL8uIAct
-	 AjTvjJXUzu94YOINHKnBa9BwqmyhUHutmUHMfwQG33yB79vJA/dScF62PuKWyEfr2vLmo
-	 iLtv97KuwBhfskRlPvgvbH/Tbu1f4C4LbZRyFnfYmuYRSPZ4WtBMl9n8EKealiOGnJA==
+	t=1797442388;
+	b=iMePhIT1LCICHNET34nEbm22uCGKBHb+RcnMah8DOMeXdVppt3h3r/GmnJjOr22cOTWM
+	 rTlKQT6xd2eVqKANW68v7+fFn3qKjIncga5laHLIbLMLzhctVoUzW27NiZEv5qR/KFbXh
+	 eX8XeVclwYH6wUphbXzT8i4cIURpEm/KWfLynzPJrPhrVUvawxRd2HNUIPJyFSyE3mnPQ
+	 R7sSxLgNDlIT/Siqij4OGdu+TysDZzZNQ8itgvCbJbkI2WD+mRcc9tffoGHMfvYhbT0zG
+	 0v0EVmxQ8ILfP3wIOE/GGXU2BmzHAKhusYWRdB+byF3o8ZxVLAC9pYDxQhi1/MvgJBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HDTB0cyTDJEvdeE2rMFEUt1Qy3v1ec/LtT8OY5x1tGE=;
-	b=nG0+yDQ4dWhT9vy6zSETqQRO+oDo0uPv9LFTtndOWRB77yA7xOxBVkb5WM1NsoKxQ7//
-	 hCrV1XdyXi0KtLvdNHQ6waLGgkaQRiRrX5sfwiOnoOTY9nSR4Yky3QhmeuIB3sF2oJrLs
-	 tK1OfUVOiLJtd4hku98QVCW8FjxuMexnkDvR3d3qwgF1jgVHoK6SK17idlqkZfQH+1CtJ
-	 lt1zufeh11mupvONf7dSQhRGQUC+7TH+sfquH+JqyfstWM8c09XWskok4uOj7ziZMnZOO
-	 fAcOOxziISFi+42FUi2QALi9TXdiX2TI7mVF0x47SKaOXDHpN4QebOD5+0EJUpTdk2Q==
+	bh=2dYNowtV5qowuN+YDfobXnx8MJgHzrDCplibDE4+nUk=;
+	b=To2/KzFahmV6Ypql3uXmHsc8GcE96EFYnJLuk5BxG4UNCFIMNiCVQka9Auft8GAzzLRx
+	 oX0NWVUuLw9MyKVT7tyYb/KVGoshiPuT28/npW5sDhqF1Sow1uF8tT6es5/KJ0W7u15uf
+	 almMWSMF/NtKnZFKu0yKGBoB1ZuP36rEQgz6Y+QBY4jajaggCxVQwVijK6BHkl3wjzoND
+	 NJAsIuLgZsD85B4BgAQBrv3hRbO2MoKT+cazcQWBWZMQX8eyJP5aJGx6jTsLpFZ/EXj8Q
+	 Zc1cjhueXnJS9UBNfDKTA5V5FARMTJ2qBWakleoIO3wW2c9JrKrCkPUAlQRAlcBG2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=np+kUNNj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q5khXyps;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74C3606A31D;
-	Wed, 16 Dec 2026 17:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58011606A31D;
+	Wed, 16 Dec 2026 17:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=np+kUNNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DABBC1F00936;
-	Wed, 16 Dec 2026 17:33:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q5khXyps
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A829E1F00936;
+	Wed, 16 Dec 2026 17:33:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442385;
-	bh=HDTB0cyTDJEvdeE2rMFEUt1Qy3v1ec/LtT8OY5x1tGE=;
+	s=korg; t=1797442388;
+	bh=2dYNowtV5qowuN+YDfobXnx8MJgHzrDCplibDE4+nUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=np+kUNNjt84giN5UIkpcmqj2iCNasUBYPHngCFIfmbSblMv6nd15u1xlZdjhqHyrA
-	 eEQgSzgRSCiiyjB8Z2MOhhAMdrFgD53K56eFsRs028TgRRjPqvQhpb/+zE8N+9iZUB
-	 QhH7KvNWULW9B1A3L1ph9dDiPCPaPq+WGa+QDpGg=
+	b=Q5khXypsRJWgOrc3WVazd1l8CKG1moTpzp87cEEP7v/uVwzaQdVG5Ye9n87ewEsuz
+	 gknzRk6CKQs6SehqDj/paFTPJ1qaYSY7pY8hIrf7TxL1CZCvP2/UV5gY6GVszGN+a1
+	 h3YTqOX1DickAKzNBrfqVsrpsx+RhZembCHwUOUE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Breno Leitao <leitao@debian.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 018/631] bootconfig: Exclude alignment padding from bootconfig max size
-Date: Wed, 16 Dec 2026 15:43:14 +0100
-Message-ID: <20261216145254.353504278@linuxfoundation.org>
+Subject: [PATCH 6.6 019/631] tcp: fix shift-out-of-bounds in SYN-ACK retransmit timers
+Date: Wed, 16 Dec 2026 15:43:15 +0100
+Message-ID: <20261216145254.379991785@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,218 +69,161 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
+[ Upstream commit 9f2264b0730ab53993fa67460597824edae708bf ]
 
-When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
-null padding bytes to align the total image size to 4 bytes and includes
-those padding bytes in the footer size field. As documented in
-Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
-(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
-to include these padding null characters.
+req->num_timeout counts the SYN-ACK timeouts of a request and is used as
+a shift amount:
 
-However, both load_xbc_from_initrd() in tools/bootconfig and
-get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
-footer size directly against XBC_DATA_MAX. As a result, a valid
-32766-byte config (size = 32767 with the terminal null) gets a footer
-size of 32768..32770 when alignment padding is added, and is rejected
-with "bootconfig size is too big" depending on the initrd size.
+	/* tcp_reqsk_timeout() */
+	u64 timeout = (u64)req->timeout << req->num_timeout;
+	/* tcp_fastopen_synack_timer() */
+	req->timeout << req->num_timeout
 
-Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
-raw trailer size check, and add xbc_exclude_padding() to strip up to
-BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
-null byte) before checking the unpadded bootconfig size against
-XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
-size when truncating or trimming the initrd so that both the bootconfig
-and its alignment padding are removed.
+Once it climbs past the width of the shifted type the shift is UB. Seen
+with tcp_synack_retries=255 and a peer that never completes the
+handshake:
 
-Also expand test-bootconfig.sh to verify applying, reading back, and
-deleting a maximum-size bootconfig across all 4 alignment paddings.
+  UBSAN: shift-out-of-bounds in ./include/net/tcp.h:917:34
+  shift exponent 64 is too large for 64-bit type 'long long unsigned int'
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   __ubsan_handle_shift_out_of_bounds+0x1d1/0x390
+   reqsk_timer_handler.cold+0x1c/0x5d
+   call_timer_fn+0x17d/0x510
+   __run_timers+0x662/0xab0
+   run_timer_softirq+0xdf/0x260
+   handle_softirqs+0x204/0x9b0
+   __irq_exit_rcu+0x13c/0x220
+   irq_exit_rcu+0xe/0x20
+   sysvec_apic_timer_interrupt+0x40/0xd0
+   asm_sysvec_apic_timer_interrupt+0x1b/0x20
 
-Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
+The sysctl is not needed: TCP_SYNCNT=127 on the listener gets there
+too, and the TFO shift is 32-bit, so it is UB from num_timeout 32.
 
-Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
+The value can also wrap to 0 before the shift count is out of range,
+which arms a zero-length timer. E.g. with HZ=1000 and req->timeout ==
+1000, (u64)1000 << 61 and (u32)1000 << 29 are both 0.
+
+num_timeout is a 7-bit field. Once a retransmit limit is above 127 the
+"num_timeout >= limit" check can never be true, the request is never
+expired by that limit, and after the field wraps to 0
+reqsk_timer_handler() decrements queue->young again on the next expiry.
+
+ - split tcp_reqsk_timeout() into tcp_reqsk_timeout_sk() and cap the
+   shift at 32 there, same as inet_csk_rto_backoff() in the next patch.
+   req->timeout << 32 is already above tcp_rto_max(), so the clamped
+   result does not change.
+ - cap max_retries / max_syn_ack_retries at MAX_TCP_SYNCNT (127), the
+   largest value the field can hold. The sysctl range is left alone:
+   narrowing it would make setups that write 128..255 fail with
+   -EINVAL, and the caps are needed anyway for TCP_DEFER_ACCEPT and the
+   TFO "+ 1". 128..255 now act as 127.
+ - cap the TCP_DEFER_ACCEPT conversion in secs_to_retrans() at 127 too;
+   larger values kept an acked request from ever expiring. getsockopt()
+   now reports at most 14527 instead of 29887 seconds.
+ - route the TFO path through the same helper.
+ - document that tcp_synack_retries values above 127 act as 127.
+
+Found by checking sysctl ranges against their users. Reproduced in a VM
+with UBSAN: tcp_synack_retries=255 and tcp_rto_max_ms=1000 on the
+server, and an iptables rule dropping the final ACK of the handshake.
+The splat shows up after about 64 seconds, and is gone with this patch.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: e6c022a4fa2d ("tcp: better retrans tracking for defer-accept")
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Reviewed-by: Breno Leitao <leitao@debian.org>
-[ sashal: Adapted bootconfig to use le32_to_cpu() on indexed header words and call xbc_init() directly, with tests using truncate and echo. ]
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261120040447.195446-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Reused reqsk_timeout(req, TCP_RTO_MAX) in inet_csk_reset_xmit_timer() instead of adding tcp_reqsk_timeout_sk(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
- init/main.c                         | 23 +++++++++++++++--------
- tools/bootconfig/main.c             | 14 ++++++++++----
- tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
- 4 files changed, 63 insertions(+), 14 deletions(-)
+ Documentation/networking/ip-sysctl.rst | 2 +-
+ include/net/inet_connection_sock.h     | 3 ++-
+ net/ipv4/inet_connection_sock.c        | 1 +
+ net/ipv4/tcp.c                         | 2 +-
+ net/ipv4/tcp_timer.c                   | 3 ++-
+ 5 files changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
-index eb091218a285c..c1c820b0bcf33 100644
---- a/include/linux/bootconfig.h
-+++ b/include/linux/bootconfig.h
-@@ -58,6 +58,30 @@ struct xbc_node {
- #define XBC_VALUE	(1 << 15)
- /* Maximum size of boot config is 32KB - 1 */
- #define XBC_DATA_MAX	(XBC_VALUE - 1)
-+/* Maximum size of padded boot config in initrd trailer */
-+#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
-+
-+/**
-+ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
-+ * @data: Bootconfig data (including padding).
-+ * @size: The size of @data from the bootconfig footer.
-+ *
-+ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
-+ * keeping the terminal null byte of the bootconfig data, and return the
-+ * unpadded bootconfig size.
-+ */
-+static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
-+{
-+	int i;
-+
-+	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
-+		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
-+			break;
-+		size--;
-+	}
-+
-+	return size;
-+}
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index 3a34cd88c4c4f..ab29c3ab85bf0 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -771,7 +771,7 @@ tcp_stdurg - BOOLEAN
  
- #define XBC_NODE_MAX	8192
- #define XBC_KEYLEN_MAX	256
-diff --git a/init/main.c b/init/main.c
-index ffc6b1b759448..ab45e3b2650ff 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -263,7 +263,7 @@ early_param("loglevel", loglevel);
- #ifdef CONFIG_BLK_DEV_INITRD
- static void * __init get_boot_config_from_initrd(size_t *_size)
+ tcp_synack_retries - INTEGER
+ 	Number of times SYNACKs for a passive TCP connection attempt will
+-	be retransmitted. Should not be higher than 255. Default value
++	be retransmitted. Values above 127 are treated as 127. Default value
+ 	is 5, which corresponds to 31seconds till the last retransmission
+ 	with the current initial RTO of 1second. With this the final timeout
+ 	for a passive TCP connection will happen after 63seconds.
+diff --git a/include/net/inet_connection_sock.h b/include/net/inet_connection_sock.h
+index aaa36bda59f2f..c78232893bcc1 100644
+--- a/include/net/inet_connection_sock.h
++++ b/include/net/inet_connection_sock.h
+@@ -302,7 +302,8 @@ void inet_csk_reqsk_queue_drop_and_put(struct sock *sk, struct request_sock *req
+ static inline unsigned long
+ reqsk_timeout(struct request_sock *req, unsigned long max_timeout)
  {
--	u32 size, csum;
-+	u32 size, raw_size, csum;
- 	char *data;
- 	u32 *hdr;
- 	int i;
-@@ -289,24 +289,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
- 	if ((unsigned long)hdr < initrd_start)
- 		return NULL;
+-	u64 timeout = (u64)req->timeout << req->num_timeout;
++	/* timeout << 32 is already above TCP_RTO_MAX. */
++	u64 timeout = (u64)req->timeout << min_t(u8, req->num_timeout, 32);
  
--	size = le32_to_cpu(hdr[0]);
-+	raw_size = le32_to_cpu(hdr[0]);
- 	csum = le32_to_cpu(hdr[1]);
+ 	return (unsigned long)min_t(u64, timeout, max_timeout);
+ }
+diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
+index 18de3512c624c..554999680b878 100644
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1069,6 +1069,7 @@ static void reqsk_timer_handler(struct timer_list *t)
+ 	net = sock_net(sk_listener);
+ 	max_syn_ack_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(net->ipv4.sysctl_tcp_synack_retries);
++	max_syn_ack_retries = min_t(int, max_syn_ack_retries, MAX_TCP_SYNCNT);
+ 	/* Normally all the openreqs are young and become mature
+ 	 * (i.e. converted to established socket) for first timeout.
+ 	 * If synack was not acknowledged for 1 second, it means
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 3681c57074062..66722a76290c8 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -364,7 +364,7 @@ static u8 secs_to_retrans(int seconds, int timeout, int rto_max)
+ 		int period = timeout;
  
--	if (size > XBC_DATA_MAX) {
-+	if (raw_size > XBC_DATA_MAX_PADDED) {
- 		pr_err("bootconfig size %u is greater than max size %d\n",
--			size, XBC_DATA_MAX);
-+			raw_size, XBC_DATA_MAX);
- 		return NULL;
- 	}
+ 		res = 1;
+-		while (seconds > period && res < 255) {
++		while (seconds > period && res < MAX_TCP_SYNCNT) {
+ 			res++;
+ 			timeout <<= 1;
+ 			if (timeout > rto_max)
+diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
+index 1205fcb138af5..388f1053f1f4c 100644
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -441,6 +441,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	 */
+ 	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
++	max_retries = min_t(int, max_retries, MAX_TCP_SYNCNT);
  
--	if (size > ((unsigned long)hdr - initrd_start)) {
-+	if (raw_size > ((unsigned long)hdr - initrd_start)) {
- 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
--			size, initrd_end - initrd_start);
-+			raw_size, initrd_end - initrd_start);
- 		return NULL;
- 	}
+ 	if (req->num_timeout >= max_retries) {
+ 		tcp_write_err(sk);
+@@ -460,7 +461,7 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+ 	if (!tp->retrans_stamp)
+ 		tp->retrans_stamp = tcp_time_stamp(tp);
+ 	inet_csk_reset_xmit_timer(sk, ICSK_TIME_RETRANS,
+-			  req->timeout << req->num_timeout, TCP_RTO_MAX);
++				  reqsk_timeout(req, TCP_RTO_MAX), TCP_RTO_MAX);
+ }
  
--	data = ((void *)hdr) - size;
-+	data = ((void *)hdr) - raw_size;
-+
-+	size = xbc_exclude_padding(data, raw_size);
-+	if (size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size %u is greater than max size %d\n",
-+			size, XBC_DATA_MAX);
-+		return NULL;
-+	}
- 
--	if (xbc_calc_checksum(data, size) != csum) {
-+	if (xbc_calc_checksum(data, raw_size) != csum) {
- 		pr_err("bootconfig checksum failed\n");
- 		return NULL;
- 	}
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 4c569c83c5b10..edfb6ba3e8673 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
- {
- 	int ret;
- 
--	if (size < 0 || size > XBC_DATA_MAX)
-+	if (size < 0 || size > XBC_DATA_MAX_PADDED)
- 		return -EINVAL;
- 
- 	*buf = malloc(size + 1);
-@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- {
- 	struct stat stat;
- 	int ret;
--	uint32_t size = 0, csum = 0, rcsum;
-+	uint32_t size = 0, data_size, csum = 0, rcsum;
- 	char magic[BOOTCONFIG_MAGIC_LEN];
- 	const char *msg;
- 
-@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	csum = le32toh(csum);
- 
- 	/* Wrong size error  */
--	if (size > XBC_DATA_MAX ||
-+	if (size > XBC_DATA_MAX_PADDED ||
- 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
- 		pr_err("bootconfig size is too big\n");
- 		return -E2BIG;
-@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 	if (ret < 0)
- 		return ret;
- 
-+	data_size = xbc_exclude_padding(*buf, size);
-+	if (data_size > XBC_DATA_MAX) {
-+		pr_err("bootconfig size is too big\n");
-+		return -E2BIG;
-+	}
-+
- 	/* Wrong Checksum */
- 	rcsum = xbc_calc_checksum(*buf, size);
- 	if (csum != rcsum) {
-@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
- 		return -EINVAL;
- 	}
- 
--	ret = xbc_init(*buf, size, &msg, NULL);
-+	ret = xbc_init(*buf, data_size, &msg, NULL);
- 	/* Wrong data */
- 	if (ret < 0) {
- 		pr_err("parse error: %s.\n", msg);
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 42bac54e74b25..d2e9ddc40769a 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
- echo "\"" >> $TEMPCONF
- xfail $BOOTCONF -a $TEMPCONF $INITRD
- 
-+truncate -s 32765 $TEMPCONF
-+echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
-+xfail $BOOTCONF -a $TEMPCONF $INITRD
-+
- truncate -s 32764 $TEMPCONF
--echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
--xpass $BOOTCONF -a $TEMPCONF $INITRD
-+echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
-+# Test max size across all 4 alignment paddings (0..3 bytes)
-+for sz in 4096 4097 4098 4099; do
-+  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
-+  xpass $BOOTCONF -a $TEMPCONF $INITRD
-+  $BOOTCONF -l $INITRD > $OUTFILE
-+  xpass cmp $TEMPCONF $OUTFILE
-+  xpass $BOOTCONF -d $INITRD
-+  xpass test $(wc -c < $INITRD) -eq $sz
-+done
- 
- echo "Adding same-key values"
- cat > $TEMPCONF << EOF
+ static bool tcp_rtx_probe0_timed_out(const struct sock *sk,
 -- 
 2.53.0
 
