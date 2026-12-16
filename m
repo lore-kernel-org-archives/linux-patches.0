@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439376;
-	b=2aTzS1PT07EN13/B5P4AZR2TFEVvBpDID+AP5y2yXnuPQRkSuCibSk+tIPl6W7j7ddQa
-	 vpqOY4xrV0PML6CLWA5iqXSRGU+OQuz7BGz2qq4kYLWCzgkFigpN56mFNzwAOdxi/rwik
-	 E8AbnsLEJs5omO6mps3Re3CrLGByyUoLRrV0rY4ILTXL2mCTLy0+55sTy+7HDldB3z6DM
-	 bskgqVGwcIBlIhJrWLF/OO7G69BP18MSimAuDyX/tXu20eXAShOtlNwZpPiFT9/x2jDij
-	 eZDOuZrxchw+njnjpC29hj78n3NN+Zmrp38CDgo4UOSwcMb/aqKtU3jOZhnFAxUUhVw==
+	t=1797439379;
+	b=Kj+of9y/PaxbOF76+2dozgAXJxAhUt3YZlqDL1rwY18MqUxIJPmFOREV3EAscb1N/ydc
+	 6Un5IBsWaMuNM8V6h0mL0GhlPKlmM3M0+05+3eEIL5TXXon0ONDQ3i0OPEAoqyZG7fwoo
+	 7Mp195ujesFnly9nk/D011ir0cH+sy8Qy8aqvCt9ZTrysqCqoSLtno93JN0+V6DHq9O5O
+	 ceIngJp9wzqhtJl8jfX8z/uZmeLx7V9aT9Poowp+MKhGujCmxoKSWeX/IriLj8zA+c8ib
+	 kQ3QTvWd3pMubg+zeJr9xnUNreMsDJ6w+N57SQsArFybk6jCK9RgOfL7A2ANQfANi+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4FzrQpJm3RbSRq4ulVlFEN1+DAt2WK6rFVKxSts2vcw=;
-	b=W4I11Qf6ufmydVCE9JEvfquYfs2pPYjxdsSr2QSvZD6TCva/JrsSTeVj1So25imJvRo6
-	 iMkJLuqeef2zK3elbHjp8fDjLlS3GRAqen9BcnRdCUDQbxxQ5t5W+HnMlRc8Z1bVXQFNw
-	 MOr2UfHAq1HMUlN/HsfvtHVFAiav24BpT+7SEuhbRKxeMUFQDaLl0bN7jm9xNrwT3lj0L
-	 xmUNtxNApDw8QQNh1ZSgaBjpsM+d3b6jm1LqmccOzhhk1khlS1qbGikvn0jNFBy/5CLex
-	 bXTBkioxB0i2fqOf426Q7XLO394roNzXKvY6+m9rDJpBYkEmS4yI22Ujm/3K5rWmE4A==
+	bh=q27mE9jhHo1ISHQWpb3jjkuJ4reB44SWDO0Y2t0mgBM=;
+	b=rPTlSo0MFOGZZmI7GAtQGvrLpQKvv9fXirMP9Dovmw3EtCXrII45YQjtPzvSs3l2IKRe
+	 DRVEJk3ZfhFmExzqnCHnnmVl7k6Rl+sTXV5RPPfLCwHm4llFqCs6PecaEFf+pCqeemIEj
+	 VLwlSkpnSW0ZE4+Y+mjn2wBYuh03tOuwVH/W83hYQWrSCCMBXlLCWlK6XxeTXRFNLgmQo
+	 guGupXsCdhNjtpn/Mnj/5Nrpc13EkrYwa/0W5Z/lq7Dm4LBTm/TbgItbcZKYj8j51fjAK
+	 b98V4jZ28Fj5key5UyEYMrqoIt58jlSUm6Z0LTpAcPvG4UdNaE/+WQ1eFNrkumAfDVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CenHgbrt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOfxzcqa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A07B606A322;
-	Wed, 16 Dec 2026 16:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264BB606A31D;
+	Wed, 16 Dec 2026 16:42:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CenHgbrt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ED561F00936;
-	Wed, 16 Dec 2026 16:42:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOfxzcqa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334201F01562;
+	Wed, 16 Dec 2026 16:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439376;
-	bh=4FzrQpJm3RbSRq4ulVlFEN1+DAt2WK6rFVKxSts2vcw=;
+	s=korg; t=1797439378;
+	bh=q27mE9jhHo1ISHQWpb3jjkuJ4reB44SWDO0Y2t0mgBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CenHgbrt6bJWiqFk7ISsIeQTapH4nxhJvrz4KQGsGeYvDrFGmaxTP7/1FhHi/v4x+
-	 3C9I34oS0lFja+kCvBZfXt2Z9Tsa3jtuwz43SQB5XmR/9whm3RO21EPqflZU2F9RS/
-	 lc5s3b3R9Q0GCdIRKuh9sv7ttGw5tQNnbODnKMMU=
+	b=WOfxzcqadz4BuEYZoJGuM8OvLaiBJs6UwVxlxA5AcdP8Hw51eh/oSPpL4QWSqikW6
+	 1hvqRLjgGMNrjv1GdQS2u7y+ABEXzIiXgyGzb9eYrk3j/+pWZdKCiKfoVtsOBOHnX8
+	 jcrXK28ghMSQtT8x5Eei9Qa7OSPYWyVcnohL74e8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Subject: [PATCH 6.18 638/986] usb: gadget: f_ncm: prevent double-free of OS descriptor table
-Date: Wed, 16 Dec 2026 15:48:17 +0100
-Message-ID: <20261216145344.190331858@linuxfoundation.org>
+	Hyunho Song <songhh06101@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>
+Subject: [PATCH 6.18 674/986] ipc/msg: keep expelled receivers from taking new messages
+Date: Wed, 16 Dec 2026 15:48:53 +0100
+Message-ID: <20261216145345.061840011@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,47 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+From: Hyunho Song <songhh06101@gmail.com>
 
-commit 0f02f0a79b33c3e1ce210837b6fcf26819306d5a upstream.
+commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
 
-ncm_bind() allocates an OS descriptor table only when
-cdev->use_os_string is enabled. However, ncm_unbind() frees the
-table and resets f->os_desc_n without clearing f->os_desc_table,
-leaving a dangling pointer.
+Patch series "ipc/msg: prevent reads after queue permission revocation".
 
-When a ConfigFS gadget is unbound, the function object can be reused
-for a subsequent bind. The OS descriptor support can be toggled
-through the ConfigFS os_desc/use attribute, which determines
-cdev->use_os_string on the next bind. If this flag changes from true
-to false between binds, ncm_bind() skips the allocation and leaves
-f->os_desc_table pointing to the previously freed memory.
+A process whose read access to a SysV message queue was revoked by IPC_SET
+can receive a message sent afterward.  A blocked receiver needs no
+capability and can have a different UID from the queue owner.  Patch 1
+prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
+window between the read permission check and waiter insertion.
 
-A subsequent unbind may therefore free the stale pointer again,
-resulting in a double-free.
+IPC_SET wakes all blocked receivers, including those whose read access is
+unchanged.  Each leaves q_receivers when it runs; a receiver that must
+wait again rejoins at the tail, so IPC_SET can change their FIFO order.
+Until they run, a sender queues a message instead of handing it to one of
+them.  An authorized receiver may then take it from the queue.
 
-Set f->os_desc_table to NULL after freeing it to prevent the stale
-pointer from being reused across bind/unbind cycles.
+Waking only receivers whose access was revoked is not a small change.
+IPC_SET runs in the setter's context, but ipcperms() checks current's
+credentials and invokes the security hook.  Deciding which waiters lost
+access would need a way to check each receiver's credentials and security
+policy, with appropriate audit behavior.  Leave that separate from this
+fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
 
-Fixes: 793409292382 ("usb: gadget: f_ncm: Add OS descriptor support")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
-Link: https://patch.msgid.link/20261109061110.80422-1-xinsheng.zhu.ny@gmail.com
+This patch (of 2):
+
+IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
+permission check.  expunge_all() leaves the receiver on q_receivers; a
+sender can hand it a new message before it wakes.  If IPC_SET revoked its
+read access, it receives data that was sent after the revocation.
+
+Mark every receiver that expunge_all() touched and skip it in
+pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
+find it and change its result to -EIDRM.  The sender queues the message
+instead.  On retry, a receiver with read access can take it from the
+queue; a receiver whose read access was revoked gets -EACCES.
+
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 ---
- drivers/usb/gadget/function/f_ncm.c |    1 +
- 1 file changed, 1 insertion(+)
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1771,6 +1771,7 @@ static void ncm_unbind(struct usb_config
- 	hrtimer_cancel(&ncm->task_timer);
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -82,6 +82,7 @@ struct msg_receiver {
+ 	long			r_maxsize;
  
- 	kfree(f->os_desc_table);
-+	f->os_desc_table = NULL;
- 	f->os_desc_n = 0;
+ 	struct msg_msg		*r_msg;
++	bool			r_expunge;
+ };
  
- 	ncm_string_defs[0].id = 0;
+ /* one msg_sender for each sleeping sender */
+@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
+ 		struct task_struct *r_tsk;
+ 
+ 		r_tsk = get_task_struct(msr->r_tsk);
++		/* IPC_RMID must still find this waiter and set -EIDRM. */
++		msr->r_expunge = true;
+ 
+ 		/* see MSG_BARRIER for purpose/pairing */
+ 		smp_store_release(&msr->r_msg, ERR_PTR(res));
+@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
+ 	struct msg_receiver *msr, *t;
+ 
+ 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
++		/* IPC_SET needs the receiver to recheck its access. */
++		if (msr->r_expunge)
++			continue;
+ 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
+ 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
+ 					       msr->r_msgtype, msr->r_mode)) {
+@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
+ 			goto out_unlock0;
+ 		}
+ 
++		msr_d.r_expunge = false;
+ 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
+ 		msr_d.r_tsk = current;
+ 		msr_d.r_msgtype = msgtyp;
 
 
