@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439944;
-	b=ji3zAbxi0Si8yWEUetwhmNEz2/wtKkXheZlDungaEDVPxY4G/C2Hwj+oCP4VJpGVp6Ld
-	 M0Pn6LUO/GgZBKYuTBBF9BWyG/LLTLsiTyIEcMvdcyph0zwxtJbe2+29TmksfEtf8y4mN
-	 hhsd/A8IXxtMnUMcXC4S1FWzUoWeVIeVRiOLhmxf9WR8hMplXtQeIoMQEzk2gO/jwE/bt
-	 ydYJx+hYwzebQcWX51yAb7k8rQd5wulRqbJINVLvAZOjHYunWtBHpHqFFHuXteXz9G8v/
-	 YssOHxKt3XhxdhfoTxbYvgghif2knl/rDpdCy9DiYVtEowedGlT4IlwAqDDZQbxQN2A==
+	t=1797439947;
+	b=owNxjcGnUTx0VKrzcbS9OfMldKzXBmyyb/LSX1WR2KMdKaGXMvvxWeN8kcbiPniiR6ZI
+	 9hZjndkcNJJrhHgIYts7rjsVcepUYf8imlHf9sIgeAwZ6qpxYv/uFnrJPn4UbG+Q6mzCJ
+	 oKT/zQ6JyZ6tH/gF0pwMu3BkRpm1qyajp2x+DlwUblPKn2jGV5yaKyyqZXq4XEVAxxxRN
+	 /D9/LBk7ZikW6+jorm/3mL7qB5nC8ANVzd9Si5LOBkT777SK6yoN8drIl45lfY0IKuoIw
+	 E+Xd0oOoaCBDIPHWGXbbeZBsIjatVp9ag1nmrxl9UCPx2W+OEawfMhGErbOJyBGEsfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+kEOWbYZU4uB3nqNalAw44DT+BUQKN7HmYBVbQDdgCw=;
-	b=nmtZQ/3zQSQ5zUeKDKo2n+q/KSZAwB1oIJbw8Z01CwiT9xgDU+Xqke6PHkfFrUz6QtXr
-	 uQLBzEmIdFc3O7J0AdtvmmzFvuJQ3UHXOvtqSp1O3C3OnjX5X3S6k0KGZ95YUjxJOQp2t
-	 2szPzqyT1vIMt9cBRShW1yO95Me9P+9xGqT9djK6ddF8DXs/P15wq5iF+86YDOl/H9Scl
-	 Y6XlkhGMT9rAbbeqrvj/jmruSxA+Jz//Q/gpFFsLrWLtiGmMbHU2rNHXc9JwvUsPbDu5e
-	 c/NBwXtRi/9WUQWDjIvxDgVCXVTYnE/AhBJVUTrV40hICLV8mtlnJLvZx30NfNF4eGA==
+	bh=OTme/dnGldPE9oJsyO24PdrddOhe3Sf8TORMz24LGWY=;
+	b=m0WrmvOB2q7uAnjyFcwP4HTtbJCTg1DE6TlaFw8bFicEY5QHdpKHh1LUs5938cjZFlqr
+	 iCAXLZfqj05ZY9sPzbjQjoDO/5RN41GjOYqS/ase8JQG9pplu0Ja+d32LLZ01IoiKzsH6
+	 MLx1crBwasxyOgndqNYXYPjpx9bF+xTbkLL0c4xpgMOPpqWT+939N9QFJC+ee3M6rhqPu
+	 hbFt6dVTPZQzcviEPsI2DKxC4BhZVgbaxmBghmWT4T5NwePF1MaZH8htGlqbXAt6MJH4/
+	 BCBPbcKyejk6diZPtLlyP3rKpAG+9g6OTZy06n0pXb6OWNXJI2T4rA/MHirN+4FFaqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xCBI47P+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DsnmwIQH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28741606A31D;
-	Wed, 16 Dec 2026 16:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E990D606A31D;
+	Wed, 16 Dec 2026 16:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xCBI47P+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3B21F00936;
-	Wed, 16 Dec 2026 16:52:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DsnmwIQH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486481F00936;
+	Wed, 16 Dec 2026 16:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439944;
-	bh=+kEOWbYZU4uB3nqNalAw44DT+BUQKN7HmYBVbQDdgCw=;
+	s=korg; t=1797439946;
+	bh=OTme/dnGldPE9oJsyO24PdrddOhe3Sf8TORMz24LGWY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xCBI47P+cajUOPDXAH9w4yySp7CLkCtX+clgFWOTtEXiCjvdX7lQVaklrXWGXf+MC
-	 7EMjPlm9eaAxa4orGpcRyOpwjmHYOsnRo8VZwsLBOtgkzU8I5R38f9PNeC2kQiVc/b
-	 5bid5/r+WDUwWxhPn+tvrMhr2OtDpjmTGo4nW6sw=
+	b=DsnmwIQHasMMDET1vdbRIuL4PG9qmSuaVAciKg0ER4+/IzhD1zXunajuUKMFpRiVg
+	 IZTh1CP3jb491EVd3P6qLZhMjkrxZqOZuyOMP24xc0ZDIyix9ttCp0qajZAFtw+06o
+	 7U8vr06uBevsAJ/gORBkFajf4+yFanGnrwaJ4qZE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Matthias Goergens <matthias.goergens@gmail.com>,
 	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 876/986] ext4: return -EINVAL on hole in ext4_convert_unwritten_extents_atomic()
-Date: Wed, 16 Dec 2026 15:52:15 +0100
-Message-ID: <20261216145349.936023919@linuxfoundation.org>
+Subject: [PATCH 6.18 877/986] ext4: drop extra ea_inode ref in cached-block reuse path
+Date: Wed, 16 Dec 2026 15:52:16 +0100
+Message-ID: <20261216145349.961000216@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,46 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+From: Matthias Goergens <matthias.goergens@gmail.com>
 
-[ Upstream commit 43fd15ef7deb3fb6dbf749112c80046e3c1926fc ]
+[ Upstream commit 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc ]
 
-We should ideally never encounter a hole during the endio conversion as
-that indicates something is wrong with our extent handling. Still if we do
-find a hole at atomic write endio, ext4_map_blocks() returns 0 which would
-be returned back to callers by ext4_convert_unwritten_extents_atomic().
-This can be wrongly interpreted as a success. Fix this by bailing out with
--EINVAL instead.
+ext4_xattr_block_set() takes a reference on the ea_inode via
+ext4_xattr_inode_lookup_create() before it builds the new xattr block.
+The new-block path drops that reference once
+ext4_xattr_inode_inc_ref_all() has counted every entry in the block.
+When a separately built block is discarded in favour of an identical
+cached block, the cached block already counts its entries and the
+lookup reference is left unbalanced.
 
-Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Each affected reuse leaks one on-disk reference, and the ea_inode and
+its data blocks stay allocated after the last xattr referring to them
+is gone.  Setting the same xattr on two files is enough when the value
+needs an EA inode and the entry does not fit in the inode body: the
+second set reuses the first file's block and leaves the ea_inode at
+refcount 2, and removing the xattr from both files leaves it at 1.
+
+Drop the reference when the entry was not written into the old block in
+place.  new_bh != bs->bh is not the right test: the in-place path can
+reach 'inserted' and match a different cached block, and there the
+reference belongs to the old block and ext4_xattr_release_block() drops
+it, so dropping it here too would under-count.  Conversely, new_bh ==
+bs->bh with a cloned s->base (re-setting an unchanged external value on
+a shared block) leaks the reference as well, so the check follows both
+branches.
+
+If the decrement fails the filesystem is already broken: report the
+error and return it without rolling back, putting and clearing ea_inode
+first so that cleanup does not retry the decrement.  The reused block
+keeps its incremented refcount and its block quota charge; e2fsck
+corrects the refcount.
+
+Found by the Sashiko AI review bot while reviewing commit 54b6bd40898d
+("ext4: stop retrying saturated xattr cache entries"):
+https://sashiko.dev/#/patchset/20260802065941.1726052-1-matthias.goergens@gmail.com?part=1
+
+Fixes: 0a46ef234756 ("ext4: do not create EA inode under buffer lock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261023-ext4-atomic-endio-fix-b4-v1-1-f91feb0b9613@linux.ibm.com
+Link: https://patch.msgid.link/20260916071046.2182813-1-matthias.goergens@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
-[ sashal: Changed %llu to %lu to match the unsigned long type of inode->i_ino. ]
+[ sashal: Replaced the unavailable ext4_put_ea_inode() with iput(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/extents.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/ext4/xattr.c |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -4981,6 +4981,14 @@ int ext4_convert_unwritten_extents_atomi
- 		map.m_lblk += ret;
- 		map.m_len = (max_blocks -= ret);
- 		ret = ext4_map_blocks(handle, inode, &map, flags);
-+		if (ret == 0) {
-+			ext4_msg(inode->i_sb, KERN_ERR,
-+				 "inode #%lu: block %u: len %u: "
-+				 "hole found while converting extents for atomic write",
-+				 inode->i_ino, map.m_lblk, map.m_len);
-+			ret = -EINVAL;
-+			break;
-+		}
- 		if (ret != max_blocks)
- 			ext4_msg(inode->i_sb, KERN_INFO,
- 				     "inode #%lu: block %u: len %u: "
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -2121,6 +2121,24 @@ inserted:
+ 			mb_cache_entry_touch(ea_block_cache, ce);
+ 			mb_cache_entry_put(ea_block_cache, ce);
+ 			ce = NULL;
++			if (ea_inode && !(bs->bh && s->base == bs->bh->b_data)) {
++				/*
++				 * The cached block already owns its EA inode
++				 * references.  For an in-place update the lookup
++				 * reference belongs to the old block and is
++				 * dropped when that block is released.
++				 */
++				error = ext4_xattr_inode_dec_ref(handle,
++								 ea_inode);
++				if (error) {
++					EXT4_ERROR_INODE(inode,
++							 "dec ref error=%d",
++							 error);
++					iput(ea_inode);
++					ea_inode = NULL;
++					goto cleanup;
++				}
++			}
+ 		} else if (bs->bh && s->base == bs->bh->b_data) {
+ 			/* We were modifying this block in-place. */
+ 			ea_bdebug(bs->bh, "keeping this block");
 
 
