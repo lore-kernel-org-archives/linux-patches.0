@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440424;
-	b=HeYTyH5Y/KkJd0Ec3HFOIrvWo8oXbc2fumn768yW1u5ExbBzjP59sRIATDIxbbJ2c5p7
-	 XlpOH4UmSS5V56PoKd3g9vMxKtSW+GYsPHP429kUwUdz7cNlmSvYujV1jMjskypBXWzZB
-	 imgA1yU9fBN3sFW47uHeoRKLMmaJ3Lqx95uadn7by9QDSdwkUZDb1amOf0wDF9rOr1Sfm
-	 m4j1r5o9hkKnMpMtxezFgq0XgyxZ0jSV9/jhq1C7i4AhdVh4dCvfXRc/GF2u25EW7IsrU
-	 jM5mYVjoWd+d8UKV6x3c2Mb215CAOAgweG+vU8+BgDZbg60UHXIQ+rAcpXnnUIRq0Sw==
+	t=1797440427;
+	b=x47liaGhXzq2LuvUSHVWs1BJstVTNnGZZ8AI8Pq7LipE2W8JOUO954XDE/5IXnadfGCe
+	 SiwlMVn4677wJtXqo+DGc/KrDSilQoQEcAt7ev+C9ugW0OW8ta2XCJydQoU5O1oLKFg4m
+	 BL5SBRInUPbuLlEpnYLmtuchL98HgrRXBQnaBfxv3Vj4YSWWO/BmvptoS4a12ftCeVFvV
+	 kY/j9gFroN5QSZ5nWajKhzsYhxCw05A9S93tOcUBByO7aTCku9JSz2UFz7OMJbe3dQTSK
+	 LVcagpNHKzFiDimglskqgXiMVNpshHgAEMQ5XfwVli3foN9sSrp+J4QjwgrbD/igO+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fkgYIMnoKIbbZOBCYlyZH58tM22zgEozH6KQYFYQ+k4=;
-	b=EZOzl8L3JOwEtBKJ6LhuogQbSyRdL1aLKN8kveTayH9oNRj5wPIXZno9bOwJ4tqQAqcq
-	 xfP/nVhPVt2+/hIoEkVXvXHRcN8GeW0eGEVIER8tnUs6hBqcFgWYri6tvLuuQA5YYLjsj
-	 D6FdFy+AN92J7Ien3EzDORSLQT6P6azN432nUaiXScBqQRH6lZCPjgb7Y/dIIA4gw/lm5
-	 3o0Se677SV6iJblAGsF16xI+/deGlH2bQg7iKERyi08DvvEm1N6UP23pe7jSU9WkxPiMw
-	 zKNs4+Jr770tj7Iy8D7k+JFkzCKrDpiLPjZnLpRvFCMvvyfWxGweKspl3pDexJbbYGA==
+	bh=8J9C9rPveCbEGcYv7j7BvUiDxDZSTD7ZJxhU3eZIa+Y=;
+	b=hmP6tRfaauoLJ6DwzNbbISHv9FKZ5TpHa02nS+BNH6Mtp4yumhFaXwD9Uu/g6mLwHQzw
+	 c53xPKuqTqH6dDcdY/W5t45pgGOdc9swl38tlzPvDpRSEGOgDTsvnwlXHlsiyjLqaXmRz
+	 QssCvnybpq1RJDAPx34Li4+LNhTrN8bvk2FBy0rA+r8uHxX2Aytgh+np8X9qcxzCrTjsA
+	 N3Ocbf6qHkd5D+GcB3ED/RI7jCfMSbFT9Y1RvaX3XVSpTTMtP1PovNGXCB1RLuFaofD65
+	 HYvRyIwTlxcty4ZWIVomPtzfpb+u0BzAA71opZLwGGZAyn1WG0BKwdUhA7gPTUMdO1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSHl5D9r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZoEG2Hp1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C82606A337;
-	Wed, 16 Dec 2026 17:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F44606A327;
+	Wed, 16 Dec 2026 17:00:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSHl5D9r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C2F91F01562;
-	Wed, 16 Dec 2026 17:00:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZoEG2Hp1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42FBB1F00936;
+	Wed, 16 Dec 2026 17:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440424;
-	bh=fkgYIMnoKIbbZOBCYlyZH58tM22zgEozH6KQYFYQ+k4=;
+	s=korg; t=1797440426;
+	bh=8J9C9rPveCbEGcYv7j7BvUiDxDZSTD7ZJxhU3eZIa+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iSHl5D9rRToXDIn/Bda7VK8fsj+8BoI4Em49BqeNPoXfC0mQBgD8w+kjWKS+7tNji
-	 nLfehGPpqGkc7N59lBqV9FP+xZQh9b/b1AgHySSd1UpOfaxmQAK7odeOvEeftNQXnD
-	 NgMjv+wZjvH8V4AQPYhG4UcCFrzqKkGEvmzD/KI0=
+	b=ZoEG2Hp1gJZbly7JOQVb0ywWurV2Gpyh57iRcbD/g9n1mFEGs7l8IG9Nqbu824HCH
+	 s3IXuoBH9sWJ+pPmkbXKaXNdXAQimdHIBtB5QAhVPYl6Z0yo3MefHtL6wfVKF+xpUa
+	 cGY4QV5kcU7yZqGGbhg9x61XiWRzHeFzbMHkfbcY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 064/747] neighbour: Enforce min/max to NDTPA_INTERVAL_PROBE_TIME_MS.
-Date: Wed, 16 Dec 2026 15:42:14 +0100
-Message-ID: <20261216145307.388127264@linuxfoundation.org>
+Subject: [PATCH 6.12 065/747] tracing/probes: Zero out faulted dereferenced fields
+Date: Wed, 16 Dec 2026 15:42:15 +0100
+Message-ID: <20261216145307.414973936@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,120 +68,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit 6d79b223ec44ada58ad37db42f539b60985a7722 upstream.
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-NDTPA_INTERVAL_PROBE_TIME_MS sets .type and .min but misses
-.validation_type, so no validation is applied:
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 0}}'
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Moreover, nla_get_msecs() uses msecs_to_jiffies(), and u64 is
-silently cast to u32, so a larger value can bypass the min check:
+~# trace-cmd start -e tracepoints:sched
 
-  e.g. 4294967296 == 0x100000000
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
 
-  # ynl --family rt-neigh --do setneightbl \
-  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 4294967296}}'
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
 
-  # ynl --family rt-neigh --dump getneightbl --output-json | \
-  jq '.[] | select(.name == "arp_cache" and has("config"))
-          | .parms["interval-probe-time-ms"]'
-  0
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
 
-msecs_to_jiffies() returns MAX_JIFFY_OFFSET if the value is
-larger than INT_MAX.  Also, INT_MAX ms overflows int NEIGH_VAR()
-when HZ > 1000 (Alpha, MIPS), and passing a negative integer to
-queue_delayed_work(unsigned long delay) causes sign extension,
-which wraps around the expiry time to the past, resulting in it
-being handled as 0 delay in the timer wheel.
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
 
-Let's use NLA_POLICY_FULL_RANGE() and limit the max to 1 day.
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
 
-The same max check is applied to sysctl as well.
+Now all pgd are zero when mm is zero.
 
-Note that this controls the probe interval for NTF_MANAGED
-entries, so the max of 1 day is unlikely to break any
-deployments.
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
 
-Fixes: 211da42eaa45 ("net, neigh: introduce interval_probe_time_ms for periodic probe")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260909233143.2401847-3-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.12.y: omit absent rt-neigh YAML schema ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Replaced the upstream memory and string helper wrappers with inline checks using a precomputed address in process_fetch_insn_bottom(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/networking/ip-sysctl.rst |  2 +-
- net/core/neighbour.c                   | 17 +++++++++++++----
- 2 files changed, 14 insertions(+), 5 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
-index a247467642f58..7b652ec6bf543 100644
---- a/Documentation/networking/ip-sysctl.rst
-+++ b/Documentation/networking/ip-sysctl.rst
-@@ -221,7 +221,7 @@ neigh/default/unres_qlen - INTEGER
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 6991ab3b9e0b9..8b80f49d840c4 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
- neigh/default/interval_probe_time_ms - INTEGER
- 	The probe interval for neighbor entries with NTF_MANAGED flag,
--	the min value is 1.
-+	the min value is 1, and the max value is 86400000 (1 day).
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -138,41 +139,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
- 	Default: 5000
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
-diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 172974574f18f..d04266d30c378 100644
---- a/net/core/neighbour.c
-+++ b/net/core/neighbour.c
-@@ -2304,6 +2304,13 @@ static const struct nla_policy nl_neightbl_policy[NDTA_MAX+1] = {
- 	[NDTA_PARMS]		= { .type = NLA_NESTED },
- };
- 
-+#define NTBL_PARM_MS_MAX	(24 * 60 * 60 * MSEC_PER_SEC)
-+
-+static const struct netlink_range_validation nl_ntbl_parm_ms_range = {
-+	.min = 1,
-+	.max = NTBL_PARM_MS_MAX,
-+};
-+
- static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_IFINDEX]			= { .type = NLA_U32 },
- 	[NDTPA_QUEUE_LEN]		= { .type = NLA_U32 },
-@@ -2320,7 +2327,8 @@ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
- 	[NDTPA_ANYCAST_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_PROXY_DELAY]		= { .type = NLA_U64 },
- 	[NDTPA_LOCKTIME]		= { .type = NLA_U64 },
--	[NDTPA_INTERVAL_PROBE_TIME_MS]	= { .type = NLA_U64, .min = 1 },
-+	[NDTPA_INTERVAL_PROBE_TIME_MS]	= NLA_POLICY_FULL_RANGE(NLA_U64,
-+								&nl_ntbl_parm_ms_range),
- };
- 
- static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
-@@ -3631,12 +3639,13 @@ static int neigh_proc_dointvec_ms_jiffies_positive(const struct ctl_table *ctl,
- 						   void *buffer, size_t *lenp, loff_t *ppos)
- {
- 	struct ctl_table tmp = *ctl;
--	int ret;
-+	int ret, min, max;
- 
--	int min = msecs_to_jiffies(1);
-+	min = msecs_to_jiffies(1);
-+	max = msecs_to_jiffies(NTBL_PARM_MS_MAX);
- 
- 	tmp.extra1 = &min;
--	tmp.extra2 = NULL;
-+	tmp.extra2 = &max;
- 
- 	ret = proc_dointvec_ms_jiffies_minmax(&tmp, write, buffer, lenp, ppos);
- 	neigh_proc_update(ctl, write);
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -185,22 +187,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -224,11 +232,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
 
