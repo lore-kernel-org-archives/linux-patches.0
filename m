@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442949;
-	b=3+/gEjU9rPLt9uPwGtPU9NdjgvUXDRfiLQT8GjBrmjlAUTdTenXOyPmLm9BI3EnlptAl
-	 Edivr3AyfbCClUxAFkw6ZYNNiE2SPs/kaBfK43Jgb7EVvq4dwbxr/qsD5qjjXk6gb/1r7
-	 pUDmlVgxPC39DZp4RcXfgjIZ5IrNDSR5DFBfROgESgSfUqdrPjAMRExU2d+TmyxIJh/ym
-	 PfHq/qVLCq6j9/EeaFh8EDjQE0HM//ac7mvPqmAtET/bNYEak+pdLlOZ+VwaJJr6zXmg9
-	 EyaBnHUlzRAS3OrWNAXkAvUKH+lwUoS1LUoFkMjBI8QQjE6x7FSc+Cjkubirr2qwi5g==
+	t=1797442951;
+	b=CtpiqrR6Q9UJ6Dp0e9uLZ1lx/GPmv/hmgkUBVnGpyotmbyjWDSkFZxmmaVQqeQTWuYXy
+	 kIgQORkFBLEBe6hpvaDpszCqo55P9XlN8YK4zq+epSD+1TXmX1XpmmIByTmR/OW1XaQJE
+	 ox9sP8b0GKOlaNrjXUkxVoaG/k5G5d2aTi6UmIp+ug+JgfOi+ETd8mC3//0vxXqUP4kP9
+	 BgrVRuPLHVdQUz0tKcftmTBnS9n2xvvA5mThCkwP+JJ7ITMU1ddectCvKpl4G6GfKxDka
+	 Clgb6+ijiRaLzBzK8JiSyDAfU0N7FXp/nOZs/MNO5jo5AT8zCsSEyS76O7vNpyfF9hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kzksUg3OjBLECS7bN/19K/LvbTEH9rYkQBlrppy7zdE=;
-	b=2Tj47jYzmRmHF2L5ZJH3ljzkLbQ/vx7HUW27InmnpaOR6/3FcWPwgfF/DOEPLCJ9GwTm
-	 Gx+QXR4/5EcakTq0v2GOYM2scAU0B0a/u0snZaSRtELoKSVH6a/MKfHpq7RalT+RoDT1G
-	 oGIC/5f/gplwgC5uW7oXo403M913CtXtbh3+3IwGGWqnw92ceOXxm+zbxixQ0WmiZgb7+
-	 Ui5b/cQ6lI4Bv50R3VUlziwwugoOfOAmPTxTsuETPVXsX1NJFsV6eqgpH5XoUxP0vjv05
-	 LPlldNlUK5CM+DrtbumCI0CEQXP6WNQz1s4IlIzx21kGeJhCAJqtYqbVp1HK/eufMAQ==
+	bh=WS17XHukslh8eMWI7rQ2V7iyEecgq1rblzDl6fQA31w=;
+	b=P3rK2eln9ZZiZMCQ+3TDTQpCnZTAvZMQg8MQOti3iK/hlBeEB0cCKjgipgWcuVDnkBYM
+	 5mU2covFG2dCvfETUfWsysWCNldbylo2UWf0H25AARJ0FwR561PI/ymOkcrTQCrTu+Lir
+	 JJI8gixOFeir81xnGGgRBH+nBr5fjqu+nAUs8uKGeuhs2E2NgkiPozGmgg6+Eh9SdudjJ
+	 gCAT8U+riu2z6B3DVuYNv0XK26DCuH5szS7eCFnhvUon34Gyg6fJQ5hW09WxF4IJbOArU
+	 9ABQMh4OPOZjOXvWdprJdZZ75AxohbWFn83/rWg2X39TbPNrE8b1SIMxC3VrZNahn3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbP4Yx9z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPLfVRc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7C4606A320;
-	Wed, 16 Dec 2026 17:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E07606A31D;
+	Wed, 16 Dec 2026 17:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbP4Yx9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C70F1F00936;
-	Wed, 16 Dec 2026 17:42:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eHPLfVRc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C7B1F00936;
+	Wed, 16 Dec 2026 17:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442948;
-	bh=kzksUg3OjBLECS7bN/19K/LvbTEH9rYkQBlrppy7zdE=;
+	s=korg; t=1797442951;
+	bh=WS17XHukslh8eMWI7rQ2V7iyEecgq1rblzDl6fQA31w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qbP4Yx9zjNUV9nJW9sa3QAsXDHdpKygUQQ/IuQWMJqvd5D5HZJchg6qCKbFHNJope
-	 Fx/t+rV32EfO8yXpYMs9o8gFgqy5htBJsbn+RugZBZ5c//3uZ1uB8LGTozXbyXaxbP
-	 aYK3li2plPq+XUN1Y+jNTXSkl6AZ30s90KUI4rMs=
+	b=eHPLfVRcuoEEojBK8iPNliLp5NJCqGgPb4K0H2PCciuqWYcUIpfM+lP72QItytsww
+	 LPH0FtyDt7phAMYsHNK6Z4IBeEKfV8fTEcEKgNPMZEKrqFxFjuLolq5MojyC2v3ZvK
+	 cfHn9kXk/RfOOKhgW/aPNr7DG+InU3WPCpDOPqdU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <error27@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 218/631] drm/vmwgfx: Fix NULL vs error pointer bug in vmw_prime_import_sg_table()
-Date: Wed, 16 Dec 2026 15:46:34 +0100
-Message-ID: <20261216145259.917042835@linuxfoundation.org>
+Subject: [PATCH 6.6 219/631] tools: gpio: gpio-watch: do not clobber errno on read error
+Date: Wed, 16 Dec 2026 15:46:35 +0100
+Message-ID: <20261216145259.944914874@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,51 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <error27@gmail.com>
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-[ Upstream commit 1914e9ac680d04613d25e545a2733d2e4d870fe3 ]
+[ Upstream commit 845dbb71d620c8f76ed63fa2cd25008194ad3426 ]
 
-The vmw_prime_import_sg_table() function is expected to return error
-pointers on error and not NULL.  Otherwise it leads to a NULL dereference
-in the caller drm_gem_prime_import_dev().
+gpio-watch reads line change events from a gpiochip character device
+and reports a read() error or short read with perror(), which prints
+strerror(errno).  If read() fails, say with EINTR, the inner
 
-Propagate the error code from vmw_bo_create().
+	if (rd != sizeof(chg))
+		errno = EIO;
 
-Fixes: b32233acceff ("drm/vmwgfx: Fix prime import/export")
-Signed-off-by: Dan Carpenter <error27@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/akPFZ-e9usvsYgf_@stanley.mountain
+replaces the real errno with EIO, so the message always reports
+"Input/output error" instead of the actual cause.
+
+Only synthesize EIO for short reads (rd >= 0), keeping the errno
+that read() set when it failed.
+
+Fixes: 33f0c47b8fb4 ("tools: gpio: implement gpio-watch")
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261113035723.2215-1-gubin@cmss.chinamobile.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_gem.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/gpio/gpio-watch.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-index 30f7e608dab38..b0bc0451e58af 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-@@ -158,7 +158,7 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
- {
- 	int ret;
- 	struct vmw_private *dev_priv = vmw_priv(dev);
--	struct drm_gem_object *gem = NULL;
-+	struct drm_gem_object *gem;
- 	struct vmw_bo *vbo;
- 	struct vmw_bo_params params = {
- 		.domain = (dev_priv->has_mob) ? VMW_BO_DOMAIN_SYS : VMW_BO_DOMAIN_VRAM,
-@@ -175,8 +175,10 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
- 	dma_resv_lock(params.resv, NULL);
+diff --git a/tools/gpio/gpio-watch.c b/tools/gpio/gpio-watch.c
+index 41e76d2441922..e7733cedcf0d6 100644
+--- a/tools/gpio/gpio-watch.c
++++ b/tools/gpio/gpio-watch.c
+@@ -64,7 +64,7 @@ int main(int argc, char **argv)
+ 			memset(&chg, 0, sizeof(chg));
+ 			rd = read(pfd.fd, &chg, sizeof(chg));
+ 			if (rd < 0 || rd != sizeof(chg)) {
+-				if (rd != sizeof(chg))
++				if (rd >= 0 && rd != sizeof(chg))
+ 					errno = EIO;
  
- 	ret = vmw_bo_create(dev_priv, &params, &vbo);
--	if (ret != 0)
-+	if (ret != 0) {
-+		gem = ERR_PTR(ret);
- 		goto out_no_bo;
-+	}
- 
- 	vbo->tbo.base.funcs = &vmw_gem_object_funcs;
- 
+ 				perror("error reading line change event");
 -- 
 2.53.0
 
