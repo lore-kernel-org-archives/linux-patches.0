@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435029;
-	b=xIVOrx15tp8ZGIkkLu06AH+EwiVc8hSqOBBqbJo9n8ANZW9Xj4PL0EiOZ+KK2K/8uhqf
-	 AOQbrg09hSoH53tUe7Q6UIrhmnOvjVRzEqaRWy4PRr+GQED/+gYQzF9XpxeBRe6HVTbfC
-	 T/TtvgWtJpEbV5MPTGOpZ/qVp9/QU2T3EEO7MnjSrBfLe83d1jNTwGoqn/G4G5m+pHPeE
-	 N/RO9k/S6E3aWlRVpnAXcPH0MtqIlqv0R1mpcu8pE6o3KmQkXBUn/sdcaKAcPBOeR5UGR
-	 zVZxoQXmfgGcU/ILAaodRbKL7qSTwkX7sv+GNq+Pnt03UBlNqAFTGcBhjaPutKAXoMQ==
+	t=1797435031;
+	b=hYRNBmsJyw7d2TQwsrbaU7kSJIbfLW55AFK7spx4CwCmnnodTsa3ej98AySReSMgLpUQ
+	 Sm0qxOR8Krem5jggGM9XUfJjfJbZ12tHfZK3PgjYRbTvLSRhI4l3SJRAMuHNBn2GM4udc
+	 FW9OeOX41nqcOfd/5jsyUz+NWvuUQhHOB9DymOBpjfSnEXVaV7r2UvMlkKPCjHSNMcUg5
+	 TZuNEHI8SSvDGQ0GNlp59WIzq3FDKps259Zo/uwL3lpkrdXN+A6lNoIyGyyIzr/UBVYtC
+	 fTu3vJ3+NV8o9ZZJqVP2NnPDPuaFVEMciPGdODt68GRz78tS0IWBODogTmqprotDhCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oZNfjT7nC3jujCQ2Ozyd4Orsk8AkJQel8NdwBsA9Vf4=;
-	b=Zmbdeo1ZRDRvVpE647H82eUWJrMMsNkiOZntSbkb001xKIMW1UPFR1M1pJXrS4Jv/WgJ
-	 /3IfsDcq1zy710eY5grIZKYCNnpRRTHGv5Ee6vHumVPTTDSuOCXTAO3A0/LqUpTdPpNEu
-	 cwfF9c9dObmtMgp8zkjoB8upSLUMpYw35hszNTgP2s6rT4iDEAYVPdSYGFcZisNYBcY5B
-	 30ZrqjMsf8bS+JkZV4t0CSrLCKHay60Pgaa3yuwZVeNw8TOy+tk1Rvgk6ZlAJSt8ECqod
-	 ncclOZ6vieVo2V0plkDM7/kGcMOJVKuScFGgzU4bLswvjJ57wAGN4nwrFONWXHwXpFw==
+	bh=7dMEa5XLaGInSv3YYvaKqQSnP5mxtIvwPiRxo4HqfNI=;
+	b=I4pPoakvR2m2oyjpi6qqmEIEc5nPg5LBZhS6PQLqtKtmOwqe2SAe63sYJuJEp+07TRY2
+	 qpV/747O9aZkGnrJJWmVBMzxH0k95sqVgD1Qw3vhnh10mA32svdh9atxEpafMf7wu+uCG
+	 N+dmmaJJ4KkUpJOKADxuUUw+OQYDQAVDF6SnMZWvC1U81AubxlncWwCF8ueQUTqvL+Pwu
+	 oJbNNrOTjf7HjpQNxFbngjsSC7fxnQn/zA8sqvtJwB1mRiURLPPLIhm8oN6XxRaBvbfSR
+	 /tjRzJTkQHHFJs/SjqM0syMwb2nYduWh9OOioPTboV7SJ3LKzUCB6eKmnD/kdxCdiMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3NrBive;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e751qhCx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077A6606A329;
-	Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57921606A327;
+	Wed, 16 Dec 2026 15:30:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3NrBive
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7E371F01562;
-	Wed, 16 Dec 2026 15:30:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e751qhCx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A721F01562;
+	Wed, 16 Dec 2026 15:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435028;
-	bh=oZNfjT7nC3jujCQ2Ozyd4Orsk8AkJQel8NdwBsA9Vf4=;
+	s=korg; t=1797435031;
+	bh=7dMEa5XLaGInSv3YYvaKqQSnP5mxtIvwPiRxo4HqfNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G3NrBive251bdWJkCvhjJRLZ9oxAAWAt9KXUCbwXuvmYYXzb51mDCC9/0dJaaUjji
-	 Cmxx8Oa8LZoyTxABpFmPXUohV2iWW3yj/FLwGYxr8nYSJeZBKsIoW8wXxDfORjNuXv
-	 IYsuwiRlTZx8hW7RxhgGtv2Gao07GK7Oiramr2AQ=
+	b=e751qhCxiEo84uW88BhkkZiVhWeZ6rXG4ATON+q2HcQ7x+gAA7tqhKnFFYnCL5feu
+	 bEOF4Umd0m9IZDWUjXlciXjEwtRemaxQFBe6eqnXoTAX1/0c6pLLUWGeCqy9NdMIWB
+	 4Jv9JZy6tlvOB9jrdKEjEWSsBJt4djsoPYi5PUO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John Garry <john.garry@linux.dev>,
-	Bart Van Assche <bvanassche@acm.org>,
+	Daniel Wade <danjwade95@gmail.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 0554/1124] scsi: core: Clear cmd->flags for terminal queuing error
-Date: Wed, 16 Dec 2026 15:44:55 +0100
-Message-ID: <20261216145356.405696506@linuxfoundation.org>
+Subject: [PATCH 7.3 0555/1124] scsi: target: iscsi: Queue login_work under sk_callback_lock
+Date: Wed, 16 Dec 2026 15:44:56 +0100
+Message-ID: <20261216145356.435408503@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,61 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: John Garry <john.garry@linux.dev>
+From: Daniel Wade <danjwade95@gmail.com>
 
-commit ef6c90a59d5ca5d2cb3ec02b11b65b3407d36a23 upstream.
+commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
 
-If a request can't be queued in scsi_queue_rq(), then we error out with a
-blk_status_t code. Such a scenario may be the scsi_device has its transport
-offline.
+iscsi_target_sk_state_change() drops sk_callback_lock before queueing
+conn->login_work:
 
-For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
-in the block layer. For other errors, the block layer ends the request and
-so we won't see it again (until recycled).
+	write_unlock_bh(&sk->sk_callback_lock);
+	orig_state_change(sk);
+	if (!state)
+		schedule_delayed_work(&conn->login_work, 0);
 
-Normally when a request completes scmd->flags is cleared in
-scsi_end_request().
+Racing this, iscsi_target_do_login_rx() can take its err: path, which
+restores the socket callbacks, calls cancel_delayed_work() and then frees
+conn. The cancel does not help: the callback read conn from
+sk->sk_user_data before the unlock, so clearing it changes nothing, and
+cancel_delayed_work() cannot cancel a queueing that has not happened
+yet. Nor can the err: path wait for it, being itself login_work.
 
-However for the error scenario mentioned above, scsi_end_request() is not
-called and so scmd->flags is not cleared. As such, when the request is
-recycled we see the old value in scmd->flags.
+The callback can therefore queue login_work after the cancel has run, and
+conn is freed with that work still linked on a worker pool's list.  The
+core then unlinks it, reading the list pointers out of the freed object and
+writing through them:
 
-Fix this issue by clearing scmd->flags in the error scenario mentioned by
-calling scsi_cleanup_rq().
+  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
+  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
+  Call Trace:
+   move_linked_works+0xa7/0x2a0
+   assign_work+0x168/0x3c0
+   worker_thread+0x3f2/0xd10
+  Freed by task 32:
+   kfree+0x179/0x530
+   iscsi_target_do_login_rx+0x3b7/0x7e0
+  Last potentially related work creation:
+   queue_delayed_work_on+0x80/0x90
+   tcp_fin+0x238/0x470
 
-Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
-Cc: stable@vger.kernel.org # v6.1+
-Signed-off-by: John Garry <john.garry@linux.dev>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261130075402.113855-1-john.garry@linux.dev
+CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
+
+The window is a couple of microseconds against an idle target, but it
+widens to milliseconds while many logins are in flight. An unauthenticated
+initiator looping logins against 64 portals faulted an unmodified 6.12.117
+once in 19577 attempts, on a stock config with no sanitizers, that time
+inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
+the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
+user reaching the portal on loopback hits it far more often, about once per
+258 attempts.
+
+Either path oopses in a kworker. With panic_on_oops set the machine goes
+down with it. No credentials are needed: the race is in login negotiation,
+so any host able to reach the portal can trigger it.
+
+iscsi_target_sk_data_ready() already queues login_work while holding
+sk_callback_lock. Doing the same here makes the read of conn and the
+queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
+sk->sk_user_data under the same lock. Either the work is queued first and
+the following cancel_delayed_work() finds it, or the clear happens first
+and the callback returns at the !conn check without
+queueing. orig_state_change() is still called after the unlock.
+
+With the patch applied that local reproducer makes 11212 attempts without a
+fault.
+
+Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/scsi_lib.c |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/scsi/scsi_lib.c
-+++ b/drivers/scsi/scsi_lib.c
-@@ -1952,8 +1952,7 @@ out_put_budget:
- 		break;
- 	case BLK_STS_AGAIN:
- 		cmd->result = DID_BUS_BUSY << 16;
--		if (req->rq_flags & RQF_DONTPREP)
--			scsi_mq_uninit_cmd(cmd);
-+		scsi_cleanup_rq(req);
- 		break;
- 	default:
- 		if (unlikely(!scsi_device_online(sdev)))
-@@ -1965,8 +1964,8 @@ out_put_budget:
- 		 * we hit an error, as we will never see this command
- 		 * again.
- 		 */
--		if (req->rq_flags & RQF_DONTPREP)
--			scsi_mq_uninit_cmd(cmd);
-+		scsi_cleanup_rq(req);
-+
- 		scsi_run_queue_async(sdev);
- 		break;
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -715,12 +715,12 @@ static void iscsi_target_sk_state_change
+ 		pr_debug("iscsi_target_sk_state_change got failed state\n");
+ 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
+ 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
++		if (!state)
++			schedule_delayed_work(&conn->login_work, 0);
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 
+ 		orig_state_change(sk);
+ 
+-		if (!state)
+-			schedule_delayed_work(&conn->login_work, 0);
+ 		return;
  	}
+ 	write_unlock_bh(&sk->sk_callback_lock);
 
 
