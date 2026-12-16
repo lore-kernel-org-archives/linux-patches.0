@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439490;
-	b=mRMY2aRIQnf7qZIUeqr8c9AD03yDtDTIYdeb3kp0YrPAm4N6G7NtE44BnebLxbhuXFSy
-	 wn5IPij1v3HK5fcAgdv1x8vIJNax1k/bHuoS9fhAM2Dc3cBynoY66fS7gHTbK56ZoNxFq
-	 mB7oLgmtomgwA2l9iROrOTdmkcsk0fRgK9yZ4dNP9bsNe7LGWKVPFFtJWQkmhiPecfUlB
-	 TDiYiZzCCmsNOBQdDjFqbfYgHMzI87UaVVERfL0jpWzrIZl5ECf4N+vxETBH2i1aGhojY
-	 dMiNPRmHvrNzcZTp1bZxZOmCDyj6Q4EWLt5YKMobnEnCITT9sBYWiJECaoIY10TzXUQ==
+	t=1797439492;
+	b=mE2d1rrn8sMKZqsDk8SYSQ4iCxSljrB3gYShNceVkZTCKsOMMZTwKGBm2LUSaXEIT9Xc
+	 iFO4Nliu45J3nI49qXEOBzj/Qyp1mirs4u+aNfI9snbtaPrDEwesiz39yd6cdRpSQCz8L
+	 KwR3+LJQy/ShvXhq8vDfy2Py2WOAci2S5Nga2s8fkarCPRRcSb49bAgG2xaCKK9GYvuF8
+	 by+qiOjUOlDmmI91TtVRQV4idHtbJjCqXz5RyJeeMHjIapEOgnQKE2+M6Hk+R/9OIGbWY
+	 eA0uGyCuvt1/VoELp+Q7ijqsiE2f3Av2o7rviJRI8JRBgq/5/RK+ArQa4CQ+vXpxMbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439492;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jiz/s5VAy+WR8sk1b+5goia4L6Ulm2BQbStIFlvUIcY=;
-	b=xMhpgB0459PVTym6BJf+lFzTDqDtWVVNBGxA24iD1Tzsi7IKxEFAasK2ktsHpvSetzY/
-	 T1afx90u7edqUlJsV/A6HTLk7E/C2KvY/Bz3GY6cmexJcebf+MhneV/nlSnf9hfpab47N
-	 W+1bGKb6xCxJfKbGRffpmlhkf9M7jFQfy9izNpzFTYGMe6ze4bWJWCtq9Los82D90I0Q/
-	 X0n3vQXIi1y5xjpd5NoxkyPouRAwX98NKdCD0AXM6ouIpIi257GB3LwM0zBqB9kqgk6Wj
-	 pIAuGZLVcmvyBSlq2PKIrX0q/eTTrEq/Zy0YVB5GpyIUyAj2d0NwsfkCF/WCAta+cng==
+	bh=5+LJWByIa8GM/7wsqkOzc9lvxNNM5V2CAE+LqH6iyXM=;
+	b=mjNkGqrnD5JrM6s6xh8SZfTUgxlRyBHFrvdLHVsoIbBz8dv09galJlTcmKhEjTs+CoSi
+	 EJmWBVMQ3+YOXQWpu4Q7LYymZldMSmGSXGn9rVFW1KwiKVfjGuLOydWnNX+vuWrdFv2vr
+	 Ik6vgtXkatbTKEvMeJPKvXCzBsAKhF+D5JfatOKQ9xs2UHJapTNkqFeZC5/NttEk1pIMH
+	 vW+rF5Rage8S56LONvmCivpwf3LBCGuybB/VFETNvYbdq22LSsXh8+K3iXZT8nbNGJE8N
+	 pUUQvtjvNsQVNbuZHRk90aZzEuwJL1zWDUyIgTkvIK/jnj+n4PuCBFtyqDWavsLsKLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X15LeKD9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DnbkiExr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8DF606A31D;
-	Wed, 16 Dec 2026 16:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7E2606A31D;
+	Wed, 16 Dec 2026 16:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X15LeKD9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62AAD1F00936;
-	Wed, 16 Dec 2026 16:44:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DnbkiExr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F091F00936;
+	Wed, 16 Dec 2026 16:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439489;
-	bh=Jiz/s5VAy+WR8sk1b+5goia4L6Ulm2BQbStIFlvUIcY=;
+	s=korg; t=1797439492;
+	bh=5+LJWByIa8GM/7wsqkOzc9lvxNNM5V2CAE+LqH6iyXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X15LeKD9mF/nSD9d4LLxYZiX54K321F1F3mo4bHk6+L8uMMOHJL1VllfPPQBQjJgf
-	 3wZgIkm9aP08TMXHJxBfiQY165Zwc71O0fl8Fuq/VUT+MW83wypOXBnBUImKcfXHlG
-	 56wqtjjzLD3+Zu5pf2mWqSt23uOp1e/pJY+2khHA=
+	b=DnbkiExrgWF5wqFfOTTjZ9wZ/a36Kun2BAMwFPzmdUCQ472p5d/r6WmuNsskoymrC
+	 It6M+SMYVUdv5QIGT8yUsOLJ+0CoJ/z+rkjCs3Jh1aaBuf/+0QMQUiZpIwOdHXjBzY
+	 OgPPtA5qTevyOMlRi/eisX5awOQosvfdtCk8xNSU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 6.18 714/986] clk: samsung: exynos5-subcmu: Use pm_runtime_get_sync() during probe
-Date: Wed, 16 Dec 2026 15:49:33 +0100
-Message-ID: <20261216145346.021928320@linuxfoundation.org>
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 679/986] tap: clear the socket file pointer on release to fix a struct file UAF
+Date: Wed, 16 Dec 2026 15:48:58 +0100
+Message-ID: <20261216145345.180551602@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,36 +67,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 73cb3b59548acce1d9fcf6d5a8c3468391dc4580 upstream.
+commit 602cf8a57e5b474e23240e5c86c800691cff07cd upstream.
 
-The clocks are registered right after pm_runtime_get(), which only
-schedules a resume asynchronously and doesn't guarantee the device (and
-its power domain) is active yet. Use pm_runtime_get_sync() to ensure the
-power domain is really on while the clock registers are accessed during
-the registration.
+tap_open() stores the file in the socket embedded in the tap_queue,
+and nothing has ever cleared it when the file is released. As in tun,
+a frame written to the fd keeps the socket alive after close(), and
+sk->sk_socket->file then points to a freed struct file.
 
-Fixes: b06a532bf1fa ("clk: samsung: Add Exynos5 sub-CMU clock driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261030075325.517182-3-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+A frame written to a macvtap device on top of a bridge reaches
+nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID
+makes it read file->f_cred through that pointer, a use-after-free:
+
+  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
+  Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272
+
+nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so
+once the freed memory has been reused for data the user controls, f_cred
+is an address of the user's choosing and the eight bytes stored there
+are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN
+in the network namespace of the device and access to its /dev/tapN
+node, which is not world-accessible the way /dev/net/tun usually is.
+
+Fix this by clearing the pointer in tap_release(), as __sock_release()
+does for other sockets. vhost-net also uses the pointer, but only
+while it holds a reference to the file.
+
+Trees before v7.1 need the clear to be done under sk_callback_lock,
+which the netfilter readers still take there.
+
+Fixes: 501c774cb13c ("net/macvtap: add vhost support")
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261128174844.53113-3-juanagusnicco@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/clk/samsung/clk-exynos5-subcmu.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/tap.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/clk/samsung/clk-exynos5-subcmu.c
-+++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
-@@ -105,7 +105,7 @@ static int __init exynos5_subcmu_probe(s
- 
- 	pm_runtime_set_suspended(dev);
- 	pm_runtime_enable(dev);
--	pm_runtime_get(dev);
-+	pm_runtime_get_sync(dev);
- 
- 	ctx->dev = dev;
- 	samsung_clk_register_div(ctx, info->div_clks, info->nr_div_clks);
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -517,6 +517,8 @@ err:
+ static int tap_release(struct inode *inode, struct file *file)
+ {
+ 	struct tap_queue *q = file->private_data;
++
++	WRITE_ONCE(q->sock.file, NULL);
+ 	tap_put_queue(q);
+ 	return 0;
+ }
 
 
