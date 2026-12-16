@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438633;
-	b=NlF4gcGPHuNYbXngW1a+/uv80FTrEhhydndxVT4foP/Ejy2V098KGQpGT4WycOKUvfei
-	 vHGZgucpcKc/GnngiKaJcPsDy5pnanhnGhAAaeb8whvpuBVMPu8PefC7QR7QRbSHt4sh2
-	 tV2whb1znRT46an7vYAOCd0FZEItU43PSIRKsVM8FIdN1K9COn0OO6NLgm8KTWOAkaQ4I
-	 9D1xgMWa6ZR6NcuXhhucOIfziLtxzFs8XJ/fS0jmyrH+ZucjgnzNf6RrpjKh8ECMOFPis
-	 lEh6qpXsau+tDCKXn5oOPiVY4rXL4T3fMj82Iq/Z1r9qnOyfDdjULynI5mjJ1BEkVcQ==
+	t=1797438636;
+	b=3nRIWUnCBu1JfFoywm5UqGEy0rVCqqKEThF9oo5ziGA50jVf0Edj1eZVBrPNutKO0gCp
+	 gPLRHLVaz5akKnEs2HaIUCaP8/f5XvzCzRtgA/nD7tK7wJSrWVzYmUqtiljK7vhaGNTHd
+	 TYNoSEicgWUs87LBylf5x6EMYjDBTOJE0IWsWqMtDB4lNy380UaOT7Zw5Gcc8swVhBu3F
+	 Bi9uJHnaJ4ZloiKG+oftzV2U94soskfWWhMfHtCt/6Shj9EVED4iWQm/FNeDavDzREB+n
+	 MTRJKu9iS4yOQlepIa8fwQfw+GvsjwWVYccT5UQKN/Bs8vPm37dfSc6WTqAu2tsFAEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UwsBi50yaqvl19Fi7ubaTDLVvF2mRB21aieGejxBg8A=;
-	b=rsvqA5Te/E0av71NUdR5hDKNkUEUzw8sCIH2twWttMQoU9Q3F2LoCMVMBSajOL3ndia1
-	 htyfo1wbeJWX5/jkoZk3q74UhfMvxPb0EN7TKcpTnBriDalORJUl5eMNSJQrGsi/YQZgj
-	 J1k52nNbBpaMdnfNwa3iPDS3PdVcpAUEly4aV3atWUtpJhxmtAVlQj0YzOAu0G+T+m583
-	 gz3xlliwh7ZaSLQRf2qQ5zlG1XKYIg4U1vp7WKliPpuxdUU7G1E1MSbpQFZjCXYOZlTjd
-	 j0iBQYxLPLU0xlnzmolQYeoYw+SG5DVTLIfc8gNQeH3Up0ka1aIgMJxjmHHPKVpKKgA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=wafsQT+LDF8VJx4EBUtMKYEKgnidxIrfoKK3C/egXKs=;
+	b=teMstICYLbzASupdsRHoL/wzGsQJBOL+i9zlguPS9E/aTuix3mGLG9H8H/HCVHWjK8CV
+	 Q0c2p8n7xlk4sdkAsB7ch53RJ0SJzstPTHEgmzJVcxIm8c8btkZ2gq8agS+yUM4w23ekf
+	 iuYQNLQwRY/O13N9ua0UgEOxd6xvn1Nlzx44MrF6Yav3EOGKC3xkyae8dxeTFiBi8TtiX
+	 lF9P4leJvqoyHDz6ptoUO7lXp4fz9DOtae0HoEYaZrUmKjlpRH9BmMCHsfjfiVzVL94ep
+	 QKnpxoLr7s1NiZ3fDLne7wAncQV9aS8IWf1NRq0oLDV6ALyVgjyAsEfImapouad8qKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C9zVgiFA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6OYt5EF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A24606A320;
-	Wed, 16 Dec 2026 16:30:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCE8606A322;
+	Wed, 16 Dec 2026 16:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C9zVgiFA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 299EC1F00936;
-	Wed, 16 Dec 2026 16:30:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6OYt5EF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2D191F00936;
+	Wed, 16 Dec 2026 16:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438633;
-	bh=UwsBi50yaqvl19Fi7ubaTDLVvF2mRB21aieGejxBg8A=;
+	s=korg; t=1797438636;
+	bh=wafsQT+LDF8VJx4EBUtMKYEKgnidxIrfoKK3C/egXKs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C9zVgiFAb36EiljRhthFFtAXDIGINonKUJmY1mAKpKNTNeLzqih6Yg8Eg9QFORNPS
-	 GfhV2xha/PK9ut6fHrQaZCcsgIX6Qke360bi4+GqUpI8kWqbAT4VTkRaZeh4jSJrhq
-	 26WwyLtCawY7WLL84ze6uAm7fF41z2960oZ8v2R4=
+	b=i6OYt5EF4isVTB5Tco5pQWee6vnBmmu0c2C+sfjIh88uT5ZY/BZfPJ7Ix7X4ZQcFY
+	 oGFesDNaDXD4p2HZj9yo7uOxNSDxozgUp3HKsscXln7IxAJGoSREHJTdhAbm9lUvUA
+	 CMSZTFZwp5P+q4yvxA2ZW7CHDXpkXr8CrOQAmuNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Ruide Cao <caoruide123@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Todd Freed <toddfreed@meta.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 412/986] ipv6: raw: revalidate flowlabel after ancillary data
-Date: Wed, 16 Dec 2026 15:44:31 +0100
-Message-ID: <20261216145339.026727986@linuxfoundation.org>
+Subject: [PATCH 6.18 413/986] ipv6: icmpv6: dont quote decrypted payload in icmpv6 errors
+Date: Wed, 16 Dec 2026 15:44:32 +0100
+Message-ID: <20261216145339.050219122@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,54 +64,94 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ruide Cao <caoruide123@gmail.com>
+From: Todd Freed <toddfreed@meta.com>
 
-commit 0240cf9464ce6afaa5dcf661e17c113bd05b4860 upstream.
+commit b9fe7a5d3164330caa2b43a12bb59771b147d1fb upstream.
 
-rawv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
-parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
-fl6.flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
-is skipped when a flowlabel reference is already held. A raw socket can
-therefore name a label it owns in sin6_flowinfo, override it with
-another socket's exclusive label in the cmsg, and transmit the
-exclusive label, while fl6_merge_options() still uses the options of
-the stale label. Creating the raw socket requires CAP_NET_RAW, which an
-unprivileged user can obtain in its own user and network namespace.
+An ICMPv6 error quotes as much of the invoking packet as fits in the
+minimum IPv6 MTU. If the device had decrypted the packet (as indicated
+by skb->decrypted), then the ICMPv6 error is sending part of it back out
+onto the network in cleartext.
 
-Release the old reference when the final label differs from the one
-already held, and look up the final label before transmission.
+As in the previous patch for ICMP, don't send an error about a received
+decrypted skb at all: PSP also encrypts the L4 header, and telling it
+apart from kTLS Rx device offload would rely on SKB_EXT_PSP not being
+lost on the way. Linux receivers would drop an error whose quote stops
+before the L4 header anyway (icmpv6_notify()). This covers ip6tables
+REJECT and nft reject in the ip6 and inet families; the netdev and
+bridge families are left to the nf patch, as for ICMP.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+On Tx, skb->decrypted is also set. An error about a locally originated
+skb (skb_iif is 0) is sent in full as before, if its route goes to a
+local address (RTF_LOCAL), like RTCF_LOCAL in the previous patch.
+
+An error about a received decrypted skb is dropped before the rate
+limit, so that it doesn't use up the peer's and the global ICMPv6
+credit. The check of a locally originated skb needs the route of the
+error, which is looked up after the rate limit.
+
+Like the other cases where icmp6_send() doesn't reply, log the drop with
+net_dbg_ratelimited().
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261023234640.1459291-1-toddfreed%40meta.com
+Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Björn Töpel <bjorn@kernel.org>
+Fixes: 784abe24c903 ("net: Add decrypted field to skb")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Ruide Cao <caoruide123@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Link: https://patch.msgid.link/c91c0e8850d0befbd088e68165e52c83b39eb715.1795693858.git.caoruide123@gmail.com
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-6-toddfreed@meta.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/raw.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/ipv6/icmp.c |   23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
---- a/net/ipv6/raw.c
-+++ b/net/ipv6/raw.c
-@@ -848,6 +848,11 @@ static int rawv6_sendmsg(struct sock *sk
- 			fl6_sock_release(flowlabel);
- 			return err;
- 		}
-+		if (flowlabel &&
-+		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
-+			fl6_sock_release(flowlabel);
-+			flowlabel = NULL;
-+		}
- 		if ((fl6.flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
- 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
- 			if (IS_ERR(flowlabel))
+--- a/net/ipv6/icmp.c
++++ b/net/ipv6/icmp.c
+@@ -585,6 +585,18 @@ void icmp6_send(struct sk_buff *skb, u8
+ 
+ 	np = inet6_sk(sk);
+ 
++	/* Don't send parts of a decrypted skb onto the network, see
++	 * __icmp_send(): no error about a received skb. Before the rate
++	 * limit, so that such an error costs no credit. The check of a
++	 * locally originated skb below needs the route of the error, which
++	 * is looked up after the rate limit.
++	 */
++	if (unlikely(skb_is_decrypted(skb) && skb->skb_iif)) {
++		net_dbg_ratelimited("%s: no reply to received decrypted packet [%pI6c > %pI6c]\n",
++				    __func__, &hdr->saddr, &hdr->daddr);
++		goto out_unlock;
++	}
++
+ 	if (!icmpv6_xrlim_allow(sk, type, &fl6, apply_ratelimit))
+ 		goto out_unlock;
+ 
+@@ -606,6 +618,17 @@ void icmp6_send(struct sk_buff *skb, u8
+ 	if (IS_ERR(dst))
+ 		goto out_unlock;
+ 
++	/* An error about a locally originated decrypted skb is sent only if
++	 * it is routed to a local address.
++	 */
++	if (unlikely(skb_is_decrypted(skb)) &&
++	    !(dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL)) {
++		net_dbg_ratelimited("%s: no reply to locally originated decrypted packet [%pI6c > %pI6c]\n",
++				    __func__, &hdr->saddr, &hdr->daddr);
++		dst_release(dst);
++		goto out_unlock;
++	}
++
+ 	ipc6.hlimit = ip6_sk_dst_hoplimit(np, &fl6, dst);
+ 
+ 	msg.skb = skb;
 
 
