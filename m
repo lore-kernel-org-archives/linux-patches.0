@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445389;
-	b=e7uQGFAoRKAFFKVqIvbjHpuU1POlZ7LQmhFqjKs1+kgDADHUEXX7BCzK5KoCT07Fvpt5
-	 KOhEle4cF9luBTIHBwDHcJpf+ki3wxmguIwpkr8oqqMKq+pdTTkQWpcyx6E/vXxyjGkAZ
-	 mgVjbaLS1TtkSXdQ1VRluvNIc/ZUW/BynSIGsZjkdFHfBx/1GopxdcpXmMxaLfLYPTQSr
-	 QD+PNQDTFHGsBx/Qq7UsCgRYosSpCZtmP70WRJBJ5AYPYQIgQnGef2o5UygnhDRvgbtH7
-	 6KYV5fUZPJCMlXT3Lxo6hl474D3wXh7TE1p5OoPBDbE+5AyCbr4Kp2Frs4HihcL/isw==
+	t=1797445392;
+	b=cQEPC1Jcw9r1Q5DIrQVZBnm4zSx382qBd9uSpAgaTc7rPwxp1b2GE4PZv+v+c3i5bOW9
+	 xNvBQnUvJSXpKW3MtnkdEzQw0s9Vhp97EWd75SYzgzC1ecDYASg3fw0cVus1FOnzVPlN8
+	 27uV2/F8grboiuRNxvmTRqhE0pCw28/L7/G4wI1iJ42RFoAhFVfCsbAWb3HQmcP1t9UD5
+	 nAm+BpMZV/B5HUylda3yGYKupJHo243IFD9faXl1Cxjzi1ZIPDh3UBWLqlMK+Nelh/sV/
+	 y0QnySd8FGUt5iJbvqIHvU9/FlYZ8q5euFKjshs3NEVwIjHzS3SwrOklgDGriQuCmJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AiDHNKYWEtUDLY8UBBDQkc8RXK9M15q94elcw4zNiuQ=;
-	b=I1qN/KjSRBHLOF6aPBi0orNSGBTzEPbw20sRNVy/PqKIoWc15lQ/NURz3286Ak6U9TvV
-	 MXT+s9px33v7FqbVUCb6oMXG/Pi1PhuohEA+pi0egJE911YOxWj2nR8cHinlY2sMHIuqX
-	 URqJ26T4ToqXcUkSTC5VbUgXvKOp2IlsrSZlw4mXj1oD2D+2VzjbtRJus0jsKLJJoWTbO
-	 CpP/YMWnH5KdgpEkeGN23zHzOhKR6AZvnt/OBUjIF9JmTF7talm6c1eMvg2lh5aLWmmrr
-	 zS8gAUvzZaHfs7GM/nr7EaTusfJIKh54Q1PuweGLvQBIBvNcncaDYTP06Jj/A1JXY5g==
+	bh=2c2kJwFmiRzEP6fI3OZWFu472sLbvXYVKkiyXpDfv9k=;
+	b=XBym3KKFZkds5mZyjhl820KVxqWwXTvhus4FegOTIzjRO881wNWjkM+LYFMG2Mi8/krz
+	 yyPOb/wR8kjHF8YRcg2mFBW4hMg89JSJXON6oYVrfZ7bToORd6j8YtfxDABNl9AcUEmyK
+	 aGXFebfWwteNjMmtFE2404yumA7rt9gxNoTpgFAXpN4GBgw8i9qVGWR+jVqRhK8t5Lkzj
+	 S9FsjV/lIt+L3QQkkwFCnUxXwGlHMqcyKlKBb5CFyVjqoUCTX9n8UyfDNc5jOrzI4Zdk9
+	 IIIeTKQsFC8kJC0q8n7dLvGxDv7BZhzcbZMy5llRrlUGEkLe1p5Tm8caJczeHL4XL4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="2To/Tol3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXIABaD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB4F606A31D;
-	Wed, 16 Dec 2026 18:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB5E606A31D;
+	Wed, 16 Dec 2026 18:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2To/Tol3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A004F1F00936;
-	Wed, 16 Dec 2026 18:23:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wXIABaD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7131E1F00936;
+	Wed, 16 Dec 2026 18:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445389;
-	bh=AiDHNKYWEtUDLY8UBBDQkc8RXK9M15q94elcw4zNiuQ=;
+	s=korg; t=1797445392;
+	bh=2c2kJwFmiRzEP6fI3OZWFu472sLbvXYVKkiyXpDfv9k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2To/Tol32m5M9bzxhnMn7SH36yZLEeMAtsslajbuMSjogCqgPqxRvs1ofuQ/h2KRX
-	 xv8B0dzuoyl1/u7ppWOLUai3vwEbuCjx6JG00qAMPGL18sdAf2RroQ+0kcN+zvcPSK
-	 rqamiJUwsNkaIJbyl6qHSVryaPbDx1xcftWg/bQI=
+	b=wXIABaD3Zbk4/sK4oNh8fRfvwYf3HZyNMICtJu93Ds84rgZOHOltt1d3HNBC7sY3+
+	 BDpoltx+WdAUDo2TDe1+ejCC4hwnK8VXfN6dyp6BJ9iWq0Z1aTxxTjaapCiKCcZuqd
+	 wox3HAuvItdVPXvCinpixbp9BriydOiU+2TLFwDU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"William A. Kennington III" <william@wkennington.com>,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.1 442/540] tty: reset ldisc to N_TTY on reopen after hangup
-Date: Wed, 16 Dec 2026 15:51:39 +0100
-Message-ID: <20261216145258.500310080@linuxfoundation.org>
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.1 443/540] 6lowpan: fix netdev_priv() type confusion in lowpan_event()
+Date: Wed, 16 Dec 2026 15:51:40 +0100
+Message-ID: <20261216145258.525692530@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,59 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-commit 699fe2b4c55beea9c9a1e98cd429212eeee1fc36 upstream.
+commit 092207b6f1b6da952d9fd71aa92a5215e20bc6c9 upstream.
 
-Line disciplines should not call into a TTY driver for a device that has
-been hung up as the underlying hardware may have been powered down or
-resources may have been freed.
+lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN
+has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN
+devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK
+or a bonding device inheriting dev->type from its lower device.
 
-Since commit 638b9648ab51 ("tty: Fix the ldisc hangup race") the line
-discipline is however reinitialised on hangup which means that ldiscs
-that register class devices on initialisation (e.g. N_SLIP) can call
-back into a TTY driver after hangup.
+Bringing such a device up or down causes lowpan_event() to read and
+overwrite unrelated netdev_priv() memory. Since unprivileged users can
+create TUN and bonding devices in a user and network namespace, they
+can corrupt struct bonding and trigger a slab use-after-free.
 
-Commit 892d1fa7eaae ("tty: Destroy ldisc instance on hangup") later
-moved reinitialisation to open() but that still leaves a small window
-where an ldisc could call into the TTY driver before the device has been
-opened.
+Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by
+lowpan_register_netdevice() on genuine 6LoWPAN devices.
 
-For hotpluggable devices, open() can also race with disconnect,
-reinitialise the ldisc and leave a class device registered indefinitely
-after the underlying device and its resources are gone.
-
-Fix this by restoring the pre-2004 behaviour of always resetting the
-ldisc to N_TTY when a tty is reopened after hangup.
-
-Note that console ldiscs are still reinitialised on hangup but consoles
-are special in that they are not shut down on hangup.
-
-Also note the line disciplines currently affected by this require
-CAP_NET_ADMIN.
-
-Fixes: 638b9648ab51 ("tty: Fix the ldisc hangup race")
-Reported-by: William A. Kennington III <william@wkennington.com>
-Link: https://lore.kernel.org/20261118145636.3534234-1-william@wkennington.com
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Fixes: 5609c185f24d ("6lowpan: iphc: add support for stateful compression")
+Fixes: 2ad3ed59198c ("6lowpan: add 802.15.4 short addr slaac")
 Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
-Link: https://patch.msgid.link/20261120112455.1353962-1-johan@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-97b284e0-576e-4373-b62f-eb132f482b91
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://lore.kernel.org/20261106225930.1379968-1-roman.gushchin@linux.dev
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/tty_io.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/6lowpan/6lowpan_i.h |   13 ++++++++++---
+ net/6lowpan/core.c      |    2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -1358,7 +1358,7 @@ static int tty_reopen(struct tty_struct
- 			return retval;
+--- a/net/6lowpan/6lowpan_i.h
++++ b/net/6lowpan/6lowpan_i.h
+@@ -2,19 +2,26 @@
+ #ifndef __6LOWPAN_I_H
+ #define __6LOWPAN_I_H
  
- 		if (!tty->ldisc)
--			retval = tty_ldisc_reinit(tty, tty->termios.c_line);
-+			retval = tty_ldisc_reinit(tty, N_TTY);
- 		tty_ldisc_unlock(tty);
- 	}
++#include <linux/if_arp.h>
+ #include <linux/netdevice.h>
  
+ #include <net/6lowpan.h>
+ 
+-/* caller need to be sure it's dev->type is ARPHRD_6LOWPAN */
++extern const struct ndisc_ops lowpan_ndisc_ops;
++
++static inline bool lowpan_is_dev(const struct net_device *dev)
++{
++	return dev->type == ARPHRD_6LOWPAN &&
++	       dev->ndisc_ops == &lowpan_ndisc_ops;
++}
++
++/* caller must ensure lowpan_is_dev(dev) is true */
+ static inline bool lowpan_is_ll(const struct net_device *dev,
+ 				enum lowpan_lltypes lltype)
+ {
+ 	return lowpan_dev(dev)->lltype == lltype;
+ }
+ 
+-extern const struct ndisc_ops lowpan_ndisc_ops;
+-
+ int addrconf_ifid_802154_6lowpan(u8 *eui, struct net_device *dev);
+ 
+ #ifdef CONFIG_6LOWPAN_DEBUGFS
+--- a/net/6lowpan/core.c
++++ b/net/6lowpan/core.c
+@@ -113,7 +113,7 @@ static int lowpan_event(struct notifier_
+ 	struct in6_addr addr;
+ 	int i;
+ 
+-	if (dev->type != ARPHRD_6LOWPAN)
++	if (!lowpan_is_dev(dev))
+ 		return NOTIFY_DONE;
+ 
+ 	idev = __in6_dev_get(dev);
 
 
