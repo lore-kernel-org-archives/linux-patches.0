@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443433;
-	b=LgdZvy31t1Hoh2wDP9Ve2zocH7UrXRFFy7BKa4hFdnJDn81w7Zb+zYk31y1SaR3mWQsv
-	 UMx+tdq1AFXhDA4oi/nbWuqqFJa/JSf/7eTmgXxa2Sm9/5xFjqW4pFvycfNjQQGW7qz/v
-	 2H8yn+gnKGLyId99f3MxJg3ZFUPnbGCVOd8pV7dTQRXtfHHd1yyIYKiEq2F461HY7eH8m
-	 FsbS9+ry7ELg2iyF9zWpL1uBEQ3Zk2H8Sor/ZtwHSnMUSKYaIu9lzgRorBFzsGAI1XmrT
-	 xvZgbrYC4rPQoWiuELMT3PQLG/OqgMRsL5dXpR3uV5R+8fvZiGINH4R8YCHoremybkw==
+	t=1797443436;
+	b=T98KFlgCxFCjwN+ZXVVWMV4BTP9zkfBLP/S56iDx9IF12JC0egjIGZ1pKe+SMQXbAwpU
+	 skSM4pRmYCHiMoeJHBa8txjlYs9QnszGboeoa+AXSBiKnfhW1Ucz0HtzmTEPdtb3kC9QZ
+	 no/9wE0qe5SqmNxTZJZys4jkq6xEC4TqG+IZfdOM4kLlL9GJJ9m0ex4K0bGJhNEWVgNcr
+	 K3QYXXbII7aI1/0avm/fwAeNyw57um1WZDsk9Vkr6BOyfKymf9PXu7kShpk1rQGbU48ra
+	 RuCS8DkuSzafr3sEItYsPqHKcWlK24ud/kVCuOgBi5XcLxMv5RwewwOh0E98fkomIyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Oz8+ZXStDZ3aZgqVG31mZkTX0Zf9VT+l7/IIdId4Ko=;
-	b=FNjwdpgBIwT11LPdX4GVXNxHIk4viM/LXC1JX0K3bUzMMMBvOaIQzi44kHOqPeybZSA+
-	 ohMkZXBkk8np4tfDq//vvNJXwZUQ7XP6C6aL+oLR0R+/at4bFlqHXwKPJckrw13U48FYx
-	 EYrtP/i5Sa/caKUl3SE0M7qkOzspTbzzoRpmWjuY2ZZQHcnNuw+1QUI9gNTddWxmd2dAv
-	 UYEbyOJqt1f6/7BO9crbK5RPQn21/YzhwaKwmigbBRAMcN6GDYEQzMVU6O1KZNzgRcMUD
-	 lleW48pr+/QrEWmPFxcl0+CVG+w3nbhRIDdXrjHNiwKvFuakEI7qZZ6sGW6wjUZNkCQ==
+	bh=kGTGXmMCHkQZJV9zFnAGKUq+7n3kdiId3AV1mPzlLvk=;
+	b=cEHYzizwwqPHO1FT9/wFeRwognEnSUORI/Jz4xjpIvJP7GpAd9QhpeE/zYt9fx5OMSpU
+	 8GP/mMAX7+AWqbmTQ86SEQJBx3qeVL81Gj/ghvH3bcHdui/ZcnKnZ+Ryq1ViK8A3OW3uE
+	 YUqzMXrjxDhtxtT74rp9b/5HGV5dXZByJs1pBT9yM8+zKVWobbTAZGGCTOZyekEakubMn
+	 O45M26huSKRKuZPisHcdSrjerupRZteMgEDQVTwP8gFmOq1WvEJXdlodL/5RWx8OyrWSN
+	 H1YSX89KYvmnlHPYWpmpRoWBcPP45jk4QI+agUVr/7PHwkYKkA72C8e8SvRl3/d/sKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSBPUnbd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dJuEhFai;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE40606A31D;
-	Wed, 16 Dec 2026 17:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467BE606A31D;
+	Wed, 16 Dec 2026 17:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KSBPUnbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56A01F00936;
-	Wed, 16 Dec 2026 17:50:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dJuEhFai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CFF91F00936;
+	Wed, 16 Dec 2026 17:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443433;
-	bh=7Oz8+ZXStDZ3aZgqVG31mZkTX0Zf9VT+l7/IIdId4Ko=;
+	s=korg; t=1797443436;
+	bh=kGTGXmMCHkQZJV9zFnAGKUq+7n3kdiId3AV1mPzlLvk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KSBPUnbdIbjZeA/kEsVm+CsRyojaOkBqksEbWRFsHGTSaAE+3eTn40Ja+Pi+e5fjF
-	 ESiRDBsjV7QTUXly+ZM1MnNAgVI2itWmcCXrPt1hXFX28KQiSspBv+mvfvO2W4f7xk
-	 VIVmPhnfH7Cs8FInhQVUNxde5SUJyP/A2gnEALbU=
+	b=dJuEhFaiCbquyTF6IGchXe4AC5ozaeeMnHdKnUbxudmPGuAfJlBDyOx5uBKBKr2uB
+	 eMk7+Rb8vX6W3UoIH7hTVGA61ErfEKsdlxis1/QplXLbP2HhEEpceAOWG4nWz++V+S
+	 1c1t5kuFxEwKOwFT7XlpYvmN10IbbeBe5xiYDjwU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shashank Mohan Jain <jain.sm@gmail.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
+	Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 384/631] ipv6: fix ioam6_id_wide sysctl on 32-bit architectures
-Date: Wed, 16 Dec 2026 15:49:20 +0100
-Message-ID: <20261216145304.250886795@linuxfoundation.org>
+Subject: [PATCH 6.6 385/631] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
+Date: Wed, 16 Dec 2026 15:49:21 +0100
+Message-ID: <20261216145304.275566786@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,128 +70,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shashank Mohan Jain <jain.sm@gmail.com>
+From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
 
-[ Upstream commit a8710eac64316fc48f29eb3c2ae0746af2100e2e ]
+[ Upstream commit 2dc773eeace2600d16e788d788e9e3b5e5b39cef ]
 
-net.ipv6.ioam6_id_wide stores a u64 (netns_sysctl_ipv6.ioam6_id_wide),
-but its table entry uses proc_doulongvec_minmax() with .maxlen =
-sizeof(u64) and .extra2 pointing at a u64. On 32-bit, unsigned long is
-4 bytes, so the handler treats the field as a vector of two 32-bit
-values and reads the u64 max through an unsigned long pointer:
+In ipvlan_link_new(), port->flags is updated before calling
+ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
+when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
+calls unregister_netdevice(dev) via unlink_netdev.
 
- - reading prints two numbers ("4294967295 16777215" by default on
-   little-endian);
- - writing one value only replaces one half of the u64: on
-   little-endian "echo 5 >" leaves 0x00ffffff00000005; on big-endian it
-   sets the upper half, and the range check uses the upper word of
-   ioam6_id_wide_max (0x00ffffff).
+While unregister_netdevice(dev) destroys the port when creating the
+first ipvlan device on a lower interface, struct ipvl_port is shared
+across all ipvlan interfaces on the same lower device (tracked via
+port->count). If another ipvlan interface already exists,
+unregister_netdevice(dev) only drops the extra reference and leaves the
+shared port alive with the updated port->flags, unintentionally altering
+the flags of existing ipvlan interfaces.
 
-The wide namespace ID emitted in IOAM trace data is then not the
-configured value. Same class of issue as commit 162cf592b577
-("net/smc: fix limit_smc_hs sysctl on big-endian architecture").
+Defer updating port->flags until after ipvlan_set_port_mode() succeeds
+so that a failure inside ipvlan_link_new() does not modify port->flags,
+matching ipvlan_nl_changelink(). Note that failures occurring in
+rtnl_newlink_create() after ops->newlink() returns 0 (such as
+do_set_master()) roll back via ops->dellink() (which shares the normal
+RTM_DELLINK path and does not revert shared port->mode or port->flags)
+and are outside the scope of ipvlan_link_new().
 
-There is no u64 variant of proc_doulongvec_minmax(), so add a small
-local handler. On 64-bit it calls proc_doulongvec_minmax() as before,
-so nothing changes there. On 32-bit it goes through proc_dostring() and
-kstrtou64(): it reads and writes one value, parses it with base 0
-(decimal, hex or octal), accepts surrounding white space, and returns
--EINVAL for a value above IOAM6_DEFAULT_ID_WIDE, for a write of only
-"\n", and for a write of 24 bytes or more. A generic u64 helper in
-kernel/sysctl.c would be a larger change for net and stable; it can
-follow in net-next.
+This issue was identified with the assistance of an LLM-based code
+review tool, confirmed in a User-Mode Linux (UML) environment by
+creating a second ipvlan interface that fails in ipvlan_set_port_mode(),
+and verified in UML that the existing interface's port flags remain
+unchanged upon failure inside ipvlan_link_new().
 
-The 32-bit parser is not identical to proc_doulongvec_minmax() for
-unusual input: a second value after a space is rejected rather than
-ignored, and a leading "+" is accepted. As the sysctl did not work on
-32-bit before, this only affects input that was already broken there.
-
-The bug was discovered by an AI coding agent (Claude Code) reading the
-code. It was confirmed and the fix tested on i386 and x86_64 kernels
-under QEMU, with a small static test program as init: before the fix,
-i386 reads "4294967295 16777215", and after "echo 5" it reads
-"5 16777215". With the fix, i386 reads and writes a single 64-bit value,
-and x86_64 behaves exactly as before. No kernel change was needed to
-reproduce it.
-
-Fixes: 9ee11f0fff20 ("ipv6: ioam: Data plane support for Pre-allocated Trace")
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Link: https://patch.msgid.link/20261123023036.88754-1-jain.sm@gmail.com
+Fixes: a190d04db937 ("ipvlan: introduce 'private' attribute for all existing modes.")
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261120032438.18789-1-sunwenbo@cmss.chinamobile.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Removed const from the struct ctl_table parameter and temporary variable in proc_ioam6_id_wide() to match the existing sysctl API. ]
+[ sashal: adjusted context around list_add_tail_rcu() due to the missing pnodes_lock mutex ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/sysctl_net_ipv6.c | 49 +++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ drivers/net/ipvlan/ipvlan_main.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/net/ipv6/sysctl_net_ipv6.c b/net/ipv6/sysctl_net_ipv6.c
-index 75de55f907b07..a75bcaa7c921d 100644
---- a/net/ipv6/sysctl_net_ipv6.c
-+++ b/net/ipv6/sysctl_net_ipv6.c
-@@ -30,6 +30,53 @@ static u32 rt6_multipath_hash_fields_all_mask =
- static u32 ioam6_id_max = IOAM6_DEFAULT_ID;
- static u64 ioam6_id_wide_max = IOAM6_DEFAULT_ID_WIDE;
+diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
+index 706bf2e38d089..3f87b722ab5b8 100644
+--- a/drivers/net/ipvlan/ipvlan_main.c
++++ b/drivers/net/ipvlan/ipvlan_main.c
+@@ -623,12 +623,6 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
+ 	if (err)
+ 		goto remove_ida;
  
-+/* unsigned long is 32-bit on some arches, so handle the u64 here */
-+static int proc_ioam6_id_wide(struct ctl_table *table, int write,
-+			      void *buffer, size_t *lenp, loff_t *ppos)
-+{
-+	u64 *valp = table->data;
-+	char buf[24] = "";
-+	struct ctl_table tmp = {
-+		.procname	= table->procname,
-+		.data		= buf,
-+		.maxlen		= sizeof(buf),
-+	};
-+	loff_t pos = *ppos;
-+	u64 val;
-+	int ret;
+-	/* Flags are per port and latest update overrides. User has
+-	 * to be consistent in setting it just like the mode attribute.
+-	 */
+-	if (data && data[IFLA_IPVLAN_FLAGS])
+-		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
+-
+ 	if (data && data[IFLA_IPVLAN_MODE])
+ 		mode = nla_get_u16(data[IFLA_IPVLAN_MODE]);
+ 
+@@ -636,6 +630,12 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
+ 	if (err)
+ 		goto unlink_netdev;
+ 
++	/* Flags are per port and latest update overrides. User has
++	 * to be consistent in setting it just like the mode attribute.
++	 */
++	if (data && data[IFLA_IPVLAN_FLAGS])
++		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
 +
-+	/* on 64-bit, unsigned long is a u64: keep the generic handler */
-+	if (IS_ENABLED(CONFIG_64BIT))
-+		return proc_doulongvec_minmax(table, write, buffer, lenp, ppos);
-+
-+	if (!write) {
-+		snprintf(buf, sizeof(buf), "%llu", READ_ONCE(*valp));
-+		return proc_dostring(&tmp, write, buffer, lenp, ppos);
-+	}
-+
-+	/* an empty write changes nothing, as with proc_doulongvec_minmax() */
-+	if (!*lenp)
-+		return 0;
-+
-+	/* reject what may not fit in buf, proc_dostring() would truncate it */
-+	if (*lenp >= sizeof(buf))
-+		return -EINVAL;
-+
-+	ret = proc_dostring(&tmp, write, buffer, lenp, ppos);
-+	if (ret)
-+		return ret;
-+
-+	/* a lone "\n" is invalid, a continued write in strict mode is ignored */
-+	if (!buf[0])
-+		return pos ? 0 : -EINVAL;
-+
-+	if (kstrtou64(strim(buf), 0, &val) || val > ioam6_id_wide_max)
-+		return -EINVAL;
-+
-+	WRITE_ONCE(*valp, val);
-+	return 0;
-+}
-+
- static int proc_rt6_multipath_hash_policy(struct ctl_table *table, int write,
- 					  void *buffer, size_t *lenp, loff_t *ppos)
- {
-@@ -210,7 +257,7 @@ static struct ctl_table ipv6_table_template[] = {
- 		.data		= &init_net.ipv6.sysctl.ioam6_id_wide,
- 		.maxlen		= sizeof(u64),
- 		.mode		= 0644,
--		.proc_handler	= proc_doulongvec_minmax,
-+		.proc_handler	= proc_ioam6_id_wide,
- 		.extra2		= &ioam6_id_wide_max,
- 	},
- 	{ }
+ 	list_add_tail_rcu(&ipvlan->pnode, &port->ipvlans);
+ 	netif_stacked_transfer_operstate(phy_dev, dev);
+ 	return 0;
 -- 
 2.53.0
 
