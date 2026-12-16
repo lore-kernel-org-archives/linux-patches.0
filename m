@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438812;
-	b=cv3JmZN1P5K5CdH6JOIy5WpWGzqdFwdZDK8iWVCMSXprpX72lhGYsAe7e3bjpBZq3FlI
-	 NkhzbqN6Dz1yehycwl3PNB5nSv6/mmBjsKJW9RLBaH0cxRHxsz0aCpMT3VCExrkPYCPsT
-	 IQ7FhpiHokwC6D2oJVEyuk+Qt4F/9WIIdksnWHr3HEv1smqzhDLLDGhaosUK2v9lMhuyV
-	 R+d+8rt5ABUxepKAWq7gB5ObZCvAE17bxMvPwrwp/YksXYVYd5DMLaC4eC0IEzEMd/NMn
-	 JqjDKbV8Pc2D2zlf5cAeXgtq3QFIo3owxYA27hc7G53AmGEI6uQJgKOd86nCH3HYiQQ==
+	t=1797438815;
+	b=3UbdFUTPzCfe/04KxzqTIzDK5PxXucTMMMoo5aFvNtoGKza0Wu6yGB8ab1mOwyboanaH
+	 +Rqg4HyW0ySRBuhutGtbuN0DtqxZEyQtXNoSZlyJ+uZPvNQkJfqZsktqnEZTkFqwm1P+A
+	 5rtlfKk2grKTka6jJYgG+uu1EmERTPc/RKwNgl611IW77R/kGbgxqSf8Nb2xL4i2DmLg1
+	 2CtDE9NuH8zqRuog24DK+d/K+tVTOwGXvVL/cQDQIEMV3dX5Qo27Kxiu8vJgw/uVRPk8t
+	 73VeXEA5m39Dfxqb+fpsgaua8a7kIq9kksUvuS1W5FFChY8OGQdxHnmOi1uByKadE7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438815;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eFDZJaJKWw+IH/L7eas33sgvcFClKNLRRVHwmDqvJiQ=;
-	b=nuyzyGZkVaxd5/OC2GWKqP9pSbqmy51qu+zfkmgndqcHTh8QHsQsiWu7+EUoVbB+9HZq
-	 LJmdqoxKXZgE1giMVNKLNmy12fKDuyCZNhhTiBRPhN5btEyJRvr55zvLii7U7WJhVVxeJ
-	 Nja/i2Fybv1D7YD+X+TCbGP3pHE3kka/aIKHfnsZ6R3/dN7MTkuwmK0bO6Sygg+nDdA5w
-	 X2gb1QlHvMzM1caS3Bg8ZiRTd6Rrj145Hw4FSqoL8zbA+lZApPlcopDwOhA3sew8Nvpmg
-	 9yW0sxc3y6zlA0vRYhinpsUjtn8Fzl2mzrmlNEul25GwoiY4DgRArZNETPdZygKpEHw==
+	bh=bLODaWFpMFgpksrh4CIFdTs7WLEcaBKacR4Ma19YGok=;
+	b=gQxP3jKAOx24pbmaHXrHXG2pnUjAHbf528C+6h3gG21uc/LIR71BJTcEPLP9mQFYEgWV
+	 DpWrUQw6vjFRm+H2ovgy2zBVSDj/4OBGzCsTW6mt5mwUqS4Ekalb02GvQhvyReC8qHKcX
+	 aPWh2K5TyPYWiil8GvGmPZulZSYYh56FaqpYSS3toFd17pjv8mnA9bifsuvLQGvTQE6jX
+	 1jUc1erFHyCm/YLm/wsiWz9rzVaHJDBfWcdeKQYGeiUNaia0zwOUj2r/0nsvPmvWcPLLq
+	 38Qmvn2Qg7dheVextdhkHiLB/L4SPmbEQLlCUI2xIzGuXyCFJ++LgEGYSRNU6coM8EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=al3XUoWA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tj46r1+o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84568606A31D;
-	Wed, 16 Dec 2026 16:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5B1606A31D;
+	Wed, 16 Dec 2026 16:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=al3XUoWA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D981F00936;
-	Wed, 16 Dec 2026 16:33:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tj46r1+o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EA5B1F00936;
+	Wed, 16 Dec 2026 16:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438812;
-	bh=eFDZJaJKWw+IH/L7eas33sgvcFClKNLRRVHwmDqvJiQ=;
+	s=korg; t=1797438815;
+	bh=bLODaWFpMFgpksrh4CIFdTs7WLEcaBKacR4Ma19YGok=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=al3XUoWA+BhoPUtmx0c+CEzacB8KyYinsYhDkhF2yerk7CX6/rAimGlKojypFyK/N
-	 7UKT+FuAEfDK1mc+3cotCESIUjMYaN0vpztyLP7nLEbbDBZOXrzBjrERqFL8J7xnA1
-	 o08XHUvKzPkKwD/da2bzc+9btITdaVJ9YY2ZpdUs=
+	b=tj46r1+orWSMRqXiD0PabOAnRkARfMGS7zfUSYzwVHNhUMsSvXICtacann7nyK4fW
+	 SGVpRs/+PV97+PksrGMov7KnzJvdo+cuPo8FvqeV9kP0SkYYwAFG4NCRgWo9ZoFFw2
+	 0rYiku1XziVL60o6cMf3VBSKQulYTPHgMlfM41Hg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.18 438/986] can: bcm: copy the CAN frames outside of lock_sock()
-Date: Wed, 16 Dec 2026 15:44:57 +0100
-Message-ID: <20261216145339.606280654@linuxfoundation.org>
+Subject: [PATCH 6.18 439/986] can: bcm: use a private mutex instead of lock_sock()
+Date: Wed, 16 Dec 2026 15:44:58 +0100
+Message-ID: <20261216145339.630629702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,139 +69,161 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit a2bdc43c05f92628c824fbee497d0f1e7bc47893 upstream.
-
-bcm_sendmsg() copies the CAN frames of TX_SETUP, RX_SETUP and TX_SEND
-from user space while holding lock_sock(). A copy that faults or
-stalls, e.g. on a FUSE backed mapping, holds lock_sock() for its whole
-duration.
+commit bcea265a4c045c9119e5623d0959b27bb2a74340 upstream.
 
 bcm_notify() takes lock_sock() of every CAN_BCM socket in the namespace
-of a vanishing CAN device while holding RTNL, independent of the
-binding of the socket. So a stalled copy on any CAN_BCM socket can
-block RTNL on the unregistration or namespace change of a CAN device in
-this namespace, e.g. of a vcan device in an unprivileged user and
-network namespace.
+of a vanishing CAN device while holding RTNL. Any path that holds the
+socket lock while accessing user space can therefore block RTNL. With
+"can: bcm: copy the CAN frames outside of lock_sock()" the CAN frames
+of bcm_sendmsg() are copied outside of the socket lock, but the generic
+SOL_SOCKET options in sk_setsockopt() and sk_getsockopt() still access
+user space under sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER,
+SO_LINGER or SO_TXTIME.
 
-Copy the CAN frames that the opcode handler reads to kernel memory
-before lock_sock() and hand them to the handlers with a kvec based
-msghdr. bcm_tx_setup(), bcm_rx_setup() and bcm_tx_send() keep their
-checks and read the frames with memcpy_from_msg() as before. Up to
-sizeof(struct canfd_frame) bytes, i.e. a single CAN FD frame or up to
-four CAN CC frames, are copied to a buffer on the stack, more frames to
-a kvmalloc() buffer of up to MAX_NFRAMES + 1 CAN FD frames.
+CAN_BCM only uses lock_sock() to serialize the binding and the bcm_op
+lists. It does not use the socket backlog, as the BCM messages are
+queued directly to the socket.
 
-As the frames are copied before lock_sock() now, a failing copy is
-reported before the error conditions that are checked under
-lock_sock(). This is in line with POSIX, which does not define an
-order in which multiple error conditions are detected and reported.
+Replace lock_sock() with the mutex conf_lock in struct bcm_sock. The
+generic socket options do not take this mutex, so they can not block
+bcm_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the bcm_ops and the CAN receivers are
+still done under the mutex, as they have been under lock_sock() before.
 
-The generic SOL_SOCKET options in sk_setsockopt() and sk_getsockopt(),
-e.g. SO_ATTACH_FILTER, still access user space under the socket lock.
-This is not specific to CAN_BCM and not addressed by this patch.
+bcm_release() removes the procfs entry before taking the mutex, as
+remove_proc_entry() waits for readers that may stall in their copy to
+user space. The socket has already left the notifier list at this
+point.
 
 Fixes: ffd980f976e7 ("[CAN]: Add broadcast manager (bcm) protocol")
-Cc: stable@vger.kernel.org
+Cc: stable@vger.kernel.org # depends on "can: bcm: copy the CAN frames outside of lock_sock()"
+Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-1-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-5-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/bcm.c |   55 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 52 insertions(+), 3 deletions(-)
+ net/can/bcm.c |   30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
 --- a/net/can/bcm.c
 +++ b/net/can/bcm.c
-@@ -1631,6 +1631,11 @@ static int bcm_sendmsg(struct socket *so
- 	struct bcm_sock *bo = bcm_sk(sk);
- 	int ifindex;
- 	struct bcm_msg_head msg_head;
-+	struct msghdr fmsg = {};	/* CAN frames copied to kernel memory */
-+	struct kvec kv;
-+	struct canfd_frame sframe;	/* stack buffer for up to CANFD_MTU bytes */
-+	void *frames = &sframe;
-+	size_t flen = 0;
- 	int cfsiz;
- 	int ret; /* read bytes or error codes as return value */
+@@ -143,6 +143,7 @@ struct bcm_sock {
+ 	unsigned long dropped_usr_msgs;
+ 	struct proc_dir_entry *bcm_proc_read;
+ 	char procname [32]; /* inode number in decimal with \0 */
++	struct mutex conf_lock; /* protects bind and the bcm_op lists */
+ };
  
-@@ -1651,6 +1656,47 @@ static int bcm_sendmsg(struct socket *so
+ static LIST_HEAD(bcm_notifier_list);
+@@ -1656,8 +1657,8 @@ static int bcm_sendmsg(struct socket *so
  	if ((size - MHSIZ) % cfsiz)
  		return -EINVAL;
  
-+	/* Copy the CAN frames from user space before lock_sock(), so a
-+	 * stalled copy can not block bcm_notify() waiting for lock_sock()
-+	 * under RTNL. Only the frames the opcode handler reads are copied.
-+	 * The handlers keep their checks and read the frames from fmsg.
-+	 */
-+	switch (msg_head.opcode) {
-+	case TX_SETUP:
-+		if (msg_head.nframes >= 1 && msg_head.nframes <= MAX_NFRAMES)
-+			flen = msg_head.nframes * cfsiz;
-+		break;
-+
-+	case RX_SETUP:
-+		if (!(msg_head.flags & RX_FILTER_ID) &&
-+		    msg_head.nframes <= MAX_NFRAMES + 1)
-+			flen = msg_head.nframes * cfsiz;
-+		break;
-+
-+	case TX_SEND:
-+		if (msg_head.nframes == 1 && size == cfsiz + MHSIZ)
-+			flen = cfsiz;
-+		break;
-+	}
-+
-+	/* a message with missing frames still fails in the handler */
-+	flen = min(flen, msg_data_left(msg));
-+
-+	if (flen > sizeof(sframe)) {
-+		frames = kvmalloc(flen, GFP_KERNEL);
-+		if (!frames)
-+			return -ENOMEM;
-+	}
-+
-+	if (!copy_from_iter_full(frames, flen, &msg->msg_iter)) {
-+		ret = -EFAULT;
-+		goto out_free;
-+	}
-+
-+	kv.iov_base = frames;
-+	kv.iov_len = flen;
-+	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
-+
- 	lock_sock(sk);
+-	/* Copy the CAN frames from user space before lock_sock(), so a
+-	 * stalled copy can not block bcm_notify() waiting for lock_sock()
++	/* Copy the CAN frames from user space before taking bo->conf_lock, so a
++	 * stalled copy can not block bcm_notify() waiting for bo->conf_lock
+ 	 * under RTNL. Only the frames the opcode handler reads are copied.
+ 	 * The handlers keep their checks and read the frames from fmsg.
+ 	 */
+@@ -1697,12 +1698,12 @@ static int bcm_sendmsg(struct socket *so
+ 	kv.iov_len = flen;
+ 	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
  
- 	/* Re-validate under the socket lock: a concurrent bcm_notify()
-@@ -1709,11 +1755,11 @@ static int bcm_sendmsg(struct socket *so
- 	switch (msg_head.opcode) {
+-	lock_sock(sk);
++	mutex_lock(&bo->conf_lock);
  
- 	case TX_SETUP:
--		ret = bcm_tx_setup(&msg_head, msg, ifindex, sk);
-+		ret = bcm_tx_setup(&msg_head, &fmsg, ifindex, sk);
- 		break;
- 
- 	case RX_SETUP:
--		ret = bcm_rx_setup(&msg_head, msg, ifindex, sk);
-+		ret = bcm_rx_setup(&msg_head, &fmsg, ifindex, sk);
- 		break;
- 
- 	case TX_DELETE:
-@@ -1747,7 +1793,7 @@ static int bcm_sendmsg(struct socket *so
- 		if ((msg_head.nframes != 1) || (size != cfsiz + MHSIZ))
- 			ret = -EINVAL;
- 		else
--			ret = bcm_tx_send(msg, ifindex, sk, cfsiz);
-+			ret = bcm_tx_send(&fmsg, ifindex, sk, cfsiz);
- 		break;
- 
- 	default:
-@@ -1757,6 +1803,9 @@ static int bcm_sendmsg(struct socket *so
+-	/* Re-validate under the socket lock: a concurrent bcm_notify()
++	/* Re-validate under bo->conf_lock: a concurrent bcm_notify()
+ 	 * may have unbound this socket (device removal) after the
+ 	 * lockless fast-path check above. bo->ifindex is only ever
+-	 * mutated under lock_sock(), so reading it here - instead of
++	 * mutated under bo->conf_lock, so reading it here - instead of
+ 	 * before taking the lock - guarantees it can't be observed
+ 	 * torn against bo->bound.
+ 	 */
+@@ -1802,7 +1803,7 @@ static int bcm_sendmsg(struct socket *so
+ 	}
  
  out_release:
- 	release_sock(sk);
-+out_free:
-+	if (frames != &sframe)
-+		kvfree(frames);
+-	release_sock(sk);
++	mutex_unlock(&bo->conf_lock);
+ out_free:
+ 	if (frames != &sframe)
+ 		kvfree(frames);
+@@ -1826,7 +1827,7 @@ static void bcm_notify(struct bcm_sock *
+ 	switch (msg) {
+ 
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&bo->conf_lock);
+ 
+ 		/* rx_ops: remove device specific receive entries */
+ 		list_for_each_entry(op, &bo->rx_ops, list) {
+@@ -1870,7 +1871,7 @@ static void bcm_notify(struct bcm_sock *
+ 			notify_enodev = 1;
+ 		}
+ 
+-		release_sock(sk);
++		mutex_unlock(&bo->conf_lock);
+ 
+ 		if (notify_enodev) {
+ 			sk->sk_err = ENODEV;
+@@ -1922,6 +1923,7 @@ static int bcm_init(struct sock *sk)
+ 	bo->ifindex          = 0;
+ 	bo->dropped_usr_msgs = 0;
+ 	bo->bcm_proc_read    = NULL;
++	mutex_init(&bo->conf_lock);
+ 
+ 	INIT_LIST_HEAD(&bo->tx_ops);
+ 	INIT_LIST_HEAD(&bo->rx_ops);
+@@ -1961,15 +1963,14 @@ static int bcm_release(struct socket *so
+ 	list_del(&bo->notifier);
+ 	spin_unlock(&bcm_notifier_lock);
+ 
+-	/* bcm_notify() can not access this socket anymore */
+-	lock_sock(sk);
+-
+ #if IS_ENABLED(CONFIG_PROC_FS)
+ 	/* remove procfs entry */
+ 	if (net->can.bcmproc_dir && bo->bcm_proc_read)
+ 		remove_proc_entry(bo->procname, net->can.bcmproc_dir);
+ #endif /* CONFIG_PROC_FS */
+ 
++	mutex_lock(&bo->conf_lock);
++
+ 	list_for_each_entry_safe(op, next, &bo->tx_ops, list) {
+ 		list_del_rcu(&op->list);
+ 		bcm_remove_op(op);
+@@ -2004,10 +2005,11 @@ static int bcm_release(struct socket *so
+ 		bo->ifindex = 0;
+ 	}
+ 
++	mutex_unlock(&bo->conf_lock);
++
+ 	sock_orphan(sk);
+ 	sock->sk = NULL;
+ 
+-	release_sock(sk);
+ 	sock_prot_inuse_add(net, sk->sk_prot, -1);
+ 	sock_put(sk);
+ 
+@@ -2026,7 +2028,7 @@ static int bcm_connect(struct socket *so
+ 	if (len < BCM_MIN_NAMELEN)
+ 		return -EINVAL;
+ 
+-	lock_sock(sk);
++	mutex_lock(&bo->conf_lock);
+ 
+ 	if (bo->bound) {
+ 		ret = -EISCONN;
+@@ -2076,7 +2078,7 @@ static int bcm_connect(struct socket *so
+ 	WRITE_ONCE(bo->bound, 1);
+ 
+ fail:
+-	release_sock(sk);
++	mutex_unlock(&bo->conf_lock);
  
  	return ret;
  }
