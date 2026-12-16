@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436323;
-	b=Y2Mzf40z5ETzw7zqFECS23C+jemzqtbhC/ePnUk6nLl/iAPPO1oy1MJfWbYqBMXiLQzI
-	 1yYz3N+4+dId5y5OfurfZeQbeVIH27uDLwHsF3I3rWwWGBciguzJi9wTwGCFh3WtHIGiv
-	 h/wZizk2cbetvj/AblnA9rmzYZkddCPl6sHJWRyXrTw62d4U4TKe+D3Du7QY40Drlk/6k
-	 OUlNBukPgZERdFcISU+6+pwDX1F7wCgGUzjlSk9R5ugPippFjgRewqDdtD7sSgq/8fVGP
-	 oJ2uc5w2zR4TjZaO8NZPsr6rVi5yZRS5a3wmUOpjHZ0d23Xi8AmKEbMu+ZYjQMTfU/A==
+	t=1797436326;
+	b=LN522VLwEgwFIlQthTbAZ08YbxzmUAxuJNkn6F7m2axpxh+bsKB9LGMpBkRc3NnnqNgP
+	 sIZwN0urTGHjTVwkAjUXkvUo2iKQ7eug1HjaPuw1g3dIlYCZ+CPpPTjOekbQqGZOAO9G4
+	 LxLzuO5SbaI1/qGfLlWA8cMjIpBjKq32oWzE20jtcd6p9OQF/jUmuNurf6Nlxv2YhSwyd
+	 C/NEchyG/RFbYoHtcu+mWXdPjzHmcym/EL0j65cMF0UaRBMwfHOUXc9PSxxtC9enK6gfG
+	 /yio6hgNswJFqXn1nuJCB2zWQKLN88OB43Gq9yCJoD8wzy6x+P+h509LSsOlnotid3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436326;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gRDd3ZVrZdtl01IQsg8aRb4JYCBrTkUrjtIygYqW+I8=;
-	b=O7bgxvIoBL9jwMjAgwLz68zIt+suguJ/tYU1k/nKKeHcTN6akG3FZaeac/PnuvuWd/Nk
-	 m3SFe6B8Xf/6voJD8O2DomvrZNuq5II+hjEPG+IMNdbdjObtGZR7kaB4jBcWbqKlv0jhd
-	 onH2WR+q4lpEUU5ixl8TPlfeoVAKf6FDH6/e2Sk933qLZ0m/bulvyPuk4vq3EOXUlvJ1q
-	 OHtR6f8v49LzO1/GURDnYBj2sPkD0sbN0gs2s9G/pIVva2mn5zqNksvy3+CFFk3WbzsVu
-	 kOy6WK57grzFgAeLleATlALFqMTnZBBKFCbU1P0TAAGqzooRw73PQymo6dHGb8KqNQQ==
+	bh=lJdHgvnXsrI2XzU67o9FlpdXuDeLQJBU/zqXAS6ROws=;
+	b=5eYk8Cu3n4jCJ0SW1ulOQOfL0pARMv8Ha5uFDL8a7FOMonAJlmVV+ETKVAkShNsQ2XSX
+	 AmBh9np8BO1wIWFl5QnMrkmsC8Z6SpLhjSwswEo9Kuh8k97VlJo4zt8f0KVirEgFP4el1
+	 1ekvk0rk1hFBFjAOY0PiSQqvkZtTIfrdyDa55LLjTQI8ZIyR/E9YnjvrgJbDB/0Cr/d4s
+	 9WiTILQkmjmySw612zVH2kWRrIHomAqqSqi5fiRsL2JeJvLmGSxVzZwJMUykJ894z/u4R
+	 BQr1BKCXLCsWWroL+VjNIQNzhrGgCMlue2qheUebUWRMvXo9mLQ8HMAvfme43V1J+fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBPempwT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hr2RN7J8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB28B606A320;
-	Wed, 16 Dec 2026 15:52:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C39C606A326;
+	Wed, 16 Dec 2026 15:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBPempwT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 189B31F00936;
-	Wed, 16 Dec 2026 15:52:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hr2RN7J8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CFA1F01562;
+	Wed, 16 Dec 2026 15:52:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436323;
-	bh=gRDd3ZVrZdtl01IQsg8aRb4JYCBrTkUrjtIygYqW+I8=;
+	s=korg; t=1797436326;
+	bh=lJdHgvnXsrI2XzU67o9FlpdXuDeLQJBU/zqXAS6ROws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dBPempwTcoz7g08g/MpMjtPijsXLGvi1ItqJwi90JMNQqtvY2lsTTigMG5OU0n0Ku
-	 tMnKN2Vn8nHS5P/AupzoqHbZAuDiyNSoZlackvyzkDw9vX2sJ35InEzo4qVYAev24H
-	 szS2L/YSMjATY3UAXGPJtbOWMr7rHBlI/hDQvYlE=
+	b=hr2RN7J86KekagqBFOwLDiVq296vvt56BZHQM67cMnW5MFmRCDNshTttvWqb7mxRR
+	 6a7jMzWyZwJHiN5YUY/UB1MrXoZFvtPMVk3dTMRR+dNVT09o6EMRS6VF/M4rWa8hBy
+	 l0wHneOi79dsNfAQcBXEUg9eqdsUCeQNeeA33QCI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1014/1124] selinux: do not cache permissive grants after enabling enforcing mode
-Date: Wed, 16 Dec 2026 15:52:35 +0100
-Message-ID: <20261216145408.166049519@linuxfoundation.org>
+Subject: [PATCH 7.3 1015/1124] selinux: keep pending boolean values across policy loads
+Date: Wed, 16 Dec 2026 15:52:36 +0100
+Message-ID: <20261216145408.191285736@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,68 +71,105 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Göttsche <cgzones@googlemail.com>
 
-commit 0d688f79f6753346ec04e2f2c5583e11a72f27d9 upstream.
+commit 6c86abb463d23a25683aba4b884a85de697638ed upstream.
 
-In permissive mode avc_denied() allows a denied access and records the
-grant in the AVC node via avc_update_node(AVC_CALLBACK_GRANT).  Enabling
-enforcing mode relies on the subsequent avc_ss_reset() to flush such
-grants.  The enforcing check and the node update are not atomic though:
+Setting a boolean via selinuxfs takes two steps: writing the pending
+value to /sys/fs/selinux/booleans/<name> and then committing all pending
+values via /sys/fs/selinux/commit_pending_bools.  A policy load in
+between recreates the pending values from the committed ones of the new
+policy, so the subsequent commit silently drops the change, while both
+writes report success.  With concurrent policy loads, setsebool(8)
+therefore occasionally loses updates.
 
-  CPU A (permissive check)     CPU B (setenforce 1)  CPU C (same access)
-  avc_denied()
-    enforcing_enabled() false
-                               enforcing_set(1)
-                               avc_flush()
-                                                     cache miss,
-                                                     avc_insert()
-    avc_update_node(GRANT)
-      finds the new node
-
-Toggling enforcing mode does not change the policy seqno, so the node
-inserted by CPU C has the same seqno as the decision CPU A checked, and
-the seqno check in avc_update_node() does not catch it.  The grant then
-stays cached in enforcing mode, and subsequent checks allow the access
-without a denial until the node is flushed or reclaimed.  The same
-applies to extended permission grants.
-
-Recheck the enforcing mode under the bucket lock before applying a
-grant, unless the domain is permissive.  avc_flush() takes every bucket
-lock after enforcing_set(), so an update that takes the lock after the
-flush of its bucket observes enforcing mode, while any grant applied
-before is removed by the flush.  The current access is still allowed,
-as it was checked before the switch; only the grant is not cached.
+Carry over the pending values of the booleans present in both the old
+and the new policy.  For booleans without a pending change this is a
+no-op, since security_preserve_bools() already transfers the committed
+values to the new policy.  Both the pending values and the policy load
+are serialized by the policy mutex.
 
 Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
 Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/avc.c |   13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ security/selinux/include/conditional.h |    2 ++
+ security/selinux/selinuxfs.c           |   23 +++++++++++++++++++++++
+ security/selinux/ss/services.c         |   16 ++++++++++++++++
+ 3 files changed, 41 insertions(+)
 
---- a/security/selinux/avc.c
-+++ b/security/selinux/avc.c
-@@ -868,6 +868,19 @@ static int avc_update_node(u32 event, u3
- 	}
+--- a/security/selinux/include/conditional.h
++++ b/security/selinux/include/conditional.h
+@@ -20,4 +20,6 @@ int security_set_bools(u32 len, const in
  
- 	/*
-+	 * A grant made in permissive mode must not be cached once enforcing
-+	 * mode is enabled.  A concurrent switch to enforcing mode can flush
-+	 * the node checked by avc_denied(), after which a new node with the
-+	 * same seqno can be inserted.  avc_flush() takes every bucket lock
-+	 * after enforcing_set(), so checking again under the lock suffices.
-+	 */
-+	if (event == AVC_CALLBACK_GRANT && enforcing_enabled() &&
-+	    !(orig->ae.avd.flags & AVD_FLAGS_PERMISSIVE)) {
-+		avc_node_kill(node);
-+		goto out_unlock;
-+	}
+ int security_get_bool_value(u32 index);
+ 
++int security_get_bool_index(struct selinux_policy *policy, const char *name);
 +
-+	/*
- 	 * Copy and replace original node.
- 	 */
+ #endif
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -458,6 +458,27 @@ static void sel_remove_old_bool_data(uns
+ 	kfree(bool_values);
+ }
  
++/*
++ * The pending boolean values of a new policy start out as its committed
++ * values.  Carry over the pending values of the booleans that exist in both
++ * policies, so a value written but not yet committed is not silently lost
++ * if a policy load happens in between.
++ */
++static void sel_keep_pending_bools(const struct selinux_fs_info *fsi,
++				   struct selinux_policy *newpolicy,
++				   int *bool_values)
++{
++	unsigned int i;
++	int index;
++
++	for (i = 0; i < fsi->bool_num; i++) {
++		index = security_get_bool_index(newpolicy,
++						fsi->bool_pending_names[i]);
++		if (index >= 0)
++			bool_values[index] = fsi->bool_pending_values[i];
++	}
++}
++
+ static int sel_make_policy_nodes(struct selinux_fs_info *fsi,
+ 				struct selinux_policy *newpolicy)
+ {
+@@ -492,6 +513,8 @@ static int sel_make_policy_nodes(struct
+ 	if (ret)
+ 		goto out;
+ 
++	sel_keep_pending_bools(fsi, newpolicy, bool_values);
++
+ 	ret = sel_make_classes(newpolicy, tmp_class_dir,
+ 			       &fsi->last_class_ino);
+ 	if (ret)
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -3070,6 +3070,22 @@ out:
+ 	return rc;
+ }
+ 
++/*
++ * security_get_bool_index() - look up the index of a boolean by name in the
++ * given policy, e.g. one not yet committed.  Returns -ENOENT if the policy
++ * does not define the boolean.
++ */
++int security_get_bool_index(struct selinux_policy *policy, const char *name)
++{
++	struct cond_bool_datum *booldatum;
++
++	booldatum = symtab_search(&policy->policydb.p_bools, name);
++	if (!booldatum)
++		return -ENOENT;
++
++	return booldatum->value - 1;
++}
++
+ static int security_preserve_bools(struct selinux_policy *oldpolicy,
+ 				struct selinux_policy *newpolicy)
+ {
 
 
