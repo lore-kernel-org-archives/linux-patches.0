@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439348;
-	b=VDjorsdkZfuW4DY33bivSB2X0Hzl64EZ4BiSASDhlisjhhFzyj0eLs2uOsxLTv5jycOn
-	 Ze7Gu/6z6i2HhY/Etgysq/y9vu6bvvBaIU6uHdUgoWPU1bE5JUXR0ajGcTWfihajqAph7
-	 jehduHfGvYhL/xPZKZczksUnQ53YZ6bG0Cf4uChd6dxqFRY//TL0abBjxv7w/kBS/OG0F
-	 1TPVk/fFnkTWxdZG2CxwbgUB7CAr8DLF+522KsMJqjjFJbO3C2LyIUBa3/hHSdM3gHTvq
-	 pNMxujMYraN9FE3hWsSIsYJTCB7pm8Vg5qGtpDI9uOAnVLjQHLmq3gkEWvQH4yqppVw==
+	t=1797439351;
+	b=b2ChB6TzcTFKYSGwfJd80eZSKmOAdxJM+EGW4dRXvG/96MW28WLZVKx1PWFrLnw+e4Fv
+	 yv7GHVvgkeiXtgoUChNM2m6FXf4/HfgcFDJhtX3mavWeJ88cryXSxDi63JJBbfVbv3SwT
+	 cKV9y05D1DaPZGHtlvSU9KwG5Mbn7OVf1lbTKfZv0F5dCfgs0VlsRGVVBKPaz+xRtsyJd
+	 otnRZBSkCmgAt/h2r1/5XMONfwTolLVvIdZRJMMHAaL73QgTJYkSVBBYH1vM76hsREvJa
+	 xzKVYxiGmRSI5H0ctzgeEfExgI3bGF5hQndG/y0e7Hha1nxfDSG3nPDuMd0bnZhN3kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439351;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZHBPH3Kv1B1BH3MPCmNZxcT6n8PIdISZRY0YAFAa/jg=;
-	b=tTTYAcVQYJNJTuLds0S3LmOUE8QOhOgMul1sj6xJYEsL6LjmhbPwfTaTazBhbqhsHKBg
-	 zVIp3oSAhHLMZ8PZlOJbxRxinFKooZ64oL3K13tBa8hMw/MvBTkVcYidTG7FnTGeCFdim
-	 PuG9RfSihXXVNNK6ggl++BUre1JR5d6zPdIkZoVZ77igIx110McqVkc4WhBlz4WQkSvwq
-	 9s0aB5MSJZ8l7edsdASIIsrC9gQvsO9604xC+ioOqihFe2bhi0vnlPPLNfSUqT1+aDxr3
-	 J0sgAt5y91B3tWD7tFlhJVlqkrrFjrHAX6dq9B5xEJ5osTLSLDGXCtLlw6m9uXQQHWA==
+	bh=BUz8DHKVAJsA16JsDPokTRfrAaF0v04O3hhOBe//+GE=;
+	b=cyyKJw5rj5FoWyKOQkvUrn38xBNJpAc+8l+q8p/kRA+s8Y3VEH6g+D04Yy9Rc1hWhJ4k
+	 rj0evdypfJ4A3kBSWh27WZT4xn3YybF9bvDmKBfF3unbEO2XEI01ZXAMdcvsQRMBA8y+6
+	 S7n4eWmqxuHR12hd1NN+BpR6DSB20Zxfr+7Dx+lTSHctVWYdW1BEK9oPbe1In7eHqMgth
+	 m+Nk4k02/UzAbGt6g/zedP2fGoclHxxCeA86qboASdUmrjXBYa0znPoWqWlLwQ2tD+egA
+	 RNE2pPvn/jNRdtbCUM6D1ImBDCi/nhomlArImne1/KQPmKBxSrq0Lo9yyz6pvVsCmuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTZPmcUv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAJ44I0M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EE4606A33A;
-	Wed, 16 Dec 2026 16:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EEF3606A320;
+	Wed, 16 Dec 2026 16:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTZPmcUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18B41F01562;
-	Wed, 16 Dec 2026 16:42:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAJ44I0M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72EBE1F00936;
+	Wed, 16 Dec 2026 16:42:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439348;
-	bh=ZHBPH3Kv1B1BH3MPCmNZxcT6n8PIdISZRY0YAFAa/jg=;
+	s=korg; t=1797439351;
+	bh=BUz8DHKVAJsA16JsDPokTRfrAaF0v04O3hhOBe//+GE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wTZPmcUvkGCjyzxuuaaqZGl1Y+DQT0DPGmMAIeVjwsEHeyy6pjYnvAarZv2u46dRG
-	 Gx3/TNTeg+gkqp7ZUTz96klg4Y4P73/eW3TgprMBeCxRCTBuRit4j3VJPUYWRemw12
-	 Ra9l5qDoMEJ9Zy/1wci/xqLE0aQJBDS1/+zh7HSk=
+	b=dAJ44I0Mjto6BKzyexLUabV5Qvwaut/IApZ/tGb9F/2hk+4H+kKPO1g2gjsBo5NW5
+	 9+TPgvnNVS8T6kPfGyiYc/ZT+ajmDdb3GG+56DnIX0HTV+/PEPGf0mgnWtPZcXDkiW
+	 f9C91jPlzAQsTqqeN5trcKBbE/5L9bgBYhQCpBY4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.18 664/986] 6lowpan: fix netdev_priv() type confusion in lowpan_event()
-Date: Wed, 16 Dec 2026 15:48:43 +0100
-Message-ID: <20261216145344.815995251@linuxfoundation.org>
+	keyborad hero <xiaoshifeng521@gmail.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Subject: [PATCH 6.18 665/986] ata: libata-core: Quirk INTEL SSDSC2KB480G8 max_sectors
+Date: Wed, 16 Dec 2026 15:48:44 +0100
+Message-ID: <20261216145344.842611991@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,80 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Roman Gushchin <roman.gushchin@linux.dev>
+From: Niklas Cassel <cassel@kernel.org>
 
-commit 092207b6f1b6da952d9fd71aa92a5215e20bc6c9 upstream.
+commit 948b5510768d82e9578ffcc7ecd1817c42c665a4 upstream.
 
-lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN
-has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN
-devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK
-or a bonding device inheriting dev->type from its lower device.
+Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
+the default max_sectors_kb from 1280 KiB to 4096 KiB.
 
-Bringing such a device up or down causes lowpan_event() to read and
-overwrite unrelated netdev_priv() memory. Since unprivileged users can
-create TUN and bonding devices in a user and network namespace, they
-can corrupt struct bonding and trigger a slab use-after-free.
+INTEL SSDSC2KB480G8 with FW rev XCV10120 times out when sending I/Os of
+size 4096 KiB:
 
-Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by
-lowpan_register_netdevice() on genuine 6LoWPAN devices.
+  ata1.00: exception Emask 0x0 SAct 0x7fdcf806 SErr 0x0 action 0x6 frozen
+  ata1.00: failed command: READ FPDMA QUEUED
+  ata1.00: cmd 60/00:08:00:70:5c/20:00:01:00:00/40 tag 1 ncq dma 4194304 in
+           res ... Emask 0x4 (timeout)
+  ata1: hard resetting link
 
-Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-Fixes: 5609c185f24d ("6lowpan: iphc: add support for stateful compression")
-Fixes: 2ad3ed59198c ("6lowpan: add 802.15.4 short addr slaac")
+INTEL SSDSC2KG480G8 with the same FW rev has the same problem, and is
+already quirked with ATA_QUIRK_MAX_SEC, with value 8191 (sectors).
+
+Instead of adding new entries, extend the existing SSDSC2KG480G8 entries
+to also match the SSDSC2KB480G8. The SSDSC2KB480G8 keeps
+ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
+entry.
+
+Reported-by: keyborad hero <xiaoshifeng521@gmail.com>
+Closes: https://lore.kernel.org/linux-ide/CA+Yw5V+C-Ok0OHWV-9AfbSf+EejH54Z=0aSQgmmcGKjie5KM6w@mail.gmail.com/
+Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-97b284e0-576e-4373-b62f-eb132f482b91
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://lore.kernel.org/20261106225930.1379968-1-roman.gushchin@linux.dev
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261203141140.1480089-2-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/6lowpan/6lowpan_i.h |   13 ++++++++++---
- net/6lowpan/core.c      |    2 +-
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ drivers/ata/libata-core.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/net/6lowpan/6lowpan_i.h
-+++ b/net/6lowpan/6lowpan_i.h
-@@ -2,19 +2,26 @@
- #ifndef __6LOWPAN_I_H
- #define __6LOWPAN_I_H
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4130,7 +4130,7 @@ static const struct ata_dev_quirk_value
+ 	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
+ 	{ "LITEON EP1-*",		NULL,		1024 },
+ 	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+-	{ "INTEL SSDSC2KG480G8",	"XCV10120",	8191 },
++	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
+ 	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
+ 	{ },
+ };
+@@ -4399,7 +4399,7 @@ static const struct ata_dev_quirks_entry
  
-+#include <linux/if_arp.h>
- #include <linux/netdevice.h>
- 
- #include <net/6lowpan.h>
- 
--/* caller need to be sure it's dev->type is ARPHRD_6LOWPAN */
-+extern const struct ndisc_ops lowpan_ndisc_ops;
-+
-+static inline bool lowpan_is_dev(const struct net_device *dev)
-+{
-+	return dev->type == ARPHRD_6LOWPAN &&
-+	       dev->ndisc_ops == &lowpan_ndisc_ops;
-+}
-+
-+/* caller must ensure lowpan_is_dev(dev) is true */
- static inline bool lowpan_is_ll(const struct net_device *dev,
- 				enum lowpan_lltypes lltype)
- {
- 	return lowpan_dev(dev)->lltype == lltype;
- }
- 
--extern const struct ndisc_ops lowpan_ndisc_ops;
--
- int addrconf_ifid_802154_6lowpan(u8 *eui, struct net_device *dev);
- 
- #ifdef CONFIG_6LOWPAN_DEBUGFS
---- a/net/6lowpan/core.c
-+++ b/net/6lowpan/core.c
-@@ -113,7 +113,7 @@ static int lowpan_event(struct notifier_
- 	struct in6_addr addr;
- 	int i;
- 
--	if (dev->type != ARPHRD_6LOWPAN)
-+	if (!lowpan_is_dev(dev))
- 		return NOTIFY_DONE;
- 
- 	idev = __in6_dev_get(dev);
+ 	{ "Micron*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+ 	{ "Crucial*",			NULL,	ATA_QUIRK_ZERO_AFTER_TRIM },
+-	{ "INTEL SSDSC2KG480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
++	{ "INTEL SSDSC2K[BG]480G8", "XCV10120",	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_MAX_SEC },
+ 	{ "INTEL*SSDSC2CT*",		NULL,	ATA_QUIRK_ZERO_AFTER_TRIM |
+ 						ATA_QUIRK_NO_FUA },
 
 
