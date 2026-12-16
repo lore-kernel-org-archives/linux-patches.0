@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436612;
-	b=VWk84lcWucksLU1n+/4G+jZUh0NSn8Nk1rxU7J4dqW5YUVUsuWoc2XNxczqnh4bYd8g1
-	 +HzAj+HDMdRFzLHcf6NRe4CXUVoTtYPCuMi4ZZ3AA+dXE+dMmwjA9Yu3XqIya1ebByjO1
-	 FPbTqPavEnH0Xq5DkqnKAITv2lip4CW5ZBBXQIFfzWmOL6uyjzB4jqNefGIArjI0rRcEq
-	 tL+E37IeQ4KrpFXeRj1sfRuRONOIA7Y2yEUSotsj08YvzPvQhWwJkZzzVPMh+MrJVNxby
-	 6hYYX40Q71RBeonpzrjOruDavkp+DoCKhM7M/2uzmwC8RwLeKWC6jSxM9Tt1iCAjolg==
+	t=1797436616;
+	b=br7RTLcAVpWJ/DuxeY7AH1bhj+XLMbhgHYoJBFXsuz22Kw9acqRLrq1sWfOhd/UwaXn5
+	 6wqce7P9dj6foe26TnYjlt3uU6M9V1gX7StA3kshQZz3/k+u7ZRtnlP5OPsTkECN1Jx3x
+	 AEapoxxuUnx6mi3czV9KL7B6I5n2KRW5RP73OW8SSQVcRFJ7Q1dPlppssb1QaZJmY0j00
+	 GPnway71vK2AveA6y0hralKDF70sSvalleFru7XWb8wRXbandy1rm+cPCyJiss6firVc/
+	 cT0NNwWPn4WIEYPwii2kMXfh1BgMYlYbfLZFbksmtz6GfLfow7ucgo91VJScQEdR4BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436616;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E3iMpRKxiVsJm6Io3mUBtB3wdD4an2x3AVvFptk6P1k=;
-	b=VXGJ+GfoUaEI8WNiwtw2a+tJNV3E7477IUX7f1ON7Cm+40FIC3gG+tR8gblaNUg2RjKe
-	 toL84X+De9VYs3KMwwuVkJqmZbw7lfIQ93PqRiJNqHOCUcA+mZVr9DRnLLDoZNwS6SltY
-	 KnEtQOcn1XU5F/w81TiWdFhyfRQY/0kXQ51cK1roz5aOGgErTQjXdKp24o0dD0BbR6OkU
-	 +s5Jmrb3eoWV4Lg29qHrwXPD2lhy4bauJ8FRKFAwVzpuZtMMwdyZFEXGgQqnZMabJM+6p
-	 NG1pc4IePl3rUr4SRlGfJzOMkqcoRhSQQHTw3tEy5Tc5PDprb8iDW/d2uGIMOyANuOg==
+	bh=op1TscDTl8adTW2/hc2QgafGJHWwNFrlSn/yksONTSQ=;
+	b=c9QoBcmmlViwQw05eSdA/f4zHUfrb4drFdoFG5GLe69CPMPUt6Lw051pDi9fgjQouEDr
+	 r2Q5sjNA8Pq4zW5brW54ASBmsTOlg/rvTIC+UCwvuUGIBDEPZNrHqOSoLEcm44qX4Ysis
+	 fHu/5jOnjitdydRQdriaFqhGfNVTMoqn/JFaOwopdJI0yOpynMVXhtDlm3wBQynquwSF/
+	 zKkosEb9nf8xVhZ+hoLRTs1drF3hEsJb6Ah83YgU7KkBCDUR796iqZpMODY6XJYaaIroF
+	 2fpLZkdzYlt/nsqChnjtjdX3JNFkMwicN3kx3kLwc0K3WG9pbJzELgYs1MwutT1YGdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB9LH5yK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhqXoYha;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A64606A322;
-	Wed, 16 Dec 2026 15:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F578606A31D;
+	Wed, 16 Dec 2026 15:56:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vB9LH5yK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FE051F01562;
-	Wed, 16 Dec 2026 15:56:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OhqXoYha
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4951F00936;
+	Wed, 16 Dec 2026 15:56:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436612;
-	bh=E3iMpRKxiVsJm6Io3mUBtB3wdD4an2x3AVvFptk6P1k=;
+	s=korg; t=1797436615;
+	bh=op1TscDTl8adTW2/hc2QgafGJHWwNFrlSn/yksONTSQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vB9LH5yKB55E0aGldL0LmiKFLowjEzejGluwUPAk6Nin6ASkAHtIMefa05TfZJDQw
-	 vYTuBHR9aErkyaFlRLPa+6SkmIK0/qtmwYEf3hdFo3nN413kY/dzUWy1PW6IFQVa0G
-	 0VpTXOqKumx2wX7c/J/M/aSafzC0v45MkNKYg5BI=
+	b=OhqXoYhanKDjdGZcy0LzRG+6LEYHADFOQ9g6WNf8GfzNlt5n8VLOWcAP327O8pdph
+	 NAgYITR5hQsQu6HEI+QCfIztZnppKf/kiewFh5/4rqtyevxjQkCIWcygyRaVn/8nhm
+	 G7154COzi3zKxZTCKILCV+tlx6jgM6R0oyTjNgi8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maulik Shah <maulik.shah@oss.qualcomm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Gabriel Almada <gabriel.lmd@gmail.com>
-Subject: [PATCH 7.3 1119/1124] irqchip/qcom-pdc: Add purwa compatible for PDC secondary mode
-Date: Wed, 16 Dec 2026 15:54:20 +0100
-Message-ID: <20261216145410.906987165@linuxfoundation.org>
+	Vincent Larkin <vincent@vincentlarkin.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 1120/1124] ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite webcam
+Date: Wed, 16 Dec 2026 15:54:21 +0100
+Message-ID: <20261216145410.932757995@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,42 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maulik Shah <maulik.shah@oss.qualcomm.com>
+From: Vincent Larkin <vincent@vincentlarkin.com>
 
-commit 086eac130a946610892d4219b04f8efa9ef28727 upstream.
+commit 052a737e3ac2ec487f8e85b08f973779354b34fe upstream.
 
-X1P42100 (Purwa) and X1E80100 (Hamoa) shares the same PDC and windows
-firmware sets the PDC to secondary mode for X1P42100 too. Add support
-to reset the PDC to pass through mode using qcom_scm_io_writel() similar
-to X1E80100.
+The NexiGo HelloCam Lite (USB ID 3443:e972) exposes its microphone as
+a UAC1 capture device, but every captured sample is zero. The stream
+runs at the expected rate and the mixer controls respond, yet the data
+is pure digital silence at every supported sample rate and volume
+setting, with or without video streaming.
 
-Make sure x1e_quirk to workaround a hardware bug is set only for X1E80100
-as X1P42100 have this fixed in silicon.
+Applying the same flags as the sibling NexiGo N930AF (1bcf:2283) and
+N930W (3443:930d) entries fixes it. Tested on 7.3.4 via the
+quirk_flags module parameter, each case after a physical replug:
 
-Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260806-purwa-pdc-v4-2-62467f4b4ddc@oss.qualcomm.com
-Cc: Gabriel Almada <gabriel.lmd@gmail.com>
+  no flags                                         -> all-zero samples
+  QUIRK_FLAG_GET_SAMPLE_RATE                       -> all-zero samples
+  QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16 -> real audio
+
+The resolution flag is the one that matters here: GET_SAMPLE_RATE
+alone does not help, and unlike the N930W this device never logs
+"cannot get freq". MIC_RES_16 alone was not tested; both flags are
+kept to match the sibling entries. Re-enumerating the device in
+software after changing the flags was not enough; a physical replug
+was needed.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
+Link: https://patch.msgid.link/20261129025538.1177602-1-vincent@vincentlarkin.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ Context adjusted: the MOONDROP DAWN PRO2 (35d8:011d) entry that
+  follows in mainline is not present in 7.3.y ]
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/irqchip/qcom-pdc.c |    3 +++
- 1 file changed, 3 insertions(+)
+ sound/usb/quirks.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/irqchip/qcom-pdc.c
-+++ b/drivers/irqchip/qcom-pdc.c
-@@ -715,7 +715,10 @@ static int qcom_pdc_probe(struct platfor
- 		}
- 
- 		pdc->x1e_quirk = true;
-+	}
- 
-+	if (of_device_is_compatible(node, "qcom,x1e80100-pdc") ||
-+	    of_device_is_compatible(node, "qcom,x1p42100-pdc")) {
- 		if (!qcom_scm_is_available())
- 			return -EPROBE_DEFER;
- 
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2573,6 +2573,8 @@ static const struct usb_audio_quirk_flag
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
++	DEVICE_FLG(0x3443, 0xe972, /* NexiGo HelloCam Lite */
++		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
+ 	DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+ 		   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ 	DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
 
 
