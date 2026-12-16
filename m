@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444913;
-	b=qCo0p4dE5OhvuZQOehwZGqUbCW+HkScI5YS33uU7Yu2Bo0G/HVHGnGB+oaFjj0aKQqmS
-	 BUj6IkE2k2OI1xOmM52VHdnOJqz/cjTPokeKC1soYzBO8O6Mwtda77/66OnP1AvGOCm5M
-	 1MnC86dlrpWj0N+7BrCuBtRN31N2RsS3mt6Z3yV9RpCdWrSSqx8B/olT63yv1JivUK4F4
-	 4x9K97rTEnacEfZGVocBsBsdYuyRczju+fk/RdFNdjvcDUATkzKM18zresuJweRHE0cYG
-	 ZX5w04Cc7ycd7DhvL33AUrIh6AgpEwNLNFgm6HmTK4Z0PnKo/aUq3SiPF+2kXR5uIyA==
+	t=1797444916;
+	b=Nr/340LxMunmxtHPQmZ42+zmgAH7Z/ZqAx/vPxlnygAzeGwa87ZVYtCT+ME0JhHswgmd
+	 9nPAhz7yvDaCwIB6i2J/3oDW4MmqFc+ZXCiUmSxvbM3X32IZCyFc5PLzDe8YnTsAgvxAT
+	 lrQQDKUELB5dPt5xvgFI5Qn/Y4WSVTg/erjZkEbBnhH3Af58RJ4jUouDMQoVzmsCzcWP1
+	 69Nsr3Wwz5vNBDHB/S1wJo3q0YgkCCiL2rrEYbUPpMkAdN6RESe7V2OqmIAfgCXITtjEM
+	 jOJFx3HF/cWnD5g09l29hup/KuxHGCwxC5ALxZD5WpJprrGBWDXyV6I54HM9yUS6Owg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444916;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2WMqoebPu4EUmuxflslHUuZ/a4NBdSkcfDjH5FmC+PQ=;
-	b=Us4TbjRWyWhT+NtXIdaOrfGXfJM++dYyqkKfh8SaAbfSdeIeSstOenHh9sCrjywAM0oB
-	 Gmw1pD+jyr2Kr6UtJGFVsETIC/JGoQ9GY+W3R3ESYf/hzmbiOtccDOsiiUDMnv1QHa/hy
-	 XDvm0j9+2eWs9TZjITni8EeT1E9AVsczN6O5J00r+nGS2BCsnnvfJCLSSrQ4depOXeL4A
-	 luJNe3WgGNg4wgnuXb6PxkvCsgaaGaeOecYAekMQzQcmMLuj3nxZmzd3/gUgwshWmCd83
-	 +5Xwi6Vczz85uBO9aK6PJia+TeAQXlQeR8wMD6bKB+S0oBlXAdpoDHgYDSWNOAg5nng==
+	bh=GgABMA86vjkTLb3oFuwhkbDUUi14m2TFnfqtCLm4Ghc=;
+	b=eDnw+/504s9daDO4cHpcB6d7aONgYlkLqHwRwkDGuK9WKldsKd1SZ+JDAF+r1WRYjUWd
+	 3BUEs+xNLCaNfFTWh3twJn0GZH38esk0EUuz4LG/b44do/ngFVdsb3kXH4imnp/jg8KTR
+	 7XZ21kJzSkTdTEWK8XqSHQlBLs4iIMER+Ag5y7auQ5TX7uRPTpoM6h+XbKVrUFxJ9Udlq
+	 xc3pwAxIj+j2qsQgh/RsFck3My6QYyeYVH72rYKyOa2s0bk032eFfUnI6sBselLUOJL8I
+	 r0gDIpnS0/ePUUUVkgWzj/5PVLbd+eQALL9sw7yTgDVZOhvo/MSZksgwlka2vzAiCog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvRMguyN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaPcZreF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A789606A33A;
-	Wed, 16 Dec 2026 18:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9B8606A327;
+	Wed, 16 Dec 2026 18:15:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvRMguyN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBA011F00936;
-	Wed, 16 Dec 2026 18:15:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaPcZreF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56B31F00936;
+	Wed, 16 Dec 2026 18:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444913;
-	bh=2WMqoebPu4EUmuxflslHUuZ/a4NBdSkcfDjH5FmC+PQ=;
+	s=korg; t=1797444916;
+	bh=GgABMA86vjkTLb3oFuwhkbDUUi14m2TFnfqtCLm4Ghc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wvRMguyNnJFhHq9wK3xEQtQ6bAn/bedNUuIpT6IFtU+KOSrvcl7XAgv/NLDBgIfKA
-	 0pRgFQXk9oMl0NgeYbEsPnfdAbMxtQ2tMNzczWPgJYiolTlTrRfyGQH0mS82R25ka8
-	 rHdVNTRUKhJm40GE1fnKz9S95FOcDU6cteeFSu/w=
+	b=WaPcZreFG36Cx42DYTbLfPSQEtdUguzNKVPZqYjUYmrcruBlpMhUbH2zth0RL64rl
+	 e/CGCUG5ULIRgyUcMXitwr3KoHjcoXjwZQzrVKBKnEVcLY6DwT24T92nKnjKB4nqnH
+	 lDiQ6H8OrdHV+et5TrPS1fRTAfS5ShrtByQ198k0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hao Ge <hao.ge@linux.dev>,
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 275/540] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-Date: Wed, 16 Dec 2026 15:48:52 +0100
-Message-ID: <20261216145253.784825041@linuxfoundation.org>
+Subject: [PATCH 6.1 276/540] ALSA: pcm: Reject hw_params with buffer size changes while mmapped
+Date: Wed, 16 Dec 2026 15:48:53 +0100
+Message-ID: <20261216145253.822163820@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,62 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hao Ge <hao.ge@linux.dev>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit d3c629d40d87696adbcf5b7ae46fe86f5d33ffbb upstream.
+commit 3fc55e92b5ab921591f128f3dbac141de888dca7 upstream.
 
-snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-audio_tstamp_config.type_requested is not DEFAULT, while
-update_audio_tstamp() derives the timestamp from the buffer position
-only when audio_tstamp_report.actual_type is DEFAULT. The two
-conditions do not line up for a stream that requests the DEFAULT
-type. The callback is never called for such a stream, so actual_type
-stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-local audio_tstamp that was never written. This path never reaches a
-driver, so it cannot be fixed driver-side.
+Due to its design, OSS emulation allow switching the access type, etc,
+during the buffer is mmapped, but the actual buffer shouldn't change;
+when its is changed and the buffer is re-allocated, the mapped memory
+may point to a bogus page.  Even a period size or number of periods
+shouldn't be changed, either, as this can influence on the buffer
+allocation in the driver side, too (e.g. cs46xx driver).
 
-  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-   update_audio_tstamp+0x728/0x880 [snd_pcm]
-   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-   snd_pcm_delay+0x258/0x890 [snd_pcm]
-   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-   __se_sys_ioctl+0x1be/0x340
-   do_syscall_64+0x138/0x4b0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  Local variable audio_tstamp created at:
-   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
+Add a sanity check to restrict the buffer changes with the mmap, and
+avoid the buffer reallocation when mmapped.
 
-The reports come from a PipeWire stream querying
-SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-period elapsed interrupt.
-
-Also take the requested type into account in
-update_audio_tstamp(), and derive the timestamp from the buffer
-position when the caller asked for DEFAULT, which is what the type
-means.
-
-Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
+Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
+Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
-Link: https://patch.msgid.link/20261203100109.170640-1-hao.ge@linux.dev
+Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261203113424.1222171-3-tiwai@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_lib.c |    2 ++
- 1 file changed, 2 insertions(+)
+ sound/core/pcm_native.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -217,6 +217,8 @@ static void update_audio_tstamp(struct s
- 		return;
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -786,7 +786,19 @@ static int snd_pcm_hw_params(struct snd_
+ 	if (err < 0)
+ 		goto _error;
  
- 	if (!(substream->ops->get_time_info) ||
-+		(runtime->audio_tstamp_config.type_requested ==
-+			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
- 		(runtime->audio_tstamp_report.actual_type ==
- 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
- 
+-	if (substream->managed_buffer_alloc) {
++	/* OSS still allows hw_params change during mmap -- except for the case
++	 * where the buffer needs reallocation (that can go wrong with mmap)
++	 */
++	if (atomic_read(&substream->mmap_count)) {
++		if (params_format(params) != runtime->format ||
++		    params_channels(params) != runtime->channels ||
++		    params_period_size(params) != runtime->period_size ||
++		    params_buffer_size(params) != runtime->buffer_size) {
++			err = -EBADFD;
++			goto _error;
++		}
++		runtime->buffer_changed = 0;
++	} else if (substream->managed_buffer_alloc) {
+ 		err = snd_pcm_lib_malloc_pages(substream,
+ 					       params_buffer_bytes(params));
+ 		if (err < 0)
 
 
