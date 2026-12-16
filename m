@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436679;
-	b=MHh0eQpbNEnOWYLGb05iyCLA2JPSq312SxRsW8B0KkbfuZXd2lOdQLw6qWTxRsvUAVPG
-	 a0Ja6eZBio6IO5nIBrqWjEzVMhsUUtN3Ly577EBz55u9m+k78pT/FXHWA1STaCfprzEBd
-	 hDPOAxApMt1oh9lRI7Ukr9Q6aJnofJAt4at9aDFrPm/g/pUY7Vg3GL4+/HF1tfv0IGwbY
-	 u1owOCRwypoZejFuFAf/ezfmw6PLBP8AY8WpOfTMJo6+FHBlIkQTX37wLGm6ZKw6f8oSs
-	 tWhmdvaIrBfECm/6I6oGGdw75JPKUC0OOOcGDFHNybjy3eSBVU6ATEQt/hEPdeLirlg==
+	t=1797436682;
+	b=UUYLjyTj5ntFaTVKukZVn/iNs5zHsiMeVKb1m12pn85RIaTBTugye8iBXkOyTRH6ctZ+
+	 WcMV9SW0cxpnJNQhWv7B4Sr+HzDCATXhkH+Ent8IV6D/XFaSIOLgO0RHLx9/HmX5jR/vn
+	 oMVsCQ9QBP0WJ3d5lLfla1H+RkepPuiSdM7Q/rCfNmUCInRY6F/o2bzPl9mZOBqo9g/G1
+	 h+5+XNIgr7i0R+UyWFViSBEQ0thz5h4gXwGX1w9jlwyOnuFYkZ/Y2NRS4fEAgDp55RL15
+	 U2McC9hmXQNPH33CSy2DlK7eiROm8INUIGyAeRxgKZx3tnfn4cr7gBOuJ7PP3vQ/8UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eYTpyFetmo09Ph/nK6kv2S7ys4qP1teBBZnI1lK2cd8=;
-	b=DlHQ29m8+wJY+KUh+HDopsn9nniOj0nlTKi0xzf27p76yIVn4JZBlxJiLcZDgxUGnAmN
-	 J7zY0ASYjOp1mW+uk7H/CzrLairsCqIoNka9gOPh+gFLFbSByYUF/XTew9cYWdD+ol1KS
-	 s4ue2RwDyNSVvCZl4QtwsLNec7NbVfYOAJDyxhIo+mDkOjGVOA3miSplMU5elzmSSGlp6
-	 IgCyO4fud9FluX9LOHuEdCU5/xNegF4GFfcGit4aPkHLVtaweOCg3S+vadEAbH/90elnA
-	 pmzjaTcqF57jWb+uztjZyKEIRb6F8dBxMmDz9pu1LZ+XAaJYTVhMw7+1bA9nwQgVl2g==
+	bh=BvCpfs2QajR9l52rTfRN3rrANHPewlM3o1pWM6a101o=;
+	b=IKF8BoFLwTF20WUB1lqpGsa+/6Po7JcFiMnbn+xHPIviD2gLMTFJ+cCmKes88+YXo3vA
+	 7RNlCpo3SVo8kr+jKuGJNNEeiq5yR+CJ1vlsIP5OfeK90/mgiHwBH5HpaeMIwDUB5O0od
+	 SEFhEnzUfw6yM3XOw5LOSzTTLZuQrqQsVPAQV80v6s1V+eyVYXQB9LpPdECtBT8G2PgoQ
+	 1fI99dICSfXnyNMaKBF5sNpDPIWOzNmqXxOzoMm7FYAgW0LqyeHBlVdER6ltB4ao8nOrM
+	 BBqf+FxybV9MqhmyYotZANv7mey4vqCENrj8ky/rbQivN9CHRJv+OpweTB1b9SSHN6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABdTOgvk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdzMRMCs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B37606A31D;
-	Wed, 16 Dec 2026 15:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDE8606A31D;
+	Wed, 16 Dec 2026 15:58:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ABdTOgvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336221F01562;
-	Wed, 16 Dec 2026 15:57:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdzMRMCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15DBE1F01562;
+	Wed, 16 Dec 2026 15:58:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436679;
-	bh=eYTpyFetmo09Ph/nK6kv2S7ys4qP1teBBZnI1lK2cd8=;
+	s=korg; t=1797436682;
+	bh=BvCpfs2QajR9l52rTfRN3rrANHPewlM3o1pWM6a101o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ABdTOgvkhql0pMaOsaqthVxJgrmmCvJr/E9VMEPBZyl4thdpWChxt4Kk60yQ3s6ta
-	 6cc0RDLzbME1zYYZ8Oe1vVNMC41XfwECJ0lkvtSDReBrMSwyM8UiUn9nSrtrUQO3Xw
-	 BABikozYAlW2XTFvkH0m+YjSRADoGhnGPs3R+2v8=
+	b=TdzMRMCsQ9MQQz0uFFycuDTOSiocF8cP/bjzpJ65k3IDTBYT+hN7Uw9xSw9tPvu6q
+	 EHHDNauDlmmOJ0/LtgWv2pvEL6/p0Pn0gtjr9cbmvkOohSrcv0ZhuVs2xpYnchEIMT
+	 nAj4PN3hpz9la7a0MPpLY7pld9eTlKSrwfalrV8Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Feng <evanfengff@gmail.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Carlier <devnexen@gmail.com>,
+	syzbot+a59b5291776979816910@syzkaller.appspotmail.com,
+	Johannes Berg <johannes.berg@intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 009/986] mm/damon/core: fix damos_walk() hang with zero watermarks interval
-Date: Wed, 16 Dec 2026 15:37:48 +0100
-Message-ID: <20261216145329.596840336@linuxfoundation.org>
+Subject: [PATCH 6.18 010/986] wifi: mac80211: only operate on TDLS peers in the TDLS code
+Date: Wed, 16 Dec 2026 15:37:49 +0100
+Message-ID: <20261216145329.623151291@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,79 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-commit c66912d6e0beb291786154849f4ab69901d1e607 upstream.
+commit 6f0a100df8539ce90f37c14e1945f396ca2410bc upstream.
 
-kdamond_wait_activation() cancels damos_walk() requests while all
-schemes are deactivated by their watermarks.  But it returns without
-waiting when the watermarks check interval of a deactivated scheme is
-zero, which is the default of the DAMON sysfs interface.  The kdamond
-main loop then runs with all schemes deactivated.
+ieee80211_tdls_oper() can operate on the AP station, which then
+yields various warnings when the AP station is removed then or
+at a later point in time after being confused for a TDLS peer.
 
-In that state, kdamond_apply_schemes() finds no scheme to apply and
-returns before it calls damos_walk_complete().  The walk request is
-neither completed nor cancelled, so damos_walk() waits until the
-watermarks activate a scheme again, possibly forever.
+Always check that the station is a TDLS peer.
 
-For example, with a scheme that has the free_mem_rate metric, zero
-interval_us and a high watermark below the current free memory rate,
-writing update_schemes_tried_regions to the kdamond state file never
-returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
-other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
-
-Cancel the walk request in kdamond_apply_schemes() when no scheme is
-activated, as kdamond_wait_activation() does for a non-zero interval.
-
-Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.14.x
-(cherry picked from commit c66912d6e0beb291786154849f4ab69901d1e607)
-Signed-off-by: SJ Park <sj@kernel.org>
-[ sashal: add the upstream commit tag and drop a stray diffstat from the commit message ]
+Assisted-by: LLM
+Fixes: dfe018bf9953 ("mac80211: handle TDLS high-level commands and frames")
+Fixes: 17e6a59a365a ("mac80211: cleanup TDLS state during failed setup")
+Reported-by: syzbot+a59b5291776979816910@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a59b5291776979816910
+Link: https://patch.msgid.link/20260904165722.3bad8b79679b.I99618745e83cbe9b9804179387be15fcd3505ae3@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ net/mac80211/tdls.c | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index ac6a7e2d93474..3f3ef7a0c0b8b 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2371,8 +2371,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 	unsigned long sample_interval = c->attrs.sample_interval ?
- 		c->attrs.sample_interval : 1;
- 	bool has_schemes_to_apply = false;
-+	bool has_activated_schemes = false;
+diff --git a/net/mac80211/tdls.c b/net/mac80211/tdls.c
+index 83ebd9ab2e9b3..bca300e5d0d9d 100644
+--- a/net/mac80211/tdls.c
++++ b/net/mac80211/tdls.c
+@@ -1143,6 +1143,7 @@ ieee80211_tdls_mgmt_setup(struct wiphy *wiphy, struct net_device *dev,
+ 	struct ieee80211_local *local = sdata->local;
+ 	enum ieee80211_smps_mode smps_mode =
+ 		sdata->deflink.u.mgd.driver_smps_mode;
++	struct sta_info *sta;
+ 	int ret;
  
- 	damon_for_each_scheme(s, c) {
-+		if (s->wmarks.activated)
-+			has_activated_schemes = true;
-+
- 		if (c->passed_sample_intervals < s->next_apply_sis)
- 			continue;
- 
-@@ -2384,8 +2388,12 @@ static void kdamond_apply_schemes(struct damon_ctx *c)
- 		damos_adjust_quota(c, s);
+ 	/* don't support setup with forced SMPS mode that's not off */
+@@ -1169,14 +1170,10 @@ ieee80211_tdls_mgmt_setup(struct wiphy *wiphy, struct net_device *dev,
+ 	 * Allow error packets to be sent - sometimes we don't even add a STA
+ 	 * before failing the setup.
+ 	 */
+-	if (status_code == 0) {
+-		rcu_read_lock();
+-		if (!sta_info_get(sdata, peer)) {
+-			rcu_read_unlock();
+-			ret = -ENOLINK;
+-			goto out_unlock;
+-		}
+-		rcu_read_unlock();
++	sta = sta_info_get(sdata, peer);
++	if ((status_code == 0 && !sta) || (sta && !sta->sta.tdls)) {
++		ret = -ENOLINK;
++		goto out_unlock;
  	}
  
--	if (!has_schemes_to_apply)
-+	if (!has_schemes_to_apply) {
-+		/* The walk cannot be completed while no scheme is activated */
-+		if (!has_activated_schemes)
-+			damos_walk_cancel(c);
- 		return;
-+	}
+ 	ieee80211_flush_queues(local, sdata, false);
+@@ -1458,6 +1455,10 @@ int ieee80211_tdls_oper(struct wiphy *wiphy, struct net_device *dev,
+ 	 */
+ 	tdls_dbg(sdata, "TDLS oper %d peer %pM\n", oper, peer);
  
- 	mutex_lock(&c->walk_control_lock);
- 	damon_for_each_target(t, c) {
++	sta = sta_info_get(sdata, peer);
++	if (!sta || !sta->sta.tdls)
++		return -ENOLINK;
++
+ 	switch (oper) {
+ 	case NL80211_TDLS_ENABLE_LINK:
+ 		if (sdata->vif.bss_conf.csa_active) {
+@@ -1465,10 +1466,6 @@ int ieee80211_tdls_oper(struct wiphy *wiphy, struct net_device *dev,
+ 			return -EBUSY;
+ 		}
+ 
+-		sta = sta_info_get(sdata, peer);
+-		if (!sta || !sta->sta.tdls)
+-			return -ENOLINK;
+-
+ 		iee80211_tdls_recalc_chanctx(sdata, sta);
+ 		iee80211_tdls_recalc_ht_protection(sdata, sta);
+ 
 -- 
 2.53.0
 
