@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435887;
-	b=hGjHhmiz67zJG/v97AT5LE+VObuW0cjWyy+2TLxerEkiQL/iId4xALJWEvwQB7ukkWA1
-	 TITutfh2m6O4oaVAmm/NWrgHbAPtYq4xc6GJiTLtNKZhGb4bJ7RO/Ru84OcVm/hpbn8zm
-	 JYbLQROwL3KS/JPYoQezGEyDXUu1wnwLj7lhKJyrNPrBkvqTb+2WTr61hUnMcUBcQ9aD8
-	 hWEcuNrjOHXmKhtsTV3zIZ0CezX5xHYCzJr7B+wGMrmgSap8y50OlqhbQLX+QrxIg+V8e
-	 cB3lk3MEZaPAbL57zU6PoCIe0o71SAV4yjwjJ+VgLciVh5RPIPHeAYUnp3I1eAi7flQ==
+	t=1797435890;
+	b=qcGJe5sWvRO6KoB/4BVBjfKn3VYpqR81rkFwRosw0wk1PmQPsaqgvZEhmlU0E4+RVshN
+	 xioJ1ykoMsE9GY9F/T1I8TBQzZmT86q70pEAPHm9yxTvkAgjz6FWuB3JsivWowf1VIuqx
+	 kDNPQTkZPBcEUL0f9qnw3QHToL2O6hHW6pcNblw9HWOPmOczgpFyWhdsIU2cTj+//IM4Q
+	 FftZLlf8fUga26PXBq2NesHOgRPZWghdCd0dZocPXC1Dd09p6S1eiXqrcL0GMXVgmoSpz
+	 vWymaDTY4Ssepaf7kZADhFpc1oMGj6e1rSEhW/Ygnl1kgRsKpVFqrogP/UxgK35W39w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uEe1qoxEqWv8OIV0HytLWXeSSS2gzc+oXzT7FGSQbWc=;
-	b=4HfiQb2H3Lg8wvhergRIZGsl/OGUIqIYbRxBTys5F45rq9RQ4vnsGA6yxatwDBUN6ghK
-	 NbG7uJbj602GIhIJQtHvN/SPm8Ag4SGSS6jKUmtB4sKvD3vyuSb1mBmU7iAu3AQK+FzSZ
-	 hScUqKuGpruuyHpC9FOq0XGL7elGxxNJY8UAqQFANr6o+5nPLRVeWQD71+20bzdNNhOvs
-	 FhnElozWe0/Irw0jhfEpCiPPcOAKIRyyiqHwRuR5GnNWqqQsHxSivNvrEdK3SCvKTYBq2
-	 jK5INfQZR8AEHIEIBK/uT6g6wV5+oD+PRoEqfK86ioLq8/g9sSLW4B1+rrphdjYhovA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QJs5W2+o27vs1Z1YoTN/41dTw0s0qYLok+kZ7YGGSWA=;
+	b=W2svWt7YrJcXrhMSxp+87BcNhP6krKmgcKeMKg4o2dMKIPQiARjtLtpBVytZGOS1Vfbo
+	 0htyJl/eP+aPENp650pLX8hH8+yDH1PIWbDVBvAU07qPLShd2AnnfXMw3BpYvLTj3Qwfo
+	 up7w/TNsCySyqRt9aPV0s37hiC0kYnYGnHhWiBpznySucLbrIU0eKpN48CEp5Wpu3XH/B
+	 mEWmXqvV8hDONZz8QGqUrFlKdVnyeXmomPaZstQNOVWRr51LhbuapOf6Hwp6YKKbhPB5w
+	 dJ5J6xPbHMg6+sllV1Yhqyw7CCrXJEH/FkSf+B2T5x95Dfn8Ue9PMEmJdNxpINVRWsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ygf/JdrI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLmGHXaR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C48606A31D;
-	Wed, 16 Dec 2026 15:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E17606A31D;
+	Wed, 16 Dec 2026 15:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygf/JdrI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8645A1F00936;
-	Wed, 16 Dec 2026 15:44:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLmGHXaR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDCB1F00936;
+	Wed, 16 Dec 2026 15:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435887;
-	bh=uEe1qoxEqWv8OIV0HytLWXeSSS2gzc+oXzT7FGSQbWc=;
+	s=korg; t=1797435890;
+	bh=QJs5W2+o27vs1Z1YoTN/41dTw0s0qYLok+kZ7YGGSWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ygf/JdrI9BnDMWkKPE9e6YK3Em37aA69zurQ/p1XdhoWw+g59v1ouIbFt8aWpg++/
-	 QDd9oJwHhg8PVfCv6oGSMcT+/llj08IY3CNllLXelqL4GsUCRAbqgK42uTnWs2VDUv
-	 MqmJcA+YRwrTsesaQmjP/gzGDCCITbaRjCBWN/FU=
+	b=OLmGHXaRUu2+iy/e/jvz2fgaQR78z0Tz915EsDpheS55UiOL2o9pSxxjArjNNx4w9
+	 IWZImQIY5flPzMAIleqFcNZtIc52G9qoKEc1pImNUSRdwErmC7WJvJQHpLq7C2/o8j
+	 abxulJQ6RMCogKg1qfjQkJBlDhXP11Prxw/ogID4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Lee Jones <lee@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 7.3 0857/1124] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
-Date: Wed, 16 Dec 2026 15:49:58 +0100
-Message-ID: <20261216145404.312804030@linuxfoundation.org>
+	=?UTF-8?q?=C5=A0t=C4=9Bp=C3=A1n=20Daleck=C3=BD?= <daleckystepan@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vinod Koul <vkoul@kernel.org>
+Subject: [PATCH 7.3 0822/1124] phy: marvell: a3700-comphy: Guard missing polarity argument
+Date: Wed, 16 Dec 2026 15:49:23 +0100
+Message-ID: <20261216145403.419567681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,51 +63,63 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Štěpán Dalecký <daleckystepan@gmail.com>
 
-commit d8c3597234f6feb88aa8c56de2f1d5988d08c5ee upstream.
+commit 24314440a82bd2bb66049af4de8f89939a1fd77f upstream.
 
-lpi2c_imx->dma persists across transfers.  On a DMA read, the
-disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
-If a subsequent DMA read fails in lpi2c_dma_config() or
-lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
-cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
-pointer.
+The Armada 3700 COMPHY binding specifies #phy-cells = <1>, so PHY
+references supply only the port argument. However,
+mvebu_a3700_comphy_xlate() unconditionally reads args[1] to select TX
+and RX polarity inversion. The PHY core does not initialize its
+of_phandle_args structure, and the phandle parser fills only the
+supplied cells, leaving args[1] uninitialized.
 
-Reset dma->rx_cmd_buf to NULL immediately after freeing it.
+Using the unused cell can program unintended SerDes polarity. On a
+Turris MOX with a Peridot switch running OpenWrt with Linux 6.18.54,
+the CPU link reports RX CRC errors and fails to pass traffic. The
+switch PCS does not record a partner advertisement despite link-up.
 
-Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
-Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
-Cc: <stable@vger.kernel.org> # v6.14+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208163248.1658285-2-lee@kernel.org
+Check args_count before reading args[1], leaving polarity inversion
+disabled when the second argument was not supplied. This does not
+change the binding or introduce a supported two-cell interface.
+
+The same change restores 2500BASE-X communication on the affected
+MOX with no CRC errors. Cold boots, reboots and interface down/up
+cycles were also tested successfully on Linux 6.18.54.
+
+Fixes: 934337080c6c ("phy: marvell: phy-mvebu-a3700-comphy: Add native kernel implementation")
+Cc: stable@vger.kernel.org
+Closes: https://github.com/openwrt/openwrt/issues/24069
+Assisted-by: LLM
+Signed-off-by: Štěpán Dalecký <daleckystepan@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261001151939.23658-1-daleckystepan@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-imx-lpi2c.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/phy/marvell/phy-mvebu-a3700-comphy.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/i2c/busses/i2c-imx-lpi2c.c
-+++ b/drivers/i2c/busses/i2c-imx-lpi2c.c
-@@ -1100,8 +1100,10 @@ disable_dma:
- 	/* Disable I2C DMA function */
- 	writel(0, lpi2c_imx->base + LPI2C_MDER);
+--- a/drivers/phy/marvell/phy-mvebu-a3700-comphy.c
++++ b/drivers/phy/marvell/phy-mvebu-a3700-comphy.c
+@@ -1232,8 +1232,8 @@ static struct phy *mvebu_a3700_comphy_xl
+ 		return ERR_PTR(-EINVAL);
+ 	}
  
--	if (dma->dma_msg_flag & I2C_M_RD)
-+	if (dma->dma_msg_flag & I2C_M_RD) {
- 		kfree(dma->rx_cmd_buf);
-+		dma->rx_cmd_buf = NULL;
-+	}
+-	lane->invert_tx = args->args[1] & BIT(0);
+-	lane->invert_rx = args->args[1] & BIT(1);
++	lane->invert_tx = args->args_count > 1 && (args->args[1] & BIT(0));
++	lane->invert_rx = args->args_count > 1 && (args->args[1] & BIT(1));
  
- 	if (ret)
- 		i2c_put_dma_safe_msg_buf(dma->dma_buf, msg, false);
+ 	return phy;
+ }
 
 
