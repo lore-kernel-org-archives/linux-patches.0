@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445284;
-	b=lJjOCQh5hC5UJHPtgYMo/IxGbDadEV7dEbmwNYAdjHD0TIFY+YXvZaVBrVhiQj96fRGR
-	 0aYME3tQjWDSTZhfESHNQ3hKSow9K9/9n/kY/56CRU4HfaT6cwbPNZu6KNl1UNF+BUMeQ
-	 FbvlsXCPza2VvdYOnl9lOSk7sazX3TjnItSL6h3y/gG/YSnZjb1XQ8qTaQMMmXhk0uOY4
-	 0SbsA+vf1keQS6zbtnslvrVmE6sG7F39s65vM7Eq9g97WxJClRb7iHa3G6/W6TamYc+MV
-	 Qe2UTqQ7voHEm4IAzo0sE1oa3puP8MOVXEYLZmtO0lqqgKKxZs90YjdvvOaUwHzlOow==
+	t=1797445288;
+	b=ncccxiWI1aampygPgvHJSuNlkjjJYHjWBbRBqEtVd/kd2aGgY3MGrido8xPQQy87AHJC
+	 5kPPaJHV9e3Nky3yW/iageI2cY5z/911llw0PrLCkLcVF4QvDNK3moKGl2sbRBiL9NvnG
+	 1T5BR7dZA8bym6gbOTiMeWpNYh7pHR7Et/Wyy7152xrmhuvJ5i5LBFrQHea05q359Rjk5
+	 AR/TnZ0BgRuu/oWAkOe6GKSARRGGrKbxrowr5b73ZgHt1Hpc0tjMeDAZDCQx3wkz7GHSN
+	 /rJGAx/1HS06ATWtmo1GkMOWGsMPqmID2KfysIxb0pKhsxG8zVyjYf5YI6mcixEo7WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=joYACDVl6HKM4Rm7DbuFnHbNXdvJMHgtGjv6gF1R77s=;
-	b=STbcaCzidwhMs+cEJxHA7ROo7bK64dfNR8RO1iWOpob9BthpXEsGpm/y4NKiUd1F2nqv
-	 ZqwR6OJ3NEk8QA1saD/AkkqhG5jbFDYS+s8H/wK2D4prLFdBxsIC39njebn2T+BWktsTv
-	 l7Lh3NCWzZo6H8+qo805o6ZWRIM4sIUmNdaoQHdiwrutWiJRANUK4hn0CVpcbKF6l88e4
-	 DfwseMAYj9xXmAqPGBZBNVrvDC2DKG2SCXG/X7KHxjtMaxGieF2/t/ye6PO7p8tc3aXt/
-	 Cwmka0rtvP3iheJaFtoV7edOk0KEkAGvvz/a6fJ6nn8MzfWXXHd3hVl9lQxeuAfYpsA==
+	bh=P5iLNWvQ/0/4Rgev3hMyXigTif2tjA7kfDTkkNmMov4=;
+	b=BLlkY3QEvodUiXmHkSw2SbaiyplXalhT/YLIDw2h+r6ixAOQwnLpCSN37ui2+xO/YGlI
+	 diVbJuOcSO/GeJbU6g4x7eJs9DV7jL32t9Y6hew5BpVomaAvGRBS3FUvJfIUnOzzLJfn3
+	 SOeUNflv9izug0Hy8tEcC9mfpQMGQY6v8f1W4tE4ZPZtPHr1G57DIyk0AAzStzU+9RbPk
+	 7AC5zJL/zxRyZl1FEhFcuMB4uB4WfjNvflGOwCKwigdw50ZQ39QPenF9Ma+WKjlGE7oFV
+	 A/dGbumEF94IUADvOF79fWhAjiQNV8UPAeVf1P3+zY1tQT3LdRmCVTwCr7X9Spk9dKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Me/Wn+5x";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OHZHapT9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A5C606A31D;
-	Wed, 16 Dec 2026 18:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B79606A31D;
+	Wed, 16 Dec 2026 18:21:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Me/Wn+5x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889051F01562;
-	Wed, 16 Dec 2026 18:21:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OHZHapT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CBAF1F01566;
+	Wed, 16 Dec 2026 18:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445284;
-	bh=joYACDVl6HKM4Rm7DbuFnHbNXdvJMHgtGjv6gF1R77s=;
+	s=korg; t=1797445287;
+	bh=P5iLNWvQ/0/4Rgev3hMyXigTif2tjA7kfDTkkNmMov4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Me/Wn+5xKMlLx/ndiMLEiavLs06qXyF0f4i0UG7sBWFYLZKHDYNtivPW3pTld2WXz
-	 ENU0XwEsZ1uYqVRUJWXSqyuCoPVkR6v0Nr1vYks7/FiGl6lEw2ImPiVZl/9AC9xVZO
-	 9q9ZBWuHeKz9bGgpdrlx5QW2EjMZRuKPr38HoD9I=
+	b=OHZHapT9PPgCsVwkLTYzLYD32aetcFsq79RSEEOUXzi0kUbnIAaBKYJbxxATOVT1S
+	 h7y0LBqx2A5bL6gbfpNjA1Cov/Ps6uwurS4Ft6VLPBh2hLDDlvE3ATX7W1h7/UWWH2
+	 OZk8qkKL42FB0GT7jUyFbNMoFto1L/U3C9oRgPTU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Subject: [PATCH 6.1 403/540] usb: musb: Disable the D+ pullup during system suspend
-Date: Wed, 16 Dec 2026 15:51:00 +0100
-Message-ID: <20261216145257.438111057@linuxfoundation.org>
+	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 359/540] sctp: pick the AUTH key by the data chunk type that is sent
+Date: Wed, 16 Dec 2026 15:50:16 +0100
+Message-ID: <20261216145256.233330116@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,66 +70,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-commit 37f9e28baa834d488095c7676c617dfa509c0bd0 upstream.
+[ Upstream commit 1ca5a3b4c2350c7b5850d8c12cdb9bfad6f2c8ac ]
 
-When musb_suspend() clears DEVCTL, the host sees a disconnect. But VBUS
-is still there, so the controller can start a new session on its own
-and, with SOFTCONN still set, pull D+ up again while its interrupts are
-masked. The host then fails to enumerate the gadget ("unable to
-enumerate USB device") and gives up, and nothing at resume makes it try
-again. On a T113-S3 board the gadget link never survived an s2idle
-cycle.
+sctp_datamsg_from_user() takes the chunk key only when the peer asked
+to authenticate DATA, but with stream interleaving the message is sent
+as I-DATA chunks, and _sctp_make_chunk() marks those for AUTH when the
+peer asked for I-DATA. If the peer lists I-DATA but not DATA, the chunk
+has auth set and no key, and bundling the AUTH chunk dereferences it:
 
-Clear SOFTCONN once the context is saved; musb_restore_context() puts
-it back on resume. This is what the FIXME asked for, as USB can't wake
-us in time with the interrupts masked. Platforms that power the PHY off
-during suspend, like the AM335x, never showed the problem: D+ drops
-with the PHY.
+  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+  RIP: 0010:sctp_packet_append_chunk (net/sctp/output.c:264)
+  Call Trace:
+   <TASK>
+   sctp_packet_transmit_chunk (net/sctp/output.c:189)
+   sctp_outq_flush (net/sctp/outqueue.c:1112 net/sctp/outqueue.c:1218)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826)
+   sctp_primitive_SEND (net/sctp/primitive.c:163)
+   sctp_sendmsg_to_asoc (net/sctp/socket.c:1919)
+   sctp_sendmsg (net/sctp/socket.c:2086)
+   __sys_sendto (net/socket.c:2283)
 
-Fixes: 6fc6f4b87cb3 ("usb: musb: Disable interrupts on suspend, enable them on resume")
-Cc: stable@kernel.org
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Link: https://patch.msgid.link/20261008155402.66266-1-tien.nguyenminh@embeddedlinux.blog
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+In the opposite case, DATA listed and I-DATA not, the chunks carry a
+key but no AUTH, and room for an AUTH chunk is reserved for nothing.
+
+Ask about the chunk type that will actually be built.
+
+Fixes: 0c3f6f655487 ("sctp: implement make_datafrag for sctp_stream_interleave")
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179540440300.3135.8565987128928534228@kernel.org/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179542222978.3276016.1235014191109840927@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Adjusted context to match the existing single-line, non-const hmac_desc declaration. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/musb/musb_core.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ net/sctp/chunk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/musb/musb_core.c
-+++ b/drivers/usb/musb/musb_core.c
-@@ -2844,18 +2844,26 @@ static int musb_suspend(struct device *d
+diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
+index fd4f8243cc35f..546651049e0c7 100644
+--- a/net/sctp/chunk.c
++++ b/net/sctp/chunk.c
+@@ -183,7 +183,8 @@ struct sctp_datamsg *sctp_datamsg_from_user(struct sctp_association *asoc,
+ 	 * we need to account for bundling of the AUTH chunks along with
+ 	 * DATA.
+ 	 */
+-	if (sctp_auth_send_cid(SCTP_CID_DATA, asoc)) {
++	if (sctp_auth_send_cid(asoc->peer.intl_capable ? SCTP_CID_I_DATA :
++							 SCTP_CID_DATA, asoc)) {
+ 		struct sctp_hmac *hmac_desc = sctp_auth_asoc_get_hmac(asoc);
  
- 	spin_lock_irqsave(&musb->lock, flags);
- 
-+	musb_save_context(musb);
-+
- 	if (is_peripheral_active(musb)) {
--		/* FIXME force disconnect unless we know USB will wake
--		 * the system up quickly enough to respond ...
-+		/*
-+		 * We can't answer a host with the interrupts off, so disable
-+		 * the D+ pullup. musb_restore_context() puts back the state
-+		 * saved above. Where the PHY is powered off during suspend
-+		 * (AM335x, for one), D+ drops anyway; where it stays powered,
-+		 * as on sunxi, the host would see a device that can't answer.
- 		 */
-+		u8 power = musb_readb(musb->mregs, MUSB_POWER);
-+
-+		musb_writeb(musb->mregs, MUSB_POWER,
-+			    power & ~MUSB_POWER_SOFTCONN);
- 	} else if (is_host_active(musb)) {
- 		/* we know all the children are suspended; sometimes
- 		 * they will even be wakeup-enabled.
- 		 */
- 	}
- 
--	musb_save_context(musb);
--
- 	spin_unlock_irqrestore(&musb->lock, flags);
- 	return 0;
- }
+ 		if (hmac_desc)
+-- 
+2.53.0
+
 
 
