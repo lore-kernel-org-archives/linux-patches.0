@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436285;
-	b=oNCcFJGam2RQ8QFYsYXqtrt9AbCoyDMx0A5FwaTj+iniCzF9+4LNEOSQ2+/W4HP4xO/2
-	 56r5XIMo+Pul9cNbUuG8r9l+JfCNKyBGZbMlwbLaVuHUV/2xjodpfcW6FyRXANAHVdfDy
-	 xuqcZCV9tJqJtitveT9s04+hkKFQsyPlA98a4qvPomhPn81AXMEPhIAP02hHIm6FUHZAU
-	 bDwRz0T2JVvTvnpBApMcC95HsL2U2bcHWwKEo4ZCFtbe4PLz2F0sMogNw3d5yhelYWBvg
-	 D4BufpnGyhC7pNqQ+hqeWpZAzjXBIJ+BrE09HlzlQNQm83fVAUAI5FUJbRPLFHw/YnA==
+	t=1797436290;
+	b=OTKcCXpPsuTSRp5NKnLnCMsKzbb+VNQohn07bFFBJqIoZsRLHt6zvx3C293UoO+hGDkO
+	 /3L9gXS5HGnb1J3vTEVyMCfDP/QtWNkO5lyUD5xH7le768rpvcJntMjJ5YffmhF13JlXd
+	 22i99MN9ET/OMLTb9kWzq0MwGp7TloRg4TLkO4cQLsi6WUehEj920Z3wK8db5Ph5lb+V5
+	 aWTqntISE8oN6D17qaWuO7EtcIBXRTOMBwM28CCtS+8kaDi7HcR8uKXNS5eABEV4/QQpd
+	 HdEO9246v3BYj/RFI/XMONwQxRwYbVZE6MTdGDSmnCJMGZjsNwWqeywukyxJX6D7bfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LfU+lYPaWpbxJ6YVbA0JReaxk4w9JyOUYKo0yHLoh7o=;
-	b=dzCn0pZtAPaVjZyluK/Z8OBzNTadFgUo7KsZtL25Nzrcy9cE+U64CDeR29zlTM9CMfVq
-	 8cd6l6oBwBGHHMkkBLJczhcF8PyQxHSVAKb1IKA3kW3PuDs+aFW5DCpK6AC9boRLC4STB
-	 R73c31I6qCYiFEG55pYmetYbeJPAK2ghIbHaVKxlMyOMiD+Xxm2V72duQ6bCN0WR9dQeb
-	 SU4Vu+hOoNI25WXdzZVJfhUoDurAOpWMd289mGDH3pnV4+zmIEFvgtpl2qyEynT05Nmq2
-	 7mYPb8YmQDcy4p1+y0mDUPwXDSE4ZGtpD7pcsubontt9ZphnMxAU7z9Lw6eC1eQW6+w==
+	bh=gHjAIrj60MHrwxv4u9HJqwO0Ubz04qWfJt8idjImTHI=;
+	b=wEHkc8N96gE7UoXRolg5hu1A9lIIZP4c494FIib3p2CyrXEEbfJPM4o7LaJwXjRHoXgq
+	 zcAapdOCa5AarMZg5XlJ+yEljD8C6MNVdVz46Hi9hk10xl/ah3J7Zleljgr77P2M9P2Z4
+	 sK7fe0cifM5spV3EDFPrvp8RnrIIfV1SRzSRp0OvgwpQnBy1mUSQoZP46PoFlVSFFPXh4
+	 R8eJlx687UvndcOQoCcDwiBMPhcD2eOO9PZoLQFQFM35Z70fmffCcLfHk0Bj8viFOrx9O
+	 u4ErEqHIO839sizLhOIEYKmwUQFNqMHKnJ3Ba4ATtJ25dbNOt1pfANPsIoQH7NJIXSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xaMCbDHd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0cwqM/Lf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BAC606A320;
-	Wed, 16 Dec 2026 15:51:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B114606A338;
+	Wed, 16 Dec 2026 15:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xaMCbDHd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43CA41F00936;
-	Wed, 16 Dec 2026 15:51:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cwqM/Lf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9DE1F01565;
+	Wed, 16 Dec 2026 15:51:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436284;
-	bh=LfU+lYPaWpbxJ6YVbA0JReaxk4w9JyOUYKo0yHLoh7o=;
+	s=korg; t=1797436290;
+	bh=gHjAIrj60MHrwxv4u9HJqwO0Ubz04qWfJt8idjImTHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xaMCbDHdD3RdXZXYxAkh3CUSqaLivEi2/6fbg7XEe6Op7ku/eA8PZyDYzTnVjs//T
-	 QfCvH8lJqUxpp5mP8pI5oHV5bBGlAMKW1gNCc2OzQvSNFAwA/eRUj/KuMhryFV/KGl
-	 nXRYhE/cv9WTIDYI/hpt/nbzMmibhwWZ6w5TwO0o=
+	b=0cwqM/LfVsxme4cFh+bGORbAr9RsxAm94MUQ6yxR4xUg4lNdf6dpRHtjuvQ8qRJiH
+	 AQRwF2wPliOD/k0kOy0p6g8S78k7OHZbiCBMogY0JBHiuHsBVGEIEyPEeL03k30kP6
+	 mTHdQ8XV3PGLss5uxQMdcxmnFsEQ5+zGLnYqW9kE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Leonard Lausen <leonard@lausen.nl>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Finley Xiao <finley.xiao@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 1001/1124] pmdomain: mediatek: Dont power cycle domains on probe deferral
-Date: Wed, 16 Dec 2026 15:52:22 +0100
-Message-ID: <20261216145407.854482358@linuxfoundation.org>
+Subject: [PATCH 7.3 1003/1124] pmdomain: rockchip: Manage the RK3576 GPU domain supply
+Date: Wed, 16 Dec 2026 15:52:24 +0100
+Message-ID: <20261216145407.903231070@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,159 +70,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Leonard Lausen <leonard@lausen.nl>
 
-commit ce02e68b40f92d86395a39d5f2a096295151e3d1 upstream.
+commit 8b2e3ed31c3de15e8049f533956f6588b93c6a3a upstream.
 
-scpsys_add_one_domain() powers each domain on as soon as it is added,
-before the probe has looked up the supplies and clocks of the domains
-after it. When one of those is not available yet the probe defers, and
-the cleanup powers off every domain added so far, whatever state it was
-found in. The retry then powers them all on again.
+On the NanoPi M5, boot hangs during Panfrost initialization. Before this
+fix, booting required blacklisting Panfrost on the kernel command line.
+Loading Panfrost after boot reports a GPU power-domain acknowledgment
+timeout:
 
-A bootloader that leaves the display scanning out does not survive
-that. On the Amazon Fire HD 10 (MT8173), mfg_async's domain-supply comes
-from the MT6397 PMIC, which registers after the power controller first
-probes, and power cycling the MM domain under the running display hangs
-the SoC on almost every boot.
+  failed to get ack on domain 'gpu', val=0x113ff
 
-Power the domains on only once all of them have been added, so that a
-deferral leaves the hardware as it was found, and on cleanup power off
-only the domains this probe has turned on.
+Add regulator support to the RK3576 domain descriptors and mark the GPU
+domain as regulator-dependent. This lets the existing Rockchip
+power-domain regulator handling manage the GPU domain supply.
 
-Fixes: 59b644b01cf4 ("soc: mediatek: Add MediaTek SCPSYS power domains")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+A corresponding domain-supply property is needed in the board DT.
+
+The regulator-capable descriptors are based on the regulator support in
+Jiaxing Hu's pending RK3576 NPU enablement series, without its NPU settle
+delay changes.
+
+Link: https://lore.kernel.org/all/20260924102135.92217-10-gahing@gahingwoo.com/
+Fixes: cfee1b507758 ("pmdomain: rockchip: Add support for RK3576 SoC")
+Cc: stable@vger.kernel.org # v6.15+
+Signed-off-by: Leonard Lausen <leonard@lausen.nl>
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+Reviewed-by: Finley Xiao <finley.xiao@rock-chips.com>
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c |   59 +++++++++++++++++------------
- 1 file changed, 36 insertions(+), 23 deletions(-)
+ drivers/pmdomain/rockchip/pm-domains.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -982,12 +982,6 @@ generic_pm_domain *scpsys_add_one_domain
- 		pd->genpd.flags |= GENPD_FLAG_IRQ_SAFE;
- 	}
- 
--	/*
--	 * Initially turn on all domains to make the domains usable
--	 * with !CONFIG_PM and to get the hardware in sync with the
--	 * software.  The unused domains will be switched off during
--	 * late_init time.
--	 */
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF)) {
- 		bool domain_is_on;
- 
-@@ -999,15 +993,8 @@ generic_pm_domain *scpsys_add_one_domain
- 		if (domain_is_on)
- 			dev_warn(scpsys->dev,
- 				 "%pOF: A default off power domain has been ON\n", node);
--	} else {
--		ret = pd->genpd.power_on(&pd->genpd);
--		if (ret < 0) {
--			dev_err(scpsys->dev, "%pOF: failed to power on domain: %d\n", node, ret);
--			goto err_put_subsys_clocks;
--		}
--
--		if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON))
--			pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
-+	} else if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON)) {
-+		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
- 	}
- 
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_ACTIVE_WAKEUP))
-@@ -1085,7 +1072,7 @@ err_put_node:
- 	return ret;
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -185,7 +185,7 @@ struct rockchip_pmu {
+ 	.need_regulator = regulator,			\
  }
  
--static void scpsys_remove_one_domain(struct scpsys_domain *pd)
-+static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
- {
- 	struct scpsys *scpsys = pd->scpsys;
- 	int ret;
-@@ -1100,11 +1087,10 @@ static void scpsys_remove_one_domain(str
- 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
- 			pd->genpd.name, ret);
- 
--	if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
--		if (scpsys_hwv_domain_is_enable_done(pd))
-+	if (powered_on) {
-+		if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER)
- 			scpsys_hwv_power_off_internal(pd);
--	} else {
--		if (scpsys_domain_is_on(pd) || MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ))
-+		else
- 			scpsys_power_off_internal(pd);
- 	}
- 
-@@ -1112,7 +1098,8 @@ static void scpsys_remove_one_domain(str
- 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
+-#define DOMAIN_M_O_R_G(_name, p_offset, pwr, status, m_offset, m_status, r_status, r_offset, req, idle, ack, g_mask, wakeup)	\
++#define DOMAIN_M_O_R_G(_name, p_offset, pwr, status, m_offset, m_status, r_status, r_offset, req, idle, ack, g_mask, wakeup, regulator)	\
+ {							\
+ 	.name = _name,					\
+ 	.pwr_offset = p_offset,				\
+@@ -202,6 +202,7 @@ struct rockchip_pmu {
+ 	.clk_ungate_mask = (g_mask),			\
+ 	.ack_mask = (ack),				\
+ 	.active_wakeup = wakeup,			\
++	.need_regulator = regulator,			\
  }
  
--static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx, u8 num_probed)
-+static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx,
-+				  u8 num_probed, u8 num_powered)
- {
- 	struct generic_pm_domain *genpd;
- 	struct scpsys_domain *pd;
-@@ -1124,7 +1111,7 @@ static void scpsys_domain_cleanup(struct
- 		genpd = scpsys->pd_data.domains[pd_idx];
- 		if (genpd) {
- 			pd = to_scpsys_domain(genpd);
--			scpsys_remove_one_domain(pd);
-+			scpsys_remove_one_domain(pd, i < num_powered);
- 		}
- 	}
- }
-@@ -1361,6 +1348,7 @@ static int scpsys_probe(struct platform_
- 	struct scpsys *scpsys;
- 	int num_domains, ret;
- 	u8 num_added_pds = 0;
-+	u8 num_powered_pds = 0;
- 	u8 *added_pds_idx;
+ #define DOMAIN_M_R(_name, pwr, status, req, idle, ack, wakeup, regulator)	\
+@@ -259,7 +260,10 @@ struct rockchip_pmu {
+ 	DOMAIN_M_R(name, pwr, pwr, req, req, req, wakeup, regulator)
  
- 	soc = of_device_get_match_data(&pdev->dev);
-@@ -1436,6 +1424,31 @@ static int scpsys_probe(struct platform_
- 		return ret;
- 	}
- 
-+	/*
-+	 * Initially turn on all domains to make the domains usable
-+	 * with !CONFIG_PM and to get the hardware in sync with the
-+	 * software.  The unused domains will be switched off during
-+	 * late_init time.
-+	 *
-+	 * Do this only once every domain has got its supply and clocks,
-+	 * so that a probe deferral leaves the hardware as it was found:
-+	 * the bootloader may still be using a domain that is already on.
-+	 */
-+	for (; num_powered_pds < num_added_pds; num_powered_pds++) {
-+		struct scpsys_domain *pd;
+ #define DOMAIN_RK3576(name, p_offset, pwr, status, r_status, r_offset, req, idle, g_mask, wakeup)	\
+-	DOMAIN_M_O_R_G(name, p_offset, pwr, status, 0, r_status, r_status, r_offset, req, idle, idle, g_mask, wakeup)
++	DOMAIN_M_O_R_G(name, p_offset, pwr, status, 0, r_status, r_status, r_offset, req, idle, idle, g_mask, wakeup, false)
 +
-+		pd = to_scpsys_domain(scpsys->domains[added_pds_idx[num_powered_pds]]);
-+		if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
-+			continue;
-+
-+		ret = pd->genpd.power_on(&pd->genpd);
-+		if (ret < 0) {
-+			dev_err(dev, "%s: failed to power on domain: %d\n",
-+				pd->genpd.name, ret);
-+			goto err_cleanup_domains;
-+		}
-+	}
-+
- 	ret = of_genpd_add_provider_onecell(np, &scpsys->pd_data);
- 	if (ret) {
- 		dev_err(dev, "failed to add provider: %d\n", ret);
-@@ -1446,7 +1459,7 @@ static int scpsys_probe(struct platform_
- 	return 0;
++#define DOMAIN_RK3576_R(name, p_offset, pwr, status, r_status, r_offset, req, idle, g_mask, wakeup)	\
++	DOMAIN_M_O_R_G(name, p_offset, pwr, status, 0, r_status, r_status, r_offset, req, idle, idle, g_mask, wakeup, true)
  
- err_cleanup_domains:
--	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds);
-+	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds, num_powered_pds);
- 	return ret;
- }
+ /*
+  * Dynamic Memory Controller may need to coordinate with us -- see
+@@ -1332,7 +1336,7 @@ static const struct rockchip_domain_info
+ 	[RK3576_PD_NPUTOP]	= DOMAIN_RK3576("nputop", 0x4, BIT(6),  0,      BIT(22), 0x0, 0x18,    0x18,    0x18,    false),
+ 	[RK3576_PD_NPU0]	= DOMAIN_RK3576("npu0",   0x4, BIT(7),  0,      BIT(23), 0x0, BIT(1),  BIT(1),  0x1a,    false),
+ 	[RK3576_PD_NPU1]	= DOMAIN_RK3576("npu1",   0x4, BIT(8),  0,      BIT(24), 0x0, BIT(2),  BIT(2),  0x1c,    false),
+-	[RK3576_PD_GPU]		= DOMAIN_RK3576("gpu",    0x4, BIT(9),  0,      BIT(25), 0x0, BIT(0),  BIT(0),  BIT(0),  false),
++	[RK3576_PD_GPU]		= DOMAIN_RK3576_R("gpu",  0x4, BIT(9),  0,      BIT(25), 0x0, BIT(0),  BIT(0),  BIT(0),  false),
+ };
  
+ static const struct rockchip_domain_info rk3588_pm_domains[] = {
 
 
