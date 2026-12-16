@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440934;
-	b=VG/z7rT8f0C4N7Nl9pjRFZ75XgtBiLrx2j19tlnaKNxX/4FBYMdnJXeyQy99t/l0apZ1
-	 avGVF/bvVbOl7aRpGZP8RLE2RsUPObahpOTSaB/FMJFRla2z0nszVfaRNRhkd9DHTHQQP
-	 HXYHzkxSo1cgVhDwO+QQCfJfwDlxV88JAxaar9Tuf5ppWhRI+oRHyJ2Y0lMLY0EexaNpZ
-	 NatXCJJksE/HDOSrch6esE6EEokPb2ltWKJeY9gGYCPKynCW0K7hQIMchxoHG4xskzp0L
-	 tvf0I7rven7Bx0AUnIlksv2MK2qsIxSvugh2VU0kFqjEkrBUiuKBiqdBwRNbYScV7sg==
+	t=1797440937;
+	b=VTkdW/nEs34urKkXepsKeaIX4uWhJttj980Ox4hIkTJBC2xid+fwTNz7Jyb4wKrItoUH
+	 r/eoMym/ecvX8VVAcsYZO5Whq9PezZWyAD80tqytjGeOPCasIjYKbDbr6+zPuUZLzRaHy
+	 JVdhoFs00I7DhPkDSadYBDPNs1Q7nhKQnXXmpcm3foJxtl2ZhqLQRni6vb4uxoE+U3/uV
+	 UY4SI2kMC+IAQqejzB2C1DC3p8xJvzhQEh3N1taThQVAPmGuFt56WlCTO2boD/eI8RGDO
+	 Kh1z8qmNXkUg4786q5c9fxEIghOTLTGzRzgUc9ps9TIKQ5TdYCYinOC+/9q8flauGhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440937;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sG/KW+slXl2R9wEuPvT/NxuAfmt0eF/LJ0mW1p0E9E8=;
-	b=VoTbMsiKW+c5tyE62Ueq44hN7d2okHM6zJCE3NrZTRNYOv8fmjSXRQ/fWwr4c+LZKOC4
-	 UJRGRdDuFrTsRcp9pS8ZgI9WzFoGKIic7VdZ8rtBui4qC8+SLUf/cFcv4IOq8mXkvsz5x
-	 4Cbj+N83OFSUSn8MqnFSOQbktbWclgeBaFtR8XI09TmTOBucURObLPMyW7ROyJ3+evl4C
-	 rltA7ouECkQQKBsMBO1X13+DC/IhhVxxq7NviTWAXvOInIpg0aLqU3fLXTKfZYXnAqrfd
-	 6RaEo/HPgL+t56Q69Tihh5jz5qLOyc6VITHX+6NPaolcrkoQfqaX+uqJWA7hWD7UScg==
+	bh=Lp9sC2gTKl2q67rEt4yAB/IzVOiwA9LA3mCYZglpo7A=;
+	b=kEd6c+LFADWo8r2b7IECmB2zE0Il2I3l9EOs8avgLt+XgEEW0wMnDSFom1inJ7AewU10
+	 oStwrGPqkV+jXW07TpISWFZCvs5sBMPWVFuOePobkJvOQQaZjeSHpiWHdXs7T6ppo+jgf
+	 Fsgp92yO6ZLOc9O3uclMtV2+o5q3/nvXZ1su4a65JAPS89t+8LIl+mndpxPdeQti6EKLm
+	 OK7qeAbKCijd6M5u4S72sk86SqGOrcqLsEcUoCcmd3yf5k9KkL9lypS39MnD0K3qhSGoD
+	 aoSuxR+NH6aIL8kenOaaW5l18J2DNMX0rvz58cOq68cGGjZsRuKu2kku1MTxE//WDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7JK9j9T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljhUQipe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B36606A31D;
-	Wed, 16 Dec 2026 17:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F34E606A31D;
+	Wed, 16 Dec 2026 17:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M7JK9j9T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 127A71F00936;
-	Wed, 16 Dec 2026 17:08:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljhUQipe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC45F1F00936;
+	Wed, 16 Dec 2026 17:08:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440934;
-	bh=sG/KW+slXl2R9wEuPvT/NxuAfmt0eF/LJ0mW1p0E9E8=;
+	s=korg; t=1797440937;
+	bh=Lp9sC2gTKl2q67rEt4yAB/IzVOiwA9LA3mCYZglpo7A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M7JK9j9TJJ42OCX4dVZ9hdcZ3JECmG0iXDHeBrjSIGtsDALM7ip4wQQvBBVSkVpxw
-	 2D8cJDrnYfcHSXSq1ojIIpWUQRUAI7TkoYCQjPPcAw+ysZmIkp9a8uSKGljZKDDvxs
-	 5v3oLsMtWnre3NaU2eXcztLqj+TWw5hpMg1h7weQ=
+	b=ljhUQipes94nc+sfh4v55fVEE3dPNYv4JJshrX694mMKzrS4Zr95xOUp2WVBjBN95
+	 N7DaLzXcBowaPD0cfipwugmFXnfHRjdICF+f9G2B6t9xgCGndNY6SyaAmw8Db5fQNL
+	 zlyg/x2BBxpuG0sIj7gPsQscXNaeCKEJhUHqNO3I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Weihong Guan <weihong.guan@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 245/747] Bluetooth: hci_sync: Set random address on the sets handle
-Date: Wed, 16 Dec 2026 15:45:15 +0100
-Message-ID: <20261216145312.486595324@linuxfoundation.org>
+Subject: [PATCH 6.12 246/747] Bluetooth: hci_sync: Remove an advertising set by its handle
+Date: Wed, 16 Dec 2026 15:45:16 +0100
+Message-ID: <20261216145312.514743943@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,32 +70,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Weihong Guan <weihong.guan@gmail.com>
 
-[ Upstream commit daf949c968d485badd6c1fc5b6965ea8175e7dda ]
+[ Upstream commit e7e877bf658acd15fc7dda1bff3e66d0fa69a061 ]
 
 When the controller supports a single advertising set,
-hci_add_adv_instance() gives instance 1 handle 0x00, and the parameters,
-data and enable commands for an instance use adv->handle. LE Set
-Advertising Set Random Address, from hci_set_adv_set_random_addr_sync(),
-still sends the instance number, 0x01, a set the controller doesn't
-have, so an instance using a random address, such as a non-connectable
-one, never starts:
+hci_add_adv_instance() gives instance 1 handle 0x00, but
+hci_remove_ext_adv_instance_sync() sends the instance number as the
+handle of LE Remove Advertising Set, so removing instance 1 fails:
 
-  $ btmgmt add-adv -d 0A09434841445654455354 1
-  Add Advertising failed with status 0x0d (Invalid Parameters)
+  $ btmgmt rm-adv 1
+  Remove Advertising failed with status 0x03 (Failed)
 
-  < HCI Command: LE Set Extended Advertising Parameters  Handle: 0x00
-  < HCI Command: LE Set Extended Advertising Data        Handle: 0x00
-  < HCI Command: LE Set Advertising Set Random Address
-        Advertising handle: 0x01
+  < HCI Command: LE Remove Advertising Set  Handle: 1
+  > HCI Event: Command Complete
+        Status: Unknown Advertising Identifier (0x42)
 
-Send the instance's handle, looked up with hdev->lock held.
+Send the instance's handle, looked up with hdev->lock held. Two more
+things follow from the instance and the handle differing:
 
-hci_cc_le_set_adv_set_random_addr() records the address in the instance
-numbered as the handle and leaves handle 0x00 alone, as that handle's
-address is hdev->random_addr for instance 0. Instance 1's address on
-handle 0x00 would then go unrecorded, and its RPA timer never start, so
-record it in hci_set_adv_set_random_addr_sync() once the command
-succeeds, as the completion does for the other handles.
+ - hci_cc_le_remove_adv_set() removes the instance numbered as the
+   handle it sent, which for handle 0x00 is instance 0, so instance 1
+   would stay in hdev->adv_instances with its RPA timer running, and no
+   MGMT_EV_ADVERTISING_REMOVED. The completion can't tell instance 1
+   from instance 0, which the MGMT Set Advertising path removes on the
+   same handle, so remove instance 1 in
+   hci_remove_ext_adv_instance_sync() once the command succeeds.
+
+ - While Global Advertising is on, it owns handle 0x00
+   (adv_overridden_by_global()), and the set may be enabled for it, so
+   the controller would refuse to remove it, with Command Disallowed.
+   Remove only the instance then, leaving the set to Global
+   Advertising.
 
 Fixes: e77f43d531af ("Bluetooth: hci_core: Fix not handling hdev->le_num_of_adv_sets=1")
 Assisted-by: Claude:claude-opus-5.5
@@ -103,72 +107,83 @@ Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c | 55 +++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 49 insertions(+), 6 deletions(-)
 
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 66aedd0a821bc..909f886517318 100644
+index 909f886517318..a3309a14029fd 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -1307,6 +1307,8 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
- 					    bdaddr_t *random_addr)
+@@ -2258,6 +2258,9 @@ int hci_enable_advertising(struct hci_dev *hdev)
+ int hci_remove_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance,
+ 				     struct sock *sk)
  {
- 	struct hci_cp_le_set_adv_set_rand_addr cp;
-+	struct adv_info *adv;
++	struct adv_info *adv = NULL;
 +	u8 handle = instance;
++	bool global = false;
  	int err;
  
- 	if (!instance) {
-@@ -1318,15 +1320,46 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
- 		err = hci_set_random_addr_sync(hdev, random_addr);
- 		if (err)
- 			return err;
-+	} else {
+ 	if (!ext_adv_capable(hdev))
+@@ -2267,13 +2270,53 @@ int hci_remove_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance,
+ 	if (err)
+ 		return err;
+ 
+-	/* If request specifies an instance that doesn't exist, fail */
+-	if (instance > 0 && !hci_find_adv_instance(hdev, instance))
+-		return -EINVAL;
++	if (instance) {
 +		hci_dev_lock(hdev);
++
 +		adv = hci_find_adv_instance(hdev, instance);
-+		if (adv)
++		if (adv) {
 +			handle = adv->handle;
-+		hci_dev_unlock(hdev);
- 	}
- 
- 	memset(&cp, 0, sizeof(cp));
- 
--	cp.handle = instance;
-+	cp.handle = handle;
- 	bacpy(&cp.bdaddr, random_addr);
- 
--	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
--				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-+	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
-+				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-+	if (err || handle == instance)
-+		return err;
 +
-+	/* hci_cc_le_set_adv_set_random_addr() records the address of the
-+	 * instance numbered as the handle, and leaves handle 0x00 to
-+	 * hdev->random_addr, so record it here for an instance using another
-+	 * handle: instance 1 on handle 0x00, on a controller supporting a
-+	 * single advertising set.
-+	 */
-+	hci_dev_lock(hdev);
-+
-+	adv = hci_find_adv_instance(hdev, instance);
-+	if (adv) {
-+		bacpy(&adv->random_addr, random_addr);
-+		if (!bacmp(&hdev->rpa, random_addr)) {
-+			adv->rpa_expired = false;
-+			queue_delayed_work(hdev->workqueue,
-+					   &adv->rpa_expired_cb,
-+					   secs_to_jiffies(hdev->rpa_timeout));
++			/* An instance sharing handle 0x00 with Global
++			 * Advertising doesn't own the set while Global
++			 * Advertising is on, and the set may still be enabled
++			 * for it, which the controller would refuse to remove.
++			 */
++			global = !handle &&
++				 (hci_dev_test_flag(hdev, HCI_ADVERTISING) ||
++				  hci_dev_test_flag(hdev, HCI_LE_ADV_0));
 +		}
++
++		hci_dev_unlock(hdev);
++
++		/* If request specifies an instance that doesn't exist, fail */
++		if (!adv)
++			return -EINVAL;
 +	}
 +
-+	hci_dev_unlock(hdev);
++	if (!global) {
++		err = __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_REMOVE_ADV_SET,
++					       sizeof(handle), &handle, 0,
++					       HCI_CMD_TIMEOUT, sk);
++		if (err)
++			return err;
++	}
++
++	/* hci_cc_le_remove_adv_set() removes the instance numbered as the
++	 * handle it sent, so remove here an instance using another handle:
++	 * instance 1 on handle 0x00, on a controller supporting a single
++	 * advertising set. The completion can't tell it from instance 0.
++	 */
++	if (handle != instance) {
++		hci_dev_lock(hdev);
++
++		if (!hci_remove_adv_instance(hdev, instance))
++			mgmt_advertising_removed(sk, hdev, instance);
+ 
+-	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_REMOVE_ADV_SET,
+-					sizeof(instance), &instance, 0,
+-					HCI_CMD_TIMEOUT, sk);
++		hci_dev_unlock(hdev);
++	}
 +
 +	return 0;
  }
  
- static int
+ static int remove_ext_adv_sync(struct hci_dev *hdev, void *data)
 -- 
 2.53.0
 
