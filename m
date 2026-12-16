@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438355;
-	b=l8nhsOhu1icj/JtttGRa9Zsh6Y/djltrMauHcMwS7TgyQjSaXc8kGdFOLl/ME6ZB/fe9
-	 agXP6tS6PrScsqqklB2gc29K6fir86D+zOiQjJnKZi2uq8enesu2nstVIJ/YsaJzqR6/S
-	 zCyOb7iZoSj2CVRd7HWjgDiith1i7tGTzCsiFMRtisYFYLVi/4jgmgzfVexls9LsZeQxi
-	 eTg69AyUGhtByj6a6+wI//NLeY0+pXlO8H/GMIujqx9nFfL2i0MyWyReOyYcyDNloofnk
-	 s4tPDPWAHpJAostkaxarxyk146ZQgpZrar0HtijCBSgHBEYc+k4NY6H3/ZeS1Wh7W/g==
+	t=1797438358;
+	b=4GN+qQy3VW99oNlXN/MsCTH0HaJXieGze779s+6C+M6RsBHM9goKH9DyFujzJPh8IqGW
+	 Fcud8Eif2s5Q9U13fBoKRK3G4XKow0xJyBMJ4gMYjmPoOf+Y08+Zn6/HfgF13l7rNayDv
+	 PDrEN1WTLDsirnLIKAgn2xWU09D8j993jTR/vtjV1bL4Ka+kiHF2jD4UkeppFQL8dkkcD
+	 HaVpYTNa3YaVOEoxNHFgszgDh792VOCYp4rjTO2Ci2qp8RmzdssqRwGLyVBUDIgv3S9PN
+	 JiYlJBtyOhSJ1VhbuVlr0C63zmFW/fzCIv4K+roZEFVDvV1FNtwtfeHoudhXwOF2HlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EL98BOG8szegX9ZDxfAd6kQYfHWLTwChhteeXLXIi3o=;
-	b=GerYswqxnC9kCUW1CFlojHLusTKABOtA6vepRxvR/O5r+vwJiReM514nZdMveGM7OlkW
-	 iGH87txCBh79uVq91dLAKvo+ZcVCL0qtBnRyYqJpLl3OJFCbe2LS9AeGzfx4mhTWJ/BXn
-	 nzNVLm1ADhcfgbSFtFKbANoiiUt54OksmwWN8sCUhJwYzhIpWVYbL27kIAdp6sSq3CDo5
-	 ulMrvBBQb9YzbrTAFA3i5kpg6CIzSBKUEOCSLM1Vsb8uG2C0sDdGcv3IG0IbZsyVblei2
-	 q1f680VhfzVQVGaqoOA94pMQDl0Qjk06OtR1FMfSLI3+svu7xv3OloYBflt37ZrPSZQ==
+	bh=9inW1TF/Bxpk91OrulN0+/h9PNxOx+JIPsIlzMgn5Yc=;
+	b=x8kIjqwZpB6UE9luGHrxWuRImWL1sJkhcNJ/2eQMUJCCcgOe97a3FVIJKG924PAP5g30
+	 rKL7M8uXCgPcZ7XEjF8S1s8uPCWFm56hnLLWRxVRhdupSX0nky8cPck//m5m8YcOQ23Ob
+	 me7W/3rWII1+6NhXt3v3V+Wtbuv2R3IrkSWgdy3uX+zXMB0oOXqbELTpKUy720ldCLZg7
+	 aBLuEONJoPxB9BFG5eiymzm8+IO6b63IwfuYk0IdFBVuKJzbpxA4Engkwxy/ZbHbAOBxz
+	 efrdliKYn1+S9uFuGHM0I2ABP7AhqlmEn9fUaxxvfgRzW1WNAeqTKyCuXqbB1VLkt0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SDl1iQtG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyxxl7tG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7032F606A327;
-	Wed, 16 Dec 2026 16:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A67F606A320;
+	Wed, 16 Dec 2026 16:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SDl1iQtG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5AB1F01567;
-	Wed, 16 Dec 2026 16:25:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyxxl7tG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FB6C1F01562;
+	Wed, 16 Dec 2026 16:25:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438355;
-	bh=EL98BOG8szegX9ZDxfAd6kQYfHWLTwChhteeXLXIi3o=;
+	s=korg; t=1797438357;
+	bh=9inW1TF/Bxpk91OrulN0+/h9PNxOx+JIPsIlzMgn5Yc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SDl1iQtGsi3l8rgql1xgOaFOTtptaZ5TYXR/cDkWhQ56mBo6V+sD8u5ZzpIr05mF/
-	 jyTvKvQ/56Pq+LnT0Mc9/gyIw3R1JQYCATNxnuGkTnwdqSmW3XMkl/fWFAGI66Jx6V
-	 91bpe2hXwaTU09AU39xQTCbzwgm+bNivjtbZvkPY=
+	b=gyxxl7tGnM5L/PNNK3x75OZdM4n/PNp+cYKe6QYhYsQoddycls5+IBc0Pfogv8EnU
+	 j58jKlctGnH6SRQ3E9De40L8cYqwzrGp0kzgQAcCq5gJoB1lJp99/pTu3aDH+qdBoT
+	 EtMyNsIHPZz7/frk5W0dtHxVt5hbG1A3bgRwdLwU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Takashi Iwai <tiwai@suse.de>,
+	Zhang Hewei <memoriaru@foxmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 265/986] ALSA: doc: cs35l56: Point to kernel.org firmware repository
-Date: Wed, 16 Dec 2026 15:42:04 +0100
-Message-ID: <20261216145335.730447678@linuxfoundation.org>
+Subject: [PATCH 6.18 307/986] net: sparx5: fix RX ring stall on frames from inactive ports
+Date: Wed, 16 Dec 2026 15:42:46 +0100
+Message-ID: <20261216145336.713601762@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,35 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 156282337a4bc9083d821fa229e85fcaefae38bb ]
+[ Upstream commit 81d2cf1c6d567260e3195d2ef049f44446a462a7 ]
 
-Use the primary mirror of linux-firmware at kernel.org.
-No functional change.
+If the source port of a received frame does not map to a port with a
+netdev, sparx5_fdma_rx_get_frame() returns false without consuming the
+DB. The DB keeps its DONE bit, so every following poll picks the same
+DB and grows its skb with skb_put() again. This ends in
+skb_over_panic(), or in an RX stall if no more frames arrive.
 
-Fixes: 088fb4ee17fc ("ALSA: doc: cs35l56: Add information about Cirrus Logic CS35L54/56/57")
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260914031252.98932-1-marek.vasut+renesas@mailbox.org
+Drop the frame and return true, so that the DB is consumed like any
+other. Remove the extraction queue flush, as the FDMA has already
+extracted the frame, and ratelimit the error, as the source port comes
+from the hardware.
+
+Confirmed on Sparx5 (PCB135) with a kernel modified to give received
+frames an out-of-range source port, which made the board reset. The fix
+was tested the same way: only the bad frames are dropped.
+
+Fixes: 10615907e9b5 ("net: sparx5: switchdev: adding frame DMA functionality")
+Reported-by: Zhang Hewei <memoriaru@foxmail.com>
+Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-1-343d8bab58bb@microchip.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/sound/codecs/cs35l56.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/sound/codecs/cs35l56.rst b/Documentation/sound/codecs/cs35l56.rst
-index d5363b08f5152..9c90ec4c3c5b9 100644
---- a/Documentation/sound/codecs/cs35l56.rst
-+++ b/Documentation/sound/codecs/cs35l56.rst
-@@ -50,7 +50,7 @@ DSP. Firmware files are essential to enable the full capabilities of the
- amplifier.
- 
- Firmware is distributed in the linux-firmware repository:
--https://gitlab.com/kernel-firmware/linux-firmware.git
-+https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/
- 
- On most SoundWire systems the amplifier has a default minimum capability to
- produce audio. However this will be
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+index 15ec9b053824f..8675702bf1504 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+@@ -157,9 +157,15 @@ static bool sparx5_fdma_rx_get_frame(struct sparx5 *sparx5, struct sparx5_rx *rx
+ 		       sparx5->ports[fi.src_port] :
+ 		       NULL;
+ 	if (!port || !port->ndev) {
+-		dev_err(sparx5->dev, "Data on inactive port %d\n", fi.src_port);
+-		sparx5_xtr_flush(sparx5, XTR_QUEUE);
+-		return false;
++		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
++				    fi.src_port);
++
++		/* Drop the frame, but report the DB as consumed so the
++		 * caller advances past it and recycles the DCB.
++		 */
++		kfree_skb(skb);
++
++		return true;
+ 	}
+ 	skb->dev = port->ndev;
+ 	skb_pull(skb, IFH_LEN * sizeof(u32));
 -- 
 2.53.0
 
