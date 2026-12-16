@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442094;
-	b=mPlpSM/DO6Fs6KsQ9zQ1Kkmk5fwIig22+C+avilN0QRSFb7ObkZNChZRBgglnA0kQCJq
-	 tBkhCFuhMNdkbeZuppTylxwehCJbUJDci4GLcX3k/30lRAFGYklEe6LAT+DabHD2htc5X
-	 mlvP9K5Z2Ey8Gv4jYojeDjB7AW3wT+lGGQEWBWeM0TxZrsBti8QGVzD6G5b9m/gjuw8Mt
-	 M6LvEminsMLQSX+KuK5jFidT8p1Ad130l6Qb9ig+SCB6mU3aXK8zI9hTEg2SFsHBKP8Mn
-	 xHAM/pRKsSi+kw+dxxMvej9W1VzUUkInkIh8vK0g5rMjCFlc3fiTx4/xTrVA0GhPhBA==
+	t=1797442096;
+	b=WY1UkD/6ZMZNCfOw/DIBDMfOHbxU+DpeCa3Q/ZwEXT7csIHhwlU5CO5rsaSQ4ZzXP4dW
+	 Odgy72HA846yGEVmu15wJBkBeBQmZauWxfJ9OvbeNe68unQcYPIPc17+3erWy8B8rmBQ4
+	 0h7/9yy9tVIphPQnZUNTQw6LVOgR4TP48Uj2bcF4W8+TgqNVyP77FeWduFrjXT1bvCZad
+	 Wx2kAEatS8xsvLr6mfA60R0FKF2p+ISbUj2NqCuwsXcu77uTm48gA1QGoimRr9AQyHLb1
+	 0m7zqlPMbHVHTXJeVUUpHObnR2JRlZZgrYzUQa42nwa68zILbcIgzfZ+5fYW+Imxb+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442096;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zpK35SvQ9lGKLjDpJ94GF0eyHYRWbI01Z3VD18UTY4o=;
-	b=OE0QRy4xkUqq2Hbgipp212Qq0UuqRkH6PcadpA4ygbFA/gcSzLCLHdGtfoC+PXU0qUzO
-	 121By0dGiB8qWAlHTFSYcmBqKkhBb2X3wus/woVMZsyDReus57sXgItC3kL0v9xMFJAgC
-	 gXrJ/DFxtNgUg1K+PhctKoCxB/uUH7F/a52Bbl2XdtO+s3a8ncpqAAkbr/5rAwn8sOicm
-	 XJLpXqHfshVVb7CeyJHRmymuZKagguHrM3PsnNqRH5svz4nJ1UE1YLIGiXTGsB3/9X1NJ
-	 MMcC8pg0g1iP4WSkMCBBZqWXYCe7RmyD0gQNiED0jJT+xLxsjt2lVb3g/XXjkU6D6eg==
+	bh=IYkzFBWF5z2UaSyWM3P/AQwVlWDhv17vptqytdkIGhE=;
+	b=AB70uHEprk8iswN/KxtMCu8SaqyxoHpy7An0IZl+MBNOQWYMeUY3qMhlIfr+PUxVX9Au
+	 aD4M/sRGube4m5WpsySuVl+14w6fHpLggVkrNRfZuoYL+iXN1HSA/85PaGhRkkqB2Oo6d
+	 lgCXwatrpyHjaqRVoAvg2alovL8Kx0Pxcx/kswdmfN3/1bYtVyRwQ9VFaWbN1E3BBF8A8
+	 daKZb6hbZZZg8FfhjdAmtmNeV34LHcUVCId6XpJZ8CbY+RxK63poVt0jPokIOqqoE2aq8
+	 9f8aIgwOf+vY2sjojq50Kz16YXvAY16/BDs2anpmZXpN6nDJ+QMZGJvFjFZ/d8PpbbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0CR2ERk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ihKjpeSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1863F606A327;
-	Wed, 16 Dec 2026 17:28:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE94E606A31D;
+	Wed, 16 Dec 2026 17:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P0CR2ERk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650D01F01562;
-	Wed, 16 Dec 2026 17:28:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ihKjpeSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF0E1F00936;
+	Wed, 16 Dec 2026 17:28:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442093;
-	bh=zpK35SvQ9lGKLjDpJ94GF0eyHYRWbI01Z3VD18UTY4o=;
+	s=korg; t=1797442096;
+	bh=IYkzFBWF5z2UaSyWM3P/AQwVlWDhv17vptqytdkIGhE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P0CR2ERkNERDen4BIjB+e7gM+IblflTxCJfpbvhWntf80R4QCcN9Mvj+S7jqglaK8
-	 goaNmJ1SahIJIZwncYJu5oiOidyPSpdiwSJholFauYHrq+EsGMLou1N4pyK1J75Wd4
-	 anfy1ouhaJVsCMK6Rp7G98TAo1nxeS4jjGoo8UbE=
+	b=ihKjpeStvNyugumvna3ChWJ1+/dOnFZe8mHpaPpfyaVKq/7tE6Wmx0EvTCpgJ4rqg
+	 YbzmtqcgStLys2SZ2TUgRNQ0AdWt9TTxB1/5rN59Dn9e+4kTAdzmBFrFPY5mZavuJf
+	 3AmLOouXm3G9y7f+nXHXAa19YtZ4x4IDeUCLJyms=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 631/747] dm-raid: only requeue bios when dm is suspending
-Date: Wed, 16 Dec 2026 15:51:41 +0100
-Message-ID: <20261216145322.533862664@linuxfoundation.org>
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Valerii Sokolov <valerii.sokolov@pm.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 6.12 658/747] media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
+Date: Wed, 16 Dec 2026 15:52:08 +0100
+Message-ID: <20261216145323.174487661@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,105 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+From: Valerii Sokolov <valerii.sokolov@pm.me>
 
-[ Upstream commit 97cb8be0fd4c50d310988e0822f7e91d1711e6f8 ]
+commit b4fdacb0244b87fbadb230819a0a42a5b1ecb324 upstream.
 
-returning DM_MAPIO_REQUEUE from the target map() function only requeues
-the bio during noflush suspends. During regular operations or during
-flushing suspends, it fails the bio. Failing the bio during flushing
-suspends is the correct behavior here. We cannot handle the bio, and we
-cannot suspends while it is outstanding. But during normal operations,
-we should not push the bio back to dm. Instead, wait for the reshape
-to be resumed.
+In ipu6_isys_csi2_set_sel(), sel->r.height is clamped with:
 
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+    clamp(sel->r.height & ~1, IPU6_ISYS_MIN_HEIGHT,
+          sink_ffmt->height - sel->r.top);
+
+However, user space supplies sel->r.top (__s32) without bounds checking,
+while sink_ffmt->height is __u32. If sel->r.top is negative or greater
+than sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT, the unsigned upper bound
+sink_ffmt->height - sel->r.top either becomes 0 (smaller than the lower
+bound IPU6_ISYS_MIN_HEIGHT, violating clamp()'s lo <= hi invariant) or
+wraps around in u32 to a value larger than sink_ffmt->height (allowing
+sel->r.height to exceed sink_ffmt->height and storing an out-of-bounds
+crop->top offset).
+
+Clamp sel->r.top to [0, sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT] before
+aligning it and calculating the allowed crop height range.
+
+Fixes: a11a5570a09d ("media: intel/ipu6: add IPU6 CSI2 receiver v4l2 sub-device")
+Cc: stable@vger.kernel.org
+Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
+Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/md/dm-raid.c | 6 ++++++
- drivers/md/md.h      | 2 ++
- drivers/md/raid5.c   | 7 +++++--
- 3 files changed, 13 insertions(+), 2 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index 1197f51f8269a..f9552480a8c6d 100644
---- a/drivers/md/dm-raid.c
-+++ b/drivers/md/dm-raid.c
-@@ -3830,6 +3830,7 @@ static void raid_presuspend(struct dm_target *ti)
- 	 * resume, raid_postsuspend() is too late.
- 	 */
- 	set_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
-+	set_bit(MD_DM_SUSPENDING, &mddev->flags);
- 
- 	if (!reshape_interrupted(mddev))
- 		return;
-@@ -3846,13 +3847,16 @@ static void raid_presuspend(struct dm_target *ti)
- static void raid_presuspend_undo(struct dm_target *ti)
- {
- 	struct raid_set *rs = ti->private;
-+	struct mddev *mddev = &rs->md;
- 
-+	clear_bit(MD_DM_SUSPENDING, &mddev->flags);
- 	clear_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
- }
- 
- static void raid_postsuspend(struct dm_target *ti)
- {
- 	struct raid_set *rs = ti->private;
-+	struct mddev *mddev = &rs->md;
- 
- 	if (!test_and_set_bit(RT_FLAG_RS_SUSPENDED, &rs->runtime_flags)) {
- 		/*
-@@ -3862,6 +3866,8 @@ static void raid_postsuspend(struct dm_target *ti)
- 		md_stop_writes(&rs->md);
- 		mddev_suspend(&rs->md, false);
- 	}
-+	clear_bit(MD_DM_SUSPENDING, &mddev->flags);
-+
- }
- 
- static void attempt_restore_of_faulty_devices(struct raid_set *rs)
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 539a847c5e040..57370cb52dd3d 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -315,6 +315,7 @@ struct md_cluster_info;
-  * @MD_HAS_SUPERBLOCK: There is persistence sb in member disks.
-  * @MD_FAILLAST_DEV: Allow last rdev to be removed.
-  * @MD_SERIALIZE_POLICY: Enforce write IO is not reordered, just used by raid1.
-+ * @MD_DM_SUSPENDING: This DM raid device is suspending.
-  *
-  * change UNSUPPORTED_MDDEV_FLAGS for each array type if new flag is added
-  */
-@@ -333,6 +334,7 @@ enum mddev_flags {
- 	MD_HAS_SUPERBLOCK,
- 	MD_FAILLAST_DEV,
- 	MD_SERIALIZE_POLICY,
-+	MD_DM_SUSPENDING,
- };
- 
- enum mddev_sb_flags {
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 30f7fd3b6d08f..ab83281c90d0e 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -6101,8 +6101,11 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
- 	raid5_release_stripe(sh);
- out:
- 	if (ret == STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev)) {
--		bi->bi_status = BLK_STS_RESOURCE;
--		ret = STRIPE_WAIT_RESHAPE;
-+		if (!mddev_is_dm(mddev) ||
-+		    test_bit(MD_DM_SUSPENDING, &mddev->flags)) {
-+			bi->bi_status = BLK_STS_RESOURCE;
-+			ret = STRIPE_WAIT_RESHAPE;
-+		}
- 		pr_err_ratelimited("dm-raid456: io across reshape position while reshape can't make progress");
- 	}
- 	return ret;
--- 
-2.53.0
-
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
+@@ -434,6 +434,8 @@ static int ipu6_isys_csi2_set_sel(struct
+ 	/* Only vertical cropping is supported */
+ 	sel->r.left = 0;
+ 	sel->r.width = sink_ffmt->width;
++	sel->r.top = clamp_t(s32, sel->r.top, 0,
++			     sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT);
+ 	/* Non-bayer formats can't be single line cropped */
+ 	if (!ipu6_isys_is_bayer_format(sink_ffmt->code))
+ 		sel->r.top &= ~1;
 
 
