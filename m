@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440635;
-	b=fabl6X2oj/c/b6L7RQ0KjzSuzwVFF7jVTUMbvW55o6wvekYDJ6JIJc6x5XPI9wsPr7CM
-	 iVsKowfjL2zIjHY2LW8krWUdwy/dbYAvJ6PadfcKsrHsFiXyyHXQZOoGJSmtgg6IM2HAl
-	 gtKHhmgsUaYHwmPzPZeJZdezTf4N4sexjm15UCRaYH4azAbKIf1u/UoaI54WviArWw3N2
-	 sv2CEcqQ00UoFEFZY9ij3avgFsLaItTPuzAabaurxD986heJznRMyXB2SSssmyv+5RDPj
-	 0MVRc1BsrcyamF11DUfTS5Ad443pXu8BF7BbCN8VUjSQCCUdGEZauw3ZK0zifx3q5HQ==
+	t=1797440638;
+	b=e0hXxaMD/lRtxgYV6MaMcPVcmYurWWPe/bZ3MtGS4N/niE4pHSibcZAmDKX0bIxNuQOX
+	 zS0DArSwcmVIZSawOtkYAoIuYxkXZZY/lNBNp8vHtPThCtVoLANt1HOwXS381rRgm27RW
+	 tyqoXPCHGeDuTtTGWnhtt4E0Apa1jORWk/UuTZ9glY/xNuYtT5lMH6TT2J9JcKNwp+txh
+	 XEASDANp1ikoXbo2zmVckkv1mLrpBTlJLisixWP2Y1IQURSGiQ3wnGes4O3NOuqdKhsJF
+	 VJCpvl/NGph351dH9XkWG1XV93j975jTLInR80OfwC0j5cUHEj7mqMyi2rsPJNtAl+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vcGgZRzmYO+2BBvoW/LBNHR6KBZT3OmBQHD4ZOlgQiQ=;
-	b=n7ucSZgj3VGtlqO/PvTb50hnJtJgoriIDe5T7QPOgnbr7M7yuo5KQTew3sc70spaCNny
-	 0O2AO+uP3OUuUOIOltmPOrgCSx2VPXHghzlV7OM0LOIUm9Hfsy3FoVX7IdXAVpOinUcCD
-	 3iIWtwtf7QWieKVdWg750Er1qe9FTRNX93GkoME6TnZsPA9aV5P5imAYjk84X/BSlZIjv
-	 2zU7OjPDuZThUoE4RyxYYIyQ6LwX2cXd9l50SHUI9qRSwIG12qaP22z0aegXcm6K3JiMB
-	 EPbza7dQ1YxZQiw3dojeZOjV8+mgIPwnr6P7iU9Y0nfY50CunaL4TnULlZTZxs7NObw==
+	bh=iGeW0Ngy5yTK5Q6y6yFio1lxNUruyFymbZkhDqUCIqQ=;
+	b=r4NXzww4rS+OGgEvWnp4iHHMwNbfbsSlA0/MvR108YGi7KkLCRU1A6cMXPp86LduHaxp
+	 IFEn635XWGRx1r7h47HT0wNnuBZZMnxSBdwSs9smTI4s92D7M4+QA5V+NjAxbLwUit2mZ
+	 E+cvadNvA3j7afDfIMiYch1/hX8KR9+iJzQKJJhhnLUonaCjpZsXTTsONK0d4xg0JNUAb
+	 Z7A/Wd4u14QehtWsIcOXO47zGXrV5il6bbw7eB6Ldnk3N6bD6ldm3/C4B9yqUlCQyMic5
+	 C4d1MK2vJgFL5sWaJX7dthzPm1BYMjAwHLA+eYiGwVx5nFmrmCpMqdUvEupvQu10nbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="l/1twTr0";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I6SDaWYy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82EF0606A336;
-	Wed, 16 Dec 2026 17:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7543D606A322;
+	Wed, 16 Dec 2026 17:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l/1twTr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE4441F0156E;
-	Wed, 16 Dec 2026 17:03:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I6SDaWYy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04AA1F01567;
+	Wed, 16 Dec 2026 17:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440635;
-	bh=vcGgZRzmYO+2BBvoW/LBNHR6KBZT3OmBQHD4ZOlgQiQ=;
+	s=korg; t=1797440638;
+	bh=iGeW0Ngy5yTK5Q6y6yFio1lxNUruyFymbZkhDqUCIqQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l/1twTr0piB9XAu4ycMdNtM7vNJM++RFctCAPW182VZ8NRYp0bFvjb9NZLay0YUQF
-	 Q106YR4T+uYExx0gzJZaYCbBefuhsDTARpelRNuDhBYKMjFzw7pSx6LVYv0w3lcRuG
-	 uulSwDbhRKlZi2IbXsvWSdPOMDCgWo5iZpxz67Fc=
+	b=I6SDaWYyAx6bsxF+P9FdwBI04lFldpndIU/EYjSog25j7u8pu6PI51UG3AcweSdvF
+	 Mqc+vFcHgUbsHp3RF4AoN0bnr/vHuYXp03k9jOhLfIocyMMBV8bLV2FgACpjwEsryn
+	 usnt4yyee79l5oSLl7Ld1XHLXzyKySUrIU90s+C8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	German Maglione <gmaglione@redhat.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 137/747] virtiofs: retry request submission from the worker on -ENOMEM
-Date: Wed, 16 Dec 2026 15:43:27 +0100
-Message-ID: <20261216145309.363273048@linuxfoundation.org>
+Subject: [PATCH 6.12 100/747] xhci: check for halted host before accessing virt devices in xhci_check_args()
+Date: Wed, 16 Dec 2026 15:42:50 +0100
+Message-ID: <20261216145308.371649684@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,73 +67,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit bf1dd4fbe5b9da9f339202a17bfc42eb164799a6 ]
+[ Upstream commit 7d692f99a9e918867c6d8b273608ef426fd715c2 ]
 
-virtio_fs_send_req() enqueues with GFP_ATOMIC, because it may be called
-with fc->chan->bg_lock held.  The sg arrays and, via
-copy_args_to_argbuf(), the bounce buffer are allocated with those flags,
-so under memory pressure a request can be failed with -ENOMEM even
-though nothing is wrong with it.  The buffer is as large as the request
-arguments, so this is not limited to tiny allocations:
-FUSE_REMOVEMAPPING, for example, can ask for just over 4 KiB, an order-1
-allocation out of the atomic reserves with no reclaim.
+xhci_resume() may halt and reset xHC. It then frees all virt devices
+without holding xhci->lock, before the host is reinitialized and
+started again.
 
-A virtqueue that is merely full is already handled gracefully: -ENOSPC
-puts the request on fsvq->queued_reqs and virtio_fs_request_dispatch_work()
-retries it with GFP_KERNEL under memalloc_nofs_save().  A failed atomic
-allocation is just as transient, so treat it the same way instead of
-ending the request.  Unlike -ENOSPC there is no completion to kick the
-worker afterwards, so schedule it here.
+xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
+for a halted host after it has dereferenced the virt device.
 
-virtqueue_add_sgs() can also report -ENOMEM, but only for a DMA mapping
-failure, which the retry will not fix (failure to allocate the indirect
-descriptor table falls back to direct descriptors and does not return
--ENOMEM).  Such a request is retried once and then ended with -ENOMEM by
-the worker, so the two cases are not worth telling apart.
+If an URB is submitted while the virt devices are freed, this can lead
+to a NULL pointer dereference, or a use-after-free of a virt device
+whose rings and contexts were already freed.
 
-virtio_fs_enqueue_req() queues on -ENOSPC only after checking
-fsvq->connected under fsvq->lock; do the same here and fail the request
-with -ENOTCONN if the queue is gone.  req->argbuf has already been freed
-and cleared on the error path, so the retry reallocates it.
+This is possible during runtime resume. Userspace can allow a device
+opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
+still submit URBs to it.
 
-Fixes: 2106e1f444d9 ("virtio-fs: let -ENOMEM bubble up or burst gently")
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-Reviewed-by: German Maglione <gmaglione@redhat.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
+set under xhci->lock by xhci_halt() before the virt devices are freed,
+and cleared only when xhci_start() starts the host again.
+
+Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-3-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/usb/host/xhci.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index 0e713b8897dd7..992d609c91517 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -1558,6 +1558,23 @@ static void virtio_fs_send_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 			spin_unlock(&fsvq->lock);
- 			return;
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index dafd8567ea122..699527dc9aa2f 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1417,6 +1417,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+ 	}
+ 
+ 	xhci = hcd_to_xhci(hcd);
++
++	/*
++	 * Check halted before touching virt devices. Resume halts the host and
++	 * frees all virt devices without xhci->lock if it needs to be reset.
++	 */
++	if (xhci->xhc_state & XHCI_STATE_HALTED)
++		return -ENODEV;
++
+ 	if (check_virt_dev) {
+ 		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
+ 			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
+@@ -1432,9 +1440,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
  		}
-+		if (ret == -ENOMEM) {
-+			/*
-+			 * Only the GFP_ATOMIC allocation failed.  Hand the
-+			 * request to the dispatch worker, which retries with
-+			 * GFP_KERNEL, rather than failing it outright.
-+			 */
-+			spin_lock(&fsvq->lock);
-+			if (fsvq->connected) {
-+				list_add_tail(&req->list, &fsvq->queued_reqs);
-+				inc_in_flight_req(fsvq);
-+				schedule_work(&fsvq->dispatch_work);
-+				spin_unlock(&fsvq->lock);
-+				return;
-+			}
-+			spin_unlock(&fsvq->lock);
-+			ret = -ENOTCONN;
-+		}
- 		req->out.h.error = ret;
- 		pr_err("virtio-fs: virtio_fs_enqueue_req() failed %d\n", ret);
+ 	}
+ 
+-	if (xhci->xhc_state & XHCI_STATE_HALTED)
+-		return -ENODEV;
+-
+ 	return 1;
+ }
+ 
+@@ -3915,7 +3920,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	if (ret <= 0 && ret != -ENODEV)
+ 		return;
+ 
++	/* Halted host returns -ENODEV before virt device is checked */
++	if (!udev->slot_id || !xhci->devs[udev->slot_id])
++		return;
++
+ 	virt_dev = xhci->devs[udev->slot_id];
++	if (virt_dev->udev != udev)
++		return;
++
+ 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
+ 	trace_xhci_free_dev(slot_ctx);
  
 -- 
 2.53.0
