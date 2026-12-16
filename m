@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442458;
-	b=JHRUHet51EWWofgu8VhkJiD/AjkibpG1mfIPve+5EOX+XP0sqHhmH5k5GE8GuWIrTL4x
-	 /9z3uxiRtpIseCCIhPsRiTXA431zFBj/xL+5JuZiU3rCjcn4yq+WKyAhD07YPP1vM7lGp
-	 Qqpvdn7fY8n8ranG1Z2gW6dTpFTH8yBRK+PeiWAxm2sRG/1DEhtWR5S/rRS/GwTyWIdZQ
-	 uiK9HrZgO/1MIiwB9YamyNiGXL1sc1BxD5gu2zGBHICstllyENxAPt0S4fs3ifUTQeRx2
-	 M6ObDdtxfRgAwhmX61G8DBmMg5s7YIrZwJcTwxbKMkzqHHl22BoA0bIm9Zut07wgNOA==
+	t=1797442461;
+	b=f7dWScNFfpX8uHOrUIekBHLB1mSggVh4mkknnmpHaAQvSr62N2tAFjlRkaZYDK6EB9a8
+	 X5UHFo/1Q2zBypGxF6Xkg6NSTSKHfCf48B9n0G4Vc/lzpv/3TR6qTOmABLH01ENTA0G4G
+	 Ehxap3QnH9UTZFuXlsZuPlMesgRszbaLqrcuaAN+Xs7QEsG3uK1496pqg/ML4LnVcfUNq
+	 Eb7XZKMVwLZ4flW5jr/AotjeLrNftJvUfHIfyTIi9SmfVDukDRWE/IWmqb/Waxh2dU1fI
+	 ayMkK6lbd9lRRBtYO7BWAz2HFOAtU5MGlq38DhH5VRsA1yAiaWWZ4p8VxHT0071r+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VDn2OID4V9nlx4DDW5Q01RqAGM7lepXliyBr7zC3sH4=;
-	b=ISoM/KX0NYDy8esQDYQXb/uCjhptR+PdyqPSFtQYGzwwzLnvIZNz0kCUY6bCkX0GB+ee
-	 J1ULR3d0ocmSt0io8rWVlZjNjSMsm/pt2FqznxXmzQ6tF7MZbBmWpdKR8vY6Caqnt4GmU
-	 p+2qtts4zcQ9+LKYjmfq+Z94d/klslqGMZeeiaYpK6yk1feWqsVhpAs2XdZzWUUqVrcr0
-	 mPM3xzFi2Enuevb/LJPnGt5U7LhFb4nD/Uz2GuPG9y4jZXhAsHCHYCL5W3WgQN1oM6kpu
-	 OtZ06+LDcstoYgH9QEw8j6CFg1Aie6/8WF2Z74e0hrjMwEz+zHqNw6fYD0HHfIGkhxQ==
+	bh=LJV/vrBZ9WctOgRwbhcARg+91xaK1CQewMnCenvNBDw=;
+	b=KxbjYJNBVMsoIPcR4oHUKPvBQEMyLcVHjS13ELbYwIrhS14QdLRfr2VDOIcR/DdWqO9A
+	 d00iuRxIorTJeGTvX0n+2VSKdD5MJn6bLGLYBs2x6kxFKzZSh5zSNqnR5txnK9IXVmPtr
+	 OtJzF9g29LTiuKMduDyvLtuCihC6y3nUNqCmiwxvQl1QWEsy/Q6qVaW4JJuelZz3o99aZ
+	 h0sKS/1ABya03/I7YhVt3eUnTPxhA5x5oypeh1OtQ0ZyGwInJUbQsm2SVOyrDTEWluXcN
+	 mrb9B54mEStkg2t7ferFIYu7FfEtHdkr12waJAf4M+r1mFEJVK4AgE+f+gvd+KhPXxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NlWLp3k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lE3yismG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194BF606A31D;
-	Wed, 16 Dec 2026 17:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CEC606A320;
+	Wed, 16 Dec 2026 17:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2NlWLp3k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD911F00936;
-	Wed, 16 Dec 2026 17:34:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lE3yismG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DC31F00936;
+	Wed, 16 Dec 2026 17:34:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442458;
-	bh=VDn2OID4V9nlx4DDW5Q01RqAGM7lepXliyBr7zC3sH4=;
+	s=korg; t=1797442460;
+	bh=LJV/vrBZ9WctOgRwbhcARg+91xaK1CQewMnCenvNBDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2NlWLp3k/2U+7PiGcWOcHUwDShluHz+UjTbe+1qfr6dC6wRzLUJCWIj/uNJQFWpIq
-	 a0eTjE/knND1ggXZdvl00rKFsv1bX6V9PYNES7+vcJ0FDNG8e9B2XHB6dnLSKYE7LA
-	 F4PySGAbZDdX0aQhv9KPdioZwXbqI+Dhubn1MtQc=
+	b=lE3yismGRkLMjFivL8EncBQiUiHBVsjuqhObqs0c/ZK6DBmTxQaOztCkGduvl06Gm
+	 nMpd6MizLQT0J6BT1hjwMOwZ18mbRFZFZ3NYsbuIdXh/289wnjHU69uuQodFv49xq3
+	 eKV6UYNWeRmPHEQYGFzRzmaUC0QBB3PASWs4GfHQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Trond Myklebust <trond.myklebust@hammerspace.com>,
+	Li Lingfeng <lilingfeng3@huawei.com>,
+	Yang Erkun <yangerkun@huawei.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 044/631] NFSv4: nfs4_do_open() is incorrectly triggering state recovery
-Date: Wed, 16 Dec 2026 15:43:40 +0100
-Message-ID: <20261216145255.158542207@linuxfoundation.org>
+Subject: [PATCH 6.6 045/631] nfs: use nfsi->rwsem to protect traversal of the file lock list
+Date: Wed, 16 Dec 2026 15:43:41 +0100
+Message-ID: <20261216145255.187774953@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,156 +71,164 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Trond Myklebust <trond.myklebust@hammerspace.com>
+From: Yang Erkun <yangerkun@huawei.com>
 
-commit 0460253913e50a2aec911fe83090d60397f17664 upstream.
+commit 4837fb36219e6c08b666bc31a86841bad8526358 upstream.
 
-We're seeing spurious calls to nfs4_schedule_stateid_recovery() from
-nfs4_do_open() in situations where there is no trigger coming from the
-server.
-In theory the code path being triggered is supposed to notice that state
-recovery happened while we were processing the open call result from the
-server, before the open stateid is published. However in the years since
-that code was added, we've also added the 'session draining' mechanism,
-which ensures that the state recovery will wait until all the session
-slots have been returned. In nfs4_do_open() the session slot is only
-returned on exit of the function, so we don't need the legacy mechanism.
+Lingfeng identified a bug and suggested two solutions, but both appear
+to have issues.
 
-Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
+Generally, we cannot release flc_lock while iterating over the file lock
+list to avoid use-after-free (UAF) problems with file locks. However,
+functions like nfs_delegation_claim_locks and nfs4_reclaim_locks cannot
+adhere to this rule because recover_lock or nfs4_lock_delegation_recall
+may take a long time. To resolve this, NFS switches to using nfsi->rwsem
+for the same protection, and nfs_reclaim_locks follows this approach.
+Although nfs_delegation_claim_locks uses so_delegreturn_mutex instead,
+this is inadequate since a single inode can have multiple nfs4_state
+instances. Therefore, the fix is to also use nfsi->rwsem in this case.
+
+Furthermore, after commit c69899a17ca4 ("NFSv4: Update of VFS byte range
+lock must be atomic with the stateid update"), the functions
+nfs4_locku_done and nfs4_lock_done also break this rule because they
+call locks_lock_inode_wait without holding nfsi->rwsem. Simply adding
+this protection could cause many deadlocks, so instead, the call to
+locks_lock_inode_wait is moved into _nfs4_proc_setlk. Regarding the bug
+fixed by commit c69899a17ca4 ("NFSv4: Update of VFS byte range
+lock must be atomic with the stateid update"), it has been resolved
+after commit 0460253913e5 ("NFSv4: nfs4_do_open() is incorrectly triggering
+state recovery") because all slots are drained before calling
+nfs4_do_reclaim, which prevents concurrent stateid changes along this path.
+Also, nfs_delegation_claim_locks does not cause this concurrency either
+since when _nfs4_proc_setlk is called with NFS_DELEGATED_STATE, no RPC is
+sent, so nfs4_lock_done is not called. Therefore,
+nfs4_lock_delegation_recall from nfs_delegation_claim_locks is the first
+time the stateid is set.
+
+Reported-by: Li Lingfeng <lilingfeng3@huawei.com>
+Closes: https://lore.kernel.org/all/20250419085709.1452492-1-lilingfeng3@huawei.com/
+Closes: https://lore.kernel.org/all/20250715030559.2906634-1-lilingfeng3@huawei.com/
+Fixes: c69899a17ca4 ("NFSv4: Update of VFS byte range lock must be atomic with the stateid update")
+Signed-off-by: Yang Erkun <yangerkun@huawei.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ adapted to 6.6.y: use fl_flags, 6.6.y has no file_lock_core ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/delegation.c |  4 ----
- fs/nfs/nfs4_fs.h    |  1 -
- fs/nfs/nfs4proc.c   |  7 +------
- fs/nfs/nfs4state.c  | 12 +++++++-----
- 4 files changed, 8 insertions(+), 16 deletions(-)
+ fs/nfs/delegation.c     |  9 ++++++++-
+ fs/nfs/nfs4proc.c       | 22 +++++++++++-----------
+ include/linux/nfs_xdr.h |  1 -
+ 3 files changed, 19 insertions(+), 13 deletions(-)
 
 diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index 55b345a4b9e48..137d87808b1aa 100644
+index 137d87808b1aa..c112a9340f421 100644
 --- a/fs/nfs/delegation.c
 +++ b/fs/nfs/delegation.c
-@@ -181,7 +181,6 @@ static int nfs_delegation_claim_opens(struct inode *inode,
- 	struct nfs_open_context *ctx;
- 	struct nfs4_state_owner *sp;
- 	struct nfs4_state *state;
--	unsigned int seq;
- 	int err;
- 
- again:
-@@ -202,12 +201,9 @@ static int nfs_delegation_claim_opens(struct inode *inode,
- 		sp = state->owner;
- 		/* Block nfs4_proc_unlck */
- 		mutex_lock(&sp->so_delegreturn_mutex);
--		seq = raw_seqcount_begin(&sp->so_reclaim_seqcount);
- 		err = nfs4_open_delegation_recall(ctx, state, stateid);
- 		if (!err)
- 			err = nfs_delegation_claim_locks(state, stateid);
--		if (!err && read_seqcount_retry(&sp->so_reclaim_seqcount, seq))
--			err = -EAGAIN;
- 		mutex_unlock(&sp->so_delegreturn_mutex);
- 		put_nfs_open_context(ctx);
- 		if (err != 0)
-diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
-index 7efe74933a10f..1f115acdfa34c 100644
---- a/fs/nfs/nfs4_fs.h
-+++ b/fs/nfs/nfs4_fs.h
-@@ -120,7 +120,6 @@ struct nfs4_state_owner {
- 	unsigned long	     so_flags;
- 	struct list_head     so_states;
- 	struct nfs_seqid_counter so_seqid;
--	seqcount_spinlock_t  so_reclaim_seqcount;
- 	struct mutex	     so_delegreturn_mutex;
- };
- 
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 021adf03580de..325bb88d1ee7f 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -3065,10 +3065,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
- 	fmode_t acc_mode = _nfs4_ctx_to_accessmode(ctx);
- 	struct inode *dir = d_inode(opendata->dir);
- 	unsigned long dir_verifier;
--	unsigned int seq;
- 	int ret;
- 
--	seq = raw_seqcount_begin(&sp->so_reclaim_seqcount);
- 	dir_verifier = nfs_save_change_attribute(dir);
- 
- 	ret = _nfs4_proc_open(opendata, ctx);
-@@ -3121,11 +3119,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
- 	if (ret != 0)
+@@ -145,6 +145,7 @@ int nfs4_check_delegation(struct inode *inode, fmode_t flags)
+ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_stateid *stateid)
+ {
+ 	struct inode *inode = state->inode;
++	struct nfs_inode *nfsi = NFS_I(inode);
+ 	struct file_lock *fl;
+ 	struct file_lock_context *flctx = locks_inode_context(inode);
+ 	struct list_head *list;
+@@ -154,6 +155,9 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
  		goto out;
  
--	if (d_inode(dentry) == state->inode) {
-+	if (d_inode(dentry) == state->inode)
- 		nfs_inode_attach_open_context(ctx);
--		if (read_seqcount_retry(&sp->so_reclaim_seqcount, seq))
--			nfs4_schedule_stateid_recovery(server, state);
--	}
- 
- out:
- 	if (!opendata->cancelled) {
-diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index ca99e662d7747..3982301d98704 100644
---- a/fs/nfs/nfs4state.c
-+++ b/fs/nfs/nfs4state.c
-@@ -513,7 +513,6 @@ nfs4_alloc_state_owner(struct nfs_server *server,
- 	nfs4_init_seqid_counter(&sp->so_seqid);
- 	atomic_set(&sp->so_count, 1);
- 	INIT_LIST_HEAD(&sp->so_lru);
--	seqcount_spinlock_init(&sp->so_reclaim_seqcount, &sp->so_lock);
- 	mutex_init(&sp->so_delegreturn_mutex);
- 	return sp;
- }
-@@ -1697,7 +1696,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
- 	 * server that doesn't support a grace period.
- 	 */
- 	spin_lock(&sp->so_lock);
--	raw_write_seqcount_begin(&sp->so_reclaim_seqcount);
+ 	list = &flctx->flc_posix;
++
++	/* Guard against reclaim and new lock/unlock calls */
++	down_write(&nfsi->rwsem);
+ 	spin_lock(&flctx->flc_lock);
  restart:
- 	list_for_each_entry(state, &sp->so_states, open_states) {
- 		if (!test_and_clear_bit(ops->state_flag_bit, &state->flags))
-@@ -1765,7 +1763,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
- 		spin_lock(&sp->so_lock);
+ 	for_each_file_lock(fl, list) {
+@@ -161,8 +165,10 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
+ 			continue;
+ 		spin_unlock(&flctx->flc_lock);
+ 		status = nfs4_lock_delegation_recall(fl, state, stateid);
+-		if (status < 0)
++		if (status < 0) {
++			up_write(&nfsi->rwsem);
+ 			goto out;
++		}
+ 		spin_lock(&flctx->flc_lock);
+ 	}
+ 	if (list == &flctx->flc_posix) {
+@@ -170,6 +176,7 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
  		goto restart;
  	}
--	raw_write_seqcount_end(&sp->so_reclaim_seqcount);
- 	spin_unlock(&sp->so_lock);
- #ifdef CONFIG_NFS_V4_2
- 	if (found_ssc_copy_state)
-@@ -1775,7 +1772,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
- out_err:
- 	nfs4_put_open_state(state);
- 	spin_lock(&sp->so_lock);
--	raw_write_seqcount_end(&sp->so_reclaim_seqcount);
- 	spin_unlock(&sp->so_lock);
+ 	spin_unlock(&flctx->flc_lock);
++	up_write(&nfsi->rwsem);
+ out:
  	return status;
  }
-@@ -1958,9 +1954,12 @@ static int nfs4_do_reclaim(struct nfs_client *clp, const struct nfs4_state_recov
- 	struct nfs_server *server;
- 	struct rb_node *pos;
- 	LIST_HEAD(freeme);
--	int status = 0;
- 	int lost_locks = 0;
-+	int status;
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 325bb88d1ee7f..d3b90b225d027 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -6958,7 +6958,6 @@ static void nfs4_locku_done(struct rpc_task *task, void *data)
+ 	switch (task->tk_status) {
+ 		case 0:
+ 			renew_lease(calldata->server, calldata->timestamp);
+-			locks_lock_inode_wait(calldata->lsp->ls_state->inode, &calldata->fl);
+ 			if (nfs4_update_lock_stateid(calldata->lsp,
+ 					&calldata->res.stateid))
+ 				break;
+@@ -7222,11 +7221,6 @@ static void nfs4_lock_done(struct rpc_task *task, void *calldata)
+ 	case 0:
+ 		renew_lease(NFS_SERVER(d_inode(data->ctx->dentry)),
+ 				data->timestamp);
+-		if (data->arg.new_lock && !data->cancelled) {
+-			data->fl.fl_flags &= ~(FL_SLEEP | FL_ACCESS);
+-			if (locks_lock_inode_wait(lsp->ls_state->inode, &data->fl) < 0)
+-				goto out_restart;
+-		}
+ 		if (data->arg.new_lock_owner != 0) {
+ 			nfs_confirm_seqid(&lsp->ls_seqid, 0);
+ 			nfs4_stateid_copy(&lsp->ls_stateid, &data->res.stateid);
+@@ -7335,11 +7329,10 @@ static int _nfs4_do_setlk(struct nfs4_state *state, int cmd, struct file_lock *f
+ 	msg.rpc_argp = &data->arg;
+ 	msg.rpc_resp = &data->res;
+ 	task_setup_data.callback_data = data;
+-	if (recovery_type > NFS_LOCK_NEW) {
+-		if (recovery_type == NFS_LOCK_RECLAIM)
+-			data->arg.reclaim = NFS_LOCK_RECLAIM;
+-	} else
+-		data->arg.new_lock = 1;
++
++	if (recovery_type == NFS_LOCK_RECLAIM)
++		data->arg.reclaim = NFS_LOCK_RECLAIM;
++
+ 	task = rpc_run_task(&task_setup_data);
+ 	if (IS_ERR(task))
+ 		return PTR_ERR(task);
+@@ -7451,6 +7444,13 @@ static int _nfs4_proc_setlk(struct nfs4_state *state, int cmd, struct file_lock
+ 	up_read(&nfsi->rwsem);
+ 	mutex_unlock(&sp->so_delegreturn_mutex);
+ 	status = _nfs4_do_setlk(state, cmd, request, NFS_LOCK_NEW);
++	if (status)
++		goto out;
++
++	down_read(&nfsi->rwsem);
++	request->fl_flags &= ~(FL_SLEEP | FL_ACCESS);
++	status = locks_lock_inode_wait(state->inode, request);
++	up_read(&nfsi->rwsem);
+ out:
+ 	request->fl_flags = flags;
+ 	return status;
+diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
+index 4259917885c17..5b1acee6f4e45 100644
+--- a/include/linux/nfs_xdr.h
++++ b/include/linux/nfs_xdr.h
+@@ -563,7 +563,6 @@ struct nfs_lock_args {
+ 	struct nfs_lowner	lock_owner;
+ 	unsigned char		block : 1;
+ 	unsigned char		reclaim : 1;
+-	unsigned char		new_lock : 1;
+ 	unsigned char		new_lock_owner : 1;
+ };
  
-+	status = nfs4_begin_drain_session(clp);
-+	if (status < 0)
-+		return status;
- restart:
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(server, &clp->cl_superblocks, client_link) {
-@@ -2723,6 +2722,9 @@ static void nfs4_state_manager(struct nfs_client *clp)
- 		/* Detect expired delegations... */
- 		if (test_and_clear_bit(NFS4CLNT_DELEGATION_EXPIRED, &clp->cl_state)) {
- 			section = "detect expired delegations";
-+			status = nfs4_begin_drain_session(clp);
-+			if (status < 0)
-+				goto out_error;
- 			nfs_reap_expired_delegations(clp);
- 			continue;
- 		}
 -- 
 2.53.0
 
