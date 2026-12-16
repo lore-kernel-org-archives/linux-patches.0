@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434636;
-	b=gV/IQ1cNVpC2RUIkvA9BDdAvz/f3XBBNUT3jopP8saq5AlvsoNSrVdclBb3tpyKPRJuC
-	 2NYPm19yebYwpD3PiAy/m82MxTcyYkOIjDo0j/rRf7XtH0W8GVu/eln7GThOc4z9wfY0x
-	 NY3ATEoIAVSdv8TTikh9FKxsdiRc/jOlhLoLoigvczc5Uiw629kMC+BWyyDIkvwRqhhKS
-	 3q4AEdvuH4z9/4VVinvIZ4/F48g+74BIhFsSbrwhp7DJnxsUEZASomgan85XRzz0YjVx1
-	 Y4IT3oFPJVDkdSGlBYGIwR5kd/SVKFfOmgrsxlWKYoF5Q2MPVVj7308ObnsOlE0qqkw==
+	t=1797434640;
+	b=YC42ygrgdOERQDtN0xHIUSLTrXjQAnlRmNjD6VhpIOOZF/qJMml+kEL6gfo0OauSAip0
+	 kfFdxJBmwuOwrGJ6DFyOByt7QxW29uFX5UoK2+/qXXEDO1U6H9pvoo1t2kN+iG9J05FWY
+	 /SnP//ms7kEqeUvzQkoAI24fV+9t0Xpb+JHUc4btoIW6cMhoISxXZgsSw9sc/sJZSn55o
+	 pqh0Uy3FP3W9S9NV+vIR+mDRKxA4VyhP+CRaMK3EV2mC71ADz5hSI2HNhDSaMWApdZTYx
+	 4/+ETOTQ6bwamQbd8+gDZ1hMwvdq2x6V0+zDAv04DngNSI9n4a/hOlV0YO2qi3TNp6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7RfIVTt69ez5N4Owu9QQWle7daFZ4e4UgS8FiCJ08GQ=;
-	b=3UCN7zeLC7PYYtIdfbzN/I+qZFHsU41EizjZ6GWoRhlp8t0VhxOuXcZaxDxRLNH7Phqy
-	 zALGDPCHGNdKzb5DbSbpjH6cElLtZZl93Ql8yFoesM5uDDecRA7rQkI5JckNApBgBT4tb
-	 BjDylXzGIQlDFn7lubEjrh0UYx4pwNDSg9NB9BBYhVA77DmbxhjCENVxCXDLdyql7XbPk
-	 MhcbkKhWmiWxjqUtQj5oBSWxg/4cD6q4QLwwTqWa/3U6a165ajE7i7o4KaljoefqT/4H/
-	 EolO+9jAZ8G+e/5PQ1xd581ePK3Yx8583BGPj0fAfsIy9tUFv8pg8yOxyNCg7NR/LcQ==
+	bh=nEtBu4ufNIqHz7H5OyivzNQOk4mdskRJZ6za8eJlYLI=;
+	b=ndCaqcfhdslbdmjPmUlbc/4xJBiSpuFY4Vtqc+VcJO8Jl3qvdSUyIlJvFScu4DuQpKxg
+	 nkz7gDiBKPC2x3dypdnTIpaGpdTEw2TeaQYjXKpFL0KYy9SSFFwxCYlL/3ZHLdEq75kSy
+	 C779TFMtjCQ6ebzygohbKvkgYJtEfLAJSZIAClE75APLFeAhi5dJkW5GzOZNVbxog4KXC
+	 YP7OkafYlz/eK79dizG7NOUK1zFkdDGWcQ5kw7N1R5ecnc3AreX8Q36cPMVwrj8v227s1
+	 PJEndqUp/vOroP4UtnrEx6M020zCL2Vk2/izeYfgfIpafe6Cj//w+l833BB3PySsusw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdemZToI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WKDhWV0J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72B8606A336;
-	Wed, 16 Dec 2026 15:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60693606A331;
+	Wed, 16 Dec 2026 15:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdemZToI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ECE71F01568;
-	Wed, 16 Dec 2026 15:23:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WKDhWV0J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BD11F01565;
+	Wed, 16 Dec 2026 15:23:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434636;
-	bh=7RfIVTt69ez5N4Owu9QQWle7daFZ4e4UgS8FiCJ08GQ=;
+	s=korg; t=1797434639;
+	bh=nEtBu4ufNIqHz7H5OyivzNQOk4mdskRJZ6za8eJlYLI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hdemZToImAk+MHGVTMEmE9CmcQ1HPiW43XXVWUCVvLgUZ/tREP4MqTGXSmfCzdlPD
-	 ra/uxkipCYK1tPFJZdLEq1vqQBo+/JL6o8gQuXgIyE2OO2ciqPbfTjqcqvlFYdM3t7
-	 +InvijjmrryYaCmSfzyg089Xrk2ppJVSakd7UF0w=
+	b=WKDhWV0JeciA8lONKsqj6J3JRAgJoBABEZy7J3J0yoxv5W9FxeAF/w00oPW0M8U8Z
+	 AJc7Cqd1Ax85UpWTNEbIHSQ7xL9rea71hJZ58LNn4oxzXOxmiDuxJABmr7UtPJ35jh
+	 DbtHlRkWZEQ0xE6Vbvth36l7XxkDA2W1vlWEhld0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yichong Chen <chenyichong@uniontech.com>,
+	lty <781735889@qq.com>,
 	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 7.3 0408/1124] ext4: cap migration extent length at EXT_INIT_MAX_LEN
-Date: Wed, 16 Dec 2026 15:42:29 +0100
-Message-ID: <20261216145352.607894539@linuxfoundation.org>
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0417/1124] ext4: propagate errors from fast commit create replay
+Date: Wed, 16 Dec 2026 15:42:38 +0100
+Message-ID: <20261216145352.835661917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,46 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: lty <781735889@qq.com>
 
-commit b0a3f2c102e8c718e03be45f831e279ba9f6b112 upstream.
+commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
 
-update_extent_range() keeps merging physically and logically contiguous
-blocks without limiting the accumulated range.  The maximum length of an
-initialized extent is EXT_INIT_MAX_LEN, because the MSB of the 16-bit
-ee_len field is used to mark unwritten extents.
+During fast-commit replay, ext4_fc_replay_create() can fail while
+looking up the parent directory, initializing a new directory, or
+dirtying the replayed inode.  The parent lookup error jumps to the
+cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
+are explicitly converted to zero, and the return value from
+ext4_mark_inode_dirty() is ignored.
 
-finish_range() can therefore store a range longer than EXT_INIT_MAX_LEN
-in ee_len.  A range of 32769 blocks is stored as 0x8001, which
-ext4_ext_is_unwritten() treats as an unwritten extent and
-ext4_ext_get_actual_len() reports as 1 block, so the migrated file
-silently loses its data.
+Consequently, replay can report success and mount the filesystem even
+though the directory creation was not completely replayed.  A failed
+parent lookup, for example, leaves an unconnected directory inode.
 
-Stop merging once the accumulated range reaches EXT_INIT_MAX_LEN, so
-migration creates several valid extents instead.
+Propagate these errors so journal recovery aborts rather than completing
+with inconsistent metadata.
 
-Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Tested with QEMU fast-commit directory replay and injected failures in
+the parent lookup, directory initialization, and inode dirtying paths.
+Before the change, recovery completed and e2fsck reported an unconnected
+directory inode or inconsistent inode metadata.  With the change, JBD2
+reports recovery failure and the mount fails in all three cases.
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: lty <781735889@qq.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260910034000.3155420-1-chenyichong@uniontech.com
+Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/migrate.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ext4/fast_commit.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -70,7 +70,8 @@ static int update_extent_range(handle_t
- 	 */
- 	if (lb->first_pblock &&
- 		(lb->last_pblock+1 == pblock) &&
--		(lb->last_block+1 == lb->curr_block)) {
-+		(lb->last_block+1 == lb->curr_block) &&
-+		(lb->last_block - lb->first_block + 1 < EXT_INIT_MAX_LEN)) {
- 		lb->last_pblock = pblock;
- 		lb->last_block = lb->curr_block;
- 		lb->curr_block++;
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2062,12 +2062,12 @@ static int ext4_fc_replay_create(struct
+ 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
+ 		if (IS_ERR(dir)) {
+ 			ext4_debug("Dir %d not found.", darg.ino);
++			ret = PTR_ERR(dir);
+ 			goto out;
+ 		}
+ 		ret = ext4_init_new_dir(NULL, dir, inode);
+ 		iput(dir);
+ 		if (ret) {
+-			ret = 0;
+ 			goto out;
+ 		}
+ 	}
+@@ -2075,7 +2075,7 @@ static int ext4_fc_replay_create(struct
+ 	if (ret)
+ 		goto out;
+ 	set_nlink(inode, 1);
+-	ext4_mark_inode_dirty(NULL, inode);
++	ret = ext4_mark_inode_dirty(NULL, inode);
+ out:
+ 	iput(inode);
+ 	return ret;
 
 
