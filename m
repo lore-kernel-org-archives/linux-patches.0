@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435474;
-	b=Q1QjC8/xIho+334WWT2ZqpHgSuvpdBxcO8y9vQ4IfgQajrRCky80/aPR3D8USIdrkGUU
-	 XQdxfCwg52XMtx+9WQrIjBJR8Ja3Sfxnkw8xhHBUKw0tGJXL5JvZT9L5tMd3Rzr2DewfU
-	 Li8Zd2vlM4k35xf3BcBj8vklN5tcKYILwDHjnKoNXybr+glXnTES66xOrp8MqqVE71L6m
-	 xyYwNU1Pf08qSLagVbKS0uYg3BcaRIioaZoN8Trf7jpZ7nt2ADMj8L9mpnzUUb2seIhrS
-	 qMTUJHJyOPU6EDF5YjDlo+/KMKpQ1s3ZjhZL80sRrU/EsbULILgmmc0VWKh/L0qBHng==
+	t=1797435478;
+	b=nIDWD5rk6vx1N8wcopPy4cXtjLB8c6psSbsKlpGcBNGoW+/HYqfe603o3pV6NJzT1FlR
+	 pIZRXXhj/gzpifeMTRH+l7wleQu81HbzSehjZ8wYt2TDDW8bBO5lFKpFAIFeN/Y8z7YdJ
+	 YQ3fQNMlDDqYqZWm/wXMMhW/dd84VSEodylUt8DkSuiYaU0eO/Mw++xzA4QHxL3npstPS
+	 0odCjOcj0yFz1kPaA5cf/jNiVyImJjk4KBeSx6rzjx2rNzqZswRCZPn/32gMJYk/2nNwK
+	 49tLZ9KD0+RTmJUkF4AUyFfSJgikpUmVcCvB/XsPghNygV3KlXTqNf37hf+nzTsBTGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nJS3byYGUj+daLk34weLAJCdvf+3YE/5Bu1LCQ/5QyQ=;
-	b=0gc/uI9sj2QQuhsyf4yVqj1yHVxRuMahABOBjh9Hbihe2+agYBI9aMRlvYKXPtxnrXLY
-	 cdx6kwPCVjh6CEazF1MKO6+g5ZcuoHe+MCo7pGU4NvTXn50YJ1vR53TnrX8DmcVctbjyI
-	 IUmxzd+Vv0kfb+ucprzG++JvBjv1nTyYgyRBkNTLA7qL/X2JehKHBnwtqAp5rEcx5WGyA
-	 HPL5L7pni8rO7WIPtoT1peCAjDO0lTWx+K0kRg2060x98jpGLhDz6jclrMCuD6Pj9wPAs
-	 Atja9J7oMOp+Bzc1A1d2N2fwqKPj7AKmHFbl1JguFIDWzxlOWNyevu0x12AFpWHSasQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nWNbWNSJJCAr8RTYEsUCIsDlzqM8bJvHe7ZuLyAFURs=;
+	b=i7bXfiwxb607YPLzCV5K8kUca4YqQ2fkvNqH5tPMjeP9aUc8fNPFxZ1RiUTGZrrNGVC+
+	 LPrM7Igy0R/h5VUtpzRpVzEwi5brpaapgOOf3Qr01zfCP9R6VH1DvdE0JXPru6sJMKJYy
+	 TwteOQpzmCbV7snWEHXYjm4GvgTeLyUPSHdMA82aQ1ZWRC1jy5Tl6dUT4uo+8s764j74O
+	 offqmTS3NtqCOXkYcbYyu3Exs+tZCYKEoF/inRm0uHTEdEEZlSRLQk46A3F4JO7aplUkU
+	 SI8cYq5KjdRIVHvzcXEdsikIKod7Gn4ANkCrIi/BxFs0DKvAHXj6WnP8ndfktjkUY+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDyYcsiC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DhCHD2Zj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 948D5606A31D;
-	Wed, 16 Dec 2026 15:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F6C606A320;
+	Wed, 16 Dec 2026 15:37:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDyYcsiC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744231F01562;
-	Wed, 16 Dec 2026 15:37:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DhCHD2Zj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E551F01562;
+	Wed, 16 Dec 2026 15:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435474;
-	bh=nJS3byYGUj+daLk34weLAJCdvf+3YE/5Bu1LCQ/5QyQ=;
+	s=korg; t=1797435478;
+	bh=nWNbWNSJJCAr8RTYEsUCIsDlzqM8bJvHe7ZuLyAFURs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iDyYcsiCOQ8htMn9R3AaCmww0k9kCwLlnmcXEHJxs3KuT8zTfWPT/0gqPiPuCPJvv
-	 k0HtigTtlYB5te1TU6LhjBnxDgHa/Elawtmau3lpBLVhLtSBMCCQHZgzGt41ybOphf
-	 RZcle2fHWWIx6zxL0puvXBN/ApTimv/WbwGeLtIY=
+	b=DhCHD2ZjoP4pPYc5q155heno7YUjmePFtw2m3uXn0tPgfozqesgfSwFGKEVcgXVNN
+	 ZXMmEu6HcGPE+A+Ob2c9U2LMpzs18gkUgkAoOb+tcBgMd2/Fw38LglX7ENx4Ma+GZ+
+	 OsqNS6j15Gyb8k5ahqTjzQYIyyF+osQ39FW+TLaM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Subject: [PATCH 7.3 0714/1124] usb: musb: Disable the D+ pullup during system suspend
-Date: Wed, 16 Dec 2026 15:47:35 +0100
-Message-ID: <20261216145400.663545051@linuxfoundation.org>
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 0697/1124] xsk: fill in header offsets for TX checksum offload
+Date: Wed, 16 Dec 2026 15:47:18 +0100
+Message-ID: <20261216145400.213333529@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,72 +63,173 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-commit 37f9e28baa834d488095c7676c617dfa509c0bd0 upstream.
+commit 67d7d9d30d976a1f72cdb993e1a19fedbcfc585e upstream.
 
-When musb_suspend() clears DEVCTL, the host sees a disconnect. But VBUS
-is still there, so the controller can start a new session on its own
-and, with SOFTCONN still set, pull D+ up again while its interrupts are
-masked. The host then fails to enumerate the gadget ("unable to
-enumerate USB device") and gives up, and nothing at resume makes it try
-again. On a T113-S3 board the gadget link never survived an s2idle
-cycle.
+An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
+CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
+ip_summed are set.
 
-Clear SOFTCONN once the context is saved; musb_restore_context() puts
-it back on resume. This is what the FIXME asked for, as USB can't wake
-us in time with the interrupts masked. Platforms that power the PHY off
-during suspend, like the AM335x, never showed the problem: D+ drops
-with the PHY.
+However skb->protocol stays 0, the offload never actually reaches
+the hardware and checksum ends up being computed in software:
+1. harmonize_features() strips the checksum features on devices.
+2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
 
-Fixes: 6fc6f4b87cb3 ("usb: musb: Disable interrupts on suspend, enable them on resume")
-Cc: stable@kernel.org
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Link: https://patch.msgid.link/20261008155402.66266-1-tien.nguyenminh@embeddedlinux.blog
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The frame layout comes from user space, and request.csum_start is
+already the offset of the L4 header from the start of the frame. It is
+checked against the L3 header length found in the frame, and the L4
+protocol has to be TCP or UDP with a matching csum_offset, so the
+transport header is known exactly.
+
+Only the L2 length has to be found, by parsing the Ethernet header and,
+when present, the VLAN tag stack. skb_header_pointer() is used for that,
+so it works for frames whose data is not in the linear part of the skb.
+
+skb->protocol is set to the outer ethertype, as the rest of the stack does
+for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+type through vlan_get_protocol(). The mac header is anchored by the
+previous commit ("net: reset the mac header in __dev_direct_xmit()").
+
+A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
+IPv6, whose csum_start does not match the L3 header length, or whose L4
+protocol and csum_offset disagree is left untouched, so
+validate_xmit_skb() keeps deciding between hardware offload and software
+checksum as before.
+
+The patch is based on Maciej suggestion: 1) do not rely on mac header that
+probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
+inspect the accurate location of each field that existing drivers
+possibly use.
+
+[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+
+Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __dev_direct_xmit()"
+Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261201075731.36746-3-kerneljasonxing@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_core.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ net/xdp/xsk.c |   79 +++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 75 insertions(+), 4 deletions(-)
 
---- a/drivers/usb/musb/musb_core.c
-+++ b/drivers/usb/musb/musb_core.c
-@@ -2834,18 +2834,26 @@ static int musb_suspend(struct device *d
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -11,8 +11,14 @@
  
- 	spin_lock_irqsave(&musb->lock, flags);
+ #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
  
-+	musb_save_context(musb);
-+
- 	if (is_peripheral_active(musb)) {
--		/* FIXME force disconnect unless we know USB will wake
--		 * the system up quickly enough to respond ...
-+		/*
-+		 * We can't answer a host with the interrupts off, so disable
-+		 * the D+ pullup. musb_restore_context() puts back the state
-+		 * saved above. Where the PHY is powered off during suspend
-+		 * (AM335x, for one), D+ drops anyway; where it stays powered,
-+		 * as on sunxi, the host would see a device that can't answer.
- 		 */
-+		u8 power = musb_readb(musb->mregs, MUSB_POWER);
-+
-+		musb_writeb(musb->mregs, MUSB_POWER,
-+			    power & ~MUSB_POWER_SOFTCONN);
- 	} else if (is_host_active(musb)) {
- 		/* we know all the children are suspended; sometimes
- 		 * they will even be wakeup-enabled.
- 		 */
- 	}
- 
--	musb_save_context(musb);
--
- 	spin_unlock_irqrestore(&musb->lock, flags);
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/if_xdp.h>
+ #include <linux/init.h>
++#include <linux/ip.h>
++#include <linux/ipv6.h>
++#include <linux/tcp.h>
++#include <linux/udp.h>
+ #include <linux/sched/mm.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+@@ -1008,12 +1014,77 @@ static int xsk_skb_metadata(struct sk_bu
  	return 0;
  }
+ 
+-static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
++static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
+ {
+-	if (unlikely(pool->tx_sw_csum &&
+-		     skb->ip_summed == CHECKSUM_PARTIAL))
++	struct ethhdr eth_buf, *eth;
++	int csum_start, l4_proto;
++	int nhoff = ETH_HLEN;
++	__be16 proto;
++
++	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
++		return 0;
++
++	if (unlikely(pool->tx_sw_csum))
+ 		return skb_checksum_help(skb);
+ 
++	if (unlikely(skb->dev->type != ARPHRD_ETHER))
++		return 0;
++
++	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
++	if (unlikely(!eth))
++		return 0;
++
++	proto = eth->h_proto;
++	if (eth_type_vlan(proto)) {
++		proto = __vlan_get_protocol(skb, proto, &nhoff);
++		if (unlikely(!proto))
++			return 0;
++	}
++
++	csum_start = skb_checksum_start_offset(skb);
++
++	switch (proto) {
++	case htons(ETH_P_IP): {
++		struct iphdr ip_buf, *iph;
++
++		iph = skb_header_pointer(skb, nhoff, sizeof(*iph), &ip_buf);
++		if (!iph || iph->version != 4 || iph->ihl < 5 ||
++		    csum_start != nhoff + iph->ihl * 4)
++			return 0;
++		l4_proto = iph->protocol;
++		break;
++	}
++	case htons(ETH_P_IPV6): {
++		struct ipv6hdr ip6_buf, *ip6h;
++
++		ip6h = skb_header_pointer(skb, nhoff, sizeof(*ip6h), &ip6_buf);
++		if (!ip6h || ip6h->version != 6 ||
++		    csum_start != nhoff + (int)sizeof(*ip6h))
++			return 0;
++		l4_proto = ip6h->nexthdr;
++		break;
++	}
++	default:
++		return 0;
++	}
++
++	switch (l4_proto) {
++	case IPPROTO_TCP:
++		if (skb->csum_offset != offsetof(struct tcphdr, check))
++			return 0;
++		break;
++	case IPPROTO_UDP:
++		if (skb->csum_offset != offsetof(struct udphdr, check))
++			return 0;
++		break;
++	default:
++		return 0;
++	}
++
++	skb->protocol = eth->h_proto;
++	skb_set_network_header(skb, nhoff);
++	skb_set_transport_header(skb, csum_start);
++
+ 	return 0;
+ }
+ 
+@@ -1264,7 +1335,7 @@ static int __xsk_generic_xmit(struct soc
+ 			continue;
+ 		}
+ 
+-		err = xsk_skb_sw_csum(skb, xs->pool);
++		err = xsk_skb_csum(skb, xs->pool);
+ 		if (unlikely(err)) {
+ 			xsk_drop_skb(skb);
+ 			goto out;
 
 
