@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439014;
-	b=gpoP1UI+ScW8YZJvnDyK12cJt3zg8G0Y5h55pcXHr8VAauEB2pu8dnAMVu8nJJOzsWV5
-	 Ew1wuuiuFMFNBHc+Dk8wC70fSsXEu3c4zyBeLmWbq39KbgVhDahy9ga6ooudZRqctSH5w
-	 YVb/CATcINIgmdZ/th0hU7MlS0Y2gebev1Z70jh3A28U53pRzYV9T9YxpeagM/iRuIaVJ
-	 r7k0J+uvqI8EqfFUqsPsn71P+27Pfd5CjdbkRI44tm2nn73NgCykAUFfVc+OQKWxTIC4F
-	 XJZiEFsJVlA/PpNEv36ziW/8SQOdyZQi25xn3aJMZm6RNqPCe09/HR8XP5/URZg1iyw==
+	t=1797439017;
+	b=GApXfmGGwgxJuFV7WVbDhfCC21kXd3shwgYdxzrNyCv1aoCBKsBr5XeOepc9gvmXMoUE
+	 lEwROugw7QNalFZS8HTVubTaLU2I5lQK9XAgStCSZDtXCeLaKgnnfMglKF/Tka3OU11rx
+	 HbPZ3bpEDkiPRtmHCJ0/8U8GveF/xmnLMVWiEZ4b5mdfZVx+AJPD0sKfWSXYKoCMq7oXf
+	 aOj+8WaPYBIci4IwFas0mclVB3m1DiErzdgPSAkIWCna1z1ImXZFnlgqPSiZzThXxgkkM
+	 QE7vfsmsp2tVSVMbcL9CBEFddZ0aoLrQsQEBohLi00mYLHPB5s15e8NorqRuA9wODoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iqtM3mCnOlQf1jlYyBipkoaOx818ODKONePNbiYfWGI=;
-	b=tZXK6gyfyO++HjhWTd694u+qkcBFlkHAcJZK4xDbypW7Gk+Oaq2IdoS+etcAekUK+DBq
-	 TC0wbmqIzX4zSUZfpVtGZQv+HbeoZj3CrcA5Eo473aycZlNCYhaDue+rqo/+LUHb0AeZG
-	 95WnNVCrTJoAC/6N8TfDUcaZ2Osll5mSx/L9RFO+SDQo/FQAiRXISbLRbuRveB+IH/gAL
-	 f+nQhd0RKIzu5WhC+u/meWvnHw0BlciMHViKpgBouzG/zpFcFVbo83lJrM1qjRB8Xpyr5
-	 izdwAhyvBtGb+ccacykkBWS8941xNyNmMUnB7lc3Hq4zfkUJKSQLwVIKxmhORkTJ9Fw==
+	bh=v8YMipy6PmeoPGzVIW9ABkz9F3K7q5pSjntJMMFQAQA=;
+	b=ENEjoffx0AS1t2C5GtYKB1PCBO7ctNjeKygmq5qHOcDZZJlCgb6TD2kgcsoAuj5orva6
+	 elSTbfMsKfQ0ROxxEQSSXDgkjxWtw080hSJliAu5OPhRWihi6fSDqO9QEJ4XKLu6p5rvL
+	 8PpDCSvV3BmLiqLW4HeKZl6f5sWUbl62NJNRmEgTTWXWrRxOfCmreO5eZYFitd82D2h7D
+	 c2u1DGF+j8TALR10oC4rktFP3S84/gXOkV8XDXtTlVZ8jumzwCkwz8R6CcRR0M8p65KJG
+	 MiZiLA/IdSXSBj/V8madE6gH/bLQt2k2l4DZpS2V6AZl8ngNB5Vo0XPcq5CB0px7kUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5CMLPWY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WvR+3QLH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1813E606A329;
-	Wed, 16 Dec 2026 16:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B6C606A31D;
+	Wed, 16 Dec 2026 16:36:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I5CMLPWY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9EA1F00936;
-	Wed, 16 Dec 2026 16:36:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WvR+3QLH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E231F01568;
+	Wed, 16 Dec 2026 16:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439014;
-	bh=iqtM3mCnOlQf1jlYyBipkoaOx818ODKONePNbiYfWGI=;
+	s=korg; t=1797439016;
+	bh=v8YMipy6PmeoPGzVIW9ABkz9F3K7q5pSjntJMMFQAQA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I5CMLPWYZkmVUijswLpwd6/5wh8TpBRq0uUhvSLgK7zY65Nb3zE9SHhQqtexXm5I0
-	 k3vVrpd867qZaEYcn2pDqIRTU3jNc8zKwybDZvzuQoFHhe2ObnY0XtCVwTJfFvgk3q
-	 kNXcjQLfZFlVj7QouJYG6ASXZPSu3kBvng7VoNIc=
+	b=WvR+3QLHwPcdmrzh809KF2fmQckwikymjscQ3zvyDvNU9zxG0NICfOXDnDhQeWG72
+	 LCJV+2I8OcLBKQoS+Ev0WW7HmG0zPWAZz/4kPb4PaycFX4/6knODIqLaiu8OWRyaVN
+	 KxJf+hMX12QExedPqOXLfbYXVYOLCK8L0k3dOykw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhigang Luo <zhigang.luo@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Prike Liang <Prike.Liang@amd.com>,
+	=?UTF-8?q?Jakub=20Oko=C5=84ski?= <jakub@okonski.org>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 546/986] drm/amdgpu: align the sysvm GART start to 8GB
-Date: Wed, 16 Dec 2026 15:46:45 +0100
-Message-ID: <20261216145342.038880232@linuxfoundation.org>
+Subject: [PATCH 6.18 547/986] drm/amdgpu: allow dispatch tunneling on GFX12
+Date: Wed, 16 Dec 2026 15:46:46 +0100
+Message-ID: <20261216145342.061392890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,81 +69,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhigang Luo <Zhigang.Luo@amd.com>
+From: Alex Deucher <alexander.deucher@amd.com>
 
-commit 210a6405c336075a9eb8d22b6db7a3db0a90e156 upstream.
+commit 12ea70c744ec2a415dc1201ddfc2f92f34ba8905 upstream.
 
-PDB0 block size 12 covers one 8GB entry. A GART start aligned only to
-4GB can land in the middle of that entry. Align the sysvm GART start
-to 8GB, and use SZ_4G and SZ_8G in place of the local size constants.
+Was implemented for older gfx generations, but got missed
+on gfx12.
 
-Fixes: 2f405eb45c55 ("drm/amdgpu: enable pdb0 for hibernation on SRIOV")
-Signed-off-by: Zhigang Luo <zhigang.luo@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Prike Liang <Prike.Liang@amd.com>
+Suggested-by: Jakub Okoński <jakub@okonski.org>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2cc1f3d70a84d0aff789f4c53866ec8576f752b1)
+(cherry picked from commit 97415bca345d1eff5c683ed4fcbefb0bb8355d17)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c |   13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-@@ -25,6 +25,7 @@
-  */
- 
- #include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/sizes.h>
- #ifdef CONFIG_X86
- #include <asm/hypervisor.h>
- #endif
-@@ -38,8 +39,6 @@
- #include <drm/drm_drv.h>
- #include <drm/ttm/ttm_tt.h>
- 
--static const u64 four_gb = 0x100000000ULL;
--
- bool amdgpu_gmc_is_pdb0_enabled(struct amdgpu_device *adev)
- {
- 	return adev->gmc.xgmi.connected_to_cpu || amdgpu_virt_xgmi_migrate_enabled(adev);
-@@ -258,8 +257,8 @@ void amdgpu_gmc_sysvm_location(struct am
- 	u64 hive_vram_end = mc->xgmi.node_segment_size * mc->xgmi.num_physical_nodes - 1;
- 	mc->vram_start = mc->xgmi.node_segment_size * mc->xgmi.physical_node_id;
- 	mc->vram_end = mc->vram_start + mc->xgmi.node_segment_size - 1;
--	/* node_segment_size may not 4GB aligned on SRIOV, align up is needed. */
--	mc->gart_start = ALIGN(hive_vram_end + 1, four_gb);
-+	/* Round up to a PDB0 entry so GART starts on the page-table PDE. */
-+	mc->gart_start = ALIGN(hive_vram_end + 1, SZ_8G);
- 	mc->gart_end = mc->gart_start + mc->gart_size - 1;
- 	if (amdgpu_virt_xgmi_migrate_enabled(adev)) {
- 		/* set mc->vram_start to 0 to switch the returned GPU address of
-@@ -301,7 +300,7 @@ void amdgpu_gmc_gart_location(struct amd
- 	 * the GART base on a 4GB boundary as well.
- 	 */
- 	size_bf = mc->fb_start;
--	size_af = max_mc_address + 1 - ALIGN(mc->fb_end + 1, four_gb);
-+	size_af = max_mc_address + 1 - ALIGN(mc->fb_end + 1, SZ_4G);
- 
- 	if (mc->gart_size > max(size_bf, size_af)) {
- 		dev_warn(adev->dev, "limiting GART\n");
-@@ -316,7 +315,7 @@ void amdgpu_gmc_gart_location(struct amd
- 		if (size_bf >= mc->gart_size)
- 			mc->gart_start = 0;
- 		else
--			mc->gart_start = ALIGN(mc->fb_end, four_gb);
-+			mc->gart_start = ALIGN(mc->fb_end, SZ_4G);
- 		break;
- 	case AMDGPU_GART_PLACEMENT_BEST_FIT:
- 	default:
-@@ -328,7 +327,7 @@ void amdgpu_gmc_gart_location(struct amd
- 		break;
- 	}
- 
--	mc->gart_start &= ~(four_gb - 1);
-+	mc->gart_start &= ~(SZ_4G - 1);
- 	mc->gart_end = mc->gart_start + mc->gart_size - 1;
- 	dev_info(adev->dev, "GART: %lluM 0x%016llX - 0x%016llX\n",
- 			mc->gart_size >> 20, mc->gart_start, mc->gart_end);
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c
+@@ -3183,7 +3183,8 @@ static int gfx_v12_0_compute_mqd_init(st
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, RPTR_BLOCK_SIZE,
+ 			    (order_base_2(AMDGPU_GPU_PAGE_SIZE / 4) - 1));
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, UNORD_DISPATCH, 1);
+-	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, TUNNEL_DISPATCH, 0);
++	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, TUNNEL_DISPATCH,
++			    prop->allow_tunneling);
+ 	if (prop->kernel_queue) {
+ 		tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, PRIV_STATE, 1);
+ 		tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, KMD_QUEUE, 1);
 
 
