@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442146;
-	b=yEo/uZMks5NdD/BF/sE8qxA/AC5GDobC40wy2xuJ2IcywJOuHmN9ZOUfWFJBhBvy6CrY
-	 sIY9LSgwmuEPMwxkcZSL0Ho2/oNyQMSSKjBCEqMP/C1JwyAsdyMoRmy2QXXoeCXcKFQe/
-	 5cyj9bErvPSdX9PTNiNSdTHy0WgOqLCJvsIRM2rkp07/mKydA8w44LKGHUbf6XYeU405/
-	 HM1mwBoqq+6Np8o5h2ylqUZEv+6u0CiqD8FQHaX2yGPuO5fQrZbyiFo447bn2jClWFVv5
-	 UwU8gG2lOecdZ1ncV5LSaJS3DezuVdaz3tWd3c2ihHHNxhDIsKGew6lU8yLR7UhmdLQ==
+	t=1797442149;
+	b=y7AH7KJ7mpHx8DNVo0AkEXFSjRsrUYjDVcJ9Yp5i08LQTNDGY4lv94Q4nEL9pjHF7B1S
+	 dHaTauVkvcNIPIYgUorIB7reI86ZJXlNHQ+tS+6F9UVtWihYSlRcXBswsCE8ZoKBlePCh
+	 cck84g/VTe2r3Kmy3alsLuo6uVf8o/7RcCYfQoxh+DGw8XYnSOC84tWLDhr98zzrtW5Kf
+	 ayIYMbdTivHFJya4xmwhgjnzkraEi5vgmtdhXgdjeurwkHejxs51cH94aou+ZJUIkWr5A
+	 d46IPtTFZnm6NZlY5RQlx94mXyBhjZ1C7K0N8170AW5kxfXo4X83BKe5bzCiczsrWCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442149;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2lF0JxEN4z5QqZ7fEvlWTQg7MlfnnjOl8MSpCexLIpI=;
-	b=B4e5naIxnGBX2K+lhFGYHWrnS/dTvYxYZjAsA2NYFyFvFBDLtVr6yGUPIcLVz0A/IWCO
-	 lGGpfCd31YyoliBAKrx9TkTHk4ONjW10EOBLkJsZDcMRqeozSAB7X99IKpIxOVpG0YKIT
-	 gRNuUWwWS5ffUstT0SjyADQnLcf6WKQkAgpP0FqjZsUyH1e4s7NA5a1QuwjFOtTiDKKQE
-	 w/5BZdKe0Efw46ADlT3LKareWXsTR5xZtOy6lN8dW9IycX/CqZTbTt7d2WLqceeEDcSgN
-	 2nF1g6Hg52zcdN9/jfya/GO5XMeEwlYdSUd6AaK8kYM3vSV6qVAGGpvGBk7minlB39A==
+	bh=78yaBYUw7OIfNX1EDXSpWHYmXe7Jw098CYUaYHc+hUs=;
+	b=VrdlxFuOiNWkH9q01yel0GX4FxYfLck25I443nACz7iRzyPnJlqeQf/mrmM6fJPD7/D6
+	 d0mWV2UPWjD/FLDQj1OH13Z+9IT5vg9Bhjrve/uD3CD1W76e6rXpzWuG4xLkL1u3SVvd9
+	 dGEfWPct2DPifPV85E21cboST70UHmeNulb1W63ZeuNyfz/TUGxtCiELxnbkj/xDRh2Rw
+	 zeQqkvzr2jPxoCfV1ME7fgclj1w4R78H85IAYsmXE5Gs93+FQYi0FHaWsMd+psOKPQRvW
+	 pa9vVDY6Pic9B1p0xE10O+f1ItzfK5pO+D6w5p6MnEgKy0c3v9hARLLTgKVNYATtnEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sBjdYYKw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GbvBwadJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63952606A31D;
-	Wed, 16 Dec 2026 17:29:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226F6606A31D;
+	Wed, 16 Dec 2026 17:29:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sBjdYYKw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85C01F00936;
-	Wed, 16 Dec 2026 17:29:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GbvBwadJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77ABF1F00936;
+	Wed, 16 Dec 2026 17:29:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442146;
-	bh=2lF0JxEN4z5QqZ7fEvlWTQg7MlfnnjOl8MSpCexLIpI=;
+	s=korg; t=1797442149;
+	bh=78yaBYUw7OIfNX1EDXSpWHYmXe7Jw098CYUaYHc+hUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sBjdYYKwpK7dLcpcBTMW0CbzkdXAe6U2nrwBCZyMXfsvN+WBOOk11006f8H+kBWdV
-	 A1xrUmX5aMF8AoHiMRhtCVKGCJQvDRUsa46NZC7zqdxoiANdZ/L5u8Espr9t6ebqrs
-	 sTREIIdDSF+jVj231cMZRgLJqyA8ElphCvBLBESU=
+	b=GbvBwadJ19n7Hgojn82KupiuZjTnJH595wxUF5GGE2sPgvABYfdFLPSo+8F5ACVxy
+	 oJJE0E0alfMs8M061ubG5oiFnzVM1D6mDFF1VYZybmIqvQm+9OIPWTyLTQbUu7yeOZ
+	 /Eb528GRzC9pSiBftjInBzgskNmhqXUKsjkvRuWE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arthur Husband <artmoty@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 628/747] Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"
-Date: Wed, 16 Dec 2026 15:51:38 +0100
-Message-ID: <20261216145322.465006605@linuxfoundation.org>
+	Xiaolei Wang <wangxiaolei01@kaihong.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.12 671/747] mmc: core: use GFP_NOIO for SD cache flush buffers
+Date: Wed, 16 Dec 2026 15:52:21 +0100
+Message-ID: <20261216145323.475772245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,73 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
 
-[ Upstream commit 6b28e0e7a07353544de517c2c06357260637a6df ]
+commit c6e5942759482e446b67f3ee4fd20e9e271d0d31 upstream.
 
-This reverts commit 105c42566a550e2d05fc14f763216a8765ee5d0e.
+sd_flush_cache() is called from mmc_blk_mq_issue_rq()'s REQ_OP_FLUSH
+branch, which runs in the block layer dispatch path with the queue usage
+counter held.  Both it and sd_write_ext_reg(), which it calls, allocate
+a 512-byte buffer with GFP_KERNEL.  Under memory pressure that
+allocation enters filesystem reclaim, and reclaim may submit I/O back to
+the same request queue, closing a cycle against queue freeze:
 
-The 32-bit quirk was incorrectly applied to JMicron JMicron JMB582/JMB585,
-but it turns out that the root cause was actually a problem with BIOS
-configuration of PCIe root ports, enabling a features that causes problems
-with 64-bit DMA.
+      CPU0                              CPU1
+      ----                              ----
+  lock(&q->q_usage_counter(io));
+                              lock(fs_reclaim);
+                              lock(&q->q_usage_counter(io));
+  lock(&q->elevator_lock);
 
-This problem has now been fixed in commit 4fde44822512 ("x86/PCI: Disable
-enhanced atomics on AMD NBIO 7.7 and 7.11").
+lockdep reports it on an arm64 Raspberry Pi 5 that boots from an SD
+card, with the flush dispatched by blk_mq_requeue_work and the elevator
+switch in another thread:
 
-Since the real root cause has now been fixed, we can revert this incorrect
-quirk.
+  -> #2 (fs_reclaim):
+       fs_reclaim_acquire <- __kmalloc_cache_noprof <- sd_flush_cache
+       <- mmc_blk_mq_issue_rq <- mmc_mq_queue_rq
+       <- blk_mq_dispatch_rq_list
 
-Cc: Arthur Husband <artmoty@gmail.com>
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Link: https://lore.kernel.org/r/20260908190600.226485-3-mario.limonciello@amd.com
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+blk_alloc_queue() declares this ordering explicitly and teaches lockdep
+about it:
+
+  /* Teach lockdep about lock ordering (reclaim WRT queue freeze lock). */
+  fs_reclaim_acquire(GFP_KERNEL);
+  rwsem_acquire_read(&q->io_lockdep_map, 0, 0, _RET_IP_);
+  rwsem_release(&q->io_lockdep_map, _RET_IP_);
+  fs_reclaim_release(GFP_KERNEL);
+
+Taking q_usage_counter(io) and then entering reclaim is the reverse of
+that contract.  GFP_NOIO drops __GFP_FS and __GFP_IO, so neither the
+lockdep dependency nor the writeback that could resubmit to this queue
+can happen any more.
+
+sd_write_ext_reg() is also called from sd_enable_cache() (probe) and
+sd_poweroff_notify() (suspend).  NOIO costs nothing on those paths: the
+allocation is order-0 and 512 bytes, and reclaim without writeback is
+still available.  Keeping a single gfp flavour in the helper makes its
+semantics independent of the caller.
+
+Fixes: 130206a615a9 ("mmc: core: Add support for cache ctrl for SD cards")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ata/ahci.c | 14 --------------
- 1 file changed, 14 deletions(-)
+ drivers/mmc/core/sd.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ata/ahci.c b/drivers/ata/ahci.c
-index bd543a5ee8c49..85a6c57d79fdb 100644
---- a/drivers/ata/ahci.c
-+++ b/drivers/ata/ahci.c
-@@ -68,7 +68,6 @@ enum board_ids {
- 	/* board IDs for specific chipsets in alphabetical order */
- 	board_ahci_al,
- 	board_ahci_avn,
--	board_ahci_jmb585,
- 	board_ahci_mcp65,
- 	board_ahci_mcp77,
- 	board_ahci_mcp89,
-@@ -213,15 +212,6 @@ static const struct ata_port_info ahci_port_info[] = {
- 		.udma_mask	= ATA_UDMA6,
- 		.port_ops	= &ahci_avn_ops,
- 	},
--	/* JMicron JMB582/585: 64-bit DMA is broken, force 32-bit */
--	[board_ahci_jmb585] = {
--		AHCI_HFLAGS	(AHCI_HFLAG_IGN_IRQ_IF_ERR |
--				 AHCI_HFLAG_32BIT_ONLY),
--		.flags		= AHCI_FLAG_COMMON,
--		.pio_mask	= ATA_PIO4,
--		.udma_mask	= ATA_UDMA6,
--		.port_ops	= &ahci_ops,
--	},
- 	[board_ahci_mcp65] = {
- 		AHCI_HFLAGS	(AHCI_HFLAG_NO_FPDMA_AA | AHCI_HFLAG_NO_PMP |
- 				 AHCI_HFLAG_YES_NCQ),
-@@ -449,10 +439,6 @@ static const struct pci_device_id ahci_pci_tbl[] = {
- 	/* Elkhart Lake IDs 0x4b60 & 0x4b62 https://sata-io.org/product/8803 not tested yet */
- 	{ PCI_VDEVICE(INTEL, 0x4b63), board_ahci_pcs_quirk }, /* Elkhart Lake AHCI */
+--- a/drivers/mmc/core/sd.c
++++ b/drivers/mmc/core/sd.c
+@@ -1037,7 +1037,7 @@ static int sd_write_ext_reg(struct mmc_c
+ 	struct scatterlist sg;
+ 	u8 *reg_buf;
  
--	/* JMicron JMB582/585: force 32-bit DMA (broken 64-bit implementation) */
--	{ PCI_VDEVICE(JMICRON, 0x0582), board_ahci_jmb585 },
--	{ PCI_VDEVICE(JMICRON, 0x0585), board_ahci_jmb585 },
--
- 	/* JMicron 360/1/3/5/6, match class to avoid IDE function */
- 	{ PCI_VENDOR_ID_JMICRON, PCI_ANY_ID, PCI_ANY_ID, PCI_ANY_ID,
- 	  PCI_CLASS_STORAGE_SATA_AHCI, 0xffffff, board_ahci_ign_iferr },
--- 
-2.53.0
-
+-	reg_buf = kzalloc(512, GFP_KERNEL);
++	reg_buf = kzalloc(512, GFP_NOIO);
+ 	if (!reg_buf)
+ 		return -ENOMEM;
+ 
+@@ -1331,7 +1331,7 @@ static int sd_flush_cache(struct mmc_hos
+ 	if (!sd_cache_enabled(host))
+ 		return 0;
+ 
+-	reg_buf = kzalloc(512, GFP_KERNEL);
++	reg_buf = kzalloc(512, GFP_NOIO);
+ 	if (!reg_buf)
+ 		return -ENOMEM;
+ 
 
 
