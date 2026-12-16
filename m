@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435546;
-	b=tpvTgpCEzi1b1jKyPJ8xk0gCkQuYXUyireyTbrkJl3XrnXJkM/SFLzsJuGqPZzEyllt4
-	 j04m0pqzGhGsC3SGMbAc+pheBjcZBicCwD9QvoinlE1lT4xx47CMHSL9M4oSgwXTaS35k
-	 GvzVBQpY2xsSmwa3UqAqy9a3oAckc5f1sbUnEphAZO91wlPVzvqjuZgEqoSxvq4x7gxeo
-	 wxJUci5OWDkzDnIl/H8ISkcjbV0Me5tN1jgNjFcAvD43VmjpYn5uqpeeRFZQkRZKd30hI
-	 VHON+vYjpCIrvOVIHYHu5VfZfkfT+oCLCKG3moSJdgDdWBYFyNhJMNkEo/eP/EJGkUg==
+	t=1797435549;
+	b=gCruKlzQcagYJO6/m6VEFF17GlS7fonVwMXxjo4oSWdvk7odwbVt2+rEh3VOrNi9Q55f
+	 vumocVe7PTilaNrGrUv8GLLeyRAv1KLpUoSRD2ORVultoRodw5fS4bh6UzT1UUJYFMHrb
+	 ukQKfx+03wPoeiqwZszoABTqnKtdCtIE2EpHYWKEebxt5icgyBNnGonOlCnYppmKB2gNk
+	 PLwJnWJ68MAHDiWaWktEajMC0/y/pf4a904MB9TNQyBWqTPxVfsHwuhVZy42vUV1nfwmj
+	 vHYJLXiBAYlQvKLogt/OZQk5qCUBlkgQvVcfDAuAI5gG6Cnmn9/OeJpscXIMbmEf9SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XBHj0XPdG1iiVFiNgcvllXseS4EjW4LLXwJSvAi+Lhw=;
-	b=WwzPDhiS/kvHayQKbOW8GJVww+tVv3cEN7aCcuEOEWXVBijITSHOX5UJzLia7ARWLhLX
-	 56iQLzmDpQGlOerQwO3xPhrlxVZS+UBLKY9iurReN8I0q4yrnkMBzR4uRAJ3nFxzr3m7L
-	 uN2UzRMtVJdfTKxxLUrbNjk6pMOvMo8MeRTnt4XVZ2giIULOGbzlfuuahwyL5xKepeHsa
-	 CYVWTB/4l6IzFfBA47lVuYUaefSMZ8iSrMbW0slX5CKGX8p1WBox1XotpbqngK+x0rA1u
-	 jrFdzOlXdoqYi80ypez3II2mB1tYhCklRBMEaR/5oNNrm+1IHxePwwh9v4qqW2Gqf8g==
+	bh=/Try3d+ZmviNaE0e4Gzhec1izgMPryG4g+AI5SEp58I=;
+	b=wIdfh4+UHjv0EKZDDtDbHx31QDJEDOpYjZO4NBAE4SDLRyR6ZXvlXOul2zcS56SsgdZZ
+	 D3JNE5DjxPiwZDV4BjNfLPhVCm9T2E56GvzB5MrALcSQsPBU+FrutffTydtphnNxkcF7P
+	 BN2fc/F1AOL2tr7uHpBk1hxJfAzurxjlIUV+AA3pcKO9mXumec49WUrLRbG7LsVqqVNhd
+	 v7sZjnQf6Esc6jC0LcKETABtQCRdQhCt4J8XpOUvEmGsx4VlHN4YrRoI0hWyQQ32MJDuZ
+	 IoKB+uVEE05bIDpxgyxVy71LNMc3gzLUhhqi3OeH8Dfwt7CkL1JqmHYVb84MCtQiCoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V1B+H000;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rGjRpvGN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D9A606A31D;
-	Wed, 16 Dec 2026 15:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F48606A31D;
+	Wed, 16 Dec 2026 15:39:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V1B+H000
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48DBF1F00936;
-	Wed, 16 Dec 2026 15:39:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rGjRpvGN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE101F00936;
+	Wed, 16 Dec 2026 15:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435545;
-	bh=XBHj0XPdG1iiVFiNgcvllXseS4EjW4LLXwJSvAi+Lhw=;
+	s=korg; t=1797435548;
+	bh=/Try3d+ZmviNaE0e4Gzhec1izgMPryG4g+AI5SEp58I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V1B+H0002NHzOhO+DIJpZnID7gOx1kveZkJmNhb20mS2cBojfREmqQPdfjcozDjMR
-	 mKG4pSnFg27Gwv5vA4D643EFX+8OC11w/tIyIv7Fo/HW7I94kDM9dPmIJ6QdR7UdH9
-	 7OuLwbCp9hpw2YHr2UJOJNX0bJIOqO0qHd+HtIxQ=
+	b=rGjRpvGNidMN8clYj/CG2raZERXUTb2/74qrdprVHMa3BDoQ+zKffZOV2IWgbSZJY
+	 Xv0aYJwv3YnjptvGXtHjkT1xePxhrGbmnGf70wfksLV0qixpyF+CpxrlV4YOtjeL/R
+	 Nkn4+y12xItlDc/zE4Dy46NAYWoMGP660GPblSRY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jerome Mohm <jrmmhm.kernel@eldare.de>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0700/1124] vsock/bpf: do not count psock->ingress_skb as data to read
-Date: Wed, 16 Dec 2026 15:47:21 +0100
-Message-ID: <20261216145400.293643373@linuxfoundation.org>
+	Haowen Tu <tuhaowen@uniontech.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 7.3 0701/1124] USB: serial: f81232: drain work on failed open
+Date: Wed, 16 Dec 2026 15:47:22 +0100
+Message-ID: <20261216145400.318413393@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,64 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+From: Haowen Tu <tuhaowen@uniontech.com>
 
-commit 68ece668d3d2b886f7bd7a81e1775661b9e27f4c upstream.
+commit d091d9a05f78af9332785f1767467a0a88d24233 upstream.
 
-A blocking recv() on a vsock socket in a sockmap can keep sleeping
-after its data has become readable, until its timeout or a signal.
+The interrupt URB is submitted before usb_serial_generic_open() starts
+the bulk read URBs. A modem-status notification can therefore queue
+interrupt_work before a bulk read submission fails. A bulk read that
+completes before a later submission fails can also queue lsr_work.
 
-vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-__vsock_recvmsg(), which waits for transport data and never looks at
-ingress_msg, where a verdict program puts the data. This happens when
-the socket is the target of an egress redirect and its peer does not
-read: the socket's own data queues behind the redirected skbs.
+The error path kills the interrupt URB but does not drain either work
+item. The tty port is not initialized after a failed open, so the close
+callback, which normally flushes this work, is not called. If the device
+is then disconnected, the work can outlive the port private data it uses.
 
-Do not count ingress_skb (tcp_bpf does not either), so the reader
-stays in vsock_msg_wait_data() until the backlog has moved the data to
-ingress_msg. Before the prerequisite named in the stable tag that wait
-held the socket lock, so this must not be backported without it.
+Flush both work items after killing the interrupt URB. The generic open
+error path has already killed any submitted bulk read URBs, so neither
+source can queue more work at this point.
 
-One behaviour change, read in the code and not run: a stream read of
-at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-waits for data, as it already does when ingress_skb is empty.
-
-Found by the netdev Sashiko review of an earlier patch to this file.
-A way to trigger it, an egress redirect to a socket whose peer does
-not read, was found with the help of Anthropic's Claude. Reproduced on
-an unmodified kernel in a VM over vsock loopback, with stream and
-seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-with its data queued. With the fix it gets the data. The vsock
-vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-and sockmap_redir tests pass but do not reach this case. I did not run
-this case over the virtio transport and did not test a tree without
-that prerequisite.
-
-Fixes: 634f1a7110b4 ("vsock: support sockmap")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Link: https://patch.msgid.link/20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 87fe5adcd8de ("USB: f81232: implement read IIR/MSR with endpoint")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+Cc: stable@vger.kernel.org	# 4.1
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/vmw_vsock/vsock_bpf.c |    1 -
- 1 file changed, 1 deletion(-)
+ drivers/usb/serial/f81232.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/vmw_vsock/vsock_bpf.c
-+++ b/net/vmw_vsock/vsock_bpf.c
-@@ -14,7 +14,6 @@
+--- a/drivers/usb/serial/f81232.c
++++ b/drivers/usb/serial/f81232.c
+@@ -695,6 +695,7 @@ static int f81232_tiocmset(struct tty_st
  
- #define vsock_sk_has_data(__sk, __psock)				\
- 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
--			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
- 			!list_empty(&(__psock)->ingress_msg);		\
- 		})
+ static int f81232_open(struct tty_struct *tty, struct usb_serial_port *port)
+ {
++	struct f81232_private *priv = usb_get_serial_port_data(port);
+ 	int result;
+ 
+ 	result = f81232_port_enable(port);
+@@ -715,6 +716,8 @@ static int f81232_open(struct tty_struct
+ 	result = usb_serial_generic_open(tty, port);
+ 	if (result) {
+ 		usb_kill_urb(port->interrupt_in_urb);
++		flush_work(&priv->interrupt_work);
++		flush_work(&priv->lsr_work);
+ 		return result;
+ 	}
  
 
 
