@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444859;
-	b=O9GFx67TyBF3xFEAizkXhgBSkyzGuZ4AXpC0dzoBgIopRla49OTYJwcjxsFtIiFy10Sc
-	 4KbHup5+ro0Bjoq65/JERee+mXzb/UQCeeduu0rmzjlPIuj9MBmy62y4XTg71okvELtcg
-	 TKniy6xykKEK4Cam0n5gbHnZxYd9UMOVht2hmcO3OgVpzn86hKfdaAXKbMnszrGmWERZa
-	 V7bMoyjSEiSnsSH9dAv3WoRSug0peWjeHsACLFqdguFOL9xZWDpMujnaVx6qLZzbQw/ul
-	 n5UbBcKx1Fa9epnjW31SxcIQypDVcA2Mek1M0csE4mc4Gfc4RCDsK7W0wB1xEP67g3Q==
+	t=1797444862;
+	b=1o2s4ObClldN2TyS1KPZs07Dslz8hM27C/loaXcYKRIH5oJsA+lB/2/cTwuaZsjwR7uh
+	 LfUB2aPuHjEJtHsdIg8o1cZ0cWd9/dkzh8aDpigBmG+OQ/8OdQhuz23v6Ws6jf+t16Enm
+	 h0ezTFyNWsG5og4hYxz8DXzcgsQIWYohV1rQ/79hIumGB7qFw4WsA8DNV4gQBgO5vkiw/
+	 A1xL95WJblmV7wXrKmB6FPgkgIVhw6dVxw/BKIdyAtWVWTMBdTK2ktnXNSD8MGSsStKxn
+	 Y/fJJW996agGO0Qiy07ARFB5HA7r8eIWV72KtGS7m2YcptFKztinPrMzscfNU4cycCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444862;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UldXios0yYqHnQFXYn+9enC5ugdSe9K3S3nZkmEiHB0=;
-	b=nKnuPjKJ1YU5ZDYYvKtodPGNqbG0GAaPXSzn8u95EmopMQpPrMGjtsdMCyZckmv1R7xj
-	 2PK123AxYHuxHcP9x56US+QLLhLlKfm+LpehK5NMPZvSeXESlFfUjQzkQXQiRmWzSgxNS
-	 YEfaaVvHJDPBAMziONg2mczoyiVwNbPpXqHpg0B8oHkaK5TBru/CqipwnpGBG1ebEa6+r
-	 JTtxDIJDcW4yp3B5338bpVxHAv2//MjKK4j/eTUpwN12GGUqjxkYq5F+A726jnfPueiKr
-	 q6zJztVPyoCrvezPbWH1MBs/j6t/fmHTKXaBuB/ZnFvyTnNBTCBy4sndsHaCdmI1HRQ==
+	bh=4pl+/Lr5W+iVDENbYLyVoBLEk1v86GZCn9VN4wmfXpY=;
+	b=GRGjEURO9XjJP/9CZCGA0Cu83cL1VgUzKDFm+CsJnux2XRdKSTY0/ky3InCOfQL6RnJs
+	 k+XYosxU+B8PjmmDZGed3c9lCHJO0dQ18RwXQQCCZAXsux2cMjLDNH4LHflky+0AiXph4
+	 mZvqKL/VD75+pCr+UX2i0mqADRtQJZWP3gmSpLPbpNrPax5/jb41boYBGI9I9L8KbxunJ
+	 BTt2NlV3OK6ihHHIgFOXiqZ5hqvz+6KmUFWY3nxXglY/MVInNArUVEfh1BVqYmQFyt7zH
+	 201i+b+e6QM0st6a07dobGnCpxZdj/IY8j8yYWuw7J70vPGmel81rlh7k/R1P4YQyHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEG5m3Pz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nvIzKC+F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E308606A327;
-	Wed, 16 Dec 2026 18:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1906F606A33B;
+	Wed, 16 Dec 2026 18:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEG5m3Pz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41731F00936;
-	Wed, 16 Dec 2026 18:14:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nvIzKC+F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C8461F01569;
+	Wed, 16 Dec 2026 18:14:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444859;
-	bh=UldXios0yYqHnQFXYn+9enC5ugdSe9K3S3nZkmEiHB0=;
+	s=korg; t=1797444862;
+	bh=4pl+/Lr5W+iVDENbYLyVoBLEk1v86GZCn9VN4wmfXpY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vEG5m3PzW/x5Kb3MBw8mKPMMXffAce01RVPU01d3Ncwbx0cC38ixG/t7wtZL28b67
-	 E4ExXvzZnnFlvJHEnNw6iJtFoyhee1gbUGwH5l+lXXcBO+xUpnNURMr88amdUZg9Ml
-	 Q8+htuczSzmYbZw71CiOSfD0x0EgWuL9XhSEsA1k=
+	b=nvIzKC+Fge03ZX/5bgYFpFTz/X6YftfXad1yuwYlKNxt0fGjdSNRMDimhX9VUPOfX
+	 Cx8TIsBYTIvxK71sHqsOGf+DquFtd2lEa/nogEibi6sgscFfol17bImsdv2tuuW4pO
+	 t86PpUgrVPBmsDDjMqSrMlkaPwCVgQaZxB+lzRhg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lty <781735889@qq.com>,
+	syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com,
+	Deepanshu Kartikey <kartikey406@gmail.com>,
 	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.1 257/540] ext4: propagate errors from fast commit create replay
-Date: Wed, 16 Dec 2026 15:48:34 +0100
-Message-ID: <20261216145253.320111331@linuxfoundation.org>
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 258/540] ext4: add bounds check for e_value_offs in ext4_read_inline_data
+Date: Wed, 16 Dec 2026 15:48:35 +0100
+Message-ID: <20261216145253.345985916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,65 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: lty <781735889@qq.com>
+From: Deepanshu Kartikey <kartikey406@gmail.com>
 
-commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
+commit 3b9f870a75492c1704448cd27ec13781948033ed upstream.
 
-During fast-commit replay, ext4_fc_replay_create() can fail while
-looking up the parent directory, initializing a new directory, or
-dirtying the replayed inode.  The parent lookup error jumps to the
-cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
-are explicitly converted to zero, and the return value from
-ext4_mark_inode_dirty() is ignored.
+ext4_read_inline_data() reads the location of an inline data xattr
+value directly from entry->e_value_offs without validating it against
+the actual bounds of the inode's xattr area. A corrupted filesystem
+image can set e_value_offs to an out-of-range value, causing the
+subsequent memcpy() to read from an address far outside the inode
+buffer, including memory that has already been freed and reused for
+something else. This mirrors the check already performed in
+ext4_xattr_ibody_get(), which is missing here.
 
-Consequently, replay can report success and mount the filesystem even
-though the directory creation was not completely replayed.  A failed
-parent lookup, for example, leaves an unconnected directory inode.
+Add a bounds check on the computed source pointer against the end of
+the inode's xattr area before the memcpy, and reject the read with
+-EFSCORRUPTED if it would go out of bounds.
 
-Propagate these errors so journal recovery aborts rather than completing
-with inconsistent metadata.
-
-Tested with QEMU fast-commit directory replay and injected failures in
-the parent lookup, directory initialization, and inode dirtying paths.
-Before the change, recovery completed and e2fsck reported an unconnected
-directory inode or inconsistent inode metadata.  With the change, JBD2
-reports recovery failure and the mount fails in all three cases.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
-Signed-off-by: lty <781735889@qq.com>
+Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
+Reported-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=085a394c92518a04fd09
+Tested-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
+Link: https://patch.msgid.link/20260918010558.8210-1-kartikey406@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ext4/inline.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -1705,12 +1705,12 @@ static int ext4_fc_replay_create(struct
- 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
- 		if (IS_ERR(dir)) {
- 			ext4_debug("Dir %d not found.", darg.ino);
-+			ret = PTR_ERR(dir);
- 			goto out;
- 		}
- 		ret = ext4_init_new_dir(NULL, dir, inode);
- 		iput(dir);
- 		if (ret) {
--			ret = 0;
- 			goto out;
- 		}
- 	}
-@@ -1718,7 +1718,7 @@ static int ext4_fc_replay_create(struct
- 	if (ret)
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -183,6 +183,8 @@ static int ext4_read_inline_data(struct
+ 	struct ext4_xattr_ibody_header *header;
+ 	int cp_len = 0;
+ 	struct ext4_inode *raw_inode;
++	void *end, *p;
++	u16 offset;
+ 
+ 	if (!len)
+ 		return 0;
+@@ -202,13 +204,21 @@ static int ext4_read_inline_data(struct
  		goto out;
- 	set_nlink(inode, 1);
--	ext4_mark_inode_dirty(NULL, inode);
-+	ret = ext4_mark_inode_dirty(NULL, inode);
+ 
+ 	header = IHDR(inode, raw_inode);
++	end = ITAIL(inode, raw_inode);
+ 	entry = (struct ext4_xattr_entry *)((void *)raw_inode +
+ 					    EXT4_I(inode)->i_inline_off);
+ 	len = min_t(unsigned int, len,
+ 		    (unsigned int)le32_to_cpu(entry->e_value_size));
+ 
+-	memcpy(buffer,
+-	       (void *)IFIRST(header) + le16_to_cpu(entry->e_value_offs), len);
++	offset = le16_to_cpu(entry->e_value_offs);
++	p = (void *)IFIRST(header) + offset;
++
++	if (unlikely(p + len > end)) {
++		EXT4_ERROR_INODE(inode, "corrupt inline xattr entry");
++		return -EFSCORRUPTED;
++	}
++
++	memcpy(buffer, p, len);
+ 	cp_len += len;
+ 
  out:
- 	iput(inode);
- 	return ret;
 
 
