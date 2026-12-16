@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443377;
-	b=VrO4ay4Wh8tc/+MucwXKpbEBwPq5KLc0YzISTnbNr6RJsd6N6ojfl4oPU925mmT5UtAN
-	 HSP+EZf7Nk8LRxWGBHxGJj62vzH1vKHaNneo4SlwipqAHZF+6lFuI0/7gKFDbkOXEGcg4
-	 NY+j1VIa/1o7KXKTSeWbFut1QnddmKAkebxB8ZkywoqJ8Ly+vBR+IguSgDYQphV4mbjdB
-	 Du2khp7rJsgbfleAFweYaTmb425SI3uhL1Ndf8s6aL47H+io0Ki96IVwEqVwL8AF05p6i
-	 6sCbgnc71r2IfOpf7ELIyoSQqUxZocg0dSqtaPq6s69EuYambgivvtylMBlGQqbv3iQ==
+	t=1797443380;
+	b=4QSOJQaPDMblIwijdWj6QShNr6yskl30NoauZUBHZJyK5UtDiRbBhd2DrhqEB6Nc4uiM
+	 tc7G/e5t8zxjmZqU4mDLXUItUIxWA/mORryKbpD4Lc5uhusTqw6gJ+BjFSZnVAiAEz62K
+	 rUo0J2qkKK3GWXvxyeq3s+ugh+SJTVC2gM3nYxThPI9Na051tCTgCMrXaiTPTjGzHlygt
+	 AvHFphCIIdNQ2zdIr9ifF+J2u+3JsjVhVPrX9clZ9wlKh+TYTrCvoY16dcNbvlk9UdPtc
+	 5R2JOCKCOLbEXtts1ayE8phhppgZhtsCrtaXu5hPF6dl09zSc1W2Qpwy3mtHHwskjjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yejXWTV0o9Zi/W37Oe6J7zZKRpzdMm8kZbh5xs1q1jE=;
-	b=QUcv9Fdawrg4frgyyTSc8bzgarhPmrHQpnpeOCScQtZ4/KU6ojw1kW+dxL2kbRwssd2y
-	 /ALawMlvrkBH5h8yDgjVO5JbqcPe0ChXQQinFffV/4O5GZhXHLp2oUtUd47fYzfMg99a/
-	 t6xNTYhFZkk8f58CKKYlmwl4GwIKyMRPVGyWjdDInG9UXUytcqhgSBzKJjyW03keFvoBV
-	 OLGDG2aQr5MNmAd1nytzoIoS0+10fEAekV1zrNbSqTUSCA4Ps47B5Ck8hO8G94zodZwvz
-	 HUaos8fCxKmIO7P6n4skAaASy6hhgfSHZKM+zrVDOw3QSeRSWQVuAOijJ3wLvlcLTGg==
+	bh=sBHFb4vRzaZs+VIX9lkHUnL8Jeg4ME1crTL2b7qflIg=;
+	b=5aSZL1jp73NP5vkMB9cEs5QY2n7yjjrA7gP/3pQuUJ8pe7g2kNmeH8ricdK2sSiSV6yo
+	 xgs25gATy4bAxAg/sWnfdKxjXA1Dm+Gc3FsDlznH2dQ1o3J2SneS6RhBdyVcRUGjhLNHp
+	 VUwGdVGrKEptkhULk+3DlkM4wHK3vIwLvXGoFmOo2qATdLhb1ak25qxrMaj/hpyGhEqtf
+	 NF53hafpnsjxKkl7kayCMVh/td0YBCyu0uyhaAbk+dCuagXV9neFi0RxIrwGF4OQXPS75
+	 ftEqNsPKnmxABKPY59NdUHnvCyBqlqoOJHoSD2lmpsoOx32EojDWm3r6ySCLQloNNCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yo6BZmRx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1vtF38j1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6C8606A320;
-	Wed, 16 Dec 2026 17:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE7C606A31D;
+	Wed, 16 Dec 2026 17:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yo6BZmRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A581F00936;
-	Wed, 16 Dec 2026 17:49:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1vtF38j1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4AF41F00936;
+	Wed, 16 Dec 2026 17:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443377;
-	bh=yejXWTV0o9Zi/W37Oe6J7zZKRpzdMm8kZbh5xs1q1jE=;
+	s=korg; t=1797443380;
+	bh=sBHFb4vRzaZs+VIX9lkHUnL8Jeg4ME1crTL2b7qflIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yo6BZmRxGDclUmiqaQ+Qoo6ZuzbRTP5FNvkbNqATgOEnAl1nQipvtqzXpL2kdDxsZ
-	 1xR5H3dXR7xjyy8D/lniJZz37JhxV828oW+oMtpHL2FWZfHftRArV+CmWCzEdNcY5+
-	 U0dMHZ5/A4YIXYbWEroYaA9JJo7bmKzMI073TBYk=
+	b=1vtF38j1Olx3jHrQ7675PZZiO87OZK7ZWHXxWIInmB+Ve/bYHzFIwV8Nm4W+sOzi5
+	 xctCAYxJb3XMXzQemik4/cYgqAi4AkL/8uNcvKI5iHweBP2CvxTxsaMPeFxpxg5Uec
+	 QdpX8w2xhn/qpFse006T/o4DktXys4eR0bqwPcO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	Shirong Zhao <shxzhaosr@163.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 325/631] hwmon: (it87) Lock the device while reading the temperature sensor type
-Date: Wed, 16 Dec 2026 15:48:21 +0100
-Message-ID: <20261216145302.747732349@linuxfoundation.org>
+Subject: [PATCH 6.6 326/631] hwmon: (tmp513) avoid divide by zero from rounded-down current LSB
+Date: Wed, 16 Dec 2026 15:48:22 +0100
+Message-ID: <20261216145302.773933349@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,67 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+From: Shirong Zhao <shxzhaosr@163.com>
 
-commit ba608a1c473ef0b0704b9b4ac582217f9e2299b5 upstream.
+commit 5fd7b4348fcc9a3ccdd08fc426a272c1e4837c95 upstream.
 
-show_temp_type() calls it87_update_device() and then get_temp_type().
-it87_update_device() drops data->update_lock before it returns. Since
-commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
-AMDTSI"), get_temp_type() no longer uses the cached register values but
-reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
-the chip. These reads therefore run without update_lock and with SMBus
-access enabled, while the comment above it87_read_value() requires both.
+tmp51x_calibrate() computes the current LSB as
 
-it87_read_value() and it87_write_value() go through one address/data
-port pair. If a read of tempN_type races with a sysfs store that holds
-the lock, for example set_temp_type(), the address write of one side can
-land between the address and data accesses of the other. The store can
-then write its value to a different register, or the read returns the
-wrong register.
+	curr_lsb_ua = DIV_ROUND_CLOSEST_ULL(max_curr_ma * MILLI, 32767);
 
-Take the lock with it87_lock() around get_temp_type(), as
-set_temp_type() does. get_temp_type() uses none of the cached values, so
-also replace it87_update_device() with dev_get_drvdata(), again as
-set_temp_type() does. This avoids taking update_lock twice and an unused
-refresh of the cached registers.
+and then derives pwr_lsb_uw = 20 * curr_lsb_ua and
 
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
+	div = DIV_ROUND_CLOSEST_ULL(curr_lsb_ua * shunt_uohms, MICRO);
 
-Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+so the calibration register write is DIV_ROUND_CLOSEST(40960, div).
+curr_lsb_ua decreasing with a larger shunt means that for large shunt
+resistors DIV_ROUND_CLOSEST_ULL() rounds it to 0.  Both div and
+pwr_lsb_uw then become 0: the calibration division traps, and a later
+write to power1_crit (tmp51x_set_value(), DIV_ROUND_CLOSEST(val,
+pwr_lsb_uw)) traps as well, because tmp51x_is_visible() only hides the
+attributes when shunt_uohms is exactly 0.
+
+curr_lsb_ua is a minimum resolution that only needs to be >= 1 uA; round
+it up with DIV_ROUND_UP_ULL() instead of to the nearest.  This keeps
+curr_lsb_ua, pwr_lsb_uw and div >= 1 for the entire valid shunt range and
+lets large (but valid) shunts calibrate normally instead of being
+disabled.
+
+Fixes: 59dfa75e5d82 ("hwmon: Add driver for Texas Instruments TMP512/513 sensor chips.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Link: https://patch.msgid.link/20261204205016.1788907-1-praneethb2002@gmail.com
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Link: https://patch.msgid.link/20261205043727.18-1-shxzhaosr@163.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/it87.c |   12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/hwmon/tmp513.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -1217,12 +1217,16 @@ static ssize_t show_temp_type(struct dev
- 			      char *buf)
- {
- 	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
--	struct it87_data *data = it87_update_device(dev);
-+	struct it87_data *data = dev_get_drvdata(dev);
-+	int type, err;
+--- a/drivers/hwmon/tmp513.c
++++ b/drivers/hwmon/tmp513.c
+@@ -556,7 +556,14 @@ static int tmp51x_calibrate(struct tmp51
+ 	 * Calculate the minimal bit resolution for the current and the power.
+ 	 * Those values will be used during register interpretation.
+ 	 */
+-	data->curr_lsb_ua = DIV_ROUND_CLOSEST_ULL(max_curr_ma * MILLI, 32767);
++	/*
++	 * Round up so curr_lsb_ua (and thus pwr_lsb_uw and div) never become 0
++	 * for any valid shunt.  Rounding to nearest can round this down to 0
++	 * for large shunt resistors (large max_curr_ma denominator), which would
++	 * make the calibration division below and the pwr_lsb_uw division in
++	 * tmp51x_set_value() divide by zero.
++	 */
++	data->curr_lsb_ua = DIV_ROUND_UP_ULL(max_curr_ma * MILLI, 32767);
+ 	data->pwr_lsb_uw = 20 * data->curr_lsb_ua;
  
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+	err = it87_lock(data);
-+	if (err)
-+		return err;
-+	type = get_temp_type(data, sensor_attr->index);
-+	it87_unlock(data);
- 
--	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
-+	return sprintf(buf, "%d\n", type);
- }
- 
- static ssize_t set_temp_type(struct device *dev, struct device_attribute *attr,
+ 	div = DIV_ROUND_CLOSEST_ULL(data->curr_lsb_ua * data->shunt_uohms, MICRO);
 
 
