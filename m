@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441846;
-	b=qZp+vNb6RrO1ExY9d9jcKA9DzQsDHFgYqYWlviE5xxyBZZ1oKER13f6RVnVaefBIDb4c
-	 V/f1VXY+j1MbloFV+EDsb3/hFo/T2GSLvP25U4RPTkirZfBo95YsS4Cb8LHEupNIF6+Rl
-	 XiHdg3Ye8Lnvl+IDfUIJzC/qLRjc6SckNOMjJ5j89q/mT1FNw2m0wT5BWIiKW3x6yY08d
-	 S6JHTnnsK42T0hUsfX4N1yUcDITTw8PcuwHKg5A7OfzJfRPL9fg7mvdIOuUgTS/MqmavZ
-	 W+EQnHcUs/Fm2G8KH1aET6ca3D7j7dw4fv7x+eWVwv6O/HNf0ZSSB+TfRW5fCL9jPuw==
+	t=1797441849;
+	b=TqFcvFQ8SQ95vILLtU1ZKv1ntuB+0V4Bxy9Zv2M/+3zUj/Fa8tI4ufcU48bCr9kxSxVP
+	 zUL1oPIKr6I5dF2fQuZb1BrctoSsauNo+7h9hyYFiVwVuCPcW/AmU4c3q3UA63Xy8Zyyb
+	 vlqPI2d1/+suoXvqqM6NEk1qGSpCOM5YkVyazCBDHhy9TPHT6JHueG/FVFR91SEJydh9D
+	 RgrnvTRYBdaTUPWop+glWgIC0A5jFEm1DoyrCp1xBpt5BQmkKi41dOpVZvoxnTCVhEm6H
+	 vBZaoUltM+EZnwaNutqeKsRowB4d07m9UNRZy4Loi486HzcMWst5cssLF3T6azt1nHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7oFqWjOmq/6EpJLPs4smoFVmawiWeR3D37LiMie2tsA=;
-	b=ua27P1VpC6xQzVn2P0P+6DnwMLPyIH5j1brh8BfjCNPqGrCPXOXbY4QMxlvJVLqrH56M
-	 cA4otwAzJDWZ+wCHo/Bx5zlSWefLHirE/wZRcpIa6uR2se+InTVpZ5P0NX6iH2cb5qGBa
-	 dnnjJq1qopNVSkZKaoCV0H8Z08I3ONUTC9egE5qXb9pxmGvuCIevksWzajxg69ckDpy1Z
-	 nT8QQHOhihkOxMFnkLK2Nio1pLJMOFnVVbOpZE/u+AwKT7+xDVT4+jv3v0g41EsfUnNla
-	 14h+MNGhioisuZT56TG9xv/i3hbFVErAD9FVkxK47Xf4UjVbuISpZmvtnMR+AjOtaQw==
+	bh=Fp87ypkvTGQsJsjGG3GIe1ec87UhWelOl0ECyrYwga0=;
+	b=BQHKIab8MBV480/1PcJY9S0Wy1zrrNjM63liD3H1XSjnwAicG2JpBUGY8Ukf/MVXGoCr
+	 lcWLpl78x8NJFPDEJPF/ILt6FBoKS0w5IPKDeFD3kqQm72G6BnZaz4XNvLFUHxgq8WjH8
+	 sULjSQEXqQzDZBGvZfOlpOzdwBE+KiO52rBrzwY/Ipa4so99lEME1lBPKclN3FTFvszuh
+	 1GEDloUiVzju7Bo+qC4i+JrL5hFfmoI8i7f35fZbbwK0iL79UAH1K/T76N090TsuszB9M
+	 Db5LLYkHjjSctTCAEjUNTNunBChdRU8SIcN2JryAtlcvA7iHHoUsTBIFNjaDb49SJhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMNoeiwq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QiKqxE9z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00A0606A31D;
-	Wed, 16 Dec 2026 17:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E3C606A31D;
+	Wed, 16 Dec 2026 17:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMNoeiwq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9DA61F01562;
-	Wed, 16 Dec 2026 17:24:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QiKqxE9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A303B1F01562;
+	Wed, 16 Dec 2026 17:24:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441846;
-	bh=7oFqWjOmq/6EpJLPs4smoFVmawiWeR3D37LiMie2tsA=;
+	s=korg; t=1797441849;
+	bh=Fp87ypkvTGQsJsjGG3GIe1ec87UhWelOl0ECyrYwga0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sMNoeiwqGuPq9Dnq26Ctf7CbTd58jZS9lhswnD1XqncP2ncD5JmeTm28ssW4k0JIa
-	 V6nqsBA766rlXQPqCRhTyqvcUhyp09y9inR+o/wBlZbS+2isP1VEYOZBuseQ38mvYD
-	 Y5NltZWe83fvQlM3rEBxgTg6h6xkMWxPwGh6NmkA=
+	b=QiKqxE9zoAn+pljrdnR/9UYeM7/VVxCDwhVuqJDZ+k5XKh7wDucPBKheepQlvC3wC
+	 jORWB5KfhTX/GKcLLqUq/W1H5rLT9m1PLqUMCC9NMhFkntU+q9JPc2wE2t3z+84EGK
+	 u2ghVk5KIaUkY1v0UI2PHepsjehGOYGRNMYIaxrI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chien Kun Niu <rickyniu@google.com>,
+	Michal Pecio <michal.pecio@gmail.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.12 570/747] xhci: Give back URB under lock in xhci_urb_dequeue()
-Date: Wed, 16 Dec 2026 15:50:40 +0100
-Message-ID: <20261216145321.086357903@linuxfoundation.org>
+Subject: [PATCH 6.12 571/747] usb: xhci: Fix ep0 maxpacket update on enabled slots
+Date: Wed, 16 Dec 2026 15:50:41 +0100
+Message-ID: <20261216145321.110726247@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,52 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chien Kun Niu <rickyniu@google.com>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-commit 2249ae4ff9bda7eb7ed6899c2a5cac53db40b2d8 upstream.
+commit e214556a001aa4c5b4e6597acb20a3007e6a763d upstream.
 
-Before commit 36dc01657b49 ("usb: host: xhci: Support running urb
-giveback in tasklet context") set HCD_BH, usb_hcd_giveback_urb() ran
-urb->complete() synchronously, so xHCI had to drop xhci->lock before
-giving back an URB. That commit updated xhci_giveback_urb_in_irq() to
-keep xhci->lock held across usb_hcd_giveback_urb(), covering normal
-completions, xhci_process_cancelled_tds(), and xhci_hc_died(), while
-the open-coded err_giveback path in xhci_urb_dequeue() was missed.
+A slot in Enabled state has uninitialized output contexts;
+it doesn't need and cannot accept Evaluate Context command.
+Attempting the command only results in a (harmless) warning,
+observed when core uses "old scheme" on a full-speed device:
 
-Dropping xhci->lock between usb_hcd_unlink_urb_from_ep() and
-usb_hcd_giveback_urb() breaks per-endpoint giveback serialization: a
-concurrent xhci_urb_dequeue() or xhci_hc_died() can acquire xhci->lock
-and queue a later URB onto bh->head ahead of this one, completing URBs
-out of order. When spinlocks disable interrupts, unlocking first also
-causes a redundant IRQ restore/save bounce into bh->lock, and without
-an IRQ-safe bh->lock it exposed task-context unlinks to a same-CPU
-deadlock.
+  WARN: invalid context state for evaluate context command.
 
-Move usb_hcd_giveback_urb() before spin_unlock_irqrestore(&xhci->lock,
-flags) in err_giveback to match xhci_giveback_urb_in_irq().
+This problem doesn't seem to have existed before ep0 update
+was moved from urb_enqueue() to endpoint_reset(). USB core
+doesn't use URBs before enable_device() or address_device(),
+but it may call endpoint_reset() on ep0.
 
-Fixes: 36dc01657b49 ("usb: host: xhci: Support running urb giveback in tasklet context")
+A more serious bug has been identified by Sashiko review bot.
+Transaction Error of Address Device may cause the slot to be
+reallocated and left in Enabled state, but the input context
+is (needlessly) regenerated before actually being needed by
+the next Address Device. xhci_check_ep0_maxpacket() corrupts
+this context by copying uninitialized ep0 output context.
+
+This matters when core resets a device and doesn't reallocate
+udev after address_device() errors. Some HCs reject the next
+Address Device with Parameter Error, some break. ASMedia HCs
+write a Setup Stage TRB to the event ring and stop working:
+
+  ERROR unknown event type 2
+  INFO: task usbreset:4071 blocked for more than 122 seconds.
+
+This exact case is a relatively recent regression, but even
+if xhci_setup_device() didn't regenerate the input context
+on Transaction Error, next iteration could regenerate it and
+keep it there when command timeout leaves the slot Enabled.
+
+We can kill both bugs with one stone by checking slot state.
+If it's Enabled, do nothing and let next xhci_setup_device()
+configure ep0 later. It will actually ignore the packet size
+requested by core, but its defaults match core expectations
+at the time of address_device() and enable_device() calls.
+
+Fixes: e34900f46cd6 ("xhci: Reconfigure endpoint 0 max packet size only during endpoint reset")
+Fixes: af8e119f52e9 ("xhci: Fix Panther point NULL pointer deref at full-speed re-enumeration")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chien Kun Niu <rickyniu@google.com>
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-4-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-2-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/host/xhci.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
 --- a/drivers/usb/host/xhci.c
 +++ b/drivers/usb/host/xhci.c
-@@ -1788,8 +1788,8 @@ err_giveback:
- 	if (urb_priv)
- 		xhci_urb_free_priv(urb_priv);
- 	usb_hcd_unlink_urb_from_ep(hcd, urb);
--	spin_unlock_irqrestore(&xhci->lock, flags);
- 	usb_hcd_giveback_urb(hcd, urb, -ESHUTDOWN);
-+	spin_unlock_irqrestore(&xhci->lock, flags);
- 	return ret;
- }
+@@ -1462,6 +1462,11 @@ static int xhci_check_ep0_maxpacket(stru
+ 	int hw_max_packet_size;
+ 	int ret = 0;
  
++	/* Only slots initialized by successful Address Device command need updating */
++	if (GET_SLOT_STATE(le32_to_cpu(xhci_get_slot_ctx(xhci, vdev->out_ctx)->dev_state))
++	    == SLOT_STATE_ENABLED)
++		return 0;
++
+ 	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+ 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
+ 	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
 
 
