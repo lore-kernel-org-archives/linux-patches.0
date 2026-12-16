@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439780;
-	b=sE9ld11j6+5h9901wLfvGLDNC7vZuHNnZWA+MojU+QIAvY0Ch7+4a1jV6fmCaGYW/C6L
-	 jzo5I6Kp0x8XTtaoimJY2zHdYr4SM3pNG94aAPjtMztJzVefQwH8376DPpxm45UJQv5Cp
-	 cAiZ8Svr/NNZyNs1BVGqSWbU7M3ef7z5mwxh8eV0MIb8x97JMHg8gE6fLB9x5yDRFt5Ne
-	 MjVN8G0UZuRl3htB7kPmwRRpFbBuaQScup8He7k5/b/E5ZdhpB4cc45fiOwKOkHRSYfyG
-	 uwb+cEhg6ZpkL47oU6RRWDcv1O7Bf16xXP9xkIOVhM79bOYZGJ2tDUXnWVNw3fp++dA==
+	t=1797439782;
+	b=mL38gJ4I1fbQQBe/gC3OnNpQGcIPDPcI9FtJvNTmOjEMfEXMdGafjNN7opMus/3J/wRp
+	 5IoE7ETrQEfBciPbCXHoozzMEOjhRl1faQ1jd/MN42W2yaSTnSTekKWWRALC6hu4IvogF
+	 weQbQYgz1VJtUTvOw9+A+icuzBN18YhUZ0Zy7v/Ac7lYubxeYECa7bHGnhv71RwUnQUui
+	 T2cK2ONLXCozDT+yY3Xxdpp0vJ91gyrQ7W0Iv6ALMmW4NW5+0ho+Icde96w4LRoiHdUoe
+	 oiydFbo0SRIlmcY6oRbyo5JHBrZ9IdwHOBSwpZnx1Ov2qiHYXXWiL5Z7dF/kDpISO9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PCYbnH2V7Yc0ixk/5VhTVelzpsB9LvUUiHWYzsazL0I=;
-	b=zWuXLvN+mxuJWSQ3ktYcv8HQcDns/UnU5Z9eDGWgzXDe/LBMpg24VoPbylq5rcrLyW8O
-	 dgRyGenfRNM0fF8B7AcfzqGvfiHcT8GAs0ypLEnVBFsajPTChyDpr0GrXJopm2lj6DRF9
-	 Ev4Y8iR2YwN29mJ+cA7EslHVQaoCQNQR7LaHbC+u41ksa0BwS2dk6b/f/8QB5wJSy7CP1
-	 rkTiQ6AayppZlwwmd2PDA1ZnoVzd/4abcAxvwmLrWZ1pnSjw1P8geSdUeU4kLEyHNCfGG
-	 MLeXSwF0RKDRxX+4kmmKVfFX30y8qXNWM5rHKm8Vdd1UgYD1i0ETmJ7cELB1g5MsG5g==
+	bh=nd2L6Plpbfm9+tXBwMH+V5BoX/Dt6JmLaqNNVqxUxWc=;
+	b=T8YZUJ1gUtMraSDxQ0ca8vx73RsFsROsALlheqRcVLduroqa2j+QPgxZRCHs7vuF+MCu
+	 yBgwr+UrIvqCF8WfxI/FUYi1rx4yAsuvBoFz4mdZMVEwDiS4iQYvRAViOIO03aR6QkN2y
+	 AscRhGjUZqPj6U+olK+NsITpfS5OwamPv+qpB4vs7MIgL6g8krtEXaRI1wYXRYWEI+kj8
+	 RpaM0bbgmhZAHzWVk2j3Gn52C84iX+NeCF5jHDyhvppnKqtP4qxw8MpdyKc1Cztc8uLeu
+	 zx4iatMjNzvHyTdAjLX1vzoqSX9SETKHqQGES4WWMaIeGPqDAdnuwWQ0CRjWZPPDAYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRnWUtmB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fencs+lr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0AD5606A321;
-	Wed, 16 Dec 2026 16:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A614B606A31D;
+	Wed, 16 Dec 2026 16:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRnWUtmB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401A61F00936;
-	Wed, 16 Dec 2026 16:49:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fencs+lr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0753D1F00936;
+	Wed, 16 Dec 2026 16:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439779;
-	bh=PCYbnH2V7Yc0ixk/5VhTVelzpsB9LvUUiHWYzsazL0I=;
+	s=korg; t=1797439782;
+	bh=nd2L6Plpbfm9+tXBwMH+V5BoX/Dt6JmLaqNNVqxUxWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RRnWUtmBmoQv7H/9CbD051cF2ztN87wnvxEM9U8iDvM04qWejigN3vrr2X30Aky2x
-	 8JoZWcYM74avW5dZQQTVOAB61oPcxWOg19bb8e+RVEqQByuR46NIO4HKV47VeynsHL
-	 mBhm4o8S1HztUWj7PSGe8KDCb32fcNL4W+WM9kBA=
+	b=fencs+lrsKCKqMgO9F+sxLsj1dPYqoQ7FA3xg4ijHBIEGWc+UwM1LvhhepoPMLgwN
+	 M4SOZE8IcDPQm+BbT9CO5yzGCQ9hsUvhrQOHkDFuMaETNGq8Q2pZBdX7ErF8ieatUF
+	 x9h0suzAq+xQnNpIPt6ekWMPwZj/vCNKfEJ6au/M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <lee@jaeyeong.cc>,
+	syzbot+3d9e2c65bdd43a254924@syzkaller.appspotmail.com,
+	co+0b5d5f4d3472df53@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.18 818/986] wifi: cfg80211: initialize BSS nodes after failed rehash
-Date: Wed, 16 Dec 2026 15:51:17 +0100
-Message-ID: <20261216145348.528431186@linuxfoundation.org>
+Subject: [PATCH 6.18 819/986] wifi: cfg80211: dont parse the SNAP header of a too-short A-MSDU subframe
+Date: Wed, 16 Dec 2026 15:51:18 +0100
+Message-ID: <20261216145348.551951858@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,47 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <lee@jaeyeong.cc>
+From: Xiang Mei <xmei5@asu.edu>
 
-commit d27d35947de7e2fd5e05f2d6ff69f95f3b333115 upstream.
+commit 1ae7fe607a117e3c3c6e30e485b8c0c026519458 upstream.
 
-cfg80211_rehash_bss() removes the BSS from the rbtree before trying to
-insert it under its new key. If insertion fails because another BSS has
-the same key, the function removes the BSS from bss_list with
-list_del().
+ieee80211_amsdu_to_8023s() bounds a subframe only from above
+(subframe_len > remaining), so an associated peer can declare a payload
+Length of 0..7, yet ieee80211_get_8023_tunnel_proto() always reads 8
+bytes from frame->data. With Length = 6 and payload aa aa 03 00 00 00,
+the rfc1042_header match succeeds on the peer's own bytes, and the two
+bytes past the frame are copied into h_proto and delivered up the stack.
+The frame length sets where they sit in the skb head, so the read is
+aimable and repeatable. Injected over mac80211_hwsim (init_on_alloc=0),
+the delivered EtherType is stale heap content instead of the declared
+0x0006:
 
-The list node is then poisoned rather than initialized. As a result,
-cfg80211_unlink_bss() does not recognize the BSS as already unpublished
-and calls __cfg80211_unlink_bss(), which deletes the poisoned list node
-and the already removed rbtree node again. This can corrupt both
-containers and crash the kernel.
+  aimed at object offset 410 -> leaked 7372
+  aimed at object offset 410 -> leaked 3d31
+  aimed at object offset 414 -> leaked 225f
+  aimed at object offset 418 -> leaked 7573
 
-Clear the rbtree node immediately after erasing it, and use
-list_del_init() on the failure path, so later unlink attempts recognize
-that the BSS is no longer published.
+With this patch the same frames deliver 0006. syzbot reported the same
+read as a KMSAN uninit-value.
 
-Fixes: 7f12e26a194d ("wifi: cfg80211: make hash table duplicates more survivable")
+Only parse the header when the subframe holds those 8 bytes; a shorter
+one keeps the 802.3 length semantics it already gets on a SNAP mismatch.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
-Link: https://patch.msgid.link/20261118135524.301519-1-lee@jaeyeong.cc
+Fixes: eaf85ca7fecb ("wireless: add ieee80211_amsdu_to_8023s")
+Reported-by: syzbot+3d9e2c65bdd43a254924@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3d9e2c65bdd43a254924
+Reported-by: co+0b5d5f4d3472df53@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Link: https://patch.msgid.link/20261124083327.2037092-1-xmei5@asu.edu
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/wireless/scan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/wireless/util.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -1757,8 +1757,9 @@ static void cfg80211_rehash_bss(struct c
- 	lockdep_assert_held(&rdev->bss_lock);
+--- a/net/wireless/util.c
++++ b/net/wireless/util.c
+@@ -916,7 +916,9 @@ void ieee80211_amsdu_to_8023s(struct sk_
+ 		frame->priority = skb->priority;
  
- 	rb_erase(&bss->rbn, &rdev->bss_tree);
-+	RB_CLEAR_NODE(&bss->rbn);
- 	if (!rb_insert_bss(rdev, bss)) {
--		list_del(&bss->list);
-+		list_del_init(&bss->list);
- 		if (!list_empty(&bss->hidden_list))
- 			list_del_init(&bss->hidden_list);
- 		if (!list_empty(&bss->pub.nontrans_list))
+ 		if (likely(iftype != NL80211_IFTYPE_MESH_POINT &&
+-			   ieee80211_get_8023_tunnel_proto(frame->data, &hdr.eth.h_proto)))
++			   pskb_may_pull(frame, ETH_ALEN + 2) &&
++			   ieee80211_get_8023_tunnel_proto(frame->data,
++							   &hdr.eth.h_proto)))
+ 			skb_pull(frame, ETH_ALEN + 2);
+ 
+ 		memcpy(skb_push(frame, sizeof(hdr.eth)), &hdr.eth, sizeof(hdr.eth));
 
 
