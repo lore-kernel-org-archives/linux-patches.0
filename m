@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441541;
-	b=VnuGGEJnj5Efe3eVQhlEWXmAtainG6PtPygh/QV34heviYi40IAM3zs064DGK12uZWW1
-	 hzsiuiUDdEK3XUn4MdDmA2FJVIdLwbYLq4W7JvIdENHKJ9r+lPUEtz6KXd0L/T0wPFKpe
-	 SRjVl4m4Vn5ZZk9dIhpl1rtrow2iF1gox3k2tALJEB5mO0snBl4VbQ6Vzfnf0jultH0Hk
-	 oLoB4X1GxDrJu9i7eHsoiHLfQxw40pjSsHpJ9luGAK7jWe8z5x7SmL8Y1w1iF+QEunyTH
-	 AMK2MbOq5WyOnjlNw88CpHL6gBK80U/XjmTtXYvCt7NO4YtXdYCHm2UBrBRk9Z2l6lA==
+	t=1797441544;
+	b=kEwxDjoaOl4PeMUP70vWtJBGGHUrx2CwcKPq4Sr/70Mw2k0pyl8b5s3xpaSq2KvQqVOW
+	 Lh+ojtgk1u1u/YQ7OXvBLkX1B1u679fQZ+6oZGvrT+Tko518Y+bdAnSqxg/yVGuVEHPCw
+	 z1qCD7l0YcHrC9nOVGyCISKBVdG/gJ0EPnJ4iR10UxmWwCh60bp6OJXcWTVyZ/yDR6rQR
+	 aBe7CMfGf1yvENk5DgP87htp/Q9uzc7ST12ak1CiDa9YmMZcm6mrI/lw/3dka0qZiwsMr
+	 gwgb4vGk3MmK9/gOnOr51/2GmxLXjWSDmD05ADRrQaCPnPcmdhgBice2p6CqKLm602Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9EcbqsF/thHww7bURIAQ5ErNhpLMIYTMaM4z2Rk2GVo=;
-	b=ZF/wJjrAPKlCp2qBV82PRK+/lOjYkcj5ginXXb+zfYTlrNzZjnHTOmTLT2L+szu1ro1R
-	 RLUIdiNei7nt46ktQhmfrAx2Fc7QC0A+K9hGe3x6fxiIBruvv7NALdAdMLjRHdvHLIZkD
-	 w+kBAvQC2GggVbnWRVsFOtsNCHG8Q5+gsZV76lHRG3hr7W5zbslHaNL7uT9s8lmik+blc
-	 ZAAMWiRU2qXMQHn4StXzy1FV48s122c81HL1Cvsoab3EMYo6acBJKt3R7po2/PSbegqY0
-	 VGFIz/Bclyu0Ks3RYI9J1GZVxf/ije1FdqQCp06Fz/Ehh0sDDAotxy1wahbZDULqHQQ==
+	bh=5YjqWznNiafoDMSY9sQNXzS1VJt9N7cZi1MLH75epVQ=;
+	b=cOD37x2ss67Ym2fb9AocBaxziEquIT7hP2CpajqPmqEPuGgJNL0HzOSktdlMANpylx21
+	 13VtvxrVs4dSG4ydcGPub4bzsYrdQ9O5xQtr+NOypjKSPqbRQmchSsin/G+R7g+N33VBS
+	 J9M3SI/lyf9MUqzo2Ao8JNzZ6kV78As+siceIgALMrc8vqYMXk5qpjfl4tmHVjzgjZdDw
+	 OjfRQn2sU+VI5mGYCdy7Qtz/2uLRLGbsGgzRTHBE2gB07w5l4+QdJbviPLE9FyyeBFknz
+	 NCm01PMKBqNr4Duqst/EkruKcCEhIAiJeAHJUhLA6HHBfahAzxy0gJMdoskWttXUkgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMvVWXq0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0wTUgU0d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7297A606A31D;
-	Wed, 16 Dec 2026 17:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369D8606A31D;
+	Wed, 16 Dec 2026 17:19:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KMvVWXq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5DAA1F00936;
-	Wed, 16 Dec 2026 17:19:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0wTUgU0d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89BF31F00936;
+	Wed, 16 Dec 2026 17:19:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441541;
-	bh=9EcbqsF/thHww7bURIAQ5ErNhpLMIYTMaM4z2Rk2GVo=;
+	s=korg; t=1797441544;
+	bh=5YjqWznNiafoDMSY9sQNXzS1VJt9N7cZi1MLH75epVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KMvVWXq0Dic8LAstdE6JZM1Zq9MH95xhRvj1MQwdmGg+zcqAJHC4FA2+zu9APTaIu
-	 BCi5ffKAsoezFloIldPvJD1KD03Xq8jMN0+W5kAyBWT+jlGYc6N5MDe4apLH44TZrS
-	 PitekPy2bq0QwQM3TauafimTT+c8JmFD0aREVxOg=
+	b=0wTUgU0dc/xSfdEorYs5G7NUTdKWbl4AxN2/H+yhSin3RtzARPwc8IpClB1ozylwv
+	 iLwcftplv604y18sd5JGpMeK8G2EyPQe83emPp3DSbv3R4uEhJiFDQQhS6H6fs61bU
+	 Jcqdok90IgfeWaWrBdz654sVoo7uG6Ryqn2ufVIw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
 	Cristian Marussi <cristian.marussi@arm.com>,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
 	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 460/747] pinctrl: scmi: send the drive strength in microamperes
-Date: Wed, 16 Dec 2026 15:48:50 +0100
-Message-ID: <20261216145318.510903953@linuxfoundation.org>
+Subject: [PATCH 6.12 461/747] pinctrl: scmi: report an off setting as not set
+Date: Wed, 16 Dec 2026 15:48:51 +0100
+Message-ID: <20261216145318.533065440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -72,72 +72,52 @@ Content-Transfer-Encoding: 8bit
 
 From: Clément Le Goffic <clegoffic@baylibre.com>
 
-[ Upstream commit cc2f90768e971bcc3a3445201cf6a55d761c8e09 ]
+[ Upstream commit f494a7b18275b8c90f0d6885644aaa89fb07573e ]
 
-SCMI gives the drive strength in microamperes, but
-PIN_CONFIG_DRIVE_STRENGTH is in milliamperes and was sent unchanged.
-Convert it on set and on get. It is the only unit that differs: the
-debounce is in microseconds and the pull resistances in ohms on both
-sides, and every other value is a flag or implementation defined.
+A get of a setting that is on or off, the flags and the pulls, returned
+0 as a value, so every one of them showed as set on every pin. Return
+-EINVAL when the platform answers 0, which is how pinconf reports a
+setting that is not active.
+The input, output and schmitt enables keep their value: 0 means disabled
+for them, and the pinctrl based GPIO driver reads the output enable to
+tell the direction of a line.
 
 Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
-Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
 Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
+Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
 Signed-off-by: Linus Walleij <linusw@kernel.org>
-[ sashal: Inlined the conversion in the four existing callbacks because the configuration mapping helpers were missing. ]
+[ sashal: Inlined the check in the pin and group getters because pinctrl_scmi_map_pinconf_arg_get() is missing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-scmi.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/pinctrl/pinctrl-scmi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
-index a669367cb4a3b..d742214058b76 100644
+index d742214058b76..d4b4601630a52 100644
 --- a/drivers/pinctrl/pinctrl-scmi.c
 +++ b/drivers/pinctrl/pinctrl-scmi.c
-@@ -15,6 +15,7 @@
- #include <linux/scmi_protocol.h>
- #include <linux/slab.h>
- #include <linux/types.h>
-+#include <linux/units.h>
- 
- #include <linux/pinctrl/machine.h>
- #include <linux/pinctrl/pinconf.h>
-@@ -301,6 +302,8 @@ static int pinctrl_scmi_pinconf_get(struct pinctrl_dev *pctldev,
+@@ -302,6 +302,10 @@ static int pinctrl_scmi_pinconf_get(struct pinctrl_dev *pctldev,
  	if (ret)
  		return ret;
  
-+	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
-+		config_value /= MILLI;
++	if (!config_value && type >= SCMI_PIN_BIAS_BUS_HOLD &&
++	    type <= SCMI_PIN_DRIVE_PUSH_PULL)
++		return -EINVAL;
++
+ 	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
+ 		config_value /= MILLI;
  	*config = pinconf_to_config_packed(config_type, config_value);
- 
- 	return 0;
-@@ -368,6 +371,8 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
- 			goto free_config;
- 		}
- 		p_config_value[i] = pinconf_to_config_argument(configs[i]);
-+		if (param == PIN_CONFIG_DRIVE_STRENGTH)
-+			p_config_value[i] *= MILLI;
- 	}
- 
- 	ret = pinctrl_ops->settings_conf(pmx->ph, pin, PIN_TYPE, num_configs,
-@@ -411,6 +416,8 @@ static int pinctrl_scmi_pinconf_group_set(struct pinctrl_dev *pctldev,
- 		}
- 
- 		p_config_value[i] = pinconf_to_config_argument(configs[i]);
-+		if (param == PIN_CONFIG_DRIVE_STRENGTH)
-+			p_config_value[i] *= MILLI;
- 	}
- 
- 	ret = pinctrl_ops->settings_conf(pmx->ph, group, GROUP_TYPE,
-@@ -453,6 +460,8 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
+@@ -460,6 +464,10 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
  	if (ret)
  		return ret;
  
-+	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
-+		config_value /= MILLI;
++	if (!config_value && type >= SCMI_PIN_BIAS_BUS_HOLD &&
++	    type <= SCMI_PIN_DRIVE_PUSH_PULL)
++		return -EINVAL;
++
+ 	if (config_type == PIN_CONFIG_DRIVE_STRENGTH)
+ 		config_value /= MILLI;
  	*config = pinconf_to_config_packed(config_type, config_value);
- 
- 	return 0;
 -- 
 2.53.0
 
