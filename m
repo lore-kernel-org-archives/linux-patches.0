@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433038;
-	b=ZxxM364ecMwPRVi7TfCGTojl1mhUp9fc3nKVSe2CRqKYdSqGs74JuvvoHfMC8r0jeCdV
-	 3juySYLyvynOZ4mpcrDdND7BPvFIKQmX/bp0mNYfjIxfRTwO52NtZcsyqWcpCeQiAcYa/
-	 gA4GC8VArP5t5BqUoQX3vb2R49Dkl4Y1HxFaVG7Ovn6Q6NB/G//cBIi4129knwaOr1Kf0
-	 iXc+cuOKo1OwTX6ddbXxx9SesGaaT/H5XIbAjfTtNPhe+iL2wKA3EpUkr8j1NgoP9PpVD
-	 gQR/jwmRn5moTrBp6Y5nBcstxHGRTNHPgucHSOVZbusGS7kpDHLHvKITl9trhgpFK9A==
+	t=1797433041;
+	b=CaGrUHj3Q9hFZs20iEiCUEFHG6uPUdVMffZT4q1uYVAiBtsezY/GVjWELNN1ClHbW10N
+	 xQsEzx6PEtkaTAAZU4aZM07S63uabxsNYb1t8L7QOHOFpfqNKjEj98BuXrkuRpLuqee35
+	 nLYeWXorwVqdvLrEmV3fG/Cev6ri2zjRqb5H7wqaEYzkHTyLXHHS/oEtOWCxdO4KmGTG5
+	 HDBIoGoJE2C2IkSDcuiEF04OD12lo5HDoJOkeC8ygVix43g9bnKEUKgVthZz5LrHEeQMp
+	 MW6wLHfpJs7QIvV5KIj9pRVmsia83VxoIWKPVL3Is8090qviLabJjo3aEuPH3uetxow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=saNP2y+gos3eKR53kQc9XpCsGqmedQnvWfXON7oDxs0=;
-	b=IDkWeQ0dllGyXJykWOwkYwU822YUNCOkvYorMqdQiBbEJHlX28SvdtOzXRVnHuWfUV9A
-	 OG94/K0v+slTvR9LIYCaJ4Gzw7eP+djNtPpAVQ5qnTxEFbV4h9akqMsxmjbxGjEhto9j+
-	 PkXh0REyXNts6e2CYwBkWecyjPQ0VAG50aoKPljkGGdhG81GhKXIuci2mNxroPQqRKCr/
-	 /2C1EfY/zsh85pVG45Metizz0AmikFG5GgengHIXKit+5WNNtatMX1JzXWBj6aAGol/70
-	 LhEhSbR7D69Nx3eBVJhggjCm59Hx5pdATFLSYS5zuatp8qwrBsI9em0At0eyyeeolag==
+	bh=bbu4mh5cyERlwZPRt8LM5g1fGFEfYYatUV3iJboop6Y=;
+	b=T+rkdKC1ACZJXi89myZpbNIjJkt2c4lNQyV779qUVLD8a2iRwYvMHlJ7M5Ua3GGBx3Lk
+	 U7d1wzVyt7VSFAIXC3lfl55oTr0Pz+PEGqaqaTIy9j/T+LLzdkNOtzqZDd0ARTpsND45/
+	 k4CHB0NO59BBGUoM+N5F/GZ3D/7EFU8QVy6R7uQGH8fDcg3vtJs1gb3xXCPOSEI/e586t
+	 qGFI2446b/9Lu0VEzitbtwDTPM3ykFJEXS7t1hGhsbSSv3qu8IGnuTYvWc6PtTAUgtMDI
+	 6gj1HhzXxtWwdmzPNsKd3+xJufZXYxjAxki4v6QhrsD8wh7NkBaQw8uabmjMw1fq9Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dU+UANT6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5NuKrXe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 372CB606A331;
-	Wed, 16 Dec 2026 14:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAF7606A322;
+	Wed, 16 Dec 2026 14:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dU+UANT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874051F01562;
-	Wed, 16 Dec 2026 14:57:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T5NuKrXe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E71F1F01567;
+	Wed, 16 Dec 2026 14:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433038;
-	bh=saNP2y+gos3eKR53kQc9XpCsGqmedQnvWfXON7oDxs0=;
+	s=korg; t=1797433040;
+	bh=bbu4mh5cyERlwZPRt8LM5g1fGFEfYYatUV3iJboop6Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dU+UANT6PXBPTYYdL1/ZHBe8/HpZwYD4U38RTLa4S4MaKFLeiKcDQfK5H4dGFEiHX
-	 +d7aMQ/ClLQRnwfeB1lDmlpJUrU4sAQ4AZni4wXvh38f9Q26LRydLt3FO2allaXZlc
-	 9le64Xr6GavHntSXWP1wtWZ5cuOusiTupmrNveNE=
+	b=T5NuKrXecWG97IsPgyFDcX7ZDEAG1SurcVAyV3HPvQim4tnQN3uBm8kouGx7oGeDC
+	 KeL+2ewktzkHv3hLY4yjRMg0lFPE1/FRtX7q0IZz7ToidEbc6PoNd0VqRX9zlJ4zNR
+	 2uk/bKBAXazphxjjJQ8RKNvS0CFzAh51fqB7K+mw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Jinke Han <jinkehan@didiglobal.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0061/1124] locking/rwlock: Pass rwlock to __acquire*() and __release*()
-Date: Wed, 16 Dec 2026 15:36:42 +0100
-Message-ID: <20261216145344.191730577@linuxfoundation.org>
+Subject: [PATCH 7.3 0062/1124] x86/kprobes: Fix boundary check in insn_jump_into_range()
+Date: Wed, 16 Dec 2026 15:36:43 +0100
+Message-ID: <20261216145344.214628027@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,58 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Jinke Han <jinkehan@didiglobal.com>
 
-[ Upstream commit 77baf13e36316535beeb299ab7706ef2dd479eaa ]
+[ Upstream commit 0877c04c701d93b01bcb006b5e81e11e55246e0b ]
 
-The !CONFIG_DEBUG_SPINLOCK definitions of do_raw_read_lock(),
-do_raw_read_unlock(), do_raw_write_lock(), and do_raw_write_unlock() in
-include/linux/rwlock.h pass the hardcoded identifier lock instead of the
-macro parameter rwlock to __acquire*() and __release*(). This compiles
-only by coincidence when callers name their local rwlock_t pointer lock.
-Pass the macro parameter rwlock instead.
+The range checked by insn_jump_into_range() is half-open:
+[start, start + len). However, the current check treats the upper
+bound as inclusive, so a jump target at `probe address +
+JMP32_INSN_SIZE` is incorrectly considered to jump into the
+optimized region.
 
-Fixes: b97c4bc16734 ("locking: Make sparse work with inline spinlocks and rwlocks")
-Fixes: f16a802d402d ("locking/rwlock, spinlock: Support Clang's context analysis")
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/bab365b09cb3f7da69aae4e92f20e4129c647533.1796421357.git.bvanassche@acm.org
+A valid jump target must be an instruction boundary. A target at
+`probe address + JMP32_INSN_SIZE` lies just outside the overwritten
+region, so allow the jmp optimization in this case.
+
+For example, with a kprobe at queued_spin_lock_slowpath+17, the
+optimized region covers queued_spin_lock_slowpath+17..+21, and the
+next instruction boundary is queued_spin_lock_slowpath+22. A branch
+target at queued_spin_lock_slowpath+22 is therefore outside the
+half-open range [probe, probe + JMP32_INSN_SIZE).
+
+Before this patch, the kprobe falls back to an int3 kprobe because
+the boundary target is wrongly considered to be inside the range:
+
+  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
+  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
+  0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
+  0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
+  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
+
+With this patch, jump optimization can be used:
+
+  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
+  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
+  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
+
+Link: https://lore.kernel.org/r/20261204051704.GA28748%40didi-ThinkCentre-M920t-N000
+
+Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
+Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/rwlock.h | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/x86/kernel/kprobes/opt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/rwlock.h b/include/linux/rwlock.h
-index 4e67cd934d8fd..396eb022bbd19 100644
---- a/include/linux/rwlock.h
-+++ b/include/linux/rwlock.h
-@@ -36,22 +36,22 @@ do {								\
- extern int do_raw_write_trylock(rwlock_t *lock) __cond_acquires(true, lock);
-  extern void do_raw_write_unlock(rwlock_t *lock) __releases(lock);
- #else
--# define do_raw_read_lock(rwlock)	do {__acquire_shared(lock); arch_read_lock(&(rwlock)->raw_lock); } while (0)
-+# define do_raw_read_lock(rwlock)	do {__acquire_shared(rwlock); arch_read_lock(&(rwlock)->raw_lock); } while (0)
- static inline int do_raw_read_trylock(rwlock_t *rwlock)
- 	__cond_acquires_shared(true, rwlock)
- 	__no_context_analysis
- {
- 	return arch_read_trylock(&(rwlock)->raw_lock);
- }
--# define do_raw_read_unlock(rwlock)	do {arch_read_unlock(&(rwlock)->raw_lock); __release_shared(lock); } while (0)
--# define do_raw_write_lock(rwlock)	do {__acquire(lock); arch_write_lock(&(rwlock)->raw_lock); } while (0)
-+# define do_raw_read_unlock(rwlock)	do {arch_read_unlock(&(rwlock)->raw_lock); __release_shared(rwlock); } while (0)
-+# define do_raw_write_lock(rwlock)	do {__acquire(rwlock); arch_write_lock(&(rwlock)->raw_lock); } while (0)
- static inline int do_raw_write_trylock(rwlock_t *rwlock)
- 	__cond_acquires(true, rwlock)
- 	__no_context_analysis
- {
- 	return arch_write_trylock(&(rwlock)->raw_lock);
- }
--# define do_raw_write_unlock(rwlock)	do {arch_write_unlock(&(rwlock)->raw_lock); __release(lock); } while (0)
-+# define do_raw_write_unlock(rwlock)	do {arch_write_unlock(&(rwlock)->raw_lock); __release(rwlock); } while (0)
- #endif
+diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
+index 3f8fea52619f9..a920ecb99381d 100644
+--- a/arch/x86/kernel/kprobes/opt.c
++++ b/arch/x86/kernel/kprobes/opt.c
+@@ -252,7 +252,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
+ 	}
+ 	target = (unsigned long)insn->next_byte + insn->immediate.value;
  
- /*
+-	return (start <= target && target <= start + len);
++	return (start <= target && target < start + len);
+ }
+ 
+ /* Decode whole function to ensure any instructions don't jump into target */
 -- 
 2.53.0
 
