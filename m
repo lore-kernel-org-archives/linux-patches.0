@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445109;
-	b=mIRLoTgYN/UlH5d/fH9i9JZUemow83WzhyfLCDTYNVV7gT5wYLWse/4+yjgjo+o015MH
-	 x38Drl48wgxhL8eVVGDIdCXT9Hao5+VvDj3btG56aCAHPpULkE974NTF5ggSjBXIr3IRA
-	 8/MeyUasfrQyafXpLqWPUxizUeJXHAjPD/9i4+Nho1urbtAU9xORwUUqLKpqepy4LHkTD
-	 +OeVy5XQKGN3MUW4S2RxLheJblMFAHaQS/hWkx0w1rcds3NO4T4fQNgYYneeOYHLHE8qi
-	 oFXERpFbgfHtwlBPiN3hiFSrx3YAwf6Zx6x220PMsU8K36Xk4fPlFH+JIMRLRl/I12w==
+	t=1797445112;
+	b=idwzfpLgB7NK0NbjwcjVRR+STJe59KR5Mpu+dM4RupAJNS2U0rxYS00CCBFQAdQnojax
+	 BfIjkaFc6rurai07VzFZz2i+78Mqd1Vg2dyb1OpE74kC7SDr1MI4YqKaNlRKw0vVT8tbX
+	 AvwmOXMGCsG586xBm9m1KSUAZsM8W7q1drzxbDJAcw5Yb+WHZFT25XkKWhIqSC3r2ctMA
+	 mn+TypXygEoFbBI8orINhP8wlrUO9jBk1iCzXKDH7AXYW4M9hLICPHG9NKLSfc+/EC6oZ
+	 h8ihXstS6XVdROjr2ymu2rGigAPITSSe95wW6jlxPDHXM7fRL8JTzdIwW64kWJm9ilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445112;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E9LOwG1AnbQzHfqRgWvA1sdAf+WyeQPlMtQIy55r4c0=;
-	b=Mt4SW6B0b/oKp3SxE0KoJAkVE+s87TTU4PFVYycrmW6ey42Ffh6+XFLplutVvj5Wjbna
-	 xQx0r+RuXXeiuRO6tPQCOcQ46UAnGNQv4vIPeUYEEbGsltEbdkQvUhmoMaNUqqgkGufeN
-	 FFxQFPfvDSV0kcSjQzBHGH/uJ5/TDdeICjzOqT+Gf8XJIjQvF0zL3cKhpMtEt66jJYv8K
-	 FIKL0BEfcq9blfX2UcuNUqr3cQzrcd6dNW5mf+L2bVTwAxwF/q7uoTnha6jpDs/sutk72
-	 8QzMXyDEI5ISMxhqGRijRuzIpYQRwkDDg8aKWmtMS0q1u8l2qlT6UVZwgIz1OKj8OvA==
+	bh=7qyZOQxc+zMm6IdJkQ9GbfHVcw6kRJAvn6AMzib0RQg=;
+	b=AFtCgmghvPN6QAOU8vr47j8Ao8Vgqfbv0lyRWK9tlboGR0A9tIldg6vkjdJqhN9WWbGs
+	 XD43iOGxwMG/yEJ2wQeuVW+etgDoOXcT6MckejneGMhx7ABwZqBJp7kytD3OiGooKd7GB
+	 Sh1e9AO1fHrltBV7BlB5MyqxsGUZOD93zLQTzKrnkGBARxoyPRAe8gKc+0dB3QmxYzPeA
+	 sp9ELmQT5J3LRV6OiiWgbLPWVyPPnSncJL68qvokDyVRWJdhahrlV9F1UpKvov/Nyctyn
+	 ETgi3yUjcr6kD72ISG2mRnhY5yA9d0QGt+us2yVAnpv3CZBVh7qsW6JqVVBkVHxS0jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=joK7GnPf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HCA1piez;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9492606A31D;
-	Wed, 16 Dec 2026 18:18:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBA6606A31D;
+	Wed, 16 Dec 2026 18:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=joK7GnPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126DB1F00936;
-	Wed, 16 Dec 2026 18:18:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HCA1piez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B7F1F00936;
+	Wed, 16 Dec 2026 18:18:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445109;
-	bh=E9LOwG1AnbQzHfqRgWvA1sdAf+WyeQPlMtQIy55r4c0=;
+	s=korg; t=1797445112;
+	bh=7qyZOQxc+zMm6IdJkQ9GbfHVcw6kRJAvn6AMzib0RQg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=joK7GnPfL+X4YutvL3PQJ3OlqCsG8B+qR1vZI5zuQY5aL7JPH9F48pa/5HLZ/XutF
-	 NAHopdH3azHG7dOih+pY9gfa4bYhoDSjfl9ANqhJsYoDMfh6qUEVaK86fJ+PWcG6gp
-	 gvkls9DejRJZt9MP7XzZiCOBar4iT4doCvD4Yks4=
+	b=HCA1piezfkinJnVBN2s/VaG2uKL9WemG8LXucz3x3VraQvCVm45JVr6iSVAbh7fTk
+	 IjJoOJUl/w7judG2fEtjpZKMOWLhdZBX0KzKWO+CtMxbBfQ7bPYIrVIThcE1hFa35Y
+	 7xgTUXjyc8V5tj24VaDpNk3QcNL9Bxmxms/S9Siw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Michal Luczaj <mhal@rbox.co>,
-	Jakub Kicinski <kuba@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 342/540] net: splice: Drop unused @pipe
-Date: Wed, 16 Dec 2026 15:49:59 +0100
-Message-ID: <20261216145255.781434175@linuxfoundation.org>
+Subject: [PATCH 6.1 343/540] net: skbuff: limit folio refcount when splicing from sockets
+Date: Wed, 16 Dec 2026 15:50:00 +0100
+Message-ID: <20261216145255.809001130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,94 +68,166 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Luczaj <mhal@rbox.co>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit 1024f1207161bd1c9e3460d4ca94ab8f4f48519a ]
+[ Upstream commit ee511454c59ba3d8a5a8e4118dcc659204db81ba ]
 
-Since commit 41c73a0d44c9 ("net: speedup skb_splice_bits()"),
-__splice_segment() and spd_fill_page() do not use the @pipe argument. Drop
-it.
+Various networking features support splicing data from sockets into
+pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
+additional page reference for each fragment, while the skb keeps its own
+reference until it was fully consumed. This allows for exceeding folio
+refcount limits.
 
-While adapting the callers, move one line to enforce reverse xmas tree
-order.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-No functional change intended.
+Let's use try_get_page() in spd_fill_page() and stop splicing with
+-EFAULT if that fails. To propagate the error, add an "err" output
+parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Link: https://patch.msgid.link/20250702-splice-drop-unused-v3-1-55f68b60d2b7@rbox.co
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: ee511454c59b ("net: skbuff: limit folio refcount when splicing from sockets")
+If we could not splice anything, return the error from skb_splice_bits():
+returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
+although data is still queued. The callers already handle errors.
+
+Use -EFAULT, consistent with splice_folio_into_pipe().
+
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ net/core/skbuff.c | 38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index f7b2611f0dbf2..7653dbf746f40 100644
+index 7653dbf746f40..cae859331d6f3 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -2658,10 +2658,8 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
+@@ -2656,11 +2656,12 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
+ }
+ 
  /*
-  * Fill page/offset/length into spd, if it can hold more pages.
+- * Fill page/offset/length into spd, if it can hold more pages.
++ * Fill page/offset/length into spd, if it can hold more pages and we can
++ * take a page reference.
   */
--static bool spd_fill_page(struct splice_pipe_desc *spd,
--			  struct pipe_inode_info *pipe, struct page *page,
--			  unsigned int *len, unsigned int offset,
--			  bool linear,
-+static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
-+			  unsigned int *len, unsigned int offset, bool linear,
- 			  struct sock *sk)
+ static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
+ 			  unsigned int *len, unsigned int offset, bool linear,
+-			  struct sock *sk)
++			  struct sock *sk, int *err)
  {
  	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
-@@ -2689,8 +2687,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+ 		return true;
+@@ -2674,7 +2675,10 @@ static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
+ 		spd->partial[spd->nr_pages - 1].len += *len;
+ 		return false;
+ 	}
+-	get_page(page);
++	if (!try_get_page(page)) {
++		*err = -EFAULT;
++		return true;
++	}
+ 	spd->pages[spd->nr_pages] = page;
+ 	spd->partial[spd->nr_pages].len = *len;
+ 	spd->partial[spd->nr_pages].offset = offset;
+@@ -2687,7 +2691,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
  			     unsigned int plen, unsigned int *off,
  			     unsigned int *len,
  			     struct splice_pipe_desc *spd, bool linear,
--			     struct sock *sk,
--			     struct pipe_inode_info *pipe)
-+			     struct sock *sk)
+-			     struct sock *sk)
++			     struct sock *sk, int *err)
  {
  	if (!*len)
  		return true;
-@@ -2709,8 +2706,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+@@ -2706,7 +2710,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
  	do {
  		unsigned int flen = min(*len, plen);
  
--		if (spd_fill_page(spd, pipe, page, &flen, poff,
--				  linear, sk))
-+		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
+-		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
++		if (spd_fill_page(spd, page, &flen, poff, linear, sk, err))
  			return true;
  		poff += flen;
  		plen -= flen;
-@@ -2728,8 +2724,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			      unsigned int *offset, unsigned int *len,
- 			      struct splice_pipe_desc *spd, struct sock *sk)
- {
--	int seg;
- 	struct sk_buff *iter;
-+	int seg;
+@@ -2718,11 +2722,12 @@ static bool __splice_segment(struct page *page, unsigned int poff,
  
- 	/* map the linear part :
- 	 * If skb->head_frag is set, this 'linear' part is backed by a
-@@ -2741,7 +2737,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ /*
+  * Map linear and fragment data from the skb to spd. It reports true if the
+- * pipe is full or if we already spliced the requested length.
++ * pipe is full, if we already spliced the requested length, or on error.
+  */
+ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			      unsigned int *offset, unsigned int *len,
+-			      struct splice_pipe_desc *spd, struct sock *sk)
++			      struct splice_pipe_desc *spd, struct sock *sk,
++			      int *err)
+ {
+ 	struct sk_buff *iter;
+ 	int seg;
+@@ -2737,7 +2742,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
  			     skb_headlen(skb),
  			     offset, len, spd,
  			     skb_head_is_locked(skb),
--			     sk, pipe))
-+			     sk))
+-			     sk))
++			     sk, err))
  		return true;
  
  	/*
-@@ -2752,7 +2748,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+@@ -2748,7 +2753,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
  
  		if (__splice_segment(skb_frag_page(f),
  				     skb_frag_off(f), skb_frag_size(f),
--				     offset, len, spd, false, sk, pipe))
-+				     offset, len, spd, false, sk))
+-				     offset, len, spd, false, sk))
++				     offset, len, spd, false, sk, err))
  			return true;
  	}
  
+@@ -2758,10 +2763,10 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			continue;
+ 		}
+ 		/* __skb_splice_bits() only fails if the output has no room
+-		 * left, so no point in going over the frag_list for the error
+-		 * case.
++		 * left or on error, so no point in going over the frag_list
++		 * for the error case.
+ 		 */
+-		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
++		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
+ 			return true;
+ 	}
+ 
+@@ -2770,7 +2775,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 
+ /*
+  * Map data from the skb to a pipe. Should handle both the linear part,
+- * the fragments, and the frag list.
++ * the fragments, and the frag list. Returns the number of bytes spliced,
++ * or an error if splicing failed.
+  */
+ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
+ 		    struct pipe_inode_info *pipe, unsigned int tlen,
+@@ -2785,12 +2791,14 @@ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
+ 		.ops = &nosteal_pipe_buf_ops,
+ 		.spd_release = sock_spd_release,
+ 	};
+-	int ret = 0;
++	int ret = 0, err = 0;
+ 
+-	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
++	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
+ 
+ 	if (spd.nr_pages)
+ 		ret = splice_to_pipe(pipe, &spd);
++	else if (err)
++		ret = err;
+ 
+ 	return ret;
+ }
 -- 
 2.53.0
 
