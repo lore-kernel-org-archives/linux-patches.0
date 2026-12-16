@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441985;
-	b=WbrL5j5gR0zOWdlXFDvOTmAIU+cceqD+lDNTwj5ZRE1wZwHVgZjBv0oAXsdy88XF5/MU
-	 KrMC7f3YhkTXbRYhJbM9uS2JqE2bBOn1qJaoHMsDKpK+bHG044efQIsLHOnDg6nQCNXIH
-	 K96XrMpM5zBlEo61fY2ZnoelxikNAKpsg8dPklcKlPwnu6FIgSxP4CCtGsuYb15pqGW7a
-	 F2AXrjbHsAJdkpRwRkx1r91QqX2xhl8CfPI1kcGVMqoXxu/QXJn23OiRx05CvgRZolsUQ
-	 DOIug2Q2ZmUwK9bSpNwXBS5DQTXL6jP8QcC/aYrCgUv7+FRlQGD7B5l83IXLFqxWB7w==
+	t=1797441988;
+	b=lznoTekWqJtDZOT/Ur06wIFVVSuqmW69fCDn1w/A37VOdciawr29r9MnZWM3cZWkVH3j
+	 y/tCgxCSJ0QsaQHYREVy7betraEn6rrosDTEzjYeB0aRTlZuUkhUrnFfqFxRoAIjPosz5
+	 uUOj1WCjFGguknNOuqpJfITiqpmzQc3fuBsdXtlULP5zsQiszSiRwxph7LbrsAIM7F+cX
+	 /ci7F9We3t0avYcMxSaQWp5wrZWpYXanWxcqLo6cpTjldSWQd+xTr7yaid9zUoA2KNd5f
+	 CkH1affBtkRyZPNk0uULZthNEkGCVLzPTvuGgsHPEJ5c5UHAdR9icWheKttSsMC+1rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nh/2cgg7sRO6j4Cqs+GMedSWfOo9g2o4bQ1SnYmeoOo=;
-	b=VW/PtzXI4B8+tpDPbx11HB4ZvvtRwOeJMKaIjRBJB6VuVllfozpsFM8I9hvwI69NgY4C
-	 cX6nIRS0FrSKedKGdAjaHX3NqX6NAygsRq8koaLILc3eIKth+5zpGFjJfAm2tig4csz85
-	 XFf3BDiARYcAio0ELFFsEPiv6Q+PQ3hhCAkZSpvtPinY/GXItM6TuizJw+tIuEPXQdL6L
-	 r+3fV0cHnmj+sUQ9ybtE9PxJNHx3/xi5Lrj5CosCkJJJ5BbHbX7yVZRUXHdQFYOi6hBE4
-	 YNQo8/yaLEvLGj42YkrSvLErMN/RS3fQxT6IrIY6eGzJNIVSEM8BG3M8WcWAqjDI9Gg==
+	bh=okDvii8mZbMXcHbJNUM7Xg0MrwvJO4tZfQDeH/Hs630=;
+	b=uldQMMaV18R6hqqTSZ8SGZgTZEED1f6WGSLJp5S5paPTzvKpVEJkmT/83YUopWDcHqWL
+	 g8Z5IiLhfhpJUjl9xw0VQXOfi0dRE5uELfUE7tCpvMGHkgOQD1xO4Jcc+DKc5HfTB0CBi
+	 3SwfygpnLwDEqa6iL7AuwhABcI/XU/9TGhdTgERa7S7eohCFgUTGmGrQUPUrGgALgRUlg
+	 +lgmlh7C+mzfU20W86kCZy2J4pJ+BVuInPF1EuIsf2qQGqGPyEOxYWYavve6uram9FysS
+	 d9nsr2szWtBbFdAci1r7yapTTypd2LMORzuucFpCXcGtbXW6PtQyMqp+At7dJa4eymQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slqASjEh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXIE4FOf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D669606A320;
-	Wed, 16 Dec 2026 17:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01ACA606A31D;
+	Wed, 16 Dec 2026 17:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=slqASjEh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8174D1F00936;
-	Wed, 16 Dec 2026 17:26:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXIE4FOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 437981F00936;
+	Wed, 16 Dec 2026 17:26:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441985;
-	bh=nh/2cgg7sRO6j4Cqs+GMedSWfOo9g2o4bQ1SnYmeoOo=;
+	s=korg; t=1797441987;
+	bh=okDvii8mZbMXcHbJNUM7Xg0MrwvJO4tZfQDeH/Hs630=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=slqASjEh1lKl+myGLD+xQ+SS3XI7Aedb+Geiek998h7gpJfXHe00kleGOaGU2nnhT
-	 GrKge4EWO/bxqEIlL+FWAWMvwaVZJeBC5GzhwICL4Mqw2agrE8RoS30Z+pq19aSJ3Z
-	 9D+zHozKPmVR7zss3yE8TvB5TcOidV+L9pZFBAlU=
+	b=vXIE4FOfewfEpsGiNRrDHSETCIi2T5Pdcrqg9CTGO+o0ArReIYaxbKpIBVJ9pXqxD
+	 eO9OxjomGGIljqHh9e0JFauipZj2TAsADIr2uiP0yzNhyGAUaJKN1L42a7rIQvrWuI
+	 tyMunYzvhhbCPxgKHXRq13cTC2jPYkbgmWTBr/NU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Curtis McBurney <cmcburney@telcobridges.com>,
+	James Clark <jjc@jclark.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 618/747] net: keep txq->trans_start on repeated netif_tx_stop_queue()
-Date: Wed, 16 Dec 2026 15:51:28 +0100
-Message-ID: <20261216145322.226408715@linuxfoundation.org>
+Subject: [PATCH 6.12 619/747] net: phy: broadcom: fix two-step P2P timestamping
+Date: Wed, 16 Dec 2026 15:51:29 +0100
+Message-ID: <20261216145322.249098796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,104 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Curtis McBurney <cmcburney@telcobridges.com>
+From: James Clark <jjc@jclark.com>
 
-commit 593142f8baa58b5b06ee35f4e15cf0f490f9695b upstream.
+commit b784a6d4d4afd6c10e00aaa35dd469921faec2f8 upstream.
 
-Since commit 95ecba62e2fd ("net: fix races in
-netdev_tx_sent_queue()/dev_watchdog()"), netif_tx_stop_queue() writes
-txq->trans_start on every call, also when the queue is already stopped.
+On a Raspberry Pi CM4 and CM5, with two-step P2P, the BCM54210PE PHY
+sends an incorrect Pdelay_Resp: its requestReceiptTimestamp is the time
+the Pdelay_Resp was sent, not the time the Pdelay_Req was received.
+This is because the driver puts every PTP event message in TX mode 3,
+in which the PHY writes the TX timestamp into the message. The peer
+then measures a path delay that is tens of microseconds too large.
 
-Several drivers stop the queue from their periodic Tx hang check and
-leave the recovery to dev_watchdog(). e1000, e1000e, igb and igc call
-netif_stop_queue() or netif_stop_subqueue() each time the hang check,
-requested every 2 seconds by the driver watchdog, finds the hang again,
-and do not wake the queue. Each call now moves trans_start forward, so
-dev_watchdog() never sees the queue stopped for longer than
-watchdog_timeo (5 seconds for these drivers). ndo_tx_timeout() is never
-called and the adapter is never reset: the driver logs "Detected Tx Unit
-Hang" every 2 seconds while the NIC stays hung.
+Use mode 0 for Pdelay_Resp, in which the PHY leaves the message
+unchanged and still captures the TX timestamp.
 
-Return early from netif_tx_stop_queue() when __QUEUE_STATE_DRV_XOFF is
-already set, so a stop on a queue that the driver already stopped
-writes neither trans_start nor the bit. A queue stopped only by BQL
-(__QUEUE_STATE_STACK_XOFF) still gets a new trans_start when the driver
-stops it. On the path that sets the bit, trans_start is still written
-before set_bit(), which keeps the ordering against dev_watchdog() added
-by 95ecba62e2fd. The early return issues smp_mb(), so callers that
-follow the stop with smp_mb__after_atomic(), such as
-netif_txq_try_stop(), still get a full barrier.
+With this patch, on the CM4, the path delay measured with P2P is the
+same as with E2E.
 
-netif_tx_wake_queue() can clear the bit between test_bit() and the
-return. The queue is then running, as if the wake had come after the
-stop, and the next stop writes a new trans_start. Setting the bit
-without writing trans_start would instead leave a newly stopped queue
-with the trans_start of an earlier stop, from any time before if the
-caller is preempted, and dev_watchdog() could report a spurious
-timeout. netif_tx_stop_queue() is the only function that sets
-DRV_XOFF, so every transition of the bit from 0 to 1 follows a
-trans_start write by the same caller. The time between that write and
-set_bit() is unchanged from 95ecba62e2fd.
-
-The issue was observed on a system in real use: a hung NIC kept
-reporting a Tx unit hang and was never reset. Code inspection then
-pointed to 95ecba62e2fd.
-
-I reproduced the issue and tested the fix on an AlmaLinux 10 kernel
-(6.12.0-211.74.2.el10_2, which contains 95ecba62e2fd) with the e1000
-driver on a VMware-emulated Intel 82545EM. Reproducing required
-modifying the driver: a test-only module parameter makes
-e1000_clean_tx_irq() report a Tx unit hang on every hang check of one
-interface. netif_tx_stop_queue() is inlined into the driver, so the
-patched variant was e1000 built out of tree against the 6.12 headers
-with this change applied. With the fake hang held for 30 seconds:
-
-  unpatched: 15 "Detected Tx Unit Hang", no NETDEV WATCHDOG,
-             tx_timeout 0 -> 0
-  patched:   first "NETDEV WATCHDOG ... timed out 5052 ms" 5 seconds
-             after the first stop, followed by an adapter reset; the
-             cycle repeated 5 times (5052 to 5584 ms), each time
-             followed by a reset; tx_timeout 0 -> 5
-
-This patch was not booted on the net tree. The KUnit tests added in the
-next patch pass with this change and fail without it.
-
-I wrote the first version of the fix. Claude Code (Anthropic) reviewed
-it, wrote the current change, built the e1000
-reproducer and wrote this changelog.
-
-Fixes: 95ecba62e2fd ("net: fix races in netdev_tx_sent_queue()/dev_watchdog()")
+Fixes: 39db6be781cd ("net: phy: broadcom: Add PTP support for some Broadcom PHYs.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Curtis McBurney <cmcburney@telcobridges.com>
-Link: https://patch.msgid.link/20261126160117.652865-2-cmcburney@telcobridges.com
+Signed-off-by: James Clark <jjc@jclark.com>
+Tested-by: Nicolai Buchwitz <nb@tipi-net.de> # CM4, CM5
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Link: https://patch.msgid.link/5cefa3ba7e356bd2d3fa05cef28e875f4fa6266b.1795772837.git.jjc@jclark.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/netdevice.h |   14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/net/phy/bcm-phy-ptp.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/include/linux/netdevice.h
-+++ b/include/linux/netdevice.h
-@@ -3416,6 +3416,20 @@ static inline void netif_tx_wake_all_que
+--- a/drivers/net/phy/bcm-phy-ptp.c
++++ b/drivers/net/phy/bcm-phy-ptp.c
+@@ -815,8 +815,7 @@ static int bcm_ptp_hwtstamp(struct mii_t
  
- static __always_inline void netif_tx_stop_queue(struct netdev_queue *dev_queue)
- {
-+	/* A queue already stopped by the driver keeps the trans_start of
-+	 * the stop that set DRV_XOFF, so repeated stops from a driver hang
-+	 * check do not postpone dev_watchdog(). Neither the stamp nor the
-+	 * bit is written: a wake racing with this call leaves the queue
-+	 * running, as if it came after the stop.
-+	 */
-+	if (test_bit(__QUEUE_STATE_DRV_XOFF, &dev_queue->state)) {
-+		/* Full barrier, as given by set_bit() followed by
-+		 * smp_mb__after_atomic(), see netif_txq_try_stop()
-+		 */
-+		smp_mb();
-+		return;
-+	}
-+
- 	/* Paired with READ_ONCE() from dev_watchdog() */
- 	WRITE_ONCE(dev_queue->trans_start, jiffies);
+ 	mode = TX_MODE_SEL(PORT, SYNC, REPLACE_TS) |
+ 	       TX_MODE_SEL(PORT, DELAY_REQ, REPLACE_TS) |
+-	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS) |
+-	       TX_MODE_SEL(PORT, PDELAY_RESP, REPLACE_TS);
++	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS);
+ 
+ 	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
  
 
 
