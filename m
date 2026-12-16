@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440920;
-	b=TrAGwep7kaWZOhOmtWnmrDpTa3Q6RXIajLmIbgxbvpYCZDzvMzv2fTd2s4v/sxdg83Hd
-	 D5wCsQJZworcy7fRFMeTNwAtTgEavD2ZorVtHu+QGi4h5lr31j8X/jCZkUplVDJuDTMdr
-	 GH662iwfscKaydKAe7KZKu0jTjcNcVEs1jr84EsLUrU60mMKvgJtRlHRKNCzKbwA9E7Gy
-	 IK75SmLnulsVNPVx45/cksAx4NwKFVjC/IRCRCaUNMYr7CTlKj0SNPtrILeRXDHgIck+k
-	 j7/qUzGUoAQU1OAOjYF0qerGFGgEKKXX0ndKcpaN1S4RUBaVMTVmUMVFirNQ6qptaIw==
+	t=1797440923;
+	b=FZa5C4K7U4E2UFlU3IjwIYHjNmBDH1Wc0+O5pDoX1aXq0NJhuXmKhD+7pTKgXeyAVNH+
+	 zSkMMlJJ2oHZyTSb0FB+LehyRL6c0ydnU5/FtElBckwjmVlO5vQJyU9bYCah5mp5yYPs0
+	 VQ29rR6qP3pHO6FcFFwUoM0U4k4mmM+4KzmhrNz7eDXW3zOEv/rEeobvDMdbxYuB596eo
+	 uTh8YkthavpFRQcnIDVaAHy8qVNBCOakxgSr37Rb9Jfm1XQy1zuYdpOOugm8QAeMagCgX
+	 K6hvUBcnkmv0dxmevOIjwgS5g75VvBlSQuVkcrfX0G6Wv/6f+B0Opjy2V3yvyu3L4yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440923;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HDrXoh+qpj58tYECj+TneNAgpvBK7vxQpgE0S185W7E=;
-	b=Bh99edKoVLrUwKrcKUR1ab7AlwVqZBWsu0JwT6CnOMD5NqQFUpbWQYCp3t1rLmgEi/gn
-	 j+m6Zu18DvgHsTkFBP3xNQOKOBdwb1f022gkJLeoNRvugAl+XCOuZ8xovvSLgvKUFc0w5
-	 7FPrhNQZIeRhCM/eVhdsuJQV2wnzSlUeXE3XRFg2NQrlIB9Bv7Xh4n/PgaHFA6zEfvrrN
-	 7oRQeKyEHUhDj1lILqestOOrDl+RSiE1rYwaDwv+klo9eBxNZGJlvsF3y3ZumLDS71aU3
-	 jbyQS/cbqjgQTcJtCFxXlQnPi+YPWkw1wIwBZq1KQuDSzpmWhfVNIoPlMJiz8oV7sWw==
+	bh=EZpCsO7xAW5GzV0FkYmuolxOqJ07O8UqEEuFNwB3mBI=;
+	b=KmsQKgFT2wPzzf9CR7JQg6mWOy7UOTfezzZhd8BBD8Dde/AQB+aJbsRJlZeFRMHJtN9d
+	 lPYQl5Cb8JULCRmeE4166hZShbG8nnwmQL7i1cLgmZZRIWMImRYot2IiGn3PN7FRjEDfK
+	 pijzoAiTDsDPPK/Gl088OyzjDTBZ7EvprMRufkvzCN3gvf9pZkzL57VndBzYMNGC/pt/3
+	 DYG2fGYMi7bhmKddCj8GhA/Va3WDJNwCZHPdX5jg1ApU6JVzS550BuzIqrzdliuwdXwFE
+	 BxVaJ+nxdQpEW8uDHbGnRFtTWE+1+N/vyyhsx6MstUwwM0CFQbjhLhoHr40/cfltylA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdU4tRMo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHt7dmZB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1EC2606A33E;
-	Wed, 16 Dec 2026 17:08:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1F8606A320;
+	Wed, 16 Dec 2026 17:08:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdU4tRMo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EDB11F00936;
-	Wed, 16 Dec 2026 17:08:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHt7dmZB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08841F01562;
+	Wed, 16 Dec 2026 17:08:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440920;
-	bh=HDrXoh+qpj58tYECj+TneNAgpvBK7vxQpgE0S185W7E=;
+	s=korg; t=1797440923;
+	bh=EZpCsO7xAW5GzV0FkYmuolxOqJ07O8UqEEuFNwB3mBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BdU4tRMoiiMmdFAwz/7peAIWdSJQ0xfx8qipntBO47KCDpqtazPz6meVOHSNFU7aT
-	 jQwjGtJJ8m0iw8Jpwd8mur1KnuvEcB8KT2BVLKOr0mdLfiAeoE888rPhHUnwTzjuyg
-	 Ws6sBGruq9O5lnm6ev5sFWHQ+VCtb/XM1YIj4VN0=
+	b=jHt7dmZB+gx4KaWKlVs2hsa0koz6spPE91Bd02y/K570Oa6E1y7xko+OZyW0V1ig0
+	 S4EasJrwCQqDPaRyepMjePw3bMpQDA/YyN3OysuN17j1II3yBazXCWsOUzPhpjm/II
+	 +a3s3Nulh0RMu6z/W36Dnckt+0WUE0wStTFVR9RM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 240/747] Bluetooth: L2CAP: validate MPS and MTU in ECRED connection response
-Date: Wed, 16 Dec 2026 15:45:10 +0100
-Message-ID: <20261216145312.311222392@linuxfoundation.org>
+Subject: [PATCH 6.12 241/747] Bluetooth: hci_conn: Initialize the device before hash insertion
+Date: Wed, 16 Dec 2026 15:45:11 +0100
+Message-ID: <20261216145312.345920689@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,62 +68,204 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 1645edfa8c29e43239cca615cefcb19959d3aa36 ]
+[ Upstream commit d9a1bd14caf5d235499319f7aee9e641c12d90a9 ]
 
-l2cap_ecred_conn_rsp() stores the MTU and MPS from the peer without
-checking them against the minimums required for enhanced credit based
-channels.  The other LE and ECRED handlers (l2cap_le_connect_req(),
-l2cap_le_connect_rsp(), l2cap_ecred_conn_req(), l2cap_ecred_reconf_req())
-all reject values below the minimum.
+An hci_conn must have an initialized embedded device before an RCU
+reader can acquire a reference to it. __hci_conn_add() instead adds
+the connection to conn_hash before hci_conn_init_sysfs() calls
+device_initialize(). Holding hdev->lock during creation does not
+exclude hci_disconnect_all_sync(), which looks up the connection and
+calls hci_conn_get() under RCU without that lock.
 
-With an MPS below L2CAP_SDULEN_SIZE, the pdu_len computation in
-l2cap_segment_le_sdu() wraps:
+When a new incoming ACL request overlaps controller poweroff before
+the connection is registered in sysfs, the separate event and request
+workqueues can execute this sequence:
 
-	pdu_len = chan->remote_mps - L2CAP_SDULEN_SIZE;
+1. The event worker holds hdev->lock and publishes a new connection
+   in __hci_conn_add(), before device_initialize().
+2. The request worker finds that connection under RCU, calls
+   hci_conn_get() and leaves its RCU read-side critical section.
+3. The event worker runs hci_conn_init_sysfs(), sets BT_CONNECT in
+   hci_conn_request_evt() and releases hdev->lock.
+4. The request worker calls hci_abort_conn_sync(), which acquires
+   hdev->lock and reaches hci_conn_failed(), hci_conn_del() and
+   hci_conn_del_sysfs() to delete the pending connection.
+5. After abort returns, the request worker calls hci_conn_put().
 
-pdu_len is then clamped to the SDU length, which l2cap_chan_send() has
-already limited to chan->omtu, so nothing is over-allocated and there is
-no memory safety issue.  The result is that the whole SDU is sent as a
-single PDU, larger than the MPS the peer announced, and a channel is
-established with parameters the specification does not allow.
+device_initialize() resets the kobject reference count to one,
+discarding the walker's premature get. If no other device references
+exist, deletion of the unregistered device drops that one reference
+and bt_link_release() frees the hci_conn. The walker's trailing put
+then accesses the freed kobject, as shown by the KASAN report below.
+The RCU grace period in hci_conn_hash_del() cannot preserve the walker
+after it has left its read-side critical section.
 
-Apply the same L2CAP_ECRED_MIN_MTU / L2CAP_ECRED_MIN_MPS checks that
-l2cap_ecred_conn_req() uses and drop the channel when the response
-carries smaller values.
+Initialize the device before hci_conn_hash_add() publishes the
+connection. The existing RCU publication then makes the initialized
+device visible to readers, so the walker takes a valid reference that
+survives deletion until its matching put.
 
-Found by LLM-assisted manual code review.
+KASAN report as below:
 
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in kobject_put+0x4f3/0x610
+    Read of size 1 at addr ffff88811e6fcd2c by task kworker/u17:0/559
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? kobject_put+0x4f3/0x610
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? kobject_put+0x4f3/0x610
+     kasan_report+0xe0/0x110
+     ? kobject_put+0x4f3/0x610
+     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
+     kobject_put+0x4f3/0x610
+     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
+     put_device+0x24/0x30
+     hci_disconnect_all_sync.constprop.0+0x176/0x520
+     ? hci_disconnect_all_sync.constprop.0+0xcd/0x520
+     ? __pfx_hci_disconnect_all_sync.constprop.0+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     hci_set_powered_sync+0x48f/0x680
+     ? __pfx_hci_set_powered_sync+0x10/0x10
+     ? __pfx___mutex_unlock_slowpath+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     set_powered_sync+0xaa/0x150
+     hci_cmd_sync_work+0x1b3/0x450
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 561:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     __hci_conn_add+0x10c/0x1f70
+     hci_conn_add_unset+0x72/0x120
+     hci_conn_request_evt+0xb2b/0xd40
+     hci_event_packet+0x894/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    Freed by task 559:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     bt_link_release+0x4a/0xb0
+     device_release+0xd7/0x280
+     kobject_put+0x1ad/0x610
+     put_device+0x24/0x30
+     hci_conn_del_sysfs+0x15d/0x190
+     hci_conn_del+0x684/0x1100
+     hci_abort_conn_sync+0x7d6/0xae0
+     hci_disconnect_all_sync.constprop.0+0x164/0x520
+     hci_set_powered_sync+0x48f/0x680
+     set_powered_sync+0xaa/0x150
+     hci_cmd_sync_work+0x1b3/0x450
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff88811e6fc000
+                                                                which
+                                belongs to the cache kmalloc-8k of size
+                                8192
+    The buggy address is located 3372 bytes inside of
+                                                                freed
+                                8192-byte region [ffff88811e6fc000,
+                                ffff88811e6fe000)
+
+    The buggy address belongs to the physical page:
+        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
+    pfn:0x11e6f8
+    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+    flags: 0x200000000000040(head|node=0|zone=2)
+    page_type: f5(slab)
+        raw: 0200000000000040 ffff888100043180 dead000000000122
+    0000000000000000
+        raw: 0000000000000000 0000000000020002 00000000f5000000
+    0000000000000000
+        head: 0200000000000040 ffff888100043180 dead000000000122
+    0000000000000000
+        head: 0000000000000000 0000000000020002 00000000f5000000
+    0000000000000000
+        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
+    00000000ffffffff
+        head: 0000000000000000 0000000000000000 00000000ffffffff
+    0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff88811e6fcc00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+     ffff88811e6fcc80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+    >ffff88811e6fcd00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                      ^
+     ffff88811e6fcd80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+     ffff88811e6fce00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+    ==================================================================
+
+Fixes: 94d9ba9f9888 ("Bluetooth: hci_sync: Fix UAF in hci_disconnect_all_sync")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/bluetooth/hci_conn.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index ca2f7095728cf..d1ef60d4a2bc0 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -5504,6 +5504,16 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
- 				break;
- 			}
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index 12c7ad5cbbdde..cd740a35202c7 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -1136,6 +1136,9 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type, bdaddr_t
  
-+			/*
-+			 * Validate MPS and MTU per BT Core Spec
-+			 * Vol 3 Part A Sec 10.2
-+			 */
-+			if (mtu < L2CAP_ECRED_MIN_MTU ||
-+			    mps < L2CAP_ECRED_MIN_MPS) {
-+				l2cap_chan_del(chan, ECONNREFUSED);
-+				break;
-+			}
+ 	hci_dev_hold(hdev);
+ 
++	/* Initialize the device before publishing it to RCU readers. */
++	hci_conn_init_sysfs(conn);
 +
- 			chan->ident = 0;
- 			chan->dcid = dcid;
- 			chan->omtu = mtu;
+ 	hci_conn_hash_add(hdev, conn);
+ 
+ 	/* The SCO and eSCO connections will only be notified when their
+@@ -1147,7 +1150,6 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type, bdaddr_t
+ 			hdev->notify(hdev, HCI_NOTIFY_CONN_ADD);
+ 	}
+ 
+-	hci_conn_init_sysfs(conn);
+ 	return conn;
+ }
+ 
 -- 
 2.53.0
 
