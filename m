@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432988;
-	b=dsag90Wsj45ja86B+aQ6/YlS8feLOjSxTRmBD7M7CfIpuIxNXyJaIeJM43vrNaoDX+uL
-	 p5/jPwiupfKQNywNNWFghpqsa5jvQ6BREXYQ8+6k7Na8RCRvtcuAquKTeO6aMD/cS34Fq
-	 QWhWGOgXM+m+Tp92hxGYQNclt0LGo0vTbk1AZ/3Zv5Qxna6RcybrrEjBROEbb5TpyMdt9
-	 Iz6WBnr5aMZROQSiUzuaA2UYd3TUNY7s1yrLllxGMfVE7yI4XtVPiHYjAutCy3+duVWqE
-	 +c6NdxLgRvlbRLiwLDeR0Vm8VKnalUsg/SJVu+qLlyRSgVXmC/x+c91Z/lWQk31Pi9g==
+	t=1797432991;
+	b=rBVOaGkClip4xU4lBxkkbT8rLGIVTVXfwmm1zIXstQB6Okq7D2EFnIFMcOqC+HQAfF2M
+	 0Tn4wB/Hb47XIJa+/57pNbQG4qdP017Y0suSCoS6McaKF8Hv5hgOURc6QrUo9otLEP6UN
+	 HLx1Bl/T3XKXNmcyZyqslKwV7zLIht3hBlWc8IKtI/VjwbEzhBfa+WCXcAnSoZ2K20S1Z
+	 pWGCb2qWUm3WpQq6+hw9CKJ9e4nLshWMxH/7KuT+ZGRIC8g9S7rY+sacBMYw0AGEsXFte
+	 pzJSDTqvUDvbtuM722SZJlH8jnXKlKdCRL7yKgiwXYxxNzrI+1OAK4s0U/ogW8DLhTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432991;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9n6U/U1yFqRvDn0QhXNCKwWmSdRgmlpN+jkk2A4zFcI=;
-	b=wxGtxjFkQ4TT/jCPqnzsStXyUCqchf8U2cbPnJda3+1Kmpxw4h9FY+pRlOfmkHhKXXwz
-	 0KuTxKZFakIdQfWdIa+4c3W5aRe3Xjn9/Ioa1lDXjmatEXyworqGlRaMXRf8jD8cXPTGm
-	 rIAd/Vh7qkO10SIzuQZKKPLtbECrtme4ilr6uj060zbvEe7SEhb9nd8srmSgGPGlFD+L+
-	 gB7nNFgTQ5IfLu5fjXnK2Gmx0AB2JbNecxEx+kBhcPEImGbuy+rvPwIal5BUWVj09pFw2
-	 G7mXbNB/VOtwoznsL88Ta2hcKKz45GR1YqD+GjChI+cdmsW8vYVt6gH2bUkyNfZsLuA==
+	bh=tC8254BMFwBbHgU0iAZ7Z0XuGar3NEpQAZuYzwiZ1Qs=;
+	b=pyyRImtzkVHEbuLEyjg5BpkknA3/oDmEr+L0OJVZ0VjIRx81s2etlPuXanAY3cMTmWjB
+	 TMVhkw+LrVcolqXfeQpTSnrUy7RpipEFdde6lnBjsXJfRU9ioQVi/ukiunrTG/Wegqwf4
+	 nt9eRpMKRaMeSfxtPg6bD5Qz8yvqO4hiv18XUJFz/dSSBQM4vxVUjiFwJUFFmih/khKbL
+	 daeWdalLBoZBXTpLkcWG11lXT4BRGtN6lwMQQQPHZAf9WPx4HMriUizD43UeyCo/wPWKf
+	 tGt/d49P+9El9rgNqNmcuW8QwVAs4Hoo29jSr40gXOCCmX2rDt/F0X6ZHy5QwtuAx2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hEc+esM3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OdquvIaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D4E606A322;
-	Wed, 16 Dec 2026 14:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A715606A320;
+	Wed, 16 Dec 2026 14:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hEc+esM3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9A51F01565;
-	Wed, 16 Dec 2026 14:56:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OdquvIaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7601F01562;
+	Wed, 16 Dec 2026 14:56:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432988;
-	bh=9n6U/U1yFqRvDn0QhXNCKwWmSdRgmlpN+jkk2A4zFcI=;
+	s=korg; t=1797432991;
+	bh=tC8254BMFwBbHgU0iAZ7Z0XuGar3NEpQAZuYzwiZ1Qs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hEc+esM3/5E0oPqtLabSAW6yDx4lEsgzpW/Hovbz5dKpI1e+XvOlrJZ/WnDRKFHtE
-	 WTT9AusxcPSqg6VUvw7pub5UnUoojHVgFPKeRTx+El993/dtDGG1jKMieoGDYCcgmg
-	 bD8cyA9Txrayum2rhV108yC1uYKZTDPsN9kDlb1k=
+	b=OdquvIaVB4wvBvHTI24MoZmnxa6ROCLRdr9VtNEsvtzpJwLhjqJBpzHTDhb50lYzR
+	 3/RBOZ2wPVdDo6fqfj0OuMxUCMUOYhplGp7FeK90p6NBj8Rq4j4l6LNc/i6QtbCDL2
+	 jyd7fn2imnmLQaMOkNOb+QFngkGui8p3QmGaBvYA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Sergey Temerkhanov <sergey.temerkhanov@intel.com>,
-	Milena Olech <milena.olech@intel.com>,
-	Simon Horman <horms@kernel.org>,
+	Jacob Keller <jacob.e.keller@intel.com>,
 	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
 	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Ayush Singh <ayush1x.singh@intel.com>
-Subject: [PATCH 7.3 0046/1124] ice: remove redundant cross-timestamp PTP command
-Date: Wed, 16 Dec 2026 15:36:27 +0100
-Message-ID: <20261216145343.837853255@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0047/1124] ice: fix computation of ETF timestamps for E830
+Date: Wed, 16 Dec 2026 15:36:28 +0100
+Message-ID: <20261216145343.860484935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,69 +69,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Grzegorz Nitka <grzegorz.nitka@intel.com>
+From: Jacob Keller <jacob.e.keller@intel.com>
 
-[ Upstream commit 7a1eb6afe95a67f9d2be8ef75d74dfbfd0673672 ]
+[ Upstream commit 8ee8f5426b95c505f682a0d742d5aa5e85cbc3bc ]
 
-The cross-timestamp capture path programs GLTSYN_CMD with READ_TIME before
-starting the ART/device capture and clears it with NOP afterwards.
+When Earliest TxTime First offload is enabled, the ice_tx_map() function
+computes the appropriate timestamps for the timestamp ring used to set the
+transmit times for each packet.
 
-Since GLTSYN_CMD is shared with other PTP operations, concurrent executions
-will race and cause desync across PHY timers causing PHY timestamps to be
-incorrect and resulting in faulty PTP behavior. Remove the redundant source
-command programming instead of adding another guard around it.
+It computes this by converting the skb->tstamp into a timespec and then
+taking the sub-second portion from tv_nsec and dividing it by the timestamp
+resolution. This value is then inserted into the timestamp descriptor using
+ice_build_tstamp_desc().
 
-This was found on an early pre-production stepping of a device, and it was
-assumed that it would be required for all E823 devices. We discovered that
-this isn't actually required on E823 production devices as originally
-believed. The only device SKUs that actually require this are
-pre-production and have device IDs which aren't supported by the driver.
-We tested this across a wide array of E823 silicon steppings.
+At first glance this may seem reasonable. After all, the Tx timestamp
+descriptor field has a mask defined by ICE_TXTIME_STAMP_M which is
+GENMASK(31,13). This is a 19-bit wide field. With a unit size of 128
+nanoseconds, the maximum representable time is only ~67 milliseconds, far
+below the size of the tv_nsec field (just shy of one second).
 
-Testing hints:
-Verify crosstimestamp path, for example with phc2sys tool, on
-E822/E823/E825/E830 devices. Please note that the phc2sys tool performs
-cross-timestamping by default when supported by the hardware. This can
-be observed when the reported delay is 0, indicating that the system
-time and PHC time were latched simultaneously.
+The E830 device time is represented as a single 64-bit nanosecond value as
+seen by ice_ptp_read_src_clk_reg() using a simple rd64 on the GLTSYN_TIME_L
+register.
 
-Fixes: 88c360e49f51 ("ice: Support cross-timestamping for E823 devices")
-Signed-off-by: Grzegorz Nitka <grzegorz.nitka@intel.com>
-Reviewed-by: Sergey Temerkhanov <sergey.temerkhanov@intel.com>
-Reviewed-by: Milena Olech <milena.olech@intel.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
+According to the data sheet, the hardware uses the following flow to
+determine when to transmit the next packet in the paced queue:
+
+  half_window = window_size / 2
+  if (ts <= timer) {
+    if (timer - ts < half_window) {
+      // timestamp expired
+      pass
+    } else {
+      // wait before sending
+      stall
+    }
+  } else {
+    // Handle possible rollover case
+    if (ts - timer < half_window) {
+      // wait before sending
+      stall
+    } else {
+      // timestamp expired
+      pass
+    }
+  }
+
+Here, window_size is the maximum value that fix in the 19 bit sized
+timestamp field, ts is the next packet timestamp waiting in the queue, and
+timer is the 19 bits of the GLTSYN_TIME MAC timer. The configured timestamp
+"resolution" determines at which bit position to capture from the
+GLTSYN_TIME registers. This logic does not perform any computation to
+divide out seconds or to handle anything like a timespec. The timestamp and
+timer values are compared directly with logic to account for handling
+rollover.
+
+Because of the faulty logic, all of the timestamps computed and placed in
+the ring will result in the transmit time not matching the desired time per
+the skb. Consider a timestamp exactly on a second boundary. The computed
+timestamp will be 0, while the actual value should be (1,000,000,000 / 128)
+mod 2^19 or 472,468 (0x73594).
+
+Fix this by directly converting the ktime to nanoseconds rather than
+converting to a timespec64.
+
+Fixes: ccde82e90946 ("ice: add E830 Earliest TxTime First Offload support")
+Signed-off-by: Jacob Keller <jacob.e.keller@intel.com>
 Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Ayush Singh <ayush1x.singh@intel.com> (A Contingent worker at Intel)
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_ptp.c | 6 ------
- 1 file changed, 6 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_txrx.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
-index 07c315f3f5a1d..2d2d358a66335 100644
---- a/drivers/net/ethernet/intel/ice/ice_ptp.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
-@@ -2180,9 +2180,6 @@ static int ice_capture_crosststamp(ktime_t *device,
- 	/* Snapshot system time for historic interpolation */
- 	ktime_get_snapshot_id(ctx->snapshot_clock_id, &ctx->snapshot);
+diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
+index a2c7c4962882d..71cab740a926f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_txrx.c
++++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
+@@ -1523,10 +1523,9 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
  
--	/* Program cmd to master timer */
--	ice_ptp_src_cmd(hw, ICE_PTP_READ_TIME);
--
- 	/* Start the ART and device clock sync sequence */
- 	ctl = rd32(hw, cfg->ctl_reg);
- 	ctl |= cfg->ctl_active;
-@@ -2209,9 +2206,6 @@ static int ice_capture_crosststamp(ktime_t *device,
- 	*device = ns_to_ktime(ts);
+ 	if (ice_is_txtime_cfg(tx_ring)) {
+ 		struct ice_tstamp_ring *tstamp_ring;
+-		u32 tstamp_count, j;
+ 		struct ice_ts_desc *ts_desc;
+-		struct timespec64 ts;
+-		u32 tstamp;
++		u32 tstamp_count, j;
++		u64 tstamp;
  
- err_timeout:
--	/* Clear the master timer */
--	ice_ptp_src_cmd(hw, ICE_PTP_NOP);
--
- 	/* Release HW lock */
- 	lock = rd32(hw, cfg->lock_reg);
- 	lock &= ~cfg->lock_busy;
+ 		smp_rmb();	/* order flag read before pointer read */
+ 		tstamp_ring = READ_ONCE(tx_ring->tstamp_ring);
+@@ -1536,8 +1535,8 @@ ice_tx_map(struct ice_tx_ring *tx_ring, struct ice_tx_buf *first,
+ 		tstamp_count = tstamp_ring->count;
+ 		j = tstamp_ring->next_to_use;
+ 
+-		ts = ktime_to_timespec64(first->skb->tstamp);
+-		tstamp = ts.tv_nsec >> ICE_TXTIME_CTX_RESOLUTION_128NS;
++		tstamp = ktime_to_ns(first->skb->tstamp);
++		tstamp >>= ICE_TXTIME_CTX_RESOLUTION_128NS;
+ 
+ 		ts_desc = ICE_TS_DESC(tstamp_ring, j);
+ 		ts_desc->tx_desc_idx_tstamp = ice_build_tstamp_desc(i, tstamp);
 -- 
 2.53.0
 
