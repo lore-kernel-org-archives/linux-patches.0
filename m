@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436428;
-	b=MCF/DNtsShO8naOBr2u1e1tPix+iG12bDvxvrDm7KhGZhMdNKr+AJJU4DUTJe4AoWEK8
-	 e2ZAxUlZmZIJ5cbdWmT9gn6wrpya10pYufUAZZJyMrhsHB0ltRLXQRkLLX1btE+uJsFXD
-	 hHGZOjj/8AN3S3sVu3yTBY3k9qb8wsoDZUPtMRjt8WNr9+QsAHD1uemuozZDcbQXERmtw
-	 bn3TAsfyeJsMGmHUAxPJHloYr9rRcyZzakjCnGogeZA1Bk8PFIeDlT60cz+mCSlk6xHWb
-	 8zf0KF25gQjQ8PpxFTOrELAKLSLf46D9n2GLxTncW1FR345PVzjOv9yQW3sNNN5um5w==
+	t=1797436431;
+	b=qEk+0PtdyqJEl/wx+T4Q/eL+GeCHoDFC875gIaGUJGPrf+UXP4KuTG8OYVbckQnen2Or
+	 wWvsLzL6PNiPiviciXztdxKW0Gr5VX5vs871wtpS9txjv6DB/ycWvIc8xObRIGMYy2o60
+	 Y2W2nzGTF6P4t3I/jxRrKhfAW5DBg5qamo/xsJdZ/Eb3J3WBliBTvzZzU8illw5mhT+fv
+	 vC7nt0CXIHE++vSL7Xd9N6/3yx01MsA0fsIFRtZRL+HLDihA3vUjResCu9D7VlDtED5PI
+	 o9TyLxDMpXpJG056bPSIegNVfhkYvENf6rGJFFFlYiQ/c2wAi7PneuKRe1G/JwSNVbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MWNUg801+ZXDCvx8gHOtPhk11cKK4LHMYfbLdK3E6Pg=;
-	b=LMWXiJN3M6HJMXQ738HouOSZUhH17GjMa2w0qDMPwHrWjtOzM39Mku/cX+kft+rAEIOQ
-	 iJKKpH2DrZ3+KbOLS3C2r1mJglSEwXne0cek2eMUEQaZVngbJRGjeuqx9EQxJqeact3/J
-	 RS+f1y1sMdHltuOx7kl7RV7bbrg8WzCr3MjYavMel70WyhEpt2AmPLtPiawtl/R4+4mKt
-	 /+QA+Um/U12ux3t5TS7tuqh184w8Vsmc2PXy9pJFOkoZyJGiezuTNOBquPiIhHjf8iVVi
-	 I2IzdUbF6MAeL0Yib+PY4VQkQDa4W5Z6BfA342w50gk57a4E57rT6ufpVs9Q6pT/8TA==
+	bh=be3zZqLJ6XEQX4sehiik7Bdbj3xWtZSyaH3PIajwh4Y=;
+	b=wsW9rKOG8ctFzIfiD7TjWgBiAAMNkedBxlXAVsTgr3CTRDXMM3makCI3zhnHDrg837Qp
+	 jYO+gX86F6CrmJhkpzPQFBTKG6ZTmBYKs7qKkrDJkWkyPzA26v+s8AJNDDuOozIejJ968
+	 J7NkEaZOd+UVtQvIfPELDZ0uBvPxRTCR3BWhV3SGeEnAAetyyTKNBZsnu6Nx2YDeiZEBT
+	 4aBJnQqGrWHWSPAyp7WRzJUgmnnsPQe8zGdf5DcEJqgNxIxC2zYp5MUVomqMTkMwpIGZc
+	 dU7ENofkx9dRtcFH3V8aDazmkszQmdynhwQ1QJ4khSRIrqEDrqUIeZI2I9ku46crl2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0nRpY9RR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b5ZwJMiP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1343606A31D;
-	Wed, 16 Dec 2026 15:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B33F606A31D;
+	Wed, 16 Dec 2026 15:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0nRpY9RR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A4E1F00936;
-	Wed, 16 Dec 2026 15:53:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b5ZwJMiP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F7291F01562;
+	Wed, 16 Dec 2026 15:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436428;
-	bh=MWNUg801+ZXDCvx8gHOtPhk11cKK4LHMYfbLdK3E6Pg=;
+	s=korg; t=1797436430;
+	bh=be3zZqLJ6XEQX4sehiik7Bdbj3xWtZSyaH3PIajwh4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0nRpY9RRZefWNHnY8mIOTEbw1CdfQdcXWosaSBR/tiBrRMu+1glbc55UZthjx4tM+
-	 twIEpgQ1Uxh9GmSKcIWEB8Y4hy2BUH+gamr6Ajv5o7X2Yt6wv0J8RNqODaybXC299F
-	 qwNSfAPgCpD1uS8BNQA2Izk70ZblqLGAkNBFkBdw=
+	b=b5ZwJMiP4cPhenXtA1s3tJKPg7dK6p/a+CDRdYp3Tdojt4x3X5nLYBfpHRFTpA9SD
+	 ErSMHdUasa3IK+7If3ZUG3sUbRhi9AA8/OxRdqeEpAbKjD/DegXpgORubPdbn/Sya1
+	 fbq9LBGrJG/HtSVey9prZaVhE8wCDtNSW4aDgAkw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Bridges <icb@fastmail.org>,
-	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Subject: [PATCH 7.3 1025/1124] ksmbd: fix out-of-bounds read in expired-session LOCK check
-Date: Wed, 16 Dec 2026 15:52:46 +0100
-Message-ID: <20261216145408.432601916@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1052/1124] smb: smbdirect: wake up the credit waiters after a failed send
+Date: Wed, 16 Dec 2026 15:53:13 +0100
+Message-ID: <20261216145409.134606969@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,129 +72,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Bridges <icb@fastmail.org>
+From: Stefan Metzmacher <metze@samba.org>
 
-commit 91d16c8a2d6b161eac4907eb5a9442510e4f2ce2 upstream.
+commit d167078375a6fb51072b689f8537d5eb9abe9267 upstream.
 
-smb2_session_expired_cmd_allowed() runs from smb2_check_user_session()
-before ksmbd_smb2_check_message() has validated the request. For a LOCK
-on an expired Kerberos session it scans the lock elements, using the
-unvalidated NextCommand field as the command length. A malformed request
-makes it read past the request buffer.
+The error paths of smbdirect_connection_send_single_iter() give back
+the send, local and batch credits without waking up the waiters on
+sc->send_io.{credits,lcredits,bcredits}.wait_queue, so other senders
+and the immediate send work can sleep while credits are available,
+until something else wakes them up.
 
-  BUG: KASAN: slab-out-of-bounds in smb2_session_expired_cmd_allowed+0x260/0x2a0 [ksmbd]
-  Call Trace:
-   smb2_session_expired_cmd_allowed+0x260/0x2a0 [ksmbd]
-   smb2_check_user_session+0x4ff/0x680 [ksmbd]
-   handle_ksmbd_work+0x465/0x1cb0 [ksmbd]
+It also gives back the batch credit of a batch of the caller and
+clears batch->credit, so smbdirect_connection_send_batch_abort()
+doesn't see it and doesn't wake up the waiters either, and the credit
+can be used for another PDU while the aborted one is still in the
+batch.
 
-Decide whether a command may run on an expired session from the command
-alone. Move the unlock-only rule for LOCK into smb2_lock(), which runs
-after the request has been validated. An expired session can still
-release byte-range locks but cannot take new ones, as before.
+Wake up the waiters, like smbdirect_connection_send_batch_abort()
+does, and leave the batch credit of a batch of the caller to
+smbdirect_connection_send_batch_abort() or
+smbdirect_connection_send_batch_flush().
 
-A LOCK on an expired session now goes through the normal request checks
-before smb2_lock() sees it, as CLOSE and LOGOFF already do. A malformed
-one is rejected by those checks instead of returning
-STATUS_NETWORK_SESSION_EXPIRED.
-
-Fixes: a47634cd729b ("ksmbd: expire SMB sessions when Kerberos tickets expire")
+Fixes: 54abc694ebb8 ("smb: smbdirect: introduce smbdirect_connection_send_iter() and related functions")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-a2180487-c0d3-4f9a-92d7-208e032dd966
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/server/smb2pdu.c |   57 +++++++++++++++++++-----------------------------
- 1 file changed, 23 insertions(+), 34 deletions(-)
+ fs/smb/smbdirect/connection.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1022,39 +1022,15 @@ int smb2_allocate_rsp_buf(struct ksmbd_w
- 	return 0;
- }
- 
--static bool smb2_session_expired_cmd_allowed(struct ksmbd_work *work,
--					      unsigned int cmd)
-+/*
-+ * MS-SMB2 3.3.5.2.9 lets LOGOFF, CLOSE and LOCK proceed on an expired
-+ * session. CANCEL is allowed too. For LOCK, smb2_lock() allows only
-+ * unlocks, after the request has been validated.
-+ */
-+static bool smb2_session_expired_cmd_allowed(unsigned int cmd)
- {
--	struct smb2_lock_req *req;
--	unsigned int len, lock_count, i;
--
--	if (cmd == SMB2_CANCEL_HE || cmd == SMB2_CLOSE_HE ||
--	    cmd == SMB2_LOGOFF_HE)
--		return true;
--	if (cmd != SMB2_LOCK_HE)
--		return false;
--
--	req = ksmbd_req_buf_next(work);
--	if (req->hdr.NextCommand)
--		len = le32_to_cpu(req->hdr.NextCommand);
--	else {
--		len = get_rfc1002_len(work->request_buf);
--		if (len < work->next_smb2_rcv_hdr_off)
--			return false;
--		len -= work->next_smb2_rcv_hdr_off;
--	}
--
--	lock_count = le16_to_cpu(req->LockCount);
--	if (!lock_count || len < offsetof(struct smb2_lock_req, locks) ||
--	    lock_count > (len - offsetof(struct smb2_lock_req, locks)) /
--			 sizeof(struct smb2_lock_element))
--		return false;
--
--	for (i = 0; i < lock_count; i++) {
--		if (le32_to_cpu(req->locks[i].Flags) != SMB2_LOCKFLAG_UNLOCK)
--			return false;
--	}
--	return true;
-+	return cmd == SMB2_CANCEL_HE || cmd == SMB2_CLOSE_HE ||
-+	       cmd == SMB2_LOGOFF_HE || cmd == SMB2_LOCK_HE;
- }
- 
- static bool smb2_session_kerberos_expired(struct ksmbd_session *sess)
-@@ -1132,7 +1108,7 @@ int smb2_check_user_session(struct ksmbd
- 			pr_err("compound request on a non-valid session (state %d)\n",
- 					work->sess->state);
- 			if (smb2_session_kerberos_expired(work->sess) &&
--			    smb2_session_expired_cmd_allowed(work, cmd))
-+			    smb2_session_expired_cmd_allowed(cmd))
- 				return 1;
- 			return smb2_session_kerberos_expired(work->sess) ?
- 				-EKEYEXPIRED : -EINVAL;
-@@ -1144,7 +1120,7 @@ int smb2_check_user_session(struct ksmbd
- 	work->sess = ksmbd_session_lookup_all_states(conn, sess_id);
- 	if (work->sess) {
- 		if (smb2_session_kerberos_expired(work->sess)) {
--			return smb2_session_expired_cmd_allowed(work, cmd) ?
-+			return smb2_session_expired_cmd_allowed(cmd) ?
- 				1 : -EKEYEXPIRED;
- 		}
- 		if (work->sess->state != SMB2_SESSION_VALID) {
-@@ -10454,6 +10430,19 @@ int smb2_lock(struct ksmbd_work *work)
- 	if (smb2_compound_has_failed(work, &rsp->hdr))
- 		return -EACCES;
- 
-+	/* An expired session may release byte-range locks, not take them. */
-+	if (work->sess && smb2_session_kerberos_expired(work->sess)) {
-+		lock_count = le16_to_cpu(req->LockCount);
-+		for (i = 0; i < lock_count; i++) {
-+			if (le32_to_cpu(req->locks[i].Flags) !=
-+			    SMB2_LOCKFLAG_UNLOCK) {
-+				rsp->hdr.Status = STATUS_NETWORK_SESSION_EXPIRED;
-+				err = -EKEYEXPIRED;
-+				goto out2;
-+			}
-+		}
+--- a/fs/smb/smbdirect/connection.c
++++ b/fs/smb/smbdirect/connection.c
+@@ -1265,11 +1265,21 @@ err:
+ flush_failed:
+ alloc_failed:
+ 	atomic_inc(&sc->send_io.credits.count);
++	wake_up(&sc->send_io.credits.wait_queue);
+ credit_failed:
+ 	atomic_inc(&sc->send_io.lcredits.count);
++	wake_up(&sc->send_io.lcredits.wait_queue);
+ lcredit_failed:
+-	atomic_add(batch->credit, &sc->send_io.bcredits.count);
+-	batch->credit = 0;
++	/*
++	 * The batch credit of a batch of the caller is given back by
++	 * smbdirect_connection_send_batch_abort() or
++	 * smbdirect_connection_send_batch_flush().
++	 */
++	if (batch == &_batch && batch->credit) {
++		atomic_add(batch->credit, &sc->send_io.bcredits.count);
++		batch->credit = 0;
++		wake_up(&sc->send_io.bcredits.wait_queue);
 +	}
-+
- 	if (work->next_smb2_rcv_hdr_off &&
- 	    !has_file_id(req->VolatileFileId)) {
- 		ksmbd_debug(SMB, "Compound request set FID = %llu\n",
+ bcredit_failed:
+ 	return ret;
+ }
 
 
