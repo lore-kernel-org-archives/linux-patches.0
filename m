@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443355;
-	b=YYMiH7yemadRBCMzEe6Q7kuEhonDqOHT2CMkVBx2JBXg77qgg9KqusD7iHkHmhT7ngSU
-	 t5WBR7GDbQLx13SjjdA+7+eblXKtQ+O4YwOrHCWFSRed6zNnROLhTnNLUMVyLhDc1fKbL
-	 fjtinJBefreocynhZTmPhiyEUGFXiSUAZUgBWyrs8X8K6IMygTcLtQdzBIIjGYKvYCjJB
-	 Vc9y9Na6byqmO3ItR5tKEPh2wYHL/ky6DhjWTLWI1Sa/fJf88DgEffl5ndN776Q4uYX6d
-	 +U5dqyP/e6Cn8+ONO8kRUv6tawyqFAwwcXu/U/8o92ZT9q6zzFS9pesZCVGApL2lEHw==
+	t=1797443358;
+	b=N/3XSqAGrmvdIXFNE3t3MVuUSLuDaLRk1Uzv10xDZou60AlhGmGo+TlSr/raiVhwEcHI
+	 +0rWGvaIZL9d0JoX5BhU/Y2gCtxHqGAW6W+rTMDK0HpWy8lWkvJDQ+2nkNr2iiEyUm78m
+	 RRuTLppoX7cC10t6rZfPfuwa2tNVd/JIA5DkKrjj/WLxuHE1iQLZMUc1tkw+rPDrB6fra
+	 8eN/uFRJNriw4EyE8iPaoLhXnMTfxq9yOGKSG1Yf8SpRg1gIIULP8kAkxOkJ9bOhSFQCu
+	 q47w10YVwVo2RoZ8rK/0sic6/H5fUL65WRaasCko8YMkR7qqdDDn0KeUZzHl+Emy4hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9DJt6rR/Bz5CBVAfWyskY3ZYRfxj7Q5/lulktvtsUgk=;
-	b=XrtHYdbfKdOkxfn3mlGl77hEP4yskEvmBpsAd9z/G6+EdGZ8knp0HQHW+zSYiVtwSM3W
-	 dRoh9I+vOfhx/b8K+ZeZBoft+FfvV587EWFNbPB1bKFYrsGagI4iZd1TwjEbXxYBOYbdz
-	 meyKXNl+Ihbu+REK2OPN0fqTAlavpSII2TbxWrTagV+Kdsfb7pCPay1MQWPDMJF8/0K+K
-	 vRFGju+17DY1fGYLAYeOEP+3S64jGs29XFlkEWj515Iefi0SDDuLFsAyQ+5rYtFcv9F/E
-	 9LQEiyitQgCSW6bkSijKQJT70ojMy+MNAb+ZyaZ0FWJaEprvChoeMR/OIYu3SaDWxaw==
+	bh=okLAAzAOf/PDb2kRIxkPIKhMgX4TmRxIZOYcdX5sRTw=;
+	b=GNqAf5pA8fsluly2f53npRRCOoIAEeseAv6RXj353Xuxf1NabylBM21nLFwdX4pBj/F8
+	 LR/eTsy6Q5SA2xViaALzvEqFAMqSKAcerSRJ79gHTn6uGoTmwgzl1G/MW9qopTzX/OXr/
+	 5W6yH+F+yYu0Z5qiwikt+stsNpk/W3Q/cmH/RNWeC8pk1cZnZR1M5mEGLJjBqXMV5b1YM
+	 zwMZNKNh1HOW8XFxhBOg8dk7vcomjs3fw4MZKnrPjYBWk5lIxHph+LJqN3XrlChzYi8m8
+	 Hyq3Rm5IfycLn0lsWZAnYXem5Fq10mAAqlnluju9Q1D2DcglSDE1hu4oC1XZtLW9Pfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJMaStgW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="REx2a/yM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D52606A31D;
-	Wed, 16 Dec 2026 17:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A15606A322;
+	Wed, 16 Dec 2026 17:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJMaStgW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D091F00936;
-	Wed, 16 Dec 2026 17:49:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=REx2a/yM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44901F00936;
+	Wed, 16 Dec 2026 17:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443355;
-	bh=9DJt6rR/Bz5CBVAfWyskY3ZYRfxj7Q5/lulktvtsUgk=;
+	s=korg; t=1797443358;
+	bh=okLAAzAOf/PDb2kRIxkPIKhMgX4TmRxIZOYcdX5sRTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AJMaStgWckuErhviaphht0f2Qw+Hh7xi9dQxrQ7PzGcfQBwPO3pRLckWtm4LQLIgR
-	 UaTGf8irYYPfJZEcLGejBZ7RWBPsnLG6vcUt1JXKR+7roLSLBuVxqGq9lHmuMu4aRH
-	 kxTwvaju3gcpU+7pYgLenCRCbYQ3MC+PFp2CZnVc=
+	b=REx2a/yMttrjKb9uPu6Ka3Zf+pg2X72wZwXNFUTKqgMxJNCtSN0hNJ6rpMy7ciTOp
+	 saCL+ZQ4hMlhz4s6uE0s0TcYwY5Ycp09HMsN7tPTIm6dVDGSjRzDw6ljWRUy0XN1ew
+	 QUb/Uk9vBrh6DoB2tuIGY2DyPyOnxDwaJU0VRJBA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haipeng Lin <jimmie.lin@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.6 355/631] pinctrl: qcom: sc8180x: Add missing dual edge GPIO IRQ errata flag
-Date: Wed, 16 Dec 2026 15:48:51 +0100
-Message-ID: <20261216145303.524662046@linuxfoundation.org>
+Subject: [PATCH 6.6 356/631] pinctrl: qcom: spmi-gpio: dont cache new config until we know its applied
+Date: Wed, 16 Dec 2026 15:48:52 +0100
+Message-ID: <20261216145303.549446594@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,45 +66,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit a67b4f18ae1c0c8597e2e4804c6f5460450418e0 upstream.
+commit 21d7ff7d6531b3420727539f04470ddae499592b upstream.
 
-Wakeup-capable GPIOs on SC8180X use the PDC as their parent interrupt
-chip. Like the SM8150, the PDC on SC8180X does not support dual-edge
-interrupts, so dual-edge GPIO interrupts only fire on a single edge
-unless emulated by the TLMM driver via wakeirq_dual_edge_errata.
+pmic_gpio_config_set() modifies the in-memory settings cache before
+performing any register writes. If any of the calls to pmic_gpio_write()
+fails, the modifications are never reverted and the real state diverges
+from what linux stores in memory.
 
-On SC8180X boards with a gpio-keys lid switch (e.g., Lenovo Flex 5G,
-Surface Pro X) this causes the falling edge (lid close) to stop trig-
-gering interrupts after the first suspend/resume cycle, preventing the
-system from suspending again when the lid is closed.
+Work on a local copy of the relevant pad and only modify the cache after
+all writes succeeded.
 
-Enables wakeirq_dual_edge_errata for SC8180X. Feature tested on a
-v7.3.3 tree for the Surface Pro X with this patch applied, the lid
-switch on TLMM GPIO 121 (PDC pin 89) now works after the first resume.
-Without this patch opening the lid raised an interrupt but not on
-close.
-
-Fixes: 97423113ec4b ("pinctrl: qcom: Add sc8180x TLMM driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-Link: https://patch.msgid.link/20261114-up-sc8180x-pinctrl-dual-edge-v1-1-aaa31ad633f3@gmail.com
+Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
+Closes: https://sashiko.dev/#/bug/linux-49f0403d-732b-497d-980c-109c36c92597
+Link: https://patch.msgid.link/20261110-qcom-spmi-gpio-cache-sync-v1-1-190440d0ef3e@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pinctrl/qcom/pinctrl-sc8180x.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/pinctrl/qcom/pinctrl-spmi-gpio.c |   11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
---- a/drivers/pinctrl/qcom/pinctrl-sc8180x.c
-+++ b/drivers/pinctrl/qcom/pinctrl-sc8180x.c
-@@ -1600,6 +1600,7 @@ static struct msm_pinctrl_soc_data sc818
- 	.ngpios = 191,
- 	.wakeirq_map = sc8180x_pdc_map,
- 	.nwakeirq_map = ARRAY_SIZE(sc8180x_pdc_map),
-+	.wakeirq_dual_edge_errata = true,
- };
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+@@ -477,12 +477,14 @@ static int pmic_gpio_config_set(struct p
+ 				unsigned long *configs, unsigned nconfs)
+ {
+ 	struct pmic_gpio_state *state = pinctrl_dev_get_drvdata(pctldev);
+-	struct pmic_gpio_pad *pad;
++	struct pmic_gpio_pad *old, *pad, cpy;
+ 	unsigned param, arg;
+ 	unsigned int val;
+ 	int i, ret;
  
- static const struct msm_pinctrl_soc_data sc8180x_acpi_pinctrl = {
+-	pad = pctldev->desc->pins[pin].drv_data;
++	old = pctldev->desc->pins[pin].drv_data;
++	cpy = *old;
++	pad = &cpy;
+ 
+ 	pad->is_enabled = true;
+ 	for (i = 0; i < nconfs; i++) {
+@@ -648,8 +650,11 @@ static int pmic_gpio_config_set(struct p
+ 	val = pad->is_enabled << PMIC_GPIO_REG_MASTER_EN_SHIFT;
+ 
+ 	ret = pmic_gpio_write(state, pad, PMIC_GPIO_REG_EN_CTL, val);
++	if (ret < 0)
++		return ret;
+ 
+-	return ret;
++	*old = cpy;
++	return 0;
+ }
+ 
+ static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
 
 
