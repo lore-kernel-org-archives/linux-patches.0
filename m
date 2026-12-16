@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444632;
-	b=iD5BwT+d8zCLKGohDnfPeZOANZb0tqKVxS/SjjLzMUvn+gDBnRJRPA7iuv1wWss7UzvR
-	 rGNVV9nT83XiwUmCnxoYtDf8Y3gruxrRDocTrnK8lrwkXBnxbkJXmXhQb/fz5b3Jio0iT
-	 yDSkmeEZYhJ/aFUDamB8Y4SHnHN4nbB+0lku/NCaah5Y2pPr4QoT8gjUDT5xBlJksTYCM
-	 H7MH/nsUu3QRYPMx5zY6G0NIimfnhNEJr/6hWxZegtwPuzjQntuAvDGA8EwLlQrhGxuuk
-	 VNpmOXbVsDZ85HrKkF618D12Mq6hYQLJwtuMAmzoGK632wjM/+S4390etOfs0AOCsRQ==
+	t=1797444635;
+	b=yaliCV5RvtPlYGvE9ivuo09R2Y3FU6dkklYbTUutPxomI+uwj2ADUzE26e59Rk2KRV3H
+	 mrXqetQR+9nW2i/uhB0Vt05ieSlz/NXhch2EIjIXcLyHWa8nGgtNvRQeHoKS57xByi6NN
+	 PJI2sTmYtMuoTJtOaXDErh03/+bxl2IAkuR3UDueSxaT4vCIiqKEw/C7uxkWhF8Gw41KW
+	 4hhgEkigGInsbJvKnTZzfFiPF7JbE5J/PTAVXNiuf3EDAImvfruJwkG8qZnK7ElyYC6BD
+	 H/EVc45kEenO10imgH+rm1gej9l7QOXuhTIMIeMhBNBGESx2IPmFKhUdc5PoD1RvP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HJD33GCIJTKpDpeB0vu3FCifLLfWVM9oekE1ADbNjjg=;
-	b=C7HNwvBAFbQHJqr1co3tW1gwMfJR7FxQtX3cE9tia9K7SDAIHM5PfKLQEKEzL79SHI3a
-	 IorLeh4XGHZ9YQBOePgGD8mOqvrPjeRo7V4CrVCWtJ3gs5GI/DHMGRPrimadiIo6uUDSf
-	 LCydv9HeUibrPT39WWCSKxcGBlQ6+fhQisccm9rjOWpOC58oNV1KNlj6h0rcXFmV8+MsY
-	 oQAsS67L4gfkE15gxD7gMcX1fylUhXoHuIt6eMU8yj1KmTmoGZE28Yof9pW0GJFCgldF7
-	 jMrcQ2G957iEMlTN+Uic0iOCSCUv7JdLoYwGFlTdaVo/nvPG2D8t+oU+te+tWkt1FxA==
+	bh=HMkaHPbd5iSax2wAPlvqYBcVY1b0kYt+14RI4c2/wFQ=;
+	b=mU+y/FyS0bjC1xUH8B/7SpBEcz4FDFNgKMyL/naxebPaYmIZukGC9ERRWLFNyE0E7asV
+	 peEZXj/cJM658ldWe7KwxwyPZx1Bavxz9Id0sPBVztiWWz8B8kWFdkcWCmINOZiCM8D5o
+	 dmBZrJhF42Jrit0JiqjZDj8jmofqsYYHmlfVXr9nLLGuMsW2iD17p371yKaDOb9WMM7Jt
+	 8TlDJgElyU5S5AE7noXnYAIuSP/PTYjN9h5E5/dP87Qs0MWM01bK0uJO10pJ4HrH944Fq
+	 UkcGF5IluTunxuQ9yPpb+Z3eXOONiqrZp+94V6Pq8DUsGE7sec9DdsjWVOHy1r+i6Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8EEi9qi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQ5CJ7AA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D16606A332;
-	Wed, 16 Dec 2026 18:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F41C606A336;
+	Wed, 16 Dec 2026 18:10:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8EEi9qi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCA471F01568;
-	Wed, 16 Dec 2026 18:10:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQ5CJ7AA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89B21F00936;
+	Wed, 16 Dec 2026 18:10:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444632;
-	bh=HJD33GCIJTKpDpeB0vu3FCifLLfWVM9oekE1ADbNjjg=;
+	s=korg; t=1797444635;
+	bh=HMkaHPbd5iSax2wAPlvqYBcVY1b0kYt+14RI4c2/wFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e8EEi9qirPdpNzs8Yl52Qizub6gvzFWx/MBbwl/iVRZsHKv0BcBSrA1Ei33XL+qb6
-	 l8HPXds36A3m7GNdlWgeDKx9JUCdjncGbsg8+oZ/yJixUGwbnE9oyFHrJTPtlZwL2o
-	 2MkOBkcKHQaUQtK8SZVc8IdInEbG3vIUc8fKR1qg=
+	b=OQ5CJ7AAL2OKAsMUIp1U6WnxGNc0ZNPtVzaET91GrXTjn4QkmE1LvitgZ9uDxRpDk
+	 +f+Deft/XmJW+aOk5KCyzEE3imQ8Z4FxSq9qb/devcGQahogoAliRDhGppEZdOsSPV
+	 IsGS8xCznJuWkxmJuAHhY287oYSSw0eBqSug7m4E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Ellerman <mpe@ellerman.id.au>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 178/540] selftests/powerpc: Convert pmu Makefile to for loop style
-Date: Wed, 16 Dec 2026 15:47:15 +0100
-Message-ID: <20261216145251.075268873@linuxfoundation.org>
+Subject: [PATCH 6.1 161/540] net: Leave sk_stream_wait_memory() once the socket is dead
+Date: Wed, 16 Dec 2026 15:46:58 +0100
+Message-ID: <20261216145250.602509213@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,103 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Ellerman <mpe@ellerman.id.au>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 822a04957cc5e675570645f506270797a1cf2865 ]
+[ Upstream commit 430775a30b1f2d3998d2201b74be0e8e502dedbf ]
 
-The pmu Makefile has grown more sub directories over the years. Rather
-than open coding the rules for each subdir, use for loops.
+When an sk_msg prog redirects data to the egress of another socket, the
+sender calls tcp_sendmsg_locked() on that socket. The sender holds a
+reference to the sock, but not to its file. Thus __tcp_close() can call
+sock_orphan() while the sender sleeps in sk_stream_wait_memory().
+sock_orphan() sets SOCK_DEAD and sets sk_wq to NULL.
 
-Signed-off-by: Michael Ellerman <mpe@ellerman.id.au>
-Link: https://msgid.link/20240422133453.1793988-1-mpe@ellerman.id.au
-Stable-dep-of: 6648db997a0b ("selftests/powerpc: override EMIT_TESTS instead of the emit_tests rule")
+After the sleep the loop continues and does not test SOCK_DEAD. The
+subsequent sk_set_bit() can dereference the NULL sk_wq. The tests of sk_err
+and sk_shutdown do not always stop the sender. sock_error() clears sk_err,
+and __tcp_close() can call tcp_disconnect(), which clears sk_shutdown. The
+sender then adds data to the write queue of the dead socket, and
+inet_sock_destruct() warns.
+
+Leave the loop with -EPIPE when the socket is dead after the sleep. The
+function already tests SOCK_DEAD before remove_wait_queue() for the same
+reason. A caller that has the socket open never sees SOCK_DEAD.
+
+Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261102072112.4160195-9-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/powerpc/pmu/Makefile | 43 ++++++++++----------
- 1 file changed, 22 insertions(+), 21 deletions(-)
+ net/core/stream.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/powerpc/pmu/Makefile b/tools/testing/selftests/powerpc/pmu/Makefile
-index a284fa874a9f1..48edd0af66f1e 100644
---- a/tools/testing/selftests/powerpc/pmu/Makefile
-+++ b/tools/testing/selftests/powerpc/pmu/Makefile
-@@ -8,7 +8,9 @@ EXTRA_SOURCES := ../harness.c event.c lib.c ../utils.c
- top_srcdir = ../../../../..
- include ../../lib.mk
+diff --git a/net/core/stream.c b/net/core/stream.c
+index 30e7deff4c551..f2b68c3a7a457 100644
+--- a/net/core/stream.c
++++ b/net/core/stream.c
+@@ -147,7 +147,11 @@ int sk_stream_wait_memory(struct sock *sk, long *timeo_p)
+ 				    (sk_stream_memory_free(sk) && !vm_wait),
+ 				    &wait);
+ 		sk->sk_write_pending--;
+-		if (ret < 0)
++		/*
++		 * A sender which sockmap has redirected to sk does not keep it
++		 * open. A dead socket has no sk_wq.
++		 */
++		if (ret < 0 || sock_flag(sk, SOCK_DEAD))
+ 			goto do_error;
  
--all: $(TEST_GEN_PROGS) ebb sampling_tests event_code_tests
-+SUB_DIRS := ebb sampling_tests event_code_tests
-+
-+all: $(TEST_GEN_PROGS) $(SUB_DIRS)
- 
- $(TEST_GEN_PROGS): $(EXTRA_SOURCES)
- 
-@@ -22,12 +24,16 @@ $(OUTPUT)/count_stcx_fail: loop.S $(EXTRA_SOURCES)
- 
- $(OUTPUT)/per_event_excludes: ../utils.c
- 
-+$(SUB_DIRS):
-+	BUILD_TARGET=$(OUTPUT)/$@; mkdir -p $$BUILD_TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -k -C $@ all
-+
- DEFAULT_RUN_TESTS := $(RUN_TESTS)
- override define RUN_TESTS
- 	$(DEFAULT_RUN_TESTS)
--	+TARGET=ebb; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET run_tests
--	+TARGET=sampling_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET run_tests
--	+TARGET=event_code_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET run_tests
-+	+@for TARGET in $(SUB_DIRS); do \
-+		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
-+		$(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET run_tests; \
-+	done;
- endef
- 
- emit_tests:
-@@ -35,34 +41,29 @@ emit_tests:
- 		BASENAME_TEST=`basename $$TEST`;	\
- 		echo "$(COLLECTION):$$BASENAME_TEST";	\
- 	done
--	+TARGET=ebb; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests
--	+TARGET=sampling_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests
--	+TARGET=event_code_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests
-+	+@for TARGET in $(SUB_DIRS); do \
-+		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
-+		$(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests; \
-+	done;
- 
- DEFAULT_INSTALL_RULE := $(INSTALL_RULE)
- override define INSTALL_RULE
- 	$(DEFAULT_INSTALL_RULE)
--	+TARGET=ebb; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET install
--	+TARGET=sampling_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET install
--	+TARGET=event_code_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET install
-+	+@for TARGET in $(SUB_DIRS); do \
-+		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
-+		$(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET install; \
-+	done;
- endef
- 
- DEFAULT_CLEAN := $(CLEAN)
- override define CLEAN
- 	$(DEFAULT_CLEAN)
- 	$(RM) $(TEST_GEN_PROGS) $(OUTPUT)/loop.o
--	+TARGET=ebb; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET clean
--	+TARGET=sampling_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET clean
--	+TARGET=event_code_tests; BUILD_TARGET=$$OUTPUT/$$TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET clean
-+	+@for TARGET in $(SUB_DIRS); do \
-+		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
-+		$(MAKE) OUTPUT=$$BUILD_TARGET -C $$TARGET clean; \
-+	done;
- endef
- 
--ebb:
--	TARGET=$@; BUILD_TARGET=$$OUTPUT/$$TARGET; mkdir -p $$BUILD_TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -k -C $$TARGET all
--
--sampling_tests:
--	TARGET=$@; BUILD_TARGET=$$OUTPUT/$$TARGET; mkdir -p $$BUILD_TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -k -C $$TARGET all
--
--event_code_tests:
--	TARGET=$@; BUILD_TARGET=$$OUTPUT/$$TARGET; mkdir -p $$BUILD_TARGET; $(MAKE) OUTPUT=$$BUILD_TARGET -k -C $$TARGET all
- 
- .PHONY: all run_tests ebb sampling_tests event_code_tests emit_tests
+ 		if (vm_wait) {
 -- 
 2.53.0
 
