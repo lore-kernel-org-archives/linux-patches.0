@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442323;
-	b=zmWIGJOSJPhygrJNqT4yqqVUoM0iATUFy2LfIJfUSnaGucYsE0D++EpmrvM4+oQDR58b
-	 2ZBI8rIi7bwe7C4MaW1agwlcH9/JxGtYT9BDS9rEc7EnO4NrqnJEKPX3Cj8Rk0ZOvqzjv
-	 1TjBojMChEWQ3p5xBPDmwl2Eup3Ml541jrPeHGSrddAe56VsxkwMUhm0OqYmnKzUyQzTx
-	 P62J5bRNBTxZaXRuIUkrNvcop/nmixkudklvvjy4+mPKvZgE6IQ+0G1ztBIb8MOLbcAnr
-	 +FJchyQfWVv4CwSPGeKs9xDiRFoKE4fR9SPTl7NAaUakhHHqWl6qzUrEf+Vpb2LOjjQ==
+	t=1797442326;
+	b=v9xH7X8U0SHBeGjbZJreFv+idjUd6vgLNBJeNDds7Rc0ebry5RHHsP3fy0LBSFcQeBIh
+	 WVxP2zJ4Djju1RqgjFkLDTpt+Ti3txcurDPQu65wdiv7ksbdbxctjUR85llTjkL4Kf+a6
+	 5qgy21DMlEV++TX6ALBalzQ2dZjht7wM1q/O9MOzdQLhqup51WvsxCSKMiOSLzjHQS0ig
+	 PJARnGi0Uo1v/Xb3jFTvDN29kqJCo2GIPmnpqs5Gnwn8ez6PhQg2lwU0iIDeIeM0sJZP5
+	 P7J2LmD8HDcoZ0oOziL4JgklitbWhCzIH6rKmK8DDYb8t4jl/ApVbr8uJ3tJ/dCkObQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442326;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ADVwfCm0RVzu83QBjHL2zSSvqcldcYrSLyMo4EYi6BI=;
-	b=jlsmZvzX+Hkh+MFPSFjdKurE3HpaQux1GvCgJ1PD+aAFUTVOcaOQV3tD15eES/lRtHSd
-	 anU12GhpqzZt2iyuZfS6+kxV3Z7zOp5WTwNv81zt/btSgMNP8wD37s7145imGKSyMsnwO
-	 Ks7PiGkEQFVXDSjUUC2KYyZGvwi8gzBeoOzi/FJTDRkouOhLmrkM98eFUXjIfMlNabtZr
-	 espsWBU0bCcYaTTu+lYIUIZxbbS957wb9Q05kUhtDwebmiEQruUuDd3eT90sDE9JjkTeF
-	 qBbqAQlmUxA6MOwDX3mQJcSNsNzFY7X140kEoTaTJ7ymeGIBuRQ2MKzie4BYNA75QGA==
+	bh=RTGxYq3aa+oCOeood3Wl5I8WoxX0JX9IrmFEBqjC8gg=;
+	b=wwROqxyqugcBaa/k7vmmeQW037/7hHYOJEMUJcDAxaqdyAqaDCgfia3Tv2FOqbNIWXuB
+	 CnZoDNczfZTtpbPn1vNiPmzs1AfRcNHqI4dGyme1uwBNqRuGgZxADA2p1m5CaSpfSMuZ3
+	 IfFw+K2aULv/bM+pCJ1wIiXiEUNXA8i3DSlH5zEbK1Mjb2rmtimjGum+sJVfVwBnBlsAY
+	 GK+XvD3UegHZ0wKav3IkpdCgXONs+UzWlXAR9kxhkqUswHQRXesxs5WZC9yRzCRl09L41
+	 Tm7hJmf4TTxDbllRlDHQL++hgYEKtVnhiZFJ+3UE5/fsBbSEOEGucqseT681jfoZrsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9SgAbXQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aIVyOs5f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F50606A31D;
-	Wed, 16 Dec 2026 17:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D75606A31D;
+	Wed, 16 Dec 2026 17:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9SgAbXQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74841F01570;
-	Wed, 16 Dec 2026 17:32:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aIVyOs5f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90431F01562;
+	Wed, 16 Dec 2026 17:32:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442323;
-	bh=ADVwfCm0RVzu83QBjHL2zSSvqcldcYrSLyMo4EYi6BI=;
+	s=korg; t=1797442326;
+	bh=RTGxYq3aa+oCOeood3Wl5I8WoxX0JX9IrmFEBqjC8gg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h9SgAbXQD+hwDMjlkz/khbt8pg0yPjo2teJfIJhAOFagWDpEq5urCwxv5va8GsQui
-	 luPlaQ/iqlwxlCxJzjbMIVi8zYHhMC7g95NBc6sj1jWKc/MDPbkTP+ZeKyR2Be8T47
-	 kgCO+zZ4ADkrwiTNDmK3rkVieg4QJocLs6oQMhHk=
+	b=aIVyOs5fc32H20T5qOyNK1voM9fZn4IAtfgyS8ars79ycJWyOd1ofUXi/lbJ3Bopu
+	 bnPQ6YuqytOn+VL/sZiiv5QinT2UkHTak8Hz1yagWEcTv0QaT9KXOSCSE3ycW4ykk4
+	 Cv/Qw7oFAQlFbtpJNIlLJavCH/egk8LXu38td4YE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.12 740/747] smb: client: fix shift of SID authority[0] in sid_to_key_str()
-Date: Wed, 16 Dec 2026 15:53:30 +0100
-Message-ID: <20261216145325.097451538@linuxfoundation.org>
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>
+Subject: [PATCH 6.12 714/747] misc: fastrpc: fix NULL rpdev dereference when session alloc fails
+Date: Wed, 16 Dec 2026 15:53:04 +0100
+Message-ID: <20261216145324.479690669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,49 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
 
-commit b2599ac91a8f489e7c65e3adf999d48cf060173b upstream.
+commit 85f055e32e9fdb2059a281d2898666c442f839b7 upstream.
 
-sid_to_key_str() builds the description of the cifs.idmap key from a
-SID. The identifier authority is a 48-bit big-endian number held in six
-bytes, and the function assembles it by shifting authority[5]..[1] by 0,
-8, 16, 24 and 32 bits. authority[0] is then shifted by 48 instead of 40,
-which leaves bits 40-47 empty and puts the top byte in bits 48-55.
+When a fastrpc client process dies abnormally without closing its file
+descriptor, fastrpc_device_release() is never called and the compute-cb
+session slot is never freed. The abnormal client death on the DSP side
+triggers a glink channel teardown which propagates up through the rpmsg
+bus and calls fastrpc_rpmsg_remove().
 
-A SID whose first authority byte is not zero is therefore converted to
-the wrong string, and the idmap upcall is asked to map a SID other than
-the one the server sent.
+fastrpc_rpmsg_remove() nulls cctx->rpdev before calling
+misc_deregister(). If a concurrent open() enters fastrpc_device_open()
+in this window and fastrpc_session_alloc() returns NULL (sessions
+exhausted by the leaked slot), the error path dereferences
+cctx->rpdev->dev causing a NULL pointer dereference:
 
-The value can also need 14 hex digits, while SID_STRING_BASE_SIZE
-reserves room for "-0x" plus 12. With a revision of two or three digits
-the string no longer fits and sprintf() writes one or two bytes past
-the size requested from kmalloc().
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  pc : fastrpc_device_open+0x1b8/0x258 [fastrpc]
+  Call trace:
+   fastrpc_device_open+0x1b8/0x258 [fastrpc] (P)
+   misc_open+0xd8/0x1a0
 
-Shift authority[0] by 40 so that the authority is the 48-bit value the
-comment and the buffer size expect.
+Fix by moving misc_deregister() before rpdev = NULL. misc_open() and
+misc_deregister() both take misc_mtx, so misc_deregister() will either
+block until fastrpc_device_open() completes or prevent new opens from
+entering it entirely.
 
-Found by a static analysis tool.
-
-Fixes: 193cdd8a2930 ("cifs: fix SID binary to string conversion")
+Fixes: 7c11df42d0c7 ("misc: fastrpc: Fix device_open when no session is available")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
+Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Fixes: 46248400d81e ("misc: fastrpc: reject new invocations during device removal")
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261127104354.8452-2-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsacl.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/misc/fastrpc.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -149,7 +149,7 @@ sid_to_key_str(struct smb_sid *sidptr, u
- 	id_auth_val |= (unsigned long long)sidptr->authority[3] << 16;
- 	id_auth_val |= (unsigned long long)sidptr->authority[2] << 24;
- 	id_auth_val |= (unsigned long long)sidptr->authority[1] << 32;
--	id_auth_val |= (unsigned long long)sidptr->authority[0] << 48;
-+	id_auth_val |= (unsigned long long)sidptr->authority[0] << 40;
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -2475,6 +2475,12 @@ static void fastrpc_rpmsg_remove(struct
+ 	struct fastrpc_user *user;
+ 	unsigned long flags;
  
- 	/*
- 	 * MS-DTYP states that if the authority is >= 2^32, then it should be
++	if (cctx->fdevice)
++		misc_deregister(&cctx->fdevice->miscdev);
++
++	if (cctx->secure_fdevice)
++		misc_deregister(&cctx->secure_fdevice->miscdev);
++
+ 	/* No invocations past this point */
+ 	spin_lock_irqsave(&cctx->lock, flags);
+ 	cctx->rpdev = NULL;
+@@ -2482,12 +2488,6 @@ static void fastrpc_rpmsg_remove(struct
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
+ 
+-	if (cctx->fdevice)
+-		misc_deregister(&cctx->fdevice->miscdev);
+-
+-	if (cctx->secure_fdevice)
+-		misc_deregister(&cctx->secure_fdevice->miscdev);
+-
+ 	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
+ 		list_del(&buf->node);
+ 
 
 
