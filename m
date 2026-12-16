@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435734;
-	b=KFIvmp7nSDL8RG7lokr4BKr9U4HK7VMobB9QvHXrY8ps9Oqjujh1WaNEryNrJ9EsV7/M
-	 KTrCt/DfWqAAVshL2AjVEAJ8TMu5hSbIxYDGK0k7uIufGvNDHjDzMZlLhZmlVoS9ZQZ+h
-	 zwpiu6Kd3c8r+bu9bP+wUyBKrd7eawXwEYW5YVOwpjyi3iBBvfB0RNYTzBEXH6Vxjmmwg
-	 vQBzbp8Rh4iiTi7X2Q1YKo0cqsv+SNO9LYdtJtQ7ssIHFhdhG1iUszXIpqcvHUCR4Fs8I
-	 OcnqxJVvXdDzrxTKFHvSJACw8El1GIxC3METxW8b7fFj7Z3s/rEPsNKrii0JfZhttbA==
+	t=1797435737;
+	b=1SbQ/wqkX02bIso9spbieQWT5I6INRDsWKPGVK5qRvDIdQVredo2DzDaoWlSJG1QTrMH
+	 PVU76URk1ngLoU/t2sZcg2XxvWp6G8oYbZi4pRxA4LXoaNRd1vi97YSsd0MkxFVv3gaIV
+	 jcQd6ejDBreKbhWqm0dQXT7p5x5IkHTFycFFpITyc9LXh2K7df8PFu+ogpMCXKgg3AOMs
+	 xEoVphBADGf7XOnBTEUimPp4fNBwaI+yF2oQboai1Wl7FZvWhifPyGHr/FIyyE33TxMdb
+	 YehzZrpW/PQjAzSMP3K0qmmYcHg7CrW4Q+FPb759LdIrj/HRTsK6b7wJiQzg1JqoaNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435737;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6T2SXupQPtOaQ4ZmtiHflkF4+LzVUulJxWj1edpMD0g=;
-	b=B1Twe2JvFKQLpkpKSrIOi7q2YfQRjmWLblOHe9tNSMdajD4ovP5zywyEnRgu2ZB8+N5z
-	 mFFLvcwPcwI7nvbr8kVAWPKaqDpjvLRycN14+KoR8CTNM6FfUVxWfjTLkbsqKGCtUoCDw
-	 uqWKS2KOIt2ExUSw7d373cIDtfB0bqROHwJdkTMve1HVOix6Th1kDRiXGAhLT+zPrOF9B
-	 hu6lE3i5jracqqtqKiMp/TP5pDFGNrLtQQxdOS8LWXON3FtQnRK9ApoQRAY/gmcv/SZEt
-	 G7jl3SIGwOmLvTcPpYzosc+VNfiGeFgKcdZSpzzPOrzCXbNVY+pNbwIHQctqv+Xrudw==
+	bh=i0+ZlvRyYHJ0zFZvPJtnB4iT7qoQ5k9DqMTsYRJ6qDE=;
+	b=3N1rnK+4EV1cCYYiiwrTANs5SE4u1vVe6PZRiwiZ3XfmZ+BIxN+hPBB1UENp8GFuKH3a
+	 4WFCoN4GK0x8/ybXpX/ti4L3idcbPg2KtP1Kf8fqMBB3BdUboZq3oAFcof3V/Fkekx6Jo
+	 FRnhx8SYCAaV0zCWBb9Rm+NHp66F04lA5ALeSZ4disyrm/2T8EFfBHutCezB/A7NLG6Rm
+	 2HLwR0KpEFcQbtE7Cdyzap0twtPirDD2b4wNmgv+lg/nx1xJVgSh4BWfR8V9GmGzT5497
+	 E27Ow8mpUWx/oyijej9qEjWt7xOfAVumgkRoyLXVjihlA/S+1jfTrdmBQWjJqfSM+Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JISCkO/o";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iJQcOY2/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7349606A333;
-	Wed, 16 Dec 2026 15:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6F3606A31D;
+	Wed, 16 Dec 2026 15:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JISCkO/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0863B1F0156D;
-	Wed, 16 Dec 2026 15:42:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iJQcOY2/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6EA1F0156C;
+	Wed, 16 Dec 2026 15:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435734;
-	bh=6T2SXupQPtOaQ4ZmtiHflkF4+LzVUulJxWj1edpMD0g=;
+	s=korg; t=1797435737;
+	bh=i0+ZlvRyYHJ0zFZvPJtnB4iT7qoQ5k9DqMTsYRJ6qDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JISCkO/or0Fgm0mbPZYxdfXikWR4IxxCH35YWF7pXyKDNwyZMOlhwfw8tVIuGmpJ2
-	 KvFnH36DF2enhhXrAvVlokdMs+CDKo0AhZ6RHeLFV9VbcyNP1YC/br4dubfxLCN6tR
-	 JeXaDkA+FcnS3pWvzNRJxZFIuKyvi/NyzSvYz40M=
+	b=iJQcOY2/IQvVYX1BWcCf3rE76PRuOAltqt+xnyMOvZ59O2SoBTz+bGzQJKjBMjpbB
+	 mgnmJtlHMN1ZJ3ZcnVW/M7yY1ebOiU6PkQxdfHFs+SEEe3ud5qUeRjonwBi/9fNhsv
+	 NTyZa8uSkP3PO98kpmzjXEC78Y3Nfsi1iAsOUkBw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 0805/1124] tap: clear the socket file pointer on release to fix a struct file UAF
-Date: Wed, 16 Dec 2026 15:49:06 +0100
-Message-ID: <20261216145402.989955230@linuxfoundation.org>
+	Mike Rapoport <rppt@kernel.org>,
+	Amir Hosseini <me@amir.fyi>,
+	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 0806/1124] tcp: avoid table_perturb overflow on single node hosts
+Date: Wed, 16 Dec 2026 15:49:07 +0100
+Message-ID: <20261216145403.018467783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,56 +70,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Amir Hosseini <me@amir.fyi>
 
-commit 602cf8a57e5b474e23240e5c86c800691cff07cd upstream.
+commit e9d9699e23504269824e7dbb9272576ced3d3b64 upstream.
 
-tap_open() stores the file in the socket embedded in the tap_queue,
-and nothing has ever cleared it when the file is released. As in tun,
-a frame written to the fd keeps the socket alive after close(), and
-sk->sk_socket->file then points to a freed struct file.
+Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
+allocate table_perturb"), table_perturb comes from
+alloc_large_system_hash(). On 64-bit hosts with more than one node with
+memory, hashdist is set and the table comes from vmalloc_huge().
+Everywhere else it needs one contiguous 256KB block.
 
-A frame written to a macvtap device on top of a bridge reaches
-nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID
-makes it read file->f_cred through that pointer, a use-after-free:
+When that block isn't there, for example after many HugeTLB pages were
+reserved at boot, alloc_large_system_hash() retries with smaller sizes
+and ignores low_limit. The caller is never told. __inet_hash_connect()
+still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
+writes past the end of the table.
 
-  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
-  Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272
+I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
+to fail just this allocation. The table was halved to 32768 entries and
+the kernel crashed on the first connect().
 
-nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so
-once the freed memory has been reused for data the user controls, f_cred
-is an address of the user's choosing and the eight bytes stored there
-are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN
-in the network namespace of the device and access to its /dev/tapN
-node, which is not world-accessible the way /dev/net/tun usually is.
+Switch to kvmalloc_array(). If a contiguous block is free, the table
+comes from the linear map. If not, kvmalloc_array() falls back to
+vmalloc(). Either way the table keeps its full size.
 
-Fix this by clearing the pointer in tap_release(), as __sock_release()
-does for other sockets. vhost-net also uses the pointer, but only
-while it holds a reference to the file.
+kvmalloc_array() was also proposed in 2022, but
+alloc_large_system_hash() was picked because it spread the table across
+NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
+large order pages from buddy allocator"). Now vmalloc() takes the whole
+table as one block from one node when it can, and only spreads the
+pages when there is no such block. That is the same case where
+kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
 
-Trees before v7.1 need the clear to be done under sk_callback_lock,
-which the netfilter readers still take there.
-
-Fixes: 501c774cb13c ("net/macvtap: add vhost support")
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261128174844.53113-3-juanagusnicco@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+Cc: stable@vger.kernel.org
+Suggested-by: Mike Rapoport <rppt@kernel.org>
+Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Amir Hosseini <me@amir.fyi>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/tap.c |    2 ++
- 1 file changed, 2 insertions(+)
+ net/ipv4/inet_hashtables.c |   10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -517,6 +517,8 @@ err:
- static int tap_release(struct inode *inode, struct file *file)
- {
- 	struct tap_queue *q = file->private_data;
-+
-+	WRITE_ONCE(q->sock.file, NULL);
- 	tap_put_queue(q);
- 	return 0;
+--- a/net/ipv4/inet_hashtables.c
++++ b/net/ipv4/inet_hashtables.c
+@@ -1310,12 +1310,10 @@ void __init inet_hashinfo2_init(struct i
+ 	}
+ 
+ 	/* this one is used for source ports of outgoing connections */
+-	table_perturb = alloc_large_system_hash("Table-perturb",
+-						sizeof(*table_perturb),
+-						INET_TABLE_PERTURB_SIZE,
+-						0, 0, NULL, NULL,
+-						INET_TABLE_PERTURB_SIZE,
+-						INET_TABLE_PERTURB_SIZE);
++	table_perturb = kvmalloc_array(INET_TABLE_PERTURB_SIZE,
++				       sizeof(*table_perturb), GFP_KERNEL);
++	if (!table_perturb)
++		panic("TCP: failed to alloc table_perturb");
  }
+ 
+ int inet_ehash_locks_alloc(struct inet_hashinfo *hashinfo)
 
 
