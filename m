@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444885;
-	b=t0kHdGhTNh8Ctf2kroc3diuVa7qU1XNzRhF4zpect5I9yv29GVPa3kmM3yL2xJUDveJZ
-	 bhfZGPax/amOVjHx7KBRGddJGfm8XwBM279pOOSf761uURjCtITH6RpfcbPGQ1efPrdCa
-	 Z8m27htFeV6xCfi7k+0ywT3KGSRXLOChmcIxlxe+8Igz+cOcKux9+Ybjvvwb2BsUgE666
-	 M0yDZNP4yjZz/M7gh54mZXvQpOX+RqRxRGSUaSXPTFtIkqjJDrtjUhtdgZAUqAxxnn1Hl
-	 4QigGUS3aIg95guVCx9EBGYW5iLPWUu9qgWBpZ0jjKP7NzYP3nTpgq0eOwvZ3/VY4vg==
+	t=1797444888;
+	b=RQkT/UndlDBTsQtTLtGrj/YCpvyLjd/jvPLF/KF1WaoXT8dt5VzfQLyLGjLv1A/S5403
+	 Pqr9NwHJnpIuvln02bKWgNrZROJWyCxHvoEgaBp8Vti0zjRHLSx8t/JYd/vH++NXGcpa+
+	 wqft6PANaISFbfNKSE7xurc25EtEdqCSxXQmzwJ9B+8jmPpIcPnLUg3NCqEXDYqKBzhNR
+	 J2XUxXzeEPcCEBWnZF5HUwo7UfYCGt8tEinAcguiTceHzx7BhLrtxA9OOHZxtdoG3vHJ2
+	 S6K08Rc9WxcPjv/McjaCoIEgXQlV+5K7MkGhAc2b0nsseYnTHf1aaDGY1D97q4xrbQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444888;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z1zDNxZ3Z1CmABRjJDQUvj/ItMaSPKjMdWZwbq4NrJk=;
-	b=QAfVGHytLeYoBxU7CGwik5rpLlEy57blkh4ckMOKEX0/9X2nviMCYUAFewPYv4EtmUuB
-	 BY3fBxWtRnIJ0rxRra6Pdwm/De5omCB7gVYj2TtZoTN/K+QEtpL6LTFGO81crJJJhTv+e
-	 4Kd0ts8jCu6QPTcAnzt0HH1q07xlj5E1WcZUxSgFq+RImR3srrDEXxbltiaKXohWQyZYs
-	 ZlArbr4fOR6feMye1vn6ceIs6mcgDOB5mPI/HqBhTVsca0bxGlDpPevJr11GpkYRXcWeK
-	 AbpcDVbT6r0hNOv5aB4Qepmxka2nZPzcU/6hOydiicRU7IBwRksD/d3S/eet9+aa3wg==
+	bh=FgDH7WGZhbExpGfjkbu/zH1wJNk8EyqdLqTpIfd7p40=;
+	b=2gQ2njp4DeYJdjOxvt6ryYlE+Q6qd20kEbAvaWyGx8fyOZUCwejMEL9oRs5dB4/Xb/0g
+	 JBIOevDtbpeSMbuDgeD1iD7ggK5aiSyeWY0dpydOeVhv0MldO5Q3F1ZAW1NLihL75yMCL
+	 RlwxWTMSCyS8D8MRoU8s0VrAf6pPVvqLxUOBcn5NcR2SAjvsO938se+/a6NDx9wAQgQqo
+	 sz0dBbmsknMG89HySkIqtEGpX0HSX/2TodiHqfx8b4FZSfS2QLW0UCyf0b4gTZJWdhW5e
+	 oBJaoLg3D78WQ5tqxtbb3gF2zhh2Bm4cyvbGZuXSWFLE2+dKNglCmygchr9vhw1aTMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WVEKR7ls;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsxIF5iT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 346C1606A682;
-	Wed, 16 Dec 2026 18:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DC4606A327;
+	Wed, 16 Dec 2026 18:14:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WVEKR7ls
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB961F00936;
-	Wed, 16 Dec 2026 18:14:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SsxIF5iT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54CE71F00936;
+	Wed, 16 Dec 2026 18:14:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444885;
-	bh=z1zDNxZ3Z1CmABRjJDQUvj/ItMaSPKjMdWZwbq4NrJk=;
+	s=korg; t=1797444887;
+	bh=FgDH7WGZhbExpGfjkbu/zH1wJNk8EyqdLqTpIfd7p40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WVEKR7ls0wLb4MB/LeUjRxu+D2CWzZfMU8KTiqCcu43wfvoIdbj8tXDDldNkwsgKe
-	 OfxSqVa44PpfbKO8nxpYbqIX7mm0h44uWnsnAbCQ+c87VvbSOf2fqWGSAsr/wIdHgZ
-	 aEgH8TfCLmDaeD75BtOr1ArzeATbg/samzzxnQVs=
+	b=SsxIF5iT3A9wt5gxiCktIkiqgPZEXUkgi/YesS71VgKqWeBAzBC+xFJFCJBmF/5p/
+	 oAp0kjjL0UUuVmMsn+4tgVAHj982m9aNEmZh/UvuwIgI9Pr51Fo3FyE3Si/Xa7pcXc
+	 QWPtkRxrurqsm/mdvw8xEkiSfXet+FdfTxzpUCjc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
+	Kaixuan Li <kaixuanli0131@gmail.com>,
 	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.1 266/540] jbd2: check return value of blkdev_issue_flush() for async commits
-Date: Wed, 16 Dec 2026 15:48:43 +0100
-Message-ID: <20261216145253.550173408@linuxfoundation.org>
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 249/540] ext4: dont read past the UAPI struct in GROUP_ADD
+Date: Wed, 16 Dec 2026 15:48:26 +0100
+Message-ID: <20261216145253.115880458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,42 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
 
-commit 9e3cb03d39332370474222437660efb2ede3be6b upstream.
+commit 46b2ccfab37b4040fa27da9d0b0cf068e5875db5 upstream.
 
-When asynchronous commits are enabled, jbd2_commit_transaction()
-calls blkdev_issue_flush() on the journal device to make the commit
-record permanent.  However the return value is ignored so if the
-flush fails, the transaction is considered committed although the
-commit record may have never reached the disk.  Abort the journal
-when the flush fails, as we already do when waiting for the commit
-record fails.
+EXT4_IOC_GROUP_ADD casts the user pointer to struct ext4_new_group_input,
+its UAPI type, but sizes the copy by struct ext4_new_group_data, the
+internal type:
 
-Fixes: f73bee49855f ("jbd2: Modify ASYNC_COMMIT code to not rely on queue draining on barrier")
-Cc: stable@vger.kernel.org
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+	struct ext4_new_group_data input;
+
+	if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
+			sizeof(input)))
+
+The UAPI struct is 40 bytes, the internal one 48.  A caller that follows
+the UAPI and allocates 40 bytes gets 8 bytes read past its object, and the
+ioctl returns EFAULT when those bytes are unmapped.  The two structs have
+differed in size for as long as I can see back -- v6.12.9, v7.2.4 and
+current master all have 40 against 48 -- so the copy has been over-reading
+the UAPI object throughout.
+
+The first 40 bytes of the two structs have the same layout, with the UAPI
+'unused' in the slot of mdata_blocks, so copying that much fills every
+field the UAPI defines.  free_clusters_count, the one field past it, is
+overwritten by verify_group_input(), and mdata_blocks is read only on the
+ext4_resize_fs() path, which builds its own group_data array.  Copy the
+UAPI size into a zero-initialised struct.
+
+Reproducible on v6.12.9 and v7.2.4 by placing a 40-byte struct at the end
+of a mapped page whose successor is unmapped: the ioctl returns EFAULT.
+
+Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261013014028.1152277-4-guolingxing@tju.edu.cn
+Link: https://patch.msgid.link/20261019131655.2583227-1-kaixuanli0131@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/jbd2/commit.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/ext4/ioctl.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/fs/jbd2/commit.c
-+++ b/fs/jbd2/commit.c
-@@ -927,7 +927,10 @@ start_journal_io:
- 	stats.run.rs_blocks_logged++;
- 	if (jbd2_has_feature_async_commit(journal) &&
- 	    journal->j_flags & JBD2_BARRIER) {
--		blkdev_issue_flush(journal->j_dev);
-+		int flush_err = blkdev_issue_flush(journal->j_dev);
-+
-+		if (!err)
-+			err = flush_err;
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1382,10 +1382,10 @@ mext_out:
  	}
  
- 	if (err)
+ 	case EXT4_IOC_GROUP_ADD: {
+-		struct ext4_new_group_data input;
++		struct ext4_new_group_input __user *uinput = (void __user *)arg;
++		struct ext4_new_group_data input = {};
+ 
+-		if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
+-				sizeof(input)))
++		if (copy_from_user(&input, uinput, sizeof(*uinput)))
+ 			return -EFAULT;
+ 
+ 		return ext4_ioctl_group_add(filp, &input);
 
 
