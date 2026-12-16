@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443935;
-	b=diCLvDJMhENV1PQ2eyqlQjIsSkTmCoWDk+L892VBaiad3/DZ9At6NFWGEd++4OpAbWua
-	 Ga3NsC2pvh4VtJtL04NrlSIr9yZGkM2NXTnxMrAaGzyIS5RSoectc+wfIsvbuOnoZVPVK
-	 LsmqC3+lbHtdGm27FpoRSjNLuGBJj5mu+6/uDThWejxd92KHVg8sQEe+Ac4i7gG0r72Ro
-	 Ow7ft/hFwmdgGf0NhVKOrlZZwJDjG8qyCX1yEMESwSRq1l8pwQvsfq529fX5tdSy73JuT
-	 aABQg5AjiENRfE9BHrXu3gFmCbVv+JMuUoE+2FboAI9YwuYGP6mvrShf2cF+X0mtCSQ==
+	t=1797443938;
+	b=AsE4FdV24/nn3olJWedEypahaRuaVGR7qrQcpFHVrPaVuFaf1hJ+iSjpK/IU41Lla8sQ
+	 QD4IhsBn2Zrr/6p4i3S4ysIxpDjWgcpZ3OTR/WU8d52bsUHB9LBnXynXoYQlTHsRq5oZ6
+	 E5+piJ4P6n1tEd+BPA31jz9u9moo9dh50GdoWRR+SHrJ2rXg2MEkZpDNqrXK03ETU2Pvs
+	 1ShqU1OKr9ZKT9WwFcFM4nGngL2O/lyRG8ZtgyHjonjxhIh+S9xU6KXFmLqUzTdESjuV3
+	 OV8jdiLvGNUotYQ1sfSZfGX22YZX6fMh7/NXwkAkNtYYUhFunShewSKZ6HYv/5RfEGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a6vrRTEDnpW33eHeZ0pfuNc0E7+ZarYLemquopWqmpk=;
-	b=yqpddqIq+ExaHE9eZ22jjFYMtl3XYn/Hmt1U6I0l14aLEry+Ub8s2NWji4EA1yglUaOi
-	 2bIL1LgKNxA4lFGAoO3r7B5bp2fHdCERXanJFQyTB+BttOCHX6SFB7X/rR3z4AmWOF4pG
-	 xfuBQtBRNyfGYPlOQUgUBSuniGH/9tidgiDUvADv5lLxDw5zouTofDGIWA3xwjDciptQH
-	 PJN4IqXwj3JxJwRmMEwHCf7LIqd5Wxj1Es8BTsVsIGmSvMiGntNXfpYX51WVy4ECt+rah
-	 JinHVdK0o10pfuQNCt1UMAU3ge9HTdJe9wSkLcmxaOHgyTpf95N5m8FLJazzHaN00EQ==
+	bh=zfi3CdidQKiUI2FCNETQVTH8pfd2J9ghxhttBOp6i74=;
+	b=fZRZmO6n/cPI4LkgZTMtQnFiKYxavJcTdgT4B+2G4oKkW9juahRBYNnunR8TNnimopAC
+	 iFfhLroUXCzHfWbZraxAjameZaN7BDX2F0MU38WRs0038qbCt5DUkeQlU/pMg5i056x0Y
+	 IWsRDCvuqT+KSpbE3E/YIUe7UUO5ZiC4QzvUtArWHGwxGuRbB5jyleinMMtTIE4tAv34F
+	 ZvGvD7+ZgGT4epR8I033ZTb2/FTUokvwjH4uUukWjKzHrqM/yt+ydovzafPqwWg3kJwoE
+	 fS5jAKwKw5Zt3SBxdZ3jcV/4G4zvOrRfGbQ7znhMgpK1ZRpSxd7bRa4wa/mFZdry0cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0DTUjrgB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ehMSrvyy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894CE606A339;
-	Wed, 16 Dec 2026 17:58:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB1C606A338;
+	Wed, 16 Dec 2026 17:58:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0DTUjrgB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0241F00936;
-	Wed, 16 Dec 2026 17:58:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ehMSrvyy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A791F00936;
+	Wed, 16 Dec 2026 17:58:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443935;
-	bh=a6vrRTEDnpW33eHeZ0pfuNc0E7+ZarYLemquopWqmpk=;
+	s=korg; t=1797443938;
+	bh=zfi3CdidQKiUI2FCNETQVTH8pfd2J9ghxhttBOp6i74=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0DTUjrgB3KnvejFiqZ0NCeohuzF3wFy8H1kQyCiHMMNV4qNCnVdBapoBDtpzu3nmA
-	 XmAjE611TrsQjpUDGYDvERQqheQp133OxfjEB3CJMKWVy+6KkVmbadmmkD3fqLQXyd
-	 O72cf5yK03fu3z1dHb6ajr7ZMVrNq5cpgMRKIw5A=
+	b=ehMSrvyyLfSiWL6kn4mv976zzlX4ym36qXSZ/qe0XtcOZpNpDX3BEhlM4q6nvAeGg
+	 WqWD4QVw/7W3g4uy54JVuJ2dW7MEE6ZcS4YhG6mFdsV5it7t8p8R3Lqcaj+wirQ4xf
+	 Syv7N2vHyvQuAcySBC3fGR8BdxlYw81QCMfSJcEY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ho Jie Feng <hjf3108@gmail.com>,
+	Thomas Fourier <fourier.thomas@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 562/631] memstick: mspro_block: wait for running dispatches in mspro_block_stop()
-Date: Wed, 16 Dec 2026 15:52:18 +0100
-Message-ID: <20261216145309.152200126@linuxfoundation.org>
+Subject: [PATCH 6.6 563/631] memstick: ms_block: fix double free in msb_ftl_initialize() error path
+Date: Wed, 16 Dec 2026 15:52:19 +0100
+Message-ID: <20261216145309.178957060@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,48 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ho Jie Feng <hjf3108@gmail.com>
+From: Thomas Fourier <fourier.thomas@gmail.com>
 
-commit b2500658fed1be1b79bee3a819164e5f05ae3e26 upstream.
+commit 28c026de19715af0cb170e067277bbfbd4e56c3e upstream.
 
-mspro_block_stop() only calls blk_mq_stop_hw_queues() once it sees that
-msb->block_req is NULL. That marks the queues stopped so that no new
-dispatch starts, but does not wait for dispatches that are already
-running. In this case, a request can start just after
-mspro_block_stop() has returned, causing a race condition.
+When one of the allocations in msb_ftl_initialize() fails, the function
+frees msb->used_blocks_bitmap, msb->erased_blocks_bitmap and
+msb->lba_to_pba_table but leaves the pointers set. The caller
+msb_init_card() fails and both of its callers (msb_probe() and
+msb_resume()) call msb_data_clear(), which frees the same three pointers
+again.
 
-Stop the queues before checking msb->block_req, and use
-blk_mq_wait_quiesce_done() to wait for running ->queue_rq() calls to
-return. The existing loop then waits for the current request to finish
-before mspro_block_stop() returns.
+Do not free them in msb_ftl_initialize().
 
-Fixes: d0be12274dad ("mspro_block: convert to blk-mq")
+This bug was found statically and is theoretical.
+
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/mspro_block.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ drivers/memstick/core/ms_block.c |    6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
---- a/drivers/memstick/core/mspro_block.c
-+++ b/drivers/memstick/core/mspro_block.c
-@@ -730,12 +730,13 @@ static void mspro_block_stop(struct mems
- 	int rc = 0;
- 	unsigned long flags;
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -1352,12 +1352,8 @@ static int msb_ftl_initialize(struct msb
+ 			      GFP_KERNEL);
  
-+	blk_mq_stop_hw_queues(msb->queue);
-+	blk_mq_wait_quiesce_done(&msb->tag_set);
-+
- 	while (1) {
- 		spin_lock_irqsave(&msb->q_lock, flags);
--		if (!msb->block_req) {
--			blk_mq_stop_hw_queues(msb->queue);
-+		if (!msb->block_req)
- 			rc = 1;
--		}
- 		spin_unlock_irqrestore(&msb->q_lock, flags);
+ 	if (!msb->used_blocks_bitmap || !msb->lba_to_pba_table ||
+-						!msb->erased_blocks_bitmap) {
+-		bitmap_free(msb->used_blocks_bitmap);
+-		bitmap_free(msb->erased_blocks_bitmap);
+-		kfree(msb->lba_to_pba_table);
++						!msb->erased_blocks_bitmap)
+ 		return -ENOMEM;
+-	}
  
- 		if (rc)
+ 	for (i = 0; i < msb->zone_count; i++)
+ 		msb->free_block_count[i] = MS_BLOCKS_IN_ZONE;
 
 
