@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443607;
-	b=2r/KAOCSChv5lPr06/JmTgpFPUCAKVBQgF5ETXIKpHbv4oZLX3qH+nNLGM68nVpHdLZh
-	 WQUdbivFtwj75qDkI1TfQTnQDj+gHQ/Mo13F7pRBzsBHAZYh99VYPMaLnfDDwD+6STIxa
-	 Va8sGziHRB6bmIfQldecihVxmjUluuPzAnlqy769cV5Fr/MCosGWupM3QwgsMnGBpHMRW
-	 c9AdiEJHU2Qy9alA1t0li1ZwIIAdTB0+e+2oEDekvg7+g1kMrqy5ErkBv0bloJOmEVUup
-	 ykcEOaCQfE2RY1IJBjMGsZgW9j+WdfcLEQFpBUGh0p0KNEjgmcwlJF3dZvwgt5ltxBg==
+	t=1797443610;
+	b=1FFouom5CVwsihc3wlFG/FD2Aw06tM/bQmWh2sbbGwRu+JU7SqTQfJqIiqGEbwUHWEXk
+	 5BBfLuSKslwNmVKWeXKD1KFvuDRzy2RERl7LRai5BJjCQPQTBWMHqq3AmCpavMtexWf9R
+	 5g4UARZrJ5qMkVTPAI9dpUNo7NR9DmvdNwnVeEy2eoI4249AEvJ94N+nAKPIQY6D0CuJk
+	 TzxvuzdtxdgNnCWE1vbAybydfF4KMgdNhxFUMV7Bf7hQ1B4bxVR8+FKUAegYWitoo1+Uo
+	 WGrmx6cV3TmuQv2h8VNvamdP/T7K8/cLhSO+4zK3cPECJ0wTPOk2Wwl3n0H5X8brs1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I2hZEZ9i0RjjyfRs9bZ+dRx2gQAzDh6JGjiI28+f3oI=;
-	b=ML8kpjgxirUNYXn/IqDHmoFgFP5cIGysORxi7uVBbvF2mQWU7NkFzH/UexvsFpvmqbNd
-	 /3WKmPY5smil6igFtAzQ9LUmGESEHr3uajRF55v+L9cWSeFqJnmrE3HDxDYPhNMBD2j16
-	 saRBjjUVemZkpn0nPe+4VRCjrYzATEmUi3NRcRUbYzPy2r81mowgEBrzxSJq8CCZZeKMv
-	 iWOukIgDSGraRrq2Kf6p3c0boTLqu1l0fajMOCazggoSMgYtDXeeiMUqK+11PCTPopJoQ
-	 WQvy/3r1FOMakpautY6UTUr0Trg8buehKaFdKO08zPkuUZNLVEUPXwCl7BbneqlwELQ==
+	bh=e6MaIIIWnH6XVCgJ/Fto6Rk7LjTTDCOS4Tjc5oAh8zI=;
+	b=stGYIbFAsSdBD5kcdEZPU3bAA+QgNG5fclCpvUErtSRC8wJ2bKNPiWqhtlh98lYeIhBR
+	 BASV19EeuVC92lbD3PeQXeJoNJJhVTcwIUk9zbVzsz+xtBNx9N6TQpg2FsdyjaRRBGvny
+	 3tF1U5Bih4DTtA4+JDPa7zX4AnDBnPL8gt7WRXQQAEF9NUtjL+aB43YU6UPxFILuI7eCZ
+	 OBk4hitmjy2TTZ0E1rMb1TGX6DwRpSraFZjPIQz52kjoCkmtwfwQKWvXmLQ7bsvq1wE3t
+	 bcLKgkXUPa6kATsyaIVE9yTmraTbnd3HlN3/9x/XrmJniHuOqMeQbfKPyOSEvdTpTuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCmg7A0D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GDpWyVcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F21606A31D;
-	Wed, 16 Dec 2026 17:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A4C606A31D;
+	Wed, 16 Dec 2026 17:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JCmg7A0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AA41F00936;
-	Wed, 16 Dec 2026 17:53:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GDpWyVcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F501F00936;
+	Wed, 16 Dec 2026 17:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443607;
-	bh=I2hZEZ9i0RjjyfRs9bZ+dRx2gQAzDh6JGjiI28+f3oI=;
+	s=korg; t=1797443610;
+	bh=e6MaIIIWnH6XVCgJ/Fto6Rk7LjTTDCOS4Tjc5oAh8zI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JCmg7A0DwEi3aTiXsXq1PKmPWJy9b6ZUhMmJArVRJQrdUrClz9Eh1p4G9Hz7t1Mk/
-	 sSFtgdDsZFFmL0edixOXpZUDJJtsfjuPUk9LMUnCCCLNxpnOCvmGfFkuzsDV/FQPeD
-	 OZL03fjLO5tBw+RtvDXzl9kJ6snRTQxplyxe/pOI=
+	b=GDpWyVczrQGJHP/rW73+gLGLMhc8upSnbMectA505dwTIu7PEvTe/MSExIV/UkQbM
+	 1kAEfK8Ce1ClKnsTx1kurgHf6uO0K1znDp/bWOik9pjscGHFW5ahXfRbPI9IhMDcWG
+	 LedOoIquT8IKl8p9WkJKafjCs/7AlHU4Opi7B36A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 408/631] gpiolib: protect gpio_chip with SRCU in array_info paths in multi get/set
-Date: Wed, 16 Dec 2026 15:49:44 +0100
-Message-ID: <20261216145304.874015981@linuxfoundation.org>
+Subject: [PATCH 6.6 409/631] gpio: avoid undersized array bitmap in get fastpath
+Date: Wed, 16 Dec 2026 15:49:45 +0100
+Message-ID: <20261216145304.900871118@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,430 +69,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-[ Upstream commit 81570d6a7ad37033c7895811551a5a9023706eda ]
+[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
 
-During the locking rework in GPIOLIB, we omitted one important use-case,
-namely: setting and getting values for GPIO descriptor arrays with
-array_info present.
+The array get fast path passes the caller's value bitmap directly to
+get_multiple(). The bitmap is sized for the requested array, but
+providers such as gpio-sim process it for the entire chip. With a
+128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
+bitmap_replace() reads and writes two words when the caller has
+allocated only one. The second word is accessed even though its mask
+is zero.
 
-This patch does two things: first it makes struct gpio_array store the
-address of the underlying GPIO device and not chip. Next: it protects
-the chip with SRCU from removal in gpiod_get_array_value_complex() and
-gpiod_set_array_value_complex().
+Use the existing per-chip path when the chip needs more bitmap words
+than the caller provides. That path uses a chip-sized temporary bitmap
+and copies only the requested values back.
 
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20250215095655.23152-1-brgl@bgdev.pl
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-
-The descriptors in an array hold references to their GPIO devices.
-Cache the device in the array metadata and fetch its chip under SRCU
-for each operation. Return -ENODEV if the chip has gone away.
-
-The per-chip loops also call the multiple-line helpers here. Protect
-each group with the same device's SRCU and pass the protected chip
-through to the open drain and open source callbacks. Keep using the
-loop index for mask bits since the descriptor count already includes
-the current line.
-
-Initialize SRCU before publishing the device and let the release
-callback handle cleanup once installed. Clear the chip pointer and
-wait for readers before tearing down the chip.
-
-Stable-dep-of: 539b7b053a24 ("gpio: avoid undersized array bitmap in get fastpath")
+Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 119 +++++++++++++++++++++++++----------------
- drivers/gpio/gpiolib.h |   4 +-
- 2 files changed, 76 insertions(+), 47 deletions(-)
+ drivers/gpio/gpiolib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 9fec926b4f290..6b269e14c7e5a 100644
+index 6b269e14c7e5a..8bd75dea223d8 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -849,6 +849,10 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	gdev->ngpio = gc->ngpio;
- 	gdev->can_sleep = gc->can_sleep;
- 
-+	ret = init_srcu_struct(&gdev->srcu);
-+	if (ret)
-+		goto err_free_label;
-+
- 	spin_lock_irqsave(&gpio_lock, flags);
- 
- 	/*
-@@ -865,7 +869,7 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 			spin_unlock_irqrestore(&gpio_lock, flags);
- 			ret = base;
- 			base = 0;
--			goto err_free_label;
-+			goto err_cleanup_gdev_srcu;
- 		}
- 		/*
- 		 * TODO: it should not be necessary to reflect the assigned
-@@ -884,7 +888,7 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	if (ret) {
- 		spin_unlock_irqrestore(&gpio_lock, flags);
- 		chip_err(gc, "GPIO integer space overlap, cannot add chip\n");
--		goto err_free_label;
-+		goto err_cleanup_gdev_srcu;
- 	}
- 
- 	for (i = 0; i < gc->ngpio; i++)
-@@ -896,10 +900,6 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	BLOCKING_INIT_NOTIFIER_HEAD(&gdev->device_notifier);
- 	init_rwsem(&gdev->sem);
- 
--	ret = init_srcu_struct(&gdev->srcu);
--	if (ret)
--		goto err_remove_from_list;
--
- #ifdef CONFIG_PINCTRL
- 	INIT_LIST_HEAD(&gdev->pin_ranges);
- #endif
-@@ -907,15 +907,15 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	if (gc->names) {
- 		ret = gpiochip_set_desc_names(gc);
- 		if (ret)
--			goto err_cleanup_gdev_srcu;
-+			goto err_remove_from_list;
- 	}
- 	ret = gpiochip_set_names(gc);
- 	if (ret)
--		goto err_cleanup_gdev_srcu;
-+		goto err_remove_from_list;
- 
- 	ret = gpiochip_init_valid_mask(gc);
- 	if (ret)
--		goto err_cleanup_gdev_srcu;
-+		goto err_remove_from_list;
- 
- 	ret = of_gpiochip_add(gc);
- 	if (ret)
-@@ -980,17 +980,17 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	of_gpiochip_remove(gc);
- err_free_gpiochip_mask:
- 	gpiochip_free_valid_mask(gc);
--err_cleanup_gdev_srcu:
--	cleanup_srcu_struct(&gdev->srcu);
- err_remove_from_list:
--	spin_lock_irqsave(&gpio_lock, flags);
--	list_del(&gdev->list);
--	spin_unlock_irqrestore(&gpio_lock, flags);
- 	if (gdev->dev.release) {
- 		/* release() has been registered by gpiochip_setup_dev() */
- 		gpio_device_put(gdev);
- 		goto err_print_message;
- 	}
-+	spin_lock_irqsave(&gpio_lock, flags);
-+	list_del(&gdev->list);
-+	spin_unlock_irqrestore(&gpio_lock, flags);
-+err_cleanup_gdev_srcu:
-+	cleanup_srcu_struct(&gdev->srcu);
- err_free_label:
- 	kfree_const(gdev->label);
- err_free_descs:
-@@ -1030,7 +1030,8 @@ void gpiochip_remove(struct gpio_chip *gc)
- 	gpiochip_sysfs_unregister(gdev);
- 	gpiochip_free_hogs(gc);
- 	/* Numb the device, cancelling all outstanding operations */
--	gdev->chip = NULL;
-+	WRITE_ONCE(gdev->chip, NULL);
-+	synchronize_srcu(&gdev->srcu);
- 	gpiochip_irqchip_remove(gc);
- 	acpi_gpiochip_remove(gc);
- 	of_gpiochip_remove(gc);
-@@ -2880,6 +2881,8 @@ static int gpiod_get_raw_value_commit(const struct gpio_desc *desc)
- static int gpio_chip_get_multiple(struct gpio_chip *gc,
- 				  unsigned long *mask, unsigned long *bits)
- {
-+	lockdep_assert_held(&gc->gpiodev->srcu);
-+
- 	if (gc->get_multiple)
- 		return gc->get_multiple(gc, mask, bits);
- 	if (gc->get) {
-@@ -2902,6 +2905,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 				  struct gpio_array *array_info,
- 				  unsigned long *value_bitmap)
- {
-+	struct gpio_chip *gc;
- 	int ret, i = 0;
- 
- 	/*
-@@ -2913,10 +2917,14 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 	    array_size <= array_info->size &&
- 	    (void *)array_info == desc_array + array_info->size) {
- 		if (!can_sleep)
--			WARN_ON(array_info->chip->can_sleep);
-+			WARN_ON(array_info->gdev->can_sleep);
- 
--		ret = gpio_chip_get_multiple(array_info->chip,
--					     array_info->get_mask,
-+		guard(srcu)(&array_info->gdev->srcu);
-+		gc = READ_ONCE(array_info->gdev->chip);
-+		if (!gc)
-+			return -ENODEV;
-+
-+		ret = gpio_chip_get_multiple(gc, array_info->get_mask,
- 					     value_bitmap);
- 		if (ret)
- 			return ret;
-@@ -2933,12 +2941,17 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 	}
- 
- 	while (i < array_size) {
--		struct gpio_chip *gc = desc_array[i]->gdev->chip;
-+		struct gpio_device *gdev = desc_array[i]->gdev;
- 		DECLARE_BITMAP(fastpath_mask, FASTPATH_NGPIO);
- 		DECLARE_BITMAP(fastpath_bits, FASTPATH_NGPIO);
- 		unsigned long *mask, *bits;
- 		int first, j;
- 
-+		guard(srcu)(&gdev->srcu);
-+		gc = READ_ONCE(gdev->chip);
-+		if (!gc)
-+			return -ENODEV;
-+
- 		if (likely(gc->ngpio <= FASTPATH_NGPIO)) {
- 			mask = fastpath_mask;
- 			bits = fastpath_bits;
-@@ -2973,8 +2986,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 			if (array_info)
- 				i = find_next_zero_bit(array_info->get_mask,
- 						       array_size, i);
--		} while ((i < array_size) &&
--			 (desc_array[i]->gdev->chip == gc));
-+		} while (i < array_size && desc_array[i]->gdev == gdev);
- 
- 		ret = gpio_chip_get_multiple(gc, mask, bits);
- 		if (ret) {
-@@ -3112,13 +3124,14 @@ EXPORT_SYMBOL_GPL(gpiod_get_array_value);
- 
- /*
-  *  gpio_set_open_drain_value_commit() - Set the open drain gpio's value.
-+ * @gc: GPIO chip backing the descriptor
-  * @desc: gpio descriptor whose state need to be set.
-  * @value: Non-zero for setting it HIGH otherwise it will set to LOW.
-  */
--static void gpio_set_open_drain_value_commit(struct gpio_desc *desc, bool value)
-+static void gpio_set_open_drain_value_commit(struct gpio_chip *gc,
-+					     struct gpio_desc *desc, bool value)
- {
- 	int ret = 0;
--	struct gpio_chip *gc = desc->gdev->chip;
- 	int offset = gpio_chip_hwgpio(desc);
- 
- 	if (value) {
-@@ -3137,13 +3150,14 @@ static void gpio_set_open_drain_value_commit(struct gpio_desc *desc, bool value)
- 
- /*
-  *  _gpio_set_open_source_value() - Set the open source gpio's value.
-+ * @gc: GPIO chip backing the descriptor
-  * @desc: gpio descriptor whose state need to be set.
-  * @value: Non-zero for setting it HIGH otherwise it will set to LOW.
-  */
--static void gpio_set_open_source_value_commit(struct gpio_desc *desc, bool value)
-+static void gpio_set_open_source_value_commit(struct gpio_chip *gc,
-+					      struct gpio_desc *desc, bool value)
- {
- 	int ret = 0;
--	struct gpio_chip *gc = desc->gdev->chip;
- 	int offset = gpio_chip_hwgpio(desc);
- 
- 	if (value) {
-@@ -3182,6 +3196,8 @@ static void gpiod_set_raw_value_commit(struct gpio_desc *desc, bool value)
- static void gpio_chip_set_multiple(struct gpio_chip *gc,
- 				   unsigned long *mask, unsigned long *bits)
- {
-+	lockdep_assert_held(&gc->gpiodev->srcu);
-+
- 	if (gc->set_multiple) {
- 		gc->set_multiple(gc, mask, bits);
- 	} else {
-@@ -3199,6 +3215,7 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- 				  struct gpio_array *array_info,
- 				  unsigned long *value_bitmap)
- {
-+	struct gpio_chip *gc;
- 	int i = 0;
- 
- 	/*
-@@ -3209,15 +3226,21 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
+@@ -2915,6 +2915,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+ 	 */
  	if (array_info && array_info->desc == desc_array &&
  	    array_size <= array_info->size &&
++	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
  	    (void *)array_info == desc_array + array_info->size) {
-+		struct gpio_device *gdev = array_info->gdev;
-+
  		if (!can_sleep)
--			WARN_ON(array_info->chip->can_sleep);
-+			WARN_ON(gdev->can_sleep);
-+
-+		guard(srcu)(&gdev->srcu);
-+		gc = READ_ONCE(gdev->chip);
-+		if (!gc)
-+			return -ENODEV;
- 
- 		if (!raw && !bitmap_empty(array_info->invert_mask, array_size))
- 			bitmap_xor(value_bitmap, value_bitmap,
- 				   array_info->invert_mask, array_size);
- 
--		gpio_chip_set_multiple(array_info->chip, array_info->set_mask,
--				       value_bitmap);
-+		gpio_chip_set_multiple(gc, array_info->set_mask, value_bitmap);
- 
- 		i = find_first_zero_bit(array_info->set_mask, array_size);
- 		if (i == array_size)
-@@ -3227,12 +3250,17 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- 	}
- 
- 	while (i < array_size) {
--		struct gpio_chip *gc = desc_array[i]->gdev->chip;
-+		struct gpio_device *gdev = desc_array[i]->gdev;
- 		DECLARE_BITMAP(fastpath_mask, FASTPATH_NGPIO);
- 		DECLARE_BITMAP(fastpath_bits, FASTPATH_NGPIO);
- 		unsigned long *mask, *bits;
- 		int count = 0;
- 
-+		guard(srcu)(&gdev->srcu);
-+		gc = READ_ONCE(gdev->chip);
-+		if (!gc)
-+			return -ENODEV;
-+
- 		if (likely(gc->ngpio <= FASTPATH_NGPIO)) {
- 			mask = fastpath_mask;
- 			bits = fastpath_bits;
-@@ -3275,9 +3303,9 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- 			 * open drain and open source outputs are set individually
- 			 */
- 			if (test_bit(FLAG_OPEN_DRAIN, &desc->flags) && !raw) {
--				gpio_set_open_drain_value_commit(desc, value);
-+				gpio_set_open_drain_value_commit(gc, desc, value);
- 			} else if (test_bit(FLAG_OPEN_SOURCE, &desc->flags) && !raw) {
--				gpio_set_open_source_value_commit(desc, value);
-+				gpio_set_open_source_value_commit(gc, desc, value);
- 			} else {
- 				__set_bit(hwgpio, mask);
- 				__assign_bit(hwgpio, bits, value);
-@@ -3288,8 +3316,7 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- 			if (array_info)
- 				i = find_next_zero_bit(array_info->set_mask,
- 						       array_size, i);
--		} while ((i < array_size) &&
--			 (desc_array[i]->gdev->chip == gc));
-+		} while (i < array_size && desc_array[i]->gdev == gdev);
- 		/* push collected bits to outputs */
- 		if (count != 0)
- 			gpio_chip_set_multiple(gc, mask, bits);
-@@ -3336,9 +3363,9 @@ static void gpiod_set_value_nocheck(struct gpio_desc *desc, int value)
- 	if (test_bit(FLAG_ACTIVE_LOW, &desc->flags))
- 		value = !value;
- 	if (test_bit(FLAG_OPEN_DRAIN, &desc->flags))
--		gpio_set_open_drain_value_commit(desc, value);
-+		gpio_set_open_drain_value_commit(desc->gdev->chip, desc, value);
- 	else if (test_bit(FLAG_OPEN_SOURCE, &desc->flags))
--		gpio_set_open_source_value_commit(desc, value);
-+		gpio_set_open_source_value_commit(desc->gdev->chip, desc, value);
- 	else
- 		gpiod_set_raw_value_commit(desc, value);
- }
-@@ -4440,9 +4467,10 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- {
- 	struct gpio_desc *desc;
- 	struct gpio_descs *descs;
-+	struct gpio_device *gdev;
- 	struct gpio_array *array_info = NULL;
--	struct gpio_chip *gc;
- 	int count, bitmap_size;
-+	unsigned long dflags;
- 	size_t descs_size;
- 
- 	count = gpiod_count(dev, con_id);
-@@ -4463,7 +4491,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 
- 		descs->desc[descs->ndescs++] = desc;
- 
--		gc = gpiod_to_chip(desc);
-+		gdev = gpiod_to_gpio_device(desc);
- 		/*
- 		 * If pin hardware number of array member 0 is also 0, select
- 		 * its chip as a candidate for fast bitmap processing path.
-@@ -4471,8 +4499,8 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 		if (i == 0 && gpio_chip_hwgpio(desc) == 0) {
- 			struct gpio_descs *array;
- 
--			bitmap_size = BITS_TO_LONGS(gc->ngpio > count ?
--						    gc->ngpio : count);
-+			bitmap_size = BITS_TO_LONGS(gdev->ngpio > count ?
-+						    gdev->ngpio : count);
- 
- 			array = krealloc(descs, descs_size +
- 					 struct_size(array_info, invert_mask, 3 * bitmap_size),
-@@ -4492,7 +4520,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 
- 			array_info->desc = descs->desc;
- 			array_info->size = count;
--			array_info->chip = gc;
-+			array_info->gdev = gdev;
- 			bitmap_set(array_info->get_mask, 0, count);
- 			bitmap_set(array_info->set_mask, 0, count);
- 			descs->info = array_info;
-@@ -4503,7 +4531,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 			continue;
- 
- 		/* Unmark array members which don't belong to the 'fast' chip */
--		if (array_info->chip != gc) {
-+		if (array_info->gdev != gdev) {
- 			__clear_bit(i, array_info->get_mask);
- 			__clear_bit(i, array_info->set_mask);
- 		}
-@@ -4525,19 +4553,20 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 				__clear_bit(i, array_info->set_mask);
- 			}
- 		} else {
-+			dflags = READ_ONCE(desc->flags);
- 			/* Exclude open drain or open source from fast output */
--			if (gpiochip_line_is_open_drain(gc, i) ||
--			    gpiochip_line_is_open_source(gc, i))
-+			if (test_bit(FLAG_OPEN_DRAIN, &dflags) ||
-+			    test_bit(FLAG_OPEN_SOURCE, &dflags))
- 				__clear_bit(i, array_info->set_mask);
- 			/* Identify 'fast' pins which require invertion */
--			if (gpiod_is_active_low(desc))
-+			if (test_bit(FLAG_ACTIVE_LOW, &dflags))
- 				__set_bit(i, array_info->invert_mask);
- 		}
- 	}
- 	if (array_info)
- 		dev_dbg(dev,
- 			"GPIO array info: chip=%s, size=%d, get_mask=%lx, set_mask=%lx, invert_mask=%lx\n",
--			array_info->chip->label, array_info->size,
-+			array_info->gdev->label, array_info->size,
- 			*array_info->get_mask, *array_info->set_mask,
- 			*array_info->invert_mask);
- 	return descs;
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 7b2e91376dc6e..bdf80ecfaac1a 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -99,7 +99,7 @@ static __maybe_unused const char * const gpio_suffixes[] = { "gpios", "gpio" };
-  *
-  * @desc:		Array of pointers to the GPIO descriptors
-  * @size:		Number of elements in desc
-- * @chip:		Parent GPIO chip
-+ * @gdev:		Parent GPIO device
-  * @get_mask:		Get mask used in fastpath
-  * @set_mask:		Set mask used in fastpath
-  * @invert_mask:	Invert mask used in fastpath
-@@ -111,7 +111,7 @@ static __maybe_unused const char * const gpio_suffixes[] = { "gpios", "gpio" };
- struct gpio_array {
- 	struct gpio_desc	**desc;
- 	unsigned int		size;
--	struct gpio_chip	*chip;
-+	struct gpio_device	*gdev;
- 	unsigned long		*get_mask;
- 	unsigned long		*set_mask;
- 	unsigned long		invert_mask[];
+ 			WARN_ON(array_info->gdev->can_sleep);
 -- 
 2.53.0
 
