@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433526;
-	b=eppNIaNDF+ubTvJDgmoj7aDw5Em80mrOOlBW+JnaPXTiIdZWzTTs8eTt2z02cM8TbWgd
-	 n/eZOHOWG57PzZSnHXjxlHfhJIXT6vn7+vyuV9SFXTb6t7Z5nR9FgQqOhpO4C2HUG6w+C
-	 uOZLrCxSHLATxxkXda+n0/dAlBXjHcOt33gCwumkULaVTTI7+p1r+XBVZksNzArMs/WUI
-	 HiYdsCbrsnVP+9uzLhnhPieF2i3uU+fgdQT7ewVovbnfTIYOQ9z9a4Dm/9vVvoNV3XEzd
-	 CrDWzee/FJQUS4sCMrbPBXZz6YBTMDHvVjSnYnbzb0bgeV22yYhNRlacIO0jf+pItKA==
+	t=1797433529;
+	b=ALUPslxot0pIWH+CW2xXiCCyWNpSv27gt9W5yi51V0kaJftLEejebPC82oEzKnLSibuk
+	 rhzEtblCUyzOYCTtWiuRx50SC7asUlvQMpxMU0m6DfuNHbQ/3qLnNpz2hTQUt5VdR5gHS
+	 16y4iT2ul2WLy5fx45Ri0j0C4kTaGkI4kuoftsf50Dqn+u7S13YzIYza/dF9tqt6Wmqxo
+	 rszbZ+D0HATqa4IqlgKUpE7+PvlUpHe0bIG7zy3YAtxrDpAZJB6Ko838QJb+GSJX3/kuE
+	 4shDq5p/GbA06KkeeFuF0JihjUcAnyFGeUlA875qJ83MYmXNRg8vWad84Kop0bji1UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zJsZNrRCvQRv7+nfIoqpkjO0p3NPwXXQ2gUYGukv/Yg=;
-	b=QhJnmaK0tbfz8okjFflIWX7WutW5KPu0qsHTOEMqaAO9Yck/ozowlHIa2Iv/KgctFyvQ
-	 RMz8yAQ5bly00T0qjArCakWODjfjIua3xf7U9J79Un2pSsspTJiY/+nPnQhoeEvvNowNg
-	 R94XvNzfK1rQCj/CJYRFG1vAa8FW97KPNFOP2WEM3dqhIXl8XQUreSIEIij7mTvrYXxWi
-	 WEFr43oQLSODX3VkAr8IvSeIn9ECUYdJe3qr3bDBrXq0f/ir8F/S2kfqW6CUjrU4QO9HQ
-	 koH/f5mMCSD7vvYQ7ixNKEa5eBbCEjBgL9FkcibenLeU68Ep5r/9yjhZtca5esXuB+Q==
+	bh=Ef4KwkYferEyiWccYGgXOEbb3OndS9SRK98CbFgj58w=;
+	b=RgIV7Eut+JPw9JPOz/OgAge2hEt9OFdWSj0PE5Hc9e+JX4+AJYo87xtOzodssdXAWZqd
+	 JeEyKeCoAcfOELZWry4ZYa2kptArKGQb+56EBaI88I+R0AMV7YllUF7AjQ+G8DE0df8K/
+	 lJ1id2q/XJB3n8syNOUXMMjyPt3d5VLRB5wbL6gjbvBmiXne0fCaQ2AWwEnI3HV8tXuOz
+	 sKDpSZ2GAA9Kz3Z0DuOhyHgjY992Q7JxxBZQwzbF4YTsvMnm36ghBjsW3wot818TuSuL0
+	 O1y1AuQZwN8VPlaeqG1Rhr5G0tiY4LoWxwIx83mwfMfufD8045Tkk5xkSUpVHHss7KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ct5JrOiM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aaVjXtDF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D2F606A320;
-	Wed, 16 Dec 2026 15:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A2B606A320;
+	Wed, 16 Dec 2026 15:05:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ct5JrOiM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5FE1F00936;
-	Wed, 16 Dec 2026 15:05:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aaVjXtDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB8EE1F00936;
+	Wed, 16 Dec 2026 15:05:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433526;
-	bh=zJsZNrRCvQRv7+nfIoqpkjO0p3NPwXXQ2gUYGukv/Yg=;
+	s=korg; t=1797433529;
+	bh=Ef4KwkYferEyiWccYGgXOEbb3OndS9SRK98CbFgj58w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ct5JrOiMPZ9Gziiz+xzG3tK+/UonEHbHGZIMgV0YduiRztXSl4FLCCpRv94I4KUmG
-	 Pga9RyhyvkJuvIu6oFSgrMLLt6ztNc2cyIrE/KacBkuQjBCedAdSPTmBj2+ipub03c
-	 /eDb2YT4AF7Kmsd7qtEaDTbQ1SwTQCMP5jQP3BYw=
+	b=aaVjXtDFUYl0z5/iFEWp2PmegsiC94MZ7MdYeXO1TcpWrNH+UxWrAzovRUUHxvFgM
+	 adGkC5Dn/3LaXRkresOWMABhAksvtRr/EWx9wiEi6XJ9Zo70RIHBLkiN6m9ljN9CW6
+	 j1zauO408tvn5qwKIMMQzG85cXFhdcmHFcekgme0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bart Van Assche <bvanassche@acm.org>,
 	Kiwoong Kim <kwmad.kim@samsung.com>,
+	Bart Van Assche <bvanassche@acm.org>,
 	Bean Huo <beanhuo@micron.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0235/1124] scsi: ufs: core: Skip ABORT TASK for device management commands
-Date: Wed, 16 Dec 2026 15:39:36 +0100
-Message-ID: <20261216145348.385168205@linuxfoundation.org>
+Subject: [PATCH 7.3 0236/1124] scsi: ufs: mcq: Poll OCS after sq cleanup for device management commands
+Date: Wed, 16 Dec 2026 15:39:37 +0100
+Message-ID: <20261216145348.407862675@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,92 +72,143 @@ Content-Transfer-Encoding: 8bit
 
 From: Kiwoong Kim <kwmad.kim@samsung.com>
 
-[ Upstream commit 30bdadc9aa3a684cd634c7fa49740b1151e7b2e5 ]
+[ Upstream commit e510b597d8afca2e790e2b5429bc5e01e3386f65 ]
 
-In MCQ mode, ufshcd_mcq_abort() falls through to ufshcd_try_to_abort_task()
-for all timed-out commands. However, device management commands (query,
-NOP) use reserved requests and are not SCSI I/O commands.  The ABORT TASK
-task management function is designed for SCSI I/O UPIUs and is not
-applicable to device management UPIUs.
+Extend ufshcd_mcq_sq_cleanup() to poll the OCS field in the UTRD of a
+device management command after a successful SQ_CUS poll. UFSHCI does not
+specify the order between the OCS update and the SQ_CUS update, so OCS may
+still be stale when cleanup returns. Without this poll, a late response to
+a timed-out query can arrive while a retry is already in flight, leaving
+the host controller with two query contexts and raising IS.UTPES.
 
-This is only reachable since device management commands were converted to
-scsi_get_internal_cmd(); before that, a timed-out query was handled by
-ufshcd_wait_for_dev_cmd() -> ufshcd_clear_cmd() and never reached
-ufshcd_try_to_abort_task().
+Here is the timeline of an actual case I found with kernel 6.18:
 
-Fix this by checking ufshcd_is_scsi_cmd() in ufshcd_try_to_abort_task().
-For a reserved (device management) command, skip the TM path and call
-ufshcd_clear_cmd() directly. ufshcd_abort() now calls
-ufshcd_try_to_abort_task() for every request, so its separate
-reserved-request branch is removed.
+1. The driver sent a query but the device didn't respond to it for a long
+   time.
 
-Fixes: 08b12cda6c44 ("scsi: ufs: core: Switch to scsi_get_internal_cmd()")
-Reported-by: Bart Van Assche <bvanassche@acm.org>
+[ 7384.156142] [4:  kworker/u40:5:10671] exynos-ufs 38300000.ufs: ufshcd_mcq_sq_cleanup, hwq 0: cleanup return code (RTC) 0
+[ 7384.156154] [4:  kworker/u40:5:10671] exynos-ufs 38300000.ufs: ufshcd_query_flag: Sending flag query for idn 14 failed, err = -11
+
+2. So after the query timed out, the driver did SQ cleanup. Then the host
+   controller updated the CQ tail and raised IS.CQES.  Unfortunately,
+   complete() was called by the driver's ISR afterward.
+
+3. The driver started to retry the query. In the meantime, it set OCS to
+   0xF. Then the driver didn't wait for completion due to the previous
+   complete() call, and just checked OCS.
+
+[ 7384.156163] [4:  kworker/u40:5:10671] exynos-ufs 38300000.ufs: ufshcd_query_flag: Sending flag query for idn 14 failed, err = 15
+
+4. The driver retried the query again, but the device didn't return
+   anything, so the query also timed out.
+
+[ 7385.660108] [3:  kworker/u40:5:10671] exynos-ufs 38300000.ufs: ufshcd_query_flag: Sending flag query for idn 14 failed, err = -11
+
+5. A few seconds later, the device returned the response of the first
+   query, but since the host controller was holding two query contexts and
+   couldn't handle it, it raised IS.UTPES.
+
+The same problem exists in the current code. If the query times out, the
+SCSI error handler calls ufshcd_abort() -> ufshcd_mcq_abort() ->
+ufshcd_mcq_sq_cleanup(), the request is finished, and the retry reuses the
+same reserved tag, struct scsi_cmnd and devman UCD. A late CQE for the
+first query then maps to the same tag and completes the retry by calling
+scsi_done() too early. The retry then returns the OCS of the first query
+and, if that OCS is OCS_SUCCESS, its response as well. Hence
+ufshcd_mcq_sq_cleanup() must not return until the CQE of the cleaned-up
+request has been processed.
+
+The poll is limited to device management commands because
+ufshcd_compl_one_cqe() copies the OCS from the CQE into the UTRD only for
+them. For SCSI commands, the OCS in the UTRD stays
+OCS_INVALID_COMMAND_STATUS, so polling it would always time out.
+
+The poll waits until OCS is no longer OCS_INVALID_COMMAND_STATUS or
+MCQ_POLL_US elapses. -ETIMEDOUT is returned only if OCS is still
+OCS_INVALID_COMMAND_STATUS after the poll. Any other value, such as
+OCS_ABORTED reported by the host controller for the cleaned-up request,
+means the cleanup has completed.  The UFSHCI specification says "The host
+controller shall free up any resources associated to the nexus, and shall
+post a Completion Queue entry with OCS = ABORTED if clean up successful."
+
+Each poll iteration reaps the CQ with ufshcd_mcq_poll_cqe_lock() before
+reading the OCS, as ufshcd_clear_lu_cmds() does after ufshcd_clear_cmd().
+This removes the dependency on interrupt delivery. Otherwise the OCS is
+only updated once the interrupt handler processes the CQE, and a delayed or
+lost interrupt would make the poll time out and escalate to a host reset
+although the request has already been cleaned up.
+
+The OCS is still read under hwq->cq_lock because the interrupt handler may
+reap the CQE between the reap and the read. ufshcd_compl_one_cqe() updates
+the OCS under that lock before it sets cmd->result and calls scsi_done().
+Without the lock, cleanup could observe the new OCS and return while the
+completion is still running. The abort could then finish the command and a
+retry could reuse the same reserved request before the pending scsi_done()
+call, which would then complete the retry prematurely.
+
+Fixes: 8d7290348992 ("scsi: ufs: mcq: Add supporting functions for MCQ abort")
 Signed-off-by: Kiwoong Kim <kwmad.kim@samsung.com>
-Reviewed-by: Bean Huo <beanhuo@micron.com>
 Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/ab14d2f1414fa1a0a396f160abf8c27c404b4ec4.1793938245.git.kwmad.kim@samsung.com
+Reviewed-by: Bean Huo <beanhuo@micron.com>
+Link: https://patch.msgid.link/a1af44cd90dca0dd8a9a06d09a254a4e7e0861b2.1793938245.git.kwmad.kim@samsung.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufshcd.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ drivers/ufs/core/ufs-mcq.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 4339b33c0a326..ca288bee890d4 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -8026,11 +8026,15 @@ static void ufshcd_set_req_abort_skip(struct ufs_hba *hba, unsigned long bitmap)
-  * @hba: Pointer to adapter instance
-  * @tag: Tag of the task to be aborted
-  *
-- * Abort the pending command in device by sending UFS_ABORT_TASK task management
-- * command, and in host controller by clearing the door-bell register. There can
-- * be race between controller sending the command to the device while abort is
-- * issued. To avoid that, first issue UFS_QUERY_TASK to check if the command is
-- * really issued and then try to abort it.
-+ * Abort the pending SCSI command in device by sending UFS_ABORT_TASK task
-+ * management command, and in host controller by clearing the door-bell
-+ * register. There can be race between controller sending the command to the
-+ * device while abort is issued. To avoid that, first issue UFS_QUERY_TASK to
-+ * check if the command is really issued and then try to abort it.
-+ *
-+ * Device management commands are not SCSI commands, so no task management
-+ * function is issued for them; only the command is cleared in the host
-+ * controller.
-  *
-  * Return: zero on success, non-zero on failure.
-  */
-@@ -8047,6 +8051,9 @@ int ufshcd_try_to_abort_task(struct ufs_hba *hba, int tag)
+diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+index df293b66350da..992a3a9432179 100644
+--- a/drivers/ufs/core/ufs-mcq.c
++++ b/drivers/ufs/core/ufs-mcq.c
+@@ -554,6 +554,23 @@ static int ufshcd_mcq_sq_start(struct ufs_hba *hba, struct ufs_hw_queue *hwq)
+ 	return err;
+ }
  
- 	lrbp = scsi_cmd_priv(cmd);
- 
-+	if (!ufshcd_is_scsi_cmd(cmd))
-+		goto clear_cmd;
++/*
++ * Reap the CQ directly so that progress does not depend on interrupt
++ * delivery. ufshcd_compl_one_cqe() updates the OCS under cq_lock before
++ * calling scsi_done(). Holding cq_lock while reading the OCS makes sure that
++ * the completion has finished once the updated OCS is observed, even if the
++ * CQE was reaped by the interrupt handler.
++ */
++static enum utp_ocs ufshcd_mcq_poll_ocs(struct ufs_hba *hba,
++					struct ufs_hw_queue *hwq,
++					struct ufshcd_lrb *lrbp)
++{
++	ufshcd_mcq_poll_cqe_lock(hba, hwq);
 +
- 	for (poll_cnt = 100; poll_cnt; poll_cnt--) {
- 		err = ufshcd_issue_tm_cmd(hba, lrbp->lun, tag, UFS_QUERY_TASK,
- 					  &resp);
-@@ -8092,6 +8099,7 @@ int ufshcd_try_to_abort_task(struct ufs_hba *hba, int tag)
- 		return err;
- 	}
++	guard(spinlock_irqsave)(&hwq->cq_lock);
++	return lrbp->utr_descriptor_ptr->header.ocs;
++}
++
+ /**
+  * ufshcd_mcq_sq_cleanup - Clean up submission queue resources
+  * associated with the pending command.
+@@ -613,6 +630,23 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
+ 			 __func__, id,
+ 			 FIELD_GET(SQ_ICU_ERR_CODE_MASK, readl(reg)));
  
-+clear_cmd:
- 	err = ufshcd_clear_cmd(hba, tag);
- 	if (err)
- 		dev_err(hba->dev, "%s: Failed clearing cmd at tag %d, err %d\n",
-@@ -8185,10 +8193,7 @@ static int ufshcd_abort(struct scsi_cmnd *cmd)
- 		goto release;
- 	}
++	/*
++	 * For device management commands, there is no order guaranteed between
++	 * OCS update and CUS update, which is why we need to wait here. SCSI
++	 * commands are excluded because the OCS in their UTRD is not updated
++	 * from the CQE.
++	 */
++	if (!err && blk_mq_is_reserved_rq(rq)) {
++		enum utp_ocs ocs;
++
++		err = read_poll_timeout(ufshcd_mcq_poll_ocs, ocs,
++					ocs != OCS_INVALID_COMMAND_STATUS, 20,
++					MCQ_POLL_US, false, hba, hwq, lrbp);
++		if (err)
++			dev_err(hba->dev, "%s: OCS not updated. hwq=%d, tag=%d err=%d\n",
++				__func__, id, task_tag, err);
++	}
++
+ 	if (ufshcd_mcq_sq_start(hba, hwq))
+ 		err = -ETIMEDOUT;
  
--	if (blk_mq_is_reserved_rq(rq))
--		err = ufshcd_clear_cmd(hba, tag);
--	else
--		err = ufshcd_try_to_abort_task(hba, tag);
-+	err = ufshcd_try_to_abort_task(hba, tag);
- 	if (err) {
- 		dev_err(hba->dev, "%s: failed with err %d\n", __func__, err);
- 		ufshcd_set_req_abort_skip(hba, hba->outstanding_reqs);
 -- 
 2.53.0
 
