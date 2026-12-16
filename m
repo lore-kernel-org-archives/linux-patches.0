@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441263;
-	b=h2m7Q21pJ7mlmmqoNUEUaEAcIfRUtlnSzKvMs6p64O1MN0z0CjcXRJresoJAaveQls2T
-	 egXLmGOxs+qmtoGvj7h3AnbrwExs5XrrHDwA7GAtjHZnCDyDSVrFEEb2lWrmCt0M6O8UN
-	 bzYItZNYmnlkYbHtCsupClTBurMCZSW4ElYuHJF/xVz0pminVlkl8jyPswTbzjcWzR0Zz
-	 vzWlCMlJKcsPawxKlPQIeNqDWs/5m8xcUzgPHTk/KSPhLhz1Db0BPtB3sO/dSwRDRTxDX
-	 brs3Ji584FjRZzY1JIM9DecMvbBeSVXNAFMXQ6oFRQBFcp2soQx9z/OGvnNLGPbsD/w==
+	t=1797441266;
+	b=2twy0zVpCYPRUWm6CgJ9iAJ4OC9RMt36T+3De2fL5b6tQ3P9qDHgKl8xdXdId5uKvEB5
+	 qKaRGxf7OApj64r2M2H1IHCmfH10eTBKfsvvfPsxfJeUMQ6n/G0JpPl2cUhcB9Nzp8N7U
+	 2vrqlaSMEjNWv1y2arHKeLCzPbACEPuE9mpUAJi3r+Ouv0d51o4phkHKFkHZaSLMWsK3v
+	 aHAEIVoZGwRaFqR/TNoSnS0LLuoDeTTu8EEuhXZ994HJnnbU6/qx2AfVWucMJ1heZ/Rcp
+	 W5bfH6lmCZffPQCAMx58XbOXwcTqXKal/9fBPKn7w39bcXK2ZJWV3TDHXFiz1zb6L3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b7Fw7Aef0yTlvdMWhhEcX3q0W6hErbZc76UB/OQzzoc=;
-	b=LwrbfMbVtpD5F3yEo0ECRv7b3G28pHRYyQEl9Yb/B8g+6jPrGcmm1uo7HG9SvZO7etrW
-	 hg1JVRyGxPYa+Xm29LKxN63XuwEdCfeTjAWtsaTdtQlzRlvI/FzNBjhxafn9fGcg4Qdkz
-	 jBCoeHh+YTth3b3AxRXh9uF8UGk0JQD1X4+HQio043nE8tfsXt4ucNZGOqP1LGjXpLV6z
-	 AFdqZ4cIccLhfH5l2Fvayv8GW0P8sDVB8mdEOzMFclZZCI/ZIYwjDuZsdtH/nmzLzGj6V
-	 IfDomwKBrF/OZbT98W8VHNU/ktRHXgIUfoCtSz4b6bFPhjrblXZu60Uv1qy2LaHtHMw==
+	bh=BXnGf6uwqB/Pg780IybuTtuxSEu4N7u9mpF88DDmrds=;
+	b=UCAvgYq4E4KNoEY3Bx59PyeGeNiSfcCaUehffKwc8ay0BcVXdjtqZa4N+nVJPX9XFJ5O
+	 pFyVv6IkcpVFYJ1CjDque6Bwa20Y+mbcCmkE5zRBJduesJrUpsvTS0Sgt9WzwX7JwsXU8
+	 1pLZAK2on7QFTreQAVRJloFYx+TlRmjCX+oM81SJUtM5DtxVxi62K051Vn7Ub1ig0Pdfx
+	 2U9y9vig9xo+hTfP1wv+wY8yUt4SgbYeREXkk3Nq5g4sxIn//8GpWYC7U8E/jqMZB/4Vl
+	 0u77Hq2S4zL43AZojXYU+xvGqbIg7/rSTKNLkvuLNsvnfvOlZgZtsLcrvhgotmBe0EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wONSXkhB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="S3/iMIOe";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD96606A324;
-	Wed, 16 Dec 2026 17:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C84606A326;
+	Wed, 16 Dec 2026 17:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wONSXkhB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B781F00936;
-	Wed, 16 Dec 2026 17:14:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S3/iMIOe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1271F00936;
+	Wed, 16 Dec 2026 17:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441263;
-	bh=b7Fw7Aef0yTlvdMWhhEcX3q0W6hErbZc76UB/OQzzoc=;
+	s=korg; t=1797441266;
+	bh=BXnGf6uwqB/Pg780IybuTtuxSEu4N7u9mpF88DDmrds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wONSXkhB7tPTvL1tgaDcGas5c9KFfaLloZ4rtk/gjl4S5iAhbUkb3AK0oasrAEtlw
-	 oW1pL/2QlCU4AJ3YBV5FCfW6kb2ReWJuceegLbhu8/Ufi+5T0jSThjZknoq755VSB9
-	 InBNyEDiZp710Ni7XeB+55BqxzwZE7cuioI/bomg=
+	b=S3/iMIOeanZcQo7Cy6Nmf6WgjthPlEqfo2xp3HHR/tZTN6Me6DTERo7OBQscfrIWG
+	 3aG82jDq+8BOCsxoMBNR6D4zbhNKz/Pm4rVb2RRHkVXisP0lRFq01y7toHeAMZg8SH
+	 9+VZg0RKK9RMbyLdOpBiWZxhTIq5OgJnzRdNjhXo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Jan Kara <jack@suse.cz>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.12 345/747] ext4: Fix maximum orphan file size check
-Date: Wed, 16 Dec 2026 15:46:55 +0100
-Message-ID: <20261216145315.304621068@linuxfoundation.org>
+	Roman Kagan <rkagan@amazon.de>,
+	Ibrahim Elshahed <lshahed@amazon.de>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 6.12 363/747] sched/core: Dont take the idle fast path while the core is forced idle
+Date: Wed, 16 Dec 2026 15:47:13 +0100
+Message-ID: <20261216145315.808056388@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,57 +69,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jan Kara <jack@suse.cz>
+From: Ibrahim Elshahed <lshahed@amazon.de>
 
-commit daa099ec5ce3fa863886588fbc8a9af1e351e368 upstream.
+commit 029c90c449bfe0e200cdeb24c5b1a775764c0006 upstream.
 
-Mikulas reported that e2fsprogs 1.47.4 with 1k fs blocksize by default
-creates orphan file of the size the kernel rejects. This is because that
-version of e2fsprogs creates 2MB file by default regardless of the block
-size and with 1k blocks that's more than the limit of 512 fs blocks.
-Fix the check to make kernel accept any file upto those 2MB regardless
-of the number of blocks.
+Since v6.12, with commit 3dcac251b066 ("sched/core: Introduce SM_IDLE
+and an idle re-entry fast-path in __schedule()"), an idle CPU with an
+empty runqueue skips pick_next_task() when it is rescheduled. Under
+core scheduling that pick also ends or re-examines the core's forced
+idle.
 
-Fixes: 7c11c56eb32e ("ext4: align max orphan file size with e2fsprogs limit")
-CC: stable@vger.kernel.org
-Reported-by: Mikulas Patocka <mpatocka@redhat.com>
-Link: https://lore.kernel.org/all/e65cdbfe-3ff9-4638-fbd3-4d8f8880966f@redhat.com
-Signed-off-by: Jan Kara <jack@suse.cz>
-Tested-by: Mikulas Patocka <mpatocka@redhat.com>
-Reviewed-by: Mikulas Patocka <mpatocka@redhat.com>
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261002115040.2783654-2-jack@suse.cz
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+A core-wide selection chooses a task for an idle sibling and reschedules
+it. If the chosen task is migrated away before the sibling schedules
+and it was the sibling's only task, the sibling goes back to idle
+through the fast path. When that selection also forced the other
+sibling idle, because its runnable tasks did not match the chosen
+task's cookie, the core stays forced idle with nothing running on it,
+and two things go wrong:
+
+- Without the previous patch, the idle sibling's rq->core_pick keeps
+  pointing at the migrated task, and with schedstats enabled the forced
+  idle accounting keeps writing through it, even after the task and its
+  cgroup are freed:
+
+  BUG: unable to handle page fault for address: ffff8d6b205f7018
+  #PF: supervisor write access in kernel mode
+  #PF: error_code(0x0002) - not-present page
+  RIP: 0010:__cgroup_account_cputime_field+0x3c/0x70
+  Call Trace:
+   __sched_core_account_forceidle+0xd8/0x140
+   __schedule+0x1390/0x18d0
+   schedule_idle+0x1a/0x30
+   cpu_startup_entry+0x29/0x30
+   start_secondary+0x11e/0x140
+
+- The forced-idle sibling keeps waiting with runnable tasks until some
+  unrelated event reschedules the core. Likewise, when the forced-idle
+  CPU itself loses its last task, the reschedule that
+  sched_core_dequeue() sends to end the forced idle also ends in the
+  fast path.
+
+Take the SM_IDLE fast path only when the core is not forced idle. A
+pending rq->core_pick needs no check of its own: the previous patch
+clears it when the picked task is dequeued, so a CPU with an empty
+runqueue has none.
+
+Fixes: 3dcac251b066 ("sched/core: Introduce SM_IDLE and an idle re-entry fast-path in __schedule()")
+Co-developed-by: Roman Kagan <rkagan@amazon.de>
+Signed-off-by: Roman Kagan <rkagan@amazon.de>
+Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261120105822.7770-3-lshahed@amazon.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/orphan.c |    8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ kernel/sched/core.c |   19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/orphan.c
-+++ b/fs/ext4/orphan.c
-@@ -578,6 +578,7 @@ int ext4_init_orphan_info(struct super_b
- 	int inodes_per_ob = ext4_inodes_per_orphan_block(sb);
- 	struct ext4_orphan_block_tail *ot;
- 	ino_t orphan_ino = le32_to_cpu(EXT4_SB(sb)->s_es->s_orphan_file_inum);
-+	loff_t max_size;
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -305,6 +305,15 @@ void sched_core_dequeue(struct rq *rq, s
+ 		resched_curr(rq);
+ }
  
- 	if (!ext4_has_feature_orphan_file(sb))
- 		return 0;
-@@ -591,8 +592,13 @@ int ext4_init_orphan_info(struct super_b
- 	 * This is just an artificial limit to prevent corrupted fs from
- 	 * consuming absurd amounts of memory when pinning blocks of orphan
- 	 * file in memory.
-+	 *
-+	 * e2fsprogs 1.47.4 produces 2MB orphan files by default regardless
-+	 * of the number of blocks so that's where the second limit comes from.
++/*
++ * An idle CPU with an empty runqueue must still call pick_next_task() while
++ * the core is forced idle. Only that pick ends or re-examines the forced idle.
++ */
++static inline bool sched_core_idle_needs_pick(struct rq *rq)
++{
++	return sched_core_enabled(rq) && rq->core->core_forceidle_count;
++}
++
+ static int sched_task_is_throttled(struct task_struct *p, int cpu)
+ {
+ 	if (p->sched_class->task_is_throttled)
+@@ -504,6 +513,7 @@ void sched_core_put(void)
+ static inline void sched_core_enqueue(struct rq *rq, struct task_struct *p) { }
+ static inline void
+ sched_core_dequeue(struct rq *rq, struct task_struct *p, int flags) { }
++static inline bool sched_core_idle_needs_pick(struct rq *rq) { return false; }
+ 
+ #endif /* CONFIG_SCHED_CORE */
+ 
+@@ -6703,8 +6713,13 @@ static void __sched notrace __schedule(i
  	 */
--	if (inode->i_size > (EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits)) {
-+	max_size = max(EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits,
-+		       2 << 20);
-+	if (inode->i_size > max_size) {
- 		ext4_msg(sb, KERN_ERR, "orphan file too big: %llu",
- 			 (unsigned long long)inode->i_size);
- 		ret = -EFSCORRUPTED;
+ 	prev_state = READ_ONCE(prev->__state);
+ 	if (sched_mode == SM_IDLE) {
+-		/* SCX must consult the BPF scheduler to tell if rq is empty */
+-		if (!rq->nr_running && !scx_enabled()) {
++		/*
++		 * SCX must consult the BPF scheduler to tell if rq is empty,
++		 * and core scheduling may need pick_next_task() to end forced
++		 * idle.
++		 */
++		if (!rq->nr_running && !scx_enabled() &&
++		    !sched_core_idle_needs_pick(rq)) {
+ 			next = prev;
+ 			goto picked;
+ 		}
 
 
