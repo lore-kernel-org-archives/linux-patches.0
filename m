@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445464;
-	b=AEUp4r2KwJyn6BFpD6jm32s+exvF6PX/AQo0vJxUxUOX52lshvFxJKgbQ42lQY6pb2vJ
-	 c9yPjOQHLJWrGFGQ3tylSwtum91OZhGa+BdlN4zaGAQX0CR7nDA7Zs+1Plr1tFwxi6U5J
-	 924bI5gF0TheyV99/5TrelHgMzLJ9GShLLpSU5J4tBYlg2ylwlaAZwFYJxjUWhjwuWL8u
-	 qvFUKyNm5xVnyyTlSIM5HrS1A/CnPCQ7DBF2wqRiQ3ifS5L5NEV3QBG9nSNNJY88wiPPr
-	 2EDotLOkkElaaW/jiDTbuUwAtEs2sNa46juWz5VvB/l8HzTkvnx8juBX0BHkVynOoSw==
+	t=1797445467;
+	b=tP1CsBEz9PaFoY/eaGC89pcbH1ZWfMNXu5rmZnD5t2YGL5IAcgAgyXxYWey6OoE0YW2t
+	 NbTlWMlgdpk3P2boc+E8LlPgZXv39uYE3hKxkwAPJnPOpb0txNIdiVePDWQotjYy5c62j
+	 1EfgWV3fs4wjsgPUY/urD72jZXRYAIEzfv/MRhNM2b5xCSk77meBeyLNqrG+o44DQoxlc
+	 sANkxphq0K5HgIFI/YNx//M4O+o8b6PgoXRagueHA+YGqWQF2n6XT4xV1Wzy7CBQFb5za
+	 3iVUEd0kAjcoQXferJKr/Un25FDVCpcnFLVIBwM87BCODbh/kwXqyczgIWWPmic5njg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445467;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5R7htNn34xms1fUSZKeE1V0LWIHukzZoNYSmzowTZj0=;
-	b=vdv6vBHCDtPImyN9DIt24VHiX5qZUAszcDoK86abg1p0LI/n+9FfH4TkGooFAPFAlDZE
-	 GQv2B4NJvFmCaIe8CGxO1COPSxIuklSBoijVZvYpusG/+sC0m0mMLIFnjS03eu4zgNfx4
-	 ZOcVeyjl4FRuiCWvrsRX4VdzbiOZGWRq5ak50wuFxlLrF0OX5F+Pc+38CPTCBHzSDp1xO
-	 0QdbiBfOEJgmX/aNyWQ5ndsEIyn9EHP/tBjfvXIhp15UXRU4AfGE9MtKQH8yFQikyec69
-	 hUbzETp0otMKxjUI/PqsT3i/r4YqNlFuaMl864rArhAHQd24YNfUOFziRrr7w0GsTNQ==
+	bh=sdIL5ms384m1wJGru/AQerkZxQ8cT1KSmkfPfcqjcfc=;
+	b=Z2mMkcp/ORmV2OeJojTNYmdCDZ25jhGYdJMxfn7TYOWt2fLmMKC41qgi0WkfYRFeRRir
+	 SGeXs9NJBVpGbil3y8ixePSdFFts5GVwuG8l9ZO7GGrNq6gyqkTu8oDISz774TvX5YDoE
+	 aSuR8eDPXS9ZIh4i78+NoKoQzf4qTDVjqzGkDe8IDNPfRMYYj3wfdNoGIY6SA6Vol8llx
+	 lkfuaaBOxS6O+t0OEvtjyTDLashDiUHy1Tvkxrqph+AeZoaNu0azLIbNOmP0gyo7JhmRf
+	 Ahmq7k1AjMpvU2wvQUVt2XVj4BwaV/u3izsWAMvG/7IBBi3JcGSnRjgQHwRs2Q+gBLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9F1omN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXd85f7m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F64C606A31D;
-	Wed, 16 Dec 2026 18:24:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A170606A320;
+	Wed, 16 Dec 2026 18:24:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9F1omN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2AE51F00936;
-	Wed, 16 Dec 2026 18:24:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NXd85f7m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B753A1F00936;
+	Wed, 16 Dec 2026 18:24:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445464;
-	bh=5R7htNn34xms1fUSZKeE1V0LWIHukzZoNYSmzowTZj0=;
+	s=korg; t=1797445467;
+	bh=sdIL5ms384m1wJGru/AQerkZxQ8cT1KSmkfPfcqjcfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZR9F1omNUsj2jAS9JiyegIlES1DJopZVbKNZorxbH11XIBDkFxAFjnl05TXMnLMua
-	 50qFAkhRk8L/0VyM6WvT9kNwNEM1VBigOzZHQboUq4FPsAXzYdGFs20VYkv1g4sQGz
-	 ezgLdTfU0u94bBOscrfJTbumcxVzYxn4NZD/s9LY=
+	b=NXd85f7mFIy/HWuNztD9UdGtPYHxsbutsZ4LU2r/cXGamSl5w2pAlBPXzLlqF5njP
+	 sBCkVLYbPIXYWRFI6+zmswZWI4MvfgvgQt6XoobgkB1Z7Y/lJmziVu13KK6Ojw+jag
+	 QHM7MlBDofUN25FnN1t1sV5UJjDquZpkWbYX6W4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 6.1 470/540] clk: samsung: exynos5-subcmu: Use pm_runtime_get_sync() during probe
-Date: Wed, 16 Dec 2026 15:52:07 +0100
-Message-ID: <20261216145259.247080168@linuxfoundation.org>
+	Ye Weihua <yeweihua4@huawei.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 471/540] ASoC: fsl_asrc: fix lock leak in request_pair() on repeated hw_params
+Date: Wed, 16 Dec 2026 15:52:08 +0100
+Message-ID: <20261216145259.272920800@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,36 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Ye Weihua <yeweihua4@huawei.com>
 
-commit 73cb3b59548acce1d9fcf6d5a8c3468391dc4580 upstream.
+An already-owned pair can be requested again by a repeated hw_params()
+issued without an intervening hw_free().  The 6.6.y backport of the
+upstream pair ownership fix kept this tree's manual
+spin_lock_irqsave()/spin_unlock_irqrestore() locking, so the newly added
+early returns leave asrc->lock held with IRQs disabled:
 
-The clocks are registered right after pm_runtime_get(), which only
-schedules a resume asynchronously and doesn't guarantee the device (and
-its power domain) is active yet. Use pm_runtime_get_sync() to ensure the
-power domain is really on while the clock registers are accessed during
-the registration.
+	if (asrc->pair[pair->index] == pair) {
+		if (asrc->channel_avail + pair->channels < channels)
+			return -EINVAL;
+		...
+		return 0;
+	}
 
-Fixes: b06a532bf1fa ("clk: samsung: Add Exynos5 sub-CMU clock driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261030075325.517182-3-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Once this branch is taken the lock is never released and the local CPU
+stays in IRQ-off context; any later fsl_asrc_request_pair() or
+fsl_asrc_release_pair() on the same controller deadlocks.
+
+Use guard(spinlock_irqsave), as upstream does, so every return path
+releases the lock.  This is a 6.6.y-only fix; mainline uses guard() and
+is not affected.
+
+Fixes: 294c7ef97b26 ("ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params")
+Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+[ sashal: 6.1.y has the same leak from its own backport, 294c7ef97b26; point Fixes: at that commit ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/clk/samsung/clk-exynos5-subcmu.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/fsl/fsl_asrc.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/drivers/clk/samsung/clk-exynos5-subcmu.c
-+++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
-@@ -103,7 +103,7 @@ static int __init exynos5_subcmu_probe(s
+diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
+index c906c6c2e4d69..69d185390bf9a 100644
+--- a/sound/soc/fsl/fsl_asrc.c
++++ b/sound/soc/fsl/fsl_asrc.c
+@@ -218,10 +218,9 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ 	enum asrc_pair_index index = ASRC_INVALID_PAIR;
+ 	struct fsl_asrc *asrc = pair->asrc;
+ 	struct device *dev = &asrc->pdev->dev;
+-	unsigned long lock_flags;
+ 	int i, ret = 0;
  
- 	pm_runtime_set_suspended(dev);
- 	pm_runtime_enable(dev);
--	pm_runtime_get(dev);
-+	pm_runtime_get_sync(dev);
+-	spin_lock_irqsave(&asrc->lock, lock_flags);
++	guard(spinlock_irqsave)(&asrc->lock);
  
- 	ctx->dev = dev;
- 	samsung_clk_register_div(ctx, info->div_clks, info->nr_div_clks);
+ 	if (asrc->pair[pair->index] == pair) {
+ 		if (asrc->channel_avail + pair->channels < channels) {
+@@ -259,8 +258,6 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ 		pair->index = index;
+ 	}
+ 
+-	spin_unlock_irqrestore(&asrc->lock, lock_flags);
+-
+ 	return ret;
+ }
+ 
+-- 
+2.53.0
+
 
 
