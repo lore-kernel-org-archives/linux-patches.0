@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433181;
-	b=LZ2tpl4djxdleZQnY4Dkme2rlcl+kVf9xiu+JOaAxjMPaqkDUUgm8MuhbUX2K3eesfIN
-	 7iC+t7hGZy9MdKteih3KDdjMSavUklvq7i4VlJKB2rD9L7Pk2gTLWX5KYj6ntlgm+596u
-	 n1AzmQUlgTPgOG45u959uP2rEeQ9m/V4bYA/5ggspGLjhqJ0cQLu9LYL4xn8zAspRXmle
-	 v+seyLTpthNcASSwcKYGee+4cefAddoZpcRGId6Y4VSgx8yioOqIwkAaeBw0Z3aTW5Fvl
-	 /LeDoSkIuC+xPJmU4YzZGkhSaNoUqlWqOzZywerEwhhw8YrxjSrFj9wj+pHPyctQrQQ==
+	t=1797433184;
+	b=KENctoCTxgZEkqsq3DzuO9nRg49aCAZvpbErDszIaYFQ0VHnfITpXIpQwwfA0I9/SouE
+	 cznnfO3YS9FiP15E0q3u5HmILzvPEFPsqwDjRKIYBcXpG3B8Nni/0IHIObbi2pKl+wGHu
+	 LG63zUmUZr2TA3xKtuHFYSKKJMiGGZZsYrovagtpZKxszq6QbstAYMR26T8djuwSB3a7l
+	 zR7K9uexZk0bciwd6ibdrMgUyfpCvk+onQPgt2crt335nLtWFZDDoIAaHLyfNLzdHbwjG
+	 9Y3V3TPuwuLsppi94GbDqDoIglsTgpBpU6WEykoz+6yoYcK58/pcIhombWRCv3JG6Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rCIZi3ZGm6evXqUeyfcKhsJq5tGWVB+uhZ5TuOp4Z9U=;
-	b=Q6fHlh69b+WJeTTDby7tqF0CYx2uc2QCXO00YLhxZ+gjjm6atU9X/lxrrwp0gBXB9QwX
-	 TEnQzeAKuJvAuU8JFAHBdKulsSywIn/IQOolWGa5fd5XI8A92og7wvm4jPrbCatz+Cg/e
-	 LR60XfTHAFzorJvlvDOh8ONJLYVxLXQZ14OqNEk+51ObQorFPxsl241no1UZQqWyD7lId
-	 lLlqc6u882D5ylerj2GDIsJEVTBF4RNf2Kc5YAgyWaIgRnIh/tJKg9v3s3+Lv+Lon3k19
-	 Ie8TZ3xysWqaRLYJYXKhnFilb9SOkXuZ/gpJmz/ITr1t4yRPZL4VLDeo+iOpxurUEIA==
+	bh=rTLWTRkhlwPcrtF3yK+X4V9PhVRflxiGIPTmm31Fxtk=;
+	b=qufJo2hUvz5xYfakqYsOMNBB0887hg3fsUHKuDjLF4vSaUtqNQ1oBuRRpBSpbY8/QRPy
+	 Dd3gO8LDgwgKaen+PN/OrjL8hTktAazLSvT+JKqUU1dFrENtyomhYQJHWh7Ur47b3qxRQ
+	 A1FDRhphjq6i/Cf6ahCMD06OmfvdEvZzHoQRWqa/SVXGBmxuQuB+UmHQXMG7+UbQnx9oA
+	 H9xT0xMAPGz4Xgp9zDrkuqMtOG+MQxe4ELRgRtvukJ2so+9HAZA/BTyNpPNgrMEww9yyu
+	 yJisZFBM+O51Pvuq7E4hRpiKym4oGNkqB8b0eEEhPy7yY/OXUkVl4P5tmMUQYYIIPtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vt8OLjAa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecJB8yxf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6B3606A31D;
-	Wed, 16 Dec 2026 14:59:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED19B606A31D;
+	Wed, 16 Dec 2026 14:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vt8OLjAa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E6F1F00936;
-	Wed, 16 Dec 2026 14:59:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecJB8yxf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352261F00936;
+	Wed, 16 Dec 2026 14:59:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433180;
-	bh=rCIZi3ZGm6evXqUeyfcKhsJq5tGWVB+uhZ5TuOp4Z9U=;
+	s=korg; t=1797433183;
+	bh=rTLWTRkhlwPcrtF3yK+X4V9PhVRflxiGIPTmm31Fxtk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vt8OLjAaDf1KZ8EZlRn+C2ZNAGQKoLQbTTJ9OImQzNwzM5+xK4qrFoD0D0BvKx3D2
-	 dVymFDtBv3uayy+y+cgndSo3TSeCCZIBRISUtSrk6XUeAT4TZYgnRA5Qa0QAyt181A
-	 FaKJS/YXk5UWxkTbC0bXUG1HpOMjzexNp2O/WiP8=
+	b=ecJB8yxf8EMDbYPZGo4tx7CIqQU9Pk9bWHOfOUlPzhEYlEbGwTYzHO4zRdKznCjjE
+	 Et6LTHwKr2WiR+7ux8COB69i8DuK4hTSoOFI2Lt7spxILvm86t0WYQqsmZ7ydsCBld
+	 jnyK84qwvjDYcNQm3Rf1Y2PiuyPuWx82iPDVU+Cs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0112/1124] tools/bootconfig: Preserve arrays starting with an empty value
-Date: Wed, 16 Dec 2026 15:37:33 +0100
-Message-ID: <20261216145345.424359083@linuxfoundation.org>
+Subject: [PATCH 7.3 0077/1124] uprobes: avoid postponing return-probe SRCU lease expiration
+Date: Wed, 16 Dec 2026 15:36:58 +0100
+Message-ID: <20261216145344.572808797@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,95 +70,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 1eaf3cfb74c6b4efd1cc76835cd77316ee2b497f ]
+[ Upstream commit be4c8222d931dc63b69d242b843b44b46fa0b193 ]
 
-bootconfig -l treats an empty first value as a key without a value.
-When the value is an array, this drops every subsequent entry from the
-output. For example, 'key = "", "value"' is printed as 'key = ""'.
-Reading the list output back loses the second entry.
+prepare_uretprobe() reprograms the per-task return-instance timer on every
+successfully installed return probe. If a traced outer function remains
+active while nested traced calls arrive more frequently than the timeout,
+the shared timer keeps moving forward and the outer instance can hold its
+SRCU read-side lease indefinitely. This delays unrelated synchronous uprobe
+unregister operations that wait for the same SRCU grace period.
 
-Check for a child value node instead of checking the contents of the
-first string. This lets xbc_show_value() print all the array entries
-and keeps the existing output for keys without a value.
+Keep the first pending expiry by arming the per-task timer only when it is
+not pending. prepare_uretprobe() is the only rearming producer for the
+current task's timer. Order return-instance publication before the pending
+check, and order the timer core's detach before the callback reads the
+return-instance list. These full barriers prevent both sides from missing
+an instance at the expiry boundary.
 
-Add tests for direct arrays, appended values, nested keys, empty
-scalars and keys without values. Exercise list output from both a
-configuration file and a test initrd.
+Link: https://lore.kernel.org/all/20261124091252.567037-1-thnkslprpt@gmail.com/
 
-Link: https://lore.kernel.org/all/e716b73c17e214705729996a0aa3bc45035a1a01.1795356673.git.edumucelli@gmail.com/
-
-Fixes: e4f70b7badb4 ("tools/bootconfig: Add list option")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Fixes: dd1a7567784e ("uprobes: SRCU-protect uretprobe lifetime (with timeout)")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c             |  2 +-
- tools/bootconfig/test-bootconfig.sh | 27 ++++++++++++++++++++++++++-
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ kernel/events/uprobes.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 64fd49ab757c2..91d893e45aaea 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -174,7 +174,7 @@ static void xbc_show_list(void)
- 			break;
- 		}
- 		printf("%s = ", key);
--		if (!val || val[0] == '\0') {
-+		if (!val || !xbc_node_get_child(leaf)) {
- 			printf("\"\"\n");
- 			continue;
- 		}
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index a1a03942f4138..8524c2bc4e5d6 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -14,10 +14,11 @@ ALIGN=4
- INITRD=`mktemp ${TESTDIR}/initrd-XXXX`
- TEMPCONF=`mktemp ${TESTDIR}/temp-XXXX.bconf`
- OUTFILE=`mktemp ${TESTDIR}/tempout-XXXX`
-+EXPECTED=`mktemp ${TESTDIR}/expected-XXXX`
- NG=0
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index a5efeea37a1d5..fc2cc0f99bbed 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -2052,6 +2052,13 @@ static void ri_timer(struct timer_list *timer)
+ 	 */
+ 	raw_write_seqcount_begin(&utask->ri_seqcount);
  
- cleanup() {
--  rm -f $INITRD $TEMPCONF $OUTFILE
-+  rm -f $INITRD $TEMPCONF $OUTFILE $EXPECTED
-   exit $NG
- }
- 
-@@ -159,6 +160,30 @@ $BOOTCONF $INITRD > $TEMPCONF
- cat $TEMPCONF
- xpass grep \'\"string\"\' $TEMPCONF
- 
-+echo "List output preserves arrays starting with an empty value"
-+cat > $TEMPCONF << EOF
-+flag
-+empty = ""
-+array = "", "value", ""
-+append = ""
-+append += "value"
-+nested.array = "", "value"
-+EOF
-+$BOOTCONF -l $TEMPCONF > $OUTFILE
-+cat > $EXPECTED << EOF
-+flag = ""
-+empty = ""
-+array = "", "value", ""
-+append = "", "value"
-+nested.array = "", "value"
-+EOF
-+xpass diff -u $EXPECTED $OUTFILE
++	/*
++	 * expire_timers() calls detach_timer() before invoking us.
++	 * Order its pending-state store before loading return_instances.
++	 * A publisher that saw the timer pending must be visible here.
++	 */
++	smp_mb();
 +
-+echo "List output preserves empty array values in an initrd"
-+xpass $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF -l $INITRD > $OUTFILE
-+xpass diff -u $EXPECTED $OUTFILE
-+
- echo "Repeat same-key tree"
- cat > $TEMPCONF << EOF
- foo
+ 	for_each_ret_instance_rcu(ri, utask->return_instances)
+ 		hprobe_expire(&ri->hprobe, false);
+ 
+@@ -2304,7 +2311,16 @@ static void prepare_uretprobe(struct uprobe *uprobe, struct pt_regs *regs,
+ 	ri->next = utask->return_instances;
+ 	rcu_assign_pointer(utask->return_instances, ri);
+ 
+-	mod_timer(&utask->ri_timer, jiffies + RI_TIMER_PERIOD);
++	/*
++	 * Order the return-instance store before timer_pending() loads
++	 * the pending state. Either the callback sees this instance or
++	 * we rearm the timer.
++	 */
++	smp_mb();
++	if (!timer_pending(&utask->ri_timer)) {
++		utask->ri_timer.expires = jiffies + RI_TIMER_PERIOD;
++		add_timer(&utask->ri_timer);
++	}
+ 
+ 	return;
+ free:
 -- 
 2.53.0
 
