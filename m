@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438070;
-	b=5sYFaIYviE0MGOoiVGvAfVhqFOad8hpnJjAfBdobNaiqBtbjjvPTd2iJCgfXEV7V+3X4
-	 Lmx+eMx96XaKZ3Hjh4R4zViBKCn00nzQl5hJ1wdkIxLUuOBslg8KPjRl2uEuEX6a938UZ
-	 MWIvahwcB1TnzzT5iJhqY82h0hkq3qp/NnVOUQOIoFAIkiRffwEBxiFikWpTBeGb4GLy/
-	 8kPEhRTUPcu22nLK0hQEb/VMkxKrCqb9GqWwcjyxDdsA1Y1Sib1bkFjlK/J+N3CmaV/yY
-	 Kahsn1prgLADYRrBqMQknmCbBhfzf9Zu9RafG5i696Yg7Qn0R9TsqxjX5ACXdmMhNjQ==
+	t=1797438073;
+	b=EjZa0/utWEOaYdd4Jmg1wOLOpLnGQUUquJfegcyh0Fm2IYrKNsDC1l7lRyPJKYODRmDN
+	 HE83lgmWAOU1BJ8z2Rv9Kfaflfe7b2prI2Fkzan37Cf4Eym3UBgTsD4+8uTz03pM6+iVO
+	 y6J/nebFo5nrSBuSuM1p7wQUoiT466RZYRD4nSdKksDfYDDqyQ0vYyaSBbBzLOo5X7Gfj
+	 EH9TlABlK1rqgcantbgMXYGNcJtjd1U0d+cknrZw5Em8lwDcSHKTaApsY++oOdITVS+DG
+	 rJZtOY7dn1IZyWOJcuLTutUeeKDftMDnRwi5jAU0/MHMEckU7kJlGRKi61jfZXDCGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438073;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AP9M83BW6hY2Zz6qmMNFvfacn0rZswfXhyep4gLb3Vs=;
-	b=zqPsoIkVpfRWVQK5kNtcbLhQ7k6Z56dpfUeioal01+JudDI0r/GFCDq0rcx2xitvczdV
-	 SEW0Ev32Ok5qsyEapcknvcp4LhkbY4UwszUyAe78VYgGleLt6xH3o/EEzZaI7um1ZHsh2
-	 m2W/m75W0A1Eqf7Pa8mWfJw3daXT4/2k8FrmpQoNru+Qlw8gHCZqecMfySmFCdOVsrsOl
-	 FfZ6KbQmnUJEPrz605sdV4eBfaS/Go31Ed4o8VUKtNRJ1WmyDUSx9hAokKVrzjHkUXkdK
-	 HYHvjMNih9bt3HQ4iCHOj1b4g7DhUbu7aNZUHHqIQmrqNXCklvdG4zZVlGBzczejzZA==
+	bh=1lkmfTDbfbafg9YNtElrGrDtPfc+jSk/eQuaOc+AnwI=;
+	b=FtaiW5ViiqFOQ7Fxsd78+lvFdvNHFAODadwbQOJBNK1JBl3mPYMvdW6lI5otJabDRPyE
+	 qsCVJZPq7ZvgOegpG8C7vMmI5WLKPK5wYV55QYg4OQwgZ67J2OfF6sN/ZMLi7gYEz4aKd
+	 RWj7ykmCXmcQmKWsjpvG90wpT+1wEykpid67AB72rwUeS77BNooF2vKwWnpknwLPhA8eU
+	 dvCbAx5DvnOredm12idzSXvhXBUJ/y28IPQvVVGMEGJVsmqqf7u7E8TVNKXNzbPVnk2VN
+	 v7hpqm/taNwV2EfAq9NEZtTxpIuYfo+HZ429ptRIx9kfPtZBCiSsZBUSSixEuUTMB2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdMkf6zc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jl44irUf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E87606A31D;
-	Wed, 16 Dec 2026 16:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A85A606A324;
+	Wed, 16 Dec 2026 16:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BdMkf6zc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59441F00936;
-	Wed, 16 Dec 2026 16:21:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jl44irUf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC401F00936;
+	Wed, 16 Dec 2026 16:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438070;
-	bh=AP9M83BW6hY2Zz6qmMNFvfacn0rZswfXhyep4gLb3Vs=;
+	s=korg; t=1797438073;
+	bh=1lkmfTDbfbafg9YNtElrGrDtPfc+jSk/eQuaOc+AnwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BdMkf6zcmLE7ix8SPk5vPnbcCkwJD5RGcGK8JRVpLzo8TwI/vJ3EDV3Nlr70+GI9c
-	 Dr5YK6onU7ldeYW6JamLavMROpISH/5XwCYQXuuG8M1br14Tb43qXC3hl57HFLrHHe
-	 uoHVrsLAhRq6LoGmGF9Z+X5UDCaW2RZNR3bN063Q=
+	b=Jl44irUf56AOl2mJO7e4LonpsAG36p+K1zygcgns7s7F5wIj5mxpm0ThuAzs9pT4w
+	 iFM1yRMo0CECW7Py+OSQaCmxLiG/ElbJ9+MdWtC7AxYk7rJrDXDjZhVyyaBpNaRX/A
+	 bnOCUbPVhGpHapzplhgHzFythwbvDJj8FFB4xh84=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	Muchun Song <muchun.song@linux.dev>,
-	Jisheng Zhang <jszhang@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
+	Yuho Choi <oss.patchbox@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 211/986] riscv: mm: Define PAGE_KERNEL_RO
-Date: Wed, 16 Dec 2026 15:41:10 +0100
-Message-ID: <20261216145334.524968685@linuxfoundation.org>
+Subject: [PATCH 6.18 212/986] nvme-pci: shut down the controller if disabling the HMB fails on suspend
+Date: Wed, 16 Dec 2026 15:41:11 +0100
+Message-ID: <20261216145334.548221213@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,59 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-[ Upstream commit 551bdd6fcaba4ffc98fd95c4d969d4470eae580f ]
+[ Upstream commit 82dd68297483afdc3be48e9d77f2dc4adb7a6941 ]
 
-Kernel mappings that generic code creates read-only are writable on
-riscv. With HugeTLB vmemmap optimization (selected by riscv and on by
-default with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON), the tail
-vmemmap pages of every optimized huge page are remapped to one shared
-page with PAGE_KERNEL_RO so that a stray write to a tail struct page
-faults. On riscv that remap keeps _PAGE_WRITE, so such a write silently
-changes the struct pages of every optimized huge page instead.
-early_memremap_ro() (EFI system and configuration tables), the
-firmware loader's vmap() of the loaded image, and acpi_os_ioremap() for
-EFI runtime code and NOMAP regions, which asks for a read-only mapping
-precisely to avoid a writable mapping of executable code, are affected
-the same way.
+nvme_suspend() disables the host memory buffer before it moves the
+controller to a non-operational power state, as host memory access may
+not work in a system suspend state. It only treats a negative return
+from nvme_set_host_mem() as a failure, though. If the controller fails
+the Set Features command with an NVMe status, the HMB stays enabled and
+the controller is suspended with it in use.
 
-riscv defines PAGE_KERNEL_READ but not PAGE_KERNEL_RO, so
-include/linux/pgtable.h falls back to "#define PAGE_KERNEL_RO
-PAGE_KERNEL". Define PAGE_KERNEL_RO as PAGE_KERNEL_READ. FIXMAP_PAGE_RO
-then follows from asm-generic/fixmap.h: early_memremap_ro() now passes
-0xe3 instead of 0xe7 to __early_ioremap().
+On resume, nvme_setup_host_mem() then tries to enable the buffer again.
+If the controller rejects that, the buffer is freed while the controller
+can still access it, and the reset that nvme_resume() falls back to is
+not scheduled, as the controller is still LIVE.
 
-Tested on QEMU virt (riscv64, defconfig with
-CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON and CONFIG_PTDUMP_DEBUGFS,
-booted with hugepages=8): before, every vmemmap entry in
-/sys/kernel/debug/kernel_page_tables has W set; after, the 28K of tail
-vmemmap of each huge page is mapped R without W.
+Handle a positive status like the power state change below does: shut
+the controller down, so that it no longer accesses the buffer and is
+reset on resume.
 
-Fixes: a3c7d6b642e4 ("riscv: mm: hugetlb: Enable ARCH_WANT_HUGETLB_PAGE_OPTIMIZE_VMEMMAP")
+Fixes: e5ad96f388b7 ("nvme-pci: disable hmb on idle suspend")
 Assisted-by: LLM
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
-Link: https://patch.msgid.link/20261018023649.798595-1-nickolai@csail.mit.edu
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/riscv/include/asm/pgtable.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/nvme/host/pci.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
-index bbe1bbe5e8037..a500c47ec4a4d 100644
---- a/arch/riscv/include/asm/pgtable.h
-+++ b/arch/riscv/include/asm/pgtable.h
-@@ -203,6 +203,7 @@ extern struct pt_alloc_ops pt_ops __meminitdata;
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 94055957f0de9..dacc6d0dc2c04 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -3744,6 +3744,14 @@ static int nvme_suspend(struct device *dev)
+ 		ret = nvme_set_host_mem(ndev, 0);
+ 		if (ret < 0)
+ 			goto unfreeze;
++		if (ret) {
++			/*
++			 * The controller may still access the HMB. Shut it
++			 * down instead, which forces a reset on resume.
++			 */
++			ret = nvme_disable_prepare_reset(ndev, true);
++			goto unfreeze;
++		}
+ 	}
  
- #define PAGE_KERNEL		__pgprot(_PAGE_KERNEL)
- #define PAGE_KERNEL_READ	__pgprot(_PAGE_KERNEL & ~_PAGE_WRITE)
-+#define PAGE_KERNEL_RO		PAGE_KERNEL_READ
- #define PAGE_KERNEL_EXEC	__pgprot(_PAGE_KERNEL | _PAGE_EXEC)
- #define PAGE_KERNEL_READ_EXEC	__pgprot((_PAGE_KERNEL & ~_PAGE_WRITE) \
- 					 | _PAGE_EXEC)
+ 	ret = nvme_get_power_state(ctrl, &ndev->last_ps);
 -- 
 2.53.0
 
