@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444323;
-	b=n7kuxxPQqOb+wv35WfD0qpirlNnG7+MGFv+MBhd4wBbiB5QMW7pbzi1/3VQpJQbZDH72
-	 MRqTNyJTpwOK8jkHEsTycG495bBApN8j+oN86lguA5LVlrfJoZNtk7I3/fH7RG3M8N0Gg
-	 gmmg8w/I456M+QEibVf+TNZFG5EgKo9ZH7WCsy3iPUf5HSjjfEOo5MwCRNuN9qXn2dpdQ
-	 ki1BPfnzZzFDeNyX6pre3NCIqRqBcwtwhi+huCXpJa9SZOFlT1LdVftXKwbNw+lquW0so
-	 8G8ARs+gmfZdymXB0I1UNp6oXuJ3MuYrnkUFGV6EsdxTCHyEGqpyR/A3LcVBdpuR4qA==
+	t=1797444326;
+	b=Ny26rl+X940tZg8qlLXmzFy++baDGnF0/zTnpqaUaYzrbO8Ym+9ubcUO/Ojn6ooASEf6
+	 +HrZAkRvRdtGm6azNgA8f+XWSsOH2LA8yrvej6dBomN8kaXm/Ni/lyydQbE3+l5j+dHI7
+	 k7vkaXUlc6BsNXzpxDA9UPNVRqDdLSuzhn/yyA9rf3J4NA/lhvi9VcuTLDTSxTw2OCVbj
+	 1Qsvc8JtmTNOdA3wkgTMXEq4TS9S2nOEDH3s9BNDgT09a9hbf9k1tIZ9J/mExkKEyIoMD
+	 UnOd4Gk2Sp6tSPm9xm5mxc1Oo5RjQakBQ7UhI5EB7k/B67LmmLLuHjB7wZxNghaO9qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444326;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MnMCJ2pChxYGYTqa4EnvSGSzpoKWVjyNgHPN28MloCQ=;
-	b=DhoIS7z0QUk+ex5YPOA45trxaG+FEFcFy34VRI2E6JqmfE4aW1i7yB770LBCYtffwIqG
-	 jD8w9Opo/S5AoqSHksJ9JR4WhOIwsxFQypDPjqAn0RvPiu5TRLlSmZN3w3HoOOWiayJEA
-	 27Ekx02ju2CcV0P8uDOrEVf7TGgDE0BVrWnns0X9S12/kl2imrrAsPpObWPKZ8EWtsA68
-	 4rA+uuepJ7f69nmxAbkgIeN/bOkpr7/dvCi2LHKJEoQodjQsTto6BAwfeyrAyEAHs929H
-	 mjgA0rUkN/GqgK1aCImihavMhOlCIppXDpP50x1kEkDPlVAkStSukZFqkKDzGsDohkA==
+	bh=sZenVBblKNlXHNNvtthRFx9Q+KVNoGC1yq1/rYlayNc=;
+	b=RAtPiqdTh8lKMRwFL7Kn4gvS5Z9lbuHAYnm5FQmeDkJnhzecFB+FFSXn1Yw6NJp0/U5k
+	 ZkpFFrEFRf6q2hznHRc9Brkd9lzGcQ6AhfUaw9gvRdifINk2CbKKF37E78ZnYLQa83UiB
+	 eM917ceQHpcUFOyAkUZCDPomrulQMHNxsEDpm361hm6QxqiR+kRtx5LTLbQXprkNM6NE0
+	 BCzcdc9jkhOvQYhqpRQg+Ux6iaZeaMd+xzXHLE5O1UEQhz6nelKMIzYgZOxQqTVTrzPil
+	 NQaULmQzL+4seLymbXkapiHCfVemI8M7ClNJtFoMQVbYdXNAZbp3fe/AG8NdQK6k/Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NJM8gFLD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvUwwiQr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA58B606A688;
-	Wed, 16 Dec 2026 18:05:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5C4606A6A5;
+	Wed, 16 Dec 2026 18:05:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NJM8gFLD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC2D1F00936;
-	Wed, 16 Dec 2026 18:05:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvUwwiQr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFAE1F00936;
+	Wed, 16 Dec 2026 18:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444323;
-	bh=MnMCJ2pChxYGYTqa4EnvSGSzpoKWVjyNgHPN28MloCQ=;
+	s=korg; t=1797444326;
+	bh=sZenVBblKNlXHNNvtthRFx9Q+KVNoGC1yq1/rYlayNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJM8gFLD9ixlShELx9Xw9pdHj9Dx9aiROWfhz5spjJf4K4/khkEBn3EtVQ/V/tNvg
-	 ukF41ORhJ3IwMEeb05UJYVRdTtVrwUeOAi2kRVQ5xzAe70QZ+7vnWekjYGsm+q/1t3
-	 xJZlbnUPQhdZLITtvP9wAuC3FrNEntU0QRYU5n0w=
+	b=hvUwwiQruR9+yuqtL8nt+jsTFKjpct6zs3YIF0NUae4082r/OkCXDyAf7h2IZXq1q
+	 w4y4q2lZUUgzFcWfzekmjpD+x6GeXaSsd+ySWWoRl8CK+G8Aue/EuuZzyJis9gqG/6
+	 9lbX0bi13pwY9cfs5GXAHaItAQalQYmgRW5zNKWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tina Zhang <zhang_wei@open-hieco.net>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Zhen Yang <yangzhen@hygon.cn>,
-	Qiming Deng <dengqiming@hygon.cn>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 071/540] x86/cpu/hygon: Work around XSAVES Erratum 1386
-Date: Wed, 16 Dec 2026 15:45:28 +0100
-Message-ID: <20261216145248.080242092@linuxfoundation.org>
+	Tejun Heo <tj@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: [PATCH 6.1 072/540] workqueue: Fix drain_workqueue() missing work items chained across pwqs
+Date: Wed, 16 Dec 2026 15:45:29 +0100
+Message-ID: <20261216145248.106559520@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,102 +68,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tina Zhang <zhang_wei@open-hieco.net>
+From: Tejun Heo <tj@kernel.org>
 
-[ Upstream commit d430c96a291a9c2e7f9a279e8bf9ec252d18c4a9 ]
+[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
 
-The XSAVES malfunction described in AMD Erratum 1386 also affects certain
-Hygon Family 18h processors. Under specific conditions, XSAVES may fail to
-save XMM register state, allowing stale register values to reappear after the
-state is restored.
+drain_workqueue() flushes the workqueue, then checks each pwq under its
+pool's lock and returns once a pass finds every pwq empty. Only chained
+queueing is allowed meanwhile, and a chained work item can land on a pwq
+other than the one the queueing work item is executing on. The pass misses
+it when:
 
-The failure mode is documented as Erratum 1386 in "Revision Guide for AMD
-Family 19h Models 00h-0Fh Processors", Publication #56683.
+1. The pass finds pwq A empty.
+2. A work item executing on pwq B queues a work item on pwq A.
+3. The work item on pwq B finishes.
+4. The pass finds pwq B empty.
 
-None of the affected processors enumerate supervisor XSAVE state components.
-XSAVEC is therefore equivalent for their enabled state components and is not
-affected by the erratum.
+drain_workqueue() returns with the work item on pwq A pending, and
+destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
+workqueue.
 
-Family 18h models 00h through 06h and model 10h are affected. Other Family 18h
-models contain the fix in hardware.
+Add pwq->nr_started, which counts the work items a pwq has started
+executing, and check the pwqs twice after each flush. The drain is complete
+only if both passes find every pwq empty and no work item started in
+between. The counter is updated and read under pool->lock, and the queueing
+path is not touched.
 
-For the following model and stepping combinations, the minimum microcode
-revisions containing the fix are:
+Verified with reproducers of both shapes: self-requeueing work items on an
+unbound workqueue and chained queue_work_on() of another work item on a
+per-cpu workqueue.
 
-  Model  Stepping  Microcode
-  04h    0         0x9040000f
-  04h    1         0x9041000f
-  06h    0         0x9060000f
-  06h    1         0x9061000f
-  10h    0         0x91000004
-
-These are the only known steppings for those models.
-
-Disable XSAVES on affected processors unless a matching model and stepping
-entry identifies a sufficiently recent microcode revision containing the fix.
-This allows the x86 FPU code to use XSAVEC instead.
-
-Signed-off-by: Tina Zhang <zhang_wei@open-hieco.net>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Zhen Yang <yangzhen@hygon.cn>
-Tested-by: Qiming Deng <dengqiming@hygon.cn>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261127003818.1208038-1-zhang_wei@open-hieco.net
-[ sashal: Inlined the microcode check in init_hygon() using x86_cpu_has_min_microcode_rev() with explicitly initialized x86_cpu_desc entries. ]
+Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
+Cc: stable@vger.kernel.org # v2.6.38+
+Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
+Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Adapted both scans in drain_workqueue() to use the existing inline pool emptiness check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/cpu/hygon.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ kernel/workqueue.c | 34 ++++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/arch/x86/kernel/cpu/hygon.c b/arch/x86/kernel/cpu/hygon.c
-index 3b8aeccdbc9d5..05cc006b9cab3 100644
---- a/arch/x86/kernel/cpu/hygon.c
-+++ b/arch/x86/kernel/cpu/hygon.c
-@@ -9,6 +9,7 @@
- #include <linux/io.h>
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 70d6e7779c2e6..3723b34c4ec29 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -206,6 +206,7 @@ struct pool_workqueue {
+ 	int			refcnt;		/* L: reference count */
+ 	int			nr_in_flight[WORK_NR_COLORS];
+ 						/* L: nr of in_flight works */
++	unsigned long		nr_started;	/* L: see drain_workqueue() */
  
- #include <asm/cpu.h>
-+#include <asm/cpu_device_id.h>
- #include <asm/smp.h>
- #include <asm/numa.h>
- #include <asm/cacheinfo.h>
-@@ -294,10 +295,36 @@ static void early_init_hygon(struct cpuinfo_x86 *c)
- 	hygon_get_topology_early(c);
- }
- 
-+#define X86_MATCH_HYGON_MODEL_STEP_UCODE(model, step, ucode) {	\
-+	.x86_family		= 0x18,				\
-+	.x86_vendor		= X86_VENDOR_HYGON,		\
-+	.x86_model		= (model),			\
-+	.x86_stepping		= (step),			\
-+	.x86_microcode_rev	= (ucode),			\
-+}
-+
-+static const struct x86_cpu_desc erratum_1386_microcode[] = {
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x00, 0x9040000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x04, 0x01, 0x9041000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x00, 0x9060000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x06, 0x01, 0x9061000f),
-+	X86_MATCH_HYGON_MODEL_STEP_UCODE(0x10, 0x00, 0x91000004),
-+	{}
-+};
-+
- static void init_hygon(struct cpuinfo_x86 *c)
- {
- 	early_init_hygon(c);
- 
-+	/*
-+	 * Work around Erratum 1386.  The XSAVES instruction malfunctions in
-+	 * certain circumstances on affected Hygon processors. Clear the feature
-+	 * flag only on microcode revisions without the fix.
-+	 */
-+	if (c->x86 == 0x18 && (c->x86_model <= 0x06 || c->x86_model == 0x10) &&
-+	    !x86_cpu_has_min_microcode_rev(erratum_1386_microcode))
-+		clear_cpu_cap(c, X86_FEATURE_XSAVES);
-+
  	/*
- 	 * Bit 31 in normal CPUID used for nonstandard 3DNow ID;
- 	 * 3DNow is IDd by bit 31 in extended CPUID (1*32+31) anyway
+ 	 * nr_active management and WORK_STRUCT_INACTIVE:
+@@ -2262,6 +2263,7 @@ __acquires(&pool->lock)
+ 	 */
+ 	set_work_pool_and_clear_pending(work, pool->id);
+ 
++	pwq->nr_started++;
+ 	raw_spin_unlock_irq(&pool->lock);
+ 
+ 	lock_map_acquire(&pwq->wq->lockdep_map);
+@@ -2965,8 +2967,11 @@ EXPORT_SYMBOL(__flush_workqueue);
+  */
+ void drain_workqueue(struct workqueue_struct *wq)
+ {
++	unsigned long started[2];
+ 	unsigned int flush_cnt = 0;
+ 	struct pool_workqueue *pwq;
++	unsigned int pass;
++	bool drained;
+ 
+ 	/*
+ 	 * __queue_work() needs to test whether there are drainers, is much
+@@ -2982,16 +2987,29 @@ void drain_workqueue(struct workqueue_struct *wq)
+ 
+ 	mutex_lock(&wq->mutex);
+ 
+-	for_each_pwq(pwq, wq) {
+-		bool drained;
+-
+-		raw_spin_lock_irq(&pwq->pool->lock);
+-		drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
+-		raw_spin_unlock_irq(&pwq->pool->lock);
++	/*
++	 * A pass isn't atomic across pwqs, so a chained work item can land on
++	 * a pwq it already found empty. Anything slipping past the second pass
++	 * needs a work item that was in flight at its pwq's first check, or
++	 * that started between its pwq's two checks. The first makes the first
++	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
++	 * pwqs stable across both passes.
++	 */
++	drained = true;
++	for (pass = 0; pass < ARRAY_SIZE(started) && drained; pass++) {
++		started[pass] = 0;
++		for_each_pwq(pwq, wq) {
++			raw_spin_lock_irq(&pwq->pool->lock);
++			drained = !pwq->nr_active && list_empty(&pwq->inactive_works);
++			started[pass] += pwq->nr_started;
++			raw_spin_unlock_irq(&pwq->pool->lock);
+ 
+-		if (drained)
+-			continue;
++			if (!drained)
++				break;
++		}
++	}
+ 
++	if (!drained || started[0] != started[1]) {
+ 		if (++flush_cnt == 10 ||
+ 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
+ 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
 -- 
 2.53.0
 
