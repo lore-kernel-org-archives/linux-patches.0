@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437887;
-	b=x2G8cm+a+s2ZczN42cy4mfQGsy4gA7hMTjrP2wCS+TVyCBmZvH29y+H7i9h0FssgbPIA
-	 F6E9wgvCu52I/2zK6komHhnZxXnMI8PLr0fBlzAp1Z7P+As3YaHBr2MhhKB3U6Gm7MYGv
-	 km4ji/9DAjhx5bCPJUkMV7VCCz+xZeALrsrvnoi5L6kplw24YaVmxSxyw2pkYltIYYCBZ
-	 s6CwUiUeZZFpHQiIs2uovMfooDIZXibRdqh5mEsKX0MGwKB1oXQ8yFt8CWdDwWHCnKpPY
-	 VO7jidbEHn2niHixtDOa5Aw0uVvDsIJklWYIddsDgddTSjXknnwUfcB/WsVm3evsIwQ==
+	t=1797437889;
+	b=HvtyWW+WG+sHRlvicucGzGu876bYYu4l8yvmyv+AcRGvOKrT8zny5LoiU/7kSh+uox3C
+	 EbGkkdgTXrhlEjsEI3qZc8IfqjZKqxhyZX0Z48aWVDhoX5TTbfzuFa/8PHDALcbW/Svan
+	 /T/RQp/jaWceiVgca9dbgJJU4LIxb5wSaefxbmYTv8grXWoBH5DNS5RP5z4SyuxEmVZUg
+	 pP43zRMzjkKKBRFmscm+LxFJMdNpITtf3pBsBSfDVuU+wx8QrfX7PWqRpCi7Tcu15yd5s
+	 ORfHrQVCY/T18MCywvdiKnmcygF2a3f3g6UqquIWg8PnbG4TRo5YIWubuKSRnC1cfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ibj6fPMDDwWNKk6loeXcdicmrCIzkVB3sH2ienXBSMY=;
-	b=4cEJznNEQWvsjmdhb+mPyk2glfwoCfxwcyaJWbGRz1sgfEL5ZYIrbl/5bgbajfoIX/MT
-	 RJBmweHHK+y8H6wMN/zcBwcOWSGjdZlljBR6SjNrRuZq3DwMOnNXtGKZWsUPzY6SbW4IX
-	 KsVwYN8hba4gjffveXSOc1heIf4orqsN+879xuR8U0pfW1myfEz+4gTBZhl9X3Y3XOtb/
-	 VmoGjljy79ysiIGjRgZ+Lq0O+7AlY50EF2fVyra8F8J9ZWtCn5FlpiJBFFIPbyREw1o5N
-	 J1ODAZqrN+eEcUfvG8YdMrCdmwHIhHTEO4KmPA4K6oU4Dw/Vkc6fPCASoL5oqhpNYkw==
+	bh=4rk0d1zy4ZjmU5nFbQ/+t6hjzfvRlRAGryhGi7248jw=;
+	b=xVCsyo2xikAHFwn3CZGX0q/KQSaQS8IN50cJL7/CcONyVzQSNpAIXpp3dqFqG1vpjMlb
+	 CGrgsg+09ER2hfMOJP8rqzJEfGd/vG6GbNULDHZj4LeXaAWo37PaWfGBrR+GE4rHCQpe6
+	 19/DuPBOEMNiA0zIBwPsARNYQkUspCti5xBVSknxTRabQheuNk1i/dEMdrgJ4kbb7Igjx
+	 hPx9SAvbuc5M94qc6COIxqnFTyH2DDw+wlKhUEPOVL7SaLt6fs+EyUhUcqCXG1QbGN6Dt
+	 V9pWLNnydVEuS4y2RVFGlz0/x68g0T7NhmJDYdfhimieFsayoyyBzSCNhuoNk52ytsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEIUGW+0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tGgehcya;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA72606A321;
-	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AC5606A326;
+	Wed, 16 Dec 2026 16:18:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEIUGW+0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47DA61F00936;
-	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tGgehcya
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B9D81F0156C;
+	Wed, 16 Dec 2026 16:18:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437886;
-	bh=Ibj6fPMDDwWNKk6loeXcdicmrCIzkVB3sH2ienXBSMY=;
+	s=korg; t=1797437889;
+	bh=4rk0d1zy4ZjmU5nFbQ/+t6hjzfvRlRAGryhGi7248jw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wEIUGW+0m5VC6HbZahGUewznhbk4MlMTW8WTrKstDH0oWOJwNjCcczhlhm2cAmIuD
-	 tON3gfwdDsOs9JdBiU3iBoRJeF1N//zedSj5awK+ca1w762Q1qLQZXQMVmYb5sheMD
-	 QuRLu+JvKRzaeHJcLxB0cRlw9fFi0vzHesr9hkZs=
+	b=tGgehcyaJp9JaUvjofru6btGyNgMkrq95L+ww1av3HN5x0jJ2KhRbbP38+vpXn54f
+	 UtTPuXrvtiuIydPkqXXq+bKlMqJhvIMN5iwWD8kRWlVE+1LcxIwcaZG9/6qB8w+q9k
+	 yZbhNmC59DkoEYV72lHTsA9N8X4NGokkUsh2qIkE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lorenzo Golluscio <gollusciolorenzo@gmail.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+	Li Wang <liwang@kylinos.cn>,
+	German Maglione <gmaglione@redhat.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 107/986] ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
-Date: Wed, 16 Dec 2026 15:39:26 +0100
-Message-ID: <20261216145332.189016688@linuxfoundation.org>
+Subject: [PATCH 6.18 108/986] virtiofs: retry request submission from the worker on -ENOMEM
+Date: Wed, 16 Dec 2026 15:39:27 +0100
+Message-ID: <20261216145332.211477066@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,52 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit 394e1d6c5edeb9c48c7e550202c732763c061ccd ]
+[ Upstream commit bf1dd4fbe5b9da9f339202a17bfc42eb164799a6 ]
 
-In audioreach_shmem_set_media_format(), payload_size includes
-APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
-APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
-subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
-payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
-alignment padding in the inner media format length so it exceeds
-param_data->param_size.
+virtio_fs_send_req() enqueues with GFP_ATOMIC, because it may be called
+with fc->chan->bg_lock held.  The sg arrays and, via
+copy_args_to_argbuf(), the bounce buffer are allocated with those flags,
+so under memory pressure a request can be failed with -ENOMEM even
+though nothing is wrong with it.  The buffer is as large as the request
+arguments, so this is not limited to tiny allocations:
+FUSE_REMOVEMAPPING, for example, can ask for just over 4 KiB, an order-1
+allocation out of the atomic reserves with no reclaim.
 
-Compute header->payload_size with struct_size(cfg, channel_mapping,
-num_channels) so it matches the exact PCM media format payload size.
+A virtqueue that is merely full is already handled gracefully: -ENOSPC
+puts the request on fsvq->queued_reqs and virtio_fs_request_dispatch_work()
+retries it with GFP_KERNEL under memalloc_nofs_save().  A failed atomic
+allocation is just as transient, so treat it the same way instead of
+ending the request.  Unlike -ENOSPC there is no completion to kick the
+worker afterwards, so schedule it here.
 
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+virtqueue_add_sgs() can also report -ENOMEM, but only for a DMA mapping
+failure, which the retry will not fix (failure to allocate the indirect
+descriptor table falls back to direct descriptors and does not return
+-ENOMEM).  Such a request is retried once and then ended with -ENOMEM by
+the worker, so the two cases are not worth telling apart.
+
+virtio_fs_enqueue_req() queues on -ENOSPC only after checking
+fsvq->connected under fsvq->lock; do the same here and fail the request
+with -ENOTCONN if the queue is gone.  req->argbuf has already been freed
+and cleared on the error path, so the retry reallocates it.
+
+Fixes: 2106e1f444d9 ("virtio-fs: let -ENOMEM bubble up or burst gently")
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Reviewed-by: German Maglione <gmaglione@redhat.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/fuse/virtio_fs.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 8c15856543ad0..c5cf20783a023 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1193,12 +1193,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
+diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
+index a575a70e22df9..c2c8a902a0309 100644
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -1561,6 +1561,23 @@ static void virtio_fs_send_req(struct fuse_iqueue *fiq, struct fuse_req *req)
+ 			spin_unlock(&fsvq->lock);
+ 			return;
+ 		}
++		if (ret == -ENOMEM) {
++			/*
++			 * Only the GFP_ATOMIC allocation failed.  Hand the
++			 * request to the dispatch worker, which retries with
++			 * GFP_KERNEL, rather than failing it outright.
++			 */
++			spin_lock(&fsvq->lock);
++			if (fsvq->connected) {
++				list_add_tail(&req->list, &fsvq->queued_reqs);
++				inc_in_flight_req(fsvq);
++				schedule_work(&fsvq->dispatch_work);
++				spin_unlock(&fsvq->lock);
++				return;
++			}
++			spin_unlock(&fsvq->lock);
++			ret = -ENOTCONN;
++		}
+ 		req->out.h.error = ret;
+ 		pr_err("virtio-fs: virtio_fs_enqueue_req() failed %d\n", ret);
  
- 	header = p;
- 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
--		header->data_format = DATA_FORMAT_FIXED_POINT;
--		header->fmt_id =  MEDIA_FMT_ID_PCM;
--		header->payload_size = payload_size - sizeof(*header);
--
- 		p = p + sizeof(*header);
- 		cfg = p;
-+
-+		header->data_format = DATA_FORMAT_FIXED_POINT;
-+		header->fmt_id = MEDIA_FMT_ID_PCM;
-+		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
 -- 
 2.53.0
 
