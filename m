@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440535;
-	b=bRdOWcc7ma00yqrtcIIs/UM4uUydHQi5gBx1N+BE8o5pza/pds4Y5g0SMT24EbXgDDoN
-	 nS1XlHJyAyUt4BCKnyOvOE9+8obTiNIFJC+xOfY+VD3UifjZvF4Z/xvillJsirOVDWANl
-	 8HLQD4kwmiqBVGjzcqd31c+/p7Q0DR+zQkZHtSdb9EO9Ap2F7ijkd6sJ/Q9rwNixWKWWF
-	 pCHoMfWNVcmHTvs1SIIDuryhwWxZognJ9/7X4qX4XR8m4e3Gm6+ygfwgfiCSciqu0TBN6
-	 kpBFxugknJhGhdmIvlhBpRhXpMNtrp2ehqa7StmKK0C0gXWrfjmvhlNnE4epqVjTc3g==
+	t=1797440541;
+	b=UvaexWy1IgBZg/n4PdS3DaoO2GztP9fIJ2zv8O1oRpV+tTQbKwI13FJ0MyKqPfu+N3dg
+	 g0uv2BN5Uu7KIgy0KEPYoHUlMcpguUgDQyqQMYrzRVmWIrvaQ6L0+CNay3MhnYYASovun
+	 WVx4QSt0Px2IJqj0ucMJBDFz/N7G8+tNEFhGYqf00PmyGqtSNolF55ddokBsI3MuGrtnR
+	 E2cGvFDyH5trkOEuZpQ9tKsl0efMD0ruXWtAayGB2rq5MZNGLZpDhEZ2ZUMf+j8KxoArW
+	 gqo4ABu6Khad0dr8Rhxf8JBW9vX+28lIQeStv7pVH+ldW5jHw96qoUmoKIpR61hM+hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
-	b=DCSGJZmJZgzr/ChWsBE8TujejU3lXrNLYhSaJCW1qU4ebD9QrDOdOk3wwmyU0fLDggp7
-	 +fgIjRyA/kHxVja0GMaDA3Xn6DNKrrFE3uPppjJzE3yv8zt9gpN/qIuKfDg4/eZYEmdYI
-	 aYJSzrQBbgELtZ2kvnoN5GgH5cHE8G3mmxeZ971/UMLa/i/fBZbhisLPHafAXXmHzXXz+
-	 CKKAqNsxkGc8c6n+K4qO27d/Pb4bsdSVDXS1ZyPc31M+8MLmuMe7lOZ8CY5YHcIwegmtX
-	 SSjJu1bt5TaW9yVtY++BuhCkDINcatkEAOVabno7FZYC0UOUhP+gWu4Lx8YMYbwgspg==
+	bh=TLFobMtYoiEyUT3k8wSboVBMbTklCp8lDZncQtE+veQ=;
+	b=Qp0h+m/qg4FM2RuQqM9W6NXHLBQJdAPr5GOXPMWW1g3pqjNl7wW0M0d4tMaoZmQqrp0G
+	 hp54aKjBLjM4gJDUgr0zWF5EdtR1ntNGsE8Bqi/PGTmlzrPKFjkOm+jcQzGMO4PQpjf2s
+	 qeDYGhgV/a0rLADFr73x48oRqPF08dUscNzDHPlUvlz8HA0JlCfd1rdeqkYBWl7yNTsRy
+	 HD1zMidJeMNDHFeksU8RzcAg7WonJ64PNyuc7b9kFR2VkPgVWtQoz6uh2dSR7+kBI3XzT
+	 o+1XJP2e9zbP0KwI6pU391opvmWYDWtmTkaffOBvmLHaP1qG4faeiPse/j34mYx/2NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nHIWKvJD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3470606A337;
-	Wed, 16 Dec 2026 17:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519AF606A33C;
+	Wed, 16 Dec 2026 17:02:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00BFB1F01562;
-	Wed, 16 Dec 2026 17:02:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nHIWKvJD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FFAF1F0156F;
+	Wed, 16 Dec 2026 17:02:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440535;
-	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
+	s=korg; t=1797440541;
+	bh=TLFobMtYoiEyUT3k8wSboVBMbTklCp8lDZncQtE+veQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hD6CkBe9D7B4cxf0ENxndg/wqwPqFq2ZWlxwSQe99Io42f962ZIUqu99mW3dUFXnu
-	 wEMPaKXOpT19b0fIiu911OHHUlr2KRlVqOTzcWrvnpaVmepQwoPrxgS9UdUozLsQFH
-	 XXDvME+9mXnyBlgMyrqXp815DbiQdSs1SlxuxMT8=
+	b=nHIWKvJDSdzSzrcpP5jOYk1ZXmlGWvR0QeKbF1setAHtXdEdlsXZdmGgmX2Zk/3fp
+	 jY4QkcMV1ywtJElkLRvSc1T4kPQGx0odnp+kqwGGQHu9/m2w7MuvmTTGkewH6XcXJE
+	 nMApwte2oH5znFNcY++XvpJMEJT/XL3iCPgJ4DzE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 096/747] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
-Date: Wed, 16 Dec 2026 15:42:46 +0100
-Message-ID: <20261216145308.265833938@linuxfoundation.org>
+Subject: [PATCH 6.12 106/747] net/mlx5e: Initialize IPsec XArrays with XA_FLAGS_LOCK_BH
+Date: Wed, 16 Dec 2026 15:42:56 +0100
+Message-ID: <20261216145308.527233568@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,68 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
+[ Upstream commit d06c5e6489ec962f48042ea6cae1f5546fca5d44 ]
 
-When the associated BSS moves to a new channel,
-cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
-that channel (new) to the associated BSS and unlinks new. If new is the
-beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
-while the group has probe response entries, so the WARN_ON() fires and
-new stays on the list. The probe response entries keep sharing the
-beacon IEs that now belong to the associated BSS, and read them after
-that BSS is freed:
+ipsec->sadb and ipsec->ipsec_obj_id_map are created without
+XA_FLAGS_LOCK_BH, so their lock type is a plain spinlock, but every
+mutation uses the _bh accessors.
 
-  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-  Read of size 1 at addr ff1100001428e61c by task test/115
-  Call Trace:
-   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-   nl80211_dump_scan (net/wireless/nl80211.c:13105)
-   genl_dumpit (net/netlink/genetlink.c:1026)
-   netlink_dump (net/netlink/af_netlink.c:2360)
+Node insertion drops+reacquires the lock with the lock variants
+corresponding to the configured type. Using the wrong type therefore
+leaves bottom halves disabled during the allocation.
 
-Unlink the probe response entries of new before new itself, and clear
-their beacon IEs, which they no longer share with any entry.
+Fix this mismatch by using the correct locking type.
 
-Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Discovered by Sashiko. Reproduced on ConnectX-7 (fw 28.48.1000) with
+failslab failing the GFP_NOWAIT node allocation of the SA insert:
+
+  BUG: sleeping function called from invalid context
+  preempt_count: 200, expected: 0
+   __xas_nomem
+   __xa_insert
+   mlx5e_xfrm_add_state
+
+No splat with the fix.
+
+Fixes: 403b383a3ce3 ("net/mlx5e: Store all XFRM SAs in Xarray")
+Fixes: 91bafc638ed4 ("net/mlx5e: Handle IPsec offload for RX datapath in switchdev mode")
+Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261126215614.792598-2-tariqt@nvidia.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/scan.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c    | 2 +-
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index 36bc1ae69c7e5..ab084752cdd0e 100644
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -3389,7 +3389,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
- 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
- 	struct cfg80211_internal_bss *new = NULL;
--	struct cfg80211_internal_bss *bss;
-+	struct cfg80211_internal_bss *bss, *next;
- 	struct cfg80211_bss *nontrans_bss;
- 	struct cfg80211_bss *tmp;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
+index 9a588332fdad4..7bf56a58a86c1 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
+@@ -999,7 +999,7 @@ void mlx5e_ipsec_init(struct mlx5e_priv *priv)
+ 	if (!ipsec)
+ 		return;
  
-@@ -3432,6 +3432,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 				rdev->bss_generation++;
- 		}
- 
-+		if (!new->pub.hidden_beacon_bss) {
-+			list_for_each_entry_safe(bss, next, &new->hidden_list,
-+						 hidden_list) {
-+				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
-+				if (__cfg80211_unlink_bss(rdev, bss))
-+					rdev->bss_generation++;
-+			}
-+		}
-+
- 		WARN_ON(atomic_read(&new->hold));
- 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
- 			rdev->bss_generation++;
+-	xa_init_flags(&ipsec->sadb, XA_FLAGS_ALLOC);
++	xa_init_flags(&ipsec->sadb, XA_FLAGS_ALLOC | XA_FLAGS_LOCK_BH);
+ 	ipsec->mdev = priv->mdev;
+ 	init_completion(&ipsec->comp);
+ 	ipsec->wq = alloc_workqueue("mlx5e_ipsec: %s", WQ_UNBOUND, 0,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index a6eb35870455a..edaa2d2c5d01e 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -2345,7 +2345,8 @@ int mlx5e_accel_ipsec_fs_init(struct mlx5e_ipsec *ipsec,
+ 		mutex_init(&ipsec->tx_esw->ft.mutex);
+ 		mutex_init(&ipsec->rx_esw->ft.mutex);
+ 		ipsec->tx_esw->ns = ns_esw;
+-		xa_init_flags(&ipsec->ipsec_obj_id_map, XA_FLAGS_ALLOC1);
++		xa_init_flags(&ipsec->ipsec_obj_id_map,
++			      XA_FLAGS_ALLOC1 | XA_FLAGS_LOCK_BH);
+ 	} else if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_ROCE) {
+ 		ipsec->roce = mlx5_ipsec_fs_roce_init(mdev, devcom);
+ 	} else {
 -- 
 2.53.0
 
