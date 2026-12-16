@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433043;
-	b=CYuz+r6DJRlOKQGRqOE1mEMoqqRhBuVlXEpY7TuBc540yy1SVYl2iI+Iby2NVmWWHhHs
-	 FdH9M7rmZTtY054C2GQ6pZXrExXh6/+p65hNs9O0Sfl0ykE1vq2HZRkHigfugSvt0KHtR
-	 d5CAqzlQqQItlGUt1N5Q23QK/5yP2ahAb4TKbVTEqYL+3iU8QS24ksP1Jds5JTUhvO6YL
-	 6sGL4kfz/VmjqdJ4FEfNZ4o7/scCqZlGj8HHWUHiHGYSAoBseKKVvX+OvE6JeQFB7ppim
-	 sROrj2JOJ9XxVUX31bPoYNYeAiUdygZImA11WlEU655wpGAaDWA5An7vS2ryUagW1WQ==
+	t=1797433046;
+	b=2iHpjvsBJTYGKJ5oivT18EPkOfTj+LNoicSwBK7fDavjUxaCM/+axfR8iRhuEhXwfcDs
+	 oYkbOuk4ZmUyt331D9oFxbRNDpltn7WcKziJZVuARU63P+dTfY8Jp724PNzo8ZAvHeQRY
+	 6OkXEgXGKCe2UjUWoyNlqEt9N7uflQs2SRT/PX13YPBVHpqqdkfJcdNHxnLyov7MG2qts
+	 52P9bz3rbR0+GkwqnjSS6eiNteVfXNfTxes4JqUONOPgvOjUV5VNPhfak5CCvhszpnHpx
+	 uyz2+Co5mi/T8WMJw+pxC4/tqUWO5XXTvYhiIBksYFIYzluivpLcHnigb5LiY4Ussiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FuIEMqOAdutT5dSWIQ9x3oJSuKZSxTfwihr749nSFUo=;
-	b=IHpRssJgpXvAMykC7F7NegH1OO2YhHt4U41VBuDTgcwamCDugzdjeeWi3KPg5UO+sieh
-	 VPUiDAzS7aJsGWtNz1tB26l7nL7iotE87BmsotSN0rvmFJpbXbHvsN40Q6FylQh1Q8VgF
-	 uX4cb7jezX1eTFLMZmD4Tp5QmYIEEpFd+S1hdHWfuKFSDgIUXeGSlglxzhwJ2C2o4jEBX
-	 NIPVQDKwWc94eJF8sfvYFqhFzhq90JI+PDBaMzRQNdqhr7pqMhYf2IAc5roi/evGILjIc
-	 DwYZypRyeaWFRzLNpeNg0qcBDL28hoXLzBvbWLfArMR9R63NvKh+imPgVVmWHgkCrIw==
+	bh=MlQPaL5LdX95GbW4jNG1kzlNeCxPeP81siWhmuBQadI=;
+	b=urbnkAeLMIgj6DAx4YtQ+LxOWm/g8H4kUAemoo90aL9pDOBwc9FxITPr2i/xmDYCcj63
+	 Ppp4PlEfod+rK1CYniIy/hwsYTcISS+HaDTXOnslPZtfUsrzME1APbRp1Oyayu2/z5EAS
+	 lfNWmMnTphP7EgpyGbXyU0AVgjXW0KRouph4enOskGHhmdEaeBp1Dzlwy7l54QaHoSO5y
+	 G2HYFb55lp3xwg3u0IyqUZ5isBzLe2yybO04aYPD08UfDW/K+H8mtLP8E0rvPEjqhPHGF
+	 df0ljYfR2Fzin8ENmG+lr7l11crEVjo5b4jL6fMMeEJlzWJ7idI1mxfHn4UOL32cZWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEyNr6Gb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjFtiwhz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B11D4606A31D;
-	Wed, 16 Dec 2026 14:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71836606A327;
+	Wed, 16 Dec 2026 14:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEyNr6Gb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1259E1F00936;
-	Wed, 16 Dec 2026 14:57:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjFtiwhz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6B621F00936;
+	Wed, 16 Dec 2026 14:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433043;
-	bh=FuIEMqOAdutT5dSWIQ9x3oJSuKZSxTfwihr749nSFUo=;
+	s=korg; t=1797433046;
+	bh=MlQPaL5LdX95GbW4jNG1kzlNeCxPeP81siWhmuBQadI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BEyNr6Gbhe/HK8P2vRvgMHFCZluOTkw7qsxywl0XWoVYg5PdecxkdcvbB6AGLEPZB
-	 ZS5tR6hi7TU+dZNpRgX8s1bm8hgh+joA7iipxqFPwAUSPRCfBKZZsPsKZSI21Xo/Dd
-	 T8rZ2SlS3aGYTAfrMzHFhlNh1zNcerC1WnFK3b78=
+	b=fjFtiwhzeSv9RgrsX3tJTHfIHHUIB7UYkUqSVe3Kp6xvb7l3Tq7tu645DiC3rwPjR
+	 sAbBb5su2eGJkcO/b82bFhDu01XMP59JpZEYlrAjj5Z/GDmEC/sWj4I6LsFsSw5hH6
+	 npnICnP0jQeCcnmed/Zwt4GtsXFAuVmIz+rj0nRY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Risto Pajula <or.pajula@gmail.com>,
-	Youssef Mahmoud <youssefma255681@gmail.com>,
-	Kush Chandak <kushc451@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>,
+	Ping Li <leeonion.muyu@gmail.com>,
+	Yifan Feng <evanfengff@gmail.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0063/1124] drm/nouveau/fifo: use global nonstall event on legacy FIFO
-Date: Wed, 16 Dec 2026 15:36:44 +0100
-Message-ID: <20261216145344.237351872@linuxfoundation.org>
+Subject: [PATCH 7.3 0064/1124] erofs: keep the current mount options on remount
+Date: Wed, 16 Dec 2026 15:36:45 +0100
+Message-ID: <20261216145344.261742428@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,50 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Risto Pajula <or.pajula@gmail.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-[ Upstream commit 45eaf328e2e7459c44f3eadd52ebc627c61f7f5e ]
+[ Upstream commit 6a23c95c701cb51f2a0d31636ba0751aa05e4b70 ]
 
-The per-runlist nonstall interrupt handling change made channel
-nonstall event registration use the runlist ID instead of the global
-event index 0.
+erofs_init_fs_context() fills every new context with the default
+options, and erofs_fc_reconfigure() installs them as they are.  So a
+remount that does not repeat nouser_xattr, noacl, cache_strategy= and
+the other options kept in struct erofs_mount_opts resets them, and the
+user xattrs that nouser_xattr hid can be read again:
 
-Legacy FIFO implementations do not provide a nonstall constructor.
-They have a single global nonstall event, and their interrupt handlers
-signal event index 0. Registering channel events using runl->id can
-therefore leave fence completion waiting for an event that is never
-signalled.
+  # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,relatime,nouser_xattr,acl,cache_strategy=disabled
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,noatime,user_xattr,acl,cache_strategy=readaround
 
-Use the runlist ID when per-runlist nonstall interrupts have been
-constructed, and keep using event index 0 for legacy FIFO
-implementations.
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API a remount changed only the options that it named.
 
-Fixes: 55e1a5996085 ("drm/nouveau/fifo/ga100-: add per-runlist nonstall intr handling")
-Signed-off-by: Risto Pajula <or.pajula@gmail.com>
-Tested-by: Youssef Mahmoud <youssefma255681@gmail.com>
-Tested-by: Kush Chandak <kushc451@gmail.com>
-Link: https://patch.msgid.link/20260913201225.5975-3-or.pajula@gmail.com
-[ Fix code indentation. - Danilo ]
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+For a remount, start from the options in use.
+
+Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
+Reported-by: Ping Li <leeonion.muyu@gmail.com>
+Closes: https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/erofs/super.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
-index d6a87cec21503..a6eec47e32e83 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
-@@ -52,7 +52,8 @@ nvkm_uchan_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index c2c652522fade..9052c254b6d06 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -999,7 +999,10 @@ static int erofs_init_fs_context(struct fs_context *fc)
  
- 	switch (args->v0.type) {
- 	case NVIF_CHAN_EVENT_V0_NON_STALL_INTR:
--		return nvkm_uevent_add(uevent, &runl->fifo->nonstall.event, runl->id,
-+		return nvkm_uevent_add(uevent, &runl->fifo->nonstall.event,
-+				       runl->fifo->func->nonstall_ctor ? runl->id : 0,
- 				       NVKM_FIFO_NONSTALL_EVENT, NULL);
- 	case NVIF_CHAN_EVENT_V0_KILLED:
- 		return nvkm_uevent_add(uevent, &runl->chid->event, chan->id,
+ 	idr_init(&sbi->devs->tree);
+ 	init_rwsem(&sbi->devs->rwsem);
+-	erofs_default_options(sbi);
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++		sbi->opt = EROFS_SB(fc->root->d_sb)->opt;
++	else
++		erofs_default_options(sbi);
+ 	fc->ops = &erofs_context_ops;
+ 	return 0;
+ }
 -- 
 2.53.0
 
