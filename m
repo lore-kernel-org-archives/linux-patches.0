@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440352;
-	b=s0XOB6tvT0PAkBBcJhQpEBWMUL+H7bGJxD9O4iXumIFO+bIkMiHE48uSqgz6pW+qE06L
-	 DNp367zyGI/c+0U53FiLPQ8+qD40iLT/2HHomgEa3IILY9Tna3cYNbItmqtpSHwMAOiUQ
-	 cx0m0AbsMwOlvV0ibKsnkrms3c5/1y3eYpjLtTBFYGtD+JfdQRWBgs5Q33UGWNpINXJI9
-	 qrWp0e74s4PAlg6WY32T/a/S+12+ouhTlJ9e88cqwSJYmPm4UyLB6HAfqi37yx9cJ7ZSX
-	 KssIgbscaQAd22H4ZRndH6Rxo/zsLPmUEAVZ+ie6vMivkhCm/FSxoJOCS10OidrTaDQ==
+	t=1797440355;
+	b=Yv8klAoDm42+N4zjqpFZUFOD1HcojTmfV9qpsJguXutxqMlTJn7TMCIAIwAXi4BbL8Nt
+	 IJHaKPBxuIj0yRCWc7Lr6zlZbyc48xrbAOx5F3qvqaPFEllKBrmcA5Z7gCbLc5Yabi6ab
+	 NSG9Zlofxl1bG0n6tu0dg5k9xv4jIERbFjnWOPFOy324fqzEMJbQB0QY2TDSaUWd4BfKr
+	 uQEvQNjanx7shjUFFkb4r7lzvQGBiwjMsV8dWIgsR4xq4UvaFQNCj85QjH7TOLT2TA51J
+	 9dNRI9WDhqo+fQCMW8JvK5rl/H7+KNZhR2+gG6XSqLfNDZh/xYXztUp5jvnC8LoFGyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y/BzYxJ9UhdLHj6kMLqyCHDvOar+o5pPU3nYogfBVRU=;
-	b=DuQ4jCzXt2monUHnSEKGQm0PKMKH6vyOK8oqw/pZ4xyQpjZVUbw8Itn0wQRBLVt/oxDn
-	 NcdOZQQv+dI70pO/3TPOEjPcn6rWK6iCof7VFoFaOJyd/qJvFl1SLfjEFXaIugMKgSfUi
-	 H2/kA+xvmu1elVhCmPp1WFnBDds174XlkzENjo9rRCtOfdxnWObOWWMqkDcf5wMlU2QaI
-	 0hUUcDsXsW+T/5Iy68lWhYVlLtE5pRmiv5AuX7XT1W3QNrYxW4f2qQjh+dChozPDX10Ce
-	 riTsfHbzsdMBSDUclfYtfTUYM2A7OJWq75LH8vHJmWO2X4ZhZkHT4qhJC3PsbcLW7aQ==
+	bh=JPL7V+ItRcTKMVY9CrdHFp6/59/WGO4lUPi2PxQphrE=;
+	b=tITv5pNeB8vOYo1E5Iv42snwY2W32b8VM0ax1DON5Iu0z6pkmDddnooNAX32/Xk0dnYS
+	 mEz1mhq0obrUNMmuOgdwsDDy41yzuRW+PJpHk7T+8pmqmnXWniudHB5NCS72XRr+7/Wbu
+	 ghyFBRplqB3wy36O/A9wU3uR/VGT7vG0ebcQbIbQpV8jYso8k5tU/ldqimOzpyZstASac
+	 +BWH/z6t08QYnXBa8wi7w+Ec9jgfmIMpPiBSj2aZnXku9qofIjZiHdwSYJTNkG8f7YRn3
+	 tqZL0xjgyVVIQ4RsrjW5rwM01k2C+bNUzm9CKkrB7FJYkztgGTN/Jpf7Zzhm2JQHooA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JhYFTWas;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1rwXpJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A059606A321;
-	Wed, 16 Dec 2026 16:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7732E606A322;
+	Wed, 16 Dec 2026 16:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JhYFTWas
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DDB1F00936;
-	Wed, 16 Dec 2026 16:59:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1rwXpJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C983A1F00936;
+	Wed, 16 Dec 2026 16:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440352;
-	bh=Y/BzYxJ9UhdLHj6kMLqyCHDvOar+o5pPU3nYogfBVRU=;
+	s=korg; t=1797440355;
+	bh=JPL7V+ItRcTKMVY9CrdHFp6/59/WGO4lUPi2PxQphrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JhYFTWasnSc9q2c+03dCpXvZlTN2wr6/1Negsi6Lznely2HH/rfhvt5BiJygq+ZW2
-	 n5jTqA1lO49PfHLBXP2UPbQJEtTA/+Ez8ORuOuwGO4zkyRHwfS85qmwZaQ79xZmgT8
-	 Ro9vW+9v5iehQSqDxcHLhXCW+QEjwqpyBuysCk88=
+	b=R1rwXpJzcnwIYEOG3S3bZQ5J5jUAfAw1SkMSTsJaw4ddH9k+RyQbjOzmDmmq/G7yK
+	 vv744rBhMRJ6Ptmn4pilWb4T1pelAYT5Uu12ZuwOTJCUEF1V+Ik2wDt0vYd/hJfErJ
+	 3IaEhMMFK+3P4YEKqx0R9DbYJjvCWespGT2mJVJI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ming-Hung Tsai <mtsai@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
+	syzbot+ce13c07d96d04716eaa2@syzkaller.appspotmail.com,
+	Alice Mikityanska <alice@isovalent.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 038/747] block: fix discard alignment for non-power-of-two granularities
-Date: Wed, 16 Dec 2026 15:41:48 +0100
-Message-ID: <20261216145306.580295633@linuxfoundation.org>
+Subject: [PATCH 6.12 039/747] net: ipv4: Fix UDP length overflow with PMTU discover and big MTU
+Date: Wed, 16 Dec 2026 15:41:49 +0100
+Message-ID: <20261216145306.614232800@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -72,96 +71,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
+commit b83641e0ab8b20eefcc4cdc5a059f897375291a2 upstream.
 
-bio_discard_limit() uses round_up() and round_down(), which require a
-power-of-two alignment. However, discard_granularity need not be a power
-of two. For example, dm-thin supports data block sizes that are arbitrary
-multiples of 64 KiB and advertises the block size as its granularity.
+This commit bounds cork->base.fragsize to IP_MAX_MTU to avoid a
+possible overflow of UDP length that triggers a WARN in
+udp_set_len_short when setsockopt IP_MTU_DISCOVER is set to
+IP_PMTUDISC_PROBE, and a large packet is sent over a netdev with an
+unusually large MTU.
 
-With a 192 KiB granularity, discarding one complete block at offset
-384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
-thin block, so dm-thin ignores both and the mapping remains allocated.
+Steps to reproduce:
 
-Use div_u64_rem() to find the starting sector's remainder without
-modifying the sector. Round the maximum bio size down with rounddown()
-and subtract the remainder so that the next bio starts on a granularity
-boundary. This handles non-power-of-two granularities and avoids a small
-initial bio when a large discard starts at an unaligned sector.
+1. Set device MTU bigger than IP_MAX_MTU + 20. cork->base.fragsize will
+   be set to that MTU in ip_setup_cork.
+2. Set IP_MTU_DISCOVER to IP_PMTUDISC_PROBE. It lets maxnonfragsize be
+   set to device MTU (cork->fragsize) in __ip_append_data, rather than
+   to IP_MAX_MTU.
+3. Send 65528 bytes of payload (+8 bytes of UDP header, +20 bytes of
+   IPv4 header). Device MTU allows it (it's only one byte bigger than
+   IP_MAX_MTU + IPv4 header, and the device MTU is bigger than that).
+4. The UDP length in the built packet is 65536, which overflows the
+   16-bit length field and triggers the WARN in udp_set_len_short.
 
-When discard is unsupported or disabled, discard_granularity can be zero.
-Return BIO_MAX_SECTORS in that case so the existing bio submission checks
-can handle unsupported discard requests without dividing by zero.
+Note: IP_PMTUDISC_DO with IPv4 is safe, because ip_dst_mtu_maybe_forward
+always clamps at IP_MAX_MTU, unlike ip6_dst_mtu_maybe_forward.
 
-Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
-Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
-Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Tested-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+The Fixes tag points at the first commit where I could reproduce the
+overflow with IPv4 and IP_PMTUDISC_PROBE.
+
+Fixes: daba287b299e ("ipv4: fix DO and PROBE pmtu mode regarding local fragmentation with UFO/CORK")
+Reported-by: syzbot+ce13c07d96d04716eaa2@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/netdev/6a6a966c.86abc875.e5c3d.0054.GAE@google.com/
+Signed-off-by: Alice Mikityanska <alice@isovalent.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20260901195714.673548-2-alice.kernel@fastmail.im
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-lib.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ net/ipv4/ip_output.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/block/blk-lib.c b/block/blk-lib.c
-index dd34079f82bb5..46801aa9e23c4 100644
---- a/block/blk-lib.c
-+++ b/block/blk-lib.c
-@@ -3,6 +3,7 @@
-  * Functions related to generic helpers functions
-  */
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/bio.h>
- #include <linux/blkdev.h>
-@@ -13,26 +14,25 @@
- static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
- {
- 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
--	sector_t granularity_aligned_sector;
-+	u32 unaligned_sectors;
-+
-+	if (!discard_granularity)
-+		return BIO_MAX_SECTORS;
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index bae2133f38aa9..ae3d176a3f8af 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -1310,6 +1310,7 @@ static int ip_setup_cork(struct sock *sk, struct inet_cork *cork,
  
- 	if (bdev_is_partition(bdev))
- 		sector += bdev->bd_start_sect;
+ 	cork->fragsize = ip_sk_use_pmtu(sk) ?
+ 			 dst4_mtu(&rt->dst) : READ_ONCE(rt->dst.dev->mtu);
++	cork->fragsize = min(cork->fragsize, IP_MAX_MTU);
  
--	granularity_aligned_sector =
--		round_up(sector, discard_granularity >> SECTOR_SHIFT);
--
--	/*
--	 * Make sure subsequent bios start aligned to the discard granularity if
--	 * it needs to be split.
--	 */
--	if (granularity_aligned_sector != sector)
--		return granularity_aligned_sector - sector;
--
- 	/*
--	 * Align the bio size to the discard granularity to make splitting the bio
--	 * at discard granularity boundaries easier in the driver if needed.
-+	 * Align the bio size to the discard granularity to make splitting the
-+	 * bio at discard granularity boundaries easier in the driver if needed.
-+	 *
-+	 * If the current sector is not aligned, shorten the range so that the
-+	 * next one is aligned.
- 	 */
--	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
-+	div_u64_rem(sector, discard_granularity >> SECTOR_SHIFT,
-+		    &unaligned_sectors);
-+	return (rounddown(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT) -
-+		unaligned_sectors;
- }
- 
- struct bio *blk_alloc_discard_bio(struct block_device *bdev,
+ 	if (!inetdev_valid_mtu(cork->fragsize))
+ 		return -ENETUNREACH;
 -- 
 2.53.0
 
