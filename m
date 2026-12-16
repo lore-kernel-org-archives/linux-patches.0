@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438450;
-	b=f8wQqUhD0cFS5B7FrCK9/9GJ9GR8+IoFGD7/Hx96ktcGIESpEt0QH1eHTkhpeenMTKh8
-	 3CMQUtrrdv9tLQ4/4eR+/xBDW8o8q3NycCKeyavzDfUwxE9mICV2+OBYwCZdrsW6BIFTr
-	 NpRiC0zkkxC7qd26UWlp0mA58t3C8ou2QOpm6CU1mhQcoRgWZXHCi3GwKF8i9Eh39jHKh
-	 kl0eMtNLtqzCFVAgkz0hNbkJCGrAkFXyAq9kq1OHTtDKGuRaOsKwG3/r2copz1ytQQbUf
-	 rkfPPTnTQEZMw5gshYya7GB5psr7y4y/KrQXTQro9gHRJlS0zy+FLQh8Uii6UXHoYXw==
+	t=1797438456;
+	b=yqtZaaI+MpHPA+Djw8ejbIoJpZ7q51OZPlnt4HBnxDr956XVo/wGjwb/O/akbOCWTdXC
+	 YGUp0bDUtug4SZmiJVhUxZ+UxQo7kcbUWtRzRWmpN59uQsYqVNRXUf2ZHCyBaYERheSlg
+	 50X2QbfPZvhb1TUrbTMF/sv4X9DuR1p+84FhkXYZGPwXzjgQz9rXEpGyg2LI0xQLd0k1E
+	 WHSNdzIgKxVAtBccxim6jT1kJrKmTJCqrLmJ0MtLVOtL2nIkDd1OQf+NiFLBuKbMgxdar
+	 KSFhRzdyZy/kh+ohy5ecDATWrw3PJ8XvHnGgeGHW0Ckm0OTjgvG/cdVHGkCPKgJ+KcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fG7SmpRCPZCtjmkolLTn1b/5gq7wWPr9Y3b8BBvwVZk=;
-	b=01tqRIh/C5mUNvYw0la37jYyYyJwVWkK0oMd4ZF/fqiVWIrQixGaiApEFh8vZvQWEjZD
-	 qiXyfWxly2E0Od3/JahIEBpgACBiPZu/bpoDMSUMnHIPYBsEG2hcisW1iVOW4Hlhf1zjX
-	 Cehwlmf5yN77XtZ8JiIY8J3Qyr6J2HxftlAQFeFmKaNiimoHXUc8pZuyhcQXvv5Octo8p
-	 7OU23litd/T08u/C12dArb6BQpQtQkhGn6e3fi02+LLa4dvlp0qi2pxhHI/i8faq2Uyb6
-	 D4EcnV0MMai804PuO69C7o5vZpRGKyUjAjIKxRTpT24e4JlfC7DgN6cV/f9UYRUfm2g==
+	bh=u9dUSQ9S/fLfsPlVaPSdk0Ei55Y5xzURsBEzv5jrMt4=;
+	b=q7W3B8mrcQa2aJFF8QQtKC6UlGbbKM7x3rpOnixe1bdX+YE+MJx/rwzQNR8jBBRmYXjp
+	 RjrkmdBI/gjVeKHCAgt0LFLKNMiei+i95SAGxwAjzjWyPknwEC2XpFWpp7+6RSg4fPweP
+	 BKGgJ4B8Ec0+2g9Dyh1uzxdLL8NdW9vZbjS0UrN7DHaG8fPzwaHOufU4anFv35kjENXao
+	 yTk+4Csg4MdxgUMW1Pz/MkdCFLZLfMpXcCC/9DxIbNvJtW+PK9/6GgHTJbyIef6Vi7XbV
+	 EomkHtTox5+mhnPAQQkun3CEmeLyMQUYLEV1mmnGnPPtAA5W33uIcIAU+vr4IGU2z7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gzGmiH/7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drHM3xuM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D8C606A320;
-	Wed, 16 Dec 2026 16:27:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB209606A33E;
+	Wed, 16 Dec 2026 16:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gzGmiH/7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597581F01565;
-	Wed, 16 Dec 2026 16:27:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drHM3xuM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00A681F01566;
+	Wed, 16 Dec 2026 16:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438449;
-	bh=fG7SmpRCPZCtjmkolLTn1b/5gq7wWPr9Y3b8BBvwVZk=;
+	s=korg; t=1797438455;
+	bh=u9dUSQ9S/fLfsPlVaPSdk0Ei55Y5xzURsBEzv5jrMt4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gzGmiH/7qAGmC7Wfnhi7nkvhpJSZVIFEfQtgWsoHhOCVmvDgoo1WtAAK3Rj+U8BqE
-	 wq20oH6qPyLJ+fF3bEhB88ycvnog7KYCNIYn7dLa55aFa6i0mQjU7fhDOpvZgtheWj
-	 LdZKxD8iRTSEcR8Y6HOXGPVRTmnSCl8Zs6TveU5A=
+	b=drHM3xuMgeWq938GYoWMg8tAkQo+XSJXlMVQYaM7LXuroItSH3dFSWYeyvkZJNW0W
+	 picFD84l+Us9pJgqL4PtW7AQVo7UfI1tQ0jN0TdNntMdEtkqtGq8KWWIO8KGJIHsVo
+	 AlYjXTQLxzEj/PsrPcsOoYPBftODDRaEQINALw4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sidong Yang <sidong.yang@furiosa.ai>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 310/986] accel/rocket: Fix up sched array handling on open and close
-Date: Wed, 16 Dec 2026 15:42:49 +0100
-Message-ID: <20261216145336.778771133@linuxfoundation.org>
+	Simon Brakhane <simon@brakhane.net>,
+	Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.18 347/986] ext4: validate inode block references during fast commit replay
+Date: Wed, 16 Dec 2026 15:43:26 +0100
+Message-ID: <20261216145337.598759885@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,56 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+From: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
 
-[ Upstream commit a23e1f240f4309013e8e7d877944748f24a64a73 ]
+commit 58b186b5bbd295b0a3001ef4d40af1ea84501e5c upstream.
 
-Don't WARN when drm_sched_entity_init() fails in rocket_job_open().
-It can return -ENOMEM, which is an allocation failure and not a
-driver bug, so it doesn't deserve a stack trace.
+__ext4_iget() currently skips ext4_ext_check_inode() and
+ext4_ind_check_inode() when EXT4_FC_REPLAY is set in s_mount_state.
+As a result, an extent-mapped inode loaded from disk during fast commit
+replay never has its in-inode extent header or root extent entries
+validated before replay paths such as ext4_fc_replay_inode() and
+ext4_fc_replay_add_range() walk or modify i_data[].
 
-Also free the scheduler array in rocket_job_close() only after the entity
-has been destroyed, so that entity->sched_list never points to freed
-memory.
+A crafted filesystem image with a fast commit journal and an inode whose
+eh_max / eh_entries exceed the four-extent capacity of i_data[] triggers
+slab-out-of-bounds reads in ext4_cache_extents() and slab-out-of-bounds
+writes in ext4_ext_insert_extent() into adjacent fields of struct
+ext4_inode_info and beyond the ext4_inode_cache slab allocation.
 
-Fixes: d341ef030f3c ("accel/rocket: Check allocations before use")
-Fixes: 9bca2b5f1a4f ("accel/rocket: Keep scheduler allocation in rocket_file_priv")
-Suggested-by: Sidong Yang <sidong.yang@furiosa.ai>
-Link: https://lore.kernel.org/all/20260826113538.42111-1-sidong.yang@furiosa.ai/
-Link: https://lore.kernel.org/all/20260826113538.42111-2-sidong.yang@furiosa.ai/
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Link: https://patch.msgid.link/20261118101901.253550-1-tomeu@tomeuvizoso.net
-Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+ext4_ext_check_inode() and ext4_ind_check_inode() only validate the
+in-inode extent header and check block numbers against static superblock
+bounds via ext4_inode_block_valid(), not block allocation bitmaps. So,
+drop the EXT4_FC_REPLAY exemption in __ext4_iget() so inodes read during
+fast commit replay are validated.
+
+Cc: stable@vger.kernel.org
+Reported-by: Simon Brakhane <simon@brakhane.net>
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Link: https://patch.msgid.link/20261026164853.3125835-1-hamzamahfooz@linux.microsoft.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/accel/rocket/rocket_job.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ext4/inode.c |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 090700869aa2e..d0b3df0e82009 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -549,7 +549,7 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
- 				    DRM_SCHED_PRIORITY_NORMAL,
- 				    scheds,
- 				    rdev->num_cores, NULL);
--	if (WARN_ON(ret))
-+	if (ret)
- 		kfree(scheds);
- 	else
- 		rocket_priv->scheds = scheds;
-@@ -561,8 +561,8 @@ void rocket_job_close(struct rocket_file_priv *rocket_priv)
- {
- 	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
- 
--	kfree(rocket_priv->scheds);
- 	drm_sched_entity_destroy(entity);
-+	kfree(rocket_priv->scheds);
- }
- 
- int rocket_job_is_idle(struct rocket_core *core)
--- 
-2.53.0
-
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -5496,10 +5496,9 @@ struct inode *__ext4_iget(struct super_b
+ 		goto bad_inode;
+ 	} else if (!ext4_has_inline_data(inode)) {
+ 		/* validate the block references in the inode */
+-		if (!(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&
+-			(S_ISREG(inode->i_mode) || S_ISDIR(inode->i_mode) ||
+-			(S_ISLNK(inode->i_mode) &&
+-			!ext4_inode_is_fast_symlink(inode)))) {
++		if (S_ISREG(inode->i_mode) || S_ISDIR(inode->i_mode) ||
++		    (S_ISLNK(inode->i_mode) &&
++		     !ext4_inode_is_fast_symlink(inode))) {
+ 			if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+ 				ret = ext4_ext_check_inode(inode);
+ 			else
 
 
