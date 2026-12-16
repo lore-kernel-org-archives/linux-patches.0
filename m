@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433345;
-	b=f5SA7RASPpS1FYk2mc3mj+DFBG5bodvThVrGYtSfsAtrbUZzVA0Fd8Vaebd7E8fcY+v4
-	 d+RdstjECIEu2Zg0J2dGo8CiTz6if6/12Ka1AwNuBzhJNx7VylFPLWkr2erGOFbZYWlGG
-	 Eq3pMbw76oTjisJsGyF5eObiXqYsxRglzhtA9XeqaL50c3ZHpwobEMDSZKxcDWp/mjw3a
-	 QewNM568LvylnSU9L5u+yJmeLeS3VL1zjFfTbEQrXStluUUHquTHgsDvIl7hpIQj2l0Hj
-	 izTPzTR/95grIsdb03O5dELIHil5KZMYqPnAqak0xFnQBD7hwMigEhbbDpA0T8nCpJw==
+	t=1797433348;
+	b=lEIQKPMNeXfjazz6HTSGHsIeHqG93buKKlf8dfopNGC9t4zLJSh8zyoPaiDovY/8xslt
+	 5+RZBLy/XHr4mw4pwG6Ur5dw7TOa/N4XvHYIdHWIVmt2hkhO76LVFKkIN9ta7SI3nl31R
+	 8sh41pGwBZ9hz3pjTHgXTDkvueXKsR0kOHblV94NEICYLRlH9gvloezIoLdwAxjZUzt//
+	 6PUCkDoLJfjBkfcOIz7K5hUBsmBKgZc/WwmYTYxFh21CpluiYSH+xleZ8kARXum6TMfjC
+	 A56HLZ1z/W3XHBXDadYyp+TRmJYZlCYesrCLaHb+hZziYvz+xAJC8kLj4Shy7aSzDTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d2Ut3y+GlzOMZcouSCdvmKpkVNxaugQQ1j++zaSQXsY=;
-	b=nSrd1XYNCx8bIZxCPFTnrWgsx1Umd5/KdJG262aPEas4jkyL6A6EKCvEFzDVLsmiAm7E
-	 4nlhTe84M2Sq+c4Cm2NxtaZmrokxf/98NvHyvB2vp+I1MbYvzUQyimqMY+r3hqqljLf80
-	 HJHOGUseCba0bpXXCumdMab/DsHxhBA2C+VU4TOwkUPAUAApxlv9QwwsUNFknPWuFx61o
-	 ArdTzUUHMN/g2ANI26/VWciGir5bWMo5ivoucutas+lpdeKKPCCXJdQNY7hk/rgiVdjJQ
-	 Y2vYkhlvJumR2lQZ3UFLOCPnXFJOyzOQFiIwNqhWc0ol12qe6ImmFFul4PFCE6Pl7WA==
+	bh=wQ0urENq+s/uSNlXXUeMQEisewXq/pCJ4KTmK479hAA=;
+	b=MWGobdCaK5SMTohL2SuzLOji/nZFa8wwZ9u56xtbHmDweaw1rPzmWglm7lWMX+p5r5s5
+	 DvW5HMOJ0liO0SMGAsv9rEDdO19iRoECJ03figg7EUQmZFRd+OgJ1UdvnNfb+GTVgk6Cx
+	 CMS7W3oMDvV0zdHHZjnk2abglDAO2QXcmYgjJymjnIxBFAxFq7oI+Ek9kqDtYH5vn/q0B
+	 1dooxpGgNZpyVJ9unZKW1tPgBZ3KEii9CslTufkJ3ivPK7BQzBJpeS8hxjKbR+e6nizt5
+	 wX88FpxA9qNpkdLcCnBFO0bmNroIqMzM7Hagz02P/wHp5uSQcBPPSJvZQCkLFt00lYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogeMUMOm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M0kenvFc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0ED606A31D;
-	Wed, 16 Dec 2026 15:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CD0606A31D;
+	Wed, 16 Dec 2026 15:02:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogeMUMOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2ADB1F01562;
-	Wed, 16 Dec 2026 15:02:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M0kenvFc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0DB1F00936;
+	Wed, 16 Dec 2026 15:02:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433345;
-	bh=d2Ut3y+GlzOMZcouSCdvmKpkVNxaugQQ1j++zaSQXsY=;
+	s=korg; t=1797433348;
+	bh=wQ0urENq+s/uSNlXXUeMQEisewXq/pCJ4KTmK479hAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ogeMUMOmbjT9Q7Us9VvtzJZkNkdZnX4UZ4s0e50i3aAGlueb3aYoKKrltyFSKtSeF
-	 aVw+6v+EYqhpAZe0rWe7uhMEmD8oaSMT8sP5Nyqp1uP731nJlKaVR2ERsj3/nGuUmt
-	 tVx7ZXO2ZA8K6dNtvQLIikXmwdn72VmOyu4yCl40=
+	b=M0kenvFcdEhrd5LCo1tc8BsPIxB5cWCMtv+8kfhB+YlbFHEjpkBsgody/lLSEM0rs
+	 CX7X1BM8NWtvEQBwkPtj/9ArrrDD/77viU7pMZHprrUEeYJ2PdNCly6fzpeoEs4hQg
+	 1eQlMOJ77nmUwhWcyx2IFnWnIumX5aFYEmp16rpU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Francesco Valla <francesco@valla.it>,
-	Mark Brown <broonie@kernel.org>,
+	Adriana Kobylak <anoo@us.ibm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0172/1124] spi: virtio: fix DMA alignment
-Date: Wed, 16 Dec 2026 15:38:33 +0100
-Message-ID: <20261216145346.867346492@linuxfoundation.org>
+Subject: [PATCH 7.3 0173/1124] tools/bootconfig: Makefile: Create destination directory
+Date: Wed, 16 Dec 2026 15:38:34 +0100
+Message-ID: <20261216145346.892396397@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,54 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Francesco Valla <francesco@valla.it>
+From: Adriana Kobylak <anoo@us.ibm.com>
 
-[ Upstream commit d59338d3f934033afa4c1ef9c28041eedae7aceb ]
+[ Upstream commit 8a0224da5f808694b1fd0d00e26f0c8dcad179b5 ]
 
-The 'result' field is used for DMA_FROM_DEVICE operations but can share
-a cacheline with its neighbors, which are instead written by the CPU.
-On non-cache-coherent platforms where ARCH_DMA_MINALIGN is larger than
-L1_CACHE_BYTES (e.g.: arm64, where they respectively are 128 and 64),
-this can lead to data corruption on 'completion'.
+The DESTDIR path may not be available to the caller, such as
+when compiling the bootconfig tool from a Yocto native recipe. If
+the parent directory exists but bindir does not, install instead
+creates an executable file named after the directory.
 
-Ensure 'result' is placed in his own cacheline. The ____cacheline_aligned
-marker on 'transfer_head', which is only used for DMA_TO_DEVICE
-operations, can now safely be dropped.
+Create the destination directory before installing bootconfig.
 
-Fixes: f98cabe3f6cf ("SPI: Add virtio SPI driver")
-Signed-off-by: Francesco Valla <francesco@valla.it>
-Link: https://patch.msgid.link/20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Link: https://lore.kernel.org/all/59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com/
+
+Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
+Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
+Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-virtio.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ tools/bootconfig/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
-index bbc1edbd3b006..f596ab192e50d 100644
---- a/drivers/spi/spi-virtio.c
-+++ b/drivers/spi/spi-virtio.c
-@@ -6,6 +6,7 @@
-  */
+diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
+index 3cb8066d5141b..c147ec6bbcb55 100644
+--- a/tools/bootconfig/Makefile
++++ b/tools/bootconfig/Makefile
+@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
+ 	./test-bootconfig.sh $(OUTPUT)
  
- #include <linux/completion.h>
-+#include <linux/dma-mapping.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/module.h>
-@@ -22,8 +23,11 @@ struct virtio_spi_req {
- 	struct completion completion;
- 	const u8 *tx_buf;
- 	u8 *rx_buf;
--	struct spi_transfer_head transfer_head	____cacheline_aligned;
-+	struct spi_transfer_head transfer_head;
-+
-+	__dma_from_device_group_begin();
- 	struct spi_transfer_result result;
-+	__dma_from_device_group_end();
- };
+ install: $(ALL_PROGRAMS)
++	install -d $(DESTDIR)$(bindir)
+ 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
  
- struct virtio_spi_priv {
+ clean:
 -- 
 2.53.0
 
