@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437878;
-	b=Iunu9rn4W9csibqFBd25Nq2Z+s1K4bz/AHQcCMVEynP3GRb2Cx8cgMaTeGrqRHzGp9Iq
-	 US20DL4JQMDm6QHllH7cS/JFDAMwvdYfikHFHD50UJ7CpzbcMeDK0hVk42gnw6B5fzYvj
-	 IZQOF7RKzazh+/2dSgQlWdv72Ttcn6yPbeiJSORCwq+xIffwV8GL+bn7mEKU2x8rOhMzP
-	 GDsIAtU2XpleBF8oOufqVtDdnzXO9KayE2Y3IJhFK7SiXH9w7Px+3DsVRgzsDn5r7dYdP
-	 ieHKw0YCVtHXIahhG2Ppguawby+7rP0tk0CuEvreTBT8O4AxGC2wD14snXOruFqAcog==
+	t=1797437881;
+	b=vKfRnO8sl6a1yWmV5hdGJ2l9ZIBT6uFw72+14my1uf/L2GRnk2Rr0Xcicd9l0CwSGcrS
+	 OZbBqcY8KuNYp6rC0XND1S+Mxf19Ff4zUnPsTx4EDMKu/oElBfZ54R81I95kpNbTJmIL9
+	 2kEmFbYshM3bv9bGsdYyU331G2F/phT9JfdE4kbr+3S3DTg1JEV8bRNSIZ0hURNaFiarM
+	 XITfmQxIc5vMzFdWL2HgGXf0mhCnRIAeJ2riE1K5PPasYLXoCo1roycrUbpSHSXSX3J3y
+	 60BRhP07rfbpwwP+KdBm2NBICoF87zR5BToQb3T3Z+H4X2Mnm71U2mw8cex8EM7v3PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437881;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wD/FCH6vm83DUtXTYsCokFOafPfDV+Jjl5L+3SyFo/M=;
-	b=Cd8Mun1G8sH7sfZgFrbEvChuy/gKYUZgFdP0ZMmd8jp6A9Mb2KZOZC2gTyZ7XB2JUftG
-	 A8d0s5Ng4cwgxVlPUXv8zcC/dYuqlHtJuKTZd98n1OZ1A2uIG74TKpKJgWf3EkOEJ6+QJ
-	 0vbXfZzmm8JbOzW0HuK3khbkV5zBw6H4P0K2YbTf3VJ1PFRDCk87IaxMj1Wp24LdezLlu
-	 WwUqJxfsu6jPx/ySAhA9t2/RLYKGwj4XY2Vms/s6gQS8DXHoNYDpmcXKHPy63ZIxPgJYc
-	 +99IVBTN+Pm8TglsWVuGeAT5Zr01ATO8zlk0QGlq7QhnNzMjHhGW6orgAbUu+gNVmTw==
+	bh=GwghAJ+rOSkp9zU7FIHwMqaWbYYCtgAs3Ny0YjdlykA=;
+	b=OWuG/tUIsE2XIv95KvH1sr2F/dULrTpe+L8Et96YT21CGwL81aI93H2QyxWNdY072lQJ
+	 sdwKZuRUPNEjZmnL1I6YhNTLIqWPaR7iW5nZ2JGSbPX9aRLdBMebhuZSXUeItK81yOYF7
+	 FeX1SUPIc6rPz0L8gq91dFk+sP8yNbUK2ow3CB1iy0F9AEPDXbb1d9fpUkckDZK+T4k1y
+	 PIxdJ3r9ugd9QT5HBHC306cZQN9KCwS+Bv9bdDo5G90VIZmk106vZUNY4GNK7M3GYBvbk
+	 KDYAPuGKues3M9/B9Y2V1pSlv+2fegbXBfMS2+pSuOimawOqUMYZoW1Bhjflza1CC+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhYa3pDf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P+KX49LT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B78B606A31D;
-	Wed, 16 Dec 2026 16:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AFA6606A31D;
+	Wed, 16 Dec 2026 16:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhYa3pDf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D70D71F00936;
-	Wed, 16 Dec 2026 16:17:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P+KX49LT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE45A1F00936;
+	Wed, 16 Dec 2026 16:18:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437878;
-	bh=wD/FCH6vm83DUtXTYsCokFOafPfDV+Jjl5L+3SyFo/M=;
+	s=korg; t=1797437881;
+	bh=GwghAJ+rOSkp9zU7FIHwMqaWbYYCtgAs3Ny0YjdlykA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FhYa3pDft9HAfcW1N2tAxI5DJyCHp9h1jJufpIbzTAJv69qUAzLjNNDrPnHskmY0m
-	 xu08q8JtZUw9wQjdUBdqCopWdepDmUovvQRQoxVpzXhpzRcNwHOMX6w0ycTlb5mIcw
-	 CXHceaI9KUp5RjL5pr5EV41ksmumyrQjMeDFlK2s=
+	b=P+KX49LTZBxcPyL2gEVqUJM/OhG6ERpXnl+OV0+fOJTa98PaNY5+lajwatS9WxBrD
+	 4BnbNYUBsgegCRC3iZ7ZmbAHx6pr+MQ6JRx59C7ibZGP7u0XJvON69P+S2LY8hnroL
+	 cIur6Ilwg3yeuNLuI+1FIqDKyuovZAkJ+5K+pvUY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 104/986] drm/i915/pxp: access the component data under lock when sending IO messages
-Date: Wed, 16 Dec 2026 15:39:23 +0100
-Message-ID: <20261216145332.119968347@linuxfoundation.org>
+Subject: [PATCH 6.18 105/986] drm/i915/pxp: access the component data under lock when sending stream messages
+Date: Wed, 16 Dec 2026 15:39:24 +0100
+Message-ID: <20261216145332.141699836@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -73,7 +73,7 @@ Content-Transfer-Encoding: 8bit
 
 From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 
-[ Upstream commit 7e0b3d43fd0ae839bcc8370efdf9780247df9dd0 ]
+[ Upstream commit 4189cfe1f8295843b7eeae865acd4b516c539883 ]
 
 When the mei_pxp component is removed, the pxp_component pointer is
 cleared (under lock) and the pointed memory released by the
@@ -86,38 +86,40 @@ Discovered using AI-assisted static analysis confirmed by Intel Product
 Security.
 
 Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: cbbd3764b239 ("drm/i915/pxp: Create the arbitrary session after boot")
+Fixes: 9058f9d795ea ("drm/i915/pxp: implement function for sending tee stream command")
 Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
 Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Cc: Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
 Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261202215920.420788-5-daniele.ceraolospurio@intel.com
-(cherry picked from commit e7c482727f7e2141e0a68aa1c78eb94b8da8684f)
+Link: https://patch.msgid.link/20261202215920.420788-6-daniele.ceraolospurio@intel.com
+(cherry picked from commit a08e6997fa58b24a535134679240c593e8a63a0b)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-index 1784153f0cf85..a42b786b56126 100644
+index a42b786b56126..b5c5f8f731233 100644
 --- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
 +++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-@@ -61,11 +61,13 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
- 				    u32 *msg_out_rcv_size)
- {
+@@ -115,7 +115,7 @@ int intel_pxp_tee_stream_message(struct intel_pxp *pxp,
+ 	/* TODO: for bigger objects we need to use a sg of 4k pages */
+ 	const size_t max_msg_size = PAGE_SIZE;
  	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
 -	struct i915_pxp_component *pxp_component = pxp->pxp_component;
 +	struct i915_pxp_component *pxp_component;
- 	int ret = 0;
+ 	unsigned int offset = 0;
+ 	struct scatterlist *sg;
+ 	int ret;
+@@ -125,6 +125,7 @@ int intel_pxp_tee_stream_message(struct intel_pxp *pxp,
  
  	mutex_lock(&pxp->tee_mutex);
  
 +	pxp_component = pxp->pxp_component;
-+
- 	/*
- 	 * The binding of the component is asynchronous from i915 probe, so we
- 	 * can't be sure it has happened.
+ 	if (unlikely(!pxp_component || !pxp_component->ops->gsc_command)) {
+ 		ret = -ENODEV;
+ 		goto unlock;
 -- 
 2.53.0
 
