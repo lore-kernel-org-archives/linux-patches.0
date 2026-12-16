@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440405;
-	b=0cHadhyrxTYZ6k2MhIqU7NDt9wp+tL/W5dUSyEYgd/oBkhGaouS1s/U+4i5+0CtGsgYP
-	 KFIZZciaRDUzGgxhQUW3KoT5XbO39l8F8ZSgoFk/ElVkoZp2eEEqPY0Fs+jMzPLfBMPfj
-	 RDEhOIB2YJf8yi2XvbtFjpYmHM89kAjJpuJYMNx+iqYukmIbkDHOMbTi6edx8VuAuNVVB
-	 lFT7Los+vabkLnzUHYSDGwCRLR1EaQAI0xlfQXu0mdxkjjxwSsUDjxhAxyG01ybhnXVye
-	 x+wZMT8oGC0qa0GX1h4HPgGcbQdwiODQRtfjTPC+U9ZAMSJ2mcdbu1O+foYhadErBEQ==
+	t=1797440408;
+	b=hMeJFDI8Bsp10c5Woho6uGktZSRo0W25Z+yFlNQM82BWL/uz+i83Sb3EgpPtIGVgryCB
+	 XVqZpeqQjbE9wn7vUV9q00lcSei4unoQJ/eEDkLfcviM6XPWD8S06HQLtzVHSPckNWhbz
+	 Y8AyQqa5FkmBGUgiK4m9KCq5igXuiw9wLhVN+9zwqDkBU6FjC/fv+eRogZLF3LG6+nGNU
+	 7WppHuXPyWoYdxbKQTL80bqIZrUlxdZMrgmR0kVXRQpqHSj/MOeE1qjyfw3917PGV5X5+
+	 EvJYRe9sronCgqnWpd5PT5MGTGeP5LiM9xwQJWAY/QDNAKUCyw2gTfqAAdntR6+LYrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x2FSvaIhLlWIVzZcn7OOH0lljqxX7Y7kUh5xfml8P+g=;
-	b=n+d6saqYSGAszjq6y+LBeThrEKucoZSV/C8KOttM6M/tq6X7aq8Ay7EpS4akdWjTg2z6
-	 iqpDnXI46AG8SpbIjYVDQjqeJBI2wuxuOxgGYArMlJ0OpboBc0KmsEZMKzk9uUuFeOb2T
-	 UJPPpiCUHjyh3memlhpFsjrHngojypd7iXjAPklPoCwOuRoqGWjQ1CAThXa6fbeUukFiv
-	 FoKa4DVwR8pNC0lqFzWcTKtr2jPoatQxqLUMB/VZJr835S7Fectvj+/IQwti0snrFa1NK
-	 vwzuGhehSRaY1xXpdyefOjDk71eyB5Z1CxmQqF486xBOS/S/RScj8nZ2iLBvNXEkbIw==
+	bh=E0GReAS44zZYqkBfnmtFmNgfRCNyUEDK8Y7R9fIirGc=;
+	b=kGsRMbxXsbxRJkpnZ2h+vbWNhmYlByNF4+1r26gIRY+qLD4uJC3WLtdayGFdpzRTVeTM
+	 eGvoap+h5kAKH21UUH1OKrlpXl16iOC0bKpQeXXspp11ZnBDS9kkt/chbqMU5V0FCYMCH
+	 G7KmkhLrF7uuYmlcKLH3SSxDBrxlo8oKJkKFYk0GMtUNOGkEgNcLMagJ90XeUSS2YxH1f
+	 +PeZiN5GCERhf2pMMeIjj4F+QG8RVx0wz5bqf0FopNJJ56kJHgaj0hohftlV7hWExZNQ7
+	 2iqsiqb7CBfQcNWRso626lZDxq1ZUMrMbylv/v1O26aV4d+SQaqv6jyMUZ82+rrD+QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MXhV15AB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WslgB9ro;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305C8606A321;
-	Wed, 16 Dec 2026 17:00:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E05C1606A331;
+	Wed, 16 Dec 2026 17:00:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MXhV15AB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6990A1F01565;
-	Wed, 16 Dec 2026 17:00:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WslgB9ro
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040DD1F01567;
+	Wed, 16 Dec 2026 17:00:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440404;
-	bh=x2FSvaIhLlWIVzZcn7OOH0lljqxX7Y7kUh5xfml8P+g=;
+	s=korg; t=1797440407;
+	bh=E0GReAS44zZYqkBfnmtFmNgfRCNyUEDK8Y7R9fIirGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MXhV15ABEnZIyxSz10/w6NUP+iTi3jyyqcjoudcngqGSQ0U907HneOZ+kyzbImaBh
-	 kzeAMscgDGggCK1kjuo5f4D63nyNyl4vvfvQC1l1+vN0BtbX1dLVFcxWImVleQIzuq
-	 C7LM+emEQjURWqeMkczQlzG85BGupuCDXR6YjmR4=
+	b=WslgB9roJ6DGH8n2b01EUcIE2LcrfJxyXr9oG6+cIkq2woYaCTMLWiuXBGM5Fovhf
+	 zXDuQzh2ESG8S2AbmRFlnINDbvQYDHDDG+PU3R7nhJGW1DPctptzR2kqFI10kcEVL2
+	 hCvAvVSYFOlEDZdqQvVbwfpWYH+aqDs0aKPwTe8E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Breno Leitao <leitao@debian.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 017/747] net: fix xfrm_state refcount underflow and leak in skb_ext COW
-Date: Wed, 16 Dec 2026 15:41:27 +0100
-Message-ID: <20261216145306.002654442@linuxfoundation.org>
+Subject: [PATCH 6.12 018/747] bootconfig: Exclude alignment padding from bootconfig max size
+Date: Wed, 16 Dec 2026 15:41:28 +0100
+Message-ID: <20261216145306.035047557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,293 +68,218 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 0f48b1d42710f417bfb005f776423cd740ca86b5 ]
+[ Upstream commit a89ca0d6e5c03f1b9fcd076fa0cef2c2505b6aab ]
 
-skb_ext_maybe_cow() re-acquires the SEC_PATH xfrm_state references for a
-copied extension chunk, gated on the source skb's active bit, while the
-release side (__skb_ext_put()) is gated on the chunk's
-offset[SEC_PATH].
+When attaching a bootconfig to an initrd image, apply_xbc() appends 0-3
+null padding bytes to align the total image size to 4 bytes and includes
+those padding bytes in the footer size field. As documented in
+Documentation/admin-guide/bootconfig.rst, the maximum bootconfig size
+(XBC_DATA_MAX, 32767 bytes including the terminal null) is not supposed
+to include these padding null characters.
 
-__skb_ext_del(SKB_EXT_SEC_PATH) on a shared chunk (refcnt > 1) only
-clears the skb's active bit: the chunk keeps offset[SEC_PATH] and
-sp->len, because the remaining sharers still use them.  A later
-skb_ext_add() COWs such a chunk; the copy carries the SEC_PATH data, but
-with the active bit clear no references are taken for it.  When the copy
-is freed, __skb_ext_put() puts sp->len references that were never
-acquired, underflowing the refcount of every xfrm_state in the sec_path.
-The state is destroyed while still hashed in the SAD and is dereferenced
-by later packet input.  On v7.4-rc4, as an unprivileged user:
+However, both load_xbc_from_initrd() in tools/bootconfig and
+get_boot_config_from_initrd() / xbc_init() in the kernel check the raw
+footer size directly against XBC_DATA_MAX. As a result, a valid
+32766-byte config (size = 32767 with the terminal null) gets a footer
+size of 32768..32770 when alignment padding is added, and is rejected
+with "bootconfig size is too big" depending on the initrd size.
 
-    WARNING: net/xfrm/xfrm_state.c:805 at __xfrm_state_destroy
-    BUG: KASAN: slab-use-after-free in xfrm_input_state_lookup
-    ...
-    Freed by task ...:
-     xfrm_state_gc_task
-     __xfrm_state_destroy
+Define XBC_DATA_MAX_PADDED (XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1) for the
+raw trailer size check, and add xbc_exclude_padding() to strip up to
+BOOTCONFIG_ALIGN - 1 trailing null padding bytes (keeping the terminal
+null byte) before checking the unpadded bootconfig size against
+XBC_DATA_MAX and passing it to xbc_init(). Keep using the raw footer
+size when truncating or trimming the initrd so that both the bootconfig
+and its alignment padding are removed.
 
-The MCTP flow slot has the same take/put asymmetry, so fix both slots:
+Also expand test-bootconfig.sh to verify applying, reading back, and
+deleting a maximum-size bootconfig across all 4 alignment paddings.
 
- - skb_ext_maybe_cow(): a copy of a slot that exists but is not active
-   keeps no references (sp->len = 0, flow->key = NULL); they stay with
-   the old chunk.  The slot itself is kept, since skb_ext_add() must not
-   append a second slot for the same id.
+Link: https://lore.kernel.org/all/179495925054.237695.2777053796977822521.stgit@devnote2/
 
- - skb_ext_add(): when it reuses such a slot, the chunk is not shared,
-   so release the references the slot still owns before reusing it.
-   Otherwise secpath_set() zeroes sp->len in place and leaks them; this
-   case predates the COW path.
-
-Nothing passes SKB_EXT_MCTP to __skb_ext_del() today, so the MCTP half
-is not reachable yet, but nothing in the code enforces that.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Fixes: 4165079ba328d ("net: switch secpath to use skb extension infrastructure")
+Fixes: e1cef2d4c379 ("tools/bootconfig: Align the bootconfig applied initrd image size to 4")
 Cc: stable@vger.kernel.org
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Link: https://patch.msgid.link/20261125020718.261041-1-bsdhenrymartin@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reviewed-by: Breno Leitao <leitao@debian.org>
+[ sashal: Adapted padding handling to the existing le32_to_cpu() footer read and the bootconfig tool's direct xbc_init() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 186 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 127 insertions(+), 59 deletions(-)
+ include/linux/bootconfig.h          | 24 ++++++++++++++++++++++++
+ init/main.c                         | 23 +++++++++++++++--------
+ tools/bootconfig/main.c             | 14 ++++++++++----
+ tools/bootconfig/test-bootconfig.sh | 16 ++++++++++++++--
+ 4 files changed, 63 insertions(+), 14 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 5a6b9e741108b..833a0d24cf7f7 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -7098,6 +7098,126 @@ struct skb_ext *__skb_ext_alloc(gfp_t flags)
- 	return new;
- }
- 
-+#ifdef CONFIG_XFRM
-+static void skb_ext_put_sp(struct sec_path *sp)
-+{
-+	unsigned int i;
+diff --git a/include/linux/bootconfig.h b/include/linux/bootconfig.h
+index ade862f813074..ec1d1bdbdba49 100644
+--- a/include/linux/bootconfig.h
++++ b/include/linux/bootconfig.h
+@@ -59,6 +59,30 @@ struct xbc_node {
+ #define XBC_VALUE	(1 << 15)
+ /* Maximum size of boot config is 32KB - 1 */
+ #define XBC_DATA_MAX	(XBC_VALUE - 1)
++/* Maximum size of padded boot config in initrd trailer */
++#define XBC_DATA_MAX_PADDED	(XBC_DATA_MAX + BOOTCONFIG_ALIGN - 1)
 +
-+	if (!sp->len)
-+		return;
-+
-+	for (i = 0; i < sp->len; i++)
-+		xfrm_state_put(sp->xvec[i]);
-+	sp->len = 0;
-+}
-+#endif
-+
-+#ifdef CONFIG_MCTP_FLOWS
-+static void skb_ext_put_mctp(struct mctp_flow *flow)
-+{
-+	if (!flow->key)
-+		return;
-+
-+	mctp_key_unref(flow->key);
-+	flow->key = NULL;
-+}
-+#endif
-+
-+/* Release the references owned by one slot of an extension chunk. */
-+static void skb_ext_put_slot(struct skb_ext *ext, enum skb_ext_id id)
-+{
-+	if (!__skb_ext_exist(ext, id))
-+		return;
-+
-+	switch (id) {
-+#ifdef CONFIG_XFRM
-+	case SKB_EXT_SEC_PATH:
-+		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
-+		break;
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+	case SKB_EXT_MCTP:
-+		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
-+		break;
-+#endif
-+	default:
-+		break;
-+	}
-+}
-+
-+/* Release the references of every slot of an extension chunk. */
-+static void skb_ext_put_refs(struct skb_ext *ext)
-+{
-+	enum skb_ext_id id;
-+
-+	for (id = 0; id < SKB_EXT_NUM; id++)
-+		skb_ext_put_slot(ext, id);
-+}
-+
-+/*
-+ * A COW copy carries the data of every slot, but only the slots that
-+ * are active on the source skb may own references.  For an inactive
-+ * slot the references stay with the old chunk.
++/**
++ * xbc_exclude_padding() - Exclude trailing null padding bytes from size
++ * @data: Bootconfig data (including padding).
++ * @size: The size of @data from the bootconfig footer.
++ *
++ * Exclude up to BOOTCONFIG_ALIGN - 1 trailing null padding bytes while
++ * keeping the terminal null byte of the bootconfig data, and return the
++ * unpadded bootconfig size.
 + */
-+static void skb_ext_copy_refs(struct skb_ext *old, struct skb_ext *new,
-+			      unsigned int old_active)
++static inline __init uint32_t xbc_exclude_padding(const char *data, uint32_t size)
 +{
-+	enum skb_ext_id id;
++	int i;
 +
-+	for (id = 0; id < SKB_EXT_NUM; id++) {
-+		if (!__skb_ext_exist(old, id))
-+			continue;
-+
-+		switch (id) {
-+#ifdef CONFIG_XFRM
-+		case SKB_EXT_SEC_PATH: {
-+			struct sec_path *sp;
-+
-+			sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
-+			if (old_active & (1 << id)) {
-+				unsigned int i;
-+
-+				for (i = 0; i < sp->len; i++)
-+					xfrm_state_hold(sp->xvec[i]);
-+			} else {
-+				struct sec_path *new_sp;
-+
-+				new_sp = skb_ext_get_ptr(new, SKB_EXT_SEC_PATH);
-+				new_sp->len = 0;
-+			}
++	for (i = 0; i < BOOTCONFIG_ALIGN - 1; i++) {
++		if (size <= 1 || data[size - 1] != '\0' || data[size - 2] != '\0')
 +			break;
-+		}
-+#endif
-+#ifdef CONFIG_MCTP_FLOWS
-+		case SKB_EXT_MCTP: {
-+			struct mctp_flow *flow;
-+
-+			flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
-+			if (old_active & (1 << id)) {
-+				if (flow->key)
-+					refcount_inc(&flow->key->refs);
-+			} else {
-+				struct mctp_flow *new_flow;
-+
-+				new_flow = skb_ext_get_ptr(new, SKB_EXT_MCTP);
-+				new_flow->key = NULL;
-+			}
-+			break;
-+		}
-+#endif
-+		default:
-+			break;
-+		}
++		size--;
 +	}
-+}
 +
-+/*
-+ * A slot that exists in the chunk but is not active must not own
-+ * references: they belong to the chunk and are dropped by
-+ * __skb_ext_put() when the chunk is freed, or released by
-+ * skb_ext_add() when the slot is reused.  A COW copy of such a slot
-+ * must therefore not take references for it.
-+ */
- static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 					 unsigned int old_active)
++	return size;
++}
+ 
+ #define XBC_NODE_MAX	8192
+ #define XBC_KEYLEN_MAX	256
+diff --git a/init/main.c b/init/main.c
+index 902b4f7f6e886..2f3c194727913 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -265,7 +265,7 @@ early_param("loglevel", loglevel);
+ #ifdef CONFIG_BLK_DEV_INITRD
+ static void * __init get_boot_config_from_initrd(size_t *_size)
  {
-@@ -7113,23 +7233,7 @@ static struct skb_ext *skb_ext_maybe_cow(struct skb_ext *old,
- 	memcpy(new, old, old->chunks * SKB_EXT_ALIGN_VALUE);
- 	refcount_set(&new->refcnt, 1);
+-	u32 size, csum;
++	u32 size, raw_size, csum;
+ 	char *data;
+ 	u32 *hdr;
+ 	int i;
+@@ -291,24 +291,31 @@ static void * __init get_boot_config_from_initrd(size_t *_size)
+ 	if ((unsigned long)hdr < initrd_start)
+ 		return NULL;
  
--#ifdef CONFIG_XFRM
--	if (old_active & (1 << SKB_EXT_SEC_PATH)) {
--		struct sec_path *sp = skb_ext_get_ptr(old, SKB_EXT_SEC_PATH);
--		unsigned int i;
--
--		for (i = 0; i < sp->len; i++)
--			xfrm_state_hold(sp->xvec[i]);
--	}
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (old_active & (1 << SKB_EXT_MCTP)) {
--		struct mctp_flow *flow = skb_ext_get_ptr(old, SKB_EXT_MCTP);
--
--		if (flow->key)
--			refcount_inc(&flow->key->refs);
--	}
--#endif
-+	skb_ext_copy_refs(old, new, old_active);
- 	__skb_ext_put(old);
- 	return new;
- }
-@@ -7184,8 +7288,11 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- 		if (!new)
- 			return NULL;
+-	size = le32_to_cpu(hdr[0]);
++	raw_size = le32_to_cpu(hdr[0]);
+ 	csum = le32_to_cpu(hdr[1]);
  
--		if (__skb_ext_exist(new, id))
-+		if (__skb_ext_exist(new, id)) {
-+			if (!(skb->active_extensions & (1 << id)))
-+				skb_ext_put_slot(new, id);
- 			goto set_active;
-+		}
+-	if (size > XBC_DATA_MAX) {
++	if (raw_size > XBC_DATA_MAX_PADDED) {
+ 		pr_err("bootconfig size %u is greater than max size %d\n",
+-			size, XBC_DATA_MAX);
++			raw_size, XBC_DATA_MAX);
+ 		return NULL;
+ 	}
  
- 		newoff = new->chunks;
- 	} else {
-@@ -7207,31 +7314,6 @@ void *skb_ext_add(struct sk_buff *skb, enum skb_ext_id id)
- }
- EXPORT_SYMBOL(skb_ext_add);
+-	if (size > ((unsigned long)hdr - initrd_start)) {
++	if (raw_size > ((unsigned long)hdr - initrd_start)) {
+ 		pr_err("bootconfig size %u is greater than initrd size %lu\n",
+-			size, initrd_end - initrd_start);
++			raw_size, initrd_end - initrd_start);
+ 		return NULL;
+ 	}
  
--#ifdef CONFIG_XFRM
--static void skb_ext_put_sp(struct sec_path *sp)
--{
--	unsigned int i;
--
--	if (!sp->len)
--		return;
--
--	for (i = 0; i < sp->len; i++)
--		xfrm_state_put(sp->xvec[i]);
--	sp->len = 0;
--}
--#endif
--
--#ifdef CONFIG_MCTP_FLOWS
--static void skb_ext_put_mctp(struct mctp_flow *flow)
--{
--	if (!flow->key)
--		return;
--
--	mctp_key_unref(flow->key);
--	flow->key = NULL;
--}
--#endif
--
- void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+-	data = ((void *)hdr) - size;
++	data = ((void *)hdr) - raw_size;
++
++	size = xbc_exclude_padding(data, raw_size);
++	if (size > XBC_DATA_MAX) {
++		pr_err("bootconfig size %u is greater than max size %d\n",
++			size, XBC_DATA_MAX);
++		return NULL;
++	}
+ 
+-	if (xbc_calc_checksum(data, size) != csum) {
++	if (xbc_calc_checksum(data, raw_size) != csum) {
+ 		pr_err("bootconfig checksum failed\n");
+ 		return NULL;
+ 	}
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 4c569c83c5b10..edfb6ba3e8673 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -154,7 +154,7 @@ static int load_xbc_fd(int fd, char **buf, int size)
  {
- 	struct skb_ext *ext = skb->extensions;
-@@ -7246,14 +7328,7 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
- 	if (refcount_read(&ext->refcnt) > 1)
- 		return;
+ 	int ret;
  
--#ifdef CONFIG_XFRM
--	if (id == SKB_EXT_SEC_PATH)
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (id == SKB_EXT_MCTP)
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_slot(ext, id);
- }
- EXPORT_SYMBOL(__skb_ext_del);
+-	if (size < 0 || size > XBC_DATA_MAX)
++	if (size < 0 || size > XBC_DATA_MAX_PADDED)
+ 		return -EINVAL;
  
-@@ -7268,14 +7343,7 @@ void __skb_ext_put(struct skb_ext *ext)
- 	if (!refcount_dec_and_test(&ext->refcnt))
- 		return;
- free_now:
--#ifdef CONFIG_XFRM
--	if (__skb_ext_exist(ext, SKB_EXT_SEC_PATH))
--		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
--#endif
--#ifdef CONFIG_MCTP_FLOWS
--	if (__skb_ext_exist(ext, SKB_EXT_MCTP))
--		skb_ext_put_mctp(skb_ext_get_ptr(ext, SKB_EXT_MCTP));
--#endif
-+	skb_ext_put_refs(ext);
+ 	*buf = malloc(size + 1);
+@@ -213,7 +213,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ {
+ 	struct stat stat;
+ 	int ret;
+-	uint32_t size = 0, csum = 0, rcsum;
++	uint32_t size = 0, data_size, csum = 0, rcsum;
+ 	char magic[BOOTCONFIG_MAGIC_LEN];
+ 	const char *msg;
  
- 	kmem_cache_free(skbuff_ext_cache, ext);
- }
+@@ -246,7 +246,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	csum = le32toh(csum);
+ 
+ 	/* Wrong size error  */
+-	if (size > XBC_DATA_MAX ||
++	if (size > XBC_DATA_MAX_PADDED ||
+ 	    size > stat.st_size - BOOTCONFIG_FOOTER_SIZE) {
+ 		pr_err("bootconfig size is too big\n");
+ 		return -E2BIG;
+@@ -260,6 +260,12 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	data_size = xbc_exclude_padding(*buf, size);
++	if (data_size > XBC_DATA_MAX) {
++		pr_err("bootconfig size is too big\n");
++		return -E2BIG;
++	}
++
+ 	/* Wrong Checksum */
+ 	rcsum = xbc_calc_checksum(*buf, size);
+ 	if (csum != rcsum) {
+@@ -267,7 +273,7 @@ static int load_xbc_from_initrd(int fd, char **buf)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = xbc_init(*buf, size, &msg, NULL);
++	ret = xbc_init(*buf, data_size, &msg, NULL);
+ 	/* Wrong data */
+ 	if (ret < 0) {
+ 		pr_err("parse error: %s.\n", msg);
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 42bac54e74b25..d2e9ddc40769a 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -108,9 +108,21 @@ dd if=/dev/urandom bs=768 count=32 | base64 -w0 >> $TEMPCONF
+ echo "\"" >> $TEMPCONF
+ xfail $BOOTCONF -a $TEMPCONF $INITRD
+ 
++truncate -s 32765 $TEMPCONF
++echo "\"" >> $TEMPCONF	# 32767 bytes + terminal ('\0') = 32768 (> max)
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++
+ truncate -s 32764 $TEMPCONF
+-echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0')
+-xpass $BOOTCONF -a $TEMPCONF $INITRD
++echo "\"" >> $TEMPCONF	# add 2 bytes + terminal ('\"\n\0') = 32767
++# Test max size across all 4 alignment paddings (0..3 bytes)
++for sz in 4096 4097 4098 4099; do
++  dd if=/dev/zero of=$INITRD bs=1 count=$sz 2>/dev/null
++  xpass $BOOTCONF -a $TEMPCONF $INITRD
++  $BOOTCONF -l $INITRD > $OUTFILE
++  xpass cmp $TEMPCONF $OUTFILE
++  xpass $BOOTCONF -d $INITRD
++  xpass test $(wc -c < $INITRD) -eq $sz
++done
+ 
+ echo "Adding same-key values"
+ cat > $TEMPCONF << EOF
 -- 
 2.53.0
 
