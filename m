@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442226;
-	b=v49xDh0xRXIkgloO6Zty/aA058T0ENhX4rPM9lljBLroNDqc1BUIkmZ09YBJ+30cDM1e
-	 3aXeoSsa8Kvp31TbXJuk/2mAhCyGt77v8IJgcnC3XU5lcIlTQZemiZBr7ATUcxn5ehquU
-	 XMrRuryighj0j8AKF4C5HasE3RP2UJyC+SGNIeteb/beF59UKUQQTWCTS0L+zgtRE1Zpb
-	 HcCnJNmt30EBokzg3kgPtKxZFSRsU38M1LSGV/AGZLKnxTCM2aRWG27IFap4v53RKx/fX
-	 EcQLA+mxeMSszoB/78kK4UvkYZdA6LZOgcQcczPGdK7ArHUTAxQGq2FtN6lfbaz8/WA==
+	t=1797442229;
+	b=tqcgO2fQEr96S6zYIo9LI8VQ8kmFFH8JiDyXhsu55btsqSx+KAHKVWUQ/jE9RoHTZPYn
+	 gALkRvEieUkKEmWzRD83JVxQg2hXvYjh9FOt23i2QgJhfUR9onmn4L3KmxL9stNyeOdNg
+	 sU7tO62BrqBuRbPcfubhcJZFrC/I7wqwizZcg1B1nMyiFK7ghuIkwg5XljgabpPfQWiEm
+	 cEgNUrEkEMbIWIpKaJPdCfS0EBxBZ4w/nJKk/4pvjjugqZWW6xcsCQfHiPuHysP77hVGI
+	 k56ms9rY2kjcHFzUxlvC/B0IAjdBZtgBaAF6JJ1QEE1eRnkAhkLgsxD5p7qWLj69Lug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MkoFUQ/XyagHc+zcdNFwX49B+Xwhm97bRryOrvTzaR4=;
-	b=DtemSNpteEeR8fP1HYOU6KTtHPLYwg/tUQytuiG3nPF82zaJdx3kQ5SuCTsHCuuXoXau
-	 gKLeTx2VEEIfdF5T3uWqtKYB7D0f9n1k/Fg9jJphrksdN1soclNrhO/lPl/337lC+7zFv
-	 RCMJuOKBCZUhVOeSaZ04ruP65VCd2xSpL90HpwfR/+yhzQ47xCE259bYDKbnn1aE4wgTS
-	 GgLKZtfM8nsDiy1XLb3+Gbhg4w60VNvvLrvfxXiYTOJGOtltJvRayhCklWJtKxQMSNA0J
-	 365qNh6JzJva8Jnhle7a4RIeSzrhzcBNzzwwPQjWWbnxvpv4GYCzW2yT3WoAglE9DTA==
+	bh=5lEcKnGiu4jL4DhbuRQiRcYiWqWmXi8rGnUeE8LyNkU=;
+	b=4L76KDYWtGy4SaYZBvoTMHuejEhBV89dPSZA+lJFgtLKezl96PPt5SNaCUyaQjhyr5qF
+	 3kmG16cqEywlvf4lNCtZReYIPxZy+WJK0GGe41pLfVFLPFu/4z4t6wLEeGDIk2aZ/TR61
+	 lGDJ5jGOGVITmaqhOJXhXlaLJRfHdoMaqIrc9uyu89WpgP0QLC+nDdp1YLk4Yr4Mmaj8Y
+	 hQhayIpCWHPYxZBWCCODO583hFkCwJwoY++nbIXyO7kZ0To5rmjYNaNvtBI+Hl5rLxYh4
+	 4J7mR/1FL563eBoWR3z1i0VmUHtZd2B4MLN9Sl88SbvTO17ngtl98ZgqUVNtXHXC3Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qbQO/Jlz";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qNRjvDFS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86C5606A321;
-	Wed, 16 Dec 2026 17:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD035606A31D;
+	Wed, 16 Dec 2026 17:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qbQO/Jlz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086EB1F00936;
-	Wed, 16 Dec 2026 17:30:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qNRjvDFS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E251F00936;
+	Wed, 16 Dec 2026 17:30:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442226;
-	bh=MkoFUQ/XyagHc+zcdNFwX49B+Xwhm97bRryOrvTzaR4=;
+	s=korg; t=1797442229;
+	bh=5lEcKnGiu4jL4DhbuRQiRcYiWqWmXi8rGnUeE8LyNkU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qbQO/JlzzRugsgaGEPEKlAvq3yLPYjmhb8ZlUUoIAcjkV7YSXej3uu6dnT1HldUsc
-	 mEFvmx7iNjConF+Y2LQJJvfsYPvxbSqA1Uy7TxBLFYOjGufSc9UmeGwef/1wI6HIaV
-	 yZri0NOU5/gW0jhh2Eayy+Eur3HqDf1YMhUaMkkU=
+	b=qNRjvDFSRixSxrScXgyClQhoBHAEDfO0kaGiDlEX8LNOugaugmCsRF9H76c6JxxQu
+	 QJyS2G50LRy9WyQqPiEeLy8Ls7kunnYMRyRdEPoXHmoRVSl5VGOFutvZwV2qmvt8Gi
+	 tyZ8vT2NKzpv0zcqhyJjsTrHg2Y9tAj74PuDNitw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Buck <jbuck2005+linux@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.12 704/747] watchdog: sbsa_gwdt: restore WOR on resume
-Date: Wed, 16 Dec 2026 15:52:54 +0100
-Message-ID: <20261216145324.244750824@linuxfoundation.org>
+	Vitor Soares <vitor.soares@toradex.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.12 705/747] wifi: brcmfmac: skip bus_reset cancel when the work was never initialized
+Date: Wed, 16 Dec 2026 15:52:55 +0100
+Message-ID: <20261216145324.267926627@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,66 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Buck <jbuck2005+linux@gmail.com>
+From: Vitor Soares <vitor.soares@toradex.com>
 
-commit 2c79eb9cc6b64bf7085c59290037adbc90336f94 upstream.
+commit fadacc688ceb08e31535b4384b05a6ae9d3701aa upstream.
 
-The driver programs the watchdog offset register (WOR) at probe and
-when the timeout changes, and only toggles WCS.EN across system sleep.
-It assumes that WOR keeps its value while the system is suspended.
+When the firmware request fails, brcmf_pcie_setup() releases its own
+driver, which runs brcmf_pcie_remove() -> brcmf_bus_cancel_reset_work().
+At that point brcmf_alloc() has set bus_if->drvr, but brcmf_attach() has
+not run, so drvr->bus_reset was never INIT_WORK()ed. cancel_work_sync()
+on the zeroed work then trips WARN_ON(!work->func) in __flush_work():
 
-The SBSA does not require firmware to preserve WOR across a system
-suspend, and the firmware on the Orange Pi 6 (CIX Sky1, ACPI) does not:
-after resuming from deep suspend (S3), both WCS and WOR read back as 0.
-The watchdog is disabled at that point, so nothing happens until it is
-next enabled. When systemd then opens /dev/watchdog to arm it for the
-reboot, sbsa_gwdt_start() sets WCS.EN with WOR = 0, the watchdog
-expires immediately and resets the system before the kernel has shut
-down its devices. On this board that happens about 0.2 s after
-reboot.target is reached, and the NVMe drive records an unsafe
-shutdown for every reboot that follows a suspend.
+  brcmfmac 0000:01:00.0: Direct firmware load for brcm/brcmfmac43752-pcie.bin failed with error -2
+  brcmfmac 0000:01:00.0: brcmf_pcie_setup: Dongle setup failed
+  ieee80211 phy0: brcmf_fw_crashed: Firmware has halted or crashed
+  WARNING: kernel/workqueue.c:4409 at __flush_work+0x318/0x338, CPU#0: kworker/0:1/10
+  Workqueue: events request_firmware_work_func
+  Call trace:
+   __flush_work+0x318/0x338 (P)
+   cancel_work_sync+0x6c/0x90
+   brcmf_bus_cancel_reset_work+0x3c/0x54 [brcmfmac]
+   brcmf_pcie_remove+0x5c/0x124 [brcmfmac]
+   pci_device_remove+0x44/0xd8
+   device_remove+0x4c/0x80
+   device_release_driver_internal+0x1d0/0x22c
+   device_release_driver+0x18/0x24
+   brcmf_pcie_setup+0x58/0xc94 [brcmfmac]
+   brcmf_fw_request_done+0x14c/0x198 [brcmfmac]
+   request_firmware_work_func+0x5c/0xe8
 
-Program WOR from the current timeout at resume, before the watchdog
-can be enabled again. Writing WOR also refreshes the watchdog, so this
-is safe whether or not it is running.
+brcmf_bus_schedule_reset() already gates on bus_reset.func for this
+reason. Apply the same check on the cancel side.
 
-Tested on an Orange Pi 6 with firmware dated 2026-11-18: three cycles
-of two deep suspends followed by a warm reboot. Before this change the
-board was reset 0.2 s after reboot.target; with it, every reboot shuts
-the NVMe drive down and restarts normally, and the drive's unsafe
-shutdown count stays the same.
+Reproduced on a BCM43752 PCIe module with the firmware file absent.
+With this change the same failure path completes without the warning.
 
-Fixes: 57d2caaabfc7 ("Watchdog: introduce ARM SBSA watchdog driver")
+Fixes: 43b25879f004 ("wifi: brcmfmac: drain bus_reset work on device removal")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
-Link: https://patch.msgid.link/20261208-sbsa-wor2-v1-1-d286d54fadd6@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20261020203916.381637-2-ivitro@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/sbsa_gwdt.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -412,11 +412,18 @@ static int __maybe_unused sbsa_gwdt_susp
- 	return 0;
- }
- 
--/* Enable watchdog if necessary */
-+/* Restore the timeout and enable watchdog if necessary */
- static int __maybe_unused sbsa_gwdt_resume(struct device *dev)
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
+@@ -1181,7 +1181,7 @@ void brcmf_bus_cancel_reset_work(struct
  {
- 	struct sbsa_gwdt *gwdt = dev_get_drvdata(dev);
- 
-+	/*
-+	 * Firmware is not required to preserve WOR across system sleep, and
-+	 * some clear it. Enabling the watchdog with WOR = 0 makes it expire
-+	 * at once, so program it again before it can be enabled.
-+	 */
-+	sbsa_gwdt_set_timeout(&gwdt->wdd, gwdt->wdd.timeout);
-+
- 	if (watchdog_hw_running(&gwdt->wdd))
- 		sbsa_gwdt_start(&gwdt->wdd);
- 
+ 	mutex_lock(&bus_if->bus_reset_lock);
+ 	bus_if->removing = true;
+-	if (bus_if->drvr)
++	if (bus_if->drvr && bus_if->drvr->bus_reset.func)
+ 		cancel_work_sync(&bus_if->drvr->bus_reset);
+ 	mutex_unlock(&bus_if->bus_reset_lock);
+ }
 
 
