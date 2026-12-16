@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438220;
-	b=LLTrEWISW5+NPQg3gB561yPL55xc2KAIfyFiXIBJ3+flcJnY4mIHKUJR49Q8EyA/wArp
-	 /1f3Zvg5V54F8JbIsVc5IHmClhh269j3SFFdtwqS4vtoSQyGQCnPv4sy2J0c5tR9ZDkhV
-	 +s4hCSLQ2EpzRVxUhbOj+YckKLFxJkTHjH72mNKyTCJVWwpVVOgwlge/NDsOcVqGU501W
-	 Jt/2RKGdg9X8nA9cypy6SP/Eyq47t9gyXmdX8pCYT5UlQ2Gad7tnW7scC6ikra+z1rj/5
-	 0YFte6pCcErVyAnCvSF5DpKrOo+keMkaG9ZmfYGQmkFmREMov9LT8SiRPS3pcbs/xxw==
+	t=1797438223;
+	b=mcTsmJxtiH8oWg1th7HHjU//Xxfmc7WutZh75xuA6n7pog2tEaMW/xcvtq8linwLpeEJ
+	 u8TeS6arBSJiwFAxivcOtgD6cqp18rATOTBwNvv7jiSDxVYqMUts0a1wJMJwSQ+VVvHwi
+	 wR7dJWdrx1S5WFc9EpINKERvkJjfNmUK2MKe9cHDFnWTUain5dG/BE7CkFjQDMVwbI/CI
+	 Kq6QZjN08BE8zcH93ByOa1ePNSYcjVz2gH3TrN8Zr2FDhQ49DklA8P+8010AyuuYf71zI
+	 svw2I5aMuEOglVZ1OdmApOdYe0mPR5MtPTeAJZtauOltP4DKnqWQ3FX7e61cE+09d5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438223;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2KyUdchrpxPuZhtNsSqlA0IGCIpMnr3XUUuGJC1AbfU=;
-	b=Gq5HjYfrprHFggW1gvsv6Jar5vK8V4ijDxWAAwESUJigpRJ+xfmHGla3N4zZ3XrYCKG9
-	 XEuMTvqBxvbxvLIlkNSry9YcKD66YUnlvIC/xVVaZeCT7LwFRGYiXtFdIfvd7ldtziRvV
-	 PppUUvZo1SksdObuZHADjv/FyjJPyz4397oiwKyZsfJZ/4ZWD6XEZJfXvkf+FRNklCF9m
-	 k5YOt+duZlCIMRBy4J2wXJqPJOqhrbk+yW9xgVPNis+q5UHvMetuQsnPl/YOSA3StQ/aC
-	 vCKkJkyw073OMUUPGrAoXXDgu1w/fPQPsjT1B+T5hyTsIN6JPXi7fpLQ+7l44mGpp4g==
+	bh=WhrDv09zIMSG8BHVjbSJHlD9l6M5+8kIbtZTztOEzQ8=;
+	b=vg4GzVQUVD7H/Wp2rmkaQ3HhX1AIlVOu19hhIV3d2IX+RNDCo0ut8jkEUhJ3mwEvA80e
+	 5wQ1Q/VgsBzADpJBPrJC9eV1hF5IhBNL75ta/tsyvYqHs4d882j6Bsp8ceSfTxN4rUtNs
+	 OcgsJZKSrUN/z/SIn0RjM4HnJLmgBm0uF2NzudYlaRWmCBmM6qKgt/hmi/Qz65SUmmM2H
+	 UZn4QBb/SfFGxLtpFy2Um3gJw4TGXmJSp74fPZvoq30IOLVSkzfr+rySq97PLJlwnvikE
+	 +x6o3+6SNBkutWvrhb3Hkg17rSpFXN7ip1Z7Rv2tNKN0w8ebRcdGGAQBSze4T6mkZew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yXltXt5G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdGU2M8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FDA606A324;
-	Wed, 16 Dec 2026 16:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7E1606A31D;
+	Wed, 16 Dec 2026 16:23:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yXltXt5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4651F01562;
-	Wed, 16 Dec 2026 16:23:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdGU2M8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B201F01566;
+	Wed, 16 Dec 2026 16:23:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438220;
-	bh=2KyUdchrpxPuZhtNsSqlA0IGCIpMnr3XUUuGJC1AbfU=;
+	s=korg; t=1797438222;
+	bh=WhrDv09zIMSG8BHVjbSJHlD9l6M5+8kIbtZTztOEzQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yXltXt5Gb26/dIiK4VehR6BN82aq9Nm0IFDOOEA3Zmbdrw6T1objXo3qrFQHLiPPo
-	 IXFSPuMfLZXUHsOGg7aWhU5SdgKTz+3WSbRXgN/NHMtrPyaKY0gGXUg+78/XiX/bXs
-	 mZ5pDbtq5Nav2nHmCziswg3m052/VvEqGWMz8wvI=
+	b=XdGU2M8NdhG7enw6Z2jQg7mo1PsOmenGBBTa38e6p9s9rf8m8JQ5CjYXk4GiPMoNF
+	 l6rA2HidWW8qNYjg/UnGFpvNu7CiFlyt6Z5Ry58U1y9kH7oFMmQTg8aNEV1AnIWFU6
+	 AxJ/VTllVmDW82Vpw/o4fxrWkRP0Owv6pTSSUKz8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <yi1.lai@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 228/986] perf jevents: Dont encode MSRs with no value
-Date: Wed, 16 Dec 2026 15:41:27 +0100
-Message-ID: <20261216145334.906925586@linuxfoundation.org>
+Subject: [PATCH 6.18 264/986] ALSA: compress: Set metadata_set only after successful callback
+Date: Wed, 16 Dec 2026 15:42:03 +0100
+Message-ID: <20261216145335.707209076@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,39 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 1c264cb18f718bd30f9763de2f0fc65ecc0073fb ]
+[ Upstream commit 8794e2454799701bfe658de5bf16936275d68468 ]
 
-Fixes the events mem_trans_retired.load_latency (EMR) and
-mem_inst_retired.latency_above_threshold_0 (NHM, WSM) that were having
-their ldlat= value encoded as python's None.
+Set the metadata_set flag only when the driver's set_metadata()
+callback completes successfully.
 
-Fixes: ffc606ada3d7d8b2 ("perf jevents: Add python converter script")
-Reported-by: kernel test robot <yi1.lai@intel.com>
-Closes: https://lore.kernel.org/oe-lkp/202611050801.67bb4af4-lkp@intel.com
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Signed-off-by: Ian Rogers <irogers@google.com>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Previously, the flag was set even when the callback returned an
+error. This incorrectly indicated that metadata had been applied
+successfully, potentially causing later operations to skip metadata
+setup.
+
+Update the flag only when the callback returns zero so that its
+state accurately reflects successful metadata submission.
+
+Fixes: 9727b490e543 ("ALSA: compress: add support for gapless playback")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Link: https://patch.msgid.link/20261113092559.3283-1-sreekuttan2156239@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/pmu-events/jevents.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/core/compress_offload.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 59426ba68de55..c6a315ec306d0 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -393,7 +393,7 @@ class JsonEvent:
-         event += f',{value}{canonicalize_value(jd[key])}'
-     if filter:
-       event += f',{filter}'
--    if msr:
-+    if msr and msrval:
-       event += f',{msr}{msrval}'
-     if self.desc and extra_desc:
-       self.desc += extra_desc
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index b965eabf96844..f33ca7601a2e2 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -755,8 +755,8 @@ snd_compr_set_metadata(struct snd_compr_stream *stream, unsigned long arg)
+ 		return -EFAULT;
+ 
+ 	retval = stream->ops->set_metadata(stream, &metadata);
+-	stream->metadata_set = true;
+-
++	if (!retval)
++		stream->metadata_set = true;
+ 	return retval;
+ }
+ 
 -- 
 2.53.0
 
