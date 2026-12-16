@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439467;
-	b=KUiQMs5khv501qxgTGy6pCBHnKPQmu4SnMC1nw1utCSsqlEbtzgdHx2zShH2g68plXJl
-	 F8GuZRCI0gJs8VgYnO6Rf0N9iKcmtbnRHOloM5bCM2fk1xh7I48Ucm7IIm1OBaXTEHFcM
-	 Jw1MerQhked2n4ivU8O9PrBE1ly7gj2Gn6fYKZVD5clDpkjMfHqlPm+Y0IHGmPWboODfp
-	 9kKtxGUKyWF5ReOMYWTtWL260nUmYCDg5NAlOBqOrHtXGD5qMWd662Wk5+qMTHKWXKJPD
-	 S3jr6xLc1Rcp98N7Sm2lmknhSv0wOrJLfT4HCR4gLJKsbBPBKtZ3vqsqbnL/c4+Hl1w==
+	t=1797439470;
+	b=OBC7s0OeC6uqfENBKm/1ttMOXY52q5ygt0t3R9EmFBM+KcVm6x0LJi8JEwjAonZsrY30
+	 aQDS4JVOe/p2cOs7e7Bj2Qd01IeU2SvY92PK04KiYeNsSN3+Vd2gg/iMP/bhfRCJzI21a
+	 9Gh8PulJfWp3Klqi2UUZpoY0lvtfoJzLxoF02BLLk8JO4+Xs8M0cbxJRijl+6K5IiDc3y
+	 jl0pleUbnSlu4djP5sxH3nY8nKkpYlWtX5Nvo3Mgvw4HpU+SYzxRrLSy2h5tOg7uFpfV5
+	 DBYgJFuQFBPYpewgvuA9CfwzMKCXPhPA4lGSw1qt4g0L0z5mPwCcbBz9uXaLTtX+Sxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439470;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EodC6AawEemiuYBAqR1W0RhTM0rAHcyVUDQBJlnq/Fo=;
-	b=08fbH5P0P+pNijcnPAkcSEbLypAGcRyc7XGIDvKGMQ10kMwHnBQAlsDwX6wTQyBQt0PI
-	 i9U2Gu7jQBtbB7JbKAVUSoUBZ3SXK2axvlx1qcrsln0iO/2EjY9LyOiCD7svjK7LE/aOE
-	 e0rbkQdJD/qkJDTiWCC1C08KhfcrdkZ36FmsDF8CsyZf53wnK4NSyVeqSunMWVzpvJVob
-	 RBbWvwqdObVyjA6U3ZhYWSbJg7dW7EgkAHtxXHrw0QnnFI/DckA81jgyycvvqAUOS/H4H
-	 /grDTY3b5GRa5rMfJTs0AE5PQ9LBnFuGxED0EWAIk1i3SwtWXk9vk3bVIl2kY1ww0UQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EHRUv6PokzZMfeAe7ybPFqZ3DjYZ+jcqmLwoI2ul+Mo=;
+	b=mgc1OKo0bHlXm5sjGVIJKGyJ3gfkExU0hLHiZZgT8Dm25aiSz6iu+KSVOW3vHLXt0Sgb
+	 pvmDA4wD9wSBvwfbIB0sFUEyaM+MMB0t6SNncrq/z7IT9LUqh2gVCoexwCs0nV7cRX55B
+	 SMyUy/5SuTubAxFLc5ZQJbKc90tAACak6i6FoLsyRH0Ys+LnRVKM0nDwEYtJw6U6l8Plk
+	 YJyiYIqrHxT4uAmVu3rRhQaofEpxjOTT7XuuNc6OgxxNy7jn5D4UR4can2BmscD5bj2CA
+	 cGbYIgxTnGM/6KV/tlzU3TYJC0WiJlUZWOVUWn4o539YjWPpvCJBHbvEzuWHb0yS5Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sy8WLiuT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0soFSOQb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38C6606A320;
-	Wed, 16 Dec 2026 16:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962C7606A31D;
+	Wed, 16 Dec 2026 16:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sy8WLiuT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1932D1F00936;
-	Wed, 16 Dec 2026 16:44:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0soFSOQb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A541F00936;
+	Wed, 16 Dec 2026 16:44:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439467;
-	bh=EodC6AawEemiuYBAqR1W0RhTM0rAHcyVUDQBJlnq/Fo=;
+	s=korg; t=1797439470;
+	bh=EHRUv6PokzZMfeAe7ybPFqZ3DjYZ+jcqmLwoI2ul+Mo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sy8WLiuT0Zojz0CXkWBHRB7+J0+jkbMoyxOGaFYZG9UIMOk+cJpoC2RSzEKTxie7x
-	 RV4sY22PtfHDbiMIzxf1G7YYEtgbjLEE6ns5ecDqrrTZmuptxMS4XsFZ7sXOkQ5NTp
-	 akjfo+3Nbmfg2E+PQQahWy/jNt1SFiTJuo/N1ZfU=
+	b=0soFSOQbpiVMiaZ/UAYGG+IeUznkkTMyYaMirpjIBzNtkaRm5Y5qZtdX0K4H182aW
+	 Z7ulBTYdFEy7vvOJ/AzRV2fap/XexSoX0Z076oA9tkOGQbY2Dhl/+y/G5N/Ju7v3kH
+	 ukr+FyFBrFf9nv9kSBpIRbVZW2/XzwqI8WhHhV28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <jjc@jclark.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Petr Oros <poros@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jason Xing <kerneljasonxing@gmail.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 706/986] net: phy: broadcom: fix one-step P2P timestamping
-Date: Wed, 16 Dec 2026 15:49:25 +0100
-Message-ID: <20261216145345.828428791@linuxfoundation.org>
+Subject: [PATCH 6.18 707/986] net: reset the mac header in __dev_direct_xmit()
+Date: Wed, 16 Dec 2026 15:49:26 +0100
+Message-ID: <20261216145345.855373918@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,93 +64,62 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: James Clark <jjc@jclark.com>
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-commit 7446512defefae6641d3c37ea41d11dd1aabfe8f upstream.
+commit 748d6366ed6bd93dd4e5d0023b285ecf056e9d04 upstream.
 
-On a Raspberry Pi CM4 and CM5, with one-step P2P, the BCM54210PE PHY
-sends an incorrect Pdelay_Resp: its correctionField does not include
-the time between receiving the Pdelay_Req and sending the Pdelay_Resp.
-This is because the driver sets up the PHY as for two-step. The peer
-then measures a path delay that is tens of microseconds too large.
+Compared to __dev_queue_xmit(), __dev_direct_xmit() is the only open
+gate for skbs whose mac_header might not be initialized. A few months
+ago commit c2707480cfbf ("net/packet: reset the MAC header on the
+packet-socket transmit path") solves the case where AF_PACKET skb can
+miss resetting mac header if a few conditions in packet_parse_headers()
+are not satisified and it will cause out-of-bounds access.
 
-With one-step P2P, use mode 1 for Pdelay_Req on receive and for
-Pdelay_Resp on transmit; in this mode the PHY adds the time between the
-two to the correctionField. Also skip the normal processing of an RX
-timestamp for a Pdelay_Req, since in this mode the PHY does not insert
-one. Reject one-step P2P when the filter is HWTSTAMP_FILTER_NONE, since
-that filter turns off the PHY's processing of received messages, which
-would make the correctionField of Pdelay_Resp be incorrect.
+Similarly, Petr reported an issue about AF_XDP path where copy mode
+can also trigger the uninitialized mac header problem.
 
-With this patch, on the CM4, the path delay measured with one-step P2P
-is the same as with E2E, over L2 and UDPv4. The PHY keeps the UDP
-checksum of Pdelay_Resp valid over UDPv4 and UDPv6, still captures the
-TX timestamp of Pdelay_Resp, and handles a Pdelay_Req and Pdelay_Resp on
-either side of a second boundary.
+In reply to Petr's patch, Eric suggested to add the reset logic in a
+general layer to stop future issues like this happening instead of
+dealing with scattered cases one by one[1]. So anchor the mac header in
+__dev_direct_xmit() exactly as __dev_queue_xmit() does, before
+validate_xmit_skb_list() so that ndo_features_check() and the vlan helpers
+see it too.
 
-Fixes: 39db6be781cd ("net: phy: broadcom: Add PTP support for some Broadcom PHYs.")
+For callers that already reset the header the operation is idempotent.
+
+[1]: https://lore.kernel.org/all/CANn89i+aacS2PfaMXnimzGgbCLz-JSnqo6QyoS122Gf+kxya3w@mail.gmail.com/
+
+Fixes: 35fcde7f8deb ("xsk: support for Tx")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Clark <jjc@jclark.com>
-Tested-by: Nicolai Buchwitz <nb@tipi-net.de> # CM4, CM5
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/729e09f62c40ac871cd6aba1a66f78db4706c61b.1795772837.git.jjc@jclark.com
+Reported-by: Petr Oros <poros@redhat.com>
+Closes: https://lore.kernel.org/all/20260817153957.3177627-1-poros@redhat.com/
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Link: https://patch.msgid.link/20261201075731.36746-2-kerneljasonxing@gmail.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/phy/bcm-phy-ptp.c |   16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ net/core/dev.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/net/phy/bcm-phy-ptp.c
-+++ b/drivers/net/phy/bcm-phy-ptp.c
-@@ -399,6 +399,13 @@ static bool bcm_ptp_rxtstamp(struct mii_
- 	if (!header)
- 		return false;
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -4939,6 +4939,8 @@ int __dev_direct_xmit(struct sk_buff *sk
+ 		     !netif_carrier_ok(dev)))
+ 		goto drop;
  
-+	/* In one-step P2P, the PHY updates the correctionField of
-+	 * Pdelay_Req instead of inserting a timestamp.
-+	 */
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P &&
-+	    ptp_get_msgtype(header, type) == PTP_MSGTYPE_PDELAY_REQ)
-+		return false;
++	skb_reset_mac_header(skb);
 +
- 	data = (u8 *)(header + 1);
- 	sec = get_unaligned_be32(data);
- 	nsec = get_unaligned_be32(data + 4);
-@@ -789,6 +796,8 @@ static int bcm_ptp_hwtstamp(struct mii_t
- 
- 	switch (cfg->rx_filter) {
- 	case HWTSTAMP_FILTER_NONE:
-+		if (cfg->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+			return -ERANGE;
- 		priv->hwts_rx = false;
- 		break;
- 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
-@@ -815,13 +824,18 @@ static int bcm_ptp_hwtstamp(struct mii_t
- 	mode = TX_MODE_SEL(PORT, SYNC, REPLACE_TS) |
- 	       TX_MODE_SEL(PORT, DELAY_REQ, REPLACE_TS) |
- 	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS);
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+		mode |= TX_MODE_SEL(PORT, PDELAY_RESP, UPDATE_CF);
- 
- 	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
- 
- 	mode = RX_MODE_SEL(PORT, SYNC, INSERT_TS_64) |
- 	       RX_MODE_SEL(PORT, DELAY_REQ, INSERT_TS_64) |
--	       RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64) |
- 	       RX_MODE_SEL(PORT, PDELAY_RESP, INSERT_TS_64);
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+		mode |= RX_MODE_SEL(PORT, PDELAY_REQ, UPDATE_CF);
-+	else
-+		mode |= RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64);
- 
- 	bcm_phy_write_exp(priv->phydev, RX_EVENT_MODE, mode);
- 
+ 	skb = validate_xmit_skb_list(skb, dev, &again);
+ 	if (skb != orig_skb)
+ 		goto drop;
 
 
