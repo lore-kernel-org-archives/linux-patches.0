@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439398;
-	b=0xKYYe4H0RxXW8IhcKANN+js2/LOgFSp8pmIDYKJ1rnHnYPQKIFEk+ThhW0+uWNeEnks
-	 Lyzg3JuoI5dwkhmWzrHShgwBCvI0ut/TF0BGWWMc3mwf4rU2aVSDSh8wftkXwvUcdnglb
-	 bsIMQyJaOtKfXUSx3v2gpF7yvrAJjZsJs3yRDKwTj/FqyZxsRURDDCHqkuEYFkoyN98HY
-	 0HBXvvnWc0qAHf/NaunV5VmB5lml+7teTGLnhGdkNDsq/fTEp4xA1jiK838CwW9McXAAz
-	 0pj4ul85ZRslnzLWCgVN+sV6mAorKMz0dQRf/m+FL63MKIY2VzLFwBZ0j6IDE0XjBUA==
+	t=1797439401;
+	b=qu4JtV8eoF3VDCLSDpTJKhYtrguXIRYQykXrZX11zJ/yDaKatKKE/QrIFxJPJSzqirZq
+	 i9H+A4RZzprg3acB7emf2ynhr5YwLSCtAxhPrKK4uhGWF4PLd3VlbVjWRXPNbrXtsjVh/
+	 A9P5YVJORydPY2q02gQcYBrVatDh1XoBK+NuiFkx4y8n7dFsZLf65oFlQGV1tK2ozq+hL
+	 pFPdljZzU9hboC+sH3+XmUww+74kh2ScEAuQkkB2Df282gan1f44ypW5ezDcqSLG8h+Wu
+	 JCwaqFStEkZm/TL8JZmEfOLrMx6wySu+G5qRqfP87FBVTzuV+LKYaHnO6IgCI83BBUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lOdRB72sO5dFn3CfEZuzrWUyCU+xpoIKPGjyCt+jaqc=;
-	b=Azs5WkCT7quzZc9qoT8xNpKK/a4NWCH1qhLYNpIYcMO7kTGdi8oaY/6mR9jqmQaN9rxz
-	 P7bPmRlmAyo9Fi5VTnaEi1tVxp6EQ1mGZinHeGtmq8Cr2Jw9yvmDYQ21yivR6CKeXadWI
-	 MHjICTd4zuQUGpnv4OEgMbg1nnAiQwo+oHxmSbhn4uzh6LdHHSmwyA1kJx8kNu7TwavGy
-	 zXF0lLRhV2D5468tOb2URBGsy/eu2BGlBUfIA4qOzoF4tjwe+2UoJq5KTb+eVCSrFqzNk
-	 W57d1gOoImfU4NnhUD/z4tKJqRN6l1AkZaRaUtLK0vSSHVS418Nv1tXRjDXf/HiPJ6g==
+	bh=dAWFt0anRaiYn3YtGGgEzJmnkA9lxHCo+fPoHjjZxFQ=;
+	b=ag8qzbWwDxlroa/q12904H2uulsFw7C0oPjzmkRWv28D7NvOILgQoRpteev5onKegrAW
+	 5KmlZkCAj5jmbEKB1nGAqO8Nq71xQnfbWhmpslsHH/1cft/YT64rFLJooaN6IXcdeVdg/
+	 0RfFZ8+kDA9RS0d31U5r+hr01ihWBujnp1zoflLQlW/zz3CtTXYVdVW8f002PEZqg7QHS
+	 +Jr4/4AMVz2rWEGHOVvT0/RERgIfgZ5ZbxTv+6SCj3uZuayZwdAfWvfHB0pW9eMmt5GNF
+	 dsRAWV93sHIVJ3qWllRHunXTPvfHncsCzahn0zHtMrHvw8K6Uz2/Ufno08ZzRk0jxDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pDvqlSRZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w/Wcpc1F";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847A2606A31D;
-	Wed, 16 Dec 2026 16:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D57606A320;
+	Wed, 16 Dec 2026 16:43:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pDvqlSRZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83171F00936;
-	Wed, 16 Dec 2026 16:43:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w/Wcpc1F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A571F00936;
+	Wed, 16 Dec 2026 16:43:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439398;
-	bh=lOdRB72sO5dFn3CfEZuzrWUyCU+xpoIKPGjyCt+jaqc=;
+	s=korg; t=1797439401;
+	bh=dAWFt0anRaiYn3YtGGgEzJmnkA9lxHCo+fPoHjjZxFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pDvqlSRZesKBpKYr2knoOh/GgonzpaJh6KsTs2qTSYGEsEu8ADWZ0TzbashaqkxrP
-	 XGAfM4ZMcH2TDCB8yoSoqNyl9efH7oxVS7GQ7YLtms3sRV6407cco4r3sR7sthJcij
-	 vct15Yc5wNlI1uck1Mj+DbQK4hzxBZSlHq3IoklY=
+	b=w/Wcpc1FQ/IUWmJmeVyNIFpas0tvAFWV1EUx5C/4Sco8EIdyo2LMsXZHSMwU8Q8+e
+	 Qo2D6cdOnM3+dGq87hm9ZQ2QmiFgxN1dm90TXrRtJ/BSAeo8qEvbLJJW3Cu2jFrbXA
+	 aeL68crinX/2J5e06HlaF0pz/59EhlyrUkVQyWWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.18 676/986] mac802154: avoid extra skb references in RX queues
-Date: Wed, 16 Dec 2026 15:48:55 +0100
-Message-ID: <20261216145345.111064928@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Subject: [PATCH 6.18 685/986] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+Date: Wed, 16 Dec 2026 15:49:04 +0100
+Message-ID: <20261216145345.326407245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,72 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit 6b4e5919526f89f85b2ab6541a824ad6aacf1df6 upstream.
+commit 26ad5e531d98f084752eca22494ebcd320b9ba04 upstream.
 
-__ieee802154_rx_handle_packet() passes each cloned skb to
-ieee802154_subif_frame() and does not release it after the call. The
-callee consumes the skb on every path: it either frees it, hands it to
-the networking stack, or stores it in a queued RX descriptor.
+install_breakpoint() only inserts a breakpoint via set_swbp() after
+prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in
+uprobe->flags.
 
-The beacon and MAC command paths nevertheless call skb_get() before
-storing the skb. The worker drops only that additional reference, leaving
-the original clone reference without an owner and leaking every queued
-skb.
+If prepare_uprobe() fails (for example in copy_insn() or
+arch_uprobe_analyze_insn()) or was never called (for example when no
+matching VMA was present at registration time or consumers were filtered
+out), UPROBE_COPY_INSN stays unset and uprobe->arch.insn remains
+zero-initialized or unvalidated. During uprobe_register() error cleanup,
+unregistration, or uprobe_apply(..., false), register_for_each_vma()
+still calls remove_breakpoint() for any mm with MMF_HAS_UPROBES set
+(such as when other uprobes are active in the same process).
 
-kmemleak report:
+Because remove_breakpoint() calls set_orig_insn() without checking
+UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is
+present in an anonymous COW page at that address, verify_opcode() allows
+the write and overwrites the process text with zeroes from
+uprobe->arch.insn (and decrements ref_ctr if configured).
 
-unreferenced object 0xffff0000c1fcd480 (size 232):
-  comm "softirq", pid 0, jiffies 4295683396
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 60 fd d4 00 00 ff ff 00 00 00 00 00 00 00 00  .`..............
-  backtrace (crc ee03f6a1):
-    kmemleak_alloc+0xcc/0xf8
-    kmem_cache_alloc_noprof+0x240/0x418
-    skb_clone+0x60/0xe0
-    ieee802154_rx+0x19c/0x280 [mac802154]
-    ieee802154_tasklet_handler+0xa8/0xb8 [mac802154]
-    tasklet_action_common+0x148/0x528
-    tasklet_action+0x38/0x50
-    handle_softirqs+0x10c/0x450
-    __do_softirq+0x1c/0x28
+Check UPROBE_COPY_INSN with test_bit_acquire() in remove_breakpoint()
+and return 0 early if it is not set, so stores to uprobe->arch from
+prepare_uprobe() are visible before set_orig_insn() reads them. Keep
+mm_flags_set(MMF_RECALC_UPROBES, mm) before the early return because a
+filtered-out uprobe in uprobes_tree can keep MMF_HAS_UPROBES set across
+an earlier mmf_recalc_uprobes(), and still needs to trigger
+recalculation when unregistered. Keep the check in remove_breakpoint()
+under mmap_write_lock(mm) so it serializes against concurrent
+uprobe_mmap() and covers uprobe_apply(..., false).
 
-Transfer the existing skb reference to the descriptor instead of taking
-another one.
-
-Fixes: 57588c71177f ("mac802154: Handle passive scanning")
-Fixes: d021d218f6d9 ("mac802154: Handle received BEACON_REQ")
+Closes: https://sashiko.dev/#/bug/linux-fd7eba34-a37f-4278-b0b4-f3d7e399dfbe
+Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20260905061524.91223-1-xuanqiang.luo@linux.dev
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Link: https://patch.msgid.link/179636412203.1272823.12091423498924657399.stgit@mhiramat.c.googlers.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac802154/rx.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/events/uprobes.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
---- a/net/mac802154/rx.c
-+++ b/net/mac802154/rx.c
-@@ -287,7 +287,7 @@ ieee802154_subif_frame(struct ieee802154
- 		if (!mac_pkt)
- 			goto fail;
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -1124,7 +1124,7 @@ static int prepare_uprobe(struct uprobe
  
--		mac_pkt->skb = skb_get(skb);
-+		mac_pkt->skb = skb;
- 		mac_pkt->sdata = sdata;
- 		mac_pkt->page = sdata->local->scan_page;
- 		mac_pkt->channel = sdata->local->scan_channel;
-@@ -304,7 +304,7 @@ ieee802154_subif_frame(struct ieee802154
- 		if (!mac_pkt)
- 			goto fail;
+ 	/*
+ 	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
+-	 * prepare_uprobe() and handle_swbp().
++	 * prepare_uprobe(), remove_breakpoint(), and handle_swbp().
+ 	 */
+ 	smp_mb__before_atomic();
+ 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
+@@ -1190,6 +1190,16 @@ static int remove_breakpoint(struct upro
+ 	struct mm_struct *mm = vma->vm_mm;
  
--		mac_pkt->skb = skb_get(skb);
-+		mac_pkt->skb = skb;
- 		mac_pkt->sdata = sdata;
- 		netdev_hold(sdata->dev, &mac_pkt->dev_tracker, GFP_ATOMIC);
- 		spin_lock(&sdata->local->rx_lock);
+ 	mm_flags_set(MMF_RECALC_UPROBES, mm);
++
++	/*
++	 * No breakpoint was ever installed if prepare_uprobe() never succeeded.
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * in prepare_uprobe() so stores to &uprobe->arch are visible before
++	 * set_orig_insn() reads them.
++	 */
++	if (!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
++		return 0;
++
+ 	return set_orig_insn(&uprobe->arch, vma, vaddr);
+ }
+ 
 
 
