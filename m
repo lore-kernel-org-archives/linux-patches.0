@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433532;
-	b=wVFBsIY1+Hgc5vwk+jJIetGuwajjU9vX3LG8/uljFJfjJEqtY6CZB4/syd0pJLfJK1fw
-	 i8KaDDRngbmhAd15U4SpoBIXnyZHl2q/lQKHP7U1oYr04PkpJCf6Ng7kQ/JHWi3jM9sRA
-	 y1M0U32OTBQwWB0/tHwcugnUeUqbun6D7nI0HACXH8hOVvW/2+RFzjeGq+L+7zy+DcobJ
-	 Ej0vhC+sjsJuJpD9QB3GQkamSXRiIiLWQrPmLptOmlAvPFtbsHEdCcTqBuG4w1kI6eE2j
-	 Rh2q4eY4doJEtYHGUEQimgdsy/mHMc6Hbw0Le53Y/ehOyhheI1+R10F3XwDvlA1RFfg==
+	t=1797433535;
+	b=1G89VVKB/JqRTT3Gmbkr+qnIWIKGACVqbjByoPQm5tpxJvRsHp+sZhcFrh2wdCECYiav
+	 yzMpg43oY/BFbcF2syZvuO2rbLD6KH2gipJIS94xEv4sg3Cu+ZO8XkqMgtTLflsOUsnab
+	 WCjAAEsadrp1RSDAXgUB7gkctP7mhwfNCy8WhUVw/yfT6l/F4GGBMP5lO8Wv+mG+wNerH
+	 Hbxr7IeiYIpPpZI+ScNv2ekElDptXHh1d9/GW3FZwyAgzizAYxL83fFFOSJgLTzwmufpu
+	 6jSuNJKnkte4P8c7xBG/rcFb7UuPqER7T0AKcAJ3ae7h2UEKEcNYYoJ/gTA+F/4U1ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1lqnfkNrY/YInjY+ES98DUvRkhxZyIYcbZNmcPDyo2U=;
-	b=hoa3ee+tk6KRy3nW8as/m8qRxsrQK5FjlHIDVQhluy38xWrUZA3ynMax9ciAiVzdLC9X
-	 6xJUwa5+TZYl+rmxNHKOpnTF8dFmY736ci9upgIdp2KsdQ5r3THHIRrija+BtMumFNJoS
-	 GH8QYuWbDSdmQHi3HmxiEcoWMIOLRcehbbzkaw6uperX4+XyO0YkJH4u/39Dp2vsRypek
-	 D7fr1hKxSYN3qQCIsNLhTeND7UZzlTJp78tgTua5s+CBcv0CSS+aH6ds05mWpfKdkwB5b
-	 tJWpegNtOOa/ImRFJ8tBzVN85Z1Vo1/oo4pJMuqYkjuGNu+/rbtQ6Zy836mB4WNm9YQ==
+	bh=y/ewwiJKF8RvVEND756689vfTGonZqJtklCVDbSRlSc=;
+	b=0WlX74eYtHGGgsYJXUwmkdqg1D8oefvUOv6JUA8TTdbP66iGXy4xudEI52qs2UJu7KR7
+	 G4TdCw2QSoXVT+v3tOR4Pduuss+7vSjzk+q+XojKBsUK3Rp43yVQrxQ4MLvb0Owfe4LVD
+	 fttwhxexULaLYlg016Hem2G+3KOjTfrx0yqAqDkwBpAUp+NKYZFymeZ5q0ykXNQDKzEbk
+	 aXOOji+zpJ0xTbMV80ij1Y64Y3u8Ws4OdiSTdkXRH2DLKm5pAQkaYqPGBhdQzcnrryr5V
+	 RsRgywOjNLKiICZsqbh739F9s3UB0/Y9VoB7GdiTym0KGWYqbcWF//V/ZOKvA6lM58A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6JNrBH1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="L3NHxU/l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD89606A31D;
-	Wed, 16 Dec 2026 15:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71435606A31D;
+	Wed, 16 Dec 2026 15:05:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O6JNrBH1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC6A1F00936;
-	Wed, 16 Dec 2026 15:05:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L3NHxU/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7508E1F00936;
+	Wed, 16 Dec 2026 15:05:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433532;
-	bh=1lqnfkNrY/YInjY+ES98DUvRkhxZyIYcbZNmcPDyo2U=;
+	s=korg; t=1797433535;
+	bh=y/ewwiJKF8RvVEND756689vfTGonZqJtklCVDbSRlSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O6JNrBH1D1X2mkcy59JueBOFuWbMzBWTyF+PdhUii6ZYQdrEUSjD1TNCWLg/qwhj6
-	 UwRJdEwkjaD3CM8Zhn037MUaJujNzNcbbaFoGWVjKXVxZO6wMoftxijUSH/ImhlKCm
-	 ZnVwDy5x9FS/MXbrf+IdeyOUG0znsXlGmJXFRVac=
+	b=L3NHxU/lTxZh9UEy/kRTlZZvfYNP2mq1LiedJKl8MG5ixeDS5iSzGRWyoVUcJ8Iyg
+	 4UgOjAKz6tdZENsWHJAj6PL/6tzNCYcsXirWBPrMfolwqi18Sk3lfMS/Eiz5E4tZru
+	 MfLPEvQhoIP0yr/IJWZ/5ADJJm4DEbzrmgYENLMY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Houghton <jthoughton@google.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Joonhoe Kim <26rote@gmail.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0201/1124] scsi: bsg: Dont copy sense data to user memory when canceled
-Date: Wed, 16 Dec 2026 15:39:02 +0100
-Message-ID: <20261216145347.565946804@linuxfoundation.org>
+Subject: [PATCH 7.3 0237/1124] scsi: ufs: qcom: Reprogram ESI after a host controller reset
+Date: Wed, 16 Dec 2026 15:39:38 +0100
+Message-ID: <20261216145348.432340254@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,58 +68,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Houghton <jthoughton@google.com>
+From: Joonhoe Kim <26rote@gmail.com>
 
-[ Upstream commit 2b2bb55990cf1d9dbd59ee326d545798061fce97 ]
+[ Upstream commit b3da73f09499b34faf5c43c50e1d09e4286226de ]
 
-scsi_bsg_uring_task_cb() copies the sense data to the submitter's
-response_addr with copy_to_user(). It runs as io_uring task work, but
-io_uring may also run it with tw.cancel set from other contexts when the
-submitting task can't run it: from a kworker when the submitting task
-has exited (io_tctx_fallback_work()), or from
-io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
+ufs_qcom_config_esi() returns early once the ESI interrupts are set up.
+ufshcd_config_mcq() also calls it after every host controller reset, which
+clears the ESI base address, the vector mask and ESI enable. After the
+error handler has reset the controller, the completions then arrive only on
+the legacy interrupt while mcq_esi_enabled stays set.
 
-In a kworker, current->mm is NULL, and the copy does not reliably fail:
-the user half of the address space belongs to whatever mm happens to be
-lazily loaded, if any, so up to max_response_len bytes of sense data may
-be written into an unrelated process.
+Allocate the MSIs and request their interrupts only once, but program the
+ESI registers on every call. The MSI message is not cached for platform
+MSIs, so keep the one written at allocation.
 
-Don't copy the sense data when the task work is canceled, and complete
-the command with -ECANCELED.
-
-Fixes: 7b6d3255e7f8 ("scsi: bsg: add io_uring passthrough handler")
-Signed-off-by: James Houghton <jthoughton@google.com>
-Reviewed-by: Jens Axboe <axboe@kernel.dk>
-Link: https://patch.msgid.link/20261026215226.3713941-2-jthoughton@google.com
+Fixes: 519b6274a777 ("scsi: ufs: qcom: Add MCQ ESI config vendor specific ops")
+Signed-off-by: Joonhoe Kim <26rote@gmail.com>
+Link: https://patch.msgid.link/20261022165006.1275-1-26rote@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/scsi_bsg.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/ufs/host/ufs-qcom.c | 12 +++++++++---
+ drivers/ufs/host/ufs-qcom.h |  2 ++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/scsi_bsg.c b/drivers/scsi/scsi_bsg.c
-index e4a65d7a23742..3cf1caad02f70 100644
---- a/drivers/scsi/scsi_bsg.c
-+++ b/drivers/scsi/scsi_bsg.c
-@@ -43,9 +43,17 @@ static void scsi_bsg_uring_task_cb(struct io_tw_req tw_req, io_tw_token_t tw)
- 	if (pdu->bio)
- 		ret = blk_rq_unmap_user(pdu->bio);
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 08f83d789e46e..e013d96213c49 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -2382,7 +2382,9 @@ static void ufs_qcom_write_msi_msg(struct msi_desc *desc, struct msi_msg *msg)
+ {
+ 	struct device *dev = msi_desc_to_dev(desc);
+ 	struct ufs_hba *hba = dev_get_drvdata(dev);
++	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
  
-+	/*
-+	 * If the request is being canceled, e.g. because the submitting task
-+	 * has exited, this may run from a kworker or in a different task, so
-+	 * don't copy the sense data to the submitter's address.
-+	 */
-+	if (unlikely(tw.cancel))
-+		ret = -ECANCELED;
-+
- 	if (scsi_status_is_check_condition(scmd->result)) {
- 		driver_status = DRIVER_SENSE;
--		if (pdu->response_addr)
-+		if (pdu->response_addr && !tw.cancel)
- 			sense_len_wr = min_t(unsigned int, pdu->max_response_len,
- 					     scmd->sense_len);
++	host->esi_msg = *msg;
+ 	ufshcd_mcq_config_esi(hba, msg);
+ }
+ 
+@@ -2409,8 +2411,10 @@ static int ufs_qcom_config_esi(struct ufs_hba *hba)
+ 	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
+ 	int nr_irqs, ret;
+ 
+-	if (host->esi_enabled)
+-		return 0;
++	if (host->esi_enabled) {
++		ufshcd_mcq_config_esi(hba, &host->esi_msg);
++		goto enable;
++	}
+ 
+ 	/*
+ 	 * 1. We only handle CQs as of now.
+@@ -2449,12 +2453,14 @@ static int ufs_qcom_config_esi(struct ufs_hba *hba)
+ 		}
  	}
+ 
++	host->esi_enabled = true;
++
++enable:
+ 	if (host->hw_ver.major >= 6) {
+ 		ufshcd_rmwl(hba, ESI_VEC_MASK, FIELD_PREP(ESI_VEC_MASK, MAX_ESI_VEC - 1),
+ 			    REG_UFS_CFG3);
+ 	}
+ 	ufshcd_mcq_enable_esi(hba);
+-	host->esi_enabled = true;
+ 	return 0;
+ }
+ 
+diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
+index a5ad5ce44a192..1a20e007a546e 100644
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -5,6 +5,7 @@
+ #ifndef UFS_QCOM_H_
+ #define UFS_QCOM_H_
+ 
++#include <linux/msi.h>
+ #include <linux/reset-controller.h>
+ #include <linux/reset.h>
+ #include <soc/qcom/ice.h>
+@@ -359,6 +360,7 @@ struct ufs_qcom_host {
+ 	u32 phy_gear;
+ 
+ 	bool esi_enabled;
++	struct msi_msg esi_msg;
+ 
+ 	u32 saved_tx_eq_g1_setting;
+ 	u32 boot_spare_cfg;
 -- 
 2.53.0
 
