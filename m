@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442312;
-	b=dPLTtuZSTmTFF1PTchbcJcw8qTcvicSbsSxe3hM/rofcB0RhmKswapYRIVwRLWa9bLgZ
-	 KPI8thEkw22V3SnRzM6U6iPBFCctOhs+d2hH2OxHwT2hSkbbM8JHuYF/XLiTATi3+glny
-	 HnViwGuv7jmjN8tIaZaG2FAPrnX+oBo8ahBha1G0gRwDZ8CRdHgXM3/ZqTvPrJX5ThviP
-	 /KBSojA5+rcfqCDaE0PE66XCHUP4nbbfWfuywvidQSAAL5zDlRWyVk2agDsLFJrHdDJkU
-	 yJbfCa8fUOftmA3G2uJrxyH8agNViE31JRUw2zkQXPyn1zZ0CCvew1EFQCo5xg4fFTA==
+	t=1797442315;
+	b=gLl/qFX/q2qFgagPeQW/PxIXU4mudGnu0P2AHxpA8mmQlYcRVmn3thCyBbB1qtxfDZuV
+	 qVBsYdWqdD4bOX6zHb+HcWlXwdRwcJ19CwqwQYy75OMoKjNJ8Uoa+KVOSIEfjML4Lq3kd
+	 BNEG0tyTK/HvRzan59bOQzHlw7RvNJlHNF0344vpB+NMQGCGgKbnLF/w71gNRXymcbYB8
+	 A0fwjDslIfEdM+FAMl8vlOXDhwR8UuHJ3G+RPuHZMU4r/Pv2EBRt+keRv3+WIsh91suKy
+	 pn1RLKHXStdt0gXjiYzkvR5vfDmojH4Z4lAxCheBQNSTUzq8fd3A5/nyXId3z18W72Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hrflruiMVPfy5UCbUCUVugEeVfIulkmQvx9TK66tlDo=;
-	b=iIZjhFS+DJjxQyWyKWsNv/iJTiKn2xocMJQEK1BTLzkKk/S6T04e6PktPw4qTFOyHAi1
-	 uGG+iDHc6U9UbVsqOjicsbP1RqLitVUupefpyIK/EPwwVvuLnxezS0YwPbIJI28NVldA9
-	 J5Y0iyJo14AI6RW+3DXHWSY7M5dlMV0oIXDW/vdNni4/sk3kEH3RjbHTkA5ERE2H/v2ig
-	 t4OCZbhAZUBFcsws+2gslGQoNJ75L7e46PIMN4uNjPPMhc4I0tYAC7v9/ZbFleN26imjT
-	 YH3BANWZMQLdckayeHdgfrsPU8I8S589/z7mPRTPci77AwYO63OcfY44om5f3ZLG2Yw==
+	bh=DwdgxPvqL3pkRrKeKM/6voqqNpJJz1j3WyQgGjHEmuQ=;
+	b=XtKq/9zLWtvGxx+OAGAopypWOCTL23R2QGlvmdL/SCiqoUp4l7co/f9vKphb7qOSp1BA
+	 +sm9p5VPVEQq396Owj0wsCRLizCgRIgY72VxpbcJYqpjAWmzjhgnxvzLOrBvqx4SFbpAD
+	 DWH/yikJfkAdYddv5Od9SUe7X+Z4N+zhm1JvzZjLut8XVMHHSBr626/QCKV5i4yH4Sw2z
+	 38rMpEgErQsDU4Ib/id9A8WbIo1WdE6dKVF2WAvynVyIynVq4sxaqxL00mevqaQZwbbiD
+	 vVRqRVQfIbyLSnSy6YlZOgZcBUB0FZVwWx1Xjo19qr0+lmxwUoaM4cJY7/1kewzyjUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fR7uTGhn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UVClX2CG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6295606A31D;
-	Wed, 16 Dec 2026 17:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57003606A31D;
+	Wed, 16 Dec 2026 17:31:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fR7uTGhn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026CE1F00936;
-	Wed, 16 Dec 2026 17:31:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UVClX2CG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B4E1F00936;
+	Wed, 16 Dec 2026 17:31:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442312;
-	bh=hrflruiMVPfy5UCbUCUVugEeVfIulkmQvx9TK66tlDo=;
+	s=korg; t=1797442315;
+	bh=DwdgxPvqL3pkRrKeKM/6voqqNpJJz1j3WyQgGjHEmuQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fR7uTGhnj/0bE5M2U1JgKVDjQsh+rzm8XyKtbh8NwcieS9DUOw/SAGbh++muiLH0K
-	 PhbR0FWuPLfVYd9DWdZVG15UTYgDOAB6nucBQVyz8fksucdvlNiiC0fsbntmVJWheX
-	 wU/5dDfDNr/KVZHd2VYX/Mv9gm6BuoQnXT968JQ0=
+	b=UVClX2CGCHtgRE9VGc6nnmoSwtfsOzXwoatauDUfnBv1CkY7u/wX/iE73Cqv36W3+
+	 NAZyGc3LHUaeIJZngIuUlEqOuNX91JyrdXU3gLAI+30IQDckL3Ky3Fnw8cSewdGaAP
+	 9TJQLrb9S13V12Gi/rnDjIWCLDNIqSEtY7v2G3so=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
+	miklos@szeredi.hu,
+	akpm@linux-foundation.org,
+	18670333770@163.com,
+	guoziyang25@nudt.edu.cn,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 736/747] selinux: fix uninit-value in selinux_socket_connect_helper()
-Date: Wed, 16 Dec 2026 15:53:26 +0100
-Message-ID: <20261216145325.000341733@linuxfoundation.org>
+Subject: [PATCH 6.12 737/747] selinux: check FILE__MAP when rechecking remapped backing files
+Date: Wed, 16 Dec 2026 15:53:27 +0100
+Message-ID: <20261216145325.024100031@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,89 +71,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-commit 1b1cc7056350690d9408bdd7c097777b29774282 upstream.
+commit 1c8761d7cd8004646c585f2bfe639ee529a54652 upstream.
 
-During fuzz testing, the following issue was discovered:
-
-BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
- net/netlabel/netlabel_kapi.c:1144
- netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
- selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569
- selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597
- selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
- selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
- security_socket_connect+0x83/0x130 security/security.c:4708
- __sys_connect_file net/socket.c:2049 [inline]
- __sys_connect+0x19f/0x270 net/socket.c:2066
- __x64_sys_connect+0x3e/0x50 net/socket.c:2072
-
-Local variable address created at:
- __sys_connect+0x94/0x270 net/socket.c:2061
-
-selinux_socket_connect_helper() does not validate addrlen against
-sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
-A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
-uninitialized sin_addr from the kernel stack.
-
-Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
-block, folding in the existing AF_UNSPEC early return. Drop the
-now-redundant checks from inside the TCP/SCTP block.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+remap_file_pages() establishes a new mapping at a caller-chosen page
+offset, so it must pass the FILE__MAP check that mmap() performs.
+Give selinux_backing_file_recheck() a bool map argument:
+remap_file_pages() requires map on the user-visible file with the
+caller's credentials, and on every saved layer and the lowest backing
+file with the respective mounter's credentials. mprotect() keeps its
+existing checks, where map is not required on any layer.
 
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
-[PM: backtrace trim due to line length, drop bogus 'Fixes:' tag]
+Cc: miklos@szeredi.hu
+Cc: akpm@linux-foundation.org
+Cc: 18670333770@163.com
+Cc: guoziyang25@nudt.edu.cn
+Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
+Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |   22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ security/selinux/hooks.c |   33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
 --- a/security/selinux/hooks.c
 +++ b/security/selinux/hooks.c
-@@ -5115,11 +5115,21 @@ static int selinux_socket_connect_helper
- 	if (addrlen < offsetofend(struct sockaddr, sa_family))
- 		return -EINVAL;
+@@ -3976,22 +3976,43 @@ static inline int file_map_prot_check(co
+  * Recheck a backing file that is already installed in a VMA.  Operations
+  * which do not go through backing_file_mmap() (mprotect() and
+  * remap_file_pages()) only have the lowest backing file at hand, so check
+- * the user file with the caller's credentials and every saved layer, then
+- * the backing file itself, with the mounter's credentials.
++ * the user file with the caller's credentials, then every saved mounter
++ * layer and the backing file itself with the mounter's credentials.
++ *
++ * remap_file_pages() establishes a new mapping, so it must also pass the
++ * FILE__MAP checks that mmap() performs, on the same subjects and objects;
++ * mprotect() only changes an existing mapping and must not require them.
+  */
+ static int selinux_backing_file_recheck(const struct file *file,
+-					unsigned long prot, bool shared)
++					unsigned long prot, bool shared,
++					bool map)
+ {
++	u32 av = file_map_prot_to_av(prot, shared);
+ 	int rc;
  
--	/* connect(AF_UNSPEC) has special handling, as it is a documented
--	 * way to disconnect the socket
--	 */
--	if (address->sa_family == AF_UNSPEC)
-+	switch (address->sa_family) {
-+	case AF_UNSPEC:
-+		/* connect(AF_UNSPEC) has special handling, as it is a documented
-+		 * way to disconnect the socket
-+		 */
- 		return 0;
-+	case AF_INET:
-+		if (addrlen < sizeof(struct sockaddr_in))
-+			return -EINVAL;
-+		break;
-+	case AF_INET6:
-+		if (addrlen < SIN6_LEN_RFC2133)
-+			return -EINVAL;
-+		break;
++	/* the user-visible file with the caller's credentials */
++	if (map) {
++		rc = __file_has_perm(current_cred(), file, FILE__MAP, true);
++		if (rc)
++			return rc;
 +	}
+ 	rc = __file_map_prot_check(file, prot, shared, false, true);
+ 	if (rc)
+ 		return rc;
  
- 	/*
- 	 * If a TCP, DCCP or SCTP socket, check name_connect permission
-@@ -5143,14 +5153,10 @@ static int selinux_socket_connect_helper
- 		switch (address->sa_family) {
- 		case AF_INET:
- 			addr4 = (struct sockaddr_in *)address;
--			if (addrlen < sizeof(struct sockaddr_in))
--				return -EINVAL;
- 			snum = ntohs(addr4->sin_port);
- 			break;
- 		case AF_INET6:
- 			addr6 = (struct sockaddr_in6 *)address;
--			if (addrlen < SIN6_LEN_RFC2133)
--				return -EINVAL;
- 			snum = ntohs(addr6->sin6_port);
- 			break;
- 		default:
+-	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
++	/* every saved intermediate layer with its mounter's credentials */
++	if (map)
++		av |= FILE__MAP;
++	rc = backing_mounters_has_perm(file, av);
+ 	if (rc)
+ 		return rc;
+ 
++	/* the backing file itself with its mounter's credentials */
++	if (map) {
++		rc = file_has_perm(file->f_cred, file, FILE__MAP);
++		if (rc)
++			return rc;
++	}
+ 	return file_map_prot_check(file, prot, shared, true);
+ }
+ 
+@@ -4044,7 +4065,7 @@ static int selinux_mmap_file(struct file
+ 	 * and a valid mapping can be denied by a spurious fd { use } check.
+ 	 */
+ 	if (file && (file->f_mode & FMODE_BACKING))
+-		return selinux_backing_file_recheck(file, prot, shared);
++		return selinux_backing_file_recheck(file, prot, shared, true);
+ 
+ 	return selinux_mmap_file_common(file, prot, shared, false);
+ }
+@@ -4146,7 +4167,7 @@ static int selinux_file_mprotect(struct
+ 	}
+ 
+ 	if (backing_file)
+-		rc = selinux_backing_file_recheck(file, prot, shared);
++		rc = selinux_backing_file_recheck(file, prot, shared, false);
+ 	else
+ 		rc = file_map_prot_check(file, prot, shared, false);
+ 	if (rc)
 
 
