@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433049;
-	b=JFs3y2YDEeuq0iqQ2BIJEPNj7De4PoBPWCsfBuFxx5IJJLv/ugomBlZHMBu8TNHSynEq
-	 pX4WhhrfJw+Vdq95uemDIg4LD4rNx1ORt/eMs1qc6a/iDp42zBrE6ipnGtk6ZTF8T6uOr
-	 SLTvoyFUgAK/79TR32Uqqb1wZIbLy036fUZY85KR9qSGh6kRIsfMPQIYxS8FBI6yqtmXY
-	 EgOZkMmW25cRNH0womWkRI7EPIA1vPoNFP8Gpi2p8Sscx9xv+piRt+StUrUigHI2npPqM
-	 PhsH2dmM1aX2suEoD78uFEYxqn/7xIPvoYRcVPcvyTwrQZqj9Jid1fuSnG3flc1EjbQ==
+	t=1797433052;
+	b=4hR4tJ7m2GBYLMMwYj0wEpSN/D7Wa7VYRIMCddCWmSARNlQWmKdGTv8gJruGZ9473bWc
+	 DUhnj9gfkoY7rtM6X0bqVkpwM1unCE68sei9c1o+ujs0KvcpTmX8kc9XvuJKtmgOwL2zC
+	 yQkz0rIX2q0QQNWW+OMrMUVAj5kwofAZ42bJpm41rvdgRj9/lGv8ROp/N3mZj67mIuUgb
+	 MQhFy+1lbW9uOkAoRXfHvkvxCJdtT8N91Qp95RFjqVPlGrFTSThsgPjGo3BVS9bSgwiw2
+	 KTYO/kdsSfgMJalKoVG2kM4G36BoTd/bLx1PHOg07PbRv86Yf21OLAu/44ATphqk2bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433052;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u7WyEujg3HOhpKdGtwoWur8LcHW3cFpSdHnSpG0h8Go=;
-	b=w+TOiVnqvSVJzg++xsoBsB7QWz8PCU8xUkFIXlo8dKMln9VQQdm//qFqbv6yQv/4OOl3
-	 x/YwC7IzbFIup9+3eTo7h/G55YPiJKmz9inhJ0w0LQkvjm4I6scQS7E89OsfMQlFxjzXf
-	 rQXbXSr1vi5JA2LD+z/jZd4V5sEJH+kTH/EVK2mYRSaqq/0rVIt9PJtYJZqeJGbYe69Gq
-	 FW94BkxbWeeCDMH4PU3KKW1OhuxcBfdSFJw4i6fwieo70jAU5kfyCwxpWRMB0WI+hRfP7
-	 pg948fz8aiFKgS957zb1E42GEpchH+3oG01eOzGBP8eWWoz6xiZmkgXuL4F15AwaD4g==
+	bh=iMwZ/NCutZizCrQUkoSrvOYhj3ySbd35LEAVz48b+Ec=;
+	b=iW1RtwtVORYKY87cg8yaxZDRIOz8P5jHZjV0gMyT4S+XO38GmT3aiehqjGrfZHGfqzgv
+	 vRIDqmREii9AWFbaIouYHFuaESDQrCxTL4yGBIJ6YIqC2j9T08Tisjq8dlIauJemkakr+
+	 B6dB8jdfD5Rfud/Y7e1qm/xVd8GozYF8JQjNQLIznRr3b2JD9Sh6eK0dM4VT2N6KWYJyc
+	 W/1AOTDhMQRdwAMY5XFzNWEcXcMpseDhMiZVfVymQmDZ8iMO2fT4BtKjbQODUVDwnDsfQ
+	 6h863hZBn3QwkmGTBfvhsEwgjPSSAB5sHO2fh4QizPRaNZswxl3of16FmpGeOhN23Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xc6oRa+g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nrkj4XLt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3873E606A320;
-	Wed, 16 Dec 2026 14:57:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9F2606A324;
+	Wed, 16 Dec 2026 14:57:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xc6oRa+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B101F00936;
-	Wed, 16 Dec 2026 14:57:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nrkj4XLt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB4B1F01565;
+	Wed, 16 Dec 2026 14:57:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433049;
-	bh=u7WyEujg3HOhpKdGtwoWur8LcHW3cFpSdHnSpG0h8Go=;
+	s=korg; t=1797433051;
+	bh=iMwZ/NCutZizCrQUkoSrvOYhj3ySbd35LEAVz48b+Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xc6oRa+gZrVIeK+jZmIc4pWxYjffTgdLf6l/6WqOWettPwPRpt+OzJ1K7Jnc6kOTk
-	 3HRaY0x5CIqk1/sSRLuBTxog0JTgArZ8eqYxON+oDDAb5lJMZ2RwpZEy15rwNNt3IV
-	 G3J8NVYzHLPVeRz2z32h+AZbajkK7POBhouYxYv4=
+	b=Nrkj4XLtNddzqId/WEA1MyCSAmugEtqelIeKfQ3Fw8HYhad9Uziw8dl1qT0z3Uxpq
+	 oeH+npuzbocMgumCteOlR/uk+WApBMVBjTbsHS+lHOUB5Wu+XW656T6QxQdXwgtZLL
+	 oA3Lm3lFSf1oH0f08LzZyASLFg/QlYXLMw3GBcuo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
+	David Westen <davidlwesten@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0065/1124] vsock: only undo SS_CONNECTING when connect() fails
-Date: Wed, 16 Dec 2026 15:36:46 +0100
-Message-ID: <20261216145344.285234917@linuxfoundation.org>
+Subject: [PATCH 7.3 0066/1124] net: wwan: iosm: return the callback result of synchronous tasks
+Date: Wed, 16 Dec 2026 15:36:47 +0100
+Message-ID: <20261216145344.309350416@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,92 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bobby Eshleman <bobbyeshleman@meta.com>
+From: David Westen <davidlwesten@gmail.com>
 
-[ Upstream commit a2966c7be52ff8f9833cb28ca82af908bef3cb92 ]
+[ Upstream commit 0bb7528278b631f6aecc80eb526d862ffa89cf87 ]
 
-vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-can complete the handshake, setting sock->state to SS_CONNECTED, and then
-reset the connection, e.g. in vhost_vsock_reset_orphans(),
-virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-connect() gets the lock back, it finds sk_err set and moves the socket
-back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-and a connect() to a CID on another transport makes
-vsock_assign_transport() release the transport the socket was connected
-on.
+ipc_task_queue_send_task() is documented to return the callback's
+result, but returns 0 whenever the callback succeeds.
+ipc_protocol_msg_send() uses that result as the message ring slot that
+points to its on-stack response, so a timeout clears slot 0 and leaves
+the real slot pointing to the returned stack frame. A late reply then
+calls complete() on it:
 
-Only move the socket back to SS_UNCONNECTED if it is still
-SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
-another connect() fails with -EISCONN.
+  BUG: unable to handle page fault for address: fffffffffffffff8
+  RIP: 0010:complete+0x9c/0x2b0
+  Call Trace:
+   <IRQ>
+   ipc_protocol_msg_process
+   ipc_imem_tq_irq_cb
+   ipc_task_queue_handler
 
-Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
-Otherwise a second thread blocked in connect() on the same socket can
-time out after the first one failed and called listen(), and overwrite
-TCP_LISTEN.
+Return the callback result. The other callers see the same values as
+before.
 
-Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
-Suggested-by: Michal Luczaj <mhal@rbox.co>
-Reviewed-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Link: https://patch.msgid.link/20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com
+Reproduced on an XMM7360 by forcing pipe open and close timeouts.
+
+Fixes: 3b575260cb86 ("net: iosm: bottom half")
+Signed-off-by: David Westen <davidlwesten@gmail.com>
+Link: https://patch.msgid.link/20261127034849.11770-1-davidlwesten@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/vmw_vsock/af_vsock.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 9f9b02d1e0508..a343b069a60f4 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1703,6 +1703,21 @@ static void vsock_connect_timeout(struct work_struct *work)
- 	sock_put(sk);
- }
- 
-+/* Undo only the state this connect() attempt set. While we slept, the
-+ * transport may have connected and then reset the socket (it is still in
-+ * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
-+ * another thread may have turned it into a listener.
-+ */
-+static void vsock_connect_close(struct socket *sock)
-+{
-+	struct sock *sk = sock->sk;
-+
-+	if (sk->sk_state == TCP_SYN_SENT)
-+		sk->sk_state = TCP_CLOSE;
-+	if (sock->state == SS_CONNECTING)
-+		sock->state = SS_UNCONNECTED;
-+}
-+
- static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 			 int addr_len, int flags)
- {
-@@ -1861,8 +1876,7 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 			 * sk_state == TCP_SYN_SENT, which hereby we break.
- 			 * In such case VIRTIO_VSOCK_OP_RST will follow.
- 			 */
--			sk->sk_state = TCP_CLOSE;
--			sock->state = SS_UNCONNECTED;
-+			vsock_connect_close(sock);
- 
- 			/* Try to cancel VIRTIO_VSOCK_OP_REQUEST skb sent out by
- 			 * transport->connect().
-@@ -1876,10 +1890,8 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+index 7cb2f6a506d9f..069075481825e 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+@@ -162,10 +162,8 @@ int ipc_task_queue_send_task(struct iosm_imem *imem,
+ 			copy, size, is_copy);
+ 		if (is_copy)
+ 			kfree(copy);
+-		goto out;
  	}
  
- 	err = sock_error(sk);
--	if (err) {
--		sk->sk_state = TCP_CLOSE;
--		sock->state = SS_UNCONNECTED;
--	}
-+	if (err)
-+		vsock_connect_close(sock);
- 
- out_wait:
- 	finish_wait(sk_sleep(sk), &wait);
+-	ret = 0;
+ out:
+ 	return ret;
+ }
 -- 
 2.53.0
 
