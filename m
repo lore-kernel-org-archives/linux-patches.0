@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445632;
-	b=bwF31pTHi/+r3HXxAO3BWXodp5dkDWZaG3DtYOQ3oVmshVnFGDXWZOdUF9RF8gefW0NV
-	 lI4LzbV1oMhFFxvlAPojB6j9jdNGEPA40WIHKyJ5OyKhn6L7Jicr+hUJwNJGdj8FmIiYh
-	 QJdIERfRENhRIKnbKZgoJMvYVsNiGg2cXk47puM69cxAqYB4sU08TQm3DeUf/pLSjoSJ7
-	 am7ai3PhQy3hDAXxHTq9VwTMjk5Y/PNzajo4b9eKjnyj7klvjO5Xc0bRCqnvmX3RoyAn0
-	 7jaFB/egTXat3gusfC6f5RI4A+EtwVTOgE0B5gZ8V2kpCEk9ecF0P//eL5diknzBbDw==
+	t=1797445634;
+	b=vm0ZgseEpnHzbkmReib42YfsDnic+1fI9kUo0tDwzjVFoeZbo+cqchfBShd7vNmeDUlj
+	 wA3jwLq2GFeXFDTUk5CQkjfwF+LxNDCVJcodfUpjNwElzjpO7H8MAd0O6XLD5H+DPtb3H
+	 adeHnefP9dINuXz+QqgUFYP+MsuI9J5CtJEDgAILLgqC9r7ZvCTUWaOxOte6gamhz6yIQ
+	 mEyhq0YKsE9eb5o/TD3zOnGumiSIhchqOzzolINe32gIPvqc7KjxNHYuNceMMjnCkQId1
+	 jN0J/h88aEYmwBfKBlAKVG66WWc5BSjjfG+vXAqCcSknlVzMQN4bvw11/mRiVP0dFOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445634;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/nVk9Be1lWmAYKpg1OJemRNuSw4TSLQFtvGA05DWcIg=;
-	b=Ox6Y3fgyxNBoudJMleO4kxKwdEn3DtEl1anfHLDDNW4ZjRvmSid2s1eehdluqV9qY0e8
-	 FRuI4Lt/rUN8NBR2jxSfxYJdaSauIVNtH/gfB0Wc+7vjU2reOvXO0StSA2H/hteNFoauY
-	 H8A16h9fFj9ik/phR/Bumt3YJUkTjnuXJ2ErfwlQewIPHTA+jdSF15PLAK40MTFyWpPKH
-	 +/p3dFKsQM5CBRQkVEXnRo7LzZRVxxF7eFk6imprF+3vl7ybhd+BSawSqQAA6iI57AgXo
-	 yD4AYroA7fCr5/bLoMpe4X+TjBEGcMh3yBNwuvuI+eJANjQ/AzVVnHTeJm5CHUTrpLw==
+	bh=TO9Die8+HVRpiVoxOsYwliZcB3qjstv82NhXFm62LL8=;
+	b=sJNPh9hKniK5ucO2FQLdKB524rogqh0geII+PhGB5U1CKEVA2SuO2yRVfg4BBsDwIRlB
+	 S9w8dIM2giDle9f7kGz1937r6kutNpmjRtbPjmnONWsKuCxomUHUmto9wdoZeAp21jVV9
+	 kAQ7smsIayQgUg47/QcGCTo+309ntg/1sQnIdRLVLsdIG42h3/T77/68j+xQNnuqWM0mc
+	 YUvTIpMq76v/sBHSp5oyWpE7tVdWJif8WzzVUMYQb2x/oTsIjDdMYpBT1SY4gD5RY5ose
+	 oFEs7NzWUaGDrCJNEVWBlW40J+aTvV00gbK3lxynm5B4Ba4euDTiBgSSm3LE67QUobQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPothHA0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PVwPxtES;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18684606A31D;
-	Wed, 16 Dec 2026 18:27:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5D7606A320;
+	Wed, 16 Dec 2026 18:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPothHA0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6C91F00936;
-	Wed, 16 Dec 2026 18:27:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PVwPxtES
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CC21F00936;
+	Wed, 16 Dec 2026 18:27:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445631;
-	bh=/nVk9Be1lWmAYKpg1OJemRNuSw4TSLQFtvGA05DWcIg=;
+	s=korg; t=1797445634;
+	bh=TO9Die8+HVRpiVoxOsYwliZcB3qjstv82NhXFm62LL8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kPothHA0j5bWttqCFYVZoJPeqMchfHCsgSHrz2bls4yylWMnX66KdooblperuuRyK
-	 dg+ZkPV21/BB0jW1fwKa9pUad5MowUYqXUK3bod1zEG/HHbv799+YIaBMXyRCR3tIe
-	 +MwQFJwcWOQrcHSYabRK7W+mzt8e65qEvzCd48/8=
+	b=PVwPxtESWT8nOjTTTez4izVu5h97SgwfNETUI3TrbY/bBpiooMFic/G+t+HR5SVTX
+	 QqUXOd+awCu3FZJdEk7vgAMDXpd6vGF2IeHYv4yd0BHB21XfFjLm4oWHYsZrs6Pbes
+	 AJR75FNpsEFxt+X4KV1immgBZQyelg+FyZmKLScg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+1bf8a8f813116ec5@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.1 528/540] wifi: nl80211: reject ADD_LINK for an already valid link ID
-Date: Wed, 16 Dec 2026 15:53:05 +0100
-Message-ID: <20261216145300.763115930@linuxfoundation.org>
+	stable@kernel.org,
+	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 6.1 529/540] misc: fastrpc: drop the DSP-response reference on channel removal
+Date: Wed, 16 Dec 2026 15:53:06 +0100
+Message-ID: <20261216145300.789224786@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,60 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
 
-commit c534437362a4e744ab1e79d91c024996ecfec381 upstream.
+commit 5cb8f2410bee3fe47bb152d0878cfce0ed716930 upstream.
 
-nl80211_add_link() does not check whether the link ID is already in
-wdev->valid_links.  Re-adding a live link overwrites its address behind
-mac80211's back, leaving two links with the same address.  An AP_VLAN
-on that AP then fails to set up its links, and
-ieee80211_update_apvlan_links() dereferences the missing VLAN link:
+fastrpc_invoke_send() takes a second reference on the invoke context
+before calling rpmsg_send(), to be dropped later by whichever side
+consumes the eventual DSP response: fastrpc_rpmsg_callback() for a
+real reply, via schedule_work(&ctx->put_work).
 
-  Oops: general protection fault, probably for non-canonical address ...
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:ieee80211_link_vlan_copy_chanctx (net/mac80211/chan.c:2530)
-  Call Trace:
-   ieee80211_vif_update_links (net/mac80211/link.c:54 ...)
-   ieee80211_vif_set_links (net/mac80211/link.c:473)
-   nl80211_add_link (net/wireless/nl80211.c:19681)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-   genl_rcv_msg (net/netlink/genetlink.c:1194 net/netlink/genetlink.c:1209)
-   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
-   genl_rcv (net/netlink/genetlink.c:1218)
-   netlink_unicast (net/netlink/af_netlink.c:1362)
-   netlink_sendmsg (net/netlink/af_netlink.c:1921)
-   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
-   __sys_sendto (net/socket.c:2283)
-   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+fastrpc_notify_users(), called from fastrpc_rpmsg_remove() when the
+rpmsg channel goes away (e.g. on subsystem restart), only completes
+each pending context with -EPIPE so its waiter can return - it never
+schedules the matching put. Since the channel is gone, no response
+will ever arrive to trigger it through the normal callback path
+either. Every context that was genuinely in flight (successfully
+sent, not yet answered) at the time of an SSR therefore leaks that
+second reference, and with it the context, its DMA maps, and the
+reference it holds on fl and cctx.
 
-Reject adding a link that already exists.
+Schedule the same put_work that a real response would have
+triggered, exactly as fastrpc_rpmsg_callback() does. rpmsg guarantees
+.callback and .remove are mutually exclusive for a given device, so
+there is no concurrent real response that could race with this.
 
-Cc: stable@vger.kernel.org
-Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
-Reported-by: co+1bf8a8f813116ec5@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261124020559.1701707-1-xmei5@asu.edu
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Cc: stable@kernel.org
+Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261127104354.8452-5-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/wireless/nl80211.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/misc/fastrpc.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -16098,6 +16098,9 @@ static int nl80211_add_link(struct sk_bu
- 		return -EINVAL;
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -2214,6 +2214,13 @@ static void fastrpc_notify_users(struct
+ 	list_for_each_entry(ctx, &user->pending, node) {
+ 		ctx->retval = -EPIPE;
+ 		complete(&ctx->work);
++		/*
++		 * fastrpc_invoke_send() took a second reference for the
++		 * DSP response that will now never arrive since the
++		 * channel is gone; schedule the matching put the same
++		 * way a real response would via fastrpc_rpmsg_callback().
++		 */
++		schedule_work(&ctx->put_work);
  	}
- 
-+	if (wdev->valid_links & BIT(link_id))
-+		return -EALREADY;
-+
- 	if (!info->attrs[NL80211_ATTR_MAC] ||
- 	    !is_valid_ether_addr(nla_data(info->attrs[NL80211_ATTR_MAC])))
- 		return -EINVAL;
+ 	spin_unlock(&user->lock);
+ }
 
 
