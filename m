@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436117;
-	b=4nE6wS2d+1ELEJ8Gcca3075gtNL+dnyfEqAC0eLXonToxykEFBuoS2BrcCr9b/nlMl1l
-	 KV85W3gD9TBCxHtpU1VTf3gwzUfAQJtA9ADZv9mFnNXfjrt1zzWzd6UI0/kmsyr7SvRPo
-	 C3spRKo9pcqlIefygMjJ+UEGpjN57FEEWMs27donUPWpOmVZ5yF+n+S5T6DCM6qBZZfe7
-	 i6R9sC/ukFTR+udv6rnQ9Qe9teCrIYT1dblrqWM5f6//tT3bqJuVoA5ilWbqEJKjUXdzD
-	 /dmFO+mknHivan0DbLurcDlsnqhK9QK1QT8dcWlhs6NIOVp4Q4Nq0993MLrOfn+DKeQ==
+	t=1797436120;
+	b=wWH54bVZWARauNimsaMPRvNCm+Dp4NKR6TAWhkJ1jrNfK6lxJBz1H2ESPG3UBdz7r9/A
+	 wTZVajlaobA/sD1DD9M/CtCpollsOa4/ucLsJLbnvAgl8QymvGB8HVew9OejEIWuLM3Nv
+	 H+XfYzZaj2mc2y9FiGP9t7zLwUqkygTqlkAV6T76Oe9QS3H9wIKAP4RnbuGgMSLjMXGU1
+	 77FrWL/bs2C3HTAe9B9tYjaIOUeo9iiLHDr3NwR+r4jJOmk+WqLKRwDGwFg0YCXPyg1jE
+	 8i1VYYMOYTsiaxZxOyMv42jXkIEaGPmxZ3YkL+6fA7l3C8MwduCgclrvdH+qwwd98DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e/h6CEwcsdykpiNiwIAGZN4/0eF6gb3ECbvqfMg4XqA=;
-	b=VR0jGkwo+smrCddUIiZQK3s7FABsBa8/baes88QSVFACLnpWUDRq1nJAJuLS7PC7o0cl
-	 tuQt+tkrPnG+TW5a7HFujZSoHRnDZW8HrHfQTYg3/CyMvDVCdts3xT1ifHY0Uz7uzs0Al
-	 yFPMXuTyD2Me371IhSz4QgzrwpGTmr9qHskw9tzDPKKYWXApITG/5hnooNpL83ZmqjEJE
-	 IBQ0Vbd++ANMua71QHSXPA/SUB8sbwMtJq8rxS26+IKjmXJe2mFV/FbYN5SQzEIbQJUWI
-	 SJ/mQfG/lU12yXVajv3Kn4JQasGd5YJOg/vZRNQD+rPPliraBJEMiUxxvQXxPWreSxA==
+	bh=NnkMxzqaxptspqETHO+8dUijPe0jaHALd3OUO5+7vvo=;
+	b=4O0PY9MDzUB1U8IIXCpV06mh/j/fjZYFczFsu5Kios3c7cXwDQEyz8ckPWUD+A3XUxLV
+	 WH9QEgepm4NMaUuEOO+0ZlqbhdwPJlEqiklWUsPLCmL9xd1fnMZQh3NND2kWCHaDau5EU
+	 AuLpy9xyTug2XwsH0k+YDtCHZU+sieVdi/O1Mv8ay/nfjzPQPLd9UuJh+Mx5nin1C+dt5
+	 jR4pZSdoSCuwvsJt1odD+gDsoSz8lKE/pwaB+wY8PdD9a9Hr9p0GdK6x0wdnRCfzxyCxm
+	 OcfIc//kstAAqwVyGjKgLoX1fIUvHyASYgmHxufsp411AEtyCeJTKRQx1LG7FAQjvMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mksZ3nx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgfIoRBl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6118E606A320;
-	Wed, 16 Dec 2026 15:48:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3373D606A31D;
+	Wed, 16 Dec 2026 15:48:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mksZ3nx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9DAB1F00936;
-	Wed, 16 Dec 2026 15:48:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PgfIoRBl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 874701F01562;
+	Wed, 16 Dec 2026 15:48:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436117;
-	bh=e/h6CEwcsdykpiNiwIAGZN4/0eF6gb3ECbvqfMg4XqA=;
+	s=korg; t=1797436120;
+	bh=NnkMxzqaxptspqETHO+8dUijPe0jaHALd3OUO5+7vvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2mksZ3nx9TImvYFUrxbtAswEQwsznbKloAXnJ6eFDDdn0Okp0HMdGhD25Ma8KguSF
-	 SOylnIuV0nA8e208Bt7d6+2bTmn0mj23QyhHW1IXNERNRT3maJnCD2wwb7segpsBGI
-	 /nkEJ7azLZbJgqzKzEnafyPCd87H4uBcfDCK57Mw=
+	b=PgfIoRBl3BrSkkzhiz9Qyl2lBjM8a64BSaVbfZXMgQ4ALDVOwZ8bH1C2K8mE0kdyp
+	 lctDZkM4J41hmz//mULvVKLRggh5WHe15hFqcOmfkdeSCGf4TyGew1z6x+KTKFBDrH
+	 /84C5N8foMETFkIzaZW9nydCvtnL9h9ICqNeKb0E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 0939/1124] nvme: mask the status before checking for Host Identifier Inconsistent
-Date: Wed, 16 Dec 2026 15:51:20 +0100
-Message-ID: <20261216145406.326269461@linuxfoundation.org>
+	Thomas Fourier <fourier.thomas@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 0904/1124] memstick: ms_block: fix double free in msb_ftl_initialize() error path
+Date: Wed, 16 Dec 2026 15:50:45 +0100
+Message-ID: <20261216145405.438263912@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,40 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Thomas Fourier <fourier.thomas@gmail.com>
 
-commit fa213b4b77bbe032fd6b0ae8dc5bcce5531ef206 upstream.
+commit 28c026de19715af0cb170e067277bbfbd4e56c3e upstream.
 
-nvme_pr_resv_report() retries with the legacy data structure when the
-controller returns Host Identifier Inconsistent, but compares the raw
-status returned by nvme_execute_rq(). A controller that sets the DNR
-bit on that status never matches, so the fallback never happens and
-the reservation report fails against such controllers.
+When one of the allocations in msb_ftl_initialize() fails, the function
+frees msb->used_blocks_bitmap, msb->erased_blocks_bitmap and
+msb->lba_to_pba_table but leaves the pointers set. The caller
+msb_init_card() fails and both of its callers (msb_probe() and
+msb_resume()) call msb_data_clear(), which frees the same three pointers
+again.
 
-Mask the status with NVME_SCT_SC_MASK, like nvme_status_to_pr_err()
-already does.
+Do not free them in msb_ftl_initialize().
 
-Fixes: 5fd96a4e15de8 ("nvme: Add pr_ops read_keys support")
+This bug was found statically and is theoretical.
+
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/pr.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/memstick/core/ms_block.c |    6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
---- a/drivers/nvme/host/pr.c
-+++ b/drivers/nvme/host/pr.c
-@@ -219,7 +219,7 @@ static int nvme_pr_resv_report(struct bl
- retry:
- 	ret = __nvme_send_pr_command(bdev, cdw10, cdw11, nvme_cmd_resv_report,
- 			data, data_len);
--	if (ret == NVME_SC_HOST_ID_INCONSIST &&
-+	if ((ret & NVME_SCT_SC_MASK) == NVME_SC_HOST_ID_INCONSIST &&
- 	    cdw11 == NVME_EXTENDED_DATA_STRUCT) {
- 		cdw11 = 0;
- 		*eds = false;
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -1351,12 +1351,8 @@ static int msb_ftl_initialize(struct msb
+ 			      GFP_KERNEL);
+ 
+ 	if (!msb->used_blocks_bitmap || !msb->lba_to_pba_table ||
+-						!msb->erased_blocks_bitmap) {
+-		bitmap_free(msb->used_blocks_bitmap);
+-		bitmap_free(msb->erased_blocks_bitmap);
+-		kfree(msb->lba_to_pba_table);
++						!msb->erased_blocks_bitmap)
+ 		return -ENOMEM;
+-	}
+ 
+ 	for (i = 0; i < msb->zone_count; i++)
+ 		msb->free_block_count[i] = MS_BLOCKS_IN_ZONE;
 
 
