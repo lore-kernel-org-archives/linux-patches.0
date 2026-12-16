@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434813;
-	b=cm7t6cL2eMeJKpdFdYosnwOsZQeedE/ikyD4jB/oWXxwJZ71NS8TakOzP2vGhrK5ZliK
-	 XhZ2BK8a5sqMaK4FyRL/GiYxhkt6AjxSevcIQLGbV9cOhzcQVT3xusDHfjVBX8KApQcv6
-	 C2eMPaBNr+SDA+HXkTpW7ZS5C273w1cI/tsCOgfaTWsE9kiO+jETEVv9DZlgx8nbDx22S
-	 gA+Zvg0hdnwBUJd8w2024NBpVeT0JA+Kcjqa2J2QEl0+krthUl+cR/gkF3q48xSUJAxgR
-	 AaRgstDak6uZqdM0wHH47s3zIcFqRE8pH9hAJbKg8J4kUH0UxEZ3S2uIPhPNLtEGA6A==
+	t=1797434816;
+	b=I81sfC7e5T15w5EAgEL5XEwiXQx4hY/qKCgD5H6lKyE1/8yTlhd6MIn7rVEYvbIHVKlf
+	 0jInNf2wTLtiOeEq5iqCWMOFrDDYcS8XRYaviUIm4ykrERMJfwdL6z1dmLsZvUFO+qT5B
+	 cYLtW4yCYnvdYtPrzsvsOsWCWWzRjWSZcsopYO//bEb0fwMk+KG4Do6SfOyHzOypj3Lyv
+	 mZQtteMnnY6YhpgVaDD+OGUs1T7pvRo2r4R8WtlsCAMaLxBiBc/8IkkagrbCSkIl5RPxT
+	 ZGubhLUn2sfFk/XkvX+NHHYlloIiaM7N19hLXiaGOwgi4sqO+uSQZSHYj33U07rf94Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434816;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BMxrUOjpwIXy4sTsHR7USMQxBJUHC+hs5dtnht12oww=;
-	b=JlxLZvoX120kFoAsyv6wOHSVpq271PKpcJZ4kQKfI6mek3tNqnX2vQmwpI+6OlvsOc5R
-	 wMu2lvxRH4S6oFIegXLcdXhJSdn8+Q8QJmjvuOfqMOJh86sGjj+emzpUoGrNkc34evFF9
-	 PECXD3KQ+5bQKQnFDP2KLtMMTN4xETDWSrIuhBjs0Ywak6gCxQB4W3ApX6uXseEbjnhdJ
-	 BsuzYLp2b+IQ1urrKrAIMC+MotxjNY2Fv6esW4Bo0hMeB8LijC5wZ90erk+z7JK/THNtT
-	 qtR9rrL5TKtubS0S7v3VeLKo40NIf2tsEr+cBELlFUJQWaRiVXMKS0+oSPCT1yHapaw==
+	bh=p9BVk4voWYS3SVDT21sVxWbNclYUy5wcWaQkoiGMfSE=;
+	b=XKeXxR8QW6N1Y6PRiHWHsOv+BrLzzaN6J2k6M6Z6xHmz0bM4h815JaV9URZJPj1cormm
+	 GpXZfiPx2X4lzlX0AUZLnUoQKEFSwgHjyraMjM7muXX+yzN8f049G8tzCr6fSmmTOWoDS
+	 ZGbuircY+8AGJIxO7bdvIh5lFSpPpphcBMkqlhe7Y0VXFhRX0TPCp07tFyReTrdciOHXg
+	 BnYkK4Mo1BXRlzfNLknWP4XL9b1Hh9mKwBtmK9ieRbqQ7iHkb42e5ePII0EzJCHTfbWc/
+	 gJVrBClQlaaeQgKbtj3SRN7zKw9gCPVTkeBSyIwoeLA+tvhu/LEQ92tGSsi89KwQ4cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hmDUtR9p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XqJIxcM9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3EF606A31D;
-	Wed, 16 Dec 2026 15:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0984D606A31D;
+	Wed, 16 Dec 2026 15:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hmDUtR9p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8949D1F00936;
-	Wed, 16 Dec 2026 15:26:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XqJIxcM9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9281F00936;
+	Wed, 16 Dec 2026 15:26:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434813;
-	bh=BMxrUOjpwIXy4sTsHR7USMQxBJUHC+hs5dtnht12oww=;
+	s=korg; t=1797434815;
+	bh=p9BVk4voWYS3SVDT21sVxWbNclYUy5wcWaQkoiGMfSE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hmDUtR9pcP8N/mA4eTFPdB3bo/eFG75+W8Jf2m20EzT5wVgP3M/uILSB+EsRR/KLT
-	 6SBdbyuMFQd6VyfPclq5Q74q3nRDuLzlFtFjRdL+UiLPlmj+SBlSjKh5IQCIIyB13g
-	 Dc90UTu/ORsn+TFqaTuRWc4w87tX+oDxZhGK8jHQ=
+	b=XqJIxcM9SHR9Bj1oOq9PDoWAAI5A7mxcruezv4s0PACrl3XryhghCq1+H9BwVY6VL
+	 o1EEoYiFmC7Tibg9LTUXXQZSUPFt970F1mkLSGo6aP2EuQ9YHrLO7oFQ15Zz+QAPCM
+	 DlpYvWL+idicrGsJE0I2+okmAJG1BhLK1R9WONrA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Todd Freed <toddfreed@meta.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0478/1124] ipv6: dont send redirects for decrypted skbs
-Date: Wed, 16 Dec 2026 15:43:39 +0100
-Message-ID: <20261216145354.452939457@linuxfoundation.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 7.3 0452/1124] sched_ext: Enforce SCX_CAP_BASE in core-sched task selection
+Date: Wed, 16 Dec 2026 15:43:13 +0100
+Message-ID: <20261216145353.770161118@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,95 +67,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Todd Freed <toddfreed@meta.com>
+From: Kuba Piecuch <jpiecuch@google.com>
 
-commit 2cca0ee2bc1fab31f3bdc4f949660440ac044efc upstream.
+commit 06d89904f7bfe3f538f4386c5bdc4c8f9a27379e upstream.
 
-When ip6_forward() forwards a packet back out of the interface it came
-in on, it sends an NDISC Redirect to the packet's source. The Redirected
-Header option quotes as much of the invoking packet as fits in the
-minimum IPv6 MTU. If the device had decrypted the packet (as indicated
-by skb->decrypted), the redirect sends part of it back out onto the
-network in cleartext.
+Under CONFIG_EXT_SUB_SCHED, a sub-scheduler is only allowed to run tasks
+on CPUs where it holds SCX_CAP_BASE (apart from migration-disabled tasks
+and a task admitted as rq->scx.rescue.curr). The sched_ext dispatch path
+enforces this via scx_task_can_stay_on_cpu() and scx_rescuee().
 
-The redirect is built by ndisc_send_redirect(), not icmp6_send(), so the
-previous patch for ICMPv6 errors doesn't cover it. On IPv4 the redirect
-goes through __icmp_send(), which the patch for ICMP errors covers.
+However, ext_sched_class leaves .task_is_throttled NULL. Under
+CONFIG_SCHED_CORE, pick_next_task() calls sched_core_find() on sibling
+runqueues and sched_core_balance() calls try_steal_cookie() across CPUs,
+both of which select directly from rq->core_tree and rely on
+sched_task_is_throttled() to filter ineligible tasks before bypassing
+pick_task_scx(). With .task_is_throttled unset, a sub-scheduler task
+sharing a core-scheduling cookie with a sibling can be picked by
+sched_core_find() or stolen by try_steal_cookie() onto a CPU where its
+sub-scheduler lacks SCX_CAP_BASE, running without ops.dispatch() and
+bypassing sub-scheduler CPU isolation.
 
-Both PSP and kTLS RX device offload can get a decrypted skb forwarded:
+Implement task_is_throttled_scx() under CONFIG_SCHED_CORE, returning true
+when !scx_task_can_stay_on_cpu(rq, p) && p != scx_rescuee(rq), and wire
+it to ext_sched_class.task_is_throttled. Both callers hold cpu_rq(cpu)'s
+lock, and scx_task_can_stay_on_cpu() already fast-paths !scx_has_subs()
+(and CONFIG_EXT_SUB_SCHED=n), allows local migration-disabled tasks, and
+resolves bypass via scx_exec_sched().
 
- - mlx5 decrypts PSP packets whatever their destination address. A PSP
-   packet encrypted with the server's key but addressed to another host
-   on the link, and routed via the server, is decrypted and forwarded.
- - kTLS RX device offload keeps decrypting a connection's packets after
-   its local address is removed. With TCP early demux disabled
-   (net.ipv4.ip_early_demux=0), they are then forwarded. With early
-   demux, ip6_forward() drops them, as early demux attached the socket.
-
-Note that the forwarded packet itself is dropped by
-sk_validate_xmit_skb() because of skb->decrypted.
-
-Reproduced with mlx5 (ConnectX-7), with a client C, a server S and a
-peer P on the same link. On S, forwarding is enabled on the interface
-only:
-
-  sysctl -w net.ipv6.conf.eth0.force_forwarding=1
-
-PSP:
-
- - C routes P's address via S:
-     ip -6 route add P/128 via S dev eth0
- - C connects to a TCP server on P, with PSP on its socket using S's
-   key.
- - S's device decrypts the segments C sends, and ip6_forward() routes
-   them back out of eth0 towards P. S sends the redirect.
-
-kTLS:
-
-kTLS RX device offload only decrypts the flows of local kTLS sockets, so
-the packets have to belong to a connection to S that is no longer
-delivered locally:
-
- - S has a second address S2 on the prefix. C opens a kTLS connection
-   to S2, with kTLS RX device offload on S.
- - S disables TCP early demux (net.ipv4.ip_early_demux=0), then removes
-   S2 while C keeps sending.
- - S's device keeps decrypting the connection's records, S forwards them
-   back out of eth0, and sends C redirects quoting them in cleartext.
-
-With this patch, no redirect is sent for the decrypted packets (in both
-cases), and packets which weren't decrypted still get one.
-
-Don't send redirects for decrypted skbs, as for skbs decapsulated from
-IPsec.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117203137.804424-1-toddfreed%40meta.com
-Fixes: 784abe24c903 ("net: Add decrypted field to skb")
-Cc: stable@vger.kernel.org
-Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-7-toddfreed@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 46a85ae6fe5b ("sched_ext: Tie cpu occupancy to SCX_CAP_BASE through the task slice")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6_output.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ kernel/sched/ext/ext.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -619,9 +619,12 @@ int ip6_forward(struct sk_buff *skb)
- 	/* IPv6 specs say nothing about it, but it is clear that we cannot
- 	   send redirects to source routed frames.
- 	   We don't send redirects to frames decapsulated from IPsec.
-+	   Nor to frames decrypted by the device: the redirect would quote
-+	   them in cleartext.
- 	 */
- 	if (IP6CB(skb)->iif == dev->ifindex &&
--	    opt->srcrt == 0 && !skb_sec_path(skb)) {
-+	    opt->srcrt == 0 && !skb_sec_path(skb) &&
-+	    !skb_is_decrypted(skb)) {
- 		struct in6_addr *target = NULL;
- 		struct inet_peer *peer;
- 		struct rt6_info *rt;
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -3698,6 +3698,13 @@ bool scx_prio_less(const struct task_str
+ 
+ 	return time_after(a->scx.runnable_at, b->scx.runnable_at);
+ }
++
++static int task_is_throttled_scx(struct task_struct *p, int cpu)
++{
++	struct rq *rq = cpu_rq(cpu);
++
++	return !scx_task_can_stay_on_cpu(rq, p) && p != scx_rescuee(rq);
++}
+ #endif	/* CONFIG_SCHED_CORE */
+ 
+ static int select_task_rq_scx(struct task_struct *p, int prev_cpu, int wake_flags)
+@@ -5320,6 +5327,10 @@ DEFINE_SCHED_CLASS(ext) = {
+ 
+ 	.update_curr		= update_curr_scx,
+ 
++#ifdef CONFIG_SCHED_CORE
++	.task_is_throttled	= task_is_throttled_scx,
++#endif
++
+ #ifdef CONFIG_UCLAMP_TASK
+ 	.uclamp_enabled		= 1,
+ #endif
 
 
