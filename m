@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435954;
-	b=eA/GD2P2TVFytKNOX6eIwYKa6hppc41/slHRgXLBvu/lG1ir2RAGNYmGnfzKPRA8sO+H
-	 7umD7l/S+L5ETBz/oM7myx+Y0G0KAiR55NWdsUAqqpzcj/O0C3TwIW7/u4yLPHH5PM3Pd
-	 F/Vxb9S7NV3WBbT7KCAdOuVpwvNqA4ZeK/9DTs9Z3V6ez1soulNN5Tr6rCtnyZXNSIJAO
-	 MEDmEPNM2mXXiITi+0h9toegIJVfrlw2itzD5C26gxqKYoYxx+HTXXpmJFZYgGBDw7axA
-	 p/Mp2l6AvoKtHAIY3OCYRUizAVDjhvH7JqPCFRk0YAufsoIN3nOXHlfeYiB5xdwMF6g==
+	t=1797435956;
+	b=zQEf0mpcA5uSn42ykRnSrMjUNMer/dWRga0C+FsM37eAYzw801+WCzVyYXDTJyJjwR3U
+	 UXeZNuQ7DaAS3MlJ5BKqVbBFWJwO2yhu4CvIRGk8+bI/7hyNYxcf+hQebUMvNCqFzP4Ta
+	 bZMu581bLdItpZh2xs5ZhWjjDbOa4Nu7oqoymbEM+hojm+BlGqwZclWrrmhF6YIw1Ewrm
+	 rI4LXZ8P/ibXjLpTmIGAlGsN00y1A8CYfO2NPXbR6bpn3ZGkHJ1q3t87PbV43xpi50nxs
+	 hvBvug3RhBB6qzPBUfCRIr8QbniLz+BEF41kUMpDk/vrS3iZ7x518l08U7uoHCHYxhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ks6eIwA4SRH0ckWLC4Vj/VzIEKguVg/ye5jt8n5PxAU=;
-	b=1sUp344zwDjlyZL9sxpPl0Qwi8TXnZp3X+ChojBWOOtVeHam2uVxkLOrpHSLCBzHQofA
-	 Sy2+maKJRyj+9OajSKG5XeDAnDXEOoO6/xO9XTiOhlw4Q/hLKwqKZAwYjVqMoy7P8clEo
-	 ZOsiJnOnGTMYY0cahC4Qkr3lhYGVFfOt7T/l2mS0qrVUvQgmw8qd4y1BFH8Z1/FAjNM1J
-	 ERQRrkcEw0z+hOvbSiK9QfFZPxYn8MM+fLruG8RjKnIjCm8HWFV+xK8Y7f7RJchNmC+1s
-	 7IRSEppQLi9rF/nGbRE+yxKL9G0DrgqL9YxY+nGXmTSmWVwy83QbnJkq/fqyENY3BuA==
+	bh=WO2JLKuFYNZxWTTQEgdoyUJSbyTWy7Peqoma0P952sw=;
+	b=adA8TVLTK2BibkuYunl4wq56/5R9W8HEUeZPkDaoiSslnuRCG8FQyvq33wPshea3wv78
+	 VoggLmSDzWufcr07F8BOue6CXWdDokXhRFzghXXfhaPLFNDg0uvG4OYDViErOvGqsr6E3
+	 cIKZ3Pj/4wwIR3ihMcU1k/2vjeC7PsZT4+DhJkww0lzLRHPrlGwHLB+sMnJDVNwGXm4zl
+	 USslO9aqb65ljEY15UUK12oXEYTxuLyGTccT2RoHyDGAmoEJ3LaHeUR0aATmhkKolKK+e
+	 52Id/7gu02MJ3RNHindjnLy1rqPk92S52CVmmGafKMk8y/zjtmMG0kGcx9s8dAOmL1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhGoK1im;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="z/FYk8bP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44492606A68D;
-	Wed, 16 Dec 2026 15:45:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5E2D606A322;
+	Wed, 16 Dec 2026 15:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qhGoK1im
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F90C1F01568;
-	Wed, 16 Dec 2026 15:45:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z/FYk8bP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C821F01562;
+	Wed, 16 Dec 2026 15:45:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435954;
-	bh=Ks6eIwA4SRH0ckWLC4Vj/VzIEKguVg/ye5jt8n5PxAU=;
+	s=korg; t=1797435956;
+	bh=WO2JLKuFYNZxWTTQEgdoyUJSbyTWy7Peqoma0P952sw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qhGoK1imZ2OB9Mop9U2dHNld+6vyyINro3oN/81pVWNLO+gbFFQtmprEvMyrFroUQ
-	 jP9yXDWi3nenrp9l5JulPPAeroLi3uxzE7hec1pnZc5TF46xhXdKn6hG7D5lEpYPCl
-	 bIJTodK9s9i5XoCr0XRyVUiM/fgE0ibdwhrfNc34=
+	b=z/FYk8bP3hSG3LDV3HJbIpwcx1IucIgUZj2WIza1H58EeAyZm5yafG4xS9sGkdk/w
+	 8s1l/hO/zVZdoYElmVrr8IWLGCVOtrWLToHxwbxNUp4VmPrWxnI1s4PmpYcFaDN8KG
+	 PWTBhyWtXi8T7NV/MQaWCKcrvQkPcqhnAat2o74Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
+	Antoni Marzec <amarzec@outlook.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 7.3 0883/1124] Input: wacom_w8001 - use reinit_completion() in w8001_command()
-Date: Wed, 16 Dec 2026 15:50:24 +0100
-Message-ID: <20261216145404.921442841@linuxfoundation.org>
+Subject: [PATCH 7.3 0884/1124] Input: xpad - add 8BitDo Ultimate 3-mode PID 201b
+Date: Wed, 16 Dec 2026 15:50:25 +0100
+Message-ID: <20261216145404.943251877@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,42 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Antoni Marzec <amarzec@outlook.com>
 
-commit 31cd0ac1267c93c9838e596c1fb21d32db7932fa upstream.
+commit 8d10f234c04e86a30d75ce3d965a6c339cb88dd4 upstream.
 
-w8001->cmd_done is already initialised in w8001_connect() before opening
-the serio port, yet w8001_command() calls init_completion() again for
-each command.
+The 8BitDo Ultimate 3-mode Controller for Xbox presents USB ID
+2dc8:201b during normal 2.4 GHz operation.
 
-Calling init_completion() on an active completion reinitialises its
-internal waitqueue spinlock, triggering lockdep warnings and racing with
-complete() in w8001_interrupt() if a late response to a previously
-timed-out command arrives concurrently.
+There is currently no device-specific entry for this PID, so xpad
+falls back to the "Generic X-Box pad" entry without MAP_SHARE_BUTTON.
+As a result, pressing the Share button produces no evdev event.
 
-Use reinit_completion() in w8001_command() instead.
+The receiver transiently enumerates as 2dc8:200f while the wireless
+connection is being established or has been lost. This PID already
+has a device-specific xpad entry with MAP_SHARE_BUTTON. Once the
+controller connects, the device re-enumerates as 2dc8:201b.
 
-Fixes: 3eb1aa43ef5c ("Input: add support for Wacom W8001 penabled serial touchscreen")
-Closes: https://sashiko.dev/#/bug/linux-002efaac-c345-4827-8f1c-7b9d9226c713
+Add a device entry for 2dc8:201b with MAP_SHARE_BUTTON to expose the
+Share button during normal operation.
+
+Signed-off-by: Antoni Marzec <amarzec@outlook.com>
+Link: https://patch.msgid.link/MI0P293MB04383ABCF65F9CF75E8C98C0BF572@MI0P293MB0438.ITAP293.PROD.OUTLOOK.COM
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-11-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/touchscreen/wacom_w8001.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/input/joystick/xpad.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/input/touchscreen/wacom_w8001.c
-+++ b/drivers/input/touchscreen/wacom_w8001.c
-@@ -362,7 +362,7 @@ static int w8001_command(struct w8001 *w
- 	int rc;
- 
- 	w8001->response_type = 0;
--	init_completion(&w8001->cmd_done);
-+	reinit_completion(&w8001->cmd_done);
- 
- 	rc = serio_write(w8001->serio, command);
- 	if (rc == 0 && wait_response) {
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -384,6 +384,7 @@ static const struct xpad_device {
+ 	{ 0x2dc8, 0x2000, "8BitDo Pro 2 Wired Controller fox Xbox", 0, XTYPE_XBOXONE },
+ 	{ 0x2dc8, 0x200a, "8BitDo M30 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
+ 	{ 0x2dc8, 0x200f, "8BitDo Ultimate 3-mode Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
++	{ 0x2dc8, 0x201b, "8BitDo Ultimate 3-mode Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
+ 	{ 0x2dc8, 0x201e, "8BitDo Pro 2 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
+ 	{ 0x2dc8, 0x3106, "8BitDo Ultimate Wireless / Pro 2 Wired Controller", 0, XTYPE_XBOX360 },
+ 	{ 0x2dc8, 0x3109, "8BitDo Ultimate Wireless Bluetooth", 0, XTYPE_XBOX360 },
 
 
