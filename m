@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445005;
-	b=VS5ndp91PHMg76p150fdI4ZYEQz/yE7XSSbSg2ConxjpwtzRVzIvmzVqu5DNYuUyYgQY
-	 xNdhNj7TtEmGkbNYrcFYygjDYm4klp8gwiffkj/5YNp6Z3ruFFwGepCOrRmOfgFW0iXBS
-	 oCOe/qDaMbyGUgt0J5tJYx+w0hwd/01Za/PjEpMGCgf+abhR9y6g9Fz8h0e0Eo6VCWLVH
-	 kwPORwsXFSt9M61QwCJH5jZ5wrWXurktMaMYv1CVcDiVMpaaxYusifWib1dQ6YDGQmPKR
-	 k15i8T59rT8fDastdF1eWUswTLqTXHKxe6o6EXGvSXC3yzK2VsmngtfNykD8WgHudCg==
+	t=1797445008;
+	b=EBGCmi/t8gUNLAjM0tM5+VF11tdNoEZtPTVpXHUSSqBAN1mnr2E0L8MgztCb5Jcbtm1x
+	 bOrnyYGO14AdYsk5NE/W6P+ZOEdnl6KKEca7wzHEPJ4gLI4bEYnArlm7SMImJ1zBZJhrd
+	 VABfRU5GFn7h4L23reMQI+bUZTrFu/Ze1Ih4V5p1RXamUeN+8UxwNiINA4beY7b2PSC+v
+	 PUxM+IyxbWlFo659SB1sfTc3aF4hGna4g3AEHAOdNrBnYRf0oJIe4oClfckpB7UU9tSJN
+	 zHtpWgaMM2B3p7Z/ddvO3Bc+lAltDvBnc0fTTXrydAVnv4/Z2wb6bM8DibOid6IqngQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445008;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZEzxrGKI9jr7I2ukiSEBW5dPDc2yI9QkNzWUZBMne0o=;
-	b=jZfq5h4gfBahmL9r4dpjqYX6518PmQjO/UABpOxo4kPlgE4AkC2SAs4tbq1yezOw4nSG
-	 bb3s10/rhgmxzxeHeSk4UwcKzPNWfPele6I5LLrgdjd2hnEF881buc8KiLDzJB3UA75dN
-	 U29kHlpr5rCEyMwWQEJy1TqIuEGOM1Vh33+fgKMTtgvZ75huEIlkOWOlETkijr33K8Nln
-	 w5EeqlnQMxF/KyCN6S3Yw+dZw45L42ZgulGD+1LX05ziJKjLfL3fwbi8Er6QoFXvOncC9
-	 nbMDCKj0Ftcc3CrWzAf2ltsjMiNpVPkaqessW+Jpaha16+V0BhzbZo7fFOWM2PN6M0Q==
+	bh=WNNiUtMz+OYHoTZ6C6sRe716oRhHgHN967n6GAqK6XU=;
+	b=iiTH28KI8gMkoqs+Bxy0l5ZCblD+0aV0bs6V/+JFiqntE6vf42IrDkUSa0QGBK7GY7cg
+	 OqrnhbcdEx/tspU4Qe6ITqMTWecqU3l29l/gZnffJkbsNwFo8OuAEwVZ/GpvGc800Yvrz
+	 sdKHXsijtl5YqCMjjIIx6oZk/B3xR4nnsvUJMyWKVpsjR5YNFXfKoya1Vfp03JRlB2VXP
+	 /cyqmv4w/nKcmTl0gkmlnEQG5P40rmTfUsKr9o1KWtjFZwtJFhw3W/jfd9GhvQwja4GCx
+	 XicOk7dScGc7TgPZaNyA7LDQ28gLqdKedSUOc67BiZ06NfoTLmdAx/ZJqxjUfuY7GOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AaJaaWYn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIKStn8U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7E4606A338;
-	Wed, 16 Dec 2026 18:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A91606A324;
+	Wed, 16 Dec 2026 18:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AaJaaWYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C84451F00936;
-	Wed, 16 Dec 2026 18:16:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIKStn8U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959411F00936;
+	Wed, 16 Dec 2026 18:16:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445005;
-	bh=ZEzxrGKI9jr7I2ukiSEBW5dPDc2yI9QkNzWUZBMne0o=;
+	s=korg; t=1797445008;
+	bh=WNNiUtMz+OYHoTZ6C6sRe716oRhHgHN967n6GAqK6XU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AaJaaWYnUVlGwYcMeygsjxu8IZIfRhn6e/it+qMhdzyAeEkH7ZFVFVIir7OBpPunO
-	 68GnbBLXXY2JRNJezHfnOyg8no/EfUoKhNxvEITCp6PeVWyoXbuGAa1aP31slSxXTi
-	 Jzsgxnolupu5Rt3gGG/prFKZnxGjSLhxRQiVRdUQ=
+	b=SIKStn8UOHeKDQ2QVbTAEYT1m0k1DtXNLs7K1Wbht1LGTC0mML632YVgoE+84SWRE
+	 6JxZyrAPLDMmITRxIv5yh5oBXaRmF7xaiTU70VSl0KZWFHzkKMnKtEGKTEPIMT1UVr
+	 pBZrbJbxIyeR7ySWU07GrACjzpSjuz30GjMUmyRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiaming Zhang <r772577952@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.1 247/540] ext4: clear in-inode xattr space before adding the first xattr
-Date: Wed, 16 Dec 2026 15:48:24 +0100
-Message-ID: <20261216145253.065227668@linuxfoundation.org>
+	Louis Sautier <sautier.louis@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.1 301/540] scsi: mpt3sas: Fix out-of-bounds cpu_msix_table read on CPU hotplug
+Date: Wed, 16 Dec 2026 15:49:18 +0100
+Message-ID: <20261216145254.560018413@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,80 +67,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiaming Zhang <r772577952@gmail.com>
+From: Louis Sautier <sautier.louis@gmail.com>
 
-commit 356c926061758e4a578f3d42069eca65f13d1e80 upstream.
+commit 14bc5d239dddb3ce1264de74b8460c0a61745563 upstream.
 
-An inode can hold extended attributes in the space that follows its extra
-fields, whose size is given by i_extra_isize.  When ext4 loads an inode,
-ext4_iget_extra_inode() validates that space only if it starts with the
-xattr magic, and only then sets EXT4_STATE_XATTR.  Without the magic, the
-space is treated as empty and is not checked.
+mpt3sas_base_attach() allocates cpu_msix_table based on the highest CPU
+online at probe time, but _base_get_msix_index() indexes it with
+raw_smp_processor_id() without a bounds check. Once a CPU with a higher id
+comes online, I/O submitted from it causes an out-of-bounds read of the
+table. The value read is sent to the firmware as the reply queue
+index. When it is not a valid queue, the IOC faults and I/O fails.
 
-ext4_xattr_ibody_set() passes the space to ext4_xattr_set_entry() whether
-or not EXT4_STATE_XATTR is set.  ext4_xattr_set_entry() walks the entries
-there to find min_offs, the lowest value offset.  That offset decides
-whether the new value fits and where the value is copied:
+On a SAS3224 (FW 16.00.01.00) running v7.4-rc3 with KASAN, booted with
+maxcpus=1 and CPUs 1-95 onlined later, read-only fio pinned to each CPU in
+turn triggers, on CPU 1:
 
-	free = min_offs - ((void *)last - s->base) - sizeof(__u32);
-	...
-	void *val = s->base + min_offs - new_size;
+  BUG: KASAN: slab-out-of-bounds in _base_get_msix_index+0x1de/0x230 [mpt3sas]
+  Read of size 1 at addr ffff88812fdf51c1 by task kworker/1:1H/1528
 
-A crafted image can leave non-zero bytes in that space without the magic
-where ext4 looks for it, for example by shrinking i_extra_isize.  Those
-bytes are parsed as entries, and an entry that claims an in-inode value at
-offset 0 sets min_offs to 0.  Because free is a size_t, the subtraction
-then wraps around to a huge value, and the free space check passes although
-the value does not fit.  The value is copied new_size bytes before the
-start of the space, over the inode's own fields and, for a large value, the
-memory in front of the inode.
+and, on CPU 16:
 
-On a kernel without KASAN, the copy corrupts memory: it overwrites the
-inode's own fields and, for a large value, also the memory in front of the
-inode.  The bytes and their length are decided by the setxattr() caller.
-Nothing is freed and reused here, so the use-after-free in the report only
-reflects where the write happened to land.
+  mpt3sas_cm0: fault_state(0x1500)!
+  mpt3sas_cm0: sending diag reset !!
+  I/O error, dev sda, sector 3873068048 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+  mpt3sas_cm0: removing unresponding devices: start
+  sd 0:0:0:0: [sda] Synchronizing SCSI cache
 
-Triggering this issue requires mounting a crafted image, which needs
-CAP_SYS_ADMIN or automounting of removable media; after that, any
-setxattr() on the file reaches this path.  The issue was found by fuzzing
-and has not been seen in production; a reproducer is available in the
-linked report.
+Allocate the table based on nr_cpu_ids instead, and map every CPU in each
+reply queue's affinity mask, including offline ones. Managed IRQ affinity
+already spreads the vectors over all possible CPUs, so a CPU onlined later
+uses the queue whose affinity mask contains it.
 
-When EXT4_STATE_XATTR is not set, zero the first 32 bits of the space in
-ext4_xattr_ibody_set() before calling ext4_xattr_set_entry().  These are
-the bits IS_LAST_ENTRY() reads, so the space is treated as empty and the
-walk stops before reading any stale entry.
+The online-mask restriction and the bounds check added by commit
+4a8842de8db4 ("scsi: mpt3sas: fix an out of bound write") are no longer
+needed, since the table now has an entry for every possible CPU.
 
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Closes: https://lore.kernel.org/lkml/CANypQFZzxTAH=4QRRDoqH6VAw1daAq88NDWiQKoM7QTOnP40sg@mail.gmail.com/
+When smp_affinity_enable=0 or a reply queue has no affinity mask, the
+fallback path still sets only the entries of the CPUs online at probe
+time. A CPU onlined later then reads 0 from the zeroed table, and queue 0
+is always a valid queue.
+
+With the change, the same fio test runs without errors, also while CPUs
+1-95 are taken offline and back online in a loop. With maxcpus=12 (12 reply
+queues), I/O from each of the 96 CPUs completes on the vector whose
+affinity mask contains that CPU.
+
+Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
 Cc: stable@vger.kernel.org
-Assisted-by: Claude Code:claude-opus-5-5
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261021085635.3633692-1-r772577952@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Louis Sautier <sautier.louis@gmail.com>
+Link: https://patch.msgid.link/20261118201316.326943-1-sautier.louis@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/xattr.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/scsi/mpt3sas/mpt3sas_base.c |   16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
---- a/fs/ext4/xattr.c
-+++ b/fs/ext4/xattr.c
-@@ -2228,6 +2228,14 @@ int ext4_xattr_ibody_set(handle_t *handl
- 		if (IS_ERR(ea_inode))
- 			return PTR_ERR(ea_inode);
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -3254,11 +3254,8 @@ _base_assign_reply_queues(struct MPT3SAS
+ 				goto fall_back;
+ 			}
+ 
+-			for_each_cpu_and(cpu, mask, cpu_online_mask) {
+-				if (cpu >= ioc->cpu_msix_table_sz)
+-					break;
++			for_each_cpu(cpu, mask)
+ 				ioc->cpu_msix_table[cpu] = reply_q->msix_index;
+-			}
+ 		}
+ 		return;
  	}
-+
+@@ -8382,15 +8379,18 @@ int
+ mpt3sas_base_attach(struct MPT3SAS_ADAPTER *ioc)
+ {
+ 	int r, i, rc;
+-	int cpu_id, last_cpu_id = 0;
+ 
+ 	dinitprintk(ioc, ioc_info(ioc, "%s\n", __func__));
+ 
+ 	/* setup cpu_msix_table */
+ 	ioc->cpu_count = num_online_cpus();
+-	for_each_online_cpu(cpu_id)
+-		last_cpu_id = cpu_id;
+-	ioc->cpu_msix_table_sz = last_cpu_id + 1;
 +	/*
-+	 * Make sure xattr space is properly initialized so that
-+	 * IS_LAST_ENTRY() returns true for its first entry
++	 * Allocate an entry for every possible CPU, because
++	 * _base_get_msix_index() indexes the table with
++	 * raw_smp_processor_id(), which can be a CPU brought online after
++	 * the adapter was attached.
 +	 */
-+	if (!ext4_test_inode_state(inode, EXT4_STATE_XATTR))
-+		*(__u32 *)s->first = 0;
-+
- 	error = ext4_xattr_set_entry(i, s, handle, inode, ea_inode,
- 				     false /* is_block */);
- 	if (error) {
++	ioc->cpu_msix_table_sz = nr_cpu_ids;
+ 	ioc->cpu_msix_table = kzalloc(ioc->cpu_msix_table_sz, GFP_KERNEL);
+ 	ioc->reply_queue_count = 1;
+ 	if (!ioc->cpu_msix_table) {
 
 
