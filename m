@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435610;
-	b=4KUO/S44RVv6gWVagRGIbvoiTtW31R/PstSSCtM1NnD9P4/OO92Mn2Ic2lKOiGpkoSv1
-	 BKpfLX7f3VjLyKVbIWbsgwC1ofsnJ04jnsjK2wPQMt5WCCrzI8jcUQCqVJ44Vc0KAFW1d
-	 es4tngPXYCy4n7nuzAUICiaz3P8lspESXhAA+38X6oYMxG9HBZ8q1PGe/es5lMxuFnlzD
-	 9+ObPlb4EtRdemJr6eKIbhr8Ts9VYgxQ5f4jqA2Prz6PeMxleLHjIaRDSAjPoAenk04KY
-	 HhvrlYyxSsM4B4giocFLqgHs7ga9bdjbSs7sg7nLwbCGxJcjAb53a02DdP1ksXQq3JA==
+	t=1797435613;
+	b=QTRgcwqzBHv8EeZoxX/Dpjhy+9RVrQy0fM0tlVBV9hUFsaoLE8HPX6KGFHqkRkUysCO5
+	 lNaoRJXpqB3quRCAlYPmZUyfv/MyjIBC6ORZrQe3Ze/tDKIoKmaRNbpxnKkO84u5+Mzmv
+	 7F0mkUu2qOi53M+bQNWKoUTy58SdOI0L26ZMvzKC8tG4ToYxz0sCr5EdcbdxnNoEiv2XM
+	 Dw2/PGjmWWRCebAvM9f8lJhxW+Q6INZX2f26da11XcyGop9Vh8R0XlG8cAszL9Ko5UF9X
+	 HQTY51P5gIfvKCHfX4Lu2DHu2somqc3CDBTthEfyAHkq/+6yz9XXFu6bmMCo62HG0Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gmJ7hlBIamU9tYhqI85SwOJ7NnQWzgRK7PaqrIjkogQ=;
-	b=HNeE/j6+uszbDni/Nlx0QUf3sk1Gyr1zRAJxGsU45pQhQ0JZjcYbXyL6XyJRJUAkAmNh
-	 LLlZJ8GiHdlKpca9zlVkll6/hLjo2iS3/AQVeWGsHwBc3bePVQZQ4hSoN2kMDBwXPQ5HT
-	 ADd4C+nq34Or+yWb6iysDv9GKEXwfYVgCC+JShSXLu9Hp4g+Rw+g+mjUHJZCbB1GqcrN/
-	 7Ops69yF9UI2nxpoju1TC8TFeYtOwsW9BtxGTAZpRUriJFKajrLtfP+luPw13jFFoXDJs
-	 EFQ1+w3A6yQsoPeULDX1ukBZmA1Mcr8P9yrnHIv/Zy6NknHHLklEI81zO4Ctp4L063A==
+	bh=P4pIExBYnvsS/2URENayy1hkBppafIHiJgtORgQrHW8=;
+	b=k71c17K2PCoSTENnFIc3k0e2UbXQZj9VrSg9lQ6Eho3QjD5fdAurHbIFgrxGlrv0ij5m
+	 YKSx4k09+4AasMCsh0NR9FDRuw2HLBOzhHipB8Ywg4monpXN/Zh0bRTiXya++ZtB5Gz9c
+	 /JeEqeeMk1GsJFZO9kjCm8kP//1QJ/sX8hPpuws03RygpyuBgYHdbjapP/xFxOmkNPW9x
+	 6QFTsJBE/y8Njn+FX1vtfi9HuHSV68beH9F4ruPtpg6MIeYttELFOR/YpNVmnGyZ/hrqf
+	 p+j10CcbwPSlrUAL9338ZdG391pnjGkOJ5XfCffLdmaGA1ZtkEgOJ+FQjMUDcbMlrGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EwG3zz+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTJPHf0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DDC606A31D;
-	Wed, 16 Dec 2026 15:40:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3250E606A31D;
+	Wed, 16 Dec 2026 15:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0EwG3zz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10571F00936;
-	Wed, 16 Dec 2026 15:40:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTJPHf0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8039F1F00936;
+	Wed, 16 Dec 2026 15:40:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435610;
-	bh=gmJ7hlBIamU9tYhqI85SwOJ7NnQWzgRK7PaqrIjkogQ=;
+	s=korg; t=1797435613;
+	bh=P4pIExBYnvsS/2URENayy1hkBppafIHiJgtORgQrHW8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0EwG3zz+AwBZts8rKYcYCyzEQVB4gX4CAvgxYem5Nid4dYBKtwBl7DU2ttW63I9gL
-	 JqFP3jjUF1mb1nERu44lGd3oXEF6Mh3AhZDvOS+30l5UOHOy7THXzgd5gPtcY8hgp3
-	 qo2S2PZGzDSI71mP8QdJYCaaODH9R+e4XDuEIUS8=
+	b=oTJPHf0AILI1c8whoLn16t773/9INdiRUFkQmMkO4GC26rbO4UwUuAo/0sH3lKit6
+	 FKeO99JszuvZAWmrXmFZmXerWjNSd9am3PMAz7d+Fw8as7b3aRkkk55FNfaEZTJElA
+	 2s+B85Mei7Q58sfoicEhnq4UPyw3KiT3NMPYaBBs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Olli Salenius <opsalenius@gmail.com>,
 	Michal Pecio <michal.pecio@gmail.com>,
-	Alex Kononov <alex@albefly.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 7.3 0761/1124] usb: xhci: Demote isoch buffer overrun message to debug level
-Date: Wed, 16 Dec 2026 15:48:22 +0100
-Message-ID: <20261216145401.859326395@linuxfoundation.org>
+Subject: [PATCH 7.3 0762/1124] xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()
+Date: Wed, 16 Dec 2026 15:48:23 +0100
+Message-ID: <20261216145401.883913050@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,51 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Kononov <alex@albefly.com>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-commit dfc1860a283ceb44abe1a2b7b98a3047dad5bc0e upstream.
+commit 3a8ea89f018971d8b595ebf61022871d991a0299 upstream.
 
-An isochronous Buffer Overrun event means the device sent more
-data than the TD could hold.
-This is triggered by the device, not by a driver bug, and the
-error is already reported to the class driver as
--EOVERFLOW in iso_frame_desc[].status.
+xhci_urb_enqueue() checks vdev->rhub_port->link_inactive before queueing
+a URB, but rhub_port is only set in xhci_setup_addressable_virt_dev()
+when the device is enabled or addressed.
 
-Logging it with xhci_warn() can flood the kernel log.
-A USB S/PDIF adapter (262a:9123) whose S/PDIF input loses its
-signal produces this event on nearly every microframe,
-about 7,200 messages per second, keeping systemd-journald
-busy at 100% of a CPU.
+If the virt device is freed and reallocated for an existing usb device,
+the new virt device has no rhub_port until usb core enables or addresses
+the device again. This happens for example when the xHC is reset during
+resume, and xhci_discover_or_reset_device() reallocates the virt device
+during reset-resume.
 
-Use xhci_dbg() like the other device-triggerable completion codes.
+usb core does not send URBs to the device in this window, but a driver
+that keeps submitting I/O across system suspend does. This was reported
+with hid-steelseries-arctis, whose status polling work sends a control
+request during reset-resume after the xHC failed to restore its state:
 
-[mn: remove the "WARN" part of the debug message as well]
+ BUG: kernel NULL pointer dereference, address: 0000000000000020
+ Workqueue: events steelseries_status_timer_work_handler [hid_steelseries_arctis]
+ RIP: 0010:xhci_urb_enqueue+0x1c8/0x350
+ Call Trace:
+  usb_hcd_submit_urb+0x91/0x190
+  usb_start_wait_urb+0x8f/0x1d0
+  usb_control_msg+0xdd/0x150
+  usbhid_raw_request+0x11e/0x140
+  steelseries_arctis_9_request_status+0x63/0xb0 [hid_steelseries_arctis]
 
-Cc: stable@vger.kernel.org
+Refuse to queue URBs to a device that has no root hub port yet. This
+also ensures no TDs are queued for a device without rhub_port, which the
+transfer event and halted endpoint handling code dereference as well.
+
+Reported-by: Olli Salenius <opsalenius@gmail.com>
+Closes: https://lore.kernel.org/all/CACQx0bG4bvt4bHa+WG4u2UGmUc_YMUnhpWovz5+rzp76Jpb9ZA@mail.gmail.com/
 Suggested-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Alex Kononov <alex@albefly.com>
+Fixes: e3d757dc9257 ("xhci: include all root port children in recovery prevention on link error")
+Cc: stable@vger.kernel.org
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-9-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-11-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci-ring.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/usb/host/xhci.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2793,9 +2793,9 @@ static int handle_tx_event(struct xhci_h
- 			  slot_id, ep_index);
- 		break;
- 	case COMP_ISOCH_BUFFER_OVERRUN:
--		xhci_warn(xhci,
--			  "WARN: buffer overrun event for slot %u ep %u on endpoint",
--			  slot_id, ep_index);
-+		xhci_dbg(xhci,
-+			 "buffer overrun event for slot %u ep %u on endpoint",
-+			 slot_id, ep_index);
- 		break;
- 	case COMP_RING_UNDERRUN:
- 		/*
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1631,6 +1631,7 @@ static int xhci_check_ep0_maxpacket(stru
+ static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flags)
+ {
+ 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
++	struct xhci_virt_device *vdev;
+ 	unsigned long flags;
+ 	int ret = 0;
+ 	unsigned int slot_id, ep_index;
+@@ -1683,9 +1684,11 @@ static int xhci_urb_enqueue(struct usb_h
+ 		goto free_priv;
+ 	}
+ 
+-	ep_state = &xhci->devs[slot_id]->eps[ep_index].ep_state;
++	vdev = xhci->devs[slot_id];
++	ep_state = &vdev->eps[ep_index].ep_state;
+ 
+-	if (xhci->devs[slot_id]->rhub_port->link_inactive ||
++	/* rhub_port is only set once the device is enabled or addressed */
++	if (!vdev->rhub_port || vdev->rhub_port->link_inactive ||
+ 	    *ep_state & EP_DROP_PENDING) {
+ 		xhci_dbg(xhci, "Can't queue urb, port disconnect or link inactive\n");
+ 		ret = -ENODEV;
 
 
