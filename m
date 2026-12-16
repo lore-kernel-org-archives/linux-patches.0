@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442160;
-	b=YKGDg0rvLanc0Yr0QQy5ogW8q/oOH7J4HugryOplxRV4kwzi+Hrx7dnt5rW1srQ7pNn5
-	 jyWlPHENn7+JZ75RSr3WMVI26jT4CEnAy3KrpU6tuSAcReenRvDNrhy15GBU2zC6Ph8T7
-	 PUxTHQQNlyJ5kOzTmZDVAbRKhuW6VbsIaexmbv91bNIOEm0JUF0TWbSCFeBoSMh36WgEq
-	 t8vQZdIea0JKBvBgUFWjTYM5ArvIiSZodo8E7zLj58bu6XXjTGFBZrr6w+KhvLHBVhtp5
-	 clocw7dwJA09MHuzGcSQ+fVjmGyNZVw8PvVxhVnRNGQaUwPMZ2kQOAEMtkW7gf33byQ==
+	t=1797442163;
+	b=dctg5j14P+SmPC0fSs0mzhAhWDMJ2amGSHzMHKs8BC+EtMDT17yLITkYhvNwgKathUX7
+	 WBCKSnc8Er1IcSyvRFuU/8ff4PF3pdWMWXX++NcLGZcdoLFkewIO7sA76cLtGPTaBDd9X
+	 EH00x1772vggc3xxBQy8luChpym0NWyc/JjQ6C5lmJgWCC5il8J9CaRdkoxJLoNOi1Ho2
+	 BbE3aJ69bAoCiQcSbaKI4O1aLKJ9YUsBIjRaMHMf120uOcSzeXFXUagzPeYV38cytd94u
+	 T6iJCAgTfklqMHHto2rM2emT7B1n4bzCl2hrw59AoFuzmKkonjkLhDWDw5j0Bp/kzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442163;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I4SOd99jzaxpxkYY5MqS9s0WBwoJLZWffoFr0A1fgFw=;
-	b=RmMp0xS4vjwLfEvn3K61LeyJg64Bq0Mw01Q+Y6wjpFvujptDF0mWdt3mxRm7I09JRD0n
-	 mB0BJXl07vXtE3P+uDt8cN9sZOojDjSfQRGq+Sjz7XlNmPG2HOT03sjRfYHYg7AXu8ee9
-	 ei6bavXOXGBU/Dt6CW117AiVj5JQ6+TafEFXVt4bmAFNF715oRIK2mokCa/TWKglQDq3/
-	 39LSeHQ9B2gMmr/ZR7TdPqI3IMg2tjHzBBlnw2iM1MIEDwEmqfAkOvU3Tn4Hc+BVedASW
-	 H2homc5uL3LHXtyPj8CrY6iNK+0NbhhbGxN9aqAALEWO+38LI76ahXuWTFbfiuiJr9w==
+	bh=v+BZ2mmIjH/lO0F02hrW7igSmuCTNw5jY5ofrSdJFHw=;
+	b=ADjxAgBu8YWaW0nuoOAQkdc95kk1GNioDxBUIGzihJg+SpRW8BbpyikAMBykVMOVhcLr
+	 THVcLyx9gSt5Cu5f+L4wInV6zbdM4cj5RzEXLp/5AkY0NfM9610eGpveiT7huvAt9xP7M
+	 HK9Wa+ZA9swqpwYg4XZAHtaKcq8RyB9LCR/RGd69inXVQ2+Hjw2WdTjtF2o4zbhLusDdZ
+	 xyPjuwx7DAkzQAhVLcpc8gCpaQ1Q5uFOVegtXaZJHfh7o8EuY8XaiU/dlBMl7+GLPwX1v
+	 D49/7WSsR40ujxapfBd4sqA4Nmlim2L/M7ac67K1hdr/Rxg4vftrhMXOoAvZmYHYD3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dNe8qoJO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=df0Z7u4C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB35606A31D;
-	Wed, 16 Dec 2026 17:29:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B8C606A31D;
+	Wed, 16 Dec 2026 17:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dNe8qoJO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE281F00936;
-	Wed, 16 Dec 2026 17:29:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=df0Z7u4C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77B2C1F00936;
+	Wed, 16 Dec 2026 17:29:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442160;
-	bh=I4SOd99jzaxpxkYY5MqS9s0WBwoJLZWffoFr0A1fgFw=;
+	s=korg; t=1797442163;
+	bh=v+BZ2mmIjH/lO0F02hrW7igSmuCTNw5jY5ofrSdJFHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dNe8qoJOB+AgZPngR+xQ/8BlHtVihMubL5MlZC216vNZ7KJHw/884NIJ+r6LBTfPX
-	 K2BKljNcP5n8J7QVUFucvCU1H6FVU2UIEEvQDL4Br1u8EvyvoxeMkQNDLV7/DVinIi
-	 CmdilKcp6L1z0tCOZcrcsEAybc7OColGq4FARa1U=
+	b=df0Z7u4CBZuyRFsYxbwTAwvU28L58idf7bGJpHGz6i2U8RQa+LCdFGhZ5MxxO18/s
+	 wCtzMGYb1yE8Iz4/5POeG3v6qNtarpdNn8YJG2xfgfdICX87PgBuguUfyafUJSJt7z
+	 uSQ4xi8hf0HRJK2J9zseliSUsg4bgKa2xViUDdMg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Guixin Liu <kanie@linux.alibaba.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.12 683/747] nvme: bound the reservation report retry loop
-Date: Wed, 16 Dec 2026 15:52:33 +0100
-Message-ID: <20261216145323.751205860@linuxfoundation.org>
+Subject: [PATCH 6.12 684/747] nvme: guard nvme_strlen() against all-space strings
+Date: Wed, 16 Dec 2026 15:52:34 +0100
+Message-ID: <20261216145323.776368547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,60 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit e02b31c13e4e19e41daee4920f427b3800b7f28d upstream.
+commit 5819086dff9a5662425f45997fc95ca0e62379be upstream.
 
-nvme_pr_read_reservation() first reads the reservation status header to
-learn the number of registrants, allocates a buffer of that size, and
-then reads the full status.  If the registrant count changed in between,
-it frees the buffer and jumps back to get_num_regs.  There is no limit on
-the number of retries:
+nvme_strlen() strips the space padding from Identify Controller string
+fields without checking the remaining length. A device returning an
+all-space Model Number or Firmware Revision, which the NVMe spec's
+space padding rules allow, drives the index below zero and reads memory
+before the start of the buffer; with an all-space serial number in
+front of the model the walk keeps going into the preceding fields. The
+negative length then reaches dev_err() as a %.*s precision, which the
+kernel clamps to zero, so the field also prints empty.
 
-	if (num_regs != get_unaligned_le16(&rse->regctl)) {
-		kfree(rse);
-		goto get_num_regs;
-	}
+Stop the loop at the start of the string, like wwid_show() already
+does.
 
-The count comes from the controller and a target that keeps flipping it
-(possible for a malicious NVMe-oF target) makes the ioctl loop forever.
-Each iteration issues two Reservation Report commands and allocates up
-to struct_size(..., 65535) bytes, and the calling process ends up in an
-uninterruptible loop that cannot be killed.  Daemons that issue this
-ioctl, such as cluster lock managers, get stuck with it.
-
-Allow the retry only a few times and report -EAGAIN when the controller
-still does not provide a consistent report.
-
-Fixes: 28c97ba38ff9 ("nvme: Add pr_ops read_reservation support")
+Fixes: 2f0dad1719cbb ("nvme: add bug report info for global duplicate id")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/pr.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/nvme/host/nvme.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/nvme/host/pr.c
-+++ b/drivers/nvme/host/pr.c
-@@ -279,7 +279,7 @@ static int nvme_pr_read_reservation(stru
- 		struct pr_held_reservation *resv)
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -630,7 +630,7 @@ static inline struct request *nvme_cid_t
+  */
+ static inline int nvme_strlen(char *s, int len)
  {
- 	struct nvme_reservation_status_ext tmp_rse, *rse;
--	int ret, i, num_regs;
-+	int ret, i, num_regs, retries = 0;
- 	u32 rse_len;
- 	bool eds;
- 
-@@ -309,6 +309,8 @@ get_num_regs:
- 
- 	if (num_regs != get_unaligned_le16(&rse->regctl)) {
- 		kfree(rse);
-+		if (++retries >= 3)
-+			return -EAGAIN;
- 		goto get_num_regs;
- 	}
- 
+-	while (s[len - 1] == ' ')
++	while (len > 0 && s[len - 1] == ' ')
+ 		len--;
+ 	return len;
+ }
 
 
