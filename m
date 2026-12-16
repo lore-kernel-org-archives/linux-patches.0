@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441056;
-	b=s2lDkbObnfPV1IPCypfZefsqwVZwUn3mOnHQe6AGgdr3Ws07BSMYkAyXZ/jFNukkMCrZ
-	 HyZorG9es0ZsoQnNICpR56h1KpOAO+jUzCb4xtQcECZ2fVFqDnnEVobscj98duCrznBan
-	 q/t18GxBPC/otMmpvnwL7RiaTfoDb6YJC+KE+aZ5nmRpT85eJ4sxYnoja1PzdolP/4aSf
-	 /XoNZBqDe2r4bJ6eVfREd5+zDs8W3pUq+FaCIazlBpZG7CS9Lsy0fP56ylIUWCecwv1b0
-	 t7SaJlhQoA41xRbHbuacH/L1pclTPniTzfEOHogrAQaDlmJkRzGYUgICuR7KkCneS6Q==
+	t=1797441059;
+	b=cOrUHDvRQEr0MK9UVYhkH6mg8T4vFBNGg/IZc2eAYAkc2bJa+Q0KFwb1lrXdDAB7CXZ/
+	 JTmCGQoSE35v97q/v7jxSVDY1vqghppDyNPIYyHBinVoTofGoLbJquzOImCBgHcjjne3t
+	 gDmbakiR1r29/YQpfKR97fsXdDNsCLubFikfDC/CrzNo+uhlCt/77Z7BhC3G1C+Npsu9C
+	 1KYY3yS90h+gTd1iwjaKhpQZPxyg5YzKO4yEo5xxd4c61iAyQ++aO48QWL8gL5BLUQk6H
+	 B4781ONUU+qbgU3PTlQS+bC7gPXaxnrI6MAbJ6M8idiWuH9JudGYM7c9yBQoBTZTV+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f+lTzdKEHLc6/8bxgg70b/nideRVzzkoR7Qeb0nm2JY=;
-	b=zAXfWci+IxS3k4ry+BoKBi9UzIE1rLm5khdqkbWQwiLG6thOvlg50DMu8Qk5uHQBsSnK
-	 g6KLULYyA4mYK1B8K04QfqHbpN9I5U8twZBx1mQ3Xe52PKVzQwFPiJp1fM95JVVUxJvT1
-	 seZH5WVPtEboTdIRMC5CvD7NNB7szW+Snu40B+g0Ky5C1nSvXXxw45BqyFSZ0nT9SPrKM
-	 FDyYoXZnQ4+wguAPRXFMIXhJMytOIYOTYY6evE+fjQzEdsa4tIilPCXsQTQGr6Jp4MUn6
-	 VZHXj5pq5la1NnA//dsdSZXJZiF1Ylx6FYsh5a6uB67JKEdTh7+EUwnHEAN8oHR2GHw==
+	bh=kFPtHSjVQAdUgsbWPRBLaHddwsQl1EOFXQ2Z9pvKd9w=;
+	b=Lw3eReG1Y0y8OG3ZUroCUqjQyNvISLv/X19uFbC/HN3KcO8hgxegK1Q64Z8kPf63WKxO
+	 +tw8OealyLzyZDxAaMU43wy3ewD3+VOAXLwU4VIqkOcoZgpPmHRSzvp6Z2FqA2gpTMua+
+	 vVuYJBjqa6CkeV5q3n3lGtkzzZUHekXJEya55u78UrgF4pvVv0UsXmn3aOxv5AtlEWZbv
+	 8Ag/Nnu2Ntc35zrTyVOclUbvJd1mTL7Tggq3HYoz78PMsBQoj/sbEdH1CxnRbV4uXHUUK
+	 v64h/fiLQwj4etHxgQPYjNa1Mam8kDiJkboodkwAHeRVYyci+wbdmPymudsCt/LnVOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zz29F3Q0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tnOrCniK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3669606A689;
-	Wed, 16 Dec 2026 17:10:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7F8606A31D;
+	Wed, 16 Dec 2026 17:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zz29F3Q0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2478D1F0156B;
-	Wed, 16 Dec 2026 17:10:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tnOrCniK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 065631F00936;
+	Wed, 16 Dec 2026 17:10:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441056;
-	bh=f+lTzdKEHLc6/8bxgg70b/nideRVzzkoR7Qeb0nm2JY=;
+	s=korg; t=1797441059;
+	bh=kFPtHSjVQAdUgsbWPRBLaHddwsQl1EOFXQ2Z9pvKd9w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zz29F3Q04q/wddcv0qALwPHCz909moFeVmUQl8tZOzULS3iOp9OYbqtt6ct3rn2Wf
-	 KsVC75vpvv1r4B+l9j/7GqyJYRD1SFSppVRW3grqU+pi5ZAXpm1XDLEMXDMeCbcjeI
-	 SJ2MVJLBBEi7TjN0gNdqkFMJWid9QiX/fciw8r/s=
+	b=tnOrCniKWIY0RcSIEE9ZtgrTAJsEZ0ptzilTuf/KadO949j6nIR15WcSQO7HBiB3/
+	 OY8NV+8ylQdDyb/XXfy5wZcCIwxF42c+QEfBnH2Z6L+G/R8ZcZ2Yi7CpFJgCe1HqVQ
+	 DPysxh9PZpgqpteIgiOVEgTWOww/msean4qxEDBI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hex Lindqvist <hex@freenixos.com>,
+	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
+	Jeremy Dean Clifton <deaner92@yahoo.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 288/747] Bluetooth: btintel: Dont log unsupported debug features as an error
-Date: Wed, 16 Dec 2026 15:45:58 +0100
-Message-ID: <20261216145313.700419414@linuxfoundation.org>
+Subject: [PATCH 6.12 289/747] Bluetooth: hci_sync: Disable connection works before draining
+Date: Wed, 16 Dec 2026 15:45:59 +0100
+Message-ID: <20261216145313.728943940@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,76 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hex Lindqvist <hex@freenixos.com>
+From: Jeremy Dean Clifton <deaner92@yahoo.com>
 
-[ Upstream commit b05fb50e255a3214683ee3f6a9433ea442c0ce04 ]
+[ Upstream commit 1ea7a0946b9ea0a962640fc314bdef268e7c2791 ]
 
-Since commit af395330abed ("Bluetooth: btintel: Add Intel devcoredump
-support"), setup sends Read Supported Features (0xfca6) to decide
-whether to register devcoredump. Older controllers such as the 8260
-and 8265 reject it with Command Disallowed, so every probe logs:
+A connection delayed work whose timer was armed before
+hci_dev_close_sync() can expire while drain_workqueue() runs.
+delayed_work_timer_fn() then queues it on the draining workqueue and
+triggers the "cannot queue ... on wq" warning. hci_conn_drop() can also
+queue disc_work from another context during the drain.
 
-  Bluetooth: hci0: Reading supported features failed (-16)
-  Bluetooth: hci0: Error reading debug features
+Disable the per-connection delayed works under hdev->lock before
+draining. A disabled work is cancelled and any later attempt to queue
+it fails, so neither the timers nor hci_conn_drop() can queue it. The
+connections are deleted by hci_conn_hash_flush() below, so nothing
+needs to re-enable the works.
 
-This is harmless: it happens after the firmware is loaded and only
-means devcoredump is not registered.
-
-Log the failure at debug level there, and keep the error in
-btintel_set_quality_report(), where the user asked for the feature.
-
-Tested on an 8265 (8087:0a2b): the messages are gone and Bluetooth
-works as before.
-
-AI was used to help write and test this patch.
-
-Fixes: af395330abed ("Bluetooth: btintel: Add Intel devcoredump support")
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=219387
-Signed-off-by: Hex Lindqvist <hex@freenixos.com>
+Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
+Reported-by: syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5897b3c764f5989ea942
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/btintel.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ net/bluetooth/hci_sync.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index 7cbc9aaf85ce5..89546cc262bc3 100644
---- a/drivers/bluetooth/btintel.c
-+++ b/drivers/bluetooth/btintel.c
-@@ -1382,11 +1382,8 @@ static int btintel_read_debug_features(struct hci_dev *hdev,
- 	 */
- 	skb = __hci_cmd_sync(hdev, 0xfca6, sizeof(page_no), &page_no,
- 			     HCI_INIT_TIMEOUT);
--	if (IS_ERR(skb)) {
--		bt_dev_err(hdev, "Reading supported features failed (%ld)",
--			   PTR_ERR(skb));
-+	if (IS_ERR(skb))
- 		return PTR_ERR(skb);
--	}
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 29e9cf0be979c..35c2a945356aa 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5805,6 +5805,7 @@ static int hci_dev_shutdown(struct hci_dev *hdev)
  
- 	if (skb->len != (sizeof(features->page1) + 3)) {
- 		bt_dev_err(hdev, "Supported features event size mismatch");
-@@ -1503,8 +1500,10 @@ int btintel_set_quality_report(struct hci_dev *hdev, bool enable)
- 	 * supported, need to load the additional DDC config to enable.
- 	 */
- 	err = btintel_read_debug_features(hdev, &features);
--	if (err)
-+	if (err) {
-+		bt_dev_err(hdev, "Reading supported features failed (%d)", err);
- 		return err;
-+	}
+ int hci_dev_close_sync(struct hci_dev *hdev)
+ {
++	struct hci_conn *conn;
+ 	bool auto_off;
+ 	int err = 0;
  
- 	/* Set or reset the debug features. */
- 	if (enable)
-@@ -1555,7 +1554,7 @@ static int btintel_register_devcoredump_support(struct hci_dev *hdev)
- 
- 	err = btintel_read_debug_features(hdev, &features);
- 	if (err) {
--		bt_dev_info(hdev, "Error reading debug features");
-+		bt_dev_dbg(hdev, "Reading supported features failed (%d)", err);
- 		return err;
+@@ -5874,6 +5875,22 @@ int hci_dev_close_sync(struct hci_dev *hdev)
+ 		hci_dev_unlock(hdev);
  	}
  
++	/* A delayed work whose timer was armed before close would queue
++	 * itself while the workqueue is draining. Disable the connection
++	 * works so that hci_conn_drop() and the timers can no longer queue
++	 * them. The connections are deleted below, so nothing re-enables
++	 * them. HCI_UP is clear, so no new connection can be added after
++	 * this walk.
++	 */
++	hci_dev_lock(hdev);
++	list_for_each_entry(conn, &hdev->conn_hash.list, list) {
++		disable_delayed_work(&conn->disc_work);
++		disable_delayed_work(&conn->auto_accept_work);
++		disable_delayed_work(&conn->idle_work);
++		disable_delayed_work(&conn->le_conn_timeout);
++	}
++	hci_dev_unlock(hdev);
++
+ 	/* Avoid potential lockdep warnings from the *_flush() calls by
+ 	 * ensuring the workqueue is empty up front.
+ 	 */
 -- 
 2.53.0
 
