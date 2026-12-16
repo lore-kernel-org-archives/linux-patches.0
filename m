@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435687;
-	b=HOqc/vJ4OsHwmdjXeenwwYO0BbuIHjnOCzWCzoChNuRjqfIh/swMrQizdWfdr4VnJjN6
-	 7rw0pdPTvJdCVyrkWaaAJnEUgZtMgrN2wpTmqChCnzsUwzIqhXOWYLguYa1JPeHpgvE4Q
-	 ll82GA8J9MtX7JuMN5O5gLpVbSfhBuse4DSBRZyHxKA8cl5DvnGhHN13HdfFKSKqTm45b
-	 b59vEHD+bE1hz0GFereFqOGjwrU65DqY/Eb+mLZxzGabol34XeUFT532TuJBy4rvK113q
-	 v+XYabfzRy1Q7eRbB97ppT0ClK6yDcc8iyqcGvYOFT5ZfqQlInv/lr4Ay08ytX0e4iA==
+	t=1797435689;
+	b=jat9ssEi9tpL6W4rmHvzBIvaU5k8QYvC2PECzMbQLu+KpRhVirkmCERbzmdJ2Iost4Ev
+	 Rl4ia6irxHvIA6wzcHR+3OvwqGS64YEbqgbsiVc9MzIcN+et8zFJ1SXoCMGX+PCojHxm1
+	 /EaCOi2pdYTDvCjZcaAkkwA1GFzwAOPbz76UHxSTxMh/t3KSG1RM6q19TUo58ghecPJjA
+	 rq4WG3eS2g66GsXMT59vOMLAr9u7P/dNcywYL8WLjAEDX/ePCWNdJ+t2FJIt+WQJFSA3B
+	 JxoAF4G2gXh7ZXvw2uJv+voxAxjsCIOGTyb4FSt1sREoOtOGYRVjTLfUNM5LCsmSGNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aW2jahtkWWCoMAulSG7bZT7JWrwcPdZMRCdAnXo/dE8=;
-	b=006EqeupM5yrtTnOctwVN2YKZZ07/XbsooBv1EfyFd0Sp3h/bnqhuheYQ2wrvohp/uMi
-	 UxLPEHOpr3yHUGp79xK4KVSCU4v2XagwfBt46ESTXZJiYpHE/ZlwOcJQcRTnWpHMHKLlf
-	 ATQFCW18aiXLS4eLfUL/HaCsTKbTnInSc07ggh2wdC6V7G0vc0QGA94Pht1l9K4VcUrKD
-	 1PggJO4FJQs0C1yaLg3xZv3+ev9SFsQ/m6CIw2FVFy1Mt2gw5N5oUpVfxKgihHhUJwXNE
-	 NApvssZI7ZqPlok7+SgT1K70uuQJlSKInljtif3MhTGxmqxukEdNnm1BdpdNgV9FFFw==
+	bh=EB7/A186Bmdme5vUYHM7qpyPyjTJDd2SgjC21MnJq2E=;
+	b=2BS0A8zot5oYRoOZA2eTY3uK3vqGkSu3KEbtVdOoYfqKO40EqoA7SsJeMwPJnv2yN7ar
+	 A97qW91ORWxEuKbbBjwy6I1U5vgbxJn/UqohqASPG2h3t4Em5I0uutGT6vtCmVrIGhNCQ
+	 CFYzNlBM087fRYzqApVwIReb5kEBmnb7a4LUPUy+5TsVobxOyzmJl+tB4+4DeOGddohz1
+	 ZI3SGAc3JwapcJ099ToKWjNbKMHLXWv6/nRRBF6l95a7TYPzLTgrju9A3tPuH+NIM1Wri
+	 rj+ckl070soh4RV8O4z+jwYRoKPzctmlyCjZdgMs5tonNJaSg849c4tqNJOW2+kW4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=co9DdMfR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+p92Mdm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11528606A31D;
-	Wed, 16 Dec 2026 15:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AE3606A31D;
+	Wed, 16 Dec 2026 15:41:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=co9DdMfR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 657071F00936;
-	Wed, 16 Dec 2026 15:41:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+p92Mdm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298871F00936;
+	Wed, 16 Dec 2026 15:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435686;
-	bh=aW2jahtkWWCoMAulSG7bZT7JWrwcPdZMRCdAnXo/dE8=;
+	s=korg; t=1797435689;
+	bh=EB7/A186Bmdme5vUYHM7qpyPyjTJDd2SgjC21MnJq2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=co9DdMfROHD8ZJPmS8mHPxVqz1fLvN6CTLh7IidH7cAU5e1PMrRI6zT5pthtabgl5
-	 aa9Wcc6gajsMsRY1uoW2yrWGd0jCUJoV8ZXZO5gH61GjvR41vJkmrLMMUH3dZS8dBr
-	 29+KBcufjsldrwNPMAXYKszGMxN0R9YrOz+QMOFw=
+	b=A+p92MdmAbhRHd/7vcEM71MEaNm3ObccPB5/wvqgkxiTBOyujmGWSeC19aPMvev9K
+	 e1Ga5oODaWiuBiwIpsLn4kBFGkgoK3BCKvCCHnBnypj+g6mWUyGNOERJSMsCMVlSEw
+	 oPzWHMKQIsfERUJG65iS+XCIH6yb0YXx9ValPELU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0789/1124] cpuidle: psci: Skip SET_SUSPEND_MODE when OSI is unsupported
-Date: Wed, 16 Dec 2026 15:48:50 +0100
-Message-ID: <20261216145402.583436679@linuxfoundation.org>
+	Ard Biesheuvel <ardb@kernel.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 7.3 0790/1124] crypto: aes - Flush dcache in CBC-CTS and XTS linear fast paths
+Date: Wed, 16 Dec 2026 15:48:51 +0100
+Message-ID: <20261216145402.608601000@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,47 +68,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Patrick Delaunay <patrick.delaunay@foss.st.com>
+From: Eric Biggers <ebiggers@kernel.org>
 
-commit 6cb66a7c4897f5011b954c7ed15ffa43c9a49bf9 upstream.
+commit 92006eac8202bad8a1df6f6c81a3fe504e069cc9 upstream.
 
-The PSCI cpuidle domain probe calls psci_set_osi_mode(use_osi) after
-creating the power domains. When OSI is unsupported, this still calls
-SET_SUSPEND_MODE to select platform-coordinated mode. Firmware that
-does not implement this optional function may return NOT_SUPPORTED,
-causing the probe to fail with -EOPNOTSUPP.
+The linear fast paths in crypto_aes_cbc_cts_{en,de}crypt() and
+crypto_aes_xts_{en,de}crypt() write directly to sg_virt(req->dst)
+without going through scatterwalk_done_dst(), so they fail to flush the
+dcache on architectures where ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE is true.
 
-When OSI is unsupported, the PSCI specification allows the OS to assume
-platform-coordinated mode. Skip the call in that case, and request OSI
-mode only when psci_has_osi_support() is true.
+Add a small __always_inline helper sg_flush_dcache() and call it from
+those fast paths.  When !ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE, the helper
+compiles out completely.
 
-Fixes: 12acb348fa45 ("cpuidle: psci: Move enabling OSI mode after power domains creation")
+Fixes: 20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
 Cc: stable@vger.kernel.org
-Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
+Tested-by: Antonio Quartulli <antonio@mandelbit.com>
+Link: https://patch.msgid.link/20261129200245.146503-2-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/cpuidle/cpuidle-psci-domain.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ crypto/aes.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
---- a/drivers/cpuidle/cpuidle-psci-domain.c
-+++ b/drivers/cpuidle/cpuidle-psci-domain.c
-@@ -160,10 +160,12 @@ static int psci_cpuidle_domain_probe(str
- 	if (ret)
- 		goto remove_pd;
+diff --git a/crypto/aes.c b/crypto/aes.c
+index 9508a975d8ea..367bd4f58118 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -240,6 +240,19 @@ skcipher_request_is_linear_lowmem(const struct skcipher_request *req)
+ 	       req->src->length >= req->cryptlen;
+ }
  
--	/* let's try to enable OSI. */
--	ret = psci_set_osi_mode(use_osi);
--	if (ret)
--		goto remove_pd;
-+	if (use_osi) {
-+		/* let's try to enable OSI. */
-+		ret = psci_set_osi_mode(true);
-+		if (ret)
-+			goto remove_pd;
-+	}
- 
- 	pr_info("Initialized CPU PM domain topology using %s mode\n",
- 		use_osi ? "OSI" : "PC");
++/*
++ * Flush the dcache for a linear region [off, off + len) within a single
++ * scatterlist element @sg.  This must be called after writing directly to
++ * sg_virt(sg) without going through scatterwalk_done_dst().
++ */
++static __always_inline void sg_flush_dcache(struct scatterlist *sg,
++					    unsigned int off, unsigned int len)
++{
++	if (ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE)
++		__scatterwalk_flush_dcache_pages(sg_page(sg), sg->offset + off,
++						 len);
++}
++
+ /*
+  * Call crypt_func() (a function that operates on simple virtual addresses) zero
+  * or more times to en/decrypt 'cryptlen' bytes of data from the source
+@@ -462,6 +475,7 @@ crypto_aes_cbc_cts_encrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_cbc_cts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				    req->cryptlen, req->iv, key);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_cbc_cts_crypt_nonlinear(req, /* enc= */ true);
+@@ -479,6 +493,7 @@ crypto_aes_cbc_cts_decrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_cbc_cts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				    req->cryptlen, req->iv, key);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_cbc_cts_crypt_nonlinear(req, /* enc= */ false);
+@@ -584,6 +599,7 @@ static __maybe_unused int crypto_aes_xts_encrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_xts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				req->cryptlen, req->iv, key, /* cont= */ false);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_xts_crypt_nonlinear(req, /* enc= */ true);
+@@ -600,6 +616,7 @@ static __maybe_unused int crypto_aes_xts_decrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_xts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				req->cryptlen, req->iv, key, /* cont= */ false);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_xts_crypt_nonlinear(req, /* enc= */ false);
+-- 
+2.56.1
+
 
 
