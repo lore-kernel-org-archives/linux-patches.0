@@ -1,51 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436373;
-	b=QSwkvB0DgzZBwnKjfP4nzfi3pNBD3LmX3zpYQX/OQbq0m1fWJsfd4gW1fUgCxLUyNfUG
-	 9YY4y0vcfxaypWXapYS1UVUrT29OBCmygTKLeazmAomoTO9K3DSHvwOIotmrOf7yzsYB2
-	 wGN3uLw38CE/6loshf0Sv8sirJsQ20xn4DnJoQWWVcinu1UsVcEVbt9YsQxGPS6c9toY1
-	 Qb6SD6DjIpLIVJID/Fo2ZJYnC7EASlvv8aWmvd5T0b61FJS1wNCt0DBLxOTy4OepWg7m6
-	 9MdK8xasTRiMlSytJiYUSNRuxCGiTh70w3D98y9AKbm28wmZQyDb8tr5ffLkRJ7Me4w==
+	t=1797436376;
+	b=FQiogpO7RU/btFhdDADRchGM2bLg4qmTIUx7hFJXTjGP57QUf2YuOktgu94Ag0sXvMsY
+	 jMKk/AFVEsf0pywaz33rWNpMmt3H8mACtx33JvhnQ89X/IZxszb3ia+/mulv26xR+Rve+
+	 QCre1dJSnooqoGriVWlZdAj//YULZ7ZHlRU0CyD5tMS6kOI2z0fj2+3UmOLAB5ZXbZwXc
+	 7AorEB+1MVzKbaZJIHNwgtGmGVXHRFTid8egeYxIs8hcQFENrmRaC4ca+SgTFOYACM/GI
+	 BfY27EH7eCnkjdKHp5IXYGa3/ZGK1xCDaKUYSUKRgSKAkJiwiFoaDd0EyYqd1RNXM5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
-	b=dL8hTjgnYyV8gOkB9WR4z4ANQIPHfbv4zcV8IaPZdoIc4gf5NhagFATo968RakHboFx8
-	 K0CnrpFofqeXnHQsK/56HiBcio6KbkW8RPHWrqpRoyCEXzwuxcX5oCtHmVXfnwMSb5K8a
-	 7MT0R7MHa/Q4Y/t2AvwIVxs72dWestUKPHSnjA+tpmyasD0PeU23T4ANpBcT/E/NxpUdM
-	 BX9fWZea6leHBwCC8ZfP1+TGWkIVT9ZRK8VFOyqG7wv/UJlNQOxrPB5O07XCmiaj77MVV
-	 CSSoe8O6cfxeDt4WZRQ3maTraSjt57mMF57t7NmTQRi5wsAtH5GvzE2NLC3yyDnkk5Q==
+	bh=J453ci9tTCf6upJtIsUPqtkNwrZC309NVlAATu8Zjg8=;
+	b=dmexZFDiJTWBA7maZyjyVFphcMVdDU2W0oQ3XCYXTVh/Udc5a3jS4RiinNSrGmy09ZsI
+	 O3X8Xaxj33rtgcKAcPnTUxlNiL3KZYnhS4qLQNJmA/qX39bC07rT3ooCSYjCkFn4RJzaL
+	 OK9AYGROVHhSO7/TbbdzF9etQ+s18PoCCqjrJiT7IGvmcEXyqjV/qvEPWTFXAfdqybCsB
+	 jUVDoLAHmKu4YQbu4PSYcIDGMk2xJH4NhMCHk0Q4DcIKPci4q5N8l8bMDRlJunfJducvU
+	 v/g+t+Kt2LqkGQkRvwei6NlgzxL6LXOprMA8Uojy6qZSc9wjx1+9c7OTb03omPvCbHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJvrvdiO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BD0606A320;
-	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B8A606A31D;
+	Wed, 16 Dec 2026 15:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3171A1F01562;
-	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FJvrvdiO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222011F01562;
+	Wed, 16 Dec 2026 15:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436373;
-	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
+	s=korg; t=1797436376;
+	bh=J453ci9tTCf6upJtIsUPqtkNwrZC309NVlAATu8Zjg8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SaWRYFFzVvwmBPJyVzZR8OdMeTKdcuPOTtDwI6phTVJTKmNi9kc2kkvsjm4C9pLvW
-	 JVS86k5zJxDCS7Ftc5t7El5V1m+mBI+idcP1tfhpk/VOt/sJmyFGKkUDY+woao2g6T
-	 P2k5zgFmKRjt+yVIGySs7QYzCsBwHjAPqElKgVsY=
+	b=FJvrvdiOdwX8sjcllERTrqylh5Hq0CFiJYjMGnGsWJJZpSf/quTLNei64ZckWeHDg
+	 SG5EbNVUBSbFGSc+MNLS8p0p7zVPfiU0jyiSYu5n935ub7RUI0NB4pK7Xa7NiV4ci/
+	 iFmpUY3J38tYgDbAA0AhyN8VDivcupAhsmcJXi14=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Bundschuh <mkbund@amazon.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 1034/1124] smb: client: handle zero DataOffset in CIFSSMBRead()
-Date: Wed, 16 Dec 2026 15:52:55 +0100
-Message-ID: <20261216145408.662788110@linuxfoundation.org>
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1035/1124] smb: client: pass server to smbd_get_parameters()
+Date: Wed, 16 Dec 2026 15:52:56 +0100
+Message-ID: <20261216145408.688640443@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,51 +74,123 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Bundschuh <mkbund@amazon.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f upstream.
+commit ce81d702fe7ddd408317e86a2d18ad79de84e3d4 upstream.
 
-commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
-CIFSSMBRead()") rejects any reply whose DataOffset points inside the
-READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
-of 0 for a read at or beyond EOF, which cifs_readv_receive() and
-SMB2_read() both accept by treating the data as starting right after the
-header.
+This is a mechanical change of the prototype of smbd_get_parameters()
+to take a struct TCP_Server_Info *server instead of a
+struct smbd_connection *, deriving server->smbd_conn inside the
+function, with no change in behaviour. A following change uses this to
+access server->smbd_conn under server->srv_lock.
 
-Handle it the same way in CIFSSMBRead() rather than rejecting it, and
-keep the check that DataOffset + DataLength lies within the received
-response.
+smbd_get_connection() is called before the connection is published in
+server->smbd_conn, so it uses
+smbdirect_socket_get_current_parameters() directly.
 
-Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Fixes: b8aef8c8808c ("smb: client: make use of smbdirect_socket_create_kern()/smbdirect_socket_release()")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifssmb.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/smb/client/file.c      |    4 ++--
+ fs/smb/client/smb2ops.c   |    4 ++--
+ fs/smb/client/smbdirect.c |    8 +++++---
+ fs/smb/client/smbdirect.h |    2 +-
+ 4 files changed, 10 insertions(+), 8 deletions(-)
 
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -1737,6 +1737,9 @@ CIFSSMBRead(const unsigned int xid, stru
- 		data_length += le16_to_cpu(pSMBr->DataLength);
- 		*nbytes = data_length;
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -306,7 +306,7 @@ out:
+ #ifdef CONFIG_CIFS_SMB_DIRECT
+ 	if (server->smbd_conn) {
+ 		const struct smbdirect_socket_parameters *sp =
+-			smbd_get_parameters(server->smbd_conn);
++			smbd_get_parameters(server);
  
-+		if (data_offset < sizeof(*pSMBr))
-+			data_offset = sizeof(*pSMBr);
+ 		stream->sreq_max_segs = sp->max_frmr_depth;
+ 	}
+@@ -455,7 +455,7 @@ static int cifs_prepare_read(struct netf
+ #ifdef CONFIG_CIFS_SMB_DIRECT
+ 	if (server->smbd_conn) {
+ 		const struct smbdirect_socket_parameters *sp =
+-			smbd_get_parameters(server->smbd_conn);
++			smbd_get_parameters(server);
+ 
+ 		rreq->io_streams[0].sreq_max_segs = sp->max_frmr_depth;
+ 	}
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -517,7 +517,7 @@ smb3_negotiate_wsize(struct cifs_tcon *t
+ #ifdef CONFIG_CIFS_SMB_DIRECT
+ 	if (server->rdma) {
+ 		const struct smbdirect_socket_parameters *sp =
+-			smbd_get_parameters(server->smbd_conn);
++			smbd_get_parameters(server);
+ 
+ 		if (server->sign)
+ 			/*
+@@ -568,7 +568,7 @@ smb3_negotiate_rsize(struct cifs_tcon *t
+ #ifdef CONFIG_CIFS_SMB_DIRECT
+ 	if (server->rdma) {
+ 		const struct smbdirect_socket_parameters *sp =
+-			smbd_get_parameters(server->smbd_conn);
++			smbd_get_parameters(server);
+ 
+ 		if (server->sign)
+ 			/*
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -340,8 +340,10 @@ socket_init_failed:
+ 	return NULL;
+ }
+ 
+-const struct smbdirect_socket_parameters *smbd_get_parameters(struct smbd_connection *conn)
++const struct smbdirect_socket_parameters *smbd_get_parameters(struct TCP_Server_Info *server)
+ {
++	struct smbd_connection *conn = server->smbd_conn;
 +
- 		/*check that DataLength would not go beyond end of SMB */
- 		if ((data_length > CIFSMaxBufSize)
- 				|| (data_length > count)) {
-@@ -1745,8 +1748,7 @@ CIFSSMBRead(const unsigned int xid, stru
- 			rc = smb_EIO2(smb_eio_trace_read_overlarge,
- 				      data_length, count);
- 			*nbytes = 0;
--		} else if (data_offset < sizeof(*pSMBr) ||
--			   (size_t)data_offset + data_length > rsp_iov.iov_len) {
-+		} else if ((size_t)data_offset + data_length > rsp_iov.iov_len) {
- 			/* check that the data lies within the received response */
- 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
- 				 __func__, data_offset, data_length, rsp_iov.iov_len);
+ 	if (unlikely(!conn->socket)) {
+ 		static const struct smbdirect_socket_parameters zero_params;
+ 
+@@ -369,7 +371,7 @@ try_again:
+ 	if (!ret)
+ 		return NULL;
+ 
+-	sp = smbd_get_parameters(ret);
++	sp = smbdirect_socket_get_current_parameters(ret->socket);
+ 
+ 	server->rdma_readwrite_threshold =
+ 		rdma_readwrite_threshold > sp->max_fragmented_send_size ?
+@@ -414,7 +416,7 @@ int smbd_send(struct TCP_Server_Info *se
+ {
+ 	struct smbd_connection *info = server->smbd_conn;
+ 	struct smbdirect_socket *sc = info->socket;
+-	const struct smbdirect_socket_parameters *sp = smbd_get_parameters(info);
++	const struct smbdirect_socket_parameters *sp = smbd_get_parameters(server);
+ 	struct smb_rqst *rqst;
+ 	struct iov_iter iter;
+ 	struct smbdirect_send_batch_storage bstorage;
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -31,7 +31,7 @@ struct smbd_connection {
+ struct smbd_connection *smbd_get_connection(
+ 	struct TCP_Server_Info *server, struct sockaddr *dstaddr);
+ 
+-const struct smbdirect_socket_parameters *smbd_get_parameters(struct smbd_connection *conn);
++const struct smbdirect_socket_parameters *smbd_get_parameters(struct TCP_Server_Info *server);
+ 
+ /* Reconnect SMBDirect session */
+ int smbd_reconnect(struct TCP_Server_Info *server);
 
 
