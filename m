@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440282;
-	b=c3k4wOM28pMMpA0euYUEdhJSHS6FLth5f5hBJdFU3+NCYLsDlSdfuF5xeeRorOycTAF4
-	 GKYoaEzgmXw7ZYWT2pEAUu6BpjLuTDx/u5kSEFHiuJ2xSOwq6XS1STUPk9plGmsseRK5v
-	 D/pIWQAhkAHWXr5/Nu7Z0LrkBejks1lhQ7hmRpi+1v9jbdeFLUBTrZcLsNh8/JWNLGWYx
-	 Jg5OopuxD0Nl+7JQMIfjAA5hG6BthiFwKDMQBWfdoyfbCAi+6sUrHKioCTtCnjZS82qjd
-	 aDQkRyVQW4SGT4igiZUemWW7mluZkifllm5CAHb9ULM2HoQEJAZ93/CT0pLscZVB4qw==
+	t=1797440285;
+	b=eVyA4ACluZvA3aBAoNCgKttq7GpxYh+Roe+/ZuVEC1jCLCv2a0t37/do206/LsyS1Ik8
+	 aJK1It67FjOwzPLyEouyxkm5ZQJYolRABLrRCYiKE0UN5VVcjacf56cbKpuUA6eDhhu9L
+	 nqzShDreKp6rNPE/c9eZlc0sj3bzeum4JDV/W5d4C+4eUrEpVih7SidtQmmtTZaA+2gHj
+	 8cRFFnZ1AfYMr1lg/U6dzhQVYmTQOPOAaqBvYrSIyuqSbiWkWX3uSm0c5WkXpv1ZUm8eV
+	 p1WCX5WhC2WUBT+UaeLFmLyv77irn0x0ude4GJJDMTxu7W+KNoX5OulGwiCo5vQU6cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440285;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tev6NfKC3fhTw2CwmjfWMeYvzEe0heguQ5l7hObRi1Y=;
-	b=cKVkAO/PN0tlxZgoyJbdBZegGsDSx+Dktjs55nDqPmzolG0SfudrR0MFQ+3GIMGKCbnJ
-	 OEbpHlAP7MKO/4kKWDuld9YCLVvX1DzhhF1gYmjc9q+6doTfGpsGn2rXdOyNEGcpNJR0S
-	 EHO4ASgSk4QS5N9+ooh0Q9ocbEbh1FmJ52iMozsK5iGB8Sl5o4YJF4R4X70jiFRpWaFS4
-	 FrMg9wcJxIFBQ6W1FThMyvMMh+U/pRIIWPaKXIA/2BVRujM3SQ/9qrsk7gop4bqQp0zul
-	 +DBlweEnRQtM5UjSZWIxwTYX8jdqcOMgXBoZ7j4GuB2mgM1iTS6guo7juBJNQXabwVA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=l4x4hEiPzylTKPafEjZp0Zu/PAMjjTKmU7ov9lANiHI=;
+	b=O+vYtkdeqJAzFKRJBSya0fjjfdqoGxgYmERd+4w3dSwttBW/ih9U9WpljYqB+xI0iqlE
+	 vMK02pMi2MVIR8sXA8nyCnm2jIixJlMhObecW1+JzRy6o6rMcXxQhxg0dEvrsv9Is3GZa
+	 smCgkJk2S0aCH/gxRRg4Qc+wNPdnYDLi2cqJQP2rdHNA+PUdVZrlZr22zHBNIy9qjtL3c
+	 mCCVPHD3Cty8zJ8aJSHRg/fhHEUZ9lQiBad4EYumHGaYoWKnByZ41QnrvjEg2oX35HWam
+	 EyvZ3U65zbkNNl0G5B0qkH80stQt3LShSZ+oC1C2MfgDrLTd2qO+yWh32HRsvBfhsZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3P9VPVg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0PADa7i+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FEC606A320;
-	Wed, 16 Dec 2026 16:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF4A606A31D;
+	Wed, 16 Dec 2026 16:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h3P9VPVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56AD1F00936;
-	Wed, 16 Dec 2026 16:58:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0PADa7i+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A131F00936;
+	Wed, 16 Dec 2026 16:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440282;
-	bh=tev6NfKC3fhTw2CwmjfWMeYvzEe0heguQ5l7hObRi1Y=;
+	s=korg; t=1797440285;
+	bh=l4x4hEiPzylTKPafEjZp0Zu/PAMjjTKmU7ov9lANiHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h3P9VPVgPeVi9nu/w+/2Lpmw+s6tD+cLjGjsL8FyIIiu9yt3x/NPNxUIilCOG5I0e
-	 s6v9B/alcJb6bEIv0DKYCOz4HGFOmZXzXZqyr6Wqql/bT5gpgrClCADESfHo7fqXrf
-	 qNO6s7cfGawDkmeWwd3V0qpl25SMcufamFk+5tJ0=
+	b=0PADa7i+VaLDDWzqr+gdiJZyx4+p5z/TlFslZKzIB6ZBy6SxHkP15RRbL+X30hCs4
+	 oaQQVkjKBavEPljyc3o6TDokEKBbBzmIkhA+T3ZwhfArmVqdLUU1IDBfo14afgc6Ea
+	 HyBoBn1i0Ezwc3mrhXt7DqhgF7NY+XPXNQxPBBVQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksa Sarai <cyphar@cyphar.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 006/747] namespace: allow bind mounts of ephemeral procfs files again
-Date: Wed, 16 Dec 2026 15:41:16 +0100
-Message-ID: <20261216145305.685903763@linuxfoundation.org>
+Subject: [PATCH 6.12 007/747] mm/huge_memory: flush dirty file PMDs before removing rmap
+Date: Wed, 16 Dec 2026 15:41:17 +0100
+Message-ID: <20261216145305.719315493@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -63,124 +68,200 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b ]
+[ Upstream commit c818150bf00b0b42ff02bffc6a2c36d4f0ff7a52 ]
 
-Commit 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's
-being removed") made d_set_mounted() refuse dentries that dont_mount()
-was called on. I overlooked that procfs calls dont_mount() on the files
-in /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net when it
-creates them and that attach_recursive_mnt() makes a mountpoint out of
-the root of every source in case it goes beneath a mount. So
-bind-mounting one of these files fails with ENOENT now. libpathrs does
-that in its tests, e.g., by bind-mounting /proc/1/fd/0 over
-/proc/self/exe.
+Unmapping a file PMD can lose concurrent stores when it races with
+writeback. zap_huge_pmd() removes rmap and drops the PMD lock before the
+gather flushes the TLB. Writeback can then clean the folio while another
+thread can still write through a stale writable TLB entry. Those stores
+do not fault and dirty the folio again. Filesystem DAX has the same
+problem with its dirty tags.
 
-Nothing may be mounted on top of these files but they can be the source
-of a mount. So drop the check from d_set_mounted() again and refuse such
-a root only if the source or one of its copies would go beneath a mount
-that is already there. attach_recursive_mnt() checks the source and
-propagate_mnt() checks each copy right after making it. The root is a
-mountpoint by then so either we see the flag or detach_mounts() finds
-the mount, same as before.
+Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
+has been flushed") fixed the same race for PTEs by adding delayed rmap
+removal to the mmu_gather infrastructure. The PMD path still removes
+rmap before flushing.
 
-Fixes: 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's being removed")
+Flush the TLB under the PMD lock before removing rmap for dirty file
+PMDs. Skip the early flush at address-space teardown, when no users
+remain, and for mappings without writeback, including shmem and device
+DAX.
+
+Use tlb_can_delay_rmap() to share the PTE path's architecture checks.
+On s390, clearing the entry already handles TLB synchronization, and
+__tlb_remove_page_size() immediately drops the mapping reference, so
+rmap must be removed first. Make the predicate side-effect-free and set
+the gather's delayed_rmap flag when an entry is actually queued for
+delayed rmap removal.
+
+Queue the folio before the early flush, while the gather still has a
+valid range. Keep batching references and drain a full batch only after
+dropping the PMD lock. The early flush resets the gather's TLB state,
+so draining the batch does not flush that range again.
+
+Although writing to files through mmap is generally discouraged,
+unmapping such mappings may become slower: each dirty file PMD now
+requires a TLB flush under the PMD lock. Future work should properly
+extend the delayed-rmap machinery to PMDs and hold the PMD spinlock
+across multiple entries, so their TLB invalidations and rmap removals
+can be batched.
+
+Fixes: 4b4bb46d00b3 ("dax: clear dirty entry tags on cache flush")
 Cc: stable@vger.kernel.org
-Reported-by: Aleksa Sarai <cyphar@cyphar.com>
-Link: https://patch.msgid.link/20261126-work-mount-cant_mount-v1-1-781d911a32e1@kernel.org
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Split the upstream helper’s mountability check between attach_recursive_mnt() for the source and propagate_one() for propagated copies. ]
+Reported-by: Kiryl Shutsemau <kas@kernel.org>
+Closes: https://lore.kernel.org/linux-mm/aoWw_iKEDLjKL2jr@thinkstation/
+Reported-by: Chris Mason <mason@kernel.org>
+Link: https://git.kernel.org/linus/5df397dec7c4c08c23bd14f162f1228836faa4ce
+Suggested-by: Lance Yang <lance.yang@linux.dev>
+Suggested-by: Usama Arif <usama.arif@linux.dev>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Fixes: 2d6692e642e7 ("drm/i915: Start writeback from the shrinker")
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-2-571883053174@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Applied the upstream helper's flush ordering directly in the separate file folio and filesystem DAX branches of zap_huge_pmd(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/dcache.c    |  4 +---
- fs/namespace.c |  9 +++++++++
- fs/pnode.c     | 15 +++++++++++++--
- 3 files changed, 23 insertions(+), 5 deletions(-)
+ include/asm-generic/tlb.h | 10 +++-------
+ mm/huge_memory.c          | 21 ++++++++++++++++++++-
+ mm/memory.c               |  2 +-
+ mm/mmu_gather.c           |  2 ++
+ 4 files changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/fs/dcache.c b/fs/dcache.c
-index 55270ad327b48..34b2ee7db3014 100644
---- a/fs/dcache.c
-+++ b/fs/dcache.c
-@@ -1390,8 +1390,6 @@ EXPORT_SYMBOL(path_has_submounts);
-  *
-  * Only one of d_invalidate() and d_set_mounted() must succeed.  For
-  * this reason take rename_lock and d_lock on dentry and ancestors.
-- * Likewise for dont_mount() which marks a dentry that is being removed
-- * under d_lock.
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index de1eb07e286a7..b9be57f5451ed 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -272,11 +272,7 @@ extern bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page,
+ bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
+ 		unsigned int nr_pages, bool delay_rmap);
+ 
+-/*
+- * This both sets 'delayed_rmap', and returns true. It would be an inline
+- * function, except we define it before the 'struct mmu_gather'.
+- */
+-#define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
++#define tlb_can_delay_rmap() (true)
+ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+ 
+ #endif
+@@ -286,8 +282,8 @@ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+  * delay anything. That is used on S390, which flushes remote
+  * TLBs synchronously.
   */
- int d_set_mounted(struct dentry *dentry)
- {
-@@ -1408,7 +1406,7 @@ int d_set_mounted(struct dentry *dentry)
- 		spin_unlock(&p->d_lock);
- 	}
- 	spin_lock(&dentry->d_lock);
--	if (!d_unlinked(dentry) && !cant_mount(dentry)) {
-+	if (!d_unlinked(dentry)) {
- 		ret = -EBUSY;
- 		if (!d_mountpoint(dentry)) {
- 			dentry->d_flags |= DCACHE_MOUNTED;
-diff --git a/fs/namespace.c b/fs/namespace.c
-index d188ad61f40ae..8c32774b1a556 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -2527,6 +2527,15 @@ static int attach_recursive_mnt(struct mount *source_mnt,
- 	if (IS_ERR(smp))
- 		return PTR_ERR(smp);
+-#ifndef tlb_delay_rmap
+-#define tlb_delay_rmap(tlb) (false)
++#ifndef tlb_can_delay_rmap
++#define tlb_can_delay_rmap() (false)
+ static inline void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma) { }
+ #endif
  
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 5648ea00d94fa..95ed141bd32ec 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2097,6 +2097,7 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ {
+ 	pmd_t orig_pmd;
+ 	spinlock_t *ptl;
++	bool flush_early;
+ 
+ 	tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
+ 
+@@ -2113,9 +2114,18 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 						tlb->fullmm);
+ 	arch_check_zapped_pmd(vma, orig_pmd);
+ 	tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
 +	/*
-+	 * Don't mount on top of a root that dont_mount() was called on. It's
-+	 * a mountpoint now so a later detach_mounts() will find it.
++	 * Flush under the PMD lock if stale TLB entries could still be
++	 * used to write to a file mapping that supports writeback.
 +	 */
-+	if (beneath && cant_mount(smp->m_dentry)) {
-+		err = -ENOENT;
-+		goto out;
-+	}
-+
- 	/* Is there space to add these mounts to the mount namespace? */
- 	if (!moving) {
- 		err = count_mounts(ns, source_mnt);
-diff --git a/fs/pnode.c b/fs/pnode.c
-index 425f566e52459..a7782e4a9541b 100644
---- a/fs/pnode.c
-+++ b/fs/pnode.c
-@@ -224,7 +224,7 @@ static inline bool peers(const struct mount *m1, const struct mount *m2)
- static int propagate_one(struct mount *m, struct mountpoint *dest_mp)
- {
- 	struct mount *child;
--	int type;
-+	int type, err;
- 	/* skip ones added by this propagate_mnt() */
- 	if (IS_MNT_NEW(m))
- 		return 0;
-@@ -268,7 +268,18 @@ static int propagate_one(struct mount *m, struct mountpoint *dest_mp)
- 	last_dest = m;
- 	last_source = child;
- 	hlist_add_head(&child->mnt_hash, list);
--	return count_mounts(m->mnt_ns, child);
-+	err = count_mounts(m->mnt_ns, child);
-+	if (!err && cant_mount(child->mnt.mnt_root)) {
-+		struct mount *q;
-+
-+		read_seqlock_excl(&mount_lock);
-+		q = __lookup_mnt(&m->mnt, dest_mp->m_dentry);
-+		/* A moved source is gone from there by then. */
-+		if (q && q != first_source)
-+			err = -ENOENT;
-+		read_sequnlock_excl(&mount_lock);
-+	}
-+	return err;
- }
++	flush_early = tlb_can_delay_rmap() && !tlb->fullmm && vma->vm_file &&
++		      pmd_present(orig_pmd) && pmd_dirty(orig_pmd) &&
++		      mapping_can_writeback(vma->vm_file->f_mapping);
+ 	if (vma_is_special_huge(vma)) {
+ 		if (arch_needs_pgtable_deposit())
+ 			zap_deposited_table(tlb->mm, pmd);
++		if (flush_early && vma_is_fsdax(vma))
++			tlb_flush_mmu_tlbonly(tlb);
+ 		spin_unlock(ptl);
+ 	} else if (is_huge_zero_pmd(orig_pmd)) {
+ 		zap_deposited_table(tlb->mm, pmd);
+@@ -2123,6 +2133,7 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 	} else {
+ 		struct folio *folio = NULL;
+ 		int flush_needed = 1;
++		bool force_flush = false;
  
- /*
+ 		if (pmd_present(orig_pmd)) {
+ 			struct page *page = pmd_page(orig_pmd);
+@@ -2140,6 +2151,7 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 			WARN_ONCE(1, "Non present huge pmd without pmd migration enabled!");
+ 
+ 		if (folio_test_anon(folio)) {
++			flush_early = false;
+ 			zap_deposited_table(tlb->mm, pmd);
+ 			add_mm_counter(tlb->mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+ 		} else {
+@@ -2157,12 +2169,19 @@ int zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+ 		 * transferring young+dirty to the folio.
+ 		 */
+ 		if (flush_needed) {
++			if (flush_early) {
++				force_flush = __tlb_remove_page_size(tlb, &folio->page,
++								     false, HPAGE_PMD_SIZE);
++				tlb_flush_mmu_tlbonly(tlb);
++			}
+ 			folio_remove_rmap_pmd(folio, &folio->page, vma);
+ 			WARN_ON_ONCE(folio_mapcount(folio) < 0);
+ 		}
+ 
+ 		spin_unlock(ptl);
+-		if (flush_needed)
++		if (force_flush)
++			tlb_flush_mmu(tlb);
++		else if (flush_needed && !flush_early)
+ 			tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE);
+ 	}
+ 	return 1;
+diff --git a/mm/memory.c b/mm/memory.c
+index d6246e5d4d51b..ff5a1dcd87440 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1509,7 +1509,7 @@ static __always_inline void zap_present_folio_ptes(struct mmu_gather *tlb,
+ 		ptent = get_and_clear_full_ptes(mm, addr, pte, nr, tlb->fullmm);
+ 		if (pte_dirty(ptent)) {
+ 			folio_mark_dirty(folio);
+-			if (tlb_delay_rmap(tlb)) {
++			if (tlb_can_delay_rmap()) {
+ 				delay_rmap = true;
+ 				*force_flush = true;
+ 			}
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index e5975ee8dac86..eed91ffabe6f3 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -168,6 +168,8 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ 	struct mmu_gather_batch *batch;
+ 
+ 	VM_BUG_ON(!tlb->end);
++	if (delay_rmap)
++		tlb->delayed_rmap = 1;
+ 
+ #ifdef CONFIG_MMU_GATHER_PAGE_SIZE
+ 	VM_WARN_ON(tlb->page_size != page_size);
 -- 
 2.53.0
 
