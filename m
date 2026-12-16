@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435968;
-	b=MXBglSlcIGBMY3Jwy18w8UAjhwueGI4paToxDgWzqxrIClGuXp9P6ilRR4WUolR5YHow
-	 SCacK//OxubNbaEJp0oiNsiY8SY1+vNlqKB0vy69kNfTyLTRdrpLDMSPHSROVdHdBaMIr
-	 495U/N1cs+3UnL9mzKYuyP8Xs92wSEGX/Vnug8mGjYlLWhmHaDVW7X9D3/gEvMP7o26HP
-	 Zk/02GnUpYE0OgzbZuoXftbPOvffz1NARd6P0S/UvyrY992RARMov//D9w4jZhVXmc9wy
-	 QSYp3ybnlNDXYdjzfZnTpmrMUukLOBYWRvD7U70tDd8n6Onko4OlRHTUAOJXrsoPYnw==
+	t=1797435971;
+	b=2RBHxeDhcK06ThuiBoNiqYQAg8Qs03CN5oQrYXd/8079jHZoTjye+HGsjWoFvjCcTRna
+	 PwBn5OFh5frTMx6lvJMH12/3riHreV3uJymoMYXxXRcdYVYg3O8KU6ENHqz2jCH8NnfTn
+	 R/NcRjq5u+ixNqt1H6a5CA8G0OOf4+MQpF8aci6G+OcwWcWaARgn1xSShnv3OdoIb0FVK
+	 vZM0Ukf2cQkIGNkhbzeOPsvh0OR4GLtQLnQfp1GOFSTcPvIwFtJitvspNEjgeS3+hei/v
+	 /HCzW40JmEeGlfaJ4xo9tRia5jEUEV067HNzP7T6LHta01+XZzwhi/RSm3cw8czBThQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+9Y6LScUZ/izZ/OVZ/r1kpnDk5s7Q76YU5D8/47ytV0=;
-	b=YOmXh8w4lqlqbRiZ5CMtiH+dFjLyMQTkVZUQB7FuPE031u+o6NzrmI+EgG+L5nWTXWr7
-	 RTPp0D1tk4VTiUgJw9Y0w2IHPIaopsOhv+XdwWbIOc+gD7YW8qQNqmFJh/5GJmkCweOpL
-	 d6l9W9i/Y0o8/JKlkWtkzzYR5QYWOrZ/XF08et3XgD3QEIZeFzCJ5kD1obguzsYifgFU3
-	 Uetxj6tk/gsqSm6n83ue9KIHwqqqPUfbHFPVT2mPB3gMBbdxZ0ysjsissR4XZZhHdkHVD
-	 bBiwViTuPGzbBCxh85wPcHiUnNDM2x2pHXMmRX6Uj/X5ltTovsca+ZVf+Vac/jD4gkg==
+	bh=7tzGPUrqCBS1Zj1XJdjIArTsxN6KAvSnJ7xYES6bXM8=;
+	b=xbIGfeN3Si3niUA+ASLxDdd0U9+o4TqqETD+pxcsv6AMjhPPWUCGl7iielRIiTtW4kw3
+	 jrM+z9n+Pju78wj0RhhdZjezHVnQIajTVeA4idGvUEUV8yje+x4HMggUy8tHDLrCRYUn3
+	 bIOjexjoguWVeIe7I0ziGAqhIaZ5OsR0AcywozPe0KNofCPiXuXBNHoK7b+qtNerU3HSp
+	 5ybqUQF/Yu6hWDwb8sR4deA66Rjb7zJsd+NQaDmMvDS6RX5sPH76OcdMW59XbibnUUeZB
+	 0dB0Qx3vnc4KdO0wIm+dmTDxoOKjHksipiWD5ao4lZGsKQ9iVl6U0gNDKIVnVsVSgwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JDu2zxsY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nu+b1G8p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2D6606A31D;
-	Wed, 16 Dec 2026 15:46:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E575F606A320;
+	Wed, 16 Dec 2026 15:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JDu2zxsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5943C1F01562;
-	Wed, 16 Dec 2026 15:46:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nu+b1G8p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBA81F01565;
+	Wed, 16 Dec 2026 15:46:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435967;
-	bh=+9Y6LScUZ/izZ/OVZ/r1kpnDk5s7Q76YU5D8/47ytV0=;
+	s=korg; t=1797435970;
+	bh=7tzGPUrqCBS1Zj1XJdjIArTsxN6KAvSnJ7xYES6bXM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JDu2zxsYatHHfCsi79F+fxZuHT0H4xCrtXxecDYAxCmn0lEYlJIcXj7cQQ22iUCnL
-	 Kamox/S4PmQ0WlMhGxofITElfv2H/w7ka9/OKhD2faGcsBByTH/M+QYg6GvHAn3rN9
-	 7XsdG7Ob/Zq7ED9lCANOlGlytFUGXa2juhswMdhI=
+	b=nu+b1G8pHuPRo43lCC0Fow3EU34ElmtcPvBRHTef+yIZWelG4+AYHnVTQ1XdcNy2+
+	 UumqNC2YVfKCqKpJL4/0zuk1g2skqUQ6w6jvYO5tf0VJVmUDSmFp7c199OsXmNwCme
+	 8mN6LG8wR1dYIQ9iiI78ayMREJYa7Vgf+B68oydk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: [PATCH 7.3 0861/1124] i2c: riic: Fix the bus busy poll timeout units
-Date: Wed, 16 Dec 2026 15:50:02 +0100
-Message-ID: <20261216145404.407756673@linuxfoundation.org>
+	Zhenwen Liang <zhenwenliang@google.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 7.3 0888/1124] KEYS: encrypted: Wait for RCU callbacks before module unload
+Date: Wed, 16 Dec 2026 15:50:29 +0100
+Message-ID: <20261216145405.040728692@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,56 +67,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit b4468d6870fc07ed2e68dd50a5741d4958fa2bbf upstream.
+commit 745776f37a149cbded01f22b0416d8e63e42302f upstream.
 
-The I2C adapter stores its timeout in jiffies, but readb_poll_timeout()
-expects microseconds. At HZ=250, the default one-second timeout is
-interpreted as 250 microseconds. If another master is using the bus, or
-a slave is still holding SDA low and is about to release it, the driver
-gives up waiting too early and starts a bus recovery it does not need.
+encrypted_update() frees the old payload with call_rcu(), and the
+callback, encrypted_rcu_free(), is part of encrypted-keys.ko.
+cleanup_encrypted() only calls unregister_key_type(), which does not
+wait for callbacks that are already queued. If the module is removed
+shortly after a KEYCTL_UPDATE, the RCU core later calls
+encrypted_rcu_free() in freed module memory.
 
-Convert the adapter timeout to microseconds before polling BBSY. With
-the default timeout, the poll can now wait up to one second before
-attempting recovery, including when the bus is genuinely stuck.
+No new callback can be queued once unregister_key_type() has returned:
+key_create_or_update() holds key_types_sem across __key_update(),
+key_update() checks key->type->update with key->sem held, and the
+garbage collector switches every remaining key of the type to
+key_type_dead under key->sem before unregister_key_type() returns. An
+rcu_barrier() at that point therefore waits for all pending
+encrypted_rcu_free() callbacks, as Documentation/RCU/rcubarrier.rst
+describes for modules that use call_rcu().
 
-As the poll can now run for up to one second, raise the poll interval
-from 10 to 100 microseconds, as i2c-rzv2m does. The flag is checked
-before the first sleep, so a free bus sees no extra delay.
+Tested in QEMU (x86_64, TCG) on mainline (7.4-rc4+) with KASAN,
+ENCRYPTED_KEYS=m and CONFIG_RCU_LAZY=y, so that callbacks are deferred:
+add an encrypted key, update it 20 times, then call delete_module()
+right away. Without this patch, the rcuop kthread hit int3 at
+encrypted_rcu_free+0x1 in the freed module text in 5 of 5 runs. With
+it, 5 of 5 runs were clean, and the unload took about 30 ms longer.
 
-Fixes: b31addf2a08b ("i2c: riic: Add `riic_bus_barrier()` to check bus availability")
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
+
+Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Link: https://lore.kernel.org/all/20261126023538.4160950-1-zhenwenliang@google.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261126200103.2806716-1-zhenwenliang@google.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-riic.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ security/keys/encrypted-keys/encrypted.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/i2c/busses/i2c-riic.c
-+++ b/drivers/i2c/busses/i2c-riic.c
-@@ -42,6 +42,7 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/jiffies.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -153,8 +154,9 @@ static int riic_bus_barrier(struct riic_
- 	 * The SDA line can still be low even when BBSY = 0. Therefore, after checking
- 	 * the BBSY flag, also verify that the SDA and SCL lines are not being held low.
- 	 */
--	ret = readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
--				 !(val & ICCR2_BBSY), 10, riic->adapter.timeout);
-+	ret = readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2],
-+				 val, !(val & ICCR2_BBSY),
-+				 100, jiffies_to_usecs(riic->adapter.timeout));
- 	if (ret)
- 		return i2c_recover_bus(&riic->adapter);
+--- a/security/keys/encrypted-keys/encrypted.c
++++ b/security/keys/encrypted-keys/encrypted.c
+@@ -1001,6 +1001,7 @@ static int __init init_encrypted(void)
+ static void __exit cleanup_encrypted(void)
+ {
+ 	unregister_key_type(&key_type_encrypted);
++	rcu_barrier();
+ }
  
+ late_initcall(init_encrypted);
 
 
