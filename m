@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442494;
-	b=YaIbXWCBi1D09SlU88w5AOOr4clS51f35YaIZFn/UXqBtztMzvHqicHrdcHXMmVJ2REc
-	 cuyOBrB2cbPCzY960c7btD/MVw3IXNxWUGpkzZqUbKi6br+pR4zYaiIcVWYE2RlQrcynU
-	 hz0Qv7m3fcum+nNHzop/aLi7zYFE34zSCT5dpmYYi8tOnJIEYkL3CZD9ZF4iWSM9jCNJm
-	 2HxMuPzaDuH/8u862Ef1QmCB6flcMy6lWTIoKkacp9tuDmdG2bL2KcAwKy4W39C9sgxev
-	 cog6n+EZccqrhYRq8DNd+tL7T4aMSZZflyvhlb/MsyRgoUJxcpa2HJlhr1Oojtaj7HA==
+	t=1797442497;
+	b=rxXvRLdzmZmwNYkwCazfoJu13R9CCrC21mlYYxbZ2y7u+1KKQUP9xc0OhHTXEQaBPLGw
+	 LOkiICuDsm3S15IjmpqdCTnSvgQ8ZRt6T3eILDyb098iDkDW2ynCAZb8G3LlZFDviNMfj
+	 KzdOwP5sRBqiFKdcW969ygXS9eN0ws81BQ5nJajKY9/TKFfO8FYxGJWTwOPEYmSLdvwyL
+	 sHHaKCi6zXlDxid0nyjjH9Nxv6uYKgTuJ3h7tsl41dKgC8RWL1CWPK+acP2shf8nFoO+p
+	 oB8DwmKv+6EQCqC9Cok8x8QZAizkUF693gK6sAGCjK57N6dSSqcOS18QB41hCSeR7dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442497;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PWdfqeyreEb+LI/m2hcTumYMGLbnKxybINZKQdaEMTU=;
-	b=RbB0rp7Rb3FwzEIvADI0ISTF1RlL+a/S8Kv8OghWdEhG//c+Lgq4+Io4yYRwDXFpIhuO
-	 nVwknQ1c1bz+0x7WJrSed5XZSXZstaBa55oPPE7KiNFo2jbDtZrVpe2pKMBMKMQqxV4T7
-	 ZafADvc4iK6zJmya4ys7LuzZroaiSWPl/C6hl/yii5G1HOqJ9L5wZr/J6dfXL19EAHoy5
-	 nz71yKVTj6Z1fjB/mYQkN7wXjTjz215KLjQ5Ejx9N3l2vDz2YFIsdASZvawr0NyfpzHEG
-	 9opR6XEdTmAOLuqYEnPOoyHVlfEaPoPQgHbbXebpZrXq4bXUjkz29XIf7YGh+bng+vQ==
+	bh=YB9xK0+PpNnLvdTVnPqkJ7ZSTBurepIN10NJ0e03T8s=;
+	b=jZqaUV/W+eaSljrAjZ9TplbjgrfZVGpEMufViYFpnV97/js8nq8ndd5EvTVEmijIDVrk
+	 e3Rp8jmCZ4PM27aw5O9nzdA4Dwybc1yDh8z25xIUZx0uVH1pgsm1Cu1ZgQWAGcPiH+BC4
+	 bEjhlqRNYmuDkzO/DYpTL38oP6bI99HjwgcJvNJOa0zFGAXFx9cBr99tY6InpsRlBlZGE
+	 BjPgdiHbAGcftUiPLL/GPR6E2cg/MNQec4VYQQMfFTAfyqrXS997yDjd5tahe96pHfgTN
+	 KTW1Mg09lX/UkL0zdv3H4q01WpxsuFIA0h53LWy3hu0JmExkS25279iyqmvdL0SsH1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EKlCJEBL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIuuPWRc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B457606A31D;
-	Wed, 16 Dec 2026 17:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C44606A31D;
+	Wed, 16 Dec 2026 17:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EKlCJEBL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4BB31F01562;
-	Wed, 16 Dec 2026 17:34:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lIuuPWRc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 793E71F00936;
+	Wed, 16 Dec 2026 17:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442494;
-	bh=PWdfqeyreEb+LI/m2hcTumYMGLbnKxybINZKQdaEMTU=;
+	s=korg; t=1797442497;
+	bh=YB9xK0+PpNnLvdTVnPqkJ7ZSTBurepIN10NJ0e03T8s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EKlCJEBLUMmMI11akQ9FkTazZ6q0dNynMjoXDhJ9wcDXYllLTIQshueQ8ekeE0MaB
-	 6RARQaUMQldYeL7Z8IG+0UotuqI6wMBObU+8cGJAB+Ld41WbxLO0TMXkkhLdN/OfBp
-	 4hnQI6sSBrpBp2P/mFSTsknKE9xTEOcMMALvQGD8=
+	b=lIuuPWRcv2bQpAyDMO8JU3Qak/BGWqKuXQasgojm71cGoTMofBcqx2aE3nfsKmwzS
+	 PKwkYwN9g4sUTJyqfCmDQ6dJWplSs9+WlohWWKAX7Sq5xm4gv7Q+KT2f2dkceyUZjv
+	 iPHYFrt0ktANp1S2WEFDRXYHVmSIfzrg0aHyHbtM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Nhat Tran <nhat.tranminhk2@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 056/631] mptcp: gate diag sequence counters on CAP_NET_ADMIN
-Date: Wed, 16 Dec 2026 15:43:52 +0100
-Message-ID: <20261216145255.508906984@linuxfoundation.org>
+Subject: [PATCH 6.6 057/631] watchdog: core: Dont report time left for a stopped watchdog
+Date: Wed, 16 Dec 2026 15:43:53 +0100
+Message-ID: <20261216145255.536150041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,99 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
+[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
 
-In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
-subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
-to callers holding CAP_NET_ADMIN in the network namespace.
+watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
+of whether the watchdog is running. It is reachable through the sysfs
+timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
+and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
+WDIOS_DISABLECARD while the device is still open.
 
-However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
-mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
-.idiag_get_info does not receive the caller's net_admin status. Any
-unprivileged local user can therefore dump or query cross-UID MPTCP
-sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
-Sequence Numbers.
+Drivers may not be able to access the hardware while the watchdog is
+stopped. omap_wdt only holds a runtime PM reference while the watchdog
+is running, so on a BeagleBone Black (AM335x) reading the counter of a
+stopped watchdog triggers an external abort. Any unprivileged user can
+hit it through sysfs:
 
-Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
-already receives net_admin from inet_sk_diag_fill(), while msk never
-sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
-mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
-getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
-lookup in mptcp_diag_dump_one() remain unchanged.
+  $ cat /sys/class/watchdog/watchdog0/timeleft
+  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
+  Internal error: : 1028 [#1] SMP ARM
+  PC is at omap_wdt_get_timeleft+0x4/0x14
+  LR is at watchdog_get_timeleft+0x24/0x130
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from timeleft_show+0x3c/0x80
+   timeleft_show from dev_attr_show+0x18/0x4c
+   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
+   ...
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection.
+and the same happens with WDIOS_DISABLECARD followed by
+WDIOC_GETTIMELEFT on the open device, once the module has idled:
 
-Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
+   watchdog_ioctl from sys_ioctl+0x128/0xbcc
+   sys_ioctl from ret_fast_syscall+0x0/0x54
+
+If the ioctl comes before the module has idled, the read succeeds but
+reports 59 seconds left for a watchdog that is stopped.
+
+A stopped watchdog will not reboot the system, so report 0 time left
+when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
+into the driver. This matches the software fallback for drivers without
+->get_timeleft(), which already decays to 0 once the watchdog is no
+longer pinged.
+
+Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
+attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
+the watchdog started through /dev/watchdog0, timeleft counts down as
+before (59, then 56 three seconds later).
+
+Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Omitted the backlog_len access change because idiag_rqueue uses only sk_rmem_alloc_get(sk). ]
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 because the function returns int. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/watchdog/watchdog_dev.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-index 8df1bdb647e29..8956f2d7a0b3c 100644
---- a/net/mptcp/mptcp_diag.c
-+++ b/net/mptcp/mptcp_diag.c
-@@ -201,7 +201,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 				void *_info)
+diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
+index e2bd266b1b5b3..d093b01cd4788 100644
+--- a/drivers/watchdog/watchdog_dev.c
++++ b/drivers/watchdog/watchdog_dev.c
+@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
  {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
--	struct mptcp_info *info = _info;
+ 	*timeleft = 0;
  
- 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
- 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
-@@ -217,19 +216,38 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
- 		}
- 	}
-+}
- 
--	if (!info)
--		return;
-+static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
-+			      struct sk_buff *skb)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	struct mptcp_info *info;
-+	struct nlattr *attr;
- 
-+	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
-+				 sizeof(struct mptcp_info), INET_DIAG_PAD);
-+	if (!attr)
-+		return -EMSGSIZE;
++	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
++		return 0;
 +
-+	info = nla_data(attr);
- 	mptcp_diag_fill_info(msk, info);
-+	/* Only export seq related counters to user with CAP_NET_ADMIN */
-+	if (!net_admin) {
-+		info->mptcpi_write_seq = 0;
-+		info->mptcpi_snd_una = 0;
-+		info->mptcpi_rcv_nxt = 0;
-+	}
-+	return 0;
- }
+ 	if (!wdd->ops->get_timeleft)
+ 		return -EOPNOTSUPP;
  
- static const struct inet_diag_handler mptcp_diag_handler = {
- 	.dump		 = mptcp_diag_dump,
- 	.dump_one	 = mptcp_diag_dump_one,
- 	.idiag_get_info  = mptcp_diag_get_info,
-+	.idiag_get_aux	 = mptcp_diag_get_aux,
- 	.idiag_type	 = IPPROTO_MPTCP,
--	.idiag_info_size = sizeof(struct mptcp_info),
-+	.idiag_info_size = 0,
- };
- 
- static int __init mptcp_diag_init(void)
 -- 
 2.53.0
 
