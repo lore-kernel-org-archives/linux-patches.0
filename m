@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442893;
-	b=PKRwCIld4cVWtrV2+QMjMmOrB8U4BdBsQkLpD1F7pwcPDvcbsoDUqBCBIaS+e4az/r7Q
-	 isNNYAcYo8UKrBhouKS5oDJkxasKyFZN1SEJEiJUhEk/nMilAFEiWwEtQ0HVvhZlqWjV5
-	 4Vsz0QfPl6XxYkL8+gwB15HUGbjE31+eqaHXt9VcBTog2t46ytKm8LtOFUMV5KF1wsxEi
-	 eQhQE/BTZyTalvGp6TyWo4+9OHL1Zm1/bpxFXq5KWbF+TWBDsHa0mqi/bEQmG5HaoB6tw
-	 EqycgJxiPQG9/lNk5jbo+8SQet5/ifHw1i4/VVARbXHCtLzG3ea3pZpkBRYvel2mq2g==
+	t=1797442895;
+	b=H8IuO3ueC8FxvCW3s/fkMDZi4/B+YTA7Mu6zKckp1eUyYzeMun+nC5DOhfOj81Y7hm3n
+	 g3Vd65LSlqYjtu4HqrK/flH1EJamYyUNS/yW8VvIolg3VjvxyZI+CdSOwrXQjNuukea5Z
+	 PZ7xOg0WPa6w4QRavIOR/qnNRCMBcEIiveTLxtawZ71hjSvHqCepYxyZLPuyNEm0kNmvq
+	 zxsPViQHQy7o0MZOvxiIPZC0uvBxtEDJjcaAupvtuCWmh5etIkcTI9qFFfR+oM5QrIpQx
+	 RwZuPY/Vw/b2CIOCVq42ZN6Fof65ZaYnDHG6uvizrtCK4DebOnIG372ow6Oe4xaomxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xXmrP0eQaG1R1bwHx96sA5ZWoNpxgcDurM5jtpM+Q8A=;
-	b=oCz4R+RfV+WfSHiXJSfuTunWiwXJ311y30hoOX3mQbYb6VQWgfX95IKWtMIqvVyf5E+P
-	 8WIRE7aVuelJFh9UWPckc8g8dGMl8hENwLkoUcMYT2jHSw7oz+AU3ppTW1DhS6D9EceaA
-	 LfFKfZd0cO6o9yCpVwbaEYgzm/JpWyX9fvN5qm/MwdYKJz4AQEBS2pQ8XpSH8DnRd2YAx
-	 rmcgIy73v/Haf6DmcHDoGTSxVH/8uKcDnPviHNHsGxanb0/CWoRvLBIV5Do4GDzqC9HAJ
-	 oZU3oXNP7e5oVbeODzR1YEcaAbVE/y5ZJATHX1jaAFFFH6Vz94lRc9HVvMBDbSgnkpQ==
+	bh=SI5DZnB35HiH7TxiL98OUwQ6IXa3MEL3aj8Wzm4GbFc=;
+	b=IfAOJPhy8KQ9bkrDRCsFwY8WHmFsdyKVWlYJ4lAIqRiL4DSb64HcbaX5ZNwmN18ZdA29
+	 i0r1XKng40IXFH/66aufEv5dtxD34dielYdDvxC2PaPq5y8ru5SDLeIHTGqe0967CtNup
+	 9lHwsq7jFqLR3tJUUvjQpK6bJ3yzVpVCfeDNFeBmpX5te1beVvSDAe8dLuoQMCs3f9dvQ
+	 YxlIq5csIil8ZZNhsXabyc47ZAhLUtpkRrDAZpADAkhxic+IMGYCA0Bl9guGUDNUuzlwn
+	 s7MQXRwztGLOtPBBkGX9WK8S5MANLEChpzUBOYHbr1NxBdlDaztmsIZhUi7qSBnj4PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zeEAiENz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GMUD6SFC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DA0606A327;
-	Wed, 16 Dec 2026 17:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6050606A338;
+	Wed, 16 Dec 2026 17:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zeEAiENz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E20E1F00936;
-	Wed, 16 Dec 2026 17:41:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GMUD6SFC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AC371F01565;
+	Wed, 16 Dec 2026 17:41:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442892;
-	bh=xXmrP0eQaG1R1bwHx96sA5ZWoNpxgcDurM5jtpM+Q8A=;
+	s=korg; t=1797442895;
+	bh=SI5DZnB35HiH7TxiL98OUwQ6IXa3MEL3aj8Wzm4GbFc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zeEAiENzgf3jwFNtXk7P6BFqBsCCrkXBdLjaBAtOm7G0Y2/pYGQHxt1AjQcfWSUdN
-	 pO4HOB5sJPDpCP1fdS7BQSVrgmWKwu7BP+Po1PXXtmkV6qFg9VzqxAmkV1XcUJUvM4
-	 5JkGXEDKV1Mt0ulfmm5n0B+V+i6Fd0puLhqlnQgg=
+	b=GMUD6SFCqgc91gQGzMpDeT0NV3bjhq7is8OOI3o0881ggDom4bsEdwW7bJ4G2XB6N
+	 diidYthAyvBgWv47aR82eg4b5WS8QBRNroDRn5Mnv+qgsjW8GREWLXx8kEcasydRrt
+	 EiEbHf9T91N030jY3cEptQa3l+4menycXFhD7NAs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Abudubai <amirabudubai@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 196/631] Bluetooth: L2CAP: Fix size check for receive buffer space
-Date: Wed, 16 Dec 2026 15:46:12 +0100
-Message-ID: <20261216145259.355752682@linuxfoundation.org>
+Subject: [PATCH 6.6 161/631] RDMA/mlx4: Fix stale umem and MTT state after rereg_mr failures
+Date: Wed, 16 Dec 2026 15:45:37 +0100
+Message-ID: <20261216145258.416920218@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,45 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Abudubai <amirabudubai@gmail.com>
+From: Jacob Moroni <jmoroni@google.com>
 
-[ Upstream commit 3b069de8a5d688c7e8381b99d6cdb7467fcae0de ]
+[ Upstream commit a7ff66ebcb81abf65967513cc51788e5bdb32a92 ]
 
-Check that available receive space covers a full MTU-sized SDU and its
-overhead, rather than just the overhead. Otherwise, credits can be
-exhausted before an SDU is completed. This could result in a deadlock under
-some configurations and SDU combinations.
+During rereg_mr, the umem is released in various failure cases
+but mmr->umem was left pointing to a freed umem, so it could end
+up getting double-freed when the MR is finally deregistered, or
+cause a UAF in ib_umem_check_rereg() if another rereg_mr attempt
+is made.
 
-This follows the SDU-sized credit policy from commit 96cd8eaa131f
-("Bluetooth: L2CAP: Derive rx credits from MTU and MPS"). Clarify the
-comment by replacing "packet" with "SDU".
+Fix this by setting mmr->umem to NULL after ib_umem_release().
 
-Fixes: ce60b9231b66 ("Bluetooth: compute LE flow credits based on recvbuf space")
-Signed-off-by: Amir Abudubai <amirabudubai@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Additionally, when mlx4_mr_rereg_mem_write() fails, mtt.order is
+left set but with an invalid offset, so during dereg,
+mlx4_mtt_cleanup() ends up freeing an MTT range that was never
+allocated. Fix this by resetting mtt.order to -1 in that path.
+
+Fixes: 9376932d0c26 ("IB/mlx4_ib: Add support for user MR re-registration")
+Signed-off-by: Jacob Moroni <jmoroni@google.com>
+Link: https://patch.msgid.link/20261029132740.1169950-1-jmoroni@google.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_sock.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/infiniband/hw/mlx4/mr.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 8a3c949d981c8..6ccd9bfd9cc1d 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1202,11 +1202,11 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
- 
- 	/* Correct available memory by estimated sk_buff overhead.
- 	 * This is significant due to small transfer sizes. However, accept
--	 * at least one full packet if receive space is non-zero.
-+	 * at least one full SDU if receive space is non-zero.
- 	 */
- 	expected_skbs = DIV_ROUND_UP(avail, chan->mps);
- 	skb_overhead = expected_skbs * sizeof(struct sk_buff);
--	if (skb_overhead < avail)
-+	if (avail - skb_overhead >= chan->imtu + L2CAP_SDULEN_SIZE)
- 		l2cap_chan_rx_avail(chan, avail - skb_overhead);
- 	else
- 		l2cap_chan_rx_avail(chan, -1);
+diff --git a/drivers/infiniband/hw/mlx4/mr.c b/drivers/infiniband/hw/mlx4/mr.c
+index 1f2f924b5c30e..c8db4365269ae 100644
+--- a/drivers/infiniband/hw/mlx4/mr.c
++++ b/drivers/infiniband/hw/mlx4/mr.c
+@@ -526,6 +526,8 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 					      *pmpt_entry);
+ 		if (err) {
+ 			ib_umem_release(mmr->umem);
++			mmr->mmr.mtt.order = -1;
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
+ 		mmr->mmr.iova       = virt_addr;
+@@ -535,6 +537,7 @@ struct ib_mr *mlx4_ib_rereg_user_mr(struct ib_mr *mr, int flags, u64 start,
+ 		if (err) {
+ 			mlx4_mr_rereg_mem_cleanup(dev->dev, &mmr->mmr);
+ 			ib_umem_release(mmr->umem);
++			mmr->umem = NULL;
+ 			goto release_mpt_entry;
+ 		}
+ 	}
 -- 
 2.53.0
 
