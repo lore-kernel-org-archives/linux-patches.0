@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438924;
-	b=rhAvcePrLNeIBOor/JkoMoSPYkSYFn5nkx/kCOyY4WRH8GbXNxEaTtY8J03jYOTYcjOM
-	 5ZFmGV+FkGwxH9ufDWO82pGxxt46W2f4lqlqzBjgq+T5GscTHIZ2K0WJVDv4iiUCvetup
-	 VHltM7QsNri3gdv46fUjOtXpLd9BiBfcK6ViREiqWcOutuFMdyBVTOvAK0kD2n+GYOK00
-	 18ZQ260I95blNZDANkMGjJuflil705oXBbSQCjzFxw4CGQqqxW2rQ8xpTErghne5GxDXM
-	 9jm2ZVvFTES4SBWkrbOOU5kfI6g0ZC/Rrwh4pTkJMyMMCwUyLlkNMfnzl8bR1LC43Eg==
+	t=1797438927;
+	b=CBI4V327yorKRMFvMswXA5r+vqWGlxS4Q//sK7do+sGUpd0Se8YNsqQxXzZCf+64Pg+N
+	 S0bmfQD1jL90w05Y5k+UpdywM5cUJdSZuDHrO+vd81he9FSpoiob0o8lFa7dQjS2FVrRE
+	 dHVOB3nJrXCAGYrcx9zYBtu3aadkjAgSNdzVMYHBKYGc2q32/fMRpuE0gNB2RpHlsKg1q
+	 tkLzCjIiWFN0hPCUY6mGVzoJNpOs808gGqWynXYIUboJCdw/Xz22CKJMqpjrxAmMFT/Nq
+	 9d9opGqwR6UlsJ9Y/zKle1uVhayxWcw4gW9pb+JkKFZ6CwCOR+pXQD4Gz7xjPTGqiJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AFo3v3XUe/qKEEPvOoa/vCnfQlsGSyqNaeKyLYAXz/o=;
-	b=rcJ8edN1QaHFBGCEpJpeyOW92OPF7eOLKXhnJPiZszeWWKB66JFsVgY3ddeO3tjg4oYC
-	 xE98tPh74iiFwt32J/aEaprYy46E32oAE1V4u0d0z78MNgo68VYcyWA+sPdXf/GgQ/9P/
-	 k2xm3MrS/ZT32IQzoIa0sLf+QIRniew3sZFNEcNhoam5MEN8VPkkGAR+VGAS9mtXe1DGy
-	 HeliwSxdMHFupPbXymmIOptwJ9BTO/nxSkUw1cx7zVtHfeqflsTiSi8IaSBqU0VuQVUz0
-	 xkf7p7Xkjf8SfC4Y8W81U/2R4pmkA/yYRg1U4xgtz6a7Ev6+GctkgsCh0ric1DGxEjA==
+	bh=6uAEwMsH214EynBtrnkzBURv728igzo57PFlF46qSmU=;
+	b=04Y6g6JngXhKEJLanW575ui4SSBxDREKGqw6IUMQTa5djh4naO+uV0joO81ZBEXAu8dU
+	 8a7uJ6RLoQQHl/ZFXQerrN20TG/WP0w4tNu/iVw/4m+QNirNbvA3J2QmSg+wpN2xFe3lf
+	 SQ2CMTSwIrS/MJSZ0pXZEY9UoUDxJOZ24wKQ2OXJnDxEPiYa0kzr3+q32tBWVsG16kCbF
+	 1qMuq898jeV+7gomFRQZ8xXiwThiLDHEH+3+BoAlpRkvLcr53MWn5UeeLCTwdRpqopV9x
+	 AnEOhp5FqPg7U75EPtnP4WBU0eEeqrZkbOtxxBF6EyOaaIXLamkiQImUh2Il4MqC8vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vDVjad+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glGRjKXm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2353C606A33C;
-	Wed, 16 Dec 2026 16:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A3B606A321;
+	Wed, 16 Dec 2026 16:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vDVjad+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752D41F0156A;
-	Wed, 16 Dec 2026 16:35:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glGRjKXm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43A811F0156A;
+	Wed, 16 Dec 2026 16:35:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438924;
-	bh=AFo3v3XUe/qKEEPvOoa/vCnfQlsGSyqNaeKyLYAXz/o=;
+	s=korg; t=1797438926;
+	bh=6uAEwMsH214EynBtrnkzBURv728igzo57PFlF46qSmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0vDVjad+g7UfiefVy4pefy5TMprSIFABn2j9YafmSC3aAoMj+KBUkNgYVmhjMPY+H
-	 yOLg0HVeFGmstzb7cC4eY6uJEPkR9B/J+syPcCFeCTXANtnVxTuMXzy/3uMRBmZFyO
-	 3Btonc6fRwJTWPY5Aro8VWWSYh0SajyzcrF7ZFGU=
+	b=glGRjKXmaqudE5Rp3g7ZhMaXdz9un6oYUDTD61CsJ9YDtJnlOvDBtEH8L+qrJtDOe
+	 gfTP4D5ikRGDwZzfQukLzJQA3iyhFY6zVDB5AXPAkhx4Cv69jSi31PcuGCSJzaGUz9
+	 0O3QqJu53a/lJpgMcZkJdm7NFxAWpATdPZkdAoGQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH 6.18 478/986] arm64: tegra: Override ethernet FIFO sizes on Tegra194
-Date: Wed, 16 Dec 2026 15:45:37 +0100
-Message-ID: <20261216145340.505473312@linuxfoundation.org>
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: [PATCH 6.18 479/986] efi/zboot: arm64: Add missing barrier after cache maintenance
+Date: Wed, 16 Dec 2026 15:45:38 +0100
+Message-ID: <20261216145340.527131474@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,37 +66,30 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikko Perttunen <mperttunen@nvidia.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-commit 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea upstream.
+commit aa0d120a62da911101a4c2e266bd5adc1368064c upstream.
 
-The eqos ethernet device on Tegra194 has 36KiB of each of RX and TX FIFO
-memory. The hardware registers that report the sizes to the driver only
-work in powers of two, and are rounding up to 64KiB, causing
-intermittent network hangs.
+Prevent the I-cache from fetching stale data by issuing a barrier after
+the data cache maintenance completes but before performing the I-cache
+maintenance.
 
-Fix this by overriding the FIFO sizes to 36KiB here in the device tree.
-
-Fixes: f89b58ce71a9 ("arm64: tegra: Add ethernet controller on Tegra194")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/boot/dts/nvidia/tegra194.dtsi |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/firmware/efi/libstub/arm64.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-@@ -159,6 +159,9 @@
- 			iommus = <&smmu TEGRA194_SID_EQOS>;
- 			status = "disabled";
+--- a/drivers/firmware/efi/libstub/arm64.c
++++ b/drivers/firmware/efi/libstub/arm64.c
+@@ -109,6 +109,7 @@ void efi_cache_sync_image(unsigned long
+ 		} while (size >= lsize);
+ 	}
  
-+			rx-fifo-depth = <36864>;
-+			tx-fifo-depth = <36864>;
-+
- 			snps,write-requests = <1>;
- 			snps,read-requests = <3>;
- 			snps,burst-map = <0x7>;
++	dsb(ish);
+ 	asm("ic ialluis");
+ 	dsb(ish);
+ 	isb();
 
 
