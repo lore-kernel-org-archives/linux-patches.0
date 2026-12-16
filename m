@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444686;
-	b=Ny/OUFI4yAONzysA84uVVxPTamdz+h6cPnfnuZEKLRHMLsmUTAaEebNu1mPayGGNp6Il
-	 FocMSXmFfkFNezwJK0pl1NR/4mNJX8677TrteNdDHTiyMjv9EaeH+1NH+CW5QCJp1nEbN
-	 utPnRJ3FDuN2diujQuzaCkqwtEZNgGioARUSamPH8V1WmdQSos8/HDZ19T57ds46/sZKw
-	 kqfKZUdSuKXJSA07kQNw9xD8RvMmRNtAYx89rajRNoAqDZZyWJy8m7fBEr0wvT+CjA28h
-	 itJwvuavVODXSIvRORkQfWi4krYrrjIC/ZKsr+TjQN7v3pQ9ayYJw0Y7wcMmYTqY80Q==
+	t=1797444689;
+	b=SzczylrUlGs1lV2QjOYaWqwII/QCc9h8mq4YOgeCWKRIWnzsiK2zwkU2tC3WiXr4f8wC
+	 Rrc86UkKReHu9WDKuBT9wTN23U/KvmmLD3HzGHzsI8K4UfTnhph3LJguxZtNcm6lo5ia2
+	 aTildhqb4ezMY7g9fXNUaV988igYDxk489aeRRSC/w8s8DoUKAHDwqys221fa0DvCOhI9
+	 csabrYoSVjy7L+iQWm5Qobzpkwpubn7Jmja2YtNGz6IW6+vhGYFblgxaMVSS06cn6iH7a
+	 aLUXSC4pzJe+x93A146wuPLdiQyy/ScEWwBuO3gELyWXCGFkGuNLxhNtXxpDi+fV7dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444689;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pz4brxaqAuP/nNfI6RmQ2STp6Pg0xuG0EgXNnLubteI=;
-	b=JFo2zzzbkwr7TWPUIg+ay+D0+04xilj8NK98S2+7ZmHXjwHN7YSX4RrJFSnNKmaJ2i4u
-	 eUTU5gCNoyhnE9lEk6qy/av3lGXmhRkh8vwG0Lyganail92QFkX9khispn6HuHRu1iChH
-	 qEjBlYwUpZcQUl+tjx8zRKSZm8kZ0yPO7D92UEMIutzsuvtRJqeI71rPsYBXM4zCXsppE
-	 PYB4hnOqse2HSbvgF8+zWJ/NA3vzLqMNBFWqjVsovZZsNN6LEgG9TlQvFbRd+mZ/DCPXG
-	 PTcmqP3qC1zQ38v4B+b0Z9RX4BjB4XihYpnOcMjijnHwN0B2K+kkTdYtwZtKxfan0wA==
+	bh=xUIe/malmPPwoWH/V5tvUPurddraBQCfwj7tTSbjWFY=;
+	b=FZZ/WnzIlUQKReH8HT0a01I+xePRxeqiol1Qn2OfifLoR9lY5SQdwEQ8Rykl4kpe0QNd
+	 khrgKGinTzlUp0HmVcY41FFI/6puTkrP143PmrsgMSTq8O6cjSCoVOijCjggoZfrcIsnj
+	 COL82AN8Wx7qp9Ra3klVjuOqxauge03vRZQEeKlvEb109nd1VtvJUMCJMxFFtnI0OHNzd
+	 uYQR/kl58GB9uH5BV/ccEFuqk+kFdKeP7msK7jWW9MJLDw57hD/A3qv1+OaOa28GXwspn
+	 vtVV8+dARimZ2KdUeRjweJF657itFP7kPzrN6xuLKexk8Zl0Lnts0LlqH5BXslKBWSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=toBIBRkY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAupIIll;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A14606A334;
-	Wed, 16 Dec 2026 18:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DBC606A332;
+	Wed, 16 Dec 2026 18:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=toBIBRkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6220D1F00936;
-	Wed, 16 Dec 2026 18:11:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VAupIIll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DB331F00936;
+	Wed, 16 Dec 2026 18:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444685;
-	bh=pz4brxaqAuP/nNfI6RmQ2STp6Pg0xuG0EgXNnLubteI=;
+	s=korg; t=1797444688;
+	bh=xUIe/malmPPwoWH/V5tvUPurddraBQCfwj7tTSbjWFY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=toBIBRkYl89tBMRdTOzngUVOvImbWHQsifiu++dF8KA0Vi7N9i081CBRjjx4SrVt+
-	 kcFOyQvwzTPeAfOgCBkv7k7HGavnxuK6AK3aZ6XDOYZI1EsNVKg8r8hDfw5CfW7oWS
-	 RLNal0+idzrLam3Y/R3JVSwS7UyscPjsMpGJtN54=
+	b=VAupIIllHv4dqN0HbBMepqd3pau+RCI2q4nlgfHbfH92ySQV6pGNiE+vpPzaeQUHQ
+	 Shxb11lygESz2pk9PA5A1pVi6432aVfDvn/1qa+hJ2cs+azZaen7X31ZAhEdxhn81+
+	 5FqJ1SJ7mIVKIWBFpYnA6RWPxg9DOpWn0vtk1b/U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Zack Rusin <zack.rusin@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 194/540] Bluetooth: 6lowpan: Always consume the skb in chan_recv_cb
-Date: Wed, 16 Dec 2026 15:47:31 +0100
-Message-ID: <20261216145251.497093061@linuxfoundation.org>
+Subject: [PATCH 6.1 195/540] drm/vmwgfx: Check whether CRTC is active when updating planes
+Date: Wed, 16 Dec 2026 15:47:32 +0100
+Message-ID: <20261216145251.523683141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,75 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Ian Forbes <ian.forbes@broadcom.com>
 
-[ Upstream commit 0d8f6981f55e28d8fac703bbd0e29bd9496c8b5b ]
+[ Upstream commit 0771ae93718bb016f80eb8e7d4b43135ad168999 ]
 
-The l2cap_chan_ops recv callback takes ownership of the skb on success and
-leaves it to the caller on failure.  chan_recv_cb() violates this: when
-recv_pkt() fails it returns -EAGAIN even though skb_share_check() may
-already have dropped the caller's reference to a shared skb and replaced
-it with a clone.  The L2CAP caller then calls kfree_skb() on the original
-skb, over-releasing it, while the clone is leaked.
+The IGT test kms_universal_plane triggers the error condition in this
+branch because the screen target is not defined.
 
-Make recv_pkt() free the skb on its drop path and have chan_recv_cb()
-always consume the skb and return 0, including the lookup failures, so the
-caller never frees it again.  A dropped packet is accounted in rx_dropped
-and no longer reported as a receive error to L2CAP.
+Also access the STDU via the plane since it's guaranteed to be non-null.
 
-Fixes: 11e3ff707278 ("6lowpan: Use skb_cow in IPHC decompression.")
-Assisted-by: OpenCode:claude-sonnet-5.5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: e05162c017e2 ("drm: Store new plane state in a variable for atomic_update and disable")
+Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patch.msgid.link/20260522195303.797091-1-ian.forbes@broadcom.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/6lowpan.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 74fd4ca682df7..79281b8440be0 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -344,6 +344,7 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
- 	return NET_RX_SUCCESS;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
+index 2f775679a5076..9a0fa8f53cd8d 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
+@@ -39,6 +39,8 @@
+ 	container_of(x, struct vmw_screen_target_display_unit, base.encoder)
+ #define vmw_connector_to_stdu(x) \
+ 	container_of(x, struct vmw_screen_target_display_unit, base.connector)
++#define vmw_primary_to_stdu(x) \
++	container_of(x, struct vmw_screen_target_display_unit, base.primary)
  
- drop:
-+	kfree_skb(skb);
- 	dev->stats.rx_dropped++;
- 	return NET_RX_DROP;
- }
-@@ -355,21 +356,26 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
- 	struct lowpan_peer *peer;
- 	int err;
+ /*
+  * Some renderers such as llvmpipe will align the width and height of their
+@@ -1666,7 +1668,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
+ 	int ret;
  
-+	/* The skb is always consumed, so never return an error that would
-+	 * make the caller free it again.
-+	 */
- 	peer = lookup_peer(chan->conn);
- 	if (!peer)
--		return -ENOENT;
-+		goto drop;
+ 	/* If case of device error, maintain consistent atomic state */
+-	if (crtc && new_state->fb) {
++	if (crtc && new_state->fb &&
++	    drm_atomic_get_new_crtc_state(state, crtc)->active) {
+ 		struct vmw_framebuffer *vfb =
+ 			vmw_framebuffer_to_vfb(new_state->fb);
+ 		stdu = vmw_crtc_to_stdu(crtc);
+@@ -1690,9 +1693,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
+ 		if (ret)
+ 			DRM_ERROR("Failed to update STDU.\n");
+ 	} else {
+-		crtc = old_state->crtc;
+-		stdu = vmw_crtc_to_stdu(crtc);
+-		dev_priv = vmw_priv(crtc->dev);
++		stdu = vmw_primary_to_stdu(plane);
++		dev_priv = vmw_priv(plane->dev);
  
- 	dev = lookup_dev(chan->conn);
- 	if (!dev || !dev->netdev)
--		return -ENOENT;
-+		goto drop;
- 
- 	err = recv_pkt(skb, dev->netdev, peer);
--	if (err) {
-+	if (err)
- 		BT_DBG("recv pkt %d", err);
--		err = -EAGAIN;
--	}
- 
--	return err;
-+	return 0;
-+
-+drop:
-+	kfree_skb(skb);
-+	return 0;
- }
- 
- static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 		/* Blank STDU when fb and crtc are NULL */
+ 		if (!stdu->defined)
 -- 
 2.53.0
 
