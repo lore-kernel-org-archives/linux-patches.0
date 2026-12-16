@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444754;
-	b=JwIeHUg+ZpNqbDG7vO/92iV+B0MzmnkII9SOiFZFr8+SUzHsCwLMSzhWnunugcAI2WWA
-	 KjLyRjpQ2MKhF6cZQWYUbI59uupZ0euHDVG/lP1FrgPjDEkQLVvqLdVIUHfr1gZNMzED+
-	 FRtbDAuo+8FIfmFXMN0g1Siwp3wXJJ92BnaelBXD+qL770ov/XuqwbSeSxVQfShSS1lMs
-	 Iu3cftgifFYwqsRzDblXsInVuCm4e1oHADZn6dBJTB4B+eHgZgcI1MbuOc8teadt9D7UO
-	 3VNlyRC+qHVLD+nCKEP86VVBTR1dGH4KeZfy6DOkP7e/gcRIr7Xc3i6mwygR8+MgO4Q==
+	t=1797444757;
+	b=XOJBqUNJ4dELWHqs2KSkmJV/y/Vo2l3xyiIWtUjSWAXnhhskGOD5JHXdyPJ7nVRSay14
+	 tQwlIagtlPpPprqtHO73/wVkb6j6wWKYvvR6hK+PEK7uziNDOkXIeNSc4FBuvhybWc0Db
+	 cltAVLFbjwQmCah8Renef65ztvb9YkLCKChea3AsWAHnibUcRWHeEFG2SBKlWYsDwOSoQ
+	 Rc8lIwgUfcmlmQf9tEOf2+4s1JKmZ5aC0KHWLDkmekY+of/4rVbbSuBqbAarRVs92V4nH
+	 lTTpWrxqiyS5vzvQGal8lLI3J9ZWcmHY9fg+zRbZ20il0/qfbc8MYeScONvUNvfJkpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444757;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FCZkJeE7YgVmHEwQ94dZuXkcelyN0LqCV3gzep9eP9k=;
-	b=prDLbR5Hi6I5GrtF2d/GA6IFGWLw2aLfxG8tz89qBOz/hBixhUC4mbUSbiwX247PyXeD
-	 O1fS/MME96kIh3DH71Ab421NG+cN+yMYb0bO3EHzGxqZNJPHgvKQyiUdC2+QCTqh0xmXv
-	 D2MzrI+xwij0DwnFLBWknI6iay0WkhRWIfJvaXyEFotLVt64YM6g4H3VOJrFDLdgfFIpf
-	 ecRcJU1khGrOtBILwoIGZ/x3tu9IVkMHPlOeRK3uyiaVGkKNJMVL71x3IBkQ/NVBJGK+j
-	 YZ0GguF6FOw9v8VtVVMw9FZYcmU4fMt669BMGO/1g4LmXw5VrfPLFBrLUJyqzb1Vi0A==
+	bh=Eat3HrBOPRjiKL/2pxFXC2b6rfty8rl2q9nGu8eOQP0=;
+	b=WguBi9MR0vdnN56SHleYssRnGM1TpRUZ7KTfMVkeVwk0s2eYcKEcne/bbAt2cJbTsMHa
+	 p1uF2dXMIOsElsxuampe/PAieZIRPxy34nwYSXSMsbqMJI6ovsIfS7iGsJhS373kR69eg
+	 vVfGOBqtsMUQBLRlnAd28a04PdfXq8aUQRrRcdFc+oMO6AmAQcxJyg/4jvr8DQjJGTY6F
+	 gQUqR6+C5//4Gg1j9TOMbgrn6+wpvXt6qYl6P7VTMVl3YZO9jBrIkXB2A+sZeE3Ru/UwE
+	 jodwF4stV1t5EITXfguv1eTrlJfDtbbwvoQHncI7KOnmp+ptUQuPsMjTWk4YYKVBv8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GEx3JU5G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qvXVZCm7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234B6606A33B;
-	Wed, 16 Dec 2026 18:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8AC606A33D;
+	Wed, 16 Dec 2026 18:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GEx3JU5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FAA11F00936;
-	Wed, 16 Dec 2026 18:12:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qvXVZCm7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4978A1F00936;
+	Wed, 16 Dec 2026 18:12:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444754;
-	bh=FCZkJeE7YgVmHEwQ94dZuXkcelyN0LqCV3gzep9eP9k=;
+	s=korg; t=1797444756;
+	bh=Eat3HrBOPRjiKL/2pxFXC2b6rfty8rl2q9nGu8eOQP0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GEx3JU5GJZNVImnFULXYvYz60eYRvZkL59xcSp/KEg4rtSGCTeYrs9wYQNjiY0/cy
-	 3CJZZ1Lv/qhYM22fXw90eiQGWC/66TY/fkCoBqgYToOl5c3BdvLJJD+NXdiOQtNyOd
-	 k1Va2LzM96DKawn8sM3LyV9ShGFDPrfeIgCxDvoY=
+	b=qvXVZCm7rB5MLBKwUb5EbNjiDrO+uvsGjFtv7VsFH4CcLsIez9c//YITBU/YyeqKY
+	 ma+/njUfw9sjx6FsVIgfIpeCcKn7hTltzViUXHNdHP7xiHmjBDA7v5tcWsmZgDMAMV
+	 /FRpWSevlLoQGGCdDi6E3qsw8xAR2VnTERhx+InM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexey Charkov <alchark@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 220/540] net: via-rhine: Stop the NIC on platform device shutdown
-Date: Wed, 16 Dec 2026 15:47:57 +0100
-Message-ID: <20261216145252.257394838@linuxfoundation.org>
+Subject: [PATCH 6.1 203/540] bonding: reject IEEE 802.15.4 and 6LoWPAN devices in bond_enslave
+Date: Wed, 16 Dec 2026 15:47:40 +0100
+Message-ID: <20261216145251.807247413@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,61 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexey Charkov <alchark@gmail.com>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit 3d10dc3ae1f7c85375fb25f5e32bde0adb75089e ]
+[ Upstream commit 297ae15901733df7562a6781613fb49f3d270401 ]
 
-Close a running interface on platform device shutdown, so that the chip
-stops its receive DMA before kexec hands its memory to the next kernel.
-Do it in the driver, as the platform (OF) variant lacks a .shutdown
-callback and nothing else stops it, unlike for PCI, where the core
-clears bus mastering ahead of kexec.
+When the first non-Ethernet slave is enslaved to a bond,
+bond_setup_by_slave() copies slave_dev->type to the bond device.
+However, the bonding driver does not set up subsystem-specific
+mid-layer contexts or private structures:
 
-Keep incoming frames from landing in receive buffers the old kernel had
-allocated: on a WonderMedia WM8950 board, broadcast traffic alone
-corrupts the next kernel at random points as it decompresses and boots,
-hanging about a third of kexec attempts early on, e.g. with
-"unrecognized/unsupported processor variant".
+1. IEEE 802.15.4 routines (such as ieee802154_llsec_dump_table(),
+   nl-phy.c, and socket callbacks) identify WPAN devices by dev->type
+   alone and unconditionally dereference dev->ieee802154_ptr and
+   dev->ml_priv (ieee802154_mlme_ops). Because bonding never allocates
+   these, this results in a NULL pointer dereference.
 
-Fixes: 2d283862dc62 ("net: via-rhine: add OF bus binding")
-Signed-off-by: Alexey Charkov <alchark@gmail.com>
-Link: https://patch.msgid.link/20261113-vt8500-rhine-shutdown-v1-1-9448ea9548ec@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+2. The 6LoWPAN netdevice notifier (lowpan_event()) identifies devices
+   by dev->type == ARPHRD_6LOWPAN and treats netdev_priv(dev) as
+   struct lowpan_dev. On a bond master, netdev_priv() is struct bonding,
+   so writes to lowpan_dev(dev)->ctx.table flags on events like
+   NETDEV_DOWN corrupt the bonding driver's private state.
+
+The team driver closed an identical gap in commit 9043be310c6a ("team:
+reject CAN, IEEE 802.15.4 and 6LoWPAN devices in team_port_add"). Bonding
+previously only blocked CAN devices in commit 8ba68464e478 ("bonding:
+refuse to enslave CAN devices").
+
+Reject ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and ARPHRD_6LOWPAN
+devices in bond_enslave().
+
+Fixes: 872254dd6b1f ("net/bonding: Enable bonding to enslave non ARPHRD_ETHER")
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Reviewed-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261112130833.233208-1-skalpesh942@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/via/via-rhine.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/net/bonding/bond_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/via/via-rhine.c b/drivers/net/ethernet/via/via-rhine.c
-index 0fb15a17b5472..edd5d3766204f 100644
---- a/drivers/net/ethernet/via/via-rhine.c
-+++ b/drivers/net/ethernet/via/via-rhine.c
-@@ -2457,6 +2457,17 @@ static int rhine_remove_one_platform(struct platform_device *pdev)
- 	return 0;
- }
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index 375441075a129..3aaf1a9cdcfda 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1900,9 +1900,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	int link_reporting;
+ 	int res = 0, i;
  
-+static void rhine_shutdown_platform(struct platform_device *pdev)
-+{
-+	struct net_device *dev = platform_get_drvdata(pdev);
-+
-+	rtnl_lock();
-+	netif_device_detach(dev);
-+	if (netif_running(dev))
-+		dev_close(dev);
-+	rtnl_unlock();
-+}
-+
- static void rhine_shutdown_pci(struct pci_dev *pdev)
- {
- 	struct net_device *dev = pci_get_drvdata(pdev);
-@@ -2573,6 +2584,7 @@ static struct pci_driver rhine_driver_pci = {
- static struct platform_driver rhine_driver_platform = {
- 	.probe		= rhine_init_one_platform,
- 	.remove		= rhine_remove_one_platform,
-+	.shutdown	= rhine_shutdown_platform,
- 	.driver = {
- 		.name	= DRV_NAME,
- 		.of_match_table	= rhine_of_tbl,
+-	if (slave_dev->type == ARPHRD_CAN) {
++	if (slave_dev->type == ARPHRD_CAN ||
++	    slave_dev->type == ARPHRD_IEEE802154 ||
++	    slave_dev->type == ARPHRD_IEEE802154_MONITOR ||
++	    slave_dev->type == ARPHRD_6LOWPAN) {
+ 		BOND_NL_ERR(bond_dev, extack,
+-			    "CAN devices cannot be enslaved");
++			    "CAN, IEEE 802.15.4 and 6LoWPAN devices cannot be enslaved");
+ 		return -EPERM;
+ 	}
+ 
 -- 
 2.53.0
 
