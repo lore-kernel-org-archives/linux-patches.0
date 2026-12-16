@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439685;
-	b=o9rQgArJEiVDPmCjJ0vK48NkFes0BBRDiy+fpDggmT4bI+c19BzYXt5UZsjgE3RMRgz2
-	 20c55Cqx1GVz49uPWrJzvSVawOQt1GbzI+z1S/QleRc/ridpXxnTV4B60QeqOPCXjGx/e
-	 suEP++VEkWQYNuE0tHR546NNeHJp3oQYvmaEnNUPWgI/ZobjHo+pLNs7mzQwORTRXTy28
-	 XsIXOlXw/ivqNWlNDFL+wyyFkY7+Qx0V56ZxbUySEzc7lPNRCmrTtFB3nJ4Or8/lj4joK
-	 2kW9CHkceG6SLDG0SklE2ExvC4Sp1Du/0qrsQVP6xInH+FUBnW6gVdrEAUxlTt4myQA==
+	t=1797439688;
+	b=KotlBzR+m+obOoEQrp9YCpuJfkzZS/kKVDJNQzyPywwFXkUMNyFPdz2pp7nXyXgYK3hU
+	 n/rk6+gs5AlMLwW35QTdh6PvQEMJwjNumk22Fno2B32suvGOldPr3r/ru7JScYYg2nmBA
+	 +R/UkxxUCo5sEEwUPZofprv5qpdqHWVRr83OOv3gwIkuxz/yHcs/dsu1OsY2iB2S/V6BV
+	 taeQTB9UxoqxAyNOFF5u/du91HGZjSDdxKHyVLtt8eJlg9o24HcpcXZGr9QfK/wQdlUmd
+	 cJNaWhVYdol6YiELta2lS4APYzNfLDajq+hOvBzfh1nbwGu+rSIsctrRJyUGmZZCFwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qstdr7LuubD/B1W7WhJL24sarlRS2uBebQEvn2lSR6U=;
-	b=LG1MO5FaqQzluNv3BKDXNj4NTnsjkrCXNRd3ew8hSX0QrvptOtPFTz3g6zdSzSNV7aGO
-	 pbLSPydynT3JA/8jlgPvfS9h73w6s98Jbv6zfy/6O1RXUTg1KzOkNyL/446NyI3D/L+Xv
-	 9m4SKOLTRmxfkgDKDH9cA7KEuEB83OTb/gVlcSa/c5SXyE77mamXLduu8mCTtlRgcCVaE
-	 g14EeBozvAHLhUljND5CesjKqYFokdyA+FIRbp3UjtUr0i+1v5Pdva61OlTQomarquaDW
-	 IdiG04IXR5S1YB1eVKQWIGC5kAPAQMiVUYMC8ayhD8CqmNnIZb8O7wIKaDH+qz4+X4w==
+	bh=ObyxuH6NhbA6MgVqLtCLXhU0YbWtvCg1Z0VD03GC6XI=;
+	b=Eztg+Lm78fHi/x95QoGkVS4Y97e+IDN4xWKqGcFo2NUgnskHmblR11VkYNfaEi8MUzI8
+	 ixvZrZt+gEQUEueTmEAUHlRt8Mtg5oxn8r8mWIKxNpO27YktuaQUhPcEC2oqS+mrjXvQc
+	 Pdkz0QQ+9tnMUnPng95Txob9u8+Kkmri4X52LdJA7q7/9CF1dnzgqP+yTcS1lUdTBTOji
+	 Q8gWdHeyIENsYvpj2j8XOv5MwycOEoJEZiervxAQ9xTvQCA2+6z0GrnGVIb5RqgM3Ffxm
+	 5upuwQfDQevCA5Oxg0Pb2XlsbbjIFAf007dG8uTRE9KHnV9Zwkh+g/PrkL0BtvfC4zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNW5oG7z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNYub0oj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364AE606A31D;
-	Wed, 16 Dec 2026 16:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0082606A31D;
+	Wed, 16 Dec 2026 16:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNW5oG7z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A06D1F00936;
-	Wed, 16 Dec 2026 16:48:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNYub0oj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8E21F01568;
+	Wed, 16 Dec 2026 16:48:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439685;
-	bh=Qstdr7LuubD/B1W7WhJL24sarlRS2uBebQEvn2lSR6U=;
+	s=korg; t=1797439687;
+	bh=ObyxuH6NhbA6MgVqLtCLXhU0YbWtvCg1Z0VD03GC6XI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PNW5oG7z48GJplbD65UZ7Q6HYIKPeiLLdPd9enNb+apCVGJel6vfhWWC2LC7BBYXV
-	 kM/dRaCWnTsCIu7TMJxzYJDWMjGQFP8hmwL3lFuWQsCGr8KArN0H/caA1bw6Y/k2aI
-	 LYuGJ3pLnYiEyveSyiR6Skfs//mMbzpHDwoJ1TRE=
+	b=KNYub0ojDk8+qsVJF7+mimK0Q275JzemrfMoCg+maQaWu3N2smc8H5CYHXcD1UKJK
+	 OttAMIOin+YZEq9QikehFaLNSLWstGmpXDcmWDcYivxq2PMSr50TlYtCw0LaVXmVlS
+	 VU9JHv6kmZ8oe7hlLmzY3HJned5ZfDJf0VMkPh9g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH 6.18 785/986] mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
-Date: Wed, 16 Dec 2026 15:50:44 +0100
-Message-ID: <20261216145347.736888971@linuxfoundation.org>
+	Manik Bajpai <manik.bajpai@intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 6.18 759/986] media: intel/ipu6: serialize vma_list accesses in the DMA ops
+Date: Wed, 16 Dec 2026 15:50:18 +0100
+Message-ID: <20261216145347.113040819@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,73 +68,148 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Manik Bajpai <manik.bajpai@intel.com>
 
-commit 3e3ec3b71b19d577a49c28ec41f4b785be506606 upstream.
+commit 870d766e75582759e2cb3d214a4c39aad4b031ea upstream.
 
-DAMOS walk could be unexpectedly only partially performed.  It can happen
-when there are multiple schemes and the walk is requested after the
-previous walk is canceled.
+The ipu6 driver's vma_list data structure may be accessed from several
+processes simultaneously but there was no attempt made to serialise access
+to it. Do that now to avoid possible corruption.
 
-The expectation of DAMOS walk for a setup that has multiple schemes is
-that it will walk for one snapshot for all schemes.  To know if the walk
-for the one snapshot of a given scheme is done, each damos struct has the
-walk_completed field.  It is set when the walk for the given scheme is
-completed.  The walk skips schemes having the field set.  It is reset for
-all schemes when all the schemes get it set.
-
-damos_walk_cancel() cancels all existing walks.  But it does not reset the
-walk_completed field.  damos_walk_cancel() can be called at any kdamond
-loop iteration.  For example, due to DAMON context pause or DAMOS
-watermarks-caused deactivation.  It means that the function can be called
-while only some of the schemes completed their walks.  And users could
-request another walk after the canceled walk.  In the case, because some
-of the schemes still have walk_completed fields set, the walk for them is
-skipped.  As a result, DAMOS walk based user operations such as
-update_schemes_tried_bytes kdamond command could show incomplete output.
-
-Fix by unsetting the fields of all schemes in damos_walk_cancel().
-
-The user impact is not critical.  No crash or leak happens.  Only DAMOS
-based monitoring results retrieval could work unexpectedly, under the
-certain setup and the race.  Given the best effort nature of DAMON, such
-occasional monitoring quality degradation would be not critical.
-
-The issue has found from the Sashiko bug database.
-
-Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
-Cc: <stable@vger.kernel.org> # 6.14.x
+Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
+Cc: stable@vger.kernel.org
+Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/damon/core.c |    4 ++++
- 1 file changed, 4 insertions(+)
 ---
- mm/damon/core.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/media/pci/intel/ipu6/ipu6-dma.c |   44 ++++++++++++++++++--------------
+ drivers/media/pci/intel/ipu6/ipu6-mmu.c |    2 +
+ drivers/media/pci/intel/ipu6/ipu6-mmu.h |    2 +
+ 3 files changed, 30 insertions(+), 18 deletions(-)
 
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1959,6 +1959,7 @@ static void damos_walk_complete(struct d
- static void damos_walk_cancel(struct damon_ctx *ctx)
- {
- 	struct damos_walk_control *control;
-+	struct damos *s;
+--- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
+@@ -4,6 +4,7 @@
+  */
  
- 	mutex_lock(&ctx->walk_control_lock);
- 	control = ctx->walk_control;
-@@ -1966,6 +1967,9 @@ static void damos_walk_cancel(struct dam
+ #include <linux/cacheflush.h>
++#include <linux/cleanup.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/iova.h>
+ #include <linux/list.h>
+@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bu
+ 	struct vm_info *info;
+ 	struct ipu6_mmu *mmu = sys->mmu;
  
- 	if (!control)
- 		return;
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
 +
-+	damon_for_each_scheme(s, ctx)
-+		s->walk_completed = false;
- 	control->canceled = true;
- 	complete(&control->completion);
- 	mutex_lock(&ctx->walk_control_lock);
++		offset = dma_handle - info->ipu6_iova;
++		if (WARN_ON(size > (info->size - offset)))
++			return;
+ 
+-	offset = dma_handle - info->ipu6_iova;
+-	if (WARN_ON(size > (info->size - offset)))
+-		return;
++		vaddr = info->vaddr + offset;
++	}
+ 
+-	vaddr = info->vaddr + offset;
+ 	clflush_cache_range(vaddr, size);
+ }
+ EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, "INTEL_IPU6");
+@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_dev
+ 	info->pages = pages;
+ 	info->ipu6_iova = *dma_handle;
+ 	info->size = size;
+-	list_add(&info->list, &mmu->vma_list);
++	scoped_guard(mutex, &mmu->vma_lock)
++		list_add(&info->list, &mmu->vma_list);
+ 
+ 	return info->vaddr;
+ 
+@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_devic
+ 	if (WARN_ON(!iova))
+ 		return;
+ 
+-	info = get_vm_info(mmu, dma_handle);
+-	if (WARN_ON(!info))
+-		return;
++	scoped_guard(mutex, &mmu->vma_lock) {
++		info = get_vm_info(mmu, dma_handle);
++		if (WARN_ON(!info))
++			return;
+ 
+-	if (WARN_ON(!info->vaddr))
+-		return;
++		if (WARN_ON(!info->vaddr))
++			return;
+ 
+-	if (WARN_ON(!info->pages))
+-		return;
++		if (WARN_ON(!info->pages))
++			return;
+ 
+-	list_del(&info->list);
++		list_del(&info->list);
++		pages = info->pages;
++	}
+ 
+ 	size = PAGE_ALIGN(size);
+ 
+-	pages = info->pages;
+-
+ 	vunmap(vaddr);
+ 
+ 	for (i = 0; i < PHYS_PFN(size); i++) {
+@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device
+ 	size_t i;
+ 	int ret;
+ 
++	guard(mutex)(&mmu->vma_lock);
++
+ 	info = get_vm_info(mmu, iova);
+ 	if (!info)
+ 		return -EFAULT;
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
+@@ -783,6 +783,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct de
+ 	mmu->tlb_invalidate = tlb_invalidate;
+ 	mmu->ready = false;
+ 	INIT_LIST_HEAD(&mmu->vma_list);
++	mutex_init(&mmu->vma_lock);
+ 	spin_lock_init(&mmu->ready_lock);
+ 
+ 	mmu->dmap = alloc_dma_mapping(isp);
+@@ -803,4 +804,5 @@ void ipu6_mmu_cleanup(struct ipu6_mmu *m
+ 	iova_cache_put();
+ 	put_iova_domain(&dmap->iovad);
+ 	kfree(dmap);
++	mutex_destroy(&mmu->vma_lock);
+ }
+--- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
++++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
+@@ -8,6 +8,7 @@
+ #define PSYS_MMID 0
+ 
+ #include <linux/list.h>
++#include <linux/mutex.h>
+ #include <linux/spinlock_types.h>
+ #include <linux/types.h>
+ 
+@@ -47,6 +48,7 @@ struct ipu6_mmu {
+ 
+ 	struct ipu6_dma_mapping *dmap;
+ 	struct list_head vma_list;
++	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
+ 
+ 	struct page *trash_page;
+ 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
 
 
