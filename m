@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439242;
-	b=IlNOE6THOm5B+KYFoF5suD/zUZzFmiwwYy9oZRtPQuaKwJzJYxHRRsyY8MDq4i3iTrHy
-	 g8yIYtxCCKVMpY0f84R+NOXet4zMYcuM/HNEN2G99SZ/Tqq0pqZdPxozzoi85+MlgfBCZ
-	 3Oz1IgGZub2mRDIKUODZsxrap7fIh7nbfWty3rqmqBz2hqzBRE84kMGBu9UFTuRe32z75
-	 8zCx2dwvtFEgnQfg1j4taxi2BKrWOuaF52MQA76C6qv1ecM/klMMInjJc00vxhsqRaNO9
-	 pNQ+r/mJT6NQfwJXZAosw9dPfx1LI/Me/2yTAzfu2Emd6vBl75b2H1KaZWZluS84IuQ==
+	t=1797439244;
+	b=jSJEkJZ3mLiIlGl+VsqA8bzKv7G6qGRydwe9x+SFz2FcZeWovFsRGv9LY464at7zUHcX
+	 e30jHrS9dqTLPZi9yxzNDrKt7crOdq822NBoR/8vHSdQVmDjx1yOeq8D32gozZ1NqtF5/
+	 qOFIVOSIYGcitewh61mMCu89PjJqj8W9aYTeMrpPHGD+lDGXkMt2Dy4LCv1DAit/nGmGF
+	 JkeIzuc4ezHKZTdY5p2JhtBkDlyMTeXRlP8ZBsD78s63iPwFIUd/pLj0IY2z9SZO4kmAZ
+	 XkBqBtScOGTmW1GdE3flqxFmlb32NwfSl2+fmHeYbGXACbH/+SF3VPGpoteOZS8+5OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439244;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qHz0iOHMpgIMOAwNym0GiFRPPEd4DXQgNmjBFmYh/s0=;
-	b=cS5kiBw9qYTRoDYIvilNgqDtavO/c8Ta9W50co17PfV21BYjDKYP+9/ZIMFXXOS9jCYp
-	 Ac2cqwk6n9l3NFNir07x95syfy9OeEmh63P8P9Txn9guE7fIiqyyQFj71ArzbGUFNmsEt
-	 9JSG+cqRxIrM/ag+R19SlsKDRZ16oarBwt7bcagSQoXsTd/hzCBzUcIojtilgpoIHpR4G
-	 Pa8W7Hv0N6LtjANjooJ1ZsrPLMvLHuzcK42kjLsX4sMPc4AQYmgs3iP60cbxpYFwT1oAM
-	 E4pxa6U2qj+sKrEqLovH+u1BI3vcokPbVv43kFYgJ6jLJ2MT0qYvxPz1cgc/3WaTOng==
+	bh=zr66CMNhFbX3HRuxvYqUm46m0SypGLwTXoq/n/2GWUc=;
+	b=22sq154YoNT2j/472GFl1PULwYuYfGDiocKbL92lHXF2wnXZPvRTiM2D2r42se6vcAjr
+	 5bWW1wai3XA46yDqy4PmzarM655vQ6pXEziiAQm0+z1RRn9M7nfvG5h0CBF3PhHVlI9jj
+	 NFWsT/IF0iGdp1IYZ5z3MpS8PbXgD/Nl6lEEzlFvRMEXsvvTDTp6b8ndDUbn61dFGYQgX
+	 EVXlNsZNg7Bzk4EfmgOj9SNkUrk0jE9cimKTBfWVr/34HV4GFadHPymBLt3XJBDQ8GCz7
+	 f/OlRoMMuBYr/alB3VbVT42JxYcCuDQZCgYjGYmA0Cg2t0lknobtK1qdjiuNMtjOCtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qxiCMXT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPFTKMn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC15606A322;
-	Wed, 16 Dec 2026 16:40:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C166B606A327;
+	Wed, 16 Dec 2026 16:40:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0qxiCMXT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603211F01566;
-	Wed, 16 Dec 2026 16:40:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPFTKMn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FCF11F01565;
+	Wed, 16 Dec 2026 16:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439241;
-	bh=qHz0iOHMpgIMOAwNym0GiFRPPEd4DXQgNmjBFmYh/s0=;
+	s=korg; t=1797439244;
+	bh=zr66CMNhFbX3HRuxvYqUm46m0SypGLwTXoq/n/2GWUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0qxiCMXTUlrtDZ+OR8uClHgMbX/Ssoo9J0mBRZ4bPmYEnXRXEl9DBbemBOQkcjVdU
-	 ZAjUmY2N89Rtylx0a2PJkWh3gySfd9SVk+GXc17x0cBtGZiDmMEyFO8eUVHgBLCDBr
-	 oEJHO20WcFGa8KRfVX2gEsLG/JWfMF9i1WxIFphA=
+	b=fPFTKMn+861q3gKTCQfySdZ9vX6SGMYSdV0Re3erAt7h2QhJm+8IJmjQ4y7ag4enY
+	 J2Znbk+ADqVGQ4XsHytkCcDkoE2EJEoOENG34l3lSYY1+oGSctIoM5d+2Ux7J/TszY
+	 +QGYrw2UmKkalr9uLB6gZOnpTWfBTiKyp3KitnT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Farrell <kaf@nwlink.com>,
-	stable <stable@kernel.org>,
-	Neill Kapron <nkapron@google.com>
-Subject: [PATCH 6.18 626/986] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
-Date: Wed, 16 Dec 2026 15:48:05 +0100
-Message-ID: <20261216145343.908666241@linuxfoundation.org>
+	stable@kernel.org,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.18 627/986] usb: gadget: m66592-udc: Free the IRQ before unmapping registers
+Date: Wed, 16 Dec 2026 15:48:06 +0100
+Message-ID: <20261216145343.931736847@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,52 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Farrell <kaf@nwlink.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
+commit 81fbc49e54cd8a8d10677878cc98a76d44797ea8 upstream.
 
-When p_hs_bint or c_hs_bint is 0, the driver selects the largest
-bInterval from 4 down to 1 for which the required bandwidth fits the
-maximum packet size. The original implementation intends to keep
-bInterval at 1 when required bandwidth exceeds the single-packet maximum,
-but the search loop instead decrements bInterval to 0 in that case.
+m66592_remove() unmaps the controller registers before removing its shared
+IRQ handler. Another device on the same IRQ can invoke m66592_irq() in
+that interval, and the handler reads and writes registers even when the
+controller has no enabled interrupt pending. CONFIG_DEBUG_SHIRQ can also
+invoke the handler from free_irq() after the mapping has gone away.
 
-A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
-reports it and substitutes a default:
+Shut down the sampling timer and mask the controller interrupt sources
+before unregistering the gadget. The timer can enable interrupts and
+invoke the gadget driver's disconnect callback, while gadget teardown
+clears the driver pointer and disables the controller's internal clocks.
+Then free the IRQ before unmapping the registers so the handler finishes
+while its MMIO mapping and private data are still valid.
 
-  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
+This issue was identified during our ongoing static-analysis research
+while reviewing kernel code.
 
-Stop the search at bInterval=1. Maintain existing clamping of
-wMaxPacketSize and warning about possible data loss when the required
-bandwidth cannot be accommodated.
-
-Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
-Signed-off-by: Kyle Farrell <kaf@nwlink.com>
-Cc: stable <stable@kernel.org>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
+Fixes: 4cf2503c6801 ("USB: m66592-udc: peripheral controller driver for M66592")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20261003034908.619696-1-mhun512@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_uac2.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/usb/gadget/udc/m66592-udc.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/function/f_uac2.c
-+++ b/drivers/usb/gadget/function/f_uac2.c
-@@ -728,11 +728,11 @@ static int set_ep_max_packet_size_bint(s
- 			bint = opts_bint;
- 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
- 		} else {
--			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
--			for (bint = 4; bint > 0; --bint) {
-+			/* select the largest bInterval that fits, or 1 if none fit */
-+			for (bint = 4; ; --bint) {
- 				max_size_bw = get_max_bw_for_bint(
- 					uac2_opts, bint, 8000, is_playback);
--				if (max_size_bw <= max_size_ep)
-+				if (max_size_bw <= max_size_ep || bint == 1)
- 					break;
- 			}
- 		}
+--- a/drivers/usb/gadget/udc/m66592-udc.c
++++ b/drivers/usb/gadget/udc/m66592-udc.c
+@@ -1515,12 +1515,16 @@ static const struct usb_gadget_ops m6659
+ static void m66592_remove(struct platform_device *pdev)
+ {
+ 	struct m66592		*m66592 = platform_get_drvdata(pdev);
+-
+-	usb_del_gadget_udc(&m66592->gadget);
++	unsigned long flags;
+ 
+ 	timer_shutdown_sync(&m66592->timer);
+-	iounmap(m66592->reg);
++	spin_lock_irqsave(&m66592->lock, flags);
++	m66592_write(m66592, 0, M66592_INTENB0);
++	spin_unlock_irqrestore(&m66592->lock, flags);
++
++	usb_del_gadget_udc(&m66592->gadget);
+ 	free_irq(platform_get_irq(pdev, 0), m66592);
++	iounmap(m66592->reg);
+ 	m66592_free_request(&m66592->ep[0].ep, m66592->ep0_req);
+ 	if (m66592->pdata->on_chip) {
+ 		clk_disable(m66592->clk);
 
 
