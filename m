@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445546;
-	b=aVVkxFKcMRelYcAh1VuK5sKQqwjU5wLGYYJ0Vy3P9QrpjSeKd1vfKMwBytDeatKix1ZO
-	 MHdstKou09A3gW+Gr+DyG8TJ6NLBynh3vippbG6zjMqrSHneXYJCkWpQGSqnN3uV8xX/a
-	 pcZaXEqKJ/+Geu2MpcLZCP6GH8enGrzt/reCeyLFHuNf3/Uh5OBf15uPm6MMP1QFvBdkj
-	 5mDM0/i9xWWq0RHw/PhqzLhYEsbXgcgklZYwAqw/7T+X9CMdIvrhXcXjDtEUZWLS2ffII
-	 zUywBQs/n7hKkhOGSMBTmGWiMM+lAlbRvKuA/esBvgPIToAkj4/CinBuQKdkpHuTrpQ==
+	t=1797445549;
+	b=WHTi0O3loV/OgitwuRAlFCKFmJBWa5NKlSzNC2fggAoIW4kFwE4JbmPq4IopbAOGKDRi
+	 P2vXvNUi4kHBuzN/nOLF1I9sdBLxaiCDSoYzVqYNKb0tdsnckd8gV0GhHUs/q9tcjnGsP
+	 7fZ8CxKEEg8aBGVfwKbGD1nEE1EupPaaSa+0SeZSlL/taJTH3N2oeWoQrDkeSGsGSWIYK
+	 3o+qwrs76SyKx+n6miq9ltTdPo6C0s4WCB/IWZ9LAC3igYVtCkrDlQUD4xOsYX8hDSrwa
+	 itGgEs/ydlVJ0BLUH/Nf2G8xGQO0vCy5609s2lsTp7WidwYxghOFm7jYUSFWUAvSeIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WfKvscaj3qT2y3v36AWQ0EOeqvBGY3lK5jHs1/DMCrE=;
-	b=ESWFflR1/KR0qaDByz/vicmuQzdkH8+70Vxkxq473hE450lviMxxDjqFaDTKOWjifJ83
-	 8ZLuWG8SBIhWTmg6I1ny1pq3hlst6ulB60j94pLLrF7RiOqKZHJyIji7Pm+wkOn+AaC4Y
-	 8N2GMsfTD57mU1IRkAeGtO12Nzmxejr0181X0TcnAagLVlGxsMOZE4/ZoNn1tPpVU5yRl
-	 uHAti44n1E9O84SWyXqYXDwfwsyQMUMaD70ty021VxLpO3sfxWXu56dom8mbYqcqIwSTa
-	 BA5X7S2K3Z563wj7CIjwRCLx7XkJyrb7vNhR2j9vk3+CmWDzHmBjD67khCfo1yvaBEA==
+	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
+	b=ksYgLV46quezygjZ1TOaFpCfrChpwE1P4kjC3bXC6kQ+nUXNBNFjaiEDy+SUPsMvwj2+
+	 0N/qxSuhuAEvDQvtd67SavEvrHnstPYqc/LtkVMISEw2GbaPvHw0Lr9NrI+EOHa0T353D
+	 TV3HWp43+GGd5GrDAe2Oc+T1/NpjZKlVw2mM9qihGRNhitnRFE1nlldSqf10nojiJ6Tr7
+	 nakCHpO1CDtskmQjCEDGTVvcTDX8woPhr7ekhQ+2/72wL135U9sqcuPi3/zP1dKFrZnCY
+	 V3TOfPtKmsO9Amz/loAX3QlDE1qfGgp9ARCpXgfVJJWCSBcR4uf7YbxE/7fdVHhLwRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKthI5WT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D433606A31D;
-	Wed, 16 Dec 2026 18:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF2D606A320;
+	Wed, 16 Dec 2026 18:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKthI5WT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F821F00936;
-	Wed, 16 Dec 2026 18:25:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC751F00936;
+	Wed, 16 Dec 2026 18:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445546;
-	bh=WfKvscaj3qT2y3v36AWQ0EOeqvBGY3lK5jHs1/DMCrE=;
+	s=korg; t=1797445549;
+	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aKthI5WTXtFwq2AqmpsqqA0S9Rqett75KMayonep/+fpcsGw2RZbBD5zVDLg3eNXf
-	 /4FRh9fSRlEmNuKsRB/uRodNSkaHv1uWQr/A6NerNaHSRiYhgOvi9kl7bjHUz6gMab
-	 ciaHFHvTRIUh0LEpuBgklsh6YEDBZ1OtGBWOIgfQ=
+	b=yPNvf4pC1eaCUKcQ/19rdaBLYEj1Lh2uLo/ccTN95VSVpsAj6pntlbikxDxUA3voX
+	 gxVf6IRO6U5A75hDE1aAft1yBUl2vBVNwAr1fv83yons2TKyc5Dz1e5o97tJmSWjav
+	 GX82x9qveuiRUi1W7/PNAhygDuPpryx6LsNKX5Hk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jann Horn <jannh@google.com>,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.1 492/540] KEYS: Reject keyring creation with overridden credentials
-Date: Wed, 16 Dec 2026 15:52:29 +0100
-Message-ID: <20261216145259.812968572@linuxfoundation.org>
+	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
+	Linus Walleij <linusw@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.1 501/540] mmc: mmci: do not count a data CRC error as a complete transfer
+Date: Wed, 16 Dec 2026 15:52:38 +0100
+Message-ID: <20261216145300.051603320@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,63 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Mateusz Nowicki <mateusz.nowicki@posteo.net>
 
-commit fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a upstream.
+commit f904000c6cd503a7c81c6424dd6bbcccc4043bee upstream.
 
-Creating a thread, process, or session keyring in lookup_user_key()
-installs new task credentials via commit_creds(), which triggers a
-BUG_ON() when the task runs with overridden credentials.
+With datacnt_useless (STM32 variants) success is 0 on a data error and
+a CRC error subtracts one from it. bytes_xfered becomes 0xfffffe00 and
+mmc_blk completes the whole request as successful, although the
+controller stopped at the failing block. Reads return stale data and
+writes are lost without any error.
 
-Reject KEY_LOOKUP_CREATE with -EPERM when credentials are overridden.
+Tested on the STM32MP257F-DK eMMC in HS200 with a forced bad tuning:
+without this change 5 of 14 reads returned zeros, with it all 10 reads
+were correct.
 
-Cc: stable@vger.kernel.org # v5.10+
-Fixes: 3b11a1decef0 ("CRED: Differentiate objective and effective subjective credentials on a task")
-Suggested-by: Jann Horn <jannh@google.com>
-Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261127121433.2400766-2-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: b79220b3e0af ("mmc: mmci: add variant property to not read datacnt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/security/keys/core.rst |    3 ++-
- security/keys/process_keys.c         |    6 +++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/mmc/host/mmci.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -168,7 +168,8 @@ The key service provides a number of fea
-      If a process attempts to access its session keyring when it doesn't have
-      one, the default user session keyring for its current UID is returned
-      without being installed into its credentials.  If creation is requested,
--     an anonymous session keyring is installed.
-+     an anonymous session keyring is installed, failing with -EPERM if
-+     credentials are overridden.
- 
-   *  Each user has two quotas against which the keys they own are tracked. One
-      limits the total number of keys and keyrings, the other limits the total
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -577,7 +577,8 @@ bool lookup_user_key_possessed(const str
-  * to a key or the best found key was a negative key; -EKEYREVOKED or
-  * -EKEYEXPIRED if the best found key was revoked or expired; -EACCES if the
-  * found key doesn't grant the requested permit or the LSM denied access to it;
-- * or -ENOMEM if a special keyring couldn't be created.
-+ * -ENOMEM if a special keyring couldn't be created; or -EPERM if KEY_LOOKUP_CREATE
-+ * is requested while credentials are overridden.
-  *
-  * In the case of a successful return, the possession attribute is set on the
-  * returned key reference.
-@@ -596,6 +597,9 @@ key_ref_t lookup_user_key(key_serial_t i
- 	key_ref_t key_ref, skey_ref;
- 	int ret;
- 
-+	if ((lflags & KEY_LOOKUP_CREATE) && current_cred() != current_real_cred())
-+		return ERR_PTR(-EPERM);
-+
- try_again:
- 	ctx.cred = get_current_cred();
- 	key_ref = ERR_PTR(-ENOKEY);
+--- a/drivers/mmc/host/mmci.c
++++ b/drivers/mmc/host/mmci.c
+@@ -1310,8 +1310,9 @@ mmci_data_irq(struct mmci_host *host, st
+ 		dev_dbg(mmc_dev(host->mmc), "MCI ERROR IRQ, status 0x%08x at 0x%08x\n",
+ 			status_err, success);
+ 		if (status_err & MCI_DATACRCFAIL) {
+-			/* Last block was not successful */
+-			success -= 1;
++			/* Last block was not successful, nothing counted when DATACNT is useless */
++			if (success)
++				success -= 1;
+ 			data->error = -EILSEQ;
+ 		} else if (status_err & MCI_DATATIMEOUT) {
+ 			data->error = -ETIMEDOUT;
 
 
