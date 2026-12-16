@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436848;
-	b=NqsqGrUjvljoArGSth7n7yYxzsu/oek89YpHNkSno4nk4P0y1PTMd0id7ld3a2YM5uVy
-	 Og6DudR3KrLar4W1av10w3V6cmdHDZ955YUbcu/rFTP0GDD2Duh5JipUJa6QtNQ45y15o
-	 BRucT8WlkjM1JH4djyE64ghqmA3opLMRR50BPjJJ2CuIT3NwOjEqGMR8Jp/bJzGPYNgIW
-	 o304DjCc/kLwEu7IvMs0St92G2GldOhXfKZnSDgIAXK8YcmCSQvkYtzBOuSjnwnBuuErZ
-	 /XcqzTDAK/vsvl9Mxo9GRhaM1NoYa59m4Y5I169up4oW+8U3/7PtPsluTaxkY8yfsbQ==
+	t=1797436851;
+	b=YtQzXVV46hwYwPh/32mCR6ilgc4RsXrIEbFwBeEu+GN03gAsK2prME18/UXWp/kjV7Z9
+	 zQiiEzBuSF7dnN+RGV1NuYSmninZhyh5gZoueg77G4Cx+QISAShiAT841KhO43LlSrFb6
+	 gs6ft/eVzHEXq/SxJ88EZeJEoK20eSwMcuA9RgmrURMToAWC1Fyb4LiLUeQivC8srRqxa
+	 ekxXcfjIjbaXDVkdIveDjYkEqQzA4Y9Mrq0nskVI1meXIyN44EYSJodPTz+YIVixsbVm7
+	 bPSuYQWz/MzLHSpzP+WQdX20yKHqFDedoUCn4tixn/k5Xvs4k/aLrHhQx6fvhZL7sWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/ejUJf0mqJkS9fcBlQEAnZJr4Pe7jXrEu5b8e5vvKOc=;
-	b=lCpAngK/6x9ZWN00dXMJ6R+ZsZov3JJeN3g9RsigWMvaiJzbqHPgzqAVnLGO/O/dY9cv
-	 l6K+2Wi/uOnzBMk5VLgU6YHHQWbPaFLlDGh3T43cKPxhRNEUnTkYq6pAbj3oDMdtonOQd
-	 J6qk+CbvaFhjxMsvbYTOPVKYJ9ovTxE0K9ofwuN+Ko1aXM2MS6BPu1MergWlyRin76+RT
-	 3Pb3nOYqFVvET735CLW7WzuCrLo5sHT5/oU5945dXARJTgR4JaJ6dkLUeE4aSr/1jkoFF
-	 UwXSCGxDFmi02rAa2VeueJn/8c/Wh6UX/dXDMc+jhB6YDYC61AiL/9NcuWCO3OlFy4Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=w0WV4jWbI5B7baPj08GNh4wccHsGS57C93oowQ1s50Y=;
+	b=U+L8m4BaNa221PX9dBBgwwAoYGVGqtkymCPa8Pkvt+bIpp0ZG4XOhmPwBvGO/DaLaIuy
+	 of68ssEhKZQWzhrPrnQQI1Ho6rCJGAct32pwTohCiArUpS1+HcuZ504z3BbrogXOmmPv+
+	 ndZf7s8raDky3tjsvbUIcg3Qocmp+zmb5rsNQK4DK26I9weXTLJ4o1i6/XPnXZQ4gd9lx
+	 groU55l4sKGJAfKgh9ji7wGLCRwqZ5ls361/8VXBP3NECqW6x2/5qNKngJMWcQWtvym8B
+	 R9sTM4sA2Dynd9HN+G2R43LRcFHG/mWJimCy4/4kX36/SN2SozFNTK2nM54PI8D4FXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUzrkBBq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzSZ8cHn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DA3606A31D;
-	Wed, 16 Dec 2026 16:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28E9606A31D;
+	Wed, 16 Dec 2026 16:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lUzrkBBq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604191F00936;
-	Wed, 16 Dec 2026 16:00:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzSZ8cHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AEC11F00936;
+	Wed, 16 Dec 2026 16:00:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436847;
-	bh=/ejUJf0mqJkS9fcBlQEAnZJr4Pe7jXrEu5b8e5vvKOc=;
+	s=korg; t=1797436850;
+	bh=w0WV4jWbI5B7baPj08GNh4wccHsGS57C93oowQ1s50Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lUzrkBBqlxPlJrzgBiwGjEgEGW9d4//N/wwPQStxrtmcsrOPnd7ec/rs0zXJXRTtI
-	 tedoGQURoasz84zPZybBTMfHuXRm34NpBELbduC1KDJYbvcITyewS53Szr3dGwrbSu
-	 MjCcIQp8c5mFn4ugSSg6pImXubdkD1iL9UfWLg/w=
+	b=qzSZ8cHnq7cbh4ABdErSAJEb+tB9g0hKiwbSX4fRgKs5HhdysyM1Rl9Un1kAsyYNU
+	 Bhihy13FuZ5tPDq+5dyifcIHBjB6ybvl/jC6RxTjOMm8UXiAedxoH15/cdonWx186w
+	 Shx7ISlK9E4pnPhjTlo00Yppg6xDy+5WEQJlHQH8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Farhan Ali <alifm@linux.ibm.com>,
-	Tobias Schumacher <ts@linux.ibm.com>,
+	Benjamin Block <bblock@linux.ibm.com>,
 	Gerd Bayer <gbayer@linux.ibm.com>,
 	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 079/986] s390/pci: Migrate s390 IRQ logic to IRQ domain API
-Date: Wed, 16 Dec 2026 15:38:58 +0100
-Message-ID: <20261216145331.555429696@linuxfoundation.org>
+Subject: [PATCH 6.18 080/986] s390/pci: Fix cyclic dead-lock in zpci_zdev_put() and zpci_scan_devices()
+Date: Wed, 16 Dec 2026 15:38:59 +0100
+Message-ID: <20261216145331.580919357@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -65,628 +64,296 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tobias Schumacher <ts@linux.ibm.com>
+From: Benjamin Block <bblock@linux.ibm.com>
 
-[ Upstream commit f770950a4709af290f314e691897ec0003fbd8ae ]
+[ Upstream commit 4cb92fa763823d813d22b45b7f18fcf6e85a72ad ]
 
-s390 is one of the last architectures using the legacy API for setup and
-teardown of PCI MSI IRQs. Migrate the s390 IRQ allocation and teardown
-to the MSI parent domain API. For details, see:
+When triggering PCI device recovery by writing into the SysFS attribute
+`recover` of a Physical Function with existing child SR-IOV Virtual
+Functions, lockdep is reporting a possible deadlock between three
+threads:
 
-https://lore.kernel.org/lkml/20221111120501.026511281@linutronix.de
+         Thread (A)             Thread (B)             Thread (C)
+             |                      |                      |
+      recover_store()      zpci_scan_devices()    zpci_scan_devices()
+lock(pci_rescan_remove_lock)        |                      |
+             |                      |                      |
+             |                      |            zpci_bus_scan_busses()
+             |                      |             lock(zbus_list_lock)
+             |              zpci_add_device()              |
+             |          lock(zpci_add_remove_lock)         |
+             |                      |                      ┴
+             |                      |             zpci_bus_scan_bus()
+             |                      |         lock(pci_rescan_remove_lock)
+             ┴                      |
+      zpci_zdev_put()               |
+ lock(zpci_add_remove_lock)         |
+                                    ┴
+                              zpci_bus_get()
+                           lock(zbus_list_lock)
 
-In detail, create an MSI parent domain for each PCI domain. When a PCI
-device sets up MSI or MSI-X IRQs, the library creates a per-device IRQ
-domain for this device, which is used by the device for allocating and
-freeing IRQs.
+In zpci_bus_scan_busses() the `zbus_list_lock` is taken for the whole
+duration of the function, which also includes taking
+`pci_rescan_remove_lock`, among other things. But `zbus_list_lock` only
+really needs to protect the modification of the global registration
+`zbus_list`, it can be dropped while the functions within the list
+iteration run; this way we break the cycle above.
 
-The per-device domain delegates this allocation and freeing to the
-parent-domain. In the end, the corresponding callbacks of the parent
-domain are responsible for allocating and freeing the IRQs.
+Break up zpci_bus_scan_busses() into an "iterator" zpci_bus_get_next()
+that iterates over `zbus_list` element by element, and acquires and
+releases `zbus_list_lock` as necessary, but never keep holding it.
+References to `zpci_bus` objects are also acquired and released.
 
-The allocation is split into two parts:
-- zpci_msi_prepare() is called once for each device and allocates the
-  required resources. On s390, each PCI function has its own airq
-  vector and a summary bit, which must be configured once per function.
-  This is done in prepare().
-- zpci_msi_alloc() can be called multiple times for allocating one or
-  more MSI/MSI-X IRQs. This creates a mapping between the virtual IRQ
-  number in the kernel and the hardware IRQ number.
+The reference counting on `zpci_bus` objects is also changed so that all
+put() and get() operations are done under the protection of
+`zbus_list_lock`, and if the operation results in a modification of
+`zpci_bus_list`, this modification is done in the same critical section
+(apart the very first initialization). This way objects are never seen
+on the list that are about to be released and/or half-initialized.
 
-Freeing is split into two counterparts:
-- zpci_msi_free() reverts the effects of zpci_msi_alloc() and
-- zpci_msi_teardown() reverts the effects of zpci_msi_prepare(). This is
-  called once when all IRQs are freed before a device is removed.
-
-Since the parent domain in the end allocates the IRQs, the hwirq
-encoding must be unambiguous for all IRQs of all devices. This is
-achieved by encoding the hwirq using the devfn and the MSI index.
-
+Fixes: 14c87ba8123a ("s390/pci: separate zbus registration from scanning")
+Suggested-by: Niklas Schnelle <schnelle@linux.ibm.com>
+Signed-off-by: Benjamin Block <bblock@linux.ibm.com>
 Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Reviewed-by: Farhan Ali <alifm@linux.ibm.com>
-Signed-off-by: Tobias Schumacher <ts@linux.ibm.com>
 Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
 Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 Stable-dep-of: 44ae1baa5e5c ("s390/mm: Skip holes in identity mapping in set_memory()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/Kconfig           |   1 +
- arch/s390/include/asm/pci.h |   5 +
- arch/s390/pci/pci.c         |   6 +
- arch/s390/pci/pci_bus.c     |  18 +-
- arch/s390/pci/pci_irq.c     | 332 ++++++++++++++++++++++++------------
- 5 files changed, 247 insertions(+), 115 deletions(-)
+ .clang-format           |  1 +
+ arch/s390/pci/pci.c     |  6 ++-
+ arch/s390/pci/pci_bus.c | 98 +++++++++++++++++++++++++++++------------
+ arch/s390/pci/pci_bus.h | 15 ++++++-
+ 4 files changed, 91 insertions(+), 29 deletions(-)
 
-diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
-index 4a663929ebc31..d929e1f6885ec 100644
---- a/arch/s390/Kconfig
-+++ b/arch/s390/Kconfig
-@@ -250,6 +250,7 @@ config S390
- 	select HOTPLUG_SMT
- 	select IOMMU_HELPER		if PCI
- 	select IOMMU_SUPPORT		if PCI
-+	select IRQ_MSI_LIB		if PCI
- 	select KASAN_VMALLOC if KASAN
- 	select LOCK_MM_AND_FIND_VMA
- 	select MMU_GATHER_MERGE_VMAS
-diff --git a/arch/s390/include/asm/pci.h b/arch/s390/include/asm/pci.h
-index a32f465ecf73a..c0ff19dab5807 100644
---- a/arch/s390/include/asm/pci.h
-+++ b/arch/s390/include/asm/pci.h
-@@ -5,6 +5,7 @@
- #include <linux/pci.h>
- #include <linux/mutex.h>
- #include <linux/iommu.h>
-+#include <linux/irqdomain.h>
- #include <linux/pci_hotplug.h>
- #include <asm/pci_clp.h>
- #include <asm/pci_debug.h>
-@@ -109,6 +110,7 @@ struct zpci_bus {
- 	struct list_head	resources;
- 	struct list_head	bus_next;
- 	struct resource		bus_resource;
-+	struct irq_domain	*msi_parent_domain;
- 	int			topo;		/* TID if topo_is_tid, PCHID otherwise */
- 	int			domain_nr;
- 	u8			multifunction	: 1;
-@@ -310,6 +312,9 @@ int zpci_dma_exit_device(struct zpci_dev *zdev);
- /* IRQ */
- int __init zpci_irq_init(void);
- void __init zpci_irq_exit(void);
-+int zpci_set_irq(struct zpci_dev *zdev);
-+int zpci_create_parent_msi_domain(struct zpci_bus *zbus);
-+void zpci_remove_parent_msi_domain(struct zpci_bus *zbus);
+diff --git a/.clang-format b/.clang-format
+index f371a13b4d192..acf540abab056 100644
+--- a/.clang-format
++++ b/.clang-format
+@@ -747,6 +747,7 @@ ForEachMacros:
+   - 'ynl_attr_for_each_nested'
+   - 'ynl_attr_for_each_payload'
+   - 'zorro_for_each_dev'
++  - 'zpci_bus_for_each'
  
- /* FMB */
- int zpci_fmb_enable_device(struct zpci_dev *);
+ IncludeBlocks: Preserve
+ IncludeCategories:
 diff --git a/arch/s390/pci/pci.c b/arch/s390/pci/pci.c
-index c541019d91356..13e21b909a0c2 100644
+index 13e21b909a0c2..fda7a7ea38497 100644
 --- a/arch/s390/pci/pci.c
 +++ b/arch/s390/pci/pci.c
-@@ -718,6 +718,12 @@ int zpci_reenable_device(struct zpci_dev *zdev)
- 	if (rc)
+@@ -1158,6 +1158,7 @@ static void zpci_add_devices(struct list_head *scan_list)
+ 
+ int zpci_scan_devices(void)
+ {
++	struct zpci_bus *zbus;
+ 	LIST_HEAD(scan_list);
+ 	int rc;
+ 
+@@ -1166,7 +1167,10 @@ int zpci_scan_devices(void)
  		return rc;
  
-+	if (zdev->msi_nr_irqs > 0) {
-+		rc = zpci_set_irq(zdev);
-+		if (rc)
-+			return rc;
+ 	zpci_add_devices(&scan_list);
+-	zpci_bus_scan_busses();
++	zpci_bus_for_each(zbus) {
++		zpci_bus_scan_bus(zbus);
++		cond_resched();
 +	}
-+
- 	rc = zpci_iommu_register_ioat(zdev, &status);
- 	if (rc)
- 		zpci_disable_device(zdev);
-diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-index 45a1c36c5a54e..02fbb203b9739 100644
---- a/arch/s390/pci/pci_bus.c
-+++ b/arch/s390/pci/pci_bus.c
-@@ -15,6 +15,7 @@
- #include <linux/err.h>
- #include <linux/delay.h>
- #include <linux/seq_file.h>
-+#include <linux/irqdomain.h>
- #include <linux/jump_label.h>
- #include <linux/pci.h>
- #include <linux/printk.h>
-@@ -197,19 +198,27 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *zbus, struct zpci_dev *fr, s
- 	zbus->multifunction = zpci_bus_is_multifunction_root(fr);
- 	zbus->max_bus_speed = fr->max_bus_speed;
- 
-+	if (zpci_create_parent_msi_domain(zbus))
-+		goto out_free_domain;
-+
- 	/*
- 	 * Note that the zbus->resources are taken over and zbus->resources
- 	 * is empty after a successful call
- 	 */
- 	bus = pci_create_root_bus(NULL, ZPCI_BUS_NR, ops, zbus, &zbus->resources);
--	if (!bus) {
--		zpci_free_domain(zbus->domain_nr);
--		return -EFAULT;
--	}
-+	if (!bus)
-+		goto out_remove_msi_domain;
- 
- 	zbus->bus = bus;
-+	dev_set_msi_domain(&zbus->bus->dev, zbus->msi_parent_domain);
- 
  	return 0;
-+
-+out_remove_msi_domain:
-+	zpci_remove_parent_msi_domain(zbus);
-+out_free_domain:
-+	zpci_free_domain(zbus->domain_nr);
-+	return -ENOMEM;
  }
  
- static void zpci_bus_release(struct kref *kref)
-@@ -230,6 +239,7 @@ static void zpci_bus_release(struct kref *kref)
- 	mutex_lock(&zbus_list_lock);
- 	list_del(&zbus->bus_next);
- 	mutex_unlock(&zbus_list_lock);
-+	zpci_remove_parent_msi_domain(zbus);
+diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
+index 02fbb203b9739..f206933486a5a 100644
+--- a/arch/s390/pci/pci_bus.c
++++ b/arch/s390/pci/pci_bus.c
+@@ -152,23 +152,6 @@ int zpci_bus_scan_bus(struct zpci_bus *zbus)
+ 	return ret;
+ }
+ 
+-/* zpci_bus_scan_busses - Scan all registered busses
+- *
+- * Scan all available zbusses
+- *
+- */
+-void zpci_bus_scan_busses(void)
+-{
+-	struct zpci_bus *zbus = NULL;
+-
+-	mutex_lock(&zbus_list_lock);
+-	list_for_each_entry(zbus, &zbus_list, bus_next) {
+-		zpci_bus_scan_bus(zbus);
+-		cond_resched();
+-	}
+-	mutex_unlock(&zbus_list_lock);
+-}
+-
+ static bool zpci_bus_is_multifunction_root(struct zpci_dev *zdev)
+ {
+ 	return !s390_pci_no_rid && zdev->rid_available &&
+@@ -221,10 +204,29 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *zbus, struct zpci_dev *fr, s
+ 	return -ENOMEM;
+ }
+ 
+-static void zpci_bus_release(struct kref *kref)
++/**
++ * zpci_bus_release - Un-initialize resources associated with the zbus and
++ *		      free memory
++ * @kref:	refcount * that is part of struct zpci_bus
++ *
++ * MUST be called with `zbus_list_lock` held, but the lock is released during
++ * run of the function.
++ */
++static inline void zpci_bus_release(struct kref *kref)
++	__releases(&zbus_list_lock)
+ {
+ 	struct zpci_bus *zbus = container_of(kref, struct zpci_bus, kref);
+ 
++	lockdep_assert_held(&zbus_list_lock);
++
++	list_del(&zbus->bus_next);
++	mutex_unlock(&zbus_list_lock);
++
++	/*
++	 * At this point no-one should see this object, or be able to get a new
++	 * reference to it.
++	 */
++
+ 	if (zbus->bus) {
+ 		pci_lock_rescan_remove();
+ 		pci_stop_root_bus(zbus->bus);
+@@ -236,16 +238,19 @@ static void zpci_bus_release(struct kref *kref)
+ 		pci_unlock_rescan_remove();
+ 	}
+ 
+-	mutex_lock(&zbus_list_lock);
+-	list_del(&zbus->bus_next);
+-	mutex_unlock(&zbus_list_lock);
+ 	zpci_remove_parent_msi_domain(zbus);
  	kfree(zbus);
  }
  
-diff --git a/arch/s390/pci/pci_irq.c b/arch/s390/pci/pci_irq.c
-index 836db17f4e8f6..13ac24cb0940a 100644
---- a/arch/s390/pci/pci_irq.c
-+++ b/arch/s390/pci/pci_irq.c
-@@ -7,6 +7,7 @@
- #include <linux/kernel_stat.h>
- #include <linux/pci.h>
- #include <linux/msi.h>
-+#include <linux/irqchip/irq-msi-lib.h>
- #include <linux/smp.h>
- 
- #include <asm/isc.h>
-@@ -98,7 +99,7 @@ static int zpci_clear_directed_irq(struct zpci_dev *zdev)
+-static void zpci_bus_put(struct zpci_bus *zbus)
++static inline void __zpci_bus_get(struct zpci_bus *zbus)
++{
++	lockdep_assert_held(&zbus_list_lock);
++	kref_get(&zbus->kref);
++}
++
++static inline void zpci_bus_put(struct zpci_bus *zbus)
+ {
+-	kref_put(&zbus->kref, zpci_bus_release);
++	kref_put_mutex(&zbus->kref, zpci_bus_release, &zbus_list_lock);
  }
  
- /* Register adapter interruptions */
--static int zpci_set_irq(struct zpci_dev *zdev)
-+int zpci_set_irq(struct zpci_dev *zdev)
- {
- 	int rc;
- 
-@@ -126,27 +127,53 @@ static int zpci_clear_irq(struct zpci_dev *zdev)
- static int zpci_set_irq_affinity(struct irq_data *data, const struct cpumask *dest,
- 				 bool force)
- {
--	struct msi_desc *entry = irq_data_get_msi_desc(data);
--	struct msi_msg msg = entry->msg;
--	int cpu_addr = smp_cpu_get_cpu_address(cpumask_first(dest));
-+	irq_data_update_affinity(data, dest);
-+	return IRQ_SET_MASK_OK;
-+}
- 
--	msg.address_lo &= 0xff0000ff;
--	msg.address_lo |= (cpu_addr << 8);
--	pci_write_msi_msg(data->irq, &msg);
-+/*
-+ * Encode the hwirq number for the parent domain. The encoding must be unique
-+ * for each IRQ of each device in the parent domain, so it uses the devfn to
-+ * identify the device and the msi_index to identify the IRQ within that device.
-+ */
-+static inline u32 zpci_encode_hwirq(u8 devfn, u16 msi_index)
-+{
-+	return (devfn << 16) | msi_index;
-+}
- 
--	return IRQ_SET_MASK_OK;
-+static inline u16 zpci_decode_hwirq_msi_index(irq_hw_number_t hwirq)
-+{
-+	return hwirq & 0xffff;
-+}
-+
-+static void zpci_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
-+{
-+	struct msi_desc *desc = irq_data_get_msi_desc(data);
-+	struct zpci_dev *zdev = to_zpci_dev(desc->dev);
-+
-+	if (irq_delivery == DIRECTED) {
-+		int cpu = cpumask_first(irq_data_get_affinity_mask(data));
-+
-+		msg->address_lo = zdev->msi_addr & 0xff0000ff;
-+		msg->address_lo |= (smp_cpu_get_cpu_address(cpu) << 8);
-+	} else {
-+		msg->address_lo = zdev->msi_addr & 0xffffffff;
-+	}
-+	msg->address_hi = zdev->msi_addr >> 32;
-+	msg->data = zpci_decode_hwirq_msi_index(data->hwirq);
- }
- 
- static struct irq_chip zpci_irq_chip = {
- 	.name = "PCI-MSI",
--	.irq_unmask = pci_msi_unmask_irq,
--	.irq_mask = pci_msi_mask_irq,
-+	.irq_compose_msi_msg = zpci_compose_msi_msg,
- };
- 
- static void zpci_handle_cpu_local_irq(bool rescan)
- {
- 	struct airq_iv *dibv = zpci_ibv[smp_processor_id()];
- 	union zpci_sic_iib iib = {{0}};
-+	struct irq_domain *msi_domain;
-+	irq_hw_number_t hwirq;
- 	unsigned long bit;
- 	int irqs_on = 0;
- 
-@@ -164,7 +191,9 @@ static void zpci_handle_cpu_local_irq(bool rescan)
+ static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
+@@ -257,7 +262,7 @@ static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
+ 		if (!zbus->multifunction)
  			continue;
- 		}
- 		inc_irq_stat(IRQIO_MSI);
--		generic_handle_irq(airq_iv_get_data(dibv, bit));
-+		hwirq = airq_iv_get_data(dibv, bit);
-+		msi_domain = (struct irq_domain *)airq_iv_get_ptr(dibv, bit);
-+		generic_handle_domain_irq(msi_domain, hwirq);
- 	}
- }
- 
-@@ -229,6 +258,8 @@ static void zpci_floating_irq_handler(struct airq_struct *airq,
- 				      struct tpi_info *tpi_info)
- {
- 	union zpci_sic_iib iib = {{0}};
-+	struct irq_domain *msi_domain;
-+	irq_hw_number_t hwirq;
- 	unsigned long si, ai;
- 	struct airq_iv *aibv;
- 	int irqs_on = 0;
-@@ -256,7 +287,9 @@ static void zpci_floating_irq_handler(struct airq_struct *airq,
- 				break;
- 			inc_irq_stat(IRQIO_MSI);
- 			airq_iv_lock(aibv, ai);
--			generic_handle_irq(airq_iv_get_data(aibv, ai));
-+			hwirq = airq_iv_get_data(aibv, ai);
-+			msi_domain = (struct irq_domain *)airq_iv_get_ptr(aibv, ai);
-+			generic_handle_domain_irq(msi_domain, hwirq);
- 			airq_iv_unlock(aibv, ai);
+ 		if (topo_is_tid == zbus->topo_is_tid && topo == zbus->topo) {
+-			kref_get(&zbus->kref);
++			__zpci_bus_get(zbus);
+ 			goto out_unlock;
  		}
  	}
-@@ -278,7 +311,9 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- 		zdev->aisb = *bit;
- 
- 		/* Create adapter interrupt vector */
--		zdev->aibv = airq_iv_create(msi_vecs, AIRQ_IV_DATA | AIRQ_IV_BITLOCK, NULL);
-+		zdev->aibv = airq_iv_create(msi_vecs,
-+					    AIRQ_IV_PTR | AIRQ_IV_DATA | AIRQ_IV_BITLOCK,
-+					    NULL);
- 		if (!zdev->aibv)
- 			return -ENOMEM;
- 
-@@ -290,146 +325,220 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- 	return 0;
+@@ -267,6 +272,44 @@ static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
+ 	return zbus;
  }
  
--int arch_setup_msi_irqs(struct pci_dev *pdev, int nvec, int type)
-+bool arch_restore_msi_irqs(struct pci_dev *pdev)
- {
--	unsigned int hwirq, msi_vecs, irqs_per_msi, i, cpu;
- 	struct zpci_dev *zdev = to_zpci(pdev);
--	struct msi_desc *msi;
--	struct msi_msg msg;
--	unsigned long bit;
--	int cpu_addr;
--	int rc, irq;
- 
-+	zpci_set_irq(zdev);
-+	return true;
-+}
-+
-+static struct airq_struct zpci_airq = {
-+	.handler = zpci_floating_irq_handler,
-+	.isc = PCI_ISC,
-+};
-+
-+static void zpci_msi_teardown_directed(struct zpci_dev *zdev)
++/**
++ * zpci_bus_get_next - get the next zbus object from given position in the list
++ * @pos:	current position/cursor in the global zbus list
++ *
++ * Acquires and releases references as the cursor iterates (might also free/
++ * release the cursor). Is tolerant of concurrent operations on the list.
++ *
++ * To begin the iteration, set *@pos to %NULL before calling the function.
++ *
++ * *@pos is set to %NULL in cases where either the list is empty, or *@pos is
++ * the last element in the list.
++ *
++ * Context: Process context. May sleep.
++ */
++void zpci_bus_get_next(struct zpci_bus **pos)
 +{
-+	airq_iv_free(zpci_ibv[0], zdev->msi_first_bit, zdev->max_msi);
-+	zdev->msi_first_bit = -1U;
-+	zdev->msi_nr_irqs = 0;
-+}
++	struct zpci_bus *curp = *pos, *next = NULL;
 +
-+static void zpci_msi_teardown_floating(struct zpci_dev *zdev)
-+{
-+	airq_iv_release(zdev->aibv);
-+	zdev->aibv = NULL;
-+	airq_iv_free_bit(zpci_sbv, zdev->aisb);
- 	zdev->aisb = -1UL;
- 	zdev->msi_first_bit = -1U;
-+	zdev->msi_nr_irqs = 0;
-+}
-+
-+static void zpci_msi_teardown(struct irq_domain *domain, msi_alloc_info_t *arg)
-+{
-+	struct zpci_dev *zdev = to_zpci_dev(domain->dev);
-+
-+	zpci_clear_irq(zdev);
-+	if (irq_delivery == DIRECTED)
-+		zpci_msi_teardown_directed(zdev);
++	mutex_lock(&zbus_list_lock);
++	if (curp)
++		next = list_next_entry(curp, bus_next);
 +	else
-+		zpci_msi_teardown_floating(zdev);
++		next = list_first_entry(&zbus_list, typeof(*curp), bus_next);
++
++	if (list_entry_is_head(next, &zbus_list, bus_next))
++		next = NULL;
++
++	if (next)
++		__zpci_bus_get(next);
++
++	*pos = next;
++	mutex_unlock(&zbus_list_lock);
++
++	/* zpci_bus_put() might drop refcount to 0 and locks zbus_list_lock */
++	if (curp)
++		zpci_bus_put(curp);
 +}
 +
-+static int zpci_msi_prepare(struct irq_domain *domain,
-+			    struct device *dev, int nvec,
-+			    msi_alloc_info_t *info)
-+{
-+	struct zpci_dev *zdev = to_zpci_dev(dev);
-+	struct pci_dev *pdev = to_pci_dev(dev);
-+	unsigned long bit;
-+	int msi_vecs, rc;
+ static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
+ {
+ 	struct zpci_bus *zbus;
+@@ -278,9 +321,6 @@ static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
+ 	zbus->topo = topo;
+ 	zbus->topo_is_tid = topo_is_tid;
+ 	INIT_LIST_HEAD(&zbus->bus_next);
+-	mutex_lock(&zbus_list_lock);
+-	list_add_tail(&zbus->bus_next, &zbus_list);
+-	mutex_unlock(&zbus_list_lock);
  
- 	msi_vecs = min_t(unsigned int, nvec, zdev->max_msi);
- 	if (msi_vecs < nvec) {
--		pr_info("%s requested %d irqs, allocate system limit of %d",
-+		pr_info("%s requested %d IRQs, allocate system limit of %d\n",
- 			pci_name(pdev), nvec, zdev->max_msi);
- 	}
+ 	kref_init(&zbus->kref);
+ 	INIT_LIST_HEAD(&zbus->resources);
+@@ -290,6 +330,10 @@ static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
+ 	zbus->bus_resource.flags = IORESOURCE_BUS;
+ 	pci_add_resource(&zbus->resources, &zbus->bus_resource);
  
- 	rc = __alloc_airq(zdev, msi_vecs, &bit);
--	if (rc < 0)
-+	if (rc) {
-+		pr_err("Allocating adapter IRQs for %s failed\n", pci_name(pdev));
- 		return rc;
-+	}
- 
--	/*
--	 * Request MSI interrupts:
--	 * When using MSI, nvec_used interrupt sources and their irq
--	 * descriptors are controlled through one msi descriptor.
--	 * Thus the outer loop over msi descriptors shall run only once,
--	 * while two inner loops iterate over the interrupt vectors.
--	 * When using MSI-X, each interrupt vector/irq descriptor
--	 * is bound to exactly one msi descriptor (nvec_used is one).
--	 * So the inner loops are executed once, while the outer iterates
--	 * over the MSI-X descriptors.
--	 */
--	hwirq = bit;
--	msi_for_each_desc(msi, &pdev->dev, MSI_DESC_NOTASSOCIATED) {
--		if (hwirq - bit >= msi_vecs)
--			break;
--		irqs_per_msi = min_t(unsigned int, msi_vecs, msi->nvec_used);
--		irq = __irq_alloc_descs(-1, 0, irqs_per_msi, 0, THIS_MODULE,
--					(irq_delivery == DIRECTED) ?
--					msi->affinity : NULL);
--		if (irq < 0)
--			return -ENOMEM;
-+	zdev->msi_first_bit = bit;
-+	zdev->msi_nr_irqs = msi_vecs;
-+	rc = zpci_set_irq(zdev);
-+	if (rc) {
-+		pr_err("Registering adapter IRQs for %s failed\n",
-+		       pci_name(pdev));
++	mutex_lock(&zbus_list_lock);
++	list_add_tail(&zbus->bus_next, &zbus_list);
++	mutex_unlock(&zbus_list_lock);
 +
-+		if (irq_delivery == DIRECTED)
-+			zpci_msi_teardown_directed(zdev);
-+		else
-+			zpci_msi_teardown_floating(zdev);
-+		return rc;
-+	}
-+	return 0;
-+}
- 
--		for (i = 0; i < irqs_per_msi; i++) {
--			rc = irq_set_msi_desc_off(irq, i, msi);
--			if (rc)
--				return rc;
--			irq_set_chip_and_handler(irq + i, &zpci_irq_chip,
--						 handle_percpu_irq);
--		}
-+static int zpci_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
-+				 unsigned int nr_irqs, void *args)
-+{
-+	struct msi_desc *desc = ((msi_alloc_info_t *)args)->desc;
-+	struct zpci_dev *zdev = to_zpci_dev(desc->dev);
-+	struct zpci_bus *zbus = zdev->zbus;
-+	unsigned int cpu, hwirq;
-+	unsigned long bit;
-+	int i;
- 
--		msg.data = hwirq - bit;
--		if (irq_delivery == DIRECTED) {
--			if (msi->affinity)
--				cpu = cpumask_first(&msi->affinity->mask);
--			else
--				cpu = 0;
--			cpu_addr = smp_cpu_get_cpu_address(cpu);
-+	bit = zdev->msi_first_bit + desc->msi_index;
-+	hwirq = zpci_encode_hwirq(zdev->devfn, desc->msi_index);
- 
--			msg.address_lo = zdev->msi_addr & 0xff0000ff;
--			msg.address_lo |= (cpu_addr << 8);
-+	if (desc->msi_index + nr_irqs > zdev->max_msi)
-+		return -EINVAL;
- 
-+	for (i = 0; i < nr_irqs; i++) {
-+		irq_domain_set_info(domain, virq + i, hwirq + i,
-+				    &zpci_irq_chip, zdev,
-+				    handle_percpu_irq, NULL, NULL);
-+
-+		if (irq_delivery == DIRECTED) {
- 			for_each_possible_cpu(cpu) {
--				for (i = 0; i < irqs_per_msi; i++)
--					airq_iv_set_data(zpci_ibv[cpu],
--							 hwirq + i, irq + i);
-+				airq_iv_set_ptr(zpci_ibv[cpu], bit + i,
-+						(unsigned long)zbus->msi_parent_domain);
-+				airq_iv_set_data(zpci_ibv[cpu], bit + i, hwirq + i);
- 			}
- 		} else {
--			msg.address_lo = zdev->msi_addr & 0xffffffff;
--			for (i = 0; i < irqs_per_msi; i++)
--				airq_iv_set_data(zdev->aibv, hwirq + i, irq + i);
-+			airq_iv_set_ptr(zdev->aibv, bit + i,
-+					(unsigned long)zbus->msi_parent_domain);
-+			airq_iv_set_data(zdev->aibv, bit + i, hwirq + i);
- 		}
--		msg.address_hi = zdev->msi_addr >> 32;
--		pci_write_msi_msg(irq, &msg);
--		hwirq += irqs_per_msi;
- 	}
- 
--	zdev->msi_first_bit = bit;
--	zdev->msi_nr_irqs = hwirq - bit;
--
--	rc = zpci_set_irq(zdev);
--	if (rc)
--		return rc;
--
--	return (zdev->msi_nr_irqs == nvec) ? 0 : zdev->msi_nr_irqs;
-+	return 0;
+ 	return zbus;
  }
  
--void arch_teardown_msi_irqs(struct pci_dev *pdev)
-+static void zpci_msi_clear_airq(struct irq_data *d, int i)
- {
--	struct zpci_dev *zdev = to_zpci(pdev);
--	struct msi_desc *msi;
--	unsigned int i;
--	int rc;
-+	struct msi_desc *desc = irq_data_get_msi_desc(d);
-+	struct zpci_dev *zdev = to_zpci_dev(desc->dev);
-+	unsigned long bit;
-+	unsigned int cpu;
-+	u16 msi_index;
+diff --git a/arch/s390/pci/pci_bus.h b/arch/s390/pci/pci_bus.h
+index ae3d7a9159bde..e440742e3145f 100644
+--- a/arch/s390/pci/pci_bus.h
++++ b/arch/s390/pci/pci_bus.h
+@@ -15,7 +15,20 @@ int zpci_bus_device_register(struct zpci_dev *zdev, struct pci_ops *ops);
+ void zpci_bus_device_unregister(struct zpci_dev *zdev);
  
--	/* Disable interrupts */
--	rc = zpci_clear_irq(zdev);
--	if (rc)
--		return;
-+	msi_index = zpci_decode_hwirq_msi_index(d->hwirq);
-+	bit = zdev->msi_first_bit + msi_index;
+ int zpci_bus_scan_bus(struct zpci_bus *zbus);
+-void zpci_bus_scan_busses(void);
++void zpci_bus_get_next(struct zpci_bus **pos);
++
++/**
++ * zpci_bus_for_each - iterate over all the registered zbus objects
++ * @pos:	a struct zpci_bus * as cursor
++ *
++ * Acquires and releases references as the cursor iterates over the registered
++ * objects. Is tolerant against concurrent removals of objects.
++ *
++ * Context: Process context. May sleep.
++ */
++#define zpci_bus_for_each(pos)					     \
++	for ((pos) = NULL, zpci_bus_get_next(&(pos)); (pos) != NULL; \
++	     zpci_bus_get_next(&(pos)))
  
--	/* Release MSI interrupts */
--	msi_for_each_desc(msi, &pdev->dev, MSI_DESC_ASSOCIATED) {
--		for (i = 0; i < msi->nvec_used; i++) {
--			irq_set_msi_desc(msi->irq + i, NULL);
--			irq_free_desc(msi->irq + i);
-+	if (irq_delivery == DIRECTED) {
-+		for_each_possible_cpu(cpu) {
-+			airq_iv_set_ptr(zpci_ibv[cpu], bit + i, 0);
-+			airq_iv_set_data(zpci_ibv[cpu], bit + i, 0);
- 		}
--		msi->msg.address_lo = 0;
--		msi->msg.address_hi = 0;
--		msi->msg.data = 0;
--		msi->irq = 0;
-+	} else {
-+		airq_iv_set_ptr(zdev->aibv, bit + i, 0);
-+		airq_iv_set_data(zdev->aibv, bit + i, 0);
- 	}
-+}
- 
--	if (zdev->aisb != -1UL) {
--		zpci_ibv[zdev->aisb] = NULL;
--		airq_iv_free_bit(zpci_sbv, zdev->aisb);
--		zdev->aisb = -1UL;
--	}
--	if (zdev->aibv) {
--		airq_iv_release(zdev->aibv);
--		zdev->aibv = NULL;
--	}
-+static void zpci_msi_domain_free(struct irq_domain *domain, unsigned int virq,
-+				 unsigned int nr_irqs)
-+{
-+	struct irq_data *d;
-+	int i;
- 
--	if ((irq_delivery == DIRECTED) && zdev->msi_first_bit != -1U)
--		airq_iv_free(zpci_ibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
-+	for (i = 0; i < nr_irqs; i++) {
-+		d = irq_domain_get_irq_data(domain, virq + i);
-+		zpci_msi_clear_airq(d, i);
-+		irq_domain_reset_irq_data(d);
-+	}
- }
- 
--bool arch_restore_msi_irqs(struct pci_dev *pdev)
-+static const struct irq_domain_ops zpci_msi_domain_ops = {
-+	.alloc = zpci_msi_domain_alloc,
-+	.free  = zpci_msi_domain_free,
-+};
-+
-+static bool zpci_init_dev_msi_info(struct device *dev, struct irq_domain *domain,
-+				   struct irq_domain *real_parent,
-+				   struct msi_domain_info *info)
- {
--	struct zpci_dev *zdev = to_zpci(pdev);
-+	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
-+		return false;
-+
-+	info->ops->msi_prepare = zpci_msi_prepare;
-+	info->ops->msi_teardown = zpci_msi_teardown;
- 
--	zpci_set_irq(zdev);
- 	return true;
- }
- 
--static struct airq_struct zpci_airq = {
--	.handler = zpci_floating_irq_handler,
--	.isc = PCI_ISC,
-+static struct msi_parent_ops zpci_msi_parent_ops = {
-+	.supported_flags   = MSI_GENERIC_FLAGS_MASK	|
-+			     MSI_FLAG_PCI_MSIX		|
-+			     MSI_FLAG_MULTI_PCI_MSI,
-+	.required_flags	   = MSI_FLAG_USE_DEF_DOM_OPS  |
-+			     MSI_FLAG_USE_DEF_CHIP_OPS,
-+	.init_dev_msi_info = zpci_init_dev_msi_info,
- };
- 
-+int zpci_create_parent_msi_domain(struct zpci_bus *zbus)
-+{
-+	char fwnode_name[18];
-+
-+	snprintf(fwnode_name, sizeof(fwnode_name), "ZPCI_MSI_DOM_%04x", zbus->domain_nr);
-+	struct irq_domain_info info = {
-+		.fwnode		= irq_domain_alloc_named_fwnode(fwnode_name),
-+		.ops		= &zpci_msi_domain_ops,
-+	};
-+
-+	if (!info.fwnode) {
-+		pr_err("Failed to allocate fwnode for MSI IRQ domain\n");
-+		return -ENOMEM;
-+	}
-+
-+	if (irq_delivery == FLOATING)
-+		zpci_msi_parent_ops.required_flags |= MSI_FLAG_NO_AFFINITY;
-+
-+	zbus->msi_parent_domain = msi_create_parent_irq_domain(&info, &zpci_msi_parent_ops);
-+	if (!zbus->msi_parent_domain) {
-+		irq_domain_free_fwnode(info.fwnode);
-+		pr_err("Failed to create MSI IRQ domain\n");
-+		return -ENOMEM;
-+	}
-+
-+	return 0;
-+}
-+
-+void zpci_remove_parent_msi_domain(struct zpci_bus *zbus)
-+{
-+	struct fwnode_handle *fn;
-+
-+	fn = zbus->msi_parent_domain->fwnode;
-+	irq_domain_remove(zbus->msi_parent_domain);
-+	irq_domain_free_fwnode(fn);
-+}
-+
- static void __init cpu_enable_directed_irq(void *unused)
- {
- 	union zpci_sic_iib iib = {{0}};
-@@ -461,6 +570,7 @@ static int __init zpci_directed_irq_init(void)
- 		 * is only done on the first vector.
- 		 */
- 		zpci_ibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
-+					       AIRQ_IV_PTR |
- 					       AIRQ_IV_DATA |
- 					       AIRQ_IV_CACHELINE |
- 					       (!cpu ? AIRQ_IV_ALLOC : 0), NULL);
+ int zpci_bus_scan_device(struct zpci_dev *zdev);
+ void zpci_bus_remove_device(struct zpci_dev *zdev, bool set_error);
 -- 
 2.53.0
 
