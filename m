@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439196;
-	b=Ao+ECWk+K+rWiobPyvQRoD/6UMAOQ7H/XFC2VrIW94roX2k8RvDcjL9qEG5Ef5V29pTN
-	 hD9trxDFUj/P5AjFAGtXZwYPCl5VG2izB7pPXhtwhPo35elxF7/v1BHjQ1Yf2XDYTyWSa
-	 8L0H8CtvruD80BjJSHuA3JwXQyMIIS2w25PSZSo4bzteS+zN7OOkvwSXQMf+JRn8L+c/7
-	 thB6X738MDObKlirRavvE/3nxlJOtLby8veXj1uWsfQALEvOGtS2PuZedFog1MDEOazY7
-	 NIy+VclwkyRJ6+H5ccb2KkrjlL9VBU3m4xqJVWDP5f/Y3ZLDcN2t3M4nE/0BdRldDdg==
+	t=1797439200;
+	b=C+wLBQ6/sjMK2iMU1Pjo/uKBxfp7nG6iG86Lah+kNVMjYqVGOpR2r2LCxwIlPGWG07/M
+	 6A0lV+ByjjPJDKlYe+1k8PwfwCiHPhWrTvMHIno4UfWQSa7Qw42Z06/wleYzWta6i3lbf
+	 SyoFhmx0yfrCODzbZjj2wFynCBmF6RufGETTOZaQZmXJnZeWR82RNW+tkYpn2Vie6iAoc
+	 mJxLKKMZ2I3vhoQWjtr3zjRqsZKP7777WGO/BZ6dRpvZUAFszF/WXuZ+ns4yx2o1/2cu0
+	 8Ap6cVPBdTMbABkYGx4Bpe50/DA3lUOkQyiB3K3FhqyX9MD9BBCIJsErpWtHfhXn4cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439200;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LhkjGQSga7VLZ2PFQCr6l25OGeskODORKQVWGWuNdE4=;
-	b=4pLk/68x7kHwp91t2A0o+Ondh1Zy0BuI9o6AFLh4YTsJQXJelveMFSN7mfjhcGSeNNwE
-	 kLHHx4jf3DuPhGVU7jpFGlkZuxqDcAyvoIj3LBGB4kdMw4SwoP3yOTU8tGO2KDNRASSCA
-	 15Narjs//AVOrkZJVLF0ac7T1j2Lmbrsjla4NfnNyqdPZc+eTfIFMwEgom6hv/+uHVq2j
-	 YoQUsNVdBiZKwMzrBX3qa8ZQOcZ+gMgFv+mWC3lxhgsuJ4c+6Aeo+VAUqNvVNGZdsXlcK
-	 ln7aV6eydSGjEIq9UjWPYZGbSixNA+9e3Pobdlwd6GPSIKl2XPOmsjRruII1h4xdngA==
+	bh=JM1Bhrop3T0ulK/I4e6ShUB7+b0Ys4Cy4f8Uel1CfU8=;
+	b=WhcruUFIFO//4ePg6Ks/zLZgKi845d9boDGIPEFSRXzKFTLVrDmpVdfbD3qpORQosH6j
+	 Z8v4+xiX0wmlqA7oWMi6QiRCvKXO3ecYE+cuEDuFs8kzdEdQFr7gxlYmUS96XH6rWrUhp
+	 9Vfs1boJK/vqfoEvlP7fZ3xEMaZLjw5DD111ylU9Tb4g3WAfHvLeNzjPUN91YyUOTbPjY
+	 xMOGHXr9p4jXYYJWzlThzkcvV9tjEmyKuk64rtWSj8Nun+EFSwK89vT4aSaLHzmic4JTW
+	 vu6jef8151vqHQtCyrA/DZXCysVnb31nzvPVsRL5ABKB7cBiwFGXolu1EOg7odLqo7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=00Ezokhl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCI7+Hqk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A80606A31D;
-	Wed, 16 Dec 2026 16:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E505A606A31D;
+	Wed, 16 Dec 2026 16:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=00Ezokhl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2081F00936;
-	Wed, 16 Dec 2026 16:39:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCI7+Hqk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9231F00936;
+	Wed, 16 Dec 2026 16:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439196;
-	bh=LhkjGQSga7VLZ2PFQCr6l25OGeskODORKQVWGWuNdE4=;
+	s=korg; t=1797439199;
+	bh=JM1Bhrop3T0ulK/I4e6ShUB7+b0Ys4Cy4f8Uel1CfU8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=00Ezokhls/bPr5KilRYijoqnwqMrUDUKFMhL9zCbns4NngEI7h9I76UeBhqJnXWso
-	 VPR/OX4+17oOHPRPg0+iP8MGVIemYQqk9JLq9igP/tqVeemkkgJrPXy+w0PiYcP+SR
-	 L4ffCxrA1b+dEsCHjE4QBQiEh4/UswxgaXEWHDvw=
+	b=YCI7+HqkQHCi6LFYDOIVoW/nciMUy7+wXuPef/I4ScgukDGiyTznkIfL79z/NZ+Tt
+	 2yAUV5zAvhxhDANzmXIZdVQjLM7G34J9iEDye6WOeEgoW0E3iuN1YVPDqIMdZPwiso
+	 qAnkn6WvKpUp9DiIDtkBJaccLLXf+UwelbYbB54U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com,
+	syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com,
 	stable@kernel.org,
-	Bram van den Heuvel <bram@vandenheuvel.online>,
+	Michal Pecio <michal.pecio@gmail.com>,
 	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.18 594/986] USB: quirks: add NO_LPM for Kingston DataTraveler Duo
-Date: Wed, 16 Dec 2026 15:47:33 +0100
-Message-ID: <20261216145343.144807963@linuxfoundation.org>
+Subject: [PATCH 6.18 612/986] usb: hcd: Cancel BH giveback works on removal
+Date: Wed, 16 Dec 2026 15:47:51 +0100
+Message-ID: <20261216145343.574081856@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,59 +70,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bram van den Heuvel <bram@vandenheuvel.online>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-commit 273ff735fa91261ad3229552dfb3b9578234ca64 upstream.
+commit 9c50cfb39a4b73ba5eba4ec822d46bb1f2f84d88 upstream.
 
-The Kingston DataTraveler Duo (0951:173c) repeatedly disconnects and
-reconnects when attached to a SuperSpeed root-hub port with USB 3 Link
-Power Management enabled. The kernel logs only a plain "USB disconnect",
-with no I/O errors or resets, and the drive re-enumerates about 0.25 s
-later. On a Framework 13 (Tiger Lake TCSS xHCI, 8086:9a13) running
-7.2.11, one drive re-enumerated 72 times in about 5.5 minutes. The same
-drive also disconnects repeatedly on a Dell XPS from around 2016 with
-older kernels, so the problem is not tied to one host controller.
-Several drives of this model show the same behaviour.
+Turns out, we do actually need to flush them, because workers use the
+'high_prio_bh' and 'low_prio_bh' members of 'usb_hcd' for a brief time
+after all URBs are completed, to track pending completions and possibly
+reschedule themselves - see usb_giveback_urb_bh() implementation.
 
-The disconnects happen about 0.45 s after the host sends a command to
-an idle drive, such as the first INQUIRY after enumeration or the
-periodic media-change poll. Sustained reads are unaffected. This points
-to the drive failing to exit U1/U2.
+Flushing would suffice if the works don't reschedule themselves, but
+cancel_work_sync() is more robust against stray completions.
 
-Disabling LPM with usbcore.quirks=0951:173c:k stops the disconnects
-completely, including during a 497 MB read and accesses after idle
-periods.
+Syzbot hit this issues twice, but not reproducibly yet. I needed a 3ms
+delay in usb_giveback_urb_bh() to get reliable UAF after unbinding an
+HCD. The works run in soft IRQ, so they can be preempted by hard IRQs,
+on PREEMPT_RT, or in a VM. The latter in particular seems to offer an
+opportunity for "unlimited" delays and may have affected syzbot.
 
-Another owner of this drive reported the same problem in 2021
-(linked below).
+HCD unbinding can occur on hot removal of Thunderbolt peripherals like
+docks and monitors which contain xHCI controllers.
 
-The Kingston DataTraveler 3.0 (0951:1666) had the same symptom and
-already has this quirk, added in commit afaa2e745a24 ("USB: Add NO_LPM
-quirk for Kingston flash drive") after bugzilla #208257.
-
-Link: https://community.frame.work/t/device-incompatibility-kingston-datatraveler-duo/11477
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222222
+Reported-by: syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-usb/6a8a5047.dbb3a75c.13dd47.003e.GAE@google.com/
+Reported-by: syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com
+Link: https://lore.kernel.org/linux-usb/6abb3515.c6a7fab7.e5ea7.0459.GAE@google.com/
+Fixes: 8fea0c8fda30129b ("usb: core: hcd: Convert from tasklet to BH workqueue")
 Cc: stable@kernel.org
-Signed-off-by: Bram van den Heuvel <bram@vandenheuvel.online>
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
 Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261101172944.59384-1-bram@vandenheuvel.online
+Link: https://patch.msgid.link/20261030072129.40d0d89c.michal.pecio@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/core/hcd.c |   13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -427,6 +427,9 @@ static const struct usb_device_id usb_qu
- 	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM |
- 			USB_QUIRK_DELAY_INIT },
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -3066,14 +3066,13 @@ void usb_remove_hcd(struct usb_hcd *hcd)
+ 	mutex_unlock(&usb_bus_idr_lock);
  
-+	/* Kingston DataTraveler Duo */
-+	{ USB_DEVICE(0x0951, 0x173c), .driver_info = USB_QUIRK_NO_LPM },
-+
- 	/* TOSHIBA TransMemory-Mx */
- 	{ USB_DEVICE(0x0930, 0x1408), .driver_info = USB_QUIRK_NO_LPM },
+ 	/*
+-	 * flush_work() isn't needed here because:
+-	 * - driver's disconnect() called from usb_disconnect() should
+-	 *   make sure its URBs are completed during the disconnect()
+-	 *   callback
+-	 *
+-	 * - it is too late to run complete() here since driver may have
+-	 *   been removed already now
++	 * Hopefully no complete() callbacks are running anymore; disconnect()
++	 * routines should have waited for them to prevent UAF of driver data.
++	 * But we must wait for workers to finish accessing the hcd which is
++	 * about to be freed (and shamelessly drop any remaining completions).
+ 	 */
++	cancel_work_sync(&hcd->high_prio_bh.bh);
++	cancel_work_sync(&hcd->low_prio_bh.bh);
  
+ 	/* Prevent any more root-hub status calls from the timer.
+ 	 * The HCD might still restart the timer (if a port status change
 
 
