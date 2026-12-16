@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433128;
-	b=uvDTADqq7SPUgwYzsEre2SJ1FpdAdk4opoQFmCanV7zfEevwJYtaK/ukXg5VXheUX/if
-	 bioSmmNRZnp5uPdiNh6VDqQ5SXFD1LrsUwOwDGYOf4/H4uPV1LIZj4b86mPtfIGNXZ43Y
-	 Xsx5QI5ESGlC6Od40v39IlsjqtHene8jT6Xk/5QDvUMrkq3AGZFDh+7ZrIUsvtGFqkgpA
-	 nGPauBxEBcaNbFAP4PGC7XIlG4uduqNlkxxrTCTloQ7lHdMfcuQ4K+/+TPN2djaoQuYts
-	 JdhSygQn1+Y8kcxN5P2Fn2FJON8UJI+WRJFQ7xh1OroBIOUg7/jse0AI9N8sCS7flxw==
+	t=1797433130;
+	b=zKIVo515eyL4vANceEGcVJVbKmRV9vSHZFnKk0QElUnFbUl522d9+z6CJv4ntrdBjF4X
+	 rD2x3/dLEYB23eDGeKmJ2C42aK4EUpe/xImsXCsLKSqofP71wmrvoUGM8kn+lYjn/oh6N
+	 7unJy4+1/kTvp7MIxfXXoP8cGFml9XUb9LR1MxGgWXzb+QQBPsWMSj4xnb0cz9fHt7jxg
+	 t5rQpmLA8MJfTl3SRx0sfNvVUMqK8tH+dOTTb77DrKIh1FB/zF1r/dF79sLQEGcUCzkKg
+	 ejNJjT7t517xH5jzoy5uLUEw+NDP9PSibs2zR9/nMWTKJSgQ2ba4gLpjR3ipypzbhyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5U06XV7j2L0XhAbAp9fOsdMCnetLN0j31HAoh8gTy7Y=;
-	b=qGx6hHq04KNMcAc8SZOBCRK9uz03oYsZd1sAEuXYvexSEgvjxLsNaDqc+l3FetXB1hbP
-	 cC5LITNOlAx8Q/x5nqAiG0JEznUv6QvnCC5PSpJznt9ZZmJ8gEKFyTQJiPRUpIhAemJZ+
-	 2r2/jfkNu8aQB1vtygoJMgs5OoFn0F7CtVBpE7YvCfsRCDbuvod7sQ8SRIs5QfOM/4r2V
-	 IiJo8vS66Int6HOJ2oh/XlWA03bhem9J0ZgiMoXudNYimxzXzdUbtT+OR8POQhmpeghiO
-	 VXc9VrwQ2NmuEnql5sbOJJERgX8+C76IhCvKt76W2Km7cbR32W9tq6WhfogIG+n+hMA==
+	bh=uahaGbnhvGF1MKN1WMZFdLQvKAblT3Wix76hJrTE79I=;
+	b=bs4WO2HSrc/aH83K8bG/E6Sq3TA7Me/6UFXFyaP+vB6jcRaS8FDCO1NuF+TEma7Ok6zh
+	 o9QrfeAmNFl+FCgYZt/G0LBhWVhoj9TA7Ym5Cq2KjDvazE6fcpf2NU7lRHT9dJIEvc4EY
+	 rqKYgSC/9AqNK/xQ15cHb6iuI870Q8oZg1eL+rattsJwunnXswqSZFKAAwnnfm0LKPbOu
+	 s49aiH0ixIaswHnSYPt/w2KSy8H3A33iMisWwOHDSPDPBktWyDhLyufb4x5WsnyX+xqm5
+	 NjAuLy6A/98DcX7w3jNpy6FI3ygO0uHxUZGm3my8NhaqKsnaoArIcvcJCCLM6+7+E7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irBjan6Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trct9uay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0200E606A31D;
-	Wed, 16 Dec 2026 14:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE9E606A31D;
+	Wed, 16 Dec 2026 14:58:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irBjan6Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1302D1F00936;
-	Wed, 16 Dec 2026 14:58:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trct9uay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD15B1F00936;
+	Wed, 16 Dec 2026 14:58:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433127;
-	bh=5U06XV7j2L0XhAbAp9fOsdMCnetLN0j31HAoh8gTy7Y=;
+	s=korg; t=1797433130;
+	bh=uahaGbnhvGF1MKN1WMZFdLQvKAblT3Wix76hJrTE79I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=irBjan6YdVoM1N26RLU5kVBKywlFyH/E15u0O9ZeDJxEE6fdPShHi+vKfrQMQ88ip
-	 h6XzhpC6pl2R76ywz+uxBbqg+fyTGIQ2Eh+VU2XkW2y30JN3EezKsV82lLIPsNekJC
-	 c9WZZwLNYSCSFZqKLNjge16+CacnnayadeYbDiJU=
+	b=trct9uayOGoBJhGw7vv+jZmKYrLmtQWYsaFm+3OfUsGU9W/Q4aJClgnJYWX4BCzce
+	 l5a5qBt75DqasLajrRSQntQdLOnTjQLeWIp+C/dFlXmnlyPSaFdxnT5xB+2DYv2V58
+	 zqGpikieiHkfCj9xSm87PHsuWvpjcNk2rnNTcsms=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	German Maglione <gmaglione@redhat.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Yuchung Cheng <ycheng@google.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0094/1124] virtiofs: retry request submission from the worker on -ENOMEM
-Date: Wed, 16 Dec 2026 15:37:15 +0100
-Message-ID: <20261216145344.988747309@linuxfoundation.org>
+Subject: [PATCH 7.3 0095/1124] tcp: Skip active TFO blackhole detection for passive sockets.
+Date: Wed, 16 Dec 2026 15:37:16 +0100
+Message-ID: <20261216145345.012858080@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,74 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit bf1dd4fbe5b9da9f339202a17bfc42eb164799a6 ]
+[ Upstream commit a315bda185d4b0b50a387162370ee0b7cca86faf ]
 
-virtio_fs_send_req() enqueues with GFP_ATOMIC, because it may be called
-with fc->chan->bg_lock held.  The sg arrays and, via
-copy_args_to_argbuf(), the bounce buffer are allocated with those flags,
-so under memory pressure a request can be failed with -ENOMEM even
-though nothing is wrong with it.  The buffer is as large as the request
-arguments, so this is not limited to tiny allocations:
-FUSE_REMOVEMAPPING, for example, can ask for just over 4 KiB, an order-1
-allocation out of the atomic reserves with no reclaim.
+tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
+tp->syn_data, and tp->syn_data_acked to pause active Fast Open
+globally when an outbound TFO connection hits consecutive timeouts.
 
-A virtqueue that is merely full is already handled gracefully: -ENOSPC
-puts the request on fsvq->queued_reqs and virtio_fs_request_dispatch_work()
-retries it with GFP_KERNEL under memalloc_nofs_save().  A failed atomic
-allocation is just as transient, so treat it the same way instead of
-ending the request.  Unlike -ENOSPC there is no completion to kick the
-worker afterwards, so schedule it here.
+However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
+to 1 on passive child sockets when accepting data in SYN.
 
-virtqueue_add_sgs() can also report -ENOMEM, but only for a DMA mapping
-failure, which the retry will not fix (failure to allocate the indirect
-descriptor table falls back to direct descriptors and does not return
--ENOMEM).  Such a request is retried once and then ended with -ENOMEM by
-the worker, so the two cases are not worth telling apart.
+When such a passive socket later hits consecutive RTOs,
+tcp_fastopen_active_detect_blackhole() misidentifies it as an
+active client socket and calls tcp_fastopen_active_disable(),
+disabling active TFO for the entire netns.
 
-virtio_fs_enqueue_req() queues on -ENOSPC only after checking
-fsvq->connected under fsvq->lock; do the same here and fail the request
-with -ENOTCONN if the queue is gone.  req->argbuf has already been freed
-and cleared on the error path, so the retry reallocates it.
+This can be reproduced with the script below:
 
-Fixes: 2106e1f444d9 ("virtio-fs: let -ENOMEM bubble up or burst gently")
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-Reviewed-by: German Maglione <gmaglione@redhat.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+    0 `sysctl -q net.ipv4.tcp_fastopen=0x203 \
+       net.ipv4.tcp_fastopen_blackhole_timeout_sec=3600 \
+       net.ipv4.tcp_early_retrans=0`
+   +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+   +0 bind(3, ..., ...) = 0
+   +0 listen(3, 1) = 0
+   +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) = 0
+   +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
+   +0 > S. 0:0(0) ack 1001 <...>
+   +0 accept(3, ..., ...) = 4
+   +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) != 0, tcpi_options }%
+   +0 read(4, ..., 1024) = 1000
+   +0 < . 1001:1001(0) ack 1 win 5840
+   +0 write(4, ..., 1000) = 1000
+   +0 > P. 1:1001(1000) ack 1001
+  +.2 > P. 1:1001(1000) ack 1001
+  +.4 > P. 1:1001(1000) ack 1001
+  +.8 > P. 1:1001(1000) ack 1001
+   +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail \
+       | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
+
+Without the fix, the last nstat shows these incremented by
+a passive TFO sk:
+
+  TcpExtTCPFastOpenActiveFail     1                  0.0
+  TcpExtTCPFastOpenBlackhole      1                  0.0
+
+Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
+
+Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
+tp->syn_data so there is no path where only tp->syn_data_acked
+is set to 1 on the active side.
+
+We could check tp->syn_fastopen_child and return early but removing
+tp->syn_data_acked check is stable-friendly.
+
+Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecutive timeout")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Yuchung Cheng <ycheng@google.com>
+Link: https://patch.msgid.link/20261201104011.2286047-1-kuniyu@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ net/ipv4/tcp_fastopen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index 19ea968847eab..a1b6d4ac3c5bc 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -1561,6 +1561,23 @@ static void virtio_fs_send_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 			spin_unlock(&fsvq->lock);
- 			return;
- 		}
-+		if (ret == -ENOMEM) {
-+			/*
-+			 * Only the GFP_ATOMIC allocation failed.  Hand the
-+			 * request to the dispatch worker, which retries with
-+			 * GFP_KERNEL, rather than failing it outright.
-+			 */
-+			spin_lock(&fsvq->lock);
-+			if (fsvq->connected) {
-+				list_add_tail(&req->list, &fsvq->queued_reqs);
-+				inc_in_flight_req(fsvq);
-+				schedule_work(&fsvq->dispatch_work);
-+				spin_unlock(&fsvq->lock);
-+				return;
-+			}
-+			spin_unlock(&fsvq->lock);
-+			ret = -ENOTCONN;
-+		}
- 		req->out.h.error = ret;
- 		pr_err("virtio-fs: virtio_fs_enqueue_req() failed %d\n", ret);
- 
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index b621c48a52314..12899a45b7fb8 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -683,7 +683,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock *sk, bool expired)
+ 	 * Fast Open globally after hitting the third consecutive timeout or
+ 	 * exceeding the configured timeout limit.
+ 	 */
+-	if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
++	if ((tp->syn_fastopen || tp->syn_data) &&
+ 	    (timeouts == 2 || (timeouts < 2 && expired))) {
+ 		tcp_fastopen_active_disable(sk);
+ 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFAIL);
 -- 
 2.53.0
 
