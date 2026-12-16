@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445506;
-	b=oqQoWq3sxDf8aMMMXLFMz4cKg3nO0z8F0IYh5531G9roRtuBr7VmED1eqZ1Qre8Fto4q
-	 fQki+YmuAWXatq9LbNSG0MuXm+9YlYCI8Ra5+2rFCLT30kgHlfuue/YVyFybY3Cm4IbeU
-	 xYHx7G2LuXBL/XFsfoBnosjteGmqOGNU+voJYD/OqOaMVEqt/E1/SLwS36VMnHZ7jOSob
-	 voKfli1Wd41gOPFGpdRZcP5XEwXU4bgk4NrHdACK9qVFAvqxUgk9j41TK8xehnENHr/Z+
-	 uNiF1/oQjLd/r5xa0nAnSMX7ty21M0WR4gsnXNQk/iTNipQY8IOc651CRa3cT4pZ4lA==
+	t=1797445509;
+	b=h1JqJSxX9S5DgdoyHZopP4Nj6xHN62amXebJlrgExzm4TTdKwHffLYGZGGZSmbCtimez
+	 +NNwlWjO/RIzuoCdpGYK3ijWXURtiDx6Uoq1YezO7cb02rV3L99dRijn84/n96mre959B
+	 yI0lHyfp7V3Vi/kgCRrsUa475Q1AjGJyJ2gszffmon5f0/Pajfx8MjmXXF4/Mg0IhEOtf
+	 6Mq88UB2XcqdiI+R+1+CHcJA1m0Ge/qgbCZ0ztey2iK8kGJOVXpFP2X8xZ3OAEproFcfF
+	 RiXXhyQXDNGw/rTrJONRiLkMwSfc8d3JHZ6J6bfWL+TwwkASlNdvEYFu0VmiiUkka8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lsLn82ysaxj/QxB0oE+3rX6lPzY1X1uGqohAzqoIg40=;
-	b=IaE0NIUFz/1TO1AJQ3Hm55UoLcrL3QzJ6qWcURAGEe1SUno7VcnU4/Ffgk7DZodQSeFY
-	 20SsBJZhiDA+1eRC1sfd9I0VY0lJaAvUXxfHX13FpXFeqFvUhLosaOhnS56QAmlMekhkD
-	 8wNS8SLVaxQC2HgwkWWUa5lGCKBENDix58PWp6QRilvPRxkHPQBKlP8uADRquMQsZuZdq
-	 ZieDQYrtlutiiKHMZkEYzqpgKEA9Gbgg/VjR0kJj3KnXEuCsTTnPK/TYPDi+0nLDThsBQ
-	 aohMk5o3I8786Tq/TJn4iHyFfwtYIVxtdiiKjyctBNdcU/9WymMqInbrSa3FbPq1QqQ==
+	bh=SxQduWPt+o7lQtaWGjrkPWRqmBeHwaZvZnA9FRuIb3E=;
+	b=rQNMzVqvlaL4qEZXf1TyYZ0XgcbluSEN7S+rtCY03e7KDFrw9JLYVzRc0w9zd73Yn86p
+	 Xieo22j1tJJGlCESfdVhzs4cPyEw+c5sfFxAg8JDZrxs9H2Sn7W3BjggVKhOwUd5VC/jm
+	 kKLrA21vIXByH1OltJ71LNBeBGEN3q45uV5F5jC9KNMXT6hlIuRVjfF712cGiUZDYFVC9
+	 dMrhOETnjUL86ECLx+Qj0KRDVo3Rn43wInDcdT0u5lOOJVMo1cRF+1CiFYWuoQCXCqshF
+	 2xNTLoihFSCvltPJ8epdvokJI0LGe4pg5CppVgWYxE15C+vHKHhNEZbpOKy6CECsGpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x56sNHVM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9KhQVDD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDEB606A31D;
-	Wed, 16 Dec 2026 18:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83004606A31D;
+	Wed, 16 Dec 2026 18:25:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x56sNHVM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B5D61F01562;
-	Wed, 16 Dec 2026 18:25:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D9KhQVDD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63951F00936;
+	Wed, 16 Dec 2026 18:25:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445506;
-	bh=lsLn82ysaxj/QxB0oE+3rX6lPzY1X1uGqohAzqoIg40=;
+	s=korg; t=1797445509;
+	bh=SxQduWPt+o7lQtaWGjrkPWRqmBeHwaZvZnA9FRuIb3E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x56sNHVMUfVXhkJjvupSg5XXUxbaSuhdNfV9Eno41+ulKXQiBAy1DdjqfnLT1Tjm3
-	 M6pnWKLboKBkL9XCFX1YkUXYYF9UC9cc+6sfTLK/0cRJvshLh1VWiWMxGib/enObj5
-	 SkOWcVPDeWyfaKGi8jvx/y5H2F5WpxEW28UybqBw=
+	b=D9KhQVDDsft/y7y8W+NzlgjiA823MZcFIex87RJTNhYspC3E70I7/Fm1QyZqLpHF8
+	 Fw7JB1HicIf/Frs7pZtueECjHpCKeetbyQ6NNnO3wBfVDAKMsvmj0h1l9jWYDqz58q
+	 h+gTkdXU+iCVXbZYKOugHSQLqs0MaHDXjz7bd/z0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.1 484/540] Input: synaptics-rmi4 - check for NULL drvdata in rmi_set_attn_data()
-Date: Wed, 16 Dec 2026 15:52:21 +0100
-Message-ID: <20261216145259.606784678@linuxfoundation.org>
+Subject: [PATCH 6.1 485/540] Input: wacom_w8001 - use reinit_completion() in w8001_command()
+Date: Wed, 16 Dec 2026 15:52:22 +0100
+Message-ID: <20261216145259.632216581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,40 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 0ce50f9fd7b29ecc92f105c63c6f000d5cf7912f upstream.
+commit 31cd0ac1267c93c9838e596c1fb21d32db7932fa upstream.
 
-Transport drivers such as hid-rmi remain registered and continue
-delivering attention reports via rmi_set_attn_data() even if the
-physical RMI driver failed to probe rmi_dev or was unbound via sysfs.
+w8001->cmd_done is already initialised in w8001_connect() before opening
+the serio port, yet w8001_command() calls init_completion() again for
+each command.
 
-When rmi_dev is unbound, dev_get_drvdata(&rmi_dev->dev) returns NULL and
-rmi_set_attn_data() dereferences drvdata->enabled in interrupt context.
+Calling init_completion() on an active completion reinitialises its
+internal waitqueue spinlock, triggering lockdep warnings and racing with
+complete() in w8001_interrupt() if a late response to a previously
+timed-out command arrives concurrently.
 
-Check that drvdata is non-NULL before accessing drvdata->enabled,
-matching rmi_process_interrupt_requests(), rmi_driver_suspend(), and
-rmi_driver_resume().
+Use reinit_completion() in w8001_command() instead.
 
-Fixes: b908d3cd812a ("Input: synaptics-rmi4 - allow to add attention data")
-Closes: https://sashiko.dev/#/bug/linux-0165ea80-0dcb-4d48-96cf-e2c1532199a0
+Fixes: 3eb1aa43ef5c ("Input: add support for Wacom W8001 penabled serial touchscreen")
+Closes: https://sashiko.dev/#/bug/linux-002efaac-c345-4827-8f1c-7b9d9226c713
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-7-lee@kernel.org
+Link: https://patch.msgid.link/20261123183200.3900004-11-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/rmi4/rmi_driver.c |    2 +-
+ drivers/input/touchscreen/wacom_w8001.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/input/rmi4/rmi_driver.c
-+++ b/drivers/input/rmi4/rmi_driver.c
-@@ -170,7 +170,7 @@ void rmi_set_attn_data(struct rmi_device
- 	struct rmi4_attn_data attn_data;
- 	void *fifo_data;
+--- a/drivers/input/touchscreen/wacom_w8001.c
++++ b/drivers/input/touchscreen/wacom_w8001.c
+@@ -362,7 +362,7 @@ static int w8001_command(struct w8001 *w
+ 	int rc;
  
--	if (!drvdata->enabled)
-+	if (!drvdata || !drvdata->enabled)
- 		return;
+ 	w8001->response_type = 0;
+-	init_completion(&w8001->cmd_done);
++	reinit_completion(&w8001->cmd_done);
  
- 	fifo_data = kmemdup(data, size, GFP_ATOMIC);
+ 	rc = serio_write(w8001->serio, command);
+ 	if (rc == 0 && wait_response) {
 
 
