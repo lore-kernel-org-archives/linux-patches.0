@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443296;
-	b=jWPgeLLIBboeO0RFucP/RiubxDpP1ixjzOX5sxHttMMycB39swxadQILkZ2KPcza/QNo
-	 jxplOyvOLtQY7I1IsyItaM2fv9+0DctwqmZE33cjlu5ZK2WSRnFesMVq2Zc9izJEHjcpA
-	 HSb/9FWXXMc7cJHrtuofLBU1A0b628kmQ7RUZp8OnKPuuqmEPWhUFpvE47qceuUpMir2O
-	 ZYxuuvDdqDyA0+tOLgmaolOWpdgOq1zIJh92fxIqiPdtVVEg6a/9qYdEBzjWzq9j7/s4O
-	 689Rmdw8bumRShzdwpIzm+7tsg2xN+b7KyzIJfALV8VrMjCBYprq53uVhYraJ2VJT5w==
+	t=1797443298;
+	b=XvHdHKo4wvqbL5jQ16c81LJoh423b0/g6BqFKrJCvHtf2vsDxeKbFsJGwEOyvfev1SJj
+	 iOJLrDEaj4frxOcEHtO2r3zFt5GYGPOFnK9JAIPBuCwnsKxBsPFb6K9eF/nL2uJqmeCVh
+	 8mvvdvg1YXHquU2CvRiqpqddIuRxJ/Zf57x1mw0zKuEZMP3LGoxevFOauOdWxipwyyIOf
+	 hNXLpD549idKNA8orwrkasU5xhP22LpDHQXpXqU9gm2XvzrD8mEq039pWJB9DwZ5lv9+l
+	 GjDFWuW0qvLFoJpUkwmFKhdG/1zSC9ZGQi0YVM1WlmaABztoQgQezY9X5ZGCsS7xrOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443298;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4+d5T+gbSGfp/ijvFVmFeRMU792ZLjiZKfBw/gR3lEU=;
-	b=UWvV7SFNTka+3RAaRvqf1q/1+mB94sln0jom67XeDLbxkwGuPIprs26OmqLugootd1qf
-	 VSMCuG74l66R33l/wePLy6poAhc+85QPJ1j8DCU9KotL3jN9II6CK4sN58qKH94zkllhC
-	 7pKMFPFEhl4NKxidJ1jKw9tgnaHGYrr2ow/gVvIKVvbJJwmYJRBmPc94QZxKMUaUFFmBb
-	 XVs+35bXv38vE10/7vWhqHa3/gP7H3m2xD8QVpniiQwK7BksGh8sEsBmMzj5UNOsy23R9
-	 h7oE7kNvhUx4UPCck5PJY/dNnnGUuHtZcsGsR1hWvE9w3FesQBbqkpfk4IybFcgn3zQ==
+	bh=i84trcPDzPyaABrcfwxWQ6OP2kV7Wo4W8wE2todG+Bo=;
+	b=PCQSoMYaeuNFwi3+AZ8d0l6kHDSIFgJ538UvpdxP5Vknmr2dZmuxyLYNqV+ULiEp2RJe
+	 FwrfbmPWy0Ek3pwZGjfHKWKCIAu7xBM2RmTjM6Gk+KLxqbseyPvcXey6QudXPkqz34dPX
+	 jD/pSMxl6kq3PjbbIl5cVFhT05NMU0rycfq5cDcg26qxlRE+NlkR/cNPcBzDH4Pph4tBt
+	 zDUJ/7e1aiLERxOXJ7I2kJ7SbnOVdH4wIQ68OVJ9C1DsQ7gXyPbR90MX5erx/OqWAYsBK
+	 cPi7Gtu/RHWTp1K5NDhkd3Q0uO9JX5cXzZZ4cVqwN1B1PtsnQRyvrbnD+l2pFAKLi5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=khWuKOR5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aCnpD5NO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED17A606A31D;
-	Wed, 16 Dec 2026 17:48:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C696F606A31D;
+	Wed, 16 Dec 2026 17:48:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=khWuKOR5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500141F00936;
-	Wed, 16 Dec 2026 17:48:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aCnpD5NO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207AB1F00936;
+	Wed, 16 Dec 2026 17:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443295;
-	bh=4+d5T+gbSGfp/ijvFVmFeRMU792ZLjiZKfBw/gR3lEU=;
+	s=korg; t=1797443298;
+	bh=i84trcPDzPyaABrcfwxWQ6OP2kV7Wo4W8wE2todG+Bo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=khWuKOR5xyS6YhcCZvIRezleEVvFAGLE6kOsvWdRS1Ctn/FSd2j52U9/PZD0uy0oN
-	 j9lK2ymh3znm0VHD29y0S7OyDHfvJy8stCGtxzFIOTo66u2XVqzL3xxDcAyAbX5T33
-	 U4SFtmQxzDK4tKmvOmdhSfIIiYplhb7UO/ORyCS0=
+	b=aCnpD5NO9VjNwouIWZjFjUZSLeNfDurErSytCUUEMZup5ZZCKMbnL/SLY9WuKVRuU
+	 GT5I+4YmFmiOOUpCKF5O2vm3el6s/WK16wTh9wi2zapXq3tmKwTFtDTR091iHnfE8t
+	 VTZrDhUdJUxZ0HXFnS4An0phet643zg9XGMYh/X8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guanglei Zhu <zhugl3@xiaopeng.com>,
-	Weibin Liu <liuwb@xiaopeng.com>,
+	Louis Sautier <sautier.louis@gmail.com>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 336/631] scsi: mpt3sas: Validate data_out size before SMP link-reset check
-Date: Wed, 16 Dec 2026 15:48:32 +0100
-Message-ID: <20261216145303.038558900@linuxfoundation.org>
+Subject: [PATCH 6.6 337/631] scsi: mpt3sas: Fix out-of-bounds cpu_msix_table read on CPU hotplug
+Date: Wed, 16 Dec 2026 15:48:33 +0100
+Message-ID: <20261216145303.070205702@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,84 +67,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weibin Liu <liuwb@xiaopeng.com>
+From: Louis Sautier <sautier.louis@gmail.com>
 
-commit efd68f17acca65f581b9f2fa9ba50c8643ab544d upstream.
+commit 14bc5d239dddb3ce1264de74b8460c0a61745563 upstream.
 
-_ctl_do_mpt_command() handles MPI2_FUNCTION_SMP_PASSTHROUGH by reading
-data[1] and data[10] of the data_out buffer to detect SMP link-reset
-requests. The non-IMMEDIATE path sets data = data_out after checking only
-for a NULL pointer, so a payload shorter than 11 bytes can read past the
-end of the buffer, and out-of-bounds bytes can unexpectedly set
-ioc_link_reset_in_progress and ignore_loginfos.
+mpt3sas_base_attach() allocates cpu_msix_table based on the highest CPU
+online at probe time, but _base_get_msix_index() indexes it with
+raw_smp_processor_id() without a bounds check. Once a CPU with a higher id
+comes online, I/O submitted from it causes an out-of-bounds read of the
+table. The value read is sent to the firmware as the reply queue
+index. When it is not a valid queue, the IOC faults and I/O fails.
 
-However, a short SMP request is not invalid: SMP_REPORT_GENERAL, for
-example, can use an 8-byte payload. Rejecting every data_out smaller than
-11 bytes would break valid requests.
+On a SAS3224 (FW 16.00.01.00) running v7.4-rc3 with KASAN, booted with
+maxcpus=1 and CPUs 1-95 onlined later, read-only fio pinned to each CPU in
+turn triggers, on CPU 1:
 
-Instead, require enough data only when checking for a link reset, and keep
-sending the request normally otherwise. The IMMEDIATE path reads from the
-request frame rather than data_out, so data_out_sz does not apply to it.
+  BUG: KASAN: slab-out-of-bounds in _base_get_msix_index+0x1de/0x230 [mpt3sas]
+  Read of size 1 at addr ffff88812fdf51c1 by task kworker/1:1H/1528
+
+and, on CPU 16:
+
+  mpt3sas_cm0: fault_state(0x1500)!
+  mpt3sas_cm0: sending diag reset !!
+  I/O error, dev sda, sector 3873068048 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
+  mpt3sas_cm0: removing unresponding devices: start
+  sd 0:0:0:0: [sda] Synchronizing SCSI cache
+
+Allocate the table based on nr_cpu_ids instead, and map every CPU in each
+reply queue's affinity mask, including offline ones. Managed IRQ affinity
+already spreads the vectors over all possible CPUs, so a CPU onlined later
+uses the queue whose affinity mask contains it.
+
+The online-mask restriction and the bounds check added by commit
+4a8842de8db4 ("scsi: mpt3sas: fix an out of bound write") are no longer
+needed, since the table now has an entry for every possible CPU.
+
+When smp_affinity_enable=0 or a reply queue has no affinity mask, the
+fallback path still sets only the entries of the CPUs online at probe
+time. A CPU onlined later then reads 0 from the zeroed table, and queue 0
+is always a valid queue.
+
+With the change, the same fio test runs without errors, also while CPUs
+1-95 are taken offline and back online in a loop. With maxcpus=12 (12 reply
+queues), I/O from each of the 96 CPUs completes on the vector whose
+affinity mask contains that CPU.
 
 Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
-Cc: stable@vger.kernel.org # 3.8+
-Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
-Link: https://patch.msgid.link/20261029073316.4188569-1-liuwb@xiaopeng.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Louis Sautier <sautier.louis@gmail.com>
+Link: https://patch.msgid.link/20261118201316.326943-1-sautier.louis@gmail.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_ctl.c |   18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/scsi/mpt3sas/mpt3sas_base.c |   16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
---- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-@@ -57,9 +57,13 @@
- #include <linux/io.h>
- #include <linux/uaccess.h>
+--- a/drivers/scsi/mpt3sas/mpt3sas_base.c
++++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
+@@ -3253,11 +3253,8 @@ _base_assign_reply_queues(struct MPT3SAS
+ 				goto fall_back;
+ 			}
  
-+#include <scsi/sas.h>
-+
- #include "mpt3sas_base.h"
- #include "mpt3sas_ctl.h"
- 
-+/* PHY operation byte in an SMP PHY Control request */
-+#define SMP_PHY_CONTROL_OP_OFFSET	10
- 
- static struct fasync_struct *async_queue;
- static DECLARE_WAIT_QUEUE_HEAD(ctl_poll_wait);
-@@ -905,13 +909,17 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
- 		Mpi2SmpPassthroughRequest_t *smp_request =
- 		    (Mpi2SmpPassthroughRequest_t *)mpi_request;
- 		u8 *data;
-+		bool immediate;
- 
- 		if (!ioc->multipath_on_hba) {
- 			/* ioc determines which port to use */
- 			smp_request->PhysicalPort = 0xFF;
+-			for_each_cpu_and(cpu, mask, cpu_online_mask) {
+-				if (cpu >= ioc->cpu_msix_table_sz)
+-					break;
++			for_each_cpu(cpu, mask)
+ 				ioc->cpu_msix_table[cpu] = reply_q->msix_index;
+-			}
  		}
--		if (smp_request->PassthroughFlags &
--		    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE)
-+
-+		immediate = smp_request->PassthroughFlags &
-+			    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE;
-+
-+		if (immediate)
- 			data = (u8 *)&smp_request->SGL;
- 		else {
- 			if (unlikely(data_out == NULL)) {
-@@ -924,7 +932,11 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
- 			data = data_out;
- 		}
+ 		return;
+ 	}
+@@ -8371,15 +8368,18 @@ int
+ mpt3sas_base_attach(struct MPT3SAS_ADAPTER *ioc)
+ {
+ 	int r, i, rc;
+-	int cpu_id, last_cpu_id = 0;
  
--		if (data[1] == 0x91 && (data[10] == 1 || data[10] == 2)) {
-+		if ((immediate ||
-+		     data_out_sz >= SMP_PHY_CONTROL_OP_OFFSET + 1) &&
-+		    data[1] == SMP_PHY_CONTROL &&
-+		    (data[10] == PHY_FUNC_LINK_RESET ||
-+		     data[10] == PHY_FUNC_HARD_RESET)) {
- 			ioc->ioc_link_reset_in_progress = 1;
- 			ioc->ignore_loginfos = 1;
- 		}
+ 	dinitprintk(ioc, ioc_info(ioc, "%s\n", __func__));
+ 
+ 	/* setup cpu_msix_table */
+ 	ioc->cpu_count = num_online_cpus();
+-	for_each_online_cpu(cpu_id)
+-		last_cpu_id = cpu_id;
+-	ioc->cpu_msix_table_sz = last_cpu_id + 1;
++	/*
++	 * Allocate an entry for every possible CPU, because
++	 * _base_get_msix_index() indexes the table with
++	 * raw_smp_processor_id(), which can be a CPU brought online after
++	 * the adapter was attached.
++	 */
++	ioc->cpu_msix_table_sz = nr_cpu_ids;
+ 	ioc->cpu_msix_table = kzalloc(ioc->cpu_msix_table_sz, GFP_KERNEL);
+ 	ioc->reply_queue_count = 1;
+ 	if (!ioc->cpu_msix_table) {
 
 
