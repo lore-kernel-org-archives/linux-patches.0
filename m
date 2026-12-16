@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445191;
-	b=1anDx/7MrAnA+3EQ71HGm8kqqNwH2sZrZRwwEKfROfav4ZroGPFqjkwofeZqcnKauuLK
-	 SVn9v0Ia6WuVbqSq572v/8QI9deTY4Tv5il7B3QMBexUebplZSwmiJJthh0lNNMltkf1y
-	 ioUkQd+Ot0orTaVqXkSkIflMAO/PUSkiamgSYP1u5Nr3pOCJX/tH1MgLcXCBXtsEXq03T
-	 L1SFttBiH1QQDGG2PtWgrvc/q5ZTzdYkC3F+sFZ/M039B6FxUGkjbEsvtnSUdbcNa/5Dh
-	 Iu3cwPJlndbNWwtjsIjWxmpQm3AhfLsQTi+sZWr06BxPOISP7URetS02hIZcxEOabNA==
+	t=1797445194;
+	b=37KWIQEZA3H/dRKLW89m7QFq33H9gA13qoy5xdHrE3v9lJEdJZGBtwBp7KgubqEnR+9y
+	 oYxHShrwkfpw5/AD9fScJ0k9eVbu28eXUGhZf8emmNpd0Fkfn5oPP0QJcs/rxi1ndZITn
+	 nwdF1nU+fqWGjasmOZYgXDo9DuR9cUab6pYmpeBFthnuKtX6xEg0apnN/JASStxJOXMLM
+	 O6QyjwuRFpsB7jnY7kF9RayE5n1Wtj/SEVw3mrkymruYyOrshLky+BN5frqUJThW1VHMe
+	 bSEXka75Cr6knXC+aL4fvwfaAtJIjEX3xNW3APo6jeyfhbQ7Du52CIKex7R6ggEBm3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445194;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6if0O6w9zDseCzBiCVUpygm7frWi1ezCBmoJyydmEak=;
-	b=S547zZMg0PiglAXvdpOcAvr5u8Ckg2WPPVD/1NsX3BInmJuhxpuGHvhEtsrGPzE1wm/y
-	 CP5jjXoc8nKx5mchxKEiw77aAB+md/LwqIKUtM2Xsoirkh4QahSZR4cZMxUMSOGvF6bTr
-	 LWZjJsV1mItFAmVF4bSAbnDMTPqlh6rqPBd0O+46lWyEEIGYalzChWyKppxrI9PXzHwKN
-	 PDux+XgIafSgbKl7CCPBm4jRwvSJVFNq2bxGxkPDcde7wNcmdhHGvHDKwxVZr9bocQVsv
-	 3vdL3nqRX559czulEcA/FGhRNGxvK/YuSdYxc4FoRQ6y7lDkgITDs1SiipVrb+pbfIQ==
+	bh=lkdXQJExX6VqL7Won/WVd46202z0DL2S1XbzoVIRdiI=;
+	b=0Z46GdtZh6jrKrnrECaQwjjhRSrQP9Mqz8OyV0n/bPCJHEmEnW48K8Ue5vVz8Lqnboil
+	 iGT85xhWrYdHzXHEYP4GqhYYM8WxNA/Xg4TZusuYuk5IAqf+NqipIFyxedkGBT0STeMLA
+	 eEz8RUZy/SmO2ZCxiZTmuAerv7Zilm0fUvlVUA0I39TtGBjm57D2f1oqjueRy29Ixzi5J
+	 /A7dEyR/8gBOXpae3PQNM+vz0gYFY23eYnmoyPIcQOWvHSWy5JdtHW90s8YUEQnBv6GcG
+	 Plxiyg9pKm87vaJPnjIX2/g2+AHS7lTjLmuzSrA0V0exxsEX0ljVE54v9Vh5E3a6YYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UHUKJ7We;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCWZjcQE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE748606A31D;
-	Wed, 16 Dec 2026 18:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87F54606A31D;
+	Wed, 16 Dec 2026 18:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UHUKJ7We
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1C21F00936;
-	Wed, 16 Dec 2026 18:19:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCWZjcQE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58DD1F00936;
+	Wed, 16 Dec 2026 18:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445191;
-	bh=6if0O6w9zDseCzBiCVUpygm7frWi1ezCBmoJyydmEak=;
+	s=korg; t=1797445194;
+	bh=lkdXQJExX6VqL7Won/WVd46202z0DL2S1XbzoVIRdiI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UHUKJ7WeQLN62Ni2DALtFybbDPWuMw2U3RSHSF7SiUOLjpsYBf/k2QXVNInxGrbb0
-	 b2IWqSHmZXVOPI+uPlZZfyilZhCt++wTy/SOlq+OtqXXp2Qfyiuy3r44kuIKAIHiLz
-	 OgAxPRUuIO2hahc1pp8Nale6jAk8wFeB6cFCcfvo=
+	b=FCWZjcQEwrtf27HFicvZAaVvy9DO/QzgrmPHnZ+NHp8+53sM4dt42B7TV4CtFCudh
+	 Ys7N2O9HjqyYGw4bwUnKhEcyeP06k4BwDoHp+o5D+6Z+TM8pI3UWjoe1TGicSzYtTo
+	 aNd45e08hiqIMIiWpVpE9+GELJ76NjE2iP6lKAvA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 373/540] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
-Date: Wed, 16 Dec 2026 15:50:30 +0100
-Message-ID: <20261216145256.630693687@linuxfoundation.org>
+Subject: [PATCH 6.1 374/540] bpf: Destroy inode storage after an RCU grace period
+Date: Wed, 16 Dec 2026 15:50:31 +0100
+Message-ID: <20261216145256.657024079@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,101 +68,217 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit f4379936003e4a233ed8d7b8ab299630bae85fec ]
+[ Upstream commit f6f85b59efbda05fcc03472f57012759879f9875 ]
 
-Probe errors and manual unbind can leave the legacy IRQ domain pointing
-to the old GPIO controller.
+BPF inode storage hits a use-after-free on the inode if an RCU path walk
+creates an element after security_inode_free().
 
-Avoid leaving the IRQ domain behind on probe errors by creating it after
-the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
-and keep the built-in system GPIO controller bound once its IRQ and
-syscore users are active.
+bpf_local_storage_destroy() expects that BPF programs and syscalls can no
+longer add or delete elements. But bpf_inode_storage_free() calls it from
+security_inode_free(), and an RCU path walk can still run a BPF LSM
+program on that inode until a grace period has passed:
 
-Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261129094739.1691742-1-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Used irq_domain_add_legacy() with pdev->dev.of_node instead of irq_domain_create_legacy() with dev_fwnode(). ]
+    RCU path walk                       evict()
+    =============                       =======
+    security_inode_permission()
+                                        security_inode_free()
+                                          bpf_inode_storage_free()
+      bpf_inode_storage_get(F_CREATE)
+        storage->owner = inode
+                                        call_rcu(i_callback)
+
+bpf_local_storage_map_free() later dereferences the stale storage->owner.
+
+The fix used here is to destroy the storage from the
+inode_free_security_rcu() hook, and to make the LSM blob its owner.
+
+Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203163706.50213-1-mason@kernel.org
+[ sashal: Used the existing inode_free_by_rcu() callback in place of the missing inode_free_security_rcu() hook. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pxa.c | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ include/linux/bpf_lsm.h        |  4 ++--
+ kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
+ security/bpf/hooks.c           |  1 -
+ security/security.c            |  3 +++
+ 4 files changed, 27 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index 15eb2f83d2839..bda10787740bb 100644
---- a/drivers/gpio/gpio-pxa.c
-+++ b/drivers/gpio/gpio-pxa.c
-@@ -254,8 +254,15 @@ static bool pxa_gpio_has_pinctrl(void)
- static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
- {
- 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
-+	struct irq_domain *domain;
+diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
+index e775990d66133..0fdf77e1c4d6d 100644
+--- a/include/linux/bpf_lsm.h
++++ b/include/linux/bpf_lsm.h
+@@ -42,7 +42,7 @@ static inline struct bpf_storage_blob *bpf_inode(
  
--	return irq_find_mapping(pchip->irqdomain, offset);
-+	/* The GPIO chip is visible before the legacy domain is initialized. */
-+	domain = smp_load_acquire(&pchip->irqdomain);
-+
-+	if (!domain)
-+		return -EPROBE_DEFER;
-+
-+	return irq_find_mapping(domain, offset);
+ extern const struct bpf_func_proto bpf_inode_storage_get_proto;
+ extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
+-void bpf_inode_storage_free(struct inode *inode);
++void bpf_inode_storage_free(void *inode_security);
+ 
+ void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
+ 
+@@ -67,7 +67,7 @@ static inline struct bpf_storage_blob *bpf_inode(
+ 	return NULL;
  }
  
- static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
-@@ -375,7 +382,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
- 		bank->regbase = regbase + BANK_OFF(i);
+-static inline void bpf_inode_storage_free(struct inode *inode)
++static inline void bpf_inode_storage_free(void *inode_security)
+ {
+ }
+ 
+diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
+index e24cec2a4795b..496821834728e 100644
+--- a/kernel/bpf/bpf_inode_storage.c
++++ b/kernel/bpf/bpf_inode_storage.c
+@@ -21,15 +21,12 @@
+ 
+ DEFINE_BPF_STORAGE_CACHE(inode_cache);
+ 
++/* The owner is the blob: the inode can be freed ahead of it. */
+ static struct bpf_local_storage __rcu **
+ inode_storage_ptr(void *owner)
+ {
+-	struct inode *inode = owner;
+-	struct bpf_storage_blob *bsb;
++	struct bpf_storage_blob *bsb = owner;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return NULL;
+ 	return &bsb->storage;
+ }
+ 
+@@ -54,15 +51,13 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
+ 	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
+ }
+ 
+-void bpf_inode_storage_free(struct inode *inode)
++void bpf_inode_storage_free(void *inode_security)
+ {
+ 	struct bpf_local_storage *local_storage;
+ 	bool free_inode_storage = false;
+ 	struct bpf_storage_blob *bsb;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return;
++	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
+ 
+ 	rcu_read_lock();
+ 
+@@ -101,6 +96,7 @@ static int bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
+ 					 void *value, u64 map_flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
+ 	struct file *f;
+ 	int fd;
+ 
+@@ -108,12 +104,13 @@ static int bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
+ 	f = fget_raw(fd);
+ 	if (!f)
+ 		return -EBADF;
+-	if (!inode_storage_ptr(f->f_inode)) {
++	bsb = bpf_inode(f->f_inode);
++	if (!bsb) {
+ 		fput(f);
+ 		return -EBADF;
  	}
  
--	return gpiochip_add_data(&pchip->chip, pchip);
-+	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
- }
+-	sdata = bpf_local_storage_update(f->f_inode,
++	sdata = bpf_local_storage_update(bsb,
+ 					 (struct bpf_local_storage_map *)map,
+ 					 value, map_flags, GFP_ATOMIC);
+ 	fput(f);
+@@ -153,29 +150,35 @@ BPF_CALL_5(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
+ 	   void *, value, u64, flags, gfp_t, gfp_flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
  
- /* Update only those GRERx and GFERx edge detection register bits if those
-@@ -617,6 +624,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	struct pxa_gpio_bank *c;
- 	struct clk *clk;
- 	struct pxa_gpio_platform_data *info;
-+	struct irq_domain *domain;
- 	void __iomem *gpio_reg_base;
- 	int gpio, ret;
- 	int irq0 = 0, irq1 = 0, irq_mux;
-@@ -642,12 +650,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (!pxa_last_gpio)
+ 	WARN_ON_ONCE(!bpf_rcu_lock_held());
+ 	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
+ 		return (unsigned long)NULL;
+ 
+-	/* explicitly check that the inode_storage_ptr is not
++	if (!inode)
++		return (unsigned long)NULL;
++
++	/* explicitly check that the blob is not
+ 	 * NULL as inode_storage_lookup returns NULL in this case and
+ 	 * bpf_local_storage_update expects the owner to have a
+ 	 * valid storage pointer.
+ 	 */
+-	if (!inode || !inode_storage_ptr(inode))
++	bsb = bpf_inode(inode);
++	if (!bsb)
+ 		return (unsigned long)NULL;
+ 
+ 	sdata = inode_storage_lookup(inode, map, true);
+ 	if (sdata)
+ 		return (unsigned long)sdata->data;
+ 
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
+ 		sdata = bpf_local_storage_update(
+-			inode, (struct bpf_local_storage_map *)map, value,
++			bsb, (struct bpf_local_storage_map *)map, value,
+ 			BPF_NOEXIST, gfp_flags);
+ 		return IS_ERR(sdata) ? (unsigned long)NULL :
+ 					     (unsigned long)sdata->data;
+@@ -191,8 +194,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
+ 	if (!inode)
  		return -EINVAL;
  
--	pchip->irqdomain = irq_domain_add_legacy(pdev->dev.of_node,
--						 pxa_last_gpio + 1, irq_base,
--						 0, &pxa_irq_domain_ops, pchip);
--	if (!pchip->irqdomain)
--		return -ENOMEM;
--
- 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
- 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
- 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
-@@ -674,6 +676,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	return inode_storage_delete(inode, map);
+ }
+diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
+index f52ddcea0bd05..8fcf15e23ade7 100644
+--- a/security/bpf/hooks.c
++++ b/security/bpf/hooks.c
+@@ -13,7 +13,6 @@ static struct security_hook_list bpf_lsm_hooks[] __lsm_ro_after_init = {
+ 	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
+ 	#include <linux/lsm_hook_defs.h>
+ 	#undef LSM_HOOK
+-	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
+ 	LSM_HOOK_INIT(task_free, bpf_task_storage_free),
+ };
  
-+	domain = irq_domain_add_legacy(pdev->dev.of_node, pxa_last_gpio + 1,
-+				       irq_base, 0, &pxa_irq_domain_ops, pchip);
-+	if (!domain)
-+		return -ENOMEM;
-+	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
-+	smp_store_release(&pchip->irqdomain, domain);
-+
- 	/* clear all GPIO edge detects */
- 	for_each_gpio_bank(gpio, c, pchip) {
- 		writel_relaxed(0, c->regbase + GFER_OFFSET);
-@@ -728,6 +737,7 @@ static struct platform_driver pxa_gpio_driver = {
- 	.probe		= pxa_gpio_probe,
- 	.driver		= {
- 		.name	= "pxa-gpio",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
- 	},
- 	.id_table	= gpio_id_table,
+diff --git a/security/security.c b/security/security.c
+index 388d6b802b963..67a3536327a57 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -11,6 +11,7 @@
+ #define pr_fmt(fmt) "LSM: " fmt
+ 
+ #include <linux/bpf.h>
++#include <linux/bpf_lsm.h>
+ #include <linux/capability.h>
+ #include <linux/dcache.h>
+ #include <linux/export.h>
+@@ -1056,6 +1057,8 @@ static void inode_free_by_rcu(struct rcu_head *head)
+ 	/*
+ 	 * The rcu head is at the start of the inode blob
+ 	 */
++	if (bpf_lsm_initialized)
++		bpf_inode_storage_free(head);
+ 	kmem_cache_free(lsm_inode_cache, head);
+ }
+ 
 -- 
 2.53.0
 
