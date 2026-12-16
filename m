@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445425;
-	b=HXiiWJ2PaVm61OOwUEv10pm88TMKzNMz5ZhEsg0vTNEsgIfUGaTK5mvG8asB+mi33tFO
-	 uubNBSN7TPJbEi1DwILnDMO689PthKhlw4XniRenyhhhGTO48B8uwPUxUzeBUnl/jICyF
-	 2AXXGHtQo5Rzl9ZRYjnTfrQC5L9RJHt/Mt1qtspxIHvyRIE52Dt7W9a0GRpkdYtoGL3i6
-	 qNPFUE2PZBLOEQa38IFS7hdqBicASArJP75f45VhcOzwRrEqIpf2tV05hrhDrHmJG/T9I
-	 qI1jMiE+OAj6JfY8EaUjStr621dFdoD5ptJ1quR2p2NhDJB1mc0IyUECaT4wRoNCfHQ==
+	t=1797445428;
+	b=ROiTNOxVNAbBi9cg3orAF1qiDXD2w2sciQ2CXrmOU/mimQi8Fm57F8kFwMj5XDvE9l/O
+	 Ae/LDhbgfhVdn7YuGyb1xOeRLCO7sYHCwAM2sgnErpy/GqXQJXe2O9gWHKfn5TOhPExwq
+	 e0z8ue71TWsn/UVE3qDQS3IhVdt4v59Ciirvj8hVj3xXcmLlIh2mejLSw+tNZJAXYsTRT
+	 pbSxjoO5wOcU0IVK1lRJeQOycDTELCk4RCpTQIUuu0U5f768Ap+qRr514F6WDuUFGPAXh
+	 2Rx92reudrSF2H1QAlkjsgusKAn1kGqQECanWoC7xfSHzVhXH+9LVvHg6noL12ocQsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PANcSDYwiF3pTE0jiCS9wZyX3lLUiFyL75E2Ttejm/U=;
-	b=dI9pwtMT53gk41/kDz8g1fV3GGaC880ZJO8Wu4Gzn/e8ZbWecvnjmn3Ycr/DcrCaFPsh
-	 HptEQOV9rgvqR+OmFyO36GCcHH6weIgvEo1hTdfmi0YiipjBSa4prv6++2sluGzfB4Ofu
-	 qCVK5SMDemDvc1uIaDRV+a6BZRKL9baI+B7bmWslGNur/ED1h+ESba1j5+89+bTlmuv8c
-	 xjAcA4f0EuapODMa7DdghcL5ty792lWeWTGmg1XSs0vcc3lg2ZxJvGg4QbYrtI1anypwA
-	 Gajmv5dJ6scW+xIgyci0zkEbM+AnpUwlCiS/T7YCbrhIcJAcEsxPtnVwf5B+WSZtVxQ==
+	bh=sGBXvkd23PV2mkvcgItazSgGHBwU2E789z5CrO5q1D0=;
+	b=IEhta6UxQofth47I3mmlQG7/uzmAWjEL7OUtjvsbyskjZyoGGmxeTnOUYf012LTz9ig7
+	 E8nm/kDTQpdivXCp/Vy6w4EYO5EHzNIi+m1QOcGB5dOBoPsCJibuYXtwWqW/bblEk5Lwe
+	 xBLLGF02GkuoN2x7TAEZkKW5rUWxe7QT3+tkWoh0BB3EmxRAvxHcf7NjDqrsTbNtYRNKx
+	 k8eSF6R3TznK7cXIEOu57O9hlKJnXeOBIUQybxAtHc7gsWiW6nuOOAB4/f8Scys3xJTyT
+	 79EDoiPenKDsOng2yn0fXRA+OKN19ZjPt4r14NVvVQAijDedjNb1oXqZcxa5OC6kDqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NoJoNfGI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZEnPou0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D916606A32D;
-	Wed, 16 Dec 2026 18:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF7C60A260D;
+	Wed, 16 Dec 2026 18:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NoJoNfGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B34F41F01565;
-	Wed, 16 Dec 2026 18:23:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QZEnPou0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A84F1F01829;
+	Wed, 16 Dec 2026 18:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445425;
-	bh=PANcSDYwiF3pTE0jiCS9wZyX3lLUiFyL75E2Ttejm/U=;
+	s=korg; t=1797445428;
+	bh=sGBXvkd23PV2mkvcgItazSgGHBwU2E789z5CrO5q1D0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NoJoNfGItC3FRoulKQ/RYkVR1tZAtFJK9KyNRA1uKd5xBYrW6EQBuRk8biFjAZDRd
-	 yhTezbyoZvRcZwRCUD7/+W+MoNFSiNq4+UiSi3eRNl01lSnLr/Xkez4anF5z3fV1Ty
-	 sz/v7UweKWC4rEIYiKUt0IxIjqgtfalVKk8sHil0=
+	b=QZEnPou0ooF9YgmJdTJQPjDl/vtRelEBguGd4beuc5fR02H8z+gvbe2ODf2tfKBfZ
+	 jOQKWHhosgreV4lMBiK/V4EFnkAUyxD4pRTpAJkCSoLFlCJRgL1O2bBux4tLnfhk4L
+	 0rREYUOhs8uNX+s+G5Lcyc4sfuW7GC78vTKK5RMA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 6.1 404/540] usb: musb: dsps: free the VBUS interrupt before the child teardown
-Date: Wed, 16 Dec 2026 15:51:01 +0100
-Message-ID: <20261216145257.470682507@linuxfoundation.org>
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 450/540] tap: clear the socket file pointer on release to fix a struct file UAF
+Date: Wed, 16 Dec 2026 15:51:47 +0100
+Message-ID: <20261216145258.727749489@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,53 +67,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 689f6a638d2e0dd977ac1fe0986a9399ba242504 upstream.
+commit 602cf8a57e5b474e23240e5c86c800691cff07cd upstream.
 
-dsps_remove() unregisters the musb child, which deletes
-musb->dev_timer and frees the structure, while the glue's VBUS
-interrupt is devm-managed and only freed after dsps_remove() returns.
-dsps_vbus_threaded_irq() re-arms the timer via dsps_mod_timer(), so
-a VBUS event in between re-arms dev_timer past its deletion and
-otg_timer() runs on freed memory.
+tap_open() stores the file in the socket embedded in the tap_queue,
+and nothing has ever cleared it when the file is released. As in tun,
+a frame written to the fd keeps the socket alive after close(), and
+sk->sk_socket->file then points to a freed struct file.
 
-Free the VBUS interrupt first, which also waits for any in-flight
-handler, so nothing can re-arm the timer once the child teardown
-runs.
+A frame written to a macvtap device on top of a bridge reaches
+nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID
+makes it read file->f_cred through that pointer, a use-after-free:
 
-Found by static analysis.
+  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
+  Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272
 
-Fixes: 369469a92393 ("usb: musb: Add support for optional VBUS irq to dsps glue layer")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-3-lui2012qwq@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so
+once the freed memory has been reused for data the user controls, f_cred
+is an address of the user's choosing and the eight bytes stored there
+are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN
+in the network namespace of the device and access to its /dev/tapN
+node, which is not world-accessible the way /dev/net/tun usually is.
+
+Fix this by clearing the pointer in tap_release(), as __sock_release()
+does for other sockets. vhost-net also uses the pointer, but only
+while it holds a reference to the file.
+
+Trees before v7.1 need the clear to be done under sk_callback_lock,
+which the netfilter readers still take there.
+
+Fixes: 501c774cb13c ("net/macvtap: add vhost support")
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261128174844.53113-3-juanagusnicco@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_dsps.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/net/tap.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/usb/musb/musb_dsps.c
-+++ b/drivers/usb/musb/musb_dsps.c
-@@ -919,6 +919,17 @@ static int dsps_remove(struct platform_d
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -577,6 +577,8 @@ err:
+ static int tap_release(struct inode *inode, struct file *file)
  {
- 	struct dsps_glue *glue = platform_get_drvdata(pdev);
- 
-+	/*
-+	 * The VBUS interrupt handler re-arms musb->dev_timer via
-+	 * dsps_mod_timer(); the IRQ is devm-managed and would only be
-+	 * freed after this function returns, while the child teardown
-+	 * below deletes the timer and frees the musb structure.  Free
-+	 * the interrupt first so no VBUS event can re-arm the timer
-+	 * past that point.
-+	 */
-+	if (glue->vbus_irq)
-+		devm_free_irq(glue->dev, glue->vbus_irq, glue);
+ 	struct tap_queue *q = file->private_data;
 +
- 	platform_device_unregister(glue->musb);
- 
- 	pm_runtime_disable(&pdev->dev);
++	WRITE_ONCE(q->sock.file, NULL);
+ 	tap_put_queue(q);
+ 	return 0;
+ }
 
 
