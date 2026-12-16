@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443599;
-	b=4bGfxVHjKjr2N5eLb89HMQOB65a0gOLj+ErtgSp97QmNZ0VQ4cBen1o5VvSRmjUsyx3P
-	 uc8JU977CV57Tpq4acEU+JRpYVBuir0ElKhnQLTvqCTWOTidAM83o3tDzF8nlsCZlQ+fw
-	 QJOC+00ADN+sbOWOqvs0ullQwtXxbDhTqBI+8s7OoOG4YOmKh+GDqidWaLPt7dIDZq5IY
-	 BOJs0AnPh/RQjdcGD/lWDj4CmfpofSk0PzEiFTlY0HJgl2b4ECPP8qc0iEOkwd2KCwGhG
-	 E8QRV1fPNS0WDcyW6uUgIEbxmROBEN+zMc5kXG+XlwCGS0M3tB6bODe0k9GtiJm69FA==
+	t=1797443602;
+	b=zOSSepOuvfJcMnjDYboICRK9iilRovYf8DRsad/gmMoUEOG1cScazFs+bYcxPVDy5/eE
+	 +wXv0uboTG1ragIBlshkiaKuerVFm/iN5m0JASA1Ib1dBdQYBOWmz4X9UIaIjxjxGYC/n
+	 b5Pe/Lz6Sa96qJisdMNx/3gQhahJ4MhPGLQSmHcwbIo9YSm6RRhuOKiirvVdtELKCkX4R
+	 6WEUHb1g9ks1jyGOx+x6n+DeeEuF98L8SEcYGNNH787YLYRUeByLKmoykgrhqOdve6TAG
+	 kTN+h1twIkXhQSIpIc2M/EPliHXHrWZ/LsTfhFb3KlW8Ysw3CTduMoDzt2ZqNvH3DoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eoEbsmEp8BRf20/6hH2vDnASaTUbWJpUr7NhdKjFOkY=;
-	b=IwVbM4tv61SUw+Ie5SP6l4hEFoYNiL+CzHusml4U/G8FDzentDDQ05qfu8w2EXjlH1c/
-	 hrHOoQapdpWCqgJBhp4koOlGVPyIvbY9g2Al4hFIvoGfisy0sXWX23MmYWCTBVfgCuWWX
-	 AOyXbZQSkObX6jDwywptAWJ4jBlW3D0icBWgBocq0hnQoB84Ei2UJZdKfgpYTEYNCZZy3
-	 fmeZeFDXc08I0Eo0hohrhPQoQ41qny2E0Lz83f4uAGcnMhIRKXYCKyVcNwzUpZrlGG+2F
-	 bkoFX5gtD5aXEnZoW5vgMxE8oH2b2jHn9vWOgAEgviHT/FkKEDoPAGkC/jTxti7OaTQ==
+	bh=K8Au7gyscKNzBHxb4XvAEH/unQd/IU5bjkfClhv+yUg=;
+	b=mUzQOMzFUflpnr1xckPgGTEFNSJEc+r2hXCPXV92qsGL2qqC/QTBlN0+vkouIZwV9KQj
+	 6dqQHx21gSrEdtzc13Rs5jHUCnXkbGbKULNL0Iwl5Q/0VOYupQG3dJ94kxEqQmXdXFmpV
+	 JlN+qr4OzHKepEZ6DOirENNH9MvTpD8Y3asY2GpL7PsA6dyBC8IXCJs1E0nrTapy4GG07
+	 2AmCPjseGEU1g7oDp730ftfjtT5WfmkRqkhTNGULJ0dO+gDltUK7vzKlufmkUvRzA5PLb
+	 4oViELR63YZJFJTwwHccgByD3ww9nbbd9PWQfEfR6ZXWFohyee6Cg5eFz7eOT9v2QtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOp1jAoy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M8KKd8l/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356C4606A31D;
-	Wed, 16 Dec 2026 17:53:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12A3606A320;
+	Wed, 16 Dec 2026 17:53:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOp1jAoy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B961F00936;
-	Wed, 16 Dec 2026 17:53:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M8KKd8l/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518C81F01562;
+	Wed, 16 Dec 2026 17:53:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443599;
-	bh=eoEbsmEp8BRf20/6hH2vDnASaTUbWJpUr7NhdKjFOkY=;
+	s=korg; t=1797443601;
+	bh=K8Au7gyscKNzBHxb4XvAEH/unQd/IU5bjkfClhv+yUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iOp1jAoyl1NaFQW3anXTFn8rHfxGx95c5syI093TwxzyjdgvNEInMyn55VLQeKs5c
-	 fqqbAFYyhMZzZIaXsVnIp57kLwUB1Kkn/Ci0w5nFhQh1w173dUTpPvjH6BKESRBd3E
-	 9LKZKIpMl3vp1QnB3281wIG3Q0WhA+leoX5/U1kc=
+	b=M8KKd8l/sEGaa/U/L6VeN/Gwi9CSQY2eJvdqehf/oCFbpBDOGh2cf03VyDtwif8vi
+	 YvaG9j9K8wRS6i8Qmdu2/jAop1b2eEfxaaowKwVwRrXY7yWuvdbCwk1tDtMMdkW137
+	 O7SKZgnHutDZ5LidsQOna54rFMoeWwl7RH4B+NnY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 406/631] gpio: add the can_sleep flag to struct gpio_device
-Date: Wed, 16 Dec 2026 15:49:42 +0100
-Message-ID: <20261216145304.819695718@linuxfoundation.org>
+	Jie Zhang <jie.zhang@oss.qualcomm.com>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>
+Subject: [PATCH 6.6 442/631] drm/msm/devfreq: Record idle_time at GPU idle onset
+Date: Wed, 16 Dec 2026 15:50:18 +0100
+Message-ID: <20261216145305.743141288@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,104 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+From: Jie Zhang <jie.zhang@oss.qualcomm.com>
 
-[ Upstream commit 8a5b477bb3e9c891eb064accabb3162ccf2c590e ]
+commit 393dc23e41040a0ceba474135dc3f1fe23c2de59 upstream.
 
-Duplicating the can_sleep value in GPIO device will allow us to not
-needlessly dereference the chip pointer in several places and reduce the
-number of SRCU read-only critical sections.
+Setting df->idle_time in msm_devfreq_idle_work() means a cancelled
+idle_work leaves a stale timestamp, causing idle_time to accumulate
+across idle cycles and potentially trigger a spurious devfreq boost.
 
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
-Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Stable-dep-of: 539b7b053a24 ("gpio: avoid undersized array bitmap in get fastpath")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Move the assignment to msm_devfreq_idle() so the timestamp always
+reflects the actual GPU idle onset.
+
+Fixes: 658f4c829688 ("drm/msm/devfreq: Add 1ms delay before clamping freq")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
+Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/762797/
+Message-ID: <20261024-assorted-fixes-oct-v1-4-2977f974ddb7@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib.c | 11 ++++++-----
- drivers/gpio/gpiolib.h |  3 +++
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/msm/msm_gpu_devfreq.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index ac08b3299bbc8..6d85ea11864f2 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -846,6 +846,7 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 	}
+--- a/drivers/gpu/drm/msm/msm_gpu_devfreq.c
++++ b/drivers/gpu/drm/msm/msm_gpu_devfreq.c
+@@ -357,7 +357,6 @@ static void msm_devfreq_idle_work(struct
+ 	if (priv->gpu_clamp_to_idle)
+ 		msm_devfreq_target(&gpu->pdev->dev, &target_freq, 0);
  
- 	gdev->ngpio = gc->ngpio;
-+	gdev->can_sleep = gc->can_sleep;
+-	df->idle_time = ktime_get();
+ 	df->idle_freq = idle_freq;
  
- 	spin_lock_irqsave(&gpio_lock, flags);
+ 	mutex_unlock(&df->devfreq->lock);
+@@ -370,6 +369,8 @@ void msm_devfreq_idle(struct msm_gpu *gp
+ 	if (!has_devfreq(gpu))
+ 		return;
  
-@@ -3015,7 +3016,7 @@ int gpiod_get_raw_value(const struct gpio_desc *desc)
- {
- 	VALIDATE_DESC(desc);
- 	/* Should be using gpiod_get_raw_value_cansleep() */
--	WARN_ON(desc->gdev->chip->can_sleep);
-+	WARN_ON(desc->gdev->can_sleep);
- 	return gpiod_get_raw_value_commit(desc);
++	df->idle_time = ktime_get();
++
+ 	msm_hrtimer_queue_work(&df->idle_work, ms_to_ktime(1),
+ 			       HRTIMER_MODE_REL);
  }
- EXPORT_SYMBOL_GPL(gpiod_get_raw_value);
-@@ -3036,7 +3037,7 @@ int gpiod_get_value(const struct gpio_desc *desc)
- 
- 	VALIDATE_DESC(desc);
- 	/* Should be using gpiod_get_value_cansleep() */
--	WARN_ON(desc->gdev->chip->can_sleep);
-+	WARN_ON(desc->gdev->can_sleep);
- 
- 	value = gpiod_get_raw_value_commit(desc);
- 	if (value < 0)
-@@ -3309,7 +3310,7 @@ void gpiod_set_raw_value(struct gpio_desc *desc, int value)
- {
- 	VALIDATE_DESC_VOID(desc);
- 	/* Should be using gpiod_set_raw_value_cansleep() */
--	WARN_ON(desc->gdev->chip->can_sleep);
-+	WARN_ON(desc->gdev->can_sleep);
- 	gpiod_set_raw_value_commit(desc, value);
- }
- EXPORT_SYMBOL_GPL(gpiod_set_raw_value);
-@@ -3350,7 +3351,7 @@ void gpiod_set_value(struct gpio_desc *desc, int value)
- {
- 	VALIDATE_DESC_VOID(desc);
- 	/* Should be using gpiod_set_value_cansleep() */
--	WARN_ON(desc->gdev->chip->can_sleep);
-+	WARN_ON(desc->gdev->can_sleep);
- 	gpiod_set_value_nocheck(desc, value);
- }
- EXPORT_SYMBOL_GPL(gpiod_set_value);
-@@ -3414,7 +3415,7 @@ EXPORT_SYMBOL_GPL(gpiod_set_array_value);
- int gpiod_cansleep(const struct gpio_desc *desc)
- {
- 	VALIDATE_DESC(desc);
--	return desc->gdev->chip->can_sleep;
-+	return desc->gdev->can_sleep;
- }
- EXPORT_SYMBOL_GPL(gpiod_cansleep);
- 
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 6c21324546adf..0670ab3a707e3 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -33,6 +33,8 @@
-  * @descs: array of ngpio descriptors.
-  * @ngpio: the number of GPIO lines on this GPIO device, equal to the size
-  * of the @descs array.
-+ * @can_sleep: indicate whether the GPIO chip driver's callbacks can sleep
-+ * implying that they cannot be used from atomic context
-  * @base: GPIO base in the DEPRECATED global Linux GPIO numberspace, assigned
-  * at device creation time.
-  * @label: a descriptive name for the GPIO device, such as the part number
-@@ -63,6 +65,7 @@ struct gpio_device {
- 	struct gpio_desc	*descs;
- 	int			base;
- 	u16			ngpio;
-+	bool			can_sleep;
- 	const char		*label;
- 	void			*data;
- 	struct list_head        list;
--- 
-2.53.0
-
 
 
