@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436074;
-	b=3eNgB+g5ic78jgonKV7zKhTEyirzTMSBHiKVJg7ooJGT4oBr1uENyUE8DjPulex9nL/a
-	 xEDmHHIu3uwgmcWlMme8DjhwQqpwAEU+s8lU/BNDEQqL5FqR8iBm723XbMcGMD+OSGks6
-	 sFwYGmRhqFKU0c573OnKZY8h+qy+Js+S/T4rlZiGpYheFJnc/bDUd+vClk4O7F/uLjN7x
-	 tL6zgBuMj9Dvhu6iNZNpfZHwg7U1dBbhqGDrI2fycnxUXbDUP4QblMXRiJkCyn43X9Pvq
-	 FEOSNjIPsLcV1T67P7W8I0ZpZNeaRqNBWh3a10acfJurUsrrmgPrMoMIKoySZNAR2iA==
+	t=1797436076;
+	b=Su+n/nkavEjEaaPxczA0rITJ0AFz/uwusWnf31s24iuteuJ9m7baIrfPEBik/UoEReyZ
+	 E2XqEO9QzM1bs0P98AGmaMyE0xC2ZaojTEQe/bCNbsjq5tEWr33UAcPGMma80QmFwITOG
+	 8b5APypAcef8PZXlWGRS3tKKgpooyBeXGKoJa464tRre2CMlkCGiWydopn4Y06cNDJqJ6
+	 wNkVMGPYkwXJBX1qAtmlz0R7YJT4Tzfi5117j+6o3ivshOLD+PyqD6W+mraWeQjHoIvvf
+	 8Lh3M3Mqst9jLBvBjh/TlOXcxTjtIZE/qE2m/Lys5hAYj/Nhss/5SHa6XwufuiACHGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KogV59pbQFp16iPSV5xa635yFVOn+vFCXvdI6YGHsLw=;
-	b=Gt+2+ToP4KAfyor3lU3aw8SDEx9f1oLAi+yMFyojODlfJ7uQ/2568ozSBpslCFF7P9pk
-	 2BGCzB8Mp9MH/dY8Y3uwJRcLnSqBHZGQ0JrmUv+qESN0xK466mc3XhDkPKlAu0gM2EkAm
-	 0ZqQNMI+XyfYjWh7E08mb+HARW7j3e0u42/Ui6UTccEaEcHCgENnN7XpxPvfL2LvmcKnQ
-	 pzQ3DdThlCU6is7H1JblGZw6R2gHLewqIo+ARCgx/jAfdDkfDBJu3AkAzrqeTpb4eV+eY
-	 uDtWvXqil14wjvEbikSzIq63CvKlsijkX6f0LU1hVz2nKWVOCswItjFovxEYpQ5n/Rw==
+	bh=yaVM+pD2e0MkIxaBgy8FIahQX7ZPffz1Y1hVwEp4k3o=;
+	b=MTKtD8Swoqscr0XefbSdjIdohT5wVHbEneLGuvHyc74g4vv4kH0E8gEiUDkT8/ZI1jI/
+	 QvM7YFveyS1ofGd87UOQ2f/YdW4NfywnFXXIia4+J4PbEpz5Gi4eWlzwRpZu94iUh+XS8
+	 6vxarFPf0XU0j/JlwMMW3pstvtXDy2ZvuvkRzU4s2nIYbbuDg/Kwff2wKf/zNiF8BOynk
+	 L9DPllWmHxb7tzz2GdaqyrwL9b2Anox4Kz0Ipig/HnLMZ6Yxb/V0G9EoSDgFkVIrVP7Gl
+	 s+QFgZCnqJ7ZdyzBvlwGWcGxmUw/EVBM83fku541fckDsvH9+TNMH2zzp6X1d4oc8Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqtNG82N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzYuQhW9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA2A606A320;
-	Wed, 16 Dec 2026 15:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F123606A332;
+	Wed, 16 Dec 2026 15:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqtNG82N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB6E1F01567;
-	Wed, 16 Dec 2026 15:47:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzYuQhW9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4DBF1F01565;
+	Wed, 16 Dec 2026 15:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436073;
-	bh=KogV59pbQFp16iPSV5xa635yFVOn+vFCXvdI6YGHsLw=;
+	s=korg; t=1797436076;
+	bh=yaVM+pD2e0MkIxaBgy8FIahQX7ZPffz1Y1hVwEp4k3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qqtNG82Nc6eRlmL4GBoaO8OWgMLYk1G6ztaElapc6LjOaoqeO6itEQwsryxfGpan8
-	 dx/HSAm5Zpt8a0Izonhyc53K4tTBG13OZS/K/Xh+CzIyH2fbV5we0JIBw+yz1JrS3e
-	 Ru076BLQEY591+KdV3P5kTs7sUhk4M8Qn6ZVXlt0=
+	b=qzYuQhW9BrhATAYt5Mtahm15BY6I0cg7LH1wGS9zorjOIbKE6Ni81bzIwCFcgjKM6
+	 J5OLPi2GEV7qtfmBoWL3xWTZDNfDGArB4RtO5tU3mbhhC1rY5Dg47Oy/KKNrHCQ8hl
+	 dM5WpNdhQXYLZmv5kd/OQ8Z2p9xpVEtAm7IuC948=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
+	Yifan Feng <evanfengff@gmail.com>,
 	SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH 7.3 0926/1124] mm/damon/stat: avoid 32-bit overflow in idle time milliseconds
-Date: Wed, 16 Dec 2026 15:51:07 +0100
-Message-ID: <20261216145405.996400285@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 7.3 0927/1124] mm/damon/core: do not overwrite wmarks.activated in damos_commit()
+Date: Wed, 16 Dec 2026 15:51:08 +0100
+Message-ID: <20261216145406.024573811@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,63 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-commit c10a3664e3a67186413b5ed1d8e7dd0d70860bb3 upstream.
+commit b79fa4777f2ba7a077321ce8585a0c9bdad84b9f upstream.
 
-Patch series "mm/damon: three fixes for idle_time overflow and damos_walk()
-hang".
+damos_commit() copies the whole wmarks struct from the source scheme,
+including the private 'activated' field.  The source scheme is a new
+one, so the field is always true there.
 
-Avoid 32-bit overflow of idle time calculation in DAMON_STAT, via
-patch 1 from David Carlier.  Fix a damos_walk() hang that can happen
-under certain watermarks setup and a watermarks commit internal state
-overwrite issue, via patches 2 and 3 from Yifan Feng.
+As a result, a commit turns on a scheme that the watermarks turned off.
+If the metric is between mid and high at that time, the scheme keeps
+running, though it should stay off until the metric goes below mid.
+DAMON_RECLAIM and DAMON_LRU_SORT use the same path for commit_inputs.
 
-This is a batched reposting of separately posted and reviewed patches
-for being merged into the mm.git.  Refer to changelog on each patch for
-changes that were made before this reposting.
+Save 'activated' before the copy and restore it after.  Do not restore
+it for DAMOS_WMARK_NONE, because nothing sets it again in that case and
+the scheme would stay off.
 
-
-This patch (of 3):
-
-On 32-bit, the region idle time in microseconds is computed in a long
-before the division to milliseconds. It wraps once a region has been
-idle for about 36 minutes regardless of the intervals, so the cold end
-of memory_idle_ms_percentiles reports wrong values with flipped signs.
-
-Do the multiplication in 64 bits and divide with div_s64() so the sign
-of recently accessed regions is kept.
-
-Link: https://lore.kernel.org/20261123150049.81317-1-sj@kernel.org
-Link: https://patch.msgid.link/20261123150049.81317-2-sj@kernel.org
-Fixes: e5d2585d9e85 ("mm/damon/stat: calculate and expose idle time percentiles")
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Link: https://patch.msgid.link/20261123150049.81317-4-sj@kernel.org
+Fixes: 9cb3d0b9dfce ("mm/damon/core: implement DAMON context commit function")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Yifan Feng <evanfengff@gmail.com>
-Cc: <stable@vger.kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.11.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/damon/stat.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/damon/core.c |    3 +++
+ 1 file changed, 3 insertions(+)
 ---
- mm/damon/stat.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/damon/core.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/damon/stat.c
-+++ b/mm/damon/stat.c
-@@ -129,8 +129,8 @@ static void damon_stat_set_idletime_perc
- 		accounted_bytes += region->ar.end - region->ar.start;
- 		while (next_percentile <= accounted_bytes * 100 / total_sz)
- 			memory_idle_ms_percentiles[next_percentile++] =
--				damon_stat_idletime(region) *
--				(long)c->attrs.aggr_interval / USEC_PER_MSEC;
-+				div_s64((s64)damon_stat_idletime(region) *
-+				c->attrs.aggr_interval, USEC_PER_MSEC);
- 	}
- 	kfree(sorted_regions);
- }
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -1460,6 +1460,7 @@ static struct damos *damon_nth_scheme(in
+ 
+ static int damos_commit(struct damos *dst, struct damos *src)
+ {
++	bool activated = dst->wmarks.activated;
+ 	int err;
+ 
+ 	dst->pattern = src->pattern;
+@@ -1471,6 +1472,8 @@ static int damos_commit(struct damos *ds
+ 		return err;
+ 
+ 	dst->wmarks = src->wmarks;
++	if (dst->wmarks.metric != DAMOS_WMARK_NONE)
++		dst->wmarks.activated = activated;
+ 	dst->target_nid = src->target_nid;
+ 
+ 	err = damos_commit_dests(&dst->migrate_dests, &src->migrate_dests);
 
 
