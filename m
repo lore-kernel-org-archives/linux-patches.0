@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444708;
-	b=48Vrjtf9Yd3X+8RJsVydBrWGiD5ioVUlJAhcEokgxLxoDP0o9zoDVv/ulcXZNvSTGj/D
-	 RQ08ckn2052HGCEkz32wqHxbTVmR3qgcX2Xkua58SUJkx5ubadlr9gq6RW3jI5+c+iTts
-	 XXUNLdBTl4vZ9y+dOx1T3AyTgkWhy0bLHocyNqm5shXS42KM6LoqFEOP921vQy1d6a3Hj
-	 zu45IOvGn3OglVVSv2kj9g//JqWr4pH+INfwNMvW+sb2U/l5Jtd74xmwZaIVgJyGQ8MSn
-	 7gdTnDqFaZduccqxsqCWlmOthV1V6fbH8EoHYZ6yjKg0iq8CvKRROV9EEnwQuOsIzVA==
+	t=1797444711;
+	b=hEcPo98U2xkzmqX/ROEco73UT8mwInJbX3cN82A0OD3GXhk21PnDl4GEGUR/w6gzgM2N
+	 KKv8TDs3prl9Qb4TEHFvuLs5zIgtsrNybaciNwrBiVymlJ0RubvWhbByHwk7t7xLu6yLD
+	 dG/CdiIztTP9Vkpa2PwvzfHbrXILkPTZOj8Umr2bqpibfWNtZJwWbE/i5RFX8Lr1rbwO3
+	 dhkzVhwBOrsUuMNtWZ4uPdquuag1YFByrSG5RtBSeVeiGkbH2wASzCFq1A6O0pb8ASNpj
+	 IOfVpoUOj/skqQ80LUsHCIwxLUdod3/gP1TfpTVZodR23QjKL/uTB+09lrhJm6oQc6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3U0kq6fPeMj6v5VZCnrWez6m/vBe0XIaezYuYqCbcaM=;
-	b=zq4QC+cjxXuq7gVLfi8l0hYnLfcBcRyznjFjwVGmcT0brAofZKirR0mShvN7zigrX5gG
-	 XXDbYQLefu3cY2jh3DOED1yzsGV8Q2g3zzKJ7pnmXu01zjeQttdwTjN3Hn1HATajBlYDL
-	 2/xUud0TdAzWWKBULUMuU49CduqUdKwToyXzBAZ9ftZgfItmIGjSZM8/1IEW1iqq3XaAW
-	 aN+QlPbyXV4xHgMMSRJ9o1r1wCnlIqgxaIjZHxXb0KtmLcdkgvf8yTLbUv6FWF7HC6Pb7
-	 0KZ3UmYO8+aE7R3mddxG6SEHMpgJOEYuN2CqIAbXamL6MTnu/NesjTzTRZvGy0xYPUg==
+	bh=JTP73VG7SCIrIyTmd/AOT5r9KgjaYr8sNgpyebX7a6w=;
+	b=NcgvJCtn6wh9JBXv9ipsoHqRW9mYVCEi+uwZOgB7S2xmnsyU6NxBAngPND/QWHxzoe3X
+	 my4/ECOBQF3D7a1XTnWB4cpH73BlxCw3O55efxsbiyDW9V/we7VjelltvabNpAovOfdDt
+	 x9mXxV/6SdF5JaRhXUfxhuuvGxQQ8ya+5nXs4MbiC253VXl9hGgRfJGxUDvBQtW+oIeAY
+	 rkzVNN/WHur1lGlyZKJwj2RiPM4kZY0ZrXPu1UFDz4ryt38srUGrMHpIIA7PbWimtD8Xg
+	 3bqKWST0GzKpALxyg9SC2e8VaxqJDtYyh/VSqPT110DyvktD+JlfDydg1DHSTHWlg6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VP+EbX/e";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mdJaJE3G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2240606A699;
-	Wed, 16 Dec 2026 18:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5FA606A333;
+	Wed, 16 Dec 2026 18:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VP+EbX/e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B3641F00936;
-	Wed, 16 Dec 2026 18:11:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mdJaJE3G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAC81F00936;
+	Wed, 16 Dec 2026 18:11:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444708;
-	bh=3U0kq6fPeMj6v5VZCnrWez6m/vBe0XIaezYuYqCbcaM=;
+	s=korg; t=1797444711;
+	bh=JTP73VG7SCIrIyTmd/AOT5r9KgjaYr8sNgpyebX7a6w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VP+EbX/es1u/gPJcqvZCl0Yh1qvQ54++3Ma2T+BVEbxKCGj3ADAHY0hBuOXmEoVNW
-	 o0HvaeCGOzuXI9vCc1M1TIuuJq33EdSZduEfLW4ASSFALh3SgLl9UeY+4up+t5pPsg
-	 jMSdayOzdiZ0zY/wl3cQqAvdITkZZ0Wtzc/T3Gcg=
+	b=mdJaJE3G/T/o0XcTJb1U+9abCXoaVf4kddg0+KHB53Sk6RW75A8JBaZohrPi1th5C
+	 K+OEHYMia3nfYI2VuXhxJeFjttzQRS9ALLOVxwmXjQS7eqggBnPhzHlLM8xVqsbRm6
+	 cp87hgPaLq5w6OkL+k/tbCd9MlZseHFe/qqvgQ0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 164/540] bpf, sockmap: Dont copy 0 bytes into a full cork
-Date: Wed, 16 Dec 2026 15:47:01 +0100
-Message-ID: <20261216145250.678538893@linuxfoundation.org>
+Subject: [PATCH 6.1 165/540] bpf, sockmap: Clear the redirect target before the sk_msg prog runs
+Date: Wed, 16 Dec 2026 15:47:02 +0100
+Message-ID: <20261216145250.703894633@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,62 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit a912358996f8f9ac16690c358b05bbcfc59f7666 ]
+[ Upstream commit e4c2fe0b9a6206420cc71e1ba4675238b43cb18f ]
 
-psock->cork is a ring. sk_msg_memcopy_from_iter() writes at sg.curr.
-sk_msg_alloc() adds room at sg.end, where a full ring has a spare element.
+bpf_msg_redirect_{map,hash}() store the target in msg->sk_redir, without a
+reference. After the prog has run, sk_psock_msg_verdict() makes SK_PASS a
+redirect if this field is set. But tcp_bpf_send_verdict() runs the prog
+again on a cork, and on the rest of a partly sent message. Nothing clears
+the field between runs. Thus SK_PASS without a new target is a redirect to
+the old target. If that sock is already free, this is a use after free.
 
-When only a part of the data fits, tcp_bpf_sendmsg() copies this part and
-flushes the cork. If nothing fits, it copies 0 bytes. This copy writes
-nothing, but it moves sg.curr to sg.end and returns -ENOSPC. Thus sendmsg()
-fails without a flush. sg.curr stays at sg.end, and from there a copy moves
-it past the spare element. Then a copy can skip the first new element, and
-the peer gets memory that nobody wrote.
+Clear msg->sk_redir before each run, as the skb verdict paths do with
+skb_bpf_redirect_clear(). Only SK_PASS without a target changes. It now
+sends the data on psock->sk. Then sendmsg() can return another value. A
+redirect that applies to more bytes uses psock->sk_redir, with its own
+reference. The counts msg->apply_bytes and msg->cork_bytes stay as today.
 
-Skip the copy when sk_msg_alloc() adds nothing, as tls_sw_sendmsg_locked()
-does. This pass of the loop flushes the cork. The flush empties the element
-at sg.curr, thus the copy in the next pass starts at the first new element.
-Now sendmsg() on a full cork does not fail with ENOSPC. The prog runs on
-less data than it wants to cork, as it does when a part fits.
-
-The first Fixes tag is for the -ENOSPC without a flush. The commit in the
-second tag added the spare element. Since then sg.curr can move past it.
-
-Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
-Fixes: 031097d9e079 ("net: skmsg: fix TLS 1.3 crash with full sk_msg")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Fixes: e5cd3abcb31a ("bpf: sockmap, refactor sockmap routines to work with hashmap")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261102072112.4160195-12-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261102072112.4160195-13-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/core/skmsg.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 4c4cb9a034cb5..4a477691b2e29 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -562,8 +562,15 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 			copy = msg_tx->sg.size - osize;
- 		}
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 8048a347388d8..9be8c251d2fd8 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -932,6 +932,13 @@ int sk_psock_msg_verdict(struct sock *sk, struct sk_psock *psock,
  
--		ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
--					       copy);
-+		/*
-+		 * copy is 0 if the ring of the cork was full already and its
-+		 * last element could not be extended. Flush the cork below,
-+		 * and let the next pass take the data.
-+		 */
-+		ret = 0;
-+		if (copy)
-+			ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter,
-+						       msg_tx, copy);
- 		if (ret < 0) {
- 			sk_msg_trim(sk, msg_tx, osize);
- 			goto out_err;
+ 	sk_msg_compute_data_pointers(msg);
+ 	msg->sk = sk;
++	/*
++	 * The prog may have run on this sk_msg before: it is a cork, or the
++	 * rest of a message of which only a part was sent. The target of that
++	 * run is not the target of this run, and the sk_msg holds no reference
++	 * to it.
++	 */
++	msg->sk_redir = NULL;
+ 	ret = bpf_prog_run_pin_on_cpu(prog, msg);
+ 	msg->sk = NULL;
+ 	ret = sk_psock_map_verd(ret, msg->sk_redir);
 -- 
 2.53.0
 
