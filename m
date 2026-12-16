@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440086;
-	b=3pvbBSsT/ryzMZi40+FGSELpUCDFW1mWEOwaSMod9kjmc0OkymPlyyAvOmKyn5b5mxsZ
-	 uvqPNgpajNwDAR4J+TWxVzjvddQgFgSB8uwb2+MAz2YjbzhxZ0t7BqaDTm8LzoZ/2qihu
-	 jf4RQukql3rYOhQu3stcat4lRg5v+HuU6HA0qx3HC66tvcj5g1fzxAXxqGMWQbHgvRiwJ
-	 K9jjBUco3PNdj23GW5joOfuLAQJ/tf/6jbPFBBYaXTK5aPRP72QG3UmmpoPubr3KBfuN0
-	 AkplJqbExBUWB8yBiP69kb9NzQ2hMRYobudIqyk7UwYaoAZSUm/UKNJWZOqAt74Kvmg==
+	t=1797440088;
+	b=5nUgo4gF4EJL+vcQQRb03axQIyAw8NJcFeC7zhlh/u5o81IeG+6lRYV5AdLONUVrj9hb
+	 XF8shvGkVJzacKQOtuGWzRV2ED9lglbRE5y/WTwgHtC8OF9l4XPGexrQUAMhtzN+kmi3h
+	 GGQGUbJuhncHGnDaH4/fktXEk8ovi5flFpahWRRG/RHAsi/SEYGlV6Pw6epE16zU7uO9V
+	 llSWfTJ9+IYWIzEEzdLWJPqy8uzsimcSOAwWe8eKoLbEfn9lPflbyKENj3zJSVNtSN9Kt
+	 Tgk7J/48oeUi03Uq6mh6tRQ33pxPQLEiY+oNrg4OMEsv59lxSYXshrCHXx9yiVUacew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ayujrg3tUlbWrJ9KFZosrDGxznSyXdC0ISnnMBkm59M=;
-	b=cGNpLKwt5c1muVmkaYRtEqcyhVMyIo3U797wbt1wF+9SF7Qt2fwlvIUzJEIYmkUm3w8N
-	 H5Ndag3d2MBG5SMYxFyf1VGdRrQAJFDnyJqVpWNcLfHEvz2/ByfCqvooRbvVrnFO+stLg
-	 h+dMCGyh76y5+8oWFsOKOm57n+53wpwAU/b+nFmPbTXXw/efWB4mqUf9ij5ySjLiS8N8t
-	 YFJr/BvoAjw2lTOhJRVPd73lHcuItNfN5VBMrcV/X69A5LIcDU2oUwQYsP6V7w3fx3Nz/
-	 vPEp4fDQCOmleWp9LhqzGlkeiqpH84U/6cinM/W2KYVucOjVCEbQ2cMussI8kul4gnw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nV2v+zaSg0WN2LlxTgZkLHaLUjgkNEQHWPeo5Pz3ns8=;
+	b=j4vNF5pZ33zzhpCjiupf7F96MJO9Ps1bWP1u6Am4R9UPCuvSUVjgAde008HnRGH7BTWn
+	 NS/yNMzbbdIXb91vxjMovBDr/KXGhFLR32nyb+XU2mreqJyeAMusSWRfwJHE2K/f2Wzup
+	 0B2B6h+8JAK+r3d7874pdk45HmbNAS4Gjodmzhg6fxKDQcSX9pZ1XyeWqrv27em492Zwt
+	 5r3x8rUIBiShDMBgiRLTmfZuafrSetqm7+8zNr7gLDm7nZDDuAO5irB+/K3saEQVGCNzq
+	 w7uTEodbBqJB4oIR4FIiepFrEY9o1UySUg58lCgmqHFItlQEJ1IGyWusvd29puTiZRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5i7itkV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipz2cTBX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10325606A322;
-	Wed, 16 Dec 2026 16:54:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3CD606A329;
+	Wed, 16 Dec 2026 16:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U5i7itkV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658B61F01567;
-	Wed, 16 Dec 2026 16:54:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipz2cTBX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D69A1F00936;
+	Wed, 16 Dec 2026 16:54:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440085;
-	bh=Ayujrg3tUlbWrJ9KFZosrDGxznSyXdC0ISnnMBkm59M=;
+	s=korg; t=1797440088;
+	bh=nV2v+zaSg0WN2LlxTgZkLHaLUjgkNEQHWPeo5Pz3ns8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U5i7itkVH917BBjaYDpwKX0pQwgKvlwahrM9FGfa80XacFmVowDgZclaa+yZth95x
-	 0uyq51lbnObEiwsdiwnXsigAll13oJB3oO1uOIqghxr14EMaKidD12bi7wBXQjblHi
-	 exhV93QIlCE+Vh5bs5COY5s7z3u0thOJL0uf5Gx0=
+	b=ipz2cTBXeD3lImmuB4JNXlcF2zg423khS6rswaFeQc/wkRgYIeNj/On32UwTfxY7y
+	 vL/XXagWM/w1fNciimRQASSAi5+BHI+qvr2vkIp58hRwgEomXbpRGpV6oXCBgke5pY
+	 WdeEBL4mq5kISADTtXlu56otGlcBk6Q/TC2ddh0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongyan Xu <getshell@seu.edu.cn>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 920/986] drm/amdkfd: fix use-after-free in create_process() error path
-Date: Wed, 16 Dec 2026 15:52:59 +0100
-Message-ID: <20261216145351.030134444@linuxfoundation.org>
+Subject: [PATCH 6.18 929/986] drm/xe/vm: restore userptr invalidations on VMA op unwind
+Date: Wed, 16 Dec 2026 15:53:08 +0100
+Message-ID: <20261216145351.248102896@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,107 +64,143 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Hongyan Xu <getshell@seu.edu.cn>
+From: Matthew Auld <matthew.auld@intel.com>
 
-[ Upstream commit 389ce3e5088d5156921fba809f759dc778d834b4 ]
+[ Upstream commit 9f2f8677e35a3542cb35270fefffc4742a65f056 ]
 
-create_process() publishes the process in kfd_processes_table before its
-last failing call (alloc_notifier() must find it there), and its error path
-frees it with a bare kfree(), ignoring the refcount.  find_process() takes
-its reference inside the sRCU critical section but callers use the process
-after leaving it, so synchronize_srcu() misses them, and the error path
-cannot unref once either: it holds two (kref_init() and the one keeping
-free_notifier() from starting kfd_process_wq_release()).
+When xe_vma_op_commit() commits DRM_GPUVA_OP_UNMAP or
+DRM_GPUVA_OP_REMAP, prep_vma_destroy() sets XE_VMA_DESTROYED while the
+old VMA's GPU page tables remain live. If a subsequent step fails and
+unwinds (for example splitting a userptr VMA where new_vma() fails, or a
+later op in an array of binds failing), a concurrent MMU notifier
+invalidation is lost on non-fault-mode VMs:
 
-Release the process as soon as it is visible: take the lead thread
-reference right after lead_thread is assigned, run ida_init() before
-mmu_notifier_get(), so the release work is safe on a half-built object.
-The published error paths unlink with hash_del_rcu(), synchronize_srcu()
-and drop both references, so the last one runs kfd_process_wq_release().
-Both labels hold exactly two references, so nothing is freed early and no
-path falls into the unwind the unpublished labels keep, now with
-put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
-pqm_init()'s 128 byte queue slot bitmap leaked per failure.
+  CPU0 (VM_BIND / MADVISE)            CPU1 (MMU notifier)
+  ------------------------            -------------------
+  down_write(&vm->lock)
+  xe_vma_op_commit()
+    prep_vma_destroy(vma)
+      flags |= XE_VMA_DESTROYED
+  ...
+  /* later step fails */
+                                      xe_vma_userptr_invalidate_start()
+                                        down_write(&notifier_lock)
+                                        mmu_interval_set_seq()
+                                        /* XE_VMA_DESTROYED set: skips
+                                         * vm->userptr.invalidated
+                                         */
+                                        drm_gpusvm_unmap_pages()
+                                        up_write(&notifier_lock)
+  xe_vma_op_unwind()
+    flags &= ~XE_VMA_DESTROYED
+    xe_vm_insert_vma(vm, vma)
+  up_write(&vm->lock)
 
-Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
-Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
-Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
-Cc: stable@vger.kernel.org
-[ sashal: Skipped the ida_init() relocation because id_table is absent and left pqm_uninit() in the release worker. ]
+Once vm->lock is dropped, the VMA remains in the VM with live GPU PTEs
+pointing at unmapped pages, while neither exec nor the rebind worker
+knows to repin and rebind it.
+
+Add unprep_vma_destroy() to check xe_vma_userptr_check_repin() while
+clearing XE_VMA_DESTROYED under the notifier lock and queue invalidated
+non-fault-mode userptr VMAs onto vm->userptr.invalidated.
+
+Fixes: b06d47be7c83 ("drm/xe: Port Xe to GPUVA")
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: stable@vger.kernel.org # v6.12+
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261120-userptr-repin-v2-1-65e1f6e582ef@intel.com
+(cherry picked from commit a26465d2077e8a92e1bda9823e2957d8bf10a9d9)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: Adjusted context for the missing xe_vm_madvise.h include and existing lockdep_assert_held_write() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process.c |   29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_vm.c |   35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1544,6 +1544,11 @@ static struct kfd_process *create_proces
- 	mutex_init(&process->mutex);
- 	process->mm = thread->mm;
- 	process->lead_thread = thread->group_leader;
-+	/*
-+	 * Take the reference on the lead thread before the process can be
-+	 * released through kfd_process_wq_release(), which drops it again.
-+	 */
-+	get_task_struct(process->lead_thread);
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -40,6 +40,7 @@
+ #include "xe_tile.h"
+ #include "xe_tlb_inval.h"
+ #include "xe_trace_bo.h"
++#include "xe_userptr.h"
+ #include "xe_wa.h"
  
-@@ -1601,15 +1606,34 @@ static struct kfd_process *create_proces
+ static struct drm_gem_object *xe_vm_obj(struct xe_vm *vm)
+@@ -2161,6 +2162,26 @@ static void prep_vma_destroy(struct xe_v
+ 		xe_vm_remove_vma(vm, vma);
+ }
+ 
++static void unprep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
++			       bool post_commit)
++{
++	xe_svm_notifier_lock(vm);
++	vma->gpuva.flags &= ~XE_VMA_DESTROYED;
++	if (IS_ENABLED(CONFIG_DRM_GPUSVM) && !xe_vm_in_fault_mode(vm) &&
++	    xe_vma_is_userptr(vma) &&
++	    xe_vma_userptr_check_repin(to_userptr_vma(vma))) {
++		struct xe_userptr_vma *uvma = to_userptr_vma(vma);
++
++		spin_lock(&vm->userptr.invalidated_lock);
++		list_move_tail(&uvma->userptr.invalidate_link,
++			       &vm->userptr.invalidated);
++		spin_unlock(&vm->userptr.invalidated_lock);
++	}
++	xe_svm_notifier_unlock(vm);
++	if (post_commit)
++		xe_vm_insert_vma(vm, vma);
++}
++
+ #undef ULL
+ #define ULL	unsigned long long
+ 
+@@ -2805,13 +2826,8 @@ static void xe_vma_op_unwind(struct xe_v
+ 	{
+ 		struct xe_vma *vma = gpuva_to_vma(op->base.unmap.va);
+ 
+-		if (vma) {
+-			xe_svm_notifier_lock(vm);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			xe_svm_notifier_unlock(vm);
+-			if (post_commit)
+-				xe_vm_insert_vma(vm, vma);
+-		}
++		if (vma)
++			unprep_vma_destroy(vm, vma, post_commit);
+ 		break;
  	}
- 
- 	kfd_unref_process(process);
--	get_task_struct(process->lead_thread);
- 
- 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
- 
- 	return process;
- 
- err_register_notifier:
-+	/*
-+	 * The process is already in kfd_processes_table, so find_process()
-+	 * may have handed it out with a reference taken on it.  Unlink it
-+	 * and wait for the readers that are still walking the table before
-+	 * dropping the references held here: afterwards no new reference
-+	 * can be taken and the ones already taken keep the process alive.
-+	 * The memory is then freed by kfd_process_wq_release() when the
-+	 * last reference is dropped.
-+	 */
- 	hash_del_rcu(&process->kfd_processes);
--	svm_range_list_fini(process);
-+	synchronize_srcu(&kfd_processes_srcu);
-+
-+	/*
-+	 * Drop the reference that keeps a failing free_notifier() from
-+	 * starting kfd_process_wq_release() and the one taken by
-+	 * kref_init().
-+	 */
-+	kfd_unref_process(process);
-+	kfd_unref_process(process);
-+
-+	return ERR_PTR(err);
-+
- err_init_svm_range_list:
- 	kfd_process_free_outstanding_kfd_bos(process);
- 	kfd_process_destroy_pdds(process);
-@@ -1619,6 +1643,7 @@ err_process_pqm_init:
- 	kfd_event_free_process(process);
- err_event_init:
- 	mutex_destroy(&process->mutex);
-+	put_task_struct(process->lead_thread);
- 	kfree(process);
- err_alloc_process:
- 	return ERR_PTR(err);
+ 	case DRM_GPUVA_OP_REMAP:
+@@ -2827,9 +2843,6 @@ static void xe_vma_op_unwind(struct xe_v
+ 			xe_vma_destroy_unlocked(op->remap.next);
+ 		}
+ 		if (vma) {
+-			xe_svm_notifier_lock(vm);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			xe_svm_notifier_unlock(vm);
+ 			if (post_commit) {
+ 				/*
+ 				 * Restore the old va range, in case of the
+@@ -2841,8 +2854,8 @@ static void xe_vma_op_unwind(struct xe_v
+ 					op->remap.old_start;
+ 				op->base.remap.unmap->va->va.range =
+ 					op->remap.old_range;
+-				xe_vm_insert_vma(vm, vma);
+ 			}
++			unprep_vma_destroy(vm, vma, post_commit);
+ 		}
+ 		break;
+ 	}
 
 
