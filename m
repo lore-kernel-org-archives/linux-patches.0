@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441965;
-	b=fo0s7iGXFj7SZQF0U0jRkFZ/L3uA4nYgm0arZUY/S+0g1aE8Umx5wH3zSyNdvYAq647f
-	 3EF1J1OeZulUwaLPeh2Z97CqC0ZKG9TH+H5/LaINoBnepZ4DwghvBiCwfgeouWyLW8UZz
-	 8rk/blioSyaZpY0s6eJSmG5ICp8+zDKYVbMUCbTJ/QatHj7Ur3l1uvelDx9rTAPtp8Lb+
-	 IBf5IeCVmEKtJd0+T+6RalsCfo0W/Eys2TSD5sQN8lprvY28rdR784gZCT2Evs5kKNlzh
-	 dknJc77/PTKznirUo5BWgDczD250EPwO4VSJ6w28lLJojD/uS+KhcPAxU1N0fdAjAhA==
+	t=1797441968;
+	b=ox6cyQVGYFkE8OqtlojJsExB0CwUBtUh9TDB9tFBT6WlgCLQHHjEqPBf+4KyrV6vWUF0
+	 8c70EF++q6wsK8hMKOTRn3o1wtgsmErjRAwgzeRVom+tlfloHKQnH/PHq1UcPBLUE5vj1
+	 wZSOmxZBLh2q4F5XPC2Tx+NRCgwiBMuz1Onh2cr81pEbgk7m3hi+tepYTM557VE88VOpg
+	 iv+tQrPpeWljN6OqbC2705zbVkJ8KGhe2sdciK481J1Brg2cC6mq+c45gvmNay1o8GXEW
+	 9GZgrBvdCuEWLX5E4jlg+EF9rv5JjypV5u1IhG/Tol9lCykGv74e1fG0dWPg4rXfrew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L5YYm0a1eYyotM3f8r9GqwtdyCO0oiANkf0DjjH22s4=;
-	b=txgddGw9fffYp+a+i8ARtew/BpJr/d+HkjjD+Byd2hslr38e1OMHgN3GWOLgXGDHtKue
-	 zbPjeFPbIA84Q8mA3jYRg1IX2RF00QrHkI5rpOw7npk03moDcgmumgeUZSZrOY5gHQsrw
-	 JWsUifgCnzNZieaQWCZoe0aCYyZn7gT6L0z2Hs0MNuxlkbxF//72oWHUj5MCFXgQzZRCY
-	 +Hccjnh0SE0HJnOKERivlt8aqj46PDJIHX28oaRWZSSxJOyI6AOFzXAPk0PUzf/yGvQIa
-	 tMLGWeHMr+fi8OLoEnMuwFLgCWnNaM9SCq40+L43lsdgcMX7USR9Mt+8ydta00qabyQ==
+	bh=OFshkGVhckOrIjpHHBzEAC/E15PvyLFh5cyu/o8JsYQ=;
+	b=5TWHXxrLWyDmP6AEB2a0LqR9BRUJG6AHdrlXtxkABs49WtH0+nUt1DhnEkltvHbcYFGR
+	 SMo+xnsnEsJ55UuEzD3s2I+zhk6GxX/Uiuknt43m3+fQE1ooQuua3fFjJW5R8gC4TYPSk
+	 YtMen8QPi46fcBKhlLfsOS/bYRkxBgzA/u7lM1ts0bjQlmoFSh2n0Iw3HFnLyeM8EZYqP
+	 rQRGtfac4+MJDBE5mhfDYVMli42GlXNBQnFuuhfGdH98WmnuZZRK0WygVHRE8XFaTSjw+
+	 DItQwlpmVLzsm+lqLXkLDT8oAlHdEE8X26/e9wXl4pk0m43BYQbAIVQrZF4iHKx5QKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xdGnNulS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eGKAlH4f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56F5606A31D;
-	Wed, 16 Dec 2026 17:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFB3606A31D;
+	Wed, 16 Dec 2026 17:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xdGnNulS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3375A1F00936;
-	Wed, 16 Dec 2026 17:26:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eGKAlH4f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0261F00936;
+	Wed, 16 Dec 2026 17:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441965;
-	bh=L5YYm0a1eYyotM3f8r9GqwtdyCO0oiANkf0DjjH22s4=;
+	s=korg; t=1797441968;
+	bh=OFshkGVhckOrIjpHHBzEAC/E15PvyLFh5cyu/o8JsYQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xdGnNulSLOQptFSCbWTEKQwQSr+CGkCuA4Fy2dSrjIdlWx+NAMGmvajfianuCPsOC
-	 PAX9yfxGy2vT/n0+67FMzmb/uZQJfat+fk98KitM1wAlxv2kECtE81nc2YAL/c34UE
-	 wtT9T//xJGk3wkGjRZZpuzWwEJ6OHwLl9IhCMPs4=
+	b=eGKAlH4fZN0dTZ+LCOxMtrYt84Km3LY/ehFcPLI+m1Jx+5bwkhLkxT3l81O53+jER
+	 q0LjRKfjd+Uh/kldXjOHTVc2iC5JBVPKp/dNdkR1pEOip/puXVhDFf+x5tG19tNFXA
+	 GWEioTmD0AsJ3OJ4GofuyM1r+9eoZB+JzLq4Jx/A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com,
-	shaos <shawnq1@163.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 612/747] net/sched: act_gate: bound the cycle time and start time arithmetic
-Date: Wed, 16 Dec 2026 15:51:22 +0100
-Message-ID: <20261216145322.084024687@linuxfoundation.org>
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Martin Schiller <ms@dev.tdt.de>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.12 613/747] net/x25: release the route on a nonblocking connect
+Date: Wed, 16 Dec 2026 15:51:23 +0100
+Message-ID: <20261216145322.109183497@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,150 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-commit 836cbd7b947f195b65c8818b7d9c24da6657cb9d upstream.
+commit d7125270506fc835861b11c289d2202fea9fc777 upstream.
 
-The issue:
-TCA_GATE_BASE_TIME and TCA_GATE_CYCLE_TIME are u64 attributes read into a
-signed ktime_t; a value above S64_MAX turns negative and the cycle
-arithmetic wraps instead of saturating.
+x25_connect() takes a reference on the route with x25_get_route() and
+drops it at out_put_route.  The nonblocking path after
+x25_write_internal() jumps straight to out instead, so the reference
+is leaked on every nonblocking connect.
 
-With base_time = 1 and cycle_time = 0xffffffffffffffff the start time
-comes out as 0: the timer is armed in the past and every expiry recomputes
-it, so the softirq never finishes.  Neither attribute has ever been
-bounded, so one request stalls a CPU on any kernel that has the action.
+That path cannot use out_put_neigh because the neighbour is still
+needed by the pending call, but the route is no longer referenced
+once the neighbour has been looked up.
 
-Reported by syzbot and independently by shaos; the request below
-reproduces the stall.
+Jump to out_put_route so only the route reference is dropped.
 
-The Fix:
-Cap base_time and cycle_time at KTIME_MAX in the policy.  Both keep NLA_U64
-and 0 stays accepted (a 0 cycle time derives from the entries); the _EXT
-attribute does not drive the timer and stays unbounded.
+The leak is easy to trigger without kernel changes: after a single
+nonblocking connect() and deleting the route with SIOCDELRT, kmemleak
+reports the route, which was allocated in x25_route_ioctl():
 
-Work out the part of the cycle still ahead of now and add it with
-ktime_add_safe(), so an unrepresentable expiry saturates instead of
-wrapping into the past.  gate_timer_func() reuses that helper, stores the
-boundary it computes, and restarts the walk at the first entry.
+  unreferenced object 0xffff8880008cf940 (size 64):
+    comm "x25test", pid 26, jiffies 4294892916
+    backtrace (crc 40ba0c57):
+      __kmalloc_cache_noprof+0x3c/0x69
+      x25_route_ioctl+0xe8/0x1bf
+      sock_ioctl+0x2d4/0x35d
+      __x64_sys_ioctl+0x56a/0x77c
 
-Conditions to recreate the bug:
-CONFIG_NET_ACT_GATE=y.  The action can also be created from a filter,
-where the only capability check is netns-scoped, so a user namespace of
-its own is enough:
+With this patch, kmemleak reports nothing in the same test.
 
-  unshare -Urn
-  ip link set lo up
-  tc qdisc add dev lo clsact
-  tc filter add dev lo ingress matchall action gate base-time 1 \
-      cycle-time -1 sched-entry close 1000000
-
-iproute2 parses the attribute as a signed 64-bit value, so -1 reaches the
-kernel as 0xffffffffffffffff.  The raw RTM_NEWACTION path also tests
-netlink_capable() against the init ns; the reproducer writes those values.
-
-The send never returns and the CPU stays in the timer softirq.  With
-softlockup_panic=1 and watchdog_thresh=5 the kernel reports
-
-  watchdog: BUG: soft lockup - CPU#0 stuck for 13s! [poc:832]
-
-with tcf_gate_init() on the stack; on the fixed kernel both requests are
-refused.
-
-Fixes: a51c328df310 ("net: qos: introduce a gate control flow action")
-Reported-by: syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0054fed3dc9085390f51
-Reported-by: shaos <shawnq1@163.com>
-Link: https://lore.kernel.org/netdev/20261022144732.61188-1-shawnq1@163.com/
-Link: https://lore.kernel.org/netdev/20260827191547.4004973-2-kuba@kernel.org/
-Link: https://lore.kernel.org/netdev/20260827121751.33dac8aa@kernel.org/
-Link: https://lore.kernel.org/netdev/DN37NBGPJJG9.2DSVDCKS3UYTV@gmail.com/
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Fixes: e21dba7a4df4 ("net/x25: fix nonblocking connect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Link: https://patch.msgid.link/ACT-WEXM.v5.r0.20261127063407-1@mojatatu.com
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+[ms: describe how the leak shows up, drop the Assisted-by tag]
+Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+Link: https://patch.msgid.link/20261130-x25-route-leak-v2-1-dec62d76bfbc@dev.tdt.de
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sched/act_gate.c |   34 +++++++++++++++++++---------------
- 1 file changed, 19 insertions(+), 15 deletions(-)
+ net/x25/af_x25.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/sched/act_gate.c
-+++ b/net/sched/act_gate.c
-@@ -38,8 +38,8 @@ static void gate_get_start_time(struct t
- 				const struct tcf_gate_params *param,
- 				ktime_t *start)
- {
--	ktime_t now, base, cycle;
--	u64 n;
-+	ktime_t now, base;
-+	u64 cycle, rem;
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -820,7 +820,7 @@ static int x25_connect(struct socket *so
+ 	/* Now the loop */
+ 	rc = -EINPROGRESS;
+ 	if (sk->sk_state != TCP_ESTABLISHED && (flags & O_NONBLOCK))
+-		goto out;
++		goto out_put_route;
  
- 	base = ns_to_ktime(param->tcfg_basetime);
- 	now = gate_get_time(gact);
-@@ -51,8 +51,8 @@ static void gate_get_start_time(struct t
- 
- 	cycle = param->tcfg_cycletime;
- 
--	n = div64_u64(ktime_sub_ns(now, base), cycle);
--	*start = ktime_add_ns(base, (n + 1) * cycle);
-+	div64_u64_rem(ktime_sub_ns(now, base), cycle, &rem);
-+	*start = ktime_add_safe(now, ns_to_ktime(cycle - rem));
- }
- 
- static void gate_start_timer(struct tcf_gate *gact, ktime_t start)
-@@ -87,8 +87,8 @@ static enum hrtimer_restart gate_timer_f
- 	gact->current_entry_octets = 0;
- 	gact->current_max_octets = next->maxoctets;
- 
--	gact->current_close_time = ktime_add_ns(gact->current_close_time,
--						next->interval);
-+	gact->current_close_time = ktime_add_safe(gact->current_close_time,
-+						  next->interval);
- 
- 	close_time = gact->current_close_time;
- 
-@@ -101,13 +101,10 @@ static enum hrtimer_restart gate_timer_f
- 	now = gate_get_time(gact);
- 
- 	if (ktime_after(now, close_time)) {
--		ktime_t cycle, base;
--		u64 n;
--
--		cycle = p->tcfg_cycletime;
--		base = ns_to_ktime(p->tcfg_basetime);
--		n = div64_u64(ktime_sub_ns(now, base), cycle);
--		close_time = ktime_add_ns(base, (n + 1) * cycle);
-+		gate_get_start_time(gact, p, &close_time);
-+		gact->current_close_time = close_time;
-+		next = list_first_entry(&p->entries,
-+					struct tcfg_gate_entry, list);
- 	}
- 
- 	gact->next_entry = next;
-@@ -166,13 +163,20 @@ static const struct nla_policy entry_pol
- 	[TCA_GATE_ENTRY_MAX_OCTETS]	= { .type = NLA_S32 },
- };
- 
-+static const struct netlink_range_validation gate_time_range = {
-+	.min = 0,
-+	.max = KTIME_MAX,
-+};
-+
- static const struct nla_policy gate_policy[TCA_GATE_MAX + 1] = {
- 	[TCA_GATE_PARMS]		=
- 		NLA_POLICY_EXACT_LEN(sizeof(struct tc_gate)),
- 	[TCA_GATE_PRIORITY]		= { .type = NLA_S32 },
- 	[TCA_GATE_ENTRY_LIST]		= { .type = NLA_NESTED },
--	[TCA_GATE_BASE_TIME]		= { .type = NLA_U64 },
--	[TCA_GATE_CYCLE_TIME]		= { .type = NLA_U64 },
-+	[TCA_GATE_BASE_TIME]		=
-+		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
-+	[TCA_GATE_CYCLE_TIME]		=
-+		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
- 	[TCA_GATE_CYCLE_TIME_EXT]	= { .type = NLA_U64 },
- 	[TCA_GATE_FLAGS]		= { .type = NLA_U32 },
- 	[TCA_GATE_CLOCKID]		= { .type = NLA_S32 },
+ 	rc = x25_wait_for_connection_establishment(sk);
+ 	if (rc)
 
 
