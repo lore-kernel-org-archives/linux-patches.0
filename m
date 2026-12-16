@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441732;
-	b=hpjQrZe93SeJbuC8rJ9EP9k4SWYFo6eTmmRr9LZrjSF4WOVK9U8YsJO0QycMGPjgc7SF
-	 UpEqysNY1s6KzvPJYmq0WjuQyEOX674vNFjOLgFL5fPMV+/TR+wnr/9nBgEH9+bhBjyMV
-	 ttTwfZbxA0nCQH8x9Q5W8McpS0FECTR1siAaObb+1wArlZIRqvVFFwOfl1HN484+JFttv
-	 iEGusUiTqZKWULKB8pVtUOS5o8F+cUPLQo+V5mgAcZx+9fHaoCtgrxErykA+FEno8ob+q
-	 07lkNPX7M7ZC8OUHtEVd186z/pqLHgu12a4GBsWUBqUMkJQ+fSpHnRzrIWCfaKMzHZg==
+	t=1797441735;
+	b=Xo7yKJovZLjlkesJ/fFEzsloUDCWhTkvmX+Q/Kao/BDmnByrs+CEYN4cdax1XHt5fHKM
+	 1oVmK3P1Sm4HtwOABtIHzHM7abmOG4SjPvQ7X36HwpLe6NEFinj3VKn0A1uZ/RauFS2DR
+	 OC3bNMk6FqxO/+0xyJ7kAA1eGqOr9xaY11GTQYOq++jNMg0sv2YoHgnvH0wYchrj+g0ZK
+	 zKaXMUOV7jCsPUlVH7LlvJNJsaLCPlRiB0u0LxRo21gjs2byoY7rh3l2HVOfmddtrI2Ho
+	 5jYoOYu6LOB3YM5JGRqFr2B9fh0uM+B7LH0r2WjuNuw2rCkcPWMpq4UOyopf3HzmCOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V1JadSklnRkb08lWyYi3m7jE20kVL3geO9UTrBWyVas=;
-	b=IkuWrVy780u5bvA9d/yDcNkR1Pz34J2ZqAzbvW3tXJgYik5//Ef7CQum3/X8qejJ7Sgg
-	 J/eRdctpWjhOnpC9H5QBlZoO5zJlaG6+gOi8l+4/hMfgLpiszlmaqchdBelItLENliA2Z
-	 TZvPWspdNzZCjOeXz0M1wHOJA0AZ9eo+YoBKEogs7SZxKzd2eHV5SppQeXbKcUGRMIlhl
-	 QjwtsmI1oF3umuhUwpoyA/TFbgI9y3RizKIcaECfDhSA9W24wn1PzoelKwVQrknmbFeAp
-	 Dog8BHAM9yRtGql0oz5mQItKZhQruXBwS0wsZxt7CfpKa+kGp/nEs91OUVItyU78DCg==
+	bh=qz4HqF2WBRU6MeIp1yHG8HHIsXpOBVr1/h6Sut0450A=;
+	b=yGXaXdIc/uu0xtWabwjRyrYl+frYK+fc0f3EfRI5dSJnHGhAjDAFsRfWJl/ZZr+xaOxU
+	 y6inhjQMEhyOGRydb5tX/YjKna33R1c+m8Snbw90Pr2kmwNGi3s5hAol9d3uibCu5/ZDp
+	 LK2xosWEBsLpNVWs5AG1XNX/N9i74AHPDKAnHS6rugQ5/ChN/uVc0Cmu/qvuKXc6fyVqI
+	 fep8IQ7JhgUmQE8J34DXYlVsot/0N6qbLt5IxDJJORkMyWpALYjWfY7z3ys2gR9I7U6+4
+	 mFLeaEXfs39nIVxGl0XwyjHONMcIdi2afGmcU5AzUfYatCO/sD5KjCzFE4pF4X8z2zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ytgYk8tL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUQzKT1k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 776DE606A31D;
-	Wed, 16 Dec 2026 17:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA069606A31D;
+	Wed, 16 Dec 2026 17:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ytgYk8tL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E381F00936;
-	Wed, 16 Dec 2026 17:22:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUQzKT1k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC461F00936;
+	Wed, 16 Dec 2026 17:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441732;
-	bh=V1JadSklnRkb08lWyYi3m7jE20kVL3geO9UTrBWyVas=;
+	s=korg; t=1797441734;
+	bh=qz4HqF2WBRU6MeIp1yHG8HHIsXpOBVr1/h6Sut0450A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ytgYk8tL3tVi/N1DeISM4OMuH+EDSHszN5DN28jPKyDkepuaQ9+6kjrTDRrAm583d
-	 wcjFU4aHnBxtHGLva+IA4u4alLjq64eVldnGMBNily9re3Pu8dQIKDXMgSH3o3zkWt
-	 s4n7GYc9anfFCT28ev+5pkJLviJN3duupFErb3MM=
+	b=fUQzKT1k5xH+bruZZXeWE0VVHEEwGjZW5rmazfi76NeUEdItbLz4+z6jka7H1TlFJ
+	 vyl0JY+J/cq51a/hg2EpR52NHvgoLVG9QdAP7IuN+etVW0ryYeHo2X/oCBaIIw2zvL
+	 TAEen2/uXUa7b0yEQKmeT4bk9lPgWi+luctOcgWE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Ryan Brue <ryanbrue.dev@gmail.com>
-Subject: [PATCH 6.12 529/747] usb: mtu3: dont run gadget completion callbacks with interrupts disabled
-Date: Wed, 16 Dec 2026 15:49:59 +0100
-Message-ID: <20261216145320.128113775@linuxfoundation.org>
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	stable@kernel.org
+Subject: [PATCH 6.12 530/747] usb: mtu3: Prevent dr_work rearm during teardown
+Date: Wed, 16 Dec 2026 15:50:00 +0100
+Message-ID: <20261216145320.151252498@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,95 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-commit 625dd9076e35268f3eedab32391027cf7bd9c6a2 upstream.
+commit 814360eb865c185bc01fe1ce7df7c8c7d5bb7375 upstream.
 
-mtu3_irq() is a threaded handler, so it runs in process context, but it
-takes mtu->lock with spin_lock_irqsave(). mtu3_req_complete() then drops
-the lock with a plain spin_unlock() around
-usb_gadget_giveback_request(), which leaves hardware interrupts disabled
-across the gadget function's completion callback.
+ssusb_otg_switch_exit() drains otg_sx->dr_work with
+cancel_work_sync().  A later queue_work() from ssusb_set_mode()
+arms it again.  Callers that outlive the cancel are the role-switch
+store, ssusb_id_notifier(), and the manual-DRD debugfs mode file.
+The role switch is unregistered on the next line.  The extcon
+notifier is devm-managed, and extcon_sync() invokes it after
+dropping edev->lock, so unregister is not a barrier.  The mode file
+is removed only after ssusb_gadget_exit(), ssusb_host_exit() and
+ssusb_rscs_exit().
 
-That breaks any callback that reaches netif_rx(). Since the threaded
-handler is in neither hardirq nor softirq context, netif_rx() takes its
-local_bh_disable()/local_bh_enable() path, and enabling softirqs with
-interrupts disabled is not allowed:
+The late work calls mtu3_stop() or mtu3_start(), writes IPPC
+registers and calls pm_runtime_get_sync().  dr_work is embedded in
+the devm_kzalloc()ed struct ssusb_mtk.
 
-  WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
-    __local_bh_enable_ip
-    netif_rx
-    rx_complete [u_ether]
-    usb_gadget_giveback_request
-    mtu3_req_complete
-    mtu3_qmu_isr
-    mtu3_irq
-    irq_thread_fn
+disable_work_sync() rejects a later queue_work() and drains an item
+already pending or running.  Exit does not enable the work again.
 
-With CONFIG_TRACE_IRQFLAGS, __local_bh_enable_ip() ends with an
-unconditional local_irq_enable(), so the plain spin_lock() re-taking
-mtu->lock afterwards runs with interrupts on and is recorded
-SOFTIRQ-ON-W, while mtu3_gadget_queue() takes the same lock from a
-softirq (ncm's tx hrtimer), and lockdep follows up with an inconsistent
-lock state report naming mtu->lock.
+This issue was identified during our ongoing static-analysis research
+while reviewing kernel code.
 
-The locking was right when mtu3_irq() was a hardirq handler. It stopped
-being right when the handler became threaded without a primary handler;
-dwc3 hit the same thing the same way and fixed it in the controller
-driver, in commit 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt
-handler disable bottom halves.").
-
-mtu->lock is never taken in hardirq context: the only handler is
-threaded and has no primary handler, so disabling softirqs is enough.
-Take it with spin_lock_bh() in mtu3_irq(). The completion callback then
-runs with interrupts enabled and softirqs disabled, which is the context
-netif_rx() expects. The other sites keep spin_lock_irqsave(), which is
-strictly stronger and still correct; several of them really can be
-reached from softirq context.
-
-Both reports need lockdep to be seen, but the context violation is real:
-netif_rx() wants either hardirq/softirq context or interrupts enabled,
-and mtu3 gives it neither. The fallout on a PROVE_LOCKING kernel is not
-cosmetic either - copying a 21 MB file over USB ethernet hung and reset
-this board repeatedly before this change. Once interrupts have been
-left enabled while the thread holds mtu->lock, the tx hrtimer softirq on
-the same CPU spins on it forever, which is the "CPU0: lock(&mtu->lock);
-<Interrupt> lock(&mtu->lock);" scenario lockdep names. The same copy is
-reliable after it.
-
-Fixes: 13118959cb1a ("usb: mtu3: register mtu3_irq by threaded irq")
-Cc: stable@kernel.org
+Fixes: 18cfd7b85ced ("usb: mtu3: rebuild role switch flow of extcon")
+Cc: stable@kernel.org # 6.10+
 Assisted-by: LLM
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-Link: https://patch.msgid.link/20260913-usb-mtu3-gadget-completion-callback-fix-v1-1-e3480004fe23@gmail.com
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Link: https://patch.msgid.link/20260922032359.687286-1-mhun512@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/mtu3/mtu3_core.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/usb/mtu3/mtu3_dr.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/mtu3/mtu3_core.c
-+++ b/drivers/usb/mtu3/mtu3_core.c
-@@ -790,10 +790,9 @@ static irqreturn_t mtu3_u2_common_isr(st
- static irqreturn_t mtu3_irq(int irq, void *data)
+--- a/drivers/usb/mtu3/mtu3_dr.c
++++ b/drivers/usb/mtu3/mtu3_dr.c
+@@ -325,6 +325,6 @@ void ssusb_otg_switch_exit(struct ssusb_
  {
- 	struct mtu3 *mtu = (struct mtu3 *)data;
--	unsigned long flags;
- 	u32 level1;
+ 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
  
--	spin_lock_irqsave(&mtu->lock, flags);
-+	spin_lock_bh(&mtu->lock);
- 
- 	/* U3D_LV1ISR is RU */
- 	level1 = mtu3_readl(mtu->mac_base, U3D_LV1ISR);
-@@ -814,7 +813,7 @@ static irqreturn_t mtu3_irq(int irq, voi
- 	if (level1 & QMU_INTR)
- 		mtu3_qmu_isr(mtu);
- 
--	spin_unlock_irqrestore(&mtu->lock, flags);
-+	spin_unlock_bh(&mtu->lock);
- 
- 	return IRQ_HANDLED;
+-	cancel_work_sync(&otg_sx->dr_work);
++	disable_work_sync(&otg_sx->dr_work);
+ 	usb_role_switch_unregister(otg_sx->role_sw);
  }
 
 
