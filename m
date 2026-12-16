@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433788;
-	b=wYgmZllKqd0YFxS6JJiqjaOfSRMj8IVkVnd+GNa1XZUhPRhf6wKm0uHoVwWkg03fFfDK
-	 fojT32exAtjg2pTnlj/wya4cQWhswBeGayxRBmIt81Ic0rZYbbeWUGLkccgsTx6rFP0Fb
-	 l8S+pTN9kMzBHxQSJzCQxp+A71NhOHg21HeSjCoWBd2pFUQd0iu38VW5Su5d6TRXgUao2
-	 XCBKnfdpgUQGsudN9XWgs0XOw0bcTU1Baj29BSvwvI4+7dCMNnHUjOY1XAlLKIKJD0Pq0
-	 yCvi2TM4Lfp9TA25LUBKoHN+GW7b5ya7rJY20xyWfxASn76VcUa/2evLqLQJUuyxT9g==
+	t=1797433791;
+	b=4P8R6bYatEYWADWg+OYootR2vN2hMZqa+rgoRNZbQMVOc5bRlRgeHmn6liI/WWG17zsk
+	 5jCFwvkKS4owCH+ooNfgVq8utkqrmPQ4j59H/7oKPUv9DuDCyhWK9qglWylNfElYpGe5+
+	 tONKka/wolH0Ft24yWZ7tebMa3gm1kpx0rmwoiPchTJGx0jflDE+NcveNuItswPlNNsRa
+	 kwgGq9IU0270XAkKfjd4q9UujvnXxY6RWL5f4P5hyTCEoDs00dHW4hfqO1OUgt0ZyxNMT
+	 xHvZV4HTtFLNsvxTVMFaW2rlpOHpgymTYKPeCcxLS7fiseJRbPURpe2tGsXginSmmQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433791;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LWrJlZiseAXXid9kBesYPp6UMab090P/cFUX5ChQY6g=;
-	b=htc/i2HIilB8UentN6GA3DLrIo6OoEehYMFRlzlhbtqwqm9839IC68iB9jricoFcw9aL
-	 l1XRggM/68Yy880OuXk73ep/fE3Xk0L5O3V8p6o8f8rISXsoDyDUXNUBtbxsrw3C2dUXL
-	 hY3oWEMNA/TIwg6nWOOfFkpnc4yRFU9iV8/m25qSKOQgMnBhOeu5yjWR4G5WP5Hz2/7PJ
-	 v9h2ohlFjAA7upv+SyDq1xc2nxsJ+1FezDxte4UfeUKqaWOfvN6VKtsAImWTW+WNluIsY
-	 dMdKKoEiWUD0eG2DKADY/3+ubXLeAYkrm6g8YNA6nxAtoUQB42DGUj6jDxi2iUlMKVQ==
+	bh=9qiTHT8MjV6ZiMnVzPgaLkyak9H9gGWicjcVt2+tKGE=;
+	b=JgkZmXUkehMb2DbI4GGHxy2qjnbLLw26q1dFxphOgiFAOqmEAHKiYoBo4xZysuPrwX1w
+	 LIYPh/qG9ruU70Lxr5/RBh1vL0zc4YubPC27AdRu2sksXcp4c28FwTP146TweLm11ALZk
+	 1ldLJ52KlhjzFR8t0SBuPb2SLT+RNR+I9hPvh3jy4pWO9SOjNbqsRivaSuW1PH8xo6xgQ
+	 zU7rqMRB9xobFKRHePBv4kzAkFvTmv7aU3uQoc7GvSv+tLzKy0TWaqxVBwcjHyej1CO8I
+	 S58tSYjOMPzZ4+LGcfUv6sDO+GCKJM3jQNHDrF628+3lWlJhyvvH+ddWrIHzybSEzzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sh7XlmaT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCked04W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A95606A31D;
-	Wed, 16 Dec 2026 15:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F76606A321;
+	Wed, 16 Dec 2026 15:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sh7XlmaT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3801F00936;
-	Wed, 16 Dec 2026 15:09:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bCked04W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD551F00936;
+	Wed, 16 Dec 2026 15:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433788;
-	bh=LWrJlZiseAXXid9kBesYPp6UMab090P/cFUX5ChQY6g=;
+	s=korg; t=1797433790;
+	bh=9qiTHT8MjV6ZiMnVzPgaLkyak9H9gGWicjcVt2+tKGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sh7XlmaTZA/8gdUubrWV5YNtqlfYd3bOSOrABw4RBFLAIWWkQD3ndfDaBSM0a2fPd
-	 4wRaosN3aPwiyTh5jIOyG/TJmQ/jBMjflDpLG81elja4GfLEQe+2rJBCc/T2yxuebw
-	 I3Xkp8qbGrto/Cdxe9+8FLKVHFEmtourCLf0t3Gc=
+	b=bCked04WNQs82QrisrgZ79AaeBtCkOFTnCafKK5D8YxccFSE0Seh4H/qci9AnnHvh
+	 wVniTO5Nkd5I8m2hlWQ5DlvrodLGlPZujjV/uNYcJaWvv2bVYa7/w+Y/QWnvA5KpyQ
+	 /XWdXsHywpCiNU6NJjCrBw1UdoNFPGAWuLFHj7YQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Ben Grisdale <bengris32@protonmail.ch>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0291/1124] ASoC: cs35l56: Fix unwanted writes to ASP config registers
-Date: Wed, 16 Dec 2026 15:40:32 +0100
-Message-ID: <20261216145349.730357726@linuxfoundation.org>
+Subject: [PATCH 7.3 0292/1124] regulator: tps65132: Fix incorrect bits for VNEG/VPOS discharge
+Date: Wed, 16 Dec 2026 15:40:33 +0100
+Message-ID: <20261216145349.754601496@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,255 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-[ Upstream commit 396c5d8075f30d6cd255ead528f2c63860a79724 ]
+[ Upstream commit e9bc5937517b64b0ed34b3e73e4b1630a4505ecf ]
 
-Remove the ASP config registers from the regmap defaults table and use
-regmap_multi_reg_write() instead of regmap_register_patch() to write
-default values. Use custom event handlers for the ASP1 widgets so
-ASP1_ENABLES1 is only written if the ASP is used. Move the HIZ mode
-write to ASP1_CONTROL3 into the register sequence instead of writing
-it on every driver probe.
+According to the TPS65132 datasheet [1], DISN (VNEG active discharge) is
+bit 0 of register 0x03, while DISP (VPOS active discharge) is bit 1, as
+described in Table 6. The driver currently has them swapped around, so
+setting the active discharge of one output changes it on the other.
 
-This is to prevent accidentally writing to these registers when the driver
-does not own them.
+Swap the bit definitions to be consistent with the datasheet.
 
-The ASP config registers have multiple ownership. They can be owned and
-written by the firmware on SKUs that use the ASP as a chip-to-chip audio
-interface managed by the firmware. They can be owned and written by an MCU
-through one of the other control ports. Or they can be owned by the ASoC
-codec driver if they are used for the CPU->amp audio. Because of this
-multiple ownership the codec driver must not write the registers if it
-doesn't own control of the ASP.
-
-Commit 9351cf3fd92dc ("ASoC: cs35l56: Only patch ASP registers if the DAI
-is part of a DAIlink") attempted to deal with this by only writing default
-values into the cache if the dai probe() callback was called (which only
-happens when the DAI is part of a dailink). The intention was that the
-cache values would only be populated if the driver owns the DAI. But this
-commit was flawed in three ways:
-
-1. A regcache_sync() without a regcache_mark_dirty() would write the
-registers.
-
-The cs35l56/57/62/63 amps are designed to preserve state across suspend
-states, so the registers have not necessarily reset when the driver
-resumes. For this reason the driver may call regcache_sync() without
-regcache_mark_dirty() to sync any changes made while in cache-only.
-
-Regmap pre-populates the cache from the values in the defaults table. So
-the cache always contained values for these registers. The regmap cache
-doesn't have a per-register dirty flag, only a global dirty. It will write
-out everything in the cache if it is dirty. Filtering of cache values that
-are at default only happens if regcache_mark_dirty() has been called. So
-the ASP config registers were being written for every non-default cache
-sync.
-
-2. regmap_register_patch() writes to hardware
-
-The intent was to populate the cache. But regmap_register_patch() disables
-cache-only and tries to write the patch to hardware. The DAI probe() can
-be called while in runtime-suspend with the hardware not accessible, so
-this could fail. There is no need to write the registers to hardware at
-this time, the only need is to populate the cache so that the register
-settings can be accumulated in the cache as the DAI is configured.
-
-3. ASP1_ENABLES1 was read into the cache during widget initialization
-
-The ASP1 RX and TX widgets provided the address of ASP1_ENABLES1 for ASoC
-to manage. But during widget initialization ASoC reads the initial value
-of the registers. This meant that the cache was populated with a value
-for ASP1_ENABLES1, so that would be written out by regcache_sync().
-
-Fixes: 9351cf3fd92dc ("ASoC: cs35l56: Only patch ASP registers if the DAI is part of a DAIlink")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
-Link: https://patch.msgid.link/20261113112935.2926431-3-rf@opensource.cirrus.com
+Fixes: 77c129bfefc8 ("regulator: tps65132: add regulator driver for TI TPS65132")
+Link: https://www.ti.com/lit/ds/symlink/tps65132.pdf [1]
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Link: https://patch.msgid.link/20261111-tps65132-discharge-fix-v1-1-c796428a5d43@protonmail.ch
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/sound/cs35l56.h           |  2 +-
- sound/soc/codecs/cs35l56-shared.c | 26 +++----------
- sound/soc/codecs/cs35l56.c        | 63 ++++++++++++++++++++-----------
- 3 files changed, 48 insertions(+), 43 deletions(-)
+ drivers/regulator/tps65132-regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/sound/cs35l56.h b/include/sound/cs35l56.h
-index ce6383c2c60cc..4e4c25cd7f56a 100644
---- a/include/sound/cs35l56.h
-+++ b/include/sound/cs35l56.h
-@@ -412,7 +412,7 @@ extern const char * const cs35l56_cal_set_status_text[3];
- extern const char * const cs35l56_tx_input_texts[CS35L56_NUM_INPUT_SRC];
- extern const unsigned int cs35l56_tx_input_values[CS35L56_NUM_INPUT_SRC];
+diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
+index fecda3fd8ebc4..b56341b3f6a6b 100644
+--- a/drivers/regulator/tps65132-regulator.c
++++ b/drivers/regulator/tps65132-regulator.c
+@@ -37,8 +37,8 @@
+ #define TPS65132_VOUT_VMAX		6000000
+ #define TPS65132_VOUT_STEP		100000
  
--int cs35l56_set_asp_patch(struct cs35l56_base *cs35l56_base);
-+int cs35l56_set_asp_defaults(struct cs35l56_base *cs35l56_base);
- int cs35l56_set_patch(struct cs35l56_base *cs35l56_base);
- int cs35l56_mbox_send(struct cs35l56_base *cs35l56_base, unsigned int command);
- int cs35l56_firmware_shutdown(struct cs35l56_base *cs35l56_base);
-diff --git a/sound/soc/codecs/cs35l56-shared.c b/sound/soc/codecs/cs35l56-shared.c
-index c44bf8bc4e0cd..4d76f17779272 100644
---- a/sound/soc/codecs/cs35l56-shared.c
-+++ b/sound/soc/codecs/cs35l56-shared.c
-@@ -34,19 +34,19 @@ static const struct reg_sequence cs35l56_asp_patch[] = {
- 	{ CS35L56_ASP1_ENABLES1,		0x00000000 },
- 	{ CS35L56_ASP1_CONTROL1,		0x00000028 },
- 	{ CS35L56_ASP1_CONTROL2,		0x18180200 },
--	{ CS35L56_ASP1_CONTROL3,		0x00000002 },
-+	{ CS35L56_ASP1_CONTROL3,		0x00000003 },
- 	{ CS35L56_ASP1_FRAME_CONTROL1,		0x03020100 },
- 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
- 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
- 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
- };
+-#define TPS65132_REG_APPS_DIS_VPOS		BIT(0)
+-#define TPS65132_REG_APPS_DIS_VNEG		BIT(1)
++#define TPS65132_REG_APPS_DIS_VNEG		BIT(0)
++#define TPS65132_REG_APPS_DIS_VPOS		BIT(1)
  
--int cs35l56_set_asp_patch(struct cs35l56_base *cs35l56_base)
-+int cs35l56_set_asp_defaults(struct cs35l56_base *cs35l56_base)
- {
--	return regmap_register_patch(cs35l56_base->regmap, cs35l56_asp_patch,
--				     ARRAY_SIZE(cs35l56_asp_patch));
-+	return regmap_multi_reg_write(cs35l56_base->regmap, cs35l56_asp_patch,
-+				      ARRAY_SIZE(cs35l56_asp_patch));
- }
--EXPORT_SYMBOL_NS_GPL(cs35l56_set_asp_patch, "SND_SOC_CS35L56_SHARED");
-+EXPORT_SYMBOL_NS_GPL(cs35l56_set_asp_defaults, "SND_SOC_CS35L56_SHARED");
- 
- static const struct reg_sequence cs35l56_patch[] = {
- 	/*
-@@ -105,14 +105,6 @@ int cs35l56_set_patch(struct cs35l56_base *cs35l56_base)
- EXPORT_SYMBOL_NS_GPL(cs35l56_set_patch, "SND_SOC_CS35L56_SHARED");
- 
- static const struct reg_default cs35l56_reg_defaults[] = {
--	{ CS35L56_ASP1_ENABLES1,		0x00000000 },
--	{ CS35L56_ASP1_CONTROL1,		0x00000028 },
--	{ CS35L56_ASP1_CONTROL2,		0x18180200 },
--	{ CS35L56_ASP1_CONTROL3,		0x00000002 },
--	{ CS35L56_ASP1_FRAME_CONTROL1,		0x03020100 },
--	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
--	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
--	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
- 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
-@@ -129,14 +121,6 @@ static const struct reg_default cs35l56_reg_defaults[] = {
- };
- 
- static const struct reg_default cs35l63_reg_defaults[] = {
--	{ CS35L56_ASP1_ENABLES1,		0x00000000 },
--	{ CS35L56_ASP1_CONTROL1,		0x00000028 },
--	{ CS35L56_ASP1_CONTROL2,		0x18180200 },
--	{ CS35L56_ASP1_CONTROL3,		0x00000002 },
--	{ CS35L56_ASP1_FRAME_CONTROL1,		0x03020100 },
--	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
--	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
--	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
- 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
- 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
-diff --git a/sound/soc/codecs/cs35l56.c b/sound/soc/codecs/cs35l56.c
-index 284afc0026cc3..6f9358e0f2594 100644
---- a/sound/soc/codecs/cs35l56.c
-+++ b/sound/soc/codecs/cs35l56.c
-@@ -332,14 +332,38 @@ static int cs35l56_play_event(struct snd_soc_dapm_widget *w,
- 	}
- }
- 
-+static int cs35l56_asp_event(struct snd_soc_dapm_widget *w,
-+			     struct snd_kcontrol *kcontrol, int event)
-+{
-+	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
-+	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
-+
-+	return regmap_assign_bits(cs35l56->base.regmap, CS35L56_ASP1_ENABLES1,
-+				  BIT(w->shift),
-+				  SND_SOC_DAPM_EVENT_ON(event));
-+}
-+
- static int cs35l56_asp_tx_event(struct snd_soc_dapm_widget *w,
- 				struct snd_kcontrol *kcontrol, int event)
- {
- 	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
- 	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
-+	int ret;
-+
-+	switch (event) {
-+	case SND_SOC_DAPM_PRE_PMU:
-+		ret = regmap_write(cs35l56->base.regmap,
-+				   CS35L56_ASP1TX1_INPUT + (4 * w->shift),
-+				   cs35l56->asp_tx_input[w->shift]);
-+		if (ret)
-+			return ret;
-+
-+		break;
-+	default:
-+		break;
-+	}
- 
--	return regmap_write(cs35l56->base.regmap, CS35L56_ASP1TX1_INPUT + (4 * w->shift),
--			    cs35l56->asp_tx_input[w->shift]);
-+	return cs35l56_asp_event(w, kcontrol, event);
- }
- 
- static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
-@@ -355,22 +379,25 @@ static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
- 	SND_SOC_DAPM_PGA_E("DSP1", SND_SOC_NOPM, 0, 0, NULL, 0, cs35l56_dsp_event,
- 			   SND_SOC_DAPM_POST_PMU | SND_SOC_DAPM_PRE_PMD),
- 
--	SND_SOC_DAPM_AIF_IN("ASP1RX1", NULL, 0, CS35L56_ASP1_ENABLES1,
--			    CS35L56_ASP_RX1_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_IN("ASP1RX2", NULL, 1, CS35L56_ASP1_ENABLES1,
--			    CS35L56_ASP_RX2_EN_SHIFT, 0),
--	SND_SOC_DAPM_AIF_OUT_E("ASP1TX1", NULL, 0, CS35L56_ASP1_ENABLES1,
-+	/* Avoid reading ASP1_ENABLES1 when DAPM initializes the widgets. */
-+	SND_SOC_DAPM_AIF_IN_E("ASP1RX1", NULL, 0, SND_SOC_NOPM,
-+			      CS35L56_ASP_RX1_EN_SHIFT, 0,
-+			      cs35l56_asp_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+	SND_SOC_DAPM_AIF_IN_E("ASP1RX2", NULL, 1, SND_SOC_NOPM,
-+			      CS35L56_ASP_RX2_EN_SHIFT, 0,
-+			      cs35l56_asp_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX1", NULL, 0, SND_SOC_NOPM,
- 			       CS35L56_ASP_TX1_EN_SHIFT, 0,
--			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
--	SND_SOC_DAPM_AIF_OUT_E("ASP1TX2", NULL, 1, CS35L56_ASP1_ENABLES1,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX2", NULL, 1, SND_SOC_NOPM,
- 			       CS35L56_ASP_TX2_EN_SHIFT, 0,
--			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
--	SND_SOC_DAPM_AIF_OUT_E("ASP1TX3", NULL, 2, CS35L56_ASP1_ENABLES1,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX3", NULL, 2, SND_SOC_NOPM,
- 			       CS35L56_ASP_TX3_EN_SHIFT, 0,
--			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
--	SND_SOC_DAPM_AIF_OUT_E("ASP1TX4", NULL, 3, CS35L56_ASP1_ENABLES1,
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-+	SND_SOC_DAPM_AIF_OUT_E("ASP1TX4", NULL, 3, SND_SOC_NOPM,
- 			       CS35L56_ASP_TX4_EN_SHIFT, 0,
--			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
-+			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
- 
- 	SND_SOC_DAPM_MUX("ASP1 TX1 Source", SND_SOC_NOPM, 0, 0, &asp1_tx1_mux),
- 	SND_SOC_DAPM_MUX("ASP1 TX2 Source", SND_SOC_NOPM, 0, 0, &asp1_tx2_mux),
-@@ -473,7 +500,7 @@ static int cs35l56_asp_dai_probe(struct snd_soc_dai *codec_dai)
- {
- 	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(codec_dai->component);
- 
--	return cs35l56_set_asp_patch(&cs35l56->base);
-+	return cs35l56_set_asp_defaults(&cs35l56->base);
- }
- 
- static int cs35l56_asp_dai_set_fmt(struct snd_soc_dai *codec_dai, unsigned int fmt)
-@@ -2305,12 +2332,6 @@ int cs35l56_init(struct cs35l56_private *cs35l56)
- 	/* Registers could be dirty after soft reset or SoundWire enumeration */
- 	regcache_sync(cs35l56->base.regmap);
- 
--	/* Set ASP1 DOUT to high-impedance when it is not transmitting audio data. */
--	ret = regmap_set_bits(cs35l56->base.regmap, CS35L56_ASP1_CONTROL3,
--			      CS35L56_ASP1_DOUT_HIZ_CTRL_MASK);
--	if (ret)
--		return dev_err_probe(cs35l56->base.dev, ret, "Failed to write ASP1_CONTROL3\n");
--
- 	cs35l56->needs_wait_for_fw_idle =
- 		cs35l56_needs_wait_for_firmware_timer_expiry(&cs35l56->base);
- 
+ #define TPS65132_REGULATOR_ID_VPOS	0
+ #define TPS65132_REGULATOR_ID_VNEG	1
 -- 
 2.53.0
 
