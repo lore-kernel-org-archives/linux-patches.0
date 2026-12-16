@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442968;
-	b=w3GAzfzafKlL+/4MXE4o9wue++83xmwxq91JLJBq3MZBi37qsMlzyGxeAfWqBVGK1nH0
-	 7lPhSmRRAtUObsBrB9W+RbitNv5ZJtFKaFjN1qO0d5/ctvu0qg934R+T2+BmpcH6WNBOP
-	 ROmXAjWyND0RSghqsPVp6iQaz4dAVJaSm2wucee6EelkWUsJj+L2b+rO57lj7uKxfn9ak
-	 wJDpAP2IEujLMpGNkhMJGEKnipyx26VBuCYMZPyyrS8m0ud3hYUUyMi/87cXxvsMxytPv
-	 8kDyw3KlqVbJAPreNy1WefU/iFMDX0H5/w2tk7qIdJuUHOtU+SFdMxKWzu5wqW8su6A==
+	t=1797442971;
+	b=fcrwiCrhVMBym8IhpA0u6RB1rAtSaiTuOnebimRWVRIWNpO2KcNMZOZbyOmE+AJfoGXM
+	 cJPv4KwZvfSBPyE3i+lkeAbjOmcUWaZVGr+hxTr9AcaDN26fhwlw9bdMO9DMxA/BfDFbB
+	 c9JwlVj81IScEkq52ZcWVttGLxARYxk555LvYpFeSACw71o+Dq66kFV3HWSJFswkL0Tbl
+	 qKutUMfSoNaikcT1C0/gKj82dZwE5f3BM1LAaEgJ4ENd07yVHuBJ+mxDVpzLWyZ6p9J1k
+	 hMFz7oZsmlVnOCaDstijeXuMwgpqjOcSxP2R1BTwydy7KFNyq3YaiUQZQhnyARJU/aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kCTTPbqZ5Hi6jvXCg9oRc3PiruhIEF4PLSZ97CEVxKg=;
-	b=Gox5Ax6CXsktwRf6jwAaIfSk0Khhqn6Uopl+SoI6f+SV7Wt/HKaYlh7EIIUNOuVyasem
-	 CbKDBBWFF5vbnIyLuyAXSbBPYWDxYPOTEa7wF5EY0E9xdjsKW7GZvNfvLqUJobDE3Lqc7
-	 KRJ7i/55MoQm1SKGdYRiqopj8xwLQy01sz54pyeSg2/SPEyGWIz0dY0hXvARtIzEFrlW+
-	 zInRuju4uaJlgzDgGVM4WPFzaFHUcArKZCx3F1JeZET+wf8GSqqytTm03pvqR8d0ylzt/
-	 /gO4TkMWrb910zRp3aKmd1tDlguWdZYlXJF6Z+agIYP3AlFlL0hN21qDqSzN3ECmyqA==
+	bh=bu4PtrTiu5sbXoy+25UEyYUkCAK27Q5oNWnclR4ojFo=;
+	b=Q8HbFFC2ki0Tz5tvqfbLp/8waCEeCcWfcazsFRlDI5JVbBneGCaNRlhG8vj8DaiPRzLD
+	 tik5PYyWhcoSUXXIEm+foqq0caj+kXvo00eJDPG99hyTFtOBuoFa2+qMihkuTZEiQcAoM
+	 6bQhTvMREMJ4lv/1aKsdOstiNRRRf/e1N3RKdYA7RcbSlE4G88gDadNQ7zvwaEuJc0w1I
+	 NK3KupTOSRWbQdhFYjvN2+mijZVNzJ8bSCMw8vN0t6xi13ll+ONJp5bcLL4CZllSF4cjh
+	 MsI7aK/IwVL8HU6GDi779Tiio4Fho4U6yjq5S1HGTclCZfGOkQSc0rEPMSiS7Dk62SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpG7z0hs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxQI2AL9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80206606A33A;
-	Wed, 16 Dec 2026 17:42:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A38606A337;
+	Wed, 16 Dec 2026 17:42:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpG7z0hs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C671F00936;
-	Wed, 16 Dec 2026 17:42:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxQI2AL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971B31F00936;
+	Wed, 16 Dec 2026 17:42:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442968;
-	bh=kCTTPbqZ5Hi6jvXCg9oRc3PiruhIEF4PLSZ97CEVxKg=;
+	s=korg; t=1797442971;
+	bh=bu4PtrTiu5sbXoy+25UEyYUkCAK27Q5oNWnclR4ojFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SpG7z0hskUP3svIBulUWuVqyumJry4dPOpi8YOASVEDne8w2byMq9bV8LiAfPd2+i
-	 QNW6G1BduOjV16Pg2Zj4S9NerUgczteH2Z4aAHn4ibU+0QKjbmZ/ciifbNhOISPmQx
-	 Ci+ShXZvuVJeVhFOaeySmkdx0RAsCuE+j4KGZY4Q=
+	b=qxQI2AL9xoaM7k6MUhrBQWmSxk2dvbDhTQie/sELa9OwAWoOKZuEe2wDF0NK46q8M
+	 vDcdYMuZZ0OS3ILhKD7JXsyOvMzjj+IkLQmxGjSwQZIcrcAR/UPWq/8+Uh745d3slj
+	 482iYqmVNWfjbKL/GjgcjvCkVY8ZsO7Gyk05WtWY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Markus Probst <markus.probst@posteo.de>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 225/631] Bluetooth: hci_mrvl: Leave the serdev port lifetime to hci_serdev
-Date: Wed, 16 Dec 2026 15:46:41 +0100
-Message-ID: <20261216145300.116604183@linuxfoundation.org>
+Subject: [PATCH 6.6 226/631] nvdimm/namespace: Nest mapping locks under the bus lock
+Date: Wed, 16 Dec 2026 15:46:42 +0100
+Message-ID: <20261216145300.142292469@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,68 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael McAllister <me@michaelmcallister.org>
+From: Dave Jiang <dave.jiang@intel.com>
 
-[ Upstream commit c9eb955c4fe2c2611a57625767c4cc57ab8c7558 ]
+[ Upstream commit 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2 ]
 
-hci_uart_register_device_priv() opens the port before calling mrvl_open(),
-so Marvell opens it twice. Likewise, mrvl_close() closes it before the
-transport closes it again during unregister or registration error cleanup.
+create_namespaces() takes every mapping lock in a region with
+mutex_lock_nested() and uses the mapping index as the subclass. Lockdep
+supports only 8 subclasses. A region with more mappings, such as a
+12-way CXL pmem region, triggers:
 
-Remove the extra calls and let hci_serdev own the port lifetime. This also
-avoids failing probe when serdev rejects a second open with -EALREADY.
+  DEBUG_LOCKS_WARN_ON(subclass >= MAX_LOCKDEP_SUBCLASSES)
 
-Fixes: be70e5e774a6 ("Bluetooth: hci_mrvl: Add serdev support")
-Reported-by: Markus Probst <markus.probst@posteo.de>
-Closes: https://lore.kernel.org/341e56b1ff7d8a5b109e26e30dfed61faa54d603.camel@posteo.de/
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+and lockdep turns itself off.
+
+The caller holds the nvdimm bus reconfig_mutex. Take the mapping locks
+with mutex_lock_nest_lock() under that lock instead. Lockdep then
+tracks any number of mapping locks.
+
+Fixes: ae8219f186d8 ("libnvdimm, label: convert label tracking to a linked list")
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Tested-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Link: https://patch.msgid.link/20261117223116.3478672-1-dave.jiang@intel.com
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_mrvl.c | 14 --------------
- 1 file changed, 14 deletions(-)
+ drivers/nvdimm/namespace_devs.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_mrvl.c b/drivers/bluetooth/hci_mrvl.c
-index b4edaac2032e8..b8c51699e05a6 100644
---- a/drivers/bluetooth/hci_mrvl.c
-+++ b/drivers/bluetooth/hci_mrvl.c
-@@ -57,7 +57,6 @@ struct hci_mrvl_pkt {
- static int mrvl_open(struct hci_uart *hu)
+diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
+index 1ea8c27e8874d..8633cfe4cadff 100644
+--- a/drivers/nvdimm/namespace_devs.c
++++ b/drivers/nvdimm/namespace_devs.c
+@@ -2036,6 +2036,7 @@ static struct device **scan_labels(struct nd_region *nd_region)
+ 
+ static struct device **create_namespaces(struct nd_region *nd_region)
  {
- 	struct mrvl_data *mrvl;
--	int ret;
++	struct nvdimm_bus *nvdimm_bus = walk_to_nvdimm_bus(&nd_region->dev);
+ 	struct nd_mapping *nd_mapping;
+ 	struct device **devs;
+ 	int i;
+@@ -2043,10 +2044,16 @@ static struct device **create_namespaces(struct nd_region *nd_region)
+ 	if (nd_region->ndr_mappings == 0)
+ 		return NULL;
  
- 	BT_DBG("hu %p", hu);
+-	/* lock down all mappings while we scan labels */
++	/*
++	 * Lock down all mappings while we scan labels. A region can have
++	 * more mappings than lockdep has subclasses, so nest the mapping
++	 * locks under the bus lock rather than giving each its own subclass.
++	 */
++	lockdep_assert_held(&nvdimm_bus->reconfig_mutex);
+ 	for (i = 0; i < nd_region->ndr_mappings; i++) {
+ 		nd_mapping = &nd_region->mapping[i];
+-		mutex_lock_nested(&nd_mapping->lock, i);
++		mutex_lock_nest_lock(&nd_mapping->lock,
++				     &nvdimm_bus->reconfig_mutex);
+ 	}
  
-@@ -75,17 +74,7 @@ static int mrvl_open(struct hci_uart *hu)
- 
- 	hu->priv = mrvl;
- 
--	if (hu->serdev) {
--		ret = serdev_device_open(hu->serdev);
--		if (ret)
--			goto err;
--	}
--
- 	return 0;
--err:
--	kfree(mrvl);
--
--	return ret;
- }
- 
- static int mrvl_close(struct hci_uart *hu)
-@@ -94,9 +83,6 @@ static int mrvl_close(struct hci_uart *hu)
- 
- 	BT_DBG("hu %p", hu);
- 
--	if (hu->serdev)
--		serdev_device_close(hu->serdev);
--
- 	skb_queue_purge(&mrvl->txq);
- 	skb_queue_purge(&mrvl->rawq);
- 	kfree_skb(mrvl->rx_skb);
+ 	devs = scan_labels(nd_region);
 -- 
 2.53.0
 
