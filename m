@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436254;
-	b=rd/jIe2yWiZaX+7VCBG5y5QVG0zKfoHDKMiGS28MpAQTWFaY6ojBBpzshCjZcN3d1gVp
-	 vnZb+eqBGzjSTYL/N2Wy7+hCKQJjel94Rj76GWzgacaPAjUTjBR8P13DG/14KBsLI7siS
-	 /s7s51LZ1umJN9esBiegHUiYcyowVG6y5x0QqH/zPkyaMZyZepX2Jq/NYFd4rPhDlQqVC
-	 t3caFoFaPqh9aaCK79xfZzzz0uoEPRtdEr8bQjWBhLdUo5uNlZOM/1j4/Gt7egHYSsTrx
-	 HOE1vEnEhiwnTIKYzcojCZ55zECtez8q/QM99yHfAAnJPlMfdP6N79AmBVDyC2TUUvA==
+	t=1797436257;
+	b=w0j47IrUD3YZAnrw3hkdSyTxIV32Dfmwl49NjUAq3OLc4VrvYO376DF0DmPEaRl6YM5y
+	 b8qnA+KGcfpdveO1r3WOlkSq4GAs89rS1+Ct5ghuoJi5y3YP5L2YRx4TJcWHIz+z3sO9g
+	 KqXAiIQEV92Jzc6wEMPnBd9NrZit10DU77/ZKcYYKRu7aIdl62/LObaYxbOC6+lPyXAtW
+	 rz2WTnNDv2nD9KrmM9Q1gfDTzATex9hSNfu2miktHpGFEH3KMHod4b9OYS+fD6FuGqnUM
+	 5qaPsw0EsZJMAz2SG8VDhq3uwqtH22VUD8nuQc9gaSUEHFuisNLdHQRjpeWPooQ2G1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMKLrt5uYi3B134gBfk3/07TRmceAv4gzmkzLdz0Z9g=;
-	b=BwvDE2pc865Az3AlczD3+NYLdn6b7mXioHAB/7MvETp7SG+SZkDK2+Gle+zmZ55CyWas
-	 d4kf5cxPEYh/Kn/BOmwzPrzKjmrNpulN0P3BMtmwSqbphxzIxRH/Kd/WqJIb8T/rCSMBw
-	 7uAkdfbv/1ipUFWpgY7gDsO0W+O6McZs3MwtIiua8PNkJrapWGncamSiaelfDuV9lqeBK
-	 y7W+1msrAd6OpmFLNj8LaTbnExxY5KQzQMQVVm7+30cjVnN0roMbBzjo+LSb1wII/bLz/
-	 wC/a8GAHV+EmK0jxaeBBI8TbhqQxbjwWFavw3KKp5YCfRUIF+bcQOCLptem+TRMUQ0A==
+	bh=U6BRT6Ym7XspQYLgeO9c0j1YCV8whNUR1+pAJNMj8mc=;
+	b=nk1549jzIkE9WAYo1ocHhlxx3f5VVcZQLUn5R08gzIM9V7Ma12VwGTd0xH479eTGfQy4
+	 lDwwOC4xkb8JAtwyp9XzR6so1T8n5a//QPgm0VgKhoXqGCly4pQrGeBGzzBujL5mcWog6
+	 DnpV4aPbuIm6dT9Mx2EjLUyaozH9BZ90w51rP8J2/nZL9KEyNTdw400h/Bchsvo9zEP9b
+	 vVQngrQK7W49wb7qiotxLoQEMTD2XouMhLsgy0aXFRE/cBm4KKy42UlZWfEkjNeb444yX
+	 NPzQq8P5/nv7Srtzo+fX3jiprQkd/QPiyTpIjpWCqu+Sx6GM7cPjJx5/9D9Z+tSGMBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxE7b1cC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWgtiI2E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEA8606A337;
-	Wed, 16 Dec 2026 15:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6E9606A68D;
+	Wed, 16 Dec 2026 15:50:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxE7b1cC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A8E1F00936;
-	Wed, 16 Dec 2026 15:50:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uWgtiI2E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9291F01566;
+	Wed, 16 Dec 2026 15:50:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436254;
-	bh=CMKLrt5uYi3B134gBfk3/07TRmceAv4gzmkzLdz0Z9g=;
+	s=korg; t=1797436257;
+	bh=U6BRT6Ym7XspQYLgeO9c0j1YCV8whNUR1+pAJNMj8mc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VxE7b1cCUy+5aoJwuNckgitGFBP3tkOwV3b9I48bqTvwUisqoppQQS8nsA2oOEZG1
-	 m6B003EQxwrn0CZtrqn1gMSA46LgCH+E3wk7ujXl6QI0mNYXl8FK0Ald4fXc/Nw4Ex
-	 1XEDqmAj3SMbrcRxiqZ1fwbSGNFBtUj7wII04ubw=
+	b=uWgtiI2EZafxNp/vPtZKRJA9OTS9T75X25kQLVJtSLV9PLlagqGxwR0oexdkh8A2h
+	 GXqtkz/Lp1FBx2/DRWXoJN7QVXrvQqmsksq3rfJcmFUUX7qN9hEH1Lcn3RzEOzUo48
+	 tbyAaWEKHfqMuQ+Je5PfSOowefF9he62ZylslM8k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Usama Arif <usama.arif@linux.dev>,
+	Phat Dinh <phatdt1116@gmail.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 7.3 0991/1124] perf/core: Fix perf_sample_data reuse across software events
-Date: Wed, 16 Dec 2026 15:52:12 +0100
-Message-ID: <20261216145407.614947996@linuxfoundation.org>
+Subject: [PATCH 7.3 0992/1124] perf/core: Fix UAF from remove_on_exec with perf_event_open()
+Date: Wed, 16 Dec 2026 15:52:13 +0100
+Message-ID: <20261216145407.637949302@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,95 +68,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Usama Arif <usama.arif@linux.dev>
+From: Phat Dinh <phatdt1116@gmail.com>
 
-commit b57e800b6e70a0957642ab2bf1db3e176ac229b5 upstream.
+commit 4aa81df6bb45e9cf693c86849fe90d4e3dd85bbc upstream.
 
-do_perf_sw_event() passes one on-stack struct perf_sample_data to every
-matching event. perf_prepare_sample() fills in the fields an event
-samples, marks them in data->sample_flags and skips fields that are
-already marked, and those marks survive from one event to the next.
+perf_event_open() installs the event into the target context and then
+drops the target's exec_update_lock before linking event->owner_entry
+into current->perf_event_list. This leaves a window in which the
+target can exec() while the event is live in its context but not yet
+on the owner's list.
 
-So a sampling event later in the list emits the sample ID, timestamp,
-pid/tid and callchain prepared for an earlier one. Its record size is
-computed from the earlier event's dynamic fields as well and can come
-out smaller than what is written, in which case the kernel writes past
-its ring-buffer reservation over the records that follow.
+If the event has attr.remove_on_exec set, perf_event_remove_on_exec()
+detaches it in that window through perf_remove_from_owner(), which
+does list_del_init(&event->owner_entry) on the not-yet-linked entry
+and clears event->owner. perf_event_open() then continues and adds
+the now ownerless event to current->perf_event_list:
 
-Two "perf record -e page-faults,context-switches -c 1 -a" sessions
-running at the same time hit this: the one started first gets the
-other's sample IDs and fails with "Bad address".
+  CPU 0: perf_event_open()          CPU 1: target task exec()
+  ------------------------          -------------------------
+  perf_install_in_context(event)
+  event->owner = current
+  up_read(exec_update_lock)
+                                    down_write(exec_update_lock)
+                                    perf_event_remove_on_exec()
+                                      perf_remove_from_owner(event)
+                                        list_del_init(&event->owner_entry)
+                                        event->owner = NULL
+                                    up_write(exec_update_lock)
+  list_add_tail(&event->owner_entry,
+                &current->perf_event_list)
 
-Commit:
+When the event fd is closed, perf_release() sees event->owner == NULL,
+skips unlinking owner_entry and frees the event, leaving a dangling
+entry on the opener's perf_event_list. The next walk of that list,
+e.g. perf_event_exit_task() or PR_TASK_PERF_EVENTS_{EN,DIS}ABLE,
+is a use-after-free.
 
-   1d1bfe30dad5 ("perf/core: Fix perf_sample_data not properly initialized for different swevents in perf_tp_event()")
+Fix this by linking the event into current->perf_event_list before
+releasing exec_update_lock, so exec() cannot observe the event until
+it is fully published. Lock order is exec_update_lock ->
+perf_event_mutex, the same as perf_event_exit_task() called from
+exec, so no new dependency is introduced.
 
-fixed the same problem for tracepoints. Do the same here: initialize
-the struct for each matching event. While at it, drop the unused 'data'
-argument of perf_swevent_match().
-
-Fixes: bb447c27a467 ("perf/core: Set data->sample_flags in perf_prepare_sample()")
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119211235.99805-2-usama.arif@linux.dev
+Link: https://patch.msgid.link/20261103085641.3686424-1-phatdt1116@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |   17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ kernel/events/core.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -11187,7 +11187,6 @@ int perf_exclude_event(struct perf_event
- static int perf_swevent_match(struct perf_event *event,
- 				enum perf_type_id type,
- 				u32 event_id,
--				struct perf_sample_data *data,
- 				struct pt_regs *regs)
- {
- 	if (!perf_pmu_enabled(event->pmu))
-@@ -11255,11 +11254,10 @@ find_swevent_head(struct swevent_htable
- }
+@@ -14472,15 +14472,22 @@ SYSCALL_DEFINE5(perf_event_open,
  
- static void do_perf_sw_event(enum perf_type_id type, u32 event_id,
--				    u64 nr,
--				    struct perf_sample_data *data,
--				    struct pt_regs *regs)
-+				    u64 nr, struct pt_regs *regs, u64 addr)
- {
- 	struct swevent_htable *swhash = this_cpu_ptr(&swevent_htable);
-+	struct perf_sample_data data;
- 	struct perf_event *event;
- 	struct hlist_head *head;
+ 	mutex_unlock(&ctx->mutex);
  
-@@ -11269,8 +11267,10 @@ static void do_perf_sw_event(enum perf_t
- 		goto end;
- 
- 	hlist_for_each_entry_rcu(event, head, hlist_entry) {
--		if (perf_swevent_match(event, type, event_id, data, regs))
--			perf_swevent_event(event, nr, data, regs);
-+		if (perf_swevent_match(event, type, event_id, regs)) {
-+			perf_sample_data_init(&data, addr, 0);
-+			perf_swevent_event(event, nr, &data, regs);
-+		}
++	/*
++	 * Publish the event on the owner's list before dropping
++	 * exec_update_lock. Otherwise a concurrent exec() can run
++	 * perf_event_remove_on_exec() and clear event->owner before
++	 * owner_entry is linked, leaving an ownerless event on
++	 * current->perf_event_list that perf_release() won't unlink.
++	 */
++	mutex_lock(&current->perf_event_mutex);
++	list_add_tail(&event->owner_entry, &current->perf_event_list);
++	mutex_unlock(&current->perf_event_mutex);
++
+ 	if (task) {
+ 		up_read(&task->signal->exec_update_lock);
+ 		put_task_struct(task);
  	}
- end:
- 	rcu_read_unlock();
-@@ -11291,13 +11291,10 @@ void perf_swevent_put_recursion_context(
  
- void ___perf_sw_event(u32 event_id, u64 nr, struct pt_regs *regs, u64 addr)
- {
--	struct perf_sample_data data;
+-	mutex_lock(&current->perf_event_mutex);
+-	list_add_tail(&event->owner_entry, &current->perf_event_list);
+-	mutex_unlock(&current->perf_event_mutex);
 -
- 	if (WARN_ON_ONCE(!regs))
- 		return;
- 
--	perf_sample_data_init(&data, addr, 0);
--	do_perf_sw_event(PERF_TYPE_SOFTWARE, event_id, nr, &data, regs);
-+	do_perf_sw_event(PERF_TYPE_SOFTWARE, event_id, nr, regs, addr);
- }
- 
- void __perf_sw_event(u32 event_id, u64 nr, struct pt_regs *regs, u64 addr)
+ 	/*
+ 	 * File reference in group guarantees that group_leader has been
+ 	 * kept alive until we place the new event on the sibling_list.
 
 
