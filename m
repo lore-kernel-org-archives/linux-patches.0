@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442254;
-	b=l4MjT7mXL+NmmPNGuGhyGt5V8cV84EM2RPtTVvlD5pX/tJkN2S2GxUjEYmU7oLoMrQRA
-	 h4CsaM1kKi8xLdCxEKfW4QN7oKlHaUq6r3xJX6vjDc6CVsZcuU8TcnoJDrUY+cSH5JZfD
-	 d13REy+jdufGrvr0YsfkV1SY3iR4DcKg62NtC0ltbCrYzW2czTD+83L/lDupTZyacC/Kt
-	 UUks+o7c/G9MMGKeij+yu+V316dc8rkX3fBO1OMsPkiH62hX2x0ycStXwl+ZKat+c/T5u
-	 CdI/IddWyfaQmJEUc74FWWtIYbCwJ2khJkXi9gcuZtMajgo8StJU4bs7DJBS9wDNKKg==
+	t=1797442257;
+	b=K03ybr3A6ZyWfI2K4V6wwti19b2DwpFQO9r2/JoghuAp1U2pe/J+XIj8v8+ZxfskCRtV
+	 B+xaGQxRYmeH152lSV6eE2Z0ew2Z8YHmCn2ZhGaP+X2ucBpPVHJ3nNzQ4HmT5DAhcjcAZ
+	 g3mm3QK5+ARnxsl+9Eo/K3oPgGGGZiY6GR/FCOyjrlPbcS0e4w83LRnY/8jR+VtV9IaeU
+	 wlV1KcvQvDSsNGxk1ue0UffbqJDKesklLNl7TdwHj7I8FiY6KuSntMN6tfqrt1RIp1bb1
+	 bpNbV6C/gfw1HcMMnH4WwL2a9H/fjVjE8HAdJ/Aj2SQsUrJIPgwx/5Dqd8DGb56iVjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ah0ptlT9EcJraSEl6bro3VUVauRFL9/RpvID6UGKzg4=;
-	b=Z3V6ZKAvcX2J1li1MtANu+RGKqTTQSAbEcbkeVaDaQoun8ia2jsNecPRh996lf7FNWFU
-	 2MciqE3O+PCaFHVnt2IasKd1+iCLctxG8gmjbXk5lCSOlR5NvJW347jbB2RXSnwha3JJu
-	 ArlrO2LyPoFwM9epKmMcuqctZfRS3y5Vplk/3ag2flsXWV2DsPZykjZrH4ndP/0mW1hMo
-	 G5e2t0nqsfLSODK5FL1ICWstEsO+PSi6ELwpOhs/qTVZrM7bqPYN5zLjbh5WRBzNsM2Hs
-	 oaXg0Hp+LHvNlmkvaHYtOku4fahM5Bx4saqwgxmCyJaTcubKdOBCDj4M19NDcG1Jk6Q==
+	bh=oy3NF/43sZNKs+nvfgnmoowu71GcCloG10embm0TnXA=;
+	b=yxaD4LKgA2HIcBOHE1JcAnEwGl8VcH3vXZysGZDIX+CGsiltF1DwNu76OhvQihqAZ63+
+	 S/XLfhcOY4Yp/wIqT1rt80ffjMkMH6gD3MaOHY8YyYv8h4nsF1aLA7/hLhsejMZ/wwVyf
+	 pvyAT3SZozsBLRLonBHshpx7GQltPh1vsixNNR56nNCqiNBKz2gVV4/nmABw6Zda/6/0I
+	 ewUEbd/4p7JZ2h+ArsiWZexnzlWctZw+GsqLzVvp2QlcDLehyRMHoMY8cw/0QmApWgyPp
+	 jI4z7OUeHzlrW56+QG+lICmciHB06LNyNLvCMJfR4NQzhfyNUUOo3MG6SgicrdqElig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wjr+F0xf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="x5/mMY8L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BE0606A320;
-	Wed, 16 Dec 2026 17:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1867F606A31D;
+	Wed, 16 Dec 2026 17:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wjr+F0xf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8051F00936;
-	Wed, 16 Dec 2026 17:30:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x5/mMY8L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB9D1F00936;
+	Wed, 16 Dec 2026 17:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442254;
-	bh=ah0ptlT9EcJraSEl6bro3VUVauRFL9/RpvID6UGKzg4=;
+	s=korg; t=1797442256;
+	bh=oy3NF/43sZNKs+nvfgnmoowu71GcCloG10embm0TnXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wjr+F0xf+Qyo9b6MdyfCzj9SspPbxfIH/yy3oqsNdl6eC5iGpKDqfIzZ3sr/xZnVl
-	 dnjDk1HRoAsbVJeg1hAS1P3W9CRhcVF7u0XQPqUz3LY4fz1TPTmBmx/na1uuwOgyPM
-	 kddKVpYsh7jiov9NDtV9XGR+HsPm29WHjiAqxAqE=
+	b=x5/mMY8LThEHjSCmeSwlbrh2c4UOalAaEfAgfWQav2xAt8jkKoeH1eWyEXhF2b/R9
+	 PPgd+O7qtTPUkOAllb/zJHXFLLi0UydLiI2XIGxOkk5/Hhd6w3+90CfbmpJlTz0IVz
+	 6ZAl1Fo/yiC6rr+3vumiOZtOQ0lthP2h/tljj3Qc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 677/747] mmc: sunxi: Report manual stop errors correctly
-Date: Wed, 16 Dec 2026 15:52:27 +0100
-Message-ID: <20261216145323.611728274@linuxfoundation.org>
+	Yifan Feng <evanfengff@gmail.com>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Carlier <devnexen@gmail.com>
+Subject: [PATCH 6.12 678/747] mm/damon/core: do not overwrite wmarks.activated in damos_commit()
+Date: Wed, 16 Dec 2026 15:52:28 +0100
+Message-ID: <20261216145323.635818215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,51 +69,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jernej Skrabec <jernej.skrabec@gmail.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-commit 14dbf08fd8492086f375573dd1340992884ae03c upstream.
+commit b79fa4777f2ba7a077321ce8585a0c9bdad84b9f upstream.
 
-When a data transfer fails, sunxi_mmc_finalize_request() sets the stop
-command error to -ETIMEDOUT and the threaded interrupt handler sends a
-manual stop command. This has two problems:
+damos_commit() copies the whole wmarks struct from the source scheme,
+including the private 'activated' field.  The source scheme is a new
+one, so the field is always true there.
 
-- If the manual stop command succeeds, its response is stored, but the
-  provisional -ETIMEDOUT error is left in place. The request thus
-  completes with a stop command error that didn't happen, and as the
-  block layer only checks the card status in the stop response when
-  the stop command didn't fail, errors reported there are ignored.
-- If the manual stop command fails, -ETIMEDOUT is stored in the
-  response instead of in the error field. The block layer then decodes
-  it as an R1 card status with random error bits set.
+As a result, a commit turns on a scheme that the watermarks turned off.
+If the metric is between mid and high at that time, the scheme keeps
+running, though it should stay off until the metric goes below mid.
+DAMON_RECLAIM and DAMON_LRU_SORT use the same path for commit_inputs.
 
-Store the error of a failed stop command in the error field, and clear
-the provisional error when the manual stop command succeeds.
+Save 'activated' before the copy and restore it after.  Do not restore
+it for DAMOS_WMARK_NONE, because nothing sets it again in that case and
+the scheme would stay off.
 
-Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Link: https://patch.msgid.link/20261123150049.81317-4-sj@kernel.org
+Fixes: 9cb3d0b9dfce ("mm/damon/core: implement DAMON context commit function")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.11.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/mmc/host/sunxi-mmc.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/mmc/host/sunxi-mmc.c
-+++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -471,10 +471,12 @@ static void sunxi_mmc_send_manual_stop(s
- 	if (!(ri & SDXC_COMMAND_DONE) || (ri & SDXC_INTERRUPT_ERROR_BIT)) {
- 		dev_err(mmc_dev(host->mmc), "send stop command failed\n");
- 		if (req->stop)
--			req->stop->resp[0] = -ETIMEDOUT;
-+			req->stop->error = -ETIMEDOUT;
- 	} else {
--		if (req->stop)
-+		if (req->stop) {
- 			req->stop->resp[0] = mmc_readl(host, REG_RESP0);
-+			req->stop->error = 0;
-+		}
- 	}
+ mm/damon/core.c |    3 +++
+ 1 file changed, 3 insertions(+)
+---
+ mm/damon/core.c |    3 +++
+ 1 file changed, 3 insertions(+)
+
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -850,6 +850,7 @@ static struct damos *damon_nth_scheme(in
  
- 	mmc_writel(host, REG_RINTR, 0xffff);
+ static int damos_commit(struct damos *dst, struct damos *src)
+ {
++	bool activated = dst->wmarks.activated;
+ 	int err;
+ 
+ 	dst->pattern = src->pattern;
+@@ -861,6 +862,8 @@ static int damos_commit(struct damos *ds
+ 		return err;
+ 
+ 	dst->wmarks = src->wmarks;
++	if (dst->wmarks.metric != DAMOS_WMARK_NONE)
++		dst->wmarks.activated = activated;
+ 	dst->target_nid = src->target_nid;
+ 
+ 	err = damos_commit_filters(dst, src);
 
 
