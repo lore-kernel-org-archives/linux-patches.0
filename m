@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444936;
-	b=Hn/zQtMVs1/r354HH+JNPsnNXhEdgU3zzMVTYs2xMWwowkqzKvc1qmUni4JcGKMvxRfD
-	 24mUBLDfLkCmUf4V4Emy+fWwMb6StpuVNU+ufpItOdWRUlIB++x1XbcI8vionf1tW1lvp
-	 Yzje2IvXwV9Az/rdpmnp9gULjVpL7IZxns80imle0SeGWEIDQO0mHBTDRPFO/hPSmvoV/
-	 uKTSw579sAvOksNlGMBNuZzNx1P7gPMlnJ1peJa22174833VxZkXHLQkvpESt9906NVDC
-	 59ae1omx2ZnDscxow38WMZr1kZKw3+eMG2bgVeWazb8/ZGWwmxblwHYLL/Lvcq7U62g==
+	t=1797444939;
+	b=QDqcKyujGk65KCNiieRXsHinZcSTwzQpnUdhFxs3GyRXTSKOG4QvqxS7OEz3MkNNTOeY
+	 iQJXWGO3s8Sz99SKgNNeuW6zkbI/xBdlvcwtCCE6o7Bn3CiofZi9eSWCvaVofR2g+87TS
+	 zRS70eOkQjMSd0EtT3R3+FZPsOPioLmin5FePLHzxqBtaHsBlWO+ySzxUZIXU32HfTNrF
+	 A+rffK6edHsAX2pph3vnVVmyxzQZvLFqDe02h7111KeL5yj0jjryLLaT0a4gVLphxhLBS
+	 PtLVvMwQ8Wt3iuKSdh4bQsyspRMghd7q4YkC1mgXgoGtQ5zI+Zt800PyYqC9lTncEDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444939;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fCoSHihlIt6893DUjhW9O1teN28nb/nQMNxMs2hX2+k=;
-	b=t8PYPXUsP48t2cg+4eSVT7xzw9rRB31Lc6iVxxgSz4B7QbxC/Gdmh+FW3sjFqWtwHHwj
-	 G5c73b0DJerRMVBj8tca+E7wGDYnUQuMpHqTkSscZVFcTVcuOjzSteOiaAo2d/z+ycQDU
-	 Cf4IFAGdNAa1lOK8corhd1nA4nZnfRws4eM5Pwp2UUKRNst17XcDLn/Qm6EcC0D94BtQR
-	 ngfrnW1toHSc5TXiZ9e6nJBCyX6jeMDz8/P9a/A3RaUJzixsYFQf+UUmZMenvjNacGqCo
-	 psLTz/+xJUou70TyDQITajYTGmPmSgAot+fPiX17OTM6x3Z72ebRjYKn9j58msa27bw==
+	bh=w/OqUSR9Kb1ioynAvHu9uOc9zVKe4ZMKCPS9TeIlKvM=;
+	b=JDayBs7ikHtPwhFYtW/NuFRFBwikQMHs9Ku92T0V1tDXwEAyNp8KODeHySBVLVJB/MXe
+	 oh0ZgCnOf17B1IHtPTWCJTfs8cZQznxWJ56L9kmwFSbwl92e8TEG4Kxu9lgDWZzFhZT5D
+	 AM8Axb2JwbPqtwKxveIV/PZwiXLxM/R2/O/adXKDbcxddNlpY1EGyUUxyRJUJQTEVoMaK
+	 Mcv6GsuActWGPW8EZketTMOjW68RnAsSznadNqclaFSViPK23TD09PTgPdVPEUQSBdFn9
+	 E+bUcA8TFbY8oLc8UmtBDfRKMGijsW7/ETdarME6zhjovmgLpkdMmSWcINLp9VTpb/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2seSKFp9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMb3pAal;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99370606A339;
-	Wed, 16 Dec 2026 18:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5907F606A337;
+	Wed, 16 Dec 2026 18:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2seSKFp9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98101F00936;
-	Wed, 16 Dec 2026 18:15:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMb3pAal
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5881F00936;
+	Wed, 16 Dec 2026 18:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444936;
-	bh=fCoSHihlIt6893DUjhW9O1teN28nb/nQMNxMs2hX2+k=;
+	s=korg; t=1797444939;
+	bh=w/OqUSR9Kb1ioynAvHu9uOc9zVKe4ZMKCPS9TeIlKvM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2seSKFp9YgXzw0KtCMqA/JP1W3cv3plud5DzGESh40PDcurfa0BuE+X3ySVqxlUBI
-	 kf8xL6KH+8byGGOVOq03pSsZLj1/YQchhsq9MOFs7p92a8EVmTa27dLD8RLSVrnWTj
-	 pMAdYHP7+srizwg0ONsI0Wt8ULNqJwByV0GJIHC8=
+	b=PMb3pAal7304JNfkJHgXtAbJj4jP/la72T6RoTbmYq6Atc2T0MXNuXRjoPBxIwKos
+	 ASSN1VMRziFLE1ox8X1meM1wwQMPVQ0PKs4YPpzJuhD1L3oigwd5SUJlzX0yQOvZ9n
+	 x1HOcQI4aVHADJEPBLidr29PdCAg/II4/IEDJhoc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.1 282/540] can: isotp: always start the rx timeout in ISOTP_WAIT_DATA state
-Date: Wed, 16 Dec 2026 15:48:59 +0100
-Message-ID: <20261216145253.984949557@linuxfoundation.org>
+Subject: [PATCH 6.1 283/540] can: bcm: copy the CAN frames outside of lock_sock()
+Date: Wed, 16 Dec 2026 15:49:00 +0100
+Message-ID: <20261216145254.010573571@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,129 +69,141 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit 4b558c0ccb62637788d5b643a17eba5757ce1ba5 upstream.
+commit a2bdc43c05f92628c824fbee497d0f1e7bc47893 upstream.
 
-The rx timeout is only started at the end of isotp_send_fc() and for
-consecutive frames inside a block in isotp_rcv_cf(). So so->rx.state
-can stay in ISOTP_WAIT_DATA without a running rx timeout:
+bcm_sendmsg() copies the CAN frames of TX_SETUP, RX_SETUP and TX_SEND
+from user space while holding lock_sock(). A copy that faults or
+stalls, e.g. on a FUSE backed mapping, holds lock_sock() for its whole
+duration.
 
-- isotp_send_fc() returns early, when it can not allocate the skb or
-  does not find the CAN device anymore
-- isotp_rcv_ff() does not send a flow control frame in listen mode
-- isotp_rcv_cf() has stopped the rx timeout and does not restart it at
-  the end of a block, when the flow control frame is not sent
-- isotp_rcv_cf() has stopped the rx timeout before it drops a
-  consecutive frame with an invalid length (reported by Sashiko)
+bcm_notify() takes lock_sock() of every CAN_BCM socket in the namespace
+of a vanishing CAN device while holding RTNL, independent of the
+binding of the socket. So a stalled copy on any CAN_BCM socket can
+block RTNL on the unregistration or namespace change of a CAN device in
+this namespace, e.g. of a vcan device in an unprivileged user and
+network namespace.
 
-On a bound socket the next first frame or single frame resets the
-state. But when the CAN device has been removed, no further CAN frame
-is received and so->rx.state remains in ISOTP_WAIT_DATA. isotp_bind()
-then rejects a new binding with -EAGAIN until the socket is closed.
+Copy the CAN frames that the opcode handler reads to kernel memory
+before lock_sock() and hand them to the handlers with a kvec based
+msghdr. bcm_tx_setup(), bcm_rx_setup() and bcm_tx_send() keep their
+checks and read the frames with memcpy_from_msg() as before. Up to
+sizeof(struct canfd_frame) bytes, i.e. a single CAN FD frame or up to
+four CAN CC frames, are copied to a buffer on the stack, more frames to
+a kvmalloc() buffer of up to MAX_NFRAMES + 1 CAN FD frames.
 
-Start the rx timeout in isotp_rcv_ff() and isotp_rcv_cf() whenever the
-reception continues in ISOTP_WAIT_DATA state, before a flow control
-frame is sent. isotp_send_fc() restarts the rx timeout as before. All
-this runs under so->rx_lock, so the order of the rx timeout start and
-the transmission of the flow control frame does not matter.
+As the frames are copied before lock_sock() now, a failing copy is
+reported before the error conditions that are checked under
+lock_sock(). This is in line with POSIX, which does not define an
+order in which multiple error conditions are detected and reported.
 
-In listen mode a first frame that is not followed by consecutive
-frames now leads to ETIMEDOUT, like a missing consecutive frame inside
-a block already does. So a listening socket reports a missing
-consecutive frame consistently, independent of its position in the
-PDU.
+The generic SOL_SOCKET options in sk_setsockopt() and sk_getsockopt(),
+e.g. SO_ATTACH_FILTER, still access user space under the socket lock.
+This is not specific to CAN_BCM and not addressed by this patch.
 
-Check the length of a consecutive frame first in isotp_rcv_cf(), so
-that an invalid frame is dropped without stopping the rx timeout. An
-invalid frame also no longer updates the timestamp for
-CAN_ISOTP_FORCE_RXSTMIN.
-
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Fixes: ffd980f976e7 ("[CAN]: Add broadcast manager (bcm) protocol")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-can/179504035916.3136.12986898667697830880@kernel.org/
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-6-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-1-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/isotp.c |   37 +++++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ net/can/bcm.c |   55 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 3 deletions(-)
 
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -600,6 +600,10 @@ static int isotp_rcv_ff(struct sock *sk,
- 	so->rx.sn = 1;
- 	WRITE_ONCE(so->rx.state, ISOTP_WAIT_DATA);
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -1593,6 +1593,11 @@ static int bcm_sendmsg(struct socket *so
+ 	struct bcm_sock *bo = bcm_sk(sk);
+ 	int ifindex;
+ 	struct bcm_msg_head msg_head;
++	struct msghdr fmsg = {};	/* CAN frames copied to kernel memory */
++	struct kvec kv;
++	struct canfd_frame sframe;	/* stack buffer for up to CANFD_MTU bytes */
++	void *frames = &sframe;
++	size_t flen = 0;
+ 	int cfsiz;
+ 	int ret; /* read bytes or error codes as return value */
  
-+	/* start rx timeout, isotp_send_fc() restarts it */
-+	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-+		      HRTIMER_MODE_REL_SOFT);
-+
- 	/* no creation of flow control frames */
- 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
- 		return 0;
-@@ -616,6 +620,17 @@ static int isotp_rcv_cf(struct sock *sk,
- 	struct sk_buff *nskb;
- 	int i;
+@@ -1613,6 +1618,47 @@ static int bcm_sendmsg(struct socket *so
+ 	if ((size - MHSIZ) % cfsiz)
+ 		return -EINVAL;
  
-+	/* CFs are never longer than the FF */
-+	if (cf->len > so->rx.ll_dl)
-+		return 1;
++	/* Copy the CAN frames from user space before lock_sock(), so a
++	 * stalled copy can not block bcm_notify() waiting for lock_sock()
++	 * under RTNL. Only the frames the opcode handler reads are copied.
++	 * The handlers keep their checks and read the frames from fmsg.
++	 */
++	switch (msg_head.opcode) {
++	case TX_SETUP:
++		if (msg_head.nframes >= 1 && msg_head.nframes <= MAX_NFRAMES)
++			flen = msg_head.nframes * cfsiz;
++		break;
 +
-+	/* CFs have usually the LL_DL length */
-+	if (cf->len < so->rx.ll_dl) {
-+		/* this is only allowed for the last CF */
-+		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
-+			return 1;
++	case RX_SETUP:
++		if (!(msg_head.flags & RX_FILTER_ID) &&
++		    msg_head.nframes <= MAX_NFRAMES + 1)
++			flen = msg_head.nframes * cfsiz;
++		break;
++
++	case TX_SEND:
++		if (msg_head.nframes == 1 && size == cfsiz + MHSIZ)
++			flen = cfsiz;
++		break;
 +	}
 +
- 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
- 		return 0;
- 
-@@ -628,6 +643,7 @@ static int isotp_rcv_cf(struct sock *sk,
- 		so->lastrxcf_tstamp = skb->tstamp;
- 	}
- 
-+	/* stop the rx timeout only for valid CFs (checked above) */
- 	hrtimer_cancel(&so->rxtimer);
- 
- 	/* isotp_rx_timer_handler() may have raced us for so->rx.state
-@@ -636,17 +652,6 @@ static int isotp_rcv_cf(struct sock *sk,
- 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
- 		return 1;
- 
--	/* CFs are never longer than the FF */
--	if (cf->len > so->rx.ll_dl)
--		return 1;
--
--	/* CFs have usually the LL_DL length */
--	if (cf->len < so->rx.ll_dl) {
--		/* this is only allowed for the last CF */
--		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
--			return 1;
--	}
--
- 	if ((cf->data[ae] & 0x0F) != so->rx.sn) {
- 		/* wrong sn detected - report 'illegal byte sequence' */
- 		sk->sk_err = EILSEQ;
-@@ -692,13 +697,13 @@ static int isotp_rcv_cf(struct sock *sk,
- 		return 0;
- 	}
- 
-+	/* start rx timeout, isotp_send_fc() restarts it */
-+	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-+		      HRTIMER_MODE_REL_SOFT);
++	/* a message with missing frames still fails in the handler */
++	flen = min(flen, msg_data_left(msg));
 +
- 	/* perform blocksize handling, if enabled */
--	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs) {
--		/* start rx timeout watchdog */
--		hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
--			      HRTIMER_MODE_REL_SOFT);
-+	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs)
- 		return 0;
--	}
++	if (flen > sizeof(sframe)) {
++		frames = kvmalloc(flen, GFP_KERNEL);
++		if (!frames)
++			return -ENOMEM;
++	}
++
++	if (!copy_from_iter_full(frames, flen, &msg->msg_iter)) {
++		ret = -EFAULT;
++		goto out_free;
++	}
++
++	kv.iov_base = frames;
++	kv.iov_len = flen;
++	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
++
+ 	lock_sock(sk);
  
- 	/* no creation of flow control frames */
- 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
+ 	/* Re-validate under the socket lock: a concurrent bcm_notify()
+@@ -1671,11 +1717,11 @@ static int bcm_sendmsg(struct socket *so
+ 	switch (msg_head.opcode) {
+ 
+ 	case TX_SETUP:
+-		ret = bcm_tx_setup(&msg_head, msg, ifindex, sk);
++		ret = bcm_tx_setup(&msg_head, &fmsg, ifindex, sk);
+ 		break;
+ 
+ 	case RX_SETUP:
+-		ret = bcm_rx_setup(&msg_head, msg, ifindex, sk);
++		ret = bcm_rx_setup(&msg_head, &fmsg, ifindex, sk);
+ 		break;
+ 
+ 	case TX_DELETE:
+@@ -1709,7 +1755,7 @@ static int bcm_sendmsg(struct socket *so
+ 		if ((msg_head.nframes != 1) || (size != cfsiz + MHSIZ))
+ 			ret = -EINVAL;
+ 		else
+-			ret = bcm_tx_send(msg, ifindex, sk, cfsiz);
++			ret = bcm_tx_send(&fmsg, ifindex, sk, cfsiz);
+ 		break;
+ 
+ 	default:
+@@ -1719,6 +1765,9 @@ static int bcm_sendmsg(struct socket *so
+ 
+ out_release:
+ 	release_sock(sk);
++out_free:
++	if (frames != &sframe)
++		kvfree(frames);
+ 
+ 	return ret;
+ }
 
 
