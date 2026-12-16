@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441149;
-	b=AynMwpDO/j8npQmPsdpWckr9iTUcN9wNErpAdigzC6tICR9FUYlknBxzIUf6eubsOmUk
-	 b5AaP43PkREaZGWOJzk9QEgP4JbK/GF3bOa/VnTb+qoBhLg4QmtE5tZ8nF5JADImza3pU
-	 EM21ExB6xwwgnx6A1ctw9wwT8KcgMhE2vCXbl8bqvlF4mVOvcs1zGQIhN8eTnvL4//UmS
-	 CXkaLgGxL1GxKAsmR3Z9Tsuj5j6JwpKI2ZmxE1wADPLk2tthG9jQ64XF2X5a/sg7U8ZWQ
-	 7Ts7gt8/HUBSN4/GTZ/npGGyZL4jlbWtWkl4BCF2VsB7v3oX2Moz16s/AqaOJAxHXMA==
+	t=1797441152;
+	b=FomT1/zaynEobIemUWfBQMm0MNYZsa2Zxa71em9IkwiZeYREVTzFdoiI37JRxxtwMPiy
+	 4QPCe7zfPYBQ6T5MbcVXTxpA9sMTmdtpkobtckfauZefyqec4z/6+11HYfq8Z+/ueIVw2
+	 CJxdUKJiku1w6pGbWD7Ub3bQlLW4CwfZ2dAIT8lRc6BCqBhmgEWdCNblykBT3JHJSZrB5
+	 CKAwHfL/lOxikYTF1t+L8NpMZLTd6KYT0mHOI0ykLNN3R5cK4bV/dFQipGV7u+NPy2YY5
+	 qDBsGKZka+xhMXfb3wlG81I26pzTOUlyMNRwN0q6xCOHs1VqxXw6oUfIVBFrxWX6lbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zbAOrdNQASlh8H0X13DxhimmzwCSx/8WA1VBTcDa3Bw=;
-	b=l0w9dRzCuDBoLBk+Z4kSyvyvA0Ojsbk88J0vtpu+l9F/7IcKAX/V+ZIxlhENKcwm3vfT
-	 lE+lENtuI1IAmOf8zIkAbu73y/VFMpe/s0yv7pS6dd/eZK0hW+5otbcKCYIuNO65nIuOF
-	 zjvowOEiJvDncjEMMs32hyI0JrGhpxGOhXM5wEVN87+E+n2Wu2s8L2twz36wozjS1bCMG
-	 kVmocorcj6xGa1xeYqz0G4R8Ti5q5N/7pK9/DocT8sZ4fv/m+gWEg4HF+nvDj7JyWaKlq
-	 Gjww0eI+Oza+4UHZ07+0WjWtqGE9etnwDUDWxn4kco978xa1qqVv42AAYy4I/vkFkkw==
+	bh=y6puwhPwtz8SGBLvG9I2TYwmcFVZr9VLYn5XdRR/+jI=;
+	b=QoqUuna4qnu0W4dcFM+hLHsfa9JCG2kVzCuHlL1cPbMaEKXzwAHk9mf11jwLv8MX8PZb
+	 eICp9QPjaj7rI/AEFQ+vX+o6xius5ZEq3HKHKvBPghOpRQSzY3rmvgSVVFxJOqHOb/iUy
+	 5Cw8SGiJec9VT0HxsmDIA3/b4dWZTu34pJyC3SJHhyxe4U1PIUgjG5ooxPVcBTza0UE2v
+	 WmiaDG3uynZ19yb/sPkQCEb8HGqWeBkK0Ps4SWq6GhjvYHls1hmWURgsvAavUvBAkdaRo
+	 ozhGyCsVZyYBUfsJst8N4KAoTE1TtjC7138Leu1PRrhWeFKO7gua/IDjv79AU4a7saA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fbe5DUHb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FPUDVj5y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75528606A31D;
-	Wed, 16 Dec 2026 17:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348EE606A320;
+	Wed, 16 Dec 2026 17:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fbe5DUHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62711F00936;
-	Wed, 16 Dec 2026 17:12:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FPUDVj5y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9111C1F00936;
+	Wed, 16 Dec 2026 17:12:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441149;
-	bh=zbAOrdNQASlh8H0X13DxhimmzwCSx/8WA1VBTcDa3Bw=;
+	s=korg; t=1797441152;
+	bh=y6puwhPwtz8SGBLvG9I2TYwmcFVZr9VLYn5XdRR/+jI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fbe5DUHbGSfepDnfF8t3EB++0u8bVw7lj6aq/M7fwsme9H8BdEJQ6lpTLaJAKUCTD
-	 OnrxKdDlAgecJXvAW3FHm9IVonZNtZz7cBoZufJiJtDzq0vC7gXwT6szVfKYiqny+h
-	 Sk5unFrFgBe3qHevsNvOuITCrRAC7HDE+7vu52zo=
+	b=FPUDVj5yoRHIBZlQOFNlP47g4+r0GjfJOKjPTw/FFeAjyT0god+0TL79WNJA86yV6
+	 Kq6SlQjN1KrL6N57U3pNAhZvYTihYVokcRa4+W6s3tpIgknNaSBMf/GLfZQGtSXhBL
+	 Awtzzq7k2A5bqDG3L0Pw7BLgd0wna1mcMJoS6h0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Jiawen Liu <1298662399@qq.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Dimitris Charisis <dchar@cslab.ece.ntua.gr>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Florian Schmaus <florian.schmaus@codasip.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 304/747] gpio: omap: handle debounce clock preparation failure
-Date: Wed, 16 Dec 2026 15:46:14 +0100
-Message-ID: <20261216145314.142252988@linuxfoundation.org>
+Subject: [PATCH 6.12 322/747] test_maple_tree: test maple_range_64 node in RCU mode
+Date: Wed, 16 Dec 2026 15:46:32 +0100
+Message-ID: <20261216145314.654659416@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,72 +74,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiawen Liu <1298662399@qq.com>
+From: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
 
-[ Upstream commit 9df982f1f283d2f2a9aad764dff92e36ed764e16 ]
+[ Upstream commit 0fd271230891ad741b8a2f9ea814d584032afac9 ]
 
-omap_gpio_probe() ignores the return value of clk_prepare() for the
-debounce clock. If preparation fails, the driver still treats debounce as
-available and may use or unprepare a clock that was not prepared.
+This commit adds a test that builds two maple_range_64 trees in RCU
+mode.  The first tree has a root that is a full maple_range_64 node and
+ensures that the destruction under RCU does not misinterpret the last
+slot as metadata. 226 insertions produce such a root on a 64-bit build.
 
-Use devm_clk_get_prepared() and disable debounce if the clock cannot be
-obtained or prepared. This keeps the existing behavior for clock lookup
-failures. Remove both manual clk_unprepare() calls because the managed
-clock is released on probe failure and device removal.
+The second tree is a height 3 tree whose root holds 15 child pointers
+and metadata in its last slot, so every slot is non-zero and ensures
+that the destruction under RCU does not descend into the metadata slot.
+3166 insertions produce such a tree on a 64-bit build.
 
-Fixes: 5d9452e7c52a ("gpio: omap: fix clk_prepare/unprepare usage")
-Suggested-by: Andreas Kemnade <andreas@kemnade.info>
-Link: https://lore.kernel.org/r/tencent_B4F504456790E8BA3C4EAB80F4BFB6954E08@qq.com
-Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2412.2/00414.html
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Tested-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/tencent_D8A4B6EE90931660EB6F586543FD58110E06@qq.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Link: https://lore.kernel.org/20261005-fix-maple-tree-range64-rcu-v3-2-ebe7fb278e20@cslab.ece.ntua.gr
+Signed-off-by: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Florian Schmaus <florian.schmaus@codasip.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-omap.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ lib/test_maple_tree.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index a808ddbd8773c..b9d7b45434b6b 100644
---- a/drivers/gpio/gpio-omap.c
-+++ b/drivers/gpio/gpio-omap.c
-@@ -1455,13 +1455,11 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	}
- 
- 	if (bank->dbck_flag) {
--		bank->dbck = devm_clk_get(dev, "dbclk");
-+		bank->dbck = devm_clk_get_prepared(dev, "dbclk");
- 		if (IS_ERR(bank->dbck)) {
- 			dev_err(dev,
--				"Could not get gpio dbck. Disable debounce\n");
-+				"Could not get or prepare gpio dbck. Disable debounce\n");
- 			bank->dbck_flag = false;
--		} else {
--			clk_prepare(bank->dbck);
- 		}
- 	}
- 
-@@ -1485,8 +1483,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	if (ret) {
- 		pm_runtime_put_sync(dev);
- 		pm_runtime_disable(dev);
--		if (bank->dbck_flag)
--			clk_unprepare(bank->dbck);
- 		return ret;
- 	}
- 
-@@ -1507,8 +1503,6 @@ static void omap_gpio_remove(struct platform_device *pdev)
- 	cpu_pm_unregister_notifier(&bank->nb);
- 	gpiochip_remove(&bank->chip);
- 	pm_runtime_disable(&pdev->dev);
--	if (bank->dbck_flag)
--		clk_unprepare(bank->dbck);
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index 31561e0e1a0d4..c7ed8f826506d 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -3638,6 +3638,36 @@ static noinline void __init alloc_cyclic_testing(struct maple_tree *mt)
+ 	MT_BUG_ON(mt, ret != 1);
  }
  
- static int __maybe_unused omap_gpio_runtime_suspend(struct device *dev)
++static noinline void __init check_range64_in_rcu(struct maple_tree *mt)
++{
++	unsigned long i;
++	unsigned long nr_entries = 226; /* Build a full maple_range_64 root node */
++
++	MT_BUG_ON(mt, !mtree_empty(mt));
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++
++	for (i = 0; i < nr_entries; i++) {
++		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
++						      xa_mk_value(i)));
++	}
++
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	nr_entries = 3166; /* Height 3. Root has 15 children + metadata */
++
++	MT_BUG_ON(mt, !mtree_empty(mt));
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++
++	for (i = 0; i < nr_entries; i++) {
++		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
++						      xa_mk_value(i)));
++	}
++
++	mtree_destroy(mt);
++	rcu_barrier();
++}
++
+ static DEFINE_MTREE(tree);
+ static int __init maple_tree_seed(void)
+ {
+@@ -3923,6 +3953,8 @@ static int __init maple_tree_seed(void)
+ 	alloc_cyclic_testing(&tree);
+ 	mtree_destroy(&tree);
+ 
++	check_range64_in_rcu(&tree);
++
+ 
+ #if defined(BENCH)
+ skip:
 -- 
 2.53.0
 
