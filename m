@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433373;
-	b=iTLAxVP8FrI12+9w/RRMMDjCfw4r8U1B4U+fGC6x131FimVd5Txdn3Rd9wyYCW52/eDg
-	 zXkVBitX4EnR1/CXn8i5w2IFjKQL919g8kcbIT/GP5L2bH7keg0fJbTFZNPCtbbuLfba6
-	 2wj8qPnDcDkRKSUS9JNQ4QkT9xsuf0NbKVDshgSEHgB7BFvDQRN79aQcIQPOQHZEmKtW+
-	 JJ1v01PoQHKrSofLgZvD+qpwMdNM1+aYeBENR4chewCndGi1GqH4CmbdE7bWBAIAU1qp/
-	 HaqN4AZoSmT5YbR6bWDo9PZnNqAKbbFsi6lAW7c9HhvpC7YqwInB74Fp2EnlB57tovg==
+	t=1797433376;
+	b=UR3AieQGhljSdbJklDGqOPyQ/vymsZgzSZHWrGS1AP0kpOrZdAy3AnKvAeSzgFKVg/iK
+	 Dk64Ovjo7fWzEE542jNgWlEqVfgzMBPHth4iRmn/xL1/cc9FY7FSWqtw19Qga64ki0Ldd
+	 zEAWEErkC3DkFuhzFPChuU8qkDYzDCJKcdvwQObLR4x07NTyj6lzUMRvy/Ma/LLBcWEcj
+	 Y97F/mdYTZ1th6SQ7RlwjxY6TbYshOi04e5/xggjXjhKGhqboX0WRioFODJkfh+Fz6weS
+	 plFpXrAdYKg4PNknw/TQcTYqvEiKT1lDLWBVA0lYuxLUun+OPHb0t+F7bby9K73C45g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IC74Fa+pOJHiVmyqOMKVmJQRO86PN3RRnsNripeiE+c=;
-	b=UkbNXSl/mQmLDqwNbNAkTYx/xWPF8wGs64X3DvwrT3+ew5inXJiosd+9wp5lEBU0yLHm
-	 wehFlnaRwk/gAFjTWdrv08sA3l/u1ZekMvRA1x4H3V1YxjyXYPCa++4xtjNKo45eBi57j
-	 8l1PhHWAxqpnPkx0EC0XtqD69GYVMtWfqOdAZHMAf0ZV+um8AVyiHQiW1Zif5GOMjX+iI
-	 3cbCZAZlyLvgcWzzM8gEhwhAU1m2KC1+OSro3Oeg1MB9ZU+GHpn3XeraJz1GpJUFnb/1D
-	 6Wc7zHIhuNisrHmFogB/XT2mcG0Lsrv8QWOD3enXGRftB6bvrI00j5EZupbNZaMsH6A==
+	bh=V7DbDHP4cYqA58XMou+2MxADLEkVcE8rw5JTfbqMbo0=;
+	b=QK4nsgqaMhddpOV8lE0uOeQ3J5z0zQmiX3B0uU5aO6RrP9D2+xtG5pRM7fo4IALSo333
+	 WmWHKLeD6Vz3zdJFd3CO1dRrh/8GKMA1Bza44h4Hvk+kSOLZPitu2JGTL3H8XqZggkI2Z
+	 96LVtZTY0ZeuY/dg5e/yzBocRJut5RiuBGgeRuYdwPMP+Zl0t+urqVC9iFDM0++oUB7G8
+	 bcgn7y21zlJ2qByLaWm2vF756bqv39ZiY364ghRWB4nnGcLO7rRNyWcLLPLAV13XpwrGw
+	 sNHsIVE8UUrCSghp/+sBJWWv1lmT+qHSn3a7MePKkm/B9JtDHsW3dgFvoyS9Gk5qq7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHDK4xkD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g52bGC6Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77591606A31D;
-	Wed, 16 Dec 2026 15:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F998606A31D;
+	Wed, 16 Dec 2026 15:02:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHDK4xkD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5151F00936;
-	Wed, 16 Dec 2026 15:02:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g52bGC6Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343E1F00936;
+	Wed, 16 Dec 2026 15:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433373;
-	bh=IC74Fa+pOJHiVmyqOMKVmJQRO86PN3RRnsNripeiE+c=;
+	s=korg; t=1797433376;
+	bh=V7DbDHP4cYqA58XMou+2MxADLEkVcE8rw5JTfbqMbo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aHDK4xkDBrKRFCuk1NQDKuGudcH/7/bDTtdymSVwpu20oXA2Fjb03jgOZ7OPK4F3/
-	 RJR/OT1X/NCiLH3s1tZoN1TTM7CSKtqr0b/5EThSbVxDQgJq/FyWvHhaRPdIohyk2y
-	 4zlAyAXw+svIuaHG0YkLLax5g6KqOUi1X8rBJmLA=
+	b=g52bGC6Q3QkIirW097cHZPDhDOSWswJGxSJerPh+F2QCRl7BwKaFnfQLIoTYbJNGe
+	 9zJ55hKQs0SpgVY62jeXlJ5MSAoqv84UJY4QOFNQKIufLOzQkG+fTk8ee2Q4sGv7JV
+	 +0VWW/rscvfo+rewvq8lJZJe6ZAsPEOk/VclYDAY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Sun Yuechi <sunyuechi@iscas.ac.cn>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0181/1124] iio: adc: qcom-spmi-adc5-gen3: Reuse IIO device ID for ADC_TM aux device
-Date: Wed, 16 Dec 2026 15:38:42 +0100
-Message-ID: <20261216145347.089933584@linuxfoundation.org>
+Subject: [PATCH 7.3 0182/1124] PCI: Ignore Immediate Readiness on Samsung PM9D3a NVMe
+Date: Wed, 16 Dec 2026 15:38:43 +0100
+Message-ID: <20261216145347.113139314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,69 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
+From: Sun Yuechi <sunyuechi@iscas.ac.cn>
 
-[ Upstream commit 25d15b4192b9ae45be61670b5424721f5a0e0cf2 ]
+[ Upstream commit 996a59519af2ef3d8f47479685616bb2278c6cfa ]
 
-adc5_gen3_add_aux_tm_device() never sets the auxiliary device id, so
-every ADC5 Gen3 instance with at least one qcom,adc-tm channel tries
-to register the same device name. With ADC_TM channels on more than
-one PMIC, the second instance to probe fails:
+The Samsung PM9D3a [144d:a80e] (MZWL63T8HFLT-00B07, firmware LDD5702Q)
+advertises Immediate Readiness, so pcie_flr() doesn't wait after FLR, but
+the drive returns ~0 for up to 6 ms.  The config restore runs about 1 ms
+after the FLR, so the BARs and Command register are lost and neither
+vfio-pci nor a rebound nvme driver can reach the device:
 
-  sysfs: cannot create duplicate filename '/bus/auxiliary/devices/qcom_spmi_adc5_gen3.adc5_tm_gen3.0'
-  ...
-  auxiliary qcom_spmi_adc5_gen3.adc5_tm_gen3.0: adding auxiliary device failed!: -17
-  qcom-spmi-adc5-gen3 c400000.spmi:pmic@8:adc@7200: error -EEXIST: Failed to add auxiliary TM device
+  pci 0008:01:00.0: reset via flr
+  pci 0008:01:00.0: restore config 0x10: 0xffffffff -> 0x10010004
+  nvme 0008:01:00.0: error -ENODEV: probe failed
 
-The ADC probe then fails as a whole, so that PMIC loses both its IIO
-channels and its thermal zones. This shows up on Nord, which has
-thermistor channels on two PMAU0102 PMICs.
+Ignore Immediate Readiness on this device too, so pcie_flr() waits.
 
-Each ADC instance already has a unique IIO device ID. Use it as the
-auxiliary device id instead of allocating one from a separate driver-wide
-IDA, which removes the custom ID allocation and release handling. The
-ADC_TM driver matches on the device name only, so the instance number
-does not affect binding.
-
-Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Fixes: 10baa9b4df40 ("PCI: Drop unnecessary retries when restoring BARs")
+Signed-off-by: Sun Yuechi <sunyuechi@iscas.ac.cn>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261022055814.2566044-1-sunyuechi@iscas.ac.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/adc/qcom-spmi-adc5-gen3.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/pci/quirks.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-index c68c6c5f6aca0..a23eb5c9096d7 100644
---- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-+++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-@@ -610,7 +610,7 @@ static void adc5_gen3_delete_aux(void *data)
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 50fcb66753571..96552a5c9d7bb 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -5669,6 +5669,7 @@ static void quirk_no_imm_ready(struct pci_dev *dev)
+ }
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80c, quirk_no_imm_ready);
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80d, quirk_no_imm_ready);
++DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_SAMSUNG, 0xa80e, quirk_no_imm_ready);
  
- static void adc5_gen3_aux_device_release(struct device *dev) {}
- 
--static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc)
-+static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ static void quirk_no_ext_tags(struct pci_dev *pdev)
  {
- 	struct tm5_aux_dev_wrapper *aux_device;
- 	int i, ret, i_tm = 0;
-@@ -620,6 +620,7 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc)
- 		return -ENOMEM;
- 
- 	aux_device->aux_dev.name = "adc5_tm_gen3";
-+	aux_device->aux_dev.id = id;
- 	aux_device->aux_dev.dev.parent = adc->dev;
- 	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
- 
-@@ -799,7 +800,7 @@ static int adc5_gen3_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	if (adc->n_tm_channels > 0) {
--		ret = adc5_gen3_add_aux_tm_device(adc);
-+		ret = adc5_gen3_add_aux_tm_device(adc, iio_device_id(indio_dev));
- 		if (ret)
- 			dev_err_probe(dev, ret,
- 				      "Failed to add auxiliary TM device\n");
 -- 
 2.53.0
 
