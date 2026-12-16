@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435706;
-	b=1ZaOVqBpo/pLUAiqNrSj/AncPJO3su+6+SdzC9gadMPlX+85VT0Y42nc1USWWOq1g81F
-	 d3qt4JvvGlEQGyM262jL14GbmSa1penUYozH6ubdx6C2F6vS3xqsFDDCKOItAMC4CfUxB
-	 QMjNjQd5HQjZFYAA2WOgpdtv6N49hrXqHarwZ7fUNlAFvfiDzoVileRpET7QFZv/wNbrY
-	 My4TmAOx+SkTe6LRT8DgF2gSnfGEr9ZyfBrv8X7E7sETRty9hDOXZgV8r8ZBdjfnyimNU
-	 q/xYxcdoSm/yh+j/5wKwPCgjwB8DZuvp8fv6pQcrifBSuhE3LDaDRXtO7DLjB2i0DhA==
+	t=1797435709;
+	b=FW7+6ofY5ocEF+8rI/mkY9UvQ0Bd0ZzyZVgcVY6cj6YCDp4M5jWzh42KlqhTdP+FCE92
+	 IgzM8VylQg9ixfdM8jM2uzvpJD1yP/0MuLQYGmBsXeCyY45EQmlrC1bX//W8SteydDuQ6
+	 3wAQD23yYIy3K/4tOUmv9iM7+OoouLiEgqVVH4bkIb42pwo8LMQpAdqmVm2fgI9+hHw80
+	 qZCHs3xDV3lcwB/Pfk9+pOJa90hYric1lnNSRjLCFnVkEbqfMLdq1JLeFyfAeZHauqQa3
+	 I6gMoSx4PqdlZmKdXLBBVEXse6xb8GejvvsbEAUnXuC35bYQExX0GNb/xT8xTMdjOKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435709;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sjRfS9yGXtya8KFObQ7WO5XLhAb5fWSKb2MugFu0eLo=;
-	b=Z/kNC0hg+ufzxb/PiEbucz5JfU9WvIIy4fZVrZDacIofIrsbm8qrQHJ8uEKIXkyDQd6T
-	 Yr65MAhFKhXPbKxE7X/SwrPnQdbWgZMEyAMUOzC9ynDWbP6QSRrEMUQo7II37di7owxEf
-	 MpFyMAuiRmUKtnq1hH2SKecmMVWRUQ3r5+y0Z60qZrcjH+/sxQIL1kC4XKVEKjYXJch+m
-	 o+3Og/JVOgi4UQ4sAJMbKkmg7aj1P+uQwvAo96AlnC8pb5/aocYkxOn4f9HD/TkItmLni
-	 lKYwlJV3L4HgG94O9i5DZFNk3q/nAa0aClC4uf+Um/0vkMed5DKYlHhTSs9Dk5WNcqg==
+	bh=wawZMPSMbsW3DB0i1YOdjs/kdf4DaP8jf3dCIAS77+Y=;
+	b=f0CP61muaUWiZ1kBmGXzxHqd2WapS8KlW29kY91L0TwBCFm4io3HMetOxBktExKiMEoz
+	 JtHVyzAF5Dr7nzRPaAl+VAdde2XyCzZLnM28clVIZZAGr4nRQbzbEEFbyGMYPiD+DvQr6
+	 eKyvQB4kDyD5dvXHyer+vaH9pX1aulr2eEahL8PAfZskWPeTq8eJhcfobPOte9Fc7LxzU
+	 AWcRVVXsn/bwIZYgvnC2uuHmtatPt85iSL/rE1MUabWQqVyDP5mtmOclVFa+spbBy77jH
+	 m3++9DP4H9MdBtw9umCsqN4c6x4xxmjJD8SF75MlFPuBc9QwIcN0oe8SCgHZV/7x+8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XcygXkLo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfenkCY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF4D606A31D;
-	Wed, 16 Dec 2026 15:41:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A44606A31D;
+	Wed, 16 Dec 2026 15:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XcygXkLo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084931F00936;
-	Wed, 16 Dec 2026 15:41:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOfenkCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98A11F00936;
+	Wed, 16 Dec 2026 15:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435706;
-	bh=sjRfS9yGXtya8KFObQ7WO5XLhAb5fWSKb2MugFu0eLo=;
+	s=korg; t=1797435709;
+	bh=wawZMPSMbsW3DB0i1YOdjs/kdf4DaP8jf3dCIAS77+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XcygXkLoPg1PbZK3FwInW6ODfnAW6KgxB2xJmuCJC2swOtEVraSd/qCIfiLRF1hkx
-	 XhiobvK0eAvpo9IV3//716XrfScNPnG3XeA7NweVvH3ZnvYYUBmzFhKNLDeMWamIFP
-	 9jsT0xl/1aWKrvUtLJ4mr0JnfwT9YxHcTxa1BpVE=
+	b=mOfenkCYrApZ0vHyfe6ReW1Zc+yApXHq+jRB0i3F4otCiy6xnqqdMiTRcL1U4dtYI
+	 wMlTut4UCipW2BWfp6QbomSbKRlpp4lvabyh0kT02I7XMS3btBU64fx+q2R+kYlwjy
+	 CMVvOEaDpBrZqDnLuprCmr02kJGrt+2akxTJHAVQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frederick Lawler <fred@cloudflare.com>,
-	Jacob Keller <Jacob.e.keller@intel.com>,
-	Francisco Javier Felix Belmonte <ffelix@inode64.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 0796/1124] ice: Fix page fault on XDP_PASS skb allocation failure
-Date: Wed, 16 Dec 2026 15:48:57 +0100
-Message-ID: <20261216145402.761344827@linuxfoundation.org>
+	Breno Leitao <leitao@debian.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 0779/1124] ring-buffer: Let the reader spin on head page update
+Date: Wed, 16 Dec 2026 15:48:40 +0100
+Message-ID: <20261216145402.323737071@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,86 +68,180 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Frederick Lawler <fred@cloudflare.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-commit 8edd5216eb40e8d41035933dd1be3d5aab5ef8ba upstream.
+commit 14424c3f2a05b3186174705dbbdd6f9eee7796c2 upstream.
 
-In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
-NULL when it cannot allocate an skb head. ICE currently clears
-xdp->data before checking for that failure, then passes the buffer to
-libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
-find and recycle the page-pool buffer, so the NULL pointer can cause
-a page fault instead.
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
-Leave xdp->data intact on the failure path so the helper can recycle
-the buffer; it clears the pointer afterward. On success, clear the
-pointer only after the skb has taken ownership of the buffer.
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
 
-Observed on a real machine. Patch not yet tested on a real machine.
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
 
-BUG: unable to handle page fault for address: ffc0e085fa000010
-PGD 0
-Oops: Oops: 0000 [#1] SMP NOPTI
-RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp]
-Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b
-RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246
-RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000
-RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000
-R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0
-R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536
-FS:  0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0
-PKRU: 55555554
-Call Trace:
- <TASK>
- ice_napi_poll+0xd6f/0xf10 [ice]
- __napi_poll+0xbf/0x200
- bpf_trampoline_6442499332+0x79/0x123
- __napi_poll+0x5/0x200
- net_rx_action+0x325/0x7c0
- handle_softirqs+0xd3/0x270
- run_ksoftirqd+0x25/0x30
- smpboot_thread_fn+0xf3/0x220
- kthread+0xfd/0x240
- ret_from_fork+0x12e/0x190
- ret_from_fork_asm+0x1a/0x30
- </TASK>
-
-Fixes: 93f53db9f9dc ("ice: switch to Page Pool")
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: Frederick Lawler <fred@cloudflare.com>
-Reviewed-by: Jacob Keller <Jacob.e.keller@intel.com>
-Tested-by: Francisco Javier Felix Belmonte <ffelix@inode64.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
-Link: https://patch.msgid.link/20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Cc: stable@vger.kernel.org
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Link: https://patch.msgid.link/20261210180542.276431-2-vdonnefort@google.com
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/intel/ice/ice_txrx.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/trace/ring_buffer.c |   76 ++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 58 insertions(+), 18 deletions(-)
 
---- a/drivers/net/ethernet/intel/ice/ice_txrx.c
-+++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
-@@ -1042,7 +1042,6 @@ payload:
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1302,6 +1302,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
  
- construct_skb:
- 		skb = xdp_build_skb_from_buff(&xdp->base);
--		xdp->data = NULL;
  
- 		/* exit if we failed to retrieve a buffer */
- 		if (!skb) {
-@@ -1051,6 +1050,8 @@ construct_skb:
- 			continue;
- 		}
+ #define RB_FLAG_MASK		3UL
+@@ -1451,6 +1452,15 @@ static int rb_head_page_set_head(struct
+ 				old_flag, RB_PAGE_HEAD);
+ }
  
-+		xdp->data = NULL;
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
 +
- 		vlan_tci = ice_get_vlan_tci(rx_desc);
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -3709,18 +3719,23 @@ rb_handle_head_page(struct ring_buffer_p
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
  
- 		/* probably a little skewed due to removing CRC */
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -3783,8 +3798,8 @@ rb_handle_head_page(struct ring_buffer_p
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
+ 
+ 	/*
+ 	 * Valid returns are:
+@@ -3795,7 +3810,7 @@ rb_handle_head_page(struct ring_buffer_p
+ 	 *               the page forward again.
+ 	 */
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -3809,7 +3824,7 @@ rb_handle_head_page(struct ring_buffer_p
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -3826,15 +3841,11 @@ rb_handle_head_page(struct ring_buffer_p
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
+ 
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -3843,6 +3854,35 @@ rb_handle_head_page(struct ring_buffer_p
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		while (1) {
++			/* Interrupts might have moved the head further */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
++					return -1;
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++			if (ret == RB_PAGE_HEAD_UPDATE)
++				break;
++			if (ret == RB_PAGE_NORMAL)
++				continue;
++
++			RB_WARN_ON(cpu_buffer, 1);
++			return -1;
++		}
++	}
++
+ 	return 0;
+ }
+ 
 
 
