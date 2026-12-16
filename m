@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433743;
-	b=tSda1R3I8Jkh0n09xPRaV9ebGDZ48NdfjnjKxU5/HXkgEv5fTGJTxFzqAtsQ2171A7xk
-	 ovyJi79/Yt4NHuP83PJUe10TYhZhy33G3b31DnQTLsWYsb8zN1nPDpYhFjXkk/h2SCSM2
-	 WFgOtj/3nxHxJODxbXzxPkDmdeW1aptjpdbPAFJY0EJjZZoNx8t9Z/sskQ1WNuGSHf0Zp
-	 LerXAFeAvKBOiWsct3yAFVIFhUzuZgatOpiTZyRxyM8EHMWGZilyAEm4QPi7UOSQRxBVe
-	 fnHTJt4oP3ZomN1pqZbNti4cSjx8xMCoDSI01ZoVyUyeLzBqBRVVuO9lFddvCf+TeWQ==
+	t=1797433746;
+	b=XqHZ3gxHS1ELje4qR6oFs01U5y7lhU5nV0l3OXH/R9FbNiEBmKtN0iMhjo/5VwO/F1cO
+	 qJapdu1AcZiA+CUnETcjcm5NjZJV4nb0HieHss8CKfvTRpRRtt9SyzfQsPrKISmHnwvi9
+	 SzLRzNa6UogZSWQinEiDWq40gMi3c0BT9dq7KFA5aXQS8SLLXtil+eCQIIGM5hNhUQaxq
+	 IkNpJSytJ71gGxMox44HfcCxVyrsw7kE00QD0u79LUS/0AO9TKIUqrKibF6gYcYnROg+K
+	 LNft0ePk7ATy+xruvuvQ51sWn2EosVBbIq3wu/dd498yATOKSNMIvRFPpEtyFQyvCXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C5bXHjHR4RQ2NqbM6AwrtW8Hifm/gJMo/hw23L+mAB0=;
-	b=Ew3DdiXRfuIF8yDnc4LeMHSzJNCRgDK72v7t78teWqUoS0yfY8PxWwMhiFfHoAASB5Lr
-	 pyVarWQc6S3JT+woP+kIDcmnQq6/X988gdpnzQoV7yTm1TNw+ZpDCZXYDroWgXoxtptCG
-	 d5q6csKGsZlzHT5/FrQIVqCEEbGgNstlL+Q9g8xvR7nAjWXjJgajWIuM9nNd12HoXSeuj
-	 WzVTkWVxTGEhf9bFq19nM375W7uIWWE6UJWiXPp7/g4/ZV07oc4ZPKwyhACtmGChPQ/rY
-	 Op51XCtO2IXEsxtwFp9zp7i/3GA0Q26zGCwwlPoRvVc903EvhXHCgWEdY4qVrxnEe4w==
+	bh=34DfULkEl4QO6JPZLahzU3p6Tj5u+K+Wg4P3hVw9I4U=;
+	b=sZ9OSADd3z62jN+B0MNXxNcuxn7ue41+qMSQD041M5zGhMKHUrfWz0rhzavAh76gxiS3
+	 t5z8GxPwlqLM49z8JXj7BfTCrFRt4tEr30xTZjWZmXAr8s+dzfmyFlip859RIJNKnOtUd
+	 gcAFaNmc56+po7b0l8BD+MnHJ0mOXQjiGoPQwgrv3M0zpeaz0y96UuL1xqsvoABjUvWIv
+	 tOCw8MUDh7gYZtTdyWg9q/foB42OW3YWLZPu8lv/66Ov8e7ti2tPmxyp2VWiwbjDKkK1n
+	 +1/Oxp9TF30jBwz2d5Ng7bqd0arlyopH4jgK2ep3QknGJx1UFwXy02n9uOOwq+fS0Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUNBXMVn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eTgkCNPL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C38A606A337;
-	Wed, 16 Dec 2026 15:09:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E8D606A326;
+	Wed, 16 Dec 2026 15:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pUNBXMVn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE4771F01565;
-	Wed, 16 Dec 2026 15:09:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eTgkCNPL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746D71F01568;
+	Wed, 16 Dec 2026 15:09:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433743;
-	bh=C5bXHjHR4RQ2NqbM6AwrtW8Hifm/gJMo/hw23L+mAB0=;
+	s=korg; t=1797433746;
+	bh=34DfULkEl4QO6JPZLahzU3p6Tj5u+K+Wg4P3hVw9I4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pUNBXMVny7quv4djbYkGefQ/Mz/tBdAwuRIqHwCO6N/uDY++CLhcMFb0CBX3sTOEM
-	 fsisppY/wtSqsgyR3dfWvj1ebrnxigxS0ApHfKVrSNqN0rWUS7RxhFUYsuu7hi6T55
-	 e0gAvMPxD5iCIz9E0u7IzmehN8wQEno3tsfbabws=
+	b=eTgkCNPLbe3jMcnO/WR+2172vhs/uqReldBXghJFYbEv1wLFw6JfmcFmIwSRJ5kmv
+	 PvE+PfXBSOmxriDj6mDmvIwyNFiJbsvZxvZD2NjQyrOzDe33xVY4nFFZtJhQV4ErUS
+	 EulmWux5l2qemn2miSobhtVLEUAeu+zQAlK9uSlQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
+	Jeremy Dean Clifton <deaner92@yahoo.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0286/1124] Bluetooth: 6lowpan: Always consume the skb in chan_recv_cb
-Date: Wed, 16 Dec 2026 15:40:27 +0100
-Message-ID: <20261216145349.609090371@linuxfoundation.org>
+Subject: [PATCH 7.3 0313/1124] Bluetooth: hci_sync: Disable connection works before draining
+Date: Wed, 16 Dec 2026 15:40:54 +0100
+Message-ID: <20261216145350.290471994@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,75 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Jeremy Dean Clifton <deaner92@yahoo.com>
 
-[ Upstream commit 0d8f6981f55e28d8fac703bbd0e29bd9496c8b5b ]
+[ Upstream commit 1ea7a0946b9ea0a962640fc314bdef268e7c2791 ]
 
-The l2cap_chan_ops recv callback takes ownership of the skb on success and
-leaves it to the caller on failure.  chan_recv_cb() violates this: when
-recv_pkt() fails it returns -EAGAIN even though skb_share_check() may
-already have dropped the caller's reference to a shared skb and replaced
-it with a clone.  The L2CAP caller then calls kfree_skb() on the original
-skb, over-releasing it, while the clone is leaked.
+A connection delayed work whose timer was armed before
+hci_dev_close_sync() can expire while drain_workqueue() runs.
+delayed_work_timer_fn() then queues it on the draining workqueue and
+triggers the "cannot queue ... on wq" warning. hci_conn_drop() can also
+queue disc_work from another context during the drain.
 
-Make recv_pkt() free the skb on its drop path and have chan_recv_cb()
-always consume the skb and return 0, including the lookup failures, so the
-caller never frees it again.  A dropped packet is accounted in rx_dropped
-and no longer reported as a receive error to L2CAP.
+Disable the per-connection delayed works under hdev->lock before
+draining. A disabled work is cancelled and any later attempt to queue
+it fails, so neither the timers nor hci_conn_drop() can queue it. The
+connections are deleted by hci_conn_hash_flush() below, so nothing
+needs to re-enable the works.
 
-Fixes: 11e3ff707278 ("6lowpan: Use skb_cow in IPHC decompression.")
-Assisted-by: OpenCode:claude-sonnet-5.5
+Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
+Reported-by: syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5897b3c764f5989ea942
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/6lowpan.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ net/bluetooth/hci_sync.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 99fee6f4de88b..28e45ddfac5e3 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -345,6 +345,7 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
- 	return NET_RX_SUCCESS;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 09f40580580fd..ad37a4a304cbe 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5988,6 +5988,7 @@ static int hci_dev_shutdown(struct hci_dev *hdev)
  
- drop:
-+	kfree_skb(skb);
- 	dev->stats.rx_dropped++;
- 	return NET_RX_DROP;
- }
-@@ -356,21 +357,26 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
- 	struct lowpan_peer *peer;
- 	int err;
+ int hci_dev_close_sync(struct hci_dev *hdev)
+ {
++	struct hci_conn *conn;
+ 	bool auto_off;
+ 	int err = 0;
  
-+	/* The skb is always consumed, so never return an error that would
-+	 * make the caller free it again.
+@@ -6057,6 +6058,22 @@ int hci_dev_close_sync(struct hci_dev *hdev)
+ 		hci_dev_unlock(hdev);
+ 	}
+ 
++	/* A delayed work whose timer was armed before close would queue
++	 * itself while the workqueue is draining. Disable the connection
++	 * works so that hci_conn_drop() and the timers can no longer queue
++	 * them. The connections are deleted below, so nothing re-enables
++	 * them. HCI_UP is clear, so no new connection can be added after
++	 * this walk.
 +	 */
- 	peer = lookup_peer(chan->conn);
- 	if (!peer)
--		return -ENOENT;
-+		goto drop;
- 
- 	dev = lookup_dev(chan->conn);
- 	if (!dev || !dev->netdev)
--		return -ENOENT;
-+		goto drop;
- 
- 	err = recv_pkt(skb, dev->netdev, peer);
--	if (err) {
-+	if (err)
- 		BT_DBG("recv pkt %d", err);
--		err = -EAGAIN;
--	}
- 
--	return err;
-+	return 0;
++	hci_dev_lock(hdev);
++	list_for_each_entry(conn, &hdev->conn_hash.list, list) {
++		disable_delayed_work(&conn->disc_work);
++		disable_delayed_work(&conn->auto_accept_work);
++		disable_delayed_work(&conn->idle_work);
++		disable_delayed_work(&conn->le_conn_timeout);
++	}
++	hci_dev_unlock(hdev);
 +
-+drop:
-+	kfree_skb(skb);
-+	return 0;
- }
- 
- static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 	/* Avoid potential lockdep warnings from the *_flush() calls by
+ 	 * ensuring the workqueue is empty up front.
+ 	 */
 -- 
 2.53.0
 
