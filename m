@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442010;
-	b=nClWuiCcEYP31hOfjtDgbrLChIelma3joFQrLwXxrEwGHSFONvgMp5Ei5TBnvp/N1rHV
-	 JFj7xsz3dzk6ocmnpv4I3XU1L/0HZszkAtWWWMP6MFTCBjopmawoaI8PQch0aJbMcpT2Z
-	 mzJ3moXhEkxkMhdJE4nHTsUslfX7UFCm7VQNvZ0QBmM3u/5coUnxL1szPNaoHJhDWARci
-	 4EtSbV8rBFAXFiUOr8nVVxZL2LHfyhhmldg1ua4ylJXwzNImqZSRUkWYj8ajQpOF/GWsz
-	 7UZIVkZ0QPEa+TOgvMD1EFWAwptKJV8hNSC7XrPr9Oh2g4wFRH6VPOVA7MzFsg4OHiQ==
+	t=1797442012;
+	b=eAjwPcSKELfDYiYmJxFaCKr/JECM1WakRWOIBhahKtj7fcsV976kkGr03nfYm9TOfFMt
+	 JIN1/v3+DZ6wy3K1cM61DdaZJh+CRS47Gzd1aI0/+nrfUd/YdRcX4QJWzr3YtNCa63R50
+	 smuRzTNnNglCXH4Zil6TqHmDDegYStdZzC1dqdp+CRFkRw0IMiBHeVepMcmKcnQ6oWMKW
+	 9YZHnJeUWUaQVrXLqaxpedlo8FFHfe1EjUmFAK7Ybz0eo5wBvG0VhqjLERor4Hzcbk56Q
+	 u1tK1LOGja12N9JmfGw0C0xMvfVhi8i6MQ2Se1X3Ei+PuaDDqBdLOvDpiXsbv+slNOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S5K8R+KuxEs1b1Y5NsTW9d9dWDTZ0FTgP9nvxeTgf5U=;
-	b=H+p+kvSpZJwwJxUiZlSQaRv+YMyaON8x764/I894p726sK5zq/WQQN/nkokunj/9TgT9
-	 tdVItID0+REtriO3yvzKF/vVm1BYqE3LHTN7w7xAr3yTz6ehQRcm+rVa6gf2BZ0mV8AKw
-	 7Zl9f70lWz3bfcyxqcgo2nHVvvQZRaPbDQyIGe4yJMXC5CtYAveS3x6zXHpoVSt/rIvy2
-	 4I9gIbZjLiH8bxagCXu0DMUgjOgVLehHpSgT198FRTW+DiZ7JbgAC/gUgf+2GYLBBC47n
-	 CgSSspB/qRYrWL9AHwrZX0G2lhwwSaBf1mwVEsQwlDEl9Qbi7YAKI6BGRIlepMzEi1Q==
+	bh=0zA8MVsQdH1x6rELrBGvM4mdCGVp4XVuJd7PISgi+a4=;
+	b=ZxfV5pQZfgIcKnEvj7h1bSeJj0NnETbyydJ+yNbWXOyxVyT4VF2S7Em9h/1fidbXZLiv
+	 m0fj/LeJp94WpUYnURO0mGxl5lXwthwjBpZJ4N2F5tkWbEMscgpUEpLy2gLEccLWmC4ZN
+	 eOtmqdkkjANjV0Bcqk+rGO9AJErdLjKoLw4yjzKhgKZbiHJdjbut7OVo0kxTT+5TR+WEZ
+	 pTz8CAo3053Ucj1q8Kg610R76XyjuPnCidhbAOAftJUyWOVtfSr/hSDfG8tIsF9CywrrD
+	 84faCvh6UUxoE0tfLmOyxpZLIAOpNCYnxAfO+XDLTsnbLQyFmXruvp01G/f7n1S2F8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJPjIzW1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="B/RLbxuX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC289606A31D;
-	Wed, 16 Dec 2026 17:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DF9606A31D;
+	Wed, 16 Dec 2026 17:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJPjIzW1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB8B1F01562;
-	Wed, 16 Dec 2026 17:26:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B/RLbxuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D111F01562;
+	Wed, 16 Dec 2026 17:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442009;
-	bh=S5K8R+KuxEs1b1Y5NsTW9d9dWDTZ0FTgP9nvxeTgf5U=;
+	s=korg; t=1797442012;
+	bh=0zA8MVsQdH1x6rELrBGvM4mdCGVp4XVuJd7PISgi+a4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YJPjIzW1vM6m8z/o4jOl4fZdR7tzdvriq5Z3FG62J4YLrBQq621duu1/f/XDAJATx
-	 W5ylqU9JMkrmMm3F8WRlcwu9YbK/w7yu0Rc30Du7cZjoh1qZyhdvr1EaWAoNJO8HjN
-	 MJs/L7AV1lVWkkvIHynDe61KzSnDG02QxmdqS53w=
+	b=B/RLbxuXBYLMI+otUSRzaEW9+9TVqPUEOqfz5b0hQB9g2B3ND83I3tAC/Lp8gaywb
+	 SXgn21V5wOQuIzW2lasObGkfArQ9MZ6a17RKCjgKUreo8HZCYTeNWI89L42WJSbV18
+	 ENZ/m65q6SanIo/tPcrZCVhKKdPHZpeMCvyLEQUs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunho Song <songhh06101@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>
-Subject: [PATCH 6.12 591/747] ipc/msg: keep expelled receivers from taking new messages
-Date: Wed, 16 Dec 2026 15:51:01 +0100
-Message-ID: <20261216145321.584227003@linuxfoundation.org>
+	"Emil Tsalapatis (Meta)" <emil@etsalapatis.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 627/747] bpf: Make perf_event_read_output accessible in all program types.
+Date: Wed, 16 Dec 2026 15:51:37 +0100
+Message-ID: <20261216145322.440749168@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,95 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunho Song <songhh06101@gmail.com>
+From: Emil Tsalapatis <emil@etsalapatis.com>
 
-commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
+[ Upstream commit ae0a457f5d33c336f3c4259a258f8b537531a04b ]
 
-Patch series "ipc/msg: prevent reads after queue permission revocation".
+The perf_event_read_event_output helper is currently only available to
+tracing protrams, but is useful for other BPF programs like sched_ext
+schedulers. When the helper is available, provide its bpf_func_proto
+directly from the bpf base_proto.
 
-A process whose read access to a SysV message queue was revoked by IPC_SET
-can receive a message sent afterward.  A blocked receiver needs no
-capability and can have a different UID from the queue owner.  Patch 1
-prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
-window between the read permission check and waiter insertion.
-
-IPC_SET wakes all blocked receivers, including those whose read access is
-unchanged.  Each leaves q_receivers when it runs; a receiver that must
-wait again rejoins at the tail, so IPC_SET can change their FIFO order.
-Until they run, a sender queues a message instead of handing it to one of
-them.  An authorized receiver may then take it from the queue.
-
-Waking only receivers whose access was revoked is not a small change.
-IPC_SET runs in the setter's context, but ipcperms() checks current's
-credentials and invokes the security hook.  Deciding which waiters lost
-access would need a way to check each receiver's credentials and security
-policy, with appropriate audit behavior.  Leave that separate from this
-fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
-
-This patch (of 2):
-
-IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
-permission check.  expunge_all() leaves the receiver on q_receivers; a
-sender can hand it a new message before it wakes.  If IPC_SET revoked its
-read access, it receives data that was sent after the revocation.
-
-Mark every receiver that expunge_all() touched and skip it in
-pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
-find it and change its result to -EIDRM.  The sender queues the message
-instead.  On retry, a receiver with read access can take it from the
-queue; a receiver whose read access was revoked gets -EACCES.
-
-Signed-off-by: Hyunho Song <songhh06101@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Hyunho Song <songhh06101@gmail.com>
-Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+Signed-off-by: Emil Tsalapatis (Meta) <emil@etsalapatis.com>
+Acked-by: Jiri Olsa <jolsa@kernel.org>
+Link: https://lore.kernel.org/r/20250318030753.10949-1-emil@etsalapatis.com
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+[ sashal: Adjusted context in bpf_base_func_proto() so the new perf_event_read_value case is placed after the existing per_cpu_ptr and this_cpu_ptr cases. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ include/linux/bpf.h      | 2 ++
+ kernel/bpf/core.c        | 5 +++++
+ kernel/bpf/helpers.c     | 2 ++
+ kernel/trace/bpf_trace.c | 5 +++++
+ 4 files changed, 14 insertions(+)
 
---- a/ipc/msg.c
-+++ b/ipc/msg.c
-@@ -82,6 +82,7 @@ struct msg_receiver {
- 	long			r_maxsize;
+diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+index cac489b97dad8..e37c812793d8b 100644
+--- a/include/linux/bpf.h
++++ b/include/linux/bpf.h
+@@ -2049,6 +2049,8 @@ int bpf_prog_calc_tag(struct bpf_prog *fp);
+ const struct bpf_func_proto *bpf_get_trace_printk_proto(void);
+ const struct bpf_func_proto *bpf_get_trace_vprintk_proto(void);
  
- 	struct msg_msg		*r_msg;
-+	bool			r_expunge;
++const struct bpf_func_proto *bpf_get_perf_event_read_value_proto(void);
++
+ typedef unsigned long (*bpf_ctx_copy_t)(void *dst, const void *src,
+ 					unsigned long off, unsigned long len);
+ typedef u32 (*bpf_convert_ctx_access_t)(enum bpf_access_type type,
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 3224db53add7b..9c51997f18329 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -3091,6 +3091,11 @@ const struct bpf_func_proto * __weak bpf_get_trace_vprintk_proto(void)
+ 	return NULL;
+ }
+ 
++const struct bpf_func_proto * __weak bpf_get_perf_event_read_value_proto(void)
++{
++	return NULL;
++}
++
+ u64 __weak
+ bpf_event_output(struct bpf_map *map, u64 flags, void *meta, u64 meta_size,
+ 		 void *ctx, u64 ctx_size, bpf_ctx_copy_t ctx_copy)
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index f6b6974ca7755..52a8d83b655af 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -2068,6 +2068,8 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_per_cpu_ptr_proto;
+ 	case BPF_FUNC_this_cpu_ptr:
+ 		return &bpf_this_cpu_ptr_proto;
++	case BPF_FUNC_perf_event_read_value:
++		return bpf_get_perf_event_read_value_proto();
+ 	default:
+ 		return NULL;
+ 	}
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 6e17466e783d5..b0a9e2e178cce 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -609,6 +609,11 @@ static const struct bpf_func_proto bpf_perf_event_read_value_proto = {
+ 	.arg4_type	= ARG_CONST_SIZE,
  };
  
- /* one msg_sender for each sleeping sender */
-@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
- 		struct task_struct *r_tsk;
- 
- 		r_tsk = get_task_struct(msr->r_tsk);
-+		/* IPC_RMID must still find this waiter and set -EIDRM. */
-+		msr->r_expunge = true;
- 
- 		/* see MSG_BARRIER for purpose/pairing */
- 		smp_store_release(&msr->r_msg, ERR_PTR(res));
-@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
- 	struct msg_receiver *msr, *t;
- 
- 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
-+		/* IPC_SET needs the receiver to recheck its access. */
-+		if (msr->r_expunge)
-+			continue;
- 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
- 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
- 					       msr->r_msgtype, msr->r_mode)) {
-@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
- 			goto out_unlock0;
- 		}
- 
-+		msr_d.r_expunge = false;
- 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
- 		msr_d.r_tsk = current;
- 		msr_d.r_msgtype = msgtyp;
++const struct bpf_func_proto *bpf_get_perf_event_read_value_proto(void)
++{
++	return &bpf_perf_event_read_value_proto;
++}
++
+ static __always_inline u64
+ __bpf_perf_event_output(struct pt_regs *regs, struct bpf_map *map,
+ 			u64 flags, struct perf_raw_record *raw,
+-- 
+2.53.0
+
 
 
