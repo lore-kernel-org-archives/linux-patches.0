@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443778;
-	b=RSt5xvqDnwrfuy7DGor2PCCm0fup0SVP7G2zujn2xwviYIUa5gS3Ibr7g2Se0WUc7SJx
-	 Qjz14mvzZVn5tPMOIkw6CxSk5GWLvYONgsJbkbWWt1FxsmOibi/Rct30YoLHq6kf75Y8J
-	 9J2X3pphMzcKTVJNjfdk9x+9b1m1E0sU5lm/R5rjw3sz7Kjltgfn4xXxT22e2zH0hlhDK
-	 Dbn6vDTUW0/tK9r7WrGEmvnCws+c7VcqRicrnatUbfGb3H+SGk/j9sZLU0sf3qcyMwMI6
-	 OEKuRxA7JRxi70LUrjfqTp8LPN1pvU2sH1yJxZOE61qB5GaCaxy7+BLappdXMb2j+9A==
+	t=1797443781;
+	b=0znkIAsODL0hc3QUGjOPPTBBlUvuRDsmOJVcmAqJEhKj6wrBUh5vHavHFh5OHVN4Lwhb
+	 VyY2zVMylXvxFzHPjw1Sxm2B1vkWLN4ViqqEpXZXMj+5OoC8C0ruzLSDs7VYp8IPNuxks
+	 obfoK8FM5ObQyhu0FkSNp6ygj3HG4mFVaiz3Oky66hZmKsi9l65LK1it2Ops1xClU9Oz2
+	 hnVGlWZ76PZwnRoNmwyTstN2NEQ4lpdmIrd76lnjlrH6o2OJcMYmFzwgP2mqqhVL9Jv5M
+	 RcO5IjlEDHlzUk5T4hJajbcjk+CPa12X+Iy0v8R4WSLn7LBToNfWln6Rn1ArMnutV8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443781;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5zD/tElXtDa8oHYOH1R8V2+MbHlfqmNaiRuxk3Cg1Ks=;
-	b=oJO/4rZsa/xJ7QlkvmFl+2ENuF1gxPr+hwnwFCApfE2brzvmLzbQvtZe6gLFQtzMk1Lp
-	 DxPN1wrhKGo1JONICOZnJl5jksLUF9D8DCxZsMPnJzD4BCTZ7XLWzRYPPdxYu/niDSLPu
-	 0GVwZXAvg/pBBqMwsIqgbac+fGEhIEyUlRO63JF3xK1d8nICMktawrxTIVV8xgNWuFjqO
-	 a0N2M0vu8OA9Bg0Cx68W89tt5sMovJKxeNRHtSGnZYjlDGDWkse47mXgJd01tlOs6oNBh
-	 wttpwVPRkw7/OoSiwTiazZ8yOYXcf4SrR8+ZhbWIiUh6QoJZcTUQYkXSPUMrriZl73g==
+	bh=ynssizMuSVawYrFZ9jS1Uztdo7Wc2bCptJLtdk5rsQE=;
+	b=FlA+Uq6qItulaV5vwfZZ/BC/VIf932KoYPs0Hjcd8ym3lggt1lKk9hik+RO2QytAc2jW
+	 9l8NcDZg3PaOsGmDOHid3vrNcnElaoFPSFA+H/hIMz3zkNXTQIWiIs2zXVfDG4YSKl/bv
+	 HGxtlJiOl1d6wvM20QPVmIVoDkdxfzlihNedfmA3+zMYJO6dzRqIxFV0pQtc3o2umN840
+	 Z12l/UPR82CzqO6CrMdhN4IDVUacEj+MXRWsFOeeabJEBlRPPaE8qxxchzFJupLJHZR4/
+	 HiU9x/ppqlrew1MXe/mDDeinuJAsCXrBGP0q/IodaQYcVCkfmvTissBhTXSyNaeDIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMRQ8Kfx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UCdNscZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB456606A31D;
-	Wed, 16 Dec 2026 17:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D338606A31D;
+	Wed, 16 Dec 2026 17:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMRQ8Kfx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3F11F00936;
-	Wed, 16 Dec 2026 17:56:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0UCdNscZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD90B1F00936;
+	Wed, 16 Dec 2026 17:56:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443778;
-	bh=5zD/tElXtDa8oHYOH1R8V2+MbHlfqmNaiRuxk3Cg1Ks=;
+	s=korg; t=1797443781;
+	bh=ynssizMuSVawYrFZ9jS1Uztdo7Wc2bCptJLtdk5rsQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dMRQ8KfxX94aEGvPsf5Gz4BSR7hCiukbJtUIwBJlAeA7gxJ5Us0mPjVwtwC2UyQ4n
-	 p7UfmoWH///pPJ1P+AwFcjHvkfqB0Q9ZDqCK74AxrEiSD3UKhKGGxWv5KXwSWI43Of
-	 fQowxamZS0wg/e4P73XkDeUH3/sQ93qHpfAUPc8A=
+	b=0UCdNscZEilJHY/0kJXrz73gbm6LRyBJUchfU7CLlsWLwS5KCiCUbcJAniYRRzW+Q
+	 HZkQH9FU0vOQZvZnqEFf+MjvF1uxtIYFm30VBy2xMr00t0RwS/AaCIs22L2eQD5a/U
+	 4T5JCmqbzV1IIaTDx1fgbY9bOs63dZr7E0meS9ho=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunho Song <songhh06101@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>
-Subject: [PATCH 6.6 507/631] ipc/msg: serialize receive permission checks with IPC_SET
-Date: Wed, 16 Dec 2026 15:51:23 +0100
-Message-ID: <20261216145307.672291334@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.6 508/631] mac802154: avoid extra skb references in RX queues
+Date: Wed, 16 Dec 2026 15:51:24 +0100
+Message-ID: <20261216145307.698722294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,65 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunho Song <songhh06101@gmail.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit 3c19a3c827f1c47541dae8a541a35a0606c64cf9 upstream.
+commit 6b4e5919526f89f85b2ab6541a824ad6aacf1df6 upstream.
 
-do_msgrcv() checks read permission before taking the queue lock.  IPC_SET
-can revoke access after that check and before the receiver joins
-q_receivers.  It then misses the IPC_SET wakeup and can receive a later
-message despite losing access.
+__ieee802154_rx_handle_packet() passes each cloned skb to
+ieee802154_subif_frame() and does not release it after the call. The
+callee consumes the skb on every path: it either frees it, hands it to
+the networking stack, or stores it in a queued RX descriptor.
 
-Take the queue lock before the receive loop so the permission check,
-message lookup and insertion into q_receivers are serialized with IPC_SET.
-The receiver releases the lock before sleeping.  On an -EAGAIN wakeup it
-reacquires the lock, removes itself from q_receivers, and keeps the lock
-for the next permission check.  The earlier revision [1] unlocked at the
-bottom of the loop only to lock again at the top.
+The beacon and MAC command paths nevertheless call skb_get() before
+storing the skb. The worker drops only that additional reference, leaving
+the original clone reference without an owner and leaking every queued
+skb.
 
-Signed-off-by: Hyunho Song <songhh06101@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Hyunho Song <songhh06101@gmail.com>
-Suggested-by: Manfred Spraul <manfred@colorfullife.com>
-Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: <stable@vger.kernel.org>
+kmemleak report:
+
+unreferenced object 0xffff0000c1fcd480 (size 232):
+  comm "softirq", pid 0, jiffies 4295683396
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 60 fd d4 00 00 ff ff 00 00 00 00 00 00 00 00  .`..............
+  backtrace (crc ee03f6a1):
+    kmemleak_alloc+0xcc/0xf8
+    kmem_cache_alloc_noprof+0x240/0x418
+    skb_clone+0x60/0xe0
+    ieee802154_rx+0x19c/0x280 [mac802154]
+    ieee802154_tasklet_handler+0xa8/0xb8 [mac802154]
+    tasklet_action_common+0x148/0x528
+    tasklet_action+0x38/0x50
+    handle_softirqs+0x10c/0x450
+    __do_softirq+0x1c/0x28
+
+Transfer the existing skb reference to the descriptor instead of taking
+another one.
+
+Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+Fixes: d021d218f6d9 ("mac802154: Handle received BEACON_REQ")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20260905061524.91223-1-xuanqiang.luo@linux.dev
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- ipc/msg.c |    7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
 ---
- ipc/msg.c |    7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ net/mac802154/rx.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/ipc/msg.c
-+++ b/ipc/msg.c
-@@ -1132,14 +1132,13 @@ static long do_msgrcv(int msqid, void __
- 		return PTR_ERR(msq);
- 	}
+--- a/net/mac802154/rx.c
++++ b/net/mac802154/rx.c
+@@ -259,7 +259,7 @@ ieee802154_subif_frame(struct ieee802154
+ 		if (!mac_pkt)
+ 			goto fail;
  
-+	ipc_lock_object(&msq->q_perm);
- 	for (;;) {
- 		struct msg_receiver msr_d;
+-		mac_pkt->skb = skb_get(skb);
++		mac_pkt->skb = skb;
+ 		mac_pkt->sdata = sdata;
+ 		mac_pkt->page = sdata->local->scan_page;
+ 		mac_pkt->channel = sdata->local->scan_channel;
+@@ -276,7 +276,7 @@ ieee802154_subif_frame(struct ieee802154
+ 		if (!mac_pkt)
+ 			goto fail;
  
- 		msg = ERR_PTR(-EACCES);
- 		if (ipcperms(ns, &msq->q_perm, S_IRUGO))
--			goto out_unlock1;
--
--		ipc_lock_object(&msq->q_perm);
-+			goto out_unlock0;
- 
- 		/* raced with RMID? */
- 		if (!ipc_valid_object(&msq->q_perm)) {
-@@ -1248,8 +1247,6 @@ static long do_msgrcv(int msqid, void __
- 			msg = ERR_PTR(-ERESTARTNOHAND);
- 			goto out_unlock0;
- 		}
--
--		ipc_unlock_object(&msq->q_perm);
- 	}
- 
- out_unlock0:
+-		mac_pkt->skb = skb_get(skb);
++		mac_pkt->skb = skb;
+ 		mac_pkt->sdata = sdata;
+ 		netdev_hold(sdata->dev, &mac_pkt->dev_tracker, GFP_ATOMIC);
+ 		spin_lock(&sdata->local->rx_lock);
 
 
