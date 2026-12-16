@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433147;
-	b=idnNb+wpninYxQu17nPw/VWlMnuNQnmMf0LvKGyZthx62zQ5XUP8rkzrVrvWaSCBMwLe
-	 wHdFrgJKwLxze6whG2r8JOBg4pd7WAP/hDxCUyKpYkdv9PxxggPXiIteolbXBCFeefwsj
-	 D21tnPFL8oISucZRj2cfZTw7E7D9weHgzREJJdFsP6zcZ9wf7SUQYlHlEpjk7LhGFTdKT
-	 tx/d1NG/lOGWKpObn9fkEDvRbPS5db5hs0hDn7ahtX/H0TPki0IP0AQ5tKFj7sqhD/Fdy
-	 Gr1m5w21SP0T09WY/u+J+UM+CBAw2DygtjJk+yNVxaO6ETDVKV8LuE3nqD4AMu2cPIw==
+	t=1797433150;
+	b=cIeQXbN5l0Jd9k77r8naQBB0z/xlvtzWtm2umM0wk0gJw9LqDkY2S7ZJEj88+XW3GD5x
+	 1Df2REjhDHxDfnCWmETQohoV73MXyyElM4TpInje4HgX2kEtiiyvrZ2qb2Xu5ooR+0eQc
+	 PDK8HMxXDDTFmL2K8rmgwgMHeO4dz5TF9z/q+gUtwKKD/G8Xfsd4MmeU5qFk5HSfgSq3h
+	 XyCf1uuQNEWeHSbw4REG7FdFK5a+M0WrtJ6mqjdWEHw5hrTayXJy6/IypcbFK2itGtRvk
+	 azrGqJT015NbcN6dQ+FVgC+ISHA/66ECb8BUXTPgQcON9QTP8arXatUTZ5Qw49HLXrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QGl7bsWqfwIXd3A1ZUeUcqsB0NotBWivONmFAbJZrNM=;
-	b=JxoY+XVlbmPrMY9pxfKbgalRgsUquHSj4yH0sqIchx5l82oVNzn0LUlVo2x8wssNo+e0
-	 IAfrzSBbCpbO6EgcYAA/drZ179mw0JZBfjUOABXXe0j2AbUe75FzEv5gORjkc79ToFCt8
-	 kYOjJp2DOjslPa1bJxoYYnzpmEQXD6iQW/HPbx2gszbG4hNrzzY42J8nTjJjnvveeccfA
-	 0o6LzCXijXySl4pEcCkAfsUWvmOT+E7NJViOKyibZuRLYApvEsAttT1/Wnb3Bl5Mjw1qt
-	 Zhypw00ydWYvn9K30t5AX6YUKN0mUb0ju0cKpPutQSjAC3Cr+h9zvUHMANPimJ8oqBg==
+	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
+	b=2q6AvnFzNjS7HuNWSyiyKLbWacLBs+qeLN6Qlo+yUsUZmYTAjyHMvwV0h+vSC0FCsw42
+	 XPUeTGxusnvUk+CNpRTjhpOqlOf8J5bp60Ri81r8y4RE7zXh7fhR43Uhufgl2azD62syB
+	 9vmbdHPj4+Fv7pwOL9nEOZj8OZDVFN0dG2VvlDLs1j3I26tjUP9pOTCUiEV9BINZPjVHq
+	 9oA7IFdGzclxBYQtETmePLfEzPZr5ctg1YFSiYGsh80uYFJLBAjyYazSL59J4Lb4/M/FE
+	 eC5GA74dR75o5GivjdTgC80wiciiIA51F4xqQ7X6G0c5U0DJx8a9cESMItqpzt/Tr7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dSZAZe27;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F955606A33E;
-	Wed, 16 Dec 2026 14:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6B0606A326;
+	Wed, 16 Dec 2026 14:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dSZAZe27
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8BF1F01568;
-	Wed, 16 Dec 2026 14:59:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1911F01567;
+	Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433147;
-	bh=QGl7bsWqfwIXd3A1ZUeUcqsB0NotBWivONmFAbJZrNM=;
+	s=korg; t=1797433150;
+	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dSZAZe270wJNsdXkMiUIAwbFibUBilQJqvCLjkc3AbY5cQ+NmiRHmVLzvsdEPoESy
-	 BCEB+D2VgsoM9uESu9dAQAaQwYNsFd+zvtuqkEwoaHZxNc6HwTpiQ3ccLjWwPJJaxt
-	 6pF72QvVyHq2kKFuBZXEifpykEFPBK3gWyp6NV7w=
+	b=USktE3chRdzyx3+Q1U9JsqSGHPTMROtC+uHYxWhWFLDnZhOOW5+B0gSQ+sleH/HIC
+	 /bJrc1y8xN3qfZQB9K2y1XWgEiLe9Y//NYTA79U5aj0bDHy5zuNNkY45RHfQ7v++2Q
+	 CircW6QRu4ClN5a2wTRslI+wlWJkyJUMeQuwcyuU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Xaver Hugl <xaver.hugl@kde.org>,
+	Melissa Wen <mwen@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0101/1124] gpio: mxs: Fix potential stale handler on probe failure
-Date: Wed, 16 Dec 2026 15:37:22 +0100
-Message-ID: <20261216145345.157289226@linuxfoundation.org>
+Subject: [PATCH 7.3 0102/1124] drm/atomic: reject colorop property changes in async flips
+Date: Wed, 16 Dec 2026 15:37:23 +0100
+Message-ID: <20261216145345.180175285@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,51 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Melissa Wen <mwen@igalia.com>
 
-[ Upstream commit a128cbe5598c25039597e476aca8d35b067c6601 ]
+[ Upstream commit f07e7628efe815fb7e4b17eeb3f0f00b7abeafd4 ]
 
-The chained handler is installed before GPIO initialization and
-registration can fail. Those failures release the port without clearing
-the handler, leaving its handler data pointing to freed memory.
+Commit 0e26cc72c71c ("drm: Refuse to async flip with atomic prop
+changes") only allows async flip with plane's framebuffer and a few
+related plane property changes and don't include color management
+properties.
 
-Install the handler after the last fallible initialization step.
+Apply the same rule to colorops: accept a value that matches the current
+state, so userspace can keep resubmitting its whole color pipeline with
+every flip, and reject any change with -EINVAL.
 
-Fixes: 8d7cf8370d5f ("gpio/mxs: Change gpio-mxs into an upstanding gpio driver")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261202125246.182994-1-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: cfc27680ee20 ("drm/colorop: Introduce new drm_colorop mode object")
+Reviewed-by: Xaver Hugl <xaver.hugl@kde.org>
+Signed-off-by: Melissa Wen <mwen@igalia.com>
+Link: https://patch.msgid.link/20261124183532.1335786-1-mwen@igalia.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mxs.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/drm_atomic_uapi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
-index 900315aba85ad..4a6d68b4efb98 100644
---- a/drivers/gpio/gpio-mxs.c
-+++ b/drivers/gpio/gpio-mxs.c
-@@ -317,10 +317,6 @@ static int mxs_gpio_probe(struct platform_device *pdev)
- 	if (err < 0)
- 		goto out_irqdomain_remove;
+diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
+index 68d59e17ffc2d..5f5feddd55bb7 100644
+--- a/drivers/gpu/drm/drm_atomic_uapi.c
++++ b/drivers/gpu/drm/drm_atomic_uapi.c
+@@ -1315,6 +1315,14 @@ int drm_atomic_set_property(struct drm_atomic_commit *state,
+ 			break;
+ 		}
  
--	/* setup one handler for each entry */
--	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
--					 port);
--
- 	config = (struct gpio_generic_chip_config) {
- 		.dev = &pdev->dev,
- 		.sz = 4,
-@@ -342,6 +338,10 @@ static int mxs_gpio_probe(struct platform_device *pdev)
- 	if (err)
- 		goto out_irqdomain_remove;
- 
-+	/* setup one handler for each entry */
-+	irq_set_chained_handler_and_data(port->irq, mxs_gpio_irq_handler,
-+					 port);
++		if (async_flip) {
++			/* no-op changes are always allowed */
++			ret = drm_atomic_colorop_get_property(colorop, colorop_state,
++							      prop, &old_val);
++			ret = drm_atomic_check_prop_changes(ret, old_val, prop_value, prop);
++			break;
++		}
 +
- 	return 0;
- 
- out_irqdomain_remove:
+ 		ret = drm_atomic_colorop_set_property(colorop, colorop_state,
+ 						      file_priv, prop, prop_value,
+ 						      &replaced);
 -- 
 2.53.0
 
