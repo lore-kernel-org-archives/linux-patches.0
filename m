@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435273;
-	b=OPelIHkT7W4fqUr7pHN/mUXIy9OWAltZT2SkPB9zPdU6PjjJIczZ7H4s2lTLfcYU68qY
-	 +Z7o741DTIcqPqGfzDsRPcW1thY6aTIr8zELHh+hNs6KBnM+DcRZoq9OQJ61slLKN2N2J
-	 x1Kt7pF5NHqV/1GdnJ/Ihor9zwicKH+d/LYJLcsaEGd6J4CmEOPVZTZpzTWCS50+cRvVY
-	 QG/2bauvdwi69Smlhhk4xYNUJFsy/a4Em2bgKMGwYZHlqy2byHaTfCr7FBUz7ZWU9Xewi
-	 5fZJ8A4mtB+W3AtRlkmlNL8+MmqUNI0A3mtiU+WlN4v0hlNcaP9wYj8f53S/BWV6slQ==
+	t=1797435276;
+	b=Z4J7j3Zd5HT2TjtKPBu1YIgTWSJ6P9A4EYe7TBwZMqbex2Dg1NpV8BJbKQYzopNmKP4q
+	 A9IEsWES/jV55xMpcIKzLHzF+ag8sbWv83mLEmmlohCkxvzmkikxzF3QjtNv4XmqDNme5
+	 h+QJHnDM41KYv7Ykw2ZfH59Fjx223xj67kj143Qe3mQXQifXyL3JW+FLTsw+HU6NlDFJl
+	 HJOmzGu/uVTuSvBT6qDCcYNQbfmTXgbjJVJcE0Fq9ZDrAwOlMNNxGYmK9VOc2bpL3/8B5
+	 eTEqzF2XjKC6Lu9Q+jzNNeOrSb8dTBvGhJJBFVFTFGb2F46mx7iBUN7rn87Wnzwj/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cDk4My+XY1HajUqfnBZ3nZRIzfsl5hFptdKKAZphrlk=;
-	b=xan8wC47es0YDky8Bt3SvMk8+M+tVSQC8IOuvJsxMYWFxreowwU2rGnkOK8DjlAkQI78
-	 VaXFk1be+byW39z8WQJGEY9HJL8jm/a40nPvts90OxRFarqbzARaurpZ3BRjkYJXNig5I
-	 F8XUlnFFsgDaltYcj9/T8tnunETiNmrgzKHay3j3AEPhO5MVcW3TwYlydlmB9prV6i+GO
-	 0ux2/Ha1Fchf7CthFwGnMMsDebqiZqaFxdgMsMZ6xoK/gnFm0i/Tz3LjkEVIJ9Z2eBPHE
-	 BbL0GXbpWG4JlvrGMCZpAvT2qWrg4V2dJ6er0S4+UEbNG3+CEWBnk3QESEp3nUlgGlQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UWYMC6W5VnkLaxVdP9sNxEPEVfoyD0NPLxEchSXu5Pk=;
+	b=h4mhy+Y2UogF+fjdOC8CFUIrK0TGrKqrCLFyXFkmg2ApeJDAqYzm9YG8RXISWQlsY4jk
+	 dtgod3fhzxMGwYhhkUU5M88a9UzK/8H4LmH8I4xYJpmfPU5ejry2YAtmnYicgbcCirXDP
+	 T9YHmf4YXTS2Ft90cgof1St1lFcU51JbY2ehWwJGak95+k2zhXZxOmFqrDy8PpkXLZI86
+	 RVGd11p34Ljmt9OxQMy9TuKP+Sp6yxeF/17zCUY+Au3AgZLg49P1TLqUNAJiCQEqnSXBW
+	 dPFZxPXoVgGaS1vxi6RjCT1Biqv8gzvfCBrOtLrPCHnLn3K2mhXXG39Up2i/UZP7sqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rzn9puds;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VJzlGVdV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73305606A31D;
-	Wed, 16 Dec 2026 15:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE86606A31D;
+	Wed, 16 Dec 2026 15:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rzn9puds
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7B701F00936;
-	Wed, 16 Dec 2026 15:34:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VJzlGVdV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9341F00936;
+	Wed, 16 Dec 2026 15:34:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435273;
-	bh=cDk4My+XY1HajUqfnBZ3nZRIzfsl5hFptdKKAZphrlk=;
+	s=korg; t=1797435276;
+	bh=UWYMC6W5VnkLaxVdP9sNxEPEVfoyD0NPLxEchSXu5Pk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rzn9pudsKIm/Zk4I4u5iwfT5t2JGeBm4c94ARHWeqIozBLSA5RehJ2Wc0G3I3dvQ8
-	 pbmKYv9EQTUwhUwoa5N55hPIFlVCekBib+K9D8bicfxn7wxmImSMNdjwzcXN4jzROX
-	 QsgM96GMyM7ahJxAHs7FPTk6s9HJFarjx0Koftcs=
+	b=VJzlGVdVVx6J9Y+5RtYqiFQEy3zD7Jy3Lc0agnYA/wv6kd0Gdo9eYITAa2YunwfEg
+	 Nvwf1SJKb/m/WM4mCvn81GQrlj9wbVrgMUBuyhY6xqhfEaaTPi48mVbf6Qh5DtHpHW
+	 ORAiRpoQGfsfJ0+gD7MQ5MFismV1lqsbGVR7TJ4U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Perry Yuan <perry.yuan@amd.com>,
-	Yifan Zhang <yifan1.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Lejun Zhu <lejun.zhu@amd.com>
-Subject: [PATCH 7.3 0641/1124] drm/amdgpu: skip PCI slot reset and resume if the device was not prepared
-Date: Wed, 16 Dec 2026 15:46:22 +0100
-Message-ID: <20261216145358.706159101@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 0642/1124] drm/amdgpu: unlink userptr bo_vas under the notifier_lock
+Date: Wed, 16 Dec 2026 15:46:23 +0100
+Message-ID: <20261216145358.732189299@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,136 +62,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Yifan Zhang <yifan1.zhang@amd.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit b9d588a01e5d7a42c4a77bc3229718a609e16726 upstream.
+commit 07b8608a4c3564bde3d4e48a4cf5ed0ea099d037 upstream.
 
-amdgpu_pci_error_detected() takes the reset domain lock and halts the
-device only when it votes PCI_ERS_RESULT_NEED_RESET. For a frozen error
-on an XGMI hive member without link reset support it logs "No support
-for XGMI hive yet..." and returns PCI_ERS_RESULT_DISCONNECT without doing
-either.
+The userptr MMU notifier walks bo->vm_bo under notifier_lock, but
+amdgpu_vm_bo_del() removes and frees entries with only the BO and VM
+reservations held. Concurrent invalidation can access a freed bo_va.
 
-The PCI core merges a DISCONNECT and a NEED_RESET vote into NEED_RESET
-and then calls slot_reset() on every device below the port, including
-the one that voted DISCONNECT:
+On Navi48, racing userptr BO close with MADV_DONTNEED triggers:
 
-  amdgpu 0000:90:00.0: amdgpu: PCI error: detected callback!!
-  amdgpu 0000:90:00.0: amdgpu: pci_channel_io_frozen: state(2)!!
-  amdgpu 0000:90:00.0: amdgpu: No support for XGMI hive yet...
-  amdgpu 0000:90:00.0: amdgpu: PCI error: slot reset callback!!
-  amdgpu 0000:90:00.0: amdgpu: PCIe error recovery failed, err:-62
+  BUG: KASAN: slab-use-after-free in amdgpu_vm_bo_needs_update
+   amdgpu_vm_bo_invalidate
+   amdgpu_hmm_invalidate_gfx
+   __mmu_notifier_invalidate_range_start
+   zap_vma_range_batched
+   madvise_vma_behavior
 
-amdgpu_pci_slot_reset() tries to recover the hive although nothing was
-halted. When that fails it calls amdgpu_device_recovery_put_reset_lock(),
-which is an up_write() on a reset domain rwsem that nobody holds. This
-corrupts the rwsem count, and every later down_read() or down_write() on
-the reset domain blocks forever. That affects GPU recovery after a job
-timeout, AMDGPU_INFO_READ_MMR_REG, RAS EEPROM access and other users, on
-all devices of the hive. amdgpu_pci_resume() releases the lock in the
-same unconditional way.
+  Freed by:
+   kfree
+   amdgpu_vm_bo_del
+   amdgpu_gem_object_close
+   drm_gem_close_ioctl
 
-Record in the PCIe reset context that error_detected() prepared the
-device, which means the PCI error path holds the reset lock for it.
-Without that, slot_reset() returns PCI_ERS_RESULT_DISCONNECT before it
-touches the device or the lock, and resume() does nothing.
+Take notifier_lock when unlinking userptr bo_vas to serialize with
+the notifier.
 
-Devices which vote NEED_RESET take the lock as before, their flow is
-unchanged.
-
-Fixes: 785c536c31c0 ("drm/amdgpu: Release reset locks during failures")
-Co-authored-by: Lejun Zhu <lejun.zhu@amd.com>
-Reviewed-by: Perry Yuan <perry.yuan@amd.com>
-Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+Fixes: b6444d1bcbc3 ("drm/amdgpu: fix calling VM invalidation in amdgpu_hmm_invalidate_gfx")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 253a8315594e0fd11e80ac2104838d892a2c77e6)
+(cherry picked from commit 2d5be782e120de8ab47542492d0a6d079dd45d0d)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |    5 +++++
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   24 ++++++++++++++++++++++--
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -582,6 +582,11 @@ struct amdgpu_pcie_reset_ctx {
- 	bool in_link_reset;
- 	bool occurs_dpc;
- 	bool audio_suspended;
-+	/*
-+	 * Set when error_detected() took the reset lock and halted the device,
-+	 * cleared when slot_reset() or resume() release the lock again.
-+	 */
-+	bool reset_prepared;
- 	struct pci_dev *swus;
- 	struct pci_saved_state *swus_pcistate;
- 	struct pci_saved_state *swds_pcistate;
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -6255,6 +6255,7 @@ pci_ers_result_t amdgpu_pci_error_detect
- 		amdgpu_device_recovery_get_reset_lock(adev, &device_list);
- 		amdgpu_device_halt_activities(adev, NULL, &reset_context, &device_list,
- 					      hive, false);
-+		adev->pcie_reset_ctx.reset_prepared = true;
- 		if (hive)
- 			mutex_unlock(&hive->hive_lock);
- 		return PCI_ERS_RESULT_NEED_RESET;
-@@ -6311,6 +6312,19 @@ pci_ers_result_t amdgpu_pci_slot_reset(s
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2226,10 +2226,18 @@ void amdgpu_vm_bo_del(struct amdgpu_devi
+ 	dma_resv_assert_held(vm->root.bo->tbo.base.resv);
  
- 	dev_info(adev->dev, "PCI error: slot reset callback!!\n");
- 
-+	/*
-+	 * The PCI core calls slot_reset() on every device below the port as
-+	 * soon as one of them voted NEED_RESET, also on devices which did not
-+	 * vote NEED_RESET in error_detected(). Such a device was not halted
-+	 * and does not hold the reset lock, so do not try to recover it and
-+	 * do not release the lock.
-+	 */
-+	if (!adev->pcie_reset_ctx.reset_prepared) {
-+		dev_warn(adev->dev,
-+			 "PCI error: device not prepared for reset, skip slot reset\n");
-+		return PCI_ERS_RESULT_DISCONNECT;
-+	}
+ 	if (bo) {
++		/*
++		 * The MMU notifier of a userptr walks bo->vm_bo under the
++		 * notifier_lock, it can't take the BO reservation.
++		 */
++		bool userptr = amdgpu_ttm_tt_is_userptr(bo->tbo.ttm);
 +
- 	memset(&reset_context, 0, sizeof(reset_context));
- 	INIT_LIST_HEAD(&device_list);
- 	hive = amdgpu_get_xgmi_hive(adev);
-@@ -6384,6 +6398,7 @@ out:
- 				amdgpu_device_unset_mp1_state(tmp_adev);
+ 		dma_resv_assert_held(bo->tbo.base.resv);
+ 		if (amdgpu_vm_is_bo_always_valid(vm, bo))
+ 			ttm_bo_set_bulk_move(&bo->tbo, NULL);
+ 
++		if (userptr)
++			mutex_lock(&adev->notifier_lock);
+ 		for (base = &bo_va->base.bo->vm_bo; *base;
+ 		     base = &(*base)->next) {
+ 			if (*base != &bo_va->base)
+@@ -2239,6 +2247,8 @@ void amdgpu_vm_bo_del(struct amdgpu_devi
+ 			*base = bo_va->base.next;
+ 			break;
  		}
- 		amdgpu_device_recovery_put_reset_lock(adev, &device_list);
-+		adev->pcie_reset_ctx.reset_prepared = false;
++		if (userptr)
++			mutex_unlock(&adev->notifier_lock);
  	}
  
- 	if (hive) {
-@@ -6411,8 +6426,12 @@ void amdgpu_pci_resume(struct pci_dev *p
- 
- 	dev_info(adev->dev, "PCI error: resume callback!!\n");
- 
--	/* Only continue execution for the case of pci_channel_io_frozen */
--	if (adev->pci_channel_state != pci_channel_io_frozen)
-+	/*
-+	 * Only continue execution for the case of pci_channel_io_frozen, and
-+	 * only if error_detected() prepared the device and took the reset lock
-+	 */
-+	if (adev->pci_channel_state != pci_channel_io_frozen ||
-+	    !adev->pcie_reset_ctx.reset_prepared)
- 		return;
- 
- 	INIT_LIST_HEAD(&device_list);
-@@ -6431,6 +6450,7 @@ void amdgpu_pci_resume(struct pci_dev *p
- 	amdgpu_device_sched_resume(&device_list, NULL, NULL);
- 	amdgpu_device_gpu_resume(adev, &device_list, false);
- 	amdgpu_device_recovery_put_reset_lock(adev, &device_list);
-+	adev->pcie_reset_ctx.reset_prepared = false;
- 
- 	if (hive) {
- 		mutex_unlock(&hive->hive_lock);
+ 	spin_lock(&vm->individual_lock);
 
 
