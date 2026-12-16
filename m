@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445473;
-	b=ZtArMVH7sOLR92rr1uDSaYK30LVJ/bdz3YeHeKLI6wJBN+sUMWk6GdJdVgE0/uCjr6w8
-	 /PVS1vHZW50GZ0k3OCakOMb9cQZLtJWkuLDU4FQ/7wF3tS4HvRcqHrcnQ5AsWW3f1VtV8
-	 +sA9/azHQbHtZ43DOyOeYnn3UYVGCq4x2OBd1qBKJb71icNqiw1aJFqaf60pSKPcAHbzu
-	 wTdqSqVnrZJEfkfsUFnBmONzdAziJxT/pDOMpqU2Tu7F1r/OGwrV86cPLN9kncVB2txQT
-	 iNQ6OIa/1lxxdI4R+/1c/B9WAitXbdIVmgLpoxXuE7uiQf82vapXRDLGvUITx6mFW8w==
+	t=1797445476;
+	b=FWDPDZug5gONEgZgHnAsQwSclCS/IUVrRUiZHF6hP1kwtWV4p/qxqVGQ3ejGkCQXpV+J
+	 6XpEAhea/bTu1N4618xtJ5JZDDBnU4DrD4zEzg25ZTop28YD/zCbMPcJSWWomUm+Q/HCK
+	 yFgod8RNPpR3K/lahTBgOSOhzUhH0xm1kY/zruN4HdGkXfpoMe7OopffRe+uC/ayDwDKg
+	 wr6DxjJHb9vflczhZzY5W2cLZPMmfneptE4g5UXzAbKdbLN5G9aoqMLwzjgwOlKu7RP/M
+	 Z0yWi55qPPKfDOvds8dYTMPwM1c2ThBssnxplJaZyrENjEp8MJ8HjFgT96fA2QrSBzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445476;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=F2hr8aO+/sAVAIGheOcC/qj3/n6Y3lINz+hOfu16FTk=;
-	b=RKebRbgzwrw/0DM9U+PUJFpASd77tjh6+nAqG7iGzS5ExKEza6Ti823zVvCcvgZ1Gajw
-	 R9/OVqHMqJDuS4sviacVg1jJCqheG9b6AYQolVPyXzUs55Ptd9g8H7KK0UEeq4kdeRAoV
-	 pk12v04lPiuQAJvhDVwXMfTqRAxuwH8SW2FCCA5HmtYcTU71ARBNGp/DM3KFoEgzGg+kh
-	 VZkhqTiI6XpszhGUlZ0+w2lYok88R0I0jfVIylRDsWFLn+qCFeZS16Ot9+icwtzvAkWSy
-	 YGhl1wccTEYu9p2JE5OIom/kNsTSkoLXZTf9taKDvDdsJo8t/wBJwqiJEllIJLY6EVg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ahlOX53hhR2rdP6UtiR1u6SvChZT9aDIRf8K3cthRkg=;
+	b=yYZZjqugVCtiMJtnkzwfKOMCv6XAongK2A6dh00cVGnLnqpar4iYWBtxHCKanjPtENjW
+	 pgdE85RfSRhw+ZqqwaIbnGHCfZOvY/4emp2FMr8VK1F654ADDYTIQjrYQKAcjlldxxonM
+	 sWMGLeiWmW4IJy6FrwKFgHv1c70p4cG3A8B9ofDA5Ip+On6U6VDDLQH4s41ep8vUlZMJh
+	 VEOQ/FA7DgZi28KY3xbFH30nlyv99gqx6SEyfxeSZsXTKLzWN5oAT2o/EfezHKuSfRXF/
+	 6bkZ46qi7CmmEAaMb3/p1TjZ9g9siQl+0bPq2JuQgoVHaHa3KAhSvg1m1Kz/zpOmqHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1VIrrGY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWxzSmSw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199C7606A31D;
-	Wed, 16 Dec 2026 18:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B00606A31D;
+	Wed, 16 Dec 2026 18:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1VIrrGY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633C91F00936;
-	Wed, 16 Dec 2026 18:24:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OWxzSmSw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FDF51F00936;
+	Wed, 16 Dec 2026 18:24:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445472;
-	bh=F2hr8aO+/sAVAIGheOcC/qj3/n6Y3lINz+hOfu16FTk=;
+	s=korg; t=1797445475;
+	bh=ahlOX53hhR2rdP6UtiR1u6SvChZT9aDIRf8K3cthRkg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1VIrrGYcDd0U36yXhHKTTP/kwoF6aItf8M+iLfP6ITg10ZqjnNx8mo0uuiQknaZv
-	 Z+tP2QO6IuKY8s4qi4OP+cjXgEjgZIv78ApgPspY+h58dsqhoil/QODZiLrQ9R2HV5
-	 P9vvNkflT2Zlxwqdz8Oi0wKVEPqENGQ1M8SgqueA=
+	b=OWxzSmSwlcXxzYYfFHbZn420+YHIwMac29lrsLEjjutrtMNlwWqdL4WGsazmrk//p
+	 RFrD9ORlywaxiVt2oLSTii12Nc9mQMYYskYZ2Wq0NiIUH880q5ZLnwnGPYJU1WrLwq
+	 Rx9TPWfTj/PQzqyvIAvp9U/pOneOjnVOkN9o4bw8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Mark Bundschuh <mkbund@amazon.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Sashiko <sashiko-dev@google.com>,
+	Nilesh Javali <njavali@marvell.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 473/540] sctp: validate cookie AUTH state before use
-Date: Wed, 16 Dec 2026 15:52:10 +0100
-Message-ID: <20261216145259.323690479@linuxfoundation.org>
+Subject: [PATCH 6.1 474/540] scsi: qla2xxx: Take the port from ISP control/status
+Date: Wed, 16 Dec 2026 15:52:11 +0100
+Message-ID: <20261216145259.349384966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,178 +64,189 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Nilesh Javali <njavali@marvell.com>
 
-[ Upstream commit 3dbb44d88b1e94dd31fe43588af7437b34b44d56 ]
+[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
 
-When cookie authentication is disabled, COOKIE_ECHO restores fixed-size
-AUTH fields directly from peer-controlled cookie bytes.  A forged RANDOM
-length, HMAC list, or CHUNKS list can then reach association consumers
-with lengths or identifiers that were never validated against the local
-backing arrays.
+Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
+port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
 
-A forged RANDOM length can cause out-of-bounds reads during key-vector
-construction.  A forged HMAC identifier also caused a 32-byte write past
-a zero-length AUTH chunk, providing a primitive for a local privilege
-escalation chain.
+Read physical port from passed-through ctrl_status after iospace_config:
+27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
+ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
+when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
+while bare metal keeps the valid pin path from
+set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
+PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
+0x019a/0x019b.
 
-Validate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie
-trust boundary before copying them into the association.  Reject invalid
-types, malformed lengths, unsupported HMAC identifiers, HMAC lists
-without SHA1, and forbidden chunk ids.
-
-Fixes: bbd0d59809f9 ("[SCTP]: Implement the receive and verification of AUTH chunk")
-Fixes: 1f485649f529 ("[SCTP]: Implement SCTP-AUTH internals")
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/20260804200042.2412009-1-Jeremy.Jean@oss.cyber.gouv.fr
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ - bf40785fa437 ("sctp: Use HMAC-SHA1 and HMAC-SHA256 library for chunk
-    authentication") is not backported because it moves SCTP-AUTH from
-    crypto_shash to the HMAC library in 9 files, so the ID is checked
-    against SCTP_AUTH_NUM_HMACS and sctp_hmac_list.
-  - 2f3dd6ec901f ("sctp: Convert cookie authentication to use
-    HMAC-SHA256") is not backported because it switches cookie
-    authentication to HMAC-SHA256 with a new Kconfig, so a NULL
-    sctp_sk()->hmac means cookie authentication is disabled.
-  - Context differs due to commit: 6.1 abe7fd5461f1 ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Cc: stable@vger.kernel.org
+Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
+Reported-by: Laurence Oberman <loberman@redhat.com>
+Reported-by: Sashiko <sashiko-dev@google.com>
+Signed-off-by: Nilesh Javali <njavali@marvell.com>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ loberman: 6.1.y has no ISP29xx support; dropped the IS_QLA29XX() check
+  and the 29xx portnum hunk. ]
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/sctp/auth.h  |  3 ++
- net/sctp/auth.c          | 76 ++++++++++++++++++++++++++++++++++++++++
- net/sctp/sm_make_chunk.c |  3 ++
- 3 files changed, 82 insertions(+)
+ drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
+ drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
+ drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 76 insertions(+), 5 deletions(-)
 
-diff --git a/include/net/sctp/auth.h b/include/net/sctp/auth.h
-index d4b3b2dcd15b7..c2399fb178890 100644
---- a/include/net/sctp/auth.h
-+++ b/include/net/sctp/auth.h
-@@ -23,6 +23,7 @@ struct sctp_association;
- struct sctp_authkey;
- struct sctp_hmacalgo;
- struct crypto_shash;
-+struct sctp_cookie;
+diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
+index 487172ff249c4..af2af84ee5e7e 100644
+--- a/drivers/scsi/qla2xxx/qla_dbg.c
++++ b/drivers/scsi/qla2xxx/qla_dbg.c
+@@ -10,7 +10,7 @@
+  * ----------------------------------------------------------------------
+  * |             Level            |   Last Value Used  |     Holes	|
+  * ----------------------------------------------------------------------
+- * | Module Init and Probe        |       0x0199       |                |
++ * | Module Init and Probe        |       0x019b       |                |
+  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
+  * | Device Discovery             |       0x2134       | 0x210e-0x2115  |
+  * |                              |                    | 0x211c-0x2128  |
+diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
+index e7ded95afb9a8..cb342da9166af 100644
+--- a/drivers/scsi/qla2xxx/qla_fw.h
++++ b/drivers/scsi/qla2xxx/qla_fw.h
+@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
+ #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
+ #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
+ #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
+-#define CSRX_FUNCTION		BIT_15	/* Function number. */
++#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
++/* Physical port 0-3 on 27xx/28xx/29xx. */
++#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
++#define CSRX_PORT_SHIFT		12
+ 					/* PCI-X Bus Mode. */
+ #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
+ #define PBM_PCI_33MHZ		(0 << 8)
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index d1d42e03adbfc..663c5e49a51f7 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -2643,6 +2643,68 @@ static struct isp_operations qla27xx_isp_ops = {
+ 	.initialize_adapter	= qla2x00_initialize_adapter,
+ };
  
- /*
-  * Define a generic struct that will hold all the info
-@@ -77,6 +78,8 @@ struct sctp_shared_key *sctp_auth_get_shkey(
- int sctp_auth_asoc_copy_shkeys(const struct sctp_endpoint *ep,
- 				struct sctp_association *asoc,
- 				gfp_t gfp);
-+bool sctp_auth_verify_cookie_params(const struct sctp_endpoint *ep,
-+				    const struct sctp_cookie *cookie);
- int sctp_auth_init_hmacs(struct sctp_endpoint *ep, gfp_t gfp);
- void sctp_auth_destroy_hmacs(struct crypto_shash *auth_hmacs[]);
- struct sctp_hmac *sctp_auth_get_hmac(__u16 hmac_id);
-diff --git a/net/sctp/auth.c b/net/sctp/auth.c
-index a983f96bb0c39..e6445aece76fd 100644
---- a/net/sctp/auth.c
-+++ b/net/sctp/auth.c
-@@ -376,6 +376,82 @@ int sctp_auth_asoc_copy_shkeys(const struct sctp_endpoint *ep,
- 	return -ENOMEM;
- }
- 
-+static bool sctp_auth_chunk_id_forbidden(__u8 chunk_id)
-+{
-+	switch (chunk_id) {
-+	case SCTP_CID_INIT:
-+	case SCTP_CID_INIT_ACK:
-+	case SCTP_CID_SHUTDOWN_COMPLETE:
-+	case SCTP_CID_AUTH:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+/* Verify AUTH parameters copied from a state cookie before they are restored
-+ * into an association.  When cookie authentication is disabled these fields
-+ * are peer-controlled, so they must satisfy the same constraints as locally
-+ * generated AUTH parameters.
++/*
++ * Physical port from the ISP control/status register.
++ *
++ * The register is in the MMIO block mapped by iospace_config (BAR0 on
++ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
++ * still names the port when DDA presents every function as function 0
++ * and forces PCI_INTERRUPT_PIN to 0.
++ *
++ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
++ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
++ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
++ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
++ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
++ * Read this after
++ * iospace_config() and before qla24xx_reset_risc() writes
++ * ctrl_status. Do not decrement.
 + */
-+bool sctp_auth_verify_cookie_params(const struct sctp_endpoint *ep,
-+				    const struct sctp_cookie *cookie)
++static void
++qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
 +{
-+	const struct sctp_paramhdr *random;
-+	const struct sctp_hmac_algo_param *hmacs;
-+	const struct sctp_chunks_param *chunks;
-+	u16 hmacs_len, chunks_len;
-+	u16 n_hmacs, n_chunks, i;
-+	bool has_sha1 = false;
++	struct device_reg_24xx __iomem *reg;
++	u32 csr, port;
++	u8 pin = 0;
 +
-+	if (sctp_sk(ep->base.sk)->hmac || !ep->auth_enable)
-+		return true;
++	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
++		return;
 +
-+	random = (const struct sctp_paramhdr *)cookie->auth_random;
-+	if (random->type != SCTP_PARAM_RANDOM ||
-+	    ntohs(random->length) != sizeof(*random) + SCTP_AUTH_RANDOM_LENGTH)
-+		return false;
++	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
++	if (pin)
++		return;
 +
-+	hmacs = (const struct sctp_hmac_algo_param *)cookie->auth_hmacs;
-+	hmacs_len = ntohs(hmacs->param_hdr.length);
-+	if (hmacs->param_hdr.type != SCTP_PARAM_HMAC_ALGO ||
-+	    hmacs_len < sizeof(struct sctp_paramhdr) +
-+			sizeof(hmacs->hmac_ids[0]) ||
-+	    hmacs_len > sizeof(cookie->auth_hmacs) ||
-+	    (hmacs_len - sizeof(struct sctp_paramhdr)) %
-+			sizeof(hmacs->hmac_ids[0]))
-+		return false;
++	reg = &ha->iobase->isp24;
++	csr = rd_reg_dword(&reg->ctrl_status);
++	if (csr == ISP_REG_DISCONNECT)
++		return;
 +
-+	n_hmacs = (hmacs_len - sizeof(struct sctp_paramhdr)) /
-+		  sizeof(hmacs->hmac_ids[0]);
-+	for (i = 0; i < n_hmacs; i++) {
-+		u16 hmac_id = ntohs(hmacs->hmac_ids[i]);
-+
-+		if (hmac_id >= SCTP_AUTH_NUM_HMACS ||
-+		    !sctp_hmac_list[hmac_id].hmac_name)
-+			return false;
-+		if (hmac_id == SCTP_AUTH_HMAC_ID_SHA1)
-+			has_sha1 = true;
-+	}
-+	if (!has_sha1)
-+		return false;
-+
-+	chunks = (const struct sctp_chunks_param *)cookie->auth_chunks;
-+	chunks_len = ntohs(chunks->param_hdr.length);
-+	if (chunks->param_hdr.type != SCTP_PARAM_CHUNKS ||
-+	    chunks_len < sizeof(struct sctp_paramhdr) ||
-+	    chunks_len > sizeof(cookie->auth_chunks))
-+		return false;
-+
-+	n_chunks = chunks_len - sizeof(struct sctp_paramhdr);
-+	for (i = 0; i < n_chunks; i++) {
-+		if (sctp_auth_chunk_id_forbidden(chunks->chunks[i]))
-+			return false;
++	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
++		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
++		if (port > 3) {
++			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
++			    "port %u from ctrl_status=0x%x is out of range.\n",
++			    port, csr);
++			return;
++		}
++		ha->port_no = port;
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    port, csr);
++		return;
 +	}
 +
-+	return true;
++	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
++	if (IS_QLA25XX(ha))
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    ha->port_no, csr);
++	else
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
++		    csr, ha->port_no);
 +}
 +
+ static inline void
+ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ {
+@@ -2814,7 +2876,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ 		/* Get adapter physical port no from interrupt pin register. */
+ 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
+ 		if (ha->port_no == 0) {
+-			/* None of INT[A|B|C|D] may be virtualized by vfio */
++			/*
++			 * vfio and Hyper-V DDA clear or force the pin to 0;
++			 * PCI_FUNC() is not the physical port on quad adapters.
++			 * 25xx/27xx/28xx/29xx replace port_no from
++			 * ctrl_status in qla2x00_port_no_from_csrx() when
++			 * the INTx pin reads 0.
++			 */
+ 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
+ 		} else {
+ 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
+@@ -3180,7 +3248,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->mr.host_info_resend = false;
+ 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
+ 	} else if (IS_QLA27XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3197,7 +3264,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->nvram_conf_off = ~0;
+ 		ha->nvram_data_off = ~0;
+ 	} else if (IS_QLA28XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3234,6 +3300,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret)
+ 		goto iospace_config_failed;
  
- /* Public interface to create the association shared key.
-  * See code above for the algorithm.
-diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-index 9ffe650d070a0..3f6a134243b0f 100644
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -1898,6 +1898,9 @@ struct sctp_association *sctp_unpack_cookie(
- 	/* Set up our peer's port number.  */
- 	retval->peer.port = ntohs(chunk->sctp_hdr->source);
- 
-+	if (!sctp_auth_verify_cookie_params(ep, bear_cookie))
-+		goto malformed;
++	qla2x00_port_no_from_csrx(ha);
 +
- 	/* Populate the association from the cookie.  */
- 	memcpy(&retval->c, bear_cookie, sizeof(*bear_cookie));
- 	retval->c.peer_addr = paddr;
+ 	ql_log_pci(ql_log_info, pdev, 0x001d,
+ 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
+ 	    pdev->device, pdev->irq, ha->iobase);
 -- 
 2.53.0
 
