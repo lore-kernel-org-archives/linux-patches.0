@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433707;
-	b=NeKlay01bfsILMm9MPN9Yr3IdRUnQ0Aj41kRoY2gMFxjb9x2agc8mu0WWznHT4pW28/y
-	 ZfBzC+vQXZHS9lXdmb2RWNvT9mu5hIOyWM6W7xbQdEcHu+UDI6C9r+VvsvaiUYuDSdLrH
-	 5SmIhUDL+LBbYYe9/3NZjfel8N+Wpba3yaDY3FnWjQHlFDyI20zB0mgq+RaiKR08aFCWS
-	 nu+MT5M+C983+dmjKtjKisMEHJC4gxmkGlqOeHdYQjWBx3+HGVOq52uBd5jqM0fkGuce5
-	 R9OO7sY0CTnRWKTDG26WjGF7wt8rLwZnHFgEr/IKtuESB2A9P/7qooxDTzX8LlrnJ0w==
+	t=1797433709;
+	b=UuRxwSXRaNbf4cdxXqR1UlaL4LPmY2mqlyENlDr8y760Ub0TexojUuZ7poXpxClGI6Xs
+	 COd8pvDuX6En2R8bTTeyLCFzKwUZcav3maLtFUBkgAsWi8q0lsIldZ7M6m3Pg6qa9arNv
+	 lwO4jJYolG3Pn+M2Z0EVj0Tcmv1AacPLwhl4JyWVkuVv4AfMTY+sf+qJSyTHqshOasV+V
+	 ecwQnYjBHAIA8HTfXuGQn2tRKrB336ICVc80v/xutPzdCtycfGX2eKNQTJZuZ8eohDvyU
+	 UflLOBQ8GswUEiB7Zf0CbNNmqXvq2cVWWTEibWxNXxOs8XcUyBj4+vUvGpasZ7vnx3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433709;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9T0Iii2HaK3ArOo7vsajnt2rDQzVemRr6Z1QMe1IH/o=;
-	b=kHwx0SD37eNCed1sRHHfNaClx6k+AUgXJGZCPMt2eJMoyAfUrSidSI1+yUIxabhTOyI0
-	 iIDLk9/D1cML73CclkVTAITQ8o0A84FWunqjVSd0HmB0BpWnaDhk0x2aUr/JX+QRPaQrD
-	 Vf/5X+zbMw5nQVM420WwHP8hdfVF1djm0SPtMq5pVKiuUWegY0IOqGPyG5IUIwUPMmMwn
-	 Qn7mLN+arhJ4G9qnqjYAvYQP/mqiw8ZkifC9dtduRRrAr2copym279tO+bJ3BbjedAsl1
-	 Q76EJGm1vqKX+bkWP3wjc74MFQ57CVBRt+WXb35cGpMp/iumlzi81xhaU3MEcbKk6+Q==
+	bh=H1L4n5bRNXZslDeLAcZY98DcjbEXKD+EDbUNR3fHNNI=;
+	b=42NYx3F5dXJLvwHQuOZkO2SCOHMDrs5Xcbnz2c3SPWIaJ6EsZhCienNUh7zpZn7+mYk1
+	 9OjK9R3W+sBMn63831bLgmY0t8X6L+0BEDQY0QFzgARHnE6hHJoOxdqqhbEeE4HOhASdc
+	 qL0238zL9kqoq4Py/Duzpmb5ulEfGAgX4erCGGkZeNlGyssItjIxUbi8Tkh3A18MhFGSC
+	 m3nDj9RuGwEf0hrx9SndEBilmukj4Y2jKD2H/C7ScxTpRJG+z7sdXoErcdNgcHIVBFU+e
+	 LrTpBDavVybkcM1T09QF2ZQlOlyY5jSqxmATpjSaTKNiL0EoUFaDsaESeUjwQn6kShw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c849jMCp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fduYjFfR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049AE606A320;
-	Wed, 16 Dec 2026 15:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3348606A31D;
+	Wed, 16 Dec 2026 15:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c849jMCp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D7A1F00936;
-	Wed, 16 Dec 2026 15:08:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fduYjFfR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7E51F00936;
+	Wed, 16 Dec 2026 15:08:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433706;
-	bh=9T0Iii2HaK3ArOo7vsajnt2rDQzVemRr6Z1QMe1IH/o=;
+	s=korg; t=1797433709;
+	bh=H1L4n5bRNXZslDeLAcZY98DcjbEXKD+EDbUNR3fHNNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c849jMCpBvBHpB/p7H3ZvF1Ec0RwUyK3sqYMECrXkTXbHBwLEC2lh1igjOejEEMuE
-	 h2uNCtqJ4uTKqD91f+U0sMUa31ZndPWg/fZ2UnV5EnTIFS5k4MDd1NT3J4ns++kF6x
-	 ShZBBVfKPRw/jVSZArLfkkSeCIQwQu/rrklh5VXQ=
+	b=fduYjFfRWRWSaEpdMKnLtk14Vmd9F0FDs/kNtXpOPFugvpdBnZgYj++iKdjg8eHwl
+	 5qJ7ac/ndRBkca4SVUHWRWF1A7dc2w+TxszsDEtYWdJh7ApThoFBA1mkvmWsRFC8So
+	 Sl0q+ooWW1Lgq8kDCAwLKMIUZh9ii7EwTVSacMlA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <error27@gmail.com>,
-	Zack Rusin <zack.rusin@broadcom.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Akiva Goldberger <agoldberger@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0301/1124] drm/vmwgfx: Fix NULL vs error pointer bug in vmw_prime_import_sg_table()
-Date: Wed, 16 Dec 2026 15:40:42 +0100
-Message-ID: <20261216145349.989312744@linuxfoundation.org>
+Subject: [PATCH 7.3 0302/1124] net/mlx5: IFC, enlarge active_port field to support 8 port LAG
+Date: Wed, 16 Dec 2026 15:40:43 +0100
+Message-ID: <20261216145350.016755095@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,51 +71,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <error27@gmail.com>
+From: Shay Drory <shayd@nvidia.com>
 
-[ Upstream commit 1914e9ac680d04613d25e545a2733d2e4d870fe3 ]
+[ Upstream commit a2239d5dbbda3a61b6323df8836f605921a29f7f ]
 
-The vmw_prime_import_sg_table() function is expected to return error
-pointers on error and not NULL.  Otherwise it leads to a NULL dereference
-in the caller drm_gem_prime_import_dev().
+active_port is a bitmask with a bit per LAG port. The cited commit
+enabled 8 port LAG, but active_port remained 4 bits wide.
 
-Propagate the error code from vmw_bo_create().
+Enlarge active_port to 8 bits, as defined in the PRM.
 
-Fixes: b32233acceff ("drm/vmwgfx: Fix prime import/export")
-Signed-off-by: Dan Carpenter <error27@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/akPFZ-e9usvsYgf_@stanley.mountain
+Fixes: e0e6adfe8c20 ("net/mlx5: Enable 8 ports LAG")
+Signed-off-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
+Reviewed-by: Akiva Goldberger <agoldberger@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261112182940.3655773-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_gem.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ include/linux/mlx5/mlx5_ifc.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-index a0233729b31a1..2969b74fff17a 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
-@@ -187,7 +187,7 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
- {
- 	int ret;
- 	struct vmw_private *dev_priv = vmw_priv(dev);
--	struct drm_gem_object *gem = NULL;
-+	struct drm_gem_object *gem;
- 	struct vmw_bo *vbo;
- 	struct vmw_bo_params params = {
- 		.domain = (dev_priv->has_mob) ? VMW_BO_DOMAIN_SYS : VMW_BO_DOMAIN_VRAM,
-@@ -204,8 +204,10 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
- 	dma_resv_lock(params.resv, NULL);
+diff --git a/include/linux/mlx5/mlx5_ifc.h b/include/linux/mlx5/mlx5_ifc.h
+index 12b9a81e56214..6d0da1af3e2ef 100644
+--- a/include/linux/mlx5/mlx5_ifc.h
++++ b/include/linux/mlx5/mlx5_ifc.h
+@@ -12265,8 +12265,8 @@ struct mlx5_ifc_lagc_bits {
+ 	u8         reserved_at_18[0x5];
+ 	u8         lag_state[0x3];
  
- 	ret = vmw_bo_create(dev_priv, &params, &vbo);
--	if (ret != 0)
-+	if (ret != 0) {
-+		gem = ERR_PTR(ret);
- 		goto out_no_bo;
-+	}
- 
- 	vbo->tbo.base.funcs = &vmw_gem_object_funcs;
- 
+-	u8         reserved_at_20[0xc];
+-	u8         active_port[0x4];
++	u8         reserved_at_20[0x8];
++	u8         active_port[0x8];
+ 	u8         reserved_at_30[0x4];
+ 	u8         tx_remap_affinity_2[0x4];
+ 	u8         reserved_at_38[0x4];
 -- 
 2.53.0
 
