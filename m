@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443172;
-	b=yUUzw85AMul11I+qdrurITDdhjenQPjvX032LO/epTirldJEV0PRuAipqwrlhvsDrGpt
-	 y9IZCFuRC2uRGiIfD2wqT+88Em2w1bE/aluq1l0uUK9TaEscu4ZRXz9Ld9roIIxGO3edv
-	 r1fiegC/QnX1VGsOR3FySBRymbJXm+SoFwlsx3mDYPB9tXKLFRgYCnsNhekTHn2nv2jeM
-	 UqiIarrKZG6yxTq8JuaTJoOvKODbfKCCePXJCXh8hejRE5zWPAy/6wsMY0gQpXA9vf9bt
-	 /q7hFGN0VdnTjaRvjuQBODR0MrkVVrRu9W+jYwJMUtLJOIEnfa4cw+brWE26wSQSOIQ==
+	t=1797443176;
+	b=xeepca67xG6xFntujlcHwo1IOYnU9qu4/khgVdmcW8V2IFIfwfi/bY8cOLFgQRImM0zk
+	 ti+gLXPcCv9sLs86ngvjnjoEBofq/k7DQHbDUJCF1jP6wSHYP07dvHivExXyKJU+oOIs/
+	 ghgMLAqzdI4baikQLfKhuPiyzWn/dTponJVVWorUkY4zTQVu8WANn0lHabqZwYJdh/Hon
+	 2M15Yu/K980e5f6m4r/axGFW3QJMwbclzwjlXjUyi6HJCPwHCjQNe+LN/4FqZsxm39rD8
+	 8oaltaQjCiTfHcxJf9GKwP+g+MtJ85c/q4Dte73zG0FRahrJzw2xQUi/gVw+cxW4irQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sqgH01iye58IHGXHP/5m8m+QVZkR0Z6j5yzaKrECsko=;
-	b=UOdSGo9M8sJ77Z15na1hSH7GszYVrJi60uD4DxlTV2R2Gba6DdDT4po/nP1XOF/hPsld
-	 ElnmAhEgvwihRxCCslIHO3RB52N3fEwQIYrb4+MMVR+XTqzoWzucjMjGrZINF4E4+bP3X
-	 xpxBbWzsNLCPf79xlj0OalATuefwr/PzKtGg1qHTRVH77ZJNZZAksoe0hq0nTh58veazp
-	 IKYxhlsUXXequOJzZG5LmSZwhdIQ/CdjFeNT2E3MWO3NZGTfpxabTbDsdTtLFs1wxncw4
-	 Cgqlu8THXBf51tcuw33Il0fT09TIqQbk0BqLD/5s0cOx5UaMYZRn60YC5a51q2JGrzw==
+	bh=llviNMifpXteMH5GFeAS9UrjkaHNqm93pvLleWfkjKQ=;
+	b=lbXU2LoQXmFLygq9wI7qmMRQrN062uhc9rt9VMrAAHrx5y0cEMyJnOPcJuGF+NJQd5RE
+	 y2OJwFVd34KhBhzuUc8AfEKgibOvJRz9kF6dbF4qajFfNc3kLAcS4o1QYVAfR4N2kzF/O
+	 fOoO1osaH66TZDp2pp3x8faAoG7odtlei9Za1WzakWn/C1p51W0Qr7zGHtLQHcITnuTC9
+	 qFatCWOJIjR/i9tyU6nYYafE/E4kmyYEK3pSZXKZdGNlTWDrXfWOaGMFKrCMTPmTCNvEJ
+	 yzz0k0db7xpsoBVpAsv5TRRm3Yv6UcCWklJBF5YV9gnDKqS24ZCVEaHhZp9WjUITNiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rTvTEvQ/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lX9YCbTU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDF2606A31D;
-	Wed, 16 Dec 2026 17:46:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4806606A31D;
+	Wed, 16 Dec 2026 17:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rTvTEvQ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC32C1F00936;
-	Wed, 16 Dec 2026 17:46:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lX9YCbTU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAAEB1F00936;
+	Wed, 16 Dec 2026 17:46:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443172;
-	bh=sqgH01iye58IHGXHP/5m8m+QVZkR0Z6j5yzaKrECsko=;
+	s=korg; t=1797443176;
+	bh=llviNMifpXteMH5GFeAS9UrjkaHNqm93pvLleWfkjKQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rTvTEvQ/WRQ77swQSisRhDizwEOQxt7/20FpSlPQBUfdM+oFLlQGqp8Bl73R2gK+p
-	 nKQQq1WGbrywoKyToO+oPQ33emZJAcVMqKZbLcMrFfFRjcmf+Mamy3dU5hmbtp4vil
-	 I2J6SKGISzYQR5CjBjBO7XIdJ//C17kaSaut7Iwo=
+	b=lX9YCbTU0bSU05qedqw4TRYgBR4PXuSpA5oGqmzrBg4AJN+2YQmo7Ip+Ut1GrUs66
+	 xN114+hwAQfzVa/KX/M3LCEtNEHyOAUvvWqKeAks0j4Pvk+pY6RXDyvrXtvF2Adak5
+	 mqpAz2RZuf/TAzqroFj59+m+0Fo5kwc+gdI30JhI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Miroslav Cimerman <mc@raidlab.org>,
-	David Sterba <dsterba@suse.com>
-Subject: [PATCH 6.6 293/631] btrfs: zoned: skip missing devices when releasing active zone reservations
-Date: Wed, 16 Dec 2026 15:47:49 +0100
-Message-ID: <20261216145301.866145855@linuxfoundation.org>
+	Artem Utkin <thesame.personal@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 6.6 294/631] ARM: dts: samsung: exynos4412-p4note: allow powering off the wifi card
+Date: Wed, 16 Dec 2026 15:47:50 +0100
+Message-ID: <20261216145301.891239583@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,64 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miroslav Cimerman <mc@raidlab.org>
+From: Artem Utkin <thesame.personal@gmail.com>
 
-commit e599b1a2275f9b8a4ac79fdd9ac8cf5f0c9ba5eb upstream.
+commit 41fb0e8f340f5b883b67786549a48ff60bcecca0 upstream.
 
-On a degraded mount of a zoned filesystem with a missing device, mount
-can crash in btrfs_check_active_zone_reservation():
+sdhci_3 serving BCM4334 was missing cap-power-off-card.
+On my N8000 this resulted in the following messages after sleeping:
+[305.759883] PM: suspend entry (deep)
+[306.514698] brcmfmac: brcmf_ops_sdio_suspend: Failed to set pm_flags 1
+[306.671504] brcmfmac: brcmf_sdio_htclk: HT Avail request error: -110
+[307.127267] PM: suspend exit
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:btrfs_check_active_zone_reservation+0x369/0x5b0
-  Call Trace:
-   open_ctree+0x377d/0x4140
-   btrfs_get_tree.cold+0xb/0x1de
-   vfs_get_tree+0x80/0x2d0
+The regression was triggered by commit 8c3170628a9c ("wifi: brcmfmac:
+keep power during suspend if board requires it").
+Midas already has a fix in commit 2ff147fdfa99 ("ARM: dts: samsung:
+exynos4412-midas: turn off SDIO WLAN chip during system suspend").
+exynos4412-p4note.dtsi does not include exynos4412-midas.dtsi,
+so p4note did not automatically inherit the Midas fix.
 
-The first loop of the function skips devices without a block device,
-but the second one, which releases the reservation for the stripes of
-the active metadata and system block groups, uses the zone_info of
-every stripe's device. A missing device has no zone_info, so a RAID1
-metadata block group with a stripe on it crashes the mount.
-
-Skip stripes on devices without a block device, as the first loop does.
-The same was fixed for zone activation and zone finishing in
-commit 2bbc4a45e5eb ("btrfs: zoned: fix zone activation with missing
-devices") and commit 35fec1089ebb ("btrfs: zoned: fix zone finishing
-with missing devices").
-
-Reproducer: two zoned null_blk devices, "mkfs.btrfs -d raid1 -m raid1
--O raid-stripe-tree", write and sync a file, unmount, remove the second
-device, mount the first with -o degraded.
-
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-CC: stable@vger.kernel.org # 6.7+
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: 8c3170628a9c ("wifi: brcmfmac: keep power during suspend if board requires it")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Utkin <thesame.personal@gmail.com>
+Link: https://patch.msgid.link/20261026-exynos4412-p4note-brcmfmac-v2-1-14b372972163@gmail.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/btrfs/zoned.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2588,9 +2588,14 @@ void btrfs_check_active_zone_reservation
- 			continue;
- 
- 		for (int i = 0; i < map->num_stripes; i++) {
--			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
-+			struct btrfs_device *device = map->stripes[i].dev;
-+			struct btrfs_zoned_device_info *zinfo = device->zone_info;
- 			u64 physical = map->stripes[i].physical;
- 
-+			/* A missing device has no zone_info. */
-+			if (!device->bdev)
-+				continue;
-+
- 			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
- 				continue;
+--- a/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
+@@ -1181,6 +1181,7 @@
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	non-removable;
++	cap-power-off-card;
+ 	bus-width = <4>;
+ 	mmc-pwrseq = <&wlan_pwrseq>;
  
 
 
