@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444933;
-	b=O3mDSmpFfaT2AM8QG8IYmMBZ4p7m9nqR9TMy2lOEnYLFF+CnPjvyP3IJZgTktkctXG1w
-	 KRlqqvjSqMvn/pL1GhU9cXkfeSlfMCZBpgpaajORrktm3PEh3J3MIC/VJMP40DXXH8kZ1
-	 THV7IbFLI95ASQ+sQ9ycmOwz9VN7O76tbRLk5lYsGFc0qP764jXtlLOAGNkybt8NRA8bM
-	 1MtP8vbfOcRMdZNOR9O75QYV8KFLQijMh+QzkP0pRKQQevVdrX07lwsx6C5/i3CuzrSQr
-	 8UgMfLWvoI2AdKAap6aH7rW0pibShXnleK0jrT0MsIDcAforRGR6Mei91zu1QiLYDMg==
+	t=1797444936;
+	b=Hn/zQtMVs1/r354HH+JNPsnNXhEdgU3zzMVTYs2xMWwowkqzKvc1qmUni4JcGKMvxRfD
+	 24mUBLDfLkCmUf4V4Emy+fWwMb6StpuVNU+ufpItOdWRUlIB++x1XbcI8vionf1tW1lvp
+	 Yzje2IvXwV9Az/rdpmnp9gULjVpL7IZxns80imle0SeGWEIDQO0mHBTDRPFO/hPSmvoV/
+	 uKTSw579sAvOksNlGMBNuZzNx1P7gPMlnJ1peJa22174833VxZkXHLQkvpESt9906NVDC
+	 59ae1omx2ZnDscxow38WMZr1kZKw3+eMG2bgVeWazb8/ZGWwmxblwHYLL/Lvcq7U62g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y35qlp+StriG4jiydYb5ZlgAvoJDzVL/2XRtaQE2cio=;
-	b=X6yn4/rie2255P+NRlkbV9xld5ZTmPmTZKDksZ5SbAciDx6OMd5iiK048kGju0DcQOwX
-	 irllig1OWczzxPLEYgcQTp827Ipef6o9SiYakQgQS8p99LyNMoLL6jjqdTaUPhBF8ssqP
-	 ZOsLE/0NaVos09Hx3upRMtea123v0EMu2r+SbmD8WJStuV52v94DQjoUFVWDA1wludlIS
-	 hAxkND0yzYq1gozJOpo30G9NQf1wtEvsvEulBr9eCD5ajkqYGZAe7q3cBDe4mKbhjedWx
-	 DnCvgUgYzebdH7/ADRZ53T39UrScyK7s/eOxZp9e4fH8uDzTI/FjrNVy1CWpA4ZDm4A==
+	bh=fCoSHihlIt6893DUjhW9O1teN28nb/nQMNxMs2hX2+k=;
+	b=t8PYPXUsP48t2cg+4eSVT7xzw9rRB31Lc6iVxxgSz4B7QbxC/Gdmh+FW3sjFqWtwHHwj
+	 G5c73b0DJerRMVBj8tca+E7wGDYnUQuMpHqTkSscZVFcTVcuOjzSteOiaAo2d/z+ycQDU
+	 Cf4IFAGdNAa1lOK8corhd1nA4nZnfRws4eM5Pwp2UUKRNst17XcDLn/Qm6EcC0D94BtQR
+	 ngfrnW1toHSc5TXiZ9e6nJBCyX6jeMDz8/P9a/A3RaUJzixsYFQf+UUmZMenvjNacGqCo
+	 psLTz/+xJUou70TyDQITajYTGmPmSgAot+fPiX17OTM6x3Z72ebRjYKn9j58msa27bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yl+aVaFb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2seSKFp9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B16606A32F;
-	Wed, 16 Dec 2026 18:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99370606A339;
+	Wed, 16 Dec 2026 18:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yl+aVaFb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CBF1F00936;
-	Wed, 16 Dec 2026 18:15:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2seSKFp9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E98101F00936;
+	Wed, 16 Dec 2026 18:15:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444933;
-	bh=y35qlp+StriG4jiydYb5ZlgAvoJDzVL/2XRtaQE2cio=;
+	s=korg; t=1797444936;
+	bh=fCoSHihlIt6893DUjhW9O1teN28nb/nQMNxMs2hX2+k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yl+aVaFbK7kKRkm2Gfb44TfUjoxp332hhClesBoBpXi7I2mu7pXaGOFwe2EVkXobj
-	 Vbth5aq5lbxT1/0suUW2b5Kx9T2AvwslefPrp9xEgm4FwUufQaDCLtChridIJPVagS
-	 FBU7vEDaZLerj9tA9Icl5T1BceU08axAoHusKuF4=
+	b=2seSKFp9YgXzw0KtCMqA/JP1W3cv3plud5DzGESh40PDcurfa0BuE+X3ySVqxlUBI
+	 kf8xL6KH+8byGGOVOq03pSsZLj1/YQchhsq9MOFs7p92a8EVmTa27dLD8RLSVrnWTj
+	 pMAdYHP7+srizwg0ONsI0Wt8ULNqJwByV0GJIHC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	J Sangster <jdsangster24@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 281/540] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
-Date: Wed, 16 Dec 2026 15:48:58 +0100
-Message-ID: <20261216145253.959382570@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 6.1 282/540] can: isotp: always start the rx timeout in ISOTP_WAIT_DATA state
+Date: Wed, 16 Dec 2026 15:48:59 +0100
+Message-ID: <20261216145253.984949557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,83 +68,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: J Sangster <jdsangster24@gmail.com>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit 627cd316a87bc3565058d8fdec33cc1274827f92 upstream.
+commit 4b558c0ccb62637788d5b643a17eba5757ce1ba5 upstream.
 
-Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
-unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
-when the bmMixerControls bitmap doesn't fit in the descriptor.  The
-error propagates to the feature unit that takes the mixer as its
-source: parse_audio_feature_unit() returns before building any control,
-so the whole output path loses its volume and mute.  Before that
-commit, the parser stopped at the overflow and returned 0, and the
-units after the mixer got their controls.
+The rx timeout is only started at the end of isotp_send_fc() and for
+consecutive frames inside a block in isotp_rcv_cf(). So so->rx.state
+can stay in ISOTP_WAIT_DATA without a running rx timeout:
 
-The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
-such mixer units, 36 and 42: 3 input pins, 2 output channels and
-bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
-requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
-and FU 30 (Speaker OT 22).  Since the backport of the commit above
-(v7.3.6) the card logs
+- isotp_send_fc() returns early, when it can not allocate the skb or
+  does not find the CAN device anymore
+- isotp_rcv_ff() does not send a flow control frame in listen mode
+- isotp_rcv_cf() has stopped the rx timeout and does not restart it at
+  the end of a block, when the flow control frame is not sent
+- isotp_rcv_cf() has stopped the rx timeout before it drops a
+  consecutive frame with an invalid length (reported by Sashiko)
 
-  usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
-  usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
+On a bound socket the next first frame or single frame resets the
+state. But when the CAN device has been removed, no further CAN frame
+is received and so->rx.state remains in ISOTP_WAIT_DATA. isotp_bind()
+then rejects a new binding with -EAGAIN until the socket is closed.
 
-and has no playback volume or mute at all.
+Start the rx timeout in isotp_rcv_ff() and isotp_rcv_cf() whenever the
+reception continues in ISOTP_WAIT_DATA state, before a flow control
+frame is sent. isotp_send_fc() restarts the rx timeout as before. All
+this runs under so->rx_lock, so the order of the rx timeout start and
+the transmission of the flow control frame does not matter.
 
-Treat a missing or too short bitmap like a mixer without programmable
-controls: parse the sources, but create no mixer controls, so the
-bitmap is never read.  Unlike the parser before the commit above,
-which stopped at the first input pin, all sources are parsed now, so
-the feature units on the other input pins (on the AE-X, the mic
-monitor mute/volume units 35/38/41/44) get controls as well.  The
-limit of 256 matrix entries stays a hard error.
+In listen mode a first frame that is not followed by consecutive
+frames now leads to ETIMEDOUT, like a missing consecutive frame inside
+a block already does. So a listening socket reports a missing
+consecutive frame consistently, independent of its position in the
+PDU.
 
-Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: J Sangster <jdsangster24@gmail.com>
-Link: https://patch.msgid.link/20261207165548.334403-1-jdsangster24@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Check the length of a consecutive frame first in isotp_rcv_cf(), so
+that an invalid frame is dropped without stopping the rx timeout. An
+invalid frame also no longer updates the timestamp for
+CAN_ISOTP_FORCE_RXSTMIN.
+
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-can/179504035916.3136.12986898667697830880@kernel.org/
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-6-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/mixer.c |   20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ net/can/isotp.c |   37 +++++++++++++++++++++----------------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
---- a/sound/usb/mixer.c
-+++ b/sound/usb/mixer.c
-@@ -2343,15 +2343,29 @@ static int parse_audio_mixer_unit_v2(str
- 	struct usb_audio_term iterm;
- 	int pin, och, err;
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -600,6 +600,10 @@ static int isotp_rcv_ff(struct sock *sk,
+ 	so->rx.sn = 1;
+ 	WRITE_ONCE(so->rx.state, ISOTP_WAIT_DATA);
  
--	if (input_pins * num_outs > 256 ||
--	    mixer_bitmap_overflow(desc, state->mixer->protocol,
--				  input_pins, num_outs)) {
-+	if (input_pins * num_outs > 256) {
- 		usb_audio_err(state->chip,
- 			      "invalid channels for MIXER UNIT %d: input=%d, output=%d\n",
- 			      unitid, input_pins, num_outs);
- 		return -EINVAL;
- 	}
++	/* start rx timeout, isotp_send_fc() restarts it */
++	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
++		      HRTIMER_MODE_REL_SOFT);
++
+ 	/* no creation of flow control frames */
+ 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
+ 		return 0;
+@@ -616,6 +620,17 @@ static int isotp_rcv_cf(struct sock *sk,
+ 	struct sk_buff *nskb;
+ 	int i;
  
-+	/*
-+	 * Some devices have no or a too short bmMixerControls bitmap.
-+	 * Failing here would drop the controls of the units that take
-+	 * this mixer as their source (e.g. the output volume), too, so
-+	 * treat it as a mixer without programmable controls: parse the
-+	 * sources, but don't create mixer controls.
-+	 */
-+	if (num_outs &&
-+	    mixer_bitmap_overflow(desc, state->mixer->protocol,
-+				  input_pins, num_outs)) {
-+		usb_audio_info(state->chip,
-+			       "MIXER UNIT %d: bmMixerControls too short (input=%d, output=%d), no mixer controls\n",
-+			       unitid, input_pins, num_outs);
-+		num_outs = 0;
++	/* CFs are never longer than the FF */
++	if (cf->len > so->rx.ll_dl)
++		return 1;
++
++	/* CFs have usually the LL_DL length */
++	if (cf->len < so->rx.ll_dl) {
++		/* this is only allowed for the last CF */
++		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
++			return 1;
 +	}
 +
- 	for (pin = 0; pin < input_pins; pin++) {
- 		err = parse_audio_unit(state, desc->baSourceID[pin]);
- 		if (err < 0)
+ 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
+ 		return 0;
+ 
+@@ -628,6 +643,7 @@ static int isotp_rcv_cf(struct sock *sk,
+ 		so->lastrxcf_tstamp = skb->tstamp;
+ 	}
+ 
++	/* stop the rx timeout only for valid CFs (checked above) */
+ 	hrtimer_cancel(&so->rxtimer);
+ 
+ 	/* isotp_rx_timer_handler() may have raced us for so->rx.state
+@@ -636,17 +652,6 @@ static int isotp_rcv_cf(struct sock *sk,
+ 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
+ 		return 1;
+ 
+-	/* CFs are never longer than the FF */
+-	if (cf->len > so->rx.ll_dl)
+-		return 1;
+-
+-	/* CFs have usually the LL_DL length */
+-	if (cf->len < so->rx.ll_dl) {
+-		/* this is only allowed for the last CF */
+-		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
+-			return 1;
+-	}
+-
+ 	if ((cf->data[ae] & 0x0F) != so->rx.sn) {
+ 		/* wrong sn detected - report 'illegal byte sequence' */
+ 		sk->sk_err = EILSEQ;
+@@ -692,13 +697,13 @@ static int isotp_rcv_cf(struct sock *sk,
+ 		return 0;
+ 	}
+ 
++	/* start rx timeout, isotp_send_fc() restarts it */
++	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
++		      HRTIMER_MODE_REL_SOFT);
++
+ 	/* perform blocksize handling, if enabled */
+-	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs) {
+-		/* start rx timeout watchdog */
+-		hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
+-			      HRTIMER_MODE_REL_SOFT);
++	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs)
+ 		return 0;
+-	}
+ 
+ 	/* no creation of flow control frames */
+ 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
 
 
