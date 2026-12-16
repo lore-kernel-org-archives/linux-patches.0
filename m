@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444248;
-	b=QcEmJMCudMtHjOl8QGCXet1TIRivkV/OQxGXc7Z41uRFMehLXkswq0FaEmL48oO26cAO
-	 ZKVWbzT4zody+dn4Xx9l5UIgDZv5lGw8svgCglLiN1au5aCpGLX7A9a+jhLJ1s0E5U4yF
-	 3PITQogazF7L44VEwZtbmJ94uN5zyffONvPba3Nuih31YXzCKbGLVL8n/1NrO6GpFNkWk
-	 dOVsGbido17jbbkQnWGbD4kzpA6MgB9oHmDNYTiWs7VmHFyGXMELTSu4SlVVDMQKT7vTW
-	 4zTB1hnpq3pq5mW7Swa+yZYlrgW6uFox98vZrcFMFxScLj7FHuaPvXPWPgJB+NBf0/Q==
+	t=1797444251;
+	b=rV9QsnCkbdOzhy4tzZdS+nw+nirpYP0Yt622Q5woJ2Vmjw59KjPz0OsfOmZS7IYIwiaX
+	 n1Ec8unhMeFKA6LVPTaCEH8Qw09AIX/FWyam9Fx6cZH7zlVKNcI825bfHHrMI9BOjnNey
+	 qTptY8MRW9W6Ppp9kkE/tSvhcHW5WHOaG+vGo58ovz9dqC9+zCMqrag8kVv3Mn4U1UaUQ
+	 A3HWQf2t9u8PFFaJJrqN/lPgyZJKuzwpDH5JQey4IxehBms8pB9wv1ZwkT0K9mYSNHaJQ
+	 9hZSbF6fJaTis+rKWPkGUoNZl+RLmNSeadR21yEznterdztcYUk6GiN5KY8vTyPu3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j0oDeKiV66Y5jKTX9ckpVsPFLh3HiXxLNiQJ3oOQfKs=;
-	b=fdv6xoPtD4a6FVr3EEkpA3rP53oLaQc3FMfekMfVmfycNcOr3w+EBXnseTniwON1/bE/
-	 SL1sY40184+Ip4wkiGDDqYBgb4B19HlG6vbIU12yYqfAY/vi3BEwtOvdi+NAH9f/j7H6R
-	 jb9xa0xfkQkQQw/da14/2BUNeSwrXfrNRU4hRVyeT68nh2zOBdN70riLHFFDyIA5yL9Rh
-	 0UFEB1LwxAzSHcJVW/Ratq9j2B+q8w6hCpBhr3jop9C+BBdUaSxdDCcaM0PaP98K8FgKZ
-	 WRi4eIMMriPXucWzu1odkSopqvIkupPEabYRziEfqbkY0/GtxRDqm7jIKgOZtodK2Xg==
+	bh=rLtoevuPnHDd6pbCKyHWyALAMV3lxnsRRjFjt8LjjC8=;
+	b=ZE0Lk5jL3/TDPVYGXg8LSg9uK459/QBvD3YhtCaLaZXc6hS4FPis/RbEL+X01yu3VS0S
+	 E8kSd/C8q5vfYEEXxjWJTYaQdFeVotSTmGJB1clKPK9CAc8cDDjUTsxBfrGvCuJ6wVNYS
+	 FUAVgpeGP+J6AwzP/yfE2ahFWvbLNtFIFkf2GYLYzRG9LSB5l3Q8BRFp9lzT0TAeIDEDB
+	 GO5styaKdC9ygyIKYwWvgDLPkDUVLi9P5jOI0CwYyoUwAU5s1y3mx/G7pxsp1wO3vK65w
+	 z89m5sozeKX0epOlWd84i+/szJFc2CRbAUO7RW4ifLVd/D0VRQz4P8ozyXPBRpz/8/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1bDV+nY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bpTvAWxW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EC960A260B;
-	Wed, 16 Dec 2026 18:04:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB7160A2605;
+	Wed, 16 Dec 2026 18:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k1bDV+nY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E5B1F00936;
-	Wed, 16 Dec 2026 18:04:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bpTvAWxW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBCC1F01565;
+	Wed, 16 Dec 2026 18:04:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444248;
-	bh=j0oDeKiV66Y5jKTX9ckpVsPFLh3HiXxLNiQJ3oOQfKs=;
+	s=korg; t=1797444251;
+	bh=rLtoevuPnHDd6pbCKyHWyALAMV3lxnsRRjFjt8LjjC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k1bDV+nYFcU02OdDlEQhAGuA8psm5hLOu7h9azyK/RqOa8knMmQBKM5nC/ZRe/Jdl
-	 kXxiJQ7PonNuiLD/gvc/ly0P3+kXIhtqNb7RmtLJZCWvM4ZecdFU/NQXVyspj7ekT7
-	 TWUZQBmIpPX/BJDbu33BjEn/EOa4W4YcgWbK7Vfk=
+	b=bpTvAWxWVhck/e8YLJY7B/oCxhLcM+cE8GGW9QS7N4cbeJyEquzGbYbLUX3dNAQwi
+	 QABaRUT2RwTRjaHqj2jJw9hEoZIW8xiNsSCNipZ1gtKYOsgAIwsugioiZvz6/T3kg1
+	 haOboVGMgZkVEZSF+2vQFpLhGElWL9GWV6KTRTRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jia Jia <physicalmtea@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolas Brainez <nicolas@brainez.net>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 046/540] vduse: validate virtqueue alignment
-Date: Wed, 16 Dec 2026 15:45:03 +0100
-Message-ID: <20261216145247.451559824@linuxfoundation.org>
+Subject: [PATCH 6.1 047/540] efistub/x86: Fix the size type of the Apple properties protocol
+Date: Wed, 16 Dec 2026 15:45:04 +0100
+Message-ID: <20261216145247.476441904@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,66 +69,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jia Jia <physicalmtea@gmail.com>
+From: Nicolas Brainez <nicolas@brainez.net>
 
-commit fa2c25b4add57888acfa89e398389e267bff3dcf upstream.
+[ Upstream commit b2210d8ad09eaad479a91835493cfbc54e5384f3 ]
 
-vduse_validate_config() only checks the upper bound of vq_align. Invalid
-values can therefore reach vring_create_virtqueue_map(). The split-ring
-helpers use align - 1 as a bit mask, so the alignment must be a non-zero
-power of two. A zero value makes vring_size() drop the descriptor and
-available-ring part and vring_init() leave the used ring pointer NULL.
+The size argument of the get(), set() and get_all() methods of the
+Apple device properties protocol is a UINTN, not a u32. The reverse
+engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
+and assign Apple device properties") uses u32, and
+retrieve_apple_device_properties() passes the address of a u32 on the
+stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
+pointer, so the upper half of the store lands on whatever the compiler
+placed next to the variable. OpenCore's
+Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
+methods with UINTN, and a u32 canary placed right after the u32 size
+is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
 
-The VIRTIO spec requires the used ring to start at an address
-aligned to at least 4 bytes. Reject values below VRING_USED_ALIGN_SIZE as
-well as non-power-of-two values before they reach the virtio ring helpers.
+With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
+pointer p: the first get_all() call zeroes its low half, the second
+call jumps through the corrupted pointer, and the machine powers off
+before printing anything. A GCC build leaves padding in that slot, and
+a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
+there; neither crashes, so the bug went unnoticed since 2016. Talos
+Linux, which builds its kernel with clang, reported it on several Mac
+generations.
 
-Opening a virtio-net device created with vq_align=0 triggered:
+Declare the size as unsigned long, as the stub does for every other
+UINTN. No mixed mode argument mapping is needed: 32-bit firmware
+writes the low 32 bits of the zero-initialised value, and the upper
+half stays zero across both calls.
 
-BUG: KASAN: null-ptr-deref in virtqueue_kick_prepare_split+0xe3/0x100
-Read of size 2 at addr 0000000000000000 by task systemd-network/1062
+Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
+CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
+off without the patch and boots with it. Builds with clang and GCC,
+with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
+32-bit EFI Mac at hand).
 
-Call Trace (relevant frames):
- dump_stack_lvl
- print_report
- kasan_report
- __asan_load2
- virtqueue_kick_prepare_split+0xe3/0x100
- virtqueue_kick_prepare+0x40/0x60
- try_fill_recv+0x857/0x1250
- virtnet_open+0x189/0x460
- __dev_open+0x225/0x390
- __dev_change_flags+0x368/0x3b0
- netif_change_flags+0x56/0xc0
- do_setlink.isra.0+0x68c/0x1e30
+Claude Code assisted with reading the disassembly, writing the debug
+patches and drafting this changelog; the tests ran on the hardware
+above.
 
-Validate the value before it reaches the virtio ring helpers.
-
-Fixes: c8a6153b6c59 ("vduse: Introduce VDUSE - vDPA Device in Userspace")
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260830023354.115333-1-physicalmtea@gmail.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Cc: stable@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>
+Link: https://github.com/siderolabs/talos/issues/13231
+Link: https://github.com/siderolabs/talos/issues/13579
+Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+[ sashal: Adjusted context to match the non-static guid declaration in retrieve_apple_device_properties(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa_user/vduse_dev.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/firmware/efi/libstub/efistub.h  | 8 +++++---
+ drivers/firmware/efi/libstub/x86-stub.c | 4 ++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
-index 6f8b3fa69b7f4..565ba59e5f007 100644
---- a/drivers/vdpa/vdpa_user/vduse_dev.c
-+++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -1462,7 +1462,9 @@ static bool vduse_validate_config(struct vduse_dev_config *config)
- 			 sizeof(config->reserved)))
- 		return false;
+diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
+index f9c76c71ba7d1..08779f9ec929e 100644
+--- a/drivers/firmware/efi/libstub/efistub.h
++++ b/drivers/firmware/efi/libstub/efistub.h
+@@ -756,15 +756,17 @@ union apple_properties_protocol {
+ 		unsigned long version;
+ 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32 *);
++					     efi_char16_t *, void *,
++					     unsigned long *);
+ 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32);
++					     efi_char16_t *, void *,
++					     unsigned long);
+ 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+ 					     efi_char16_t *);
+ 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
+-						 void *buffer, u32 *);
++						 void *buffer, unsigned long *);
+ 	};
+ 	struct {
+ 		u32 version;
+diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
+index b8246fc7f4122..7028d7b055ff9 100644
+--- a/drivers/firmware/efi/libstub/x86-stub.c
++++ b/drivers/firmware/efi/libstub/x86-stub.c
+@@ -167,10 +167,10 @@ static void setup_efi_pci(struct boot_params *params)
+ static void retrieve_apple_device_properties(struct boot_params *boot_params)
+ {
+ 	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
++	apple_properties_protocol_t *p;
+ 	struct setup_data *data, *new;
++	unsigned long size = 0;
+ 	efi_status_t status;
+-	u32 size = 0;
+-	apple_properties_protocol_t *p;
  
--	if (config->vq_align > PAGE_SIZE)
-+	if (config->vq_align < VRING_USED_ALIGN_SIZE ||
-+	    !is_power_of_2(config->vq_align) ||
-+	    config->vq_align > PAGE_SIZE)
- 		return false;
- 
- 	if (config->config_size > PAGE_SIZE)
+ 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
+ 	if (status != EFI_SUCCESS)
 -- 
 2.53.0
 
