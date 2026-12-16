@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435134;
-	b=hG5tS4kH8vWifwUiPcn2I6yxtD41vVUqW8ot7QcEEdPPMboSkO2721zHI4FrctSGt3t2
-	 TAqvSHxv3xBfut7vLUiUYrCVqw5vppi6rB3CrlVPT+YAujL1qBCVLDbvHIrYSFlmDoC46
-	 tmG1NzWgalKghWnn7lqSpt5E39kMgkZ3EY92/lsvZYjg8wt4U8PsRJQn8AF3ydlWWEdzc
-	 6xmXg47Zqr9Xe5IP/CTegMNPNUECXYQs/1u1+Dbuh3BMmcQzRmgmLags1LMOl2y4srEAB
-	 oegn0JmThQjEUwtZknqVxXPhxE7zXmoUB7WH6IljP8h5RsVmIxt1PALYt9+p76gMwmw==
+	t=1797435138;
+	b=ctDjxgVJvLJRyio57kSdBPT/wsK/CRH7c2uM367UzIMD0J8iTMy0P3dCLI2Qnl3MVrtE
+	 0K+Sibug2o1MJVMqc8954bk2YtFA5JHQwtS6ODGhXxkQomuk8mnDDo9nWl7nKeDMHKs4P
+	 n0FQSjeKuWwORreFmuA7p+GtMZP5CfmnI7WigtiVASOHT/vW8vRMclHitfmTYuO7vSyYE
+	 lM/s4Gq5sX5jT5Qpj9wyBXhTQ6QnNsWlQ+QBD3n0nPpndEucv90y9F8/CF8rnb3Ba1+Pt
+	 eGI3O1KsmJVDL+avIGpVSmmknlWCOzQx4CAZXOhkQy2VkvHfXpzV1lLWjIaFVDT/O6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A6pCAFDXDETamQ9m14l/BoiqRtxK4j7FNf3wo33kSxs=;
-	b=bCLn7nBdH/aXeMpTLxeoCfg312MCBfijeFHbBzqoasnDTA1oIe6AD2JF0EROiQPTrZ1p
-	 +UXDrPQSCpTCiu/IgO9DrmQevJCX48DVkh7rMQlFCXhCglIjvzX4wxsueiAPtk9BGKjNo
-	 Qxz2oqQTTdVNpthIFipHoRLA5lnVyEdP3wH40juthb312JUGOqbppvtMAko3TAJZTWOus
-	 POXa7/MmCCMsFQMFaYo9yNqp6e4WTEe9LoioFubvfcJHilqtWqUhH5hHb0A7BdZNCJf8i
-	 HrtDAn9fjMTX+iIv2TRxlFS4tsxXEywv1X9IBWi1qL9q5f2W+0iL+q/e7krnxuyhVDw==
+	bh=XroQZih8ishJ66H3y8c+/piKYBpmq2E0NCxA2Vwj2W0=;
+	b=ha8AjLquf6aDu/yrvPxnOc5SpRw/k4EyuKNSkzOayoCRoZ/Nb0ENXC7TqkL1/+ZXaIsa
+	 /A1ErFrQSJILMAQpjOxMiOWhcvR1y7LxdprNmIAjLz6ibm0OdOhKDdIqOl1gFFDQlxlfd
+	 0LbwKm8Me9VqCSuX0Bd0j1mWsCNpaHQkzHlhHZZs0pE/VJpY2XNeCRx532EIKCWZoI71e
+	 ++m5ImgAIo5j6gqijmf8TDuUjqZM8yyJcB68WaMdAugje1PO1A3ZBdlcwbRL3PIJjaXul
+	 z0dLyLIn/WvARLUxZQL7rIYDRu+Ml9DDNopCp6dyX/i72aH8Qy3g92UKLJ9YSh4QSYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ykjX0Ugt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kMidx54I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC637606A31D;
-	Wed, 16 Dec 2026 15:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D88606A321;
+	Wed, 16 Dec 2026 15:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ykjX0Ugt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355151F0156B;
-	Wed, 16 Dec 2026 15:32:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kMidx54I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 026231F01565;
+	Wed, 16 Dec 2026 15:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435134;
-	bh=A6pCAFDXDETamQ9m14l/BoiqRtxK4j7FNf3wo33kSxs=;
+	s=korg; t=1797435137;
+	bh=XroQZih8ishJ66H3y8c+/piKYBpmq2E0NCxA2Vwj2W0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ykjX0Ugtsoszmd+EGp9iZj0ciilsZPjY6EBzLhyIj47IbkGliuarY9k1i8IVuMyS1
-	 SrxgOT2fb0yQLhWZ0w9Gck8paHJokE8yXyQpTCC7O8dwJnwOmIf5gTsxuqWmmEFn/k
-	 4pkSpDpsAMr/8gZla/5ltW5gwsKQak9SKHeZ1v4w=
+	b=kMidx54IdfoNrbd/8EbogSqBYBBUq9bSenvcotUHVjohXtIt5+tmj6RWAXjKdLa3T
+	 KwUTFb2vGMF39/VB098OdgvV/Edot4J78cgGvbcwvOZZxpn1lg6ABYhPrEZ0Vg9UWU
+	 rrbC+f9uyubAKwU7GVfWomIW0iGoIosKVAWwDW6g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Maxin B. John" <maxin.john@gmail.com>,
+	Hiroki Nakajima <3na7nanana@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0592/1124] gpiolib: fix kfree() of an error pointer in for_each_hwgpio_in_range()
-Date: Wed, 16 Dec 2026 15:45:33 +0100
-Message-ID: <20261216145357.431603158@linuxfoundation.org>
+Subject: [PATCH 7.3 0593/1124] gpio: cadence: Restore irqsave locking for the generic chip lock
+Date: Wed, 16 Dec 2026 15:45:34 +0100
+Message-ID: <20261216145357.461234504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,49 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maxin B. John <maxin.john@gmail.com>
+From: Hiroki Nakajima <3na7nanana@gmail.com>
 
-commit 78fe71a32ccefb0196fcb640fed41707fdaeb9ad upstream.
+commit e78236a3cada1e34587aa9bc6e31130b91827ef5 upstream.
 
-gpiochip_dup_line_label() returns ERR_PTR(-ENOMEM) when kstrdup() fails
-to allocate memory for a line label.
+Commit 76045e90400b ("gpio: cadence: use lock guards") replaced
+raw_spin_lock_irqsave() with guard(raw_spinlock), and commit
+47ecff3839ca ("gpio: cadence: use new generic GPIO chip API") carried
+this over as guard(gpio_generic_lock). The plain guard leaves local
+interrupts unchanged while cdns_gpio_request() and cdns_gpio_free()
+hold the generic GPIO chip lock.
 
-In for_each_hwgpio_in_range(), the loop increment unconditionally passes
-_label to kfree(). When an allocation fails, _label holds an error
-pointer, resulting in a crash as the iterator advances. Because
-for_each_hwgpio() and for_each_requested_gpio*() are both implemented on
-top of this helper, callers of both macro families are affected.
+cdns_gpio_irq_set_type() takes the same lock, and the IRQ core calls it
+with the interrupt descriptor lock held. The GPIO interrupt flow handler
+(handle_level_irq()) takes the descriptor lock in hard interrupt
+context. If a GPIO interrupt arrives on a CPU that holds the chip lock
+in cdns_gpio_request() or cdns_gpio_free(), while another CPU holds the
+descriptor lock of that interrupt in irq_set_irq_type() and waits for
+the chip lock, the two CPUs deadlock:
 
-This was reproduced by forcing the kstrdup() to fail with CONFIG_FAILSLAB
-while a pinctrl driver using for_each_hwgpio() dumped its GPIO lines.
+  CPU0                              CPU1
+  ----                              ----
+  lock(&chip->lock)                 lock(&desc->lock)
+  <GPIO interrupt>                  lock(&chip->lock)
+    lock(&desc->lock)
 
-Commit dae739137441 ("gpiolib: don't report -ENOMEM for a requested line
-without a label") fixed the case where unlabelled lines returned an error
-pointer, but a genuine kstrdup() failure under memory pressure can still
-return -ENOMEM.
+Use guard(gpio_generic_lock_irqsave) to restore the original locking.
+cdns_gpio_irq_set_type() already runs with interrupts disabled, but it
+is converted as well for consistency.
 
-Don't pass an error pointer to kfree() in the loop increment.
-
-Fixes: 6fd9c9933475 ("gpiolib: use gpiochip_dup_line_label() in for_each helpers")
-Cc: stable@vger.kernel.org # v6.8+
-Signed-off-by: Maxin B. John <maxin.john@gmail.com>
-Link: https://patch.msgid.link/20261206192201.389134-1-maxin.john@gmail.com
+Fixes: 76045e90400b ("gpio: cadence: use lock guards")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hiroki Nakajima <3na7nanana@gmail.com>
+Link: https://patch.msgid.link/20261206032608.4004905-1-3na7nanana@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/gpio/driver.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpio-cadence.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -549,7 +549,7 @@ DEFINE_CLASS(_gpiochip_for_each_data,
- #define for_each_hwgpio_in_range(_chip, _i, _base, _size, _label)			\
- 	for (CLASS(_gpiochip_for_each_data, _data)(&_label, &_i);			\
- 	     _i < _size;								\
--	     _i++, kfree(_label), _label = NULL)					\
-+	     _i++, kfree(IS_ERR(_label) ? NULL : _label), _label = NULL)		\
- 		for_each_if(!IS_ERR(_label = gpiochip_dup_line_label(_chip, _base + _i)))
+--- a/drivers/gpio/gpio-cadence.c
++++ b/drivers/gpio/gpio-cadence.c
+@@ -55,7 +55,7 @@ static int cdns_gpio_request(struct gpio
+ {
+ 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
  
- /**
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) & ~BIT(offset),
+ 		  cgpio->regs + CDNS_GPIO_BYPASS_MODE);
+@@ -67,7 +67,7 @@ static void cdns_gpio_free(struct gpio_c
+ {
+ 	struct cdns_gpio_chip *cgpio = gpiochip_get_data(chip);
+ 
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	iowrite32(ioread32(cgpio->regs + CDNS_GPIO_BYPASS_MODE) |
+ 		  (BIT(offset) & cgpio->bypass_orig),
+@@ -102,7 +102,7 @@ static int cdns_gpio_irq_set_type(struct
+ 	u32 mask = BIT(d->hwirq);
+ 	int ret = 0;
+ 
+-	guard(gpio_generic_lock)(&cgpio->gen_gc);
++	guard(gpio_generic_lock_irqsave)(&cgpio->gen_gc);
+ 
+ 	int_value = ioread32(cgpio->regs + CDNS_GPIO_IRQ_VALUE) & ~mask;
+ 	int_type = ioread32(cgpio->regs + CDNS_GPIO_IRQ_TYPE) & ~mask;
 
 
