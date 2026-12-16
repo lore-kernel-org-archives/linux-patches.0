@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441849;
-	b=TqFcvFQ8SQ95vILLtU1ZKv1ntuB+0V4Bxy9Zv2M/+3zUj/Fa8tI4ufcU48bCr9kxSxVP
-	 zUL1oPIKr6I5dF2fQuZb1BrctoSsauNo+7h9hyYFiVwVuCPcW/AmU4c3q3UA63Xy8Zyyb
-	 vlqPI2d1/+suoXvqqM6NEk1qGSpCOM5YkVyazCBDHhy9TPHT6JHueG/FVFR91SEJydh9D
-	 RgrnvTRYBdaTUPWop+glWgIC0A5jFEm1DoyrCp1xBpt5BQmkKi41dOpVZvoxnTCVhEm6H
-	 vBZaoUltM+EZnwaNutqeKsRowB4d07m9UNRZy4Loi486HzcMWst5cssLF3T6azt1nHw==
+	t=1797441852;
+	b=5HxZ87pdot/q7R7HJGm7Km/xRuCnnv61pU6wRuujLMDhQrbAwmwtwvLV9b0OKWjj6O6b
+	 b/DUlvdfct7d5fNYgPrF5uMgQoXQHNrkgTgmgEink0d5hE7jgyoStS6FiB3x49C5B2ZNh
+	 oVvhfv/FhJtWhTa52E7ywoBhXywA6TBROk3yCfSggQjjXYhMtUNB03Tg/pNLqJw8zI8QH
+	 sIBaFKwGcw/8nH36d/hLUm2LCntDlR1lFxgqpqR3nrMIxX09fSOLK57q3TCJ1bTbaHgKd
+	 R8AEm6yLMKR8YPeF51VN/c6h8sdJofrwQlfrs9L+bkSg2iUTd0unpSORh1QriZ0fJ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fp87ypkvTGQsJsjGG3GIe1ec87UhWelOl0ECyrYwga0=;
-	b=BQHKIab8MBV480/1PcJY9S0Wy1zrrNjM63liD3H1XSjnwAicG2JpBUGY8Ukf/MVXGoCr
-	 lcWLpl78x8NJFPDEJPF/ILt6FBoKS0w5IPKDeFD3kqQm72G6BnZaz4XNvLFUHxgq8WjH8
-	 sULjSQEXqQzDZBGvZfOlpOzdwBE+KiO52rBrzwY/Ipa4so99lEME1lBPKclN3FTFvszuh
-	 1GEDloUiVzju7Bo+qC4i+JrL5hFfmoI8i7f35fZbbwK0iL79UAH1K/T76N090TsuszB9M
-	 Db5LLYkHjjSctTCAEjUNTNunBChdRU8SIcN2JryAtlcvA7iHHoUsTBIFNjaDb49SJhQ==
+	bh=mRooRa/ikwUWPxi6tQDbz/RHiUH5/06z/WRqvNHqNq8=;
+	b=3/LcEEO93Pzijt2ok7GX64/5kOF/0AFWtvl+GSiHSXP2JRsmEBfyjDfug4HajY4x1XBr
+	 7iF/Sp+KC1yhFozjL4uKh0z7JaY9vKv0eHgkbq984ll4hdyUuA1F7GjhU4kVGPYxfqLus
+	 /QT0YtqaZgz1O4ntBs0FwQsp9tmO1JkQ/YqjfHGsKvhxHKxj2A9NfkPhooz6U1oiYzl+c
+	 KBVfs3x6BX1YJOPd0MrZR3dZCIG9VWtZlW7Sij0rru570wgRYAydSBXCG3SssMVljNmhu
+	 c2RU0auZ0UEu/M0LxeTXyXkt6Xi6IPPDDiDUpC5yuIh0BXXk84nIrigZKbWNbC3wAew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QiKqxE9z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5Z2CtkE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E3C606A31D;
-	Wed, 16 Dec 2026 17:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE33606A31D;
+	Wed, 16 Dec 2026 17:24:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QiKqxE9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A303B1F01562;
-	Wed, 16 Dec 2026 17:24:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5Z2CtkE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 731781F01562;
+	Wed, 16 Dec 2026 17:24:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441849;
-	bh=Fp87ypkvTGQsJsjGG3GIe1ec87UhWelOl0ECyrYwga0=;
+	s=korg; t=1797441852;
+	bh=mRooRa/ikwUWPxi6tQDbz/RHiUH5/06z/WRqvNHqNq8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QiKqxE9zoAn+pljrdnR/9UYeM7/VVxCDwhVuqJDZ+k5XKh7wDucPBKheepQlvC3wC
-	 jORWB5KfhTX/GKcLLqUq/W1H5rLT9m1PLqUMCC9NMhFkntU+q9JPc2wE2t3z+84EGK
-	 u2ghVk5KIaUkY1v0UI2PHepsjehGOYGRNMYIaxrI=
+	b=j5Z2CtkEx+iF6D8YLOaxQL0Z8ZFb+Dka2HSyxDMipmRQnYghRBAIJT5uFFjr+PE2h
+	 gW3+BOmpktDI00jXf72bVDa/QcBz7pfggVsXflstO83j+eWOGCQEoIbtgOC/8FRENi
+	 KkbNIBiNf1RZeKnJTJAo6OetZDFiK2t9JmkWWpjo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Michal Pecio <michal.pecio@gmail.com>,
+	Alex Kononov <alex@albefly.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 6.12 571/747] usb: xhci: Fix ep0 maxpacket update on enabled slots
-Date: Wed, 16 Dec 2026 15:50:41 +0100
-Message-ID: <20261216145321.110726247@linuxfoundation.org>
+Subject: [PATCH 6.12 572/747] usb: xhci: Demote isoch buffer overrun message to debug level
+Date: Wed, 16 Dec 2026 15:50:42 +0100
+Message-ID: <20261216145321.134123838@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,73 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Alex Kononov <alex@albefly.com>
 
-commit e214556a001aa4c5b4e6597acb20a3007e6a763d upstream.
+commit dfc1860a283ceb44abe1a2b7b98a3047dad5bc0e upstream.
 
-A slot in Enabled state has uninitialized output contexts;
-it doesn't need and cannot accept Evaluate Context command.
-Attempting the command only results in a (harmless) warning,
-observed when core uses "old scheme" on a full-speed device:
+An isochronous Buffer Overrun event means the device sent more
+data than the TD could hold.
+This is triggered by the device, not by a driver bug, and the
+error is already reported to the class driver as
+-EOVERFLOW in iso_frame_desc[].status.
 
-  WARN: invalid context state for evaluate context command.
+Logging it with xhci_warn() can flood the kernel log.
+A USB S/PDIF adapter (262a:9123) whose S/PDIF input loses its
+signal produces this event on nearly every microframe,
+about 7,200 messages per second, keeping systemd-journald
+busy at 100% of a CPU.
 
-This problem doesn't seem to have existed before ep0 update
-was moved from urb_enqueue() to endpoint_reset(). USB core
-doesn't use URBs before enable_device() or address_device(),
-but it may call endpoint_reset() on ep0.
+Use xhci_dbg() like the other device-triggerable completion codes.
 
-A more serious bug has been identified by Sashiko review bot.
-Transaction Error of Address Device may cause the slot to be
-reallocated and left in Enabled state, but the input context
-is (needlessly) regenerated before actually being needed by
-the next Address Device. xhci_check_ep0_maxpacket() corrupts
-this context by copying uninitialized ep0 output context.
+[mn: remove the "WARN" part of the debug message as well]
 
-This matters when core resets a device and doesn't reallocate
-udev after address_device() errors. Some HCs reject the next
-Address Device with Parameter Error, some break. ASMedia HCs
-write a Setup Stage TRB to the event ring and stop working:
-
-  ERROR unknown event type 2
-  INFO: task usbreset:4071 blocked for more than 122 seconds.
-
-This exact case is a relatively recent regression, but even
-if xhci_setup_device() didn't regenerate the input context
-on Transaction Error, next iteration could regenerate it and
-keep it there when command timeout leaves the slot Enabled.
-
-We can kill both bugs with one stone by checking slot state.
-If it's Enabled, do nothing and let next xhci_setup_device()
-configure ep0 later. It will actually ignore the packet size
-requested by core, but its defaults match core expectations
-at the time of address_device() and enable_device() calls.
-
-Fixes: e34900f46cd6 ("xhci: Reconfigure endpoint 0 max packet size only during endpoint reset")
-Fixes: af8e119f52e9 ("xhci: Fix Panther point NULL pointer deref at full-speed re-enumeration")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Suggested-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Alex Kononov <alex@albefly.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-2-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-9-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/host/xhci-ring.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1462,6 +1462,11 @@ static int xhci_check_ep0_maxpacket(stru
- 	int hw_max_packet_size;
- 	int ret = 0;
- 
-+	/* Only slots initialized by successful Address Device command need updating */
-+	if (GET_SLOT_STATE(le32_to_cpu(xhci_get_slot_ctx(xhci, vdev->out_ctx)->dev_state))
-+	    == SLOT_STATE_ENABLED)
-+		return 0;
-+
- 	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
- 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
- 	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -2811,9 +2811,9 @@ static int handle_tx_event(struct xhci_h
+ 			  slot_id, ep_index);
+ 		break;
+ 	case COMP_ISOCH_BUFFER_OVERRUN:
+-		xhci_warn(xhci,
+-			  "WARN: buffer overrun event for slot %u ep %u on endpoint",
+-			  slot_id, ep_index);
++		xhci_dbg(xhci,
++			 "buffer overrun event for slot %u ep %u on endpoint",
++			 slot_id, ep_index);
+ 		break;
+ 	case COMP_RING_UNDERRUN:
+ 		/*
 
 
