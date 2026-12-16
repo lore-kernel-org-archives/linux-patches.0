@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436931;
-	b=HMqiD3vN8zghgY0XDMvzdIATWDUJka2b8rYbs72kYc3N6EEoBigY77AK9oD8hP9FbRp0
-	 6dtrm3VD2t1fhSbZ+df5SlDPaH7sObU//sgiqdShPmhfG7Rn7o80TWf0AstjloeTmwrg8
-	 lfiuKv4qvG1Emh75IHsAefXBHhhxgNcgkZVv5PhSTWz0nSHzSFdBh0jQz2We3CdDERA9w
-	 uRgtGXX8pardBFHE6jiWLaJN9uCVRk2SjpI6HuR7y762Z6NcwD+fUfVUsILsIb/DOQwkn
-	 uW3gnXdZM88rQMqOblrqKl0Gfau4rAy6kyDClLHgdB89as7b6bnkgWgjxg22lHo7o+A==
+	t=1797436934;
+	b=bZfK9fNcDQIc6WWRi9Y6p/7uAy2JR3VAa3TnaY7z6PJp2U2onfdpi8fwVVVLKB0y5ss+
+	 SHvxL4z6krx43ady1QOshx14SGcgtJpTffcMDASLYC5Uz+9aUex6Dg5+gPaWRXOn4GHF0
+	 reMZ+3bLpVvwk2KCZoGlD9eLleRwQzvP24i/m1VLLaExJdR4ZwJhDBYi9fH49NSCtXviG
+	 sTiZEnS3G/+x1o9OfxB07sLJf5etayIhvJKnofHLARrHviBkYcxKwNXzeF4znw9lQ0NfM
+	 /40QwwxTrAiOfk7E4RaGa2UVrmPYR6l/KWCr1rsIyQ5zbW9Pm//bZmj9qeUJujCcAFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436934;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GDnzKwrRlep5Aoi6zpCr6I5ZDc7LR1kgpYsbn/Z5ISE=;
-	b=sVvZFeBYGS+HVdNwNW1hyB+79Hk0zpobEo3sIgfYWvKeYASi05zwJeQIKIz9wwWsQhEz
-	 lgjoJvZjqn/+gojMfF6WgAKriEQQoDzOBjRAISqcZ/MGK3/I+Heh2s6H6++HY3y+W34S5
-	 +BYATAmFTkmTUEewRYYkfaUny0KkB/GxFh2YcVqHjYg90ZQaInFW91FNn95/3+gPhfC5r
-	 K7IB15qXibg+SdvT3NHGqL/wdK+kCGik1/wgsYSsxDDY8brldT/Zgqvm6nDESBcPtMvVQ
-	 IfJnbdjEePRfSg8JIEzsQ5mEUZT7f0vAaLAHtpcoZjOfbAGCW02iubxWa1sLKdd8bIA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=HMOMMpfvjnkpXEC98fzuBwgnpQnOOeulkh9xFhCTd/c=;
+	b=WwAGlg7IAcVBK5SxI91m++4o2MWjOF8QKyvQTrgOgVn1YUmCbxAYCsWCQB1gQL3pAaPY
+	 BBK6nGO+hv2oviE6+5gT1LpLK1tPGh5wrlnDiG7bJ2bNmuvDCWmogn7IE11znDPyZYjz9
+	 25ll7IhS42ojVtg6mfyByVJcgL7w44v32+ardds7qPu34Fa3kI3nQlPq1n2JP3d+5SYLH
+	 I7e02Qm5zCInlKyEqUWjZUh/H0z//yiY7PAojfILhV3yG6TqysW3vUxWOw7yGdeTkYgAO
+	 gN/6+bzl0xW81Uw3Es+CYHPvaOiW6DfnvhMSOe157LvCIT7swliJr2qK0do2s/cI3QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4jvOWRm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcRiiwgj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A968C606A31D;
-	Wed, 16 Dec 2026 16:02:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B779606A31D;
+	Wed, 16 Dec 2026 16:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d4jvOWRm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5D01F00936;
-	Wed, 16 Dec 2026 16:02:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GcRiiwgj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D0AD1F00936;
+	Wed, 16 Dec 2026 16:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436931;
-	bh=GDnzKwrRlep5Aoi6zpCr6I5ZDc7LR1kgpYsbn/Z5ISE=;
+	s=korg; t=1797436934;
+	bh=HMOMMpfvjnkpXEC98fzuBwgnpQnOOeulkh9xFhCTd/c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d4jvOWRmhlhMQNMyKT5eA/RK0Gd4kZBYbHZXBJXCq8YZp040odCl23cxNvKj20/FF
-	 FQ3NZllvbfxKiqG0BLxS7yze7SPIuE8toygCWBhS4VJTgVsIxdN/9yQfEvcVuyMHs4
-	 rZ8TugI3GOOA6nejFR26jmHjGgdDB4visXqHXjVE=
+	b=GcRiiwgjum5Zaq1iPfoHHP2745BrvPWN5VPOmKg3yZntVIVyBk8EKFi39tcGVI7XN
+	 tmTuTY6wgFXyPtbmWvWR1oXjYy88kOcyUrAzwe7Iio1RPMeVyz7RbkQt59MzfonzeO
+	 BaufaZkB6P5ZunSHkYwt+clD/UioPojregZmGmZY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 110/986] net/mlx5e: Move async ICOSQ lock into ICOSQ struct
-Date: Wed, 16 Dec 2026 15:39:29 +0100
-Message-ID: <20261216145332.255960864@linuxfoundation.org>
+Subject: [PATCH 6.18 111/986] net/mlx5e: Use regular ICOSQ for triggering NAPI
+Date: Wed, 16 Dec 2026 15:39:30 +0100
+Message-ID: <20261216145332.277947562@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,6 +63,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
@@ -71,164 +72,201 @@ Content-Transfer-Encoding: 8bit
 
 From: William Tu <witu@nvidia.com>
 
-[ Upstream commit ea945f4f399130658a358103b57f37c2d2150458 ]
+[ Upstream commit 56aca3e0f7308821b6404730a0a6bfd9f26fa04c ]
 
-Move the async_icosq spinlock from the mlx5e_channel structure into
-the mlx5e_icosq structure itself for better encapsulation and for
-later patch to also use it for other icosq use cases.
+Before the cited commit, ICOSQ is used to post NOP WQE to trigger
+hardware interrupt and start NAPI, but this mechanism suffers from
+a race condition: mlx5e_alloc_rx_mpwqe may post UMR WQEs to ICOSQ
+_before_ NOP WQE is posted. The cited commit fixes the issue by
+replacing ICOSQ with async ICOSQ, as a new way to post the NOP WQE
+to trigger the hardware interrupt and NAPI.
 
-Changes:
-- Add spinlock_t lock field to struct mlx5e_icosq
-- Remove async_icosq_lock field from struct mlx5e_channel
-- Initialize the new lock in mlx5e_open_icosq()
-- Update all lock usage in ktls_rx.c and en_main.c to use sq->lock
-  instead of c->async_icosq_lock
+The patch changes it back by replacing async ICOSQ with regular
+ICOSQ, for the purpose of saving memory in later patches, and solves
+the issue by adding a new SQ state, MLX5E_SQ_STATE_LOCK_NEEDED
+for syncing the start of NAPI.
+
+What it does:
+- Switch trigger path from async ICOSQ to regular ICOSQ to reduce
+  need for async SQ.
+- Introduce MLX5E_SQ_STATE_LOCK_NEEDED and mlx5e_icosq_sync_lock(),
+  unlock() to prevent the race where UMR WQEs could be posted before
+  the NOP WQE used to trigger NAPI.
+- Use synchronize_net() once per trigger cycle to quiesce in-flight
+  softirqs before serializing the NOP WQE and any UMR postings via
+  the ICOSQ lock.
+- Wrap ICOSQ UMR posting in en_rx.c and xsk/rx.c with the new
+  conditional lock.
+
+The conditional locking approach is critical for performance: always
+locking would impose unnecessary overhead. Synchronization is not needed
+between regular NAPI cycles once the channel is activated and running.
+The lock is only required to protect against the race during channel
+activation—specifically, when the very first NOP WQE is posted to trigger
+NAPI. After that initial trigger, normal NAPI polling handles subsequent
+work without contention. The MLX5E_SQ_STATE_LOCK_NEEDED flag ensures we
+pay the synchronization cost only when necessary.
 
 Signed-off-by: William Tu <witu@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/1768376800-1607672-2-git-send-email-tariqt@nvidia.com
+Link: https://patch.msgid.link/1768376800-1607672-3-git-send-email-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 8e1a31aac17e ("net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en.h   |  4 ++--
- .../mellanox/mlx5/core/en_accel/ktls_rx.c      | 18 +++++++++---------
- .../net/ethernet/mellanox/mlx5/core/en_main.c  | 12 +++++++-----
- 3 files changed, 18 insertions(+), 16 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en.h  | 21 ++++++++++++++++++-
+ .../mellanox/mlx5/core/en/reporter_tx.c       |  1 +
+ .../ethernet/mellanox/mlx5/core/en/xsk/rx.c   |  3 +++
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 13 ++++++++----
+ .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  4 ++++
+ 5 files changed, 37 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index 91653b69328ee..db7cafed9c6ce 100644
+index db7cafed9c6ce..009a97d2c6621 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -546,6 +546,8 @@ struct mlx5e_icosq {
+@@ -389,6 +389,7 @@ enum {
+ 	MLX5E_SQ_STATE_DIM,
+ 	MLX5E_SQ_STATE_PENDING_XSK_TX,
+ 	MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC,
++	MLX5E_SQ_STATE_LOCK_NEEDED,
+ 	MLX5E_NUM_SQ_STATES, /* Must be kept last */
+ };
+ 
+@@ -546,7 +547,10 @@ struct mlx5e_icosq {
  	u32                        sqn;
  	u16                        reserved_room;
  	unsigned long              state;
-+	/* icosq can be accessed from any CPU - the spinlock protects it. */
-+	spinlock_t                 lock;
+-	/* icosq can be accessed from any CPU - the spinlock protects it. */
++	/* icosq can be accessed from any CPU and from different contexts
++	 * (NAPI softirq or process/workqueue). Always use spin_lock_bh for
++	 * simplicity and correctness across all contexts.
++	 */
+ 	spinlock_t                 lock;
  	struct mlx5e_ktls_resync_resp *ktls_resync;
  
- 	/* control path */
-@@ -778,8 +780,6 @@ struct mlx5e_channel {
+@@ -803,6 +807,21 @@ struct mlx5e_channel {
+ 	struct dim_cq_moder        tx_cq_moder;
+ };
  
- 	/* Async ICOSQ */
- 	struct mlx5e_icosq         async_icosq;
--	/* async_icosq can be accessed from any CPU - the spinlock protects it. */
--	spinlock_t                 async_icosq_lock;
- 
- 	/* data path - accessed per napi poll */
- 	const struct cpumask	  *aff_mask;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-index da2d1eb52c131..8bc8231f521fa 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
-@@ -203,7 +203,7 @@ static int post_rx_param_wqes(struct mlx5e_channel *c,
- 
- 	err = 0;
- 	sq = &c->async_icosq;
--	spin_lock_bh(&c->async_icosq_lock);
++static inline bool mlx5e_icosq_sync_lock(struct mlx5e_icosq *sq)
++{
++	if (likely(!test_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state)))
++		return false;
++
 +	spin_lock_bh(&sq->lock);
- 
- 	cseg = post_static_params(sq, priv_rx);
- 	if (IS_ERR(cseg))
-@@ -214,7 +214,7 @@ static int post_rx_param_wqes(struct mlx5e_channel *c,
- 
- 	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, cseg);
- unlock:
--	spin_unlock_bh(&c->async_icosq_lock);
-+	spin_unlock_bh(&sq->lock);
- 
- 	return err;
- 
-@@ -277,10 +277,10 @@ resync_post_get_progress_params(struct mlx5e_icosq *sq,
- 
- 	buf->priv_rx = priv_rx;
- 
--	spin_lock_bh(&sq->channel->async_icosq_lock);
-+	spin_lock_bh(&sq->lock);
- 
- 	if (unlikely(!mlx5e_icosq_can_post_wqe(sq, MLX5E_KTLS_GET_PROGRESS_WQEBBS))) {
--		spin_unlock_bh(&sq->channel->async_icosq_lock);
++	return true;
++}
++
++static inline void mlx5e_icosq_sync_unlock(struct mlx5e_icosq *sq, bool locked)
++{
++	if (unlikely(locked))
 +		spin_unlock_bh(&sq->lock);
- 		err = -ENOSPC;
- 		goto err_dma_unmap;
++}
++
+ struct mlx5e_ptp;
+ 
+ struct mlx5e_channels {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
+index 198033620c830..8409ae73768ff 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
+@@ -17,6 +17,7 @@ static const char * const sq_sw_state_type_name[] = {
+ 	[MLX5E_SQ_STATE_DIM] = "dim",
+ 	[MLX5E_SQ_STATE_PENDING_XSK_TX] = "pending_xsk_tx",
+ 	[MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC] = "pending_tls_rx_resync",
++	[MLX5E_SQ_STATE_LOCK_NEEDED] = "lock_needed",
+ };
+ 
+ static int mlx5e_wait_for_sq_flush(struct mlx5e_txqsq *sq)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
+index e17283ee6a05a..55ec6387ab28d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
+@@ -24,6 +24,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	struct mlx5_wq_cyc *wq = &icosq->wq;
+ 	struct mlx5e_umr_wqe *umr_wqe;
+ 	struct xdp_buff **xsk_buffs;
++	bool sync_locked;
+ 	int batch, i;
+ 	u32 offset; /* 17-bit value with MTT. */
+ 	u16 pi;
+@@ -48,6 +49,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 			goto err_reuse_batch;
  	}
-@@ -311,7 +311,7 @@ resync_post_get_progress_params(struct mlx5e_icosq *sq,
- 	icosq_fill_wi(sq, pi, &wi);
- 	sq->pc++;
- 	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, cseg);
--	spin_unlock_bh(&sq->channel->async_icosq_lock);
-+	spin_unlock_bh(&sq->lock);
  
- 	return 0;
++	sync_locked = mlx5e_icosq_sync_lock(icosq);
+ 	pi = mlx5e_icosq_get_next_pi(icosq, rq->mpwqe.umr_wqebbs);
+ 	umr_wqe = mlx5_wq_cyc_get_wqe(wq, pi);
+ 	memcpy(umr_wqe, &rq->mpwqe.umr_wqe, sizeof(struct mlx5e_umr_wqe));
+@@ -144,6 +146,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	};
  
-@@ -413,9 +413,9 @@ static void resync_handle_seq_match(struct mlx5e_ktls_offload_context_rx *priv_r
- 		return;
+ 	icosq->pc += rq->mpwqe.umr_wqebbs;
++	mlx5e_icosq_sync_unlock(icosq, sync_locked);
  
- 	if (!napi_if_scheduled_mark_missed(&c->napi)) {
--		spin_lock_bh(&c->async_icosq_lock);
-+		spin_lock_bh(&sq->lock);
- 		mlx5e_trigger_irq(sq);
--		spin_unlock_bh(&c->async_icosq_lock);
-+		spin_unlock_bh(&sq->lock);
- 	}
- }
- 
-@@ -772,7 +772,7 @@ bool mlx5e_ktls_rx_handle_resync_list(struct mlx5e_channel *c, int budget)
- 		clear_bit(MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC, &sq->state);
- 	spin_unlock(&ktls_resync->lock);
- 
--	spin_lock(&c->async_icosq_lock);
-+	spin_lock(&sq->lock);
- 	for (j = 0; j < i; j++) {
- 		struct mlx5_wqe_ctrl_seg *cseg;
- 
-@@ -791,7 +791,7 @@ bool mlx5e_ktls_rx_handle_resync_list(struct mlx5e_channel *c, int budget)
- 	}
- 	if (db_cseg)
- 		mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, db_cseg);
--	spin_unlock(&c->async_icosq_lock);
-+	spin_unlock(&sq->lock);
- 
- 	priv_rx->rq_stats->tls_resync_res_ok += j;
+ 	icosq->doorbell_cseg = &umr_wqe->hdr.ctrl;
  
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 0423e29ba7dd9..b37e3d8eba081 100644
+index b37e3d8eba081..6c4e920dc6495 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2052,6 +2052,8 @@ static int mlx5e_open_icosq(struct mlx5e_channel *c, struct mlx5e_params *params
- 	if (err)
- 		goto err_free_icosq;
- 
-+	spin_lock_init(&sq->lock);
-+
- 	if (param->is_tls) {
- 		sq->ktls_resync = mlx5e_ktls_rx_resync_create_resp_list();
- 		if (IS_ERR(sq->ktls_resync)) {
-@@ -2607,8 +2609,6 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
- 	if (err)
- 		goto err_close_rx_cq;
- 
--	spin_lock_init(&c->async_icosq_lock);
--
- 	err = mlx5e_open_icosq(c, params, &cparam->async_icosq, &c->async_icosq,
- 			       mlx5e_async_icosq_err_cqe_work);
- 	if (err)
-@@ -2727,9 +2727,11 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
+@@ -2727,11 +2727,16 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
  
  void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
  {
--	spin_lock_bh(&c->async_icosq_lock);
--	mlx5e_trigger_irq(&c->async_icosq);
--	spin_unlock_bh(&c->async_icosq_lock);
-+	struct mlx5e_icosq *async_icosq = &c->async_icosq;
+-	struct mlx5e_icosq *async_icosq = &c->async_icosq;
++	bool locked;
+ 
+-	spin_lock_bh(&async_icosq->lock);
+-	mlx5e_trigger_irq(async_icosq);
+-	spin_unlock_bh(&async_icosq->lock);
++	if (!test_and_set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state))
++		synchronize_net();
 +
-+	spin_lock_bh(&async_icosq->lock);
-+	mlx5e_trigger_irq(async_icosq);
-+	spin_unlock_bh(&async_icosq->lock);
++	locked = mlx5e_icosq_sync_lock(&c->icosq);
++	mlx5e_trigger_irq(&c->icosq);
++	mlx5e_icosq_sync_unlock(&c->icosq, locked);
++
++	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state);
  }
  
  void mlx5e_trigger_napi_sched(struct napi_struct *napi)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index fdc3aa1c2f6b9..f88642c2be382 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -782,6 +782,7 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	struct mlx5_wq_cyc *wq = &sq->wq;
+ 	struct mlx5e_umr_wqe *umr_wqe;
+ 	u32 offset; /* 17-bit value with MTT. */
++	bool sync_locked;
+ 	u16 pi;
+ 	int err;
+ 	int i;
+@@ -792,6 +793,7 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 			goto err;
+ 	}
+ 
++	sync_locked = mlx5e_icosq_sync_lock(sq);
+ 	pi = mlx5e_icosq_get_next_pi(sq, rq->mpwqe.umr_wqebbs);
+ 	umr_wqe = mlx5_wq_cyc_get_wqe(wq, pi);
+ 	memcpy(umr_wqe, &rq->mpwqe.umr_wqe, sizeof(struct mlx5e_umr_wqe));
+@@ -839,12 +841,14 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	};
+ 
+ 	sq->pc += rq->mpwqe.umr_wqebbs;
++	mlx5e_icosq_sync_unlock(sq, sync_locked);
+ 
+ 	sq->doorbell_cseg = &umr_wqe->hdr.ctrl;
+ 
+ 	return 0;
+ 
+ err_unmap:
++	mlx5e_icosq_sync_unlock(sq, sync_locked);
+ 	while (--i >= 0) {
+ 		frag_page--;
+ 		mlx5e_page_release_fragmented(rq->page_pool, frag_page);
 -- 
 2.53.0
 
