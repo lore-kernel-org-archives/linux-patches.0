@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438983;
-	b=WU1uP+WlC49Fx8uGfVmut4SNOGk3CNdH5Ed2lS3UeaLC/STky3ivX1cG9Hyg9Ji48TGo
-	 LdjcvtnR8r7qY/8/cBz0Wte9NhrwmWu8Q6ro594qK5MQQRmmancY45nQHygUhj3p/j4CZ
-	 Z3nuZXI1ebS9JaXK3MlRUCBxf7zQZ5Qpp8x0enJrFWe9gRdtmc0dET0wzfEXsbVP8Pjq7
-	 pCoLVisYLlSkd598fY6mQ5+CHJBCHqgFWaa3nrdofS3DheNI6ZoADTf6GL+tZa5Pn8ilg
-	 gvaHzJNdqJJ/1m7UDCmlYxtaO1VS8yGVtPeRRtpQihdiRxFBbsEElGFYuBEp8R0HWMw==
+	t=1797438986;
+	b=3ereUB6oD9MosN3PGzX+cgVSda+th2dN1i/oz/ZBwNavTx8K9S+/ucdWE1r5Lw8VwF0w
+	 46q37qfhaG6qj3Y6gwoV779ey0kSEsimiX8zDGkHy3gn47yfr9tceM3o9WEDrF7mc2A58
+	 bnH3zmJVKNhBXftGMCm+EOzpiwRRYxHqCvLQO9LmwkS5co7TUXjjTGOkmE+0HPLYZ7BO/
+	 MxWy4RrzZX5Un1wCBeIyECIevnEvQI3pj0T4BoGP8HkWYR9sHpiHmzNjuTvCi2cjtRNvs
+	 kvKPNUXz3/8f8YM9WeGHRCwDSDEl54LBoJhL9XAEk+VBG2IydM4Wnrt/Aqdc1iwZNuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438986;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F/iQtAddM8b3Jcc65ODb+4MXZ1jIAVLzxHb2jk1oQGQ=;
-	b=Gpi9bYBtvpISz4aemMryp2ydnCaERgwC5dRNRlsv3Vg5/MAVbMDJ/KF2CK85RXT+f4BZ
-	 8u6Cs8HpXC9804Fuw+9bbBBFG3qzSWo//Q95CBHi0V9xi+X1AUAV50cgr90R3eoq3L8BO
-	 WYWRuW6FE19qRjKAtD0DUlV6fIbkvFNbYHioL/eStU4atGrdu+WAhOhz1pqE0cKWidY/N
-	 LIndJ4WE9H30dKDi7zcXdFTAs79Li/3UI1Y5p/nkQvHtPWuXcYjVUKcqbwVuT1aymHq1j
-	 ftAaebpWp38yj+gKM5TbvbKTpXPssroqkWSmEKpsXguBHh4wIXWqIksEMv2yWQVZ9UQ==
+	bh=HBUh1iDD2z/WnI1M948B/GvMz3zVy1VYVdObvCGAxa0=;
+	b=hZKbhHRHdjOEXiQQcjAIfHALURYt1t1qd2UFti5/xKUdaLrHWR6SrXP3lRutPi6Izv5c
+	 SWFVSMA+yZLnGp0n6VEEm7ppzlkxTCEOQSX5ZPDPEMkXz78gVBe3n6EZ/tvUfeBicvGbx
+	 vg2OR2XIyOSUs4c7IqoewzH06c+2iYhOR6DD8VM1TIrE2YawQVQrF7PE5tN+4vDPMC9Fy
+	 8aGzACSunmS3KB+64iL1hicXlkh5vrgdJ0LG5ZF/cweLC5SqaP1i8FKzlecHcI5bv12HW
+	 2uwVyIqmy+92U4zu3mMMvdd2/JaSpP2iBOGq1zIgZ1B9Dy6dKEvy9YG1IAaToA7jp2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBMGt6pX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BNXruD34;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7530A606A322;
-	Wed, 16 Dec 2026 16:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A3C606A324;
+	Wed, 16 Dec 2026 16:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBMGt6pX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76FB1F00936;
-	Wed, 16 Dec 2026 16:36:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BNXruD34
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AB71F00936;
+	Wed, 16 Dec 2026 16:36:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438983;
-	bh=F/iQtAddM8b3Jcc65ODb+4MXZ1jIAVLzxHb2jk1oQGQ=;
+	s=korg; t=1797438986;
+	bh=HBUh1iDD2z/WnI1M948B/GvMz3zVy1VYVdObvCGAxa0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PBMGt6pX+eCdZwXt2YAclaCOkec3ABRulhRrStKBQkMuds98nBV6PDHpvTptJTDD7
-	 uWKeMEUkNggxz90oJRsPfdkXd2+vlzjXpOHqSB5+5pricUpQPk0QulSz3NtemMAdVJ
-	 HiX6wpAIx77I6K5bu1cKGBrQNhDU7rWAHxhAvgTk=
+	b=BNXruD34rlIu5QLRgk49MiRSQYapxspqEm992UzcJHY7uw7q8DZsXFZTyXaG6M6N4
+	 x87+Ki1zk2Xpl8TeAwV1gDUt1nofd72AaUKLpADXFWULikV4s+KrG/83scrLeAS1zR
+	 FLUFXA33rM27NQRehKoRh+XstX1ipu5lxcv13OmY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 536/986] hwmon: (pmbus/ltc4286) support building the sensor as a module
-Date: Wed, 16 Dec 2026 15:46:35 +0100
-Message-ID: <20261216145341.809651118@linuxfoundation.org>
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Priya Hosur <Priya.Hosur@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 537/986] drm/amd/pm: restore the forced performance level after a reset
+Date: Wed, 16 Dec 2026 15:46:36 +0100
+Message-ID: <20261216145341.830898938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,68 +68,193 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Priya Hosur <Priya.Hosur@amd.com>
 
-[ Upstream commit fe9810da12806b2903d9a0f72c6ee21e3106b045 ]
+commit def748a82ab48c6d1f0f6eae10a9e8b4b01bdbf1 upstream.
 
-With PMBUS=m, Kbuild descends into pmbus/ for modules. An ltc4286 object
-placed in obj-y by the boolean sensor option is not part of that build.
+After a GPU reset PMFW is reinitialised and comes back on its default
+curve, while smu_dpm.dpm_level still holds the level the user forced. On
+an SMU 14.0.1 APU with the level set to high, gfxclk drops from 2.8GHz to
+600MHz while sysfs still reports high. Writing the same level again does
+not help, as amdgpu_dpm_force_performance_level() returns early when the
+requested level matches the cached one.
 
-Make the sensor option tristate. Export its existing OF match table as
-well: an I2C client instantiated from a device tree can produce an OF
-modalias rather than an i2c modalias. Keep the existing I2C IDs for
-other clients.
+smu_late_init() does not re-program the level either, as the
+AMD_PP_TASK_COMPLETE_INIT path compares the cached level against itself.
 
-The issue was found by our static-analysis tool and manually reviewed.
+amdgpu_dpm_reapply_umd_profile() replays the retained level after reset
+and resume, but only for the PROFILE_* levels, and returns early for any
+other level.
 
-Fixes: 0c459759ca97 ("hwmon: (pmbus) Add ltc4286 driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/179634903882.74470.12607115542458648726@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted Kconfig context to use SENSORS_MAX15301 in place of the missing SENSORS_LX1308. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Restore every level through this common path and rename it to
+amdgpu_dpm_reapply_performance_level(). The PROFILE_* levels keep their
+UMD pstate handling, other levels only replay the level itself. auto is
+skipped, as PMFW comes back in auto, as it does at probe. If replaying a
+non-profile level fails, the failure is logged and the level the user
+asked for is kept.
+
+smu_reapply_power_state_dynamic() duplicates
+smu_adjust_power_state_dynamic() with the display settings skipped and
+the level forced, so call that instead.
+
+v2: restore the forced level instead of reporting the default after the
+    reset (Lijo).
+
+v3: use the force_performance_level argument of
+    smu_adjust_power_state_dynamic() instead of switching the cached level
+    to auto first.
+
+v4: restore the level through the common reapply path instead of
+    smu_handle_task(), rename amdgpu_dpm_reapply_umd_profile() to
+    amdgpu_dpm_reapply_performance_level(), replay non-profile levels
+    directly and replace the body of smu_reapply_power_state_dynamic()
+    (Lijo). Add the Fixes tag (Kevin).
+
+Fixes: 580ad7cbd4b7 ("drm/amdgpu/swsmu: Only force workload setup on init")
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Suggested-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3c3e17be85567d74d3ad0ed0b225afd956c395e9)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/pmbus/Kconfig   | 5 ++++-
- drivers/hwmon/pmbus/ltc4286.c | 1 +
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |    4 +-
+ drivers/gpu/drm/amd/pm/amdgpu_dpm.c        |   21 ++++++++++++---
+ drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h    |    2 -
+ drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c  |   39 ++++-------------------------
+ 4 files changed, 26 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-index da04ff6df28bd..a22967ffb0bac 100644
---- a/drivers/hwmon/pmbus/Kconfig
-+++ b/drivers/hwmon/pmbus/Kconfig
-@@ -284,7 +284,7 @@ config SENSORS_LTC3815
- 	  be called ltc3815.
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -3589,9 +3589,9 @@ static int amdgpu_device_ip_late_init(st
+ 	amdgpu_device_set_cg_state(adev, AMD_CG_STATE_GATE);
+ 	amdgpu_device_set_pg_state(adev, AMD_PG_STATE_GATE);
  
- config SENSORS_LTC4286
--	bool "Analog Devices LTC4286"
-+	tristate "Analog Devices LTC4286"
- 	help
- 	  LTC4286 is an integrated solution for hot swap applications that
- 	  allows a board to be safely inserted and removed from a live
-@@ -293,6 +293,9 @@ config SENSORS_LTC4286
- 	  If you say yes here you get hardware monitoring support for Analog
- 	  Devices LTC4286.
+-	r = amdgpu_dpm_reapply_umd_profile(adev);
++	r = amdgpu_dpm_reapply_performance_level(adev);
+ 	if (r) {
+-		dev_err(adev->dev, "Failed to restore UMD profile state: %d\n", r);
++		dev_err(adev->dev, "Failed to restore performance level: %d\n", r);
+ 		return r;
+ 	}
  
-+	  This driver can also be built as a module. If so, the module will
-+	  be called ltc4286.
+--- a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
+@@ -1086,14 +1086,16 @@ static void amdgpu_dpm_exit_umd_state(st
+ }
+ 
+ /**
+- * amdgpu_dpm_reapply_umd_profile - Restore the active UMD profile
++ * amdgpu_dpm_reapply_performance_level - Restore the retained DPM level
+  * @adev: amdgpu device
+  *
+  * Resume and reset retain the selected DPM level in software, but the
+- * underlying GFX and PMFW state is lost. Reapply a retained UMD profile
+- * after the common resume path has restored its default CG and PG state.
++ * underlying GFX and PMFW state is lost. Reapply the retained level after
++ * the common resume path has restored its default CG and PG state. UMD
++ * profile levels also restore their GFX state, other levels only replay
++ * the level itself.
+  */
+-int amdgpu_dpm_reapply_umd_profile(struct amdgpu_device *adev)
++int amdgpu_dpm_reapply_performance_level(struct amdgpu_device *adev)
+ {
+ 	const struct amd_pm_funcs *pp_funcs = adev->powerplay.pp_funcs;
+ 	enum amd_dpm_forced_level level;
+@@ -1123,7 +1125,18 @@ int amdgpu_dpm_reapply_umd_profile(struc
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_MCLK:
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_PEAK:
+ 		break;
++	case AMD_DPM_FORCED_LEVEL_AUTO:
++		/* PMFW comes back in auto, as it does at probe. */
++		ret = 0;
++		goto unlock;
+ 	default:
++		/* No UMD pstate state to restore, only the level itself. */
++		ret = pp_funcs->reapply_performance_level(adev->powerplay.pp_handle,
++							     level);
++		if (ret)
++			dev_warn(adev->dev,
++				 "Failed to restore performance level %d: %d\n",
++				 level, ret);
+ 		ret = 0;
+ 		goto unlock;
+ 	}
+--- a/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
++++ b/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
+@@ -482,7 +482,7 @@ void amdgpu_dpm_set_power_state(struct a
+ enum amd_dpm_forced_level amdgpu_dpm_get_performance_level(struct amdgpu_device *adev);
+ int amdgpu_dpm_force_performance_level(struct amdgpu_device *adev,
+ 				       enum amd_dpm_forced_level level);
+-int amdgpu_dpm_reapply_umd_profile(struct amdgpu_device *adev);
++int amdgpu_dpm_reapply_performance_level(struct amdgpu_device *adev);
+ int amdgpu_dpm_get_pp_num_states(struct amdgpu_device *adev,
+ 				 struct pp_states_info *states);
+ int amdgpu_dpm_dispatch_task(struct amdgpu_device *adev,
+--- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+@@ -2453,33 +2453,7 @@ static int
+ smu_reapply_power_state_dynamic(struct smu_context *smu,
+ 				enum amd_dpm_forced_level level)
+ {
+-	struct smu_dpm_context *smu_dpm_ctx = &smu->smu_dpm;
+-	int ret;
+-
+-	ret = smu_apply_clocks_adjust_rules(smu);
+-	if (ret) {
+-		dev_err(smu->adev->dev, "Failed to apply clocks adjust rules!");
+-		return ret;
+-	}
+-
+-	ret = smu_asic_set_performance_level(smu, level);
+-	if (ret) {
+-		if (ret == -EOPNOTSUPP)
+-			dev_info(smu->adev->dev, "set performance level %d not supported",
+-				 level);
+-		else
+-			dev_err(smu->adev->dev, "Failed to set performance level %d",
+-				level);
+-		return ret;
+-	}
+-
+-	smu_dpm_ctx->dpm_level = level;
+-
+-	if (smu_dpm_ctx->dpm_level == AMD_DPM_FORCED_LEVEL_MANUAL ||
+-	    smu_dpm_ctx->dpm_level == AMD_DPM_FORCED_LEVEL_PERF_DETERMINISM)
+-		return 0;
+-
+-	return smu_bump_power_profile_mode(smu, NULL, 0);
++	return smu_adjust_power_state_dynamic(smu, level, true, true);
+ }
+ 
+ static int smu_handle_task(struct smu_context *smu,
+@@ -2644,21 +2618,20 @@ smu_reapply_performance_level(void *hand
+ 	if (!smu->is_apu && !smu_dpm_ctx->dpm_context)
+ 		return -EINVAL;
+ 
++	if (smu_dpm_ctx->dpm_level != level)
++		return -EINVAL;
 +
- config SENSORS_MAX15301
- 	tristate "Maxim MAX15301"
- 	help
-diff --git a/drivers/hwmon/pmbus/ltc4286.c b/drivers/hwmon/pmbus/ltc4286.c
-index 8715d380784a0..9d62f6d975a63 100644
---- a/drivers/hwmon/pmbus/ltc4286.c
-+++ b/drivers/hwmon/pmbus/ltc4286.c
-@@ -158,6 +158,7 @@ static const struct of_device_id ltc4286_of_match[] = {
- 	{ .compatible = "lltc,ltc4287" },
- 	{}
- };
-+MODULE_DEVICE_TABLE(of, ltc4286_of_match);
+ 	switch (level) {
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_STANDARD:
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_SCLK:
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_MCLK:
+ 	case AMD_DPM_FORCED_LEVEL_PROFILE_PEAK:
++		smu_enter_umd_pstate(smu);
+ 		break;
+ 	default:
+-		return -EINVAL;
++		break;
+ 	}
  
- static struct i2c_driver ltc4286_driver = {
- 	.driver = {
--- 
-2.53.0
-
+-	if (smu_dpm_ctx->dpm_level != level)
+-		return -EINVAL;
+-
+-	smu_enter_umd_pstate(smu);
+-
+ 	return smu_reapply_power_state_dynamic(smu, level);
+ }
+ 
 
 
