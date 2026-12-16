@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432861;
-	b=n4eDE8SmaMkXXLMpClmPx6MyKbZGZszdbTaovwvw0c93b7AOWi8wHupBDdBou/raVXyd
-	 apjf6KUpj1yb9w31fJ2NERF4Mfxo2LXQPwLBcJpm4xpvCHgd08tiwLQlYcWwVVetwEl+v
-	 Zop5UTtVicLYfkMLInCqebFeLolhsWShvKqiWmaGYxzLDtruFqCfRe1Hvk9j7T/mlGlJE
-	 2erJbQWsyqwdY5fsLpcG2Bs1ggodNkG24ar9xnqmgZ4vEJINgXj6WI94tjs02LIIx0fv4
-	 PJ+QZQZpqVf4TQ6hLDIU1gewc+7qwY3So/KrcZbv5JDslGGu9LpeeHt2YbYlDu6xA4Q==
+	t=1797432864;
+	b=Vgud60zFjJ9MinabTAUoGwVtdKNtLGLgz4MeCRBGO5wvYccnRPTQYBeEg9AqVELLmBFQ
+	 XLn2G1+uHG/18DWd3zBsemphD5zmlxeycVgV02vyX2npy+CutBfkCXvWAfNkwMmc62hTt
+	 75yOT+j8Xq+EHFl6k45QVew5DfuZ7n6zK63pdGqbWl7/dUx1GMd8U6sUVd+LtdeNmyaU7
+	 3JIEEJJHiUgiWVwJfAoR4qwics4n+6ITUwJpTb/Q0tKUptLXnhSSrHlo3GvcQkPbq5HAq
+	 Tka84EooklCSXq4hgya90ubcQGMGJ28K7MQMKyCRbRSbUoVY6AhL7t85JtVLu8pNMHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jrPa/Ukkn7oZlYFVlUZA9tgxceBCX9o+cQU4n06HdP4=;
-	b=jWMM/ZglzBL3AWgOtc45fESlXx1SdIu+0wnonFpcgUqosFLp2osaVIydOMVOiFft9f+y
-	 9MYt+m3bU7zE2VHZQNgE08Ohy09vwZjplWSijHCy1iurLRqBHWa+kcUvgsDevqEByWZ2a
-	 ZLqNtq/5YQtKeOfySqni3SON4IDSMe/U4vIYJjQNJA4Hpl4UIEb8O2p7G8gK1Bybb6oXN
-	 BR1uadfVCdKmUm3UU1WOC6NBXGM96jn6921AElXGl/KPXqdED5nUp602anKzaafini819
-	 LQcFi4XC3Ciy+0oBZzRg8s2kS4+gnkwsuy9b/MUkIHB/pUBrGwkWzmgUu3idm/Jv/GA==
+	bh=NU9a5d3BpD8cN1maw6ZpgrScO/KmZSoUY9z8X3Mx82o=;
+	b=v9oIl/P6n+Z+9OruuBEFrjHEQOLJ+jjseB8I06IKU+Fp7ZDM2FQFTnI2xu6zMWfUtL9Z
+	 DQU+FIooF3exzGBI1iINnT+E93GldroF2Oi7MQ11bDsHF//KZqI4ANZt0W/vQUvFADop5
+	 10Mwz5kU3ww+VaguItPOUFd/26DNOSd/8jcJ4z5wbBXLFI1IbseoyubXCXJn+NNFmUKFu
+	 +xZLRDcW/yVqb1nG3o0FwZtmuGUmICBHT79h0wQXsrzQNTQJIrAPRdOd7e0yVDqCrmvrx
+	 kC4hLp5S0oSnjoCO/agsZJuI+z12/i6BqGDFSyfMRSuKtps3YVGFhREac9ZKvit/jZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RvdSe55C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ANbdnSM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B20606A33D;
-	Wed, 16 Dec 2026 14:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F77606A33D;
+	Wed, 16 Dec 2026 14:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RvdSe55C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29BF1F01569;
-	Wed, 16 Dec 2026 14:54:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ANbdnSM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2921F01562;
+	Wed, 16 Dec 2026 14:54:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432861;
-	bh=jrPa/Ukkn7oZlYFVlUZA9tgxceBCX9o+cQU4n06HdP4=;
+	s=korg; t=1797432864;
+	bh=NU9a5d3BpD8cN1maw6ZpgrScO/KmZSoUY9z8X3Mx82o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RvdSe55CHMDwWKR7x8zWQ3dlqqWsn0awhShf+5/u2+JgLObixqawXF9Y1zkkco76u
-	 HSMFbonDoSXoeLgtF8z/mOjFrRPlJBw4kaOeKxK/3625jSPV6EA8u4x+mJRcEN8DNP
-	 yglgEvNjIHc3I21uD7J7uMR/dLOK0wvMVRSvh4HI=
+	b=1ANbdnSM2+G82nTeDjavOD0U5EX9rfmZWSLheOloA3ZYxfR4ROGNtsL74fPg/Fh9u
+	 ODx32U5nIoVDl/oPP5M7yxZjT1W8k3E59zMgAxXvPsEbP9sglyVIvkrTys3XtyDdC+
+	 odIzh8mOq2KF3MOTA3qNyBu4yn00leDb1zjWYEwA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qi Tang <tpluszz77@gmail.com>,
-	Junxi Qian <qjx1298677004@gmail.com>,
-	Guidong Han <2045gemini@gmail.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sanghyun Park <z2ad0nam@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 001/986] eventpoll: pin files while checking reverse paths
-Date: Wed, 16 Dec 2026 15:37:40 +0100
-Message-ID: <20261216145329.397278014@linuxfoundation.org>
+Subject: [PATCH 6.18 002/986] net: Make skb_ext_put_sp() idempotent
+Date: Wed, 16 Dec 2026 15:37:41 +0100
+Message-ID: <20261216145329.423024849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,184 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guidong Han <2045gemini@gmail.com>
+From: Jakub Sitnicki <jakub@cloudflare.com>
 
-commit 8b7e8245e2293078f657521236ac92c045552e5a upstream.
+[ Upstream commit d7470cba6dfaac917710ef77192a94d57cb69f00 ]
 
-Commit 319c15174757 ("epoll: take epitem list out of struct file")
-intentionally removed temporary file references from the reverse path
-check list. At the time, both epitems and their files were freed after
-an RCU grace period, so unlist_file() could obtain file->f_lock through
-an epitem while clear_tfile_check_list() held rcu_read_lock().
+The sec_path extension can be released either when it is deleted from an
+skb or when the last skb holding the extension block is freed. Make
+skb_ext_put_sp() safe to call from both paths by returning when
+sec_path->len is zero and clearing it after dropping the XFRM state
+references.
 
-Commit 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU") made
-struct file SLAB_TYPESAFE_BY_RCU and removed its RCU-delayed freeing.
-RCU still protects the epitem, but no longer keeps the referenced file
-from being freed and reused. A concurrent close can therefore make
-unlist_file() lock or unlock f_lock in a recycled file object.
+This will let __skb_ext_put() release the sec_path without checking whether
+the extension is present first, which is needed if we want to reuse skb_ext
+chunks area after skb scrubbing.
 
-This violates the documented SLAB_TYPESAFE_BY_RCU rule requiring a
-reference before acquiring an object's lock. The race was reproduced,
-causing a wild unlock of f_lock in a recycled file and breaking its
-mutual exclusion.
-
-Add ->file to epitems_head to remember the pinned file independently of
-->epitems. A concurrent EPOLL_CTL_DEL can empty ->epitems before the head
-is unlisted, leaving no epi->ffd.file from which to drop the reference.
-
-In list_file(), acquire the reference before adding the head to the
-check list. The caller either owns a reference or holds the ep->mtx for
-the epitem leading to the file. In the latter case, file_ref_get() can
-fail after the last reference is dropped, but eventpoll_release_file()
-must acquire the same mutex before the file can be freed. The dying leaf
-can be skipped because removing links cannot increase the reverse path
-count.
-
-In unlist_file(), epnested_mutex excludes another list_file() or
-unlist_file(), while head->next prevents a concurrent EPOLL_CTL_DEL from
-freeing the head. Save head->file locally, clear it with head->next
-under f_lock, and drop the reference after the RCU-protected operation.
-
-Christian Brauner <brauner@kernel.org> quotes:
-
-> SLAB_TYPESAFE_BY_RCU allows a slab slot to be reused while an RCU reader
-> still holds its old address. Once that address contains a new live
-> struct file, KASAN sees valid, unpoisoned memory and cannot distinguish
-> the stale object identity. CONFIG_DEBUG_SPINLOCK exposes the failure
-> instead.
->
-> The failing interleaving is:
->
-> CPU0: nested EPOLL_CTL_ADD             CPU1: close/open churn
-> ------------------------------------   ---------------------------------
-> p = hlist_first_rcu(&head->epitems)
-> epi = container_of(p, ...)
->                                        close(victim)
->                                          __fput()
->                                            eventpoll_release_file()
->                                            file_free(victim)
->                                        // the slot is free; f_lock remains
-> spin_lock(&epi->ffd.file->f_lock)
->                                        open() reuses the slot as new_file
->                                          spin_lock_init(&new_file->f_lock)
-> spin_unlock(&epi->ffd.file->f_lock)     // wild unlock of new_file's lock
->
-> CONFIG_DEBUG_SPINLOCK reports:
->
-> BUG: spinlock already unlocked on CPU#0, poc_unlist/150
->  lock: 0xffff8880067fb200, .magic: dead4ead, .owner: <none>/-1, .owner_cpu: -1
-> CPU: 0 UID: 1000 PID: 150 Comm: poc_unlist Not tainted 7.2.0-rc3-dirty #22 PREEMPTLAZY
-> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> Call Trace:
->  <TASK>
->  dump_stack_lvl+0x64/0x80
->  do_raw_spin_unlock+0x75/0xb0
->  _raw_spin_unlock+0xe/0x30
->  clear_tfile_check_list+0x88/0xe0
->  do_epoll_ctl_file+0x519/0xcf0
->  ? __pfx_ep_ptable_queue_proc+0x10/0x10
->  do_epoll_ctl+0x8f/0x100
->  __x64_sys_epoll_ctl+0x6f/0xa0
->  do_syscall_64+0xdc/0x520
->  ? srso_alias_return_thunk+0x5/0xfbef5
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> RIP: 0033:0x42034e
-> Code: 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 49 89 ca b8 e9 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48
-> RSP: 002b:00007a657ff3c198 EFLAGS: 00000202 ORIG_RAX: 00000000000000e9
-> RAX: ffffffffffffffda RBX: 00007a657ff3ccdc RCX: 000000000042034e
-> RDX: 0000000000000003 RSI: 0000000000000001 RDI: 0000000000000004
-> RBP: 00007a657ff3c2f0 R08: 0000000000000000 R09: 00007a657ff3c6c0
-> R10: 00007a657ff3c1a4 R11: 0000000000000202 R12: 00007a657ff3c6c0
-> R13: ffffffffffffffb8 R14: 000000000000000d R15: 00007fffb7de0210
->  </TASK>
-> ------------[ cut here ]------------
->
-> unlist_file() does not appear as a separate frame because it was inlined
-> into clear_tfile_check_list(). This report was obtained with mdelay()
-> instrumentation immediately before spin_lock() and spin_unlock() in
-> unlist_file() to widen the two race windows.
->
-> More importantly, this is a wild unlock. The stale unlock can target
-> f_lock of a different live file and invalidate mutual exclusion for
-> state protected by that lock. Turning this into a reliable exploit
-> would require precise scheduling and same-slot reuse and is likely
-> difficult, but the primitive is potentially exploitable.
-
-Reported-by: Qi Tang <tpluszz77@gmail.com>
-Reported-by: Junxi Qian <qjx1298677004@gmail.com>
-Fixes: 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guidong Han <2045gemini@gmail.com>
-Link: https://patch.msgid.link/20260718104406.27897-1-2045gemini@gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ 6.18.y: the upstream patch does not apply because 6.18.y still has the
-  file-scope tfile_check_list instead of struct ep_ctl_ctx, so list_file()
-  keeps its one-argument form and the comment above struct epitems_head
-  is the older one. The change itself is the same: pin the file with
-  file_ref_get() in list_file(), drop it with fput() in unlist_file().
-  This backport was prepared with the help of Claude, an AI coding
-  assistant, which resolved the conflict and tested the result. ]
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
+Link: https://patch.msgid.link/20260831-skb-ext-prep-work-v1-1-ecc2a8542fd9@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 0f48b1d42710 ("net: fix xfrm_state refcount underflow and leak in skb_ext COW")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/eventpoll.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ net/core/skbuff.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/eventpoll.c b/fs/eventpoll.c
-index 25eaddff35700..d301feb69c82a 100644
---- a/fs/eventpoll.c
-+++ b/fs/eventpoll.c
-@@ -404,11 +404,13 @@ static struct kmem_cache *pwq_cache __ro_after_init;
- 
- /*
-  * List of files with newly added links, where we may need to limit the number
-- * of emanating paths. Protected by the epnested_mutex.
-+ * of emanating paths. Protected by the epnested_mutex. The ->file field holds
-+ * a reference to the associated file while the head is on the list.
-  */
- struct epitems_head {
- 	struct hlist_head epitems;
- 	struct epitems_head *next;
-+	struct file *file;
- };
- static struct epitems_head *tfile_check_list = EP_UNACTIVE_PTR;
- 
-@@ -426,6 +428,16 @@ static void list_file(struct file *file)
- 
- 	head = container_of(file->f_ep, struct epitems_head, epitems);
- 	if (!head->next) {
-+		/*
-+		 * The caller owns a reference to @file or holds the ep->mtx for the
-+		 * epitem that led here. The latter blocks eventpoll_release_file()
-+		 * before the file allocation can be freed and reused. A dying leaf
-+		 * can be skipped since removing links cannot increase the reverse
-+		 * path count.
-+		 */
-+		if (!file_ref_get(&file->f_ref))
-+			return;
-+		head->file = file;
- 		head->next = tfile_check_list;
- 		tfile_check_list = head;
- 	}
-@@ -435,15 +447,18 @@ static void unlist_file(struct epitems_head *head)
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 6b9b11f8d067a..0a2131b0b1f77 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7286,8 +7286,12 @@ static void skb_ext_put_sp(struct sec_path *sp)
  {
- 	struct epitems_head *to_free = head;
- 	struct hlist_node *p = rcu_dereference(hlist_first_rcu(&head->epitems));
-+	struct file *file = head->file;
- 	if (p) {
- 		struct epitem *epi= container_of(p, struct epitem, fllink);
- 		spin_lock(&epi->ffd.file->f_lock);
- 		if (!hlist_empty(&head->epitems))
- 			to_free = NULL;
- 		head->next = NULL;
-+		head->file = NULL;
- 		spin_unlock(&epi->ffd.file->f_lock);
- 	}
- 	free_ephead(to_free);
-+	fput(file);
- }
+ 	unsigned int i;
  
- #ifdef CONFIG_SYSCTL
++	if (!sp->len)
++		return;
++
+ 	for (i = 0; i < sp->len; i++)
+ 		xfrm_state_put(sp->xvec[i]);
++	sp->len = 0;
+ }
+ #endif
+ 
+@@ -7310,10 +7314,8 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
+ #ifdef CONFIG_XFRM
+ 	} else if (id == SKB_EXT_SEC_PATH &&
+ 		   refcount_read(&ext->refcnt) == 1) {
+-		struct sec_path *sp = skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH);
+ 
+-		skb_ext_put_sp(sp);
+-		sp->len = 0;
++		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+ #endif
+ 	}
+ }
 -- 
 2.53.0
 
