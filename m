@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443610;
-	b=1FFouom5CVwsihc3wlFG/FD2Aw06tM/bQmWh2sbbGwRu+JU7SqTQfJqIiqGEbwUHWEXk
-	 5BBfLuSKslwNmVKWeXKD1KFvuDRzy2RERl7LRai5BJjCQPQTBWMHqq3AmCpavMtexWf9R
-	 5g4UARZrJ5qMkVTPAI9dpUNo7NR9DmvdNwnVeEy2eoI4249AEvJ94N+nAKPIQY6D0CuJk
-	 TzxvuzdtxdgNnCWE1vbAybydfF4KMgdNhxFUMV7Bf7hQ1B4bxVR8+FKUAegYWitoo1+Uo
-	 WGrmx6cV3TmuQv2h8VNvamdP/T7K8/cLhSO+4zK3cPECJ0wTPOk2Wwl3n0H5X8brs1w==
+	t=1797443613;
+	b=OV2fQcDoMNckZx6au9EmEI0XyhWHkDc9Fgq/EUX68c7oqSgdF4rV1MJ08E9z51Vz0kyY
+	 yDI9G7RFXmcCwzgCjNiFfIx1ss6O50yBu7vUiAYx2nOOY21MTfpvRlGn9PyCc2bohrBbA
+	 8TPiy8P3VVETwjJhdIuXy1CoT7Bc/X0aGy6Uv6xvPpP5kGB7Qn2PAB75RjOxyoZUUNgnY
+	 2GBdQw8RFR5JpnbMkkrbHVqxt2FD+YIdUnNjNkPFBYx3Dch7uWYLQPhwqmFhmyep0cINA
+	 FUjvgbeVCBdyoogZTyys2oCVzIqUj5I+3dBJ8VIDgGwlPm0z1XpYwXhqxPyfTPnJjcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e6MaIIIWnH6XVCgJ/Fto6Rk7LjTTDCOS4Tjc5oAh8zI=;
-	b=stGYIbFAsSdBD5kcdEZPU3bAA+QgNG5fclCpvUErtSRC8wJ2bKNPiWqhtlh98lYeIhBR
-	 BASV19EeuVC92lbD3PeQXeJoNJJhVTcwIUk9zbVzsz+xtBNx9N6TQpg2FsdyjaRRBGvny
-	 3tF1U5Bih4DTtA4+JDPa7zX4AnDBnPL8gt7WRXQQAEF9NUtjL+aB43YU6UPxFILuI7eCZ
-	 OBk4hitmjy2TTZ0E1rMb1TGX6DwRpSraFZjPIQz52kjoCkmtwfwQKWvXmLQ7bsvq1wE3t
-	 bcLKgkXUPa6kATsyaIVE9yTmraTbnd3HlN3/9x/XrmJniHuOqMeQbfKPyOSEvdTpTuQ==
+	bh=ENZw13p0v/t84Qs6Mb56X1Y4osfVQOiNdGF/kZtL/6o=;
+	b=sdYauUWyBs9ZrWQNRtryh83eBAM8LWHbseJ43eupJJDTFedGpl1e8XghBTvTfjCdL410
+	 FdDC2yBjzkOuFdW5jZvVX4F+OS7K7uR44R1o8zU1HGRBWWJrvA7Rwi1Bdz/sy2pnpzdfZ
+	 gLjfU7GW0DTcxQa/oueMFnF+IAwjEG/KHeljz+V+1kdtM6ZrYfjRnLWJGB/miFfFkbG1+
+	 M3GCpAxAZSBq9IUfSL2UXlaEYYjQ486tgVYjL3dpOI4FnERUffhxSc1R+hceRCMpnmgIS
+	 YuA3YEkYmW5AOZezFIjgKawPZvh2JIHpZGG1fKawT/3evqJBLw2xM+4jTwnSGg+rQcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GDpWyVcz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pr9jl0mh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A4C606A31D;
-	Wed, 16 Dec 2026 17:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F826606A320;
+	Wed, 16 Dec 2026 17:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GDpWyVcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F501F00936;
-	Wed, 16 Dec 2026 17:53:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pr9jl0mh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8269B1F00936;
+	Wed, 16 Dec 2026 17:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443610;
-	bh=e6MaIIIWnH6XVCgJ/Fto6Rk7LjTTDCOS4Tjc5oAh8zI=;
+	s=korg; t=1797443613;
+	bh=ENZw13p0v/t84Qs6Mb56X1Y4osfVQOiNdGF/kZtL/6o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GDpWyVczrQGJHP/rW73+gLGLMhc8upSnbMectA505dwTIu7PEvTe/MSExIV/UkQbM
-	 1kAEfK8Ce1ClKnsTx1kurgHf6uO0K1znDp/bWOik9pjscGHFW5ahXfRbPI9IhMDcWG
-	 LedOoIquT8IKl8p9WkJKafjCs/7AlHU4Opi7B36A=
+	b=Pr9jl0mhlPcVNxVG9p5VZMSbT8f1VbEEiVhEXPzSA/Qnog6UtXxBDpnfBxp8XmY4i
+	 NBDdurdT0aTrUN8H04r/fDEWocFCJFn0cpVG5sUGn5JGYWhEUsQYj6ERQqJd3nUAc1
+	 LMeH0V0OD8TghLyqVO1vA4zUJhWZ+2nIiKfbxI+s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 409/631] gpio: avoid undersized array bitmap in get fastpath
-Date: Wed, 16 Dec 2026 15:49:45 +0100
-Message-ID: <20261216145304.900871118@linuxfoundation.org>
+Subject: [PATCH 6.6 410/631] bpf: Reject kprobe_multi links on coming modules
+Date: Wed, 16 Dec 2026 15:49:46 +0100
+Message-ID: <20261216145304.926183938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,44 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
+[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
 
-The array get fast path passes the caller's value bitmap directly to
-get_multiple(). The bitmap is sized for the requested array, but
-providers such as gpio-sim process it for the entire chip. With a
-128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
-bitmap_replace() reads and writes two words when the caller has
-allocated only one. The second word is accessed even though its mask
-is zero.
+bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+if a probed module fails to load.
 
-Use the existing per-chip path when the chip needs more bitmap words
-than the caller provides. That path uses a chip-sized temporary bitmap
-and copies only the requested values back.
+get_modules_for_addrs() pins each probed module with try_module_get(),
+which also succeeds in MODULE_STATE_COMING. But the error paths of
+load_module() and do_init_module() free the module without checking
+refcnt:
 
-Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+    module load                         kprobe_multi link
+    ===========                         =================
+    complete_formation()
+      mod->state = MODULE_STATE_COMING
+                                        bpf_kprobe_multi_link_attach()
+                                          get_modules_for_addrs()
+                                            try_module_get()
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                        bpf_kprobe_multi_link_release()
+                                          module_put()
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
+[ sashal: Replaced module_is_coming() with a direct mod->state == MODULE_STATE_COMING check guarded by CONFIG_MODULES. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/trace/bpf_trace.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 6b269e14c7e5a..8bd75dea223d8 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2915,6 +2915,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 	 */
- 	if (array_info && array_info->desc == desc_array &&
- 	    array_size <= array_info->size &&
-+	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
- 	    (void *)array_info == desc_array + array_info->size) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->gdev->can_sleep);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 8ffd68d62241f..c0e11f7012edc 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -2874,8 +2874,13 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 			preempt_enable();
+ 			continue;
+ 		}
+-		if (!try_module_get(mod))
++#ifdef CONFIG_MODULES
++		/* A failed load frees the module despite references */
++		if (mod->state == MODULE_STATE_COMING)
++			err = -EBUSY;
++		else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+ 			err = -EINVAL;
++#endif
+ 		preempt_enable();
+ 		if (err)
+ 			break;
 -- 
 2.53.0
 
