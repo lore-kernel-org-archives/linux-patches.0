@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439838;
-	b=Pi5shnh+jGUR4TLyckFQAPX+nqcvIQh80I04yqTVH9YhsCAiiy3hAjXDKmxK90nmTO3K
-	 l4lZdeVx27TxvIiFG+yn4MjR+AGFxSgpT8ubKzGX0zLTexZxrx87AxtTWkKU6/3GtDCdz
-	 EGQG0AdmxKr15Gz1vo73SErfQk+QZSse6bQcE4YMHV6p+pEQWKkbqOsqIz3BGLkcPM+kL
-	 z3N/9yzjXYZ93AhaVe6XusNMlBznVfmkMh0kunM4jiGbdWe7vOA18U/oeoGaRayHKIe4v
-	 g/bnuvjZxEHG69CoAUddWYLDZlN8XDvUa+LoiK4e4ckJHp3Bviw1Nx97hiHqwu7eMTg==
+	t=1797439841;
+	b=JVzlPhKdNlBDbX+uOut1cqThQbsfrqaXJSiD1qKaQICI2Y9B9q77fZqsoBsqkqy5OILp
+	 cgF85rFailCDoOhbqTcI6wQVgjz0Plwgcdl7FygvmrPrezqqpMMd+CwVr9F4KaL7I9mpe
+	 TxJgjqo2OupEnNDTg+n98/0qNtotD2rWN+xgpRdN5tsgdT9YkilY9WiA8bE7W7WL9QJTF
+	 r863LWkPJkh+QKKvJNqFA3Zrh0xT0/oqD8yzI4OY+5rD9FUNI6Hnh5TXiPdS0Ijw32Gs9
+	 7aIiIFCcAXXf+h+66QmKYoXhtM+Ae4POUhN2H9Y1n5iWzD2eJwF1qxLdCAzh5lF+JrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H9mBu4TIxM8cmzoyzi255lMDy/C1rqdLBbH33GT+HoY=;
-	b=rHpsM0k2ms+NlZDxSk42sOFR4YFKBShtXuP+5YexY1rg2zo+wn+X3vt3GNdjTQuF04x5
-	 I0K4DvMrYxjLARVbxXhShvJ19x8w7dKc1gmQvLa3bEvZnE62U3Q6wKlfJHQbTL5gWHmhl
-	 LqGR9Z3P+P31seQZS3KDkLHXI98qZbq37w1AVSURly5JRBSQBgTd6uSXdkwIwaKYp11O/
-	 5kRaxmeK4n8pwtCwl+t2Ld3NdUEJ++FITk/ywQP/Y2Jz8pZAwJjMfL5EZOxpOKTet5y64
-	 vYGZDtGgSxqzIX/t/OXKdJnAOz0rsaZOnRuvFV286c3osy1InpOTX7QJjojxE4B1w8g==
+	bh=2JwA13b6iRXbOTtKPOQhYh5jXbw+vv4hrGnQQaHXUfo=;
+	b=udsiQJWtU0aQxeVM2MWd0gAuKQBzn84/PgqNQZ5RAPr1tYDTt5My/wO5q95SPgI6HiDw
+	 +yJu4JMsbOqcprM3qeqKQMys0Q5CN+ZfPgf57IGjLc2WReGw4hhSD1BAC3+VjB0zndkUv
+	 LqCps/Ok1SrvPJ7TwjpFH8UvU9BCbZ+6Gkkauwdr5wlaQYaCZfGQq62UFZoljbdIidCd0
+	 wiJZ4mDkpDAoTJ7UxgH0bAUSht4Xv0+11aXmxHQfs0d+ZCwcxFhUb4SE/ZDVP/RMlVxWg
+	 Lm+y3z2BOBSi4gpmM6bxRBcOmd8Nt41YfNkvNY0OPLcsgKo6ywVtDLWHFEMu6Rmcc2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOmtStJg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l1YAtnMQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD4606A320;
-	Wed, 16 Dec 2026 16:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B2E606A31D;
+	Wed, 16 Dec 2026 16:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOmtStJg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE431F00936;
-	Wed, 16 Dec 2026 16:50:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l1YAtnMQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AC01F00936;
+	Wed, 16 Dec 2026 16:50:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439838;
-	bh=H9mBu4TIxM8cmzoyzi255lMDy/C1rqdLBbH33GT+HoY=;
+	s=korg; t=1797439841;
+	bh=2JwA13b6iRXbOTtKPOQhYh5jXbw+vv4hrGnQQaHXUfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AOmtStJglglOM+u9yFDdqQQJojPwMvEgTIca7OOirC8qlmFWDIzSuNI2oCpvfW2p7
-	 PlMzGAGJObo8Y13Lv4AmGGs0rXz6YGwP6i06t8I2jM6JP5pWpViQbPKqOeLcBMx9tB
-	 klrCJg+2gRiy2MNniJhDL40vRusOa91f4ifdGoMs=
+	b=l1YAtnMQ6e3VX1SVqGyC+8L06RSdF3bTDmS6KMwhva/JRFb31/dsw2ceRwwthPWWK
+	 rNJGXaQoUcz8Re9yAivh6e9YDYZYrP7wPSMscli6lrRSR94uWrTYfsUcN54JHT0J+H
+	 j6X6MYmkh7GYJiCQXuUoCrGI0mN/08d7Z/l4kGNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <lgs201920130244@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 837/986] pmdomain: imx: gpc: remove all initialized power domains
-Date: Wed, 16 Dec 2026 15:51:36 +0100
-Message-ID: <20261216145348.985774028@linuxfoundation.org>
+	Matt Turner <mattst88@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.18 802/986] parisc: Dont enable interrupts in ipi_interrupt()
+Date: Wed, 16 Dec 2026 15:51:01 +0100
+Message-ID: <20261216145348.140058056@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,74 +67,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <lgs201920130244@gmail.com>
+From: Matt Turner <mattst88@gmail.com>
 
-commit 13659f7901f2fb0e0651708f0bd6fda8db72b2fe upstream.
+commit 644c62060ecd36f913771428d11f3d232d611864 upstream.
 
-imx_gpc_old_dt_init() initializes all power domains described by
-of_id_data->num_domains, while imx_gpc_remove() only removes the PU and
-ARM domains.
+ipi_interrupt() briefly enables interrupts between IPI operations to
+"let in any pending interrupts". That dates from commit 7085689ed135
+("[PARISC] Allow nested interrupts"), before commit e58aa3d2d0cc
+("genirq: Run irq handlers with interrupts disabled") made every
+handler run with interrupts disabled.
 
-Use the match data to remove all initialized power domains in reverse
-order. Release the PU clocks after the PU domain is removed.
+Enabling interrupts in hardirq context lets other interrupts nest on
+the IRQ stack, and lockdep rejects it:
 
-This issue was found by manual code inspection.
+  DEBUG_LOCKS_WARN_ON(lockdep_hardirq_context())
+  WARNING: kernel/locking/lockdep.c:4448 at lockdep_hardirqs_on_prepare+0x378/0x490, CPU#0: systemd-sysctl/993
+  ...
+  Backtrace:
+   trace_hardirqs_on+0x108/0x2dc
+   ipi_interrupt+0x268/0x448
+   __handle_irq_event_percpu+0x10c/0x95c
+   handle_irq_event_percpu+0x34/0xc8
+   handle_percpu_irq+0x10c/0x154
+   generic_handle_irq+0x64/0xb0
+   execute_on_irq_stack+0x88/0x100
+   do_cpu_irq_mask+0x408/0x5c8
+   intr_return+0x0/0xc
 
-Fixes: 5a42d1198901 ("soc: imx: gpc: fix imx6sl gpc power domain regression")
+Handle all pending IPIs with interrupts disabled.
+
+Fixes: 7085689ed135 ("[PARISC] Allow nested interrupts")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/imx/gpc.c |   28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ arch/parisc/kernel/smp.c |    6 ------
+ 1 file changed, 6 deletions(-)
 
---- a/drivers/pmdomain/imx/gpc.c
-+++ b/drivers/pmdomain/imx/gpc.c
-@@ -503,7 +503,9 @@ static int imx_gpc_probe(struct platform
- 
- static void imx_gpc_remove(struct platform_device *pdev)
- {
-+	const struct imx_gpc_dt_data *of_id_data;
- 	struct device_node *pgc_node;
-+	unsigned int num_domains;
- 	int ret;
- 
- 	pgc_node = of_get_child_by_name(pdev->dev.of_node, "pgc");
-@@ -520,19 +522,23 @@ static void imx_gpc_remove(struct platfo
- 	if (!pgc_node) {
- 		of_genpd_del_provider(pdev->dev.of_node);
- 
--		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_PU].base);
--		if (ret) {
--			dev_err(&pdev->dev, "Failed to remove PU power domain (%pe)\n",
--				ERR_PTR(ret));
-+		of_id_data = device_get_match_data(&pdev->dev);
-+		if (!of_id_data)
- 			return;
--		}
--		imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
- 
--		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_ARM].base);
--		if (ret) {
--			dev_err(&pdev->dev, "Failed to remove ARM power domain (%pe)\n",
--				ERR_PTR(ret));
--			return;
-+		num_domains = of_id_data->num_domains;
-+		while (num_domains--) {
-+			ret = pm_genpd_remove(&imx_gpc_domains[num_domains].base);
-+			if (ret) {
-+				dev_err(&pdev->dev,
-+					"Failed to remove %s power domain (%pe)\n",
-+					imx_gpc_domains[num_domains].base.name,
-+					ERR_PTR(ret));
-+				return;
-+			}
-+
-+			if (num_domains == GPC_PGC_DOMAIN_PU)
-+				imx_pgc_put_clocks(&imx_gpc_domains[num_domains]);
- 		}
+--- a/arch/parisc/kernel/smp.c
++++ b/arch/parisc/kernel/smp.c
+@@ -181,12 +181,6 @@ ipi_interrupt(int irq, void *dev_id)
+ 					this_cpu, which);
+ 				return IRQ_NONE;
+ 			} /* Switch */
+-
+-			/* before doing more, let in any pending interrupts */
+-			if (ops) {
+-				local_irq_enable();
+-				local_irq_disable();
+-			}
+ 		} /* while (ops) */
  	}
- 
+ 	return IRQ_HANDLED;
 
 
