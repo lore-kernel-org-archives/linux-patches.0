@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440800;
-	b=zbAUbssXLeJ/NRSaCrxKhjABrG6yfft52Ovtx2/VU4urYG14p1fdwKQLgfD9tl0a5Vkc
-	 +GHzL7hjGATBXfLLPDMgoMJL3KFg8+EsYdr6x0z4+fF1UUcS0rujOdkcNjqQoxq/v39IX
-	 X+eAEQzsmkTlFSvs3+lSb+hyEOxEhLBLjCqkpkPpIyAESDB4ttZxnk48/oF7PtIReS+HO
-	 LZI6a3D5ptvYvuY/M/9bRp75rkZpP6GXEi5DkFulMddBcTZHXOvsyuHdKhFxyvHStqzOp
-	 9cIg8QNv6VYxuHzfGhZq5U95tGFaKYaxIKHRmQ3fP+sX2RcGY21+x6yZVvtqOCIfEzw==
+	t=1797440802;
+	b=rhB94Sq5LfNGsT9rSlKGQ0QaIevlhw93WbK+fCPMK8q6B+XbKv2NRUTLWHLHga+x/f3U
+	 m3naCM1k5uQRSbRpoRRlqGlbgrQ06Tz1s0A7J1OAmlKl+uHDAi2PTNXmLDrN4a7dF0Hue
+	 lZKgQJjfBGcPK7BqtRi62ot7/krfbRnnKoHG+J+FkztX9IsMCL6F4CLzknHh3MrbMsDkn
+	 7fAAf/hN6HlypkVHmPLbZMZcwX06JZr9S2YdnrIpQzU1vIxHEY6GLbm7TMFPkN/V5gdz9
+	 WMwLeWIewJ/s0HphIsU5uov5fmvyjTN4tJHvtIeNSnshLcP+yxa1fBElGNYzq1VtLuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440800;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440802;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=r+5gRrgDPgp7uLTCqXdycur7erryyOsP/fP//ioaTT0=;
-	b=IMdOdkI1f8X46/Kvb5b2rm7r8xPyssxQcHjbybsUR4i0tvp4tmJnR/Gzy1OSg2CE58GG
-	 VgCFUbPFFZGcSGLRTY9AiiBv6Qm9TKX4+eVje6278bfbEYOjI8sjoLGOr5VrNwxLTDB7/
-	 CjtjDQXVEmQZOYIWT4SDgRfZ3QWVPwOyMhfc3ikAedKW9hVLG1OY1D67KeIX6Mn6hrq5g
-	 378mIj4ftfydm/Y03CMb2e6x5QtHg3IJ5WX37mQNvyiU/j/KD/exY7ohAUYJRtqrXcV9N
-	 vYDbrINsRs+zNp77IrGc9+VVTiYBM5vb5gl3y1XTTBdw/3i6OHV7MyFF/Xi1NxY2zlQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UpoDACqauXiu7ny5ZREAuDMf+R9ILN0L+XF7Aqiszp4=;
+	b=5twQleWgf+kafYEbkk26oDrZcizuHLHURaIszEMnQTmmlGeHNjsmPNxs4OiE4B4ITx4B
+	 gViJrKHff0b4lqCUrSXnYQ6dZkBixhq1IsHPvr21glwUGJ8kcrLwDzWNKaT52QkxPO6Hz
+	 e+E+RxPYndXObV7ECtFBrURSZblf7zWV4L4hvWwyPcgCblpRdMmNrFplS2mmij6v/gCJW
+	 GjrXsBIAbYJL5+IylbuinwLrvl/AwybfCDw6eii2Ye7Nw8L+FwZWHyOsJIUS3nRhqDQDc
+	 6G03KIvH5rcabg5Zoi4U7P/ZJQRBmEltkQWmrMtK6arj470D7Rq9Lah7S8qkAu7Gbsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twSIWIVV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfautLEN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10EC606A682;
-	Wed, 16 Dec 2026 17:06:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B57FD606A321;
+	Wed, 16 Dec 2026 17:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=twSIWIVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52C221F01569;
-	Wed, 16 Dec 2026 17:06:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vfautLEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17E9E1F01568;
+	Wed, 16 Dec 2026 17:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440799;
-	bh=r+5gRrgDPgp7uLTCqXdycur7erryyOsP/fP//ioaTT0=;
+	s=korg; t=1797440802;
+	bh=UpoDACqauXiu7ny5ZREAuDMf+R9ILN0L+XF7Aqiszp4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=twSIWIVV0mC4/nuI/TrW3rf6F3Fg6tYsiWlQ3aWBwnm1A766Ku7FPmlk5JlgDskvk
-	 POfGoXi1kmNIzzAjc1/Sy80pdA0AfY5bBeAIqXwijaVtFkVuRLGljPGMHPEQIoFPDU
-	 CIXIDAj6OjIYISxe0Li6by/RoQZOBQ7y+nllArYY=
+	b=vfautLENY6eo5B8iK8kT92Iw5QNpbaHRBR85/o2qK0u/HZXE63kcfVFQd4pE/HcNX
+	 QAkuvTqyh734HdR5T6/zf43jHQCJoP7C5eKD/Vo4ufppekDXxPfrAXIIn59L+SiOZS
+	 k3M4OewL5tgXrPDp0g3IBTNhkua+zZjN83EV0uaI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arka Mondal <arka@arkamondal.net>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Andrea Mayer <andrea.mayer@uniroma2.it>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 198/747] iio: dac: ad5758: Fix the 4 mA to 20 mA current range
-Date: Wed, 16 Dec 2026 15:44:28 +0100
-Message-ID: <20261216145311.114089169@linuxfoundation.org>
+Subject: [PATCH 6.12 181/747] ipv6: rpl: unclone the skb before modifying the packet
+Date: Wed, 16 Dec 2026 15:44:11 +0100
+Message-ID: <20261216145310.585180468@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -63,57 +65,77 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arka Mondal <arka@arkamondal.net>
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-[ Upstream commit a6cae12024949f19b0b0a7296ea4bc52be2d5b38 ]
+[ Upstream commit 322fe17ee64e65bab4788a68f40879fe700a54ba ]
 
-Range code 1010 selects 4 mA to 20 mA (data sheet Rev. B, Table 32),
-but the driver describes it as 4 uA to 24 mA. With the reported scale
-and offset, userspace converts raw code 0 to about 0 mA instead of
-4 mA, and full scale to about 23 mA instead of 20 mA.
+ipv6_rpl_srh_rcv() modifies the SRH and the IPv6 destination address
+without ensuring the packet data is writable. The skb may be cloned, for
+example by an AF_PACKET socket receiving on the ingress device.
+ipv6_rpl_srh_rcv() then writes into the packet data shared with the
+clone. A read from that socket can return the modified packet instead of
+the received one.
 
-Describe the range as 4000 to 20000 uA and rename the enum entry to
-match. A device tree that still has <4 24000> no longer matches any
-entry in the table, so probe fails with "range invalid".
+Fix this by replacing the existing pskb_expand_head() with skb_cow(),
+which also unclones a cloned skb, and still makes room for the new
+header. After patch "ipv6: rpl: fix skb->csum updates in
+ipv6_rpl_srh_rcv()", Segments Left and the destination address are
+written into the packet after this call. On failure, the packet is
+dropped with SKB_DROP_REASON_NOMEM.
 
-Fixes: 28d1a7ac2a0d ("iio: dac: Add AD5758 support")
-Signed-off-by: Arka Mondal <arka@arkamondal.net>
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Depends on patch "ipv6: rpl: fix skb->csum updates in ipv6_rpl_srh_rcv()".
+
+Found by the Sashiko review of an SRv6 patch, and reproduced in a VM
+without kernel changes or error injection: an AF_PACKET socket on the
+ingress device reads the modified packet. With this patch, it reads the
+packet unmodified, as it was received. The failure path was tested with
+failslab.
+
+Fixes: a2f4c143d76b ("ipv6: rpl: Fix Route of Death.")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925133807.32-1-andrea.mayer%40uniroma2.it
+Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261206184514.38-3-andrea.mayer@uniroma2.it
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/dac/ad5758.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv6/exthdrs.c | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-index b444c21719853..6be3ceaac5013 100644
---- a/drivers/iio/dac/ad5758.c
-+++ b/drivers/iio/dac/ad5758.c
-@@ -142,7 +142,7 @@ enum ad5758_output_range {
- 	AD5758_RANGE_PLUSMINUS_10V,
- 	AD5758_RANGE_0mA_20mA = 8,
- 	AD5758_RANGE_0mA_24mA,
--	AD5758_RANGE_4mA_24mA,
-+	AD5758_RANGE_4mA_20mA,
- 	AD5758_RANGE_PLUSMINUS_20mA,
- 	AD5758_RANGE_PLUSMINUS_24mA,
- 	AD5758_RANGE_MINUS_1mA_PLUS_22mA,
-@@ -165,7 +165,7 @@ static const struct ad5758_range ad5758_voltage_range[] = {
- static const struct ad5758_range ad5758_current_range[] = {
- 	{ AD5758_RANGE_0mA_20mA, 0, 20000},
- 	{ AD5758_RANGE_0mA_24mA, 0, 24000 },
--	{ AD5758_RANGE_4mA_24mA, 4, 24000 },
-+	{ AD5758_RANGE_4mA_20mA, 4000, 20000 },
- 	{ AD5758_RANGE_PLUSMINUS_20mA, -20000, 20000 },
- 	{ AD5758_RANGE_PLUSMINUS_24mA, -24000, 24000 },
- 	{ AD5758_RANGE_MINUS_1mA_PLUS_22mA, -1000, 22000 },
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index c0d6664b2c16d..682f82cdc08c0 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -587,15 +587,12 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 	skb_postpull_rcsum(skb, skb_network_header(skb),
+ 			   -skb_network_offset(skb));
+ 	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
+-	if (unlikely(!ohdr->segments_left ||
+-		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
+-		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
+-				     GFP_ATOMIC)) {
+-			__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)), IPSTATS_MIB_OUTDISCARDS);
+-			kfree_skb(skb);
+-			kfree(buf);
+-			return -1;
+-		}
++	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
++		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
++				IPSTATS_MIB_OUTDISCARDS);
++		kfree_skb_reason(skb, SKB_DROP_REASON_NOMEM);
++		kfree(buf);
++		return -1;
+ 	}
+ 
+ 	oldhdr = ipv6_hdr(skb);
 -- 
 2.53.0
 
