@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444161;
-	b=MEu0lhaQIVS34uj49z5vXvOouHSr73UHJHFVU19ZaKgYfJR9plwv2vcTsVmUi0JQT9Qo
-	 7XfaMIh6ak8MiYq01tnxPOh8Xo03xKPdbnQo8uY9njDNAvD7iQZp/ZVa3tfAsQcblLQf7
-	 druM9y2+W94yiYZaITM4GoJv8iS5XP3lsjljyBifEt7ksqZYioJLlUGflPf89n13XmZ5q
-	 PcOanM9ayu9XN75TFGoVtCtJNUOAwFT+MDOPHTeKjbyjz0O0FOoEhw1EKx4hleokT8We4
-	 A94ZwTPxF+aeu8LYcg1MziyG5LdcBHmFcoc1EzWvYXiwshdHLZTndMjOzfnDYUl6EWw==
+	t=1797444164;
+	b=JreoPUYNVfHkIC1fRJwMmzHF8ocucrkdJKylKhWsXhorIOOrKuvSXAZ28ZRjICJIu/tf
+	 PnZ4xGX6dhKsAIDt9lr0qqOat/eP/YMUfJh/6Md18p3Omde11/yefUKnYcSLDUs0BZPWB
+	 ZzgEQd+f1Xa2VfSjP7w5zPxItS8qsKepDVKrlX8kblYKnCKvnKCKt2PaMRjel4jyz7PwN
+	 eO3lv1XT20qSuXWEXAQPR/lxwtCQlgKmltN+uFSTBsHzXd91HCkAwCsHpeqSa557te+SO
+	 6bHyLne9Opo5YYbmFIht8mhIXWzgkqNA3wrQY1D1awWbWNRJEK736RTGnVxF3G30WZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444164;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s5O3pzGatRJBlyB1YpamKR+uQ+xV/Iu6o30T5fdQkIE=;
-	b=lLYbtEv+Y6MBp8G05ep9l8VaRoJQktWyWd+xRhIHLqWX9JWm8vFzuskedwz44knFcqb5
-	 NinXk/Eb+8EdGIvBLZtuW4ctVfvSO8lWsVfxBpAS2yioW1bXgmzr5tN3iNtJek8XaSg+b
-	 KDwu+4Z3rx6QDyAGVdjBuz+mI6zcPtpEr90QeEOy/frOpBHgHYw22B4ZG1lbYfpWQwy8A
-	 LgbSUyI6X2c8fmAfCCFY9JWNixAPMlZk0atZJPSh3Tqzi/vGeQgH20vU2x7rc+uiQWgMx
-	 SEIgs3U7FQM/sxAq3fpXjX4+oODnNE+CrZEjyzH1+97wGbLnNMhkI8bB+wTym0I2EOg==
+	bh=zPimDV+zOyBsAg3kXjO9QSFoul9sz9JGBrKciQCAIV8=;
+	b=fhQaHTEtWia1wm7ss1s56Vgj4mAKuBGZRxmb1AGm98scqdIe6+ea9Y9EWJUozoNIXAKg
+	 pcqj5ip4yxrYYcCjqbT4lx0q+ntgzSS1oq3j7yl45BxFWDQVJGDqVVOTmr8fsr1bbcMSv
+	 n7MAKR3Qc3xJpvbW7xFeXXGXqM1Tmfg1Tgu7qiNu+u+eKK3sJOdYGC4x7YXHL6kwPhVsh
+	 eCKTgOkZt4IuA2qJk2sFBujUzodzJ+NEwlQBEa7avK3VdwFAdwUo87AaceaR9DNIheNak
+	 y+Fgso8utSQyFvg3zHk6QzOBWU3+dv4y4Wb0Z2tDmSqHuI5XahCiVkCZrp98Rbrh8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfDFxrfC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1p0gJ+k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A991B606A320;
-	Wed, 16 Dec 2026 18:02:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D473606A31D;
+	Wed, 16 Dec 2026 18:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfDFxrfC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A4C51F01562;
-	Wed, 16 Dec 2026 18:02:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1p0gJ+k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C082A1F00936;
+	Wed, 16 Dec 2026 18:02:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444161;
-	bh=s5O3pzGatRJBlyB1YpamKR+uQ+xV/Iu6o30T5fdQkIE=;
+	s=korg; t=1797444164;
+	bh=zPimDV+zOyBsAg3kXjO9QSFoul9sz9JGBrKciQCAIV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NfDFxrfCS/h4er/fTEO3xM3jXlIrBeR92sNJoO12r9w+CvrEu4R+BwAPavK73J8gS
-	 4qNP0+rLi+NRFGd9hqrRE2oWcnkwuq+Ukjl9B5y0g5dhEMXXzRt0nLLuFid8i7w8dx
-	 Xeznp2/ePLbnp2RNW/8fITi9gDGyV+L5IF1+PY28=
+	b=W1p0gJ+kY4or2WTdPc/O6WCT/rc+RoyPIJa6i2iAkO4x1xXA0dl6L++Iq60EANIn3
+	 PRWCKGPp2miU3Uq8Y+qCxXFvclKY9M6+I134mAMHlK2XbnS+DO5A53/RU236qI29uW
+	 RoGDySeTKnbjMSEF5wxZm10FREbfQ/satidvTCXE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 015/540] fs: reintroduce SB_I_MULTIROOT
-Date: Wed, 16 Dec 2026 15:44:32 +0100
-Message-ID: <20261216145246.637785499@linuxfoundation.org>
+Subject: [PATCH 6.1 016/540] mptcp: pm: dont let listeners pin their netns
+Date: Wed, 16 Dec 2026 15:44:33 +0100
+Message-ID: <20261216145246.663378916@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,137 +69,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
+[ Upstream commit 724ee40d2dda521f5d558e8905d2a5d503042602 ]
 
-On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
-well (again).
+For a "signal" endpoint with a port, the in-kernel path manager creates a
+listening MPTCP socket with sock_create_kern(). This socket is released
+when the endpoint is deleted or, failing that, by pm_nl_exit_net() when the
+network namespace is dismantled.
 
-path_connected() makes ".." fail with ENOENT when the parent isn't
-reachable from the root of the mount anymore. It was added in
-commit 397d425dc26d ("vfs: Test for and handle paths that are
-unreachable from their mnt_root") for directories that get renamed out
-from under a bind mount. To avoid calling is_subdir() for every ".." it
-takes a shortcut. If the root of the mount is the root of the superblock
-every dentry is assumed to be reachable and the check is skipped.
+The MPTCP socket itself holds no reference on the namespace. But its first
+subflow is created by mptcp_subflow_create_socket(), which always calls
+sk_net_refcnt_upgrade(). So the namespace cannot be dismantled before
+the listener is released, and the listener is not released before the
+namespace is dismantled: unless somebody deletes the endpoint, both stay
+around for ever once the last process of the namespace is gone.
 
-That doesn't hold for nfs. By default the client shares a single
-superblock between mounts of the same server filesystem, i.e. mounts
-that report the same filesystem identifier and use the same mount
-options. Those mounts can be of disjoint subtrees, e.g. two
-subdirectories of one export. NFSv2 and NFSv3 provide no way to find
-the common root of these trees so s_root is simply the root of whatever
-subtree got mounted first. For that mount mnt_root == s_root and
-path_connected() never calls is_subdir().
+  unshare -Urn sh -c 'ip link set lo up;
+                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'
 
-This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
-handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
-which nfs raised on every superblock it might share, and
-path_connected() stopped taking the shortcut for such superblocks.
+leaks a namespace, with everything it contains, each time it is run. It
+remains charged to the user's max_net_namespaces limit.
 
-When nfs was converted to the new mount api in commit f2aedb713c28
-("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
-into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
-lost on the way. The changelog doesn't mention it. Nothing else raised
-the flag so from v5.6 onwards path_connected() took the shortcut for nfs
-again.
+Only take the reference if the MPTCP socket has one. A listening TCP
+socket has no timer of its own, and request sockets of a dead namespace are
+taken care of by inet_twsk_purge().
 
-Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
-noticed that the flag was dead, named the fs_context conversion as the
-commit that removed its last user, and removed the flag together with
-the check in path_connected().
+The sockets cloned from that listener for incoming MP_JOIN requests do
+need the reference, for their timers, but inherit sk_net_refcnt == 0. Take
+it when they are created, with __sk_net_refcnt_upgrade(), from the
+previous commit, as this is done in atomic context, and drop the
+connection request if the namespace is already going away.
 
-But the flag was only unused because the conversion had dropped it by
-accident. Et voila, we're back in 2018. Mount two disjoint
-subdirectories of the same export with vers=3 and without nosharecache:
+The TCP listener of such an endpoint is now a plain kernel socket, like
+the MPTCP socket it belongs to: it is not counted in "sockets: used" in
+/proc/net/sockstat any more, and its destruction is not broadcast to the
+listeners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.
 
-    mount -t nfs -o vers=3 srv:/export/a /mnt/a
-    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+the command above, run 1000 times by an unprivileged user. Without this
+patch, all the network namespaces were leaked:
 
-Both mounts share a superblock and s_root is the root of /mnt/a. A
-process sits in /mnt/a/D1/D. Someone with write access to both trees
-renames D into b/sub, either on the server, through another client or
-through a mount of a common parent on the same client. For a rename on
-the server it's enough that anyone looks up /mnt/b/D afterwards.
-nfs_lookup() finds the cached directory inode and d_splice_alias()
-moves the existing dentry under the root of /mnt/b.
+  result: 1000 network namespaces made, 0 taken down, 1000 are left
 
-Now ".." from the old working directory lands in /mnt/b which isn't
-reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
-as well. And if the root of the export is mounted too and someone walks
-down to b/sub through it then the root of /mnt/b gets spliced in below
-it and ".." climbs all the way up to the root of the exported
-filesystem.
-
-This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
-knfsd and both subdirectories mounted over loopback. With this patch
-applied ".." fails with ENOENT instead.
-
-Only mounts whose root is s_root are affected, i.e. the subtree that got
-mounted first and bind mounts of its root. Mounts with nosharecache get
-their own superblock.
-
-Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
-where nfs_fs_mount_common() used to raise it. Like before nfs raises it
-on every superblock it may share, independent of the protocol version.
-That means ".." on such superblocks always goes through is_subdir()
-again.
-
-Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
+Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
-Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Moved the SB_I_MULTIROOT definition from the superblock types header to the general filesystem header. ]
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an
+  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like
+  rds_tcp_tune(). Shorter comments, and describe the condition: any
+  kernel msk. Commit message: how the issue was found, and its
+  symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-8-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Used inline namespace reference and socket count updates in place of sk_net_refcnt_upgrade(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/namei.c         | 4 ++--
- fs/nfs/super.c     | 2 ++
- include/linux/fs.h | 1 +
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ net/mptcp/subflow.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/fs/namei.c b/fs/namei.c
-index d3ce9e1351b51..277b5b9781b2b 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -651,8 +651,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
- {
- 	struct super_block *sb = mnt->mnt_sb;
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 28f7ecef16fe8..9d60c6689bd53 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -809,6 +809,19 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
  
--	/* Bind mounts can have disconnected paths */
--	if (mnt->mnt_root == sb->s_root)
-+	/* Bind mounts and multi-root filesystems can have disconnected paths */
-+	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
- 		return true;
+ 		tcp_rsk(req)->drop_req = false;
  
- 	return is_subdir(dentry, mnt->mnt_root);
-diff --git a/fs/nfs/super.c b/fs/nfs/super.c
-index 9a81f34362930..d1a8cb82a8b2a 100644
---- a/fs/nfs/super.c
-+++ b/fs/nfs/super.c
-@@ -1309,6 +1309,8 @@ int nfs_get_tree_common(struct fs_context *fc)
- 		error = nfs_get_cache_cookie(s, ctx);
- 		if (error < 0)
- 			goto error_splat_super;
-+		if (!(server->flags & NFS_MOUNT_UNSHARED))
-+			s->s_iflags |= SB_I_MULTIROOT;
- 	}
++		/* Children of a kernel listener need a netns ref for their timers */
++		if (unlikely(!child->sk_net_refcnt)) {
++			struct net *net = sock_net(child);
++
++			if (!maybe_get_net(net)) {
++				subflow_add_reset_reason(skb, MPTCP_RST_EUNSPEC);
++				goto dispose_child;
++			}
++			child->sk_net_refcnt = 1;
++			netns_tracker_alloc(net, &child->ns_tracker, GFP_ATOMIC);
++			sock_inuse_add(net, 1);
++		}
++
+ 		/* we need to fallback on ctx allocation failure and on pre-reqs
+ 		 * checking above. In the latter scenario we additionally need
+ 		 * to reset the context to non MPTCP status.
+@@ -1694,10 +1707,13 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
  
- 	error = nfs_get_root(s, fc);
-diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 7e8d570ed839b..02b4dfa201122 100644
---- a/include/linux/fs.h
-+++ b/include/linux/fs.h
-@@ -1459,6 +1459,7 @@ extern int send_sigurg(struct fown_struct *fown);
- #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
- #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
- #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
-+#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
+ 	/* kernel sockets do not by default acquire net ref, but TCP timer
+ 	 * needs it.
++	 * Not for a kernel msk, e.g. a PM listener: it would pin the netns.
+ 	 */
+-	sf->sk->sk_net_refcnt = 1;
+-	get_net_track(net, &sf->sk->ns_tracker, GFP_KERNEL);
+-	sock_inuse_add(net, 1);
++	if (sk->sk_net_refcnt) {
++		sf->sk->sk_net_refcnt = 1;
++		get_net_track(net, &sf->sk->ns_tracker, GFP_KERNEL);
++		sock_inuse_add(net, 1);
++	}
+ 	err = tcp_set_ulp(sf->sk, "mptcp");
+ 	release_sock(sf->sk);
  
- /* Possible states of 'frozen' field */
- enum {
 -- 
 2.53.0
 
