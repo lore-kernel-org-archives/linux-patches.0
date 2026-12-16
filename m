@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438678;
-	b=b9FkVBCSZwUS4zeCT2ZXykP3J3PMF0X0yaaJiO6fCHvdDL+xBJVdg9rraHpJyt6tuT6J
-	 2et/++894d28fRpwSkBPoqLmecIzzrUbAT6FOC0PAARneSDiGD20yV3XYy4Nr3f2NTMLb
-	 /cbXQnm5NYUu/e9ZUwzQ3SLqWBmSQoCL69irgTU6LQ3UulgEEDEx79rGsvwM4GLIMQNSL
-	 BKk+tHRVRlFNueGvfNTLa8tBvNTC9r0Efmx8h0QfF+xwfee/2Z5dJlOKsrR3uq0EtvEgF
-	 mnvIFpmoxS+Twm5IEw/lv9dw4nsMhL8jV1zkcg4IShE+WVc3QTqC3m3OOpm2VBgrxLQ==
+	t=1797438680;
+	b=m1YbAqLNlbC0C33NeP529IyW1IVbiQrtNDAUJQIEFiJr0NOWNZCWVrDHfFNbnH4I84rZ
+	 eXfepCzOu6sOVMaBVyXopoOwqknzpnFMoVUxStt9mDe1HDzpFHFsiLAFTI0KbKf7K4TyS
+	 ULQ1IRLFg9l3kDInJbLqYCxj4MWu7OINkSB0/oiBV8PbWd2tWu0s/ojWBYPn98Bn1fJm9
+	 Qq+pCR9QNRQnr/Djgq4NA2GDd4i3lKQgjaK1yNGR68P7QTCU/+oWl052orfhpXeTJpdz4
+	 6w0/lXIFl8z7W396rgQNpGZkPnXIy4PyGvXJhxCPQ7MFC3+JzgxnFxWwDZLDK2r27UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=agK0TM+zUZwjWLtun3R+OqosVh9FLhcCSLc+WcRD6j4=;
-	b=SCM1NcCKyWIgBvx3RWr8sONOylBZk7IUhN/rHq7NKEsm8i2vwEMQA0m6SAc0NGHZtM/A
-	 O2GfRMeh/vgaQdlFUr99ABc51qwIMytTVM1NmU87vTlXpO536AJPnEcni/RV5FWJpcdOz
-	 r3Nbi0r3BIRADxGrhQA2DZol55ZtDBT1tE1iGgTz4leD0esE1HxLYl2NkDaTTZqIMjgHP
-	 V6jyha+7tK7tAPHTxrC47Qj9pH5a9XQt2nVMEnCItK4CNkL8CBjUKk4+m/tOsmR3qxh9q
-	 FzBATNiVJh5y/vmyvMXQbKkeJRJAzkB4H0QV5fQgH/EEmS94WAEPUJbxR70zHjFssyA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L8Yq7K8WYTlhcI7wostnTyOe5Yv7OrVzkf3ca8YzqVA=;
+	b=4pVji89A/VjubxXjmd0qwZZLeLbHMoLUaye4d26eDT2627bPIYIGrKTnTIGFF/u3oCfv
+	 pidFylwdBGOSED5YqxC4vc2cVOsi15vWagd4H5GaxFPXYm97GhpDU0DgCpJ9PQrjFSdSO
+	 lw7dY2ipEp8KoWfPCuctTDSaB8nzFGDpkEyDyNpyV4IQVq+yGeeHeFe2+2/FzYoWlAM2G
+	 x9zMikrNTjpR0F1nWbmJpZjH169tqbdhZlAxMSRg5cg0F+B0j/oX1OjpAUm6qEB2VWV3g
+	 uOcoUeMYYMhY3HciVmqSFKFmnY5hrsi5CgoHEAACPZCLOiaL5BBVgNZWbevYN7CrQag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUqDhSlg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RsZKICdB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D35B606A31D;
-	Wed, 16 Dec 2026 16:31:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D53606A321;
+	Wed, 16 Dec 2026 16:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUqDhSlg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58F7A1F0156B;
-	Wed, 16 Dec 2026 16:31:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RsZKICdB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C001F00936;
+	Wed, 16 Dec 2026 16:31:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438677;
-	bh=agK0TM+zUZwjWLtun3R+OqosVh9FLhcCSLc+WcRD6j4=;
+	s=korg; t=1797438680;
+	bh=L8Yq7K8WYTlhcI7wostnTyOe5Yv7OrVzkf3ca8YzqVA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sUqDhSlg1q83E1IdO9K1UhGRv9OZ/ebfEvqVaqMzANqcjTSmfZ0A3Oce23m1Tcby8
-	 YFd5qMxFn4zUV4NbJZclxf8AbF6/x/sx5nwUlxXBvqOJEoAHnyi+rDiUgzQkbHodp3
-	 p3DXS3J3SRevCAw8Oo+VGl9q0Ap36G/KruKkmt4Y=
+	b=RsZKICdB7ADpoUgu+6Ztb+xRFB1s417iUSPTJ/j6RNuf3K0Ah7d4TJpdteQ56mXVh
+	 8ZPigCEI2BC2UgrN7cgweUehgewGvUYsoRGHpNaihvTmrI3nDZHgftDQVZDSnBwNZP
+	 MHHPTns6UVxm97NRFMX3F1ORyu+WF8TRMxceI0p4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
+	J Sangster <jdsangster24@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 427/986] ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
-Date: Wed, 16 Dec 2026 15:44:46 +0100
-Message-ID: <20261216145339.360219177@linuxfoundation.org>
+Subject: [PATCH 6.18 428/986] ALSA: usb-audio: Skip controls of UAC2/3 mixer units with short bitmap
+Date: Wed, 16 Dec 2026 15:44:47 +0100
+Message-ID: <20261216145339.383963309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,64 +61,89 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ismaïl Bahloul <ismail@ismailbahloul.com>
+From: J Sangster <jdsangster24@gmail.com>
 
-commit d6d13c617d694beea9f5b00b1395bb466533b0ed upstream.
+commit 627cd316a87bc3565058d8fdec33cc1274827f92 upstream.
 
-The Babyface Pro mixer controls keep their register index and their
-value in private_value as idx | (val << SND_BBFPRO_MIXER_VAL_SHIFT).
-Commit e9606148a671 added the main outs at index 992 and widened
-SND_BBFPRO_MIXER_IDX_MASK from 0x1ff to 0x3ff, but left the value
-shifted by 9, so bit 0 of the value now lands on bit 9 of the index.
+Since commit c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer
+unit matrix evaluation"), parse_audio_mixer_unit_v2() returns -EINVAL
+when the bmMixerControls bitmap doesn't fit in the descriptor.  The
+error propagates to the feature unit that takes the mixer as its
+source: parse_audio_feature_unit() returns before building any control,
+so the whole output path loses its volume and mute.  Before that
+commit, the parser stopped at the overflow and returned 0, and the
+units after the mixer got their controls.
 
-Writing an odd value to a crosspoint (index below 512) therefore sets
-bit 9 of its index: every later write to that control goes to register
-idx + 512 instead, and the control reads back as value | 1, until the
-module is reloaded. alsactl restore of a saved odd value does this at
-every boot. The main outs already have bit 9 set, so they always read
-back odd (an unwritten one reads 1) but keep their register.
+The Creative Sound Blaster AE-X (041e:32b6, Realtek ALC4082) has two
+such mixer units, 36 and 42: 3 input pins, 2 output channels and
+bLength 16, i.e. no room for the 1-byte bmMixerControls that UAC2
+requires (bLength = 13 + p + N).  They feed FU 29 (Headphones OT 21)
+and FU 30 (Speaker OT 22).  Since the backport of the commit above
+(v7.3.6) the card logs
 
-Shift the value by 10 bits. The 18-bit value still fits.
+  usb 1-1: invalid channels for MIXER UNIT 36: input=3, output=2
+  usb 1-1: invalid channels for MIXER UNIT 42: input=3, output=2
 
-Seen on a Babyface Pro FS in class-compliant mode, on 7.3.6, writing 1
-then 32768 to "PCM-AN1-ADAT3 Playback Volume" (index 168). Without
-this patch the second write goes out with wIndex 0x02a8 (index 680)
-and reads back 32769. With it, every write goes to index 168 and
-reads back exactly.
+and has no playback volume or mute at all.
 
-Note for users: a state saved by alsactl on an affected kernel holds
-1 for any main out that was never written. The old kernel skipped
-restoring it, since the control already read 1. With this fix the
-write goes through and sets that main out to 1/65536 (about -96 dB),
-so those outputs come up nearly silent until the level is set again.
+Treat a missing or too short bitmap like a mixer without programmable
+controls: parse the sources, but create no mixer controls, so the
+bitmap is never read.  Unlike the parser before the commit above,
+which stopped at the first input pin, all sources are parsed now, so
+the feature units on the other input pins (on the AE-X, the mic
+monitor mute/volume units 35/38/41/44) get controls as well.  The
+limit of 256 matrix entries stays a hard error.
 
-Fixes: e9606148a671 ("ALSA: usb-audio: Add input gain and master output mixer elements for RME Babyface Pro")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
-Link: https://patch.msgid.link/20261209160813.28623-1-ismail@ismailbahloul.com
+Fixes: c01fb2ed90c0 ("ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: J Sangster <jdsangster24@gmail.com>
+Link: https://patch.msgid.link/20261207165548.334403-1-jdsangster24@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/mixer_quirks.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/mixer.c |   20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
---- a/sound/usb/mixer_quirks.c
-+++ b/sound/usb/mixer_quirks.c
-@@ -2770,7 +2770,7 @@ enum {
- #define SND_BBFPRO_MIXER_MAIN_OUT_CH_OFFSET 992
- #define SND_BBFPRO_MIXER_IDX_MASK 0x3ff
- #define SND_BBFPRO_MIXER_VAL_MASK 0x3ffff
--#define SND_BBFPRO_MIXER_VAL_SHIFT 9
-+#define SND_BBFPRO_MIXER_VAL_SHIFT 10
- #define SND_BBFPRO_MIXER_VAL_MIN 0 // -inf
- #define SND_BBFPRO_MIXER_VAL_MAX 65536 // +6dB
+--- a/sound/usb/mixer.c
++++ b/sound/usb/mixer.c
+@@ -2345,15 +2345,29 @@ static int parse_audio_mixer_unit_v2(str
+ 	struct usb_audio_term iterm;
+ 	int pin, och, err;
  
+-	if (input_pins * num_outs > 256 ||
+-	    mixer_bitmap_overflow(desc, state->mixer->protocol,
+-				  input_pins, num_outs)) {
++	if (input_pins * num_outs > 256) {
+ 		usb_audio_err(state->chip,
+ 			      "invalid channels for MIXER UNIT %d: input=%d, output=%d\n",
+ 			      unitid, input_pins, num_outs);
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * Some devices have no or a too short bmMixerControls bitmap.
++	 * Failing here would drop the controls of the units that take
++	 * this mixer as their source (e.g. the output volume), too, so
++	 * treat it as a mixer without programmable controls: parse the
++	 * sources, but don't create mixer controls.
++	 */
++	if (num_outs &&
++	    mixer_bitmap_overflow(desc, state->mixer->protocol,
++				  input_pins, num_outs)) {
++		usb_audio_info(state->chip,
++			       "MIXER UNIT %d: bmMixerControls too short (input=%d, output=%d), no mixer controls\n",
++			       unitid, input_pins, num_outs);
++		num_outs = 0;
++	}
++
+ 	for (pin = 0; pin < input_pins; pin++) {
+ 		err = parse_audio_unit(state, desc->baSourceID[pin]);
+ 		if (err < 0)
 
 
