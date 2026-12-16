@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441580;
-	b=U8KmiujEtKVpexOqu0WE0uDVDmqOuwPoSbvFNERb8FBeyv9mx/0IDfi3fEujzP2ItYTE
-	 GsjGufRKh7yrt0F5Gc2Pg4d9xeCalkFhzUkroRLSqH1n/6CRWL3eujbtkvuSi1kXk8uH8
-	 974d+77o8sd+2+sam63ASIl/hU2NcNTlkPNma6Lo5/oZRjsjCdoQgVEDkwuG+6XXxD5HB
-	 AQJZ5db8cUeuwhk53ZLl7PbzjfBFh0HSoVXcd8QwqO9nmeVkUiyyOTIVtcnrm+UTCSFfE
-	 zthTGV2VBCVZMIhIRYCtKwbUm0Q3ixc609U/iZP8rSD5ks6k24b7pD63SP/RaY5et8Q==
+	t=1797441583;
+	b=rO/ToSu+yTkj5CtOyUJskmmxGbsFWOGjmuqLXxufq6mJq49itCJMTE4R49cEzcKg2mku
+	 i4WCMhPkNd0Cv1VIAC+1/F5hzynFBjrUaNapQeIzVTZjzdG/NRpKnm7GkpEBYOvkp2JBO
+	 W79p9N6XjH1mrwSwtsBMwu0BKMT3kne0t1q/VtZRwqJ+Yue8LLP1eS5TPwLnjLUZbdUQS
+	 +njqxa2WHl+hzx6NxYMBmXXPyGkr7cvobk/yi56Pj6JUkc430wEXuF9MYZ1FVsqL+wQzd
+	 ORTMY6LXA2OHjvJTKdmH0YN7ohmEk7+KSLJ9L681ySkX+ukaBZ6+Ly5lWg4ojmfpbxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ni5MtyPklbY6JhbJsELq11yZEvlbsNkMt3XjSziAyIE=;
-	b=Dc956P7WgXee4ELhojap9o5POo25oRiUHomV8iCpKldVVBfDW3iRYv/wi/Oi4eRtANlt
-	 veI7rY7Y0LznpC4z4QFaiTYDh/Q/3DokWJFjU4L0LdQ9FGBAyPatERcI9Ok4yMUKXovvo
-	 C9RHxE0KGwberfnV49Em4kE+5wI4Bq+DbXvkHrDmMI4N1SXGS4N4kKBMGZxy/NSUpjYJ3
-	 GooIOGkmWlZNG2NkmdV0Hr31ihk7rsxFlGnDdCyj2yZgn+ORWp97isvC1vWFLy9NTcsfW
-	 s3AwTDHXU6UqN7nZy+GFnOUUFjutvgvlltvOv41WpWM9OOYUlvDJxD8uw8pFCmSmM+A==
+	bh=I6HCZx5kv/QC83n/iMTZodrWMGvOt0Pl5UyE8zYbrVk=;
+	b=qXcLBdE2bBI2BLVcO4aBRFvXLYOUlO0xq7+g1FXcAUTwZL3HDLVkdqoBzS+AJGuodHfD
+	 DDRKLlftv9bxlzIxRUmI47AYuwOh6voh3stJWGuSXlit2SqeHBEaIzYPktJU1M106mSBa
+	 sNsPETcHnhZihSFnct3QhkHsDvUyB4yX2f3K6KwiY8cGGHz9n9yvRLnLDgTqjNnTtmpwS
+	 wGGEgeCk3I3Cy49uz1Avkp4f56q835NKzF6oTZJDU9Dv+Wt280dIXAaPvfR1jYEYh+73M
+	 w5M5WbWTU7gvgwOwv7IkQzwD1Al+ow1OynFviYpUXLdkKu93p43rU7QFazPFhq+WoJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PkUMyT9+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ocS5RoPY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66537606A31D;
-	Wed, 16 Dec 2026 17:19:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFC1606A31D;
+	Wed, 16 Dec 2026 17:19:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PkUMyT9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B212C1F00936;
-	Wed, 16 Dec 2026 17:19:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ocS5RoPY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80BF51F01562;
+	Wed, 16 Dec 2026 17:19:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441580;
-	bh=ni5MtyPklbY6JhbJsELq11yZEvlbsNkMt3XjSziAyIE=;
+	s=korg; t=1797441583;
+	bh=I6HCZx5kv/QC83n/iMTZodrWMGvOt0Pl5UyE8zYbrVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PkUMyT9+c4E4b7jSaAArHfH4vGlUCEyPRq6u/0t4oRXanpFIUcNA610ot78bVQd3z
-	 ypy4Ir/fw+FFjq579BHPFfe4VB5SzRtSvlismj+9RjawvlI6S/A+WCC3d2F3a6rV4e
-	 nk/p437p80LDJ8xptb7QisDJpT4i4MTEaPiGpjPw=
+	b=ocS5RoPYIG9yLp7TrOWRmBKdUQk8QK19twhL2SRb1N6QTeeJPvp3J3dMjJzOrlVq0
+	 /YZEQ6kFvWE+I2yvDoPINzyA+U5RZGmnapJ9m0FiAx2Ta1KcgAenkM+Ao7BYPUxaRf
+	 MJtHwIAKsw5E/FM7Me8RzjMzUenfQmMe7vxyfFpw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 476/747] net: dont leave napi->timer queued when deleting a napi
-Date: Wed, 16 Dec 2026 15:49:06 +0100
-Message-ID: <20261216145318.881724204@linuxfoundation.org>
+Subject: [PATCH 6.12 477/747] drm/xe/guc: Scale suspend wait timeout with preempt timeout
+Date: Wed, 16 Dec 2026 15:49:07 +0100
+Message-ID: <20261216145318.904218186@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,110 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 
-[ Upstream commit c1c39137dcc3134010566ff29a81c93124efa539 ]
+[ Upstream commit ce10d93a1e9e4cb461ce040fea30af136e4fc316 ]
 
-A napi can be freed with its timer still queued.  napi_disable()
-cancels napi->timer, but napi_complete_done(), busy_poll_stop() and
-napi_suspend_irqs() start it without owning the napi and can do so
-right after the cancel.  netif_napi_del() only waits for that start to
-finish:
+The suspend wait uses a fixed 5s timeout, but preempt_timeout_us can be
+set up to 10s via sysfs, causing queues to be banned while GuC is still
+legitimately preempting. Extend the timeout by preempt_timeout_us and
+min_run_period_ms.
 
-  Task A (epoll_wait)                  Task B (queue reset)
-  napi_suspend_irqs()
-    rcu_read_lock()
-    napi = napi_by_id(id)
-                                       napi_disable_locked(napi)
-                                         hrtimer_cancel(&napi->timer)
-                                         napi_hash_del(napi)
-                                       netif_napi_del_locked(napi)
-                                         synchronize_net()
-                                         /* waits for Task A */
-    hrtimer_start(&napi->timer)
-    rcu_read_unlock()
-                                       kfree(rq)
-                                         /* timer still queued */
+v2:
+- Use long for ret to match wait_event_*_timeout() return type (Sashiko)
+- Skip preempt_timeout_us for multi-queue secondaries (Matt Auld)
 
-With netdevsim and debug objects:
-
-  [    3.073483] ODEBUG: free active (active state 0) object: 000000001504358f object type: hrtimer hint: napi_watchdog+0x0/0xa0
-  [    3.073515] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#0: napitimer/66
-  [    3.079603] CPU: 0 UID: 0 PID: 66 Comm: napitimer Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
-  [    3.084822] RIP: 0010:debug_print_object+0x1ae/0x3b0
-  ...
-  [    3.103822] Call Trace:
-  [    3.104408]  <TASK>
-  [    3.105933]  debug_check_no_obj_freed+0x496/0x5f0
-  [    3.109988]  kfree+0x33a/0x510
-  [    3.110715]  netdev_rx_queue_reconfig+0x357/0x580
-  [    3.111780]  netdev_rx_queue_restart+0x8f/0xc0
-  [    3.113924]  nsim_qreset_write+0x24d/0x350
-  [    3.117832]  full_proxy_write+0x109/0x1d0
-  [    3.118741]  vfs_write+0x1e3/0x1250
-  [    3.124758]  __x64_sys_pwrite64+0x18c/0x250
-  [    3.129645]  do_syscall_64+0xfb/0x590
-  [    3.131385]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Without debug objects, napi_watchdog() later runs on freed memory.
-
-Cancel the timer in __netif_napi_del_locked() right after clearing
-NAPI_STATE_LISTED, and start it in the three callers through a helper
-that cancels it again if LISTED is already clear.  Either the delete
-sees the queued timer or the start sees LISTED cleared.  The helper
-uses hrtimer_cancel() since hrtimer_try_to_cancel() doesn't dequeue a
-timer that is queued again while napi_watchdog() runs.  This also covers
-__netif_napi_del() callers that run their own grace period, and
-free_netdev().  With the fix, debug objects don't report a freed active
-timer anymore.
-
-Fixes: 6f8b12d661d0 ("net: napi: add hard irqs deferral feature")
-Fixes: 3fcbecbdeb04 ("net: Add control functions for irq suspension")
-Fixes: 58e2330bd455 ("net: napi: Avoid gro timer misfiring at end of busypoll")
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-Link: https://patch.msgid.link/20261123-napi-timer-cancel-v2-1-00e6fc1be30f@columbia.edu
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Applied the __netif_napi_del_locked() change to __netif_napi_del() instead. ]
+Fixes: 627c961d672d ("drm/xe: Add timeout to preempt fences")
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261123123436.2114961-3-himal.prasad.ghimiray@intel.com
+Signed-off-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+(cherry picked from commit 71b89ce9fc48ad6364b62a3ae024fee6169a0e3f)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: Adapted the change to guc_exec_queue_suspend_wait() instead of guc_exec_queue_wait_suspend_done(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 408ff2d37bd8d..b79d3f29d4fb2 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -6501,9 +6501,16 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
- 		return false;
- 	}
- 
--	if (timeout)
-+	if (timeout) {
- 		hrtimer_start(&n->timer, ns_to_ktime(timeout),
- 			      HRTIMER_MODE_REL_PINNED);
-+		/* Pairs with test_and_clear_bit(NAPI_STATE_LISTED)
-+		 * in __netif_napi_del().
-+		 */
-+		smp_mb();
-+		if (unlikely(!test_bit(NAPI_STATE_LISTED, &n->state)))
-+			hrtimer_cancel(&n->timer);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(napi_complete_done);
-@@ -6954,6 +6961,11 @@ void __netif_napi_del(struct napi_struct *napi)
- 	if (!test_and_clear_bit(NAPI_STATE_LISTED, &napi->state))
- 		return;
- 
-+	/* Full barrier implied by test_and_clear_bit()
-+	 * pairs with napi_complete_done().
-+	 */
-+	hrtimer_cancel(&napi->timer);
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index b62743004cab2..e8d33aff0b5f1 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -1653,7 +1653,19 @@ static int guc_exec_queue_suspend(struct xe_exec_queue *q)
+ static int guc_exec_queue_suspend_wait(struct xe_exec_queue *q)
+ {
+ 	struct xe_guc *guc = exec_queue_to_guc(q);
+-	int ret;
++	long timeout;
++	long ret;
 +
- 	napi_hash_del(napi);
- 	list_del_rcu(&napi->dev_list);
- 	napi_free_frags(napi);
++	/*
++	 * The SUSPEND worker may sleep up to min_run_period_ms before disabling,
++	 * and GuC may then take up to preempt_timeout_us (sysfs tunable up to
++	 * XE_HW_ENGINE_PREEMPT_TIMEOUT_MAX) to preempt the context. Keep the
++	 * historical 5s as slack on top of both.
++	 */
++	timeout = HZ * 5;
++	timeout += usecs_to_jiffies(READ_ONCE(q->sched_props.preempt_timeout_us));
++	if (q->vm)
++		timeout += msecs_to_jiffies(q->vm->preempt.min_run_period_ms);
+ 
+ 	/*
+ 	 * Likely don't need to check exec_queue_killed() as we clear
+@@ -1664,7 +1676,7 @@ static int guc_exec_queue_suspend_wait(struct xe_exec_queue *q)
+ 					       !READ_ONCE(q->guc->suspend_pending) ||
+ 					       exec_queue_killed(q) ||
+ 					       guc_read_stopped(guc),
+-					       HZ * 5);
++					       timeout);
+ 
+ 	if (!ret) {
+ 		xe_gt_warn(guc_to_gt(guc),
 -- 
 2.53.0
 
