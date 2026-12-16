@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438929;
-	b=Fy3y+hZBrcbX1Gt0me912okqqVLSoc1AbkFys1+uyCzzZhJnvdV2ngcdsinke1stFLbr
-	 3UJZ+ipouI4ReQ40odJ4XY2DYO/bAXbzoFIT6hlQJ+B8vCJHTLeWRkCWr/UVOXHMY6qjg
-	 S7/zT2jy3Zlektgisr1qv0IRFxMkog4KjIDy3hU70KHr/vHeJZoCy0mBCVAzc8I4ZnAsQ
-	 oo12b/hEcPtwT8MHirWl5C+Rq3JbnDbUDZUGYvMf0ngijd9uN+ZW7PTIbIz3K+6RXT0PI
-	 rr/H0JODW8/+HHvSwdcQrrjFA+mYKbp3K/zmp4Fmh/o2Tm58KcGrts+UiHCw83qb3pQ==
+	t=1797438933;
+	b=rzh12alQfcs3HIJ4UAToQ3Rs+z3kA+VlMpQC6bYLFsTs/vEUN5MOSzFWqnodvA/kKrk0
+	 YsMH7i/HqP/dxKdjfWpUy9XftXUbt0sjNTMks8V7c36EcA7IMln4+cFbWmWJ4V/ti+e5F
+	 3FKwt5p9NeS3xdWu4XvOcX0W7qG7Fo1HtHYV4XHEa6DEsZxBifflUz8tH+Uddt3K0cNIF
+	 90uElMv0TEErAWMME9hi2DlsdRJnJ2wa3OPePNMD2cDiC3wxha0XIwptomY2WjfLvwo5A
+	 TSNLOgGD/6TN0+z7DPL+wKHnxrCHT/I2dqZa8XrHp7nzfEzMNYOBqwlcaO36zUnQzpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wt8CuK4MycRc9bowY6dxBI6WaoXDUS35cfM26vikKk4=;
-	b=KxvUixyFViWt7TPFR1PAQEFj+e6gfXmTY1EavcfgCpA+RxRQv7DVir1Gd+9HOQKro6Ea
-	 j0YcoLbbUyI73aL+XP6F82VbXw2D2fS/cvIhMsIjIxeRHnf6c7j6Z7VtZVsLDiTX3XBid
-	 bJeSBV6GnuA0/vDetk3pLZz7e47ce71d1s8MJ+zP1zTkFqYTY7aD0oUfh0ioejAXHAWpu
-	 L+f4uLUgROUUpcrUO6eLwc8yexkFKEufnjqODAkptdlZshq7CHxXWMluHn2fZxH/X01Mm
-	 Qm3XOXp7l94yLDExBhWQogDSucxXeYwqxDcuE2lcJ3fYH01lERoQiDVho8mMjmvIEhg==
+	bh=bUIMGPutc/MXj0w/iWP8aYJWn6HO2/sNplkA9PlIgA4=;
+	b=DJGgMIidR/C53zLar64a1aOhRTEJ7S0Zt8N3QOlDdrG/EYnUMIS+q6khRlld3qwEgEzl
+	 rrWpklYkYQo2TsHyWGZKaGkvPhYuglgJCe7NSxq00+O6vPtGv/l7C1ibFcc2sHdV4rK1n
+	 oqZPpwxqtMmsfNFGj9ctbVpxMPIr6YyxvrTavBEdVGt9yIfm8Y/t2s1lbDJjaBFKl79/u
+	 Aq7esvBAVk4Pnz6+p6tUORYBQLhO6bRAwwUfd5nTT7MghQuAri5PJo067QfxDfshTXxIB
+	 91AeI78dk/M6CRVkKD0I9GLtrTw8fek8PaKtftTUCR10eL/74zlXoGX5FSEnF2DhfGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqvSTGr6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PiCqETnK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1282606A333;
-	Wed, 16 Dec 2026 16:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0C606A327;
+	Wed, 16 Dec 2026 16:35:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqvSTGr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA421F01567;
-	Wed, 16 Dec 2026 16:35:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PiCqETnK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B4F1F0156D;
+	Wed, 16 Dec 2026 16:35:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438929;
-	bh=wt8CuK4MycRc9bowY6dxBI6WaoXDUS35cfM26vikKk4=;
+	s=korg; t=1797438932;
+	bh=bUIMGPutc/MXj0w/iWP8aYJWn6HO2/sNplkA9PlIgA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sqvSTGr6auOowW+0O8cHniPCDWGmA8aTDFFvIAe5v1Gm2WmUuQfc0t9WYjIS7Qf3q
-	 5xAnntk63A1QzvL+gFD/Dk/+mSNJCfhWyiIEEBpJ19lQltR94tBkk6U5FXw9+OtAwB
-	 O0EUBy+nOq9jW/fkh+Fge1CGCIkgWjYg9qltl0vY=
+	b=PiCqETnKXBvIzcuK4usQPtZ5Y+5EBoGBN2Nb2SDINR0D2+ZibXQw1XIZ1TjYMQrhR
+	 44VR+0mbHQR7iwU8B+WGHXKSxQoh8GwAuW3ByjzXESg+8up+X6tV9wh12PPrDpzGUw
+	 d2h/XpKJfzkmBaG1fJSIDUQfW01xr5pklekCWoLY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: [PATCH 6.18 480/986] efi: Dont destroy runtime workqueue on efisubsys_init() failure
-Date: Wed, 16 Dec 2026 15:45:39 +0100
-Message-ID: <20261216145340.548590761@linuxfoundation.org>
+	Daniel Wade <danjwade95@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.18 471/986] scsi: target: iscsi: Queue login_work under sk_callback_lock
+Date: Wed, 16 Dec 2026 15:45:30 +0100
+Message-ID: <20261216145340.350822882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -66,55 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Daniel Wade <danjwade95@gmail.com>
 
-commit 7fdccfe74edc8fed4d11bd9d8e23d6442df393a4 upstream.
+commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
 
-Commit 98086df8b70c ("efi: add missed destroy_workqueue when
-efisubsys_init fails") added a destroy_workqueue(efi_rts_wq) call to the
-error cleanup path of efisubsys_init() without clearing
-EFI_RUNTIME_SERVICES in efi.flags, leaving __efi_queue_work() passing a
-freed workqueue pointer to queue_work() on any subsequent runtime
-service call (for instance via the rtc-efi device registered right
-before efi_kobj is created).
+iscsi_target_sk_state_change() drops sk_callback_lock before queueing
+conn->login_work:
 
-Furthermore, since commit 13c6da02e767 ("efi: Allocate runtime workqueue
-before ACPI init"), efi_rts_wq is no longer allocated by
-efisubsys_init() at all, as efipostcore_init() allocates it earlier for
-consumers such as ACPI PRM that do not depend on /sys/firmware/efi.
+	write_unlock_bh(&sk->sk_callback_lock);
+	orig_state_change(sk);
+	if (!state)
+		schedule_delayed_work(&conn->login_work, 0);
 
-Drop the bogus destroy_workqueue() cleanup from efisubsys_init().
+Racing this, iscsi_target_do_login_rx() can take its err: path, which
+restores the socket callbacks, calls cancel_delayed_work() and then frees
+conn. The cancel does not help: the callback read conn from
+sk->sk_user_data before the unlock, so clearing it changes nothing, and
+cancel_delayed_work() cannot cancel a queueing that has not happened
+yet. Nor can the err: path wait for it, being itself login_work.
 
-Fixes: 98086df8b70c ("efi: add missed destroy_workqueue when efisubsys_init fails")
-Fixes: 13c6da02e767 ("efi: Allocate runtime workqueue before ACPI init")
+The callback can therefore queue login_work after the cancel has run, and
+conn is freed with that work still linked on a worker pool's list.  The
+core then unlinks it, reading the list pointers out of the freed object and
+writing through them:
+
+  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
+  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
+  Call Trace:
+   move_linked_works+0xa7/0x2a0
+   assign_work+0x168/0x3c0
+   worker_thread+0x3f2/0xd10
+  Freed by task 32:
+   kfree+0x179/0x530
+   iscsi_target_do_login_rx+0x3b7/0x7e0
+  Last potentially related work creation:
+   queue_delayed_work_on+0x80/0x90
+   tcp_fin+0x238/0x470
+
+CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
+
+The window is a couple of microseconds against an idle target, but it
+widens to milliseconds while many logins are in flight. An unauthenticated
+initiator looping logins against 64 portals faulted an unmodified 6.12.117
+once in 19577 attempts, on a stock config with no sanitizers, that time
+inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
+the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
+user reaching the portal on loopback hits it far more often, about once per
+258 attempts.
+
+Either path oopses in a kworker. With panic_on_oops set the machine goes
+down with it. No credentials are needed: the race is in login negotiation,
+so any host able to reach the portal can trigger it.
+
+iscsi_target_sk_data_ready() already queues login_work while holding
+sk_callback_lock. Doing the same here makes the read of conn and the
+queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
+sk->sk_user_data under the same lock. Either the work is queued first and
+the following cancel_delayed_work() finds it, or the clear happens first
+and the callback returns at the !conn check without
+queueing. orig_state_change() is still called after the unlock.
+
+With the patch applied that local reproducer makes 11212 attempts without a
+fault.
+
+Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/firmware/efi/efi.c |    6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/firmware/efi/efi.c
-+++ b/drivers/firmware/efi/efi.c
-@@ -442,8 +442,7 @@ static int __init efisubsys_init(void)
- 	efi_kobj = kobject_create_and_add("efi", firmware_kobj);
- 	if (!efi_kobj) {
- 		pr_err("efi: Firmware registration failed.\n");
--		error = -ENOMEM;
--		goto err_destroy_wq;
-+		return -ENOMEM;
+--- a/drivers/target/iscsi/iscsi_target_nego.c
++++ b/drivers/target/iscsi/iscsi_target_nego.c
+@@ -715,12 +715,12 @@ static void iscsi_target_sk_state_change
+ 		pr_debug("iscsi_target_sk_state_change got failed state\n");
+ 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
+ 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
++		if (!state)
++			schedule_delayed_work(&conn->login_work, 0);
+ 		write_unlock_bh(&sk->sk_callback_lock);
+ 
+ 		orig_state_change(sk);
+ 
+-		if (!state)
+-			schedule_delayed_work(&conn->login_work, 0);
+ 		return;
  	}
- 
- 	if (efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE |
-@@ -496,9 +495,6 @@ err_unregister:
- err_put:
- 	kobject_put(efi_kobj);
- 	efi_kobj = NULL;
--err_destroy_wq:
--	if (efi_rts_wq)
--		destroy_workqueue(efi_rts_wq);
- 
- 	return error;
- }
+ 	write_unlock_bh(&sk->sk_callback_lock);
 
 
