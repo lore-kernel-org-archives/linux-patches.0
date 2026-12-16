@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444209;
-	b=hxlSu450WhbEGYqq2iiRnI6MNmIQQvG1Y7UICIBJ5ByponQHPAMGT5PCKPylSHBNRVs0
-	 supjOo9ofzRkVvm+iCUFk5GQsdz98D/sJvryrKnAEV98iNWfnCe7HM+dnvLLT4XreA+rq
-	 ieH31hCl6N+rRoj50b1p8ffbOJomAnycfFLiNart2e1bUjYHOOJnecnoOWse8ldSlI1Lk
-	 U9QDPlm0I+Aq8QGQNXHd7/6HxEaIf/BCd2smZT2i5d7mhyQTYp7SfLLsQUpnBcbqrJFPZ
-	 1jx3nhM/l6J9qwr8kpQ5PkWo9UF07kPlJsew7l5aVvhSj274bY36RndW0oRyuyiMRGw==
+	t=1797444212;
+	b=P9U2cmoe5dAwf0tkgtu+TcFvaUD3xDHavMUz4Fbq+rsIwri4KaS/JDj0812whEzacnbf
+	 8NjXgbRm4IeOkfUgvW3I2v4B0IAVdI90EA9t1+2Yyu3QXNWIdR4fvJu4fcT87TwRsXbxg
+	 iB2SE1nXN8lB7SUGLheJFQCP6ckubClL6yxO41k55cMAyEZvGhV1SgA9tGxsIkA6ar6sN
+	 j5L8kWDJSBRdJziL5MkbjwmPsb/xtAwjYPq7ixYQeH30yA0Rlnrb51HoMrflkD2Yd+0mb
+	 LRPBYVMaJeJ7p5c3h68ud7XFBYmLBjasp00INHGwniwvVd3pXg1KzabvkHmXxpuWawQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444212;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5uqsqnuZXXhWdsQqhH2oXpc1n5agz8EIYAuUKGc1Ry8=;
-	b=D0GXgDa3BYQP6aYundGdS+QMQ1Haukrkbvj/BtXFPA02FjBQI31PoVwXfD62gQz8Dxlg
-	 P7LNw2NWUclzYSxOhXl+EGgFJwu8HEdbLSv9a/6ygO62Z3jWHbMCGhY2D674Z89GCgVKQ
-	 ed87PRR7jnIgiwF7Y+B2MyR51Oz5UEqvJQhc4QFqHiX8+yuoPyuGqqH/p7VLPhOMd0GoR
-	 kSDOenj6UbvnWxEu2Sjai1X/uEvWeDtgdy+iL/T4QaeQxRzdF9aIM1rzuKVmH5v8/t1yN
-	 tohL7TyPvUUXdBFmxl8tCqc82GXRSOCGK84cH7+nG7FtSogfi9MkEmmqAbz9c8DyJBw==
+	bh=bgFL1MPwVK6c8P8h18o0lFAKtskULNvpOJwemH8e2z4=;
+	b=Bz8RWL+k0QL9LV6I011o/h1hlgnaokqaK6l7Mnb9ViFJHJLr5xa/Yq4idnCMlpdxpK4Z
+	 HLbjh2haGYScTijJNblbUi+24ndUsG6S798mSIKF3ul3XFCEhYsA2jnLrRlCSlCzhd7EK
+	 yPofa3QjJBwSfM2fBBsuF+vXmgLAXEDoTSISnyAAnG11X4aIONUgpp/+g/mvanFi2kENq
+	 2U4y8M1UjLOtFXENwy2w3iQkcGwY9x8C6tADMTDBBUEKLGh3gxMAkRGL2oPd5hyxYmye4
+	 Rp4iY2CeWj5WeS20mg0piuov6qo3UcNy6c8BB6R/pnMohPASwJwfJQ7/z+4odlupzJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CezMR7/t";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrT624fj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F953606A69D;
-	Wed, 16 Dec 2026 18:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BB9606A324;
+	Wed, 16 Dec 2026 18:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CezMR7/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6031F00936;
-	Wed, 16 Dec 2026 18:03:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrT624fj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7211F00936;
+	Wed, 16 Dec 2026 18:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444209;
-	bh=5uqsqnuZXXhWdsQqhH2oXpc1n5agz8EIYAuUKGc1Ry8=;
+	s=korg; t=1797444211;
+	bh=bgFL1MPwVK6c8P8h18o0lFAKtskULNvpOJwemH8e2z4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CezMR7/t3ohv8gw4D5MOzE+QbpdPm0wGmxP16+SnO7sOyyekbbKbm/2lvhlAKaOB2
-	 wn8bG5lHFXlTEeUrSzyuS06VLlrjpcP5TAWux6gUPaIfWwsz4EqXDBq6kogVbLcN0W
-	 hl5uOHDHHeIQVvwh/bJAGdVgRmqp1+F7z2mEcJuI=
+	b=vrT624fjQuhbHxyHjaKLLIc5iq+Zw6MCxBoBk+VNjIJWS+rkocJTKS1BTEbaAQ/Qw
+	 N66fuGs0+vRjvlpgjlu9/CzBbJSXTBI5x/nl6hNDyDDydZU7KSB8un/COLCqx/Q/YR
+	 vISPgE4cvk9po0ajwxbTsBF3xIrv1WHlqi+Xx36Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Wentao Guan <guanwentao@uniontech.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Vineet Gupta <vineet.gupta@linux.dev>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 031/540] inet: reject unhashed sockets during timewait purge
-Date: Wed, 16 Dec 2026 15:44:48 +0100
-Message-ID: <20261216145247.079153976@linuxfoundation.org>
+Subject: [PATCH 6.1 032/540] kbuild: move gccs -Wconstant-logical-operand to W=2
+Date: Wed, 16 Dec 2026 15:44:49 +0100
+Message-ID: <20261216145247.103421100@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,49 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Guan <guanwentao@uniontech.com>
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-[ Upstream commit 780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea ]
+[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
 
-A shared ehash can retain a stale pointer that is recycled as an
-unhashed SYN-cookie request from another dead namespace. The namespace
-recheck alone accepts that request, and
-inet_csk_reqsk_queue_drop_and_put() can then operate on an uninitialized
-timer.
+GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
+of && or || folds to a constant other than 0 or 1. Unlike clang's version,
+it also checks constant left operands and operators that come from a
+macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
+prepare0:
 
-This is the inet_twsk_purge() counterpart of the validation added for
-established lookups. Recheck the nulls node after taking the reference.
-If it is unhashed, drop the reference and restart the purge instead of
-operating on the recycled request.
+  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
 
-This was found by review
-commit 4e2b3ef19e0e ("inet: reject unhashed sockets during established lookups")
+The warning is meant to catch && written for &. Kernel history has no
+such catch. Of the 13 earlier kernel fixes for clang's version, only
+commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
+max31335_volatile_reg()") fixed a bug that the warning found. Commit
+394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
+& written for &&, which the warning cannot see. The other fixes rewrote
+correct code. In GCC's own tree, the warning found two sites since it
+was added, and both were false positives.
 
-Fixes: 740ea3c4a0b2 ("tcp: Clean up kernel listener's reqsk in inet_twsk_purge()")
+Disable the warning for GCC unless W=2 is given. Keep clang's version,
+which skips macros and constant left operands.
+
+Suggested-by: Borislav Petkov <bp@alien8.de>
+Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
-Link: https://patch.msgid.link/F92442AF3AAD7C83+20261125023123.4185642-2-guanwentao@uniontech.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Reviewed-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+[ sashal: Used cc-disable-warning in a GCC-only else branch of the existing W=2 check because the upstream Kbuild files are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_timewait_sock.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ scripts/Makefile.extrawarn | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/ipv4/inet_timewait_sock.c b/net/ipv4/inet_timewait_sock.c
-index ed4ebae379cb1..aaf4c012d4e32 100644
---- a/net/ipv4/inet_timewait_sock.c
-+++ b/net/ipv4/inet_timewait_sock.c
-@@ -313,7 +313,8 @@ void inet_twsk_purge(struct inet_hashinfo *hashinfo)
- 			if (unlikely(!refcount_inc_not_zero(&sk->sk_refcnt)))
- 				continue;
+diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
+index 0971b1222e47d..7d2b6910ac0a5 100644
+--- a/scripts/Makefile.extrawarn
++++ b/scripts/Makefile.extrawarn
+@@ -89,6 +89,10 @@ KBUILD_CFLAGS += $(call cc-option, -Wunused-macros)
  
--			if (check_net(sock_net(sk))) {
-+			if (unlikely(hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-+				     check_net(sock_net(sk)))) {
- 				sock_gen_put(sk);
- 				goto restart;
- 			}
+ KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN2
+ 
++else ifdef CONFIG_CC_IS_GCC
++
++KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
++
+ endif
+ 
+ #
 -- 
 2.53.0
 
