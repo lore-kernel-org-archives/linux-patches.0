@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439654;
-	b=Wq51WLrXnwDV72E7RlY5X8xB9GMAJX9BFGcBZATF/E2xuAP6qIQjGQ+AtVGHxAC5e0Ew
-	 z6coBYYGajCzRy1FqLxK3/TCaYA9zoRQ5Omqxqadi+t4XO0xsmxFUOTQflIsnimH1GA6G
-	 OnHb9IaxczLWxiauk+nRWR02Vpol5WmAp1LjVuph7vuoXzm044+evcUhYXuRggJ1VPl/s
-	 5cFuS7Nfa9LMkKPZrX7FFK6LFuItKrj2JTT4UYxsYDRDil/wrAkYx1oZkgf14SWJ3PiXI
-	 Z5eA0myBesH6KSOoGI3nwsdGZ3q646pRDycMqe8Qg2W9K+0JmuhH+7Qmib6Wu3k2WcA==
+	t=1797439657;
+	b=I3gYYlz2kCCDcmGEFt58/WTj0z2M6BPrVUPOKe945VoYg6wIesOZV1uN7LQaydrojjp6
+	 ZnoXkGKCJCO1nJ9kji2ozj39z+KkpwVrzZha3ChxpTsXNazIAzIFsCgS/ajgGUL6T5WWe
+	 quzoaimBAMQmgPsiWPP//vVq9jNA21LTSj7hlD7ZC/5blOjRv0TAUoMgefjXz/nfzQvok
+	 +u2aYxFiuGxU0C7OZUbrno42ebnchGpiavrbwbUO8EmAFUkNZnUuZoPXX9bP1n9dp2OyA
+	 rtTWKCP6cmT7NxPPHbyapV3nO5RGnVjfunpwq4FpROBf+dOKFN2vZ9JUszjOijciMpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439657;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S1lS4j66J1N80i5ccdEqlYHXybtm3yRA2skt5xLfXvs=;
-	b=rl+SclQfJ5LquSEGwHydAnysz9KGhwfaj0XTj1MuXM2Vmm6If8XK4bIx96wckjJzqaVB
-	 418GguwmQ6G8fWghxfvzbYatrCwgWjWFe2k1W52E4YCshAPPrLZ1gD1LoesUjKqRAWi13
-	 vwwf3y60MXUTIKjxlpvuVJvkQSUODYUjlf2J6AbGYnTIXwp+MPDgjd3b93IheMdXPd3k9
-	 mWSamd5QBybUaYiSrqCqAlqj2gKDAUlBEtG1I0+aqKHOL7dQxFxCaJpnPahhSeETYRpYp
-	 GhEsu3uEx7QcJloWteWbU6IeU9TcjR7TXligJUqQxZ1vuW12I++LugAnG4Lo9GFzpGw==
+	bh=bmdigEenaHggVF5QPnF70OXhi6OR+hJzaB9KUFFQW2U=;
+	b=Vae2bXN37goPIz6fM03G7PHLnu16XsaKSR6vhSiVCUUao6O38ba16GeGIAqKeiFPB8xH
+	 jPKsDDLfYoQnh1Gmt9wtR8ndpvlM2ud+6bYxVTZ5STEBMLeKCWm1sIsc5l4iv0uwt7kLc
+	 iJHSIJIrCXuZkZyB2hIzHJkI4xbBexSrHdIsDldK8Q8SzNWYz2ND+ztYXIKVRfTeRm/Jl
+	 h2PClwA5Hn9G92onv8aNXdswi0lQVf/aMqwvSRWNxOZCwGUGvcBrWqRfjk13bNIWlJ8US
+	 pm8NVpCLLizRrTYQcl1jb8Ibjp0hPLcRVavuVkdDXdK/VAya596n1XJrvpjU+VAxozA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZFmAsqR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cr085TPq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAA3606A31D;
-	Wed, 16 Dec 2026 16:47:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10707606A31D;
+	Wed, 16 Dec 2026 16:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZFmAsqR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F8E1F00936;
-	Wed, 16 Dec 2026 16:47:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cr085TPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F9A1F00936;
+	Wed, 16 Dec 2026 16:47:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439654;
-	bh=S1lS4j66J1N80i5ccdEqlYHXybtm3yRA2skt5xLfXvs=;
+	s=korg; t=1797439656;
+	bh=bmdigEenaHggVF5QPnF70OXhi6OR+hJzaB9KUFFQW2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AZFmAsqRLBxPFhinfO6fvLsxwCTcYM+QnA3eS3I6MhpbzGJIfSBHw/URUW77eWfIW
-	 FJ3asDfaUUtvszPkHJt4V65xtJw+QXfqs7TuSWpDg7AVYCRfmcE+T+G2H3uMEBUao+
-	 IOXCEsyw6eDqmUXGUtMj+4ViuLTSwGNqZPR7qAg0=
+	b=Cr085TPq0lF6ieJnxn0GLXD/uagbNFybhJTqGIUSP/8/iBhQoHXiMgUTfABUsfONw
+	 Ofe+Z8EcjxcfBsCyTG2YtX4NQoxN+Sq+umbtpMiO0oSS/PLTKiMtMrz1Ids/qJ3G8i
+	 +77BWWCnDfUfIr7vqSbhOCmBGV77CB0D0+BjcmnI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 775/986] mmc: mmci: stm32: reset and restore SDMMC state on system resume
-Date: Wed, 16 Dec 2026 15:50:34 +0100
-Message-ID: <20261216145347.493106066@linuxfoundation.org>
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Valerii Sokolov <valerii.sokolov@pm.me>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 6.18 758/986] media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
+Date: Wed, 16 Dec 2026 15:50:17 +0100
+Message-ID: <20261216145347.090814640@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,150 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christophe Kerello <christophe.kerello@foss.st.com>
+From: Valerii Sokolov <valerii.sokolov@pm.me>
 
-commit f552cd223c3f097cd88e25c0c4339d821f8f62be upstream.
+commit b4fdacb0244b87fbadb230819a0a42a5b1ecb324 upstream.
 
-On standby exit, the bootrom may reuse the SDMMC instance used as boot
-device, leaving the IP in a state not known by Linux.
+In ipu6_isys_csi2_set_sel(), sel->r.height is clamped with:
 
-STM32 variants do not set pwrreg_nopower, so MMCICLOCK, MMCIDATACTRL and
-MMCIPOWER are neither saved nor restored by mmci_save()/mmci_restore():
-their content is expected to be retained by the hardware.
+    clamp(sel->r.height & ~1, IPU6_ISYS_MIN_HEIGHT,
+          sink_ffmt->height - sel->r.top);
 
-Add a reset_on_resume variant flag. When set, and if the card is powered
-off and a reset line is available, reset the IP on system resume and
-restore the cached MMCICLOCK, MMCIDATACTRL and MMCIPOWER values.
+However, user space supplies sel->r.top (__s32) without bounds checking,
+while sink_ffmt->height is __u32. If sel->r.top is negative or greater
+than sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT, the unsigned upper bound
+sink_ffmt->height - sel->r.top either becomes 0 (smaller than the lower
+bound IPU6_ISYS_MIN_HEIGHT, violating clamp()'s lo <= hi invariant) or
+wraps around in u32 to a value larger than sink_ffmt->height (allowing
+sel->r.height to exceed sink_ffmt->height and storing an out-of-bounds
+crop->top offset).
 
-This is done from a .resume_noirq callback, so that mmci_irq() cannot run
-on a state left by the bootrom once device interrupts are re-enabled. It
-also runs before pm_runtime_force_resume(), which does not resume the
-device if it was already runtime suspended before system suspend. The
-clock is therefore enabled locally for the duration of the sequence.
-Clock and reset errors are reported to the PM core.
+Clamp sel->r.top to [0, sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT] before
+aligning it and calculating the allowed crop height range.
 
-Enable the flag for all STM32 SDMMC variants.
-
-Fixes: 46b723dd867d ("mmc: mmci: add stm32 sdmmc variant")
+Fixes: a11a5570a09d ("media: intel/ipu6: add IPU6 CSI2 receiver v4l2 sub-device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-Tested-by: Marek Vasut <marex@nabladev.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
+Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci.c |   58 ++++++++++++++++++++++++++++++++++++++++++++++++
- drivers/mmc/host/mmci.h |    4 +++
- 2 files changed, 62 insertions(+)
+ drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -278,6 +278,7 @@ static struct variant_data variant_stm32
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -307,6 +308,7 @@ static struct variant_data variant_stm32
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -336,6 +338,7 @@ static struct variant_data variant_stm32
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -2587,8 +2590,63 @@ static int mmci_runtime_resume(struct de
- 	return 0;
- }
- 
-+static int mmci_reset_on_resume(struct mmci_host *host)
-+{
-+	struct device *dev = mmc_dev(host->mmc);
-+	unsigned long flags;
-+	int ret;
-+
-+	if (!host->variant->reset_on_resume || !host->rst ||
-+	    host->mmc->ios.power_mode != MMC_POWER_OFF)
-+		return 0;
-+
-+	ret = clk_prepare_enable(host->clk);
-+	if (ret) {
-+		dev_err(dev, "failed to enable clock: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = reset_control_assert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to assert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	udelay(2);
-+
-+	ret = reset_control_deassert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to deassert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	spin_lock_irqsave(&host->lock, flags);
-+	writel(host->clk_reg, host->base + MMCICLOCK);
-+	writel(host->datactrl_reg, host->base + MMCIDATACTRL);
-+	writel(host->pwr_reg, host->base + MMCIPOWER);
-+	mmci_reg_delay(host);
-+	spin_unlock_irqrestore(&host->lock, flags);
-+
-+out:
-+	clk_disable_unprepare(host->clk);
-+
-+	return ret;
-+}
-+
-+static int mmci_resume_noirq(struct device *dev)
-+{
-+	struct amba_device *adev = to_amba_device(dev);
-+	struct mmc_host *mmc = amba_get_drvdata(adev);
-+
-+	if (!mmc)
-+		return 0;
-+
-+	return mmci_reset_on_resume(mmc_priv(mmc));
-+}
-+
- static const struct dev_pm_ops mmci_dev_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, mmci_resume_noirq)
- 	RUNTIME_PM_OPS(mmci_runtime_suspend, mmci_runtime_resume, NULL)
- };
- 
---- a/drivers/mmc/host/mmci.h
-+++ b/drivers/mmc/host/mmci.h
-@@ -334,6 +334,9 @@ enum mmci_busy_state {
-  * @supports_sdio_irq: allow SD I/O card to interrupt the host
-  * @stm32_idmabsize_mask: stm32 sdmmc idma buffer size.
-  * @dma_flow_controller: use peripheral as flow controller for DMA.
-+ * @reset_on_resume: on system resume, if the card is powered off, reset the
-+ *		     IP and restore MMCICLOCK, MMCIDATACTRL and MMCIPOWER, as
-+ *		     the IP may have been used by a bootloader or the bootrom.
-  */
- struct variant_data {
- 	unsigned int		clkreg;
-@@ -382,6 +385,7 @@ struct variant_data {
- 	u32			stm32_idmabsize_mask;
- 	u32			stm32_idmabsize_align;
- 	bool			dma_flow_controller;
-+	bool			reset_on_resume;
- 	void (*init)(struct mmci_host *host);
- };
- 
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
+@@ -428,6 +428,8 @@ static int ipu6_isys_csi2_set_sel(struct
+ 	/* Only vertical cropping is supported */
+ 	sel->r.left = 0;
+ 	sel->r.width = sink_ffmt->width;
++	sel->r.top = clamp_t(s32, sel->r.top, 0,
++			     sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT);
+ 	/* Non-bayer formats can't be single line cropped */
+ 	if (!ipu6_isys_is_bayer_format(sink_ffmt->code))
+ 		sel->r.top &= ~1;
 
 
