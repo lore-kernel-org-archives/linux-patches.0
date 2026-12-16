@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443621;
-	b=aHlVtxzGDBvy5oSIJta9NXbf4nyfHa561aJUFGxNCZPoQss4glTwgHKWIv/dzB0OF0cl
-	 To1NDLZF1wZG7cJWrdJIZGwfD74jLfX9bujdo7w8NRSbz8YyiAE7x/4C3BYtlFN+Lama/
-	 kHT6dR7+FeN5EzuWyg0YwI6AdJkFcvkp+FLfihZ5XrZkiEGYfUWIVO4P74eJdmZtmYXt6
-	 pX1pBrVZmYn2kwK/Noy/hKrxZCfhh2RDJdwOvXRdWqskYHQZqe6/J87qXFatUBnPIjZBI
-	 P+G0inPXJOE4U6jgRZg5gdyZgY/xmnC6Bnwd0SLFOuKiLvU2Av6F+x9UfrdwIweLADw==
+	t=1797443624;
+	b=xb4mGFW2/WG6/QkYhpvNGp2KOiKMLUYaJjnYUcO5/7dC/B0ZRGhDwhum6dBiPzSbvQB4
+	 kODFsTHSblur9nP9GccC0N11piGilqqpFaCb0C16INN2Ik7g1P1xGvSBPE1fmG8F50zzq
+	 Imw+9USDo5ZBQv9qiNZHBUCJ16AAiag4q+MWsnbvjI3QthI2r2TFou+UshFXCpBC2w8K6
+	 5fPxjPgKFo+nRND3pKrP+JePc3zviE6Ovjwva6JtgWzdmKPaPo+oN5CRqzcHgn4oWd9r8
+	 /AGtuy9QP1moQGKg5Pii9iZRLnfCV0ndWwtduETjIZqF+AIqYwJE3Di9o8tvI4lypHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443624;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+j1/br/nLn61m9QtE5gDYJO/P6im3+CLhIGPIY8fZ5E=;
-	b=4/zwtB52z9VlQ2Yhv8gMublI6X/SOFbJEa5p6iHjtpNJZ11t+GgwzIX76oHTnynr0XvO
-	 /uypRTEE6n/i+rPUgJy6AkA4LoaMih+qip9GJ8sUt9s93OoEHVp6hkn839Ij/sf9lPEwa
-	 e7B4btniZ8vcU3IlyKtaDUz7br02vd45/eV1sdQA9Q1IGJkcwAlshHEY6qWcqfokRVTZw
-	 ReDWLithC5CpYK9CaH8weR3pTXbYs9NPVYzYCp0pwUR0OyEg2MmSnXLLQZaGDSpAISSgY
-	 z6bfik/LG5NlIeWfiw41LT0LMJ7YXHVacB9/xARaU54E68fop/qOfghMeRPEcLr2LvQ==
+	bh=gHZk7REHSNDWoGUERXWVtLwsQsncf10Zx+mhhC9sCUg=;
+	b=u5MKZCNdKZI21AUV/L4gNjC2WFRhlnMJ4tfkUMoeun/uGkb2nlHbBpLUvNqozs3Pyd/Q
+	 AOIgF6xFh0rSrqxmtA4jCZ5at5v510DaC5LWMFbCMRFw3KdEB/ZIRkNJ/4kWloqvCZzl/
+	 jXilr4x28cdeovBtnPHJVIbazOsoDUqQrmGHDBZQ3A6+HZ3Tv30aZeIsxyudpfVG6rUq8
+	 oWmQOB40Jc1KUU2dD/JQ3GlgpbBfoe6zAr/furKCiFyj3QiY4i/yAUSCeqLf0aDlTelnf
+	 xTPPuycTcgKt26ey1FWje0X1eeAGKhOgphfu2g6L3y7f8+D1gU/fdM/9OBecHKMrWow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kq7QhY5z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k9dazquz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08BE606A31D;
-	Wed, 16 Dec 2026 17:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77885606A31D;
+	Wed, 16 Dec 2026 17:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kq7QhY5z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ABA81F00936;
-	Wed, 16 Dec 2026 17:53:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k9dazquz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7B81F00936;
+	Wed, 16 Dec 2026 17:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443621;
-	bh=+j1/br/nLn61m9QtE5gDYJO/P6im3+CLhIGPIY8fZ5E=;
+	s=korg; t=1797443624;
+	bh=gHZk7REHSNDWoGUERXWVtLwsQsncf10Zx+mhhC9sCUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kq7QhY5zcepJ3Z+8h5qpW28Gk9dofkeROiXc8J1OaNnd7O3OkiEm3YgKK+VFUB0Gf
-	 laYROXBzvz/duuo2wq7KiekoRZMQ/IU7m+2XkyvWu7pfJpAxXFyZXhp4dXqoGp8Lie
-	 rdKxIzSUMKURML7TYYP1xCXz8RPgR/DAqr02XZJ0=
+	b=k9dazquzmxfUFETZErWM2JIJF8wqSh+hU/SOqQYe16AsBncI/OtGbN5FApC1xkw9t
+	 +afesQ7Gf2xKuw+lV7ixoY0yP2rTR5kmQlV+BUUyuR6wcaVUTq3rP2R2X4mydsgZXh
+	 wlOwWixdcRx5iPBxh1G1mIig3Yx9ZmYXooiocT5Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jerome Mohm <jrmmhm.kernel@eldare.de>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 444/631] vsock/bpf: do not count psock->ingress_skb as data to read
-Date: Wed, 16 Dec 2026 15:50:20 +0100
-Message-ID: <20261216145305.797882371@linuxfoundation.org>
+	stable@kernel.org,
+	Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [PATCH 6.6 453/631] usb: mtu3: dont run gadget completion callbacks with interrupts disabled
+Date: Wed, 16 Dec 2026 15:50:29 +0100
+Message-ID: <20261216145306.091223898@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,64 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+From: Ryan Brue <ryanbrue.dev@gmail.com>
 
-commit 68ece668d3d2b886f7bd7a81e1775661b9e27f4c upstream.
+commit 625dd9076e35268f3eedab32391027cf7bd9c6a2 upstream.
 
-A blocking recv() on a vsock socket in a sockmap can keep sleeping
-after its data has become readable, until its timeout or a signal.
+mtu3_irq() is a threaded handler, so it runs in process context, but it
+takes mtu->lock with spin_lock_irqsave(). mtu3_req_complete() then drops
+the lock with a plain spin_unlock() around
+usb_gadget_giveback_request(), which leaves hardware interrupts disabled
+across the gadget function's completion callback.
 
-vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-__vsock_recvmsg(), which waits for transport data and never looks at
-ingress_msg, where a verdict program puts the data. This happens when
-the socket is the target of an egress redirect and its peer does not
-read: the socket's own data queues behind the redirected skbs.
+That breaks any callback that reaches netif_rx(). Since the threaded
+handler is in neither hardirq nor softirq context, netif_rx() takes its
+local_bh_disable()/local_bh_enable() path, and enabling softirqs with
+interrupts disabled is not allowed:
 
-Do not count ingress_skb (tcp_bpf does not either), so the reader
-stays in vsock_msg_wait_data() until the backlog has moved the data to
-ingress_msg. Before the prerequisite named in the stable tag that wait
-held the socket lock, so this must not be backported without it.
+  WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
+    __local_bh_enable_ip
+    netif_rx
+    rx_complete [u_ether]
+    usb_gadget_giveback_request
+    mtu3_req_complete
+    mtu3_qmu_isr
+    mtu3_irq
+    irq_thread_fn
 
-One behaviour change, read in the code and not run: a stream read of
-at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-waits for data, as it already does when ingress_skb is empty.
+With CONFIG_TRACE_IRQFLAGS, __local_bh_enable_ip() ends with an
+unconditional local_irq_enable(), so the plain spin_lock() re-taking
+mtu->lock afterwards runs with interrupts on and is recorded
+SOFTIRQ-ON-W, while mtu3_gadget_queue() takes the same lock from a
+softirq (ncm's tx hrtimer), and lockdep follows up with an inconsistent
+lock state report naming mtu->lock.
 
-Found by the netdev Sashiko review of an earlier patch to this file.
-A way to trigger it, an egress redirect to a socket whose peer does
-not read, was found with the help of Anthropic's Claude. Reproduced on
-an unmodified kernel in a VM over vsock loopback, with stream and
-seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-with its data queued. With the fix it gets the data. The vsock
-vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-and sockmap_redir tests pass but do not reach this case. I did not run
-this case over the virtio transport and did not test a tree without
-that prerequisite.
+The locking was right when mtu3_irq() was a hardirq handler. It stopped
+being right when the handler became threaded without a primary handler;
+dwc3 hit the same thing the same way and fixed it in the controller
+driver, in commit 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt
+handler disable bottom halves.").
 
-Fixes: 634f1a7110b4 ("vsock: support sockmap")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Link: https://patch.msgid.link/20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+mtu->lock is never taken in hardirq context: the only handler is
+threaded and has no primary handler, so disabling softirqs is enough.
+Take it with spin_lock_bh() in mtu3_irq(). The completion callback then
+runs with interrupts enabled and softirqs disabled, which is the context
+netif_rx() expects. The other sites keep spin_lock_irqsave(), which is
+strictly stronger and still correct; several of them really can be
+reached from softirq context.
+
+Both reports need lockdep to be seen, but the context violation is real:
+netif_rx() wants either hardirq/softirq context or interrupts enabled,
+and mtu3 gives it neither. The fallout on a PROVE_LOCKING kernel is not
+cosmetic either - copying a 21 MB file over USB ethernet hung and reset
+this board repeatedly before this change. Once interrupts have been
+left enabled while the thread holds mtu->lock, the tx hrtimer softirq on
+the same CPU spins on it forever, which is the "CPU0: lock(&mtu->lock);
+<Interrupt> lock(&mtu->lock);" scenario lockdep names. The same copy is
+reliable after it.
+
+Fixes: 13118959cb1a ("usb: mtu3: register mtu3_irq by threaded irq")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Link: https://patch.msgid.link/20260913-usb-mtu3-gadget-completion-callback-fix-v1-1-e3480004fe23@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/vmw_vsock/vsock_bpf.c |    1 -
- 1 file changed, 1 deletion(-)
+ drivers/usb/mtu3/mtu3_core.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/net/vmw_vsock/vsock_bpf.c
-+++ b/net/vmw_vsock/vsock_bpf.c
-@@ -14,7 +14,6 @@
+--- a/drivers/usb/mtu3/mtu3_core.c
++++ b/drivers/usb/mtu3/mtu3_core.c
+@@ -790,10 +790,9 @@ static irqreturn_t mtu3_u2_common_isr(st
+ static irqreturn_t mtu3_irq(int irq, void *data)
+ {
+ 	struct mtu3 *mtu = (struct mtu3 *)data;
+-	unsigned long flags;
+ 	u32 level1;
  
- #define vsock_sk_has_data(__sk, __psock)				\
- 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
--			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
- 			!list_empty(&(__psock)->ingress_msg);		\
- 		})
+-	spin_lock_irqsave(&mtu->lock, flags);
++	spin_lock_bh(&mtu->lock);
  
+ 	/* U3D_LV1ISR is RU */
+ 	level1 = mtu3_readl(mtu->mac_base, U3D_LV1ISR);
+@@ -814,7 +813,7 @@ static irqreturn_t mtu3_irq(int irq, voi
+ 	if (level1 & QMU_INTR)
+ 		mtu3_qmu_isr(mtu);
+ 
+-	spin_unlock_irqrestore(&mtu->lock, flags);
++	spin_unlock_bh(&mtu->lock);
+ 
+ 	return IRQ_HANDLED;
+ }
 
 
