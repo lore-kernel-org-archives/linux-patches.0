@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443284;
-	b=s8wDnMihUW3+b5vW3/rVZN30SHT5udk2Rh3ewdoQ88mXB6iOcdu4S9NZa0av311YvcZF
-	 Gawut2Xohw6cqghjE6Hz5cTyoG6s2OjiX5+uEYhntsTgBJ3nMkUu7DvnTrPrpNTwkN3+v
-	 MSCbetlZFe6rQujmXMBCHTyNRR25aPjYc2owVQcJvkbVuDDehtCc7IApx4U3rXgviDYAT
-	 gqCNwjuEk8tBMgpO3f3DOxyaH8Vbt3+5zhBNt1rlgfPp1gA1ZU/wzkbPoasfhi6qNBFwK
-	 utDWrRqvT2x1aBccKuTokJfYxGh5k45G8RB1dOlRCMmeSElYocmQorvFaX5Syc+eyqg==
+	t=1797443287;
+	b=Fdr/Z0TapnPJSIjTUtREXqdhNfcmBjGN/Nz5iEvsra6xrmz1yI3J5ROkI2/14US2BB2b
+	 V4+OE6p88SKCNPSLoQj1dXGEthGtwj1qs4PyOM2Y1XrS9Ou8xHckM6vqzAzOgI8SodikC
+	 zmNO8evP9IB6ObcRf3Q8f9Db8I/0uq6ynF6Hjgldgo33rjw6/OsnRTKsLHT7AYB1HCYTL
+	 MYRvNf/6U28nniW2tRn8VMkSLCP1b3hYBkGsIEhUwoXHv6CmBu8oxvNOceOkt1C2e7Sd1
+	 eCDR7nMU+h4uyEMdMNyBFCosYkbtT70S1opOyd/30JgVcS1GvPHNCvaYYbMaUyyxULg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lcj8bK7WejugbkcPL/tVVd/LqFQp0hpzbFUPxgTmPGw=;
-	b=Va5KUX1UagQRXsQvWHj5l0tfECtQPIGkeH2PMZN4AI4ZeQ5puWOuRsU+HkaQmLn50pcj
-	 qv4bV8Es7SjJiBeRvHShIj+rUYcEYtqXOs32F90v3fjmrKoe/8xmCE7IpMXS4jAAxFjZF
-	 py9l44eDa4AB6iskhGaqR/egbY6jJlB0KK6K5N++7ZAAiV8CAZQhDOzi64AAJR4bJciZy
-	 Ja8sTsGUQ/ZySa9AM+HmZDGNDpjjKhbecUbTt1Bd9TDAEgMfqW2xSAAr7h7ZG/r4xNtkx
-	 QfuxkXTl7Utf96kawEpfhVuiRgRe5/wBl138AbIHcJ6Q7WixBtki7mb2Msqyh3ZrR0Q==
+	bh=VkC6DvFCV6LitmuTHTGRgs3YAWZeRPEsLJd7uKlQ4Ck=;
+	b=asQ9tOyQYYHAbeW7bqGyU9dq/zGTVXqIFH56mKZYbLQUQd1djdQngEXBHXgp3YYhg8ln
+	 vB6j4fMIxS23tV/RscBDDPrTEB2Y5AjD7xWdr+8t+MDAgFfXs+o411G0TFRYQ65n0MT0V
+	 avNQoM5CWlrgrJcsF/KAsWosHzH7QfcSl5Vj92TM/tqQd1AYRVsdIcKfdENDfmRshZW69
+	 Yf6JWbErOOQIF3rP3vo6119PydcvWQfqVUraA5gPQ0+JrQX3iokTcWPGXsQqjF9PiUoxd
+	 HMVq6A8hzty/WoRry7LVEcu43RE/Jh2gQYJv3RmPNmfoqcw2W+X2YA+RrSsILuFTLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=djWlegeD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z5NPt7gI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E545606A31D;
-	Wed, 16 Dec 2026 17:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8F0606A31D;
+	Wed, 16 Dec 2026 17:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=djWlegeD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B441F00936;
-	Wed, 16 Dec 2026 17:48:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z5NPt7gI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A491F00936;
+	Wed, 16 Dec 2026 17:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443284;
-	bh=Lcj8bK7WejugbkcPL/tVVd/LqFQp0hpzbFUPxgTmPGw=;
+	s=korg; t=1797443287;
+	bh=VkC6DvFCV6LitmuTHTGRgs3YAWZeRPEsLJd7uKlQ4Ck=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=djWlegeDWICgZpPKmiLfs23Vcm4z20MWLhGDpBETotNLKluQhlo1KzIPfIbUOjWuS
-	 4l2iU4V5ZpE4OShgZ5uwjWBksbNnzVpW4y2a+21+VT6+8twGovtOiV4uKKLnkRvEIp
-	 y9BbnApvTfDsOGfYGuKhG1+QhA5esk/uKNFSn06A=
+	b=z5NPt7gISLH48I3hiD2ew4KwEKDwHwWYn4czKVDLBdcID0aV18PsvDVJ8AVInODyE
+	 i3kICfxnoxefrbyoqPBuir3y67TMoqORPYhCUNrQzSU8pSiTymVc7PZqV1I8DYd6rI
+	 BaXXXM6QWk2pKMhazeXSZOTXqKGOFdVqM1BJ0S3A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 332/631] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
-Date: Wed, 16 Dec 2026 15:48:28 +0100
-Message-ID: <20261216145302.924136310@linuxfoundation.org>
+	Laurence Oberman <loberman@redhat.com>,
+	Martin Wilck <mwilck@suse.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.6 333/631] scsi: scsi_dh_alua: Set handler_data before alua_initialize()
+Date: Wed, 16 Dec 2026 15:48:29 +0100
+Message-ID: <20261216145302.950854690@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,101 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Laurence Oberman <loberman@redhat.com>
 
-commit 36b9745b10b71dd94ca5fc856f4ab49e5ce0439f upstream.
+commit a410375a249c4f9e1eb3d7f2c864d3f4ef4b8365 upstream.
 
-The automatic fan control attributes of pwm4 to pwm6 have two bugs:
+Since commit 50759b881e1d ("scsi: device_handler: alua: Call
+scsi_device_put() from non-atomic context"), alua_rtpg_queue() only queues
+an RTPG when sdev->handler_data points at an alua_dh_data whose port group
+matches:
 
-- The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
-  pass channel index 2, so they read and write the trip points of pwm3
-  instead of their own. Writing pwm4_auto_point2_temp changes the fan
-  curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
+	struct alua_dh_data *h = sdev->handler_data;
+	...
+	if (h && rcu_dereference(h->pg) == pg) {
 
-- pwm4 to pwm6 have no auto_point4_temp attribute, but
-  it87_auto_pwm_is_visible() maps their attributes as if they had one.
-  pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
-  on chips with the newer automatic fan control, so pwm4_auto_start to
-  pwm6_auto_start never show up there.
+However alua_bus_attach() only assigns sdev->handler_data after
+alua_initialize() returns, and alua_initialize() -> alua_check_vpd() is
+where the initial RTPG is queued. At that point handler_data is still NULL,
+so the initial RTPG is silently dropped: no RTPG is sent, nothing is
+logged, and sdev->access_state keeps its zeroed default of active/optimized
+for every path.
 
-Use the right channel index, and skip the missing auto_point4_temp
-slot when mapping the pwm4 to pwm6 attributes.
+With dm-multipath this goes unnoticed, as pg_init calls scsi_dh_activate()
+once the map is loaded, which queues an RTPG after handler_data is set, and
+multipathd's alua prioritizer issues its own RTPG from userspace. Anything
+relying on sdev->access_state without a subsequent activate (sysfs
+access_state/preferred_path, native SCSI multipath path selection) sees
+every path as active/optimized until a Unit Attention or rescan triggers an
+RTPG.
 
-Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Seen on an HP P2000 G3 FC array (implicit ALUA, two port groups, four paths
+per LUN) with dm-multipath not in use: sg_rtpg reports port group 0
+active/non-optimized and port group 1 active/optimized, but
+/sys/class/scsi_device/H:C:T:L/device/access_state reads active/optimized
+on all four paths after boot, and no "alua: port group XX state ..."
+message is logged. Writing "activate" to dh_state sends the RTPG and
+corrects access_state.
+
+Kernels without commit 50759b881e1d queue the attach-time RTPG
+unconditionally and are not affected.
+
+Fix by assigning sdev->handler_data before calling alua_initialize(), and
+clearing it again on failure. sdev->handler is only set once
+scsi_dh_handler_attach() sees ->attach() succeed, so no handler callback
+can observe the partially initialised alua_dh_data. On the failure paths of
+alua_initialize(), h has not been added to a port group and no RTPG has
+been queued, so freeing it is unchanged.
+
+Fixes: 50759b881e1d ("scsi: device_handler: alua: Call scsi_device_put() from non-atomic context")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261211042431.787217-3-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Martin Wilck <mwilck@suse.com>
+Link: https://patch.msgid.link/20261109201120.1067815-1-loberman@redhat.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/it87.c |   27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ drivers/scsi/device_handler/scsi_dh_alua.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -2018,13 +2018,13 @@ static SENSOR_DEVICE_ATTR(pwm4_freq, S_I
- static SENSOR_DEVICE_ATTR(pwm4_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 3);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 3, 1);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 3, 0);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 3, 2);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 3, 3);
- static SENSOR_DEVICE_ATTR_2(pwm4_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 3, 0);
- static SENSOR_DEVICE_ATTR(pwm4_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2037,13 +2037,13 @@ static SENSOR_DEVICE_ATTR(pwm5_freq, S_I
- static SENSOR_DEVICE_ATTR(pwm5_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 4);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 4, 1);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 4, 0);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 4, 2);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 4, 3);
- static SENSOR_DEVICE_ATTR_2(pwm5_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 4, 0);
- static SENSOR_DEVICE_ATTR(pwm5_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2056,13 +2056,13 @@ static SENSOR_DEVICE_ATTR(pwm6_freq, S_I
- static SENSOR_DEVICE_ATTR(pwm6_auto_channels_temp, S_IRUGO,
- 			  show_pwm_temp_map, set_pwm_temp_map, 5);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 1);
-+			    show_auto_temp, set_auto_temp, 5, 1);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 0);
-+			    show_auto_temp, set_auto_temp, 5, 0);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point2_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 2);
-+			    show_auto_temp, set_auto_temp, 5, 2);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_point3_temp, S_IRUGO | S_IWUSR,
--			    show_auto_temp, set_auto_temp, 2, 3);
-+			    show_auto_temp, set_auto_temp, 5, 3);
- static SENSOR_DEVICE_ATTR_2(pwm6_auto_start, S_IRUGO | S_IWUSR,
- 			    show_auto_pwm, set_auto_pwm, 5, 0);
- static SENSOR_DEVICE_ATTR(pwm6_auto_slope, S_IRUGO | S_IWUSR,
-@@ -2594,6 +2594,9 @@ static umode_t it87_auto_pwm_is_visible(
- 	if (index >= 33) {	/* pwm 4..6 */
- 		i = (index - 33) / 6 + 3;
- 		a = (index - 33) % 6 + 4;
-+		/* No auto_point4_temp, so auto_start and auto_slope move up */
-+		if (a >= 8)
-+			a++;
- 	}
+--- a/drivers/scsi/device_handler/scsi_dh_alua.c
++++ b/drivers/scsi/device_handler/scsi_dh_alua.c
+@@ -1249,13 +1249,20 @@ static int alua_bus_attach(struct scsi_d
+ 	INIT_LIST_HEAD(&h->node);
  
- 	if (!(data->has_pwm & BIT(i)))
+ 	mutex_init(&h->init_mutex);
++	/*
++	 * alua_rtpg_queue() only queues an RTPG when sdev->handler_data
++	 * points at this alua_dh_data, so set it before alua_initialize()
++	 * otherwise the initial RTPG issued from alua_check_vpd() is
++	 * silently dropped and sdev->access_state is never populated.
++	 */
++	sdev->handler_data = h;
+ 	err = alua_initialize(sdev, h);
+ 	if (err != SCSI_DH_OK && err != SCSI_DH_DEV_OFFLINED)
+ 		goto failed;
+ 
+-	sdev->handler_data = h;
+ 	return SCSI_DH_OK;
+ failed:
++	sdev->handler_data = NULL;
+ 	kfree(h);
+ 	return err;
+ }
 
 
