@@ -1,72 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405650;
-	b=o5Q0yfylbytliBgi/gMj8pJTfEIDq6N9Dk4QG+8NUH0rpkOrjcpBGMgpiJsZwHauCWFn
-	 8o3Xii/FbJVPJ6qX5oenZm3HqW0pfzPLey45pSpmASu2NuVZKsMymFD5DV8jEL0pRg99T
-	 SqH3Kgc2kqBbMP0JAOkXArKaJ3EqoJfiULj+sB42KHAdSMcHAJoDnBw/E5Bv+K6cweDnK
-	 BvlMgxXRApCo+naJnKWQgrq/BoaxFWE6EMKoVwZufw2f5ixkt/9y8E/kL1wZRw0AbnaoH
-	 NCRwChcJBeY2s3MEA3g+MK+yn7WmCMSGHXWqxJd4xe55PlMBdUOrj71uvq8ByjuwTAQ==
+	t=1797406553;
+	b=nPTCpGaC0xQm53/5Jyz5g1jO3smoXcogI4jH8jTnmr9tgQTWREqw00sbFZEP4ZhxcF0j
+	 Ztl4NCC2Kwaa4m9vQJF439/S5+LpBNnOYZJV66sR5ZSJ0I69hP8ua4LjWE2QN0e/94V+a
+	 LqwjylysoDHzq6qJYyZFLtW80DtN9xCln8fJC5rdY9jKj4807xNz5sWbkE+Nfwn/N5upm
+	 39VKFEkQOnFrfBPKzfC7Nea5yDQ6Qgi6blGo8ckw+61mBCdRC4vwqlcQsLZbhNofgfvuF
+	 kupgPTQ7zzfN7qm6ihKUp+A/JE+JQqZRWv+3CHlon+QMVXfyIdUBKmzA+qHM+8Ljpsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405650;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
-	b=F/9DJLYSJS2qKjdEeUMv5MXP459HESIg8XLJLcyGHWcKy2ti0yxo69L8qKtFuYI9smIy
-	 Yu629rii1y0URHJOmgw5OT1zQfmVPQnKjTEvT+AoSttJXf5cQYrKWwLkF26HLoMDBYh/Y
-	 9ciqV0/0Id8YtR/aemrOjxeQcFEwMTeUc9PAcu7tF2fW7/eD+qiltp8wkNa0oIo1QUC1Z
-	 h79vXenYPFaIGP22bEBsn2QdfjzqEu/85N9uMb6kAHXlD9l7HkqDEAMwqXw0wBujIhjP9
-	 I4f4Dys4AILyH/c/T4P7lmXP2U2ielmf3hnWQ7l4uFgYN3TMZiUigeM36TlTKTs/4Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406553;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
+	b=n/FwheJNFO42wRxDZoPU68/j5ohIURcgZK+wAZaaq7dvWgUqxzGItsW/kAB0Mg8+SIo5
+	 TGzpT0CwQ3wN7g+vWttfEORCuHMMbVwBUV5JJc76Tgd5fnPBtYvauVQxIpjPk5ADjAKPY
+	 u4CaZHakMcYJga4pymnptk2tFGlwc3iJ8xTRkrcOf+FiMDrCLH/8fDlBMx6zKD1Y13GsO
+	 mn/9IKhrmlwPq0zp0v0a3okN9p47azCLDqXdYksJX02XiWLgAoUlLBzZrY2Aw3zs03Dvr
+	 0KptL56hIAEl0SYvqNPlId5wG02fgx9LaIMDR5fGnQJYvvOgoiOjngcGtP+yPTnC4vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b="gB5GdmH/";
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D218A606A31D;
-	Wed, 16 Dec 2026 07:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D218A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7070606A324;
+	Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=gB5GdmH/
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5B2CD40E021D;
-	Wed, 16 Dec 2026 07:20:45 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id ISBVouOnCGW0; Wed, 16 Dec 2026 07:20:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797405641; bh=30UrNdjIyH4ngzngbhU/fzV0bQCyv9cgUubcUgdvfjg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=gB5GdmH/h604Rc/8HG1XwPZg/iKqujTHZra3O+l86ezfDPf/+0iNMwLOrlplaB4SR
-	 YtbR70IsNVowk/pS5LS2vns1xvnauMtNp8yyHFI/DvfsI/ibGl9Y9qq2jIMC4K1SD6
-	 aINGulnmTPXIgMHACynQc9tzWXzw+bNmG1yqUEC+cQ8qjAAspz4TcaIyjKSyJa2y5H
-	 bOR4RmjLGncXwO3KiWSk8aBXN4qWoCZzLJxojEiELILx1mcRVlNE2MlZ8QyfugCh44
-	 8ulCImpQCBjhQDpMcoh5/oAIPN7eE1spgzXbGITxWB4Se/OhR6Vw40vLR+MSxcaSAe
-	 fy+q/MWujYywdGIMcKNpGXQ7yRFIUSiuj7wLViypS/fLmGvYUtmxlJM32cHeHGfZbF
-	 AYDt/YUE1ck9y+S/0TeqNozuuJ4JSLU7EMfJlkGVjxvQTasj/kFMWpnv/TwEugS/Uj
-	 AvlrNd2Kq5ThlueSIWYEbqzzhVgyucYHn0dd9sAY2qhFWwOgwVkGsO+0CwHHspX/fJ
-	 pBR+1pEL8dpxwUTW6xYRVB8+9PDfZyv3hYLUIK3SvaO8Z025CDCYuEGiWYb8pcAbvx
-	 gk/Ax9no6xHFjcpjQR+LImk+xqFSukfvAf4cw66ckCRjTAAloQn3FAhsFgTA2gZDiX
-	 8erNPIpvqz9/4d16lNRAJWHY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5A5B940E01B4;
-	Wed, 16 Dec 2026 07:19:58 +0000 (UTC)
-Date: Tue, 15 Dec 2026 23:19:55 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3157D1F00936;
+	Wed, 16 Dec 2026 07:35:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406553;
+	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=jthAPHOB/EEaMX4R84ygxDHedAEjKrjfKLwddr7Nl0dBovAYwTu0FrP4Hu4oHhVkA
+	 jQH53DSnHdMD/twhy9c3mJUOO8ar7Sd79S5sxMv3qOzHMKyPwEfzdNbS9lQKFJyTL3
+	 x/CJdZOjrB7EBNrxtN7HXShkwPEz++YfJZnuCqCn2QOetEptNByUeqlXN9TY5pm+LE
+	 N+AvR/UZOFbgSYAO6MVKs0M78H+es9RO0B0PFhOnFHsseK+DuA8lLGgfiMcepfnM7I
+	 VDoHJfQlzwN5KpoDVq7huCQyQui5xMqGDDmZwNxvKIsvkH8TrMAJRu4sNvioi8EY2U
+	 lWk0Z2prVFtow==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
 	Marc Zyngier <maz@kernel.org>,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Robin Murphy <robin.murphy@arm.com>,
@@ -83,9 +63,12 @@ Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
 	Kiryl Shutsemau <kas@kernel.org>,
 	Rick Edgecombe <rick.p.edgecombe@intel.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
 	Andy Lutomirski <luto@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
@@ -93,13 +76,17 @@ Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
 	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
 	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
 	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
+ allocatable
+In-Reply-To: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-24-aneesh.kumar@kernel.org>
+ <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
+Date: Wed, 16 Dec 2026 13:05:35 +0530
+Message-ID: <yq5ah5gdk794.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -109,96 +96,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216053807.127524-10-aneesh.kumar@kernel.org>
+Content-Type: text/plain
 
-On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
-> Clear the final mapping after __set_memory_enc_dec() succeeds.
-> Conversion may change the contents, so zeroing must follow the
-> successful transition. This applies to the common x86 wrapper, including
-> when no encryption change is needed.
-> 
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Peter Zijlstra <peterz@infradead.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: x86@kernel.org
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> index 2aea3c72dd75..17379586093e 100644
-> --- a/arch/x86/mm/pat/set_memory.c
-> +++ b/arch/x86/mm/pat/set_memory.c
-> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
->  
->  int set_memory_decrypted(unsigned long addr, int numpages)
->  {
-> -	return __set_memory_enc_dec(addr, numpages, false);
-> +	int ret = __set_memory_enc_dec(addr, numpages, false);
-> +
-> +	/*
-> +	 * Firmware may scrub pages with nonzero values during private-to-shared
-> +	 * conversion.
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-Which firmware? Where?
+> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 
->	 * Clear the final shared mapping after the transition so
-> +	 * that callers receive zeroed memory.
-> +	 */
-> +	if (!ret)
-> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+ [ ... 117 lines skipped ... ] 
 
-So I looked.
+>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>>   		swiotlb_adjust_nareas(num_possible_cpus());
+>>   
+>>   	nslabs = default_nslabs;
+>> -	nareas = limit_nareas(default_nareas, nslabs);
+>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
+>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
+>> +					     remap)) == NULL) {
+>>   		if (nslabs <= IO_TLB_MIN_SLABS)
+>>   			return;
+>>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+>
+>
+> The loop is trying to allocate 2 times fewer memory on every iteration
+> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
+> the requested memory for nslabs is smaller than
+> cc_shared_granule_size()). Hardly possible in the real life I suppose
+> (although I am considering making cc_shared_granule_size() return 2MB
+> on AMD) but confusing, do I miss something?
+>
 
-Lemme see if I understand it correctly:
 
-"Zero memory at the point required by each arm64 sharing implementation."
-- that sounds like some ARM requirement.
+No, you are correct. Once the request becomes smaller than the sharing
+granule, reducing it further does not necessarily reduce the backing
+allocation.
 
-So you're adding alloc_cc_shared() and basically making it a rule that if some
-sort of memory encryption is in use, then memory should always be zeroed.
-I fail to find an explanation why, maybe there is one.
+In the series, rounding to cc_shared_granule_size() is internal to the
+allocation APIs. Callers retain their requested sizes and existing
+fallback policies. After a successful allocation, callers that can use
+the additional capacity obtain the actual size with
+cc_shared_alloc_size().
 
-Oh and caller should be careful not to zero it twice.
+The dma-buf system heap is the other example. alloc_largest_available()
+tries the existing candidate orders even when rounding produces the same
+backing size. Those attempts are still useful because the final fallback
+allows reclaim and does not set __GFP_NORETRY.
 
-Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
-a good place to unconditionally clear memory - the name is fitting </irony>
-- so let's do it there. You're basically dancing around a bad choice
-- something I've been trying to explain so many times already - by toggling
- the GFP flags.
+Other examples are atomic_pool_expand(), which reduces the requested
+order, and the SWIOTLB allocation loops, which retain their
+IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
+the requested order rather than the rounded allocation size.
 
-Dunno, I would've done the straight-forward thing:
+So these loops still make progress through their requested sizes or
+allocation policies. However, as you point out, some attempts can
+request the same backing size after rounding.
 
-void *alloc_cc_shared_node(int nid, gfp_t gfp
-
-...
-
-	if (encrypted && cc_make_shared(addr, size)) {
-		...
-	}
-
-	if (gfp &= __GFP_ZERO)
-		memset()
-
-That's it. Plain and simple. Clear the memory when the caller requests it.
-
-No hijacking of existing interfaces, no adding of a _nozero() new ones.
-Setting memory to decrypted did not really have anything to do with clearing
-that memory.
-
-But maybe I'm missing an aspect and this needs to be that unnecessarily
-confusing for some reason.
-
-Thx.	
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+-aneesh
