@@ -1,50 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434882;
-	b=A9JR1xJv6xTVAFq6zc0DQt8+3ohjrFtSqm2n2uk36fF3LGuJcLiSOpduih3No2evK2UL
-	 5geDvWx4+PLZP/KVWqasID5Ga2kq7LwZs5ZaKXK40nU48DIrs7NUdcg49+ndrsVt5eqBK
-	 +o3L+tlsSNaMnfsPnZVQv6B6oltAXS+DTDUnfuzuQ2iUM130eDoA57w5EH8HwmEH6b1iH
-	 FIWl7eyjzxYl9UyxIMFt9ga2dS+JcAJoshs4O9OZv0DUXBjTvyDn5d2AoTPRpDze0Z/en
-	 WudGo3czPVrTD3gm+/VpFA36/Co8V6EVCCx0P1r/CtQzcpmzTxgka3ziKHfR2e/IOow==
+	t=1797434885;
+	b=RU8g4sZLvums5jyiI8efdyb2gdAg0C8/5XzxFyWXE7U1om9nigfqpJzTwdkaNOsGCUai
+	 KhtzKUG5idyAq1WdFp8UJNRs28kOooMy608ChZJv2XGtQSUodBnTitbcm48RSaqNQad8p
+	 VXrXDKiWoKoSvgfg6i/CXqMSrwipi3WXAn6eN5k8t6AnCUPWB2sIp/cnE/FQtghTvbTEf
+	 ebHXc1N37leHDycOaeVmRyRkeGfiEubZEyL2koXqwyO6F8hrHM9v9iw49K1579TWnVx0C
+	 XIyYp3+dbo+hPw4MkY6cCBpsC5hhpq1m2XmlVloUHT9Ct8FLVfjT32jJJkqjNOFLneg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PNBedjpDIKjanfaHm7hZY8EuFQiOKO2TNQvlQK27rBM=;
-	b=grS2HVCQwPwEhDmDz2AFegerRZI/2eL4UFCVrQDeD0LgAW/Y5LgqvSUdZbFB1AoRluQT
-	 64NAW/+0ByexDK9OfQGskkMIcHITZUT1m0zOWYR7TpfbMPbqGKhO3xxKpO20YqLeIIBQ4
-	 Nn91kDUet+Sz36DJUhZjcJWe3Dk0xwLkjuctH79VDwLSi+EZN4xpwjixL2qqbq3csDDlh
-	 TCxw/BwLFYLLTzo7n9ZYMnfzi5hcCAF0J61A1pXNglDEC+eBu2MWCYJcJRoscPo1nYX71
-	 kQNxdr9TPhAnGPA28oDDgGrnG5WwwfPzFbh1e9fMAtEsZHuq1jcJoz6gWpywF+VEl9g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
+	b=EZDnGhMXcog06XmmyJXryaDvb/TNuRGIaxKEpht/WAPtTynZkeQxLdlaKdHGR8h5dZ6O
+	 Gk7R7AraHjpXs4vIjhN/kmuJwUPH6SdKTwGZV9+EZtIlLqdf1/SsbtvLmxdrVs2NmtKIo
+	 oBZhRFgNaCbcQ8y93AxnzfBAW5O5btg8rx957NCKkTZSBnM4z7SyFCTNWgcBwLSpTx6Bk
+	 /mohzSBIDJYRWKZhqljp+nALH1MH11KpqqFtXov1IS+LaW8WmpskKcf9cuLSU/mCir96S
+	 9EyYfpbj1eSxK7bxm8BlKUyw6rNfyLlsq/pQzAeNPv24gQHhtVn1/PmL/uwyWrDA/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UuFOnoMf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D5D606A31D;
-	Wed, 16 Dec 2026 15:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA48606A31D;
+	Wed, 16 Dec 2026 15:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UuFOnoMf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 578681F00936;
-	Wed, 16 Dec 2026 15:28:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC0B1F00936;
+	Wed, 16 Dec 2026 15:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434881;
-	bh=PNBedjpDIKjanfaHm7hZY8EuFQiOKO2TNQvlQK27rBM=;
+	s=korg; t=1797434884;
+	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UuFOnoMfIqKSpNJdBIXOnvHAov647Vk5UwlfqHjYWjhxlf7retXHjcI0BtGb26eA8
-	 gqkQ2RKLvkn2bR06KNXgUimwgYRXqll2xw4RCLm33+1/kNwpHHBCjpgp1Go4r2D1Dx
-	 JV0QDahpD80Pn3hRzNdYxMOZCECw9DlV7eQMZixQ=
+	b=nbHhCCUmNdjFIPxS2xmhE0i3zG6eCUYQj0dvnYWdaGRvGVoRpH+ku8vnt4iCpeuGD
+	 SvLryaa8TrucoUxG/vp+ydH7vvqnn0fimsQcF9ANfzaAIi1tSMD+KrV8MmCUly+js7
+	 9Vplp+/s/8w+vQc+6SPxvFfnNgqn+7GrRCwGkw4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 7.3 0503/1124] can: gs_usb: gs_can_start_xmit(): dont leak uninitialized memory over USB
-Date: Wed, 16 Dec 2026 15:44:04 +0100
-Message-ID: <20261216145355.079795612@linuxfoundation.org>
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Subject: [PATCH 7.3 0504/1124] can: flexcan: Fix probing for m68k/coldfire
+Date: Wed, 16 Dec 2026 15:44:05 +0100
+Message-ID: <20261216145355.102909550@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -60,42 +66,75 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Marc Kleine-Budde <mkl@pengutronix.de>
+From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
 
-commit 4dfaa1160683505334c7c1ea5959099679d7dc42 upstream.
+commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
 
-The driver allocates the transmission buffer using kmalloc(), which means
-the memory remains uninitialized. Then various headers are filled and, but
-only the actual CAN frame data payload (of length cfd->len or cf->len) is
-copied into the buffer, leaving the remaining buffer uninitialized.
+When determining the device details was reworked in commit 5e6c3454b405
+("net: can: Use device_get_match_data()") there was no replacement for
+the previous handling of non-of instantiated devices via the device's
+id_entry which then results in a NULL pointer exception. The only
+in-tree provider of such a device is arch/m68k/coldfire/device.c.
 
-Fix this information leak, allocate the buffer with kzalloc().
+Given the id_table only contains a single entry just hardcode the result
+of `platform_get_device_id(pdev)->driver_data` and drop the unused
+assignment to .driver_data from the table.
 
-Closes: https://sashiko.dev/#/bug/linux-0a8c0e8a-c623-426a-8db3-f55111f6cd84
-Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+While touching the id table, drop the unusual comma after the terminator
+entry.
+
+Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
 Cc: stable@vger.kernel.org
+Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: linux-can@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/usb/gs_usb.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -861,7 +861,7 @@ static netdev_tx_t gs_can_start_xmit(str
- 	if (!urb)
- 		goto nomem_urb;
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -2077,10 +2077,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
+ static const struct platform_device_id flexcan_id_table[] = {
+ 	{
+ 		.name = "flexcan-mcf5441x",
+-		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
+ 	}, {
+ 		/* sentinel */
+-	},
++	}
+ };
+ MODULE_DEVICE_TABLE(platform, flexcan_id_table);
  
--	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
-+	hf = kzalloc(dev->hf_size_tx, GFP_ATOMIC);
- 	if (!hf)
- 		goto nomem_hf;
+@@ -2148,6 +2147,15 @@ static int flexcan_probe(struct platform
+ 		return PTR_ERR(regs);
  
+ 	devtype_data = device_get_match_data(&pdev->dev);
++	if (!devtype_data)
++		/*
++		 * If the device was instantiated via the traditional platform
++		 * mechanisms (i.e. not by device tree), device_get_match_data()
++		 * returns NULL. The only remaining such device is mcf_flexcan0
++		 * (defined in arch/m68k/coldfire/device.c). Pick the right
++		 * device type for that.
++		 */
++		devtype_data = &fsl_mcf5441x_devtype_data;
+ 
+ 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
+ 	    !((devtype_data->quirks &
 
 
