@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439805;
-	b=5c/Wx+XSMsvO+IRtXPp6kWF4NCV7nFuhl7zJUs3p0MrpK8JB4xoVzclhQCFYtOyXWliY
-	 81D9w3WAbGwzePHzaOeXz9KfeH3XNs+uJzuh4bAW7kfWDAxUznNdLQyg8dcuOSYAF6gBB
-	 oRkJ69KjwrlAW+KFO4gXeKv5MFqsUcbtRNvIKNA1bZACbz7wiwO4MEV82cWtmZ51xRAyq
-	 Lg93EWp6XlaMRloghuBVoPBI4UfI072mvJUpfd9EJQdfS7snPz6cN6AP86IOUXkaDymLL
-	 tXlZZgU6AKC8EsYxIRHNaDkkjYD+UJ6VXaa6NES7qedPc8dtmx0ed8rWygYol4Ro39A==
+	t=1797439808;
+	b=CSpWngeYOUmpG9Iq0qKJdL4Kv9bJl2GFO4Nb4lQ7o6daHtD/nO2gH/7BLofHPCgZEMsc
+	 hYAevLwyxtwN9sv5MBEo7xhGyweyc3j20ggWidR4E8eG7S1+yoEmEqqfsyPcVSYCIMclr
+	 fSIDTtXS/gRo68wd7fKjBMGWE8sqhI1RvCiIv3cZVqpyVbwXVs2PJErVV5VnNKeexrxUG
+	 zufeHfipoO4WKaBBsyHzlQc9FaStE3Yq4QLtfJsi0fJ4V0+sNREqIAYVrSIpRffXrb51R
+	 OLwg6x0AhPjJRv+DKTvS8ISsU+be3+nmk4EuRs6b7cEtlB5ETWW61r0gosYStHmKZLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZxcOllEI8MeFtTPOKAyzzLLk4fsDKIkHrHq/iuM5ISA=;
-	b=DY7+S8m11LmGw3qs+Nrw1z2NYJsNk7mhycp+pnaCFFP6RW6WgvJJNZHrA/6NeRq29RBm
-	 iLqhQE4rygpwomJ86fKD7lX7NxGLxjI67HvMZOnyyRlUXJfrK1bNzhEL82Fy4rGmTZBpL
-	 /0XxjIa7XKuzUvA+/P1/WIA2ipP5ki/ElKASdDKdWA26RBf1iLRQK6tVL5XzMvBqAs5H0
-	 h0LK9/O46JuzgZpvVV7NqVCnY3Q7MxpmiesrxyrPQjR/WDQC6GtsHtpCBpfe8CmMy7xdy
-	 CPeVZvHLglGPdBFmLIqIMszhUAcVkaH5quyh77vFAXlQNRH6DD8KbyTnFCGCOCs4mUA==
+	bh=aPo80fIzIOWuWu6BDQiqOlFvhWHwv9ndVhAfbOIRC1Q=;
+	b=YD6IOFsGQLPNhyWVKk6VZV4VEDFeI7vVZVKJ/NA2hwMdun+Sa5w5Ze5wK/M7v7cagBEs
+	 iz7BgV2VDquOiYqM2q9QuqfBl1FiwEUGQKC7YxVuc75mEzW6OOcSWnhbQH4N9Pt3SIP/2
+	 2RonDVRfc2osXB7YVLY1G8xusORxBUc5vXBaYtE7Q7kCrISlFlfuOi4jSc0vYgQAZicq1
+	 9mzp6rzRo+FZoMIbIlvWpCEeZv9fz0rfEkU7hNrJKoPKqgGDl3svC19HjSxiIvRWcUpzB
+	 61QMh/eSoS9bA2gfCNpt/G8g8QP+myAL3/mjNsifG/FfDjfrPlS+SCTml8k0clMeoFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSwlzN+e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jdaUilq3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4136A606A31D;
-	Wed, 16 Dec 2026 16:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C2C6606A31D;
+	Wed, 16 Dec 2026 16:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSwlzN+e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D26D1F01562;
-	Wed, 16 Dec 2026 16:50:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jdaUilq3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EC261F00936;
+	Wed, 16 Dec 2026 16:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439805;
-	bh=ZxcOllEI8MeFtTPOKAyzzLLk4fsDKIkHrHq/iuM5ISA=;
+	s=korg; t=1797439807;
+	bh=aPo80fIzIOWuWu6BDQiqOlFvhWHwv9ndVhAfbOIRC1Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JSwlzN+eUn6700Z8bwyDhOp7scQFgOLaqTQuLQSXsTgTeE9H30kUhjk1Cp6kRofEv
-	 anaSNWInQYW9740g6hSQm+rdbrGWc7fmwpz/UpKAkH9T5W97bDapJr92FZixndFbAE
-	 ZkZUkeWKpPwz3xkjBPFiSC51jcW1DbSXMm+oVY2U=
+	b=jdaUilq3YZfj8XqA9FdQV8kdN82I93IdEHyPVcYen4peC/mKnqy1efNGXwNgnhdue
+	 ZieMUaZNl6MdQZjGBhE+K4TDXWepUETHyROa7bXw4MOpk9z+awOQf46uTU9RoY6Vdi
+	 Wci5F1frR8wdOYPQS+hCcMA1/vPeTcJvR8VAAgCM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.18 800/986] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
-Date: Wed, 16 Dec 2026 15:50:59 +0100
-Message-ID: <20261216145348.092781330@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	Dominik Maier <dmnk@google.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 6.18 827/986] perf/core: Check perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER
+Date: Wed, 16 Dec 2026 15:51:26 +0100
+Message-ID: <20261216145348.745119863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,56 +69,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Dominik Maier <dmnk@google.com>
 
-commit b7fda3af3d58f99f17b1d4503945f6174b6ae93d upstream.
+commit 037a68742191108e996c6138051032c0182a10b4 upstream.
 
-Avoid getting error messages at startup like the following on i.MX8QXP,
-i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
+Under perf_event_paranoid = 2, an unprivileged caller can open a
+task-scoped counting trace event (including tracepoints and tracefs
+uprobes) with attr.exclude_kernel = 1 and attach trace event filters via
+PERF_EVENT_IOC_SET_FILTER without passing perf_allow_kernel(). Trace
+event filter predicates are parsed by create_filter() and support kernel
+symbol and address matching (such as the .function modifier), exposing
+kernel address information to callers that are not allowed kernel
+profiling.
 
-nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
+Require perf_allow_kernel() before applying trace event filters in
+perf_event_set_filter().
 
-The same was already done for imx-ocotp and imx-ocotp-ele by commit
-48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
-SCU based driver was not covered.
-
-This shouldn't cause any functional change as this alignment would
-otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
-
-Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-9-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261124180611.75836-1-dmnk@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/imx-ocotp-scu.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/events/core.c |   36 +++++++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
---- a/drivers/nvmem/imx-ocotp-scu.c
-+++ b/drivers/nvmem/imx-ocotp-scu.c
-@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *con
- 	return res.a0;
- }
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12231,22 +12231,28 @@ static int perf_event_set_filter(struct
  
-+static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
-+					     struct nvmem_cell_info *cell)
-+{
-+	cell->raw_len = round_up(cell->bytes, 4);
-+}
-+
- static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.name = "imx-scu-ocotp",
- 	.add_legacy_fixed_of_cells = true,
-@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp
- 	.owner = THIS_MODULE,
- 	.reg_read = imx_scu_ocotp_read,
- 	.reg_write = imx_scu_ocotp_write,
-+	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
- };
+ #ifdef CONFIG_EVENT_TRACING
+ 	if (perf_event_is_tracing(event)) {
+-		struct perf_event_context *ctx = event->ctx;
++		ret = perf_allow_kernel();
++		if (!ret) {
++			struct perf_event_context *ctx = event->ctx;
  
- static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
+-		/*
+-		 * Beware, here be dragons!!
+-		 *
+-		 * the tracepoint muck will deadlock against ctx->mutex, but
+-		 * the tracepoint stuff does not actually need it. So
+-		 * temporarily drop ctx->mutex. As per perf_event_ctx_lock() we
+-		 * already have a reference on ctx.
+-		 *
+-		 * This can result in event getting moved to a different ctx,
+-		 * but that does not affect the tracepoint state.
+-		 */
+-		mutex_unlock(&ctx->mutex);
+-		ret = ftrace_profile_set_filter(event, event->attr.config, filter_str);
+-		mutex_lock(&ctx->mutex);
++			/*
++			 * Beware, here be dragons!!
++			 *
++			 * the tracepoint muck will deadlock against ctx->mutex,
++			 * but the tracepoint stuff does not actually need it.
++			 * So temporarily drop ctx->mutex. As per
++			 * perf_event_ctx_lock() we already have a reference on
++			 * ctx.
++			 *
++			 * This can result in event getting moved to a different
++			 * ctx, but that does not affect the tracepoint state.
++			 */
++			mutex_unlock(&ctx->mutex);
++			ret = ftrace_profile_set_filter(event,
++							event->attr.config,
++							filter_str);
++			mutex_lock(&ctx->mutex);
++		}
+ 	} else
+ #endif
+ 	if (has_addr_filter(event))
 
 
