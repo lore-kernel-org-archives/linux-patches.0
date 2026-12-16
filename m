@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444080;
-	b=N+z8n99vuoPc9S27141Y31gSmR3xrN1u94sR7L2uIHUZeMFE5pOy2nZIYdqcRmDW7BIR
-	 mtMGsK1c/ooOCc3DShohtzxBWznvuT/AzoeI7XobcMJAeklhe2JKnDgpoJa0xrwdSo4Sn
-	 vt4Z+k9IIog68ybwYaS3xE7iPCr3jBXco0HNCNrIbHJophJs01x3FanqHkCGYqLk3SRSM
-	 TGXj9JVjj2BMeU3NkijT2D1fEWU7m6HqczqFGvy+fSc4FM1556pQW3wyRuwdJ/CGzb0Cw
-	 H9nx65deuUuQV9YhdO5GSCiclkCNTsiT9PqoJVyqcenY7s7vm11DnJR1tOnNw7AT3HQ==
+	t=1797444083;
+	b=XZM+XKKgxyQVnP5RzjN9FS9s45qq3SWUMlrXQdZKvqQZxeHW49tycq3CUdImKHTgMMgC
+	 NAhy1zRhbSWva3RAeje/9w+4HIrMjb8DRaYcS5vkQR52o3R8HftwJ8+4AeFMELj/ncHMe
+	 Ix3TN6w6Ady3h2Pmo/xpfSuXJVofCO5XlHAgh9NFm15528uDBZIuF6mPXzyyAACOX2tIV
+	 AK2UzDbGOzKcUFU7QsJ9Uyshpwp8MgBGa83TFAWld6PSfK61Tcyk9/3CZbk4vVoPkVxWE
+	 wKvNxkYwUuBqrLnc+6D56mQBF9lBld2/L63Lf6hR+Zu3V4gj7LWqagB+vAcNBi5cWjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dpoyvoIjxEoSMKC4gtdloywXvqk+bBkd8JIXUWQtFcA=;
-	b=vCFTaP+BgiHh0p6Dp8ZP0p39LSkLKri67Y7PQS0mkWQBOiH9BwEm611ST+OhtdfoEJvo
-	 ZdGQUYyYZeW4Nu+h6VGlOA6I0QggqtLesO9bR7Z0AUCDtKxki/3BjuTWeDycDxzPB2x1f
-	 PyAAc3NUf2Q1WeKVj+Ns9zgiHmkFaYOao+0B/0hS1T3oiecvOOJIQ/XSUDVPUcXUlJS5t
-	 xO0bDi+ShzR7gr9fF4u+8hXR3w/zTAuXuii/s0b13nlzAOaxE/hHTeLJoD/g1HtDE5XWD
-	 60V7rlpvWRvcteQeOiDSJg/FRbNBpVZmCcEcwLz5n1qBZglPFJ9iYr+iTnKsE9amNMA==
+	bh=d5xH4POZqRdnNbEPa/KTgyqipLxR3p0XJvW+1yzN24o=;
+	b=JfUkqxlgLsTmK2bkqkE6SwWZmZ8hZyk7viaeiiOJar1Qpt8hBZpd0g0yGrGtlhgU5L+N
+	 VjQQRsKhmHBdbl2KhEeW+edsPKc6J2nAjE4p0wd+dRivCNn/NXnBxHhAfqTTX3YEOazO5
+	 9tlO4H2nxIdnsF61bkiJ7fd5lQVDRuXGTLn7uXxyW0Ykil7qQFpGsUol4DExfhSy0Cu8+
+	 KMuDZc+/1ZSOILlkt0phHCQnB1uVsxa1h8GIS8LsxldyPQcscIUB+J/VDBaWmDUv7O1aB
+	 k7FlrziW/3FsoXL5NWn+6eIOA4LEBhznhoB2EVRmmHygR4YbLjWuPrKPBLi0KSKHI1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KP2Cbpv1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uk5sOSqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645BD606A324;
-	Wed, 16 Dec 2026 18:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2652E606A338;
+	Wed, 16 Dec 2026 18:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KP2Cbpv1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95111F01565;
-	Wed, 16 Dec 2026 18:01:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uk5sOSqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B1901F01565;
+	Wed, 16 Dec 2026 18:01:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444080;
-	bh=dpoyvoIjxEoSMKC4gtdloywXvqk+bBkd8JIXUWQtFcA=;
+	s=korg; t=1797444083;
+	bh=d5xH4POZqRdnNbEPa/KTgyqipLxR3p0XJvW+1yzN24o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KP2Cbpv1fPioJAU7FlnPKMYEqmD0G7THZnbcBdRTHMYjtVbHRZW3Gn5Ydl/aD7R3r
-	 EATQjSbgIg/8By8brn7aQDPXYKKiTw1WtNtBFRE/e0shQYa+NSEFi9cKMBioiIUjAD
-	 go6i3nHlV7IlUpZ82AntVzzlGgX0xVMAOXG960D8=
+	b=uk5sOSqCHPNZT3EzgrVZMhgWh77ktRdc56WWHoGx6X4awHjHhYVktMz2E+ApiZkeO
+	 MczcM9vm4GydIESdK1C/V+sqtq9/4OELf9xQ3DeFnNcXiMBXKMze5nNmrMTkQtDy5X
+	 KwrROWkWqXfAkvOp9XCv8TelbW9TPfR/4kLQujU0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lin Ruifeng <linruifeng4@huawei.com>
-Subject: [PATCH 6.6 576/631] mm/damon/core: make kdamond freezable
-Date: Wed, 16 Dec 2026 15:52:32 +0100
-Message-ID: <20261216145309.518522153@linuxfoundation.org>
+	Zhu Ling <zhuling2709@phytium.com.cn>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.6 567/631] mmc: core: Mark the end of a truncated scatterlist
+Date: Wed, 16 Dec 2026 15:52:23 +0100
+Message-ID: <20261216145309.283653372@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,66 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Zhu Ling <zhuling2709@phytium.com.cn>
 
-commit fe366e221e0f1e3f81bcf4fef0a6a4dcf3a01357 upstream.
+commit c4951075e3e0e94ec928f8bd71587840c8c5f806 upstream.
 
-DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
-could migrate or reclaim pages while the hibernation image is being
-copied.  It could corrupt the resulting image.  As a result the system
-could run with the corrupted memory after resuming from hibernation.
+mmc_blk_data_prep() maps the remaining block request before trimming the
+scatterlist to the size of the current transfer, for example during
+single-block error recovery.
 
-Users could work around by stopping or pausing the kdamond before the
-hibernation imaging is started.  But it is easy to forget.  Just make it
-freezable.
+When the transfer needs fewer SG entries, the trimming updates sg_len and
+the length of the final retained entry but leaves SG_END on the original
+last entry. A host calling sg_last(data->sg, data->sg_len) on this list
+will hit its end-marker assertion.
 
-The user impact is quite bad.  Nonetheless, the problem is only found by
-the theory.  No real issue from such memory corruption is found and
-reported so far.
+This assertion was reported during read recovery with a Phytium host
+driver in a vendor Linux 6.6 kernel. The same trimming logic is present in
+mainline.
 
-This change was originally suggested [1] by Lin Ruifeng.
+Mark the final retained entry as the end of the scatterlist. Subsequent
+blk_rq_map_sg() calls can still extend the list: blk_next_sg() clears
+premature end markers before advancing to the next entry.
 
-Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
-Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
-Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
-Cc: <stable@vger.kernel.org> # 5.16.x
+Fixes: 6a79e391df29 ("mmc_block: ensure all sectors that do not have errors are read")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 ---
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/mmc/core/block.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/damon.h>
- #include <linux/delay.h>
-+#include <linux/freezer.h>
- #include <linux/kthread.h>
- #include <linux/mm.h>
- #include <linux/slab.h>
-@@ -1391,7 +1392,7 @@ static bool kdamond_need_stop(struct dam
- {
- 	struct damon_target *t;
- 
--	if (kthread_should_stop())
-+	if (kthread_freezable_should_stop(NULL))
- 		return true;
- 
- 	if (!ctx->ops.target_valid)
-@@ -1533,6 +1534,7 @@ static int kdamond_fn(void *data)
- 
- 	sz_limit = damon_region_sz_limit(ctx);
- 
-+	set_freezable();
- 	while (!kdamond_need_stop(ctx)) {
- 		/*
- 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -1483,6 +1483,7 @@ static void mmc_blk_data_prep(struct mmc
+ 			data_size -= sg->length;
+ 			if (data_size <= 0) {
+ 				sg->length += data_size;
++				sg_mark_end(sg);
+ 				i++;
+ 				break;
+ 			}
 
 
