@@ -1,54 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443219;
-	b=y7ApRsme+IBpHRAV1GZ8IYd7ZqvJ6ScXCHao5IW9u98OGfBladyc4Mg1uXxpTFmdpPbo
-	 QSer4QX1cZ3nzbep1Hd2a9Blqy/hpktQcta/+4BFUqIaP0ezo8SmLyXf9IclFN+kdqVB9
-	 9dGd182j2V4S5BxvOLaRYwSNtCtK+7Eqc/eF+2ZS+pWVqgMjx48IhS++EIAxPAUKiNp/T
-	 Ho9P02x56hL46avHqDYYb2F3Y8yTZmLKXJRZPKdlUysH8c3APT9+D5qh9dKGjW7BfwcKg
-	 9mWVImAJ6LdSEotiX6JHfh8iILW4QFo3TAMT0P5jp7B0dtBL1QT+vVaySQt/cW33d5Q==
+	t=1797443222;
+	b=uqot8BTFcZ3ff5yVQikJba6rHDm9VSxyEjSDdINYsxReSXUNxOBqqZldZUQ88FVdLh1H
+	 P0z69TcUVUW1jiprLT8KSu0gzNdj5dWJYZUp5H/QfBTFCvdPuP3Qh1N06jvkYuNto/46S
+	 DHJDl2Ga+55svAqn3r50clTk4TyysUtePTnnSOsogrLaJQCaRqar7+pVIGPsMR7MOIL6s
+	 Ceu7VSfHt0Y1TXiclMUndo4RReVM/9NGQqX2gtzpKmQWFAd5lqkHL9xFG3TJmcIYaCxFD
+	 LZqAdilnMlFrcxHb5EGHA5pOvF9ZVveWh6KFIJD5GW3GH1UteozpR4tLlLGHYd/WTVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+orPPOAGG/1OihlJaT0CzP9Ga9a7Z6BSSDsJkCjwggQ=;
-	b=nPuTtd7Nz9HfdJ/r4nqjWE09WJOXZeJNFbykf3Wo4TTsQLIYQLAg1GkN6JzubO7JsIVQ
-	 oUV6g6vGKLtWvB8zJCDjQkijeKlmOQ14F/LNHh4YqUR/8OqrVrivqTNDN7pgM9cd3FcPH
-	 FxGt0Uax+jGkkJMu07ucctpb/dbPcVbFdrptYdfgB5F2+4xiR34jJKHELVRn/PzcvLawo
-	 H+I5nwqTl5dvg/nkVXQncDvkYk2KRjiqZinAwmHIzuwE4tJ7VYTJpKRSbZyZATG/PG8Fb
-	 Cs5OlYzt2SFsmK0E+G7Bo1ELXmGdDLAe2wJms6GQqDzlNgh0qI5w6w5W4cH5DozWgKQ==
+	bh=jrMBmZF+/XTneBk087Y+c0j6YH1qn+LCFuZiFjobl7Y=;
+	b=SjCMjOAqNxjqXjyxHMuBIvXdpGiCc+kQAKyi8UEFh1FaQixJoK/UWhrBiSYUmeVgMifW
+	 1w6oJ1KPfiPRosUf2qU5nina4KfjpXQ5fW/9RkEA7gMNNfh83iFFRc/12fUMKDljZeU0r
+	 tr/3geRaO+tyem6oe6IYmGicKmGbfRf/KEza1BnmeBtKNyKIlrWVX2EKtmi0b2Idh7V7I
+	 QI2O+KiMaUJBAMA5e7kItdjxrF5rhM51UNjNZoLT/wy6jzhwVurZg2x54KBoAVceDCWCQ
+	 ByBv9burRNmhv7rXtNIIypCuf05M2hRBnSOkI6FDk8uX46gqWNOp/1fUuJ/u5kTv3Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MVnuHBf0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BaHh9omB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB396606A31D;
-	Wed, 16 Dec 2026 17:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ADE606A31D;
+	Wed, 16 Dec 2026 17:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MVnuHBf0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20FCE1F00936;
-	Wed, 16 Dec 2026 17:46:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BaHh9omB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084AE1F00936;
+	Wed, 16 Dec 2026 17:47:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443219;
-	bh=+orPPOAGG/1OihlJaT0CzP9Ga9a7Z6BSSDsJkCjwggQ=;
+	s=korg; t=1797443222;
+	bh=jrMBmZF+/XTneBk087Y+c0j6YH1qn+LCFuZiFjobl7Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MVnuHBf06mwdmXf1A0O69Qr6AJvelUGCFreuuxpk87oBdrvgKmj+RFkJgKhb1SY10
-	 5pur+3FlAFT6QLDa6okaLBuwtyU88kaZ1IHaET8w/gLJ6935/p5Ng2iKEpIgYYjT2J
-	 cMafuPufzszQRfO/TsREIRLKM4uI6UiUu4qjpXPQ=
+	b=BaHh9omB8EYHjASR9HchOaZPOVdjdXA04O4Wm5IUkQ0+C4R3Qk4o2ieMckPgC7tUb
+	 vL4an2bQ9Rz8zAewSiI8nFnWfe0U2u09iy0IrM/EMqe0tF4+Z44Qpvn5NSlWzEX0x+
+	 zJ2GfxhRHW3xsm+xt6tCCFlrEcBpan7o5Ob79IYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com,
-	Deepanshu Kartikey <kartikey406@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.6 281/631] ext4: add bounds check for e_value_offs in ext4_read_inline_data
-Date: Wed, 16 Dec 2026 15:47:37 +0100
-Message-ID: <20261216145301.567897037@linuxfoundation.org>
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.6 308/631] ALSA: pcm: Prohibit linking from/to OSS substream
+Date: Wed, 16 Dec 2026 15:48:04 +0100
+Message-ID: <20261216145302.248816976@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,71 +66,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 3b9f870a75492c1704448cd27ec13781948033ed upstream.
+commit 38d4c914df0b5511274ce68271d4bb736052012b upstream.
 
-ext4_read_inline_data() reads the location of an inline data xattr
-value directly from entry->e_value_offs without validating it against
-the actual bounds of the inode's xattr area. A corrupted filesystem
-image can set e_value_offs to an out-of-range value, causing the
-subsequent memcpy() to read from an address far outside the inode
-buffer, including memory that has already been freed and reused for
-something else. This mirrors the check already performed in
-ext4_xattr_ibody_get(), which is missing here.
+The linked PCM is provided only for ALSA-native substreams.  Since OSS
+emulation layer has exceptions and complications, we should avoid
+mixing with OSS substream.  For more safety, add a sanity check to
+snd_pcm_link() and prune the OSS substreams.
 
-Add a bounds check on the computed source pointer against the end of
-the inode's xattr area before the memcpy, and reject the read with
--EFSCORRUPTED if it would go out of bounds.
-
-Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
-Reported-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=085a394c92518a04fd09
-Tested-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260918010558.8210-1-kartikey406@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261203113501.1222374-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inline.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ sound/core/pcm_native.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -183,6 +183,8 @@ static int ext4_read_inline_data(struct
- 	struct ext4_xattr_ibody_header *header;
- 	int cp_len = 0;
- 	struct ext4_inode *raw_inode;
-+	void *end, *p;
-+	u16 offset;
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2346,6 +2346,8 @@ static int snd_pcm_link(struct snd_pcm_s
+ 	    substream->runtime->state != substream1->runtime->state ||
+ 	    substream->pcm->nonatomic != substream1->pcm->nonatomic)
+ 		return -EBADFD;
++	if (is_oss_stream(substream) || is_oss_stream(substream1))
++		return -EBADFD;
+ 	if (snd_pcm_stream_linked(substream1))
+ 		return -EALREADY;
  
- 	if (!len)
- 		return 0;
-@@ -201,13 +203,21 @@ static int ext4_read_inline_data(struct
- 		goto out;
- 
- 	header = IHDR(inode, raw_inode);
-+	end = ITAIL(inode, raw_inode);
- 	entry = (struct ext4_xattr_entry *)((void *)raw_inode +
- 					    EXT4_I(inode)->i_inline_off);
- 	len = min_t(unsigned int, len,
- 		    (unsigned int)le32_to_cpu(entry->e_value_size));
- 
--	memcpy(buffer,
--	       (void *)IFIRST(header) + le16_to_cpu(entry->e_value_offs), len);
-+	offset = le16_to_cpu(entry->e_value_offs);
-+	p = (void *)IFIRST(header) + offset;
-+
-+	if (unlikely(p + len > end)) {
-+		EXT4_ERROR_INODE(inode, "corrupt inline xattr entry");
-+		return -EFSCORRUPTED;
-+	}
-+
-+	memcpy(buffer, p, len);
- 	cp_len += len;
- 
- out:
 
 
