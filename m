@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438525;
-	b=dBVAgEk3+OPcamC1x2F0lENnI54Xo9V9HHOV89ioU/r87NO/mTcCeMqTuVyxie8Ytr6W
-	 lhiCR3jGWpeYlVdphc4Z4cLC7imHM7gfSSQoKMCva7/Ioy/5l2nUGaCr2gQ1CdQ11FtGq
-	 aXC9YoL10A5VuIzIKqOl5HmBxNDxWrD+s+fLge3ktr8woBC064cr//gNmzCi9eplk8mJk
-	 henbYfNWmhOTGLR4MMwbEuiLaGAAYiySz5CZAgc7aIdrkC975EkzViKpwIuqe9DAY5GG6
-	 EfN1h2IU87xGBThTPLo5MznGglQhUAeD493sd0i5uiCXcwWmZDupVH4icYToAf6XYbA==
+	t=1797438528;
+	b=U76ggGeJqQt62sCxa42WBSb3ws8zDhhtIyvhMgOd30a3EJhKr43OYem7yNUrh6CAbt5w
+	 TJMBNkLXqHDm5aLBsE2bxaGq4TkAeWBchf4Mtuj4nTFLD8zEEa1BFFKAgfKK+7/NzKIj/
+	 8raXmCRT9TWjLxwEeeVXH9HBz2kFr/O2OIIsrt4JtfjmDBXy2xy5rQAZwKj0btLcO7KBR
+	 iwr2at/H4zWQcw0jf276myLDaSmVbgAGsfNvRHgGy3J+Qgi/QhJGbzEnseUloivKadSqf
+	 O3pV7tmQsFKVEs7Wug/vj7dwT+nYJmWO2XPTHCxP7tOUwMjy47eRQUIId4wRdG8lDKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438528;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kvlD6UcnJ0KAvuMu9VSz1i/OBp9AQkYnCnMupYgWsKo=;
-	b=fUydO6Z0rwQPgDctUK7pnpaolC+WoqMdKrBSJRTPO132e6apoRmd3z89MvwiEMgmdvj5
-	 s1e2xdB0Ol/ZX4YE5IlPt+hra6f3lmCMOcScnBz4FQ9ZvlLYzy+6x8s9tt/21ki/CkSNq
-	 AIUs8ziF/Pa3s+th//xdhK1C9OXfcPEKqPSgqJkCheKEfTGGM2/F9jZR7TM4SLVsgqbIt
-	 HQbpALaXnUJ/2wvh/9f1Lsu8I4NtfLeBLKbucPOgrBmbEbzyMWRyDArGHRrYrnr6wDwI0
-	 GSB8YFFmyeKa3jIvtozoQUOk4YprquubFjGnxRqYkeITGOWGEI5/3xIM5VOjGrlR7eQ==
+	bh=vjzBNqS5lOpYr24F5PWjVDkaZLUkPZ7ZRDs1BtUf3aA=;
+	b=Rt9Il9LDvmUi1TIDQZiUVIlst4vZM8lYkQ1NCX5Csnjxrq3SoacfsXNRXvu/9776051c
+	 19IW0L9VgidgUrydqTH9kpFYZU+CdZl2SX2n0nIenpQ7cz2mwJEjw2wbPtlcyXoA587cu
+	 7S+wsblODAzpjwqepO/ch3iXOvgp+8nZYAVrQ+ieO0vpSsNWEQJcxvQiSrJazbhembcPl
+	 3sO6mO6M7K/XkU38bsJx+COjl75NSoRUaaRRmrqWH2LU7q1cawHbJBOV61PBoBO0KeMnh
+	 RwUFE9ikD9Kz13SRiI1pyY1qd3YKGzQOUbDhTQxQcwm9yZgcfRGhnf2bNmtHmUYlWWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OyQYuwCK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvlcnHkX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14034606A31D;
-	Wed, 16 Dec 2026 16:28:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E90606A31D;
+	Wed, 16 Dec 2026 16:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OyQYuwCK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653CA1F00936;
-	Wed, 16 Dec 2026 16:28:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvlcnHkX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE0C1F00936;
+	Wed, 16 Dec 2026 16:28:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438524;
-	bh=kvlD6UcnJ0KAvuMu9VSz1i/OBp9AQkYnCnMupYgWsKo=;
+	s=korg; t=1797438527;
+	bh=vjzBNqS5lOpYr24F5PWjVDkaZLUkPZ7ZRDs1BtUf3aA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OyQYuwCKnRVz3CDdtd1cWjzEOsyOC6ZgkKrxokYlS31JG8n56hGr9XrnHTAgA8GUG
-	 vFIpj1GX4V5pN9Kf6ZL4+De8ztNoCPsPbofD4on3+2MDNAFxzkD+UZerpsTlqYA5El
-	 M1iN0GY1XGFInbeMrjYZs6oFrVNTvyQOjVDTpvaY=
+	b=AvlcnHkXasjE4+XfKi5zlW0+pgM82Y6lwVlLY9nxDO3Bn4wT2gaQcuBTf/fOxUeoV
+	 syG6b3gH7ZhyI5AimZcrvd44I+kwFYsVB6jMpIHB4HjxDbDITMEwErrSinde0H8yLk
+	 cwJvo+Ecj3ZTuOaNIR+IwYQgmE4YpCWLyc5PkqBI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lty <781735889@qq.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.18 374/986] ext4: propagate errors from fast commit bitmap rebuild
-Date: Wed, 16 Dec 2026 15:43:53 +0100
-Message-ID: <20261216145338.182453514@linuxfoundation.org>
+	guolingxing <guolingxing@tju.edu.cn>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.18 375/986] ext4: check return value of blkdev_issue_flush() when initializing inode tables
+Date: Wed, 16 Dec 2026 15:43:54 +0100
+Message-ID: <20261216145338.204804598@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,108 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: lty <781735889@qq.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 2c1c8c412bb801c12cd6931ff626e64c45ec9c15 upstream.
+commit 8a72b083d8bcdb37bff6d42da679df528b16b452 upstream.
 
-ext4_fc_set_bitmaps_and_counters() rebuilds block bitmaps for modified
-inodes during fast-commit replay. When ext4_map_blocks() fails, the helper
-stops scanning but previously returned success. Errors from
-ext4_find_extent() were also discarded, so replay continued after an
-incomplete bitmap rebuild.
+When lazily zeroing an inode table, ext4_init_inode_table() issues a
+cache flush to make sure the zeroed blocks have reached the disk
+before setting the EXT4_BG_INODE_ZEROED flag, but the return value is
+ignored.  If the cache flush fails, the inode table is still marked as
+initialized, and a subsequent crash can leave the table containing
+stale data from the previous use of the disk, which may then be
+exposed to user space through newly allocated inodes.
 
-Return errors from the helper and propagate them through both replay call
-sites so journal recovery aborts when bitmap reconstruction fails.
+Check the return value of blkdev_issue_flush() and leave
+EXT4_BG_INODE_ZEROED unset if the cache flush fails, so that the inode
+table zeroing is retried on the next mount.
 
-Testing: With CONFIG_EXT4_DEBUG, QEMU fast-commit replay was run using a
-temporary fault injection that forced -EIO in the bitmap rebuild mapping
-call. The unmodified kernel reported recovery complete and mounted the
-filesystem; the patched kernel reported journal recovery failure and mount
-returned EIO. Built fs/ext4/fast_commit.o and a complete x86 bzImage.
+Since a cache flush failure now aborts the lazy inode table
+initialization, also pass the barrier mount option down to
+ext4_init_inode_table(), consistent with the other cache flushes in
+ext4 and jbd2 which are issued only when the barrier option is
+enabled.  This keeps file systems mounted with nobarrier working on
+devices with failing cache flushes.
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Fixes: a107e5a3a473a ("Merge branch 'next' into upstream-merge")
 Cc: stable@vger.kernel.org
-Signed-off-by: lty <781735889@qq.com>
-Link: https://patch.msgid.link/tencent_B320F7091730E06C02BAB57D87B0CE363107@qq.com
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Link: https://patch.msgid.link/20261013082331.2089623-2-guolingxing@tju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |   26 +++++++++++++++-----------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ fs/ext4/ialloc.c |    7 +++++--
+ fs/ext4/super.c  |    3 ++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -1935,13 +1935,13 @@ out:
- 	return ret;
- }
+--- a/fs/ext4/ialloc.c
++++ b/fs/ext4/ialloc.c
+@@ -1608,8 +1608,11 @@ int ext4_init_inode_table(struct super_b
+ 	ret = sb_issue_zeroout(sb, blk, num, GFP_NOFS);
+ 	if (ret < 0)
+ 		goto err_out;
+-	if (barrier)
+-		blkdev_issue_flush(sb->s_bdev);
++	if (barrier) {
++		ret = blkdev_issue_flush(sb->s_bdev);
++		if (ret)
++			goto err_out;
++	}
  
--static void ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
-+static int ext4_fc_set_bitmaps_and_counters(struct super_block *sb)
- {
- 	struct ext4_fc_replay_state *state;
- 	struct inode *inode;
- 	struct ext4_ext_path *path = NULL;
- 	struct ext4_map_blocks map;
--	int i, ret, j;
-+	int i, ret = 0, j;
- 	ext4_lblk_t cur, end;
- 
- 	state = &EXT4_SB(sb)->s_fc_replay_state;
-@@ -1969,13 +1969,14 @@ static void ext4_fc_set_bitmaps_and_coun
- 
- 			if (ret > 0) {
- 				path = ext4_find_extent(inode, map.m_lblk, path, 0);
--				if (!IS_ERR(path)) {
--					for (j = 0; j < path->p_depth; j++)
--						ext4_mb_mark_bb(inode->i_sb,
--							path[j].p_block, 1, true);
--				} else {
-+				if (IS_ERR(path)) {
-+					ret = PTR_ERR(path);
- 					path = NULL;
-+					break;
- 				}
-+				for (j = 0; j < path->p_depth; j++)
-+					ext4_mb_mark_bb(inode->i_sb,
-+							path[j].p_block, 1, true);
- 				cur += ret;
- 				ext4_mb_mark_bb(inode->i_sb, map.m_pblk,
- 							map.m_len, true);
-@@ -1984,9 +1985,14 @@ static void ext4_fc_set_bitmaps_and_coun
- 			}
- 		}
- 		iput(inode);
-+		if (ret < 0)
-+			goto out;
- 	}
- 
-+	ret = 0;
-+out:
- 	ext4_free_ext_path(path);
-+	return ret;
- }
- 
- /*
-@@ -2219,8 +2225,7 @@ static int ext4_fc_replay(journal_t *jou
- 	}
- 	if (!sbi->s_fc_replay_state.fc_replay_num_tags) {
- 		ext4_debug("Replay stops\n");
--		ext4_fc_set_bitmaps_and_counters(sb);
--		return 0;
-+		return ext4_fc_set_bitmaps_and_counters(sb);
- 	}
- 
- #ifdef CONFIG_EXT4_DEBUG
-@@ -2239,8 +2244,7 @@ static int ext4_fc_replay(journal_t *jou
- 		val = cur + EXT4_FC_TAG_BASE_LEN;
- 
- 		if (state->fc_replay_num_tags == 0) {
--			ret = JBD2_FC_REPLAY_STOP;
--			ext4_fc_set_bitmaps_and_counters(sb);
-+			ret = ext4_fc_set_bitmaps_and_counters(sb);
- 			break;
- 		}
- 
+ skip_zeroout:
+ 	ext4_lock_group(sb, group);
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -3748,7 +3748,8 @@ static int ext4_run_li_request(struct ex
+ 	if (!ret) {
+ 		start_time = ktime_get_ns();
+ 		ret = ext4_init_inode_table(sb, group,
+-					    elr->lr_timeout ? 0 : 1);
++					    !elr->lr_timeout &&
++					    test_opt(sb, BARRIER));
+ 		trace_ext4_lazy_itable_init(sb, group);
+ 		if (elr->lr_timeout == 0) {
+ 			elr->lr_timeout = nsecs_to_jiffies((ktime_get_ns() - start_time) *
 
 
