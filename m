@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432966;
-	b=MtNqLNkRYx9u8TZRvKEHGCxqRUiHCtAqsXvZJb5GpFJevKY6J9m2Sw1CtmCDMKjywSI4
-	 gUPANJn4rqPeAxwKf55uRGbLXqH0SoP2gU8twZh0H+sowyLq1Mscl3spD+LZOOZvRQvr7
-	 GufsaRDSAmHgPUmMGzNGJAA4XJsSP6MIF73BdNts5X8NKSu8QHIF4Pjl+y4Uc+Eb/7B3B
-	 ZNtWdn8EtjA3kQCpsBlOnW5P16gTHV+82zBDaNZv17Y7PccpmtDSuNdIh7x36kOTdT3Jf
-	 1VsjGJ7wq1MaNJDicskUFs5tAqHl7SldmA1u2Wwzl5+dgmpNE8kE4QdxRIk4rkMKi4w==
+	t=1797432969;
+	b=1Kzkms50LCWP53Ci1EHcY8IBj1AZQO1lOC1kTBVMsI8uEWgM5FT73xU1TbGHsPUiKwmV
+	 2fWIee54xfVYaXjO4P9HEKWfiT3OlCivUEZRc0xBT+TbPNCWKZ9+rxBaQXXicaxFgFSej
+	 27+Uonu03bWTM+NjMgZ/dJ/C6Tw/C7/A3EpykJyuFwilUxNWAdRe/khzbQ8g2j/m83Qjw
+	 UvYFDf5ZpU207Ta3gufO4ooMgMjdHWUPlbhuQlIP0QRmt5kmZTcW6ER9sLAm+87BOw3OK
+	 KXDIQ7EfeYSIHESMQ70gE031Ig0JJ3P8GkL/9CyPTkPObTgHMVe+bFKnSkamG7WpZJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dXSBs9p1kUG4s/UAHwsRuY3/nocDm5LWtTw4U+CbOsE=;
-	b=ucYXv5qvJIJN6+jFGMcDAooXmNDDFUaZINYR1MAp6WxtXtcW0MzrK0b6Mar7HotDBUCj
-	 1QXp3nHNtRLQU6uqyn408sHmhakGS8T4hljObI46UQa43Dn5SRWSev9thOricijDJ5sSZ
-	 qAFQ5CZn3cmNBiL6DaUlJNGvil3VrZqGJQz1MiV0elw2ihAtOuvcFA7rLcDFLyLqVd6eG
-	 rzLOBxf1EA37/MV4Ds8i3DGl20FH3xjYLd8Dste77OMGwWkLVFDMPi3w8vV4I7QxK31ih
-	 sgmAfU8gH8AhlI5Lyxj0d6x6ONoEjDAyXBcGSIiTTeZeQQ6H2G0kdAcMDn/hxxsmJrA==
+	bh=szxTc531DsYQ68CF07zFrH7N4tWMGFwoU4zG0x9XbSg=;
+	b=t9JSqlswDflkHZmv0HyViaAzMHVeEcwsf4ndmZPHoaDr3XrETRa9ufN83lW4FKYLgXYg
+	 RtVuEi6VUSUBYB+dMPa0RdNL9a55vECK6TIAxiOCIUD9RDAQC2mPq1qqrDYjqRO1fWxIQ
+	 52im4UZQr5yJx1tQPgxe9cVnZu+UZsPonEkFjcW6a0bVrs51O7jn9tku7VlUPfprzK5Mo
+	 3UzouyGAOkDiGKZyU6RG1oGegSlx2sgvrrMza3AlYMU4upaIKgens+SyFjU68WV5PFu/Z
+	 i4MUxCZAwsnzo6DLwd4iyxxwWov/lNp3Rer8j7trJr8YaznL0tc14PTyQ9KZ+w4QckQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3xMTpUb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="C1W/tQGP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5FE606A31D;
-	Wed, 16 Dec 2026 14:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB7E606A31D;
+	Wed, 16 Dec 2026 14:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3xMTpUb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEB0A1F00936;
-	Wed, 16 Dec 2026 14:56:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C1W/tQGP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEED1F00936;
+	Wed, 16 Dec 2026 14:56:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432966;
-	bh=dXSBs9p1kUG4s/UAHwsRuY3/nocDm5LWtTw4U+CbOsE=;
+	s=korg; t=1797432969;
+	bh=szxTc531DsYQ68CF07zFrH7N4tWMGFwoU4zG0x9XbSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v3xMTpUbSuWfuii/Iy8Cmyeoa/A+P/HNy7mMXbJh/fhLewPMtX7i/M6OMyyGQicBp
-	 xociEN/6mXOF9FU9C7pxsafPh1YHoW3qXcG9AhNpRaqzWjIIOoCJblhSzYjKI+aSEi
-	 eWrplBargFrqah8bfCt3jQl0XZAAgZCfjmTO1TyQ=
+	b=C1W/tQGP7aDfqCBdZss4E1epl3rEHWlleQLKy3DY5+zQo9h3E9vpL8QlthwbyeHxY
+	 rFkBZ7NobxbKYbAC141pXFl/nbHmYm0BFBQCFdkIDXJAhFzJRGyzBM6FI1QoBQn+y9
+	 c/3FYrPhkjE12XzloFMxmGEwmJgx5hPZLK+vwI7I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	JongHyuk Kim <malhyuk97@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 0012/1124] io_uring/rsrc: dont coalesce folios that dont fit in a bvec
-Date: Wed, 16 Dec 2026 15:35:53 +0100
-Message-ID: <20261216145343.021872523@linuxfoundation.org>
+	Tejun Heo <tj@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>
+Subject: [PATCH 7.3 0003/1124] workqueue: Fix drain_workqueue() missing work items chained across pwqs
+Date: Wed, 16 Dec 2026 15:35:44 +0100
+Message-ID: <20261216145342.803745834@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,61 +68,139 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Tejun Heo <tj@kernel.org>
 
-Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream.
+[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
 
-When a registered buffer is backed by huge pages, the pages of each
-folio are coalesced into a single bvec, with the offset into the first
-folio and the length of each folio stored in bv_offset and bv_len. Both
-are unsigned int, while the import side works with the full 64-bit
-folio_shift.
+drain_workqueue() flushes the workqueue, then checks each pwq under its
+pool's lock and returns once a pass finds every pwq empty. Only chained
+queueing is allowed meanwhile, and a chained work item can land on a pwq
+other than the one the queueing work item is executing on. The pass misses
+it when:
 
-For a buffer that starts 4G or more into such a folio, bv_offset is
-truncated and fixed buffer IO goes to the wrong place in the folio.
+1. The pass finds pwq A empty.
+2. A work item executing on pwq B queues a work item on pwq A.
+3. The work item on pwq B finishes.
+4. The pass finds pwq B empty.
 
-Since the 1G cap on registered buffers was lifted, bv_len can be
-truncated as well. A buffer that covers a whole 16G folio ends up with
-a bv_len of 0, and io_import_fixed() then does:
+drain_workqueue() returns with the work item on pwq A pending, and
+destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
+workqueue.
 
-	if (offset >= bvec->bv_len) {
-		...
-		seg_skip = 1 + (offset >> imu->folio_shift);
-		bvec += seg_skip;
+Add pwq->nr_started, which counts the work items a pwq has started
+executing, and check the pwqs twice after each flush. The drain is complete
+only if both passes find every pwq empty and no work item started in
+between. The counter is updated and read under pool->lock, and the queueing
+path is not touched.
 
-for any offset, which isn't when the buffer is a single folio. A folio
-of that size can't be described by a single bvec, so don't coalesce
-those and leave them as one bvec per page.
+Verified with reproducers of both shapes: self-requeueing work items on an
+unbound workqueue and chained queue_work_on() of another work item on a
+per-cpu workqueue.
 
-Cc: stable@vger.kernel.org
-Fixes: a8edbb424b13 ("io_uring/rsrc: enable multi-hugepage buffer coalescing")
-Fixes: b4e41050b212 ("io_uring/rsrc: raise registered buffer 1GB limit")
-Reported-by: JongHyuk Kim <malhyuk97@gmail.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
+Cc: stable@vger.kernel.org # v2.6.38+
+Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
+Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Adjusted context in struct pool_workqueue, which has no total_in_flight or flush_node here. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/rsrc.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ kernel/workqueue.c | 51 ++++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 40 insertions(+), 11 deletions(-)
 
---- a/io_uring/rsrc.c
-+++ b/io_uring/rsrc.c
-@@ -903,9 +903,15 @@ static struct io_rsrc_node *io_sqe_buffe
- 		goto done;
- 	}
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 9999bdf326080..82afb22d3b0d6 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -276,6 +276,7 @@ struct pool_workqueue {
+ 	int			refcnt;		/* L: reference count */
+ 	int			nr_in_flight[WORK_NR_COLORS];
+ 						/* L: nr of in_flight works */
++	unsigned long		nr_started;	/* L: see drain_workqueue() */
+ 	bool			plugged;	/* L: execution suspended */
  
--	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
+ 	/*
+@@ -3366,6 +3367,7 @@ __acquires(&pool->lock)
+ 	 */
+ 	set_work_pool_and_clear_pending(work, pool->id, pool_offq_flags(pool));
+ 
++	pwq->nr_started++;
+ 	pwq->stats[PWQ_STAT_STARTED]++;
+ 
+ 	rcu_read_lock();
+@@ -4298,6 +4300,33 @@ void __flush_workqueue(struct workqueue_struct *wq)
+ }
+ EXPORT_SYMBOL(__flush_workqueue);
+ 
++/*
++ * Return 0 if any pwq of @wq is busy. Otherwise, return the sum of nr_started
++ * of all pwqs encoded as 2 * sum + 1, which is always odd, so that 0 can only
++ * mean busy.
++ */
++static unsigned long pwqs_nr_started(struct workqueue_struct *wq)
++{
++	struct pool_workqueue *pwq;
++	unsigned long sum = 0;
++
++	lockdep_assert_held(&wq->mutex);
++
++	for_each_pwq(pwq, wq) {
++		bool empty;
++
++		raw_spin_lock_irq(&pwq->pool->lock);
++		empty = pwq_is_empty(pwq);
++		sum += pwq->nr_started;
++		raw_spin_unlock_irq(&pwq->pool->lock);
++
++		if (!empty)
++			return 0;
++	}
++
++	return 2 * sum + 1;
++}
++
+ /**
+  * drain_workqueue - drain a workqueue
+  * @wq: workqueue to drain
+@@ -4311,8 +4340,8 @@ EXPORT_SYMBOL(__flush_workqueue);
+  */
+ void drain_workqueue(struct workqueue_struct *wq)
+ {
++	unsigned long started;
+ 	unsigned int flush_cnt = 0;
+-	struct pool_workqueue *pwq;
+ 
+ 	/*
+ 	 * __queue_work() needs to test whether there are drainers, is much
+@@ -4328,16 +4357,16 @@ void drain_workqueue(struct workqueue_struct *wq)
+ 
+ 	mutex_lock(&wq->mutex);
+ 
+-	for_each_pwq(pwq, wq) {
+-		bool drained;
+-
+-		raw_spin_lock_irq(&pwq->pool->lock);
+-		drained = pwq_is_empty(pwq);
+-		raw_spin_unlock_irq(&pwq->pool->lock);
+-
+-		if (drained)
+-			continue;
+-
 +	/*
-+	 * If it's huge page(s), try to coalesce them into fewer bvec entries.
-+	 * A bvec has 32-bit bv_len and bv_offset and can't describe a folio
-+	 * of 4G or more (16G hugetlb on arm64 64K pages and powerpc), leave
-+	 * those as one bvec per page.
++	 * A pass isn't atomic across pwqs, so a chained work item can land on
++	 * a pwq it already found empty. Anything slipping past the second pass
++	 * needs a work item that was in flight at its pwq's first check, or
++	 * that started between its pwq's two checks. The first makes the first
++	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
++	 * pwqs stable across both passes.
 +	 */
- 	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
--		if (data.nr_pages_mid != 1)
-+		if (data.nr_pages_mid != 1 &&
-+		    data.folio_shift < BITS_PER_TYPE(unsigned int))
- 			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
- 	}
- 
++	started = pwqs_nr_started(wq);
++	if (!started || pwqs_nr_started(wq) != started) {
+ 		if (++flush_cnt == 10 ||
+ 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
+ 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
+-- 
+2.53.0
+
 
 
