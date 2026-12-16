@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443552;
-	b=uij6AEmVTiCJfaT/lRccbIkhmCZ4njXN6+yiaZWa/Iw84SWwyJ6epe3dXqBpQ6KA8ZWb
-	 RE1rQ2FtZAMpSL0NA6qCyvEbPpveW+TUIAJTgG0w74BfAbUy2d5JLdN9bxE4ca3l7/DnC
-	 LuAv9Ceiz9sfN1E+o3O2y2gaNAPCcTtoVazBEhPeJcEUS0qi9pMyby3/d0CaWR1N6FTnc
-	 eFnEJ1IUMP4Hnj1j0WWTustxkUce+6vYroqw3wtWKzrLN3ma5GzvFxmLIk0xul90gPMj2
-	 HetQ3t+u63NrEKWSOOn4NZ0dP82NtNYnqY0iyJa7NLnwt8IIVrrlcfq/MA5zLHf5iCw==
+	t=1797443554;
+	b=tf7YBOmnE4djud4NeY6XhEXxrRtn/o4or9sBGMaHJIfEEaTq7fKi71TKWe8P1E+p0aFB
+	 gwSZDUEjDxQAm0uuABKjz6H5qBLjLUOg3JDz2MHYAAEsEektzaxehny1/9eReZOE4LW79
+	 D7CxB67P4XPsyML+U3TYvHUVtA3u1af28jcph7HdnGgOn7P32gwujSGCtFe4cITpg2loz
+	 M+ZuCtNk5Mgt+gbzZlffTktYN5GfquCYTI+waKrCoVoRzCkdK+sxTB7O56w2blKlwYtYi
+	 xfKFmuwBOgMvDDfYSbCcEM/IpF3ZfoWfulyXpKR16SdTQ0RcsC4WmNZt6iyScZqszLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5sZNTJvgsVd5isVRgUprLm8uZhx3+FrpDM0wsfm8lPw=;
-	b=I9bPwTZwEy6wE83BxDMt5PqnA9EFXfcvI4fxX2nHHbxT+pA97h3xw6xURxoD9V30QpXs
-	 1JHEujKwtOopOGRKXtBgPfyJRVFufzE4Lzp+d6iqdsWzSbUuU6DLuH0wqV2u8dVozKw68
-	 iBGOwb6LxLSlon8GoJ0iG1vnLIQU36KD4S030Lx3aufciBmdaNIrjFRCArfwizh6Fp6E9
-	 FNziypuJIbHd7WJs9rq7TleI4GKhEahu1CIcJPXVl2s9KitgL5PP4bQSg5I7mkSaKkA7z
-	 DSC8PaPYtSQVuWViLzIP8Ncw36YCoWVqrQjQEZaTKs1qffzEp7B5Rl2nsxJqQDTKixg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=P7/SCBFNfX6uEag0tv0WJiah2g4aNgvh1pc9tG6wHuw=;
+	b=eMbuAQ9OJcRRQfFW9La7EZpi2ENJ9QSbu8WckdlK/e0q9xBmObOneHlwFFbKDVgVXSHT
+	 cnW/2Ry3YvtAC2Ln24msU1jZTQH87pMAfpO6iB694yGmeZWcW4e8sYxEGhzWaXYh0fE1U
+	 DHcSDKq6VioLI8v7K8NBGNCFH1VNSlQe68OSLsBLc4Yss26kbxn9uUIQf7W/wamEPN1cz
+	 3Whn/JZ20jNbKHeU/R7hZgDw4AXVFPLWUaD+DCfx6DKZR938gRGUmWmazFsStqsCgmakX
+	 VgkSG3YMhySG+/y82ytjd5gRFD29FxDQJtCx3bXnqy1pPiZrMnfhcF2QHox/yASOW1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LzcQUQgR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xTbzTe9Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D69A606A327;
-	Wed, 16 Dec 2026 17:52:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE831606A682;
+	Wed, 16 Dec 2026 17:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LzcQUQgR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EE81F01562;
-	Wed, 16 Dec 2026 17:52:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xTbzTe9Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CDB71F01562;
+	Wed, 16 Dec 2026 17:52:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443551;
-	bh=5sZNTJvgsVd5isVRgUprLm8uZhx3+FrpDM0wsfm8lPw=;
+	s=korg; t=1797443554;
+	bh=P7/SCBFNfX6uEag0tv0WJiah2g4aNgvh1pc9tG6wHuw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LzcQUQgRLjkUfuxProi/6Lhb4JAaqEtQFOPMDVuDQTaamQQ8+1DgoX/UG9OVP+Yj5
-	 tdlRx28wOmuvfNp1W6sYouS53Fh4gdhtWvzzk9zjXa/6OnmB11CBbJjoQcOENfVyyp
-	 l/ppS20CzfG4mqv2O8WkdzPAYfRP1NuyMz1WxTgY=
+	b=xTbzTe9YL6hJ7C4IGxSlO9Tti2UcCh2xJYgEGylAB4YXFhkFSHXj2DPSdfnd45USL
+	 8WGKKbHIddoNvfUf4GRB1XnmZt1Pio6yHBpAnio1PcvvpBKZAADmkIEnXCGJpmP9SX
+	 EJPIl9bs1NZuvMuBJeEOZElzM8e93wvHlUQuCeR4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Jocelyn Falempe <jfalempe@redhat.com>
-Subject: [PATCH 6.6 426/631] drm/ast: Add an option to disable Write-Combine
-Date: Wed, 16 Dec 2026 15:50:02 +0100
-Message-ID: <20261216145305.326466936@linuxfoundation.org>
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.6 427/631] drm/amdgpu: fix NULL deref in error path
+Date: Wed, 16 Dec 2026 15:50:03 +0100
+Message-ID: <20261216145305.353120856@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -61,79 +62,44 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 
-commit 204a4125a7e3c3e414448a1dd76d161ba4bf8797 upstream.
+commit 677cb870c2be354109597428f9d8651208465877 upstream.
 
-WC-mapped video memory presumably has PCI I/O bursts that interfere
-with real-time tasks. Seen on AST2600 hardware.
+If we hit the "error_free_root" error path, amdgpu_vm_pt_free_root
+is called which will clear vm->root.bo so calling amdgpu_bo_unreserve
+will crash.
+Since root_bo is a reference to the BO previously installed as
+vm->root.bo, use it.
 
-Add an Kconfig option to ast for vmapping the video memory uncached
-if CONFIG_RT=y. If set, video-memory access is slower, but avoids
-I/O bursts on the PCI us. Mirrors a similar change to mgag200 in
-commit b593ea940623 ("drm/mgag200: Add an option to disable
-Write-Combine").
-
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Fixes: f2fa5a99ca81 ("drm/ast: Convert ast to SHMEM")
-Cc: <stable@vger.kernel.org> # v6.2+
-Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
-Link: https://patch.msgid.link/20261120155821.119377-1-tzimmermann@suse.de
+Fixes: 8473bfdcb5b1 ("drm/amdgpu: fix error handling in amdgpu_vm_init")
+Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit b03a5b1e3cce7733467d198570e79a4fcfa4cf61)
+Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/ast/Kconfig  |    9 +++++++++
- drivers/gpu/drm/ast/ast_mm.c |   13 +++++++++++++
- 2 files changed, 22 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/ast/Kconfig
-+++ b/drivers/gpu/drm/ast/Kconfig
-@@ -13,3 +13,12 @@ config DRM_AST
- 	 is bound to the driver. These GPUs are commonly found
- 	 in server chipsets.
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2330,7 +2330,7 @@ int amdgpu_vm_init(struct amdgpu_device
  
-+config DRM_AST_DISABLE_WRITECOMBINE
-+	bool "Disable Write Combine mapping of VRAM"
-+	depends on DRM_AST && (PREEMPT_RT || COMPILE_TEST)
-+	help
-+	  The VRAM of AST GPUs is mapped with Write-Combine to improve
-+	  performances. This can interfere with real-time tasks; even if they
-+	  are running on other CPU cores than the graphics output.
-+	  Enable this option only if you run real-time tasks on a server with
-+	  Aspeed graphics.
---- a/drivers/gpu/drm/ast/ast_mm.c
-+++ b/drivers/gpu/drm/ast/ast_mm.c
-@@ -75,6 +75,18 @@ int ast_mm_init(struct ast_device *ast)
- {
- 	struct drm_device *dev = &ast->base;
- 	struct pci_dev *pdev = to_pci_dev(dev->dev);
-+#if defined(CONFIG_DRM_AST_DISABLE_WRITECOMBINE)
-+	resource_size_t base;
-+	u32 vram_size;
-+
-+	base = pci_resource_start(pdev, 0);
-+
-+	vram_size = ast_get_vram_size(ast);
-+
-+	ast->vram = devm_ioremap(dev->dev, base, vram_size);
-+	if (!ast->vram)
-+		return -ENOMEM;
-+#else
- 	resource_size_t base, size;
- 	u32 vram_size;
+ error_free_root:
+ 	amdgpu_vm_pt_free_root(adev, vm);
+-	amdgpu_bo_unreserve(vm->root.bo);
++	amdgpu_bo_unreserve(root_bo);
+ 	amdgpu_bo_unref(&root_bo);
  
-@@ -90,6 +102,7 @@ int ast_mm_init(struct ast_device *ast)
- 	ast->vram = devm_ioremap_wc(dev->dev, base, vram_size);
- 	if (!ast->vram)
- 		return -ENOMEM;
-+#endif
- 
- 	ast->vram_base = base;
- 	ast->vram_size = vram_size;
+ error_free_delayed:
 
 
