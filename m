@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440195;
-	b=5b8CqEMbCBd7NcmVsfk5VgOPEgTc/JKMf/PI25/ajf+w34iWxe6LxRAMSxuksbBW0u4B
-	 cM7t+0mLnDod7nwfs1Zb9ZzV5YjDHnQSFnk56nfm44BJZm9XEqsbEiwjewUDl/ntZLqyl
-	 viREw9YYt3z69/ziHMidqykTWhftIGQ98StP+Zq14gi9QTfRtSvhkMfTgsbLwc05V7DX6
-	 cUAz28rsFt7oPgbtiTWDX34d5uDkNIrgSbdfUNSqz++SmEIch4rbmOGIqSbzh8hcs3uG/
-	 Wghibjae5XHu1PgwR97JWybYZR8q4YuuOBgn/LJD/7vjNsrwcbeo0SKoJvKKRgYRDIg==
+	t=1797440198;
+	b=f2ylAIScVFZw1JccfaRhNIAbs1oKyb4eunnulHcN2MWLRyTloq7ap5InZTi6KLS68zGI
+	 2odRYY3mQImxFmDeCjtDRTX2n4tQNwSakuRciuMwjVJZ8WyjkLzJlzBPonGmq6QjvpYNs
+	 fh3i5t+po0xbFWvXl/1MO5Si73DTE/KfCXdWmr7zk8GpMw2FtR0VmxCg1zhxAxJyf3Pet
+	 JIiU3YLZRoOeC2aUrZd8uc1DozkzuB7BMEDt2jrUsW4GYo5erg9unveznsHGRmJbdmTZ+
+	 Z0bonKeK8yjL6bAhNZtWZIqsBxKAGkMydPrq2UGdWmSYU5QNFETyNt3ybfLC3JYPPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fixl41RniTKwPu0PxiDubNUtDgnKKQv5KfnqBrxbVDY=;
-	b=2Wgn5tF8c1K3LcH1yb5bBP+Z3CBpV6EA/XFQjDhpuiuk26yZhbk+M9Y4jJAkFLC4ez9R
-	 Ecx3ose24OR0R2m0o6gX8LEf87NTHXiGvLyz2y7jswl1agVf1PyCv9ctKQkP2GXBgPXoa
-	 1gwd3Aa6u3EBQQkjx4dLxtissUq5rO1jJ5jjFZMKP/EpObnkfX+qJrHpEtwiSvRsjgFgb
-	 3aulOeU8EpqTU6UZPcZsY/KDRKQp5tBYiIbLSsGiRmVnlcGlCzRIIM2hL5LvFquaDqEpm
-	 jpbvAiSt3+xNt+MXecQ8/oh5N194c8LonBrun+z2Ad9NGNikIdbsB3fcx9EcYFBEGVA==
+	bh=pMBi8UZU9GMuKQQ70kSf7QWPx1GemVCdFbwu0vSFVq8=;
+	b=qxRQ+icNw89F2YhD6OpQj1/AT5jO4h02uxqlk91VWw99+ZzeFpO5UD6Dv+WPncWgzuFP
+	 v/7ndchWFGUVni6uQrP2JqryQPSz+fvJIe+RKNsdFA3ZDFZFQRp3vr4DvLujbTZew2FS3
+	 0JIvBhnCiu5Q0ji4WF9WeN97hetEyHs07GY9dScUjuBtyGWYQUqi/5hdg0Eg/9qZRBFi7
+	 WLBgNElZrMKDLlWL1fEbqJxpGLxI3Cu1mUtrmNU3P+4peUu0B2Xt9Pl4TtTetO3NgDqeC
+	 HRVzz7gyZ4WdID9jOCL/yy6C2CMexqCS8gwV4yBTQ1dbfJ0qgW8DFOXNQlfrVIW1kaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XsWxntoq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bui8qwWa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA48606A69E;
-	Wed, 16 Dec 2026 16:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BEF60A2619;
+	Wed, 16 Dec 2026 16:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XsWxntoq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1621F01568;
-	Wed, 16 Dec 2026 16:56:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bui8qwWa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D614D1F01567;
+	Wed, 16 Dec 2026 16:56:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440195;
-	bh=Fixl41RniTKwPu0PxiDubNUtDgnKKQv5KfnqBrxbVDY=;
+	s=korg; t=1797440198;
+	bh=pMBi8UZU9GMuKQQ70kSf7QWPx1GemVCdFbwu0vSFVq8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XsWxntoqZmoESfDLBkmE0E4AE3aV5TQzs/ctFaLKv31fmjObWRKoQNbi1vZYgn2+F
-	 lakduajRJcIgAmzzGvbuwrP5NwBK+xQzX2uc5HiX4Lbs+aM3zslPy4Pf2fi2eGotOs
-	 dGAvdpTB6+ZPJGM6HOIxEM107DhWCSW5q/XqlnfA=
+	b=bui8qwWaSpGTQZt/6rrPHIBFDvugpumoVOC7gAmYKoHDpNbl1EPKEVv7GX6/v9V4D
+	 Wv4JHxPeIcn7/g8JWzVifDBr9U9HhevRFBK+FpifMeZ9+GYiHbYCo4SOw1ty/M4/Go
+	 f3XKnesKyC2x2XF9bDNiHAy/yhT9gCEu8QVQb4MU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Lingshan <lingshan.zhu@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Chris Down <chris@chrisdown.name>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 919/986] amdkfd: Introduce kfd_create_process_sysfs as a separate function
-Date: Wed, 16 Dec 2026 15:52:58 +0100
-Message-ID: <20261216145351.005850998@linuxfoundation.org>
+Subject: [PATCH 6.18 960/986] selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
+Date: Wed, 16 Dec 2026 15:53:39 +0100
+Message-ID: <20261216145352.000084446@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,120 +68,122 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Lingshan <lingshan.zhu@amd.com>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit 4cd255b9694647b784f085ae144b727b6ffdfbfc ]
+[ Upstream commit af8b797b745780ff011d38e3fe6aeae775248242 ]
 
-KFD creates sysfs entries for a kfd_process in
-function kfd_create_process when creating it.
+Add a test to test_cpu that writes values to cpu.uclamp.min and reads
+them back, checking that they are rounded to two decimal places and
+that malformed or out of range values are rejected.
 
-This commit extracts the code creating sysfs
-entries to a separate function because it
-would be invoked in other code path like
-creating secondary kfd contexts (kfd_process).
-
-Signed-off-by: Zhu Lingshan <lingshan.zhu@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 389ce3e5088d ("drm/amdkfd: fix use-after-free in create_process() error path")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: f7d2a428108d ("cgroup: Preserve sign for fractional input")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |    1 
- drivers/gpu/drm/amd/amdkfd/kfd_process.c |   66 +++++++++++++++++++------------
- 2 files changed, 42 insertions(+), 25 deletions(-)
+ tools/testing/selftests/cgroup/config     |    4 +
+ tools/testing/selftests/cgroup/test_cpu.c |   71 ++++++++++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1070,6 +1070,7 @@ int kfd_process_create_wq(void);
- void kfd_process_destroy_wq(void);
- void kfd_cleanup_processes(void);
- struct kfd_process *kfd_create_process(struct task_struct *thread);
-+int kfd_create_process_sysfs(struct kfd_process *process);
- struct kfd_process *kfd_get_process(const struct task_struct *task);
- struct kfd_process *kfd_lookup_process_by_pasid(u32 pasid,
- 						 struct kfd_process_device **pdd);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -825,6 +825,44 @@ static void kfd_process_device_destroy_i
- 	kfd_process_free_gpuvm(qpd->ib_mem, pdd, &qpd->ib_kaddr);
+--- a/tools/testing/selftests/cgroup/config
++++ b/tools/testing/selftests/cgroup/config
+@@ -2,5 +2,9 @@ CONFIG_CGROUPS=y
+ CONFIG_CGROUP_CPUACCT=y
+ CONFIG_CGROUP_FREEZER=y
+ CONFIG_CGROUP_SCHED=y
++CONFIG_CPU_FREQ=y
++CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
+ CONFIG_MEMCG=y
+ CONFIG_PAGE_COUNTER=y
++CONFIG_UCLAMP_TASK=y
++CONFIG_UCLAMP_TASK_GROUP=y
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -807,6 +807,76 @@ cleanup:
+ 	return ret;
  }
  
-+int kfd_create_process_sysfs(struct kfd_process *process)
++static int test_cpucg_uclamp_parse(const char *root)
 +{
-+	int ret;
++	static const struct {
++		char *input;
++		char *expected;	/* NULL if the write must fail */
++	} cases[] = {
++		{ "12.34", "12.34\n" },
++		{ "50", "50.00\n" },
++		{ "0.125", "0.13\n" },
++		{ "0.999", "1.00\n" },
++		{ "100.01", NULL },
++		{ "abc", NULL },
++		{ "0.5000000000000", "0.50\n" },
++		{ "0.123456789012", "0.12\n" },
++		{ "0.99999999999999999999", "1.00\n" },
++		{ "0.0000000000000000000000000000000000", "0.00\n" },
++	};
++	int ret = KSFT_FAIL;
++	char buf[64];
++	char *cpucg;
++	int i, err;
 +
-+	if (process->kobj) {
-+		pr_warn("kobject already exsists for the kfd_process\n");
-+		return -EINVAL;
++	cpucg = cg_name(root, "cpucg_test");
++	if (!cpucg)
++		goto cleanup;
++
++	if (cg_create(cpucg))
++		goto cleanup;
++
++	if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf))) {
++		ret = KSFT_SKIP;
++		goto cleanup;
 +	}
 +
-+	process->kobj = kfd_alloc_struct(process->kobj);
-+	if (!process->kobj) {
-+		pr_warn("Creating procfs kobject failed");
-+		return -ENOMEM;
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		err = cg_write(cpucg, "cpu.uclamp.min", cases[i].input);
++
++		if (!cases[i].expected) {
++			if (!err) {
++				ksft_print_msg("%s was accepted\n", cases[i].input);
++				goto cleanup;
++			}
++			continue;
++		}
++
++		if (err) {
++			ksft_print_msg("%s was rejected: %s\n", cases[i].input,
++				       strerror(-err));
++			goto cleanup;
++		}
++
++		if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf)))
++			goto cleanup;
++
++		if (strcmp(buf, cases[i].expected)) {
++			ksft_print_msg("%s reads back as %s", cases[i].input,
++				       buf);
++			goto cleanup;
++		}
 +	}
-+	ret = kobject_init_and_add(process->kobj, &procfs_type,
-+				   procfs.kobj, "%d",
-+				   (int)process->lead_thread->pid);
-+	if (ret) {
-+		pr_warn("Creating procfs pid directory failed");
-+		kobject_put(process->kobj);
-+		return ret;
-+	}
 +
-+	kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
-+			      "pasid");
++	ret = KSFT_PASS;
 +
-+	process->kobj_queues = kobject_create_and_add("queues",
-+						process->kobj);
-+	if (!process->kobj_queues)
-+		pr_warn("Creating KFD proc/queues folder failed");
++cleanup:
++	cg_destroy(cpucg);
++	free(cpucg);
 +
-+	kfd_procfs_add_sysfs_stats(process);
-+	kfd_procfs_add_sysfs_files(process);
-+	kfd_procfs_add_sysfs_counters(process);
-+
-+	return 0;
++	return ret;
 +}
 +
- struct kfd_process *kfd_create_process(struct task_struct *thread)
- {
- 	struct kfd_process *process;
-@@ -874,31 +912,9 @@ struct kfd_process *kfd_create_process(s
- 		if (!procfs.kobj)
- 			goto out;
- 
--		process->kobj = kfd_alloc_struct(process->kobj);
--		if (!process->kobj) {
--			pr_warn("Creating procfs kobject failed");
--			goto out;
--		}
--		ret = kobject_init_and_add(process->kobj, &procfs_type,
--					   procfs.kobj, "%d",
--					   (int)process->lead_thread->pid);
--		if (ret) {
--			pr_warn("Creating procfs pid directory failed");
--			kobject_put(process->kobj);
--			goto out;
--		}
--
--		kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
--				      "pasid");
--
--		process->kobj_queues = kobject_create_and_add("queues",
--							process->kobj);
--		if (!process->kobj_queues)
--			pr_warn("Creating KFD proc/queues folder failed");
--
--		kfd_procfs_add_sysfs_stats(process);
--		kfd_procfs_add_sysfs_files(process);
--		kfd_procfs_add_sysfs_counters(process);
-+		ret = kfd_create_process_sysfs(process);
-+		if (ret)
-+			pr_warn("Failed to create sysfs entry for the kfd_process");
- 
- 		kfd_debugfs_add_process(process);
+ #define T(x) { x, #x }
+ struct cpucg_test {
+ 	int (*fn)(const char *root);
+@@ -821,6 +891,7 @@ struct cpucg_test {
+ 	T(test_cpucg_nested_weight_underprovisioned),
+ 	T(test_cpucg_max),
+ 	T(test_cpucg_max_nested),
++	T(test_cpucg_uclamp_parse),
+ };
+ #undef T
  
 
 
