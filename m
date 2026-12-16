@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444315;
-	b=FUPYSEleF4EMFm/s5cYFRzHJYdr2rrJK6NKjvvvLXsvrkE6xQh5lUJgJH2xdRGuBKwJN
-	 r6jMGNMaHmDnLr88cM0QCyTQQkXpYOIEIcYKH9oQ00mnoUo5MLpnn7Ezu7/0WNx3mMxbI
-	 6Cz7yvKzSAvJkXvTRa6kvuIrIR5hj9Fr4wvMuaj8nIMyJYorJfFklGsECOaRcco6sRbkS
-	 MFSpRRf1EPQoXBuivOQ7195EUUz4I4Tgn+lMItTqQMBTc8uc+yLk4ulaMjUZTS3s3nhWE
-	 ++gZHQr0krZXKkTKj+fclr1Em0XG1KflD97F9wpVVk4B+z6pNlIj9yodZViis6mlfEw==
+	t=1797444318;
+	b=jY6sXxy/uW0fKS6/2f6FiSeLFOkKxFV5rQMK6zDHTc7SJPezix9kiVRzaMGXajF8gCkN
+	 naaZrFu1KxUA+DlHcPjMCGbr7D6BQyCJrY/Mo+geBeyhxD0U3DwrFbPgpW6BRabORdBwP
+	 5UewS5kw9SOdMUGKwKBFtdTEZrtscipMWMhtUNisrLW49KU0SD0a7Kpd9IoBKw9NsbOZL
+	 v0W/MPCJu/Vog5bsbFkAWHWmbRe63j8ypNAtIast57pOcFrmGbUhB3PKrTw9GX4VRZra0
+	 u156LQiuqh5e0koVjEyoL/kxx53x6D5m0V55XOOidVNSWqhaU9RsgpOvxbB8Mq1LnyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NhwYuS6v2TqNiHMkOzoaTx9iSrRKIneQGhGW04QVzAU=;
-	b=3cMwP6Tc6GYt9cP1PywbtzgXDLYkazSZsfwBj67jzjEwj0rrDTLdtoLdR5k27Aj+LRUT
-	 iGkacPQkyysCbhHwq19uhlEz23vEwsMZ3EG5fUapCUvyJpM7l6ioJzKQhIdozbi2Y5bjE
-	 S+3qJMNSkDv79FKqT8pnHsg6mr75HyPxYsDv/VcvRnAlSgzVnQveNyRrfgHSC9iz9Rabw
-	 CPuxCrcrmI5Kj/PdV4xL03l5qKUS96MfKOnW8Je4S4fZGmBv556oUu5kSYiuXFiVBywnd
-	 YA8aMBAI+1Q+cdbojJKjd9Ru7RsIk9c5RTd7hkoUkU1Qw/bqBFIS/yREUme4tKuFhUQ==
+	bh=YNw5PPM4cMnSG/h4GiUoJoXM2Q8Lnzq7WzrSkwvh7KE=;
+	b=jEWLNpJOUqip5a6gZVVFL77tEUKNRWPTmWhNkRHH+rIgYI9y1G1oh0dF06BAqIMKqHlc
+	 mTGzOdFB2aRFfRh/V2cmB0Zrnmm2pnP5HwAq7HIMViZTIJnj/RymmhaBBykaM7wRlB+KH
+	 y+Uh6xGnWZrCpo5y66OLFfaC6uGVWLV7gMQwGKXo/IDnMSSt4NXN4uL4JaZh9X+8Rg1O4
+	 o52DxASDN5lSx08NT7RJEpAI6NEpfozVT443Arssh1h8vd3viuIj9rjRFJxwYZDb7wN65
+	 m500d7Ob54M1DKCAGRLG4cgwknqu4S4Q6ItNPFgxh62uTyu4/pgLAROjBPWdDDAa/0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFNpKQzF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWz6bOBH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866B2606A6B0;
-	Wed, 16 Dec 2026 18:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5221E606A6B5;
+	Wed, 16 Dec 2026 18:05:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFNpKQzF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E227C1F00936;
-	Wed, 16 Dec 2026 18:05:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWz6bOBH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4EA21F00936;
+	Wed, 16 Dec 2026 18:05:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444315;
-	bh=NhwYuS6v2TqNiHMkOzoaTx9iSrRKIneQGhGW04QVzAU=;
+	s=korg; t=1797444318;
+	bh=YNw5PPM4cMnSG/h4GiUoJoXM2Q8Lnzq7WzrSkwvh7KE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gFNpKQzFtXUmvsoPLKaGtrXqNtIpjqKHxjB2AYz6o4tRzpl3Umr15ZlzsL2ZDjd4f
-	 ihSadQs4AeYY3uxfMgorBF3WRpsESy0V+N2Vh1uVEpi5nE8aDhUwMWD99+b4IuwR4G
-	 1Hu/BwWGHdq81LRfeHtIXCv4vJ2+/CRrh9h3MFGY=
+	b=eWz6bOBH5EEN16DG1IXRF3/yZZoa5Mnx/8r4qTV9JpM9iN8KRo18WhSTb0AJcUheE
+	 ogFcX6c7OWkVyf6S3PunMXumMajP0wCZ0RBQ7yHwigSo8+krtsp0PwET/HYTVO5WUA
+	 4JT7M227Dh5bw8ZjLPVFsd3MvRbDDkbq/e9ayt0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Sawyer <jamessawyer@outlook.com>,
-	syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Vega <vega@nebusec.ai>,
+	Zhiling Zou <zhilinz@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 068/540] xsk: set network header on skb at generic transmit
-Date: Wed, 16 Dec 2026 15:45:25 +0100
-Message-ID: <20261216145248.006246686@linuxfoundation.org>
+Subject: [PATCH 6.1 069/540] xfrm: ipcomp: account full fragment pages in truesize
+Date: Wed, 16 Dec 2026 15:45:26 +0100
+Message-ID: <20261216145248.030720729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,74 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jason Xing <kerneljasonxing@gmail.com>
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-[ Upstream commit ef7bf0628915c18d9391fb0c1fa78b581ab2c4be ]
+[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
 
-When constructing an skb in the XSK generic transmit path, neither
-xsk_build_skb() nor xsk_build_skb_zerocopy() calls
-skb_reset_network_header(). After __finalize_skb_around(), the
-network_header offset defaults to 0 (pointing to skb->head). The
-subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
-but leaves network_header still at 0. This makes skb_network_offset()
-return a negative value (-hr).
+ipcomp_post_acomp() allocates order-0 pages for decompressed skb
+fragments, but on input charges truesize by the decompressed byte count.
+When the output ends partway through a page, the unused tail of its final
+page is not accounted to the receiving socket. Repeated IPComp packets
+can therefore retain more memory than the socket receive-memory limits
+charge.
 
-When such an skb reaches a tunnel driver like ipgre_xmit(), the call
-chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
+Round the decompressed length up to page size when charging input skb
+truesize, matching the pages attached to the skb. Leave output accounting
+unchanged.
 
-    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
-
-The negative int from skb_network_offset() is implicitly promoted to
-unsigned int, wrapping around to a huge value. This triggers the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
-
-Call trace from syzkaller:
-  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
-  __netdev_start_xmit include/linux/netdevice.h:5400
-  netdev_start_xmit include/linux/netdevice.h:5409
-  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
-  __xsk_generic_xmit net/xdp/xsk.c:1079
-  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
-
-Reset the network header so skb_network_offset() is valid (0). For the
-non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
-locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
-opaque blob from userspace. So resetting the network header is enough
-to restore the invariant and avoid the crash.
-
-Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
-derive the L2/L3 split from the header offsets for checksum offload;
-that will be handled separately after this patch.
-
-Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
+Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
 Cc: stable@vger.kernel.org
-Reported-by: James Sawyer <jamessawyer@outlook.com>
-Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Tested-by: James Sawyer <jamessawyer@outlook.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Moved the skb_reset_network_header() call from xsk_skb_init_misc() to the point where the copy and zero-copy paths meet in xsk_build_skb(). ]
+Reported-by: Vega <vega@nebusec.ai>
+Link: https://bugtracker.nebusec.ai/f/13830
+Assisted-by: LLM
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a PAGE_SIZE charge per fragment in ipcomp_decompress(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xsk.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/xfrm/xfrm_ipcomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 44115a24c69f2..4f59fe3dfe6da 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -503,6 +503,8 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
- 		}
- 	}
+diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+index 7471f22a08ad2..2e09674cd0e6f 100644
+--- a/net/xfrm/xfrm_ipcomp.c
++++ b/net/xfrm/xfrm_ipcomp.c
+@@ -84,7 +84,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
+ 		skb_frag_size_set(frag, len);
+ 		memcpy(skb_frag_address(frag), scratch, len);
  
-+	skb_reset_network_header(skb);
-+
- 	skb->dev = dev;
- 	skb->priority = xs->sk.sk_priority;
- 	skb->mark = READ_ONCE(xs->sk.sk_mark);
+-		skb->truesize += len;
++		skb->truesize += PAGE_SIZE;
+ 		skb->data_len += len;
+ 		skb->len += len;
+ 
 -- 
 2.53.0
 
