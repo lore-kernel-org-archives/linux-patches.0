@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438566;
-	b=ST7LydI8VI6XmU/2nt3r0VUqCDE72wMYghS+C0FF2l4z11XCyRLktmaKARj1pMH8FwbS
-	 P0ayKTC0IbSiqZtNsCl8vTYZoxu8Umd49n6WlVrlnO3sL0wlYe4wXF2dmfBM4RwPBCl4S
-	 nnDsbdzNUd09bIuryxseJ5HGSBL+aTTE4ZHG1Zz4wWhXBM32txGtveRCh1O0UPN8jSxeP
-	 5h25SafeYl5eSt/USJ+hHLm41MDKiV3NPH83HvoI1h5cdCV997PUNs+nJJhk7DjkKV8p/
-	 dH/YfZC3GnM7+/beEcDFIcu0pS7L42fnoiSAm5nInQtqTUNheAZ2maachu0YSzvtJBg==
+	t=1797438568;
+	b=qr7oY3nHK76PHlsLbF32Im9i9EdmQeKpq4YekUnuEwv4u96Go7CpZ0PVjy+kQHenSLhS
+	 9zuVycL1J+ncquQ+SuFlXTEirbFH+5EIQtgsUFCoYrA9kx5x5id4ke333bw7Q7mNvDUCx
+	 k5LsKJy6E+4EVWwjsjpEZp6dLJeX+dOwA4TFaIDg6zbzGTAsZM56rDZtKXLFhzcDeftGg
+	 eYDQHDGbkSHti8yn5xCM9Uvyq4qm3Ig03+Q3fJ5kDumjLMYs0ibJ/+s76GcRdOFyZNR/E
+	 pDYVtFIfvmt6jL+TvdEFgLyJSxrVUhA7BG3K7UsFFNkI3LbhpxqfU0XltQ0RfF6BPbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3c8U+JJkHYReEpNx55N7jU7EtaZo37wqfw0RrP1jdw0=;
-	b=EWMEVvARJhOQ5t+yrw5FUGDw6/XBnnbB+15FKLZvpQKg1/zwVYJUtfpdvnT5SDRQhdoe
-	 wOK76usS1TvFYgETZVKQL1pWzoHm2z8YVvFI4VWK1CAVhSaai2mMRDDP6IzDp/6bvVL3v
-	 cV9orsetKXYM0fsv5MfoxsM02VUgmbMgeTmEdmLeeoAaBzCL6wRdHDg07SbY1PyklCTao
-	 ozmwkePnTiTkadkpQr7n/XoBrTzgTua5PWlERIbmq8niGuuL8XOtsjq22XWE83dnyQhku
-	 jz2N5T0I1x5OB7oie9LQKLGgd7VTeLDtPiyOFUytyptpSsFALZ3sYo+z0H6/I6rTlbA==
+	bh=BVdJkRmUrknGnaz75xi5uwXyRXdeKLLy8eBQF7ypOJs=;
+	b=ztGqNl4mY/AKT28UU6BVdF/lyyN9XZOp/54qG7NFhoIK13jcY2Sp8cyzZRIzg7sXzEQ8
+	 syhkvzJkVmTpl8IzykcVdg/sbVnbOVppH3zAjLfNoL/09DQGye8UZw3Dyn0SEXOoICXUz
+	 c0uBwSRWuKUN46p9R5x6vMwxeAqU/k9tPeDGu26nhPlupedHY1OmEDYCmLNk9Dbnv/HHY
+	 KWfORwT58H56AEnwiOVb9wHJY5PuR/sgKKusyckaPKPTweIFZQcf6AFRYVY4rE/x80hg3
+	 N5qIy0XLFbSYdkGUJqe/kEvbwcpYTF3tckiNAkkWRDIbf9cFULAMT1Lk1yMg6nmxgMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yaRrdxhd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oqohCsi8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E00D606A320;
-	Wed, 16 Dec 2026 16:29:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E2C606A31D;
+	Wed, 16 Dec 2026 16:29:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yaRrdxhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1A41F00936;
-	Wed, 16 Dec 2026 16:29:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oqohCsi8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262E31F01562;
+	Wed, 16 Dec 2026 16:29:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438565;
-	bh=3c8U+JJkHYReEpNx55N7jU7EtaZo37wqfw0RrP1jdw0=;
+	s=korg; t=1797438568;
+	bh=BVdJkRmUrknGnaz75xi5uwXyRXdeKLLy8eBQF7ypOJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yaRrdxhd0dJDtxHUk0uwjgWEhL7ntcVpnJIqSGFdhV5KpKZaoIUy+HGrujMZ4K+VF
-	 FHZVoaRPVSAJbGc4NJs4Wh2LczWaPUG1q7TuP5tl763Q5y6TWtc6bJWaATYgkEeLgW
-	 7FGOqp77VHqwjsJlqeFpupOQ8xMuE63jJVPZp45k=
+	b=oqohCsi8+EgTKvnmvYyf6qsPLHpRcVvWIelme9Txhb76mSXau8WX6cjTR8Cq610u9
+	 KsH4bK1FrZ4yGBEfzyG/BKl/AZqm5JHtJaM4uASOty8dD/B5RehG5UDwSBCFGTJ+Eq
+	 LdGWZak8dz+qUJYHsidvhTafZdifepjs9UxwAIPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Filipe Manana <fdmanana@suse.com>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	David Sterba <dsterba@suse.com>
-Subject: [PATCH 6.18 387/986] btrfs: dont wait for ordered extents in nowait buffered writes
-Date: Wed, 16 Dec 2026 15:44:06 +0100
-Message-ID: <20261216145338.472366590@linuxfoundation.org>
+	Daejun Park <daejun7.park@samsung.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.18 352/986] ext4: skip holes when shrinking the extent tree in fast commit replay
+Date: Wed, 16 Dec 2026 15:43:31 +0100
+Message-ID: <20261216145337.708554309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,116 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e upstream.
+commit 44d3b834bef881c7ee9d5454661d54e6a562c53e upstream.
 
-lock_and_cleanup_extent() honours @nowait when taking the extent lock,
-but then waits for an overlapping ordered extent regardless of it:
+ext4_ext_replay_shrink_inode() walks the extents of an inode from block
+0 up to the given end and tries to merge each one with its neighbours.
+When the walk is in a hole that follows an extent, ext4_find_extent()
+returns that extent, and the walk moves on by a single block. Replay
+calls it up to i_size after every ADD_RANGE and DEL_RANGE tag, so the
+time recovery takes is proportional to the number of tags times the
+number of hole blocks below i_size.
 
-  btrfs_start_ordered_extent()
-    wait_event(entry->wait, BTRFS_ORDERED_COMPLETE)
+After a crash, mount can be busy for minutes. Replaying a single
+ADD_RANGE tag, for one block written and fsynced in a sparse file with
+a 1 TiB i_size, kept mount busy for 157 seconds. Replaying four fast
+commits of a sparse file with 512 written regions (2048 ADD_RANGE tags,
+and 2044 DEL_RANGE tags for the gaps between them) took 44 seconds when
+the file was 64 MiB and 177 seconds when it was 256 MiB. With this
+change the 1 TiB case takes less than 0.1 seconds, and the other two 3
+seconds each.
 
-BTRFS_ORDERED_COMPLETE is only set by btrfs_remove_ordered_extent(),
-which runs from the ordered extent completion work, so this sleeps
-uninterruptibly until that work gets to run, and it starts a
-transaction.  A pwritev2(RWF_NOWAIT) buffered write must not block like
-that.
+When the walk is in such a hole, continue at the next extent, as
+returned by ext4_ext_next_allocated_block(), or stop if there is none.
+For each block skipped this way, the old walk found the same extent
+again and retried the same merges, so the resulting tree is the same.
 
-This used to be limited to writes starting below i_size, because the
-ordered extent lookup was guarded by a start_pos < i_size test.  Commit
-ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-dropped that guard so that appends also wait for the ordered extent left
-behind by a short direct write whose i_size was reverted, which made the
-wait, and the blocking with it, unconditional.
-
-btrfs_write_check() rejects a NOWAIT write with -EAGAIN unless the inode
-has BTRFS_INODE_NODATACOW or BTRFS_INODE_PREALLOC, so the inode has to
-have one of those: a chattr +C file, a preallocated file, or a nodatacow
-mount.  Those are the usual setups for database files and VM images,
-which is also where NOWAIT writes get used.
-
-Given such an inode, an append write does reach the wait.  With i_size S
-and a direct write of L bytes of which only W get submitted:
-
-  task A: O_DIRECT append, short write  task B: pwritev2(RWF_NOWAIT) append
-  ------------------------------------  -----------------------------------
-  btrfs_split_ordered_extent() gives
-  the submitted part [S, S+W) its own
-  OE, so dio_data->ordered is left
-  covering [S+W, S+L)
-  btrfs_dio_iomap_end():
-    i_size_write(max(S, S+W))
-      <- i_size reverted
-    btrfs_mark_ordered_extent_truncated()
-    btrfs_finish_ordered_extent()
-      btrfs_queue_ordered_fn()
-        -> endio_write_workers
-      <- the OE is still in the tree
-  iomap_dio_complete()
-  btrfs_inode_unlock()
-                                        btrfs_buffered_write() at S+W
-                                          btrfs_inode_lock(BTRFS_ILOCK_TRY)
-                                            <- succeeds, A dropped it
-                                          btrfs_write_check()
-                                            <- passes
-                                          copy_one_range()
-                                            lock_and_cleanup_extent()
-                                              btrfs_try_lock_extent()
-                                                <- succeeds
-                                              btrfs_lookup_ordered_range()
-                                                <- finds A's [S+W, S+L)
-                                              btrfs_start_ordered_extent()
-                                                wait_event()
-                                                  <- blocks here
-  endio_write_workers eventually runs
-  finish_ordered_fn()
-    btrfs_finish_ordered_io()
-      btrfs_remove_ordered_extent()
-        <- sets BTRFS_ORDERED_COMPLETE,
-           B finally wakes up
-                                        -EAGAIN propagates back through
-                                        copy_one_range() to userspace
-
-Because i_size was reverted to S+W, start_pos equals i_size, which is
-exactly the case the dropped start_pos < i_size guard used to skip.
-
-Return -EAGAIN without starting the ordered extent instead.
-copy_one_range() passes that straight back and btrfs_buffered_write()
-returns it to userspace when nothing was written yet, so a nowait caller
-retries from a blocking context without IOCB_NOWAIT and takes the
-waiting branch then.  btrfs_try_lock_ordered_range(), which
-btrfs_check_nocow_lock() uses for the same purpose, already behaves this
-way.
-
-Fixes: ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
-CC: stable@vger.kernel.org
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261007-ext4-fc-replay-shrink-v1-1-0e45fc03030d@samsung.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/btrfs/file.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ext4/extents.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -922,7 +922,14 @@ lock_and_cleanup_extent(struct btrfs_ino
- 				    cached_state);
- 		folio_unlock(folio);
- 		folio_put(folio);
--		btrfs_start_ordered_extent(ordered);
-+		/*
-+		 * Waiting for the ordered extent blocks uninterruptibly, which
-+		 * a nowait caller must not do.  Leave it alone and let the
-+		 * caller retry where blocking is acceptable, like
-+		 * btrfs_try_lock_ordered_range() does.
-+		 */
-+		if (!nowait)
-+			btrfs_start_ordered_extent(ordered);
- 		btrfs_put_ordered_extent(ordered);
- 		return -EAGAIN;
- 	}
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -6081,8 +6081,10 @@ void ext4_ext_replay_shrink_inode(struct
+ 		}
+ 		old_cur = cur;
+ 		cur = le32_to_cpu(ex->ee_block) + ext4_ext_get_actual_len(ex);
++		/* ex ends before old_cur, which is in a hole: skip the hole */
+ 		if (cur <= old_cur)
+-			cur = old_cur + 1;
++			cur = max(old_cur + 1,
++				  ext4_ext_next_allocated_block(path));
+ 		ext4_ext_try_to_merge(NULL, inode, path, ex);
+ 		down_write(&EXT4_I(inode)->i_data_sem);
+ 		ext4_ext_dirty(NULL, inode, &path[path->p_depth]);
 
 
