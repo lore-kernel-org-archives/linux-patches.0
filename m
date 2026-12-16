@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434777;
-	b=fFnJ6cgg23eiVh9rb7ly1e7Ntxna3g3qgh/Dk9BQY5EgoVKkKvyaNKaHCo1kLlKwaS+L
-	 mca0+l84U2TtV9+i7thI2eqdh2jlPGxnL5rAU60NOMD2RZSKRCFvr2ZuKVmZvRk2qR4xw
-	 7GQ+3yVd4uBKK/aGvn/QU7h0y2UepLwCxEOyoGImwBT3cmiJxaO8G26AL7c4W5a4gWSEF
-	 hTQWUTjODcY+9BrHp9XLTxBfM+jgix4I/PimBUP09z/n///0aHqrb39ljd+NzvQKPOIQP
-	 LrWGKPieQReX6FPiGvYOOQ1TTDkHfQsXwnV4dg0H5+dbsKDaSJgztPpPWpjzumcmunw==
+	t=1797434780;
+	b=Vw1KaQ1f2N56CdBYFrAQkmsacNX5Wnt0hQcjBE3VKmP90HnUMHOuIZ+nk2RNHEynpA/i
+	 3EPqo+VeESjsGduF6TIDC4aHL3ng9dEmAhPD2PrRzpwRAQQLvwpxHO0eeCMCwrnfgKZvz
+	 W2OvJjHkBCpZmqjO1z1A3A2G1DO0GvP4/hmV7Thj9x6zNBq+ECRelqmPLKfZRMfcGisyr
+	 ZDGBzsiZaTFAmaPKr6CNGTzv3ScWrm0KnjypvV/SmeqIHcjXorWQdUmxVqeom0PU81ONZ
+	 AHIFksLzjk1DfX8cwkKquMC8L+ZEXsYLs1v3YIL3+KRFDg8aQJzuCkDtR3PZ5ijTeyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434780;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jevgx9tGp47ft5+aeMfjDJK7NpPSIZu0Ta1BL62p6HM=;
-	b=lUUTnXBPZupg/Nbysk70KY8N7ZWeAUdDTfFVY6oKSgskqkUyTmT0uQm8Bp+rnq3zwDDu
-	 6gVVqIskRo1OJNoVogOIICk62U+ZktxNoIt+eB/t6+7Z89cgU+3I2gsfzYWZIBxWZFDwe
-	 fWBX1Q3XeytvWjNetYDy38lWqmzCkzGa7odvHu1vr2axUKk7ABOR3IVbwGWdkIKDXGh97
-	 dZD09LM1GzbO483o1Gly1EhtazMUTC9bGRLu8GnhGCY3J0116OVLVwB4Ba2yYLmqGv9bk
-	 IBAianIC431ffNkh+/WHnulQFHFcp3AMgl7ciHPLoRmnTR8f17HaoTU0GH7WJdnmymA==
+	bh=ZNnW2VfZbK82nQyF2eY8fQUw1F1UqDcCcoGdYlDI8tw=;
+	b=dqxCIBt+ZiI4LeGmmtDcyf0nEQrjo1VJmZNEj42kZ7ZOPhFj8b2fIi9XvO/6mr+ZG6Zs
+	 qaSx8ud+zl+OLoBqq7un3zkmvmeWYn0QHNgo05Awypz/YS4Ls0JJRDQeHHtB2lU5kM1KJ
+	 XrQ9RGVevezJODoagzYnfTfI+++p/Pq7Ym6OvfF8UfWnvKrXsipHJH/qc/T6pv0JT0Zmv
+	 VpdmybNu1weaM5PxBRHDnQ29lSwkdseGiFwi6vOExFBlcrx8ztnA2IvNXNIYlxleWLZVr
+	 P2VuPe7RCyqYYxt65rNK7efwdGECt2kqSLnjk474gYY/OG11DtuEhqtCF6dzPWNZT+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UVTGJ2aB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DXnhciSE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2C9606A31D;
-	Wed, 16 Dec 2026 15:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2213E606A31D;
+	Wed, 16 Dec 2026 15:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UVTGJ2aB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA431F00936;
-	Wed, 16 Dec 2026 15:26:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DXnhciSE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748411F00936;
+	Wed, 16 Dec 2026 15:26:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434777;
-	bh=jevgx9tGp47ft5+aeMfjDJK7NpPSIZu0Ta1BL62p6HM=;
+	s=korg; t=1797434780;
+	bh=ZNnW2VfZbK82nQyF2eY8fQUw1F1UqDcCcoGdYlDI8tw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UVTGJ2aBw1drucp7xa/KqGcWKdRPkmvLN3YqAaxiJe1Z3vJ41srAWDR2WqTR8Tyx0
-	 odthqSPtMTq0yqFWwTpWa19OODnot1kbfeNBKyRcE2/7suD6j1eH2OQxeDEdwFUiPR
-	 eI1VVIi7ZKyf5gsDUMxcCLrBKv40QRpRYYVj3ZL4=
+	b=DXnhciSEntrabtlkusGjLuHr0Et3XCQGTpfjSDkcb2Zsa0R6gKHs8VaaaOl5JOb9w
+	 LJOoABunQw42dCypJZYqXlMSbYXZdFTr9vPH5rM5quDCCMC9JkexQOX99Pddw7mWKE
+	 9vm5/b9xCvj5DP2g96pfo5PTKQRi1/XQ3odbRp4w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Reid Downing <skibletz@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 7.3 0466/1124] memory: fsl_ifc: Clear fsl_ifc_ctrl_dev on probe failure and removal
-Date: Wed, 16 Dec 2026 15:43:27 +0100
-Message-ID: <20261216145354.134416424@linuxfoundation.org>
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>
+Subject: [PATCH 7.3 0467/1124] mm, swap: only prefer nonfull clusters on synchronous devices
+Date: Wed, 16 Dec 2026 15:43:28 +0100
+Message-ID: <20261216145354.160722390@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,185 +69,105 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+From: Alexandre Ghiti <alex@ghiti.fr>
 
-commit a78ee2e05f7c7dd09e58ea615960105f78dc3c75 upstream.
+commit 2ec6ad932675db84a55d0bce7543e80c5ba8351c upstream.
 
-Global fsl_ifc_ctrl_dev is allocated with devm_kzalloc(), so it is freed
-when probe fails or when the device is unbound, but the exported global
-pointer is never reset.  Subsequent calls to fsl_ifc_find() or probing
-of fsl_ifc_nand would then pass the NULL check and dereference freed
-memory.  Issue is mostly theoretical, because there are no users/calls
-to fsl_ifc_find().
+Commit 9a42aed48421 ("mm, swap: prefer nonfull over free clusters") made
+the allocator fill nonfull clusters before taking free ones on swap
+devices without discard.  Commit 3cedb745d354 ("mm: clarify the
+folio_free_swap() for do_swap_page()") frees the swap slot on an exclusive
+write fault.  Such faults now leave holes in formerly full clusters,
+putting those clusters back on the nonfull list.  Reclaim allocates slots
+one folio at a time, scattering a batch across the holes instead of
+producing mergeable writes.  Later swapin can also require more read
+requests.
 
-Rework the logic, so the global fsl_ifc_ctrl_dev is assigned only after
-device state is properly initialized in probe(), except requesting
-interrupts.  This makes sure that early call to fsl_ifc_find() will not
-use the device driver while it is not fully initialized.
+On a mysql/sysbench workload in a 256 MiB memcg swapping to an NVMe
+partition, 7.3 compared with the previous version produced 59% more device
+read requests and 27% more write requests per transaction.  Throughput was
+unchanged without iocost and fell 19% with iocost.
 
-Clear the global pointer on exit and error paths, to fix the possible
-use-after-free.
+Prefer free clusters first on nonsynchronous devices, preserving
+contiguous swap slots for merging I/O.  Keep nonfull-first on synchronous
+devices such as zram: they do not merge I/O, and filling holes saves free
+clusters for large folios.  Keep free-cluster preference on discard
+devices to spread writes.
 
-Reported-by: Reid Downing <skibletz@gmail.com>
-Closes: https://lore.kernel.org/all/20261025170833.1316443-1-skibletz@gmail.com/
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-72f58ab4-9f9d-4b00-949c-00929918a3b3
-Fixes: 8e0d09b1232d ("memory: fsl_ifc: fix leak of private memory on probe failure")
-Fixes: a20cbdeffce2 ("powerpc/fsl: Add support for Integrated Flash Controller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261101120838.36227-2-krzysztof.kozlowski@oss.qualcomm.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+In the same workload, v2 reduced read requests per transaction by 14% and
+write requests by 48% against its base kernel.  Throughput was unchanged
+without iocost and improved 33% with iocost.  The RFC's batch-aware
+allocator also improved this workload, but this policy needs no batch
+information from reclaim.  Reverting the slot-freeing change would keep
+swap space pinned under dirty pages; a proposed 50% swap-usage cutoff for
+free-cluster preference was arbitrary and would stop helping as swap
+filled.
+
+The 7.0 to 7.2 kernels retained the swap slot after a write fault as a
+side effect of 4b34f1d82c65 ("mm, swap: free the swap cache after folio is
+mapped").  The observed regression requires both 9a42aed48421 and
+3cedb745d354; stable backports should target trees containing both.
+
+Link: https://lore.kernel.org/r/20261105155032.240457-1-alex@ghiti.fr
+Link: https://lore.kernel.org/r/20261105155032.240457-2-alex@ghiti.fr
+Link: https://lore.kernel.org/r/20261022145615.2184343-1-alex@ghiti.fr
+Link: https://lore.kernel.org/r/CAMgjq7BFbXEKEt9faj_rg5AStfLkpJ0j57EQOOJ+L3-w2xRvtg@mail.gmail.com
+Fixes: 9a42aed48421 ("mm, swap: prefer nonfull over free clusters")
+Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Kairui Song <kasong@tencent.com>
+Acked-by: Kairui Song <kasong@tencent.com>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/memory/fsl_ifc.c |   73 ++++++++++++++++++++++++-----------------------
- 1 file changed, 38 insertions(+), 35 deletions(-)
 
---- a/drivers/memory/fsl_ifc.c
-+++ b/drivers/memory/fsl_ifc.c
-@@ -92,6 +92,7 @@ static void fsl_ifc_ctrl_remove(struct p
- 	if (ctrl->nand_irq)
- 		free_irq(ctrl->nand_irq, ctrl);
- 	free_irq(ctrl->irq, ctrl);
-+	fsl_ifc_ctrl_dev = NULL;
- 
- 	irq_dispose_mapping(ctrl->nand_irq);
- 	irq_dispose_mapping(ctrl->irq);
-@@ -205,82 +206,82 @@ static int fsl_ifc_ctrl_probe(struct pla
- 	int ret = 0;
- 	int version, banks;
- 	void __iomem *addr;
-+	struct fsl_ifc_ctrl *ctrl;
- 
- 	dev_info(&dev->dev, "Freescale Integrated Flash Controller\n");
- 
--	fsl_ifc_ctrl_dev = devm_kzalloc(&dev->dev, sizeof(*fsl_ifc_ctrl_dev),
--					GFP_KERNEL);
--	if (!fsl_ifc_ctrl_dev)
-+	ctrl = devm_kzalloc(&dev->dev, sizeof(*ctrl), GFP_KERNEL);
-+	if (!ctrl)
- 		return -ENOMEM;
- 
--	dev_set_drvdata(&dev->dev, fsl_ifc_ctrl_dev);
-+	dev_set_drvdata(&dev->dev, ctrl);
- 
- 	/* IOMAP the entire IFC region */
--	fsl_ifc_ctrl_dev->gregs = of_iomap(dev->dev.of_node, 0);
--	if (!fsl_ifc_ctrl_dev->gregs) {
-+	ctrl->gregs = of_iomap(dev->dev.of_node, 0);
-+	if (!ctrl->gregs) {
- 		dev_err(&dev->dev, "failed to get memory region\n");
- 		return -ENODEV;
- 	}
- 
- 	if (of_property_read_bool(dev->dev.of_node, "little-endian")) {
--		fsl_ifc_ctrl_dev->little_endian = true;
-+		ctrl->little_endian = true;
- 		dev_dbg(&dev->dev, "IFC REGISTERS are LITTLE endian\n");
- 	} else {
--		fsl_ifc_ctrl_dev->little_endian = false;
-+		ctrl->little_endian = false;
- 		dev_dbg(&dev->dev, "IFC REGISTERS are BIG endian\n");
- 	}
- 
--	version = ifc_in32(&fsl_ifc_ctrl_dev->gregs->ifc_rev) &
--			FSL_IFC_VERSION_MASK;
-+	version = ifc_in32(&ctrl->gregs->ifc_rev) & FSL_IFC_VERSION_MASK;
- 
- 	banks = (version == FSL_IFC_VERSION_1_0_0) ? 4 : 8;
- 	dev_info(&dev->dev, "IFC version %d.%d, %d banks\n",
- 		version >> 24, (version >> 16) & 0xf, banks);
- 
--	fsl_ifc_ctrl_dev->version = version;
--	fsl_ifc_ctrl_dev->banks = banks;
-+	ctrl->version = version;
-+	ctrl->banks = banks;
- 
--	addr = fsl_ifc_ctrl_dev->gregs;
-+	addr = ctrl->gregs;
- 	if (version >= FSL_IFC_VERSION_2_0_0)
- 		addr += PGOFFSET_64K;
- 	else
- 		addr += PGOFFSET_4K;
--	fsl_ifc_ctrl_dev->rregs = addr;
-+	ctrl->rregs = addr;
- 
- 	/* get the Controller level irq */
--	fsl_ifc_ctrl_dev->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
--	if (fsl_ifc_ctrl_dev->irq == 0) {
-+	ctrl->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
-+	if (ctrl->irq == 0) {
- 		dev_err(&dev->dev, "failed to get irq resource for IFC\n");
- 		ret = -ENODEV;
- 		goto err;
- 	}
- 
- 	/* get the nand machine irq */
--	fsl_ifc_ctrl_dev->nand_irq =
--			irq_of_parse_and_map(dev->dev.of_node, 1);
-+	ctrl->nand_irq = irq_of_parse_and_map(dev->dev.of_node, 1);
- 
--	fsl_ifc_ctrl_dev->dev = &dev->dev;
-+	ctrl->dev = &dev->dev;
- 
--	ret = fsl_ifc_ctrl_init(fsl_ifc_ctrl_dev);
-+	ret = fsl_ifc_ctrl_init(ctrl);
- 	if (ret < 0)
- 		goto err_unmap_nandirq;
- 
--	init_waitqueue_head(&fsl_ifc_ctrl_dev->nand_wait);
-+	init_waitqueue_head(&ctrl->nand_wait);
- 
--	ret = request_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
--			  "fsl-ifc", fsl_ifc_ctrl_dev);
-+	fsl_ifc_ctrl_dev = ctrl;
-+
-+	ret = request_irq(ctrl->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
-+			  "fsl-ifc", ctrl);
- 	if (ret != 0) {
- 		dev_err(&dev->dev, "failed to install irq (%d)\n",
--			fsl_ifc_ctrl_dev->irq);
--		goto err_unmap_nandirq;
-+			ctrl->irq);
-+		goto err_clear_global;
- 	}
- 
--	if (fsl_ifc_ctrl_dev->nand_irq) {
--		ret = request_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_nand_irq,
--				0, "fsl-ifc-nand", fsl_ifc_ctrl_dev);
-+	if (ctrl->nand_irq) {
-+		ret = request_irq(ctrl->nand_irq, fsl_ifc_nand_irq, 0,
-+				  "fsl-ifc-nand", ctrl);
- 		if (ret != 0) {
- 			dev_err(&dev->dev, "failed to install irq (%d)\n",
--				fsl_ifc_ctrl_dev->nand_irq);
-+				ctrl->nand_irq);
- 			goto err_free_irq;
- 		}
- 	}
-@@ -293,15 +294,17 @@ static int fsl_ifc_ctrl_probe(struct pla
- 	return 0;
- 
- err_free_nandirq:
--	if (fsl_ifc_ctrl_dev->nand_irq)
--		free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
-+	if (ctrl->nand_irq)
-+		free_irq(ctrl->nand_irq, ctrl);
- err_free_irq:
--	free_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_dev);
-+	free_irq(ctrl->irq, ctrl);
-+err_clear_global:
-+	fsl_ifc_ctrl_dev = NULL;
- err_unmap_nandirq:
--	irq_dispose_mapping(fsl_ifc_ctrl_dev->nand_irq);
--	irq_dispose_mapping(fsl_ifc_ctrl_dev->irq);
-+	irq_dispose_mapping(ctrl->nand_irq);
-+	irq_dispose_mapping(ctrl->irq);
- err:
--	iounmap(fsl_ifc_ctrl_dev->gregs);
-+	iounmap(ctrl->gregs);
- 	return ret;
+ mm/swapfile.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+---
+ mm/swapfile.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1024,6 +1024,17 @@ static bool __swap_cluster_alloc_entries
+ 	return true;
  }
  
++/*
++ * Prefer a new cluster over a nonfull one if the device needs discard, to
++ * spread out the writes, or if it is not synchronous, to keep the slots
++ * of a swapout batch contiguous so that its writes can be merged.
++ */
++static bool swap_prefer_free_cluster(struct swap_info_struct *si)
++{
++	return (si->flags & SWP_PAGE_DISCARD) ||
++	       !(si->flags & SWP_SYNCHRONOUS_IO);
++}
++
+ /* Try use a new cluster for current CPU and allocate from it. */
+ static unsigned int alloc_swap_scan_cluster(struct swap_info_struct *si,
+ 					    struct swap_cluster_info *ci,
+@@ -1194,11 +1205,7 @@ static unsigned long cluster_alloc_swap_
+ 	}
+ 
+ new_cluster:
+-	/*
+-	 * If the device need discard, prefer new cluster over nonfull
+-	 * to spread out the writes.
+-	 */
+-	if (si->flags & SWP_PAGE_DISCARD) {
++	if (swap_prefer_free_cluster(si)) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
+@@ -1210,7 +1217,7 @@ new_cluster:
+ 			goto done;
+ 	}
+ 
+-	if (!(si->flags & SWP_PAGE_DISCARD)) {
++	if (!swap_prefer_free_cluster(si)) {
+ 		found = alloc_swap_scan_list(si, &si->free_clusters, folio, false);
+ 		if (found)
+ 			goto done;
 
 
