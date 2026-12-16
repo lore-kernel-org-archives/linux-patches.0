@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442246;
-	b=hc+QK6+lSELVj4BuX58d9MR26DebpcgckVbKKEj8nMYh9MKhr2FLjq0AIrAk41CANDoM
-	 znh5ccg09giTJT9Of1Ve9HhSm6iSfo/xDpI/Dxr/P2EDQvjr4pY26pxyE3C31u8TJ0oLY
-	 Ci/6O8i8O0ydtYi1B+PFZi1nOQPl7nhJLHkVoHRV13lGZ9PBWb9RGVWTzxiJzLUXhVw+D
-	 ukk6KfxT68Utk65DwtYZ7GBb7zN8eBUgOve+cWDeedcmqqLQSPMwKlSE2XY8bYWgz0uq7
-	 F+cENDQX+XJ7KUtgrfUaT/fRMn1EDmm5MbKoWpehmYnxUsXqn3PJNmNUt1YnmnwwMpw==
+	t=1797442249;
+	b=MasK91OOm2GzoY2X8N6Vl3RbVZrjIKQplFc3ss6KMIzHgczGXKrnXNekCvirnCWRRdp8
+	 7FeOnYD7sYgzPOoDEqevqqSe5+0DhmJ9viIXdgvDutPvVCEcinE43suLXTZa5gJABV+3o
+	 wmRQ44Y9dhS2h3QN6c5uSFzXN95plWOLYwrGveEiC8LRATJmldZMKCCSYaDW99WsSt0J1
+	 FWRZ/QIUy+GaPs7OLCIEd9N2b/zmtQWv/qGtABjEbrGdD05gTzpRJoiyJJa6F8vSwMyn8
+	 Igso13nTwogZ5TdtZgqsAqtpid1wFjNb9Lcd77SROhieNCr4i3vUKYg/g6B12UWU2Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PNm/jUcxSJyhHkgc7QKPabFQeO0qXCY54tIzttewAwg=;
-	b=QL/RxLMyQnZ4f0nqiIUf/DEw2oyD8zb1jQftgNYX0tlI2Se+5nedB615PItJnUwKRDbV
-	 5FqHzj+C8DY3ZSo+gSVfhykZFEvlHQLuoAbyHmaDgGCtOyNBK6IWXPCjZ9k1MQg9LoO8o
-	 6He3BTmdUojN9tu8J1nQng9DQwdDy98XZW9wZEIwCCVLrSKjEOOdD0+x7Q85qDfMLjn0I
-	 pwjgzp9CiXPtlUrP1A6O3dScuMZ4ZGZmeTGWRnGQwjzhC/SYj5ocB9AGqD9GjW8hXFzZS
-	 Z2YKLnT4DC0kl2k1ZGEhc+uyQHw+MPLUD3/1oAvDn/FiK5gWacqbvlP2JXeaavLZ6JQ==
+	bh=BilGUToSveJu2jH+8ZKpR1F8INoroYDbyFINDYIbTp8=;
+	b=1ja78aWpB3tS7Da1yKyMf7C1wJ7rOW/unpwOCFxsSPY67BNcjrlRkXdoRZM8N9Na0Y6T
+	 4ZvmrJyCjbFelNngH/wSFwuHCX8LJOE2kRzWfzFRdZdMKQTQ47X+lT3ZrQTvvjNDG5XPq
+	 GkrdpoC5g69i/43mnbCa9vIFimz5bn79TKEhLJtDv//5d9AjocATyRGPdAebcbNSeLm6a
+	 djzZxA6w5hLCpxqAnLWYqBwbzDSR36wEayzvINvVQW36RJ/JqoxKt7a47ieBaBdOX/GLn
+	 wGz+uoL7IQqrwcYBSmz95GnyBkjcfZGW1sEbULo6HxrEujo2wwtIjYvm22oqpuW782A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U2TtGqnT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZV+BJ8o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C86C606A322;
-	Wed, 16 Dec 2026 17:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E996606A321;
+	Wed, 16 Dec 2026 17:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U2TtGqnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71B2C1F00936;
-	Wed, 16 Dec 2026 17:30:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yZV+BJ8o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368CD1F00936;
+	Wed, 16 Dec 2026 17:30:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442246;
-	bh=PNm/jUcxSJyhHkgc7QKPabFQeO0qXCY54tIzttewAwg=;
+	s=korg; t=1797442248;
+	bh=BilGUToSveJu2jH+8ZKpR1F8INoroYDbyFINDYIbTp8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U2TtGqnTlxAz+/5eIXJl22tn96L+rMny6+dAeGwFjA1PB2PRbbN2MA9ff4eWqWbLl
-	 1ZPy+nZfNU63NSZNR7NnU+hBwvRrfLyjEhxMdt4lNBiFaBo7wxThi91bh0s38BZuAn
-	 o8Olh3RsMLrNMnqCuSVjURaAw07ToIAN07RK1ZWE=
+	b=yZV+BJ8o2M2fqhDMyVJrM/vz/sA1vc+Kk7odxjAEp2F6bfq8uV9CPkaWzM+XKTfLU
+	 uuEimR3adri9Wy96yce7cdX5cG8K18/xoJ1KLa/IIg79zIrXEUgFIn5J9bWhuI66Ew
+	 WqJVgbfmYbNKHs1cdDCBwLLB/3CYFMEcUQ6GD8RU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.12 710/747] wifi: mac80211: fix TPE in channel switch wrapper parsing
-Date: Wed, 16 Dec 2026 15:53:00 +0100
-Message-ID: <20261216145324.381906957@linuxfoundation.org>
+	Luka Gejak <luka.gejak@linux.dev>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.12 675/747] mmc: sdio: Set acpi_device.power.flags.ignore_parent flag on sdio_func companion
+Date: Wed, 16 Dec 2026 15:52:25 +0100
+Message-ID: <20261216145323.566546325@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -66,34 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-commit d160663ca2fadfa0ffbb674f8b3141c064c1d546 upstream.
+commit dfbdcb06fcece552909e9f24e1827ddefad627fe upstream.
 
-WLAN_EID_TX_POWER_ENVELOPE is a regular (non-extended) element,
-but I accidentally used cfg80211_find_ext_elem for it, and it
-should be a loop since multiple can be given. Fix both issues.
+Many MMC host drivers call pm_suspend_ignore_children() which allows
+to keep MMC cards and SDIO-functions on while the host is suspended.
 
-Link: https://patch.msgid.link/20260928193832.a3deb0415eaf.I8b07b323ba83173b570bc07ed61f4130b8aff04f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+For SDIO functions which are in the ACPI power-domain this causes a race
+where the host may end up runtime-suspended before the driver for a SDIO
+function loads and probes it. When the probe() loses this race this causes
+the pm_runtime_get_sync() in sdio_bus_probe() to fail in the ACPI pm-domain
+code with e.g. the following error:
+
+ ACPI: \_SB_.SDHB.WLAN: Cannot transition to D0 for parent in D3hot
+
+Busses using pm_suspend_ignore_children() for their children should set
+acpi_device.power.flags.ignore_parent on the ACPI companion device of
+their children to avoid this.
+
+This is safe to do because drivers for sdio_func devices should always
+call sdio_claim_host() before doing any IO and that runtime-resumes
+the host.
+
+Add the missing setting of the acpi_device.power.flags.ignore_parent flag
+to fix probing of SDIO functions sometimes failing on ACPI systems with
+the error mentioned above.
+
+This brings the SDIO func handling in line with the SPI and I2C handling
+of ACPI fwnodes which both also call pm_suspend_ignore_children().
+
+Also add a sdio_acpi_clear_handle() function to undo this, since the ACPI
+companion device will stay around after removing the sdio_func device.
+This re-does the ACPI handle lookup because acpi_device_notify_remove()
+runs on some device_add() errors and from device_del() clearing func->dev's
+fwnode pointer.
+
+Fixes: eed222aca8d0 ("mmc: sdio: bind acpi with sdio function device")
+Cc: stable@vger.kernel.org
+Closes: https://github.com/MocLG/rtw/issues/2/
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/parse.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/mmc/core/sdio_bus.c |   24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
---- a/net/mac80211/parse.c
-+++ b/net/mac80211/parse.c
-@@ -626,9 +626,8 @@ _ieee802_11_parse_elems_full(struct ieee
- 						IEEE80211_PARSE_ERR_BAD_ELEM_SIZE;
- 			}
+--- a/drivers/mmc/core/sdio_bus.c
++++ b/drivers/mmc/core/sdio_bus.c
+@@ -351,11 +351,32 @@ static void sdio_acpi_set_handle(struct
+ {
+ 	struct mmc_host *host = func->card->host;
+ 	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
  
--			subelem = cfg80211_find_ext_elem(WLAN_EID_TX_POWER_ENVELOPE,
--							 pos, elen);
--			if (subelem)
-+			for_each_element_id(subelem, WLAN_EID_TX_POWER_ENVELOPE,
-+					    pos, elen)
- 				ieee80211_parse_tpe(&elems->csa_tpe,
- 						    subelem->data + 1,
- 						    subelem->datalen - 1);
+-	acpi_preset_companion(&func->dev, ACPI_COMPANION(host->parent), addr);
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev) {
++		adev->power.flags.ignore_parent = true;
++		ACPI_COMPANION_SET(&func->dev, adev);
++	}
++}
++
++static void sdio_acpi_clear_handle(struct sdio_func *func)
++{
++	struct mmc_host *host = func->card->host;
++	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
++
++	/*
++	 * Re-lookup adev because acpi_device_notify_remove() runs first and
++	 * clears the fwnode pointer of func->dev.
++	 */
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev)
++		adev->power.flags.ignore_parent = false;
+ }
+ #else
+ static inline void sdio_acpi_set_handle(struct sdio_func *func) {}
++static inline void sdio_acpi_clear_handle(struct sdio_func *func) {}
+ #endif
+ 
+ static void sdio_set_of_node(struct sdio_func *func)
+@@ -395,6 +416,7 @@ void sdio_remove_func(struct sdio_func *
+ 	if (sdio_func_present(func))
+ 		device_del(&func->dev);
+ 
++	sdio_acpi_clear_handle(func);
+ 	of_node_put(func->dev.of_node);
+ 	put_device(&func->dev);
+ }
 
 
