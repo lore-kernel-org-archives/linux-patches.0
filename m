@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438706;
-	b=oPtLVxsp+HxfPTFbpanufmczOcQleIpeppPNDQFOy3QLCja5w4mzqgpdPa+/0uNPd9fY
-	 xLAdQgaAyaEtYN7puLbwQjqrzpyv5RuEXng+GskBFA1NePryZecp57b/DtzlJqOK5B6ar
-	 pd4JH/itVyRx6c+4suu0+MJ9zYhde+pS6Zc6iss+o89HZjkAilvySkZDY82ndPPDwOH3n
-	 uCxhHsAYfS6X9m6G4atX2aJyPvxC8dsYbhXjZp+h0+m7BjQ4Y0SLLpZtxGPZO1ydvenja
-	 eNRFXGZfMZKyp4igX2VR8rt6OwD/d5MGZHaMXqTkqoQpvR3r7POQ2xmurDHiiFHUSGg==
+	t=1797438709;
+	b=xP5X4ze5DZbNLQAkFYL2RDwM4Cu76xmZ9ic7OaocJVZp4Ew7FzjsWB6vG521Ob/YnmNz
+	 lgZatqAf8+cBVy45DYAjMPdMnBK6pGJ1IJ2s+3avWzqNZthegxAKQjxa4LsLlKinbl/5M
+	 KtmQ4Fd8q8way7BS4ZYi8PRjUm3vleAEwReY2oXCT+I+hTo8XjwUIYb/iE2Cx1pMiTqMS
+	 /9qKdYDp44MrreIMFPD8CYS9t353RRbAfqBFnlZCqT3VEBwOJqZRBkODiNu81z1Ma6PUO
+	 aMN8mPYxAcHmOxWFcSg1z6BN+7Tu+rQosm8uj7Hwv9zFXTAmivxRWkAmHek2dvJxy5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438709;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=itr6sSonyFLrJaLMAPJZMk0/ObkbbBaWVLw8/YQ97j8=;
-	b=IyF8BTWZ0GsbsXEVALP/QQgqLhPIkHiqGORjP/PTkS23OZq74b0sWhIS3swG6FBFxfsb
-	 Uv0YGU/jZYYONnghj6beoSpUYcfE0UbUYRXWHNpG+cfvmAs8/dcutaeB/cEbnJxg9dqji
-	 EjZuyJ8iFrGxynb2vlUrrxT/HQteRuOao1IAXHJia1SxsKjqodK0aOCAVjI6QJaMnC+Ov
-	 lw5lKCbvy/6hiQX7EMEll/lyCm26/HI+MXF5i/WVyAodMk0NXp8UArNGwxFvJdlIl8G1a
-	 je0NsHx2DS0H2rlmXHBY5fHOCWx2lQDLhP+yLbtqr4w1ZLX92m40PSwoe78BMnHYyaQ==
+	bh=VaZEeBNz8P0j/2OT7kO13H9XFwDsf4GaRhelWJrxoi0=;
+	b=PwuRyl8NYscy3RWyvksOFF9vI/OFJh5Q7X/HIUAjS+KW2bFaUXUjpnGHcGeD25KZKwFz
+	 iDvulGUQnHHpNhxVueTeriLR72G96iE1vlIXXZQb0pUsH8/PGxQP6MRSktQqPdX9qxi1t
+	 AILsCiGWt2GSfJsTWfuUnliWTKIl9ZhztUMgaGcEkK5MiixBAC41TsL9He4BKmWLUGvJr
+	 H0813xq6Hws7OeSHouE3nDdrjmR3OuL1S5p7KOUaySQWU6M2VPJ7Sov50o813sBBFCxdc
+	 V1u97NUTUfldMHdVlmITXL3Jik1eNk9/vX7WTxxrM5LMYiGa5OHfNG6MYRsb/nVmEMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="P8/5XgG/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hEhUW+1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ECB606A321;
-	Wed, 16 Dec 2026 16:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C89606A324;
+	Wed, 16 Dec 2026 16:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P8/5XgG/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2D21F01566;
-	Wed, 16 Dec 2026 16:31:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hEhUW+1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6308E1F01565;
+	Wed, 16 Dec 2026 16:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438706;
-	bh=itr6sSonyFLrJaLMAPJZMk0/ObkbbBaWVLw8/YQ97j8=;
+	s=korg; t=1797438709;
+	bh=VaZEeBNz8P0j/2OT7kO13H9XFwDsf4GaRhelWJrxoi0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P8/5XgG/Lk70ud9w559NicqQhyQnWM+iRwSAbl46GBtq4iMePGSsEFFz7LIiohhM5
-	 LjPJK80tqpfrOGBjN+DuUDTuNUARgtr0P0KQfQrcDHtQoAdQj7qKMI48gPyqp1jmKl
-	 ONRM1SEso+lXdm9+AfE+YStMJioWKZC7rtDytbW0=
+	b=hEhUW+1Vc7I3smXIwvOv+KG9/4W7aGh+Mzw2/9U1hJtuUoxTgdibaePJNoW9hgITj
+	 AljKfjvoAz5zVmlaFbuCpo4bKouTaoALw1Buv2FJ5JXd5esCcfXhQHQ7BRnwvit/7w
+	 OTH+nlrUQ77c9U01fwZgom5FOb/+vEQBIvYSNtrs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	London grad <londongrad@gmail.com>,
-	"Suto, Masanori" <suto@geek-masa.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 431/986] ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
-Date: Wed, 16 Dec 2026 15:44:50 +0100
-Message-ID: <20261216145339.449751903@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 6.18 440/986] can: isotp: reject socket options while a transfer is active
+Date: Wed, 16 Dec 2026 15:44:59 +0100
+Message-ID: <20261216145339.653293403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,105 +68,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masanori Suto <suto@geek-masa.com>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit 322021fca80d71464fc49df9d46227383fd55845 upstream.
+commit da0eaf6fd9bba61000508a4f84127e7c63b92861 upstream.
 
-Commit 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback
-packet sizes") rejects a device at probe time when a capture packet of
-wMaxPacketSize bytes would carry more frames than fit into a playback
-packet.  It assumed that genuine hardware declares proportional packet
-sizes, but the UA-1000 does not:
+isotp_setsockopt_locked() only checks so->bound before it changes the
+CAN_ISOTP socket options. When the bound CAN device is unregistered,
+isotp_notify() clears so->bound, but a transmission or reception that
+is already in progress is not stopped and may still be draining.
 
-  capture  EP 0x81: 12 ch x 4 bytes, wMaxPacketSize 720 -> 15 frames
-  playback EP 0x02: 10 ch x 4 bytes, wMaxPacketSize 560 -> 14 frames
+isotp_sendmsg() claims so->tx.state and rechecks so->bound. After that
+it can block in sock_alloc_send_skb(), while the device is unregistered
+and so->bound is cleared. A concurrent setsockopt() can then change
+so->opt, so->ll and so->tx.ll_dl, before isotp_sendmsg() reads so->ll.mtu
+and so->tx.ll_dl again to build the CAN frame for the skb that has been
+allocated with the former so->ll.mtu.
 
-so the UA-1000 now fails to probe with
+isotp_bind() already rejects a new binding while so->tx.state or
+so->rx.state are not ISOTP_IDLE for the same reason. Add this check to
+isotp_setsockopt_locked() and return -EAGAIN, so the socket options can
+only be changed when no transfer is active. As the transmission and
+the reception always end by their timeouts at the latest, this state
+is only temporary.
 
-  playback packet size 560 too small for 15 capture frames
+isotp_sendmsg() reads the CAN_ISOTP_EXTEND_ADDR and
+CAN_ISOTP_WAIT_TX_DONE flags at its beginning, before the transfer is
+claimed. Read them after the claim and the so->bound recheck instead,
+so that all socket options used by isotp_sendmsg() are covered by this
+check.
 
-In practice the device sends about rate/8000 frames per packet at high
-speed (6 at 48 kHz, 12 at 96 kHz), which always fits the playback
-packet.
-
-The out-of-bounds write has a single source: capture_urb_complete()
-stores the received frame count in rate_feedback[], and both
-start_usb_playback() and playback_work() take their packet sizes only
-from that FIFO.  Clamp the value there to what fits into one playback
-packet, so the playback URB buffer cannot be overrun whatever the
-descriptors say, and relax the probe check to require only that one
-packet at the nominal rate fits.
-
-Tested on a UA-1000 (0582:0044): the device probes again, and playback
-and capture both work.
-
-Fixes: 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback packet sizes")
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-d1d3ef49-c24e-4f3a-91ce-20f8fb222684
 Cc: stable@vger.kernel.org
-Reported-by: London grad <londongrad@gmail.com>
-Closes: https://lore.kernel.org/all/CANd6Td+b6ituLFzkhvX09vricCY541fQapNOk3rTa=74zWA5LA@mail.gmail.com/
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222261
-Signed-off-by: Suto, Masanori <suto@geek-masa.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/010101a21bc150d7-627da1ea-4ebf-499d-9ae0-edf88db3e063-000000@us-west-2.amazonses.com
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-7-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/misc/ua101.c |   30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ net/can/isotp.c |   16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
---- a/sound/usb/misc/ua101.c
-+++ b/sound/usb/misc/ua101.c
-@@ -367,7 +367,7 @@ static void capture_urb_complete(struct
- {
- 	struct ua101 *ua = urb->context;
- 	struct ua101_stream *stream = &ua->capture;
--	unsigned int frames, write_ptr;
-+	unsigned int frames, max_frames, write_ptr;
- 	bool do_period_elapsed;
- 	int err;
- 
-@@ -398,6 +398,21 @@ static void capture_urb_complete(struct
- 				goto stream_stopped;
- 			}
- 
-+			/*
-+			 * The playback stream reuses this packet size, but its
-+			 * URB buffers hold only playback.max_packet_bytes.  The
-+			 * capture packet size comes from the device, so clamp it
-+			 * to what fits into one playback packet.
-+			 */
-+			max_frames = ua->playback.max_packet_bytes /
-+				     ua->playback.frame_bytes;
-+			if (unlikely(frames > max_frames)) {
-+				dev_warn_ratelimited(&ua->dev->dev,
-+						     "capture packet of %u frames clamped\n",
-+						     frames);
-+				frames = max_frames;
-+			}
-+
- 			/* append packet size to FIFO */
- 			write_ptr = ua->rate_feedback_start;
- 			add_with_wraparound(ua, &write_ptr, ua->rate_feedback_count);
-@@ -1026,12 +1041,17 @@ static int detect_usb_format(struct ua10
- 	ua->playback.usb_pipe = usb_sndisocpipe(ua->dev, usb_endpoint_num(epd));
- 	ua->playback.max_packet_bytes = usb_endpoint_maxp(epd);
- 
--	if (ua->capture.max_packet_bytes / ua->capture.frame_bytes *
-+	/*
-+	 * capture_urb_complete() clamps the packet sizes passed to the playback
-+	 * stream to playback.max_packet_bytes, so only the nominal rate must
-+	 * fit here.  wMaxPacketSize of the capture endpoint may legitimately
-+	 * be larger (e.g. UA-1000).
-+	 */
-+	if (DIV_ROUND_UP(ua->rate, ua->packets_per_second) *
- 	    ua->playback.frame_bytes > ua->playback.max_packet_bytes) {
- 		dev_err(&ua->dev->dev,
--			"playback packet size %u too small for %u capture frames\n",
--			ua->playback.max_packet_bytes,
--			ua->capture.max_packet_bytes / ua->capture.frame_bytes);
-+			"playback packet size %u too small for %u Hz\n",
-+			ua->playback.max_packet_bytes, ua->rate);
- 		return -ENXIO;
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1112,8 +1112,8 @@ static int isotp_sendmsg(struct socket *
+ 	struct sk_buff *skb;
+ 	struct net_device *dev;
+ 	struct canfd_frame *cf;
+-	int ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
+-	int wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
++	int ae;
++	int wait_tx_done;
+ 	s64 hrtimer_sec = ISOTP_ECHO_TIMEOUT;
+ 	struct hrtimer *tx_hrt = &so->echotimer;
+ 	u32 new_state = ISOTP_SENDING;
+@@ -1172,6 +1172,10 @@ static int isotp_sendmsg(struct socket *
+ 		goto err_out_drop;
  	}
- 	return 0;
+ 
++	/* read the options after the claim of the transfer */
++	ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
++	wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
++
+ 	/* PDU size > default => try max_pdu_size */
+ 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
+ 		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
+@@ -1704,6 +1708,14 @@ static int isotp_setsockopt_locked(struc
+ 	if (so->bound)
+ 		return -EISCONN;
+ 
++	/* A transmission or reception that outlived a previous binding
++	 * (unbound by NETDEV_UNREGISTER) may still be draining and uses the
++	 * socket options, see isotp_bind().
++	 */
++	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
++	    READ_ONCE(so->rx.state) != ISOTP_IDLE)
++		return -EAGAIN;
++
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		memcpy(&so->opt, val, sizeof(so->opt));
 
 
