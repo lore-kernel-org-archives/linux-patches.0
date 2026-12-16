@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438178;
-	b=Ttjd3YHSTY7IweXFi4v1A27SikJm6APS5fFbwy7T1+NK+J/z1XImpHWvhbVnbJUvtdvx
-	 MpF8L/cnvUHqqOYysEsEm0pZTfVoUUaIPH07D1XCsdVuuALisBiK3v+EEVv2vNNi/0zAj
-	 AVIxItuzcp3VtkMIAHSr85NnYM8GziXcWC7ufnmCY9FSPwQ49xJIcoU2OnQL9ajNkdpu2
-	 TiS3+0qL8P2/V1oXJ9nnS2w0p7TwkgrPmBGXm5JoCLsZ/UgSC4tJw/Kea/8ETpG0Z3QiQ
-	 QWb1ES7CM+2S1fQCtcDwu1P2e4DDR2spespSAseWGnFHtDFTVlrPW/qZumCDfgoi2Kw==
+	t=1797438181;
+	b=QVM4t8uSRolntDrHcJ9U3izBP8Cs6xJycVWocIqDXV0HCjvFtamjBv+uKb4j45hx4e5I
+	 qYyMZ0qHDh6Hqu/U4g5inuWdlT47SJYT7HZWkhSBvoVWcaCA0ag0ta3ex62Syi3QL+LfQ
+	 NxDwpFi74Vkq8BCmA1Z1eDcdVBZXM98EX27vsGGw/8icEGbS1p/d0BvJoIS4TWpi/dfmt
+	 IMev19VRrTZhF6j8+iO2wKjs8zKHC/CtZHriT2VD2iA30eStfcgbaba7VFraXg/no6+5Y
+	 8fTEWGeKAYZgN/Mt1LZplc3SkIqpGZeLeOnZIaNSxPmgGJrEybROCyNnC4yJ/ca69qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c0ffCz9QF8XPEyuG3dGxqaJDw8RDWGlEkjISqN/02MU=;
-	b=jtvLSwejLOaFjBzAumNk2dBJwLCofKCA6xK8Pv96Lj8iWpptA8BnrEeZKs338luRspnN
-	 uBWYyjj2p3RJ9uPKwVS/rCUIK0UvZ5C9H1epje+l/O5uZlOoOhWhMDkV4qJrqUU8vBa4j
-	 uW+i4MLYqjcpnAdWjM9Yu2WJPQI+sM6VBn+mPG6+6MsJMLg5OtHPmgb6tiQNNyNAKwgEx
-	 bIWgoroUNMiEY2BOeVulX6qvmNXswGoFgdNOyeUwCGMlAtEG44iPX3WSHZmYNqgQRpQhX
-	 9WNs6LdtbF4nMR1z2A/9hr0Imavs2N1R77G5eP6UdK+NW3dDx1+bnBe5Jbt6xvGUSzA==
+	bh=JzKm7sfWis7vyHThhCAiZ/c7S12L7OCXLsXh7XEJwwk=;
+	b=ThgmqBuVt4ud9693qA5UYRJFUKqAxtiR+w/K9MEowSOnxZR05u6gyPutXCTgBenPM7YH
+	 e8np8rKrjEqZHtXZo9Iil1I9NfNwIZ6iQ9HSM9eeouuvOf+l8pai2YNcpollkBUqpg8y6
+	 09t3V1cSsQDll0afoEPEnAWR1Rc1paedqnmeR6rYaBe6gd0WFm84XGymR8768NobT6D0E
+	 CZHXvEtOxFy8EumU11o4COyWM90AtDv9v9WEj0W2SxFNh984P/sZQchLuCNWCU1O/s4+C
+	 22983ur3Yikz9p4RgpGWDyDq2VLw80bDflxhCWiOVLoi5+vaz82uIi+qRq8BoQSxpxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNje1Le1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2U5DlsO1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E51606A320;
-	Wed, 16 Dec 2026 16:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ED9606A320;
+	Wed, 16 Dec 2026 16:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNje1Le1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E122F1F01562;
-	Wed, 16 Dec 2026 16:22:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2U5DlsO1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA871F00936;
+	Wed, 16 Dec 2026 16:23:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438178;
-	bh=c0ffCz9QF8XPEyuG3dGxqaJDw8RDWGlEkjISqN/02MU=;
+	s=korg; t=1797438181;
+	bh=JzKm7sfWis7vyHThhCAiZ/c7S12L7OCXLsXh7XEJwwk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PNje1Le1j6rtI5fssdVw5BhvY7TAeWxTojdmah6zi0lK0VpLKQDcmHpYwk6kUyqGM
-	 ic5XxSmtTuzo9q9Cl3qEq9ss+s/VVuJhYIBSmxyhsv8FUrCobn9D3zeTdbIHR2S+wz
-	 HRm0AmiaAvneg63dHREijgwEpBoAdehVBDmar4v4=
+	b=2U5DlsO1bFq/KSYiQH+962V0OPqC+BJQaRMiRL864RngOs1IDF7FRWcm/hPCTMeXn
+	 sQw2LMEJradmJL3VB2OA85eSVyz82cPuGEiSWOkeQQ/ZuY9ZNLitcFbqLHk11csCcU
+	 3CUEabBanSm4BN2AIh+JWUSqMc6llqT8jOUG/FvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>,
-	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 250/986] accel/qaic: Harden checks in BO execute and wait IOCTLs
-Date: Wed, 16 Dec 2026 15:41:49 +0100
-Message-ID: <20261216145335.398822895@linuxfoundation.org>
+Subject: [PATCH 6.18 251/986] bpf, lsm: Mark backing_file_alloc/free LSM hooks as untrusted
+Date: Wed, 16 Dec 2026 15:41:50 +0100
+Message-ID: <20261216145335.420765972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,63 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
+From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
 
-[ Upstream commit d48ea86919434695da12d280dccab72b094397e1 ]
+[ Upstream commit ab86b62012b9e046b9b7d7f4b637e31eab273549 ]
 
-send_bo_list_to_device() does not validate if the BOs the user passes
-through DRM_QAIC_EXECUTE_BO and DRM_QAIC_PARTIAL_EXECUTE_BO IOCTLs are
-attached to the DBC provided. This allows the user to slice and attach
-BOs to one DBC, and execute them over another DBC.
+The backing_file_alloc and backing_file_free LSM hooks get the backing
+file as "struct file *backing_file", but its f_path is not populated
+while they run:
 
-The same case applies for qaic_wait_bo_ioctl() as well, as it neither
-checks if the BO is sliced, nor if it is attached to the passed DBC.
+ - security_backing_file_alloc() is called from init_backing_file() in
+   alloc_empty_backing_file(), before vfs_open() sets f_path, so
+   backing_file->f_path.dentry is NULL;
+ - security_backing_file_free() can run for a backing file whose open
+   failed and whose f_path was already cleared.
 
-Fixes: ff13be830333 ("accel/qaic: Add datapath")
-Signed-off-by: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
-Reviewed-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-[jhugo: Fix minor typos in commit text]
-Signed-off-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261106194434.4062205-1-youssef.abdulrahman@oss.qualcomm.com
+Neither hook is listed in untrusted_lsm_hooks, so bpf_lsm_is_trusted()
+lets BPF LSM programs use the argument as a trusted pointer.  A program
+attached to lsm/backing_file_alloc can pass &backing_file->f_path to the
+trusted-args kfunc bpf_path_d_path(), and d_path() dereferences the NULL
+dentry on the first open of a file on overlayfs.
+
+Add both hooks to untrusted_lsm_hooks, next to file_alloc_security and
+file_free_security, which are listed there for the same reason.  The
+program above is then rejected at load time with "R1 must be referenced
+or trusted".
+
+Fixes: 6af36aeb147a ("lsm: add backing_file LSM hooks")
+Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261111203614.1221188-1-snizovtsev@cloudlinux.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/accel/qaic/qaic_data.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ kernel/bpf/bpf_lsm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index ebb2bab7a4c2b..de8cb4bc158a8 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -1227,6 +1227,11 @@ static int send_bo_list_to_device(struct qaic_device *qdev, struct drm_file *fil
- 			goto unlock_bo;
- 		}
- 
-+		if (bo->dbc->id != dbc->id) {
-+			ret = -EINVAL;
-+			goto unlock_bo;
-+		}
-+
- 		if (is_partial && pexec[i].resize > bo->base.size) {
- 			ret = -EINVAL;
- 			goto unlock_bo;
-@@ -1741,6 +1746,17 @@ int qaic_wait_bo_ioctl(struct drm_device *dev, void *data, struct drm_file *file
- 	}
- 
- 	bo = to_qaic_bo(obj);
-+
-+	if (!bo->sliced) {
-+		ret = -EINVAL;
-+		goto put_obj;
-+	}
-+
-+	if (bo->dbc->id != dbc->id) {
-+		ret = -EINVAL;
-+		goto put_obj;
-+	}
-+
- 	timeout = args->timeout ? args->timeout : wait_exec_default_timeout_ms;
- 	timeout = msecs_to_jiffies(timeout);
- 	ret = wait_for_completion_interruptible_timeout(&bo->xfer_done, timeout);
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index 116c91680cc7a..86ec307a03681 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -387,6 +387,8 @@ BTF_ID(func, bpf_lsm_bpf_map_free)
+ BTF_ID(func, bpf_lsm_bpf_prog_free)
+ BTF_ID(func, bpf_lsm_file_alloc_security)
+ BTF_ID(func, bpf_lsm_file_free_security)
++BTF_ID(func, bpf_lsm_backing_file_alloc)
++BTF_ID(func, bpf_lsm_backing_file_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
 -- 
 2.53.0
 
