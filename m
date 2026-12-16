@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445629;
-	b=HHxuCI7zR1l6AQrhdDHEnXwHIb6RVQK57up5dfMp4ZCJaWHcmbabJnnlzWq4XIeB9ukM
-	 ZeALp8hfH0vZIcl+bRIHFK3gQoQSxFzz5Dwho26PqhGyP8pYKPin4VmCvQQ6WeY/qnnpH
-	 cuuClRe/Fjq/GJSXU9u/iIk8kXljEDJt779pVicCxWTRW0aFuNvnPX2hx260VwDAKTZVE
-	 gXTpIpMwJ/EM1Cb2xidkBYyxODvNiegduX73iZt+Z77q7qiAF7WUEoUlw7IyeHTai4LNP
-	 E/yT+hppicyK1ty+/nkzYQ9+kgH1Go/NjlLHoFe4DUxaW5Qebso9RGutU82HKJL5ozw==
+	t=1797445632;
+	b=bwF31pTHi/+r3HXxAO3BWXodp5dkDWZaG3DtYOQ3oVmshVnFGDXWZOdUF9RF8gefW0NV
+	 lI4LzbV1oMhFFxvlAPojB6j9jdNGEPA40WIHKyJ5OyKhn6L7Jicr+hUJwNJGdj8FmIiYh
+	 QJdIERfRENhRIKnbKZgoJMvYVsNiGg2cXk47puM69cxAqYB4sU08TQm3DeUf/pLSjoSJ7
+	 am7ai3PhQy3hDAXxHTq9VwTMjk5Y/PNzajo4b9eKjnyj7klvjO5Xc0bRCqnvmX3RoyAn0
+	 7jaFB/egTXat3gusfC6f5RI4A+EtwVTOgE0B5gZ8V2kpCEk9ecF0P//eL5diknzBbDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1yuSsoliGtIL3IzhTo7n25i4ShrX/i+EiA/WsbA13t0=;
-	b=jrzKRwKHdg8HiXBNXQ9ou0Po2Npd3/L50yKYpOWnHmnRwimL6xcZc7Q9EYYN8XuSU189
-	 +LnfNs8l/JbtJq9azFhZ9kAbHqL6fpnQG5F4ds3DpU94vNEnfwohu2tVdgfa2xX1wBG20
-	 hyOznoWJPFgXp/2aHmyi5E3RznfmBzyfbCwvPx9vEbr51i266rN0bdxDFgmMWf9BdqGYz
-	 SSYegmlpcvPJT5ZP0SoK50v+LhyqlCHjVpiq5k6T+a8ZoHl485nGyJRVRmNgxN6FceUYI
-	 6iQofUspVUp1ERaNyGYJBEtxWlLkbwnG7LNrAWamgatPAbfZAKGmYbnNbnIggDiFCmQ==
+	bh=/nVk9Be1lWmAYKpg1OJemRNuSw4TSLQFtvGA05DWcIg=;
+	b=Ox6Y3fgyxNBoudJMleO4kxKwdEn3DtEl1anfHLDDNW4ZjRvmSid2s1eehdluqV9qY0e8
+	 FRuI4Lt/rUN8NBR2jxSfxYJdaSauIVNtH/gfB0Wc+7vjU2reOvXO0StSA2H/hteNFoauY
+	 H8A16h9fFj9ik/phR/Bumt3YJUkTjnuXJ2ErfwlQewIPHTA+jdSF15PLAK40MTFyWpPKH
+	 +/p3dFKsQM5CBRQkVEXnRo7LzZRVxxF7eFk6imprF+3vl7ybhd+BSawSqQAA6iI57AgXo
+	 yD4AYroA7fCr5/bLoMpe4X+TjBEGcMh3yBNwuvuI+eJANjQ/AzVVnHTeJm5CHUTrpLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NU9fLzrN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPothHA0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F2A606A31D;
-	Wed, 16 Dec 2026 18:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18684606A31D;
+	Wed, 16 Dec 2026 18:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NU9fLzrN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D871F00936;
-	Wed, 16 Dec 2026 18:27:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kPothHA0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F6C91F00936;
+	Wed, 16 Dec 2026 18:27:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445629;
-	bh=1yuSsoliGtIL3IzhTo7n25i4ShrX/i+EiA/WsbA13t0=;
+	s=korg; t=1797445631;
+	bh=/nVk9Be1lWmAYKpg1OJemRNuSw4TSLQFtvGA05DWcIg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NU9fLzrNls8RrkdwXhNrfzDa3lPA2T4AAu38/AQ9UhPJB5DAEsIar+8bA+aIDqLLc
-	 MWFBvhv9mnNWNggrBNcXZnA9e170Fd3wsxe3O2zc8+LLZS/RgUTLbG5LNI8q+AGLHd
-	 8aa8yY4ixzgCNB+qZf+u5J9dr5qnEtJPvVA6CuxQ=
+	b=kPothHA0j5bWttqCFYVZoJPeqMchfHCsgSHrz2bls4yylWMnX66KdooblperuuRyK
+	 dg+ZkPV21/BB0jW1fwKa9pUad5MowUYqXUK3bod1zEG/HHbv799+YIaBMXyRCR3tIe
+	 +MwQFJwcWOQrcHSYabRK7W+mzt8e65qEvzCd48/8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	co+1bf8a8f813116ec5@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.1 527/540] wifi: mac80211: handle failure to re-add interface on address change
-Date: Wed, 16 Dec 2026 15:53:04 +0100
-Message-ID: <20261216145300.736914300@linuxfoundation.org>
+Subject: [PATCH 6.1 528/540] wifi: nl80211: reject ADD_LINK for an already valid link ID
+Date: Wed, 16 Dec 2026 15:53:05 +0100
+Message-ID: <20261216145300.763115930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,117 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Xiang Mei <xmei5@asu.edu>
 
-commit ce5d626e5dbd7bce8cf817d68c2213fee894bf71 upstream.
+commit c534437362a4e744ab1e79d91c024996ecfec381 upstream.
 
-Changing the MAC address of a running station interface makes mac80211
-remove the interface from the driver and add it back with the new
-address.  The code assumes that adding it back cannot fail and only warns
-if it does, which is not true: drivers may legitimately refuse to add the
-interface, for example a USB driver that has concluded its device has
-disappeared.  rt2x00 returns -ENODEV from ->add_interface() once it has
-seen too many consecutive -EPROTO errors and marked the device as gone,
-which produces
+nl80211_add_link() does not check whether the link ID is already in
+wdev->valid_links.  Re-adding a live link overwrites its address behind
+mac80211's back, leaving two links with the same address.  An AP_VLAN
+on that AP then fails to set up its links, and
+ieee80211_update_apvlan_links() dereferences the missing VLAN link:
 
-  WARNING: net/mac80211/iface.c:306 at ieee80211_change_mac
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:ieee80211_link_vlan_copy_chanctx (net/mac80211/chan.c:2530)
+  Call Trace:
+   ieee80211_vif_update_links (net/mac80211/link.c:54 ...)
+   ieee80211_vif_set_links (net/mac80211/link.c:473)
+   nl80211_add_link (net/wireless/nl80211.c:19681)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+   genl_rcv_msg (net/netlink/genetlink.c:1194 net/netlink/genetlink.c:1209)
+   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
+   genl_rcv (net/netlink/genetlink.c:1218)
+   netlink_unicast (net/netlink/af_netlink.c:1362)
+   netlink_sendmsg (net/netlink/af_netlink.c:1921)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception
 
-and, worse, the address change still returns success to userspace even
-though the interface is now running but no longer present in the driver.
-Any further address change then attempts to remove the interface from the
-driver again and trips the check_sdata_in_driver() warning.
+Reject adding a link that already exists.
 
-Handle the error properly: keep the remove/add sequence, but propagate
-the driver's error to userspace instead of warning about it, restore the
-previous address so that the failed change is not visible to userspace,
-and reject further address changes on an interface that the driver no
-longer knows about.
-
-Fixes: 3c06e91b40db6 ("wifi: mac80211: Support POWERED_ADDR_CHANGE feature")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Link: https://patch.msgid.link/20261121170346.12440-1-25031212351@stu.xidian.edu.cn
+Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
+Reported-by: co+1bf8a8f813116ec5@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Link: https://patch.msgid.link/20261124020559.1701707-1-xmei5@asu.edu
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac80211/iface.c |   40 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 36 insertions(+), 4 deletions(-)
+ net/wireless/nl80211.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -266,6 +266,7 @@ static int _ieee80211_change_mac(struct
- 	struct sockaddr *sa = addr;
- 	bool check_dup = true;
- 	bool live = false;
-+	u8 old_addr[ETH_ALEN];
- 	int ret;
- 
- 	if (ieee80211_sdata_running(sdata)) {
-@@ -273,6 +274,15 @@ static int _ieee80211_change_mac(struct
- 		if (ret)
- 			return ret;
- 
-+		/*
-+		 * The driver may have refused to add the interface back
-+		 * after a previous address change, e.g. because the device
-+		 * disappeared. In that case the interface is not in the
-+		 * driver, so don't try to remove/add it again.
-+		 */
-+		if (!(sdata->flags & IEEE80211_SDATA_IN_DRIVER))
-+			return -ENODEV;
-+
- 		live = true;
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -16098,6 +16098,9 @@ static int nl80211_add_link(struct sk_bu
+ 		return -EINVAL;
  	}
  
-@@ -284,8 +294,10 @@ static int _ieee80211_change_mac(struct
- 	if (ret)
- 		return ret;
- 
--	if (live)
-+	if (live) {
-+		ether_addr_copy(old_addr, sdata->dev->dev_addr);
- 		drv_remove_interface(local, sdata);
-+	}
- 	ret = eth_mac_addr(sdata->dev, sa);
- 
- 	if (ret == 0) {
-@@ -294,10 +306,30 @@ static int _ieee80211_change_mac(struct
- 	}
- 
- 	/* Regardless of eth_mac_addr() return we still want to add the
--	 * interface back. This should not fail...
-+	 * interface back, but the driver may refuse, e.g. if the device
-+	 * disappeared in the meantime.
- 	 */
--	if (live)
--		WARN_ON(drv_add_interface(local, sdata));
-+	if (live) {
-+		int err = drv_add_interface(local, sdata);
++	if (wdev->valid_links & BIT(link_id))
++		return -EALREADY;
 +
-+		if (err && !ret) {
-+			struct sockaddr old_sa = {
-+				.sa_family = sdata->dev->type,
-+			};
-+
-+			/*
-+			 * Undo the address update, the change didn't happen.
-+			 * This also makes sure that a retry with the same
-+			 * address reaches us again instead of being filtered
-+			 * out by netif_set_mac_address().
-+			 */
-+			ether_addr_copy(old_sa.sa_data, old_addr);
-+			eth_mac_addr(sdata->dev, &old_sa);
-+			memcpy(sdata->vif.addr, old_addr, ETH_ALEN);
-+			ether_addr_copy(sdata->vif.bss_conf.addr, old_addr);
-+			ret = err;
-+		}
-+	}
- 
- 	return ret;
- }
+ 	if (!info->attrs[NL80211_ATTR_MAC] ||
+ 	    !is_valid_ether_addr(nla_data(info->attrs[NL80211_ATTR_MAC])))
+ 		return -EINVAL;
 
 
