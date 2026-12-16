@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442771;
-	b=B4Nj93ldnaZjWWH0H5pk8gaw/fsykDlxqaMkj6dvFNGIYcZ/DE6DwLiboD7Z+fUQa9Zj
-	 PiE7wWeRReX+woV6q3BWlw842/v1no1k0fK+huwmFMjtT9DnpKUgfhqr2bAkTEIBpIBUl
-	 jSQMd6Po1CufcRdAhl52+CX+PQRuWbzrLy/z2PoJF1JuAurviASg7RDphSoUwjZwmSCw/
-	 wmK9RuHnJQd9SLvlJXl5lCdUy6pAu2p8mJyT6TpelmJmzMWNIt2Ti71+dBZrMi2w5X8bM
-	 Mb2h2VT7lR8K47zSJ3Tty3sMDsSxxoMoUOYL7ndgES0dXyGUTjSPcJTb80DAL2LkW1g==
+	t=1797442774;
+	b=vC/0TguX3CC4WXLy2mnzyjcIC+anTrI20rpGOnKUxWgxM8fc/DOP8wVk93ndPllyMhGT
+	 9/xn4p6Y+HU7p3FO/nZAGUbj5LlysIYgVDG1WNQ1Rjs5PT0am4vtTN2IMgOv/zj8I9GdA
+	 tWv+6B4v1/pmMtOsUUHbX+rcQp6fTD5uBVStsYK/hi6aOi3qzqwoJU2b9eUKKM7yss3fh
+	 FsT1KSsdqc/GMScj8xaLpFAKVDFqdvOuk/QX0gpOpkXn2pIGUUofgy1UzCCYhJ9epDEf5
+	 P/bryBvQyePKDKqBoGnz9ZHn7f0MYzwys49T808VHrnpMWzM4bhOCrawBtXrvKcaM7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Oh5ULlduDbMHsx3XcLcXge1QSUHw/rMpb5FKhvrVhBk=;
-	b=AzmlGFdvWchBQOF6d88bm5X7nlca6UCXAiX6V77GQv8ypGz0FEklH7a29fRFCDYWLrn5
-	 2oSkH+fSMgBVTbDn2e9JOy86gHFnkVAhO+CftTla5HNwfIKZbfx+uhJx9Z+I28W8a6zWv
-	 MKlFUkkOs8aWXCl5fA9z65NuNiSL7L3nyo8IOYtcFFmyYg3alMlCPSZqAgZ7gdemeYVXO
-	 qNxWcnbSKqwtkuMrTa5r564wP8O7WTr1m8BvZii4E+GLDQGG56W34FC0LM63FIYu4ffSl
-	 I6ZvkSfXIQ6jDnWZN6IsNS4ZCC9sDX5gfzsav7OPDRQEtUs5RCcRGR8m4LfGTtQYBkw==
+	bh=d2tZwNqoVF6haZ5BrIQZvCbwU3cJGbRjLLS2wKYpR84=;
+	b=H3d9f3P3o3xUF0vo2ajOhq4wFI7U1GwO5ECkWjUV4XtKyyzC2RtDKAnOB2J1DTguX8vu
+	 /uV4WrnUWASQUqvpExTysmk8+uVe//N2fUNOqhibeuJbX7KgZgQpJkveti1dmUjUt8p22
+	 e8Fene6SgF6gqkr0Wj8KA7jY3eEvVsOWhldw/DuLUuVNCWS4rKa8FPQafkar1aEgtzOew
+	 rFibi5DWv9qO8mzkd92sKKNmVSrPFLitleIDeH42vBANxAjz5bJbmpNTS4u1WOOHdwN+O
+	 vy4qrDMoxDhuE6OVDgHd9Q47u+idr7YUUMJMxq5NlQNEfZDr7oUuh2G8Dg2v9ucTddQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XBWPqEHA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zh4RxKJX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662D9606A320;
-	Wed, 16 Dec 2026 17:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32316606A31D;
+	Wed, 16 Dec 2026 17:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XBWPqEHA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7EE61F01562;
-	Wed, 16 Dec 2026 17:39:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zh4RxKJX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8292B1F01562;
+	Wed, 16 Dec 2026 17:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442771;
-	bh=Oh5ULlduDbMHsx3XcLcXge1QSUHw/rMpb5FKhvrVhBk=;
+	s=korg; t=1797442774;
+	bh=d2tZwNqoVF6haZ5BrIQZvCbwU3cJGbRjLLS2wKYpR84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XBWPqEHAR8GK8KKVWdvvnO6lK//e2DrwgT2Lwk7JuOulsG8eXZfzMvQ0RCHjsSAiT
-	 gvO/zv/uZHlRy7w8a2ysl6TFmTMW2PIW0bcEGteMxzCKXk+iD8JHQPOoBmxLfIPZDH
-	 rjQ2lxItVsXFVIfQzTvk/B5XtbOFGV40+Z3pouq4=
+	b=Zh4RxKJXJbnI1HrlDpa19ktDddfXiCqfNJGIKwwfpdkEBRkfAyANbLsOiWBYKDl1E
+	 4uVriy5C8iz5823KpF+5J18vFNW0JtJpZNIbQVlrs6qusq8T3V00LzYMRGItBcRz/i
+	 TeucnO0quDVCsNdlivHfwJMo4mXNYoMVvWMoqbiQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Serhat Kumral <serhatkumral1@gmail.com>,
-	Chenguang Zhao <zhaochenguang@kylinos.cn>,
-	Leon Romanovsky <leon@kernel.org>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 154/631] RDMA/mthca: Fix off-by-one in mthca_map_user_db()
-Date: Wed, 16 Dec 2026 15:45:30 +0100
-Message-ID: <20261216145258.234053103@linuxfoundation.org>
+Subject: [PATCH 6.6 119/631] i2c: sh_mobile: Disable runtime PM on probe failure
+Date: Wed, 16 Dec 2026 15:44:55 +0100
+Message-ID: <20261216145257.234532259@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,38 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Serhat Kumral <serhatkumral1@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit 0246639e79a4132b68cb41ba28e41333d7c742d0 ]
+[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
 
-db_tab->page[] has uarc_size / MTHCA_ICM_PAGE_SIZE elements, so valid
-doorbell indices are in the range [0, uarc_size / 8 - 1]. Allowing
-index == uarc_size / 8 results in an out-of-bounds access at
-db_tab->page[npages]. Use '>=' instead of '>' in the bounds check.
+sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+setup and before i2c_add_numbered_adapter(). Both can fail, for example
+the setup returns -EINVAL when the timing can't be met. These error paths
+return without pm_runtime_disable(). This leaves runtime PM enabled
+after the failed probe. If the device is probed again,
+pm_runtime_enable() warns that it is unbalanced.
 
-Fixes: 56483ec1b702 ("[PATCH] IB uverbs: add mthca user doorbell record support")
-Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
-Link: https://patch.msgid.link/20261023192348.11070-1-serhatkumral1@gmail.com
-Reviewed-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Call pm_runtime_disable() on both error paths, as remove() does.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/mthca/mthca_memfree.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/mthca/mthca_memfree.c b/drivers/infiniband/hw/mthca/mthca_memfree.c
-index f2734a5c5f26f..7ce36ed1c5fef 100644
---- a/drivers/infiniband/hw/mthca/mthca_memfree.c
-+++ b/drivers/infiniband/hw/mthca/mthca_memfree.c
-@@ -453,7 +453,7 @@ int mthca_map_user_db(struct mthca_dev *dev, struct mthca_uar *uar,
- 	if (!mthca_is_memfree(dev))
- 		return 0;
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 5adbe62cf6212..855e517b1a6d1 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -916,8 +916,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	}
  
--	if (index < 0 || index > dev->uar_table.uarc_size / 8)
-+	if (index < 0 || index >= dev->uar_table.uarc_size / 8)
- 		return -EINVAL;
+ 	pm_runtime_put_sync(&dev->dev);
+-	if (ret)
++	if (ret) {
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
++	}
  
- 	mutex_lock(&db_tab->mutex);
+ 	/* Init DMA */
+ 	sg_init_table(&pd->sg, 1);
+@@ -944,6 +946,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
+ 	}
+ 
 -- 
 2.53.0
 
