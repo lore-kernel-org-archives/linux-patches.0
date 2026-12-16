@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439314;
-	b=pIVUXCdOxcHCbCm5PdOaAkxvRjOaWXo0ZqSG+nNJBDVdYOh//oeSEp3xz79IGWDh83rI
-	 ADXK4u7MYhqNVnlHIcRp8OXe483n3sbTD6dU9yo5pyrUJrWIrS1ECvDEBQZ878dthCqRp
-	 rjKVLS27Tg02V/RroM53sIUaZn8d96WTU6DXDlrpmbMKjTPQLjqg2rZHMUzTfazewxny+
-	 yQNCOjKZ8rcwLvIDmkcWiD7qeNk3/mlBHd72vMVnmeA5vy7T4RYnsWgbX8tk09/2FxwqM
-	 6PcQzfPI9DZ1+NXvDMy7GePwIPc/Xjbk80Re67PqLbfgJ+kM870bNKGBlZxGZRF2qGw==
+	t=1797439317;
+	b=p9L7AxnHj7fNGFyYBnx/kpwMqahOWNeSXEIrgzjlC/dVxDMkMHvQtz7D3RKK8bg2Qh37
+	 BtL0OctRrLPjNc3f1MrIfDT34fpl+s+wp57c4QP/pBpMC5nQG7GtW605qmfoTSI25e/oH
+	 Qe2TENe+G73tvixTLSq84fjwsQApnGEaz4MFwHSNhlkVkdeGNAfIqlyvOmo65BElsf2kg
+	 wGlsCwZHFbcrlnb8hzpxQgru1Cmxx92eI3i5ymq4B6qvClbkxbTNbdeNwfd272oP0a/mb
+	 lF6lWXCQFFgQ/AMsfaewTCNgZdlpFuWa4/02FH2n9L7g/Q2RvDzDoC4+55SIlD8bQRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+zt+S2/pWEYKqpHsofEJYb1tU4Om73LCukhekhbEUqA=;
-	b=FZGzQBaGD5OshNJFng+awymG5FsgvpAWEZRVpH043l23ylCHlmnBvmd72qmaEH577jml
-	 h1/CwqZz7TNU3oAhUakSBVpg3eGBCKtAVbKlQe4YiFeOCzeNupKxr/c/XEyHc/q/FIYCJ
-	 aMZq5bCTmRdIkaNmOLWUTlRn0FBjzGWhjHCps6cwK10UNbIB9PvNGajzBnDNTiXcTvUCT
-	 UNM2xw44rNQ8ohBJpJo0+enqP6o0NfSlDXvipiidv58KaePwRlN1wWl6Q8q4VfkvlvaZY
-	 URBqHHIWE1PkhTZNIzsO0hZjKJdD9HzxKDAtwBnilFqmL1i6tvgtZKewg4ZBJM7ds4A==
+	bh=e6wnRYm48S6gvM3NDhbCeFxQDuPxgyD1m+ApAZ0pxiQ=;
+	b=c8QMsTW1rdk4fLuefB9X2Z5kaB7blPja4btQQH2U6Bf1kQkE/co1deb0p2b/bHxF8ND0
+	 gCInVdcckCv7TXVV2NTYjfHnQNkG8zrIX7uj9PwAsNcxyJvjmBiCE1hLYOOfT53gge5fK
+	 matDq4NUuHG8MKat2F6Giu9Soz8LlQ7YBZyvi3m/Wvy4luuRhtDUNd3s9Am4yio2alMxM
+	 vZ1dFuP4/yuW/H3ZCIBTIDEVK+EObpmpRLnxbQ0wwVB6aGIbXbWnSOJ4+1aQ8ufekolkz
+	 /zf4ZM3YUFJb02ZpJp/scr1WQcLtV4HWJHRyixfX7I1olaEkWRuKXIVfEoiv+MpH0sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE1Cbh7M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hR/TaW5d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A89606A31D;
-	Wed, 16 Dec 2026 16:41:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1631606A31D;
+	Wed, 16 Dec 2026 16:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE1Cbh7M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A7A1F00936;
-	Wed, 16 Dec 2026 16:41:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hR/TaW5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013DE1F00936;
+	Wed, 16 Dec 2026 16:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439314;
-	bh=+zt+S2/pWEYKqpHsofEJYb1tU4Om73LCukhekhbEUqA=;
+	s=korg; t=1797439317;
+	bh=e6wnRYm48S6gvM3NDhbCeFxQDuPxgyD1m+ApAZ0pxiQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TE1Cbh7MDulDI5N0BC04+LRFUg67MXLcdLLbnWy8QQNYK7ddZPnw3HdNXu9nr4uwp
-	 LGQ2RJOgHZLq2SvNVJVmBJlL7uXSZBn3V6YEGH22jvoP+iMIPeNGaBcYH66Lco4Z7e
-	 HRUUbANiiCYwaR2cPHKsLeoUvLAuJB8b2qnySdbw=
+	b=hR/TaW5d+ZAm6IA0gXrWn/1pnFD4mkvE8vriFQrpQ42gl+dXKtwVX7ASNdH5PdANQ
+	 PeBslm/1CDnmKvJezvTr6YxA+t/YdPHP7m1/bItlJfrIpdxicPkREyAcd5BAedES+P
+	 7fU2ahcPxkpB5mL5LQmTkkYc+PUOq9WW4Je+Ui7A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	co+02480a85e1a0d4f5@bugs.sh,
-	Boyan Liu <yymhvert@gmail.com>
-Subject: [PATCH 6.18 636/986] usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb()
-Date: Wed, 16 Dec 2026 15:48:15 +0100
-Message-ID: <20261216145344.143745199@linuxfoundation.org>
+	Mika Westerberg <mika.westerberg@linux.intel.com>
+Subject: [PATCH 6.18 654/986] thunderbolt: Return -ETIMEDOUT if XDomain peer returns ERROR_NOT_READY
+Date: Wed, 16 Dec 2026 15:48:33 +0100
+Message-ID: <20261216145344.572851988@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,67 +66,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Boyan Liu <yymhvert@gmail.com>
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
 
-commit 3146702513069d070a8374e20ee0da3a256da2d0 upstream.
+commit a026947e08d65375df593de2d02fbfacdf34b173 upstream.
 
-The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and
-ncm->skb_tx_ndp but never clears the pointers. The rest of the
-file treats NULL as "no aggregation in progress", and the other
-release site, package_for_tx(), clears them after freeing.
+The XDomain protocol retries the message when it gets -EAGAIN from the
+handler. However, this also happens if the remote peer replies with
+ERROR_NOT_READY as tb_xdp_handle_error() also returns -EAGAIN. This can
+lead to infinite retry loop. Fix this by returning -ETIMEDOUT in that
+case.
 
-When the NTH skb allocation succeeds but the NDP skb allocation
-fails -- both GFP_ATOMIC, so this happens under memory pressure
--- the err: path frees both skbs and leaves stale pointers.
-The next transmit passes the guard on the freed skb_tx_data,
-reads ->len from the freed skb, and package_for_tx() may then
-write the NTB header through the freed skb's ->data:
-
-    BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
-    Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623
-    Call Trace:
-     ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
-     eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543)
-     __dev_queue_xmit (net/core/dev.c:4884)
-    Freed by task 4999:
-     napi_skb_cache_put (net/core/skbuff.c:1471)	/* deferred dev_kfree_skb_any() from err: */
-     net_tx_action (net/core/dev.c:5854)
-    The buggy address belongs to the object at ffff8881085828c0
-     which belongs to the cache skbuff_head_cache of size 240
-
-Clear both pointers after freeing so the next transmit
-re-enters the allocation branch on a clean state instead of
-dereferencing freed skbs.
-
-Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
-Cc: stable@kernel.org
-Reported-by: co+02480a85e1a0d4f5@bugs.sh
-Signed-off-by: Boyan Liu <yymhvert@gmail.com>
-Link: https://patch.msgid.link/20261015024508.3179-1-yymhvert@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Fixes: 8e1de7042596 ("thunderbolt: Add support for XDomain lane bonding")
+Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_ncm.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/thunderbolt/xdomain.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1132,10 +1132,14 @@ err:
+--- a/drivers/thunderbolt/xdomain.c
++++ b/drivers/thunderbolt/xdomain.c
+@@ -1244,7 +1244,7 @@ static int tb_xdomain_get_uuid(struct tb
+ 			return -EAGAIN;
+ 		}
+ 		dev_dbg(&xd->dev, "failed to read remote UUID\n");
+-		return ret;
++		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+ 	}
  
- 	if (skb)
- 		dev_kfree_skb_any(skb);
--	if (ncm->skb_tx_data)
-+	if (ncm->skb_tx_data) {
- 		dev_kfree_skb_any(ncm->skb_tx_data);
--	if (ncm->skb_tx_ndp)
-+		ncm->skb_tx_data = NULL;
-+	}
-+	if (ncm->skb_tx_ndp) {
- 		dev_kfree_skb_any(ncm->skb_tx_ndp);
-+		ncm->skb_tx_ndp = NULL;
-+	}
+ 	dev_dbg(&xd->dev, "got remote UUID %pUb\n", &uuid);
+@@ -1299,7 +1299,7 @@ static int tb_xdomain_get_link_status(st
+ 			return -EAGAIN;
+ 		}
+ 		dev_dbg(&xd->dev, "failed to receive remote link status\n");
+-		return ret;
++		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+ 	}
  
- 	return NULL;
- }
+ 	dev_dbg(&xd->dev, "remote link supports width %#x speed %#x\n", slw, sls);
+@@ -1346,7 +1346,7 @@ static int tb_xdomain_link_state_change(
+ 			return -EAGAIN;
+ 		}
+ 		dev_err(&xd->dev, "failed request link state change, aborting\n");
+-		return ret;
++		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+ 	}
+ 
+ 	dev_dbg(&xd->dev, "received link state change response\n");
+@@ -1438,7 +1438,7 @@ static int tb_xdomain_get_properties(str
+ 		dev_err(&xd->dev, "failed read XDomain properties from %pUb\n",
+ 			xd->remote_uuid);
+ 
+-		return ret;
++		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+ 	}
+ 
+ 	mutex_lock(&xd->lock);
 
 
