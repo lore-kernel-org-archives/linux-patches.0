@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445333;
-	b=WAMIql5w+JFHukg+GLSnyi+1bJ0t1E4aRdqRhCfDXv8OatK8b10KV6STH44qnQ1S2sFs
-	 Llot+kE8jl36WEnHqhmz5qBDRNgZ/4+WRaVglf8Gibj6EQsll6vUPnac0VR/bTxHCvZtN
-	 uKIryjyn73xQs5am9uC3zUrys23NN7z8ZEoLDErs/U9OTl6+wRG53/wqGrxHf2HZbiukZ
-	 x07TygFbUK87OQMiUXSQ2q1kByuIDNJ+wtmhN8gDgIn7PvVWGziMY6iS0JeQPAcAS0Sy/
-	 mt752cnvNnRDyP8IdFhv62b/+LplFEbSgEpw/BCB8PHEGEK7tF8aT4FxT4oPZJQmepw==
+	t=1797445335;
+	b=xVfasRgmFciAqWLjKn4n6jnBADp4yduWL4BlRU62BqqelFjthOrKbzYhbIuAr5iQev/2
+	 diNh9cLn5D1590XYhatHkdyYfmBZUAdx/kwcCKYaOXtHpcDURmHFc8FUHVHFNlowsneG6
+	 FJm8IEYiBwyF0CjPHbtSbI51y2MzBvD/eHDw0LcFTsT+iFUJNO+hAf+iu11ndYihHRpKx
+	 auLr+7WUaW3JUE7E+dFzjySzDrzC0OaRwL6AjuK38QMfKRDgKWbG2CGfNi3OxYdQWccu7
+	 7cvYVfuScbVAMKestig+1/2Q9n3UfFbTcCuGnHI5rpGtwF1rE1pralWyzW4nDApuESg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A3WgAuqXNnhcMC1mrsy8heUqvqpX1EvDE8Rwcxa9hK8=;
-	b=zlKYSwXCkxAXtKcCK6CIU0yWtzUGyxsplI3LzYioqQfiB4WhZa234iHcMeQ5k5tqE0TB
-	 i62blduhzLGfPJWzz8oNeQhcIf+YkqlX6aKh8MQ8vLb179BXPF/aK29IVOG3WgtHSqBN5
-	 WvxvG0RF21HyKUa9Z5IxcpOGvrtm2ofeJyIrG1QjJC8G4YMRn9igSu6jAjUju6ZfAjNIa
-	 Yqs6Wp3Hu/9nQYsvh6fYJK8fe4GN8mwRvqnEqp/Bl3Yq8vrwY//u48H1L23SI26QYCrH2
-	 rfNo3v1ALwlV5pySl0oq/XhhENiNVLRNvmk8xn9LEvf9ttOmJ3cNAWExg2cmp/gl1Lw==
+	bh=ddUSAyr1fhKxbMmeAZhOu6IlRedgnqt6adyxR/aF4L8=;
+	b=ltUkyJFjgfadFozauRrySmU8hyTYES37Po1JAl7DGRK2iAbZrTPrIebqlzs4VSrWSRyX
+	 lTSmdQC7BMm3rQWooyrFpLRpoYQA6ADOq4HQvrcfYkDPtanOZ0W3k8CCyv1jpryxN+rBT
+	 fQP3GARi+Ks92UeiitKhBzsDbF9R4lY5u3rd086UvZx7VhcABvDU1ALY819j6h8JkmNi1
+	 rfGVsWt0HY0GVy30vVRSCZxLybxJqQ8ZaGXveVrX3y8XvTG5iOavezzKQpuAo+S/U/yH6
+	 0a3Klws04gDRqHzDVXczrN4VsObOSPYrmUmne8WznhWPJNQ5W0/6nic9FBaqKv0ZhBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUDTHXKI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=em85QYkH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06AEA606A31D;
-	Wed, 16 Dec 2026 18:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26AD606A31D;
+	Wed, 16 Dec 2026 18:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUDTHXKI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB7D1F00936;
-	Wed, 16 Dec 2026 18:22:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=em85QYkH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2087A1F00936;
+	Wed, 16 Dec 2026 18:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445332;
-	bh=A3WgAuqXNnhcMC1mrsy8heUqvqpX1EvDE8Rwcxa9hK8=;
+	s=korg; t=1797445335;
+	bh=ddUSAyr1fhKxbMmeAZhOu6IlRedgnqt6adyxR/aF4L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FUDTHXKIju4quLn+WvVtiz4sny+t5lRqDEWae1NJwkjj1yr1FeDQuN4dNdYvsyT39
-	 SULX97S1/pFCo3/2jvrDICyF7rjS3MCCLQuK4kdjllDvzFGJZxh/4Vkr0e7m3PJoQ0
-	 Tjjph8WOfnP79i5eqpgEYXzEBZ5ks2H3tg7R69nk=
+	b=em85QYkHX02HpjJu2QHhunUft/SulDczGocB2SlK8kwCcncEcRdglS8X+dXoRX99Q
+	 NsWeRzD6nI+zPTANX2IaP4U5Sb1oW/VlpBUbWm7CMMF8/KKpIAUPmj2nRsyqMOMWQB
+	 MWRYNUyTyPLUmGQKggMzkuRDTVc+GIbiLZ4SFnQ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Kyle Farrell <kaf@nwlink.com>,
-	Neill Kapron <nkapron@google.com>
-Subject: [PATCH 6.1 406/540] usb: gadget: u_audio: dont exceed maxpacket when adding a residue frame
-Date: Wed, 16 Dec 2026 15:51:03 +0100
-Message-ID: <20261216145257.569489282@linuxfoundation.org>
+	stable@kernel.org,
+	co+02480a85e1a0d4f5@bugs.sh,
+	Boyan Liu <yymhvert@gmail.com>
+Subject: [PATCH 6.1 424/540] usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb()
+Date: Wed, 16 Dec 2026 15:51:21 +0100
+Message-ID: <20261216145258.025663123@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,56 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Farrell <kaf@nwlink.com>
+From: Boyan Liu <yymhvert@gmail.com>
 
-commit d14ac98f16a6bcb9d0b8ec49bfd39e4eef793c7d upstream.
+commit 3146702513069d070a8374e20ee0da3a256da2d0 upstream.
 
-u_audio_iso_complete() clamps the base packet size to ep->maxpacket
-and accumulates fractional-frame residue in p_residue_mil. Once a
-whole frame has accumulated, it is appended to the packet without
-checking whether it fits within ep->maxpacket.
+The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and
+ncm->skb_tx_ndp but never clears the pointers. The rest of the
+file treats NULL as "no aggregation in progress", and the other
+release site, package_for_tx(), clears them after freeing.
 
-Only append the extra frame if it fits. Consume the accumulated
-residue whether or not the frame is sent, preventing it from growing
-when the additional frame cannot fit. When the frame fits, behavior
-is unchanged. Otherwise, the stream cannot sustain the requested
-sample rate.
+When the NTH skb allocation succeeds but the NDP skb allocation
+fails -- both GFP_ATOMIC, so this happens under memory pressure
+-- the err: path frees both skbs and leaves stale pointers.
+The next transmit passes the guard on the freed skb_tx_data,
+reads ->len from the freed skb, and package_for_tx() may then
+write the NTB header through the freed skb's ->data:
 
-For example, with 27 channels of 32-bit samples at 19200 Hz on a
-high-speed link with p_hs_bint=3, the required packet size of 1080
-bytes is capped at 1024. The base packet is 972 bytes, but appending
-a residue frame increases it to 1080 bytes, exceeding the allocated
-request buffer by 56 bytes.
+    BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+    Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623
+    Call Trace:
+     ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+     eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543)
+     __dev_queue_xmit (net/core/dev.c:4884)
+    Freed by task 4999:
+     napi_skb_cache_put (net/core/skbuff.c:1471)	/* deferred dev_kfree_skb_any() from err: */
+     net_tx_action (net/core/dev.c:5854)
+    The buggy address belongs to the object at ffff8881085828c0
+     which belongs to the cache skbuff_head_cache of size 240
 
-Fixes: 9bb87f168931 ("usb: gadget: f_uac2: send reasonably sized packets")
-Cc: stable <stable@kernel.org>
-Link: https://lore.kernel.org/linux-usb/sashiko-outbox-174688@kernel.org/
-Signed-off-by: Kyle Farrell <kaf@nwlink.com>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261026231026.721536-1-kaf@nwlink.com
+Clear both pointers after freeing so the next transmit
+re-enters the allocation branch on a clean state instead of
+dereferencing freed skbs.
+
+Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
+Cc: stable@kernel.org
+Reported-by: co+02480a85e1a0d4f5@bugs.sh
+Signed-off-by: Boyan Liu <yymhvert@gmail.com>
+Link: https://patch.msgid.link/20261015024508.3179-1-yymhvert@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/u_audio.c |    8 ++++++--
+ drivers/usb/gadget/function/f_ncm.c |    8 ++++++--
  1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/u_audio.c
-+++ b/drivers/usb/gadget/function/u_audio.c
-@@ -230,9 +230,13 @@ static void u_audio_iso_complete(struct
- 		do_div(div_result, uac->p_interval);
- 		do_div(div_result, 1000000);
- 		if ((unsigned int) div_result >= uac->p_framesize) {
--			req->length += uac->p_framesize;
-+			/* req->length is bounded by ep->maxpacket above. */
-+			if (uac->p_framesize <= ep->maxpacket - req->length) {
-+				req->length += uac->p_framesize;
-+				pr_debug("increased req length to %d\n", req->length);
-+			}
-+
- 			uac->p_residue_mil -= uac->p_framesize * p_interval_mil;
--			pr_debug("increased req length to %d\n", req->length);
- 		}
- 		pr_debug("remains uac->p_residue_mil %llu\n", uac->p_residue_mil);
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1137,10 +1137,14 @@ err:
  
+ 	if (skb)
+ 		dev_kfree_skb_any(skb);
+-	if (ncm->skb_tx_data)
++	if (ncm->skb_tx_data) {
+ 		dev_kfree_skb_any(ncm->skb_tx_data);
+-	if (ncm->skb_tx_ndp)
++		ncm->skb_tx_data = NULL;
++	}
++	if (ncm->skb_tx_ndp) {
+ 		dev_kfree_skb_any(ncm->skb_tx_ndp);
++		ncm->skb_tx_ndp = NULL;
++	}
+ 
+ 	return NULL;
+ }
 
 
