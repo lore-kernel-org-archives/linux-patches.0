@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440971;
-	b=pHjC+LZP3aM5p0OI9R9NpcjB0bnUY9IcpvV1NFZWXg8l+ByFWni4oHBsb0bAjjZu7ivy
-	 FgLh7I1vmW3nJM+97M/q77uU70pSi1zImBk+CmRhvU9uHqf7a7gOtfO253tjazf/jO5tQ
-	 Er3Vf9zDXNNysgoXr3ydiEznATIM1bHZLzbSiCcatZhdqf1GghxQEcLmDkHOgNrmCPTZW
-	 MMu5cs9F/m4fcCSShTuYIp0t3zs9ioRCalXlKgol3Zk7ztVR7IzL9QpSDVfP9WJd0zHzW
-	 +pVXd0shvukKerq+ev8+XQV+NlK1zaGzGGfqf+gCfX49vd7hOrnkjBzSxpJ7AbFxhcg==
+	t=1797440974;
+	b=bN8XN/h5dvAn7bOp973An2sPk1hVEAcOvK2FI+MyBDcKgTS6Oq+Sd/lhDypE3UaU4sn1
+	 lsxCij4PkuxobJ3vbY+hxoDY3ZmcQtCT0tMb9AbLF/NYxvLY7BzV9lQXXP0/YYL4H2b4S
+	 96iXffqdKiD+1VwS8inV3ODVpYlG9oPzbFt3vmsgjpIgQshCtq6nMXFO92xPyRudCYgb/
+	 ko9t6cm1Jo7G51ocTfGsyZGRc2YfAVfu+x/yvSOQtZoppAV9bf0Nfw/KvanYc5HqI38cW
+	 bzA4GrfkCAOgcYSBtrcs6RYmqLEcl32oV2UGmR9eMtQ8172VxVD0Qugl/jLcFvgW+GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=27pTnX7xFlhMn6e1m9a1IzavKtQOpOUyI3b3s14DP4Y=;
-	b=bfi53SckOKcHncwbCp3RfzFXjp/Q49j/M33wb8BgbbO2QhY5UsVZWZQ3YjjNG+p9a2q0
-	 5FdeVSWEhJ8sg+NX/gv/tvuisT1s1AJejcujAm6TpApkIHswBDmenGM84q2MXd5y14smF
-	 AFssmiaVVIzzlvFhA8FM73w8sI0NFQLGVTctabVMUc0GxQE5IbBd8O2k9YPTQSxaszYkZ
-	 yIsIsTLu5oRNwLOETfkCAZk6dZxdebCnQoCRxg27QSHIkIjmgSO1ZozUxr923H5UbINo0
-	 /LsrvkxOih1mBepmBpdvNFB8Jv1Xg+Pa5bsGz5+Bxo3ZbW1jrAqWWkqkxlTPKjgFhjQ==
+	bh=o4R3lQ8x/Yq82vV3p+TuyQi4ykaSkjjfT1LoAk0zz2w=;
+	b=rFl2SI3U/7P8B/XI2j3dFL+KHcQwGiDxSxF0qBQkZDa8sDT9icZPYioteif873VtFa/h
+	 UhEZOlIyxwKTyLOoN3iwHnxxUO46aBFe62l12Jn/8LKw4j9j0AlufbAl00mFiOI8Ka2d7
+	 TI+dy72eGV9uSc/Xyl1zuR/8BjuZwrvgeMFtjzL7dKN8MaM0uiLlU0C7k604dYdIx+8or
+	 fUOxNvT6WiadNQsuK5rgZUfog2Zkp2mfOG3bF+dERh/OHDyScM7dxumFfJmnftusGftX9
+	 y4LcXHBC/8UPNabsZVNjbCfblc0qPTYc5owgfSegmJNBZnuzX4mS1VIO4PC1TW9oZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQsqhQpp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tB5XbM6m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44600606A31D;
-	Wed, 16 Dec 2026 17:09:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DED606A31D;
+	Wed, 16 Dec 2026 17:09:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQsqhQpp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9680E1F01562;
-	Wed, 16 Dec 2026 17:09:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tB5XbM6m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C671F01562;
+	Wed, 16 Dec 2026 17:09:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440971;
-	bh=27pTnX7xFlhMn6e1m9a1IzavKtQOpOUyI3b3s14DP4Y=;
+	s=korg; t=1797440973;
+	bh=o4R3lQ8x/Yq82vV3p+TuyQi4ykaSkjjfT1LoAk0zz2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fQsqhQppvY9s/IcnrAgq0Fy6JSmINydMEndY5sVB0chqZEXEKKQJ1rFgRHV2TBYxh
-	 isOUXEoJvJCCuMypfHKqREnF74Lrs9Iih7N/xtHb9jgfesUj+9GOTiFyYl+F7Xljbo
-	 nPu3toKMW233NZsnH0ibjX9utFJ5EQCCoEE83tso=
+	b=tB5XbM6mPTQh9oPTkO6rGazZxd+Zre8ZOnzWff76k4zanXlb20BQgAJd5T/QPdovY
+	 USyk7ICD2UsWu+b1zZ75OOD51Mzi5JFUrXMFjL1lWsrpua2TK16ioWG0REXnjWi+TH
+	 WANmbBNLXRVDHfsUknm8a7s0g/XKjkpFYTMjokkc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Julian Anastasov <ja@ssi.bg>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 257/747] ipvs: update flags and seqs in backup server under lock
-Date: Wed, 16 Dec 2026 15:45:27 +0100
-Message-ID: <20261216145312.802816128@linuxfoundation.org>
+Subject: [PATCH 6.12 258/747] ipvs: do not create conns from packets with port 0
+Date: Wed, 16 Dec 2026 15:45:28 +0100
+Message-ID: <20261216145312.829648212@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,66 +70,117 @@ Content-Transfer-Encoding: 8bit
 
 From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
+[ Upstream commit 7439e0fed91f55e4b48b9e725ad60575cb881d09 ]
 
-Sashiko reports that we modify the conn flags and seq values in
-the backup server without holding cp->lock. The same is true for
-other fields such as state, old_state and timeout which are
-modified by protocols under lock.
-
-Extend the locked region in ip_vs_proc_conn() to update the
-fields atomically.
+We should disallow normal connections with cport 0 to be
+created from packets by the scheduler (from clients) or
+by ip_vs_new_conn_out (from real servers) because later
+such traffic can not hit the connection due to the
+NO_CPORT requirement. As result, it can lead to duplicate
+connection for every packet. Do the same for vport 0.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Link: https://sashiko.dev/#/patchset/20261104201530.147292-1-ja%40ssi.bg
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261103140308.591690-3-pablo%40netfilter.org
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925141115.16126-1-axel.mierczuk%401password.com
 Signed-off-by: Julian Anastasov <ja@ssi.bg>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/netfilter/ipvs/ip_vs_core.c       | 3 ++-
+ net/netfilter/ipvs/ip_vs_proto_sctp.c | 7 +++++++
+ net/netfilter/ipvs/ip_vs_proto_tcp.c  | 7 +++++++
+ net/netfilter/ipvs/ip_vs_proto_udp.c  | 6 ++++++
+ 4 files changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
-index 4fa74d4fa0461..3110f3e2e2c08 100644
---- a/net/netfilter/ipvs/ip_vs_sync.c
-+++ b/net/netfilter/ipvs/ip_vs_sync.c
-@@ -868,6 +868,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 			    unsigned long timeout, __u32 fwmark,
- 			    struct ip_vs_sync_conn_options *opt)
- {
-+	struct ip_vs_conn *cp_new = NULL;
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_conn *cp;
+diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
+index cd6a64e13ffb5..fd433689c1fb7 100644
+--- a/net/netfilter/ipvs/ip_vs_core.c
++++ b/net/netfilter/ipvs/ip_vs_core.c
+@@ -1128,6 +1128,7 @@ static inline bool is_new_conn_expected(const struct ip_vs_conn *cp,
+  *    In fwmark-VS actual vaddr and vport are unknown to IPVS
+  * 2) Real Server and Virtual Service were NOT configured without port:
+  *    This is to allow match of different VS to the same RS ip-addr
++ * 3) Client port is not 0
+  */
+ struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
+ 				      struct ip_vs_dest *dest,
+@@ -1151,7 +1152,7 @@ struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
+ 	/* check pre-requisites are satisfied */
+ 	if (svc->fwmark)
+ 		return NULL;
+-	if (!vport || !dport)
++	if (!vport || !dport || !cport)
+ 		return NULL;
  
-@@ -928,9 +929,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
- 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
- 		cp->flags = flags;
--		spin_unlock_bh(&cp->lock);
--		if (!dest)
--			ip_vs_try_bind_dest(cp);
- 	} else {
- 		/*
- 		 * Find the appropriate destination for the connection.
-@@ -957,6 +955,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		}
- 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
- 			kfree(param->pe_data);
-+		cp_new = cp;
-+		spin_lock_bh(&cp->lock);
- 	}
+ 	/* for persistent service first create connection template */
+diff --git a/net/netfilter/ipvs/ip_vs_proto_sctp.c b/net/netfilter/ipvs/ip_vs_proto_sctp.c
+index fb8af6b15a399..cb34bcceb4f64 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_sctp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_sctp.c
+@@ -30,6 +30,7 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 			sch = skb_header_pointer(skb, iph->len + sizeof(_sctph),
+ 						 sizeof(_schunkh), &_schunkh);
+ 			if (sch) {
++				/* Accept packet without scheduling? */
+ 				if (sch->type == SCTP_CID_ABORT ||
+ 				    !(sysctl_sloppy_sctp(ipvs) ||
+ 				      sch->type == SCTP_CID_INIT))
+@@ -56,6 +57,12 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
  
- 	if (opt) {
-@@ -988,6 +988,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
- 		else
- 			cp->timeout = (3*60*HZ);
- 	}
-+	spin_unlock_bh(&cp->lock);
-+	if (!dest && !cp_new)
-+		ip_vs_try_bind_dest(cp);
- 	ip_vs_conn_put(cp);
- }
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
++
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
+diff --git a/net/netfilter/ipvs/ip_vs_proto_tcp.c b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+index 944efd34290cd..6af4cdd707699 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_tcp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+@@ -49,6 +49,7 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (likely(!ip_vs_iph_icmp(iph))) {
+ 		th = skb_header_pointer(skb, iph->len, sizeof(_tcph), &_tcph);
+ 		if (th) {
++			/* Accept packet without scheduling? */
+ 			if (th->rst || !(sysctl_sloppy_tcp(ipvs) || th->syn))
+ 				return 1;
+ 			ports = &th->source;
+@@ -75,6 +76,12 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
  
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
++
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
+diff --git a/net/netfilter/ipvs/ip_vs_proto_udp.c b/net/netfilter/ipvs/ip_vs_proto_udp.c
+index 96ac882df15c1..fe3cc17e50923 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_udp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_udp.c
+@@ -63,6 +63,12 @@ udp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
+ 
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
++
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
 -- 
 2.53.0
 
