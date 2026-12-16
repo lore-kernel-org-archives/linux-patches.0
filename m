@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438491;
-	b=hbkyVZcqO609JHSSyXwVO45p2bbW481P4IDzG+622A+RI7VlTeRgG0WZ//3ULYh5To9b
-	 GjgxJP0aRW0pHkM9D1dx4MhTEtMuQ0uayIQ7J2tw2ja/4RBeLrVkrTmKEZi4kBTXGKNTg
-	 t4O2BVr+RbWWpYg81/8QKQEqdd8Ms84qSSWQWD/7uwsdURYOLVo9v7DpxJOncKfuhJeTo
-	 AVCZwtSoOg7d+g81t7EaR8ydhVWTcE3x0XpO/Cn84E9ksR5kvokAecwCbLyzYFFqtGngw
-	 Ab0zAFAiP8s16qIAEEAJMncsZHHqZRahjCy+Z7WeySbjw2nwfLd+Nn7s4KVqukT0Uag==
+	t=1797438494;
+	b=HQW8AxvyJK9fv4MVkM++J0v1ypYwlUAKOZxDj3OgRbTMgPN8gvaAAWL6a1BFh5TLowvj
+	 Ym2ZegRjsxDtzqeLOaHKsrREaabaOZP1q5qLFH6xfCHwAUuRoZdYxnptD0cC+j6tOf54n
+	 Yo/JEci2mH4C3y7t1/Rq0VjqcJs99IBO0f52fn8vrELRPFgeNCI8Oypfck1+ZKIefDHOM
+	 lCv4zpcwHq0Zn9MSIsO7ZifGVRBoTZ2MARwyetk9yJ2zv63sr/rlkUwLyejqdZRbRDuJd
+	 TAD1ZEqWLD+XMLa6Jx84Tlkfga7UdIblL59s8Xpge7AB0uFBvuyrRF7tVHkp6H+yTZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TKnhLZrQxPLnnPMoxnixv/0bG6SMt/1Ok7EfJqG8vm0=;
-	b=G6Swr2r2edRkCG5SnBXPqsnsP62QcaXu9CJFNrFHKZs38uvOg0/pRnaTuX+eBoEOkUHR
-	 ZXQnrblNSFmmivCYqcAtQmT6oq28mB7WGzmqDUSeHOg8BLbSo/zO/kv9rSRSAeVunLzzK
-	 VB2U6jBQfBogaKYdJWYU0uCJpXoOkzUc/MonuMILLrybfyQhNzFZ8yk4Mo2UpuCvR+mI4
-	 eNqJDDubhZgs8tQjVYz0BYKciDJ9/JZhZ+lgyvSjZqzfXxdrmqkn7B031iiRBsQ+aV9jJ
-	 MdA7i7LsuR6KNK5QO4mNkRKVkadkyKnZ7gpHt1c8QDWyMK7pHslsLVsnt+FpHBWNxbA==
+	bh=+HbUKNfU29UYjSBKAas3zX4j3l+KcZn7TXX5klCqjFo=;
+	b=FeBplZGAn1i3tr4kxQXB3UHDfT1K47hqfhVjsllnSOlW4ULpWvEPlMCwNOR8PwS6hYSP
+	 O9DAOehridnZbOLy1QgXFuhf4PzmDnkPIDDKUxaqKrnpqeaQE4+zH42N9CeEjaZu5vAk+
+	 yp5br/8JRp7Ex5N0Z/UvTXMs5boK1NsahQ563ai5lLG6h41uATanf2+iQxb0IDpQzV7cI
+	 IkyGUpmyd+Al87O7e0r7ekGpWVgfORFEYr87eqN8t/g6/HfkbuDFBW3MujfFX2SxNfCar
+	 Kqjsiv56dGodFp8k+qmEY3MVB3MAzbzjgn3CNuKa2i1Hc5j8s6WfseGGmwcw/KThioQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b7y7+L4g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfWWFMgm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF86606A326;
-	Wed, 16 Dec 2026 16:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83214606A320;
+	Wed, 16 Dec 2026 16:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b7y7+L4g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1DE1F01568;
-	Wed, 16 Dec 2026 16:28:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zfWWFMgm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57DB1F00936;
+	Wed, 16 Dec 2026 16:28:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438491;
-	bh=TKnhLZrQxPLnnPMoxnixv/0bG6SMt/1Ok7EfJqG8vm0=;
+	s=korg; t=1797438494;
+	bh=+HbUKNfU29UYjSBKAas3zX4j3l+KcZn7TXX5klCqjFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b7y7+L4geD14Kb0PwT5xCqE1x6U8n7s1V09ZEWB+dJEkf5B3y3Yf4pz3oi/t6JnAg
-	 /VATHSLysKFCtacEBzMNYIF2TpExvQtZrBi6L9pBqMuyGE0UPWiv25wokG7o6c/Izk
-	 1V8wbuEfVFe6en5ZJwK8Vru9rEVkCmTAJU7NvuPQ=
+	b=zfWWFMgm2wIDRx+9fQmfqh/4iGZKqbDcOyG+8cDhQuvPc2cPqqc8LuW6XFHvAKtaj
+	 5ICcUtemGv1UDJhJ5RyMbOsDQn3wtezgAdZ8/jMxXtstUrfm81mW2OCwFqlBU4/U3H
+	 l6JrnXpVSMC3mgNTcjSJ4mw3Y3hvCVUWkPhs6WC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 6.18 363/986] ext4: clear journal restart indication after inserting extent
-Date: Wed, 16 Dec 2026 15:43:42 +0100
-Message-ID: <20261216145337.943194652@linuxfoundation.org>
+Subject: [PATCH 6.18 364/986] ext4: dont clobber the migration error in ext4_ext_migrate()
+Date: Wed, 16 Dec 2026 15:43:43 +0100
+Message-ID: <20261216145337.964726426@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,41 +71,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Yichong Chen <chenyichong@uniontech.com>
 
-commit 3b6aee59883c3056bb0a5e7491f9dc995bbac964 upstream.
+commit 82e2a5743b6ada7c77e072ca67c9ec55e9e18923 upstream.
 
-ext4_datasem_ensure_credits() returns 1 when it successfully restarts
-the transaction. finish_range() leaves that value in retval when the
-subsequent ext4_ext_insert_extent() succeeds. Its callers interpret any
-nonzero return as a migration failure, so they stop building the extent
-tree and take the cleanup path instead of completing the migration.
+ext4_ext_migrate() records the failure of the migration in retval, but
+ext4_journal_ensure_credits() overwrites it: it returns 0 when the handle
+has enough credits or the transaction could be extended, and 1 when the
+transaction had to be restarted.  A failed migration is therefore
+reported as success, and a restart leaks the internal value 1 to
+userspace through EXT4_IOC_MIGRATE and FS_IOC_SETFLAGS.
 
-Before ext4_ext_insert_extent() was changed to return a path, its integer
-return value overwrote the restart indication. Restore that behavior with
-PTR_ERR_OR_ZERO(), preserving insertion errors and returning zero on
-success.
-
-Fixes: f7d1331f16a8 ("ext4: get rid of ppath in ext4_ext_insert_extent()")
+Fixes: a413036791d0 ("ext4: Provide function to handle transaction restarts")
 Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260909033542.3087876-1-chenyichong@uniontech.com
+Link: https://patch.msgid.link/20260910052927.3161092-1-chenyichong@uniontech.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/migrate.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/ext4/migrate.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 --- a/fs/ext4/migrate.c
 +++ b/fs/ext4/migrate.c
-@@ -53,8 +53,7 @@ static int finish_range(handle_t *handle
- 	if (retval < 0)
- 		goto err_out;
- 	path = ext4_ext_insert_extent(handle, inode, path, &newext, 0);
--	if (IS_ERR(path))
--		retval = PTR_ERR(path);
-+	retval = PTR_ERR_OR_ZERO(path);
- err_out:
- 	up_write((&EXT4_I(inode)->i_data_sem));
- 	ext4_free_ext_path(path);
+@@ -418,7 +418,7 @@ static int free_ext_block(handle_t *hand
+ int ext4_ext_migrate(struct inode *inode)
+ {
+ 	handle_t *handle;
+-	int retval = 0, i;
++	int retval = 0, err, i;
+ 	__le32 *i_data;
+ 	struct ext4_inode_info *ei;
+ 	struct inode *tmp_inode = NULL;
+@@ -571,9 +571,12 @@ err_out:
+ 	}
+ 
+ 	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
+-	retval = ext4_journal_ensure_credits(handle, 1, 0);
+-	if (retval < 0)
++	err = ext4_journal_ensure_credits(handle, 1, 0);
++	if (err < 0) {
++		if (!retval)
++			retval = err;
+ 		goto out_stop;
++	}
+ 	/*
+ 	 * Mark the tmp_inode as of size zero
+ 	 */
 
 
