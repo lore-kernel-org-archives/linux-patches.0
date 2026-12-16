@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439537;
-	b=tf+qVvXm57Krojwi9eo1WF4vdR8z7K01X2Fb5lUh/ZV+PKtBTBoPz3sE/TWMuw8iBdrX
-	 SNIgkMgNTrmRWQG8hD+xP9z5GEAB43A7eDEqVS9RRKuc1ywuRtav0MTdFUWSmTd0T/aJ3
-	 OQk8swqdI9RmQR+7WaA83lb/V2lMj1ZeveHdjGY/7nonszN/wIluQ1I7fJM4zft97K8yT
-	 L2AiSfY7PEhd3BlshOOWheuViT/5FE/HUG5QHprh894fvmGUmim02Unz2LhAVw/M834uW
-	 WbbU31VbBSOOETo+8arywB7Q9dpce0JGNgLnZP/Q31RYT/3rqEVEYS2YV9M/TP8SAbw==
+	t=1797439540;
+	b=XFO94ZqlsPhXWLWUB2H2Cdtsl1G4UE5HMCMrxXQ+/MQm+6fdLv6cwdMcFZbbsV/R4nmY
+	 En53znzcnmP3kEZ8CPoJPx+pBMDmHViDUMZqpjn4vP1ZIqRQxcsSyndmJzsyrw2Utu0MC
+	 X61gYGh5xeiUx+kOAsRCh92PV/pAILrOTyQYrkj6mdcrNNOZjBHcC7652Zv7nSoAeFdT1
+	 9CVOh6Fi7U+4Qey14UJ9bhETsxDPKEYiJ9IMDP9/UxGByq3znGMkFFdjGKEKSgDpSOhXp
+	 jhE7BnTqzRvPJ5lgHadXRRTninxezKcyuegCr3F3ChMxv1JORiXntBRwzOMXsGXQG/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439540;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7hJFmWKX6ojyFuXdYBJPfYliNb27jCjvI7W0AgQrpB4=;
-	b=x3ak7uz5zvxIbluAmeWl6U52OXc070nqkSSb2ZwYaouzBfYiqluGZUhyYriHZPe7ZpCH
-	 fn6kCY/d3fUg3HoAHPIv8l8IapZ/876z8fO+NZoYdbFXbtzsIbsCzdd91gw/9DxP56FR/
-	 LwoMHQ/zJN5WmhY68m+ISPgbqSAxoukBu7xlIGrdzaCsBAPZdqxzJr/7+HQa+OeB3u2ay
-	 lHIJ+O2rOH1sguzb663ijbJTub7IdTgkDhJE9t8WpBI72mgSjC/AhpVn2eJoTD1ofTRaU
-	 bKAdmQOZuyMMSj2yBd04l5JXI7W66jYgpD+s3vwlCrReLZvmpBRzsExZEMWa4TTcB4g==
+	bh=3h4vF4BdYDV+JnPmzCt0K2NHtFHJO67jUtZlP7jsTyM=;
+	b=JLcVKkF89PhWsZ1u8BT8R9ylmWL0gcM6c9QsPqAYl0ZcWPY01cW4wqf7J3fDLjWZNJWw
+	 xTA+O9JcfUUvF0rDcxE9k4749AytkTNvODMVCy6T5dArAMQ++3iNUxMPfz7rbY45VA1Lh
+	 ZMBL6DHtBmHlQcQ7RH4Ad37zb0aoBtBxvw4Zx+0acts34Rj3SkFNkFU8HeY/0uovBaPur
+	 N1FFeJDG3QdfRlIEIKvKx3ht6Qoj00EQkQb9DUmxcrVMxg707AYWe7AZ0Gm7ID/ZaVk01
+	 SeCS/yUi3FCKcUuQWrybUxRYlYoUBVvngfmzDjVKSAmkqmsxR5MWyBOE5AyEdKidXfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lR0MXHMm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKCEhKxb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6BB606A321;
-	Wed, 16 Dec 2026 16:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291B8606A31D;
+	Wed, 16 Dec 2026 16:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lR0MXHMm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFA161F00936;
-	Wed, 16 Dec 2026 16:45:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKCEhKxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B27E1F00936;
+	Wed, 16 Dec 2026 16:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439537;
-	bh=7hJFmWKX6ojyFuXdYBJPfYliNb27jCjvI7W0AgQrpB4=;
+	s=korg; t=1797439540;
+	bh=3h4vF4BdYDV+JnPmzCt0K2NHtFHJO67jUtZlP7jsTyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lR0MXHMmDwM6klNE1XW+Lrvu78VBDH+vH0uNYVsVy0+smECEqmhWC6TWLb5Up4pdi
-	 8TdQZ4OMjgH5R+cr5vTsa42z4g7Z2MLeBC2U/T7yjUhc87qNQrXVZvBtnb6O809dat
-	 GU1Yzti1y57W1FKtFvcwnmsZVOHyz27JXdgWZyJ0=
+	b=gKCEhKxbjlTJ6LUIfbIdcttnv7Q7+ZR+HAISP9p9DyGFckfW68tYmmsWVO7kYGT43
+	 sqmtSMBodht30isjchedOYfKJ4YmJHTOE9r1Rwk8Xu0yrb9jV4xBysDSAXuZDKIA0O
+	 /+CzCjmUejaYIZ+ptFATsQr+HI5AkZFmZeaL8O3E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.18 733/986] Input: applespi - disable touchpad registration work on removal
-Date: Wed, 16 Dec 2026 15:49:52 +0100
-Message-ID: <20261216145346.489119269@linuxfoundation.org>
+Subject: [PATCH 6.18 734/986] Input: axp20x-pek - skip IRQ handling during sleep without input device
+Date: Wed, 16 Dec 2026 15:49:53 +0100
+Message-ID: <20261216145346.512027620@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,43 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 22b19cf2f74af7e7135d2421b85c63b69bca3d3b upstream.
+commit 47d4cbbeb51254e809e0cfd358db2552f89d1d79 upstream.
 
-applespi_probe() allocates its driver state with devm_kzalloc_obj() and
-initiates an asynchronous touchpad information query whose completion
-schedules applespi->work to allocate and register the managed touchpad
-input device in applespi_worker().
+On Cherry Trail systems where an ACPI GPIO button device already handles
+the power button, axp20x_pek_should_register_input() returns false and
+axp20x_pek_probe() skips axp20x_pek_probe_input_device().  This leaves
+axp20x_pek->input NULL and both irq_dbr and irq_dbf zero-initialised.
 
-applespi_remove() disables the ACPI GPE and drains in-flight SPI writes
-and reads, but never disables applespi->work.  If a touchpad info
-response scheduled applespi->work just before applespi_drain_reads()
-completed, applespi_worker() can run during or after devres teardown,
-corrupting the device resource list via devm_input_allocate_device() and
-dereferencing freed driver data.
+axp20x_pek_suspend() and axp20x_pek_resume() nevertheless pass irq_dbf
+and irq_dbr unconditionally to disable_irq(), enable_irq(), and their
+wakeup counterparts, manipulating IRQ 0 (the legacy x86 system timer)
+across suspend and resume.
 
-Disable applespi->work synchronously after applespi_drain_reads(), once
-no further SPI responses can schedule it.
+Skip interrupt management in axp20x_pek_suspend() and
+axp20x_pek_resume() when no input device was registered.
 
-Fixes: 038b1a05eae6 ("Input: add Apple SPI keyboard and trackpad driver")
-Closes: https://sashiko.dev/#/bug/linux-bb2fd773-6c20-468c-a092-6814f008077f
+Fixes: 8a78050ee257 ("Input: axp20x-pek - revert "always register interrupt handlers" change")
+Closes: https://sashiko.dev/#/bug/linux-5ae6851f-784e-481c-900b-2e1686578c89
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261127145209.2884170-3-lee@kernel.org
+Link: https://patch.msgid.link/20261123183200.3900004-8-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/keyboard/applespi.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/input/misc/axp20x-pek.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/drivers/input/keyboard/applespi.c
-+++ b/drivers/input/keyboard/applespi.c
-@@ -1821,6 +1821,7 @@ static void applespi_remove(struct spi_d
- 	device_wakeup_disable(&spi->dev);
+--- a/drivers/input/misc/axp20x-pek.c
++++ b/drivers/input/misc/axp20x-pek.c
+@@ -331,6 +331,9 @@ static int axp20x_pek_suspend(struct dev
+ {
+ 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
  
- 	applespi_drain_reads(applespi);
-+	disable_work_sync(&applespi->work);
++	if (!axp20x_pek->input)
++		return 0;
++
+ 	/*
+ 	 * As nested threaded IRQs are not automatically disabled during
+ 	 * suspend, we must explicitly disable non-wakeup IRQs.
+@@ -350,6 +353,9 @@ static int axp20x_pek_resume(struct devi
+ {
+ 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
  
- 	debugfs_remove_recursive(applespi->debugfs_root);
- }
++	if (!axp20x_pek->input)
++		return 0;
++
+ 	if (device_may_wakeup(dev)) {
+ 		disable_irq_wake(axp20x_pek->irq_dbf);
+ 		disable_irq_wake(axp20x_pek->irq_dbr);
 
 
