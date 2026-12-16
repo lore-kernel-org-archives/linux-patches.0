@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433367;
-	b=0ab5UfZcljGq/DcDKK/cMUiR2b2OyhjhgjrE18U/pO0kGRRdZvl8yF4RxmjEYNdyFLpr
-	 0ty9xMsXZ56kVqTe9jmCZYItCIKj1px61umkijo0POGTIvtW6qF9xBhC7YWZoJIUshtIj
-	 Iedz4Hmtp/snqTbAl14emX2oVmcseV5d2GmMmuvZX2AyLy2ln4eBIDPBxRGvh72UxIGhb
-	 /XS6BXrdX3L4KrMSAaUOOUO5h3iIBSIFby8YXDuTlVLN00G7mw4HYGAnCfN7frNaAChJf
-	 vWL3uPTmCeBrfI7EZ+jNDjr/ACQvp2UPeXPmmoxKfUrbjJYUJjxig0wCtZBdRCROSew==
+	t=1797433370;
+	b=P+EjwlPH4rjXZaNvy7cH/9XD931cqw4WRuRRP09eoK6yAOA1LCmZA9ZlJYNMLRbR5YG6
+	 Xk9eoLS9qPm2SwAkeGfkNv3mnz9xV3AK1fvx2S6DRQm1A8/tfB4n2eNmqOZkknxI6pLaG
+	 7vj2Jf4UfGw/hOS2nEFk+EgNmmX8YLKCENNz5EBKa8IjlWXPlU9AezGQyp1fJTx5iZJaL
+	 YO5SmPooFytN2lBx4Mi121vKge6hiv3/7vHjrNX38HZ3SNdp4CbMlmWVqhSQ2LVaUI0Ky
+	 wkBqVUkJQsBAp7TZQdK6Kx3RD6Hn5fxmXo8UsFxV3LNJkg9WJcA0ADaw23X396laReQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fIh6NREasVNvo/DkQ7zqSnEBFfCGbWPZk0APSt6w8Qw=;
-	b=BA6ZkyKUOfmBDO+xUAKF4Olip9dyKbeQwzQ2ncoRMM+bADZqqw0nabWKXeBl+4SDzuKh
-	 CNsb03FXC/RVAdzxC2MB6w1LxqRdMc2cSQAzWHPpRFdOewlpVVVFk97rx0ZBcerh14Wus
-	 Eq9wrzsfWwBnt+5VW/Q100RJjv3cpuwXaDaWqcw5vWT/11dei0yoNovAk8pZVfoHct30A
-	 pV+uVC/txD0Mj75cu4RbN3xrQdJolDG7TTIrA/BCrKKox2ZtzQzs7sbdpG8cUwV27iRhm
-	 fUAR4yu07Qf9SJS4IRAyf8Ke8h29+/8gMzuEgs+S3GE6u09stmP5nuFbxOHBnlqyfOw==
+	bh=a/0RG61WnlDtGstOcEdyoeMUzHGS5SzTuK0Mg5WSBqg=;
+	b=ZsT53lICt81iPvCla6vye3QEFkOw9DrOwx5Xl87RH7DbhzTZQqqd1PEYK83mIYWYdP5V
+	 kzta+FaOozCyEK11xfZRt2s4VMSHXSTuu4LoJEd9sGnvSr39UB7s1NrR0vPHZXnKSmptW
+	 SqNifiK08wlGXxisSM8YAepe21i38t5Zke1dpT9laH3Y8U8L+hNZTwJjkBj0QGo3t2yPG
+	 8OrvhD7NyOmmqmI1zY/IwcpshO1M0DIpz5FqBA3uC0AYHUnywZtB4C3VGKqKNFxuk2Vfo
+	 CYRgA82dQhx/SfK4Mse7K/K76XTGcedmBgpM8Map0j/9SiQBnd0hkj1L2ic2CIdEFJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHOx+MBH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KS/2Us5U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE19D606A31D;
-	Wed, 16 Dec 2026 15:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD75606A31D;
+	Wed, 16 Dec 2026 15:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHOx+MBH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2091F00936;
-	Wed, 16 Dec 2026 15:02:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KS/2Us5U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084FA1F00936;
+	Wed, 16 Dec 2026 15:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433367;
-	bh=fIh6NREasVNvo/DkQ7zqSnEBFfCGbWPZk0APSt6w8Qw=;
+	s=korg; t=1797433370;
+	bh=a/0RG61WnlDtGstOcEdyoeMUzHGS5SzTuK0Mg5WSBqg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RHOx+MBHlJVuT+lZbPRXABUoOtluyOYdSpDXzU8S3l2Ry2h3cpFsyD+tBjcFD1Vw6
-	 aklwmysdJoKALaMhIE3Zq8MrvcFSV4SHzjKYmSm1r588bIHFoXBksMYoXXUP1Glnud
-	 Fo7Vho0Zfw4ZMLe+k9OWgISsIl2sViFv2WXkNTNg=
+	b=KS/2Us5UBEcjTlllyq25cVFkz6T4hQNdLHyowIlasRXqe0NRgOQV+7UoZXRf5KJpT
+	 cbXMq+ZvUWghBkKewPYLOopKNZOl9QIeytNKWfqBidX0e9/9/rM27kOrMVeJ93mcXJ
+	 hZP1SMIZUmgGbGyNRCMV3viIHaE5rALsJ+QpqdFk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	David Carlier <devnexen@gmail.com>,
+	Daniel Schaefer <dhs@frame.work>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0179/1124] iio: dac: mcp47feb02: reject out-of-range raw values
-Date: Wed, 16 Dec 2026 15:38:40 +0100
-Message-ID: <20261216145347.042411798@linuxfoundation.org>
+Subject: [PATCH 7.3 0180/1124] iio: light: hid-sensor-als: Dont read past the end of short fields
+Date: Wed, 16 Dec 2026 15:38:41 +0100
+Message-ID: <20261216145347.066646371@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,45 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Daniel Schaefer <dhs@frame.work>
 
-[ Upstream commit 0516c565878687e1b4952edf32b4a069ca13e9ad ]
+[ Upstream commit c83cc7d7ed204245ec50d974aefcfcc66e910cd5 ]
 
-mcp47feb02_write_raw() writes the user supplied raw value to the DAC
-register without checking it against the chip resolution. The parts
-are 8, 10 or 12 bit, and the bits above the resolution are not
-implemented, so writing 300 to out_voltage0_raw on an 8-bit part sets
-the output to code 44 instead of failing, and -1 is written as 0xffff.
+Reports are not guaranteed to be 4 bytes.
+On color ALS sensors there are fields that can be shorter than 4 bytes:
+16-bit illuminance, color temperature and chromaticity x/y.
 
-The out-of-range value is also cached in dac_data, so it is written
-back on resume and stored to EEPROM by store_eeprom.
+I don't have such a sensor right now, but I have emulated one in
+firmware. With this patch, no garbage data is read from the next report:
 
-Return -EINVAL for values outside [0, 2^resolution - 1].
+  before: 05dc02bc 05dc02bc 190005dc 0ce41900 00000ce4
+  after:  000002bc 000002bc 000005dc 00001900 00000ce4
 
-Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Same fix as commit ad02ca57e44e ("iio: hid-sensor-prox: Add support for
+16-bit report size").
+
+Fixes: ed5514c925a0 ("iio: hid-sensors: Added ALS")
+Signed-off-by: Daniel Schaefer <dhs@frame.work>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/dac/mcp47feb02.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/iio/light/hid-sensor-als.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/dac/mcp47feb02.c b/drivers/iio/dac/mcp47feb02.c
-index 5353013ff98c5..4e86e88ea326a 100644
---- a/drivers/iio/dac/mcp47feb02.c
-+++ b/drivers/iio/dac/mcp47feb02.c
-@@ -894,6 +894,9 @@ static int mcp47feb02_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec
- 
- 	switch (mask) {
- 	case IIO_CHAN_INFO_RAW:
-+		if (val < 0 || val > GENMASK(data->chip_features->resolution - 1, 0))
-+			return -EINVAL;
+diff --git a/drivers/iio/light/hid-sensor-als.c b/drivers/iio/light/hid-sensor-als.c
+index 929343e42d834..00dfc2037c197 100644
+--- a/drivers/iio/light/hid-sensor-als.c
++++ b/drivers/iio/light/hid-sensor-als.c
+@@ -267,7 +267,21 @@ static int als_capture_sample(struct hid_sensor_hub_device *hsdev,
+ 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
+ 	struct als_state *als_state = iio_priv(indio_dev);
+ 	int ret = -EINVAL;
+-	u32 sample_data = *(u32 *)raw_data;
++	u32 sample_data;
 +
- 		ret = regmap_write(data->regmap, REG_ADDR(ch->address), val);
- 		if (ret)
- 			return ret;
++	switch (raw_len) {
++	case 1:
++		sample_data = *(u8 *)raw_data;
++		break;
++	case 2:
++		sample_data = *(u16 *)raw_data;
++		break;
++	default:
++		if (raw_len < sizeof(u32))
++			return -EINVAL;
++		sample_data = *(u32 *)raw_data;
++		break;
++	}
+ 
+ 	switch (usage_id) {
+ 	case HID_USAGE_SENSOR_LIGHT_ILLUM:
 -- 
 2.53.0
 
