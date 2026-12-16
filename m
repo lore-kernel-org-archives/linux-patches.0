@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435993;
-	b=4Lnoch+4tylcCDXTLyJUDWqwf1fUCUsCx2I4tQgR4WIynbV2eEJ7jmvJZvy0kuRDpcuv
-	 XndkvwMK6JL9ZHL0vBNefulols5mi8laTqqGPrWIPKxqtGNw3SIOLreQX2MvaIGHkkxaM
-	 3ezBdcG+GuOLDQb4YfpBMzNijbIm9xhFFYStknrF8Y/YB+9RO1aN4pJEhwiO03HSTHgcL
-	 VydQ7ONqiHaiD7X9CdNTKEJcYqGkMTxiPUAeLmiMN3avlE2XID8qwotsDCET2NWNYQSia
-	 36FrbfFsI0Sbus0GqSTm43VH5xr2v1GBqjGwK3c514NbwECtjC0BKJydKr/5//ymiHA==
+	t=1797435996;
+	b=Hl5JBRO+0eR2pU7IAGy/IezUPMbGnpNUoi3r4dQlvdUZwsGVN5CxQEPnPUWEMnhC4DEL
+	 YtbLC8d40Kjgywb08akSJ1loOeVrIqyuEELNTSKC4coAW+DpU5lUTnSNgJI7PN03Ua6kG
+	 DFFftKAZJggtMwhc/OfSTuCIZOwU+siyn43apJ0HkPa4PkRgHip6JGAZuAmNvkIPXfDVP
+	 MW05Htmz7st1C1ZRHDhF1YTGZIY0uWyuQdcUyzLuqPVEkKOf8V7MT1yUsTgwQ4hlc1dlq
+	 ByzDBWfjY7nPdI8D04MDOadEn0zTaRR8AprRrbz7/wQsnUsm5dKqw8U+tQFrLC/Pxsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RtHgYvtUXyk4W61ok645KevgUvdffCaUrb2VK4Ilnew=;
-	b=f/FbWe+zpzhKMo4WaAdgCBjEFcf2wvNpzUrD4m6SPZSr7oKby0Kz/uye883jKXeOhv0O
-	 stqJYDBddhXFFTpBHfM6THhK6CR2hq3/xZ3lqTXvaw/PtJB+IITPMZOfgZe19Hf9Xy9aG
-	 uHXkqDcFNNV8NMKEdPOyJWNSNlVr5iwuugi1jjs1tx/r3IVB7zJtmhjJgxMouidcbs5eR
-	 D3/0/qIZbfjUTqPUljDXOuRRL3WufnKe9fn79wjGHk72sIjC/ApqN6mSDiv+zx3wpCq4i
-	 VrKir7LtwsLgA5S4RRjygkVWKJjYQq/XJiCFGueIBLACuecQkF55aLu6P8Y/WTcKT/g==
+	bh=L1aU7ANHcoBQkUonbiPtnuW4zKQNBBpEOTrLAYkkjSM=;
+	b=CsdLXg6JdxuKwfGZ7HsaRnng9J59sM/Cb1+5Xe+5fMk3TqHN1azBG2WBp5ky6BKiYR6B
+	 BDkeL8pZGpaGtq4ZGqkZTptOGhAXRnbv5oOyFSTVZ1vQxclmz5l5m3niC++8dyoDZsgJG
+	 VLPoiUcqZhLFCl+L9EMYFWPtpmvZS7hYOO+/ZLIqQQj4NUHpApGPcpgpkIA/XEFAMyb+w
+	 c02nvLboalwncJXBEAaX58SMANjdQMC0yEmzY2DpvLffjc7iCYuhiFI4LrBmCoWivTlMq
+	 jDSq38OOGoGi5aboJqvosZis9ZHzDK5aXh0wHZwec/Q3fgPO1r14wnY0UknJ/nCprbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqfOAVAE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lpywgut+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BE9606A329;
-	Wed, 16 Dec 2026 15:46:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10823606A31D;
+	Wed, 16 Dec 2026 15:46:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqfOAVAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9E881F00936;
-	Wed, 16 Dec 2026 15:46:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lpywgut+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B321F01562;
+	Wed, 16 Dec 2026 15:46:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435993;
-	bh=RtHgYvtUXyk4W61ok645KevgUvdffCaUrb2VK4Ilnew=;
+	s=korg; t=1797435995;
+	bh=L1aU7ANHcoBQkUonbiPtnuW4zKQNBBpEOTrLAYkkjSM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqfOAVAErbE2DqoGHomfrSvQgIHKaJfQ1BGATqeXQ45WDbuR1Zsy9s7W4IoC34aMF
-	 N/EcBGOwuo0jjW0sa3eosN7c9dZkF1BqTozdp5/qV5MXppnpo/274eVi6IksV7vrYf
-	 r/LRK5MeVQvVQK0x0CIkZu/UYyz/5haXSmGNVktU=
+	b=Lpywgut+VBPpMvAASdLRtCfluJgyFsdIQo0G1WB4eNGUDORyHh44tYBhhlEYxDmaR
+	 8gqbSKHt04qrgGxU7o7YWvKwqledODtSeVWG758UR93+w88QBiSWpqSbPhm90FjfKH
+	 e6XEmWuk0v1MEZXEVIehkOxeXU49HlqkqMckHXC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Valerii Sokolov <valerii.sokolov@pm.me>,
 	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 7.3 0896/1124] media: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()
-Date: Wed, 16 Dec 2026 15:50:37 +0100
-Message-ID: <20261216145405.234788906@linuxfoundation.org>
+Subject: [PATCH 7.3 0897/1124] media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
+Date: Wed, 16 Dec 2026 15:50:38 +0100
+Message-ID: <20261216145405.259550750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,32 +71,26 @@ Content-Transfer-Encoding: 8bit
 
 From: Valerii Sokolov <valerii.sokolov@pm.me>
 
-commit 06ace3d487f622b41f80026414c71c1a3d837afc upstream.
+commit b4fdacb0244b87fbadb230819a0a42a5b1ecb324 upstream.
 
-ipu6_isys_vidioc_try_fmt_vid_cap() rejected calls with -EBUSY when
-buffers were allocated on the queue (vb2_is_busy()), although the V4L2
-specification states that VIDIOC_TRY_FMT can be called at any time and
-never returns EBUSY.
+In ipu6_isys_csi2_set_sel(), sel->r.height is clamped with:
 
-Conversely, ipu6_isys_vidioc_s_fmt_vid_cap() lacked the vb2_is_busy()
-check (unlike ipu6_isys_vidioc_s_fmt_meta_cap()) and ignored the return
-value of ipu6_isys_vidioc_try_fmt_vid_cap(). As a result, when a client
-issued VIDIOC_S_FMT while the queue was busy, try_fmt returned -EBUSY
-before clamping fields or computing bytesperline and sizeimage, and
-s_fmt copied the unvalidated user format into av->pix_fmt.
+    clamp(sel->r.height & ~1, IPU6_ISYS_MIN_HEIGHT,
+          sink_ffmt->height - sel->r.top);
 
-Corrupting av->pix_fmt while buffers are allocated breaks subsequent
-buffer preparation in ipu6_isys_buf_prepare(): if user-space left
-sizeimage as 0, the size > vb2_plane_size(vb, 0) check is bypassed and a
-mismatched bytesperline * height passed to vb2_set_plane_payload() can
-trigger WARN_ON_ONCE(size > vb->planes[plane_no].length), or if
-VIDIOC_STREAMON follows, program the firmware to DMA a larger frame into
-smaller buffers.
+However, user space supplies sel->r.top (__s32) without bounds checking,
+while sink_ffmt->height is __u32. If sel->r.top is negative or greater
+than sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT, the unsigned upper bound
+sink_ffmt->height - sel->r.top either becomes 0 (smaller than the lower
+bound IPU6_ISYS_MIN_HEIGHT, violating clamp()'s lo <= hi invariant) or
+wraps around in u32 to a value larger than sink_ffmt->height (allowing
+sel->r.height to exceed sink_ffmt->height and storing an out-of-bounds
+crop->top offset).
 
-Move the vb2_is_busy() check from ipu6_isys_vidioc_try_fmt_vid_cap() to
-ipu6_isys_vidioc_s_fmt_vid_cap(), matching the meta capture callbacks.
+Clamp sel->r.top to [0, sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT] before
+aligning it and calculating the allowed crop height range.
 
-Fixes: 3c1dfb5a69cf ("media: intel/ipu6: input system video nodes and buffer queues")
+Fixes: a11a5570a09d ("media: intel/ipu6: add IPU6 CSI2 receiver v4l2 sub-device")
 Cc: stable@vger.kernel.org
 Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
 Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
@@ -104,30 +98,19 @@ Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ipu6/ipu6-isys-video.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
-@@ -290,9 +290,6 @@ static int ipu6_isys_vidioc_try_fmt_vid_
- {
- 	struct ipu6_isys_video *av = video_drvdata(file);
- 
--	if (vb2_is_busy(&av->aq.vbq))
--		return -EBUSY;
--
- 	__ipu6_isys_vidioc_try_fmt_vid_cap(av, f);
- 
- 	return 0;
-@@ -324,6 +321,9 @@ static int ipu6_isys_vidioc_s_fmt_vid_ca
- {
- 	struct ipu6_isys_video *av = video_drvdata(file);
- 
-+	if (vb2_is_busy(&av->aq.vbq))
-+		return -EBUSY;
-+
- 	ipu6_isys_vidioc_try_fmt_vid_cap(file, fh, f);
- 	av->pix_fmt = f->fmt.pix;
- 
+--- a/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
++++ b/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
+@@ -432,6 +432,8 @@ static int ipu6_isys_csi2_set_sel(struct
+ 	/* Only vertical cropping is supported */
+ 	sel->r.left = 0;
+ 	sel->r.width = sink_ffmt->width;
++	sel->r.top = clamp_t(s32, sel->r.top, 0,
++			     sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT);
+ 	/* Non-bayer formats can't be single line cropped */
+ 	if (!ipu6_isys_is_bayer_format(sink_ffmt->code))
+ 		sel->r.top &= ~1;
 
 
