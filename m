@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433830;
-	b=wtD8FnkHFhAB6gH8pXoa82HgB0qfoq11it6TzebaI9dN6vHyskh6o1LM7xCjSq0gGMxN
-	 CVT4Hib7OGNLFyuyCgQJ1R8DWMViXIvfebtFJjxau4LsMwaqWVaWpZrTSeiQw2cpzDg82
-	 9DHxI9ifZoCn1V8tl0xVfZP4ykDj7E7OiLNYkHgifNV0Ryq96e+d/kjTJWpiSU8joHHbh
-	 Cf69VZpxxfvQI9mYg/LZW+8HTQkZZnOPNwfnnwsLnSs+86BWBxasuxO0Ja7yaBQtN4b+b
-	 ClMyrSE6bOoRCNHDn/PomrYO6Ww8RrtqyY5vQzs4YtavKRms7g8/QY/gKSV1xjaNDPg==
+	t=1797433833;
+	b=NhGbYgejBz6k0kdRreo89dpewMoKPheytLw2svWPEPHdBFOgDeQoUm7KHBKBXhkHCx1Z
+	 LEHw+KIy/w3+SNUm40lj7FLU53EiRbgqnlh2IqAD9tpXtFs7d734Ui9ZGH3Of3Sfy80Rt
+	 Fy1ZeV+/Y03VT0+Wt/VRKBxOe1jL+1ZiiskXCTL+fYlkGDlfekKL94h6F3oqJiBQ/AZ9N
+	 6hRtUn6dhQXN8r3vLUxD8xKXkcEA4P1Dgkv8duw5J+tgUU7V1FoLjjd3PW7a8s7qINS4K
+	 XL5RhkaK3lQXOp3M4GIXp/oGs/NB1wx2yNQHfLcxQmbudAQ9L5jkBTmCGHdI3am3l6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=za6op4gzBzqFEYfeoUu7gybtWKnEyA6ZtL5SXA5rC4Q=;
-	b=kqCSn3c2HwEWy5vPu0Eqe7P5vB0uHoxHVkmDBzgqZpAgmYwckQYwanhgH9HBMlwruRV5
-	 gB6+WJJbm/KgVByBwUG2Mg22WXYX3qc2jj1uE5zx4yVjAZh912Dtvt4w3pd7N7Zw3U6M6
-	 ETdbbRVrc/DQaNeEWos0JdwZWk+lNTxsFaLVh7HhdGYdVUEvw+6qc8d18KKKb+SoUDSxZ
-	 2GrtBfTUR29tgThIJrlF4sdfLpbx103wqJ048B0dObKRcd0H984/1FY5tMveiDFT3fUpH
-	 dI4PNLgnF7SdsjdgxlgrK533DgPUjJUXSNS4LS5A2C/dbjGdtsfoKzBG11pKex+KdBQ==
+	bh=9/zadvY78LmYoDXcQfVcVUqmmt9H4POUuokKzlbVlrM=;
+	b=yaxijc7nP2EksMKUbkk+t7cH/SOpWSe0vXD4gGyRnDObFWHecofzL/UGLTzpROZYGbjY
+	 vN12Fu3rzk+vagj7BPTZlzhngYU8DXu3v3cP8y8o2jWalpFgFdzF96cToBCO4tLSlOkeF
+	 hOSwwlR7hkaex4ZCHUbdJg63qLctunRpq9oNxgRcMhKras22j6LOJRsft57w3JiVBVzmq
+	 UzCMtjKCuujxIW+INvzfSTbMJ8yX2JrawRucfNG6Oyxrw0ea4WAUM6xw99MJjLnI7Ihbx
+	 DmF/OwFjX1F2sct+fYk1g+mphpr4zEIZbbAtU5wXpaeWFRo8ZLtVdNv3bjsat5zBFYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TTUzReAP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qj6PaqLt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECAB606A31D;
-	Wed, 16 Dec 2026 15:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85AA3606A31D;
+	Wed, 16 Dec 2026 15:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TTUzReAP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5141F00936;
-	Wed, 16 Dec 2026 15:10:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qj6PaqLt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CA11F00936;
+	Wed, 16 Dec 2026 15:10:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433830;
-	bh=za6op4gzBzqFEYfeoUu7gybtWKnEyA6ZtL5SXA5rC4Q=;
+	s=korg; t=1797433833;
+	bh=9/zadvY78LmYoDXcQfVcVUqmmt9H4POUuokKzlbVlrM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TTUzReAPg77Xq/Sk7brfy+yqP+dAk4C73Araf1ohsvnSypIZRkbWTNEr1+J2JFW8O
-	 jhXqnmjx7REBJgK0VkBDVVOhFPPx+rUcQklEaGGcufVOg6qN7qiZhZ+xQFH+Eu3tdf
-	 +fnedKXBHi+DbIkYYkFMamhKeCLdrrX02SEQLD3U=
+	b=Qj6PaqLtcMjD7j8guMrDahFc8jC7sK8bgFquPIUFAgG7bSOxkKVMqP34+YtdLivuO
+	 UMmXKT/EUE2ils4jeWRg9cL8QHl66Dn5XBVZrVcmUsZAFfQDhTA6qENM7ZgqIVpCu3
+	 sTW7x5EHUPpNhI7oxMXK73oks7qbww6pzRN+OolM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gaurav Suman <gauravsuman007@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	syzbot+d7d72f3d467710442af0@syzkaller.appspotmail.com,
+	Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0336/1124] ASoC: codecs: wcd934x: keep MCLK enabled so init writes reach the codec
-Date: Wed, 16 Dec 2026 15:41:17 +0100
-Message-ID: <20261216145350.856799390@linuxfoundation.org>
+Subject: [PATCH 7.3 0337/1124] nbd: Reclassify sockets in the reconnect path
+Date: Wed, 16 Dec 2026 15:41:18 +0100
+Message-ID: <20261216145350.882696607@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,63 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gaurav Suman <gauravsuman007@gmail.com>
+From: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
 
-[ Upstream commit 34430741db6b166f5bce6363c93ca6825758db63 ]
+[ Upstream commit 553d28925fdea4044bad4ae1e2bf9484ad21f758 ]
 
-On an LG G8x (SM8150, WCD9340 over SLIMbus) the microphones record
-digital silence on roughly half of all boots. Register dumps look
-correct because they are served from the regmap cache, but the
-writes never reached the hardware: the WCD934x digital core ignores
-register writes while its MCLK/sysclk is off.
+Commit d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular
+dependency") introduced nbd_reclassify_socket() to prevent lockdep false
+positives when NBD sockets are used in memory reclaim paths. While
+nbd_add_socket() reclassifies newly added sockets,
+nbd_genl_reconnect_sock_cb() omitted this call when replacing dead
+sockets during reconnection. Consequently, reconnected sockets retain
+the generic socket lockdep class and trigger false-positive lockdep
+reports.
 
-wcd934x_comp_init() runs with MCLK off unless the SoundWire master
-happened to probe first and enabled the clock through
-wcd934x_swrm_clock(); __wcd934x_cdc_mclk_enable(false) then leaves it
-running because the SWR clock bit is set. Probe ordering is not
-deterministic, which matches the random good and bad boots.
+Fix this by reclassifying the replacement socket in
+nbd_genl_reconnect_sock_cb().
 
-Enable MCLK before wcd934x_comp_init() and leave it enabled, which is
-what the good boots already do. With this change 8 of 8 boots had a
-working microphone (before: about 3 in 5 silent).
-
-Enabling MCLK only around wcd934x_comp_init() (and disabling it
-again afterwards, as wcd934x_enable_efuse_sensing() does) was not
-enough: 2 of 4 boots were silent again, so later writes made while
-the clock is off are lost as well. An alternative would be to mark
-the cache dirty and resync whenever MCLK goes from off to on; this
-patch takes the simpler route at the cost of keeping MCLK running.
-
-The fault was found, the change written and the boot tests run with the
-help of an AI coding assistant (Claude Opus 5.5, Anthropic); I reviewed
-the change and the test results.
-
-Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
-Fixes: a61f3b4f476e ("ASoC: wcd934x: add support to wcd9340/wcd9341 codec")
-Link: https://patch.msgid.link/20261109-wcd934x-mclk-v1-1-ab86342e7ead@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fixes: d532cddb6c60 ("nbd: Reclassify sockets to avoid lockdep circular dependency")
+Reported-by: syzbot+d7d72f3d467710442af0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d7d72f3d467710442af0
+Signed-off-by: Guilherme Giacomo Simoes <trintaeoitogc@gmail.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261112105939.260856-1-trintaeoitogc@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/wcd934x.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/block/nbd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
-index caca5cc251004..120d46cd54283 100644
---- a/sound/soc/codecs/wcd934x.c
-+++ b/sound/soc/codecs/wcd934x.c
-@@ -2995,6 +2995,12 @@ static int wcd934x_comp_probe(struct snd_soc_component *component)
- 	/* Default HPH Mode to Class-H Low HiFi */
- 	wcd->hph_mode = CLS_H_LOHIFI;
+diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
+index ffce519bf0087..b2b27f90a7ed4 100644
+--- a/drivers/block/nbd.c
++++ b/drivers/block/nbd.c
+@@ -1356,6 +1356,7 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
+ 	sock = nbd_get_socket(nbd, arg, &err);
+ 	if (!sock)
+ 		return err;
++	nbd_reclassify_socket(sock);
  
-+	/*
-+	 * The digital core drops register writes while MCLK is off, but the
-+	 * regmap cache still records them. Keep MCLK running so the init
-+	 * sequence below and later mixer/DAPM writes actually reach the codec.
-+	 */
-+	__wcd934x_cdc_mclk_enable(wcd, true);
- 	wcd934x_comp_init(component);
- 
- 	for (i = 0; i < NUM_CODEC_DAIS; i++)
+ 	args = kzalloc_obj(*args);
+ 	if (!args) {
 -- 
 2.53.0
 
