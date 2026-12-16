@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435181;
-	b=RT8wAV3Anmqy9Cd9bpZMTcbzyNgpEwYG5p9DE4F7jmr508U2ti9U3MaLdDWcKuggs2AK
-	 +CaugJnsd12rHnx3YOAEePhozrK8HuTosJqB5tGcQ6gsTebz0JBkfaKPjPbsx/JPe2LXL
-	 H5+k4pPH7qD3ngSQYTZC0D4IL3flZd/P+2sYs1JR8LEvKTbDkg5wXzUMDt9pibrcZYLTn
-	 uEbvpFj04jNCqcajg6OMev7MZIFdQKCvKqNvYljWidNt/rPm9hsd4OEY11XIGIh8VzBHV
-	 Tmv94VbTjM5dAIcMhEDvYX8JpOYunQxxRyWE2pmp6gXZqCylq0Mh2EONZ85Y24KglOQ==
+	t=1797435184;
+	b=3NeR3GcDE45q5jM2wN2RBY/1V//sk1WezF+1FEanEvwqEw7of8KH6DAl4xU8n6MWwfN0
+	 zlPdv6MS6SP0tcjwFrYUPyIyTxbyzHCxONk2tb8ctUPaSXIbQQiNE1YIxJWuu4rBnZD9q
+	 AA3IAET2Wtc21r44NYgZydEX57Tr4aO8YkZPfMmwwXoL4gDhNERMLS1vUgnfXATmN+rIx
+	 qQmHtmY7cSKmo7nRHvsFmCp1Oix+gzwjuSZUNjCWOpfEvJ6sy/oXxd3CXR3+TQ4RLHgVx
+	 S5po7eBkRhLUIu+XOEqIodRqBMpe5MSkSL5Zt4vRbSc5oSXkDF40btHMKWvo9vcSWbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HoQnDL9fKQgoFSateqQ5HxVLobhDVL6lkzxxdeFEMjc=;
-	b=uZ0E0QkiOcpst0IBh/I1VgkphL8HlfaHdlVc6obqSprfCfdRrj8alajQgYsdjorm7shw
-	 HJ2bkvKIQMo1nXr8WQ2rp4/9iq1B5dQglVKSvbyrV4xfh2fuGxgXfA0zQyY5GZEUcLV/s
-	 bsZrDhY/8HJBYqOvrBBZM8fMmwPK9lMzpGU91MPf9vJqYKwJ+j+ORoLgRD5hmYStE0mIi
-	 vPp8Ty+9YL13dDmj+n7CjEVDiwVedfrLvabv6cREKk1pAqRSapBwRT/LEIePwRqiM60n1
-	 ir/+BS08NtPEYmtWfqkzROTznnfa9JiMiH61qJFPuA5cEPTGydfdexxfFJXL6BrZcBA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6JdOIGyXDuS8UtdNTuyY8C8v+D1NtgSWj/PBXmOxgYg=;
+	b=yRnzI87Zzp6PTHN5xBl9LgiBGXrNRYrCqfajkyFV9zw8ZKYw8q4M1hcq7UHT7prrUJil
+	 c1h5XhITwBOank6UuRIIKuTCgvVUtGVdRZFrfF4i6iHysa5VNryUtG2u7YvJAMBYMBnLR
+	 c6L5iXUZzGKrEEsyyF4NgfgGi8cY8mU/IpEI61N4LQvHVQr0e7yqhz73qBUoYiiVixzid
+	 Wyf7MMDqN+iucRDB/Ar5dANg6sNrcCYafjZT995BlFMDhADgTTxFRvGDhSoUlG1TOROX9
+	 ZhkzolLEBWB5WMDV+/CJQx8pFqNza4IwVJDd1TyWc4zNNJL+g72jHyZ8yfzPVHgs/Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrUzvLcl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk6KT7my;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A80606A320;
-	Wed, 16 Dec 2026 15:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686F6606A324;
+	Wed, 16 Dec 2026 15:33:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrUzvLcl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD2971F00936;
-	Wed, 16 Dec 2026 15:33:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zk6KT7my
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A691F00936;
+	Wed, 16 Dec 2026 15:33:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435181;
-	bh=HoQnDL9fKQgoFSateqQ5HxVLobhDVL6lkzxxdeFEMjc=;
+	s=korg; t=1797435184;
+	bh=6JdOIGyXDuS8UtdNTuyY8C8v+D1NtgSWj/PBXmOxgYg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VrUzvLclRw32/AOTJUD8LLXXJUOpAKZroTBIzJnjWkaJaMa03CcJ/ECx6vWmZiJnv
-	 a0yPJ+IFOlxBCxqbHI4dGpkoOX2HMQm+qyuvgqO6qRns5iUz084RVUg5toNlMY9Scx
-	 GRO9GRGZx6lxiI2R430d6htqEp8F7cWlT3hmptV0=
+	b=zk6KT7my/43qVj69lngJaH/95apImDFFCHSy/Fpa5z78fOCDHRjrJyzTUxhRqKVbO
+	 7KACfmcZxw1VjZWsV8t/taJpcXOMDdbP66W9E2uPzZqrngSlVXTLLPJM/PvMbSaxG/
+	 ztHAME+z6Y1Ks2VYFLbT2MhYRLY7ppYlv9CBrUZE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brajesh Gupta <brajesh.gupta@imgtec.com>,
-	Ryan Brue <ryanbrue.dev@gmail.com>,
-	Guillaume La Roque <glaroque@baylibre.com>,
-	Alessio Belle <alessio.belle@imgtec.com>
-Subject: [PATCH 7.3 0607/1124] drm/imagination: Fix the value of ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP
-Date: Wed, 16 Dec 2026 15:45:48 +0100
-Message-ID: <20261216145357.818575506@linuxfoundation.org>
+	Benjamin Cheng <benjamin.cheng@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 0608/1124] drm/amdgpu/gem: reserve fences on the VM root PD
+Date: Wed, 16 Dec 2026 15:45:49 +0100
+Message-ID: <20261216145357.841535093@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,49 +62,47 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ryan Brue <ryanbrue.dev@gmail.com>
+From: Benjamin Cheng <benjamin.cheng@amd.com>
 
-commit c8f6ef3d41ea781227869e11a625a6fae574af57 upstream.
+commit 1893e8261de741e97e572ebfdb610e08b3953363 upstream.
 
-The firmware takes "prevent all overlap" from bit 1 of a compute
-command's flags; bit 2 is FORCE_TPU_CLK. The kernel has used bit 2 since
-the FWIF headers were added, so the firmware has never seen
-DRM_PVR_SUBMIT_JOB_COMPUTE_CMD_PREVENT_ALL_OVERLAP.
+When creating a BO that shares the VM root PD's resv, TTM eviction
+fences are added to the resv, and there is another fence added for the
+BO clear job.
 
-On a GX6250 (MT8173), a compute job overlapping fragment work from
-another context hangs both data masters. With every compute job
-submitted with bit 1 set, a test that hit the hang on every run no longer
-does; with bit 2 set instead it still hangs.
-
-Fixes: a26f067feac1 ("drm/imagination: Add FWIF headers")
+Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 6b69c31ef097bf89ce1ba28c58ec30435001d526)
 Cc: stable@vger.kernel.org
-Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
-Tested-by: Guillaume La Roque <glaroque@baylibre.com>
-Link: https://patch.msgid.link/20261120-rbrue-suez-pvr-compute-overlap-flag-v2-1-ca2b0d3adb4e@gmail.com
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h
-+++ b/drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h
-@@ -74,7 +74,7 @@
-  * Flags supported by the compute DM command i.e. &struct rogue_fwif_cmd_compute.
-  */
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -475,6 +475,14 @@ int amdgpu_gem_create_ioctl(struct drm_d
+ 		if (r)
+ 			return r;
  
--#define ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP BIT_MASK(2)
-+#define ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP BIT_MASK(1)
- /*!< Use single core in a multi core setup. */
- #define ROGUE_COMPUTE_FLAG_SINGLE_CORE BIT_MASK(5)
++		/* ttm_bo_init_reserved() + clear fence */
++		r = dma_resv_reserve_fences(vm->root.bo->tbo.base.resv,
++					    TTM_NUM_MOVE_FENCES + 1);
++		if (r) {
++			amdgpu_bo_unreserve(vm->root.bo);
++			return r;
++		}
++
+ 		resv = vm->root.bo->tbo.base.resv;
+ 	}
  
 
 
