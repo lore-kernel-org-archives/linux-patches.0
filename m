@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443049;
-	b=b1e/7qgl0z/Vy1oxbkk7ONlWNkr41Xsz8MWernd0U9oqVA0kBBfBgG+n4XWqT8gaM2Ab
-	 s0kB9v/YfWqn2K3U03yMno3YeT5FUvw1Hm9J5KWp6XPdo3VUcPdxUcUwzSxaH6urUslF3
-	 6mW7keap02nVu/pS+cpa/j45PlDzhUUfRiRyBUvu7HZVWlCWG1whNfu5NF8M1x/PJwWj9
-	 zZDewZhqceRst2r5o8IAbEbYHKAUtVcDBrNOzXZ92a2DDF9WXEM1Yn9hVA6124P2bpKdx
-	 9slOec5uE2j2KSxldNnMsMAgpfobd5NLuJXScWZsNTC/j7IsVyTJtrzmBJ6oPSVVVzg==
+	t=1797443052;
+	b=Ppre9Hf5FLupbv0+UzJBLxABppmoKWjd+alBBk7klxl7VkmHtCBNgN9tLHwTSoYRmeE8
+	 DWBT08WIDwDb5B61pmWt5R04vLi6pTzYgyo7oGXBptzhfMNslfH+kt7HS2LOUgrEl5CrK
+	 NFKfmodGvcQXDoOLTgmfeiXf6LnlewnlgludrUpR7WyI0LphG31v5IMZC+G8B1Fo4ydG5
+	 4YVYbVf+DZJBIePCD3RS8zqCTfqjnuKocMpb1Y4ppETY2SLe9BxHOU53rq5ezfQwYCEla
+	 Rqt/lRamwd+K8K87Xfo0OJ5rQ+k3hXky6ssGGIdt3D2EgO6lisgvVlXdwpYUws2qpug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443052;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0QQx40ptbdf8BKQrW+jD5FHsqj2BCGrWUvRgPW0OcL8=;
-	b=IadmkecjK/QjoZcGfy+dAvHCYfhD9vKQWF3N/yiWrft11J41e8GQY1ccTx//O0LydtS5
-	 UhN9kQ+CLzZfuuMTsBCBO8wqzFfmhliB4E/NWv9wpQ7QV+UTd5Few8TQqZEhgwb9Q/rOz
-	 3Uw9BR6/Fbk2GUGrr2OpKrGwCZQRDSGWtj85iirK52sctKgK2hWcVO6O3jioMWT+/lbXb
-	 u9lq807rKO7nV4atBSRhLQd2CnT+xaBmfEsrs7kJ4rykiYjSwISqf0+josvLR6PbSN3D/
-	 LjQzhcEDyDDHyW6g18+T5Co4oeaX8VMDGzKEB98e1VYlz10TMtahFJx5smBdNsQw1rA==
+	bh=J14c9Focr7sHYRQTSvk3pVe/sAQ+feuBzcJjkm0zpdM=;
+	b=mNO8qg0jKSSSMRK0EPqfYbClrIgpo8itdxNA06XELwxwrMoE8orlbTAkoswn8iul36mC
+	 MBUl8Lzj0eMF9ZjLldF9dIv7SxtlbqyNBGJijhe4+pQklDiz2QY7Bu5/Odsv3GrQvuNjC
+	 ChecpkBKEHxkgQZEaoEo5UOQpL9J2ErT29fzl91Au2ala1SrXUjqtB/urMxggnAseYzC7
+	 oygNMaRDEWSxL+0WlaPKq1mnd10JD0kjRVwc8iThggpUkS+lUL9uRZG9+yOXZcn01HVXr
+	 p9YmyWP706mvcDdY4DoRvog8CWx6BVzTPXhRmpznBHAqAlHbQTt8Yh8xra/MSBLMbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDetTFLZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AfC0OA2m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B10B606A32C;
-	Wed, 16 Dec 2026 17:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19EA2606A31D;
+	Wed, 16 Dec 2026 17:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDetTFLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB12C1F01567;
-	Wed, 16 Dec 2026 17:44:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AfC0OA2m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7554B1F01562;
+	Wed, 16 Dec 2026 17:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443049;
-	bh=0QQx40ptbdf8BKQrW+jD5FHsqj2BCGrWUvRgPW0OcL8=;
+	s=korg; t=1797443052;
+	bh=J14c9Focr7sHYRQTSvk3pVe/sAQ+feuBzcJjkm0zpdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zDetTFLZXAEIvvS1rRVQt5AtkKbY0JG0ek4KPoD/3Cx6drvh34/+2qws+sXmQFEJ1
-	 xkga8LCb6+weTT8Q4u8IHLoNBkdyY8WlZ2ACYWnJ2NPLtsUZmq81YsGBdvgjsp/m3W
-	 /vbmvCFPO62sO6TgCcfV+2bguzsl/RO9S3tNy5xA=
+	b=AfC0OA2m8cIMDtxD733dTEHktKf68jGYNW7ntlfvMJTMcP39jaG5duJkwdH9p8aFa
+	 nbHJ7DscgS/pN6BreBpXpR8T3HCVaOjInccgcb2bccuZL0+T2esqc4vnfgSh8D3SYb
+	 n86s4ATiCoUaFEqh6SpdcGsoVK4mSTR9w/FQjk0g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -47,9 +47,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sean Christopherson <seanjc@google.com>,
 	Andreas Ziegler <dev@andreas-ziegler.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 255/631] KVM: x86: Introduce helper to check if vector is set in Hyper-V SynIC
-Date: Wed, 16 Dec 2026 15:47:11 +0100
-Message-ID: <20261216145300.893917170@linuxfoundation.org>
+Subject: [PATCH 6.6 256/631] KVM: x86: Introduce helper to handle Hyper-V paravirt TLB flush requests
+Date: Wed, 16 Dec 2026 15:47:12 +0100
+Message-ID: <20261216145300.922040892@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -73,55 +73,96 @@ Content-Transfer-Encoding: 8bit
 
 From: Vitaly Kuznetsov <vkuznets@redhat.com>
 
-commit 0659262a2625ca3e4061796cd4f4935091220056 upstream.
+commit af9d544a452114eb54638015544b884e1befd0fb upstream.
 
-As a preparation to making Hyper-V emulation optional, create a dedicated
-kvm_hv_synic_has_vector() helper to avoid extra ifdefs in lapic.c.
+As a preparation to making Hyper-V emulation optional, introduce a helper
+to handle pending KVM_REQ_HV_TLB_FLUSH requests.
 
 No functional change intended.
 
 Reviewed-by: Maxim Levitsky <mlevitsk@redhat.com>
 Tested-by: Jeremi Piotrowski <jpiotrowski@linux.microsoft.com>
 Signed-off-by: Vitaly Kuznetsov <vkuznets@redhat.com>
-Link: https://lore.kernel.org/r/20231205103630.1391318-6-vkuznets@redhat.com
+Link: https://lore.kernel.org/r/20231205103630.1391318-8-vkuznets@redhat.com
 Signed-off-by: Sean Christopherson <seanjc@google.com>
+[ Context adjustment in arch/x86/kvm/hyperv.h: commit 51383f32fe9e
+  ("KVM: x86: Make Hyper-V emulation optional") is already applied in
+  6.6.y, so the #else branch follows kvm_hv_vcpu_flush_tlb() and already
+  provides the !CONFIG_KVM_HYPERV stub. ]
 Signed-off-by: Andreas Ziegler <dev@andreas-ziegler.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/hyperv.h | 5 +++++
- arch/x86/kvm/lapic.c  | 3 +--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ arch/x86/kvm/hyperv.h     | 13 +++++++++++++
+ arch/x86/kvm/svm/nested.c | 10 ++--------
+ arch/x86/kvm/vmx/nested.c | 10 ++--------
+ 3 files changed, 17 insertions(+), 16 deletions(-)
 
 diff --git a/arch/x86/kvm/hyperv.h b/arch/x86/kvm/hyperv.h
-index bfc21afa738bc..d027b0f9362f1 100644
+index d027b0f9362f1..1dc0b6604526a 100644
 --- a/arch/x86/kvm/hyperv.h
 +++ b/arch/x86/kvm/hyperv.h
-@@ -107,6 +107,11 @@ int kvm_hv_synic_set_irq(struct kvm *kvm, u32 vcpu_id, u32 sint);
- void kvm_hv_synic_send_eoi(struct kvm_vcpu *vcpu, int vector);
- int kvm_hv_activate_synic(struct kvm_vcpu *vcpu, bool dont_zero_synic_pages);
+@@ -249,6 +249,19 @@ static inline int kvm_hv_verify_vp_assist(struct kvm_vcpu *vcpu)
+ 	return kvm_hv_get_assist_page(vcpu);
+ }
  
-+static inline bool kvm_hv_synic_has_vector(struct kvm_vcpu *vcpu, int vector)
++static inline void kvm_hv_nested_transtion_tlb_flush(struct kvm_vcpu *vcpu,
++						     bool tdp_enabled)
 +{
-+	return to_hv_vcpu(vcpu) && test_bit(vector, to_hv_synic(vcpu)->vec_bitmap);
++	/*
++	 * KVM_REQ_HV_TLB_FLUSH flushes entries from either L1's VP_ID or
++	 * L2's VP_ID upon request from the guest. Make sure we check for
++	 * pending entries in the right FIFO upon L1/L2 transition as these
++	 * requests are put by other vCPUs asynchronously.
++	 */
++	if (to_hv_vcpu(vcpu) && tdp_enabled)
++		kvm_make_request(KVM_REQ_HV_TLB_FLUSH, vcpu);
 +}
 +
- static inline bool kvm_hv_synic_auto_eoi_set(struct kvm_vcpu *vcpu, int vector)
+ int kvm_hv_vcpu_flush_tlb(struct kvm_vcpu *vcpu);
+ #else /* CONFIG_KVM_HYPERV */
+ static inline void kvm_hv_setup_tsc_page(struct kvm *kvm,
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 3838bd506763c..79c9bebb47c81 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -498,14 +498,8 @@ static void nested_save_pending_event_to_vmcb12(struct vcpu_svm *svm,
+ 
+ static void nested_svm_transition_tlb_flush(struct kvm_vcpu *vcpu)
  {
- 	return to_hv_vcpu(vcpu) &&
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index dbb39edfce4b8..31ee06206cb04 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1489,8 +1489,7 @@ static int apic_set_eoi(struct kvm_lapic *apic)
- 	apic_clear_isr(vector, apic);
- 	apic_update_ppr(apic);
+-	/*
+-	 * KVM_REQ_HV_TLB_FLUSH flushes entries from either L1's VP_ID or
+-	 * L2's VP_ID upon request from the guest. Make sure we check for
+-	 * pending entries in the right FIFO upon L1/L2 transition as these
+-	 * requests are put by other vCPUs asynchronously.
+-	 */
+-	if (to_hv_vcpu(vcpu) && npt_enabled)
+-		kvm_make_request(KVM_REQ_HV_TLB_FLUSH, vcpu);
++	/* Handle pending Hyper-V TLB flush requests */
++	kvm_hv_nested_transtion_tlb_flush(vcpu, npt_enabled);
  
--	if (to_hv_vcpu(apic->vcpu) &&
--	    test_bit(vector, to_hv_synic(apic->vcpu)->vec_bitmap))
-+	if (kvm_hv_synic_has_vector(apic->vcpu, vector))
- 		kvm_hv_synic_send_eoi(apic->vcpu, vector);
+ 	/*
+ 	 * TODO: optimize unconditional TLB flush/MMU sync.  A partial list of
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index afff667c8ad9f..a2109f4864f30 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -1176,14 +1176,8 @@ static void nested_vmx_transition_tlb_flush(struct kvm_vcpu *vcpu,
+ {
+ 	struct vcpu_vmx *vmx = to_vmx(vcpu);
  
- 	kvm_ioapic_send_eoi(apic, vector);
+-	/*
+-	 * KVM_REQ_HV_TLB_FLUSH flushes entries from either L1's VP_ID or
+-	 * L2's VP_ID upon request from the guest. Make sure we check for
+-	 * pending entries in the right FIFO upon L1/L2 transition as these
+-	 * requests are put by other vCPUs asynchronously.
+-	 */
+-	if (to_hv_vcpu(vcpu) && enable_ept)
+-		kvm_make_request(KVM_REQ_HV_TLB_FLUSH, vcpu);
++	/* Handle pending Hyper-V TLB flush requests */
++	kvm_hv_nested_transtion_tlb_flush(vcpu, enable_ept);
+ 
+ 	/*
+ 	 * If VPID is disabled, then guest TLB accesses use VPID=0, i.e. the
 -- 
 2.53.0
 
