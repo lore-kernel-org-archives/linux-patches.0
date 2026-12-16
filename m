@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443795;
-	b=NC9uHGd3D0iTchlTMd67kefqv+TlbubEey/JPAwremNquCIXTeqEFlFst3xsKVtUUS0u
-	 6qUetlpY9QTkUR9J9ZN9Zmu65hGLsXhfKV5h8T/7p8+CMKAc0wy0c/OVrr9ebJUv1UdTh
-	 qZvLMvON71hog8fuMVdmv60U9ulHAtvuf0U7X47Km/OLM/EHn9n64KgGH0GGeiD31NV61
-	 vti+72wsZzIxEXe0YL+pwTyikeDcX39txH/QuuB5uTSDrVjSqIdsD6A73L5yDgkEFvJ0C
-	 uWsjqrUeJh05H0/ZEOOcn6zPrh8VIReEFFOgmvHY+NtedpWT9PaSVTHGO8exHsb2ecA==
+	t=1797443798;
+	b=wsGzQXLuCYYfvhLAepcRcJdbvRWHjsL9uWd61VZ2MygZSXUrqenvyzZPD6Y0WEjMKDTB
+	 ZavYAU5d1FeE5jxR6DLrtQm6/ox1YAphZYSQ36uo8qMO+gJna1Bgldsayvt6zUCIwo7Kk
+	 JU5PhFAmLTG4IfRUnkBy3mP6kgSszA0a77xYKVKfZoVNW7edmh6H+/et19e97hBR7VJ0Z
+	 kFU270GIAfNFrpuhTbxFWsjv85ZdgE5AXlKNKalIjjkPsNL5H6A7EmTbrZfTK63K5JAq2
+	 BLoUmvLL+bdShSywJQUTnap+eXVYT6YhbJaj2HKO9nBSoasIehjCg7NjTZH9wy+jSRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8DMzjwSQ9z9S1NtklQ8b25YXnHSQZv7s6u1hUloSV3I=;
-	b=jIORrXB8ODDxZfLsUfQOyhZdA44w8mkyJniZ6O4yKN4ZhB5bPuevMSy3/yFi28SXs2XS
-	 TQi8qlH76U/+YN14S9PNIMUT6FSqANKpHzc9UgO5gAhx4zPHpp7vAZXZTr9Jri1zU1rLE
-	 uPExWUdtXX/irq2u9yb7g5knIGHAAlnLDYM1+kxiD2GfBXrQDQJEPjgy3QKgFKUzdoQal
-	 vgEXu6l28OxjIHAJeSb0gsnuCap/KetnhK+9io/E9o6JHGw1Wn+q1CgZkEkHrTT80iUoE
-	 pleROdqxtlSU9j171UbGDF3NJI6x99w9LX4w54Baw/IU/y1sRbAiS2oc6wSMKxQj53w==
+	bh=Ae59WTyvJetKiJZsPRMoxgH65aeeXZbnZ9pGN/gS2BA=;
+	b=aKPSpsYOAIVE4lmAAPRbX95Uh61NAiIZVBrt/w4UVXl7xr1nlQFhmf7H6AS4t1Db8iWw
+	 P9ixj4mAFVE2Jt5upcQeQ98R9NUI3KvxBmv847VusIjViMuvcVVQTNupWgnBtHYWjNgLk
+	 IZY1i57s4OVm7AcQkeP2dBER3QXaTrY8JoNmxRy/7OzOHgAadczMNT2ughm9nOwN5169h
+	 6Zeyi5C+0FwFJRRcHEx/O5z/oSpy0tw1WheDUkIy14390a5eVT9BjA5m431Y9jF4gmyC1
+	 9/xwXzK0EJSKvLDopJFfmkR5RQAcCjaVd5vMsOD+jEO58aIQ+0wJunBjnw6q6xTApMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkPFuFuv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vaPbupbG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFB3606A31D;
-	Wed, 16 Dec 2026 17:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3971B606A31D;
+	Wed, 16 Dec 2026 17:56:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkPFuFuv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07B41F01562;
-	Wed, 16 Dec 2026 17:56:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vaPbupbG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87B981F00936;
+	Wed, 16 Dec 2026 17:56:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443795;
-	bh=8DMzjwSQ9z9S1NtklQ8b25YXnHSQZv7s6u1hUloSV3I=;
+	s=korg; t=1797443798;
+	bh=Ae59WTyvJetKiJZsPRMoxgH65aeeXZbnZ9pGN/gS2BA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkPFuFuvEbI+d9LwMX3LIximn/ohUFVPAQLVX7mw/fawh3Hv9N6s+GOcMNM4vELFq
-	 ikwsUXxhA9nWXHpRFs+CH7S78yM+v0RaNG4Zakl2flVO03lb1uyRuNKB7qaWKAGht6
-	 ojeEIK55zDzO/tugBQad/XtCHsJyE5+0m13FWJxM=
+	b=vaPbupbGhQ5hkTDzEpf0Jz8H1xk/C7L+aDFco7J3VsbDZNmRBLr28N95Dd+Oxq8b2
+	 n7zye6ZYH8KrcyWdk04JMCBX8L+NhN4IhqHVGHWBocAKfrHwZBRyhThQWQATgfOnvC
+	 qBA2b8f30jfRvQor6MpzAiaTy4cqU6aZ3zw571Uo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Paul Moses <p@1g4.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 513/631] tcp: Skip congestion control updates for the same instance
-Date: Wed, 16 Dec 2026 15:51:29 +0100
-Message-ID: <20261216145307.833025145@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Yu Zhang <yuz08559@gmail.com>
+Subject: [PATCH 6.6 487/631] usb: gadget: f_printer: fix pnp_string use-after-free on reconfigure
+Date: Wed, 16 Dec 2026 15:51:03 +0100
+Message-ID: <20261216145307.029247804@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,42 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Yu Zhang <yuz08559@gmail.com>
 
-commit 39920e20d7e3adea0ae70955bd7984d7f54c9c16 upstream.
+commit 3cd2ba6950de2c3fa8eea06b394c511b19144dc4 upstream.
 
-bpf_struct_ops_map_link_update() invokes the subsystem update callback
-even when the link already uses the new map. For TCP congestion control,
-tcp_update_congestion_control() then adds and removes the same list
-entry, which can corrupt tcp_cong_list.
+f_printer_opts_pnp_string_store() replaces opts->pnp_string with
+kfree(old) + kstrndup(new) under opts->lock only, with no opts->refcnt
+guard, so the IEEE-1284 ID string can be changed while the function is
+bound and the gadget is enumerated.
 
-Return success without changing the list when the old and new
-congestion control ops are identical.
+printer_func_setup() answers the host GET_DEVICE_ID class request from
+(soft)irq context and reads the string with no lock:
 
-Fixes: 8fb1a76a0f35 ("net: Update an existing TCP congestion control algorithm.")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Moses <p@1g4.org>
-Acked-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261204064347.1236840-1-p@1g4.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+	value = strlen(*dev->pnp_string);
+	...
+	memcpy(buf + 2, *dev->pnp_string, value);
+
+dev->pnp_string points at &opts->pnp_string, so a concurrent configfs
+write that frees the old string races the setup read -> use-after-free.
+
+KASAN, a configfs writer racing a host GET_DEVICE_ID (reproduced over
+dummy_hcd):
+
+  BUG: KASAN: slab-use-after-free in strlen+0xe/0x40
+  Read of size 1 at addr ffff888005036000 by task swapper/1/0
+  Call Trace:
+   <IRQ>
+   strlen+0xe/0x40
+   printer_func_setup+0x410/0x890
+   composite_setup+0x67e/0x4690
+   configfs_composite_setup+0xbb/0xd0
+   dummy_timer+0x1934/0x1e40
+   __hrtimer_run_queues+0x1b6/0x410
+   hrtimer_run_softirq+0x13a/0x260
+  Allocated by task 3486:
+   kstrndup+0xb2/0x130
+   f_printer_opts_pnp_string_store+0x3f/0xf0
+   configfs_write_iter+0x1a7/0x250
+   vfs_write+0x5df/0x940
+   ksys_write+0xfd/0x1e0
+
+The setup path runs in atomic context and cannot take opts->lock, so
+serialize by refusing to change pnp_string while the function is
+instantiated, exactly as the sibling f_printer_opts_q_len_store() already
+does for q_len.  While the function is bound the string is then stable
+for the lifetime of the live reader; it can still be changed when the
+function is not linked into a gadget.
+
+Fixes: 24b7ba2f88e0 ("usb: gadget: function: fix dangling pnp_string in f_printer.c")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Yu Zhang <yuz08559@gmail.com>
+Tested-by: Yu Zhang <yuz08559@gmail.com>
+Link: https://patch.msgid.link/20261015084658.70918-1-yuz08559@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/tcp_cong.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/gadget/function/f_printer.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -151,6 +151,9 @@ int tcp_update_congestion_control(struct
- 	if (ret)
- 		return ret;
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -1269,6 +1269,11 @@ static ssize_t f_printer_opts_pnp_string
  
-+	if (ca == old_ca)
-+		return 0;
+ 	mutex_lock(&opts->lock);
+ 
++	if (opts->refcnt) {
++		result = -EBUSY;
++		goto unlock;
++	}
 +
- 	ca->key = jhash(ca->name, sizeof(ca->name), strlen(ca->name));
- 
- 	spin_lock(&tcp_cong_list_lock);
+ 	new_pnp = kstrndup(page, len, GFP_KERNEL);
+ 	if (!new_pnp) {
+ 		result = -ENOMEM;
 
 
