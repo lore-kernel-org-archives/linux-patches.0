@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444257;
-	b=OBSty6qph40l6lJuOGCzSU4UIM5+IDMXazUyDSvY/S8ImpAzCeq4/aNa91+si0wrnohw
-	 N8BmapV1x6s3hiozpXvon+L3RDYYdFiUXoYnggj/rq9EVNrR4kAfX1F+X4wZFWjGPkNLm
-	 4VNvywotFs752TzCWJeANS26REQPguipr/UdsZzu0T0jLUDiIny9ynyUcq8/UAXTsXRoL
-	 Os7NeX6oMLfFNoI41zeORKy85LdItzeCABpep/6PL31K+aKeCwGMqwzYZMEKwRqA0GEqs
-	 mobkAPgofD3PW0NWnGL+4VpPZt5qH5NQzHTYbHtHA3FXCC9jQivZytgV1vMhGk2eP1g==
+	t=1797444259;
+	b=M5YYn58bVkx+2xAYdV3hZVAGFugfnVP616ZXl4XGNW4JrMlLxUPfhyPsNdAlEwVyVFDQ
+	 oHrly3pBMjvpTvdnvu1kH52ZT7DVVAx0Ohw1FTrJicoCLmQcvvkNp61UpCc1MaWFUY4rJ
+	 WwqF/5YKNSfdC+jnPs80TMhs9oaagpNEZzZLkQfc/tUfGlixO0mZwDPa/zji3xcnMiWEz
+	 uQmK5iOIE8UfaTVxUBD4uEzxA4iwcuFriFvp2lFWAiDazAyRj4Z72WxlsY12AtYLRmYQU
+	 uqApzUc3Q929vdONKBj86cl8DhlOYDB4MqEWa/3JXfiw3/iBRnMrgvLvYwgph5qqQug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l+8++6fNEQ04V9/PnVk6si8JWy6OtU3+NObi0Wy9LNk=;
-	b=zsT1zADiRR5rw09TXPRdi8bIaWQPt2aZtsKwqn5LxSBaqdc59rjPxfY2/gjA95Slu0j4
-	 RJxQyNH1J8bnP4uqen5edBGm1zcQvHpv4r4oUSq4cGGaGj7SEuSrqDj97gE0ABJSEdZWZ
-	 oFSyukkpK6vg4BRdr/ovmT/1XiFsaZoHoc15Mk977BRcPpFTT+zBLaxe1WCJdWd8MIy5R
-	 j4ZnCsb46WBSVRmoySlT9oEhLeWTyskv7iRpk1rLRfNY21t3cydaihUwZHSruh1mLDw2S
-	 pr2Chpf9lqoE6DI3K94nmMjB/3wyNLy9Xl03JNx/FSupaVzI1hd3mkKwUy6QvrO/5RQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+sg0CE7rlXxp7ZGqCBLVhl11Xq8y8iOVA41AkED6ETs=;
+	b=rn5N0D8eoYClG4aWRJlkxkfLHB4DUrQP4MbJMoNTPWiWIaqAdCii8x6xthxGtVLu9Qr9
+	 Bv+Z60Z1H+FmI0V0PmduCD9II6e/0y0TADaSRS4CRrHGzelPo4bCdd9iqSSItfAJErtOz
+	 NPvJCalC0JkeZDLXms+Thw0UooSN0PV9lYXzajiZfV1AslrQk7V14f5Nl+CiVvqNzttMk
+	 zp+eQuInhGXmWqh3e4e6Zi93Y+0XFZ5jf7CpqmWVpMbBlb1dHoHfWdcIkiJa4iryiyhCM
+	 vwN7v23LBmSrPjqOuw2coHBTjwafFmtr5AXZoOx6MVIoNbWEi0R2p69lDnTjM8UKYnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4ex54r5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDcX3gWq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08040606A69B;
-	Wed, 16 Dec 2026 18:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9262606A6B2;
+	Wed, 16 Dec 2026 18:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l4ex54r5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFA21F00936;
-	Wed, 16 Dec 2026 18:04:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DDcX3gWq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE8B1F00936;
+	Wed, 16 Dec 2026 18:04:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444256;
-	bh=l+8++6fNEQ04V9/PnVk6si8JWy6OtU3+NObi0Wy9LNk=;
+	s=korg; t=1797444259;
+	bh=+sg0CE7rlXxp7ZGqCBLVhl11Xq8y8iOVA41AkED6ETs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l4ex54r5LHYyLn03XjE7fotAAX+9fPoBBm3i+1QiLwkBYrGBRoazoupILs8JTQSYe
-	 LWToRH+HqaB2EKzQyMVh9phBEw/LDbzsAAp7MNmV5ympREM4cwTh1UZfYzfKEZNvLn
-	 XAc6AY6FjnKCREwEJAPmtmwzQ2/GS75yrIKEwNDE=
+	b=DDcX3gWq2MvMrF2cFhVoox01F7ZLToRf1Ie+KO7mRnqhpbgBwFeb1DAFqLHx3V98P
+	 Jsc0M2nwsWYT3g49Swi1J85TXs7XJ+reAika/5qkF4nWvET76jiG49ALfMUdmgnDB6
+	 4UWqAsN8e2xd7HboRbZTapZWW9w6llioLmfIb1ZA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Xu Yang <xu.yang_2@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Peter Chen <peter.chen@kernel.org>,
+	Huan Yang <link@vivo.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 049/540] usb: cdns3: imx: fix kernel panic on remove due to kfree of static platform_data
-Date: Wed, 16 Dec 2026 15:45:06 +0100
-Message-ID: <20261216145247.526424615@linuxfoundation.org>
+Subject: [PATCH 6.1 050/540] udmabuf: change folios array from kmalloc to kvmalloc
+Date: Wed, 16 Dec 2026 15:45:07 +0100
+Message-ID: <20261216145247.551534513@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,73 +64,93 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Xu Yang <xu.yang_2@nxp.com>
+From: Huan Yang <link@vivo.com>
 
-[ Upstream commit ce05cc49d8c4d41549f53c382a1588a43cb1c0be ]
+commit 1c0844c6184e658064e14c4335885785ad3bf84b upstream.
 
-When cdns_imx_remove() calls of_platform_depopulate(), the child
-platform device is destroyed. platform_device_release() then calls
-kfree(pdev->dev.platform_data), but cdns3-imx assigns a pointer to
-a static global variable as platform_data, so kfree() on it triggers
-a kernel panic.
+When PAGE_SIZE 4096, MAX_PAGE_ORDER 10, 64bit machine,
+page_alloc only support 4MB.
+If above this, trigger this warn and return NULL.
 
-[   56.809541] Call trace:
-[   56.811982]  kfree+0x44/0x398 (P)
-[   56.815300]  platform_device_release+0x24/0x4c
-[   56.819747]  device_release+0x3c/0xa0
-[   56.823413]  kobject_put+0xa0/0x120
-[   56.826906]  klist_children_put+0x18/0x28
-[   56.830920]  klist_prev+0xb4/0x1c0
-[   56.834325]  device_for_each_child_reverse+0x7c/0xc8
-[   56.839294]  of_platform_depopulate+0x34/0x80
-[   56.843664]  cdns_imx_remove+0x34/0xcc [cdns3_imx]
+udmabuf can change size limit, if change it to 3072(3GB), and then alloc
+3GB udmabuf, will fail create.
 
-Fix this by iterating over child devices and clearing platform_data
-to NULL before of_platform_depopulate() is called, preventing the
-invalid kfree().
+[ 4080.876581] ------------[ cut here ]------------
+[ 4080.876843] WARNING: CPU: 3 PID: 2015 at mm/page_alloc.c:4556 __alloc_pages+0x2c8/0x350
+[ 4080.878839] RIP: 0010:__alloc_pages+0x2c8/0x350
+[ 4080.879470] Call Trace:
+[ 4080.879473]  <TASK>
+[ 4080.879473]  ? __alloc_pages+0x2c8/0x350
+[ 4080.879475]  ? __warn.cold+0x8e/0xe8
+[ 4080.880647]  ? __alloc_pages+0x2c8/0x350
+[ 4080.880909]  ? report_bug+0xff/0x140
+[ 4080.881175]  ? handle_bug+0x3c/0x80
+[ 4080.881556]  ? exc_invalid_op+0x17/0x70
+[ 4080.881559]  ? asm_exc_invalid_op+0x1a/0x20
+[ 4080.882077]  ? udmabuf_create+0x131/0x400
 
-Fixes: ff6d6e6c6778 ("usb: cdns3: imx: add glue layer runtime pm implementation")
-Cc: stable@kernel.org
-Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Acked-by: Peter Chen <peter.chen@kernel.org>
-Link: https://patch.msgid.link/20261019084944.2051097-1-xu.yang_2@oss.nxp.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Replaced device_is_compatible() with a direct comparison to &cdns_imx_pdata in the int-returning cdns_imx_remove() callback. ]
+Because MAX_PAGE_ORDER, kmalloc can max alloc 4096 * (1 << 10), 4MB
+memory, each array entry is pointer(8byte), so can save 524288 pages(2GB).
+
+Further more, costly order(order 3) may not be guaranteed that it can be
+applied for, due to fragmentation.
+
+This patch change udmabuf array use kvmalloc_array, this can fallback
+alloc into vmalloc, which can guarantee allocation for any size and does
+not affect the performance of kmalloc allocations.
+
+Signed-off-by: Huan Yang <link@vivo.com>
+Acked-by: Christian König <christian.koenig@amd.com>
+Acked-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Signed-off-by: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20240918025238.2957823-3-link@vivo.com
+[ adapted to 6.1.y: use the page array as in the 6.6.y backport ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/cdns3/cdns3-imx.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/dma-buf/udmabuf.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/cdns3/cdns3-imx.c b/drivers/usb/cdns3/cdns3-imx.c
-index 59860d1753fd5..ccc549466420e 100644
---- a/drivers/usb/cdns3/cdns3-imx.c
-+++ b/drivers/usb/cdns3/cdns3-imx.c
-@@ -222,8 +222,18 @@ static int cdns_imx_remove(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct cdns_imx *data = dev_get_drvdata(dev);
-+	struct device_node *node;
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index 3ba3574510743..1342037420f1e 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -118,7 +118,7 @@ static void release_udmabuf(struct dma_buf *buf)
  
- 	pm_runtime_get_sync(dev);
-+	for_each_child_of_node(dev->of_node, node) {
-+		struct platform_device *child = of_find_device_by_node(node);
-+
-+		if (!child)
-+			continue;
-+		if (child->dev.platform_data == &cdns_imx_pdata)
-+			child->dev.platform_data = NULL;
-+		put_device(&child->dev);
-+	}
- 	of_platform_depopulate(dev);
- 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
- 	pm_runtime_disable(dev);
+ 	for (pg = 0; pg < ubuf->pagecount; pg++)
+ 		put_page(ubuf->pages[pg]);
+-	kfree(ubuf->pages);
++	kvfree(ubuf->pages);
+ 	kfree(ubuf);
+ }
+ 
+@@ -205,8 +205,8 @@ static long udmabuf_create(struct miscdevice *device,
+ 	if (!ubuf->pagecount)
+ 		goto err;
+ 
+-	ubuf->pages = kmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
+-				    GFP_KERNEL);
++	ubuf->pages = kvmalloc_array(ubuf->pagecount, sizeof(*ubuf->pages),
++				     GFP_KERNEL);
+ 	if (!ubuf->pages) {
+ 		ret = -ENOMEM;
+ 		goto err;
+@@ -305,7 +305,7 @@ static long udmabuf_create(struct miscdevice *device,
+ 		put_page(ubuf->pages[--pgbuf]);
+ 	if (memfd)
+ 		fput(memfd);
+-	kfree(ubuf->pages);
++	kvfree(ubuf->pages);
+ 	kfree(ubuf);
+ 	return ret;
+ }
 -- 
 2.53.0
 
