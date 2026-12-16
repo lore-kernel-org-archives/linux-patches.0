@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434964;
-	b=d6KA4Qg46IBnFYQVTcfBW8+cFrRjI1tpM7mAGjp/W3yl2qUwpTgGI43hI2O2YrBCWc/4
-	 SsWGfQQ9nYdPazqQ9IgQs7Ga4mVFtaVDPSAFJnSLlOBzZxLEd9Fq599icg/CoSbAopi+r
-	 0n/vOrG/I8XSdxbfGbZUByknlote+h7wu3ff64Vpql2+v38TSbAGhgBJ03XahK9+wr8En
-	 QMvRWfwsScq8vbp5noCV02XdZ85GdkTmsiF4zgc2MYrQj3Q7RS7duAMTQjpJOF2EN18mk
-	 YSFBz1WAQ+HEhWXQySZxqJLdByK20uqL0F5AxUfTQFcY19PIQaZ+y7aKOWw0ZJr00rA==
+	t=1797434967;
+	b=FBPuHpbnVgmfy9Kw7kAMoX8Fx/ZsKSWPMo3bDEIsVpNUunjFpfx48MExIpWtkjXHSWzK
+	 L/eCGMr+CdqQHRGN26WjNh/ZWWcMXbrY/viYOU/6/SLozIieR91UqMJhedsI4jqjefKGh
+	 HTpcQs0QCPKqcunUrJrFDPnhngcrzNTgZNQcoY0zneZuvNfuwsqek+2jflAJb9UqVnesH
+	 fhgRes5FJUizsu57AJwZv+/zuHFJroCyq9gvCMzK+QDlZNzF0Pk0DdCH3Vfoor1fkXQ8F
+	 uPTe/uiAIOKuJ/sgxieHk2QNSMmj0w7N1xzMGctO+W0c0nHYYfttDfCyXqeXNk7nInQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434967;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oMm3zf19NTLa/RCRwUBvRQCfBcxDNsnulyozxp/TOgI=;
-	b=ngkURJuXT9lU4/1WkxWQg2gpqHafh1IbJlX+xolCHreaGJmy92cZalo9D9vjalGdBIsW
-	 aTj31BAQQcwXcjK+WMo1lYxS15obnmb6HfyMvF2DbHMKtgU5tDy51nlRMkvBaHcl2dOoF
-	 UPqKxHhCThakWfVPGIU7O1Gyq84dhsezhkn7+1ztt9F4JCwndffRboxUTMas7mEXQJMJ6
-	 MqqSSgUiXHhqt6nJPleIezl2jBtZv4CGwfAvatvA+CJcJXAfr7LTH0Rz6ZRmaxk1RK1mq
-	 0bhOnfF+yDEpBe0PXymVj1PbaaJbArnQ3nBTO631nhf3DITNQkGqDKstCB5f1L0Wnzw==
+	bh=KaAkXZCIWQ/kHO5j7Iwp36z7gAe6y8eUcUeGwHn9on8=;
+	b=jiWDB1KhdcMp8PvNRszavbEXbDahPGHA5nK19upzFhqy79oAhbG8lddh++Ht7RwdBKx7
+	 N1S7yNjDx3at3y35oaZ2gExVPtzsfxqSBwdZ43dhcdAOkqBwi/3NHtjVSzTBN5cIjzlb+
+	 Hckb5TtJRdLNEnIu/4eec7x853XUXYtkmywM8EMvF/IJ04ZrwnEmbn5ldbVUUpTNCfro4
+	 dS+Am/hsLJJISa6JwQdS9P0dUVj2lTPBDmmdnjBHBkUA60nYFpDF8CIUAbcg0bg/LPppy
+	 3RcdN13JRFsYWlCoJRrrxkNqaRITqRa1iYA6tamxSfnBRDWJO5Bg0G40ytWbdljHZJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ete3xKHj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mzW077eQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C517606A31D;
-	Wed, 16 Dec 2026 15:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE52606A31D;
+	Wed, 16 Dec 2026 15:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ete3xKHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544441F00936;
-	Wed, 16 Dec 2026 15:29:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mzW077eQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F531F00936;
+	Wed, 16 Dec 2026 15:29:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434963;
-	bh=oMm3zf19NTLa/RCRwUBvRQCfBcxDNsnulyozxp/TOgI=;
+	s=korg; t=1797434966;
+	bh=KaAkXZCIWQ/kHO5j7Iwp36z7gAe6y8eUcUeGwHn9on8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ete3xKHjuBXOHx9oj5UaDZ4/2yHSgXeYR51QRh9ihCg/51Qk5ktfWlnjWX3YFnGkj
-	 K7dEorTbVkHqWU2myf8QIpBmaDptt8JxTkMkMdbEwPb+X0EwO7362H1HecE//F+Sjt
-	 5xhMc7PAAt3HxfX0+ZKsMjOQ9WYfj0sDq0WRQvDM=
+	b=mzW077eQxCtH8tkdq5gsqioQbvixlDHf1+L6gzaELIE4kfyXUhdg5D0Q7e6e+FI7f
+	 8aU3RFEgiFFnHUwx9qLnASyCvxHqZp3BWEnCnxt1tnpW/ILtOLoLs1dYR21MYe5h2j
+	 bGp1cMrEQxRdWtKnFuABLqHFQ4k3s+5FOB0O13kk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Seyediman Seyedarab <imandevel@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0494/1124] ALSA: usb-audio: Add QUIRK_FLAG_GET_SAMPLE_RATE for Razer Kiyo X
-Date: Wed, 16 Dec 2026 15:43:55 +0100
-Message-ID: <20261216145354.847804637@linuxfoundation.org>
+	Shirong Zhao <shxzhaosr@163.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 7.3 0530/1124] hwmon: (tmp513) avoid divide by zero from rounded-down current LSB
+Date: Wed, 16 Dec 2026 15:44:31 +0100
+Message-ID: <20261216145355.766132930@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,49 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Seyediman Seyedarab <imandevel@gmail.com>
+From: Shirong Zhao <shxzhaosr@163.com>
 
-commit baaa4f9067f4281d3c54ddd9fe960cab411a9343 upstream.
+commit 5fd7b4348fcc9a3ccdd08fc426a272c1e4837c95 upstream.
 
-The microphone of the Razer Kiyo X webcam (1532:0e06) is a UAC1 device.
-Its capture endpoint (0x86) advertises the Sampling Frequency control,
-but the firmware stalls every GET_CUR request on it, so each probe logs:
+tmp51x_calibrate() computes the current LSB as
 
-  usb 1-3.3: 3:1: cannot get freq at ep 0x86
-  usb 1-3.3: 3:2: cannot get freq at ep 0x86
-  usb 1-3.3: 3:3: cannot get freq at ep 0x86
+	curr_lsb_ua = DIV_ROUND_CLOSEST_ULL(max_curr_ma * MILLI, 32767);
 
-usbmon shows that the request is well formed (bmRequestType 0xa2,
-GET_CUR, wValue 0x0100, wIndex 0x0086) and is sent after the alternate
-setting is selected and a SET_CUR has succeeded. The device answers
-with a STALL (-EPIPE) at every one of its eight fixed rates, both at
-probe time and when the PCM is opened. SET_CUR itself is accepted:
-capturing at 8000, 16000 and 48000 Hz returns the expected number of
-frames, so the requested rate is in effect and only the readback is
-unsupported.
+and then derives pwr_lsb_uw = 20 * curr_lsb_ua and
 
-Add the device to the quirk table with QUIRK_FLAG_GET_SAMPLE_RATE so
-the readback is skipped.
+	div = DIV_ROUND_CLOSEST_ULL(curr_lsb_ua * shunt_uohms, MICRO);
 
+so the calibration register write is DIV_ROUND_CLOSEST(40960, div).
+curr_lsb_ua decreasing with a larger shunt means that for large shunt
+resistors DIV_ROUND_CLOSEST_ULL() rounds it to 0.  Both div and
+pwr_lsb_uw then become 0: the calibration division traps, and a later
+write to power1_crit (tmp51x_set_value(), DIV_ROUND_CLOSEST(val,
+pwr_lsb_uw)) traps as well, because tmp51x_is_visible() only hides the
+attributes when shunt_uohms is exactly 0.
+
+curr_lsb_ua is a minimum resolution that only needs to be >= 1 uA; round
+it up with DIV_ROUND_UP_ULL() instead of to the nearest.  This keeps
+curr_lsb_ua, pwr_lsb_uw and div >= 1 for the entire valid shunt range and
+lets large (but valid) shunts calibrate normally instead of being
+disabled.
+
+Fixes: 59dfa75e5d82 ("hwmon: Add driver for Texas Instruments TMP512/513 sensor chips.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Seyediman Seyedarab <imandevel@gmail.com>
-Link: https://patch.msgid.link/20261210054628.23447-1-imandevel@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+Link: https://patch.msgid.link/20261205043727.18-1-shxzhaosr@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/quirks.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/hwmon/tmp513.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2443,6 +2443,8 @@ static const struct usb_audio_quirk_flag
- 		   0), /* Doesn't have the vendor quirk which would otherwise apply */
- 	DEVICE_FLG(0x1532, 0x055e, /* Razer Nommo V2 X */
- 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
-+	DEVICE_FLG(0x1532, 0x0e06, /* Razer Kiyo X */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x154e, 0x1002, /* Denon DCD-1500RE */
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY),
- 	DEVICE_FLG(0x154e, 0x1003, /* Denon DA-300USB */
+--- a/drivers/hwmon/tmp513.c
++++ b/drivers/hwmon/tmp513.c
+@@ -560,7 +560,14 @@ static int tmp51x_calibrate(struct tmp51
+ 	 * Calculate the minimal bit resolution for the current and the power.
+ 	 * Those values will be used during register interpretation.
+ 	 */
+-	data->curr_lsb_ua = DIV_ROUND_CLOSEST_ULL(max_curr_ma * MILLI, 32767);
++	/*
++	 * Round up so curr_lsb_ua (and thus pwr_lsb_uw and div) never become 0
++	 * for any valid shunt.  Rounding to nearest can round this down to 0
++	 * for large shunt resistors (large max_curr_ma denominator), which would
++	 * make the calibration division below and the pwr_lsb_uw division in
++	 * tmp51x_set_value() divide by zero.
++	 */
++	data->curr_lsb_ua = DIV_ROUND_UP_ULL(max_curr_ma * MILLI, 32767);
+ 	data->pwr_lsb_uw = 20 * data->curr_lsb_ua;
+ 
+ 	div = DIV_ROUND_CLOSEST_ULL(data->curr_lsb_ua * data->shunt_uohms, MICRO);
 
 
