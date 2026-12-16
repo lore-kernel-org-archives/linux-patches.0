@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436712;
-	b=uVMaZgfy15UqpXXlSFGaK3O16NhM8WUvmZdTzYAViWBM/1t7utcpoQMdSH1GGFWjmAbD
-	 NgEjce5vgGI+Lvoh93EXlnq45zoN+7GmCyFtTLkK9mLKQ3Aaxg74xsic4xOkhQoV9ivyh
-	 BpMeSvkZ96Sxh+6H0tKQisMG/vXhseLNfy4P66U8YCwnDD42PSZvsPeEcCDhVNpq0Z2eW
-	 22Jcaj1n/ZMeGZuRHA51DVjw61XjPCxZ4VhdmgPdl5yqshUfc1GkC6NxRLKgX3A8S6gLj
-	 r4EEpReAbXik+QAPKNCFVcV8QINOGk+irxeP9ZsX2Hp4fKDiEb3XbazlxxBIsZ8jDHA==
+	t=1797436715;
+	b=Tj2aMzxzmh1pw12OGRWVvtswSmFDIN4/X+WFYAJlZSzTild4Nh+YfcjKYB5ZjiYeW5wU
+	 LBovVmDY8bdEkV6mFHFVmN2rxsvmmNXp0FlKPA3/dFzPVksk3d+hBDALkzjnf9lETsn3M
+	 a58WWDzawy3NFDVE6ya2VNOjYiJJwVbhZRqP1gccv/98nndHur99zLcso5HA3OJa3Hxab
+	 vzozZwRMrYl+f0JgbJtVvkC5NGsQK2K+u76PBmh+fXxybgItTDjpDpMkS+F/RlxkoDyOz
+	 UhcGoqRC+3elwe6pMxbOzTPwi72nu/GEikaFVkRYEeQ7rxyH0fhUxQNXovQbsvsL5oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436715;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZLhc5Rgcl/aRlWHdHqDDCPQc3VQ1gb0O6lJ77FJteBQ=;
-	b=jjjqEQ0RLYpLigIZHaFRjAlLkfGGNbmUz8x+UkKUjrCGqinHl44b7gViWK0L2O9yXJXW
-	 UVEyUco9dy5iMf6Ip8ryutIz5i1A1ciGaBgTD5aca9489v0mNd7pGC4GlhFyy0iHlKyMq
-	 9I6Tp664yQjfT9HEl4mARr4I4U52/AC+qz5NFSJM6zT5QQKfFIzYVjpb9WqG1QzjyuIwU
-	 MK9LPuai/cGLqmcoal8j2wtuRCZ2wwypAPAW5qbumQm932tgo86+Fd/JSOy00mpd1k86w
-	 neKhItMz9ik+awTfLMXos2ZXh4SMznLuHUi0hH5vEaWoMJdqG+VURAQ2UQXDf7oK1og==
+	bh=YXJjkjyyxht4bOiRWIYqnxz0oZxVvWA8QrBHbytmXEM=;
+	b=aMHiBXIrKDVC4+XCe8MRN6cqefhmkLkPHtIKUESMdJhbFRoQ8Rj/yFaWffiaw891nT1M
+	 hWs9TIyExHFkmrJLvg20JanZYgMo/B5dQtG3iIFkbb9xdwBWz22MgYsJ2yniiZlktIMGw
+	 6jEMBDDMRz5+QgOaIxU+q9KNhrwguC13dgCyt3XSQUYbGQt5AxsBFnPEYDuL5JKJgWUiN
+	 Tf2APkjkjgU+MBFDCVsI9ij8UzJ/kuCwg/D1PX3EGCbdBZcbRHwtpLO0u3em2p0RxSvTZ
+	 TdrWyTOjyaUN52w/uR9xsRzF8TcUYfeQtG92leikoOmVl4FpDkakIT5lSsf0VusWanw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thpWymEi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UDo4anC0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36870606A31D;
-	Wed, 16 Dec 2026 15:58:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EBD606A31D;
+	Wed, 16 Dec 2026 15:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=thpWymEi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC071F01565;
-	Wed, 16 Dec 2026 15:58:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UDo4anC0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A1901F00936;
+	Wed, 16 Dec 2026 15:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436712;
-	bh=ZLhc5Rgcl/aRlWHdHqDDCPQc3VQ1gb0O6lJ77FJteBQ=;
+	s=korg; t=1797436714;
+	bh=YXJjkjyyxht4bOiRWIYqnxz0oZxVvWA8QrBHbytmXEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=thpWymEiwGuaptA7XJWIUKY7W6yRFsG1Fif7o/c5Z4LEK4qmPc4dzUhr6uAUBeo2P
-	 e/7VixdP+OWjcnDvi3hD7/OV+v9MNnX3Z7L7cB0Rfins6x6xmHl4waoLdRZ4+Xzjzz
-	 FhiCmrQr9QmkkNmVlsR/MKngrrK+2xjMOl8ebxks=
+	b=UDo4anC0W9x40xtf/cLIh3VWxnj9aTq2ote7O9qq5PlUQVpSAwuNu5zNLRtVHtp7P
+	 Z4d/EPxPkSFhJxoxDotvSNFA86IoU/klXjQ38QnGHBGxLzCS5Y2UZVPM1vh6HE8NPz
+	 xAcZM4XolRBQA+vmGpo8k0ufXV4hb4CL6jlcUpfw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: [PATCH 6.18 032/986] workqueue: Fix drain_workqueue() missing work items chained across pwqs
-Date: Wed, 16 Dec 2026 15:38:11 +0100
-Message-ID: <20261216145330.289279877@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 033/986] mptcp: leave an orphans DATA_FIN to the worker
+Date: Wed, 16 Dec 2026 15:38:12 +0100
+Message-ID: <20261216145330.318175740@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,137 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
+[ Upstream commit 7f1c51dce304a19ea03580f4ddcb5c2b3c0229bc ]
 
-drain_workqueue() flushes the workqueue, then checks each pwq under its
-pool's lock and returns once a pass finds every pwq empty. Only chained
-queueing is allowed meanwhile, and a chained work item can land on a pwq
-other than the one the queueing work item is executing on. The pass misses
-it when:
+Closed MPTCP sockets can leak until reboot, with the data in their
+receive queues, which can exhaust tcp_mem and stall other TCP
+connections.
 
-1. The pass finds pwq A empty.
-2. A work item executing on pwq B queues a work item on pwq A.
-3. The work item on pwq B finishes.
-4. The pass finds pwq B empty.
+Once close() has returned, only mptcp_worker() destroys an orphaned msk,
+and only in the run that moves it to TCP_CLOSE: a later run returns at
+once, and mptcp_schedule_work() queues no work for an msk in that state.
+The receive path, in softirq, puts data on the backlog while the msk is
+owned, and release_sock() calls mptcp_release_cb(), which passes the
+backlog to __mptcp_move_skbs(). But __mptcp_move_skbs() calls
+mptcp_check_data_fin(), which can move the msk to TCP_CLOSE, and by then
+the lock owner, here the worker, no longer looks at the state:
 
-drain_workqueue() returns with the work item on pwq A pending, and
-destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
-workqueue.
+    receive path, softirq             mptcp_worker()
+    =====================             ==============
+                                      not in TCP_CLOSE: no destroy
+    last data, with the DATA_FIN
+      the msk is owned: backlog
+                                      release_sock()
+                                        mptcp_release_cb()
+                                          __mptcp_move_skbs()
+                                            mptcp_check_data_fin()
+                                              TCP_CLOSE, never destroyed
 
-Add pwq->nr_started, which counts the work items a pwq has started
-executing, and check the pwqs twice after each flush. The drain is complete
-only if both passes find every pwq empty and no work item started in
-between. The counter is updated and read under pool->lock, and the queueing
-path is not touched.
+The fix used here is to queue the worker in __mptcp_move_skbs() if an
+orphaned msk has a DATA_FIN to handle, instead of calling
+mptcp_check_data_fin().
 
-Verified with reproducers of both shapes: self-requeueing work items on an
-unbound workqueue and chained queue_work_on() of another work item on a
-per-cpu workqueue.
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+200,000 connections in which the server accept()s and close()s, while
+the client reads the end of file, sends one byte, and closes. Without
+this patch, some MPTCP sockets of the server stayed in the CLOSE state
+for good, with their network namespace:
 
-Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
-Cc: stable@vger.kernel.org # v2.6.38+
-Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
-Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Adjusted context in struct pool_workqueue, which has no total_in_flight or flush_node here. ]
+  === connections so far : MPTCP sockets of the server in the state CLOSE: 200000:722,
+  [...]
+  RESULT [...] | left 300 s behind the end: slab_MPTCP=722 sockets_MPTCP=722 [...]
+  [...] | veth_end_left=1 slab_net_namespace_left=2 | [...]
+
+Fixes: bc68b0efa1bf ("mptcp: move the whole rx path under msk socket lock protection")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: how the issue was found, and its
+  symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-5-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Used ret instead of moved in the early-return check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 51 ++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 40 insertions(+), 11 deletions(-)
+ net/mptcp/protocol.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index e91474f926eeb..cb569049ad2fa 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -266,6 +266,7 @@ struct pool_workqueue {
- 	int			refcnt;		/* L: reference count */
- 	int			nr_in_flight[WORK_NR_COLORS];
- 						/* L: nr of in_flight works */
-+	unsigned long		nr_started;	/* L: see drain_workqueue() */
- 	bool			plugged;	/* L: execution suspended */
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index fc7eb44f085e1..b1f5860e304ed 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2190,9 +2190,15 @@ static bool __mptcp_move_skbs(struct sock *sk)
+ 	}
  
- 	/*
-@@ -3282,6 +3283,7 @@ __acquires(&pool->lock)
- 	 */
- 	set_work_pool_and_clear_pending(work, pool->id, pool_offq_flags(pool));
- 
-+	pwq->nr_started++;
- 	pwq->stats[PWQ_STAT_STARTED]++;
- 	raw_spin_unlock_irq(&pool->lock);
- 
-@@ -4189,6 +4191,33 @@ void __flush_workqueue(struct workqueue_struct *wq)
+ 	__mptcp_ofo_queue(msk);
+-	if (ret)
+-		mptcp_check_data_fin((struct sock *)msk);
+-	return ret;
++	if (!ret)
++		return false;
++
++	/* Only the worker can close an orphan, as it must then destroy it */
++	if (!sock_flag(sk, SOCK_DEAD))
++		mptcp_check_data_fin(sk);
++	else if (mptcp_pending_data_fin(sk, NULL))
++		mptcp_schedule_work(sk);
++	return true;
  }
- EXPORT_SYMBOL(__flush_workqueue);
  
-+/*
-+ * Return 0 if any pwq of @wq is busy. Otherwise, return the sum of nr_started
-+ * of all pwqs encoded as 2 * sum + 1, which is always odd, so that 0 can only
-+ * mean busy.
-+ */
-+static unsigned long pwqs_nr_started(struct workqueue_struct *wq)
-+{
-+	struct pool_workqueue *pwq;
-+	unsigned long sum = 0;
-+
-+	lockdep_assert_held(&wq->mutex);
-+
-+	for_each_pwq(pwq, wq) {
-+		bool empty;
-+
-+		raw_spin_lock_irq(&pwq->pool->lock);
-+		empty = pwq_is_empty(pwq);
-+		sum += pwq->nr_started;
-+		raw_spin_unlock_irq(&pwq->pool->lock);
-+
-+		if (!empty)
-+			return 0;
-+	}
-+
-+	return 2 * sum + 1;
-+}
-+
- /**
-  * drain_workqueue - drain a workqueue
-  * @wq: workqueue to drain
-@@ -4202,8 +4231,8 @@ EXPORT_SYMBOL(__flush_workqueue);
-  */
- void drain_workqueue(struct workqueue_struct *wq)
- {
-+	unsigned long started;
- 	unsigned int flush_cnt = 0;
--	struct pool_workqueue *pwq;
- 
- 	/*
- 	 * __queue_work() needs to test whether there are drainers, is much
-@@ -4219,16 +4248,16 @@ void drain_workqueue(struct workqueue_struct *wq)
- 
- 	mutex_lock(&wq->mutex);
- 
--	for_each_pwq(pwq, wq) {
--		bool drained;
--
--		raw_spin_lock_irq(&pwq->pool->lock);
--		drained = pwq_is_empty(pwq);
--		raw_spin_unlock_irq(&pwq->pool->lock);
--
--		if (drained)
--			continue;
--
-+	/*
-+	 * A pass isn't atomic across pwqs, so a chained work item can land on
-+	 * a pwq it already found empty. Anything slipping past the second pass
-+	 * needs a work item that was in flight at its pwq's first check, or
-+	 * that started between its pwq's two checks. The first makes the first
-+	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
-+	 * pwqs stable across both passes.
-+	 */
-+	started = pwqs_nr_started(wq);
-+	if (!started || pwqs_nr_started(wq) != started) {
- 		if (++flush_cnt == 10 ||
- 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
- 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
+ static unsigned int mptcp_inq_hint(const struct sock *sk)
 -- 
 2.53.0
 
