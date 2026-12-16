@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438870;
-	b=21unPsX3XjfKz4VGPIaesB6QGD3QHWCuLc+COeN40xlxK2KoQXpyHd1XFssJvxJxRmmM
-	 ifGO8tO3NkGSWsSdGNVvFHXeBSv6G8CcfBKeUVpPtC3yta2C9tRwbBcGks4C45ARk6cPj
-	 45Y3qZyl6ilM3H6xIAx9QpU1WAKZ13RnYt7zunZkPHPD73bZhdh1q0xDbVyF0F2650c05
-	 0GD2/qR3pRaOwa3X5OiWRSBa5mBwhRXtRceY6SLUAIwn18LxH1OE9HWmNqIMkiWFiDDua
-	 93nxV4XgGwhtQrsiJznAyXMfOA8vSbAR05KP5gWqSr7+NMbcTAMJ4hsl0tfFruiTmqg==
+	t=1797438873;
+	b=z9f+URCH6QoC3zSuzRLY1J65AGunRNAUiyJ3P5oLPQOxLaDFUXjlS1cSteLMyYafIDxU
+	 v0OtobxKSWDgF5SfqpuDQMdoYh/wzNLLW3TyudDPiOUwzN46dAxwSpCnO8RuDLHYlxOy0
+	 4TZb/ZetFVpxKyhZJW74EhO763jluZirWj0WJpNbAL0NiUcijVYlKEBjCJif9LkEIJpdv
+	 WDFpp96EjkYmNPviq7ik2vVr/qAjsEKkVjPAJc+CMw2NEMwQ3jjJIXhKLyX+uTGhRV1+F
+	 Mk3uskrWv2O+R4ICgKK9MnCq8Fvo7kWXLx9FH1qQSNxzEF+2q/kzA9pwp2q/uvIQaRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p1xnohq8/0BgSbELiatREKpnddCFHt6RHzdaQ92ygdY=;
-	b=Aqia6aZ7q9GHbjepj5iWIk9j/wKvusWawtXW/LrFMlywQ+MGphaoUk61/XW4zzO+J97n
-	 Wdw1XWXN4LwtWRGYhVvbmgUUr9/KgFeJOdCnJOXD08Seg0MnacV9BqZLvxcpwPAKXf+4O
-	 tNDjuAtbDq6tMpjee4+gCk7rT8vjIzqwYyL0uaolFEV0AAi+aomCitYOgSgDdRsOEQxcP
-	 6ADaEDn8pn9q+JvuIYh3amscravZmna4hUgbhSfChvBU/dvwsZNKKpAE5XDCPyJRRwznz
-	 L/mtxyMcqf2JY962Y61+0aiDgL6YXFJCrbPpQ9qD7Mhp1Sq9lzXBpVzhBm9Z0nbn0+w==
+	bh=3DVMtlFHgOjsYo4Sucf0X3J6ITumvluddeYgKDlmDBI=;
+	b=fIpHL1tkznVRPkVWjkLycl7VGRQ8BCgbmv7cgB0PKorU3m7xMxsw5tWKbRyYSrU+OD/J
+	 jR9bu4N76CXoCtRfS98KSqDbaryx/k4ptbLP/xAaKu9Tq8HzhcqfunFyLTzRtru2SMghb
+	 WC1ISRWr6uautvpjzkTrfLCnxq0QE3T8Gvpf7Fu5mX6iMWGRhYJk8cLwtigLkVuPlD7gH
+	 ZX0KRsyORzxsrYSicKde5ONCTSnKXhQsnbcPSXs6u8lhQ/BrXFGjyOHwqe05Juoc165ot
+	 uuYXe6g19Z498dYwkNsj0qwSz9oSKD3jFRpRhi/gFd6BaaLT1n8iplhZdh78CH1afLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yr1tQEog;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6vtNHpX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DC8606A31D;
-	Wed, 16 Dec 2026 16:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D24D606A31D;
+	Wed, 16 Dec 2026 16:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yr1tQEog
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13A831F00936;
-	Wed, 16 Dec 2026 16:34:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6vtNHpX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF771F00936;
+	Wed, 16 Dec 2026 16:34:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438870;
-	bh=p1xnohq8/0BgSbELiatREKpnddCFHt6RHzdaQ92ygdY=;
+	s=korg; t=1797438873;
+	bh=3DVMtlFHgOjsYo4Sucf0X3J6ITumvluddeYgKDlmDBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yr1tQEogBWuCAKHPV72c6s9ldjH7g+OIXsXSXIK02VR7oHPpSyVDCDPVhywe8RmcS
-	 TAQDMe/UP404T4itl7JrI8qs7talAnv2J8eFtvFZOv1oqFZxzDaG/EQXpXWVxVqB6o
-	 cA9PhfR79LEduXZ6XwElHwKMPS9Rq2qpmWRupLDk=
+	b=z6vtNHpX37xKcEkdXx1VDQ9YVzwm3eUe2pwVZhM5Mt/3hPVphSwJRHK7rtMuSbLP6
+	 AdjlgVHDiQ0+CAPFUPsrxr+zmNvIyrQPpOx5N7/3Czk0x85GNAqx6Q82AO1ncjMP1G
+	 JhCqYL1odTPKxWqLq00KsyI5MVCg3heFhQUx+vO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lin Tzu Yang <rongh7426@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 496/986] gpio: virtuser: report the right dev_name before the device is live
-Date: Wed, 16 Dec 2026 15:45:55 +0100
-Message-ID: <20261216145340.910427602@linuxfoundation.org>
+Subject: [PATCH 6.18 497/986] gpio: virtuser: fix one-byte overflow in lookup entry key show
+Date: Wed, 16 Dec 2026 15:45:56 +0100
+Message-ID: <20261216145340.934300024@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,24 +70,32 @@ Content-Transfer-Encoding: 8bit
 
 From: Lin Tzu Yang <rongh7426@gmail.com>
 
-commit fdbaf1a87ee0e66dc226f8349270ff9281a4349e upstream.
+commit 51bd7c3f245efbc473af8a631d73fe0e2f01ed8a upstream.
 
-Until the consumer is enabled, dev_name_show() prints the name the
-platform device is going to get, but it uses the gpio-sim prefix:
-"gpio-sim.N". The device is registered as "gpio-virtuser.N", which is
-also what the lookup table built for it uses, and that is what
-dev_name shows once the consumer is live.
+The key attribute of a lookup entry is a configfs simple attribute, so
+its store callback accepts up to 4095 bytes and keeps them in
+entry->key. The show callback then prints it with
 
-The wrong name can also belong to a real device: with one gpio-sim
-chip and one consumer, dev_name of the disabled consumer reads
-"gpio-sim.0", the name of the simulated chip.
+	sprintf(page, "%s\n", entry->key ?: "");
 
-Print "gpio-virtuser.N" instead.
+With a 4095-byte key this writes 4095 characters, the newline and the
+terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
+KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
+attribute is read back.
+
+Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length
+is truncated in the output instead of overflowing the buffer.
+
+Tested in an arm64 QEMU/KVM guest with KASAN: before this change,
+writing a 4095-byte key and reading it back triggers the KASAN report;
+with it, the read returns 4095 bytes and there is no report. Normal
+keys and the other entry attributes read back unchanged.
 
 Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Link: https://patch.msgid.link/20261201142649.900883-1-rongh7426@gmail.com
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261201024151.872725-1-rongh7426@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
@@ -95,14 +104,14 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/gpio/gpio-virtuser.c
 +++ b/drivers/gpio/gpio-virtuser.c
-@@ -1413,7 +1413,7 @@ gpio_virtuser_device_config_dev_name_sho
- 	if (pdev)
- 		return sprintf(page, "%s\n", dev_name(&pdev->dev));
+@@ -1120,7 +1120,7 @@ gpio_virtuser_lookup_entry_config_key_sh
  
--	return sprintf(page, "gpio-sim.%d\n", dev->id);
-+	return sprintf(page, "gpio-virtuser.%d\n", dev->id);
+ 	guard(mutex)(&dev->lock);
+ 
+-	return sprintf(page, "%s\n", entry->key ?: "");
++	return sysfs_emit(page, "%s\n", entry->key ?: "");
  }
  
- CONFIGFS_ATTR_RO(gpio_virtuser_device_config_, dev_name);
+ static ssize_t
 
 
