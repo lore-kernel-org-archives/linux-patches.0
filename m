@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435806;
-	b=PCUqL/5OkcjvfttT4LYKur1AxuFLoFvkLloN4POIaapts2G94nPLZnsGJP8MPZpOQCno
-	 quckraMqOHFcyorVurK8B2OMG6f7wqWIn6W37m6pq8qMw3KOCWM4qC+HLUf5/MCuefG6l
-	 BHtIXa88HoHxcaksTQDovTiUymWA026eQ7v8SqeM1lxZLaPdboyGeZ89PbuRh3Sn7/dG3
-	 8V4C3XGXnIebe8Esf1MJzuHKgOe3MAihuwn1JzbsGqSKF+tyrh77J7MLxTKnCUIoPn6EJ
-	 3Pw0uBywCtPgkkkuuM9Mzy+UZ5YkAsi+df84+Fo5YQIIay4Gc1tMtfylYo0icsLsCgw==
+	t=1797435809;
+	b=CDciaWeYsmSJFnq4T0sn+s7kg8w0J9gi3ucdQSInjqn2TVzWKw0fYW66zeIugTeABFPZ
+	 5fHoJciFFhs4BCX1wFVh7sct0AtIVOndqBwlNdnCeAMlwIn04Vmq+NkjtfyLSHSG6DYcw
+	 wxj+tInAWgl3SgTcwa3RC1x3kHQ7UirZqbMOBF0tdawR1vg6DYn+qp/Xm2QODvVuP0pXZ
+	 VD3Y5SxFEjaYnaVI3DzokBjDKY47HFm21rq2I9C19PqKvLFlpodFoBguZ6k6SK1GEmOmD
+	 S5N6+CdOLH8FJ4JwxWTtUhu9MJgie0POC/eXmrdyOutRfz/VAek9ZhcPmV1H24YaT+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435809;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z1A5oR7sLxQv9EWI4a9pqHsawzFiXajYezFii+N09c0=;
-	b=Ekwppx3C4jLz4idx4Dp5JvdLMNCXgY1U6JARGDHWWDdUtn4U6qIAWzrFWLLXe0USeC/Y
-	 +ACCeOvdRkXkFIvryLOt+sRsoMD209j00uylw+/32LYNdw53ISCU36h09NW5Cx60TdoJm
-	 ZK0PSqhZ4RUDMy58GDioHm9mK3Kwtd8HjOVv/o0TrDw6vKnpGvH4FCCH+yQTeDC3dNfdV
-	 2Xg9M4O341LRf5vs1WpDasAy9+MNwWiRBOwHLp1e3dmd1uYWF7eAfzyMx6m5Pwac+iykb
-	 rbkLfaRYZO89/emMQGLBdPQfiZEm1DMEkFQe7okxtl5qTrNMCPRZ+FnQG1KVB0SXzTQ==
+	bh=8ar2bv1PHKQrWtNv8JU38FQIyKv6ZeVeETy9BTqcFw4=;
+	b=VNplthELd+akcqFpwRw6MjEb5by74+Y10k9WC1Z0mW/43ujiJGnARknoIOgtJoyI5Iwr
+	 XaW5ydWHyymJcmK0I5lPdW6FqH8dMRKrNR2vrQ8Fs74op7f/RO3MghvRXlleUmsoRwAU2
+	 tXDOVUfL4xq4qyzYqbTOeFPh1tKoWa+OofqBXPiKepDI72Yf9CH7S1utclepYpfMCM1NV
+	 fMvjrE6Coo3QZk3+ynSSWzuRWSeRIUVtIV5kINDHijhh0EvfuFfoE6YYEb3U+v4SzhD3M
+	 DNBmwmUsqHajwbpFu7jrF/hDhRhQXSBbu7/HNjMeFWXZft0DBpnxla3E2/Koxicw3Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXujbkvN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMU+fPE3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F67606A320;
-	Wed, 16 Dec 2026 15:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D16F606A31D;
+	Wed, 16 Dec 2026 15:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXujbkvN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D88121F00936;
-	Wed, 16 Dec 2026 15:43:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMU+fPE3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88EA1F00936;
+	Wed, 16 Dec 2026 15:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435806;
-	bh=z1A5oR7sLxQv9EWI4a9pqHsawzFiXajYezFii+N09c0=;
+	s=korg; t=1797435809;
+	bh=8ar2bv1PHKQrWtNv8JU38FQIyKv6ZeVeETy9BTqcFw4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oXujbkvNF5418yb6+junbVmo3agsM+dI2MMuo8GyRRkkGed8ihcXS+O1mPVOlzKj2
-	 GUh7yeAl5PFvSOe4ECmcqfNXlX8xmahiGPUyz3dPwqlfbS5n+8TSH616APCsw1btuQ
-	 j5FytrZWDO89Qx+3T4+11E5pfSUq1AMZuepsBDzE=
+	b=PMU+fPE3OK8+eB/ZESC9Xckk1bSY1cpkvk582QYfXBjqmW89RUgX77fgxsWsP0h9Z
+	 dctQPx4wTVUY9TC/ZMIz6aBJWhjSdvjTnWRega+sdPPvyqnDrlyh0c7O2Dk4s3w/dU
+	 iVQhFh8LCqfjCwk8gXvnOFrjkjv643Ahh39Zj48I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Martin Schiller <ms@dev.tdt.de>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 0831/1124] net/x25: release the route on a nonblocking connect
-Date: Wed, 16 Dec 2026 15:49:32 +0100
-Message-ID: <20261216145403.648978588@linuxfoundation.org>
+	Todd Freed <toddfreed@meta.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 0832/1124] net: dont fragment decrypted skbs
+Date: Wed, 16 Dec 2026 15:49:33 +0100
+Message-ID: <20261216145403.673623102@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,57 +67,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Todd Freed <toddfreed@meta.com>
 
-commit d7125270506fc835861b11c289d2202fea9fc777 upstream.
+commit 7a4b2f431908edcaad6a2f21afd1c8d4b1dc70d1 upstream.
 
-x25_connect() takes a reference on the route with x25_get_route() and
-drops it at out_put_route.  The nonblocking path after
-x25_write_internal() jumps straight to out instead, so the reference
-is leaked on every nonblocking connect.
+On transmit, skb->decrypted means the device must encrypt the skb.
+If it can't do that, then the packet should be dropped, not transmitted
+in the clear.
 
-That path cannot use out_put_neigh because the neighbour is still
-needed by the pending call, but the route is no longer referenced
-once the neighbour has been looked up.
+ip_do_fragment() and ip6_fragment() on a decrypted skb produce
+fragments which have skb->decrypted unset, and can be sent out
+unencrypted.
 
-Jump to out_put_route so only the route reference is dropped.
+Tx of individually encrypted fragments would not work anyway, because
+encrypting needs the L4 header, which non-initial fragments do not have.
 
-The leak is easy to trigger without kernel changes: after a single
-nonblocking connect() and deleting the route with SIOCDELRT, kmemleak
-reports the route, which was allocated in x25_route_ioctl():
+kTLS could encrypt in software before fragmenting. That would not work
+for PSP offload, which does not have a software fallback path.
 
-  unreferenced object 0xffff8880008cf940 (size 64):
-    comm "x25test", pid 26, jiffies 4294892916
-    backtrace (crc 40ba0c57):
-      __kmalloc_cache_noprof+0x3c/0x69
-      x25_route_ioctl+0xe8/0x1bf
-      sock_ioctl+0x2d4/0x35d
-      __x64_sys_ioctl+0x56a/0x77c
+TCP sizes segments to the MTU, so PSP and kTLS socket packets normally
+won't reach this path. An IPv4 TCP socket can be made to send fragments
+by setting a route MTU above the device MTU and disabling PMTUD on the
+socket (IP_PMTUDISC_OMIT). The selftest later in the series does this.
 
-With this patch, kmemleak reports nothing in the same test.
+Emitting fragments from an IPv6 TCP socket requires more steps, but is
+also possible. The test setup here uses IPVS, which sets ignore_df on
+forwarded packets. In ip6_fragment(), check skb->decrypted after the
+ignore_df and frag_max_size too-big checks, so that a local socket still
+gets PKT_TOOBIG for path MTU discovery.
 
-Fixes: e21dba7a4df4 ("net/x25: fix nonblocking connect")
+Tested with TLS Tx offload on mlx5 (ConnectX-7), over IPv4. Without
+this patch some fragments after the first go out in cleartext; with it
+they're dropped (IpFragFails) and the connection stalls.
+
+Tested over IPv6, with TLS Tx offload and PSP on mlx5 (ConnectX-7),
+through an IPVS DR service with a local client. Without this patch,
+fragments after the first go out in cleartext, and the peer reassembles
+them; with it they're dropped (Ip6FragFails).
+
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Fixes: 659a2899a57d ("tcp: add datapath logic for PSP with inline key exchange")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-[ms: describe how the leak shows up, drop the Assisted-by tag]
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
-Link: https://patch.msgid.link/20261130-x25-route-leak-v2-1-dec62d76bfbc@dev.tdt.de
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-4-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/x25/af_x25.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/ipv4/ip_output.c  |    8 ++++++++
+ net/ipv6/ip6_output.c |    9 +++++++++
+ 2 files changed, 17 insertions(+)
 
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -816,7 +816,7 @@ static int x25_connect(struct socket *so
- 	/* Now the loop */
- 	rc = -EINPROGRESS;
- 	if (sk->sk_state != TCP_ESTABLISHED && (flags & O_NONBLOCK))
--		goto out;
-+		goto out_put_route;
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -770,6 +770,14 @@ int ip_do_fragment(struct net *net, stru
+ 	struct ip_frag_state state;
+ 	int err = 0;
  
- 	rc = x25_wait_for_connection_establishment(sk);
- 	if (rc)
++	/* PSP and TLS offload need the packet's L4 header, which non-initial
++	 * fragments do not have.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
++	}
++
+ 	/* for offloaded checksums cleanup checksum before fragmentation */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		err = ip_check_csum_start(skb);
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -932,6 +932,15 @@ int ip6_fragment(struct net *net, struct
+ 			mtu = IPV6_MIN_MTU;
+ 	}
+ 
++	/* PSP and TLS offload need the packet's L4 header, which non-initial
++	 * fragments do not have. Checked after the too-big checks above,
++	 * so that PMTUD for a local socket works.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
++	}
++
+ 	if (np) {
+ 		u32 frag_size = READ_ONCE(np->frag_size);
+ 
 
 
