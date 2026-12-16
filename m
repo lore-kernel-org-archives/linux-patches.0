@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438461;
-	b=t5MHLPr4RcC0lmuddV41/ISqdWdcFe3CGlPbiLHd4QNV7GYhzv0Vwgpziu3GGOm7UDPs
-	 mEcaip0mLkN0mXa0PAat7+i7fL12K74snOi+BxYl2JfXtqEMNOMN0q9LRIxue9i5AVR7K
-	 KyTTBx7EqKEDZuOAA19tRKTCaTedc5necIa5PkFtsCN3J4q74oyKVtuLKTyQn8HNj55ws
-	 0MOeBbe8xmOo5XoRHy4ZyfeqPMHogO4AN13+eAz+MnR9Eg1ZqWYJqKe1KTvPyVe1jy3kc
-	 qGRqSYphIhalOhh5PNB64mSUqOnjAoQHKm+xtDzo5bqypSXeJxkwmhF3a8mEHqyTR0w==
+	t=1797438464;
+	b=zvpH3mgD/Qr/gMY4mMzQfimw0l59/VG3uSehw/yisFd9jJnHSB8iW/Z97yk+nG4PVej/
+	 1C7g5j8AH6HUXFYtEDyuplNNF9GuybUeI5Kzu0WHcNBdMpVWNQV02Q2cyt1Xya8yQvIlZ
+	 k5rG0FN+9mH2Jqp2rtlxcMiRnwTDu5t0Kw/7suYbwRDcuU94Q8w8in7MMAk2aLsodHdco
+	 BdOcbpPfMbi3enj9nzaMYUUQEka2cJbEEPcWPD+5iZWkwAptE5v5B8rf0mb6K+hRV8rmJ
+	 0YwU/8Su+BjvFWV6CKoH0W1LInYNFM7CmPG6+DkRIAuZB86HqEythu7f2XIRdtULO4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438464;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sCNd068u2cwsvMC7f+GcFRTXGUKyFDEGC/hBPYXqbwc=;
-	b=sswwSgAEjI1k8KtO/Atvu72x1CWRo8HUoQblmJNBPV+nR+39wdpHZM0QAHgECX3NvmCL
-	 oGq85i5nTwiHCupIDA0agd/HFsx8iRbzlxaUQj9N3nWpvrgzsDUW3P7WjPCSzpBpcdoz2
-	 lD5gMAW7Uyjdi1hf/vBprYd3HOuG4ogzYlN5cVTqOXhWlvmmKK1+NPsB+qxH+MXrLSZd8
-	 GmyRpQ1Figa6M6c2sifd32JLUyqxdkZhcBwKPnm4KvWPCSu66BOhD2cbj9CRNcVr689zs
-	 s6VxF8w7M/Jy7ePU9JVbU3pLQcbCWwvM02VYk3RbhZf8LgYKfKRnUpQ7ShgvKCp5S9Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fBm8xWIURXyoTp5OlDlUMQyISBHo0Hao3qItDbiKs9U=;
+	b=quqkZX06tgFHjVSMhcrZjEDF5l5ndK5F68G2q6QQ5HqCWYcUqYex1IOCOOF+zKK2ps9a
+	 k2wWdWVDVE3AeUSIkdS09nPIsY4gFvq+gEeFD1/Hd2KkbFGpXwjghNFPcrJ3XyNotAUCL
+	 BoiLA0k+zWrMHQzSLpO4VAMG7Nbbv6ACRa5ggZd8Wr1e1jX9TpVcYSDh7vnZtAyFWTBe1
+	 meO4dj7Qu8R1JpKQC+uXJP5RzUfOSbO4EuXUQYLUXjV95nAHYbSdf2EvnTJm37LVewHaH
+	 ibMwxPLUOH4mMDQM16NowVdYpAKjF34CAvqENZNPCTDpFS5ZnHI8lyKNPJycIOwCNYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06JpUAOC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT0eI02f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3122E606A31D;
-	Wed, 16 Dec 2026 16:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170A6606A31D;
+	Wed, 16 Dec 2026 16:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06JpUAOC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86E991F00936;
-	Wed, 16 Dec 2026 16:27:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT0eI02f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605C61F00936;
+	Wed, 16 Dec 2026 16:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438461;
-	bh=sCNd068u2cwsvMC7f+GcFRTXGUKyFDEGC/hBPYXqbwc=;
+	s=korg; t=1797438463;
+	bh=fBm8xWIURXyoTp5OlDlUMQyISBHo0Hao3qItDbiKs9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=06JpUAOCPsxlV5z9m5bTtmq8y3LSebXa2Rw276FsJ1K1yRhKIccnSDRk6Y815YNu+
-	 BycaWxqbDaqMFyL+redv9iGktxjwuPMFQaK3XjM4tJZOMvV13ym1X1P41MQvhOydeP
-	 2bNvMiofZVXmNVE1ZJWUyqtn+MLNqugYOkBXcDTc=
+	b=nT0eI02fhn3vJyt+OkPHYiEkt6MUmN4djbYYm4Mr0gFyG3RKq2+naWTqXxDBmSD4y
+	 DnnnWROipIs4jTm8Xe5cQxhNgLG/tBX8r5dzCpHuug+QDUUhfw/gOpGNjv4+fS8rOH
+	 TPhD+PQrUBFRzp/6bzhbjs3Wzwk/UAtusTXDLz4M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Zhang <henryzhang62@gmail.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	syzbot+fbe07bcf949966f3c00f@syzkaller.appspotmail.com,
+	Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 312/986] drm/vc4: dsi: Set the transfer result before completing the transfer
-Date: Wed, 16 Dec 2026 15:42:51 +0100
-Message-ID: <20261216145336.823769958@linuxfoundation.org>
+Subject: [PATCH 6.18 313/986] ring-buffer: Do not WARN when trace_rb_cpu_prepare() fails to allocate
+Date: Wed, 16 Dec 2026 15:42:52 +0100
+Message-ID: <20261216145336.845888665@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -62,49 +63,52 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Henry Zhang <henryzhang62@gmail.com>
+From: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
 
-[ Upstream commit 80ac6d197218c3399d66674167a4d7c9051a25e2 ]
+[ Upstream commit 63714f698ffa52563a8978636c2e05929736b608 ]
 
-On an HSTX timeout the interrupt handler completes the transfer and
-only then sets xfer_result to -ETIMEDOUT. The waiter, which may run on
-another CPU, can wake up and read xfer_result in between, still 0 from
-the start of the transfer, and report the timed-out transfer as a
-success.
+Creating a tracing instance allocates the buffers of the other CPUs
+through trace_rb_cpu_prepare(), which WARNs if the allocation fails.
+But __rb_allocate_pages() bails out on purpose when si_mem_available()
+is too low or the task gets killed, so a mkdir in instances/ with a
+large trace_buf_size is enough to trigger it:
 
-Set xfer_result first. complete() orders the store before the wake-up.
+  WARNING: kernel/trace/ring_buffer.c:8094 at trace_rb_cpu_prepare+0xf1/0x100
 
-Fixes: 4078f5757144 ("drm/vc4: Add DSI driver")
-Signed-off-by: Henry Zhang <henryzhang62@gmail.com>
-Link: https://patch.msgid.link/20261028164539.3471833-2-henryzhang62@gmail.com
-Reviewed-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+The same failure for the current CPU, or in ring_buffer_resize(), just
+returns -ENOMEM. Use pr_warn() here instead.
+
+Link: https://patch.msgid.link/20261104222558.863948-1-christian.aurichzm@gmail.com
+Fixes: b32614c03413 ("tracing/rb: Convert to hotplug state machine")
+Reported-by: syzbot+fbe07bcf949966f3c00f@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6a707c4f.13bfb6d0.1ecdd5.027e.GAE@google.com/
+Signed-off-by: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_dsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/ring_buffer.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
-index 7397b702ddd7e..f0051aa3f4a45 100644
---- a/drivers/gpu/drm/vc4/vc4_dsi.c
-+++ b/drivers/gpu/drm/vc4/vc4_dsi.c
-@@ -1526,8 +1526,8 @@ static irqreturn_t vc4_dsi_irq_handler(int irq, void *data)
- 		complete(&dsi->xfer_completion);
- 		ret = IRQ_HANDLED;
- 	} else if (stat & DSI_PORT_BIT(INT_HSTX_TO)) {
--		complete(&dsi->xfer_completion);
- 		dsi->xfer_result = -ETIMEDOUT;
-+		complete(&dsi->xfer_completion);
- 		ret = IRQ_HANDLED;
+diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
+index 104ceb7e1135d..51f4ea9454e02 100644
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -7653,8 +7653,7 @@ int trace_rb_cpu_prepare(unsigned int cpu, struct hlist_node *node)
+ 	buffer->buffers[cpu] =
+ 		rb_allocate_cpu_buffer(buffer, nr_pages, cpu);
+ 	if (!buffer->buffers[cpu]) {
+-		WARN(1, "failed to allocate ring buffer on CPU %u\n",
+-		     cpu);
++		pr_warn("failed to allocate ring buffer on CPU %u\n", cpu);
+ 		return -ENOMEM;
  	}
- 
+ 	smp_wmb();
 -- 
 2.53.0
 
