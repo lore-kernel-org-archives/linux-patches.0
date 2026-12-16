@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442340;
-	b=LS6jQTqbJGrV4p5dQBANZ4OhyD/ycXg2qQeYvphBy0vQdCqRUa9U1nK4rHiC07Rz12m4
-	 nBDH1YPT/URlWFP83sZelX/MyAbfc/OGPnOA5vITpG38BMm+OmdNaOW6sjM20G4+sn2xx
-	 cIn3Z14eyz2nrMXisfdiZ47CRNJayVCOUDSxftissM4mSUuS9O78m4jxy92XMQ/aAt/Y9
-	 ep7UBkwJ8x4eLJ+sO8+FVwrcBXstU50Z0kQnfodZt2FWuMQwVqLlXSKcpkBTPUZugEsrV
-	 M/MDz0Hx+n3RuD8XvfXH3u3iG0BkWSgu0VFOcXm9dkzLQCgtH1fhoj6a5Ji0CNWh0Ew==
+	t=1797442343;
+	b=AjR/YDkGbEznpM6LxgZ3GzmEMHrSahR73j6lw0wNoVvoP4bekxzzc/fAGzUeZ242mRHC
+	 X3q5wEE2b5WftOzYudW6izjie+MJefsQ8JOAdzNT2vCTmc8ZnwWnAlcB/5aNfmJ/CM6Kr
+	 BJ0GcIZiZcJc9WI7FHvsfP839AngE4IjKl+8/+ndchglF0Hu+NLbABvXhhl0vY+eMeYRO
+	 ZveTrjg6canp49Q0hYNuu+R7xacHFkFtNFt6r8XlUgR2X4jmEotDGltACSdXVl1Z5HTE1
+	 UCOonGYMxblULSJ0DVrIRNP+Gay8zufwSlVEOlwaAPo80bJAekpAx+RXdmc+J14phbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2JnI8ORCt9ioR8YbhxUriUL4VJohqn51mvq7SGEhJkc=;
-	b=tBCyWaS0ylhwBzUX8TCOQS74T+Q8H3fqteKInHHkcWh3HMVx7up2TwzbQZQ0K85id9r+
-	 CNh3EZ3MSh5UQkWdItO6CftR/A1FKBsZLvXmv0X+3toE/VcnAuKJ82I9uZAbTuoQiVwd0
-	 vpfSIx07YsuGGPKvsCuH7eooV69RfM+sHxzL4bzaQTXMBJx6234UUAS/kaYl9USNWbD/Z
-	 YeWDKd9aOu7aMik6286Se+t3i6liRVduIJiekrfXDyOpKq1vRF7R889I9p1UE+1juQ+ao
-	 FanmzTxgocbmhAzCqYP9cxSlrCGYX8qQwtTA2x5QYmkuRKOCGTlPmLuJ2eK8Jkp03Qg==
+	bh=A7ZAoLM70xInh46JTzEG7de2Bs441Ry0QUxClspECfY=;
+	b=UulGpra3KY3lx70r9IRtdQh4XgPKaUWdZfD/32S+pFjSMfcHULv2qCRk/4O366+2n8as
+	 dZ1lvbx6V80RHdbQHHLw+tVRxEwU20mQkt8kq8WPTIrSk0eEhFiKQG0vvn1/XHqMTfPkk
+	 tVySAv98M7TqMD9FqHtML6SHv2DFE9w6WfK/+ZtwRE1XMIx1iN+uxrbrY0GO2UKa1mX6H
+	 z197GYPV4K+SWIjEs0+NhcttEGRC1zx5en7hAEDQfTp/Dnhq89MCNldbyPXRliXwEklfQ
+	 ZH47/HlJnsufjA+zhb/pT4J3BRbHHZSsLG45I+WT2AVgrmunpa50kWb1WCiQ39WaT6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtBGUV23;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U+rWs3uo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66E5D606A31D;
-	Wed, 16 Dec 2026 17:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254E7606A31D;
+	Wed, 16 Dec 2026 17:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtBGUV23
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD65E1F00936;
-	Wed, 16 Dec 2026 17:32:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U+rWs3uo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A52F1F00936;
+	Wed, 16 Dec 2026 17:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442340;
-	bh=2JnI8ORCt9ioR8YbhxUriUL4VJohqn51mvq7SGEhJkc=;
+	s=korg; t=1797442343;
+	bh=A7ZAoLM70xInh46JTzEG7de2Bs441Ry0QUxClspECfY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NtBGUV23ZnWjcgUxB1SHUNSxx/dekobpG06g6gm+VLgYBJIgu58GKwJw8aRVhvn9G
-	 OFHdpfpNFaTKGf6s+R7TtJOZHmhExZd57PCIkmsPJZdciHRE43gYHG/mifyqtdSCH7
-	 HClC36UBonJKkHWNFLnBT2DJIjeBAttCPZ5PKNfw=
+	b=U+rWs3uoSTZbMVNAW7jrekyspGwBawwZmgU6+H15MtaQxi2SRY//pidja9QvxrFyw
+	 HfZXbXWhRUq0x24EMSmsSqJ+KGTfJ2+PMhnqTu41d13SevSslju73DH6fHQTUNh1Hl
+	 0KSuiV9RmY3U+fWAVB3sEB4LSDoQXUSf8jB22l0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>,
-	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
-	Eduard Zingerman <eddyz87@gmail.com>
-Subject: [PATCH 6.12 745/747] bpf: Simplify sanitize_err() signature
-Date: Wed, 16 Dec 2026 15:53:35 +0100
-Message-ID: <20261216145325.217085032@linuxfoundation.org>
+	Michail Andreas Michalopoulos <mike.michalo@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.12 746/747] smb: compress: fix LZ77 match length on big-endian
+Date: Wed, 16 Dec 2026 15:53:36 +0100
+Message-ID: <20261216145325.243120279@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,96 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduard Zingerman <eddyz87@gmail.com>
+From: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 
-commit a15970d916b39acc7c60a0a99c27a6e378690aa9 upstream.
+commit 9b62aa64ed00237526f4ac67358d742e192c7a00 upstream.
 
-The sanitize_err() function is called when:
-- ptr += scalar
-- scalar += ptr
-- scalar += scalar
-ALU operations are processed.
+lz77_match_len() XORs two 64-bit words read with get_unaligned() and
+takes count_trailing_zeros(diff) >> 3 as the number of equal leading
+bytes. That is only right when the words are read little-endian. On a
+big-endian machine the lowest bits hold the last byte of the word, so
+the result counts equal bytes from the wrong end and can be longer or
+shorter than the real match.
 
-This commit drops offset and pointer registers parameters from its
-signature to simplify the follow-up changes for 'scalar += ptr' case.
-regs[src].type is safe to access, as it is not mutated by the callers.
+A longer result makes the compressor emit a match that is not in the
+data. A shorter one is worse. smb_lz77_compress() only checks that the
+first four bytes match, so when one of bytes 4-7 differs,
+lz77_match_len() can return 0, 1 or 2, and lz77_encode_match() computes
+len - 3, which wraps. A length of 0 leaves @srcp where it is, the next
+lookup finds that same position, and the rest of the input is encoded
+as one match at distance 0. A length of 1 or 2 is encoded in 9 or 10
+bytes while the input advances by 1 or 2 bytes. The main loop does not
+check @dstp against the end of the buffer, because
+smb_lz77_compressed_alloc_size() is meant to cover the worst case, so
+input that hits this often writes far past the buffer.
 
-Signed-off-by: Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>
-Acked-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-Link: https://patch.msgid.link/20260729-c3-035-public-bpf-v4-v4-1-8ee297e2346b@mails.tsinghua.edu.cn
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
-Stable-dep-of: a4c6f804b44c ("bpf: Preserve pointer state for commuted arithmetic")
-[ With upstream commit a4c6f804b44c ("bpf: Preserve pointer state for commuted
-  arithmetic"), the 'scalar += pointer' case now passes a stack copy of dst_reg
-  as off_reg, so the 'off_reg == dst_reg' comparison in sanitize_err() can no
-  longer be true, and printing the wrong register name.
-  This causes BPF selftests' verifier_bounds_deduction and verifier_map_ptr to
-  fail, e.g.
-    2: (1f) r0 -= r1
-    R0 has pointer with unsupported alu operation, ...
-    EXPECTED MSG: 'R1 has pointer with unsupported alu operation' ]
-Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+ksmbd compresses READ responses, SMB2 header included, for any client
+that negotiates LZ77 and sets SMB2_READFLAG_REQUEST_COMPRESSED. On a
+big-endian server the header alone usually produces such a match, and
+the response does not decompress to the file data. Most of the header
+fields involved are copied from the request, so a user who can write a
+file can choose them so that the compressor reaches the file data and
+overflows a kernel heap buffer. The SMB client compresses WRITE data
+with the same code.
+
+Read the words little-endian. Little-endian builds are unchanged.
+
+Fixes: 94ae8c3fee94 ("smb: client: compress: LZ77 code improvements cleanup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ Michail: lz77.c is still in fs/smb/client/compress/ in this tree.
+  ksmbd does not compress responses here, so only the client's WRITE
+  compression uses this code. ]
+Signed-off-by: Michail Andreas Michalopoulos <mike.michalo@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/bpf/verifier.c |   16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ fs/smb/client/compress/lz77.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -13631,23 +13631,21 @@ static void sanitize_mark_insn_seen(stru
- 		env->insn_aux_data[env->insn_idx].seen = env->pass_cnt;
+--- a/fs/smb/client/compress/lz77.c
++++ b/fs/smb/client/compress/lz77.c
+@@ -28,9 +28,13 @@ static __always_inline u8 lz77_read8(con
+ 	return get_unaligned(ptr);
  }
  
--static int sanitize_err(struct bpf_verifier_env *env,
--			const struct bpf_insn *insn, int reason,
--			const struct bpf_reg_state *off_reg,
--			const struct bpf_reg_state *dst_reg)
-+static int sanitize_err(struct bpf_verifier_env *env, const struct bpf_insn *insn, int reason)
++/*
++ * Little-endian, so that the first differing byte is the lowest one set in
++ * the XOR of two words, which lz77_match_len() relies on.
++ */
+ static __always_inline u64 lz77_read64(const u64 *ptr)
  {
- 	static const char *err = "pointer arithmetic with it prohibited for !root";
- 	const char *op = BPF_OP(insn->code) == BPF_ADD ? "add" : "sub";
- 	u32 dst = insn->dst_reg, src = insn->src_reg;
-+	struct bpf_reg_state *regs = cur_regs(env);
+-	return get_unaligned(ptr);
++	return get_unaligned_le64(ptr);
+ }
  
- 	switch (reason) {
- 	case REASON_BOUNDS:
- 		verbose(env, "R%d has unknown scalar with mixed signed bounds, %s\n",
--			off_reg == dst_reg ? dst : src, err);
-+			regs[src].type == SCALAR_VALUE ? src : dst, err);
- 		break;
- 	case REASON_TYPE:
- 		verbose(env, "R%d has pointer with unsupported alu operation, %s\n",
--			off_reg == dst_reg ? src : dst, err);
-+			regs[src].type == SCALAR_VALUE ? dst : src, err);
- 		break;
- 	case REASON_PATHS:
- 		verbose(env, "R%d tried to %s from different maps, paths or scalars, %s\n",
-@@ -13833,7 +13831,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, ptr_reg, off_reg, dst_reg,
- 				       &info, false);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	/*
-@@ -13969,7 +13967,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, dst_reg, off_reg, dst_reg,
- 				       &info, true);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	return 0;
-@@ -14596,7 +14594,7 @@ static int adjust_scalar_min_max_vals(st
- 	if (sanitize_needed(opcode)) {
- 		ret = sanitize_val_alu(env, insn);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, NULL, NULL);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	/* Calculate sign/unsigned bounds and tnum for alu32 and alu64 bit ops.
+ static __always_inline void lz77_write8(u8 *ptr, u8 v)
 
 
