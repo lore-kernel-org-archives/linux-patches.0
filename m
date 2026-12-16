@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444265;
-	b=SARM2vXUfli96niPg2twDAIq8VyzLRwW4XzoBO1drZWCw/nQZ13B1nlQim773ImRwVYM
-	 +54bzkvg0tG03j54p4MUWvE7gXwLdjSlsrCBUWLof77FkQ5CD74Rn2T4BO8ytOSa1CUEh
-	 QV4Awu1I9iwFYWUuPEon44R5nEbPtqTfwxln2bivYf1Kp3XMfdiHemdZpe6gUb1RM51Zk
-	 V03HZ9eGpLrENIeAfgQaQvYz41a+hj3bVJrwCdb3JRKPy+hbEZYaWneMjI4wHGjxrrsWj
-	 qoeMBb5RrWYjXJ6OmEV8wzsSHNW3It+ShzNZlbL2+9pRLNAsKruCtFflRTsHv+pu+cg==
+	t=1797444268;
+	b=3Gi9YjtmTPCmJsFgxYa/Zv0DEWCxYDk9JF9MX/NpVBsVyJG3KuKgV8h8nXuYVQVdOXNX
+	 zSkIImPqMqU3DAaKEei6jj+f9r8w8n2K2LR9nJiQpZ8oeKndK5gyhkV9WCb1CNtar+P4H
+	 sCei99kwHe/V7S40T+s+MvsNSdOMhMPewEVYXJxXUPKL3bQcoUv7yLBVtum8iAs5/rD9U
+	 Gmz6uBUD1gB0srE+C+GTkOo7xXZYXHiK7XHWE9xtA1RhkVwSn7j5tS546ogziPCvjaChu
+	 +oXr0xWrrSb39ijkrnzsxqicssWqeXlakDL6yyfCz/U4kFOpn9ZVeJ6JfT1gCpJRsjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444265;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9r502O4ds5OZQGlYzdndjjKXo60+ZsEbNVxWikvn6Oo=;
-	b=h+wgAW4SyA53ceeO2QgJT4UNdxzzgvIO6wBgYAHZ9d2d70EFgvPR2S/92X/R49PzNMBe
-	 6FLogMwdNd2cXhekdcoLdqZSjGl5yeYorYYTfXkMjj2qz7yl+DkoFXUEGqH2Wiiq1Tc2c
-	 kj/w/+Mx3t/7sJipVSXnJ0lJH8L2Y4Z8nsxmpecLUksycwzPl4Iljuw0Z8BV/TuJsWtj4
-	 ZdZF/vJ9d5McB33HI8QCozyVlNAe3bBjYqQqxNwBePQzzOLjuHVyRvyeQsKEVb1b9GzxF
-	 EHN+1lFQwh+RFupXeihpW9MDDKRq1f/DlN4Txcxqf/uAwR2LISXj77FeDYUQt2UqNdw==
+	bh=+u2EwYOFd+vdJzJc9bQeJxePJwBs2ANC7JbSfvEOT6c=;
+	b=NO6Qs4IfM88R8hIUgnjlhxh1MR6gY+RCHHeItFzIIk2HUGa9GKK3TQPKy8ZvPKWZJXkT
+	 9ddEbep/JXWejaD0cqM6gBje2lt3sOPC4FjRGPMny2ujaZ0RwlZDtyeY/P1RhFZut/rX7
+	 phhoNrlVc1bSf0dvniAmCqlWJ6LfJZS17EmX+7P5kIm8hPSdcwLnMsMpp/uZmF1ok/sM8
+	 kT6vy55Anz67+3+yYqwE9RFMfaC920Wk5ZMQQQhw94m5XUgqn001xlBPeku+a5kZ+KA/5
+	 UUKylg15woDvmttt+tFeuTbXuVIOItgxoqLT9IHB081OpZUr6nn/JKTjU21hCRWgr3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdLyKxHE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZlbXjYmd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89B98606A685;
-	Wed, 16 Dec 2026 18:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4168C606A336;
+	Wed, 16 Dec 2026 18:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JdLyKxHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9295A1F00936;
-	Wed, 16 Dec 2026 18:04:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZlbXjYmd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6914C1F01562;
+	Wed, 16 Dec 2026 18:04:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444265;
-	bh=9r502O4ds5OZQGlYzdndjjKXo60+ZsEbNVxWikvn6Oo=;
+	s=korg; t=1797444267;
+	bh=+u2EwYOFd+vdJzJc9bQeJxePJwBs2ANC7JbSfvEOT6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JdLyKxHE5gmCySMPRmLf/LYM3I5MkdCJipOQlSmGtCJuNgWluytup+TwNJHwGYaMT
-	 iK/6seXVRke2GK3MxDP7QMaKxez3GZ7T3eOEQ2M9DSknyiwR0ql2I5DVdq5DwKvDZZ
-	 i0oMvPd3p2IItDdsNHVY5rL0QrjQeP+4RGK5i5rE=
+	b=ZlbXjYmdVh8kLWPknwf4xPeJjt/gv2jIFDHc/HR+Xfa3I5am1sFU5ren1nHoKDbB4
+	 ps7ULPkvSiaLzPbvjzfJOQnufYcW4TML+iNQLrHGRH9fEW8iNfh0/l16MiRZ3+5Dzy
+	 Kw9k2aiwMzcl830CBRiassOwjnwf6nnrPZSIOE/c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 052/540] tracing/filters: Use atomic bitops and READ_ONCE() for trace_event_file::flags
-Date: Wed, 16 Dec 2026 15:45:09 +0100
-Message-ID: <20261216145247.603439435@linuxfoundation.org>
+Subject: [PATCH 6.1 053/540] scsi: target: iscsi: Run the Time2Retain handler in process context
+Date: Wed, 16 Dec 2026 15:45:10 +0100
+Message-ID: <20261216145247.627621430@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,211 +68,284 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-[ Upstream commit 86020484c0cf36a72ab998274d051f9a14ff4f40 ]
+[ Upstream commit b30d7199af282be0a0db7f92fd8916a8ffa3d3aa ]
 
-syzbot reported a KCSAN data race on struct trace_event_file::flags
-between filter_disable() and __trace_trigger_soft_disabled():
+iscsit_handle_time2retain_timeout() is a timer callback, so it runs in
+timer softirq context, and from there it closes the session:
 
-  BUG: KCSAN: data-race in __trace_trigger_soft_disabled /
-  apply_subsystem_event_filter
+	iscsit_handle_time2retain_timeout()	<- timer softirq
+	  iscsit_close_session(sess, false)
+	    transport_deregister_session()
+	      target_for_each_device(target_release_res, se_sess)
+	        mutex_lock(&device_mutex)
 
-  write to 0xffff888100172888 of 8 bytes by task 5433 on cpu 0:
-   filter_disable [inline]
-   process_system_preds [inline]
-   create_system_filter [inline]
-   apply_subsystem_event_filter+0x28f/0xcd0
-   subsystem_filter_write+0x79/0xd0
+transport_deregister_session() has walked the device list under
+device_mutex since commit 80647a89eaf3f2 ("scsi: target: core: Release
+SPC-2 reservations when closing a session").  The can_sleep argument that
+the handler passes as false only guards iscsit_check_session_usage_count();
+the transport_deregister_session() call below it runs either way.
 
-  read to 0xffff888100172888 of 8 bytes by task 5440 on cpu 1:
-   __trace_trigger_soft_disabled+0x20/0x1a0
-   trace_trigger_soft_disabled [inline]
+The callback also takes se_tpg->session_lock in softirq context, and it is
+the only code that does, which makes that lock SOFTIRQ-safe.
+iscsit_start_time2retain_handler() takes tpg->tpg_state_lock with plain
+spin_lock() under it, so lockdep reports an inversion as well.  Both the
+softirq acquisition and the plain spin_lock() are as old as the driver,
+commit e48354ce078c ("iscsi-target: Add iSCSI fabric support for target
+v4.1").
 
-filter_disable() and event_set_filtered_flag() update
-EVENT_FILE_FL_FILTERED using non-atomic read-modify-write operations on
-file->flags and compare old_flags != file->flags to decide whether to
-call trace_buffered_event_disable() / trace_buffered_event_enable().
+An initiator needs nothing but a session to get there: log in, then send a
+Logout with reason CLOSE_CONNECTION.  iscsit_close_connection() leaves
+session_fall_back_to_erl0 clear for a Logout, so instead of closing the
+session it arms the Time2Retain handler, which runs DefaultTime2Retain
+seconds later because the session is never resumed.  Three such logouts on
+a KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP guest give three of these:
 
-Because other bits in file->flags (such as
-EVENT_FILE_FL_SOFT_DISABLED_BIT from event enable/disable triggers) can
-be modified concurrently without event_mutex using atomic bitops, the
-non-atomic RMW can lose concurrent bit updates or misdetect a flag
-transition and unbalance the buffered event refcount.
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 0, name: swapper/0
+  preempt_count: 101, expected: 0
+  RCU nest depth: 0, expected: 0
+  INFO: lockdep is turned off.
+  CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.4.0-rc2-00563-g97d73c825122 #1 PREEMPT(lazy)
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0x80/0xa0
+   __might_resched+0x31c/0x520
+   ? __pfx___might_resched+0x10/0x10
+   __mutex_lock+0x10e/0x24e0
+   ? target_for_each_device+0x6c/0xc0
+   ? __irq_work_queue_local+0x18e/0x370
+   ? __pfx___irq_work_queue_local+0x10/0x10
+   ? lock_acquire+0x2c8/0x300
+   ? __pfx___mutex_lock+0x10/0x10
+   ? lock_release+0x1de/0x280
+   ? vprintk_emit+0x2dd/0x3d0
+   ? __pfx_vprintk_emit+0x10/0x10
+   ? target_for_each_device+0x6c/0xc0
+   target_for_each_device+0x6c/0xc0
+   ? __pfx_target_for_each_device+0x10/0x10
+   ? __pfx_target_release_res+0x10/0x10
+   ? trace_hardirqs_on+0x18/0x160
+   transport_deregister_session+0x19c/0x250
+   ? iscsit_check_session_usage_count+0xa4/0xd0
+   ? __local_bh_enable_ip+0xa7/0x120
+   iscsit_close_session+0x20c/0x540
+   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
+   call_timer_fn+0x15a/0x4b0
+   ? __pfx_call_timer_fn+0x10/0x10
+   ? lock_acquire+0x18d/0x300
+   ? __run_timer_base.part.0+0x5d4/0x930
+   ? lock_release+0xc6/0x280
+   ? timer_recalc_next_expiry+0x6e/0x210
+   ? lockdep_hardirqs_on_prepare+0xa9/0x190
+   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
+   __run_timer_base.part.0+0x5e3/0x930
+   ? __pfx___run_timer_base.part.0+0x10/0x10
+   ? __lock_acquire+0x570/0x1b00
+   ? find_held_lock+0x2b/0x80
+   ? clockevents_program_event+0x1b8/0x860
+   ? lock_release+0xc6/0x280
+   run_timer_softirq+0x12c/0x210
+   ? __pfx_run_timer_softirq+0x10/0x10
+   ? lock_acquire+0x18d/0x300
+   ? lockdep_hardirqs_on_prepare+0xa9/0x190
+   handle_softirqs+0x1ff/0x8e0
+   ? __irq_exit_rcu+0x1b8/0x1e0
+   ? __pfx_handle_softirqs+0x10/0x10
+   __irq_exit_rcu+0x153/0x1e0
+   irq_exit_rcu+0x9/0x20
+   sysvec_apic_timer_interrupt+0x6b/0x80
+   </IRQ>
 
-Use test_and_clear_bit() / test_and_set_bit() on
-EVENT_FILE_FL_FILTERED_BIT in filter_disable() and
-event_set_filtered_flag(), and use READ_ONCE() / test_bit() for lockless
-readers of file->flags in the trace event fast paths.
+and, once per boot, this:
 
-CC: stable@vger.kernel.org
-Link: https://patch.msgid.link/179533184612.139632.4029978219979965754.stgit@devnote2
-Reported-by: syzbot+1faa12be48036b80e416@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b0234dc.44b41460.34b83f.0019.GAE@google.com
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted the flag check from the bool-returning event_enable_count_func() to the void event_enable_count_trigger(). ]
+  WARNING: possible irq lock inversion dependency detected
+  7.4.0-rc2-00563-g97d73c825122 #1 Not tainted
+  --------------------------------------------------------
+  swapper/0/0 just changed the state of lock:
+  ffff88800ec7c148 (&se_tpg->session_lock){+.-.}-{3:3}, at: iscsit_handle_time2retain_timeout+0x46/0x1a0
+  but this lock took another, SOFTIRQ-unsafe lock in the past:
+   (&tpg->tpg_state_lock){+.+.}-{3:3}
+  and interrupts could create inverse lock ordering between them.
+  other info that might help us debug this:
+  Chain exists of:
+    &se_tpg->session_lock --> &sess->conn_lock --> &tpg->tpg_state_lock
+
+Keep the timer and move only its body into a work item, so that nothing in
+iscsi_target takes se_tpg->session_lock in softirq context any more and the
+invalid sleep goes away with the inversion.  Arming and stopping do not
+change: mod_timer() queues on the timer base of the CPU that arms it, which
+a caller holding a spinlock with softirqs disabled cannot let expire under
+itself, and iscsit_stop_time2retain_timer() still ends in
+timer_delete_sync().
+
+What a stop can no longer wait for is the work.  Every caller holds
+se_tpg->session_lock with softirqs disabled, so it must not sleep in
+cancel_work_sync(), and a work that has started but not yet taken that lock
+would outlive the stop: ISCSI_TF_STOP does not hold it back, because a
+later iscsit_start_time2retain_handler() clears the flag again and the work
+would then close a session that has been resumed.  So the expiry itself is
+handed over.  The timer sets ->time2retain_fired, the work takes it back
+under se_tpg->session_lock and returns without it, and a stop clears it.
+Only an expiry that no stop has overtaken closes a session.
+
+iscsit_close_session() must leave neither behind.  The stop above can
+return before deleting the timer - on ISCSI_TF_EXPIRED it is the work
+itself that is closing the session - so delete it there, which also waits
+for a callback that has set the flag but not yet queued the work.  Then
+cancel the work: wait for it where this may sleep; where it may not, it is
+that work, and because a work never runs twice at once the only one it can
+have is queued, which a non-sync cancel drops.
+
+What the restart in iscsit_close_session() does when a session usage count
+is held is unchanged and still wrong: iscsit_start_time2retain_handler()
+returns without arming anything because ISCSI_TF_RUNNING is still set.
+Waiting for the count instead is not an answer either, because the thread
+that closes the session waits on the same single completion.
+
+Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
+Fixes: 80647a89eaf3 ("scsi: target: core: Release SPC-2 reservations when closing a session")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261117211346.2132827-1-yhlee@isslab.korea.ac.kr
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Replaced timer_container_of() and system_dfl_wq with from_timer() and system_unbound_wq, respectively. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/trace_events.h        |  2 +-
- kernel/trace/trace.c                |  7 ++++---
- kernel/trace/trace.h                | 18 ++++++++++--------
- kernel/trace/trace_events.c         |  2 +-
- kernel/trace/trace_events_filter.c  | 12 ++----------
- kernel/trace/trace_events_trigger.c |  5 +++--
- 6 files changed, 21 insertions(+), 25 deletions(-)
+ drivers/target/iscsi/iscsi_target.c       | 14 ++++++++++++--
+ drivers/target/iscsi/iscsi_target_erl0.c  | 18 +++++++++++++++---
+ drivers/target/iscsi/iscsi_target_erl0.h  |  1 +
+ drivers/target/iscsi/iscsi_target_login.c |  1 +
+ include/target/iscsi/iscsi_target_core.h  |  3 +++
+ 5 files changed, 32 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index f042574d1fb6a..4d438d8a58c62 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -727,7 +727,7 @@ bool __trace_trigger_soft_disabled(struct trace_event_file *file);
- static __always_inline bool
- trace_trigger_soft_disabled(struct trace_event_file *file)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
+diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
+index 48dc20d508145..cfba37c9f6fb3 100644
+--- a/drivers/target/iscsi/iscsi_target.c
++++ b/drivers/target/iscsi/iscsi_target.c
+@@ -4574,8 +4574,8 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
  
- 	if (likely(!(eflags & (EVENT_FILE_FL_TRIGGER_MODE |
- 			       EVENT_FILE_FL_SOFT_DISABLED |
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 1d9625a95cc8e..78456659526a7 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -2787,7 +2787,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	*current_rb = tr->array_buffer.buffer;
- 
- 	if (!tr->no_filter_buffering_ref &&
--	    (trace_file->flags & (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
-+	    (READ_ONCE(trace_file->flags) &
-+	     (EVENT_FILE_FL_SOFT_DISABLED | EVENT_FILE_FL_FILTERED))) {
- 		preempt_disable_notrace();
- 		/*
- 		 * Filtering is on, so try to use the per cpu buffer first.
-@@ -2848,7 +2849,7 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 	 * to store the trace event for the trigger to use. It's recursive
- 	 * safe and will not be recorded anywhere.
+ 	/*
+ 	 * If any other processes are accessing this session pointer we must
+-	 * wait until they have completed.  If we are in an interrupt (the
+-	 * time2retain handler) and contain and active session usage count we
++	 * wait until they have completed.  If we are the Time2Retain work
++	 * (can_sleep is false) and contain and active session usage count we
+ 	 * restart the timer and exit.
  	 */
--	if (!entry && trace_file->flags & EVENT_FILE_FL_TRIGGER_COND) {
-+	if (!entry && (READ_ONCE(trace_file->flags) & EVENT_FILE_FL_TRIGGER_COND)) {
- 		*current_rb = temp_buffer;
- 		entry = __trace_buffer_lock_reserve(*current_rb, type, len,
- 						    trace_ctx);
-@@ -2879,7 +2880,7 @@ static void output_printk(struct trace_event_buffer *fbuffer)
+ 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
+@@ -4605,6 +4605,16 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
+ 	sess->sess_ops = NULL;
+ 	spin_unlock_bh(&se_tpg->session_lock);
  
- 	file = fbuffer->trace_file;
- 	if (test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags) ||
--	    (unlikely(file->flags & EVENT_FILE_FL_FILTERED) &&
-+	    (unlikely(test_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags)) &&
- 	     !filter_match_preds(file->filter, fbuffer->entry)))
- 		return;
- 
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index b054aa569a1ac..cc801429c4cd1 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1388,24 +1388,26 @@ __event_trigger_test_discard(struct trace_event_file *file,
- 			     void *entry,
- 			     enum event_trigger_type *tt)
- {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
- 
--	if (eflags & EVENT_FILE_FL_TRIGGER_COND)
-+	if (eflags & EVENT_FILE_FL_TRIGGER_COND) {
- 		*tt = event_triggers_call(file, buffer, entry, event);
-+		eflags = READ_ONCE(file->flags);
-+	}
- 
--	if (likely(!(file->flags & (EVENT_FILE_FL_SOFT_DISABLED |
--				    EVENT_FILE_FL_FILTERED |
--				    EVENT_FILE_FL_PID_FILTER))))
-+	if (likely(!(eflags & (EVENT_FILE_FL_SOFT_DISABLED |
-+			       EVENT_FILE_FL_FILTERED |
-+			       EVENT_FILE_FL_PID_FILTER))))
- 		return false;
- 
--	if (file->flags & EVENT_FILE_FL_SOFT_DISABLED)
-+	if (eflags & EVENT_FILE_FL_SOFT_DISABLED)
- 		goto discard;
- 
--	if (file->flags & EVENT_FILE_FL_FILTERED &&
-+	if (eflags & EVENT_FILE_FL_FILTERED &&
- 	    !filter_match_preds(file->filter, entry))
- 		goto discard;
- 
--	if ((file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if ((eflags & EVENT_FILE_FL_PID_FILTER) &&
- 	    trace_event_ignore_this_pid(file))
- 		goto discard;
- 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 41f113eaaac57..bf219c273190e 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -630,7 +630,7 @@ void *trace_event_buffer_reserve(struct trace_event_buffer *fbuffer,
- {
- 	struct trace_event_call *event_call = trace_file->event_call;
- 
--	if ((trace_file->flags & EVENT_FILE_FL_PID_FILTER) &&
-+	if (test_bit(EVENT_FILE_FL_PID_FILTER_BIT, &trace_file->flags) &&
- 	    trace_event_ignore_this_pid(trace_file))
- 		return NULL;
- 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 542d36c0e0359..e36f4dfd26ad1 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1214,11 +1214,7 @@ static void free_prog(struct event_filter *filter)
- 
- static void filter_disable(struct trace_event_file *file)
- {
--	unsigned long old_flags = file->flags;
--
--	file->flags &= ~EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (test_and_clear_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_disable();
++	/*
++	 * Neither the Time2Retain timer nor its work may outlive the session;
++	 * a work never runs twice at once, so this work finds a queued one.
++	 */
++	timer_delete_sync(&sess->time2retain_timer);
++	if (can_sleep)
++		cancel_work_sync(&sess->time2retain_work);
++	else
++		cancel_work(&sess->time2retain_work);
++
+ 	kfree(sess);
+ 	return 0;
+ }
+diff --git a/drivers/target/iscsi/iscsi_target_erl0.c b/drivers/target/iscsi/iscsi_target_erl0.c
+index 07e9cf431edd0..0d7be6d82cc70 100644
+--- a/drivers/target/iscsi/iscsi_target_erl0.c
++++ b/drivers/target/iscsi/iscsi_target_erl0.c
+@@ -741,14 +741,17 @@ int iscsit_check_post_dataout(
+ 	}
  }
  
-@@ -1832,11 +1828,7 @@ static int process_preds(struct trace_event_call *call,
- 
- static inline void event_set_filtered_flag(struct trace_event_file *file)
+-void iscsit_handle_time2retain_timeout(struct timer_list *t)
++void iscsit_time2retain_work(struct work_struct *work)
  {
--	unsigned long old_flags = file->flags;
--
--	file->flags |= EVENT_FILE_FL_FILTERED;
--
--	if (old_flags != file->flags)
-+	if (!test_and_set_bit(EVENT_FILE_FL_FILTERED_BIT, &file->flags))
- 		trace_buffered_event_enable();
+-	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
++	struct iscsit_session *sess = container_of(work, struct iscsit_session,
++						   time2retain_work);
+ 	struct iscsi_portal_group *tpg = sess->tpg;
+ 	struct se_portal_group *se_tpg = &tpg->tpg_se_tpg;
+ 
+ 	spin_lock_bh(&se_tpg->session_lock);
+-	if (sess->time2retain_timer_flags & ISCSI_TF_STOP) {
++	/* A stop after the timer fired takes ->time2retain_fired back. */
++	if (!atomic_xchg(&sess->time2retain_fired, 0) ||
++	    (sess->time2retain_timer_flags & ISCSI_TF_STOP)) {
+ 		spin_unlock_bh(&se_tpg->session_lock);
+ 		return;
+ 	}
+@@ -768,6 +771,14 @@ void iscsit_handle_time2retain_timeout(struct timer_list *t)
+ 	iscsit_close_session(sess, false);
  }
  
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 07c6633bb0564..7eae099e3c14a 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -89,7 +89,7 @@ EXPORT_SYMBOL_GPL(event_triggers_call);
- 
- bool __trace_trigger_soft_disabled(struct trace_event_file *file)
++void iscsit_handle_time2retain_timeout(struct timer_list *t)
++{
++	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
++
++	atomic_set(&sess->time2retain_fired, 1);
++	queue_work(system_unbound_wq, &sess->time2retain_work);
++}
++
+ void iscsit_start_time2retain_handler(struct iscsit_session *sess)
  {
--	unsigned long eflags = file->flags;
-+	unsigned long eflags = READ_ONCE(file->flags);
+ 	int tpg_active;
+@@ -813,6 +824,7 @@ int iscsit_stop_time2retain_timer(struct iscsit_session *sess)
+ 	del_timer_sync(&sess->time2retain_timer);
  
- 	if (eflags & EVENT_FILE_FL_TRIGGER_MODE)
- 		event_triggers_call(file, NULL, NULL, NULL);
-@@ -1644,7 +1644,8 @@ event_enable_count_trigger(struct event_trigger_data *data,
- 		return;
+ 	spin_lock(&se_tpg->session_lock);
++	atomic_set(&sess->time2retain_fired, 0);
+ 	sess->time2retain_timer_flags &= ~ISCSI_TF_RUNNING;
+ 	pr_debug("Stopped Time2Retain Timer for SID: %u\n",
+ 			sess->sid);
+diff --git a/drivers/target/iscsi/iscsi_target_erl0.h b/drivers/target/iscsi/iscsi_target_erl0.h
+index 2a877d13977d2..f0e157b0a2f5c 100644
+--- a/drivers/target/iscsi/iscsi_target_erl0.h
++++ b/drivers/target/iscsi/iscsi_target_erl0.h
+@@ -13,6 +13,7 @@ extern int iscsit_check_pre_dataout(struct iscsit_cmd *, unsigned char *);
+ extern int iscsit_check_post_dataout(struct iscsit_cmd *, unsigned char *, u8);
+ extern void iscsit_start_time2retain_handler(struct iscsit_session *);
+ extern void iscsit_handle_time2retain_timeout(struct timer_list *t);
++void iscsit_time2retain_work(struct work_struct *work);
+ extern int iscsit_stop_time2retain_timer(struct iscsit_session *);
+ extern void iscsit_connection_reinstatement_rcfr(struct iscsit_conn *);
+ extern void iscsit_cause_connection_reinstatement(struct iscsit_conn *, int);
+diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
+index 9cc91fd644631..83526be2905f7 100644
+--- a/drivers/target/iscsi/iscsi_target_login.c
++++ b/drivers/target/iscsi/iscsi_target_login.c
+@@ -291,6 +291,7 @@ static int iscsi_login_zero_tsih_s1(
  
- 	/* Skip if the event is in a state we want to switch to */
--	if (enable_data->enable == !(enable_data->file->flags & EVENT_FILE_FL_SOFT_DISABLED))
-+	if (enable_data->enable == !test_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+					     &enable_data->file->flags))
- 		return;
+ 	timer_setup(&sess->time2retain_timer,
+ 		    iscsit_handle_time2retain_timeout, 0);
++	INIT_WORK(&sess->time2retain_work, iscsit_time2retain_work);
  
- 	if (data->count != -1)
+ 	ret = ida_alloc(&sess_ida, GFP_KERNEL);
+ 	if (ret < 0) {
+diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
+index 229118156a1f6..4484ed9dcb95e 100644
+--- a/include/target/iscsi/iscsi_target_core.h
++++ b/include/target/iscsi/iscsi_target_core.h
+@@ -7,6 +7,7 @@
+ #include <linux/sched.h>
+ #include <linux/socket.h>            /* struct sockaddr_storage */
+ #include <linux/types.h>             /* u8 */
++#include <linux/workqueue.h>         /* struct work_struct */
+ #include <scsi/iscsi_proto.h>        /* itt_t */
+ #include <target/target_core_base.h> /* struct se_cmd */
+ 
+@@ -685,6 +686,8 @@ struct iscsit_session {
+ 	struct completion	session_wait_comp;
+ 	struct completion	session_waiting_on_uc_comp;
+ 	struct timer_list	time2retain_timer;
++	struct work_struct	time2retain_work;
++	atomic_t		time2retain_fired;
+ 	struct iscsi_sess_ops	*sess_ops;
+ 	struct se_session	*se_sess;
+ 	struct iscsi_portal_group *tpg;
 -- 
 2.53.0
 
