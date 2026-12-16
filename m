@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438975;
-	b=MvZhD1nnr4ledWAL4wJe/RoHqBlGtszH1XIsR4IwLpFKgVa0opI9gF211yZuv20yT3dr
-	 o2gv2ojBUjYm3p5xaaffTfDzIvYCKLEH6DrLDiyT4MjPwTco5dm+KFMjPetEDFO3O+bBW
-	 OFGOsebYknRw64zX7szjAWuo27haa5BDMp0YjMj2TDFFsn2ozAqefe1RMiT8FPhNMy2dj
-	 MTigHUZer0eqcByv//6FtIRAh+1XydHpD75pYdBVn/eUwzrQbDRkEUSrXsMZaJJZxyc2O
-	 h5O8QlSDV0mv/NceYPVJYZdv0YnxTXom/6STTGeWSHOfLdD5UYvU1R1apHr3OI5K4QA==
+	t=1797438977;
+	b=NUvwQdf8gEZPUf8WEpuy7COg7UFwJYZmDTHWnUcsTeN0bXoufTySGurGvWNcxugaSm5x
+	 K3MLZF09hA/A0nBGfHxkd5NbTBHRo6MiRTlafBDfbyL2mwQL8eMf3WtwH2QUAWTw6I4bX
+	 i1vo7r7HO5TB4y3OvQYG6PwHjR6fTiQs2s242GeLTkkEc03PeGAsStBppEwx57+g8xv5S
+	 jMSlCTEyUB/JeX3ZxO6eIJXd3gjLRpZ1quyoESjsLV7LoPUwJMhscKICrOaomeGleeNNe
+	 JKkto8dKc/lzZbjRiffatirQjILamg3LUcprNZMAt0aVuwqT786yAN7WtCJHqSGsLsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ENhrD3yCCCgDNJmnx6vZQTxhbgzToIA4UeBrsMIP0es=;
-	b=XkX7mtrAKH1/0XLU8WxvZ0huN/LTq+AV7FfKtiaFcOAc2NXDAMeKNjdswD7u3mXfvsmn
-	 KUjceo49qu+lpXNa40gSNlQ/CXYNkNpCrjhWuHi+xiMK6STS+/DEph4B/wd7b8QY6RSJ5
-	 nvBX4iFrlsRIRPy74ws3NAaAHbRpTzDYvexIliL4XZSZbX88gPA1hUxSNrPwqtsvu0nTW
-	 5UIFnI2goMG3AFYD5I2r7bDvVIC0fR2e4T47ZWA5qJnGH7Ey7hhR9FTuBXyBI+cN7JD0R
-	 4X93ymC4uFVbytjnKDbNtj1kI8UqD7j86bD+fChmuBcsRXXyY0fA5OmCT6H+sd426WQ==
+	bh=a6twD4XOWFhkHgCoS7woTFBOSlX9z4CEhdlBslIAKcQ=;
+	b=NkaPbdCdXAtUb6ESCniVhdasKKaV0sasq9+5ej3q5lp9otXUf3aS9UeFvoso6kyJ/tKE
+	 PwCwXQZr9PwOiqAsgCvMoSH+UjvkWgCpRk+MQyZT2GK9ENByZSMEM2pWkk0SW2Ul9HpWz
+	 E1ujZn66balNwbn/izmLgCnVIk+HDv+IK4ZX5MJOBMQb6v1gcUt+Ctff7FKjqAWaxgtn8
+	 +1b9fEXSTU6yie5ohraFlJnsWqNMp5DwrSV4Vo61Ey4rmNQHbk42eMkDr3RqgkrdB/WGW
+	 ug/WzF5fFJZt+rzAEd5g+ZT94dlAZre3qAYVtbzT8PVsGIedx+i6bAhGr5Xs6rfQZCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2wHLsGE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vyMRfjJ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13C8606A321;
-	Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAC4606A327;
+	Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2wHLsGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EACD1F00936;
-	Wed, 16 Dec 2026 16:36:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vyMRfjJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AFF51F01565;
+	Wed, 16 Dec 2026 16:36:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438974;
-	bh=ENhrD3yCCCgDNJmnx6vZQTxhbgzToIA4UeBrsMIP0es=;
+	s=korg; t=1797438977;
+	bh=a6twD4XOWFhkHgCoS7woTFBOSlX9z4CEhdlBslIAKcQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w2wHLsGEtv/JdOXM01o6sOL243Hy+7W4w8zmK78ZpuSVjbpwZucVQLnyK+D+4Iwbd
-	 AoHnYUZXAf+U/i2lfUzKezTFf3GMcWb29c4f8Eo6d1WVW/uSe1BpPWQ+9acVlM6PsO
-	 XTp/zzAMm2KLdiYQ3Mzc8+hq7YB9ELSpA1jXyfac=
+	b=vyMRfjJ435u1YMv+L22Ad8ZsqLHkKQzV+/W8aFJ9R17q/MCmh1NGaclQws8c13XbB
+	 LJUEk68UHSmG2VS772oaEGFydU2hWJ4HvcC7KA/u1jMAB7h+Nlsz2zXcILexo3Fy9T
+	 nT3nw0vzeVWPgrmmzo2GvGU9+puq01EV/aT7dFQ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Jesus Narvaez <jesus.narvaez@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 533/986] drm/xe/guc: Sanity check GuC-reported hwconfig table size
-Date: Wed, 16 Dec 2026 15:46:32 +0100
-Message-ID: <20261216145341.742921855@linuxfoundation.org>
+Subject: [PATCH 6.18 534/986] bpf: Destroy inode storage after an RCU grace period
+Date: Wed, 16 Dec 2026 15:46:33 +0100
+Message-ID: <20261216145341.765267750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,80 +68,190 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 768b0a41fe043deeacca43848f141cb8eff5eaca ]
+[ Upstream commit f6f85b59efbda05fcc03472f57012759879f9875 ]
 
-The size of the hwconfig table is reported by the GuC in the DATA0 field
-of the GET_HWCONFIG MMIO response. That field is 28 bits wide, so
-theoretically the firmware can claim a table of up to ~256MB, but in
-reality the table is much smaller.
+BPF inode storage hits a use-after-free on the inode if an RCU path walk
+creates an element after security_inode_free().
 
-Use an upper bound of 4K to check the returned size.
+bpf_local_storage_destroy() expects that BPF programs and syscalls can no
+longer add or delete elements. But bpf_inode_storage_free() calls it from
+security_inode_free(), and an RCU path walk can still run a BPF LSM
+program on that inode until a grace period has passed:
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
+    RCU path walk                       evict()
+    =============                       =======
+    security_inode_permission()
+                                        security_inode_free()
+                                          bpf_inode_storage_free()
+      bpf_inode_storage_get(F_CREATE)
+        storage->owner = inode
+                                        call_rcu(i_callback)
 
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908231854.1218934-6-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit 264ec299c7001ec40f589d1f71cd5542a04cf65a)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Kept xe_device.h and xe_gt.h instead of their upstream _types.h equivalents. ]
+bpf_local_storage_map_free() later dereferences the stale storage->owner.
+
+The fix used here is to destroy the storage from the
+inode_free_security_rcu() hook, and to make the LSM blob its owner.
+
+Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203163706.50213-1-mason@kernel.org
+[ sashal: Retained the gfp_flags argument required by bpf_local_storage_update(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_guc_hwconfig.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ include/linux/bpf_lsm.h        |  4 ++--
+ kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
+ security/bpf/hooks.c           |  2 +-
+ 3 files changed, 25 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_hwconfig.c b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-index af2c817d552ca..5a9c9baad258d 100644
---- a/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-+++ b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-@@ -5,6 +5,8 @@
+diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
+index dda272d78f013..c1d15bc21db37 100644
+--- a/include/linux/bpf_lsm.h
++++ b/include/linux/bpf_lsm.h
+@@ -44,7 +44,7 @@ static inline struct bpf_storage_blob *bpf_inode(
  
- #include "xe_guc_hwconfig.h"
+ extern const struct bpf_func_proto bpf_inode_storage_get_proto;
+ extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
+-void bpf_inode_storage_free(struct inode *inode);
++void bpf_inode_storage_free(void *inode_security);
  
-+#include <linux/sizes.h>
-+
- #include <drm/drm_managed.h>
- #include <drm/drm_print.h>
+ void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
  
-@@ -12,9 +14,20 @@
- #include "xe_bo.h"
- #include "xe_device.h"
- #include "xe_gt.h"
-+#include "xe_gt_printk.h"
- #include "xe_guc.h"
- #include "xe_map.h"
- 
-+/*
-+ * The hwconfig table is a small KLV blob, but its length is reported by the
-+ * GuC in the 28-bit DATA0 field of the MMIO response, i.e. it can claim up to
-+ * 256MB. Since the reported size drives both a GGTT-pinned BO allocation that
-+ * lives for the whole device lifetime and several kzalloc()s in the readers,
-+ * sanity check it against a generous upper bound instead of trusting the
-+ * firmware value blindly.
-+ */
-+#define XE_GUC_HWCONFIG_MAX_SIZE	SZ_4K
-+
- static int send_get_hwconfig(struct xe_guc *guc, u64 ggtt_addr, u32 size)
- {
- 	u32 action[] = {
-@@ -34,6 +47,12 @@ static int guc_hwconfig_size(struct xe_guc *guc, u32 *size)
- 	if (ret < 0)
- 		return ret;
- 
-+	if (ret > XE_GUC_HWCONFIG_MAX_SIZE) {
-+		xe_gt_err(guc_to_gt(guc), "GuC reported invalid hwconfig table size %u (max %u)\n",
-+			  ret, (u32)XE_GUC_HWCONFIG_MAX_SIZE);
-+		return -EPROTO;
-+	}
-+
- 	*size = ret;
- 	return 0;
+@@ -82,7 +82,7 @@ static inline struct bpf_storage_blob *bpf_inode(
+ 	return NULL;
  }
+ 
+-static inline void bpf_inode_storage_free(struct inode *inode)
++static inline void bpf_inode_storage_free(void *inode_security)
+ {
+ }
+ 
+diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
+index 97c3e8f1a929a..c02eb3a667c17 100644
+--- a/kernel/bpf/bpf_inode_storage.c
++++ b/kernel/bpf/bpf_inode_storage.c
+@@ -20,15 +20,12 @@
+ 
+ DEFINE_BPF_STORAGE_CACHE(inode_cache);
+ 
++/* The owner is the blob: the inode can be freed ahead of it. */
+ static struct bpf_local_storage __rcu **
+ inode_storage_ptr(void *owner)
+ {
+-	struct inode *inode = owner;
+-	struct bpf_storage_blob *bsb;
++	struct bpf_storage_blob *bsb = owner;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return NULL;
+ 	return &bsb->storage;
+ }
+ 
+@@ -53,14 +50,12 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
+ 	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
+ }
+ 
+-void bpf_inode_storage_free(struct inode *inode)
++void bpf_inode_storage_free(void *inode_security)
+ {
+ 	struct bpf_local_storage *local_storage;
+ 	struct bpf_storage_blob *bsb;
+ 
+-	bsb = bpf_inode(inode);
+-	if (!bsb)
+-		return;
++	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
+ 
+ 	rcu_read_lock_dont_migrate();
+ 
+@@ -89,14 +84,16 @@ static long bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
+ 					     void *value, u64 map_flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
+ 	CLASS(fd_raw, f)(*(int *)key);
+ 
+ 	if (fd_empty(f))
+ 		return -EBADF;
+-	if (!inode_storage_ptr(file_inode(fd_file(f))))
++	bsb = bpf_inode(file_inode(fd_file(f)));
++	if (!bsb)
+ 		return -EBADF;
+ 
+-	sdata = bpf_local_storage_update(file_inode(fd_file(f)),
++	sdata = bpf_local_storage_update(bsb,
+ 					 (struct bpf_local_storage_map *)map,
+ 					 value, map_flags, false, GFP_ATOMIC);
+ 	return PTR_ERR_OR_ZERO(sdata);
+@@ -129,29 +126,35 @@ BPF_CALL_5(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
+ 	   void *, value, u64, flags, gfp_t, gfp_flags)
+ {
+ 	struct bpf_local_storage_data *sdata;
++	struct bpf_storage_blob *bsb;
+ 
+ 	WARN_ON_ONCE(!bpf_rcu_lock_held());
+ 	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
+ 		return (unsigned long)NULL;
+ 
+-	/* explicitly check that the inode_storage_ptr is not
++	if (!inode)
++		return (unsigned long)NULL;
++
++	/* explicitly check that the blob is not
+ 	 * NULL as inode_storage_lookup returns NULL in this case and
+ 	 * bpf_local_storage_update expects the owner to have a
+ 	 * valid storage pointer.
+ 	 */
+-	if (!inode || !inode_storage_ptr(inode))
++	bsb = bpf_inode(inode);
++	if (!bsb)
+ 		return (unsigned long)NULL;
+ 
+ 	sdata = inode_storage_lookup(inode, map, true);
+ 	if (sdata)
+ 		return (unsigned long)sdata->data;
+ 
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
+ 		sdata = bpf_local_storage_update(
+-			inode, (struct bpf_local_storage_map *)map, value,
++			bsb, (struct bpf_local_storage_map *)map, value,
+ 			BPF_NOEXIST, false, gfp_flags);
+ 		return IS_ERR(sdata) ? (unsigned long)NULL :
+ 					     (unsigned long)sdata->data;
+@@ -167,8 +170,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
+ 	if (!inode)
+ 		return -EINVAL;
+ 
+-	/* This helper must only called from where the inode is guaranteed
+-	 * to have a refcount and cannot be freed.
++	/* This helper must only be called from places where the lifetime of the
++	 * inode is guaranteed. Either by being refcounted or by being protected
++	 * by an RCU read-side critical section.
+ 	 */
+ 	return inode_storage_delete(inode, map);
+ }
+diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
+index 9ea9eb9c5d25e..f2653bb5f894b 100644
+--- a/security/bpf/hooks.c
++++ b/security/bpf/hooks.c
+@@ -14,7 +14,7 @@ static struct security_hook_list bpf_lsm_hooks[] __ro_after_init = {
+ 	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
+ 	#include <linux/lsm_hook_defs.h>
+ 	#undef LSM_HOOK
+-	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
++	LSM_HOOK_INIT(inode_free_security_rcu, bpf_inode_storage_free),
+ };
+ 
+ static const struct lsm_id bpf_lsmid = {
 -- 
 2.53.0
 
