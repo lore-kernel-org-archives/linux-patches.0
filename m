@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433370;
-	b=P+EjwlPH4rjXZaNvy7cH/9XD931cqw4WRuRRP09eoK6yAOA1LCmZA9ZlJYNMLRbR5YG6
-	 Xk9eoLS9qPm2SwAkeGfkNv3mnz9xV3AK1fvx2S6DRQm1A8/tfB4n2eNmqOZkknxI6pLaG
-	 7vj2Jf4UfGw/hOS2nEFk+EgNmmX8YLKCENNz5EBKa8IjlWXPlU9AezGQyp1fJTx5iZJaL
-	 YO5SmPooFytN2lBx4Mi121vKge6hiv3/7vHjrNX38HZ3SNdp4CbMlmWVqhSQ2LVaUI0Ky
-	 wkBqVUkJQsBAp7TZQdK6Kx3RD6Hn5fxmXo8UsFxV3LNJkg9WJcA0ADaw23X396laReQ==
+	t=1797433373;
+	b=iTLAxVP8FrI12+9w/RRMMDjCfw4r8U1B4U+fGC6x131FimVd5Txdn3Rd9wyYCW52/eDg
+	 zXkVBitX4EnR1/CXn8i5w2IFjKQL919g8kcbIT/GP5L2bH7keg0fJbTFZNPCtbbuLfba6
+	 2wj8qPnDcDkRKSUS9JNQ4QkT9xsuf0NbKVDshgSEHgB7BFvDQRN79aQcIQPOQHZEmKtW+
+	 JJ1v01PoQHKrSofLgZvD+qpwMdNM1+aYeBENR4chewCndGi1GqH4CmbdE7bWBAIAU1qp/
+	 HaqN4AZoSmT5YbR6bWDo9PZnNqAKbbFsi6lAW7c9HhvpC7YqwInB74Fp2EnlB57tovg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a/0RG61WnlDtGstOcEdyoeMUzHGS5SzTuK0Mg5WSBqg=;
-	b=ZsT53lICt81iPvCla6vye3QEFkOw9DrOwx5Xl87RH7DbhzTZQqqd1PEYK83mIYWYdP5V
-	 kzta+FaOozCyEK11xfZRt2s4VMSHXSTuu4LoJEd9sGnvSr39UB7s1NrR0vPHZXnKSmptW
-	 SqNifiK08wlGXxisSM8YAepe21i38t5Zke1dpT9laH3Y8U8L+hNZTwJjkBj0QGo3t2yPG
-	 8OrvhD7NyOmmqmI1zY/IwcpshO1M0DIpz5FqBA3uC0AYHUnywZtB4C3VGKqKNFxuk2Vfo
-	 CYRgA82dQhx/SfK4Mse7K/K76XTGcedmBgpM8Map0j/9SiQBnd0hkj1L2ic2CIdEFJg==
+	bh=IC74Fa+pOJHiVmyqOMKVmJQRO86PN3RRnsNripeiE+c=;
+	b=UkbNXSl/mQmLDqwNbNAkTYx/xWPF8wGs64X3DvwrT3+ew5inXJiosd+9wp5lEBU0yLHm
+	 wehFlnaRwk/gAFjTWdrv08sA3l/u1ZekMvRA1x4H3V1YxjyXYPCa++4xtjNKo45eBi57j
+	 8l1PhHWAxqpnPkx0EC0XtqD69GYVMtWfqOdAZHMAf0ZV+um8AVyiHQiW1Zif5GOMjX+iI
+	 3cbCZAZlyLvgcWzzM8gEhwhAU1m2KC1+OSro3Oeg1MB9ZU+GHpn3XeraJz1GpJUFnb/1D
+	 6Wc7zHIhuNisrHmFogB/XT2mcG0Lsrv8QWOD3enXGRftB6bvrI00j5EZupbNZaMsH6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KS/2Us5U";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHDK4xkD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD75606A31D;
-	Wed, 16 Dec 2026 15:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77591606A31D;
+	Wed, 16 Dec 2026 15:02:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KS/2Us5U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084FA1F00936;
-	Wed, 16 Dec 2026 15:02:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aHDK4xkD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5151F00936;
+	Wed, 16 Dec 2026 15:02:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433370;
-	bh=a/0RG61WnlDtGstOcEdyoeMUzHGS5SzTuK0Mg5WSBqg=;
+	s=korg; t=1797433373;
+	bh=IC74Fa+pOJHiVmyqOMKVmJQRO86PN3RRnsNripeiE+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KS/2Us5UBEcjTlllyq25cVFkz6T4hQNdLHyowIlasRXqe0NRgOQV+7UoZXRf5KJpT
-	 cbXMq+ZvUWghBkKewPYLOopKNZOl9QIeytNKWfqBidX0e9/9/rM27kOrMVeJ93mcXJ
-	 hZP1SMIZUmgGbGyNRCMV3viIHaE5rALsJ+QpqdFk=
+	b=aHDK4xkDBrKRFCuk1NQDKuGudcH/7/bDTtdymSVwpu20oXA2Fjb03jgOZ7OPK4F3/
+	 RJR/OT1X/NCiLH3s1tZoN1TTM7CSKtqr0b/5EThSbVxDQgJq/FyWvHhaRPdIohyk2y
+	 4zlAyAXw+svIuaHG0YkLLax5g6KqOUi1X8rBJmLA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Schaefer <dhs@frame.work>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0180/1124] iio: light: hid-sensor-als: Dont read past the end of short fields
-Date: Wed, 16 Dec 2026 15:38:41 +0100
-Message-ID: <20261216145347.066646371@linuxfoundation.org>
+Subject: [PATCH 7.3 0181/1124] iio: adc: qcom-spmi-adc5-gen3: Reuse IIO device ID for ADC_TM aux device
+Date: Wed, 16 Dec 2026 15:38:42 +0100
+Message-ID: <20261216145347.089933584@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,58 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Schaefer <dhs@frame.work>
+From: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-[ Upstream commit c83cc7d7ed204245ec50d974aefcfcc66e910cd5 ]
+[ Upstream commit 25d15b4192b9ae45be61670b5424721f5a0e0cf2 ]
 
-Reports are not guaranteed to be 4 bytes.
-On color ALS sensors there are fields that can be shorter than 4 bytes:
-16-bit illuminance, color temperature and chromaticity x/y.
+adc5_gen3_add_aux_tm_device() never sets the auxiliary device id, so
+every ADC5 Gen3 instance with at least one qcom,adc-tm channel tries
+to register the same device name. With ADC_TM channels on more than
+one PMIC, the second instance to probe fails:
 
-I don't have such a sensor right now, but I have emulated one in
-firmware. With this patch, no garbage data is read from the next report:
+  sysfs: cannot create duplicate filename '/bus/auxiliary/devices/qcom_spmi_adc5_gen3.adc5_tm_gen3.0'
+  ...
+  auxiliary qcom_spmi_adc5_gen3.adc5_tm_gen3.0: adding auxiliary device failed!: -17
+  qcom-spmi-adc5-gen3 c400000.spmi:pmic@8:adc@7200: error -EEXIST: Failed to add auxiliary TM device
 
-  before: 05dc02bc 05dc02bc 190005dc 0ce41900 00000ce4
-  after:  000002bc 000002bc 000005dc 00001900 00000ce4
+The ADC probe then fails as a whole, so that PMIC loses both its IIO
+channels and its thermal zones. This shows up on Nord, which has
+thermistor channels on two PMAU0102 PMICs.
 
-Same fix as commit ad02ca57e44e ("iio: hid-sensor-prox: Add support for
-16-bit report size").
+Each ADC instance already has a unique IIO device ID. Use it as the
+auxiliary device id instead of allocating one from a separate driver-wide
+IDA, which removes the custom ID allocation and release handling. The
+ADC_TM driver matches on the device name only, so the instance number
+does not affect binding.
 
-Fixes: ed5514c925a0 ("iio: hid-sensors: Added ALS")
-Signed-off-by: Daniel Schaefer <dhs@frame.work>
+Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/light/hid-sensor-als.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/iio/adc/qcom-spmi-adc5-gen3.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/iio/light/hid-sensor-als.c b/drivers/iio/light/hid-sensor-als.c
-index 929343e42d834..00dfc2037c197 100644
---- a/drivers/iio/light/hid-sensor-als.c
-+++ b/drivers/iio/light/hid-sensor-als.c
-@@ -267,7 +267,21 @@ static int als_capture_sample(struct hid_sensor_hub_device *hsdev,
- 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
- 	struct als_state *als_state = iio_priv(indio_dev);
- 	int ret = -EINVAL;
--	u32 sample_data = *(u32 *)raw_data;
-+	u32 sample_data;
-+
-+	switch (raw_len) {
-+	case 1:
-+		sample_data = *(u8 *)raw_data;
-+		break;
-+	case 2:
-+		sample_data = *(u16 *)raw_data;
-+		break;
-+	default:
-+		if (raw_len < sizeof(u32))
-+			return -EINVAL;
-+		sample_data = *(u32 *)raw_data;
-+		break;
-+	}
+diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+index c68c6c5f6aca0..a23eb5c9096d7 100644
+--- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
++++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+@@ -610,7 +610,7 @@ static void adc5_gen3_delete_aux(void *data)
  
- 	switch (usage_id) {
- 	case HID_USAGE_SENSOR_LIGHT_ILLUM:
+ static void adc5_gen3_aux_device_release(struct device *dev) {}
+ 
+-static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc)
++static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ {
+ 	struct tm5_aux_dev_wrapper *aux_device;
+ 	int i, ret, i_tm = 0;
+@@ -620,6 +620,7 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc)
+ 		return -ENOMEM;
+ 
+ 	aux_device->aux_dev.name = "adc5_tm_gen3";
++	aux_device->aux_dev.id = id;
+ 	aux_device->aux_dev.dev.parent = adc->dev;
+ 	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
+ 
+@@ -799,7 +800,7 @@ static int adc5_gen3_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	if (adc->n_tm_channels > 0) {
+-		ret = adc5_gen3_add_aux_tm_device(adc);
++		ret = adc5_gen3_add_aux_tm_device(adc, iio_device_id(indio_dev));
+ 		if (ret)
+ 			dev_err_probe(dev, ret,
+ 				      "Failed to add auxiliary TM device\n");
 -- 
 2.53.0
 
