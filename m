@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442012;
-	b=eAjwPcSKELfDYiYmJxFaCKr/JECM1WakRWOIBhahKtj7fcsV976kkGr03nfYm9TOfFMt
-	 JIN1/v3+DZ6wy3K1cM61DdaZJh+CRS47Gzd1aI0/+nrfUd/YdRcX4QJWzr3YtNCa63R50
-	 smuRzTNnNglCXH4Zil6TqHmDDegYStdZzC1dqdp+CRFkRw0IMiBHeVepMcmKcnQ6oWMKW
-	 9YZHnJeUWUaQVrXLqaxpedlo8FFHfe1EjUmFAK7Ybz0eo5wBvG0VhqjLERor4Hzcbk56Q
-	 u1tK1LOGja12N9JmfGw0C0xMvfVhi8i6MQ2Se1X3Ei+PuaDDqBdLOvDpiXsbv+slNOA==
+	t=1797442015;
+	b=EuauiKwpU9wUy919pk+b1LIdX1oYBis6VwrkI01O/jEdb3g7li1VDsTG/odjkNCL0PXz
+	 N3uQ8ix6a/M1QLDIB2YKKsNA2b5Nb/K4ayZF6oJgId4fHNjg4lBqSA5kphH5/OaEJijxr
+	 88Oq4+1L7/5gQz2cbByP2d396Sa4eTqN3IbcMGtFxUWy5OhMRgHNvLkOlxL1DcpGwvFcb
+	 dqy+Chnopdx/65KW4Z/RgVgZE2g98hcjnGO6ZORmL+11J74oTwInLF/WRg/ab2tV5iOy8
+	 tyaQyWtT9DJ4Ju8kDY1e4j7L/CmlorHFBvi4bd3gLd9U2fUrRBXbtCCdf9Jjjo7EROA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442015;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0zA8MVsQdH1x6rELrBGvM4mdCGVp4XVuJd7PISgi+a4=;
-	b=ZxfV5pQZfgIcKnEvj7h1bSeJj0NnETbyydJ+yNbWXOyxVyT4VF2S7Em9h/1fidbXZLiv
-	 m0fj/LeJp94WpUYnURO0mGxl5lXwthwjBpZJ4N2F5tkWbEMscgpUEpLy2gLEccLWmC4ZN
-	 eOtmqdkkjANjV0Bcqk+rGO9AJErdLjKoLw4yjzKhgKZbiHJdjbut7OVo0kxTT+5TR+WEZ
-	 pTz8CAo3053Ucj1q8Kg610R76XyjuPnCidhbAOAftJUyWOVtfSr/hSDfG8tIsF9CywrrD
-	 84faCvh6UUxoE0tfLmOyxpZLIAOpNCYnxAfO+XDLTsnbLQyFmXruvp01G/f7n1S2F8g==
+	bh=C+qhG/uoqZqia/+2n81686qeLruWqvjl4JkSPzNvkWM=;
+	b=CyUqgYNR8iWvn+V8xVXrbk0pyZ9iTqv84mPUSnosXrm/AgVH+hBlPhbJgVb0hkoqkouB
+	 4jDLAt2/BRjLMg6TS/KCkQ0135UPE7x5D1TY0mS+R/YGnQL9FLGIkwSXIulD7OmoiqO1h
+	 wceySDnyzaVbAt2XC86a/Ca3Q5e2C0w+AcfpZ+izdXphAWVrTeob9G++XX6k13QKVo2bF
+	 4lmiFphCvSZXoTUCOnXj+yP5Pj/PE2of4i6L7g3eiXqMUeK8Xmx7xQ9+KIIIBtQVNY6/U
+	 Le4uftAzyi/IoFz4OX2Lni9za3qj/Pk5pn4tFxgOs1J/m2jVx6HNmC9h+1J3VAMTd0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="B/RLbxuX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NpTZ93z4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DF9606A31D;
-	Wed, 16 Dec 2026 17:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDBE606A31D;
+	Wed, 16 Dec 2026 17:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B/RLbxuX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13D111F01562;
-	Wed, 16 Dec 2026 17:26:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NpTZ93z4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA651F00936;
+	Wed, 16 Dec 2026 17:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442012;
-	bh=0zA8MVsQdH1x6rELrBGvM4mdCGVp4XVuJd7PISgi+a4=;
+	s=korg; t=1797442015;
+	bh=C+qhG/uoqZqia/+2n81686qeLruWqvjl4JkSPzNvkWM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B/RLbxuXBYLMI+otUSRzaEW9+9TVqPUEOqfz5b0hQB9g2B3ND83I3tAC/Lp8gaywb
-	 SXgn21V5wOQuIzW2lasObGkfArQ9MZ6a17RKCjgKUreo8HZCYTeNWI89L42WJSbV18
-	 ENZ/m65q6SanIo/tPcrZCVhKKdPHZpeMCvyLEQUs=
+	b=NpTZ93z4w9E2lXEwTTRRLz6DaxooofwfydSTXdE8k63Qw3/AwB4O0ClQIGBcHuWpR
+	 ZlfhIqSFKySG+SQ/ZkwauLDhPnMlziKuVIYYSc+ltWcwdRKHYNwBUMFqxW17fftqzw
+	 szMXp//fWC7TOHK+pQEmvRckBvOef+Z/T1+tm3W8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Emil Tsalapatis (Meta)" <emil@etsalapatis.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 627/747] bpf: Make perf_event_read_output accessible in all program types.
-Date: Wed, 16 Dec 2026 15:51:37 +0100
-Message-ID: <20261216145322.440749168@linuxfoundation.org>
+	Hyunho Song <songhh06101@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>
+Subject: [PATCH 6.12 592/747] ipc/msg: serialize receive permission checks with IPC_SET
+Date: Wed, 16 Dec 2026 15:51:02 +0100
+Message-ID: <20261216145321.608066694@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,88 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Emil Tsalapatis <emil@etsalapatis.com>
+From: Hyunho Song <songhh06101@gmail.com>
 
-[ Upstream commit ae0a457f5d33c336f3c4259a258f8b537531a04b ]
+commit 3c19a3c827f1c47541dae8a541a35a0606c64cf9 upstream.
 
-The perf_event_read_event_output helper is currently only available to
-tracing protrams, but is useful for other BPF programs like sched_ext
-schedulers. When the helper is available, provide its bpf_func_proto
-directly from the bpf base_proto.
+do_msgrcv() checks read permission before taking the queue lock.  IPC_SET
+can revoke access after that check and before the receiver joins
+q_receivers.  It then misses the IPC_SET wakeup and can receive a later
+message despite losing access.
 
-Signed-off-by: Emil Tsalapatis (Meta) <emil@etsalapatis.com>
-Acked-by: Jiri Olsa <jolsa@kernel.org>
-Link: https://lore.kernel.org/r/20250318030753.10949-1-emil@etsalapatis.com
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-[ sashal: Adjusted context in bpf_base_func_proto() so the new perf_event_read_value case is placed after the existing per_cpu_ptr and this_cpu_ptr cases. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Take the queue lock before the receive loop so the permission check,
+message lookup and insertion into q_receivers are serialized with IPC_SET.
+The receiver releases the lock before sleeping.  On an -EAGAIN wakeup it
+reacquires the lock, removes itself from q_receivers, and keeps the lock
+for the next permission check.  The earlier revision [1] unlocked at the
+bottom of the loop only to lock again at the top.
+
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Suggested-by: Manfred Spraul <manfred@colorfullife.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 ---
- include/linux/bpf.h      | 2 ++
- kernel/bpf/core.c        | 5 +++++
- kernel/bpf/helpers.c     | 2 ++
- kernel/trace/bpf_trace.c | 5 +++++
- 4 files changed, 14 insertions(+)
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index cac489b97dad8..e37c812793d8b 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2049,6 +2049,8 @@ int bpf_prog_calc_tag(struct bpf_prog *fp);
- const struct bpf_func_proto *bpf_get_trace_printk_proto(void);
- const struct bpf_func_proto *bpf_get_trace_vprintk_proto(void);
- 
-+const struct bpf_func_proto *bpf_get_perf_event_read_value_proto(void);
-+
- typedef unsigned long (*bpf_ctx_copy_t)(void *dst, const void *src,
- 					unsigned long off, unsigned long len);
- typedef u32 (*bpf_convert_ctx_access_t)(enum bpf_access_type type,
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 3224db53add7b..9c51997f18329 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -3091,6 +3091,11 @@ const struct bpf_func_proto * __weak bpf_get_trace_vprintk_proto(void)
- 	return NULL;
- }
- 
-+const struct bpf_func_proto * __weak bpf_get_perf_event_read_value_proto(void)
-+{
-+	return NULL;
-+}
-+
- u64 __weak
- bpf_event_output(struct bpf_map *map, u64 flags, void *meta, u64 meta_size,
- 		 void *ctx, u64 ctx_size, bpf_ctx_copy_t ctx_copy)
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index f6b6974ca7755..52a8d83b655af 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2068,6 +2068,8 @@ bpf_base_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
- 		return &bpf_per_cpu_ptr_proto;
- 	case BPF_FUNC_this_cpu_ptr:
- 		return &bpf_this_cpu_ptr_proto;
-+	case BPF_FUNC_perf_event_read_value:
-+		return bpf_get_perf_event_read_value_proto();
- 	default:
- 		return NULL;
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -1132,14 +1132,13 @@ static long do_msgrcv(int msqid, void __
+ 		return PTR_ERR(msq);
  	}
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 6e17466e783d5..b0a9e2e178cce 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -609,6 +609,11 @@ static const struct bpf_func_proto bpf_perf_event_read_value_proto = {
- 	.arg4_type	= ARG_CONST_SIZE,
- };
  
-+const struct bpf_func_proto *bpf_get_perf_event_read_value_proto(void)
-+{
-+	return &bpf_perf_event_read_value_proto;
-+}
-+
- static __always_inline u64
- __bpf_perf_event_output(struct pt_regs *regs, struct bpf_map *map,
- 			u64 flags, struct perf_raw_record *raw,
--- 
-2.53.0
-
++	ipc_lock_object(&msq->q_perm);
+ 	for (;;) {
+ 		struct msg_receiver msr_d;
+ 
+ 		msg = ERR_PTR(-EACCES);
+ 		if (ipcperms(ns, &msq->q_perm, S_IRUGO))
+-			goto out_unlock1;
+-
+-		ipc_lock_object(&msq->q_perm);
++			goto out_unlock0;
+ 
+ 		/* raced with RMID? */
+ 		if (!ipc_valid_object(&msq->q_perm)) {
+@@ -1248,8 +1247,6 @@ static long do_msgrcv(int msqid, void __
+ 			msg = ERR_PTR(-ERESTARTNOHAND);
+ 			goto out_unlock0;
+ 		}
+-
+-		ipc_unlock_object(&msq->q_perm);
+ 	}
+ 
+ out_unlock0:
 
 
