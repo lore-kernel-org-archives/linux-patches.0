@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436456;
-	b=SXt8DDd3i2mXuvWU+TXUfrNpNQKaRUYfSYdMEYZCUb97OoVLGO8dmuQp+f7FtEVgBY6N
-	 S8vEo+rP8QQmziugOpAjPkzeECWRgYf2bfk2wRm7p0HgyN+uy42pKpjPX4nCImrWqzo5g
-	 r37ea9tI82BK8EAkvAhyMCUOskrty95GOPV5umGJh+FgUS6bZGlVsIPf5sM4D8Exl1QGC
-	 dzVO25m6NaI0VShWw661MRkPeOt2coqNaoXZvbNM2m0qzHsUO2CNKJdlwHN5ntSs2LBne
-	 8ziUmLotAp9QQcSy/mjJZfN3SbWqOE1etvlklaRYqzb6kZ8LcWjhygPuwE1bYKK7osA==
+	t=1797436459;
+	b=ZuBKkwWvwflFOmpgVVmGK2nk/SwFmWjvw98kDYSEAzXb+3z0OMTYQm/IKXlWGHXx48nu
+	 LYJLp9owthbwDqUjfUDVspPQcAwac+tiwabcyhJe3KMtiHEIpfc4v01Z+Om3MF2pqpOzY
+	 bg9/MMcjuoFHdIGlCYUG1nxYIVIASruVaRDyoeoQsEdNU5rOyQOyn8VhbbDRjWhmVBrGs
+	 RwsfimzU6cDuqtLVEzyYCyUAbP4pUG99jK1JDO0eRA3vi6qgSmf8m1yhqs/0JxDaitKrI
+	 rGDai0JdzO4KIgIo1AjsK6bahiLnGzxgOpdz5hH9hY+9TE7gNVUNAy/CAfEFdeM+p8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436459;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=92hzTYvilMLBIvQklnX6IiC/9lIHU5oXgAfo3rAIDYA=;
-	b=Zf9wCEvTh57b0xQLpWPWOpBsNJ+TTLoM44JLYJMKONX65rhaV6rYetP+Jk/ugmVTic/f
-	 OCgiR3l9sH0Z8FRR9a2ABtebD/PNT7HQqwY2Qcv/qUpIlLrHWG6woyHYasN25volL/B7R
-	 BtBuW3q8myjebr/ly4ocmAqPQmKv30whN14SdAxcFwpftGucxBpMOG2Gej8vh8+QQtmIT
-	 Xb1fFFIjTY7XPjYfxnWLk4J/LvtIXZqTTUQOGeg6pZmKybjEatAfSvuAobJBn7hE/A5Yb
-	 yQHkDiX7y/2z9Q5lS0g8YdzXG4sN37rz/bFCtMqgbyFzxWEjrWTDgVyLtvO1A29m47Q==
+	bh=G4UtUrrT18mYvJ9b4g7Pdf0u6ghb1dTgz4h5lCNjNpM=;
+	b=Ko93Go1loAAI9532xP23FOjzAvKHNKp/WVAtSE5fdHBcATOocKA5MPOMExpdRcnCsP1u
+	 o/2YE9LXOLHafMaxFxptf64VgGlUpLnGeWTrbSedFqWSP8beuCxI7tp7oN60/N2sUfTEf
+	 xstG7Bdv8U77WxvYo13FOfCUW5higCMGsFLZpjgjdEcoaQGxZrX8I335j5FWi8cUPvgLS
+	 xdtrEv42/Gm9r9bBhcxt5JK3U0opTmBkBMIjr2aKuouzuyarHgvHGKzAiC3TZBRaWecbu
+	 cMSBZm0qbThOKFNC7oSiKHe+gsh1er2vXeOuyIjhvQoav8cSKw0D3GpkUXF8Ig14XUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5wvqq+t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dzZjoBgG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E649606A32D;
-	Wed, 16 Dec 2026 15:54:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B28A606A338;
+	Wed, 16 Dec 2026 15:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k5wvqq+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 937B91F00936;
-	Wed, 16 Dec 2026 15:54:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dzZjoBgG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76EBF1F01568;
+	Wed, 16 Dec 2026 15:54:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436456;
-	bh=92hzTYvilMLBIvQklnX6IiC/9lIHU5oXgAfo3rAIDYA=;
+	s=korg; t=1797436459;
+	bh=G4UtUrrT18mYvJ9b4g7Pdf0u6ghb1dTgz4h5lCNjNpM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k5wvqq+tp96uOjlcTk/hH9vc9syfWVNGWNkjOX3CcuoM+qeoKxPdmaPtvlmJwb90d
-	 ms7p56z7gXOfQqdtuV6XuX5QdGcAE2nDlT6ClWc28HFABLXyYb8Maru8HvJTu1LenE
-	 Qvo9YlFeM3iCTzSp07+sEOWx4uqZ28vguxSqW5BI=
+	b=dzZjoBgGXXWewin1HUb7fAMLROnJKCOltowQRPwGktwWmNhjJnqyTY6UonRL7P9yr
+	 tdF5OKbei7BAnumJ594/TdMq9Z2rnWVg2AEzbIQ0mvcJq/F9GGzwDqeR98wl719GsY
+	 ffIv6WdzE9sm2Y187iei2bU7X0PdjeUpy4YHSDmc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1061/1124] smb: smbdirect: dont let INIT_[DELAYED_]WORK() undo a disable from the teardown
-Date: Wed, 16 Dec 2026 15:53:22 +0100
-Message-ID: <20261216145409.365416474@linuxfoundation.org>
+	koraynilay <koray.fra@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Subject: [PATCH 7.3 1026/1124] ksmbd: fix timestamp corruption on special values
+Date: Wed, 16 Dec 2026 15:52:47 +0100
+Message-ID: <20261216145408.457729728@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,543 +68,113 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: koraynilay <koray.fra@gmail.com>
 
-commit d897094ac920399c749d4fb3b43f45bb40c27bc5 upstream.
+commit e803eb371559d64f337d3078d5e7749716b39160 upstream.
 
-smbdirect_socket_init() initializes all work items as disabled and
-the connect and accept code activates them with INIT_WORK() or
-INIT_DELAYED_WORK() once they are needed, e.g.
-smbdirect_connect_rdma_connect() for the idle timer.
+When a timestamp is being sent with "-1" or "-2" as its value because it
+should be ignored, as specified in MS-FSCC 2.4.7 FileBasicInformation,
+ksmbd would clobber it in both the xattr and on-disk value by setting it
+to -1.
 
-But INIT_[DELAYED_]WORK() also resets the disable count. The teardown
-in __smbdirect_socket_schedule_cleanup() and smbdirect_socket_destroy()
-disables the work items without holding the locks of the rdma cm event
-handler or the recv done handlers, so it can disable a work item
-between the status check of a handler and its INIT_[DELAYED_]WORK().
-Then the work item is enabled again and queued, e.g. the idle timer by
-mod_delayed_work() in smbdirect_connect_rdma_connect(), after
-smbdirect_socket_destroy() already disabled it with
-disable_delayed_work_sync(), so it can run after the socket is freed.
+simple reproducer:
 
-syzbot found this together with a warning in
-smbdirect_connect_rdma_event_handler(), which is fixed in the next
-commit.
+echo test > file.txt
+smbclient //127.0.0.1/test -U user%pass -c "put file.txt repro.txt"
+smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
+smbclient //127.0.0.1/test -U user%pass -c "setmode repro.txt +h"
+stat repro.txt # the actual file on disk behind smb
+smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
 
-So set first_error and disable the work items together under the new
-sc->cleanup_lock in the teardown and only activate them under the same
-lock while first_error is still 0: either the activation happens
-before the disable or it sees first_error and leaves the work item
-disabled. So the teardown only needs to disable them once, when it
-sets first_error. The final disable_[delayed_]work_sync() in
-smbdirect_socket_destroy() doesn't need the lock, as first_error is
-always set before. The failure of rdma_listen() in
-smbdirect_socket_listen() now uses smbdirect_socket_schedule_cleanup()
-instead of setting first_error and the status itself, so that
-first_error is always only written with cleanup_lock held.
+which would show, respectively:
 
-sc->cleanup_lock replaces sc->connect.lock, which was only used for the
-activation of sc->connect.work, but the teardown didn't take it.
+altname: REPRO~MQ.TXT
+create_time:    Wed Nov 11 21:23:16 2026 UTC
+access_time:    Wed Nov 11 21:23:16 2026 UTC
+write_time:     Wed Nov 11 21:23:16 2026 UTC
+change_time:    Wed Nov 11 21:23:16 2026 UTC
+attributes: A (20)
 
-smbdirect_connection_recv_io_done() no longer disables refill_work on
-its own before smbdirect_socket_schedule_cleanup(), a concurrent
-activation would undo that too, it calls
-smbdirect_socket_schedule_cleanup() first, which disables it under
-cleanup_lock before smbdirect_connection_put_recv_io() could queue it.
+  File: /tmp/repro.txt
+[...]
+Access: 1601-01-01 00:00:00.000000000 +0000
+Modify: 2026-11-11 21:58:10.145349236 +0000
+Change: 2026-11-11 21:58:10.206350216 +0000
+ Birth: 2026-11-11 21:58:10.144349220 +0000
 
-The activation of refill_work and immediate_work moves from
-smbdirect_connection_negotiation_done() to the new
-smbdirect_connection_init_refill_work() and
-smbdirect_connection_init_immediate_work(), called before anything can
-queue them, as INIT_WORK() on a work item that may be queued
-concurrently corrupts it: smbdirect_connection_recv_io_done() may queue
-both for the first data transfer message, on the accept side before
-the send completion of the negotiate response calls
-smbdirect_connection_negotiation_done(), and on the accept side the
-idle timer may queue immediate_work as soon as smbdirect_socket_accept()
-changed the status to SMBDIRECT_SOCKET_CONNECTED. So refill_work is
-activated right before the receives of the data transfer phase are
-posted (smbdirect_connection_put_recv_io() also queues it, so not
-earlier), and immediate_work on the accept side before
-smbdirect_accept_negotiate_recv_work() arms the idle timer.
+altname: REPRO~MQ.TXT
+create_time:    Wed Dec 31 23:59:59 1969 UTC
+access_time:    Mon Jan  1 00:00:04 1601 UTC
+write_time:     Wed Nov 11 21:23:16 2026 UTC
+change_time:    Wed Nov 11 21:23:16 2026 UTC
+attributes: HA (22)
 
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
-Fixes: eb3ed1e9048c ("smb: smbdirect: introduce smbdirect_accept_connect_request()")
-Fixes: 099db5093e4d ("smb: smbdirect: introduce smbdirect_connection_negotiation_done()")
+This patch also makes the smb2.timestamps.freeze-thaw test from
+smbtorture pass.
+
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Link: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/16023025-8a78-492f-8b96-c873b042ac50
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/accept.c     |   37 +++++++++++++---
- fs/smb/smbdirect/connect.c    |   28 +++++++++---
- fs/smb/smbdirect/connection.c |   54 +++++++++++++++++++-----
- fs/smb/smbdirect/internal.h   |    4 +
- fs/smb/smbdirect/listen.c     |   19 +++++++-
- fs/smb/smbdirect/socket.c     |   93 +++++++++++++++++++++++++++---------------
- fs/smb/smbdirect/socket.h     |   14 +++++-
- 7 files changed, 188 insertions(+), 61 deletions(-)
+ fs/smb/server/smb2pdu.c |   19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -24,6 +24,7 @@ int smbdirect_accept_connect_request(str
- 	u8 peer_responder_resources;
- 	struct rdma_conn_param conn_param;
- 	__be32 ird_ord_hdr[2];
-+	unsigned long flags;
- 	int ret;
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -8501,6 +8501,7 @@ static int set_file_basic_info(struct ks
+ 	struct mnt_idmap *idmap;
+ 	__le32 attrs_mask = FILE_ATTRIBUTE_DIRECTORY_LE |
+ 		FILE_ATTRIBUTE_COMPRESSED_LE;
++	s64 crtime, time;
+ 	int rc = 0;
  
- 	/*
-@@ -159,11 +160,17 @@ int smbdirect_accept_connect_request(str
- 	/*
- 	 * start with the negotiate timeout and SMBDIRECT_KEEPALIVE_PENDING
- 	 * so that the timer will cause a disconnect.
-+	 *
-+	 * Only if the teardown didn't start, see cleanup_lock.
- 	 */
--	INIT_DELAYED_WORK(&sc->idle.timer_work, smbdirect_connection_idle_timer_work);
--	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
--	mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
--			 msecs_to_jiffies(sp->negotiate_timeout_msec));
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	if (!sc->first_error) {
-+		INIT_DELAYED_WORK(&sc->idle.timer_work, smbdirect_connection_idle_timer_work);
-+		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
-+		mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
-+				 msecs_to_jiffies(sp->negotiate_timeout_msec));
-+	}
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ 	if (!(fp->daccess & FILE_WRITE_ATTRIBUTES_LE))
+@@ -8516,21 +8517,25 @@ static int set_file_basic_info(struct ks
+ 	    (file_info->Attributes & FILE_ATTRIBUTE_TEMPORARY_LE))
+ 		return -EINVAL;
  
- 	return 0;
+-	if (file_info->CreationTime)
+-		fp->create_time = le64_to_cpu(file_info->CreationTime);
++	crtime = (s64)le64_to_cpu(file_info->CreationTime);
++	if (crtime > 0)
++		fp->create_time = crtime;
  
-@@ -294,13 +301,13 @@ static void smbdirect_accept_negotiate_r
- 	 * smbdirect_accept_rdma_event_handler() will do it, when
- 	 * RDMA_CM_EVENT_ESTABLISHED arrived.
- 	 */
--	spin_lock_irqsave(&sc->connect.lock, flags);
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
- 		INIT_WORK(&sc->connect.work, smbdirect_accept_negotiate_recv_work);
- 		if (sc->status == SMBDIRECT_SOCKET_NEGOTIATE_NEEDED)
- 			queue_work(sc->workqueues.accept, &sc->connect.work);
+-	if (file_info->LastAccessTime) {
++	time = (s64)le64_to_cpu(file_info->LastAccessTime);
++	if (time > 0) {
+ 		attrs.ia_atime = ksmbd_NTtimeToUnix(file_info->LastAccessTime);
+ 		attrs.ia_valid |= (ATTR_ATIME | ATTR_ATIME_SET);
  	}
--	spin_unlock_irqrestore(&sc->connect.lock, flags);
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
- 	return;
- 
-@@ -340,6 +347,13 @@ static void smbdirect_accept_negotiate_r
- 	disable_work(work);
- 
- 	/*
-+	 * The idle timer may queue immediate_work as soon as
-+	 * smbdirect_socket_accept() changed the status to
-+	 * SMBDIRECT_SOCKET_CONNECTED.
-+	 */
-+	smbdirect_connection_init_immediate_work(sc);
-+
-+	/*
- 	 * Reset timer to the keepalive interval in
- 	 * order to trigger our next keepalive message.
- 	 */
-@@ -559,6 +573,13 @@ void smbdirect_accept_negotiate_finish(s
- 	recv_io = NULL;
- 
- 	/*
-+	 * The receives posted below may queue refill_work,
-+	 * immediate_work was already activated in
-+	 * smbdirect_accept_negotiate_recv_work().
-+	 */
-+	smbdirect_connection_init_refill_work(sc);
-+
-+	/*
- 	 * We should at least post 1 smbdirect_recv_io!
- 	 */
- 	posted = smbdirect_connection_recv_io_refill(sc);
-@@ -803,10 +824,10 @@ static int smbdirect_accept_rdma_event_h
- 		if (SMBDIRECT_CHECK_STATUS_DISCONNECT(sc, SMBDIRECT_SOCKET_RDMA_CONNECT_RUNNING))
- 			return 0;
- 		sc->status = SMBDIRECT_SOCKET_NEGOTIATE_NEEDED;
--		spin_lock_irqsave(&sc->connect.lock, flags);
-+		spin_lock_irqsave(&sc->cleanup_lock, flags);
- 		if (!sc->first_error)
- 			queue_work(sc->workqueues.accept, &sc->connect.work);
--		spin_unlock_irqrestore(&sc->connect.lock, flags);
-+		spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
- 		/*
- 		 * wait for smbdirect_accept_negotiate_recv_done()
---- a/fs/smb/smbdirect/connect.c
-+++ b/fs/smb/smbdirect/connect.c
-@@ -130,6 +130,7 @@ static int smbdirect_connect_rdma_connec
- 	struct smbdirect_socket_parameters *sp = &sc->parameters;
- 	struct rdma_conn_param conn_param;
- 	__be32 ird_ord_hdr[2];
-+	unsigned long flags;
- 	int ret;
- 
- 	sc->ib.dev = sc->rdma.cm_id->device;
-@@ -231,11 +232,17 @@ static int smbdirect_connect_rdma_connec
- 	/*
- 	 * start with the rdma connect timeout and SMBDIRECT_KEEPALIVE_PENDING
- 	 * so that the timer will cause a disconnect.
-+	 *
-+	 * Only if the teardown didn't start, see cleanup_lock.
- 	 */
--	INIT_DELAYED_WORK(&sc->idle.timer_work, smbdirect_connection_idle_timer_work);
--	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
--	mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
--			 msecs_to_jiffies(sp->rdma_connect_timeout_msec));
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	if (!sc->first_error) {
-+		INIT_DELAYED_WORK(&sc->idle.timer_work, smbdirect_connection_idle_timer_work);
-+		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_PENDING;
-+		mod_delayed_work(sc->workqueues.idle, &sc->idle.timer_work,
-+				 msecs_to_jiffies(sp->rdma_connect_timeout_msec));
-+	}
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
- 	return 0;
- }
-@@ -636,13 +643,13 @@ static void smbdirect_connect_negotiate_
- 	 * So we defer further processing of the negotiation
- 	 * to smbdirect_connect_negotiate_recv_work().
- 	 */
--	spin_lock_irqsave(&sc->connect.lock, flags);
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
- 		INIT_WORK(&sc->connect.work, smbdirect_connect_negotiate_recv_work);
- 		if (sc->status == SMBDIRECT_SOCKET_NEGOTIATE_RUNNING)
- 			queue_work(sc->workqueues.connect, &sc->connect.work);
+-	if (file_info->ChangeTime) {
+-		fp->change_time = le64_to_cpu(file_info->ChangeTime);
++	time = (s64)le64_to_cpu(file_info->ChangeTime);
++	if (time > 0) {
++		fp->change_time = time;
+ 		inode_set_ctime_to_ts(inode,
+ 				ksmbd_NTtimeToUnix(file_info->ChangeTime));
  	}
--	spin_unlock_irqrestore(&sc->connect.lock, flags);
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
- 	return;
+-	if (file_info->LastWriteTime) {
++	time = (s64)le64_to_cpu(file_info->LastWriteTime);
++	if (time > 0) {
+ 		attrs.ia_mtime = ksmbd_NTtimeToUnix(file_info->LastWriteTime);
+ 		attrs.ia_valid |= (ATTR_MTIME | ATTR_MTIME_SET | ATTR_CTIME);
+ 	}
+@@ -8549,7 +8554,7 @@ static int set_file_basic_info(struct ks
+ 	}
  
-@@ -884,6 +891,15 @@ static void smbdirect_connect_negotiate_
- 	recv_io = NULL;
+ 	if (test_share_config_flag(share, KSMBD_SHARE_FLAG_STORE_DOS_ATTRS) &&
+-	    (file_info->CreationTime || file_info->Attributes)) {
++	    (crtime > 0 || file_info->Attributes)) {
+ 		struct xattr_dos_attrib da = {0};
  
- 	/*
-+	 * The receives posted below may queue both work items. The
-+	 * status only becomes SMBDIRECT_SOCKET_CONNECTED afterwards in
-+	 * smbdirect_connection_negotiation_done(), so the idle timer
-+	 * can't queue immediate_work before.
-+	 */
-+	smbdirect_connection_init_immediate_work(sc);
-+	smbdirect_connection_init_refill_work(sc);
-+
-+	/*
- 	 * We should at least post 1 smbdirect_recv_io!
- 	 */
- 	posted = smbdirect_connection_recv_io_refill(sc);
---- a/fs/smb/smbdirect/connection.c
-+++ b/fs/smb/smbdirect/connection.c
-@@ -190,14 +190,7 @@ void smbdirect_connection_negotiation_do
- 		  SMBDIRECT_DEBUG_ERR_PTR(sc->first_error));
- 	sc->status = SMBDIRECT_SOCKET_CONNECTED;
- 
--	/*
--	 * We need to setup the refill and send immediate work
--	 * in order to get a working connection.
--	 */
- done:
--	INIT_WORK(&sc->recv_io.posted.refill_work, smbdirect_connection_recv_io_refill_work);
--	INIT_WORK(&sc->idle.immediate_work, smbdirect_connection_send_immediate_work);
--
- 	smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 		"negotiated: local: %pISpsfc remote: %pISpsfc\n",
- 		&sc->rdma.cm_id->route.addr.src_addr,
-@@ -206,6 +199,46 @@ done:
- 	wake_up(&sc->status_wait);
- }
- 
-+/*
-+ * INIT_WORK() on a work item that may be queued concurrently corrupts
-+ * it, so the work items of the data transfer phase are activated
-+ * before anything can queue them, and only if the teardown didn't
-+ * start, see cleanup_lock.
-+ *
-+ * immediate_work is queued by smbdirect_connection_recv_io_done() and
-+ * by smbdirect_connection_idle_timer_work() once the status is
-+ * SMBDIRECT_SOCKET_CONNECTED. On the accept side the status changes
-+ * in smbdirect_socket_accept() while the idle timer may already be
-+ * armed, so it's activated before the timer is armed there.
-+ */
-+void smbdirect_connection_init_immediate_work(struct smbdirect_socket *sc)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	if (!sc->first_error)
-+		INIT_WORK(&sc->idle.immediate_work,
-+			  smbdirect_connection_send_immediate_work);
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+}
-+
-+/*
-+ * refill_work is queued by smbdirect_connection_put_recv_io() and
-+ * smbdirect_connection_recv_io_done(), so it's activated right before
-+ * the receives of the data transfer phase are posted, not earlier,
-+ * as it would then post receives for the negotiation phase.
-+ */
-+void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	if (!sc->first_error)
-+		INIT_WORK(&sc->recv_io.posted.refill_work,
-+			  smbdirect_connection_recv_io_refill_work);
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+}
-+
- static u32 smbdirect_rdma_rw_send_wrs(struct ib_device *dev,
- 				      const struct ib_qp_init_attr *attr)
- {
-@@ -1803,12 +1836,11 @@ void smbdirect_connection_recv_io_done(s
- 
- error:
- 	/*
--	 * Make sure smbdirect_connection_put_recv_io() does not
--	 * start recv_io.posted.refill_work.
-+	 * This disables recv_io.posted.refill_work under cleanup_lock,
-+	 * so smbdirect_connection_put_recv_io() does not start it.
- 	 */
--	disable_work(&sc->recv_io.posted.refill_work);
--	smbdirect_connection_put_recv_io(recv_io);
- 	smbdirect_socket_schedule_cleanup(sc, -ECONNABORTED);
-+	smbdirect_connection_put_recv_io(recv_io);
- }
- 
- int smbdirect_connection_recv_io_refill(struct smbdirect_socket *sc)
---- a/fs/smb/smbdirect/internal.h
-+++ b/fs/smb/smbdirect/internal.h
-@@ -87,6 +87,10 @@ void smbdirect_connection_rdma_establish
- 
- void smbdirect_connection_negotiation_done(struct smbdirect_socket *sc);
- 
-+void smbdirect_connection_init_immediate_work(struct smbdirect_socket *sc);
-+
-+void smbdirect_connection_init_refill_work(struct smbdirect_socket *sc);
-+
- int smbdirect_connection_create_qp(struct smbdirect_socket *sc);
- 
- void smbdirect_connection_destroy_qp(struct smbdirect_socket *sc);
---- a/fs/smb/smbdirect/listen.c
-+++ b/fs/smb/smbdirect/listen.c
-@@ -124,8 +124,23 @@ int smbdirect_socket_listen(struct smbdi
- 
- 	ret = rdma_listen(sc->rdma.cm_id, backlog);
- 	if (ret) {
--		sc->first_error = ret;
--		sc->status = SMBDIRECT_SOCKET_DISCONNECTED;
-+		/*
-+		 * This sets first_error under cleanup_lock,
-+		 * changes the status to SMBDIRECT_SOCKET_DISCONNECTED
-+		 * and queues disconnect_work.
-+		 *
-+		 * It's safe to use sc->rdma.cm_id and
-+		 * sc->rdma.cm_id->device afterwards: neither this
-+		 * nor smbdirect_socket_cleanup_work() touch the cm_id
-+		 * of a socket that never reached
-+		 * RDMA_CM_EVENT_ESTABLISHED. Only
-+		 * smbdirect_socket_destroy() calls rdma_destroy_id(),
-+		 * via smbdirect_socket_release() of our caller,
-+		 * which can't run while we are still here.
-+		 * listen.backlog is still -1, so there are no
-+		 * pending or ready child sockets to clean up either.
-+		 */
-+		smbdirect_socket_schedule_cleanup_lvl(sc, SMBDIRECT_LOG_INFO, ret);
- 		if (sc->rdma.cm_id->device)
- 			smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 				"listening failed %1pe on addr: %pISpsfc dev: %.*s\n",
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -271,7 +271,34 @@ void __smbdirect_socket_schedule_cleanup
- 	unsigned long flags;
- 	bool was_first = false;
- 
-+	/*
-+	 * first_error is set under cleanup_lock, together with
-+	 * disabling the work items, see cleanup_lock: an activation
-+	 * either happened before or sees first_error, so the
-+	 * work items only need to be disabled once.
-+	 */
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
-+		if (error)
-+			sc->first_error = error;
-+		else
-+			sc->first_error = -ECONNABORTED;
-+		was_first = true;
-+
-+		/*
-+		 * make sure other work (than disconnect_work)
-+		 * is not queued again but here we don't block and avoid
-+		 * disable[_delayed]_work_sync()
-+		 */
-+		disable_work(&sc->connect.work);
-+		disable_work(&sc->recv_io.posted.refill_work);
-+		disable_work(&sc->idle.immediate_work);
-+		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
-+		disable_delayed_work(&sc->idle.timer_work);
-+	}
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+
-+	if (was_first)
- 		___smbdirect_log_generic(sc, func, line,
- 			lvl,
- 			SMBDIRECT_LOG_RDMA_EVENT,
-@@ -282,23 +309,6 @@ void __smbdirect_socket_schedule_cleanup
- 			force_status ? smbdirect_socket_status_string(*force_status) : "",
- 			func, line,
- 			smbdirect_socket_status_string(sc->status));
--		if (error)
--			sc->first_error = error;
--		else
--			sc->first_error = -ECONNABORTED;
--		was_first = true;
--	}
--
--	/*
--	 * make sure other work (than disconnect_work)
--	 * is not queued again but here we don't block and avoid
--	 * disable[_delayed]_work_sync()
--	 */
--	disable_work(&sc->connect.work);
--	disable_work(&sc->recv_io.posted.refill_work);
--	disable_work(&sc->idle.immediate_work);
--	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
--	disable_delayed_work(&sc->idle.timer_work);
- 
- 	/*
- 	 * In case we were a listener we need to
-@@ -396,6 +406,7 @@ static void smbdirect_socket_cleanup_wor
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
- 	struct smbdirect_socket *psc, *tsc;
-+	bool was_first = false;
- 	unsigned long flags;
- 
- 	/*
-@@ -403,25 +414,35 @@ static void smbdirect_socket_cleanup_wor
- 	 */
- 	WARN_ON_ONCE(in_interrupt());
- 
--	if (!sc->first_error) {
--		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
--			"%s called with first_error==0\n",
--			smbdirect_socket_status_string(sc->status));
--
--		sc->first_error = -ECONNABORTED;
--	}
--
- 	/*
--	 * make sure this and other work is not queued again
-+	 * make sure this work is not queued again
- 	 * but here we don't block and avoid
--	 * disable[_delayed]_work_sync()
-+	 * disable_work_sync()
- 	 */
- 	disable_work(&sc->disconnect_work);
--	disable_work(&sc->connect.work);
--	disable_work(&sc->recv_io.posted.refill_work);
--	disable_work(&sc->idle.immediate_work);
--	sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
--	disable_delayed_work(&sc->idle.timer_work);
-+
-+	/*
-+	 * Normally __smbdirect_socket_schedule_cleanup() already
-+	 * set first_error and disabled the other work items,
-+	 * otherwise do it here, see cleanup_lock.
-+	 */
-+	spin_lock_irqsave(&sc->cleanup_lock, flags);
-+	if (!sc->first_error) {
-+		sc->first_error = -ECONNABORTED;
-+		was_first = true;
-+
-+		disable_work(&sc->connect.work);
-+		disable_work(&sc->recv_io.posted.refill_work);
-+		disable_work(&sc->idle.immediate_work);
-+		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
-+		disable_delayed_work(&sc->idle.timer_work);
-+	}
-+	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
-+
-+	if (was_first)
-+		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
-+			"%s called with first_error==0\n",
-+			smbdirect_socket_status_string(sc->status));
- 
- 	/*
- 	 * In case we were a listener we need to
-@@ -569,6 +590,14 @@ static void smbdirect_socket_destroy(str
- 	 */
- 	smbdirect_socket_wake_up_all(sc);
- 
-+	/*
-+	 * These don't need cleanup_lock: smbdirect_socket_destroy_sync()
-+	 * makes sure first_error is set before we get here, so no work
-+	 * item can be activated anymore, see cleanup_lock. The work items
-+	 * are already disabled, either by the cleanup that set first_error
-+	 * or because they were never activated, here we only wait for an
-+	 * instance that is still running.
-+	 */
- 	disable_work_sync(&sc->disconnect_work);
- 	disable_work_sync(&sc->connect.work);
- 	disable_work_sync(&sc->recv_io.posted.refill_work);
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -109,6 +109,17 @@ struct smbdirect_socket {
- 	int first_error;
- 
- 	/*
-+	 * The cleanup sets first_error and disables the work items
-+	 * under cleanup_lock and the work items are only activated with
-+	 * INIT_[DELAYED_]WORK() under cleanup_lock while first_error is
-+	 * still 0. INIT_[DELAYED_]WORK() resets the disable count,
-+	 * so without the lock an activation could undo a disable of
-+	 * a concurrent teardown. All other writers of first_error
-+	 * also hold cleanup_lock.
-+	 */
-+	spinlock_t cleanup_lock;
-+
-+	/*
- 	 * This points to the workqueues to
- 	 * be used for this socket.
- 	 */
-@@ -194,7 +205,6 @@ struct smbdirect_socket {
- 	 * The state for connect/negotiation
- 	 */
- 	struct {
--		spinlock_t lock;
- 		struct work_struct work;
- 	} connect;
- 
-@@ -598,6 +608,7 @@ static __always_inline void smbdirect_so
- 	memset(sc, 0, sizeof(*sc));
- 
- 	init_waitqueue_head(&sc->status_wait);
-+	spin_lock_init(&sc->cleanup_lock);
- 
- 	sc->workqueues.accept = smbdirect_globals.workqueues.accept;
- 	sc->workqueues.connect = smbdirect_globals.workqueues.connect;
-@@ -616,7 +627,6 @@ static __always_inline void smbdirect_so
- 
- 	sc->ib.poll_ctx = IB_POLL_UNBOUND_WORKQUEUE;
- 
--	spin_lock_init(&sc->connect.lock);
- 	INIT_WORK(&sc->connect.work, __smbdirect_socket_disabled_work);
- 	disable_work_sync(&sc->connect.work);
- 
+ 		da.version = 4;
 
 
