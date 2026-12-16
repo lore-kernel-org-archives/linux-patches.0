@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444777;
-	b=fwg9TtvHlWzVI/y2Sk81W18QfEs4WDCtYeQLjnOjEfjeyOcs6360Y04nuT6hR9Fsise9
-	 Xs8BSsH5yvF5T6D2WtIoCpqJBtNX82cuFZvgoela8sKNxDbjfus1c3eYQ1HmlldhbFBQi
-	 A2gRj/86WICEFzdsharMbv8NbpjOnfmFFRqGJTsh/alHUmaGmqY4oRzJkQnrkbVf1508K
-	 P6F8SO/ZRk7avZNx8mrhRYadKgiMt2D8xdPPTvyT8HNq406WBMVZaK8mX+qS4+GpIUVaS
-	 PQpnWKudJ74d6eab3ps1mpPhfy07MnMCvruV2bNjtAcNKj5bdJgkgFIQ9Rd8sFngDfQ==
+	t=1797444779;
+	b=BpE1J0maOx7TjFfX70APMDpGUQBPOFBJY6Gm4DFGeYhQWsVQH6tIqrSTgAV5P7//Uv7w
+	 d3s/vO+qDfee2oFW4payIjbJUBo7haOtawtN12CwskMrgi2Ya/7cduIWv1H8MvCJlSFv3
+	 AhsaA0DS/o5+it6h1WAav3MltcJgvDN5+/ngEGq4flvXSqzNMCKmw9Kxch/4+uXKN6zoc
+	 OVFXs37h3cKp/8/rza642O9AvcOtksEpjvoE42guUbjja7wE4jh07DTZQtoOz2FBMMdZR
+	 rTr181YS2o98Uj8jCIfLkuRoCST0UBL3hrQ2l3it3pM6iMXPRTUMyiChiW5OREIOk/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w6I2jQ7JAw3t1bSKH3WizrBIOl0As3okNqkMGB/aWjk=;
-	b=hdx2v/OeUJ/V8pyLYKo+yD2uZmKMA44Uya/FklarYMMVE1dWo1l+CqDKlFC6st8630DC
-	 XSD6geIXkeH5JHRFWwAweZCHq2wKLzM4QxeB6+gBk5xhMjnltXBk8tf00Z08qY+hgm5WX
-	 4THvI6pXOv1a+9N115aVIwTfsMkBzXqAGEKDA4c7bRQ4BHBB6lXrnMLIWhPcT8t7dRZxa
-	 KhhKpPr6MNQ1Ccq6D/ZQ+G23iIA6LvjTJQKeW9JZiLFJINoCPSGNGLGu/BLEN4XWjYVU8
-	 4sL2h8EsdOh3I7iieFGVXUisTl/2a6utkwt5bm7zcqLYBBSfAne7h/oWGTXC7LgVCcQ==
+	bh=6tJ77cJCTgEgxdWeLo/5qRrbOqcbQatnJyUhmY3wjKk=;
+	b=VXsN7SAl29Lbe88T3dHDDTPDGyN/IfTNgg3wmDuIUaH6rbYINwjadp3X0RPfzpUwWSTl
+	 l3jAz/3ynX/w/66Ode2ffECZ2RmAB8ObLk521k95zcwJdcIniFxykEVqXuYU/0kNj08S+
+	 IcmKTRO6+OccvJgrL329oKxdfvP8WwjovueE49ZKwlvzoWo0IDamS6l7oLgPqTGzPBd5H
+	 XOsUeeWQPedPtW/i2J0QzVzztW/owTK5a7X8OumJpfCOTL73ydChSJ/YgXMg/BGTcQ467
+	 rN44xRJ9Q7NPdbe2uYTpE4XTrW8ifsQJSnxUqCukPJxUxZEgEfkXJk9BOGLJwq86RfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMhdv3dI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDNF2KkE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F61606A337;
-	Wed, 16 Dec 2026 18:12:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6971606A33D;
+	Wed, 16 Dec 2026 18:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMhdv3dI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A1AF1F00936;
-	Wed, 16 Dec 2026 18:12:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDNF2KkE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174B71F00936;
+	Wed, 16 Dec 2026 18:12:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444776;
-	bh=w6I2jQ7JAw3t1bSKH3WizrBIOl0As3okNqkMGB/aWjk=;
+	s=korg; t=1797444779;
+	bh=6tJ77cJCTgEgxdWeLo/5qRrbOqcbQatnJyUhmY3wjKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LMhdv3dIagqO7eg+PsVT6ov5Tt/PfmfNhstB8aQuCsRu8PCuEIYEiA5vAHN8Pyf6D
-	 UaPLjUIrh4L68lQ2FNAwhWnxHjqbufERdMYrEfJcyjkgRTPTUWgGOrWMmX8ZXf1t0q
-	 sDd361kxceHZi+Ur7UrtnHxhNmCk7D59xGt3ECFc=
+	b=nDNF2KkEXZf5IfKrbKmtAvOC8mRILky9s0wAfd+bROM7IXwohvLvQw7KFx/lT1xvP
+	 hf1+ZAXZGoGcet7Cf+kuYpBmjIJU+VdulUcQdzV0y8o+4AUmT17N0ZndBLpMI35yvS
+	 fg7+dxCjU5dWZRR27WbdG1kgW/jJJAZr7GBa2kaU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
 	Chris Mason <mason@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 227/540] tcp: dont let __tcp_set_rto() return 0
-Date: Wed, 16 Dec 2026 15:48:04 +0100
-Message-ID: <20261216145252.558719536@linuxfoundation.org>
+Subject: [PATCH 6.1 228/540] tcp: bound the rto_min of a route in tcp_rto_min()
+Date: Wed, 16 Dec 2026 15:48:05 +0100
+Message-ID: <20261216145252.584621132@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,74 +71,65 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 5d2a5ad0367725f2833bbfcec25aae1e69d71ba1 ]
+[ Upstream commit 314b35c8173cb5726ae4c3dd401d982e16de9482 ]
 
-tcp_retransmit_timer() backs off by doubling icsk_rto, so the backoff
-only works if icsk_rto is nonzero.
+For a route with a locked RTAX_RTO_MIN, tcp_rto_min() returns the metric
+as it is, and that can be any 32-bit number of milliseconds. All other
+ways to set the minimum RTO have a nonzero floor: the tcp_rto_min_us
+sysctl, TCP_RTO_MIN_US and TCP_BPF_RTO_MIN.
 
-__tcp_set_rto() adds srtt_us >> 3 and rttvar_us with no lower bound, and
-relies on tcp_rtt_estimator() to keep rttvar_us at tcp_rto_min() or
-above. But tcp_rto_min() returns 0 for a route with a locked
-RTAX_RTO_MIN of 0. A first RTT sample of 0 usec, which usec TS allows,
-then gives:
+Both ends of that range give us trouble.
 
-    srtt_us   = max(1U, 0 << 3)                      = 1
-    rttvar_us = max(mdev_us, tcp_rto_min_us(sk))     = 0
-    __tcp_set_rto() = usecs_to_jiffies((1 >> 3) + 0) = 0
+With an rto_min of 0, tcp_init_metrics() can start a connection with an
+RTO of 0, if the cached RTT is below one jiffy:
 
-Keep the result from 0, so that the backoff recovers from any state of
-the RTT estimator.
+    icsk_rto = crtt + max(2 * crtt, tcp_rto_min(sk)) = 0
 
-Do it in __tcp_set_rto() and not in tcp_set_rto(), since
-tcp_ld_RTO_revert() uses the same sum. The third caller, the linear
-timeouts of thin streams in tcp_retransmit_timer(), already clamps the
-result to tcp_rto_min().
+It sets icsk_rto itself, so the lower bound in __tcp_set_rto() does not
+help here.
 
-Found by code inspection (Eric Dumazet), not reproduced. Fixed by LLM,
-and tested with existing kernel selftests.
+At the other end, tcp_rto_min_us() and the sum in __tcp_set_rto() are
+u32 values in usec, so an rto_min of more than about 71 minutes does not
+fit.
+
+Clamp a locked rto_min to the range from one jiffy to TCP_RTO_MAX in
+tcp_rto_min().
+
+ip_metrics_convert() could reject these values instead, as it does for a
+locked cwnd of 0. But a route with "rto_min lock 0" is accepted today
+and mostly works, so that would break existing setups.
+
+A route still shows the rto_min that it was given, while TCP uses one
+jiffy or 120 s.
+
+Found by LLM code inspection, and confirmed with LLM generated
+reproducers on an unmodified kernel. Fixed by LLM, and tested with
+the reproducers and existing kernel selftests.
 
 Fixes: 05bb1fad1cde ("[TCP]: Allow minimum RTO to be configurable via routing metrics.")
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
 Signed-off-by: Chris Mason <mason@kernel.org>
-Link: https://patch.msgid.link/20261118155144.18393-2-mason@kernel.org
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261118155144.18393-6-mason@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 4 +++-
- net/ipv4/tcp_input.c | 5 +++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ include/net/tcp.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 19782eac94b65..a68f68a0f6fbf 100644
+index a68f68a0f6fbf..da0e6f9e6bbcc 100644
 --- a/include/net/tcp.h
 +++ b/include/net/tcp.h
-@@ -724,7 +724,9 @@ static inline void tcp_bound_rto(const struct sock *sk)
+@@ -763,7 +763,8 @@ static inline u32 tcp_rto_min(struct sock *sk)
+ 	u32 rto_min = inet_csk(sk)->icsk_rto_min;
  
- static inline u32 __tcp_set_rto(const struct tcp_sock *tp)
- {
--	return usecs_to_jiffies((tp->srtt_us >> 3) + tp->rttvar_us);
-+	u32 rto = usecs_to_jiffies((tp->srtt_us >> 3) + tp->rttvar_us);
-+
-+	return max(rto, 1U);
+ 	if (dst && dst_metric_locked(dst, RTAX_RTO_MIN))
+-		rto_min = dst_metric_rtt(dst, RTAX_RTO_MIN);
++		rto_min = clamp(dst_metric_rtt(dst, RTAX_RTO_MIN),
++				1, TCP_RTO_MAX);
+ 	return rto_min;
  }
  
- static inline void __tcp_fast_path_on(struct tcp_sock *tp, u32 snd_wnd)
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 45eeaf082ca84..a12b9d9373088 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -972,8 +972,9 @@ static void tcp_set_rto(struct sock *sk)
- 	 *    with correct one. It is exactly, which we pretend to do.
- 	 */
- 
--	/* NOTE: clamping at TCP_RTO_MIN is not required, current algo
--	 * guarantees that rto is higher.
-+	/* NOTE: clamping at tcp_rto_min() is not required, tcp_rtt_estimator()
-+	 * applies it to rttvar_us. But rto must never be 0, which exponential
-+	 * backoff could not leave: __tcp_set_rto() takes care of that.
- 	 */
- 	tcp_bound_rto(sk);
- }
 -- 
 2.53.0
 
