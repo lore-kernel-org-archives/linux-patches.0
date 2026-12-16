@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433842;
-	b=OUT4+Qh4GGFOQJxG9wa1tDjR0h9+1hseoeExgVcEJlG321oY6+ZADTxzJutUBB1Jj6Qp
-	 +UibqmFIUj8MejsRLcvkO+PHaL4ewX7uIfLXsLozAU7vVDY/N4SBtx/Zve+/ZBbNjrGeW
-	 iYyzq8sOFUOcMJjLMwxmyenj7IXPdnV9nNiKF3h1Thy4jflj7aTWiJAk1ruIWA/Kw0BJJ
-	 jTJXeqJ9d2xpftuiSmB2rrEzXczhZKjlAca5iZvhX6pdj2gxRUhYB6I8fyeOknW14HNEv
-	 7bsM6/CFqjSyhUpeNX0Bm+qDWM+52SqiHUhKC5eA8Ez5RMT0P8WKqXs8LQ7GdCAeeNA==
+	t=1797433845;
+	b=rhoPAov5uzs0pqFdAnswhuOfvD57LJ3UjYyRSYUnDFt2J559vNTkeQfT0YbM4FQ3SA26
+	 yiO9dZB5np/dNO29Wi7+fe1PUEYWanYUoCQ+4W4TJ/Og7go5/SJi4E9N6PRirgvwajf9v
+	 35eLyNeg3yPfrXewTopZzAXiPwFefL75PE0saWbbpFMQDmTQjbKh6LF+4F89MBRQnOw+U
+	 OvUI9Ph1RrEx+boZM9yU+HMLi5RdJu/qHKDb6P6TlD02ctrXEG8ZZaoZ+e5w+X248DVh9
+	 QIvanyBc+uwQH+p7QBTClUVeQnoCzDw6Hdq886FGoiai75VGSGSaC1O4SunwP1/AgTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433845;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qJjA8aQvmRFA9uBGLHo65JedOrXAHgCLtXhCw5GzBIw=;
-	b=1FViDTu9eovIAUwQxyUmDN0XQOe4qF62IiFTS1O1kwKQxYT5dXKNqsexF5O7ZbQZzWfJ
-	 I+JFXXTcHCMPif5n0ErCb5Yta0O7AVWoXDYqoAFFk6VEEdDJXMus1IBqnll1idozlx5g1
-	 WNv/LT2MIYWYRfKVnfnSYG++s7RFNejr6Bg+Ci/bDkVLlRUuf4qc5X7/FRe7jmPwvWU+N
-	 mSK1fObaDr14y3LN0JoEm5hmNIYmrfW/bNOHlglSX6Zi7CfGQ6BIMJGmAV6skYaS1vlWK
-	 DUBX99mvhJ+44bloLadPR6V+1cBHtJ2T0hjKpjtW2I0bmyEvdXQR8Eux5GjhlV4JMPQ==
+	bh=Nk7fj93nakUtLnvxcfivb5RpJlU9aJKzf1DikCvvAQo=;
+	b=Clf6kqa8aprJVRommTyIflPGQ54x6/YhZLmlay1AKWGAzEMLipOA3d8Enbv6tuGs+Bts
+	 /YJ4tPZC6MasrqJw8FqKgOfony5LMrLtF2BdEKPXMnibpS5d9GuI3dJFpzyXM0Zo1w/FF
+	 7WC8q7u7+o4k7oByADrLTyprRqoa7+vm5+UP5jq33s7gWW0570u3y72egNPLzLjisKGQ7
+	 cmpvry6eTvMWlNydGK3M62uJ/yNim0YGeEcRzVje6kcO4QYKJLyZ/a4IfQ+YWxL6v6nsb
+	 jYKOJgKxZX3y0kIFe6kqmS8rrVWg00EflW2tr0wd5C61yVEh3gXO4KXx6qembC6UIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OOhsKO+m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zbs53RFD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4421B606A31D;
-	Wed, 16 Dec 2026 15:10:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFF8606A31D;
+	Wed, 16 Dec 2026 15:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OOhsKO+m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 901841F00936;
-	Wed, 16 Dec 2026 15:10:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zbs53RFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AA441F00936;
+	Wed, 16 Dec 2026 15:10:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433842;
-	bh=qJjA8aQvmRFA9uBGLHo65JedOrXAHgCLtXhCw5GzBIw=;
+	s=korg; t=1797433845;
+	bh=Nk7fj93nakUtLnvxcfivb5RpJlU9aJKzf1DikCvvAQo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OOhsKO+m+4AqzADuQZ/GbGL5I2G5KrCP4jKw/Wpy3rRNTnrfFiGpVLZyuUU78QkN9
-	 GJ8didGLM2Hk49ZqYSj7hGHG654VFuYj++gwf4INfz2FbTee8XFhthhYv0TP7Thehr
-	 EDJviAkm636lHPgp5HRMoJdpe//uqtP0vVCn/VvM=
+	b=zbs53RFDz8Q4kcdAJMNdn7JIYFt2OvL+wuiOTa21Mq7muU3dmxyX2b3OTzbVQRYUY
+	 PfZznNWoZKv86Xf0MWQDWWio5iphbAtJ3WTl0H24NgVFYUrXhwit/NIUJjzWMN0FK6
+	 zaKq2tj4FZXTE2GmBAyvVLL0YNQ3nDIKrz3Q3pEw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexey Charkov <alchark@gmail.com>,
+	Omar Ramadan <omar@blockcast.net>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0340/1124] net: via-rhine: Stop the NIC on platform device shutdown
-Date: Wed, 16 Dec 2026 15:41:21 +0100
-Message-ID: <20261216145350.955276655@linuxfoundation.org>
+Subject: [PATCH 7.3 0341/1124] amt: stop receiving before amt_dev_stop() tears down its state
+Date: Wed, 16 Dec 2026 15:41:22 +0100
+Message-ID: <20261216145350.981003653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,61 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexey Charkov <alchark@gmail.com>
+From: Omar Ramadan <omar@blockcast.net>
 
-[ Upstream commit 3d10dc3ae1f7c85375fb25f5e32bde0adb75089e ]
+[ Upstream commit cd057fd9c742cd37a210452c8ffff1777a3fd205 ]
 
-Close a running interface on platform device shutdown, so that the chip
-stops its receive DMA before kexec hands its memory to the next kernel.
-Do it in the driver, as the platform (OF) variant lacks a .shutdown
-callback and nothing else stops it, unlike for PCI, where the core
-clears bus mastering ahead of kexec.
+amt_dev_stop() clears amt->sk and waits in synchronize_net(), but the
+socket's sk_user_data still points at the device until
+udp_tunnel_sock_release() clears it afterwards, and nothing waits for
+readers then. An amt_rcv() that loads the pointer after the grace period
+can still be running once amt_dev_stop() has cancelled event_wq and torn
+down the relay's tunnels. A gateway can then queue a received
+Advertisement or Membership Query on event_wq again, and a relay can
+link a new tunnel from a Request and arm its gc_wq. Either work can then
+run after the device has been freed.
 
-Keep incoming frames from landing in receive buffers the old kernel had
-allocated: on a WonderMedia WM8950 board, broadcast traffic alone
-corrupts the next kernel at random points as it decompresses and boots,
-hanging about a third of kexec attempts early on, e.g. with
-"unrecognized/unsupported processor variant".
+Clear sk_user_data before the grace period, so synchronize_net() also
+waits for every amt_rcv() that can still see the device. Once it is
+NULL, amt_rcv() drops the packet and amt_err_lookup() ignores the ICMP
+error.
 
-Fixes: 2d283862dc62 ("net: via-rhine: add OF bus binding")
-Signed-off-by: Alexey Charkov <alchark@gmail.com>
-Link: https://patch.msgid.link/20261113-vt8500-rhine-shutdown-v1-1-9448ea9548ec@gmail.com
+The race is as old as amt_rcv(). From commit 3cf7203ca620 ("net/tunnel:
+wait until all sk_user_data reader finish before releasing the sock")
+until commit 72d3b9a4c2b1 ("udp_tunnel: Remove synchronize_rcu() in
+udp_tunnel_sock_release()."), udp_tunnel_sock_release() waited for
+those readers after clearing sk_user_data, which hid it. The wait was
+removed because each tunnel driver frees its fast-path state only after
+a grace period, but amt_rcv() does more than read that state: it queues
+work and links tunnels that amt_dev_stop() must already have stopped.
+
+Found by code inspection; not triggered.
+
+Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
+Fixes: 72d3b9a4c2b1 ("udp_tunnel: Remove synchronize_rcu() in udp_tunnel_sock_release().")
+Signed-off-by: Omar Ramadan <omar@blockcast.net>
+Link: https://patch.msgid.link/20261110210538.217936-2-omar@blockcast.net
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/via/via-rhine.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/net/amt.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/via/via-rhine.c b/drivers/net/ethernet/via/via-rhine.c
-index e56ebbdd428d5..dbbbaf7f20ac9 100644
---- a/drivers/net/ethernet/via/via-rhine.c
-+++ b/drivers/net/ethernet/via/via-rhine.c
-@@ -2461,6 +2461,17 @@ static void rhine_remove_one_platform(struct platform_device *pdev)
- 	free_netdev(dev);
- }
+diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+index 4e51269de3ca6..63636fce88375 100644
+--- a/drivers/net/amt.c
++++ b/drivers/net/amt.c
+@@ -3062,9 +3062,14 @@ static int amt_dev_stop(struct net_device *dev)
+ 	disable_delayed_work_sync(&amt->discovery_wq);
+ 	cancel_delayed_work_sync(&amt->secret_wq);
  
-+static void rhine_shutdown_platform(struct platform_device *pdev)
-+{
-+	struct net_device *dev = platform_get_drvdata(pdev);
-+
-+	rtnl_lock();
-+	netif_device_detach(dev);
-+	if (netif_running(dev))
-+		dev_close(dev);
-+	rtnl_unlock();
-+}
-+
- static void rhine_shutdown_pci(struct pci_dev *pdev)
- {
- 	struct net_device *dev = pci_get_drvdata(pdev);
-@@ -2580,6 +2591,7 @@ static struct pci_driver rhine_driver_pci = {
- static struct platform_driver rhine_driver_platform = {
- 	.probe		= rhine_init_one_platform,
- 	.remove		= rhine_remove_one_platform,
-+	.shutdown	= rhine_shutdown_platform,
- 	.driver = {
- 		.name	= DRV_NAME,
- 		.of_match_table	= rhine_of_tbl,
+-	/* shutdown */
++	/* shutdown.  Detach the receive path as well, so that once the
++	 * grace period ends no amt_rcv() can still see the device and queue
++	 * work after the teardown below.
++	 */
+ 	sk = rtnl_dereference(amt->sk);
+ 	RCU_INIT_POINTER(amt->sk, NULL);
++	if (sk)
++		rcu_assign_sk_user_data(sk, NULL);
+ 	synchronize_net();
+ 	if (sk)
+ 		udp_tunnel_sock_release(sk);
 -- 
 2.53.0
 
