@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433718;
-	b=Z16cXHAFVSYbBoc5l0jObr+WJQd885zNq2A80Xiik1OCRQjMGl3/zBxUEpNrF/HGQS3L
-	 0m0FveD60WErqUeDXKW53tFojPZJ3mTeGSrpgYmBpFCzANFfkSytpKU0zqcJQHsckhvkC
-	 E6I1SXxawGWILpCJRhMtkiuPNmr67gqVlPzH1f8YvxyHZ+D/nP71+xeyIHU8lWA2jsCwO
-	 2Ks8vNzfAlLc+YiNzWAkhgvG7fB1GVlS2PpkS+wDUcRuzBE+sZrxTP7MyeR0j+fncObCN
-	 tUJTpobbh4EgTuYTca8amYfqYP5p3ooyJI8Xk0WEyTEOId4STo9JBRVNfe/qHLx5Zww==
+	t=1797433721;
+	b=MQXhBUTsmV+8xkq1/iT1WoWyQunrh9puf0Z5uFLoSdlPM2+BYqGKjbggxUXlwO2TtVvz
+	 suV5ygpt13+Bu6IA/dmG1p5LCH6ItsHnZKQ9R/xl20bjxpANgioGdcgafzRK+1jnUanY8
+	 NXuvBJJxUI5BDQcV9Uf9e5xHTKQROY6lgDc1N8lQc4TsYD28BvGysM7JFYWyRa+D3ewFu
+	 AFcEkR2XSR/ftCzjV3ZfLbk7SjI1YCXmDfCuTR0QWcwS0w8RCsBxY+0LLqqVfEeWHvf4v
+	 v//TgT3U6/vZcKbS53qeowDQWDZFLUmiMUwMyguoQNEjon4tbCr3038+i1QrYH3igjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vIJAAnKfmtgEIpXcpyJtyrhTqKwnScL1XgqPn9/oXww=;
-	b=NU8+MakRaQ0DqwJjo8CUsItfJWfbFBY+RQY4TKUaGHNtouSoLr8EKmh4Oxt1B6PEbtyF
-	 WoNpt7ZRw/u5iyHfSPu7D4DVXtlap+EcmL07g08UMgMYzUdKXHNN6ZSzfTkATGLt60vei
-	 23X35UyRLqkNbz9/hRyHrw0m8jSdZiuCYARwWk8M8be/4HTtuyfZ1KWCROPupItg8PB6/
-	 Kd6eLeB4zoC3gsWhXVIG97aLNHpGrfw85o/8vaxbf7XZcPYzkVHlkZhPGraQLaeMnqo6n
-	 +4Xrh1TAc58l515Ye1EwLGd+ZHxh3RrEoa7qE/1+Q1KkrdGc2b+x+3k/aLpF6Grsqtg==
+	bh=C/IS0U17ND/VxnKJmM8SSi2cVzul1+DO1THc0JKyNms=;
+	b=PTERgLsXkid+cO+o5L0/cw234LW3anFUiN3IV/pez2YYK3veFVjY9/yh+tIQ5+lz8vrZ
+	 Ve+BkwcY2CODqnVhoxfhBJcqz1UWL9/3wuV7x2UyszDN1lpBLmnAuEg8OIHM6pw+W0i5W
+	 bEwScd80Phkdz803sDC2W8Wy1Ltvsn8A8ogeodhWHbNtBJstp3ZoCrFaMGx7BYpjQHrvA
+	 Bs01cqwemPO90VQGK4TUCMoitNWLtJKWX16wCEWVOch/CHqlb+gF3uDUHfBoE0kWNfkkh
+	 rBaoPviNXOLNyP+HbVNzfNH+8gJWfa3FZe/oxm3rjz4FhYuIyG4WwNWaDQs/X1zr6bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0WJKPV/J";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kKGAmo/i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130E0606A31D;
-	Wed, 16 Dec 2026 15:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25843606A31D;
+	Wed, 16 Dec 2026 15:08:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WJKPV/J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 657D01F00936;
-	Wed, 16 Dec 2026 15:08:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKGAmo/i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30CC11F00936;
+	Wed, 16 Dec 2026 15:08:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433717;
-	bh=vIJAAnKfmtgEIpXcpyJtyrhTqKwnScL1XgqPn9/oXww=;
+	s=korg; t=1797433720;
+	bh=C/IS0U17ND/VxnKJmM8SSi2cVzul1+DO1THc0JKyNms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0WJKPV/JSLYPHdt+gjKWAZjMhp5wKhr2OQ5IeI7fjTb3uRPVvqai4v1hHS01vYcmO
-	 VHMmQIaghS6XEicIk4FweJK/n/HIbdTkk+Lt76CPnwy/MmUZqxXhbDeAyPyYfaW1wx
-	 JbIbphBz5AVAzI02iC3e644Xr+M9p/4etzBJbxK8=
+	b=kKGAmo/iXnX4l1pjbDbbGvHY6AL15zOd84YHAKcHWMGyE4EqYbCvnRlF0AXUMs0rC
+	 nJYGLm6xq486kh8mGmAZuoY74pQg1S0w73QBGPHKQABb0iX5kNiJ1YWM3l8bzqV71J
+	 ms9KCaM0VvlzQwOLMOpN1lrklmUX86fFNm/g8p0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arnav Kapoor <kapoorarnav43@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0304/1124] ALSA: hda/realtek: Dont apply the Legion Slim 7 quirk to Lenovo V14 G2 ITL
-Date: Wed, 16 Dec 2026 15:40:45 +0100
-Message-ID: <20261216145350.069836820@linuxfoundation.org>
+Subject: [PATCH 7.3 0305/1124] bonding: reject IEEE 802.15.4 and 6LoWPAN devices in bond_enslave
+Date: Wed, 16 Dec 2026 15:40:46 +0100
+Message-ID: <20261216145350.099254394@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,49 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arnav Kapoor <kapoorarnav43@gmail.com>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit a7c800982bd0cc704a92c3b616e8bb049f2e68fa ]
+[ Upstream commit 297ae15901733df7562a6781613fb49f3d270401 ]
 
-The Lenovo V14 G2 ITL (82KA) has PCI SSID 17aa:380e and an ALC257 with
-codec SSID 17aa:38b7. No entry matches the PCI SSID, so the codec SSID
-fallback picks the Legion Slim 7 16APH8 entry for PCI SSID 17aa:38b7:
+When the first non-Ethernet slave is enslaved to a bond,
+bond_setup_by_slave() copies slave_dev->type to the bond device.
+However, the bonding driver does not set up subsystem-specific
+mid-layer contexts or private structures:
 
-  ALC257: picked fixup  for codec SSID 17aa:38b7
+1. IEEE 802.15.4 routines (such as ieee802154_llsec_dump_table(),
+   nl-phy.c, and socket callbacks) identify WPAN devices by dev->type
+   alone and unconditionally dereference dev->ieee802154_ptr and
+   dev->ml_priv (ieee802154_mlme_ops). Because bonding never allocates
+   these, this results in a NULL pointer dereference.
 
-That applies ALC287_FIXUP_CS35L41_I2C_2 and sets up component binding
-for two CS35L41 amplifiers, which this machine doesn't have; its single
-speaker pair is driven by the ALC257 itself (pin 0x14).
+2. The 6LoWPAN netdevice notifier (lowpan_event()) identifies devices
+   by dev->type == ARPHRD_6LOWPAN and treats netdev_priv(dev) as
+   struct lowpan_dev. On a bond master, netdev_priv() is struct bonding,
+   so writes to lowpan_dev(dev)->ctx.table flags on events like
+   NETDEV_DOWN corrupt the bonding driver's private state.
 
-Add a codec SSID entry after the Legion one, so the Legion keeps
-matching on its PCI SSID first and the V14 G2 ITL gets
-ALC269_FIXUP_LENOVO_XPAD_ACPI, the fixup the Lenovo vendor fallback
-gives it when nothing else matches.
+The team driver closed an identical gap in commit 9043be310c6a ("team:
+reject CAN, IEEE 802.15.4 and 6LoWPAN devices in team_port_add"). Bonding
+previously only blocked CAN devices in commit 8ba68464e478 ("bonding:
+refuse to enslave CAN devices").
 
-Fixes: 99af5b11c57d ("ALSA: hda/realtek: enable SND_PCI_QUIRK for Lenovo Legion Slim 7 Gen 8 (2023) serie")
-Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
-Link: https://patch.msgid.link/20261116195503.11530-1-kapoorarnav43@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reject ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and ARPHRD_6LOWPAN
+devices in bond_enslave().
+
+Fixes: 872254dd6b1f ("net/bonding: Enable bonding to enslave non ARPHRD_ETHER")
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Reviewed-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261112130833.233208-1-skalpesh942@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/hda/codecs/realtek/alc269.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/bonding/bond_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 7bb33c90ba4c3..11e660bc6319a 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8410,6 +8410,10 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x38b5, "Legion Slim 7 16IRH8", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x17aa, 0x38b6, "Legion Slim 7 16APH8", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x17aa, 0x38b7, "Legion Slim 7 16APH8", ALC287_FIXUP_CS35L41_I2C_2),
-+	/* Lenovo V14 G2 ITL has PCI SSID 17aa:380e and codec SSID 17aa:38b7, which
-+	 * falls back to the Legion Slim 7 16APH8 entry above; this must come after it
-+	 */
-+	HDA_CODEC_QUIRK(0x17aa, 0x38b7, "Lenovo V14 G2 ITL", ALC269_FIXUP_LENOVO_XPAD_ACPI),
- 	SND_PCI_QUIRK(0x17aa, 0x38b8, "Yoga S780-14.5 proX AMD YC Dual", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x38b9, "Yoga S780-14.5 proX AMD LX Dual", ALC287_FIXUP_TAS2781_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x38ba, "Yoga S780-14.5 Air AMD quad YC", ALC287_FIXUP_TAS2781_I2C),
+diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
+index e9f5e753f6770..042d7c75548fa 100644
+--- a/drivers/net/bonding/bond_main.c
++++ b/drivers/net/bonding/bond_main.c
+@@ -1894,9 +1894,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	struct sockaddr_storage ss;
+ 	int res = 0, i;
+ 
+-	if (slave_dev->type == ARPHRD_CAN) {
++	if (slave_dev->type == ARPHRD_CAN ||
++	    slave_dev->type == ARPHRD_IEEE802154 ||
++	    slave_dev->type == ARPHRD_IEEE802154_MONITOR ||
++	    slave_dev->type == ARPHRD_6LOWPAN) {
+ 		BOND_NL_ERR(bond_dev, extack,
+-			    "CAN devices cannot be enslaved");
++			    "CAN, IEEE 802.15.4 and 6LoWPAN devices cannot be enslaved");
+ 		return -EPERM;
+ 	}
+ 
 -- 
 2.53.0
 
