@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435720;
-	b=xzdX3UA9SOiOkruzkAr1ZKPAjYsoykDa6cHceQBUAVRcMBWGk+7KaI+FCHeDxMKIxtKw
-	 vE93AyEVopvMJQMCZ9qvxy4o0q1c8eGsTOFm3PGC/wyWyizwCKIltHu57DgZMAvAQHz61
-	 ZVaKXZRkKgfnAAGxKhUWc6sjM1n4ncCQP1EerW1MYWemRi6LAWvz4VERzdd6nQbT6muUg
-	 cmVkQNB4OorbsqxcC75Z5CbH7MrJNoTWfCy9JNVnyL1CL6dK8lI+bHqV5txOS88/G5hos
-	 ZGYa6EghJ4YxIoU/UOMWQ0sIvuRqkU9iP5Mn7ZKb7MmRXUMEadQkvZtpqiKTvvUsDsg==
+	t=1797435723;
+	b=0PrgJHq+Q9MCwRExoe2UDEdnQ4Zr7rHKhCz/1aKM60QoPbpmWvTC8I3hT+kp9sGW4eUS
+	 cN4Ts+sg59KM2zKmUj9O/aNWarJFVVtfSSdnAxnGE1xxmFifNd1p7KXXwp28wc+a1+7Kx
+	 UFoekkQ+q3vrFvM5NwONSlxBHIhMk/hcsacNulUMonu2NMzLOgondU2WEDRbMOxAzv5v5
+	 0eM7hYNq/MnIZLjdWxMgstuk8Yl4m7UHJsqzLRxUXAFZ/FOYJvQPGzi67fkOJXW4LRZMr
+	 6mNyIT5oGRdedeHxxajVGSkJdUPzmJLxAVSWu/p1keMB6BgpQHBIbb9L2p4baYQlWbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0txLocbuPDqUrONh6mOAAQaqMES0qF/dJsZ689tpxzU=;
-	b=Bj3CRe9d36EYrJFjFyhMLYWl2XScTTzzjTiQsjAufzLOq57HuQ+vv7W0UL6k0raPd4MC
-	 HmVVTEDd9fY0orOClcwnPDYkLzZKWQe+gqYu89FxPMiv6nHsF+6gRYja2quVkLquP4wxD
-	 MbxCfi+MNmIwSIY/3SH7/CGdORii92+upfloBDAYvrowN+uziDNBqv6m13GF/aoV+f/k0
-	 59Fga/ih2e63hBoGQJ65Z8luuhLVpy4+K+Dv3sKpcexso3Amx1rUwcMONNr+z7bEEeUbC
-	 03ySh7kD5KBnVNS20r4RbJXs7v6L4IvQhQWhXHD1tLhLwgXeVYEmIeZZeVmjSfyySrw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rOiXc/cwpmXEWq4laFm3Q45V5hoAIGnF7kvRSGK5RUg=;
+	b=oeu5Yt+XoxXts1laUa3J+tOhTyrtuJmk5tRF7x5l1N7SH6VPeALKVoS5PERhviGjogge
+	 Gush++dBPQ4WDcUQ0iS2xiKVDlfbVcWq6CYZBlKu/X4iuOpouq/LZRY9K07IyTFAPjaso
+	 Z7Klfa1c027/8GBRTvBkT9Wg/+C6QOWVD45WJCV5AtFi21znfus8fcUQLfOOMcdwScorw
+	 ZnpCcX6IGNJjWJyF7UtalY807TnyUIfVxOrJANIXe2PWuEhPFJGIgquvIfTw9LzYNbDRP
+	 xqNqHko3jO4iBQMCCnSwazJdC9jVSHxTZr0tqaDfHsb92dLHAKzCgChsLW/M+mNFGDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHML8jZU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lpO2WvYG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9258E606A31D;
-	Wed, 16 Dec 2026 15:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C9B606A326;
+	Wed, 16 Dec 2026 15:42:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHML8jZU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79F81F01567;
-	Wed, 16 Dec 2026 15:41:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lpO2WvYG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBEC51F01566;
+	Wed, 16 Dec 2026 15:42:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435720;
-	bh=0txLocbuPDqUrONh6mOAAQaqMES0qF/dJsZ689tpxzU=;
+	s=korg; t=1797435723;
+	bh=rOiXc/cwpmXEWq4laFm3Q45V5hoAIGnF7kvRSGK5RUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xHML8jZUcNSlLSbO6XUJbZxxh6Gb+x3xhjt4gIWZfcmvZ0VF86v3I7K/pvjC2RmHs
-	 TM5CPs7GIzxdE3iJ2iFo3rP5ak7Stu7JutJzqB1uM2KT4rnKj5W8oqltMIAsfGUhoY
-	 d3pB3zHa2JEo79uoTGsSKzFr/HSW+B/0GZTouL4E=
+	b=lpO2WvYGQMrq8l+p24XAygsk9qOzmQwMwNzeaHR7Gv8JYujCcnOETbsFb+tko97Ha
+	 hZmFx0PE4b8bf5JYpTFNLTRfKEqfQSCJcZlCVQk8ghIeL16aNRygGpByeUIwuE67yW
+	 K/cuhnNf4GEDqQzp/d2loVARlBQlBvTrNWmKlDU4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 7.3 0800/1124] lib/crypto: gf128hash: Link libgf128hash before libaes
-Date: Wed, 16 Dec 2026 15:49:01 +0100
-Message-ID: <20261216145402.860487534@linuxfoundation.org>
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
+	Michal Hocko <mhocko@suse.com>,
+	Tejun Heo <tj@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>
+Subject: [PATCH 7.3 0801/1124] memcg: free the private ID of a memcg that never comes online
+Date: Wed, 16 Dec 2026 15:49:02 +0100
+Message-ID: <20261216145402.885126358@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,107 +68,90 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Biggers <ebiggers@kernel.org>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-commit bfe0952fd05673193cf5fafab8c2e2c5899b9d69 upstream.
+commit bd33a71136e17fdc9e2c82f8dcfef632e4a5debf upstream.
 
-Move libgf128hash above libaes in lib/crypto/Makefile so that
-gf128hash_mod_init() runs first when both libgf128hash and libaes are
-built-in.
+mem_cgroup_alloc() reserves the private ID of a memcg when its css is
+allocated.  The ID is erased when the last reference to it is put, and
+that reference is first taken in mem_cgroup_css_online().  The failure
+paths of mem_cgroup_alloc() and mem_cgroup_css_online() erase the ID
+themselves.
 
-This is relevant to the AES-GCM FIPS self-test, which previously didn't
-use the architecture-optimized GHASH code in this case.
+But css_create() can also fail after css_alloc() and before online_css():
+in percpu_ref_init(), cgroup_idr_alloc() or css_rstat_init().  The memcg
+is then freed through mem_cgroup_css_free() without ever coming online,
+and nothing erases its ID.  The reserved entry stays in
+mem_cgroup_private_ids for good, and each such failure takes one of the
+65,535 IDs away.  With failslab failing radix tree node allocations during
+mkdir, 1,500 mkdirs leaked 6 IDs this way.
 
-Fixes: fbdb43c0007b ("lib/crypto: aes: Add FIPS self-tests for GCM and CCM")
-Cc: stable@vger.kernel.org
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Antonio Quartulli <antonio@mandelbit.com>
-Link: https://patch.msgid.link/20261129200245.146503-3-ebiggers@kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+Erase the ID in mem_cgroup_css_free() if the memcg never came online,
+which is when (memcg->css.flags & CSS_RELEASED) will be false: it is only
+set when an fully onlined memcg is released.
+
+private_id_objcg was introduced in 7.4, so to backport the fix to
+previous stable kernels, we will still need to use CSS_RELEASED or
+something else there.
+
+Link: https://patch.msgid.link/20261124000439.967403-1-shakeel.butt@linux.dev
+Fixes: 73f576c04b94 ("mm: memcontrol: fix cgroup creation failure after many small jobs")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- lib/crypto/Makefile |   58 ++++++++++++++++++++++++++--------------------------
- 1 file changed, 30 insertions(+), 28 deletions(-)
 
---- a/lib/crypto/Makefile
-+++ b/lib/crypto/Makefile
-@@ -21,6 +21,36 @@ libcryptoutils-y				:= memneq.o utils.o
+ include/linux/cgroup.h |    5 +++++
+ mm/memcontrol.c        |    7 +++++++
+ 2 files changed, 12 insertions(+)
+---
+ include/linux/cgroup.h |    5 +++++
+ mm/memcontrol.c        |    7 +++++++
+ 2 files changed, 12 insertions(+)
+
+--- a/include/linux/cgroup.h
++++ b/include/linux/cgroup.h
+@@ -446,6 +446,11 @@ static inline bool css_is_online(struct
+ 	return css->flags & CSS_ONLINE;
+ }
  
- ################################################################################
- 
-+# The AES-GCM support in libaes uses libgf128hash.  Link libgf128hash before
-+# libaes so that the libgf128hash initcall runs first when both are built-in.
-+obj-$(CONFIG_CRYPTO_LIB_GF128HASH) += libgf128hash.o
-+libgf128hash-y := gf128hash.o
-+ifeq ($(CONFIG_CRYPTO_LIB_GF128HASH_ARCH),y)
-+CFLAGS_gf128hash.o += -I$(src)/$(SRCARCH)
-+libgf128hash-$(CONFIG_ARM) += arm/ghash-neon-core.o
-+libgf128hash-$(CONFIG_ARM64) += arm64/ghash-neon-core.o \
-+				arm64/polyval-ce-core.o
++static inline bool css_is_released(struct cgroup_subsys_state *css)
++{
++	return css->flags & CSS_RELEASED;
++}
 +
-+ifeq ($(CONFIG_PPC),y)
-+libgf128hash-y += powerpc/ghashp8-ppc.o
-+quiet_cmd_perlasm_ghash = PERLASM $@
-+      cmd_perlasm_ghash = $(PERL) $< $(ppc64-perlasm-flavour-y) $@
-+$(obj)/powerpc/ghashp8-ppc.S: $(src)/powerpc/ghashp8-ppc.pl FORCE
-+	$(call if_changed,perlasm_ghash)
-+targets += powerpc/ghashp8-ppc.S
-+OBJECT_FILES_NON_STANDARD_powerpc/ghashp8-ppc.o := y
-+endif
+ static inline bool css_is_self(struct cgroup_subsys_state *css)
+ {
+ 	if (css == &css->cgroup->self) {
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -4431,6 +4431,13 @@ static void mem_cgroup_css_free(struct c
+ 	cancel_work_sync(&memcg->high_work);
+ 	memcg1_remove_from_trees(memcg);
+ 	free_shrinker_info(memcg);
 +
-+libgf128hash-$(CONFIG_RISCV) += riscv/ghash-riscv64-zvkg.o
-+libgf128hash-$(CONFIG_X86) += x86/ghash-pclmul.o \
-+			      x86/polyval-pclmul-avx.o
-+endif # CONFIG_CRYPTO_LIB_GF128HASH_ARCH
-+
-+# clean-files must be defined unconditionally
-+clean-files += powerpc/ghashp8-ppc.S
-+
-+################################################################################
-+
- obj-$(CONFIG_CRYPTO_LIB_AES) += libaes.o
- libaes-y := aes.o
- ifeq ($(CONFIG_CRYPTO_LIB_AES_ARCH),y)
-@@ -154,34 +184,6 @@ libdes-y					:= des.o
- 
- ################################################################################
- 
--obj-$(CONFIG_CRYPTO_LIB_GF128HASH) += libgf128hash.o
--libgf128hash-y := gf128hash.o
--ifeq ($(CONFIG_CRYPTO_LIB_GF128HASH_ARCH),y)
--CFLAGS_gf128hash.o += -I$(src)/$(SRCARCH)
--libgf128hash-$(CONFIG_ARM) += arm/ghash-neon-core.o
--libgf128hash-$(CONFIG_ARM64) += arm64/ghash-neon-core.o \
--				arm64/polyval-ce-core.o
--
--ifeq ($(CONFIG_PPC),y)
--libgf128hash-y += powerpc/ghashp8-ppc.o
--quiet_cmd_perlasm_ghash = PERLASM $@
--      cmd_perlasm_ghash = $(PERL) $< $(ppc64-perlasm-flavour-y) $@
--$(obj)/powerpc/ghashp8-ppc.S: $(src)/powerpc/ghashp8-ppc.pl FORCE
--	$(call if_changed,perlasm_ghash)
--targets += powerpc/ghashp8-ppc.S
--OBJECT_FILES_NON_STANDARD_powerpc/ghashp8-ppc.o := y
--endif
--
--libgf128hash-$(CONFIG_RISCV) += riscv/ghash-riscv64-zvkg.o
--libgf128hash-$(CONFIG_X86) += x86/ghash-pclmul.o \
--			      x86/polyval-pclmul-avx.o
--endif # CONFIG_CRYPTO_LIB_GF128HASH_ARCH
--
--# clean-files must be defined unconditionally
--clean-files += powerpc/ghashp8-ppc.S
--
--################################################################################
--
- obj-$(CONFIG_CRYPTO_LIB_MD5) += libmd5.o
- libmd5-y := md5.o
++	/*
++	 * The css_create() error path bypasses normal CSS release, leaving
++	 * CSS_RELEASED clear. Drop any private ID that is still reserved.
++	 */
++	if (!css_is_released(css))
++		mem_cgroup_private_id_remove(memcg);
+ 	mem_cgroup_free(memcg);
+ }
  
 
 
