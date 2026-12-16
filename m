@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436740;
-	b=bofeHTWVhZRFlsxMVI3lB2jzQJd0XMStC3EHT9vxqxpA5BmImMeP5NXdGaiT8IrRM5jb
-	 XFU2B7vbR6cbK2QC+YbC1DZBRQt9uuUT76PGtjM2kFtNN643em2nmmmPE3HZDMCQPR866
-	 3St43J7yRSX8u6UoJ3nfp6NAtcOK2P8LbhIYqxPRNAbwj3H34jzBnMr27CO99zg5WRs+k
-	 E76/QQHSAYkWHuUrovpFVGcJygey5oeWQ8KqwC67gCnBfs8uHlSye8DrGpbrhLZuAKQUJ
-	 UGZzKfVwPUY7ma1a0D6PU5sooUlFppYz6CnFHy4LgFhNwNGD/7i9dtdYlvTCvrIiCPg==
+	t=1797436743;
+	b=JgTvXFX6GHzJhAupP/zYWHh4bNNPFULPmuJOPKFlcwOmxYYcvWFPfiHBfmwNO1b2iCuX
+	 xHSSNGvE7w044hNSgIyUNpg1ewZG/4D5GL1qBes6aNdNeQBRt+4M/erKGpM6Tkyabqmnr
+	 SAFzfpEoB2s/vXS3fCXl4kPbXPsVcHkV4oNlap4duIyDDtwMDVUWYdCr1aujbtTNA/UOJ
+	 ypoTTQw9y5w99YXh4NQZfzrgsu7/aShmnzLFMRaZtJavqacXC+wN0dDxU1AuunUtFoV2N
+	 etHyq6Q4N17oTeZnObeCrJrvGV8wuCjIAJdc7Y6MWlSM8ws8kLlrMtJTqRBnIWaj+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436743;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vLzijMDyWbbkldQMUkmXv1PI0JyE+k3QdBiKNaNwnAY=;
-	b=kcOKASHE5Ejz7UZYpFU8EMqKVeuawSgoIYT0mTPK6hjwfXPOI+ZfpY4cVLhkEKay0K7g
-	 PdaKVUn0ZRtqKaCWNRxs53W37OdTepmQyVxr0RXWZTmjwo5ZnkESngBlopKTv+vWw/9Pw
-	 ERrj6mZ/n+1EL8JFXvvUPsQbxXue6PiUO/zral31S1O+6Sckv7TFd2xt68Kprsyx1puTq
-	 Fj4LokApEBQuq60b/P1IOwKlviEZgJh0PPM+5GWKrwr6k3q2uPwwKAaHdbcVS2SsZuhm4
-	 h6cCjHleJKIdab/2UcPmUsx9CkTObk7wYJRvpzPZeVRM43S613sq/tqPcY2F6JnGL2g==
+	bh=TDSeKPRBo6oiN4yd3iC4xZUdOrXXs7VZZJE2GXk6R/U=;
+	b=kj8Pxo7sMrmJDMQUbxjea/PVa99YmeII3kMKxBpvX94bL2b5PHOBQQg67e5hTHHijGN2
+	 NTWK9YrQNPNXhroDsulD2oOZlVXtHHEVdB/BZ8j7RBWXg8B1L2qHF6Mjs9obpWRendhwP
+	 epRgnlv9ucrOa4U657okcyfPUBg3mM9zrinFxm/pPuq9yMsW7HBo+7uvTFm9aX/JZN9/w
+	 OJ5R+HnTBI0WpwPvUCX8mng4gV5VRlUPS99N9kMjU2HQib4wy1jzvH0WUZm44PuvTBnOX
+	 CRfyaiWI1Cj+mqPa0bDG8nklXAHXhkPTZnK08iV5dqJqnPQHYAIjOs4JU5mcodHH/rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqNmDWne;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXE5Y56q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 091DC606A31D;
-	Wed, 16 Dec 2026 15:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E028C606A31D;
+	Wed, 16 Dec 2026 15:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vqNmDWne
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C3A71F01565;
-	Wed, 16 Dec 2026 15:58:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oXE5Y56q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7771F00936;
+	Wed, 16 Dec 2026 15:59:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436739;
-	bh=vLzijMDyWbbkldQMUkmXv1PI0JyE+k3QdBiKNaNwnAY=;
+	s=korg; t=1797436742;
+	bh=TDSeKPRBo6oiN4yd3iC4xZUdOrXXs7VZZJE2GXk6R/U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vqNmDWnerpMTJKHwD7yQesm/t3RXg0lZQI3HzpOO254ihLSvtkMBLzodMBMzLLqtq
-	 PVnDx6quBbqpRPDbW7yNKF6qipMINi7sRreMfTBaZ91+EA2GVHMSMgIOg6C+0Uz2BA
-	 yJJEq7qIfZWZn+lSLf3EOoblTfVDdmduMY1FEWsc=
+	b=oXE5Y56qebwVzvSyX70BAbKcB52ObsASJ/CUnj74p2ltgBm2Ku7XYaM3cU2jTafUS
+	 I7MxuT7+/NhfV44WMR+azqI9BmSsJbRt3Bq640Rqa9kJI/OgBqIIhygL4vg4QCsOOX
+	 gGbS6QWbkx6S6rk/Qlvbw10Bv2LdcHafGl9X3EFE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 041/986] Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
-Date: Wed, 16 Dec 2026 15:38:20 +0100
-Message-ID: <20261216145330.533193086@linuxfoundation.org>
+	Sil What <silwhat96@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 6.18 042/986] io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop
+Date: Wed, 16 Dec 2026 15:38:21 +0100
+Message-ID: <20261216145330.560328681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,110 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Jens Axboe <axboe@kernel.dk>
 
-[ Upstream commit 21139b3ac62ab1599d22e5b33cf571f9ea4193cf ]
+Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream.
 
-hci_uart_unregister_device() frees the HCI device (hci_free_dev)
-before cancelling write_work via cancel_work_sync(). If write_work
-is executing concurrently on another CPU, it can access hu->hdev
-and write to hdev->stat after the memory has been freed.
+RCU Tasks only takes a voluntary context switch, the idle loop, or
+running in userspace as a quiescent state. An SQPOLL thread that always
+finds work does none of them. It never sleeps and never returns to
+userspace, being preempted doesn't count, and neither does the
+cond_resched() it calls when need_resched() is set. As long as it stays
+busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
+grace period, like attaching a BPF trampoline or unregistering dynamic
+ftrace ops, is stuck until the thread goes idle:
 
-Additionally, HCI_UART_PROTO_READY is not cleared until after
-cancel_work_sync, so the write_wakeup serdev callback can still
-schedule write_work via hci_uart_tx_wakeup() even after
-hci_free_dev has freed the device.
+rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+INFO: rcu_tasks detected stalls on tasks:
+000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
+Call Trace:
+ <TASK>
+ ? tctx_task_work_run+0x118/0x270
+ ? io_sq_tw+0x3b/0x80
+ ? io_sq_thread+0x2d5/0x800
+ ? ret_from_fork+0x197/0x2a0
+ ? ret_from_fork_asm+0x1a/0x30
+ </TASK>
 
-Fix this by mirroring the same ordering used in the tty/ldisc path
-(hci_uart_tty_close, hci_ldisc.c:565-593):
-1. Save the PROTO_READY state and clear it under the write lock so
-   a concurrent hci_uart_tx_wakeup() cannot re-schedule write_work
-2. Cancel write_work (no new work can be scheduled and no work is
-   in flight)
-3. Unregister the HCI device
-4. Close the protocol (may access hu->hdev and the serdev device)
-5. Close the serdev port (safe now that write_work is quiesced and
-   protocol is done)
-6. Free the HCI device
+Report a quiescent state at the top of each loop iteration. No request
+is being submitted or completed there, and all it costs is a check of
+->rcu_tasks_holdout in the task. This is the same issue that commit
+1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
+for threaded NAPI busy polling.
 
-Also free any partially transmitted frame (hu->tx_skb) left over by
-write_work once the transmit path is quiesced, since hci_uart_close()
-would skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
+Reported-by: Sil What <silwhat96@gmail.com>
+Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/hci_serdev.c | 46 +++++++++++++++++++++++++++++-----
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ io_uring/sqpoll.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
-index d2eaf2f12aa27..48ba017e219bc 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -395,20 +395,54 @@ EXPORT_SYMBOL_GPL(hci_uart_register_device_priv);
- void hci_uart_unregister_device(struct hci_uart *hu)
- {
- 	struct hci_dev *hdev = hu->hdev;
-+	bool proto_ready;
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -352,6 +352,12 @@ static int io_sq_thread(void *data)
+ 		bool cap_entries, sqt_spin = false;
+ 		struct io_sq_time ist = { };
  
-+	/* Wait for init_ready to finish to prevent registration races */
- 	cancel_work_sync(&hu->init_ready);
--	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--		hci_unregister_dev(hdev);
--	hci_free_dev(hdev);
- 
-+	proto_ready = test_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready) {
-+		/* Clear HCI_UART_PROTO_READY under the write lock so a
-+		 * concurrent hci_uart_tx_wakeup() cannot re-schedule
-+		 * write_work via the write_wakeup callback once the device
-+		 * is torn down.
++		/*
++		 * Ensure that even a busy thread will schedule voluntarily
++		 * when needed, so that RCU quiescent states are handled.
 +		 */
-+		percpu_down_write(&hu->proto_lock);
-+		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+		percpu_up_write(&hu->proto_lock);
-+	}
++		rcu_tasks_qs(current, false);
 +
-+	/* Unconditionally cancel write_work AFTER clearing PROTO_READY.
-+	 * This ensures that concurrent protocol timers cannot requeue
-+	 * write_work, permanently preventing double-free races and UAFs,
-+	 * and guarantees no write_work is in flight before the serdev
-+	 * device is closed.
-+	 */
- 	cancel_work_sync(&hu->write_work);
- 
-+	/* Free any partially transmitted frame left over by write_work now
-+	 * that the transmit path is fully quiesced. hci_uart_close() would
-+	 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+	 */
-+	if (hu->tx_skb) {
-+		kfree_skb(hu->tx_skb);
-+		hu->tx_skb = NULL;
-+	}
-+
-+	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+		hci_unregister_dev(hdev);
-+
-+	/* Close the protocol before freeing hdev (intrinsically purges queues).
-+	 * Some protocol close handlers (e.g. qca_close) may still access the
-+	 * serdev device, so keep the serdev port open until this completes.
-+	 */
- 	hu->proto->close(hu);
- 
--	if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
--		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready)
- 		serdev_device_close(hu->serdev);
--	}
-+
-+	hci_free_dev(hdev);
-+
- 	percpu_free_rwsem(&hu->proto_lock);
- }
- EXPORT_SYMBOL_GPL(hci_uart_unregister_device);
--- 
-2.53.0
-
+ 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
+ 			if (io_sqd_handle_event(sqd))
+ 				break;
 
 
