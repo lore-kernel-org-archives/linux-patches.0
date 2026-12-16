@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436451;
-	b=EtGblwInojSxtDgo+FVJEcLOKvv/dn/GKndl64kHe0xcLX82IZ7HheYLnrj9R6TzjPnu
-	 IV3/JsuRJEHkqXDiacpfhZF3RGUw7z1OePZfIeO17B+e3qZylgdHtPytLLGERwWiW0tHD
-	 eXjRbMWV9a3gsPZJ1E8lTN1fXxYSLaKOZYwIGgLFqovYXItbf3E4xwSyqkwhvhCKu8/+Q
-	 TuUQNohSMCc36UxWxGwSozjmf4u9u5m6Jpaw9wf2NNnl/yWN86j5IMOiV0h4kpldx+YTU
-	 yoO7sSJ/zfqi8+LYMaYXcKa7x+lkjIFWc0SNHPHknMDYAcV1omLMbJ1zocBfUsu2FLA==
+	t=1797436453;
+	b=I0ExueoXi4qlrwmuZPY9ydDEfL3RozCsZ8+6hBx+dSdPwpquIrQnNYFYUlYJ0yOnrn2+
+	 oGPP0GOSMdDaF/y7Shp/3o/wlLZbdMaETfnZNeip8HhInED8Irc4Q7pMv3XNR9JlDi5d8
+	 EQ09MubrA2wDPNDvG57yzgziUv4VXhuhiqLpJNnYEm7CJXTEF1xy+sjU+fIPvTXUBhPHa
+	 OL5ZXycUqF4I4ohCSz+vrAtp4T84IAKl18D+cQTBgl8VrmntiAawqIaE5l0PxvfXNIn3R
+	 ZCNs8brEftS9V/fuhHeggUBnF0DKUNmYZH5qxZpKAGAWg7t5IlN6/LAOhsm77yMUDBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436453;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g21zYKwGi7IE0lZpsfgmiawSDaIROaImkedSHW23eo0=;
-	b=3BvY8k8L8aID8x6ugE25dXrW2dHqRihPJKW9ILImYANo4O4KabWPlnPrX+ErN9uAQn80
-	 //1nv8BDCWy+lBrFKv2s7n1p+gDWj/zDxKSKDMMVeq37Fn/nAm6CU5hlAM1sZfzHYFMz2
-	 ZRD7sYUkPKXXzAV+uG0bvl76tKoIk3Eb6Y2ULke6BmZCkMW86M4YpHDcxj5EDlppmMzIM
-	 naj3V9nZeCKs7OTbnwb/Cn3dlnzQGgbhWsDsX0jWx+G4jOkxfMz4WS5yLYGFlxWe2p/AM
-	 5jwo9/ugUz6N45x0wi3RUelFnrAzGmT1fZOT46H0+43rX63BDCP0k1NI4L6TUOkBCmg==
+	bh=9Vpaq6h1EFea2zxViajWcuoTw06Ax3OiJtEtp52jqnE=;
+	b=OdtezcleUaaQslNw+2l8oBFia+OK5ehLMr+m7D+2JDrN3aav6Cq7n5KTrjThv5Gl+dA/
+	 8pLRqKxAMJ6E4YHj4QdA/uw0yFxZAglwSy6C5B1187CJCHsfer0v4A+GZxxolm2arlg/d
+	 6S2xZCalN5K1yX08Trg7SF3VO/CjQpegDYEz2yDJLRlMW9iAXWV02PO/eCcn5qbZG8feM
+	 sYQiyvitbIBqQSVZCvGMXzKJYXBzXp75lGR79waP5MrHcCzi6eInix1xVuQZx+jNjgy6w
+	 ugkON26orFbVpcZ3gQYYu6cnpIinAHlNnClTxlubMowCSO3pGMpvXZSXOCWNsjtkpNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2e08b8tP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aK9NLFHu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B76C606A324;
-	Wed, 16 Dec 2026 15:54:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756F6606A31D;
+	Wed, 16 Dec 2026 15:54:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2e08b8tP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2582A1F00936;
-	Wed, 16 Dec 2026 15:54:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aK9NLFHu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24051F00936;
+	Wed, 16 Dec 2026 15:54:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436450;
-	bh=g21zYKwGi7IE0lZpsfgmiawSDaIROaImkedSHW23eo0=;
+	s=korg; t=1797436453;
+	bh=9Vpaq6h1EFea2zxViajWcuoTw06Ax3OiJtEtp52jqnE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2e08b8tP2cY1AjNvFq3W/v7ZYhOUcFuB3XayPR/2I1mn9m6wCp4bvFe4EUSgSyL1N
-	 7cgaR3ZSJ97tmO9TIyjoDdOq57Xmw1jWfZDFQQjVp5Jf7uKgMFyo5lkKXuYhe31s8M
-	 EuEciDHgyHPbVyJrSoda+hbHIwB/Cp88dLrqzHo0=
+	b=aK9NLFHuRc8YLuH1ucfn0dF1hPviHLiwx5/MHgHJUFb8meqCM754kShXUHk1ioIyD
+	 Rx1jb4EOTcIR/mKBaYSX1qxiLlgcL3OcZlXGy0fVU1A7RIexARx53n5AIDKAfao55n
+	 KPZ1BD9e65Js/u+OaIhZhRZyJFzrD8AJOPUT8SEE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,13 +44,15 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Tom Talpey <tom@talpey.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Bharath SM <bharathsm@microsoft.com>,
 	linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org,
-	Sashiko <sashiko-bot+sashiko@kernel.org>,
 	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1059/1124] smb: smbdirect: dont post sends on a torn-down connection
-Date: Wed, 16 Dec 2026 15:53:20 +0100
-Message-ID: <20261216145409.313211256@linuxfoundation.org>
+Subject: [PATCH 7.3 1060/1124] smb: smbdirect: dont post a partial PDU after a send error
+Date: Wed, 16 Dec 2026 15:53:21 +0100
+Message-ID: <20261216145409.339304182@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -74,179 +76,232 @@ Content-Transfer-Encoding: 8bit
 
 From: Stefan Metzmacher <metze@samba.org>
 
-commit ca5599276023ce4f1eecdd81b6717bca6c2ef8f2 upstream.
+commit 7d285192e0ddab9a0b6b9818e24690aa83dc7c40 upstream.
 
-smbdirect_connection_post_send_wr() only checked sc->first_error before
-ib_post_send(sc->ib.qp, ...). If smbdirect_socket_release() ran
-concurrently, the teardown could reach
-smbdirect_connection_destroy_qp(), which zeroes sc->ib.qp, in the window
-between that check and the ib_post_send(), leading to a NULL pointer
-dereference.
+All fragments of a PDU are built into the same smbdirect_send_batch
+by smbdirect_connection_send_single_iter(). If building a fragment
+failed, e.g. because a credit wait was interrupted by a fatal signal
+or a DMA mapping failed, smbdirect_connection_send_iter() and the
+smbd_send() of the client still flushed the batch with is_last=true.
 
-The owners of the socket don't do that: cifs serializes smbd_send() and
-smbd_destroy() with cifs_server_lock() and ksmbd waits for all requests
-before it frees the transport, our own work items that send are
-disabled at the start of smbdirect_socket_destroy(). But smbdirect
-neither documented that contract nor protected itself.
+That posts the fragments built so far, the last of them with a
+remaining_data_length that is never satisfied, fragments may also
+have been posted already by a flush with is_last=false. The peer
+then appends the next PDU to the incomplete one: cifs reconnects
+asynchronously, ksmbd keeps the connection and its next response
+continues the truncated one.
 
-Document it in smbdirect_socket_destroy() and add a safety net:
-re-check sc->first_error after incrementing send_io.pending.count, and
-wait in smbdirect_socket_destroy() for send_io.pending.count to reach 0
-before the QP and the memory pools are destroyed.
+Add smbdirect_connection_send_batch_abort() and use it instead of
+the final flush after an error: if nothing of the PDU was built yet,
+it only gives back the batch credit, otherwise it frees the messages
+not posted yet and tears down the connection, as the peer can no
+longer get a consistent stream.
 
-The send completions that drop send_io.pending.count run on the CQ
-workqueue and don't take the handler lock held during destroy, and the
-QP is already drained at that point, so the wait does not block.
+smbdirect_connection_send_wait_zero_pending() now also waits for all
+posted messages if the connection is broken, before it returned as
+soon as the status changed, which happens right away in
+smbdirect_connection_send_batch_abort(), while the device could still
+read the pages of the caller for fragments posted by a flush with
+is_last=false. They complete with IB_WC_WR_FLUSH_ERR once the teardown
+moved the QP to the error state.
 
-smbdirect_connection_send_io_done() also has to drop
-send_io.pending.count for a signaled send completing with an error,
-e.g. after a link down, otherwise smbdirect_socket_destroy() would
-wait forever. The unsignaled siblings arriving via skip_free are not
-counted.
+smbdirect_connection_send_single_iter() gives back the batch credit
+itself on its error paths, without waking up the waiters, so
+smbdirect_connection_send_batch_abort() doesn't see it, that is fixed
+by "smb: smbdirect: wake up the credit waiters after a failed send".
 
-smbdirect_connect_negotiate_send_done() and
-smbdirect_accept_negotiate_send_done() now also wake up
-send_io.pending.zero_wait_queue when the count reaches 0, like all
-other places. They can't hang smbdirect_socket_destroy(), as it calls
-ib_drain_qp() before waiting, but we shouldn't depend on that.
-
-Fixes: 422a2436697d ("smb: smbdirect: introduce smbdirect_socket_destroy[_sync]()")
+Fixes: 2c1ac39ce9cd ("smb: client: use smbdirect_send_batch processing")
+Fixes: 54abc694ebb8 ("smb: smbdirect: introduce smbdirect_connection_send_iter() and related functions")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
-Reported-by: Sashiko <sashiko-bot+sashiko@kernel.org>
-Closes: https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/accept.c     |    3 ++-
- fs/smb/smbdirect/connect.c    |    3 ++-
- fs/smb/smbdirect/connection.c |   38 +++++++++++++++++++++++++++++++++++++-
- fs/smb/smbdirect/socket.c     |   18 ++++++++++++++++++
- 4 files changed, 59 insertions(+), 3 deletions(-)
+ fs/smb/client/smbdirect.c     |   14 ++++++-
+ fs/smb/smbdirect/connection.c |   81 +++++++++++++++++++++++++++++++++++++++---
+ fs/smb/smbdirect/socket.h     |    7 +++
+ include/linux/smbdirect.h     |    3 +
+ 4 files changed, 98 insertions(+), 7 deletions(-)
 
---- a/fs/smb/smbdirect/accept.c
-+++ b/fs/smb/smbdirect/accept.c
-@@ -704,7 +704,8 @@ static void smbdirect_accept_negotiate_s
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -573,9 +573,19 @@ int smbd_send(struct TCP_Server_Info *se
  
- 	/* Note this frees wc->wr_cqe, but not wc */
- 	smbdirect_connection_free_send_io(send_io);
--	atomic_dec(&sc->send_io.pending.count);
-+	if (atomic_dec_and_test(&sc->send_io.pending.count))
-+		wake_up(&sc->send_io.pending.zero_wait_queue);
+ 	} while (++rqst_idx < num_rqst);
  
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
---- a/fs/smb/smbdirect/connect.c
-+++ b/fs/smb/smbdirect/connect.c
-@@ -567,7 +567,8 @@ static void smbdirect_connect_negotiate_
+-	rc = smbdirect_connection_send_batch_flush(sc, batch, true);
+-	if (unlikely(!rc && error))
++	if (unlikely(error)) {
++		/*
++		 * Don't post a partial PDU, if some of it was
++		 * already built, this tears down the connection.
++		 * Fragments may have been posted already, so we
++		 * still wait for them below, they may use the
++		 * pages of the request.
++		 */
++		smbdirect_connection_send_batch_abort(sc, batch);
+ 		rc = error;
++	} else {
++		rc = smbdirect_connection_send_batch_flush(sc, batch, true);
++	}
  
- 	/* Note this frees wc->wr_cqe, but not wc */
- 	smbdirect_connection_free_send_io(send_io);
--	atomic_dec(&sc->send_io.pending.count);
-+	if (atomic_dec_and_test(&sc->send_io.pending.count))
-+		wake_up(&sc->send_io.pending.zero_wait_queue);
- 
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
+ 	/*
+ 	 * As an optimization, we don't wait for individual I/O to finish
 --- a/fs/smb/smbdirect/connection.c
 +++ b/fs/smb/smbdirect/connection.c
-@@ -885,13 +885,32 @@ int smbdirect_connection_post_send_wr(st
- 		return sc->first_error;
+@@ -925,6 +925,7 @@ static void smbdirect_connection_send_ba
+ 	batch->need_invalidate_rkey = need_invalidate_rkey;
+ 	batch->remote_key = remote_key;
+ 	batch->credit = 0;
++	batch->msg_cnt = 0;
+ }
  
- 	atomic_inc(&sc->send_io.pending.count);
+ int smbdirect_connection_send_batch_flush(struct smbdirect_socket *sc,
+@@ -988,6 +989,58 @@ release_credit:
+ }
+ EXPORT_SYMBOL_GPL(smbdirect_connection_send_batch_flush);
+ 
++/*
++ * Abort the PDU of a batch after an error, instead of flushing it with
++ * is_last=true.
++ *
++ * All fragments of a PDU use the same batch. If some of them were
++ * already added to the batch, possibly posted by a flush with
++ * is_last=false, the peer can no longer get a complete PDU, its
++ * remaining_data_length would just continue with the next PDU. So the
++ * messages not posted yet are freed and the connection is torn down.
++ *
++ * If nothing of the PDU was built yet, e.g. the wait for the first
++ * credit failed, only the batch credit is given back.
++ */
++void smbdirect_connection_send_batch_abort(struct smbdirect_socket *sc,
++					   struct smbdirect_send_batch *batch)
++{
++	struct smbdirect_send_io *msg, *next;
++	u32 freed = 0;
++
++	list_for_each_entry_safe(msg, next, &batch->msg_list, sibling_list) {
++		list_del_init(&msg->sibling_list);
++		smbdirect_connection_free_send_io(msg);
++		freed++;
++	}
++	batch->wr_cnt = 0;
++
 +	/*
-+	 * Re-check first_error after counting ourselves in
-+	 * send_io.pending.count, and pair it with the drain in
-+	 * smbdirect_socket_destroy(): that path sets first_error, drains
-+	 * the QP and then waits for send_io.pending.count to reach 0
-+	 * before smbdirect_connection_destroy_qp() zeroes sc->ib.qp. So
-+	 * either we observe first_error here and back off before touching
-+	 * sc->ib.qp, or our increment is observed by that wait and the QP
-+	 * stays alive across the ib_post_send() below.
++	 * Each message took a local and a send credit,
++	 * see smbdirect_connection_send_single_iter().
 +	 */
-+	smp_mb__after_atomic();
-+	if (unlikely(sc->first_error)) {
-+		ret = sc->first_error;
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
-+		return ret;
++	if (freed) {
++		atomic_add(freed, &sc->send_io.credits.count);
++		wake_up(&sc->send_io.credits.wait_queue);
++		atomic_add(freed, &sc->send_io.lcredits.count);
++		wake_up(&sc->send_io.lcredits.wait_queue);
 +	}
 +
- 	ret = ib_post_send(sc->ib.qp, wr, NULL);
- 	if (ret) {
--		atomic_dec(&sc->send_io.pending.count);
- 		smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
- 			"ib_post_send() failed %1pe\n",
- 			SMBDIRECT_DEBUG_ERR_PTR(ret));
- 		smbdirect_socket_schedule_cleanup(sc, ret);
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
++	if (batch->credit) {
++		atomic_add(batch->credit, &sc->send_io.bcredits.count);
++		batch->credit = 0;
++		wake_up(&sc->send_io.bcredits.wait_queue);
++	}
++
++	if (batch->msg_cnt) {
++		smbdirect_log_write(sc, SMBDIRECT_LOG_ERR,
++			"aborting a partial PDU after %u message(s)\n",
++			batch->msg_cnt);
++		smbdirect_socket_schedule_cleanup(sc, -ECONNABORTED);
++	}
++}
++EXPORT_SYMBOL_GPL(smbdirect_connection_send_batch_abort);
++
+ struct smbdirect_send_batch *
+ smbdirect_init_send_batch_storage(struct smbdirect_send_batch_storage *storage,
+ 				  bool need_invalidate_rkey,
+@@ -1097,6 +1150,7 @@ static int smbdirect_connection_post_sen
+ 		}
+ 		list_add_tail(&msg->sibling_list, &batch->msg_list);
+ 		batch->wr_cnt++;
++		batch->msg_cnt++;
+ 		return 0;
  	}
  
- 	return ret;
-@@ -1424,6 +1443,12 @@ static void smbdirect_connection_send_io
- 		 * of the siblings too, which will cause
- 		 * use after free problems for the others
- 		 * triggered from ib_drain_qp().
-+		 *
-+		 * We also must not drop send_io.pending.count
-+		 * here: smbdirect_connection_post_send_wr()
-+		 * counted the whole chain only once and the
-+		 * signaled final message drops it, also on
-+		 * failure, as all posted messages are flushed.
- 		 */
- 		if (wc->status != IB_WC_SUCCESS)
- 			goto skip_free;
-@@ -1453,6 +1478,17 @@ static void smbdirect_connection_send_io
- 	lcredits += 1;
- 
- 	if (unlikely(wc->status != IB_WC_SUCCESS || WARN_ON_ONCE(wc->opcode != IB_WC_SEND))) {
-+		/*
-+		 * The signaled send_io was counted in
-+		 * send_io.pending.count by
-+		 * smbdirect_connection_post_send_wr(),
-+		 * so drop it also on failure, otherwise
-+		 * smbdirect_socket_destroy() waits forever.
-+		 * The unsignaled siblings arriving via
-+		 * skip_free were not counted.
-+		 */
-+		if (atomic_dec_and_test(&sc->send_io.pending.count))
-+			wake_up(&sc->send_io.pending.zero_wait_queue);
- skip_free:
- 		if (wc->status != IB_WC_WR_FLUSH_ERR)
- 			smbdirect_log_rdma_send(sc, SMBDIRECT_LOG_ERR,
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -669,6 +669,24 @@ static void smbdirect_socket_destroy(str
- 			"freeing mr list\n");
- 	smbdirect_connection_destroy_mr_list(sc);
+@@ -1320,9 +1374,15 @@ int smbdirect_connection_send_wait_zero_
+ 	 * that means all the I/Os have been out and we are good to return
+ 	 */
  
 +	/*
-+	 * smbdirect_socket_release() is only called once the owner of
-+	 * the socket no longer sends on it: cifs serializes smbd_send()
-+	 * and smbd_destroy() with cifs_server_lock() and ksmbd waits for
-+	 * all requests before it frees the transport. Our own work items
-+	 * that send were disabled above.
-+	 *
-+	 * So this is only a safety net: first_error is set by now, so
-+	 * smbdirect_connection_post_send_wr() backs off after its
-+	 * re-check, and the drain above completed all posted messages,
-+	 * this only makes sure every send_io.pending.count reference is
-+	 * dropped before the QP and the memory pools are destroyed. It
-+	 * does not block, the send completions run on the CQ workqueue
-+	 * and don't take the handler lock we hold here.
++	 * Also wait if the connection is broken: the device may still
++	 * read the pages of the caller for posted messages, e.g. earlier
++	 * fragments of a PDU that smbdirect_connection_send_batch_abort()
++	 * gave up. Once the teardown moved the QP to the error state,
++	 * they complete with IB_WC_WR_FLUSH_ERR.
 +	 */
-+	wait_event(sc->send_io.pending.zero_wait_queue,
+ 	wait_event(sc->send_io.pending.zero_wait_queue,
+-		   atomic_read(&sc->send_io.pending.count) == 0 ||
+-		   sc->status != SMBDIRECT_SOCKET_CONNECTED);
 +		   atomic_read(&sc->send_io.pending.count) == 0);
+ 	if (sc->status != SMBDIRECT_SOCKET_CONNECTED) {
+ 		smbdirect_log_write(sc, SMBDIRECT_LOG_ERR,
+ 			"status=%s first_error=%1pe => %1pe\n",
+@@ -1399,9 +1459,20 @@ int smbdirect_connection_send_iter(struc
+ 		}
+ 	}
+ 
+-	ret = smbdirect_connection_send_batch_flush(sc, &batch, true);
+-	if (unlikely(ret && !error))
+-		error = ret;
++	if (unlikely(error)) {
++		/*
++		 * Don't post a partial PDU, see
++		 * smbdirect_connection_send_batch_abort().
++		 * Fragments may have been posted already, so we
++		 * still wait for them below, they may use the
++		 * pages of the caller.
++		 */
++		smbdirect_connection_send_batch_abort(sc, &batch);
++	} else {
++		ret = smbdirect_connection_send_batch_flush(sc, &batch, true);
++		if (unlikely(ret))
++			error = ret;
++	}
+ 
+ 	/*
+ 	 * As an optimization, we don't wait for individual I/O to finish
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -785,6 +785,13 @@ struct smbdirect_send_batch {
+ 	u32 remote_key;
+ 
+ 	int credit;
 +
- 	if (sc->listen.backlog == -1) /* was not a listener */
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
- 			"destroying qp\n");
++	/*
++	 * Number of messages added to the batch,
++	 * unlike wr_cnt not reset by a flush, see
++	 * smbdirect_connection_send_batch_abort().
++	 */
++	u32 msg_cnt;
+ };
+ 
+ struct smbdirect_recv_io {
+--- a/include/linux/smbdirect.h
++++ b/include/linux/smbdirect.h
+@@ -118,6 +118,9 @@ int smbdirect_connection_send_batch_flus
+ 					  struct smbdirect_send_batch *batch,
+ 					  bool is_last);
+ 
++void smbdirect_connection_send_batch_abort(struct smbdirect_socket *sc,
++					   struct smbdirect_send_batch *batch);
++
+ /*
+  * This is only temporary and only needed
+  * as long as the client still requires
 
 
