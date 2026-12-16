@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438023;
-	b=SyrZIYrFceCBYTpJxZJj5buh7EbYfLp7PeALEjxmv+nmnk0CjdJY8Baf5H659AmDpf2+
-	 S+JILIzX+IYZpDNAqta+6fJpGK0XniYP+dKucy8UqtwK5d2XkZLlHvp8nIpgukpKUqGjI
-	 y9+HQnV0SB+/utU7CNLH053Xi8wTAzkBa/mx23Jo43uXziPmIFETJgobYKgy5ioEVCgsK
-	 OXsqh7KQILZLib4Qlr1Tprkl6lhuyltPuqTXsGU4ryEMN0hHGUeOGxMtdJrsu00MLbH+p
-	 BEOG6znK1NSTD7tZhr24oGoYMrqXX2Wz63jS//zSn55yhqr6Risf4lTXvCIphd0KZVQ==
+	t=1797438026;
+	b=Jzqvek9FM+AQZtClC3mOm2qPEDKwDNdSD+Q2DDv9o4dHSShCtQBZ4ni4PgO6mBMRCaoq
+	 Ur2qnKjUd3EdQ4f6P0qKTVaY+SesQimyTn5SUlmbOZyUcZszVqrUM+etS2dYSKBn9fe13
+	 ANKiNyZd1ttnRY1BZOARIpWO3oMxypYXb1oHT8aOvxqO3nSWi++qE56uie/x8r0d2/M1x
+	 ibGK+tyeAvTBdtahRYQeSOyMS0ogyxT8kNtxcVIRpeLFCGPxTdJdVl9Y3qRF4MQzO5MLU
+	 BzzXJgaBOINj3eIyC2KciOl6FeuwO/CSkjLdsav/HICufN4iWR7HR4zEKVBtbTOdWgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438026;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b9vsjnhn92WHeWBTPLWDiN4bfBELwaeKBCpUNO8WWwA=;
-	b=hlRvOvH33HHDwuwka8ImgslRQtRm3a1x0iuQpDa8HBajDyRgLNvzgucmLpHi++QRX0Ut
-	 bNrkU1BocChEeijFzjfVqzu5AHZJGXVnp1191r3qbjJKJQr/vTWcCgF3qDQsTi/jVIUVF
-	 Qm2YLBg2OJ5lInxGRYCwmz4222QbnDWjBxCZIemw7nUlji1I+C2UT8dVREY+8/nkPT5fM
-	 fKtGEhkczdn4CPDtmgv6W08SsvmV+lFtz/HfYA3T72P/lwtJQFlgx3i96iO8ptino4HxL
-	 kkE0Cm0lwcTcpeNKSTB0YCpTaX+NsnC/1PZFfq1jUGhenln+py8dECBdb2vVglil++A==
+	bh=boZO5vPzSrWl8HzjWck+NfjO9hpq7lVSWQ+ss59vyGc=;
+	b=SMu+eWlrs4gkul73SqNqRZhtFuJFlUatj3Qv9GKI0xGF1kCJTSBDsvJJewQ0d9gsFk8u
+	 wICIK3nsr3ezoxEGzU2RIaQK3dZj4BeAq6SC4kVyXWSiGXw/s65aVwquptW3AEJl+VWKZ
+	 a3TNX89vlyRAwE60HF1XmFwNZGkXZKnGKhkF0CNsdK6lK86Lpg7FqIFQMfYEg0gg1h++R
+	 +GVqZze/SyyYWcJCSBAuNuSB5jrZZEtZEFjxUaPr7ofaUa5XWv2n1sL7eYChGFxbUfcIH
+	 J0HlVbwcr9WpR6L7XO0cKWizCkyom6Fb9yYsdwhI33ihjamBx+gOsFo6YgqO9xw7fJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="FucFd/IR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S2bbHoDH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADF6606A321;
-	Wed, 16 Dec 2026 16:20:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AB4606A329;
+	Wed, 16 Dec 2026 16:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FucFd/IR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5751F00936;
-	Wed, 16 Dec 2026 16:20:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S2bbHoDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5415F1F00936;
+	Wed, 16 Dec 2026 16:20:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438023;
-	bh=b9vsjnhn92WHeWBTPLWDiN4bfBELwaeKBCpUNO8WWwA=;
+	s=korg; t=1797438025;
+	bh=boZO5vPzSrWl8HzjWck+NfjO9hpq7lVSWQ+ss59vyGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FucFd/IRpvEDR83w9EcI6xY0tLmVaKjpdOLDW+XAgl9id8qP1QA9ZxbsYMeJFIOgJ
-	 oQF97YAxC9Cz1GX/b7w6oIrm8/ZuuVyxWomqz3I8OJIY7B0WrHaglqI1QpdxE97Wjm
-	 ZuYNj596BHJXbeyiVlTd1PQii7RGAU9wHfPWEG/M=
+	b=S2bbHoDH8nERpr5Lr9MLKIxn7XnM159cIycYvCUu/J36NIWJHNH/7YUfCJgIKimXt
+	 G+rHEdMX76YVusIssGIvceKiBnKQVna7VBIeMcwIfefEKENlEo078gjMDxWMhV6mpG
+	 HlTYir+4Go2XMmYFn70UgsnsN32tcjje+LwQA3WM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Nikolaos Gkarlis <nickgarlis@gmail.com>,
 	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 195/986] RDMA/nldev: Reply to RDMA_NLDEV_CMD_PORT_GET with its own command
-Date: Wed, 16 Dec 2026 15:40:54 +0100
-Message-ID: <20261216145334.162178363@linuxfoundation.org>
+Subject: [PATCH 6.18 196/986] RDMA/nldev: Reply to RDMA_NLDEV_CMD_STAT_DEL with its own command
+Date: Wed, 16 Dec 2026 15:40:55 +0100
+Message-ID: <20261216145334.184499541@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,36 +70,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Nikolaos Gkarlis <nickgarlis@gmail.com>
 
-[ Upstream commit 8cf5406b86249af4c95956cc9ea0805375fa2033 ]
+[ Upstream commit f3980f8abd2d111c7a9057130e7fa926ae908b0f ]
 
-nldev_port_get_doit() replies with RDMA_NLDEV_CMD_GET, while the dump
-replies with RDMA_NLDEV_CMD_PORT_GET. Use RDMA_NLDEV_CMD_PORT_GET for
-both.
+nldev_stat_del_doit() replies with RDMA_NLDEV_CMD_STAT_SET. Use
+RDMA_NLDEV_CMD_STAT_DEL.
 
-Fixes: c3f66f7b0052 ("RDMA/netlink: Implement nldev port doit callback")
+Fixes: b389327df905 ("RDMA/nldev: Allow counter manual mode configration through RDMA netlink")
 Assisted-by: LLM
 Signed-off-by: Nikolaos Gkarlis <nickgarlis@gmail.com>
-Link: https://patch.msgid.link/20261101141521.2426198-2-nickgarlis@gmail.com
+Link: https://patch.msgid.link/20261101141521.2426198-3-nickgarlis@gmail.com
 Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/core/nldev.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/infiniband/core/nldev.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
-index b3b1d5c9f6f60..b1a6a61490a13 100644
+index b1a6a61490a13..7fcad8b9b05eb 100644
 --- a/drivers/infiniband/core/nldev.c
 +++ b/drivers/infiniband/core/nldev.c
-@@ -1246,7 +1246,8 @@ static int nldev_port_get_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -2242,7 +2242,7 @@ static int nldev_stat_del_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
  	}
- 
  	nlh = nlmsg_put(msg, NETLINK_CB(skb).portid, nlh->nlmsg_seq,
--			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV, RDMA_NLDEV_CMD_GET),
-+			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV,
-+					 RDMA_NLDEV_CMD_PORT_GET),
+ 			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV,
+-					 RDMA_NLDEV_CMD_STAT_SET),
++					 RDMA_NLDEV_CMD_STAT_DEL),
  			0, 0);
  	if (!nlh) {
- 		err = -EMSGSIZE;
+ 		ret = -EMSGSIZE;
 -- 
 2.53.0
 
