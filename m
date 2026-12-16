@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436540;
-	b=PKEU9ZP+mKw4YkQBzKe8msRxEU3F+fYFww77RZIRH4eOPkWMJMgtdSdWbi0nJztiEOCC
-	 8OWIgKpUkiePvgBppBFdFLL1ATqhOYjbiG39/NApPfi8YSNbaCuAPqjm0FrAd6ursBYAt
-	 iChLx4l/gZfJQrRWOjtHW6xwb0ywB1GXyP/ToRIeuQ2IL13lGAPYcLaS7Rxb1DC6rnUJi
-	 adiWkoHrmfXL5dyuyBbs2f3YvBDHmVndbRfR+pXXXCnwYmsX2zHKBWI7pcNhc28uARYkL
-	 Qt0O9n6BLhC/J5SzuyuPvwoT8/3/IwejanllYBp2pvUCF4SFBE6t621HFP1G48OF/SQ==
+	t=1797436543;
+	b=ltblwmwld+G+sS7GJOU66hGv8AFzAGyA3fpk0HVCHyuptdHLj42ytnW4H+wpYH0cPdnW
+	 HVRSgb1E0KaN5/I7qKJJDdnbfOrLz3FtbAtqfubmnWGcq5VYzaRoIed2I4aRwQtArkKn3
+	 r2Wp+Wncnh6tFcvwSeNCLfkyPF9y4++SQ0A/A+0rV6Can7cBBNGXDMXOTOZImgE8c6Smk
+	 r6fQ7JUKNH/JX32+0c9/7UAM5ba4L+Ttegfir6xR0Uo8bmkaG1JvN3xmFgTHBtrROTQx0
+	 uBaUJFrhQ5Xdl1x96Lfq8qYYLGbC3VYWH85uRBj+jP/TeM+XucsGy91fd5kA2pr7yww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=251p99ABClaUYnj8VLbpn1rJM5kz5YUzCKrEaQNUygc=;
-	b=UW0sLoSsonx40uXGm3gSC3opkliU8sXWIirVNzaPETjaLCO1eJtDWhAqtbInCPQZyDN+
-	 CoM1Rx6bjzHf0JD0pV/VDpWMzNmzsTWMBjaQYf0jDhyxM3qVOzM2rVGAK5cg/9RiDPupW
-	 IW6w8FzGbeMps91iT/Nb5Nwcn4az3j9NVqff/I33ngYLYh5d/nDbequkrjhJXppco3nP5
-	 NHUJku+JzHrOqYwxVa46at81EZdRxpziIRy2TbSxGFzgrlvYblqBZmk2+K5YUo3eUCyQu
-	 rSN3cQtmmnAYtLotOt3kXfOHOxKctg5Eesn4VwYUDzrJaZuUW4hvryUgcOMKINTn2KA==
+	bh=3IXKKB5pnV+XPGyHmgp3yqM35lGMkhM8VSmC980ZTks=;
+	b=23eeKbIcCZ6uyJVY5tX6lvNPwQhW/aKTOtiZ8L8mFuGHZHKWUunO1lCIqi84ZNMKlk0f
+	 XCqd5Ku6PoI7620IsQxYaIWLdpy8w1Ez+87v1I4+FtESVmhQ4w/bIIGQPTAG4Ic5pfzzu
+	 GE+ChSCj7qOk5lsn/Yc3K0T6bmF4ZIQPoXxFhgmK6ycX3aS5B2AIqZGhblpiNodUc/WfZ
+	 cO87VRCf8VC/lqL/koHb0rIg6kYsY0X60ckitwo2kJtDe1kIakrOj+h2qHxdvdZ50fa5t
+	 Jg1miCVVEZ7W9HEtLlEy31TZI3zZb/aKVSyaI4PTX4S4aMO8wLJgcVp74jgaXtfEWGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Z5QkjQ/w";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuzC9cMJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE4A606A31D;
-	Wed, 16 Dec 2026 15:55:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BE9606A320;
+	Wed, 16 Dec 2026 15:55:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z5QkjQ/w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8F01F00936;
-	Wed, 16 Dec 2026 15:55:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuzC9cMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDCE1F00936;
+	Wed, 16 Dec 2026 15:55:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436540;
-	bh=251p99ABClaUYnj8VLbpn1rJM5kz5YUzCKrEaQNUygc=;
+	s=korg; t=1797436542;
+	bh=3IXKKB5pnV+XPGyHmgp3yqM35lGMkhM8VSmC980ZTks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z5QkjQ/w+svbh28olrfYq05yA7jAJKNXAKt5iLQp4uooyfNqVQIwy7L+/DG0lmb8m
-	 0xAreNPN2ZpueqrcoZ1RqSprohQtrcLWyeSprTqhSSIRvlodcJG9ncADrwC0CTT9UA
-	 e0Plv1WPqxc9IDhTHWjtZyQjcwGjIyLsV957DBaY=
+	b=xuzC9cMJbxJhdKZrbs6rkF+0T2LwvMAeOUeDpTKH49e1t5R1uDQDpIOpRad14S00r
+	 ZhOq01pu4CKglGsbxGhS/Z7HGiEHwtsmhTnczh/isTtKfU1XFNlcU5tXK9IelTsAWR
+	 cGJXoP/1mLfXHlwLfJKVk3tEQAlTLYGnoZTc3rbE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kent Russell <kent.russell@amd.com>,
-	Mukul Joshi <mukul.joshi@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1092/1124] drm/amdgpu: Disable XNACK retry on GFX12.1
-Date: Wed, 16 Dec 2026 15:53:53 +0100
-Message-ID: <20261216145410.187592362@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1066/1124] smb: smbdirect: dont let concurrent teardowns move the status backwards
+Date: Wed, 16 Dec 2026 15:53:27 +0100
+Message-ID: <20261216145409.496985338@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,113 +72,392 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kent Russell <kent.russell@amd.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-[ Upstream commit f16f5f0ca1d50895de21ac35bf2244e5ae615642 ]
+commit 571b54ba0fd217c5e14bb446fa54c7489362f88a upstream.
 
-This feature cannot be properly supported, so disable it both on the
-amdgpu side and the amdkfd side.
+__smbdirect_socket_schedule_cleanup() and smbdirect_socket_cleanup_work()
+read and change sc->status without any lock, while they may run
+concurrently, e.g. a send or receive error racing with
+RDMA_CM_EVENT_DISCONNECTED:
 
-v2: Remove dead code (thanks Sashiko-bot)
-v3: Remove unneeded extra check (thanks Mukul/Philip)
-v4: Remove dead code (thanks Mukul)
+CPU0                              CPU1
+schedule_cleanup()
+  reads CONNECTED
+                                  schedule_cleanup()
+                                    status = DISCONNECTED
+                                  cleanup_work()
+                                    disable_work(disconnect_work)
+  status = ERROR
+  queue_work(disconnect_work) is a noop
 
-Signed-off-by: Kent Russell <kent.russell@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit dd28915031f35d264a79fea9abc7b50f98b84d25)
+The status went backwards and nobody moves it to
+SMBDIRECT_SOCKET_DISCONNECTING anymore, so smbdirect_socket_destroy()
+warns about it. If CPU0 overwrites the status before
+smbdirect_socket_cleanup_work() looks at it, rdma_disconnect() is
+called for an already disconnected cm_id.
+
+Change the status in __smbdirect_socket_schedule_cleanup() and
+smbdirect_socket_cleanup_work() in the same cleanup_lock section that
+sets first_error, like smbdirect_socket_set_status() checks first_error
+and changes the status under that lock. With separate sections, a
+second caller could still change the status before the caller that set
+first_error, which then forces its own status, as it was first. Keep
+the smp_wmb() between the two stores, for the readers without the lock.
+smbdirect_socket_destroy() also changes the status under cleanup_lock.
+
+As rdma_disconnect() may sleep, smbdirect_socket_cleanup_work() only
+decides under the lock if it's needed and calls it afterwards.
+
+Fixes: d85614860184 ("smb: smbdirect: introduce smbdirect_socket_schedule_cleanup[{_lvl,_status}]()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-f94f1a82-7d57-4986-8f96-28f3bd02767d
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c                     |    7 ++++
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c                      |   17 ++++-------
- drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c |   18 ++----------
- 3 files changed, 18 insertions(+), 24 deletions(-)
+ fs/smb/smbdirect/socket.c | 230 ++++++++++++++++++++++----------------
+ fs/smb/smbdirect/socket.h |   4 +-
+ 2 files changed, 135 insertions(+), 99 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c
-@@ -1016,6 +1016,13 @@ void amdgpu_gmc_noretry_set(struct amdgp
- 		gmc->noretry = 1;
- 	else
- 		gmc->noretry = (amdgpu_noretry == -1) ? noretry_default : amdgpu_noretry;
-+
-+	/* XNACK cannot be enabled on GFX12.1, so keep noretry=1 */
-+	if (gc_ver == IP_VERSION(12, 1, 0)) {
-+		if (amdgpu_noretry == 0)
-+			dev_warn(adev->dev, "Unable to set noretry = 0 on GFX12.1. Keeping noretry = 1");
-+		gmc->noretry = 1;
-+	}
- }
- 
- void amdgpu_gmc_set_vm_fault_masks(struct amdgpu_device *adev, int hub_type,
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -1653,9 +1653,8 @@ static u32 gfx_v12_1_get_sh_mem_config(s
+diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
+index 551c0ce5dfda..2a21eeebe466 100644
+--- a/fs/smb/smbdirect/socket.c
++++ b/fs/smb/smbdirect/socket.c
+@@ -268,6 +268,7 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+ 					 enum smbdirect_socket_status *force_status)
  {
- 	u32 sh_mem_config = DEFAULT_SH_MEM_CONFIG;
+ 	struct smbdirect_socket *psc, *tsc;
++	enum smbdirect_socket_status old_status;
+ 	unsigned long flags;
+ 	bool was_first = false;
  
--	/* GC 12.1.0 A0 requires RETRY_DISABLE in SH_MEM_CONFIG. */
--	if (SOC_V1_0_DIE_REV_XCD(adev->rev_id) == 0)
--		sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
-+	/* XNACK cannot be enabled for GFX12.1 */
-+	sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
- 
- 	return sh_mem_config;
- }
-@@ -1711,14 +1710,12 @@ static void gfx_v12_1_get_tcc_info(struc
- 
- static void gfx_v12_1_xcc_xnack_set_chicken_bits(struct amdgpu_device *adev, int xcc_id)
- {
--	/* NOTE: COMPRESSION_ENABLE is used a chicken bit to enable/disable xcc xnack */
-+	/* NOTE: COMPRESSION_ENABLE is used as a chicken bit to enable/disable xcc xnack
-+	 * Since xnack retry is disabled for GFX12.1, set it to 0 unconditionally
-+	 */
- 	mutex_lock(&adev->srbm_mutex);
--	if (!adev->gmc.noretry) {
--		WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
--				      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x1);
--	} else
--		WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
--				      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x0);
-+	WREG32_FIELD15_PREREG(GC, GET_INST(GC, xcc_id),
-+			      TCP_PERFCOUNTER_FILTER, COMPRESSION_ENABLE, 0x0);
- 	mutex_unlock(&adev->srbm_mutex);
- }
- 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager_v12_1.c
-@@ -54,7 +54,6 @@ static int update_qpd_v12_1(struct devic
- 	struct kfd_process_device *pdd;
- 	struct amdgpu_device *adev = dqm->dev->adev;
- 	struct amdgpu_vmhub *hub = &adev->vmhub[AMDGPU_GFXHUB(0)];
--	bool xnack_enabled;
- 
- 	pdd = qpd_to_pdd(qpd);
- 	qpd->vm_cntx_cntl = hub->vm_cntx_cntl;
-@@ -72,19 +71,10 @@ static int update_qpd_v12_1(struct devic
- 		qpd->sh_mem_ape1_base = 0;
+@@ -296,7 +297,6 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+ 		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
+ 		disable_delayed_work(&sc->idle.timer_work);
  	}
+-	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
  
--	xnack_enabled = KFD_SUPPORT_XNACK_PER_PROCESS(dqm->dev) ?
--			pdd->process->xnack_enabled :
--			!pdd->dev->kfd->noretry;
+ 	/*
+ 	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
+@@ -306,53 +306,16 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
+ 	 */
+ 	smp_wmb();
+ 
+-	if (was_first)
+-		___smbdirect_log_generic(sc, func, line,
+-			lvl,
+-			SMBDIRECT_LOG_RDMA_EVENT,
+-			"%s(%1pe%s%s) called from %s in line=%u status=%s\n",
+-			macro_name,
+-			SMBDIRECT_DEBUG_ERR_PTR(error),
+-			force_status ? ", " : "",
+-			force_status ? smbdirect_socket_status_string(*force_status) : "",
+-			func, line,
+-			smbdirect_socket_status_string(sc->status));
 -
--	if (!xnack_enabled) {
--		qpd->sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
--		qpd->vm_cntx_cntl &=
--			~(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
--	} else {
--		qpd->sh_mem_config &= ~(1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT);
--		qpd->vm_cntx_cntl |=
--			(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
+ 	/*
+-	 * In case we were a listener we need to
+-	 * disconnect all pending and ready sockets
+-	 *
+-	 * First we move ready sockets to pending again.
+-	 *
+-	 * Only a socket that was a listener (listen.backlog != -1) owns a
+-	 * populated listen.ready/pending list.  Guarding on that also keeps
+-	 * lockdep quiet: without it, the listener holds sc->listen.lock while
+-	 * the loop recurses into each child psc, which takes psc->listen.lock.
+-	 * Those are always different instances of the same lock class -- a
+-	 * child never listens, so the nesting is strictly listener -> child
+-	 * and cannot really deadlock -- but lockdep only sees the class and
+-	 * reports "possible recursive locking".  A child has empty listen
+-	 * lists and nothing to do here, so skipping it loses nothing, and a
+-	 * pending child stays on its listener's list for the free path
+-	 * (smbdirect_socket_destroy) to reap.
++	 * The status is changed together with first_error under
++	 * cleanup_lock, so concurrent callers and
++	 * smbdirect_socket_cleanup_work() can't move it backwards,
++	 * e.g. from SMBDIRECT_SOCKET_DISCONNECTED to
++	 * SMBDIRECT_SOCKET_ERROR, and only the caller that set
++	 * first_error decides the error status, later callers
++	 * only move it forward.
+ 	 */
+-	if (sc->listen.backlog != -1) { /* was a listener */
+-		/*
+-		 * We don't move them to the orphaned list here,
+-		 * each child does that itself at the end of its
+-		 * smbdirect_socket_cleanup_work(), see
+-		 * smbdirect_listen_orphan_socket(). Only that checks
+-		 * accept.listener, which is still NULL for a child
+-		 * that smbdirect_listen_connect_request() is still
+-		 * setting up and will release itself on failure.
+-		 */
+-		spin_lock_irqsave(&sc->listen.lock, flags);
+-		list_splice_init(&sc->listen.ready, &sc->listen.pending);
+-		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
+-			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
+-		spin_unlock_irqrestore(&sc->listen.lock, flags);
 -	}
-+	/* XNACK cannot be enabled for gfx12.1 */
-+	qpd->sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
-+	qpd->vm_cntx_cntl &=
-+		~(1 << GCVM_CONTEXT0_CNTL__RETRY_PERMISSION_OR_INVALID_PAGE_FAULT__SHIFT);
+-
++	old_status = sc->status;
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
+ 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
+@@ -399,6 +362,55 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
  
- 	qpd->sh_mem_bases = compute_sh_mem_bases_64bit(pdd);
+ 	if (force_status && (was_first || *force_status > sc->status))
+ 		sc->status = *force_status;
++	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
++
++	if (was_first)
++		___smbdirect_log_generic(sc, func, line,
++			lvl,
++			SMBDIRECT_LOG_RDMA_EVENT,
++			"%s(%1pe%s%s) called from %s in line=%u status=%s\n",
++			macro_name,
++			SMBDIRECT_DEBUG_ERR_PTR(error),
++			force_status ? ", " : "",
++			force_status ? smbdirect_socket_status_string(*force_status) : "",
++			func, line,
++			smbdirect_socket_status_string(old_status));
++
++	/*
++	 * In case we were a listener we need to
++	 * disconnect all pending and ready sockets
++	 *
++	 * First we move ready sockets to pending again.
++	 *
++	 * Only a socket that was a listener (listen.backlog != -1) owns a
++	 * populated listen.ready/pending list.  Guarding on that also keeps
++	 * lockdep quiet: without it, the listener holds sc->listen.lock while
++	 * the loop recurses into each child psc, which takes psc->listen.lock.
++	 * Those are always different instances of the same lock class -- a
++	 * child never listens, so the nesting is strictly listener -> child
++	 * and cannot really deadlock -- but lockdep only sees the class and
++	 * reports "possible recursive locking".  A child has empty listen
++	 * lists and nothing to do here, so skipping it loses nothing, and a
++	 * pending child stays on its listener's list for the free path
++	 * (smbdirect_socket_destroy) to reap.
++	 */
++	if (sc->listen.backlog != -1) { /* was a listener */
++		/*
++		 * We don't move them to the orphaned list here,
++		 * each child does that itself at the end of its
++		 * smbdirect_socket_cleanup_work(), see
++		 * smbdirect_listen_orphan_socket().
++		 * smbdirect_listen_connect_request() sets
++		 * accept.listener before it adds a child to the
++		 * pending list, so a child whose setup fails is
++		 * orphaned the same way.
++		 */
++		spin_lock_irqsave(&sc->listen.lock, flags);
++		list_splice_init(&sc->listen.ready, &sc->listen.pending);
++		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
++			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
++		spin_unlock_irqrestore(&sc->listen.lock, flags);
++	}
  
+ 	/*
+ 	 * Wake up all waiters in all wait queues
+@@ -457,6 +469,8 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 	struct smbdirect_socket *sc =
+ 		container_of(work, struct smbdirect_socket, disconnect_work);
+ 	struct smbdirect_socket *psc, *tsc;
++	enum smbdirect_socket_status old_status;
++	bool disconnect = false;
+ 	bool was_first = false;
+ 	unsigned long flags;
+ 
+@@ -488,49 +502,16 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 		sc->idle.keepalive = SMBDIRECT_KEEPALIVE_NONE;
+ 		disable_delayed_work(&sc->idle.timer_work);
+ 	}
+-	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ 
+ 	/*
+ 	 * Like in __smbdirect_socket_schedule_cleanup(),
+ 	 * first_error needs to be seen before the status
+-	 * changes below.
++	 * changes below and the status is changed together
++	 * with first_error under cleanup_lock.
+ 	 */
+ 	smp_wmb();
+ 
+-	if (was_first)
+-		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
+-			"%s called with first_error==0\n",
+-			smbdirect_socket_status_string(sc->status));
+-
+-	/*
+-	 * In case we were a listener we need to
+-	 * disconnect all pending and ready sockets
+-	 *
+-	 * First we move ready sockets to pending again.
+-	 *
+-	 * Guarded on listen.backlog != -1 for the same reason as in
+-	 * __smbdirect_socket_schedule_cleanup(): only a listener owns a
+-	 * populated listen list, and skipping the block for a child avoids
+-	 * nesting psc->listen.lock under a listener's listen.lock (different
+-	 * instances of one class -- harmless, but lockdep cannot tell).
+-	 */
+-	if (sc->listen.backlog != -1) { /* was a listener */
+-		/*
+-		 * We don't move them to the orphaned list here,
+-		 * each child does that itself at the end of its
+-		 * smbdirect_socket_cleanup_work(), see
+-		 * smbdirect_listen_orphan_socket(). Only that checks
+-		 * accept.listener, which is still NULL for a child
+-		 * that smbdirect_listen_connect_request() is still
+-		 * setting up and will release itself on failure.
+-		 */
+-		spin_lock_irqsave(&sc->listen.lock, flags);
+-		list_splice_init(&sc->listen.ready, &sc->listen.pending);
+-		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
+-			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
+-		spin_unlock_irqrestore(&sc->listen.lock, flags);
+-	}
+-
++	old_status = sc->status;
+ 	switch (sc->status) {
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
+ 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
+@@ -538,20 +519,7 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 	case SMBDIRECT_SOCKET_CONNECTED:
+ 	case SMBDIRECT_SOCKET_ERROR:
+ 		sc->status = SMBDIRECT_SOCKET_DISCONNECTING;
+-		/*
+-		 * Make sure we hold the callback lock
+-		 * im order to coordinate with the
+-		 * rdma_event handlers, typically
+-		 * smbdirect_connection_rdma_event_handler(),
+-		 * and smbdirect_socket_destroy().
+-		 *
+-		 * So that the order of ib_drain_qp()
+-		 * and rdma_disconnect() is controlled
+-		 * by the mutex.
+-		 */
+-		rdma_lock_handler(sc->rdma.cm_id);
+-		rdma_disconnect(sc->rdma.cm_id);
+-		rdma_unlock_handler(sc->rdma.cm_id);
++		disconnect = true;
+ 		break;
+ 
+ 	case SMBDIRECT_SOCKET_CREATED:
+@@ -577,6 +545,68 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
+ 	case SMBDIRECT_SOCKET_DESTROYED:
+ 		break;
+ 	}
++	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
++
++	if (was_first)
++		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
++			"%s called with first_error==0\n",
++			smbdirect_socket_status_string(old_status));
++
++	/*
++	 * In case we were a listener we need to
++	 * disconnect all pending and ready sockets
++	 *
++	 * First we move ready sockets to pending again.
++	 *
++	 * Guarded on listen.backlog != -1 for the same reason as in
++	 * __smbdirect_socket_schedule_cleanup(): only a listener owns a
++	 * populated listen list, and skipping the block for a child avoids
++	 * nesting psc->listen.lock under a listener's listen.lock (different
++	 * instances of one class -- harmless, but lockdep cannot tell).
++	 */
++	if (sc->listen.backlog != -1) { /* was a listener */
++		/*
++		 * We don't move them to the orphaned list here,
++		 * each child does that itself at the end of its
++		 * smbdirect_socket_cleanup_work(), see
++		 * smbdirect_listen_orphan_socket().
++		 * smbdirect_listen_connect_request() sets
++		 * accept.listener before it adds a child to the
++		 * pending list, so a child whose setup fails is
++		 * orphaned the same way.
++		 */
++		spin_lock_irqsave(&sc->listen.lock, flags);
++		list_splice_init(&sc->listen.ready, &sc->listen.pending);
++		list_for_each_entry_safe(psc, tsc, &sc->listen.pending, accept.list)
++			smbdirect_socket_schedule_cleanup(psc, sc->first_error);
++		spin_unlock_irqrestore(&sc->listen.lock, flags);
++	}
++
++	if (disconnect) {
++		/*
++		 * Make sure we hold the callback lock
++		 * im order to coordinate with the
++		 * rdma_event handlers, typically
++		 * smbdirect_connection_rdma_event_handler(),
++		 * and smbdirect_socket_destroy().
++		 *
++		 * So that the order of ib_drain_qp()
++		 * and rdma_disconnect() is controlled
++		 * by the mutex.
++		 */
++		rdma_lock_handler(sc->rdma.cm_id);
++		/*
++		 * The rdma_event handlers run under the handler
++		 * lock and may have moved the status forward to
++		 * SMBDIRECT_SOCKET_DISCONNECTED after we dropped
++		 * cleanup_lock, on RDMA_CM_EVENT_DISCONNECTED or
++		 * RDMA_CM_EVENT_DEVICE_REMOVAL, then
++		 * rdma_disconnect() is not needed anymore.
++		 */
++		if (READ_ONCE(sc->status) == SMBDIRECT_SOCKET_DISCONNECTING)
++			rdma_disconnect(sc->rdma.cm_id);
++		rdma_unlock_handler(sc->rdma.cm_id);
++	}
+ 
+ 	/*
+ 	 * Wake up all waiters in all wait queues
+@@ -605,6 +635,7 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
+ 	struct smbdirect_recv_io *recv_tmp;
+ 	LIST_HEAD(all_list);
+ 	LIST_HEAD(pending_list);
++	bool changed;
+ 	unsigned long flags;
+ 
+ 	smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
+@@ -687,10 +718,13 @@ static void smbdirect_socket_destroy(struct smbdirect_socket *sc)
+ 	 * will be a noop when calling smbdirect_socket_schedule_cleanup*
+ 	 * ib_drain_qp() also won't be called.
+ 	 */
+-	if (sc->status < SMBDIRECT_SOCKET_DISCONNECTED) {
++	spin_lock_irqsave(&sc->cleanup_lock, flags);
++	changed = sc->status < SMBDIRECT_SOCKET_DISCONNECTED;
++	if (changed)
+ 		sc->status = SMBDIRECT_SOCKET_DISCONNECTED;
++	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
++	if (changed)
+ 		smbdirect_socket_wake_up_all(sc);
+-	}
+ 
+ 	/*
+ 	 * An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
+diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
+index 285c90a2e36f..9203b8d404e3 100644
+--- a/fs/smb/smbdirect/socket.h
++++ b/fs/smb/smbdirect/socket.h
+@@ -115,7 +115,9 @@ struct smbdirect_socket {
+ 	 * still 0. INIT_[DELAYED_]WORK() resets the disable count,
+ 	 * so without the lock an activation could undo a disable of
+ 	 * a concurrent teardown. All other writers of first_error
+-	 * also hold cleanup_lock.
++	 * also hold cleanup_lock. The teardown also changes the status
++	 * in the same cleanup_lock section that sets first_error, so
++	 * concurrent teardowns can't move it backwards.
+ 	 */
+ 	spinlock_t cleanup_lock;
+ 
+-- 
+2.56.1
+
 
 
