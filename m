@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445638;
-	b=K5nH94siBYpUqXtD4Kd8DtPQ/Ms5R5sJT224DcJGsne6aIB4RH6OHSIerzWnjAk2U4Bd
-	 QW47VhJp9IxOE1iyRaS9KE5jbf/8lMpNr+Yj+lrPzOpDyo+9QLbkqLIMV5Cyu//85OZRO
-	 bXEJvstdTVu2tfsntdXBC8hNkGAf7f8Myt7Kl/NZ781W8hDY2IKl48iqw94j2t0JT3MnM
-	 9IXGoALcUgqlFPseY2zZGzeZFzJGd5AG3GvNUEyBbelCAlfwHKLh606J/BVXLLcw8OI4P
-	 wzTP0kYCaTL1w5UC361ZYRkVpJra8SBqfItQNYvkBv0kocDvdWQK2Fb8bt6CmeA0IyQ==
+	t=1797445640;
+	b=0rRdIRYTHQXcHU9zQY+8Sod1L9VqIyJmOG+xbcvHAxa6zVae+wWKfPqOE7/CPU+CF+mG
+	 5NSLuLKrkWmt2c27TLNc9vmhrHAKDGncP7F5SSLxpE2p7QvAq/rsBvKyUy1oJgVp45tye
+	 d6l/3hSbMbhnNXQlXUVrYZ9VDF0sQItvj+EdlYWDX1Q2hj+yDzblCWPFLekSS00RsZmme
+	 fW/jytLRrDykk6YqL/DOe/OEtxTo/kmfl2Mg0SDVjF9SQrI95thCBpEWcaEGQI+40b/tD
+	 hBzUD/A4sbYib/KyR+TlKG5ZLzRPPjIvqygeaQ0sWPPKDr9ApEq3s+UUobv3Vg0F/PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nJ5yQbMSgz1gxzmWVLnAvAJ8eJnx4ISC8IFSC2VIcxw=;
-	b=k+NPfeXyH4kjjmPXQKp40ejKapzqYxHdj79JUpvVsfaj1HUGK9jvOgr/O5ezTksUw2/I
-	 rYvMWRDUBItUUMw39TLww7xp6U6upV3oof4mt2O4UsPZ6gGJYee9L69nsvvw/Qgz+u9gb
-	 N7w1l284+BPny58pvaApvxF2BqxOY9uXQnQ6bIdxyw8FB2lWP9WBVtXeGQLjZL8BQWqVN
-	 WMdCXTe53GjxXPtj0GQrfKUoS80SGFLqF8oITt9TGaSyk/4shP3yHygvdlFOXBbqVEb2k
-	 2k/karePZy2y0fLQBM8pnIVOTvujyRFGomvpAOShy3U9nIjIhR4eb6Ezy7JDor8elfw==
+	bh=DUdLDano5M8aY9H7X05wjkQfIxUJj11DpFNiCqvTQ84=;
+	b=Lf8mc9vxOPVwaxy93KeycSx2XOZy02iu2yVF3SiaZIYzODWV3F6MSSzegII8mBG8XgTT
+	 Npg2lU+WrzZomjjqfra0pXsw7Bv+2FsTlROkaLKiEWbVBkLMDTofAwvUaHyFAFm24Rfx8
+	 FERPJXSHxABh0JkU/yP1fIwgbOADoBC5ozsZH99Ngu0boqPOhTJz98u2LoU4EhB3TJNuA
+	 MHKfy/o0daWUeSDTmoii2vJp7D6T9E1OnqLpOlBRvewI3c9feSZ4Tp0xkiVl2AVgqj5mj
+	 oy24lUdc6PBszqkVcvUr9Gy+r+920CjXf9nNnrEYDOZ85SAt2Lx9OBVci+TcLeekM9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pg+/CMzc";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdtIRp5L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D0A606A320;
-	Wed, 16 Dec 2026 18:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA559606A31D;
+	Wed, 16 Dec 2026 18:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pg+/CMzc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DBE1F00936;
-	Wed, 16 Dec 2026 18:27:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdtIRp5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAB01F00936;
+	Wed, 16 Dec 2026 18:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445637;
-	bh=nJ5yQbMSgz1gxzmWVLnAvAJ8eJnx4ISC8IFSC2VIcxw=;
+	s=korg; t=1797445640;
+	bh=DUdLDano5M8aY9H7X05wjkQfIxUJj11DpFNiCqvTQ84=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pg+/CMzcI1Ah3dHIg2WDeb0DxXAiBNtLSCQxDooJawSIbzL7CtelbvyrTmSgsU3XP
-	 dH7QqqCVuj8pxgkmFE2JyJ3qLaW9W6w7jL/+4sptBuPbMDiliUwDc2Zy8Sz+Jdn5KD
-	 hZ7ur7gk7OmDtX+EDTGp+WfKGnigMDtQY4JcUC6E=
+	b=DdtIRp5L9VgwfExf2LO9UOXpj4AHy21GD9VkTbGmrbVbrb9UtabEM50bCHUBzHlLj
+	 rJE+8SPVmMtbWCofwSBzB8lmmtcV1jqMDGA4rqRgCSiZyLKRWbZoHezbhBw6k8Ev4v
+	 rV3krtU31W0ZJE6LM70Jb7Utzh9lgUmZeW4iCfe0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Phat Dinh <phatdt1116@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 6.1 530/540] perf/core: Fix UAF from remove_on_exec with perf_event_open()
-Date: Wed, 16 Dec 2026 15:53:07 +0100
-Message-ID: <20261216145300.816207503@linuxfoundation.org>
+	Thomas Fourier <fourier.thomas@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.1 495/540] memstick: ms_block: fix double free in msb_ftl_initialize() error path
+Date: Wed, 16 Dec 2026 15:52:32 +0100
+Message-ID: <20261216145259.893688897@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,87 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Phat Dinh <phatdt1116@gmail.com>
+From: Thomas Fourier <fourier.thomas@gmail.com>
 
-commit 4aa81df6bb45e9cf693c86849fe90d4e3dd85bbc upstream.
+commit 28c026de19715af0cb170e067277bbfbd4e56c3e upstream.
 
-perf_event_open() installs the event into the target context and then
-drops the target's exec_update_lock before linking event->owner_entry
-into current->perf_event_list. This leaves a window in which the
-target can exec() while the event is live in its context but not yet
-on the owner's list.
+When one of the allocations in msb_ftl_initialize() fails, the function
+frees msb->used_blocks_bitmap, msb->erased_blocks_bitmap and
+msb->lba_to_pba_table but leaves the pointers set. The caller
+msb_init_card() fails and both of its callers (msb_probe() and
+msb_resume()) call msb_data_clear(), which frees the same three pointers
+again.
 
-If the event has attr.remove_on_exec set, perf_event_remove_on_exec()
-detaches it in that window through perf_remove_from_owner(), which
-does list_del_init(&event->owner_entry) on the not-yet-linked entry
-and clears event->owner. perf_event_open() then continues and adds
-the now ownerless event to current->perf_event_list:
+Do not free them in msb_ftl_initialize().
 
-  CPU 0: perf_event_open()          CPU 1: target task exec()
-  ------------------------          -------------------------
-  perf_install_in_context(event)
-  event->owner = current
-  up_read(exec_update_lock)
-                                    down_write(exec_update_lock)
-                                    perf_event_remove_on_exec()
-                                      perf_remove_from_owner(event)
-                                        list_del_init(&event->owner_entry)
-                                        event->owner = NULL
-                                    up_write(exec_update_lock)
-  list_add_tail(&event->owner_entry,
-                &current->perf_event_list)
+This bug was found statically and is theoretical.
 
-When the event fd is closed, perf_release() sees event->owner == NULL,
-skips unlinking owner_entry and frees the event, leaving a dangling
-entry on the opener's perf_event_list. The next walk of that list,
-e.g. perf_event_exit_task() or PR_TASK_PERF_EVENTS_{EN,DIS}ABLE,
-is a use-after-free.
-
-Fix this by linking the event into current->perf_event_list before
-releasing exec_update_lock, so exec() cannot observe the event until
-it is fully published. Lock order is exec_update_lock ->
-perf_event_mutex, the same as perf_event_exit_task() called from
-exec, so no new dependency is introduced.
-
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
-Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261103085641.3686424-1-phatdt1116@gmail.com
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |   15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/memstick/core/ms_block.c |    6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -12797,15 +12797,22 @@ not_move_group:
- 		perf_event_ctx_unlock(group_leader, gctx);
- 	mutex_unlock(&ctx->mutex);
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -1352,12 +1352,8 @@ static int msb_ftl_initialize(struct msb
+ 			      GFP_KERNEL);
  
-+	/*
-+	 * Publish the event on the owner's list before dropping
-+	 * exec_update_lock. Otherwise a concurrent exec() can run
-+	 * perf_event_remove_on_exec() and clear event->owner before
-+	 * owner_entry is linked, leaving an ownerless event on
-+	 * current->perf_event_list that perf_release() won't unlink.
-+	 */
-+	mutex_lock(&current->perf_event_mutex);
-+	list_add_tail(&event->owner_entry, &current->perf_event_list);
-+	mutex_unlock(&current->perf_event_mutex);
-+
- 	if (task) {
- 		up_read(&task->signal->exec_update_lock);
- 		put_task_struct(task);
- 	}
+ 	if (!msb->used_blocks_bitmap || !msb->lba_to_pba_table ||
+-						!msb->erased_blocks_bitmap) {
+-		bitmap_free(msb->used_blocks_bitmap);
+-		bitmap_free(msb->erased_blocks_bitmap);
+-		kfree(msb->lba_to_pba_table);
++						!msb->erased_blocks_bitmap)
+ 		return -ENOMEM;
+-	}
  
--	mutex_lock(&current->perf_event_mutex);
--	list_add_tail(&event->owner_entry, &current->perf_event_list);
--	mutex_unlock(&current->perf_event_mutex);
--
- 	/*
- 	 * Drop the reference on the group_event after placing the
- 	 * new event on the sibling_list. This ensures destruction
+ 	for (i = 0; i < msb->zone_count; i++)
+ 		msb->free_block_count[i] = MS_BLOCKS_IN_ZONE;
 
 
