@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439849;
-	b=eJC/C5KWH3i7WU1vdcMm/iH28OIKctoocj3fEiTIw/LpwZG7HOUlL86f1mASITVU5T+9
-	 aUfQFqfcnEEg3snylFDnFDKx8jE236hA58ssTED5jHzAOuiBE5cX0nGA4fJF/fNPgLOWj
-	 426RIuCj4OE6UA8M3Hto7FmNovE5SaNLIhYHniJJPlKOZi/X+6mEDhpvKkmPiyrsj8Aa+
-	 iCJYyFWN/QFhNJZ8dt7KWYb8VCHFDRDdbPgFqJpRI1CjfAbHe/XYB/4oTRwnokgJTUIDI
-	 1nNlSI51DKazGU7VTrTeZ8lXAZsZsqvznvj0rql0p5uY3F2z6i2aal26p29vTLjhFtA==
+	t=1797439852;
+	b=Baq6q+nYq5BoI/dIM6gr1vjkNarkMzQWoU4FEh0T+a87mlBg/YVoZqqcAH42vKnPgbpk
+	 5LlP6zTNT8zIVSY6MMPBNknO7/MobDTkuyYam3nDXGzyNZIpfi7Z8Dojn/7G7l6Q9jjRb
+	 2ZaacUe6OYuAkp6UnhBnsKB9sZ/YcNDmk65C7aXiNI3Q+WawyFtqbmD97GusjBManbL6N
+	 MJQYmqIS+yfYjJojyjBkbYQdIXoEru3jXIWUusvgQ5NQDRob0gqItyxtBs3svt6a6YWvE
+	 cZlHjAoxdPniOKP0uiSJnthnPJX70XP3c3xTO8v/d57FJn1tp2nSYAwnTk9s6tVDnbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+w381mht/QRJPnj/i4iwx6BuWRxOAc83NiK5CJye+pw=;
-	b=cB31B8SSf/je6bV0bydQH2QrGDXVh5fJ6VVqidf5yriN2j/EgX/VHy0TpKBTI+8IEi8b
-	 tqx/Bx7yuO32eTtfQcSW6nuF8TSHKuEQVv+VcPRolsI/RleIy1PgkpG+SWJqCfuSY05nz
-	 Zi05RZkqjOi3aYjUwaR35m56eOj/i0/SKzCs5hcAGarhpShuKQAVKJlRVXrYAlcCNgN8R
-	 F1nvCiy3FfvjMLPmsHqF2SC3VjNIJrPTU7gAwZ1q8Q67wPZ76aXqYcBq0ahhYkcEPSiJi
-	 CNqe+7of+plJnzJBcITxtRKJfXioGH7bHiE1QEMYUqBp9id0LJu7j47ANWMFYHzoXxw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=p16CvQ6dKsxUUmmtqmyYeJI0wIQGv2oRuQPfhJ0on3Q=;
+	b=JA5FV4imzZazJb49x7GQx7plEdf9GHQtbRuXaEFSiASbKj3sQNgtLTlHFyavU36JMWAk
+	 io7kn0Y9Ve8oHt4bjyS6nuv8HXT9bV66G+OCZoWR0choyJJo9qJgwKX7qwh/jlc7oKHgr
+	 8p5N5kW7oT4ATx8kSM9TChrhjYOeknPD1mxJR/TAPNA+XkCZLvXri4U18jn3aO0tcDjPv
+	 C5ZhJqH+cgjGvIYgz/uSm2bjSV2ZeBGnkDJjfTgLFo1GWNnpy+ofXMWU0acumEhFVAwu+
+	 mXX8xY37VLsZLj0m4xR0rmqxcze2HBpGuKJX7hQA1LnjE9h3921Sl98VWU+gQRlD7hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xwYXOKYI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lofk2krp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF08606A31D;
-	Wed, 16 Dec 2026 16:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85726606A31D;
+	Wed, 16 Dec 2026 16:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xwYXOKYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7E71F00936;
-	Wed, 16 Dec 2026 16:50:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lofk2krp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97A31F00936;
+	Wed, 16 Dec 2026 16:50:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439849;
-	bh=+w381mht/QRJPnj/i4iwx6BuWRxOAc83NiK5CJye+pw=;
+	s=korg; t=1797439852;
+	bh=p16CvQ6dKsxUUmmtqmyYeJI0wIQGv2oRuQPfhJ0on3Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xwYXOKYILTSQ7EGseVfy9Ehfh+BHTaT9/qBHm5jRY0RJxjflGiwzYkeb7yraFzfEG
-	 10MVJ8LorU2+JV0U14VGwjtICcrA1h+91ojowTeeS+u+ymJrwk+EImFj0gl3+MoO2W
-	 4yiEORzoq75qGGO+B9sHK9ELewuQXtE/bGkM35kk=
+	b=lofk2krpfJd6fUNlMOaU0W4SAGHOD+SiI9NypFxRFISH6nplCnC0Tb6pYYFv2eztt
+	 cwzsxxkB2v8/QBv1jeuuOLLmvT3BjdfDi+hp2QQHi0/jkmisOwIqBYGoCzskCKetZR
+	 u9J+i43q4yqoqwph8lE6cF/KbTVFbQqhzn/eQQEQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	John David Anglin <dave.anglin@bell.net>,
+	Matt Turner <mattst88@gmail.com>,
 	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.18 805/986] parisc: uaccess: Avoid double evaluation of ptr in __get_user()
-Date: Wed, 16 Dec 2026 15:51:04 +0100
-Message-ID: <20261216145348.218405142@linuxfoundation.org>
+Subject: [PATCH 6.18 806/986] parisc: unwind: Stop at interruptions from user space
+Date: Wed, 16 Dec 2026 15:51:05 +0100
+Message-ID: <20261216145348.243422927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,62 +61,96 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: John David Anglin <dave.anglin@bell.net>
+From: Matt Turner <mattst88@gmail.com>
 
-commit f2bec61d798b56168af6d1ffdeec6eee7abcf181 upstream.
+commit 73806deb4cb1e8eb777fc67f99454610056d7c17 upstream.
 
-In __get_user(val, ptr), the pointer argument `ptr` is passed directly to
-both __get_user_internal() and __probe_user_internal(). When callers pass
-an expression with side effects (such as a post-increment), `ptr` is
-evaluated twice: once during the load and a second time during the
-subsequent `proberi` check.
+When the unwinder reaches handle_interruption() or intr_return, it
+reads the interrupted context's sp and pc from the pt_regs just below
+the frame. That only holds for an interruption from kernel space.
+For one from user space, get_stack_use_cr30 saves the registers in
+task->thread.regs and starts the kernel stack PT_SZ_ALGN bytes above
+the base of the stack, so the unwinder reads whatever stale data is at
+the base of the stack.
 
-This causes callers such as compat_get_bitmap()—which invokes
-`unsafe_get_user(l1, umask++, Efault)` inside its loop when copying
-bitmaps larger than 32 bits—to advance the source pointer by two words
-per read and skip every other word. On 64-bit parisc kernels running a
-32-bit userspace, this breaks select()/pselect6() whenever any monitored
-file descriptor is >= 32, causing pselect6() to poll an empty fd_set and
-hang until timeout (manifesting as cascading DejaGnu timeouts in the GCC
-testsuite when Expect spawn_ids are not immediately closed).
+dump_stack() from such a trap then unwinds through a bogus frame into
+stale frames left on the stack, and repeats them:
 
-Additionally, probing the incremented pointer can spuriously fail with
--EFAULT if the original read occurred at the end of a mapped page.
+  Backtrace:
+   ...
+   handle_interruption+0x674/0x106c
+   __cmpxchg_u64+0x118/0x170
+   unwind_once+0x30/0x74
+   do_show_stack+0x10c/0x170
+   show_stack+0x68/0x80
+   dump_stack_lvl+0x1a8/0x260
+   dump_stack+0x34/0x48
+   check_preemption_disabled+0x18c/0x194
+   __this_cpu_preempt_check+0x38/0x4c
+   handle_interruption+0x674/0x106c
+   __cmpxchg_u64+0x118/0x170
+   ...
 
-Cache `ptr` in a local `__ptr` variable in __get_user(), matching how
-__put_user() is already implemented.
+On a C8000 with lockdep enabled, this left one CPU unwinding forever
+and the other CPUs soft-locked in smp_call_function_many_cond().
 
-Fixes: 89f686a0fb6e ("parisc: Revise __get_user() to probe user read access")
-Cc: stable@vger.kernel.org # v5.12+
-Signed-off-by: John David Anglin <dave.anglin@bell.net>
+End the unwind when the pt_regs would sit at the base of the stack.
+
+Fixes: 05dc16d6a175 ("[PARISC] unwinder improvements")
+Fixes: c8921d72e390 ("parisc: Fix and improve kernel stack unwinding")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/include/asm/uaccess.h |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/parisc/kernel/unwind.c |   17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
---- a/arch/parisc/include/asm/uaccess.h
-+++ b/arch/parisc/include/asm/uaccess.h
-@@ -55,10 +55,11 @@
- #define __get_user(val, ptr)					\
- ({								\
- 	register long __gu_err;					\
-+	__typeof__(&*(ptr)) __ptr = (ptr);			\
- 								\
--	__gu_err = __get_user_internal(SR_USER, val, ptr);	\
-+	__gu_err = __get_user_internal(SR_USER, val, __ptr);	\
- 	if (likely(!__gu_err))					\
--		__probe_user_internal(SR_USER, __gu_err, ptr);	\
-+		__probe_user_internal(SR_USER, __gu_err, __ptr);\
- 	__gu_err;						\
- })
+--- a/arch/parisc/kernel/unwind.c
++++ b/arch/parisc/kernel/unwind.c
+@@ -214,6 +214,19 @@ static bool pc_is_kernel_fn(unsigned lon
+ 	return (unsigned long)dereference_kernel_function_descriptor(fn) == pc;
+ }
  
++/*
++ * An interruption from user space saves its registers in the task struct
++ * and starts the kernel stack PT_SZ_ALGN bytes above the base of the
++ * stack, leaving stale data where a pt_regs would be. End the unwind there.
++ */
++static bool unwind_stop_at_user_regs(struct unwind_frame_info *info, struct pt_regs *regs)
++{
++	if ((unsigned long)regs != (unsigned long)task_stack_page(info->t))
++		return false;
++	info->prev_sp = info->prev_ip = 0;
++	return true;
++}
++
+ static int unwind_special(struct unwind_frame_info *info, unsigned long pc, int frame_size)
+ {
+ 	/*
+@@ -234,6 +247,8 @@ static int unwind_special(struct unwind_
+ 	if (pc_is_kernel_fn(pc, handle_interruption)) {
+ 		struct pt_regs *regs = (struct pt_regs *)(info->sp - frame_size - PT_SZ_ALGN);
+ 		dbg("Unwinding through handle_interruption()\n");
++		if (unwind_stop_at_user_regs(info, regs))
++			return 1;
+ 		info->prev_sp = regs->gr[30];
+ 		info->prev_ip = regs->iaoq[0];
+ 		return 1;
+@@ -250,6 +265,8 @@ static int unwind_special(struct unwind_
+ 
+ 		dbg("Found intr_return()\n");
+ 		regs = (struct pt_regs *)(info->sp - PT_SZ_ALGN);
++		if (unwind_stop_at_user_regs(info, regs))
++			return 1;
+ 		info->prev_sp = regs->gr[30];
+ 		info->prev_ip = regs->iaoq[0];
+ 		info->rp = regs->gr[2];
 
 
