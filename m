@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441300;
-	b=rEMzmwHUvpEMYXV2UCAlWtUaQrjfV//SMLGpY4hpK7RAmlZs+q4WXBUAyB86PgqHUKOR
-	 oKYRXfx0hi3ZD5r/frsaN+tGYRDIMA0IK5eBhHAhuRg7kAQ3MM91M9XM/DXy/WnbG/cvM
-	 svrAzJOc9FPDyjXqBQMW1g1aD16iX4blCp+Gia7YhCEU0X6Kjas/CQW/StUaNeQPH4gHR
-	 Qn4y0S/QHm525u4MWrhqKcCxp6loAdnCCKLqVBBxV53x9D5OxvHfLXS0pi1G5FVjCQtis
-	 XSF47xEUe2uRrD56Z6cPFWwtYC5Dn6f7e76+oaF6eq1FwSYcKRk/2S6shDGrZ9N+skw==
+	t=1797441304;
+	b=w+La3TbS6Tcl7omTLZHOcYQyDTHXpjR9YaR6ip7zSLjsImFjgGoj5UvmRNuHx6N4gXLv
+	 OwFfT60y+zAiCvy6ThfshNr9cgHunLjtqYd3cLuvD91AL5XPaYgeUhR0VSxIqfYggEj9T
+	 W/ajuojK4YYsRyHzyA3/pQVq5ar5a2lqdKfmK/VCI/inDR0s22I3BBtyssoS7AjOwk6HN
+	 5mlgmha5RPwezR0d8blb/7uC2kTWlkS08OlLkKdqrfFj/CPkIimvGj6ADPN9bJljA+2cs
+	 W/H1opTzPJX90nx6mjHsMAsh6GCLJKaTE9Z+QS6ULqTxHt1lq8oJ/U4GSFlnOHsv/Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vK9ClBRj+Em5gak80sZee5UMfkwj3XzN/C0IUhwnWtk=;
-	b=c1gy9jP0ZsszbvDx0oBpKFVMBqzy5p5ijBAlcF6w86t4OYwH+lpKJYN1hn1sLLqA9STI
-	 joAQDuxuOkHmlQPFyxUEgVGmZ4GsUYQetKbphQtqo6ITJLgTm40AHhfQZUTC2DdVvYkD6
-	 bVmWOMB6nwcVfmhYSPHWuGJ0WdeCHbK4Mm0o1QGCh2Ag+2Ku3h1HrK0w1PYRezGwpbZ+C
-	 MSgDaW437HmhQExE27GEgMIlx9RVqSkeRSNgu874B/mzJxxH9dlAza2cMrFoL0xhWONvt
-	 CbC2MfiaFEiKzfNF4yFTGe+iHisgcAftJ7WVlatBPMFAKfIyA+OBq1e4zTXtgkaQ2/A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UMqjWgILI7q/XoWXG3CcOAgQ4BHZwdq6rDKnVt9AJm8=;
+	b=Q3fVIQS+bo5KNV9PbHIISvrRQrR0tN4FTwsXw2/5fNVdJyQ8LJJ7i62zjEHqutzYxw2z
+	 mA88WTUGfi8PH7DOJP0KaoqCRkpJ5NnUmXen8LIMdAF2nZyXeGYhfr+HU693WFKlEgK83
+	 z95aoS9fKfrrqi0XEUuMa1B/Rupa3qyVVzMgZ4advsdN/3gc1rC8S28ROpWJKWyozhZod
+	 5no0zQTYU1jVgvhbDfSTLuavfxP0+nXAhYHei/8zld8OroGQgIFfgt8GrQUXeeHbZYS5c
+	 u4ZCDifK49zxUxh/uRwl0PlnCtfYdDN9mmMNASjyZ6kmwuUS9Xmi3NxlkqVDScQsQUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kR6UTIYs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hduCe/ZE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C455606A321;
-	Wed, 16 Dec 2026 17:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CB3606A324;
+	Wed, 16 Dec 2026 17:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kR6UTIYs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597CA1F00936;
-	Wed, 16 Dec 2026 17:14:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hduCe/ZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444EF1F00936;
+	Wed, 16 Dec 2026 17:15:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441300;
-	bh=vK9ClBRj+Em5gak80sZee5UMfkwj3XzN/C0IUhwnWtk=;
+	s=korg; t=1797441304;
+	bh=UMqjWgILI7q/XoWXG3CcOAgQ4BHZwdq6rDKnVt9AJm8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kR6UTIYsY9gQxA5kTGrVnyvOBiEC6AYDWoiJZ5IoBHJmtL1DK9hvQ2zNuYrjAvdKO
-	 tFd37I5+AJ1UPmfpxyeUZaBmHnEyWY1bBUESBxRXQGo7cFwi0tH9QP4+sUYAaxFKEo
-	 5ZboZflVqsMLit2s2qg6lcssjmWMDdMBtNX854rM=
+	b=hduCe/ZESZWT+jz8RAVEUryQxP8o2i6L+l/dFW5bjuwyuYnEm7lyCZSIRl14oiDpj
+	 FNKZe5dbGixddBCHVwrX7jmEpmTMeIzkjLJJEWPbnX26R6Kej/5PM6cyFTf57i/pJT
+	 KA9X8hDSxbbtlCTBMO/L9dA7dcbWU7bHHn5l7KvM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sashiko <sashiko-bot@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Todd Freed <toddfreed@meta.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 374/747] ipv6: icmpv6: dont quote decrypted payload in icmpv6 errors
-Date: Wed, 16 Dec 2026 15:47:24 +0100
-Message-ID: <20261216145316.103707225@linuxfoundation.org>
+Subject: [PATCH 6.12 375/747] ipv6: dont send redirects for decrypted skbs
+Date: Wed, 16 Dec 2026 15:47:25 +0100
+Message-ID: <20261216145316.130252611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -64,7 +62,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
@@ -73,85 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Todd Freed <toddfreed@meta.com>
 
-commit b9fe7a5d3164330caa2b43a12bb59771b147d1fb upstream.
+commit 2cca0ee2bc1fab31f3bdc4f949660440ac044efc upstream.
 
-An ICMPv6 error quotes as much of the invoking packet as fits in the
+When ip6_forward() forwards a packet back out of the interface it came
+in on, it sends an NDISC Redirect to the packet's source. The Redirected
+Header option quotes as much of the invoking packet as fits in the
 minimum IPv6 MTU. If the device had decrypted the packet (as indicated
-by skb->decrypted), then the ICMPv6 error is sending part of it back out
-onto the network in cleartext.
+by skb->decrypted), the redirect sends part of it back out onto the
+network in cleartext.
 
-As in the previous patch for ICMP, don't send an error about a received
-decrypted skb at all: PSP also encrypts the L4 header, and telling it
-apart from kTLS Rx device offload would rely on SKB_EXT_PSP not being
-lost on the way. Linux receivers would drop an error whose quote stops
-before the L4 header anyway (icmpv6_notify()). This covers ip6tables
-REJECT and nft reject in the ip6 and inet families; the netdev and
-bridge families are left to the nf patch, as for ICMP.
+The redirect is built by ndisc_send_redirect(), not icmp6_send(), so the
+previous patch for ICMPv6 errors doesn't cover it. On IPv4 the redirect
+goes through __icmp_send(), which the patch for ICMP errors covers.
 
-On Tx, skb->decrypted is also set. An error about a locally originated
-skb (skb_iif is 0) is sent in full as before, if its route goes to a
-local address (RTF_LOCAL), like RTCF_LOCAL in the previous patch.
+Both PSP and kTLS RX device offload can get a decrypted skb forwarded:
 
-An error about a received decrypted skb is dropped before the rate
-limit, so that it doesn't use up the peer's and the global ICMPv6
-credit. The check of a locally originated skb needs the route of the
-error, which is looked up after the rate limit.
+ - mlx5 decrypts PSP packets whatever their destination address. A PSP
+   packet encrypted with the server's key but addressed to another host
+   on the link, and routed via the server, is decrypted and forwarded.
+ - kTLS RX device offload keeps decrypting a connection's packets after
+   its local address is removed. With TCP early demux disabled
+   (net.ipv4.ip_early_demux=0), they are then forwarded. With early
+   demux, ip6_forward() drops them, as early demux attached the socket.
 
-Like the other cases where icmp6_send() doesn't reply, log the drop with
-net_dbg_ratelimited().
+Note that the forwarded packet itself is dropped by
+sk_validate_xmit_skb() because of skb->decrypted.
+
+Reproduced with mlx5 (ConnectX-7), with a client C, a server S and a
+peer P on the same link. On S, forwarding is enabled on the interface
+only:
+
+  sysctl -w net.ipv6.conf.eth0.force_forwarding=1
+
+PSP:
+
+ - C routes P's address via S:
+     ip -6 route add P/128 via S dev eth0
+ - C connects to a TCP server on P, with PSP on its socket using S's
+   key.
+ - S's device decrypts the segments C sends, and ip6_forward() routes
+   them back out of eth0 towards P. S sends the redirect.
+
+kTLS:
+
+kTLS RX device offload only decrypts the flows of local kTLS sockets, so
+the packets have to belong to a connection to S that is no longer
+delivered locally:
+
+ - S has a second address S2 on the prefix. C opens a kTLS connection
+   to S2, with kTLS RX device offload on S.
+ - S disables TCP early demux (net.ipv4.ip_early_demux=0), then removes
+   S2 while C keeps sending.
+ - S's device keeps decrypting the connection's records, S forwards them
+   back out of eth0, and sends C redirects quoting them in cleartext.
+
+With this patch, no redirect is sent for the decrypted packets (in both
+cases), and packets which weren't decrypted still get one.
+
+Don't send redirects for decrypted skbs, as for skbs decapsulated from
+IPsec.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261023234640.1459291-1-toddfreed%40meta.com
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
-Suggested-by: Björn Töpel <bjorn@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117203137.804424-1-toddfreed%40meta.com
 Fixes: 784abe24c903 ("net: Add decrypted field to skb")
 Cc: stable@vger.kernel.org
 Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-6-toddfreed@meta.com
+Link: https://patch.msgid.link/20261124010601.3995693-7-toddfreed@meta.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/icmp.c |   23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ net/ipv6/ip6_output.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -591,6 +591,18 @@ void icmp6_send(struct sk_buff *skb, u8
- 
- 	np = inet6_sk(sk);
- 
-+	/* Don't send parts of a decrypted skb onto the network, see
-+	 * __icmp_send(): no error about a received skb. Before the rate
-+	 * limit, so that such an error costs no credit. The check of a
-+	 * locally originated skb below needs the route of the error, which
-+	 * is looked up after the rate limit.
-+	 */
-+	if (unlikely(skb_is_decrypted(skb) && skb->skb_iif)) {
-+		net_dbg_ratelimited("%s: no reply to received decrypted packet [%pI6c > %pI6c]\n",
-+				    __func__, &hdr->saddr, &hdr->daddr);
-+		goto out_unlock;
-+	}
-+
- 	if (!icmpv6_xrlim_allow(sk, type, &fl6, apply_ratelimit))
- 		goto out_unlock;
- 
-@@ -612,6 +624,17 @@ void icmp6_send(struct sk_buff *skb, u8
- 	if (IS_ERR(dst))
- 		goto out_unlock;
- 
-+	/* An error about a locally originated decrypted skb is sent only if
-+	 * it is routed to a local address.
-+	 */
-+	if (unlikely(skb_is_decrypted(skb)) &&
-+	    !(dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL)) {
-+		net_dbg_ratelimited("%s: no reply to locally originated decrypted packet [%pI6c > %pI6c]\n",
-+				    __func__, &hdr->saddr, &hdr->daddr);
-+		dst_release(dst);
-+		goto out_unlock;
-+	}
-+
- 	ipc6.hlimit = ip6_sk_dst_hoplimit(np, &fl6, dst);
- 
- 	msg.skb = skb;
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -597,9 +597,12 @@ int ip6_forward(struct sk_buff *skb)
+ 	/* IPv6 specs say nothing about it, but it is clear that we cannot
+ 	   send redirects to source routed frames.
+ 	   We don't send redirects to frames decapsulated from IPsec.
++	   Nor to frames decrypted by the device: the redirect would quote
++	   them in cleartext.
+ 	 */
+ 	if (IP6CB(skb)->iif == dev->ifindex &&
+-	    opt->srcrt == 0 && !skb_sec_path(skb)) {
++	    opt->srcrt == 0 && !skb_sec_path(skb) &&
++	    !skb_is_decrypted(skb)) {
+ 		struct in6_addr *target = NULL;
+ 		struct inet_peer *peer;
+ 		struct rt6_info *rt;
 
 
