@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444017;
-	b=KDvzvN/GLi27/SJeIN2Yi20o4BfCenu+uDm5Pwle+ix3pL5/ysBBATUz0bzS7RcYZF0P
-	 Ic4Br0dMzoYs1mD1vre6mLYY807t3zrtjZ0XYmNYQEy5vEC8QubR7XZFnSmYIgPEnsTzn
-	 9qULsHTwyclq4nBh72gEfWE7+LpRh/WIHtPN2E/hY58MSu/qYJ33+cvraNvlhlPp3hCM+
-	 DGi6Yi6tEX8SiODxh48JqUfOT5+dvU9A1oPrMDH6oB0p6i46Okdidrwms4sDHhktk/Ex2
-	 PC4vBoZF6qCMsKV3EAAnK01H4ZBgW+ECmrk5n/INHovRKVga9QtzbyhtjO98cLQSACg==
+	t=1797444020;
+	b=VQEAvC1v5sLeuivwPkizngyPDmAzemB7ptMZlCzPSCVWRu7bZa2fFDkFrBoyKymo8ERR
+	 bJxa25NaU0bpHr3w68A2vaQ73FpQjLWL5qbAKZC3f6ejnnHfw9wXo0JVP68IdfYaXvhey
+	 QeilPN57JMCNNiu/ifzeLt+lpBBoFRlCeHUymFCxBwQKrqLcEVsxXu/x7j/+1mltvlve+
+	 44z7ZF5iMgSGh8HNiYwIQ21lnRp4bOq8O1tKUg0j47C67MjVJVweOaudW9ztDHaP1P2DR
+	 mCqOrNDt7YwRbfsEEskutye+JelpS3tgjFFuGHr3KVsBk81CQ0LMA5uewF1EuEkN3IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444020;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1rM4LBa3tgEeTM6GrZDZ1J19Azzh2M3fIYwPZuNvZ4I=;
-	b=Sy/6L7+DAbqiuEA0L7y6fKMc7tkqeRvgwIfrP6Hrn0NOZJQiTvr7q+YYVlxctdIkIpjj
-	 OA9VU0757WVqRibsjC8NEhuSCaOOTc/Qtg8njVF1sC2MZcjBxXLOTeN10Ks3dT5vO2thZ
-	 p33Sbj66S0jprTxEa2S+7M+upcgb+ngaks7iiptqQXKpuD/pYc9XmnsIqRq0bmyEiGii4
-	 5nQpPKxyklc+HiD4VfpT8kYWIQcWemhM3kTq14O3p5gnamEngLsfHET5gBAnpdjDyEAHQ
-	 KaDyITJetwPg0uk+L911p/n01faY6Uc8nmBQo8YOFrT4+pjX4tnAqO4xPHmfkg8wMaA==
+	bh=sGHRu2NtAmQSbMYdkSJhZaMISMVbu3NXyS1EnCmumkQ=;
+	b=SyTq6kUkdHS942d8rSUKGUomS66J3CINap9sVx2eNhL+V/jTiQ14YOY8Wr8M26Mp5zEX
+	 S/2vDKXnld3Umz0KvGoiAqTUxp5N/y91HgXEKRqoWUW4qo01WoKVAIZVv82hQ+8i6rVpO
+	 /duHnsEQfsCw53GLoFOt0PkTvKr45LYsiTGQZoLxRLST62ISlHY5/ykOn/jziT0B7NUfL
+	 YFKidG4EC1IQt+UD1YoMEAv6EsIeZZorKCKCvRvJwrAJ8ROU+l+1WnaeGM4cTHDHs05aj
+	 6JINFyNufsQOX0t8Uw2Dm/oRI6oK2qUjMn7NEbrvn7ddGqYbNvbryibX5fuodupFeBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILFlwsKF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dCGtwfRi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0D6606A326;
-	Wed, 16 Dec 2026 18:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850EE606A337;
+	Wed, 16 Dec 2026 18:00:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILFlwsKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2CE1F00936;
-	Wed, 16 Dec 2026 18:00:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dCGtwfRi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83361F01562;
+	Wed, 16 Dec 2026 18:00:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444017;
-	bh=1rM4LBa3tgEeTM6GrZDZ1J19Azzh2M3fIYwPZuNvZ4I=;
+	s=korg; t=1797444020;
+	bh=sGHRu2NtAmQSbMYdkSJhZaMISMVbu3NXyS1EnCmumkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ILFlwsKFPYHhdbiHLljGOiLb1OsMMJ2UacZkZpec2C8zpG8b6hOHqYTFVw7MFXhap
-	 PTxk0vzXFJg3jSBYuC9hpH9l7JItstYqwfWWxW6VXvUalF1pfN2lhiG89q+DST+4CZ
-	 YhRrK1AZTeA5LRgow+ivtOBfna0MFdca2WNZME9Q=
+	b=dCGtwfRih4R9nh7RskDVREqCzkP8FuD07Y121ocojKfi+nNwTiOu1/2sJrA785R5i
+	 BBqXkuUZc6TmgHXDXJxWlMWmy4MhaYWeJaDZIAKx/Khh3MTqzPYrzLPlxYRpcWGvD8
+	 A2DAGznE/5dvfPr2tlBlLODLCvLOHt7sRfqinxRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.6 592/631] virtiofs: fix potential unmount or device removal hang due to stuck FORGETs
-Date: Wed, 16 Dec 2026 15:52:48 +0100
-Message-ID: <20261216145309.978053825@linuxfoundation.org>
+	Liu Chao <liuc63@xiaopeng.com>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 593/631] watchdog: aspeed: bound the pretimeout before scaling it
+Date: Wed, 16 Dec 2026 15:52:49 +0100
+Message-ID: <20261216145310.004433720@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,59 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Li Wang <liwang@kylinos.cn>
+From: Liu Chao <liuc63@xiaopeng.com>
 
-commit 74dc246d03885123395dd253c27841b5be10d09d upstream.
+commit 62d7bde5363b4b7c0b4a1284662e3a4324c453f6 upstream.
 
-virtqueue_add_outbuf() returns -ENOSPC when the virtqueue is full.  On
-this path it can also return -ENOMEM, when a split-ring DMA mapping
-fails, or -EIO, when the virtqueue is broken or a packed-ring mapping
-fails.  send_forget_request() turns only -ENOSPC into 1, so
-virtio_fs_hiprio_dispatch_work() stops and waits for a completion.  Any
-other error frees that FORGET and drops its in_flight count, then
-returns the negative errno.  The worker treats every non-zero return as
-a reason to stop, so the rest of queued_reqs is left unexamined.
+The driver stores the pretimeout of the watchdog in a 32 bit register
+field as a number of 1MHz ticks:
 
-hiprio dispatch_work is scheduled only from
-virtio_fs_hiprio_done_work(), which runs from that virtqueue interrupt.
-Once no descriptor is outstanding, the device raises no interrupt and
-nothing walks the list.  virtio_fs_send_forget() submits a new FORGET
-directly and does not schedule the worker.  The queued entries are
-reached again only if that new FORGET is placed on the virtqueue and
-the device completes it.  A new FORGET that itself gets -ENOSPC,
--ENOMEM or -EIO does not schedule dispatch_work.
+    u32 actual = pretimeout * WDT_RATE_1MHZ;
 
--EIO stays -EIO for every later add.  New FORGETs never enter the ring,
-so they never produce the completion that would run the worker.
-Entries already queued still hold in_flight.  virtio_fs_drain_queue()
-waits for in_flight to reach zero before it flushes dispatch_work, and
-unmount or device removal hangs.  -ENOMEM can succeed on a later
-attempt, but with an empty ring the same entries wait until some later
-FORGET both enters the ring and completes.  Each such completion
-retries only the head of the list and stops again when that head fails.
+The pretimeout comes from user space, and the core only checks that it
+stays below the timeout of the watchdog. The timeout itself may be as
+large as UINT_MAX / 1000 seconds, because the driver advertises
+max_hw_heartbeat_ms. Multiplying such a value by 1000000 overflows the 32
+bit type, and the truncated value is programmed into the hardware.
 
-After the FORGET is dropped, return 0 so this same worker invocation
-continues with the rest of queued_reqs.  A full queue still returns 1.
+Bound the pretimeout by the maximum that can be scaled without
+overflowing, the same way aspeed_wdt_set_timeout() bounds the timeout.
 
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Fixes: efa859f7d786 ("watchdog: Add Aspeed watchdog driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Link: https://patch.msgid.link/20261211101656.1859897-1-zhugl3@xiaopeng.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/virtio_fs.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/watchdog/aspeed_wdt.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -465,6 +465,8 @@ static int send_forget_request(struct vi
- 			kfree(forget);
- 			if (in_flight)
- 				dec_in_flight_req(fsvq);
-+			/* Dropped.  Let the worker keep going. */
-+			ret = 0;
- 		}
- 		goto out;
- 	}
+--- a/drivers/watchdog/aspeed_wdt.c
++++ b/drivers/watchdog/aspeed_wdt.c
+@@ -209,10 +209,14 @@ static int aspeed_wdt_set_pretimeout(str
+ 				     unsigned int pretimeout)
+ {
+ 	struct aspeed_wdt *wdt = to_aspeed_wdt(wdd);
+-	u32 actual = pretimeout * WDT_RATE_1MHZ;
++	u32 actual;
+ 	u32 s = wdt->cfg->irq_shift;
+ 	u32 m = wdt->cfg->irq_mask;
+ 
++	if (pretimeout > wdd->max_hw_heartbeat_ms / 1000)
++		pretimeout = wdd->max_hw_heartbeat_ms / 1000;
++
++	actual = pretimeout * WDT_RATE_1MHZ;
+ 	wdd->pretimeout = pretimeout;
+ 	wdt->ctrl &= ~m;
+ 	if (pretimeout)
 
 
