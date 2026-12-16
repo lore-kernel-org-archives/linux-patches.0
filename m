@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442763;
-	b=CnZTWHyJok2CfalrnD4+8ke1rwaLE9WcycTlNeLnX2kNtwJig11gyE1VRiRv/OP2IiLZ
-	 JThkoYCVaeoaGr2SvqZSieyOPOcXuGkj8Zg8MIyv5MBODd7KfsqZvyutGU0qTDDtVHhK2
-	 mEw+6HDpwWKQ10jfy0EtVGnJB3/GwHb3D46IXjDDot0ZRfry2T0IBkh8nPLiXf27f5u6F
-	 EQ7nt6qOJgV4Poxx7xydtsEGn2YgIkZ4N3N2+MUK6TX4XuWXmzPko/4YA2sv4ZxJJZbB8
-	 8Kqqa/lVq3ikFHGFYGt0GDtYbB3QfECCPMyok+iwtByZ72UJSxaOb5jMf5+05PJjNhQ==
+	t=1797442766;
+	b=UMMMbZps2N5Og66LBMANVb3KY0w/C33ZNrpNJo4+eVNmW/7JFu6EPpvkjSziobTaMMDy
+	 M5Y0XqNz5BeYuLvQijA33DHmE7E7kK7F0AhZXHr4MSuMrr5L0Zn3Di9RIUpXnFrMq8BOF
+	 U6rUXzkEWadrwrV+NdA3CaOimfNKRCkc4ozHulyh9JuFJ2ipALEqaYkW+yBxpQcmJ5ttb
+	 ezeHMkdpuIs2nzHjJ90HahtYLVjkZvY2aoQQIyAJzcjQtDAou85KgMj+BJqu7A66tktRd
+	 1J25UPuHO2jSEUd7HtU69hbWtkQcuYMGeeITaqyt6voWEf21A1X+V6kM5xsrvNFoo2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AVoiTW5FCtluQMYJWliOUqibYeOMlHxu8Vc/e0PVRmA=;
-	b=NWNG/qHnOlO27OTb9CzRLFpaHKeAB22jgON7iMhZoyeP1CxMo0aoLFp5s2cInOsiJDkb
-	 Jmihcm4jsQrLAEXWfmHgNlMp+VUuYiumvH94bIckpU6idk1Z3aYJvvSw+na9vpPaw9y3V
-	 0AJGZFmPvC+CYPnecik1tutz/VyAgqhYJYieAShqDHEzIegtPPbUzYwhfQLLDBj8tG0iy
-	 9kMdiWtl4E6T9l/J8rOkT+j5HpeFfCjKPqA3wBzhDJJ3KAvX0GH4XhCGo/mqBzvKkGkZ5
-	 /loISlR0XaBQE7CPchLWU46V+uDtG8MF2WG/1u69IRaKiB388vx2uXI9d4X89PQdUOw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=h1VyekNlULBMAKfrT0cugXUsgRcoh5XSxWFJlBhNkmc=;
+	b=qWA7XbPDRZ9PiA+9JSdyCiLJkDrFAfW8OXXJRHkLFLMlLBrcDlnZT/65wHhYI2gqHX/s
+	 QjNXE6iEY1aKRvQYZb69jSOnw8NmBe33ge3x+IYgJ63XQCJAv8sKop4N/pULoHps4aOg6
+	 Tp/3OISiNRrb/UmyvMzxXaiADJSDXO9YfUD3WfGBjI9bAjPvaNxO8tYukbRF7svxwaJVR
+	 MGxXv/OTk0maKYrzU0yCsnF1994VM8yNrnkjM/uigGJ4zRBu5P6TlmQN1tLdWN4B7EV+O
+	 8h8w3S3cg9HvxK+2ke9W90h09RvnGgfcIiY+DpERrlUMPlVt0vJFSrMGKswq9HSpb8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yGoMdJxL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HMdOWbv3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A6C606A31D;
-	Wed, 16 Dec 2026 17:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366C0606A31D;
+	Wed, 16 Dec 2026 17:39:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yGoMdJxL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76AEF1F00936;
-	Wed, 16 Dec 2026 17:39:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HMdOWbv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429DB1F00936;
+	Wed, 16 Dec 2026 17:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442763;
-	bh=AVoiTW5FCtluQMYJWliOUqibYeOMlHxu8Vc/e0PVRmA=;
+	s=korg; t=1797442765;
+	bh=h1VyekNlULBMAKfrT0cugXUsgRcoh5XSxWFJlBhNkmc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yGoMdJxL+e1/aWJsrYqLGnW5TbM//DuHL/CpxbcQsucqVFUQNrHTa3KjKMpJ6acj/
-	 PY55SapPB0YZ5vBSCjJZyGNgFBO4J+uA8TbinUN/vI27NE0PoPMkh/FLz1rrnQgf+a
-	 6P5WRfeSSqWz2Dv8meMHEdb+O2WN1VkARxrwXZdM=
+	b=HMdOWbv3MPJhjvDIYCjz73FsHmt998+i+yVCyMx4IM0Iy7P4N2dQMpWMVnxTNO51R
+	 a6GXHW5+BKvDVOty2C2p0bZf2k/M3a9ExuHXF0ezpBoypmy9AJJeOLXWxNMlkBTqze
+	 NsEbrICWSgja+qxZrG6DpR5NsJBj9V3DC5Bjaanc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arka Mondal <arka@arkamondal.net>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Daniel Schaefer <dhs@frame.work>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 151/631] iio: dac: ad5758: Fix the 4 mA to 20 mA current range
-Date: Wed, 16 Dec 2026 15:45:27 +0100
-Message-ID: <20261216145258.151666987@linuxfoundation.org>
+Subject: [PATCH 6.6 152/631] iio: light: hid-sensor-als: Dont read past the end of short fields
+Date: Wed, 16 Dec 2026 15:45:28 +0100
+Message-ID: <20261216145258.178976880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -63,57 +62,64 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arka Mondal <arka@arkamondal.net>
+From: Daniel Schaefer <dhs@frame.work>
 
-[ Upstream commit a6cae12024949f19b0b0a7296ea4bc52be2d5b38 ]
+[ Upstream commit c83cc7d7ed204245ec50d974aefcfcc66e910cd5 ]
 
-Range code 1010 selects 4 mA to 20 mA (data sheet Rev. B, Table 32),
-but the driver describes it as 4 uA to 24 mA. With the reported scale
-and offset, userspace converts raw code 0 to about 0 mA instead of
-4 mA, and full scale to about 23 mA instead of 20 mA.
+Reports are not guaranteed to be 4 bytes.
+On color ALS sensors there are fields that can be shorter than 4 bytes:
+16-bit illuminance, color temperature and chromaticity x/y.
 
-Describe the range as 4000 to 20000 uA and rename the enum entry to
-match. A device tree that still has <4 24000> no longer matches any
-entry in the table, so probe fails with "range invalid".
+I don't have such a sensor right now, but I have emulated one in
+firmware. With this patch, no garbage data is read from the next report:
 
-Fixes: 28d1a7ac2a0d ("iio: dac: Add AD5758 support")
-Signed-off-by: Arka Mondal <arka@arkamondal.net>
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+  before: 05dc02bc 05dc02bc 190005dc 0ce41900 00000ce4
+  after:  000002bc 000002bc 000005dc 00001900 00000ce4
+
+Same fix as commit ad02ca57e44e ("iio: hid-sensor-prox: Add support for
+16-bit report size").
+
+Fixes: ed5514c925a0 ("iio: hid-sensors: Added ALS")
+Signed-off-by: Daniel Schaefer <dhs@frame.work>
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/iio/dac/ad5758.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/iio/light/hid-sensor-als.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-index b444c21719853..6be3ceaac5013 100644
---- a/drivers/iio/dac/ad5758.c
-+++ b/drivers/iio/dac/ad5758.c
-@@ -142,7 +142,7 @@ enum ad5758_output_range {
- 	AD5758_RANGE_PLUSMINUS_10V,
- 	AD5758_RANGE_0mA_20mA = 8,
- 	AD5758_RANGE_0mA_24mA,
--	AD5758_RANGE_4mA_24mA,
-+	AD5758_RANGE_4mA_20mA,
- 	AD5758_RANGE_PLUSMINUS_20mA,
- 	AD5758_RANGE_PLUSMINUS_24mA,
- 	AD5758_RANGE_MINUS_1mA_PLUS_22mA,
-@@ -165,7 +165,7 @@ static const struct ad5758_range ad5758_voltage_range[] = {
- static const struct ad5758_range ad5758_current_range[] = {
- 	{ AD5758_RANGE_0mA_20mA, 0, 20000},
- 	{ AD5758_RANGE_0mA_24mA, 0, 24000 },
--	{ AD5758_RANGE_4mA_24mA, 4, 24000 },
-+	{ AD5758_RANGE_4mA_20mA, 4000, 20000 },
- 	{ AD5758_RANGE_PLUSMINUS_20mA, -20000, 20000 },
- 	{ AD5758_RANGE_PLUSMINUS_24mA, -24000, 24000 },
- 	{ AD5758_RANGE_MINUS_1mA_PLUS_22mA, -1000, 22000 },
+diff --git a/drivers/iio/light/hid-sensor-als.c b/drivers/iio/light/hid-sensor-als.c
+index 3c8b9aab5da7c..c5c7b1792e9fa 100644
+--- a/drivers/iio/light/hid-sensor-als.c
++++ b/drivers/iio/light/hid-sensor-als.c
+@@ -215,7 +215,21 @@ static int als_capture_sample(struct hid_sensor_hub_device *hsdev,
+ 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
+ 	struct als_state *als_state = iio_priv(indio_dev);
+ 	int ret = -EINVAL;
+-	u32 sample_data = *(u32 *)raw_data;
++	u32 sample_data;
++
++	switch (raw_len) {
++	case 1:
++		sample_data = *(u8 *)raw_data;
++		break;
++	case 2:
++		sample_data = *(u16 *)raw_data;
++		break;
++	default:
++		if (raw_len < sizeof(u32))
++			return -EINVAL;
++		sample_data = *(u32 *)raw_data;
++		break;
++	}
+ 
+ 	switch (usage_id) {
+ 	case HID_USAGE_SENSOR_LIGHT_ILLUM:
 -- 
 2.53.0
 
