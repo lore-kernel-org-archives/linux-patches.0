@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435460;
-	b=rpK7lP5b3z0nJco8oxVfr1epWFJiGoAT4b8tkphI9pZjVBQ+OI59ieGolm5PCOb5hfze
-	 UOYRmqotmzirRRWuwsLaScNl/iGld1OYOEDeKHosdXmWbxhpgjpBUbz9Pd0MclOarGwUz
-	 xHhvGEf0IU3NdZKYFxqbp/3C0Yf6iQLxJIhVJiT4NiqIrw0UreapjTWLIU54Jutdy1N0d
-	 FW1L+ScZ5EV+abxyJI54GjowW+nMbll2937k8M8URc98f3Dew8/swrBEzeMrpzxOfpJhn
-	 w2fbE+7ks4iLIqZSMxsSam7r6YXjrmzK17Q3VVJwvs1DVW2Bbm/evuvPz8S8++SjCxg==
+	t=1797435463;
+	b=bPyv44HgmDaD1DMTtKb7VXJX6DdigMcn8L3/wrXbho4rIPzgWmR8XwJk/NIH1cxlmYmk
+	 wTrDqJTT45pA+qH9jA57asu3YxSXcHMbDXXvLvNrEXpFj1ByW7cnB0ed/90s5juNMNsGM
+	 3hq9e8zR0Hw+775L2MMqwrS7fikfXxXzniGHyijVhYT/WVGgf1fc+/wrbiSQ98qankPCl
+	 dmLVSZ9wj2yZvstCVdRCGP1Sh8VzGr/vZU4nXfDKKbiYqxS2W4Lji9H+4IOS63TNuGBPq
+	 dIM1wrGKJH8C+71PhMwl4omF2skSUFK3kPalhiu0r4CnmRvnkTFQa9OF3yyQG5naYfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=15PcDqF5L4Qrf0CeGW8612xOLeMIJKF1exHwgY5f+do=;
-	b=sfdbo1TPdkdVr2RmAji64bxjzlA2/foPmmYMkVg/q+PqNASQZNdIo/R0CcubYWtbiPq5
-	 /YXXIBey9hIX3EqEkbhaX5eadMGHg24e69iWJfcE8JQx9Wd0puwvpBHLAZbRA5hn6Rug9
-	 e0MhS9yGUieXuE6HkBW9yNjoBSLuVkRDK/HrjSUv7OFpCkZyRpyHBxzO5bHYer5A41OpV
-	 Fri1DFPwZVLW4npfKMrbWAwTiveSUpD33/3N1c3hDIzmwdEz4nZJcLamSSpJuXHdQjx7Z
-	 a85kVKpWSFf498BeEvE6ey18dzb5nncMRSdMO5BmA8UFGX6G11MD0KFBVJhebf9sp5Q==
+	bh=wTdNvlZOO6io2tmQXj5Yh5yfv8gGqhLGGppQAbGVv/E=;
+	b=BiIcHezHgqCRCLSR/89HIC0yqiR7qeFFoK0Y1Ps2OD9dVadJxPFO2IAgFOGI2VeJvsGx
+	 rUp6ZV3HtKRceHrthB+xl4BwmaSSmajRNSKOWDrsHZqkU9UoL96Zv+/QVmPYZHWk/NxNO
+	 9fbRGI0nix+/KbiqsT5guabOZfzA4EtS1IZakGjb9PnsgezJ9tLndDuH4TjA76d4+xsrv
+	 j5ULkDqE8QfUEneUD6LnuG2vuw4b/9VZyzLRLMgqPiYJKiLO2EzXz2B2eqP9GshURln5L
+	 pBkK/hfUoFyqswYYBHlIGGVZUIqxKkm4HZ7pzh+XF5VUh5CpzQocD3JjiVKhb6rVj8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBFou5zh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bJP/5l/E";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD67606A31D;
-	Wed, 16 Dec 2026 15:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E92606A31D;
+	Wed, 16 Dec 2026 15:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uBFou5zh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96DFA1F01562;
-	Wed, 16 Dec 2026 15:37:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bJP/5l/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F6A1F00936;
+	Wed, 16 Dec 2026 15:37:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435460;
-	bh=15PcDqF5L4Qrf0CeGW8612xOLeMIJKF1exHwgY5f+do=;
+	s=korg; t=1797435462;
+	bh=wTdNvlZOO6io2tmQXj5Yh5yfv8gGqhLGGppQAbGVv/E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uBFou5zh1a0PIt0BbUG0a2DantJdwCJmHkznd72Y4CHu7QbnBnO7Q0LteXlELNKNP
-	 XSWk7qVtzzqkTU7Dlo8Ok1BAe6kIznx6rE0IqHoHlYCEEJv/KQp6aR0+aXHX7yuup1
-	 GWlZfzLtuLnhO3N1TjsarW3nSVOW3KjAw0DhkU+o=
+	b=bJP/5l/EOor6QQBQkplSbwQTMn8/E7WMXO1D903Wlz1z0S4C6LxDUWTtIV77levOU
+	 KSPSBMdjNxOCT4PEPsWOmKBAnLqmu/DIT7Cbphb5sFQpFX8a2hJ3fycmt7yObhbtph
+	 4gf9K3uaJwkbI5/9URzr94IZ/6I9+oYEauRCEP+k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
 	stable <stable@kernel.org>
-Subject: [PATCH 7.3 0709/1124] usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
-Date: Wed, 16 Dec 2026 15:47:30 +0100
-Message-ID: <20261216145400.526633816@linuxfoundation.org>
+Subject: [PATCH 7.3 0710/1124] usb: misc: onboard-hub: add support for Microchip USB2422
+Date: Wed, 16 Dec 2026 15:47:31 +0100
+Message-ID: <20261216145400.551343252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,53 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
+From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-commit 37e473bce2c908ad276cd1d3ce0e2aba42db2f3a upstream.
+commit 56e2cfb32881fb63f647420b90d716cb388bcaa1 upstream.
 
-The Razer BlackShark V3 and V3 Pro wireless dongles fingerprint the
-USB host by its configuration-descriptor read pattern during
-enumeration. Unless they see a single full-length (wLength=255)
-request like Windows sends, they refuse to bring up the wireless
-telemetry relay and battery, charging and EQ state all read back as
-zero.
+Add support for the Microchip USB2422 USB2.0 Hub. It is similar to
+the USB2412. It provides two downstream ports. It is supplied by
+a single 3v3 power source, and provides a reset pin. So add the
+generic compatible, defined as "usbVID,PID", and reuse existing
+usb424_data.
+This hub can be found on stm32mp257f-dk board.
 
-USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE already implements exactly this
-behaviour, so just register it for the four BlackShark V3 PIDs:
-
-  0x0576  V3 Pro (wired USB-C)
-  0x0577  V3 Pro (2.4GHz dongle)
-  0x0579  V3     (wired USB-C)
-  0x057a  V3     (2.4GHz dongle)
-
-Both the dongle and the wired transport enumerate the same firmware
-and need the quirk. Verified on 0x057a and 0x0577: with the quirk the
-vendor channel answers and battery/charging/EQ read correctly;
-without it every vendor GET returns zero.
-
-Tested-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
-Signed-off-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261128061910.742824-1-memobayoglu2007@gmail.com
+Link: https://patch.msgid.link/20260821-usb-onboard-hub-2422-v1-v1-1-d1cee9685524@foss.st.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/misc/onboard_usb_dev.c |    1 +
+ drivers/usb/misc/onboard_usb_dev.h |    1 +
+ 2 files changed, 2 insertions(+)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -508,6 +508,11 @@ static const struct usb_device_id usb_qu
- 	/* Razer - Razer Blade Keyboard */
- 	{ USB_DEVICE(0x1532, 0x0116), .driver_info =
- 			USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL },
-+	/* Razer - Razer BlackShark V3 / V3 Pro (wired and dongle) */
-+	{ USB_DEVICE(0x1532, 0x0576), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0577), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0579), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x057a), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
- 	/* Razer - Razer Kiyo Pro Webcam */
- 	{ USB_DEVICE(0x1532, 0x0e05), .driver_info = USB_QUIRK_NO_LPM },
- 
+--- a/drivers/usb/misc/onboard_usb_dev.c
++++ b/drivers/usb/misc/onboard_usb_dev.c
+@@ -667,6 +667,7 @@ static const struct usb_device_id onboar
+ 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0620) }, /* Genesys Logic GL3523 USB 3.1 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_GENESYS, 0x0625) }, /* Genesys Logic GL3590 USB 3.2 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2412) }, /* USB2412 USB 2.0 HUB */
++	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2422) }, /* USB2422 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2514) }, /* USB2514B USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2517) }, /* USB2517 USB 2.0 HUB */
+ 	{ USB_DEVICE(VENDOR_ID_MICROCHIP, 0x2744) }, /* USB5744 USB 2.0 HUB */
+--- a/drivers/usb/misc/onboard_usb_dev.h
++++ b/drivers/usb/misc/onboard_usb_dev.h
+@@ -137,6 +137,7 @@ static const struct onboard_dev_pdata xm
+ static const struct of_device_id onboard_dev_match[] = {
+ 	{ .compatible = "usb-a-connector", .data = &usb_a_conn_data, },
+ 	{ .compatible = "usb424,2412", .data = &microchip_usb424_data, },
++	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
+ 	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
+ 	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
+ 	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
 
 
