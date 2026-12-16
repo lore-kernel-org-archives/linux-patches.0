@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438588;
-	b=F+b7B3yQmn84DNWTVBZ9tReXO1317LsYvFQKlRkhu+n6JHza2xNsGwpSfJGhdqElm+Fq
-	 xzYNmt+dPZCrwAysIBL5KdXzEaga0s5o8CBAqg8CyeRgU4caH+cpm7OqD61Zt41yB6h6R
-	 zZYiudUbQYLHjUQ+aX91ZmzSkJcJxeq0JAmEB7eMHpF0Sm6NB/VsJD8PsAuHG+QsfGhES
-	 6IPrrUhppNiUNzrPdwbHxMUJWC9nogbpqkPoSGuRfykMtae3uM67Ua+UD0uFsZzmPJHTW
-	 UwM/uq5UeS6GMiUJS4GEjCDzIw8S75LGi4AyE5zHizWp0DpJ8z1aED51jJsKW8/posg==
+	t=1797438591;
+	b=nEc1bcBRGYxp+PkL5mWjWVnLp90zx/jKwodZIUB3yXY/x7N/By3nL3aLZHLvRqFF5FUA
+	 /LjJTl9gz23xIt5WPfXfGGfPuvKyESdPpJ9FGhjtxSoc+dTDOjHDDQw40j+5vZzrpMzE2
+	 XTDfr6vPq/ivJv9vlGPWCbuHtHTvn7EvoeAeXqCgYOmYRelhjXeyRinX9CMHmpnAsxhd6
+	 8FWqEynj6rVlIgGSzxhkHhIn/bmlyL9hQ+BcJQl/Y8T7I06yaDXjROeP6n/uPqu64GcCV
+	 hYhrWDIByCJ9Ecfn23CR6GLXXuEg0l7rUwbDYiq/d01Y2Ifyo9m8O0BgNlKaZXCTppA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0N9RCgbGM5KXl3ddilOOkiEeIKpgGzDo7F2fJDNLtYQ=;
-	b=lCErUGJ6vmG6ZwPwNyUGj7HaTrushp+3J5UwvO5eLAYLg+aD/LWGXe4Kmp80m8pOiL4v
-	 q8qznKqDCbSt2ObACkbFnl8JG0tC6jclJueYoEoWaVVm+VvMbke5aag8CvN4Ih4gz4n8E
-	 r9B4fdhzq6rdIGpNavgS3D2gwXeeZOQbA7KRBoGS0pki4FrxBhlGTgFRg1BcPkcg/QDqJ
-	 JvJKVXXmEL5Nl8mwvnZfA8DZK16W0i4Wliff1JaUrtdA4ejhnw7y7U0VrcoeAie6VzKVk
-	 rZtxx32NzfX0cBLujFxO7DDU7XEME84V5BtxTbevbyeSBf+2T3/pwYEZWu7sV+DZx1g==
+	bh=u++fY5BP/Is2mpNBdGKGC2TygfcgXd8RKOvXB14rD0c=;
+	b=T6TW2/rgu+wYE7J7Z30KCB62yZ4l/+oPxftquDe+TYCIIS8lkWCEFbzDV40QH5N5UElv
+	 gqT+LYZfMNwQdf9mO91yfwb0vn4QUnQuqdsp6e7X9dN5R8l3cwvfcrGd5cJZabwQPtO+Y
+	 SfbMQgSAFExiDYMASos9BBVsKdIB96pvHuTU2DgeHTJO2or3nbD3xuZnPZzEtFcC6mY9b
+	 gfwm6N5Z9Bviy6Z676t/Ax8ZQ7t8L6DlHCVSBmImyQiv0Sibz1T/878G2Aq2ubc3MFoZY
+	 tAYbC9ANITli9yJaAiGCGeTYSufVPFbWqGDD8gzb2KHNhE8EM3ZVTZl6U35tCPE+FwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZDhpT1Q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X00CXRi7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5437A606A33B;
-	Wed, 16 Dec 2026 16:29:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1E7606A333;
+	Wed, 16 Dec 2026 16:29:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZDhpT1Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981C21F01569;
-	Wed, 16 Dec 2026 16:29:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X00CXRi7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744C31F01566;
+	Wed, 16 Dec 2026 16:29:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438588;
-	bh=0N9RCgbGM5KXl3ddilOOkiEeIKpgGzDo7F2fJDNLtYQ=;
+	s=korg; t=1797438591;
+	bh=u++fY5BP/Is2mpNBdGKGC2TygfcgXd8RKOvXB14rD0c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vZDhpT1QQubS+5k5/5geQu5GG9YObs1vV4Sv/zY0accwwP70WmDMPkAdjLWNJXU6l
-	 yEG6TInrXTAEoCdZ8BevbF4qmMtCMRFJjR1XzUZn1VeuY355/f3G0ALj8Uj6Fl4FSc
-	 KAdDoN0DCWa5LgbcX7BzIOulJz84AQOISwNL67nk=
+	b=X00CXRi7AOIt8y00GdEyVH+iBiv3x6jTpPjV0h4p2+ucJZutasPsnMRjssBacZBfo
+	 3CEUsh7UcocsZ24XIZqC5hwzfesMSxPUKMGz6NTNLqStdw1dycz1SS4vdYNy6c/Pap
+	 JEuCJ884ZV5Gh6F2SuKjwQu0zSO7kK8TySklUxoA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.18 348/986] ext4: do not report inline conversion allocation failures as fs errors
-Date: Wed, 16 Dec 2026 15:43:27 +0100
-Message-ID: <20261216145337.621445117@linuxfoundation.org>
+	Artem Utkin <thesame.personal@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 6.18 390/986] ARM: dts: samsung: exynos4412-p4note: allow powering off the wifi card
+Date: Wed, 16 Dec 2026 15:44:09 +0100
+Message-ID: <20261216145338.539117093@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,50 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Artem Utkin <thesame.personal@gmail.com>
 
-commit bbae5e26222e901ca412927ef8b4662e6586171a upstream.
+commit 41fb0e8f340f5b883b67786549a48ff60bcecca0 upstream.
 
-When truncate grows an inline-data file beyond its inline capacity,
-ext4_setattr() first calls ext4_convert_inline_data(). If the conversion
-fails, it jumps to err_out and passes the error to ext4_std_error().
+sdhci_3 serving BCM4334 was missing cap-power-off-card.
+On my N8000 this resulted in the following messages after sleeping:
+[305.759883] PM: suspend entry (deep)
+[306.514698] brcmfmac: brcmf_ops_sdio_suspend: Failed to set pm_flags 1
+[306.671504] brcmfmac: brcmf_sdio_htclk: HT Avail request error: -110
+[307.127267] PM: suspend exit
 
-Allocating the first block can fail with -ENOSPC or -EDQUOT on a healthy
-filesystem. Reporting these as filesystem errors records an error in the
-superblock and, with errors=remount-ro, aborts the journal and rejects
-subsequent writes with -EROFS.
+The regression was triggered by commit 8c3170628a9c ("wifi: brcmfmac:
+keep power during suspend if board requires it").
+Midas already has a fix in commit 2ff147fdfa99 ("ARM: dts: samsung:
+exynos4412-midas: turn off SDIO WLAN chip during system suspend").
+exynos4412-p4note.dtsi does not include exynos4412-midas.dtsi,
+so p4note did not automatically inherit the Midas fix.
 
-For example, create a filesystem with inline_data,quota and mount it with
-usrquota,errors=remount-ro. Create a small inline file owned by a user with
-a 1 MiB block quota, then let that user fill the quota in a second file.
-Growing the inline file with ftruncate() returns EDQUOT, after which even
-root can no longer create a file.
-
-Return conversion errors directly, as other callers of
-ext4_convert_inline_data() do. The conversion helper handles its own
-cleanup, and lower layers report metadata and journal errors.
-
-Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
+Fixes: 8c3170628a9c ("wifi: brcmfmac: keep power during suspend if board requires it")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261030025730.3965245-1-hengyul@cs.unc.edu
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Signed-off-by: Artem Utkin <thesame.personal@gmail.com>
+Link: https://patch.msgid.link/20261026-exynos4412-p4note-brcmfmac-v2-1-14b372972163@gmail.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -6001,7 +6001,7 @@ int ext4_setattr(struct mnt_idmap *idmap
- 		    attr->ia_size > EXT4_I(inode)->i_inline_size) {
- 			error = ext4_convert_inline_data(inode);
- 			if (error)
--				goto err_out;
-+				return error;
- 		}
+--- a/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos4412-p4note.dtsi
+@@ -1232,6 +1232,7 @@
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 	non-removable;
++	cap-power-off-card;
+ 	bus-width = <4>;
+ 	mmc-pwrseq = <&wlan_pwrseq>;
  
- 		if (shrink) {
 
 
