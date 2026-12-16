@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445652;
-	b=DaivGsj4x+Ko6OHvjdg+0yGnuWjg7DqI3hXOUCMVsMOymYip+L2KhnFKUlIOB9bsC7AI
-	 cS9GQy+9xDGmRBGUoLCVRSJs2TRq+TlVZjOjy19cJBv5oMT9TjFYiiGocZRc3yHCrElZp
-	 /69GYTgiz+pITKwgth2sgqn+nDYWsWuEGmvZrqPAqVytpgLpD0RSsvNIbufvjoNS0OJSx
-	 mCkMys/MpH9iX2oI/ZHQy345rlBlM9eKY4kVxFq3OWF0GMQZmHYNHcmk4MVNrzH17gEBa
-	 D7VWB4D6suF2fpUZA/focOspuLV5RCEJdunYwxPoTfp4iGl0+xPetIXDFa6ZZI+WwmA==
+	t=1797445654;
+	b=Tve/VXkGNZEVYh6vSNyBtCaBpF2/LWqKCZcMs15t7kRr0CjL2lH7+fwfZOIid+fwU6PH
+	 KdrFHAiZPWJISxCj4a/xQ0VjqxtoS5nC8nmA01M1C95zfLliM7VpAfnI/nRsVvz4O9mtD
+	 p3lKaNc6znxdDdWMCH5XSuDh9PHy87EJi6x8um4u7gM5BnhtuTLXL/T4nM1nRdHE33Ym+
+	 TaNZdgblr94trRmoAaYvdKbuHMHH77SFXAMGRLjpqvv73V4DOwJtLgAQEFZEwjxkphlg9
+	 qspi7USSVo6dbHhp+oN8VwHAUcMOEX5rXfnl3EkTCyw/OVYjNKTMDcHt5i/5T5iFs4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445654;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PBDOPIco7GlHJi/JkC8WZNMGINo6dRGWZ8RRAfXfY2Q=;
-	b=O8BTCT4tcsF/voTJ3g/31ZQnEmdpMApHXs+N3r2AlyPaZSJhgs6dCRWmslSuPIxkc2q0
-	 hVfC6dU7JIJLMNrSf7SSeJuwjw5Ixau4Fy/LmOAtWHFX5tkF1BEBA+dvKOmui/Qx50HEe
-	 TpJm7YyOWslgAky8sbZ3JboXa4lQwLgHxM8B1HjIyknhLg0yNau9eIRQbf8JKpp3kFGMW
-	 w0Nr3PmcnfhsiygPAGEAr9oURwD7pvnUNxakQBJVL4B/l5vrdjD3V3LIM9twlFHlrslgB
-	 GptE8JW9JYM2iKvMjpxF7SR4BoyirvLM1j/67CUyFCrWAo9zjWlYOVZTSyB9lORrFjw==
+	bh=ojwfVzDcxaR8PpZTMULA6fCZejk0Qy03Hrsoh7SBg6c=;
+	b=eLu3oSJytrkR22xu0ZHWL4LXgzBQV7YmCfiXN07wp9BlxSzdIGk5lL24ezMpY8ItdPmY
+	 BVU3OTTtl78QmkKWJcxx3SmEoy3fWuUGwnC8imrLVyPCPraGDrXYEDHhwUnZJ2UDVuf/N
+	 6NsOp4jU1S+FqcsxLJpcW9pE+R12DNylQ+AbTYg5OaxhumXPP2y0PJAa0rYciPQ5tFw/z
+	 dnO/a7cWas52se6OlC6JIE+eM1p8kVj/qLBpWcuAWmqy86TVv8bOwmOZgPdLe+2Mbuf4E
+	 PMg/HnwuqH4t5H4pWUqOJeIM1dQyN5lfypMDFXn3uCt9QejNeMqKTJC6PaH4N5XlQfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JWsadlhL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvY5e0VU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BC5606A31D;
-	Wed, 16 Dec 2026 18:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AF8606A320;
+	Wed, 16 Dec 2026 18:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JWsadlhL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2031F01562;
-	Wed, 16 Dec 2026 18:27:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvY5e0VU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF11F00936;
+	Wed, 16 Dec 2026 18:27:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445651;
-	bh=PBDOPIco7GlHJi/JkC8WZNMGINo6dRGWZ8RRAfXfY2Q=;
+	s=korg; t=1797445654;
+	bh=ojwfVzDcxaR8PpZTMULA6fCZejk0Qy03Hrsoh7SBg6c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JWsadlhLIlXCG0jT0qZLVNEkTsDVm7P05fuDS+LUXBNp49Ko2GtS0Gu5Ynpo25WVL
-	 YDfHqsg7XsKXVPsoxMiV3u8D2T/U/WithwEEWjk8O2yh9S+WxrSRj6eSfaJuFtLYGt
-	 1sDIjP+tDgwGC1UmfMpQ8YCoH6dqYc4e7q5EpjP0=
+	b=DvY5e0VUujeGn7We4YHIAncmFk/dHUh/Rs0+sXyzdTg8oxnLcSOf/3jATkZ1N20ME
+	 4iaLnLSndNX+pGFZU0gTXjof3swAzDvlq0sHVXQPWepzZe0uKkV2yAzZC6NZlDZGoO
+	 TO52d3o7j8N4/5H0EPcixzsPchg2M3xSOWzNufyI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ho Jie Feng <hjf3108@gmail.com>,
+	Zhu Ling <zhuling2709@phytium.com.cn>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 497/540] memstick: ms_block: dont erase the old block of an unmapped LBA
-Date: Wed, 16 Dec 2026 15:52:34 +0100
-Message-ID: <20261216145259.944920324@linuxfoundation.org>
+Subject: [PATCH 6.1 498/540] mmc: core: Mark the end of a truncated scatterlist
+Date: Wed, 16 Dec 2026 15:52:35 +0100
+Message-ID: <20261216145259.971813854@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,45 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ho Jie Feng <hjf3108@gmail.com>
+From: Zhu Ling <zhuling2709@phytium.com.cn>
 
-commit a4b78fd9dd7aea9fe5a4e471de883b81563fc3f8 upstream.
+commit c4951075e3e0e94ec928f8bd71587840c8c5f806 upstream.
 
-msb_update_block() checks for MS_BLOCK_INVALID before it sets the update
-flag on the old block, but then erases the old block unconditionally. For
-an LBA without a block, this tries to erase block 65535.
+mmc_blk_data_prep() maps the remaining block request before trimming the
+scatterlist to the size of the current transfer, for example during
+single-block error recovery.
 
-msb_erase_block() then calls msb_mark_block_unused() and sets the bit in
-erased_blocks_bitmap with pba 65535, so used_blocks_bitmap,
-free_block_count[] and erased_blocks_bitmap are accessed out of bounds.
+When the transfer needs fewer SG entries, the trimming updates sg_len and
+the length of the final retained entry but leaves SG_END on the original
+last entry. A host calling sg_last(data->sg, data->sg_len) on this list
+will hit its end-marker assertion.
 
-UBSAN reported free_block_count[127] on the int[16] array.
+This assertion was reported during read recovery with a Phytium host
+driver in a vendor Linux 6.6 kernel. The same trimming logic is present in
+mainline.
 
-Only erase the old block if there is one.
+Mark the final retained entry as the end of the scatterlist. Subsequent
+blk_rq_map_sg() calls can still extend the list: blk_next_sg() clears
+premature end markers before advancing to the next entry.
 
-Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
+Fixes: 6a79e391df29 ("mmc_block: ensure all sectors that do not have errors are read")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/ms_block.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/mmc/core/block.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/memstick/core/ms_block.c
-+++ b/drivers/memstick/core/ms_block.c
-@@ -1149,8 +1149,10 @@ static int msb_update_block(struct msb_d
- 		if (error)
- 			goto out;
- 
--		dbg_verbose("block update: erasing the old block");
--		msb_erase_block(msb, pba);
-+		if (pba != MS_BLOCK_INVALID) {
-+			dbg_verbose("block update: erasing the old block");
-+			msb_erase_block(msb, pba);
-+		}
- 		msb->lba_to_pba_table[lba] = new_pba;
- 		return 0;
- 	}
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -1506,6 +1506,7 @@ static void mmc_blk_data_prep(struct mmc
+ 			data_size -= sg->length;
+ 			if (data_size <= 0) {
+ 				sg->length += data_size;
++				sg_mark_end(sg);
+ 				i++;
+ 				break;
+ 			}
 
 
