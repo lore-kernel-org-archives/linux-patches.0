@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439253;
-	b=aAwhFvHaBOvhhbLmHmzeOYRTKXqzreM1Ee032PvUXVKUtoT0rESzFFmc93G80Q+8vVcj
-	 xWAoYz8VZr0xA4sPXMOphx9sdZvbJq6UaG4+EfGu0eZh/ofFVLLS3H+TMwjsdr2K1nmaz
-	 TeWB/CCmgbXnP6vm1XpJ4NEtVhpTbaT7Wq2xFx2cf/vVntKtleEoPOAHNl5MXnKQcX1xm
-	 LfLjOkbTtbFgdJyvIk3oP5OYL/+0hvHvzHAQNxIkODD6kCKBKrdefDMwRvlsp+dVSfgh4
-	 Fklir2A0pAOK1hDomoDb38URpmvPSmSDC6TArmNT/iwxVGyT+cu+v/wVEV/Jr/rt+eA==
+	t=1797439256;
+	b=I9kvuUVFwXxXmmBDRcX58NRKvMfyCyDEDucMBcdSVjd+eEcNW7AUa/cdEf+qzJ4KRPSs
+	 RHsWs2eFJkZu/hi7l2NbiAVAvAY0OzPHR9R5HsMK2T0Stc9wu8ReJ8pM3+b+NJ4nWyZVt
+	 wROx6I0U2SMBmP9PtlGD0bBHKpUEi3KVCUPgO7IE8jb5BWapCEOmi3+iGX/YU5TzxAAsU
+	 PjLRDljKTXyjbRXwE+PuNIWUdLye0X7NZXYp9g+fEMpsGR+EsK3k1yiS00kS5R3u320vq
+	 Q5YIbDtM7HUwVhae31pKnC7fPIoMOGivr/cyjGdTW8vK23nxM9zPDc/Qf1eXR1dz/cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439256;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nPb+PvFCPH3Z1Mk+aZHiiySqOWDx5cD2zwzuCGydn8w=;
-	b=WBaeh4MSILgjv1BLdPzZMdVz5HgRGEyDB/C1armZpI7l+WVrZ5LGQehG+HBI7AulCZkY
-	 UacZB4ZZEuRV9MPqnRc9aqQKCzLGa6qYNustOTFZ4+pRJREerOYqUm4FJv0RYqZiSKAJz
-	 g1jEJpMuKiIwAZJub1xsNOBJCp8H1MtNRnFJl0AWSaqpIJiBfXlgp6ZWPDtVAu8KXCgO+
-	 wq3ppYsV1+cWdestvjVMetxP6xnfKA9eLM96ePNIL5jadXxw2lM6Fy9Zkq4UHzkhZpaMB
-	 uqOxI1f62z2MgpYIZrsKvncXeNi6mIl4mfHcqOzPB21fNBWKeI0q6bUJn69K3J/Utcw==
+	bh=LGDYSHPyEmzjc8FLd8H77UVOmTMeXr9VyLFWbAttGyE=;
+	b=JhNXFLnl+5NDb3R9ClH9gqVHSSRNNvNJeAbqzrj5I4dc8U+k5lNTORVXY/s/CZGZo85P
+	 49O4nPFGh/J2V3NhhqZPVbH14gUQmJndVL17pTTBruRnL8Bz5Coh3gIs0DA56avWpWvsE
+	 FYlyRePVzT7inOl0zI1ZYdJPk6WeIQSuZsY4YG8oLNGRxQs0y3e780bKcKkCcfes5lxlb
+	 BJvA+bAR7Wk0bRX/5wzRKw11iGUUqxT3ujKmf2/aBgBLD1jf8UfKLmLrgnYLoUyk6cmA4
+	 g9IopTOwQBY08Q2sHJQwsqUyslBggYjet5veGDrfRrBx4JPxRSd9lWzoSyBF8uSmKlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqpor+L9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHLLsgix;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5A6606A31D;
-	Wed, 16 Dec 2026 16:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A0D8606A321;
+	Wed, 16 Dec 2026 16:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqpor+L9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4891F00936;
-	Wed, 16 Dec 2026 16:40:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHLLsgix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674281F00936;
+	Wed, 16 Dec 2026 16:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439253;
-	bh=nPb+PvFCPH3Z1Mk+aZHiiySqOWDx5cD2zwzuCGydn8w=;
+	s=korg; t=1797439256;
+	bh=LGDYSHPyEmzjc8FLd8H77UVOmTMeXr9VyLFWbAttGyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fqpor+L9bsXej3tf/OTF2TbRCehg3/oKQPmxmUl/jBx7GShNaPKi+7tPJjZ3L7GrL
-	 8Z6ilXs0atKufNd0wJXElM+6j0aE00E3I6/YFL/rMGU1LWVTKJI7Qg9OSEoYgzwYvt
-	 LUfJ6jt4tCF8RovtoqPobpI6OMkMexf1VtkU+YYg=
+	b=DHLLsgix3FIsVagdWojXgQ62jgcHTOrM86lgQhBNqAvuWkhBULFp1mG0kn76z9rXU
+	 sJ4zd9GBLuqGqBo5lSllq5m8JJccTSSoOJnpYpyo+UVH7eGo7vHK+vPCCMeWL0spOp
+	 Ay3PUGQPLNfG20OmofBF3pP6UbayTx96/Xh1hH9c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Ivy Lopez <skunkolee@gmail.com>,
-	stable@kernel.org
-Subject: [PATCH 6.18 630/986] usb: gadget: pch_udc: Disable VBUS work before removing the gadget
-Date: Wed, 16 Dec 2026 15:48:09 +0100
-Message-ID: <20261216145344.002539054@linuxfoundation.org>
+	stable@kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>
+Subject: [PATCH 6.18 631/986] usb: gadget: r8a66597: fix NULL dereference for unmapped endpoints
+Date: Wed, 16 Dec 2026 15:48:10 +0100
+Message-ID: <20261216145344.028012265@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,75 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Fang Xieyan <fangxy@xiaopeng.com>
 
-commit b5ffda46ae0d8713963dffdb1caac82275edc3d8 upstream.
+commit c303c716cac30f9358ac68f754483914778e80de upstream.
 
-The GPIO IRQ can queue irq_work_fall and irq_work_rise, and the PCI IRQ
-can also queue irq_work_fall. Neither work is drained during removal, so
-its callback can access the gadget driver or controller state after
-teardown has started, or the device structure after it has been freed.
+The epaddr2ep[] table is initialized with EP0 at probe time and
+populated for other endpoints when the gadget driver successfully
+enables them.  Entries for endpoint numbers that have never been
+enabled remain NULL.  The table is indexed by endpoint number and the
+lookup mask is USB_ENDPOINT_NUMBER_MASK, so the access itself stays in
+bounds; what is missing is the check for the NULL entry.
 
-Disable and drain both works before unregistering the gadget. Disabling
-also prevents the IRQ handlers from requeuing them while their IRQs are
-still registered. Initialize both works unconditionally before requesting
-the GPIO IRQ so removal can disable them even without a GPIO IRQ.
+get_status(), clear_feature() and set_feature() index this table using
+the host-controlled wIndex and immediately dereference the result
+without checking it.  A malicious host can send a standard
+endpoint-recipient GET_STATUS, CLEAR_FEATURE or SET_FEATURE request for
+an unmapped endpoint number, triggering a NULL pointer dereference and
+crashing the kernel.
 
-This issue was identified during our ongoing static-analysis research
-while reviewing kernel code.
+Check the looked-up endpoint before using it.  If the entry is NULL,
+stall the control pipe (pipe_stall(r8a66597, 0)) and abort the request,
+matching the existing handling of unsupported recipients.
 
-Fixes: dd63180b758d ("usb: gadget: pch_udc: Detecting VBUS through GPIO")
-Fixes: 637b78eb31e0 ("usb: gadget: pch_udc: Detecting VBUS through GPIO with interrupt")
-Cc: stable@kernel.org # 6.10+
-Assisted-by: LLM
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reviewed-by: Ivy Lopez <skunkolee@gmail.com>
-Link: https://patch.msgid.link/CAGEsz8GQR2vJ8ddedaLg=Yq_RoeTxgoXTQ4-QS8mJpDXNn36qA@mail.gmail.com
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
+Cc: stable@kernel.org
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Link: https://patch.msgid.link/20261111030206.64608-1-fangxy@xiaopeng.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/pch_udc.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/usb/gadget/udc/r8a66597-udc.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
---- a/drivers/usb/gadget/udc/pch_udc.c
-+++ b/drivers/usb/gadget/udc/pch_udc.c
-@@ -1373,6 +1373,8 @@ static int pch_vbus_gpio_init(struct pch
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1174,6 +1174,10 @@ __acquires(r8a66597->lock)
+ 		break;
+ 	case USB_RECIP_ENDPOINT:
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			return;		/* exit */
++		}
+ 		pid = control_reg_get_pid(r8a66597, ep->pipenum);
+ 		if (pid == PID_STALL)
+ 			status = 1 << USB_ENDPOINT_HALT;
+@@ -1210,6 +1214,10 @@ static void clear_feature(struct r8a6659
+ 		u16 w_index = le16_to_cpu(ctrl->wIndex);
  
- 	dev->vbus_gpio.port = NULL;
- 	dev->vbus_gpio.intr = 0;
-+	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
-+	INIT_WORK(&dev->vbus_gpio.irq_work_rise, pch_vbus_gpio_work_rise);
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			break;
++		}
+ 		if (!ep->wedge) {
+ 			pipe_stop(r8a66597, ep->pipenum);
+ 			control_reg_sqclr(r8a66597, ep->pipenum);
+@@ -1270,6 +1278,10 @@ static void set_feature(struct r8a66597
+ 		u16 w_index = le16_to_cpu(ctrl->wIndex);
  
- 	/* Retrieve the GPIO line from the USB gadget device */
- 	gpiod = devm_gpiod_get_optional(d, NULL, GPIOD_IN);
-@@ -1381,7 +1383,6 @@ static int pch_vbus_gpio_init(struct pch
- 	gpiod_set_consumer_name(gpiod, "pch_vbus");
+ 		ep = r8a66597->epaddr2ep[w_index & USB_ENDPOINT_NUMBER_MASK];
++		if (!ep) {
++			pipe_stall(r8a66597, 0);
++			break;
++		}
+ 		pipe_stall(r8a66597, ep->pipenum);
  
- 	dev->vbus_gpio.port = gpiod;
--	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
- 
- 	irq_num = gpiod_to_irq(gpiod);
- 	if (irq_num > 0) {
-@@ -1390,8 +1391,6 @@ static int pch_vbus_gpio_init(struct pch
- 			"vbus_detect", dev);
- 		if (!err) {
- 			dev->vbus_gpio.intr = irq_num;
--			INIT_WORK(&dev->vbus_gpio.irq_work_rise,
--				pch_vbus_gpio_work_rise);
- 		} else {
- 			pr_err("%s: can't request irq %d, err: %d\n",
- 				__func__, irq_num, err);
-@@ -3012,6 +3011,9 @@ static void pch_udc_remove(struct pci_de
- {
- 	struct pch_udc_dev	*dev = pci_get_drvdata(pdev);
- 
-+	disable_work_sync(&dev->vbus_gpio.irq_work_fall);
-+	disable_work_sync(&dev->vbus_gpio.irq_work_rise);
-+
- 	usb_del_gadget_udc(&dev->gadget);
- 
- 	/* gadget driver must not be registered */
+ 		control_end(r8a66597, 1);
 
 
