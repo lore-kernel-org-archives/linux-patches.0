@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439048;
-	b=RrKeUo7CXIfbwGXlT8wn/cB0q1iDFm2bUU5R1g5FbnoP829+9C6RKjBTK+Wrc/V43AH8
-	 WGL6BvtZAs4t2Ojg3GSB0NPi9VMNUCuRU+dBqQPNZYtUG10QY7eD/d5IoagGuy6t3/ncp
-	 OPTptdQMJJ95Qjaaedquuf0s18OWWTgcIZSjAWrtzlGPQSjjROhZ2RjiYg/sjRwvNOzun
-	 tROPXHgN1RfPuJi2udsyX7/ZdEkKK1h8E6Eo+0Flyca+9C15/iaPRBL0vmbxafvqJL92x
-	 XqKfliiPfaqJPoG0vTAu0EQ0uBb8K5vtJt5W+hKzCpOmeUojNbp5tFaTLLbzqEjLkzA==
+	t=1797439051;
+	b=wxAb800UP6kqByE0Mlu1K1dOxgOw7880VW37bLq4dU4EK/4q0VKseSgheuVlf5f6l5My
+	 ocnN064kfN6mh4gqJn0CNCY45AwwKrq/ioxFnYJwIdKfNniTCmWGkKhqIXiKstQJhCnIu
+	 BEkNxKQbDhjkuRTSCcx2vTsOa8XOB3JwfkNqEYaWDog+jtB8hvIXRH/NLJESV3zMJzwbX
+	 +tu2P+w845qIgV5f2QN4AOdAU60FSjM02mFQAtKcy/Z4KcA3crCN7CsAG2Jpx7S1pJVsj
+	 kh1ROcv8Co4PMPNQvCCdT2aQvk92QME6ZnH9kjzbW3vvNnbVUTkQKJhAo8o6K5N7Drg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YTN8N8UaNahXyS8ulUMQJQ3JCT9ksrnhTjteN+CQO78=;
-	b=MW7PVBEbS47zgufC74fBEzn8djrEjhNDsC5WW8ezsdY+Xa4yMjJaj1yFM8UhP6KRqgZO
-	 lSXrV4jOl2O852rqQiF961w8KTtJ+YnIm+O5TS3rS8fgkv0s10yGthCaQBEWgl047m4Vl
-	 I6Ny5DBZLolE/0/wJg4Xi451oTZFyNI0rTYJP5fSifujBDkvqwQaZEiyGruzZRA4Gjxs6
-	 svmAcRiubw61W6ShrFq7QFrqpbJas+9g1M7wLV5/s9+Q6nZEzh4iRuKVAVRxNdfr/4l78
-	 vUh/7Vm8lPIHJbpTtAvAAuOd2tt2HwXIrqiYq0/Nak2IlRO0ClQeLn9qdF0Nyc1cDIw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nmlXthvCZbClMY8rsV8RrFL4UO5INB6IWvMEfAXDha0=;
+	b=RP4iLFTQWNh3fEHSZY7OG/0Qb/1bumy/cRfjH9h+Iz4l1E22aFkQadnB53H9YgwqvzWV
+	 9g0EZo67sLjUiw+YpxaZSTfv4bC+hwpyTN4dt+1ZAWtP7twkRqc9FDtQ/n/cEXM4WEVMA
+	 v2dhU4JjceNF5j1RstCt/o6Lw0oiOQegj5DGzF5n9ITmWb7dUwyKgE/LlZ4lZ4fmfWTZg
+	 xvYiMqUiOTaJMZbyLwn5QtS+ALxworpl1T8ETUbkSzXocBiqsouPbw+jS400K0WYLXa/S
+	 zkUFdhwlS3dDghcDPTI9Fa92bewcNPBKufGB4/3ihqbLcaa56uejZNEUuPN6nUS6Taw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQ4+8h+a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ngt9LHIR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F17606A31D;
-	Wed, 16 Dec 2026 16:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D09606A321;
+	Wed, 16 Dec 2026 16:37:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQ4+8h+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995541F01565;
-	Wed, 16 Dec 2026 16:37:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ngt9LHIR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E4C1F01562;
+	Wed, 16 Dec 2026 16:37:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439048;
-	bh=YTN8N8UaNahXyS8ulUMQJQ3JCT9ksrnhTjteN+CQO78=;
+	s=korg; t=1797439051;
+	bh=nmlXthvCZbClMY8rsV8RrFL4UO5INB6IWvMEfAXDha0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RQ4+8h+aLDSV4/0TdbXq2YiFMYWi2ujbLk6uXV1RFgmTlYf5SMRkulAjrmT6ypxcl
-	 tRimDK0SsMKay7YDt8zp1z0YuB+3g45Z/ZbkY3FVvJnZC8p5DqzVykckdzLwCPwuKf
-	 ztOo72LOlhqEm9TbUcADl6Ae3r9Q5IXWx5DKrUd0=
+	b=ngt9LHIRIdaOGCmfrXJq7PbS7cWeFJnXfdDfbzfp5fLZeWVBGgI4SlstfZT4DczKG
+	 YwdP2HjaOYGcFi8wWM/6WoOX1oJsYswh81yHK617pTIcuSrfEvzc9+C6SFiVoUeD+G
+	 Aj1/6lqG+L2nAJi9H4WowJPhPWQ6z3C24c1Hc7BI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 511/986] pinctrl: qcom: fix incorrect pull-up reporting
-Date: Wed, 16 Dec 2026 15:46:10 +0100
-Message-ID: <20261216145341.245079965@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18 553/986] drm/amdgpu: wait for queued user submissions at suspend
+Date: Wed, 16 Dec 2026 15:46:52 +0100
+Message-ID: <20261216145342.192798467@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -60,45 +62,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
 
-commit 590058e6f640a79ea0ad114cd4213a4e4df27d07 upstream.
+commit 1d54c8ddb6669ffc9136e87ce03129f90df3cf9f upstream.
 
-In msm_config_group_get(), querying the PIN_CONFIG_BIAS_PULL_UP parameter
-on non-I2C pins incorrectly reports a strong I2C pull-up bias when the
-hardware is configured as PULL_UP or PULL_DOWN. For non-i2c pins,
-g->i2c_pull_bit is 0 and the condition is always true because BIT(0) is
-1.
+amdgpu_device_suspend() doesn't wait on user jobs that are still queued in
+a scheduler entity. Those jobs can reach the rings after the fence wait,
+while the device is already being put to sleep. This can lead to a GPU hang
+or panic on S3 suspend.
 
-Check if the pull bit is non-zero before comparing it against arg and
-match exactly what's written in msm_config_group_set().
+Add amdgpu_vm_flush_entities(), which walks all open DRM
+files and waits for each VM to become idle before suspend continues.
 
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit cf687ae9c658a5f59ee883857e70136e93c5964b)
 Cc: stable@vger.kernel.org
-Fixes: 099f37a539e6 ("pinctrl: qcom: Add support for i2c specific pull feature")
-Closes: https://sashiko.dev/#/bug/linux-42fe82f8-2ab3-4bdf-9d87-6f46c976e49a
-Link: https://patch.msgid.link/20261113-qcom-pinctrl-msm-i2c-pull-up-v1-1-0eaf5c154441@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pinctrl/qcom/pinctrl-msm.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
---- a/drivers/pinctrl/qcom/pinctrl-msm.c
-+++ b/drivers/pinctrl/qcom/pinctrl-msm.c
-@@ -369,7 +369,7 @@ static int msm_config_group_get(struct p
- 	case PIN_CONFIG_BIAS_PULL_UP:
- 		if (pctrl->soc->pull_no_keeper)
- 			arg = arg == MSM_PULL_UP_NO_KEEPER;
--		else if (arg & BIT(g->i2c_pull_bit))
-+		else if (g->i2c_pull_bit && arg == ((BIT(g->i2c_pull_bit) >> bit) | MSM_PULL_UP))
- 			arg = MSM_I2C_STRONG_PULL_UP;
- 		else
- 			arg = arg == MSM_PULL_UP;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -5290,6 +5290,33 @@ void amdgpu_device_complete(struct drm_d
+ }
+ 
+ /**
++ * amdgpu_vm_flush_entities()  - wait for queued user submissions
++ * @adev: amdgpu device object
++ *
++ * Wait for the VMs of all open files to become idle, so that nothing can slip
++ * into the rings after the hardware fences were waited on at suspend time.
++ *
++ * Every user submission adds its scheduler fence to the root PD reservation
++ * object when it is submitted, so waiting for it covers jobs which are still
++ * queued in an entity as well as jobs on the hardware.
++ */
++static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
++{
++	struct drm_device *ddev = adev_to_drm(adev);
++	struct drm_file *file;
++
++	guard(mutex)(&ddev->filelist_mutex);
++	list_for_each_entry(file, &ddev->filelist, lhead) {
++		struct amdgpu_fpriv *fpriv = file->driver_priv;
++		struct amdgpu_vm *vm = &fpriv->vm;
++
++		dma_resv_wait_timeout(vm->root.bo->tbo.base.resv,
++				      DMA_RESV_USAGE_READ, false,
++				      MAX_SCHEDULE_TIMEOUT);
++	}
++}
++
++/**
+  * amdgpu_device_suspend - initiate device suspend
+  *
+  * @dev: drm dev pointer
+@@ -5307,6 +5334,8 @@ int amdgpu_device_suspend(struct drm_dev
+ 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+ 		return 0;
+ 
++	amdgpu_vm_flush_entities(adev);
++
+ 	adev->in_suspend = true;
+ 
+ 	if (amdgpu_sriov_vf(adev)) {
 
 
