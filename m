@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433629;
-	b=nD1ND1Qb1WpYJYJVTO1g/1GJXG9XD76BT3iSjUKJpdrZ8lDS7efT+RkPEryLM/HZg0xP
-	 t4ACARO9qE4UgNVLjTsmTyJKA3Wg0diTll/PIBCDvyZ8U7MNL7cATaVe4LOEnEUMKfUpG
-	 f+mQ+pQtx/Bzr9lLjigPRPk+dv56yMR3rd44I0xk5phRkhpapNJomVVBqFCtb4U6TkCP9
-	 juo29g53o+lrJHaxLRMey8wAJDdMsUtHDob4ZuBw420AdPkv25u+/+0qobdlD83Za3ba9
-	 Cq39hC6vprle8moWm53iwGcDhuDXrIJWFCKEMhMAAxrmJ+ggE0BI/8wBq+gSWQnzOnw==
+	t=1797433632;
+	b=OQzUX/qV9qukmRNu6tI7RTLJZDYqmxyNju7WIYgrxUZMzKzhCvd/NIzNqpE/HlnRYFCW
+	 IqjESBgqM1MaN6p18rAti/2nDN975m6sR+UWKxw4JIAtLX4/ah1+Cc7mZbfIEe3gVqWgw
+	 fk+ES/SUz6lPCgQ5asDZRI29VLEAVjj2TfEY95wP9iB3Kj7ztlt8onKaS5I6X1HtBhNxm
+	 U6xAAdux6sSxgIe4jc6GSnm9DV0FKBwd7VkW5+M55K4alVQQ/pnsv5ge82tLsti7oY/a0
+	 FaI6hozO7UmGRU7k8ZgYvelybtPqWmbzyfQ21gMcCaVfGbG+cHfTT2188GqzpvQkGbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433632;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VScS5rUt3KTyUD/JCj/oDpPaKm7Ur4l4bHU9vGDmRcc=;
-	b=g6Lng5Y5LSJ95KO49NeW1stZSKx40FuyTF43W6v0a7U9OWLdmT2o+kGph2BAB32fuHwB
-	 QQM+izM5ywZ0EryWx9CjS7al7FgRBuxVeX+jE4nBokAOG9zcTGyneD72cpM/ybSmWXYl0
-	 WdZ3QzqkRWCmcgpuEQJgmeXSrjCyEyFt9i7nVQvGDneStE8eave9Te4ym67ffNhKmBVBe
-	 Pd+D5I9GP6W9o/EVas3LdDG4PkPw0KhSpi5DkJ8C7xVPwXRHLcd5swdiRuceAkeWKPEEB
-	 4MMsVKwh/A79VpycyWQMalrm8HH3KEx2tmzMTsFZEBi7/ew+hPP4YGN2uQvKh/30yfA==
+	bh=9BwsJer4RPxFRtGpwXfgrEiIIUc0VoHxj1CH+ki4zvE=;
+	b=gJ47UsP/V39XhJxnbr93Hn4puFsLySif64mixXXfIDu7Ov1+ZN7K0HACyxsJnclfPrzo
+	 /+5efP9/+Ehi43D/CBRAAsREJ0Fo3PKWm2E58GjTYCDV28qOlNlzdT9/AZVY7iHLuVVjg
+	 jmNXcqquYZzet1PjKvhPaoPxaBBAM1gGKSalUnK76xl6qA/fZKQ68kzDGDmEPaHipug63
+	 Xr51JGhHGpkPM5yYkNWUQROHj9pzVaT/pFhXGcdJ68HFo9XOJJ9zYDVcCEWXR7/MGnLsS
+	 HKlXsxh2ZEchGT1Tt79CQkWhn5UARGEs0YFuq7sXZ3QFj5wpAn2mBeIHcn/sg/sz5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XOmWoup;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MvxYdS3z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE354606A31D;
-	Wed, 16 Dec 2026 15:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3B7606A31D;
+	Wed, 16 Dec 2026 15:07:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XOmWoup
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1168B1F00936;
-	Wed, 16 Dec 2026 15:07:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MvxYdS3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B631F00936;
+	Wed, 16 Dec 2026 15:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433629;
-	bh=VScS5rUt3KTyUD/JCj/oDpPaKm7Ur4l4bHU9vGDmRcc=;
+	s=korg; t=1797433632;
+	bh=9BwsJer4RPxFRtGpwXfgrEiIIUc0VoHxj1CH+ki4zvE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2XOmWoupkrMl0O/wClT9HQGpjTCM3JA7QUb5FEgx6X4Ve4ATGpCfZARR3Hfsy18jv
-	 waFUSzERIYB0jcTSQvWkQXFVjiPsxO+IosMfsNAkwBnPb2RKL7uZxvqyrz491o7qWJ
-	 9bd7Gs7VsQRBpXsNV7/PXT40Br66N5o+OBHsQ6eM=
+	b=MvxYdS3z3b8MHdsBCuW2TWm7VQNHwpUuEymdYkULboWZeKxMB1fxKrD3tReqH8aOP
+	 b+FkzcHu5v8JBpIW6Y+jH6AJwEohOmdHUnvipBN1cE5scky6klUtcaOxHlc9IeX8zw
+	 C/lKOLTMIOkFUn+qJfkv6P5PbxL4Bvf55Qs/sm5I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Sidong Yang <sidong.yang@furiosa.ai>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Heiko Stuebner <heiko@sntech.de>,
 	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Sasha Levin <sashal@kernel.org>,
-	Diederik de Haas <diederik@cknow-tech.com>
-Subject: [PATCH 7.3 0272/1124] accel/rocket: request the core clocks by name
-Date: Wed, 16 Dec 2026 15:40:13 +0100
-Message-ID: <20261216145349.274255945@linuxfoundation.org>
+	Igor Paunovic <royalnet026@gmail.com>,
+	Sidong Yang <sidong.yang@furiosa.ai>
+Subject: [PATCH 7.3 0273/1124] accel/rocket: take the completion register writes under job_lock
+Date: Wed, 16 Dec 2026 15:40:14 +0100
+Message-ID: <20261216145349.299271306@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,85 +71,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Igor Paunovic <royalnet026@gmail.com>
+From: Jiaxing Hu <gahing@gahingwoo.com>
 
-[ Upstream commit b2895c80151171fc792c2d467d2743d2660b2b29 ]
+[ Upstream commit 6995680ff5bb79c82edcdc46e9d762d7cb72ac64 ]
 
-rocket_core_init() never sets the .id of the clocks, so all four are
-requested with a NULL name and each one resolves to the first clock in the
-DT, aclk.
+The IRQ handler writes OPERATION_ENABLE and INTERRUPT_CLEAR before it
+takes job_lock, while rocket_job_hw_submit() sets OPERATION_ENABLE to 1
+under that lock.
 
-As a result aclk is taken and enabled four times, while hclk, pclk and the
-NPU compute clock are never enabled by the driver. It only works today
-because the power-domain driver enables those clocks for it.
+If the two run at the same time, the 0 written by the IRQ handler can
+overwrite the 1 written for a new task and stop a task that has just
+started.
 
-Give the four clocks their names, in the order the binding defines: aclk,
-hclk, npu and pclk.
+Move both writes into the existing scoped_guard(), so they are under the
+same lock as the submit.
 
-With that, a DT that lacks any of these clock-names fails probe with
--ENOENT instead of running on the wrong clock.
-
-Fixes: ed98261b4168 ("accel/rocket: Add a new driver for Rockchip's NPU")
-Signed-off-by: Igor Paunovic <royalnet026@gmail.com>
-Tested-by: Sidong Yang <sidong.yang@furiosa.ai>
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPC-T6 LTS, NanoPC-T6 Plus
-Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Jiaxing Hu <gahing@gahingwoo.com>
-[Jiaxing: shortened the commit message, named the clock indices]
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
 Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588, three cores, induced reset, JOB_TIMEOUT_MS=2
 Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Link: https://patch.msgid.link/13f16cecfc7082c865b4d9308f0ccb50bee57500.1794615323.git.gahing@gahingwoo.com
+Link: https://patch.msgid.link/1adbff3238fd312e23daab83ed936ad13d7f223f.1794615323.git.gahing@gahingwoo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/accel/rocket/rocket_core.c |  4 ++++
- drivers/accel/rocket/rocket_core.h | 10 +++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ drivers/accel/rocket/rocket_job.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c
-index b3b2fa9ba645a..d4c06ad4ba957 100644
---- a/drivers/accel/rocket/rocket_core.c
-+++ b/drivers/accel/rocket/rocket_core.c
-@@ -28,6 +28,10 @@ int rocket_core_init(struct rocket_core *core)
- 	if (err)
- 		return dev_err_probe(dev, err, "failed to get resets for core %d\n", core->index);
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 1e89024993b7e..542cd080f91bb 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -349,10 +349,15 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ {
+ 	pm_runtime_mark_last_busy(core->dev);
  
-+	core->clks[ROCKET_CLK_ACLK].id = "aclk";
-+	core->clks[ROCKET_CLK_HCLK].id = "hclk";
-+	core->clks[ROCKET_CLK_NPU].id = "npu";
-+	core->clks[ROCKET_CLK_PCLK].id = "pclk";
- 	err = devm_clk_bulk_get(dev, ARRAY_SIZE(core->clks), core->clks);
- 	if (err)
- 		return dev_err_probe(dev, err, "failed to get clocks for core %d\n", core->index);
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index 6eb975322e0c2..0b7e82ae7ef28 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -27,6 +27,14 @@
- #define rocket_core_writel(core, reg, value) \
- 	writel(value, (core)->core_iomem + (REG_CORE_##reg) - REG_CORE_S_STATUS)
+-	rocket_pc_writel(core, OPERATION_ENABLE, 0x0);
+-	rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
++	scoped_guard(mutex, &core->job_lock) {
++		/*
++		 * Stopping the block belongs under the lock. hw_submit() writes
++		 * OPERATION_ENABLE too, and outside the lock this zero can land
++		 * after that one and stop a task that has only just started.
++		 */
++		rocket_pc_writel(core, OPERATION_ENABLE, 0x0);
++		rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
  
-+enum rocket_clk {
-+	ROCKET_CLK_ACLK,
-+	ROCKET_CLK_HCLK,
-+	ROCKET_CLK_NPU,
-+	ROCKET_CLK_PCLK,
-+	ROCKET_CLK_MAX,
-+};
-+
- struct rocket_core {
- 	struct device *dev;
- 	struct rocket_device *rdev;
-@@ -40,7 +48,7 @@ struct rocket_core {
- 	void __iomem *pc_iomem;
- 	void __iomem *cna_iomem;
- 	void __iomem *core_iomem;
--	struct clk_bulk_data clks[4];
-+	struct clk_bulk_data clks[ROCKET_CLK_MAX];
- 	struct reset_control_bulk_data resets[2];
+-	scoped_guard(mutex, &core->job_lock)
+ 		if (core->in_flight_job) {
+ 			if (core->in_flight_job->next_task_idx < core->in_flight_job->task_count) {
+ 				rocket_job_hw_submit(core, core->in_flight_job);
+@@ -364,6 +369,7 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ 			pm_runtime_put_autosuspend(core->dev);
+ 			core->in_flight_job = NULL;
+ 		}
++	}
+ }
  
- 	struct iommu_group *iommu_group;
+ static void
 -- 
 2.53.0
 
