@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433656;
-	b=HieLtSJo6S1bhexiKOQ+vZ9OjhGH39DhmzOsCqYKk5NCz1IBouc82kBu28SgoAqo3aPd
-	 S3U7Jl11I4mBwTHA5q33efHsmG4D6Z3QzN2rFpzZYUdHoRRSuCDXW0TvBIu2vXJ4f7iLx
-	 N6kq+bnw7xdmmMQJuZ/Wvc3bRnkj0bNMiJfqFrU7FMD1MBGh8nCCcauH5V4SkL2hxn/WB
-	 llnTux0eX0AFbjbD5exnM3AdAHxo9XU19nf3nMFUePveLI2dBokR0Otb4hbaPHroxq+v3
-	 5FkmGFcuTd2Z7O/AyrDlHKHSdkuenQxEHxgLVQDc7/Qy0Syzs6x6e8/hxcjv9koU0Xg==
+	t=1797433659;
+	b=KseMCdx62gsz9g4NRR1FTNL712Dcp+dC+5BirHUxpkAbb77f5FWM6IuWRUuwaxzVSEUo
+	 561/3ZIl51KD5KFM8wz5kUsGdTx1768c4wYyw3SolfTcDkZHH4gqrChV87uY61TtM0vaE
+	 jrIZimVR53/Qu8hWM5ihz+RT1EBBsgdb/xEuTx6WJymkAZzMbS1I8TmebzmDMDSJe0wQI
+	 0GcBj7L2M/B8ZKCREFezHbLKnOTKH+XjnGSi+WBx4ZaCfJfxFzo5S9XfuC3hr0wFq9zdm
+	 hyA9ffSCoq5RpyImzRzxgaP1EGHX5e+rntbBp7Wv4N1Ra80K6cC86Uvc2kXsqXPJgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433659;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j9avKdGniHeMwzjt5ZIa1qXiG1a3tf75kdEBl1mOsC8=;
-	b=f5/NRkGc+rhytHuvrjso8xUuJOa9sT6l9Z06IOgd490NAvkZrKbvalIj5BOMTJQqIBpK
-	 9k2Bzqrnb7v2qGyyMMwnctOeoqPKd5vgDHLMbTJfVpYi/Hn1NoUtzjg5mnLLOpQcnnggn
-	 9kiPN+M8UfIV0MCZUVhiiWSMPlA6N4p2UhMaHBog1aSqxjp23a8fhV0Gw4QD1q3Yp5l+O
-	 xceqYYYctzubFLOWHV/SdBaTY1SMNSWXm6r+juUuU4geWwqsQ2+hii0LIMNPTNKKNlU1m
-	 2c6szi3rZ6OWgEJomfkX0JXX3VI3Rs1DR7R1IWyiSTgba8lgfab8ZSd98MFYVnSgfqg==
+	bh=ScFtoX/9T9k7kQ+G6B6IqUU6k+8dE5LTlNGsvvCqCEc=;
+	b=2JSbv6AtvoYZnHQHVshqbu5JXgJ4KbHj/Oqg7dyV2NVhFDgigfZGs/ikXjQj7oNmEFzw
+	 N6bqwR1VNIB4jnxnmNGMLnJkpwfjuyJF9Ruk4n6KBwAR+WEWfIIyw2CCMp9KTTU47wRTa
+	 l/BSuKq/nYy5xj2EsDewz1gVHuGNLIUi2QtjAKGAvJyUoRef7Kw0yZptriL06A4l+uJHC
+	 lpStsUcX7IwJj8QSaNRWCjIdMdaY70n72fOaCd/4zCfspoej/OXUjO8Xp8ymc+0Z6YeB2
+	 1xjlKKB0XJJBLfEKEr//NnnwqCkay6VS5QBcjm7jTRDvE1hz+oNK502IP/BKY5NxwkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sUhsJa/9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="TsG6Ps/q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B6B606A31D;
-	Wed, 16 Dec 2026 15:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 505A8606A31D;
+	Wed, 16 Dec 2026 15:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUhsJa/9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98151F00936;
-	Wed, 16 Dec 2026 15:07:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TsG6Ps/q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A54D1F00936;
+	Wed, 16 Dec 2026 15:07:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433656;
-	bh=j9avKdGniHeMwzjt5ZIa1qXiG1a3tf75kdEBl1mOsC8=;
+	s=korg; t=1797433659;
+	bh=ScFtoX/9T9k7kQ+G6B6IqUU6k+8dE5LTlNGsvvCqCEc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sUhsJa/9nB2BCraJ88W9s/XgPpi5ya4a/TsaaUsjiMcfkUIURHCPlIVmexguejTBu
-	 a7IrL7qYhADE/+JEUDXPVIKrBYV73u78CfNod/SazMO+2C4DeRPloC4xCil4QPM5EB
-	 xpL961/DdDUVd+v/DGDGnqfHeeTNy1T/8nk+DP7k=
+	b=TsG6Ps/q83cG4etqx+nawSMZnWqfxqYaeHp3PRfChZ3oRiXps8Vt/L6ukfFC/ZCtR
+	 kesk2tTcUZfKVMHPYz54FMAHPoFWms0kYd7rOeVNWaomiA1DqiSQq7Z6EK5+UhaFVt
+	 BZzgkbBDFdHgNzI7mysEaLyXCgGccXfB2GEmzfqQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Chad Aldreda <ca@modelmiser.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0245/1124] Bluetooth: vhci: Serialize packet reception with device creation
-Date: Wed, 16 Dec 2026 15:39:46 +0100
-Message-ID: <20261216145348.622457026@linuxfoundation.org>
+Subject: [PATCH 7.3 0281/1124] nvmet: reject invalid write-protect feature values
+Date: Wed, 16 Dec 2026 15:40:22 +0100
+Message-ID: <20261216145349.492924423@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,127 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit f8ba3e2e82f06cbd469d6ee249fbf86c138247c9 ]
+[ Upstream commit 21f0f264962358f3af6e08805b21d32abdd0e35f ]
 
-The hci_dev passed to hci_recv_frame() must stay alive until the receive
-operation finishes. __vhci_create_device() stores data->hdev before
-hci_register_dev() and frees the device if registration fails.
-vhci_get_user() checks and uses that pointer without taking the
-open_mutex held by the creator or a device reference.
+The Set Features handler for namespace write protection currently
+accepts unsupported values. The default case in the write-protect
+switch leaves the status unchanged, causing the command to return
+success even though no valid setting was applied.
 
-An incoming packet write can overlap the delayed default-create work
-scheduled by vhci_open(). If registration fails before acquiring the
-registration reference, the following order is possible:
+Return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR for unsupported
+values. This also prevents issuing a namespace-change notification
+for an invalid request.
 
-  Default-create work                Packet write
-  vhci_create_device()
-    mutex_lock(open_mutex)
-    data->hdev = hdev
-                                     vhci_get_user()
-                                       load data->hdev
-    hci_register_dev() fails
-    hci_free_dev(hdev)
-      bt_host_release(): kfree(hdev)
-    data->hdev = NULL
-    mutex_unlock(open_mutex)
-                                     hci_recv_frame(hdev, skb)
-                                       read hdev->flags
-
-The packet retains the pointer before the final put and reads flags
-after the allocation is freed. The HCI_UP/HCI_INIT test therefore
-accesses freed memory before it can reject the packet.
-
-Hold open_mutex from the packet-side pointer check until
-hci_recv_frame() returns. Creation and its error cleanup already hold
-this mutex, so the writer waits until they finish and cannot retain a
-failed device allocation. Release the mutex on the missing-device error
-path too.
-
-KASAN report as below:
-
-    BUG: KASAN: use-after-free in hci_recv_frame+0x4e/0x7e0
-    Read of size 8 at addr ffff888107034138 by task python3/500
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? hci_recv_frame+0x4e/0x7e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? hci_recv_frame+0x4e/0x7e0
-     kasan_report+0xe0/0x110
-     ? hci_recv_frame+0x4e/0x7e0
-     kasan_check_range+0x105/0x1b0
-     hci_recv_frame+0x4e/0x7e0
-     vhci_write+0x35a/0x4c0
-     vfs_write+0x637/0x1010
-     ? __pfx_vhci_write+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? __pfx_vfs_write+0x10/0x10
-     ? __pfx_hrtimer_wakeup+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? common_nsleep_timens+0xa8/0x160
-     ksys_write+0x111/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? restore_fpregs_from_fpstate+0x55/0x100
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000
-    index:0xffff888107036a40 pfn:0x107034
-    flags: 0x200000000000000(node=0|zone=2)
-        raw: 0200000000000000 ffffea00041c0308 ffff8881887bf180
-    0000000000000000
-        raw: ffff888107036a40 0000000000000000 00000000ffffffff
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888107034000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-     ffff888107034080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-    >ffff888107034100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-                                            ^
-     ffff888107034180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-     ffff888107034200: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-    ==================================================================
-
-Fixes: 23424c0d3169 ("Bluetooth: Add support creating virtual AMP controllers")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Tested-by: Chad Aldreda <ca@modelmiser.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 3a1f7c79ae6d ("nvmet: make nvmet_find_namespace() req based")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_vhci.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/nvme/target/admin-cmd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bluetooth/hci_vhci.c b/drivers/bluetooth/hci_vhci.c
-index bedba3c140ac2..7fec02705e58b 100644
---- a/drivers/bluetooth/hci_vhci.c
-+++ b/drivers/bluetooth/hci_vhci.c
-@@ -524,7 +524,9 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
- 	case HCI_ACLDATA_PKT:
- 	case HCI_SCODATA_PKT:
- 	case HCI_ISODATA_PKT:
-+		mutex_lock(&data->open_mutex);
- 		if (!data->hdev) {
-+			mutex_unlock(&data->open_mutex);
- 			kfree_skb(skb);
- 			return -ENODEV;
- 		}
-@@ -532,6 +534,7 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
- 		hci_skb_pkt_type(skb) = pkt_type;
- 
- 		ret = hci_recv_frame(data->hdev, skb);
-+		mutex_unlock(&data->open_mutex);
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index 5ac5c16a9569c..a902568ef52e3 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -1250,6 +1250,7 @@ static u16 nvmet_set_feat_write_protect(struct nvmet_req *req)
+ 		status = 0;
  		break;
+ 	default:
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+ 		break;
+ 	}
  
- 	case HCI_VENDOR_PKT:
 -- 
 2.53.0
 
