@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445640;
-	b=0rRdIRYTHQXcHU9zQY+8Sod1L9VqIyJmOG+xbcvHAxa6zVae+wWKfPqOE7/CPU+CF+mG
-	 5NSLuLKrkWmt2c27TLNc9vmhrHAKDGncP7F5SSLxpE2p7QvAq/rsBvKyUy1oJgVp45tye
-	 d6l/3hSbMbhnNXQlXUVrYZ9VDF0sQItvj+EdlYWDX1Q2hj+yDzblCWPFLekSS00RsZmme
-	 fW/jytLRrDykk6YqL/DOe/OEtxTo/kmfl2Mg0SDVjF9SQrI95thCBpEWcaEGQI+40b/tD
-	 hBzUD/A4sbYib/KyR+TlKG5ZLzRPPjIvqygeaQ0sWPPKDr9ApEq3s+UUobv3Vg0F/PQ==
+	t=1797445643;
+	b=wh9+iMy99WBOUsh3/knX4JFkrmrO4cUiK0V+zfY74jM/oqyHLP5MjU27VnOaXD7c0epr
+	 4Y4zCcXL2Uo+9qL3R9UbnBBYbRyUHD8H30jkNjAss0uHy4HUWytcFkwIqKyncrYOi3Y4P
+	 XRebeWe1PMRK5Ul1sy8Lw6NpdV5FbH9LRU2KC0f/BLQjwIfBHLUWhDAm1oB72wZS2Dpsy
+	 JKeklMkJA+yQbhMQQfzfM1Ue81pwHUUtIlEWvSt3fc3X+/z9XAYgdftTkIDdTT5gIY82C
+	 W0m2UZIcscFXtN+p+M9ioQ7Y5lL+3WzpHs5khouTJUZmqyNvrYlUymeDGmCPvU/4/Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DUdLDano5M8aY9H7X05wjkQfIxUJj11DpFNiCqvTQ84=;
-	b=Lf8mc9vxOPVwaxy93KeycSx2XOZy02iu2yVF3SiaZIYzODWV3F6MSSzegII8mBG8XgTT
-	 Npg2lU+WrzZomjjqfra0pXsw7Bv+2FsTlROkaLKiEWbVBkLMDTofAwvUaHyFAFm24Rfx8
-	 FERPJXSHxABh0JkU/yP1fIwgbOADoBC5ozsZH99Ngu0boqPOhTJz98u2LoU4EhB3TJNuA
-	 MHKfy/o0daWUeSDTmoii2vJp7D6T9E1OnqLpOlBRvewI3c9feSZ4Tp0xkiVl2AVgqj5mj
-	 oy24lUdc6PBszqkVcvUr9Gy+r+920CjXf9nNnrEYDOZ85SAt2Lx9OBVci+TcLeekM9Q==
+	bh=i32WH/WO3O+oyZnMeWJwDVeAoALMciXB9cPmzugFK4M=;
+	b=dt/wvNg/WvTCqv/oMVci9Wia+nVtqji0MmWby0YMA+Qat7cQGAQjyqp2EgUV+aGIe9Fx
+	 WpmzrrGfNb6hbhgGcucc2zVE0I5SNfUugq9I2jXgjWI4CBFY2d6slVIBGVvQ7tDf8a45/
+	 Ck3FyEoBOfL+jgRJtiMQnkVsGOTZuzbyqJD9SVWK7xLxDx3OjgMIsCftYCa7G/t0pNNX2
+	 30fhhVDI84nXGZY8JLhCmuLEd3n48xzZZntFCo8yisiNk2fMYV/3d2E+ciB39cJ6r2E9/
+	 VLhGTyro+C5C+bRZrw4JxMUm4mWqlSDbI1OHvMK2zc3wv6YumZXrFwME3ed4STUUdAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdtIRp5L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9evvLRz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA559606A31D;
-	Wed, 16 Dec 2026 18:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D2D606A337;
+	Wed, 16 Dec 2026 18:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdtIRp5L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAB01F00936;
-	Wed, 16 Dec 2026 18:27:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9evvLRz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919141F01566;
+	Wed, 16 Dec 2026 18:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445640;
-	bh=DUdLDano5M8aY9H7X05wjkQfIxUJj11DpFNiCqvTQ84=;
+	s=korg; t=1797445643;
+	bh=i32WH/WO3O+oyZnMeWJwDVeAoALMciXB9cPmzugFK4M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DdtIRp5L9VgwfExf2LO9UOXpj4AHy21GD9VkTbGmrbVbrb9UtabEM50bCHUBzHlLj
-	 rJE+8SPVmMtbWCofwSBzB8lmmtcV1jqMDGA4rqRgCSiZyLKRWbZoHezbhBw6k8Ev4v
-	 rV3krtU31W0ZJE6LM70Jb7Utzh9lgUmZeW4iCfe0=
+	b=d9evvLRzXkyUBB17QuuSALqOXrhAO0QG2tl4Ap7jAeVXtzh2jX/Q+uEeO94y7xV2s
+	 FCxNLXeOurT+5MaKKxkheATwt1X8WClyVvtebpHv3/UcubN1OvyuVBWsx9Iz6xQUOS
+	 0cm1odECTyvCT94rFm9KHnRAS/cO/yVNwO3pgRrA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Fourier <fourier.thomas@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 495/540] memstick: ms_block: fix double free in msb_ftl_initialize() error path
-Date: Wed, 16 Dec 2026 15:52:32 +0100
-Message-ID: <20261216145259.893688897@linuxfoundation.org>
+	Jay Hilton <jahilton@janestreet.com>,
+	Gregg Leventhal <gleventhal@janestreet.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	James Clark <james.clark@linaro.org>,
+	Leo Yan <leo.yan@arm.com>
+Subject: [PATCH 6.1 531/540] perf/core: Use the elapsed period for frequency-mode period adjustment
+Date: Wed, 16 Dec 2026 15:53:08 +0100
+Message-ID: <20261216145300.841771705@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,45 +71,156 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Thomas Fourier <fourier.thomas@gmail.com>
+From: Jay Hilton <jahilton@janestreet.com>
 
-commit 28c026de19715af0cb170e067277bbfbd4e56c3e upstream.
+commit 67b34211a9eb103aba474bc179fab3dd2912f07e upstream.
 
-When one of the allocations in msb_ftl_initialize() fails, the function
-frees msb->used_blocks_bitmap, msb->erased_blocks_bitmap and
-msb->lba_to_pba_table but leaves the pointers set. The caller
-msb_init_card() fails and both of its callers (msb_probe() and
-msb_resume()) call msb_data_clear(), which frees the same three pointers
-again.
+In frequency mode, __perf_event_account_interrupt() estimates the event
+rate from hwc->last_period and the time since the previous overflow,
+and passes it to perf_adjust_period().
 
-Do not free them in msb_ftl_initialize().
+The PMU drivers re-arm the counter before they call
+perf_event_overflow(), and re-arming sets hwc->last_period to the
+period of the next interval. The estimator therefore divides the next
+period by the time the previous one took. While the period ramps up
+from its initial value, each period is much larger than the previous
+one, so the rate is overestimated by that ratio and the period
+overshoots its target.
 
-This bug was found statically and is theoretical.
+On an AMD EPYC 9655P running v7.3, sampling user-mode cycles at 11 Hz,
+the period jumped from 21.9M to 2.3G cycles, 5.6x the target, and the
+next sample arrived after 544 ms instead of 91 ms. When the overshoot
+exceeds 8x, the next tick's perf_adjust_period() resets period_left,
+and the cycles counted before the reset are not attributed to any
+sample (145M in that run). Intel and AMD IBS show the same overshoot.
+On Intel, intel_pmu_freq_start_period() hides it for the default
+hardware events, but not for raw events.
 
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
-Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Since commit 1734d98fbcce ("perf/arch: Record sample last_period before
+updating on the x86 and PowerPC platforms"), the PMU drivers record the
+elapsed period in data->period before re-arming. Pass that to the
+estimator instead of hwc->last_period. perf_event_account_interrupt(),
+which has no sample data, keeps using hwc->last_period.
+
+This fixes the overshoot reported in the Closes: thread.
+
+Tested on v7.3 with and without this patch, using the reproducer from
+the report and repeated runs (user mode, 11 Hz unless noted). Runs
+with the bug, i.e. a period over 2x the target or a sample whose period
+doesn't match the cycles counted:
+
+  AMD EPYC 9655P (Zen5), bare metal   v7.3         v7.3 + patch
+    cycles                            50/50        0/50
+    instructions                      50/50        0/50
+    raw cycles                        50/50        0/50
+    cycles, 4000 Hz                   10/10        0/10
+    IBS (ibs_op, incl. kernel)        20/20        0/20
+    max period / target               up to 7.0x   1.00x
+
+  Intel Xeon Platinum 8468, bare metal v7.3         v7.3 + patch
+    raw cycles (0x3c)                 49/50        0/50
+    cycles                            0/50         0/50
+    instructions                      0/50         0/50
+    max period / target               up to 6.8x   1.02x
+
+(On Intel, intel_pmu_freq_start_period() already keeps the default
+events close to the target, so only the raw event shows the bug.)
+
+With the patch, the period approaches the target from below, as the
+low-pass filter intends (9655P, target ~411M cycles):
+
+        period      counted    dt(ms)
+          2371         1791     0.001
+         11854        11880     0.004
+      28341794     28341765     6.284
+     251213029    251213027    55.579
+     411087485    411087548    90.895
+
+All perf_event_overflow() callers under arch/ and drivers/ in v7.3
+initialize the sample data with the period recorded before re-arming,
+so data->period is the elapsed period on every path we checked.
+
+perf_event_account_interrupt() still passes hwc->last_period, and this
+patch doesn't change its callers. Two of them run after the counter
+has been re-armed, so they still feed the estimator the next period:
+perf_ibs_handle_irq() when it discards a sample (user/kernel mode
+filtering, the load-latency and fetch-latency filters, and the
+zero-RIP erratum workaround), and powerpc's record_and_restart() for
+an invalid SIAR. The Intel PEBS error path runs before re-arming and
+is fine. We haven't measured the IBS discard case; if it's worth
+fixing, those callers could pass the elapsed period too, in a
+follow-up.
+
+On kernels without 1734d98fbcce, x86_pmu_handle_irq() and
+handle_pmi_common() still put the next period in data->period, so a
+backport there also needs 1734d98fbcce.
+
+The original change was written by an AI coding assistant in Jay's
+session. This version, the changelog and these notes were prepared
+with an AI coding assistant; Jay and I reviewed them, and I ran the
+tests above.
+
+Fixes: abd50713944c ("perf: Reimplement frequency driven sampling")
+Signed-off-by: Jay Hilton <jahilton@janestreet.com>
+Signed-off-by: Gregg Leventhal <gleventhal@janestreet.com>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Peter Zijlstra <peterz@infradead.org>
+Cc: <stable@vger.kernel.org>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>
+Link: https://patch.msgid.link/20261117152351.1294050-1-gleventhal@janestreet.com
+Closes: https://lore.kernel.org/all/CAFN_u7G94CC_RGL1La66jX+jRKHSJdAB5PKkTRSWrUvqhM48oQ@mail.gmail.com/
+Assisted-by: LLM
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/ms_block.c |    6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ kernel/events/core.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
---- a/drivers/memstick/core/ms_block.c
-+++ b/drivers/memstick/core/ms_block.c
-@@ -1352,12 +1352,8 @@ static int msb_ftl_initialize(struct msb
- 			      GFP_KERNEL);
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -9334,8 +9334,15 @@ void perf_report_aux_output_id(struct pe
+ 	perf_output_end(&handle);
+ }
  
- 	if (!msb->used_blocks_bitmap || !msb->lba_to_pba_table ||
--						!msb->erased_blocks_bitmap) {
--		bitmap_free(msb->used_blocks_bitmap);
--		bitmap_free(msb->erased_blocks_bitmap);
--		kfree(msb->lba_to_pba_table);
-+						!msb->erased_blocks_bitmap)
- 		return -ENOMEM;
--	}
++/*
++ * @period is the period of the interval that just ended. PMU drivers
++ * re-arm the counter before calling perf_event_overflow(), which sets
++ * hwc->last_period to the period of the next interval, so the overflow
++ * path passes the sample's period instead.
++ */
+ static int
+-__perf_event_account_interrupt(struct perf_event *event, int throttle)
++__perf_event_account_interrupt(struct perf_event *event, int throttle,
++			       u64 period)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	int ret = 0;
+@@ -9364,7 +9371,7 @@ __perf_event_account_interrupt(struct pe
+ 		hwc->freq_time_stamp = now;
  
- 	for (i = 0; i < msb->zone_count; i++)
- 		msb->free_block_count[i] = MS_BLOCKS_IN_ZONE;
+ 		if (delta > 0 && delta < 2*TICK_NSEC)
+-			perf_adjust_period(event, delta, hwc->last_period, true);
++			perf_adjust_period(event, delta, period, true);
+ 	}
+ 
+ 	return ret;
+@@ -9372,7 +9379,7 @@ __perf_event_account_interrupt(struct pe
+ 
+ int perf_event_account_interrupt(struct perf_event *event)
+ {
+-	return __perf_event_account_interrupt(event, 1);
++	return __perf_event_account_interrupt(event, 1, event->hw.last_period);
+ }
+ 
+ static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *regs)
+@@ -9406,7 +9413,7 @@ static int __perf_event_overflow(struct
+ 	if (unlikely(!is_sampling_event(event)))
+ 		return 0;
+ 
+-	ret = __perf_event_account_interrupt(event, throttle);
++	ret = __perf_event_account_interrupt(event, throttle, data->period);
+ 
+ 	/*
+ 	 * XXX event_limit might not quite work as expected on inherited
 
 
