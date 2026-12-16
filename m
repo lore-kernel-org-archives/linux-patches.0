@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443298;
-	b=XvHdHKo4wvqbL5jQ16c81LJoh423b0/g6BqFKrJCvHtf2vsDxeKbFsJGwEOyvfev1SJj
-	 iOJLrDEaj4frxOcEHtO2r3zFt5GYGPOFnK9JAIPBuCwnsKxBsPFb6K9eF/nL2uJqmeCVh
-	 8mvvdvg1YXHquU2CvRiqpqddIuRxJ/Zf57x1mw0zKuEZMP3LGoxevFOauOdWxipwyyIOf
-	 hNXLpD549idKNA8orwrkasU5xhP22LpDHQXpXqU9gm2XvzrD8mEq039pWJB9DwZ5lv9+l
-	 GjDFWuW0qvLFoJpUkwmFKhdG/1zSC9ZGQi0YVM1WlmaABztoQgQezY9X5ZGCsS7xrOw==
+	t=1797443301;
+	b=lqacf/tkkVnJ2jdoHsM1crd8iara8cyiPY4idYayoHzV4MXOWemPr75Vx1JremT/ib7c
+	 f9KWE78/3RBSwBOWIiyItMxNRY0LiidVOWCH7QVvY2nZSeDMxAXBKtM4VCsOPZM3CTCdy
+	 /6gIrAoQcSwfftajtgs8uyb+6NR9FiTfHy3NXps5gSPZlvwZILte7DpRVWEpme5eLV6ZW
+	 4HS7x8+7Air4hAsZ5SQ5YRCFz/w9qRP7Jp++A0W3GqjNpRhKZrFXhT/5tk1QRjryJrtqf
+	 pjqLOkOiiqWRF74DrgUsAXYhqstWn/mgu/Yf+vEcYgOHvLTRmzFRkLPQr+E1lTvdVMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443298;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i84trcPDzPyaABrcfwxWQ6OP2kV7Wo4W8wE2todG+Bo=;
-	b=PCQSoMYaeuNFwi3+AZ8d0l6kHDSIFgJ538UvpdxP5Vknmr2dZmuxyLYNqV+ULiEp2RJe
-	 FwrfbmPWy0Ek3pwZGjfHKWKCIAu7xBM2RmTjM6Gk+KLxqbseyPvcXey6QudXPkqz34dPX
-	 jD/pSMxl6kq3PjbbIl5cVFhT05NMU0rycfq5cDcg26qxlRE+NlkR/cNPcBzDH4Pph4tBt
-	 zDUJ/7e1aiLERxOXJ7I2kJ7SbnOVdH4wIQ68OVJ9C1DsQ7gXyPbR90MX5erx/OqWAYsBK
-	 cPi7Gtu/RHWTp1K5NDhkd3Q0uO9JX5cXzZZ4cVqwN1B1PtsnQRyvrbnD+l2pFAKLi5g==
+	bh=5S61gdPrZoEcWSnIK/sUuCRfHhNe/XlxrePNhmDrVSU=;
+	b=mSvmM7iiAJm83RyPjcxLd/ZQfL+Wh4Fk0cPdslom9N84NPzH2vOgAV96weICbIp/94Ws
+	 zDIy+O4Fgd9pA9UUPplJ1mEzUZOFf2P2LmEKKitk9xxYkisnzGL0g1D4tO7jyEamQu4rl
+	 KFkLJH07quKMOLIMse64/Gu9mGD9OxHyEMHIfcUq+PJRVhy71v530A8cBmyKacXHc5h/S
+	 cljwgRn+iyIQUyABlrgcSsYrdCKpP99v9QoiiP+lYSg4iohqyUP2ccvgFZ6XPjJmkLbPx
+	 zYm71w0hP9kfTCedUGoLcpOXOjjqqFcqDQ/XFCUCvufJxrWXqsZ00r1QOOOkPcRuh1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aCnpD5NO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrFIxNl1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C696F606A31D;
-	Wed, 16 Dec 2026 17:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62A0606A320;
+	Wed, 16 Dec 2026 17:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aCnpD5NO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207AB1F00936;
-	Wed, 16 Dec 2026 17:48:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrFIxNl1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014C11F00936;
+	Wed, 16 Dec 2026 17:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443298;
-	bh=i84trcPDzPyaABrcfwxWQ6OP2kV7Wo4W8wE2todG+Bo=;
+	s=korg; t=1797443301;
+	bh=5S61gdPrZoEcWSnIK/sUuCRfHhNe/XlxrePNhmDrVSU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aCnpD5NO9VjNwouIWZjFjUZSLeNfDurErSytCUUEMZup5ZZCKMbnL/SLY9WuKVRuU
-	 GT5I+4YmFmiOOUpCKF5O2vm3el6s/WK16wTh9wi2zapXq3tmKwTFtDTR091iHnfE8t
-	 VTZrDhUdJUxZ0HXFnS4An0phet643zg9XGMYh/X8=
+	b=RrFIxNl1hVTX0kqJng1RVf3pwwbt8K75r/QlZnBQf3oWTZpefvXJYRd/6XZ+C7WnD
+	 3+cSUC2eJ8a9Rztn1U9Wi8t6pjZgl+2S57uidcEQ3zKOhUzN/398XYWkssMCW234d8
+	 tFynmmNOE0QjzUIdGLWMXQ2uDiXqkH5CClWcSsP8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis Sautier <sautier.louis@gmail.com>,
+	John Garry <john.garry@linux.dev>,
+	Bart Van Assche <bvanassche@acm.org>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 337/631] scsi: mpt3sas: Fix out-of-bounds cpu_msix_table read on CPU hotplug
-Date: Wed, 16 Dec 2026 15:48:33 +0100
-Message-ID: <20261216145303.070205702@linuxfoundation.org>
+Subject: [PATCH 6.6 338/631] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Wed, 16 Dec 2026 15:48:34 +0100
+Message-ID: <20261216145303.096608100@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,98 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Louis Sautier <sautier.louis@gmail.com>
+From: John Garry <john.garry@linux.dev>
 
-commit 14bc5d239dddb3ce1264de74b8460c0a61745563 upstream.
+commit ef6c90a59d5ca5d2cb3ec02b11b65b3407d36a23 upstream.
 
-mpt3sas_base_attach() allocates cpu_msix_table based on the highest CPU
-online at probe time, but _base_get_msix_index() indexes it with
-raw_smp_processor_id() without a bounds check. Once a CPU with a higher id
-comes online, I/O submitted from it causes an out-of-bounds read of the
-table. The value read is sent to the firmware as the reply queue
-index. When it is not a valid queue, the IOC faults and I/O fails.
+If a request can't be queued in scsi_queue_rq(), then we error out with a
+blk_status_t code. Such a scenario may be the scsi_device has its transport
+offline.
 
-On a SAS3224 (FW 16.00.01.00) running v7.4-rc3 with KASAN, booted with
-maxcpus=1 and CPUs 1-95 onlined later, read-only fio pinned to each CPU in
-turn triggers, on CPU 1:
+For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+in the block layer. For other errors, the block layer ends the request and
+so we won't see it again (until recycled).
 
-  BUG: KASAN: slab-out-of-bounds in _base_get_msix_index+0x1de/0x230 [mpt3sas]
-  Read of size 1 at addr ffff88812fdf51c1 by task kworker/1:1H/1528
+Normally when a request completes scmd->flags is cleared in
+scsi_end_request().
 
-and, on CPU 16:
+However for the error scenario mentioned above, scsi_end_request() is not
+called and so scmd->flags is not cleared. As such, when the request is
+recycled we see the old value in scmd->flags.
 
-  mpt3sas_cm0: fault_state(0x1500)!
-  mpt3sas_cm0: sending diag reset !!
-  I/O error, dev sda, sector 3873068048 op 0x0:(READ) flags 0x800000 phys_seg 1 prio class 2
-  mpt3sas_cm0: removing unresponding devices: start
-  sd 0:0:0:0: [sda] Synchronizing SCSI cache
+Fix this issue by clearing scmd->flags in the error scenario mentioned by
+calling scsi_cleanup_rq().
 
-Allocate the table based on nr_cpu_ids instead, and map every CPU in each
-reply queue's affinity mask, including offline ones. Managed IRQ affinity
-already spreads the vectors over all possible CPUs, so a CPU onlined later
-uses the queue whose affinity mask contains it.
-
-The online-mask restriction and the bounds check added by commit
-4a8842de8db4 ("scsi: mpt3sas: fix an out of bound write") are no longer
-needed, since the table now has an entry for every possible CPU.
-
-When smp_affinity_enable=0 or a reply queue has no affinity mask, the
-fallback path still sets only the entries of the CPUs online at probe
-time. A CPU onlined later then reads 0 from the zeroed table, and queue 0
-is always a valid queue.
-
-With the change, the same fio test runs without errors, also while CPUs
-1-95 are taken offline and back online in a loop. With maxcpus=12 (12 reply
-queues), I/O from each of the 96 CPUs completes on the vector whose
-affinity mask contains that CPU.
-
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
-Cc: stable@vger.kernel.org
-Signed-off-by: Louis Sautier <sautier.louis@gmail.com>
-Link: https://patch.msgid.link/20261118201316.326943-1-sautier.louis@gmail.com
+Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: John Garry <john.garry@linux.dev>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261130075402.113855-1-john.garry@linux.dev
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_base.c |   16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/scsi/scsi_lib.c |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -3253,11 +3253,8 @@ _base_assign_reply_queues(struct MPT3SAS
- 				goto fall_back;
- 			}
- 
--			for_each_cpu_and(cpu, mask, cpu_online_mask) {
--				if (cpu >= ioc->cpu_msix_table_sz)
--					break;
-+			for_each_cpu(cpu, mask)
- 				ioc->cpu_msix_table[cpu] = reply_q->msix_index;
--			}
- 		}
- 		return;
+--- a/drivers/scsi/scsi_lib.c
++++ b/drivers/scsi/scsi_lib.c
+@@ -1827,8 +1827,7 @@ out_put_budget:
+ 		break;
+ 	case BLK_STS_AGAIN:
+ 		cmd->result = DID_BUS_BUSY << 16;
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
+ 		break;
+ 	default:
+ 		if (unlikely(!scsi_device_online(sdev)))
+@@ -1840,8 +1839,8 @@ out_put_budget:
+ 		 * we hit an error, as we will never see this command
+ 		 * again.
+ 		 */
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
++
+ 		scsi_run_queue_async(sdev);
+ 		break;
  	}
-@@ -8371,15 +8368,18 @@ int
- mpt3sas_base_attach(struct MPT3SAS_ADAPTER *ioc)
- {
- 	int r, i, rc;
--	int cpu_id, last_cpu_id = 0;
- 
- 	dinitprintk(ioc, ioc_info(ioc, "%s\n", __func__));
- 
- 	/* setup cpu_msix_table */
- 	ioc->cpu_count = num_online_cpus();
--	for_each_online_cpu(cpu_id)
--		last_cpu_id = cpu_id;
--	ioc->cpu_msix_table_sz = last_cpu_id + 1;
-+	/*
-+	 * Allocate an entry for every possible CPU, because
-+	 * _base_get_msix_index() indexes the table with
-+	 * raw_smp_processor_id(), which can be a CPU brought online after
-+	 * the adapter was attached.
-+	 */
-+	ioc->cpu_msix_table_sz = nr_cpu_ids;
- 	ioc->cpu_msix_table = kzalloc(ioc->cpu_msix_table_sz, GFP_KERNEL);
- 	ioc->reply_queue_count = 1;
- 	if (!ioc->cpu_msix_table) {
 
 
