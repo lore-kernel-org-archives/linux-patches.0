@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445654;
-	b=Tve/VXkGNZEVYh6vSNyBtCaBpF2/LWqKCZcMs15t7kRr0CjL2lH7+fwfZOIid+fwU6PH
-	 KdrFHAiZPWJISxCj4a/xQ0VjqxtoS5nC8nmA01M1C95zfLliM7VpAfnI/nRsVvz4O9mtD
-	 p3lKaNc6znxdDdWMCH5XSuDh9PHy87EJi6x8um4u7gM5BnhtuTLXL/T4nM1nRdHE33Ym+
-	 TaNZdgblr94trRmoAaYvdKbuHMHH77SFXAMGRLjpqvv73V4DOwJtLgAQEFZEwjxkphlg9
-	 qspi7USSVo6dbHhp+oN8VwHAUcMOEX5rXfnl3EkTCyw/OVYjNKTMDcHt5i/5T5iFs4Q==
+	t=1797445657;
+	b=I4qu6D4OsH859r2/keS/Of6A5wbv5OU4xtFv9YQ/VpzS0yCSH8o340OHGx0ci7IofuOP
+	 Vh2QHQqWZBxM3Xv4ipMTGEjzI/Cbzds3qm2SZ070YjyNszEBR3hhQOFpLidi64h4odDOn
+	 081iOMSiLI+g0vOS8f5X+1nE7186GY2byZxTGPwU8dNXUbth9VJK1ykFLUBZofJxj27SY
+	 tMTdDunXRg7q8IC5YtBc7uTa7mj3//WroE/pjoDkWQE9XD+ZfQ6/n1jl9GXt59hISi1vF
+	 NfZ0A+4AgCZOxFFxOsIWPYH/OcwZz8JDWsEU1z4G99MwUoSN4XCdBc7Cd4ik2hzxV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445657;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ojwfVzDcxaR8PpZTMULA6fCZejk0Qy03Hrsoh7SBg6c=;
-	b=eLu3oSJytrkR22xu0ZHWL4LXgzBQV7YmCfiXN07wp9BlxSzdIGk5lL24ezMpY8ItdPmY
-	 BVU3OTTtl78QmkKWJcxx3SmEoy3fWuUGwnC8imrLVyPCPraGDrXYEDHhwUnZJ2UDVuf/N
-	 6NsOp4jU1S+FqcsxLJpcW9pE+R12DNylQ+AbTYg5OaxhumXPP2y0PJAa0rYciPQ5tFw/z
-	 dnO/a7cWas52se6OlC6JIE+eM1p8kVj/qLBpWcuAWmqy86TVv8bOwmOZgPdLe+2Mbuf4E
-	 PMg/HnwuqH4t5H4pWUqOJeIM1dQyN5lfypMDFXn3uCt9QejNeMqKTJC6PaH4N5XlQfA==
+	bh=u8AjYsyGuNoioORmvko97ytdQOwEaxi5O4hFk2JbeCo=;
+	b=Tv1VcBE7h0MsjdfRlHEC+4XWL9gQ8bDaVzFMeCGFDPCpolaL+olV+671iNDqKV57nXCK
+	 aSWxJKkxoS6IirLp7jM2uDR5tMhQBS6HQ0EI/lL+4sD0eWpkCEfdREyjBA/llX93TBFrx
+	 4hH4blc2HWph0mwifFDxKaSb52anLb3P81L6QEnsyHosOe+GWRE3FWo/fLTglIYdgnmsE
+	 N9+cydaY5kVeMEKiDC1Bt56ODWz0DbHle/QEXbTLujlnGdQaJdczwJmgMpod1jNfUZf/C
+	 CZYWPdBPNRZgfXixzHj/0GCzQiG0rQhwvr2gH4KGzxL1u+ZZFox4csAwHZLLeRDE2gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvY5e0VU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krxAgr3F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AF8606A320;
-	Wed, 16 Dec 2026 18:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E742606A31D;
+	Wed, 16 Dec 2026 18:27:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvY5e0VU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF11F00936;
-	Wed, 16 Dec 2026 18:27:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krxAgr3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1E0A1F00936;
+	Wed, 16 Dec 2026 18:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445654;
-	bh=ojwfVzDcxaR8PpZTMULA6fCZejk0Qy03Hrsoh7SBg6c=;
+	s=korg; t=1797445657;
+	bh=u8AjYsyGuNoioORmvko97ytdQOwEaxi5O4hFk2JbeCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DvY5e0VUujeGn7We4YHIAncmFk/dHUh/Rs0+sXyzdTg8oxnLcSOf/3jATkZ1N20ME
-	 4iaLnLSndNX+pGFZU0gTXjof3swAzDvlq0sHVXQPWepzZe0uKkV2yAzZC6NZlDZGoO
-	 TO52d3o7j8N4/5H0EPcixzsPchg2M3xSOWzNufyI=
+	b=krxAgr3FZbT7FaIK14WyaCNcavgGf2hZTaUWvjkUZ5p29aqmQkaY1JBTf31ofq2s2
+	 TmgmABT8UiNqVfXpnddSwZcGMIG+nUcPIqV66Li2Onw7za5eN4bnzu6ip9dQeo/ftY
+	 LR6B8QejooGD2W6IWvdvUcf7BEVyIq+SBhesYR+c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Ling <zhuling2709@phytium.com.cn>,
+	Michael Haener <michael.haener@siemens.com>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 498/540] mmc: core: Mark the end of a truncated scatterlist
-Date: Wed, 16 Dec 2026 15:52:35 +0100
-Message-ID: <20261216145259.971813854@linuxfoundation.org>
+Subject: [PATCH 6.1 499/540] mmc: core: saturate erase timeout instead of overflowing
+Date: Wed, 16 Dec 2026 15:52:36 +0100
+Message-ID: <20261216145259.997652041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,45 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Ling <zhuling2709@phytium.com.cn>
+From: Michael Haener <michael.haener@siemens.com>
 
-commit c4951075e3e0e94ec928f8bd71587840c8c5f806 upstream.
+commit 4f34c36696bbafb7d3c94e1f6a562665dc791408 upstream.
 
-mmc_blk_data_prep() maps the remaining block request before trimming the
-scatterlist to the size of the current transfer, for example during
-single-block error recovery.
+With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, secure erase/trim requests
+are no longer limited by max_discard, so mmc_mmc_erase_timeout() can be
+called with a qty of several thousand erase groups. The timeout is then
+computed as erase_timeout * sec_erase_mult * qty in 32-bit arithmetic.
 
-When the transfer needs fewer SG entries, the trimming updates sg_len and
-the length of the final retained entry but leaves SG_END on the original
-last entry. A host calling sg_last(data->sg, data->sg_len) on this list
-will hit its end-marker assertion.
+With 512KiB erase groups the block layer limits a request to about 4096
+groups, so the product overflows once ERASE_TIMEOUT_MULT * SEC_ERASE_MULT
+exceeds about 3496. The wrapped value can be much shorter than the real
+erase time, making the busy polling give up early with -ETIMEDOUT. No
+card in the quirk list is known to reach that limit today.
 
-This assertion was reported during read recovery with a Phytium host
-driver in a vendor Linux 6.6 kernel. The same trimming logic is present in
-mainline.
+Use check_mul_overflow() and saturate at UINT_MAX.
 
-Mark the final retained entry as the end of the scatterlist. Subsequent
-blk_rq_map_sg() calls can still extend the list: blk_next_sg() clears
-premature end markers before advancing to the next entry.
-
-Fixes: 6a79e391df29 ("mmc_block: ensure all sectors that do not have errors are read")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
+Signed-off-by: Michael Haener <michael.haener@siemens.com>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/block.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/mmc/core/core.c |   19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
---- a/drivers/mmc/core/block.c
-+++ b/drivers/mmc/core/block.c
-@@ -1506,6 +1506,7 @@ static void mmc_blk_data_prep(struct mmc
- 			data_size -= sg->length;
- 			if (data_size <= 0) {
- 				sg->length += data_size;
-+				sg_mark_end(sg);
- 				i++;
- 				break;
- 			}
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -25,6 +25,7 @@
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
+ 
+ #include <linux/mmc/card.h>
+ #include <linux/mmc/host.h>
+@@ -1539,13 +1540,21 @@ static unsigned int mmc_mmc_erase_timeou
+ 
+ 	/* Multiplier for secure operations */
+ 	if (arg & MMC_SECURE_ARGS) {
+-		if (arg == MMC_SECURE_ERASE_ARG)
+-			erase_timeout *= card->ext_csd.sec_erase_mult;
+-		else
+-			erase_timeout *= card->ext_csd.sec_trim_mult;
++		unsigned int mult = arg == MMC_SECURE_ERASE_ARG ?
++				    card->ext_csd.sec_erase_mult :
++				    card->ext_csd.sec_trim_mult;
++
++		if (check_mul_overflow(erase_timeout, mult, &erase_timeout))
++			erase_timeout = UINT_MAX;
+ 	}
+ 
+-	erase_timeout *= qty;
++	/*
++	 * With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, qty is no longer bound
++	 * by max_busy_timeout, so the product can exceed 32 bits. Saturate
++	 * instead of wrapping to a too short timeout.
++	 */
++	if (check_mul_overflow(erase_timeout, qty, &erase_timeout))
++		erase_timeout = UINT_MAX;
+ 
+ 	/*
+ 	 * Ensure at least a 1 second timeout for SPI as per
 
 
