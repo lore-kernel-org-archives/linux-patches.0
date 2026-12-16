@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443191;
-	b=fXg9QV2F4B544fMx4aTbm0sn6AMFGvaswgocXls2MTietSyDAK8BbpIrU6q1I3jrzwUy
-	 zl2QJQ7S2p4blPtQVQDV4SQ+oKjvd/5G7dIqvdpW5SWzRRUhwepreBCaBYlLJpnF7It/Z
-	 BKMjliDIAyV5iqco2xqrYk3/Mxxn3DHZgK/uhV8K73dYOHHEkCcg0xdq9WjuVnyhlmhzd
-	 pSX6Mvwt23IhuD8Uv85u+8dulAP979JvOoYzfjxwjaSAfPvVODjHS82SBAcLWacqMPhYs
-	 mwOPU6RRPgGrQ9WZHwoK6aIkbun2AcEAcu0yWaxVshzpYbwb8YnsatFjdW/Vf6M7NKQ==
+	t=1797443194;
+	b=2GC9frE5Nz98FBMtNRPvVS6Sk1DtLBoZg0s3PXw3lMO8Cu/EwqPiavu2qI5PZ5On7nhy
+	 vbXyRQhfPhNhLfj0Z0UICuZZBw+AZoBkcpGOOqqKFuG1LfAgNHy0YSij1iSEMJpi9GyjW
+	 j22kSM9lYkMcmxvYdynrzJH5jm3TXy42VlnjhK4SH5FVcz7Q2XF8dGokEKCqiPzkxprZN
+	 MWM1ibZxRDsiuy2OauGVMgLLw9snJgj4qo2ihREmEmreb/RDPfb2jkx5PBo0MYOmItbFX
+	 Yor0jpgHM9zjQ7cwpdXph5R4D5H6+jCk5HO+Fk6EpURJjJim6xkBf+NRlHFjDXgZO3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443194;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lN5yYnwntsaaMfmFZUrP3tqPQ3zs4k1VgMqXR7RaF+g=;
-	b=bfPGLnld/fhpAdp9o7CXlLsklfHj2b3Le7zzEkU7mIOhGdZpXvqUt9rby4PBK4vFpWht
-	 v8Qf0ZhLg7FhRY3xX//titQxtzmImsdNPQhxekFycnCeLdfButOqpxSl10wFlIeWK8d01
-	 MSWo4XEh0XDKNy8kC/xyjy9v7TD6FipfWXqBr1mEolNa/OehGV1XYNq7mSNjoJmxuczVT
-	 DSfrWNvzEZvgQSMLFRCkUtAF1lKn+xWq8PvkvhxgPwq9ZMRuRMr+CKUjpHu6OHrG/6F7H
-	 tHLoaTW1v7Tdtw9uCpJpF7vEwNrzfoVPNTz70ZAdVMOWMUHNWNInLNztVeYFQgAUX4g==
+	bh=zryoKAPsS1MPQm3twOfp/0KX2WIHrbsdfLxVMZwkHOU=;
+	b=RQA5MsE3Z+hTEFswxcEseA/l7SZwMPoojOSJqaHO4DKX08rQPBhtKeUZ3ro33bELN5Yp
+	 ejo3r8utvMLP9qBIUD24wGsfqYv6P7x2AT4OGyptosDVpbHbDLUkFAmfF4Q9qpU1pjFyw
+	 C2AMl90vvTNWR03McEzk9GOFekqtKsyZpx6X3GhYzOLolIgIgEeg5qmuR/qvMnSi6F5Sp
+	 68oPUglxz2CPt9sgUBmRK7fMBTw2zYyaShkpeE096HzOHnM094aP+A+V/ce2fKfLVE3eE
+	 G5DpSwrb92P3AAmlL7fZ53+a3WGyUNUYelTiSCmgqdl4jj0Q/+QWu0UmSHCkRVy7ZsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2E3h5qvI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3BtaOar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50993606A31D;
-	Wed, 16 Dec 2026 17:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B26606A321;
+	Wed, 16 Dec 2026 17:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2E3h5qvI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 988841F00936;
-	Wed, 16 Dec 2026 17:46:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3BtaOar
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5111F01562;
+	Wed, 16 Dec 2026 17:46:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443191;
-	bh=lN5yYnwntsaaMfmFZUrP3tqPQ3zs4k1VgMqXR7RaF+g=;
+	s=korg; t=1797443194;
+	bh=zryoKAPsS1MPQm3twOfp/0KX2WIHrbsdfLxVMZwkHOU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2E3h5qvILB6jcJV4D3usydenwKX34uJ/aGEFOCdkaDivj4+nGw4XXZRRs2NN/AgKO
-	 sHn+OVOMkDr9amxRSxhv/m1uAEiMg0MwQG+QTbv/tuHdmIggkzHNQAVxfcrFRLll8Q
-	 IFQRxe+84udik/MPAuF4YvV4wzco1kTN7H15jGBA=
+	b=c3BtaOarzTEfpudYWpbH2ryQqCPd/NMe5oVIyeqZ6IrDMXpynP5m/VlS8LypIje8b
+	 WLDXRlQMHaD6kdlQZ2jeoBWo8dHLowesbWFFyevjkpUiqan08uPcsLozrILNpXH7/P
+	 ifd22sDA9ojWS+/Q+gAOm4CiM5jqz4G7DZzJMMVg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+24977a105aa177de@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
+	Vega <vega@nebusec.ai>,
+	Ruide Cao <caoruide123@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 298/631] udp: unlink GSO segments before per-segment receive
-Date: Wed, 16 Dec 2026 15:47:54 +0100
-Message-ID: <20261216145301.990630866@linuxfoundation.org>
+Subject: [PATCH 6.6 299/631] ipv6: udp: revalidate flowlabel after ancillary data
+Date: Wed, 16 Dec 2026 15:47:55 +0100
+Message-ID: <20261216145302.017202741@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,81 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Ruide Cao <caoruide123@gmail.com>
 
-commit a5b9826329a6c87b12eab6f5b1ac342f3f85240f upstream.
+commit 3a2fdc77a6885bc602d4664b327e8f07aa7ff88a upstream.
 
-udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
-segments and pass them on one by one, but each segment still points to
-the next one via skb->next.  If the receiver sends the skb back out (the
-GTP echo responder does), the transmit path sends the whole chain, and
-the loop then uses segments it no longer owns:
+udpv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
+parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
+fl6->flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
+is skipped when a flowlabel reference is already held. An unprivileged
+UDP socket can therefore name a label it owns in sin6_flowinfo,
+override it with another socket's exclusive label in the cmsg, and
+transmit the exclusive label, while fl6_merge_options() still uses the
+options of the stale label.
 
-  Oops: general protection fault, ... address 0xdffffc0000000021: ...
-  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
-  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
-  Call Trace:
-   <IRQ>
-   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
-   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
-   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:538)
-   ip6_input (... net/ipv6/ip6_input.c:549)
-   ipv6_rcv (... net/ipv6/ip6_input.c:351)
-   __netif_receive_skb_one_core (net/core/dev.c:6451)
-   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
-   __napi_poll (net/core/dev.c:8001)
-   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
-   handle_softirqs (kernel/softirq.c:669)
-   do_softirq.part.0 (kernel/softirq.c:569)
-   </IRQ>
-   ...
-   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
-   __dev_queue_xmit (... net/core/dev.c:5135)
-   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
-   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
-   __sys_sendto (net/socket.c:2283)
-   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception in interrupt
+Release the old reference when the final label differs from the one
+already held, and look up the final label before transmission. A cmsg
+that keeps the same label, or a connected socket's default label
+overridden by an owned label, behaves as before.
 
-Clear skb->next before passing each segment on, as the similar segment
-loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
-already do.
-
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
-Reported-by: co+24977a105aa177de@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261129014848.3203646-1-xmei5@asu.edu
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Ruide Cao <caoruide123@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Link: https://patch.msgid.link/9aaca54ab8555a48300d2847a02520694fd4bcbc.1795693858.git.caoruide123@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/udp.c |    1 +
- net/ipv6/udp.c |    1 +
- 2 files changed, 2 insertions(+)
+ net/ipv6/udp.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -2286,6 +2286,7 @@ static int udp_queue_rcv_skb(struct sock
- 	__skb_push(skb, -skb_mac_offset(skb));
- 	segs = udp_rcv_segment(sk, skb, true);
- 	skb_list_walk_safe(segs, skb, next) {
-+		skb_mark_not_on_list(skb);
- 		__skb_pull(skb, skb_transport_offset(skb));
- 
- 		udp_post_segment_fix_csum(skb);
 --- a/net/ipv6/udp.c
 +++ b/net/ipv6/udp.c
-@@ -857,6 +857,7 @@ static int udpv6_queue_rcv_skb(struct so
- 	__skb_push(skb, -skb_mac_offset(skb));
- 	segs = udp_rcv_segment(sk, skb, false);
- 	skb_list_walk_safe(segs, skb, next) {
-+		skb_mark_not_on_list(skb);
- 		__skb_pull(skb, skb_transport_offset(skb));
- 
- 		udp_post_segment_fix_csum(skb);
+@@ -1563,6 +1563,11 @@ do_udp_sendmsg:
+ 			fl6_sock_release(flowlabel);
+ 			return err;
+ 		}
++		if (flowlabel &&
++		    flowlabel->label != (fl6->flowlabel & IPV6_FLOWLABEL_MASK)) {
++			fl6_sock_release(flowlabel);
++			flowlabel = NULL;
++		}
+ 		if ((fl6->flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
+ 			flowlabel = fl6_sock_lookup(sk, fl6->flowlabel);
+ 			if (IS_ERR(flowlabel))
 
 
