@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442461;
-	b=f7dWScNFfpX8uHOrUIekBHLB1mSggVh4mkknnmpHaAQvSr62N2tAFjlRkaZYDK6EB9a8
-	 X5UHFo/1Q2zBypGxF6Xkg6NSTSKHfCf48B9n0G4Vc/lzpv/3TR6qTOmABLH01ENTA0G4G
-	 Ehxap3QnH9UTZFuXlsZuPlMesgRszbaLqrcuaAN+Xs7QEsG3uK1496pqg/ML4LnVcfUNq
-	 Eb7XZKMVwLZ4flW5jr/AotjeLrNftJvUfHIfyTIi9SmfVDukDRWE/IWmqb/Waxh2dU1fI
-	 ayMkK6lbd9lRRBtYO7BWAz2HFOAtU5MGlq38DhH5VRsA1yAiaWWZ4p8VxHT0071r+jA==
+	t=1797442463;
+	b=yfD3AS1t3e47nk3Rvc6C0Emz/TPJ1DgfePkGQlXbdxZk7AhbV88zhB2NR5vnd7BHdbcI
+	 s73G5My1zIStSCmhOVySgnRT0gzJUgjrqDOsWaN8C/6RJYGf67s84IFwwT6teLg5sfAlb
+	 QVZtErG2bXXMwDbwxvuk34lDTzilcMaHKfENQVjbUCANFkC9hUurPfJZ8UYNlBbYrdCia
+	 soQ+wXLNeVFoo7PMxVKLRBUdCml95ToV91k/mvqgNMU/p55oGInpu4pFXRiZOM+v6VkKg
+	 jNgchcNtBrbBk2VDQq6NxSo4gf491XbOUiwDpr1ShS/zPG9nKujhEEYeTCSp1ypYwKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LJV/vrBZ9WctOgRwbhcARg+91xaK1CQewMnCenvNBDw=;
-	b=KxbjYJNBVMsoIPcR4oHUKPvBQEMyLcVHjS13ELbYwIrhS14QdLRfr2VDOIcR/DdWqO9A
-	 d00iuRxIorTJeGTvX0n+2VSKdD5MJn6bLGLYBs2x6kxFKzZSh5zSNqnR5txnK9IXVmPtr
-	 OtJzF9g29LTiuKMduDyvLtuCihC6y3nUNqCmiwxvQl1QWEsy/Q6qVaW4JJuelZz3o99aZ
-	 h0sKS/1ABya03/I7YhVt3eUnTPxhA5x5oypeh1OtQ0ZyGwInJUbQsm2SVOyrDTEWluXcN
-	 mrb9B54mEStkg2t7ferFIYu7FfEtHdkr12waJAf4M+r1mFEJVK4AgE+f+gvd+KhPXxw==
+	bh=tYIaJqA1wkeHrX1ZOWfA5HSynM+fm4BK7jx3XuO1WTM=;
+	b=Dvnud0AnnuVSytTWE7AXbT/zva7CsxUHjerpNs18AWbQAphrqVwAVz8jDUk2m08Bl0fB
+	 kiO0R3CF3416b0ddVrmnEh9mLov2i+9YNu4YsXdAoWenGdFvxRx7bMI7LQyX7isE5kcB1
+	 Fgn5lhGSzjY+HPSdgcmVMD4U1F2BbsjXUzdo9RC6omZ6KYjJxbnOVs5ZomIwkZzWeDaZa
+	 iKE9mUAPjcWFOwfRkSKeUPaAJ5IRdlq0d1soZtmJ6M6t85nMBCgPNOawUgIJTe9Bw+e96
+	 Ahyp7LVAuITDEjLSxSD5PuU1BV2bUq9HsfE0NhgeDuGXDY0yr7KWxBFcKVEDcBwn8XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lE3yismG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bwDw3oBh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CEC606A320;
-	Wed, 16 Dec 2026 17:34:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC30606A321;
+	Wed, 16 Dec 2026 17:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lE3yismG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34DC31F00936;
-	Wed, 16 Dec 2026 17:34:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bwDw3oBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E71D01F00936;
+	Wed, 16 Dec 2026 17:34:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442460;
-	bh=LJV/vrBZ9WctOgRwbhcARg+91xaK1CQewMnCenvNBDw=;
+	s=korg; t=1797442463;
+	bh=tYIaJqA1wkeHrX1ZOWfA5HSynM+fm4BK7jx3XuO1WTM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lE3yismGRkLMjFivL8EncBQiUiHBVsjuqhObqs0c/ZK6DBmTxQaOztCkGduvl06Gm
-	 nMpd6MizLQT0J6BT1hjwMOwZ18mbRFZFZ3NYsbuIdXh/289wnjHU69uuQodFv49xq3
-	 eKV6UYNWeRmPHEQYGFzRzmaUC0QBB3PASWs4GfHQ=
+	b=bwDw3oBhcgstBAiG87R49LVDpDIBc4MoFmAapGPB2iW7xv2fRwdPeK5Zvxd2EGud6
+	 8QdDov4lgkUkmDfeCBGZuqOcod0iAzc9i6n3hrtIKRc5U1HCVyeGxdRGC/A1ldzO4t
+	 KiMWe/ZO81ytLeoIRUis5saXyy1tRvxgAgF/HUoE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Li Lingfeng <lilingfeng3@huawei.com>,
-	Yang Erkun <yangerkun@huawei.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolas Brainez <nicolas@brainez.net>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 045/631] nfs: use nfsi->rwsem to protect traversal of the file lock list
-Date: Wed, 16 Dec 2026 15:43:41 +0100
-Message-ID: <20261216145255.187774953@linuxfoundation.org>
+Subject: [PATCH 6.6 046/631] efistub/x86: Fix the size type of the Apple properties protocol
+Date: Wed, 16 Dec 2026 15:43:42 +0100
+Message-ID: <20261216145255.220491325@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,164 +69,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yang Erkun <yangerkun@huawei.com>
+From: Nicolas Brainez <nicolas@brainez.net>
 
-commit 4837fb36219e6c08b666bc31a86841bad8526358 upstream.
+[ Upstream commit b2210d8ad09eaad479a91835493cfbc54e5384f3 ]
 
-Lingfeng identified a bug and suggested two solutions, but both appear
-to have issues.
+The size argument of the get(), set() and get_all() methods of the
+Apple device properties protocol is a UINTN, not a u32. The reverse
+engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
+and assign Apple device properties") uses u32, and
+retrieve_apple_device_properties() passes the address of a u32 on the
+stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
+pointer, so the upper half of the store lands on whatever the compiler
+placed next to the variable. OpenCore's
+Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
+methods with UINTN, and a u32 canary placed right after the u32 size
+is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
 
-Generally, we cannot release flc_lock while iterating over the file lock
-list to avoid use-after-free (UAF) problems with file locks. However,
-functions like nfs_delegation_claim_locks and nfs4_reclaim_locks cannot
-adhere to this rule because recover_lock or nfs4_lock_delegation_recall
-may take a long time. To resolve this, NFS switches to using nfsi->rwsem
-for the same protection, and nfs_reclaim_locks follows this approach.
-Although nfs_delegation_claim_locks uses so_delegreturn_mutex instead,
-this is inadequate since a single inode can have multiple nfs4_state
-instances. Therefore, the fix is to also use nfsi->rwsem in this case.
+With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
+pointer p: the first get_all() call zeroes its low half, the second
+call jumps through the corrupted pointer, and the machine powers off
+before printing anything. A GCC build leaves padding in that slot, and
+a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
+there; neither crashes, so the bug went unnoticed since 2016. Talos
+Linux, which builds its kernel with clang, reported it on several Mac
+generations.
 
-Furthermore, after commit c69899a17ca4 ("NFSv4: Update of VFS byte range
-lock must be atomic with the stateid update"), the functions
-nfs4_locku_done and nfs4_lock_done also break this rule because they
-call locks_lock_inode_wait without holding nfsi->rwsem. Simply adding
-this protection could cause many deadlocks, so instead, the call to
-locks_lock_inode_wait is moved into _nfs4_proc_setlk. Regarding the bug
-fixed by commit c69899a17ca4 ("NFSv4: Update of VFS byte range
-lock must be atomic with the stateid update"), it has been resolved
-after commit 0460253913e5 ("NFSv4: nfs4_do_open() is incorrectly triggering
-state recovery") because all slots are drained before calling
-nfs4_do_reclaim, which prevents concurrent stateid changes along this path.
-Also, nfs_delegation_claim_locks does not cause this concurrency either
-since when _nfs4_proc_setlk is called with NFS_DELEGATED_STATE, no RPC is
-sent, so nfs4_lock_done is not called. Therefore,
-nfs4_lock_delegation_recall from nfs_delegation_claim_locks is the first
-time the stateid is set.
+Declare the size as unsigned long, as the stub does for every other
+UINTN. No mixed mode argument mapping is needed: 32-bit firmware
+writes the low 32 bits of the zero-initialised value, and the upper
+half stays zero across both calls.
 
-Reported-by: Li Lingfeng <lilingfeng3@huawei.com>
-Closes: https://lore.kernel.org/all/20250419085709.1452492-1-lilingfeng3@huawei.com/
-Closes: https://lore.kernel.org/all/20250715030559.2906634-1-lilingfeng3@huawei.com/
-Fixes: c69899a17ca4 ("NFSv4: Update of VFS byte range lock must be atomic with the stateid update")
-Signed-off-by: Yang Erkun <yangerkun@huawei.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
-[ adapted to 6.6.y: use fl_flags, 6.6.y has no file_lock_core ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
+CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
+off without the patch and boots with it. Builds with clang and GCC,
+with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
+32-bit EFI Mac at hand).
+
+Claude Code assisted with reading the disassembly, writing the debug
+patches and drafting this changelog; the tests ran on the hardware
+above.
+
+Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Cc: stable@vger.kernel.org
+Cc: Lukas Wunner <lukas@wunner.de>
+Link: https://github.com/siderolabs/talos/issues/13231
+Link: https://github.com/siderolabs/talos/issues/13579
+Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+[ sashal: Adjusted the context in retrieve_apple_device_properties() to keep the protocol GUID as an automatic local variable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/delegation.c     |  9 ++++++++-
- fs/nfs/nfs4proc.c       | 22 +++++++++++-----------
- include/linux/nfs_xdr.h |  1 -
- 3 files changed, 19 insertions(+), 13 deletions(-)
+ drivers/firmware/efi/libstub/efistub.h  | 8 +++++---
+ drivers/firmware/efi/libstub/x86-stub.c | 4 ++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
-index 137d87808b1aa..c112a9340f421 100644
---- a/fs/nfs/delegation.c
-+++ b/fs/nfs/delegation.c
-@@ -145,6 +145,7 @@ int nfs4_check_delegation(struct inode *inode, fmode_t flags)
- static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_stateid *stateid)
+diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
+index ccce54356a457..d27d104ab0192 100644
+--- a/drivers/firmware/efi/libstub/efistub.h
++++ b/drivers/firmware/efi/libstub/efistub.h
+@@ -806,15 +806,17 @@ union apple_properties_protocol {
+ 		unsigned long version;
+ 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32 *);
++					     efi_char16_t *, void *,
++					     unsigned long *);
+ 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+-					     efi_char16_t *, void *, u32);
++					     efi_char16_t *, void *,
++					     unsigned long);
+ 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
+ 					     struct efi_dev_path *,
+ 					     efi_char16_t *);
+ 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
+-						 void *buffer, u32 *);
++						 void *buffer, unsigned long *);
+ 	};
+ 	struct {
+ 		u32 version;
+diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
+index 7bea03963b281..6e1ba3dd864d6 100644
+--- a/drivers/firmware/efi/libstub/x86-stub.c
++++ b/drivers/firmware/efi/libstub/x86-stub.c
+@@ -178,10 +178,10 @@ static void setup_efi_pci(struct boot_params *params)
+ static void retrieve_apple_device_properties(struct boot_params *boot_params)
  {
- 	struct inode *inode = state->inode;
-+	struct nfs_inode *nfsi = NFS_I(inode);
- 	struct file_lock *fl;
- 	struct file_lock_context *flctx = locks_inode_context(inode);
- 	struct list_head *list;
-@@ -154,6 +155,9 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
- 		goto out;
+ 	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
++	apple_properties_protocol_t *p;
+ 	struct setup_data *data, *new;
++	unsigned long size = 0;
+ 	efi_status_t status;
+-	u32 size = 0;
+-	apple_properties_protocol_t *p;
  
- 	list = &flctx->flc_posix;
-+
-+	/* Guard against reclaim and new lock/unlock calls */
-+	down_write(&nfsi->rwsem);
- 	spin_lock(&flctx->flc_lock);
- restart:
- 	for_each_file_lock(fl, list) {
-@@ -161,8 +165,10 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
- 			continue;
- 		spin_unlock(&flctx->flc_lock);
- 		status = nfs4_lock_delegation_recall(fl, state, stateid);
--		if (status < 0)
-+		if (status < 0) {
-+			up_write(&nfsi->rwsem);
- 			goto out;
-+		}
- 		spin_lock(&flctx->flc_lock);
- 	}
- 	if (list == &flctx->flc_posix) {
-@@ -170,6 +176,7 @@ static int nfs_delegation_claim_locks(struct nfs4_state *state, const nfs4_state
- 		goto restart;
- 	}
- 	spin_unlock(&flctx->flc_lock);
-+	up_write(&nfsi->rwsem);
- out:
- 	return status;
- }
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 325bb88d1ee7f..d3b90b225d027 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -6958,7 +6958,6 @@ static void nfs4_locku_done(struct rpc_task *task, void *data)
- 	switch (task->tk_status) {
- 		case 0:
- 			renew_lease(calldata->server, calldata->timestamp);
--			locks_lock_inode_wait(calldata->lsp->ls_state->inode, &calldata->fl);
- 			if (nfs4_update_lock_stateid(calldata->lsp,
- 					&calldata->res.stateid))
- 				break;
-@@ -7222,11 +7221,6 @@ static void nfs4_lock_done(struct rpc_task *task, void *calldata)
- 	case 0:
- 		renew_lease(NFS_SERVER(d_inode(data->ctx->dentry)),
- 				data->timestamp);
--		if (data->arg.new_lock && !data->cancelled) {
--			data->fl.fl_flags &= ~(FL_SLEEP | FL_ACCESS);
--			if (locks_lock_inode_wait(lsp->ls_state->inode, &data->fl) < 0)
--				goto out_restart;
--		}
- 		if (data->arg.new_lock_owner != 0) {
- 			nfs_confirm_seqid(&lsp->ls_seqid, 0);
- 			nfs4_stateid_copy(&lsp->ls_stateid, &data->res.stateid);
-@@ -7335,11 +7329,10 @@ static int _nfs4_do_setlk(struct nfs4_state *state, int cmd, struct file_lock *f
- 	msg.rpc_argp = &data->arg;
- 	msg.rpc_resp = &data->res;
- 	task_setup_data.callback_data = data;
--	if (recovery_type > NFS_LOCK_NEW) {
--		if (recovery_type == NFS_LOCK_RECLAIM)
--			data->arg.reclaim = NFS_LOCK_RECLAIM;
--	} else
--		data->arg.new_lock = 1;
-+
-+	if (recovery_type == NFS_LOCK_RECLAIM)
-+		data->arg.reclaim = NFS_LOCK_RECLAIM;
-+
- 	task = rpc_run_task(&task_setup_data);
- 	if (IS_ERR(task))
- 		return PTR_ERR(task);
-@@ -7451,6 +7444,13 @@ static int _nfs4_proc_setlk(struct nfs4_state *state, int cmd, struct file_lock
- 	up_read(&nfsi->rwsem);
- 	mutex_unlock(&sp->so_delegreturn_mutex);
- 	status = _nfs4_do_setlk(state, cmd, request, NFS_LOCK_NEW);
-+	if (status)
-+		goto out;
-+
-+	down_read(&nfsi->rwsem);
-+	request->fl_flags &= ~(FL_SLEEP | FL_ACCESS);
-+	status = locks_lock_inode_wait(state->inode, request);
-+	up_read(&nfsi->rwsem);
- out:
- 	request->fl_flags = flags;
- 	return status;
-diff --git a/include/linux/nfs_xdr.h b/include/linux/nfs_xdr.h
-index 4259917885c17..5b1acee6f4e45 100644
---- a/include/linux/nfs_xdr.h
-+++ b/include/linux/nfs_xdr.h
-@@ -563,7 +563,6 @@ struct nfs_lock_args {
- 	struct nfs_lowner	lock_owner;
- 	unsigned char		block : 1;
- 	unsigned char		reclaim : 1;
--	unsigned char		new_lock : 1;
- 	unsigned char		new_lock_owner : 1;
- };
- 
+ 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
+ 	if (status != EFI_SUCCESS)
 -- 
 2.53.0
 
