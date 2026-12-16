@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435751;
-	b=12oHZQUfgdaFwpeNBTALIUk2X+4Ir7nQ5JIk2HbkvRtd+YkEQwNyR7fsTnQwh0K4TeQW
-	 EE+HKWetsApcEUatlEEENHaRHfka/QhwImDKx3UykPY4dA2Yfr6/VS6DF9y82tuHcpRY1
-	 gtZoICBoibJ2aSQFIVPLyhodQ3gyn7/wQZALAjqNL0V6EgzxsOiA3HFQ1DDJa3eWdmBRE
-	 yLDzRRYDh6cxFYZwwnnmaKlfMBH6Be52NLCpqCyd3Nk0+GLPdKkZgqFHk7hqGPr6KQ0F7
-	 xchMm5bJqjryhFsnAqpSz60c+7JpWjqNiwO4jkLEYAyeiAFliluvMeu5XXb9CWd4ECg==
+	t=1797435754;
+	b=FLbCRIf0RgcOJRbd7Skg2DuMcTbE/MNVhDM49DW0qSH1vDE6C+06u1znNXQUYCatAqrd
+	 5xoM/HqGb9hBTeh9gMWaD8LncASQm+8NbfyL4tlnppEkuGbVXkN0/zH7D9W9NJmz3TW0x
+	 SO3zn31VnkCAq9zpjirLavXMPsvrYuu/cymD0qSsB/SaEcj1rkkgP+X5H9J3KvxUSzHh+
+	 J6TeGck4MuxYcgqfKIytpxRcfrLXVVc0XU8iawo0t4Mu6nNx/QWOZv7+5RS2gfD1EyJOV
+	 s9RI2BDOuYfeGGYHvweOsW27T3lhKRW0RSYjiP1MlzjKwMsZyyOsn4XlbMn+JjZBSSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435754;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oWgRL4J12aM3koQ6M0SRU4SlXyQqhUPs5flraGDojzE=;
-	b=g2u7p+lVPWO/teGY08EP93LfzC9p+Djyz4DDJUK+ANbHEO+mGnoSEoj43yQSkOeVjMCZ
-	 qdOQRpAd21XpLY8fEBo5VABAmJ0EEpUVFCAec/BCQ7mam1QNo4FOh6NnoiY3y3SO9862a
-	 u5ZR6Hq9uOZ4PCL7f6J/1x2Bv1R3l9CYNYKNzWk6PDpkIhwLEHURB8IPZ1K4ZSIIbfeis
-	 zrKzWy7HGrhX0RKdB/VSy8HX8S+HTc/dq6tNZbTjieRSsZ6wfL8cXMBBYgeYVLEdWmxME
-	 WiU9F8U5dXI9SzKT4oDf2owvMpjcTMDslddbMJDAGV9qZ/G16Ldh/6oP6bOf1f3u1zQ==
+	bh=bE7oGe8t4FNv+aB2IXrjWXY0M3wY44nvEurTIHeVCmc=;
+	b=GgknWpOzGjoQT3ODaDV21ExwNsXgli8XmQlc6aVj2NCXkF2PuCA/r++KsBs4NOUNqLQu
+	 vvBTzIvnkGhAgatp4TYWkTcX5h8jDpKiIe0mhtjcXocd0eJtR17YoWtI2MJswNg/4Hg+7
+	 vkC5oVDO8oBYDtdrt7aGHwmLZSR6GPURsgPsdcmnRREO7eynw2kaxm9862t4orjq7Erqd
+	 eObyxOpIc9CwGP5Y0QSJM3vDTBb2dExVhbrBgUxwoUrFWDEiibLultHWhlHtrVkG6mdPx
+	 p89BGtMYlItjaQVao6FO6G9EFs6vzvkn7uUe5OvAECYGnUQbboRkLzhc24ndntG/Ufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dQ/OP6Rm";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ejZ9E2Of;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44BF606A321;
-	Wed, 16 Dec 2026 15:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576A8606A321;
+	Wed, 16 Dec 2026 15:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dQ/OP6Rm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4FF31F01562;
-	Wed, 16 Dec 2026 15:42:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ejZ9E2Of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AACF21F01562;
+	Wed, 16 Dec 2026 15:42:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435751;
-	bh=oWgRL4J12aM3koQ6M0SRU4SlXyQqhUPs5flraGDojzE=;
+	s=korg; t=1797435754;
+	bh=bE7oGe8t4FNv+aB2IXrjWXY0M3wY44nvEurTIHeVCmc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dQ/OP6Rm7Nq8eyGbWERgCMVImnVytTASFs7D3tGNFEAyRno+56HWINfVGmg9dpAwq
-	 gb1K7TsPday3zDk067eKf1bOkG7o+2gy1vSdmV4UUvr0c+r96l3AhZxVrz9ZY9nKeg
-	 uyJbngCztfgD/hbHBkhukjkJqqFbyN+LqHvAYp3k=
+	b=ejZ9E2OfQYh0E83lvYwJ7GRsP6NY5xYs0WEX1NTBwFvu6MY9tmgJF6M4URm2h0G+y
+	 yidTfKam3Jn3UXWjAhgwcRjleofGsWUG+t+8NCMsBCUpzV5f8KMM9HdSimI/pS2t+P
+	 Bj+ol37N53k1ZOwPVROEF18knbon59Y2mit4Nlxw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Luo <luob87709@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 0810/1124] tracing: Sync and disable fsnotify_work before removing trace instance
-Date: Wed, 16 Dec 2026 15:49:11 +0100
-Message-ID: <20261216145403.121819970@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Subject: [PATCH 7.3 0811/1124] uprobes: Add missing read memory barrier in prepare_uprobe()
+Date: Wed, 16 Dec 2026 15:49:12 +0100
+Message-ID: <20261216145403.146265601@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,119 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bin Luo <luob87709@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit a559f93c571944445902b4da4e08ddf7c4f94e3b upstream.
+commit 5dacbe2d94faa2bf32c2b577f8536873ad1ea6da upstream.
 
-Dynamic tracefs instances create a "tracing_max_latency" file via
-trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and
-tr->fsnotify_work. Whenever a snapshot or max latency update triggers
-latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler
-queues tr->fsnotify_work onto fsnotify_wq to call
-fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY).
+prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN to
+serialize concurrent callers (for example, register_for_each_vma() and
+uprobe_mmap()). The writer populates uprobe->arch, issues a memory
+barrier, and sets UPROBE_COPY_INSN in uprobe->flags.
 
-However, __remove_instance() never synchronizes tr->fsnotify_irqwork or
-cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and
-kfree(tr). When an instance is removed shortly after a snapshot or
-latency update (for example, mkdir + echo 1 > snapshot + rmdir),
-kfree(tr) frees an active work_struct and latency_fsnotify_workfn()
-subsequently runs on the freed trace_array / removed dentry:
+However, the lockless fast path at the start of prepare_uprobe() tests
+UPROBE_COPY_INSN and returns 0 without a paired read/acquire memory
+barrier. On weakly-ordered architectures, a concurrent caller taking the
+fast path can observe UPROBE_COPY_INSN set while subsequently reading
+stale or uninitialized fields from uprobe->arch (for instance,
+auprobe->bpinsn in ARM's set_swbp()).
 
-  [    3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170
-  [    3.994370]  kfree+0x2e0/0x530
-  [    4.000631]  __remove_instance+0x6d4/0x960
-  [    4.007053]  instance_rmdir+0x94/0xd0
-  [    4.014144]  tracefs_syscall_rmdir+0xe4/0x1a0
-  ...
-  [    4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
-  [    5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn
-  [    5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170
+Use test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) on the fast path
+of prepare_uprobe() and switch the writer side from smp_wmb() to
+smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN, &uprobe->flags)
+to form a standard release/acquire pair. Also convert handle_swbp() from
+test_bit() + smp_rmb() to test_bit_acquire() for consistency.
 
-Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via
-irq_work_sync() and disable/wait for tr->fsnotify_work via
-disable_work_sync() before clearing tr->d_max_latency. Call it after
-stopping tracers and event triggers and before tracefs_remove(tr->dir)
-in __remove_instance() and in the trace_array_create_dir() error path.
-Also guard latency_fsnotify() against a NULL tr->d_max_latency in case
-trace_create_file() fails or an early trace_array has not created its
-tracefs files yet.
-
+Closes: https://sashiko.dev/#/bug/linux-68084e34-bdf9-4e4a-8740-e4208f044e15
+Fixes: 4710f05fd146 ("uprobes: Fix prepare_uprobe() race with itself")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 Cc: stable@vger.kernel.org
-Fixes: 91edde2e6ae1 ("ftrace: Implement fs notification for tracing_max_latency")
-Link: https://patch.msgid.link/20261209043233.384-1-luob87709@gmail.com
-Signed-off-by: Bin Luo <luob87709@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Link: https://patch.msgid.link/179636411309.1272823.9341041910865477849.stgit@mhiramat.c.googlers.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c          |    2 ++
- kernel/trace/trace.h          |    2 ++
- kernel/trace/trace_snapshot.c |   13 ++++++++++++-
- 3 files changed, 16 insertions(+), 1 deletion(-)
+ kernel/events/uprobes.c |   24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -8721,6 +8721,7 @@ static int trace_array_create_dir(struct
- 	ret = __update_tracer(tr);
- 	if (ret) {
- 		event_trace_del_tracer(tr);
-+		trace_destroy_maxlat_file(tr);
- 		tracefs_remove(tr->dir);
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -1101,7 +1101,11 @@ static int prepare_uprobe(struct uprobe
+ {
+ 	int ret = 0;
+ 
+-	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
++	/*
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * below so stores to &uprobe->arch are visible to callers.
++	 */
++	if (test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
  		return ret;
- 	}
-@@ -8956,6 +8957,7 @@ static int __remove_instance(struct trac
- 	event_trace_del_tracer(tr);
- 	ftrace_clear_pids(tr);
- 	ftrace_destroy_function_files(tr);
-+	trace_destroy_maxlat_file(tr);
- 	tracefs_remove(tr->dir);
- 	free_percpu(tr->last_func_repeats);
- 	free_trace_buffers(tr);
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -895,6 +895,7 @@ static inline bool tracer_uses_snapshot(
- }
- void trace_create_maxlat_file(struct trace_array *tr,
- 			      struct dentry *d_tracer);
-+void trace_destroy_maxlat_file(struct trace_array *tr);
- #else
- static inline bool tracer_uses_snapshot(struct tracer *tracer)
- {
-@@ -902,6 +903,7 @@ static inline bool tracer_uses_snapshot(
- }
- static inline void trace_create_maxlat_file(struct trace_array *tr,
- 					    struct dentry *d_tracer) { }
-+static inline void trace_destroy_maxlat_file(struct trace_array *tr) { }
- #endif
  
- void trace_last_func_repeats(struct trace_array *tr,
---- a/kernel/trace/trace_snapshot.c
-+++ b/kernel/trace/trace_snapshot.c
-@@ -382,7 +382,7 @@ late_initcall_sync(latency_fsnotify_init
+ 	/* TODO: move this into _register, until then we abuse this sem. */
+@@ -1121,7 +1125,11 @@ static int prepare_uprobe(struct uprobe
+ 	if (ret)
+ 		goto out;
  
- void latency_fsnotify(struct trace_array *tr)
- {
--	if (!fsnotify_wq)
-+	if (!fsnotify_wq || !tr->d_max_latency)
- 		return;
- 	/*
- 	 * We cannot call queue_work(&tr->fsnotify_work) from here because it's
-@@ -408,6 +408,17 @@ void trace_create_maxlat_file(struct tra
- 					      &tracing_max_lat_fops);
- }
+-	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
++	/*
++	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
++	 * prepare_uprobe() and handle_swbp().
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
  
-+void trace_destroy_maxlat_file(struct trace_array *tr)
-+{
-+#ifdef LATENCY_FS_NOTIFY
-+	if (tr->d_max_latency) {
-+		irq_work_sync(&tr->fsnotify_irqwork);
-+		disable_work_sync(&tr->fsnotify_work);
-+	}
-+#endif
-+	tr->d_max_latency = NULL;
-+}
-+
- /*
-  * Copy the new maximum trace into the separate maximum-trace
-  * structure. (this way the maximum trace is permanently saved,
+  out:
+@@ -2770,18 +2778,14 @@ static void handle_swbp(struct pt_regs *
+ 	 * TODO: move copy_insn/etc into _register and remove this hack.
+ 	 * After we hit the bp, _unregister + _register can install the
+ 	 * new and not-yet-analyzed uprobe at the same address, restart.
+-	 */
+-	if (unlikely(!test_bit(UPROBE_COPY_INSN, &uprobe->flags)))
+-		goto out;
+-
+-	/*
+-	 * Pairs with the smp_wmb() in prepare_uprobe().
+ 	 *
+-	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * in prepare_uprobe(). Guarantees that if we see UPROBE_COPY_INSN set,
+ 	 * we must also see the stores to &uprobe->arch performed by the
+ 	 * prepare_uprobe() call.
+ 	 */
+-	smp_rmb();
++	if (unlikely(!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags)))
++		goto out;
+ 
+ 	/* Tracing handlers use ->utask to communicate with fetch methods */
+ 	if (!get_utask())
 
 
