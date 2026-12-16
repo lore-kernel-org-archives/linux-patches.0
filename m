@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436371;
-	b=M6i/WXOMhLOeGFJkMyg2gewjrbkAEATC4d8fUZjZXxYIgPGGVPiF1wfbLY2fDFJLJqP6
-	 59vI7j8pOuRZWZ6w4ClH0qUHtyQ+icc+JBoT6pOUljj1rITODfB6mDgnFtqZMrRBoQGac
-	 IH0wOwMIYpkwgCt9Fl4c4ZVZ1E5CAGNWPFAgCSEPCvuIRyOzYAyE0AXUYM2jfXvZSzKya
-	 p3ZqwVp6NbPJrU86Jw4Y9/EqF8oIGLb7GgteoMVsXXBTrFukGUCnePzLzm2RK+yQ098SR
-	 Vb98LjXlA5mlSNNQwLCkJZO0ny75DGBauwxZ9fEku1SinQ3RKXg+aMaHEHlUm4vr9MQ==
+	t=1797436373;
+	b=QSwkvB0DgzZBwnKjfP4nzfi3pNBD3LmX3zpYQX/OQbq0m1fWJsfd4gW1fUgCxLUyNfUG
+	 9YY4y0vcfxaypWXapYS1UVUrT29OBCmygTKLeazmAomoTO9K3DSHvwOIotmrOf7yzsYB2
+	 wGN3uLw38CE/6loshf0Sv8sirJsQ20xn4DnJoQWWVcinu1UsVcEVbt9YsQxGPS6c9toY1
+	 Qb6SD6DjIpLIVJID/Fo2ZJYnC7EASlvv8aWmvd5T0b61FJS1wNCt0DBLxOTy4OepWg7m6
+	 9MdK8xasTRiMlSytJiYUSNRuxCGiTh70w3D98y9AKbm28wmZQyDb8tr5ffLkRJ7Me4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436371;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2Gjcwc7i5ePbsccZfMtp31CTiKpxQIqGtYWZlN1fk0I=;
-	b=Oi9ECThqD7NRupYxc9eXBWFX+4XjnlZnl1EBHvcIY5NWMR2almAj4VrYrTrId7/W/M3g
-	 QUsNal5bLWlFmuIIY1q5/TKVKqDhOZpwolU1lCd1V1nGDtoySfEd2SNKAYdycDQ846wbt
-	 fLpYd/Q8ec9zZyOgUEkO8kfeONWmyRziZsJmekzjGaKijvgay/C0c6W2JqP1qHy9ViCCn
-	 ywGDNz8l7Lj9TRXxpSK3ZMHXrw16PmF5EiLI214Zj95aEu0HaQ3sAr+EVR6j8ad/nkOFd
-	 zOCHgd3Tx9DTrNfVfrvy00dU5qMzPojR0AsbP646BH4i/S3IBs07zglvwJzcNT8Iumw==
+	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
+	b=dL8hTjgnYyV8gOkB9WR4z4ANQIPHfbv4zcV8IaPZdoIc4gf5NhagFATo968RakHboFx8
+	 K0CnrpFofqeXnHQsK/56HiBcio6KbkW8RPHWrqpRoyCEXzwuxcX5oCtHmVXfnwMSb5K8a
+	 7MT0R7MHa/Q4Y/t2AvwIVxs72dWestUKPHSnjA+tpmyasD0PeU23T4ANpBcT/E/NxpUdM
+	 BX9fWZea6leHBwCC8ZfP1+TGWkIVT9ZRK8VFOyqG7wv/UJlNQOxrPB5O07XCmiaj77MVV
+	 CSSoe8O6cfxeDt4WZRQ3maTraSjt57mMF57t7NmTQRi5wsAtH5GvzE2NLC3yyDnkk5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aahdv6me;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E875D606A327;
-	Wed, 16 Dec 2026 15:52:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BD0606A320;
+	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aahdv6me
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B3F1F00936;
-	Wed, 16 Dec 2026 15:52:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3171A1F01562;
+	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436370;
-	bh=2Gjcwc7i5ePbsccZfMtp31CTiKpxQIqGtYWZlN1fk0I=;
+	s=korg; t=1797436373;
+	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aahdv6meBBBuphtijUtfS6VubjAHJDFHRK0gpZ0IvA+/3AYCCgSv/v5mBwwp42RL0
-	 7zK7+2XK+pv5YKNBBOjp+fThrNpkcExKpVpG1bQZTbi/++4A2fsB36TEqS3LK9i/5L
-	 ++wj1kUNVtXy2UjhNidsyKUxOTS4EWYjA1h++R0k=
+	b=SaWRYFFzVvwmBPJyVzZR8OdMeTKdcuPOTtDwI6phTVJTKmNi9kc2kkvsjm4C9pLvW
+	 JVS86k5zJxDCS7Ftc5t7El5V1m+mBI+idcP1tfhpk/VOt/sJmyFGKkUDY+woao2g6T
+	 P2k5zgFmKRjt+yVIGySs7QYzCsBwHjAPqElKgVsY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
+	Mark Bundschuh <mkbund@amazon.com>,
 	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 1033/1124] smb: client: fix shift of SID authority[0] in sid_to_key_str()
-Date: Wed, 16 Dec 2026 15:52:54 +0100
-Message-ID: <20261216145408.636514434@linuxfoundation.org>
+Subject: [PATCH 7.3 1034/1124] smb: client: handle zero DataOffset in CIFSSMBRead()
+Date: Wed, 16 Dec 2026 15:52:55 +0100
+Message-ID: <20261216145408.662788110@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,49 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Mark Bundschuh <mkbund@amazon.com>
 
-commit b2599ac91a8f489e7c65e3adf999d48cf060173b upstream.
+commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f upstream.
 
-sid_to_key_str() builds the description of the cifs.idmap key from a
-SID. The identifier authority is a 48-bit big-endian number held in six
-bytes, and the function assembles it by shifting authority[5]..[1] by 0,
-8, 16, 24 and 32 bits. authority[0] is then shifted by 48 instead of 40,
-which leaves bits 40-47 empty and puts the top byte in bits 48-55.
+commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
+CIFSSMBRead()") rejects any reply whose DataOffset points inside the
+READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
+of 0 for a read at or beyond EOF, which cifs_readv_receive() and
+SMB2_read() both accept by treating the data as starting right after the
+header.
 
-A SID whose first authority byte is not zero is therefore converted to
-the wrong string, and the idmap upcall is asked to map a SID other than
-the one the server sent.
+Handle it the same way in CIFSSMBRead() rather than rejecting it, and
+keep the check that DataOffset + DataLength lies within the received
+response.
 
-The value can also need 14 hex digits, while SID_STRING_BASE_SIZE
-reserves room for "-0x" plus 12. With a revision of two or three digits
-the string no longer fits and sprintf() writes one or two bytes past
-the size requested from kmalloc().
-
-Shift authority[0] by 40 so that the authority is the 48-bit value the
-comment and the buffer size expect.
-
-Found by a static analysis tool.
-
-Fixes: 193cdd8a2930 ("cifs: fix SID binary to string conversion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifsacl.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/client/cifssmb.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/fs/smb/client/cifsacl.c
-+++ b/fs/smb/client/cifsacl.c
-@@ -148,7 +148,7 @@ sid_to_key_str(struct smb_sid *sidptr, u
- 	id_auth_val |= (unsigned long long)sidptr->authority[3] << 16;
- 	id_auth_val |= (unsigned long long)sidptr->authority[2] << 24;
- 	id_auth_val |= (unsigned long long)sidptr->authority[1] << 32;
--	id_auth_val |= (unsigned long long)sidptr->authority[0] << 48;
-+	id_auth_val |= (unsigned long long)sidptr->authority[0] << 40;
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1737,6 +1737,9 @@ CIFSSMBRead(const unsigned int xid, stru
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
  
- 	/*
- 	 * MS-DTYP states that if the authority is >= 2^32, then it should be
++		if (data_offset < sizeof(*pSMBr))
++			data_offset = sizeof(*pSMBr);
++
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+@@ -1745,8 +1748,7 @@ CIFSSMBRead(const unsigned int xid, stru
+ 			rc = smb_EIO2(smb_eio_trace_read_overlarge,
+ 				      data_length, count);
+ 			*nbytes = 0;
+-		} else if (data_offset < sizeof(*pSMBr) ||
+-			   (size_t)data_offset + data_length > rsp_iov.iov_len) {
++		} else if ((size_t)data_offset + data_length > rsp_iov.iov_len) {
+ 			/* check that the data lies within the received response */
+ 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
+ 				 __func__, data_offset, data_length, rsp_iov.iov_len);
 
 
