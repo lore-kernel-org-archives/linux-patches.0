@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433732;
-	b=AtFsOFCeBiaXPoFR9i1uj0vk9Ql0xjp2vRDUPfn1qYdc5Lz6wFW4ja1GDzb3YvCGHvyD
-	 Wtf9hC+y97z29Ok/HN6zrlhlc15N+kYpo3sVfgra5TusycxFTT9u1C2c4B6364zZf4neP
-	 Gxr8zQiNHMwqfGd5N0z8r0ANB/6DYizrpyCK5MjY6k1/B1r64YkrO/IEFRcci/4LbAF8x
-	 pEwTF+OXok5CBw2ezw/+a9wvBEEvjU3Iq20iBP+Ku7fYtn70+hZIHSkavLCpySZwgykCi
-	 qOz4mbU1EOOn9qIqbA+tL0NLudHvvcuX3MZKUY7aS6m9OZxEb4CU1p1FyTwehjKsAZw==
+	t=1797433735;
+	b=DEbHxVNwlF7QeUyl0QBuIYGoDtqbdvPurlpnPb45ZYqcP8iaoK9AN6GFluB8TmQZZH7M
+	 NVDgOIVwlSeDs8m2/kZ7R7TFKcHP1ss455qJm9NZvVeZCIlBjv1bDU4yfKmOtMoy83Fne
+	 Og7xRAV93mVc+wxUEhFWSvZM1PdTeIT4kV9c9eDwZKBVhSMTOOYeb8cFK5TZR8lOjU2Zq
+	 Yy24V76iq8zJ7XT1HXTPoMjcxnHVWCrjXFWN9aZcZ3MRU4FDYYZ9NVLQdpHSr0A14hVD5
+	 qFCQe7cKOSi754iLHhMjqvAL32RQcptOvWJ2YHlgVilfsVI7EIPutTdWwWYhg8GQj9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZDHQYDqkD2rIBsKFrKWX8ZP2oPDjOJ1KqrTFezbmPGM=;
-	b=DIST6ivx02gU/Jlapuv09QjelVMEl+s277GIl/3NhNtHjxbMKPD+4nemqDPLl/J6FcUy
-	 CG/vy3C8A1vFCxqrtH88RLjL5R+WJFHP022bD+H0hH1yNVDcqjNYxMLMrsHadiq9vgpXY
-	 EeLvnwy83zkK5B3yQnknJhiW3vyX36J7WPJiAnSedrMqBRrI538qPNaC/PMwEe9R+IpqV
-	 e6sZgZ3VOPF9r9FsYfE436XDbJZxFqt5Thc4qMH3wXsuZdFlhVZtsDCuj7a7yIMbSx1rG
-	 p3fCot2GUokGXFEpd0Gupm0lGx9KLQqIXe8+kkT3DrqzeOZRoA3uD6ayPXyNLVZh14w==
+	bh=k0h8UV37RY9GwvDeYIuOkhijli13NUz5ZzWuyroMTXw=;
+	b=WfTzKnj769W1FclsokN52Du6a334wH7cpvULVc1p1Aj+KfLcEChzc3jM04iYqkDsSxSP
+	 14SZPeirnRDGVa4wVrNZHSGOgvISvRBCRgUdx2m1CLlCLVOq5JJwE6/3ARYi+pqrz9fvi
+	 6xZyLM20GJtOjRNrn8GQeshwYfYf4dTA8suKuRUEiNKFERFR782Y91n3SxBXsA55C9yJ5
+	 oalBn0xYVa6K5K0fTA3ikB+vPb5S47xuJvgigwQfmaQjI4UxvE0SkcFAYMqlihA5Z2Sj1
+	 CAvi/MzTsJ2etwUdHIDkUCq9NrVKUzqbyQQYM0+k63Pb2uqs/DaN9uBDQums9dbB0cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yTPr1hC/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Gg/45FKs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E8C606A320;
-	Wed, 16 Dec 2026 15:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C1F606A31D;
+	Wed, 16 Dec 2026 15:08:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTPr1hC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761161F01562;
-	Wed, 16 Dec 2026 15:08:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gg/45FKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E701F00936;
+	Wed, 16 Dec 2026 15:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433732;
-	bh=ZDHQYDqkD2rIBsKFrKWX8ZP2oPDjOJ1KqrTFezbmPGM=;
+	s=korg; t=1797433734;
+	bh=k0h8UV37RY9GwvDeYIuOkhijli13NUz5ZzWuyroMTXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yTPr1hC/SJ7cRJfGSBehfu4Vvrhpg27DXb1nc7+9CSlcoCD88VVI645+8HuW9Kwub
-	 vNAkb631nxeKNoZM4g3pypszWH4z63U6//uVfA596ShFaLI/gawWjUlPXypV/hkcRB
-	 OeYKvJDJf4/qtCHeKoH6o4E0Aivl2OxC3Q0NdzSc=
+	b=Gg/45FKsUYMVbUNIPe9e5yKAoeCUpMw+aKBI4Gt/2+volEI4SDiHDWigYRBUlOdKE
+	 X9WxyuFNzKJYfhww0cVNpJBxvGAmhoE3WPEk0NmMQDP3YVjxY/Rbz5OKjc4rssMekb
+	 lumeQ7A3xURX8ZIEXWlA1Cb6iOxWoH+qioNuLVxs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shay Drory <shayd@nvidia.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0309/1124] net/mlx5e: rep, Fix races between devcom PAIR event and uplink close
-Date: Wed, 16 Dec 2026 15:40:50 +0100
-Message-ID: <20261216145350.193701256@linuxfoundation.org>
+Subject: [PATCH 7.3 0310/1124] ASoC: mediatek: mt8195: Fix ETDM3_OUT DAI startup error
+Date: Wed, 16 Dec 2026 15:40:51 +0100
+Message-ID: <20261216145350.217589648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,161 +69,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shay Drory <shayd@nvidia.com>
+From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
 
-[ Upstream commit 5e9b2ad9b8384cd3c417cd5e2c3bc7eee4a72791 ]
+[ Upstream commit 1d1b67dcd40ae9a8dfcc823d913852b2ead05bcb ]
 
-mlx5e_sqs2vport_stop() frees each rep_sq and its per-peer send-to-vport
-rules (rep_sq->sq_peer) while holding only the uplink's priv->state_lock
-(it runs from the ndo_stop -> mlx5e_deactivate_priv_channels ->
-mlx5e_rep_deactivate_channels path).
+mtk_dai_hdmitx_dptx_startup(), used by both ETDM3_OUT and DPTX DAI as
+startup callbacks, calls mtk_dai_etdm_enable_mclk() to enable the MCLK
+clock linked to the giveb DAI.
+For ETDM3_OUT DAI case, mtk_dai_etdm_enable_mclk() always returns
+EINVAL error because no clock divider is mapped for this DAI in
+mtk_dai_etdm_get_clkdiv_id_by_dai_id(), contrary to DPTX DAI that has
+one mapped, and this lookup failure is processed as an error.
 
-The same rep_sq->sq_peer entries are inserted and erased by the devcom
-ESW_OFFLOADS PAIR/UNPAIR handler (mlx5e_vport_rep_event_pair/unpair),
-which runs under the devcom component write semaphore and takes no
-state_lock. The two lock sets are disjoint, so closing the uplink of one
-eswitch can run concurrently with a pairing/unpairing event driven by
-the peer eswitch, both mutating the same rep's vport_sqs_list / sq_peer.
-This is a use-after-free: one side frees rep_sq / sq_peer while the
-other walks the list or inserts/erases the xarray.
+Since commit 1d6f1785d903 ("ASoC: mediatek: mt8195: Fix HDMI TX startup
+error handling"), mtk_dai_hdmitx_dptx_startup() now propagates the
+error returned by mtk_dai_etdm_enable_mclk() and it leads the ETDM3_OUT
+DAI startup to fail systematically. The error was previously present
+but since it was silently ignored, the startup sequence could continue
+anyway.
 
-The add side (mlx5e_sqs2vport_start) is not safe either. It takes the
-devcom read semaphore only via mlx5_devcom_for_each_peer_begin(), which
-is gated on comp->ready. The PAIR handler does all of its rep work
-before setting ready, so a first-time PAIR runs with ready == false and
-start can list_add() into vport_sqs_list while the handler walks it.
+Same thing also occurs in mtk_dai_hdmitx_dptx_shutdown(), when calling
+mtk_dai_etdm_disable_mclk(), that also returns EINVAL for this DAI and
+for the same reason. But its return code is not checked in
+mtk_dai_hdmitx_dptx_shutdown, so the error has no effect.
 
-Add mlx5_devcom_comp_read_lock/unlock(), which take the component
-semaphore for read regardless of ready, and hold it across both
-mlx5e_sqs2vport_start() and mlx5e_sqs2vport_stop(). Start still adds
-peer rules only when the component is ready, now checked under the
-lock.
+Since there is no need to enable or disable the MCLK for ETDM3_OUT DAI,
+and no benefit to handle a systematic error, that could be avoided in
+the first place, add dedicated startup and shutdown callbacks to only
+perform the needed actions for this DAI.
 
-Lock ordering is preserved: start already took state_lock -> comp->sem
-(read); stop now does the same. The event handler takes comp->sem and
-never state_lock, so there is no inversion.
-
-Fixes: 898b07861565 ("net/mlx5: Add send to vport rules on paired device")
-Signed-off-by: Shay Drory <shayd@nvidia.com>
-Reviewed-by: Moshe Shemesh <moshe@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261112182403.3646298-1-tariqt@nvidia.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 1d6f1785d903 ("ASoC: mediatek: mt8195: Fix HDMI TX startup error handling")
+Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Acked-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://patch.msgid.link/20261112-mt8195-dai-etdm-fix-startup-v1-1-2a9fb98b9f6e@collabora.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_rep.c  | 21 ++++++++++---------
- .../ethernet/mellanox/mlx5/core/lib/devcom.c  | 14 +++++++++++++
- .../ethernet/mellanox/mlx5/core/lib/devcom.h  |  2 ++
- 3 files changed, 27 insertions(+), 10 deletions(-)
+ sound/soc/mediatek/mt8195/mt8195-dai-etdm.c | 30 +++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-index a50a42581528a..962c70b9b5661 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.c
-@@ -506,10 +506,11 @@ static int mlx5e_sqs2vport_start(struct mlx5_eswitch *esw,
- 				 struct mlx5_eswitch_rep *rep,
- 				 u32 *sqns_array, int sqns_num)
- {
-+	struct mlx5_devcom_comp_dev *devcom = esw->devcom;
- 	struct mlx5_flow_handle *flow_rule;
- 	struct mlx5e_rep_priv *rpriv;
- 	struct mlx5e_rep_sq *rep_sq;
--	bool devcom_locked = false;
-+	bool peers_ready;
- 	int err;
- 	int i;
- 
-@@ -518,9 +519,8 @@ static int mlx5e_sqs2vport_start(struct mlx5_eswitch *esw,
- 
- 	rpriv = mlx5e_rep_to_rep_priv(rep);
- 
--	if (mlx5_devcom_comp_is_ready(esw->devcom) &&
--	    mlx5_devcom_for_each_peer_begin(esw->devcom))
--		devcom_locked = true;
-+	mlx5_devcom_comp_read_lock(devcom);
-+	peers_ready = mlx5_devcom_comp_is_ready(devcom);
- 
- 	for (i = 0; i < sqns_num; i++) {
- 		rep_sq = kzalloc_obj(*rep_sq);
-@@ -541,7 +541,7 @@ static int mlx5e_sqs2vport_start(struct mlx5_eswitch *esw,
- 		rep_sq->sqn = sqns_array[i];
- 
- 		xa_init(&rep_sq->sq_peer);
--		if (devcom_locked) {
-+		if (peers_ready) {
- 			err = mlx5e_sqs2vport_add_peers_rules(esw, rep, rep_sq, i);
- 			if (err) {
- 				mlx5_eswitch_del_send_to_vport_rule(rep_sq->send_to_vport_rule);
-@@ -554,16 +554,13 @@ static int mlx5e_sqs2vport_start(struct mlx5_eswitch *esw,
- 		list_add(&rep_sq->list, &rpriv->vport_sqs_list);
- 	}
- 
--	if (devcom_locked)
--		mlx5_devcom_for_each_peer_end(esw->devcom);
-+	mlx5_devcom_comp_read_unlock(devcom);
- 
- 	return 0;
- 
- out_err:
- 	mlx5e_sqs2vport_stop(esw, rep);
--
--	if (devcom_locked)
--		mlx5_devcom_for_each_peer_end(esw->devcom);
-+	mlx5_devcom_comp_read_unlock(devcom);
- 
- 	return err;
- }
-@@ -630,8 +627,12 @@ mlx5e_remove_sqs_fwd_rules(struct mlx5e_priv *priv)
- 	struct mlx5_eswitch *esw = priv->mdev->priv.eswitch;
- 	struct mlx5e_rep_priv *rpriv = priv->ppriv;
- 	struct mlx5_eswitch_rep *rep = rpriv->rep;
-+	struct mlx5_devcom_comp_dev *devcom;
- 
-+	devcom = esw->devcom;
-+	mlx5_devcom_comp_read_lock(devcom);
- 	mlx5e_sqs2vport_stop(esw, rep);
-+	mlx5_devcom_comp_read_unlock(devcom);
+diff --git a/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c b/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
+index 8fa830a575029..b0c4c3136147e 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
+@@ -2355,6 +2355,32 @@ static void mtk_dai_hdmitx_dptx_shutdown(struct snd_pcm_substream *substream,
+ 		mt8195_afe_disable_clk(afe, afe_priv->clk[cg_id]);
  }
  
- static int
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-index 75855481522b1..aed9e2a74162f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.c
-@@ -456,6 +456,20 @@ void mlx5_devcom_comp_unlock(struct mlx5_devcom_comp_dev *devcom)
- 	up_write(&devcom->comp->sem);
- }
- 
-+void mlx5_devcom_comp_read_lock(struct mlx5_devcom_comp_dev *devcom)
++static int mtk_dai_etdm3_startup(struct snd_pcm_substream *substream,
++				       struct snd_soc_dai *dai)
 +{
-+	if (!devcom)
-+		return;
-+	down_read(&devcom->comp->sem);
++	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
++	struct mt8195_afe_private *afe_priv = afe->platform_priv;
++	int cg_id = mtk_dai_etdm_get_cg_id_by_dai_id(dai->id);
++
++	if (cg_id < 0)
++		return -EINVAL;
++
++	return mt8195_afe_enable_clk(afe, afe_priv->clk[cg_id]);
 +}
 +
-+void mlx5_devcom_comp_read_unlock(struct mlx5_devcom_comp_dev *devcom)
++static void mtk_dai_etdm3_shutdown(struct snd_pcm_substream *substream,
++					 struct snd_soc_dai *dai)
 +{
-+	if (!devcom)
++	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
++	struct mt8195_afe_private *afe_priv = afe->platform_priv;
++	int cg_id = mtk_dai_etdm_get_cg_id_by_dai_id(dai->id);
++
++	if (cg_id < 0)
 +		return;
-+	up_read(&devcom->comp->sem);
++
++	mt8195_afe_disable_clk(afe, afe_priv->clk[cg_id]);
 +}
 +
- int mlx5_devcom_comp_trylock(struct mlx5_devcom_comp_dev *devcom)
+ static unsigned int mtk_dai_get_dptx_ch_en(unsigned int channel)
  {
- 	if (!devcom)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.h b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.h
-index 7a704fafdbd3a..94b0fe20cc265 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/devcom.h
-@@ -79,6 +79,8 @@ void *mlx5_devcom_get_next_peer_data_rcu(struct mlx5_devcom_comp_dev *devcom,
+ 	switch (channel) {
+@@ -2541,8 +2567,8 @@ static const struct snd_soc_dai_ops mtk_dai_hdmitx_dptx_ops = {
  
- void mlx5_devcom_comp_lock(struct mlx5_devcom_comp_dev *devcom);
- void mlx5_devcom_comp_unlock(struct mlx5_devcom_comp_dev *devcom);
-+void mlx5_devcom_comp_read_lock(struct mlx5_devcom_comp_dev *devcom);
-+void mlx5_devcom_comp_read_unlock(struct mlx5_devcom_comp_dev *devcom);
- int mlx5_devcom_comp_trylock(struct mlx5_devcom_comp_dev *devcom);
- void mlx5_devcom_comp_assert_locked(struct mlx5_devcom_comp_dev *devcom);
- 
+ static const struct snd_soc_dai_ops mtk_dai_hdmitx_dptx_ops2 = {
+ 	.probe		= mtk_dai_etdm_probe,
+-	.startup	= mtk_dai_hdmitx_dptx_startup,
+-	.shutdown	= mtk_dai_hdmitx_dptx_shutdown,
++	.startup	= mtk_dai_etdm3_startup,
++	.shutdown	= mtk_dai_etdm3_shutdown,
+ 	.hw_params	= mtk_dai_hdmitx_dptx_hw_params,
+ 	.trigger	= mtk_dai_hdmitx_dptx_trigger,
+ 	.set_sysclk	= mtk_dai_hdmitx_dptx_set_sysclk,
 -- 
 2.53.0
 
