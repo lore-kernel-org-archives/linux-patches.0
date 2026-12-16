@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443932;
-	b=3BOh4+aVPr4nUtnDiHDQnlBCwY+TQGiy4B52sAZfPVlwb8cUo9mtdv38R7TzyP5H3DIM
-	 Q64ghRuxXaAVeRsprXItYqw3p1tjqjWpYkBeofwtHYQvt4uuNm+RgbEvVj+TzPUZW5Pqv
-	 LBJ0dLF7b7jUmz0YAvVfWcMprfbdlQ3IizefV4RFF4fLSuNNvEauW2kKA/YRAAXyDUlA4
-	 waQt75NIoGVU/oSTgbTDYiA2HOiK3W35ONLGaya/UEzYjMDehbse7diizz2TwIoaAwSop
-	 Luw4ISFDnYkbbv/ivNXL/FYJChzWD0EXLBcApBgi/KS+KTLkXb9gnylRmKSLqndcYhA==
+	t=1797443935;
+	b=diCLvDJMhENV1PQ2eyqlQjIsSkTmCoWDk+L892VBaiad3/DZ9At6NFWGEd++4OpAbWua
+	 Ga3NsC2pvh4VtJtL04NrlSIr9yZGkM2NXTnxMrAaGzyIS5RSoectc+wfIsvbuOnoZVPVK
+	 LsmqC3+lbHtdGm27FpoRSjNLuGBJj5mu+6/uDThWejxd92KHVg8sQEe+Ac4i7gG0r72Ro
+	 Ow7ft/hFwmdgGf0NhVKOrlZZwJDjG8qyCX1yEMESwSRq1l8pwQvsfq529fX5tdSy73JuT
+	 aABQg5AjiENRfE9BHrXu3gFmCbVv+JMuUoE+2FboAI9YwuYGP6mvrShf2cF+X0mtCSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SB8M+3JVbovNg/QsWoP9k53D/eM9Typ6MwSLG0nuCdE=;
-	b=yXQ/6JLs15EC/LIcN6AYOaTJErFm1H+lOKvCejbkKm68LUJlfQ7H6+MlqZgxFrD4r86M
-	 yzryv9l1EF8Yz0gLgAtSHo1HFqAc/vhu3fjrhVoiQkLBn6T3VwNvI2hZNQN0RZpWlI0tT
-	 a7JZIQ1My7TS3hLzuSmQY54O6SI/hUWXjUIp9PXxk5/E93nsgF4JWfU8IeGcbki8Pumwc
-	 iLA+2BAE8GZpHve3X+uyfIvjuebxigJgQFHV6Zo+41zWoba5RxdViuf25mG/hCNmTsK4v
-	 9Tl+knTkAVB1skJcOEJ6s56RIk1GzYslJIb7nsdsO7yERriS6kM/ysLDvMF5oxsP/6w==
+	bh=a6vrRTEDnpW33eHeZ0pfuNc0E7+ZarYLemquopWqmpk=;
+	b=yqpddqIq+ExaHE9eZ22jjFYMtl3XYn/Hmt1U6I0l14aLEry+Ub8s2NWji4EA1yglUaOi
+	 2bIL1LgKNxA4lFGAoO3r7B5bp2fHdCERXanJFQyTB+BttOCHX6SFB7X/rR3z4AmWOF4pG
+	 xfuBQtBRNyfGYPlOQUgUBSuniGH/9tidgiDUvADv5lLxDw5zouTofDGIWA3xwjDciptQH
+	 PJN4IqXwj3JxJwRmMEwHCf7LIqd5Wxj1Es8BTsVsIGmSvMiGntNXfpYX51WVy4ECt+rah
+	 JinHVdK0o10pfuQNCt1UMAU3ge9HTdJe9wSkLcmxaOHgyTpf95N5m8FLJazzHaN00EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=px1x2YWf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0DTUjrgB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE65606A339;
-	Wed, 16 Dec 2026 17:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894CE606A339;
+	Wed, 16 Dec 2026 17:58:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=px1x2YWf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16ADC1F01565;
-	Wed, 16 Dec 2026 17:58:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0DTUjrgB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0241F00936;
+	Wed, 16 Dec 2026 17:58:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443932;
-	bh=SB8M+3JVbovNg/QsWoP9k53D/eM9Typ6MwSLG0nuCdE=;
+	s=korg; t=1797443935;
+	bh=a6vrRTEDnpW33eHeZ0pfuNc0E7+ZarYLemquopWqmpk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=px1x2YWfmyO57PJPRwct5tu/nAz9qbjGGh2+/8Axhm4ds3xAKrSqOa/pivlX6/Ja2
-	 k2D0Cod2uyFVD2NoVr3cmVJvaPte4GvB3oebVrJyags0Ca8aKpKPoaMFW/rKV1bHGM
-	 h4FpGSMsiuLQlhx9DRoLKCx9mVFR/7yFNUUOUDZs=
+	b=0DTUjrgB3KnvejFiqZ0NCeohuzF3wFy8H1kQyCiHMMNV4qNCnVdBapoBDtpzu3nmA
+	 XmAjE611TrsQjpUDGYDvERQqheQp133OxfjEB3CJMKWVy+6KkVmbadmmkD3fqLQXyd
+	 O72cf5yK03fu3z1dHb6ajr7ZMVrNq5cpgMRKIw5A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ho Jie Feng <hjf3108@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 561/631] memstick: mspro_block: dont hand a finished request back to the host
-Date: Wed, 16 Dec 2026 15:52:17 +0100
-Message-ID: <20261216145309.127148468@linuxfoundation.org>
+Subject: [PATCH 6.6 562/631] memstick: mspro_block: wait for running dispatches in mspro_block_stop()
+Date: Wed, 16 Dec 2026 15:52:18 +0100
+Message-ID: <20261216145309.152200126@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,20 +69,18 @@ Content-Transfer-Encoding: 8bit
 
 From: Ho Jie Feng <hjf3108@gmail.com>
 
-commit e9003c64510d41ffd1cd4ae1bae11648571587c1 upstream.
+commit b2500658fed1be1b79bee3a819164e5f05ae3e26 upstream.
 
-When a block request ends, mspro_block_complete_req() clears
-msb->block_req, completes card->mrq_complete and returns 0.
-Host drivers take a 0 return from memstick_next_req() to mean that
-*mrq holds a new request, so the host issues card->current_mrq again
-even though it has already finished.
+mspro_block_stop() only calls blk_mq_stop_hw_queues() once it sees that
+msb->block_req is NULL. That marks the queues stopped so that no new
+dispatch starts, but does not wait for dispatches that are already
+running. In this case, a request can start just after
+mspro_block_stop() has returned, causing a race condition.
 
-At the same time, msb->block_req being NULL allows mspro_queue_rq() to
-pass the check and queue another request, causing a race condition
-that rewrites card->current_mrq while the host is executing it.
-
-Return -EAGAIN instead, as the function already does when there is no
-block request.
+Stop the queues before checking msb->block_req, and use
+blk_mq_wait_quiesce_done() to wait for running ->queue_rq() calls to
+return. The existing loop then waits for the current request to finish
+before mspro_block_stop() returns.
 
 Fixes: d0be12274dad ("mspro_block: convert to blk-mq")
 Cc: stable@vger.kernel.org
@@ -90,19 +88,27 @@ Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memstick/core/mspro_block.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/memstick/core/mspro_block.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 --- a/drivers/memstick/core/mspro_block.c
 +++ b/drivers/memstick/core/mspro_block.c
-@@ -709,6 +709,8 @@ static int mspro_block_complete_req(stru
- 			__blk_mq_end_request(msb->block_req,
- 						errno_to_blk_status(error));
- 			msb->block_req = NULL;
-+			if (!error)
-+				error = -EAGAIN;
- 		}
- 	} else {
- 		if (!error)
+@@ -730,12 +730,13 @@ static void mspro_block_stop(struct mems
+ 	int rc = 0;
+ 	unsigned long flags;
+ 
++	blk_mq_stop_hw_queues(msb->queue);
++	blk_mq_wait_quiesce_done(&msb->tag_set);
++
+ 	while (1) {
+ 		spin_lock_irqsave(&msb->q_lock, flags);
+-		if (!msb->block_req) {
+-			blk_mq_stop_hw_queues(msb->queue);
++		if (!msb->block_req)
+ 			rc = 1;
+-		}
+ 		spin_unlock_irqrestore(&msb->q_lock, flags);
+ 
+ 		if (rc)
 
 
