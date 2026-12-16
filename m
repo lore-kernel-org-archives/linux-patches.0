@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440521;
-	b=X6155XWVATbhMR2E0Eo6zjBjwIm2lHR9CYayHQ/lW5SsD1sddq4mf5cZl95bYznbTgFx
-	 dKxsIDyGjdjlf61gYGoNaK3UG0/0Effl7QydSiPRvWKYzI1XkbcPlm8LIjG2HdRRYEHwt
-	 J86k3j5autaoft/UUm/MECYObYLzWyQC0B4laxHbVuhUdDftELP5IuA9zIkbOLWIWYGkq
-	 ybSpIWtjKQsi+joBvxjnO58kfCfy6eyy7TPWXsbcIOCLp1wYByH2Ph4yeiH6v8vEOE7um
-	 qO3dUL2ma1fKSLBBus6ZSPbQP+90qqO5pXajazN/kirEqNUpr6a9dVniqQRs07lY3cw==
+	t=1797440524;
+	b=ionDRHru9d5cUN3JbSIh0v3j2ZRdoX2VZMU/Ha1Z4iaFPEI/EvigoJgKXspGJcPLJzBK
+	 H4apSe3NBeGuHshbESVOfsbc7SuQmZ3QIdiyb54o1oBQ7f5857nvqMbx6oxSiIPbgKSzb
+	 Yhz2GcELJ6bwwkClWn4C2NqppMW0/4BVRIpxBb/VpDZZpnqVJBQhiLOpv+wZb9eVXDJ3S
+	 uIfbhsbbVEtmfUEojq+9ICOIJIPvmnCt0W35TskD7SwOm5qcSgqbWbnxkvndsXZLFKlyf
+	 N2DBTsUok5Ij0yTWBGqCAWqqu+kfOnrnppWxq6ZNL2m/6ZuvXbqTjMtuD4Ug1cX7azQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TMyKL8ufPEMIwqvGYeDfn0YmLxYBEqTWhByb5UqX3mU=;
-	b=ZjH/RvKAuLpCwJ1QauIQ8oi+xHIYtoYyve0WvCGGK6wjBbGzAEfApXmzzfNQrOE7Dg0p
-	 Huk5MXqYwy2uHyQZ9pTebs1wCbF78GF/qdqk/KQbBASmTEIdTg/9p+oYapCtf0vpQNAWF
-	 avQj5qC8wOUUlCxs/yXNDzM+vWh4LfSNlOVU7PzzmHUgu6JSFFMjEe3DB7fGzrPCWRx44
-	 9o+06hpjid1VRJZ9HyaCrCULdve9htBbuHvFzcrrz+Ui6ZeWrjQ+hAe3wrWpUm6Rv89Rg
-	 oHO4JcQPXNYBIydWYQXqlB8WtQLEf0nOm/SYusL3Y8CW80IcOEaYDQr36yEgzciVYqw==
+	bh=qFslQ2qQhwLRIkFhG/GFmkrTQbE+oMYjhL94EWf69OM=;
+	b=n+/ucBGZSCUf53FXpDNmZ9VxwTHFvOqQyjnCJdZRxssiX+IyQywCnt0SKVpb7Lf14EIH
+	 vuwEGIy+wnPEc4eTHSszvscQJ3X6OAJeSfnEzofonJUli1BUk1tFIKblRgd0WfXH6UMAG
+	 KGK0fdEBkXhmIklApd6HZWzafmsu2jILp+kw0QepWUOk0qFG/dusj6dLN2zKLNjLrAYJw
+	 NDXeu3PQCdhBJD0U0PtR8sX0iAZPAvseHD0SYwQ6MoGjAkzrcrxWVRWO6oLD89nr5PA+4
+	 je5Ttq8vgLpM3fD0Z+zhs4kUkgAUUZ+VQ0k8uADDn88ZR5MpPvu2/ZssDa4AM3qQ+sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="e2AH6j/Q";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=supfROsx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1644606A31D;
-	Wed, 16 Dec 2026 17:02:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68ABF606A31D;
+	Wed, 16 Dec 2026 17:02:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e2AH6j/Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2FE91F01562;
-	Wed, 16 Dec 2026 17:02:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=supfROsx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B949F1F00936;
+	Wed, 16 Dec 2026 17:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440521;
-	bh=TMyKL8ufPEMIwqvGYeDfn0YmLxYBEqTWhByb5UqX3mU=;
+	s=korg; t=1797440524;
+	bh=qFslQ2qQhwLRIkFhG/GFmkrTQbE+oMYjhL94EWf69OM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e2AH6j/QoCBwK+ctb4ly7N6OzrDXAVxR7CR5ZErO0lV+px0uz4/5huX0G2Qh5QBrN
-	 aAkYWPWjIvuVlDXWXK9nJbBZvjs/B5Uc+8NGW00yFtuyS84Xy5WeKGWDqJW4fkf2rO
-	 b2/s5jS7dMsnrFXtFNdlmuJiJ7QgPFBm3HKjfkzg=
+	b=supfROsxLcTxF4PQWptuZTUunUibwNijQjp67/VCCPXTkPs0bm2hN16JyxTaijCCk
+	 qXMSvWBgK14ATqCFXi+pYkFmZ5iXwrRvRQq1OQGm8f0DMoJO0wnyYwoUnQ0nd/sejm
+	 QrozEfn0BkaDctQuwc0aZjsKt98OMGjnNnshQ+XY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Atish Patra <atishp@meta.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	stable@kernel.org,
+	Dominik Maier <dmnk@google.com>,
+	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 060/747] x86/entry: Make SafeRET robust also against NMIs
-Date: Wed, 16 Dec 2026 15:42:10 +0100
-Message-ID: <20261216145307.204409269@linuxfoundation.org>
+Subject: [PATCH 6.12 061/747] mptcp: gate diag sequence counters on CAP_NET_ADMIN
+Date: Wed, 16 Dec 2026 15:42:11 +0100
+Message-ID: <20261216145307.246503806@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,292 +70,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Atish Patra <atishp@meta.com>
+From: Dominik Maier <dmnk@google.com>
 
-[ Upstream commit 86d477c009ed7f3a24b420b7f4aa314fabe36be3 ]
+[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
 
-On NMI entry, the kernel copies three exception frames which are used in
-crazy ways in order to be able to handle nested NMIs.
+In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
+subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
+to callers holding CAP_NET_ADMIN in the network namespace.
 
-However, when that handler interrupts a SafeRET sequence of a #VC
-exception, it would copy the SafeRET-unfixed rSP and rIP into those
-frames.
+However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
+mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
+.idiag_get_info does not receive the caller's net_admin status. Any
+unprivileged local user can therefore dump or query cross-UID MPTCP
+sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
+Sequence Numbers.
 
-paranoid_entry() later will fix up the original frame but the IRET frame
-which is the one actually used to return from the NMI handler remains
-unfixed, leaving the two frames inconsistent.
+Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
+already receives net_admin from inet_sk_diag_fill(), while msk never
+sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
+mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
+getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
+lookup in mptcp_diag_dump_one() remain unchanged.
 
-And because this is a #VC exception which gets to use
-__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
-code, that function will use the fixed up stack pointer from pt_regs.
+This issue was discovered with an AI-assisted code review tool (ARTIST)
+and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
+kernel modifications or error injection.
 
-However, in doing so, it will overwrite the return address which the
-stale IRET frame still needs, leading up to the NMI returning to the
-old, now stale VC stack slot.
-
-Convert the SafeRET frame fixup code to asm and change it so that it
-can get a frame passed in and it can correct it before it gets worked on
-later.
-
-And because it is an asm macro, it doesn't need the LFENCE speculation
-stopper anymore.
-
-Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
-Signed-off-by: Atish Patra <atishp@meta.com>
-Co-developed-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Cc: <stable@kernel.org>
-[ sashal: Added an include so the assembler can resolve the existing RIP and RSP offsets. ]
+Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
+Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Omitted the backlog_len access change because idiag_rqueue already uses only sk_rmem_alloc_get(sk). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/entry/entry_64.S            |  8 ++-
- arch/x86/include/asm/nospec-branch.h | 86 +++++++++++++++-------------
- arch/x86/kernel/cpu/bugs.c           | 39 -------------
- arch/x86/lib/retpoline.S             |  6 +-
- 4 files changed, 55 insertions(+), 84 deletions(-)
+ net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
-index 5c27bca6a3e7a..70f8352fec080 100644
---- a/arch/x86/entry/entry_64.S
-+++ b/arch/x86/entry/entry_64.S
-@@ -18,6 +18,7 @@
-  * - SYM_FUNC_START/END:Define functions in the symbol table.
-  * - idtentry:		Define exception entry points.
-  */
-+#include <asm/ptrace-abi.h>
- #include <linux/export.h>
- #include <linux/linkage.h>
- #include <asm/segment.h>
-@@ -936,7 +937,7 @@ SYM_CODE_START(paranoid_entry)
- 	IBRS_ENTER save_reg=%r15
- 	UNTRAIN_RET_FROM_CALL
- 
--	HANDLE_INTR_SAFERET 8(%rsp)
-+	FIXUP_INTR_SAFERET %rsp
- 
- 	RET
- SYM_CODE_END(paranoid_entry)
-@@ -1043,7 +1044,7 @@ SYM_CODE_START(error_entry)
- 
- 	VALIDATE_UNRET_END
- 
--	HANDLE_INTR_SAFERET 8(%rsp)
-+	FIXUP_INTR_SAFERET %rsp
- 
- 	cmpq	$.Lgs_change, RIP+8(%rsp)
- 	jne	.Lerror_entry_done_lfence
-@@ -1204,6 +1205,9 @@ SYM_CODE_START(asm_exc_nmi)
- 	jmp	swapgs_restore_regs_and_return_to_usermode
- 
- .Lnmi_from_kernel:
-+	/* Repair the source frame before inspecting or copying it. */
-+	FIXUP_NMI_INTR_SAFERET %rsp
-+
- 	/*
- 	 * Here's what our stack frame will look like:
- 	 * +---------------------------------------------------------+
-diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
-index ac6a67914b2d7..e7441f0c7aee9 100644
---- a/arch/x86/include/asm/nospec-branch.h
-+++ b/arch/x86/include/asm/nospec-branch.h
-@@ -184,45 +184,39 @@
-  *
-  * The Safe-RET sequence is:
-  *
-- * CALL
-- * LEA 8(%RSP), %RSP
-- * RET
-+ *	CALL	L1
-+ * L1:	LEA	8(%RSP), %RSP
-+ * L2:	RET
-  *
-- * The two CMPs below check whether RIP points to after the CALL or after the
-- * LEA.
-+ * The C equivalent of the ASM sequence below is:
-  *
-- * The LFENCE below is to address this particular speculation case:
-+ *	if (ptr->RIP > L2)	// After RET?
-+ *		goto done;
-+ *	if (ptr->RIP < L1)	// Before LEA ?
-+ *		goto done;
-+ *	if (ptr->RIP == L1)	// At LEA ?
-+ *		ptr->RSP += 8;	// Emulate LEA
-+ *	tmp = *ptr->RSP;	// Read original return IP
-+ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
-+ *	ptr->RSP += 8;		// Emulate RET
-  *
-- * 1. Userspace runs and poisons the BTB around the safe-RET routine
-- *
-- * 2. Userspace triggers some kind of exception
-- *
-- * 3. Kernel executes error_entry() and mis-speculates the branch into thinking
-- *    it actually came from kernel space
-- *
-- * 4. The kernel then further mis-speculates that the exception occurred due
-- *    to an interrupted safe-RET
-- *
-- * 5. The handle_interrupted_saferet() routine speculatively executes and
-- *    speculatively does a safe-RET. But this is unsafe since it was never
-- *    untrained.
-- *
-- * The LFENCE fixes this by ensuring step 5 is never reached speculatively.
-- * Note that this LFENCE only occurs if safe-RET was actually interrupted (so
-- * it's outside of the normal path).
-- *
-- * (The 128 below is RIP offset, used as a naked number here for ease of
-- * backporting).
-+ * This ensures that this interrupt returns to the original return IP without
-+ * resuming the interrupted safe-RET sequence.
-  */
--#define __HANDLE_INTR_SAFERET(name, pt_regs)		\
--	cmpq	$(name), 128+pt_regs;			\
--	jb	1f;					\
--	cmpq	$(name)+5, 128+pt_regs;			\
--	ja	1f;					\
--	lfence;						\
--	leaq	pt_regs, %rdi;				\
--	call	handle_interrupted_saferet;		\
--	1:
-+#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
-+	cmpq	$(name)+5, rip_offs(ptr);			\
-+	ja	2f;						\
-+	cmpq	$(name), rip_offs(ptr);				\
-+	jb	2f;						\
-+	jne	1f;						\
-+	addq	$8, rsp_offs(ptr);				\
-+	1:;							\
-+	movq	rsp_offs(ptr), %rdx;				\
-+	movq	(%rdx), %rdx;					\
-+	movq	%rdx, rip_offs(ptr);				\
-+	addq	$8, rsp_offs(ptr);				\
-+	2:
-+
- 
- #ifdef __ASSEMBLY__
- 
-@@ -319,7 +313,7 @@
- .macro CALL_UNTRAIN_RET
- #if defined(CONFIG_MITIGATION_UNRET_ENTRY) || defined(CONFIG_MITIGATION_SRSO)
- 	ALTERNATIVE_2 "", "call entry_untrain_ret", X86_FEATURE_UNRET, \
--		          "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
-+			  "call srso_alias_untrain_ret", X86_FEATURE_SRSO_ALIAS
- #endif
- .endm
- 
-@@ -353,12 +347,25 @@
- #define UNTRAIN_RET_FROM_CALL \
- 	__UNTRAIN_RET X86_FEATURE_ENTRY_IBPB, __stringify(RESET_CALL_DEPTH_FROM_CALL)
- 
--.macro HANDLE_INTR_SAFERET pt_regs
-+.macro FIXUP_INTR_SAFERET pt_regs
- #ifdef CONFIG_MITIGATION_SRSO
- 	ALTERNATIVE_2 "", \
--	__stringify(__HANDLE_INTR_SAFERET(srso_safe_ret, \pt_regs)), X86_FEATURE_SRSO, \
--	__stringify(__HANDLE_INTR_SAFERET(srso_alias_safe_ret, \pt_regs)), X86_FEATURE_SRSO_ALIAS
-+	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO, \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \pt_regs, RIP+8, RSP+8)), X86_FEATURE_SRSO_ALIAS
-+#endif
-+.endm
- 
-+/*
-+ * Note the offsets encoding below:
-+ *
-+ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
-+ * users %rdx as a temp var so it pushes it on the stack on entry).
-+ */
-+.macro FIXUP_NMI_INTR_SAFERET fptr
-+#ifdef CONFIG_MITIGATION_SRSO
-+	ALTERNATIVE_2 "", \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO, \
-+	__stringify(__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \fptr, RIP-RIP+8, RSP-RIP+8)), X86_FEATURE_SRSO_ALIAS
- #endif
- .endm
- 
-@@ -696,7 +703,6 @@ static __always_inline void x86_idle_clear_cpu_buffers(void)
- 
- void srso_safe_ret(void);
- void srso_alias_safe_ret(void);
--void handle_interrupted_saferet(struct pt_regs *regs);
- 
- #endif /* __ASSEMBLY__ */
- 
-diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
-index 9a0abeaccd6ff..12544fdcadd6a 100644
---- a/arch/x86/kernel/cpu/bugs.c
-+++ b/arch/x86/kernel/cpu/bugs.c
-@@ -3523,42 +3523,3 @@ void __warn_thunk(void)
+diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
+index 0566dd793810a..4763933742096 100644
+--- a/net/mptcp/mptcp_diag.c
++++ b/net/mptcp/mptcp_diag.c
+@@ -200,7 +200,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
+ 				void *_info)
  {
- 	WARN_ONCE(1, "Unpatched return thunk in use. This should not happen!\n");
+ 	struct mptcp_sock *msk = mptcp_sk(sk);
+-	struct mptcp_info *info = _info;
+ 
+ 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
+ 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
+@@ -216,11 +215,29 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
+ 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
+ 		}
+ 	}
++}
+ 
+-	if (!info)
+-		return;
++static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
++			      struct sk_buff *skb)
++{
++	struct mptcp_sock *msk = mptcp_sk(sk);
++	struct mptcp_info *info;
++	struct nlattr *attr;
+ 
++	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
++				 sizeof(struct mptcp_info), INET_DIAG_PAD);
++	if (!attr)
++		return -EMSGSIZE;
++
++	info = nla_data(attr);
+ 	mptcp_diag_fill_info(msk, info);
++	/* Only export seq related counters to user with CAP_NET_ADMIN */
++	if (!net_admin) {
++		info->mptcpi_write_seq = 0;
++		info->mptcpi_snd_una = 0;
++		info->mptcpi_rcv_nxt = 0;
++	}
++	return 0;
  }
--
--#ifdef CONFIG_MITIGATION_SRSO
--/*
-- * Called during exception/interrupt entry if interrupted during the
-- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
-- *
-- *	CALL
-- *	LEA 8(%RSP), %RSP
-- *	RET
-- *
-- * An interrupt after the CALL or after the LEA could potentially lead
-- * to branch predictor poisoning and results in the sequence not being
-- * able to be safely resumed.
-- *
-- * Therefore, modify the regs state as if the remaining part of the
-- * safe-RET sequence executed so the interrupt returns back to the
-- * desired return target, instead of the to the safe-RET sequence.
-- */
--void noinstr handle_interrupted_saferet(struct pt_regs *regs)
--{
--	unsigned long rip = regs->ip;
--
--	if (rip == (unsigned long) srso_safe_ret ||
--	    rip == (unsigned long) srso_alias_safe_ret) {
--	    /* Modify stack pointer as if LEA executed: */
--	    regs->sp += 8;
--	}
--
--	/*
--	 * Adjust registers as if RET executed:
--	 *
--	 * 1. Read the return address off the stack and into rIP:
--	 */
--	regs->ip = *(unsigned long *)(regs->sp);
--
--	/* 2. Pop rIP off the stack: */
--	regs->sp += 8;
--}
--#endif /* CONFIG_MITIGATION_SRSO */
-diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
-index bc66ce29ccc8b..127ef093c7f4a 100644
---- a/arch/x86/lib/retpoline.S
-+++ b/arch/x86/lib/retpoline.S
-@@ -171,13 +171,13 @@ SYM_CODE_START_NOALIGN(srso_alias_safe_ret)
  
- 	/*
- 	 * Tell objtool that those are not function pointers referenced by
--	 * __HANDLE_INTR_SAFERET(). Below too.
-+	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
- 	 */
- 	ANNOTATE_NOENDBR
+ static const struct inet_diag_handler mptcp_diag_handler = {
+@@ -228,8 +245,9 @@ static const struct inet_diag_handler mptcp_diag_handler = {
+ 	.dump		 = mptcp_diag_dump,
+ 	.dump_one	 = mptcp_diag_dump_one,
+ 	.idiag_get_info  = mptcp_diag_get_info,
++	.idiag_get_aux	 = mptcp_diag_get_aux,
+ 	.idiag_type	 = IPPROTO_MPTCP,
+-	.idiag_info_size = sizeof(struct mptcp_info),
++	.idiag_info_size = 0,
+ };
  
- 	/*
- 	 * Safe-RET sequence. If you need to change it, adjust
--	 * handle_interrupted_saferet() too.
-+	 * FIXUP_[NMI_]INTR_SAFERET() too.
- 	 */
- 	lea 8(%_ASM_SP), %_ASM_SP
- 	UNWIND_HINT_FUNC
-@@ -222,7 +222,7 @@ SYM_CODE_START_LOCAL_NOALIGN(srso_untrain_ret)
- SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
- 	/*
- 	 * Safe-RET sequence. If you need to change it, adjust
--	 * handle_interrupted_saferet() too.
-+	 * FIXUP_[NMI_]INTR_SAFERET() too.
- 	 */
- 	lea 8(%_ASM_SP), %_ASM_SP
- 	ret
+ static int __init mptcp_diag_init(void)
 -- 
 2.53.0
 
