@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443749;
-	b=1UdpNxXHqRSaMOvZH+QiVJhmh16uC2DoI7CeUBz3AJfbWf7SjUhuKoCB7CQrZ7XScyYk
-	 X6daux/N8eaB3jI+vNi10tYIvmOdeLgiACq+iA3SOexjtu0JaQ02BU23vJxnx1AOt9qk1
-	 AzvVUTuAN0cv577vXpmdejRmQl8Pq6E2Oy+Fr1+gdLIY1OD+mR6GpFXsnznwtEyt5kpaB
-	 /gS6DF13fsaKBxJb4EP5DRXcyBnHB9PIohqYynWst0e5RvbVzrgI5MmAH3x9aWCoT6JIX
-	 eTdO8giCRafei355nULBXoIkToWroBLk8FTEsTKVDA3Uvbo0ZFZkilFyPehCIu3qmPg==
+	t=1797443752;
+	b=naXNyyl6WyNtpvOQtrP0DjjC4lGNcjH9L9vYlINuTfjgYZ7fhdwn/xgXy65v9LO4a0Cz
+	 yau8jqwn9qOin3hH2uHmPZrdpOY+cmYWUZF8+l69/G2u52StB/k8JOAj4fcxpEFEplFgk
+	 brVE+IXKvkIiqiNxEzLpTq4kmDpFddDi9wp+tQwNc2eDuSwbS6LzlOGJImCRK6bLNyGEI
+	 gRpaJb+iHsJUXNUaf/mLQfQB3p79xO+75JpyjmNSS0CbPhE3wGPpmZsJHSiVrSYGfpJXR
+	 O47ACqfaMG3IvIB774z/ggBzAIQZejrKyO9gxZls8ak1siKxdysYMf3lhl3RqreNjrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=we5coV/VOgk36xbxXVLie4jYNOizFUWPcNrTLL4HbTA=;
-	b=oH6crsGnj6sOH/VeYjK6av5ir0wV4T6gIBvt5XJCAbr2YxcmiDqjOJPXhQ+14qVcUepi
-	 ITjsSjDYFsmI6mA4zTuIsE5/jU5MgzfbYhD09iWNIIB1qnRwMtdB2PWQhgN6xEpWW/67/
-	 IYjVT41Z7S+HagDpkC26eImh3cV8dRGbaUqBuAeBm/JhG1KSETmB/+5KEFTd5h3nHy8ga
-	 1Py5XxV0XS49HzP1mD7fHMYpvcLAhBRF+hWb1iownXbFMRciiUXoTayLUq22v09nfmdAa
-	 nWMo1JctwWMuqmsSWTMDEyKgQhKYCzyvGrGp7g8F93UQ/rVweOB32bGhudQCGytBMpQ==
+	bh=kvaCy30lRcvgWbXfZvJuML1DLccu0k4hW2pTUhKIOaA=;
+	b=jFto/Yj+IuPZR3b9ZkJ0KGc9Up7KkLB3zPrMQ+/DrDXPHz2Snht9vFag8CQE3wnEom1B
+	 izH0LICcchPNYIy0m1BN3PGer9xMf7MroGRBIflgCWms3nz4muMQDgK9GjnAZQabNT0dS
+	 LMsk26IgEuKhhEqyWWwsPjTmY+7fJbczGKOOxozmLTK8hxE//t/8UhNwnJCD3vlPFsk+w
+	 4e8EDWW9LAYBd+HXGiWILrKCgVi49aMl+euBsg1TMBNiBfaamWntEuNzwmwnTKI2B8vJC
+	 FAamvN7NufiJSIfVC5khndqy6jMQcJCj1DbOoXlKRO/Bg91RvtHBurVw//e7cR3PD7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+LlpBQR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bah+uDFD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5571E606A326;
-	Wed, 16 Dec 2026 17:55:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBE5606A332;
+	Wed, 16 Dec 2026 17:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R+LlpBQR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC361F00936;
-	Wed, 16 Dec 2026 17:55:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bah+uDFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96FD61F00936;
+	Wed, 16 Dec 2026 17:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443749;
-	bh=we5coV/VOgk36xbxXVLie4jYNOizFUWPcNrTLL4HbTA=;
+	s=korg; t=1797443752;
+	bh=kvaCy30lRcvgWbXfZvJuML1DLccu0k4hW2pTUhKIOaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R+LlpBQRPaknDBCt0bW7tcKEXAX07fMicsMcK8/+ZfGWGTEdXmatTPOHnQjF+HHPh
-	 9OGPraK+ZkAQCkCL5w4P8ft3HGVHuQ6cQPspi/5+RsiwNDr30uI/uIzUM//bUTagb8
-	 yjUa8MFwxmX9D780rQOZtJaYxAYDmcGU2R7+TmvA=
+	b=Bah+uDFDxaObi8cvSt0RlMqQZ9g9NiOWfWmtodBLVUU0rjw0E51hBOxPUX1aLDCm8
+	 jOwYxlFXmyS/1Kv4FGb1Nn6tNyxY2R54JE6TQ+SUi+XSMzwobz1iYJBaAf0h4RVMv5
+	 YSFAzYyhuNQh6t7HDI8wXWu1IxBCQnwG/c0JfTDA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sung Byeongchan <tjdqudcks0424@naver.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Micah Morton <mortonm@chromium.org>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.6 498/631] safesetid: use real GID for GID policy lookup
-Date: Wed, 16 Dec 2026 15:51:14 +0100
-Message-ID: <20261216145307.415360652@linuxfoundation.org>
+	Breno Leitao <leitao@debian.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.6 499/631] ring-buffer: Let the reader spin on head page update
+Date: Wed, 16 Dec 2026 15:51:15 +0100
+Message-ID: <20261216145307.439904006@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,76 +68,180 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sung Byeongchan <tjdqudcks0424@naver.com>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-commit 6fcbf4d870209160f85553f3c8dacef771cec0c0 upstream.
+commit 14424c3f2a05b3186174705dbbdd6f9eee7796c2 upstream.
 
-SafeSetID policies constrain the ID transitions available to a task for
-each source ID.  id_permitted_for_cred() always builds that source key
-from the old real UID, even when it is checking a GID transition.  If the
-real UID and real GID differ, the policy attached to the real GID is
-therefore missed and the lookup can return the unconstrained default.
+When a writer hits the head page, it needs to move it. The update
+happens in two steps: first it swaps the HEAD link for UPDATE and then
+swaps the following from NORMAL to HEAD. However, if a stale
+cpu_buffer->head_page sits past the UPDATE link, rb_set_head_page() will
+find HEAD directly and allow swapping.
 
-On current mainline, a test task with real UID 1000, real GID 2000 and
-only CAP_SETGID obtained non-allowlisted GID 2002 despite a 2000:2001 GID
-policy.  The bypass reproduced for setgid(), setegid(), setregid(),
-setresgid(), setfsgid() and setgroups() across three clean QEMU boots,
-and enabled access to a synthetic group-protected resource.  This shows
-a SafeSetID GID policy bypass and group privilege expansion; it does not
-show direct UID 0 elevation or a universal local privilege escalation.
+This is where things get hairy. If an outer update is interrupted before
+setting HEAD, a nested writer finishes the update first. Another CPU
+running trace_pipe can swap that newly installed head page with its
+reader page. Now back to the outer writer. It resumes and tries to swap
+the following link from NORMAL to HEAD. It sees PAGE_MOVED which is
+fatal for the ring buffer.
 
-Build the source key from the old real UID for UID policy checks and the
-old real GID for GID policy checks.  In three fixed-kernel boots, all
-tested non-allowlisted transitions were blocked while the allowed target,
-existing-ID, no-policy and UID-policy controls, and the existing SafeSetID
-selftest continued to pass.
+To prevent the race, mark the newly moved head links with HEAD_UPDATE
+(HEAD | UPDATE) and only convert the final link to PAGE_HEAD when the
+outer writer exits rb_handle_head_page(). This effectively keeps the
+reader spinning.
 
 Cc: stable@vger.kernel.org
-Fixes: 5294bac97e12 ("LSM: SafeSetID: Add GID security policy handling")
-Assisted-by: OpenAI Codex
-Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
-Reviewed-by: Serge Hallyn <serge@hallyn.com>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Acked-by: Micah Morton <mortonm@chromium.org>
-[PM: corrected the subject line]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Fixes: 77ae365eca89 ("ring-buffer: make lockless")
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org/
+Link: https://patch.msgid.link/20261210180542.276431-2-vdonnefort@google.com
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/safesetid/lsm.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ kernel/trace/ring_buffer.c |   76 ++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 58 insertions(+), 18 deletions(-)
 
---- a/security/safesetid/lsm.c
-+++ b/security/safesetid/lsm.c
-@@ -147,13 +147,16 @@ static int safesetid_security_capable(co
- static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum setid_type new_type)
- {
- 	bool permitted;
-+	kid_t source_id;
+--- a/kernel/trace/ring_buffer.c
++++ b/kernel/trace/ring_buffer.c
+@@ -1304,6 +1304,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_normalize_
+ #define RB_PAGE_NORMAL		0UL
+ #define RB_PAGE_HEAD		1UL
+ #define RB_PAGE_UPDATE		2UL
++#define RB_PAGE_HEAD_UPDATE	(RB_PAGE_HEAD | RB_PAGE_UPDATE)
  
- 	/* If our old creds already had this ID in it, it's fine. */
- 	if (new_type == UID) {
-+		source_id.uid = old->uid;
- 		if (uid_eq(new_id.uid, old->uid) || uid_eq(new_id.uid, old->euid) ||
- 			uid_eq(new_id.uid, old->suid))
- 			return true;
- 	} else if (new_type == GID){
-+		source_id.gid = old->gid;
- 		if (gid_eq(new_id.gid, old->gid) || gid_eq(new_id.gid, old->egid) ||
- 			gid_eq(new_id.gid, old->sgid))
- 			return true;
-@@ -161,11 +164,10 @@ static bool id_permitted_for_cred(const
- 		return false;
+ 
+ #define RB_FLAG_MASK		3UL
+@@ -1448,6 +1449,15 @@ static int rb_head_page_set_head(struct
+ 				old_flag, RB_PAGE_HEAD);
+ }
+ 
++static int rb_head_page_set_head_update(struct ring_buffer_per_cpu *cpu_buffer,
++					struct buffer_page *head,
++					struct buffer_page *prev,
++					int old_flag)
++{
++	return rb_head_page_set(cpu_buffer, head, prev,
++				old_flag, RB_PAGE_HEAD_UPDATE);
++}
++
+ static int rb_head_page_set_normal(struct ring_buffer_per_cpu *cpu_buffer,
+ 				   struct buffer_page *head,
+ 				   struct buffer_page *prev,
+@@ -2533,18 +2543,23 @@ rb_handle_head_page(struct ring_buffer_p
+ 	type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
+ 				       RB_PAGE_HEAD);
+ 
++	/* We have interrupted an update */
++	if (type == RB_PAGE_HEAD_UPDATE)
++		type = rb_head_page_set_update(cpu_buffer, next_page, tail_page,
++					       RB_PAGE_HEAD_UPDATE);
++
+ 	/*
+ 	 * type can be one of four:
+-	 *  NORMAL - an interrupt already moved it for us
+-	 *  HEAD   - we are the first to get here.
+-	 *  UPDATE - we are the interrupt interrupting
+-	 *           a current move.
+-	 *  MOVED  - a reader on another CPU moved the next
+-	 *           pointer to its reader page. Give up
+-	 *           and try again.
++	 *  NORMAL      - an interrupt already moved it for us
++	 *  HEAD	- we are the first to get here.
++	 *  UPDATE |    - we are the interrupt interrupting a current move
++	 *  HEAD_UPDATE
++	 *  MOVED	- a reader on another CPU moved the next pointer to its
++	 *		  reader page. Give up and try again.
+ 	 */
+ 
+ 	switch (type) {
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_HEAD:
+ 		/*
+ 		 * We changed the head to UPDATE, thus
+@@ -2605,8 +2620,8 @@ rb_handle_head_page(struct ring_buffer_p
+ 	new_head = next_page;
+ 	rb_inc_page(&new_head);
+ 
+-	ret = rb_head_page_set_head(cpu_buffer, new_head, next_page,
+-				    RB_PAGE_NORMAL);
++	ret = rb_head_page_set_head_update(cpu_buffer, new_head, next_page,
++					   RB_PAGE_NORMAL);
  
  	/*
--	 * Transitions to new UIDs require a check against the policy of the old
--	 * RUID.
-+	 * Transitions require a check against the policy of the old real ID.
+ 	 * Valid returns are:
+@@ -2617,7 +2632,7 @@ rb_handle_head_page(struct ring_buffer_p
+ 	 *               the page forward again.
  	 */
- 	permitted =
--	    setid_policy_lookup((kid_t){.uid = old->uid}, new_id, new_type) != SIDPOL_CONSTRAINED;
-+	    setid_policy_lookup(source_id, new_id, new_type) != SIDPOL_CONSTRAINED;
+ 	switch (ret) {
+-	case RB_PAGE_HEAD:
++	case RB_PAGE_HEAD_UPDATE:
+ 	case RB_PAGE_NORMAL:
+ 		/* OK */
+ 		break;
+@@ -2631,7 +2646,7 @@ rb_handle_head_page(struct ring_buffer_p
+ 	 * set the head up, then more interrupts came in
+ 	 * and moved it again. When we get back here,
+ 	 * the page would have been set to NORMAL but we
+-	 * just set it back to HEAD.
++	 * just set it back to HEAD_UPDATE.
+ 	 *
+ 	 * How do you detect this? Well, if that happened
+ 	 * the tail page would have moved.
+@@ -2648,15 +2663,11 @@ rb_handle_head_page(struct ring_buffer_p
+ 		    buffer_tail_page != next_page)
+ 			rb_head_page_set_normal(cpu_buffer, new_head,
+ 						next_page,
+-						RB_PAGE_HEAD);
++						RB_PAGE_HEAD_UPDATE);
+ 	}
  
- 	if (!permitted) {
- 		if (new_type == UID) {
+-	/*
+-	 * If this was the outer most commit (the one that
+-	 * changed the original pointer from HEAD to UPDATE),
+-	 * then it is up to us to reset it to NORMAL.
+-	 */
+-	if (type == RB_PAGE_HEAD) {
++	/* If this commit set the UPDATE link, reset it to NORMAL */
++	if (type == RB_PAGE_HEAD || type == RB_PAGE_HEAD_UPDATE) {
+ 		ret = rb_head_page_set_normal(cpu_buffer, next_page,
+ 					      tail_page,
+ 					      RB_PAGE_UPDATE);
+@@ -2665,6 +2676,35 @@ rb_handle_head_page(struct ring_buffer_p
+ 			return -1;
+ 	}
+ 
++	/*
++	 * If this was the outer most commit, it can now reset HEAD_UPDATE back
++	 * to HEAD, effectively releasing the reader.
++	 */
++	if (type == RB_PAGE_HEAD) {
++		struct buffer_page *prev_page = next_page;
++
++		while (1) {
++			/* Interrupts might have moved the head further */
++			while (!rb_is_head_page(new_head, &prev_page->list)) {
++				prev_page = new_head;
++				rb_inc_page(&new_head);
++				if (RB_WARN_ON(cpu_buffer, prev_page == next_page))
++					return -1;
++			}
++
++			/* Try to release the reader */
++			ret = rb_head_page_set_head(cpu_buffer, new_head, prev_page,
++						    RB_PAGE_HEAD_UPDATE);
++			if (ret == RB_PAGE_HEAD_UPDATE)
++				break;
++			if (ret == RB_PAGE_NORMAL)
++				continue;
++
++			RB_WARN_ON(cpu_buffer, 1);
++			return -1;
++		}
++	}
++
+ 	return 0;
+ }
+ 
 
 
