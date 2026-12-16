@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434975;
-	b=Z4VGDN0rNWH782wv8pNgep8lQzE9NcG59jQtXTbdRWKngSWmDzk6bA2R/hvW4VcJxhmj
-	 BFJxtjqgZTQKrDsP0ijcaaXjko4nzH2Q7C/qecU4Pr1fauJYPN1FxDKsmivmjkpq5eV9P
-	 xpmZtRcqtutDrJup7GfJrSsiAuA7wGNCCt/JmK2FzrZ+jPuhDyYJKXyAXB6FYLu62CitS
-	 O3/qAF3hFJfHttsQQHFR/H9m98vnYkdjbhmzt4aSdkdG+b+vLAuZyjNYnuql4Jgn2qyGy
-	 9GXA0OTj16R2ENFp74E9W6Y19As9C6m6XZL1POUz3uqkWoj8GUgyJ77HkizbX8bIpEw==
+	t=1797434978;
+	b=KxDnUTXK6M+Tjh8hgjnc7z9jD+LW1c3j/Cc0P8UqRF77s7kpOFgwqIPzN/iofpMwuOAk
+	 7DmmaOwrSFX9SjzKmQ9qs8qgVnjhkXL4lRQDlKSvBXm0PITsGBHmTO2EYGRiyBHhi7h5/
+	 jKSiD2SQAShrfu2z4JWDjC+Zg0aNkMhrNL3J8OQrPVVILV611tQ+6IOfE63eiGf+QJuYV
+	 3IhW51nmvtyBrf7ja2rpoOJ586FfUz++PkqHAReUtZzvIdeMSBkr+rwfgANjcWlF9lG+5
+	 YynfB6K5XldcQvNj45RbiAmxSYWV2CIPhww7cwBDfzYyh1zWMe2+EVek7Ihj9uIb0zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hPNSEBnWGBc9XRCM2qruOE0VlOF68TkbWPKnpSRvh4g=;
-	b=vX4wCJGlq7gNFKeRRpOu9Nn1dHqAFOOi6U44XC/O0c3Ud9/lvlJKal/IchYPCSYNojox
-	 rhOEqCRa8XYsv93GbmV/2BFgeiq40lZ1bHVYN7PipwnTb81fx1jajiBD9pT7quoUVvxoJ
-	 UoxXytJncNTOoygj6RzqJb+TZ+HTyaplXTXl2DszVzrdpl7pjKfuuLsY/CcOB2OW/PFbv
-	 QG4VvdDRMK1dRB5mcTS1MJPzta56MEO6q6gJ0jqij03qQR+c75yaa/xZHD2woeqDThvX5
-	 k4mOo6xEvc2hqPK2E7cAg0dbSyGlBn/1tivX/d+zk9uH2wD9obxTaKbD3nD+8VU3HoQ==
+	bh=kdfuMutsZvwBgKD6MMGC+eAbXHWQ/RyY0gZYZOl8k5A=;
+	b=WJl1IFb9wcAIqoetf6aQbIj/JrVNW226aeKSr2WeaCmANkAFe0mFj/2bXPMWBma+Kvtt
+	 wni+yiQK/k29kOHBgTH5NXB87cwRULiDOj1X4Um799LhJQIOvpa/BiN5kR0Y7WHx40Kmg
+	 oqOs37gBTOvtVDlTDy77t3UcGZ1DLBzR0k3q5bncDXkGGjKhJNUqVW3mEEOojf6maagrR
+	 ubo12DcVhvNUoDXqBN9sT2BnigQXO1Gbk8gsgIAHzQ0/UU5bzCGbtUZujbjZSvcaxJ4t/
+	 +j6xCz67F3DpaZ/cwzG3ID+9VmTHoacluSP3Z5sON5iWiqQiP24q5yAU0QZuYB2N/NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4bTj5V8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WljQ2yi2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CC8606A32D;
-	Wed, 16 Dec 2026 15:29:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A9606A320;
+	Wed, 16 Dec 2026 15:29:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4bTj5V8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9261F01568;
-	Wed, 16 Dec 2026 15:29:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WljQ2yi2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71E881F01562;
+	Wed, 16 Dec 2026 15:29:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434975;
-	bh=hPNSEBnWGBc9XRCM2qruOE0VlOF68TkbWPKnpSRvh4g=;
+	s=korg; t=1797434978;
+	bh=kdfuMutsZvwBgKD6MMGC+eAbXHWQ/RyY0gZYZOl8k5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4bTj5V8ss2C2n542XOcCkpxWj5L/agkjXxvoKCeNji/pgJ6APdapUTbb8TGRBzju
-	 O2bQ3h2bPV5Q/qdYdHDH9zwvPY5anXg2AVcePrk5BW+umGnOHLzcNGxg7ssc2BMziz
-	 81QB/YzE/s+DVjUW4VVZ7brOFuAFvUDHlq7B09w8=
+	b=WljQ2yi24z/pFzTJuDjy8EMAoSrg50g1NRh18uj/HENZTewZeSeRiYMH6vx9nqKGT
+	 c5yfmUVYsvlQpOLH6TdR6ise7ag04f666W7+R8WAGMRPzNjkxLX5qBosMLh6ImTxAX
+	 ottgvALmrWcEA4vS19f/2EHzigJMGnOAaMbWzkBk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Hanxiang Xu <xuhx@hust.edu.cn>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0497/1124] ALSA: core: seq: Fix race at SNDRV_SEQ_IOCTL_SET_QUEUE_TIMER ioctl
-Date: Wed, 16 Dec 2026 15:43:58 +0100
-Message-ID: <20261216145354.928801332@linuxfoundation.org>
+Subject: [PATCH 7.3 0498/1124] ALSA: ctxfi: wait for a running system-timer callback in the free path
+Date: Wed, 16 Dec 2026 15:43:59 +0100
+Message-ID: <20261216145354.954747512@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,95 +67,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Hanxiang Xu <xuhx@hust.edu.cn>
 
-commit ffe0f6f3e264b2b1893b02b6568d1192833b651d upstream.
+commit 0d5c191586820816616028040f7facb21c2ecef9 upstream.
 
-snd_seq_ioctl_set_queue_timer() for SET_QUEUE_TIMER ioctl closes and
-reopens the timer for the given queue by calling
-snd_seq_queue_timer_open() and *_close() with its queue ID.
-Meanwhile, when this queue is deleted and another queue is created
-concurrently, the new queue object may take the very same queue ID
-with the currently running queue for SET_QUEUE_TIMER ioctl.  Since
-those are different queue objects, the protection via q->timer_mutex
-doesn't cover with each other, hence they can collide and may
-eventually lead to an unexpected closing of a new queue's timer, which
-could result in a UAF.
+Currently, ct_systimer_free is aliased to ct_systimer_prepare, which
+calls timer_delete_sync_try(). While ct_systimer_prepare() must remain
+non-sleeping because it can run under the PCM stream lock, using
+timer_delete_sync_try() in the free path is unsafe: if the timer
+callback is concurrently running on another CPU, timer_delete_sync_try()
+returns -1 without waiting for completion. The caller then proceeds to
+free the ct_timer_instance object, resulting in a use-after-free in the
+still-running timer callback.
 
-Instead of re-taking the queue from the queue ID, just pass the
-current queue object to snd_seq_queue_timer_open() and *_close(): this
-works around the race above.
+Replace the ct_systimer_free macro with a dedicated function that calls
+timer_shutdown_sync(), which waits for any running callback to finish
+and prevents the timer from being rearmed before the instance is freed.
 
-Reported-by: Minseo Kim (neck392) working with TrendAI Zero Day Initiative
 Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261210165215.1285217-1-tiwai@suse.de
+Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+Link: https://patch.msgid.link/20261126202600.1-1-xuhx@hust.edu.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/seq/seq_clientmgr.c |    4 ++--
- sound/core/seq/seq_queue.c     |    8 ++------
- sound/core/seq/seq_queue.h     |    4 ++--
- 3 files changed, 6 insertions(+), 10 deletions(-)
+ sound/pci/ctxfi/cttimer.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/sound/core/seq/seq_clientmgr.c
-+++ b/sound/core/seq/seq_clientmgr.c
-@@ -1779,13 +1779,13 @@ static int snd_seq_ioctl_set_queue_timer
- 			return -ENXIO;
- 		guard(mutex)(&q->timer_mutex);
- 		tmr = q->timer;
--		snd_seq_queue_timer_close(timer->queue);
-+		snd_seq_queue_timer_close(q);
- 		tmr->type = timer->type;
- 		if (tmr->type == SNDRV_SEQ_TIMER_ALSA) {
- 			tmr->alsa_id = timer->u.alsa.id;
- 			tmr->preferred_resolution = timer->u.alsa.resolution;
- 		}
--		result = snd_seq_queue_timer_open(timer->queue);
-+		result = snd_seq_queue_timer_open(q);
- 	} else {
- 		return -EPERM;
- 	}	
---- a/sound/core/seq/seq_queue.c
-+++ b/sound/core/seq/seq_queue.c
-@@ -402,12 +402,10 @@ int snd_seq_queue_set_owner(int queueid,
-  * q->use mutex should be down before calling this function to avoid
-  * confliction with snd_seq_queue_use()
-  */
--int snd_seq_queue_timer_open(int queueid)
-+int snd_seq_queue_timer_open(struct snd_seq_queue *queue)
+--- a/sound/pci/ctxfi/cttimer.c
++++ b/sound/pci/ctxfi/cttimer.c
+@@ -111,11 +111,17 @@ static void ct_systimer_stop(struct ct_t
+ 
+ static void ct_systimer_prepare(struct ct_timer_instance *ti)
  {
- 	int result = 0;
- 	struct snd_seq_timer *tmr;
--	struct snd_seq_queue *queue __free(snd_seq_queue) =
--		queueptr(queueid);
++	/* non-sleeping: also runs under the PCM stream lock */
+ 	ct_systimer_stop(ti);
+ 	timer_delete_sync_try(&ti->timer);
+ }
  
- 	if (queue == NULL)
- 		return -EINVAL;
-@@ -423,11 +421,9 @@ int snd_seq_queue_timer_open(int queueid
- /* close timer -
-  * q->use mutex should be down before calling this function
-  */
--int snd_seq_queue_timer_close(int queueid)
-+int snd_seq_queue_timer_close(struct snd_seq_queue *queue)
- {
- 	int result = 0;
--	struct snd_seq_queue *queue __free(snd_seq_queue) =
--		queueptr(queueid);
+-#define ct_systimer_free	ct_systimer_prepare
++static void ct_systimer_free(struct ct_timer_instance *ti)
++{
++	/* may sleep: wait for a callback running on another CPU */
++	ct_systimer_stop(ti);
++	timer_shutdown_sync(&ti->timer);
++}
  
- 	if (queue == NULL)
- 		return -EINVAL;
---- a/sound/core/seq/seq_queue.h
-+++ b/sound/core/seq/seq_queue.h
-@@ -85,8 +85,8 @@ void snd_seq_check_queue(struct snd_seq_
- int snd_seq_queue_check_access(int queueid, int client);
- int snd_seq_queue_timer_set_tempo(int queueid, int client, struct snd_seq_queue_tempo *info);
- int snd_seq_queue_set_owner(int queueid, int client, int locked);
--int snd_seq_queue_timer_open(int queueid);
--int snd_seq_queue_timer_close(int queueid);
-+int snd_seq_queue_timer_open(struct snd_seq_queue *queue);
-+int snd_seq_queue_timer_close(struct snd_seq_queue *queue);
- int snd_seq_queue_use(int queueid, int client, int use);
- int snd_seq_queue_is_used(int queueid, int client);
- 
+ static const struct ct_timer_ops ct_systimer_ops = {
+ 	.init = ct_systimer_init,
 
 
