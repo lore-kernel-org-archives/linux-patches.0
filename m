@@ -1,52 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444606;
-	b=rf10X4XZiGDpbpK/BcnGvhm1f5ar2xcn6GsumCGFzdqt0tpq6H7/CQjziqobuRjuBJBa
-	 MTAIX51TlCQJBwziUe/s02TYjDY4IKfx7oUA8ZQ8nj62Mse4egalvEUkTChQmX70VeENC
-	 hkGVh2XeP9mi5nQAPglJRXQp2sbqnI2BUw4cNBC0FkpErKpPoiu0SP93HqcYSydt2hqfD
-	 t8zq61l+HID+qnfQAruCDUYrVsODBVJuQWrSm3eNiqeaw6Y1nlM+qAAuWlM4zobBpoAun
-	 ZrVFj6+0V9V15fNYfVXf/GmUYeFmZPrjk0lCTOkhrvDcSWhS3L1KMZznHvemgEBy9Cg==
+	t=1797444609;
+	b=4Sm0MLaUYTud4f6ZMPqlA2hG0aKgzaJCk/uO20IwLrgWxh1Ette1OnSmpXJvCZTT13Ci
+	 fLXmCrR/3+NrcaYcu+M+f6ECMXCqJEQ6eHNMTUDENbAzl8YLbbBthTvWll0+ReJZdSlfX
+	 hKpKRyZKq7pkwe/zDQ8RJ4+KAy7ZI0DUajJmkMr20Y91AkIKIRkV90F5KFdQbw4ZHme1q
+	 OKeo//6r8kW0kaOt1eUwa+ytEZHqrqgK4UcsDfxIuqTYV4F5ec7Z3T0IY8suF3SD4bI5n
+	 aTOzVpqYb0FJH7dfUan9MTNAoGfZjoDiyqwL1c+fdE9ZyG7IBFWNF0BKuTqFUxGy4Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zTaG6ZKDzQi1iePqFfefaFZYtQ419nMNlScZdVPBfg0=;
-	b=osWQ0UyHj8YeVZlM3fiKqStS+Six88pZ9sWGyLWJ/EZvAPFR0bJtvl2I6fENQJscm5lx
-	 Tl4RTo30m0fCX5srF0Q3CBX1JOJy/7YDhCSbHgc5Uk2Y8F6tGBNOOBz0Gdryh15T39GQn
-	 Je9rbcZfBMDJZ1lGXTU1pTz7s6LzvnqZQyv3WxKLT1POSsvUQYWQKEUUBcLr6zmYWnOWc
-	 SwXxVeSWptqHmjjMmCzxWL5PWrTFM8EqvEyicLP4Iz85ZR6/PNYhFBxDMbdVGSOc8/2NJ
-	 aRtsQV0rz+muW991j889Y4lF+VTHEQKi1crptFqZ6+o0WTZ/Dy5T8xmsAQibTPkplEQ==
+	bh=upl4JsPNMQPXGrTMkuYWMIuI/ruUIUPvIt+l7fjoomc=;
+	b=MadRT2pfSfRE2j94N0BIs1dQoECk2vqv+FhN59iaAGEHVGyGdMlOfvGfaIgFUJb8PK3L
+	 yL70oAMHNSkEynUPlGXMuvsHyJa8KB/ZFiLO4vU5Gaf8FKHteV/lBsLL2KLZ1RKHCBBz6
+	 D4fvAjqgj1F5c+5n9lW2Wl84ELoMIyv9eHCAhKwfp+5MsjCnMyZlDfksta31zWNy2p7M1
+	 kP7qFyGe3C2r4xMQCfmxXNtouj+e8kCJufF8yq1uavDzDMtvwvbcxGdmmq8DS8vwttz74
+	 M6mUvOJuHA+deMNuJSJBuA3JezEXfXmVUtppGFL510Re09GT9NMpsNI4bCJJieDDhug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IQZ4i/00";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSVg59j2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFBF8606A32F;
-	Wed, 16 Dec 2026 18:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E151606A69A;
+	Wed, 16 Dec 2026 18:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQZ4i/00
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3063E1F01562;
-	Wed, 16 Dec 2026 18:10:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSVg59j2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D91801F00936;
+	Wed, 16 Dec 2026 18:10:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444606;
-	bh=zTaG6ZKDzQi1iePqFfefaFZYtQ419nMNlScZdVPBfg0=;
+	s=korg; t=1797444609;
+	bh=upl4JsPNMQPXGrTMkuYWMIuI/ruUIUPvIt+l7fjoomc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IQZ4i/00LOQfbbvVSkReOGayVeOxIhClsOtGc3PR8tZPhQIjep2ChWXq5k2CFsMd3
-	 VGEV3Axhl2dnri3m30dqv2ZJTQf+mMKt7HW9lqIkpF5l267w2QDioa2IjNOEm5D4ok
-	 y+Mwn1s/xq9Qwq2t1tLTQzAGpx3taOsJ4jQ/Kz3Q=
+	b=BSVg59j2/7ttuCw8JAO9lcSL/XoacSp5NRrki0nCSDwaynq3yTBZpiDfdPug/yQVz
+	 ljG6uS5X92Q9Y/cQQevk1h9aaird4TH99n2Et82twUfmpfPWNB+uFRvnbLhjrSeqAE
+	 9RHFAjoi/Z6XvcJtn/be0YQuindYfMwZpPrpiABU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Keith Busch <kbusch@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Li RongQing <lirongqing@baidu.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Ian Rogers <irogers@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 169/540] nvmet: accept ANA group ID NVMET_MAX_ANAGRPS in configfs
-Date: Wed, 16 Dec 2026 15:47:06 +0100
-Message-ID: <20261216145250.815556595@linuxfoundation.org>
+Subject: [PATCH 6.1 170/540] perf intel-pt: Free the old snapshot reference array after growing it
+Date: Wed, 16 Dec 2026 15:47:07 +0100
+Message-ID: <20261216145250.859251048@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,68 +77,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-[ Upstream commit f3c20e42ff5628b93ed0084154cf62082a2157b2 ]
+[ Upstream commit a583680672ad8a3c010cfed0218042db0ffe336d ]
 
-nvmet_ns_ana_grpid_store() accepts an ANA group ID in the range
-1..NVMET_MAX_ANAGRPS, and nvmet_ana_groups_make_group() accepts
-2..NVMET_MAX_ANAGRPS (group 1 is the default group).  Both then pass the
-ID through array_index_nospec() with NVMET_MAX_ANAGRPS as the size.
-That helper treats the size as an exclusive upper bound, so the maximum
-valid ID, 128, is rewritten to 0.
+Growing snapshot_refs allocates a new array and copies the old entries,
+then overwrites the only pointer to the old array. Snapshot recording
+with more than sixteen AUX mappings leaks that allocation on expansion.
 
-nvmet_ana_group_enabled[] is NVMET_MAX_ANAGRPS + 1 entries wide, so
-index 128 is a valid slot, and the controller advertises ANAGRPMAX =
-NVMET_MAX_ANAGRPS.  NVMe Base Specification 2.4, section 8.1.1
-(Asymmetric Namespace Access Reporting), "ANA Groups", defines a valid
-ANA Group Identifier as "a non-zero value that is less than or equal to
-ANAGRPMAX".
+Free the old array after copying its entries. The reference buffers are
+still owned by the entries copied into the replacement array.
 
-There are two visible effects.  Writing 128 to a namespace's ana_grpid
-succeeds but the namespace lands in the reserved group 0, which Identify
-Namespace then reports.  Creating and removing ports/N/ana_groups/128
-increments slot 0 on create but decrements slot 128 on release, leaving
-nvmet_ana_group_enabled[128] at 0xffffffff, so every subsequent ANA log
-page reports a group 128 with no namespaces in the Inaccessible state.
-
-Use NVMET_MAX_ANAGRPS + 1 as the array_index_nospec() bound at both
-sites, matching the array's actual size.  A namespace assigned to group
-128 now follows the same path as any other group: its ANA state is
-Inaccessible until ports/N/ana_groups/128 is created and configured,
-where before it was placed in group 0, whose ana_state entry is never
-set.  That entry stays 0, which isn't a valid ANA state, so
-nvmet_check_ana_state() let I/O through.
-
-Fixes: 20dc66f2d76b ("nvme: prevent potential spectre v1 gadget")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: 90e457f7be087005 ("perf tools: Add Intel PT support")
+Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/configfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/perf/arch/x86/util/intel-pt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 22d7192321a8f..d314e636eb78d 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -593,7 +593,7 @@ static ssize_t nvmet_ns_ana_grpid_store(struct config_item *item,
+diff --git a/tools/perf/arch/x86/util/intel-pt.c b/tools/perf/arch/x86/util/intel-pt.c
+index 9daec588103bc..bb29c87eeb13b 100644
+--- a/tools/perf/arch/x86/util/intel-pt.c
++++ b/tools/perf/arch/x86/util/intel-pt.c
+@@ -956,6 +956,7 @@ static int intel_pt_alloc_snapshot_refs(struct intel_pt_recording *ptr, int idx)
  
- 	down_write(&nvmet_ana_sem);
- 	oldgrpid = ns->anagrpid;
--	newgrpid = array_index_nospec(newgrpid, NVMET_MAX_ANAGRPS);
-+	newgrpid = array_index_nospec(newgrpid, NVMET_MAX_ANAGRPS + 1);
- 	nvmet_ana_group_enabled[newgrpid]++;
- 	ns->anagrpid = newgrpid;
- 	nvmet_ana_group_enabled[oldgrpid]--;
-@@ -1695,7 +1695,7 @@ static struct config_group *nvmet_ana_groups_make_group(
- 	grp->grpid = grpid;
+ 	memcpy(refs, ptr->snapshot_refs, cnt * sz);
  
- 	down_write(&nvmet_ana_sem);
--	grpid = array_index_nospec(grpid, NVMET_MAX_ANAGRPS);
-+	grpid = array_index_nospec(grpid, NVMET_MAX_ANAGRPS + 1);
- 	nvmet_ana_group_enabled[grpid]++;
- 	up_write(&nvmet_ana_sem);
++	free(ptr->snapshot_refs);
+ 	ptr->snapshot_refs = refs;
+ 	ptr->snapshot_ref_cnt = new_cnt;
  
 -- 
 2.53.0
