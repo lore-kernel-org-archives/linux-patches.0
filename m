@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435985;
-	b=XPkQKDVtCsZzUaLNBprQMwXbJ2ifKnMJw/CXRuwbgqk0CLSlWtPweA4wUMCOdhEtUbnh
-	 kiUoGfOLgoq/Tjso8+AOCYLikFlE5ehgN6HFmRTCS2ZqOND4M7I/Whtnc7yWaQ7EJuHgh
-	 T+reid0O2q+RYiyIBPDcLgsFypUnmoPBm13CtoDSjjlYRbkhUwzeAxhg3kwDvkdMIfsBN
-	 AI22Fr7zVg6GPuh0rcZEnNAppZzZ4C4JB2y4q+sJ14JkYdIEjPn70Ka3vfAdQ5RB6GR5D
-	 kmtg876Jfy+86F8Qpp+fSrnQaPlh7+RIRdmjZ7sXglOpfpMfyk0waVlWCV5l3reIryA==
+	t=1797435987;
+	b=U9ip5o7mbtUvSwXW3hNQpEwXRQo1ijqa6WO+TLivrnYcZEf1rvfV7QcigZOpb4BcUN6T
+	 7kPVryu4wo+AbaxKQ6G1mwmL1nNPlttimtQgdBN/UEvVmUAyn0LNnfrManyRb+7F0PNql
+	 Jt32r2W8DN0IqVwGhWOuf+Na7SfKZLa7ZClCXFbp5+0+fjOtwkpZIMb3uX7URplMAAN8S
+	 Ftq3Ydj1DTqPe/yTFT/onKa4fSYRWlK36S/rTJnT/TiQplBPqwCaa54ytr5UaCaHfkltR
+	 46MVJrRVk8ab1uATBuRWoIkCipVssWh9yM3Jf/wSmkJkqPNmZBDZmomUntNZIC4sQIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mVOck/CSG0mn3pTrRJEa5GwpyhKe3MmKs9JIZjkDmSM=;
-	b=Po0yuJMZCEz6VFxOs3AXEor2uggjcGNCg3361QGJEin1BXQXSYIqDHlRjzW3NrVaYlxG
-	 Ue+3cATkcEQ65DTpwjQklZGKtf6yZxuPWfFKVuQhIbrcwPXcK7Q+eWvpXiiRD/XXW0ZaY
-	 NK4UliPqzuIM3ww44Q+zkUNKxLeGGJNDt7/RPYf5JMAQhBnIy67vtI+KFxvlJePrm61c5
-	 r70W40FrM/WlssG+3r21tVzJ5vnmX3/Iizr4n7HQn4yhHZRZ/8xP6ImDuibeMryySpxMA
-	 4s6fENmOz0Nepm97zTSYIg/1wDEA/4HDu5z6Kq8o1/Eq3ZnZEx3qliW8Sz4WFYvPTcw==
+	bh=DrzUdQeyvwirBzeGU9mtLYMvIJOZLlWEvk+gmx5hnBY=;
+	b=XNan8VEJTzxesWu5n/D9OM8uezLEQdwFQNsMsJyr4TwY3eslyN+ltQZ07g5mou0peJX8
+	 1O69+p2ROfiFsrFbQGmZ/TLffewgaEEkjY0SXmPWcIJoHBhN9IK+4ltATRTDs7mwEZrCZ
+	 aTt2qvqk8qQOEBwWC8qnbL8Pk5kYhB5q8VNNwzKcmaPCKVZcDoPk73VRYlfqnyrdo87jQ
+	 sw7Aq8o5/blsCB3uG/PfFUWGii3WBWVJNMWj8/VJH2nwGxaeeB3+4KuezchK5Wgj6IQ32
+	 TsgeRbbewUUVyxJeL8YX1GZJlWl0fnSwpjU3/3d8uSnXgfonXiGls91Hh4Wf4CHstrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNaSylsq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrDqtLGn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA80E606A31D;
-	Wed, 16 Dec 2026 15:46:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A992E606A31D;
+	Wed, 16 Dec 2026 15:46:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rNaSylsq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520B21F01562;
-	Wed, 16 Dec 2026 15:46:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrDqtLGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A62E1F01567;
+	Wed, 16 Dec 2026 15:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435984;
-	bh=mVOck/CSG0mn3pTrRJEa5GwpyhKe3MmKs9JIZjkDmSM=;
+	s=korg; t=1797435987;
+	bh=DrzUdQeyvwirBzeGU9mtLYMvIJOZLlWEvk+gmx5hnBY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rNaSylsqNj3EMnBlAIVYvU5DFEse155AafBjpNS0GLEv02gIKx2k7BVregO6dHQTN
-	 u52t20lTZ2ipFSBpGWNt857tC44I52jBCfI6vf9QSpuVLr1mHYtYyJ/TUnqTH+FUIH
-	 TYDcaXReo2uEc1jTUkakznjeMbiSbMwCn8QmfK/A=
+	b=TrDqtLGn0jaJHQdqp5LY8c2rWuBJWoCMOMEfOTqzGEXGeN9MU3TE3pHpkheuphWpn
+	 Y9TKJh5cN061SkidgZ+S8QGjtEMenMEzhXs/++sGWJpC0NapBy6En0CYGhI7OTWjQ0
+	 ylEpSuUPvfQ+cJQ1L94m5GYzqidFme2sBwwG8yyY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Caspar Adriani <caspar.adriani@proton.me>,
-	Guido Kraemer <guido.kraemer@uni-leipzig.de>,
-	Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
-	Pratap Nirujogi <pratap.nirujogi@amd.com>,
-	Bin Du <bin.du@amd.com>,
-	Sultan Alsawaf <sultan@kerneltoast.com>,
+	Arpith Alexander <arpith99@gmail.com>,
+	Sergey Zagursky <gvozdoder@gmail.com>,
+	Jake Steinman <j@metarealtyinc.ca>,
 	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 7.3 0893/1124] media: amd: isp4: fix self-deadlock in isp4sd_start_stream() error path
-Date: Wed, 16 Dec 2026 15:50:34 +0100
-Message-ID: <20261216145405.161763160@linuxfoundation.org>
+Subject: [PATCH 7.3 0894/1124] media: ivsc: csi: Add sensor node in bound callback
+Date: Wed, 16 Dec 2026 15:50:35 +0100
+Message-ID: <20261216145405.185460454@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,96 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Caspar Adriani <caspar.adriani@proton.me>
+From: Arpith Alexander <arpith99@gmail.com>
 
-commit 77b61b23d71479769014bd05f6ead45604d4d7fc upstream.
+commit 7260f78c05051fdcfaf337eb1ebef69ec0436c3c upstream.
 
-isp4sd_start_stream() takes ops_mutex with guard() and, when
-isp4sd_init_stream() or isp4sd_setup_output() fails, jumps to
-err_stop_stream and calls isp4sd_stop_stream(). That function takes
-ops_mutex again, so the task blocks on a mutex it already holds. Every
-later open, close or ioctl on the device then blocks behind it, and
-only a reboot recovers:
+The IPU6 ISYS creates sub-device nodes in its bound and complete
+callbacks. A sensor behind the IVSC is bound by the IVSC's own notifier,
+after the ISYS's bound callback has already run for the IVSC, and
+mei_csi_notify_bound() doesn't create a node. Unless another device
+binds to the ISYS afterwards, the sensor's node is therefore only
+created by the ISYS's complete callback, which runs once every sensor in
+the graph is bound.
 
-  INFO: task .v4l2-ctl-wrapp:38440 blocked for more than 122 seconds.
-   isp4sd_stop_stream.isra.0+0x43/0x1d0 [amd_isp4_capture]
-   isp4sd_enable_streams.cold+0x8b/0x26c [amd_isp4_capture]
-   v4l2_subdev_enable_streams+0x1ff/0x360 [videodev]
-   isp4vid_qops_start_streaming+0xf2/0x160 [amd_isp4_capture]
-  INFO: task .v4l2-ctl-wrapp:38440 is blocked on a mutex likely owned
-  by task .v4l2-ctl-wrapp:38440.
+Commit 4fdb0342f05e ("media: ipu-bridge: Add Himax HM1092 IR sensor") added
+the HM1092 to the ipu-bridge list. The HM1092 has no driver in mainline
+yet, so it never binds and the complete callback never runs. The OV02C10
+behind the IVSC therefore never gets a sub-device node.
 
-One way to reach the error path: start and stop a stream, then start
-it again without setting the format. isp4sd_uninit_stream() clears the
-subdev pad format on stop, so isp4sd_get_str_out_prop() fails on the
-second start with "fail to get out prop" and "fail to setup output".
+On a Dell XPS 13 9340, libcamera then fails with:
 
-Move the body of isp4sd_stop_stream() into __isp4sd_stop_stream(),
-which expects ops_mutex to be held, and call it from the error path.
+'ov02c10 3-0036': Failed to open V4L2 device '': No such file or directory
+No valid pipeline for sensor 'ov02c10 3-0036', skipping
 
-Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
+Register the sub-device nodes in mei_csi_notify_bound() as well, so that
+the sensor's node is created as soon as it binds. If the complete callback
+runs later, v4l2_device_register_subdev_nodes() skips sub-devices that
+already have a node.
+
+Commit 7456b40bc992 ("media: i2c: cvs: Add sensor node in bound callback")
+is the CVS equivalent of this IVSC fix.
+
+Fixes: 29006e196a56 ("media: pci: intel: ivsc: Add CSI submodule")
 Cc: stable@vger.kernel.org
-Signed-off-by: Caspar Adriani <caspar.adriani@proton.me>
-Tested-by: Guido Kraemer <guido.kraemer@uni-leipzig.de>
-Tested-by: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
-Reviewed-by: Pratap Nirujogi <pratap.nirujogi@amd.com>
-Reviewed-by: Bin Du <bin.du@amd.com>
-Reviewed-by: Sultan Alsawaf <sultan@kerneltoast.com>
+Signed-off-by: Arpith Alexander <arpith99@gmail.com>
+Tested-by: Sergey Zagursky <gvozdoder@gmail.com>
+Reviewed-by: Jake Steinman <j@metarealtyinc.ca>
 Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/platform/amd/isp4/isp4_subdev.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/media/pci/intel/ivsc/mei_csi.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/amd/isp4/isp4_subdev.c b/drivers/media/platform/amd/isp4/isp4_subdev.c
-index a108d90ace2d..08512f060af1 100644
---- a/drivers/media/platform/amd/isp4/isp4_subdev.c
-+++ b/drivers/media/platform/amd/isp4/isp4_subdev.c
-@@ -745,15 +745,15 @@ int isp4sd_pwron_and_init(struct v4l2_subdev *sd)
- 	return -EINVAL;
- }
+--- a/drivers/media/pci/intel/ivsc/mei_csi.c
++++ b/drivers/media/pci/intel/ivsc/mei_csi.c
+@@ -30,6 +30,7 @@
+ #include <media/ipu6-pci-table.h>
+ #include <media/v4l2-async.h>
+ #include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
+ #include <media/v4l2-fwnode.h>
+ #include <media/v4l2-subdev.h>
  
--static int isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
--			      struct v4l2_subdev_state *state, u32 pad)
-+static void __isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
-+				 struct v4l2_subdev_state *state, u32 pad)
+@@ -513,7 +514,7 @@ static int mei_csi_notify_bound(struct v
+ 				struct v4l2_async_connection *asd)
  {
- 	struct isp4sd_sensor_info *sensor_info = &isp_subdev->sensor_info;
- 	struct isp4sd_output_info *output_info = &sensor_info->output_info;
- 	struct isp4_interface *ispif = &isp_subdev->ispif;
- 	struct device *dev = isp_subdev->dev;
+ 	struct mei_csi *csi = notifier_to_csi(notifier);
+-	int pad;
++	int pad, ret;
  
--	guard(mutex)(&isp_subdev->ops_mutex);
-+	lockdep_assert_held(&isp_subdev->ops_mutex);
- 	dev_dbg(dev, "status %i\n", output_info->start_status);
+ 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
+ 					  MEDIA_PAD_FL_SOURCE);
+@@ -522,10 +523,14 @@ static int mei_csi_notify_bound(struct v
  
- 	if (output_info->start_status == ISP4SD_START_STATUS_STARTED) {
-@@ -786,6 +786,13 @@ static int isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
- 	}
+ 	csi->remote = &subdev->entity.pads[pad];
  
- 	isp4sd_uninit_stream(isp_subdev, state, pad);
-+}
+-	return media_create_pad_link(&subdev->entity, pad,
+-				     &csi->subdev.entity, CSI_PAD_SINK,
+-				     MEDIA_LNK_FL_ENABLED |
+-				     MEDIA_LNK_FL_IMMUTABLE);
++	ret = media_create_pad_link(&subdev->entity, pad,
++				    &csi->subdev.entity, CSI_PAD_SINK,
++				    MEDIA_LNK_FL_ENABLED |
++				    MEDIA_LNK_FL_IMMUTABLE);
++	if (ret)
++		return ret;
 +
-+static int isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
-+			      struct v4l2_subdev_state *state, u32 pad)
-+{
-+	guard(mutex)(&isp_subdev->ops_mutex);
-+	__isp4sd_stop_stream(isp_subdev, state, pad);
- 
- 	/*
- 	 * Return success to ensure the stop process proceeds,
-@@ -836,7 +843,7 @@ static int isp4sd_start_stream(struct isp4_subdev *isp_subdev,
- 	return 0;
- 
- err_stop_stream:
--	isp4sd_stop_stream(isp_subdev, state, pad);
-+	__isp4sd_stop_stream(isp_subdev, state, pad);
- 	return ret;
++	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
  }
  
--- 
-2.56.1
-
+ static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
 
 
