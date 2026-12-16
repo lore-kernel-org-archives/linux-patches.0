@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443549;
-	b=tFjxR/eq4BhiVLN9rGdLtLwVE6oS60lAiUQysf4phxXOEQUaYI3kNI1+ElMHFVlPDxZV
-	 Sewgzf4jVGs1pzfrkdeJQDZYLNe40Cqvsmq6w5lRxcsnqutdT7gKgUdL4AnSlfHXylLlF
-	 vtBXmXHSfLLs3rYxh5pu+UEHp7w06A0fLOZWnuR0bW69r3isB1qMHrSaCeIpDFhIGwzrD
-	 cnIYrS7r5dOGgsvz5dUkdWnXwyZy4QbHSTMth8daRaS35Pqp+SCMgNXbVE0nw2d7yufFv
-	 xZXRKe7XCBT5xDJTc3/IhK3n/pCfs9EQxybdPlauYiVizTO9CpEA5GlePD8LUv3PhKA==
+	t=1797443552;
+	b=uij6AEmVTiCJfaT/lRccbIkhmCZ4njXN6+yiaZWa/Iw84SWwyJ6epe3dXqBpQ6KA8ZWb
+	 RE1rQ2FtZAMpSL0NA6qCyvEbPpveW+TUIAJTgG0w74BfAbUy2d5JLdN9bxE4ca3l7/DnC
+	 LuAv9Ceiz9sfN1E+o3O2y2gaNAPCcTtoVazBEhPeJcEUS0qi9pMyby3/d0CaWR1N6FTnc
+	 eFnEJ1IUMP4Hnj1j0WWTustxkUce+6vYroqw3wtWKzrLN3ma5GzvFxmLIk0xul90gPMj2
+	 HetQ3t+u63NrEKWSOOn4NZ0dP82NtNYnqY0iyJa7NLnwt8IIVrrlcfq/MA5zLHf5iCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jxfLpNkidyQcwn+fZyxGvoP4qrmJtEZIpCC/re+kuqo=;
-	b=VSXbARDqhc9UVjdvDVqe7Uk5HemHPXT8cWwjBHX9YWH+AmgEt6Nwxl+PcTv9phBPJmDg
-	 CeW2GhnFUt/Pt5hNTUfQL6K3R28j2HJK7JvvozDC+3xxR1w5NNqvb1O9rBZxzDurGZmgq
-	 rPoI1Pt3pLamHdo+vbKIOsPomsl8P+fnnMVGXYznzhQo4aasJ31FUKB4JYDbm7gqD1Tse
-	 x5qGdAcOhOGeLlSQLFBPD49P7qCgi8ofB4hdrNxENcPurxoXFsLDnTfERHF+jiI1F0KTU
-	 0YhiXPqHsXFm5i8XknCDUNESrlTN9GQjUga5QKHJlD3zNVsGKBMQLsWlD1QqIqytiRQ==
+	bh=5sZNTJvgsVd5isVRgUprLm8uZhx3+FrpDM0wsfm8lPw=;
+	b=I9bPwTZwEy6wE83BxDMt5PqnA9EFXfcvI4fxX2nHHbxT+pA97h3xw6xURxoD9V30QpXs
+	 1JHEujKwtOopOGRKXtBgPfyJRVFufzE4Lzp+d6iqdsWzSbUuU6DLuH0wqV2u8dVozKw68
+	 iBGOwb6LxLSlon8GoJ0iG1vnLIQU36KD4S030Lx3aufciBmdaNIrjFRCArfwizh6Fp6E9
+	 FNziypuJIbHd7WJs9rq7TleI4GKhEahu1CIcJPXVl2s9KitgL5PP4bQSg5I7mkSaKkA7z
+	 DSC8PaPYtSQVuWViLzIP8Ncw36YCoWVqrQjQEZaTKs1qffzEp7B5Rl2nsxJqQDTKixg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HydxY7Jq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LzcQUQgR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53468606A32F;
-	Wed, 16 Dec 2026 17:52:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D69A606A327;
+	Wed, 16 Dec 2026 17:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HydxY7Jq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FEEE1F01567;
-	Wed, 16 Dec 2026 17:52:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LzcQUQgR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EE81F01562;
+	Wed, 16 Dec 2026 17:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443549;
-	bh=jxfLpNkidyQcwn+fZyxGvoP4qrmJtEZIpCC/re+kuqo=;
+	s=korg; t=1797443551;
+	bh=5sZNTJvgsVd5isVRgUprLm8uZhx3+FrpDM0wsfm8lPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HydxY7JqnkOrxNYtSxH9cqk3PqJnwl3mPavDOjzJdTz4KM3SI2TTEiFTlygQmqzo5
-	 PJNTtcnCg4PPoOvezXYSRRRFAbaBcW5Thb3xt17M/2qCegqN/SDrq71dXYvp52tW4a
-	 CV4rTDaKKZreBLt62zJKhECRFgLwEpWLzyuL9BM0=
+	b=LzcQUQgRLjkUfuxProi/6Lhb4JAaqEtQFOPMDVuDQTaamQQ8+1DgoX/UG9OVP+Yj5
+	 tdlRx28wOmuvfNp1W6sYouS53Fh4gdhtWvzzk9zjXa/6OnmB11CBbJjoQcOENfVyyp
+	 l/ppS20CzfG4mqv2O8WkdzPAYfRP1NuyMz1WxTgY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>,
-	George Zhang <george.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6 425/631] drm/amd/display: guard NULL secondary pipe in dcn_validate_bandwidth()
-Date: Wed, 16 Dec 2026 15:50:01 +0100
-Message-ID: <20261216145305.302835677@linuxfoundation.org>
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Jocelyn Falempe <jfalempe@redhat.com>
+Subject: [PATCH 6.6 426/631] drm/ast: Add an option to disable Write-Combine
+Date: Wed, 16 Dec 2026 15:50:02 +0100
+Message-ID: <20261216145305.326466936@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,48 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-commit ff37a7367d76adb77db543009fd1a39a80ab649b upstream.
+commit 204a4125a7e3c3e414448a1dd76d161ba4bf8797 upstream.
 
-resource_find_free_secondary_pipe_legacy() returns NULL when no free
-pipe is available, but the result is only passed to ASSERT() (a
-WARN_ON_ONCE() that does not stop execution) and then dereferenced in
-split_stream_across_pipes() and dcn_bw_calc_rq_dlg_ttu().
+WC-mapped video memory presumably has PCI I/O bursts that interfere
+with real-time tasks. Seen on AST2600 hardware.
 
-The sibling resource callers (dcn10/dcn20/dcn201) already NULL-check
-this function's result. Do the same here and skip the split when no
-free pipe is available.
+Add an Kconfig option to ast for vmapping the video memory uncached
+if CONFIG_RT=y. If set, video-memory access is slower, but avoids
+I/O bursts on the PCI us. Mirrors a similar change to mgag200 in
+commit b593ea940623 ("drm/mgag200: Add an option to disable
+Write-Combine").
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 74c49c7ac14f ("drm/amdgpu/display: Add calcs code for DCN")
-Signed-off-by: Dmitriy Chumachenko <Dmitry.Chumachenko@cyberprotect.ru>
-Reviewed-by: George Zhang <george.zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 2d6b1c33f0353b8a9112cf2362c6db8972d97838)
-Cc: stable@vger.kernel.org
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Fixes: f2fa5a99ca81 ("drm/ast: Convert ast to SHMEM")
+Cc: <stable@vger.kernel.org> # v6.2+
+Reviewed-by: Jocelyn Falempe <jfalempe@redhat.com>
+Link: https://patch.msgid.link/20261120155821.119377-1-tzimmermann@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/ast/Kconfig  |    9 +++++++++
+ drivers/gpu/drm/ast/ast_mm.c |   13 +++++++++++++
+ 2 files changed, 22 insertions(+)
 
---- a/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml/calcs/dcn_calcs.c
-@@ -1260,10 +1260,12 @@ bool dcn_validate_bandwidth(
- 						/* pipe not split previously needs split */
- 						hsplit_pipe = resource_find_free_secondary_pipe_legacy(&context->res_ctx, pool, pipe);
- 						ASSERT(hsplit_pipe);
--						split_stream_across_pipes(&context->res_ctx, pool, pipe, hsplit_pipe);
-+						if (hsplit_pipe)
-+							split_stream_across_pipes(&context->res_ctx, pool, pipe, hsplit_pipe);
- 					}
+--- a/drivers/gpu/drm/ast/Kconfig
++++ b/drivers/gpu/drm/ast/Kconfig
+@@ -13,3 +13,12 @@ config DRM_AST
+ 	 is bound to the driver. These GPUs are commonly found
+ 	 in server chipsets.
  
--					dcn_bw_calc_rq_dlg_ttu(dc, v, hsplit_pipe, input_idx);
-+					if (hsplit_pipe)
-+						dcn_bw_calc_rq_dlg_ttu(dc, v, hsplit_pipe, input_idx);
- 				} else if (hsplit_pipe && hsplit_pipe->plane_state == pipe->plane_state) {
- 					/* merge previously split pipe */
- 					pipe->bottom_pipe = hsplit_pipe->bottom_pipe;
++config DRM_AST_DISABLE_WRITECOMBINE
++	bool "Disable Write Combine mapping of VRAM"
++	depends on DRM_AST && (PREEMPT_RT || COMPILE_TEST)
++	help
++	  The VRAM of AST GPUs is mapped with Write-Combine to improve
++	  performances. This can interfere with real-time tasks; even if they
++	  are running on other CPU cores than the graphics output.
++	  Enable this option only if you run real-time tasks on a server with
++	  Aspeed graphics.
+--- a/drivers/gpu/drm/ast/ast_mm.c
++++ b/drivers/gpu/drm/ast/ast_mm.c
+@@ -75,6 +75,18 @@ int ast_mm_init(struct ast_device *ast)
+ {
+ 	struct drm_device *dev = &ast->base;
+ 	struct pci_dev *pdev = to_pci_dev(dev->dev);
++#if defined(CONFIG_DRM_AST_DISABLE_WRITECOMBINE)
++	resource_size_t base;
++	u32 vram_size;
++
++	base = pci_resource_start(pdev, 0);
++
++	vram_size = ast_get_vram_size(ast);
++
++	ast->vram = devm_ioremap(dev->dev, base, vram_size);
++	if (!ast->vram)
++		return -ENOMEM;
++#else
+ 	resource_size_t base, size;
+ 	u32 vram_size;
+ 
+@@ -90,6 +102,7 @@ int ast_mm_init(struct ast_device *ast)
+ 	ast->vram = devm_ioremap_wc(dev->dev, base, vram_size);
+ 	if (!ast->vram)
+ 		return -ENOMEM;
++#endif
+ 
+ 	ast->vram_base = base;
+ 	ast->vram_size = vram_size;
 
 
