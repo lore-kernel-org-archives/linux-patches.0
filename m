@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435429;
-	b=cC9vrqbnux30YD2HCR2ERI5sU16e9n/yJ3I2Z4kK7rOjcLE/ZmZ2Y3maroH4oKdv1rxd
-	 NzeJ8G0twrl7usn79zDtBC8XyPbyeYv9VMnDQFWFh1Djsc6ntMULtTOPvKXu+RQ1hrmhO
-	 KZ8vKSs/POxlpkQjuwVaYwnVd2b8DwvWK4W9XlL93Tqc+4LR2wvXGDXFTVa+DzdaThrx2
-	 z5IoZ34AKZSFz2L4+hXO0ZsXifICeW3h1m8LRjoqvCtWoYzSGRg12a72CBIlH3tlP9LFn
-	 BVrDELLlaia4U+5KlkrarnUZijzbC2FVwBsEnFFhcgI9OjF3QeaDavle8EvR7vDydeg==
+	t=1797435432;
+	b=wFq3Niq9PrnWY3EMN9+WiqSojPrX6csK2SIGwNIn8o6yGxx9MW+vL7l96cgt/OZrAVzV
+	 kS5wg9V6ZX5A2NBUqOIOsNbRF2oExJQ/OnXzn4Opifv5Vm9sdGuq0EWlssMt6ivqARGjD
+	 Q9Yoi2QVaMmp+gJl/3SLI6CTVT289bGi58iZXas9kms8s9ZIqW1hWARrIqWGqRBYFIAhw
+	 XRBBZv33RZLVje5ZmKE5S9NZx3zfWNjSGMRKv3R5sTUtsjpBCmJ+3+3v+qgccYq0xs5tm
+	 sHnEUZj6ofq2OXGLfpEY+bzaxNLinCsaLMj3q1GiiZxv5O3U92bEOeCf5YsnJmMlEcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cCWnF4ZwHwZZoRIbsnOFEpzu2X6+O27Iyh1Ta1jPOho=;
-	b=dAxCG3daTIERUl3qzLsiNDd0xp5P1DD0SvjtcUPehUgMQbK50VrCyqZCYfcm49vli59n
-	 BQ7BJBlhb2Y6lOEhMhD8AR8eRk9SRJeQrLsWTug9+g8IX0V6WfWl0EQY+c+lPPLFQMjfL
-	 IFrWExny5y8EyC3kiOXwLgxhYiLUOnkxkQq7UgY2Maen+vj1v88o4juB1rcliOagnsNX8
-	 tyQnPFbakUnVk8ci4JKqhckdpRVOtec8W1v4xxXh4wDuiKAoy7PMyQBJAYNaGypr5l5r6
-	 IjeRqSwah1mtw0pS54k0qldg1+QmUB7WZ8HjS1tEwUbyIwydAx9fPXniVAAjazYDkzw==
+	bh=rEraLIj+dXpw3yibwFm9cDPpkiLgs9JOo4Ps9pE1E2E=;
+	b=tmsbb3OhtURc9TcOlV2iaQ247jd72eZ48f9TcecSoPz12pXOnmyPiLYSEu5X7hIEeRz2
+	 AOJXWc/sWLhxFa8/mSCwbx3xIIIPgFSnGlvGF8elIsNepHsCAdSEXHRAMRoYg62W/QZhf
+	 dRn/uWYDKFAKhL++LGDyYUXiYQwWC67OdhqWdhgysrOUJk8ZF4S7685CMZ2ERzl4smfL1
+	 uxntP0OlRUU9NLZzOcJ6j/iD+NoEQ72Yg3v1YkTdeeYvykg32ss2Ci71v4rvsyU1NOfEr
+	 zJ4h5r3Hjj4ecfpXGTMZPWRzrBPFYQKqrz6iNZzEdUQhFjmBm+/C0k/UhmYzgyc7DCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFg5XY3B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wv7qKQYw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821F1606A681;
-	Wed, 16 Dec 2026 15:37:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A85606A33B;
+	Wed, 16 Dec 2026 15:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFg5XY3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D194E1F00936;
-	Wed, 16 Dec 2026 15:37:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wv7qKQYw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A72F51F00936;
+	Wed, 16 Dec 2026 15:37:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435429;
-	bh=cCWnF4ZwHwZZoRIbsnOFEpzu2X6+O27Iyh1Ta1jPOho=;
+	s=korg; t=1797435432;
+	bh=rEraLIj+dXpw3yibwFm9cDPpkiLgs9JOo4Ps9pE1E2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UFg5XY3BIVN5/98Gw+g28Tw7FAEIEy+QDz2UkCHbZt0h3RuxP4XbLJqgWM/IyHexR
-	 gaqR3l/jZL40w0/cqlgG9mWamF9bmj3Mn6UX2KCALT4Yes6hPryLFpaodPUBJxc42X
-	 bK6fkPlhyvloBAqs+4/ZECji2JtF3SSYvhEAJCiM=
+	b=wv7qKQYw2y1kGN1V72O7/wsnbY2Ishe6gyu1FKBTpXf5oRMb1nUgiZ3l5C+6zXvOz
+	 nDF6zbQiOtAAEcc9kM0W/Mf7Hg2Up0vUxPqMaxvXq4oW/gGmR08bKmiu+9D3iUzqo/
+	 j04Uka4WAtcbnl0PrqHPuqzB07dDj/O3CIz6dx9g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jani Nikula <jani.nikula@intel.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>
-Subject: [PATCH 7.3 0659/1124] drm/edid: Dont mark DisplayID Type VII YCbCr 4:2:0 timings preferred
-Date: Wed, 16 Dec 2026 15:46:40 +0100
-Message-ID: <20261216145359.179739730@linuxfoundation.org>
+	Yige Jiang <yigejiang86@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>
+Subject: [PATCH 7.3 0660/1124] drm/exynos: hdmi: put bridge reference on probe failure
+Date: Wed, 16 Dec 2026 15:46:41 +0100
+Message-ID: <20261216145359.206748417@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,55 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-commit 8de994c733c0674466056c8aa8530143ea0e5a96 upstream.
+commit 766c402ebe98abf355319ee2fbbaf205f8be5814 upstream.
 
-In a DisplayID Type VII timing data block of revision 2 or later, bit 7
-of the timing options means YCbCr 4:2:0 support, not preferred timing.
-Only treat it as preferred in Type I and older Type VII blocks.
+hdmi_resources_init() ends with hdmi_bridge_init(), which takes a
+reference on the next bridge with of_drm_find_and_get_bridge(). That
+reference is only dropped in hdmi_remove(). When hdmi_probe() fails
+after hdmi_resources_init(), including the -EPROBE_DEFER returns for
+the DDC adapter, the PHY and the syscon lookups, the reference is
+leaked, once per failed probe attempt.
 
-Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
-Cc: stable@vger.kernel.org # v5.18+
-Reviewed-by: Jani Nikula <jani.nikula@intel.com>
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Link: https://patch.msgid.link/20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com
-Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+The sashiko AI review bot pointed this out on dri-devel on 2026-07-16,
+in its review of an unrelated exynos_hdmi patch.
+
+Drop the reference at the end of the probe error path and route the two
+early returns after hdmi_resources_init() through it. drm_bridge_put()
+ignores NULL, which covers boards without a bridge on port 1.
+
+Fixes: 2db0d298f22d ("drm/exynos: hdmi: convert to of_drm_find_and_get_bridge()")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20260716132919.A3EA81F000E9@smtp.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/rc-b1-20261110-vc-19-b220c856ecbb@gmail.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/drm_edid.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/exynos/exynos_hdmi.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/drm_edid.c
-+++ b/drivers/gpu/drm/drm_edid.c
-@@ -6909,7 +6909,7 @@ out:
+--- a/drivers/gpu/drm/exynos/exynos_hdmi.c
++++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
+@@ -1998,12 +1998,12 @@ static int hdmi_probe(struct platform_de
+ 	hdata->regs = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(hdata->regs)) {
+ 		ret = PTR_ERR(hdata->regs);
+-		return ret;
++		goto err_bridge;
+ 	}
  
- static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
- 							    const struct displayid_detailed_timings_1 *timings,
--							    bool type_7)
-+							    bool type_7, int block_rev)
- {
- 	struct drm_display_mode *mode;
- 	unsigned int pixel_clock = (timings->pixel_clock[0] |
-@@ -6947,7 +6947,8 @@ static struct drm_display_mode *drm_mode
- 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
- 	mode->type = DRM_MODE_TYPE_DRIVER;
+ 	ret = hdmi_get_ddc_adapter(hdata);
+ 	if (ret)
+-		return ret;
++		goto err_bridge;
  
--	if (timings->flags & 0x80)
-+	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
-+	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
- 		mode->type |= DRM_MODE_TYPE_PREFERRED;
- 	drm_mode_set_name(mode);
+ 	ret = hdmi_get_phy_io(hdata);
+ 	if (ret)
+@@ -2080,6 +2080,8 @@ err_hdmiphy:
+ 		iounmap(hdata->regs_hdmiphy);
+ err_ddc:
+ 	i2c_put_adapter(hdata->ddc_adpt);
++err_bridge:
++	drm_bridge_put(hdata->bridge);
  
-@@ -6971,7 +6972,8 @@ static int add_displayid_detailed_1_mode
- 	for (i = 0; i < num_timings; i++) {
- 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
- 
--		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
-+		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
-+						      block->rev & 0x7);
- 		if (!newmode)
- 			continue;
- 
+ 	return ret;
+ }
 
 
