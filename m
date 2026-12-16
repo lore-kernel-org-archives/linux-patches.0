@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440364;
-	b=XRwrA4/wHLylHT26E/83jjqOXVIoSrXZ3j/xCC61vlX2f/V83MWQPYzSQrbWQlEjpA+N
-	 gYSKAoWJ/95f7V7ZOdUelE/UKYXkt5xQp/T30zK2xthnGSBaH0lxWDDp8gXDPsln7osGk
-	 WqnPhM5m/6Bh54ygpy2iHeZWzn9/e+/+QIOUS4HDZZ5d/G241d9Ns0REP0X5lfTN7Arbv
-	 ppnN2kyFLppjuvc6K1UEHDK3OjzVL9r2HzxVlADnI9Opt2ijcCLAMuXjN4DgmOCTqh+Bq
-	 VLmrVofVmLxzP6XqRCG/Gj4GTOTLE8sc4Nf/1XakcxeIlFH7LcshbxdyOVlDuSXDbXQ==
+	t=1797440366;
+	b=3J7bcx5E+ORw6wLlzMZ4ocL0JXeZS1gUXfFdo8UbTJoL4StgXHxU9OFEfm1eE1/Q3Hrf
+	 wHI5TK4JFJMzFjjWWLqN5Ty1JVuVXPH3deAtTA/SnoWvm6jYU/GlLfft5EjVyxXBlNvol
+	 kbMu6lLZzhIRhqggyFbfKYqPbQkp5ArnXplHsO8MMqE05113C8sUp3A0yuVLO3RoDos31
+	 PoVbglUPgIMkSo7BnuCA7XXNHqWr6IVDb1Wv9JzzwKgaHLZwW1ziSRChQ7ibMjcGjGjbr
+	 fuPGxACeLPWe6Tw1jlSrjLh/ajGxC2cPsoermGzlPtfc1oH6+avP5peiBlnFc5Nt/KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440366;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NzyuxTsuSB00Dr5307Qr1MoHaKrQcCLi9z7P0i3pdLk=;
-	b=4mPCBvg+XRtx8+BTuL9QOGtLWTzsptZxE/m928ioNC9FQQ/yRMOUtW1UmuTsa7aWHClv
-	 ehZsLSFGBrAfMFdcvfQ14rqRE7t9hCmCb5RoOvVOeBIISF3v9puYKox1BcvDHOjCsYaxh
-	 d5MqhP2heRBA0r62wSJqk5AQXtCZjSKBBFBvvscAj8HQx2QmqK54ejlOYzctU5JYHirG3
-	 fMrBsAdPES13ISOG7De8vGyH717m9dFVeH3+YqskeoTDytK3YQ3rrPLbTvBl10/COnO8a
-	 K7csbQ+S/7K2J7MIjvR58jI17xr2qlQVUx4qxSvtKK7LJ1jwzfeqqqPSye5EyOZ5RyQ==
+	bh=C/0jSQO779az5+y/78EDDaAnVo3Ch4ToEgtIw417vbA=;
+	b=kK4m+7j2pT850efhGQ2g+wLPCEJnOGdS0pU5R8ry/+OWjb5+RlvAVCegZK+2T+Zd3GRb
+	 fNajFGUPSvPRVaxsjv4OoG0zaArdBKNLd0D1lBGUM7pMlC/fdkE0jUenuTlBLoPBJK8xu
+	 IJ7VCbounfburocj2XEp/Wu6UGwm5O0poFWJ27whf5M6H/Eun20ExSDC22MIpRjApi6/y
+	 C5x+ZWGUa1lS7BWETuL1YTGtZhnE3gqvrY0U2nb+qWoaiwz9oRvtc+pfzzu59Wy3tb+5I
+	 KOCR7cOXb91PDtvuQH4TYsxjjCC189ME9UZ8E6tuxBqUKu+q/7g8hKnx3U/ZshLyMSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxM+q+fb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aDLFtKQB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C02606A31D;
-	Wed, 16 Dec 2026 16:59:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDFCF606A31D;
+	Wed, 16 Dec 2026 16:59:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cxM+q+fb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381A81F00936;
-	Wed, 16 Dec 2026 16:59:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aDLFtKQB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 256FC1F00936;
+	Wed, 16 Dec 2026 16:59:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440363;
-	bh=NzyuxTsuSB00Dr5307Qr1MoHaKrQcCLi9z7P0i3pdLk=;
+	s=korg; t=1797440366;
+	bh=C/0jSQO779az5+y/78EDDaAnVo3Ch4ToEgtIw417vbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cxM+q+fbAzTVaFOqdRgiNc9cOSa827M0rDECeqylx3qQvd0gOuXQhVengG/8huF4c
-	 l2NeGVjVdcGCJIZINiYtL0mMLVYZkXln0i+qcB+5Mh5yb/qxFgs9aZ4VH0KFmIqtyj
-	 cRyAQ9d+kWGDVS/TTInw+xGWg++tcns2dX28WPlQ=
+	b=aDLFtKQBurQvkcY4gma1sNzLnxVvdI8F7cysb0oV9/aSLKkGguMCODPBaUD61ICxp
+	 nctt4nb9DCodH/dUCiFvidp8YPCRckBr1Zyw4A921XSDYoXv/oI11cuY/iukaZHsSs
+	 4jU02n8OpEYDAVlUnZThWwGpcIU3xWy6IfDh7rhM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 015/747] net: Make skb_ext_put_sp() idempotent
-Date: Wed, 16 Dec 2026 15:41:25 +0100
-Message-ID: <20261216145305.946808322@linuxfoundation.org>
+Subject: [PATCH 6.12 042/747] netfilter: nf_nat: unregister and release hooks on error
+Date: Wed, 16 Dec 2026 15:41:52 +0100
+Message-ID: <20261216145306.695060978@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,58 +68,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Sitnicki <jakub@cloudflare.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit d7470cba6dfaac917710ef77192a94d57cb69f00 ]
+commit cbdd39ce42530a193c56beb206a3356cb6d01016 upstream.
 
-The sec_path extension can be released either when it is deleted from an
-skb or when the last skb holding the extension block is freed. Make
-skb_ext_put_sp() safe to call from both paths by returning when
-sec_path->len is zero and clearing it after dropping the XFRM state
-references.
+If nf_hook_entries_insert_raw() fails, the NAT hooks get never released,
+resulting in a memleak.
 
-This will let __skb_ext_put() release the sec_path without checking whether
-the extension is present first, which is needed if we want to reuse skb_ext
-chunks area after skb scrubbing.
+Postpone setting nat_proto_net->nat_hook_ops when the hooks are
+registered to simplify the error path to decide whether the nat hooks
+need unwinding.
 
-Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
-Link: https://patch.msgid.link/20260831-skb-ext-prep-work-v1-1-ecc2a8542fd9@cloudflare.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 0f48b1d42710 ("net: fix xfrm_state refcount underflow and leak in skb_ext COW")
+Fixes: 1cd472bf036c ("netfilter: nf_nat: add nat hook register functions to nf_nat")
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ net/netfilter/nf_nat_core.c | 46 ++++++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 16 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 78ad67fffca05..13f62c6881940 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -7212,8 +7212,12 @@ static void skb_ext_put_sp(struct sec_path *sp)
- {
- 	unsigned int i;
+diff --git a/net/netfilter/nf_nat_core.c b/net/netfilter/nf_nat_core.c
+index 109c12fdc57d7..93d2cc79e11b5 100644
+--- a/net/netfilter/nf_nat_core.c
++++ b/net/netfilter/nf_nat_core.c
+@@ -1245,31 +1245,45 @@ int nf_nat_register_fn(struct net *net, u8 pf, const struct nf_hook_ops *ops,
+ 		}
  
-+	if (!sp->len)
-+		return;
-+
- 	for (i = 0; i < sp->len; i++)
- 		xfrm_state_put(sp->xvec[i]);
-+	sp->len = 0;
- }
- #endif
- 
-@@ -7236,10 +7240,8 @@ void __skb_ext_del(struct sk_buff *skb, enum skb_ext_id id)
- #ifdef CONFIG_XFRM
- 	} else if (id == SKB_EXT_SEC_PATH &&
- 		   refcount_read(&ext->refcnt) == 1) {
--		struct sec_path *sp = skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH);
- 
--		skb_ext_put_sp(sp);
--		sp->len = 0;
-+		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
- #endif
+ 		ret = nf_register_net_hooks(net, nat_ops, ops_count);
+-		if (ret < 0) {
+-			mutex_unlock(&nf_nat_proto_mutex);
+-			for (i = 0; i < ops_count; i++) {
+-				priv = nat_ops[i].priv;
+-				kfree_rcu(priv, rcu_head);
+-			}
+-			kfree_rcu(nat_ops, rcu);
+-			return ret;
+-		}
+-
+-		nat_proto_net->nat_hook_ops = nat_ops;
++		if (ret < 0)
++			goto err_free_hooks;
++	} else {
++		nat_ops = nat_proto_net->nat_hook_ops;
  	}
+ 
+-	nat_ops = nat_proto_net->nat_hook_ops;
+ 	priv = nat_ops[hooknum].priv;
+ 	if (WARN_ON_ONCE(!priv)) {
+-		mutex_unlock(&nf_nat_proto_mutex);
+-		return -EOPNOTSUPP;
++		ret = -EOPNOTSUPP;
++		goto err_unregister_hooks;
+ 	}
+ 
+ 	ret = nf_hook_entries_insert_raw(&priv->entries, ops);
+-	if (ret == 0)
+-		nat_proto_net->users++;
++	if (ret)
++		goto err_unregister_hooks;
++
++	if (!nat_proto_net->nat_hook_ops)
++		nat_proto_net->nat_hook_ops = nat_ops;
++
++	nat_proto_net->users++;
+ 
+ 	mutex_unlock(&nf_nat_proto_mutex);
++
++	return 0;
++
++err_unregister_hooks:
++	if (nat_proto_net->nat_hook_ops) {
++		mutex_unlock(&nf_nat_proto_mutex);
++		return ret;
++	}
++	nf_unregister_net_hooks(net, nat_ops, ops_count);
++err_free_hooks:
++	mutex_unlock(&nf_nat_proto_mutex);
++	for (i = 0; i < ops_count; i++) {
++		priv = nat_ops[i].priv;
++		kfree_rcu(priv, rcu_head);
++	}
++	kfree_rcu(nat_ops, rcu);
++
+ 	return ret;
  }
+ 
 -- 
 2.53.0
 
