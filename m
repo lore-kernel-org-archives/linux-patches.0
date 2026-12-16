@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439312;
-	b=wEVWOYzoUSq0OwBrZmt+F0EL3CPENzVNnEIw6xuUikv+m5HHFBJRouALft7kASQmMJgP
-	 U5CRN9LYe/7ECOMf0asmz4zweClaibBP8u1ujHMzB37qbaN2s5jxZQmDQqb7VQKIurJwm
-	 Bs9UGIjXrJKloT8c9CBiM8ITiacmQxKQByjKwjE2gUdn3Ax1O8YQf5SaOYskOVvTEVaGF
-	 XVEGI2dbsI14O1RyQ74gJ2ckgzHjd4pYf1/cjvuzf9Mbk1nFZGiYk5xszOO7usDG/86HV
-	 Hg5F4zeSO+tZB2v861slPc5nz+dRCPWhOs6PzM//I0ta2ir2IsWEOe7PnokIVv1Vyjg==
+	t=1797439314;
+	b=pIVUXCdOxcHCbCm5PdOaAkxvRjOaWXo0ZqSG+nNJBDVdYOh//oeSEp3xz79IGWDh83rI
+	 ADXK4u7MYhqNVnlHIcRp8OXe483n3sbTD6dU9yo5pyrUJrWIrS1ECvDEBQZ878dthCqRp
+	 rjKVLS27Tg02V/RroM53sIUaZn8d96WTU6DXDlrpmbMKjTPQLjqg2rZHMUzTfazewxny+
+	 yQNCOjKZ8rcwLvIDmkcWiD7qeNk3/mlBHd72vMVnmeA5vy7T4RYnsWgbX8tk09/2FxwqM
+	 6PcQzfPI9DZ1+NXvDMy7GePwIPc/Xjbk80Re67PqLbfgJ+kM870bNKGBlZxGZRF2qGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439314;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ElP97C0gT2BWgaETQdcJlLVaOY9TEyy65dUM9PYlW78=;
-	b=hVqLQyIKsIS1gjw1ffPgI8m76SiiaRtsuIt6WT4y3jXaipXB2bBEFf56t8uUoWJFK26T
-	 7rSLgEeTExNPlvK1A5gwHheq9xrzYpRQkYhqOFZOu0ZMC8TeJAm612ZQYCxWgQlPifKir
-	 pECMMO+7uxsOQpjqBN6KnULCHQtvDPQJilDG2A4s9C2PTRN2edvebiNaqDcCPqdqsFb0A
-	 NvMo/G3hp8v1rkElRB6JWJbedLBs+CHR84HeIRcQHkH+1ycFFz8a8q69giupbQGSAWdH8
-	 7fOeUpjDKj8Wkne3OakCwWFsEe+jJm/Y+Rn4+004iRggECb3AtLLLK61/IN1FmhMjYw==
+	bh=+zt+S2/pWEYKqpHsofEJYb1tU4Om73LCukhekhbEUqA=;
+	b=FZGzQBaGD5OshNJFng+awymG5FsgvpAWEZRVpH043l23ylCHlmnBvmd72qmaEH577jml
+	 h1/CwqZz7TNU3oAhUakSBVpg3eGBCKtAVbKlQe4YiFeOCzeNupKxr/c/XEyHc/q/FIYCJ
+	 aMZq5bCTmRdIkaNmOLWUTlRn0FBjzGWhjHCps6cwK10UNbIB9PvNGajzBnDNTiXcTvUCT
+	 UNM2xw44rNQ8ohBJpJo0+enqP6o0NfSlDXvipiidv58KaePwRlN1wWl6Q8q4VfkvlvaZY
+	 URBqHHIWE1PkhTZNIzsO0hZjKJdD9HzxKDAtwBnilFqmL1i6tvgtZKewg4ZBJM7ds4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V05249Tg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE1Cbh7M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125D5606A31D;
-	Wed, 16 Dec 2026 16:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A89606A31D;
+	Wed, 16 Dec 2026 16:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V05249Tg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678151F00936;
-	Wed, 16 Dec 2026 16:41:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE1Cbh7M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A7A1F00936;
+	Wed, 16 Dec 2026 16:41:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439311;
-	bh=ElP97C0gT2BWgaETQdcJlLVaOY9TEyy65dUM9PYlW78=;
+	s=korg; t=1797439314;
+	bh=+zt+S2/pWEYKqpHsofEJYb1tU4Om73LCukhekhbEUqA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V05249Tgxn1NBzKYQySSky56N2dk2C6eD+G9ysvnhcat7uDjkcb+Wc7X/rkacOqmB
-	 8BcrfA/5TTcdRPFUHfErtqtrneA8h7EoeslnQ0OuVPelWwz0OUE2n7qxRkqAEE9wlX
-	 ef6nR7gjuyKL0vOKSBGACWU6zPvalWW7ql/Ds6sg=
+	b=TE1Cbh7MDulDI5N0BC04+LRFUg67MXLcdLLbnWy8QQNYK7ddZPnw3HdNXu9nr4uwp
+	 LGQ2RJOgHZLq2SvNVJVmBJlL7uXSZBn3V6YEGH22jvoP+iMIPeNGaBcYH66Lco4Z7e
+	 HRUUbANiiCYwaR2cPHKsLeoUvLAuJB8b2qnySdbw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Vinod Koul <vkoul@kernel.org>
-Subject: [PATCH 6.18 653/986] phy: rockchip: inno-hdmi: Fix potential stale clock provider
-Date: Wed, 16 Dec 2026 15:48:32 +0100
-Message-ID: <20261216145344.549671576@linuxfoundation.org>
+	stable@kernel.org,
+	co+02480a85e1a0d4f5@bugs.sh,
+	Boyan Liu <yymhvert@gmail.com>
+Subject: [PATCH 6.18 636/986] usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb()
+Date: Wed, 16 Dec 2026 15:48:15 +0100
+Message-ID: <20261216145344.143745199@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,60 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Boyan Liu <yymhvert@gmail.com>
 
-commit e7d2f93a4426ea6b33dbca1ce585a9876e3a7344 upstream.
+commit 3146702513069d070a8374e20ee0da3a256da2d0 upstream.
 
-The clock provider remains registered if PHY provider registration fails.
-Device-managed cleanup then frees the clock hardware and PHY private
-data still referenced by the provider.
+The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and
+ncm->skb_tx_ndp but never clears the pointers. The rest of the
+file treats NULL as "no aggregation in progress", and the other
+release site, package_for_tx(), clears them after freeing.
 
-Use a device-managed clock provider so both probe failure and removal
-unregister it before the clock hardware is released.
+When the NTH skb allocation succeeds but the NDP skb allocation
+fails -- both GFP_ATOMIC, so this happens under memory pressure
+-- the err: path frees both skbs and leaves stale pointers.
+The next transmit passes the guard on the freed skb_tx_data,
+reads ->len from the freed skb, and package_for_tx() may then
+write the NTB header through the freed skb's ->data:
 
-This issue was found by our static analysis tool under development.
+    BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+    Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623
+    Call Trace:
+     ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+     eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543)
+     __dev_queue_xmit (net/core/dev.c:4884)
+    Freed by task 4999:
+     napi_skb_cache_put (net/core/skbuff.c:1471)	/* deferred dev_kfree_skb_any() from err: */
+     net_tx_action (net/core/dev.c:5854)
+    The buggy address belongs to the object at ffff8881085828c0
+     which belongs to the cache skbuff_head_cache of size 240
 
-Fixes: 53706a116863 ("phy: add Rockchip Innosilicon hdmi phy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Link: https://patch.msgid.link/20261110-9f141e6bc8-phy-rockchip@mail.sdu.edu.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Clear both pointers after freeing so the next transmit
+re-enters the allocation branch on a clean state instead of
+dereferencing freed skbs.
+
+Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
+Cc: stable@kernel.org
+Reported-by: co+02480a85e1a0d4f5@bugs.sh
+Signed-off-by: Boyan Liu <yymhvert@gmail.com>
+Link: https://patch.msgid.link/20261015024508.3179-1-yymhvert@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/rockchip/phy-rockchip-inno-hdmi.c |    8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ drivers/usb/gadget/function/f_ncm.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-+++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-@@ -1021,7 +1021,7 @@ static int inno_hdmi_phy_clk_register(st
- 		return ret;
- 	}
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1132,10 +1132,14 @@ err:
  
--	ret = of_clk_add_provider(np, of_clk_src_simple_get, inno->phyclk);
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &inno->hw);
- 	if (ret) {
- 		dev_err(dev, "failed to register clock provider: %d\n", ret);
- 		return ret;
-@@ -1407,11 +1407,6 @@ static int inno_hdmi_phy_probe(struct pl
- 	return PTR_ERR_OR_ZERO(phy_provider);
+ 	if (skb)
+ 		dev_kfree_skb_any(skb);
+-	if (ncm->skb_tx_data)
++	if (ncm->skb_tx_data) {
+ 		dev_kfree_skb_any(ncm->skb_tx_data);
+-	if (ncm->skb_tx_ndp)
++		ncm->skb_tx_data = NULL;
++	}
++	if (ncm->skb_tx_ndp) {
+ 		dev_kfree_skb_any(ncm->skb_tx_ndp);
++		ncm->skb_tx_ndp = NULL;
++	}
+ 
+ 	return NULL;
  }
- 
--static void inno_hdmi_phy_remove(struct platform_device *pdev)
--{
--	of_clk_del_provider(pdev->dev.of_node);
--}
--
- static const struct of_device_id inno_hdmi_phy_of_match[] = {
- 	{
- 		.compatible = "rockchip,rk3228-hdmi-phy",
-@@ -1425,7 +1420,6 @@ MODULE_DEVICE_TABLE(of, inno_hdmi_phy_of
- 
- static struct platform_driver inno_hdmi_phy_driver = {
- 	.probe = inno_hdmi_phy_probe,
--	.remove = inno_hdmi_phy_remove,
- 	.driver = {
- 		.name = "inno-hdmi-phy",
- 		.of_match_table = inno_hdmi_phy_of_match,
 
 
