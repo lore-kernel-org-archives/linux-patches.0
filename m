@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441271;
-	b=eFobZbI/jDrPyRWsmwHJ16mtvTZR5NFAZ/4vYvugT9tUr/xscpg7Wna92J0Sab8I+VSn
-	 EXSr+c90voCNxhqAmzsbDgNywN+K8FbO8MVk6zaS+ukV2P9zF3q9NZXF01rDJptlzg0j+
-	 sJ1fcJeFPb6p/5XPJ78/k6/xRG6ul/9vwgow3aiy0ySlWOnT9YwS2domCgLiv98aOnqe2
-	 qdxqYsJ/QKcJE5YepP/psGPPvJnuTeaGKNZ9sxXenmGjDKT5CzN0q6f3SHvrim5lBhSD4
-	 u9wD2mQ3WJ4jil+5vjKRzfdbpwKeFkY+3cD8CtdjTcLgGCNQAuXx+fxc//O4BfdqXTg==
+	t=1797441275;
+	b=F7E1ByqAIPnpDQHb5OVbB2zZiVntR1uHjnkKEfJkzo6Dvr8bJPUXMwBgU/ZGyU4/L/wE
+	 vpAANk1Q8OiwtDRCwBYnK93b4LcWXlB2F6cjfUeH8Rjb7iBC4EbIR/IbbXG4jku+gubNF
+	 YXThVQp+EkiroAy3vt/ugTqG2yQUX/pZpYofP4UaJlRyf0G8apZ/yFsqsuJuYxtbETQ/2
+	 WikXqcux2hB++ElYWu6sWMq4ciXIY/vsReoolhu97AlM9Il5wTUN1GlY3l0EJ0Flydkue
+	 bwq+R2rLjs3C1MRS4Wpe4k4104nFFzYX+yf1c+wa7Huw3euWTlXzNYGekUeH9IbmXTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/C5VZls6n8STTWZWGqnbbMvpH0jORuh/9OLGivtPsL8=;
-	b=s31cj2I6UyyKGBR3mCABZunWrjkJ44SDLub+Qdm2puGABJrv2bigxysF+uUT5KjUpcqy
-	 XCtnV7YPrWibaB5aMk5QaZJC9fW6eOWBJnPP2kHCrCyabN+lnH3kQnAPpmmHHgOLunQlp
-	 qZAe33wiOQvVDkg4/qb904Co0HsaZpRwZtYNDUHTbJ1BiqeqW4kEJz6+PpE8LwZpLlpX9
-	 ziJ+Gw1G3oTQQBhYDHWSUqnHLaZCYFFUTD/Rr9rGzO3cffec32O7ERWBoesZqbkgJ/EoM
-	 eXe6aXSRt50XLLXVvICyYFj9JrDR32c6J24E5HfT0izCLmr+RIEKhSKMCQHkUsN1mGQ==
+	bh=ChLNN5JAviXkvrOYSSouoZqx//eA0ejtPdBf6e6BwoY=;
+	b=oUExWWpSPWMkq0j4k9QMQEf/7k/7A3T1q8s/aXOvBYpr8eb3X3N6rnjTKbXAuEiR9bhL
+	 dd/ozyfyjbmDPZCeXHdmAY3x3BQOdAtd+YssjWkd6QdiFZnrpugOzHVSuYRUrbQpZEAdN
+	 kV9oLc+N8ER9rSoPrFYHgX2vk2rjJcZKKQ2ZzMWnn7we6KJ+SRkS6clGs4x1WE1FUPAuN
+	 kkGuf1dYNqWXkr5fO60fXIem0Bt9uT5vkNET+XBvkODUbbWvq2vBtQ2O90P7XzLg5J04H
+	 2AFHgwYxyr5b7JK3I4gq5cQKAnBxmJNT1gjSgG4tQuzDNe4z5YkFQrpv+Ut3VCqngiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjIe2Udp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvS7Y+Xe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B978E606A31D;
-	Wed, 16 Dec 2026 17:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DE4606A31D;
+	Wed, 16 Dec 2026 17:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjIe2Udp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 198CB1F00936;
-	Wed, 16 Dec 2026 17:14:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvS7Y+Xe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0509E1F00936;
+	Wed, 16 Dec 2026 17:14:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441271;
-	bh=/C5VZls6n8STTWZWGqnbbMvpH0jORuh/9OLGivtPsL8=;
+	s=korg; t=1797441274;
+	bh=ChLNN5JAviXkvrOYSSouoZqx//eA0ejtPdBf6e6BwoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GjIe2Udp7afxz3JIrx1RjSbYVEyEPRMdLgdky8D4L5H1klZcgmGRLvdj3RociIf5h
-	 +ruR445sP+RoCSRASjGL7VIXuuuasaStoxhwAPcbMAxW9rHrpXCxbzEun32uOpwmhi
-	 hYGa8rf2rSbmfcDUJirlTPpkSTGHtk3xedHu8xmg=
+	b=VvS7Y+XerkpBLLGPtgoQJyOcS2VUwlJVEqbvc5b8pnZkxXbk2bs2XVBiAfYDtE5Hw
+	 NTxmzJhUrHJO3GY9wy8u6341cY/cHodVjtxG4R8JuERrSI2+TqBYW9Pc8YwRPrMKRb
+	 b/QiNMb0nOotUlM9mY0UH42e3LIOGdP97NXDWPh8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fernand Sieber <sieberf@amazon.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 6.12 365/747] sched/deadline: Dont charge core-sched forced idle to the DL servers
-Date: Wed, 16 Dec 2026 15:47:15 +0100
-Message-ID: <20261216145315.860351354@linuxfoundation.org>
+	Jingyi Sun <1045704958@qq.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>
+Subject: [PATCH 6.12 366/747] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
+Date: Wed, 16 Dec 2026 15:47:16 +0100
+Message-ID: <20261216145315.885592449@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,95 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fernand Sieber <sieberf@amazon.com>
+From: Jingyi Sun <1045704958@qq.com>
 
-commit f4626e1c3c14306453e89bfc7799bd295f38b402 upstream.
+commit da4a6f99fd04a91f5e27b829668a726df8bbf376 upstream.
 
-A deferred DL server is charged the idle time of its rq, on the premise
-that the time was available to the server's class and went unused. Core
-scheduling breaks that premise: a CPU is forced idle when a SMT sibling
-runs a task with an incompatible cookie, so that time was available to
-no class at all.
+In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
+but both `load` and `runnable` are unsigned long and `contrib` is u32:
 
-update_curr_dl_se() then runs the server's runtime out while it is
-throttled and calls replenish_dl_new_period(), pushing the activation a
-full period out. dl_defer_idle does not help, as idle_rq() is false on a
-forced-idle CPU: nr_running is not 0. Every period of forced idle pushes
-the activation again, the zero-laxity timer never fires, and the class
-the server reserves for gets nothing.
+    sa->load_sum += load * contrib;
+    sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
 
-Reproduction on 2 cores x 2 threads with the default fair server
-(50 ms / 1 s): a SCHED_FIFO spinner with a core-sched cookie on CPU0 and
-an uncookied CFS spinner on CPU1 force-idle CPU1, and the CFS task gets
-under 0.1% of a CPU instead of the reserved 5%. The ext server starves
-sched_ext tasks the same way, and there a plain CFS spinner on the
-sibling is enough.
+On 32-bit architectures, both right-hand expressions are evaluated in
+32-bit unsigned long before widening to u64:
 
-Don't charge forced idle. A server still only loses runtime to real
-execution or real idle, and one whose class has nothing to run still
-stops through dl_defer_idle once the rq is idle for real; with core
-scheduling off nothing changes. Getting the reserved bandwidth back also
-needs the server's pick to win the core-wide selection, which the
-preceding sched/core patches fix.
+- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
+  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
+  capacity = 1024 overflows 32 bits as soon as contrib >= 4096 (~4 ms).
+  In __update_load_avg_cfs_rq(), h_nr_runnable >= 88 with saturated
+  contrib also overflows 32 bits.
+- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
+  (NICE_0_LOAD = 1024), so `load * contrib` overflows 32 bits with
+  >= 90 nice-0 tasks (or even two nice -20 tasks).
 
-Fixes: a110a81c52a9 ("sched/deadline: Deferrable dl server")
-Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
+delta = 5 * 1024 (contrib = 4795), load = 1024, runnable = 1024
+produced sa->runnable_sum = 732954624 instead of 5027921920 (wrapped
+modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
+
+Cast `load` and `runnable` to u64 before multiplying and shifting so
+the intermediate arithmetic does not truncate on 32-bit kernels.
+
+Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261112161548.78189-5-sieberf@amazon.com
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/idle.c  |    7 +++++++
- kernel/sched/sched.h |   15 +++++++++++++++
- 2 files changed, 22 insertions(+)
+ kernel/sched/pelt.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/kernel/sched/idle.c
-+++ b/kernel/sched/idle.c
-@@ -549,6 +549,13 @@ static void update_curr_idle(struct rq *
+--- a/kernel/sched/pelt.c
++++ b/kernel/sched/pelt.c
+@@ -139,9 +139,9 @@ accumulate_sum(u64 delta, struct sched_a
+ 	sa->period_contrib = delta;
  
- 	se->exec_start = now;
+ 	if (load)
+-		sa->load_sum += load * contrib;
++		sa->load_sum += (u64)load * contrib;
+ 	if (runnable)
+-		sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
++		sa->runnable_sum += (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
+ 	if (running)
+ 		sa->util_sum += contrib << SCHED_CAPACITY_SHIFT;
  
-+	/*
-+	 * Forced idle was not time available to any class on this rq, so
-+	 * don't let the deferred servers consume their runtime on it.
-+	 */
-+	if (forced_idle_rq(rq))
-+		return;
-+
- 	dl_server_update_idle(&rq->fair_server, delta_exec);
- }
- 
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -1435,6 +1435,16 @@ static inline bool sched_core_disabled(v
- }
- 
- /*
-+ * True while core scheduling keeps @rq idle because a SMT sibling runs a task
-+ * with an incompatible cookie, even though @rq has runnable tasks of its own.
-+ */
-+static inline bool forced_idle_rq(struct rq *rq)
-+{
-+	return sched_core_enabled(rq) && rq->core->core_forceidle_count &&
-+	       rq->nr_running;
-+}
-+
-+/*
-  * Be careful with this function; not for general use. The return value isn't
-  * stable unless you actually hold a relevant rq->__lock.
-  */
-@@ -1556,6 +1566,11 @@ static inline bool sched_core_disabled(v
- 	return true;
- }
- 
-+static inline bool forced_idle_rq(struct rq *rq)
-+{
-+	return false;
-+}
-+
- static inline raw_spinlock_t *rq_lockp(struct rq *rq)
- {
- 	return &rq->__lock;
 
 
