@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436884;
-	b=piiB7A8rkc+Vic+ie9bDqIZBxYVepd4eTRyI1alvem+i9SxnOpTuXFTZNRh2dobarPzj
-	 82Y/hqwmTBFqtDmtMHNm58s+pWQC3DnBPEhzLID0HpkjZaEN++7CSpMOiZ+h0tv1/+kWb
-	 DmWwWgymeYz/AxSGlkbTlXsuHzH6MjDGwghKGSnEzqg5WWPaZOKWMkXd/wwY7VolEuuGW
-	 ZXQAZg+oxlKa0lVktV+QSe4j//G/d6b4DarCqvbwFAdN4QdBYlrEZNY2rvfI5bEU7OuBZ
-	 3Z3Y3LTgMs3ayMH1g+meAzg4xGzbgR1H8ee61GE0vCTNYUlyaivOBdz9jpin10EIT4g==
+	t=1797436887;
+	b=WBI7kV0byz7oxB+GZl0XIk90YcMrPhLnZo4NIbBjlz+Bibc8oGUAd/Z6Zf+qzQ2+i75/
+	 62fV+43fjdUS9s7KbmHrACkTcnk0KI0VRqu1EwvcJmrbts65DHcxZ2fGlFNKg8E/JnrGS
+	 iyttWIxblDcdvyFCUt6oLS1wrdum720HdbnRYQBDXZorXzdwAs61YjE1Lj+NxSwKwMT8e
+	 /xx/iDjEB+ehujMqI0N6FT1maTUY8wtpoe2FpP7Cqxatmbx6RP1qw/NpwmCdsoyJJWF6U
+	 ZXj963L8N9Ct/8YE/haaasXwzA15VOJJWqY2BCsI8QNkoGzDFHHQ3ZQwErEwuAahOmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=esodtopSXGqCfQICcsMo5F5tDlFKg9Tbv6PQlBtJ3BM=;
-	b=mWSfHfPTNW7tnPrnOa1MvAn9xGp0VZ4Cd+XtLn/0urujdEeypi0tyNGNz+ve79XyaYPF
-	 gO8IM96JWVBhoXu1RXnSFL3YW2pQIKMk2wdvU6pgqXQNsyul/D11iAA8fotIzUEVoq1hy
-	 p7c9Z3DawqxAdUNvjyfs+9qiHh/qHgbzBvENG0xdtDID83wOmw4bMw1PHaRXJNTRZWRP4
-	 sbUphOgp4nom0W1J1n87or/zAuyqEF02MWpszuVxW1BcKDYm9MsMV0bAAbD7VO9yJIuUS
-	 7mpWGMmq1Pk0niM8OtmiU0T8ibI80ZaDZqNechnwRbrhWeDQHoKgbybLvYdq4nXXxCQ==
+	bh=Kri+kVgY3L98Zhe0P/KLM8Zss923ImMY8/bHxodk6s8=;
+	b=bqSKawBCnpnwFJei0scWEa6Uu347kbleXKfg/9rFkGNoCo7bnr9sZva16vMf7w8rm3uv
+	 F4RroUplMhNAW11z1N6runl1KaOF338eB9qCdbRCLR5DmlorrGXbzYEAulLpReMbCBXmY
+	 GSZsWWF3eDJVNuqA7Kf1rvhE/tBSrbDxomAAWk9FIiMovULAiiFFMyGh02TrKHPRCYkjD
+	 +YqNVdIEhGd+hN+rT9I8X1Oi6GtGMM1CwBY2aQqdzgteJFLrbNeCEaBVECQm89kEx8o5T
+	 ICDKDUlPoev5fkGlEiuC6zKhN/eAUH4nzWHwWGryiwAJ/2c65Yr6nu9cArlHK8kXEPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OS5s6n2S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nQfF5qMm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFBE606A336;
-	Wed, 16 Dec 2026 16:01:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC2C606A33C;
+	Wed, 16 Dec 2026 16:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OS5s6n2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D286D1F00936;
-	Wed, 16 Dec 2026 16:01:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nQfF5qMm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921EF1F0156A;
+	Wed, 16 Dec 2026 16:01:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436884;
-	bh=esodtopSXGqCfQICcsMo5F5tDlFKg9Tbv6PQlBtJ3BM=;
+	s=korg; t=1797436887;
+	bh=Kri+kVgY3L98Zhe0P/KLM8Zss923ImMY8/bHxodk6s8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OS5s6n2SDPBsrrqRrSQsH82vJMp07UWIqukATtSbgXLIN9qHfs6KCL0DZ3uVlYSvj
-	 LXhUGUyj89/cxpSe0XwRsQO0g22Ut1f/x77pwvRFxWeOmn4uRZzFQK9Y33B1LLhJPs
-	 eoi6/bRu+i+YF6z4H9fVw25i6+JBJbJ8Jh3qMG6k=
+	b=nQfF5qMmXdGNUCI1cwGOwRyK6F4k1MSa7fX7cHFW14BEHIhgKJbf8Kj1hgZEeL1Ei
+	 kBoPKk32wy6i+dppy5GSoqzZ0fMOEnErswAAmuUwVAvPvE44H3587km7I10ggG56cU
+	 xQit1at44H2lm3mERqQamJ65LGMl3ZTVDLYz/ei4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 091/986] tcp: Dont bypass GTSM check for reqsk in tcp_v[46]_rcv().
-Date: Wed, 16 Dec 2026 15:39:10 +0100
-Message-ID: <20261216145331.833749834@linuxfoundation.org>
+Subject: [PATCH 6.18 092/986] tcp: Fix reqsk abort condition on ICMP errors.
+Date: Wed, 16 Dec 2026 15:39:11 +0100
+Message-ID: <20261216145331.857585448@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,85 +71,92 @@ Content-Transfer-Encoding: 8bit
 
 From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit d988860c93294ec9d4e71cc63a0c630ce9303547 ]
+[ Upstream commit ad7facefcdf1dbc153a2f3bb569b9da8dd61d0fc ]
 
-The cited commit added TCP_NEW_SYN_RECV handling just before
-the GTSM check in tcp_v[46]_rcv().
+TCP_SYN_SENT and TCP_SYN_RECV sockets treat ICMP soft errors
+as hard errors as mentioned in RFC 5461 Section 4.1.
 
-Without this patch, we cannot see SYN+ACK in the script below
-because the ACK with TTL 10 completes 3WHS.
+Commit 9cf7490360bf ("tcp: do not drop syn_recv on all icmp
+reports") introduced the abort arg to tcp_req_err() to avoid
+aborting TCP_NEW_SYN_RECV reqsk on ICMP_REDIRECT and
+ICMP_FRAG_NEEDED.
+
+However, tcp_v4_err() only checks ICMP_NET_UNREACH and
+ICMP_HOST_UNREACH under ICMP_DEST_UNREACH and ignores other
+codes such as ICMP_PORT_UNREACH.
+
+For example, we can see SYN+ACK retransmitted after receiving
+hard error:
 
   --ip_version=ipv4
-   0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-  +0 setsockopt(3, SOL_IP, IP_MINTTL, [250], 4) = 0
+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
   +0 bind(3, ..., ...) = 0
   +0 listen(3, 10) = 0
-  +0 < (ttl 255) S 0:0(0) win 65535 <mss 1460,nop,nop,sackOK>
-  +0 > S. 0:0(0) ack 1 <...>
-  +0 < (ttl 10) . 1:1(0) ack 1 win 65535
-  +1 > S. 0:0(0) ack 1 <...>
 
-Let's restore GTSM check for reqsk in tcp_v[46]_rcv().
+  +0 < S 0:0(0) win 65535 <mss 1460,nop,nop,sackOK>
+  +0 > S. 0:0(0) ack 1 <mss 1460,nop,nop,sackOK>
+  +0 < icmp unreachable port_unreachable [0:0(0)]
+  +1 > S. 0:0(0) ack 1 <mss 1460,nop,nop,sackOK>
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Similarly, tcp_v6_err() passes fatal from icmpv6_err_convert()
+and ignores soft errors such as ICMPV6_TIME_EXCEED, ICMPV6_NOROUTE,
+and ICMPV6_ADDR_UNREACH.
+
+Let's abort reqsk on ICMP_DEST_UNREACH (except ICMP_FRAG_NEEDED),
+ICMP_TIME_EXCEEDED, and ICMP_PARAMETERPROB (and their IPv6
+equivalents) to match TCP_SYN_SENT and TCP_SYN_RECV.
+
+Fixes: 9cf7490360bf ("tcp: do not drop syn_recv on all icmp reports")
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261128080700.3828378-4-kuniyu@google.com
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261128080700.3828378-5-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ipv4.c | 10 ++++++++--
- net/ipv6/tcp_ipv6.c |  9 +++++++--
- 2 files changed, 15 insertions(+), 4 deletions(-)
+ net/ipv4/tcp_ipv4.c | 3 +--
+ net/ipv6/tcp_ipv6.c | 7 ++++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 627700a87a23b..be5919ad5d8aa 100644
+index be5919ad5d8aa..f28f654cb08af 100644
 --- a/net/ipv4/tcp_ipv4.c
 +++ b/net/ipv4/tcp_ipv4.c
-@@ -2276,12 +2276,18 @@ int tcp_v4_rcv(struct sk_buff *skb)
- 		struct sock *nsk;
+@@ -537,8 +537,7 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ 		tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||
+ 				     type == ICMP_TIME_EXCEEDED ||
+ 				     (type == ICMP_DEST_UNREACH &&
+-				      (code == ICMP_NET_UNREACH ||
+-				       code == ICMP_HOST_UNREACH)));
++				      code != ICMP_FRAG_NEEDED));
+ 		return 0;
+ 	}
  
- 		sk = req->rsk_listener;
--		if (!xfrm4_policy_check(sk, XFRM_POLICY_IN, skb))
-+
-+		if (static_branch_unlikely(&ip4_min_ttl) &&
-+		    iph->ttl < READ_ONCE(inet_sk(sk)->min_ttl)) {
-+			__NET_INC_STATS(net, LINUX_MIB_TCPMINTTLDROP);
-+			drop_reason = SKB_DROP_REASON_TCP_MINTTL;
-+		} else if (!xfrm4_policy_check(sk, XFRM_POLICY_IN, skb)) {
- 			drop_reason = SKB_DROP_REASON_XFRM_POLICY;
--		else
-+		} else {
- 			drop_reason = tcp_inbound_hash(sk, req, skb,
- 						       &iph->saddr, &iph->daddr,
- 						       AF_INET, dif, sdif);
-+		}
- 		if (unlikely(drop_reason)) {
- 			sk_drops_skbadd(sk, skb);
- 			reqsk_put(req);
 diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 5925059afe856..67c7d2c1dffc1 100644
+index 67c7d2c1dffc1..7f5e725eccbb9 100644
 --- a/net/ipv6/tcp_ipv6.c
 +++ b/net/ipv6/tcp_ipv6.c
-@@ -1806,12 +1806,17 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
- 		struct sock *nsk;
+@@ -390,7 +390,6 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	struct tcp_sock *tp;
+ 	__u32 seq, snd_una;
+ 	struct sock *sk;
+-	bool fatal;
+ 	int err;
  
- 		sk = req->rsk_listener;
--		if (!xfrm6_policy_check(sk, XFRM_POLICY_IN, skb))
-+		if (static_branch_unlikely(&ip6_min_hopcount) &&
-+		    hdr->hop_limit < READ_ONCE(tcp_inet6_sk(sk)->min_hopcount)) {
-+			__NET_INC_STATS(net, LINUX_MIB_TCPMINTTLDROP);
-+			drop_reason = SKB_DROP_REASON_TCP_MINTTL;
-+		} else if (!xfrm6_policy_check(sk, XFRM_POLICY_IN, skb)) {
- 			drop_reason = SKB_DROP_REASON_XFRM_POLICY;
--		else
-+		} else {
- 			drop_reason = tcp_inbound_hash(sk, req, skb,
- 						       &hdr->saddr, &hdr->daddr,
- 						       AF_INET6, dif, sdif);
-+		}
- 		if (drop_reason) {
- 			sk_drops_skbadd(sk, skb);
- 			reqsk_put(req);
+ 	sk = __inet6_lookup_established(net, &hdr->daddr, th->dest,
+@@ -421,9 +420,11 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	}
+ 
+ 	seq = ntohl(th->seq);
+-	fatal = icmpv6_err_convert(type, code, &err);
++	icmpv6_err_convert(type, code, &err);
+ 	if (sk->sk_state == TCP_NEW_SYN_RECV) {
+-		tcp_req_err(sk, seq, fatal);
++		tcp_req_err(sk, seq, type == ICMPV6_PARAMPROB ||
++				     type == ICMPV6_TIME_EXCEED ||
++				     type == ICMPV6_DEST_UNREACH);
+ 		return 0;
+ 	}
+ 
 -- 
 2.53.0
 
