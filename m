@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400048;
-	b=V7mpId+WrrYW092x49rdTyM2d04Z+sAcCviUyCrpG8EflwAdJNpFMe4gSx4r5J/INBhW
-	 aMmpknQBv1cZyahsm/ldl2HemVPL2F5IWuTIflKEf4J+kXLLiqE6+Zi5TSziPR4pGcRId
-	 iQYnxmCq5/MeHsrEnJLDPPG61yLZeqmZzzr1uydWxAZpVgDnjp6WAsmHW3wjF8LkHg9kk
-	 YOUv4iBKbj5g++vJ0EpntAQV1YHYex5yoLkdKYYkL5W3Evmnpgdl+xu2BF7w3CYMaYOAh
-	 T4QcpRcHE98gNGPJUlI31aSzpuufEGJVQVyG11oz7IQP/W8FvaJo3LnIdK6UyneTmUQ==
+	t=1797401703;
+	b=I0nrhD+bwOqLGJrjFelpYzGCbg9lbX0mfs0xO1VRc28TwZygFNZY0R7iLr2Y5SdiihvZ
+	 4/Pq8lCx8SJWFZZbWd62QskTFiI6KjyFeBk+5agdlfqtUMgmUtRqAmC9gFcrerkeKqfkg
+	 DP1LuiWR1oKSrEeITeluT3jtHImLRup+1dtpy6eTqrRpbf9nRs6GdpIPiMzbV3D1t2eGI
+	 ZugkzgrqE8Vng4Y1SU0FqJ51KSRIrwq/WFSgdjTbgMpTAq+rhNyfmECWe4K6b7khodl76
+	 vzwu3vNL+MwQejiOEFJUYzRZqdyq47coSWey6BgsqtWYORB9/uWhQ2c5sBwBVdHE73Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400048;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r6lNQJN0mB/0Og2hUX8O5k5csPVHMcLnGngh9eY3IfY=;
-	b=vpg7hQwp7v4ERZxWNJrtXkqXYiRT5ruqAPCUmoI93dCmiKgdwURR9EtIhHRQnkTQgo5o
-	 nksiBimFGWP5QLAEsD+2GCO2DV+uaVliboe41zQIylf1Y5IpLhNEozCRHu0w189ZKNc0V
-	 B+aiN4qIIKKWJP6l+6GzeLp42dIyxiEHmi7oB2LFOlm0MSP+3yKZcDWBIXDRzsHufwe7B
-	 1cHzTDgpjX2szouemCZDiCNCUi4gN1dp664y6fX0qMLBsESlQpw7fzV2bXL+gAXzAdeJr
-	 7l13hB7YFt13VMH9cgQ+UOev6VPli+Nmx6KKTO9qO2QivwM+ON5AeQVBQ5gRdJv/kdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401703;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
+	b=gR0BKET05ItyFM8UsUfJuS6EnvdlNF4t0VhpyZTE7pbqJPNLCHh0sqJpoVmSw+5DbF8H
+	 4JKNRT7Uxgjm+7rY5ahzprKsfAVtFyt704u4LTIV69IYK30cIEt/DHinxEX7HIbKQ5KCT
+	 vYb0as6cxgE/ltZz1MUzsp+Qf8BbgBbzuWRpaShekCoXbNzktFk5rUQDEHocN6HNX8dc9
+	 e9Thh5EHjqcxaA+4j/8+Qa4gcIVQGuoEkoRwh9zjeTxIaXptysP633KGNy8OEb1mYcFpV
+	 s6bM4DWcaUyNzNbfhS9Uwdzgaru9KwkLtJQchsMxC0CRkyaARNRzPaYx3HJ/SwBlepQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JO/Kx1yy";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB867606A31D;
-	Wed, 16 Dec 2026 05:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B82606A31D;
+	Wed, 16 Dec 2026 06:15:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JO/Kx1yy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D441F00936;
-	Wed, 16 Dec 2026 05:47:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9bKXhpL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EB81F00936;
+	Wed, 16 Dec 2026 06:14:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400048;
-	bh=r6lNQJN0mB/0Og2hUX8O5k5csPVHMcLnGngh9eY3IfY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JO/Kx1yyFT8PtG41zh0WerJ5Fyq1e32447k9a9USO66YzxpvX6hdyUQR0ycAz3fBS
-	 Ik3IUoL2Vl6zJs0ddErObNHbOYRhnM5E+R9x5Y7BGpWvPoL1xsmAlxhxlXJQSzeIiV
-	 CjnZlhOgJvQTbDKrqhG/+RGZEoP9EoR15MXZGaTpwa08YbUiud8xB4OWcK1YhOEaMn
-	 iyffVfjQc2Dy2m7fsbe1YHr2Qt9nlhImwGdKOgFADk605ggXFbXLTwbFcezkUL0WBD
-	 2n3MSArIrHK+wujh5ZXc+b3UjNWPGXwM5abXPxrng3tS4aY8um45fjHf/xxSn5xqtA
-	 BCwCTtufJMcYw==
-From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
-To: linux-coco@lists.linux.dev
-Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
+	s=k20260515; t=1797401703;
+	bh=QHvNclXhRrAxe1cBF+mKtjSax583M9K+w6VlJDK7DAU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=c9bKXhpLSBdI8DFRqvWOjdyBCpyPj9nCbzgzFuIlelncgFAWrbfuZPKruPFUSN1Jr
+	 ro9lEBPOBdKev3+R9SQCu4+6j7mejp6DWDfUjYaKMB5cpEgXaF9wSYu1IMuiFUbCbc
+	 WqRo0hU3BzPoZUjbSYhJPjLdvPCutgom9lli7AJmUEaeMSQjeowiCRTL/DpTcMeJR3
+	 TNV1zZbausKogpRCG3wmAB1VblYWKojWGmrgaUBUv3zL81lossNr6f28xN3hkxPNkX
+	 Z6ZplhIVRW0WeHZhdkr/gbo0AByqmx4kauAXuDR+wxPdQEc7QD7wD9Y1uI0U5fK1Vq
+	 In5afHjeN1l6A==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Joerg Roedel <joro@8bytes.org>,
 	Marc Zyngier <maz@kernel.org>,
@@ -73,22 +73,20 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	x86@kernel.org,
-	dri-devel@lists.freedesktop.org,
-	iommu@lists.linux.dev,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
 	linaro-mm-sig@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvmarm@lists.linux.dev,
-	patches@lists.linux.dev
-Subject: [PATCH v12 37/37] swiotlb: Make rounded early pool capacity allocatable
-Date: Wed, 16 Dec 2026 11:08:07 +0530
-Message-ID: <20261216053807.127524-38-aneesh.kumar@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 16/23] dma-pool: Align shared atomic pools to the
+ CoCo sharing granule
+In-Reply-To: <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-17-aneesh.kumar@kernel.org>
+ <244c7754-f82a-4e9e-97b2-b00bfac28afe@amd.com>
+Date: Wed, 16 Dec 2026 11:44:44 +0530
+Message-ID: <yq5ao6alkazv.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -98,129 +96,86 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Early SWIOTLB memory is allocated in whole sharing granules, but its
-slot count still describes the original request. Return the allocated
-slab count from swiotlb_memblock_alloc() and use it to size slot
-metadata, select the area count and initialize the pool. Pass the
-rounded slab count to the remap callback as well.
+Alexey Kardashevskiy <aik@amd.com> writes:
 
-The recorded pool extent now describes the full allocation. Use it
-directly for transitions and release without repeating granule rounding.
-Late and dynamic pools already obtain their actual allocation size from
-the allocation helpers.
+> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
 
-Note:
-For the current 64 KiB CCA shared granule size, SWIOTLB pool sizes are
-already multiples of the 256 KiB IO_TLB segment size. Consequently, the
-rounding does not change any runtime values on current CCA systems. It
-instead makes the code express the intended invariant that pool metadata
-describes the complete shared-granule-aligned backing allocation.
+ [ ... 59 lines skipped ... ] 
 
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
----
- kernel/dma/swiotlb.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+>> @@ -92,6 +95,21 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	int ret = -ENOMEM;
+>>   	pgprot_t prot __maybe_unused;
+>>   
+>> +	if (dma_pool->cc_shared) {
+>> +		int err;
+>> +
+>> +		err = cc_shared_round_size(pool_size, &shared_size);
+>> +		if (err)
+>> +			return err;
+>> +
+>> +		pool_size = shared_size;
+>> +		min_order = get_order(cc_shared_granule_size());
+>> +		if (min_order > MAX_PAGE_ORDER)
+>> +			return -E2BIG;
+>> +
+>> +		attrs = __DMA_ATTR_ALLOC_CC_SHARED;
+>
+>
+> am I correct to assume I can ditch https://lore.kernel.org/r/20260916115159.1938195-10-aik@amd.com now?
+>
 
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 9df16ac47c44..32908a559bcf 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -329,6 +329,15 @@ static inline unsigned long nr_slots(u64 val)
- 	return DIV_ROUND_UP(val, IO_TLB_SIZE);
- }
- 
-+static unsigned long swiotlb_align_nslabs(unsigned long nslabs)
-+{
-+	unsigned long bytes = nslabs << IO_TLB_SHIFT;
-+
-+	bytes = ALIGN(bytes, cc_shared_granule_size());
-+
-+	return bytes >> IO_TLB_SHIFT;
-+}
-+
- static void swiotlb_mark_pool_used(struct io_tlb_pool *pool)
- {
- 	unsigned long i;
-@@ -369,7 +378,7 @@ void __init swiotlb_update_mem_attributes(void)
- 	if (!mem->nslabs || mem->late_alloc)
- 		return;
- 
--	bytes = ALIGN(mem->nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
-+	bytes = mem->nslabs << IO_TLB_SHIFT;
- 
- 	if (io_tlb_default_mem.cc_shared) {
- 		int ret;
-@@ -435,11 +444,12 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
- }
- 
- static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
--		unsigned int flags,
-+		unsigned long *alloc_nslabs, unsigned int flags,
- 		int (*remap)(void *tlb, unsigned long nslabs))
- {
-+	unsigned long aligned_nslabs = swiotlb_align_nslabs(nslabs);
-+	size_t bytes = aligned_nslabs << IO_TLB_SHIFT;
- 	void *tlb;
--	size_t bytes = ALIGN(nslabs << IO_TLB_SHIFT, cc_shared_granule_size());
- 
- 	/*
- 	 * By default allocate the bounce buffer memory from low memory, but
-@@ -457,12 +467,13 @@ static void __init *swiotlb_memblock_alloc(unsigned long nslabs,
- 		return NULL;
- 	}
- 
--	if (remap && remap(tlb, nslabs) < 0) {
-+	if (remap && remap(tlb, aligned_nslabs) < 0) {
- 		memblock_free(tlb, bytes);
- 		pr_warn("%s: Failed to remap %zu bytes\n", __func__, bytes);
- 		return NULL;
- 	}
- 
-+	*alloc_nslabs = aligned_nslabs;
- 	return tlb;
- }
- 
-@@ -475,6 +486,7 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- {
- 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
- 	unsigned long nslabs;
-+	unsigned long alloc_nslabs;
- 	unsigned int nareas;
- 	size_t alloc_size;
- 	void *tlb;
-@@ -499,14 +511,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
- 		swiotlb_adjust_nareas(num_possible_cpus());
- 
- 	nslabs = default_nslabs;
--	nareas = limit_nareas(default_nareas, nslabs);
--	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
-+	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
-+					     remap)) == NULL) {
- 		if (nslabs <= IO_TLB_MIN_SLABS)
- 			return;
- 		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
--		nareas = limit_nareas(nareas, nslabs);
- 	}
- 
-+	nslabs = alloc_nslabs;
-+	nareas = limit_nareas(default_nareas, nslabs);
-+
- 	if (default_nslabs != nslabs) {
- 		pr_info("SWIOTLB bounce buffer size adjusted %lu -> %lu slabs",
- 			default_nslabs, nslabs);
-@@ -693,7 +707,7 @@ void __init swiotlb_exit(void)
- 	io_tlb_default_mem.nslabs = 0;
- #endif
- 	tbl_vaddr = (unsigned long)phys_to_virt(mem->start);
--	tbl_size = ALIGN(mem->end - mem->start, cc_shared_granule_size());
-+	tbl_size = mem->end - mem->start;
- 	slots_size = PAGE_ALIGN(array_size(sizeof(*mem->slots), mem->nslabs));
- 
- 	if (mem->late_alloc) {
--- 
-2.43.0
 
+It is not clear to me why that change was needed before. We should
+already be marking things correctly. This patch passes attrs to
+dma_alloc_from_contiguous().
+
+>
+>> +	}
+>> +
+>>   	/* Cannot allocate larger than MAX_PAGE_ORDER */
+>>   	order = min(get_order(pool_size), MAX_PAGE_ORDER);
+>>   
+>> @@ -99,10 +117,10 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   		pool_size = 1 << (PAGE_SHIFT + order);
+>>   		if (cma_in_zone(gfp))
+>>   			page = dma_alloc_from_contiguous(NULL, 1 << order,
+>> -							 order, 0, false);
+>> +							 order, attrs, false);
+>>   		if (!page)
+>>   			page = alloc_pages(gfp | __GFP_NOWARN, order);
+>> -	} while (!page && order-- > 0);
+>> +	} while (!page && order-- > min_order);
+>>   	if (!page)
+>>   		goto out;
+>>   
+>> @@ -111,8 +129,7 @@ static int atomic_pool_expand(struct dma_gen_pool *dma_pool, size_t pool_size,
+>>   	 * shrink so no re-encryption occurs in dma_direct_free().
+>>   	 */
+>>   	if (dma_pool->cc_shared) {
+>> -		ret = set_memory_decrypted((unsigned long)page_to_virt(page),
+>> -					   1 << order);
+>> +		ret = cc_make_shared(page_to_virt(page), pool_size);
+>
+>
+> cc_make_shared() is "if (!cc_validate_transition()
+> set_memory_decrypted()" and all the checks in cc_validate_transition()
+> seem useless as just above cc_shared_round_size/cc_shared_granule_size
+> were called, and then memory allocated (so page is valid) and so on...
+>
+
+The sequence here is
+__dma_alloc_shared_contiguous()
+	cc_shared_round_size(size, &size)
+	page = __dma_alloc_contiguous(dev, size, gfp, attrs);
+	cc_make_shared(addr, size)
+
+
+I wanted to avoid using set_memory_decrypted() directly here and keep
+the calls within the cc_shared namespace. If the additional validation
+is a concern, I can add __cc_make_shared() that skips it. I guess the
+overhead is small enough to continue using cc_make_shared() for consistency
+and simplicity?
+
+-aneesh
