@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435987;
-	b=U9ip5o7mbtUvSwXW3hNQpEwXRQo1ijqa6WO+TLivrnYcZEf1rvfV7QcigZOpb4BcUN6T
-	 7kPVryu4wo+AbaxKQ6G1mwmL1nNPlttimtQgdBN/UEvVmUAyn0LNnfrManyRb+7F0PNql
-	 Jt32r2W8DN0IqVwGhWOuf+Na7SfKZLa7ZClCXFbp5+0+fjOtwkpZIMb3uX7URplMAAN8S
-	 Ftq3Ydj1DTqPe/yTFT/onKa4fSYRWlK36S/rTJnT/TiQplBPqwCaa54ytr5UaCaHfkltR
-	 46MVJrRVk8ab1uATBuRWoIkCipVssWh9yM3Jf/wSmkJkqPNmZBDZmomUntNZIC4sQIQ==
+	t=1797435990;
+	b=UhHhJr6IsqC7Qqdx58ntev1Og7hxXKz6GVtifcqEhzydx64uckcNcgQsoYwmiQMsJt96
+	 S2lfQLIMn0uAjPBN71WxJ5RwH1wnqIdAi3JR71zB2fdzD+fvp4vZcWJTj05kEgWbVU5YA
+	 e6Pa+cltCVVBkYxi/EHOPDibgWvKOufzFZybYSW9yqZPdGbYz3jInU2tRclsC1NZDJwGW
+	 vMrWS58te8SS+ZH5UO5Lm1dViWIMO4mfxsPpL/ILi6fyQ5oOoHcCNVnivye5Vn3T5d25e
+	 /8fZb0vj9y2VirmGqkTtKMQQd/dPelgYyKqvwMSUSRcSkC5lEB6TGuL8J7GM3uXVOdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435990;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DrzUdQeyvwirBzeGU9mtLYMvIJOZLlWEvk+gmx5hnBY=;
-	b=XNan8VEJTzxesWu5n/D9OM8uezLEQdwFQNsMsJyr4TwY3eslyN+ltQZ07g5mou0peJX8
-	 1O69+p2ROfiFsrFbQGmZ/TLffewgaEEkjY0SXmPWcIJoHBhN9IK+4ltATRTDs7mwEZrCZ
-	 aTt2qvqk8qQOEBwWC8qnbL8Pk5kYhB5q8VNNwzKcmaPCKVZcDoPk73VRYlfqnyrdo87jQ
-	 sw7Aq8o5/blsCB3uG/PfFUWGii3WBWVJNMWj8/VJH2nwGxaeeB3+4KuezchK5Wgj6IQ32
-	 TsgeRbbewUUVyxJeL8YX1GZJlWl0fnSwpjU3/3d8uSnXgfonXiGls91Hh4Wf4CHstrQ==
+	bh=pYXu042txOUkhwRms9vcaUCYinMxO/1tU/61q0WKbug=;
+	b=o0J6j8IWmPVkSbtc479B/gch4JYzCLvryY5+5dXHS7P4ETdKmrLJ0n/7h/7x/wbe3UFr
+	 6slsmK09kqPglQ7GiEMdwp+2NvPj8n3aRkF1gK3FQVDOh69MIRdQsh8ShNlBB3+DN0eDC
+	 nfYRBfNPX2kIHSQjat6D0Lj3rBGPDN/JZCIkn6UbBk8Tv3DzfHyiuwwHZgryPyhUqwioQ
+	 mFbZ9zR9LFs6jap6bfxkIrEAmjs0k67yYoJ5DQLHd+pauin/5qJVQ/xuBo/t1l59yx3XY
+	 ar6dSJV5M0l709yH44a3bOv5swd3MJQ4bA79X/BMxW6yubqwcak83Nv1LK2UrByjZtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrDqtLGn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOScwSOa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A992E606A31D;
-	Wed, 16 Dec 2026 15:46:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92629606A322;
+	Wed, 16 Dec 2026 15:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrDqtLGn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A62E1F01567;
-	Wed, 16 Dec 2026 15:46:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MOScwSOa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB22A1F00936;
+	Wed, 16 Dec 2026 15:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435987;
-	bh=DrzUdQeyvwirBzeGU9mtLYMvIJOZLlWEvk+gmx5hnBY=;
+	s=korg; t=1797435990;
+	bh=pYXu042txOUkhwRms9vcaUCYinMxO/1tU/61q0WKbug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TrDqtLGn0jaJHQdqp5LY8c2rWuBJWoCMOMEfOTqzGEXGeN9MU3TE3pHpkheuphWpn
-	 Y9TKJh5cN061SkidgZ+S8QGjtEMenMEzhXs/++sGWJpC0NapBy6En0CYGhI7OTWjQ0
-	 ylEpSuUPvfQ+cJQ1L94m5GYzqidFme2sBwwG8yyY=
+	b=MOScwSOamWhLWDI/Y9t1DxLZ7PIXxZ5q+mzwUSyyMeXpOWiNRjwbw/aJ/dUPGyZXS
+	 uYm0+iacKtgltx+xy5gKskxi5Lq7lXU/SNgDY2dgtagUY2hXcYzX1jzdjhK67kP4lw
+	 7GVRxdgVJPoB8fewZdHgKOxCPFE0O+xZ7oSVEsOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arpith Alexander <arpith99@gmail.com>,
-	Sergey Zagursky <gvozdoder@gmail.com>,
-	Jake Steinman <j@metarealtyinc.ca>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Ricardo Ribalda <ribalda@chromium.org>,
 	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 7.3 0894/1124] media: ivsc: csi: Add sensor node in bound callback
-Date: Wed, 16 Dec 2026 15:50:35 +0100
-Message-ID: <20261216145405.185460454@linuxfoundation.org>
+Subject: [PATCH 7.3 0895/1124] media: videobuf2: publish buffers in bufs_bitmap under mmap_lock
+Date: Wed, 16 Dec 2026 15:50:36 +0100
+Message-ID: <20261216145405.208798062@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,85 +68,209 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arpith Alexander <arpith99@gmail.com>
+From: Ricardo Ribalda <ribalda@chromium.org>
 
-commit 7260f78c05051fdcfaf337eb1ebef69ec0436c3c upstream.
+commit 11f186f4d3138575ed0a1a4bf9a4974b92fbef1a upstream.
 
-The IPU6 ISYS creates sub-device nodes in its bound and complete
-callbacks. A sensor behind the IVSC is bound by the IVSC's own notifier,
-after the ISYS's bound callback has already run for the IVSC, and
-mei_csi_notify_bound() doesn't create a node. Unless another device
-binds to the ISYS afterwards, the sensor's node is therefore only
-created by the ISYS's complete callback, which runs once every sensor in
-the graph is bound.
+vb2_mmap() only takes q->mmap_lock, not the main queue lock (q->lock).
+To keep vb2_mmap() safe, newly allocated buffers must not become visible
+in vb2_get_buffer() until they are fully initialized and q->mmap_lock is
+held.
 
-Commit 4fdb0342f05e ("media: ipu-bridge: Add Himax HM1092 IR sensor") added
-the HM1092 to the ipu-bridge list. The HM1092 has no driver in mainline
-yet, so it never binds and the complete callback never runs. The OV02C10
-behind the IVSC therefore never gets a sub-device node.
+Commit a286b0837e13 ("media: core: Add bitmap manage bufs array entries")
+started setting q->bufs_bitmap inside __vb2_queue_alloc() before buffer
+memory is allocated and without holding q->mmap_lock. As a result:
 
-On a Dell XPS 13 9340, libcamera then fails with:
+- A concurrent mmap() can find a half-initialized buffer, and if buffer
+  allocation or .buf_init() fails, __vb2_queue_alloc() frees that buffer
+  without holding q->mmap_lock, causing a use-after-free in vb2_mmap().
+- If fewer buffers are allocated than requested, they are already
+  counted as active in q->bufs_bitmap before .queue_setup() checks
+  whether the smaller count is acceptable.
 
-'ov02c10 3-0036': Failed to open V4L2 device '': No such file or directory
-No valid pipeline for sensor 'ov02c10 3-0036', skipping
+Fix this by keeping new buffers only in q->bufs[] during allocation and
+setting their bits in q->bufs_bitmap under q->mmap_lock once allocation
+and .queue_setup() succeed, and let __vb2_queue_free() read q->bufs[]
+directly when cleaning up unexposed buffers.
 
-Register the sub-device nodes in mei_csi_notify_bound() as well, so that
-the sensor's node is created as soon as it binds. If the complete callback
-runs later, v4l2_device_register_subdev_nodes() skips sub-devices that
-already have a node.
-
-Commit 7456b40bc992 ("media: i2c: cvs: Add sensor node in bound callback")
-is the CVS equivalent of this IVSC fix.
-
-Fixes: 29006e196a56 ("media: pci: intel: ivsc: Add CSI submodule")
+Fixes: a286b0837e13 ("media: core: Add bitmap manage bufs array entries")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arpith Alexander <arpith99@gmail.com>
-Tested-by: Sergey Zagursky <gvozdoder@gmail.com>
-Reviewed-by: Jake Steinman <j@metarealtyinc.ca>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ivsc/mei_csi.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/media/common/videobuf2/videobuf2-core.c |   66 ++++++++++++++++++++----
+ include/media/videobuf2-core.h                  |    8 +-
+ 2 files changed, 61 insertions(+), 13 deletions(-)
 
---- a/drivers/media/pci/intel/ivsc/mei_csi.c
-+++ b/drivers/media/pci/intel/ivsc/mei_csi.c
-@@ -30,6 +30,7 @@
- #include <media/ipu6-pci-table.h>
- #include <media/v4l2-async.h>
- #include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
- #include <media/v4l2-fwnode.h>
- #include <media/v4l2-subdev.h>
- 
-@@ -513,7 +514,7 @@ static int mei_csi_notify_bound(struct v
- 				struct v4l2_async_connection *asd)
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -431,6 +431,9 @@ static void init_buffer_cache_hints(stru
+  * @q:	pointer to &struct vb2_queue with videobuf2 queue.
+  * @vb:	pointer to &struct vb2_buffer to be added to the queue.
+  * @index: index where add vb2_buffer in the queue
++ *
++ * The buffer is stored in @q->bufs[] but remains invisible to vb2_get_buffer()
++ * until published with vb2_queue_publish_buffers().
+  */
+ static void vb2_queue_add_buffer(struct vb2_queue *q, struct vb2_buffer *vb, unsigned int index)
  {
- 	struct mei_csi *csi = notifier_to_csi(notifier);
--	int pad;
-+	int pad, ret;
- 
- 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
- 					  MEDIA_PAD_FL_SOURCE);
-@@ -522,10 +523,14 @@ static int mei_csi_notify_bound(struct v
- 
- 	csi->remote = &subdev->entity.pads[pad];
- 
--	return media_create_pad_link(&subdev->entity, pad,
--				     &csi->subdev.entity, CSI_PAD_SINK,
--				     MEDIA_LNK_FL_ENABLED |
--				     MEDIA_LNK_FL_IMMUTABLE);
-+	ret = media_create_pad_link(&subdev->entity, pad,
-+				    &csi->subdev.entity, CSI_PAD_SINK,
-+				    MEDIA_LNK_FL_ENABLED |
-+				    MEDIA_LNK_FL_IMMUTABLE);
-+	if (ret)
-+		return ret;
+@@ -439,7 +442,31 @@ static void vb2_queue_add_buffer(struct
+ 	q->bufs[index] = vb;
+ 	vb->index = index;
+ 	vb->vb2_queue = q;
+-	set_bit(index, q->bufs_bitmap);
++}
 +
-+	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
++/**
++ * vb2_queue_publish_buffers() - publish buffers staged by __vb2_queue_alloc()
++ * @q:		pointer to &struct vb2_queue with videobuf2 queue.
++ * @start:	index of the first buffer to publish.
++ * @count:	number of buffers to publish.
++ *
++ * Set the @q->bufs_bitmap bits of the @count fully initialized buffers that
++ * __vb2_queue_alloc() stored in @q->bufs[] starting at @start, which makes
++ * them visible to vb2_get_buffer().
++ */
++static void vb2_queue_publish_buffers(struct vb2_queue *q, unsigned int start,
++				      unsigned int count)
++{
++	unsigned int i;
++
++	lockdep_assert_held(&q->mmap_lock);
++
++	for (i = start; i < start + count; i++) {
++		if (WARN_ON(i >= q->max_num_buffers || !q->bufs[i] ||
++			    test_bit(i, q->bufs_bitmap)))
++			continue;
++		set_bit(i, q->bufs_bitmap);
++	}
  }
  
- static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
+ /**
+@@ -460,6 +487,11 @@ static void vb2_queue_remove_buffer(stru
+  * @first_index: index of the first created buffer, all newly allocated buffers
+  *		 have indices in the range [first_index..first_index+count-1]
+  *
++ * The allocated buffers are stored in q->bufs[] but not published in
++ * q->bufs_bitmap: the caller must either publish them with
++ * vb2_queue_publish_buffers() or free them with __vb2_queue_free(), both under
++ * q->mmap_lock.
++ *
+  * Returns the number of buffers successfully allocated.
+  */
+ static int __vb2_queue_alloc(struct vb2_queue *q, enum vb2_memory memory,
+@@ -562,7 +594,8 @@ static void __vb2_free_mem(struct vb2_qu
+ 	struct vb2_buffer *vb;
+ 
+ 	for (i = start; i < start + count; i++) {
+-		vb = vb2_get_buffer(q, i);
++		/* See __vb2_queue_free() for why vb2_get_buffer() isn't used */
++		vb = q->bufs[i];
+ 		if (!vb)
+ 			continue;
+ 
+@@ -580,6 +613,11 @@ static void __vb2_free_mem(struct vb2_qu
+  * __vb2_queue_free() - free @count buffers from @start index of the queue - video memory and
+  * related information, if no buffers are left return the queue to an
+  * uninitialized state. Might be called even if the queue has already been freed.
++ *
++ * Buffers are looked up directly in q->bufs[] instead of through
++ * vb2_get_buffer() so that buffers staged by __vb2_queue_alloc() that were
++ * never published in q->bufs_bitmap (because a later .queue_setup() call
++ * rejected the allocated number of buffers) are freed as well.
+  */
+ static void __vb2_queue_free(struct vb2_queue *q, unsigned int start, unsigned int count)
+ {
+@@ -587,9 +625,13 @@ static void __vb2_queue_free(struct vb2_
+ 
+ 	lockdep_assert_held(&q->mmap_lock);
+ 
++	/* q->bufs is NULL until vb2_core_allocated_buffers_storage() runs */
++	if (!q->bufs)
++		return;
++
+ 	/* Call driver-provided cleanup function for each buffer, if provided */
+ 	for (i = start; i < start + count; i++) {
+-		struct vb2_buffer *vb = vb2_get_buffer(q, i);
++		struct vb2_buffer *vb = q->bufs[i];
+ 
+ 		if (vb && vb->planes[0].mem_priv)
+ 			call_void_vb_qop(vb, buf_cleanup, vb);
+@@ -624,7 +666,7 @@ static void __vb2_queue_free(struct vb2_
+ 		q->cnt_unprepare_streaming = 0;
+ 	}
+ 	for (i = start; i < start + count; i++) {
+-		struct vb2_buffer *vb = vb2_get_buffer(q, i);
++		struct vb2_buffer *vb = q->bufs[i];
+ 		bool unbalanced;
+ 
+ 		if (!vb)
+@@ -676,7 +718,7 @@ static void __vb2_queue_free(struct vb2_
+ 
+ 	/* Free vb2 buffers */
+ 	for (i = start; i < start + count; i++) {
+-		struct vb2_buffer *vb = vb2_get_buffer(q, i);
++		struct vb2_buffer *vb = q->bufs[i];
+ 
+ 		if (!vb)
+ 			continue;
+@@ -1000,14 +1042,16 @@ int vb2_core_reqbufs(struct vb2_queue *q
+ 
+ 	if (ret < 0) {
+ 		/*
+-		 * Note: __vb2_queue_free() will subtract 'allocated_buffers'
+-		 * from already queued buffers and it will reset q->memory to
++		 * Note: the buffers allocated by __vb2_queue_alloc() were never
++		 * published in q->bufs_bitmap, __vb2_queue_free() frees them
++		 * straight from q->bufs[] and resets q->memory to
+ 		 * VB2_MEMORY_UNKNOWN.
+ 		 */
+ 		__vb2_queue_free(q, first_index, allocated_buffers);
+ 		mutex_unlock(&q->mmap_lock);
+ 		return ret;
+ 	}
++	vb2_queue_publish_buffers(q, first_index, allocated_buffers);
+ 	mutex_unlock(&q->mmap_lock);
+ 
+ 	/*
+@@ -1125,14 +1169,16 @@ int vb2_core_create_bufs(struct vb2_queu
+ 
+ 	if (ret < 0) {
+ 		/*
+-		 * Note: __vb2_queue_free() will subtract 'allocated_buffers'
+-		 * from already queued buffers and it will reset q->memory to
+-		 * VB2_MEMORY_UNKNOWN.
++		 * Note: the buffers allocated by __vb2_queue_alloc() were never
++		 * published in q->bufs_bitmap, __vb2_queue_free() frees them
++		 * straight from q->bufs[] and resets q->memory to
++		 * VB2_MEMORY_UNKNOWN if no buffers are left.
+ 		 */
+ 		__vb2_queue_free(q, *first_index, allocated_buffers);
+ 		mutex_unlock(&q->mmap_lock);
+ 		return -ENOMEM;
+ 	}
++	vb2_queue_publish_buffers(q, *first_index, allocated_buffers);
+ 	mutex_unlock(&q->mmap_lock);
+ 
+ 	/*
+--- a/include/media/videobuf2-core.h
++++ b/include/media/videobuf2-core.h
+@@ -564,9 +564,11 @@ struct vb2_buf_ops {
+  * @mmap_lock:	private mutex used when buffers are allocated/freed/mmapped
+  * @memory:	current memory type used
+  * @dma_dir:	DMA mapping direction.
+- * @bufs:	videobuf2 buffer structures. If it is non-NULL then
+- *		bufs_bitmap is also non-NULL.
+- * @bufs_bitmap: bitmap tracking whether each bufs[] entry is used
++ * @bufs:	videobuf2 buffer structures. Drivers must access it through
++ *		vb2_get_buffer(), as an allocated buffer cannot be used
++ *		until it is published.
++ * @bufs_bitmap: bitmap tracking published buffers. Bits are set and cleared
++ *		under @mmap_lock.
+  * @max_num_buffers: upper limit of number of allocated/used buffers.
+  *		     If set to 0 v4l2 core will change it VB2_MAX_FRAME
+  *		     for backward compatibility.
 
 
