@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439981;
-	b=hib9pG0YEV7w0K8M3u678Bar4oGOqmcZejWA80F9z4XucmEkECNOPZokdmJEUkx1t9Ij
-	 KsqRlVP1X838SC1feCjD6GUIU6DspVFqzSXGknTF05yRXBUGtKxzQfXcnMcIzSlAWbwuA
-	 yfyTHT+jcA3DIkWXCHclgeze8uy67MlPQP2jxT2cqTUfQaq2NyzRwPe3NdPakJXrQNoUb
-	 mmsNnvL8cFdqx8zEksxpjiTstdV7Oe8q7bDuuE2eEvZh2SFr4LVvp4xTstBq2mWlV0fW+
-	 aPIvvDtN/7+4Xjd0dCbu3RobljG4Jwj5PQi/F+eaK+fknM1d08mzV6M7dJxq4ZhtRVw==
+	t=1797439983;
+	b=sqwvUXzPUEArCogmV/CodyH15fsIVmXulT7SmdeReO20YgAoDOb2eeANnYcUvRMSKmqB
+	 OfFLElSRI4aEUXH30UaC4W8AD1JoYg9XY86rHm+o2X6L0pNcajQQZqZ2qmKt9LSM48/yJ
+	 G1uiRFRlT0yI2GnvCMrCgSbmcEHXx70EcA8nUN/faqSYz7sn4Pc2sJu7kqI0C3y0QLdAz
+	 t+FkGuiICy79u18nVloWc/qdBcuPKev+J5yvjr0jUejetWkIgM/+oxS1KPHc3ojK4fAj6
+	 DIQ146HUpOf68vLsxZJIgvBuYP3TFBCk0TlKIn2ikvHx4JlwHohS/EbyAguZdfTf0OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IGHVpi+0kuZrDugQh/ozX/wxelkAiJlHggPm0hXsqf8=;
-	b=xCB8ZCsciXs9SPEJmI+qqElHmfq5EaCm9son7nl+ENpNjy7Zg2LmZLefFw5A3US8Sj7m
-	 sg+znrhlm4m3aq/Ff02RDSJioqfjZlBkHY3d7A/0xJRA9Y6LRNe4Nf89hB6AhdvbBVTPr
-	 2Umfo6wX0CZfAd30eRFoPKRpzeMqwe6CBitdrSTMa0vMlq8dBOlzf3SWy8lT17Nex4udj
-	 JjkU9nlv+gYg8lcFCqIZRW45C4zUwr7YRc+dFIineKJYLjVpQ0B/lvSJPCVlIKHsghQ7o
-	 rbRbfOw4rFCBso2n4PYp1pPr25t4N6oqNtl7yXNkYmfjX+36hfkQUv+e43R9940PcNw==
+	bh=OF2Q23bS/U/4ttlKBc20A92QC2iJtJDiEy1Dn9hoNX4=;
+	b=PmGEEkDtbnM1tRXhsccetnOP51pI4z9ozwQvwSiung6zqyonxEPFnLDGqbQ+wnBAcRCL
+	 iaRPcBY1YiKwyb3v1rX766dCK5fCwxAhWh7E4pasklfO9eDScfkD3Z/PQs9YKB0rlWaiV
+	 bT5giG0PAfUq02rHP3Zg7xshZzlBdKiTlLEAoeHjHnBoSSk4TdJi7sEzalEySBLyLlFgH
+	 l0V/vdDCwPFh8FeFtHKkFDmliwv+j9qAEINXv1PCBuq1CLm4f43nlYHqSBGKp+8IT4P+I
+	 5F7fINaFhx4ffjxKr5dDoWZk8ZKTKqJ98DMqWXbGdTewGsHZO+ngJ60Pp/gWTmYHQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XVDR6uFD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+Y+Utoe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE7A606A31D;
-	Wed, 16 Dec 2026 16:53:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DED0606A31D;
+	Wed, 16 Dec 2026 16:53:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XVDR6uFD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265E61F00936;
-	Wed, 16 Dec 2026 16:52:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+Y+Utoe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0323A1F01565;
+	Wed, 16 Dec 2026 16:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439980;
-	bh=IGHVpi+0kuZrDugQh/ozX/wxelkAiJlHggPm0hXsqf8=;
+	s=korg; t=1797439983;
+	bh=OF2Q23bS/U/4ttlKBc20A92QC2iJtJDiEy1Dn9hoNX4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XVDR6uFD358Q1vR2S4R9MYBnscmvFCgCeVEoEWVNZ6wP1mXJbzbLqhV4e+NrbGDOo
-	 8hOs3aJMNrXfcyGQWcwqpE6oeur5i3OpqysbynfHI0UBYGTSz6QboFuHpZ8yE9y+PX
-	 rgK4lE0FcxSCuOSVAJB9S3bG+08JwT1pbQmZ6mWU=
+	b=Z+Y+UtoerHN8U/oVvX3x+Xxv4Fr5lRScELnOLiAIbZpj4WdNnBKZCZuQWP5VgKSKa
+	 oW9SL3xTFD8qbcxRlkKgnGKITvZ/B//S6ofvfsvZgDERxXxJYY2Bc7plAslm6ZjqVm
+	 co+ay+srFAvbmzHNkcERToMoG8NaNZ4OT8+1qGiA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Jordan Rhee <jordanrhee@google.com>,
+	Praveen Kaligineedi <pkaligineedi@google.com>,
 	Ankit Garg <nktgrg@google.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
 	Joshua Washington <joshwash@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 891/986] gve: pull network headers into skb linear part
-Date: Wed, 16 Dec 2026 15:52:30 +0100
-Message-ID: <20261216145350.315697260@linuxfoundation.org>
+Subject: [PATCH 6.18 892/986] gve: fix checksum state and gso_segs of HW-GRO packets
+Date: Wed, 16 Dec 2026 15:52:31 +0100
+Message-ID: <20261216145350.340172555@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -73,78 +74,193 @@ Content-Transfer-Encoding: 8bit
 
 From: Ankit Garg <nktgrg@google.com>
 
-[ Upstream commit 0c7025fd24db5b2f8cbd2e1f0050c033b923fd48 ]
+[ Upstream commit bda3c8381653343f1b94d26853f531f30b3ddfc9 ]
 
-Currently, in DQO mode with hw-gro enabled, entire received packet is
-placed into skb fragments when header-split is disabled. This leaves
-the skb linear part empty, forcing the networking stack to do multiple
-small memory copies to access eth, IP and TCP headers.
+With HW-GRO enabled, gve_rx_complete_rsc() turns a coalesced packet into
+a GSO skb by setting gso_size, gso_segs and gso_type, but leaves it
+CHECKSUM_UNNECESSARY with th->check as the device wrote it. Unlike
+tcp4_gro_complete() and tcp6_gro_complete() for a SW-GRO packet, it does
+not seed th->check with the TCP pseudo-header checksum or set
+CHECKSUM_PARTIAL.
 
-This patch adds a single memcpy to put all headers into linear portion
-before packet reaches the SW GRO stack; thus eliminating multiple
-smaller memcpy calls.
+The GRO stack completes a HW-GRO skb itself only if it holds the skb for
+merging (since commit 5eddb24901ee ("gro: add support of (hw)gro packets
+to gro stack")). Otherwise the skb is delivered as is, e.g. with rx-gro
+off or for a packet that is flushed immediately (e.g. with PSH set). If
+such an skb is forwarded out of a TSO-capable device, netif_needs_gso()
+accepts it as CHECKSUM_UNNECESSARY and the device segments it with a
+bogus checksum seed, so every segment is dropped by the receiver. This
+blackholes forwarded TCP traffic on VMs acting as routers or NAT
+gateways and was observed on VMs in real use.
 
-Additionally, the criteria for calling napi_gro_frags() was updated.
-Since skb->head is now populated, we instead check if the SKB is the
-cached NAPI scratchpad to ensure we continue using the zero-allocation
-path.
+Fix it in a manner consistent with other drivers with HW-GRO: set the
+network and transport headers and, for packets whose checksum the device
+verified, seed th->check with the pseudo-header checksum and call
+tcp_gro_complete(), passing gso_segs through NAPI_GRO_CB(skb)->count.
+skb->data points at the Ethernet header on the napi_gro_frags() path and
+at the IP header on the header-split and copybreak paths, so account for
+that when setting the network header. Since the header layout now
+matters, tell IPv4 from IPv6 by the EtherType, as qede and bnx2x do,
+rather than by the packet type.
 
+The device only coalesces TCP directly over IPv4 or IPv6, without VLAN
+tags, IPv6 extension headers or encapsulation, so the IP header always
+follows the Ethernet header and the TCP header always follows the IP
+header. The IP and TCP header lengths are read from the packet, so check
+that the headers are in the linear part before using them, and drop the
+packet otherwise.
+
+Also compute gso_segs from the TCP payload length. It was computed from
+skb->data_len, which is 0 for a packet that rx_copybreak copied whole
+into the linear part, leaving such packets with gso_segs 0 and a
+non-zero gso_size. Such small packets usually carry a single segment, so
+deliver a packet with at most one segment of payload as a non-GSO skb.
+
+Fixes: e637c244b954 ("gve: Advertise NETIF_F_GRO_HW instead of NETIF_F_LRO")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Reviewed-by: Praveen Kaligineedi <pkaligineedi@google.com>
 Signed-off-by: Ankit Garg <nktgrg@google.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
 Signed-off-by: Joshua Washington <joshwash@google.com>
-Link: https://patch.msgid.link/20260303195549.2679070-4-joshwash@google.com
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261118212045.3575303-1-joshwash@google.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Stable-dep-of: bda3c8381653 ("gve: fix checksum state and gso_segs of HW-GRO packets")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |   20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c |   84 +++++++++++++++++++++------
+ 1 file changed, 68 insertions(+), 16 deletions(-)
 
 --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
 +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -971,6 +971,8 @@ static int gve_rx_complete_rsc(struct sk
+@@ -13,6 +13,7 @@
+ #include <linux/ipv6.h>
+ #include <linux/skbuff.h>
+ #include <linux/slab.h>
++#include <net/gro.h>
+ #include <net/ip6_checksum.h>
+ #include <net/ipv6.h>
+ #include <net/tcp.h>
+@@ -965,13 +966,34 @@ error:
+ 	return -ENOMEM;
+ }
+ 
++/* Prepare a HW-GRO packet the way tcp4/6_gro_complete() prepare a SW-GRO
++ * packet, so that it can be resegmented by GSO or TSO if it is forwarded:
++ * seed th->check with the TCP pseudo-header checksum and set CHECKSUM_PARTIAL.
++ */
++static void gve_rx_fixup_gro_checksum(struct sk_buff *skb)
++{
++	int len = skb->len - skb_transport_offset(skb);
++	struct tcphdr *th = tcp_hdr(skb);
++
++	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCPV4)
++		th->check = ~tcp_v4_check(len, ip_hdr(skb)->saddr,
++					  ip_hdr(skb)->daddr, 0);
++	else
++		th->check = ~tcp_v6_check(len, &ipv6_hdr(skb)->saddr,
++					  &ipv6_hdr(skb)->daddr, 0);
++
++	NAPI_GRO_CB(skb)->count = skb_shinfo(skb)->gso_segs;
++	tcp_gro_complete(skb);
++}
++
+ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 			       const struct gve_rx_compl_desc_dqo *desc,
+ 			       struct gve_ptype ptype)
  {
  	struct skb_shared_info *shinfo = skb_shinfo(skb);
- 	int rsc_segments, rsc_seg_len, hdr_len;
-+	skb_frag_t *frag;
-+	void *va;
+-	int rsc_segments, rsc_seg_len, hdr_len;
++	int rsc_seg_len, hdr_len, nhoff, thoff, gso_type, payload;
+ 	skb_frag_t *frag;
++	__be16 proto;
+ 	void *va;
  
  	/* HW-GRO only coalesces TCP. */
- 	if (ptype.l4_type != GVE_L4_TYPE_TCP)
-@@ -998,10 +1000,20 @@ static int gve_rx_complete_rsc(struct sk
+@@ -982,20 +1004,11 @@ static int gve_rx_complete_rsc(struct sk
+ 	if (!rsc_seg_len)
+ 		return 0;
+ 
+-	switch (ptype.l3_type) {
+-	case GVE_L3_TYPE_IPV4:
+-		shinfo->gso_type = SKB_GSO_TCPV4;
+-		break;
+-	case GVE_L3_TYPE_IPV6:
+-		shinfo->gso_type = SKB_GSO_TCPV6;
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
+-
+ 	if (skb_headlen(skb)) {
+-		/* With header-split, payload is in the non-linear part */
+-		rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
++		/* With header-split or copybreak, eth_type_trans() has already
++		 * pulled the Ethernet header.
++		 */
++		nhoff = 0;
+ 	} else {
  		/* HW-GRO packets are guaranteed to have complete TCP/IP
  		 * headers in frag[0] when header-split is not enabled.
- 		 */
--		hdr_len = eth_get_headlen(skb->dev,
--					  skb_frag_address(&shinfo->frags[0]),
--					  skb_frag_size(&shinfo->frags[0]));
-+		frag = &skb_shinfo(skb)->frags[0];
-+		va = skb_frag_address(frag);
-+		hdr_len =
-+			eth_get_headlen(skb->dev, va, skb_frag_size(frag));
- 		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
-+		skb_copy_to_linear_data(skb, va, hdr_len);
-+		skb_frag_size_sub(frag, hdr_len);
-+		/* Verify we didn't empty the fragment completely as that could
-+		 * otherwise lead to page leaks.
-+		 */
-+		DEBUG_NET_WARN_ON_ONCE(!skb_frag_size(frag));
-+		skb_frag_off_add(frag, hdr_len);
-+		skb->data_len -= hdr_len;
-+		skb->tail += hdr_len;
+@@ -1004,7 +1017,6 @@ static int gve_rx_complete_rsc(struct sk
+ 		va = skb_frag_address(frag);
+ 		hdr_len =
+ 			eth_get_headlen(skb->dev, va, skb_frag_size(frag));
+-		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
+ 		skb_copy_to_linear_data(skb, va, hdr_len);
+ 		skb_frag_size_sub(frag, hdr_len);
+ 		/* Verify we didn't empty the fragment completely as that could
+@@ -1014,10 +1026,50 @@ static int gve_rx_complete_rsc(struct sk
+ 		skb_frag_off_add(frag, hdr_len);
+ 		skb->data_len -= hdr_len;
+ 		skb->tail += hdr_len;
++		/* napi_gro_frags() pulls the Ethernet header later. */
++		nhoff = ETH_HLEN;
  	}
++
++	/* The header lengths come from the packet, so make sure the headers are
++	 * in the linear part before reading them and writing th->check.
++	 */
++	if (unlikely(skb_headlen(skb) < nhoff + sizeof(struct iphdr)))
++		return -EINVAL;
++
++	skb_set_network_header(skb, nhoff);
++	proto = nhoff ? ((struct ethhdr *)skb->data)->h_proto : skb->protocol;
++	switch (proto) {
++	case htons(ETH_P_IP):
++		gso_type = SKB_GSO_TCPV4;
++		thoff = nhoff + ip_hdrlen(skb);
++		break;
++	case htons(ETH_P_IPV6):
++		gso_type = SKB_GSO_TCPV6;
++		thoff = nhoff + sizeof(struct ipv6hdr);
++		break;
++	default:
++		return -EINVAL;
++	}
++	if (unlikely(skb_headlen(skb) < thoff + sizeof(struct tcphdr)))
++		return -EINVAL;
++	skb_set_transport_header(skb, thoff);
++	if (unlikely(skb->len < thoff + tcp_hdrlen(skb)))
++		return -EINVAL;
++
++	/* With at most one segment of payload, this is not a GSO packet. */
++	payload = skb->len - thoff - tcp_hdrlen(skb);
++	if (payload <= rsc_seg_len)
++		return 0;
++
++	shinfo->gso_type = gso_type;
  	shinfo->gso_size = rsc_seg_len;
- 	shinfo->gso_segs = rsc_segments;
-@@ -1038,7 +1050,7 @@ static int gve_rx_complete_skb(struct gv
- 			return err;
- 	}
+-	shinfo->gso_segs = rsc_segments;
++	shinfo->gso_segs = DIV_ROUND_UP(payload, rsc_seg_len);
++
++	if (!IS_ENABLED(CONFIG_INET) ||
++	    unlikely(skb->ip_summed != CHECKSUM_UNNECESSARY))
++		return 0;
  
--	if (skb_headlen(rx->ctx.skb_head) == 0)
-+	if (rx->ctx.skb_head == napi->skb)
- 		napi_gro_frags(napi);
- 	else
- 		napi_gro_receive(napi, rx->ctx.skb_head);
++	gve_rx_fixup_gro_checksum(skb);
+ 	return 0;
+ }
+ 
 
 
