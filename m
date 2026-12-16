@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433122;
-	b=YdRhXaE1tFitZBI/PS1F07iZeBDCybuEl1+kVyOlKcAroMavdLk8jA6XnhQYrI5g+yu5
-	 0pRVlOhDAeMQpdKTZ2DVwtlYkmGc86FbfVNiKQf+X/VTczY+gS6CVMkSxbQC204T2gpX/
-	 iqkWtwdwegqFsQ2OeUfcg09AkLQy4JFwiKoY8HMykqWIoTFv9/JbajkrUM+0S667d1fex
-	 VyfFPK2PhWas9xXWa/W20cWs5ADlVQhCPLrchvPNixjJ8JFj2XDfVHKjnECH/V2iVJQTf
-	 w1Z9S/mnZKfNFT6R/QKt2SBXaYbU0lk/Kk8JmZ3771OwU+r7L8swOd4008pWJE6mKww==
+	t=1797433125;
+	b=wy8ehl+6v3N8B6XV6VX7NGlbjPSS3hfziii+QIyNUS3E+XX6/IK3atyRKDydYW8otitw
+	 aRvINA4GSl+HStOhitm9J3C5J2SV8At99OynDJ4lf473So+RAJVqlUvYDuZwN1xDWqjxo
+	 8dgvvkTDSFgncrV1F0UX2XtqN36mGY9u5r3wC40dRxWYGxlSY7zxxuc/dtxU5dG/0mk7i
+	 jkvKtBy5jLTdx3HlzbjAsifEMvqAckXcAuF6m0XX7tyLtXoZIhFXWScxrHR6583VtUkZr
+	 O0/T8mBToMV1FkZjRIuQDlvpwqdRbLaJYFrPPdLiziSJxY+sbAXbIpHeMERColPMBog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433125;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bw4LIR658STxQ5KkWpOAkxZaueUq7d8JWWgDtnCIwx8=;
-	b=GtqOlsskZLXDIQHYfqvLn/qPTQmM7fUubT7j8TNyZmqyMYielRtyf4+cy/wtM0YZz3ok
-	 V/XWWGxmRXFpRdZ2QqxMl62bz8LjQKNxp8wYBK6GgkGJrN/m+Eu8damZ+67LnhFn/5cDN
-	 5CFKrCMv4AUECFy+6JV64EJFBRZVWOliVAC1R3quoZT5yKdm5buylPHqSVdBTlEEH1xj5
-	 7X6LJCXsdmDgLz3oCqVheSaIvk3uW2JtWNJIFLv1dSP9t3Ny19DvmGtu7j2meDsnCLaKY
-	 Hl04jzmQJtaJrqsaLvv/0vwuQdwoCgDGITvS8VFx/MU8UhVJvLavjMR6ZSvt08Gyt1Q==
+	bh=NIIqVUFTZJ8D6iB0gZcA7W3pnlMtaOC/WOZb/Gt4EMM=;
+	b=rvj7CNV9GkjKpQjL7F5TqKDKDwql3FgaKfbJsg4ErGfnWh1A4FRMd7Fr0DNKOFDTghSa
+	 W56dH3Pris1vvmKZ8PsLZuNf0/fWZ6DliUMmAq8XjvOFUWSvbbt661amSWWqT6FnTbB42
+	 F1kdLGB19RW2gODMPpDlv5Eg4zwPj/jGz6ka/hZ3/Yb1rhyXbDCO6LcOPSyTpE4oQSSd6
+	 rCFxmb/DEzzAQ6ZP0+P+96DQte4IY0v1D79BsBbaFohjoO1/Q79tERB/ESE8a6bWa0KvI
+	 HCelSOYmLwSOP6bM0xkwd8IaUQfF24KqrwSsHtXsIKet3a4boEvmJeUrtVIj4Jh/zVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tyJa5vfh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8OgfafJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE07606A320;
-	Wed, 16 Dec 2026 14:58:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DE9606A31D;
+	Wed, 16 Dec 2026 14:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tyJa5vfh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D941F00936;
-	Wed, 16 Dec 2026 14:58:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8OgfafJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BE691F00936;
+	Wed, 16 Dec 2026 14:58:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433121;
-	bh=Bw4LIR658STxQ5KkWpOAkxZaueUq7d8JWWgDtnCIwx8=;
+	s=korg; t=1797433124;
+	bh=NIIqVUFTZJ8D6iB0gZcA7W3pnlMtaOC/WOZb/Gt4EMM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tyJa5vfheJJ9e3aoL7j3YWx9e87HJ+Vk+3H5TJCeW0nhiFUAX73Whp8WKmCuWfV/Z
-	 /5F54ios5LnEeNaSxGhPIiaupcV2fCssS3t3oBDhKOYqRllkl/SZard35Bva4vO/On
-	 AZgDIY1Sk3BylcTlVrJXyMyPMjw4Kuls+wtjsa5Y=
+	b=r8OgfafJDGjXGp6E/gkc3OgqjB53eTw76Qi1VEwL0UZgHrehTXjm4GzmDS8iI0in5
+	 l/QnQI4WXqNnEcvjvEjs7yp+eDWP97rnvIi8yeuVYaz7YmbaHKzaeP80pDunLRbPvU
+	 lkgXZ3Jzw8FYqe5nrN6CwHSpJ9A3jfJ8v7lsOwhs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Li Wang <liwang@kylinos.cn>,
+	German Maglione <gmaglione@redhat.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0075/1124] net/mlx5: Fix RoCE steering use-after-free on eswitch mode change
-Date: Wed, 16 Dec 2026 15:36:56 +0100
-Message-ID: <20261216145344.525797440@linuxfoundation.org>
+Subject: [PATCH 7.3 0093/1124] virtiofs: dont abort DAX removemapping on allocation failure
+Date: Wed, 16 Dec 2026 15:37:14 +0100
+Message-ID: <20261216145344.964701140@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,80 +69,109 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dragos Tatulea <dtatulea@nvidia.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2 ]
+[ Upstream commit 959a8564989d77efc339d929dc0ffce1c65800d0 ]
 
-mlx5_rdma_disable_roce() uses roce->ft to tell whether RoCE steering was
-set up, but mlx5_rdma_disable_roce_steering() frees the table, group and
-rule without clearing the pointers. The pointers in dev->priv.roce
-survive a devlink reload.
+dmap_removemapping_list() allocates an array of fuse_removemapping_one
+entries to batch the FUSE_REMOVEMAPPING request, and returns -ENOMEM if
+that fails.
 
-If the next mlx5_rdma_enable_roce() returns early because the roce cap
-is now off, the next mlx5_rdma_disable_roce() passes the !roce->ft check
-and frees the stale objects a second time.
+The batch array is only a convenience: dmap_removemapping_one() already
+sends a single entry entirely from the stack.  Move it above
+dmap_removemapping_list() and use it to remove the ranges one at a time
+when the array cannot be allocated.  That is slower, but it cannot fail
+for lack of memory, and it only happens under memory pressure.
 
-Caught on a CX-7 with KASAN when running the following sequence:
+While at it, initialize ret, which was left uninitialized if the list
+passed in was empty.  The current caller checks for that beforehand, so
+this is not a bug today.
 
-  devlink dev eswitch set pci/$PF mode switchdev
-  devlink dev eswitch set pci/$PF mode legacy
-  devlink dev param set pci/$PF name enable_roce value false cmode driverinit
-  devlink dev reload pci/$PF
-  devlink dev eswitch set pci/$PF mode switchdev
-  devlink dev eswitch set pci/$PF mode legacy
-
-The first legacy transition frees the RoCE steering objects. After the
-reload, the roce cap is 0, so the switchdev transition creates nothing.
-The second legacy transition then hits:
-
-  BUG: KASAN: slab-use-after-free in mlx5_del_flow_rules+0x634/0x7c0 [mlx5_core]
-  Read of size 4 at addr ff11000109bd4200 by task devlink/7695
-  Call Trace:
-   mlx5_del_flow_rules+0x634/0x7c0 [mlx5_core]
-   mlx5_rdma_disable_roce+0x68/0x110 [mlx5_core]
-   esw_offloads_disable+0xe4/0x180 [mlx5_core]
-   mlx5_eswitch_disable_locked.cold+0x104/0x1dd [mlx5_core]
-   mlx5_devlink_eswitch_mode_set+0x418/0xfb0 [mlx5_core]
-   devlink_nl_eswitch_set_doit+0x1e5/0x4f0
-  ...
-  Freed by task 7581:
-   kfree+0x16c/0x5c0
-   mlx5_rdma_disable_roce+0x68/0x110 [mlx5_core]
-   esw_offloads_disable+0xe4/0x180 [mlx5_core]
-   mlx5_eswitch_disable_locked.cold+0x104/0x1dd [mlx5_core]
-   mlx5_devlink_eswitch_mode_set+0x418/0xfb0 [mlx5_core]
-
-The fix is simple: clear the pointers after freeing the objects so
-that mlx5_rdma_disable_roce() can return early.
-
-Fixes: 80f09dfc237f ("net/mlx5: Eswitch, enable RoCE loopback traffic")
-Signed-off-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261202122656.3434304-1-tariqt@nvidia.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Reviewed-by: German Maglione <gmaglione@redhat.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/rdma.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/fuse/dax.c | 49 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/rdma.c b/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-index e372484960caf..a5f07ac28eb01 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-@@ -15,8 +15,11 @@ static void mlx5_rdma_disable_roce_steering(struct mlx5_core_dev *dev)
- 	struct mlx5_core_roce *roce = &dev->priv.roce;
- 
- 	mlx5_del_flow_rules(roce->allow_rule);
-+	roce->allow_rule = NULL;
- 	mlx5_destroy_flow_group(roce->fg);
-+	roce->fg = NULL;
- 	mlx5_destroy_flow_table(roce->ft);
-+	roce->ft = NULL;
+diff --git a/fs/fuse/dax.c b/fs/fuse/dax.c
+index 85cdf0199bc0b..b7912362b4355 100644
+--- a/fs/fuse/dax.c
++++ b/fs/fuse/dax.c
+@@ -248,18 +248,46 @@ static int fuse_send_removemapping(struct inode *inode,
+ 	return fuse_simple_request(fm, &args);
  }
  
- static int mlx5_rdma_enable_roce_steering(struct mlx5_core_dev *dev)
++static int dmap_removemapping_one(struct inode *inode,
++				  struct fuse_dax_mapping *dmap)
++{
++	struct fuse_removemapping_one forget_one;
++	struct fuse_removemapping_in inarg;
++
++	memset(&inarg, 0, sizeof(inarg));
++	inarg.count = 1;
++	memset(&forget_one, 0, sizeof(forget_one));
++	forget_one.moffset = dmap->window_offset;
++	forget_one.len = dmap->length;
++
++	return fuse_send_removemapping(inode, &inarg, &forget_one);
++}
++
+ static int dmap_removemapping_list(struct inode *inode, unsigned int num,
+ 				   struct list_head *to_remove)
+ {
+ 	struct fuse_removemapping_one *remove_one, *ptr;
+ 	struct fuse_removemapping_in inarg;
+ 	struct fuse_dax_mapping *dmap;
+-	int ret, i = 0, nr_alloc;
++	int ret = 0, i = 0, nr_alloc;
+ 
+ 	nr_alloc = min_t(unsigned int, num, FUSE_REMOVEMAPPING_MAX_ENTRY);
+ 	remove_one = kmalloc_objs(*remove_one, nr_alloc, GFP_NOFS);
+-	if (!remove_one)
+-		return -ENOMEM;
++	if (!remove_one) {
++		/*
++		 * Fall back to removing the ranges one at a time, which needs
++		 * no allocation.  It is slower, but this only happens under
++		 * memory pressure.  The caller ignores the error and recycles
++		 * the ranges regardless, so bailing out here would just leave
++		 * the server holding mappings for an inode that is gone.
++		 */
++		list_for_each_entry(dmap, to_remove, list) {
++			ret = dmap_removemapping_one(inode, dmap);
++			if (ret)
++				break;
++		}
++		return ret;
++	}
+ 
+ 	ptr = remove_one;
+ 	list_for_each_entry(dmap, to_remove, list) {
+@@ -350,21 +378,6 @@ static void inode_reclaim_dmap_range(struct fuse_conn_dax *fcd,
+ 	spin_unlock(&fcd->lock);
+ }
+ 
+-static int dmap_removemapping_one(struct inode *inode,
+-				  struct fuse_dax_mapping *dmap)
+-{
+-	struct fuse_removemapping_one forget_one;
+-	struct fuse_removemapping_in inarg;
+-
+-	memset(&inarg, 0, sizeof(inarg));
+-	inarg.count = 1;
+-	memset(&forget_one, 0, sizeof(forget_one));
+-	forget_one.moffset = dmap->window_offset;
+-	forget_one.len = dmap->length;
+-
+-	return fuse_send_removemapping(inode, &inarg, &forget_one);
+-}
+-
+ /*
+  * It is called from evict_inode() and by that time inode is going away. So
+  * this function does not take any locks like fi->dax->sem for traversing
 -- 
 2.53.0
 
