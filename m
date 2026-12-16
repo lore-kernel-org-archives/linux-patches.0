@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444808;
-	b=hq19drIGPSnGldGzkVz2VaqCScQ+Pj8vt+oLAGRb4os49IxrE3xgRIFUmw+yquhFgut7
-	 QGyHW4oBIHxJSxBDaE6QjDB4tvfHsMrZD4zHh9GsjTgbqYisoNSuBJzndzBcK8z20UftC
-	 Askk+3dHCoT3mbjfRDULoWRcKuOuxOwJX6nkS+y8FANocAymh6/O94+F1/+x/7DaBbYxj
-	 KZxwao4bBj2j6MYEFhmHDyypMC+oPb6oGtqq8kFuMiXNojpLcJILf57iHxLAgSbGIGq6m
-	 57atVMrjELm6+mmdIBaRBGfp14r7FBZ4CoJ+psdwDXtmQ8JhcfTFbZk4lZ89gRcB9WA==
+	t=1797444811;
+	b=iOysHhCt96GAZ3Bvw84HKYXyY/BRQWUPwo/iQEa6mdtlw9e4MQ/mpW5KVH19GVIaMoVN
+	 leRx30/71EuPcgJoIDwaetjSx+uQxkia19g3Z3hgtaZw6S4bY+1LHwbfsKcpheVZtJykC
+	 gksOlKqBDyOJDbSVbD/OVrssWRdMyn/F54+80WbrhSzAqV77ZmXGdT8bOggD7xY5YnAyO
+	 irmcyg2UlToLySAWmL5yp+UO/XRd9fmnmnKPCgc0ctEsT9NwWhveTnr0wP3yCSe2RhPzf
+	 AinMmQJsKsXrITd8d0oR/8+QBc6eNyv9Ux6W8v8EL6nQjSWWVYohXkwKthrFj3Y06aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444811;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=N2BF8bItxrr6yN9nQZlKXvDydDM/Yd9stMdxzd7Nu6s=;
-	b=CGzM6tUcrIH+rqxalY3EDg878ZEfyk01XhrtN2IvaKBYUFxilFB3adP9y0JYwxCpH79O
-	 aYUbRqQN9QFyZpj+PP/GqDflvqxXT8XE+7uhG6jgtzjaovqk7+DNlDQTv8XIyH7m7GbAI
-	 1x7lfs7jNTbzmWKsLOB6kzsFElRNDZz2uC5qEVPMVXZsYC1dpGAfVaKzG6NC0UUUAqdAU
-	 vdaIjLiNCQUl8eSzgQjSy5bAmwnRrWTXZlbnWRiftF9ApeZcfAsUoTVQlly7n/GE0zoGW
-	 RCrvL4+S2YicORHGEiCI1c2Hef0AIzb1bCVvH+JKfNOHVyCfpWwapuM5U6vKA30j2iw==
+	bh=59s6jeHVZcrDKHnf2XnFT+mZebUkRJfdAG5tDhymz9s=;
+	b=2zWHYo99ujmGqvrEPZpKAETNfgIrfoYBuAnnogbAfgQgBKhyr5LVtZtT0nuYZGBzAY1+
+	 i2IhdQmXfiFTOMcLT3uy2t9UUMMB+W6Eg2513zd9ElAfrXtynARMWzQOCU4bxhI1rixO+
+	 xzlSzdo+8ZUO3TdK50mwp4/KyyRFq8LUHRL9l1JhS3eY8CuFvPoNXef+ncdre5k6fijP5
+	 VwnwyHzDs2sczWz74YDtz5y35tCJlsVwyM6CrBwEjy13VSQwKgYMs+9cZD84gt1rgc5li
+	 bbKL4vvdbR67vo/563CM4nTv8Yzhyk1KiN9fvGS7OhWiM7TfVoXHWGklXUyHYulp8CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DE/d/xsn";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jA1QcVRd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB59606A329;
-	Wed, 16 Dec 2026 18:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C659606A33A;
+	Wed, 16 Dec 2026 18:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DE/d/xsn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7471F00936;
-	Wed, 16 Dec 2026 18:13:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jA1QcVRd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80FAA1F00936;
+	Wed, 16 Dec 2026 18:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444808;
-	bh=N2BF8bItxrr6yN9nQZlKXvDydDM/Yd9stMdxzd7Nu6s=;
+	s=korg; t=1797444811;
+	bh=59s6jeHVZcrDKHnf2XnFT+mZebUkRJfdAG5tDhymz9s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DE/d/xsnVITClyDYiycTf5Phj29PalEJGSGqei4KR3DmSNZwKLTgk4S9T293xiOAy
-	 vP9hnvK7ZButMq+rpG6CRsLWBKCS1JrkCRcVNwYtVPF2lj3mXigd9AIjOrz/D24b4i
-	 LiwMz0lMp2Ftq2/lSPtek+x3SM2tjYhgzbYmGqNI=
+	b=jA1QcVRdoZliN6+8TI2tk+6XUUZhJDUmtqAf6r3MGRMD2T+Bg58GjaqgmN6aQZouz
+	 SoiluVlwpXWOtumz8j6dH6xI3AaCqwN/GhBSFwigHvdDxZOVw9saX4219wxMaqf6p+
+	 9ykrtlFLE87KUJ9GDefRWS3MMzdH6QaWpTEPir24=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Takashi Iwai <tiwai@suse.de>,
-	Haotian Zhang <vulab@iscas.ac.cn>,
-	Dickson Wu <dickson.wu@certik.com>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 237/540] ALSA: ice1712: Fix the card leak at probe error with the auto-cleanup
-Date: Wed, 16 Dec 2026 15:48:14 +0100
-Message-ID: <20261216145252.813756918@linuxfoundation.org>
+Subject: [PATCH 6.1 238/540] Revert "maple_tree: fix 32 bit mas_next testing"
+Date: Wed, 16 Dec 2026 15:48:15 +0100
+Message-ID: <20261216145252.840093331@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,70 +67,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haotian Zhang <vulab@iscas.ac.cn>
+From: Liam R. Howlett (Google) <liam@infradead.org>
 
-commit d736eba9c453fedce664fdf592c8b71ecff1932b upstream.
+commit 7a93c71a6714ca1a9c03d70432dac104b0cfb815 upstream.
 
-snd_ice1712_probe() performs multiple initialization steps after
-snd_card_new(), but directly returns on failures from later steps
-without releasing the ALSA card, causing resource leaks when
-probing fails.
+This reverts commit 4eed29e8a8fd241b3eefd901721db3af7796e74a which is
+commit 7a93c71a6714ca1a9c03d70432dac104b0cfb815 upstream.
 
-Use snd_devm_card_new() together with scope-based cleanup
-via __free(snd_card_unref), and clear the card pointer after
-successful registration to keep it alive.
+The test expects mas_next() to stop after the last entry when it runs
+off the end of the tree, which is how mas_next() behaves since
+ca80f610045d ("maple_tree: try harder to keep active node after
+mas_next()").  That change is not in 6.1, where mas_next() still sets
+the index to ULONG_MAX, so next_prev_test() has failed since 6.1.43.
 
-Fixes: ca642da4b33d ("ALSA: ice1712: Allocate resources with device-managed APIs")
-Suggested-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Haotian Zhang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20260820014117.14044-1-vulab@iscas.ac.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ adapted to 6.1.y: use snd_card_free_on_error in the PCI probe wrapper ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+[ sashal: put the upstream commit line first in the message ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/ice1712/ice1712.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ lib/test_maple_tree.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/sound/pci/ice1712/ice1712.c b/sound/pci/ice1712/ice1712.c
-index ad21806591875..63494b1c032fc 100644
---- a/sound/pci/ice1712/ice1712.c
-+++ b/sound/pci/ice1712/ice1712.c
-@@ -2545,8 +2545,8 @@ static int snd_ice1712_create(struct snd_card *card,
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index ab9d4461abc9d..e9f57e0e310ea 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -1872,16 +1872,13 @@ static noinline void __init next_prev_test(struct maple_tree *mt)
+ 						   725};
+ 	static const unsigned long level2_32[] = { 1747, 2000, 1750, 1755,
+ 						   1760, 1765};
+-	unsigned long last_index;
  
- static struct snd_ice1712_card_info no_matched;
- 
--static int snd_ice1712_probe(struct pci_dev *pci,
--			     const struct pci_device_id *pci_id)
-+static int __snd_ice1712_probe(struct pci_dev *pci,
-+			       const struct pci_device_id *pci_id)
- {
- 	static int dev;
- 	struct snd_card *card;
-@@ -2561,8 +2561,8 @@ static int snd_ice1712_probe(struct pci_dev *pci,
- 		return -ENOENT;
+ 	if (MAPLE_32BIT) {
+ 		nr_entries = 500;
+ 		level2 = level2_32;
+-		last_index = 0x138e;
+ 	} else {
+ 		nr_entries = 200;
+ 		level2 = level2_64;
+-		last_index = 0x7d6;
  	}
  
--	err = snd_card_new(&pci->dev, index[dev], id[dev], THIS_MODULE,
--			   sizeof(*ice), &card);
-+	err = snd_devm_card_new(&pci->dev, index[dev], id[dev], THIS_MODULE,
-+				sizeof(*ice), &card);
- 	if (err < 0)
- 		return err;
- 	ice = card->private_data;
-@@ -2670,6 +2670,12 @@ static int snd_ice1712_probe(struct pci_dev *pci,
- 	return 0;
- }
+ 	for (i = 0; i <= nr_entries; i++)
+@@ -1988,7 +1985,7 @@ static noinline void __init next_prev_test(struct maple_tree *mt)
  
-+static int snd_ice1712_probe(struct pci_dev *pci,
-+			     const struct pci_device_id *pci_id)
-+{
-+	return snd_card_free_on_error(&pci->dev, __snd_ice1712_probe(pci, pci_id));
-+}
-+
- #ifdef CONFIG_PM_SLEEP
- static int snd_ice1712_suspend(struct device *dev)
- {
+ 	val = mas_next(&mas, ULONG_MAX);
+ 	MT_BUG_ON(mt, val != NULL);
+-	MT_BUG_ON(mt, mas.index != last_index);
++	MT_BUG_ON(mt, mas.index != ULONG_MAX);
+ 	MT_BUG_ON(mt, mas.last != ULONG_MAX);
+ 
+ 	val = mas_prev(&mas, 0);
 -- 
 2.53.0
 
