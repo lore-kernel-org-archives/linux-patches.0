@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442663;
-	b=4g2kSeCZeff2Kq8YBlZQKili9uTgQAq4M/HcgGX4EsCNXT7b5w7fFKuONYtESF76lpdw
-	 Kgi4km9avm0y9LmYmikB2t9ScKMLQb7KX0mmbDFgPln0Z+qmZxL6sagzCD7lv3/6u7GUx
-	 wl7FOY5OB7z/S3KL0euRk/9+TX0kNJ/lcpE+28zyUDA+Xb4ERKn8g5XhmJVG3txQt/+2J
-	 D5ygZLC1CysayKD1duVT8RSIrprk/vg6wqbfRFSERdR3iCAywZUHfWcOuc7byYpk6F99A
-	 vEU20Z6NJZO0G08VVrlQhHZ6e+BIvzygfbTxqVyf9O5fY6Nrs3pnE0PddB4YCMT7t0A==
+	t=1797442665;
+	b=IQq0MBoskaU905JTBv5LhK2yL9B6u9uaR7wYvCTSAh0NWbnoOKTzmYpqMdNNXI5d5BIO
+	 d7CZZEhuXJdJB6Nd4w3ch+8GPGcZ0y+188ijoiiwN8VQf/0khl/NdgHRAmG+O77LxThCJ
+	 27dFvgJXPq9PpSiDsj7dJL5GQwLoTjj/MqFM/GOGtW/ci1DYNLA64hT+sFMMjxZnfDa5M
+	 C6eEQySv3Iei9qmMpuRv/xhZqHj4Aq/hDhwBdbec24cPtGoenl1PQIAjjOChPNuC0+oHL
+	 m/8UR2o4uIms3DCKBedPN4JUzIyammOHQfVQg42yOf82vUd876J9EsuNMIwS2yebmJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442665;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Va3Qm1R7y6Ku9H7LjxcwNAQn1qWYZMMmwQ9x1haH6sk=;
-	b=oq0aaD7YCbtuNwHNHQFsPHBY9yLJ/7KOCO+9pznT16BkEPN/EfGEOGALVHKxH02qO+N2
-	 xtpo/Il1Yx7ag7ooMy3IAXFryzeptVdjT9TVDFtoC2jZ08f6jmrUZRz1ew0ggEsT7a5K7
-	 EZIucttO0fCHufODpYvdUIfweerxak4YOYL5LsRYLsJl91Tpu1BmD2YtoN9F28WeN4G3b
-	 bbOPMJc1/eRLj26FCbuq1wKqIv4RWyWhs2OJjqIhFPu7T2YkkTKENZKQ7RcZQLn6xi9Dd
-	 0aZ2Uf/GARa6PPWG+G/CcvVXgZIryMUNQhy5JZ8dgWaCUXY4GYDoeF5NbkmDBB469rA==
+	bh=abnF7wTJjRZNnxI5viLl6HAizM5s1eJvCnpfeNTrVOI=;
+	b=N7Q6+LQ5lWS8Xbnc+9KX5Zs2+8NR3ctQy2P6AggP/9s0mD84+WEO4HPyOWDi6bGrGGbB
+	 kKsYLwR2HNOyidvdZD+JZ55YIKj+LzJc1LhQ/F7u1utww58enT7XAvizbnwFBKOoldEkX
+	 idk/rQkrBjhuIW2RDQ5+rn3Ho/9rKZwav+uP8tvUPGUQzRq91hniDLadsqxcHWA6j2cGh
+	 FUGlswZMrmqZTMK82devHnn9OOTRgk2r2+de+kR1vCpxx1pA/VJEY9K4tLxqGQPVLcw+X
+	 GwAOn2e/gyx6rNQNSUf2Tno6sca1977UeaqjLPoqa7tnXGzYrc/UwYw1rtNOiGTWy9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0IBgnVgO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="G/UDpyQU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239F2606A31D;
-	Wed, 16 Dec 2026 17:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8558606A322;
+	Wed, 16 Dec 2026 17:37:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0IBgnVgO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30ABC1F01562;
-	Wed, 16 Dec 2026 17:37:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G/UDpyQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74141F00936;
+	Wed, 16 Dec 2026 17:37:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442662;
-	bh=Va3Qm1R7y6Ku9H7LjxcwNAQn1qWYZMMmwQ9x1haH6sk=;
+	s=korg; t=1797442665;
+	bh=abnF7wTJjRZNnxI5viLl6HAizM5s1eJvCnpfeNTrVOI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0IBgnVgOpMvCEIzEzrmyTY9puJ6S5YN1vmHJlQjsOBNvRERUfF1n7icG9b4ZedTyD
-	 w+cdnkk2Ukz83s8tBuA7rpMhG/bo+ZdRto7onYFyAcbh2+TSylP2QGsLjQzGnXofne
-	 tlAk85iKMgnTK+4URYkC+06XObvYx5N8fJoOrE9k=
+	b=G/UDpyQUSeaameVftzHdwbq8+Fqsh4iYh9nvlxhSrypqedNdWkfJRL98mSWegFKEg
+	 NJ04g+gR4d83pc1fF65J/OL+bcU0Rr+WHIvU0oN1GXOAT5NMu4t21eT7XvY899z7ci
+	 97z6RlTfDGk0xff26gdhfGkzVFTKofVSbK5Y2254=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 114/631] tools/bootconfig: Preserve arrays starting with an empty value
-Date: Wed, 16 Dec 2026 15:44:50 +0100
-Message-ID: <20261216145257.104676646@linuxfoundation.org>
+Subject: [PATCH 6.6 079/631] tee: optee: allocate a bitmap for all valid notification keys
+Date: Wed, 16 Dec 2026 15:44:15 +0100
+Message-ID: <20261216145256.157412326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,95 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
 
-[ Upstream commit 1eaf3cfb74c6b4efd1cc76835cd77316ee2b497f ]
+[ Upstream commit a06ba9d002b09160f99b19996ea244726765811a ]
 
-bootconfig -l treats an empty first value as a key without a value.
-When the value is an array, this drops every subsequent entry from the
-output. For example, 'key = "", "value"' is printed as 'key = ""'.
-Reading the list output back loses the second entry.
+Notification keys are checked against an inclusive maximum, but
+optee_notif_init() passes that maximum to bitmap_zalloc() as the number of
+bits. The bitmap is therefore one bit short. When the maximum key is a
+multiple of BITS_PER_LONG, accessing that key reads or writes beyond the
+allocated bitmap. Word rounding masks the problem.
 
-Check for a child value node instead of checking the contents of the
-first string. This lets xbc_show_value() print all the array entries
-and keeps the existing output for keys without a value.
+Allocate max_key + 1 bits so that the highest valid key has storage.
 
-Add tests for direct arrays, appended values, nested keys, empty
-scalars and keys without values. Exercise list output from both a
-configuration file and a test initrd.
-
-Link: https://lore.kernel.org/all/e716b73c17e214705729996a0aa3bc45035a1a01.1795356673.git.edumucelli@gmail.com/
-
-Fixes: e4f70b7badb4 ("tools/bootconfig: Add list option")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 787c80cc7b22 ("optee: separate notification functions")
+Signed-off-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c             |  2 +-
- tools/bootconfig/test-bootconfig.sh | 27 ++++++++++++++++++++++++++-
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ drivers/tee/optee/notif.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index edfb6ba3e8673..fea5181aac7ae 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -140,7 +140,7 @@ static void xbc_show_list(void)
- 			break;
- 		}
- 		printf("%s = ", key);
--		if (!val || val[0] == '\0') {
-+		if (!val || !xbc_node_get_child(leaf)) {
- 			printf("\"\"\n");
- 			continue;
- 		}
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index d2e9ddc40769a..3d1e5c38ed70f 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -14,10 +14,11 @@ ALIGN=4
- INITRD=`mktemp ${TESTDIR}/initrd-XXXX`
- TEMPCONF=`mktemp ${TESTDIR}/temp-XXXX.bconf`
- OUTFILE=`mktemp ${TESTDIR}/tempout-XXXX`
-+EXPECTED=`mktemp ${TESTDIR}/expected-XXXX`
- NG=0
+diff --git a/drivers/tee/optee/notif.c b/drivers/tee/optee/notif.c
+index 05212842b0a50..31c84b4790bef 100644
+--- a/drivers/tee/optee/notif.c
++++ b/drivers/tee/optee/notif.c
+@@ -110,7 +110,7 @@ int optee_notif_init(struct optee *optee, u_int max_key)
+ {
+ 	spin_lock_init(&optee->notif.lock);
+ 	INIT_LIST_HEAD(&optee->notif.db);
+-	optee->notif.bitmap = bitmap_zalloc(max_key, GFP_KERNEL);
++	optee->notif.bitmap = bitmap_zalloc(max_key + 1, GFP_KERNEL);
+ 	if (!optee->notif.bitmap)
+ 		return -ENOMEM;
  
- cleanup() {
--  rm -f $INITRD $TEMPCONF $OUTFILE
-+  rm -f $INITRD $TEMPCONF $OUTFILE $EXPECTED
-   exit $NG
- }
- 
-@@ -157,6 +158,30 @@ $BOOTCONF $INITRD > $TEMPCONF
- cat $TEMPCONF
- xpass grep \'\"string\"\' $TEMPCONF
- 
-+echo "List output preserves arrays starting with an empty value"
-+cat > $TEMPCONF << EOF
-+flag
-+empty = ""
-+array = "", "value", ""
-+append = ""
-+append += "value"
-+nested.array = "", "value"
-+EOF
-+$BOOTCONF -l $TEMPCONF > $OUTFILE
-+cat > $EXPECTED << EOF
-+flag = ""
-+empty = ""
-+array = "", "value", ""
-+append = "", "value"
-+nested.array = "", "value"
-+EOF
-+xpass diff -u $EXPECTED $OUTFILE
-+
-+echo "List output preserves empty array values in an initrd"
-+xpass $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF -l $INITRD > $OUTFILE
-+xpass diff -u $EXPECTED $OUTFILE
-+
- echo "Repeat same-key tree"
- cat > $TEMPCONF << EOF
- foo
 -- 
 2.53.0
 
