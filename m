@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440479;
-	b=aNz2vJnpdcJP/jz3SktqTJLxAkqUmjA69LvwHlyK5Zq3NwFxGe2/0HQw42w0rBZcdifK
-	 5NFoCWxuWzbvFHDzX2m1NBRRZ3uu1+hVaTUbHmIXZRGsE4HU50RuSM7VW+gRhlaFRkIwM
-	 jACuws4FM19pPxe7lNNwTXyhEL6sTGYlBQStiN4fUsOKL3h+DHICQaoSeYIpvWZl51w7d
-	 WCpCaZgYGoziyuy+IKtTgc0nKehnSK8VIPdyjX0Fmglx3Lp4hc0lWY4AvZYErkC3ROOdv
-	 qD5zTczHw9vSNitXUFP/6zIt3JqYXbZij23GI9VbombMoyfPo1HW0PxEfSugsF+LWyg==
+	t=1797440482;
+	b=iOC6n9GXmGQiZcPZfXWbAdUXb7Qedx4Y0leX8rge9CWqvVgQQW7KXxNW/v3hMoSNTPvW
+	 KbXj+3aEmbDjJiclUP7kFy3YJF71ldYqxGsYsIoW72ne+WDq552UP1WjxJMcwKJKSALC3
+	 Kbnhi0cu8zxSg3/c53V3FGp3p5ZzRLGRFNhE/e6RUy8lYFWJEadMKts3EpKWyv3vbT3Vo
+	 gRNEW927Gg+O7gh7jpA9bvaXYLLULB5aTTdTBQP3GiPSLVz1hIrdeYLniABGN+M6QIyol
+	 4hgURuIqGc+4xnQjpZdmHvKm/kLQHh5UNJe2eIl6EZ0UsP9Qud+DHppH1J7H9RJRJIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J02AP03eT7hXqGYgLYFyVBSOejR6Y85bzuFgkwh7N2k=;
-	b=Ow/BQisJuLXq/hymmhsV4YSE0sjXgfcI2C9BaKtoc6K0w+eAseHo16upDrCZfnK9XSLw
-	 uA0sSEUO3QppMW4cGvBsQoekWl4+NVOLuaDZJBMGiTGl+V8h15Q8EBbKkOGCM9N9QKDet
-	 Ijuwli2S3NT7Zgbmu2qqqxCJkxWQdlH33N3Z27MiRNiQLX86HHic7vL0ROwBeC8jDg3Cv
-	 24bzjmzJPkwyt8rjXUqnmzWYjupdUqIRNcZ1YUaCr+vIBgGbw2NGHBDRV1SEJieAlCcw8
-	 4OArfvFgtTFAZFFP4dHOJjy9NcC0TiuV7xoQvLY2ot9THJ55yhoRmmf5iYcGzH32zBA==
+	bh=6xeQDa3n9fhZT2FjAZaLAi6LQ2sTgl+y6HeDqrOnUjc=;
+	b=q4/W4kG8+0avU8QR5uO3fqFwtGzVLwRLQE3MGba5sqzAzcBVCCsOp7XyfuP+6Ja4/h/X
+	 goUvManAS6h62BRH9kqjBswSQ7nu5IufltPZ+SUq7jjNiCeOurYT3zvAUf635GKDghMIh
+	 LlZKjFYybPT5m0CsMzyuGcAQmXow/S3gGa+RWvsUWhgpypzfX0AKsQsgA2Nji4HEK+0uM
+	 H4imQZPEiSGsCr7Pp2CDM5g5ZfWAM8cf439oKLVF+uskXbOevCkRCJqZAxQWUS6nsRIW8
+	 eHjHfhX8GHOSH5SkSLbKZkcoyVpv/WUFUkvH2BOx8SPjSdmAeRpB26Awx2oPwDhchpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tvATvaMJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VdOVpNQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93116606A31D;
-	Wed, 16 Dec 2026 17:01:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6683E606A689;
+	Wed, 16 Dec 2026 17:01:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tvATvaMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F3F1F01562;
-	Wed, 16 Dec 2026 17:01:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VdOVpNQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0091F01567;
+	Wed, 16 Dec 2026 17:01:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440479;
-	bh=J02AP03eT7hXqGYgLYFyVBSOejR6Y85bzuFgkwh7N2k=;
+	s=korg; t=1797440482;
+	bh=6xeQDa3n9fhZT2FjAZaLAi6LQ2sTgl+y6HeDqrOnUjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tvATvaMJwqYzDqMQHPxKJOJpA9Hzedq8shxgv0A05Wn8ZW8y7MbaBcA3lq8c5vwi4
-	 hAOht4S66HQ6VyNu1/NyatN+LHd3kycpuBxi9ozQvusJqPjBw/8QByBhwgdWuSlNNJ
-	 r9rPAfEsdhKsS3aCCuEuWVigNWq/dI2IIcTKbWt0=
+	b=1VdOVpNQH52jxV2Dk/hYKtbX+3L81jvH4RdIVL3Ql0XHOHvfgkSvd88tTnEd0k+pl
+	 gJcuEXVP/q38VajcGoh3FGdKc4BiuZW7Bd+cpPrh5iC0MNPW4rcfANK6pFW6fNFucz
+	 6Dx2guHpkP8epquo5+nlypbn+zCTTOdxZXeMJjIg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Steve French <stfrench@microsoft.com>,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: [PATCH 6.12 083/747] smb: move create_durable_reconn to common/smb2pdu.h
-Date: Wed, 16 Dec 2026 15:42:33 +0100
-Message-ID: <20261216145307.908220347@linuxfoundation.org>
+	syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com,
+	Jan Kara <jack@suse.cz>,
+	Aditya Prakash Srivastava <aditya.ansh182@gmail.com>,
+	Theodore Tso <tytso@mit.edu>,
+	Dickson Wu <dickson.wu@certik.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 057/747] ext4: use fsdata to track inline data write state and fix race
+Date: Wed, 16 Dec 2026 15:42:07 +0100
+Message-ID: <20261216145307.116461892@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,179 +71,187 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
 
-commit 5003ad718af7705d6a519445a897843fac88167a upstream.
+commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
 
-The fields in struct create_durable_reconn_req and struct create_durable
-are exactly the same, so remove create_durable_reconn_req from server,
-and use typedef to define both create_durable_req_t and
-create_durable_reconn_t for a single struct.
+Instead of checking the live inode state (ext4_has_inline_data(inode)
+and ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) in the
+write_end handlers, use the fsdata parameter of the address space
+operations to explicitly pass down the state in which write_begin
+prepared the write.
 
-Rename the following places:
+A concurrent thread (such as ext4_page_mkwrite()) can convert the
+inline data to an extent between write_begin and write_end. If this
+happens, the write_end handlers would previously miss the inline
+write_end path and fall through to extent-based write_end logic.
+However, since block buffers were never allocated in write_begin,
+this resulted in NULL pointer dereferences or data loss because
+folio_buffers(folio) was NULL.
 
-  - struct create_durable -> create_durable_req_t
-  - struct create_durable_reconn_req -> create_durable_reconn_t
+Define EXT4_WRITE_DATA_INLINE (4) as a bit flag (Bit 2), treating
+fsdata as bitwise flags rather than mutually exclusive enums to keep
+states of the write path independent. Communicate this state via
+fsdata:
+1) ext4_write_begin() and ext4_da_write_begin() set the
+   EXT4_WRITE_DATA_INLINE bit in *fsdata via bitwise OR when an inline
+   write is successfully prepared.
+2) On entry, ext4_write_begin() clears the EXT4_WRITE_DATA_INLINE bit
+   to safely handle VFS retries (where generic_perform_write() bypasses
+   the fsdata initialization on its retry jump).
+3) The write_end handlers perform a bitwise AND to check if the
+   EXT4_WRITE_DATA_INLINE bit is set and invoke the inline write_end
+   helper accordingly.
 
-The documentation references are:
+Furthermore, during a buffered write, ext4_write_inline_data_end()
+acquires the xattr lock after preparing the write. If a concurrent
+page fault (ext4_page_mkwrite()) converts the inline data to an extent
+after the write_end handlers check the state but before
+ext4_write_inline_data_end() acquires the xattr write lock, the
+subsequent check will trigger a kernel panic via
+BUG_ON(!ext4_has_inline_data(inode)).
 
-  - SMB2_CREATE_DURABLE_HANDLE_REQUEST   in MS-SMB2 2.2.13.2.3
-  - SMB2_CREATE_DURABLE_HANDLE_RECONNECT in MS-SMB2 2.2.13.2.4
-  - SMB2_FILEID in MS-SMB2 2.2.14.1
+To keep git history working and bisectability clean, replace the
+BUG_ON check in ext4_write_inline_data_end() with a graceful error-
+handling retry path in this same commit. If the inline data is cleared
+after locking the xattr, we safely release all resources (releasing
+iloc.bh, unlocking/putting the folio, stopping the active journal
+transaction handle) and return 0 (VFS retry) to let the generic write
+path retry the operation safely.
 
-Descriptions of the struct fields:
-
-  - __u8  Reserved[16]: DurableRequest field of SMB2_CREATE_DURABLE_HANDLE_REQUEST.
-                        A 16-byte field that MUST be reserved.
-  - __u64 PersistentFileId: Persistent field of 2.2.14.1 SMB2_FILEID
-  - __u64 VolatileFileId: Volatile field of 2.2.14.1 SMB2_FILEID
-  - struct Fid: Data field of SMB2_CREATE_DURABLE_HANDLE_RECONNECT.
-                An SMB2_FILEID structure, as specified in section 2.2.14.1.
-
-Suggested-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Acked-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: 73cd6295d01d ("ksmbd: fix durable reconnect context parsing")
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0c89d865531d053abb2d
+Fixes: 3fdcfb668fd7 ("ext4: add journalled write support for inline data")
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260703045414.1768-1-aditya.ansh182@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2pdu.c |   23 +++++++++++------------
- fs/smb/common/smb2pdu.h |    4 ++--
- fs/smb/server/smb2pdu.c |    6 +++---
- fs/smb/server/smb2pdu.h |   12 ------------
- 4 files changed, 16 insertions(+), 29 deletions(-)
+ fs/ext4/ext4.h   |  1 +
+ fs/ext4/inline.c | 14 +++++++++++++-
+ fs/ext4/inode.c  | 24 +++++++++++++-----------
+ 3 files changed, 27 insertions(+), 12 deletions(-)
 
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -2273,21 +2273,20 @@ SMB2_tdis(const unsigned int xid, struct
- 	return rc;
- }
+diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
+index e61d5b514e8a1..2296534d5e3de 100644
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -2980,6 +2980,7 @@ int do_journal_get_write_access(handle_t *handle, struct inode *inode,
+ 				struct buffer_head *bh);
+ #define FALL_BACK_TO_NONDELALLOC 1
+ #define CONVERT_INLINE_DATA	 2
++#define EXT4_WRITE_DATA_INLINE	 4
  
--
--static struct create_durable *
-+static create_durable_req_t *
- create_durable_buf(void)
- {
--	struct create_durable *buf;
-+	create_durable_req_t *buf;
- 
--	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
-+	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
- 	if (!buf)
- 		return NULL;
- 
- 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
--					(struct create_durable, Data));
-+					(create_durable_req_t, Data));
- 	buf->ccontext.DataLength = cpu_to_le32(16);
- 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
--				(struct create_durable, Name));
-+				(create_durable_req_t, Name));
- 	buf->ccontext.NameLength = cpu_to_le16(4);
- 	/* SMB2_CREATE_DURABLE_HANDLE_REQUEST is "DHnQ" */
- 	buf->Name[0] = 'D';
-@@ -2297,20 +2296,20 @@ create_durable_buf(void)
- 	return buf;
- }
- 
--static struct create_durable *
-+static create_durable_req_t *
- create_reconnect_durable_buf(struct cifs_fid *fid)
- {
--	struct create_durable *buf;
-+	create_durable_req_t *buf;
- 
--	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
-+	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
- 	if (!buf)
- 		return NULL;
- 
- 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
--					(struct create_durable, Data));
-+					(create_durable_req_t, Data));
- 	buf->ccontext.DataLength = cpu_to_le32(16);
- 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
--				(struct create_durable, Name));
-+				(create_durable_req_t, Name));
- 	buf->ccontext.NameLength = cpu_to_le16(4);
- 	buf->Data.Fid.PersistentFileId = fid->persistent_fid;
- 	buf->Data.Fid.VolatileFileId = fid->volatile_fid;
-@@ -2618,7 +2617,7 @@ add_durable_context(struct kvec *iov, un
- 		iov[num].iov_base = create_durable_buf();
- 	if (iov[num].iov_base == NULL)
- 		return -ENOMEM;
--	iov[num].iov_len = sizeof(struct create_durable);
-+	iov[num].iov_len = sizeof(create_durable_req_t);
- 	*num_iovec = num + 1;
- 	return 0;
- }
---- a/fs/smb/common/smb2pdu.h
-+++ b/fs/smb/common/smb2pdu.h
-@@ -1265,7 +1265,7 @@ struct create_posix {
- } __packed;
- 
- /* See MS-SMB2 2.2.13.2.3 and MS-SMB2 2.2.13.2.4 */
--struct create_durable {
-+typedef struct {
- 	struct create_context_hdr ccontext;
- 	__u8   Name[8];
- 	union {
-@@ -1275,7 +1275,7 @@ struct create_durable {
- 			__u64 VolatileFileId;
- 		} Fid;
- 	} Data;
--} __packed;
-+} __packed create_durable_req_t, create_durable_reconn_t;
- 
- /* See MS-SMB2 2.2.13.2.5 */
- struct create_mxac_req {
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2880,7 +2880,7 @@ static int parse_durable_handle_context(
+ typedef enum {
+ 	EXT4_IGET_NORMAL =	0,
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index cc6f79a4af8a6..e9adb7b6a5e82 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -794,7 +794,19 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
+ 			goto out;
  		}
- 		case DURABLE_RECONN:
- 		{
--			struct create_durable_reconn_req *recon;
-+			create_durable_reconn_t *recon;
+ 		ext4_write_lock_xattr(inode, &no_expand);
+-		BUG_ON(!ext4_has_inline_data(inode));
++		/*
++		 * We could have raced with ext4_page_mkwrite() converting
++		 * the inode and clearing the inline data flag, so we just
++		 * release resources and retry the whole write.
++		 */
++		if (unlikely(!ext4_has_inline_data(inode))) {
++			ext4_write_unlock_xattr(inode, &no_expand);
++			brelse(iloc.bh);
++			folio_unlock(folio);
++			folio_put(folio);
++			ext4_journal_stop(handle);
++			return 0;
++		}
  
- 			if (dh_info->type == DURABLE_RECONN_V2 ||
- 			    dh_info->type == DURABLE_REQ_V2) {
-@@ -2890,12 +2890,12 @@ static int parse_durable_handle_context(
+ 		/*
+ 		 * ei->i_inline_off may have changed since
+diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+index 5d64c221ca5dd..e8d112c85feb1 100644
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -1155,6 +1155,8 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
+ 	if (unlikely(ext4_forced_shutdown(inode->i_sb)))
+ 		return -EIO;
  
- 			if (le16_to_cpu(context->DataOffset) +
- 				le32_to_cpu(context->DataLength) <
--			    sizeof(struct create_durable_reconn_req)) {
-+			    sizeof(create_durable_reconn_t)) {
- 				err = -EINVAL;
- 				goto out;
- 			}
++	*fsdata = (void *)((unsigned long)*fsdata & ~EXT4_WRITE_DATA_INLINE);
++
+ 	trace_ext4_write_begin(inode, pos, len);
+ 	/*
+ 	 * Reserve one block more for addition to orphan list in case
+@@ -1170,8 +1172,10 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
+ 						    foliop);
+ 		if (ret < 0)
+ 			return ret;
+-		if (ret == 1)
++		if (ret == 1) {
++			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
+ 			return 0;
++		}
+ 	}
  
--			recon = (struct create_durable_reconn_req *)context;
-+			recon = (create_durable_reconn_t *)context;
- 			persistent_id = recon->Data.Fid.PersistentFileId;
- 			dh_info->fp = ksmbd_lookup_durable_fd(persistent_id);
- 			if (!dh_info->fp) {
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -68,18 +68,6 @@ struct preauth_integrity_info {
+ 	/*
+@@ -1300,8 +1304,7 @@ static int ext4_write_end(struct file *file,
  
- #define DURABLE_HANDLE_MAX_TIMEOUT	300000
+ 	trace_ext4_write_end(inode, pos, len, copied);
  
--struct create_durable_reconn_req {
--	struct create_context_hdr ccontext;
--	__u8   Name[8];
--	union {
--		__u8  Reserved[16];
--		struct {
--			__u64 PersistentFileId;
--			__u64 VolatileFileId;
--		} Fid;
--	} Data;
--} __packed;
--
- struct create_alloc_size_req {
- 	struct create_context_hdr ccontext;
- 	__u8   Name[8];
+-	if (ext4_has_inline_data(inode) &&
+-	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
++	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
+ 		return ext4_write_inline_data_end(inode, pos, len, copied,
+ 						  folio);
+ 
+@@ -1411,8 +1414,7 @@ static int ext4_journalled_write_end(struct file *file,
+ 
+ 	BUG_ON(!ext4_handle_valid(handle));
+ 
+-	if (ext4_has_inline_data(inode) &&
+-	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
++	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
+ 		return ext4_write_inline_data_end(inode, pos, len, copied,
+ 						  folio);
+ 
+@@ -2950,8 +2952,10 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
+ 						      foliop, fsdata);
+ 		if (ret < 0)
+ 			return ret;
+-		if (ret == 1)
++		if (ret == 1) {
++			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
+ 			return 0;
++		}
+ 	}
+ 
+ retry:
+@@ -3083,17 +3087,15 @@ static int ext4_da_write_end(struct file *file,
+ 			     struct folio *folio, void *fsdata)
+ {
+ 	struct inode *inode = mapping->host;
+-	int write_mode = (int)(unsigned long)fsdata;
++	unsigned long write_mode = (unsigned long)fsdata;
+ 
+-	if (write_mode == FALL_BACK_TO_NONDELALLOC)
++	if (write_mode & FALL_BACK_TO_NONDELALLOC)
+ 		return ext4_write_end(file, mapping, pos,
+ 				      len, copied, folio, fsdata);
+ 
+ 	trace_ext4_da_write_end(inode, pos, len, copied);
+ 
+-	if (write_mode != CONVERT_INLINE_DATA &&
+-	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA) &&
+-	    ext4_has_inline_data(inode))
++	if (write_mode & EXT4_WRITE_DATA_INLINE)
+ 		return ext4_write_inline_data_end(inode, pos, len, copied,
+ 						  folio);
+ 
+-- 
+2.53.0
+
 
 
