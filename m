@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444811;
-	b=iOysHhCt96GAZ3Bvw84HKYXyY/BRQWUPwo/iQEa6mdtlw9e4MQ/mpW5KVH19GVIaMoVN
-	 leRx30/71EuPcgJoIDwaetjSx+uQxkia19g3Z3hgtaZw6S4bY+1LHwbfsKcpheVZtJykC
-	 gksOlKqBDyOJDbSVbD/OVrssWRdMyn/F54+80WbrhSzAqV77ZmXGdT8bOggD7xY5YnAyO
-	 irmcyg2UlToLySAWmL5yp+UO/XRd9fmnmnKPCgc0ctEsT9NwWhveTnr0wP3yCSe2RhPzf
-	 AinMmQJsKsXrITd8d0oR/8+QBc6eNyv9Ux6W8v8EL6nQjSWWVYohXkwKthrFj3Y06aw==
+	t=1797444814;
+	b=5OSeWQQt8Plt0QmBRMxbaNlPNXRaZs/hwkvB5l0Kmvk3VttXXII6lF/q0Tcjw7i2/don
+	 G3a+oWQy9HS/atadMwSFED0HBkTAKOftXXK1SIX1AbN/8gebWCR2h6eBV8l1sNID34RMO
+	 cd8wXdIl52dhNR5OvJ85aVSg3sSYGJRTK+aVFF73+XF4FOcKHStxlrn6YT7XBSbHjSI8w
+	 kj0FHssVuVPJKcN8VUTuXAXpZC5Xkg/HDBFjxbKjrwpm0bFZx6Jk8OjBbmUqsAPFCdRsj
+	 NWRJLsegtOx7w8SnUXpPip31yZv+P14olpENkrd0hFGjHpc1wEi/liULEHz/WAnUx2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444814;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=59s6jeHVZcrDKHnf2XnFT+mZebUkRJfdAG5tDhymz9s=;
-	b=2zWHYo99ujmGqvrEPZpKAETNfgIrfoYBuAnnogbAfgQgBKhyr5LVtZtT0nuYZGBzAY1+
-	 i2IhdQmXfiFTOMcLT3uy2t9UUMMB+W6Eg2513zd9ElAfrXtynARMWzQOCU4bxhI1rixO+
-	 xzlSzdo+8ZUO3TdK50mwp4/KyyRFq8LUHRL9l1JhS3eY8CuFvPoNXef+ncdre5k6fijP5
-	 VwnwyHzDs2sczWz74YDtz5y35tCJlsVwyM6CrBwEjy13VSQwKgYMs+9cZD84gt1rgc5li
-	 bbKL4vvdbR67vo/563CM4nTv8Yzhyk1KiN9fvGS7OhWiM7TfVoXHWGklXUyHYulp8CA==
+	bh=rPdBmWSrSeWXaocPGA/zxZDnXLziBChR7HQ0S6AqAU4=;
+	b=M/W7bvmHCfgBjHuOUBWxHgdQTqGGYx50cn6b0DVZd8OlM9qIvW8MjBhiFMu47W0M5ste
+	 odJ84bs9YaGIHiBWfxqpkP0hRqJxj++yBesGlRxenUOPukoLj1PZD+p5GCg9pyM86XCyj
+	 Rnae0EG3iJ41lzuhxkS4ekP/bwbEfrJG+8ih1ZSQ9+GVrs5Ry86MaS+ZGBWOA/tHuYAvj
+	 5AofCnoMtXfcpItv3RCUXf666uWehMLYgAlejnY4cIOhl5Jztr/xU6SoFDIdAFbi5LlUp
+	 L5A5JrXEOKFQ7jGPlDned9JX+yoO4ECpSJYWttgIzmc6Nj6WLdwy3nkl4XXEiGah0Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jA1QcVRd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8qXN2dY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C659606A33A;
-	Wed, 16 Dec 2026 18:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D71606A687;
+	Wed, 16 Dec 2026 18:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jA1QcVRd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80FAA1F00936;
-	Wed, 16 Dec 2026 18:13:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8qXN2dY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63ACE1F00936;
+	Wed, 16 Dec 2026 18:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444811;
-	bh=59s6jeHVZcrDKHnf2XnFT+mZebUkRJfdAG5tDhymz9s=;
+	s=korg; t=1797444813;
+	bh=rPdBmWSrSeWXaocPGA/zxZDnXLziBChR7HQ0S6AqAU4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jA1QcVRdoZliN6+8TI2tk+6XUUZhJDUmtqAf6r3MGRMD2T+Bg58GjaqgmN6aQZouz
-	 SoiluVlwpXWOtumz8j6dH6xI3AaCqwN/GhBSFwigHvdDxZOVw9saX4219wxMaqf6p+
-	 9ykrtlFLE87KUJ9GDefRWS3MMzdH6QaWpTEPir24=
+	b=v8qXN2dYwcO+5bdW04CC7irpf/d9XPIQKneXiypohyvBajXP+sYLADuAQw+pVpW+2
+	 DYj1oQ9YmENrKlPY54X3hTDCEBrmcVX22ch3jIA2Quj8QerWOjeYHp6t1AaTfWyPb9
+	 pxGw6Nq9lwkzaqwu1TYDmPQB84Nf7YnWnXnkPEL8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Mason <mason@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 238/540] Revert "maple_tree: fix 32 bit mas_next testing"
-Date: Wed, 16 Dec 2026 15:48:15 +0100
-Message-ID: <20261216145252.840093331@linuxfoundation.org>
+Subject: [PATCH 6.1 239/540] maple_tree: fix rcu reader NULL dereference after the tree is emptied
+Date: Wed, 16 Dec 2026 15:48:16 +0100
+Message-ID: <20261216145252.865706795@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,54 +74,279 @@ Content-Transfer-Encoding: 8bit
 
 From: Liam R. Howlett (Google) <liam@infradead.org>
 
-commit 7a93c71a6714ca1a9c03d70432dac104b0cfb815 upstream.
+commit e8a71f284ba7eeddd9475bb0b65200e95428b497 upstream.
 
-This reverts commit 4eed29e8a8fd241b3eefd901721db3af7796e74a which is
-commit 7a93c71a6714ca1a9c03d70432dac104b0cfb815 upstream.
+Patch series "maple_tree fixes for 7.3", v2.
 
-The test expects mas_next() to stop after the last entry when it runs
-off the end of the tree, which is how mas_next() behaves since
-ca80f610045d ("maple_tree: try harder to keep active node after
-mas_next()").  That change is not in 6.1, where mas_next() still sets
-the index to ULONG_MAX, so next_prev_test() has failed since 6.1.43.
+Two bugs found by an LLM review, and one problem Lorenzo Stoakes
+reported off list.
 
+An RCU reader that restarts after its node dies can dereference NULL if
+the tree was emptied, or holds a single entry in the root pointer.
+Patch 1 fixes it and patch 2 adds a test.
+
+With CONFIG_DEBUG_MAPLE_TREE, MT_WARN_ON() and the other WARN macros
+print the tree and call dump_stack() rather than WARN(), so syzbot never
+sees them.  Patch 3 makes them WARN once per call site, after the dump,
+and makes the BUG macros BUG() after theirs.  The userspace tests make
+WARN() fatal to keep failing as they did on dump_stack().
+
+This patch (of 3):
+
+RCU readers may hit a NULL dereference if the tree is emptied while the
+walker is restarted from a dead node.  Avoid the NULL dereference by
+checking for an emptied/pointer tree (0->ptr, 1-ULONG_MAX -> NULL) and
+set the maple state limits correctly.
+
+A reader of /proc/<pid>/maps racing with an munmap() of the whole
+address space can hit this.  The first implementation has the same
+problem in both directions.
+
+Initial fix was generated by LLM and sent by Chris Mason in private.
+
+[akpm@linux-foundation.org: fix reverse iterator state when the root disappears]
+  Link: https://lore.kernel.org/20261104104137.2058705ac29734a7ab5666c1@linux-foundation.org
+Link: https://lore.kernel.org/20261103020724.2614498-1-liam@infradead.org
+Link: https://lore.kernel.org/20261103020724.2614498-2-liam@infradead.org
+Fixes: 54a611b60590 ("Maple Tree: add new data structure")
 Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
-[ sashal: put the upstream commit line first in the message ]
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: <stable@vger.kernel.org>
+[ 6.1: mas_next_slot() and mas_prev_slot() do not exist here.  Make the same
+  change in mas_next_entry(), mas_prev_nentry() and mas_prev_entry(), with
+  the state kept in mas->node. ]
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/test_maple_tree.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ lib/maple_tree.c | 132 ++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 107 insertions(+), 25 deletions(-)
 
-diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
-index ab9d4461abc9d..e9f57e0e310ea 100644
---- a/lib/test_maple_tree.c
-+++ b/lib/test_maple_tree.c
-@@ -1872,16 +1872,13 @@ static noinline void __init next_prev_test(struct maple_tree *mt)
- 						   725};
- 	static const unsigned long level2_32[] = { 1747, 2000, 1750, 1755,
- 						   1760, 1765};
--	unsigned long last_index;
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index 9855fa96be34c..b35bf9565c32f 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -4758,6 +4758,66 @@ static inline void mas_rewalk(struct ma_state *mas, unsigned long index)
  
- 	if (MAPLE_32BIT) {
- 		nr_entries = 500;
- 		level2 = level2_32;
--		last_index = 0x138e;
- 	} else {
- 		nr_entries = 200;
- 		level2 = level2_64;
--		last_index = 0x7d6;
+ }
+ 
++/*
++ * mas_next_no_node() - Finish a next walk that restarted into a tree without
++ * nodes.
++ * @mas: The maple state (MAS_NONE or MAS_ROOT)
++ *
++ * The arrival here is either because there is a root value or nothing.  Either
++ * way, the next entry is nothing.  So set the limits and overwrite the status.
++ *
++ * Return: NULL
++ */
++static inline void *mas_next_no_node(struct ma_state *mas)
++{
++	if (mas_is_ptr(mas))
++		mas->index = 1;
++	else
++		mas->index = 0;
++
++	mas->last = ULONG_MAX;
++	mas->node = MAS_NONE;
++	return NULL;
++}
++
++/*
++ * mas_prev_no_node() - Finish a prev walk that restarted into a tree without
++ * nodes.
++ * @mas: The maple state (MAS_NONE or MAS_ROOT)
++ * @index: The start of the range the walk left
++ * @min: The lowest index to return
++ *
++ * The arrival here is either because there is a root value or nothing.  With
++ * nothing, leave the limits mas_walk() sets for an empty tree.  A root value
++ * sits at 0: stop on it as mas_prev() does, unless the walk was at 0.
++ *
++ * Return: The root entry if @index and @min allow it, NULL otherwise.  A node
++ * if the root changed again since the walk; the caller restarts.
++ */
++static inline void *mas_prev_no_node(struct ma_state *mas, unsigned long index,
++		unsigned long min)
++{
++	void *entry;
++
++	mas->index = 0;
++	if (mas_is_none(mas)) {
++		mas->last = ULONG_MAX;
++		return NULL;
++	}
++
++	mas->last = 0;
++	if (!index || min)
++		return NULL;
++
++	entry = mas_root(mas);
++	if (!entry) {
++		mas->node = MAS_NONE;
++		mas->last = ULONG_MAX;
++	}
++
++	return entry;
++}
++
+ /*
+  * mas_next_entry() - Internal function to get the next entry.
+  * @mas: The maple state
+@@ -4798,10 +4858,8 @@ static inline void *mas_next_entry(struct ma_state *mas, unsigned long limit)
+ 
+ 	while (!mas_is_none(mas)) {
+ 		entry = mas_next_nentry(mas, node, limit, mt);
+-		if (unlikely(ma_dead_node(node))) {
+-			mas_rewalk(mas, last);
+-			goto retry;
+-		}
++		if (unlikely(ma_dead_node(node)))
++			goto dead;
+ 
+ 		if (likely(entry))
+ 			return entry;
+@@ -4812,10 +4870,8 @@ static inline void *mas_next_entry(struct ma_state *mas, unsigned long limit)
+ next_node:
+ 		prev_node = mas->node;
+ 		offset = mas->offset;
+-		if (unlikely(mas_next_node(mas, node, limit))) {
+-			mas_rewalk(mas, last);
+-			goto retry;
+-		}
++		if (unlikely(mas_next_node(mas, node, limit)))
++			goto dead;
+ 		mas->offset = 0;
+ 		node = mas_mn(mas);
+ 		mt = mte_node_type(mas->node);
+@@ -4825,12 +4881,22 @@ static inline void *mas_next_entry(struct ma_state *mas, unsigned long limit)
+ 	mas->offset = offset;
+ 	mas->node = prev_node;
+ 	return NULL;
++
++dead:
++	mas_rewalk(mas, last);
++	if (likely(mas_searchable(mas)))
++		goto retry;
++
++	return mas_next_no_node(mas);
+ }
+ 
+ /*
+  * mas_prev_nentry() - Get the previous node entry.
+  * @mas: The maple state.
+  * @limit: The lower limit to check for a value.
++ * @index: The index to restart from on a dead node.
++ *
++ * Note: @mas is MAS_NONE or MAS_ROOT if a restart found a tree without nodes.
+  *
+  * Return: the entry, %NULL otherwise.
+  */
+@@ -4857,20 +4923,16 @@ static inline void *mas_prev_nentry(struct ma_state *mas, unsigned long limit,
+ 
+ 	slots = ma_slots(mn, mt);
+ 	pivots = ma_pivots(mn, mt);
+-	if (unlikely(ma_dead_node(mn))) {
+-		mas_rewalk(mas, index);
+-		goto retry;
+-	}
++	if (unlikely(ma_dead_node(mn)))
++		goto dead;
+ 
+ 	if (offset == mt_pivots[mt])
+ 		pivot = mas->max;
+ 	else
+ 		pivot = pivots[offset];
+ 
+-	if (unlikely(ma_dead_node(mn))) {
+-		mas_rewalk(mas, index);
+-		goto retry;
+-	}
++	if (unlikely(ma_dead_node(mn)))
++		goto dead;
+ 
+ 	while (offset && ((!mas_slot(mas, slots, offset) && pivot >= limit) ||
+ 	       !pivot))
+@@ -4878,10 +4940,8 @@ static inline void *mas_prev_nentry(struct ma_state *mas, unsigned long limit,
+ 
+ 	min = mas_safe_min(mas, pivots, offset);
+ 	entry = mas_slot(mas, slots, offset);
+-	if (unlikely(ma_dead_node(mn))) {
+-		mas_rewalk(mas, index);
+-		goto retry;
+-	}
++	if (unlikely(ma_dead_node(mn)))
++		goto dead;
+ 
+ 	if (likely(entry)) {
+ 		mas->offset = offset;
+@@ -4889,11 +4949,19 @@ static inline void *mas_prev_nentry(struct ma_state *mas, unsigned long limit,
+ 		mas->index = min;
  	}
+ 	return entry;
++
++dead:
++	mas_rewalk(mas, index);
++	if (likely(mas_searchable(mas)))
++		goto retry;
++
++	return NULL;
+ }
  
- 	for (i = 0; i <= nr_entries; i++)
-@@ -1988,7 +1985,7 @@ static noinline void __init next_prev_test(struct maple_tree *mt)
+ static inline void *mas_prev_entry(struct ma_state *mas, unsigned long min)
+ {
+ 	void *entry;
++	unsigned long index;
  
- 	val = mas_next(&mas, ULONG_MAX);
- 	MT_BUG_ON(mt, val != NULL);
--	MT_BUG_ON(mt, mas.index != last_index);
-+	MT_BUG_ON(mt, mas.index != ULONG_MAX);
- 	MT_BUG_ON(mt, mas.last != ULONG_MAX);
+ 	if (mas->index < min) {
+ 		mas->index = mas->last = min;
+@@ -4902,17 +4970,19 @@ static inline void *mas_prev_entry(struct ma_state *mas, unsigned long min)
+ 	}
+ retry:
+ 	while (likely(!mas_is_none(mas))) {
+-		entry = mas_prev_nentry(mas, min, mas->index);
++		index = mas->index;
++		entry = mas_prev_nentry(mas, min, index);
++		if (unlikely(!mas_searchable(mas)))
++			goto no_node;
++
+ 		if (unlikely(mas->last < min))
+ 			goto not_found;
  
- 	val = mas_prev(&mas, 0);
+ 		if (likely(entry))
+ 			return entry;
+ 
+-		if (unlikely(mas_prev_node(mas, min))) {
+-			mas_rewalk(mas, mas->index);
+-			goto retry;
+-		}
++		if (unlikely(mas_prev_node(mas, min)))
++			goto dead;
+ 
+ 		mas->offset++;
+ 	}
+@@ -4921,6 +4991,18 @@ static inline void *mas_prev_entry(struct ma_state *mas, unsigned long min)
+ not_found:
+ 	mas->index = mas->last = min;
+ 	return NULL;
++
++dead:
++	mas_rewalk(mas, index);
++	if (likely(mas_searchable(mas)))
++		goto retry;
++
++no_node:
++	entry = mas_prev_no_node(mas, index, min);
++	if (unlikely(xa_is_node(entry))) /* The root changed again */
++		goto dead;
++
++	return entry;
+ }
+ 
+ /*
 -- 
 2.53.0
 
