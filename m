@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433947;
-	b=Zc7xmQ7I1QNNcfmmVNottQ8B9SqEPdjlfYVqGSZHgCZxvMEAYCpHyXNxwOeF5q+igMok
-	 7N1Hin31TN12MQLaX/kL+MO+6MvS9jFrRvmrNo+xnP2SUMHDRhOB1IO3i5HOA+yCJSWNh
-	 macqmbwy0tH9leEhlgAPFoHy61N35rHCR+rL6fc8tH58kKTxmbOPp6VBozmbU2PMMZGC3
-	 mbXl2krbC+te6jGup6OcLC6LiNRKEwpRY04HPyb5zz00LjXPhR9EP62hGpDdocYfhmUIQ
-	 PPwZ5817hfpzbJ+diUncJB/NkHHMfgx2yo4C568+FGRzzkltJWYnrgBkVppS0ZKv+/Q==
+	t=1797433950;
+	b=EIQwnAAVaRyaZaCVN1kO9YH8+BgIRIr4IW3eqAY1vIGrg8sGV7SfODgyZPtKtextzeGj
+	 MCKLbBc4SwFiEYCEeZWgK6KgnJIJeEgOyy1WJlosUNvf5JnHxMKvBCoYiovcGPRrNBv1w
+	 +A6CAFKycEUf4BWBGsiay/dCcjIMYje5m5WQuFgPpIjHwC8Xm3OlDi2L0utnwG4ZSCpXg
+	 Ikb0cGSl/CqJbSpW+JTKxifWfpsKoF/PqLPAXrPVCYFomU10xkV0NBmHbukWJc7tEg67u
+	 MXTIh2AtUFge6YOnEyLyx6TuQlXLR5K5mUCmvlRcOXANwW1FvsB3ryjHOWWqkKV8HEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433950;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=46spb2RMApz2VqKuFvQOTIA0lLoAAg3rxLBJUR1Dzqk=;
-	b=myNuhg1Gf11ESoLMm1a0uQfkaFCb6KHwMn905joGsxuE8W1IbcOzHgq8ur5eGnBgkr6A
-	 T2h46NKi4q1RuiHML1X05DSwF4C2FSCa2/YnvoOpN1umO91bHsQr7Ja+n2JBblhXgPpZ9
-	 vqdUBng1a2oiFO+3QP2xJhAH+JzHVcv/mw5guBJqySgVI34lGN5c3E1hQY7f/U0gh8LvM
-	 9B1TtsjNg67JgURHAjS2NKnKo/2DO8qcG6/fejT9gn6GxxH4NBed19yttpHi1EgvMaxsD
-	 LuErW6OGsbNifxji0CyCnrhijZTUAndr0dHYMCke9cFEqaQQPg4GxfDEPaoJqDZB3Qg==
+	bh=M+h7OtdEb8YStB4invMSkGYT1MiiS5GfFHovb4EsIKw=;
+	b=gV1vWl7GdO8XNxJoKw7rgOJWaD/QQfU9TyGXb1eB+Rpc0JyPEOqh/bsxAn+IzdvFbk7s
+	 lUE/4xTSyjADBLa5HJauaW1jsQIETDPpopy8TFeUnwiE7MZxr5GgLhMPOtcaNE80EZLrw
+	 9UA+4KaLgMYa8saHXvrHD0OxIue9s1a4G+dWH1NCPyiDcbGmsLNAZsFXnuRrEjx9p2Opa
+	 czsGcMFJnUAuK0zniwLsSR4Pv9GX6kGQBR7AVpNkU2ieWjdRh1qAPUq9b/oEVAtHlQec2
+	 9LfsVt25WPbuYCPxxPCZVyr3Bww3RMqsyfTXVkDz1lpx9gHK1zq8w05mIVESKGz6OMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lt6ZwuRD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZ3taq8u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDEE606A680;
-	Wed, 16 Dec 2026 15:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E753606A31D;
+	Wed, 16 Dec 2026 15:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lt6ZwuRD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 711681F0156A;
-	Wed, 16 Dec 2026 15:12:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZ3taq8u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71FCC1F0156A;
+	Wed, 16 Dec 2026 15:12:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433947;
-	bh=46spb2RMApz2VqKuFvQOTIA0lLoAAg3rxLBJUR1Dzqk=;
+	s=korg; t=1797433950;
+	bh=M+h7OtdEb8YStB4invMSkGYT1MiiS5GfFHovb4EsIKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lt6ZwuRDZi+sazlf75bLhtqsfnau+aW50DVjcZeh3BQ2+TnZscqW0zu4zPc8RORdN
-	 drOtCvnQoO5B2cB3SKi+GdB8mmhUbdL0pF8XP1XOhZN2+vrgin/mVQuS7HzAuhfblI
-	 liGEHrNlWDkmVGBLlvOXDJL0smcLxBVtrAju8wpg=
+	b=IZ3taq8utyKz/5DosvkeSjZR/4H+G9PpFTBDVJ2TBvxZ2TwBgIioYFpcuhepunb9P
+	 qUP9hkEYa2HajKIX5QZhahRPfS00tQGCwWqVj2BBphTWMN1LtxYPKu5/4O/OZ13MGQ
+	 9O6UbYKeTuQroazKqQkik4Lvld0y4jWrQmF5rq7k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0368/1124] tracing: Restrict perf filters that read kernel strings
-Date: Wed, 16 Dec 2026 15:41:49 +0100
-Message-ID: <20261216145351.635795748@linuxfoundation.org>
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0386/1124] ext4: preserve force-fsck requests across unmount
+Date: Wed, 16 Dec 2026 15:42:07 +0100
+Message-ID: <20261216145352.071886913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,90 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit 9eb7e9068b26120b201e4b10237a5bbe5b95d855 ]
+commit cdecc68d94a7f35284e36ea80bc7a09bd7cb42b8 upstream.
 
-A task-bound, counting-only syscall tracepoint can be opened without
-permission to read raw kernel tracepoint data. Setting exclude_kernel
-does not prevent its filter from running: perf_syscall_enter() submits
-the saved user-mode registers.
+EXT4_TUNE_FL_FORCE_FSCK sets EXT4_ERROR_FS in the on-disk superblock
+but leaves s_mount_state unchanged. On a normal read-write unmount,
+ext4_put_super() restores s_state from s_mount_state, clearing the
+requested flag.
 
-Pointer-string filters use FILTER_PRED_FN_PCHAR by default, which reads
-through strncpy_from_kernel_nofault(). For sys_enter_openat, for example,
-the filename field comes directly from a syscall argument. An
-unprivileged caller can pass a kernel address, install a filter such as
-'filename ~ "Linux version*"', and use the event count to test the
-contents of kernel memory, even with perf_event_paranoid=2.
+As a result, a successful EXT4_IOC_SET_TUNE_SB_PARAM call can be lost
+before e2fsck runs: after unmount it treats the filesystem as clean
+and skips the requested check.
 
-Check the compiled filter before installing it and require the same
-kernel and raw-tracepoint permissions as access to raw kernel tracepoint
-data for FILTER_PRED_FN_PCHAR. Inspect every predicate so that other
-events, operators, and boolean expressions cannot bypass the check.
-Return the permission error through the existing cleanup path before
-publishing the filter.
+Set EXT4_ERROR_FS in s_mount_state as well, matching the state handling
+in ext4_clear_journal_err(), so later superblock updates retain the
+request.
 
-Keep user-pointer (.ustring) and record-local predicates available under
-the existing policy. This leaves tracefs filtering and authorized kernel
-string filtering unchanged.
-
-Link: https://patch.msgid.link/20261006224005.49636-1-kylebot@openai.com
-Fixes: 5967bd5c4239 ("tracing: Let filter_assign_type() detect FILTER_PTR_STRING")
-Assisted-by: Codex:gpt-6-astra
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Link: https://patch.msgid.link/20261027035857.72265-1-dennylin0707@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_filter.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ fs/ext4/ioctl.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 0a84eb2e7eb2a..a6bfa9c9a4910 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -2698,6 +2698,28 @@ static int ftrace_function_set_filter(struct perf_event *event,
- }
- #endif /* CONFIG_FUNCTION_TRACER */
- 
-+static int ftrace_profile_filter_perm(struct event_filter *filter)
-+{
-+	struct prog_entry *prog = rcu_dereference_protected(filter->prog,
-+						lockdep_is_held(&event_mutex));
-+	int i, err;
-+
-+	for (i = 0; prog[i].pred; i++) {
-+		if (prog[i].pred->fn_num != FILTER_PRED_FN_PCHAR)
-+			continue;
-+
-+		/*
-+		 * Even a counting filter can reveal kernel string data.
-+		 * Require the same access as raw kernel tracepoints.
-+		 */
-+		err = perf_allow_kernel();
-+		if (err)
-+			return err;
-+		return perf_allow_tracepoint();
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1384,8 +1384,10 @@ static void ext4_sb_setparams(struct ext
+ 		    EXT4_FEATURE_INCOMPAT_CSUM_SEED)
+ 			es->s_checksum_seed = cpu_to_le32(sbi->s_csum_seed);
+ 	}
+-	if (params->set_flags & EXT4_TUNE_FL_FORCE_FSCK)
++	if (params->set_flags & EXT4_TUNE_FL_FORCE_FSCK) {
++		sbi->s_mount_state |= EXT4_ERROR_FS;
+ 		es->s_state |= cpu_to_le16(EXT4_ERROR_FS);
 +	}
-+	return 0;
-+}
-+
- int ftrace_profile_set_filter(struct perf_event *event, int event_id,
- 			      char *filter_str)
- {
-@@ -2719,6 +2741,10 @@ int ftrace_profile_set_filter(struct perf_event *event, int event_id,
- 	if (err)
- 		goto free_filter;
+ }
  
-+	err = ftrace_profile_filter_perm(filter);
-+	if (err)
-+		goto free_filter;
-+
- 	if (ftrace_event_is_function(call))
- 		err = ftrace_function_set_filter(event, filter);
- 	else
--- 
-2.53.0
-
+ static int ext4_ioctl_set_tune_sb(struct file *filp,
 
 
