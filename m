@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443372;
-	b=haX9NzHp1IFs+pWcSxZDldt8G/KhWiwDGJhpT/zePqbfXgKIv8xGhA1llE2kSVJrTqjL
-	 C1V3joeQ5pxS6rbrAW7UtyHJjDYzJy8xCLbzBJLQHBEd4qAD+/gMUJBS9Zip6jy42VGf/
-	 4we/oCutaoago3YPyGKkViWEFSvYpCgQ7GaXErr7mlW5JMO33ett0xccr0WJlVc+qEywC
-	 dxYLZRB2D6dL3x9tQp0ZYx9n+tyDVteVx7URfgstTG59sWwaFztWRXKGq+1i/Phc/tUwi
-	 xPX/o5mARj70Eeo+hp3CfvzHB1PrIkVc7nFCyOZFIUtUxBF3ncc9E0K7Pp2qTHJYzXg==
+	t=1797443375;
+	b=VDi37nOVayNqOwG6IImm1FkXIble7UfUsuQXW4f9s9tEIcrrDBQPbFLGDXXggjfrjDr4
+	 hD8HTuXDnozURkJlYofXWEUi9v8xB9hi4eSvNjDjGT/W0FbwEmGlnzAiH9TbHkuF5LuZL
+	 Z8CaD6DNK4VKdgChdzIGGkeI4bAGYf+B9+oq0z1fxQwxJE5ONfMKcMqFLYnmOdMED+gj2
+	 YV3nfNG2VLjZBgu0kXBZqay+HKdV9Ob/sPbryXkB6CN1ho+4cU9bu7TMSAAGqC5ON4vMd
+	 tUEihSGc/9LAe/8v/u3yBoAYE4FOilFCajUkQYtknLpK1taGsBiInZ+yYk9APfXLjVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oypRjUbzZ3Aa7ZLnUtUzq/4C+5ZOMZ1WoaeP/up00So=;
-	b=K/IcJa+5VJP1cxvTQa9uEinu13fKaKWa/tZZW9PvwD9AAbgUuRwKXbKUDskzUgrOdK4n
-	 2F3dRO86eCgBvAUs9S5uzWNqkfiVp7/DXHdO0qi3WHXz4ZcvRn+pKo6NcjgOVC9QNb+cQ
-	 zAc4jRA9KMhBVDh0qGhR2urwJ3G9Si3GCKk9ESr+ItiY544dzBv62D5Lg4AkqOM7mTA2L
-	 zrplrs3RQRNatyLLokztGSQUVJLoVUaCsWxXRIW4i1zvJVUJFEGHR3gW/yZGls7eXiSb9
-	 xetbaeZ7NQBUaE6UQ56G6e60MWIbljYss9f8hYlC9eQL/USUJbfwgv7A5j1dzI+hYPQ==
+	bh=2kPiuZwJtirGSEzW4LhySWT5hYGp7Y/bfU7rznnE2tA=;
+	b=qcKiE7JbQX2sr3X2qWY8YeU4GnL42kU/HIgqkujnukByqHUBKkD226ofsRXuhNb0hA65
+	 VWZQAD8mRMVu3HpaVwYfsOg43XLNRBzY9V7V6zk5SfvD1dQAEYddCM4PlnvPzkPmfvtcg
+	 cpeAbWX+7oCYeD7DxomtjkouB5Zph82FUBKvo9GGYXBXt3iz9tZKp4a//r3OUNWowpdBm
+	 Vh8Drfy1EjpHejnrCs1+Jv//4L2OkBcSR5+QHnti6VB6lr0Zgw731bXf/zvmZk9jxLQVu
+	 TyR2KpHI8zQUpCTdGiCobTXl9v7MzZiTN/kayJg6UPEbrcLvbZ5vmDdCBnuktCm+akQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e97qLd21;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4iknIOr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3463F606A321;
-	Wed, 16 Dec 2026 17:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3068606A321;
+	Wed, 16 Dec 2026 17:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e97qLd21
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88ED71F00936;
-	Wed, 16 Dec 2026 17:49:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4iknIOr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 471001F01562;
+	Wed, 16 Dec 2026 17:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443372;
-	bh=oypRjUbzZ3Aa7ZLnUtUzq/4C+5ZOMZ1WoaeP/up00So=;
+	s=korg; t=1797443374;
+	bh=2kPiuZwJtirGSEzW4LhySWT5hYGp7Y/bfU7rznnE2tA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e97qLd21Xnffw7MuIBxYq7l6fuXbjYMqNU/bAAaI0aMsQOaJWgVPM5btJhfZSM9ir
-	 NQpj0voy9G5qdY7aAyyVu4hnN+8HuRY7xXdhbmN2hjQyatpMUP7XjHN2bDQ89RBeDC
-	 +f7IywmFOJRI1mr+35R6vglaTiaoWCcKLnv17S9w=
+	b=Z4iknIOrEgb+kO2i6kClGgnjXzC53w55eOBX5e0H4kmev0YRLrWz7WxHlwf/ljP6V
+	 HPghUE5lkoJqqqiogG6VD16w4zqM5PaY0weIQzb46fyexr5b0mC+3idy7fhDTlJafw
+	 bPKrdmgE/Va53h5HSj4Muh6tk0LPUdv6HVvJDIs8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Michal Luczaj <mhal@rbox.co>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 360/631] net: splice: Drop unused @pipe
-Date: Wed, 16 Dec 2026 15:48:56 +0100
-Message-ID: <20261216145303.649162647@linuxfoundation.org>
+	Nandor Lieszkovszky <spoon3r73@googlemail.com>,
+	Aleksa Savic <savicaleksa83@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 324/631] hwmon: (aquacomputer_d5next) Fix collection check for Aquaero devices
+Date: Wed, 16 Dec 2026 15:48:20 +0100
+Message-ID: <20261216145302.722920802@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,96 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Guenter Roeck <linux@roeck-us.net>
 
-[ Upstream commit 1024f1207161bd1c9e3460d4ca94ab8f4f48519a ]
+commit 0fa2474dd3d04f31d885c2da82fa5f85ef2bd76c upstream.
 
-Since commit 41c73a0d44c9 ("net: speedup skb_splice_bits()"),
-__splice_segment() and spd_fill_page() do not use the @pipe argument. Drop
-it.
+Commit b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection
+when probing AQUAERO devices") added a check rejecting devices with
+hdev->maxcollection < 2 before inspecting hdev->collection[1].type in
+aqc_probe().
 
-While adapting the callers, move one line to enforce reverse xmas tree
-order.
+Aquacomputer Aquaero 5 (0c70:f001) exposes three HID interfaces under
+the same product ID: "keyboard/mouse" (3 collections, with
+collection[1].type == 1), "System Control" (2 collections, with
+collection[1].type == 1), and "aquaero Device", which is the sensor
+interface the driver binds to and only presents a single vendor-defined
+top-level collection (maxcollection == 1).
 
-No functional change intended.
+Prior to that commit, probing "aquaero Device" worked because the HID
+core allocates HID_DEFAULT_NUM_COLLECTIONS (16) zero-filled entries for
+hdev->collection, so hdev->collection[1].type read as 0. Rejecting
+hdev->maxcollection < 2 causes aqc_probe() to return -ENODEV for
+"aquaero Device" and prevents the hwmon device from registering.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Link: https://patch.msgid.link/20250702-splice-drop-unused-v3-1-55f68b60d2b7@rbox.co
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: ee511454c59b ("net: skbuff: limit folio refcount when splicing from sockets")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Guard the hdev->collection[1].type != 0 check with
+hdev->maxcollection > 1 instead of requiring at least two collections,
+keeping the array access bounds-safe while allowing single-collection
+Aquaero sensor interfaces to probe.
+
+This commit was prepared with assistance from Gemini based on the bug
+report and proposed fix.
+
+Fixes: b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection when probing AQUAERO devices")
+Cc: stable@vger.kernel.org
+Reported-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
+Link: https://lore.kernel.org/linux-hwmon/3b6ce200-ae89-4629-a05b-bcdc503871d3@gmail.com/
+Suggested-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
+Tested-by: Aleksa Savic <savicaleksa83@gmail.com> # Aquaero 6
+Reviewed-by: Aleksa Savic <savicaleksa83@gmail.com>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/skbuff.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ drivers/hwmon/aquacomputer_d5next.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 60492c155d4bb..2eb611d39f000 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -2925,10 +2925,8 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
- /*
-  * Fill page/offset/length into spd, if it can hold more pages.
-  */
--static bool spd_fill_page(struct splice_pipe_desc *spd,
--			  struct pipe_inode_info *pipe, struct page *page,
--			  unsigned int *len, unsigned int offset,
--			  bool linear,
-+static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
-+			  unsigned int *len, unsigned int offset, bool linear,
- 			  struct sock *sk)
- {
- 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
-@@ -2956,8 +2954,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 			     unsigned int plen, unsigned int *off,
- 			     unsigned int *len,
- 			     struct splice_pipe_desc *spd, bool linear,
--			     struct sock *sk,
--			     struct pipe_inode_info *pipe)
-+			     struct sock *sk)
- {
- 	if (!*len)
- 		return true;
-@@ -2976,8 +2973,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
- 	do {
- 		unsigned int flen = min(*len, plen);
- 
--		if (spd_fill_page(spd, pipe, page, &flen, poff,
--				  linear, sk))
-+		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
- 			return true;
- 		poff += flen;
- 		plen -= flen;
-@@ -2995,8 +2991,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			      unsigned int *offset, unsigned int *len,
- 			      struct splice_pipe_desc *spd, struct sock *sk)
- {
--	int seg;
- 	struct sk_buff *iter;
-+	int seg;
- 
- 	/* map the linear part :
- 	 * If skb->head_frag is set, this 'linear' part is backed by a
-@@ -3008,7 +3004,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 			     skb_headlen(skb),
- 			     offset, len, spd,
- 			     skb_head_is_locked(skb),
--			     sk, pipe))
-+			     sk))
- 		return true;
- 
- 	/*
-@@ -3019,7 +3015,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
- 
- 		if (__splice_segment(skb_frag_page(f),
- 				     skb_frag_off(f), skb_frag_size(f),
--				     offset, len, spd, false, sk, pipe))
-+				     offset, len, spd, false, sk))
- 			return true;
- 	}
- 
--- 
-2.53.0
-
+--- a/drivers/hwmon/aquacomputer_d5next.c
++++ b/drivers/hwmon/aquacomputer_d5next.c
+@@ -1554,9 +1554,10 @@ static int aqc_probe(struct hid_device *
+ 		 *
+ 		 * The difference between "aquaero Device" and the other two is in the collections
+ 		 * they present. The two other devices have the type of the second element in
+-		 * their respective collections set to 1, while the real device has it set to 0.
++		 * their respective collections set to 1, while the real device either presents
++		 * a single collection or has the type of the second element set to 0.
+ 		 */
+-		if (hdev->maxcollection < 2 || hdev->collection[1].type != 0) {
++		if (hdev->maxcollection > 1 && hdev->collection[1].type != 0) {
+ 			ret = -ENODEV;
+ 			goto fail_and_close;
+ 		}
 
 
