@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433921;
-	b=42WdCJZOhSv5stVTzEh4/eo8dNjvMtIwxJWUlyRI508YxXlP0M75CEYJferM0aLwjZkJ
-	 dQeqETLxB2BMDFOoineFpKwsI5ntynqqQ/n7uS+QA+9QHhhuej13Gvvu3tNQa1RuabPId
-	 q0wmds5T0VFilQAgfIdyXIRSaBqASkCSCa9xL0TE1Qv6HwJpiBxS9zgb2Hev94NKESOpY
-	 lGtXt/A/xSFehTNKvDGCsJyzf3P0jsg98ntW7//WB3qB4KVNiJXqQi3S0wOPWl0cBcGjY
-	 a6Fp/mcJz0Kk/oOQJyaGoSCvltMPqTFIphzmgln3NgSNAHfM3nCQUVWTlnToMbXydKA==
+	t=1797433923;
+	b=XiyJQBgVFZFXlvwOiSBdsswYWkGl1OkSsk1fBQy7ZJ4f3JGdFbAhUqjXfITc9HZTa/hn
+	 jUfYAMA0nx9gvs/48weJe/Z/bjIwncYcsfZU6bf3ABKZUtRCkdv0ErAXQhUWIDwdQsjSY
+	 gXNfLpyWDzKinjKy1lR7xAaklKTBZuu/T21S/JtLHks4fGpwTrrH1G02l+Bhe3aePpOJF
+	 6Ff1y81qJCxct33ae4OqHRvXI8/YZ4rIiivbaQlvCfhxdP+KLd7kT6rpDYQgSNUkJdWM1
+	 /lWTGu51G0r7+MBSG4YlXZVTqAM9s5sIGqhnJnLhinAdb1Ya1jnbTbrZ+1tpU/YtHmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433923;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gyB0QNCk4ziWD3vfZUIw4LqU1D0AF28odabR84Z7IWM=;
-	b=rXzET5NUeYAdDOvg57uz37qtvW0JTl6R/FPgdVi9bLbc50rQ35FgjbEfRUR2aSWbBFf3
-	 T5veSaRu1UBE82/EwL7ky/M2Y+tw5JkgWmDLKmWwx/2mwy5CGrIpDR6L2y3ME0bCOocaz
-	 rJRfJyzfGV5ZTuJzh6rCxsMZC3B2eVmfU5w3YxCuovzw4mhuTUQ1cLNVu67wRZiyA8xsB
-	 26D/r/XfLmQQEWQTOwefb8mzAzelCP27+QF5sIgyTj6EprtpGzpxkGGnuL8C6ZMl2Zsck
-	 sVEku2zRztg21H4liNEJGJsYTnXVgE4mK19AsGviv0oDOjbYIDhc9pkh+L2pGji+gHQ==
+	bh=CDqZz6QYgqvF1DqIEopYLPt0FsFMrwraX4oaysxOQUM=;
+	b=V5PKGij9KWSucv0d/WNd5XJFCrGS+X+bP04BCwMdJvRH9Xc06m6ZfH0Q19G7TNgJysLx
+	 viXsDZwBPXZnS9HPrIQwFF0VYhimrSEmJ2qCrUzsCkfFI+yZW2eQMO9Sjpo/vFI+P4KCc
+	 KWZtcg8gMB+tx76rDLgO4WQkVkm2vdXuXH62EAqxPp8jNxSeiQRZ8XDHvYMW7ocyfmVjH
+	 AExwlSfB7uOFyikRUXOcVog8FivSpDHAgalJK3TGxDdqiX56v1ShKgTF1xJ2dRC4TwANF
+	 fnPX6uu1fZaSn5UI4g9PJPeHkX82yhrxRjp4Z25FMO2Gujk9wxCcZ2XCLcJQ2VlUsbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfF9CH5V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXN09S6t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056B1606A31D;
-	Wed, 16 Dec 2026 15:12:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C500F606A31D;
+	Wed, 16 Dec 2026 15:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IfF9CH5V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5441F0156A;
-	Wed, 16 Dec 2026 15:11:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXN09S6t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E221F00936;
+	Wed, 16 Dec 2026 15:12:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433920;
-	bh=gyB0QNCk4ziWD3vfZUIw4LqU1D0AF28odabR84Z7IWM=;
+	s=korg; t=1797433923;
+	bh=CDqZz6QYgqvF1DqIEopYLPt0FsFMrwraX4oaysxOQUM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IfF9CH5VJE1N7F6Ci+ZJIvW177vK7zfpHEg7hVuT6vb5m7Fu1FXs4znnPm3DfMv1Z
-	 ROofrrTw511ZoZ92edLE1veBUKKkB0o7tbYCFRYpvbecbURPsMmiDR7WW1co4sCXxn
-	 8OLht/fIwnu9f3nidVmbAxNR1Q4T/6qM4hmOdFN8=
+	b=TXN09S6tvp2w8B+FQWbLvd+qOr3ZDBZO/l25LPAo7u6kbGvi7rm5XXFb7S/v85SOs
+	 LMgR3sMVTwLIBmUHjBL5M52zl6rlEVrBezgN07LbheijQV4ArK8RhFWAgZG1BF780U
+	 rnhtId8ZKwzIHqBl9UwWJ3KQLUypWLmLf3ZPIOrE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Dimitris Charisis <dchar@cslab.ece.ntua.gr>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Luis Chamberalin <mcgrof@kernel.org>,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Gyokhan Kochmarla <gyokhan@amazon.de>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Florian Schmaus <florian.schmaus@codasip.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0377/1124] mm/execmem: make sure ROX cache always contains multiples of PMD_SIZE
-Date: Wed, 16 Dec 2026 15:41:58 +0100
-Message-ID: <20261216145351.854415835@linuxfoundation.org>
+Subject: [PATCH 7.3 0378/1124] test_maple_tree: test maple_range_64 node in RCU mode
+Date: Wed, 16 Dec 2026 15:41:59 +0100
+Message-ID: <20261216145351.879891431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,282 +74,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
 
-commit 569db54d8b7a4ec463a62c444de0d6f5f10e9dc1 upstream.
+[ Upstream commit 0fd271230891ad741b8a2f9ea814d584032afac9 ]
 
-The ROX cache relies on its chunks being PMD mapped.  For a PMD mapped
-chunk, set_memory_rox() updates the direct map alias one PMD at a time and
-the large mappings there survive.
+This commit adds a test that builds two maple_range_64 trees in RCU
+mode.  The first tree has a root that is a full maple_range_64 node and
+ensures that the destruction under RCU does not misinterpret the last
+slot as metadata. 226 insertions produce such a root on a 64-bit build.
 
-When execmem refills the cache, it rounds up the requested allocation size
-to PMD_SIZE and tries to allocate that with vmalloc(VM_ALLOW_HUGE_VMAP).
-If that allocation fails, execmem falls back to vmalloc() of the original
-size.
+The second tree is a height 3 tree whose root holds 15 child pointers
+and metadata in its last slot, so every slot is non-zero and ensures
+that the destruction under RCU does not descend into the metadata slot.
+3166 insertions produce such a tree on a 64-bit build.
 
-There are two issues with this approach:
-* If huge pages are not available, __vmalloc_node_range() silently falls
-  back to base pages. The area execmem gets is virtually contiguous, but it
-  is backed by 512 scattered base pages.
-
-  Permission updates on such areas split large mappings in the direct map
-  that contain those base pages, up to 512 PMD splits in the worst case.
-
-* execmem's own fallback adds a small base page mapped area to the cache.
-  This adds the overhead of cache management to these allocations with no
-  benefit of reducing fragmentation either in the vmalloc/modules address
-  space or in the direct map.
-
-  Worse, these areas are never freed from the cache, because
-  execmem_cache_clean() releases only chunks that are a multiple of
-  PMD_SIZE and aligned to PMD_SIZE, exactly to minimize the number of base
-  page mappings.
-
-Add VM_REQUIRE_HUGE_VMAP option to vmalloc that fails if the allocation of
-huge pages fails or if such an allocation is not possible because huge
-page allocations in vmalloc were disabled or the architecture does not
-support them.
-
-Use this option when populating the ROX cache.  If
-vmalloc(VM_REQUIRE_HUGE_VMAP) fails or vmalloc of huge pages is
-unavailable, handle the memory allocation outside the ROX cache with plain
-vmalloc().
-
-Since the fallback allocation has to return ROX memory, add an
-execmem_alloc_rox() helper and use it for both populating the ROX cache
-and dealing with a fallback allocation in a ROX execmem_range.
-
-With that, the cache only ever contains PMD aligned chunks sized as a
-multiple of PMD_SIZE, and the PMD checks in execmem_cache_clean() become a
-VM_WARN_ON_ONCE() to ensure that the PMD mapping invariant does not
-change.
-
-Link: https://lore.kernel.org/20260903-execmem-rox-cache-pmd-v1-v1-3-11beb2a3d249@kernel.org
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Link: https://lore.kernel.org/20261005-fix-maple-tree-range64-rcu-v3-2-ebe7fb278e20@cslab.ece.ntua.gr
+Signed-off-by: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Assisted-by: copilot:claude-opus-5
-Cc: Benjamin Tissoires <bentiss@kernel.org>
-Cc: Jiri Kosina <jikos@kernel.org>
-Cc: Luis Chamberalin <mcgrof@kernel.org>
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-[ 7.3: 4c4b2ed5b783 is not in 7.3.y, so cache chunks keep the
-  execmem_set_direct_map_valid() handling: execmem_vmalloc_rox() does not
-  call set_vm_flush_reset_perms(), and the populate error path restores
-  the direct map before vfree(). The uncached fallback is freed with plain
-  vfree(), so execmem_alloc_rox() passes VM_FLUSH_RESET_PERMS. ]
-Signed-off-by: Gyokhan Kochmarla <gyokhan@amazon.de>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Florian Schmaus <florian.schmaus@codasip.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/vmalloc.h |  1 +
- mm/execmem.c            | 77 +++++++++++++++++++++++++----------------
- mm/vmalloc.c            | 15 +++++++-
- 3 files changed, 62 insertions(+), 31 deletions(-)
+ lib/test_maple_tree.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
-index aed121d729b01..6e555e31e6225 100644
---- a/include/linux/vmalloc.h
-+++ b/include/linux/vmalloc.h
-@@ -38,6 +38,7 @@ struct iov_iter;		/* in uio.h */
- #define VM_DEFER_KMEMLEAK	0
- #endif
- #define VM_SPARSE		0x00001000	/* sparse vm_area. not all pages are present. */
-+#define VM_REQUIRE_HUGE_VMAP	0x00002000	/* huge page mapping or nothing */
- 
- /* bits [20..32] reserved for arch specific ioremap internals */
- 
-diff --git a/mm/execmem.c b/mm/execmem.c
-index 3857955e701b6..02c061375000b 100644
---- a/mm/execmem.c
-+++ b/mm/execmem.c
-@@ -51,7 +51,8 @@ static void *execmem_vmalloc(struct execmem_range *range, size_t size,
- 	}
- 
- 	if (!p) {
--		pr_warn_ratelimited("unable to allocate memory\n");
-+		if (!(vm_flags & VM_REQUIRE_HUGE_VMAP))
-+			pr_warn_ratelimited("unable to allocate memory\n");
- 		return NULL;
- 	}
- 
-@@ -168,10 +169,9 @@ static void execmem_cache_clean(struct work_struct *work)
- 		struct vm_struct *vm = find_vm_area(area);
- 		size_t size = mas_range_len(&mas);
- 
--		if (vm && get_vm_area_size(vm) == size &&
--		    IS_ALIGNED(size, PMD_SIZE) &&
--		    IS_ALIGNED(mas.index, PMD_SIZE)) {
--			struct vm_struct *vm = find_vm_area(area);
-+		if (vm && get_vm_area_size(vm) == size) {
-+			VM_WARN_ON_ONCE(!IS_ALIGNED(mas.index, PMD_SIZE) ||
-+					!IS_ALIGNED(size, PMD_SIZE));
- 
- 			/*
- 			 * Preallocate to ensure mas_store does not fail
-@@ -289,36 +289,41 @@ static void *__execmem_cache_alloc(struct execmem_range *range, size_t size)
- 	return execmem_cache_alloc_locked(range, size);
+diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
+index b9367c61e8b50..fb40e193a3cb7 100644
+--- a/lib/test_maple_tree.c
++++ b/lib/test_maple_tree.c
+@@ -3710,6 +3710,36 @@ static noinline void __init alloc_cyclic_testing(struct maple_tree *mt)
+ 	MT_BUG_ON(mt, ret != 1);
  }
  
--static void *execmem_cache_populate_alloc(struct execmem_range *range, size_t size)
-+static void *execmem_vmalloc_rox(struct execmem_range *range, size_t size,
-+				 unsigned long vm_flags)
- {
--	unsigned long vm_flags = VM_ALLOW_HUGE_VMAP;
--	struct mutex *mutex = &execmem_cache.mutex;
--	struct vm_struct *vm;
--	size_t alloc_size;
--	int err = -ENOMEM;
--	void *p;
--
--	alloc_size = round_up(size, PMD_SIZE);
--	p = execmem_vmalloc(range, alloc_size, PAGE_KERNEL, vm_flags);
--	if (!p) {
--		alloc_size = size;
--		p = execmem_vmalloc(range, alloc_size, PAGE_KERNEL, vm_flags);
--	}
-+	void *p = execmem_vmalloc(range, size, PAGE_KERNEL, vm_flags);
-+	int err;
- 
- 	if (!p)
- 		return NULL;
- 
--	vm = find_vm_area(p);
--	if (!vm)
--		goto err_free_mem;
--
- 	/* fill memory with instructions that will trap */
--	execmem_fill_trapping_insns(p, alloc_size);
-+	execmem_fill_trapping_insns(p, size);
- 
--	err = set_memory_rox((unsigned long)p, vm->nr_pages);
-+	err = set_memory_rox((unsigned long)p, size >> PAGE_SHIFT);
- 	if (err)
- 		goto err_free_mem;
- 
-+	return p;
-+
-+err_free_mem:
-+	vfree(p);
-+	return NULL;
-+}
-+
-+static void *execmem_cache_populate_alloc(struct execmem_range *range, size_t size)
++static noinline void __init check_range64_in_rcu(struct maple_tree *mt)
 +{
-+	unsigned long vm_flags = VM_REQUIRE_HUGE_VMAP;
-+	size_t alloc_size = round_up(size, PMD_SIZE);
-+	struct mutex *mutex = &execmem_cache.mutex;
-+	int err;
-+	void *p;
++	unsigned long i;
++	unsigned long nr_entries = 226; /* Build a full maple_range_64 root node */
 +
-+	p = execmem_vmalloc_rox(range, alloc_size, vm_flags);
-+	if (!p)
-+		return NULL;
++	MT_BUG_ON(mt, !mtree_empty(mt));
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
 +
- 	/*
- 	 * New memory blocks must be allocated and added to the cache
- 	 * as an atomic operation, otherwise they may be consumed
-@@ -337,12 +342,16 @@ static void *execmem_cache_populate_alloc(struct execmem_range *range, size_t si
- 
- err_reset_direct_map:
- 	mutex_unlock(mutex);
--	execmem_set_direct_map_valid(vm, true);
--err_free_mem:
-+	execmem_set_direct_map_valid(find_vm_area(p), true);
- 	vfree(p);
- 	return NULL;
- }
- 
-+static void *execmem_alloc_rox(struct execmem_range *range, size_t size)
-+{
-+	return execmem_vmalloc_rox(range, size, VM_FLUSH_RESET_PERMS);
-+}
-+
- static void *execmem_cache_alloc(struct execmem_range *range, size_t size)
- {
- 	void *p;
-@@ -470,6 +479,11 @@ static void *execmem_cache_alloc(struct execmem_range *range, size_t size)
- 	return NULL;
- }
- 
-+static void *execmem_alloc_rox(struct execmem_range *range, size_t size)
-+{
-+	return NULL;
-+}
-+
- static bool execmem_cache_free(void *ptr)
- {
- 	return false;
-@@ -479,17 +493,20 @@ static bool execmem_cache_free(void *ptr)
- void *execmem_alloc(enum execmem_type type, size_t size)
- {
- 	struct execmem_range *range = &execmem_info->ranges[type];
--	bool use_cache = range->flags & EXECMEM_ROX_CACHE;
-+	bool use_rox_cache = range->flags & EXECMEM_ROX_CACHE;
- 	unsigned long vm_flags = VM_FLUSH_RESET_PERMS;
- 	pgprot_t pgprot = range->pgprot;
- 	void *p = NULL;
- 
- 	size = PAGE_ALIGN(size);
- 
--	if (use_cache)
-+	if (use_rox_cache) {
- 		p = execmem_cache_alloc(range, size);
--	else
-+		if (!p)
-+			p = execmem_alloc_rox(range, size);
-+	} else {
- 		p = execmem_vmalloc(range, size, pgprot, vm_flags);
++	for (i = 0; i < nr_entries; i++) {
++		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
++						      xa_mk_value(i)));
 +	}
- 
- 	return kasan_reset_tag(p);
- }
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index aa79958d30f7c..cdabeb57440f7 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -4019,6 +4019,12 @@ static gfp_t vmalloc_fix_flags(gfp_t flags)
-  * %__GFP_SKIP_KASAN can be used to skip unpoisoning of mapped pages
-  * (when prot=%PAGE_KERNEL).
-  *
-+ * %VM_ALLOW_HUGE_VMAP allocates huge pages when possible and falls back to
-+ * base pages if huge page allocation fails.
-+ *
-+ * %VM_REQUIRE_HUGE_VMAP implies %VM_ALLOW_HUGE_VMAP and fails instead of
-+ * silently falling back to base pages.
-+ *
-  * Can not be called from interrupt nor NMI contexts.
-  * Return: the address of the area or %NULL on failure
-  */
-@@ -4044,6 +4050,10 @@ void *__vmalloc_node_range_noprof(unsigned long size, unsigned long align,
- 		return NULL;
- 	}
- 
-+	/* VM_REQUIRE_HUGE_VMAP implies VM_ALLOW_HUGE_VMAP */
-+	if (vm_flags & VM_REQUIRE_HUGE_VMAP)
-+		vm_flags |= VM_ALLOW_HUGE_VMAP;
 +
- 	if (vmap_allow_huge && (vm_flags & VM_ALLOW_HUGE_VMAP)) {
- 		/*
- 		 * Try huge pages. Only try for PAGE_KERNEL allocations,
-@@ -4060,6 +4070,9 @@ void *__vmalloc_node_range_noprof(unsigned long size, unsigned long align,
- 		align = max(original_align, 1UL << shift);
- 	}
- 
-+	if ((vm_flags & VM_REQUIRE_HUGE_VMAP) && shift == PAGE_SHIFT)
-+		return NULL;
++	mtree_destroy(mt);
++	rcu_barrier();
 +
- again:
- 	area = __get_vm_area_node(size, align, shift, VM_ALLOC |
- 				  VM_UNINITIALIZED | vm_flags, start, end, node,
-@@ -4134,7 +4147,7 @@ void *__vmalloc_node_range_noprof(unsigned long size, unsigned long align,
- 	return area->addr;
++	nr_entries = 3166; /* Height 3. Root has 15 children + metadata */
++
++	MT_BUG_ON(mt, !mtree_empty(mt));
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++
++	for (i = 0; i < nr_entries; i++) {
++		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
++						      xa_mk_value(i)));
++	}
++
++	mtree_destroy(mt);
++	rcu_barrier();
++}
++
+ static DEFINE_MTREE(tree);
+ static int __init maple_tree_seed(void)
+ {
+@@ -3999,6 +4029,8 @@ static int __init maple_tree_seed(void)
+ 	alloc_cyclic_testing(&tree);
+ 	mtree_destroy(&tree);
  
- fail:
--	if (shift > PAGE_SHIFT) {
-+	if (shift > PAGE_SHIFT && !(vm_flags & VM_REQUIRE_HUGE_VMAP)) {
- 		shift = PAGE_SHIFT;
- 		align = original_align;
- 		goto again;
++	check_range64_in_rcu(&tree);
++
+ 
+ #if defined(BENCH)
+ skip:
 -- 
 2.53.0
 
