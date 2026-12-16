@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441001;
-	b=QJBBRlwB69CA1n8KYLRWUSs6+Mual/bcid5VjOpJs/oG4QnTARFbaV9+wBKzWZLjSY4E
-	 TPhj9K4RVIaVZRZShmxi6pyiAGfwk28hh4avilur3u8RpNEmUchH4j+fIl5gmlRbRC170
-	 J8pcCzHMpWIcscWZol8sD8CZ14AsX5j4u6CsQdxNGwPn+WeQJzmE3QpyKoTQCPIWmS6mg
-	 rrc99kZcAN7VfIRF2bVdXiDCS2rZvzSbOQkJQLRw+7LA0SWDI0E4FUJ5vsICkWP9l2ArZ
-	 6bXMqyZQpeEoCvr8LEMft0T0it3PfRd3Gigb0TBQ6OMyts4LTXlvNnji2omR9x4LWiQ==
+	t=1797441003;
+	b=5QcJqBsb2aXmIi7UNxxdH3ETqgU//PrRftKgG6duW9p4WCJJjJzWT/MpZk41J5vvXO5+
+	 nqGWdjMfThdnyY53nNmMfRhnEt95MeZF97VJA0T4QJ6qERiLQ0UGOdFZuOgqDgs4PUa2/
+	 TSkZnaMfeXicbI3tDDgDG/RA+9qsnLxFysxvDoL06Pew/cusglxFnkwltt0JQJT0atnxY
+	 /m63B9NNv2HQSErNzaAlQLMZFP+re2ydNn3ifvwrDeppgsRFjRuga2QL1S3DTyI4NdWMo
+	 cUYQOVqw3Bha7O7L7uibP/9cTOjMRIoViRypy+dmApnpQnxEmWqVTqxtILWcq8FR80g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZL8NJm0ftYOprLOL7ubiMM9JSBgwraZ16mE6VsmZ2SM=;
-	b=4gy7xJrnFLtvgNF7It+qqkH2Bzh2xXNRoiRsxX6Ao6X/6Hu/zeBeXSPyBZDI4pTmNP3U
-	 c9JEjtWAlaG/CF5CS5Ufw2KDSqtZxTcMn7aF9YaWLLev81KKW7xk5MlWUbolXwSbyZq3+
-	 E+7N5DAuU+o9X+5D/ZNLSpGdKCZsQFVBrnL4HgBHQjY3yhhpajlx0xuJcFNKFcb/UDH3O
-	 AuCxanB0j3PZYzKMAQZ+b/pE3ypG01q/JCD36Fdwu+ELeYsZ3rFE+q2pIwJ8cHqp63J7G
-	 ZPffofDy7Au1V9TAxbfmxTk/dNxI8o86QUs6wRQWxltR3smCf69e0UNZO9/ljSyi5Pw==
+	bh=+KnNafmkniRFeduueDbSlUNzvnTpJY3aT7GnvrZ0oXw=;
+	b=xSbd4SLbdaNcVPlwfLDg2bk4IEctDiK8StjZouPeN5bE1TMSEmDKD5IyKRraLMWjqmD3
+	 GX02mKmuEchWZe6tsfsebEIDMGiqx6npMTogTqbpfm8DdCPpdSSJiNQgO+1+Q0nuwXv/f
+	 ilI0M67GbEgUXCP4kqmt/Ns3h5xHGxokjQar+8mtYkpbK8/9ftJoePgmmWVesoEnZtJZ+
+	 GWiGXoIKFYVl7TFDMhb9BOGHJ+cGWfvGTgNvwmpK+J5NrFTARk4qbjQRKE3hhm9zpIcNR
+	 0y2O5Zq+gJWck8hAJa1QCu54qeoI33lJ49QRCCPZK9rURlvyTg8Vtt51piLaPmreGIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IV4eN+rL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rAAV7eck;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CD2606A321;
-	Wed, 16 Dec 2026 17:10:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83AB606A31D;
+	Wed, 16 Dec 2026 17:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IV4eN+rL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417A01F01565;
-	Wed, 16 Dec 2026 17:10:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rAAV7eck
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 379F61F00936;
+	Wed, 16 Dec 2026 17:10:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441000;
-	bh=ZL8NJm0ftYOprLOL7ubiMM9JSBgwraZ16mE6VsmZ2SM=;
+	s=korg; t=1797441003;
+	bh=+KnNafmkniRFeduueDbSlUNzvnTpJY3aT7GnvrZ0oXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IV4eN+rL3XaZUtsK+pAPK1BKwWMlw3+eWnYOZkfhm1+6UUTQuAOfdSTEFh/rpr49S
-	 Fyhhm8S2JgDq/zzF8gV9T3wLJ3zDW7ZsgpprLMDthfLw/8TJ91IWgh+obpsqVn+fGK
-	 5Fn05wVtuSJsCd9MKblBklvSMPaDV4pExipWlBlA=
+	b=rAAV7eckTRW+xIplJJ/Iw+4G7+CuMWOkOc0JhNx5r0ojXq9cnmYStWLYq2LISU9kK
+	 fPxxA63wmkUuALyKOhkRiI/IPrWgV0+NKOrCvfp+Q0X3pO/ZpILrAqvRpnMRzuqM9p
+	 T+DOIZnJOjGBETVy1Mm7YinpKO3cdebL4hO4tdrw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 220/747] bpf, sockmap: Check the target of an egress redirect before each send
-Date: Wed, 16 Dec 2026 15:44:50 +0100
-Message-ID: <20261216145311.760648246@linuxfoundation.org>
+Subject: [PATCH 6.12 262/747] nvmet: reject invalid write-protect feature values
+Date: Wed, 16 Dec 2026 15:45:32 +0100
+Message-ID: <20261216145312.945052318@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,94 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 4aeaad1c536ef640539aaafe728a8a4b096603f4 ]
+[ Upstream commit 21f0f264962358f3af6e08805b21d32abdd0e35f ]
 
-tcp_sendmsg_locked() expects a caller that has the socket open. It uses
-sk->sk_socket and the wait queue sk->sk_wq. For an egress redirect of an
-sk_msg prog the sender calls it on the target without a reference to the
-target's file. Both pointers are NULL before accept() and after close().
-close() can occur while the sender sleeps. Then the kernel crashes.
+The Set Features handler for namespace write protection currently
+accepts unsupported values. The default case in the write-protect
+switch leaves the status unchanged, causing the command to return
+success even though no valid setting was applied.
 
-Fail the redirect when the target has no struct socket, or when the sender
-has to wait for the connection. The error is EINVAL. After close() it is
-EPIPE, as today. sk_stream_wait_connect() calls remove_wait_queue() without
-a test of SOCK_DEAD. sk_stream_wait_memory() has this test, but it can
-still use sk_wq after the sleep. This patch does not change that. The
-target can change while the sender sleeps there. Thus do both checks before
-each call of tcp_sendmsg_locked(). Clear MSG_FASTOPEN, so that the sender
-does not call the connect code of the target, which uses both pointers.
+Return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR for unsupported
+values. This also prevents issuing a namespace-change notification
+for an invalid request.
 
-Today the sender can send before accept() and waits in SYN_SENT. send()
-with MSG_FASTOPEN sends the data. Today it fails with EISCONN. When the
-redirect of a cork fails, send() returns success and the kernel drops the
-data, as today.
-
-The Fixes tags are for the two checks and for MSG_FASTOPEN, in this order.
-
-Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
-Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
-Fixes: c5c37af6ecad ("tcp: Convert do_tcp_sendpages() to use MSG_SPLICE_PAGES")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-8-alexei.starovoitov@gmail.com
+Fixes: 3a1f7c79ae6d ("nvmet: make nvmet_find_namespace() req based")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ drivers/nvme/target/admin-cmd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 0ca9589533d84..cb27295ec1712 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -88,6 +88,24 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	return ret;
- }
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index 531a977838d96..f58b5df95d987 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -819,6 +819,7 @@ static u16 nvmet_set_feat_write_protect(struct nvmet_req *req)
+ 		status = 0;
+ 		break;
+ 	default:
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+ 		break;
+ 	}
  
-+/*
-+ * The target of a redirect belongs to somebody else. A child that nobody has
-+ * accepted yet, and an orphan, have no struct socket and no wait queue.
-+ * tcp_sendmsg_locked() needs both. See sendmsg_locked() in skbuff.c.
-+ * The sender holds no reference to the file of the target, which can be closed
-+ * whenever tcp_sendmsg_locked() sleeps. sk_stream_wait_connect() and
-+ * inet_wait_for_connect() go back to the wait queue when they wake up, so the
-+ * sender must not wait for a connect.
-+ */
-+static bool tcp_bpf_redir_allowed(const struct sock *sk)
-+{
-+	if (!sk->sk_socket)
-+		return false;
-+	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
-+		return tcp_passive_fastopen(sk);
-+	return true;
-+}
-+
- static int tcp_bpf_push(struct sock *sk, struct sk_msg *msg, u32 apply_bytes,
- 			int flags, bool uncharge)
- {
-@@ -110,6 +128,10 @@ static int tcp_bpf_push(struct sock *sk, struct sk_msg *msg, u32 apply_bytes,
- 
- 		tcp_rate_check_app_limited(sk);
- retry:
-+		/* Only a redirect sends data which is not charged to sk */
-+		if (!uncharge && unlikely(!tcp_bpf_redir_allowed(sk)))
-+			return sock_flag(sk, SOCK_DEAD) ? -EPIPE : -EINVAL;
-+
- 		msghdr.msg_flags = flags | MSG_SPLICE_PAGES;
- 		has_tx_ulp = tls_sw_has_ctx_tx(sk);
- 		if (has_tx_ulp)
-@@ -558,7 +580,7 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	int flags;
- 
- 	/* Don't let internal flags through */
--	flags = (msg->msg_flags & ~MSG_SENDPAGE_DECRYPTED);
-+	flags = (msg->msg_flags & ~(MSG_SENDPAGE_DECRYPTED | MSG_FASTOPEN));
- 	flags |= MSG_NO_SHARED_FRAGS;
- 
- 	psock = sk_psock_get(sk);
 -- 
 2.53.0
 
