@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443632;
-	b=ybxolkqk3WoYKed6LfxVJBj9QRfa8pDO+Y8tpQwqewOv8Npi0odyQ//0Zxr7J2pK8yJ8
-	 MFqoZBt+y+G6+nlBKN044LOtK6zzKHF4lmY51Z8UkLIALPe6gGWCMcI/PhB3iAdYStGfH
-	 a4WlAJvSg2539u2ACnaIOUv5TXhFw6eFdK4aKvyeUJuU5TfJskzt1RISBcwLCfVpef9Vf
-	 lgUqzOCFjfRyjYC+AHEEeR2ZDLmiFxXnytiAICpvkAsAmXjY375JnjaWfgzbUIanywUZ8
-	 dux7AfN6o89oVVrCjkyEZ+/JP2fq3r8wdeG3XDj5S23qeWvy3B3tybZll/Z7zx2iUTA==
+	t=1797443635;
+	b=MHB2HeWYIOWyaygKLcMWb+ky0UbOUpWB6gMHLrht1/bJhtf72pq6eWG4sfmoDqd+QzLk
+	 QMY492Y7q7HORvX6lEGoQv8JWY+eTuaw0ivwPKQHAHIpQ/PzNRjFfmbt9BoAB9SSNTuch
+	 Kum5GdVftpsq5TRqBv76DH+k7dSdhNUTOdoXqNdKlcD3M7FZ3HSEEorBxT+daB3Z5DnQj
+	 q6jxbvgUq6jaN6ZsDLH0Di8csFctY+FKJ95MwxARGdUpLg+o+DoyQNkTpm3dYQ2EWgAqp
+	 VEYYKoYo90IvnKN7n7FJoat++2QzCGDtAucPhnFgVgXd9LDySwLIvZUYI9GPs+HkL/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mgkCxxKaEs5qoijTG2EAM59o2TxqN3oF/CYaCcPV/sQ=;
-	b=IZxzYJ1htHrEApKtBxzwVim47KjlXb9nONHA/6CbOs3VMY0iA+7FQrdoX+rH9ODQ6xIR
-	 JZZZxmfzgGO7NNVfFAajc4+CLzFzLpqysYgV+WuyvDhZjjJoMZc1fFsde6futogoLSsQl
-	 ISY1gwZC/wj65eIxDlS7d1e4oJ8WQ77VbeZuMwSeJg0M/86+5YKFNBEqcpb0lL10ioDag
-	 mm3Xr5vUmZBv/5SjCWwUuFUqxh75JwERc4iIHGsq013DXJWgNDuzWW5rDVsug5duS+XEt
-	 SrCd28P39X9R/Q96X8jiAtzRllT3MKQ370RL2vZeVHoWyB/aZwXkdpeNH8hgtePVgiQ==
+	bh=iekohLsuLogPX7+K70CLOnQRfDw6pKaqcYqIuSo1McA=;
+	b=J114a0sObiQ1ZUEi6pjt90vlb5vPlGD7INv3YlXBTHjz6Unbd3EZUfYHk+e5Tb7LhZH4
+	 WS7E8i6Cb5dqilWqsBzMLP4kFpCAJC1zqVONm1ubtGmfkgYIIfNisDXxTtAbCJy2YAqvl
+	 isJRTaZrgWMgedQKH5xr/0JFVPJ0iBM/UYXU4V/WH/ZFBdbzktWJm4B3fCssB0Yq7Jcnf
+	 rLbNyHji7gb1pzELEnE16QMSYJpz3ZKwvqpjECK6DX6uZRZS5KxdwufeATf7GUPMmXPrz
+	 egOP5bv1THpGjklMU4Xr0MvpqYYlmu7/f+V+rnqwU58qdtemx6w6HsTJb5UKue6774A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GiZrd7B2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fii7/uhu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0A2606A31D;
-	Wed, 16 Dec 2026 17:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F3C606A31D;
+	Wed, 16 Dec 2026 17:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GiZrd7B2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB6F1F00936;
-	Wed, 16 Dec 2026 17:53:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fii7/uhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16E81F00936;
+	Wed, 16 Dec 2026 17:53:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443632;
-	bh=mgkCxxKaEs5qoijTG2EAM59o2TxqN3oF/CYaCcPV/sQ=;
+	s=korg; t=1797443635;
+	bh=iekohLsuLogPX7+K70CLOnQRfDw6pKaqcYqIuSo1McA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GiZrd7B2KHBzpMlTfP9fXcuK9K2kNiLyZ+GOCDfixm0rwP+JR7aMyaL8cN2Le+mE0
-	 bfFmP/QLQz1gDFWzZNsOpo/d4pThEG8aq1YFHz0oUf1xqb6As0Vqu2MUFeF3azST+t
-	 28VmkdKwGQ8tmPLdP24SYZG5RVTGfbLhbTGFcL8w=
+	b=fii7/uhuP5erqoxLnJKp0CONSC+PXt85EI9l4lpMwjJ925jIENbkpunkdi9tWyJcp
+	 N9giuQbAZtyaG6h6YA/P+drULnlTKlSYD2egdl8vjKKVyNRJEyyFyU/2DGeDgHukOi
+	 X5Lwjkw6Z5RuQMUOOeuYjIrTu8zPv1zgh1TdPZd4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 6.6 456/631] usb: musb: dsps: free the VBUS interrupt before the child teardown
-Date: Wed, 16 Dec 2026 15:50:32 +0100
-Message-ID: <20261216145306.178187766@linuxfoundation.org>
+	syzbot+f093afc4e90b1908abdc@syzkaller.appspotmail.com,
+	stable <stable@kernel.org>,
+	Anuj Bolewar <bolewara@gmail.com>
+Subject: [PATCH 6.6 457/631] usb: gadget: uvc: fix use-after-free in uvcg_extension_drop
+Date: Wed, 16 Dec 2026 15:50:33 +0100
+Message-ID: <20261216145306.206627431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,53 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Anuj Bolewar <bolewara@gmail.com>
 
-commit 689f6a638d2e0dd977ac1fe0986a9399ba242504 upstream.
+commit 640c2b7b2d5f215d76a670048ab1dc174400097f upstream.
 
-dsps_remove() unregisters the musb child, which deletes
-musb->dev_timer and frees the structure, while the glue's VBUS
-interrupt is devm-managed and only freed after dsps_remove() returns.
-dsps_vbus_threaded_irq() re-arms the timer via dsps_mod_timer(), so
-a VBUS event in between re-arms dev_timer past its deletion and
-otg_timer() runs on freed memory.
+uvcg_extension_drop() releases the configfs item reference with
+config_item_put() and then removes the extension unit from the list and
+frees its dynamic descriptor fields. When the put is the last reference,
+config_item_cleanup() runs uvcg_extension_release(), which kfree()s the
+struct uvcg_extension, so the subsequent list_del() and kfree() calls
+dereference freed memory.
 
-Free the VBUS interrupt first, which also waits for any in-flight
-handler, so nothing can re-arm the timer once the child teardown
-runs.
+The configfs mkdir error path calls drop_item() on an item whose only
+reference is the one held by the configfs hierarchy, so the put inside
+drop_item() frees the unit synchronously and list_del() reads freed
+memory (KASAN: slab-use-after-free Read in uvcg_extension_drop).
 
-Found by static analysis.
+Do all the list and field cleanup while the item is still alive, and
+release the reference as the last step.
 
-Fixes: 369469a92393 ("usb: musb: Add support for optional VBUS irq to dsps glue layer")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-3-lui2012qwq@gmail.com
+Reported-by: syzbot+f093afc4e90b1908abdc@syzkaller.appspotmail.com
+Cc: stable <stable@kernel.org>
+Closes: https://syzkaller.appspot.com/bug?extid=f093afc4e90b1908abdc
+Fixes: 0525210c9840 ("usb: gadget: uvc: Allow definition of XUs in configfs")
+Assisted-by: deepseek:v4-pro
+Signed-off-by: Anuj Bolewar <bolewara@gmail.com>
+Link: https://patch.msgid.link/20260804-uvc-extension-drop-uaf-v1-1-4a5db42150af@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/musb/musb_dsps.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/usb/gadget/function/uvc_configfs.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/musb/musb_dsps.c
-+++ b/drivers/usb/musb/musb_dsps.c
-@@ -917,6 +917,17 @@ static void dsps_remove(struct platform_
- {
- 	struct dsps_glue *glue = platform_get_drvdata(pdev);
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -1255,11 +1255,12 @@ static void uvcg_extension_drop(struct c
  
-+	/*
-+	 * The VBUS interrupt handler re-arms musb->dev_timer via
-+	 * dsps_mod_timer(); the IRQ is devm-managed and would only be
-+	 * freed after this function returns, while the child teardown
-+	 * below deletes the timer and frees the musb structure.  Free
-+	 * the interrupt first so no VBUS event can re-arm the timer
-+	 * past that point.
-+	 */
-+	if (glue->vbus_irq)
-+		devm_free_irq(glue->dev, glue->vbus_irq, glue);
+ 	mutex_lock(&opts->lock);
+ 
+-	config_item_put(item);
+ 	list_del(&xu->list);
+ 	kfree(xu->desc.baSourceID);
+ 	kfree(xu->desc.bmControls);
+ 
++	config_item_put(item);
 +
- 	platform_device_unregister(glue->musb);
+ 	mutex_unlock(&opts->lock);
+ }
  
- 	pm_runtime_disable(&pdev->dev);
 
 
