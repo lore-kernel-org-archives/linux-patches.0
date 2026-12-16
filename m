@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436632;
-	b=JCJgyVms13KeaGrJYuPOrxqxINtX5Ux9O64L1FqlzRfdNHHhAvScGHY1hsB2Oq+Iy//f
-	 b2z1NDM37Sj9zJCxpMPRD0uJeXEvcSWso9867dhWsUUq4LiQbvJXA5hOQpFaft+xFVmhH
-	 nfh2Bfbo+4RuWtnW7mW97+qg8P2KyWmt6HMhhJ/5zw0JMI05Q9geDuds4AOfLdyLI4mk/
-	 cnh/bIzif5VwhmHBgStdpXfapuBDdD64ncCMTzSJkc6OeYnW4T4U6aYehxDAFXXP7MdoU
-	 PsnGqSh2aVQHHPIcw1JMU1zVj0YdfV2DnGFZ/kb8WGBK66DcfAol2e56LfFnaYvzBAQ==
+	t=1797436635;
+	b=5iO2iXtSRvOQYaDaZ5f+8qH1LvTc2T83HjDCYKXmhhpEnKsjKIm2p5j4JwOiacXIzzss
+	 MgUTYfaNxS0G1Jk3IdwOU30mAWxqUE3kBjhlE64alI5ynvvcZhl3m16TNpOT+4+BRB8FY
+	 S9BxSwUvmZIj6e4yDSXD6+Xm1iwQXe64L7V2FmlPLkEFKuUZCSHtC+GNLdGPOT7jTfYir
+	 IqUaK1JpwUjdkEwj9OHhYIWIccgYGKppn8jiF1WxZUJW8Le3eGv/h3z/IOLV6unUGUVmm
+	 /6laLa0oP/DPsup6HRNIaRyBVyi3zqS22izOBxBXw7mub7mX19Ix6aK3NPzVrtokPlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IXoa3Wgg+wbWu+Sdl5WpWDicbo9hGG/Nx43qrKHT0Vk=;
-	b=cOGzva//+IR45YjUa0y4p66UkZNTp/KGVokw/8Kn1DbRZgkzfnTqM18gWiLLXeiVNX67
-	 oUjrnhlABDJpJGE8bzvM+FcUTQqyQLFflMoUX4i0j1DBU/ywZKFePl+UQGxoUooqzC/Sh
-	 8JefXXf9YREFpxp7+mt4GhsDBTwmBlBue7IiTc51QVLPgF9kVwPR/iQVRhVm4bXeWMgfT
-	 PMBRqhlSB6+Re37tJaU6L2GN6SBpDSbjC1CgyQMDgygkriZ4YwgPLEhSWSz2lPA72z2wj
-	 S30WSvWzJoCNhY39Cgu5ko+IMVNAMyLKKDbuEUKVJhWI+XYwqI0MlUXBVJxPXk/gKhw==
+	bh=nMUskyA3vtQsbB+spUxKsrWclXbiLATvxGMO0npvJGY=;
+	b=KIPuFYqmS1xITgUOuF17SCxaEsWStwGCmm2Ng3fEJab/i8a+Whno3S/fuKQmZLrWikdY
+	 4BtB4H25iVk4jwKrEl/qIFW6dMujf46/Y9ycfQOuzvU4cj1Z0azrh2kQKIfk9lMGagzQ8
+	 Ljf09rRoUfhGAFNdYgxcfr1FlJokHk11mrChyfmLErgBTIb51l1w/s2sJ9ivNoMXXOk0t
+	 2DIy4n2JrHc1Eh1bDEkeipFa6lDJUufCI9R9dr5ehDFB2Wdd0svevB0xtu6mmv/ADG+BH
+	 3RpvsQOTM3msJKuDA6+V+FNxuC7KPzU00TjChTLmMg19laUaTQq0uz4bosbVHOEbrSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuNMq6Ga;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hJlfxEit;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4C5606A320;
-	Wed, 16 Dec 2026 15:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E530606A31D;
+	Wed, 16 Dec 2026 15:57:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuNMq6Ga
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42651F01562;
-	Wed, 16 Dec 2026 15:57:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hJlfxEit
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637571F01562;
+	Wed, 16 Dec 2026 15:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436632;
-	bh=IXoa3Wgg+wbWu+Sdl5WpWDicbo9hGG/Nx43qrKHT0Vk=;
+	s=korg; t=1797436634;
+	bh=nMUskyA3vtQsbB+spUxKsrWclXbiLATvxGMO0npvJGY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zuNMq6GaUlXpnRLKJEXKF8BBKnPQB/dOQpj+8F+/1+sp9I+6rCQtp0so/jrry+Uu0
-	 PufeuBh246qKW9bPLpKzxXDKHEqUZONMwvmcSUxaEEGtarPyQdMRD+kn5zVOc0HfOz
-	 pP1BQXItts0l1MRl0doE3jbBrZJ6ZMZVK5FkIJBk=
+	b=hJlfxEitSLfXhbysfdWizOETfprESdpmF/OelLHKK5AVbIUnG9AtGXZIjSy9n7mJo
+	 os/3AbONY7A0z5SmyCTQy28NUpXRDqm9ReQLtvifLqfDVuR7aHHrfDVT/9uDh92AID
+	 H/eJr1PC0KfWg+ZztWpIMANsS3MLc3OeuEM2Y/NI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhiqi Zhang <zhiqizhangg@gmail.com>,
-	Tejun Heo <tj@kernel.org>,
+	Zhiguo Niu <zhiguo.niu@unisoc.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1106/1124] cgroup: Preserve sign for fractional input
-Date: Wed, 16 Dec 2026 15:54:07 +0100
-Message-ID: <20261216145410.562578495@linuxfoundation.org>
+Subject: [PATCH 7.3 1107/1124] erofs: print error code in erofs_err() of erofs_readdir
+Date: Wed, 16 Dec 2026 15:54:08 +0100
+Message-ID: <20261216145410.588511310@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,110 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+From: Zhiguo Niu <zhiguo.niu@unisoc.com>
 
-[ Upstream commit f7d2a428108d90a4e3fdd2c4d7e4660e780855ff ]
+[ Upstream commit bb6713757f26cb11a12723b7a8ae0ec6e7200eeb ]
 
-cgroup_parse_float() parses the whole part with sscanf() and accumulates
-and rounds the fractional digits separately. The sign is only carried by
-the whole part, so "-0.5" is composed as 0.5 and "-1.5" as -0.5. If the
-fraction rounds up to a whole unit, "-1.999" at two decimal places is
-composed as zero.
+Under system stress tests, the following log frequently shows up:
+erofs: (device dm-8): erofs_readdir: failed to readdir of logical
+block 0 of nid 124
 
-Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
-values. Losing the sign lets negative fractional input bypass those
-checks and be accepted as a nonnegative value.
+Without the err value, it is hard to tell whether the failure was
+caused by an interrupted read (e.g. -EINTR) or a real I/O problem.
+Print the error code so that we can get more clues to the problem.
 
-Read the leading sign once, after skipping whitespace, and parse the
-whole part with unsigned sscanf(). Compose the scaled unsigned magnitude
-with overflow checks, reject results above S64_MAX, and then apply the
-sign once at the end. This also rejects a large whole part that used to
-wrap during composition and be accepted as a small positive value.
+Also fix the similar codes in other erofs_err() call sites where a
+real error code is available but not printed:
+- erofs_read_superblock: "cannot read erofs superblock"
+- z_erofs_init_pcpu_workers: per-cpu workers allocation and CPU
+  hotplug init
+- z_erofs_readahead: "readahead error at folio ... @ nid ..."
 
-Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
-rounding across a whole unit, rounding to zero, long negative fractions,
-whitespace after the sign, and whole-part overflow.
-
-Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
-Cc: stable@vger.kernel.org # v5.3+
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+Stable-dep-of: c9f1f6a547f6 ("erofs: validate fsoffset alignment and fix metadata reads")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/cgroup/cgroup.c                    |   25 ++++++++++++++++++++++---
- tools/testing/selftests/cgroup/test_cpu.c |    9 +++++++++
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ fs/erofs/dir.c   |    5 +++--
+ fs/erofs/super.c |    2 +-
+ fs/erofs/zdata.c |    8 ++++----
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -36,6 +36,7 @@
- #include <linux/magic.h>
- #include <linux/mutex.h>
- #include <linux/mount.h>
-+#include <linux/overflow.h>
- #include <linux/pagemap.h>
- #include <linux/proc_fs.h>
- #include <linux/rcupdate.h>
-@@ -7545,12 +7546,19 @@ static u64 power_of_ten(int power)
-  */
- int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
- {
--	s64 whole, frac = 0;
-+	u64 whole, frac = 0, scale, abs_v;
- 	int wlen = 0;
- 	unsigned int i;
- 	const char *p;
-+	bool negative = false;
+--- a/fs/erofs/dir.c
++++ b/fs/erofs/dir.c
+@@ -83,8 +83,9 @@ static int erofs_readdir(struct file *f,
  
--	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
-+	input = skip_spaces(input);
-+	if (*input == '-') {
-+		negative = true;
-+		input++;
-+	}
-+
-+	if (sscanf(input, "%llu%n", &whole, &wlen) != 1)
- 		return -EINVAL;
+ 		de = erofs_bread(&buf, dbstart, true);
+ 		if (IS_ERR(de)) {
+-			erofs_err(sb, "failed to readdir of logical block %llu of nid %llu",
+-				  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid);
++			if (de != ERR_PTR(-EINTR))
++				erofs_err(sb, "failed to readdir of logical block %llu of nid %llu: %pe",
++					  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid, de);
+ 			err = PTR_ERR(de);
+ 			break;
+ 		}
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -273,7 +273,7 @@ static int erofs_read_superblock(struct
  
- 	p = input + wlen;
-@@ -7569,7 +7577,18 @@ int cgroup_parse_float(const char *input
- 			frac++;
+ 	data = erofs_read_metabuf(&buf, sb, 0, false);
+ 	if (IS_ERR(data)) {
+-		erofs_err(sb, "cannot read erofs superblock");
++		erofs_err(sb, "cannot read erofs superblock: %pe", data);
+ 		return PTR_ERR(data);
  	}
  
--	*v = whole * power_of_ten(dec_shift) + frac;
-+	scale = power_of_ten(dec_shift);
-+	if (check_mul_overflow(whole, scale, &abs_v) ||
-+	    check_add_overflow(abs_v, frac, &abs_v))
-+		return -ERANGE;
-+
-+	if (abs_v > S64_MAX)
-+		return -ERANGE;
-+
-+	if (negative)
-+		*v = -(s64)abs_v;
-+	else
-+		*v = abs_v;
- 	return 0;
- }
+--- a/fs/erofs/zdata.c
++++ b/fs/erofs/zdata.c
+@@ -416,13 +416,13 @@ static int z_erofs_init_pcpu_workers(str
  
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -819,6 +819,15 @@ static int test_cpucg_uclamp_parse(const
- 		{ "50", "50.00\n" },
- 		{ "0.125", "0.13\n" },
- 		{ "0.999", "1.00\n" },
-+		{ "-0.5", NULL },
-+		{ "-0.005", NULL },
-+		{ "-0.999", NULL },
-+		{ "-1.999", NULL },
-+		{ "-0.004", "0.00\n" },
-+		{ "- 0.5", NULL },
-+		{ "- 0.004", "0.00\n" },
-+		{ "-0.5000000000000000000000000000000000", NULL },
-+		{ "-18446744073709551615", NULL },
- 		{ "100.01", NULL },
- 		{ "abc", NULL },
- 		{ "0.5000000000000", "0.50\n" },
+ 	err = erofs_init_percpu_workers();
+ 	if (err) {
+-		erofs_err(sb, "per-cpu workers: failed to allocate.");
++		erofs_err(sb, "per-cpu workers: failed to allocate: %d", err);
+ 		goto err_init_percpu_workers;
+ 	}
+ 
+ 	err = erofs_cpu_hotplug_init();
+ 	if (err < 0) {
+-		erofs_err(sb, "per-cpu workers: failed CPU hotplug init.");
++		erofs_err(sb, "per-cpu workers: failed CPU hotplug init: %d", err);
+ 		goto err_cpuhp_init;
+ 	}
+ 	erofs_info(sb, "initialized per-cpu workers successfully.");
+@@ -1903,8 +1903,8 @@ static void z_erofs_readahead(struct rea
+ 
+ 		err = z_erofs_scan_folio(&f, folio, true);
+ 		if (err && err != -EINTR)
+-			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu",
+-				  folio->index, EROFS_I(realinode)->nid);
++			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu: %d",
++				  folio->index, EROFS_I(realinode)->nid, err);
+ 	}
+ 	z_erofs_pcluster_readmore(&f, rac, false);
+ 	z_erofs_pcluster_end(&f);
 
 
