@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436685;
-	b=lEEijT48nBxNO/dNs/UOxj1rgnrxWso+3JmQlBDjmv0DigpNPiBIYL7+K26bpm9k9nuI
-	 +SNrsWJVfzpP1fO4V9E0koZRpBZCQWnlHD69kSCqQ4/ZaOY8NQB4ijXpwkWWoxoPM4qgY
-	 GwGOlWk7eLzHw73Z8QdZAVmFUM+kMifVkwZSJ6Jq8DYPF/nXYACC5jzBU0IjaWhfFRq7w
-	 k2CVcOVX1+SGWTk8/1qTL8X4C0s757aRyRGueAyFjpK/DjLc4We+gcJnAf6/3iT1X17gI
-	 xcmH8OfZjACijBpr0vkoh7Cm9M7BL9/bdQwI7vSWT+HWpetQPm8B0icmM3Ik4fd/P4A==
+	t=1797436688;
+	b=x6lvl3C1qGryqKt+XiwaAB+KDZ1WUqWMezCQNhqKrWVy8j+Ct+m5AxGJDfqQooXW0/r+
+	 BzFQ7HO4iQHup5NI34gcqqWqcsslJ1X7IbqvE94ft6+gpYPzroY9oB56yEmpKOvVnRJwy
+	 J/603qOzN2vOXUM7xpHjI8NUc4xMfW0Vs825J5HMsTOYVTxZl97Poi2fEgcCm/J0OxIAG
+	 a1cl64If9b81z7F0Wnbw9oHkH4JpgRlawFFalrlMFdvTaMSEJ1BEoZWkpuWPREH+Yri/O
+	 Pu5T+1/lGAu5e9v+uv0eFJIwbN7TMDG1Bb0bp9WyCq+2EUoJP+OrBqZv08g8xOUEUZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436688;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gSP15bD/kOxBPvY1R6z5ckEJF6k9mYEmcWdjvHpkyTM=;
-	b=2aEnSWpTon6RZGfxAecrhnSVYY8fH5LHZr7P00ptshW2TsrndMCMNGyTLf6+2N9+XbFO
-	 XHo4B/lQEtgyGPzzUM+gJvuHiSktUoa70+uLQfSwWq3D7SHGxF0QMqOoTqrrQTG1NkeBJ
-	 l47nHS+lMJsseOCW5kzbVDYnlpLvI4upHG0q59Kd5zeuwbNVtVNHSohCzjz9+f6bt+Aj2
-	 lws33K36RsHQWt/g7c+ddF0xQGQOiarzvb325ZZZx7PKfT6oRfruSTYf37j91JyCfHuZQ
-	 jhqHrzdzqWv74PlhiNe+vy5QEV0QSRqWswjjJy5OPqGJr+ENQ+xfARU38h4Ly7FQ7Cw==
+	bh=XGkOIj29M8IdvGu7U1WKjCZ9PcIEN3GDHLa7nqHb/fg=;
+	b=Ac13+RGvgU5r6p/PjA0Z8H84yzigwzEzpQrh1+eqyOC7yIjop3+U48VPAbl2KMn63dXc
+	 s4u68QhuDs3H/2BzhRAOBbM7W7EFivg5gJnYwFF5eTDKaD2gUX9OWYn8x1FcSatLSgaKw
+	 YPjcPpa0tqEQXRRl1/2inM2iTxHD5FqmWC0LFhLo29CX1bE+J54eTCVLql0R6flm1qBps
+	 xUY7vNm4jIeDt2aLP7ly8fYoODwnW4Q9J2GkTRtXsLpqfC1gfqwYD02gwF7GzjZ/yvyrO
+	 EBne/hW5JhadSR6KTD7gR8K2d2V8M5ElYFSqyTyzHOKZTM/bPDF7LAcXgwdAORYy6WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fSv9dysF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Cuserg/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FA8606A31D;
-	Wed, 16 Dec 2026 15:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CEED606A31D;
+	Wed, 16 Dec 2026 15:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fSv9dysF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB67D1F00936;
-	Wed, 16 Dec 2026 15:58:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cuserg/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C1CB1F00936;
+	Wed, 16 Dec 2026 15:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436685;
-	bh=gSP15bD/kOxBPvY1R6z5ckEJF6k9mYEmcWdjvHpkyTM=;
+	s=korg; t=1797436688;
+	bh=XGkOIj29M8IdvGu7U1WKjCZ9PcIEN3GDHLa7nqHb/fg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fSv9dysFmJz+urutZVUob5Iync2YzJct0yfAGz8nThXyeuMaHD8aookmIi/NPSeE4
-	 Q+7CDnq9oNDjR98a3Z2m7x+Hdhi1NiqIexDDcGG/3/amMH4KZdSRMHVdNMfjS7vNp5
-	 oZNMLk/hnOwD74zz1lDuEgRrI8Yc5zWHsw1SgE3Y=
+	b=Cuserg/z7nWlD1rCmPFCYI5NQ1y4lkb/MC3FzVFqF6C/4xGUGyPo4ZnuSYcIvn0Uy
+	 arnZoCNTn2XuNofHBCtsKgQSyOtFJZXXQzBnc79UdWvhUEHufTiFlx7rz6kwQwmGFL
+	 b/PgT5zPg3LHkXTPqsMmMKdJ79XQR7Jdc3hUZjkM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Yao Sang <sangyao@kylinos.cn>,
-	Keith Busch <kbusch@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 011/986] nvme: fix command effects log lifetime for multipath heads
-Date: Wed, 16 Dec 2026 15:37:50 +0100
-Message-ID: <20261216145329.652581769@linuxfoundation.org>
+Subject: [PATCH 6.18 012/986] bpf: Fix overflow of jump offset in constant blinding
+Date: Wed, 16 Dec 2026 15:37:51 +0100
+Message-ID: <20261216145329.680842849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,181 +69,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yao Sang <sangyao@kylinos.cn>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
+commit ad139384ecddb6f3e7e3c3c12765aafae0e39670 upstream.
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+bpf_jit_blind_insn() rewrites 'if rX op imm goto off' into:
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
+  AX = imm ^ rnd
+  AX ^= rnd
+  if rX op AX goto off
 
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
+and subtracts 2 from off when the jump is backward. off is s16, so
+-32767 and -32768 wrap and the jump goes 32767 insns forward, past the
+end of the prog. The jump is inside the patch, hence bpf_adj_branches()
+doesn't check it. The kernel crashes when such prog runs with
+bpf_jit_harden=2.
 
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: adapted the __guarded_by annotation context in nvme.h to fit this tree; the core.c changes are identical to upstream ]
+Return -ERANGE in such case. bpf_jit_blind_constants() fails the same
+way when blinding of other insns moves a jump out of range.
+
+Fixes: 4f3446bb809f ("bpf: add generic constant blinding for use in jits")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://lore.kernel.org/bpf/20260924182353.277516-1-alexei.starovoitov@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+[ adapted to 6.18.y: propagate blinding errors without verifier env ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c | 41 +++++++++++++++++++---------------------
- drivers/nvme/host/nvme.h |  3 ++-
- 2 files changed, 21 insertions(+), 23 deletions(-)
+ kernel/bpf/core.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f38d31400374c..6991b92b082c0 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -3137,9 +3137,16 @@ static void nvme_release_subsystem(struct device *dev)
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 6489b09e40710..415fe448395eb 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -1342,7 +1342,7 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
  {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
+ 	struct bpf_insn *to = to_buff;
+ 	u32 imm_rnd = get_random_u32();
+-	s16 off;
++	int off;
  
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
-+	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
+ 	BUILD_BUG_ON(BPF_REG_AX  + 1 != MAX_BPF_JIT_REG);
+ 	BUILD_BUG_ON(MAX_BPF_REG + 1 != MAX_BPF_JIT_REG);
+@@ -1418,6 +1418,8 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
+ 		off = from->off;
+ 		if (off < 0)
+ 			off -= 2;
++		if (off < S16_MIN)
++			return -ERANGE;
+ 		*to++ = BPF_ALU64_IMM(BPF_MOV, BPF_REG_AX, imm_rnd ^ from->imm);
+ 		*to++ = BPF_ALU64_IMM(BPF_XOR, BPF_REG_AX, imm_rnd);
+ 		*to++ = BPF_JMP_REG(from->code, from->dst_reg, BPF_REG_AX, off);
+@@ -1438,6 +1440,8 @@ static int bpf_jit_blind_insn(const struct bpf_insn *from,
+ 		off = from->off;
+ 		if (off < 0)
+ 			off -= 2;
++		if (off < S16_MIN)
++			return -ERANGE;
+ 		*to++ = BPF_ALU32_IMM(BPF_MOV, BPF_REG_AX, imm_rnd ^ from->imm);
+ 		*to++ = BPF_ALU32_IMM(BPF_XOR, BPF_REG_AX, imm_rnd);
+ 		*to++ = BPF_JMP32_REG(from->code, from->dst_reg, BPF_REG_AX,
+@@ -1577,7 +1581,10 @@ struct bpf_prog *bpf_jit_blind_constants(struct bpf_prog *prog)
+ 		if (!rewritten)
+ 			continue;
  
-@@ -3250,6 +3257,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3357,7 +3365,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -3374,7 +3382,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -3449,7 +3457,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
- 	if (!effects)
- 		return -ENOMEM;
- 
--	old = xa_store(&ctrl->cels, csi, effects, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, effects, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(effects);
- 		return xa_err(old);
-@@ -3495,23 +3503,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- {
- 	int ret = 0;
- 
-+	mutex_lock(&ctrl->subsys->lock);
-+	ctrl->effects = xa_load(&ctrl->subsys->cels, NVME_CSI_NVM);
- 	if (ctrl->effects)
--		return 0;
-+		goto out_unlock;
- 
- 	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
- 		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	if (!ctrl->effects) {
- 		ret = nvme_init_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	nvme_init_known_nvm_effects(ctrl);
--	return 0;
-+out_unlock:
-+	mutex_unlock(&ctrl->subsys->lock);
-+	return ret;
- }
- 
- static int nvme_check_ctrl_fabric_info(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
-@@ -5096,19 +5108,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -5121,7 +5120,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	cleanup_srcu_struct(&ctrl->srcu);
- 	nvme_auth_stop(ctrl);
-@@ -5167,7 +5165,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index c140ada20e354..3899bfeac9e99 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -420,7 +420,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -505,6 +504,8 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	/* Command effects logs, indexed by CSI and protected by lock. */
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
+-		tmp = bpf_patch_insn_single(clone, i, insn_buff, rewritten);
++		if (rewritten < 0)
++			tmp = ERR_PTR(rewritten);
++		else
++			tmp = bpf_patch_insn_single(clone, i, insn_buff, rewritten);
+ 		if (IS_ERR(tmp)) {
+ 			/* Patching may have repointed aux->prog during
+ 			 * realloc from the original one, so we need to
 -- 
 2.53.0
 
