@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435451;
-	b=SFQcaaUJRyikudq3OnWBvvi2ZZSz2qmSShYTzjzFvVeFf3WaukFmXW3a4OXwlHTuFmK4
-	 UUJQZDLKJfUs+tGz0FOC7bt953ZvQvZXf7iSa/Sj7aTGa7FutgYtFMkKFomipBqAYv65T
-	 zrSq0ESuX0VtTGWqYBfqu6LUVOJyFFBnorv49AtrJWhuHWTFchWSeJIy8jccu0M7JmA/c
-	 oSYTwS3KDjO9jO9QUhwMoW+IyaqMwLdVu/zV31JQBI5+ihcVBJhplJzJE/OS+7z4sHtXZ
-	 QvDCxb3nFE1M9QgzKJkW+xSK/DvzZWJ99rorK6qoD0m4Rq9CmISXyIl7UZXoXeDLW2Q==
+	t=1797435455;
+	b=zNubGrEFuFq9Pe7OvAftpYqDOMlmQp6sL3WrJX0H60jC8yZuXdC1+/jjixDVixXysxlX
+	 kp97O1n5EL3YMkVV3nlicoFjYOrMT79IsDUAambLsnEdBV2iPsoWBpDCj6uHNBWPnviSb
+	 UgbUgFde1JQx/tqKg0HGpYKENPzIiKzLHuMJbweR2oOawOE+nlqpqILnAO2s7Pv7hA6jm
+	 G31V9XKmoDAbqR8UoFnM5IV5B7Ylhbcz9V6oJvQJiyo2oeH0aYlLc4+OTAGm534IB4C4u
+	 PotcNxjElwX6L1xYqxxEVQdVVJkdaHzCA79oluZYcNKgjaJxEvrwDMf+seURTt1HDtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9G9ekx/pNZ321Bjr30AT/mUmgPt0I7XhkGds6x0eQrE=;
-	b=UECI57v1h0Fg4BvkQNPmz01ONz/av0ifOrKBAjkX4uQMZhfBGDSAQxcZvyvYaLlGaI6w
-	 /NwGo1ZoXkZvrXAmZ1qvKKNS+nV+c9gnz7pGv/YyQjUs6yyXrgtBaLombN+m9o4tKz6dq
-	 opdQexbdG7/4/IcfB+oSgVORmsTZf2oVJzX3Kadsuz565JGC7KY2xcM0v412sDxLKxVyL
-	 mye5XCHQcJVkuAEimtea1nv6U7tlFg5PI+kUfI2fXlp7UwMehPJFi8UzzXEJTEAAfog4o
-	 n/2WFbyVUgMw1XUsdGqEsSIvrIzj3IYzRrlpgweprqrxlV2stu7p4FPUkkaWpOVAmcA==
+	bh=dfUKhMIUBCDadE/3A1EwzTQGMCeCVmtyECoCjaWONJs=;
+	b=fKl3XuuWqqGVZVX4g+r6wLPcIhbo3ZHT5gFYibmyPJcMaLRecjkz8NYxCYRddEgHkSwU
+	 39zlFLxWa2xdNlGWVHPxKeTWYZFiydFGLcmuu6f154r5udQ7hRNs6JdnpDokv3heUAVjc
+	 FdqVaXBbCyhsFTHHGw9C8bujnlwx2ksFQz8tKAZpFp5WQiyfB3UYTlAdgvR8cx212/4qN
+	 OrwpfAVFgk/N+a7//TlS3DozQB7VphEUp62XG6vTHs6qGNEkVVdKIsKWkTxHMwq8Q5oUS
+	 35pvpd4eP9Xn4O2iPCuT1TCAij8wLH7pCEoQ2YiS0gecZ/CfJka1NsQv8ZsTOGH5NMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+nAa1FA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKWnlHdw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41FD606A320;
-	Wed, 16 Dec 2026 15:37:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D49606A32E;
+	Wed, 16 Dec 2026 15:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+nAa1FA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227CE1F00936;
-	Wed, 16 Dec 2026 15:37:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKWnlHdw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BDFB1F01565;
+	Wed, 16 Dec 2026 15:37:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435451;
-	bh=9G9ekx/pNZ321Bjr30AT/mUmgPt0I7XhkGds6x0eQrE=;
+	s=korg; t=1797435454;
+	bh=dfUKhMIUBCDadE/3A1EwzTQGMCeCVmtyECoCjaWONJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A+nAa1FAU8Iqh94hFvc2eDTk8NHSN7M+1rJxI450K0diw4A3cUMmoM82c9Mtbi583
-	 EZuIQYp7O70xhjLlkp5E1G7FsxjoB38PT/F5keKKCqqpRE3/B1SBnBWOAKEHgXgaQr
-	 4v5sLigo2BN8dHW5RTW2AyuubbpgtCtReSa14hd8=
+	b=qKWnlHdwicdkY8snFUGbEXPdynZZo/KGGPT+VXZvQQgg3owWxehw9wdD3N/TiyQiz
+	 RWS222zlZE4qRAPDIZN7eGNFAcUXwzJWx6RHZp/5337c9t6CAcWJ5Rz/3UjLMYawmY
+	 ldo/yZ1YpRZRdUmqWarHMoFwE1YCVkIv4fu1kxTM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Danny Zimmer <dzimmer50@googlemail.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 7.3 0706/1124] USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
-Date: Wed, 16 Dec 2026 15:47:27 +0100
-Message-ID: <20261216145400.449686611@linuxfoundation.org>
+	stable@kernel.org,
+	Bram van den Heuvel <bram@vandenheuvel.online>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 7.3 0707/1124] USB: quirks: add NO_LPM for Kingston DataTraveler Duo
+Date: Wed, 16 Dec 2026 15:47:28 +0100
+Message-ID: <20261216145400.475599749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,28 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Danny Zimmer <dzimmer50@googlemail.com>
+From: Bram van den Heuvel <bram@vandenheuvel.online>
 
-commit 1b37aebf5f22ee350fc9ae94c8e3f0394dc0972f upstream.
+commit 273ff735fa91261ad3229552dfb3b9578234ca64 upstream.
 
-The Mobapad C2 Lite gamepad in its "Xbox 360 Controller for Windows" mode
-(USB ID 2345:e06e) fails to enumerate on Linux and enters an endless
-connect/reset loop. A USB trace shows the device returns its device
-descriptor, but then stalls the Device_Qualifier request and stops
-answering any further control transfers, so the host resets it and the
-cycle repeats indefinitely.
+The Kingston DataTraveler Duo (0951:173c) repeatedly disconnects and
+reconnects when attached to a SuperSpeed root-hub port with USB 3 Link
+Power Management enabled. The kernel logs only a plain "USB disconnect",
+with no I/O errors or resets, and the drive re-enumerates about 0.25 s
+later. On a Framework 13 (Tiger Lake TCSS xHCI, 8086:9a13) running
+7.2.11, one drive re-enumerated 72 times in about 5.5 minutes. The same
+drive also disconnects repeatedly on a Dell XPS from around 2016 with
+older kernels, so the problem is not tied to one host controller.
+Several drives of this model show the same behaviour.
 
-The device works on Windows, which does not issue a Device_Qualifier
-request. Setting USB_QUIRK_DEVICE_QUALIFIER so the host skips that request
-lets the device enumerate normally; the configuration descriptor is then
-read at its usual size without problems and the controller binds as an
-xpad gamepad.
+The disconnects happen about 0.45 s after the host sends a command to
+an idle drive, such as the first INQUIRY after enumeration or the
+periodic media-change poll. Sustained reads are unaffected. This points
+to the drive failing to exit U1/U2.
 
-Tested on two hosts (x86_64/xhci and Raspberry Pi 3B/dwc_otg).
+Disabling LPM with usbcore.quirks=0951:173c:k stops the disconnects
+completely, including during a 497 MB read and accesses after idle
+periods.
 
-Signed-off-by: Danny Zimmer <dzimmer50@googlemail.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261022061214.3497578-1-dzimmer50@googlemail.com
+Another owner of this drive reported the same problem in 2021
+(linked below).
+
+The Kingston DataTraveler 3.0 (0951:1666) had the same symptom and
+already has this quirk, added in commit afaa2e745a24 ("USB: Add NO_LPM
+quirk for Kingston flash drive") after bugzilla #208257.
+
+Link: https://community.frame.work/t/device-incompatibility-kingston-datatraveler-duo/11477
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222222
+Cc: stable@kernel.org
+Signed-off-by: Bram van den Heuvel <bram@vandenheuvel.online>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261101172944.59384-1-bram@vandenheuvel.online
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
@@ -97,15 +112,15 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -587,6 +587,9 @@ static const struct usb_device_id usb_qu
- 	/* VIA Labs, Inc. USB2.0 Hub */
- 	{ USB_DEVICE(0x2109, 0x2817), .driver_info = USB_QUIRK_NO_LPM },
+@@ -426,6 +426,9 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM |
+ 			USB_QUIRK_DELAY_INIT },
  
-+	/* Mobapad C2 Lite gamepad - stalls on Device_Qualifier request */
-+	{ USB_DEVICE(0x2345, 0xe06e), .driver_info = USB_QUIRK_DEVICE_QUALIFIER },
++	/* Kingston DataTraveler Duo */
++	{ USB_DEVICE(0x0951, 0x173c), .driver_info = USB_QUIRK_NO_LPM },
 +
- 	/* Raydium Touchscreen */
- 	{ USB_DEVICE(0x2386, 0x3114), .driver_info = USB_QUIRK_NO_LPM },
+ 	/* TOSHIBA TransMemory-Mx */
+ 	{ USB_DEVICE(0x0930, 0x1408), .driver_info = USB_QUIRK_NO_LPM },
  
 
 
