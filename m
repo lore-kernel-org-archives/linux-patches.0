@@ -1,52 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443327;
-	b=zOendQs8JLe9D9lMhs6BnAJLM2uWtbIv9HXAE5coj/xnShZPHj1Czbdah09fcQQBKuMQ
-	 FMSEsx3FoROjngQEXBZ6AZskFyPGw7tqhnfQq654vKR+erjEI3fszfOLVWushbyBl4x/i
-	 Ly1OKXNEKK1aNBBNIR0G6FMOFKlXfuv2L/tHBx6Pm5s6td1/EVuqOYlRen4s7a+0PqH07
-	 Cpgt38RwWfnHAH6mWAAOIrHBLRbYW/L0SKB9wrupVXqd+DwW9QsAT0UsNbvmOqm+fEtZC
-	 yoCcgEG2lYIIBhmDp+J7zIkU7Nj0XjrPeI/GUCQ57H9L3iSncsjbMBIGmE3tBTjJK4A==
+	t=1797443330;
+	b=u8DCp/a19y5ifqpGv9DzvzX/eUD3PpfPwuioupsPj2sHQMx8zdexoyA6M8mOBSZ/bfV6
+	 VBDC1zBLlRydqke7D9yj0qofZPRVwsXGk1LIbcx3H9f/f6nIc3I6gbPP+KnaU4/xgyPXn
+	 PwY64IN4SL2XdYLfjMibBQ75ExfEOY7BQDTSph0HcZ7ZL6mN71LV/I/qR04EJ3xL1YnSY
+	 rndox9xedNg92LjPFAYu4ZxqLwBOS1pmBP/g0cqzn5ThzxgKNVC2qIacL5FayNqGOqK/7
+	 4JDRxx5qO6rNpgSFQhbIUGAn26Xj7kss1jOrFdCUGGJoDHAMdzkY5+ZBUshVH9dVyKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lvw/2lAoK73Vp8Z/NNAiwwKAMbG26YztQgyySmgVfUY=;
-	b=Ka8qve2qQnN7jdLI0JR+AdBM36xrXL838FdDfiBh6Zz30IdRSuPpttHgzONHo0fpnP0Y
-	 OKrFpgS1WTnqqKZTsruNpDGEWgZXhC+TkOcJ/+j3NBAYTf8KpVvqghysOUqtfunOW7HNx
-	 pcPJrFymV4sTNL2OiyBDGmOWrzdS0A1BeQwsyl6TPqqoDOVrv6Gth+3AxxC5jncJ+xoCh
-	 MVp7f5ucnZ2G31q3OaR1/DK+SLpWa6l5McOWMj7lnY5XCCzV1zxKHFHbdDI6RQ79xXoes
-	 10WF2vb7H8h6dNQc1dY+FwlbftNF78AYBK5CV5nHgSpkY0aXSpPms9QNvZzUbroOOlg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dU5aJxQJkj6NGlnEnxg4T3jvb6ByCp/ueuMj/EuO/Bo=;
+	b=jPanrMmBsAKiav6W8sjGwAEpXn/+1CWluQqkqe5dwTAXK6xf72MevwSwnj2MOPqupCyt
+	 8sjRLyCKohJu+9ldz4rrBr+KGt7yLKQV3tTU/rRmxu77RSOxF2SogPNe40GciqluI8Cz2
+	 39Hh8EvcM/sZiSiPbniD3yB9/c40R+VQQw/Dzz9nxiqBuqe7ONaHELjlViG/0rVKwkdLe
+	 uK0fLsD0K7saJqOYJSbBxdBy5JC0hP16ploIVhF30YwYqZd7Sc6YPtnZl04sP9qfe8GE3
+	 YnoeT3WS5NWnrZCW37qvEgU0F5JWmq4Ze7jN2gWBPwZ4wz00VFVItTCgMnuD39kt7bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBXiwnVF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QioKSFsn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23921606A31D;
-	Wed, 16 Dec 2026 17:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE87606A31D;
+	Wed, 16 Dec 2026 17:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pBXiwnVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E08E1F00936;
-	Wed, 16 Dec 2026 17:48:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QioKSFsn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3685E1F00936;
+	Wed, 16 Dec 2026 17:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443327;
-	bh=lvw/2lAoK73Vp8Z/NNAiwwKAMbG26YztQgyySmgVfUY=;
+	s=korg; t=1797443330;
+	bh=dU5aJxQJkj6NGlnEnxg4T3jvb6ByCp/ueuMj/EuO/Bo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pBXiwnVFA65sQRf48Zc5tljxJXqmjfhO4pDvijRPg1ABL/BAWV7ynmIEEPJTWrtBh
-	 QPw2+Yktt7MlNLZF0dYrN8q4CPfZGuQP97ylqnnxU/g/2FZbJ+hjaOhp6gavdDKite
-	 szt4z7s439OKihY8TmYmaTL4LOxOJwUWGmPk/0Rs=
+	b=QioKSFsnK4NQaS8/MLCPzf9K7Ca0zUPAWSx1Z5AHvQxCwfWxOtqO85XwabvmZJx8f
+	 3YGYyqzbLYUOlGXAXK/6r8ajkZtQJZSVMnsdsc8ChYL+Fj7Z/G2Q7oyKhr1ly0TCds
+	 ZfXjVyfxRLzundUnL4H50I2Gnlocb4hQobM7xoRc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH 6.6 346/631] dma-buf: dma-fence: Fix timestamp misordering
-Date: Wed, 16 Dec 2026 15:48:42 +0100
-Message-ID: <20261216145303.299274493@linuxfoundation.org>
+	Kalesh Singh <kaleshsingh@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	SJ Park <sj@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Christopher Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	android-mm@google.com,
+	"Gustavo A. R. Silva" <gustavo@embeddedor.com>
+Subject: [PATCH 6.6 347/631] mm: swap: make swap_header badpages a flexible array
+Date: Wed, 16 Dec 2026 15:48:43 +0100
+Message-ID: <20261216145303.325075100@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -62,78 +73,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Kalesh Singh <kaleshsingh@google.com>
 
-commit 22b496b8716a7083d63357014918bd60b2af9121 upstream.
+commit ef6d4a0d79c2841c397f4b60c8a49916a3356044 upstream.
 
-fence timestamps can be written and read without any memory ordering
-since, presumably, forever. This can cause real bugs for parties whose
-algorithms depend on valid timestamp values.
+The swap header declares its list of bad pages as a one-element array,
+even though the list can fill the rest of the header page.  Since the
+kernel is built with -fstrict-flex-arrays=3, the compiler takes that size
+literally, so with UBSAN bounds checking, swapon() of a swap area with two
+or more bad pages reports an out-of-bounds access:
 
-The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-to be read as true before the union containing the timestamp actually
-gets the timestamp set. Thus, a reader could interpret the list-head in
-the union as a timestamp value by accident.
+  UBSAN: array-index-out-of-bounds in mm/swapfile.c:3674:26
+  index 1 is out of range for type '__u32[1]' (aka 'unsigned int[1]')
 
-So currently, both direct users of dma_fence_timestamp() and parties
-that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
-which is especially likely to produce bugs on weakly ordered
-architectures.
+Kernels that trap on UBSAN reports and panic on oops, such as Android GKI
+kernels, crash instead.
 
-Fix the problem for now by adding appropriate memory barriers to ensure
-ordering.
+Declare the list as a flexible array. The layout of the swap header
+does not change.
 
-Cc: stable@vger.kernel.org
-Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261201091712.716354-3-phasta@kernel.org
+Link: https://patch.msgid.link/20261120061750.2973004-1-kaleshsingh@google.com
+Fixes: df8fc4e934c1 ("kbuild: Enable -fstrict-flex-arrays=3")
+Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: <android-mm@google.com>
+Cc: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
+Cc: <stable@vger.kernel.org> # 6.6.y, 6.12.y, 6.18.y
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/dma-buf/dma-fence.c |    9 +++++++++
- include/linux/dma-fence.h   |    6 +++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
 
---- a/drivers/dma-buf/dma-fence.c
-+++ b/drivers/dma-buf/dma-fence.c
-@@ -380,6 +380,15 @@ int dma_fence_signal_timestamp_locked(st
- 	list_replace(&fence->cb_list, &cb_list);
+ include/linux/swap.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+---
+ include/linux/swap.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/include/linux/swap.h
++++ b/include/linux/swap.h
+@@ -144,7 +144,7 @@ union swap_header {
+ 		unsigned char	sws_uuid[16];
+ 		unsigned char	sws_volume[16];
+ 		__u32		padding[117];
+-		__u32		badpages[1];
++		__u32		badpages[];
+ 	} info;
+ };
  
- 	fence->timestamp = timestamp;
-+	/*
-+	 * TODO:
-+	 * This is a (temporary?) fix to prevent misordering until we can
-+	 * completely remove the TIMESTAMP bit.
-+	 *
-+	 * The counterpart of this barrier is the test_bit_acquire() in
-+	 * dma_fence_timestamp().
-+	 */
-+	smp_mb__before_atomic();
- 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
- 	trace_dma_fence_signaled(fence);
- 
---- a/include/linux/dma-fence.h
-+++ b/include/linux/dma-fence.h
-@@ -596,7 +596,11 @@ static inline ktime_t dma_fence_timestam
- 	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
- 		return ktime_get();
- 
--	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
-+	/*
-+	 * The test_bit_acquire() calls order against the
-+	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
-+	 */
-+	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
- 		cpu_relax();
- 
- 	return fence->timestamp;
 
 
