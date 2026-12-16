@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439758;
-	b=Wku4ypAb4pE+LzwiJfRbUOrieAIbvQjw+rhL+k+ZhuUmvlkBBXxtImrRvQenODrMmNTh
-	 4enah7MhEn9qDmmj67t/fuMCnODQ7A1N8rh+PUC+wt6GEzuAPpSreurl09IElWoSoXh/C
-	 JzGAM5x29CGH1TntYAemp7SOlHAsDuUEteCkXCK8VW9z9TQ6STHLopDU7a6kYd/dLBPkk
-	 yBkNU2hpTEhSBl18ubqGwDvYePtNs1auDP0pXEd254xkWBlNWDlAV/eMUOpkIW5yBCFm1
-	 EwFrqW/sHxAkKpGzfe6bXbMEiNYv4UX4f1yQy+YLV6to+O15Mj8duHCCjNkZyIosR6w==
+	t=1797439761;
+	b=INS0x1ha81ROdtdQtNKA7PIqG38vJTDqP9zIJfil0omfc+zp0+sdY5D36IQzwURFJVXb
+	 F/g+JcTkYFBiLodP0/GCJ5P+uRVWpKm2KX07kwoJ7AfN1qURJ5Sd4MEEDwAWo476ZHQpR
+	 cWb7eiEBH5mD6fvbfN9Lheb7frC6NGEFmxeEIzXXEMExc/A/1lOaYleWV9lDAHeu/6N8u
+	 RQDfn6KZgNJWhHOmVfQzap/UU8HqlmBF5IXZG2FAl50vOiTGBN0E7TzBVJ9z5sgFF2QiS
+	 hnsVgD0R3nPgDAnvDcNWdnxC4fUXWbmQ0ZHFOOjWXULcfi8j4WU+J8hx0nf1Db2quyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439761;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=17MD0WC2szlrCnyHwvrMGWV4ICK0O2MfvDbjnfam63E=;
-	b=ewNgXSjDBFqwZyAFjnXCwt5HLxEpsbgjJurXbEBPTtRN5LkNr5HrfxbwCV/fuRHqH21P
-	 0Lm7rKR2GpV4cIKlfWaUxOb6lJ1/7quWqOMUFA5NyB9Z7C//JXHGfP9zOfGxCtv16ECM4
-	 o+lx9WuUdGK8qsNVMRuc8nvgutALus3BMQDYP6Qly6WF1kIY0c5mDcIv99CyCi2+4QrPI
-	 H4FrLU5UWgHez7eiyM2uaMXDyXh70IHHOhTSzo5Yg7IHeVKgiJqk/pVpbEjV7n4s9x7v2
-	 Mp3KVvxj8fZBdD0Du8QGnA9rFo9VgZuLTOIFU36NUqMmNdIHRNmE8LbTtj/Fb6d7eFA==
+	bh=14QaxxDsECL0ppLgJj15SV9Qw6uzBMfKPn4yqmP2sHk=;
+	b=mKfXTJWur2mc0K2m869njCx412GKeR7E+uduYga+HwVBsKR5jBe9ZQiPfI6c7gjb6aIO
+	 /+x8udnD+FYfnzdKdiiIhnKG0BYKynC8+AA7hKVc0GEVm7R53vrrNFlPXXAORo4gpUrne
+	 /nZs1MdISKNvN+KE6y8DlvT3Sszy6834tLxu6h+qu4BDTErUdv0lo84enQDoL363QJPsK
+	 bPgQPp3Adn9py6zNVZaMfax1I5LWZy22+4uV27kdr3HfIWJhPiV3OrAGtxemV7249zHiE
+	 ZZcE0Rqxy4Wl9wT7as+xYD6i9kpA+OEIfOFBRIzY0dBHq/6/2jF/A800/DaKqgXoAYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kda3nhkS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WfwRN4tc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF7C606A321;
-	Wed, 16 Dec 2026 16:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE27606A31D;
+	Wed, 16 Dec 2026 16:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kda3nhkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B76F1F01562;
-	Wed, 16 Dec 2026 16:49:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WfwRN4tc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CC21F01566;
+	Wed, 16 Dec 2026 16:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439758;
-	bh=17MD0WC2szlrCnyHwvrMGWV4ICK0O2MfvDbjnfam63E=;
+	s=korg; t=1797439761;
+	bh=14QaxxDsECL0ppLgJj15SV9Qw6uzBMfKPn4yqmP2sHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kda3nhkSUM0719bmUwEhGPu7/lmIz7kwXE0PjcfDAytVKaG6rjxbv6nnl+vH0eMtZ
-	 mUaAh/uArbujYKYVmGH7UdBh/mfx6UGC2Zi32MnUfQj18Gc+fD+QfoXsDmXQGpChyX
-	 YkY0E82w76ixiiDlIWlim256PTbtXsLZ2kNQJ3uc=
+	b=WfwRN4tct8PQrAJBcpecanAWnkOgm2uDDVsskKYLnYVmaF7JbtXs5TrIoRYMKMS9g
+	 DF3IAytH7yddhqJb9mfWozWXikxK1sApNzObzbq0jFpwJ2s4GCG5HQeSYqC1nEZiz0
+	 qWadQfVDmiq/HZGUleyABrD8RbhgE6YhNOgSzg00=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 812/986] watchdog: dw_wdt: Stop ping worker on system suspend
-Date: Wed, 16 Dec 2026 15:51:11 +0100
-Message-ID: <20261216145348.384560994@linuxfoundation.org>
+Subject: [PATCH 6.18 813/986] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
+Date: Wed, 16 Dec 2026 15:51:12 +0100
+Message-ID: <20261216145348.410499059@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,59 +67,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-commit 050604ae00f10fe8baf633ea403c6a0b94ff5f50 upstream.
+commit 0161945c64b04b824e84245bae0c1767e3493520 upstream.
 
-When the Synopsys DesignWare watchdog is active with the watchdog core
-heartbeat worker running (such as when WDOG_HW_RUNNING is set at boot,
-when the watchdog is left running after /dev/watchdog is closed, or when
-configured with a timeout exceeding wdd->max_hw_heartbeat_ms), the
-watchdog core arms its hrtimer so the non-freezable watchdogd kthread
-worker periodically pings the hardware.
+imx2_wdt_probe() requests the pretimeout interrupt before
+clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
+interrupt left pending by the bootloader is delivered as soon as
+devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
+while the peripheral clock is still gated.  Registering the IRQ before
+the devres clock action also makes teardown disable the clock before
+freeing the IRQ on probe failure or unbind, leaving the handler able
+to run with the clock off.
 
-Because dw_wdt_drv_probe() does not call watchdog_stop_ping_on_suspend(),
-WDOG_NO_PING_ON_SUSPEND is not set and the watchdog core leaves its
-hrtimer and ping work active across system suspend. After
-dw_wdt_suspend() asserts dw_wdt->rst and disables dw_wdt->pclk and
-dw_wdt->clk, an expiring timer queues watchdog_ping_work(), invoking
-dw_wdt_ping() to write WDOG_COUNTER_RESTART_REG_OFFSET while the
-controller is unclocked and in reset. This may trigger a synchronous
-external abort, bus error, or system hang.
+Move the IRQ request after clk_prepare_enable(), the devres clock
+action and watchdog_set_drvdata().
 
-This did not matter and actually worked as expected since the watchdog
-can not be stopped directly. However, commit 1bfe88893808 ("watchdog:
-dw_wdt: add stop watchdog operation") implemented stop functionality by
-resetting the watchdog core, and commit 0b0ff67cbc2aa ("watchdog: dw_wdt:
-manage reset line during system suspend/resume") puts the watchdog hardware
-into reset during suspend, causing the potential problem described above.
-
-Call watchdog_stop_ping_on_suspend() in dw_wdt_drv_probe() so the
-watchdog core cancels its ping timer and work in PM_SUSPEND_PREPARE
-before clocks are gated and resumes pinging in PM_POST_SUSPEND after
-clocks and reset are restored.
-
-Fixes: f29a72c24ad4 ("watchdog: dw_wdt: Convert to use watchdog infrastructure")
-Fixes: 1bfe88893808 ("watchdog: dw_wdt: add stop watchdog operation")
-Fixes: 7985dcee602d ("watchdog: dw_wdt: manage reset line during system suspend/resume")
-Cc: stable@vger.kernel.org # 6737912c236a, 7985dcee602d
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-4cde70aa-2cd0-405d-a626-7b41bfe6bbb7
+Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Link: https://patch.msgid.link/20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/dw_wdt.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/watchdog/imx2_wdt.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
---- a/drivers/watchdog/dw_wdt.c
-+++ b/drivers/watchdog/dw_wdt.c
-@@ -652,6 +652,7 @@ static int dw_wdt_drv_probe(struct platf
+--- a/drivers/watchdog/imx2_wdt.c
++++ b/drivers/watchdog/imx2_wdt.c
+@@ -304,12 +304,6 @@ static int __init imx2_wdt_probe(struct
  
- 	watchdog_set_restart_priority(wdd, 128);
- 	watchdog_stop_on_reboot(wdd);
-+	watchdog_stop_ping_on_suspend(wdd);
+ 	wdev->data = of_device_get_match_data(dev);
  
- 	ret = watchdog_register_device(wdd);
+-	ret = platform_get_irq(pdev, 0);
+-	if (ret > 0)
+-		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
+-				      dev_name(dev), wdog))
+-			wdog->info = &imx2_wdt_pretimeout_info;
+-
+ 	ret = clk_prepare_enable(wdev->clk);
  	if (ret)
+ 		return ret;
+@@ -341,6 +335,13 @@ static int __init imx2_wdt_probe(struct
+ 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
+ 	platform_set_drvdata(pdev, wdog);
+ 	watchdog_set_drvdata(wdog, wdev);
++
++	ret = platform_get_irq(pdev, 0);
++	if (ret > 0)
++		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
++				      dev_name(dev), wdog))
++			wdog->info = &imx2_wdt_pretimeout_info;
++
+ 	watchdog_set_nowayout(wdog, nowayout);
+ 	watchdog_set_restart_priority(wdog, 128);
+ 	watchdog_init_timeout(wdog, timeout, dev);
 
 
