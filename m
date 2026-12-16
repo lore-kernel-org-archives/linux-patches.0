@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442129;
-	b=lF97CwuAJmxhO7Fse/2ycZbtloIWm4eynrmZipkHJ/uiXThnSV/2C56IYi7Lv4kbxEF+
-	 FHxwoXBitFxUVwHACOqq6V0Wy7PIyXhpDm0nY47IZBjWk5O4qa0gtkac2+YoRS6fqnk5+
-	 w93O//69Qv8aP1LW7e2ov2O3DtwQ0AtMUR6FuuruPZKWBnLXKyiKQVeY5ZhJaWIDw6+HS
-	 zI5x7phvTxETxA4rgqoMIrzTWoEi2sRAGi+oZrmNvj/h8gkq1pndfzFlcZmKix2OBaFZP
-	 0DQUyyMUVMbRpOEMSCeQnptBNBuxuDVYQYv5wFff0vrAVxn/vA59OZcWR56N776eBHw==
+	t=1797442132;
+	b=FK+jEjf3Hl/GJQiJ1KpnxRxMU4GtpjADls079lhKUKDHrC9KZbfIkF6kC4lhPCTR0N9f
+	 Qoq8N8klWZfgktChSk43FoXxXl9tEGn18efAdnpBO+dupPcS8eyVh1ffX54cKugF0xnLA
+	 PC9NEe/r86s1A/xiv17gzkPk72LFHOT9QNt8fPL0QLcIReS1/NKjQrHrYRUnMKUk5JKzj
+	 gZGBDpZFnEfahAyU+GI2DfVrLMb+lHKm0tu8X/ExSiqgWNgb7Z7QCu9BK509M3xFA1mew
+	 K2NgT6a1YAqTsizrm0i1VvCL3x7UUX4mozZAmohb6sHyGM+9mjez/54339e9/ULaTgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442132;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3W7JxXpzwZOHZ8J+99qPJCU+M/6wBJdYvJQui63PP60=;
-	b=4pIt4S03JNuL0j1SiX/KzasgAja59oWSf6Xwse6fHwt1D9FLGYJhdLJfzvJ8kUd2NwGY
-	 H9zNN0RqLLugqCOpSbF3L79R6rKNCIcnEVuq6G4mSnKuGIYG2Az/oB5D3fRHM6MrzXW71
-	 epeiGQaZSUHMDw5S9P4u0OyiQiraFxsbHnqRJeB+P9OINUaJR8pk7ZhOuBGe96W+kyE7d
-	 MgjGhMokPojzskxonfAPFG4lEjG0XtaAp3sAKOcu4icsOhyhYCMG3GQm8SAhHcgx5ay2W
-	 8mFzmfWlVT7+K5jxx5veYUQINwcyTpPVSzcA8Tx3Ku32/uEX4BUGftVCVcf+XvObapg==
+	bh=uIb/t06vntawWxWbMMBdfq03IA1NRbz1/Cabo7WdXV8=;
+	b=yUmMEOmadlE0vUMKelqNlCUgWEL7gZXdAuDue94a+nL71OB6AXjEp6fl2c+DP7mq69oP
+	 jSQo1G1P0E7m4VkP/2yUbaO4nyUv++kNZ0zMLIhbIgvI0Y8zC3ceXxmimGIBBQ3MoCz1d
+	 z45jdxMMz8aHDiTkJzPKCEwYJ7tcCztc81Ha0gXjmMBAIiGlyZSgBcfJpJae4t0iI+mvp
+	 oVhZn7C+x/xNasrgYUso7r0ZOhsNG08kWNJ8/81Vjkw5TuEFmYPs6v36HEaHBOQWGZovF
+	 lYJSQQCGsvsfvwponTaDD9BQMgxGvxEn4LxcYwu8M+2645tXMlMAQVvcdbUZl7qFUaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q8Jqr5bu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yly0/2CR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD168606A31D;
-	Wed, 16 Dec 2026 17:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E96E606A31D;
+	Wed, 16 Dec 2026 17:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q8Jqr5bu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2BC1F01562;
-	Wed, 16 Dec 2026 17:28:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yly0/2CR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F14F91F00936;
+	Wed, 16 Dec 2026 17:28:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442129;
-	bh=3W7JxXpzwZOHZ8J+99qPJCU+M/6wBJdYvJQui63PP60=;
+	s=korg; t=1797442132;
+	bh=uIb/t06vntawWxWbMMBdfq03IA1NRbz1/Cabo7WdXV8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q8Jqr5bu/wugylv24KhCJI+OlltjnYsJe7GggAF8dUgn6rZ5tcQ4sVaTlfKXFqp5S
-	 Jhhe1Qrmjda8FGVHd4QkkWM1s6uYMBIZ9N8J8Q3I8jwYVwysg2xQ875+/Mh04s9jOv
-	 2nHzGD449LDyciOcD9eLfy9EQmC2Oi96+dNRLmFM=
+	b=yly0/2CRFL8YY1q5RyG1K2Mp7WdfhVsVmbOhZC1BuZvzR2cUwDFdsfBbFgvblgmAj
+	 9igCE1EjiTOb7IufsIt7Kc42jwVJT/Y5vKL/47in4AMo7gQZ7O51mrLdaZTD7B8DFy
+	 6/VRSC+IN8+0JCdS58IUgB7YUpdE9t2Y5VPej00U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Ling <zhuling2709@phytium.com.cn>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 669/747] mmc: core: Mark the end of a truncated scatterlist
-Date: Wed, 16 Dec 2026 15:52:19 +0100
-Message-ID: <20261216145323.429623159@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 6.12 633/747] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Wed, 16 Dec 2026 15:51:43 +0100
+Message-ID: <20261216145322.581251030@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,45 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Ling <zhuling2709@phytium.com.cn>
+From: Lee Jones <lee@kernel.org>
 
-commit c4951075e3e0e94ec928f8bd71587840c8c5f806 upstream.
+commit fbfde1cf74356d8f400ca672c4930f475a9b3fc6 upstream.
 
-mmc_blk_data_prep() maps the remaining block request before trimming the
-scatterlist to the size of the current transfer, for example during
-single-block error recovery.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-When the transfer needs fewer SG entries, the trimming updates sg_len and
-the length of the final retained entry but leaves SG_END on the original
-last entry. A host calling sg_last(data->sg, data->sg_len) on this list
-will hit its end-marker assertion.
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
 
-This assertion was reported during read recovery with a Phytium host
-driver in a vendor Linux 6.6 kernel. The same trimming logic is present in
-mainline.
-
-Mark the final retained entry as the end of the scatterlist. Subsequent
-blk_rq_map_sg() calls can still extend the list: blk_next_sg() clears
-premature end markers before advancing to the next entry.
-
-Fixes: 6a79e391df29 ("mmc_block: ensure all sectors that do not have errors are read")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: <stable@vger.kernel.org> # v5.12+
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208163248.1658285-3-lee@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/block.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/i2c/busses/i2c-qcom-geni.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/mmc/core/block.c
-+++ b/drivers/mmc/core/block.c
-@@ -1545,6 +1545,7 @@ static void mmc_blk_data_prep(struct mmc
- 			data_size -= sg->length;
- 			if (data_size <= 0) {
- 				sg->length += data_size;
-+				sg_mark_end(sg);
- 				i++;
- 				break;
- 			}
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -413,6 +413,7 @@ static void geni_i2c_rx_msg_cleanup(stru
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
+@@ -425,6 +426,7 @@ static void geni_i2c_tx_msg_cleanup(stru
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 
 
