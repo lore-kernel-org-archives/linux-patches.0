@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440452;
-	b=2kRBUhw7nTyGABWrPwFRBkUmE+kHyZ9URYefj6p2n7ppkdJfD7tIKGdfwQGQHr1ERoXw
-	 jJXNQCMVGR901DOojwlXPrg5vcMOdW2snOvLfA5erSEULxDM4xVR4R4SI+NT+Jv7dOg9r
-	 TTgZRxItYZCXdJcDGuQGtPiGsNL0j5KDrQIEOGSEgiwhkbwBHpqdvnlb9VrZhXVYF5tiB
-	 SpXqQSAigfuU/H5R4EsmWYbyhYc7P/5vS26+d3u/6aj/6yv1vbApGZV0j/7X6meGkeati
-	 vgGnY2rIDHjc+dV+IrZ/Hq2lh6UohBs170orM81MdLZnlUbuNg3Kg8o4u4NckuQ5K2g==
+	t=1797440455;
+	b=xx4OiXwJQlKfiZtuyJCSsWC9r9i4ecP0shHkoQP9iev4PO3SbnW43o+uE6HzXR4S3Bdr
+	 I+XlZDqZrgC3UUaDhaa5droaS8KAbnd3atGPmVExylURB1I7A2t137eLOsZYTNHiDnb9v
+	 gvBEiQutj45/+spTObYACgVBKVJd85Bi8w8peTiijRxKJCX1niarQEcLx8AnQdKr6O2aF
+	 6WQigCwuHMrqf/+BhyrjHa4u17NjXzKDB5e/i4sDpPzOQXRrEO9NukmHISl50ptlC+K/x
+	 hvIqDydNm5eCRBGVvVAZT1vgqk3F8/ncz73XjNvao/JkcgfSfYIh/VQZrf3az1UR66Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440455;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nxvYGFDDWqzorhy2lidxoxMxUBTv0xIHHANjw8Hp4JQ=;
-	b=mLAyh2YO969MXWxhxh6u/GgvCVpIJS49KLlchVjUDmObOi1Zl/4ZlWcqRRUDJRFs+nuF
-	 9/HWJz68Vjyllnp7QZRQU0p2PzS6gMac9OO+EIr8IBglktMbx/U7XZVsK/9qipsBJyo+Z
-	 mIdYRQpphRsrRy6xRoVeFV+xjwyugp/MvU0AEtwrByjKgmWNOAvV6lVp9k0vDEHQlto7m
-	 xzkTqu31m6sFN/O0hTnj6x3qTXPTfj8a+1aU2MtnhDcIpGuyKICr2I7cL6/mXYSg2f/b4
-	 +xF+IvwA6uZv9Yv1Hc3eiByy4LCMeSDNGs4fm5dXvzymBqB9I5qos37Z1SoG//XtwVA==
+	bh=vJCzEb8d5xe1/NDBob4lQ+OCHgAEVck0kHVEB3SeSiM=;
+	b=AN8DJRqK72ItbCCz0L9qL9+lYkuwpZUi26pqx1lRk1eNzHm5x/2ObYu5GfwVaTcj3nro
+	 7szWNBwK6cvHNndWLEJyWHLZJKoiT/lcmnrQSMqgjPiU9dkxFwUrUQwxqhDdiKl+1SgoX
+	 kvHYy02uOfzP8P2MlJ+JPvywWfxJ+vxgkQ5N0Bp9fRWtt4CNB72NFu3xGrfQljzbUzebM
+	 jCgyH3cfJSlQ9fyoe+RlAmYS/FeiI0gd4gkJ08aPburVwzVaHuea/fRLJLjqZu8w9XIux
+	 iOtKLV1uTVEG8deYuQANA542vpI7Sl/YVYsF4DmRiCRrYHCZd5/sQKBLmy1F1cIcxEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNvlb71O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EhWx6Nx8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C8FA606A31D;
-	Wed, 16 Dec 2026 17:00:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DFD606A320;
+	Wed, 16 Dec 2026 17:00:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNvlb71O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3361D1F00936;
-	Wed, 16 Dec 2026 17:00:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EhWx6Nx8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EC61F00936;
+	Wed, 16 Dec 2026 17:00:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440451;
-	bh=nxvYGFDDWqzorhy2lidxoxMxUBTv0xIHHANjw8Hp4JQ=;
+	s=korg; t=1797440454;
+	bh=vJCzEb8d5xe1/NDBob4lQ+OCHgAEVck0kHVEB3SeSiM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wNvlb71OesnRu6Nxtg/Opf3bB/B+2giAC2FKI7BdDpOg5/N99YlbGtLHQ2b9wfHGr
-	 DpsNMUnI+Zzx9/pv/JV9qxPWdZMdD/VgBl6AQG6BTmDWqnOap96lth0tJhIAViRlSJ
-	 D/ZBNzENcR3M+Mgs8O55/egx6002nzmIwq2QJFNg=
+	b=EhWx6Nx8QQ092iWokc9PROlLrXgr7eprgCY8MzokeV6+bV0VIIl7vx8+937tqYtPv
+	 ENmTM+of/wDD0RX8gs2RGHwh8xFMHTYPXWtq4G1AWAeOAUpfqxaGmYwb6dSkwukXTp
+	 DfCI0GYRpt0Bvw8Rzaoe7ojuALEw1GrSHoaAQGGU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Dickson Wu <dickson.wu@certik.com>,
+	stable <stable@kernel.org>,
+	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 056/747] blk-mq: set up a queue under tag_list_lock
-Date: Wed, 16 Dec 2026 15:42:06 +0100
-Message-ID: <20261216145307.088935503@linuxfoundation.org>
+Subject: [PATCH 6.12 074/747] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
+Date: Wed, 16 Dec 2026 15:42:24 +0100
+Message-ID: <20261216145307.672306763@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,95 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 
-commit 4fcc499ea9bc31b02393904a1903e794d146f5f7 upstream.
+[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
 
-blk_mq_init_allocated_queue() only takes tag_list_lock at the end, when
-it adds the queue to the set. Before that it sizes the queue by
-set->nr_hw_queues, hands out set->tags[], maps by set->map[], and
-blk_mq_map_swqueue() frees tags of the set. An update clearing the maps
-at that time makes the new queue free tags that all the other queues
-share. An NVMe controller reset during a namespace scan does exactly
-that.
+bot_send_bad_status() and bot_send_status() run from endpoint completion
+callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
+path, and both of them via bot_read_compl() after a BOT read.  Those
+callbacks are called with interrupts disabled and must not sleep, but both
+functions queue the status or drain request with GFP_KERNEL, which can.
 
-Take the lock before the first look at the set. An update can be part of
-error handling, so the allocations under the lock must not wait for IO:
-memalloc_noio_save(), as in add_disk_fwnode().
+Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
+same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
 
-Fixes: 868f2f0b7206 ("blk-mq: dynamic h/w context count")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261028164415.1262013-39-axboe@kernel.dk
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-mq.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ drivers/usb/gadget/function/f_tcm.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index e4c14b08ceb7e..72ca10c1bb65e 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -4286,7 +4286,7 @@ static void blk_mq_add_queue_tag_set(struct blk_mq_tag_set *set,
- {
- 	unsigned int i;
- 
--	mutex_lock(&set->tag_list_lock);
-+	lockdep_assert_held(&set->tag_list_lock);
- 
- 	/*
- 	 * Check to see if we're transitioning to shared (from 1 to 2 queues).
-@@ -4311,8 +4311,6 @@ static void blk_mq_add_queue_tag_set(struct blk_mq_tag_set *set,
- 			blk_mq_quiesce_queue_nowait(q);
+diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
+index 3ab985a29f843..33e8b9f015e8e 100644
+--- a/drivers/usb/gadget/function/f_tcm.c
++++ b/drivers/usb/gadget/function/f_tcm.c
+@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
+ 		req->complete = bot_err_compl;
+ 		req->context = cmd;
+ 		req->buf = fu->cmd.buf;
+-		usb_ep_queue(ep, req, GFP_KERNEL);
++		usb_ep_queue(ep, req, GFP_ATOMIC);
+ 	} else {
+ 		bot_enqueue_sense_code(fu, cmd);
  	}
- 	spin_unlock(&set->quiesce_lock);
--
--	mutex_unlock(&set->tag_list_lock);
- }
+@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
+ 		csw->Status = US_BULK_STAT_OK;
+ 		fu->bot_status.req->context = cmd;
  
- /* All allocations will be freed in release handler of q->mq_kobj */
-@@ -4556,6 +4554,8 @@ static void blk_mq_realloc_hw_ctxs(struct blk_mq_tag_set *set,
- int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
- 		struct request_queue *q)
- {
-+	unsigned int memflags;
-+
- 	/* mark the queue as mq asap */
- 	q->mq_ops = set->ops;
- 
-@@ -4576,6 +4576,16 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
- 
- 	xa_init(&q->hctx_table);
- 
-+	/*
-+	 * Keep blk_mq_update_nr_hw_queues() away until the queue is on
-+	 * set->tag_list: it changes the number of hardware queues, the tags and
-+	 * the maps, and blk_mq_map_swqueue() allocates and frees tags of the set.
-+	 * An update can be part of the error handling of a driver, so it must
-+	 * not have to wait for somebody who waits for I/O.
-+	 */
-+	memflags = memalloc_noio_save();
-+	mutex_lock(&set->tag_list_lock);
-+
- 	blk_mq_realloc_hw_ctxs(set, q);
- 	if (!q->nr_hw_queues)
- 		goto err_hctxs;
-@@ -4595,9 +4605,14 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
- 	blk_mq_init_cpu_queues(q, set->nr_hw_queues);
- 	blk_mq_map_swqueue(q);
- 	blk_mq_add_queue_tag_set(set, q);
-+
-+	mutex_unlock(&set->tag_list_lock);
-+	memalloc_noio_restore(memflags);
- 	return 0;
- 
- err_hctxs:
-+	mutex_unlock(&set->tag_list_lock);
-+	memalloc_noio_restore(memflags);
- 	blk_mq_release(q);
- err_exit:
- 	q->mq_ops = NULL;
+-		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
++		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
+ 		if (ret)
+ 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
+ 	} else {
 -- 
 2.53.0
 
