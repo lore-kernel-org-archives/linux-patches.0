@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444268;
-	b=3Gi9YjtmTPCmJsFgxYa/Zv0DEWCxYDk9JF9MX/NpVBsVyJG3KuKgV8h8nXuYVQVdOXNX
-	 zSkIImPqMqU3DAaKEei6jj+f9r8w8n2K2LR9nJiQpZ8oeKndK5gyhkV9WCb1CNtar+P4H
-	 sCei99kwHe/V7S40T+s+MvsNSdOMhMPewEVYXJxXUPKL3bQcoUv7yLBVtum8iAs5/rD9U
-	 Gmz6uBUD1gB0srE+C+GTkOo7xXZYXHiK7XHWE9xtA1RhkVwSn7j5tS546ogziPCvjaChu
-	 +oXr0xWrrSb39ijkrnzsxqicssWqeXlakDL6yyfCz/U4kFOpn9ZVeJ6JfT1gCpJRsjA==
+	t=1797444271;
+	b=2zQ52HoSsT7oNS0nj8FZ4D8ZYnz8vGUBJSQ7b1I1c2+CVO42fhrWb7kP6nNIBsMe5dQU
+	 rLuwviyruR7vxb5l19gLj/YaH527UjqFVoU8SB64zPXgC9EtpKzdcYKGypxHIlRAfG4KD
+	 1nyBmUdFbJeSQSFIRGMd6l/oQURvvqAp3woCVMtmXe3UjnzeVJ2ze+x75RuJfCAVZhu8E
+	 SReCaqE4JE+IPpN7G7God8pzrDZM4ggUoEXoJ9ICPc1qPJhbSsBbaL30ppe2HTZlhlqiL
+	 w+Qpo5DACFs5xFrkqLeMPy6Ha0fn1upz3bq75QNDj77RI1qpPNwD5iCYglMyxjYIDOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444271;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+u2EwYOFd+vdJzJc9bQeJxePJwBs2ANC7JbSfvEOT6c=;
-	b=NO6Qs4IfM88R8hIUgnjlhxh1MR6gY+RCHHeItFzIIk2HUGa9GKK3TQPKy8ZvPKWZJXkT
-	 9ddEbep/JXWejaD0cqM6gBje2lt3sOPC4FjRGPMny2ujaZ0RwlZDtyeY/P1RhFZut/rX7
-	 phhoNrlVc1bSf0dvniAmCqlWJ6LfJZS17EmX+7P5kIm8hPSdcwLnMsMpp/uZmF1ok/sM8
-	 kT6vy55Anz67+3+yYqwE9RFMfaC920Wk5ZMQQQhw94m5XUgqn001xlBPeku+a5kZ+KA/5
-	 UUKylg15woDvmttt+tFeuTbXuVIOItgxoqLT9IHB081OpZUr6nn/JKTjU21hCRWgr3Q==
+	bh=rNUvaHmLwKBr6DjC0d2FUEKT/iiXE1Jb5IWrX3V2GH8=;
+	b=DnRctKm11rScB2z8I9wyg8VrfU7IgXBNQWjmpNVYn4RkUOV6Qn4IDvLce0dncCbVTHFu
+	 LZfGJnGRnVXVurUBv+aXHAcKU9ddBDf8txj1ZaJSaiEk5YAHkrzEYsKPtB/g3A7bDYok6
+	 Y61XOryDilRI1wxvtCC2ejlEUovkhqx4GAd1OqvIEdQxm7h7iAn975ssl0C0qD0vYUldg
+	 Oj6QdpcMVtDcfongWb4Qo7BgRNeJVULxbHWZ24KdWPs8WjjjcPm2sPY/QKxYXIjeFObWe
+	 YqZkNqK4u9hq27+ypcUv2ggGfE9rtMEdV7CKi8SxcOi7QEc6opvpWyvwyc1IlNW2VpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZlbXjYmd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohtkV8Vn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4168C606A336;
-	Wed, 16 Dec 2026 18:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185B160A2603;
+	Wed, 16 Dec 2026 18:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZlbXjYmd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6914C1F01562;
-	Wed, 16 Dec 2026 18:04:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohtkV8Vn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FED1F00936;
+	Wed, 16 Dec 2026 18:04:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444267;
-	bh=+u2EwYOFd+vdJzJc9bQeJxePJwBs2ANC7JbSfvEOT6c=;
+	s=korg; t=1797444270;
+	bh=rNUvaHmLwKBr6DjC0d2FUEKT/iiXE1Jb5IWrX3V2GH8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZlbXjYmdVh8kLWPknwf4xPeJjt/gv2jIFDHc/HR+Xfa3I5am1sFU5ren1nHoKDbB4
-	 ps7ULPkvSiaLzPbvjzfJOQnufYcW4TML+iNQLrHGRH9fEW8iNfh0/l16MiRZ3+5Dzy
-	 Kw9k2aiwMzcl830CBRiassOwjnwf6nnrPZSIOE/c=
+	b=ohtkV8VnlXaTBQjQR4fc3qpAdYqSw0yvp0whE9WdowXIl0UUt+ZCfTyhVuhIwkerU
+	 wsbYfpi0E/sB0L2bOw5260Xp9TDj4WiDXByGPs3z2XxZN0dXm9EPGUbEOA0i3EwkX6
+	 o37NW/MGbJzacbk28a0BrlcS5fLWTrbZpC1d3DmY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Atish Patra <atishp@meta.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	stable@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 053/540] scsi: target: iscsi: Run the Time2Retain handler in process context
-Date: Wed, 16 Dec 2026 15:45:10 +0100
-Message-ID: <20261216145247.627621430@linuxfoundation.org>
+Subject: [PATCH 6.1 054/540] x86/entry: Make SafeRET robust also against NMIs
+Date: Wed, 16 Dec 2026 15:45:11 +0100
+Message-ID: <20261216145247.654550997@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,284 +70,336 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: Atish Patra <atishp@meta.com>
 
-[ Upstream commit b30d7199af282be0a0db7f92fd8916a8ffa3d3aa ]
+[ Upstream commit 86d477c009ed7f3a24b420b7f4aa314fabe36be3 ]
 
-iscsit_handle_time2retain_timeout() is a timer callback, so it runs in
-timer softirq context, and from there it closes the session:
+On NMI entry, the kernel copies three exception frames which are used in
+crazy ways in order to be able to handle nested NMIs.
 
-	iscsit_handle_time2retain_timeout()	<- timer softirq
-	  iscsit_close_session(sess, false)
-	    transport_deregister_session()
-	      target_for_each_device(target_release_res, se_sess)
-	        mutex_lock(&device_mutex)
+However, when that handler interrupts a SafeRET sequence of a #VC
+exception, it would copy the SafeRET-unfixed rSP and rIP into those
+frames.
 
-transport_deregister_session() has walked the device list under
-device_mutex since commit 80647a89eaf3f2 ("scsi: target: core: Release
-SPC-2 reservations when closing a session").  The can_sleep argument that
-the handler passes as false only guards iscsit_check_session_usage_count();
-the transport_deregister_session() call below it runs either way.
+paranoid_entry() later will fix up the original frame but the IRET frame
+which is the one actually used to return from the NMI handler remains
+unfixed, leaving the two frames inconsistent.
 
-The callback also takes se_tpg->session_lock in softirq context, and it is
-the only code that does, which makes that lock SOFTIRQ-safe.
-iscsit_start_time2retain_handler() takes tpg->tpg_state_lock with plain
-spin_lock() under it, so lockdep reports an inversion as well.  Both the
-softirq acquisition and the plain spin_lock() are as old as the driver,
-commit e48354ce078c ("iscsi-target: Add iSCSI fabric support for target
-v4.1").
+And because this is a #VC exception which gets to use
+__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
+code, that function will use the fixed up stack pointer from pt_regs.
 
-An initiator needs nothing but a session to get there: log in, then send a
-Logout with reason CLOSE_CONNECTION.  iscsit_close_connection() leaves
-session_fall_back_to_erl0 clear for a Logout, so instead of closing the
-session it arms the Time2Retain handler, which runs DefaultTime2Retain
-seconds later because the session is never resumed.  Three such logouts on
-a KASAN + PROVE_LOCKING + DEBUG_ATOMIC_SLEEP guest give three of these:
+However, in doing so, it will overwrite the return address which the
+stale IRET frame still needs, leading up to the NMI returning to the
+old, now stale VC stack slot.
 
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 0, name: swapper/0
-  preempt_count: 101, expected: 0
-  RCU nest depth: 0, expected: 0
-  INFO: lockdep is turned off.
-  CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 7.4.0-rc2-00563-g97d73c825122 #1 PREEMPT(lazy)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x80/0xa0
-   __might_resched+0x31c/0x520
-   ? __pfx___might_resched+0x10/0x10
-   __mutex_lock+0x10e/0x24e0
-   ? target_for_each_device+0x6c/0xc0
-   ? __irq_work_queue_local+0x18e/0x370
-   ? __pfx___irq_work_queue_local+0x10/0x10
-   ? lock_acquire+0x2c8/0x300
-   ? __pfx___mutex_lock+0x10/0x10
-   ? lock_release+0x1de/0x280
-   ? vprintk_emit+0x2dd/0x3d0
-   ? __pfx_vprintk_emit+0x10/0x10
-   ? target_for_each_device+0x6c/0xc0
-   target_for_each_device+0x6c/0xc0
-   ? __pfx_target_for_each_device+0x10/0x10
-   ? __pfx_target_release_res+0x10/0x10
-   ? trace_hardirqs_on+0x18/0x160
-   transport_deregister_session+0x19c/0x250
-   ? iscsit_check_session_usage_count+0xa4/0xd0
-   ? __local_bh_enable_ip+0xa7/0x120
-   iscsit_close_session+0x20c/0x540
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   call_timer_fn+0x15a/0x4b0
-   ? __pfx_call_timer_fn+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? __run_timer_base.part.0+0x5d4/0x930
-   ? lock_release+0xc6/0x280
-   ? timer_recalc_next_expiry+0x6e/0x210
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   ? __pfx_iscsit_handle_time2retain_timeout+0x10/0x10
-   __run_timer_base.part.0+0x5e3/0x930
-   ? __pfx___run_timer_base.part.0+0x10/0x10
-   ? __lock_acquire+0x570/0x1b00
-   ? find_held_lock+0x2b/0x80
-   ? clockevents_program_event+0x1b8/0x860
-   ? lock_release+0xc6/0x280
-   run_timer_softirq+0x12c/0x210
-   ? __pfx_run_timer_softirq+0x10/0x10
-   ? lock_acquire+0x18d/0x300
-   ? lockdep_hardirqs_on_prepare+0xa9/0x190
-   handle_softirqs+0x1ff/0x8e0
-   ? __irq_exit_rcu+0x1b8/0x1e0
-   ? __pfx_handle_softirqs+0x10/0x10
-   __irq_exit_rcu+0x153/0x1e0
-   irq_exit_rcu+0x9/0x20
-   sysvec_apic_timer_interrupt+0x6b/0x80
-   </IRQ>
+Convert the SafeRET frame fixup code to asm and change it so that it
+can get a frame passed in and it can correct it before it gets worked on
+later.
 
-and, once per boot, this:
+And because it is an asm macro, it doesn't need the LFENCE speculation
+stopper anymore.
 
-  WARNING: possible irq lock inversion dependency detected
-  7.4.0-rc2-00563-g97d73c825122 #1 Not tainted
-  --------------------------------------------------------
-  swapper/0/0 just changed the state of lock:
-  ffff88800ec7c148 (&se_tpg->session_lock){+.-.}-{3:3}, at: iscsit_handle_time2retain_timeout+0x46/0x1a0
-  but this lock took another, SOFTIRQ-unsafe lock in the past:
-   (&tpg->tpg_state_lock){+.+.}-{3:3}
-  and interrupts could create inverse lock ordering between them.
-  other info that might help us debug this:
-  Chain exists of:
-    &se_tpg->session_lock --> &sess->conn_lock --> &tpg->tpg_state_lock
-
-Keep the timer and move only its body into a work item, so that nothing in
-iscsi_target takes se_tpg->session_lock in softirq context any more and the
-invalid sleep goes away with the inversion.  Arming and stopping do not
-change: mod_timer() queues on the timer base of the CPU that arms it, which
-a caller holding a spinlock with softirqs disabled cannot let expire under
-itself, and iscsit_stop_time2retain_timer() still ends in
-timer_delete_sync().
-
-What a stop can no longer wait for is the work.  Every caller holds
-se_tpg->session_lock with softirqs disabled, so it must not sleep in
-cancel_work_sync(), and a work that has started but not yet taken that lock
-would outlive the stop: ISCSI_TF_STOP does not hold it back, because a
-later iscsit_start_time2retain_handler() clears the flag again and the work
-would then close a session that has been resumed.  So the expiry itself is
-handed over.  The timer sets ->time2retain_fired, the work takes it back
-under se_tpg->session_lock and returns without it, and a stop clears it.
-Only an expiry that no stop has overtaken closes a session.
-
-iscsit_close_session() must leave neither behind.  The stop above can
-return before deleting the timer - on ISCSI_TF_EXPIRED it is the work
-itself that is closing the session - so delete it there, which also waits
-for a callback that has set the flag but not yet queued the work.  Then
-cancel the work: wait for it where this may sleep; where it may not, it is
-that work, and because a work never runs twice at once the only one it can
-have is queued, which a non-sync cancel drops.
-
-What the restart in iscsit_close_session() does when a session usage count
-is held is unchanged and still wrong: iscsit_start_time2retain_handler()
-returns without arming anything because ISCSI_TF_RUNNING is still set.
-Waiting for the count instead is not an answer either, because the thread
-that closes the session waits on the same single completion.
-
-Fixes: e48354ce078c ("iscsi-target: Add iSCSI fabric support for target v4.1")
-Fixes: 80647a89eaf3 ("scsi: target: core: Release SPC-2 reservations when closing a session")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261117211346.2132827-1-yhlee@isslab.korea.ac.kr
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Replaced timer_container_of() and system_dfl_wq with from_timer() and system_unbound_wq, respectively. ]
+Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
+Signed-off-by: Atish Patra <atishp@meta.com>
+Co-developed-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: <stable@kernel.org>
+[ sashal: Used a patchable jump to select the SafeRET variant because objtool rejected address relocations in the upstream alternative instruction block. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/iscsi/iscsi_target.c       | 14 ++++++++++++--
- drivers/target/iscsi/iscsi_target_erl0.c  | 18 +++++++++++++++---
- drivers/target/iscsi/iscsi_target_erl0.h  |  1 +
- drivers/target/iscsi/iscsi_target_login.c |  1 +
- include/target/iscsi/iscsi_target_core.h  |  3 +++
- 5 files changed, 32 insertions(+), 5 deletions(-)
+ arch/x86/entry/entry_64.S            |  8 +++-
+ arch/x86/include/asm/nospec-branch.h | 65 +++++++++++++++++++++++++---
+ arch/x86/kernel/cpu/bugs.c           | 39 -----------------
+ arch/x86/lib/retpoline.S             | 65 ++--------------------------
+ 4 files changed, 68 insertions(+), 109 deletions(-)
 
-diff --git a/drivers/target/iscsi/iscsi_target.c b/drivers/target/iscsi/iscsi_target.c
-index 48dc20d508145..cfba37c9f6fb3 100644
---- a/drivers/target/iscsi/iscsi_target.c
-+++ b/drivers/target/iscsi/iscsi_target.c
-@@ -4574,8 +4574,8 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index bd7868a568002..4a17b3a7ebc45 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -18,6 +18,7 @@
+  * - SYM_FUNC_START/END:Define functions in the symbol table.
+  * - idtentry:		Define exception entry points.
+  */
++#include <asm/ptrace-abi.h>
+ #include <linux/linkage.h>
+ #include <asm/segment.h>
+ #include <asm/cache.h>
+@@ -966,7 +967,7 @@ SYM_CODE_START_LOCAL(paranoid_entry)
+ 	IBRS_ENTER save_reg=%r15
+ 	UNTRAIN_RET
+ 
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	RET
+ SYM_CODE_END(paranoid_entry)
+@@ -1073,7 +1074,7 @@ SYM_CODE_START_LOCAL(error_entry)
+ 	cmpq	%rax, RIP+8(%rsp)
+ 	je	.Lbstep_iret
+ 
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	cmpq	$.Lgs_change, RIP+8(%rsp)
+ 	jne	.Lerror_entry_done_lfence
+@@ -1235,6 +1236,9 @@ SYM_CODE_START(asm_exc_nmi)
+ 	jmp	swapgs_restore_regs_and_return_to_usermode
+ 
+ .Lnmi_from_kernel:
++	/* Repair the source frame before inspecting or copying it. */
++	FIXUP_NMI_INTR_SAFERET %rsp
++
+ 	/*
+ 	 * Here's what our stack frame will look like:
+ 	 * +---------------------------------------------------------+
+diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
+index 353344b8bb961..26088939c69c2 100644
+--- a/arch/x86/include/asm/nospec-branch.h
++++ b/arch/x86/include/asm/nospec-branch.h
+@@ -87,6 +87,46 @@
+ 	add	$(BITS_PER_LONG/8), %_ASM_SP;		\
+ 	lfence;
+ 
++/*
++ * Helper for detecting if an interrupt occurred at an unsafe location within
++ * Safe-RET.  If Safe-RET is interrupted after the CALL or LEA the RSB may get
++ * poisoned by the interrupt handler.
++ *
++ * The Safe-RET sequence is:
++ *
++ *	CALL	L1
++ * L1:	LEA	8(%RSP), %RSP
++ * L2:	RET
++ *
++ * The C equivalent of the ASM sequence below is:
++ *
++ *	if (ptr->RIP > L2)	// After RET?
++ *		goto done;
++ *	if (ptr->RIP < L1)	// Before LEA ?
++ *		goto done;
++ *	if (ptr->RIP == L1)	// At LEA ?
++ *		ptr->RSP += 8;	// Emulate LEA
++ *	tmp = *ptr->RSP;	// Read original return IP
++ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
++ *	ptr->RSP += 8;		// Emulate RET
++ *
++ * This ensures that this interrupt returns to the original return IP without
++ * resuming the interrupted safe-RET sequence.
++ */
++#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
++	cmpq	$(name)+5, rip_offs(ptr);			\
++	ja	2f;						\
++	cmpq	$(name), rip_offs(ptr);				\
++	jb	2f;						\
++	jne	1f;						\
++	addq	$8, rsp_offs(ptr);				\
++	1:;							\
++	movq	rsp_offs(ptr), %rdx;				\
++	movq	(%rdx), %rdx;					\
++	movq	%rdx, rip_offs(ptr);				\
++	addq	$8, rsp_offs(ptr);				\
++	2:
++
+ #ifdef __ASSEMBLY__
+ 
+ /*
+@@ -201,14 +241,29 @@
+ #endif
+ .endm
+ 
+-.macro HANDLE_INTR_SAFERET pt_regs
++.macro FIXUP_INTR_SAFERET ptr frame_offset=0
+ #ifdef CONFIG_CPU_SRSO
+-	ALTERNATIVE_2 "",							\
+-		      "call __handle_intr_saferet", X86_FEATURE_SRSO,		\
+-		      "call __handle_intr_saferet_alias", X86_FEATURE_SRSO_ALIAS
++	/* Keep the Safe-RET address relocations outside the alternative. */
++	ALTERNATIVE_2 "jmp .Ldone_\@", "", X86_FEATURE_SRSO, \
++		      "jmp .Lalias_\@", X86_FEATURE_SRSO_ALIAS
++	__FIXUP_INTR_SAFERET(srso_safe_ret, \ptr, RIP-\frame_offset+8, RSP-\frame_offset+8)
++	jmp	.Ldone_\@
++.Lalias_\@:
++	__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \ptr, RIP-\frame_offset+8, RSP-\frame_offset+8)
++.Ldone_\@:
+ #endif
+ .endm
+ 
++/*
++ * Note the offsets encoding below:
++ *
++ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
++ * users %rdx as a temp var so it pushes it on the stack on entry).
++ */
++.macro FIXUP_NMI_INTR_SAFERET fptr
++	FIXUP_INTR_SAFERET \fptr, RIP
++.endm
++
+ /*
+  * Macro to execute VERW insns that mitigate transient data sampling
+  * attacks such as MDS or TSA. On affected systems a microcode update
+@@ -288,10 +343,8 @@ extern void srso_alias_untrain_ret(void);
+ extern void entry_untrain_ret(void);
+ extern void entry_ibpb(void);
+ 
+-struct pt_regs;
+ void srso_safe_ret(void);
+ void srso_alias_safe_ret(void);
+-void handle_interrupted_saferet(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_BPF_JIT
+ extern void bpf_arch_ibpb(void);
+diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+index 04e7c4e70dcc6..662d13612ef4b 100644
+--- a/arch/x86/kernel/cpu/bugs.c
++++ b/arch/x86/kernel/cpu/bugs.c
+@@ -3438,42 +3438,3 @@ ssize_t cpu_show_vmscape(struct device *dev, struct device_attribute *attr, char
+ 	return cpu_show_common(dev, attr, buf, X86_BUG_VMSCAPE);
+ }
+ #endif
+-
+-#ifdef CONFIG_CPU_SRSO
+-/*
+- * Called during exception/interrupt entry if interrupted during the
+- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
+- *
+- *	CALL
+- *	LEA 8(%RSP), %RSP
+- *	RET
+- *
+- * An interrupt after the CALL or after the LEA could potentially lead
+- * to branch predictor poisoning and results in the sequence not being
+- * able to be safely resumed.
+- *
+- * Therefore, modify the regs state as if the remaining part of the
+- * safe-RET sequence executed so the interrupt returns back to the
+- * desired return target, instead of the to the safe-RET sequence.
+- */
+-void noinstr handle_interrupted_saferet(struct pt_regs *regs)
+-{
+-	unsigned long rip = regs->ip;
+-
+-	if (rip == (unsigned long) srso_safe_ret ||
+-	    rip == (unsigned long) srso_alias_safe_ret) {
+-		/* Modify stack pointer as if LEA executed: */
+-		regs->sp += 8;
+-	}
+-
+-	/*
+-	 * Adjust registers as if RET executed:
+-	 *
+-	 * 1. Read the return address off the stack and into rIP:
+-	 */
+-	regs->ip = *(unsigned long *)(regs->sp);
+-
+-	/* 2. Pop rIP off the stack: */
+-	regs->sp += 8;
+-}
+-#endif /* CONFIG_CPU_SRSO */
+diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
+index 245273a394172..8716d5b8b2b93 100644
+--- a/arch/x86/lib/retpoline.S
++++ b/arch/x86/lib/retpoline.S
+@@ -7,7 +7,6 @@
+ #include <asm/alternative.h>
+ #include <asm/export.h>
+ #include <asm/nospec-branch.h>
+-#include <asm/ptrace-abi.h>
+ #include <asm/unwind_hints.h>
+ #include <asm/frame.h>
+ #include <asm/nops.h>
+@@ -119,13 +118,13 @@ SYM_START(srso_alias_safe_ret, SYM_L_GLOBAL, SYM_A_NONE)
  
  	/*
- 	 * If any other processes are accessing this session pointer we must
--	 * wait until they have completed.  If we are in an interrupt (the
--	 * time2retain handler) and contain and active session usage count we
-+	 * wait until they have completed.  If we are the Time2Retain work
-+	 * (can_sleep is false) and contain and active session usage count we
- 	 * restart the timer and exit.
+ 	 * Tell objtool that those are not function pointers referenced by
+-	 * __handle_intr_saferet() / __handle_intr_saferet_alias(). Below too.
++	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
  	 */
- 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
-@@ -4605,6 +4605,16 @@ int iscsit_close_session(struct iscsit_session *sess, bool can_sleep)
- 	sess->sess_ops = NULL;
- 	spin_unlock_bh(&se_tpg->session_lock);
+ 	ANNOTATE_NOENDBR
  
-+	/*
-+	 * Neither the Time2Retain timer nor its work may outlive the session;
-+	 * a work never runs twice at once, so this work finds a queued one.
-+	 */
-+	timer_delete_sync(&sess->time2retain_timer);
-+	if (can_sleep)
-+		cancel_work_sync(&sess->time2retain_work);
-+	else
-+		cancel_work(&sess->time2retain_work);
-+
- 	kfree(sess);
- 	return 0;
- }
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.c b/drivers/target/iscsi/iscsi_target_erl0.c
-index 07e9cf431edd0..0d7be6d82cc70 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.c
-+++ b/drivers/target/iscsi/iscsi_target_erl0.c
-@@ -741,14 +741,17 @@ int iscsit_check_post_dataout(
- 	}
- }
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	UNWIND_HINT_FUNC
+@@ -137,64 +136,6 @@ SYM_START(srso_alias_safe_ret, SYM_L_GLOBAL, SYM_A_NONE)
+ 	int3
+ SYM_FUNC_END(srso_alias_safe_ret)
  
--void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+void iscsit_time2retain_work(struct work_struct *work)
- {
--	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
-+	struct iscsit_session *sess = container_of(work, struct iscsit_session,
-+						   time2retain_work);
- 	struct iscsi_portal_group *tpg = sess->tpg;
- 	struct se_portal_group *se_tpg = &tpg->tpg_se_tpg;
+-#ifdef CONFIG_CPU_SRSO
+-	.pushsection .noinstr.text, "ax"
+-
+-/*
+- * Out-of-line helpers for HANDLE_INTR_SAFERET.
+- *
+- * Called via ALTERNATIVE_2 from paranoid_entry / error_entry. There is one
+- * entry per SRSO variant so that each only checks its own Safe-RET range,
+- * mirroring the upstream per-feature ALTERNATIVE_2:
+- *
+- *   X86_FEATURE_SRSO       -> __handle_intr_saferet       (srso_safe_ret)
+- *   X86_FEATURE_SRSO_ALIAS -> __handle_intr_saferet_alias (srso_alias_safe_ret)
+- *
+- * If the interrupted RIP falls within the 5-byte Safe-RET sequence, emulate
+- * the remainder of the sequence by calling handle_interrupted_saferet().
+- *
+- * Stack layout on entry (CALL pushed return address):
+- *   pt_regs base at 16(%rsp), RIP field at RIP+16(%rsp)
+- *   (RIP is the pt_regs RIP offset (128) from <asm/ptrace-abi.h>; +16 = 8 for
+- *    pt_regs base at 8(%rsp) at the call site + 8 for the CALL return address)
+- *
+- * The pt_regs pointer is loaded into %rdi *before* FRAME_BEGIN so the 16(%rsp)
+- * offset does not depend on CONFIG_FRAME_POINTER (which would push %rbp and
+- * shift %rsp). FRAME_BEGIN/FRAME_END set up a frame pointer so the call to
+- * handle_interrupted_saferet() does not trip objtool's frame-pointer check on
+- * CONFIG_FRAME_POINTER builds; both are no-ops otherwise.
+- *
+- * Both entries are emitted from one macro: @safe_ret is the label at the start
+- * of the 5-byte Safe-RET sequence whose range the interrupted RIP is tested
+- * against; \@ yields a unique local label per macro instantiation.
+- */
+-.macro HANDLE_INTR_SAFERET_FN name safe_ret
+-SYM_FUNC_START(\name)
+-	UNWIND_HINT_FUNC
+-
+-	/* Load pt_regs pointer before FRAME_BEGIN adjusts %rsp. */
+-	leaq	16(%rsp), %rdi
+-	FRAME_BEGIN
+-
+-	/* Check range: [\safe_ret, \safe_ret + 5] */
+-	cmpq	$\safe_ret, RIP(%rdi)
+-	jb	.Ldone_\@
+-	cmpq	$\safe_ret + 5, RIP(%rdi)
+-	ja	.Ldone_\@
+-	lfence
+-	call	handle_interrupted_saferet
+-.Ldone_\@:
+-	FRAME_END
+-	RET
+-SYM_FUNC_END(\name)
+-.endm
+-
+-HANDLE_INTR_SAFERET_FN __handle_intr_saferet	   srso_safe_ret
+-HANDLE_INTR_SAFERET_FN __handle_intr_saferet_alias srso_alias_safe_ret
+-
+-	.popsection
+-#endif /* CONFIG_CPU_SRSO */
+-
+ 	.section .text..__x86.return_thunk
  
- 	spin_lock_bh(&se_tpg->session_lock);
--	if (sess->time2retain_timer_flags & ISCSI_TF_STOP) {
-+	/* A stop after the timer fired takes ->time2retain_fired back. */
-+	if (!atomic_xchg(&sess->time2retain_fired, 0) ||
-+	    (sess->time2retain_timer_flags & ISCSI_TF_STOP)) {
- 		spin_unlock_bh(&se_tpg->session_lock);
- 		return;
- 	}
-@@ -768,6 +771,14 @@ void iscsit_handle_time2retain_timeout(struct timer_list *t)
- 	iscsit_close_session(sess, false);
- }
- 
-+void iscsit_handle_time2retain_timeout(struct timer_list *t)
-+{
-+	struct iscsit_session *sess = from_timer(sess, t, time2retain_timer);
-+
-+	atomic_set(&sess->time2retain_fired, 1);
-+	queue_work(system_unbound_wq, &sess->time2retain_work);
-+}
-+
- void iscsit_start_time2retain_handler(struct iscsit_session *sess)
- {
- 	int tpg_active;
-@@ -813,6 +824,7 @@ int iscsit_stop_time2retain_timer(struct iscsit_session *sess)
- 	del_timer_sync(&sess->time2retain_timer);
- 
- 	spin_lock(&se_tpg->session_lock);
-+	atomic_set(&sess->time2retain_fired, 0);
- 	sess->time2retain_timer_flags &= ~ISCSI_TF_RUNNING;
- 	pr_debug("Stopped Time2Retain Timer for SID: %u\n",
- 			sess->sid);
-diff --git a/drivers/target/iscsi/iscsi_target_erl0.h b/drivers/target/iscsi/iscsi_target_erl0.h
-index 2a877d13977d2..f0e157b0a2f5c 100644
---- a/drivers/target/iscsi/iscsi_target_erl0.h
-+++ b/drivers/target/iscsi/iscsi_target_erl0.h
-@@ -13,6 +13,7 @@ extern int iscsit_check_pre_dataout(struct iscsit_cmd *, unsigned char *);
- extern int iscsit_check_post_dataout(struct iscsit_cmd *, unsigned char *, u8);
- extern void iscsit_start_time2retain_handler(struct iscsit_session *);
- extern void iscsit_handle_time2retain_timeout(struct timer_list *t);
-+void iscsit_time2retain_work(struct work_struct *work);
- extern int iscsit_stop_time2retain_timer(struct iscsit_session *);
- extern void iscsit_connection_reinstatement_rcfr(struct iscsit_conn *);
- extern void iscsit_cause_connection_reinstatement(struct iscsit_conn *, int);
-diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target/iscsi/iscsi_target_login.c
-index 9cc91fd644631..83526be2905f7 100644
---- a/drivers/target/iscsi/iscsi_target_login.c
-+++ b/drivers/target/iscsi/iscsi_target_login.c
-@@ -291,6 +291,7 @@ static int iscsi_login_zero_tsih_s1(
- 
- 	timer_setup(&sess->time2retain_timer,
- 		    iscsit_handle_time2retain_timeout, 0);
-+	INIT_WORK(&sess->time2retain_work, iscsit_time2retain_work);
- 
- 	ret = ida_alloc(&sess_ida, GFP_KERNEL);
- 	if (ret < 0) {
-diff --git a/include/target/iscsi/iscsi_target_core.h b/include/target/iscsi/iscsi_target_core.h
-index 229118156a1f6..4484ed9dcb95e 100644
---- a/include/target/iscsi/iscsi_target_core.h
-+++ b/include/target/iscsi/iscsi_target_core.h
-@@ -7,6 +7,7 @@
- #include <linux/sched.h>
- #include <linux/socket.h>            /* struct sockaddr_storage */
- #include <linux/types.h>             /* u8 */
-+#include <linux/workqueue.h>         /* struct work_struct */
- #include <scsi/iscsi_proto.h>        /* itt_t */
- #include <target/target_core_base.h> /* struct se_cmd */
- 
-@@ -685,6 +686,8 @@ struct iscsit_session {
- 	struct completion	session_wait_comp;
- 	struct completion	session_waiting_on_uc_comp;
- 	struct timer_list	time2retain_timer;
-+	struct work_struct	time2retain_work;
-+	atomic_t		time2retain_fired;
- 	struct iscsi_sess_ops	*sess_ops;
- 	struct se_session	*se_sess;
- 	struct iscsi_portal_group *tpg;
+ SYM_CODE_START(srso_alias_return_thunk)
+@@ -309,7 +250,7 @@ SYM_START(srso_untrain_ret, SYM_L_GLOBAL, SYM_A_NONE)
+ SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	ret
 -- 
 2.53.0
 
