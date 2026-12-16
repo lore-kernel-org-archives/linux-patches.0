@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436128;
-	b=BE8Ip01e8St97CQ7m31N5KjX6Qb3d6vlNm+F8t8UNMry0yCimBCZMfpn0ET7NM2pNH73
-	 +I18RJNvFD0JZcQ6krLyZaZuaSH0tW5v6OI3kpnEp5U9/SzVT+j1OyNAUSNjZfaUADvTB
-	 vlAzAGiPOuUE45Y5hXWj92w2Wx+Gp51s2nTRhaL0v+zusooGDRpZPE9kzjLEbWcl8Q3Je
-	 2/PN+3ld5t+NL4oQ2MaCRwAOizqOCEe221RnsOFtIMrIKA0UOfx+a5/3MmXqbM5/n1it3
-	 JkR48hAnXEISrePmKulliakHZ/vwM+pZ04Qeil4bIsQzjw4USskMpfmbu3udhIqegFA==
+	t=1797436131;
+	b=g5MZGHx6iK3fF4IekabwRr/th5w+/jI+JKYnge3yuqhn7WfLrWQ1Ej7ZxawJwcslmCSY
+	 nXSgKnQsxGU+pI7k2iy6Kh/Ogvu/qAX+vdEOzE8v0IL2As8QbVkQGpJSA/EpBaOBzoYls
+	 dTrmmR5T1llKS1J2xcuRUu+vteVR7gs9oXne6zwBXeGyhz0eiklOp/wuv10qQxRPQc3/s
+	 oO2D6iJNC/4lZIC8gy/nX5uEmYk5Q0/tr4Ra/hBw77wqWZhUSsK9NmnUMFcVxxOJJrq2w
+	 zSvitvhuXykVcxRB8N5FnJKECovLynHtgovCn+PF/zuKZMrwKkR5Caelo9PO4cucM6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tLv16sFA6dZuFq0y7hYWZis47dP5vsj8g0psKHDpHIM=;
-	b=5rJb82uWr8E4QlAkL/kAE+GcXBnIxze7oQloHOqkH7Aqvy+54nCNd97EA4lq8pst3xgQ
-	 kPCj52cLnpVaj3/CANXBg6EBtwn2bvvxYtd/8XBfXqyHMBMElFsYGBEB0mKLkPe964Mjd
-	 PLzJ9y2cr6oQH9iNeORiv+U6Sf0RYJtmbd9iyF5Rc9EaPYv6ZUohZ/eQGyOubV5DbDBuh
-	 +zw5q0QL2HUewSTzMHBZGw2+PWIemp8RGW2lfTOV1b29Wq8lYrvRosVHHOH5Mb1WOEg+4
-	 +L4oCZKGR2+LUQd9Og71ndLJiSO1XX0RSr0N4Y37d1M8lJFhEIohjL5F+DeAHe1wLSQ==
+	bh=D8dS2qDXnvkpOzQwVMan1eWr+2jK1uoPWARVodRzXv0=;
+	b=G78/7kvq5z0vyq7ldCXMNhPespQo3EV4WCiGrWyJfn8m9y+2xqsgNJNboyVxdjMBtmRM
+	 ePQnL/CmQfvHUfeVKyH+Vqxi+DOKfypLGCc3rx/HPJnOnDxXYDYTNktFF6AOdVtdnou5i
+	 2BMVPXEMoSk5T9rwWUVmEhg9Dyz4aY2hlr7jF8zu6chf3pAXB8WZsTQKfflIoGO7CSlFL
+	 xaFHkTHA04Rmn02M375ZeWqmn9GHqRm1RoUIhO8cPBGp+rV/RTC/3orJ7l+zRBFyiLcDr
+	 rLzFAZAx4he0KGzrRnvo0In/elkrnV+I5AtLhVH/2ZoBBjfJbyZR7qLy7paSUpmuibw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=antHREGa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W4vyuwI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F1F7606A6BD;
-	Wed, 16 Dec 2026 15:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C07606A338;
+	Wed, 16 Dec 2026 15:48:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=antHREGa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD9D1F0156E;
-	Wed, 16 Dec 2026 15:48:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1W4vyuwI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B1D1F01570;
+	Wed, 16 Dec 2026 15:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436128;
-	bh=tLv16sFA6dZuFq0y7hYWZis47dP5vsj8g0psKHDpHIM=;
+	s=korg; t=1797436131;
+	bh=D8dS2qDXnvkpOzQwVMan1eWr+2jK1uoPWARVodRzXv0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=antHREGav1sv9IewzBz2RMVgSbNJbVlB+5Q6NoZ/o4twMhfYE7rYYu3ZQC65A11KO
-	 dvxo8stdt9QKccxEAlaNxJzHvZyHKdKZ3SuJ32CCzFl4YXchn7NQecf7cnw9a2K3Sc
-	 Yk5+pJX7QnOMfgocbxOi4MP+WLvgjJuFKLHHt0hs=
+	b=1W4vyuwIXn0WjeUTvOJhRLdCsFxLMGeSVesfZcEOHptrLlknn138ShTraz7BCH1d2
+	 zBogGHb4+Yq15wQaqCdlfroY3m61Ks5sJ9gws8lv6NpB1lzieeC9zVNka2GmqNzImV
+	 Cp5zyCaMFewJZQj6DHCTZGB6mnggsKBIaGe8uABs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Haener <michael.haener@siemens.com>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Artem Novak <artem122novak@gmail.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0907/1124] mmc: add ISSI IS22TF128G to fixed secure erase time quirk
-Date: Wed, 16 Dec 2026 15:50:48 +0100
-Message-ID: <20261216145405.516135705@linuxfoundation.org>
+Subject: [PATCH 7.3 0908/1124] mmc: bcm2835: restore scatterlist after DMA setup failure
+Date: Wed, 16 Dec 2026 15:50:49 +0100
+Message-ID: <20261216145405.542568078@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,63 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Haener <michael.haener@siemens.com>
+From: Artem Novak <artem122novak@gmail.com>
 
-commit ae0bb9b29ecb51f1524f2ad64a596b97362a610a upstream.
+commit 428260df6b8740cfbcbd83c6279109c996366d08 upstream.
 
-The ISSI IS22TF128G eMMC (CID manfid 0x9d, oemid 0x0101, name "IS128G")
-reports SECURE_REMOVAL_TYPE 0x01 (overwrite, then erase) and has a large
-per-command overhead for secure erase. Secure erasing a 33.5GiB
-partition with blkdiscard -s on an NXP i.MX8 (sdhci-esdhc-imx, HS400ES)
-is split into max_discard sized requests of about 3.5MiB, i.e. roughly
-10000 secure erase commands, which takes 5-7 hours once ~27GiB of the
-partition have been written.
+The DMA preparation path shortens the final scatterlist entry
+to reserve space for FIFO drain words.
 
-Since the per-command overhead dominates, apply
-MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME so secure erase requests are no
-longer limited by max_discard. With the quirk, secure erasing the same
-partition with ~27GiB written takes about 6 minutes.
+If DMA mapping or descriptor preparation fails, the request
+falls back to PIO, but the shortened scatterlist entry is left
+unchanged. As a result, the PIO transfer may omit part of the
+data, potentially causing corrupted or incomplete I/O.
 
-Card parameters: ERASE_GROUP_DEF 0x01, HC_ERASE_GRP_SIZE 0x01 (512KiB),
-ERASE_TIMEOUT_MULT 0x12, SEC_ERASE_MULT 0x64, SEC_TRIM_MULT 0x64.
+Restore the entry's original length and clear drain_words
+before returning to the fallback path.
 
+This issue was found while investigating a kernel panic on
+my Raspberry Pi server.
+
+Fixes: 660fc733bd74 ("mmc: bcm2835: Add new driver for the sdhost controller.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michael Haener <michael.haener@siemens.com>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Signed-off-by: Artem Novak <artem122novak@gmail.com>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/card.h   |    1 +
- drivers/mmc/core/quirks.h |    9 +++++++++
- 2 files changed, 10 insertions(+)
+ drivers/mmc/host/bcm2835.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/mmc/core/card.h
-+++ b/drivers/mmc/core/card.h
-@@ -93,6 +93,7 @@ struct mmc_fixup {
- #define CID_MANFID_SWISSBIT     0x5D
- #define CID_MANFID_KINGSTON     0x70
- #define CID_MANFID_HYNIX	0x90
-+#define CID_MANFID_ISSI		0x9D
- #define CID_MANFID_KINGSTON_SD	0x9F
- #define CID_MANFID_NUMONYX	0xFE
+--- a/drivers/mmc/host/bcm2835.c
++++ b/drivers/mmc/host/bcm2835.c
+@@ -449,6 +449,8 @@ static
+ void bcm2835_prepare_dma(struct bcm2835_host *host, struct mmc_data *data)
+ {
+ 	int sg_len, dir_data, dir_slave;
++	struct scatterlist *trimmed_sg = NULL;
++	unsigned int original_len = 0;
+ 	struct dma_async_tx_descriptor *desc = NULL;
+ 	struct dma_chan *dma_chan;
  
---- a/drivers/mmc/core/quirks.h
-+++ b/drivers/mmc/core/quirks.h
-@@ -162,6 +162,15 @@ static const struct mmc_fixup __maybe_un
- 	MMC_FIXUP("IB2932", CID_MANFID_KINGSTON, 0x0100, add_quirk_mmc,
- 		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
+@@ -480,6 +482,8 @@ void bcm2835_prepare_dma(struct bcm2835_
+ 		for_each_sg(data->sg, sg, data->sg_len, i) {
+ 			if (sg_is_last(sg)) {
+ 				WARN_ON(sg->length < len);
++				trimmed_sg = sg;
++				original_len = sg->length;
+ 				sg->length -= len;
+ 				host->drain_page = sg_page(sg);
+ 				host->drain_offset = sg->offset + sg->length;
+@@ -495,14 +499,21 @@ void bcm2835_prepare_dma(struct bcm2835_
+ 				     &host->dma_cfg_tx);
  
-+	/*
-+	 * ISSI IS22TF128G has a large per-command overhead for secure erase
-+	 * once data has been written: splitting a 33GB secure erase into
-+	 * max_discard sized chunks takes hours, while a single command over
-+	 * the same range finishes in about 10 seconds.
-+	 */
-+	MMC_FIXUP("IS128G", CID_MANFID_ISSI, CID_OEMID_ANY, add_quirk_mmc,
-+		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
-+
- 	END_FIXUP
- };
+ 	sg_len = dma_map_sg(host->dma_dev, data->sg, data->sg_len, dir_data);
+-	if (!sg_len)
++	if (!sg_len) {
++		if (trimmed_sg)
++			trimmed_sg->length = original_len;
++		host->drain_words = 0;
+ 		return;
++	}
+ 
+ 	desc = dmaengine_prep_slave_sg(dma_chan, data->sg, sg_len, dir_slave,
+ 				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+ 
+ 	if (!desc) {
+ 		dma_unmap_sg(host->dma_dev, data->sg, data->sg_len, dir_data);
++		if (trimmed_sg)
++			trimmed_sg->length = original_len;
++		host->drain_words = 0;
+ 		return;
+ 	}
  
 
 
