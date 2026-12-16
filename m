@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444927;
-	b=AOZ9ILXoTJ0BMURe5W58d6PLBfGcm0hmTwqY1PdfzmXVdNBr+1p4jw8ToAuJklQiTKa3
-	 5IJTnvmnzbroPzs+RTIKewiMEpUEFYtaP3jsFxIB7vn6NNu3wti+jiZWzh7Skp/e/OWEF
-	 G5gCFDIjupNJNeXxbUMZHq5LgX5C0L2dG0s4P+nKahsffkhE8n5si0RwFUYNeCXC5MM+e
-	 GCxWKCtG/LzIBC5V41AJlkeZ/AfeCf+SiWR/wNnBwLvPdzsnlSKpsJzULMrhzDIQeQ1w/
-	 p2OkSTggVq9sEogAqtXCFmpgpTvoElQFQ6KQkWGaVcuY7qPLDHtYa6IoHfOSKAvDAbw==
+	t=1797444931;
+	b=Cykx9B2zZeEdSJgVVe9nuVMZtpUbnuiXP5PasTSwxvQlleZTXEJ/kHH4SclffT9Cf9WM
+	 uSoZRfF2wibzFAG8joEDu+9wFjn7u5Y8xNbu+L99ev+r5eoweAxr/x4LewqTsuzp+vpHT
+	 LpAD4ZFmYhZfe22bOcR/wvAqm/KqC5SlmEtDm7kwHgmIMlgFV/CiC/kDDYplNyJY2qIoe
+	 46CH6KHhlRRKkZnIvIjXwDOISt2chMSWPqyacQANjwbyeZk6LN6nGuXd2PhBfzhBSprcm
+	 +EHdOwyDo7V+zI3be/Hm9g1YYKRPKtfLAlCX1uhAfq7lcvEk7j5ArA8L3IRuRImMC1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444931;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4TifUHkga3OMLJgeQMOgmx8NChC17H4NAwN1cDxHEr8=;
-	b=gEg3+Rk3etsFolWenmfxE0Im9MnyLBQFTXVPItsIaDluae7XEi7VK2n3IukGMzvp1VWy
-	 ICSjbyyCApbpgOIZq6eRtCvg6lRGOEUy4yZPIzd0b73RV3osbY/ppocAlrWLhoMEtegKZ
-	 E4pBKLP0Wpcqw01Klk1E64X80Uo9TeVqhF3VnySlZh+wnp0oawPh+ulnb3FzWAbnd/71R
-	 /n/qhPis3sTHidqac0i3ciDHSkem15CCv/E8Db9BxfWp4UN3aYIDbx75r1IDZTaL54aNJ
-	 XCj/rVPzLwLezrcV+26pPAmiXxy4kKKoXD25GZH4JpI3iPzDCPFakuB+zGfjE0zgAzQ==
+	bh=Wy73K0CxJv1ca6SV43JKAjCcUt+GWuWaiAgViGrmXxo=;
+	b=zcrGOb5zYKiG1z5b+lbFC+4SDh5X07y3NQGDK9+NAkXOOYMqBDowgAXYUlE7nETm8JCD
+	 oA9Uf3JSmFn1ghABQORFAPMosbYtRerRSMaGYVZfWENSm1XZGD8S34pHDTifqwEXTvYYl
+	 Gnb7ADjZzM8wMtcMRm0AdGjqsyxpX0QCxHzazaqJYW0b1cehS1DXcJsZfC/XbL5SsigKn
+	 Shp2UqPMf2R/lxTVgD7JOMovf7+a4FLl+B2RFrjDdW/1iYqbA8LXqKS5jyXRR3c144dzA
+	 IdgLSXh3kh28K267YVVnTKPW5OxkuVWhogDJ8UFtyHh4Y8yCuEE0G5mJ47yajymWLhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvxJ26MB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ACm2QuG2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4B6606A337;
-	Wed, 16 Dec 2026 18:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20073606A33B;
+	Wed, 16 Dec 2026 18:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hvxJ26MB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4C51F00936;
-	Wed, 16 Dec 2026 18:15:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ACm2QuG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7405C1F00936;
+	Wed, 16 Dec 2026 18:15:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444927;
-	bh=4TifUHkga3OMLJgeQMOgmx8NChC17H4NAwN1cDxHEr8=;
+	s=korg; t=1797444931;
+	bh=Wy73K0CxJv1ca6SV43JKAjCcUt+GWuWaiAgViGrmXxo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hvxJ26MB/7SXyqfrd/TY94pJ3/NKuCN8r3xxYr6eAijp8KUWQPPtTdYLhoDrFSD4o
-	 n58+qI6e2HbszSMDRHKx+4S5vdSFgRfwsHc1F2QYdanHajD5yesGyMq1VWb/skkYal
-	 a2TyGcZzMPHVWHNnILyNfu/k7JhAsvSbgTUC6qvE=
+	b=ACm2QuG2N1Yr2P593PREStSxj3cXqUVgLrwNZ7Bh5c42tJZqW6cL+g+xFQ92WX1bY
+	 QgcrYGVFVx9KVP2bwWv5ltrmeFhCIjmfjlH1EWq0oe1oRcFlM0W/DkDABSCWa0CjAv
+	 oZN+aD6BWdyoeO7wpHftRkPSUkT7s7fMs+thT0hY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
+	Walter Weber <walter.weber@rwth-aachen.de>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 279/540] ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
-Date: Wed, 16 Dec 2026 15:48:56 +0100
-Message-ID: <20261216145253.905279716@linuxfoundation.org>
+Subject: [PATCH 6.1 280/540] ALSA: usb-audio: Fix Scarlett 8i6 Gen 1 router source numbering
+Date: Wed, 16 Dec 2026 15:48:57 +0100
+Message-ID: <20261216145253.932415622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,59 +67,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Walter Weber <walter.weber@rwth-aachen.de>
 
-commit 66adf342798fd3048eb89fabb141032c6fca2e66 upstream.
+commit 88b81036cdd3f0920fcc9e4317b854abfe2fc6a2 upstream.
 
-When an error happens at snd_pcm_hw_params() call, it tried to degrade
-to SNDRV_PCM_STATE_OPEN, forcibly call hw_free and release memories.
-This, however, shouldn't be done when the buffer is mmapped (happening
-only in OSS); otherwise it may point to stray pages.
+The router source numbering in s8i6_info is identical to the 6i6 entry
+and was never verified on hardware (it is marked "untested..."). On a
+Scarlett 8i6 1st Gen everything after the analog inputs is off by two:
 
-Add a check of the mmap at the error path and skips the state change
-and the buffer release when mmap is used.  It'll be released at a
-later point (at latest at releasing the file) in anyway.
+  - "SPDIF 1/2" select values 16/17, which carry no signal;
+  - "Mix A/B" select values 18/19, which are the actual S/PDIF inputs;
+  - "Mix C-F" select the actual Mix A-D, and Mix E/F cannot be
+    selected at all;
+  - the matrix inputs cannot be fed from S/PDIF.
 
-Since there is a small window in snd_pcm_make_ready() between
-snd_pcm_oss_change_param() and snd_pcm_oss_prepare(), an additional
-check is put in snd_pcm_oss_prepare() to catch the failing hw_params
-in the case above, too.
+The real numbering was measured on the device by routing known signals
+(PCM test tones, mixes with distinct gains, an S/PDIF out-to-in
+loopback) and checking which source value arrives in the capture
+stream:
 
-Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
-Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+  PCM 1-12      0-11
+  Analog 1-4   12-15
+  (no signal)  16-17
+  S/PDIF 1-2   18-19
+  Mix A-F      20-25
+
+Correct the offsets and enum lengths accordingly, and update the
+(currently unused) matrix_mux_init table to match. Values 16/17
+remain as placeholders (shown as "Analog 5/6") since the enum maps
+items to source values linearly.
+
+The 6i6 entry uses the same layout and is also marked untested. It is
+left unchanged since I have no 6i6 to verify it.
+
+Tested on a Scarlett 8i6 1st Gen (bcdDevice 2.60) with v7.2.11.
+
+Fixes: 76b188c4b370 ("ALSA: usb-audio: Scarlett mixer interface for 6i6, 18i6, 18i8 and 18i20")
 Cc: stable@vger.kernel.org
-Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Signed-off-by: Walter Weber <walter.weber@rwth-aachen.de>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261203113424.1222171-2-tiwai@suse.de
+Link: https://patch.msgid.link/20261018112012.41807-1-walter.weber@rwth-aachen.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/oss/pcm_oss.c |    4 ++++
- sound/core/pcm_native.c  |    2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ sound/usb/mixer_scarlett.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -1154,6 +1154,10 @@ static int snd_pcm_oss_prepare(struct sn
- 	int err;
- 	struct snd_pcm_runtime *runtime = substream->runtime;
+--- a/sound/usb/mixer_scarlett.c
++++ b/sound/usb/mixer_scarlett.c
+@@ -676,7 +676,11 @@ static const struct scarlett_device_info
+ 	}
+ };
  
-+	/* previous hw_params failed? */
-+	if (runtime->oss.params)
-+		return -EBADFD;
-+
- 	err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_PREPARE, NULL);
- 	if (err < 0) {
- 		pcm_dbg(substream->pcm,
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -865,7 +865,7 @@ static int snd_pcm_hw_params(struct snd_
+-/*  untested...  */
++/*
++ * Router source numbering, measured on hardware: PCM 1-12 = 0-11,
++ * Analog 1-4 = 12-15, 16-17 carry no signal (shown as "Analog 5/6"),
++ * S/PDIF 1-2 = 18-19, Mix A-F = 20-25.
++ */
+ static const struct scarlett_device_info s8i6_info = {
+ 	.matrix_in = 18,
+ 	.matrix_out = 6,
+@@ -685,15 +689,15 @@ static const struct scarlett_device_info
  
- 	err = 0;
-  _error:
--	if (err) {
-+	if (err && !atomic_read(&substream->mmap_count)) {
- 		/* hardware might be unusable from this time,
- 		 * so we force application to retry to set
- 		 * the correct hardware parameter settings
+ 	.opt_master = {
+ 		.start = -1,
+-		.len = 25,
+-		.offsets = {0, 12, 16, 18, 18},
++		.len = 27,
++		.offsets = {0, 12, 18, 20, 20},
+ 		.names = NULL
+ 	},
+ 
+ 	.opt_matrix = {
+ 		.start = -1,
+-		.len = 19,
+-		.offsets = {0, 12, 16, 18, 18},
++		.len = 21,
++		.offsets = {0, 12, 18, 20, 20},
+ 		.names = NULL
+ 	},
+ 
+@@ -710,7 +714,7 @@ static const struct scarlett_device_info
+ 
+ 	.matrix_mux_init = {
+ 		12, 13, 14, 15,                 /* Analog -> 1..4 */
+-		16, 17,                          /* SPDIF -> 5,6 */
++		18, 19,                          /* SPDIF -> 5,6 */
+ 		0, 1, 2, 3, 4, 5, 6, 7,     /* PCM[1..12] -> 7..18 */
+ 		8, 9, 10, 11
+ 	}
 
 
