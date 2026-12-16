@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438183;
-	b=ToSg+boJtKBeo+OVGigIBJbRkw/eeDdv/2dqBhAdKYKAKa2qkROzv4VjLsDKHuwXzz+Z
-	 f0OBIeLZ+id5WywJNgrOHOychvdQVUQdBEcDGQ89BSTWxIdNBeXte2ynhoZY5lldsg+N2
-	 j/yZuVR7UxS8y0dXWdoR3uji0hxeqEPCQALOqKlN3t97a6PvODdm8nGlFIOR3eh7kmEBs
-	 Z5OGE/PF9XiA/m1eryp9b5lRMi/7QbqbsYbTsWqSX3ClZctj/c7Sqd+j1pFt/fnjj6kUY
-	 pz+t8+9q7o+LsIx/OpD/VJ4+U6us7mSfD9LRQVkkKFmI5CQ2TgoKzTAF0Ww2YAqELmw==
+	t=1797438186;
+	b=oJ1G/pYKDKeE52DubfjKjyYz9SE1PkY2VxokL+q6uqVbUvWCc+nTZUhc3GH66pG3DWVU
+	 DrYCqQQpEp6ccJs5tDuvzeDLaFjfCMoindYUKdaOr0SsBlpoWgL3k1EIoxUBpiXWnpvRX
+	 4gv29xSz0bhK0Za+FX/lwxTf75oI28CQxvg155tXBLY4Ve72WDH9Io1LetOv29SPWIm7J
+	 G0YtslmhUE/H00Vmuzr/CNGGHCa+Q13QB4GkXZGxoPjnIo6fBxOHE/VMXXErfoqrdShO8
+	 bRCyiJr9+LiiFKSrD5Ad0zsSLAd5ZLT54PWT8fi9qWsdkcWhT8BXSsOoWHUYCxl0EWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438186;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=46fCNnurqOpjSevsH4QpuUTcodBnNVuwTXIl7XCotEQ=;
-	b=BpHMD59Mbo9+UOrCc+tX80ZrQik4AfgUK8N34jryIw5+eQk+IvYefF0H3AaMDbkKVnLw
-	 Y5d7xLNN/2f8zd4gnYiZ57moiCInB6wUHgxPpFUjo5c4YfKFshSCUFXz5U2tzVsYNzASx
-	 PuNWmlONEPZHYa5ZHRc44i5mLZHskB4COnISkSTTuy81gBtHf83Wo8u5jHqtR93FBB+o2
-	 cIHQWAs4m/LbGfFSUWuq5EcTAwVNVFS2V3i45vD4e8oJBT5e5WZTtHK3rGXUi7so1czQm
-	 dHXCuJhVzs0mNsFvkyVy1gdsGZAkB1G+lnw/nusWNg3A8Qt1VFHhZuVjjrz+ApGq0oA==
+	bh=ijLqJ2Zwbj6ZqTaxtqvJUxCIMraMziyVwukGGrkK8uQ=;
+	b=eXteI5oJE5AcA9HBoM+kJEGSqKlpnCOgtqfdIw3NP/zv9+p+6cDvSyzX/QdJGm0UW352
+	 3H08vTYoljCOwl6qgyjJmthl9dL6Mht0/YYVhSuUiHWD23cPeSrJoDYag08lcYkG+KFyL
+	 PPw+E+7VBYvavxAepmcat5tAVRcjfevVKvzCeN1XREX8/q00f/TKTS5drFZ6tTgz9g1yX
+	 xc0EAhXCEa/AOrcPxtSjotiq9bs8qEo5zAYKqmZQd1NLcMmmvTE5R5ZaCGV8IgJAylmUX
+	 sM1EYqiRco53jr3hIJ9uaj6mHnvuo8RrmmVwskvqFsfMWeiirFETjwR8gKGH/ZqI4tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ie3j++3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L5K64aIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE661606A326;
-	Wed, 16 Dec 2026 16:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFFF606A31D;
+	Wed, 16 Dec 2026 16:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ie3j++3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5B01F01562;
-	Wed, 16 Dec 2026 16:23:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L5K64aIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DD81F00936;
+	Wed, 16 Dec 2026 16:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438183;
-	bh=46fCNnurqOpjSevsH4QpuUTcodBnNVuwTXIl7XCotEQ=;
+	s=korg; t=1797438186;
+	bh=ijLqJ2Zwbj6ZqTaxtqvJUxCIMraMziyVwukGGrkK8uQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1ie3j++3crmWwaFONW4NRrjL25JMhW4wKe+KBo6mPYo2O8LGCJveXMznQfqxSN6wq
-	 6P3q7zs4FP8DpEIXax49CYu3vN/Fg/k4l60lweIJ2lv/bhIbS6WFJFQf01gVcgNv6d
-	 uopxKOCqqRfeaaiwuyV1yTXRwM2Feu/ONwpIjdhU=
+	b=L5K64aIWaUSrDgViJM9+vVunKpSR7FpmGKHP040qz2bgDO33NaHHL3/apOeCLOnb5
+	 SQglQ2DqdNpwz4hUFu6y59+2uD7uCmYiB3tQWMvdtqSXv+uJ2FnehgJEUqQzrobskI
+	 EGQe+yUuMD2ttO1UhCHqF35NrvqUe8Ue975b9IaM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 252/986] bpf: Fix verifier model mismatch on __sk_buff.remote_port narrow read
-Date: Wed, 16 Dec 2026 15:41:51 +0100
-Message-ID: <20261216145335.443843851@linuxfoundation.org>
+Subject: [PATCH 6.18 253/986] ublk: validate all parameters for zoned devices
+Date: Wed, 16 Dec 2026 15:41:52 +0100
+Message-ID: <20261216145335.464719252@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,64 +70,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-[ Upstream commit 4722bac72de6f220e3e89fad04588ce606d49e6e ]
+[ Upstream commit 78c4f290e2637f8039e2124a174a24a341b38b1e ]
 
-On little endian, the ctx access conversion for __sk_buff.remote_port
-loads the 16-bit skc_dport and shifts it left by 16, producing a
-4-byte value of up to 0xffff0000.  It reports its width through
-bpf_target_off() as 2, the member size.
+ublk_validate_params() returns as soon as zoned parameters are valid,
+skipping the subsequent DMA alignment, segment and integrity checks.
+SET_PARAMS therefore accepts combinations that it rejects for a
+non-zoned device, including integrity parameters without UBLK_F_INTEGRITY.
+Invalid parameters may reach disk creation or advertise an integrity
+format that the server cannot access.
 
-A 2-byte read is a narrower load of this 4-byte ctx field, but the
-fixup pass only masks the result when the access size is smaller
-than the reported width, so the masking is skipped.  The verifier
-models the register as [0, 0xffff] while the runtime value is
-[0, 0xffff0000].  Arithmetic the verifier folds to a constant can
-therefore take any 16-bit port value at runtime, enabling
-out-of-bounds reads and writes relative to map values.
+Continue checking the remaining parameter types after successful zoned
+validation. Preserve the zoned validator's errors and the requirement
+for zoned devices to supply zoned parameters.
 
-Report the real produced width (4) so the fixup pass applies the
-usual RSH/AND masking to narrow reads.  Full 4-byte reads are
-unaffected.
-
-Fixes: 8a31db5615667 ("bpf: add access to sock fields and pkt data from sk_skb programs")
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261105060331.1912252-1-bsdhenrymartin@gmail.com
+Fixes: e84025d2a9cb ("ublk: add DMA alignment limit")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
+Link: https://patch.msgid.link/20261115003349683IFDCSTYhPzQtBozUiO8qN@zte.com.cn
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/block/ublk_drv.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index de0efafe87cfa..b21b3cd2e4481 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -10109,13 +10109,19 @@ static u32 bpf_convert_ctx_access(enum bpf_access_type type,
- 	case offsetof(struct __sk_buff, remote_port):
- 		BUILD_BUG_ON(sizeof_field(struct sock_common, skc_dport) != 2);
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 613ffa2fba849..ec9778c2945df 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -632,10 +632,14 @@ static int ublk_validate_params(const struct ublk_device *ub)
+ 	if (ub->params.types & UBLK_PARAM_TYPE_DEVT)
+ 		return -EINVAL;
  
-+		/*
-+		 * The converted value is 4 bytes wide, not 2: on little
-+		 * endian the 16-bit port is shifted into the high half.
-+		 * Don't use bpf_target_off() here, it would report the
-+		 * member size and the narrow-load masking in the fixup
-+		 * pass would be skipped.
-+		 */
-+		*target_size = 4;
- 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
- 				      si->dst_reg, si->src_reg,
- 				      offsetof(struct sk_buff, sk));
- 		*insn++ = BPF_LDX_MEM(BPF_H, si->dst_reg, si->dst_reg,
--				      bpf_target_off(struct sock_common,
--						     skc_dport,
--						     2, target_size));
-+				      offsetof(struct sock_common, skc_dport));
- #ifndef __BIG_ENDIAN_BITFIELD
- 		*insn++ = BPF_ALU32_IMM(BPF_LSH, si->dst_reg, 16);
- #endif
+-	if (ub->params.types & UBLK_PARAM_TYPE_ZONED)
+-		return ublk_dev_param_zoned_validate(ub);
+-	else if (ublk_dev_is_zoned(ub))
++	if (ub->params.types & UBLK_PARAM_TYPE_ZONED) {
++		int ret = ublk_dev_param_zoned_validate(ub);
++
++		if (ret)
++			return ret;
++	} else if (ublk_dev_is_zoned(ub)) {
+ 		return -EINVAL;
++	}
+ 
+ 	if (ub->params.types & UBLK_PARAM_TYPE_DMA_ALIGN) {
+ 		const struct ublk_param_dma_align *p = &ub->params.dma;
 -- 
 2.53.0
 
