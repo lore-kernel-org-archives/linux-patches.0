@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444802;
-	b=hzLrFRIWsZgbYk7Z5HaMoqFnax4JbRDeq/ZZiVgZBv/EmohitKKbGmGSgB7LZKu/p+08
-	 1O9vNoHFnAudFS6cI7LEmVb1O+Tw7lY22HUPRA0Uk+UAHxQHlb3W+/gkJDJ0KJJFmrISp
-	 ADtAobcuo1m7PexQIt09AM10QV0B/2l/xSW1CQ6IUXZYXF5xVDnOuxir6vAXUZxmN+6bX
-	 1QNRHRUdWdcw7fBpxBMDvJFzdzQKzmNYuzKeqqITh+jwUXQpTN04+29OXJcx9+V83CeBa
-	 kg4dhUTYA2WWERHKAMVlH088A4BhSdszzaIAxuInUivNfOdlBksIew56PJ77mQ6dNYA==
+	t=1797444805;
+	b=u87hI/hUSF1XXIMu0f5Ct8u3qCUj1gnw5LXjelym/ljqKDnsTfFZ59ZuwOnns8smgNr1
+	 BodIkwJeGUHg6S+FSFVCNqcyOt+hx+lby2EfXx2vNCThpNVv/xsFCis7EQJ+YBHF+oWvL
+	 cYWyG50szVq4ZCTYZNeHb4mUfa1XEH8CJDnyGISfbrDq9NqdAV2ExjBQlmwHGr4Ej8Bwb
+	 lLuZFvhitOw1ZziMDxfAtZlF4LOVtvsGJb2MkSOJKbDCX+9po0MJCuTx3k1KH+rJWh0G8
+	 yuUWb4/8Y9e7U0dpBoBHdsU3hOwzQYHPG9paqy0GV+KlnXTo6cckJYejJ6wyFMIh+lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444805;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KPyjkbkbft92v47bXMSa9Tatn501UTFWoyNOFAJrPdU=;
-	b=fZC34qPaHnp5kpDGlhnkmLOqCEAmHGhtfzPEASdVUWrBY4eIlOgMoxeedS0gNm81Vi64
-	 NJ6ASNhnFSXjguoTm7O+rbREvC79WKwg5QKlfxikJvZg5575ui/Y+N9UwqNZJVns4ND/v
-	 ObwxfVs0Vy500bLfBrzCAgA8O5qpFh9TYu9/bFiy+4PfGnU5NgjsKsiGg0ZTldtpxy4D1
-	 L1VEUfZkFejDQsQzrpZWNIhL06f6popBgT0pPp8TqWcz1bgue0Vb5/jSPNGNpfGsNkZvs
-	 p+Ee09OkfE9QbkB9jrIhlhqU55zEU7SMn6xL93VVV6s9U86n1bmsOl8h5dio/gIzLfA==
+	bh=mFS4Aa8Hjql+tWetR0DsEU/ST/ac15rPWPSptvs6S5s=;
+	b=fx0UpgQwja2f8ZHdwG24YscyiFtDK7O0PN/lpJXfQ93fWjDpu/Kxa0FliLkNNlxGbFAR
+	 zVcnObL6Ri2404ugtu//z12erbPLltwYVxTc1IVDKO9CWk/jAtilt7FPzf3Hi/38VI4YQ
+	 N/h7Flt8xnhLZUk5M+dyx502KhGSh95Clgn0fq5i+I/3+PVReJc5VuOYWC+qyiwjsFSRF
+	 zJODDd7oSeO2S27+Q644JVRpyiSPfj5JtJWT3Hlh+Ct5fP9+NqZAGjKxf2bXEcrGlaDTe
+	 h57gOxODE7q8PMds7a55McWRQ5OXLnt0IPKdiNw9ON/rLsN1AGXxhCW5zp/4d2E76Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nK+tX1vi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lZABtlIh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DFA606A324;
-	Wed, 16 Dec 2026 18:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79DC5606A336;
+	Wed, 16 Dec 2026 18:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nK+tX1vi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAFEC1F00936;
-	Wed, 16 Dec 2026 18:13:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lZABtlIh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD03C1F00936;
+	Wed, 16 Dec 2026 18:13:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444802;
-	bh=KPyjkbkbft92v47bXMSa9Tatn501UTFWoyNOFAJrPdU=;
+	s=korg; t=1797444805;
+	bh=mFS4Aa8Hjql+tWetR0DsEU/ST/ac15rPWPSptvs6S5s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nK+tX1vi9ywGcZbAMvkhUCBdtHQYOrYcoKTg6+nwTdjSDGwcRwoEZgt/BGKprs53t
-	 WiVZORkAnfQETnb7honjbPIeELKHVTFeco39v9lX0177gaswRFh9ynLWKCtHAtMRrG
-	 sLzZRGKyz6g7PNqePI2eP+hP8UK7QshM4dKjdeWc=
+	b=lZABtlIhWD9T7itswzfrPzrB9OaWGQL0uIv7KXWeKJFbisMySzl+jKMEyH4OxI/C/
+	 2eyLUSt2MmOKzMeadaVcbC0XqaNlO0/7mi2iNpXLjau0zzmgzriXfD/4mNo1/9oT4o
+	 wvEORHhP3o2PXfM02E2MhJ/nueRAIiBeUKP/oGUw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	David Carlier <devnexen@gmail.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	Yael Chemla <ychemla@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 235/540] tracing/filters: Fix MATCH_END_ONLY on dynamic char arrays
-Date: Wed, 16 Dec 2026 15:48:12 +0100
-Message-ID: <20261216145252.760004744@linuxfoundation.org>
+Subject: [PATCH 6.1 236/540] net/mlx5e: Avoid WARN_ON when configuring MQPRIO with HTB offload enabled
+Date: Wed, 16 Dec 2026 15:48:13 +0100
+Message-ID: <20261216145252.785051383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,81 +73,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Carolina Jubran <cjubran@nvidia.com>
 
-[ Upstream commit 0007fdb4c997937d7c89f945c718f0605f9b7d04 ]
+commit 689805dcc474c2accb5cffbbcea1c06ee4a54570 upstream.
 
-regex_match_end() assumes the length counts a trailing NUL, which is
-wrong for a __dynamic_array() of char. On xfs_lookup,
-'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
+When attempting to enable MQPRIO while HTB offload is already
+configured, the driver currently returns `-EINVAL` and triggers a
+`WARN_ON`, leading to an unnecessary call trace.
 
-Replace it with regex_match_end_str(), which uses strnlen(), for all
-MATCH_END_ONLY filters and give that the regex_match_end() name.
-Rename regex_match_end_dynstr() to regex_match_end_dyn() to match.
-The char pointer path passes strlen() + 1, so it is unaffected.
+Update the code to handle this case more gracefully by returning
+`-EOPNOTSUPP` instead, while also providing a helpful user message.
 
-Link: https://patch.msgid.link/20261204040238.5221-1-devnexen@gmail.com
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
+Reviewed-by: Yael Chemla <ychemla@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ adapted to 6.1.y: pass extack from mqprio_init through the offload ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 24 ++++--------------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 7 +++++--
+ include/net/pkt_cls.h                             | 1 +
+ net/sched/sch_mqprio.c                            | 5 ++++-
+ 3 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index df4b0b88671e8..232565dccf6ac 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -941,16 +941,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
- }
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 6ac4194cfa3dc..7629775e91c3b 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -3539,8 +3539,11 @@ static int mlx5e_setup_tc_mqprio(struct mlx5e_priv *priv,
+ 	/* MQPRIO is another toplevel qdisc that can't be attached
+ 	 * simultaneously with the offloaded HTB.
+ 	 */
+-	if (WARN_ON(mlx5e_selq_is_htb_enabled(&priv->selq)))
+-		return -EINVAL;
++	if (mlx5e_selq_is_htb_enabled(&priv->selq)) {
++		NL_SET_ERR_MSG_MOD(mqprio->extack,
++				   "MQPRIO cannot be configured when HTB offload is enabled.");
++		return -EOPNOTSUPP;
++	}
  
- static int regex_match_end(char *str, struct regex *r, int len)
--{
--	int strlen = len - 1;
--
--	if (strlen >= r->len &&
--	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
--		return 1;
--	return 0;
--}
--
--static int regex_match_end_str(char *str, struct regex *r, int len)
- {
- 	int slen;
+ 	switch (mqprio->mode) {
+ 	case TC_MQPRIO_MODE_DCB:
+diff --git a/include/net/pkt_cls.h b/include/net/pkt_cls.h
+index 7ab833b41d05f..cda1cb775e2a5 100644
+--- a/include/net/pkt_cls.h
++++ b/include/net/pkt_cls.h
+@@ -834,6 +834,7 @@ struct tc_cls_bpf_offload {
+ struct tc_mqprio_qopt_offload {
+ 	/* struct tc_mqprio_qopt must always be the first element */
+ 	struct tc_mqprio_qopt qopt;
++	struct netlink_ext_ack *extack;
+ 	u16 mode;
+ 	u16 shaper;
+ 	u32 flags;
+diff --git a/net/sched/sch_mqprio.c b/net/sched/sch_mqprio.c
+index b99e0fe0229cf..97be58109027b 100644
+--- a/net/sched/sch_mqprio.c
++++ b/net/sched/sch_mqprio.c
+@@ -283,7 +283,10 @@ static int mqprio_init(struct Qdisc *sch, struct nlattr *opt,
+ 	 * supplied and verified mapping
+ 	 */
+ 	if (qopt->hw) {
+-		struct tc_mqprio_qopt_offload mqprio = {.qopt = *qopt};
++		struct tc_mqprio_qopt_offload mqprio = {
++			.qopt = *qopt,
++			.extack = extack,
++		};
  
-@@ -964,7 +954,7 @@ static int regex_match_end_str(char *str, struct regex *r, int len)
- 	return 0;
- }
- 
--static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+static int regex_match_end_dyn(char *str, struct regex *r, int len)
- {
- 	int slen = strlen(str);
- 
-@@ -1569,18 +1559,12 @@ static int parse_pred(const char *str, void *data,
- 
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
--			if (pred->regex->match == regex_match_end)
--				pred->regex->match = regex_match_end_str;
--
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
--			if (pred->regex->match == regex_match_end) {
--				if (!field->size)
--					pred->regex->match = regex_match_end_dynstr;
--				else
--					pred->regex->match = regex_match_end_str;
--			}
-+			if (pred->regex->match == regex_match_end &&
-+			    !field->size)
-+				pred->regex->match = regex_match_end_dyn;
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+ 		switch (priv->mode) {
+ 		case TC_MQPRIO_MODE_DCB:
 -- 
 2.53.0
 
