@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440669;
-	b=wExfp2w2Q6GFpgqOcHpWEMmBwiR891FmaCs4786T5Cn9+g1a8XZ9JnLFFaATbra1zF6n
-	 tvbdI7M9qpNmo8Ne0MXl3td6DG9k6v3kdVdbhfWA5Xwp7YSLk+KqMPr615gRGECHscGgt
-	 WgNb/Ebe/2iLaZ8Ibk6kzwUYUtBE9Kz5Jim3+omstsBMykSyBnSMUX7HiTn0Of5wAQKBy
-	 ONXFdDWuw9igT66JvjJjQdpJhsFNhQetvH+AJIvFFlmke9Nu3+sl+/hOcqdLTb1qWMrIm
-	 /aicDTK75Ktqfv6IsF6ZV6/Otn66zWn6DVPzRofPEx9WASQZnNCfO6hSBKxD523Iu/g==
+	t=1797440672;
+	b=snmOKbTNiZ4d4Sfnm0J+r4npp23/HiB1LN/ebh7lfi6IjKKyegSzNgVJRwQ+YGzczMwO
+	 szo5yGSnv13OlAoov1yBjR0yW1M/wYddHDb4GFwDAEJf+0iq+dycUp1e1venm598e6W9l
+	 Z24m8jrwCWmJTrFWScs6ku6G0MFhXKs5My+bmD13ix02lrHtPuICiDg9x+9gl5ZYm9b/B
+	 m/pxRQzvmbXOxmooz1z5BDHkhn7RuerL3Q7vdeOIk5CM4EA8jnP9nRtGL/i+xlDUlorVi
+	 OoSjABe78sgbu3kTmeKY4VnZbpumrEOv7HnhNkyfd7/iXlvYVizqhaWV+TkdJCQ7WsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440672;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kiZs3WkfiyT3lT+JJgiumZoqXdJQcRQQW5GMJmcaVDM=;
-	b=4J2WUSCGURTn5DRzOyW4+VC6R2MHYi07Xl3QlQssX7vB5tgoqyPV8t0te2e8lB72ZpYq
-	 xb5EsqycSSNwjRBC9B3TpX9BfmUN5FlaF/lucU2ARYi9I+nSV+2f/PS1cCkYSaOMzcR5Z
-	 +lcJRgNdARhJ3gZ0+KCMNpiN73fps1wxW7Tn0yXQ9b3Q0Qbza1QdNj2AVO1LJJMRgy7ln
-	 JFBak5WGt0Wi4jt/B/T5QSivtm7JnqDOc0Dn4D7A3ceN4bRjVest43hKVV/v2Hl1b9lz0
-	 ArIwLmf+yKewiN8WCgPhh9lbsDuVpUpag+jJ4XP4nm6JScR8IvB3+rAYR9WxQ6pGiTg==
+	bh=RrDx7x1h9r3X/+g+1IYDrCl0WbLqsKwCEhWwdJZlYsY=;
+	b=CWggW4UsR9bgjMt8dgnQnvpAWo3oDlYfVeBA/tr1MOCkizQDNdLND6WGKBgnIRviq3Wp
+	 eNtH1R0YnKyVUwPCPDzWGhlAPPtUQ1eUjOjpCRi3Jd0DLmPIjiNppo0vtkVdlY0PTc5wF
+	 9xvUh2coTieE07Sm+gOQXRMqWvytMq53Rfo3hTlCa7FfOLb96ry4W8EG8DI0S4yhA0mh/
+	 rs6DuGBDx6MiiRHZ73E693OSU3PwOBodHjID2qCD/dPq78C6ve7Lcy91StLgK9zQOPtEg
+	 2JWBJ5hpY9IoqGTRZfEmM3H5SxKMa42y2X4W3ZlnlHnzjuZq0J6QLJN1ZVWQ+uKYVHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v7dvkAnk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TwTn2XKl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D93606A321;
-	Wed, 16 Dec 2026 17:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CF9606A31D;
+	Wed, 16 Dec 2026 17:04:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v7dvkAnk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6A301F01562;
-	Wed, 16 Dec 2026 17:04:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TwTn2XKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDB291F01562;
+	Wed, 16 Dec 2026 17:04:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440669;
-	bh=kiZs3WkfiyT3lT+JJgiumZoqXdJQcRQQW5GMJmcaVDM=;
+	s=korg; t=1797440672;
+	bh=RrDx7x1h9r3X/+g+1IYDrCl0WbLqsKwCEhWwdJZlYsY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v7dvkAnkGoIeJ432aLlmmrEAsrGvU6yagcUbZrPpKX3ptpy5xr9Ekqyp3rQxyvK7c
-	 QWaorvolRlAWHELtX7PcqRFY2h/YyHEfxnLY8MUtT0YMoniO5rVa9p+3T2pNHQTdKj
-	 IIUI5k9iLLBM2xWF5NAPs3EBhvazhwEHhPEpgxvE=
+	b=TwTn2XKlk2K93UlVAQYCpSe6nGYz+EFqkZ01EwjiLszzU+g3gz8XoGcblNg9l239x
+	 Ynasjgs5xYINW+OYVJBw8WH4le6ObjdxRPsoz404kxMDzp61ipXOIWJ8OUmHmg0b+V
+	 Jef9MKrBvefHuU+HOebBqpe5CZ4UGZrW03/NbS9o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ryosuke Iwahashi <ryosuke@ikotaslabs.com>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 152/747] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
-Date: Wed, 16 Dec 2026 15:43:42 +0100
-Message-ID: <20261216145309.776455569@linuxfoundation.org>
+Subject: [PATCH 6.12 153/747] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
+Date: Wed, 16 Dec 2026 15:43:43 +0100
+Message-ID: <20261216145309.800932728@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,48 +70,106 @@ Content-Transfer-Encoding: 8bit
 
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit 1901011103a18bdbc053aed43d82ab725e5fab9e ]
+[ Upstream commit e048a66805d89abb1694a6cdb3353a0ec2322792 ]
 
-find_prev_fhdr() is modeled after ipv6_skip_exthdr(), implement limit
-checks here too. This patch is an extension of commit 3744b0964d52
-("ipv6: Implement limits on extension header parsing") that says:
+nf_ct_frag6_reasm() resets the transport header to the fragment header,
+this is confusing the stack in case an IPv6 extension header precedes
+the fragment header.
 
-"The loops have no iteration counter, relying solely on the packet length
-to bound them. For a crafted packet with 8-byte extension headers
-filling a 64KB jumbogram, this means a worst case of up to ~8k
-iterations with a skb_header_pointer call each."
+Do not use the transport header when dealing with fragments, simply
+adjust the transport header after the frag_hdr is removed on reassembly
+if it was set.
 
-This bug has been found by code inspection.
+Heavily based on patch by Ryosuke Iwahashi.
 
-Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
+Reported-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+Link: https://patch.msgid.link/d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com/
+Fixes: 6aafeef03b9d ("netfilter: push reasm skb through instead of original frag skbs")
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/netfilter/nf_conntrack_reasm.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/ipv6/netfilter/nf_conntrack_reasm.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
 diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 6f17cabf82e45..cce6262ef21d6 100644
+index cce6262ef21d6..ecc8b3c325a6c 100644
 --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
 +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -405,6 +405,7 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 	int start = netoff + sizeof(struct ipv6hdr);
- 	int len = skb->len - start;
- 	u8 prevhdr = NEXTHDR_IPV6;
-+	int exthdr_cnt = 0;
+@@ -320,8 +320,9 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
+ 			     struct sk_buff *prev_tail, struct net_device *dev,
+ 			     int *refs)
+ {
++	int payload_len, unfrag_len;
++	struct frag_hdr *fhdr;
+ 	void *reasm_data;
+-	int payload_len;
+ 	u8 ecn;
  
- 	while (nexthdr != NEXTHDR_FRAGMENT) {
- 		struct ipv6_opt_hdr hdr;
-@@ -417,6 +418,9 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 			pr_debug("next header is none\n");
- 			return -1;
- 		}
-+		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-+			return -1;
+ 	inet_frag_kill(&fq->q, refs);
+@@ -348,14 +349,20 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
+ 
+ 	/* We have to remove fragment header from datagram and to relocate
+ 	 * header in order to calculate ICV correctly. */
+-	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
++	fhdr = (struct frag_hdr *)skb->data - 1;
++	skb_network_header(skb)[fq->nhoffset] = fhdr->nexthdr;
+ 	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
+ 		(skb->data - skb->head) - sizeof(struct frag_hdr));
+ 	if (skb_mac_header_was_set(skb))
+ 		skb->mac_header += sizeof(struct frag_hdr);
+ 	skb->network_header += sizeof(struct frag_hdr);
+ 
+-	skb_reset_transport_header(skb);
++	/* Adjust transport_header if it points to the memmove'd area. */
++	if (skb_transport_header_was_set(skb) &&
++	    skb_transport_header(skb) < skb->data)
++		skb->transport_header += sizeof(struct frag_hdr);
 +
- 		if (len < (int)sizeof(struct ipv6_opt_hdr)) {
- 			pr_debug("too short\n");
- 			return -1;
++	unfrag_len = -skb_network_offset(skb);
+ 
+ 	inet_frag_reasm_finish(&fq->q, skb, reasm_data, false);
+ 
+@@ -368,8 +375,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
+ 
+ 	/* Yes, and fold redundant checksum back. 8) */
+ 	if (skb->ip_summed == CHECKSUM_COMPLETE)
+-		skb->csum = csum_partial(skb_network_header(skb),
+-					 skb_network_header_len(skb),
++		skb->csum = csum_partial(skb_network_header(skb), unfrag_len,
+ 					 skb->csum);
+ 
+ 	fq->q.rb_fragments = RB_ROOT;
+@@ -452,7 +458,6 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
+ 
+ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
+ {
+-	u16 savethdr = skb->transport_header;
+ 	u8 nexthdr = NEXTHDR_FRAGMENT;
+ 	int fhoff, nhoff, ret;
+ 	struct frag_hdr *fhdr;
+@@ -481,9 +486,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
+ 	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
+ 		return -ENOMEM;
+ 
+-	skb_set_transport_header(skb, fhoff);
+ 	hdr = ipv6_hdr(skb);
+-	fhdr = (struct frag_hdr *)skb_transport_header(skb);
++	fhdr = (struct frag_hdr *)(skb->data + fhoff);
+ 
+ 	rcu_read_lock();
+ 	fq = fq_find(net, fhdr->identification, user, hdr,
+@@ -497,10 +501,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
+ 	spin_lock_bh(&fq->q.lock);
+ 
+ 	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff, &refs);
+-	if (ret == -EPROTO) {
+-		skb->transport_header = savethdr;
++	if (ret == -EPROTO)
+ 		ret = 0;
+-	}
+ 
+ 	spin_unlock_bh(&fq->q.lock);
+ 	rcu_read_unlock();
 -- 
 2.53.0
 
