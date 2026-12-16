@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439930;
-	b=dncyu8hwk6WfNi+TeWaRrzNAo/U5QA/o4s0PAF0eYA4GDZxiMAXcj93VOMyurQPw4ueN
-	 OjWjFLel/mmRRr0YUKfErJA5cUYudGHpYJ5RKi+xLRjNa+34kEJw+ebVIhHMwIVPFhu/5
-	 j8sTXGioSKmU4a6w78t3J3H4Sqewy91EPuwCIUQLNirXGsrZby+D8tWdpfJbMLZu9gQkj
-	 8mL+lO62NAD4F8p54lOp2tLfn9+Xpyvu6Rz+ytSXKp7xW34RPD76vYiLfY+kUHN7A9rFl
-	 rDnXqIcnQUbVMVx8xrEAh/D8EuSZ7dtE1AWH8gXjNmbAqSQ8itFUwKr1RNA/egTbV/g==
+	t=1797439933;
+	b=QrAS/G7snKBjPi9Qh/S1ZxDwEVmxQgLsB0Nz5AITh3Rim1J/T+QufXrXTBkrEXEK5UXr
+	 AqYdLfka994MUZUFszneXatWmcUbKVKB1WhPm2cNL2My0G8MgSSPnS8PLSXe0WuK2CxJs
+	 1BSQLe4aQyCJ4CciQOlcOFyec7bWflVfrXXfKmUQo7NUACVtBMQCT5dYdo1PzPsFqG8j3
+	 5ZD8o7Eo+wJNAhcsxGFWlqMkQWvfjfaKdTp9HSYC1U2bHfKWOl91+BVXSpHB89TfVNq1F
+	 EDGKOFkn4371HyCKUVuyv2ae043nqkcYWeXJw6Rw8Zyy84XBXn0E3QWEnM5ChVK21RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8PrGkyIYXN/GtmnnSA7+dyS02NGWf31I6KqV2OTTcD0=;
-	b=IyOnhngMaHZQyVROD41U2M17Ee75kcfmH3zMRWpImVS40LQXbUqRiqxnEQ5g7RPSp2Ha
-	 XtgRvcwPHcPmDcck9EdMa+ujeYIuQb5QwQlF14Rdgy6WkanKfaaBTdfYV8D8UzEj2gKRe
-	 eMcshMWORTKAdIAFCee/TKUWDqlCecZpTsJ2YmGTkFgey+rEZZFp8zlrE4lK3i+0rLGeh
-	 sPsJn3Z/0xZvKBJL0WGZWH3BxHmL/TE//8REX6UjHk6V3CDZF2276o1OHVQuDZ8Im379g
-	 DDq4O8L22egSxK1WG2aL8ONr8fcWU0fVRw9oT/VpZRaryArZq4ox1wzBT7mfnTgxoew==
+	bh=RhZLbDizfKRzksm+jfWKftCfa/puSFDxZs6zpqVISd4=;
+	b=0JYpOI4yjvDky+rP4UQ73is1cJw4Znv2khbi8FvieFMixZzvkukFClm6iy4MkdGUYV3n
+	 5jDUuKeDmTG+s4/KLjOGBt5x19PVrN0FcfOBZRhsNQKh8h2twOnGAqggHluSHK0XMd8H+
+	 UN1zuouhMtry6QkDPSL3OT2HTFmGU47BghCviLdtFhNeoqAQ3YWCgJZZgnMUFgvtahe30
+	 IeEOGsswNeQJcbmI1on4q2UGUzljPlXufTJeGPFzpTXCn4qacm9lEPf4bKa6374biuqGV
+	 lBKkf7B7975PGSSbuYuwrO4JF+iV60dmiwzd63+xrhbZi8Vi0xS0wT5MSq8SRGlTILA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RN297SDE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1LmArBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6801A606A320;
-	Wed, 16 Dec 2026 16:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29571606A31D;
+	Wed, 16 Dec 2026 16:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RN297SDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB0F01F00936;
-	Wed, 16 Dec 2026 16:52:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q1LmArBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DECF1F00936;
+	Wed, 16 Dec 2026 16:52:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439930;
-	bh=8PrGkyIYXN/GtmnnSA7+dyS02NGWf31I6KqV2OTTcD0=;
+	s=korg; t=1797439933;
+	bh=RhZLbDizfKRzksm+jfWKftCfa/puSFDxZs6zpqVISd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RN297SDEOrgJWjmlYSyoS1Mims4Vun1IKGSGA2umcpgaNYlBJG7Qf0fjqvbf4IToW
-	 PI7IYfxleZtawoyJlhMIGXEhSCbUnx0dyqfP7qFHJ2yriSkPDVnZx3PEi9+Irci3nt
-	 3Fg9bSIyIDprwLpthOnqyxiCZxaJIXLYj2IsF+ew=
+	b=q1LmArBY+ZpxC1SmH4tkhzv4diY0bTPLe1iIKfuohotYSZ4gNdIp+yEof7F6osHpQ
+	 zrakhlpZ/o006hQAfZY7spqvocCQEMyRxAONMOCZSbqUdMz6D2tH+zE7S6iOM7ZAPF
+	 wYlK7/GD80p1M+jLeb/X8yJkWoFo6DL+uJSRJqD4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
+	Wengang Wang <wen.gang.wang@oracle.com>,
 	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Tso <tytso@mit.edu>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 871/986] ext4: do not advance i_size on a buffered write that copied nothing
-Date: Wed, 16 Dec 2026 15:52:10 +0100
-Message-ID: <20261216145349.805840860@linuxfoundation.org>
+Subject: [PATCH 6.18 872/986] jbd2: store more accurate errno in superblock when possible
+Date: Wed, 16 Dec 2026 15:52:11 +0100
+Message-ID: <20261216145349.831599056@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,134 +69,122 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Wengang Wang <wen.gang.wang@oracle.com>
 
-[ Upstream commit e5db68ec43e9afc56ca3141ed16c70f0c6a48b0f ]
+[ Upstream commit 80d05f640a51f94b88640db7f1551f8e8fee44b9 ]
 
-Commit 665575cff098 ("filemap: move prefaulting out of hot write path")
-made generic_perform_write() call ->write_begin() and ->write_end()
-before it finds out that the source buffer cannot be read.  In that
-case ->write_end() is called with copied == 0.
+When jbd2_journal_abort() is called, the provided error code is stored
+in the journal superblock. Some existing calls hard-code -EIO even when
+the actual failure is not I/O related.
 
-However, ext4_write_end(), ext4_journalled_write_end() and
-ext4_da_do_write_end() set i_size to pos + copied without checking
-copied.  As of now, a buffered write() past EOF that fails with EFAULT
-grows the file to the write offset, and the new size can reach the
-disk.
+This patch updates those calls to pass more accurate error codes,
+allowing the superblock to record the true cause of failure. This helps
+improve diagnostics and debugging clarity when analyzing journal aborts.
 
-The issue can be reproduced on an ext4 mount with:
-
-    char *p = mmap(NULL, 4096, PROT_NONE,
-                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-    int fd = open("/mnt/ext4/file", O_CREAT | O_TRUNC | O_RDWR, 0600);
-    pwrite(fd, p, 4096, 1024 * 1024);   /* fails with EFAULT */
-    fstat(fd, &st);
-
-Before that commit, the result is st_size = 0.
-After it, the result is st_size = 1048576.
-
-This patch will leave i_size alone when nothing was copied, as
-ext4_write_inline_data_end() already does.  Unlike ext4_write_end(),
-the delalloc path does not trim after a short write, so the folio and
-the delayed blocks that ->write_begin() set up beyond i_size are left
-behind, and the blocks stay reserved until the inode is evicted.  When
-the write ends beyond i_size, drop them as well.
-
-Fixes: 665575cff098 ("filemap: move prefaulting out of hot write path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+Signed-off-by: Wengang Wang <wen.gang.wang@oracle.com>
 Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261030040520.4138904-1-hengyul@cs.unc.edu
+Message-ID: <20251031210501.7337-1-wen.gang.wang@oracle.com>
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-[ sashal: inlined the delayed-allocation cleanup at its only call site ]
+Stable-dep-of: 2cfcd9fa8734 ("ext4: return an error when a journal block is not mapped")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |   33 ++++++++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+ fs/ext4/super.c       |    4 ++--
+ fs/jbd2/checkpoint.c  |    2 +-
+ fs/jbd2/journal.c     |   15 +++++++++------
+ fs/jbd2/transaction.c |    5 +++--
+ 4 files changed, 15 insertions(+), 11 deletions(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -1467,15 +1467,18 @@ static int ext4_write_end(const struct k
- 	 * it's important to update i_size while still holding folio lock:
- 	 * page writeout could otherwise come in and zero beyond i_size.
- 	 *
-+	 * If nothing was copied (e.g. the source buffer was unreadable), do
-+	 * not move i_size up to pos.
-+	 *
- 	 * If FS_IOC_ENABLE_VERITY is running on this inode, then Merkle tree
- 	 * blocks are being written past EOF, so skip the i_size update.
- 	 */
--	if (!verity)
-+	if (copied && !verity)
- 		i_size_changed = ext4_update_inode_size(inode, pos + copied);
- 	folio_unlock(folio);
- 	folio_put(folio);
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -698,7 +698,7 @@ static void ext4_handle_error(struct sup
+ 		WARN_ON_ONCE(1);
  
--	if (old_size < pos && !verity) {
-+	if (copied && old_size < pos && !verity) {
- 		pagecache_isize_extended(inode, old_size, pos);
- 		ext4_zero_partial_blocks(handle, inode, old_size, pos - old_size);
- 	}
-@@ -1587,13 +1590,13 @@ static int ext4_journalled_write_end(con
- 		if (!partial)
- 			folio_mark_uptodate(folio);
- 	}
--	if (!verity)
-+	if (copied && !verity)
- 		size_changed = ext4_update_inode_size(inode, pos + copied);
- 	EXT4_I(inode)->i_datasync_tid = handle->h_transaction->t_tid;
- 	folio_unlock(folio);
- 	folio_put(folio);
+ 	if (!continue_fs && !ext4_emergency_ro(sb) && journal)
+-		jbd2_journal_abort(journal, -EIO);
++		jbd2_journal_abort(journal, -error);
  
--	if (old_size < pos && !verity) {
-+	if (copied && old_size < pos && !verity) {
- 		pagecache_isize_extended(inode, old_size, pos);
- 		ext4_zero_partial_blocks(handle, inode, old_size, pos - old_size);
+ 	if (!bdev_read_only(sb->s_bdev)) {
+ 		save_error_info(sb, error, ino, block, func, line);
+@@ -5874,7 +5874,7 @@ static int ext4_journal_bmap(journal_t *
+ 		ext4_msg(journal->j_inode->i_sb, KERN_CRIT,
+ 			 "journal bmap failed: block %llu ret %d\n",
+ 			 *block, ret);
+-		jbd2_journal_abort(journal, ret ? ret : -EIO);
++		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
+ 		return ret;
  	}
-@@ -3277,12 +3280,12 @@ static int ext4_da_do_write_end(struct a
- 	 * checked, we need to update i_disksize here as certain
- 	 * ext4_writepages() paths not allocating blocks and update i_disksize.
- 	 */
--	if (new_i_size > inode->i_size) {
-+	if (copied && new_i_size > inode->i_size) {
- 		unsigned long end;
- 
- 		i_size_write(inode, new_i_size);
- 		end = offset_in_folio(folio, new_i_size - 1);
--		if (copied && ext4_da_should_update_i_disksize(folio, end)) {
-+		if (ext4_da_should_update_i_disksize(folio, end)) {
- 			ext4_update_i_disksize(inode, new_i_size);
- 			disksize_changed = true;
+ 	*block = map.m_pblk;
+--- a/fs/jbd2/checkpoint.c
++++ b/fs/jbd2/checkpoint.c
+@@ -113,7 +113,7 @@ __releases(&journal->j_state_lock)
+ 				       "journal space in %s\n", __func__,
+ 				       journal->j_devname);
+ 				WARN_ON(1);
+-				jbd2_journal_abort(journal, -EIO);
++				jbd2_journal_abort(journal, -ENOSPC);
+ 			}
+ 			write_lock(&journal->j_state_lock);
+ 		} else {
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -949,8 +949,8 @@ int jbd2_journal_bmap(journal_t *journal
+ 			printk(KERN_ALERT "%s: journal block not found "
+ 					"at offset %lu on %s\n",
+ 			       __func__, blocknr, journal->j_devname);
++			jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
+ 			err = -EIO;
+-			jbd2_journal_abort(journal, err);
+ 		} else {
+ 			*retp = block;
  		}
-@@ -3291,11 +3294,27 @@ static int ext4_da_do_write_end(struct a
- 	folio_unlock(folio);
- 	folio_put(folio);
+@@ -1883,8 +1883,9 @@ int jbd2_journal_update_sb_log_tail(jour
  
--	if (pos > old_size) {
-+	if (copied && pos > old_size) {
- 		pagecache_isize_extended(inode, old_size, pos);
- 		zero_len = pos - old_size;
+ 	if (is_journal_aborted(journal))
+ 		return -EIO;
+-	if (jbd2_check_fs_dev_write_error(journal)) {
+-		jbd2_journal_abort(journal, -EIO);
++	ret = jbd2_check_fs_dev_write_error(journal);
++	if (ret) {
++		jbd2_journal_abort(journal, ret);
+ 		return -EIO;
  	}
  
-+	/*
-+	 * ->write_begin() only reserved delayed blocks, so drop the page cache
-+	 * and the delayed extents beyond i_size and leave the blocks that are
-+	 * allocated there alone.
-+	 */
-+	if (pos + len > inode->i_size) {
-+		ext4_lblk_t lblk = EXT4_B_TO_LBLK(inode, inode->i_size);
-+
-+		filemap_invalidate_lock(mapping);
-+		truncate_inode_pages(mapping, inode->i_size);
-+		down_write(&EXT4_I(inode)->i_data_sem);
-+		ext4_es_remove_extent(inode, lblk, EXT_MAX_BLOCKS - lblk);
-+		up_write(&EXT4_I(inode)->i_data_sem);
-+		filemap_invalidate_unlock(mapping);
+@@ -2194,9 +2195,11 @@ int jbd2_journal_destroy(journal_t *jour
+ 	 * failed to write back to the original location, otherwise the
+ 	 * filesystem may become inconsistent.
+ 	 */
+-	if (!is_journal_aborted(journal) &&
+-	    jbd2_check_fs_dev_write_error(journal))
+-		jbd2_journal_abort(journal, -EIO);
++	if (!is_journal_aborted(journal)) {
++		int ret = jbd2_check_fs_dev_write_error(journal);
++		if (ret)
++			jbd2_journal_abort(journal, ret);
 +	}
-+
- 	if (!disksize_changed && !zero_len)
- 		return copied;
+ 
+ 	if (journal->j_sb_buffer) {
+ 		if (!is_journal_aborted(journal)) {
+--- a/fs/jbd2/transaction.c
++++ b/fs/jbd2/transaction.c
+@@ -1219,7 +1219,8 @@ int jbd2_journal_get_write_access(handle
+ 		return -EROFS;
+ 
+ 	journal = handle->h_transaction->t_journal;
+-	if (jbd2_check_fs_dev_write_error(journal)) {
++	rc = jbd2_check_fs_dev_write_error(journal);
++	if (rc) {
+ 		/*
+ 		 * If the fs dev has writeback errors, it may have failed
+ 		 * to async write out metadata buffers in the background.
+@@ -1227,7 +1228,7 @@ int jbd2_journal_get_write_access(handle
+ 		 * it out again, which may lead to on-disk filesystem
+ 		 * inconsistency. Aborting journal can avoid it happen.
+ 		 */
+-		jbd2_journal_abort(journal, -EIO);
++		jbd2_journal_abort(journal, rc);
+ 		return -EIO;
+ 	}
  
 
 
