@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441275;
-	b=F7E1ByqAIPnpDQHb5OVbB2zZiVntR1uHjnkKEfJkzo6Dvr8bJPUXMwBgU/ZGyU4/L/wE
-	 vpAANk1Q8OiwtDRCwBYnK93b4LcWXlB2F6cjfUeH8Rjb7iBC4EbIR/IbbXG4jku+gubNF
-	 YXThVQp+EkiroAy3vt/ugTqG2yQUX/pZpYofP4UaJlRyf0G8apZ/yFsqsuJuYxtbETQ/2
-	 WikXqcux2hB++ElYWu6sWMq4ciXIY/vsReoolhu97AlM9Il5wTUN1GlY3l0EJ0Flydkue
-	 bwq+R2rLjs3C1MRS4Wpe4k4104nFFzYX+yf1c+wa7Huw3euWTlXzNYGekUeH9IbmXTw==
+	t=1797441277;
+	b=xZ+I/EOuDUjSoLEjQy38mXGbe5ai+b7Nr20TwK0gh1KtYLIbg2At3Jjkq5cf7ZVF+8gv
+	 9pcmf8T41p6KGhGaZ9WDtG8vOtv87axAfRuwVH6ZeHMnH8AKZLwVgVX4mxrSP2DsULM+8
+	 r453Wj0+YasCDphn1bH5BfTrcdY702VDbvtEBwVe7g7RtxuZuMUWq9U0EJaBgRofoeOBb
+	 RnEKAjj+r61fUuMiPvHMrxH6wXukIjh7rXRqJAeh0FlDF5QAw1hZSzV4cIT8cNPKNtMJ8
+	 2+zkY039bpwhhnBt3XN8npgAeywXLIzntPEWeqYnV+ANv2i7u09PTAM+lgO0vpSrEcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441277;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ChLNN5JAviXkvrOYSSouoZqx//eA0ejtPdBf6e6BwoY=;
-	b=oUExWWpSPWMkq0j4k9QMQEf/7k/7A3T1q8s/aXOvBYpr8eb3X3N6rnjTKbXAuEiR9bhL
-	 dd/ozyfyjbmDPZCeXHdmAY3x3BQOdAtd+YssjWkd6QdiFZnrpugOzHVSuYRUrbQpZEAdN
-	 kV9oLc+N8ER9rSoPrFYHgX2vk2rjJcZKKQ2ZzMWnn7we6KJ+SRkS6clGs4x1WE1FUPAuN
-	 kkGuf1dYNqWXkr5fO60fXIem0Bt9uT5vkNET+XBvkODUbbWvq2vBtQ2O90P7XzLg5J04H
-	 2AFHgwYxyr5b7JK3I4gq5cQKAnBxmJNT1gjSgG4tQuzDNe4z5YkFQrpv+Ut3VCqngiw==
+	bh=1Wt0B5qhBte/xbNvTT4XfzrZSwBDyCdYRtgtMmCHTsQ=;
+	b=yK+963bL2RUf/zM/3eggNDXttLCFOTiHyKcm4b3xwGNcO/Y5xWwoTViBrI93MAeHSdmb
+	 go7nwEcTMZ25G9QH4Qf1M9tzPQpYVV0331aIrQo4It3zXymafCELYD4u5zjLri7/Dtoi+
+	 L1grtV9P4vYV67OP+k/UEf5ebngjz26BipWmjjc3+KsBWRBawuzQyS3WIra6pIHRFKx+y
+	 NNXo034oGR9pd0Q0sG3M8pNd1zbULlqaLq4cxKw9b/k62thPlRfzwtDAwfW3v4SGLWmCf
+	 TOJA50+aZjbLWx0Erj4vQxl7o301JvpiQVyVLkK6jz5v9f0TpqiBUObok6MIfwDVcmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvS7Y+Xe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XOaOz4Ev;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DE4606A31D;
-	Wed, 16 Dec 2026 17:14:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4378606A31D;
+	Wed, 16 Dec 2026 17:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VvS7Y+Xe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0509E1F00936;
-	Wed, 16 Dec 2026 17:14:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XOaOz4Ev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE2FC1F01562;
+	Wed, 16 Dec 2026 17:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441274;
-	bh=ChLNN5JAviXkvrOYSSouoZqx//eA0ejtPdBf6e6BwoY=;
+	s=korg; t=1797441277;
+	bh=1Wt0B5qhBte/xbNvTT4XfzrZSwBDyCdYRtgtMmCHTsQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VvS7Y+XerkpBLLGPtgoQJyOcS2VUwlJVEqbvc5b8pnZkxXbk2bs2XVBiAfYDtE5Hw
-	 NTxmzJhUrHJO3GY9wy8u6341cY/cHodVjtxG4R8JuERrSI2+TqBYW9Pc8YwRPrMKRb
-	 b/QiNMb0nOotUlM9mY0UH42e3LIOGdP97NXDWPh8=
+	b=XOaOz4EvGPLBcUhbWr/E7sZmjYfXvLANa6DAiC13dz3aBMrr7eq0A+xE4eyqK7Hzi
+	 l0kLqqVlDP9TiuZI60sNaAIfcCNnO4GaYFF2lGhHOjDMIi0tbwDIKSu7JaOidDcPof
+	 uX/cQOmxdTIpXSzDMiNQsr+JrzM0c83nbxO+z/fQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingyi Sun <1045704958@qq.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 6.12 366/747] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
-Date: Wed, 16 Dec 2026 15:47:16 +0100
-Message-ID: <20261216145315.885592449@linuxfoundation.org>
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 6.12 367/747] memory: fsl_ifc: guard optional NAND IRQ cleanup
+Date: Wed, 16 Dec 2026 15:47:17 +0100
+Message-ID: <20261216145315.912428982@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,59 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingyi Sun <1045704958@qq.com>
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-commit da4a6f99fd04a91f5e27b829668a726df8bbf376 upstream.
+commit a94cfeb60dc1a9f1e73718d3ba2f9e70834a6b90 upstream.
 
-In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
-but both `load` and `runnable` are unsigned long and `contrib` is u32:
+The IFC device tree binding permits a controller to provide only the
+common interrupt. In that configuration, irq_of_parse_and_map() returns
+0 for the optional NAND IRQ and probe skips request_irq(), but both the
+probe unwind and remove paths still call free_irq() unconditionally.
 
-    sa->load_sum += load * contrib;
-    sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
+Guard the NAND IRQ cleanup with a check for a non-zero IRQ.
 
-On 32-bit architectures, both right-hand expressions are evaluated in
-32-bit unsigned long before widening to u64:
-
-- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
-  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
-  capacity = 1024 overflows 32 bits as soon as contrib >= 4096 (~4 ms).
-  In __update_load_avg_cfs_rq(), h_nr_runnable >= 88 with saturated
-  contrib also overflows 32 bits.
-- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
-  (NICE_0_LOAD = 1024), so `load * contrib` overflows 32 bits with
-  >= 90 nice-0 tasks (or even two nice -20 tasks).
-
-Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
-delta = 5 * 1024 (contrib = 4795), load = 1024, runnable = 1024
-produced sa->runnable_sum = 732954624 instead of 5027921920 (wrapped
-modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
-
-Cast `load` and `runnable` to u64 before multiplying and shifting so
-the intermediate arithmetic does not truncate on 32-bit kernels.
-
-Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Fixes: 721c0705906e ("powerpc/mpc85xx: Update interrupt handling for IFC controller")
+Fixes: 3e25f800afb8 ("memory: fsl_ifc: populate child devices without relying on simple-bus")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-1bbccb12-0e0d-40df-bddb-e6251bc0409b
+Link: https://patch.msgid.link/20261009060155.1162262-1-runyu.xiao@seu.edu.cn
+Co-developed-by: Krzysztof Kozlowski <krzk@kernel.org>
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/pelt.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/memory/fsl_ifc.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/kernel/sched/pelt.c
-+++ b/kernel/sched/pelt.c
-@@ -139,9 +139,9 @@ accumulate_sum(u64 delta, struct sched_a
- 	sa->period_contrib = delta;
+--- a/drivers/memory/fsl_ifc.c
++++ b/drivers/memory/fsl_ifc.c
+@@ -89,7 +89,8 @@ static void fsl_ifc_ctrl_remove(struct p
+ 	struct fsl_ifc_ctrl *ctrl = dev_get_drvdata(&dev->dev);
  
- 	if (load)
--		sa->load_sum += load * contrib;
-+		sa->load_sum += (u64)load * contrib;
- 	if (runnable)
--		sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
-+		sa->runnable_sum += (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
- 	if (running)
- 		sa->util_sum += contrib << SCHED_CAPACITY_SHIFT;
+ 	of_platform_depopulate(&dev->dev);
+-	free_irq(ctrl->nand_irq, ctrl);
++	if (ctrl->nand_irq)
++		free_irq(ctrl->nand_irq, ctrl);
+ 	free_irq(ctrl->irq, ctrl);
  
+ 	irq_dispose_mapping(ctrl->nand_irq);
+@@ -292,7 +293,8 @@ static int fsl_ifc_ctrl_probe(struct pla
+ 	return 0;
+ 
+ err_free_nandirq:
+-	free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
++	if (fsl_ifc_ctrl_dev->nand_irq)
++		free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
+ err_free_irq:
+ 	free_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_dev);
+ err_unmap_nandirq:
 
 
