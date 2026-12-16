@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435296;
-	b=sVVcaHKqQ3iyZ7g0B2FS81ZJsvRKamA2f49RglhsHecuuEct/HQp1geRL4kyr/UCMnGn
-	 b8y7kK7lIE6pHaM+Lk7mCBfyx0FraOS0jvnvBNecQfbyabYGaEbm0+z0beqY9mqA6kAyX
-	 xtHoctuiYsKauiFAn0Ta2UarUPXsGGpIk+tfXKibiNzqppK6yEXlz4LgBeejBEgkH8XF7
-	 LKOEG3xLezKGmkfj4uWYoHhCgM+srIFcwv4kIR0S8ET79n1LIL0vC8JZLh3RpY2Y+laq9
-	 Tk1tFQ+tkk/JY6b6iUyA3vd/0YTiAS+iQTaejAZ7sGdipMNpaarymEdffYqVpQa8qbA==
+	t=1797435299;
+	b=4rjtoxycwNYvZ9ofz+qJXvgBZJm+LV0yVveDjbpd+kuvZt4fRuCWXHrarDx5YlyRS423
+	 CDlX1y4Z9o3J4DxaSJOQIeikF37ZegvgX2l2EoXIbO5d/zLhz1AvPqgOohUoWBatUrfJ7
+	 krE7XeajY3h/wa59LhBpGAIna/VRZpjPjBah/XXEr6Si0kTkKQJyQGgYcbE/XWYqlCxqx
+	 wOhJeHVKwgshzfQAyDBGos0PHOH0Oj3yJH58uc8oR0nGMtrmQM1ehkRpiZOVIhlYpdJJ2
+	 vW0lm0GPScz9IlbkrTmbDYh2ku3ltzetq5tC5R+ES3LiCZMbhoaPRh+i0rMHHhLZPqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZNbmUh1/C2Fu5Pfm5NjdScg/yRLRtEPL4C0chVCp22w=;
-	b=Eqrk1G5WgxZc6mr1eOCFLgfAVFP6oJIQAqXsN013tMDBr/46Nume7o7hvdRu1Y0TUBr8
-	 b7fy02c4C6eEmulWCVlMa+Ts+Ao5AlhVPtN3SWcSvvLx9Lpj0L/zek1wnspFIY3uDFmJc
-	 xFl1cf8gHizfhfEy1/0WFU3rXPrQjdGU+V/X3NcvmPJkO5ksyyuWtdb/epGxA4V7UqYEk
-	 X08znDTrqMQXcn+AURyz3mv107CQ0E3+W3EJHVcVobEGk5/j6ZDVI9l+bySPJwz4o//jS
-	 9QMfkQqCWBrPK+cv9BUlT0ZZWldcgYQIsMUk63PGP44y5ToeeYntpKYFVUKXyRU2NSg==
+	bh=1xmXsYg1xeAajgUeWRaXzMh9vf5Uy1+cj2eOUm5XzGI=;
+	b=ldFv1l7YMZ7YBYmXFJ0VY1a7+UW1SQwIBe7k+i+l/SdhN/XcwvNshjDlM7UTkASf4qwT
+	 q55/YSVD4IaxKDtcRuB7BbzM59ja8KzCNomVvVZ1glMpYZkxcSiAyYQeRvxdbxkJ9MQla
+	 YO+fj5uv0Ql6d077qcZyMcb9NA7gRO1yi9pf1vg2O5PLf11M3pEQXOOWfy4iU1tOHTgry
+	 HZ1LexR+jhPEpfqsniUb5gOPT7T+CW0k1PhdGyHlFbRNxUCdXhlUjIXo8tyLbsavnFF0S
+	 0GwCSfyBaZo2axQwkM9Hj/MYEzWukTiXyDsjhlz+uvZv40VZbJgqVQG20oqWVVfbhaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="GgZzxm8/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vLkHPmBr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DDF606A320;
-	Wed, 16 Dec 2026 15:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F96606A31D;
+	Wed, 16 Dec 2026 15:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgZzxm8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872281F01565;
-	Wed, 16 Dec 2026 15:34:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vLkHPmBr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63B1C1F00936;
+	Wed, 16 Dec 2026 15:34:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435296;
-	bh=ZNbmUh1/C2Fu5Pfm5NjdScg/yRLRtEPL4C0chVCp22w=;
+	s=korg; t=1797435298;
+	bh=1xmXsYg1xeAajgUeWRaXzMh9vf5Uy1+cj2eOUm5XzGI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GgZzxm8/Va//yuL/+fpPFHSJ2OxyP4dspG9YnpwX2vAY943Y8g1gm7HEvQcbp313F
-	 S4cLjsnClgHMV5WRdr83z9Z38kxWayWzkEChVu0yV1TrFFrc6CV6zP6sKEkgq1Dxxp
-	 udrFrjJo4wH3uPe9HXx1vPWio857ADfAgEf2n+xw=
+	b=vLkHPmBrx1/NLncss0mE+wGRg9pN9dIQLaG5SizHZVAFOAWm2kfP8MOg5CaDl+oFd
+	 oVe7Jp9WA32q25UtveWPHi1ECKHxSL3X1A6oxi0ap0WYhhJlNOH7WKKNvG388wZGrK
+	 9vzc6pNnfhhVNFPPGxp0med2J9d2G9Ktq6pqZujg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Zhu <James.Zhu@amd.com>,
-	Vladimir Indic <vladimir.indic@amd.com>,
-	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Philip Yang <philip.yang@amd.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0648/1124] drm/amdkfd: move TBA/TMA back to system memory
-Date: Wed, 16 Dec 2026 15:46:29 +0100
-Message-ID: <20261216145358.884966970@linuxfoundation.org>
+Subject: [PATCH 7.3 0649/1124] drm/amdkfd: preserve the byte address when removing retry faults
+Date: Wed, 16 Dec 2026 15:46:30 +0100
+Message-ID: <20261216145358.909768730@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,46 +69,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alex Deucher <alexander.deucher@amd.com>
+From: Aveline Noir <jm5905938@gmail.com>
 
-commit c6250266746952fc8ee9f8eb109084f415a6b41a upstream.
+commit f37d2c36832eb335b96c29cf41a1b5ac3e86de0a upstream.
 
-For non-MI parts, move TBA/TMA back to system memory.
-Results in GPU resets in some apps after suspend.
+svm_range_restore_pages() receives a CPU page number, but passes it
+unchanged to amdgpu_gmc_filter_faults_remove() when recovery is deferred
+or returns -EAGAIN. The software fault filter uses a byte address and
+PASID as its key, so this can leave the fault filtered until the entry
+ages out.
 
-v2: add additional IP versions
+Pass the original byte address to svm_range_restore_pages() and derive
+the CPU page number locally for range operations. Use the original
+address for both filter removals. This also preserves the GPU subpage
+offset when CPU pages are larger than the 4 KiB GPU page size.
 
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6116
-Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
-Cc: James Zhu <James.Zhu@amd.com>
-Cc: Vladimir Indic <vladimir.indic@amd.com>
-Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Cc: Philip Yang <philip.yang@amd.com>
-Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Reviewed-by: James Zhu <James.Zhu@amd.com>
+Fixes: b3dc91f97317 ("drm/amdkfd: enable subsequent retry fault")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-203586@kernel.org
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ec2bd41d3c1f4c132752a99513e6c217044705bf)
+(cherry picked from commit 1686421350c18d4943a72e795846d114ea78bf05)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c |    2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c   |    7 ++++---
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.h   |    4 ++--
+ 3 files changed, 7 insertions(+), 6 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1523,7 +1523,12 @@ static int kfd_process_device_init_cwsr_
- 	if (!dev->kfd->cwsr_enabled || !iosys_map_is_null(&qpd->cwsr_map) || !qpd->cwsr_base)
- 		return 0;
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -3052,7 +3052,7 @@ bool amdgpu_vm_handle_fault(struct amdgp
+ 		drm_exec_fini(&exec);
  
--	if (KFD_GC_VERSION(dev) >= IP_VERSION(9, 4, 2) && !dev->adev->apu_prefer_gtt)
-+	if ((KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 2) ||
-+	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
-+	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
-+	     KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
-+	     KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0)) &&
-+	    !dev->adev->apu_prefer_gtt)
- 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_VRAM;
- 	else
- 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
+ 		if (!svm_range_restore_pages(adev, pasid, vmid,
+-					     node_id, addr >> PAGE_SHIFT, ts, write_fault))
++					     node_id, addr, ts, write_fault))
+ 			return true;
+ 
+ 		/* Re-acquire the VM lock, could be that the VM was freed in between. */
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -3093,8 +3093,9 @@ svm_fault_allowed(struct vm_area_struct
+ int
+ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+ 			uint32_t vmid, uint32_t node_id,
+-			uint64_t addr, uint64_t ts, bool write_fault)
++			uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
++	uint64_t addr = fault_addr >> PAGE_SHIFT;
+ 	unsigned long start, last, size;
+ 	struct mm_struct *mm = NULL;
+ 	struct svm_range_list *svms;
+@@ -3212,7 +3213,7 @@ retry_write_locked:
+ 	mutex_lock(&prange->migrate_mutex);
+ 
+ 	if (svm_range_skip_recover(prange)) {
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
+ 		goto out_unlock_range;
+ 	}
+@@ -3316,7 +3317,7 @@ out:
+ 
+ 	if (r == -EAGAIN) {
+ 		pr_debug("recover vm fault later\n");
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
+ 	}
+ 	return r;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+@@ -178,7 +178,7 @@ int svm_range_vram_node_new(struct kfd_n
+ 			    bool clear);
+ void svm_range_vram_node_free(struct svm_range *prange);
+ int svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+-			    uint32_t vmid, uint32_t node_id, uint64_t addr, uint64_t ts,
++			    uint32_t vmid, uint32_t node_id, uint64_t fault_addr, uint64_t ts,
+ 			    bool write_fault);
+ int svm_range_evict_svm_bo(struct amdgpu_bo *bo);
+ 
+@@ -230,7 +230,7 @@ static inline void svm_range_list_fini(s
+ static inline int svm_range_restore_pages(struct amdgpu_device *adev,
+ 					  unsigned int pasid,
+ 					  uint32_t client_id, uint32_t node_id,
+-					  uint64_t addr, uint64_t ts, bool write_fault)
++					  uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
+ 	return -EFAULT;
+ }
 
 
