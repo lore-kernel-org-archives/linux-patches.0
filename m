@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443444;
-	b=U/i2fMroUqph2/YwboRGJHxL0r1VrFzzoMP1U81JYjixbYOue3RKk3Y/woJlOonLK/e/
-	 93w62yjnJ6EmOtWoxDfr45zyW1OTPR0v0D+VA3ilgKl4ptlWroFSTY0tPv+tVdCQ/kbI1
-	 HdtzwsgKjYRUJlkimUSkG0NwT/VclDAGwzp0cVPNZh1OzpMpjFqMW/fk2F705phnefNJ3
-	 7a/d2XGDltO4OeKp8gAFQ8JU/OLUIikQRUQX++/h1HgYr9KZzM2o7djuFYkFGprIkDbCX
-	 3lKgUtHrmUwkz4PaV+hs1QTI5Q7+HBpxomOpQ/Z3FFDc8cPm4m7dweZO6YK7z1L9Avw==
+	t=1797443448;
+	b=3uUXjd6n5r1zoMu0iC3od2wUtvKfSx0wUpOD4j9eLq6uXKz+AaleyaYynPHCYPwOOuj+
+	 yddc6/jSE3HU4iPHXx13Rh++oJstRMbyXzFLJF44u/k184pFmvfadtlkuCC4AOnGMZslY
+	 vHrVqN2AM+XO6/xd4cCQO0b3O5oq9Qn069FtHW4+BKiHF5Jm+sHbYXPPk7e6HhtV2VprC
+	 l1IomJwnfkfH+d19nNjxuzsvvAGegLtWfzoERWHAFwAaAirNOX0xsnmF2bxM2yoBTVlPZ
+	 D4MaiLXGsMcSw+3iENoCc1+7aKA0Va82Z1RxsEe5gqs1dAVOpO7y0Akx7mWF5eVj3EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9KUSZj2Z/wtiGeGFBagsOpZcJlIsfQYmHRZiPGIrzNY=;
-	b=f7APLGr3qIvCibfr+wNH+LK3pdK9y1D7bFsV4uvQbNJF2QpxKFWb6/e+OWhHGeZfGr+J
-	 FdekMC/Z/UoYHEt66ZPqWujvS7+/uRbeX3vfep91vbFmNELydLSvA1o9De7GAmVDYjSJ+
-	 ilsqOxK2F/2q0nveM0fVgWQcroSdc2pXvmDu+dZV6YMYQN4IfVKKn6sIvNakiL/V+IvGg
-	 6Ki16ZWe1+5PfcypoNIdIySvzhxFYDCV2x4GWM7mvP2RTVabAp6au48MMOOBybKI5/uMu
-	 3duJrcc76GgBVvf94S2fw21XAVNy2BPDtnYostWhW9I5YufYHjYmZDdtT7ax3C0WqBw==
+	bh=nQSSF7KIiGar4qCBv9F8od1zYY/iZA4W/D3+E9VRkrA=;
+	b=bkVswAweB+FqHHW038zPFZtH81iV6t9RtaAkXaW1i9CmPT+C2B8ZdvAm6+Igty4CMH6C
+	 nnmZXASeWx6JC+16uV0CwCOeL4XSqLBpWEuat1pD57C+Hg8G002Jo7zNb0JsDQYoaXPQ3
+	 aJoO0nGTgQms3s7Y0ZFrz2mUBDw1AA2H7Bx91QJDVAKE5KbwRx5r1jFJVTdNiTzydEjH5
+	 Dz78B43fhnLXUnA5TaiKNyHI/avGSkFRu1jzZ7ZNaiNM0OfjLCETvoIKzPYWArglqbYUm
+	 TELoo8jfCGJedi9ESzfXBQYyRm63+fKUHcaik+hHndRPJsqMhvB6O4Lm+Hm6t0GQa6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qP0DoE+h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q1OXdkFF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD61C606A31D;
-	Wed, 16 Dec 2026 17:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936F6606A31D;
+	Wed, 16 Dec 2026 17:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qP0DoE+h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17A061F00936;
-	Wed, 16 Dec 2026 17:50:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q1OXdkFF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7F41F00936;
+	Wed, 16 Dec 2026 17:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443444;
-	bh=9KUSZj2Z/wtiGeGFBagsOpZcJlIsfQYmHRZiPGIrzNY=;
+	s=korg; t=1797443448;
+	bh=nQSSF7KIiGar4qCBv9F8od1zYY/iZA4W/D3+E9VRkrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qP0DoE+hENsN+yA6l1OMoTimrjFPjXY5CTwPpu0/PsaKL6FgAzU6dIs0K79yrnXDJ
-	 HsHdibBqnCFhKoLzSZQWiJtbdPdmWVSmCt9TX92Kz1HcPI+IWZq51SWpgpgk4kGkHk
-	 JRIj9ZqkWkYxZ7Qxew/8zbOdgkMwGFUVC8jWcnVo=
+	b=Q1OXdkFF43PzEBzdVKg2R7lh3kPuRGKmHmMcwNWuRoaSMeryhiV5cgHwUB2s6J8oP
+	 4MXvHdjzdXZoLnYybipee81XfyAMhs3B8JPJ8qhY9BbTDzh6v44hSXzK/qlloYtVHC
+	 zrzUKvAngE9IRWHsguTU6FM7DQDteFqsHjfHfI34=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Carolina Jubran <cjubran@nvidia.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 388/631] xfrm: Give GC list nodes their own storage
-Date: Wed, 16 Dec 2026 15:49:24 +0100
-Message-ID: <20261216145304.350494415@linuxfoundation.org>
+Subject: [PATCH 6.6 389/631] xfrm: Serialize offload stats updates with x->lock
+Date: Wed, 16 Dec 2026 15:49:25 +0100
+Message-ID: <20261216145304.373970532@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,78 +71,266 @@ Content-Transfer-Encoding: 8bit
 
 From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit ae12bd0175b218deb33f013587d56e17dcd7d2bb ]
+[ Upstream commit bb65a0da99bf4861dce01149ba64e875e47ae5a3 ]
 
-gclist currently shares storage with bydst, and dev_gclist
-shares storage with bysrc.
+xfrm_dev_state_update_stats() calls into the driver, which adds to
+x->curlft and x->stats what the device counted since the last call.
+Callers use different locks, so two of them can refresh the same
+state at once and count the same packets twice, and a dump can copy
+the counters while another caller updates them.
 
-This is unsafe for bydst and bysrc, which can be traversed under
-RCU without holding xfrm_state_lock. __xfrm_state_delete() unlinks
-these nodes with hlist_del_init_rcu(), so a reader that started before
-the unlink may still be following their linkage after the state has
-been removed from the hash table.
+Serialize all device stats refreshes with x->lock and assert it in
+xfrm_dev_state_update_stats(). Build the SA message of a netlink
+dump, get or notification under the same lock.
 
-Later, when the last reference is dropped, __xfrm_state_destroy()
-adds x->gclist to xfrm_state_gc_list. Since gclist and bydst
-currently share the same storage, adding the state to the GC list can
-overwrite the bydst linkage while an RCU reader is still using it.
-The same issue applies to dev_gclist and bysrc.
+The SA dump and xfrm_state_update_stats() walk the states under
+xfrm_state_lock, where x->lock cannot be taken: the lock order is
+x->lock, then xfrm_state_lock. Add xfrm_state_walk_batch(), which
+takes references on at most 32 states per xfrm_state_lock hold, and
+handle each state under x->lock after the list lock is dropped.
+States rejected by the dump filter count against the 32, so a filter
+that matches few states cannot keep the list lock held over the whole
+list. xfrm_state_walk() cannot give this bound: it calls back only
+for states that pass the filter. Walk markers and states being
+deleted do not count, so a call always covers 32 states or reaches
+the end of the list.
 
-Give gclist, bydst, and bysrc separate storage so their hash-list
-linkage remains valid for outstanding RCU readers. Share dev_gclist
-with byseq instead. byseq has no RCU readers, only
-__xfrm_find_acq_byseq() under xfrm_state_lock, and the state is
-unlinked from byseq before dev_gclist is used. Sharing keeps the
-growth of struct xfrm_state at 16 bytes rather than 32.
+Keep the refresh right before each state is copied, so every part of
+a multi-part dump still has current counters. When a state does not
+fit into the skb, put the walk marker back in front of it and drop
+the references, so no state stays referenced between two dump calls.
+If the state was unlinked meanwhile, skip it and go on.
 
-Fixes: d737a5805581 ("xfrm: state: don't use lock anymore unless acquire operation is needed")
+copy_to_user_state() cannot take x->lock itself: build_expire() calls
+it with the lock held. Move the refresh out of it and let each caller
+refresh under x->lock. PF_KEY never refreshed and does not change.
+
+Fixes: c9fa320b00cf ("xfrm: copy_to_user_state fetch offloaded SA packets/bytes statistics")
+Fixes: f9f221c98fd8 ("xfrm: get global statistics from the offloaded device")
 Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
 Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Adjusted context for the missing state_cache and state_cache_input members. ]
+[ sashal: Adapted the patch to the existing xfrm_dev_state_update_curlft() helper and omitted changes to the absent xfrm_state_update_stats(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xfrm.h    | 10 ++++------
- net/xfrm/xfrm_state.c |  1 +
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ include/net/xfrm.h    | 12 +++++++++
+ net/xfrm/xfrm_state.c | 60 +++++++++++++++++++++++++++++++++++++++++++
+ net/xfrm/xfrm_user.c  | 45 +++++++++++++++++++++++++++++---
+ 3 files changed, 113 insertions(+), 4 deletions(-)
 
 diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index b4b8f764accee..5b2afa6c6013f 100644
+index 5b2afa6c6013f..a30689b93fbaa 100644
 --- a/include/net/xfrm.h
 +++ b/include/net/xfrm.h
-@@ -172,16 +172,14 @@ enum xfrm_replay_mode {
- /* Full description of state of transformer. */
- struct xfrm_state {
- 	possible_net_t		xs_net;
--	union {
--		struct hlist_node	gclist;
--		struct hlist_node	bydst;
--	};
-+	struct hlist_node	bydst;
-+	struct hlist_node	bysrc;
-+	struct hlist_node	gclist;
- 	union {
- 		struct hlist_node	dev_gclist;
--		struct hlist_node	bysrc;
-+		struct hlist_node	byseq;
- 	};
- 	struct hlist_node	byspi;
--	struct hlist_node	byseq;
+@@ -126,6 +126,13 @@ struct xfrm_state_walk {
+ 	struct xfrm_address_filter *filter;
+ };
  
- 	refcount_t		refcnt;
- 	spinlock_t		lock;
++#define XFRM_STATE_WALK_BATCH_SIZE	32
++
++struct xfrm_state_walk_batch {
++	struct xfrm_state	*states[XFRM_STATE_WALK_BATCH_SIZE];
++	unsigned int		count;
++};
++
+ enum {
+ 	XFRM_DEV_OFFLOAD_IN = 1,
+ 	XFRM_DEV_OFFLOAD_OUT,
+@@ -1580,6 +1587,9 @@ void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
+ 			  struct xfrm_address_filter *filter);
+ int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
+ 		    int (*func)(struct xfrm_state *, int, void*), void *);
++bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
++			   struct xfrm_state_walk_batch *batch);
++bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x);
+ void xfrm_state_walk_done(struct xfrm_state_walk *walk, struct net *net);
+ struct xfrm_state *xfrm_state_alloc(struct net *net);
+ void xfrm_state_free(struct xfrm_state *x);
+@@ -1603,6 +1613,8 @@ static inline void xfrm_dev_state_update_curlft(struct xfrm_state *x)
+ 	struct xfrm_dev_offload *xdo = &x->xso;
+ 	struct net_device *dev = READ_ONCE(xdo->dev);
+ 
++	lockdep_assert_held(&x->lock);
++
+ 	if (x->xso.type != XFRM_DEV_OFFLOAD_PACKET)
+ 		return;
+ 
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index f4520f60bc442..15807c1ea6983 100644
+index 15807c1ea6983..bae985f5a2f6c 100644
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -682,6 +682,7 @@ struct xfrm_state *xfrm_state_alloc(struct net *net)
- 		INIT_LIST_HEAD(&x->km.all);
- 		INIT_HLIST_NODE(&x->bydst);
- 		INIT_HLIST_NODE(&x->bysrc);
-+		INIT_HLIST_NODE(&x->gclist);
- 		INIT_HLIST_NODE(&x->byspi);
- 		INIT_HLIST_NODE(&x->byseq);
- 		hrtimer_init(&x->mtimer, CLOCK_BOOTTIME, HRTIMER_MODE_ABS_SOFT);
+@@ -2447,6 +2447,66 @@ int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
+ }
+ EXPORT_SYMBOL(xfrm_state_walk);
+ 
++bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
++			   struct xfrm_state_walk_batch *batch)
++{
++	struct xfrm_state_walk *x;
++	struct xfrm_state *state;
++	unsigned int visited = 0;
++	bool done = true;
++
++	batch->count = 0;
++	if (walk->seq != 0 && list_empty(&walk->all))
++		return true;
++
++	spin_lock_bh(&net->xfrm.xfrm_state_lock);
++	if (list_empty(&walk->all))
++		x = list_first_entry(&net->xfrm.state_all,
++				     struct xfrm_state_walk, all);
++	else
++		x = list_first_entry(&walk->all, struct xfrm_state_walk, all);
++	list_for_each_entry_from(x, &net->xfrm.state_all, all) {
++		/* Callers recheck state under x->lock before processing. */
++		if (data_race(READ_ONCE(x->state)) == XFRM_STATE_DEAD)
++			continue;
++		if (visited++ == ARRAY_SIZE(batch->states)) {
++			list_move_tail(&walk->all, &x->all);
++			done = false;
++			goto out;
++		}
++		state = container_of(x, struct xfrm_state, km);
++		if (!xfrm_id_proto_match(state->id.proto, walk->proto))
++			continue;
++		if (!__xfrm_state_filter_match(state, walk->filter))
++			continue;
++		xfrm_state_hold(state);
++		batch->states[batch->count++] = state;
++	}
++	list_del_init(&walk->all);
++out:
++	walk->seq = 1;
++	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
++	return done;
++}
++EXPORT_SYMBOL(xfrm_state_walk_batch);
++
++bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x)
++{
++	struct net *net = xs_net(x);
++	bool linked;
++
++	lockdep_assert_held(&x->lock);
++
++	spin_lock(&net->xfrm.xfrm_state_lock);
++	linked = !hlist_unhashed(&x->bydst);
++	if (linked)
++		list_move_tail(&walk->all, &x->km.all);
++	spin_unlock(&net->xfrm.xfrm_state_lock);
++
++	return linked;
++}
++EXPORT_SYMBOL(xfrm_state_walk_rewind);
++
+ void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
+ 			  struct xfrm_address_filter *filter)
+ {
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index f12813c43ba43..22f58be3cc300 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -916,8 +916,6 @@ static void copy_to_user_state(struct xfrm_state *x, struct xfrm_usersa_info *p)
+ 	memcpy(&p->id, &x->id, sizeof(p->id));
+ 	memcpy(&p->sel, &x->sel, sizeof(p->sel));
+ 	memcpy(&p->lft, &x->lft, sizeof(p->lft));
+-	if (x->xso.dev)
+-		xfrm_dev_state_update_curlft(x);
+ 	memcpy(&p->curlft, &x->curlft, sizeof(p->curlft));
+ 	put_unaligned(x->stats.replay_window, &p->stats.replay_window);
+ 	put_unaligned(x->stats.replay, &p->stats.replay);
+@@ -1254,11 +1252,34 @@ static int xfrm_dump_sa_done(struct netlink_callback *cb)
+ 	return 0;
+ }
+ 
++static int refresh_and_dump_state(struct xfrm_state_walk *walk,
++				  struct xfrm_state *x,
++				  struct xfrm_dump_info *info)
++{
++	int err = 0;
++
++	spin_lock_bh(&x->lock);
++	if (x->km.state != XFRM_STATE_DEAD) {
++		xfrm_dev_state_update_curlft(x);
++		err = dump_one_state(x, 0, info);
++		if (err && !xfrm_state_walk_rewind(walk, x))
++			err = 0;
++	}
++	spin_unlock_bh(&x->lock);
++
++	return err;
++}
++
+ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ {
+ 	struct net *net = sock_net(skb->sk);
+ 	struct xfrm_state_walk *walk = (struct xfrm_state_walk *) &cb->args[1];
++	struct xfrm_state_walk_batch batch;
+ 	struct xfrm_dump_info info;
++	struct xfrm_state *x;
++	unsigned int i;
++	int err = 0;
++	bool done;
+ 
+ 	BUILD_BUG_ON(sizeof(struct xfrm_state_walk) >
+ 		     sizeof(cb->args) - sizeof(cb->args[0]));
+@@ -1272,7 +1293,6 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ 		struct nlattr *attrs[XFRMA_MAX+1];
+ 		struct xfrm_address_filter *filter = NULL;
+ 		u8 proto = 0;
+-		int err;
+ 
+ 		err = nlmsg_parse_deprecated(cb->nlh, 0, attrs, XFRMA_MAX,
+ 					     xfrma_policy, cb->extack);
+@@ -1302,7 +1322,16 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ 		cb->args[0] = 1;
+ 	}
+ 
+-	(void) xfrm_state_walk(net, walk, dump_one_state, &info);
++	do {
++		done = xfrm_state_walk_batch(net, walk, &batch);
++		for (i = 0; i < batch.count; i++) {
++			x = batch.states[i];
++			if (!err)
++				err = refresh_and_dump_state(walk, x, &info);
++			xfrm_state_put(x);
++		}
++		cond_resched();
++	} while (!done && !err);
+ 
+ 	return skb->len;
+ }
+@@ -1323,7 +1352,10 @@ static struct sk_buff *xfrm_state_netlink(struct sk_buff *in_skb,
+ 	info.nlmsg_seq = seq;
+ 	info.nlmsg_flags = 0;
+ 
++	spin_lock_bh(&x->lock);
++	xfrm_dev_state_update_curlft(x);
+ 	err = dump_one_state(x, 0, &info);
++	spin_unlock_bh(&x->lock);
+ 	if (err) {
+ 		kfree_skb(skb);
+ 		return ERR_PTR(err);
+@@ -3209,6 +3241,8 @@ static int build_expire(struct sk_buff *skb, struct xfrm_state *x, const struct
+ 	struct nlmsghdr *nlh;
+ 	int err;
+ 
++	xfrm_dev_state_update_curlft(x);
++
+ 	nlh = nlmsg_put(skb, c->portid, 0, XFRM_MSG_EXPIRE, sizeof(*ue), 0);
+ 	if (nlh == NULL)
+ 		return -EMSGSIZE;
+@@ -3384,7 +3418,10 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
+ 
+ 		p = nla_data(attr);
+ 	}
++	spin_lock_bh(&x->lock);
++	xfrm_dev_state_update_curlft(x);
+ 	err = copy_to_user_state_extra(x, p, skb);
++	spin_unlock_bh(&x->lock);
+ 	if (err)
+ 		goto out_free_skb;
+ 
 -- 
 2.53.0
 
