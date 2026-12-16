@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433212;
-	b=TJs9EvHnXqX6cOAR/tCwfYBShumo3MpJjiywVBtxgx+enrTXYGPhY1eAXEaZeWrMrg00
-	 hZpnY42iisd6PY2mGRgvb+czIKniUVlb94J1OsH2e2pwbfrzk2xIPu3LpXlQYQGRJAQL4
-	 gDMTGeoaSm9lGtHfj0yHF+tuH2R0P5SEIctSLJcbSvVPqTdps5zSUaeptgg3Kw8ZkNvfO
-	 ja1NGIFqirF1TUcHWqoGWLjDnLBURQ/khJWafG79ugJj3wIQdlfu6VUYfuawCeNYOu9iH
-	 6n9dwDhxWdDn42fNBsr5E2AX/oXF/SI7FoAJk4xOchatuaFvpmC+Vb0Q9WxPJq2YUcg==
+	t=1797433215;
+	b=v9SVtTZl5vwV/vs7LwpfgmVC0TUFLTVarz0uiU7FN8j4IkGfvLVhXsP1EqjTEFZXPWvk
+	 /YWH75XTAy2o5JaCADA6pEBUZuRNE97s282McGwbQDy0qxYz/Ge1PYreL5H0nq9s0QVon
+	 vrlg80I3OHpoSX5GhBgDR6V4Dh+LdXTMH9jqmuuqP0r/gcsq0hV9GZYkxILICanupdC6F
+	 RTaJTik+ehRjRvdIQzyYdb7iRR9Za3GvkLv3GD+B5IbqmA73lmtIpdx6b2fgWVIq+GRPj
+	 l0SOXhcMh+ED6b1XAhjSk94LIM0KsgpbyYGCQPqVJQCdYkAI0zD73VuQEYJ+4pxN0rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5lacO4XgaCT4a73imcg0ozrPAb5Y83Bi0Sgs9sE4QrM=;
-	b=Y7gKe/GPf88pa1vpMMejG7W+bCyt/UHgtqR70kder3SWBZ6EOSsUcLSJRgM/DWoHMYco
-	 nXcyPrw7Bnk7BnWcJhl4jjP98XPMa9hLN+Ul7yUQfggDb1ZyHarK8ehGL4hRCNFUjVt81
-	 KSzRBrzLm4u7F4s/lt5aTqwZFEjEi01VENoKOUF9vsJBCWNh7XofDceLivZZFyxFqgWOQ
-	 TQBPo4YsMDS64s0WaBMVIR93jy3D4KIgT42VI0SRjHlPadfYBQ4/1OvZByYGCAJa6+3t1
-	 QkOCrVQQ52yV1hQFi8k6jDEorol2rhCmFpxDi2jWknvt8bxxwzwiRBWYOzEDyGxodSw==
+	bh=meQnx3IMBgFlMlfmFQPXqUVKk0ISyccYi1HX5MRbmNE=;
+	b=dtuKhJVQpbT5k6qDBNMxenHNs/iOCJgAE5Ia8F+kP2It7xJ9bM448pHgaTVuBccattDs
+	 k5/Vv3ubro55MBoOFvXLVsMhVmcHm/ZX+nkdOCb+RU1iG+qg7AA8Yo6IuIXoVebfeIGZh
+	 k7yNKONLu0biiSpLIJ3j7JjiGezun7wrR2HsRMMROvSoK/tyftCuKY7hCvBAAg0TgJCXY
+	 QphTJnUu8it4m3VZTxZfuUdDJvre5CQ7y6QUtR/cQy8d/cXxqgdcyUDlBaVqHoOBD2npa
+	 Y8TL5lqR+r5fZ8b3umKC3hEPAYzOOigLQBKOys819/O7I6Jq21Ed71x2DpJm3+/gy6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hWiOLvGo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJVvn4id;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63759606A33B;
-	Wed, 16 Dec 2026 15:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30865606A337;
+	Wed, 16 Dec 2026 15:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hWiOLvGo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B522F1F01572;
-	Wed, 16 Dec 2026 15:00:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJVvn4id
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817DB1F00936;
+	Wed, 16 Dec 2026 15:00:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433212;
-	bh=5lacO4XgaCT4a73imcg0ozrPAb5Y83Bi0Sgs9sE4QrM=;
+	s=korg; t=1797433215;
+	bh=meQnx3IMBgFlMlfmFQPXqUVKk0ISyccYi1HX5MRbmNE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hWiOLvGojHzvOr4bKzbWt9F31FQMrL0/kUbyyD7KZGoLuE6RA5aJ7E7Pe0l4l9iDB
-	 ZHZHORfYyx8gvJyBMlV2MX9xnr4FGnrCyIq8aLyWXMNXjwzJ52ueSBYecFTSjyFoOC
-	 sTA1G7kcXA4YASNzHFapePfdreDQROSu+TrRXUSw=
+	b=EJVvn4idjUtmdslgE8WkKa9AwvPzODXrIM0MInN382+RZHsPaz+eOwLs9ux2bisRP
+	 by+KFhtH4HUY8W0qR6iH1gOJD+kDDeIC56GZCdKFCaZqz5SWQZvGRDNAsKkfSEqPIj
+	 AGSgU+4hWnvLy2frbLRW36M4y6jUvKodWAYaxio0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0125/1124] net: pse-pd: tps23881: Fix FOLDBACK register access width
-Date: Wed, 16 Dec 2026 15:37:46 +0100
-Message-ID: <20261216145345.735563712@linuxfoundation.org>
+Subject: [PATCH 7.3 0126/1124] tcp: Dont queue skb to listeners backlog.
+Date: Wed, 16 Dec 2026 15:37:47 +0100
+Message-ID: <20261216145345.758480920@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,54 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 6112b393442dd7ed81e32050d4d7c7a4d0a0012d ]
+[ Upstream commit 5fa1d7b4f5290e2587b16436203b42f263ff5272 ]
 
-The register map is configured for 16-bit accesses, but the FOLDBACK
-register was read and written with 8-bit accesses. All other registers
-use 16-bit accesses, except for the accesses done during firmware
-loading and boot configuration.
+When SYN processing races with shutdown() for a listener
+transitioning to TCP_CLOSE followed by listen(), skb could be
+put into the backlog and processed later.
 
-Fix the FOLDBACK register access to use 16-bit reads and writes as
-well.
+Since the cited commit, tcp_add_backlog() calls tcp_cleanup_skb()
+and strips skb_dst(skb) to avoid costly refcounting.
 
-Without this fix, setting power limit on ports 4 to 7 may not work
-properly.
+However, icsk->icsk_af_ops->conn_request() requires skb_dst()
+for broadcast/multicast checks, triggering NULL ptr deref below. [0]
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-200958a2-c64a-48bf-b1f6-1584a6f2b35d
-Link: https://patch.msgid.link/20261203144455.473477-1-kory.maincent@bootlin.com
+Let's drop skb for (ex-)listener in tcp_add_backlog().
+
+Note that the listener is not designed to use backlog (e.g.
+rcu_dereference() in tcp_v[46]_cookie_check()) so we cannot
+drop skb in ->conn_request() by checking !skb_dst(skb).
+
+We can remove RCU/BH protection around ->conn_request() later
+in net-next, which was added by commit 449809a66c1d ("tcp/dccp:
+block BH for SYN processing") and commit 1ad98e9d1bdf ("tcp/dccp:
+fix lockdep issue when SYN is backlogged").
+
+[0]:
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000001b: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x00000000000000d8-0x00000000000000df]
+CPU: 24 UID: 0 PID: 972 Comm: a Not tainted 7.4.0-rc5-00307-ge9d78fc6741a #11 PREEMPT(lazy)
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+RIP: 0010:tcp_v6_conn_request (./include/net/ip6_route.h:276)
+Code: 89 f8 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 ff e8 a3 bf b5 fd 4d 8b 3f 49 83 e7 fe 49 81 c7 d8 00 00 00 4c 89 f8 48 c1 e8 03 <42> 0f b6 04 20 84 c0 0f 85 ea 01 00 00 41 83 3f 00 78 4f 4c 8d b3
+RSP: 0018:ffff88811320fcc0 EFLAGS: 00010206
+RAX: 000000000000001b RBX: ffff8881145e1f80 RCX: dffffc0000000000
+RDX: ffff8881105e2b64 RSI: ffff888110528368 RDI: ffff8881145e1f80
+RBP: ffff8881145e1f92 R08: ffff8881145e2057 R09: 0000000000000000
+R10: ffff8881145e2048 R11: ffffffff83ddfdd0 R12: dffffc0000000000
+R13: ffff8881105e2a40 R14: ffff888110528368 R15: 00000000000000d8
+FS:  00007f7edb9c16c0(0000) GS:ffff888193398000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f7edb9c0f78 CR3: 000000010be3a002 CR4: 0000000000370ef0
+Call Trace:
+ <TASK>
+ tcp_rcv_state_process (net/ipv4/tcp_input.c:7292)
+ tcp_v6_do_rcv (net/ipv6/tcp_ipv6.c:1656)
+ __release_sock (./include/net/sock.h:1195)
+ release_sock (net/core/sock.c:3946)
+ inet_listen (net/ipv4/af_inet.c:251)
+ __x64_sys_listen (net/socket.c:2001)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+RIP: 0033:0x7f7edcac05eb
+Code: 14 25 28 00 00 00 75 0c 48 81 c4 a0 00 00 00 5b 41 5c 5d c3 e8 56 b2 00 00 66 0f 1f 44 00 00 f3 0f 1e fa b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d dd 77 0f 00 f7 d8 64 89 01 48
+RSP: 002b:00007f7edb9c0de8 EFLAGS: 00000246 ORIG_RAX: 0000000000000032
+RAX: ffffffffffffffda RBX: 00007f7edb9c1ce4 RCX: 00007f7edcac05eb
+RDX: 000000000000002a RSI: 0000000000000080 RDI: 0000000000000006
+RBP: 00007f7edb9c0e50 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000021
+R13: 00007ffcacd6f3a0 R14: 0000000000000000 R15: 00007ffcacd6f4a7
+ </TASK>
+Modules linked in:
+
+Fixes: ade9628ed049 ("tcp: drop dst in tcp_add_backlog()")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261205112906.1410872-1-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/pse-pd/tps23881.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/tcp_ipv4.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index ac9a7687fa2cd..e2c74e6afb1af 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -167,7 +167,7 @@ static int tps23881_pi_enable_manual_pol(struct tps23881_priv *priv, int id)
- 	u8 chan;
- 	u16 val;
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 8cb8be1293a77..12626baed0a34 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1936,6 +1936,11 @@ enum skb_drop_reason tcp_add_backlog(struct sock *sk, struct sk_buff *skb)
  
--	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_FOLDBACK);
-+	ret = i2c_smbus_read_word_data(client, TPS23881_REG_FOLDBACK);
- 	if (ret < 0)
- 		return ret;
+ 	tcp_cleanup_skb(skb);
  
-@@ -177,7 +177,7 @@ static int tps23881_pi_enable_manual_pol(struct tps23881_priv *priv, int id)
- 	 */
- 	chan = priv->port[id].chan[0];
- 	val = tps23881_set_val(ret, chan, 0, BIT(chan % 4), BIT(chan % 4));
--	return i2c_smbus_write_byte_data(client, TPS23881_REG_FOLDBACK, val);
-+	return i2c_smbus_write_word_data(client, TPS23881_REG_FOLDBACK, val);
- }
- 
- static int tps23881_pi_enable(struct pse_controller_dev *pcdev, int id)
++	if (unlikely((1 << sk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))) {
++		bh_unlock_sock(sk);
++		return SKB_DROP_REASON_TCP_CLOSE;
++	}
++
+ 	if (unlikely(tcp_checksum_complete(skb))) {
+ 		bh_unlock_sock(sk);
+ 		trace_tcp_bad_csum(skb);
 -- 
 2.53.0
 
