@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442816;
-	b=30lxPH9QgrITaWU8oPxdbp9p7SzRuQXQju6bYBuGX9k4ZgQzTccOFAohHATR07wt7B0R
-	 FKgAZTnxGZN0o/9dBoJoPb5OZ8+oZF+Out5XRDg1P+QyZSDPtrTi5PjFwDw4fumLOu2/8
-	 DB0x0r6PIft52cKqCctXOzVSAbt7qyhWwjJ4qFte4BmWn2XKzkaDt0y9aeBc43rUavalw
-	 AZiwl9hlQQW+nRliz61g0PNLBLSXCbcdyuV9Rq+1mPDVToBz4SEOshYGeV3PQ2++8MMFM
-	 nmW91Bu15VfaAlpfBqZCgGvh1u8hhDR0iu5aWFoXAVl1kLGs9SKgB1r4OS/eSBcW2iw==
+	t=1797442819;
+	b=pIBtO7mBW5rhA/xrhVBugqzQBjFp9ppjQO55B4VAttRHB8mxbcQyjq7x3AEMQNw1yBV/
+	 9vQQVw+zzCNTK/0xDNGBg6XC9WWYaxhsVIPNEe482rMeBzr+DBSxU6pbSdoQab3aI3RRd
+	 Oak97MeAGaTEoV0xnJSrT33Aux6YxyMNjs5+z8VyPM4lSAP+GaR7C/sEp2wox4nN39Sot
+	 EQnSlbXQBZwAFhUASn1cqJFQxBSV0zAyaaWDa8XqNBgKwEp+GW4PrJCjWJ99J2yP/s/DO
+	 A9vJH9apAsN6w8mO7SpS3HqdiXlHBakG+bCmtd1xPMzpp5P08QnU1wbMHXisIaWvJCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bR8YxKrNEHyq1Tw5V9coYNuButWdgAZTYlZfGHBYfSQ=;
-	b=pdUccws5/rVjnzF+sjSJHNVK5sUt4X3rNE43FMqHY8FzRuRqTIRfthFpbnTEPQJyMuhg
-	 zTbu3wQAW7EvkGwE9nbgHlqq0Zh4MBAdx3LwMNfhb7L/8mgW359tUnsSZn1WKdqpytPm3
-	 uGw2gxuYLJrx7BXiKi4RP1EpMJqM/cvnAH5E6Z5jd13EcZ7jJzGmbhNTj0gxYoLyitUnp
-	 gLlzvbLNp2SXy2nwN0rtKng6RgGHZcNssrvMEC30nXOyrFaGSUiE/pJFGqKQnWhZwCZS9
-	 lsr+phHalwOuOVV0st8gdHmvZNyJK0YWdTmGM7bscchZ/Fti9PMIj/jYNz8Kazcc95w==
+	bh=3RH8aeG0kPQSA7UF+bxnHIXkDMsjJQIPwJmsy7oHBTo=;
+	b=bBt8OdFfIwEVY2e4uX8TlstNCnvWOYbkHWHsg2cjHq4T7Sty8M75UNtrhvm/6KoVsmuL
+	 C6O08TlM2G42Pn3HvxQyxHh0ulvlAGgodVbRSsuuHH2mxFQWyLNZwKZkMUunWxHdrZ9ix
+	 qHWvR7kmzNkKyrtmHP48DkHwVzyukBB3Bs17yzpBH3BNjDRGtXoRO0Va4kyF8H54Lj1RA
+	 OkToY+eA8FnsRtSvPTWy4Ue0npnaNR7GFSQqqi1VXQThwxQ7sOxV/rrvQdwOI2dz0PGWn
+	 HVF5iM/6cC5/J2oy5dms3RLQYxbdFC6Z65jWBZ0T3wtT/cWY3bD3VdzIwzSr6cl6Fkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l6XQ4wF7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1MHTDGGY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F868606A31D;
-	Wed, 16 Dec 2026 17:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAEF606A32C;
+	Wed, 16 Dec 2026 17:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l6XQ4wF7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6791F00936;
-	Wed, 16 Dec 2026 17:40:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1MHTDGGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD4F1F01562;
+	Wed, 16 Dec 2026 17:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442816;
-	bh=bR8YxKrNEHyq1Tw5V9coYNuButWdgAZTYlZfGHBYfSQ=;
+	s=korg; t=1797442818;
+	bh=3RH8aeG0kPQSA7UF+bxnHIXkDMsjJQIPwJmsy7oHBTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l6XQ4wF7CVGjZ34mgSjlTmvXXe4ZClbIuKhWvfwnIzN0qpnPvs5KJGHoUKHbM5TD2
-	 Slr4XEMeokHsWH5zF9tXMeZyHnOizO6q8o2PPdKrzkailtWd7oWXFUsYbRn/Qyjf8P
-	 2ePrV1sS05Vaw5UgnsLHdxBJe1H7NQpj+0v85tkA=
+	b=1MHTDGGY0E+hoDedFoesoNuhHFlrFwjCyPX8Kcvw+toK6ukp/4W2YvIZ6X9W82rVh
+	 Ewbll8tExTGKtZY6JQSW6uyq1LqzWE30tLnW44CsttMqQ/dmCsl0lFuA4UtgYomXMe
+	 gJgHS+scb1uqd4q2S9DUDf31KaKrp8GvCS5SvdWw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 172/631] bpf, sockmap: Check the target of an egress redirect before each send
-Date: Wed, 16 Dec 2026 15:45:48 +0100
-Message-ID: <20261216145258.729606318@linuxfoundation.org>
+Subject: [PATCH 6.6 173/631] net: Leave sk_stream_wait_memory() once the socket is dead
+Date: Wed, 16 Dec 2026 15:45:49 +0100
+Message-ID: <20261216145258.754581012@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,94 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 4aeaad1c536ef640539aaafe728a8a4b096603f4 ]
+[ Upstream commit 430775a30b1f2d3998d2201b74be0e8e502dedbf ]
 
-tcp_sendmsg_locked() expects a caller that has the socket open. It uses
-sk->sk_socket and the wait queue sk->sk_wq. For an egress redirect of an
-sk_msg prog the sender calls it on the target without a reference to the
-target's file. Both pointers are NULL before accept() and after close().
-close() can occur while the sender sleeps. Then the kernel crashes.
+When an sk_msg prog redirects data to the egress of another socket, the
+sender calls tcp_sendmsg_locked() on that socket. The sender holds a
+reference to the sock, but not to its file. Thus __tcp_close() can call
+sock_orphan() while the sender sleeps in sk_stream_wait_memory().
+sock_orphan() sets SOCK_DEAD and sets sk_wq to NULL.
 
-Fail the redirect when the target has no struct socket, or when the sender
-has to wait for the connection. The error is EINVAL. After close() it is
-EPIPE, as today. sk_stream_wait_connect() calls remove_wait_queue() without
-a test of SOCK_DEAD. sk_stream_wait_memory() has this test, but it can
-still use sk_wq after the sleep. This patch does not change that. The
-target can change while the sender sleeps there. Thus do both checks before
-each call of tcp_sendmsg_locked(). Clear MSG_FASTOPEN, so that the sender
-does not call the connect code of the target, which uses both pointers.
+After the sleep the loop continues and does not test SOCK_DEAD. The
+subsequent sk_set_bit() can dereference the NULL sk_wq. The tests of sk_err
+and sk_shutdown do not always stop the sender. sock_error() clears sk_err,
+and __tcp_close() can call tcp_disconnect(), which clears sk_shutdown. The
+sender then adds data to the write queue of the dead socket, and
+inet_sock_destruct() warns.
 
-Today the sender can send before accept() and waits in SYN_SENT. send()
-with MSG_FASTOPEN sends the data. Today it fails with EISCONN. When the
-redirect of a cork fails, send() returns success and the kernel drops the
-data, as today.
-
-The Fixes tags are for the two checks and for MSG_FASTOPEN, in this order.
+Leave the loop with -EPIPE when the socket is dead after the sleep. The
+function already tests SOCK_DEAD before remove_wait_queue() for the same
+reason. A caller that has the socket open never sees SOCK_DEAD.
 
 Fixes: 4f738adba30a ("bpf: create tcp_bpf_ulp allowing BPF to monitor socket TX/RX data")
-Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
-Fixes: c5c37af6ecad ("tcp: Convert do_tcp_sendpages() to use MSG_SPLICE_PAGES")
-Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-8-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261102072112.4160195-9-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ net/core/stream.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 3dac9dc020213..f16ca75774cbf 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -88,6 +88,24 @@ static int bpf_tcp_ingress(struct sock *sk, struct sk_psock *psock,
- 	return ret;
- }
+diff --git a/net/core/stream.c b/net/core/stream.c
+index b16dfa568a2d5..3c155f89269b7 100644
+--- a/net/core/stream.c
++++ b/net/core/stream.c
+@@ -147,7 +147,11 @@ int sk_stream_wait_memory(struct sock *sk, long *timeo_p)
+ 				    (sk_stream_memory_free(sk) && !vm_wait),
+ 				    &wait);
+ 		sk->sk_write_pending--;
+-		if (ret < 0)
++		/*
++		 * A sender which sockmap has redirected to sk does not keep it
++		 * open. A dead socket has no sk_wq.
++		 */
++		if (ret < 0 || sock_flag(sk, SOCK_DEAD))
+ 			goto do_error;
  
-+/*
-+ * The target of a redirect belongs to somebody else. A child that nobody has
-+ * accepted yet, and an orphan, have no struct socket and no wait queue.
-+ * tcp_sendmsg_locked() needs both. See sendmsg_locked() in skbuff.c.
-+ * The sender holds no reference to the file of the target, which can be closed
-+ * whenever tcp_sendmsg_locked() sleeps. sk_stream_wait_connect() and
-+ * inet_wait_for_connect() go back to the wait queue when they wake up, so the
-+ * sender must not wait for a connect.
-+ */
-+static bool tcp_bpf_redir_allowed(const struct sock *sk)
-+{
-+	if (!sk->sk_socket)
-+		return false;
-+	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV))
-+		return tcp_passive_fastopen(sk);
-+	return true;
-+}
-+
- static int tcp_bpf_push(struct sock *sk, struct sk_msg *msg, u32 apply_bytes,
- 			int flags, bool uncharge)
- {
-@@ -110,6 +128,10 @@ static int tcp_bpf_push(struct sock *sk, struct sk_msg *msg, u32 apply_bytes,
- 
- 		tcp_rate_check_app_limited(sk);
- retry:
-+		/* Only a redirect sends data which is not charged to sk */
-+		if (!uncharge && unlikely(!tcp_bpf_redir_allowed(sk)))
-+			return sock_flag(sk, SOCK_DEAD) ? -EPIPE : -EINVAL;
-+
- 		msghdr.msg_flags = flags | MSG_SPLICE_PAGES;
- 		has_tx_ulp = tls_sw_has_ctx_tx(sk);
- 		if (has_tx_ulp)
-@@ -558,7 +580,7 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 	int flags;
- 
- 	/* Don't let internal flags through */
--	flags = (msg->msg_flags & ~MSG_SENDPAGE_DECRYPTED);
-+	flags = (msg->msg_flags & ~(MSG_SENDPAGE_DECRYPTED | MSG_FASTOPEN));
- 	flags |= MSG_NO_SHARED_FRAGS;
- 
- 	psock = sk_psock_get(sk);
+ 		if (vm_wait) {
 -- 
 2.53.0
 
