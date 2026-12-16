@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443926;
-	b=fiAg5uG16jsQh337Yx/Hkr5NA0nMqMHcx9ZS8qTzIxKqIxzj8rs1cHl+LDvJ7QqaQ4ni
-	 lQN+QYwZlD36SirTQgUIDnTrWcl+jyGNlTR0MVA4kAQ09wdjD/SVAQ8TkLa3WnkQgUzx7
-	 oeOSKJa0XzycZP7wOGHkXd4nNXvSI0N3YdZ/peZwr9GthPWFFEQHhzkDrOh+O4E17h92Z
-	 ZGwN3nRhyXnLQUqzLJf2W+s03kKxlGQHTHLmjuXwzI3uJ/k/VNZlw4fzroUmH7G8MoRXp
-	 xBR4BRnuT3R3GuzWJlaATv0zq3MW0Xplr9woluBdP3J5QJHMjIrs88mRrRDmis+8LZA==
+	t=1797443929;
+	b=y+118IItM6YTSYOe9YlUWWhwcgwcXtK4Cza+xv21ctuvpx4kv8N4bv0b/tZ4eryqkAnt
+	 CmKwC2vguCMOvz8Be2xbAjTYIqGkhsja6pqkMEF+U1SOvRFT9ap7jaq72lAigaOp3jGft
+	 FGnm1J/hsK7E5jqSrzG8hanva8U/6n5Sd2aKsW+s4UBqkVwy5M1B9+R907Tvce0btiZN2
+	 WKSRx6Dn1prr4YZGaTtKHXr7clG3zXGukkFFuE+mI0TwGF9rO9VTfBlDiGyvf5rfUk07f
+	 41/ImoUSd7Ki7Jzw3llCzPJBLLIa1YczXPPpSZl2HPp1nlSQnzDzKxaxrBoR5T7X1iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443929;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=56RVMAyeZMCPDwlWL8QW4XWgeJolIa1hOBqh68YDx6U=;
-	b=G9nBjYuLZF4EEL8pSlba44GjJZogzAk6npFVYXD6gAB4IaRi+rnet+p1gSMr+kQP5VPk
-	 L8JW2zD86w1uhU/J4B2vnz9gRJduvhWze+XAq4aAdZQ9VqmmManUvQltgXc+NjhbAg5Xt
-	 as2v12g8jfcpFfh0e909ui0fgDTBi5uvSNvd3sfjXCVzoBEupfFVwaGW/NA75s4rbtjb6
-	 ZieC48DCDkvkvkyJEhPxlGZz9UT4fJVKgn/hIl4yBLlk9SKA+UpxkqBtHnq1pVkPPz7ol
-	 9sBIP0D26BmyDBNjqzXHIHaz5LvAEhM7HzoShdX+DsT/PwsGxkWQhPQ+0RQEnk4P/iA==
+	bh=ZEuogzk6DBSrItn2tncw9m7sNRJRg6g1c+wM1phhhwY=;
+	b=IBcVP85JChit5k29rwdX73Wqazlw9RDcKw9ZtawZexE3EE/UuFHFKeZEzC5Th0saLvMv
+	 EhJV+AU4tJGJXCT/K4H9kY0+GHcyxRtSizvem1f1mmUrSvvs0uoKHF7RrajN6TTc6zzcz
+	 YcHW0bOKyrRio5D4ymaUtadrIynYNEVGlHnjDunH4gNLlYGoqXY7iG169IV5x9G6mpgqw
+	 mmFyIiw6q3cgM43v72yXqd+4HU3kXYq44kV/6T5En4ycghmM81HPayl2z5ePI3ZhKvtA3
+	 wYfRWz1ymZdBm55qdyo6gCrNRJCyGDFt/BSisCeJYDd1zBkIPmZVxl/NLPMtLHhHNKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cbnG0S5c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axxu6NNc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE72C606A33A;
-	Wed, 16 Dec 2026 17:58:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9BBD606A33C;
+	Wed, 16 Dec 2026 17:58:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cbnG0S5c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1461F00936;
-	Wed, 16 Dec 2026 17:58:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Axxu6NNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210441F0156B;
+	Wed, 16 Dec 2026 17:58:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443926;
-	bh=56RVMAyeZMCPDwlWL8QW4XWgeJolIa1hOBqh68YDx6U=;
+	s=korg; t=1797443929;
+	bh=ZEuogzk6DBSrItn2tncw9m7sNRJRg6g1c+wM1phhhwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cbnG0S5cnyzye5c66qpwtto2zvbS9A0RGd4sBCHcv/mA6dt6m01vjxQ4knKy8OM4E
-	 CSZFnv9Kl1ESsDHMa/XOKlrAuhz1TBp4VxhoO5IdThh1L+gM+5LO462V87kxbAa93+
-	 JF9i5okgX1NTP1OJF5rj5TWL3F33CVbXRqpZ66dY=
+	b=Axxu6NNcw99az56nYrfVngnS8VM00CCCmJ7Z6L3gmyBcPtCdasSfOYkJL8O2FmjkA
+	 Y6aKslbC3PnRxe8IXFxMZozj43ReiD/JV1Civze8N3W6bPh8lgwQxAxaN7nC95/p8J
+	 zMAYPCoJlYxcxgbvb5E7jG+fkzyo2XNviHMlNd6o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arpith Alexander <arpith99@gmail.com>,
-	Sergey Zagursky <gvozdoder@gmail.com>,
-	Jake Steinman <j@metarealtyinc.ca>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.6 559/631] media: ivsc: csi: Add sensor node in bound callback
-Date: Wed, 16 Dec 2026 15:52:15 +0100
-Message-ID: <20261216145309.060726533@linuxfoundation.org>
+	Changyul Lee <lcy8047@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.6 560/631] memstick: core: Remove the host ID after device_del()
+Date: Wed, 16 Dec 2026 15:52:16 +0100
+Message-ID: <20261216145309.095337907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,85 +67,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arpith Alexander <arpith99@gmail.com>
+From: Changyul Lee <lcy8047@gmail.com>
 
-commit 7260f78c05051fdcfaf337eb1ebef69ec0436c3c upstream.
+commit ff5b4dee2ef3622c3fe6ad0286923458343a7a7b upstream.
 
-The IPU6 ISYS creates sub-device nodes in its bound and complete
-callbacks. A sensor behind the IVSC is bound by the IVSC's own notifier,
-after the ISYS's bound callback has already run for the IVSC, and
-mei_csi_notify_bound() doesn't create a node. Unless another device
-binds to the ISYS afterwards, the sensor's node is therefore only
-created by the ISYS's complete callback, which runs once every sensor in
-the graph is bound.
+memstick_remove_host() removes the host ID from memstick_host_idr
+before device_del() removes the "memstick<N>" device. A host added in
+between, for example by another card reader being probed, can get the
+same ID, and its device_add() fails:
 
-Commit 4fdb0342f05e ("media: ipu-bridge: Add Himax HM1092 IR sensor") added
-the HM1092 to the ipu-bridge list. The HM1092 has no driver in mainline
-yet, so it never binds and the complete callback never runs. The OV02C10
-behind the IVSC therefore never gets a sub-device node.
+  sysfs: cannot create duplicate filename '/class/memstick_host/memstick0'
 
-On a Dell XPS 13 9340, libcamera then fails with:
+Remove the ID after device_del(), as the error path of
+memstick_add_host() already does.
 
-'ov02c10 3-0036': Failed to open V4L2 device '': No such file or directory
-No valid pipeline for sensor 'ov02c10 3-0036', skipping
-
-Register the sub-device nodes in mei_csi_notify_bound() as well, so that
-the sensor's node is created as soon as it binds. If the complete callback
-runs later, v4l2_device_register_subdev_nodes() skips sub-devices that
-already have a node.
-
-Commit 7456b40bc992 ("media: i2c: cvs: Add sensor node in bound callback")
-is the CVS equivalent of this IVSC fix.
-
-Fixes: 29006e196a56 ("media: pci: intel: ivsc: Add CSI submodule")
+Fixes: baf8532a147d ("memstick: initial commit for Sony MemoryStick support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arpith Alexander <arpith99@gmail.com>
-Tested-by: Sergey Zagursky <gvozdoder@gmail.com>
-Reviewed-by: Jake Steinman <j@metarealtyinc.ca>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Changyul Lee <lcy8047@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ivsc/mei_csi.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/memstick/core/memstick.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/media/pci/intel/ivsc/mei_csi.c
-+++ b/drivers/media/pci/intel/ivsc/mei_csi.c
-@@ -27,6 +27,7 @@
+--- a/drivers/memstick/core/memstick.c
++++ b/drivers/memstick/core/memstick.c
+@@ -556,10 +556,10 @@ void memstick_remove_host(struct memstic
+ 	host->set_param(host, MEMSTICK_POWER, MEMSTICK_POWER_OFF);
+ 	mutex_unlock(&host->lock);
  
- #include <media/v4l2-async.h>
- #include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
- #include <media/v4l2-fwnode.h>
- #include <media/v4l2-subdev.h>
- 
-@@ -580,7 +581,7 @@ static int mei_csi_notify_bound(struct v
- 				struct v4l2_async_connection *asd)
- {
- 	struct mei_csi *csi = notifier_to_csi(notifier);
--	int pad;
-+	int pad, ret;
- 
- 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
- 					  MEDIA_PAD_FL_SOURCE);
-@@ -590,10 +591,14 @@ static int mei_csi_notify_bound(struct v
- 	csi->remote = subdev;
- 	csi->remote_pad = pad;
- 
--	return media_create_pad_link(&subdev->entity, pad,
--				     &csi->subdev.entity, CSI_PAD_SINK,
--				     MEDIA_LNK_FL_ENABLED |
--				     MEDIA_LNK_FL_IMMUTABLE);
-+	ret = media_create_pad_link(&subdev->entity, pad,
-+				    &csi->subdev.entity, CSI_PAD_SINK,
-+				    MEDIA_LNK_FL_ENABLED |
-+				    MEDIA_LNK_FL_IMMUTABLE);
-+	if (ret)
-+		return ret;
-+
-+	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
++	device_del(&host->dev);
+ 	spin_lock(&memstick_host_lock);
+ 	idr_remove(&memstick_host_idr, host->id);
+ 	spin_unlock(&memstick_host_lock);
+-	device_del(&host->dev);
  }
+ EXPORT_SYMBOL(memstick_remove_host);
  
- static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
 
 
