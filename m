@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441698;
-	b=tOZOe8hF2KNrOv5j/RehsXdIzd6LVPTqP3pyl53nES9DEzpkW5jvigLDGqU8VIFbf/yy
-	 hFZr+XR9rsIEZ0fKoQmO4hewipOW2TvJbAXmRT47uaCjsbzjbs2bE9aLEVAgvlNwEAP00
-	 aQh/BDIRCAqhREuyFkSuEFqgUYapTVViQ9JHrMSpItGqU3ZQVun62jXiDV/RRU++O+CkE
-	 nCff4QfyuHgallc6QTGB7wFTn1COMbr8Cm4sW31dxxIOVuK6Im3vFiboGVPHGl98dk7YC
-	 3pdhoB7c9k2FlO7Ksi5cr8Qi+LERPfvwM3FhP248HhpnaEajF+ZDJAmIuhhaTO4IZ7g==
+	t=1797441701;
+	b=T2EaXS+7RLnk6GzjTgKPy0vMBCaaVDUHXPfI70t0KC0G5U5KiRMSYfTUr54PjUZ0UoF/
+	 WF1Q3d5+Tx1FP6rA65usDyogFPrVIld7eSB6QdSnkYaOe/MWvbTl4X4QfKx5jRLClQoW1
+	 kugGYO5RWvfrHdA7IshZA+Tk/6gWMEd3BAm+XgNICW47YEMFa35O2bvazbRldlm27ovWK
+	 lEYGc8iY4K3cXfXQUMR+FHM/8aqvvVHAGuB1GR5r/7c0vyWUwu1lkuQ90wIfXbQe8nZ20
+	 UUPVwNnlE/FqJ2E53IoLcD+HvWH+htJ2x9J8I8CgieA42lz43umr8tR8iLWKgPPQcCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f3sDwV5LdjCYRhsCvgsG1o38R3a8alHVxVTYsNOED88=;
-	b=hUYlBwu166Xln7s8yt9tCrJeZMHRzRiMs/xOmHk+kO7baBnyvIuLgCqqQnEWbSYqdMMK
-	 AEMf75jp9LeCox77yPD/okOCF6xiWJe4Od0KO7NHmD873om17CwEzjw0j+9l8x5nWUnQB
-	 WLNVAMBo4QSd2rbm2YB8g+CXXNKeIHk9CmSA8II4cmUna5jeuN31ZlLSxWlgEeWzGhJld
-	 0UtPLq5GlLj6RgX4aGVzsx49ltzB3+tSJ2Al1NBk8o3wYl+uqw3D5NxU/4BmmQF7/iXf0
-	 +OrLcLGljTOuygT7dhz7RaxpKsw2MMJ6qY5KV4KImTF1J+JaK6G4f9uoQ9QyoWDFazg==
+	bh=GoEXLipxQlXUFfRHsbgOu+/0e03q8v6WflFJ9CssLo0=;
+	b=jdHzOlrqFiRXekP/pSeJEcUztltpZR0Ktoas/TkKoqtO+4xHmK81SReezXZrlFxX/hfl
+	 yhTxzkOSOjfXGWBpx/hQFTlkJ58e5AVIwRe/zDykKnpPgQX0Gb0ECS1rgWReLvS7u6/a4
+	 txSJrxr0lJOkTB57Nc6qIQK5G8ioZIPmjaNNby5zqrEaWOeThgOs9nU+InvUwDqz/bdy9
+	 i4kHo5SgnCVelHwYQZF3fZjnGXSCjAffV5ZYINkCDnFoqkAtPO2Wmy81vPnZtpuVluvRV
+	 KepSaQyYlJJuNOVRKePbUBMq/7vhE4AAzGqaLyBKhoLOpeh/bl8YI/cyPLdgEVZsChQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IFj4/wCt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1otU70Mq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5380606A324;
-	Wed, 16 Dec 2026 17:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8114D606A320;
+	Wed, 16 Dec 2026 17:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFj4/wCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271131F00936;
-	Wed, 16 Dec 2026 17:21:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1otU70Mq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7AFA1F00936;
+	Wed, 16 Dec 2026 17:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441698;
-	bh=f3sDwV5LdjCYRhsCvgsG1o38R3a8alHVxVTYsNOED88=;
+	s=korg; t=1797441701;
+	bh=GoEXLipxQlXUFfRHsbgOu+/0e03q8v6WflFJ9CssLo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IFj4/wCt0QEIfpl8XZbU4JQnlN/i7uIdbUukDrCFdHjVoCYlE6loWQl8dlWTERqXn
-	 5EtRpwd2ebpeYdXxdMbmWM4Nmcbd1FVwnELAp70aBfTeT5Q0wmsRv/+lqBb6hyvmsH
-	 g3ky7hwzin+r9FvroZh0fXA0S68Eb46p+OvL8nrY=
+	b=1otU70Mq2oSjjAkpwgyGjldEfGn0MfLLzLF+x/0Z3dJ2SFm1bD6fxdx28KExXt6c2
+	 7OQeok0OXl/CiTKtrOi2fu/dxPKGXG4cJYume6xQiCJFnhLS/l/Cj/0HfJjZPAPpSl
+	 w265yaExLYsNTrGV3LFXCmuIJ4oMqsaLcvXMGkIA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Shekhar Chauhan <shekhar.chauhan@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>
-Subject: [PATCH 6.12 518/747] drm/xe/oa: Ignore a HW tail pointer outside the OA buffer
-Date: Wed, 16 Dec 2026 15:49:48 +0100
-Message-ID: <20261216145319.865401007@linuxfoundation.org>
+	Pengfei Zhang <zhangfeionline@gmail.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 6.12 519/747] workqueue: Fix stall on pending pwq with no inactive work items
+Date: Wed, 16 Dec 2026 15:49:49 +0100
+Message-ID: <20261216145319.888098181@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,52 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Pengfei Zhang <zhangfeionline@gmail.com>
 
-commit 9b0cdb88f0fc82a4ea1da2793b45b7001f6e2233 upstream.
+commit 587aacc3f2b9c29cd9ded3f20b223f4357f50789 upstream.
 
-A device that stopped responding, e.g. during PCI error recovery or
-after a surprise removal, returns all ones for the OA tail pointer, and
-a reset device returns 0. Subtracting the GGTT address of the OA buffer
-then leaves a tail offset way past the end of the OA buffer.
+pwq_tryinc_nr_active() doesn't try to obtain nr_active for a pwq on
+nna->pending_pwqs. It leaves the activation to pwq_dec_nr_active().
 
-Since xe_oa_circ_diff() replaced the masked OA_TAKEN(), nothing brings
-such an offset back into the OA buffer. xe_oa_buffer_check_unlocked()
-walks backward from it, reading report ids and timestamps out of bounds
-of the OA buffer mapping, from the poll hrtimer in hardirq context and
-with the OA buffer lock held.
+A pwq can be on the list with no inactive work items. Thawing activates
+the inactive work items but leaves the pwq there. Cancelling the last
+inactive work item leaves it there too. pwq_dec_nr_active() drops such a
+pwq when a work item finishes. It doesn't while the workqueue is frozen,
+as nna->max is 0.
 
-Ignore a HW tail outside the OA buffer, as if no new reports landed.
+If the pwq is still on the list after the thaw, the next work item
+queued on it becomes inactive. It stalls until a work item queued on
+another pwq finishes. That may never happen.
 
-Fixes: cffd77865f47 ("drm/xe/oa: Enable Xe2+ overrun mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
-Link: https://patch.msgid.link/20261124201150.405479-10-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit 47dc94bf41179e3115aea7b363635e87680b7cd2)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Skip the pending test if the pwq has no inactive work items, and try to
+obtain nr_active.
+
+Hit on a physical arm64 machine while cycling suspend/resume. Reproduced
+and verified under QEMU with a freezable unbound workqueue and
+pm_test=freezer: a work item activated by a thaw and finishing after the
+next freeze, and one queued and cancelled while frozen.
+
+Fixes: 5797b1c18919 ("workqueue: Implement system-wide nr_active enforcement for unbound workqueues")
+Cc: stable@vger.kernel.org # v6.9+
+Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_oa.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/workqueue.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/xe/xe_oa.c
-+++ b/drivers/gpu/drm/xe/xe_oa.c
-@@ -247,6 +247,15 @@ static bool xe_oa_buffer_check_unlocked(
- 	hw_tail -= gtt_offset;
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -1756,11 +1756,16 @@ static bool pwq_tryinc_nr_active(struct
+ 	 * already waiting on $nna, pwq_dec_nr_active() will maintain the
+ 	 * concurrency level. Don't jump the line.
+ 	 *
++	 * @pwq can be pending with no inactive work items, e.g. after @fill or
++	 * cancel. pwq_dec_nr_active() doesn't drop it while frozen, so it can
++	 * stay pending with nothing active. Skip the pending test then.
++	 *
+ 	 * We need to ignore the pending test after max_active has increased as
+ 	 * pwq_dec_nr_active() can only maintain the concurrency level but not
+ 	 * increase it. This is indicated by @fill.
+ 	 */
+-	if (!list_empty(&pwq->pending_node) && likely(!fill))
++	if (!list_empty(&pwq->pending_node) &&
++	    !list_empty(&pwq->inactive_works) && likely(!fill))
+ 		goto out;
  
- 	/*
-+	 * A device that stopped responding, or was reset, returns a tail outside the OA
-+	 * buffer. Don't walk the buffer from there.
-+	 */
-+	if (hw_tail >= stream->oa_buffer.circ_size) {
-+		spin_unlock_irqrestore(&stream->oa_buffer.ptr_lock, flags);
-+		return false;
-+	}
-+
-+	/*
- 	 * The tail pointer increases in 64 byte (cacheline size), not in report_size
- 	 * increments. Also report size may not be a power of 2. Compute potential
- 	 * partially landed report in OA buffer.
+ 	obtained = tryinc_node_nr_active(nna);
 
 
