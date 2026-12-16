@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433011;
-	b=1nxFE8VYZ/+0u4W82q19NNIF4C8UwBHlkTX21NOXgwdSXav6OIsNIRQcyc1E/tvgVVon
-	 jHeuR1cFnHoXRVfsaaMiC18cuvR5dnI5p1zpV2VKP4k8AOo1eEho3OruAiO3osct5+ArP
-	 mj1/1iRas2NIMzlzQZfzZQKXC/e6eX+PEfOhnunpGACYA68iAFMp0FYWxNVZwCBlS6MZt
-	 PUaOoNLIDXAY1OxlYvm2+EVCl1wE3UNGeGTIshrLb6gh9x79Ag5vxlFZGUVTV0iBSpgOR
-	 Zr5CJwl3KNlG2oXHmo5UttC+0KxnUP6IUBxA0eHqpmUQ9Q/RZ9XjWjBXVINQwWcXkxg==
+	t=1797433013;
+	b=XALDRh7TKbomQ5VpRKtJxbdVdmTxYmatGq9aVMyp3axw//RJqj39lsNDNy86l6wcw/jp
+	 p9bRjM42zSZc9vb6d5cW/yQxEmUsvIKZk7AmERed2NboDdOhjyN+M/1iPj1wtld1C0Cvd
+	 jzJyu9QALAWELh2ITl3wrwdEM56JObL6MMj9Az7yzxixdwzgpSqFzX+dAoXy+0XVnHgVa
+	 Ea5+qAwt/arz2UxVfsAZ5iTVlgLN65S5/+vtzZfxHfMeIVpe0UOX4CGpr3O+iUmiQkmRr
+	 e/Q7B4WJFue6ECZW5y8adJ0pLhMNCEp16bXDcWsFmub1M8c4fwJiH5mNHb28+EqelWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433013;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CJyM1te5t67AIc/g1g/PKIzzodRayrRoTZMfS/EgbU4=;
-	b=CAm2LcIVb4V/QPHUvFpawXXuvbL8t2slQ2GvyfS1vGg/v++S6vBIVvkcN6gRD6sg2N8K
-	 s1ekGbvuCF4/Wus8OJ0bjWX8gBW8v6j75j57ZFAJn6TPI+qPJwM1YrqjpE0TmTpgYrO4Q
-	 60aHflz8BC1UrZCkxZLwGhvvQnVdHfHimwSqO69MxWfmgnNDficGQBMFPqXf+Ior/KVCd
-	 J1YSUFRmRNL7mIQjnDC9kSJyNS5R6EPcsTJ+X7/y7B2hh+rNjPUpkNeCEpFn2xep3hyDe
-	 9tSBbfmB/92ucBeQDjmR7J3DC36ldcGcuVOLGRlrDZW6cij35ewSyCcibbt9N+JM85w==
+	bh=maSDFoG/ftnma3qIiai2J8Z3/0+tiSPFdNq6uOwT4E0=;
+	b=F9NmIZlsGxCqHgxBK1N57eQjNIXbkBBjbp649YNd8WYNugKv+sYK+DVyIoiVQfGP47wh
+	 vb34HRP5X3WFxfSL+UZmQw+x/ZiS08PSdKCn0ZJv2/7bX/OC5hxqFX9uKUwPvFfyDZkRS
+	 L4MxRC8Ff3WtQdsvDP0eHpjFWC+zhwqnK9onqfDmxyElfA+gX9qg1sXZGVnpxGEOSwsG+
+	 vwLFp3BVnozgRtQsX44Bn+oAXhjiykirQnueLt/ajWvaTJHwSus2rGMtnJuHyKfFp4H5w
+	 hU83djj6AxXKhA+XbbHUGAETlVlcZCDS7bvyCt+qpQOyps4gsEMxZUwfuqeOZq4a36w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ntif/EKM";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogIAiHVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21BF606A31D;
-	Wed, 16 Dec 2026 14:56:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C0D606A321;
+	Wed, 16 Dec 2026 14:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ntif/EKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4126C1F00936;
-	Wed, 16 Dec 2026 14:56:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogIAiHVU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E22C1F01566;
+	Wed, 16 Dec 2026 14:56:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433010;
-	bh=CJyM1te5t67AIc/g1g/PKIzzodRayrRoTZMfS/EgbU4=;
+	s=korg; t=1797433013;
+	bh=maSDFoG/ftnma3qIiai2J8Z3/0+tiSPFdNq6uOwT4E0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ntif/EKMOHJvm3isFAqdTZ+V5062PIQB6u5WMn8rq+XmbqeIASaTEnjkYzFDPRD3W
-	 Qm6P5uHZyZsHxlylZ1tAgUMwbPda7rwmfL/kQAN5iQzQhIk/kXa3ut5Xh9WGYvXKxx
-	 f3MEZ7jGIw2S6AKJ3qAirSmhKFJHGNhBjkTgagYk=
+	b=ogIAiHVU0HpWyzqCqzmiBFLvgdpaq17xh/1QJUHpMEDB+i4X7Ts+fuBiw5rou0woC
+	 UuChxS1p0OQj/n5TJiGw8v8uiMevFzKxootrm5MHtyNsHJWeFQLg1WhRcJLEhBgkt/
+	 X9IuHZ/W9RKGT1IcWYtaMHZpXYGf2/x7E1keivCI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0053/1124] net/mlx5e: Stop counting packets dropped by IPsec RX SA rules
-Date: Wed, 16 Dec 2026 15:36:34 +0100
-Message-ID: <20261216145344.003139582@linuxfoundation.org>
+Subject: [PATCH 7.3 0054/1124] net/mlx5e: Fix IPsec SA modify/stats update race
+Date: Wed, 16 Dec 2026 15:36:35 +0100
+Message-ID: <20261216145344.027687345@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,84 +72,107 @@ Content-Transfer-Encoding: 8bit
 
 From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit e0fc6ed7500391b400372a4c395e18bed25ad327 ]
+[ Upstream commit c850df54aa7ea9c0c45c5de1bcea358b93e715a4 ]
 
-x->curlft.packets differs between crypto offload and packet offload
-for the same traffic because packet offload counts RX SA drops.
+mlx5e_accel_ipsec_fs_modify() rule update races with
+mlx5e_xfrm_update_stats(): The former removes and recreates steering
+counters while the latter reads them.
 
-With crypto offload, XFRM updates x->curlft.packets in the software
-receive path, so packets dropped in hardware are not counted. With
-packet offload, mlx5e_xfrm_update_stats() derives the lifetime from
-the SA flow counter. When attrs->drop is set, the RX SA rule drops
-packets in hardware but still increments that counter.
+Fix that by:
+- moving the eswitch RX mapped id into struct mlx5e_ipsec_rule so
+  everything related to rule creation is in the same struct.
+- swap the pointer to it under x->lock to avoid the race.
 
-Remove the count action and counter destination from the drop rule
-so these dropped packets stay out of the lifetime, matching crypto
-offload accounting.
-
-Triggered during code development. Reproduced on ConnectX-7 (fw
-28.48.1000): 1000 pings to a tunnel RX SA in the drop state (peer
-neighbour not resolved) give x->curlft.packets = 1000. With the fix it
-stays 0, and counts again once the SA forwards.
+Discovered by Sashiko. Not reproduced. Tested on ConnectX-7 (fw
+28.48.1000) under KASAN and lockdep: 10k neighbour updates, each one
+rebuilding the rules, with concurrent SA dumps and traffic. No splat,
+no packet loss.
 
 Fixes: b2f7b01d36a9 ("net/mlx5e: Simulate missing IPsec TX limits hardware functionality")
 Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
 Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261126215614.792598-3-tariqt@nvidia.com
+Link: https://patch.msgid.link/20261126215614.792598-4-tariqt@nvidia.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h  | 2 +-
+ .../net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c   | 7 +++++--
+ drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c    | 8 ++++----
+ 3 files changed, 10 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
+index f4b2d7b950c00..9bbcd9e4c3197 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
+@@ -215,6 +215,7 @@ struct mlx5e_ipsec_rule {
+ 	struct mlx5e_ipsec_drop replay;
+ 	struct mlx5e_ipsec_drop auth;
+ 	struct mlx5e_ipsec_drop trailer;
++	u32 rx_mapped_id;
+ };
+ 
+ struct mlx5e_ipsec_miss {
+@@ -286,7 +287,6 @@ struct mlx5e_ipsec_sa_entry {
+ 	struct mlx5e_ipsec_work *work;
+ 	struct mlx5e_ipsec_dwork *dwork;
+ 	struct mlx5e_ipsec_limits limits;
+-	u32 rx_mapped_id;
+ 	u8 ctx[MLX5_ST_SZ_BYTES(ipsec_aso)];
+ };
+ 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 502d89a18f9ec..0facc54771558 100644
+index 0facc54771558..d0f738fdeff3d 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -2045,7 +2045,6 @@ static int rx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 	struct mlx5_accel_esp_xfrm_attrs *attrs = &sa_entry->attrs;
- 	struct mlx5_core_dev *mdev = mlx5e_ipsec_sa2dev(sa_entry);
- 	struct mlx5e_ipsec *ipsec = sa_entry->ipsec;
--	struct mlx5_flow_destination dest[2];
- 	struct mlx5_flow_act flow_act = {};
- 	struct mlx5_flow_handle *rule;
- 	struct mlx5_flow_spec *spec;
-@@ -2103,17 +2102,24 @@ static int rx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
- 	flow_act.crypto.type = MLX5_FLOW_CONTEXT_ENCRYPT_DECRYPT_TYPE_IPSEC;
- 	flow_act.crypto.obj_id = sa_entry->ipsec_obj_id;
- 	flow_act.flags |= FLOW_ACT_NO_APPEND;
--	flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT |
--			   MLX5_FLOW_CONTEXT_ACTION_COUNT;
--	if (attrs->drop)
-+	/* Keep decrypting packets even when dropped, to allow ESN state
-+	 * updates.
-+	 */
-+	flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_CRYPTO_DECRYPT;
-+	if (attrs->drop) {
- 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP;
--	else
--		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
--	dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
--	dest[0].ft = rx->ft.status;
--	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
--	dest[1].counter = counter;
--	rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
-+		rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, NULL, 0);
-+	} else {
-+		struct mlx5_flow_destination dest[2];
+@@ -2845,8 +2845,11 @@ void mlx5e_accel_ipsec_fs_modify(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 	if (err)
+ 		return;
+ 
+-	mlx5e_accel_ipsec_fs_del_rule(sa_entry);
+-	memcpy(sa_entry, &sa_entry_shadow, sizeof(*sa_entry));
++	spin_lock_bh(&sa_entry->x->lock);
++	swap(sa_entry->ipsec_rule, sa_entry_shadow.ipsec_rule);
++	spin_unlock_bh(&sa_entry->x->lock);
 +
-+		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST |
-+				   MLX5_FLOW_CONTEXT_ACTION_COUNT;
-+		dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-+		dest[0].ft = rx->ft.status;
-+		dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
-+		dest[1].counter = counter;
-+		rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
-+	}
- 	if (IS_ERR(rule)) {
- 		err = PTR_ERR(rule);
- 		mlx5_core_err(mdev, "fail to add RX ipsec rule err=%d\n", err);
++	mlx5e_accel_ipsec_fs_del_rule(&sa_entry_shadow);
+ }
+ 
+ int mlx5e_ipsec_fs_tunnel_allowed(struct mlx5e_ipsec_sa_entry *sa_entry)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
+index f8c97954b6eaf..2615bbc89a16d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
+@@ -85,7 +85,7 @@ int mlx5_esw_ipsec_rx_setup_modify_header(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 		goto err_header_alloc;
+ 	}
+ 
+-	sa_entry->rx_mapped_id = mapped_id;
++	sa_entry->ipsec_rule.rx_mapped_id = mapped_id;
+ 	flow_act->modify_hdr = modify_hdr;
+ 	flow_act->action |= MLX5_FLOW_CONTEXT_ACTION_MOD_HDR;
+ 
+@@ -104,7 +104,7 @@ void mlx5_esw_ipsec_rx_rule_add_match_obj(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 		 ESW_IPSEC_RX_MAPPED_ID_MATCH_MASK);
+ 	MLX5_SET(fte_match_param, spec->match_value,
+ 		 misc_parameters_2.metadata_reg_c_1,
+-		 sa_entry->rx_mapped_id << ESW_ZONE_ID_BITS);
++		 sa_entry->ipsec_rule.rx_mapped_id << ESW_ZONE_ID_BITS);
+ 
+ 	spec->match_criteria_enable |= MLX5_MATCH_MISC_PARAMETERS_2;
+ }
+@@ -113,9 +113,9 @@ void mlx5_esw_ipsec_rx_id_mapping_remove(struct mlx5e_ipsec_sa_entry *sa_entry)
+ {
+ 	struct mlx5e_ipsec *ipsec = sa_entry->ipsec;
+ 
+-	if (sa_entry->rx_mapped_id)
++	if (sa_entry->ipsec_rule.rx_mapped_id)
+ 		xa_erase_bh(&ipsec->ipsec_obj_id_map,
+-			    sa_entry->rx_mapped_id);
++			    sa_entry->ipsec_rule.rx_mapped_id);
+ }
+ 
+ int mlx5_esw_ipsec_rx_ipsec_obj_id_search(struct mlx5e_priv *priv, u32 id,
 -- 
 2.53.0
 
