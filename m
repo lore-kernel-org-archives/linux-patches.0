@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439836;
-	b=TmW0HpYRw9WdeLTGt2zb3uDfpDEJi2PGs3Gie+t9576jgxpQizp2Qve4Hs23czq706b9
-	 LZyU3WpnIwwWH2ZnKzhNsWwae8/klhmCgqjFhuNMqUyjXKdgfBhOiWJLBhQA9xQ3fh2Ir
-	 zRUi8NQ++1fbQJIaMk8b+fg5TgbYEl3kfJ+3TKvSfGFBV0KDjMtYPUhTM/kNfr6yGag6l
-	 Kq2M0mW++UO9UFmLpj//CUV3CLCrYwzbsDVU9mIvL0e68Ph6vUalO/2dStey2Q3yUeJY1
-	 Qd57YLwl3iVQxJMNVgPYRwrqHnYwRWAs8ld3+SZ2eyuXLa4TBr0ggw+GCsQdD5RDMxQ==
+	t=1797439838;
+	b=Pi5shnh+jGUR4TLyckFQAPX+nqcvIQh80I04yqTVH9YhsCAiiy3hAjXDKmxK90nmTO3K
+	 l4lZdeVx27TxvIiFG+yn4MjR+AGFxSgpT8ubKzGX0zLTexZxrx87AxtTWkKU6/3GtDCdz
+	 EGQG0AdmxKr15Gz1vo73SErfQk+QZSse6bQcE4YMHV6p+pEQWKkbqOsqIz3BGLkcPM+kL
+	 z3N/9yzjXYZ93AhaVe6XusNMlBznVfmkMh0kunM4jiGbdWe7vOA18U/oeoGaRayHKIe4v
+	 g/bnuvjZxEHG69CoAUddWYLDZlN8XDvUa+LoiK4e4ckJHp3Bviw1Nx97hiHqwu7eMTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VGx9k+CP0CHZj0hKf4GPjulMswR2XslqYQ1wiJgf+/Q=;
-	b=izchdtiaDMV2lBcJ1XHyVUVwg8rM9y/vkdMznEe88y91Y6p8FVEMkQX/HbBMzNxVBn+V
-	 H6SIOucH2LnKmFPKKUaJOW66Dmk7/nDdwh9nja3KH5aeV9k62WC1KsUdpKMCnsUJX842n
-	 eaXGNwz1vcNILy3MH5L6PxfmdBYcWb1rvzdocw0kUaGcfu+LG3yCVPMY+vNCGBDnjU12b
-	 Hl2+hO9bhDjMbUMBJVW1i4d7DCcWVFJNbecP9jVNmgcPHJFvZ5+KK8s8r2gB+84rEORJP
-	 9fFBQcTg7QInVajt196Y31pLzk33BKfy55bAJwDtpEJuRDGSeMUStcDqmelQ06vU6uA==
+	bh=H9mBu4TIxM8cmzoyzi255lMDy/C1rqdLBbH33GT+HoY=;
+	b=rHpsM0k2ms+NlZDxSk42sOFR4YFKBShtXuP+5YexY1rg2zo+wn+X3vt3GNdjTQuF04x5
+	 I0K4DvMrYxjLARVbxXhShvJ19x8w7dKc1gmQvLa3bEvZnE62U3Q6wKlfJHQbTL5gWHmhl
+	 LqGR9Z3P+P31seQZS3KDkLHXI98qZbq37w1AVSURly5JRBSQBgTd6uSXdkwIwaKYp11O/
+	 5kRaxmeK4n8pwtCwl+t2Ld3NdUEJ++FITk/ywQP/Y2Jz8pZAwJjMfL5EZOxpOKTet5y64
+	 vYGZDtGgSxqzIX/t/OXKdJnAOz0rsaZOnRuvFV286c3osy1InpOTX7QJjojxE4B1w8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bok6NFIP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOmtStJg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3384606A31D;
-	Wed, 16 Dec 2026 16:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CD4606A320;
+	Wed, 16 Dec 2026 16:50:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bok6NFIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43FDA1F00936;
-	Wed, 16 Dec 2026 16:50:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOmtStJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE431F00936;
+	Wed, 16 Dec 2026 16:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439835;
-	bh=VGx9k+CP0CHZj0hKf4GPjulMswR2XslqYQ1wiJgf+/Q=;
+	s=korg; t=1797439838;
+	bh=H9mBu4TIxM8cmzoyzi255lMDy/C1rqdLBbH33GT+HoY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bok6NFIP9gXtnmEo3CZt2DC0mftt7A9JSDnn4KUe3wBKqUVYCRvkwHASScZxoziYq
-	 3AD/7iUgScsKIbgSd4AWdn2OC1L8vF+EpWtbXlGWN83i9oENfudysJ/wopIzr5I31x
-	 FiLMKv1HUbLZSdUya70+MkVzFuiEnM6sUa+gu8S8=
+	b=AOmtStJglglOM+u9yFDdqQQJojPwMvEgTIca7OOirC8qlmFWDIzSuNI2oCpvfW2p7
+	 PlMzGAGJObo8Y13Lv4AmGGs0rXz6YGwP6i06t8I2jM6JP5pWpViQbPKqOeLcBMx9tB
+	 klrCJg+2gRiy2MNniJhDL40vRusOa91f4ifdGoMs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.18 801/986] parisc: align the boot wrappers page-aligned BSS
-Date: Wed, 16 Dec 2026 15:51:00 +0100
-Message-ID: <20261216145348.116890869@linuxfoundation.org>
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.18 837/986] pmdomain: imx: gpc: remove all initialized power domains
+Date: Wed, 16 Dec 2026 15:51:36 +0100
+Message-ID: <20261216145348.985774028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,45 +67,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-commit 9241cebd55f90cf3a8de1b91f3dcf8d62c6c4e1b upstream.
+commit 13659f7901f2fb0e0651708f0bd6fda8db72b2fe upstream.
 
-real2.S puts real_stack, the stack the boot wrapper uses for firmware
-calls, in __PAGE_ALIGNED_BSS. In assembly that is only a .section
-directive, and aligning the section is the linker script's job, which
-the main kernel's BSS_SECTION() does. The boot wrapper's linker script
-has no rule for .bss..page_aligned, so the catch-all *(.bss.*) sweeps
-it up wherever the preceding input section happened to end.
+imx_gpc_old_dt_init() initializes all power domains described by
+of_id_data->num_domains, while imx_gpc_remove() only removes the PU and
+ARM domains.
 
-In a gcc build of the boot wrapper for a C8000, real_stack lands at
-0x1506168, which is aligned to 8 bytes rather than to a page. Where
-it lands depends on the sizes of everything placed before it. An
-experimental clang build put it at an address that was not even
-doubleword aligned, and real64_call()'s first store to it took an
-unaligned data reference trap before the kernel had been decompressed.
+Use the match data to remove all initialized power domains in reverse
+order. Release the PU clocks after the PU domain is removed.
 
-Align the section and name it explicitly, ahead of the catch-all.
+This issue was found by manual code inspection.
 
-Signed-off-by: Matt Turner <mattst88@gmail.com>
+Fixes: 5a42d1198901 ("soc: imx: gpc: fix imx6sl gpc power domain regression")
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/boot/compressed/vmlinux.lds.S |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pmdomain/imx/gpc.c |   28 +++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
---- a/arch/parisc/boot/compressed/vmlinux.lds.S
-+++ b/arch/parisc/boot/compressed/vmlinux.lds.S
-@@ -76,6 +76,9 @@ SECTIONS
- 	. = ALIGN(8);
- 	.bss : {
- 		_bss = . ;
-+		/* __PAGE_ALIGNED_BSS is only a .section directive in assembly. */
-+		. = ALIGN(PAGE_SIZE);
-+		*(.bss..page_aligned)
- 		*(.bss)
- 		*(.bss.*)
- 		*(COMMON)
+--- a/drivers/pmdomain/imx/gpc.c
++++ b/drivers/pmdomain/imx/gpc.c
+@@ -503,7 +503,9 @@ static int imx_gpc_probe(struct platform
+ 
+ static void imx_gpc_remove(struct platform_device *pdev)
+ {
++	const struct imx_gpc_dt_data *of_id_data;
+ 	struct device_node *pgc_node;
++	unsigned int num_domains;
+ 	int ret;
+ 
+ 	pgc_node = of_get_child_by_name(pdev->dev.of_node, "pgc");
+@@ -520,19 +522,23 @@ static void imx_gpc_remove(struct platfo
+ 	if (!pgc_node) {
+ 		of_genpd_del_provider(pdev->dev.of_node);
+ 
+-		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_PU].base);
+-		if (ret) {
+-			dev_err(&pdev->dev, "Failed to remove PU power domain (%pe)\n",
+-				ERR_PTR(ret));
++		of_id_data = device_get_match_data(&pdev->dev);
++		if (!of_id_data)
+ 			return;
+-		}
+-		imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
+ 
+-		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_ARM].base);
+-		if (ret) {
+-			dev_err(&pdev->dev, "Failed to remove ARM power domain (%pe)\n",
+-				ERR_PTR(ret));
+-			return;
++		num_domains = of_id_data->num_domains;
++		while (num_domains--) {
++			ret = pm_genpd_remove(&imx_gpc_domains[num_domains].base);
++			if (ret) {
++				dev_err(&pdev->dev,
++					"Failed to remove %s power domain (%pe)\n",
++					imx_gpc_domains[num_domains].base.name,
++					ERR_PTR(ret));
++				return;
++			}
++
++			if (num_domains == GPC_PGC_DOMAIN_PU)
++				imx_pgc_put_clocks(&imx_gpc_domains[num_domains]);
+ 		}
+ 	}
+ 
 
 
