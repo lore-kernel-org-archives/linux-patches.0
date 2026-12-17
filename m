@@ -1,115 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513182;
-	b=Md4EdxusKB3xKUZJPDRxNwzNOnQMioIK2BJmwXgywhDj/eIzsEiH7LkdPGHhivWZIxFa
-	 DQTB4mI1ym3DwZoezU28N+hB8Xk4PUT5ZFpp1geWtzmqrZKV5E7frFDtIQs4ro1uiPAUM
-	 tZ1RRah8lT5iwEZujry9wDe+vh3gj1XnBMXR/YdEdzq0hzp0DvlcB+JH6x3/4V1KgeShD
-	 Y7OrwVr6+61YfZZHq7FeoJw383S+GuhpcxGu705iRHYHJQxqEMq/xifWZuL0TylkgjOQf
-	 EExPMbwaYme54LAWMNX3avdWtGdu8J+E2DeF/V1aN3UWMS8ZpblEjY18N/KaoVZPDBw==
+	t=1797514526;
+	b=BdhM1KFlZiEsaOCPM3Gr2pJfTSIVXtpswgLlnyNB2K2lkVAbnj6NdNYo5XMeBLejZ8h9
+	 UNqSCpCjBT1H7V18y9H/RATrCkHWS0br561XtdOBZxZCzo2UNo3j3gkLTUAw0KGD7Ockg
+	 J3SWveK6Ih0kDjE5l5u5VZb4Hr4wlZevFxaZW7WsaN/MSx0ky1XoWJo2MlKxIaEbUPTOg
+	 4WlA5k3LUv+zyyuTWMWPvx36jKoKFz0x1XWjbMNFsC2pE2+NBFTG+4CaPjLL5gqONoGlL
+	 wR8tlk8LsecAp+G3irsurpHnbGVUym2PAkZOb4bvN3cXqzvQuYNlG9EtE/QEMdr/qHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513182;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=;
-	b=N0bTpyJcnpAU+vDPQN72BOTpZx/hUP9E0189MUD++UUXQiXSdCMttMOiFQ+OCAOhIXKi
-	 +lHHDvYwnak2FeXpYjixGozxkr8MCOk300FAlLfwi5mud1XnIy+IDAl+CYhQSrdRsVbMB
-	 sVyhotgI1tsKgYFGB5gw2sJVKpPWRyo0qGF0OBEVz78vJHDPZpzYmwQUKm6IkXkbfTcuS
-	 ouCbCdRTZZLtvMid13HM9nfWbVv9co+gzbMf02MTwo/sUxxljCoBlKU8CEyc6bj+rJzBV
-	 NtMMdjA0jfMiaOnS54Yb19iTIGG6xhEgm928VhYIp9pC8YwdLd0+K9msyXXgeQ4ztcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yOHnK6wd/iddCYft+geYdH4xMVThbDsgR4hSr04sxWU=;
+	b=Ov8YKb70EGrDEs96UZXU4rd0AA49AVCdbPhba+K8NwGdV7gpkqU2YpYO2IjdZDlwGmMK
+	 RXpbF1IzlOnNyCzNdfQayno208EvZI2TFWVMEF9pUGiofJYy77M1i0F22etkvub2ASTNe
+	 QVo2gxIPdLl/X+Iil+K2moIYbLOYDrYXoZqGxFRwjB6zp+TMOeG8gUlfXXY/3Umk9nieA
+	 RLgiOX+dNBtd5SLGWeGMJdBYyVlMLiBU1MWBy+LKNZ9ceDe6rgnWx9yFJgctpiauemn7/
+	 wyjQ60acoll0Sra6R7mRC3SQnv5yMviK9dii38ZcQUveJcHF8xEWdx6UkCsU+iqZCzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="phZGp5/c";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IWdxV3aK;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61094606A32D
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 13:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61094606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FE7606A323
+	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 13:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34FE7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=phZGp5/c;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id AAE811D000E9
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 08:13:00 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-01.internal (MEProxy); Thu, 17 Dec 2026 08:13:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797513180;
-	 x=1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=
-	phZGp5/cF5/f4bODY7h9sBaA1KdXKa6dSNJnYYyO0zcRw4/iMA0oqTP3bLpsHLcW
-	xUZWSvYuut8NOZ7mgWbE+atEfSjuiMXzSF1QVsxNaprhjsyIY430VEA2hO+ko0vB
-	46AixFVzrrmwHHshaKN3RXgEh+pmYRrCk0HtbbCDyfhHIVq9dwU/caYUAlyUwsT4
-	kwUM5eJoHCctwxWD49EvmgplonA5hmwjgDDFhT/nz+BNSGgKsDtSVtlXggBWUCYh
-	1ndk9mmsVJ/hHxoupnEwPZZ1QlGObgzY1TJammeevW/amHx5fZ58o1yOoupkaLhR
-	GvDYQ3S0UimGni6LnUUUig==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797513180; x=
-	1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=f
-	YLDxaFYilqQaCKtc3knioE8ErxCW1LF2MNeYsZUxhaN5WMIyiStbsd19p+FJIVtW
-	SMJOa66dDB48/8U/E9a3ArkiACcY0r4gTLwJkceSvnWwYclkTqo38RcTNOm6YSjT
-	OV1FBb8TKnQop3HezliiYzp0ZrODUOGlRDLlpsv8uRCNapCwqL8o+3cqIeRCsZmd
-	fjZvFhCNvJ3bnmWAnq16JYAylo4y7vplhNm8425QMc7rigaPcDUd4J4FjGyv3q19
-	BWctKjtwp3gB9atOnt8QF+ojColNYndwWyzE5hyDYGRRibhhUoLT7P/XY1ESLqhD
-	LCCyR0daiZ7+u4pORIjhg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797513180; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:Gaubti1D7Du9150n2cJXp9buv0xyDWBLWHaDY5/R9/+Ze9T
-	N6o6jFXNpMKMTAhboaOmGQ7LG4KE6BSwJMz7nj2q1BvnxqhYej/fa7jeYBSeCR+V
-	0LCuRPvU13wd+uv4Sj8yabS3Jt47d0tlhnVcPXDnexJfTfKQrF7+jF3MUdxA7HOE
-	MY9ye18tZDS0SyKWR15yMKMjwyRffshT/JEFvPyIGUCwyJ76/oTGeHzQOSnsb80+
-	ra8uJq1qD6Qy6CvabFC+4SMUKanU6nMcvuRoWfqCHve3b8Buj6RepDfZLBakrPBj
-	dW6VAMZ6PdcA7U7P0yOlpMe1kHNV5VPd1NyIUIQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:dLX7RQCPEmBHZE6RkCCq+IZCzAbFFdBDgh9FBNtqMaQ=:7xFKlIHRzffpdNT0zpYCdVQYtpzav+J/y0Zv+N1ustM=;
-X-ME-Sender: <xms:298ja24G4uuO7WZm7LEK_k_kVxK8oDo-vA_wyK2T0mPZLDR0T81IHA>
-    <xme:298ja7zfbq7xAVns8fIbHSs5GSzp5NoQALG_GnZJCFH-nLEbFeaFTur-20Sz8Gr-1
-    PZB-ji-a-Nrnk7G_4chdFy4Hncuh6UE1nRzip-ZgzptsCxlEVwKTvww>
-X-ME-Received: <xmr:298jaw8SnDSjtz3mpANFf1qnnScbQYPU1DRYIJHCLOK-x08gS8Gb2RQIXYjpl9RNNLVUzL04CphvoWI8lgvQzlqMblV18h63>
-X-ME-Proxy-Cause: dmFkZTFCkj9PFS90+Z4XzrZdiHpdgd43T4Iu9K/m/WGxB+B9nYZam480VvLz+mD5YCf8GB
-    JO6ggtFG/0OHfY7M5zaDsw5bo9xR0c1T/yuXbl5dglmZOdzmH2xFh3HUEpgWNFbIp7v/qa
-    oJFz2F1olVUL6RqWzjfCjG78yIi4ufjzdCYgx7kddqtYRc7BAxxLjCCXucGecf13kaG/WU
-    Dtce+X8Szb1F2hRAz8aQtXYmQLMFlaaigfhoXe97ATKvaHvHaSsy2KnjMwYas2GY9k4EWk
-    QssAZbOVh+utNKW1FL27c1ar+wtqJwBbyJ/6FA9c9ck5d6iUwHrbdYxKNbQUoSKNX0Idb1
-    9HIMvC+PD3YoXFFSJdq94noGqdSjXWy0C1ZOSlB4Kzg9Mr8Y+pmtszmERKfj9p47AsSxGL
-    zckeWLFcV3PMLw4TdXhbqlDjHq1Pc81n01OiXoYUC6rhKmbZEt3+2Ec5RwVOJo3dPk2Bih
-    /hlPv1mkwvED+7MG564/TvSno/CLluzXHxh70YoQX5x5ijj/cXmISubK3cWi9Q4Kd0iWJP
-    FbTUmG00hrPQF8lk/yYQzGCi5pbH29Ye4gjmJaWi9W4r7VhvzbuihaFt2qewb40qIolCrg
-    N2iwd4XcTz4zOO6P/gJdgzW5wHGQ/ud1YPb0M63Fii7emrobEDeiiCtiSgzQ
-X-ME-Proxy: <xmx:298ja3EU9Jl-apACfoyzajeCH26MyL4GLVy6g_NwMq_kCV3QFQPm5w>
-    <xmx:298jayDz4SjGYEmmqd7jA5lId5y-pb14SiFW-Qn2SbzuOqXUHXJ0wg>
-    <xmx:298jaznbfgr_5ASF4oL0rRrt1yMKNETifz9yglZuU2X4xcOU0zrDgA>
-    <xmx:298ja9SuTgGNAioTjaZ1pMGHVO1T4AZ5gbetrcSWzX2I9CyLKOMR6w>
-    <xmx:3N8ja_N5CkV8_tyRXuCVIE8mBOrDEhGFD4cD9tSCo-miBEGd71udw-1F>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 08:12:57 -0500 (EST)
-Message-ID: <ccd1c97e-17d3-4f5d-a882-26d4aacf1021@pobox.com>
-Date: Thu, 17 Dec 2026 05:12:56 -0800
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IWdxV3aK
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso7351915e9.3
+        for <patches@lists.linux.dev>; Thu, 17 Dec 2026 05:35:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797514524; x=1798119324; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yOHnK6wd/iddCYft+geYdH4xMVThbDsgR4hSr04sxWU=;
+        b=IWdxV3aKvmIrvIMLcphfpfMPVHqy2REt0G4QyEuvUTyxx4ohD2IRi4hViUnKoYDGuY
+         yLxKWtPGdnfRTvFLacqVJLxwJVfSKIDSk42C1VtVkb1W0bbmw5oqcK3P44uifSooSj7h
+         cNvbuI5wKFQebewCVbRzsswHR6UrU+NIqMFzfVRlonaYRlapoqLvMZ8/bA2HVB4xXWla
+         Ax9IaJ0VwHZKSNREKBv+m9MetOWc/GQ3gpv2En64lNlpWh6sFbHwjdyBUsqc4RkR3fSI
+         In6iQe7TiDw5uxkIIjOOd83JECivKT8t82WyrTbFi1ZKBzeYr/jcVFimDTWzM5uT0VTX
+         30+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514524; x=1798119324;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yOHnK6wd/iddCYft+geYdH4xMVThbDsgR4hSr04sxWU=;
+        b=XDfQNW1PQp4julIms5apwf8OBey4keSy9qd2oDM2EhDtvYruUyJ1N4lx9hmPSC5v/R
+         bKPZqLEMliFSdICL5noMmJzKOZimbc0IP57P9Q++o+6G3nh79RAVztrd3CUsEti6PDqX
+         qJUq3GX0wfGW/NGFmpRruiSeVRgWo6UWk2YLQdScimeJ+LiRUH80OHwOduO56rypQsEH
+         XOFRg7cJ3v+SlgPx6EYhpW+SycpEBfK0ec4PISGq0uSYK51xycLuqzfmMsqfi1t1kES2
+         WuVLgd+z5WXzgMCE5aTfXByLQksqCPo5S7pxmnsL+boQ0cWbWtCMd9u5QFmagGcn0a3q
+         KXVA==
+X-Gm-Message-State: AB4q+uFKKmCMQKE6ZqvueHs8z6UyCx5gYxFdCm4b8PXYlw+r0uqsVwdL
+	+JZr95SpQVyW2E9dzlT8lV9TFi0OOSiENwxwmlJCd7Wk/CFbhJ/Z9WTKU7PaM8bkI4I=
+X-Gm-Gg: AZFdTZf9U4gzWBzcuKmxwjyA6Syx0P2BJpOdYIcz1zXzABb/58JBoABzcZfquXUU1ER
+	6rvGxpd+imz5JNuoPivSSdzuj/QoyCaVuSO3EWUNEw8VswaTkJFcrqcVZlqzJhkCm52gZDnubSL
+	cZjOALUR1NbQh9LC1VSXDNmzAVDE6mwfVL9tAqa4trAGrZbsoJkaDkKGYqJD+Q2/nTku3nIhjZs
+	sVwMIjpl2m3z4Xb6Eruhs67O3g66CrsVON+V4dsG8agE7Ce04NekNfVgh4A4wcmFwcq3mz2y7ph
+	dLMxHrle5o+bmjDp3/KgB5tMYG28dzSiNn3ydVK4xfh/3i7S79hpqUc/i8m0G0Q8qU1yiJwZ20M
+	hGl9KVsXuNnooZ+BHMqyLUQo04Rfy1Wt0PxAlRPxTHe9aI7ba05iWa2fTXZNGVlwV66VjWJpCwy
+	0GI9oQkoxOWSXTEDJpLpfyM0X9mJLy/QVEHOT0/sVktGtTJwgXiFujndtSYxngAgk8iakTdFNWY
+	3lEktZwUeT8+WSOKdnxP8fLkjWTsiFQ4eg8nrXfuGgzmqI8rF0r5j+PFZkZQS1SjSvzTS6iHM+X
+	N2aVJX8ZE0g8NNbKUEbERc+IY13ub8V39uNnftLwL9wppLDRUrZYSAiv9jVJdUyHS/iudi0YXvT
+	BuUl+MJd4OfnRZg==
+X-Received: by 2002:a05:600d:2:b0:4bc:316f:8cac with SMTP id 5b1f17b1804b1-4bda03ae425mr23530135e9.5.1797514524602;
+        Thu, 17 Dec 2026 05:35:24 -0800 (PST)
+Received: from ?IPV6:2001:a61:1301:8601:edf:a5a8:4ab5:4e5c? ([2001:a61:1301:8601:edf:a5a8:4ab5:4e5c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1e6csm168064715e9.6.2026.12.17.05.35.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 05:35:24 -0800 (PST)
+Message-ID: <d9cdaded-8dc3-4888-9cfd-0d665232aacc@suse.com>
+Date: Thu, 17 Dec 2026 14:35:23 +0100
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -120,49 +92,32 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+Subject: Re: [PATCH 6.18 944/986] xhci: use BIT macro
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145305.510565757@linuxfoundation.org>
+Cc: patches@lists.linux.dev, Mathias Nyman <mathias.nyman@linux.intel.com>,
+ Sasha Levin <sashal@kernel.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+ <20261216145351.610350108@linuxfoundation.org>
 Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261216145351.610350108@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/16/26 6:41 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
 
-I tested 6.12.122 + stable-queue as of commit
-07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
-This includes all of the changes after 6.12.123-rc1, as of this writing.
 
-Tested on a Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+On 16.12.26 15:53, Greg Kroah-Hartman wrote:
+> 6.18-stable review patch.  If anyone has any objections, please let me know.
+> 
+> ------------------
+> 
+> From: Oliver Neukum <oneukum@suse.com>
+> 
+> [ Upstream commit abe93f27cdd7838007703ff02d0c5f7fc0e5d7f6 ]
+> 
+> We have the macro. Use it.
+This is a cleanup, not a fix.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+	Regards
+		Oliver
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
