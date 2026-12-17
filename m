@@ -1,71 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492170;
-	b=Bt5/nw9cE/sB5u4xYutt9qoRJiqR5ytgozftgiI7jJZ4mUesRN1hoXh7pSke5VpMKH2R
-	 3xH+4mefa5JQ3x+dkYnOWXVVwS7ioQajUVS+40/8kiO0kb5cLisTQiZ6diUfBMYZYGrmk
-	 8XAE4YNya0xLyopfsuNW4BU14byd6oWkJB+Ve3XbQIjrIQt3FnqxwIJE1oH5wcfIM2E+k
-	 1pNz+gKeF+SXvpub1mvwo8YEecsumuCb+cytk6LaZTG5QGjEWEsgyIb5d1jCJWDeK14sS
-	 xpytPNVBI7NHy1uUaicyWIo7ZuX2sSnnZVqCQcWKCFENrnusdUoMADhqDNe68NHNh1Q==
+	t=1797492259;
+	b=EmYUxahGNn9BXzqCkbsyixVSiQ8m0kdFzziTOnd7Sifwodh/xiIAinsOKZ1KGYgyEDPz
+	 gMP0F/6H0uRx+wqK2j2292o4PfV2IKqbqs4SUAMsLE9ll7Y6cXopDl/7j65ZeshyvXfAh
+	 p0hz6r24e+MU8tKexLcYGBkZkEyWjcVqd3M0BeZK1O+tjWsNqoHFbgkzlwA94Xcv+qsaS
+	 3gUUItODIlXLBu27ncKQteGPVzXyqghzEThKncF9j/NpM9PZteN+4slrDqY0FONMTYfzy
+	 LU1G3T28IXwZbsjUD772/o/53hU5Wp/4ZbuuyqCqv+hWOy5I7KwCD7i7L2ugzXG08dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492170;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W5rwgu7YhBG/ezxHM9XgZNwckdMZsFxK6dlL3tJD54M=;
-	b=YvjWKLklzUn42r78YeZI0yKDshJ1EzkP4KUvPzGLogT4HxvpHAZL8ZMyKZh1iibiU9le
-	 LSGkOBmK3KwsNgvC9xNHSo9P+6JMYXQYellj1xZsDSVT9NEy4DzydsOmWfPywXuPcx0oe
-	 g82i5rAELhbaY0SLLPOpS3gPEf25DdeTb2WO7FgbfD02AKG13/jeRHEn+6NdQKDUjh8TV
-	 gQzEbaraRGCKEjqTZAcj1xiH6ya6E94ZY+Ksl+uYWQefkcOXb58f7ZARkRAYCfBXaYm8u
-	 LRbUA3xVU7Gp8hAcuu+aL94ISES1a3TnF+97zq2i/rDCBaeC9qM2zQPJYkTDq5KBqTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492259;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=UP0c/Q/MHqOMoD9/Tm+5/DO57+Fzcz1sCJ1+k1fp2tA=;
+	b=V9KPnJXNV6gCbVZOpnR8cDVI0JhFRPoTM02+Jwh1JNzaUyxI8cojjrNwM9Wkdg/wiFkF
+	 Z02MtV2C5KNWZrRAlxEgEAVJqEafj40ypYmnCEPLb7EIg6WRL38Db32MsUjwilyvkBXsB
+	 TJLwEhYvh/lOFwL2xc/OaQ4lltOU01mOnBbWbbFs4sZgh/GD3HMasvE8cqvkRAozjDK4u
+	 LJdMLRvqYkPcCpRb+5AJILA7mPFMXRwNPAIUz871DiFDE4VrTN51/BYsIDo7hXZTrBvvS
+	 t0CPxblNLCjtlYSIRAEF3NCoGvbJ+nSE8c8yw13tsWk+amIkImy4BPFf/RbgBYItADA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI5qo6RR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=keikbYyk;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1516C606A32E;
-	Thu, 17 Dec 2026 07:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A0606A32D
+	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 07:24:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525A0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI5qo6RR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7872D1F01566;
-	Thu, 17 Dec 2026 07:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492169;
-	bh=W5rwgu7YhBG/ezxHM9XgZNwckdMZsFxK6dlL3tJD54M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gI5qo6RRR+LBzGrV8yfJ0fpcvSxax2h4+Mw0NWRqA83ZSXkptumCJEsgVkmRMZeNj
-	 O83mxe8ZN6/yFD7w7EFDbqHrQeRq0UBnDuKPVEmsO6tmFIvvE3ll4Dx0qWKvCgzqeL
-	 ashtYTAFUHNtIs6oycjtznmv2wfMf6l7u3pX3kjJT099z7IGT8RKn8q52xUczD6be9
-	 BTXPRiqmTJksR2q1T1jZ1cQLPpKWkaKdkMo/J5CbIWvPxXw40zgob8yowh4Y/qrZyW
-	 9DwpdTz++dMqonFNs+urJoobW2qk37k/yZxJ6gg2eTkv61V/EsoY7fTpAbjOEk4zqu
-	 ZVMjh14DIYLjg==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Date: Thu, 17 Dec 2026 08:22:27 +0100
-Message-ID: <20261217072227.24585-1-ojeda@kernel.org>
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-References: <20261216145245.998752809@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=keikbYyk
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+	by mail11.truemail.it (Postfix) with ESMTPA id 2B2981F939;
+	Thu, 17 Dec 2026 08:24:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797492248;
+	bh=UP0c/Q/MHqOMoD9/Tm+5/DO57+Fzcz1sCJ1+k1fp2tA=; h=From:To:Subject;
+	b=keikbYykHUEqi87Kgzs57RPB5cF6a5Z3TMuE6ZPtKHgH2xPK7UvmXC5z0LLhM3xTw
+	 6vmLNKTTR4vZiCCkbRfhTPXx6Sl6vtEiqN4dGZ/rgNbbY6POzBCW50GXmA4bCX6cwq
+	 /DJT4U5hotZT3u3nWGzwrj9JBZpxtNYg/WcJfJiti3MpPI6B1b2yJEcctb4uys1cDs
+	 62RVOU0IG5b+RDPn07vvqzVtdJjj/kzWUmFU3P/hYbntb+7SGwivPWQfHunoZZ+7xk
+	 xOYEoLRYs9pChOBuGr9YFpjtcnOGcyKlVfA48NpXN6IhAz1rAYkZraI+BaOUPOb12d
+	 b77JoFbxlHIiQ==
+Date: Thu, 17 Dec 2026 08:24:04 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
+Message-ID: <20261217072404.GA16118@francesco-nb>
+References: <20261216145329.350441726@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -75,23 +68,15 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 
-On Wed, 16 Dec 2026 15:44:17 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
+On Wed, Dec 16, 2026 at 03:37:39PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.69 release.
+> There are 986 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
-> Anything received after that time might be too late.
 
-Boot-tested under QEMU for Rust x86_64:
+Tested-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
-
-Thanks!
-
-Cheers,
-Miguel
