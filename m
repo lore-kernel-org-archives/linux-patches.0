@@ -1,55 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521675;
-	b=deQUEusHymveHBR4z0oPVklEvA3Z40eRuvv8Z2O25xIroG+3gthPeqvIWmC1hHABItRw
-	 DB6niimwdKgqrxHjw1+tNJpvy1+W+KMV/uAnV2x22gWk95uicFUJ4Un2DEHSiISmvYZnf
-	 9BUDihLRrYyUn0fzGSj6FkAg9IiZhX1cnBBCF0a1k96m9RpgKutb3Ydjf29m7nbS0714C
-	 t47rdKqiJnZS/b80dU6ouxkJygB5j0aiWrkYosuZL2SgPaqozCqEVVHX3Z+gwD9qhEs9q
-	 F/Dloa4v9pD8vXxDWcrpb1oT+6vWHSNcMkvDKCELdE44SKBjgOU6g1GoeCBxVgNHUOg==
+	t=1797522184;
+	b=lasCKtRnUmkTDBMLevct8QB63gJCvVLa8STgwv4/T1kbL80NRNs6IK5cnKn1/wqK3Zcz
+	 QEMpSn/Ju3Csp+ATbr+fYzTg7+11Rh8go7IbpKx+HXReuZUBF4JJCQUULCmUnIg1eUO9T
+	 LSEubsvwBcGM5fNXzdQnzQO+sdAY/DWXqH5laGS+JjV3UC0ut4KHYyB5OzoUgJO3ZgXWV
+	 kkYRdAApVW17y1VVyl3uCaza4s0d5QazUlR+ixuy8xDrbxad15BkRfUd1XSUrSfuhXBLr
+	 mRgjAOz5SZVEhXrmnn3selWf+Np+664dLfFhLjTb9q6fl26EorOTXfDBVUI2081h7vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521675;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
-	b=38vbtXqK+yXhGL5LsnclXnDII4t3AZSG6UAsASnyO1w4XV4JwPT5kjFs1F1o2Iofame3
-	 cH1k5SdVN0L8nxXx1QwB33Gl9qwHlE/jIuId/GPuk48S1B8UvIo2n/cNSUd9qwZfOc3AG
-	 m3FordRRdVpIGY1X8rsfGRrjlH3mq1P/E3XOJkckcJxyJ1ECY4mSzJrkY2NXB7+tCtjjr
-	 53RV5NZ95/je15HHy3QZGBDLUnWHFps5+52dhTxVJNCTneopfnmwRlOMnO4D7AcF73FMR
-	 dpbMvQvda4yQQnkCPLZDh+z9M/GPSHHithXJQVyc2GirzTkdPz8MUhuHKomSe0dtyyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522184;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=sPhDjasE2VKOfOMW/lI3obh9UCS/Gpim0brnZVybuYE=;
+	b=S6fCGGsDYxZyFO06fClpVXOHv2jA0SzDz3ijSc0Sj3jTFSpTX6mkzy0ashmDzKDS81IR
+	 yhrZLAsokHVeM8a0NnJa6vzDtWDWh2QxZdrm2NOakCHYD8c+AZR/VbclKToZdSTjZHU9C
+	 E1dywOwEcJ64z9DJwEfvKBWqmFB6oIVlRus233zFSp1/CY4On8mw/Ev+NTe5NBhgdiwRz
+	 hNss/S1FTu3Yl5pMsua3yG8fc1xEKLuerxgRoxgrBK5b7kIhPJMiVRSKqRAlLOsE6JCfe
+	 Vm1KD1A3s7ZT23/dsCJtln+SxkiOdQRV8v1zM56rsDdlmlKYpTY6TUHu3WEIhukmX5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKq6UBzz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D78606A333;
-	Thu, 17 Dec 2026 15:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F395D606A31D;
+	Thu, 17 Dec 2026 15:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB89B1F000DA;
-	Thu, 17 Dec 2026 15:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797521675;
-	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GvqecVBYh2v9LRYDONlPIhQbf59JyZ5GBZNSQeocKvivbuvrdPKE/r+PjgdHaI+YN
-	 idAQlQQaM1UBlyq7tCeeAC2djZ74PMCEZ4AJmrliwqryLQpr2TJahhQU3TdR0XCOSz
-	 CQium6dGhvxZm9VJkfeIPCvEZOG+r8oTq5cOA4eU=
-Date: Thu, 17 Dec 2026 16:34:22 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Miguel Ojeda <ojeda@kernel.org>
-Cc: aliceryhl@google.com, patches@lists.linux.dev, sashiko-bot@kernel.org,
-	stable@kernel.org, stable@vger.kernel.org,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>
-Subject: Re: [PATCH 6.18.y] rust_binder: validate handle in
- get_node_info_from_ref()
-Message-ID: <2026121713-reconfirm-tasty-b266@gregkh>
-References: <20261216145338.759917526@linuxfoundation.org>
- <20261217094940.33227-1-ojeda@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKq6UBzz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98711F000D9;
+	Thu, 17 Dec 2026 15:42:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797522183;
+	bh=sPhDjasE2VKOfOMW/lI3obh9UCS/Gpim0brnZVybuYE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=QKq6UBzzcBh712gjIdKs4IXl2fjxgQyLDqT6/9bl0LY6BtexPYsBx3wri1n+Ab4O5
+	 5CMQvh6dpfvNcCZ6yuN3xZ950h9u9WZ9qkLrEfbEPufbt+9RFEJMpAY5cGLj2Ucpc4
+	 bLQPBaCC+N28mL9VibSELeIbYUSy8XjP9VG2FPyxvrwRoUqp02xEAAjsmA0mSoLYUY
+	 n0Avn2lo2UbWX8ab0lE+B3V5lS1JFfXxglRLjg0dOUg1hxdg3BC79FGv2Ffbk9M7kf
+	 GfWlKLAfEt7+9Xwoi9sWwSTu+FTu4t9lv4e1fQr7K8MCTmhTqC/WdOPkqZV8/SIOWw
+	 MQ8JqpQB4YPbA==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+Date: Thu, 17 Dec 2026 21:12:46 +0530
+Message-ID: <yq5ay09nj4ll.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -59,60 +100,35 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217094940.33227-1-ojeda@kernel.org>
+Content-Type: text/plain
 
-On Thu, Dec 17, 2026 at 10:49:40AM +0100, Miguel Ojeda wrote:
-> From: Alice Ryhl <aliceryhl@google.com>
-> 
-> commit f19e5829337a6fe5a7628581c70318997d82360d upstream.
-> 
-> When servicing BINDER_GET_NODE_INFO_FOR_REF, get_node_info_from_ref()
-> returns ENOENT for unknown handles and succeeds on handles that only
-> hold a weak reference. This diverges from C Binder, which requires a
-> strong reference and returns EINVAL in both cases. Thus, return EINVAL
-> for unknown or weak-only handles in get_node_info_from_ref().
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-756a00e6-8404-4b56-badf-e15ba0bd93a3
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Cc: stable <stable@kernel.org>
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> Link: https://patch.msgid.link/20261126-binder-node-info-ref-v1-1-efbc97174846@google.com
-> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> [ Replaced `binder_debug!` with `pr_warn!` since 6.18.y does not have
->   mainline commit 2847d9ab088b ("rust_binder: Add dynamic debug logging
->   mask"). - Miguel ]
-> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
-> ---
-> This is meant to replace the one in 6.18.69-rc1.
-> 
->  drivers/android/binder/process.rs | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-> index 7e2e8427c5fa..b2e6c75bbdaa 100644
-> --- a/drivers/android/binder/process.rs
-> +++ b/drivers/android/binder/process.rs
-> @@ -1169,8 +1169,12 @@ fn get_node_info_from_ref(&self, data: UserSlice) -> Result {
-> 
->          {
->              let mut node_refs = self.node_refs.lock();
-> -            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(ENOENT)?;
-> +            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(EINVAL)?;
->              let node_ref = node_info.node_ref();
-> +            if node_ref.get_count().0 == 0 {
-> +                pr_warn!("tried to use weak ref as strong ref\n");
-> +                return Err(EINVAL);
-> +            }
->              let owner_inner = node_ref.node.owner.inner.lock();
->              node_ref.node.populate_counts(&mut out, &owner_inner);
->          }
-> --
-> 2.56.1
-> 
+Dave Hansen <dave.hansen@intel.com> writes:
 
-Now replaced, thanks!
+> On 12/16/26 18:42, Borislav Petkov wrote:
+>> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>>> I meant the CoCo firmware stack. As you can see from the existing x86
+>>> callers that need zeroed memory, they do memset() after a
+>>> private-to-shared conversion because the conversion can modify the
+>>> contents.
+>> What CoCo firmware stack and what does that have to do with zeroed memory?
+>
+> IIRC, there are SEV (or maybe it was SME) variants that don't hide
+> ciphertext. They change the memory encryption key on conversions. Reads
+> after this see the old contents, but decrypted with the wrong key.
+>
+> It's not quite right to say that the conversion modifies the contents,
+> though. It _looks_ that way, but there was no actual write to memory.
+>
+> TDX also _must_ write to the memory as a part of the private=>shared
+> conversion process. You get machine checks without them because TDX
+> endeavors to hide ciphertext.
+>
+> Aneesh, I also think it would be a valuable exercise to collect all of
+> the "encryption" users you are targeting here and explain what their
+> properties and constraints are. That seems like excellent cover letter
+> fodder.
 
-greg k-h
+I will do that as part of the next iteration.
+
+
+-aneesh
