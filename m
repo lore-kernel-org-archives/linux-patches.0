@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505156;
-	b=hylC8ZDB7X4+GcOXCB62yjaTubnYjQJsqMiMi/6rcpQ/GfWCAN91c/Jlxl/quDwtYU9I
-	 6KiVRimBx66FMIry8RLf7gctZgRFLGfNpi3j0fEVleijsY8qLNhE8euNehWAOtx+P68/S
-	 yq52j2hAclmrU0VPsXb6YS768TZpjIN9Xfx7xoNeU4lDQLikgAsAvTJW1+1qg5z3rlKaE
-	 fkkIeNq7bIQMV9vgIXT6T+h7DLGgPB4r1jcoMlSnhD/JEvo33PIN8a5yDIGxhMtYlCW5C
-	 vz8ljXDGW4LVmFqWVPC8dH390pVJ8iZieRuz11O0Te8X80o75vF+s8wWXW9Cpt6uQfA==
+	t=1797505520;
+	b=W0H55f0qgs6i91jKXQYMOl1X5ciAzJhBjagvk+v7RUm5I0ZdaK/ROpoDn5DtskNfrB37
+	 TmkWROhIIGtUJhn9rYHXfu2mNL+uCU3anS4JREvzWNUD0GFx4IfwYhXgiKsyNwbBL5UD3
+	 x39daWxBam2A/4Nlv8Gud3FZIKJXsIKnVak3h0efJeimci09YwXe33IAWFAaRWZOQWj8x
+	 4G7wS/Cgjfx8+XkUjMaH9YxfO+YsdRN5N2hirOeXfncI8+IX7ztbmuYFZ5ycWYxqAlhZW
+	 XBdMMyyi5rbgU6ZnAYDiqmvhORQcGhhBi16+N+46KbTV878X2OgFbO2jukcAo7xQ4NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505520;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
@@ -15,34 +15,34 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=Gjy8YjQyQpCt2lQ1I9vufd/2pOP0Hc1JFDyeAT3k1Kg=;
-	b=jU6fni+eDfCvCrhGTe869EhQCWjAojWg01J8JQuVrBpifaZnalypIYMNEOq7L14nwxKp
-	 KnWvBtFWWji8N/iqqVxiTWK1LzC7y/Y2CKmRqR2b6NxtGLbnnsArEjsUYHhJ5NPTHtlQd
-	 r3zZ17z+zjQoS5hxwNako/1ukKET/G/7ksBCbR5qMikAg2RdlmMRgTCp1fKIo9OLcMsec
-	 mHHH7camf34X+9if5Ap1WCRgaJwDbNgnSNqXM7aN56UIISuQ7BmBK4hIGzsVvecdvlzqM
-	 Jqjpt40CuYkK6gey38Pp7ztYSY+P2X5MoXagCawXjvrnRqf50fDj10a52C3R5E6WS9Q==
+	bh=/9P9TOXvLwo9ptMwx/1ZcR7rfLmHIej5z/Ncp0mpib0=;
+	b=dVHnHYHsxOy+eA8vkoDidCAFcn4s+MF8xjr5bviZVe/oWHDvmU/Y7fYQf7KmvMu1bIK/
+	 Ln1p+9+vTn0dh3KhPvzCbiNhA728sFukNS82ey+xJSy1Zj1v6j/eLmzxb0MSQ/4RjcDaF
+	 XSXDTQf3xa9xwWLu6aNj8k28BMMOvaf8NnzFFT98A5EkSLSA77EdyP9y6NWpgmk8yXahp
+	 cgwkqjGDa2C5NWxvhNZRV5HJ4XNf0lURfM6Pw8dMhky7utG0b5m4imSmJoOIkr0AS3cqQ
+	 swQaBVBB7+hVsxLAMF/nB+1cLhmU0XkmB19+rm1IJvaF+kxBXLd8Otss75ORazTxcVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=w6rz.net;
 	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=TDyuwwRY;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=XLUB6xSH;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8F7606A32D
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 10:59:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8F7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77892606A331
+	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 11:05:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77892606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=TDyuwwRY
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=XLUB6xSH
+Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
 	by cmsmtp with ESMTPS
-	id dyujx0KQ2V16Ie9Cdx4pkR; Thu, 17 Dec 2026 10:59:15 +0000
+	id dq76xBRpoX1kwe9IVx0kM2; Thu, 17 Dec 2026 11:05:20 +0000
 Received: from box5620.bluehost.com ([162.241.219.59])
 	by cmsmtp with ESMTPS
-	id e9CcxKxROuGcDe9Ccx11ly; Thu, 17 Dec 2026 10:59:14 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b23c082
+	id e9ITx6uCDZHbue9IUxpkPo; Thu, 17 Dec 2026 11:05:18 +0000
+X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b23c1ef
  a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
  a=HaFmDPmJAAAA:8 a=49j0FZ7RFL9ueZfULrUA:9 a=QEXdDO2ut3YA:10
@@ -53,20 +53,20 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Gjy8YjQyQpCt2lQ1I9vufd/2pOP0Hc1JFDyeAT3k1Kg=; b=TDyuwwRYFfAWAjgZN2HKR0VLAC
-	gYsQTOdAvJtbhxEDAAr8EWrbUAggis1a1mEB761JGOI4fp5MqBwGAQI0ykKShpHEpKeE5UfRRm/kc
-	W1UXjCle8G425oi8LwhJFBlpuyAv+Xdx2TVaZso3W3kk2h6x8PnBhLvWBoBoprzTRm58FutKPy953
-	E+hjcnr4+75BmiV5BcppptHW1EeOBZcJUn79avx1BFXRAb/NvD3Yr0rW4Mqn09UmOpNwd+xIEfnD/
-	9Ma/KNZIsqDx4SBpfRHxDv4GGRO15TdJoTlTlbPHh+ZZ/MRD5o4JpJshE0PGhpTuuj9xs2pPqLLGv
-	NoOcfmXQ==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:43208 helo=[10.0.1.180])
+	bh=/9P9TOXvLwo9ptMwx/1ZcR7rfLmHIej5z/Ncp0mpib0=; b=XLUB6xSH+59x6akpJMr6tSgkhh
+	gvsHNbp0oxczY81HaUmZ4GnivAru623npr0AqSIJQAvYoGiDepKkbUM0lz9hTghKs51UuhDzqgRo2
+	yzssy8G5Vxz6CZUEEka3PqYJ+aaeeQ/iNiqadVs3qM+36WwhREFpY98+THXge/eUi6JMf1zXPOgs9
+	oOoyi23LbDkebwwhEMzkCSi5TVdeKYfSGvv49v6s/ELGupx3WNKxNQGSLtzTqnL3M3r+jrojSNNPO
+	AGdfBSI1id2W0FnkBVBXgTkIW02W9hWALyHb0aqhMadHLvEvigePXUlZt26ivBO5P1PpThWeRKXmn
+	YtGmdOXw==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:54620 helo=[10.0.1.180])
 	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
 	(Exim 4.100.3)
 	(envelope-from <re@w6rz.net>)
-	id 1xe9Cb-00000002lIp-3N2Q;
-	Thu, 17 Dec 2026 03:59:13 -0700
-Message-ID: <553153fb-222e-4547-8e98-42fb0da6ac70@w6rz.net>
-Date: Thu, 17 Dec 2026 02:59:12 -0800
+	id 1xe9IT-00000002rdo-0EMH;
+	Thu, 17 Dec 2026 04:05:17 -0700
+Message-ID: <acd71b54-9a61-4c09-b264-ac1d9f3c21d0@w6rz.net>
+Date: Thu, 17 Dec 2026 03:05:15 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -77,7 +77,7 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
 Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  torvalds@linux-foundation.org, akpm@linux-foundation.org,
@@ -86,10 +86,10 @@ Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
  conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
  achill@achill.org, sr@sladewatkins.com
-References: <20261216145305.510565757@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
 Content-Language: en-US
 From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -100,32 +100,32 @@ X-AntiAbuse: Sender Address Domain - w6rz.net
 X-BWhitelist: no
 X-Source-IP: 73.162.206.103
 X-Source-L: No
-X-Exim-ID: 1xe9Cb-00000002lIp-3N2Q
+X-Exim-ID: 1xe9IT-00000002rdo-0EMH
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:43208
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:54620
 X-Source-Auth: re@w6rz.net
-X-Email-Count: 58
+X-Email-Count: 18
 X-Org: HG=bhshared;ORG=bluehost;
 X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfMJOhxqLDptr+VpJC+0/0ai3vn/X1OB0ZvwDrd2RlXEVirvofxULqzHS4RD6OEkKrF0qPkdZtW4obkxM+mtj10C5kfx5PDfbUZRaohUY/KyoXrxQ+15Q
- pIekDsCSpaH0foI6zySDKgJDitwH8+v1Y4KLu+rUDRubpHJD7WALD4EcW0B2GS1+hk/Kr+Fcn2AxnA==
+X-CMAE-Envelope: MS4xfIkf+GiyvNFIAxj1pKwUgQd4Kky2UkfXNLABiJE+njNafUrZGafRLz0CMnZaddjQDMQ0LlpxpkJWqv631lP2wlVS2p1fI6RQNmBgf3IrrHmsw7pf9Ay0
+ bbjaRkchcbCkkoRQnrZV150mPRx2X3L5uwkqzL0z2BAgbDqRQWqViI9Ovqx8YKvEhc//XnTxbMiXzg==
 
-On 12/16/26 06:41, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
+On 12/16/26 06:42, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.166 release.
+> There are 631 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 >
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
+> Responses should be made by Fri, 18 Dec 2026 14:51:47 +0000.
 > Anything received after that time might be too late.
 >
 > The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.166-rc1.gz
 > or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
 > and the diffstat can be found below.
 >
 > thanks,
