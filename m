@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486972;
-	b=1gLQ4w2hELlMm6p6z7Xh/dmJNIenAg4c3mMhXOkkF6uXp2nDLMnlNG8poLzamPeM3xOH
-	 L8ZBmzkLDbgJEtyvwm6dV8wuMUBNw5W7AZf/wBq7Y9TkP4ZXEgFOVif1gBnYE/iDel6so
-	 4LL9swum3bWhqXVpkZ6cHtFEOXlkxEd6qy/tvXNQhuswcgjvb47Ubk82PrU5L5OLWNhGc
-	 dQMO7Wsx1SOpnBXFEvxKsjAL1CrGpSLP21Jos6X4iK/EfrGOBt54zG2AmgHMwQxGmCZew
-	 /Xe+xPE9V1rn317Z9vojNrLta1CcANT+3jo7xGo24vkio9XdWdd8XYtu7jKK7UOFFgQ==
+	t=1797489039;
+	b=aLbrfKfVP+x/wG/mFJYAo2M1nCXiAlzPXGKMTAcSb2Exho+ktM5j6qhyWTEWJmVu8XUZ
+	 AFleaznMJSqhhXEbWuTYusLuWJOKSriSF1mFfCgAeUo9poKNd/4llQHWa9Fx6O2n5TK92
+	 lwX70tEPRMPNA7ytvbgWohhfs5wvQ1X7smq8UFN2ZEq3wcuqzSFdLdUGJRC1d7m4iy0f5
+	 g7d44lUCOgMxz08vIHOTZiwWLoNDo0S1uGB1iaPvkUGfJvxG5g1RaDa99WYkLNb+9MCFW
+	 /HxC0LzV3aDCNw7jhnjvff+dtd7rLX3dULam/VvFxDpaxWE4Jl+FZ7Lf7bHPgn7G+sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489039;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=SPzJLve99ahFdhHd3rPGWICz1/vGnrCX5YizHoS3/xc=;
-	b=caHCyCBY1wIG7xpId+jjb76M//CVdMXycdtX8e2s8Q02GHIWxBbAem52ZeNsf5V2JezT
-	 90fgsgf4wWFfWbHC7zUZAMA8dafhYroxzG5AtweEjXG1xP7VdHfe3tls6+NU01zlC/kuJ
-	 SJ76UG64UctgPPaviMoCEqdi6G5HzF/XGy+40bFhBbWbl9oMuXgscUUN/qDEG60n3EJoO
-	 RtcAgqlvPl7W7qzJelaHzYfdmmeaL8QDbFbrkuJIPcGMJ4qk3NSMLfC8VOPnLytNq3NO/
-	 ZUiYGuHAIMvxhtqKJtX941WJCElSKj3LxNBQkynksS84bS5v7uPu0i9AGLhrLKTJYYA==
+	bh=C8lbSNZCxFGsvn/Ow2uyY0cI4cgJzsYtZkUGKXjvcaQ=;
+	b=oWTTd1MNVR7oQUtR2bnmtCwBWD2u6nVWg23r8K0HGpy73tHqbpPnXbW1IlvbOI6Wx2w3
+	 wtAMZGOdE76L2TmPIQjBWkU6uZbLEb8+0JhB1192zBpK9pr0R6dnyhIZTMFOy9Y3nPJZI
+	 UC+6mXG7sRma7vUN4dtQSXGRaTajzQJaLiDTaVMITMlRu4XQSnQkGQdll6gggESBQ70Xh
+	 bNIBDLUm1+Tk+53/nuFQiKSN4C/FAkkBEFExiYxtan8fxKW/DMIlHTRo9Fe/an7z0bL8M
+	 NDjMYxZvulxu969SLv8hL58zn4uQSSghulClPOnYDn3Jag7mdEYAH0sKYXpiyC9SPVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxcGrgJX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpPGOPoe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8FCD606A31D;
-	Thu, 17 Dec 2026 05:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C5D606A322;
+	Thu, 17 Dec 2026 06:30:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxcGrgJX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0291F01564;
-	Thu, 17 Dec 2026 05:56:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpPGOPoe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CAE1F00936;
+	Thu, 17 Dec 2026 06:30:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797486971;
-	bh=SPzJLve99ahFdhHd3rPGWICz1/vGnrCX5YizHoS3/xc=;
+	s=k20260515; t=1797489038;
+	bh=C8lbSNZCxFGsvn/Ow2uyY0cI4cgJzsYtZkUGKXjvcaQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IxcGrgJXNN+BMl8tp/l0KhKTzSedXZNtrzKRJzAzSODc1i0WMaEvcncR10zDexN1n
-	 WLWCXvTi0uwPYvihNkKo6GpMWM5p90FW3F06P9UIWdmuJ0/8fkVs0QlK5n2DaiCC2P
-	 uk2j87E5N504cn7+BY1kSjzshjsZ4VgpcsUqxnw0iX2rzfTuwVni7A0hNkpliFvwpG
-	 i6YvSmWQdi5xjlsNih6RM0S+DwRKL3Uq/Neu1uQeJrrA50Yksn0Y+U213a6TRjHkke
-	 m+xZ/DmUcX192UdoS7QsgtdAnrSeeeku5+Aic3R7VQhuMG9dMpmalOmUUfCWE3z9Je
-	 COEhGKH0l2JjQ==
-Message-ID: <f7be0462-c169-4299-8e4d-ef005a7262cc@kernel.org>
-Date: Thu, 17 Dec 2026 06:56:08 +0100
+	b=EpPGOPoeYPkAqlaEayyJBVCvXDwoZIEum3DT6ebL0/6UMv1Is7j4rvAjU2XDcmVec
+	 Umthgry5cwblI1doMLmeI314xu0yT6nDhsP5TdLhyp7vvNtghPnHzdTt4MJ8LKFWdJ
+	 BqNSgOhFjRo7u/9BgH6jB41AEBLTKBk2LDG/ATBZNsnImPeP6fQIWcNg34BS+WxzrI
+	 bCbG98Q5MSGmIHNNW8w0WKG/2/vz0nSRRYczlme1A9xgqybU3W3XOPvSRU/ioH7HwR
+	 Hd7ufvKOiWLGat3pol/hpRFBvAU1dNIsy/ZHJbWfWPlY6v/5vOpJOT3ycKBeHUvprg
+	 tWzm3g8nZWjJQ==
+Message-ID: <5cdb50f3-d362-4976-893d-c22cf7cd8cb2@kernel.org>
+Date: Thu, 17 Dec 2026 07:30:35 +0100
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -52,13 +52,15 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 1113/1124] kprobes: Make optprobe optimizer
- multi-generational and asynchronous
+Subject: Re: [PATCH 7.3 0466/1124] memory: fsl_ifc: Clear fsl_ifc_ctrl_dev on
+ probe failure and removal
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, "Masami Hiramatsu (Google)"
- <mhiramat@kernel.org>, Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, Reid Downing <skibletz@gmail.com>,
+ Sashiko <sashiko-bot@kernel.org>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>
 References: <20261216145342.712504757@linuxfoundation.org>
- <20261216145410.752650784@linuxfoundation.org>
+ <20261216145354.134416424@linuxfoundation.org>
 Content-Language: en-US
 From: Jiri Slaby <jirislaby@kernel.org>
 Autocrypt: addr=jirislaby@kernel.org; keydata=
@@ -103,29 +105,22 @@ Autocrypt: addr=jirislaby@kernel.org; keydata=
  f/bIWIr0cqQmqQ33FgRhrG1+Xml6UXyJ2jExmlO8JljuOGeXYh6ZkIEyzqzffzBLXZCujlYQ
  DFXpyMNVJ2ZwPmX2mWEoYuaBU0JN7wM+/zWgOf2zRwhEuD3A2cO2PxoiIfyUEfB9SSmffaK/
  S4xXoB6wvGENZ85Hg37C7WDNdaAt6Xh2uQIly5grkgvWppkNy4ZHxE+jeNsU7tg=
-In-Reply-To: <20261216145410.752650784@linuxfoundation.org>
+In-Reply-To: <20261216145354.134416424@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 16. 12. 26, 15:54, Greg Kroah-Hartman wrote:
+On 16. 12. 26, 15:43, Greg Kroah-Hartman wrote:
 > 7.3-stable review patch.  If anyone has any objections, please let me know.
 > 
 > ------------------
 > 
-> From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > 
-> [ Upstream commit 06e0d3b89da12f24ed5ed434acc8e2cb504f5e4f ]
+> commit a78ee2e05f7c7dd09e58ea615960105f78dc3c75 upstream.
 
-There is a heap of fixes for this one:
-0be7a931c5e4 kprobes: Disarm disabled optprobe on forced unoptimization
-ce9bc14902d1 kprobes: Do not disarm unhashed optprobe on dispatch
-1ffd6efb1b58 kprobes: Arm reused optprobe on cooling list
-c8c1e4096830 kprobes: Fix UAF and queue cooling probes on forced 
-unoptimization
-081f8fba975a kprobes: Do not overwrite jump instruction when re-arming 
-unoptimizing probe
-c55722233c04 kprobes: Re-optimize blocked sibling probe when cooling 
-finishes
+There is a fix for this one:
+1a509eca0717 memory: fsl_ifc: Do not dereference the unset global 
+pointer in probe
 
 thanks,
 -- 
