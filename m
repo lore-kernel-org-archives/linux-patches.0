@@ -1,86 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489405;
-	b=jvDM6N/W8pBbTwUXURKLLYXsuJtZsqD5HVM/AxSiQH7TNwHIVnYmlYyfWS6gi0Uss7Rg
-	 8RaxmpsWKZJB+SmbBYoAK6sO2IATnYjw/8jE5NEnZGlCrTHYdYMo5q6i/nz4vIIU130Ar
-	 dXCEXc4oWdXWTe33AHKCzrE16s3DanCKGWNGFMAo61qgStIv/ro96LmHYwbpY+Fd6PcoN
-	 G0F0UtdBHBVznwWaEKXVlnOpuaxHiZksJcxVXRVKFo23AbMnTgqGbtkKsjGZVr8VMgr6Z
-	 6ZpPbAJC5kzS+aVf07J8YejKQ7hmLCCnKC2oqDMrpRs1ZKerXNbvVkAzXK7ZD7JlJBg==
+	t=1797490236;
+	b=Qi4NAHg+Ng754bTcd2VgfAbyBE+MjPNAXmcXygjGn4MHcI0KOnzdVzPhUG6jc4DgCG7e
+	 xcBKMYPxhIBEnCJCMRz++nqZWvs3pnANyjbkxEsBJQR+HIxlq+B1d8gVzHNxBi+afCxeq
+	 LSRsNo7TjWKxgczbJnm2+mtywP8SFyiouQ9INcIh2E0lIK9GOAAoirFsB8wbpL7nvyY35
+	 OeRWTWPSSk1KghEcJHep0LQ2fSHC/t1tQRfEmhm3lrnOFqjDOYWk1Dr9osiO64sNu0Yd0
+	 vAOi7G8XLEYZGqibNUf4p2Ih9LqY/d8+AmxmlU8DaUF+wlFdi7QClZdd4wIw86KpPlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-	b=CrzOnRHQaZavHMYdR9/KH7ftBncOrg9QdHXy9693TtHVFysOm35xtFL0kwS7dGftzI7s
-	 CHHmmSg3eEOljCvdXtzkMHxNpYkMSvMvKSVMdcnyjTuYCrrfcY1WoELwEihCPh1HNTLOT
-	 j3WElWnR6cSg1ieYEYjlCRPHQQ1hEsKgLV2WASz2DtQzVgCRKxlTiDfT82l8FwCXYP0I6
-	 3akJpLNX2p+MXTeO1/11+332VbtjeVTeA6LELCShAWYJfsq/DC70J7jv1V3JFvhHdZIgM
-	 n9uI+FrH51xwuGVcjlhky5zIAxGqwpvH6x1DNvLPFNJR7omTQxmdHlwcFRjYoPyvvKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797490236;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=;
+	b=fSxIysYTqgE/qB6/IXOaXeszR4VhBYBM0ZcAe4cSkWiK94C4/oTshszc4qiqGGLVE/+8
+	 MCXdrT056rzkz2ffcSrMyRJHZtFcdwBjBiIuCA+o4dmpNc1B7D8UlMi510DGRMrfET/EE
+	 WCRle0Lua6BOGhbtARTi4rapveOaemRTDu9QS6sDNiXc4ttej91Ay3xsRPPtGDKLJq0l1
+	 hobmDwE7e/ihg0+ILvymFSoqGJ0w55FOkvZIUSrjaBMOJRzDe9LDn12Qyj/p7dfHHjfMG
+	 xWFR/558zkAW3c2p+xMhkbNKYM8MiAD5ruHrPQdzH1zO2SwRj73vTWbZCTK8tH5YRsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=DtUqPv0t;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SM5Ukexv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1775606A32E
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 06:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1775606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE80B606A31D;
+	Thu, 17 Dec 2026 06:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=DtUqPv0t
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so4193135e9.1
-        for <patches@lists.linux.dev>; Wed, 16 Dec 2026 22:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797489403; x=1798094203; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-        b=DtUqPv0tZrUfUnsmeYle5U7dPKIJqnosHdDKO2J9e+Gz5FAyprdu/WcMq/hukrQ6hZ
-         /n49TVx4PvQRZrZbPUOlsc/zcF9lNlO3AR0C7NhKxpgnr5hxjEAit+9lC+FtrWuGsBOM
-         sHz2A96RFaeQajoAlxYMjc5HR+DJPCLJRaAACfD4wCxQKejD8rWa4+f4WJamjXGvZPDy
-         TcFuPgGzAgyidToo1TjwU5dwwNS+3KpfhgwqRbdSkdncxQlakYzd1brqcku0vksrzrOr
-         CyzXNbbi8EDMtmKZul611tI1SfE50P7UEf2aNzdOXUkFcZ8sSWIyUJFRiqAj8wli1WAP
-         jFwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489403; x=1798094203;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-        b=ljUCu3sUg1T4BhwZF2OJIV6PZoBZf0doEd4GMSKvjsJXLRYIjvMyyQtI141C9VpnKQ
-         EEonueKIHzc9kQvcPukQUZzgYgMO2UpALkEP9FPqoWra9IxHeNUAZ2LQlNyEfuK0Wk3p
-         J7ut2QKQkZUX1zNvf8clX9DG7HhuduwGnmQoMSt1Tyel+MfnUjCJKJBHLduR/xGdukeO
-         owQmDZ5a5eQQKenVOiSuixSsTIYgweWMckbLRtGhXaG+Yxa5MXNQd60+BaaB8iP08CfO
-         stzY4x6qzplv4IWoPnDVHlz9xm3dFG02xRSQECIVBZ39uAO511dQuvv5beDBLTmWII3l
-         v9wQ==
-X-Gm-Message-State: AB4q+uEcYVQpbBNnsgvwE8/HYfmfxEUMCzHXC5cVZQsh0BGioSG+Fjeg
-	JZ2JXXy6emJ2SHSHfBQRJdxTHZXWTLOflD7bibBjXtD7ub+WB7XFzyk=
-X-Gm-Gg: AZFdTZd2QEic1+R4b/n3eqHJe/Untcz2KvcMbiicaRf6+9kjg6Mq04Jj1dy2ypHxiIA
-	Dp4Qtw5j/fF/goihoPt1eIyaODtDRlawahBNiCv6Klo5vFE8M5vj3DrbWdeH68yiYmDp/BxvnHO
-	sjLLMrrOOYnGw9TAliVUq102lsqfbt5khYmHB4eLWaY3T4HNUHGeDmRrFYeObcKe+CzUweqnpqs
-	o2DZV7zoobAnwRF5Qk9gXXMVRRA0CMXkNlpWVCe01Jh3vu7EIYeriY6zxz9iRoe9giaWV8z8CYX
-	StKb9sGVyMKaU6MWCGKRD2Q6dgcV2TEJZxKS9YElYx7n17kv5cmjmAc9KtP7MJWSJvJDdPqDVH/
-	Lfxc9YOWlY8bsvlo8S3ZKGEGLtp9Hvu+BUy7cEUJ8g7Wfx/K5wTPXLNxS8RplQZCmHHK++ui52Y
-	hX+uT8F+JfPWlN7xxOdTpDCwnq4NdM2ogi49eaHs0WUwq0l1t7U7JR3Lay99hSiS4ooj+JdIBvJ
-	J4SGYKbZbhecAVLi0shbA30IMGHTvOfH5Reg1BygZPbpBqzXd8/9txzQVCvp6DoGKgssbvu4EFo
-	VGZSLyfEDf5ozPX2K13plsJXK1ucZXrD6qxlutMrlanPBJb/cesbYmnMRYVIr66FVwwOpDxHtiv
-	/83psSZsnGuTdWI85LnBi0US7
-X-Received: by 2002:a05:600c:1d02:b0:4bc:2e89:8cfb with SMTP id 5b1f17b1804b1-4bd9df4516emr13859875e9.2.1797489402723;
-        Wed, 16 Dec 2026 22:36:42 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm12585954f8f.44.2026.12.16.22.36.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 22:36:42 -0800 (PST)
-Message-ID: <c9a994eb-4858-42b7-b09f-c6604bc76271@googlemail.com>
-Date: Thu, 17 Dec 2026 07:36:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SM5Ukexv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7941F00936;
+	Thu, 17 Dec 2026 06:50:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797490236;
+	bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=SM5UkexvV52ABcKDkpZLyH531b53Zgokw/Zx1eUZcTSaUxUctwIDLvrsSmwj7dXzV
+	 GtwGHj8rB1RqhupX3vgDq7lvlS05SpM34cYI2PPEWDwF6NcoWCOJvPRooqFtfo09tN
+	 e2kgj5TMfNZQKYSNFFvqc1N6jqiaTROImqL/3x0p6qKXDYpTvbosDCUDGct78DrusR
+	 EQavonyrmsHI2MkVHcFnbw+YcitmQqus10jhjkzM4BXCCM3SSk/SgjFAsyhGptcslq
+	 GLpUswy7cYLteEu4on9ynr0+lUz5zGOmblzvgN7qLX/vLXVBTxKgW+UT3Vd7L8leA7
+	 muy81IfN4N6gQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Date: Thu, 17 Dec 2026 12:20:20 +0530
+Message-ID: <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -90,43 +99,39 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145305.510565757@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Am 16.12.2026 um 15:41 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+Borislav Petkov <bp@alien8.de> writes:
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+>
+> What CoCo firmware stack and what does that have to do with zeroed memory?
+>
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assists w=
+ith the
+private-to-shared conversion. The connection to zeroing is that the
+contents seen through the shared mapping need not match what the guest
+wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+the allocator needs to return zero-filled memory, we need an explicit
+memset() after conversion to shared, right? Clearing the private page
+before conversion doesn't guarantee that the resulting shared mapping
+contains zeros.
 
+BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+and split the series into two parts:
 
-Beste Grüße,
-Peter Schneider
+1. Add the shared-memory allocator and convert its direct users,
+   including ITS and dma-buf. Zeroing follows __GFP_ZERO.
 
--- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+   pool allocation sizes, and sharing-granule alignment.
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+Optimizing away multiple clears can be handled in a future series.
+
+-aneesh
