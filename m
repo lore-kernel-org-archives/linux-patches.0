@@ -1,115 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521146;
-	b=Z0A2E76pJk7tAhR/58JeZ6tCQaKdHZviUHujjnoQ5i2iP4NHun9jlRi3lAAWpez3mrXx
-	 pOl6SjbgR62wnuskKP847taRVN+atCZnBOtT8uwlCntI5bhlc7QGhDT8Z9VPVZ/a9ITO1
-	 QZvy5XYxb9CA/LJu94eRIhMZBk4RwQW+XxCHdVtcN5ZA91TvYR3VcHmNlfdk7X4TIIX69
-	 yr+F/GdT+MAWA5ORwL0maL6VGHVwCtAJTE+rv3cvDxuTsR3EPzJwEun5cRQCV5cuCvW/Y
-	 dz/oI1Dd4Q0Z+5Cm35yWCnELqqI8miWZ5dBmhwzYPAyYBc+h8baPcXYSZS/rZiyscxw==
+	t=1797521675;
+	b=deQUEusHymveHBR4z0oPVklEvA3Z40eRuvv8Z2O25xIroG+3gthPeqvIWmC1hHABItRw
+	 DB6niimwdKgqrxHjw1+tNJpvy1+W+KMV/uAnV2x22gWk95uicFUJ4Un2DEHSiISmvYZnf
+	 9BUDihLRrYyUn0fzGSj6FkAg9IiZhX1cnBBCF0a1k96m9RpgKutb3Ydjf29m7nbS0714C
+	 t47rdKqiJnZS/b80dU6ouxkJygB5j0aiWrkYosuZL2SgPaqozCqEVVHX3Z+gwD9qhEs9q
+	 F/Dloa4v9pD8vXxDWcrpb1oT+6vWHSNcMkvDKCELdE44SKBjgOU6g1GoeCBxVgNHUOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521146;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=;
-	b=JdX0GL0d9MdULLOPrsLVWJbelycgTEYA40AVSgaPm6O4ppWRigGb4UtYMmUevgnIXU/Y
-	 k7HLteIZRv/UMTtWPAm/yWGCO535eX6v2ipVqhziFBPx48yUOazt0DuXFc0Np/xXe7bKP
-	 6U+6ncnU4v9Mot6qK4YI/PdbqIo1lk4likW1Akmq+WS6CfKvffuaXWd3Rw8hs8VAc/eO+
-	 tfKDwr3AWoSQ28FWjYZX+kQE45mJXNmlwpPsOP+uOi7N5Gj5qvWJPGXUdZO9YalxfUtSG
-	 GkZ9lDcWhgw41YaHoXElAB65qUYCGWmJxEVWewAmEUfxBjcOGA0IMMEwkSY/9O3khIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521675;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
+	b=38vbtXqK+yXhGL5LsnclXnDII4t3AZSG6UAsASnyO1w4XV4JwPT5kjFs1F1o2Iofame3
+	 cH1k5SdVN0L8nxXx1QwB33Gl9qwHlE/jIuId/GPuk48S1B8UvIo2n/cNSUd9qwZfOc3AG
+	 m3FordRRdVpIGY1X8rsfGRrjlH3mq1P/E3XOJkckcJxyJ1ECY4mSzJrkY2NXB7+tCtjjr
+	 53RV5NZ95/je15HHy3QZGBDLUnWHFps5+52dhTxVJNCTneopfnmwRlOMnO4D7AcF73FMR
+	 dpbMvQvda4yQQnkCPLZDh+z9M/GPSHHithXJQVyc2GirzTkdPz8MUhuHKomSe0dtyyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B7A606A323
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 15:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B7A606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D78606A333;
+	Thu, 17 Dec 2026 15:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B51E87A015E
-	for <patches@lists.linux.dev>; Thu, 17 Dec 2026 10:25:45 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 10:25:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797521145;
-	 x=1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=
-	D2LbqgXdPBgxKyw7dLyeA5xNO+5FYgoOzw0iefh+WeXqHr9cjpN/Crxs60Z5ydZU
-	nfzo9AhdXpWv/SAVg0vcGMDFaop1H7gotoAN29c/yWOtgS05K8eyIdcTiCiyDxQo
-	kYvvhqD8ujOgxF2Ub3oby+D0NqwYMijlOfBDR+gfg1CYWYc0wsZQV6BeninkjCpW
-	1pt/ujMc61VtzeyROQr5npe6vKrTE8osEzz4M6iOn03JhrIjSYBl7vpwklY8mcOD
-	e/FCWLcJ3HC5yjIDkOY36sdbgiscnh5oat6S+1+YUYjZ1isvwOjdET/Da1XXqJ2L
-	E5FW7hgepWF89R3/5CjQeQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521145; x=
-	1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=q
-	HCohyan7s6cnUpAc1Wx8smSaoD529bKr+uF5mY+pC1FW+SJZ4gRkk+jspXvOgZcx
-	GXxz7C27nPBgtmf0G/xeLs+6pejGt7ZNqRWLONWATtuyh8/BF7Cu2H6pIM54Xe+m
-	bLlWa7etwUI5hI9v2RtG9VKXtgDM/0LhY1QtD4vK5ScPLOE3cH9GwSoSyMygdYPt
-	4NagfRA4wlXbdbsXpJY32SE0m4yiSM4TSXu8Dql9WW66znqzUOWw0C2a28XTUpbb
-	QRZhbPaGr590/rJizr5Jq13OK3QWj6Tq+CjsFvUX+tSjI+HQU2RKAWcgrdjyA8WR
-	GG1qxMM3ltdgRMvbJxgfQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521145; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:V7boHuaxGnDc4YdNVcl4nhne6tA8pD5hPvzjFCOXVQIrv/a
-	z27A0xS3CeDHKn/+Ep6ToFG5Hxx68tGFebgVIygCplTKl/M9eJg06stlGLFVGK/V
-	ET10XKEcKx3PYxg1bx42UNW81hw27CzYkA7zZ22QV+0wywWfg2Q/BNbp2VjGTqW+
-	6G/oKVaNsl+B2dOwjrjFCRCiK4IMfTdfa4kyTSLdXbRa35DIA83kC4N36dPICcij
-	0scw3GGoRElQELKMaZCMSCoG8GofoFyn1QmwI+f+ybD0FGQq7PrSpmM0Mz9d0VsZ
-	a4tfC7zvs7awBB/ArD2WBaNYxUuinBk6Z9zx/Iw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:HNkaE1nwsxZzk4tfqD2OasN9EybBhcin/mykO3EcMvE=:A3LbWc6JyhtrFXdRu6jYH/wMuupYG+OzCEkJDuLX5h0=;
-X-ME-Sender: <xms:-P4ja5jMNjf4IVfNymKnMNN8f6W_ud-MH_WEDIYf6wgp1PD9W9kggQ>
-    <xme:-P4ja577SAb9VO_HnANBUaLHzGVlaG-bbGLJvGMz_PdvJnin6J5HTNB-R0w1bocnC
-    ajOdq3WszDQRJjHtzeb7AdFipzpOF0ceJEFexfTuBuBkB53URYyMtSa>
-X-ME-Received: <xmr:-P4ja0n93kFdi6MWoUu-cN5Tf_Rr9e-1QBtv3auuidn51x8h-XaT4ibT03HT4eGSzTRCEeZwWSJMom3imWsiqqpazf5QGzI0>
-X-ME-Proxy-Cause: dmFkZTEcFL//uldE+VwPBSttl11nZnSsaFA3/YLQQhFCYEK51uaowGNdM/JBLTznFjFtJ6
-    PnY87Z7dBb5srJ1kvVRLXFIoewReQ6vlZ+9HgRh0TTN7JtqKZzZkhL3rspDAmjmv7wCPfF
-    OK/Yb0dGnm4f/VUJgBvl5ipvIJXrNb8z4z7HTazOYeN/kI4wwBJAisNRFWlJmYFDPK1aW1
-    iXmAPkdzIaJcyU133rwnaRCEM9fCZ8Dsl6m84hadL1nO4TDeB96nNVAH37tR8PlmxyDueu
-    HSg+ErPxUkc9aXNfOjol/kHwEjeq24fCnG3W3+kz3z5pztB4tc7immjn8/pTKyXPqGL7ft
-    rHgPiUGjMZYdCO4dvXa05VGI4clF/pZKAsI6rjXgGNu41JZ984QOey1cs2CLtBPACux+8v
-    xln8UmRSPfGJHEBtJH8CTafmKIfrYNS9SnAyOovsBgRoKM9XwAYo3VgENp5pnkowWlDx+b
-    itprupJH3F+jZDvd3veL/DcJcKZIfDBCBwIWgVWzmfUN57wRaOUvl1jfTsve9QiQrJLRlq
-    KU//5LZJ0JC2b8b0PSoLNXFsThwt1NssmW9CnFe9nRSvojFlRbnW+M/DVLjuV87Md/rxn2
-    1YGgh1bI+DwTs8D/FmldhGYY0vPsE45eU8HOU6q0zJYweBidi7B0bMcM+jtg
-X-ME-Proxy: <xmx:-P4jayNYQIR35ZKygezh0ANzI_jbQayQPWvg9rv3LbBJ6UykHUNi9A>
-    <xmx:-P4ja-qxRDRcq4tl687vsSrz_Z7d5LSJHnQavN2hA8Iaw53fZ9nQBQ>
-    <xmx:-P4jazuTK6no7DqnGhvci0bQW1lbngTZPGkaX--F1KSz32hQTST1kg>
-    <xmx:-P4ja67TAhy5bn-p6OGor9UOep_Xa18p2eV16gMy-Hg3ep6g0GTMGg>
-    <xmx:-f4ja42-YpnSu7oDLh7bmv4WDMTgFiw7qkVptoHn38qh3rrBV-f3gSLa>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 10:25:42 -0500 (EST)
-Message-ID: <89957071-eb68-4dff-9846-bcba526267d1@pobox.com>
-Date: Thu, 17 Dec 2026 07:25:40 -0800
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB89B1F000DA;
+	Thu, 17 Dec 2026 15:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797521675;
+	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GvqecVBYh2v9LRYDONlPIhQbf59JyZ5GBZNSQeocKvivbuvrdPKE/r+PjgdHaI+YN
+	 idAQlQQaM1UBlyq7tCeeAC2djZ74PMCEZ4AJmrliwqryLQpr2TJahhQU3TdR0XCOSz
+	 CQium6dGhvxZm9VJkfeIPCvEZOG+r8oTq5cOA4eU=
+Date: Thu, 17 Dec 2026 16:34:22 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: aliceryhl@google.com, patches@lists.linux.dev, sashiko-bot@kernel.org,
+	stable@kernel.org, stable@vger.kernel.org,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>
+Subject: Re: [PATCH 6.18.y] rust_binder: validate handle in
+ get_node_info_from_ref()
+Message-ID: <2026121713-reconfirm-tasty-b266@gregkh>
+References: <20261216145338.759917526@linuxfoundation.org>
+ <20261217094940.33227-1-ojeda@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -119,50 +59,60 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145329.350441726@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217094940.33227-1-ojeda@kernel.org>
 
-On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.69 release.
-> There are 986 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Thu, Dec 17, 2026 at 10:49:40AM +0100, Miguel Ojeda wrote:
+> From: Alice Ryhl <aliceryhl@google.com>
 > 
-> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
-> Anything received after that time might be too late.
+> commit f19e5829337a6fe5a7628581c70318997d82360d upstream.
 > 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
+> When servicing BINDER_GET_NODE_INFO_FOR_REF, get_node_info_from_ref()
+> returns ENOENT for unknown handles and succeeds on handles that only
+> hold a weak reference. This diverges from C Binder, which requires a
+> strong reference and returns EINVAL in both cases. Thus, return EINVAL
+> for unknown or weak-only handles in get_node_info_from_ref().
 > 
-> thanks,
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-756a00e6-8404-4b56-badf-e15ba0bd93a3
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Cc: stable <stable@kernel.org>
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://patch.msgid.link/20261126-binder-node-info-ref-v1-1-efbc97174846@google.com
+> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> [ Replaced `binder_debug!` with `pr_warn!` since 6.18.y does not have
+>   mainline commit 2847d9ab088b ("rust_binder: Add dynamic debug logging
+>   mask"). - Miguel ]
+> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> ---
+> This is meant to replace the one in 6.18.69-rc1.
 > 
-> greg k-h
+>  drivers/android/binder/process.rs | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+> index 7e2e8427c5fa..b2e6c75bbdaa 100644
+> --- a/drivers/android/binder/process.rs
+> +++ b/drivers/android/binder/process.rs
+> @@ -1169,8 +1169,12 @@ fn get_node_info_from_ref(&self, data: UserSlice) -> Result {
+> 
+>          {
+>              let mut node_refs = self.node_refs.lock();
+> -            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(ENOENT)?;
+> +            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(EINVAL)?;
+>              let node_ref = node_info.node_ref();
+> +            if node_ref.get_count().0 == 0 {
+> +                pr_warn!("tried to use weak ref as strong ref\n");
+> +                return Err(EINVAL);
+> +            }
+>              let owner_inner = node_ref.node.owner.inner.lock();
+>              node_ref.node.populate_counts(&mut out, &owner_inner);
+>          }
+> --
+> 2.56.1
+> 
 
-I tested 6.18.68 + stable-queue as of commit
-07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
-This includes all of the changes after 6.18.69-rc1, as of this writing.
+Now replaced, thanks!
 
-Tested on a Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, and
-an arm64 virtual machine. Working well, no regressions observed.
-
-Tested-by: Barry K. Nathan <barryn@pobox.com>
-
--- 
--Barry K. Nathan  <barryn@pobox.com>
+greg k-h
