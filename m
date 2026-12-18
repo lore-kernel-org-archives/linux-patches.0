@@ -1,65 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797605170;
-	b=eosKGYOgULxKicjsn0smE8UGyJ1ZW3dMhNiaBJju1QmINfzS3nsDNhOSh/3hdAqzBhpa
-	 5oDh09/elFcs39AcLYs2vDa0rvOsoHcENy4yMaiSIp0o2SHoMbwbq8W12TULnTtjxbv9j
-	 RpdesuoYxQOlBZgndrH/83AXt+D42N35HcTk6kYQyjd9n7CYz2wUPV05VF8y2HxhEfFKo
-	 eAgj1KUIvE8MIwx15h/q0nBdaTJ2ZiSHC7NYb54i0FLd4cKWd2QO7GjfmYZE+KW6kIbKC
-	 pqltonZRf68LD7minTG9Hva7ajKABxTLEMDG7cK/3SG2U2+THU3E/aI5J7bgul7ZJLA==
+	t=1797612449;
+	b=rpb7N578Fy7/KippnzxCskmwl5e6QZim7Ba0lSMmCXuxSGiY3ehzBoxZV5IamTpIx7qb
+	 7f6ltLl3Ap2i6pJc1ih/2aIQemtnrWbPBwBt5PLQN7vyLTe+McdG5ZokUvk6FVSzkJQuh
+	 4dBhUi7asBdyOtXOg56qBxyXFC//xU0KChYOzqaQ+P/jXUQr7FNVhymZ3aDsQKS48PDhx
+	 v/fsqJl+leFCa8Z7e9fB0HjdkhXThl8wgbf4EFJAdshXGQJoZxc0ZGe1+QjRFR6YYvtOK
+	 xZpL4cRB9fLFgD8jMoKpetAuOjpzSXqXegR1t3iPS74bR2gwki4VYkqYug+EMnrZu5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797605170;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
-	b=dJUDXXyLLv7HBAe84jpvK56nKnFV5lcqFsvb5D8wf7THcyk1chHmoMUkDWzdX3xMXIKw
-	 jm9o//xQf/IDqC+2POLHZ6sZEQE5uXUIBQmjg5xS6JIXnxQgPrtEC657KP57YsuOPwDHE
-	 LF8RG0D7jK65fnCCLBWe58JMR4/3ffOUiHEKjWUaf2mPTOM+LI3UKobYtcjp0p4s3n8qJ
-	 AaoSWQv8H6uYvP5vfLJzMictQ1mSquLHTLvEt1xiMVZ97pETnrkwGWWbw+c7Ylw+UDskm
-	 MVaZ/6wskw0uboqySFIpD8t8B41vtdOdL16jWoJext/QzonkWfp5X4YiOKiMTic/HrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
+	b=EZGH41GAXKKLn+y3skwTYPEk5oMGuy173QRKiWRDPzPzCl6eOLsRma8iQ03V1vvY12Gn
+	 WLpV5d2OQAbsJTQSgCuIv8I7N/2TX8ndSsdAawldiT3yvI+5NAIA+RbNlXOYx+QXvtoma
+	 CwxXX45QxdgunQb90T9W/0QUrjP9cKzoI/Q3NP4f5YoZSNHouCsopXgfWXmVfpcrinPzH
+	 g7DpLpvohGVOFMxt/kJIFohbAm3euiJKGyN8wX6ucQES0/kERZtjnkxXHdey06a135sru
+	 Ah34GTyffi3YhupXzBDMoSNruCcnuUIewljkPP+tUwFb8vJfhgNZweYDNQ4RmsRQoUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E0A8606A331;
-	Fri, 18 Dec 2026 14:46:10 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32CD6606A69C;
+	Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD6606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 627361F000DB;
-	Fri, 18 Dec 2026 14:46:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605169;
-	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=RsVoz4tLAj2W5D51hJOeKj/F7kfVhGZGwVc8gOLluoVF8vrw0lZPGLBLSIC1IdQzg
-	 s2swrobTUBstiDhjI6XbB0KSrw+Mto/Y87AveJB0QZQLBzllnPmycRPnfAU5OZ8TxW
-	 JMSslz9BONdTFQ8hIMd8jSkSUJ7CYn3UZF8sMHc0RI8V4cHaRUR/L/SpmMe0xdbANW
-	 icvsqp9k4o2P393vK6My6dak7T13hJsKv8cnBQ0uYTwRiD7zpL1AbeVwfRvgM4O6OY
-	 VDI/Lw3qGHS9U6XMZGyQccvQ43d9i/4EgLrIXTjjz7DgEgVdZzoYjoqfh1zIBt/uXW
-	 t3uRLBHmEzFNQ==
-From: Nicolas Schier <nsc@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
-Cc: linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- patches@lists.linux.dev
-In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
-References: <20261217223219.51177-1-ojeda@kernel.org>
-Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
- `CLIPPY`
-Message-Id: <179760515714.2554496.17005870167781341860.b4-ty@b4>
-Date: Fri, 18 Dec 2026 15:45:57 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
+	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
+	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
+	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
+	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
+Date: Fri, 18 Dec 2026 16:47:20 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
+	linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -69,46 +96,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-96b3f
-X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
- s=20250924; h=from:subject:message-id;
- bh=EKX6OuDs4+yIrgCarqersu6+/oe4BBiOXxgUYIMBVFo=;
- b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrJUcmW4YCnLi9yu1yUKXJnxZ6wVhJrj8f15H2A
- YWlEDPsJmqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayVHJgAKCRAHUgpwFiYS
- aY3fEADMNpRuJ7pnRF0oeWWfo1EymyNiI69DgS3fOswzh5R1B+H0EUzrOraBv5X8TygxpwnUa8q
- xlnOXRjUsiK9ov1WCc0j4amEawrAW0NZQZvhSW4syI74SxsIa2SxUhfnhALl/QIFbVDVAVGMUvF
- RxslJVyiWl8KqF82oEthWPMoJXk/DOH04k9FPyEzROoop1zu7n3SXkUmffCPLhy58Qqg2Qlpewf
- ur3Gkei2XWvzbkJYb1+nu0ZeV6b2qXm8RPs8hYsigFRMlGQJvm4IJ5nQZlfnjksPzoPwEnl77It
- bTbzNDcgE0/LARM01m4AbAmRVJxROXVZ1hcv12oxLP7GmU69PzX1/d5wDTJ2gB/RC0VQNJohL91
- KvT8Kffb1NObvozHJZ3Iwsgu/fAH1MJIzm8dP5IFnQzDS+FHKlF3/i0F27mn5bqDcO7LnaoYuwv
- rnY7dTCGqbkn8+ZdnMW9HojJabhKC43Un6WA40SxclCVRn5yD7KYl5XUQDVCeMGdnvpmmTe9eav
- 8EDtINaZurjTOEGKU2YUon/SCcOxlvbo3z8lYfBKtXLoOziabP+jwSBdHs+nDtw64qqvZMJgKCD
- uJblxHUrE/sw8xp73lX6X719vShIF8Dn5ldeosLT6TxPuBtgOOO2Bns7U7ilpFbpnUMDZLWV3FM
- lF7/Ke2s0aUJmJQ==
-X-Developer-Key: i=nsc@kernel.org; a=openpgp;
- fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
 
-On Thu, 17 Dec 2026 23:32:19 +0100, Miguel Ojeda wrote:
-> kbuild: add Bash completion for more Rust targets and `CLIPPY`
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> Borislav Petkov <bp@alien8.de> writes:
+> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+> >> I meant the CoCo firmware stack. As you can see from the existing x86
+> >> callers that need zeroed memory, they do memset() after a
+> >> private-to-shared conversion because the conversion can modify the
+> >> contents.
+> >
+> > What CoCo firmware stack and what does that have to do with zeroed memory?
+> 
+> By “CoCo firmware stack”, I meant the entity that assists with the
+> private-to-shared conversion. The connection to zeroing is that the
+> contents seen through the shared mapping need not match what the guest
+> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+> the allocator needs to return zero-filled memory, we need an explicit
+> memset() after conversion to shared, right? Clearing the private page
+> before conversion doesn't guarantee that the resulting shared mapping
+> contains zeros.
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+Correct, we can't guarantee it universally. The approach here was to
+ensure this happens in the arch backend but I agree with the others that
+it overcomplicates the series with a premature optimisation.
 
-[1/1] kbuild: add Bash completion for more Rust targets and `CLIPPY`
-      https://git.kernel.org/kbuild/c/0efe9519
+> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+> and split the series into two parts:
+> 
+> 1. Add the shared-memory allocator and convert its direct users,
+>    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
+> 
+> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+>    pool allocation sizes, and sharing-granule alignment.
+> 
+> Optimizing away multiple clears can be handled in a future series.
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+Indeed. I think the split goes in the right direction.
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+As you already mentioned, on pKVM and s390, sharing preserves the
+contents, so the memory must be cleared before the host can access it.
+These should, however, be fixed separately as per your patch 4 for s390
+and Fuad's pKVM (which needs cache maintenance as well):
 
-Best regards,
+https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
+
+Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
+masks the flag before sharing, so we already expose stale data to the
+host on pKVM and s390.
+
+With those fixes in place, the allocator does not need to pass
+__GFP_ZERO to alloc_pages() when memory encryption is active. It can
+mask the flag and clear the shared mapping after the conversion as per
+Boris' email.
+
+If we want to optimise the double clearing later, a backend can tell the
+allocator whether sharing preserves the zeros. But that's for another
+series.
+
 -- 
-Nicolas
-
-
+Catalin
