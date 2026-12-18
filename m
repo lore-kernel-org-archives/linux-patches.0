@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598386;
-	b=mgwECt47PnvXsK+L0Iz7o6iXGqalDNAg+pH7ntHp3A7vIOHamKPk9XxUewU3fY4ufLxT
-	 7p4HSH6oxs8kctreLNc0fn6QpMfOQ08uF4haoM9Iy+CkqI7HgRl5zKdmb53kWRKkKoyZC
-	 rWWYpG/2UAjmKHDyGWBv2Kh7CTbpjRHkAp9qHc9u4LO2WGE4k1w/BLFuKGnuTax5JOPum
-	 IeDwam+T5ctzKiLQazhwDwwmco+V7oV5+hDrPAx2bUisylMX+LJyqiWQ/bdRe19ostx20
-	 exgDcHQop4k2ygTrMdjh9x7Ov4QlhvLzvXm/+UD5f/7JuElyoBFupi0f64I2IGAdicQ==
+	t=1797602863;
+	b=FsBT9nMkZgMMh/vcLxnNLANi9n4ZzNXaGWK8JqKAnmg3PiPJxhjbjH2txxJbG7mt1Xpp
+	 cRfTWvwViPXgfWeFfls8jxxtzhv8B5kpgz4h/Bve3AxWkyyif07uM0BtUQPLX2sefa2do
+	 gOoxyvD6BuMtmie2B8txYHK5Bk4CtlKrPyFvehGnLOE1afAIDcoUdPQacCaSpEJxXM0kp
+	 OTLBOlkaCQ3yKmo/fLjqKRt6hlTb2Ee1PMAeH3hvW+FdPjdSRFoeRsv8JpDBjZINDnsu4
+	 yviB2dHggzj7iIiE8lRHwCQrZg8VDXgFD59xHPuwG238UuaVqwdZJOmKPN+AJG6dxTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598386;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
-	b=hCww/uF5h2cgS+ldWfcuTEgHRiQ/J9cjH4O9lDZrZjeWGuHdm1jgtVfFP98G4yJa3e1/
-	 3aTxZA9xruAtj0h3C4t9ZP/oyVlKa85WeGGlKoGlWDHGk61IB2OsVLxFzpY25KaVz5wpB
-	 0FPnXVKZ9z24fl49lI0hFGU6bw76fAD4M7e64mXsiue6aWGPjFmkzzmXrk3OM2xFHRauS
-	 WKEfz6ow8X0kVAsxeax3Mi0fRHfNft42uCwkAGVF6NEKV7RAK5TSSLWdq43aiUhYFLYS2
-	 RrhMm7LagEsYrNdc80IWUaYxa6pTbqfjXldYD1CUcLXsgoOhRi8OK0sl+pwKVllHqyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602863;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=auFQ9UaGPtj3wYnpevzj1YXJF/0f8QiS0VO75U2vXlE=;
+	b=R3Cuctfc41FIsJ/71irJABn0JlWNiEfpph3BgTMgj27wAfC3Tv1LPluYIoImRG/jE9n9
+	 pmCHcTGeSh8dSADmPEc/kq7rKmUBvkOQUeTST1WIOnKb66Z2qEEBnEiyTA9Nz4bJKGe+1
+	 0OAOhCfGyUeGd7gTB1LwS5KjuwOtKvY5fsziww9UyyQI4EAEvuLty0+lC80eOcBC4Cpft
+	 0Ir13OMj8NO8cG/RvNuhxEW1hfk2FcezugzbYEoeFahMWHcvXfVMg3ps870iQ6Gp07Nkh
+	 eAajqzGN47JOvvODXTW74uLDysf/o5oN14SPOVqFJRAdRodOcdjfzAmW6BSDMX2V5gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4V8XzAQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43452606A33B;
-	Fri, 18 Dec 2026 12:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724C9606A32D;
+	Fri, 18 Dec 2026 14:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33221F000DB;
-	Fri, 18 Dec 2026 12:53:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4V8XzAQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7061D1F000DB;
+	Fri, 18 Dec 2026 14:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598385;
-	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nt+mN9fBgARJPRPEzecB3W+3TcxT31QpVL7uAbeS8oe1EsKqA4UmEW8Q03GCh25OF
-	 xirPk7pxMn4kJjbD+cIDCrLf5d2UM6qegTH7cQs8+X5oyN03ahYNhWV0aIHv4YNQkj
-	 aRnd41/RR3PYY7mktGc4lv1jsAW7fGsZg2tJGx3P+2BMiH83hIegs/0nl8cbMuQNG5
-	 WFaw/4WULpVp0Yh2My4W89o48gevMDdOlslmWT6gbJAQ89b32GNEc1U05SogJ7jk/1
-	 UqixGOypZp2Dz1IJg4iPUuuGsbFEOX66RdMWo9UMj50XYbcw7/YXMcHB5DmLPyyk3P
-	 oa3eYQ+vlw+7g==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Rafal Romanowski <rafal.romanowski@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 165/747] ice: avoid rebuilding if MSI-X vector count is unchanged
-Date: Fri, 18 Dec 2026 07:52:21 -0500
-Message-ID: <2026-12-17-1-daily-reply-0003@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
-References: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
+	s=k20260515; t=1797602862;
+	bh=auFQ9UaGPtj3wYnpevzj1YXJF/0f8QiS0VO75U2vXlE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I4V8XzAQe6CXgq8rhSc3XNYlOSvyDvTdM0NccMmnx8ecpR2YKcxIbG/NjGwz32cs3
+	 s1vho765XE+nYEwtqhSGZ1XBI/EKLzIsY19FsyzNemsPJURwGpgSK7AOIDLmTCD2cS
+	 QM+8cD2+tKOlu0l5JxzOIx4jizzvK1Iitey1HgBFLod8LQymeJVfuuG06J3kaRN/dE
+	 ug5OkMKfslaL8CxQr6FnDz4oC5VkUb+h/GLWamIVza5rB45/YihwNDBPKg8dMuC5c2
+	 TsA5XQ9ZhluzkFJwdKcQf8qHAFt3vl/Vnx/u8A9y7M2iW6mFgFsufjyaxgF40JTMKq
+	 v4WMwcqq9UdTw==
+Date: Fri, 18 Dec 2026 14:07:36 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, achill@achill.org, sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Message-ID: <9b8d9294-617b-4bb7-8ef7-352801c6d540@sirena.org.uk>
+References: <20261216145342.712504757@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -64,18 +62,38 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cnOjTGJPlwbDE3jj"
+Content-Disposition: inline
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+X-Cookie: Alaska:
 
-> The 6.12 backport of upstream 3ce88c9ab2ca ("ice: lock VF config while
-> changing its MSI-X vector count") misses an unlock on an older error
-> exit. The mutex leak remains in the completed queue.
 
-Thanks, good catch. I fixed the 6.12 backport in the queue instead of
-dropping it: the ice_sriov_move_base_vector() failure exit of
-ice_sriov_set_msix_vec_count() now drops vf->cfg_lock before returning.
+--cnOjTGJPlwbDE3jj
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Both patches stay.
+On Wed, Dec 16, 2026 at 03:35:41PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.10 release.
+> There are 1124 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
--- 
-Thanks,
-Sasha
+Tested-by: Mark Brown <broonie@kernel.org>
+
+--cnOjTGJPlwbDE3jj
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslPigACgkQJNaLcl1U
+h9CtRgf7BWtzIHVYr5VgHE96SSS8a+D6bU/Cf6/akyYTg9q57SEEY4SWTlXrU+YH
+y5Lt150se6C85J00nvG1Br0HTHgvLgPquvnBCYy5hxSn36nBhYwRf3CHrLwZLSgT
+qYyaffFNpm7+D+EK2Ho7ixOAmU4ksFihIIy+MGGTcnBVUTkWKwPanTjXPDVc37pZ
+bBzgZjS00IsuSq6MmNWyXVtLK5Wc+hZZWe5bhsxVGYjZW+O9rxchWI1Tbkk1xUHy
+O2aC3D1yTPf/C03gyU7pbeqQXMlGiYOi0EtkSdlFRP0iMFrmDMn6IMAUHWDUtiNH
+rA3dG9n5tB4pVw+hSTrdwYlUJkkbsQ==
+=1JNB
+-----END PGP SIGNATURE-----
+
+--cnOjTGJPlwbDE3jj--
