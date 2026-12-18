@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603232;
-	b=Wb6jltguK25zq3aNUOdZoY51y0oSB9aihkovqJIDrUfRm1QIKiWrR0P7LqOqGUpvmpyy
-	 enBhd+te6X/2qOEowGl1uyr+uLUIf0to0mCUo4uPu4UBOyYHAKFLKsWn1EwMLMf1498iE
-	 x3Iy1hENfA6IlACwS0lxQG/ZLd70HCJQYu1Yo1CwIN3Rji19I+PMR6CeMhuJanfJpZB9g
-	 gVdyrOazLOzvhhksUuN6AYy6nR90DUb4rhG1a31LPurMXr75fFPPwFjpEVqJH23qTNv3+
-	 7ZyjEBuB8my0ssbv7QpPadyvn7Rq5H6AqKcefafAhotOY8mXKp/183jBlfTU18IzezA==
+	t=1797603547;
+	b=b/uGQElgM7KcM811DvAy67CQTTjzz/+wZQJ7s8Q8TCgfqgxO/KILnRrGy0BDxdw3Szi2
+	 GTtA/RK8mNgR1o23AH9Svgq8lKfmUQxmsbTr6Bbj9LDE5oEyLw+hSSzelhPZhIfJaBuB+
+	 5op2u6tCyFEEEABdMJYn26IAcL/TzTL7C46Z4blQz9uVDO0aIMtL/vWWYG1v/NmO/tsqy
+	 mfhvozLLFVpCxnB8rL0pnSYI8JS5T3b8+YyxHEkd6vZFn0uFgOhm5q6MMvIzaUZmtUnN4
+	 oJhSeLOVmWsCcGMIFbj6xGz6Cxz5lVnJACjzO5UPRAWNOmv/2y5Z31UeCV1OeZUNzog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603547;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=PNm3rNw66PmLF9cuISr5NuUekLmbwfzHXTneVmm6L18=;
-	b=BYiMopl0rQgm+Uy3qgeYjDUg75d/ZCjLS/q6YOVwt8weLFQKlGIbmVAw2XXQqR8xBQwh
-	 nH+0FiI6SmG6fPz4QbRDCcrGLa+CmrPwzvWiokBZ5YL47IyOpkv3ywob4llrVuEda2+4C
-	 YlluDv5JXLNnhlsBzDnSAOeKX/sDDA5onaP4ALV+al8Y/knkojsPu0jvfcieINcP2ElQF
-	 jEDcdd5jDyE81B2uJBjcotqkRuVQ1+naWnRFUhAppolFr/Mom17zARmXOLMo0fIFIwsFH
-	 zJUr+08ftjb6bzpEZGjFGANurTSZu6myh0zIRqf5COWjBwR2I3VDZhxA79jyuWZIGYw==
+	bh=v/KeP4uG+XKQEqormdjkletGTp5PrjvDvxIuekUV7ak=;
+	b=478KxAvi/JWEZ3XXbJ18SeMfNpvFX8NDioZ+txtPIk7DZCD7j/0/vZdLfc1qiJh182AC
+	 l3k9uQMyZIDa+FImQ/dqdeTpIHEPS9ohJdjzLXhgSlkMLJdMUMEZ+kvsSkaulcvVTc3Ky
+	 nZ9ISCk3T92SPcEZHO5VVtqnYSot6Ead6fzpfhMuWK11eAPlugmGcW1TsdzoAfXq8Dyfv
+	 OQypv/Za2asbQ1yWyq1Uvs4S63c0BJ4Dk7HnDr+sHhySqvsy2ZoMWATstd4STF1kwewmh
+	 rf5PCotMnrQPkP4MbhfyX/VGtHpM5xxc6jnkfm0Bzf1WGLXVbYnDt5lGNv+o+/PQ2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5GX5y9L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLTwRctg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DF7606A32D;
-	Fri, 18 Dec 2026 14:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2FA7606A32D;
+	Fri, 18 Dec 2026 14:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M5GX5y9L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207791F000DD;
-	Fri, 18 Dec 2026 14:13:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLTwRctg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C321E1F000DB;
+	Fri, 18 Dec 2026 14:19:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797603231;
-	bh=PNm3rNw66PmLF9cuISr5NuUekLmbwfzHXTneVmm6L18=;
+	s=k20260515; t=1797603547;
+	bh=v/KeP4uG+XKQEqormdjkletGTp5PrjvDvxIuekUV7ak=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M5GX5y9L9L7XvtIF7e0HVYbatj8S83iWqpjvlO8Z+bv45WVeR677kTgFZvEfQatEM
-	 ZqF4kDXfTA5MJB3WV/UVpgt30NVyiFLI5QKVPgtzcPw2kg+ZbJ8TMyWPUYg7cd34Et
-	 Qbu9FtVrTbgOBI8ZQYfAsunSSu+xvvQ5hfTvMgbD6C4Io32on8R5SrdVT8wgv66ziB
-	 tmPv6spGXojmxi0PwuNr4ALXISxgzMtxWjD/Kz+DCyWdlijiZtDMEZXOFcbfzVquAN
-	 xfNgXJuk7MnvcvIJxkxpnTV4yBP6qlm4KteKCgxBpNeVsOna+p6Rtidcp/yqMOCjv5
-	 yLxm62OX6seeA==
-Date: Fri, 18 Dec 2026 14:13:45 +0000
+	b=mLTwRctg8wr7jjIMzAI9jIGMeSmybGds83F1+5rEDc7JjRZc4I6C5aav44yrTnYti
+	 1xNre3P9wGJSLFNk9k0yArB4hDJib9BT3npu9CrmBXzwP497Rf/l6hOeF04OJoV6kt
+	 U16nDjcf1tfx91xdUjtvNBLmv+bg0ztgTAXm3Uo0/SPUGm4hLMfcdpxY/taMjHclWx
+	 2DYcw55jdpYyIkAwBc+ZAG8VMWqwFrcHzRFasdGr/homROQE5DSVAbLMSVepvcl/8X
+	 LNklq8uGkawKpfCIW7UjRwZ/fESxSSUY63RU/K31gFqJl4D6hxKUIV/otYjgiOQRv1
+	 QOsphWMEMc5Ww==
+Date: Fri, 18 Dec 2026 14:19:01 +0000
 From: Mark Brown <broonie@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable@vger.kernel.org, patches@lists.linux.dev,
@@ -50,9 +50,9 @@ Cc: stable@vger.kernel.org, patches@lists.linux.dev,
 	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
 	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
 	hargar@microsoft.com, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-Message-ID: <44897295-836c-4513-8fae-eb2b2294d3e6@sirena.org.uk>
-References: <20261216145305.510565757@linuxfoundation.org>
+Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
+Message-ID: <4ee8a621-268a-4d8c-9080-da913f861f61@sirena.org.uk>
+References: <20261216145253.832805489@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -63,37 +63,37 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="39NNb/PgTpxmYMil"
+	protocol="application/pgp-signature"; boundary="cj2LN2e/N8jokskH"
 Content-Disposition: inline
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 X-Cookie: Alaska:
 
 
---39NNb/PgTpxmYMil
+--cj2LN2e/N8jokskH
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Wed, Dec 16, 2026 at 03:41:10PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
+On Wed, Dec 16, 2026 at 03:42:56PM +0100, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.166 release.
+> There are 631 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 
 Tested-by: Mark Brown <broonie@kernel.org>
 
---39NNb/PgTpxmYMil
+--cj2LN2e/N8jokskH
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslP5gACgkQJNaLcl1U
-h9BmFgf/blHOYNWUMoa/Av0qycnbodS5/8S+eHzCckEan30jnuR0O6pt5g6/zw5t
-1qd4zcl48c5yOGp5LjTkItw6UbgLI877cXUpdLk4SXYu2GAI931Pw+oFcD5Wl9BL
-GZ1thwAA2tzdjTojB+EXOIuXYxtP7F6x/kDVtEWibdgFZjg0jIGprRe+blZqHKTI
-r9BWBPTQNhZvVOnBXO8/66k/8nnlkMHO7NSWtUkvuN8rZkl7iiDj5H2NlKMhCgO6
-xcTdUP8a2xAz/SC013ls8T3KAmMQ4qEZYKUgpRrhlvEEGrgbyPlu4LhwdpmFlgIN
-mBXZgzm5Yx1wnbirk6u+XLyfduTqGA==
-=xNDz
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslQNQACgkQJNaLcl1U
+h9DdMwf/d8RRTfVIqNwynmMDYXwGuuwPNsQBNABknUVVVAe+9lEGAV2ZNVAUqv/E
+8239cE5HMT29KVjq9YmwtgswTfXiP8hzviMdr5Fv8bcERJWV3Ri+3WRJi5AUGeD0
+1/WGIQZ1YRDtyiZKQJgMobf1uvNzvXNcjpZUbtBd2X7bbi135XWPmyrJYWfiDLBB
+wQ0OkE/lhKLl90MtKdMwQdD54g3/Pw01avjOYF9UxQsnVr8Aw+UxUuApvZT0ZWIa
+rMzC5VyltOYViQOjImKFQ2zWz8vdoAMgAx79pHhBBLh5cVUYY5hHU8oMXlt3GXsU
++loh2dQiz63cI2tF1Arj/nyv0oBy/Q==
+=xsoF
 -----END PGP SIGNATURE-----
 
---39NNb/PgTpxmYMil--
+--cj2LN2e/N8jokskH--
