@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612449;
-	b=rpb7N578Fy7/KippnzxCskmwl5e6QZim7Ba0lSMmCXuxSGiY3ehzBoxZV5IamTpIx7qb
-	 7f6ltLl3Ap2i6pJc1ih/2aIQemtnrWbPBwBt5PLQN7vyLTe+McdG5ZokUvk6FVSzkJQuh
-	 4dBhUi7asBdyOtXOg56qBxyXFC//xU0KChYOzqaQ+P/jXUQr7FNVhymZ3aDsQKS48PDhx
-	 v/fsqJl+leFCa8Z7e9fB0HjdkhXThl8wgbf4EFJAdshXGQJoZxc0ZGe1+QjRFR6YYvtOK
-	 xZpL4cRB9fLFgD8jMoKpetAuOjpzSXqXegR1t3iPS74bR2gwki4VYkqYug+EMnrZu5g==
+	t=1797619599;
+	b=ZzFqlU6kau2Dp6qIRG2N23ZtRbdBaSVfOCfb9+ms3UYQcbqOS3/23uw5mxTFByvqE0Po
+	 GLZipRl8B5V6FffgkkahNiuCYqbxYSRzghEimPFfa56mkPemfIhbunYSV1yvsJxflb6Z5
+	 rXpEJPga4MIxXytJsQp7nAunFcRukDVLAmPSdn8s0GzsVzsUn73eG+rJH+L3v/WdNiQEy
+	 x0JdRebEmmQNbL/DdWTTF3PsA8BYoL/OoPA07ti1PgGK9WyTlgnBRtcMym6BU0+e9Xu/Q
+	 fbqHuu6RbXSjKsqStyZ+WAm4LMk9J1J54/Qwv97f3zVmajBmuxrwOWU/vyMhHwLOy2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612449;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=8tc4+7SyEao1zpv4SeJhT2+qsndy5bf6BiOrk6hAfJA=;
-	b=EZGH41GAXKKLn+y3skwTYPEk5oMGuy173QRKiWRDPzPzCl6eOLsRma8iQ03V1vvY12Gn
-	 WLpV5d2OQAbsJTQSgCuIv8I7N/2TX8ndSsdAawldiT3yvI+5NAIA+RbNlXOYx+QXvtoma
-	 CwxXX45QxdgunQb90T9W/0QUrjP9cKzoI/Q3NP4f5YoZSNHouCsopXgfWXmVfpcrinPzH
-	 g7DpLpvohGVOFMxt/kJIFohbAm3euiJKGyN8wX6ucQES0/kERZtjnkxXHdey06a135sru
-	 Ah34GTyffi3YhupXzBDMoSNruCcnuUIewljkPP+tUwFb8vJfhgNZweYDNQ4RmsRQoUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619599;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:
+	 Content-Transfer-Encoding;
+	bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=;
+	b=Ybi6ZSDS7YIL5Sk+Cc+iBH9HQYWyVZARMC6Y+PVsYtVnuBVzf5yfPcIJEGZ5A0BQZhgN
+	 QYUWusfUW14fNm3ANud9kxY2m9ZbXK5ZoPJ3xXNmMkdYNkR9g02gaBC7K/NdQfx7L8VPz
+	 mFGXOA2asO9Udddno9KzmmcTaGhPdARsNjgJMBT2RzauOhQmKPTpMIgdJ5IgIO3s9nQFQ
+	 bsaM9x+1R0bVp0WuDxifBwHgOBJhP4xghKRIMu0oLmP6AHx8tRqnS5yuYrHR3Run9nGX6
+	 Y2MrmfLK9xASujvGc4g5H212rhBxgj738oAVKXjcRWSChzzsnuYcro34rQgTa9d9nFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32CD6606A69C;
-	Fri, 18 Dec 2026 16:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD6606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=fail reason="signature verification failed" header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970EB606A336;
+	Fri, 18 Dec 2026 18:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 970EB606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rS5xUOqL
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A515D1476;
-	Fri, 18 Dec 2026 08:47:25 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 22DF33F86F;
-	Fri, 18 Dec 2026 08:47:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797612448; bh=F8LmJ2s4MMdO/GIvQYeo6uCAcpfu3y3ABTo4lg8vG1s=;
+	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
+	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rS5xUOqLb4JmlpzN1kA2pgkntt5dneGzFhDKE/plbr1OF+SQaRaenA8tWdXLJjdk3
-	 2BWl4ndcTm3DNLogrO8uFvVBgLhf8LD224Q7wSIS2+0bVaWdP8Q7/TLEz44fm6dncv
-	 q9IMuRyvvAaA7kq7NHiOCr+hXu5cdTsLYdCq2liw=
-Date: Fri, 18 Dec 2026 16:47:20 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
+	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
+	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
+	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
+	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
+	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
+	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
+	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
+	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
+	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
+	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
+	 Lth1qBlTa7PUVA6H9pyTrHWs=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
+	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:45:45 -0800
+From: Borislav Petkov <bp@alien8.de>
 To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
-	linux-coco@lists.linux.dev,
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
 	Marc Zyngier <maz@kernel.org>,
 	Marek Szyprowski <m.szyprowski@samsung.com>,
@@ -80,7 +99,7 @@ Cc: Borislav Petkov <bp@alien8.de>, Jason Gunthorpe <jgg@nvidia.com>,
 	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
 Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
  decryption transitions
-Message-ID: <ayVjmAWKF-Bcgvnz@arm.com>
+Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
  <20261216053807.127524-10-aneesh.kumar@kernel.org>
  <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
@@ -98,64 +117,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
+Content-Transfer-Encoding: quoted-printable
 
 On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
-> Borislav Petkov <bp@alien8.de> writes:
-> > On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
-> >> I meant the CoCo firmware stack. As you can see from the existing x86
-> >> callers that need zeroed memory, they do memset() after a
-> >> private-to-shared conversion because the conversion can modify the
-> >> contents.
-> >
-> > What CoCo firmware stack and what does that have to do with zeroed memory?
-> 
-> By “CoCo firmware stack”, I meant the entity that assists with the
-> private-to-shared conversion. The connection to zeroing is that the
-> contents seen through the shared mapping need not match what the guest
-> wrote through the private mapping. I guess for both SEV-SNP and TDX, if
-> the allocator needs to return zero-filled memory, we need an explicit
-> memset() after conversion to shared, right? Clearing the private page
-> before conversion doesn't guarantee that the resulting shared mapping
-> contains zeros.
+> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
+ts with the
+> private-to-shared conversion.
 
-Correct, we can't guarantee it universally. The approach here was to
-ensure this happens in the arch backend but I agree with the others that
-it overcomplicates the series with a premature optimisation.
+No entity like that on SEV. Only for some special handling.
 
-> BTW, I am reworking the series to leave set_memory_decrypted() unchanged
-> and split the series into two parts:
-> 
-> 1. Add the shared-memory allocator and convert its direct users,
->    including ITS and dma-buf. Zeroing follows __GFP_ZERO.
-> 
-> 2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
->    pool allocation sizes, and sharing-granule alignment.
-> 
-> Optimizing away multiple clears can be handled in a future series.
+> The connection to zeroing is that the contents seen through the shared
+> mapping need not match what the guest wrote through the private mapping=
+.
 
-Indeed. I think the split goes in the right direction.
+I get the feeling you're making assumptions without looking at everyone e=
+lse
+and imposing some of your rules on them. Stop it already.
 
-As you already mentioned, on pKVM and s390, sharing preserves the
-contents, so the memory must be cleared before the host can access it.
-These should, however, be fixed separately as per your patch 4 for s390
-and Fuad's pKVM (which needs cache maintenance as well):
+--=20
+Regards/Gruss,
+    Boris.
 
-https://lore.kernel.org/r/20261116110549.1863653-1-fuad.tabba@linux.dev/
-
-Current callers can't rely on __GFP_ZERO for this anyway. DMA direct
-masks the flag before sharing, so we already expose stale data to the
-host on pKVM and s390.
-
-With those fixes in place, the allocator does not need to pass
-__GFP_ZERO to alloc_pages() when memory encryption is active. It can
-mask the flag and clear the shared mapping after the conversion as per
-Boris' email.
-
-If we want to optimise the double clearing later, a backend can tell the
-allocator whether sharing preserves the zeros. But that's for another
-series.
-
--- 
-Catalin
+https://people.kernel.org/tglx/notes-about-netiquette
