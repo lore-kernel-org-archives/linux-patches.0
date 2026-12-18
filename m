@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797603666;
-	b=mMBbEK/ZWVcEwLzY6MSLc9rk/HMoaMIJFY8QtWOaubSDBisCKtbDuMWejUEhZzbChn4V
-	 xXgWRNg0cli2T2vSBxFS56i2D61G2aGc6i8vm2TCgEfrhzrL5wwkDDCuN2v5fl9betj5E
-	 8hkmN7MNT7eKttlHqQLJLxqbnQhanef2wfTbsHbSwYQiEMWn6U8BCwHDRJ7MfraM+WoWq
-	 lha42E4/IvenKenBwQhDZAJ7iRPGxGrQSbU2KtJtBuakW+4PHexnEb0y+Uus9ZF8qpprG
-	 zbLVuEaMzY4uszLyzlXYUxHkKgwT9cH+UbDWlOgB/WtfMrkA3mgGtCdfHD18e3u1rMw==
+	t=1797605170;
+	b=eosKGYOgULxKicjsn0smE8UGyJ1ZW3dMhNiaBJju1QmINfzS3nsDNhOSh/3hdAqzBhpa
+	 5oDh09/elFcs39AcLYs2vDa0rvOsoHcENy4yMaiSIp0o2SHoMbwbq8W12TULnTtjxbv9j
+	 RpdesuoYxQOlBZgndrH/83AXt+D42N35HcTk6kYQyjd9n7CYz2wUPV05VF8y2HxhEfFKo
+	 eAgj1KUIvE8MIwx15h/q0nBdaTJ2ZiSHC7NYb54i0FLd4cKWd2QO7GjfmYZE+KW6kIbKC
+	 pqltonZRf68LD7minTG9Hva7ajKABxTLEMDG7cK/3SG2U2+THU3E/aI5J7bgul7ZJLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797603666;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=mRHblhVj/k08UUBGjzKOa9NdkQsvRmvEbTAZ34MwC1k=;
-	b=jYwICuemEbK1q+Q6Fll5h93HOn1Ip5k/l/ETh/fXECcNWKz4movCWFSALihpqgBxPFq2
-	 ZDyPzQReDRDQvQkZoBc8kEJuSn9e5HxNW6bcxaXRQ/1RVQffsPl7Phbssa8lQPVE3Tpja
-	 vfvj4ax977DAXzoZxo48gRICq8T/a+fKIJ+UWu5x1PAVWdqAgUrqeQHrfcfN5uzmCSqxL
-	 YAaMrhLoSPFnm/rBLY01OWbdyvBSOXjey2xjLVBh09rGIpcW11JTlphhJdFY40Vq43Jte
-	 rIoOcpXfhW5cfoP4/TVcA5EYAQk4Y+Dzh3VLUOfdHgDIFXuvKFI6/2JPt5Tvy7SPFTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605170;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
+	b=dJUDXXyLLv7HBAe84jpvK56nKnFV5lcqFsvb5D8wf7THcyk1chHmoMUkDWzdX3xMXIKw
+	 jm9o//xQf/IDqC+2POLHZ6sZEQE5uXUIBQmjg5xS6JIXnxQgPrtEC657KP57YsuOPwDHE
+	 LF8RG0D7jK65fnCCLBWe58JMR4/3ffOUiHEKjWUaf2mPTOM+LI3UKobYtcjp0p4s3n8qJ
+	 AaoSWQv8H6uYvP5vfLJzMictQ1mSquLHTLvEt1xiMVZ97pETnrkwGWWbw+c7Ylw+UDskm
+	 MVaZ/6wskw0uboqySFIpD8t8B41vtdOdL16jWoJext/QzonkWfp5X4YiOKiMTic/HrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqyqNT2R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF47B606A32D;
-	Fri, 18 Dec 2026 14:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E0A8606A331;
+	Fri, 18 Dec 2026 14:46:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqyqNT2R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37921F000DB;
-	Fri, 18 Dec 2026 14:21:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsVoz4tL
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 627361F000DB;
+	Fri, 18 Dec 2026 14:46:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797603666;
-	bh=mRHblhVj/k08UUBGjzKOa9NdkQsvRmvEbTAZ34MwC1k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OqyqNT2RCLVBk2wrZb8UuNkBZb5t+nSAs/We3/UTocc2zRyyYpVXbmx1EpcjcC2V9
-	 Cno95L4NyAS+KNAfT5yu6Ig/CvAOh2SITInGShcNhqV0ocFTrqaN3yZdX2X2QO4THA
-	 ZVwon1AbbumNp0BtgbArnvbrMeAangnfiK8upnage23iBj33dftUuMC4vGYddWRMmT
-	 IEP6eVOx6HbQrkotS9p6sGdnijMtzBX+p1UVVs4vWpGdcsUqaK2di8mvylwXV2oiUC
-	 UeEnT+3xGAVHaIZGcHtQd1hRUIiAVxolx04NBe0K5kgSuebmQEla7PYp+uHEs6QC/v
-	 88yIJAINGeQ2Q==
-Date: Fri, 18 Dec 2026 14:21:00 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Message-ID: <09a03928-ff8d-41d7-bc3c-976b9cd6d0e2@sirena.org.uk>
-References: <20261216145245.998752809@linuxfoundation.org>
+	s=k20260515; t=1797605169;
+	bh=rouYofr84AB++RTf5NUWRG8zRJgwJB8zehBESoc4/JM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=RsVoz4tLAj2W5D51hJOeKj/F7kfVhGZGwVc8gOLluoVF8vrw0lZPGLBLSIC1IdQzg
+	 s2swrobTUBstiDhjI6XbB0KSrw+Mto/Y87AveJB0QZQLBzllnPmycRPnfAU5OZ8TxW
+	 JMSslz9BONdTFQ8hIMd8jSkSUJ7CYn3UZF8sMHc0RI8V4cHaRUR/L/SpmMe0xdbANW
+	 icvsqp9k4o2P393vK6My6dak7T13hJsKv8cnBQ0uYTwRiD7zpL1AbeVwfRvgM4O6OY
+	 VDI/Lw3qGHS9U6XMZGyQccvQ43d9i/4EgLrIXTjjz7DgEgVdZzoYjoqfh1zIBt/uXW
+	 t3uRLBHmEzFNQ==
+From: Nicolas Schier <nsc@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>, Miguel Ojeda <ojeda@kernel.org>
+Cc: linux-kbuild@vger.kernel.org, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ patches@lists.linux.dev
+In-Reply-To: <20261217223219.51177-1-ojeda@kernel.org>
+References: <20261217223219.51177-1-ojeda@kernel.org>
+Subject: Re: [PATCH] kbuild: add Bash completion for more Rust targets and
+ `CLIPPY`
+Message-Id: <179760515714.2554496.17005870167781341860.b4-ty@b4>
+Date: Fri, 18 Dec 2026 15:45:57 +0100
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -62,38 +69,46 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LRUud/1beZOrVwzm"
-Content-Disposition: inline
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-X-Cookie: Alaska:
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-96b3f
+X-Developer-Signature: v=1; a=openpgp-sha256; l=742; i=nsc@kernel.org;
+ s=20250924; h=from:subject:message-id;
+ bh=EKX6OuDs4+yIrgCarqersu6+/oe4BBiOXxgUYIMBVFo=;
+ b=owEBbQKS/ZANAwAKAQdSCnAWJhJpAcsmYgBrJUcmW4YCnLi9yu1yUKXJnxZ6wVhJrj8f15H2A
+ YWlEDPsJmqJAjMEAAEKAB0WIQSHQTenhzckp4G+wsYHUgpwFiYSaQUCayVHJgAKCRAHUgpwFiYS
+ aY3fEADMNpRuJ7pnRF0oeWWfo1EymyNiI69DgS3fOswzh5R1B+H0EUzrOraBv5X8TygxpwnUa8q
+ xlnOXRjUsiK9ov1WCc0j4amEawrAW0NZQZvhSW4syI74SxsIa2SxUhfnhALl/QIFbVDVAVGMUvF
+ RxslJVyiWl8KqF82oEthWPMoJXk/DOH04k9FPyEzROoop1zu7n3SXkUmffCPLhy58Qqg2Qlpewf
+ ur3Gkei2XWvzbkJYb1+nu0ZeV6b2qXm8RPs8hYsigFRMlGQJvm4IJ5nQZlfnjksPzoPwEnl77It
+ bTbzNDcgE0/LARM01m4AbAmRVJxROXVZ1hcv12oxLP7GmU69PzX1/d5wDTJ2gB/RC0VQNJohL91
+ KvT8Kffb1NObvozHJZ3Iwsgu/fAH1MJIzm8dP5IFnQzDS+FHKlF3/i0F27mn5bqDcO7LnaoYuwv
+ rnY7dTCGqbkn8+ZdnMW9HojJabhKC43Un6WA40SxclCVRn5yD7KYl5XUQDVCeMGdnvpmmTe9eav
+ 8EDtINaZurjTOEGKU2YUon/SCcOxlvbo3z8lYfBKtXLoOziabP+jwSBdHs+nDtw64qqvZMJgKCD
+ uJblxHUrE/sw8xp73lX6X719vShIF8Dn5ldeosLT6TxPuBtgOOO2Bns7U7ilpFbpnUMDZLWV3FM
+ lF7/Ke2s0aUJmJQ==
+X-Developer-Key: i=nsc@kernel.org; a=openpgp;
+ fpr=18ED52DBE34F860EE9FBC82B7D97093255A0CE7F
+
+On Thu, 17 Dec 2026 23:32:19 +0100, Miguel Ojeda wrote:
+> kbuild: add Bash completion for more Rust targets and `CLIPPY`
+
+Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+
+[1/1] kbuild: add Bash completion for more Rust targets and `CLIPPY`
+      https://git.kernel.org/kbuild/c/0efe9519
+
+Please look out for regression or issue reports or other follow up
+comments, as they may result in the patch/series getting dropped,
+reverted or modified (e.g. trailers).
+
+Patches applied to the kbuild-next-unstable branch are accepted pending
+wider testing in linux-next and any post-commit review; they will
+generally be moved to the kbuild-next branch in about a week if no
+issues are found.
+
+Best regards,
+-- 
+Nicolas
 
 
---LRUud/1beZOrVwzm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Wed, Dec 16, 2026 at 03:44:17PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-
-Tested-by: Mark Brown <broonie@kernel.org>
-
---LRUud/1beZOrVwzm
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmslQUsACgkQJNaLcl1U
-h9CNjwf6An5twg/dJSfUerOO4AudcS27PVri8RrYthI3qZRuypemK0FBHpPvapcE
-AQtuZ+R3fy8WYVhLw9biBSFmL9I53Ltya/iL1vVG6WH6Es84IxjW9gkkVHbrSlbf
-tKZWu/nxOXdV4R4AmNDvoG+b3P2BVokEN7gyc9VG0k2m2kjtYQ0xTxIPY61PPQND
-cnM1KF+lQJNTTZkhPb6FvXtSHJNLkJl2gvDe9UiIIpCycSR8OVxv+oxkA9YkVZk6
-dffGVM5GYRs510CDvBaKBtc9sOb7Q8658zLeqrgVNkPCoU69wpCjCQafxiXMzbEd
-19WDSbSP6kz2/s3ZwiqHHZ4O7cf5Rw==
-=WNOC
------END PGP SIGNATURE-----
-
---LRUud/1beZOrVwzm--
