@@ -1,64 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733139;
-	b=VQNItdB5tJBiqRk6xT3VVNTZAFuKWHbXmxtZRLbS5HvsabAROyegNEwk2tyqATLGDmR7
-	 alsoVwoTGgwBstchF1g30hRHQOYjjx8HGALW76WEyPsNvVZTRxxlF37jX68rQNm+uDcU3
-	 mQblGM9X/t9edYdm1zbhvQvSyhtNjDiKe85HgHN7JYV1D2J1QvOSVQoKh1YNkU8gZF6F1
-	 8j3MW+s9i7Nx9TyXR9Ilh6IBAA3WNCejr5gygQawQI4ns4nkRcP8/YAcJ33Df3OWtIJjQ
-	 UvJmDE6ZrVNSsy8sGX0gP8o6sHaqGqzyuxnrZyrSt+tECXSPOShX0/ZWH4+dTsKVciQ==
+	t=1797733153;
+	b=wGKtA9GdHAZf3FcA8N5JBFzTHdW0JdUepmgtO6y/lap1K3garSNFDfJD0V3WEWtx7YZQ
+	 XOOB5ZYN8XJJ5kDztxK4EMmGB+tgboH52kKB0AyActEjYer1hiDCDPXxyjSbVJQQVr7aT
+	 3ieWfzqPiGf0xrjmTZTq5+aHXZgN60zq/717/rugJBfmzj1DtxKHCHNj5+wE7faSOuPj2
+	 Ymzr7MD+C3MhiYJsP/gdmCDigCR2dZYr4HT2AHVPyL9iqy/ckJnJRkp/wW8pnEnIIALC3
+	 yqG48zoi6PAx0okmL4sl4BiMc14xvFhhAykGW2SHG9OKRAsTdBcIHTF/5oESuPhZS6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733153;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tTLB+Qq3wGlqMo/Wzq5oiq3v+4BkCvlR8aoiyd6YFmU=;
-	b=f0+pPutoYT//ESMok0Y+pAFFy6IJepq11MDMKoRRx2e3DO7TGuPtamM8dSVCnXHyw0Y7
-	 Pqv/qDP5ScX4RJ2KZrVOeyBlVLPu5514TapnVVAWQbxU0EV1tqMmqcnmrMyBFG5+hC7nH
-	 QBfxTyAtq3LEdQEkNLTIRQmJcObPu1WoMEDTBCl9pfjpm45JyMJT/rDBJBtnVmVtJdalg
-	 RE9TFK3h3UbWvKImtc1pSpVHKpZDsfpQYJRSlMfLRvszjZPnGbEU37SKU9t6khumlG2tX
-	 L48y1k7rHV/VohbFzXhHnLmYmzZbIUni4ERtN1JRWou1BQ22kQcoT4I5mH/M+4oX84A==
+	bh=6cQkIB5CNF3izwxad5QHOvuSh/rtCuZ03I6wHzB0P5M=;
+	b=fkADFf6mIUrE+dZf3I2RYf0jL9i/EeBSpXZ6rfBmfEvFCKNmu74ZHeQSqXzp04iuJ1K3
+	 s/5IRLDA7fojiBHVQwNkuVhMr0VrcK7K08nt7jximre6At8FcsPvA3kU3zxc6fNz+26OG
+	 BK9KE0hiYUDf+HfY9Pkgx2ClvF7JEnG7wya1GVC6QoYpB0K5dKNkdhOZ4Eq3kXIfz1HTG
+	 7kj6cGmK6jCVrG70E6aJ0ieRKq9dMT/OGlmnGolXOs0g1hr1g55IWDZxJY2Au+QTofb9o
+	 S/GnJ3Ey7IUNKjaNwD3lOMOUPj2PV8LKaWDg1ssWTD3yAT3w0pYuT5Y5bWlVoNaCF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS+rrfGW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QD/+7uYt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B619D606A32F;
-	Sun, 20 Dec 2026 02:18:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8088606A332;
+	Sun, 20 Dec 2026 02:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS+rrfGW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A061F000DB;
-	Sun, 20 Dec 2026 02:18:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QD/+7uYt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36D51F000D9;
+	Sun, 20 Dec 2026 02:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733139;
-	bh=tTLB+Qq3wGlqMo/Wzq5oiq3v+4BkCvlR8aoiyd6YFmU=;
+	s=k20260515; t=1797733153;
+	bh=6cQkIB5CNF3izwxad5QHOvuSh/rtCuZ03I6wHzB0P5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TS+rrfGWjmKaWbq1AA7EM8x3mbmWCD2JUvoxUqwyHhIybjAxzlfTKEgRjg1XxLMGi
-	 /efYOxt2Es9vbA6UOE/X3RdGPt7T5RK1GcQj64X0Eybi01EE/oeAaX6rhBI1+S6QJS
-	 frA18UDQ3bqgVo2t791Nx1gJ4iH/1SC2+fO7HB1pv3ffI8cc1K+GryrCCSEtpdsYQh
-	 XtwqVyvm9KLNvUc9fVIKO11qwjfCc38JbyEentqu1DStHudI55n+MMpEm2HYPVADO6
-	 d9fvaJcUCqAkUU6N30/iB39aYriyDVcaVbFBKheoZDSILzfJLycvLoJB7DPAH08Tas
-	 Tetkyq4AMAZDw==
+	b=QD/+7uYt0omQxkERJniuUx3cRT1+EAvAQ24intRbKLrFhHe5G8EkcKHB3c1cwjTmI
+	 AJ9ESp0L3kPZZNcGmcOBmVrutxskik7WDzj8PxMZpevdWImMVaHH36ARtrGwmxmjcJ
+	 oYK+djTb8nN7RuaVEat1F/81ZQ2HW9wk3YjJ0kF67sduu/MxUeOBrlaG6N8+xz7HB5
+	 s+7zfiId/kKxye+CiWmn6r6WhUVFy51ZP1rzcXQlxv+XUfE16T/MjWrYyXYGkTuKca
+	 kWdfSAVvEC71gS59SZzriqQu1gW6GuTjvvMR0ieOjMiVr8Z8bwCuXWw6NCJlR0MFjZ
+	 1knc1CXpvRwwA==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Gabriel Marin <gmx@google.com>
-Subject: Re: [PATCH 6.18 223/986] perf test: Add inject ASLR test
-Date: Sat, 19 Dec 2026 21:18:26 -0500
-Message-ID: <2026-12-19-1-daily-reply-0013@kernel.org>
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 6.12 599/747] tun: clear the socket file pointer on release to fix a struct file UAF
+Date: Sat, 19 Dec 2026 21:18:40 -0500
+Message-ID: <2026-12-19-1-daily-reply-0027@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com>
-References: <CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com>
+In-Reply-To: <819a1cda-e7bb-4c40-be7a-91858e0922f8@oracle.com>
+References: <819a1cda-e7bb-4c40-be7a-91858e0922f8@oracle.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -70,17 +64,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 10:41:09PM +0000, Gabriel Marin wrote:
-> Could you please drop 190c45463844 ("perf test: Add inject ASLR
-> test"), 5786fa53dc7a ("perf test: Skip failing 'perf test aslr' test
-> case"), and the tools/perf/tests/shell/inject_aslr.sh hunk of
-> a9aa5c5e40d9 ("perf test: Remove redundant shellcheck source paths")
-> from queue-6.18?
+On 12/17/26 19:57, Harshit Mogalapalli wrote:
+> The new clear does not take the write side of the destination reader's
+> lock. A concurrent NFQUEUE UID/GID read can pass the non-NULL check,
+> then reload NULL for the dereference.
+[...]
+> We need not drop it but we need to do something about this stable only
+> introduced problem.
 
-All three went out in 6.18.69 before they could be dropped, so I queued
-reverts of the two perf test commits for 6.18 instead. The revert of
-the inject ASLR test deletes inject_aslr.sh, which takes the shellcheck
-cleanup's change to that file with it; the rest of that cleanup stays.
+Right, for 6.18, 6.12, 6.6 and 6.1. The plain one-liners already went
+out in 6.18.69, 6.12.123, 6.6.166 and 6.1.196, so I queued a stable-only
+follow-up for those four trees that clears the file pointer under
+write_lock_bh(&sk->sk_callback_lock), in both tun_chr_close() and
+tap_release(), as 14eed1b19c66 ("tun: clear the socket file pointer on
+release to fix a struct file UAF") asks for trees before v7.1. That
+also covers your tap report on 596/747. 7.3 is fine as it is.
 
 -- 
 Thanks,
