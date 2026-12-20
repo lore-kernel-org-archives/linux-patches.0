@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733127;
-	b=P2CeDWAmQLPf8ZkSmDtaxQqR5Hv4PuOjRPMdi+1ndSUvRrvJ7J69wncT/ABITTD8TM9B
-	 HBRO41Y02NQtMPheScb93MMDhajxCNJjZyYXVAZ0gqTiTYu/myHTItLj6m5PnxoppnG0H
-	 zVngqc4mtbhVrjH4On80jseijhC0B1zhPDI6wRo1XaUqk9akm2z0V5+/q+ERB8MM0h8Zj
-	 uxP134HRBFl6EIscI3pN2eyD1CbKqcoLAixH47NYx4/qwHiXjC5Ns2PsyqM/gHbv8CSSr
-	 MTl4TJ+KTbvvOV1PYtImQfEUNQET7ynk+a+GjOVLGIFWnBfGhfxafidaU+GRoLj2/Jw==
+	t=1797733128;
+	b=en8ij+EJY3tTcwezv8/oxwzxg0pNXGo3JGrSaWNtBdZFn68GzyGT1DoARKMAGoBgKnhg
+	 e1kXZLHE8W5sjzUC6Quwxj5Q/HSBHna7mFwMGhVMkcjgfGhSfqrrylhTxbrZPAEmD9eQe
+	 q6hnEoJvh0l4dD9oydbbf4NGhbLI9TL6TsUrYb5HgNgAZIWHpzDRj8QC3pjwMdxmyCH/E
+	 F089s6fUuX7uDlY7ODhbm/wmDs5zqpK04IXqbfxSxl0hU0bBaRosB6FfDKp+QysfNWgAy
+	 Jkst5Dd/qGzww/rPfpylihIpzI4w9RcgpYJtvjJNCrWpx4c7nXxyk+7NfdJKS0/iyNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733128;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Aww8NrTIHvjL2jBw+N1sw1xmuvR6gOz9b50UOzoJ4W8=;
-	b=MOtwpd/IGuISMxN7x1B6NLZy9W1f0iP/n3+G3n2iesCBwlh1dHV9SgeMI4eGffbrMT7U
-	 KxEOv+C2/fGAiTvkQo3UF5Vo+RXSa6z6/A7nSjlr3XrwOfPMuiIMOHHRbTJIf/TsZrOKJ
-	 IODuVHF161iwJzL8iC6IUgKosE5HoBpTfn+2Hdis/nnZ2yowedlNlqXoTluKzAcE0Tdbx
-	 g9OD6sp/ddZcQJ9elTGC1BG420I8rDvToa1ZxVQ/dgaMbvrxGBIFO6nI0FcuZFV7Aqz56
-	 UekHVDgAA/wu42gAQvoXgOKCEDbTKfKLhl30A+X0RHIOlnIp9pRzGUjXg6Wt/367amg==
+	bh=PlQqBkxHt/UAXfsgxByeAmfds9uzrCvH0TOmp6tLrYo=;
+	b=Z7ZnO5u3NxFmu3cJvi23rJlLnHOlNOJlEtfSUq0KFQMSx3u7DPqIEa18cbtvPFDSjZD6
+	 On6ACuML0+LaVwQgFSIiuWcJeQlo0Q6lRx9E7peoOJlUAEbpzokCZysqHRbaDIkP1Q3gy
+	 NCyc14omIB4UJKIhAvOfgzw4kNhU3IOOwxaQa7p9FUvd97WeBAhSgf+UqL/EnIfbClMTi
+	 ZoS4IbxznrWAvXWO/SbYFU+/hl+LUmH9Z6E928LqGIfCAjON4DZLvXRFKlsEQPLrWjzjh
+	 zpf5o4tpvbmqZx8F9AcQlyuPeu/H1nO3zF9aDTv310rREjfCO/TEWUwvCDJHdqBPtng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gctUp1Fq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8uWcXvp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68BF606A333;
-	Sun, 20 Dec 2026 02:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D40606A332;
+	Sun, 20 Dec 2026 02:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gctUp1Fq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417741F000D9;
-	Sun, 20 Dec 2026 02:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8uWcXvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778191F000DA;
+	Sun, 20 Dec 2026 02:18:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733127;
-	bh=Aww8NrTIHvjL2jBw+N1sw1xmuvR6gOz9b50UOzoJ4W8=;
+	s=k20260515; t=1797733128;
+	bh=PlQqBkxHt/UAXfsgxByeAmfds9uzrCvH0TOmp6tLrYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gctUp1Fql7kgmy9zP5PMBT88biW8YeFVsIBuuHCzLTbxIuCSoJSvYp7J4+k0ytNVE
-	 3iq8DVwv0NxV1nwoeIru900RPP1iH+nOG2IArEk65jo27vPnxLjfQ+7A7uZkV7PtLU
-	 97fu2zLoOsAWAZug6pYHIGieHnhZYheyRg/zVkuBmjh8kQsvp1GHbfpDE3ld70BEED
-	 41uY5oLZzuFLR8Z4G+xRzN12sS3hJpMa94olxDITrI3raH8/QjR8UKPX3SlgcBU47T
-	 lzg90CWsWdvZgnGTF3qJ7GTarhiv2WgYXkFcGcgXYRI/FFMF+0yaSEEobBWL/IUGIl
-	 45c9HYTpC91UA==
+	b=A8uWcXvpC9RLZtCTzuSHVM1+U9ntFvachtYOLJIL7wVcxDMAVWFcrvcS8c7Dt7JSp
+	 c/wxSHOD4jORw1LlTHzHmWzNdHVITWdVkAopIBHylol1SFNhcbGKQr+V4v83wJicBL
+	 HS9imtyhFViDQxU5aVsz2h2jYCLcy90dlyjpO6tz4l/8KKBXHICqwFdFdzFkQXBGnl
+	 SXCUW5/04hStzXvkcLcQlWJQDTuo47qPbaidX0rOAoB3FkgkkdEfOqLL7xXiE+lGTK
+	 eGZspNK5hDkPFzMfPjk3gKSfPrW2gNXF4mqhjfv34dkzX/X8fY0ygOMFtZ8BK8Ahky
+	 lH4KOoCKCOr1g==
 From: Sasha Levin <sashal@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
 	patches@lists.linux.dev,
-	Levi Zim <rsworktech@outlook.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 223/747] tcp_bpf: Fix copied value in tcp_bpf_sendmsg
-Date: Sat, 19 Dec 2026 21:18:14 -0500
-Message-ID: <2026-12-19-1-daily-reply-0001@kernel.org>
+Subject: Re: [PATCH 6.12 286/747] net/mlx5e: rep, Fix races between devcom PAIR event and uplink close
+Date: Sat, 19 Dec 2026 21:18:15 -0500
+Message-ID: <2026-12-19-1-daily-reply-0002@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6dd2e148-c1cd-4362-9e7a-c55ce0eb766a@oracle.com>
-References: <6dd2e148-c1cd-4362-9e7a-c55ce0eb766a@oracle.com>
+In-Reply-To: <84e0b8d1-fd1e-4eef-89fb-2a839dcad95d@oracle.com>
+References: <84e0b8d1-fd1e-4eef-89fb-2a839dcad95d@oracle.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -66,18 +66,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 19:04, Harshit Mogalapalli wrote:
-> This
-> dependency is supplied upstream by fdf478d236dc ("skmsg: Return copied
-> bytes in sk_msg_memcopy_from_iter"); its total-copy behavior is absent
-> downstream.
+On 12/17/26 19:14, Harshit Mogalapalli wrote:
+> Upstream already has 8f82f89550da ("net/mlx5: Refactor devcom to return
+> NULL on failure"); 6.12 lacks that failure contract. Both new helpers
+> assume it.
 >
-> Should we rethink about this series ?
+> Let us probably backport this missing prerequisite or drop this for now ?
 
-Right. The tcp_bpf fix already went out in 6.12.123, 6.6.166 and
-6.1.196 without it, so I queued fdf478d236dc ("skmsg: Return copied
-bytes in sk_msg_memcopy_from_iter") for 6.12, 6.6 and 6.1. It will be
-in the next releases.
+Good catch. The 6.12 copy already went out in 6.12.123, so I queued a
+6.12-only follow-up instead: mlx5_devcom_comp_read_lock() and
+mlx5_devcom_comp_read_unlock() now test IS_ERR_OR_NULL(devcom), like the
+other devcom helpers in 6.12 already do. 7.3 and 6.18 are not affected.
 
 -- 
 Thanks,
