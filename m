@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733155;
-	b=hJDGjEIxDZO6pH6TLeauAMUbz9HTeFr8cVbI/GmLzUn1/Xrkq6IhrTQ/5iG3+M+rsyvl
-	 yyDcSjFlfLOH0sZRuA8eJzT0dcPi2NZ4+dM4yNT3CBHGYcA9+0lklzXb1CAbIoTdFum9l
-	 3YpB1Gs79jTU80oGO//vZYtPVOlehPYt7x4/UGCb5CDRPe0URvzsbutkVc3vZavTjK8Rm
-	 jU3F053zmiq6PimR7eQZYtkU8LlLAJLOV9yNMSWMh0n01SjsNIRMN8IZcARUehFj05JFi
-	 RUZ2KaPRp+HtcSXQOxGThEVDVgJrqjIXVw/t0a6cy5VAVofJfJUDWGPhP9D66vzQV0g==
+	t=1797733156;
+	b=FnZ5E9DJlpwrgDMEW60Sf6TZo3eJxFXS9btMBlHYtiHWV4OscXzeFaAWkYWDaZeOzqHB
+	 a79NAuq2XWoPbUVangtGhJT8iPc7j6P9tRqCALJilLYppJqOJSJZhtvgy4/QUJCRNQML0
+	 tpzI2YGsvqX0YRkzZuS2kKMBjPwrsMNANzg9gye37abTsUk8iAyDS+1N4DMVALXhaTW4Y
+	 IYaFD39egZ/zIo4glSveIBUWuHssXtZ/tVPd/sn+3hrObELINlnZZ7bass0F50/WCU3I8
+	 U1uVbFD3i9YpI0PPnsYfaJXdAJuP3jZT4A9qJmy0cHbgBbhY2puQlkEEzE2FUvqKnYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733156;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NeeNoRa3IVcsyjYRiSXReynuKmyBfdvzZuz/1UVQZxo=;
-	b=4q4s2jtoUU03fwKtNu4kKD/7PUosE+DrCQj+1+CHc1UL2ct3dbei5oErtPF+zkoyFSPM
-	 XX7hnaESx0T41uvqvBUgAPR9lCNeLjf2iZ0ZHKUTdB5x/sb1EohaMGoKOKWAz+zs5XB9x
-	 VxKQaK3gj/xf62QD6M7PhHE1bFggc+zUExwp79jCLIcwEhoP9xo3M6R9qb/pEMyukTYaq
-	 aba96dHBlU68jcg02cv9AZj9UzEo6wP6LCbHl8fOghPSy7ld1liARTDokjyP9lexhPYud
-	 SK9NTWWK7myQBA/ksPffGO5zvPEnRcfYDJE6wWIhnFrk7MmhA2cYeJNRg0yZtp6t4zQ==
+	bh=VQ9TrE1eYIl6JIkMEZX6Y/EGTV2QVTCUgUor3qDR4HE=;
+	b=pgGgO7NLCIenaC7vpA27f8uQI4ooKfdai7+VFF0puGktNAT4C+ccWgEJDMpcfp/XB/OA
+	 oVjrbwfOOBWL3yjAVsz0b6hKwEQIL/h33hLIjDv8g43mGBN9pRBrrQdMrI9tJeVCtoMZU
+	 fQpzhNxio+fEiCmC0bdWzTM/7+cuIOGSLDTwl0ZgEtBncLrrfwmAz32tew96rtQBhuDlh
+	 qME4GOJccSna4I6+ez6S52cAToFYXUlLoApC/WTVF0gjOgulTGDfSF++pQ5FGLs5kw4XB
+	 A1Nb30PcjGlR7GNfnAYq+4bkY+O3s2wQnjEjEJ+zNlwWoMm3lFc24RdD1INq7Miczjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TK2RxEdp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcLZ9uQv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE626606A339;
-	Sun, 20 Dec 2026 02:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EAE606A333;
+	Sun, 20 Dec 2026 02:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TK2RxEdp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6FC1F000DA;
-	Sun, 20 Dec 2026 02:19:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcLZ9uQv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6ED1F000DC;
+	Sun, 20 Dec 2026 02:19:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733155;
-	bh=NeeNoRa3IVcsyjYRiSXReynuKmyBfdvzZuz/1UVQZxo=;
+	s=k20260515; t=1797733156;
+	bh=VQ9TrE1eYIl6JIkMEZX6Y/EGTV2QVTCUgUor3qDR4HE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TK2RxEdp8EtxuhUue77FpZApr1WPKFZb89N+kt0vZe6QuiFj38exe4KWEOkzjMutB
-	 AfcEaDggV+wOSC9YllKXhQzek0vQ+D0weoVngqGS/uxQhgE644u2q5r+MkX33fvwwC
-	 aCLvX8cpSpr0KlwjCAxbU22TKJ4AUA6c286K0GjwIATtvT4X2F5Z8Vxoi4+2DjYUlQ
-	 XHZfpGjCCnFKIXNXhlCMAV48f5ak9U6Dn3tX/34/bsx7PXOFjhWLbS0Puxb4ko1XgV
-	 KmFCaxaoWuRtsPY5g7E/OwRUU3amn8Yad7LrHyCPcfpIXPMzMdTXk1xUgodKJ9vrsr
-	 B8H72ygCEHPhg==
+	b=TcLZ9uQvqLivciok5ZEhf4zEnlMjJjzuluGnFUjRYK64Kiczk6WTz6U5R+9TGWOoo
+	 wUAGqR8YNsKQRKvr/zTuJmWcpCAQ6xbo+jW1knFy8YQWYrVZxfM9nToJEZ/TtD7k3W
+	 CSu/F6KQfe8UWJY1yPIK/6mJgZWNnmU5isYp17TqNsH9MMOob+TeggOyvPCnN2HzUv
+	 1F2RPFCkYcDq5QdLAXr5gvRS4aTXvcdTgNGttAxik4nRbPif76+htiruXR1AtRcJER
+	 8crum4O5BdrVYVvSW+kBFmZS5Cb8jg+lyHkYzrj55TnBO+Gq+YZdhGuTObHpJOdgSe
+	 b0cfnzm/6L5qA==
 From: Sasha Levin <sashal@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
 	patches@lists.linux.dev,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
 	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 422/747] arm64: pi: Add an ISB after mapping the FDT in the initial ID map
-Date: Sat, 19 Dec 2026 21:18:42 -0500
-Message-ID: <2026-12-19-1-daily-reply-0029@kernel.org>
+Subject: Re: [PATCH 6.12 687/747] nvmem: core: validate DT cell bits before allocating the name
+Date: Sat, 19 Dec 2026 21:18:43 -0500
+Message-ID: <2026-12-19-1-daily-reply-0030@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2c9acd14-dce8-4405-bc35-38e4dd2f809a@oracle.com>
-References: <2c9acd14-dce8-4405-bc35-38e4dd2f809a@oracle.com>
+In-Reply-To: <f7b85d8f-ee5c-4cd5-84c2-f0e784a14866@oracle.com>
+References: <f7b85d8f-ee5c-4cd5-84c2-f0e784a14866@oracle.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -65,17 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 19:50, Harshit Mogalapalli wrote:
-> early_map_kernel() calls fdt_path_offset() before that optional LPA2
-> remapping, so the added barrier cannot protect the FDT reads, even when
-> LPA2 is selected.
+On 12/17/26 20:01, Harshit Mogalapalli wrote:
+> The new return skips both loop advancement and an explicit
+> of_node_put(child), losing the iterator reference with CONFIG_OF_DYNAMIC
+> enabled. Upstream's scoped iterator releases it automatically.
 >
-> Lets drop this.
+> Lets skip this ?
 
-Right. The 6.12 copy already went out in 6.12.123, so I queued a
-6.12-only follow-up that moves the isb() to the end of map_fdt(), after
-the dsb(ishst), where upstream has it, and removes the one in
-remap_idmap_for_lpa2(). 7.3 and 6.18 have it in the right place.
+Right, and 6.18 has the same leak. Both copies already went out, in
+6.12.123 and 6.18.69, so I queued a stable-only follow-up for 6.18 and
+6.12 that calls of_node_put(child) before that -ENOMEM return. 7.3 uses
+the scoped iterator and is fine.
 
 -- 
 Thanks,
