@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733135;
-	b=vovPwrkqfTPwpVnjNdo/5GyCaU/r7sq+Lq0VYYClgQ82A/MEHbCVwc/6vxQmKFBRvtie
-	 W4CbO3MzqFEx2JhnA90qQCfGzwiCUrABEcJWJ9PbnFqZLOStOrWYq7gcpXx2KRynB856k
-	 696r6f+oM8uMshG8Qp+FfPrEAUhpCGvNREgfTr3L90jfBba6W56lA6F0asifNLWCX77lc
-	 Yhec/S2VXl+jp59PZIFQUG7e0+BcTAHbtBk4anP7e2GPMZfM1lCuS60HFNKcSCabB/AIJ
-	 0EtBLxejpJ+c/dW6tJ3O8G12KUVt3L1yYKxpFKlJHwFCSYtA7DCEYPw8l+SYSgIu+Rw==
+	t=1797733139;
+	b=VQNItdB5tJBiqRk6xT3VVNTZAFuKWHbXmxtZRLbS5HvsabAROyegNEwk2tyqATLGDmR7
+	 alsoVwoTGgwBstchF1g30hRHQOYjjx8HGALW76WEyPsNvVZTRxxlF37jX68rQNm+uDcU3
+	 mQblGM9X/t9edYdm1zbhvQvSyhtNjDiKe85HgHN7JYV1D2J1QvOSVQoKh1YNkU8gZF6F1
+	 8j3MW+s9i7Nx9TyXR9Ilh6IBAA3WNCejr5gygQawQI4ns4nkRcP8/YAcJ33Df3OWtIJjQ
+	 UvJmDE6ZrVNSsy8sGX0gP8o6sHaqGqzyuxnrZyrSt+tECXSPOShX0/ZWH4+dTsKVciQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qAGpR6O+Eo/fGukYEmqvu6VLaVANC6tWXGAx7KbXs2o=;
-	b=sFrEpCoE7KwkjpfGNTeTISo4bpYe5JGosRMQSuJwZrPE8FRkJV2aSC0wYyud1C8qOZe1
-	 iPjx5N/WWSAvKGSWy5F0Z3Nxt5J+tpb5AGi28MvEflzroBy5bjA6dUkw72JrOetpyUqUr
-	 0ckRHg4BkOCeUH+Kw+yyPg+RZspfKGEAT1eZWXf/cXhWHzHChrqvGyxM0KPCoQI0iza5Q
-	 59pxbh6qPRZHX+r6FzylmX8mtfWR+Jfx29czmo9Lqrvad0kp8dlnhOoG2SLs51XXwsLHX
-	 XMa8Iwuu60ByvgxcByD8+O785u8UBKUFUx/eQaaajD3ygOAuQ05n5GNE3bjT52nfA/g==
+	bh=tTLB+Qq3wGlqMo/Wzq5oiq3v+4BkCvlR8aoiyd6YFmU=;
+	b=f0+pPutoYT//ESMok0Y+pAFFy6IJepq11MDMKoRRx2e3DO7TGuPtamM8dSVCnXHyw0Y7
+	 Pqv/qDP5ScX4RJ2KZrVOeyBlVLPu5514TapnVVAWQbxU0EV1tqMmqcnmrMyBFG5+hC7nH
+	 QBfxTyAtq3LEdQEkNLTIRQmJcObPu1WoMEDTBCl9pfjpm45JyMJT/rDBJBtnVmVtJdalg
+	 RE9TFK3h3UbWvKImtc1pSpVHKpZDsfpQYJRSlMfLRvszjZPnGbEU37SKU9t6khumlG2tX
+	 L48y1k7rHV/VohbFzXhHnLmYmzZbIUni4ERtN1JRWou1BQ22kQcoT4I5mH/M+4oX84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLHpOssB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS+rrfGW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C04F606A32F;
-	Sun, 20 Dec 2026 02:18:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B619D606A32F;
+	Sun, 20 Dec 2026 02:18:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLHpOssB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575DC1F000DA;
-	Sun, 20 Dec 2026 02:18:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TS+rrfGW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A061F000DB;
+	Sun, 20 Dec 2026 02:18:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733135;
-	bh=qAGpR6O+Eo/fGukYEmqvu6VLaVANC6tWXGAx7KbXs2o=;
+	s=k20260515; t=1797733139;
+	bh=tTLB+Qq3wGlqMo/Wzq5oiq3v+4BkCvlR8aoiyd6YFmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OLHpOssBCfxJJaQT9H0tzaTgd57IP/JSjAQzSmiMoBwjPTS9y9dFAU4XTER42cC5o
-	 0YWjjlw0TES1Wsq3f9iSuoY3xe/Tw0fKlD98eca2iqlQBEDsN6DmbjXlF+tJTzn7hT
-	 KQjm2Y4RXX4164HYCQYIqofWmTF0xM+dte8rrxjYGjFHmiozJ9N9AWw9cSgrVt8aoV
-	 3l6iJZ8+P+2iK0L2aDCoK1ifixN1bZ8dJ091S1kwaiqbZ6AnaFWGhNQAra7cWg7qM4
-	 mSEywyCRcKmeG7I1pLLAj7upfM8A/4IUrYGA0GQ0Qefy6cLFPbpSqQ/K9p910mh9zY
-	 UDJPzSb2hWQNQ==
+	b=TS+rrfGWjmKaWbq1AA7EM8x3mbmWCD2JUvoxUqwyHhIybjAxzlfTKEgRjg1XxLMGi
+	 /efYOxt2Es9vbA6UOE/X3RdGPt7T5RK1GcQj64X0Eybi01EE/oeAaX6rhBI1+S6QJS
+	 frA18UDQ3bqgVo2t791Nx1gJ4iH/1SC2+fO7HB1pv3ffI8cc1K+GryrCCSEtpdsYQh
+	 XtwqVyvm9KLNvUc9fVIKO11qwjfCc38JbyEentqu1DStHudI55n+MMpEm2HYPVADO6
+	 d9fvaJcUCqAkUU6N30/iB39aYriyDVcaVbFBKheoZDSILzfJLycvLoJB7DPAH08Tas
+	 Tetkyq4AMAZDw==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
-	Jeremy Dean Clifton <deaner92@yahoo.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 289/747] Bluetooth: hci_sync: Disable connection works before draining
-Date: Sat, 19 Dec 2026 21:18:21 -0500
-Message-ID: <2026-12-19-1-daily-reply-0008@kernel.org>
+	Ian Rogers <irogers@google.com>,
+	James Clark <james.clark@linaro.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Gabriel Marin <gmx@google.com>
+Subject: Re: [PATCH 6.18 223/986] perf test: Add inject ASLR test
+Date: Sat, 19 Dec 2026 21:18:26 -0500
+Message-ID: <2026-12-19-1-daily-reply-0013@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <9c7d6f65-d7e2-4a89-8c43-c02af23d1115@oracle.com>
-References: <9c7d6f65-d7e2-4a89-8c43-c02af23d1115@oracle.com>
+In-Reply-To: <CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com>
+References: <CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -65,13 +70,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 19:36, Harshit Mogalapalli wrote:
-> Upstream's preceding 56abe5c17b4d ("Bluetooth: hci_conn: Refuse new
-> connections once HCI_UP is cleared") supplies the missing guard;
->
-> Nothing to drop, maybe we should apply this commit ?
+On Thu, Dec 17, 2026 at 10:41:09PM +0000, Gabriel Marin wrote:
+> Could you please drop 190c45463844 ("perf test: Add inject ASLR
+> test"), 5786fa53dc7a ("perf test: Skip failing 'perf test aslr' test
+> case"), and the tools/perf/tests/shell/inject_aslr.sh hunk of
+> a9aa5c5e40d9 ("perf test: Remove redundant shellcheck source paths")
+> from queue-6.18?
 
-Queued for 7.3, 6.18 and 6.12, thanks.
+All three went out in 6.18.69 before they could be dropped, so I queued
+reverts of the two perf test commits for 6.18 instead. The revert of
+the inject ASLR test deletes inject_aslr.sh, which takes the shellcheck
+cleanup's change to that file with it; the rest of that cleanup stays.
 
 -- 
 Thanks,
