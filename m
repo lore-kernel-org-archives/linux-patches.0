@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873686;
-	b=Z1erqOObAPDTCUo9ULu9n/DGOXsTnxCu3D4x80TtBvswgo+dNdYCZPoxkLmQPBL7zrW2
-	 jkOq/BkZh1vHDU14axFOCkJGbdKsJkf6MoHOl+8XqTRgNjb1j023Rhj+DmnIkN8bHRzQs
-	 h/vRjt6G5qjjMYcGy5CMIsTok235YSnp7LRRJIHxyreZNzUNvMI3XpBfvNaWhoLvC41bU
-	 KH34/Z5jzd/WcPTL4ZQa8X8mUVLYI6DFeuvqcaL9FJYlLBL6zLwdmiJM/bHC5ZuKp/50z
-	 LJiXEOtzEPPY83yvxJrDI/oIn2cdO8bwnSad/wMXIA02tIlem4R57nv6s8sRRzyokzQ==
+	t=1797873687;
+	b=aHr0cAOv1JVJh7rR1hx/oi8/CIkpQYQ7/rkz7KtujBDXarEQuw/XJaY19gdfosOPFIt1
+	 b8YZiqzowiN5ysuyqKZrNNmz2jog4v77pVaty+hC8xvzm0FrpSGnCvFWrkV++Tm3JSMDJ
+	 YE69Ozogspb4htXmseNGeb8t6EjwWnlozVaBJUQcTMRB1xfieBrPxRpEGZnF323mxPl/A
+	 O8xwGfccbp4JNXnau4J9iDHsnelETs5xn4ydMxbB4gGRTPwLhskMdJXu5uiUnxpykMSBe
+	 6i9X0rizzRK/XkEoWKMlYptlXIqFFlLKTjxRrWXS5BkFBMEpkbwNDhHsZx2nwHgfmpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UeCROs7lUD0c2ZYKlYb6GC+Br31bToPxgN2A3JgO5cw=;
-	b=nKA12elzI/D2/z4DsTfyYKfvFOtg+VPOCqzzw1p/RHg7tqkgZHWfYNeryMGtmh6Iv/8l
-	 cDF7KTEV3Wb0VXYjfR6xFbuuSPqPfimwwYtqKlYYndfdw+bjNgU8Eos834QEUBoWkMmKD
-	 X7pMSguEhQvG5RF4Ow00X1VXk7RX2SlvnlwWOnCDCG6AT1W5RpJJFXER3YaavGspjxzWT
-	 VYgh7Y2uf5uwtTl/xSWKQStyYwOTQeXS0eoPJ9PO6bgWIqgVAn6prS24ioUf2MdbNF9Jo
-	 O9B2Y0SfsdqQhJEmp8KV7dAM60j5rcW1/s5ehsGJjwjDwwH9KAJ9bGzLPk7A6fIKdNw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Wgc1TbO011aXZlAoxrlhk9/9JhngmKuvNrsUWo/ky00=;
+	b=U+SfpddIzzkzMWWFAO8saT7hzmX8IhtXLApYtTmSwFhr3e7tC7TyX7HUmDN5pE4WfIqW
+	 44dmlYXwsfvUK8WJ8e0rIBs5OQajeVa3iG7PaVtzFM/5VGWLI+YBAJXQYBp4gRSL3sP25
+	 Yb2UuFkt1vf+7+CSl9DQnhxlBQPos+AEDBO7qc+33b9Qo8N4sgg/ftUv/RR4QMLfDWtU4
+	 sq0fbSmc9UnUpWHZWbbkeGh+3BpTwjs5u8jAMVcfY7anTje2t/UxawIbAmPH9W9fLmYd4
+	 3yFBSfps6FtccDdBjdeK4oWf9Tk3XFZ1GADkImD/tb22KKN7K7UTANBlefeikdgROBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fhsoZY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acOqva9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B2A606F14E;
-	Mon, 21 Dec 2026 17:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2DC2606F165;
+	Mon, 21 Dec 2026 17:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0fhsoZY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C321F00AE8;
-	Mon, 21 Dec 2026 17:21:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=acOqva9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4F51F000D9;
+	Mon, 21 Dec 2026 17:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873686;
-	bh=UeCROs7lUD0c2ZYKlYb6GC+Br31bToPxgN2A3JgO5cw=;
+	s=k20260515; t=1797873687;
+	bh=Wgc1TbO011aXZlAoxrlhk9/9JhngmKuvNrsUWo/ky00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g0fhsoZY2P0Ch7zOXrcB6II3OXIZBnjCvmfivmoGZxpEvYi9GTblS3HRjfUNaoGC8
-	 aRJAtHOaT1MsAbeueuKFjc5PpH7nIvJ9ezBcXxoy3MmIDpl0OzXjeUDhwQr4BZNEto
-	 do5o7S/BwG3hajvjPdzYpGxDrb1leZPk5tQqx1Q5jmV/WSZofg/ZzBWA5Wn12Bwi9X
-	 BvygIUKETUXYSkrqM5axnunTvy8lQIz7yA8ClLJpQCFsqwxDA7G9SYAF9fGhKkYgGx
-	 84EbjYje6OXXDpejs8ubhVo876J+9a5H5Qjxry8UFg2YyfWRCV4ZfvTZTla6/mPljO
-	 XvpmX9n43CNOg==
+	b=acOqva9J9cqEF1bMkroqLWFEUDyuvr5d/52iR3wbcrvcuqco/ybhBuLAA67hBFmsG
+	 MttitZUVlzyqKyAa+6DH/grO5kDY9g9BGBcL3gnnMj9BAaF0l0Z1ZAKn5zQfcwwmSs
+	 o5ekV7n9rYyRQEuyNaZqp/+aiAW6VT3PU9Akdv507U6EnToA/uoCMRz3nvCRxREaYF
+	 i9crHapzpVzqc0GbNKnq2h4017pSc2N+Y/PWsQP/seoM3H7W6IMoew4A0ryvPz/RGL
+	 XabzQzMYynnih9rSb1i1NCMA2ICH1dcT3L3aXJahFNT+EgEYMezieLmpTNIw4zVG9m
+	 JDSL5zRIgjQpA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Baolin Liu <liubaolin@kylinos.cn>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: Daasaradhi Mannava <daasaradhimannava@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fs/ntfs3: return -ERANGE for short xattr buffers
-Date: Mon, 21 Dec 2026 11:53:00 -0500
-Message-ID: <20261221171316.1184659-265-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86: msi-ec: Add MSI GL65 Leopard 9SCXK EC firmware
+Date: Mon, 21 Dec 2026 11:53:01 -0500
+Message-ID: <20261221171316.1184659-266-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,237 +65,248 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Baolin Liu <liubaolin@kylinos.cn>
+From: Daasaradhi Mannava <daasaradhimannava@gmail.com>
 
-[ Upstream commit f3b8ee6c05bed24a06192ea8e4cafcc06946c1bd ]
+[ Upstream commit 81eb2b361ebf86463a0829d569b046219db5985f ]
 
-ntfs3 currently returns -ENODATA when the xattr exists
-but the user buffer is too small.
-Return -ERANGE instead.
+Add the firmware string '16U8EMS2.100' to the ALLOWED_FW_1 array.
+This enables Embedded Controller support, including battery charge
+thresholds, for the MSI GL65 Leopard 9SCXK (MS-16U8) laptop.
 
-Signed-off-by: Baolin Liu <liubaolin@kylinos.cn>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+The EC memory layout of this firmware matches the existing config:
+the CPU and GPU temperatures at 0x68 and 0x80 agree with coretemp and
+the NVIDIA driver, the fan mode at 0xf4 reads 0x0d (auto), and the
+charge control register is at 0xef.
+
+Tested on MSI GL65 Leopard 9SCXK with EC firmware 16U8EMS2.100 and
+BIOS E16U8IMS.504: with AC connected and the battery at 18%, writing 10
+to charge_control_end_threshold stops charging ("Not charging", 0 A),
+and writing 100 resumes it.
+
+Assisted-by: LLM
+Signed-off-by: Daasaradhi Mannava <daasaradhimannava@gmail.com>
+Link: https://patch.msgid.link/20260916174830.11620-1-daasaradhimannava@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for 7.3.y. Commit f3b8ee6c05bed changes three
-return values and applies cleanly to this tree. It fixes a wrong error
-code that userspace can see, it carries almost no risk, and the same
-author's matching fix for the `fs/ntfs` driver (with a Fixes: tag) is
-already in 7.3.
+This is a one-line firmware ID added to the allow-list of a driver that
+7.3.6 already has. It applies cleanly, and two earlier msi-ec firmware-
+ID additions have gone to 6.12.y and 6.18.y, so I recommend YES.
 
 ## Phase 1: Commit message
-- **1.1 Subject:** `fs/ntfs3:`, verb "return". It asks for the
-  documented getxattr error code (`-ERANGE`) instead of `-ENODATA`.
-- **1.2 Tags:** Only the author's SoB (Baolin Liu, kylinos) and the
-  maintainer's SoB (Konstantin Komarov). No Reported-by, Tested-by,
-  Reviewed-by, Link, Fixes or Cc: stable.
-- **1.3 Body:** When the xattr exists but the user's buffer is too
-  small, ntfs3 returns `-ENODATA`, which tells the caller the xattr does
-  not exist. The fix returns `-ERANGE`, which is what getxattr(2)
-  documents.
-- **1.4 Hidden fix?** This is openly a bug fix: an error code that
-  breaks the xattr API contract.
 
-## Phase 2: The diff
-- **2.1 Scope:** One file, `fs/ntfs3/xattr.c`, 3 lines changed, all in
-  `ntfs_getxattr()`.
-- **2.2 Hunks:** The same one-line change in three places:
-  - `system.dos_attrib`, when `size < 1`
-  - `system.ntfs_attrib` / `system.ntfs_attrib_be`, when `size < 4`
-  - `system.ntfs_security`, when `size < sd_size`
+**1.1 Subject.** Subsystem `platform/x86: msi-ec`, verb "Add". It adds
+the EC firmware string for the MSI GL65 Leopard 9SCXK to the supported
+list.
+Record: [platform/x86 msi-ec] [add] [hardware enablement by adding a
+firmware ID to an allow-list]
 
-  In each case `-ENODATA` becomes `-ERANGE`.
-- **2.3 Bug type:** Logic and API correctness (wrong error code). In the
-  same file, `ntfs_get_ea()` already returns `-ERANGE` when a normal EA
-  is too big for the buffer. Only these three built-in names got it
-  wrong.
-- **2.4 Quality:** Obviously correct. It only changes the error code on
-  an error path, with no change to locking, memory or control flow.
+**1.2 Tags.**
+- Assisted-by: LLM
+- SoB: Daasaradhi Mannava (author)
+- Link:
+  patch.msgid.link/20260916174830.11620-1-daasaradhimannava@gmail.com
+- Reviewed-by and SoB: Ilpo Järvinen, the pdx86 maintainer
+
+There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
+Record: reviewed and applied by the subsystem maintainer.
+
+**1.3 Body.** The driver accepts an EC only if its firmware string is in
+one of its `ALLOWED_FW_*` lists. Firmware `16U8EMS2.100` is not in any
+list, so on this laptop msi-ec does not load and battery charge
+thresholds are unavailable. The author checked by hand that the EC
+layout matches CONF1:
+- CPU and GPU temperatures at 0x68 and 0x80 agree with coretemp and the
+  NVIDIA driver.
+- The fan mode register at 0xf4 reads 0x0d (auto).
+- The charge control register is at 0xef.
+
+They also tested the charge threshold on the real hardware: writing 10
+stops charging and writing 100 resumes it.
+Record: [the driver is unusable on this laptop] [no charge-threshold
+control] [no version info given]
+
+**1.4 Hidden bug fix?** No. This is hardware enablement of the device-
+ID/quirk type, not a disguised fix.
+
+## Phase 2: Diff
+
+**2.1** One file, +1/-0, in the `ALLOWED_FW_1[]` `__initconst` array.
+Single-line surgical change.
+
+**2.2** Before: `load_configuration()` falls through to
+`pr_warn("Firmware version is not supported")` and returns
+`-EOPNOTSUPP`, so the module fails to init. After: `match_string()`
+finds the string, CONF1 is copied into `conf`, and the driver binds.
+
+**2.3** Category (h), a hardware ID / allow-list entry. Its only effect
+is to make the driver match this one EC firmware string.
+
+**2.4** It is obviously correct as a string-table edit, and it only
+affects machines that report exactly this firmware string. The real risk
+is a wrong register map that pokes the wrong EC registers. That is
+mitigated by the author's hardware test of the temperatures, fan mode
+and charge control registers, plus the maintainer's review.
 
 ## Phase 3: Git history
-- **3.1 Blame:** All three lines come from be71b5cba2e648 (Konstantin
-  Komarov, 2021-08), the commit that added ntfs3 in v5.15. They have
-  been unchanged since and are present in this tree.
-- **3.2 Fixes target:** No Fixes: tag. In effect it fixes
-  be71b5cba2e648, which is in this tree.
-- **3.3 File history:** In mainline this is f3b8ee6c05bed
-  (`v7.4-rc1~36^2~30`, ntfs3_for_7.4 pull). It is a single standalone
-  patch, not part of a series.
-- **3.4 Author:** Baolin Liu sent the matching fix for the separate
-  `fs/ntfs` driver: ada728801999e "ntfs: return -ERANGE for undersized
-  xattr buffer". That one has `Fixes: fc053f05ca28`, was Reviewed-by
-  Hyunchul Lee, and is already in this tree (`v7.3-rc2~32^2~20`). Its
-  commit message spells out the problem: `-ENODATA` "tells userspace the
-  attribute does not exist".
-- **3.5 Dependencies:** None. `git apply --check` passes on v7.3.6; the
-  only difference is a 3-line offset.
+
+**3.1** `git blame` shows the `ALLOWED_FW_1` array unchanged since
+392cacf2aa10d ("platform/x86: Add new msi-ec driver", 2023, v6.4 era).
+
+**3.2** There is no Fixes: tag, which is expected for an ID addition.
+
+**3.3** File history shows a steady run of standalone firmware-ID
+additions:
+- 0b30e6e583b29 Katana GF76 11UEK
+- 27ef0cdcdc208 Raider A18 HX A9WJG
+- ab7be7ed91308 Pulse GL66 12th Gen
+- Upstream also has the later c61adb22fef8a (Katana 15 B13VFK) and
+  68f1b80d34d3a (Creator Z16 A11UE).
+
+The candidate is standalone (v1, single patch).
+
+**3.4** The same author's sibling patch a102207eaf4a ("Report valid
+charge thresholds when unset") was submitted 18 seconds earlier and was
+tested on this same GL65 with firmware 16U8EMS2.100. It is already in
+7.3.6 as df9025ae12811.
+
+**3.5** No dependencies. The candidate only needs the array.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig`: there is one version, v1 [PATCH], at https://patch.m
-  sgid.link/20260709071849.2558133-1-liubaolin12138@163.com. The author
-  followed up with a reproducer: a loop-mounted mkntfs image and a small
-  C program that reads `system.ntfs_attrib` with a short buffer and gets
-  `ENODATA`. Komarov replied on 2026-09-28 that the patch was applied.
-  There were no objections and no stable discussion.
-- **4.2** `b4 dig -w`: sent to the maintainer, ntfs3@lists.linux.dev and
-  LKML.
-- **4.3** No external bug report. The author's own reproducer is the
-  only report.
-- **4.4** Not part of a series. The related patch is the `fs/ntfs` fix
-  in 3.4.
-- **4.5** Stable-list search: not done, so no stable-specific discussion
-  was checked.
 
-## Phase 5: Code reach
-- **5.1** Changed function: `ntfs_getxattr()`, the `.get` hook of the
-  ntfs3 xattr handler.
-- **5.2 Callers:** Reached from getxattr(2), lgetxattr(2) and
-  fgetxattr(2) through `do_getxattr()` → `vfs_getxattr()`. In
-  `fs/xattr.c:797`, `size == 0` gives a NULL kernel buffer (the size-
-  probe path), and any `size > 0` gives a non-NULL buffer. So the buggy
-  branch runs whenever userspace passes `0 < size < needed`:
-  - It is effectively unreachable from a syscall for `dos_attrib`, which
-    needs only 1 byte.
-  - It is reachable for `ntfs_attrib` with 1–3 bytes.
-  - It is easily reachable for `ntfs_security`, whose size varies. A
-    caller with a fixed-size buffer that is too small sees "does not
-    exist" instead of "buffer too small", so it may skip the security
-    descriptor rather than retry with a larger buffer.
-- **5.3/5.4:** Any unprivileged user who can read a file on an ntfs3
-  mount can trigger it. The result is a wrong error code, not a crash.
-- **5.5:** `ntfs_listxattr()` lists only on-disk EAs, not these
-  `system.*` names. So tools that copy whatever listxattr returns
-  (overlayfs copy-up, glib) never hit this path; only callers that ask
-  for these names directly do.
+- **4.1** `b4 dig -c 81eb2b361ebf8 -a`: a single v1, `[PATCH]
+  platform/x86: msi-ec: Add MSI GL65 Leopard 9SCXK EC firmware`
+  (2026-09-16). The applied version is the only version.
+- **4.2** Ilpo Järvinen (maintainer) gave Reviewed-by and sent the
+  "applied" thank-you on 2026-10-05.
+- **4.3** No bug report beyond the author's own hardware.
+- **4.4** No series. The related a102207eaf4a is a separate standalone
+  patch.
+- **4.5** The saved thread has no NAKs, objections or stable discussion.
+  `~/stable-queue/releases` shows the earlier msi-ec ID additions
+  shipped in stable: Pulse GL66 in 6.12.111 and 6.18.53, Katana GF76
+  11UEK in 6.12.117 and 6.18.61.
 
-## Phase 6: This tree
-- **6.1** This tree is v7.3.6. The buggy code is present at lines 791,
-  805 and 845 of `fs/ntfs3/xattr.c`.
-- **6.2** The patch applies cleanly (offset 3).
-- **6.3** No earlier version of this fix exists in this tree. The only
-  `-ERANGE` change to `fs/ntfs3` since v7.3 is f63c866dba9ca, which is a
-  different fix.
+## Phase 5: Code semantics
+
+- **5.1** No function is changed, only the data table read by
+  `load_configuration()`.
+- **5.2** `msi_ec_init()` (module init, `__init`) calls
+  `load_configuration()`, which matches the string. The driver only
+  loads on MSI machines through `msi_dmi_table`.
+- **5.3** `ec_get_firmware_version()` → `ec_read_seq()` →
+  `match_string()`.
+- **5.4** The change matters only at module load on an MSI laptop whose
+  EC reports `16U8EMS2.100`.
+- **5.5** `grep 16U8` finds no existing entry, so there is no duplicate
+  in another config.
+
+## Phase 6: Local tree
+
+- **6.1** `git describe` gives v7.3.6. `ALLOWED_FW_1`/CONF1 exist at
+  msi-ec.c:120-129, and upstream 81eb2b361ebf8 is NOT an ancestor of
+  HEAD.
+- **6.2** The blob is identical: `HEAD:drivers/platform/x86/msi-ec.c` =
+  1762551e072ad, the same as the patch's preimage index. `git apply
+  --check` succeeds.
+- **6.3** Nothing equivalent is present. The sibling threshold fix
+  df9025ae12811 is present, which completes this laptop's support once
+  the ID is added.
 
 ## Phase 7: Subsystem
-- ntfs3 is an important filesystem for reading and writing Windows
-  volumes. It gets a lot of fixes; 24 ntfs3 commits landed in 7.3.y
-  after v7.3.
+
+- **7.1** platform/x86 laptop EC driver. PERIPHERAL, limited to MSI
+  laptops.
+- **7.2** Active, with regular ID additions merged through pdx86.
 
 ## Phase 8: Impact and risk
-- **8.1** Affects ntfs3 users.
-- **8.2** Triggered by getxattr on `system.ntfs_attrib*` or
-  `system.ntfs_security` with a buffer that is too small. Unprivileged
-  users can trigger it, and it is deterministic.
-- **8.3** Severity is LOW–MEDIUM. Userspace is wrongly told an existing
-  attribute is missing, which can make backup or copy tools that use a
-  fixed buffer silently drop the NTFS security descriptor or attributes.
-  ntfs-3g also exposes these same xattr names.
-- **8.4** Benefit is low–moderate. Risk is very low: 3 lines, error code
-  only. I could not find a plausible user that depends on `-ENODATA`
-  here, since `-ERANGE` is the documented value.
+
+- **8.1** Only owners of this laptop model with this exact EC firmware
+  are affected.
+- **8.2** Without the patch, msi-ec never binds on this laptop: battery
+  charge thresholds, the webcam toggle, fan mode, LEDs and the other EC
+  features are unavailable.
+- **8.3** Missing hardware support. Severity is MEDIUM for those users
+  (battery longevity control), with no crash.
+- **8.4** Benefit: real hardware enablement, tested on the device. Risk:
+  very low, a one-line `__initconst` string that affects no other
+  machine. The ratio is favourable.
 
 ## Phase 9: Synthesis
-**For backporting:**
-- Fixes a real bug that userspace can see, with a reproducer.
-- Code has been there since v5.15 and is in this tree.
-- Trivial, obviously correct, and applies cleanly.
-- The matching `fs/ntfs` fix (with a Fixes: tag) is already in 7.3, so
-  7.3 currently handles this one way in `fs/ntfs` and the other way in
-  `fs/ntfs3`.
 
-**Against:**
-- No crash or corruption.
-- No independent user report.
-- No Fixes: tag or Cc: stable.
+**9.1 Evidence.**
+- For: device-ID-class addition to a driver already in this tree; one
+  line; clean apply; tested on hardware; reviewed by the maintainer;
+  established precedent of msi-ec firmware IDs in stable; the companion
+  threshold fix is already in 7.3.6.
+- Against: not a crash or corruption fix; small user population.
+- Unresolved: none material.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS
-2. Real bug: PASS (reproducer posted)
-3. Important: weak PASS (wrong API behaviour that can lose metadata in
-   copy tools; not a crash)
-4. Small: PASS (3 lines)
-5. No new feature: PASS
-6. Applies here: PASS
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS (one string; the author tested on
+   the hardware)
+2. Real issue for users: PASS (the driver does not work on this laptop)
+3. Important: PASS under the device-ID/quirk exception
+4. Small: PASS (+1 line)
+5. No new feature or API: PASS (no new interface; the driver's existing
+   sysfs only appears on one more machine)
+6. Applies: PASS (identical preimage blob)
 
-**Exception category:** None.
+**9.3** Exception category: adding a device/firmware ID to an existing
+driver.
 
-**Decision:** Very low risk, a real API correctness fix, and consistent
-with the `fs/ntfs` fix already in this tree.
+**9.4** YES.
 
 ## Verification
-- [Phase 1] Parsed tags from `git show f3b8ee6c05bed`: only the two
-  SoBs.
-- [Phase 2] Read `ntfs_getxattr()` in this tree (lines 770–860): three
-  `-ENODATA` sites, all in short-buffer branches. `ntfs_get_ea()`
-  returns `-ERANGE` for its own short-buffer case.
-- [Phase 3] `git blame`: lines 791/805/845 come from be71b5cba2e648
-  (2021, v5.15 merge window).
-- [Phase 3] `git describe --contains`: f3b8ee6c05bed → v7.4-rc1;
-  ada728801999e → v7.3-rc2 (in this tree).
-- [Phase 3] `git apply --check` on v7.3.6: all 3 hunks apply (offset 3).
-- [Phase 4] `b4 dig -a`: v1 only. Saved the thread with `b4 dig -m`:
-  patch, author's reproducer mail, maintainer's "applied" reply; no
-  NAKs.
-- [Phase 4] `b4 dig -w`: recipients were the maintainer,
-  ntfs3@lists.linux.dev and LKML.
-- [Phase 5] `fs/xattr.c` `do_getxattr()`: `size == 0` gives a NULL
-  buffer, `size > 0` a non-NULL one. The error code is passed to
-  userspace unchanged (it becomes E2BIG only when the requested size is
-  ≥ XATTR_SIZE_MAX).
-- [Phase 5] `ntfs_listxattr()` lists only on-disk EAs.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git log --grep=ERANGE
-  v7.3..HEAD -- fs/ntfs3/`: no existing copy of this fix.
-- UNVERIFIED: whether any widely used userspace tool reads
-  `system.ntfs_security` with a fixed buffer without probing the size
-  first. This is why I rate the severity LOW–MEDIUM rather than higher.
-- UNVERIFIED: lore stable-list search. The `lei` query matched far too
-  broadly, so I discarded its results.
+- [Phase 1] `git show 81eb2b361ebf8`: the message and tags match the
+  candidate. Reviewed-by and SoB are from Ilpo Järvinen.
+- [Phase 2] The diff adds one line `"16U8EMS2.100"` to `ALLOWED_FW_1[]`.
+  I read `load_configuration()` at msi-ec.c:1399-1430: without a match
+  it returns `-EOPNOTSUPP`.
+- [Phase 3] `git blame -L 115,127`: the array dates from 392cacf2aa10d
+  (2023). `git log` on the file lists the earlier ID additions.
+- [Phase 3] `git show df9025ae12811`: the sibling fix ([Upstream
+  a102207eaf4a]) is in v7.3.6 and was tested on the same GL65 and
+  firmware.
+- [Phase 4] `b4 dig -a`: only a v1 exists. `b4 dig -m`: the thread has
+  the maintainer's "applied" reply and no NAKs.
+- [Phase 4] `grep` of `~/stable-queue/releases`: msi-ec Pulse GL66 and
+  Katana GF76 ID additions shipped in 6.12.y and 6.18.y.
+- [Phase 5] `grep 16U8` in msi-ec.c finds no existing entry.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor 81eb2b361ebf8 HEAD`: not in the tree. The blob hash matches
+  the patch preimage (1762551e072ad). `git apply --check` succeeds.
+- UNVERIFIED: whether the CONF1 register map is right for every EC field
+  on this laptop beyond the ones the author checked (temperatures, fan
+  mode, charge control).
 
 **YES**
 
- fs/ntfs3/xattr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/platform/x86/msi-ec.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index 7b02da27f5db5..67a4e2c357495 100644
---- a/fs/ntfs3/xattr.c
-+++ b/fs/ntfs3/xattr.c
-@@ -788,7 +788,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
- 		if (!buffer) {
- 			err = sizeof(u8);
- 		} else if (size < sizeof(u8)) {
--			err = -ENODATA;
-+			err = -ERANGE;
- 		} else {
- 			err = sizeof(u8);
- 			*(u8 *)buffer = le32_to_cpu(ni->std_fa);
-@@ -802,7 +802,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
- 		if (!buffer) {
- 			err = sizeof(u32);
- 		} else if (size < sizeof(u32)) {
--			err = -ENODATA;
-+			err = -ERANGE;
- 		} else {
- 			err = sizeof(u32);
- 			*(u32 *)buffer = le32_to_cpu(ni->std_fa);
-@@ -842,7 +842,7 @@ static int ntfs_getxattr(const struct xattr_handler *handler, struct dentry *de,
- 		if (!buffer) {
- 			err = sd_size;
- 		} else if (size < sd_size) {
--			err = -ENODATA;
-+			err = -ERANGE;
- 		} else {
- 			err = sd_size;
- 			memcpy(buffer, sd, sd_size);
+diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
+index 1762551e072ad..268b24c781c9d 100644
+--- a/drivers/platform/x86/msi-ec.c
++++ b/drivers/platform/x86/msi-ec.c
+@@ -122,6 +122,7 @@ static const char * const ALLOWED_FW_1[] __initconst = {
+ 	"17F2EMS1.104",
+ 	"17F2EMS1.106",
+ 	"17F2EMS1.107",
++	"16U8EMS2.100", // MSI GL65 Leopard 9SCXK
+ 	NULL
+ };
+ 
 -- 
 2.53.0
 
