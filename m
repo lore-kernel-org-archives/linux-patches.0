@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868919;
-	b=zH+iHMOYPWFfxMoibmlTsKXVLIIS1mpo1ehOjUIUYXMqZ/cR10lTjHbqa5xUEEg5YrhX
-	 mSwqkPUKlFOPtx/y6lyFE6ZPCOz7FZsvLwinxAI4eTWRsoPHDrmCGKIAOORB/lk5Spd6Y
-	 Fl5tW1Zvbt78qGiO9RqR1ZmX7+iUZ3u7Fmlr3W5NAqTLP9dkxcEkZUWH49qgG0IXfkmmv
-	 twis45QLffyNZ3RLZkbwLcCkcOwI2XQb0+eZp0TH2E4oZMcq+5Gi0OQJ679uoxmGM/hwm
-	 4Vj2AUqlBUyIIv6ORTHlCzULWy3JwjO0GyYOkDqma/G/qAdmuNqV8h8PKhgFHZmQTvQ==
+	t=1797868921;
+	b=QUg0n1XBAhpAj5G2ipKddYA/ZR+ramWZbFgl5zNxYvfRrFZUWPPvnkMYjzTzj5EEVD/g
+	 Y62Iol2dJCyc6eTE/jjtJ2cfIZdK5ewHWSKXdKIp3K7BoEpDAFDDMaaR0xD23326mdjEN
+	 oYheHvNmwq3eBgCB79RedpGPIpfXGgFwAvxfjykZA7SdwM4zOmdTUf9sxF+F98vG6KtWJ
+	 eLoMQwaAONUA3OFl3emd31VLQv9FZIfA+F45xGjmmjtfF5ckMcMeByQYVqtibzeKaVpRj
+	 S1zuqvFxk0wcayIbACPJdsXtZh9QgOz728TtENNcKuDoieeyD7UVzXuYetCSoZHuM0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JpoZ/I2e+cHC9WX7Tin+1+Lg5g797slInyl99uN4EBs=;
-	b=UOanmMWhDXv40cXcpDKdk+LTlqgeHlYGwERYRkzxA9xbf2lcu3oIdd2dRefPEC+m7Sx0
-	 egPuk1zzk8Df+/H2m3Fh1Pu5DYxoZ6ApXIH9ljnrAZZeMuxmXALSubDQq0SCE7jH/v5in
-	 0iS68p0DLyr3vA3XwNhr+NtetlThnkBFUtXRax/IOsEhfMUn6KP6ditnU/OpICB1pAXON
-	 hKl33S3qn5TL+9q5jSIToa4rFbZPBTq8u/19RQRGPVVgCxGBDMYkxse2hg1FGoE2FKSQK
-	 9r7TDvi0sJEJl9q6lkZmGUsBWx5Owi5kmQZV1eD1u2AKfwZyA3HofYRQL1b1gGih4mg==
+	bh=ZiXJt43WErQZ0jEwjg5i9+0huNBDQ7Ielr+fykEMVc4=;
+	b=IUJhT63+SS5/4tSY6MocgQk7IOYy9EnP3rBF+zO6AvrJ6DY7DvfoC2ccglsMqteqHHPW
+	 P9cPOq10khoBDVS1jCqbyX0DJWiZDeJauzb3+bneqCJd4K0rjY/Hw4ZYAum0uQWrFOKQP
+	 dLdDI3nrwFWzC+ndVfv6Ha9AxoszpWRiSThMCXqNZm4vcB1NXPKfFG52qAhwWE4iFlZ1/
+	 AN5brL8VE+/IRbIDhratdNUhKsLyrGG+d+0uhTn4sMKn5XqCoHzB+18gIfTau3OJrFHX6
+	 SgDHSnGLv6pmbwqcrEYq71iXEWd1tqyN4Ri+P0EKINeO1Ad5Oep3TwVI/GQfR9N9JMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UqL4dvWq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGNu0E6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0129F606A333;
-	Mon, 21 Dec 2026 16:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A2606A333;
+	Mon, 21 Dec 2026 16:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UqL4dvWq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1871F000D9;
-	Mon, 21 Dec 2026 16:01:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MIGNu0E6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4171F000D9;
+	Mon, 21 Dec 2026 16:02:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868918;
-	bh=JpoZ/I2e+cHC9WX7Tin+1+Lg5g797slInyl99uN4EBs=;
+	s=korg; t=1797868921;
+	bh=ZiXJt43WErQZ0jEwjg5i9+0huNBDQ7Ielr+fykEMVc4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UqL4dvWqKmDFi7YDyoTCVeZANT+AkL3ihekabm/YBecxPikg0bdjXr/3jb9+hJ1TG
-	 ig1B25xbZO2lH2edhPv+z75UOG4+vC0e9QCeKFMBkmwoqWXzxs5EaShI62uilFsfgQ
-	 QGaZft6rcljb1P1CYQJkYa2GNr2v+Eus+IOqDFz0=
+	b=MIGNu0E6KZn6NMGNxFuA6AUUjeWn1c9z0R1kb4YHjcSuj1dCa7UKe6tNSnZCq3MhK
+	 cvGNhoUwBSl02sZWETAay5YPA9CxMNmPFbVmA+LGJAeDxnNgLfiLI1iQffuMrIUDiS
+	 gYEf3hcc20CTBm91ezA7f8BauujebstG7Z/yJnuo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ramon Meireles da Silva <ramon.meireles32@gmail.com>,
-	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Dave Airlie <airlied@redhat.com>
-Subject: [PATCH 7.3 172/359] drm/nouveau/mmu: sparsify bootstrapped BAR2 VMM
-Date: Mon, 21 Dec 2026 16:51:12 +0100
-Message-ID: <20261221155110.068300934@linuxfoundation.org>
+	Yinjie Yao <yinjie.yao@amd.com>,
+	Ruijing Dong <ruijing.dong@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 190/359] drm/amdgpu: clear ring backup pointer on init failure
+Date: Mon, 21 Dec 2026 16:51:30 +0100
+Message-ID: <20261221155110.488253131@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,80 +68,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Yinjie Yao <yinjie.yao@amd.com>
 
-commit 637a262b6596aa8e6fee44962fcbc3cacf8b66be upstream.
+commit ae2f68e630bd66053222e7b3400ceed79586b381 upstream.
 
-Commit 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer
-from the BAR2 io_mapping") removed the overlapping UC- ioremap() on
-BAR2 page 0 so the BAR2 io_mapping is now write-combining.
+amdgpu_ring_init() frees ring->ring_backup on error but leaves
+the pointer set. Clear it so a subsequent amdgpu_ring_fini()
+call during error cleanup cannot free the same allocation again.
 
-WC memory allows speculative CPU reads such as hardware prefetching
-across page boundaries, which can now happen during runtime suspend.
-Because nvkm_vmm_boot() leaves unmapped BAR2 PTEs invalid and unmapping
-restores them to invalid, reads into adjacent unmapped BAR2 pages trigger
-fatal BAR2 PRI MMU faults on GSP-RM.
-
-Match OpenRM's virtual BAR2 setup by initializing bootstrapped BAR2 PTEs
-as sparse on MMUs supporting NVKM_VMM_PAGE_SPARSE (GM200+) and restoring
-unmapped BAR2 PTEs to sparse instead of invalid.
-
-Fixes: 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer from the BAR2 io_mapping")
-Reported-by: Ramon Meireles da Silva <ramon.meireles32@gmail.com>
-Closes: https://lore.kernel.org/nouveau/CAN-h+BK7BQqChriPBuq4dwcYq3wiSLLRTTcyuvnLZZT4LjT=Sw@mail.gmail.com/
+Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
+Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
+Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1fe77ae4352dad3841cca7eba06b14d7e08d4147)
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Link: https://lore.kernel.org/r/20261215193227.60877-2-mohamedahmedegypt2001@gmail.com
-Signed-off-by: Dave Airlie <airlied@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c |   16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c
-@@ -704,6 +704,9 @@ nvkm_vmm_ptes_unmap(struct nvkm_vmm *vmm
- {
- 	const struct nvkm_vmm_desc_func *func = page->desc->func;
- 
-+	if (vmm->bootstrapped && (page->type & NVKM_VMM_PAGE_SPARSE))
-+		sparse = true;
-+
- 	mutex_lock(&vmm->mutex.map);
- 	nvkm_vmm_iter(vmm, page, addr, size, "unmap", false, pfn,
- 		      NULL, NULL, NULL,
-@@ -765,6 +768,9 @@ __nvkm_vmm_ptes_unmap_put(struct nvkm_vm
- {
- 	const struct nvkm_vmm_desc_func *func = page->desc->func;
- 
-+	if (vmm->bootstrapped && (page->type & NVKM_VMM_PAGE_SPARSE))
-+		sparse = true;
-+
- 	nvkm_vmm_iter(vmm, page, addr, size, "unmap + unref",
- 		      false, pfn, nvkm_vmm_unref_ptes, NULL, NULL,
- 		      sparse ? func->sparse : func->invalid ? func->invalid :
-@@ -1948,13 +1954,19 @@ nvkm_vmm_boot(struct nvkm_vmm *vmm)
- 	while (page[1].shift)
- 		page++;
- 
--	ret = nvkm_vmm_ptes_get(vmm, page, vmm->start, limit);
-+	if (page->type & NVKM_VMM_PAGE_SPARSE) {
-+		mutex_lock(&vmm->mutex.ref);
-+		ret = nvkm_vmm_ptes_sparse_get(vmm, page, vmm->start, limit);
-+		mutex_unlock(&vmm->mutex.ref);
-+	} else {
-+		ret = nvkm_vmm_ptes_get(vmm, page, vmm->start, limit);
-+	}
- 	if (ret)
- 		return ret;
- 
-+	vmm->bootstrapped = true;
- 	nvkm_vmm_iter(vmm, page, vmm->start, limit, "bootstrap", false, false,
- 		      nvkm_vmm_boot_ptes, NULL, NULL, NULL);
--	vmm->bootstrapped = true;
- 	return 0;
- }
- 
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+@@ -375,6 +375,7 @@ int amdgpu_ring_init(struct amdgpu_devic
+ 		if (r) {
+ 			dev_err(adev->dev, "(%d) ring create failed\n", r);
+ 			kvfree(ring->ring_backup);
++			ring->ring_backup = NULL;
+ 			return r;
+ 		}
+ 		amdgpu_ring_clear_ring(ring);
 
 
