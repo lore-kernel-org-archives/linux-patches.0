@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874143;
-	b=iMNSbeiYVaOqHa5OEZtWO5FqsWiNjVdNHX8v0X1ESIBORqWc/ZFORvRJMI2BV9w3ADex
-	 vWeP/HrPxo7l9TAOF6nH4qubmtmmEVDc5p3ReVEFV75NUN8505mn1tYR7Lz56kf1/7y8k
-	 RRHYqZsWanQ0awimEDjlon8RE1Kgk6MvKUG2K5ORcL/bxqzpD/GE4j7uPJbkAVDpS9/kR
-	 gsJBfjsJfxIDJWmHQKPUyClvG/heOQkWex08DyQ+4dUE3lECG1rmrGH2X6CHDB79fkD10
-	 V9b6X240LdN0XMWBE0IGTaYN47H3vhEBvaH6atCqD5tVv2fJuZAa1kAS+cze7cJmbYQ==
+	t=1797874144;
+	b=3BUF8/I67A7FUcQ31xy5wTMDOqN9ET5zfjoWLjME9UEpiXx669i3pPrlDJkwQvKcCqh6
+	 /7vDiv0QbUv4TFjEw7oTsejya8cKs7T+7VyHzrg5j2id6N4KRkJFwKMELDfT43t9vchvO
+	 w2lc4JzuvR3y7zKI6OsT6Kg9JjdrsmChJ5zV7HugRtzWc69M0kpt3+H4KSO5PFPL2YIFr
+	 SighsRTEezqntwD7/tVZ9oZo71brGeNSmh4bH1vK1uZoz9idhWzqiVm4II0GPHFEKROw7
+	 x4NhHnsmlsJJ3fMtDAgT830DcyfkhCShA/gaCcrD0rrkmnsWK9HmHEtnVaqFQnWAjZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874144;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
-	b=JcV2CyvwAkt8zppZXcyAvYxG0pEfBDEALCFFTFXOzRUbCqrutRWm1Y7IMCbETYgu2/sV
-	 fyNopfn2jVUxy8j+p6/5gC+SXUITEyyzSoOFyOS7XNtaiyHLdBy5pts+n8sfG8eFxiLZ9
-	 FXjv+Qp4f+3gId2sOEINpQBaNk+hTFOSg19MIFUOrQngTGYR2S+xT8Rv7eVn2MXJmVwhA
-	 ztkHC8qFINwF1KzN9YyrK0zL9nmyhGug2IT2gnt6WsV5epmJcIgfO521ojWK8EmjWCHwR
-	 cLtjnUGHSOtxg/lDTa61VE45CMCcs8OqTfysPWG4l9icsAfPh77lwgATzVWvFZECvkA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=5ar7r6Bw2bNL04WC/Oef8uU+e4iHIqmduxWqxjcA7HE=;
+	b=5ZjyNBTQSfenVDZO3hJ8qgGRXgKjUNKCrm2LHDP6ctIv5Y3XMX3yMBMWEjMEcYtP9s8z
+	 5NZ7npeXueTQpZ7QYOwY0d+BCHpKySnz9xpAzlRA/0cL5eOEFjy+sbWONaiOCYQJOXIpt
+	 /6r/BmzQa9jIpucThrh3WkCkBqS2nUSpBmi21V54dwJwmOnRnbPJ9uYddbHujTa4Yuzt/
+	 L3tvW8IXlxKEzn7y+Ew9MM+7WOubfUdSRyVXzLQpUxXFwxCsrHQI+hdocxH+yUiK0aAKh
+	 ro4VT9sBFOOqnWrAedyWqm5W202LiGlZJAyf+fUBLHf3JIIrgH9lmXQ2v8ThDFHF5EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5c90PDF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B86093160;
-	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E9360EB262;
+	Mon, 21 Dec 2026 17:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
-	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m5c90PDF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38001F000E7;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874143;
-	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
+	s=k20260515; t=1797874144;
+	bh=5ar7r6Bw2bNL04WC/Oef8uU+e4iHIqmduxWqxjcA7HE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
-	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
-	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
-	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
-	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
-	 eeJsD4rmJYSmw==
+	b=m5c90PDFtFuxSpGtBt91ri+q2aTceNDNRZjlNnBS7dwSbLWRjbgIq30cFgOxdSNwx
+	 XJZnI49rF37xmL6pZ3b56LQEyDHakjc5Eazozy9pMFnqx3KxYZ1J5trTzlphI6xsim
+	 2Y0C/7hHxxbzpbjshLKVsW0Yp6u2Ao4v/Q//+n1hRAy3ufREIfhxGeDI4Tl/XXGS7u
+	 W71Y7zSy+bYNiwQAaFKkyiV1f4mYL1eF5OV+siaArmoaLcTEs3xnvG+WmukMERbymw
+	 D4FyOmU7vmPvSBmqqRqzc/dWqIedZ2S5SSnfTtwbIX1BJGZkucrGVnTbFcVhbGcDCU
+	 M6t+mPFFERooQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ju Nan <junan76@163.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-Date: Mon, 21 Dec 2026 11:56:56 -0500
-Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI quirk for Acer Nitro AN16-41
+Date: Mon, 21 Dec 2026 11:56:57 -0500
+Message-ID: <20261221171316.1184659-502-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,413 +66,302 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ju Nan <junan76@163.com>
+From: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
 
-[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
+[ Upstream commit 05998d64426a8f245f267bafee434d8cb00a5cb6 ]
 
-stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
-through a regmap obtained from the generic syscon driver. The irq core
-calls .activate from __setup_irq() with the raw desc->lock held, so this
-happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
-does not ask for a raw spinlock, so the regmap is protected by a
-spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
-taken there. lockdep reports it as soon as a GPIO interrupt is
-requested:
+The built-in digital microphone on the Acer Nitro AN16-41 does not work
+with the stock driver on the tested system. Adding a DMI override enables
+the ACP6x microphone card and allows recording.
 
- [ BUG: Invalid wait context ]
- 7.1.13 #7 Not tainted
- -----------------------------
- kworker/u8:1/29 is trying to lock:
- (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
- other info that might help us debug this:
- context-{5:5}
- 5 locks held by kworker/u8:1/29:
-  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
-  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
-  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
-  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
-  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
+Add the board vendor and product name to yc_acp_quirk_table so the existing
+ACP6x driver can register the microphone card on this model.
 
-The driver was already aware of running in atomic context there: it uses
-the _in_atomic() hwspinlock primitives around the very same access. The
-syscon lock is the one lock in that section it does not control.
-
-Program the mux from .alloc instead, which runs in a sleepable context.
-That callback already owns this resource: it reserves the mux line in
-pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
-is a natural fit, and the value only depends on the bank.
-
-Nothing requires the mux to be reprogrammed at interrupt startup time:
-the domain has no .deactivate, .free() only releases the irqmux_map bit
-without touching the registers.
-
-Keep the access inside the existing irqmux_lock section rather than
-after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
-lock that the other hwspinlock modes take, so its caller is responsible
-for disabling preemption and for excluding other local contexts; every
-other hwspinlock user in this driver relies on bank->lock for that.
-irqmux_lock plays the same role here, and it also turns the mux
-reservation and the mux write into a single critical section. Nesting
-the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
-the wait-context checker expects.
-
-Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
-PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
-hardware semaphore can be held across a preemptible section and a
-coprocessor contending for it may poll for an unbounded time. That is
-not introduced here: bank->lock is a spinlock_t too, so every existing
-hwspinlock user in this driver behaves the same way on PREEMPT_RT.
-Removing that exposure requires the EXTI mux regmap to be raw-spinlock
-based, which the syscon core does not currently offer, and is left for a
-separate change.
-
-While moving the code, release the mux reservation when the hwspinlock
-cannot be taken, which the .activate callback had no way of doing.
-
-Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
-Signed-off-by: Ju Nan <junan76@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Viacheslav-Illia Detsyk <detsykvyacheslav@gmail.com>
+Link: https://patch.msgid.link/20261105151839.13524-1-detsykvyacheslav@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-(upstream f33a24cc012d3), evaluated for v7.3.6
+**Backport `05998d64426a8` to the checked-out Linux v7.3.6 tree.** The
+Acer Nitro AN16-41 lacks the DMI entry that selects its built-in
+microphone card. The author verified on hardware that the card was
+absent before the change and captured clear speech afterward. The seven-
+line upstream commit applies cleanly to this checkout, and the patched
+machine-driver object builds with `W=1`. [Original submission and
+hardware test](https://lore.kernel.org/all/20261105151839.13524-1-
+detsykvyacheslav@gmail.com/)
 
-**Recommendation: backport to this tree.** The patch fixes a raw-
-spinlock nesting violation on PREEMPT_RT that lockdep reports on
-stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
-here. Its one prerequisite is already in 7.3.6. I found one narrow
-suspend/resume edge case that the patch could break; it is not verified
-on hardware and is described under "Concerns".
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | The subsystem is `ASoC: amd: yc`. The verb is “Add.” The stated
+intent is to select the existing ACP6x microphone card on the Acer Nitro
+AN16-41. |
+| 1.2 | The complete trailers are `Signed-off-by: Viacheslav-Illia
+Detsyk <detsykvyacheslav@gmail.com>`, the submission link, and `Signed-
+off-by: Mark Brown <broonie@kernel.org>`. There are no other trailers.
+[Commit Link trailer](https://patch.msgid.link/20261105151839.13524-1-
+detsykvyacheslav@gmail.com) |
+| 1.3 | The author reports that the built-in digital microphone cannot
+record with the stock driver on the tested laptop. The missing board-
+vendor/product match prevents the existing driver from selecting the
+card through DMI. The commit body gives no affected-version range or
+firmware trace. |
+| 1.4 | The subject describes a table addition, but the body explicitly
+identifies the lost function and its restoration. This is a hardware bug
+fix. |
 
-- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
-  from .alloc instead of .activate", a move of code that is really a
-  locking fix.
-- **1.2 Tags:**
-  - Reported-by: Uwe Kleine-König (Pengutronix).
-  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
-    .. v5.17-rc1".
-  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
-    maintainer).
-  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
-    Siewior's Acked-by on v3 was not carried into the commit.
-- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
-  `desc->lock` held. It writes through a syscon regmap that is fast_io
-  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
-  taking it there is invalid. The message includes the lockdep "Invalid
-  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
-  reservation is now released when the hwspinlock times out.
-- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
-  context fix for a long-standing bug that was reported in 2022.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 | One file, one hunk, seven insertions, zero deletions. The only
+changed object is `yc_acp_quirk_table` in
+`sound/soc/amd/yc/acp6x-mach.c`. No function changes. |
+| 2.2 | Before the patch, the Nitro entries at the insertion point
+recognize ANV15-41 and AN17-41. Afterward, a board vendor containing
+`RB` and a product name containing `Nitro AN16-41` also select
+`&acp6x_card` during machine-driver probe. |
+| 2.3 | The mechanism is a missing hardware quirk. When probe reaches
+the DMI lookup without a card selected, a miss leads to `-ENODEV`. The
+new match supplies the card used by the existing registration call.
+[Local probe](file:///unused) |
+| 2.4 | Regression risk is low. Both DMI fields must match, and the
+entry uses the same card as the adjacent Nitro models. `DMI_MATCH` uses
+substring matching, so a firmware product name with a suffix can also
+match. [DMI matching implementation](/home/sasha/linux-
+cve/drivers/firmware/dmi_scan.c:847) |
 
-- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
-  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
-  to `stm32_gpio_domain_alloc()` and drops `.activate` from
-  `stm32_gpio_domain_ops`. Surgical, single file.
-- **2.2 Flow change:**
-  - **Before:** `.alloc` reserves the `irqmux_map` bit under
-    `irqmux_lock`. On every `request_irq`, `.activate` takes the
-    hwspinlock and calls `regmap_field_write()` inside the raw
-    `desc->lock` region.
-  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
-    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
-    hwspinlock timeout it clears the bit again.
-  - The `-EBUSY` check still runs before the write, so a second bank
-    asking for the same line cannot overwrite the mux.
-- **2.3 Bug category:** synchronization / lock-context (wait-context)
-  violation, plus a small reservation leak on the error path.
-- **2.4 Quality:** small and readable, and the lock nesting is valid
-  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
-  timing: the mux is now programmed once, when the mapping is allocated,
-  not on each `request_irq`.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the table and lookup to `fa991481b8b22`, first
+present in v5.16. The neighboring ANV15-41 and AN17-41 entries came from
+`7186b81807b4a` and `22728415a9cc8`. Those commits date the mechanism
+and neighboring entries. The first kernel release on which an AN16-41
+user experienced the failure is unverified. |
+| 3.2 | There is no `Fixes:` target to investigate. The evidence
+identifies an omitted model match. |
+| 3.3 | Recent local file history includes the AN17-41 internal-
+microphone quirk and other model-specific additions. An upstream
+cleanup, `cf09d02dc0c49`, removed duplicate entries elsewhere in the
+table. The AN16-41 change works independently of it. |
+| 3.4 | The author search found this candidate as Detsyk’s only commit
+under `sound/soc/amd` in the inspected upstream history. `MAINTAINERS`
+identifies Vijendar Mukunda as AMD ASoC maintainer, Venkata Prasad
+Potturu as reviewer, and Mark Brown as an ASoC maintainer. |
+| 3.5 | The patch references only the existing DMI fields, table, and
+card. File-history searches and the local application and compilation
+checks found no missing prerequisite. |
 
-- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
-  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
-  (2020). The code is present in this tree.
-- **3.2 Fixes: tag:** none, so there is nothing to follow.
-- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
-  ("Fix the unit of the hwspinlock timeout", which introduced the
-  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
-- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
-  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
-- **3.5 Dependencies:** the only one is 1/2, which is present. The file
-  blob at the upstream parent (`241684cd383b5`) is identical to the blob
-  at HEAD, and `git apply --check` succeeds.
+### Phase 4 — Mailing list and hardware evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one v1.
+The retrieved thread contains the submission and Mark Brown’s acceptance
+reply, with no objection, requested revision, or stable nomination.
+[Maintainer reply](https://lore.kernel.org/all/179422141209.3711751.4109
+815932235536585.b4-ty@b4/) |
+| 4.2 | `b4 dig -w` and the message headers confirm the patch went to
+Mukunda and Brown, with Potturu, Liam Girdwood, `linux-sound`, and
+`linux-kernel` copied. Brown’s reply confirms acceptance. The recipients
+supplied no separate review or test trailers. |
+| 4.3 | The author tested upstream machine-driver sources against Ubuntu
+`7.0.0-38-generic` headers with Ubuntu PCI/DMA drivers. Without the
+entry the card was absent. With it, the author recorded ten seconds
+through PipeWire and verified clear speech by listening. Suspend/resume
+and shutdown/startup also worked with the quirk in the installed Ubuntu
+driver. Those power-cycle tests did not cover the newly built module.
+[Hardware test details](https://lore.kernel.org/all/20261105151839.13524
+-1-detsykvyacheslav@gmail.com/) |
+| 4.4 | The submission is a standalone patch. Brown’s reply identifies
+it as `[1/1]`, and the author/subject search found no companion ASoC
+patch. |
+| 4.5 | The stable-list model search returned Realtek headset-microphone
+context and release mail. I found no stable-specific nomination or
+objection concerning this ACP6x internal-microphone change. [Stable-list
+search](https://lore.kernel.org/stable/?q=AN16-41) |
 
-- **4.1 Thread:** `b4 dig` found v4 at
-  `20261014160917.139241-4-junan76@163.com`.
-  - v1 used a raw-spinlock regmap approach and was dropped after review.
-  - v2 and v3 moved the write to `.alloc`.
-  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
-  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
-    write the mux. v4 answers it by writing only after the `irqmux_map`
-    check passes; I confirmed this in the diff.
-  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
-    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
-    already exists.
-  - Linus Walleij applied the series for 7.4 and said: "perfect is the
-    enemy of good… follow up with separate fixes."
-- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
-  and the RT maintainer were all involved.
-- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
-  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
-  its IRQ. That is a common boot path on that board.
-- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
-  is already in 7.3.6 (Phase 3).
-- **4.5 Stable discussion:** a lore search for the subject found only
-  the v1–v3 posting threads, nothing on the stable list.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 | No function is added or modified. `acp6x_probe()` is the sole
+consumer of the changed table. |
+| 5.2 | In PDM mode, `snd_acp6x_probe()` registers the `acp_yc_mach`
+platform device. The platform driver binds it and invokes
+`acp6x_probe()`. The lookup runs during device initialization. [PCI
+registration](/home/sasha/linux-cve/sound/soc/amd/yc/pci-acp6x.c:240) ·
+[Machine-driver binding](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:998) |
+| 5.3 | `acp6x_probe()` checks the firmware properties, calls
+`dmi_first_match()`, retrieves the selected card, and passes it to
+`devm_snd_soc_register_card()`. A successfully evaluated `_WOV` of zero
+returns `-ENODEV` before the lookup. The quirk preserves that firmware
+decision. [Probe implementation](/home/sasha/linux-
+cve/sound/soc/amd/yc/acp6x-mach.c:940) |
+| 5.4 | The card has one capture-only `DMIC capture` link connecting the
+PDM DMA driver to `dmic-codec`. An ordinary recording application
+encounters the result of probe through the available capture device. The
+author’s PipeWire test verified that path on hardware. [Capture
+link](/home/sasha/linux-cve/sound/soc/amd/yc/acp6x-mach.c:31) |
+| 5.5 | Both adjacent Nitro quirks use board vendor `RB`, a model-
+specific product string, and `&acp6x_card`. A before/after table check
+selected the new card for AN16-41, preserved both neighboring matches,
+and rejected the tested wrong-vendor and wrong-model controls. |
 
-- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
-  `stm32_gpio_domain_activate()` is removed.
-- **5.2 Old and new callers:**
-  - Old path: `request_threaded_irq` → `__setup_irq`. That function
-    takes `raw_spin_lock_irqsave(&desc->lock)` at
-    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
-    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
-  - New path: `irq_create_fwspec_mapping()`, reached from
-    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
-    already sleeps (domain mutex).
-- **5.3 Callees:**
-  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
-    `use_raw_spinlock`.
-  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
-    and cannot be turned off there. Every lockdep kernel on this
-    platform therefore hits the splat, and lockdep then disables itself.
-- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138e`.
+The local driver has the card and DMI fallback but lacks the AN16-41
+entry. The inspected source file matches its `HEAD` blob. |
+| 6.2 | The upstream commit’s normal diff passes `git apply --check
+--index` with a seven-line offset. The supplied 20-line-context
+rendering fails a strict check because it includes unrelated Lenovo
+entries absent locally. It passes with `-C3`. No code adjustment or
+Lenovo prerequisite is needed. |
+| 6.3 | The local AMD sound source and path-limited history searches
+found no equivalent match. The tree does have an AN16-41 Realtek quirk
+for a **headset** microphone. That entry does not register the ACP6x
+built-in microphone card. [Realtek quirk](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:7369) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | AMD Yellow Carp ASoC machine driver. Criticality is
+**PERIPHERAL** by affected population. For the matching laptop, the lost
+function is built-in microphone capture. |
+| 7.2 | The last 20 local commits under `sound/soc/amd/yc` show active
+maintenance, including microphone quirks, a DMA close-path fix, and a
+resume fix. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is hardware- and configuration-specific.
+`CONFIG_SND_SOC_AMD_YC_MACH` depends on AMD ACP6x support and ACPI.
+[Kconfig](/home/sasha/linux-cve/sound/soc/amd/Kconfig:105) |
+| 8.2 | The failure occurs when the machine driver probes the affected
+laptop and reaches the DMI fallback without a selected card. It requires
+no recording-time race. A user with audio access encounters the missing
+capture device when trying to record. |
+| 8.3 | **MEDIUM** overall severity, with complete loss of the built-in
+microphone on the reported system. The hardware evidence establishes
+functional loss and recovery on one laptop. |
+| 8.4 | **High benefit for affected users, low regression risk.** The
+patch restores a demonstrated use case through an existing registration
+path. The residual scope concern is firmware variants sharing both DMI
+substrings. |
+
+### Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is the before/after
+hardware test, the missing local match, the established sibling quirks,
+and the successful local apply and object-build checks. The limits are
+the single reported laptop and lack of a recording test on this exact
+checkout. I found no conflicting local fix or technical dependency.
+
+**9.2 Record:**
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Two-field match follows the
+sibling pattern. The author verified audible capture, and the patched
+local object compiled. |
+| Fixes a real user-visible bug | PASS | The microphone card was absent
+before the quirk on the tested laptop. |
+| Important issue | PASS | An entire built-in input device is unusable.
+The stable rules explicitly include hardware quirks. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| Small and contained | PASS | Seven added lines in one static table. |
+| No new feature or API | PASS | Selects an existing capture card
+without changing an interface. |
+| Applies to the local tree | PASS | The standard upstream diff passes
+the index check without edits. |
+
+**9.3 Record:** The applicable exception is a model-specific hardware
+quirk in an existing driver.
+
+**9.4 Record:** Backport the upstream commit as written to v7.3.6.
+
+### Verification
+
+- **Phase 1.** Path-limited subject searches located `05998d64426a8` on
+  `origin/master`. `git show` verified the authorship, message, and
+  complete trailers.
+- **Phase 2.** `git show --numstat --patch`, `git diff --check`, and
+  inspection of the DMI implementation verified the seven-line change,
+  both substring predicates, and their combined matching semantics.
+- **Phase 3.** Line-range blame, path-limited file/function/author logs,
+  `git show`, `MAINTAINERS`, and `git merge-base --is-ancestor` verified
+  the driver history, sibling entries, maintainer roles, and presence of
+  the original driver in v5.16 and local `HEAD`.
+- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch ID
+  match, revision, recipients, and two-message thread. Direct web
+  fetches failed. The `b4` mbox supplied both original messages, and
+  `lei` retrieved the archive search results and stable-list context.
+- **Phase 5.** `git grep` and source inspection traced PCI registration,
+  platform probe, DMI matching, ASoC registration, and the capture-only
+  link. Five before/after DMI cases passed.
+- **Phase 6.** `git describe`, Makefile version fields, blob hashes,
+  ancestry and path-history checks, and both patch-context checks
+  established local applicability. I applied the patch to a temporary
+  copy and compiled `acp6x-mach.o` against the checkout’s prepared
+  x86-64 headers with `W=1`. The resulting object contains all three
+  Nitro strings. The tracked driver file remained clean.
+- **Phase 7.** The AMD ASoC `MAINTAINERS` entry and the last 20 YC
+  commits verified subsystem ownership and activity.
+- **Phase 8.** Kconfig, the YC Makefile, the probe branches, and the
+  author’s listening test support the population, trigger, and severity
+  assessment.
+- **Phase 9.** I checked the six criteria against the local stable
+  rules, upstream ancestry, hardware report, diff, and local apply/build
+  results. **Unverified:** the first affected AN16-41 release, behavior
+  across all firmware variants, and runtime recording on this exact
+  v7.3.6 checkout. The local test was an object build, not a hardware
   boot.
-- **5.5 Similar code:** every other hwspinlock user in this driver
-  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
-  follows the same pattern.
-
-## Phase 6: This tree
-
-- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
-  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
-  here.
-- **6.2** It applies cleanly (identical blob).
-- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
-  has no follow-up or Fixes: tag referencing f33a24cc012d3.
-
-## Phase 7: Subsystem
-
-- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
-  widely used in industrial systems, which is where PREEMPT_RT is
-  common.
-- **7.2** The file is actively maintained, with several fixes in the
-  7.3.y line.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
-  real benefit goes to PREEMPT_RT and lockdep kernels.
-- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
-- **8.3 Severity:**
-  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
-    produces a might-sleep/lockdep splat on every request.
-  - If the regmap lock is contended (async probing, which is the context
-    in the reported splat), it becomes scheduling while atomic. That
-    needs a race on a single register write.
-  - On lockdep kernels the splat at boot disables lockdep for the rest
-    of the run.
-  - On !RT production kernels there is no functional bug.
-- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
-  small and single-file. The risk is low to medium because it changes
-  when the hardware is programmed.
-
-## Concerns
-
-These are inferred from reading the code and are not verified on
-hardware.
-
-1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
-   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
-   resume_early. Consider an IRQ that was mapped earlier but is not
-   requested at suspend time, for example a gpio-cdev line event fd that
-   was released, or a driver that calls `free_irq()` in suspend and
-   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
-   - was reprogrammed by `.activate` before this patch;
-   - stays at the reset mux value after this patch.
-
-   The window is narrow, it exists in mainline too, and nobody has
-reported it.
-2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
-   fails (for example `-EPERM` for an EXTI event reserved for the secure
-   world or another CID), the mux has now already been written. Whether
-   the hardware ignores non-secure writes for such lines is not
-   verified. Before this patch no write happened in that case. Reaching
-   it requires a DT misconfiguration.
-
-## Phase 9: Decision
-
-**9.1 Evidence**
-- For:
-  - It is a real, reported bug that has been reproducible since 5.8.
-  - The RT maintainer acked it, and the ST review concern was addressed.
-  - It is small, applies cleanly, and its prerequisite is already in the
-    tree.
-  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
-    going to stable, for example gpio: sch raw_spinlock.
-- Against:
-  - There is no functional benefit on !RT.
-  - It shifts hardware programming to a different time, which opens the
-    edge cases above.
-- Unresolved: whether EXTICR context is actually lost in the suspend
-  modes in use.
-
-**9.2 Stable rules checklist**
-
-| # | Criterion | Result | Notes |
-|---|-----------|--------|-------|
-| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
-author; reviewed |
-| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
-| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
-possible scheduling while atomic |
-| 4 | Small and contained | PASS | +19/−27, one file |
-| 5 | No new features or APIs | PASS | |
-| 6 | Applies to the local tree | PASS | Clean apply |
-
-**9.3 Exception category:** none applies.
-
-**9.4 Decision:** YES, with the suspend edge case recorded as a known
-residual risk.
-
-## Verification
-
-- [Phase 1] Read the full upstream message with `git show
-  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
-  stable are absent.
-- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
-  after the `-EBUSY` check, and the bit is cleared on hwspinlock
-  failure.
-- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
-  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
-  present as 60b667cd95104 (`[ Upstream commit … ]`).
-- [Phase 3] `git log f33a24cc012d3..origin/master --
-  drivers/pinctrl/stm32/` shows only the unrelated treewide
-  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
-- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
-  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
-  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
-  and v4's cover letter addressing it.
-- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
-  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
-- [Phase 4] A lore subject search found no stable-list discussion.
-- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
-  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
-  shows `.activate` is optional.
-- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
-  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
-  `ARCH_SUPPORTS_RT`.
-- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
-  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
-  with register loss across suspend.
-- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
-  for reserved events (line 514).
-- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
-  upstream parent and `git apply --check` succeeds.
-- UNVERIFIED: whether the STM32 low-power modes in use actually lose
-  EXTICR, so whether Concern 1 can happen in practice.
-- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
-  are ignored by the hardware (Concern 2).
 
 **YES**
 
- drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
- 1 file changed, 19 insertions(+), 27 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-index 241684cd383b5..98cf9c6f4b598 100644
---- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
- 	return 0;
- }
- 
--static int stm32_gpio_domain_activate(struct irq_domain *d,
--				      struct irq_data *irq_data, bool reserve)
--{
--	struct stm32_gpio_bank *bank = d->host_data;
--	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
--	int ret = 0;
--
--	if (pctl->hwlock) {
--		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
--						    HWSPNLCK_TIMEOUT_MS);
--		if (ret) {
--			dev_err(pctl->dev, "Can't get hwspinlock\n");
--			return ret;
--		}
--	}
--
--	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
--
--	if (pctl->hwlock)
--		hwspin_unlock_in_atomic(pctl->hwlock);
--
--	return ret;
--}
--
- static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 				   unsigned int virq,
- 				   unsigned int nr_irqs, void *data)
-@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 	if (pctl->irqmux_map & BIT(hwirq)) {
- 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
- 		ret = -EBUSY;
--	} else {
--		pctl->irqmux_map |= BIT(hwirq);
-+		goto unlock;
-+	}
-+
-+	pctl->irqmux_map |= BIT(hwirq);
-+
-+	if (pctl->hwlock) {
-+		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-+						    HWSPNLCK_TIMEOUT_MS);
-+		if (ret) {
-+			dev_err(pctl->dev, "Can't get hwspinlock\n");
-+			pctl->irqmux_map &= ~BIT(hwirq);
-+			goto unlock;
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index baaf9d0a46a97..9fe154de2ec69 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -416,6 +416,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro ANV15-41"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
 +		}
- 	}
- 
-+	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
-+
-+	if (pctl->hwlock)
-+		hwspin_unlock_in_atomic(pctl->hwlock);
-+
-+unlock:
- 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
- 	if (ret)
- 		return ret;
-@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
- 	.translate	= stm32_gpio_domain_translate,
- 	.alloc		= stm32_gpio_domain_alloc,
- 	.free		= stm32_gpio_domain_free,
--	.activate	= stm32_gpio_domain_activate,
- };
- 
- /* Pinctrl functions */
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
