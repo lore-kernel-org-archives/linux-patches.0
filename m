@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868584;
-	b=ImA1d+Q8g/zdh4vrFgpa+Z7AUaco+vCp1HTKBMqdbfcRaShxTKfwX7TwxXh5sxZJ3rUv
-	 8/kaPxXKnp20IxVeMnmCkOz83PkBd2v/IMQjv5gK3loUpH/PgSHJpmaT+HspvVdmjHh1q
-	 U416zEskkc4RFLLFd+/u+hCjJzMOOIQCkuepZMf2XgGjhi/uPfg+WmpmvW4igt+oLf4ow
-	 g2pj954D8J/PeXlrion8Ur/YdExfDjMQw37wz62swF+zRb0m4f1RvAl21KQ8juHbe/xix
-	 WvE+Ur8E2N02zoGKypv2Bk3RJ9V64qtpv2LD2UhpdORhDone9a9P5XsHN+j6Wfadfig==
+	t=1797868586;
+	b=UJZVVBy0vkFgUfzzUO72CCG9S+UafTJkIAWHXdG2eZ+lreUFB5aFE9M1sUjKWVnLzPgc
+	 WNmoVqt3/ZAf5mbalByMCtrBHnDVlp5+GZKbjDEbXHK6RZyyWGLA/uzQ4f1ha4CLl1Cdg
+	 bVGuXwnDnh9PNHMiOW/K0Q51tN/HhhmaXLkpNu4sWzvHA8Z11sRtPlU6PjTjVKLfBkV9c
+	 C86uUOsvOGD/3VkTxgDe//h4nH0ktN8wh/gORNIiorLabI68FtqbaUZYWeTDqZYlCyqNE
+	 NvzN4hg352AxXCHrO425krLu5iPSKQff8sjcxtr6SljRO6x365BWqiXpRcYbPdy+C3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zaQO3f3dwlOixAwG8kW45eKXSMR5xpaBAHPbsTvWlHE=;
-	b=x04KEz4zQ9co2zCYmBXOJoihKOD9PJizUAvuhZesSHaubcDl6R30ZBsh7eTdUDTLKk/T
-	 tlivEveFSC3SrIxqMXoQOH/rMpbQa2XC9cHbbdJPYnHPPfVm7FeYF79Waq89LCBDUEg+N
-	 NwAdpQlVx43t6TSuFUxucDZqfo095Ibywf932C2jW65u7B6NGF1Fn2qakU6cy77SDxYwg
-	 s9L5Z6sJpTm2/3EWUCeHvb9wDSXOvKhSWe19Z+48Vw0nAyRajctf8TPR6jOMdhRCp25b8
-	 l51yw7dpbxCVcdKeC3PMIumKpHrB+T2HX7rvsUPcvuuBag4R82I11rkuzY3jhNAsCJw==
+	bh=zazxMDT1nyclR7Sb1KokVOxUrPcjTkn/M8D5kSbGLZY=;
+	b=EueOL+Tpl3EAWSP5mn8HEvwMwzlkU/6giLB0U1xlNhzUOfY4nKPueajOruI7lGA38NMq
+	 5ACzdB5Fj1P8EGKpxz+DQEgRIrXK7JB8uF/K2XHrzTaowv1X2h+Nfczdf/bbrRqUtwo9p
+	 H/QDZhSXHfdNtkFtZGN7QCvITnKXc/yT2dFZx65dP/0G1gGezZPVlto+7nBXny4zFKrDi
+	 saRn0U3iBPZ6Gz4ZHwxbbb/aRzi01vdi7u3A9PEwhWNxqOS+LapBl5boEDb5axSm94aA/
+	 3nRZhBnO6Bzm++1xv+mmdJrnFYgdzG36OeHrDNOlVOQpf1RkeLekea2D6HilSwsrySQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecNR5fNh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="XEdhO/oq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6F0606A31A;
-	Mon, 21 Dec 2026 15:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0403606A31A;
+	Mon, 21 Dec 2026 15:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecNR5fNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4D01F000D9;
-	Mon, 21 Dec 2026 15:56:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XEdhO/oq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0AF61F000D9;
+	Mon, 21 Dec 2026 15:56:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868583;
-	bh=zaQO3f3dwlOixAwG8kW45eKXSMR5xpaBAHPbsTvWlHE=;
+	s=korg; t=1797868586;
+	bh=zazxMDT1nyclR7Sb1KokVOxUrPcjTkn/M8D5kSbGLZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ecNR5fNhEvlOfHEdIouSFia6I9pe5oEIyZ+jTG6gjUKRoMpX5zcybIupTpdAmmJbs
-	 J45I49FENBBmofJ06QxJASlguB0CF40nnRRl+yUQL+oi1hS54HyhJu6YZfM7KPVpeV
-	 2fgkeguOlNg/A6QN1NZ5jtFCmkICsX0e+G6A62P0=
+	b=XEdhO/oq0U6f9EDrLGB14QHjOfNE8U/6j9ftB5Cv8DnM19WrISggPnS5fSIsi++sg
+	 pF/Wj2YrK49GYKl5Fh0/36ifMHeUVN/q2L/mG3VQdYYeeJWIt5w7pl0P43BI++FFZN
+	 bzmaAHKEJbepbfzHGbFYVLE8dFrMiCj7KxY/cmY8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zizhen Liu <pointerliu@126.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 055/359] iomap: dont read iocb->ki_pos after queueing a simple direct read
-Date: Mon, 21 Dec 2026 16:49:15 +0100
-Message-ID: <20261221155107.290723685@linuxfoundation.org>
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 7.3 029/359] Revert "gpiolib: remove redundant callback check"
+Date: Mon, 21 Dec 2026 16:48:49 +0100
+Message-ID: <20261221155106.689749115@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,52 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhen Liu <pointerliu@126.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit d37b09996f60793945cba3e267082537c04b639a upstream.
+commit e57842b1326c864a0d91c6bc8531496e8b70d948 upstream.
 
-__iomap_dio_read_simple() should not access iocb after calling submit_bio()
-on an asynchronous direct read because the simple direct I/O path holds no
-submitter reference on the kiocb.
+This reverts commit 471e998c0e31206ff0eac7202b2659698cf9b46e.
 
-Currently, __iomap_dio_read_simple() calls submit_bio(bio) and then reads
-iocb->ki_pos for trace_iomap_dio_rw_queued(), introduced by
-commit 335d4b6201ac ("iomap: decouple simple direct I/O reads from
-iomap_dio_rw") replacing iomi->pos with iocb->ki_pos. Once submit_bio()
-is called, iomap_dio_simple_end_io() owns the kiocb and invokes
-iocb->ki_complete(), where asynchronous in-kernel callers such as the LIO
-fileio backend free the object embedding iocb, resulting in a slab
-use-after-free read when the tracepoint is enabled. This is the same
-bug class fixed in commit a63f17c4caca ("ext4: don't use the kiocb
-after a direct read was queued").
+It's become apparent that we cannot reliably provide the
+.get_direction() callback for all GPIO providers and external users of
+gpiod_get_direction() trigger kernel splats due to the WARN_ON() in
+gpiochip_get_directon().
 
-Pass iomi->pos instead of iocb->ki_pos to trace_iomap_dio_rw_queued() so
-iocb is not touched after submit_bio().
+Restore the non-warning check in gpiod_get_direction(). Return -EOPNOTSUPP
+instead of the -ENOTSUPP used before, as the latter is a kernel-internal
+error code and can reach user-space via gpio-virtuser or gpio-shared-proxy.
 
-Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-developed for academic research, and verified in QEMU on mainline v7.4-rc6.
-
-Fixes: 335d4b6201ac ("iomap: decouple simple direct I/O reads from iomap_dio_rw")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zizhen Liu <pointerliu@126.com>
-Link: https://patch.msgid.link/20261212125131.1483327-1-pointerliu@126.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Fixes: 471e998c0e31 ("gpiolib: remove redundant callback check")
+Reported-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Closes: https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261211-gpio-get-dir-no-warn-v2-2-6da3cbf3896f@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/iomap/direct-io.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpiolib.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -1076,7 +1076,7 @@ ssize_t __iomap_dio_read_simple(struct k
- 	}
- 	bio->bi_end_io = iomap_dio_simple_end_io;
- 	submit_bio(bio);
--	trace_iomap_dio_rw_queued(iomi->inode, iocb->ki_pos, iomi->len);
-+	trace_iomap_dio_rw_queued(iomi->inode, iomi->pos, iomi->len);
- 	return -EIOCBQUEUED;
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -479,6 +479,9 @@ int gpiod_get_direction(struct gpio_desc
+ 	    test_bit(GPIOD_FLAG_IS_OUT, &flags))
+ 		return 0;
  
- out_bio_release_pages:
++	if (!guard.gc->get_direction)
++		return -EOPNOTSUPP;
++
+ 	ret = gpiochip_get_direction(guard.gc, offset);
+ 	if (ret < 0)
+ 		return ret;
 
 
