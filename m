@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874235;
-	b=iBTqjyabb3g7I8KxYBaRTIIEuCuDb7KO2bsFBfCUNZau0V7XM75EJ4ijeALDax5zBLtu
-	 iAD3DwR4Z9QFC/kTYXSCJgP9VLQzz6nifkWg5YLOrMoeb/i8RUgV6FXjD5GpshkQarGH6
-	 LPMBD26WYfHsEajsOc5EFfaOPycvJ4ohrwtVpDychbqKWz7XRyzHMt4NLrkY+Mo+M84Z6
-	 nQtCES3H70oOLpYPwK9KoMdhIxUqaSb/hrxkv9FsqpTPWp1tvSB/gV/Puw28aaDAM9Gcp
-	 k7bGTs6iMT6i7HCi3Ec77+id+EyWQ5e9rzOrlgU74pQorb2j6oTD8BaOU+Sdci7ZoNA==
+	t=1797874237;
+	b=xRJzdxT8jzp50UIlFWbV/nRCM25CPIOn7hYm1u0vR+Jl0Hz1q5Y/SyjdfvWwl3XVqr2i
+	 JOhYX7yENc5UBxWz1iQZhFOr6IFRSjd7UDmMISAZQQ0BiSXezxyZtwYEBxYCoNDtiSaLg
+	 +JCv60GRAVs6QFD87kmLi8jFDF7WwuU+kq3df41qiazPEAaY2866mYO5X1UIzm3sBbOte
+	 7k482N3bM4UkLjbHxTHRanlSkpVT2DR0uXtb2j2fUSjXXA9pM2rhQ4XCATgQvhFLH9Bxg
+	 XAiPC+//JT/t8sH4DfS35Zp7D5NAMCbEODKuM3OvHW4oJrcuD6idXe6+I1myBQzSFCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874237;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
-	b=EdnaLYvPguRFNybYB66k5VtcG9VxdseuTJb22v2zQ3dQkwGtFgzGYmdVyzjyv5DZ5b+p
-	 D0tMUZS29x8if8suyRdvJn79sVheA1CROqk7wWFpNPfhV2GFnmrpIx1GUDJSnItIinhk2
-	 kREsmu9Vj8qpszjT0n0UZMFIdmgyQ2T181whTvuPcgQBrLcCednylejRK3a4CGZWdvmJp
-	 ISmoGq32PMkOp8DEV/HApgbF39QNUxqtO7SLsDefaBfFhStR/HjvAuvFsciJ3wmhMK76b
-	 t/7C/oSDFsKI641saJnSmyhSkHsbNK1obqJsdjOmaRJFbtlOtcHNtzsNtJGPUICJvJw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=t5PlNelZJ8N3wWXdJqM2XYVHFOHDl118pXRDleMAy24=;
+	b=DS9A22KL6KIcVgmfyF9JgrjeGGVX04P+WY46AKY00RABr0hIbvLC8nshvkfv+DAlI2eA
+	 lgf2Hv9cBIuTga90A09VEkfx0MQ0lWzao5L3DiNbyHKNHrsBHpBUAjndvyWpcLiWtfaVn
+	 TOAQtN0QLlKl+WGn5PaB/PUCIAN1RqLw/qfbf4THat17XuTTzT5pOO0FKermRSRuSX+sZ
+	 O8PqTl0EbdD8M2I9TnbMAaxcY7CtbX1HomotrFpF9pT4AfQnUgVVV4qtbXGpRz8yE5+Pj
+	 oLZVLMU/sj/3MtlMGOSRw1Ej1mNZ1wYnisKd2Dbb2xE2mDE5uKK987Cm9CHAUjJWS6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H16vYNiu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACBCA6097307;
-	Mon, 21 Dec 2026 17:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314446079620;
+	Mon, 21 Dec 2026 17:30:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvVP2Ztx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EBCE1F000DC;
-	Mon, 21 Dec 2026 17:30:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H16vYNiu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0426B1F000DC;
+	Mon, 21 Dec 2026 17:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874235;
-	bh=ls5PgnvSK8D8Yv72JL/C8Ehhym4zkWeuh3vnw04r4gY=;
+	s=k20260515; t=1797874237;
+	bh=t5PlNelZJ8N3wWXdJqM2XYVHFOHDl118pXRDleMAy24=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YvVP2ZtxDHoatw0SF+ddm8W5fArYJei2nsk0CsqMJwH/wT2aRMUD+zsjGdP/UCGoE
-	 aA/sCSe1MIVGTFzJVlKlqNR/WNSsiSpZEjD24bo7iUY29yeACR6F2fQQ2a/AJz5rTf
-	 tA6dP21nXNLdLbp5/vSwe41SHVHqOdC6dDxjrCqwr4PwwHrDpnrPSZQhrh5DnXnoVg
-	 H576JPzyZSnCaiBFG3Qu4SyEPxSPLM5N+rpg/CijhaOg5XXPbqxudVQ6THDy4o5nBz
-	 h3DhUEA20mfK5Et5nJVXXljaVL6dZ34/0jKMgusVMzDPYdw8jPcRFDHKXjzSoU+KIh
-	 euvU9gKvJ3Sjg==
+	b=H16vYNiuKYM4jjFEEzPWIX303GB7CYTuqf1QH3JZDPaYCcVA5E1eOQuRMOYSUtTqE
+	 7d2rabxLtU/iuZoSzefvLMpYqfwBKQV0SKZ3fCE14JhrJdmtombE6tYLMV4joFOxF/
+	 aj5OxTslUG3iY4P/N9Maewc5FOvvWT4ekQY05JmEzk7BmEbknYAy2Zn30KxYpZmWSG
+	 vM6gsmhix0DqD/Jr9GNLJyr+OjUq5uOAmIpfkram2thfedotHuUWakEIl6ZCfCUQeO
+	 6brCIS+J/vFf2zQ+eJAupiebvsY0iEpKwZkx2oCVdlLSjBkBEb0lxBq9FxuwFXHPjA
+	 Wl2lFV2MgQQ9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
+Cc: Suryansh Singh <technosfan14@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	bpf@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] bpf: Keep functions with address taken when removing dead code
-Date: Mon, 21 Dec 2026 11:57:49 -0500
-Message-ID: <20261221171316.1184659-554-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add OMEN board 8D42 thermal profile support
+Date: Mon, 21 Dec 2026 11:57:50 -0500
+Message-ID: <20261221171316.1184659-555-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,328 +65,336 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Suryansh Singh <technosfan14@gmail.com>
 
-[ Upstream commit fb1f5ac185b76e8e27c1d857dd8b1edc8c9e5a3d ]
+[ Upstream commit 84192e252ebeffa973bb6900c60500bd88adf3fe ]
 
-ld_imm64 BPF_PSEUDO_FUNC may take the address of a function that
-nothing calls: the helper call that takes it as a callback is dead
-code, or the prog only stores or compares the pointer. The function is
-not seen by the main pass and bpf_opt_remove_dead_code() removes it,
-while ld_imm64 stays and points to whatever follows. If the function
-was the last one jit_subprogs() hits:
+The HP OMEN MAX 16-ah0xxx (board ID: 8D42) uses the existing
+OMEN v1 WMI interface but does not use the standard EC thermal
+profile parameters.
 
-  verifier bug: No program to jit at insn 8 (subprog < 0)
+Furthermore, it is the closest sibling of board 8D41, which is
+already included in the table with omen_v1_no_ec_board_params.
 
-Otherwise the register gets the address of the next function.
+Add the DMI board name to hp_wmi_feature_boards[] and map it to
+omen_v1_no_ec_board_params.
 
-Keep the first insn of such function and make it a trap like
-sanitize_dead_code() does, so the address stays valid and unique.
+This enables the existing board-specific handling for 8D42,
+including platform profile and fan control support.
 
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com
+Link: https://github.com/yunusemreyl/OmenCtl/issues/93
+
+Signed-off-by: Suryansh Singh <technosfan14@gmail.com>
+Link: https://patch.msgid.link/20260823080946.103082-1-technosfan14@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fb1f5ac185b76` to the checked-out Linux 7.3.6 tree.** Its
-verifier can delete a subprogram while retaining a live reference to its
-address. The JIT can then reject a valid program with `-EFAULT` or
-assign the address of a different function. The patch preserves one
-instruction per affected function, applies cleanly, and works
-independently of the `callx` feature in the same series.
+**Backport `84192e252ebe` to the checked-out Linux v7.3.6 tree.** A user
+reported that HP OMEN board `8D42` lacks firmware profile selection and
+manual fan-speed control. This tree already has the handlers used by
+sibling board `8D41`. The four-line change selects those handlers for
+`8D42`, applies cleanly in normal Git patch format, and compiles.
+Comparing the compiled board tables confirmed that `8D42` is the sole
+new mapping. Operation on a patched physical `8D42` remains unverified.
+[Hardware report](https://github.com/yunusemreyl/omen-space/issues/93) ·
+[Local board table](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+wmi.c:328)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `bpf` · `Keep` · Preserve the identity of address-taken
-functions during dead-code removal. |
-| 1.2 Tags | `Signed-off-by: Alexei Starovoitov <ast@kernel.org>` and
-`Link:` to the [original submission](https://patch.msgid.link/2026092403
-1042.1690890-4-alexei.starovoitov@gmail.com). These are the complete
-trailers. |
-| 1.3 Body | A live `BPF_PSEUDO_FUNC` load can refer to a function whose
-callback invocation is dead, or whose address is only stored or
-compared. The author reports a verifier diagnostic when the deleted
-function was last and incorrect address resolution when another function
-follows. The message specifies no affected release. |
-| 1.4 Hidden fix | The subject uses “Keep,” but the body identifies a
-specific correctness failure. Function identity remains observable even
-when the function body never executes. |
+- **1.1 Record:** Subsystem `platform/x86: hp-wmi`. Action `Add`. The
+  stated intent is to recognize OMEN board `8D42` and select its thermal
+  and fan parameters.
+- **1.2 Record:** `Signed-off-by` Suryansh Singh
+  `<technosfan14@gmail.com>`; `Reviewed-by` and `Signed-off-by` Ilpo
+  Järvinen `<ilpo.jarvinen@linux.intel.com>`. Both `Link` values are
+  linked here. The commit has no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Issue
+  link](https://github.com/yunusemreyl/OmenCtl/issues/93) · [Submission
+  link](https://patch.msgid.link/20260823080946.103082-1-
+  technosfan14@gmail.com)
+- **1.3 Record:** The author identifies the HP OMEN MAX 16-ah0xxx as
+  using OMEN v1 WMI commands without the standard embedded-controller
+  (EC) thermal-profile parameters. The message attributes the missing
+  board-specific handling to the absent DMI entry. It gives no kernel
+  version, crash trace, or runtime test result. [Original submission](ht
+  tps://lkml.iu.edu/hypermail/linux/kernel/2608.2/12163.html)
+- **1.4 Record:** This is an explicit hardware-ID addition with a
+  documented user-visible consequence. The reporter could read fan RPM
+  but could neither select a firmware profile nor set manual fan speed.
+  [Hardware report](https://github.com/yunusemreyl/omen-space/issues/93)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `kernel/bpf/fixups.c`, with 29 insertions
-and zero deletions. The single hunk adds `keep_funcs_with_addr_taken()`
-and calls it from `bpf_opt_remove_dead_code()`. |
-| 2.2 Before and after | Previously, the load-time removal pass deleted
-every contiguous run of unseen instructions. The new pre-pass finds each
-seen function-address load whose target is unseen, replaces the target’s
-first instruction with `JA -1`, clears `zext_dst`, and marks that
-instruction seen. The removal loop can still delete the rest of the
-body. |
-| 2.3 Mechanism | This fixes an inconsistency between instruction
-removal and address resolution. Retaining a distinct entry for each
-referenced function gives the JIT an exact subprogram start to resolve
-after compaction. |
-| 2.4 Quality | The target offset is validated during subprogram
-discovery. The trap and `zext_dst` handling match the existing
-sanitizer. The subsequent NOP pass recognizes `JA 0`, so it preserves
-`JA -1`. The cost is one linear scan during program load. [Local removal
-and NOP passes](/home/sasha/linux-cve/kernel/bpf/fixups.c:656) · [Local
-sanitizer](/home/sasha/linux-cve/kernel/bpf/verifier.c:19652) |
+- **2.1 Record:** One file, `drivers/platform/x86/hp/hp-wmi.c`,
+  **+4/−0**. The single hunk adds an initializer to
+  `hp_wmi_feature_boards[]`. It changes no function. [Submitted
+  diff](https://lkml.iu.edu/hypermail/linux/kernel/2608.2/12163.html)
+- **2.2 Record:** Before the change, `8D42` misses the board lookup.
+  Profile setup tries the generic firmware path, and hwmon hides manual
+  PWM attributes. With the entry, initialization selects
+  `omen_v1_no_ec_board_params`, which supplies OMEN v1 thermal values
+  and the existing fan operations. [Profile setup](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/hp-wmi.c:2428) · [PWM
+  visibility](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+  wmi.c:2675)
+- **2.3 Record:** The mechanism is a missing hardware match.
+  `HP_NO_THERMAL_PROFILE_OFFSET` tells the profile code to use the
+  cached selection and skip the EC profile-byte read. The driver still
+  sends profile changes through WMI. [Parameter
+  definition](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+  wmi.c:139) · [Profile read and write paths](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/hp-wmi.c:2100)
+- **2.4 Record:** The initializer selects the same board-parameter
+  object as `8D41`. The concrete regression risk is firmware
+  compatibility on matching machines. For example, selecting these
+  parameters enables a fan-table query during probe, and an invalid
+  table can make hwmon initialization fail. `DMI_MATCH` uses a substring
+  comparison on the board name. [Fan-table
+  validation](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+  wmi.c:2842) · [DMI matching](/home/sasha/linux-
+  cve/drivers/firmware/dmi_scan.c:847)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame reaches `449f08fa59dda`, which moved the code into
-`fixups.c`. Blaming the preceding `verifier.c` identifies
-`52875a04f4b26` as the original dead-code removal commit, first released
-in v5.1. `69c087ba6225b` added `BPF_PSEUDO_FUNC` in v5.13. Both are
-ancestors of this checkout. That dates the coexistence of the
-mechanisms; the earliest release exhibiting this exact diagnostic
-remains unverified. |
-| 3.2 Fixes tag | No `Fixes:` trailer to follow. The provenance above
-comes from blame, the introducing diffs, and release-tag ancestry. |
-| 3.3 File history | Local commits `aacd13e1eb68f`, `1969470a530e3`, and
-`4d7421b7cb529` concern deletion metadata, exception-callback numbering,
-and indirect jump targets respectively. The local deletion loop still
-lacks protection for a live function-address reference. |
-| 3.4 Author | `MAINTAINERS` lists Alexei Starovoitov as a BPF
-maintainer. His nearby series commit `f2c33a159190c` addresses a
-separate stack-depth traversal bug. [BPF maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:4918) |
-| 3.5 Prerequisites | Every instruction predicate, metadata field, and
-trap operation used by this patch exists locally. It introduces no
-dependency on indirect calls or on the preceding stack-depth fix. |
+- **3.1 Record:** An omitted ID has no line to blame. Commit
+  `fa0498f80475` added sibling `8D41` in v6.18. Blame traces the current
+  neighboring DMI match to `8ca7515d3c76` and its board-data pointer to
+  `08ecf6d131f3`. The current board-data structure first appeared in
+  v7.3. I found no introducing regression for `8D42`.
+- **3.2 Record:** There is no `Fixes` target. The relevant sibling fix,
+  `c2d4b76458c9`, records hardware testing that established the lack of
+  EC profile readback on **8D41**. That evidence is specific to the
+  sibling.
+- **3.3 Record:** File history shows `5badf5ebcd14` introducing the no-
+  EC thermal parameters for `8D87`, `0687673b1aa0` connecting fan
+  operations to board data, and `5848eb9130ed` adding `8D88` with the
+  same mapping. The `8D42` change stands alone.
+- **3.4 Record:** Singh also contributed HP WMI entries for `8D88`,
+  `8A43`, `8A18`, and other boards. Järvinen, the reviewer and
+  committer, is a listed x86 platform-driver maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29629)
+- **3.5 Record:** The table, board structure, thermal parameters, and
+  fan operations are all present at `HEAD`. No prerequisite backport is
+  needed. [Board and fan parameters](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/hp-wmi.c:146)
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and hardware report
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-v2 patch 03/17. It found v1 and v2 of the series. The author’s v2 cover
-letter says this fix was new in v2 and explains that the failure occurs
-independently of `callx`. The retrieved 36-message thread contained no
-direct reply, NAK, or stable nomination for patch 03. [Patch](https://pa
-tch.msgid.link/20260924031042.1690890-4-alexei.starovoitov@gmail.com) ·
-[Cover letter](https://patch.msgid.link/20260924031042.1690890-1-
-alexei.starovoitov@gmail.com) |
-| 4.2 Reviewers | `b4 dig -w` lists the BPF mailing list, Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
-among the recipients. The commit records no individual review or test
-endorsement. |
-| 4.3 Bug report | The `Link:` points to the patch. The author reports
-the verifier failure there. I could not establish an independent
-reporter or affected-user count. |
-| 4.4 Series | Test commit `e9b22d50796d7` covers a dead function at the
-end, one followed by another function, and a case without `callx`. The
-last case expects a successful load and return value `6`. The functional
-fix stands alone. [Regression tests](https://patch.msgid.link/2026092403
-1042.1690890-16-alexei.starovoitov@gmail.com) |
-| 4.5 Stable discussion | Stable-specific archive queries returned
-access or server errors. Separate stable-list discussion remains
-unverified and carries no weight in the decision. |
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, v1, dated August 23, 2026. The thread contains the
+  submission and Järvinen’s September 18 reply. It records no requested
+  change, objection, or stable nomination. [Submission](https://patch.ms
+  gid.link/20260823080946.103082-1-technosfan14@gmail.com) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/18/2863)
+- **4.2 Record:** The author addressed both x86 platform maintainers,
+  Hans de Goede and Ilpo Järvinen, and copied `platform-driver-x86` and
+  `linux-kernel`. Järvinen supplied the review recorded in the commit. [
+  Thread](https://patch.msgid.link/20260823080946.103082-1-
+  technosfan14@gmail.com)
+- **4.3 Record:** One reporter supplied the DMI board ID, BIOS F.21, and
+  Fedora kernel `7.0.12-100.fc43.x86_64`. The platform-profile files and
+  `pwm1` were absent. Changing `pwm1_enable` produced no observed RPM
+  change, although RPM monitoring worked. The issue also mentions RGB,
+  which the patch does not address. Neither the issue comments nor the
+  patch thread contains a post-patch test on `8D42`. [Hardware
+  report](https://github.com/yunusemreyl/omen-space/issues/93)
+- **4.4 Record:** The maintainer reply identifies this as patch `1/1`.
+  The same author submitted `8A18` separately and later submitted `8D40`
+  separately. Neither supplies code required by this entry. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/09/18/2863) ·
+  [8D40 submission](https://lists.openwall.net/linux-
+  kernel/2026/08/27/1408)
+- **4.5 Record:** The stable-list search for `8D42 hp-wmi` returned no
+  results. Searching `8D42` alone returned five unrelated messages with
+  that string in their message IDs. I found no stable-specific
+  nomination or technical objection in those searches.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The candidate adds `keep_funcs_with_addr_taken()` and
-modifies `bpf_opt_remove_dead_code()`. |
-| 5.2 Callers | `bpf_check()` calls the removal pass after successful
-verification on the BPF-capable path. The new helper has one caller, the
-removal pass itself. [Verifier pass ordering](/home/sasha/linux-
-cve/kernel/bpf/verifier.c:21654) |
-| 5.3 Callees | The helper uses `bpf_pseudo_func()` and `memcpy()`. The
-existing removal path calls `verifier_remove_insns()`, which compacts
-the instruction stream and adjusts subprogram starts. Later,
-`jit_subprogs()` looks up an exact start and materializes the selected
-function’s JIT address. [Compaction](/home/sasha/linux-
-cve/kernel/bpf/core.c:519) · [JIT lookup](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1158) · [Address assignment](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1293) |
-| 5.4 Reachability | Userspace reaches the pass through `BPF_PROG_LOAD`
-→ `bpf_prog_load()` → `bpf_check()`. For a non-offloaded program
-requesting JIT, `bpf_fixup_call_args()` invokes `bpf_jit_subprogs()`.
-The latter calls `jit_subprogs()` when more than one subprogram remains.
-This qualification matters for the reported diagnostic. [Load
-dispatch](/home/sasha/linux-cve/kernel/bpf/syscall.c:6409) · [JIT
-gate](/home/sasha/linux-cve/kernel/bpf/fixups.c:1409) |
-| 5.5 Similar handling | `sanitize_dead_code()` already traps unseen
-instructions. The privileged removal pass needs the narrower treatment
-because it physically deletes those instructions. |
+- **5.1 Record:** No functions are added or modified. The changed object
+  is the initialization-time DMI table.
+- **5.2 Record:** Its direct consumer is `setup_active_board_params()`.
+  `hp_wmi_init()` calls it when the HP BIOS WMI GUID is present, before
+  invoking the platform probe. The board lookup runs at driver
+  initialization. [Initialization path](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/hp-wmi.c:2944)
+- **5.3 Record:** `dmi_first_match()` supplies the entry. The driver
+  saves `driver_data` in `active_board_params` and sets
+  `is_victus_s_board`. `hp_wmi_bios_setup()` initializes hwmon and then
+  calls `thermal_profile_setup()`. For the selected parameters, profile
+  setup starts at balanced, sends the firmware settings, and registers
+  the handler if setup succeeds. [BIOS probe](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/hp-wmi.c:2520) · [Profile
+  registration](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+  wmi.c:2462)
+- **5.4 Record:** Userspace reaches profile changes through the
+  platform-profile sysfs store and `platform_profile_victus_s_set()`.
+  Manual fan writes pass through `hp_wmi_hwmon_write()` to
+  `hp_wmi_apply_fan_settings()`. These paths explain the two controls
+  named in the report. [Profile sysfs store](/home/sasha/linux-
+  cve/drivers/acpi/platform_profile.c:230) · [Fan
+  writes](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-wmi.c:2746)
+- **5.5 Record:** Local boards `8D41`, `8D87`, `8D88`, and `8DD6`
+  already select the same `omen_v1_no_ec_board_params` object. [Sibling
+  entries](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-wmi.c:328)
 
 ### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The affected deletion loop and downstream JIT address
-lookup are both present. |
-| 6.2 Application | `git apply --check --verbose` succeeded on the
-upstream diff. The sole hunk matched at line 653 with a 34-line offset.
-No edit or prerequisite backport was necessary. |
-| 6.3 Equivalent fix | Source inspection and path-limited history found
-no equivalent protection. The local guard from `374b2c5561db8` rejects
-references to the main program. This candidate preserves references to
-ordinary static subprograms during later compaction. [Local reference
-checks](/home/sasha/linux-cve/kernel/bpf/verifier.c:17515) |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. `8D42` is absent from the
+  checked-out driver, including its other thermal board lists. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Board
+  tables](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-wmi.c:201)
+- **6.2 Record:** `git apply --check --index` accepted the upstream
+  commit’s normal diff with a one-line offset. The **20-line-context
+  excerpt** in the question fails verbatim because local commit
+  `ee02ed6308fb` corrected the nearby `8DD6` pointer. Applying the
+  canonical four-line change preserves that correction. The patched
+  local driver object compiled successfully. [Local 8DD6
+  entry](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-wmi.c:340)
+- **6.3 Record:** The `HEAD` path history and current source yielded no
+  alternative `8D42` fix. Comparing the baseline and patched objects
+  confirmed that all 26 prior board mappings were preserved and the
+  single addition points to the same object as `8D41`.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** The affected code is shared BPF
-verifier and JIT infrastructure. Its impact is confined to applicable
-BPF program loads. |
-| 7.2 Activity | The latest 20 local commits under `kernel/bpf/` include
-active verifier, fixup, and lifetime maintenance. The historical blame
-establishes the age of this particular mechanism. |
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change concerns HP laptop firmware controls in the x86 platform-driver
+  subsystem. `CONFIG_HP_WMI` selects platform-profile and hwmon support.
+  [HP WMI Kconfig](/home/sasha/linux-
+  cve/drivers/platform/x86/hp/Kconfig:37)
+- **7.2 Record:** The subsystem is active. The recent local HP history
+  includes OMEN board additions, an `hp-wmi` hwmon teardown fix, and HP
+  firmware-query fixes.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users loading JIT-compiled BPF programs with address-
-taken static subprograms. The source supports this configuration. The
-checkout’s current `.config` disables `CONFIG_BPF_SYSCALL` and
-`CONFIG_BPF_JIT`. |
-| 8.2 Trigger | A function-address load survives verification while the
-referenced body is unseen. The trigger depends on program structure
-during load. `add_subprogs()` rejects function references when the
-loader fails the token-aware BPF capability check. Production frequency
-is unknown. [Capability gate](/home/sasha/linux-
-cve/kernel/bpf/verifier.c:2982) |
-| 8.3 Severity | **MEDIUM, user-visible correctness.** A missing final
-target in the multi-subprogram JIT path produces a verifier diagnostic
-and a hard `-EFAULT`. A following function can instead acquire the
-removed function’s identity. The evidence establishes load failure and
-wrong-address behavior. |
-| 8.4 Trade-off | **Clear benefit, low regression risk.** The fix
-restores an observable property of valid programs. Its small load-time
-cost and one retained instruction per affected function are
-proportionate to that benefit. |
+- **8.1 Record:** The affected population is HP OMEN MAX 16-ah0xxx users
+  with matching board name `8D42` and the HP WMI driver active. The
+  report documents one machine. [Hardware
+  report](https://github.com/yunusemreyl/omen-space/issues/93)
+- **8.2 Record:** Recognition is deterministic at driver initialization.
+  An unprivileged user can observe the missing controls. The relevant
+  profile and PWM attributes use mode `0644` when exposed, so changing
+  settings requires write permission. [Profile
+  attribute](/home/sasha/linux-cve/drivers/acpi/platform_profile.c:250)
+  · [PWM permissions](/home/sasha/linux-cve/drivers/platform/x86/hp/hp-
+  wmi.c:2675)
+- **8.3 Record:** **MEDIUM severity.** The documented failure is loss of
+  firmware performance-profile selection and manual fan control. The
+  report gives no evidence of overheating, a crash, data loss, or a
+  security impact. [Hardware
+  report](https://github.com/yunusemreyl/omen-space/issues/93)
+- **8.4 Record:** **High benefit for affected owners, low backport
+  risk.** The change makes two existing driver facilities available to
+  the matching board. The compiled-table comparison bounds the change to
+  one mapping. Firmware acceptance of the fan-table and profile commands
+  on physical `8D42` hardware is the remaining uncertainty.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | In favor are the author-observed failure, matching
-local code, regression coverage without `callx`, focused validation, and
-clean application. The costs are the extra scan and retained
-instructions. Open questions are production frequency, independent
-stable-list discussion, and end-to-end results on this checkout. |
-| 9.2 Stable criteria | **1 PASS** — the existing trap semantics match
-and the isolated helper test passed. **2 PASS** — valid program loads
-and function identity are affected. **3 PASS** — hard load rejection and
-incorrect JIT address resolution are material correctness failures. **4
-PASS** — one file, 29 insertions. **5 PASS** — no new feature or API.
-**6 PASS** — the upstream diff applies cleanly. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as an ordinary
-correctness fix. |
-| 9.4 Decision | Backport the single functional change to Linux 7.3.6. |
+- **9.1 Record:** Evidence for backporting includes a DMI-confirmed user
+  report, an existing sibling configuration, maintainer review, clean
+  application, and a successful object build. The material concern is
+  the absence of a verified post-patch hardware result. The first
+  release of the physical board is also unverified and does not affect
+  applicability.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the checked-out tree’s rules. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **PASS for the table change** |
+Built both driver objects and verified the new ID resolves to the
+intended parameter object. On-device operation remains unverified. |
+| 2. Real user-visible issue | **PASS** | The hardware report identifies
+the board and the missing controls. |
+| 3. Important issue | **PASS under the hardware-quirk provision** |
+Loss of two hardware controls is a functional limitation of medium
+severity. The local rules also expressly allow device-ID additions. |
+| 4. Small and contained | **PASS** | Four added lines in one existing
+table. |
+| 5. No new feature implementation or API | **PASS** | The entry uses
+existing firmware operations and existing userspace interfaces. |
+| 6. Applies to the local tree | **PASS** | The canonical patch passed
+`git apply --check --index` and compiled against v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a **new hardware ID in an
+  existing driver**, selecting an existing board-specific workaround.
+- **9.4 Record:** Recommend backporting the canonical commit to this
+  checkout without prerequisite patches or source adjustments.
 
 ### Verification
 
-- **Phase 1.** Read the full commit from the local upstream ref and
-  checked its subject, body, trailers, and upstream ancestry.
-- **Phase 2.** Inspected `git show --numstat`, the complete diff, and
-  the local sanitizer and NOP pass. Compiled the exact proposed helper
-  with the checkout’s instruction predicates and trap macro in an
-  isolated fixture. All **1,248 cases passed**, each checked twice. The
-  cases varied reference direction, load type, and source and target
-  visibility. The first compile required a retry with the UAPI export-
-  header macro.
-- **Phase 3.** Ran line-limited blame on both sides of the file move,
-  inspected the introducing commits, and checked release and `HEAD`
-  ancestry with `git merge-base --is-ancestor`. Reviewed file-scoped and
-  author-scoped history and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original
-  thread, cover letter, and upstream test descriptions. Direct web
-  retrieval failed, but b4 recovered the thread. Stable-specific
-  searches remained inconclusive.
-- **Phase 5.** Traced callers and callees in the local syscall,
-  verifier, compaction, and JIT code. Checked target validation,
-  privilege gating, subprogram-count gating, and `-EFAULT` propagation.
-- **Phase 6.** Checked `HEAD`, the Makefile version, relevant files
-  against `HEAD`, related local fixes, and dry-run patch application.
-  Initial sandbox reads failed because `/tmp` had exhausted its inodes.
-  The read-only checkout checks succeeded on retry.
-- **Phase 7.** Examined the last 20 path-limited subsystem commits and
-  the BPF build rules.
-- **Phase 8.** Checked the local `.config`, capability check, and JIT
-  error path. The helper test was host-side. I did not run an end-to-end
-  BPF load on a patched 7.3.6 kernel.
-- **Phase 9.** Compared the verified behavior, diff size, test evidence,
-  and applicability against the checkout’s stable rules. The decision
-  does not depend on an assumed crash, security impact, or stable
-  nomination.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, version, and project-memory
+location. No checkout-specific memory index was present. The subject
+search found the commit on `origin/master`; `git show` verified its
+body, author, committer, and trailers. |
+| 2 | `git show --numstat` and the unified diff confirmed one
+initializer, four insertions, zero deletions, and no function edits. |
+| 3 | Range-limited `git blame`, path-limited file and author logs,
+individual commit inspection, and release-tag ancestry checks
+established the sibling history and local prerequisites. Checked
+reviewer status in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read both
+thread messages. Direct lore HTML requests failed, including an HTTP 403
+on retry. The archive’s mbox endpoint succeeded for the board, author,
+and stable-list searches. Read the GitHub issue, its comment, and its
+attachment; the attachment contains application Git history. A further
+search found no test of this patch on `8D42`. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+DMI matching, probe order, thermal reads and writes, fan-table
+initialization, hwmon visibility and writes, and sibling entries. |
+| 6 | Checked `git describe`, the Makefile, commit ancestry, current
+source, and path history. Tested normal and extended diff context. Built
+baseline and patched `hp-wmi.o` in a temporary directory. Compared `nm`
+symbols and `readelf` strings and relocations to verify every board
+mapping. The tracked driver file remained clean. |
+| 7 | Checked HP Kconfig, its Makefile, the x86 platform maintainer
+entry, and the last 20 commits under `drivers/platform/x86/hp`. |
+| 8 | Cross-checked the reporter’s symptoms against the generic profile
+fallback, PWM visibility, sysfs permissions, and fan-table error paths.
+**Unverified:** post-patch firmware behavior on physical `8D42`
+hardware. |
+| 9 | Read the local stable rules and verified the candidate is in
+mainline release-tag ancestry. The recommendation rests on the
+documented hardware limitation and the verified local mapping. |
 
 **YES**
 
- kernel/bpf/fixups.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ drivers/platform/x86/hp/hp-wmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/bpf/fixups.c b/kernel/bpf/fixups.c
-index b39e6acfd002f..d35839cd8758c 100644
---- a/kernel/bpf/fixups.c
-+++ b/kernel/bpf/fixups.c
-@@ -653,12 +653,41 @@ void bpf_opt_hard_wire_dead_code_branches(struct bpf_verifier_env *env)
- 	}
- }
- 
-+/*
-+ * The address of a function might be taken by the code that is not dead,
-+ * while the function itself is dead code, since nothing calls it. Keep the first
-+ * instruction of such function, so that the address remains valid and differs
-+ * from the addresses of other functions. Make it a trap like
-+ * sanitize_dead_code() does.
-+ */
-+static void keep_funcs_with_addr_taken(struct bpf_verifier_env *env)
-+{
-+	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
-+	struct bpf_insn trap = BPF_JMP_IMM(BPF_JA, 0, 0, -1);
-+	struct bpf_insn *insn = env->prog->insnsi;
-+	int insn_cnt = env->prog->len;
-+	int i, t;
-+
-+	for (i = 0; i < insn_cnt; i++) {
-+		if (!aux_data[i].seen || !bpf_pseudo_func(insn + i))
-+			continue;
-+		t = i + insn[i].imm + 1;
-+		if (aux_data[t].seen)
-+			continue;
-+		memcpy(insn + t, &trap, sizeof(trap));
-+		aux_data[t].zext_dst = false;
-+		aux_data[t].seen = env->pass_cnt;
-+	}
-+}
-+
- int bpf_opt_remove_dead_code(struct bpf_verifier_env *env)
- {
- 	struct bpf_insn_aux_data *aux_data = env->insn_aux_data;
- 	int insn_cnt = env->prog->len;
- 	int i, err;
- 
-+	keep_funcs_with_addr_taken(env);
-+
- 	for (i = 0; i < insn_cnt; i++) {
- 		int j;
- 
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 5582feea3c365..12ef91eb846d9 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -328,6 +328,10 @@ static const struct dmi_system_id hp_wmi_feature_boards[] __initconst = {
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D41") },
+ 		.driver_data = (void *)&omen_v1_no_ec_board_params,
+ 	},
++	{
++		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D42") },
++		.driver_data = (void *)&omen_v1_no_ec_board_params,
++	},
+ 	{
+ 		.matches = { DMI_MATCH(DMI_BOARD_NAME, "8D87") },
+ 		.driver_data = (void *)&omen_v1_no_ec_board_params,
 -- 
 2.53.0
 
