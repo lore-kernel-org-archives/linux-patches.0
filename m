@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869635;
-	b=aTYgqjo9GO2/ScczlBnehQJgAzpgwWLjN5VbTLyVdFqWkw8abaEEIRLX4ingqsfBUFJ8
-	 b+ehFCzpFb483vU6heBb3ZDLtpYBMLwCmHXkLLuUa3KVBh3Oy+zFxzzYgoLUfP9pAGvEQ
-	 5B0wre0zQq8mE+S5aHT8pfnCwJvT37wuiwXhqkDa+/j0Yzb7MCHkAdyvnb1o3OtUq//hT
-	 6f5S2/0sP00nWboUphzhP1sfDg9rL2MEd1LY8U8pZrPkNhRGuHL2VziwkV0AREBB2bDoy
-	 r/pwXq+NFCae8gQk+VMftABgEbdII5WW3wdRNEkaDgeKdX8epfX3AiXi4UiQ23RyZzg==
+	t=1797869638;
+	b=v3RMG70RQmSxf6TqthV+yh6CJJcXwzbSCY0kXiIB4JDE6MW0wlIdWbVx/a+HIDCSSnrT
+	 RGpgqOJW1owQzGphovzV22riouh3hXK1T83vtvDtRlavXZVHDrQtyiXOiP3xmeyY1cOE/
+	 kCwNmPJed6/t8cDk2a/Mp/HCoiUATD2GI03wqocGa1acDfuqn55/XyRJ2/z2294HgWnCL
+	 oW5cYTeOcdQ6ifOUUo1Maazo36JBDxMbvJg5wXMn9T4D8RpWT1cP/lsGD6YSpZFFPjNM5
+	 QP/sghY5+WHEHoxIUFlGvxpO8zkExK6iZeSni/lO6vNeSfjkPguODvZLdBub1nCdRUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7mHp+/s3yETDrLgGClXBhd29+Ue2M0vMtBXWuVrRQ40=;
-	b=YvUaT67SNSG87bblu/HszGWjkc6Y0cKS+juTTKZppaNQRGCLXGDgCMJSnRYDn3Q1GTK4
-	 1/kxAxMROUmjFmBWz8F59L74ngzamnny2UtvdGU+IXYS2ijRgGvXXWEyOxzeuCIppA2hW
-	 3x1RYPi8LTXlNw766YJyzdAh/b0JzNAMEwKJAdkFbd8Hq8avKeaKtHTPyrtd4YkgMblsf
-	 YjN9bNq4Ozdc0KgR6BbupPNr0VjSrAjN90heynPwpn6P1Yy5q4n5N4FABhk2suA0b120E
-	 j2Idja23OzvGxMjug/7ROmlgqdyC+1ENR6TE7CNYcDXEtxmyZ7VVyy66EzWAddf5VGw==
+	bh=4cFNQ8hpbn17prww2cb0lpoEBWFdmsuLoNsEtCPAnzw=;
+	b=RD8FK1YVb19fTlUBAlqOcuTbs/jJUZwQiP5jtJ1MjmMgOkDHXQxtSEjpMxCyhPvvoh2x
+	 86faF8MahGX5R5RSv2WxdgNf+qRhP2hLsKjVagnrPGoycCF9ybQCaQywEncsiESpTmMka
+	 tEQLqTF1F4r1NR87KKKGPwiJWtZml2yPOo4u/q+8Hf6WAc442A/3btOPjrmhCCDHJijoI
+	 pe0PZYyA0WrRRiy8oOBTqlE4OKyprkgQcgc1m64NueP8mQpnV++L05bLwjJJ/kM7cwjH8
+	 ogqTUwpBJBSoXpVNocz9aDDnWlalXVe1laQMrVmqJxnBH0p5EsD4xqWhbX9LsITUUYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hdig30RN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/Iq5ZfR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 935B5606A31A;
-	Mon, 21 Dec 2026 16:13:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10253606A31A;
+	Mon, 21 Dec 2026 16:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hdig30RN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3AFA1F000DA;
-	Mon, 21 Dec 2026 16:13:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/Iq5ZfR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736F41F000D9;
+	Mon, 21 Dec 2026 16:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869635;
-	bh=7mHp+/s3yETDrLgGClXBhd29+Ue2M0vMtBXWuVrRQ40=;
+	s=korg; t=1797869637;
+	bh=4cFNQ8hpbn17prww2cb0lpoEBWFdmsuLoNsEtCPAnzw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hdig30RNkw0jIYOp+fCzA4ZzxvDIwWbc6F0wyPSJTZGgSe+9QWrvImrMAcX6TW3ze
-	 lQvlHcycou+KbJaC1QKLETzj89uJkY8c9lxyvlo2Igw9vV0cTuOm8sYWYE29XEEeWa
-	 G8N7lmcAiZwJjrt6+iw/GYrhX8iegSsPVojOr8Rk=
+	b=q/Iq5ZfRN4bkkZTGXxaGRCU4Kg+5PYKxRR7MkxUTVYeCwBOUP989vSIgKPJ3K085H
+	 cnO6KYrENrOXI4orgVv06yTpiBpXdGuupgRHuLNoUEdP1koK7lWTWUSqRhm4EtZUQb
+	 nXZLSZC0Zb9xiJkW6ck7cIoAfZl656cO/6cHIgWo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Artem Novak <artem122novak@gmail.com>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Ulf Hansson <ulfh@kernel.org>,
+	Michael Brunner <michael.brunner@noel.gv.at>,
+	Enzo Matsumiya <ematsumiya@suse.de>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 114/336] mmc: bcm2835: restore scatterlist after DMA setup failure
-Date: Mon, 21 Dec 2026 16:50:55 +0100
-Message-ID: <20261221155105.986167059@linuxfoundation.org>
+Subject: [PATCH 6.18 115/336] smb: client: fix -EACCES when creating read-only file without O_EXCL
+Date: Mon, 21 Dec 2026 16:50:56 +0100
+Message-ID: <20261221155106.010031228@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,79 +69,162 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Artem Novak <artem122novak@gmail.com>
+From: Enzo Matsumiya <ematsumiya@suse.de>
 
-[ Upstream commit 428260df6b8740cfbcbd83c6279109c996366d08 ]
+[ Upstream commit d07b26fe7c1c253b04aa4df4f89f4f3fb416df9e ]
 
-The DMA preparation path shortens the final scatterlist entry
-to reserve space for FIFO drain words.
+Non-root users get -EACCES when trying to create a read-only file,
+without O_EXCL set.  An empty file still gets created on the server.
 
-If DMA mapping or descriptor preparation fails, the request
-falls back to PIO, but the shortened scatterlist entry is left
-unchanged. As a result, the PIO transfer may omit part of the
-data, potentially causing corrupted or incomplete I/O.
+Fix this by setting FMODE_CREATED based on server CreateAction response,
+not on open flags.
 
-Restore the entry's original length and clear drain_words
-before returning to the fallback path.
+Reproducer:
+  # mount.cifs -o ...,uid=1000 //srv/share /mnt
 
-This issue was found while investigating a kernel panic on
-my Raspberry Pi server.
+As UID=1000:
+  $ (umask 0222; echo test > /mnt/file.txt)
+  -bash: /mnt/file.txt: Permission denied
+  $ ls -l /mnt
+  total 0
+  -r-xr-xr-x 1 enzo root 0 Nov 26 13:18 file.txt
 
-Fixes: 660fc733bd74 ("mmc: bcm2835: Add new driver for the sdhost controller.")
+Fixes: f1e3268126a3 ("cifs: set FILE_CREATED")
 Cc: stable@vger.kernel.org
-Signed-off-by: Artem Novak <artem122novak@gmail.com>
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Tested-by: Michael Brunner <michael.brunner@noel.gv.at>
+Signed-off-by: Enzo Matsumiya <ematsumiya@suse.de>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ sashal: Adapted the changes to the original unsplit cifs_do_create() function. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/bcm2835.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ fs/smb/client/dir.c     | 31 +++++++++++++++++++++----------
+ fs/smb/client/smb2pdu.c |  8 ++++++++
+ 2 files changed, 29 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/mmc/host/bcm2835.c b/drivers/mmc/host/bcm2835.c
-index c949a3eaae794..972070e5c1d3a 100644
---- a/drivers/mmc/host/bcm2835.c
-+++ b/drivers/mmc/host/bcm2835.c
-@@ -449,6 +449,8 @@ static
- void bcm2835_prepare_dma(struct bcm2835_host *host, struct mmc_data *data)
+diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
+index 8675edf73693d..69cef56c2c68d 100644
+--- a/fs/smb/client/dir.c
++++ b/fs/smb/client/dir.c
+@@ -178,7 +178,7 @@ check_name(struct dentry *direntry, struct cifs_tcon *tcon)
+ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned int xid,
+ 			  struct tcon_link *tlink, unsigned int oflags, umode_t mode, __u32 *oplock,
+ 			  struct cifs_fid *fid, struct cifs_open_info_data *buf,
+-			  bool *opened)
++			  int *opened)
  {
- 	int sg_len, dir_data, dir_slave;
-+	struct scatterlist *trimmed_sg = NULL;
-+	unsigned int original_len = 0;
- 	struct dma_async_tx_descriptor *desc = NULL;
- 	struct dma_chan *dma_chan;
+ 	int rc = -ENOENT;
+ 	int create_options = CREATE_NOT_DIR;
+@@ -195,7 +195,7 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
+ 	int rdwr_for_fscache = 0;
+ 	__le32 lease_flags = 0;
  
-@@ -480,6 +482,8 @@ void bcm2835_prepare_dma(struct bcm2835_host *host, struct mmc_data *data)
- 		for_each_sg(data->sg, sg, data->sg_len, i) {
- 			if (sg_is_last(sg)) {
- 				WARN_ON(sg->length < len);
-+				trimmed_sg = sg;
-+				original_len = sg->length;
- 				sg->length -= len;
- 				host->drain_page = sg_page(sg);
- 				host->drain_offset = sg->offset + sg->length;
-@@ -495,14 +499,21 @@ void bcm2835_prepare_dma(struct bcm2835_host *host, struct mmc_data *data)
- 				     &host->dma_cfg_tx);
+-	*opened = false;
++	*opened = 0;
+ 	*oplock = 0;
+ 	if (tcon->ses->server->oplocks)
+ 		*oplock = REQ_OPLOCK;
+@@ -218,7 +218,10 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
+ 				     oflags, oplock, &fid->netfid, xid);
+ 		switch (rc) {
+ 		case 0:
+-			*opened = true;
++			*opened = FILE_OPEN;
++			if (*oplock & CIFS_CREATE_ACTION)
++				*opened = FILE_CREATE;
++
+ 			if (newinode == NULL) {
+ 				/* query inode info */
+ 				goto cifs_create_get_file_info;
+@@ -360,7 +363,12 @@ static int cifs_do_create(struct inode *inode, struct dentry *direntry, unsigned
+ 		}
+ 		goto out;
+ 	}
+-	*opened = true;
++
++	*opened = FILE_OPEN;
++	if (oparms.disposition == FILE_CREATE ||
++	    (*oplock & CIFS_CREATE_ACTION)) /* SMB1 */
++		*opened = FILE_CREATE;
++
+ 	if (rdwr_for_fscache == 2)
+ 		cifs_invalidate_cache(inode, FSCACHE_INVAL_DIO_WRITE);
  
- 	sg_len = dma_map_sg(host->dma_dev, data->sg, data->sg_len, dir_data);
--	if (!sg_len)
-+	if (!sg_len) {
-+		if (trimmed_sg)
-+			trimmed_sg->length = original_len;
-+		host->drain_words = 0;
- 		return;
-+	}
+@@ -462,16 +470,15 @@ int
+ cifs_atomic_open(struct inode *inode, struct dentry *direntry,
+ 		 struct file *file, unsigned int oflags, umode_t mode)
+ {
+-	int rc;
+ 	unsigned int xid;
+ 	struct tcon_link *tlink;
+ 	struct cifs_tcon *tcon;
+ 	struct TCP_Server_Info *server;
+ 	struct cifs_fid fid = {};
+ 	struct cifs_pending_open open;
+-	__u32 oplock;
+ 	bool is_regular;
+-	bool opened;
++	int opened, rc;
++	u32 oplock;
+ 	struct cifsFileInfo *file_info;
+ 	struct cifs_open_info_data buf = {};
  
- 	desc = dmaengine_prep_slave_sg(dma_chan, data->sg, sg_len, dir_slave,
- 				       DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
- 
- 	if (!desc) {
- 		dma_unmap_sg(host->dma_dev, data->sg, data->sg_len, dir_data);
-+		if (trimmed_sg)
-+			trimmed_sg->length = original_len;
-+		host->drain_words = 0;
- 		return;
+@@ -538,8 +545,12 @@ cifs_atomic_open(struct inode *inode, struct dentry *direntry,
+ 		cifs_del_pending_open(&open);
  	}
  
+-	if (is_regular && opened &&
+-	    (oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL))
++	/*
++	 * @oflags is only meaningful before cifs_do_create().  At this point,
++	 * only the server response can tell us whether the file was opened or
++	 * created.
++	 */
++	if (is_regular && opened == FILE_CREATE)
+ 		file->f_mode |= FMODE_CREATED;
+ 
+ 	if (!is_regular || !opened) {
+@@ -601,7 +612,7 @@ int cifs_create(struct mnt_idmap *idmap, struct inode *inode,
+ 	struct TCP_Server_Info *server;
+ 	struct cifs_fid fid;
+ 	__u32 oplock;
+-	bool opened;
++	int opened;
+ 	struct cifs_open_info_data buf = {};
+ 
+ 	cifs_dbg(FYI, "cifs_create parent inode = 0x%p name is: %pd and dentry = 0x%p\n",
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index a8265b2b8e456..154de022f0068 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3262,6 +3262,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	struct kvec iov[SMB2_CREATE_IOV_SIZE];
+ 	struct kvec rsp_iov = {NULL, 0};
+ 	int resp_buftype = CIFS_NO_BUFFER;
++	int disp = oparms->disposition;
+ 	int rc = 0;
+ 	int flags = 0;
+ 	int retries = 0, cur_sleep = 0;
+@@ -3281,6 +3282,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	flags = 0;
+ 	server = cifs_pick_channel(ses);
+ 	/* reissue the same create: a durable reconnect clears ->reconnect */
++	oparms->disposition = disp;
+ 	oparms->reconnect = reconnect;
+ 	/* with no_replay the caller owns oparms->replay */
+ 	if (!oparms->no_replay)
+@@ -3342,6 +3344,12 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	oparms->fid->persistent_fid = rsp->PersistentFileId;
+ 	oparms->fid->volatile_fid = rsp->VolatileFileId;
+ 	oparms->fid->access = oparms->desired_access;
++	/*
++	 * Reuse oparms->disposition to let callers know whether the file was
++	 * opened or created.
++	 * Currently, this is only checked post-open by cifs_atomic_open().
++	 */
++	oparms->disposition = le32_to_cpu(rsp->CreateAction);
+ #ifdef CONFIG_CIFS_DEBUG2
+ 	oparms->fid->mid = le64_to_cpu(rsp->hdr.MessageId);
+ #endif /* CIFS_DEBUG2 */
 -- 
 2.53.0
 
