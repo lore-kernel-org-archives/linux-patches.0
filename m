@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875217;
-	b=4X8JaNe4ebq/EhHzHL/4ljLheM71AXv+GQ7HCe2YRBkX8qiPM6h4nxsvJWKJJs/R5YtW
-	 BfnmkD1BtilGkNqF8FHh/jCE24G4LOcTbt0fS/8/T1uEJXvAUzqu3okr4VCHvgA8UOmKA
-	 /EmZXKGp2KBaQFUMm8pzTWP0I58pkvWYznl4vaNJ9ERBER4vWEL25M2lj1xL/2WAKPjaJ
-	 MEUMZ5tRkhzYTRxKqdEGUQCVSEuScrGM/jDs8GnIv8/NWXPxeA1F/QawrfrVxOEkXkuPg
-	 dc4lA4BsVQdgMZGKij4wj3rtkNq4RbNTCiLg0PwOv1QNpVFZCDamsdBk6ITDKlo8T2A==
+	t=1797875219;
+	b=XqWN+rhraoGgHwzvMsw/QvJBzxwgT7q+ANlTwfryjwAnvJ4+S0K38ekIHI3pfmeNIVDQ
+	 AkBXxJ5sriMw4ofG/gLePc4VTtLElTNP6Zoc5vfA5H3A7lSR3+HkPWb+Q+IHJcREXHu9H
+	 wl24R0ZaNjO6SZp2QXLmIUuBJboH9qsb9a9mPg5cMjTAzID3qYnUwEQYUfj5enBVb2BCE
+	 0G1PTzWUO91zJtXHuvFkIvmpL/rK8h46S+HZYN6sqh73yjMHi8wJwKQhgDoAy9Fy/H+ji
+	 BgIcqKvi1L34uh60fAkcs3cMm3VUQs+hhJ6ZAALQDHxPoR8YP9+klGWdeS9Ob97cL/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875219;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=EOGyHr6HoRCLVYYhT6Ygk2MnotjN776igBWy3RvM2b0=;
-	b=jH+8aeBLqw4QoDNApxQQV4xF3y+3jvPDapSHXiWpRIeCGG3hrEvcHVvUErMM9gSElv+w
-	 vqMeSF/eahulyOakxgH8BFn8wDehkABz3yiVTKfgj8i4pBLDci1Iy4aVvg0lGw0q2CRDU
-	 ZPCJD63KptiAYyNQr+5o0Tha+g0KFknuxYzIC78U5/qf8cuQVqkzq6q66jalVaDpEk7vl
-	 oKRZiguhVcozdiNksuPQ0mutMgnG8AqR6PtM96gxyxMF+n2PmVNCJ0M4PvrzDPqPL1dPf
-	 1sMxvAuROclQETPIarZmAwGJ4+r0HiXR2Eh4pk3lP4HYJejIrjGbdBdx02hliPKcvQA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=vkFZxBIsEHKMY5UH/bd0UXu5CLVA7wwrjAJ91l7lr+M=;
+	b=QDsqdpOg7mHLy8ZXmmjETdKZJY1sVsd291Wq+16xbG0frwrGcutZMQ1FRFBTtQlk3tlW
+	 KW516dXOhN0IJcsUZ1V/GXK2rUwZ/Ek53Vute2Z4rlCEsaFCzOXvdBacwdxsrKgxBysM4
+	 lHePmnqZKe5XqoUEeDls+Vr+kPVsb2NnUjRikQ2QEn1H7hJU4HJKxiU6dWfB7rloTdbYm
+	 bkR3/O4MM3we7P+ZgtCVpMbutIrRFVixUxoTdFdsw2HwEoClTsF+3QP9p2r0Ch2H4/7Yc
+	 I/fzcTWBwawuMwPl4f6eH8zj+vUJv+VjhGG18azu1V/fNGbqEZxwbCXlAZzBJkIjcng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iJy/yguY";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W15VIm2F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4286074BEE;
-	Mon, 21 Dec 2026 17:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AAD618E609;
+	Mon, 21 Dec 2026 17:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJy/yguY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 804431F000E7;
-	Mon, 21 Dec 2026 17:46:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W15VIm2F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3FA1F00AE9;
+	Mon, 21 Dec 2026 17:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875217;
-	bh=EOGyHr6HoRCLVYYhT6Ygk2MnotjN776igBWy3RvM2b0=;
+	s=k20260515; t=1797875219;
+	bh=vkFZxBIsEHKMY5UH/bd0UXu5CLVA7wwrjAJ91l7lr+M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iJy/yguY+7z1BtX/fBheuFOxKZRON6MF/cPp5zCGmewSofTXq3Z0a576Nzri+g1h4
-	 pdnHVlptpMy/JCDK31LHRE8gGqaRgSOAxBSGHcha0zMB6DJVpCnlEB8DD9JQACNxji
-	 V2yZYFjbgaLonUHBcSyZ7Za7D0Kyh/uu7JMrb2+LMPjKDVeAt42NAksXAA4aMUHOF1
-	 X/FVV+rVGuUS40npTCNW1gaZ6j8X8C1IjNHhBD0avlVofDQA5LKdOuN4nGrSocBhZ2
-	 BF6iWGXLUgJhMcxvm6SOl2A4QPJ29JwVIr9kRFiBonqf1CfEyRvfR5Gk7cJYt0e06E
-	 rG88kNEdgV8Rg==
+	b=W15VIm2FFOfq4g3VfFuxzVEEAqVUA2bleKwTeosMxV09pCfD7NRiSE2t8BmeRd2y9
+	 tbuiX/hh+0jobN/5ho5hyiFCAv6THwa6BtpOb+9yF7y409V7q3hlxq4rgJwavhLJK/
+	 7O44BopJdadpkozDrLYyr0J4D7fDuk75c0prs5EDZ5GDyYPs0dakjYvfdU4sAdPxXF
+	 AmeKM0JAlVENRro4GTpnNAflHSUYd69jJbebrROlNxcYznImDk1t5fJ8dyKSEJQucx
+	 v1mbZUe53Umz6XjPA6pdczPQ5oZ0vOXVNMVVwpodsHmQQnaVTBFFJsbQXcoSX2uyKp
+	 so34wjsT+elQA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Sven Jans <skbotnl@disroot.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: qgroup: fix leak of qgroups in rb tree after failure to enable quotas
-Date: Mon, 21 Dec 2026 12:06:58 -0500
-Message-ID: <20261221171316.1184659-1103-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Support HP OmniBook 7 Laptop 16-bh0xxx
+Date: Mon, 21 Dec 2026 12:06:59 -0500
+Message-ID: <20261221171316.1184659-1104-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,282 +68,222 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Sven Jans <skbotnl@disroot.org>
 
-[ Upstream commit 1cf81f2196914c9a0ad192b68e1eb2ba7747a6d4 ]
+[ Upstream commit e72cc359a603d57ff3dd257404c551cb473f968e ]
 
-When enabling quotas we add struct btrfs_qroup items to the rbtree
-fs_info->qgroup_tree, however if there's an error during the quota enable
-operation after adding those items, we exit without removing the items
-from the rbtree and freeing them.
+The laptop has a malformed _DSD which causes the cirrus,dev-index
+property to fail to parse, so it needs to be supported using the
+configuration table.
 
-Fix this by calling btrfs_free_qgroup_config() on error, which also
-deletes all sysfs entries (it calls btrfs_sysfs_del_qgroups()).
-
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Sven Jans <skbotnl@disroot.org>
+Link: https://patch.msgid.link/20260824142209.4945-1-skbotnl@disroot.org
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: btrfs qgroup leak after a failed quota enable
-(1cf81f2196914), local tree v7.3.6
+I couldn't delete one scratch directory, `/tmp/e72-chain`: the safety
+check blocked it because it was the shell's working directory at the
+time. It only holds a copy of `cs35l41_hda_property.c` and five patch
+files, so you can remove it yourself.
 
-My verdict is YES. On its own the bug is minor: when quota enable fails,
-the btrfs_qgroup objects it allocated stay in memory until unmount. The
-patch is 7 lines, applies cleanly, and is safe on every path I traced.
-The stronger reason to take it: a later syzbot use-after-free fix in the
-same error block (58e844c3ba387) is missing from v7.3.6 and won't apply
-cleanly without this commit.
+## Verdict: YES for v7.3.6, but only together with the two later commits
+that correct this laptop's boost value
+
+The commit (upstream e72cc359a603d, in v7.4-rc1) adds a quirk-table
+entry that makes the speaker amplifiers work on one HP laptop. As
+committed, it sets the amplifier's peak boost current limit to 4500 mA,
+which the chip vendor (Cirrus) later called wrong. Two later upstream
+commits lower it, first to 4000 and then to 3500 mA. Neither has a
+Fixes: tag, so a Fixes: scan won't pull them in. They need to be queued
+explicitly in this order:
+
+1. e72cc359a603d (this commit)
+2. 85ef6509bfc1e ("Add support for HP OmniBook 7 14-hg0xxx", context
+   only)
+3. fd86c06ad6147 ("Add support for HP OmniBook 7 Laptop 16-ay0xxx",
+   context only)
+4. e0f6c0c60adc7 ("Override malformed _DSD properties for various
+   laptops", sets 4000 mA)
+5. 2aa774d278af7 ("Correct Boost values for several laptops with
+   overridden ACPI", sets 3500 mA)
+
+All five only add or change table rows, and they apply cleanly in that
+order on v7.3.6.
 
 ## Phase 1: Commit message
+- **1.1** Subsystem `ALSA: hda: cs35l41`. Verb "Support". It adds a
+  quirk entry for the HP OmniBook 7 Laptop 16-bh0xxx (subsystem ID
+  103C8E60).
+- **1.2** Tags: author Sven Jans; Link to the v3 submission
+  (20260824142209.4945-1-skbotnl@disroot.org); merged by Takashi Iwai,
+  the ALSA maintainer. No Reported-by, Tested-by or Fixes.
+- **1.3** The laptop's ACPI `_DSD` is malformed, so reading `cirrus,dev-
+  index` fails and the amplifier driver won't probe. The fix supplies
+  the configuration from the driver's table instead.
+- **1.4** This is not a disguised fix. It is a plain hardware quirk.
 
-- **1.1 Subject.** Record: subsystem `btrfs: qgroup:`; verb "fix";
-  claimed intent is to free the qgroups left in `fs_info->qgroup_tree`
-  when quota enable fails.
-- **1.2 Tags.** Record: Reviewed-by Qu Wenruo (btrfs qgroup developer);
-  Reviewed-by and Signed-off-by David Sterba (btrfs maintainer); author
-  Filipe Manana (btrfs maintainer). No Reported-by, Link, Fixes or Cc:
-  stable.
-- **1.3 Body.** Record: on an error after `add_qgroup_rb()` has run,
-  `btrfs_quota_enable()` exits without removing or freeing the rbtree
-  entries. The fix calls `btrfs_free_qgroup_config()`, which also
-  removes the sysfs entries. No symptom, stack trace or affected
-  versions are given.
-- **1.4 Hidden fix?** Record: no, it is an explicit leak fix on an error
-  path.
-
-## Phase 2: Diff analysis
-
-- **2.1 Scope.** Record: one file, `fs/btrfs/qgroup.c`, +7/-2, one hunk
-  at the `out:` label of `btrfs_quota_enable()`. Single-file surgical
-  fix.
-- **2.2 Before and after.** Record:
-  - Before: when `ret != 0`, only `btrfs_sysfs_del_qgroups()` ran. That
-    removes each qgroup's kobject and the `qgroups` kobject, but every
-    `struct btrfs_qgroup` stays in `fs_info->qgroup_tree`.
-  - After: `btrfs_free_qgroup_config()` erases and kfree()s each node
-    under `qgroup_lock`, removes each sysfs kobject, then calls
-    `btrfs_sysfs_del_qgroups()`. Its behaviour is a superset of the old
-    call.
-- **2.3 Bug type.** Record: memory/resource leak on an error path.
-  - The memory is not lost for good: `close_ctree()` (disk-io.c:4567)
-    calls `btrfs_free_qgroup_config()` unconditionally, so it is freed
-    at unmount.
-  - The objects stay reachable, so kmemleak would not report them.
-- **2.4 Fix quality.** Record: obviously correct, very low regression
-  risk.
-  - Whenever `ret != 0` at `out:`, quotas are not enabled:
-    `BTRFS_FS_QUOTA_ENABLED` and `fs_info->quota_root` are set only
-    after a successful commit, and from then on `ret` is forced to 0.
-  - Concurrent enable and disable are excluded by `subvol_sem` held for
-    write (lockdep-asserted).
-  - `btrfs_quota_disable()` already calls `btrfs_free_qgroup_config()`
-    under `qgroup_ioctl_lock`, so the locking context is the same as an
-    existing caller.
+## Phase 2: Diff
+- **2.1** One file, two lines added: one row in `cs35l41_config_table[]`
+  and one in `cs35l41_prop_model_table[]`.
+- **2.2** Before: `cs35l41_add_dsd_properties()` finds no match and
+  probing falls back to reading the broken `_DSD`, which fails with
+  -EINVAL ("Platform not supported"). After: the table matches HID
+  CSC3551 with subsystem ID 103C8E60, `generic_dsd_config()` supplies
+  the settings, and the amplifiers probe.
+- **2.3** Category (h): hardware quirk table entry.
+- **2.4** The match is limited to this one subsystem ID. The weak point
+  is the data itself: `boost_peak_milliamp = 4500` becomes `bst_ipk`.
+  Cirrus's Stefan Binding said on v1 "I don't think some of the values
+  in the table are correct either", and upstream corrected the value
+  twice (to 4000, then 3500).
 
 ## Phase 3: Git history
-
-- **3.1 Blame.** Record: in this tree the `out:` label dates from 2012
-  (5b7ff5b3c44687), `btrfs_sysfs_del_qgroups()` from 2020
-  (49e5fb46211de0), and the current `add_qgroup_rb(prealloc)` form from
-  2023 (8d54518b5e52e5). The leaky error handling has existed for many
-  releases.
-- **3.2 Fixes: tag.** Record: none present, so nothing to follow.
-- **3.3 Related changes.** Record: this is patch 3/6 of Filipe's "btrfs:
-  some qgroup fixes and cleanups" v2.
-  - Two related qgroup fixes are already in 7.3.y: fbf5826ca9ccd
-    (swapped blocks check, 1/6 of this series) and eda6dba2125b1 (`ret >
-    0` on qgroup delete).
-  - aad3c3c84f065 ("merge error labels", 4/6) is built on top of this
-    patch.
-  - 58e844c3ba387 ("fix use-after-free on quota enable allocation
-    failure") is built on top of that.
-  - 7d69a15748fe ("always remove quota_root from dirty_cowonly_roots")
-    follows later.
-- **3.4 Author.** Record: Filipe Manana is a btrfs maintainer.
-- **3.5 Dependencies.** Record: none; this commit applies standalone.
+- **3.1** The table and the property path have been in the tree for a
+  long time. The newest commit to this file in v7.3.6 is 6485da8579e2b.
+  103C8E60 is absent from v7.3.6.
+- **3.2** There is no Fixes: tag. The bug is in the laptop firmware, not
+  in a kernel commit.
+- **3.3** In mainline after this commit: 85ef6509bfc1e and fd86c06ad6147
+  (other OmniBook rows), e0f6c0c60adc7 (overrides for 10 HP laptops,
+  including 103C8E60 at 4000 mA) and 2aa774d278af7 (103C8E60 at 3500 mA,
+  in v7.4-rc5). None of these is in v7.3.6.
+- **3.4** The author is an outside contributor and owner of the affected
+  laptop. Cirrus wrote the corrections.
+- **3.5** The commit applies on its own (`git apply --check` passes,
+  hunk 2 at offset -30). The corrections need it, plus the two OmniBook
+  rows as context.
 
 ## Phase 4: Mailing list
+- **4.1** Versions v1 (2026-05-06), v2 (2026-07-09), v3 (2026-08-17) and
+  a v3 resend (2026-08-24); the resend is the applied version. Cirrus
+  confirmed the firmware is malformed. On v3 they said they were
+  "awaiting confirmation of the correct settings". On 2026-10-16 Takashi
+  took the patch for 7.4-rc1 after a long wait: "If this is really
+  breaking something, let me know. We'll fix up again before 7.4
+  release." The author then said that, as far as he remembers, the
+  Windows driver uses 3850 mA, while his malformed `_DSD` specifies
+  4500.
+- **4.2** Cirrus (Stefan Binding) and Takashi were both on the thread.
+- **4.3** Multiple users have this laptop and hit the bug: the author
+  (bugzilla 221479), Yufan Kuang (a duplicate patch), and Jon Harrison
+  on 7.2.5 ("Failed property cirrus,dev-index: -22 … Platform not
+  supported … speakers only play through the Realtek fallback and are
+  very quiet").
+- **4.4** The commit is standalone. The value corrections came in
+  e0f6c0c60adc7 and 2aa774d278af7.
+- **4.5** None of the five commits is in `~/stable-queue` (queue-7.3 or
+  releases/7.3.*). I found no stable discussion.
 
-- **4.1 Original submission.** Record: `b4 dig` matched [PATCH v2 3/6]
-  at https://patch.msgid.link/2435981dcde450de7ffedc604e39168c19c2c4ab.1
-  791046651.git.fdmanana@suse.com. v1 was posted 2026-10-02 and v2 on
-  2026-10-03. The v2 cover letter says only a comment in 1/6 changed, so
-  this patch is the same in both versions.
-- **4.2 Reviewers.** Record: Qu Wenruo gave a plain Reviewed-by on v2
-  3/6; David Sterba added his own Reviewed-by when applying. No
-  objections and no stable nomination.
-- **4.3 Bug report.** Record: none exists; the leak was found by code
-  inspection.
-- **4.4 Series.** Record: the six patches are independent fixes and
-  cleanups; this one stands alone.
-- **4.5 Stable list.** Record: UNVERIFIED. A `lei` search for both
-  subjects returned nothing (empty output, possibly a tooling or network
-  failure). Neither SHA is in `~/stable-queue/queue-7.3`.
+## Phase 5: Code
+- **5.1–5.3** Call path: `cs35l41_hda_read_acpi()` →
+  `cs35l41_add_dsd_properties()` → `generic_dsd_config()`, which sets
+  `hw_cfg->bst_ipk`. `cs35l41_boost_config()` accepts 1600–4500 mA, so
+  4500 is accepted.
+- **5.4** It runs at device probe, and only on machines with this
+  subsystem ID.
+- **5.5** The same pattern (malformed HP `_DSD` overridden from the
+  table) applies to the 10 laptops in e0f6c0c60adc7.
 
-## Phase 5: Code semantics
-
-- **5.1 Functions.** Record: `btrfs_quota_enable()` (modified);
-  `btrfs_free_qgroup_config()` (newly called).
-- **5.2 Callers.** Record: `btrfs_quota_enable()` is reached from the
-  quota-ctl ioctl via `btrfs_ioctl_quota_ctl` (needs CAP_SYS_ADMIN).
-  `btrfs_free_qgroup_config()` is already used by `close_ctree()`, the
-  `open_ctree()` failure path and `btrfs_quota_disable()`.
-- **5.3 Callees.** Record: the new call takes the `qgroup_lock`
-  spinlock, does `rb_erase`/`__del_qgroup_rb`, removes sysfs entries and
-  calls `kfree`. All of these are safe under the `qgroup_ioctl_lock`
-  mutex, which is how the disable path already uses it.
-- **5.4 Reachability.** Record: the error paths that run after
-  `add_qgroup_rb()` are:
-  - item insert, search or sysfs failures, all of which abort the
-    transaction;
-  - the ENOMEM on the root prealloc, which does not abort in this tree;
-  - a commit failure.
-- **5.5 Similar code.** Record: `btrfs_read_qgroup_config()` has the
-  same "sysfs-only" cleanup on error, but there `open_ctree`
-  `fail_qgroup` frees the tree.
-- **5.6 Effect of the leftover entries (side check).** Record: harmless
-  in practice. If enable is retried, `add_qgroup_rb()` reuses them, and
-  `qgroup_release()` has zeroed their kobjects so sysfs re-adds them
-  correctly.
-
-## Phase 6: Local tree
-
-- **6.1 Code present?** Record: yes. `git describe` = v7.3.6, and
-  `btrfs_quota_enable()` has exactly the pre-patch `out:` block.
-- **6.2 Apply.** Record: `git apply --check` succeeds; one hunk, offset
-  -2.
-- **6.3 Related fixes here?** Record: neither this fix nor 58e844c3ba387
-  is present (no `list_del_init(&quota_root->dirty_list)` in the enable
-  path). The syzbot use-after-free it fixes exists in v7.3.6:
-  `btrfs_put_root(quota_root)` runs at `out_free_root` with no unlink
-  from `dirty_cowonly_roots`.
+## Phase 6: This tree (v7.3.6)
+- **6.1** The file and driver path exist. Without the entry, these
+  laptops get no amplifier audio in this tree.
+- **6.2** The commit applies cleanly, and the five-commit chain applies
+  cleanly on v7.3.6's copy of the file, ending with 103C8E60 at 3500 mA.
+- **6.3** No other fix for 103C8E60 is in the tree.
 
 ## Phase 7: Subsystem
-
-- **7.1 Subsystem.** Record: btrfs qgroups, IMPORTANT tier (a specific
-  filesystem).
-- **7.2 Activity.** Record: actively maintained; many qgroup fixes
-  landed in the v7.4 cycle.
+- **7.1** HDA side-codec driver (cs35l41). Peripheral importance, but
+  these amplifiers are on many current HP and ASUS laptops.
+- **7.2** The quirk table changes often.
 
 ## Phase 8: Impact and risk
+- **8.1** Only owners of the OmniBook 7 16-bh0xxx are affected.
+- **8.2** It triggers on every boot of those machines.
+- **8.3** Internal speakers are near-useless: only the quiet Realtek
+  path plays. Severity medium; nothing crashes.
+- **8.4** Benefit: working speakers on a current laptop. Risk: the table
+  entry itself is very low risk, but the 4500 mA value is one Cirrus
+  called wrong. I could not confirm whether that value can harm the
+  hardware, and the author reported no problems at full volume. Taking
+  the corrections removes the concern.
 
-- **8.1 Who is affected.** Record: btrfs users who enable quotas.
-- **8.2 Trigger.** Record: a quota enable has to fail after qgroups were
-  added (ENOMEM, an I/O error, or an abort). Only a privileged user can
-  start it, and it is rare.
-- **8.3 Severity.** Record: LOW. Memory is held until unmount, and in
-  most of these paths the filesystem has already gone read-only after
-  the abort.
-- **8.4 Benefit vs risk.** Record:
-  - Benefit is low by itself, higher as the base for the syzbot use-
-    after-free fix 58e844c3ba387, which needs this commit plus
-    aad3c3c84f065 to apply cleanly.
-  - Risk is very low: 7 lines, and it calls an existing teardown helper
-    in the same lock context as an existing caller.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence**
-- For:
-  - a real, if minor, leak on an error path;
-  - fixed by a maintainer and reviewed by two btrfs developers;
-  - trivially correct, applies cleanly, and the buggy code is present in
-    this tree;
-  - a context prerequisite for the follow-up syzbot use-after-free fix.
-- Against:
-  - the leak is bounded and freed at unmount;
-  - there is no reported user impact.
-- Unresolved: whether 58e844c3ba387 will be picked for 7.3.y (it has no
-  Fixes: or Cc: stable tag).
-
-**9.2 Stable rules**
-
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | PASS (reviewed, in mainline since
-v7.4-rc1) |
-| 2. Fixes a real bug | PASS (objects stranded in the rbtree on error) |
-| 3. Important issue | FAIL on its own (low severity); value comes from
-the use-after-free fix built on it |
-| 4. Small and contained | PASS (+7/-2) |
-| 5. No new features | PASS |
-| 6. Applies to the local tree | PASS |
-
-**9.3 Exception category.** None applies.
-
-**9.4 Decision.** Taking it costs almost nothing, fixes a real error-
-path leak, and keeps the error block in line with mainline. That lets
-the syzbot use-after-free fix 58e844c3ba387, which does affect v7.3.6,
-apply cleanly; it also needs aad3c3c84f065.
+## Phase 9: Decision
+- **9.1** For: a quirk that makes existing hardware work, several
+  affected users, two lines, maintainer-merged, applies cleanly.
+  Against: the committed boost value is wrong by the vendor's later
+  finding, and the corrections lack Fixes: tags.
+- **9.2** Stable rules:
+  1. Correct: PASS for the code; the value is wrong on its own and fixed
+     by the follow-ups.
+  2. Real bug: PASS.
+  3. Important: PASS, as a hardware quirk exception.
+  4. Small: PASS (2 lines).
+  5. No new feature: PASS.
+  6. Applies: PASS.
+- **9.3** Exception category: hardware quirk.
+- **9.4** YES, with the follow-ups listed at the top. If it is queued
+  alone, v7.3.y would ship a 4500 mA peak current limit that Cirrus has
+  since replaced with 3500.
 
 ## Verification
-- [Phase 1] Read the commit message and tags with `git show
-  1cf81f2196914`: no Reported-by, Fixes or Cc: stable; reviewed by Qu
-  Wenruo and David Sterba.
-- [Phase 2] Read `btrfs_quota_enable()` in the local tree
-  (qgroup.c:997-1305), `add_qgroup_rb()`, `btrfs_free_qgroup_config()`
-  (qgroup.c:667) and the sysfs helpers (sysfs.c:2533-2633). Confirmed:
-  - the old `out:` cleanup only removed sysfs entries;
-  - `qgroup_release()` memsets the kobject.
-- [Phase 2] `close_ctree()` frees the qgroup config unconditionally
-  (disk-io.c:4567), so the leak is bounded at unmount.
-- [Phase 2] `btrfs_quota_disable()` calls `btrfs_free_qgroup_config()`
-  under `qgroup_ioctl_lock` (qgroup.c:1391-1411), the same context as
-  the new call.
-- [Phase 3] `git blame` on the `out:` block: labels from 2012,
-  `btrfs_sysfs_del_qgroups()` call from 2020.
-- [Phase 3] Commits after this one upstream: aad3c3c84f065 merges the
-  labels on top of this change; 58e844c3ba387 (syzbot use-after-free)
-  needs both in its context.
-- [Phase 3] `git describe --contains`: this commit and 58e844c3ba387 are
-  both in v7.4-rc1.
-- [Phase 3] `git log v7.3..HEAD -- fs/btrfs/qgroup.c`: only
-  fbf5826ca9ccd and eda6dba2125b1 are backported; neither this commit
-  nor 58e844c3ba387.
-- [Phase 4] `b4 dig -c`: found v2 3/6 and saved the thread. Qu Wenruo's
-  Reviewed-by is there with no objections; the cover letter says only
-  patch 1/6 changed in v2.
-- [Phase 4] Searched `~/stable-queue/queue-7.3`: none of the three SHAs
-  is queued.
-- [Phase 6] `git apply --check` on v7.3.6: applies with offset -2.
-- [Phase 6] v7.3.6 lacks the `dirty_list` unlink in the enable error
-  path, so the use-after-free fixed by 58e844c3ba387 is present here.
-- UNVERIFIED: `lei` lore searches for stable-list discussion returned no
-  output.
-- UNVERIFIED: whether 58e844c3ba387 will be selected for 7.3.y.
+- [Phase 1] Read the full message with `git show e72cc359a603d`: only
+  author, Link and Takashi's SoB tags.
+- [Phase 2] Read the diff: two rows added for 103C8E60, boost 4500 mA.
+- [Phase 3] `git describe HEAD` gives v7.3.6. 103C8E60 is not in HEAD.
+  `git merge-base --is-ancestor` shows e72cc359a603d, 85ef6509bfc1e,
+  fd86c06ad6147, e0f6c0c60adc7 and 2aa774d278af7 are all absent from
+  HEAD.
+- [Phase 3] `git show e0f6c0c60adc7`: 103C8E60 goes from 4500 to 4000.
+  `git show 2aa774d278af7`: 103C8E60 goes from 4000 to 3500, described
+  as "incorrect Peak Boost values".
+- [Phase 3] `git log 6485da8579e2b..origin/master` on the file lists
+  every mainline change after v7.3.6.
+- [Phase 4] `b4 dig -a` and `-w`, plus `lei q` on the author and the
+  duplicate patch: read every reply from Cirrus, Takashi, the author and
+  the users quoted above.
+- [Phase 4] grep of `~/stable-queue` queue-7.3 and releases/7.3.*: none
+  of the five commits is there.
+- [Phase 5] `cs35l41_hda.c:1938` calls `cs35l41_add_dsd_properties()`
+  before parsing `_DSD`. `cs35l41_hda_property.c:353` sets `bst_ipk`.
+  `cs35l41-lib.c:1034` checks the 1600–4500 range.
+- [Phase 6] `git apply --check` of the candidate on v7.3.6 passes. The
+  five-commit chain applied in sequence to v7.3.6's file succeeds and
+  ends at 3500 mA for 103C8E60.
+- Unverified: whether 4500 mA actually risks harming this laptop's
+  hardware. No upstream message says it does.
+- Unverified: bugzilla 221479 and 221185 were not opened.
 
 **YES**
 
- fs/btrfs/qgroup.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
-index 1fedd2a6a4610..67140e5a8bbdc 100644
---- a/fs/btrfs/qgroup.c
-+++ b/fs/btrfs/qgroup.c
-@@ -1291,8 +1291,13 @@ int btrfs_quota_enable(struct btrfs_fs_info *fs_info,
- 	if (ret)
- 		btrfs_put_root(quota_root);
- out:
--	if (ret)
--		btrfs_sysfs_del_qgroups(fs_info);
-+	if (ret) {
-+		/*
-+		 * Free all qgroups previously added with add_qgroup_rb() and
-+		 * sysfs entries.
-+		 */
-+		btrfs_free_qgroup_config(fs_info);
-+	}
- 	mutex_unlock(&fs_info->qgroup_ioctl_lock);
- 	if (ret && trans)
- 		btrfs_end_transaction(trans);
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index 272421d1bc8bf..5c390ffbe74c9 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -85,6 +85,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+ 	{ "10431433", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "10431463", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+@@ -541,6 +542,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "103C8C6A", hp_i2c_int_2amp_dual_spkid },
+ 	{ "CSC3551", "103C8CDD", generic_dsd_config },
+ 	{ "CSC3551", "103C8CDE", generic_dsd_config },
++	{ "CSC3551", "103C8E60", generic_dsd_config },
+ 	{ "CSC3551", "104312AF", generic_dsd_config },
+ 	{ "CSC3551", "10431433", generic_dsd_config },
+ 	{ "CSC3551", "10431463", generic_dsd_config },
 -- 
 2.53.0
 
