@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870197;
-	b=gIcLsxVjAQIWYbvylm2karS8qon6Wn5U59gi39pDPP4cGT8euxbjsE1DwDbirtFt5Mop
-	 CHPIF0menYz6drzWngyUhdPlHj1U2QuiV8okn3esnU3D69WNL7GnBIKLYWHDNd5JStXVF
-	 S2C5XDbmbEjoKUpwXmGxaknrdOlknX6FqvVp5BGiWbBIEsiMjspo9oXh3ARbTOVo0bBmB
-	 FVftOES9FTFtG/4ZH0c1cKcXI2+BToIEYSOaRmFq55NBVStBPCyAJeLVx9CfgVchwCIlp
-	 5QV/FCjNFkB5sVxPt/drkhOJpNAn2EQAct/5Ary1bsgRclQJqGzU78F17ow4fRRRofQ==
+	t=1797870200;
+	b=F+zESUMiAFgSbkXeg1JcG7HTq6kGiuM6561nd/lrzPQ78+DsK+rKnMv9ubMQorPCq7Ta
+	 kn3CI9JOtB54Zcmzz4AiJX6Z8DZQOOU5E1oyo8+nv1RSBoVqJz9azFCjHBB25q2/XLfby
+	 2/0Umh4rjnMjvYzIApyGA/F5yqMwRuqNvFc5SHZsd+sBv/qJPqyARHIxDnA3V+pu4XArt
+	 MMdwxQfuyal0DGgXZUL85UMUl2Lhn8/Mger3PO0TW9J771X2X1w2oQDWRSqcP5IgtwlRC
+	 itbWNG02IqxQzvMsyzlZP+AyP5LhDp6l91bjYnjV85fpN/gQ4O2wbMPkoKbeUxnzzJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870200;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gfJNzmIR5eT/OusLQPZ6tWr0aONeSuSsW2bdmOtf544=;
-	b=SzeFBPqYZnhHa0HIVwxpdviIx+KjQTFJsw8EdxwKSL82kOH7cEdwrbSdVn0Fy8HZWWNn
-	 zcjs7BwLhx7DEm5Sa+FyNtpYUGzhie4RJwx/r0nvo7jQ6EIKJ+Qwx1l72D+G5RsdvU+Ry
-	 3v1QxPr+FfVEkYQJSg/ncoSdwJXtfW2wJgHKp0dTsEsjVyylvNSxuX1ZHPKvetn0gu7hC
-	 VHUqEcE8aDMo4outGJre3fsVeyaPSFRfQxuCI/Hnq6F39HVJuJlRra4wfWGlRb/rjk8al
-	 4TfjPGiuzN81clFzpfR+4JuE7HR6dem9dBPxXad49QzPRBIiH1FgY2zp/cSo/lCakXg==
+	bh=26kNNiQZKrjHqONSyjEKdCr1iA+StO6gNiugdXWqFXw=;
+	b=X9tAbtMmy4KRsPsEyUTnKoQ0a05E6rqX6azXDUOXzti5hIEewM6yRq+1c2kkqcL+W9GT
+	 1cWX810RDh7ZJ9T7x2pVgo2kUfobXnU+hUP/Pz9uRu4dLSXD9ywY8ChrznSyibweT1oxp
+	 lFtY60sS/uJ5MnC0a80yVufWi2K8YjewMddouUmfIoPPvgQlwkVx4rhLZJVBMCGmJrDDo
+	 r5/1p/WLlgk36hpmbzP01ED9O4VIdeOLB0jhG4lPb3uxhdpmtGQ6do1P1L9PLaSU8O7tM
+	 zGO8K79y0WgGW2E2DKg6BFnUsOnENC8I6uPtPdLkDGIPZJgTdGOUb1pA7FGAC1t30NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fBAwx/D0";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N4OhVllR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5295606A333;
-	Mon, 21 Dec 2026 16:23:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44DE7606A31A;
+	Mon, 21 Dec 2026 16:23:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fBAwx/D0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32ABB1F000D9;
-	Mon, 21 Dec 2026 16:23:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N4OhVllR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BB51F000D9;
+	Mon, 21 Dec 2026 16:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870197;
-	bh=gfJNzmIR5eT/OusLQPZ6tWr0aONeSuSsW2bdmOtf544=;
+	s=korg; t=1797870200;
+	bh=26kNNiQZKrjHqONSyjEKdCr1iA+StO6gNiugdXWqFXw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fBAwx/D0BreYKgbFOTvO2wKfHpIqvSuQapF4EzqIJii52bEbu7M4MgHNZsxs3+1JF
-	 Kbq5YYnmPO4GRy1N6BJMHuqCh7Iyg2pKiiRgoxudCcKmRsoPfcTTMgpdsijINZrGdt
-	 qjrEt1696ouPBP6qDlkSzSQjV61PJQCCGc8v2FJw=
+	b=N4OhVllR4ubhFqnNQ9cSwam+CvTavvZrgBK4qjbpQItLg10hVjR4RiuttBZkSxuog
+	 2RwG02mO9TMrMPCCj6229TpjLf7hNZhTRjP71KcPo9/dfsSPTmU5wF+1mXbD0oL4T5
+	 jHpk2NqvwvZar3uIipmNmJJbj4GYvjluPN2T+iC8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Jinyang He <hejinyang@loongson.cn>,
+	George Guo <guodongtai@kylinos.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 323/336] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
-Date: Mon, 21 Dec 2026 16:54:24 +0100
-Message-ID: <20261221155110.896395177@linuxfoundation.org>
+Subject: [PATCH 6.18 324/336] LoongArch: Fix PCALA64 relocations across a page in modules
+Date: Mon, 21 Dec 2026 16:54:25 +0100
+Message-ID: <20261221155110.921292927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -70,84 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: George Guo <guodongtai@kylinos.cn>
 
-[ Upstream commit 7655122a008a496b160de6d422919bfc0dfe5295 ]
+[ Upstream commit c04d2157ec0a5a9034af5eb2bc4114821e08ac51 ]
 
-With SYN cookies enabled, a port-based MPTCP signal endpoint can stop
-accepting new subflows until it is deleted.
+The extreme code model builds an address with
 
-Nobody calls accept() on the listener that the in-kernel path manager
-opens for such an endpoint, so it must create only MP_JOIN subflows,
-which never enter the accept queue. The listener is marked pm_listener,
-and since commit 3d041393ea8c ("mptcp: prevent MPC handshake on
-port-based signal endpoints") subflow_check_req() refuses a SYN with no
-MP_JOIN option on it. But a SYN cookie does not record the MPTCP option
-of the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child
-from the options of the ACK, without looking at pm_listener:
+  pcalau12i  rd, %pc_hi20(sym)
+  addi.d     rt, $zero, %pc_lo12(sym)
+  lu32i.d    rt, %pc64_lo20(sym)
+  lu52i.d    rt, rt, %pc64_hi12(sym)
 
-    ACK with a valid cookie and no MP_JOIN option
-      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE
-        which stays on the accept queue until the endpoint is deleted
-          once the queue is full, the listener drops MP_JOIN SYNs too
+Modules use it for per-CPU variables.
 
-These children also hold a reference on the netns: since commit
-724ee40d2dda ("mptcp: pm: don't let listeners pin their netns"), they
-are what keeps it alive for ever once its last process is gone, unless
-somebody deletes the endpoint, as noted by Clashiko on that commit.
+LoongArch psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
+relative to the page of the pcalau12i as lld and BFD do, but currently
+apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
+When the sequence crosses a page boundary and the 32-bit offset to the
+symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
+that are off by one, and then the sequence silently addresses the wrong
+memory.
 
-The fix used here is to refuse an ACK with no MP_JOIN option on such a
-listener in mptcp_subflow_init_cookie_req(), so that the request sock is
-freed and the ACK is dropped.
+LoongArch psABI requires the four instructions to be adjacent, so the
+pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
+Use its address for these two relocations.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-a client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the
-listener of such an endpoint. Without this patch, its accept queue
-stayed full, and another client could not create its additional subflow,
-even 130 seconds later:
-
-  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.
-  [...]
-  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works
-  --- V, after that try of C2
-      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024
-
-With the same reproducer, adapted to delete the namespace of the
-listener after a few of these ACKs, this namespace was not freed:
-
-  srv: listener of the endpoint: Recv-Q 4
-  srv: deleted, then NOT taken down after 60 s
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment, the details are in the commit message. Commit
-  message: how the issue was found, its symptoms, and the netns pinned
-  by the queued children. ]
-Reviewed-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
+Reviewed-by: Jinyang He <hejinyang@loongson.cn>
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+[ sashal: Kept the existing 64-bit-only form of apply_r_larch_pcala() with an s64 stack and no CONFIG_64BIT guards. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/subflow.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ arch/loongarch/kernel/module.c |   29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -313,6 +313,11 @@ int mptcp_subflow_init_cookie_req(struct
+--- a/arch/loongarch/kernel/module.c
++++ b/arch/loongarch/kernel/module.c
+@@ -313,12 +313,33 @@ static int apply_r_larch_b26(struct modu
+ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
+ 			s64 *rela_stack, size_t *rela_stack_top, unsigned int type)
+ {
++	s32 offset_hi20;
++	Elf_Addr pc = (Elf_Addr)location;
+ 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
++	Elf_Addr anchor;
++	ptrdiff_t offset_rem;
++
++	/*
++	 * In the 64-bit sequence
++	 *
++	 *	pcalau12i  rd, %pc_hi20(sym)
++	 *	addi.d     rt, $zero, %pc_lo12(sym)
++	 *	lu32i.d    rt, %pc64_lo20(sym)
++	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
++	 *
++	 * the upper bits are relative to the page of the pcalau12i, not of
++	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
++	 * boundary, so compute them from the pcalau12i.
++	 */
++	if (type == R_LARCH_PCALA64_LO20)
++		pc -= 8;
++	else if (type == R_LARCH_PCALA64_HI12)
++		pc -= 12;
++
+ 	/* Use s32 for a sign-extension deliberately. */
+-	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
+-			  (void *)((Elf_Addr)location & ~0xfff);
+-	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
+-	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
++	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
++	anchor = (pc & ~0xfff) + offset_hi20;
++	offset_rem = (void *)v - (void *)anchor;
  
- 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
- 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
-+
-+	/* PM listeners only take MP_JOIN, like in subflow_check_req() */
-+	if (unlikely(listener->pm_listener) && !opt_mp_join)
-+		return subflow_reset_req_endp(req, skb);
-+
- 	if (opt_mp_capable && listener->request_mptcp) {
- 		if (mp_opt.sndr_key == 0)
- 			return -EINVAL;
+ 	switch (type) {
+ 	case R_LARCH_PCALA_LO12:
 
 
