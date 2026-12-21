@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869282;
-	b=qQRJx7NucEFmdwR+w0HsPkP7Ad3t8YxmyQsSsPMJGNNKqGiVPl2E8ylzAbaN59/XqXER
-	 GUgB6czT1xksaHVnFk8oAh3ybxb5NMRcl1N8R45SSLyOjjXVoYpZUmtwJPtvRmxDBd/Ub
-	 mcKYUXSkE0je0CYtZs800R15lIjhokWlHKDlBjcKBAK0CA3ZTZktp4ZCI1bWLwqh8QOh8
-	 ngDRd1DkLi99qEJycOq5XzKN0SYK497hoarhtfcq1E1lirVG58smYU7ofZNRrE3b1r0Qs
-	 dmRsYFRQZ5jM1plZl5Va9EeXUN/s1dIV+JLy9IAtfCDcTdMiSEQuzvz7242Jg09EgOQ==
+	t=1797869284;
+	b=nOers1gwX7UrxqioNiUOVkJ6hLrqwKt7uTuJhKyH1xqR1cn9HoRBiOJHHi6rS0O9VgJp
+	 5pAlvc/z3b8ua+qx9mzXmSQY/pOT4bXlw8/P54p2C2zAjPyUq640uB12rveCNH1Tgjgrt
+	 aa/ynw6nyYxEEUbQDhfF7m8R/X4ofTVe04reISq1CWzuKRSlm2YjOTqzZ99LeRPU/hC22
+	 DE7qyDD15u0Huc9KD2BJj94Ut7k4feehcB5dAECDk8bJjyT6v8GN6LCfikQht32lwCSRs
+	 UKixlSQcrmyJFOJiEZOg4E+v6ENn2YA8Ano9BKz0Ac4njO0rzVEmFKrwd7BpSbBjONQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nPQMCz85UR/4vhcRbjXo1IjjMGNXTmpV5SffvXl1JQ8=;
-	b=qVOmauR0Vl3LUf2k9o1gMei6Pqq6o+/j6nLwyHUHhuYiWHBD0wH9l5lM/suc/1TmwFos
-	 BINu60jYtYLX7lTSXNZgvYZ8tphs07tb+xiuEhmIHekGbP9iX89u4vxlTZGZK8fRiLgV0
-	 ZmiPngSjLC1qaOUNzJKCM3f24gMhrAxtJ2vxq11WAV7xFA+BiqqKoio9vs+sBdtZ9MmNC
-	 EktDYNqW2aaiLQon2W2DP4aa2MPj09qadTC6r1ys6TCfkmLsUUXd5vy8/RHritoASNzbG
-	 TmxBeeerfCBITFBlDrbrCioPedXlRmepLGanrhl2f0FOXFkDFtrApocFo3+csPlhQKg==
+	bh=AFVgLK1xkPzrbCQ60pocwkU4Cq3Nkza+FJgbNcMaVqw=;
+	b=39jbqtrX3ANHm72qOXFy8qwDMbi/4MWmcs64Wqlq/NS9c8Cv1JehJgvPw5oXAqVoFYTv
+	 ywybjsppHI4c7aZCH537wF6Jn9bRGqh5FhVRI366Q5xBDKV9O52+zTVHjYSRZfixAlTD/
+	 hZPPUK2FptnYG3Oq25DZcpNwTGP+Bja2oDRuMM9rPGAP/nxYXi3SNbukZY/gA8yr7dAoY
+	 JZBW2OC5Ne7kqhCSpSjIRfnSBQiOYvGsKiNVwfm3c7OkqvuByh2Aj9KcxXciaFZ4jynsX
+	 EcTFFBv7WdAIa4esCZzRDIRvh6ry0quTbgJ2OOOqyOvAuLVDG/pvha6qtnBeLoxiAHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLjRkHsc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RlJH7HOC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D32B606A31A;
-	Mon, 21 Dec 2026 16:08:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBFD9606A31A;
+	Mon, 21 Dec 2026 16:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lLjRkHsc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5911F000D9;
-	Mon, 21 Dec 2026 16:08:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RlJH7HOC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38AE71F000DD;
+	Mon, 21 Dec 2026 16:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869282;
-	bh=nPQMCz85UR/4vhcRbjXo1IjjMGNXTmpV5SffvXl1JQ8=;
+	s=korg; t=1797869284;
+	bh=AFVgLK1xkPzrbCQ60pocwkU4Cq3Nkza+FJgbNcMaVqw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lLjRkHscjjdViXk0ONr07WjhEORIswWCmttBzlXKUJt64Au20qE7dp1BIzzlA5rIc
-	 j2ympQWrHsKcIdN2RpD75uE7u8IV3Ni2i+s5SQVv/PncPM3A/W1nyZm3fnl5HJNYWj
-	 OX7cqGjqnuH8a0taA9jAS24pHj1UBb8z+KcZwbCM=
+	b=RlJH7HOC3SoH+ZZsej+uxVWbavyecW7vDSaBGasjgNBezR+x4MH8jWtN/WB/TbAhI
+	 zivkePbmxmNGUTLz6U11IFW6JkLVJW5izQt42blhZBy7edLNnVutG+XZJA8es2h3Ch
+	 qVB1+XaTNk1S44b7vflOtlnyOg3Pvtpn3g12ssIY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Tianyi Gao <tianyi@cloudflare.com>,
-	Simon Horman <horms@kernel.org>,
+	Manas <manas@hacktron.ai>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 334/359] veth: wait for in-flight XDP before unregistering rxq with GRO on
-Date: Mon, 21 Dec 2026 16:53:54 +0100
-Message-ID: <20261221155113.783877444@linuxfoundation.org>
+Subject: [PATCH 7.3 335/359] tcp: fix divide by zero in tcp_rcvbuf_grow()
+Date: Mon, 21 Dec 2026 16:53:55 +0100
+Message-ID: <20261221155113.805662213@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,50 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tianyi Gao <tianyi@cloudflare.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 41c6ccdec670217047a390d35c2c86289a7cb470 ]
+[ Upstream commit 484e57d2728ce26614e362891e2567e84245eab3 ]
 
-veth_disable_xdp() clears rq->xdp_prog and then calls
-xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
-period between the two steps. A NAPI poll may have loaded the old
-program before it was cleared, and the program still uses rxq->dev. With
-GRO off or the device down, veth_napi_del() calls synchronize_net() in
-between.
+Manas reported a divide error in tcp_rcvbuf_grow():
 
-But when GRO is on and the device is up, veth_disable_xdp() skips
-veth_napi_del(), so nothing waits for a grace period. Then a program
-that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
-such as bpf_fib_lookup(), dereferences a NULL pointer.
+  Oops: divide error: 0000 [#1] SMP DEBUG_PAGEALLOC KASAN NOPTI
+  RIP: 0010:tcp_rcv_space_adjust+0x352/0x9e0
+  tcp_recvmsg_locked+0x1c72/0x2e70
+  tcp_recvmsg+0x28f/0x780
 
-Call synchronize_net() in that case too.
+tcp_rcvbuf_grow() divides by the previous tp->rcvq_space.space value,
+which can be zero. tcp_init_buffer_space() initializes it to
+min3(rcv_ssthresh, rcv_wnd, TCP_INIT_CWND * advmss), and rcv_wnd can be
+zero at that point, for instance when TCP_REPAIR_WINDOW was used on a
+socket in SYN_SENT state.
 
-Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
-Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
-Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261210185239.38424-1-tianyi@cloudflare.com
+The first recvmsg() copying data after an RTT sample then crashes.
+tcp_data_queue_ofo() calls tcp_rcvbuf_grow() too, so the same division
+can be reached from softirq context.
+
+When there is no previous sample, assume the sender doubles its rate,
+instead of dividing by zero.
+
+The report does not state how the issue was discovered. It came with
+a C reproducer (connect() with the SYN-ACK held off by a socket filter,
+TCP_REPAIR_ON, TCP_REPAIR_WINDOW with rcv_wnd == 0, TCP_REPAIR_OFF_NO_WP,
+then send/read 48000 bytes) which needs CAP_NET_ADMIN in the netns and
+no kernel modification. The reproducer kills an unpatched guest at the
+first read() and runs to completion with this patch.
+
+Fixes: c3916ad9320e ("tcp: smoother receiver autotuning")
+Reported-by: Manas <manas@hacktron.ai>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261216123615.208371-1-edumazet@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/veth.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/ipv4/tcp_input.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/veth.c b/drivers/net/veth.c
-index e28158001183d..279fb2889b859 100644
---- a/drivers/net/veth.c
-+++ b/drivers/net/veth.c
-@@ -1232,6 +1232,8 @@ static void veth_disable_xdp(struct net_device *dev)
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 9cbdbabbdf0f6..92d3dd1266393 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -940,9 +940,12 @@ void tcp_rcvbuf_grow(struct sock *sk, u32 newval)
+ 		 * but will avoid sk_rcvbuf inflation and poor cache use.
+ 		 */
+ 		grow = div_u64((u64)rcvwin * rtt_us, rtt_threshold);
+-	} else {
++	} else if (likely(oldval)) {
+ 		/* slow start: allow the sender to double its rate. */
+ 		grow = div_u64(((u64)rcvwin << 1) * (newval - oldval), oldval);
++	} else {
++		/* No prior sample (zero initial window): assume doubling. */
++		grow = (u64)rcvwin << 1;
+ 	}
+ 	rcvwin += grow;
  
- 	if (!netif_running(dev) || !veth_gro_requested(dev))
- 		veth_napi_del(dev);
-+	else
-+		synchronize_net();
- 
- 	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
- }
 -- 
 2.53.0
 
