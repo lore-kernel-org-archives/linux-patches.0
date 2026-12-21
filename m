@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874741;
-	b=f62mC9IySLibJ9QUkw0ZK92t0HhmoNWkBk0e/gSyIEdDzfRe9ZPwXPChS1wog0hBnLNJ
-	 XH0OAdhPXNC7IX4Z21kOwzBpjJGWi83xHk9VFy4iZ/kFIOaZegYSB2wfDi1STa1bWQGS0
-	 arEPbdYoT9PflCQ1urWbYVBkqUcZW0/VAdiqGLYCprIuECsS+jp/rBXWjY5NaNSZBwLbB
-	 Fhbt/4l6RjHfIAP3N+4j+TVKF61uZvIuq9EM/7VEWtneU8k5JEgjHgX9Lk0RgGnyhLruH
-	 vBaRyffXVXXrqmN2QlfXdM90Qofh/MIc+gPLYUG/iL2dj/Yb19VyuN1Xanmpp9jWKog==
+	t=1797874743;
+	b=czN4HdOYueqlFNs80dtDXPSHQrRN1NwGvXiW0MPX65qC0yIpvonOtfvk5GWa3knNoEFJ
+	 y+U3XvsK6bMXNmnHQV3a/6QO/66fY8G94wiy0IaRms5mxbOUDKMfXkzuXrPWrEJlZ6zfi
+	 J7PlEnXdOIzN2/2XdYJYxJ85gfSuAwwt6uzenbtoYDjFjsESDx7VhHUf9WyqZzPA02zME
+	 22RrWdPGSXbs49jaxXwgWKSFOhC09qqvkIgCvaaewRznNcxPjPk191S1YG/+J5/p5Lmo2
+	 0ax3PxF/sGDcqBls+sKTUmwBNtNNOzjTex97yN82UC5+yiWD2E1+X1woZRqSHuiZu5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874743;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
-	b=IMMO5Lts0MKlQsJ1BJypIZnTLeMMJkUYt/tjqkkhd0/y/fgwKVNQc3P9pDYRfRl4rI1z
-	 oAARWgzq2bi3lzktMfFgoUvaZc4QhqWC6R937ecgBta6mYiC4xhXIX83dML9wKSruHatI
-	 7u4kOGhT+sp8yXbtPiGM5nTS8Po76YUQf+aQN3zJXRY51HQ2MCAz4Vj03+Q/yyA353efG
-	 dEu6vqx6ziABAnVJGmL74P6Rm0XswwcD/teH0vfjDMkayeXXeQE3020VzxIBJ8gb6mC23
-	 w0nFlftr/W/cxMVJQaz2tmKxvKtkDjQJKNYjAR/12TMG4StMvHDY3cEozxla0ieqhYQ==
+	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
+	b=cjIvQ6OILZKG9P/14KJXf6U42oAdPq0OFXc5fjoTwAV+YKA9K5xuYzjsAk3sXZ7Q+K11
+	 IbYvHTreEpe8L8nCPlyPG1rSLyrZGZRinCMjiJYfmhzcjQttmROEsEkpIgZQvUCHnAicD
+	 ZpvaC605+NOYFRbEJvr6A+w5qtx9fjz3n3Ia4QbkJHVwG+EZStC5Ka9Cq7ip1xVjzY8Dw
+	 f8TdwtYRlFHV4be6UAfIngB72KsNfDjdirPzQ+AFSgXwOypUGx5Zs4YnxEYpdIq0Nb8Eh
+	 yBXgDZA2w+GK65RRgEvpiH+2kwPE/32+IgkarEr9ygZVssdESFGTX+31pU3XLhYPOrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F03606B9B5;
-	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E38760B83FA;
+	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmlj5FXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0441F000E7;
-	Mon, 21 Dec 2026 17:39:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24C1F000DA;
+	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874741;
-	bh=cVdrxPQHxVGdhJu9oV4KQhRBwFUE/1hB8LzcwNREngc=;
+	s=k20260515; t=1797874743;
+	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qmlj5FXWhTL4FxoL7T+Rkr7qNK/J6Fgu32v57AdAuJablepHOIEJ9JMorPUy4yRhg
-	 yQ1/ZtEjmbx6X7MRLrE3oFd8S7wAJ+o6I1ZXA2ugJMA0g6+rrlxHCFAlykO7HC14ZP
-	 FBW+KRPlwWDh1W9QgPdn2UAnHEgttOLOIPBwkcSe/dis2efB2/p5kHpieXrLHkeg7c
-	 6ItBCWmwFp+zjKTnk9ANb3y3HWG+S6oFfhkHkd6iBN2takC5EI7RtJEJahM+qKV3wR
-	 g2wVlLiVptDPbBqaiFG9RV3hO9KTuvwjrvQJd6QX+1VTviBn6WkVl1m/VItErkHYZ7
-	 GgXaRCRbtZNkg==
+	b=JqNUiM8aaLpXnl1cgIXBEBLkOaQKuPzNh4wGKpsusKP/nXiz9wbKLBftwdJGWIh2p
+	 BCrZnPtcftUpGjMJ0xKJl9TuN9YOopszYWXOnYdA7mxmhGTO1Aank7xCfy9mMI2p01
+	 hAUCkxAdWX03X12mpLvynaypclx98zSPSPUXYabMDilBZmEK1mRoRHfIOlpCz8CHqt
+	 3X7d+PHG0q7aZtwmcV58KbPcfAiKArq5bhwOBbFtmeQ9DZ5mNKnENrhara7ZW5QmrX
+	 sM78mlqJpgjetCddqnirenQYuB0uFZjeoDOVm3VxpM077KpGEhalHs0maFte0s53oO
+	 P9nYf+08RqRgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lincoln Wallace <locnnil0@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	heiko@sntech.de,
+	linux-scsi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] doc: fix LSM ordering description for /sys/kernel/security/lsm
-Date: Mon, 21 Dec 2026 12:02:30 -0500
-Message-ID: <20261221171316.1184659-835-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: rockchip: Improve RX noise immunity
+Date: Mon, 21 Dec 2026 12:02:31 -0500
+Message-ID: <20261221171316.1184659-836-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,308 +74,303 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lincoln Wallace <locnnil0@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
 
-[ Upstream commit 7dfacee94c9cac9e62149791f91ce7777d6d870e ]
+[ Upstream commit c84374cf4d2cb0c6efff91f7a37e85656cbbd593 ]
 
-The LSM usage document states that the capability module will always
-be first in /sys/kernel/security/lsm, followed by any "minor" modules
-and then the one "major" module.
+Program VND_RX_SAVE_DET_CTRL for each RX lane to raise the receiver's
+tolerance against short transients on the incoming signal, as recommended
+by the Rockchip PHY team.
 
-This does not match the current LSM infrastructure:
-
- - When CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, lockdown is
-   initialized as an early LSM, before all other modules including
-   capability, and appears first in the list.
-
- - The integrity modules (e.g. IMA and EVM) register with
-   LSM_ORDER_LAST and are always placed at the end of the list,
-   regardless of the position of the major module.
-
- - The relative order of the remaining modules is not fixed by the
-   framework; it follows CONFIG_LSM or the "lsm=" kernel command
-   line parameter.
-
-Rewrite the paragraph to describe the actual ordering: lockdown
-first when early lockdown is enabled, capability otherwise,
-integrity modules at the end, and the remaining modules in the
-configured order.
-
-Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
-[PM: subject tweak]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+Link: https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the ordering correction to the checked-out v7.3.6 tree.** Its
-administrator guide says capability always comes first and a major LSM
-comes last. Both claims are demonstrably wrong here. Early lockdown
-precedes capability, and built-in IMA and EVM occupy the final group.
-The commit applies independently and changes one documentation
-paragraph. I would tighten its last sentence to cover two cases verified
-in this checkout.
+**Backport `c84374cf4d2c` to the checked-out Linux v7.3.6 tree.** Its
+RK3576 UFS driver omits a per-lane receiver setting recommended by
+Rockchip’s PHY team. The exact register, lane selectors, and value also
+appear in the RK3576 U-Boot driver. The Linux patch applies unchanged,
+and I cross-compiled the patched driver for arm64. The evidence supports
+a hardware reliability workaround. Its effect on field failure rates
+remains unmeasured. [Original submission](https://patch.msgid.link/20261
+029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid) ·
+[U-Boot driver](https://raw.githubusercontent.com/u-boot/u-
+boot/v2026.01/drivers/ufs/ufs-rockchip.c)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** `doc` is the prefix and `fix` is the verb. Commit
-  `7dfacee94c9c` corrects the description of `/sys/kernel/security/lsm`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Lincoln
-  Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
-  <paul@paul-moore.com>`. `[PM: subject tweak]` is an editorial note.
-  There are no other trailers.
-- **1.3 Record:** The author identifies three discrepancies involving
-  early lockdown, the final integrity modules, and the configured order
-  of the intervening modules. The symptom is an observable list that
-  contradicts the guide. The message gives no affected version, crash,
-  or user incident.
-- **1.4 Record:** This is an explicit documentation fix. The diff
-  contains no hidden change to enforcement or initialization.
+- **1.1 Record:** Subsystem `scsi: ufs: rockchip`. Action `Improve`. The
+  stated intent is to increase the receiver’s tolerance to short
+  transients on the incoming UFS signal.
+- **1.2 Record:** All three trailers are `Signed-off-by: Shawn Lin
+  <shawn.lin@rock-chips.com>`, the `Link:` to the original submission,
+  and `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
+  stable trailers.
+  [Commit](https://git.kernel.org/mkp/scsi/c/c84374cf4d2c) · [Link trail
+  er](https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a
+  754e936270e5fb6a1@changeid)
+- **1.3 Record:** Lin identifies the electrical condition and attributes
+  the remedy to the Rockchip PHY team. The message gives no affected
+  kernel version, error log, reproduction procedure, or observed I/O
+  failure.
+- **1.4 Record:** “Improve” describes a hardware workaround here. The
+  patch programs a specific receiver attribute that the existing PHY
+  initialization omits. It makes no throughput claim.
 
-### Phase 2 · Diff
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `Documentation/admin-guide/LSM/index.rst`,
-  one hunk, nine lines added and three removed. No function changes.
-- **2.2 Record:** The old paragraph promises capability → minor modules
-  → major module. The replacement describes early lockdown when
-  configured, capability, modules in configured order, and the final
-  integrity group.
-- **2.3 Record:** The bug is incorrect documentation of an existing
-  userspace-readable interface. The correction matters when someone
-  compares a running system’s list with the guide.
-- **2.4 Record:** The first and last groups match the local
-  registrations. The final sentence has two qualifications. With
-  `security=` and no `lsm=`, the parser can append an otherwise unlisted
-  legacy module just before the integrity group. Also, TOMOYO carries
-  `LSM_FLAG_LEGACY_MAJOR` without `LSM_FLAG_EXCLUSIVE`, so it can appear
-  alongside SELinux. I would describe “the remaining active modules” and
-  mention the legacy append case. [Local ordering
-  code](/home/sasha/linux-cve/security/lsm_init.c:198) · [TOMOYO
-  registration](/home/sasha/linux-cve/security/tomoyo/tomoyo.c:614)
+- **2.1 Record:** One file, `drivers/ufs/host/ufs-rockchip.c`, one
+  insertion, zero deletions. The sole hunk changes
+  `ufs_rockchip_rk3576_phy_init()`. [Local initialization
+  code](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:60)
+- **2.2 Record:** Previously, each lane’s RX setup ended after
+  programming `VND_RX_POWER_SAVING_CTRL`. The patch then writes `0x18`
+  to `VND_RX_SAVE_DET_CTRL`, while vendor PHY configuration is enabled.
+  The existing two-iteration loop selects RX lanes `0x4` and `0x5`.
+  [Lane and register definitions](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-rockchip.h:15)
+- **2.3 Record:** The mechanism is RK3576 receiver configuration. The
+  driver leaves vendor attribute `0x1e` unprogrammed in this sequence.
+  The added local DME command supplies the vendor-recommended value on
+  both lanes.
+- **2.4 Record:** The placement, lane addressing, and value agree with
+  the existing loop and the U-Boot implementation. The added call
+  follows its neighbors in ignoring the return value. A failed write is
+  logged by the DME helper, and this initializer continues. That limits
+  assurance that the setting took effect on a particular device. [DME
+  error handling](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
+  · [U-Boot implementation](https://www.mail-
+  archive.com/u-boot@lists.denx.de/msg556758.html)
 
-### Phase 3 · Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the old ordering claim to `d69dece5f5b6`,
-  which introduced the interface and its documentation in v4.11. The
-  prose went stale as the implementation evolved. `c91d8106b370` brought
-  major LSMs into configured ordering in v5.1, `000d388ed3bb` added
-  early lockdown in v5.4, and `cd3cec0a02c7` and `923831117611`
-  registered IMA and EVM individually in v6.9. All are ancestors of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target. Blame, path-limited
-  history, and release-tag ancestry establish the chronology above.
-- **3.3 Record:** The immediately preceding upstream change to the file,
-  `5a06263597a8`, corrects the selection-mechanism paragraph near the
-  top. The local file history contains neither paragraph correction.
-- **3.4 Record:** Wallace also authored the companion documentation
-  patch and an IMA fix, `5ff232d31106`. The local `MAINTAINERS` file
-  lists Moore as a security subsystem maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:24772)
-- **3.5 Record:** The companion changes surrounding context only. The
-  candidate’s normal Git diff applies directly to the local file without
-  it.
+- **3.1 Record:** Blame attributes the loop and adjacent RX writes to
+  `d3cbe455d6eb`, Shawn Lin’s initial Rockchip UFS driver. Ancestry
+  checks place its first mainline release at **v6.15** and confirm it is
+  an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. The original driver and
+  its omission are independently identifiable from blame and file
+  history.
+- **3.3 Record:** Local file history includes controller-reset
+  sequencing (`b0ee72db9132`), a GPIOLIB build fix (`cda5f23eed84`), and
+  an include cleanup (`8ad1ddc50d15`). The RX loop still blames to the
+  initial driver. The candidate is standalone.
+- **3.4 Record:** Lin authored the initial driver and subsequent reset,
+  clock-return-value, and GPIOLIB fixes. That establishes direct
+  experience with this driver. Petersen is listed as a SCSI maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24586)
+- **3.5 Record:** The register definition, lane selectors, DME helper,
+  and configuration sequence are all present. The local driver source
+  and header match the candidate’s parent byte-for-byte. No prerequisite
+  backport is needed.
 
-### Phase 4 · Mailing-list review
+### Phase 4 — Mailing lists and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to Wallace’s July
-  2026 submission, patch 2 of 2. The revision search found v1, and the
-  newer-revision check found no successor. Casey Schaufler raised a
-  possible Kconfig simplification on the cover letter. Wallace explained
-  why the documentation correction stood independently. Moore
-  subsequently confirmed the upstream merge. The seven-message thread
-  contains no objection to patch 2 or stable nomination. [Original patch
-  and discussion](https://lore.kernel.org/linux-security-
-  module/20260714013832.977443-3-locnnil0@gmail.com/) · [Moore’s reply](
-  https://lore.kernel.org/r/7af3da1c32e9b388771aa7406dd42098@paul-
-  moore.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Moore, Jonathan Corbet, and
-  the LSM, documentation, and kernel mailing lists were included.
-  Moore’s reply establishes maintainer involvement. The commit carries
-  no formal `Reviewed-by` or `Tested-by`.
-- **4.3 Record:** The candidate has no `Reported-by` or bug-report link.
-  The thread documents the discrepancy directly. The number of affected
-  readers is unknown.
-- **4.4 Record:** Patch 1 concerns `CONFIG_LSM`, `lsm=`, and deprecated
-  `security=` selection. Its reference to a previously rejected wording
-  change concerns patch 1. [Series cover letter](https://lore.kernel.org
-  /r/20260714013832.977443-1-locnnil0@gmail.com)
-- **4.5 Record:** I could not verify the wider stable-list history.
-  Direct requests returned HTTP 403, alternate archive queries returned
-  HTTP 404, and a web search returned no matches. This uncertainty
-  carries no weight in the verdict.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, submitted October 29, 2026. The three-message thread
+  contains Lin’s patch and two replies from Petersen confirming
+  application to the SCSI fixes tree. It contains no requested change,
+  objection, stable nomination, or hardware test result. [Original
+  thread](https://lore.kernel.org/linux-scsi/20261029151030.1.I61cd43e66
+  0b146e49d4380a754e936270e5fb6a1@changeid/T/)
+- **4.2 Record:** The submission went to SCSI maintainers James
+  Bottomley and Martin Petersen. Rockchip maintainer Heiko Stuebner,
+  `linux-rockchip`, and `linux-scsi` were copied. Petersen replied. The
+  other recipients supplied no review in the retrieved thread. [Archived
+  correspondence](/tmp/rockchip-ufs-review-Tw9w84LJ/thread.mbox)
+- **4.3 Record:** The `Link:` leads to the patch. Searches found no
+  separate incident report establishing an affected-user count or a
+  particular failure. There is hardware precedent: the published base of
+  a U-Boot series contains the exact write, and Alexey Charkov reported
+  testing UFS boot on a NanoPi M5 with a Biwin UFS module. That
+  establishes compatibility evidence for this setting on RK3576. The
+  report gives no before-and-after noise measurement. [U-Boot test-base
+  source](https://raw.githubusercontent.com/u-boot/u-
+  boot/6cdd7597a2fbfc1572c1b0af23d3daf1cefa2de7/drivers/ufs/ufs-
+  rockchip.c) · [Board test report](https://lists.denx.de/pipermail/u-
+  boot/2026-January/607134.html)
+- **4.4 Record:** `b4 dig -a` found a single v1 patch. The maintainer’s
+  final reply identifies it as `[1/1]`. No companion Linux patch is
+  required.
+- **4.5 Record:** Stable-archive queries for the exact subject and
+  register returned no matches. Broader Rockchip/UFS/noise terms
+  returned release and review traffic. I found no stable-specific
+  technical objection or nomination.
 
-### Phase 5 · Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No functions are modified. The relevant implementation
-  is `early_security_init()`, `security_init()`, `lsm_order_parse()`,
-  `lsm_order_append()`, and `lsm_read()`.
-- **5.2 Record:** `start_kernel()` calls early security initialization
-  before regular security initialization. `security_init()` chooses the
-  boot-supplied or built-in ordering string. On the read side,
-  securityfs registers `lsm_read()` as the file’s `.read` callback.
-  [Boot sequence](/home/sasha/linux-cve/init/main.c:1014) · [Securityfs
-  file operations](/home/sasha/linux-cve/security/inode.c:356)
-- **5.3 Record:** The early path appends lockdown when built as an early
-  LSM. The regular parser appends `FIRST`, configured `MUTABLE` entries,
-  any outstanding legacy selection, then `LAST`. `lsm_order_append()`
-  records the IDs in that order. `lsm_read()` walks the same array from
-  index zero and emits comma-separated names. [Append
-  operation](/home/sasha/linux-cve/security/lsm_init.c:186) · [Read
-  implementation](/home/sasha/linux-cve/security/inode.c:315)
-- **5.4 Record:** An ordinary userspace read reaches this code when
-  securityfs is accessible. The file is created with mode `0444`. The
-  in-tree LSM selftest provides a concrete consumer that compares the
-  file’s sequence with `lsm_list_modules()`. [File
-  creation](/home/sasha/linux-cve/security/inode.c:375) · [Selftest
-  comparison](/home/sasha/linux-
-  cve/tools/testing/selftests/lsm/lsm_list_modules_test.c:85)
-- **5.5 Record:** Capability uses `LSM_ORDER_FIRST`. IMA and EVM both
-  use `LSM_ORDER_LAST`. Lockdown’s Kconfig help independently specifies
-  that early lockdown precedes every other LSM.
-  [Capability](/home/sasha/linux-cve/security/commoncap.c:1517) ·
-  [IMA](/home/sasha/linux-cve/security/integrity/ima/ima_main.c:1395) ·
-  [EVM](/home/sasha/linux-cve/security/integrity/evm/evm_main.c:1230) ·
-  [Lockdown](/home/sasha/linux-cve/security/lockdown/Kconfig:9)
+- **5.1 Record:** `ufs_rockchip_rk3576_phy_init()` is the only modified
+  function.
+- **5.2 Record:** The RK3576 variant registers it as
+  `.phy_initialization`. `ufs_rockchip_hce_enable_notify()` invokes that
+  callback on `POST_CHANGE` after DME reset and enable succeed.
+  [Callback invocation](/home/sasha/linux-cve/drivers/ufs/host/ufs-
+  rockchip.c:36) · [Variant registration](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-rockchip.c:232)
+- **5.3 Record:** `ufshcd_dme_set()` selects a normal, local attribute
+  write. `ufshcd_dme_set_attr()` constructs `UIC_CMD_DME_SET` and sends
+  it through `ufshcd_send_uic_cmd()`. The initializer subsequently
+  performs its existing PHY MMIO writes, delays, and link setup. [DME
+  wrapper](/home/sasha/linux-cve/include/ufs/ufshcd.h:1584) · [Command
+  implementation](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
+- **5.4 Record:** The verified path runs from Rockchip platform probe
+  through `ufshcd_pltfrm_init()`, `ufshcd_init()`, host-controller
+  enable, and the `POST_CHANGE` callback. Host reset-and-restore also
+  re-enables the controller. The write therefore runs during bring-up
+  and reinitialization. I found no direct unprivileged entry point to
+  this initializer. [Platform initialization](/home/sasha/linux-
+  cve/drivers/ufs/host/ufshcd-pltfrm.c:695) · [Controller enable during
+  probe](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:11350) · [Reset
+  and restore](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8262)
+- **5.5 Record:** Neighboring RX attributes use the same per-lane
+  pattern. Searching the local UFS code found `VND_RX_SAVE_DET_CTRL`
+  only in the Rockchip header. The exact programming precedent is in
+  U-Boot.
 
-### Phase 6 · Local applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out guide contains the erroneous
-  paragraph, and the implementation contains all the ordering mechanisms
-  relevant to the correction. [Affected paragraph](/home/sasha/linux-
-  cve/Documentation/admin-guide/LSM/index.rst:25)
-- **6.2 Record:** `git apply --check --verbose` accepted the commit’s
-  normal diff at line 25, with a two-line offset. The pasted 20-line-
-  context form fails because its leading context includes patch 1’s
-  rewritten introduction. Using the commit’s normal diff resolves that
-  mismatch without a prerequisite.
-- **6.3 Record:** The local file, blame, and path-limited history show
-  no equivalent correction. The existing Kconfig help accurately
-  describes initialization order, but the administrator guide still
-  gives the conflicting account. [Kconfig help](/home/sasha/linux-
-  cve/security/Kconfig:276)
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  commit `1a0388846138`. The local initializer has the original two-lane
+  configuration and omits the candidate write. [Local RX
+  loop](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:77)
+- **6.2 Record:** `git apply --check --verbose` passed unchanged. I
+  applied the patch to a temporary copy of this revision and cross-
+  compiled `drivers/ufs/host/ufs-rockchip.o` with arm64 defconfig and
+  `CONFIG_SCSI_UFS_ROCKCHIP=y`. The patched source hash matches the
+  upstream postimage. [Compiled arm64 object](/tmp/rockchip-ufs-review-
+  Tw9w84LJ/build/drivers/ufs/host/ufs-rockchip.o)
+- **6.3 Record:** The register-name history contains only its original
+  definition on this tree. The local source, file history, and parent-
+  blob comparison show no equivalent fix in the driver.
 
-### Phase 7 · Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **CORE** for the LSM framework being described. The
-  patch scope is its administrator guide.
-- **7.2 Record:** The latest 20 local `security/` commits include LSM
-  core, AppArmor, IMA, and IPE work. The guide’s own history shows that
-  the ordering paragraph survived those implementation changes.
+- **7.1 Record:** **PERIPHERAL** by platform reach. The change is
+  confined to the host driver matched by `rockchip,rk3576-ufshc`. It
+  configures the storage link on that hardware. [Device
+  match](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:240)
+- **7.2 Record:** UFS is actively maintained. The last 20 local UFS
+  changes include November 2026 core and host fixes. The Rockchip source
+  has seven commits in local history, and its RX loop still dates to the
+  initial driver.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is readers interpreting active
-  LSMs on systems with the securityfs interface. The output they see
-  depends on the build and boot configuration.
-- **8.2 Record:** The discrepancy is deterministic. An early-lockdown
-  build puts `lockdown` before `capability`. With SELinux and Yama
-  active, the configured list can put `selinux` before `yama`. An
-  unprivileged reader can observe the result where mount and access
-  policy permit.
-- **8.3 Record:** **LOW severity.** The guide can make a valid security
-  configuration look incorrectly ordered. The evidence establishes a
-  documentation defect and no enforcement failure.
-- **8.4 Record:** The benefit is accurate interpretation of a security
-  interface. Runtime regression risk is negligible because the patch
-  changes only prose. The residual risk is the wording about legacy
-  selection and the number of major modules.
+- **8.1 Record:** Affected users are those running the Rockchip UFS
+  driver on a matching RK3576 controller. The local ROCK 4D and NanoPi
+  M5 device trees both enable that controller. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/ufs/host/Kconfig:147) · [ROCK
+  4D](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts:840) · [NanoPi
+  M5](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts:946)
+- **8.2 Record:** The setting is programmed on successful PHY
+  initialization. Its intended benefit arises when the incoming signal
+  has a short transient. The frequency of those transients and any
+  ability of unprivileged software to induce them are unverified.
+- **8.3 Record:** **MEDIUM** as a maintenance assessment for reduced
+  noise tolerance on a storage receiver. Field severity is unknown. The
+  sources establish no attributable I/O error, outage, crash, or data
+  corruption.
+- **8.4 Record:** **Moderate, platform-specific benefit; low regression
+  risk.** The PHY team identifies the condition and remedy, the matching
+  hardware has prior use of the value, and the backport adds two local
+  commands during initialization. The principal uncertainty is the size
+  of the improvement in service.
 
-### Phase 9 · Decision
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** The local mismatch, verified ordering logic,
-  independent applicability, and narrow scope favor backporting. The two
-  wording qualifications count against copying the last sentence
-  verbatim. Wider stable-list discussion, independent boot testing, and
-  incident counts remain unverified.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** In favor are the vendor’s specific recommendation,
+  prior RK3576 use of the exact setting, correct placement in the local
+  driver, clean application, and a successful arm64 build. The
+  limitations are the unchecked DME return and the absence of Linux
+  hardware measurements quantifying the benefit.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **FAIL as an exhaustive description** |
-The central ordering correction passed focused checks. Two verified edge
-cases qualify the final sentence. |
-| Fixes a real user-facing bug | **PASS** | The guide contradicts the
-list produced by this checkout. |
-| Important runtime or security failure | **FAIL** | The demonstrated
-impact is documentation accuracy. |
-| Small and contained | **PASS** | One paragraph, +9/−3. |
-| No new feature or API | **PASS** | Only an `.rst` file changes. |
-| Applies to this tree | **PASS** | The normal commit diff applied to a
-temporary copy of the local file. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Register, selectors,
+  placement, and value agree with RK3576 precedent. The patched Linux
+  object builds. Hardware compatibility evidence comes from U-Boot. |
+  | Fixes a real hardware issue | PASS | Rockchip identifies short-
+  transient susceptibility and specifies the receiver setting for it. |
+  | Important enough for stable | PASS | The local rules explicitly
+  include hardware quirks. This one addresses storage-link reliability
+  on supported boards. |
+  | Small and contained | PASS | One inserted statement in one SoC-
+  specific initializer. |
+  | No new feature or API | PASS | Uses the existing driver, attribute
+  definition, and command interface. |
+  | Applies to this checkout | PASS | Identical preimage, clean apply,
+  matching postimage, and successful target-object build. |
 
-- **9.3 Record:** The documentation-correction exception applies. The
-  edit corrects a factual claim about observable behavior.
-- **9.4 Record:** The correction merits backporting to v7.3.6. The local
-  implementation supports the substantive change, and the two
-  qualifications require only a prose adjustment.
+- **9.3 Record:** The applicable exception is a **hardware-specific PHY
+  workaround** for an existing controller.
+- **9.4 Record:** The technical case supports applying the patch
+  unchanged to v7.3.6. The vendor recommendation and prior use of the
+  exact setting justify the narrow change without relying on an
+  unverified claim of data loss.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located `7dfacee94c9c` by path-limited subject search. `git show
--s --format=fuller` verified the message, author, committer, trailers,
-and editorial note. |
-| 2 | `git show --numstat --patch` verified the single hunk and +9/−3
-scope. `git show --check` passed. A temporary copy of the patched
-paragraph rendered to HTML with zero Docutils warnings. |
-| 3 | Used targeted `git blame`, path-limited file and author histories,
-historical diffs, and `git merge-base --is-ancestor` against release
-tags and `HEAD`. These verified the prose origin, implementation
-chronology, companion change, and author history. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, read the seven-
-message mbox, and checked for newer revisions. These recovered the exact
-series, recipients, and review. The separate stable-archive searches
-were inconclusive. |
-| 5 | Traced callers, registrations, parser branches, list construction,
-file operations, and the selftest in the checkout. A temporary userspace
-harness compiled the local parser and append functions and passed four
-cases covering ordinary ordering, early lockdown, an unlisted legacy
-selection, and SELinux alongside TOMOYO. This was a parser test; no
-v7.3.6 boot test was performed. |
-| 6 | Checked the release tag, Makefile, local paragraph, file history,
-and candidate-parent diff. Tested both normal and 20-line patch context,
-then applied the normal diff to a temporary copy. |
-| 7 | Read the local security maintainer entry and the latest 20 path-
-limited `security/` commits. |
-| 8 | Checked securityfs build selection, file mode, read callback, and
-the userspace test consumer. The one-file diff establishes the runtime-
-risk assessment. |
-| 9 | Compared the verified findings with the checkout’s stable rules
-and the requested documentation exception. |
+| 1 | Located the exact non-merge commit with a path-limited subject
+search. `git show` verified the author, body, and three trailers. |
+| 2 | `git show --numstat --patch`, parent-source inspection, and header
+lookup verified the single insertion, configuration window, two
+selectors, and register address. |
+| 3 | `git blame -L 58,89`, path-limited file and author logs,
+`MAINTAINERS`, and `git merge-base --is-ancestor` established authorship
+and history. The introducing commit is absent from v6.14 and present in
+v6.15-rc1, v6.15, and local `HEAD`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
+messages. This b4 version rejected combining `-w` and `-m`, so I reran
+them separately. Direct archive-page fetches failed, but b4 retrieved
+the thread and the lore mailbox searches succeeded. Checked the U-Boot
+release source, the board test’s stated base, and the test report. |
+| 5 | Semcode was unavailable. `git grep` and source inspection traced
+the variant callback, probe and reset callers, DME command, error
+handling, and neighboring writes. |
+| 6 | Checked the release tag, Makefile, source blobs, register history,
+and clean application. The first isolated build lacked an x86 syscall
+table used by kernel build preparation. After restoring that file from
+the same `HEAD`, the arm64 object built. `file`, `objdump`, and the
+source hash verified the architecture, compiled attribute/value, and
+upstream postimage. |
+| 7 | Read the device match, Kconfig, and the last 20 path-limited UFS
+commits to establish scope and activity. |
+| 8 | Checked board DT enablement and the initialization path against
+the vendor explanation and U-Boot evidence. **Unverified:** transient
+frequency, before-and-after Linux error rates, and field failure
+severity. |
+| 9 | Read the checked-out stable rules and checked mainline ancestry,
+scope, applicability, and test evidence against all six criteria. |
 
 **YES**
 
- Documentation/admin-guide/LSM/index.rst | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/ufs/host/ufs-rockchip.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
-index c24310c709dcd..9518495edfbc3 100644
---- a/Documentation/admin-guide/LSM/index.rst
-+++ b/Documentation/admin-guide/LSM/index.rst
-@@ -27,9 +27,15 @@ man-pages project.
- A list of the active security modules can be found by reading
- ``/sys/kernel/security/lsm``. This is a comma separated list, and
- will always include the capability module. The list reflects the
--order in which checks are made. The capability module will always
--be first, followed by any "minor" modules (e.g. Yama) and then
--the one "major" module (e.g. SELinux) if there is one configured.
-+order in which checks are made. The capability module will be
-+first, unless CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is enabled, in
-+which case the lockdown module will precede it. The integrity
-+modules (e.g. IMA and EVM), if enabled in the kernel
-+configuration, are always placed at the end of the list. Any
-+other "minor" modules (e.g. Yama) and the one "major" module
-+(e.g. SELinux), if there is one configured, appear in between,
-+in the order given by CONFIG_LSM or the ``"lsm=..."`` kernel
-+command line parameter.
+diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
+index bac68f238e1c4..87308c9b1070c 100644
+--- a/drivers/ufs/host/ufs-rockchip.c
++++ b/drivers/ufs/host/ufs-rockchip.c
+@@ -82,6 +82,7 @@ static int ufs_rockchip_rk3576_phy_init(struct ufs_hba *hba)
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_PVALUE2, SEL_RX_LANE0 + i), 0x02);
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_OPTION, SEL_RX_LANE0 + i), 0xf6);
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_POWER_SAVING_CTRL, SEL_RX_LANE0 + i), 0x69);
++		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_SAVE_DET_CTRL, SEL_RX_LANE0 + i), 0x18);
+ 	}
  
- Process attributes associated with "major" security modules should
- be accessed and maintained using the special files in ``/proc/.../attr``.
+ 	/* disable the mphy DME_SET cfg */
 -- 
 2.53.0
 
