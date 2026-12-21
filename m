@@ -1,59 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874584;
-	b=hggsF1cOZTcmunLU9ZSfYDKqi+2IbBrRo9rPHH6kb1hYlO4m0k4IkgYDKSRXgBeDy9Cu
-	 h4Ile7klaxA28e3CVLfwdPrYuPix6MswCscRxoiNxd+nc1hrID+iGHFYnQHXEGiymyNnE
-	 qUFRSZccquVAUF3jzOv6jmiA8fn6OtNtM6K26+QFsSR+yHjq8Lu6/TXis6DqGzrZ8zDzv
-	 uKUBZ8y8kf/mEge8JI261MrwfvJ9rdsZdYnF18IH5Q/D/HehmLeIv0M57RIJwn37rJhLP
-	 j4OD7+SkrigBuOSeyaJw9GRxrpKCuGN+fIZFnELFtu+xxwJXkPiXfKmGteC7yB2kd4w==
+	t=1797874586;
+	b=c+d2UfJDiblmS9qTsuF/CXkFMA6UdJRsiDq4omdTAPLuSGXRCLBrd/SBELHq6a28mGbF
+	 sJGxH4rBdcagvbCq7M69cHi6D0nN7nLfDzZ19a3J0ivcWvlMWrGluq/CyJSLNdYpr2Tll
+	 mmunKyG4ivmbGNwyt73YrbB0028lKyti6pLKWJy3TFIGtEHNuztQ8VDbps6YFeG2y3tjY
+	 oYTZdqPWT9DIEJyRVo1fwuLaLHB/wY0rnthdXEZ1bOJQ4wz/jEfU05Kq7XN4prBdhdc9r
+	 B4FTVy/dYGLPkjXQE76Gqs8orXKd9/1GDJmoA0tBwk6zFaGTxniA7IpjD1gQjSwSABQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cmEP1/AH4cRuofSpzJo2AlfqrjkE2aje5mIggyyMBDI=;
-	b=Db4Nogo2xjm28FsQ8v1TkzDz1kHy8M8TER3CR9LbmE/lJ2lxTqm+gnHyBVx46ky3KD6K
-	 t/8frmXpCNwz7f3oXpQNW/LpeyjeqMojH4GFH9jYHdnlYUsqQpK0v78FioOQ9rPzgUjGu
-	 vItVa6OyOAoWPcniK1zSKn5vqtdnoCp8mJ6iVB9mJAtuuFzvNKe4BNvYYxyOBluChWRlA
-	 Fi2gvdWs7+FyLP4QzlBJ4CDNNtnW3aUbF9FuYetYvka/AgxIQ24eOXrKD8q5qX2FB7c+y
-	 jjfpxpMJEbAkZ3wQtOYbpsn5WQkGXTMsZgR2gFRkKaea9RtGCaD/DYVoAYLgWtco8og==
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	b=t20TiHV+rn3DxyvtWx/cgZBlCTkgxYgMw2uzsMeypaSNNSS3oXuYTi5GHsW28HfUviLG
+	 sTEKlm0YOTUCWPAN6feSvw8p+OqQ6kPkxozHoCjmhlgfF6PbwJIVo3lXrcGp0L6KldhLV
+	 hCaWzQPgtMzl7e+JPKGVQXJ7ZlVmgUY4K86cK06WMBXrh6uf1Nl4SbXxuH6e2m3y6ucbr
+	 C50wPz5pE+JguhZr1XhKXZDXDNf6WiKEeloiqlwrSDYpljPVDDDVz96nUKFYT7vfKEh2F
+	 9eo4rtWzvBJJH71yV7f3Ji+ctRKoX4YtLlFji27P5C1EsVB/JlWwRHdt8kQl8js/upw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THTQonES;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50204608060B;
-	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B008B612EB0E;
+	Mon, 21 Dec 2026 17:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THTQonES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCC51F000DA;
-	Mon, 21 Dec 2026 17:36:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0BF1F000DC;
+	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874584;
-	bh=cmEP1/AH4cRuofSpzJo2AlfqrjkE2aje5mIggyyMBDI=;
+	s=k20260515; t=1797874586;
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=THTQonESqZGg3BSPzcVDpkbQyTE73KjgDmkJlg8D+aVe2oDF/r/Wi3/+0B95slTF1
-	 0pHMi8G1VQNrY1X5CnioWTyh4MZ0Ce2tiwhuIrD/+3C+yB0hsWl5HAsv9cmtWoWz2G
-	 lAve2XiWPwzHi9bGSckotlVUVgK98iYYdJKgXRePUKkj37sbY4d2Bn6WRL+p6fwkkV
-	 ZYfMxR7GvD8s0Jrj2WVKWwcoy8Lw3x57pXGnCmeTGGVgCYRWACmmK4uMZRUPyPzvQ9
-	 ifA19EYHYG8gcFTufe6P9d+8lvvTc2+pYllWQfbeOUzCO94ppA/1PS08QOZ9WwAdKV
-	 x8WqjaK5Wjiag==
+	b=dgbcJcnel9fuLT+ghXNAR/KlzRv7p7SPhWzmosDhdaCxsHPXG4/Lne3zDEiO00wpF
+	 dNsARrqnyoy5VMBF0EAR0xIZNyqDcjcujBbYfVUqPHJiPSfqyJnqa6Hd/wzsipRRG4
+	 Vvm/nToAoO5fFX+2Sg6TsdygWkXzSNbPRFsyqBLvy0A1QxIr3ij9WNDF6ymXGyhBrL
+	 wX9L8vbrNoDO+kItUiTqIRRN2cCEMrsW+8ukzrIsGkKmf4Koctbr9A5LH9/RLVIHFI
+	 l4emMQj2QkKKsw7d+CzzQJKOWmsdQK9FGRidzChi+iS6iPE25rm3tHTjHv1yX9x1X8
+	 i6hr9AIe7kAfA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Yi <zhangyi@everest-semi.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: codecs: ES8326: Adjust the delay during calibration
-Date: Mon, 21 Dec 2026 12:01:04 -0500
-Message-ID: <20261221171316.1184659-749-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: fix integer overflow in INI dump size calc
+Date: Mon, 21 Dec 2026 12:01:05 -0500
+Message-ID: <20261221171316.1184659-750-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,290 +76,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Yi <zhangyi@everest-semi.com>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit fd1cdd8a069919eeff44773b8d88c808b170a26c ]
+[ Upstream commit 56fe437aef2dc9bd37ad2b0abd9404a65d69e102 ]
 
-During calibration, it is necessary to wait until the CSM reaches 'normal'
-before continuing with the calibration; otherwise, pop noise will occur.
-However, 50 ms is not enough for the CSM to reach 'normal'.
-testing has shown that 200 ms is required.
+The INI debug dump get_size handlers compute the region size as
+hdr_size + ranges * (size + sizeof(range)) using u32 arithmetic.
+Both the per-range size and the number of ranges originate from
+debug TLVs with no upper bound, so the multiplication and additions
+can overflow u32. A small value passes the
+size < sizeof(*header) check in iwl_dump_ini_mem_prep().
 
-Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>
-Link: https://patch.msgid.link/20261119112647.6728-5-zhangyi@everest-semi.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add the size computation in each handler using
+check_add_overflow()/check_mul_overflow() and return 0 when the
+result would overflow. For the block handler the variable per-pair
+sizes are summed with check_add_overflow() before computing size,
+since that accumulation can overflow on its own.
+
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.0644f76cd8af.Id0d26b11fcdb33a5eff7824343caa6dc23385fd5@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd1cdd8a0699` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). Its ES8326 driver still waits only 50 ms when the
-codec reports that it has not reached the normal state. The author
-traced an audible headphone pop to that interval and reports testing 200
-ms. The upstream patch applies cleanly. Its cost is 150 ms of additional
-requested sleep only when calibration takes that branch. [Local
-calibration code](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1021)
-· [Original submission](https://lore.kernel.org/all/20261119112647.6728-
-5-zhangyi@everest-semi.com/)
+**Phase 1: Commit message forensics**
 
-### Phase 1 — Commit message
+- **1.1 Subject.** Subsystem `wifi: iwlwifi: fw:`, verb "fix". It claims
+  to fix u32 overflow in the INI debug-dump `get_size` handlers.
+- **1.2 Tags.**
+  - Signed-off-by: Shahar Tzarfati (Intel, the author) and Miri
+    Korenblit (the iwlwifi maintainer who applied it).
+  - Assisted-by: GitHub-Copilot.
+  - Link: patch.msgid.link/20260921233730.0644f76cd8af…
+  - There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+    stable tag.
+- **1.3 Body.** The region size is computed as `hdr + ranges * (size +
+  sizeof(range))` in u32 arithmetic. Both `size` and `ranges` come from
+  debug TLVs, and `size` has no upper bound. An overflow can produce a
+  small value that still passes the `size < sizeof(*header)` check in
+  `iwl_dump_ini_mem_prep()`. The fix computes the size with
+  `check_add_overflow()`/`check_mul_overflow()` and returns 0 on
+  overflow.
+- **1.4 Hidden fix?** No. It is an explicit memory-safety fix, and the
+  consequence (an undersized buffer followed by a large write) is only
+  implied in the message. I verified that consequence in Phase 2.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: ES8326`. The verb is “Adjust.” The stated
-intent is to give the codec enough time to settle during calibration. |
-| 1.2 Tags | `Signed-off-by: Zhang Yi <zhangyi@everest-semi.com>`,
-`Link:` to the [patch submission](https://patch.msgid.link/2026111911264
-7.6728-5-zhangyi@everest-semi.com), and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. Testing is
-described in the body. |
-| 1.3 Body | The author says that continuing calibration before the CSM
-reaches normal causes a pop and that testing showed 50 ms was
-insufficient and 200 ms was required. The message gives no affected
-kernel version, board model, failure rate, or independent test result. |
-| 1.4 Hidden fix | The neutral subject understates a functional fix. The
-author identifies both an audible symptom and the hardware timing
-condition that causes it. |
+**Phase 2: Diff analysis**
 
-### Phase 2 — Diff
+- **2.1 Scope.** One file, `fw/dbg.c`, +31/−6. Three functions change:
+  `iwl_dump_ini_mem_get_size()`, `iwl_dump_ini_mem_block_get_size()` and
+  `iwl_dump_ini_mon_dbgi_get_size()`. This is a surgical, single-file
+  change.
+- **2.2 Before and after.** Each handler used to return a possibly
+  wrapped u32. Now each one returns 0 if any add or multiply overflows.
+  If nothing overflows, the result is exactly the same as before,
+  because the operations happen in the same order.
+- **2.3 Mechanism.** This is an integer overflow that leads to a heap
+  buffer overflow. I confirmed the path in this tree:
+  1. `iwl_dump_ini_mem_prep()` calls
+     `vzalloc(sizeof(*entry)+sizeof(*tlv)+size)` with the wrapped size.
+  2. `iwl_dump_ini_mem()` then calls `ops->fill_range()`.
+  3. For the device-memory regions, `iwl_dump_ini_dev_mem_iter()` calls
+     `iwl_trans_read_mem_bytes_no_grab(..., range->data,
+     le32_to_cpu(reg->dev_addr.size))`. That writes the full, unwrapped
+     size into the small buffer.
+  4. The `WARN(range_size > free_size)` check runs only after
+     `fill_range()` has written, so it does not prevent the overflow.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/es8326.c`. One hunk in
-`es8326_calibrate()`, with one insertion and one deletion. |
-| 2.2 Before and after | The driver reads `ES8326_CSM_MUTE_STA`. If
-`(reg & 0xf0) != 0x40`, it requests a 200 ms sleep in place of 50 ms
-before writing `0xd4` to `ES8326_HP_CAL`. A status nibble of `0x40`
-skips this sleep entirely. |
-| 2.3 Mechanism | Hardware settling time during headphone offset
-calibration. The two existing 200 ms delays occur *after* calibration
-register writes. They cannot supply the missing wait before the first
-write. |
-| 2.4 Quality and risk | The patch changes one timing constant in an
-existing sleepable path. The trade-off is extra probe or
-reinitialization latency when the status check takes the delay. The
-driver samples status once, so the case for 200 ms rests on the author’s
-hardware test. |
+  Example: `dev_addr.size = 0xFFFFFFF4`. Then `size + 12` wraps, the
+computed region size becomes just the header size, and the check passes.
+- **2.4 Quality.** The fix is obviously correct. Returning 0 is the
+  existing "skip this region" path that `mem_prep` already handles.
+  Regression risk is minimal, because the results for non-overflowing
+  values are unchanged.
 
-### Phase 3 — Git history
+**Phase 3: Git history**
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `0663286e58e6` introduced the status check and
-`msleep(50)` together when adding version-B headset offset calibration.
-Ancestry checks place it in v6.6-rc1 and v6.6, after v6.5, and confirm
-it is an ancestor of the local checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspection of
-the blame-identified commit independently confirms the origin of the
-exact lines. |
-| 3.3 File history | Recent local changes include `4cb4aead9838` for
-capture pop and `1969ee5fe262` for resume error handling. Their diffs
-affect other paths. The 50 ms calibration wait survived both. |
-| 3.4 Author | Path-limited history shows Zhang Yi regularly contributes
-Everest codec changes, including the local capture-pop fix. Mark Brown,
-the second signatory, is listed as an ASoC maintainer. |
-| 3.5 Prerequisites | The candidate was submitted as patch 4/4. Its
-three siblings modify clock coefficients, capture mute timing, and ADC
-high-pass-filter configuration. None supplies code needed by this hunk.
-The entire local `es8326_calibrate()` body matches the upstream parent.
-|
+- **3.1 Blame.** The code comes from 8d534e96b5000a and c9fe75e9f34704
+  (Shahar S Matityahu, 2018–2019), 66125c42fd59b4 (2023), and
+  34bc27783a31a0 for the dbgi handler (2022). So the bug is old and is
+  present in this tree.
+- **3.2 Fixes: tag.** None to follow.
+- **3.3 Related commits.** Upstream this is 56fe437aef2dc (first in
+  next-20261014, v7.4 merge window). It is patch 6/15 of the "iwlwifi
+  updates 2026-09-21" series. That series has related hardening patches:
+  - ef292778d590e "validate TLV length before reading fields"
+  - 90f99edd71697 "validate txq_id in txq_disable"
+  - 5450e8b28cb4b "validate dram_alloc_id from debug TLV"
+  - 1f602dd4678ab "Don't allocate a DRAM buffer with an invalid ID"
 
-### Phase 4 — Mailing list
+  None of these is in this tree and none has a stable tag. This patch
+does not depend on any of them.
+- **3.4 Author.** Intel iwlwifi developer; applied by the iwlwifi
+  maintainer.
+- **3.5 Prerequisites.** None. `git apply --check` on v7.3.6 succeeds
+  cleanly. `check_add_overflow` and `check_mul_overflow` exist in
+  `include/linux/overflow.h` in this tree.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the November 19 patch
-by patch ID. The same one-line edit appeared standalone on October 16,
-was resent October 28, and became patch 4/4 on November 19. The
-retrieved threads contain Mark Brown’s upstream acceptance and no
-technical objection, requested revision, or stable nomination. November
-19 was the latest matching submission found. [October original](https://
-lore.kernel.org/all/20261016110339.17028-1-zhangyi@everest-semi.com/) ·
-[Resend](https://lore.kernel.org/all/20261028031203.24245-1-
-zhangyi@everest-semi.com/) · [Maintainer reply](https://lore.kernel.org/
-all/179511021913.116416.5542166973790534976.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify `linux-
-sound` and Mark Brown as direct recipients, with Takashi Iwai and Zhang
-Yi copied. Brown confirmed upstream application. The thread contains no
-independent `Reviewed-by` or `Tested-by`. |
-| 4.3 Bug report | The commit link resolves to the patch itself. The
-October and November posts describe the same author-tested symptom. The
-number of affected users and boards is unknown. |
-| 4.4 Series | The original standalone posting and the November sibling
-diffs independently support taking patch 4 by itself. [Series cover lett
-er](https://lore.kernel.org/all/20261119112647.6728-1-zhangyi@everest-
-semi.com/) |
-| 4.5 Stable archive | Targeted searches found older calibration-support
-and other pop-noise patches. I found no stable-specific request,
-objection, or deferral concerning this 50-to-200 ms change. |
+**Phase 4: Mailing list**
 
-### Phase 5 — Code semantics
+- **4.1 Original thread.** `b4 dig` found the submission as [PATCH
+  iwlwifi-next 06/15]. There was only one revision (v1). The thread mbox
+  has 16 messages: the cover letter plus the 15 patches, with no review
+  replies, NAKs or stable nominations.
+- **4.2 Reviewers.** The patch was posted to linux-wireless by the
+  maintainer. There is no separate review.
+- **4.3 Bug report.** There is no Reported-by. The bug was found by code
+  audit, AI-assisted.
+- **4.4 Series.** Covered in 3.3. This patch is standalone.
+- **4.5 Stable list.** A lei search found only the original posting and
+  no stable discussion.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `es8326_calibrate()` is the only modified function. |
-| 5.2 Callers | Its only direct caller is `es8326_init()`. Component
-probe calls initialization. Component resume also calls it when a
-successful read of `ES8326_CLK_RESAMPLE` returns a value other than
-`0x05`. [Probe](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1215) ·
-[Resume decision](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1137)
-|
-| 5.3 Callees and state | The function reads the chip version, programs
-codec registers, waits, reads the left and right headphone offsets,
-writes them back, and marks the codec calibrated. The changed block
-requires `version >= ES8326_VERSION_B` and `calibrated == false`.
-[Function and guards](/home/sasha/linux-
-cve/sound/soc/codecs/es8326.c:993) |
-| 5.4 Reachability | The verified paths are ASoC card probe → component
-probe → codec initialization → calibration, and deferred system resume →
-component resume → conditional initialization → calibration. Suspend
-clears `calibrated`. I found no direct PCM or unprivileged userspace
-entry point to this helper. [ASoC probe dispatch](/home/sasha/linux-
-cve/sound/soc/soc-component.c:328) · [Resume
-dispatch](/home/sasha/linux-cve/sound/soc/soc-core.c:778) · [Suspend
-reset](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:1167) |
-| 5.5 Similar code | A search of the nearby Everest codec drivers found
-this CSM test only in `es8326_calibrate()`. The ES8326 unmute callback
-has a separate 30 ms forced-calibration sequence with no such status
-test. [Unmute path](/home/sasha/linux-cve/sound/soc/codecs/es8326.c:641)
-|
+**Phase 5: Semantic analysis**
 
-### Phase 6 — Local applicability
+- **5.1 Functions.** The three `get_size` ops changed.
+  `iwl_dump_ini_mem_get_size` is used by 6 region types and
+  `mem_block_get_size` by 2 (dbg.c ~1565–1640).
+- **5.2–5.4 Callers and reachability.** The call chain is
+  `iwl_dump_ini_mem_prep()`, reached from the INI dump on a firmware
+  error or a debug time point, or from the root-only debugfs dump. The
+  region TLVs come from the `.ucode` firmware file, parsed when
+  `enable_ini` is on, which is the default (`ENABLE_INI`). They can also
+  come from `iwl-debug-yoyo.bin`. `iwl_dbg_tlv_alloc_region()` validates
+  the id and type but does not bound `dev_addr.size`. An attacker would
+  have to control the firmware files, which needs root, so unprivileged
+  users cannot trigger this.
+- **5.5 Similar patterns.** The paging, txf and mon_dram `get_size`
+  handlers also do unchecked adds, but this patch leaves them alone.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe --exact-match HEAD` identified `v7.3.6`,
-consistent with the Makefile. The committed driver contains `msleep(50)`
-at line 1023. |
-| 6.2 Application | `git apply --check --verbose` succeeded against the
-exact driver blob from `1a0388846138`. The hunk moved by 135 lines
-relative to upstream and required no edit. |
-| 6.3 Equivalent fix | The local history contains other pop-noise fixes.
-Direct comparison shows that the affected function is byte-for-byte
-identical to the upstream pre-fix function, including its status check,
-wait, and next register write. |
+**Phase 6: Local tree**
 
-### Phase 7 — Subsystem
+- **6.1** The tree is v7.3.6. All three buggy expressions are present
+  exactly as in the patch's preimage.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this bug is present.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral** by impact scope. This is the Everest
-ES8326 ASoC codec driver. Kconfig ties it to `CONFIG_SND_SOC_ES8326` and
-I²C. [Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1293) |
-| 7.2 Activity | The last 20 commits under `sound/soc/codecs/` show
-active codec maintenance. Blame dates this particular calibration delay
-to July 2023. |
+**Phase 7: Subsystem**
 
-### Phase 8 — Impact and risk
+- **7.1** iwlwifi, the Intel Wi-Fi driver. It is IMPORTANT and widely
+  deployed on laptops.
+- **7.2** The driver is very active. This dump code has been stable
+  since 2018–2022.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of ES8326 hardware that enters the version-B-
-or-later calibration branch. |
-| 8.2 Trigger | On probe or a resume requiring full reinitialization,
-calibration must be pending and the CSM status must still differ from
-normal. The author reports a pop when calibration proceeds too early.
-Its frequency in deployed systems is unknown. |
-| 8.3 Severity | **Medium** for affected hardware. The documented
-failure is an audible headphone pop during calibration. The report
-describes no crash, data loss, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low risk.** The patch addresses a
-directly observable audio defect. The nominal 150 ms increase is
-confined to the hardware state that needs settling, outside the PCM
-streaming path. |
+**Phase 8: Impact and risk**
 
-### Phase 9 — Stable decision
+- **8.1 Who is affected.** All iwlwifi users.
+- **8.2 Trigger.** It needs a malformed or corrupted firmware or debug
+  TLV with huge size fields, plus a dump being taken. That is rare in
+  practice and requires root to set up.
+- **8.3 Severity.** If triggered, it is a heap buffer overflow in a
+  vmalloc'd buffer: HIGH.
+- **8.4 Benefit vs risk.** The benefit is moderate: hardening against
+  out-of-bounds writes driven by the firmware file. The risk is very
+  low: 31 lines, results unchanged for valid input, and the existing
+  skip path is reused.
 
-**9.1 Record:** The evidence for backporting is the reported hardware
-test, the exact pre-fix function in v7.3.6, and clean standalone
-application. The cost is conditional initialization latency. Independent
-hardware confirmation, the tested board model, and the field failure
-rate remain unverified.
+**Phase 9: Synthesis**
 
-**9.2 Record:** The checkout’s stable rules explicitly include hardware
-quirks among qualifying real bugs. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+- **For backporting:**
+  - It closes a real kernel heap overflow, verified through
+    `dev_mem_iter`.
+  - The code has existed since 2018 and is in this tree.
+  - The fix is small, self-contained, obviously correct and applies
+    cleanly.
+  - It changes nothing for valid input.
+- **Against backporting:**
+  - Only a malformed or malicious firmware file (root-controlled) can
+    trigger it.
+  - There are no user reports and no stable nomination.
+- **Unresolved:** I did not compile-test it here; it only uses helpers
+  that exist in this tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (overflow leading to an out-of-bounds write).
+  3. Important: PASS (memory corruption), with the trigger limited by
+     privilege.
+  4. Small: PASS (+31/−6).
+  5. No new features: PASS.
+  6. Applies to this tree: PASS.
+- **Exception categories:** None apply.
+- **Decision:** This is a low-risk memory-safety hardening patch for a
+  widely used driver. Stable routinely takes this kind of fix for
+  firmware-TLV-driven out-of-bounds writes. The benefit outweighs the
+  near-zero regression risk.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The wait precedes the
-calibration write identified by the author, who reports testing the
-required interval. |
-| Fixes a real user-visible bug | PASS | The author reports audible pop
-noise during calibration. |
-| Important enough for stable | PASS | A concrete audio defect qualifies
-under the hardware-quirk criterion. |
-| Small and contained | PASS | One constant in one codec function,
-`+1/−1`. |
-| No new feature or API | PASS | The diff changes only the argument to
-an existing `msleep()`. |
-| Applies to this tree | PASS | Dry-run application succeeded against
-the exact v7.3.6 source. |
-
-**9.3 Record:** Hardware-specific timing workaround in an existing
-driver.
-
-**9.4 Record:** Backport the single commit to v7.3.6. The other three
-patches in the submission are unnecessary for this fix.
-
-### Verification
-
-- **Phase 1.** A path-limited subject search and `git show` identified
-  `fd1cdd8a0699`, its author, the full message, and all three trailers.
-  An ancestry check confirmed the commit is in the locally available
-  Torvalds `origin/master`.
-- **Phase 2.** `git show --numstat` and the full hunk confirmed the one-
-  line replacement. Reading the enclosing function verified the status
-  test and the order of all three waits.
-- **Phase 3.** Line-limited blame, `git show 0663286e58e6`, and `git
-  merge-base --is-ancestor` established origin and release ancestry.
-  File-, function-name-, and author-limited history, sibling diffs, and
-  `MAINTAINERS` established the related changes and maintainer role.
-- **Phase 4.** `b4 dig -c`, `-a`, `-w`, and `-m` recovered the patch
-  match, submissions, recipients, and thread. The combined options were
-  rejected, so I ran them separately. Direct web opens and some archive
-  queries failed. Lore mbox downloads and narrower `lei` searches
-  succeeded, including the stable-list search. I read the October posts,
-  November series, and maintainer reply.
-- **Phase 5.** Semcode was unavailable. Source searches and callback-
-  body inspection verified the callers, register operations, calibration
-  guards, suspend reset, and separate unmute sequence.
-- **Phase 6.** The exact tag, Makefile, and committed driver established
-  the target. I compared the function with the upstream parent and
-  repeated the apply check on an isolated copy of the target commit’s
-  driver blob.
-- **Phase 7.** The codec Kconfig, Makefile, `MAINTAINERS`, and path-
-  limited 20-commit history verified build scope, ownership, and
-  subsystem activity.
-- **Phase 8.** The callback paths and register guard establish when the
-  extra delay can run. The author’s posts establish the reported symptom
-  and test result. I did not independently measure audio output or wall-
-  clock latency.
-- **Phase 9.** I checked the local stable rules against the verified
-  diff, mainline ancestry, reported hardware test, and successful
-  application check. No local kernel build or hardware test was
-  performed.
+**Verification**
+- [Phase 1] `git show 56fe437aef2dc`: tags are as listed above, with no
+  Fixes/Reported-by/stable.
+- [Phase 2] I read `iwl_dump_ini_mem_prep()`, `iwl_dump_ini_mem()` and
+  `iwl_dump_ini_dev_mem_iter()` in this tree. The `vzalloc` uses the
+  computed size, the `read_mem_bytes` uses the raw TLV size, and the
+  WARN check comes after the write.
+- [Phase 3] `git blame`: the lines come from
+  8d534e96b5000a/c9fe75e9f34704 (2018–19), 66125c42fd59b4 (2023) and
+  34bc27783a31a0 (2022).
+- [Phase 3] `git describe --contains`: next-20261014. The sibling series
+  patches are not in HEAD and have no stable tags.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: series 06/15, v1 only, 16
+  messages, no replies.
+- [Phase 4] lei lore search: only the original posting, nothing on
+  stable.
+- [Phase 5] `iwl-dbg-tlv.c`: `iwl_dbg_tlv_alloc_region()` does not bound
+  the size. The `enable_ini` default is ENABLE_INI, and region TLVs are
+  parsed from the firmware file and `iwl-debug-yoyo.bin`.
+- [Phase 6] `git describe HEAD` = v7.3.6, and the preimage code is
+  identical.
+- UNVERIFIED: no local compile test was done; the risk is low because
+  only existing overflow helpers are used.
 
 **YES**
 
- sound/soc/codecs/es8326.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 37 +++++++++++++++++----
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/codecs/es8326.c b/sound/soc/codecs/es8326.c
-index 61396671cf9f3..78330b6799981 100644
---- a/sound/soc/codecs/es8326.c
-+++ b/sound/soc/codecs/es8326.c
-@@ -1020,7 +1020,7 @@ static int es8326_calibrate(struct snd_soc_component *component)
- 		regmap_write(es8326->regmap, ES8326_HP_OFFSET_CAL, ES8326_HP_OFF);
- 		regmap_read(es8326->regmap, ES8326_CSM_MUTE_STA, &reg);
- 		if ((reg & 0xf0) != 0x40)
--			msleep(50);
-+			msleep(200);
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+index 6621ef9358bce..a314fabbf06dc 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+@@ -1016,8 +1016,16 @@ static u32 iwl_dump_ini_mem_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
  
- 		regmap_write(es8326->regmap, ES8326_HP_CAL, 0xd4);
- 		msleep(200);
+-	return sizeof(struct iwl_fw_ini_error_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump),
++			       &size))
++		return 0;
++
++	return size;
+ }
+ 
+ static u32
+@@ -1028,15 +1036,24 @@ iwl_dump_ini_mem_block_get_size(struct iwl_fw_runtime *fwrt,
+ 	struct iwl_fw_ini_addr_size *pairs = (void *)reg->addrs;
+ 	u32 ranges = iwl_dump_ini_mem_block_ranges(fwrt, reg_data);
+ 	u32 size = sizeof(struct iwl_fw_ini_error_dump);
++	u32 range_hdrs;
+ 	int range;
+ 
+ 	if (!ranges)
+ 		return 0;
+ 
+ 	for (range = 0; range < ranges; range++)
+-		size += le32_to_cpu(pairs[range].size);
++		if (check_add_overflow(size, le32_to_cpu(pairs[range].size),
++				       &size))
++			return 0;
++
++	if (check_mul_overflow(ranges,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &range_hdrs) ||
++	    check_add_overflow(size, range_hdrs, &size))
++		return 0;
+ 
+-	return size + ranges * sizeof(struct iwl_fw_ini_error_dump_range);
++	return size;
+ }
+ 
+ static u32
+@@ -1112,8 +1129,16 @@ static u32 iwl_dump_ini_mon_dbgi_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
+ 
+-	return sizeof(struct iwl_fw_ini_monitor_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
++			       &size))
++		return 0;
++
++	return size;
+ }
+ 
+ static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
 -- 
 2.53.0
 
