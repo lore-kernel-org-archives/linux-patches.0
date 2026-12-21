@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874350;
-	b=Iq8uKjY4I0zuhBf59EBSc7PYDOd6xEs66xYZDz4Ei5FxThRVo+l0ckaPtLW+26dtQKCX
-	 8XHvCW6oDa/klHQVU1+1QgI98nXWjjE8Y1rJrJiGeQQUTsePp23e782Ilzuwv7Tl97xFU
-	 pdb6+84WtGaFUdJ79d/3CU2mi207rJKkRxx1sKFWRgnBmaJIVH5+ZYUdf3ix1hXoJAbMa
-	 Q0xNFMvaGbeA8TPAB9sCoLoF89p7Ea0FUL1DPu9AV+46cAs/RxShuRoi6Wzzc937N9vKr
-	 41b2NVgMK7RoXqlnejrM5IWJcwVNsaEDSXO3QAnUlz2V+pFJNyrHNUuNLSum1eS8EEA==
+	t=1797874352;
+	b=fyDYzOqQMi8H5snPfLkG5zE0PDAIfVeokioWOW0lEOt3oIivkYyuSgiDIUe2amik2SOI
+	 rCbhkLfRQ9wbp4Y+M7RHOqHVxPf7Wn/0GuiT1lFBkWNmoHupdlW8FCUP9M2r0uootAkRD
+	 kAAo3yYhIq91Ovg9Wcm2bNfKJpKNwBCBn97b0W0JE3yp7tmRNR1OTNNiLj2GA+LbBP8Wn
+	 HKxz/RqmSkCrtltnBiUJoGnJJTLXAWhcqROwnuMpQmPdeNmd2pZlG/1Sz6BBagXvHPdWV
+	 A9sNA30PnOnO2/LsBvBg6JQx2J1vHP1f5E94n/CnbnrgYCOV0/H4J04lnIkMwWMxZcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874352;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
-	b=QwAP2fLy7ZKE3iSCW46G1FtJfLmYhoVAro3uSBwjEAx7ePrj7N1ocYOwfr4RfjPbxF6E
-	 rWsN1Z08rscPUkaUtiKsXjBWgogmXJ0AGewIAskr7WVq7+CTx2xA6FK9/MS6qxSjkxz+U
-	 eu5M1GZ/HP9GCo4Ai/hDsKgDI1J9OnqMpbKFNUC8Aug7A7iLydvy3UKzyt5cKsdQncmWp
-	 RDa0TFVrmFkDy/3NqYi0+cGqYq/v9WIuCmZ5WV6hg00l7eSNw2NH7iy8HMApM+2gwUcaP
-	 49bo4ClLK99+uGfkRIWAr77wL6wyf5NGDQSs2kZY+9HZap6JDf7AhYDifO/Nipz0+wQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
+	b=gt7B3howl8epgA/Y5UtaKjlxCErBraipajSM+4SjY9Xni5yFNDb7zO0G6LFayd9dh/Ab
+	 +dLT2KPMS/S91GKjo2sXdc09gbqoJaBjNHupBAqdbv+/uR36OgmotHEBc2Dv9bCxDgYut
+	 XPxcc5Q1PToqqv/UsaXbU3ImgFBYCLeP5yTXGTxlcHZOj4T+O6wfoR+HLiWlayTO7c2QP
+	 DXEmUpr27QDOMf7r6vHlyir9Xysr8UzrLAf7KcwC2vwks1XjrzEaMk1n0z1ihe16BOlmx
+	 mtkLIzelMDdo1iKd9sDiALm8mJRKnnqR/UuaKzr5UfafBriE4rnTLiw4C+KunqugNMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6F3609BFDB;
-	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41752610BD52;
+	Mon, 21 Dec 2026 17:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC981F000DA;
-	Mon, 21 Dec 2026 17:32:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBqMHwgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1E451F000E7;
+	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874350;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
+	s=k20260515; t=1797874351;
+	bh=rQBtH3lHa1MFHpcrQ3Z3hx9o+CgeFLROuAWVjb4H/Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L+SeJbGELXCcQ2heTrkOiXQxQis+Dna2timyLRbSiNXbuppWbCl4TIOV3kRty6+v1
-	 1ConfK/1j/HFvYnrnb8/4DrIsr8j0foRfCPqS20FKmzBIw5ke8xTd/WP9bAxSchkmE
-	 /W0uisRxtfDHqhptZtRWngST4sfjJ4VcCrgc12vZ5mBMG7KQ4THiiksyyKPKTclFf3
-	 flRl/mjFa5z7SQUiLAzHbspWcZcczCCD7eTc020OSXqhg/cJU+Sf4PguUfcETpDiv5
-	 xqqfdhIIcQoo3WspVRrJrNcd1iS7ebMhdUTTXn8RT9HJ8C0SYNN0gV7yQLehLHNcVJ
-	 fb/bK8rRPaKGg==
+	b=FBqMHwgpm1HddQMV9kLdFGZANKD9bxCs8TGfv9INUfpfxNh6v3WxdbzOnvnDTb35B
+	 Gh+2iwJOvDknlJFSpqLT5iT5oGarKDHgdwNWNJ4DBLgsJQuBxJYugq8j7FTTo9pmr8
+	 7KqTBKiNRG42dKq0M9Y3egh4wwPQMsVK1s5aIruxIWDR7PtpaDveMFU7QKB+R004lh
+	 amMa8fk36r36PP6nfm9N/GnwjHRqAU4wixvRSLqYY/mgxfkp/wBmhRqFNkTNZWRuu3
+	 3QLbE5oqnETniADz6hSi4ANpafG5ulZDZGGKMFqRWleuIkIWzcSlQ1hYO6/QxM4jE2
+	 kJM6uIexOTSgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Javen Xu <javen_xu@realsil.com.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Zak Brighton Knight <zakbrightonknight@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: realtek: add support for RTL8261CE_CG
-Date: Mon, 21 Dec 2026 11:58:48 -0500
-Message-ID: <20261221171316.1184659-613-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Skip probe-time interface setup for MSI MAG X570S ALC4080
+Date: Mon, 21 Dec 2026 11:58:49 -0500
+Message-ID: <20261221171316.1184659-614-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,318 +68,237 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Javen Xu <javen_xu@realsil.com.cn>
+From: Zak Brighton Knight <zakbrightonknight@gmail.com>
 
-[ Upstream commit ca44c21fc117215fdd65c087a19c048ccd52a26e ]
+[ Upstream commit 379ba557f555245eb9cb6c2a9d7a1eef704c786f ]
 
-Add support for RTL8261CE_CG, its phy id is 0x001cc899. RTL8261CE_CG
-share the same sub_phy_id and firmware with RTL8261C_CG.
+The Realtek ALC4080 USB audio on the MSI MAG X570S Tomahawk Max WiFi
+(USB ID 0db0:a073, the same ID as the MAG X570S Torpedo Max mixer map)
+has six streaming interfaces with 68 altsettings in total. For each of
+them, __snd_usb_parse_audio_interface() switches the interface to alt 0,
+initialises pitch and the sample rate and switches back, which costs
+about 64 ms per altsetting here, mostly spent inside usb_set_interface().
+Probing the card therefore takes about 6.4 seconds, on every boot.
 
-Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Link: https://patch.msgid.link/20260916081444.497-2-javen_xu@realsil.com.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+That setup is redundant with snd_usb_endpoint_prepare() at stream-open
+time, so set QUIRK_FLAG_SKIP_IFACE_SETUP for this device.
+
+Tested on 7.2.11 with the equivalent quirk_flags=0db0:a073:skip_iface_setup
+module option, re-probing the device via its sysfs "authorized"
+attribute: probe time went from 6.45 s to 0.57 s, all 68 altsettings
+are still listed in /proc/asound/cardX/stream*, and playback and
+capture work.
+
+Assisted-by: LLM
+Signed-off-by: Zak Brighton Knight <zakbrightonknight@gmail.com>
+Link: https://patch.msgid.link/20261026140934.3575940-1-zakbrightonknight@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ca44c21fc117` to the checked-out Linux `v7.3.6` tree.** The
-tree already has the RTL8261x driver and the firmware loader that the
-RTL8261CE needs. Its existing entry matches `0x001cc898` exactly, so it
-misses the CE’s `0x001cc899`. The candidate adds that one ID, applies
-cleanly, and builds against the local kernel. This is the device-ID
-addition expressly allowed by the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:16).
+# Should "ALSA: usb-audio: Skip probe-time interface setup for MSI MAG
+X570S ALC4080" go to v7.3.6?
 
-### Phase 1 — Commit message
+**Short answer:** yes. It is a two-line quirk-table entry that uses a
+quirk flag this tree already has, and it applies cleanly. It cuts a
+6.4-second sound-card probe on every boot to 0.57 seconds for one MSI
+motherboard audio device. The risk is limited to that one USB ID.
 
-- **1.1 Record:** Subsystem `net: phy: realtek`. Action `add`. The
-  stated intent is to bind the RTL8261CE_CG to the Realtek 10 Gb/s PHY
+## Phase 1: Commit message
+
+- **1.1 Record:** Subsystem `ALSA: usb-audio`. Verb "Skip". Intent: set
+  QUIRK_FLAG_SKIP_IFACE_SETUP for USB ID 0db0:a073 (Realtek ALC4080 on
+  MSI X570S boards).
+- **1.2 Record:** Tags present:
+  - `Assisted-by: LLM`
+  - `Signed-off-by:` Zak Brighton Knight (author) and Takashi Iwai (ALSA
+    maintainer)
+  - `Link: https://patch.msgid.link/20261026140934.3575940-1-
+    zakbrightonknight@gmail.com`
+  - No Reported-by, Tested-by, Fixes or Cc: stable. The author tested it
+    themselves (described in the body).
+- **1.3 Record:** The device has 6 streaming interfaces with 68
+  altsettings. For each altsetting, `__snd_usb_parse_audio_interface()`
+  calls `usb_set_interface()` and initialises pitch and sample rate, at
+  about 64 ms each. Card probe takes about 6.4 s on every boot. The
+  author tested on 7.2.11 using the
+  `quirk_flags=0db0:a073:skip_iface_setup` module option:
+  - probe time dropped from 6.45 s to 0.57 s
+  - all 68 altsettings still listed
+  - playback and capture work
+- **1.4 Record:** Not a disguised fix. It is an openly described
+  hardware workaround for a device-specific probe delay.
+
+## Phase 2: Diff analysis
+
+- **2.1 Record:** `sound/usb/quirks.c`, +2 lines, one `DEVICE_FLG()`
+  entry in `quirk_flags_table[]`. Single-file, surgical.
+- **2.2 Record:**
+  - Before: the device gets the per-altsetting probe-time setup.
+  - After: `stream.c` hits `if (chip->quirk_flags &
+    QUIRK_FLAG_SKIP_IFACE_SETUP) continue;` and skips it.
+  - Stream-open setup in `snd_usb_endpoint_prepare()` is unchanged.
+- **2.3 Record:** Category (h), hardware quirk-table entry.
+- **2.4 Record:** Obviously correct: a table entry for a flag that
+  already exists. The entry is placed in sorted order (between 0x0d8c
+  and 0x0e0b). Any regression would be limited to devices with USB ID
+  0db0:a073.
+
+## Phase 3: Git history
+
+- **3.1 Record:** The flag and its `stream.c` check came from
+  38c322068a26a ("ALSA: usb-audio: Add QUIRK_FLAG_SKIP_IFACE_SETUP"),
+  contained in v7.0-rc2. That commit also enabled the flag for all
+  Focusrite devices. A second user, af79b081ce332 (SMSL USB DAC), is
+  also in this tree.
+- **3.2 Record:** No Fixes: tag. 38c322068a26a is the prerequisite, and
+  it is present.
+- **3.3 Record:** Upstream is 379ba557f5552 in linux-next/master, a
+  standalone v1. Recent quirks.c history in v7.3.y already includes
+  similar quirk-only entries, for example b732d57875d8f (PreSonus
+  sample-rate read-back) and 658109ba39303 (Logitech C200).
+- **3.4 Record:** The author is an occasional contributor. The
+  maintainer, Takashi Iwai, applied it.
+- **3.5 Record:** No further dependencies. linux-next has no later
+  change to the flag's semantics: the `-G SKIP_IFACE_SETUP` search shows
+  only the three commits above.
+
+## Phase 4: Mailing list
+
+- **4.1 Record:** `b4 dig -a` finds only v1 (2026-10-26). The thread has
+  two messages: the patch, and Takashi's "Applied now. Thanks." on
+  2026-10-27. No objections and no stable discussion.
+- **4.2 Record:** Sent to Takashi Iwai, with Cc to Jaroslav Kysela and
+  linux-sound. The right maintainers.
+- **4.3 Record:** There is no separate bug report. The author is also
+  the reporter and tester.
+- **4.4 Record:** Not part of a series.
+- **4.5 Record:** A lei search for the subject found only the original
+  patch and Takashi's reply; the other hits were unrelated. Nothing on
+  stable.
+
+## Phase 5: Code semantics
+
+- **5.1 Record:** No functions are modified. It is table data, read when
+  the card is probed.
+- **5.2 / 5.3 Record:**
+  - The flag is checked in `__snd_usb_parse_audio_interface()`
+    (`stream.c:1258`), which runs when the card is probed.
+  - I confirmed in this tree that `snd_usb_endpoint_prepare()`
+    (`endpoint.c:1473`) does the same work at stream open:
+    `endpoint_set_interface`, `snd_usb_init_pitch` and
+    `init_sample_rate`. So the setup being skipped is redundant, as the
+    commit says.
+- **5.4 Record:** The delay hits every boot and every re-plug for anyone
+  with this board.
+- **5.5 Record:** The same flag is used for Focusrite (vendor-wide) and
+  the SMSL DAC. The same ID already has a mixer map in `mixer_maps.c`
+  ("MSI MAG X570S Torpedo Max"), so the ID is known and in use in this
   driver.
-- **1.2 Record:** `Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>`,
-  `Reviewed-by: Andrew Lunn <andrew@lunn.ch>`, `Reviewed-by: Nicolai
-  Buchwitz <nb@tipi-net.de>`, `Link: https://patch.msgid.link/2026091608
-  1444.497-2-javen_xu@realsil.com.cn`, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or `Cc` trailers.
-- **1.3 Record:** The author identifies the distinct PHY ID and states
-  that the CE shares the RTL8261C_CG sub-ID and firmware. The message
-  identifies no affected release, crash, or reproducer. [Original
-  submission](https://lists.openwall.net/netdev/2026/09/16/238)
-- **1.4 Record:** The subject describes the change accurately. Its
-  stable value comes from a missing hardware match. The diff contains no
-  hidden error-handling or memory-safety fix.
 
-### Phase 2 — Diff
+## Phase 6: This tree
 
-- **2.1 Record:** One file, `drivers/net/phy/realtek/realtek_main.c`,
-  with **14 additions and zero deletions**. The two hunks change an ID
-  definition and the `realtek_drvs[]` initializer. No function body
-  changes.
-- **2.2 Record:** Hunk 1 defines `RTL_8261CE_CG` as `0x001cc899`. Hunk 2
-  adds an exact-match entry and assigns the same ten callbacks as the
-  adjacent RTL8261C_CG entry. This affects normal PHY discovery and
-  attachment. [Driver table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **2.3 Record:** The existing RTL8261C_CG match compares all 32 bits.
-  The vendor-wide MDIO module alias already covers the CE, but loading
-  the module still leaves phylib needing a matching driver entry. The
-  patch supplies that entry. [Match masks](/home/sasha/linux-
-  cve/include/linux/phy.h:1583) · [MDIO module table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3421)
-- **2.4 Record:** Regression risk is low. The exact match selects only
-  the new ID. The material behavior change for CE hardware is that
-  attachment now uses the Realtek initialization path, which returns an
-  error if its existing firmware file cannot be loaded. [Firmware
-  loader](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:581)
+- **6.1 Record:** `git describe` is v7.3.6. The flag, its `stream.c`
+  check and its quirk_flags name string are all present.
+- **6.2 Record:** `git apply --check` passes (Hunk #1 at offset -262
+  lines). Clean apply.
+- **6.3 Record:** There is no existing entry for 0db0:a073 in
+  `quirk_flags_table`.
 
-### Phase 3 — Git history
+## Phase 7: Subsystem
 
-- **3.1 Record:** Blame attributes the `0x001cc898` definition and
-  exact-match entry to Javen Xu’s `b772b5ae4537`. It entered mainline in
-  the `v7.3` cycle and is an ancestor of local `HEAD`. That commit
-  introduced C support with a narrower match, establishing when this
-  coverage gap arose.
-- **3.2 Record:** There is no `Fixes` target to follow. Blame and
-  ancestry independently establish the relevant driver history.
-- **3.3 Record:** `a04171a1cf32` added C firmware loading, and
-  `f0667918d5fc` added D recognition. Both are in this tree. The
-  candidate is patch 1 of 3, and the two later patches concern D
-  variants.
-- **3.4 Record:** Xu authored the original C driver support, its
-  firmware loader, and the D support. Andrew Lunn, one of the
-  candidate’s two reviewers, is a listed Ethernet PHY Library
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9760)
-- **3.5 Record:** All ten callback implementations are available
-  locally. The preceding upstream commit `3d989d1f40a0` optimizes
-  firmware writes. The candidate applies and compiles without it or
-  either later series patch.
+- **7.1 Record:** USB audio driver, peripheral but widely used. Onboard
+  ALC4080 is common on AMD X570S boards.
+- **7.2 Record:** The quirk table is actively maintained, and quirk
+  entries regularly go to stable.
 
-### Phase 4 — Mailing lists
+## Phase 8: Impact and risk
 
-- **4.1 Record:** `b4 dig` matched `[PATCH net-next v1 1/3]` by patch
-  ID. `-a` returned v1 as the only matching revision. Lunn and Buchwitz
-  each replied with a review endorsement. The retrieved replies to patch
-  1 contain no objection, requested change, or stable nomination.
-  [Original thread](https://lore.kernel.org/netdev/20260916081444.497-2-
-  javen_xu@realsil.com.cn/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included PHY
-  maintainers Andrew Lunn and Heiner Kallweit, PHY reviewer Russell
-  King, networking maintainer Jakub Kicinski, Nicolai Buchwitz,
-  `netdev`, and `linux-kernel`. [Archived recipient
-  list](https://lists.openwall.net/netdev/2026/09/16/238)
-- **4.3 Record:** The commit links to the submission. Independent
-  hardware evidence comes from Simon Polack, who reported that the
-  RTL8261CE bound on a Gemtek W1700K and identified its PHY ID as
-  `0x001cc899`, sub-model `0x00`. That board also needed separate SerDes
-  polarity handling for traffic. This verifies the identity and binding
-  on one board. A wider affected-user count is unknown. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/21/2332) · [ID
-  and sub-model confirmation](https://lists.openwall.net/linux-
-  kernel/2026/09/28/1074)
-- **4.4 Record:** Patch 2 adds RTL8261D firmware and patch 3 adds the
-  RTL8261D_VM ID. Neither supplies anything used by the CE entry. The
-  automated firmware-dependency concern in the thread was addressed to
-  patch 2. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/16/237)
-- **4.5 Record:** A separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403, and the indexed search did
-  not identify a stable-specific discussion. This carries no weight in
-  the verdict.
+- **8.1 Record:** Only owners of MSI X570S boards that report USB ID
+  0db0:a073.
+- **8.2 Record:** Happens on every boot and every re-probe. No user
+  action needed.
+- **8.3 Record:** About 6 s of extra probe time on every boot. No crash
+  or corruption. Severity is low to medium: a real, user-visible
+  hardware misbehaviour.
+- **8.4 Record:**
+  - Benefit: moderate, about 6 s saved per boot for affected users.
+  - Risk: very low. Two lines, one device ID, a flag that is already
+    used elsewhere, and author-tested for playback and capture.
 
-### Phase 5 — Code semantics
+## Phase 9: Synthesis
 
-- **5.1 Record:** The only changed runtime object is `realtek_drvs[]`.
-  No functions are added or modified.
-- **5.2 Record:** `module_phy_driver()` registers the array. Phylib
-  dispatches probe and feature discovery during device binding,
-  initialization during attach, and the remaining callbacks during link
-  management, threaded interrupt handling, reset, suspend, and resume.
-  [Driver registration](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:3864) · [PHY
-  probe](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3685)
-- **5.3 Record:** `rtl8261x_probe()` reads the hardware sub-ID. For
-  `0x00` it selects `rtl_nic/rtl8261c.bin`. `rtl8261x_config_init()`
-  invokes the existing firmware loader when needed. The reported CE sub-
-  ID therefore reaches the intended firmware path without another
-  change. [Probe](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:388) ·
-  [Initialization](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:697)
-- **5.4 Record:** PHY registration leads to `phy_bus_match()` and
-  `genphy_match_phy_device()`. For Clause 45, phylib compares the
-  reported device IDs with the driver’s mask. A match enables the
-  Realtek probe. If no driver has bound, `phy_attach_direct()` has a
-  generic fallback. The verified pre-patch symptom is the missing
-  Realtek binding. Reachability is through hardware discovery, with no
-  unprivileged syscall trigger identified. [Bus
-  match](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:526) ·
-  [Generic fallback](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:1775)
-- **5.5 Record:** Nearby RTL8226 variants also have individual exact-ID
-  entries. I checked the Realtek table and its custom matchers for
-  another path covering `0x001cc899` and found none. [Sibling
-  entries](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3234)
+- **9.1 Evidence for:**
+  - Hardware quirk using an existing flag.
+  - Applies cleanly.
+  - Maintainer applied it.
+  - Measured, large improvement, tested by the author.
+  - The same kind of change has been taken before.
 
-### Phase 6 — Local applicability
+  **Evidence against:**
+  - The issue is a delay, not a crash.
+  - Only one tester, on one board.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local table contains the RTL8261C_CG callbacks and
-  lacks the CE entry. [Local driver](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The hunks
-  moved by 1 and 50 lines and required no edits. I applied the candidate
-  to a temporary copy of the `HEAD` sources and compiled
-  `realtek_main.o` against the configured checkout. The object contains
-  the new CE driver name and the existing C firmware filename.
-- **6.3 Record:** Local code and path-limited history showed no
-  equivalent CE match. The candidate itself is not an ancestor of
-  `HEAD`.
+  **Unresolved:** whether other boards sharing this ID behave
+differently.
+- **9.2 Stable rules:**
 
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one Realtek
-  Ethernet PHY ID. The shared networking and phylib code is untouched.
-- **7.2 Record:** The PHY subsystem is active. The 20 most recent local
-  commits under `drivers/net/phy/` include fixes across multiple
-  vendors. Recent changes to this Realtek file include an RTL8211F
-  resume fix and an internal-PHY EEE fix. Neither supplies the missing
-  CE match.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems with this PHY and
-  `CONFIG_REALTEK_PHY` enabled. The local build configuration enables
-  it.
-- **8.2 Record:** The trigger is routine MDIO discovery of the CE ID.
-  The mismatch is deterministic and requires neither a race nor an error
-  condition.
-- **8.3 Record:** **MEDIUM** for affected hardware. The missing match
-  deprives the device of its vendor-specific initialization, including
-  firmware loading. The evidence establishes a binding gap. It does not
-  establish a crash, data loss, or universal loss of connectivity.
-- **8.4 Record:** The benefit is concrete for CE owners and the
-  regression risk is low. The new entry reuses ten existing callbacks
-  and matches a single ID. Availability of `rtl_nic/rtl8261c.bin`
-  matters on affected installations, and the W1700K report limits what
-  can be claimed about link bring-up from this patch alone.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the missing exact
-  match in `v7.3.6`, hardware confirmation of the ID and sub-ID, two
-  reviews, existing prerequisites, clean application, and a successful
-  object build. The limitations are the firmware requirement and the
-  separate board-specific polarity issue. I did not run a physical PHY
-  test on the patched `v7.3.6` checkout.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Basis |
+  | # | Criterion | Result |
   |---|---|---|
-  | Obviously correct and tested | PASS | Exact match and callback
-  equivalence verified, patched object compiled, CE binding
-  independently observed on hardware. |
-  | Real user-facing issue or permitted device ID | PASS | A documented
-  hardware ID lacks its vendor-driver entry. |
-  | Serious crash, security, corruption, or deadlock | FAIL | The
-  demonstrated issue is hardware recognition. The stable rules expressly
-  allow device IDs independently. |
-  | Small and contained | PASS | 14 additions in one driver file. |
-  | No new feature or API beyond the device ID | PASS | All operations
-  and the firmware path already exist. |
-  | Applies to the local tree | PASS | Both hunks apply without edits
-  and the resulting driver object builds. |
+  | 1 | Obviously correct and tested | PASS (author-tested; trivial
+  table entry) |
+  | 2 | Fixes a real bug | PASS (measured 6.4 s probe stall) |
+  | 3 | Important issue | Not a crash, but covered by the quirk
+  exception below |
+  | 4 | Small and contained | PASS (+2 lines) |
+  | 5 | No new features or APIs | PASS (the flag already exists) |
+  | 6 | Applies to this tree | PASS |
 
-- **9.3 Record:** The applicable exception is **a new device ID for an
-  existing driver**.
-- **9.4 Record:** Backport the candidate on its own to `v7.3.6`. No
-  prerequisite commit or backport adjustment is needed.
+- **9.3 Record:** Exception category: hardware quirk/workaround in a
+  quirk table.
+- **9.4 Record:** Backport.
 
-### Verification
-
-| Phase | Actions performed and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, release tag, and Makefile
-version. Located the exact subject with a path-limited Git search and
-read the commit body and trailers. The matching project directory had no
-memory index. |
-| 2 | Read `git show --numstat --patch`, both hunks, and the adjacent
-driver entry. `git diff --check` passed. Compared the ten callback
-fields programmatically and evaluated the exact and vendor masks for IDs
-ending in `898`, `899`, and `89a`. Only `899` matched the new entry. |
-| 3 | Blamed the ID and table lines, read the originating commits, and
-checked their ancestry with `git merge-base --is-ancestor`. Checked the
-first release cycle, recent file history, Xu’s path-limited contribution
-history, the preceding optimization, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Initial requests
-encountered HTTP 503. Retries recovered the patch-ID match, recipients,
-and ten-message thread. Read the replies, series cover, and independent
-hardware reports. Direct stable-list queries still returned HTTP 403 on
-retry. |
-| 5 | Semcode was unavailable. Traced registration, matching, probe,
-generic fallback, initialization, firmware loading, and callback
-dispatch in the local source. Inspected sibling entries and custom
-matchers. |
-| 6 | Searched local PHY source and file history for the CE name and
-numeric ID, checked candidate ancestry, and ran the clean-apply check.
-Built the patched object in a temporary directory and verified its
-strings. The reviewed driver source in the checkout remained clean. |
-| 7 | Read the PHY maintainer entry, driver Kconfig and Makefile, and
-the 20 most recent path-limited subsystem commits. |
-| 8 | Checked the configured driver, exact-match behavior, firmware-
-error return, generic fallback, and the reported W1700K result. Physical
-operation on this exact local build and the total installed population
-remain unverified. |
-| 9 | Compared the evidence with the checked-out stable rules, including
-their explicit device-ID exception. |
+## Verification
+- [Phase 1] Read the commit message of upstream 379ba557f5552 (linux-
+  next/master).
+- [Phase 2] `git show --stat`: `sound/usb/quirks.c` only, +2 lines.
+- [Phase 3] `git log -S SKIP_IFACE_SETUP`: flag added by 38c322068a26a
+  (in v7.0-rc2); SMSL user af79b081ce332 is in HEAD.
+- [Phase 3] `git log HEAD..linux-next/master` on `stream.c`,
+  `usbaudio.h` and `endpoint.c`: no change to the flag's semantics.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -m`: two messages, Takashi
+  applied it, no objections.
+- [Phase 4] lei subject search: no stable-list discussion.
+- [Phase 5] `stream.c:1258` skip check confirmed. `endpoint.c`
+  `snd_usb_endpoint_prepare()` does the interface, pitch and rate setup.
+- [Phase 5] `mixer_maps.c:749` already maps 0db0:a073 (MSI MAG X570S
+  Torpedo Max).
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` succeeds.
+- UNVERIFIED: that every board using 0db0:a073 behaves like the tested
+  Tomahawk Max WiFi. Same chip and ID, so this is likely but not tested.
 
 **YES**
 
- drivers/net/phy/realtek/realtek_main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 07d38451a397e..b30847226c07d 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -258,6 +258,7 @@
- #define RTL_8251B				0x001cc862
- #define RTL_8261C				0x001cc890
- #define RTL_8261C_CG				0x001cc898
-+#define RTL_8261CE_CG				0x001cc899
- 
- #define RTL8261C_CE_MODEL		0x00
- #define RTL8261D_MODEL			0x81
-@@ -3413,6 +3414,19 @@ static struct phy_driver realtek_drvs[] = {
- 		.soft_reset		= genphy_c45_pma_soft_reset,
- 		.suspend		= genphy_c45_pma_suspend,
- 		.resume			= genphy_c45_pma_resume,
-+	}, {
-+		PHY_ID_MATCH_EXACT(RTL_8261CE_CG),
-+		.name			= "Realtek RTL8261CE 10Gbps PHY",
-+		.probe			= rtl8261x_probe,
-+		.config_init		= rtl8261x_config_init,
-+		.get_features		= rtl8261x_get_features,
-+		.config_aneg		= rtl8261x_config_aneg,
-+		.read_status		= rtl8261x_read_status,
-+		.config_intr		= rtl8261x_config_intr,
-+		.handle_interrupt	= rtl8261x_handle_interrupt,
-+		.soft_reset		= genphy_c45_pma_soft_reset,
-+		.suspend		= genphy_c45_pma_suspend,
-+		.resume			= genphy_c45_pma_resume,
- 	},
- };
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 799dc45b8c053..7ce242ba0461d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2577,6 +2577,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0d8c, 0x0102, /* C-Media CM6206 */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE),
++	DEVICE_FLG(0x0db0, 0xa073, /* MSI MAG X570S Tomahawk/Torpedo Max (ALC4080) */
++		   QUIRK_FLAG_SKIP_IFACE_SETUP),
+ 	DEVICE_FLG(0x0e0b, 0xfa01, /* Feaulle Rainbow */
+ 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x0ecb, 0x205c, /* JBL Quantum610 Wireless */
 -- 
 2.53.0
 
