@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875405;
-	b=4anyLKT4FkW5RK639TeiYBhMm8HsPTKawAPxucLucUz3BL/QdLu5syPzeHXjHMQlqHqQ
-	 ZGVh9messdd4Dw7es+MxkBQQ/r3HzPuD5QXg7dlax5dpLDkho3VXr7uwWIKDMryHnPvYv
-	 qyfbyA56/p/e54L6ePLl7t0Ju5J2hixb093xxrUzaadoSvLqgNCvKl02XqJ47V5I2TD2m
-	 i6vo50ROFeq96J7dxU2IKOeL+1EdwzI4d7O+FD7pBqHSXU4oQ07bzSvg8AdQwA0UZZZAD
-	 yfvkSUinqDk5GW0u27Swg11VUXt6WDa51BHtAf64Sea0/ZbCc95cfk5H0ELH3GRZTQw==
+	t=1797875407;
+	b=fkqkyUmmz0i4UV9Z8OjsuNTlm0ovMcASt/DO9KTBH/g3/lyjFGXeDahjmGPgniXjIO0f
+	 wPlEPwXzx7iB/WAxolV66clcHDOZAj5+Ih5os2ABDxeTw+tcI8uziyyEYooGEwECkJfbt
+	 vIiUQPmLzEblRbAlOzLRAtL8SKywkMyjBU1/OYWbDN4lcK8wCObzbTzurFCw55RPWA7fp
+	 eFvS8ZMFup3o4JJH8BnHAzzaUjUJr/IF27S/KafQ2/ySrRwpiVvFQL/Y49jB/Y0Tm3cgn
+	 Ob7Wbk+yUPWs/jxLCtQQLALjLgi5XZ7Xn3OaVODijqgJyLoLR5mKFjawv2/8RRJQ+EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
-	b=xQP8qispb9t5/taD5syg3SjXoEXx3rrTx98ArM4fo30AefoVBqZITPoeDeZgpJTZOaaY
-	 sEdbO/LJ9KkT5rIOnAMG49TRWwO9vB0IrtIvBwq1koGQZosTYYiC5JodZY9tGXtTKHliL
-	 RQWvFVx9Yt1Tbzoefne6NQi/aXf33rr3b62WR4Mdc/IRL/xXmdsYVCcttWdGGc/e+h8wp
-	 wKbcaW6yDCmu5+IRTkNVVB1WrAsaLVAu335lBqp4yl5SkBZ2dD5ZkEsxPzPiqwNSzsnSQ
-	 wW8vWZT2Nw8p3oHDdWP8PSN+NMWwObIPRaCSGq244GFDZAomJuJX+mOIpBKGgRVPk4g==
+	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
+	b=M6R2nuTwYhAWnctOW4rFZjv9aHqvFbqs6AYa78P8gQZNx8nb3q1HB9Js31e3JJ8Rutdu
+	 gC3Q1Mf+AWJfPH1339RKdw6lAX3CiCQFx8S0XE5F1KfmI2Gd6oGmwGWEH2hsAWB4PhsAc
+	 pT2oCGEjfA7pbxVifpCHi2UjPAlOn6OEel4YLN2QtknOVsl5siT/Y1lq4j5GwQaIo8SUG
+	 4GLpSPh/sMK/XdGMobxJ8Styt8dzFqfnX4BRZoO9mf4/OLdGlKyzG46yZjIETmLRuTab/
+	 NHEMIQgX4k2goZNpkMN0WTOXyl4/UOigzISs5j+U8IffLUCMS84Y+RNUixBAt+ji6eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A48A608EA8B;
-	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27AB5606BA6F;
+	Mon, 21 Dec 2026 17:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2371F000DA;
-	Mon, 21 Dec 2026 17:50:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjctI1r7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC3721F000D9;
+	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875405;
-	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
+	s=k20260515; t=1797875407;
+	bh=nRsWKg8egdvKiSbaQ9lev5kLkpioSg8/9iU2a6rPAho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=inOLk45nSsiQu7FTbQida6q/mGo7+ldStYJ4etrQg1GCIVaKs426QMEpaGY0/HmVX
-	 a4Ihf9JObhY7jhh8+4Nkd1YJOzeUqSiuSLcyemNU9g7K+3KaDOX8AmjVxRCPNQXql9
-	 o0Roiavp3Wmr0MXIpfEkNY0Akl8DDGkdtBRiEp1+iPuiO4C7nXPpO2ozBoGUwnDJey
-	 sqN2L1ubzB3n6U8aBWs14jtFVK8BKDRewxwalyqayPhwdstfG07vFzDBjrgmPVxgvk
-	 RNO0wB24UobbnrgdYCiJi455gbRJGjVnpw2DfrU+YI8GhhlB7FoEv1X9uuA1G4/3Xv
-	 v2KHYb1KF6p1w==
+	b=IjctI1r7eVmj74NrVLH0DMNSVjDG6B3gMOfbV+KLeIBGDg4W2raXk+PPs6qD6v4Rr
+	 njMoQ380q0bQSCSARCSYBtwgjFGBMtwhwknZO76QZA17Tv6Pmw93VlLTF6lXB24yNr
+	 fv6/ypps9zN9e+Ga0hump9iDlfmCggT7rbtNIwvJNRfVLEtEx/EeMDVkH42m+nBA2D
+	 XfQSchYxHFLp3cCMEPzOrn5K/s9UPsmQmcDlq1eqIo1TeLLoaenmUazIktQvc/NlS/
+	 IdTqZxzDOB2Z8bKt9ahyrKDKdejw/MRd+NA9k6C4sqmAIDlvirMl5hziPgP/QOSG0R
+	 LSjTwSkTY14EA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peijie Shao <shaopeijie@gmail.com>,
-	Brian Masney <bmasney@redhat.com>,
+Cc: Hung-Jui Lin <alex.lin.programmer@gmail.com>,
+	Thomas Gleixner <tglx@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	michal.simek@xilinx.com,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: clocking-wizard: Fix overflow in clockout0 divisor calculation
-Date: Mon, 21 Dec 2026 12:08:37 -0500
-Message-ID: <20261221171316.1184659-1202-sashal@kernel.org>
+	jstultz@google.com,
+	tglx@linutronix.de,
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] selftests: timers: Add a test for disarmed SIGEV_NONE timers
+Date: Mon, 21 Dec 2026 12:08:38 -0500
+Message-ID: <20261221171316.1184659-1203-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,312 +72,258 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peijie Shao <shaopeijie@gmail.com>
+From: Hung-Jui Lin <alex.lin.programmer@gmail.com>
 
-[ Upstream commit a1d0465f027d341c6855324a5c63e54780ce20f3 ]
+[ Upstream commit 45aeb7b3039355cfaf01ee1f7e104a55a8d61d0b ]
 
-On 32-bit platforms (e.g., Zynq 7000 series), parent_rate * 1000
-may overflow, leading to incorrect divisor calculation.
+timer_gettime() must report a zero it_value for a disarmed timer. For
+SIGEV_NONE timers, common_timer_get() reported the remaining time of the
+previous arming instead.
 
-The issue was first found on Zynq7020 with "parent_rate=1GHz"
-and "xlnx,nr-outputs=2".
+Add check_sigev_none_disarm(). It arms a SIGEV_NONE oneshot timer, checks
+that a remaining time is reported, disarms the timer and checks that
+it_value is zero. Run it for CLOCK_MONOTONIC and CLOCK_PROCESS_CPUTIME_ID,
+as CPU timers use a separate implementation.
 
-Cast parent_rate to u64 and use the ULL version of DIV_ROUND*
-instead.
+Without the preceding fix, the CLOCK_MONOTONIC case fails.
 
-Signed-off-by: Peijie Shao <shaopeijie@gmail.com>
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+Signed-off-by: Hung-Jui Lin <alex.lin.programmer@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Link: https://patch.msgid.link/20261023151411.28685-2-alex.lin.programmer@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a1d0465f027d` to the checked-out `v7.3.6` tree
-(`1a0388846138`).** The local driver still calculates the wrong output-0
-divisor on 32-bit systems. With the reported 1 GHz parent and an
-illustrative 100 MHz request, an ARM32 test produced register value
-`0x2400`. The patched calculation produced `0x000a`, the required
-divide-by-10 setting. The exact upstream patch applies cleanly. [Local
-divider calculation](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
-clock-wizard.c:884) · [Original hardware report](https://lore.kernel.org
-/r/20260909131412.3051635-1-shaopeijie@gmail.com)
+# Should "selftests: timers: Add a test for disarmed SIGEV_NONE timers"
+go into 7.3.y?
 
-### Phase 1 — Commit message
+Yes. This is a test-only patch. It is the regression test for a kernel
+fix that 7.3.y already carries. It applies cleanly here, builds without
+warnings, and all 21 tests pass on a 7.3.4 host kernel that has the fix.
 
-- **1.1 Record:** Subsystem `clk: clocking-wizard`. Action `Fix`. The
-  stated intent is to prevent overflow while calculating the output-0
-  divisor.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Peijie Shao
-  <shaopeijie@gmail.com>` and `Signed-off-by: Brian Masney
-  <bmasney@redhat.com>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author reports finding an incorrect divisor on a
-  Zynq7020 with a 1 GHz parent and `xlnx,nr-outputs=2`. The stated cause
-  is overflow in `parent_rate * 1000` on 32-bit platforms. The report
-  gives no kernel version, requested output frequency, measured output,
-  or crash trace. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/09/1572)
-- **1.4 Record:** This is an explicit hardware-programming bug fix. The
-  subject, report, and changed expressions identify the same defect.
+## Phase 1: Commit message
+- **1.1** Subsystem is `selftests: timers`; the verb is "Add". The
+  intent is a regression test for `timer_gettime()` returning a non-zero
+  `it_value` on a disarmed SIGEV_NONE timer.
+- **1.2** Tags are the author's SoB (Hung-Jui Lin), Thomas Gleixner's
+  SoB as the timers maintainer, and a Link to
+  `20261023151411.28685-2-...`. There is no Reported-by, Tested-by,
+  Reviewed-by or Cc: stable.
+- **1.3** The message says `timer_gettime()` must report zero for a
+  disarmed timer, but `common_timer_get()` reported the remaining time
+  of the previous arming. The test arms and then disarms a oneshot
+  SIGEV_NONE timer and checks for zero. It runs on CLOCK_MONOTONIC and
+  on CLOCK_PROCESS_CPUTIME_ID (the separate CPU-timer code). "Without
+  the preceding fix, the CLOCK_MONOTONIC case fails."
+- **1.4** This is not a hidden fix. It is the test half of a two-patch
+  series whose patch 1 is the kernel fix.
 
-### Phase 2 — Diff
+## Phase 2: Diff
+- **2.1** One file, `tools/testing/selftests/timers/posix_timers.c`,
+  with 42 lines added and 1 removed. It adds
+  `check_sigev_none_disarm()`, calls it twice from `main()`, and changes
+  `ksft_set_plan(19)` to `ksft_set_plan(21)`.
+- **2.2** The new test calls `timer_create(SIGEV_NONE)`, arms the timer
+  for 100s, records whether a remaining time is reported, disarms it
+  with an all-zero itimerspec, and checks that `it_value` is 0. The plan
+  count matches the two new results.
+- **2.3** It fixes no kernel bug. It covers the bug fixed by "posix-
+  timers: Report zero remaining time for disarmed SIGEV_NONE timers".
+- **2.4** Kernel runtime risk is zero because only a userspace test
+  changes. The new calls sit inside the existing `run_sig_ign_tests`
+  (kernel ≥ 6.13) branch.
 
-- **2.1 Record:** One file, `drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c`, with two lines added and two removed. One hunk changes one
-  function, `clk_wzrd_dynamic_reconfig_f()`.
-- **2.2 Record:** The first replacement widens `parent_rate` before
-  multiplication for the floor division that supplies the integer field.
-  The second widens it before multiplication for the nearest division
-  that supplies the fractional field, and switches to
-  `DIV_ROUND_CLOSEST_ULL`. This is the normal `.set_rate` path.
-  [Driver](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:875)
-- **2.3 Record:** The bug is unsigned arithmetic overflow. At 1 GHz, the
-  scaled numerator should be `1,000,000,000,000`, but the 32-bit product
-  is `3,567,587,328`. The existing floor helper assigns the expression
-  to a 64-bit temporary **after** the multiplication. The old nearest
-  helper also adds half the denominator at native width, creating
-  another opportunity to wrap. [Floor and nearest
-  helpers](/home/sasha/linux-cve/include/linux/math.h:51) · [Native-
-  width rounding](/home/sasha/linux-cve/include/uapi/linux/const.h:59)
-- **2.4 Record:** Both casts occur before the operation that loses
-  information. The existing register layout, MMIO sequence, and lock
-  polling are preserved. The ULL helper requires a 32-bit divisor, which
-  covers `unsigned long rate` on the affected platform. The existing
-  floor calculation already uses that divisor convention. [Helper
-  contract](/home/sasha/linux-cve/include/linux/math.h:93)
+## Phase 3: Git history
+- **3.1** In this tree the test file is identical to the upstream
+  parent: blob `a92d4b957747e` matches the patch's `index
+  a92d4b957747e..` line.
+- **3.2** There is no Fixes: tag. The companion fix's Fixes: target is
+  becf8b5d00f4 ("[PATCH] hrtimer: convert posix timers completely"),
+  which is very old code. That fix was tagged Cc: stable and is in this
+  tree as fbfee2e29499d. It was first released in v7.3.4 (`git describe
+  --contains` gives v7.3.4~151).
+- **3.3** Upstream, b03638013add0 ("Measure the CPU timers on the clock
+  they count") also touches this file but is not in this tree. Both
+  commits start from the same parent blob, so neither depends on the
+  other. The upstream file history is 54200b87489b3 (in tree), then
+  b03638013add0, then 45aeb7b303935 (this commit).
+- **3.4** The author also wrote the kernel fix. Thomas Gleixner
+  committed both through tip `timers/urgent`.
+- **3.5** The only dependency is the kernel fix, which is already in
+  this tree, so the patch stands alone.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds a single v1 series: [PATCH 1/2] is the
+  kernel fix and [PATCH 2/2] is this test, both posted 2026-10-23. tip-
+  bot2 picked both into `timers/urgent` on 2026-10-25. There was no v2.
+- **4.2** Patch 1/2 was Cc'd to stable@vger.kernel.org. Patch 2/2 was
+  not tagged for stable.
+- **4.3** There is no bug report link; the bug was found by the author.
+- **4.4** The test exists only to verify patch 1/2.
+- **4.5** The thread has no NAKs or objections; the only replies are the
+  tip-bot notices.
 
-- **3.1 Record:** `git blame` and `git show` trace both narrow products
-  to `91d695d71841`, which added fractional output support. It is absent
-  from `v5.12`, present in `v5.13`, and an ancestor of local `HEAD`.
-  Blame attributes today’s floor-division line to `dd5e7431ac54`, which
-  changed the division helper while retaining the narrow product.
-- **3.2 Record:** There is no `Fixes` target to follow. The introducing
-  diff and ancestry checks independently establish the origin.
-- **3.3 Record:** The closest related local fix is `4adf593c6fc5`, which
-  corrected overflow in `clk_wzrd_determine_rate_all()`. It did not
-  change the fractional output-0 setter. Recent clock-search and PLL
-  changes also leave both expressions in local `HEAD`.
-- **3.4 Record:** A path-limited author search through the candidate
-  returned only this commit by Peijie Shao under `drivers/clk`. Brian
-  Masney, the other signer, is a listed Common Clock Framework
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:6498)
-- **3.5 Record:** No prerequisite was identified. The local tree already
-  has the callback, `u64`, and both ULL helpers. Comparing the local
-  driver with the candidate’s parent showed differences in clock-
-  registration initialization and power-management declarations, outside
-  the changed function.
+## Phase 5: Code
+- **5.1–5.4** The only function added is `check_sigev_none_disarm()`,
+  called from the test's `main()`. Nothing in the kernel changes, so
+  there is no kernel call chain to trace. The test exercises the
+  `timer_settime`/`timer_gettime` syscalls →
+  `common_timer_set()`/`common_timer_get()`, plus the posix-cpu-timers
+  path.
+- **5.5** The test is modelled on the existing `check_sigev_none()` in
+  the same file.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: This tree (v7.3.6)
+- **6.1** The kernel fix is present: `sig_none || timr->it_status !=
+  POSIX_TIMER_ARMED` appears in the local `kernel/time/posix-timers.c`.
+  The test file exists with the same `check_sigev_none()` context.
+- **6.2** `git apply --check` succeeds cleanly.
+- **6.3** The test is not in this tree. The only other change to timers
+  selftests since v7.3 is 02ea3f7341502 (clocksource-switch), which is
+  unrelated.
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. The three-message thread contains the
-  submission, an automated review, and Brian Masney’s upstream
-  application reply. The automated review raised pre-existing questions
-  about rate validation, an ignored `min_t()` result, and other
-  multiplications. The thread contains no NAK, change request for these
-  two lines, or stable nomination. [Patch thread](https://lore.kernel.or
-  g/r/20260909131412.3051635-1-shaopeijie@gmail.com) · [Automated review
-  ](https://lore.kernel.org/r/20260909133058.68F7F1F00A3D@smtp.kernel.or
-  g) · [Maintainer reply](https://lore.kernel.org/r/179028254070.218801.
-  10108489974991747895.b4-ty@b4)
-- **4.2 Record:** `b4 dig -w` identified clock maintainers Stephen Boyd,
-  Brian Masney, and Jerome Brunet, Zynq maintainer Michal Simek, the
-  author, and the `linux-clk`, `linux-arm-kernel`, and `linux-kernel`
-  lists. Masney replied. The archive supplies no independent hardware-
-  test endorsement. [Posting headers](https://lists.openwall.net/linux-
-  kernel/2026/09/09/1572)
-- **4.3 Record:** The submission itself is the hardware report. Searches
-  by board and output-count terms returned the same thread. One affected
-  configuration is documented. The number of affected users is unknown.
-- **4.4 Record:** The revision search found a standalone patch, and the
-  maintainer identified it as `1/1`. No companion patch was identified.
-- **4.5 Record:** No stable-specific discussion surfaced in the searches
-  that returned results. Direct stable-archive queries returned HTTP 403
-  or 404, so the wider stable-list history is **unverified** and carries
-  no weight in the verdict.
+## Phase 7: Subsystem
+- **7.1** Selftests for the core POSIX timers code, which is a
+  peripheral area as far as runtime risk goes.
+- **7.2** The posix_timers selftest is actively maintained and gets
+  regular updates.
 
-### Phase 5 — Code semantics and reachability
+## Phase 8: Impact and risk
+- **8.1** This affects people who run kselftests against 7.3.y kernels:
+  CI systems, distros and KernelCI.
+- **8.2–8.3** There is no kernel failure mode. The benefit is that 7.3.y
+  gets a regression test for a fix it already ships, and the test file
+  stays in sync with upstream.
+- **8.4** The benefit is modest and the risk is essentially zero. The
+  test is guarded by the existing ≥ 6.13 kernel version check, and the
+  plan count is updated consistently.
 
-- **5.1 Record:** `clk_wzrd_dynamic_reconfig_f()` is the only modified
-  function.
-- **5.2 Record:** Its sole driver reference is `.set_rate` in
-  `clk_wzrd_clk_divider_ops_f`. Probe registers that table through
-  `clk_wzrd_register_divf()` for output 0 on dynamically configured,
-  multi-output, non-Versal devices. Single-output and Versal devices
-  select other callbacks. [Ops table](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:923) · [Output
-  selection](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:1245) · [Probe gate](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:1321)
-- **5.3 Record:** The callback packs the integer and fractional fields,
-  writes the divisor with `writel()`, clears the phase offset, polls the
-  lock bit, initiates reconfiguration, and polls again. The wrong
-  arithmetic therefore reaches the hardware register. [Register write
-  and reconfiguration](/home/sasha/linux-cve/drivers/clk/xilinx/clk-
-  xlnx-clock-wizard.c:892)
-- **5.4 Record:** A verified route is a nonzero device-tree assigned
-  rate → `__set_clk_rates()` → `clk_set_rate()` →
-  `clk_core_set_rate_nolock()` → `clk_change_rate()` → the provider’s
-  `.set_rate`. An ordinary kernel clock consumer can use the same API.
-  Direct unprivileged userspace reachability was not established.
-  [Assigned-rate handling](/home/sasha/linux-cve/drivers/clk/clk-
-  conf.c:147) · [Clock-core dispatch](/home/sasha/linux-
-  cve/drivers/clk/clk.c:2507)
-- **5.5 Record:** The corresponding output-0 readback uses
-  `mult_frac()`. The separate all-divider rate calculation also uses
-  `mult_frac()` after `4adf593c6fc5`. Neither corrects what this setter
-  writes. [Readback](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
-  clock-wizard.c:872) · [All-divider calculation](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:802)
+## Phase 9: Synthesis
+- **For:**
+  - It is the companion test of a Cc: stable fix that is already in
+    7.3.y.
+  - It applies cleanly against an identical blob.
+  - It compiles without warnings.
+  - It passes 21/21 on a kernel that has the fix.
+  - It touches userspace test code only.
+  - It was committed by the subsystem maintainer.
+- **Against:** It is not a kernel bug fix in itself.
+- **Stable rules check:**
+  1. Correct and tested: PASS (built and run here).
+  2. Real bug: PASS, as the regression test for a real POSIX-compliance
+     bug that is fixed in this tree.
+  3. Importance: MEDIUM for the underlying bug; the test itself has no
+     runtime impact.
+  4. Small: PASS (42 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies here: PASS.
+- **Exception category:** Not formally listed. Selftests that accompany
+  a backported fix are routinely taken into stable.
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. Both buggy expressions are present at local lines 884
-  and 887. Their history extends back to `v5.13`. [Local
-  source](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:884)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --verbose` against this checkout. No backport adjustment is needed.
-- **6.3 Record:** The file history and current function show no
-  equivalent local fix. The similarly titled overflow fix changes a
-  different callback.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** in the requested classification. This
-  is the Xilinx Clocking Wizard provider under `drivers/clk/xilinx`. The
-  Kconfig option is `CONFIG_COMMON_CLK_XLNX_CLKWZRD`, with `OF` and
-  `HAS_IOMEM` dependencies. [Kconfig](/home/sasha/linux-
-  cve/drivers/clk/xilinx/Kconfig:20)
-- **7.2 Record:** The last 20 path-limited subsystem commits show active
-  maintenance, including 2026 work on PLL programming, divisor search,
-  and arithmetic correctness.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of 32-bit,
-  dynamically reconfigurable, multi-output, non-Versal Clocking Wizard
-  instances that change output 0’s rate. The reported two-output
-  Zynq7020 fits that path.
-- **8.2 Record:** The multiplication wraps for parent rates above
-  `4,294,967 Hz` on ARM32. The failure is deterministic for a given rate
-  pair. The output must take the rate-change path. The report does not
-  establish how frequently deployed systems request such changes.
-- **8.3 Record:** **MEDIUM severity.** The verified failure is incorrect
-  hardware clock programming. For a 1 GHz parent, the arithmetic test
-  produced the following register words. The requested output rates are
-  test inputs I chose. The author reported only the parent rate and
-  output count.
-
-  | Output request | Old ARM32 | Patched ARM32 | Required divisor |
-  |---|---:|---:|---:|
-  | 100 MHz | `0x2400` | `0x000a` | 10 |
-  | 160 MHz | `0x1600` | `0xfa06` | 6.250 |
-
-- **8.4 Record:** **High benefit for affected devices, low regression
-  risk.** The change corrects both integer and fractional examples. All
-  eight patched ARM32 cases matched an independent arithmetic reference.
-  The old and new native 64-bit results agreed on the same eight cases.
-  Physical output-frequency measurement remains unverified.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the board report,
-  confirmed local reachability, reproduced incorrect register values,
-  corrected ARM32 results, and clean applicability. The limits are
-  narrow hardware scope and the absence of an independent on-board
-  retest. The wider stable-list history and downstream effects of a
-  wrong clock remain unverified.
-- **9.2 Record:** The requested criteria, assessed against the
-  checkout’s [stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8), are:
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Widening precedes
-  multiplication. ARM32 and 64-bit arithmetic tests passed. |
-  | Fixes a real user-affecting bug | PASS | Zynq7020 hardware report
-  and reproduced incorrect divisor fields. |
-  | Important issue | PASS | An affected clock provider programs the
-  wrong divisor during a normal rate change. |
-  | Small and contained | PASS | Two expressions in one driver callback.
-  |
-  | No new features or APIs | PASS | Uses existing math helpers and the
-  existing clock interface. |
-  | Applies to the local tree | PASS | Exact patch passed `git apply
-  --check`. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a functional
-  driver fix.
-- **9.4 Record:** The demonstrated correction to hardware programming
-  justifies the two-line backport to the checked-out tree.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the working directory, Git root, `HEAD`, Makefile, and
-`git describe`. Located the exact subject with driver-scoped history and
-read the full commit and trailers. The matching project-memory directory
-had no `memory/` subdirectory. Initial sandbox reads failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Inspected `git show --numstat --patch`, the complete local
-callback, the register masks, the rounding macros, and `do_div()`.
-Confirmed the expression widths, field packing, and two-line scope. |
-| 3 | Ran line-limited blame, inspected `91d695d71841`, `dd5e7431ac54`,
-and `4adf593c6fc5`, and checked ancestry against release tags and
-`HEAD`. Read file- and author-scoped history, searched for the callback,
-and compared the candidate’s parent with the local driver. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-archived messages. Queried the aggregate archive by subject, author, and
-board. Checked recipients against `MAINTAINERS`. The direct web viewer
-and stable-scoped archive queries failed; `b4` recovered the original
-thread. Separate stable-list discussion remains unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace registration, provider dispatch, device-tree assigned
-rates, MMIO operations, and sibling calculations. |
-| 6 | Checked the driver against `HEAD`, searched its local history for
-related fixes, and dry-ran the exact candidate patch. The tracked driver
-matched `HEAD` and the patch applied cleanly in the dry run. |
-| 7 | Inspected Xilinx clock Kconfig, Makefile, device-tree binding,
-maintainer entries, and the last 20 subsystem commits. |
-| 8 | Compiled the old and patched arithmetic from the Git objects with
-the checkout’s rounding definitions. Ran eight rate pairs under ARM32
-QEMU and natively on x86-64, and checked the encoded fields against an
-independent reference. An initial test-wrapper assembly error was
-corrected before the successful runs. Testing covered arithmetic only.
-No full kernel boot or physical board retest was performed. |
-| 9 | Read the local stable rules, checked upstream ancestry, applied
-all six requested criteria, and removed the temporary test and mailbox
-files. |
+## Verification
+- [Phase 1] `git show 45aeb7b303935`: tags as listed; no Cc: stable on
+  the test.
+- [Phase 3] `git describe HEAD` gives v7.3.6, and the Makefile says
+  7.3.6.
+- [Phase 3] `git rev-parse
+  HEAD:tools/testing/selftests/timers/posix_timers.c` gives
+  `a92d4b957747e…`, the same as the patch's preimage.
+- [Phase 3] `git show fbfee2e29499d`: the companion fix is in this tree
+  (upstream 141a27750ec3, Cc: stable, Fixes: becf8b5d00f4). `git merge-
+  base --is-ancestor` puts it in v7.3.4, v7.3.5 and v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor b03638013add0 HEAD`: not in
+  the tree. Its diff shows the same preimage blob, so this commit does
+  not depend on it.
+- [Phase 4] `b4 dig -a`: two-patch v1 series, both patches picked into
+  tip `timers/urgent`.
+- [Phase 4] `lei q` on the thread: four messages (two patches, two tip-
+  bot notices). Only the fix patch had stable on Cc, and there were no
+  review replies or objections.
+- [Phase 6] `git apply --check` of the format-patch against HEAD: clean.
+- [Phase 6] `grep` of local `kernel/time/posix-timers.c` confirms the
+  fix's `sig_none ||` condition is present.
+- [Phase 8] I compiled the patched test from a scratch copy with `gcc
+  -O3 -Wall` and got no warnings. I ran it on the host kernel,
+  7.3.4+deb14, which by version would carry the fix since it shipped in
+  v7.3.4. The output was `1..21`, both `check_sigev_none_disarm` cases
+  passed, and the total was pass:21 fail:0.
+- UNVERIFIED: I did not run it on a kernel without the fix to see the
+  CLOCK_MONOTONIC case fail, as the commit message says it does.
 
 **YES**
 
- drivers/clk/xilinx/clk-xlnx-clock-wizard.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/timers/posix_timers.c | 43 ++++++++++++++++++-
+ 1 file changed, 42 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-index edf8c0eaca27c..5abbc6b83b728 100644
---- a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-+++ b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-@@ -881,10 +881,10 @@ static int clk_wzrd_dynamic_reconfig_f(struct clk_hw *hw, unsigned long rate,
- 	struct clk_wzrd_divider *divider = to_clk_wzrd_divider(hw);
- 	void __iomem *div_addr = divider->base + divider->offset;
+diff --git a/tools/testing/selftests/timers/posix_timers.c b/tools/testing/selftests/timers/posix_timers.c
+index 52b7289e1450c..464609b8ccdd7 100644
+--- a/tools/testing/selftests/timers/posix_timers.c
++++ b/tools/testing/selftests/timers/posix_timers.c
+@@ -496,6 +496,45 @@ static void check_sigev_none(int which)
+ 			 "check_sigev_none %s\n", name);
+ }
  
--	rate_div = DIV_ROUND_DOWN_ULL(parent_rate * 1000, rate);
-+	rate_div = DIV_ROUND_DOWN_ULL((u64)parent_rate * 1000, rate);
- 	clockout0_div = rate_div / 1000;
++static void check_sigev_none_disarm(int which)
++{
++	const char *name = clock_name(which);
++	struct itimerspec its;
++	struct sigevent sev;
++	timer_t timerid;
++	bool armed;
++
++	memset(&sev, 0, sizeof(sev));
++	sev.sigev_notify = SIGEV_NONE;
++
++	if (timer_create(which, &sev, &timerid))
++		fatal_error(name, "timer_create()");
++
++	/* Start a oneshot timer which does not expire during the test */
++	memset(&its, 0, sizeof(its));
++	its.it_value.tv_sec = 100;
++	if (timer_settime(timerid, 0, &its, NULL))
++		fatal_error(name, "timer_settime()");
++
++	if (timer_gettime(timerid, &its))
++		fatal_error(name, "timer_gettime()");
++	armed = its.it_value.tv_sec || its.it_value.tv_nsec;
++
++	/* Disarm it. The remaining time must be reported as 0 */
++	memset(&its, 0, sizeof(its));
++	if (timer_settime(timerid, 0, &its, NULL))
++		fatal_error(name, "timer_settime()");
++
++	if (timer_gettime(timerid, &its))
++		fatal_error(name, "timer_gettime()");
++
++	if (timer_delete(timerid))
++		fatal_error(name, "timer_delete()");
++
++	ksft_test_result(armed && !its.it_value.tv_sec && !its.it_value.tv_nsec,
++			 "%s %s\n", __func__, name);
++}
++
+ static void check_gettime(int which)
+ {
+ 	const char *name = clock_name(which);
+@@ -681,7 +720,7 @@ int main(int argc, char **argv)
  
--	pre = DIV_ROUND_CLOSEST((parent_rate * 1000), rate);
-+	pre = DIV_ROUND_CLOSEST_ULL((u64)parent_rate * 1000, rate);
- 	f = (u32)(pre - (clockout0_div * 1000));
- 	f = f & WZRD_CLKOUT_FRAC_MASK;
- 	f = f << WZRD_CLKOUT_DIVIDE_WIDTH;
+ 	ksft_print_header();
+ 	if (run_sig_ign_tests) {
+-		ksft_set_plan(19);
++		ksft_set_plan(21);
+ 	} else {
+ 		ksft_set_plan(10);
+ 	}
+@@ -715,6 +754,8 @@ int main(int argc, char **argv)
+ 		check_delete();
+ 		check_sigev_none(CLOCK_MONOTONIC);
+ 		check_sigev_none(CLOCK_PROCESS_CPUTIME_ID);
++		check_sigev_none_disarm(CLOCK_MONOTONIC);
++		check_sigev_none_disarm(CLOCK_PROCESS_CPUTIME_ID);
+ 		check_gettime(CLOCK_MONOTONIC);
+ 		check_gettime(CLOCK_PROCESS_CPUTIME_ID);
+ 		check_gettime(CLOCK_THREAD_CPUTIME_ID);
 -- 
 2.53.0
 
