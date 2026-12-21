@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873859;
-	b=pRj7wC+UDwfK76rHDC8h2rQ4i91FsVjbrE8C59zUl0gut8g3QRHTymg9rDcG0dU+riuV
-	 OvppVHzkVhjUAK+LUGprMHINNbGs3AR3+84zRc7DTrHh20dayGONzq0g3Gqcy6naClWvm
-	 A9Dp7A9pQpX6GnC5dgq/dTGkz7Nmb7CZ4DddGg0hyhRQ7KC1COWvDXV9CDN60pa7hpTeS
-	 nL2GjDP7qvsEsRmg16UiM57GuYvjfnhQBGqPD72Toixpd2Ixpobo0WMHkdPPzQEexp31U
-	 aY3qL3aKDrEVUUBkW8eaUvpBxT8ohXtgN4yDXPEprKrRiUG/daYq8RM9KXqVACWi+TA==
+	t=1797873861;
+	b=q1mWq/j4k+yJhmBdTzEjuMo2495a+UQ5r7LYIWBclUc+VEbr4PN2teC9F/cDBIWsFI9P
+	 Ytmln8RyygoDenjbMxmwelspQQhh1XL/P9zrEkrE1Llg2ebKiTNeCz4FZ4DS9vLZ96cZe
+	 mwbOd7js4zBfzLUbRvCwV9zKFacgHWoYbVzlBo8+gr/6sITufTXC0HASQ8MxWbgHFH1RA
+	 GTLPNJvDQJ99IGcejBB0rAHCzCEEsJIZvSU4nust/diLQOSVbmQUw1gDcX13Td5r55bkX
+	 vhaNo5skhYzVD9tJxdJEYIRpSDy20863EoCRFUX5Mvwe0OGVu0TNRg9LKR2SKukxz5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
-	b=P7saMo77G8YRRbA7BK+DddAib6SOgA1mdCBH60ye88sh6ho3AdJMB+kCLrYKrCKfp3ct
-	 Hta/gErzYXBYfZq2i/iKwQQl9gzSl+pR9DxhwwuspBQCHWZG54jGcTkn29U60K54HbUdm
-	 flyzsMDoloHa2hRXBAQfUIqG45vhMk6Q5Pzc0mLkmmZsxyAVHz7In/tQN60ZaNntBWgD5
-	 iZV0RpQ14f1qMR8qGjgBdZGBlLsuzSOapUi6PbhDF7iIHSBGaQ6w/zdvleN6RDB24CUgp
-	 +P+SGwNl5SQndi/U3L+rbOiVwZ5jMVmUtZ2UhBjFuFPfLUSc1W3YCSTXkC4AuS5H5jg==
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
+	b=p1cmaOHKm+3UF3GbRpwJ9J5pX4k2L14stXPvtduUoqnA3BasdPBkJLwlakVLZJs72DfQ
+	 peluVvhzQeZqVBxFDQV7LcZMtm4JlOUmYI+L2K+8mX6aHqFv0HOX4ukmSVun3kAaEPNTr
+	 2GzSAAxUIHd0+Uzd8e5cJMfOjmrmmwvWRqvlXoSIXOTkRd1muN6b2tkuXCbagGGB82Tgg
+	 JY3nMHvYdfmKuZWGXi1ULQDWsQe8W4LdmGUo4tF9T8tBGnpj9fGcFWXvamgImqh9D9MS1
+	 BsIeJC0lSp/5mAutY6l4EPhHW/4z4S9HCM9eEaw0l2xTrI1LHdwVuoNwqywhTBJ97jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B2606085E14;
-	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB460730DE;
+	Mon, 21 Dec 2026 17:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fh8EXWu4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1EED1F000E8;
-	Mon, 21 Dec 2026 17:24:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08BA21F000DD;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873859;
-	bh=6o+3hfh7XgFKn/39lVs7HP2vYuodBKaaSMAodzzjJac=;
+	s=k20260515; t=1797873861;
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fh8EXWu4ddbigYi/8F8mOIFpiWktSGKuAfYozO6C05l64/mHHE/lmv/HCHCQpZJO0
-	 oxFmH5kA0b8VjTS3waseCkvhAa6sambiePGS5ugynYJhxzljhMuSUVAFFGoDlpO/nX
-	 x/HcSzzAn+mKp32pyrZqFvuOFuVK/LxK+MNQ/JX8eAl61YRpwMLRj84RbEboEKDF6U
-	 qeefYVUJYEBYV5QT4TtloIba+tYrIBvbDZLcM5Ims77loladZ9FPhcmWfWJi013EUf
-	 3jxyyF12hCltQUNTkDDcRtfHRC/QKdyA7ostkV6fXyrkmr/9nqVmkNYmh3T1HZUjoR
-	 nENF9ilxlUaXw==
+	b=oF0TRaV3K3bI3lAtSqK9R+YnzxglSco7rAMDYE6Yi8a0EfooxXhCcPktRNZGCWT+R
+	 DhosUQFRziGs93nHMlrObrblBBdHaWTqn8eSb8OajCuYgpqMffOMEEjd8dPaS0s7bd
+	 Yqpcg/opey+v9AIJdHviC32jaqVzNEYDIRPHhKUWq+aavQr3BrSegkSZTopej18X4R
+	 gs0W9MwWV8/AtGmkJ5PRgQtN6OFqmhKnpsqaHf14/9fYCeO4CnRXvxQERVLqfY0ptQ
+	 Zs9UXlq5biwd2q9WHWXt9nLefR3bSFXPwsxJq41x6b8ZQ9P/IPiTZlFunGLIjIFhId
+	 /qELFUiPZJ4bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jamal Hadi Salim <jhs@mojatatu.com>,
-	"Sashiko (nipa)" <sashiko-bot@kernel.org>,
-	Xin Long <lucien.xin@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xiyou.wangcong@gmail.com,
-	jiri@resnulli.us,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	kishon@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net/sched: cls_flower: exact-match ERSPAN key when no mask supplied
-Date: Mon, 21 Dec 2026 11:54:36 -0500
-Message-ID: <20261221171316.1184659-361-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] phy: rockchip: usbdp: Re-init the PHY on orientation change
+Date: Mon, 21 Dec 2026 11:54:37 -0500
+Message-ID: <20261221171316.1184659-362-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,434 +75,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jamal Hadi Salim <jhs@mojatatu.com>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ Upstream commit e0edf25f141a7acc03748902bcb43974bd885353 ]
+[ Upstream commit 4d8349799c4be92750c0d73c9dfac09003233146 ]
 
-Commit 292207809486 ("net: sched: fix erspan_opt settings in cls_flower")
-removed the unconditional memset of the erspan_metadata mask in
-fl_set_erspan_opt(). On the mask-parse pass, when userspace supplies the
-encap option key but no mask (TCA_FLOWER_KEY_ENC_OPTS without
-TCA_FLOWER_KEY_ENC_OPTS_MASK), the !depth early return leaves the mask
-zeroed -- a wildcard. A filter keyed on an ERSPAN index (v1), or dir/hwid
-(v2), then matches every ERSPAN packet's values instead of exact-matching.
+Changing the cable orientation reconfigures the lane muxing, which
+requires re-initializing the PHY. Without this DP functionality
+breaks, if the cable is re-plugged with swapped orientation.
 
-Default the match fields on the no-mask path the same way the with-mask
-branches default them: v1 index to 0xff, v2 dir and hwid to their
-exact-match masks. The union cannot just be memset to 0xff -- that would
-re-mask the overlapping timestamp/sgt bytes of the v2 header that the
-commit deliberately left to 0.
-
-A mask and a key that declare different ERSPAN versions describe different
-union layouts, so the mask would silently wildcard the key's matched
-fields. Reject that combination. Have fl_set_erspan_opt() report the
-parsed key's version back through a u8 pointer so the mask pass uses it
-without re-reading the union.
-
-This is a follow-up to commit fee10655709c ("net/sched: cls_flower:
-validate mask pointer after nla_next()").
-
-Conditions to recreate the bug: add an ERSPAN encap-opts flower filter
-with a key but no mask (raw netlink, TCA_FLOWER_KEY_ENC_OPTS present,
-TCA_FLOWER_KEY_ENC_OPTS_MASK absent); dump the filter and observe the
-match mask is zero (wildcard) instead of exact for the supplied fields.
-For the mismatch case, pair a v1 key with a v2 mask (or vice versa) and
-observe the request is accepted with a mask of the other version.
-
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260826025123.62758-1-ljp1205831794@gmail.com
-Link: https://lore.kernel.org/netdev/20260826025123.62758-1-ljp1205831794@gmail.com/
-Reported-by: Sashiko (nipa) <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/netdev/179003833955.2160803.1077681716391858800@kernel.org/
-Suggested-by: Xin Long <lucien.xin@gmail.com>
-Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Reviewed-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/QDISC-4CSL.v2.20260924114800@mojatatu.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-part2-v15-3-8d507cb1174f@collabora.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e0edf25f141a` to the checked-out **v7.3.6** tree
-(`1a0388846138`). A flower rule can silently ignore the ERSPAN fields
-that distinguish the traffic it is supposed to match. All five patch
-hunks apply without edits. The patched classifier compiled against this
-checkout, and isolated tests passed for both ERSPAN versions.
+**Backport `4d8349799c4b` to the checked-out v7.3.6 tree.** When a USB-C
+cable is reinserted flipped, this driver can select a different pair of
+DisplayPort lanes while leaving the PHY programmed for the old pair. The
+patch makes the next PHY power-on program the new mapping. It applies
+cleanly, and the patched driver cross-compiles for ARM64.
 
-### Phase 1 — Commit message
+## Verification
 
-- **1.1 Record:** `net/sched: cls_flower` is the subsystem and
-  classifier. The action is “exact-match.” The intent is to honor a
-  supplied ERSPAN key when userspace omits the mask.
-- **1.2 Record:** The committed trailers are listed below. The commit
-  has no `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The
-  posted patch carries additional trailers, recorded in Phase 4.
+### Phase 1 · Commit message
 
-  | Trailer | Value |
-  |---|---|
-  | `Closes` | [Sashiko report on the August patch](https://netdev-ai.bo
-  ts.linux.dev/sashiko/#/patchset/20260826025123.62758-1-
-  ljp1205831794@gmail.com) |
-  | `Link` | [August netdev submission](https://lore.kernel.org/netdev/2
-  0260826025123.62758-1-ljp1205831794@gmail.com/) |
-  | `Reported-by` | Sashiko (nipa) `<sashiko-bot@kernel.org>` |
-  | `Link` | [Sashiko review of v1](https://lore.kernel.org/netdev/17900
-  3833955.2160803.1077681716391858800@kernel.org/) |
-  | `Suggested-by` | Xin Long `<lucien.xin@gmail.com>` |
-  | `Signed-off-by` | Jamal Hadi Salim `<jhs@mojatatu.com>` |
-  | `Reviewed-by` | Simon Horman `<horms@kernel.org>` |
-  | `Reviewed-by` | Xin Long `<lucien.xin@gmail.com>` |
-  | `Link` | [v2 submission](https://patch.msgid.link/QDISC-
-  4CSL.v2.20260924114800@mojatatu.com) |
-  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
-
-- **1.3 Record:** The body traces the regression to `292207809486`. With
-  no mask attribute, the parser returns before setting the mask for the
-  v1 index or the v2 direction and hardware ID. A filter dump exposes
-  the incorrect mask. The body also identifies acceptance of conflicting
-  key and mask versions. It gives no affected release number or crash
-  trace.
-- **1.4 Record:** This is an explicit packet-classification fix. The
-  observable failure is that a configured rule can select traffic with
-  different ERSPAN field values.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** One file, `net/sched/cls_flower.c`, changes by **34
-  insertions and 5 deletions**. The only modified functions are
-  `fl_set_erspan_opt()` and `fl_set_enc_opt()`.
-- **2.2 Record:** Hunk 1 sets the missing mask according to the key
-  version before the early return. Hunk 2 records the parsed key version
-  and rejects an explicit mask whose effective version differs. Hunk 3
-  adds a local `u8 key_ver`. Hunks 4 and 5 pass its address through the
-  key and mask calls, respectively. These changes run during rule or
-  template configuration.
-- **2.3 Record:** This is a mask-initialization and validation bug. The
-  fix sets all 32 v1 index bits, or the one direction bit and six
-  hardware-ID bits for v2. It leaves the v2 timestamp, security-group
-  tag and unrelated bits wildcarded. The local UAPI layout and
-  `set_hwid()` confirm those widths. [ERSPAN layout](/home/sasha/linux-
-  cve/include/uapi/linux/erspan.h:20) · [Hardware-ID
-  helper](/home/sasha/linux-cve/include/net/erspan.h:144)
-- **2.4 Record:** The main compatibility change is precise. An explicit
-  mask with no version still defaults to v1. A v1 key accepts it, while
-  a v2 key now receives `-EINVAL`. Omitting the *entire mask* remains
-  valid for both versions. Explicit same-version partial masks retain
-  their supplied values. The isolated tests covered each case.
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the early return to `79b1011cb33d`,
-  which introduced flower ERSPAN matching in v5.5. The early return
-  originally followed whole-structure initialization. `292207809486`
-  removed that initialization and placed the relevant field defaults
-  below the return. Tag ancestry puts the regression first in mainline
-  **v6.13-rc2**.
-- **3.2 Record:** The commit body names `292207809486`, and the posted
-  v2 explicitly identifies it in `Fixes`. I inspected its diff and
-  confirmed it is an ancestor of local `HEAD`. It corrected excessive
-  matching of unrelated metadata, which explains why restoring the old
-  whole-structure `memset` would be wrong. [Posted
-  v2](https://lists.openwall.net/netdev/2026/09/24/338)
-- **3.3 Record:** The recent file history includes `fee10655709c`, which
-  validates the advanced mask cursor, and `0cc691a899a4`, which fixes
-  mask lifetime after deletion. Neither initializes the missing ERSPAN
-  field masks. The candidate is a standalone follow-up.
-- **3.4 Record:** Jamal Hadi Salim is a listed TC maintainer. His local
-  subsystem history includes classifier error-path and action-validation
-  fixes. Xin Long authored both the original ERSPAN support and
-  `292207809486`. [TC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26672)
-- **3.5 Record:** Both referenced commits are ancestors of local `HEAD`.
-  The metadata layout, setters and both parser calls are present. The
-  clean application and object build confirm that no prerequisite change
-  is needed here.
-
-### Phase 4 — Mailing-list evidence
-
-- **4.1 Record:** `b4 dig` matched the patch ID. It found Jamal’s v1
-  dated September 19 and v2 dated September 24, 2026. Xin suggested
-  returning the parsed version through a pointer. Sashiko flagged the
-  handling of explicit versionless masks and conflicting layouts. V2
-  addressed both points. The recovered v2 thread contains reviews from
-  Simon and Xin and no NAK. V2 was the latest revision found. [Xin’s
-  suggestion](https://lists.openwall.net/netdev/2026/09/21/3) · [Sashiko
-  review](https://lists.openwall.net/netdev/2026/09/22/40) · [v2 submiss
-  ion](https://patch.msgid.link/QDISC-
-  4CSL.v2.20260924114800@mojatatu.com)
-- **4.2 Record:** `b4 dig -w` confirmed that netdev, TC maintainer Jiri
-  Pirko, networking maintainers, Simon Horman, Xin Long and the stable
-  list were included. The posted v2 also carries `Tested-by: hybris
-  <hybris@mojatatu.ai>`. The thread does not specify the test
-  environment. [Posted
-  patch](https://lists.openwall.net/netdev/2026/09/24/338) · [Simon’s
-  review](https://lists.openwall.net/netdev/2026/09/25/303) · [Xin’s
-  review](https://lists.openwall.net/netdev/2026/09/25/312)
-- **4.3 Record:** The linked August thread concerns cursor validation.
-  The September bot report rates its two v1 review findings medium. The
-  posted patch credits two Sashiko reports from the same bot address. I
-  found no verified affected-user count or production incident. [August
-  submission](https://lore.kernel.org/netdev/20260826025123.62758-1-
-  ljp1205831794@gmail.com/) · [September
-  report](https://lists.openwall.net/netdev/2026/09/22/40)
-- **4.4 Record:** The August patch is separate. V1 and v2 are revisions
-  of the same single patch. The review history identifies no companion
-  patch required for the correction.
-- **4.5 Record:** The stable-list subject search returned the copied
-  netdev discussion. I found no separate reviewer request for a stable
-  backport or stable-specific technical objection in those messages.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** `fl_set_erspan_opt()` parses one ERSPAN key or mask.
-  `fl_set_enc_opt()` dispatches the tunnel-option parser and checks the
-  resulting lengths.
-- **5.2 Record:** `fl_set_enc_opt()` is the only direct caller of
-  `fl_set_erspan_opt()` and calls it twice, key first. `fl_set_key()`
-  calls `fl_set_enc_opt()` for encapsulation options. Both `fl_change()`
-  and `fl_tmplt_create()` call `fl_set_key()`. [ERSPAN
-  calls](/home/sasha/linux-cve/net/sched/cls_flower.c:1608) · [Filter
-  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2475) · [Template
-  setup](/home/sasha/linux-cve/net/sched/cls_flower.c:2839)
-- **5.3 Record:** The helper uses `nla_parse_nested()`, attribute
-  accessors and `set_hwid()`. `fl_change()` supplies a zero-allocated
-  mask. The existing early return therefore leaves the ERSPAN union mask
-  zero even though the separate version member is set to 1.
-  [Allocation](/home/sasha/linux-cve/net/sched/cls_flower.c:2386) ·
-  [Early return](/home/sasha/linux-cve/net/sched/cls_flower.c:1373)
-- **5.4 Record:** `RTM_NEWTFILTER` reaches `tc_new_tfilter()`, then
-  flower’s `.change` callback. During software classification,
-  `fl_classify()` obtains tunnel metadata, looks up the masked packet
-  key and executes the matching filter’s actions. `fl_set_masked_key()`
-  computes a bitwise AND for both rule and packet lookup. A zero mask
-  therefore removes the field from the decision even when all other
-  selectors match. [TC dispatch](/home/sasha/linux-
-  cve/net/sched/cls_api.c:2453) · [Mask operation](/home/sasha/linux-
-  cve/net/sched/cls_flower.c:185) · [Packet lookup and
-  action](/home/sasha/linux-cve/net/sched/cls_flower.c:349)
-- **5.5 Record:** The adjacent Geneve parser explicitly documents exact
-  matching when the mask is absent. VXLAN, GTP and PFCP also initialize
-  mask data before their early returns. ERSPAN needs field-specific
-  initialization because the two versions use different union layouts.
-  [Sibling parsers](/home/sasha/linux-cve/net/sched/cls_flower.c:1240)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile agrees. The checked-out parser contains both the early return
-  and the independent key and mask version parsing.
-- **6.2 Record:** `git apply --check --verbose` accepted all five hunks,
-  each with a six-line offset. The patch also applied to a temporary
-  copy with fuzz disabled. The patched `cls_flower.o` compiled against
-  this checkout.
-- **6.3 Record:** The path-limited history and direct inspection found
-  no equivalent correction. The recent local mask-lifetime fix accounts
-  for unrelated context differences. The reviewed source in the checkout
-  matches `HEAD`.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT.** This is the networking traffic-control
-  flower classifier. The affected population is deployments that use
-  flower with ERSPAN metadata. The driver is selectable through
-  `CONFIG_NET_CLS_FLOWER`. [Kconfig](/home/sasha/linux-
-  cve/net/sched/Kconfig:572)
-- **7.2 Record:** The latest 20 commits under `net/sched/` show active
-  maintenance across classifiers, qdiscs and actions, including flower’s
-  separate mask-lifetime fix.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Configurations with flower built in or loaded can
-  encounter this defect. The workspace’s current `.config` disables
-  flower. The source tree supports it, and the isolated object build
-  explicitly enabled the module code path.
-- **8.2 Record:** The omitted-mask bug is deterministic for clients that
-  send an ERSPAN key without the outer mask. The inspected iproute2 `tc`
-  implementation synthesizes and sends a same-version mask when its user
-  omits one on the command line. This narrows exposure. Creating the
-  filter requires `CAP_NET_ADMIN` in the relevant network namespace.
-  Deployment frequency is unverified. [iproute2 flower parser](https://g
-  ithub.com/iproute2/iproute2/blob/main/tc/f_flower.c#L1296-L1334) ·
-  [Rtnetlink permission check](/home/sasha/linux-
-  cve/net/core/rtnetlink.c:7068)
-- **8.3 Record:** **MEDIUM severity** for silent traffic
-  misclassification. An overbroad rule can apply its configured action
-  to otherwise matching traffic with the wrong ERSPAN metadata. The in-
-  tree forwarding selftest uses ERSPAN-specific drop rules, illustrating
-  why the distinction matters. The evidence establishes a classifier
-  correctness defect. [ERSPAN forwarding test](/home/sasha/linux-
-  cve/tools/testing/selftests/net/forwarding/tc_flower.sh:679)
-- **8.4 Record:** **High benefit for affected configurations, low
-  regression risk.** The patch restores the requested match during
-  configuration and leaves the per-packet lookup implementation alone.
-  The compatibility cost is rejection of previously accepted,
-  inconsistent key/mask layouts.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** The case for backporting rests on the locally verified
-  wrong mask, its direct effect on packet actions, a clean apply, a
-  successful build and passing helper tests. The counterweights are
-  limited reach through ordinary `tc` usage and stricter validation of
-  inconsistent masks. Production prevalence and end-to-end behavior on a
-  booted patched kernel remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Field masks agree with the
-  UAPI layout. Both versions passed isolated tests. Posted v2 carries a
-  testing credit. |
-  | Fixes a real user-visible bug | PASS | A zero field mask
-  demonstrably discards a configured selector during lookup. |
-  | Important issue | PASS | A valid traffic-control rule can silently
-  apply its action too broadly. |
-  | Small and contained | PASS | One file, two private functions, 34
-  insertions and 5 deletions. |
-  | No new feature or API | PASS | Existing ERSPAN attributes gain
-  correct defaults and consistent validation. |
-  | Applies to this tree | PASS | Five clean hunks and a successful
-  local object build. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  functional correction to an existing classifier.
-- **9.4 Record:** The local defect and the verified correction justify
-  backporting the candidate unchanged.
-
-### Verification
-
-| Phase | Verification action and result |
+| Step | Record: |
 |---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD` and the Makefile. Located the candidate by a path-limited subject
-search and checked its full message and trailers. The matching project
-directory had no memory index. |
-| 2 | Compared both Git blobs, inspected the five hunks, checked
-`--numstat` and read the ERSPAN layout and bitfield setters. `git diff
---check` passed. |
-| 3 | Used line-limited blame, inspected `79b1011cb33d`, `8e1b3ac47866`,
-`292207809486` and `fee10655709c`, tested ancestry against `HEAD` and
-release tags, and checked path-limited file and author history plus
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately. Initial
-archive requests returned HTTP errors, and the combined options were
-rejected. Separate retries recovered the revisions, recipients and v2
-mbox. Read the reviews and linked report, checked archive mirrors, and
-searched the stable-list subject. The Sashiko dashboard fetch exposed
-only its landing page. |
-| 5 | Semcode was unavailable. Source searches and direct reads traced
-both setup callers, zero allocation, tunnel metadata extraction, masked-
-key lookup, action execution, filter dumping and sibling parser
-behavior. |
-| 6 | Compared the working source to `HEAD`, searched local history for
-equivalent fixes, dry-ran the patch, applied it to a temporary copy with
-zero fuzz, and built the patched x86-64 classifier object. |
-| 7 | Checked TC ownership, the `net/sched/` history, Kconfig, Makefile
-wiring and the workspace configuration. |
-| 8 | Read the namespace capability check, iproute2 encoder and
-forwarding selftest. Compiled and ran the actual patched helper with
-stubbed attribute decoding. Both versions passed absent-mask, explicit-
-default, partial-mask, conflicting-version and versionless-mask checks.
-The first harness compile used an overly broad header search path. The
-corrected build passed with warnings treated as errors. |
-| 9 | Compared the findings with the checkout’s stable rules and
-verified upstream ancestry. No live-kernel packet test, hardware-offload
-test or production impact count was verified. |
+| 1.1 | `git show` confirmed the subsystem is `phy: rockchip: usbdp` and
+the action is “Re-init.” The stated intent is to restore DisplayPort
+after an orientation change. |
+| 1.2 | The complete trailers are `Tested-by: Igor Paunovic
+<royalnet026@gmail.com> # Orange Pi 5 Plus`, `Signed-off-by: Sebastian
+Reichel <sebastian.reichel@collabora.com>`, `Reviewed-by: Manivannan
+Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below,
+and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
+`Reported-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link
+trailer](https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com) |
+| 1.3 | The author identifies a physical trigger and an observable
+failure. Replugging the cable in the opposite orientation changes the
+lane mux and DisplayPort stops working. The message gives no affected
+version, error message, or crash trace. |
+| 1.4 | The fix is explicit despite the series’ “cleanup” title. The
+author describes loss of an existing display function. |
+
+### Phase 2 · Diff and behavior
+
+| Step | Record: |
+|---|---|
+| 2.1 | `git show --numstat --patch` found five insertions and one
+deletion in `drivers/phy/rockchip/phy-rockchip-usbdp.c`. Both hunks
+modify `rk_udphy_orien_sw_set()`. |
+| 2.2 | The first hunk derives `flipped` from the incoming orientation.
+The second compares it with the saved `udphy->flip` while holding the
+existing mutex, sets `phy_needs_reinit` on a difference, then saves the
+orientation and updates the mapping. Detach exits before the comparison,
+preserving the last attached orientation for the next plug. |
+| 2.3 | This is a hardware-state tracking bug. In the local two-lane
+DP+USB mapping, normal orientation assigns DP to lanes 2–3 and reverse
+assigns it to lanes 0–1. Both use `UDPHY_MODE_DP_USB`, so
+`rk_udphy_mode_set()` can return early. If USB keeps the shared PHY
+active, DP power-on can then skip the initialization that writes the
+physical lane mux. [Mapping and mode check](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [Hardware mux
+write](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:794) |
+| 2.4 | The comparison covers both flip directions. Repeated
+notifications for the same orientation preserve any pending reinit
+request. The patch adds no lock, register sequence, or API. Its material
+risk is that a genuine flip now exercises the existing reset path on a
+shared USB/DP PHY. |
+
+### Phase 3 · Git history and prerequisites
+
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` and inspection of the original driver traced the
+omission to `2f70bbddeb457`. Its callback saved the orientation and
+changed the mapping without requesting reinit. Ancestry checks place the
+driver in v6.10-rc1 and v6.10, after v6.9. Blame attributes today’s
+assignment spelling to `0c5375b06060f`, whose diff only simplifies a
+boolean expression. |
+| 3.2 | There is no `Fixes` target to follow. I verified the original
+driver commit is an ancestor of local `HEAD` and inspected the
+intervening mode-change fixes directly. |
+| 3.3 | The path-limited file history shows `2e8aa152b3c04` added the
+mode-change helper, `043648faf553a` renamed its flag to
+`phy_needs_reinit`, and `93a4209b472a3` guarded USB3 during reinit. All
+three are ancestors of local `HEAD`. The candidate was patch 03/11 in
+its submission. |
+| 3.4 | The author-filtered Rockchip PHY history shows Sebastian Reichel
+authored the original driver commit and recent fixes to its mode
+handling, locking, and USB3 sequencing. `MAINTAINERS` lists Vinod Koul
+as generic PHY maintainer and Manivannan Sadhasivam as a PHY reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 3.5 | The immediate source prerequisite is the flag rename from patch
+02/11. It exists locally. Upstream also has a clock optimization,
+`31fadcc97c033`, absent here. Inspection shows that local
+`rk_udphy_setup()` still calls the required `rk_udphy_init()`. The
+candidate can use that path independently. |
+
+### Phase 4 · Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch ID
+`4f721e51f1f4d57284354cc0b99b6a092b4603da`. Its default, `-a`, and `-w`
+searches timed out while expanding 539 messages. I recovered the
+original lore mbox and checked the revisions directly. The v4 cover
+introduces this fix, v4 through v15 have the same patch ID, and v15 is
+the latest matching submission I found. The v15 patch reply gives
+Manivannan’s review without an objection or stable nomination. [v4
+cover](https://lore.kernel.org/all/20260428-rockchip-usbdp-
+cleanup-v4-0-7775671ece22@collabora.com/) · [v15 review](https://lore.ke
+rnel.org/all/5rmluc5rcni32h2f4yv63xvcfnavzfckibj3vls2spt5nnxynh@3bjtgsqh
+vm4j/) |
+| 4.2 | The original mail headers include Vinod Koul, PHY reviewers Neil
+Armstrong and Manivannan Sadhasivam, Rockchip maintainer Heiko Stuebner,
+and the PHY, ARM, Rockchip, and kernel lists. The commit and reply
+identify Manivannan as the reviewer of this patch. [Original
+submission](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com/) |
+| 4.3 | Igor Paunovic reported that the display returned after a
+physical hot-unplug/replug on an Orange Pi 5 Plus. He tested the full
+series with a local DT enabling DP Alt Mode. His report does not specify
+whether he reversed the cable. I found one named hardware tester and no
+independent affected-user count. [Hardware test report](https://lore.ker
+nel.org/all/20260815121608.64818-1-royalnet026@gmail.com/) |
+| 4.4 | The v15 cover says the full series addresses several distinct
+hotplug problems and flags a PHY-startup concern for the broader series.
+Earlier automated review also questioned USB-only connections that never
+request PHY power-on again. That limitation matters here: setting the
+flag defers the hardware operation. The local DP display path does
+request power-on. Local DP configuration also holds the mutex raised in
+the earlier review. [Series
+cover](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-0-8d507cb1174f@collabora.com/) · [Earlier review](https://lore
+.kernel.org/all/20260814035752.9B9F91F000E9@smtp.kernel.org/) |
+| 4.5 | Direct web and raw-message requests initially failed. The lore
+thread mbox and archive search endpoint succeeded. Stable-list searches
+for the exact subject, the swapped-orientation symptom, and `usbdp` plus
+`orientation` returned no matches. A control search found the related
+xHCI fix. I found no stable-specific technical objection. |
+
+### Phase 5 · Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 | Semcode was unavailable. Diff headers and scoped source searches
+identified one modified function, `rk_udphy_orien_sw_set()`. |
+| 5.2 | `rk_udphy_probe()` registers that callback when firmware
+supplies `orientation-switch`. The Type-C core invokes it through
+`typec_switch_set()` and the registered switch’s `set` method. The
+traced TCPM attach path runs in state-machine worker context. [Driver
+registration](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:1450) · [Switch dispatch](/home/sasha/linux-
+cve/drivers/usb/typec/mux.c:215) |
+| 5.3 | The callback uses the driver mutex, SBU GPIOs, the default-
+mapping helper, and the USB BVALID helper. The deferred operation runs
+in `rk_udphy_power_on()`. On an active PHY with the flag set, the local
+code disables the USB3 port, disables and sets up the PHY, and clears
+the flag after successful setup. [Local power-on
+sequence](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:962) |
+| 5.4 | TCPM attach derives orientation from CC polarity, then calls
+`tcpm_set_roles()` → `tcpm_mux_set()` → `typec_set_orientation()` →
+switch callback. On the display side, `dw_dp_link_enable()` calls
+`phy_power_on()`, which dispatches to `rk_udphy_dp_phy_power_on()` on
+the first power reference. The local Indiedroid Nova DT enables DP0, DP
+Alt Mode, and the orientation switch on its PHY. [TCPM role
+handling](/home/sasha/linux-cve/drivers/usb/typec/tcpm/tcpm.c:1315) ·
+[DP link enable](/home/sasha/linux-
+cve/drivers/gpu/drm/bridge/synopsys/dw-dp.c:1629) · [Board PHY
+wiring](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts:1043) |
+| 5.5 | Searching the Rockchip PHY drivers for the flag found the
+existing analogous case: `rk_udphy_mode_set()` requests reinit when the
+mode changes. No other writer in local `HEAD` covers an orientation-only
+change. |
+
+### Phase 6 · Local applicability and testing
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`; the
+Makefile confirms 7.3.6. The reviewed driver matches `HEAD` and still
+assigns `udphy->flip` directly. [Local callback](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:630) |
+| 6.2 | `git apply --check --verbose --whitespace=error` passed. Both
+hunks applied with a 12-line offset and required no edits. I applied the
+patch to a temporary export of this `HEAD` and cross-compiled the driver
+with ARM64 `defconfig` and `CONFIG_PHY_ROCKCHIP_USBDP=m`. Two initial
+build attempts exposed omitted build-support files in the temporary
+export. After adding those files from the same `HEAD`, the build
+produced an AArch64 object containing `rk_udphy_orien_sw_set`. |
+| 6.3 | Path-limited history and inspection of every flag writer found
+no equivalent fix. I also exercised the actual before-and-after
+callback, mapping, mode-setting, and power-on functions with hardware
+operations stubbed. Starting with USB active, the original code called
+setup **zero times** for either flip direction. The patched code called
+setup **once** for each flip direction and **zero times** for same-
+orientation replugs. Assertions also confirmed that detach and duplicate
+notifications preserve a pending request. |
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by the requested classification. This is the
+Rockchip USB3/DisplayPort combo PHY driver. Its local match table covers
+RK3576 and RK3588. The orientation-switch property narrows the affected
+configurations further. [Device matches](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1570) |
+| 7.2 | The last 20 path-limited Rockchip PHY commits show active
+maintenance, including USBDP reset error handling, DP configuration
+locking, and USB3 reinit protection. The orientation omission predates
+that recent work. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have a supported Rockchip combo PHY carrying
+DisplayPort over a reversible USB-C port. Kconfig requires Rockchip, OF,
+and Type-C support. [Driver configuration](/home/sasha/linux-
+cve/drivers/phy/rockchip/Kconfig:135) |
+| 8.2 | A person with physical access can trigger the reported failure
+through an ordinary reversed replug. The exposed case is an orientation
+change while the shared PHY remains active and the logical mode stays
+the same. A fully powered-down PHY already runs setup. The standard
+orientation sysfs attribute is read-only. No direct unprivileged
+software trigger was verified. [Type-C orientation
+attribute](/home/sasha/linux-cve/drivers/usb/typec/class.c:2094) |
+| 8.3 | **HIGH functional impact for affected users.** They lose the
+DisplayPort output after a normal cable operation. The evidence
+establishes display failure. It supplies no crash, corruption, or
+security impact for this candidate. |
+| 8.4 | **High benefit on affected ports, low regression risk.** The
+patch restores the hardware update through a tested driver path and adds
+no reset on a same-orientation notification. A flip can interrupt the
+shared PHY during reinit. The local xHCI protection is already in that
+sequence. |
+
+### Phase 9 · Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a concrete display failure, a locally verified missed
+setup call, both flip directions corrected, existing prerequisites,
+subsystem review, board testing, clean application, and a successful
+ARM64 object build. **Against:** reinit touches shared USB/DP hardware,
+and the published board test used the wider series. **Unverified:** an
+isolated physical reversed-replug test on patched v7.3.6, USB-only
+recovery, and the number of affected installations. |
+| 9.2 | Compared with the local stable rules, the six requested checks
+are **(1) PASS** for correctness and testing, with the hardware-test
+scope above; **(2) PASS** for a real user-visible bug; **(3) PASS** for
+loss of display functionality; **(4) PASS** for a single function at
++5/−1; **(5) PASS** for preserving existing features and APIs; **(6)
+PASS** for clean local application and compilation. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No exception is needed. This corrects lane programming for
+hardware the driver already supports. |
+| 9.4 | The decisive local result is that an orientation-only change now
+causes exactly one setup on the next DP power-on. The existing mode-
+change check misses that case in v7.3.6. |
 
 **YES**
 
- net/sched/cls_flower.c | 39 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 5 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/sched/cls_flower.c b/net/sched/cls_flower.c
-index 92a7f2d6efc02..32c2e0f60a63e 100644
---- a/net/sched/cls_flower.c
-+++ b/net/sched/cls_flower.c
-@@ -1364,17 +1364,29 @@ static int fl_set_vxlan_opt(const struct nlattr *nla, struct fl_flow_key *key,
- 
- static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
- 			     int depth, int option_len,
--			     struct netlink_ext_ack *extack)
-+			     struct netlink_ext_ack *extack, u8 *key_ver)
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index c6fc578f13ff0..69e434e32a9eb 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -631,6 +631,7 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 				 enum typec_orientation orien)
  {
- 	struct nlattr *tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_MAX + 1];
- 	struct erspan_metadata *md;
- 	int err;
+ 	struct rk_udphy *udphy = typec_switch_get_drvdata(sw);
++	bool flipped = orien == TYPEC_ORIENTATION_REVERSE;
  
- 	md = (struct erspan_metadata *)&key->enc_opts.data[key->enc_opts.len];
--	md->version = 1;
+ 	mutex_lock(&udphy->mutex);
  
--	if (!depth)
-+	if (!depth) {
-+		/* No mask attribute supplied: exact-match every field the
-+		 * key set, keyed off the key's own version so the v2 dir/hwid
-+		 * bytes are masked without touching the overlapping
-+		 * timestamp/sgt bytes of the union (see 292207809486).
-+		 */
-+		md->version = *key_ver;
-+		if (md->version == 1) {
-+			memset(&md->u.index, 0xff, sizeof(md->u.index));
-+		} else if (md->version == 2) {
-+			md->u.md2.dir = 1;
-+			set_hwid(&md->u.md2, 0xff);
-+		}
- 		return sizeof(*md);
-+	}
+@@ -642,7 +643,10 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 		goto unlock_ret;
+ 	}
  
- 	if (nla_type(nla) != TCA_FLOWER_KEY_ENC_OPTS_ERSPAN) {
- 		NL_SET_ERR_MSG(extack, "Non-erspan option type for mask");
-@@ -1393,6 +1405,22 @@ static int fl_set_erspan_opt(const struct nlattr *nla, struct fl_flow_key *key,
- 
- 	if (tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER])
- 		md->version = nla_get_u8(tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_VER]);
-+	else
-+		md->version = 1;
+-	udphy->flip = orien == TYPEC_ORIENTATION_REVERSE;
++	if (udphy->flip != flipped)
++		udphy->phy_needs_reinit = true;
 +
-+	/* The key and mask must describe the same union layout: the
-+	 * per-version default below only exact-matches the fields of its own
-+	 * version, so a mask version that differs from the key's would
-+	 * silently wildcard the key's matched fields.  A mask without a
-+	 * version keeps the historical v1 default.
-+	 */
-+	if (option_len && md->version != *key_ver) {
-+		NL_SET_ERR_MSG(extack, "Tunnel key erspan option ver mismatch");
-+		return -EINVAL;
-+	}
-+
-+	if (!option_len)
-+		*key_ver = md->version;
- 
- 	if (md->version == 1) {
- 		if (!option_len && !tb[TCA_FLOWER_KEY_ENC_OPT_ERSPAN_INDEX]) {
-@@ -1515,6 +1543,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
- {
- 	const struct nlattr *nla_enc_key, *nla_opt_key, *nla_opt_msk = NULL;
- 	int err, option_len, key_depth, msk_depth = 0;
-+	u8 key_ver = 1;
- 
- 	err = nla_validate_nested_deprecated(tb[TCA_FLOWER_KEY_ENC_OPTS],
- 					     TCA_FLOWER_KEY_ENC_OPTS_MAX,
-@@ -1613,7 +1642,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
- 			key->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
- 			option_len = fl_set_erspan_opt(nla_opt_key, key,
- 						       key_depth, option_len,
--						       extack);
-+						       extack, &key_ver);
- 			if (option_len < 0)
- 				return option_len;
- 
-@@ -1624,7 +1653,7 @@ static int fl_set_enc_opt(struct nlattr **tb, struct fl_flow_key *key,
- 			mask->enc_opts.dst_opt_type = IP_TUNNEL_ERSPAN_OPT_BIT;
- 			option_len = fl_set_erspan_opt(nla_opt_msk, mask,
- 						       msk_depth, option_len,
--						       extack);
-+						       extack, &key_ver);
- 			if (option_len < 0)
- 				return option_len;
++	udphy->flip = flipped;
+ 	rk_udphy_set_typec_default_mapping(udphy);
+ 	rk_udphy_usb_bvalid_enable(udphy, true);
  
 -- 
 2.53.0
