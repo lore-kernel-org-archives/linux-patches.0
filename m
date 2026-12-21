@@ -1,67 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874068;
-	b=dMFtQmUCM+Pov2rNzGA2uN2656atkqwah/FF45byj7FEuOINQu2FGoNyq5oGdPsoDV0g
-	 gkwNMi0PNPRbTSOCHHMkEIRfs4WKNCyMixKVgRglRKwHV5kQ/ypPKf+e/VJqSpXnr4zS+
-	 6gfZu/WTJZcu/BKnFN4GUZiZ6gheMHQzzJszWcetflD19O3xgstxBM67gkayH7c0Rj7+3
-	 RDqJx+7kSEQM3FCms33qokaU6LMBPrz5N09K2sXqlPBMpe/X7hl1fbWsd8jJg9SEdX/Uw
-	 hCq2d3U+YDTTp4/blVinp+HTlfZVsWEScD+J13j80ofHLl4XurR6dDjXJYqn8fnxJbA==
+	t=1797874070;
+	b=or9Bwvhs7EBTOZhJLcxG1klIDAbhAlVkc4832VNjC+kaamFgEi/FOcRVvVJrzAIVvbkc
+	 3KLhQcF1w2QKFjuPVsCDc88RbcRQpecql9frlF25edM5MHS9HsEyRMheEJy6OJi4TPgLe
+	 EG9B78X3W+AuhVzzcspYoBs7lDR72IBYB+ZqVv59Owx6UDYKp/P9V4SJU1UYXJbUqipXs
+	 xYn0TUNPX+lmuqx47SFHS72Ee/gXBmXx1Cjozb9H5fImUsj0ZenUoncrMnXYKeCuKH7RO
+	 ljgEGa3iv3uFKzE/NfEHqOXpP3j0+SOkaeDE6kV0EgVPck4n98TluL2hwUhuE65PEJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=w4jmNfhrSg6r1P/lHadB/aw8o2Rv4adFlFupUApa/M8=;
-	b=B9eTBJdy6FpZ/Okj/SYNHjEIZPYTC8Hs1iNJd3STL/tNwV+Zq3zKoYQ7/Iq612CbKJLu
-	 hTJqfCDbTscLsizYeY3hh8fYnlzLXvDxQu2fY42YMUPyUlVcCF0eaD25qza8hiBTToAL6
-	 kP71pbyydjJUWUf1F0BFGQbROlztU0bg+kIg1pWenrTU+D9jkig1MWjC/Opvh4jqmmcK9
-	 IkXoEqJRe2OY6ShtPm9O7oaNM4DqXhQ9iS1cFSJYyD3D713ds+2yMq0Z7AH2IS1XZ9tCj
-	 Z1VSdZT6+EzLezo3uCOLUKQaWXu/ykQ7ikjuH3eX4TAtFPXBglJitDr5IBgd3aHwxvw==
+	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
+	b=RbRAeqqbtf79m0Q6QvoYDVW9Oj7JKkDR0sJzutJQIGsRzKriapbiAUpaVFlJHCl/r955
+	 ZgrBRn4IQOOu3S5E6FT/v5g9Uf1UEYE2EKncSRpKZ0y2yJHvDHkuKhCiJpPF+YD1dun7q
+	 toWIU/TnJO1PYyZD/JD6XXhfOT74emu/utxGuZvhP0aQzpPTLQjE1NZnH3rnhBoviWs9X
+	 erpc/DYqTNfENttvZqrtnbh5ciVT7Xg+lkRJQnIrR3DL5BijzDrihjYSoS1p+oDWtJirJ
+	 vC3RfoUvCmt1PNC95z80Eo/yDcK0mM/PshczvRWAG6SZGTb7SdvLPD2TenbufWnwn9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbF1MVz4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B975A606C8AE;
-	Mon, 21 Dec 2026 17:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41F060768B0;
+	Mon, 21 Dec 2026 17:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbF1MVz4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF3D21F000DE;
-	Mon, 21 Dec 2026 17:27:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nqdrsIlz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336CA1F008B5;
+	Mon, 21 Dec 2026 17:27:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874068;
-	bh=w4jmNfhrSg6r1P/lHadB/aw8o2Rv4adFlFupUApa/M8=;
+	s=k20260515; t=1797874070;
+	bh=+mt/BS4nm0Ulv1opAWTdQBOiQoXkNxyh8mbvHQ5qy50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LbF1MVz4k4GdxuexJMuTuq9BY4lcR9UI0ogMeAEIR6KSY++W1ppeK+68VJrwQhT41
-	 1U249UjnGa+HB562McMMD0FhSL67p2iJCS7+5wAWhnAH/sutqlZjhRHuA+sSvVTB0W
-	 optGQIa84vaM/DUXelrelJIWWN4jgimjyTZH2V2JDATBnFzCQrH4oDw/xZdYmqHANM
-	 5juDcrd7+1bVZNdiSXKFvn/I8KC0WQJLwloJ4x9WYWlrPKP+H1z73R6RWp2rfCrX07
-	 aD0zVIp5uZoeMG3+dq021t9EmD5IKkEvh97s4jzxe99LLdS6mTRLiCgqmOQjkMoh/Q
-	 BwFmwmGnR6XhA==
+	b=nqdrsIlzUZ0tYulLp2Owz/gqbd2WIUZLgNpdNg6qFcRHniIGKMb/ErSbfi+66IGMG
+	 ycltVjoXUhyCEJskSqIh6Pr9yQ3mtX/6HWXPZDhd9b4AqdunFvpB6qFflJ2qNNStxM
+	 HspdsMsBgi0dHP59xhFn3q/T9FmxosRoNMPpKIOq0/ykOrSsZT8Ce2rbkmY7s/VV0i
+	 wYpdgnh9kyBliOg1AXBWpq4HUEVHWBKtm31z7gdsv9epoiACdYilzSBhXGMVWFnl3p
+	 5WID3/TH3iFb48DhpPMn59rBEs/VTFDugdL+QmgPuY1DS2YG6IIp7hDPe+pZg3WROZ
+	 bst6IzX8ToxUA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ashwin Santhosh <Ashwin.Santhosh@amd.com>,
-	Fangzhi Zuo <jerry.zuo@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Abdifatah Suruur <suruurism@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	quic_subashab@quicinc.com,
+	quic_stranche@quicinc.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Program OPP formatter for plane-less ODM segments
-Date: Mon, 21 Dec 2026 11:56:17 -0500
-Message-ID: <20261221171316.1184659-462-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: qualcomm: rmnet: require CAP_NET_ADMIN in the real device netns for config ops
+Date: Mon, 21 Dec 2026 11:56:18 -0500
+Message-ID: <20261221171316.1184659-463-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,290 +76,401 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
+From: Abdifatah Suruur <suruurism@gmail.com>
 
-[ Upstream commit c50a6195df2e10325dcaef273fcdb9d078684bce ]
+[ Upstream commit 26ee8cd69d46a14b37ba5e512084fe80d730127a ]
 
-why:
-When a display is disabled the surviving DSC stream is committed with no
-planes but the dynamic ODM policy still expands it to a four to one
-combine. The added plane-less segments skip program_pipe so their OPP
-formatter is never configured. The DPG blank then feeds an unprogrammed
-formatter and the OPTC input underflows which flashes grey on screen.
+An rmnet device may be created with its real device in a different
+netns than the rmnet device itself (rmnet_newlink() resolves it in
+link_net), and the config paths below only check CAP_NET_ADMIN against
+dev_net(dev), while mutating rmnet port state attached to the real
+device:
 
-how:
-Program the OPP formatter for each plane-less OPP head in update_odm and
-update_odm_sequence the same way program_pipe does for planed pipes. Both
-function pointers are checked for null before calling. Every ODM segment
-now feeds valid data to the OPTC so the four to one combine no longer
-underflows.
+- rmnet_changelink() rewrites the endpoint mux table and
+  port->data_format and, via rmnet_vnd_update_dev_mtu(), can shrink the
+  MTU of the rmnet endpoint netdevs.
+- rmnet_add_bridge() and rmnet_del_bridge(), reachable via
+  ndo_add_slave/ndo_del_slave through RTM_SETLINK IFLA_MASTER, flip
+  port->rmnet_mode and port->bridge_ep on the real device's port; with
+  bridge_ep pointing at a caller-owned device, rmnet_rx_handler() then
+  forwards real-device ingress frames to it.
+- rmnet_set_coalesce() rewrites the port aggregation parameters via
+  ETHTOOL_SCOALESCE (ioctl) or ETHTOOL_MSG_COALESCE_SET (netlink),
+  whose capability checks likewise only cover dev's netns.
 
-Signed-off-by: Ashwin Santhosh <Ashwin.Santhosh@amd.com>
-Signed-off-by: Fangzhi Zuo <jerry.zuo@amd.com>
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+A caller privileged only in the rmnet device's netns can therefore
+rewrite the shared cellular data-path state owned by another netns, and
+steer its ingress traffic.
+
+Gate the rtnl paths with rtnl_dev_link_net_capable(), matching the
+"require CAP_NET_ADMIN in the device netns for changelink" series
+(vxlan/geneve, CVE-2026-68432), and gate the ethtool setter with
+ns_capable() in the real device netns, mirroring the check dev_ethtool()
+already applies to dev's netns.  Report the new rejections through
+extack where one is available.
+
+The gates cover the configuration paths only.  Teardown (RTM_DELLINK
+reaching rmnet_dellink(), and rmnet_config_notify_cb() unregistering
+the bridge when the slave device is deleted) is intentionally left
+ungated: link deletion is normal netdev lifecycle behaviour, and the
+changelink series this matches (vxlan/geneve, CVE-2026-68432) gated
+only the configuration paths.
+
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
+Reviewed-by: Subash Abhinov Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to v7.3.6: **YES**. It fixes a grey flash
-on screen on AMD DCN4 hardware (RDNA4 cards), the patch applies cleanly
-here, and it reuses code already in this file. Two things I couldn't
-check: lore search failed, so there's no record of the review
-discussion, and I didn't compile it.
+**Backport `26ee8cd69d46` to the checked-out v7.3.6 tree.** An
+administrator of an rmnet endpoint can change shared port state
+belonging to a backing device in another network namespace. The clearest
+consequence is that the port’s bridge configuration determines where
+real-device ingress traffic goes. The patch checks authority over the
+backing device before changing that state. It applies cleanly, the
+patched driver compiles, and all 34 isolated checks of the permission
+logic passed.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `drm/amd/display` (dcn401 hardware
-  sequencer); the verb is "Program". The claimed intent is to set up the
-  OPP formatter for ODM segments that have no plane.
-- **1.2 Tags.** Author Ashwin Santhosh (AMD). Signed-off by Fangzhi Zuo
-  and Alex Deucher (the amdgpu maintainer). Reviewed-by Dillon Varone
-  (AMD display). Tested-by Dan Wheeler (AMD display QA). There is no
-  Fixes:, Reported-by:, Link: or Cc: stable tag.
-- **1.3 Body.** When one display is turned off, the remaining DSC stream
-  is committed with no planes. The dynamic ODM policy then widens it to
-  a 4:1 combine. The new segments have no plane, so `program_pipe` skips
-  them and their OPP formatter is never set up. The DPG blank pattern
-  then feeds an unprogrammed formatter and the OPTC input underflows.
-  The user sees a grey flash.
-- **1.4 Hidden fix?** It isn't hidden. It is a plain bug fix: a missing
-  hardware programming step causes a visible underflow.
+| Step | Record: |
+|---|---|
+| 1.1 | **`net: qualcomm: rmnet` · `require`**. Require `CAP_NET_ADMIN`
+in the user namespace that owns the backing device’s network namespace
+for four configuration callbacks. |
+| 1.2 | `Reviewed-by: Simon Horman <horms@kernel.org>` · `Signed-off-by:
+Abdifatah Suruur <suruurism@gmail.com>` · `Reviewed-by: Subash Abhinov
+Kasiviswanathan <subash.a.kasiviswanathan@oss.qualcomm.com>` · `Link:
+https://patch.msgid.link/20260915195642.1912-1-suruurism@gmail.com` ·
+`Signed-off-by: Paolo Abeni <pabeni@redhat.com>`. These are all the
+trailers. There is no `Tested-by`, independent `Reported-by`, `Fixes`,
+`Acked-by`, or stable Cc in the commit. |
+| 1.3 | The message identifies a mismatch between the device on which
+the caller is authorized and the device whose port is modified. It
+describes changes to mux routing, endpoint MTUs, bridge forwarding, and
+aggregation. It gives no affected release, crash trace, or runtime test
+result. Its CVE reference concerns the earlier VXLAN/Geneve work. |
+| 1.4 | This is an explicit authorization fix. The protected writes and
+their effects are visible in the local source. |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope.** One file, `dcn401_hwseq.c`, 30 lines added and none
-  removed. The changes are in `dcn401_update_odm()` and
-  `dcn401_update_odm_sequence()`.
-- **2.2 Before and after.** Before, the per-OPP-head loop only turned on
-  the pipe clock and set the left-edge extra pixel. After, for each OPP
-  head with `!plane_state`, it also calls
-  `opp_set_dyn_expansion(COLOR_SPACE_YCBCR601, …)` and
-  `opp_program_fmt(bit_depth_params, clamping)`. The direct path calls
-  them immediately; the sequence path adds them through `hwss_add_*`.
-  Both are guarded by null checks on the function pointers.
-- **2.3 Bug category.** A hardware programming omission. Setup that
-  `program_pipe` normally does was never done for plane-less ODM
-  segments.
-- **2.4 Quality.**
-  - The new code mirrors `dcn401_program_pipe` (lines 2306–2316) and
-    `dcn401_program_pipe_sequence` (2465–2469), with the same arguments.
-  - It also matches what `dce110_hwseq.c:1742-1760` does for ODM pipes
-    when a stream is enabled.
-  - It only runs for plane-less heads, so pipes that have planes behave
-    exactly as before. Regression risk is low.
+| Step | Record: |
+|---|---|
+| 2.1 | `rmnet_config.c` **+20/−1** and `rmnet_vnd.c` **+10/−1**. Five
+hunks touch four callbacks and one include block, all within rmnet. |
+| 2.2 | `rmnet_changelink()` now checks permission after validating the
+backing device and before accessing its port. `rmnet_add_bridge()`
+checks before registering or linking the slave. `rmnet_del_bridge()`
+checks before looking up the slave port and unregistering the bridge.
+`rmnet_set_coalesce()` checks before validating or writing aggregation
+settings. The remaining hunk includes the capability and netlink
+headers. |
+| 2.3 | This is a missing authorization check on normal configuration
+paths. All four callbacks return `-EPERM` on denial. The three with an
+extack argument can report the reason. |
+| 2.4 | Both bridge callbacks use `slave_dev` as the device the request
+was authorized against. That matters especially on removal, where
+rtnetlink obtains the existing master through the device relationship.
+The checks precede the protected mutations and add no locks,
+allocations, or per-packet work. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** The OPP loop in `dcn401_update_odm` comes from
-  176278d8bff2c2 and f9d48a88eba547 (Wenjing Liu, April 2024, DCN401
-  bring-up). The sequence variant comes from f96012baa5d3b4 (September
-  2025). Both are in this tree.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 Related changes.** Upstream c50a6195df2e1 is in v7.4-rc1. In
-  `an/linus-next` up to v7.4-rc4, no later commit refers to c50a6195df2e
-  and none touches the changed hunks, so there are no follow-up fixes.
-- **3.4 Author.** This is the author's first commit under amd/display.
-  It was reviewed and tested by established AMD display engineers.
-- **3.5 Dependencies.** Everything the patch calls already exists here
-  with the same signatures:
-  - `hwss_add_opp_set_dyn_expansion` and `hwss_add_opp_program_fmt`
-    (`hw_sequencer.h:2229-2235`)
-  - the `opp_set_dyn_expansion` and `opp_program_fmt` callbacks
-    (`dcn20_opp.c:432-433`)
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and release-tag ancestry place bridge support at
+`60d58f971c10` in v4.15, the changelink callback at `23790ef12082` in
+v4.16, and the aggregation setter at `db8a563a9d90` in v6.3. The
+distinction for changelink matters: its original implementation looked
+up the lower device in the endpoint’s namespace. `1eb1f43a6e37` switched
+it to the stored `priv->real_dev` in v5.6. All are ancestors of this
+checkout. |
+| 3.2 | The final commit has no `Fixes` trailer. I also checked the
+three commits named in v7. The bridge and aggregation commits introduced
+those operations. `2abb5792387e` revised existing mux-update logic and
+is also present locally. |
+| 3.3 | Recent local file history includes `4fa0619d039f` for endpoint
+lookup under RTNL and `d00c953a8f69` for endpoint lifetime during
+deletion. Neither adds the missing permission check. |
+| 3.4 | The bounded Qualcomm Ethernet history search found no earlier
+commit by Abdifatah Suruur before this patch. Subash Abhinov
+Kasiviswanathan, who reviewed it, is a listed rmnet maintainer and
+authored the original bridge and changelink code.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22618) |
+| 3.5 | The required helper came from `8165f7ff57d9` and is declared,
+implemented, and exported in v7.3.6. Local Geneve and VXLAN already use
+it. The rmnet change stands alone. [Helper
+implementation](/home/sasha/linux-cve/net/core/rtnetlink.c:2501) |
 
-  The patch stands alone.
+### Phase 4 — Mailing-list evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v8 by exact patch ID. `b4 dig -a` found v3–v8,
+and an author search recovered v1–v2 under the earlier `changelink`
+subject. Review expanded coverage to bridge operations and ethtool,
+corrected which device’s MTU changes, and corrected the bridge
+authorization target. V8 is the latest revision I found. [Final
+submission and revision notes](https://lore.kernel.org/netdev/2026091519
+5642.1912-1-suruurism@gmail.com/) |
+| 4.2 | `b4 dig -w` confirmed that both listed rmnet maintainers, Simon
+Horman, Jakub Kicinski, netdev, and LKML were included. Horman reviewed
+v7. Kasiviswanathan reviewed v8. [Horman’s review](https://lore.kernel.o
+rg/netdev/20260911104906.GC48209@horms.kernel.org/) |
+| 4.3 | V1 named the author as reporter. The linked thread is the patch
+discussion. I found no independent incident report, sanitizer report,
+affected-user count, or published runtime result. [Original submission](
+https://lore.kernel.org/netdev/20260813174727.14857-1-
+suruurism@gmail.com/) |
+| 4.4 | These were revisions of one patch. The prior tunnel-driver
+series supplied a helper already available locally. |
+| 4.5 | **There was an explicit objection to stable nomination.** The
+author Cc’d stable on v7. Kicinski requested removal of the stable and
+`Fixes` tags, saying “it’s not that deep.” V8 complied. His reply also
+requested shorter diagnostics and removal of comments. It identified no
+functional defect in the final checks. This weighs against backporting,
+but the local forwarding code establishes a concrete isolation impact.
+[Kicinski’s reply](https://lore.kernel.org/stable/20260914175550.4889da8
+7@kernel.org/) |
 
-- **4.1 / 4.2.** `b4 dig` failed: lore returned "Server returned an
-  error" for every match method. `lei` searches for the subject and body
-  phrases found only Dave Airlie's "[git pull] drm for 7.4-rc1", which
-  confirms the commit went upstream through drm-next. I could not find
-  the original amd-gfx thread, so review comments and any stable
-  nomination are unverified.
-- **4.3.** There is no bug report link.
-- **4.4.** It is a single standalone patch with no series dependency.
-- **4.5.** I found no stable-specific discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are `rmnet_changelink`,
+`rmnet_add_bridge`, `rmnet_del_bridge`, and `rmnet_set_coalesce`. |
+| 5.2 | Rtnetlink dispatches an existing-link update through
+`.changelink`. Its master-management path invokes `.ndo_add_slave` and
+`.ndo_del_slave`. The ethtool ioctl and generic-netlink paths both
+dispatch to `.set_coalesce`. These are administrative configuration
+callbacks. [Rtnetlink master handling](/home/sasha/linux-
+cve/net/core/rtnetlink.c:3046) · [rmnet callback
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:165) |
+| 5.3 | Changelink updates the endpoint table and port format.
+`rmnet_vnd_update_dev_mtu()` can reduce **endpoint** MTUs. Bridge
+operations set or clear forwarding state that `rmnet_rx_handler()`
+consumes. `rmnet_map_update_ul_agg_config()` writes the real port’s
+aggregation parameters. [MTU update](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c:389) · [Ingress
+forwarding](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c:185) ·
+[Aggregation writes](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:686) |
+| 5.4 | `rtnl_newlink_create()` creates the endpoint in the target
+namespace, while `rmnet_newlink()` resolves the backing device in the
+link namespace. Later configuration uses the saved backing-device
+pointer. One qualification to the commit message: ethtool **netlink**
+accepts new rmnet aggregation values. The legacy ioctl reaches the
+setter but passes back the kernel-only aggregation fields obtained from
+the getter. [Device lookup](/home/sasha/linux-
+cve/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c:120) · [Netlink
+setter](/home/sasha/linux-cve/net/ethtool/coalesce.c:582) · [Ioctl
+setter](/home/sasha/linux-cve/net/ethtool/ioctl.c:2184) |
+| 5.5 | Geneve and VXLAN use the same helper. It accepts an already-
+authorized same-network-namespace rtnetlink operation and otherwise
+checks `CAP_NET_ADMIN` against the link namespace’s owner.
+[Geneve](/home/sasha/linux-cve/drivers/net/geneve.c:2474) ·
+[VXLAN](/home/sasha/linux-cve/drivers/net/vxlan/vxlan_core.c:4445) |
 
-- **5.1 Functions.** `dcn401_update_odm` and
-  `dcn401_update_odm_sequence`.
-- **5.2 Callers.**
-  - `.update_odm` is used by the dcn401, dcn42 and dcn60 init tables;
-    `.update_odm_sequence` by dcn401 and dcn60.
-  - `dcn20_hwseq.c:2150-2156` ("update ODM for blanked OTG master
-    pipes") is the path where a stream has no planes.
-  - `dcn20_program_pipe` (line 1951) and `dc_hw_sequencer.c:896` (the
-    sequence path) also call it.
-- **5.3 Why the bug happens.** `dcn20_hwseq.c:2165` calls `program_pipe`
-  only when `pipe->plane_state && !pipe->top_pipe`. A plane-less OPP
-  head never reaches the formatter setup in `program_pipe`, which
-  confirms the commit's explanation.
-- **5.4 Reachability.** DML21 gives plane-less streams a dummy plane
-  (`dml21_translation_helper.c:934-941`), so it can still choose ODM
-  combine for a blanked stream. A normal user action triggers this:
-  turning off one display in a multi-display setup where the remaining
-  display uses DSC.
-- **5.5 Similar code.** The same formatter programming already exists
-  for planed pipes and for ODM pipes at stream enable. This fix fills
-  the one remaining gap: ODM changes on plane-less streams.
+### Phase 6 — Applicability to this checkout
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+target files exactly match the candidate’s pre-patch blobs. All four
+affected callbacks are present. |
+| 6.2 | `git apply --check` passed without adjustment. I applied the
+patch to a temporary copy of the driver and built the combined x86-64
+`rmnet.o` against this checkout with `CONFIG_RMNET=m`. The checkout’s
+existing `.config` disables rmnet and user namespaces, so that
+configured image does not expose the issue. The source-tree decision
+covers supported builds that enable them. |
+| 6.3 | Inspection of the four callbacks, their core dispatch paths, and
+path-limited history found no equivalent real-device check. The
+previously added tunnel helper is available for use. |
 
-- **6.1.** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
-  present, and the function bodies match the patch context exactly.
-- **6.2.** `git apply --check` succeeds: both hunks apply with a −70
-  line offset and no fuzz.
-- **6.3.** Nothing related is already applied; c50a6195df2e1 is not an
-  ancestor of HEAD.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT, driver-specific.** Qualcomm rmnet carries
+multiplexed cellular data. A single physical link can serve multiple
+logical data networks, so port-wide changes can affect traffic beyond
+one endpoint. [Driver documentation](/home/sasha/linux-cve/Documentation
+/networking/device_drivers/cellular/qualcomm/rmnet.rst:10) |
+| 7.2 | The driver is maintained and continues to receive fixes. Its
+last 20 local subsystem commits include endpoint lifetime, MAP frame
+validation, and receive-device fixes. The affected configuration
+operations are longstanding. |
 
-- **7.1.** AMD display, DCN 4.0.1 (RDNA4 / Radeon RX 9000), plus DCN42
-  and DCN60. These are widely used current discrete GPUs, so the
-  importance is IMPORTANT.
-- **7.2.** The area is very actively developed, with lots of hwseq
-  refactoring. That doesn't matter here because the patch applies
-  cleanly.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
-
-- **8.1 Who.** Users of RDNA4 (DCN401) and newer AMD GPUs.
-- **8.2 Trigger.** Turning off one display while another display uses
-  DSC and a high-bandwidth mode that leads to 4:1 ODM. This is an
-  ordinary desktop action, not a security issue.
-- **8.3 Severity.** OPTC underflow and a grey flash on screen: visible
-  display corruption, MEDIUM. It is not a crash.
-- **8.4 Risk vs benefit.** Benefit is moderate: it removes a visible
-  glitch on current hardware in a common multi-monitor action. Risk is
-  very low: 30 additive lines, guarded by null checks, the same calls
-  already made elsewhere, and only plane-less OPP heads are affected.
-
-## Phase 9: Decision
-
-**For:**
-- A real, user-visible underflow on current AMD hardware.
-- A small, additive fix that repeats code already in the same file.
-- Reviewed and tested at AMD.
-- Applies cleanly here.
-- No follow-up fixes upstream up to v7.4-rc4.
-
-**Against:**
-- The visible symptom is a grey flash rather than a crash or data loss.
-- There is no outside bug report.
-
-**Unresolved:** the lore review thread (lore errors) and a compile test
-(not run).
-
-**Stable rules:**
-
-| # | Rule | Result | Basis |
-|---|------|--------|-------|
-| 1 | Obviously correct and tested | PASS | Tested-by Dan Wheeler;
-matches program_pipe |
-| 2 | Real bug | PASS | Confirmed `program_pipe` skips plane-less pipes
+| Step | Record: |
+|---|---|
+| 8.1 | Affected deployments have rmnet enabled and an endpoint whose
+backing device is in a namespace under different administrative control.
 |
-| 3 | Important issue | PASS (moderate) | Visible display underflow on
-current hardware |
-| 4 | Small | PASS | 30 lines, one file |
-| 5 | No new features | PASS | |
-| 6 | Applies to this tree | PASS | Clean apply |
+| 8.2 | The caller needs endpoint-side network administration rights and
+an existing cross-namespace relationship. A caller without those
+endpoint-side rights is blocked by the core checks. The issue needs no
+timing race. Deployment frequency is unverified. |
+| 8.3 | **High security impact in an affected deployment.** The caller
+can change shared configuration, and bridge state controls where
+backing-device ingress is transmitted. The source establishes a loss of
+network isolation. No field incident or traffic capture was verified. |
+| 8.4 | **High benefit for exposed deployments, low backport risk.** The
+intended compatibility change is that administrators with endpoint-only
+authority receive `-EPERM` for operations affecting the backing port.
+The patch is confined to configuration callbacks. Device deletion and
+notifier-driven cleanup keep their existing lifecycle behavior. |
 
-**Exception category:** effectively a hardware programming workaround;
-no formal exception applies.
+### Phase 9 — Stable decision
 
-## Verification
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** concrete cross-namespace writes and forwarding
+consequences, exact source match, existing helper, two reviews,
+successful build, and isolated permission tests. **Against:** Kicinski
+explicitly discouraged stable nomination, and exposure requires a
+particular deployment topology. **Unverified:** deployment prevalence,
+field incidents, and end-to-end behavior on a running v7.3.6 kernel. |
+| 9.2 | **1. Correct and tested — PASS** at source, build, and isolated
+permission-test level. **2. Real bug — PASS** because endpoint authority
+reaches backing-port mutations. **3. Important — PASS** because ingress
+routing crosses an administrative boundary. **4. Small and contained —
+PASS**, 30 additions and two removals in one driver. **5. No new feature
+or API — PASS. 6. Applies locally — PASS**, clean application and
+successful object build. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 | No exception category is needed. This qualifies under the
+ordinary security-fix criterion. |
+| 9.4 | The demonstrated isolation failure and low integration risk
+outweigh the objection to stable nomination for this checkout. |
 
-- [Phase 1] Parsed the tags: Reviewed-by Dillon Varone, Tested-by Dan
-  Wheeler, SoB Alex Deucher; no Reported-by, Link or Fixes.
-- [Phase 2] Diff: 30 lines added in two functions, mirroring
-  `dcn401_hwseq.c:2306-2316` and `2465-2469`.
-- [Phase 3] `git blame`: the loop lines come from 176278d8bff2c2,
-  f9d48a88eba547 and f96012baa5d3b4, all in this tree.
-- [Phase 3] `git describe --contains`: upstream c50a6195df2e1 is in
-  v7.4-rc1; there are no later commits on the file or citing the SHA in
-  `an/linus-next`.
-- [Phase 3] `hw_sequencer.h:2229-2235` and `dcn20_opp.c:432-433`: the
-  helper and callback signatures match.
-- [Phase 4] `b4 dig -c c50a6195df2e1 -a`: lore server errors, no match.
-- [Phase 4] `lei` search: only the drm 7.4-rc1 pull mail matched; the
-  original thread was not found.
-- [Phase 5] `dcn20_hwseq.c:2165`: `program_pipe` only runs for pipes
-  with a plane.
-- [Phase 5] `dcn20_hwseq.c:2150-2156`: `update_odm` is called for
-  blanked OTG masters.
-- [Phase 5] `dml21_translation_helper.c:934`: a plane-less stream gets a
-  dummy plane, so ODM can still be chosen.
-- [Phase 5] `git grep`: `dcn401_update_odm` is used by the dcn401, dcn42
-  and dcn60 init tables.
-- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check`
-  succeeds with offset −70.
-- [Phase 6] `git merge-base --is-ancestor`: the fix is not yet in this
-  tree.
-- UNVERIFIED: reviewer discussion and stable nominations, because lore
-  was unreachable.
-- UNVERIFIED: compile test, not run. The identical calls already compile
-  in the same file, so the risk is low.
-- UNVERIFIED: how often 4:1 ODM on a plane-less DSC stream happens in
-  practice; this rests only on the commit message.
+### Verification
+
+- **Phases 1–2:** Matched the supplied subject and trailers to the git
+  commit. Compared both pre- and post-patch blobs, inspected every hunk,
+  checked the per-file counts, and ran `git diff --check`.
+- **Phase 3:** Ran line-limited blame on both files, inspected
+  introducing commits, checked ancestry against `HEAD` and adjacent
+  release tags, and searched path-limited file, author, and helper
+  history. Checked reviewer roles in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, read the revision
+  threads, and searched lore with `lei`. Direct web fetches failed. An
+  initial stable query timed out and a temporary inode shortage
+  interrupted some reads. The successful bounded stable-list query
+  returned ten messages, including Kicinski’s reply. The v7 mailbox was
+  read by streaming it. A later-author search found no newer revision
+  through November 27.
+- **Phase 5:** Semcode was unavailable. I traced registrations, callers,
+  capability checks, state writes, teardown, and the receive handler in
+  local source. I checked the ioctl and netlink aggregation arguments
+  separately.
+- **Phase 6:** Verified the tag, Makefile version, file blobs, helper
+  export, clean patch application, and compiled driver object. A
+  separate harness exercised the four patched callback prefixes with
+  mock namespace credentials and a sentinel before port access. All **34
+  cases passed**, including denial, authorized continuation, null extack
+  handling, and bridge removal with the master and slave in different
+  namespaces. The rmnet working files remained clean.
+- **Phases 7–9:** Checked Kconfig, `.config`, driver documentation,
+  recent subsystem history, and the local stable rules. The severity and
+  risk ratings are judgments based on those findings. The tests did not
+  exercise live hardware or a running kernel.
 
 **YES**
 
- .../amd/display/dc/hwss/dcn401/dcn401_hwseq.c | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ .../ethernet/qualcomm/rmnet/rmnet_config.c    | 21 ++++++++++++++++++-
+ .../net/ethernet/qualcomm/rmnet/rmnet_vnd.c   | 11 +++++++++-
+ 2 files changed, 30 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-index addcf410edf14..d9eebf48b1b0c 100644
---- a/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-+++ b/drivers/gpu/drm/amd/display/dc/hwss/dcn401/dcn401_hwseq.c
-@@ -1670,6 +1670,22 @@ void dcn401_update_odm(struct dc *dc, struct dc_state *context,
- 				opp_heads[i]->stream_res.opp,
- 				opp_heads[i]->stream->timing.pixel_encoding,
- 				resource_is_pipe_type(opp_heads[i], OTG_MASTER));
-+
-+		// Plane-less OPP heads are skipped by program_pipe, where the OPP
-+		// formatter is normally configured, so set it up for them here.
-+		if (!opp_heads[i]->plane_state &&
-+				opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion &&
-+				opp_heads[i]->stream_res.opp->funcs->opp_program_fmt) {
-+			opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion(
-+					opp_heads[i]->stream_res.opp,
-+					COLOR_SPACE_YCBCR601,
-+					opp_heads[i]->stream->timing.display_color_depth,
-+					opp_heads[i]->stream->signal);
-+			opp_heads[i]->stream_res.opp->funcs->opp_program_fmt(
-+					opp_heads[i]->stream_res.opp,
-+					&opp_heads[i]->stream->bit_depth_params,
-+					&opp_heads[i]->stream->clamping);
-+		}
- 	}
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+index bed6f63facf25..8bf385ab44a90 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_config.c
+@@ -312,6 +312,12 @@ static int rmnet_changelink(struct net_device *dev, struct nlattr *tb[],
+ 	if (!rmnet_is_real_dev_registered(real_dev))
+ 		return -ENODEV;
  
- 	update_dsc_for_odm_change(dc, context, otg_master);
-@@ -1806,6 +1822,20 @@ void dcn401_update_odm_sequence(struct dc *dc, struct dc_state *context,
- 		/* Add OPP program left edge extra pixel operation */
- 		hwss_add_opp_program_left_edge_extra_pixel(seq_state, opp_heads[i]->stream_res.opp,
- 			opp_heads[i]->stream->timing.pixel_encoding, resource_is_pipe_type(opp_heads[i], OTG_MASTER));
++	if (!rtnl_dev_link_net_capable(dev, dev_net(real_dev))) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
 +
-+		//Plane-less OPP heads are skipped by program_pipe, where the OPP
-+		// formatter is normally configured, so set it up for them here.
-+		if (!opp_heads[i]->plane_state &&
-+				opp_heads[i]->stream_res.opp->funcs->opp_set_dyn_expansion &&
-+				opp_heads[i]->stream_res.opp->funcs->opp_program_fmt) {
-+			hwss_add_opp_set_dyn_expansion(seq_state, opp_heads[i]->stream_res.opp,
-+				COLOR_SPACE_YCBCR601,
-+				opp_heads[i]->stream->timing.display_color_depth,
-+				opp_heads[i]->stream->signal);
-+			hwss_add_opp_program_fmt(seq_state, opp_heads[i]->stream_res.opp,
-+				&opp_heads[i]->stream->bit_depth_params,
-+				&opp_heads[i]->stream->clamping);
-+		}
- 	}
+ 	port = rmnet_get_port_rtnl(real_dev);
  
- 	/* Add DSC update operations to sequence */
+ 	if (data[IFLA_RMNET_MUX_ID]) {
+@@ -441,6 +447,12 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+ 	struct rmnet_port *port, *slave_port;
+ 	int err;
+ 
++	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev))) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
++
+ 	port = rmnet_get_port_rtnl(real_dev);
+ 
+ 	/* If there is more than one rmnet dev attached, its probably being
+@@ -489,7 +501,14 @@ int rmnet_add_bridge(struct net_device *rmnet_dev,
+ int rmnet_del_bridge(struct net_device *rmnet_dev,
+ 		     struct net_device *slave_dev)
+ {
+-	struct rmnet_port *port = rmnet_get_port_rtnl(slave_dev);
++	struct rmnet_priv *priv = netdev_priv(rmnet_dev);
++	struct net_device *real_dev = priv->real_dev;
++	struct rmnet_port *port;
++
++	if (!rtnl_dev_link_net_capable(slave_dev, dev_net(real_dev)))
++		return -EPERM;
++
++	port = rmnet_get_port_rtnl(slave_dev);
+ 
+ 	rmnet_unregister_bridge(port);
+ 
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+index 4f0ddcedfa979..53802b485a813 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_vnd.c
+@@ -4,9 +4,11 @@
+  * RMNET Data virtual network driver
+  */
+ 
++#include <linux/capability.h>
+ #include <linux/etherdevice.h>
+ #include <linux/ethtool.h>
+ #include <linux/if_arp.h>
++#include <linux/netlink.h>
+ #include <net/pkt_sched.h>
+ #include "rmnet_config.h"
+ #include "rmnet_handlers.h"
+@@ -240,9 +242,16 @@ static int rmnet_set_coalesce(struct net_device *dev,
+ 			      struct netlink_ext_ack *extack)
+ {
+ 	struct rmnet_priv *priv = netdev_priv(dev);
++	struct net_device *real_dev = priv->real_dev;
+ 	struct rmnet_port *port;
+ 
+-	port = rmnet_get_port_rtnl(priv->real_dev);
++	if (!ns_capable(dev_net(real_dev)->user_ns, CAP_NET_ADMIN)) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "request modifies device in another netns");
++		return -EPERM;
++	}
++
++	port = rmnet_get_port_rtnl(real_dev);
+ 
+ 	if (kernel_coal->tx_aggr_max_frames < 1 || kernel_coal->tx_aggr_max_frames > 64)
+ 		return -EINVAL;
 -- 
 2.53.0
 
