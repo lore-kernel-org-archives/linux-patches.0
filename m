@@ -1,65 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874181;
-	b=Pi10zLQeiiELTYwR2WepnKYFWVNPmPzM3qXZN1hNLC/ocgUJTNQNf8oQerr6OUBMiKM1
-	 +mFJ3C+IDO3tCMVPm/Qdh0uz4BsDlXzrIFn9v6+lcF9ECj9y32y5YFCBiM4f5sDMPkKoO
-	 mymFdCBZmKt3OFLzNRcQRVvrKCOFQV2gMIY+oy01TfDQTcPZSpylL370RsR7ke+qKyGK1
-	 jPkiPRcpatvpZs0vfRvsSija8eEQn9ZW4Qtl+5sgXy8PW9G3vdGRFC2LW7e/QmA8vXy9r
-	 c60jrBptqmfdNS6idobzLUyuA/2gUGWNcDRPpBCAbJOVeMBAZRl8h2bZLgZRcSNqcnA==
+	t=1797874183;
+	b=1+zqlF1264msMYg4kTkxMVzmHPEvqKXmNKL1ZAUCWBe022VXkCnoONha/FfgcXAs+wq3
+	 mIcRPlmrecRYTgRPl17sPfVTMhbh5YgrEcsK5IqBeI1rL12gG9JVQdREV3OtLZvVQ+WbQ
+	 jGTc64tqjDkU7g0yXM7MK9yaCzYwrqbbcdSRNRDDT2Iid/0VCQIhGl+uFj23vMtCX2K0p
+	 1hukmKQu7Iv4GeqJgR+cRbEyLsCYPIEfr0IuRvx2cJ/bJ82GhXjhAvLdinqgrr1IRaqMj
+	 q9xXkicDkCpcaTimp4Uz82pctri+LmuYK2e4yYOlIj3mWchWAk07h5I3JW64EGmqeag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874183;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
-	b=P+Mkvtal1mLcTZPRruaHvYDRin5Zs2mLEiyGZL8IzU00D5ob/4Bv9qhnXnHYzIS6cExG
-	 6gQcxkM5gJNQr0azciPWs7NW9G3dGa2poq8XycmkGXzDJEepfiTf0SmmVZtL80r1dh0UX
-	 mjY77I/7JsPifiCGt1MUU1YZ3B9pHQa7BgkJTq0ZsKxUvctPNEwWsTF4fKElwUsmKyrRK
-	 RoC0IgBcCc4BozJdsTDYsBrEE4VUTBm3y/2icCwsSoiA+n6DsNH942kxwZ0/POi6GQu7X
-	 HtmG2aacg6BRJdbgR8ioJMCibSHjsx2Xxrh2Bh9D5jpbvggkdjKLTVfL2fNhzDChlVQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
+	b=Gz9A9+eqSemV+pHs8g3VplqQ+v8Mu9Bev68SBhizgDx6KYA6lg3AdgNp4a20/2aIoi5x
+	 IL1VBMQeVxPr7hjDNl6ko6Dt0MfrPgb06fZmLM+X7ptAUyBRCecvu4BfE5cMhUGBgm8/q
+	 MaadzLx49di9O2gP8zWX0Acf1ifls1zcrDHap2Rm6jxE6AttU55kGjZi2HDMsF6ekVkU5
+	 SdL17NmO2LbJaUwo3Zu9lOLbuJLsTdXPG/EKG2ZGScEWnxiz8e/jjE2Zo1yJ/BK/nvi/b
+	 z28NvZRnjcJzq5jvkxXrzuLzb9ZC6osmW9nhhhrPdTIjrVng5ygxzORq32H9JGnrB3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882046078BDE;
-	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C336078BF8;
+	Mon, 21 Dec 2026 17:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802841F000D9;
-	Mon, 21 Dec 2026 17:29:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12C61F000D9;
+	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874181;
-	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
+	s=k20260515; t=1797874183;
+	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MI7Klc5llpCWG5n/S2jHljLthPlKbn5PkCap93noVt4r1JpG5xRp7lWp9/EngxIKa
-	 aRh3t8Q3qlyz199jpisMOYnOZcT4cd4rZNXHsm6RwAMdjp9NgwIcWpAdXb/ImxcHLi
-	 8MoM1n5aTOFNO+VHOhku+n7hgMCFpMKg7KZd1gaQq1muRX3RFEeJ58CC/8dVb+bGVh
-	 9lJUbsLjQD1JnnkGRBLyt8r4eg+3ZKF4H19hTpMktLo/du/S8kqTnk7bH6IMksJlj9
-	 NSS5LNzRS6sx5HRZzIUtuOwu4zhxTr3zQQmqS2YdkWrZz3ZQSdmzV1L06w+ApLgMQN
-	 orgAFhYgv9eyA==
+	b=VVc9CMy64YVvKs9gJUBqXP/J6Osgb76PuhXwO8vxpI8+g/nuz+RymxwFS32ujKXpL
+	 MuevdaD94oRf5H336dcywWxUQ96mYv3C7oAE7jDc1xjwyQ+tFY2/1/7oJI2NfD5rc8
+	 D23nkLGnNg1wd0ZvqTL/i7p/KPP/7Y5j4FMNZIvyH8AmOnAt5XNqhKZsNixb23xyzp
+	 MG/78L3HwWkTFWNCRdLgS6bLq0GPa9Z1/ZNxTokz2xqz/NooYrBIoPVfyh5HVbE6Lz
+	 s/HfRyjXBqqSLINw5s1VTjSFj9sPBDLZaIkNFSxPrFT0bId8dOGIo5W6uBKgvXtWTl
+	 3vkA6c0po5n8g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Fran=C3=A7ois=20Roux?= <franzelfranzel@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Dale Whinham <daleyo@gmail.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Emanuele Rocca <emanuele.rocca@arm.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	sgoutham@marvell.com,
+	gakula@marvell.com,
+	sbhatta@marvell.com,
+	hkelam@marvell.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	bbrezillon@kernel.org,
+	arno@natisbad.org,
+	schalla@marvell.com,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: skip hardware rfkill setup on Microsoft Surface devices
-Date: Mon, 21 Dec 2026 11:57:18 -0500
-Message-ID: <20261221171316.1184659-523-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] octeontx2: use arch_extension to enable LSE
+Date: Mon, 21 Dec 2026 11:57:19 -0500
+Message-ID: <20261221171316.1184659-524-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,300 +74,364 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: François Roux <franzelfranzel@gmail.com>
+From: Emanuele Rocca <emanuele.rocca@arm.com>
 
-[ Upstream commit 5949d1910f13c20f6ebcd26eec9e0c02cb4951aa ]
+[ Upstream commit 9142c2f8f84bf4eafe23e9d68b6ba016a60300c0 ]
 
-On the Microsoft Surface Pro 11 and Surface Laptop 7 (X1E80100), the
-WCN7850 hardware rfkill input reads as "radio off" and the OS has no
-way to control it. ath12k enables hardware rfkill handling, so Wi-Fi
-stays hard-blocked:
+Instead of using ".cpu generic+lse", use ".arch_extension lse" to
+enable LSE.
 
-  iwd: Error bringing interface 4 up: Operation not possible due to RF-kill
+The ".cpu generic+lse" directive replaces the assembler's current feature
+set with generic+lse, dropping other previously enabled features. In
+contrast, ".arch_extension lse" enables LSE while preserving the current
+feature set.
 
-ACPI platforms can opt out through ath12k_acpi_get_disable_rfkill(),
-but DT platforms cannot. A DT property was proposed for this and
-rejected, because it describes what the OS should do rather than the
-hardware. The suggested alternative was to handle these machines in
-the driver until a connector binding can describe a broken rfkill line.
+For example, the following code is rejected with "selected processor does
+not support retaa", because ".cpu generic+lse" drops PAuth even though it
+was enabled by armv9-a:
 
-Add a table of board compatibles and hardware revisions on which
-hardware rfkill is known to be unusable, and skip the rfkill setup
-there. Other affected machines then only need a new table entry.
+ .arch armv9-a
+ .text
+ .cpu generic+lse
+ retaa
 
-Tested on a Surface Pro 11 (microsoft,denali) with next-20260929,
-booted with the unmodified mainline DTB: the interface is no longer
-blocked and connects. The Surface Laptop 7 entries (microsoft,romulus13
-and microsoft,romulus15) are based on reports from Jérôme de Bretagne
-and Dale Whinham. I have not tested them.
+We encountered this issue while building the kernel with GCC configured
+using --with-arch=armv9-a. Since Armv9-A includes pointer authentication,
+GCC can assume that PAuth instructions are available and may use retaa
+when generating PAuth-protected returns.
 
-Link: https://lore.kernel.org/all/2ixwny6hzumlqmok5cjwutvtk7nzmx4t3dhxc44ao4l2u755pj@n6m7jyxf2o62/
-Suggested-by: Manivannan Sadhasivam <mani@kernel.org>
-Assisted-by: LLM
-Signed-off-by: François Roux <franzelfranzel@gmail.com>
-Tested-by: Dale Whinham <daleyo@gmail.com>
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261006062728.45007-1-franzelfranzel@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Emanuele Rocca <emanuele.rocca@arm.com>
+Link: https://patch.msgid.link/20261005162137.71397-1-emanuele.rocca@arm.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for v7.3.6. This is a hardware quirk: without it,
-Wi-Fi never comes up on the Surface Pro 11 and Surface Laptop 7, and
-both boards' device trees already ship in this tree. The patch applies
-cleanly and only changes behaviour on those three boards.
+**Backport `9142c2f8f84b` to the checked-out v7.3.6 tree
+(`1a0388846138`).** I reproduced the reported `retaa` assembler error in
+two v7.3.6 driver objects, one networking and one crypto. Both built
+with the same Armv9-A compiler flags after applying the four-line fix.
+As a regression check, I also built both objects for Armv8-A. Their
+`.text` sections were byte-for-byte identical before and after the
+patch.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: `wifi: ath12k:`, verb "skip". It makes the
-  driver ignore the hardware rfkill input on Microsoft Surface X1E
-  machines.
-- **1.2 Tags.** Record:
-  - Link: the 2025-12 DT-property thread.
-  - Suggested-by: Manivannan Sadhasivam.
-  - Assisted-by: LLM.
-  - Tested-by: Dale Whinham (Surface Pro 11 X1E/OLED).
-  - Reviewed-by: Baochen Qiang (Qualcomm ath12k).
-  - Signed-off-by: Jeff Johnson, the ath maintainer, who applied it.
-  - No syzbot report and no Fixes: tag.
-- **1.3 Body.** Record: on the Surface Pro 11 and Surface Laptop 7 the
-  WCN7850 rfkill input always reads "radio off" and the OS can't change
-  it. Wi-Fi is therefore permanently hard-blocked: `iwd: ... Operation
-  not possible due to RF-kill`. ACPI platforms can already opt out; DT
-  platforms had no way to.
-- **1.4 Hidden fix?** Record: it's an openly described hardware
-  workaround (a quirk), not a disguised fix.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | The subsystem is `octeontx2`. The action verb is “use.”
+The stated intent is to enable Arm Large System Extensions (LSE) in the
+driver’s inline assembly while preserving the assembler’s other enabled
+features. |
+| 1.2 Tags | The commit has `Signed-off-by: Emanuele Rocca
+<emanuele.rocca@arm.com>`, the `Link` below, and `Signed-off-by: Jakub
+Kicinski <kuba@kernel.org>`. There are no other trailers in the commit.
+The original submission and a review reply supply additional evidence
+recorded in phases 3 and 4. [Original submission](https://patch.msgid.li
+nk/20261005162137.71397-1-emanuele.rocca@arm.com) |
+| 1.3 Reported failure | Rocca encountered a kernel build failure with
+GCC configured using `--with-arch=armv9-a`. GCC could emit `retaa` for a
+pointer-authenticated return. An earlier `.cpu generic+lse` in the same
+assembly file had reset the assembler’s feature set, so the assembler
+rejected the return instruction. The report includes a short assembly
+example and names no specific kernel release. |
+| 1.4 Hidden fix | The neutral subject understates the impact. The body
+describes an observed compilation failure, and the local object builds
+reproduced it. |
 
-## Phase 2: Diff
+### Phase 2 — Diff and correctness
 
-- **2.1 Scope.** Record: one file,
-  `drivers/net/wireless/ath/ath12k/core.c`, +32/-0. It adds a static
-  table and `ath12k_core_rfkill_is_broken()`, plus a 2-line early return
-  in `ath12k_core_rfkill_config()`.
-- **2.2 Before and after.** Record:
-  - Before: on WCN7850 the driver configures the rfkill GPIO in firmware
-    with `WMI_PDEV_PARAM_HW_RFKILL_CONFIG`. Firmware then reports "radio
-    off", and `ath12k_rfkill_work()` calls
-    `wiphy_rfkill_set_hw_state(..., true)`.
-  - After: on boards matching `microsoft,denali`, `microsoft,romulus13`
-    or `microsoft,romulus15` with hw_rev WCN7850_HW20, the function
-    returns 0 before configuring rfkill. That is the same path the
-    existing `ath12k_acpi_get_disable_rfkill()` opt-out already takes.
-- **2.3 Category.** Record: (h) a hardware workaround in the form of a
-  board-compatible quirk table.
-- **2.4 Quality.** Record: obviously correct and minimal. On non-DT
-  systems `of_machine_is_compatible()` returns false, so nothing changes
-  there. The worst case on a matching board is that a real hardware
-  rfkill line would be ignored, which is no worse than the ACPI opt-out.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | Two headers, four additions and four deletions. There
+is one directive replacement in [otx2_common.h](/home/sasha/linux-
+cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h:789) and
+three in [asm.h](/home/sasha/linux-
+cve/include/linux/soc/marvell/octeontx2/asm.h:17). |
+| 2.2 Each changed site | `otx2_atomic64_add` enables LSE before
+`ldadd`. `otx2_lmt_flush` does so before `ldeor`, `cn10k_lmt_flush`
+before `steorl`, and `otx2_atomic64_fetch_add` before `ldadda`. At each
+site, `.cpu generic+lse` becomes `.arch_extension lse`. The four
+instructions, operands, constraints and clobbers are unchanged. |
+| 2.3 Mechanism | This is a build-correctness bug. The old directive
+selects a CPU feature set that drops pointer authentication. The
+replacement adds LSE to the active set, allowing the assembler to accept
+both the driver’s LSE instruction and a subsequent `retaa`. |
+| 2.4 Quality and risk | The edit is confined to the `CONFIG_ARM64`
+implementations. GNU `as` accepted all four LSE instructions followed by
+`retaa` with the new directive. On Armv8-A, the old and new directives
+produced identical instruction encodings in the assembly test and
+identical `.text` in both driver objects tested. |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: `ath12k_core_rfkill_config()` and WCN7850
-  hardware rfkill support came from 004ccbc0dd49c (v6.7 cycle). The ACPI
-  opt-out came from c6a7c0b09d5f4 (v6.15 cycle). The bug has existed
-  since the Surface DTs landed: Surface Laptop 7 via 09d77be56093b
-  (v6.12 cycle) and Surface Pro 11 via 0d72ccaa1e840 (2026 cycle).
-- **3.2 Fixes: target.** Record: there isn't one. The trigger is the
-  board wiring combined with the 6.7 rfkill support.
-- **3.3 Related changes.** Record: standalone. The surrounding RXDMA
-  ring commits (643f0bf936176, 15f7603b69a83) don't touch this code.
-- **3.4 Author.** Record: this is the author's only commit in mainline.
-  The fix was suggested by Mani and reviewed and applied by Qualcomm
-  ath12k maintainers.
-- **3.5 Dependencies.** Record: needs only `of_machine_is_compatible()`,
-  `ATH12K_HW_WCN7850_HW20` and `ab->hw_rev`. All are present here, and
-  `linux/of.h` is already included.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and first release | `otx2_atomic64_add` acquired the
+directive in `caa2da34fd25` and `otx2_lmt_flush` in `3ca6c4c882a7`, both
+first present in v5.6. `956fb852181e` moved the latter into the shared
+header in v5.11. `4c236d5dc8b8` added the CN10K flush site in v5.12, and
+`af3826db74d1` added the fetch-add site in v5.16. All five commits are
+ancestors of local `HEAD`. These release tags establish provenance only.
+|
+| 3.2 `Fixes` target | The committed message has no `Fixes` trailer. The
+original email does name `caa2da34fd25` (“octeontx2-pf: Initialize and
+config queues”). Its diff adds the exact `.cpu generic+lse` and `ldadd`
+pair. It accounts for the earliest atomic-add site. [Original submission
+](https://patch.msgid.link/20261005162137.71397-1-
+emanuele.rocca@arm.com) |
+| 3.3 Related history | `c4246f4cce05` later changed the atomic-add
+helper’s pointer typing. Blame still attributes its assembler directive
+to the original commit. Recent changes to these headers include queue
+and driver fixes. All four old directives survive in local `HEAD`. |
+| 3.4 Author | The path-limited author search found only the candidate
+in the upstream Marvell networking and SoC paths searched, and no match
+in the local Marvell networking, crypto and SoC paths. `MAINTAINERS`
+lists Geetha sowjanya among the driver maintainers. Rocca authored the
+patch, and Geetha supplied the test endorsement. |
+| 3.5 Prerequisites | No prerequisite commit is needed. The local tree
+already uses `.arch_extension lse` in [the arm64 LSE
+preamble](/home/sasha/linux-cve/arch/arm64/include/asm/lse.h:7). The
+candidate alone applied and built. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and external research
 
-- **4.1 Submission.** Record: `b4 dig` found v2 at
-  20261006062728.45007-1-franzelfranzel@gmail.com, and v2 is the applied
-  version. v1 was a single-board check; Jeff asked for a table.
-- **4.2 Reviewers.** Record: Jeff Johnson, Mani, Krzysztof, Konrad,
-  Bjorn, ath12k, linux-wireless and linux-arm-msm were all on Cc.
-  Baochen Qiang gave a Reviewed-by and Dale Whinham a Tested-by.
-- **4.3 Bug report.** Record: the linked thread is the rejected
-  `disable-rfkill` DT property from the Surface Pro 11 v5 series (Dec
-  2025).
-  - Bryan O'Donoghue and Krzysztof said it should be handled in the
-    driver.
-  - Mani proposed this exact driver hack until the M.2 connector binding
-    exists.
-  - Jérôme cited linux-surface issue #1590 for the Laptop 7 and wrote
-    that Wi-Fi had not worked "for 10 months" for SP11/SL7 users.
-- **4.4 Later objection.** Record: on 2026-10-12, after the patch was
-  applied, Konrad and Krzysztof said they don't like a board-compatible
-  table and suggested a DT property such as `qcom,wl-disable-pin-
-  grounded` instead. Jeff shared the concern. There was no NAK and no
-  revert: the table is still in linux-next (630059a5a6323, 2026-11-09).
-- **4.5 Stable discussion.** Record: a lore search of the stable list
-  found nothing.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+`b4 dig -a` found one revision, the October 5, 2026 `[PATCH net]`
+submission. The four-message thread contains Geetha’s offer to test on
+hardware, her subsequent `Tested-by`, and the patchwork notification.
+There was no NAK, requested revision or stable nomination in that
+thread. [Original thread](https://lore.kernel.org/netdev/20261005162137.
+71397-1-emanuele.rocca@arm.com/T/) |
+| 4.2 Recipients and review | `b4 dig -w` confirmed that the five listed
+NIC maintainers, crypto maintainer Srujana Challa, networking
+maintainers including Jakub Kicinski, and the netdev, linux-crypto,
+linux-arm-kernel and linux-kernel lists were included. Geetha’s October
+6 reply explicitly supplies `Tested-by: Geetha sowjanya
+<gakula@marvell.com>`. [Maintainer’s test reply](https://lore.kernel.org
+/netdev/CH0PR18MB4339334C066191D935ABD90DCD952@CH0PR18MB4339.namprd18.pr
+od.outlook.com/) |
+| 4.3 Bug report | The submission is a first-hand report with the
+compiler configuration, rejected instruction and assembly example. The
+thread identifies no separate bug tracker, fuzzer report or count of
+affected users. [Author’s report](https://patch.msgid.link/2026100516213
+7.71397-1-emanuele.rocca@arm.com) |
+| 4.4 Series | The revision search and author/subject search found a
+standalone patch. There is no companion patch to bring over. |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by `octeontx2 retaa` found no matching discussion. A control query on
+the same archive returned the v7.3.6 release messages. The decision
+rests on the local build evidence. |
 
-## Phase 5: Semantic analysis
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Functions.** Record: `ath12k_core_rfkill_config()` and the new
-  `ath12k_core_rfkill_is_broken()`.
-- **5.2 Callers.** Record: `ath12k_core_device_setup()`, which runs once
-  at every device bring-up and firmware recovery.
-- **5.3 Callees.** Record: `ath12k_mac_rfkill_config()` returns
-  -EOPNOTSUPP when `rfkill_pin == 0`. In `wifi7/hw.c` only WCN7850 HW20
-  has `rfkill_pin = 48`, so the table's hw_rev match is the only chip
-  this path can affect anyway.
-- **5.4 Reachability.** Record: it runs on every boot of these laptops,
-  with no user action needed.
-- **5.5 Similar code.** Record: the same pattern as the existing ACPI
-  `disable_rfkill` opt-out.
+| Step | Record: |
+|---|---|
+| 5.1 Affected definitions | Two inline functions, `otx2_atomic64_add`
+and `otx2_atomic64_fetch_add`, and two macros, `otx2_lmt_flush` and
+`cn10k_lmt_flush`. |
+| 5.2 Direct callers | `otx2_atomic64_add` is used by
+`otx2_nix_rq_op_stats`, `otx2_nix_sq_op_stats`, `otx2_sqb_flush`,
+`otx2_aura_allocptr`, `otx2_q_intr_handler` and `otx2_qos_sqb_flush`.
+`otx2_lmt_flush` is used by `otx2_sqe_flush` and `otx2_cpt_send_cmd`.
+`cn10k_lmt_flush` is used by `cn10k_sqe_flush`, `cn10k_cpt_inst_flush`,
+`__cn10k_aura_freeptr` and `cn10k_cpt_send_cmd`.
+`otx2_atomic64_fetch_add` is used by `otx2_nix_cq_op_status`. |
+| 5.3 Callees | The four definitions issue inline assembly directly. The
+change affects assembler state while compiling their callers. It adds no
+call, allocation, lock or I/O operation. |
+| 5.4 Reachability | One verified runtime chain is the registered NAPI
+handler → `otx2_rx_napi_handler` → `otx2_nix_cq_op_status` →
+`otx2_atomic64_fetch_add`. For this bug, compiling a translation unit
+that emits the inline assembly is sufficient. A packet, syscall or
+physical device is unnecessary to reproduce the failure. [NAPI
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:2012) ·
+[Completion-queue caller](/home/sasha/linux-
+cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:404) |
+| 5.5 Similar patterns | A search of arm64 and the Marvell networking,
+crypto and shared-header paths found the four affected `.cpu
+generic+lse` sites. The local arm64 LSE preamble and `entry.S` already
+use the proposed directive. |
 
-## Phase 6: This tree
+### Phase 6 — Local-tree applicability
 
-- **6.1 Buggy code present?** Record: yes. The tree is v7.3.6, and
-  `ath12k_core_rfkill_config()` here is identical to the pre-patch
-  mainline version. Both Surface DTs are present: `x1-microsoft-
-  denali.dtsi`, `x1e80100-microsoft-denali-oled.dts`,
-  `x1p64100-microsoft-denali.dts` and `x1e80100-microsoft-
-  romulus13/15.dts`. All of them carry the compatibles in the table.
-- **6.2 Apply.** Record: `git apply --check` of 5949d1910f13c succeeds
-  cleanly (exit 0).
-- **6.3 Related fixes already here?** Record: none. There is no DT
-  property or other workaround in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
+and the Makefile reports `7.3.6`. The old directives are present at
+`otx2_common.h:789` and `asm.h:20`, `:33` and `:43`. The unpatched build
+reproduced the failure from this source. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
+NIC-header hunk matched with a one-line offset. The shared-header hunks
+matched directly. No edits to the candidate were needed. |
+| 6.3 Equivalent fix | The path-limited history search found no
+alternative fix, and the failing baseline build confirms the defect
+remains observable in this checkout. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1** Record: a wireless driver (ath12k, WCN7850), rated IMPORTANT.
-  It is the standard Wi-Fi chip on Snapdragon X laptops.
-- **7.2** Record: the driver is very actively developed.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+affected code serves Marvell NIC and CPT crypto drivers on arm64. The
+shared header matters because either subsystem can encounter the build
+failure. |
+| 7.2 Activity | Both driver paths have continuing maintenance. Local
+NIC history includes November 2026 fixes, and the crypto path includes
+July 2026 changes. Blame separately establishes that the four directives
+are longstanding. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: owners of the Surface Pro 11 and
-  Surface Laptop 7 (13" and 15") running mainline DTs.
-- **8.2 Trigger.** Record: every boot; the bug is deterministic.
-- **8.3 Severity.** Record: Wi-Fi is completely unusable, and these
-  machines have no Ethernet. HIGH for those users.
-- **8.4 Ratio.** Record: high benefit for an affected population and
-  very low risk. The change is 32 additive lines, inert on every other
-  board, and reuses an existing opt-out path.
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Builders compiling the affected Marvell
+drivers for arm64 with a compiler target that uses features discarded by
+the old directive. The confirmed case is Armv9-A with kernel return-
+address authentication enabled. |
+| 8.2 Trigger | With `CONFIG_ARM64_PTR_AUTH_KERNEL=y`, the NIC and CPT
+drivers enabled as modules, and GCC targeting Armv9-A, both
+`otx2_txrx.o` and `cn10k_cpt.o` failed during assembly. The trigger is
+deterministic in that configuration. An unprivileged runtime action is
+irrelevant. The prevalence of affected build configurations is unknown.
+|
+| 8.3 Severity | **HIGH for the affected build.** Kbuild cannot produce
+the requested objects. The demonstrated impact is a hard build failure.
+|
+| 8.4 Risk–benefit | **High benefit for affected builders, low
+regression risk.** The same two objects built after the patch. For the
+Armv8-A control build, their `.text` sections compared identical across
+the change. |
 
-## Phase 9: Synthesis
+### Phase 9 — Stable rules and decision
 
-**For backporting:**
-- Hardware quirk with a real-world report and a Tested-by.
-- Reviewed by Qualcomm and applied by the maintainer.
-- All target boards are already supported in 7.3.
-- Applies cleanly and has no dependencies.
-- No new API or uAPI.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | In favor are the author’s report, independent
+maintainer testing, local reproduction in two consumers, successful
+patched builds, and clean application. The limiting factor is the
+configuration-specific impact. Local testing covered the two objects and
+the focused assembler case. A full kernel link, local hardware
+execution, and the prevalence of the affected toolchain configuration
+remain unverified. |
+| 9.2 Stable criteria | **1. PASS** — correctness verified by assembler
+and Kbuild tests, with an independent maintainer test reply. **2. PASS**
+— a reported and reproduced user-facing build failure. **3. PASS** — a
+hard build error explicitly covered by the local stable rules. **4.
+PASS** — four one-line substitutions in two headers. **5. PASS** — no
+new feature or API. **6. PASS** — the exact patch applies and the tested
+objects build. [Local stable-kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.3 Exception | **Build fix.** Both affected drivers were selectable
+and enabled in the test configuration. |
+| 9.4 Decision | Backport the candidate as written to this v7.3.6
+checkout. |
 
-**Against backporting:**
-- The Laptop 7 entries are untested by the author; both test reports are
-  on the Surface Pro 11.
-- Konrad and Krzysztof argued after merge for a DT-property approach.
-  That may eventually replace the table, but nothing has been reverted
-  and the table works as-is.
+### Verification
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (Surface Pro 11 tested by the
-   author and Dale Whinham).
-2. Fixes a real bug: PASS (Wi-Fi permanently hard-blocked).
-3. Important issue: PASS (hardware is unusable).
-4. Small and contained: PASS (+32 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
-
-**Exception category:** hardware quirk or workaround.
-
-## Verification
-
-- [Phase 1] `git show 5949d1910f13c`: tags as listed; the commit is in
-  origin/master (7.4 cycle, next-20261013).
-- [Phase 2] Read the diff and the local `ath12k_core_rfkill_config()`
-  (core.c:77-99), `ath12k_mac_rfkill_config()` (mac.c:9947) and
-  `ath12k_rfkill_work()` (core.c:1405).
-- [Phase 3] `git describe --contains`: 004ccbc0dd49c is in the 6.7
-  cycle, c6a7c0b09d5f4 in 6.15, and the Surface DTs are 09d77be56093b
-  and 0d72ccaa1e840.
-- [Phase 3] No follow-up commit with Fixes: 5949d1910f13 in
-  origin/master or linux-next.
-- [Phase 4] `b4 dig -c`: found the v2 thread. Read the replies: Tested-
-  by from Dale, Reviewed-by from Baochen, and Jeff's "Applied".
-- [Phase 4] `lei q` on the Link: msgid returned 36 messages. I read
-  Bryan, Krzysztof, Hans, Mani and Jérôme's 2025 replies and the
-  2026-10-12/13 objections from Konrad, Krzysztof and Jeff.
-- [Phase 4] linux-next/master (2026-11-09) still contains the table;
-  there is no revert.
-- [Phase 4] Stable-list lore search: 0 matches. A wider lore subject
-  search timed out, so that part is UNVERIFIED.
-- [Phase 5] `grep rfkill_pin`: only the WCN7850 entry (`wifi7/hw.c:508`)
-  has a non-zero pin. `ATH12K_HW_WCN7850_HW20` is set in
-  `wifi7/pci.c:149`.
-- [Phase 6] `git describe HEAD` is v7.3.6. The Surface DTs and
-  compatibles are present, and `git apply --check` exits 0.
-- UNVERIFIED: whether the Surface Laptop 7 rfkill line behaves exactly
-  like the Surface Pro 11's. This relies on user reports and linux-
-  surface issue #1590.
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  upstream history. Read the full commit body and trailers with `git
+  log` and `git show`, then compared them with the original email.
+- **Phase 2.** Inspected `git show --numstat` and the full diff. With
+  GNU AArch64 `as`, assembled the four LSE instructions followed by
+  `retaa` under Armv9-A. The old directive failed on `retaa`, and the
+  new one succeeded. Under Armv8-A with an ordinary `ret`, `objdump`
+  showed identical instruction encodings.
+- **Phase 3.** Used line-limited `git blame` on both local headers and
+  on the pre-move flush helper. Inspected the introducing and move
+  commits. Used `git merge-base --is-ancestor` against `HEAD` and
+  adjacent release tags to establish the first releases recorded above.
+  Checked file history, function-name history, author history and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c 9142c2f8f84b` and its `-a`, `-w` and `-m`
+  modes. Read all four messages in the retrieved mailbox. Direct web and
+  feed fetches were unavailable, so I used the public-inbox mailbox
+  interface for the author, bug and stable-list searches. The stable-
+  list control query succeeded.
+- **Phase 5.** Semcode was unavailable. Used `git grep -n -p` and read
+  the matching helper bodies, direct callers, NAPI registration, Kbuild
+  files and neighboring assembler directives.
+- **Phase 6.** Checked the exact tag, `HEAD`, Makefile version, four
+  local lines, path-limited related history and clean patch application.
+  Confirmed the two reviewed headers had no working-tree changes after
+  testing.
+- **Phase 7.** Read the NIC and crypto `MAINTAINERS`, Kconfig and
+  Makefile entries. Checked path-limited commit histories for both
+  driver directories.
+- **Phase 8.** Used GCC 16.2.0 and GNU binutils 2.47.50 on an isolated
+  copy of v7.3.6, passing `KCFLAGS=-march=armv9-a` to select the target
+  the reporter configured as GCC’s default. Both baseline objects failed
+  on `retaa`. With only the candidate applied, both produced AArch64 ELF
+  objects. Repeated with `-march=armv8-a` and compared `.text` using
+  `objcopy` and `cmp`: all 13,784 NIC bytes and 3,160 crypto bytes
+  matched. An initial temporary extraction exhausted `/tmp` inodes, and
+  the first isolated Kbuild preparation lacked a syscall-table input.
+  Both setup issues were corrected before the recorded comparisons.
+- **Phase 9.** Checked the six requested criteria against the local
+  rules and the completed tests. The full kernel link, local hardware
+  execution and deployment prevalence were not used to determine the
+  verdict.
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/core.c | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h | 2 +-
+ include/linux/soc/marvell/octeontx2/asm.h                | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index e83a194b334f3..f440a44144fe9 100644
---- a/drivers/net/wireless/ath/ath12k/core.c
-+++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -74,6 +74,35 @@ ath12k_mem_profile_based_param ath12k_mem_profile_based_param[] = {
- 	},
- };
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
+index 9a80450857f89..0bd13bd03453a 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
+@@ -786,7 +786,7 @@ static inline u64 otx2_atomic64_add(u64 incr, void __iomem *addr)
+ 	u64 __iomem *ptr = addr;
+ 	u64 result;
  
-+/*
-+ * On these machines the OS cannot control the WCN7850 hardware rfkill
-+ * input, which reads as "radio off", so hardware rfkill must stay
-+ * disabled. Ideally this would come from the connector node of the board
-+ * DT, but that binding does not exist yet.
-+ */
-+static const struct ath12k_core_broken_rfkill_table {
-+	enum ath12k_hw_rev hw_rev;
-+	const char *compatible;
-+} ath12k_core_broken_rfkill_table[] = {
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,denali" },
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus13" },
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus15" },
-+	{ /* Sentinel */ }
-+};
-+
-+static bool ath12k_core_rfkill_is_broken(struct ath12k_base *ab)
-+{
-+	const struct ath12k_core_broken_rfkill_table *entry;
-+
-+	for (entry = ath12k_core_broken_rfkill_table; entry->compatible; entry++) {
-+		if (ab->hw_rev == entry->hw_rev &&
-+		    of_machine_is_compatible(entry->compatible))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int ath12k_core_rfkill_config(struct ath12k_base *ab)
+-	__asm__ volatile(".cpu   generic+lse\n"
++	__asm__ volatile(".arch_extension lse\n"
+ 			 "ldadd %x[i], %x[r], [%[b]]"
+ 			 : [r]"=r"(result), "+m"(*ptr)
+ 			 : [i]"r"(incr), [b]"r"(ptr)
+diff --git a/include/linux/soc/marvell/octeontx2/asm.h b/include/linux/soc/marvell/octeontx2/asm.h
+index d683251a0b409..8b572d3d741ce 100644
+--- a/include/linux/soc/marvell/octeontx2/asm.h
++++ b/include/linux/soc/marvell/octeontx2/asm.h
+@@ -17,7 +17,7 @@
+ #define otx2_lmt_flush(ioaddr)                          \
+ ({                                                      \
+ 	u64 result = 0;                                 \
+-	__asm__ volatile(".cpu  generic+lse\n"          \
++	__asm__ volatile(".arch_extension lse\n"	\
+ 			 "ldeor xzr, %x[rf], [%[rs]]"   \
+ 			 : [rf]"=r" (result)            \
+ 			 : [rs]"r" (ioaddr));           \
+@@ -30,7 +30,7 @@
+  */
+ #define cn10k_lmt_flush(val, addr)			\
+ ({							\
+-	__asm__ volatile(".cpu  generic+lse\n"		\
++	__asm__ volatile(".arch_extension lse\n"	\
+ 			 "steorl %x[rf],[%[rs]]"		\
+ 			 : [rf] "+r"(val)		\
+ 			 : [rs] "r"(addr));		\
+@@ -40,7 +40,7 @@ static inline u64 otx2_atomic64_fetch_add(u64 incr, u64 *ptr)
  {
- 	struct ath12k *ar;
-@@ -85,6 +114,9 @@ static int ath12k_core_rfkill_config(struct ath12k_base *ab)
- 	if (ath12k_acpi_get_disable_rfkill(ab))
- 		return 0;
+ 	u64 result;
  
-+	if (ath12k_core_rfkill_is_broken(ab))
-+		return 0;
-+
- 	for (i = 0; i < ab->num_radios; i++) {
- 		ar = ab->pdevs[i].ar;
- 
+-	asm volatile (".cpu  generic+lse\n"
++	asm volatile (".arch_extension lse\n"
+ 		      "ldadda %x[i], %x[r], [%[b]]"
+ 		      : [r] "=r" (result), "+m" (*ptr)
+ 		      : [i] "r" (incr), [b] "r" (ptr)
 -- 
 2.53.0
 
