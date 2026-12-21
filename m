@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868973;
-	b=teBSQQkUpAgUK3n812eYONFfBwA3+6r4+R2AIA3rSpF/OOOSaxgdSMRGfbH5vgRMPVpZ
-	 0xlda2vakqXU54FErhnKmNfS/QijoMwbs8SiFOZMSOqkz+MXO5Op+U8e1ZZsiY28aqIJP
-	 8sIAK1d8fHq7SQ1lhoezvc4dLyAV7NwUG17HXQSxK7XHUPMULN3fjKOJ1j8FFwKER2qXW
-	 KBP3/ErOCv2OdLU/HAwuwfGo9UdlGbf23F0C6MUyO0jonLPYyIqd6wDew6emY/hEPkAJM
-	 ysCxDJmgtuaZengQu5azlF2Z5NN47q+82MGfEl341LjxF3yoGZ7iEOkhQnQ+dMUEgNw==
+	t=1797868976;
+	b=pckE4fqM4rjbIlHOh7zzLlblmBFh7sOBQ7JrVA+4Ej8APNKyn1jILFFmqJVpDiVUkwe4
+	 Z9YmGTomABJUWoZjINJ34Cpl6LD33b5/lFKGOlBm/SKNKBEHDgZE5Vy7tNewtm3TVl7M7
+	 EGtO+b+AYcqfg/7VxfgZGHOGE+KuWRqacQzMGUmeFP4et0oxagYe73cbhz3GeDnMoc33C
+	 woan50trD/o2Hr9ajFCTeshQrwB7kxQ7pu2iMixfEqgBLHnRDHQTm5C3SxUspi1tYVsXb
+	 4y5CIj+o57t7duhByB7G3BQnV+Wrx/X3+dvQhmkZLwHKpcJXx0TCC2Z1ha3D1iDNnuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F2X+NEyOCSCj08x+cfy+YVCvcuwTPZ4WTi15Wr+vuEg=;
-	b=xdiYeSpsF+dv4890lQa2uzrgA3RGBNAwnswKkKrFy0hPiBX6AVkKeiTVvlC8/JJgTJhF
-	 HCtn/IkPOZ16QB+F6SFUe8KaMr6njfWCg5EGY+n+KqW3jKt8YL6+xdhtmaMH5zgskQlcP
-	 DVlbfC2KsKHh3ffNZZ81dvf/10HdsIJK6jNibnV/99QgpxdTHx7pAS1KcBWvmfeupSYwn
-	 9cPJ8ygO6izJsIHHDNgQIn6BXPaitv5qiOZoP/NfLd9iRWvgBPEemmEAxyViW3WCqGml4
-	 gCi1lkZoeQQGhbls94l4yga7k29V6e9ogYctj7YhVKE0bJS7dxpPx+M46KCQYcsU7ww==
+	bh=OiQm3/ta6DPgcCuaJa8yr7tCfFXKqiS7+xE9xFpBptE=;
+	b=IHZ6sEOcsFOuuwlJYUjTMRMUiFUQtgykOkDMZYrgqmk7C9jwH3WoIny2OXw8ZACZzm6H
+	 WeR/akFbKlQ+ycNTGUklt8NFej7G+MUfebM3DJpqeOA2PzCJ/KxX4R06XTPckVQjVHqA5
+	 ERu7hgohzuTiWYab3Aw/NkJixUNrUmOjTrvDf90hrRTdXgppZgXBzhjpTExin/mHDBdtw
+	 5q/PJD4R1WZXNHLfJ5CsyIppFqePSYvJss7FPYO0Gvwm3YLEMSLz+tH+2lzdKz1Q6civk
+	 k8Rz62//Y/rzvZg0CP8o8qRNx82yXS0J1JCdC7gqX3KfcoX6b5xbQP6h6/twgVfpmhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biyXBVPW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaZtqCaj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A61EE606A31A;
-	Mon, 21 Dec 2026 16:02:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F28606A31A;
+	Mon, 21 Dec 2026 16:02:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biyXBVPW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147241F000D9;
-	Mon, 21 Dec 2026 16:02:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LaZtqCaj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AF251F000D9;
+	Mon, 21 Dec 2026 16:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868973;
-	bh=F2X+NEyOCSCj08x+cfy+YVCvcuwTPZ4WTi15Wr+vuEg=;
+	s=korg; t=1797868976;
+	bh=OiQm3/ta6DPgcCuaJa8yr7tCfFXKqiS7+xE9xFpBptE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=biyXBVPWnLnMKEBGnzmwlLGoZgyiQOY6HZFgczJNdgDy6o6lmh5QilAS/oie4XZK/
-	 5KxHt8R6ufpRtHRK+lalBHp+OA++sTIKsf8I3sv4e/q2ztrBOKk8e/MPkI/pnDZhnO
-	 YPMArtLUQGotBbEO4Z54x5j7y0X7sTz5PwDqKQn8=
+	b=LaZtqCaj8a33x7EiSWdlK0gkBFv9tNMyAgb4Yo15SJUIrHyxhGzqRxdQsGwu7IC2x
+	 kBnjB6eHN0lmD/YZwpej57gOp9NJU5C21SQEloDVfUWRlERR8VJ/Zg9kGoaO+7v6gN
+	 oq/1NIiFhC87FMUG6PjHoJIvfKEUR7dcpPawFDd8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Inki Dae <inki.dae@samsung.com>
-Subject: [PATCH 7.3 174/359] drm/exynos: dpi: fix panel node reference leak
-Date: Mon, 21 Dec 2026 16:51:14 +0100
-Message-ID: <20261221155110.112973598@linuxfoundation.org>
+	Kyeongmin Kim <hareh4ru@gmail.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH 7.3 210/359] KVM: x86: Dont fall back to hrtimer when switching from hrtimer to hv timer
+Date: Mon, 21 Dec 2026 16:51:50 +0100
+Message-ID: <20261221155110.948404299@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,58 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Sean Christopherson <seanjc@google.com>
 
-commit 869fdc8ba846ee6fec452cc34cf104f9f7142113 upstream.
+commit b627ad50646383ca9305ca7b2e97bff6580ca448 upstream.
 
-exynos_dpi_parse_dt() stores a reference to the remote panel node
-obtained with of_graph_get_remote_node(). Nothing ever drops it:
-exynos_dpi_probe() only needs it to look the panel up with
-of_drm_find_panel(), and the two parse error paths return without
-releasing it either.
+When switching KVM's local APIC timer from hrtimer *back* to the hypervisor
+timer, never fall back to an hrtimer as the hrtimer is already running with
+the desired/correct expiry.  KVM explicitly switches to the hv timer only
+when scheduling in a vCPU that was blocking and was using the hv timer
+prior to its task being scheduled out.  Because the hv timer runs only when
+in the guest, KVM switches to the hrtimer before scheduling out the vCPU,
+and so either the hrtimer (and vCPU's local APIC timer) has expired, or it
+already is programmed correctly.
 
-Release the reference once the panel has been looked up, and on the
-error paths before returning.
+Attempting to reprogram the *running* hrtimer is especially problematic if
+the timer expires while the vCPU is being scheduled back in, and the guest
+is using the APIC timer in periodic mode.  If apic_timer_fn() races with
+start_sw_timer() and specifically the handling of HRTIMER_RESTART, then KVM
+can effectively corrupt hrtimer's tree. Because hrtimers processes timers
+in sorted order, timers "behind" KVM's timer won't run until KVM's expiry
+is reached.  If KVM's "bad" expiry is in the distant future, it can stall
+hrtimers long enough to trigger the NMI watchdog and panic the host.
 
-DeepSeek-V4.1-Flash and OpenAI Codex were used for analysis and patch
-preparation.
+Duplicate the early check for a pending timer even though it's tempting to
+add a helper, as there are multiple related cleanups that can and will be
+done on top.
 
-Fixes: 86418f90a4c1 ("drm: convert drivers to use of_graph_get_remote_node")
+Fixes: a749e247f745 ("KVM: lapic: reorganize restart_apic_timer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Signed-off-by: Inki Dae <inki.dae@samsung.com>
+Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-2-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/exynos/exynos_drm_dpi.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/x86/kvm/lapic.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/exynos/exynos_drm_dpi.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_dpi.c
-@@ -174,12 +174,15 @@ static int exynos_dpi_parse_dt(struct ex
- 		of_node_put(np);
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -2397,7 +2397,14 @@ EXPORT_SYMBOL_FOR_KVM_INTERNAL(kvm_lapic
  
- 		vm = devm_kzalloc(dev, sizeof(*ctx->vm), GFP_KERNEL);
--		if (!vm)
-+		if (!vm) {
-+			of_node_put(ctx->panel_node);
- 			return -ENOMEM;
-+		}
+ void kvm_lapic_switch_to_hv_timer(struct kvm_vcpu *vcpu)
+ {
+-	restart_apic_timer(vcpu->arch.apic);
++	struct kvm_lapic *apic = vcpu->arch.apic;
++
++	guard(preempt)();
++
++	if (!apic_lvtt_period(apic) && atomic_read(&apic->lapic_timer.pending))
++		return;
++
++	start_hv_timer(apic);
+ }
  
- 		ret = of_get_videomode(dn, vm, 0);
- 		if (ret < 0) {
- 			devm_kfree(dev, vm);
-+			of_node_put(ctx->panel_node);
- 			return ret;
- 		}
- 
-@@ -242,6 +245,8 @@ struct drm_encoder *exynos_dpi_probe(str
- 
- 	if (ctx->panel_node) {
- 		ctx->panel = of_drm_find_panel(ctx->panel_node);
-+		of_node_put(ctx->panel_node);
-+		ctx->panel_node = NULL;
- 		if (IS_ERR(ctx->panel))
- 			return ERR_CAST(ctx->panel);
- 	}
+ void kvm_lapic_switch_to_sw_timer(struct kvm_vcpu *vcpu)
 
 
