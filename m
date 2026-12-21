@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874306;
-	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
-	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
-	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
-	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
-	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
+	t=1797874308;
+	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
+	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
+	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
+	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
+	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
-	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
-	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
-	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
-	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
-	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
+	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
+	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
+	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
+	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
+	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
-	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874306;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	s=k20260515; t=1797874307;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
-	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
-	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
-	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
-	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
-	 JE+LTbeDyfMSw==
+	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
+	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
+	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
+	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
+	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
+	 UpyLDT6qtpwuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
-Date: Mon, 21 Dec 2026 11:58:26 -0500
-Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
+	michal.simek@xilinx.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
+Date: Mon, 21 Dec 2026 11:58:27 -0500
+Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,396 +72,347 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
+[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
 
-dl-port-function stops at caps, but the nest also carries
-DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
-both put by devlink_nl_port_function_attrs_put() on every port-get
-do and dump. YNL raises
+Correct kerneldoc comments that no longer matched the code.
 
-  Space 'dl-port-function' has no attribute with value '6'
-
-for any port reporting max_io_eqs or a nested devlink handle,
-i.e. for mlx5 SFs and VFs.
-
-Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
-uAPI value and the hand written policy but never touched the spec.
-
-Add the missing attributes, subsequent commit reworks the code
-to use the YNL-generated policy.
-
-Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
-reproduced both decoding failures with this checkout’s Python YNL
-decoder. Before the patch, a port reply containing attribute 5 or 6
-raised an exception. After applying the candidate to a temporary copy,
-the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
-All three files applied cleanly, both generated files matched the local
-generator’s output byte for byte, and the generated C object compiled.
+Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
+documentation-fix exception. Its generated kernel-doc tells readers that
+runtime resume puts the device into low power and always succeeds. The
+local implementation enables two clocks and can return an error from
+either operation. The patch corrects that contract and the description
+of descriptor recycling. It applies cleanly, and I verified the
+corrected text with the local kernel-doc tool.
 
-### Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
-The stated intent is to describe two existing attributes missing from
-the port-function nest. |
-| 1.2 | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
-trailers. |
-| 1.3 | The author reports that YNL fails to decode port-get replies
-carrying a peer handle or maximum I/O event-queue count. The body
-identifies `5af3e3876d56` as the origin of the queue-count omission and
-gives the exception for attribute 6. It names mlx5 subfunctions and
-virtual functions, gives no affected release number, and describes the
-policy rewrite as subsequent work. |
-| 1.4 | This is a functional fix under a descriptive subject. An unknown
-attribute aborts strict YNL decoding of the reply. I reproduced that
-behavior separately for each attribute. |
+| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
+verb is “Fix.” The stated intent is to bring stale kernel-doc into
+agreement with the driver. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
+bmission](https://patch.msgid.link/20260814045616.1661199-5-
+nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a mismatch between comments and code.
+The message gives no affected version, reporter, runtime symptom, trace,
+or reproduction procedure. |
+| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
+line is a comment or a blank line. |
 
 ### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
-`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
-**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
-change. No function body changes. |
-| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
-nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
-policy is generated and the port-function policy gains entries for IDs 5
-and 6. **Header:** the new policy is declared and the port-function
-array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
-| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
-formatter already support both fields. The old spec gives YNL no mapping
-for either ID. The new entries supply the existing wire types at the
-correct positions. |
-| 2.4 | The fix is narrow and its correctness is directly testable. The
-generated policy also participates in `port-set` request validation, so
-there is a kernel-side effect. The local setter still performs its own
-strict nested parse, omits the output-only peer field from its input
-policy, and checks support before setting the queue count. Regression
-risk is low. |
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
+insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
+and one removes a blank line. |
+| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
+removes trailing punctuation. **2.** Describes
+`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
+pool. **3.** Removes a blank line before
+`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
+`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
+Corrects the operation, clock effect, and return contract of
+`zynqmp_dma_runtime_resume()`. |
+| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
+descriptor helper moves the parent and its children onto `free_list` and
+increments `desc_free_cnt`. Runtime resume enables the main and APB
+clocks, propagates either enable error, and disables the main clock if
+APB enable fails. [Descriptor helper](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
+resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
+| 2.4 Quality | The new descriptions agree with the local function
+bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
+Comparing the rendered output showed exactly the intended text
+corrections. This establishes a documentation benefit without claiming a
+build failure. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
-UAPI and `f2f9dd164db0` as introducing the spec and generated policy
-ending at `caps`. Both first appeared in v6.7, so the peer handle was
-missing from the spec at its introduction. `5af3e3876d56` added the
-queue-count field in v6.10. All three commits are ancestors of this
-checkout. |
-| 3.2 | There is no formal `Fixes:` trailer. I followed the body
-reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
-emission, handwritten input policy, and setter support. Its diff did not
-update `devlink.yaml`. The current local spec confirms the omission
-persisted. |
-| 3.3 | This was patch 4 in a series. The relevant preceding change
-defined `dl-nested-devlink`, which is present locally through
-`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
-setter to generated policy. The decoder test passed without that
-conversion. |
-| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
-maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
-history shows Kicinski also authored the initial partial devlink spec,
-`74bf6477c18b`, and related spec corrections. |
-| 3.5 | The reusable nested-handle type, both UAPI constants, and the
-generated index-range validator exist in v7.3.6. Applying, regenerating,
-and compiling the candidate independently confirmed that no additional
-patch is needed here. |
+| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
+descriptor, `idle`, and probe wording, first released in v4.8.
+`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
+description, first released in v4.16. Both are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
+identified the origins independently. |
+| 3.3 File history | Local history includes PM rollback
+(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
+probe/remove error handling (`c91df62a47c8`). The candidate was a
+separate documentation patch in the same upstream series. |
+| 3.4 Author | Golla Nagendra also authored those three driver fixes and
+the earlier `zynqmp_dma_remove()` documentation correction,
+`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
+maintainer and Frank Li as reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The candidate introduces no symbol or API and
+names no prerequisite. All documented operations exist locally. The
+unmodified patch passes the local application check. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
-10 and v2 **4/9** on September 15, 2026. The v2 submission records no
-change to this patch. The automated review suggested origin tags for
-stable tracking, a description for `max-io-eqs`, and noted the inherited
-`netns-id` signedness issue. I found no NAK in either retrieved patch
-discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
-2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
-netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
-lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
-/) |
-| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
-maintainers, Donald Hunter, and NVIDIA recipients were included. The
-retrieved patch replies were automated. I found no independent human
-review or test endorsement for this patch. |
-| 4.3 | The commit link leads to the submission. An archive search for
-the decoder error returned the patch discussions. I found no separate
-user report or affected-user count. Local decoder testing independently
-confirmed the symptom. |
-| 4.4 | The cover letter and patches 3–5 establish the dependency
-direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
-decoding. Patch 5 separates writable attributes and replaces the
-handwritten setter policy. [Series cover letter](https://lore.kernel.org
-/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
-(https://lore.kernel.org/netdev/20260915161341.1053476-6-
-kuba@kernel.org/) |
-| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
-stable trees would pick up the fix. Searches of the stable archive by
-subject and by attribute names returned no matches. I found no separate
-maintainer nomination or objection there. [v1 review](https://lore.kerne
-l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
+| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
+4/8. Both submissions and the commit have the same Git patch ID. Frank
+Li reviewed v1. The automated replies raised possible pre-existing
+issues in cleanup and PM code. Those reports are unverified here and do
+not describe effects of the comment edits. I found no objection to the
+wording or stable nomination in the retrieved discussion. [Frank Li’s
+review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
+Michal Simek as recipients, along with the DMAengine, ARM kernel, and
+Linux kernel lists, AMD’s Git address, and the author. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+gives no independent user report, affected-user count, or runtime
+failure attributable to these comments. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
+correction and describes the allocation, probe, and transfer fixes
+separately. Vinod Koul acknowledged the series. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
+[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable discussion | The retrieved review and indexed search
+yielded no stable-specific rationale for or against this change. Direct
+stable-archive queries failed, so the wider archive history is
+**unverified** and carries no weight in the verdict. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
-and the new `devlink_dl_nested_devlink_nl_policy`. The validation
-function visible in the diff context is untouched. |
-| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
-port-function policy. On output, both `devlink_nl_port_get_doit()` and
-the dump callback `devlink_nl_port_get_dump_one()` use
-`devlink_nl_port_fill()`. The notification and port-creation reply paths
-also reuse that formatter. |
-| 5.3 | `devlink_nl_port_function_attrs_put()` calls
-`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
-driver getter succeeds. It also calls
-`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
-peer relation resolves. The formatter checks both on each fill. Their
-presence in the reply is conditional. |
-| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
-port or dump handler, then the common formatter. Neither GET operation
-has an admin-permission flag. YNL decodes the returned attributes using
-the operation’s attribute set and recursively enters `dl-port-function`.
-An unprivileged reader with visibility of an affected port can encounter
-the error. |
-| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
-`nested-devlink` and for `parent-dev` replies. The candidate reuses that
-representation. Its inherited `netns-id` is `u32`, while the kernel
-emits it with `nla_put_s32()`. The author addressed the negative-
-sentinel display issue separately in the series discussion. [Author’s re
-sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
-g/) |
+| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
+`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
+`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
+`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
+| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
+`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
+probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
+and is also called directly by probe when runtime PM is disabled.
+[Descriptor callers](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
+[PM registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
+calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
+| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
+Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
+property, or IRQ error before its final `return 0`. Runtime resume
+checks both `clk_prepare_enable()` calls. [Channel
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
+| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
+descriptor cleanup and reaches the recycling helper. Device binding and
+power management reach the other documented functions. The documentation
+defect itself is observable by rendering the file, without hardware,
+privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
+| 5.5 Similar patterns | The old descriptor summary also appears on
+`zynqmp_dma_issue_pending()`, which actually starts pending work. The
+old resume description duplicates the adjacent runtime-suspend
+description, where disabling clocks and returning zero accurately
+describe the implementation. [Issue pending](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
+suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local UAPI defines IDs 5 and 6, the formatter emits them, and the
-local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:738) · [Port-function
-spec](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
-formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
-| 6.2 | `git apply --check --verbose` passed for all three files. Only
-the YAML hunk moved, by 13 lines. I applied the exact diff to a
-temporary copy, regenerated the C and header with this checkout’s
-generator, compared both byte for byte, and compiled `netlink_gen.o`. No
-backport adjustments were necessary. |
-| 6.3 | Related local fixes describe other nests. None adds either field
-to `dl-port-function`. The unmodified local decoder raised the expected
-exceptions for both IDs, ruling out an equivalent fix for this path. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
+blocks and the extra blank line are present in that revision. |
+| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
+file between the candidate’s parent and local `HEAD` is an unrelated
+label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
+passed, and the patch applied to a temporary copy of the local source. |
+| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
+for removal and the tasklet. Direct inspection and the pre-patch
+rendering establish that these specific descriptions still need
+correction. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 | **IMPORTANT** — devlink is a networking device-management
-interface. The affected operation reads port information. The failure
-affects clients decoding that information. |
-| 7.2 | The last 20 path-limited `net/devlink/` commits include active
-work on port attributes, resource reporting, rate management, and
-reference leaks. Blame and the release ancestry checks establish the age
-of this particular mismatch. |
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
+Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
+affected audience is readers of that driver’s documentation.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
+rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
+| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
+include descriptor, IRQ, probe, and PM work. The misleading descriptions
+predate that recent maintenance, as the line blame confirms. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 | Affected users run spec-driven YNL against devlink ports
-exposing one of these fields. The mlx5 PF/VF and SF operation tables
-both register the queue-count getter, and the mlx5 SF code establishes
-peer devlink relations. The devlink subsystem is gated by
-`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
-[SF peer registration](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
-| 8.2 | The trigger is an ordinary GET or dump containing either field,
-decoded with unknown attributes treated as errors. It is deterministic
-for that payload. Device capabilities and peer registration determine
-which fields appear. YNL’s permissive mode can instead return an
-`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
-userspace. The observed failure was a decoder exception. The
-investigation found no kernel crash, corruption, or security impact. |
-| 8.4 | **Benefit is high for affected tooling; regression risk is
-low.** The change restores a routine management operation, matches the
-existing wire format, and passes focused before-and-after tests. The
-principal risk is the enlarged request-validation policy. The
-handwritten setter continues to enforce the writable subset. [Generated
-request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
-[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
+| 8.1 Population | Developers and maintainers consulting this driver’s
+source or generated kernel-doc, particularly when investigating
+descriptor reuse or clock-enable failures. |
+| 8.2 Trigger | Reading or rendering the affected documentation exposes
+the incorrect statements deterministically. Runtime frequency and
+unprivileged syscall reachability do not apply to a documentation
+defect. |
+| 8.3 Severity | **LOW.** The observable failure is incorrect technical
+guidance. The patch changes no executable statement. |
+| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
+rendered output. Runtime regression risk is negligible, and the clean
+application requires no backport adjustment. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reproduced user-
-visible failure, matching on-wire types, available prerequisite, clean
-application, exact regeneration, and successful object build. The
-limiting factors are the hardware-dependent reach, the change to
-generated input validation, and the inherited namespace-ID signedness
-issue. I tested representative encoded replies offline. Live mlx5
-behavior and the number of affected installations remain unverified.
+**9.1 Record:** The evidence for backporting is the incorrect local
+documentation, the verified replacement text, subsystem review, and
+clean application. The limiting consideration is severity: this corrects
+a driver reference and provides no crash, security, or runtime fix.
+Wider stable-list discussion remains unverified.
 
-**9.2 Record:**
+**9.2 Record:** Applying the requested stable criteria gives the
+following results.
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The local decoder failed before
-and returned the expected values after. Generated artifacts matched and
-the C object compiled. |
-| Fixes a real user-visible bug | PASS | A valid peer handle or queue
-count independently caused a strict YNL read to fail. |
-| Important issue | PASS | Loss of a normal port-management query or
-dump qualifies as a functional failure under the local stable rules.
-Severity is medium. |
-| Small and contained | PASS | 20 additions and 2 deletions across one
-spec and its generated C and header. |
-| No new feature or API | PASS | Both UAPI values, their wire types, and
-the kernel emitters predate the candidate. |
-| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
-YAML line offset only. |
+| Obviously correct and tested | PASS | Checked against the
+implementations and rendered before and after with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The generated reference
+gives readers incorrect descriptor semantics and an incorrect runtime-
+resume contract. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. |
+| Small and contained | PASS | One driver file, 6 insertions and 7
+deletions. |
+| No new features or APIs | PASS | Only kernel-doc and whitespace
+change. |
+| Applies to this tree | PASS | The exact patch passed the dry run and
+applied to a copy of v7.3.6 source. |
 
-**9.3 Record:** The documentation/specification correction category
-applies. The machine-readable spec also drives executable decoding and
-kernel policy generation, so the functional tests matter.
+**9.3 Record:** The documentation-fix exception specified for this
+review applies. The corrections to descriptor recycling and resume error
+handling establish a concrete benefit beyond the punctuation and
+whitespace edits.
 
-**9.4 Record:** The candidate fixes the demonstrated failure on this
-checkout as a standalone backport.
+**9.4 Record:** Include the patch in this tree on that documentation
+merit.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
-Makefile version fields. Located the candidate by path-limited subject
-search and read its complete commit object and trailers. The matching
-project directory had no memory index. |
-| 2 | Read the full candidate diff and `--numstat`, then checked each
-schema field, array bound, and policy entry against the local UAPI and
-handwritten setter. |
-| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
-enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
-local nested-handle prerequisite, and the subsequent setter conversion.
-Used `merge-base --is-ancestor` for release boundaries and local
-presence. Checked file and author history and `MAINTAINERS`. |
-| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
-patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
-rejected combining them. Read both revisions’ replies and the v2 series
-mailbox. Direct web requests failed, including HTTP 403 on the stable
-archive. Public-inbox mailbox searches retrieved the netdev discussions
-and returned no matches for the two stable queries. |
-| 5 | Semcode was unavailable. Used symbol searches and direct source
-reads to trace GET, dump, notifications, port creation, setters, mlx5
-callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
-reply decoding. Checked sibling nests and the signed namespace-ID
-emitter. |
-| 6 | Checked relevant tracked files against HEAD. Ran a dry
-application, applied the candidate under `/tmp`, validated the spec,
-regenerated and compared both generated artifacts, and built the patched
-x86-64 object. The reviewed checkout files remained clean. |
-| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
-devlink commits. |
-| 8 | Fed the local decoder two encoded port-function replies
-independently. Before the patch, IDs 5 and 6 each raised the unknown-
-attribute exception. Afterward, ID 5 yielded the expected bus/device
-handle and ID 6 yielded `32`. Checked strict and permissive handling in
-source. No live hardware or full-kernel runtime test was performed. |
-| 9 | Checked the findings against the checkout’s stable rules and
-confirmed upstream ancestry. The decision rests on the local failure,
-fix, and applicability tests. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
+- **Phase 1.** Located the commit with a subject search restricted to
+  the driver path. Read its subject, body, author, and complete trailers
+  with `git log`.
+- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
+  and their surrounding function bodies, and ran `git diff --check`.
+  Confirmed one file, the 6/7 line counts, and comment-only changes plus
+  one blank line.
+- **Phase 3.** Ran line-range `git blame` against both the candidate
+  parent and `HEAD`. Inspected both originating commits and checked
+  ancestry against `HEAD` and adjacent release tags with `git merge-base
+  --is-ancestor`. File-, function-, and author-scoped history
+  established the related work.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
+  thread modes. Read the v1 review and v2 thread, checked the public
+  mailing-list copy, and compared both emailed patches with the commit
+  using `git patch-id --stable`. Direct Lore access returned HTTP
+  errors. The saved threads verified the review history. The separate
+  stable-list search remains inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
+  driver’s call sites, callback registrations, error returns, list
+  operations, clock calls, and neighboring comments.
+- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
+  Compared the candidate parent with the local file, ran `git apply
+  --check --verbose`, and applied the patch to a temporary copy. The
+  checkout’s driver file remained unchanged.
+- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
+  -Wall -Werror` on both local-source copies. Both exited zero without
+  diagnostics. The output diff verified the corrected `idle`,
+  descriptor, probe, and resume descriptions.
+- **Phase 9.** Compared those findings with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) and the documentation exception in the request.
+  Validation covered the changed documentation. No kernel build or
+  hardware test was performed.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml |  8 ++++++++
- net/devlink/netlink_gen.c                | 11 ++++++++++-
- net/devlink/netlink_gen.h                |  3 ++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 5a01304ef9715..7a7b6208c78ff 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -992,6 +992,14 @@ attribute-sets:
-         type: bitfield32
-         enum: port-fn-attr-cap
-         enum-as-flags: true
-+      -
-+        name: devlink
-+        type: nest
-+        nested-attributes: dl-nested-devlink
-+        doc: Handle of the peer devlink instance instantiated for this function.
-+      -
-+        name: max-io-eqs
-+        type: u32
- 
-   -
-     name: dl-dpipe-tables
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 30f01901b5877..17d1edcdb935e 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 56464b6dc283f..41620facab31d 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+  * @tasklet: Cleanup work after irq
+- * @idle : Channel status;
++ * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+  * @bus_width: Bus width
+@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
  }
  
- /* Common nested types */
-+const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
-+	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
-+	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
-+};
-+
- const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- };
+ /**
+- * zynqmp_dma_free_descriptor - Issue pending transactions
++ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
+  * @chan: ZynqMP DMA channel pointer
+  * @sdesc: Transaction descriptor pointer
+  */
+@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
+ 	zynqmp_dma_start(chan);
+ }
  
--const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
-+const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
- 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
- 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
-+	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
-+	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
- };
+-
+ /**
+  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
+  * @chan: ZynqMP DMA channel
+@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
+  * @zdev: Driver specific device structure
+  * @pdev: Pointer to the platform_device structure
+  *
+- * Return: '0' on success and failure value on error
++ * Return: 0 on success and negative error code on failure
+  */
+ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 			   struct platform_device *pdev)
+@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
+ }
  
- const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
-diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
-index a70e0e4769aa5..75572a9a23f6f 100644
---- a/net/devlink/netlink_gen.h
-+++ b/net/devlink/netlink_gen.h
-@@ -13,8 +13,9 @@
- #include <uapi/linux/devlink.h>
- 
- /* Common nested types */
-+extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
- extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
--extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
-+extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
- extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
- extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
- 
+ /**
+- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
++ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
+  * @dev:	Address of the device structure
+  *
+- * Put the driver into low power mode.
+- * Return: 0 always
++ * Enable device clocks.
++ * Return: 0 on success and failure value on error
+  */
+ static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
+ {
 -- 
 2.53.0
 
