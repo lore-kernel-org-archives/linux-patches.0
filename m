@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873256;
-	b=mGXIX5PzcjPc69LLolsShAcXi5riWVaf5DlohRBKzoBgx1TnCul+uYbda4j7ETl8FlNW
-	 Tj40eAFFeUhQ+uyVDp5GOxpdkQGD6AnBmdw4GO53naYP0VYMwyOpSYSNTLcUjT8aO4cDC
-	 BjID7lTdkIYzmduLyk6ejKtJ/C8bFP3DyiJcysSQslrGPTfknQnpJCoduY912w76RQQKq
-	 gbwGOyzX9wuxg1m5kM3BoJpj951CVMVXAPmwhC7y5Pxn5c6+1ZcSILK3etn80fK2GZZ6L
-	 6IbenRmA9qiLwAzl/HiS6UM359QszRKZU6pSI1Utib2+4P/IQmVckqr8wS1O3DRF9bQ==
+	t=1797873259;
+	b=yrvBnh5krDqtZR7l1KB17Zz0htLVtwjw/qc0E0q7EmYgJF4C0S7vFDyl5amKzthZ/4VN
+	 DEXqUPbcKL8zYlAafLiqa5G4x9Gqu1ZUksLy+vFmOjHvYxvwH2swFspyFxPTuGhqOqmiY
+	 kF0M9HQhVneL40CUwMSDVX0/4PToyMGzOWKY/9Tb1qzNAkGat82TtSPFuBn+hA8UXwq3X
+	 5tvxmrJ6ACQZJRwAAIwC0y2ySgrqmUIURGAblcgRFGHJQ7L0Jmj9Muskr8SCq7XiknPvw
+	 XKR1bPfWWH0Eydb3cX0+jdXWkb14Zfq5fGe2WNceytZEWikAl0Rg8X6YfyEYhP402JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=Z52cyRito3jBBF0f6ykYH/w8oU4HNcRGqkSGToPLSUU=;
-	b=mG8xKYPERhT1+gmUV86EufSYBuPe/XNYQUJ3WnsT7XTTBWRbxfTgOTGmgtJsdxsF25fk
-	 7N16JoGbAIvhcHJku04ncg8V38GfwsQONXw8TUw7ej4T9jqo+h4AJ2dCnpB0n+fN4QGl2
-	 AJUZc/5n7lHyUeFW4HXts7rBDywpSVppTGd/k+ZKvcyeZiHK83Q6wDkZxfhUqTb4a/SiI
-	 2SUsrRhIO0k/HqMPHM0YmtaYocRf/7H/Zyced/Svo1PPBPjfvdk0S0opV0XXdiJfiVQyf
-	 tloEA7yJHo42fDXYSil2aQLBesZDh+NblDLlunBwnx8W78T1o5LNSe7UQiTMFKeAVbg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
+	b=WE7CHqE1KeyGDY09jv9wUa5U8Vrj1zWS1u5hqsxDbCZHqccGpg4gDpe8oj7WcIt7nmXI
+	 CtnzScBmUZJFStdxLhMHQp91RyHxJoItMX1eqIZZ0v4BtQ1NFOyc1YOPpnAx4iV3xMFUZ
+	 srMO7gSpqpvysbWSZNc6YIOJam3WHVxEhDc4nZQC28nMLgrFznJqvweN+FxGjN+RjuooF
+	 NysGJ5patqtUPnN7zfIoTlU2a69VONHs2H7oGQjeGrn6/D2/mE8BwbZ9wrlPPKkiqXeMq
+	 RYPxsiFRqT+1Uv/12SZ+VtiEkMxlOo0ISEdn9p8/2oCUDZgN15sJjOqwAm+l8uwtv+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Kek3I/R8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AC7606A698;
-	Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB0860A261A;
+	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kek3I/R8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8365E1F00AE7;
-	Mon, 21 Dec 2026 17:14:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162B71F000D9;
+	Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873256;
-	bh=Z52cyRito3jBBF0f6ykYH/w8oU4HNcRGqkSGToPLSUU=;
+	s=k20260515; t=1797873259;
+	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kek3I/R8b1GbGGyoospsB5nYoQhfg7bJewCyW7dk+ilc0OMjE35qZc4Z9cqwSQQ4x
-	 9TOgFQDrFIEqW+iLgwNq8NfwarNyq7uZENhw/aBbqztESR81KQGhEuTR+xrhqcOOVd
-	 othaHuWpvZ3CXnsqUlpCnFFI1Y9ZNsZpRVZiRj6EA7SlvyJq+nM4Gwvgu36TPl/VEX
-	 7UknHrFGAFMcXmZRypXbzgUoKpNEWXiadxQBJ9pdbwRvt1NIlv4FsBhZB4x4IpUwWI
-	 V9PxX/VSMveqbLFKgDYojff9GFvaQfSsc+Wk+Y86azKkc84gKdQQ39mNQwTu7cqsaH
-	 x3ZzULeruoPSg==
+	b=dwkJouE9GZG0nKaiSTD0C4+AyLKqWn3eAybc0ibE88PrrrqVED8IOFiz0QU4tpJ0a
+	 6vUW0xLznZVewRjL+t9W/vFB5guz7nD8bQNjefEtz36CTXAFksFBBYkZXlyAvfI41V
+	 +FXBWl66rxqoyOIA6zy5DSdcXVFjRgIzcwfxsVxQxQbXWqrwllvWZddN0bXYyru4nA
+	 3b4qtiycg00y4t1ydaTLcjd/JtfVV51J8VXl4W3/Q6EwKIfwbR50TSFymIt0ihcksB
+	 qxvrlAD4I2K4TTmY2B06pIeOMKjaGCrobC0ZveImUtMX9A4RDwJ8cVVtQ71G1GSvxe
+	 Jp7iiZrJmcWWw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdgpu/sdma: Fix executing duplicate commands after recovery on SDMA v4.4.2
-Date: Mon, 21 Dec 2026 11:49:07 -0500
-Message-ID: <20261221171316.1184659-32-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] psp: notify about a disassociation once it has happened
+Date: Mon, 21 Dec 2026 11:49:08 -0500
+Message-ID: <20261221171316.1184659-33-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,504 +66,457 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Timur Kristóf <timur.kristof@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 0518c66cf841f5f701143ffa72840ad367838490 ]
+[ Upstream commit fb3ddbe2b5774f97a428bfb26711d68b966fcd0a ]
 
-SDMA v4.4.2 had a custom recovery implementation that
-tried to keep ring contents and restore the rptr after
-an SDMA soft reset. Later it was changed to use the
-more common amdgpu_sdma_reset_engine() implementation.
+The dev-change-ntf generated by dev-disassoc was built before the
+association was unlinked, so the assoc-list it carried still contained
+the device which was going away, and nothing corrected it afterwards.
+We don't really expect associations to change during a lifetime of
+a netns but this is still wrong. Netlink listeners need to be able
+to tell the current "state of the world" based on notifications.
 
-Currently, SDMA v4.4.2 may execute some commands twice
-after a recovery:
+The notification had to be sent early because psp_nl_multicast_per_ns()
+derives the set of namespaces to notify from the association list, so
+a namespace losing its last associated device becomes unreachable once
+the entry is gone. In that case - get the netns from the netdev itself,
+and send that namespace a dev-del-ntf. If the netns had multiple
+associated netdevs and only one disassoc'd we'll still send a change
+notification, just with a correct list.
 
-1. From the old ring buffer contents at the restored rptr
-2. From the contents restored by amdgpu_sdma_reset_engine()
-   that calls the ring reset helper functions.
-
-Fix that by removing the code that restores rptr.
-This is not needed anymore because amdgpu_sdma_reset_engine()
-already saves and restores the contents of both the SDMA gfx
-and paging rings, so there is no need to do anything extra.
-
-Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
+Link: https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0518c66cf841` to the checked-out Linux v7.3.6 tree.** Its
-SDMA v4.4.2 recovery path can restart a ring at its saved read pointer,
-exposing old commands to hardware, while the common reset code
-independently saves and re-emits pending work. The patch removes the
-hardware replay path. It applies cleanly, both affected C files compile,
-and a mocked-register test confirms that both rings restart empty.
-Recovery on affected hardware remains unverified.
-
-## Verification
+**Backport `fb3ddbe2b577` to the checked-out Linux v7.3.6 tree.** Both
+disassociation paths in this tree tell Netlink listeners that a removed
+device is still associated. A listener that receives the event cannot
+reconstruct the new state from it. The patch corrects both paths,
+applies without source changes, and passed a focused before-and-after
+test. The impact is confined to PSP management notifications.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | **Subsystem** `drm/amdgpu/sdma`. **Verb** `Fix`. The
-stated intent is to prevent duplicate command execution after SDMA
-v4.4.2 recovery. A path-limited subject search identified upstream
-commit `0518c66cf841f5f701143ffa72840ad367838490`. |
-| 1.2 Tags | `git show` found exactly two trailers. `Signed-off-by:
-Timur Kristóf <timur.kristof@gmail.com>` and `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. There is no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
-| 1.3 Body | The author identifies two sources for the same work:
-commands exposed by restoring the old read pointer and commands restored
-by `amdgpu_sdma_reset_engine()`. The reported symptom is duplicate
-execution. The message identifies the SDMA IP version and gives no
-kernel release, crash trace, user report, or reproduction procedure. |
-| 1.4 Hidden fix | This is an explicit correctness fix. Removing
-`cached_rptr` matters because that field controls where hardware resumes
-consuming commands. |
+| 1.1 | `psp` is the subsystem and `notify` is the action. The stated
+intent is to publish the result of disassociation after it happens. |
+| 1.2 | The complete trailers are `Reviewed-by: Daniel Zahka
+<daniel.zahka@gmail.com>`, `Link:
+https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org`, and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There is no reporter,
+tester, acknowledgement, `Fixes`, or stable trailer. [Original submissio
+n](https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
+| 1.3 | The author explains that the association list serves two
+purposes. It determines the notification payload and which namespaces
+receive it. Sending before removal preserves the recipient but describes
+the old state. Simply moving the send later would omit the namespace
+losing its last association. The message names no affected version or
+crash. |
+| 1.4 | This is an explicit correctness fix despite the neutral subject.
+The observable defect is a successfully delivered management event
+containing the wrong association list. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `git show --numstat` gave `amdgpu_ring.c` **+0/−2**,
-`amdgpu_ring.h` **+0/−2**, and `sdma_v4_4_2.c` **+14/−62**. Total
-**+14/−66**. The patch changes five functions and removes one private
-structure member. |
-| 2.2 Hunk behavior | `amdgpu_ring_init()` drops the cache initializer,
-and `struct amdgpu_ring` drops the field. `sdma_v4_4_2_stop_queue()`
-stops sampling the read pointers. Both `gfx_resume()` and
-`page_resume()` lose the `restore` argument and set software WPTR and
-both halves of hardware RPTR/WPTR to zero. `inst_start()` calls the
-revised functions and retains its own `restore` flag for firmware
-handling. Normal initialization already used zero pointers. |
-| 2.3 Mechanism | On the old non-guilty path, resume programs the cached
-RPTR and then publishes the retained software WPTR. If those positions
-enclose pending packets, hardware can consume the old interval. Starting
-with equal zero pointers removes that interval before the common helper
-publishes recovery work. [GFX resume](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:713) · [Paging
-resume](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:805) |
-| 2.4 Quality | The patch removes one recovery mechanism without adding
-allocation, locking, or a userspace interface. One minor defect is
-verifiable: `kernel-doc` reports the obsolete `@restore` parameter
-description on `sdma_v4_4_2_page_resume()`. Removing that comment line
-would resolve the warning. |
+| 2.1 | `net/psp/psp.h` changes by +1/−0, `psp_main.c` by +11/−5, and
+`psp_nl.c` by +37/−7. Total **+49/−12**, within one subsystem. The
+header declares one private helper. |
+| 2.2 | `psp_dev_disassoc_one()` now returns whether it removed an
+entry. `psp_netdev_event()` removes the entry first and reports a change
+only after a real removal from a registered PSP device. The new
+`psp_nl_notify_disassoc()` sends updated change events to namespaces
+retaining visibility and a delete event to a live namespace losing
+visibility. `psp_nl_dev_disassoc_doit()` keeps its namespace reference
+through removal and notification, then releases it before replying. |
+| 2.3 | The defect is notification ordering and recipient selection on
+normal control paths. The kernel removes the association correctly. The
+old event misrepresents that change to userspace. |
+| 2.4 | Both callers hold `psd->lock`. The helper uses the existing
+visibility check, so removing the last associated netdevice **in the
+main namespace** still produces a change there. The extra delete goes
+only to a namespace that lost visibility and for which `maybe_get_net()`
+succeeds. Its reference is balanced even if message construction fails.
+|
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | Targeted `git blame` attributed the field
-and initializer to `4d3c4f4f7f22`, and the cached-pointer recovery to
-`fdbfaaaae06b`, first released in v6.15. The commit that created the
-overlap was **`59c66cc3605c`**, which added common backup and re-
-emission around the existing backend reset. `git show` confirmed the
-change. `git merge-base --is-ancestor` placed it in v7.3-rc1 and HEAD,
-after v7.2. |
-| 3.2 Fixes target | No `Fixes:` target was supplied. The attribution
-above comes from the affected lines and the introducing diff. |
-| 3.3 File history | The last 20 changes to the touched files included
-queue-reset, fence, RAS, and initialization work. The candidate follows
-`088c6a324d9f` and `5992cc68111b`, which remove unused SDMA callbacks.
-Neither supplies a function or field required by this fix. |
-| 3.4 Author | Path-limited author history shows Timur Kristóf
-contributed other AMDGPU recovery changes, including `5e996008db321` and
-`752480ad62964`. The local `MAINTAINERS` lists Alex Deucher and
-Christian König for AMDGPU. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:22684) |
-| 3.5 Prerequisites | `0c3c2e334c4f` supplies the caller-handling
-argument, and the v4.4.2 callback passes `false`, enabling common
-kernel-ring handling. Both that commit and `59c66cc3605c` are ancestors
-of HEAD. The candidate builds independently of the surrounding series. |
+| 3.1 | Line blame identifies two introductions by Wei Wang.
+`06c2dce2d0f69` added notify-before-unlink to the explicit command.
+`0ddb69e2406eb` added it to unregister. Both first appear in the v7.2
+release cycle and are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes` target to follow. Inspection of the two
+blame-identified commits independently confirms the origins of both
+paths. |
+| 3.3 | Local history includes `fc9c7ca5fcbf7`, which protects
+notification handling during namespace teardown, and `97a1e65df7eef`,
+which changes the pointer handling in association setup. Both early
+sends remain in v7.3.6. The candidate was posted as patch 4 of 6. |
+| 3.4 | `MAINTAINERS` lists both author Jakub Kicinski and reviewer
+Daniel Zahka as PSP maintainers. Kicinski’s local PSP history includes
+device-unregister checks, receive-header validation, and notification
+work. [PSP maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21932) |
+| 3.5 | The production fix stands alone. Earlier series commit
+`cf3302111b1a5` changes which namespaces receive the main device’s
+`ifindex`. It matters to one companion-test assertion, but neither event
+ordering nor the visibility decision depends on it. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing list and testing
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig -c 0518c66cf841` matched patch
-3/9 by patch ID. `b4 dig -a` found September 1, 4, and 8 postings. The
-cover letters identify them as v2, v3, and v4. This fix entered in v2.
-The v3 correction concerned another patch’s paging scheduler, and v4
-added a ring-clearing helper. The matching submission is v4, the latest
-revision found. [Matched submission](https://lore.kernel.org/amd-
-gfx/20260908181052.381126-4-timur.kristof@gmail.com/) · [Revision
-history](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150975.html) |
-| 4.2 Review | `b4 dig -w` confirmed delivery to `amd-gfx`, both listed
-maintainers, and other AMDGPU developers. Deucher gave the v2 series his
-review subject to correcting patch 7 and later confirmed upstream
-acceptance of v4. I found no objection specific to patch 3. [Maintainer
-review](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150664.html) · [Final series
-reply](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg151212.html) |
-| 4.3 Bug report | The submission describes the defect directly. I found
-no separate reporter, hardware test result, incident count, or confirmed
-crash attributable to this patch. [Patch thread](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20260908181052.381126-4-timur.kristof@gmail.com/T/) |
-| 4.4 Related patches | Patch 4 removes the remaining guilty-queue
-tracking. Patches 5–6 add a helper and clear stale ring contents more
-broadly. Those are related follow-ups. Patch 3 independently prevents
-this backend from publishing the saved interval. [Series
-contents](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150975.html) · [Ring-clearing follow-
-up](https://www.mail-archive.com/amd-
-gfx@lists.freedesktop.org/msg150977.html) |
-| 4.5 Stable discussion and access limits | Direct lore requests
-returned HTTP 403, and `b4 dig -m` failed with HTTP 503. I read the
-discussion through archive mirrors. Both a stable-list mirror and the
-Mail Archive returned no match for the exact subject phrase. A separate
-stable nomination or objection remains unverified. |
+| 4.1 | `b4 dig` matched the exact patch ID. It found one revision, v1.
+Zahka reviewed patch 4. An automated reviewer asked about sending an add
+event on first association and suggested origin tags. Kicinski explained
+the existing Netlink convention for new/change events. I found no NAK or
+explicit stable nomination in the thread. [Review](https://lore.kernel.o
+rg/netdev/DLF1QA7MC6T9.3ETM9IGKE51JA@gmail.com/) · [Author’s reply](http
+s://lore.kernel.org/netdev/20260915091811.4a0a15a6@kernel.org/) |
+| 4.2 | The original recipients included PSP maintainers Zahka and
+Willem de Bruijn, networking maintainers, `netdev`, and `linux-
+kselftest`. Zahka supplied the recorded review. [Submission](https://pat
+ch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
+| 4.3 | The cover letter attributes discovery to a review of the YAML
+specification and calls the issues minor. The linked discussion and
+targeted archive search yielded no independent field report or affected-
+user count. [Cover letter](https://lore.kernel.org/netdev/20260912200426
+.121025-1-kuba@kernel.org/) |
+| 4.4 | Patches 1 and 5 are test maintenance. Patches 2 and 3 address
+`ifindex`. Patch 6, `4d3c1d963c6fd`, checks explicit disassociation,
+automatic removal, and removal of one of two associations. Its guest-
+delete assertion also expects patch 2’s `ifindex` behavior. The
+available upstream TAP logs passed 28 PSP cases but did not list the new
+cross-namespace cases. [Companion selftest](https://patch.msgid.link/202
+60912200426.121025-7-kuba@kernel.org) · [CI test output](https://netdev-
+ctrl.bots.linux.dev/logs/vmksft/net-drv/results/820782/8-psp-py/stdout)
+|
+| 4.5 | Targeted stable-list searches for the subject and for `dev-
+disassoc` with `dev-del-ntf` returned no matches. I found no stable-
+specific objection. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | Semcode was unavailable. Diff headers and source
-inspection identified `amdgpu_ring_init()`, `sdma_v4_4_2_gfx_resume()`,
-`sdma_v4_4_2_page_resume()`, `sdma_v4_4_2_inst_start()`, and
-`sdma_v4_4_2_stop_queue()`. |
-| 5.2 Callers | The common ring initializer has 76 call sites in 66
-AMDGPU functions. The two relevant calls are in `sdma_v4_4_2_sw_init()`.
-`inst_start()` calls both resume helpers and is called by hardware
-initialization, XCP resume, and queue recovery. The common engine reset
-calls `stop_queue()` through `stop_kernel_queue`. [Ring
-initialization](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1496) · [Callback
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1342) |
-| 5.3 Callees | The resume helpers program pointer registers and publish
-WPTR through their ring-specific setters. The common reset calls
-`amdgpu_ring_reset_helper_begin()` before stopping the queues and
-`amdgpu_ring_reset_helper_end()` after restarting them. The latter tests
-the ring and selectively re-emits backed-up packets according to fence
-state. With a page queue, the common code calls the start callback for
-each ring, and each callback restarts the same SDMA instance. [Engine
-reset](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c:568) · [Reset
-helpers](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c:915) · [Fence
-replay](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_fence.c:715) |
-| 5.4 Reachability | `AMDGPU_CS` permits render-node submissions. A
-scheduled SDMA job that times out can reach `amdgpu_job_timedout()` →
-`amdgpu_ring_reset()` → `sdma_v4_4_2_reset_queue()` →
-`amdgpu_sdma_reset_engine(..., false)`. This path checks recovery
-enablement and per-queue reset support. KFD hung-queue recovery also
-calls the engine helper with `false`. [IOCTL
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:3089) · [Timeout
-path](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c:133)
-· [KFD caller](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c:2620) |
-| 5.5 Similar patterns | A DRM-wide `git grep` found `cached_rptr` only
-in its declaration, initializer, and this SDMA backend. Other engines
-also use the common reset helpers. The field removal therefore has a
-narrow behavioral scope despite its location in a shared header. |
+| 5.1 | Four functions carry the change: `psp_dev_disassoc_one()`,
+`psp_netdev_event()`, `psp_nl_notify_disassoc()`, and
+`psp_nl_dev_disassoc_doit()`. |
+| 5.2 | The Generic Netlink operations table calls
+`psp_nl_dev_disassoc_doit()`. The registered netdevice notifier calls
+`psp_netdev_event()`, which calls `psp_dev_disassoc_one()`. The two
+removal paths are the new helper’s callers. [Netlink
+dispatch](/home/sasha/linux-cve/net/psp/psp-nl-gen.c:146) · [Notifier
+registration](/home/sasha/linux-cve/net/psp/psp_main.c:450) |
+| 5.3 | `psp_nl_multicast_per_ns()` enumerates the main and associated
+namespaces. `psp_nl_dev_fill()` serializes the association list for each
+recipient. `psp_dev_check_access(psd, net, false)` tests whether the
+recipient is the main namespace or still has an association. This is why
+the post-removal list gives the correct payload and identifies when a
+separate delete is needed. [Multicast](/home/sasha/linux-
+cve/net/psp/psp_nl.c:54) · [Payload](/home/sasha/linux-
+cve/net/psp/psp_nl.c:285) · [Visibility](/home/sasha/linux-
+cve/net/psp/psp_main.c:38) |
+| 5.4 | Userspace can reach the defect through `PSP_CMD_DEV_DISASSOC`.
+Its `GENL_ADMIN_PERM` flag requires `CAP_NET_ADMIN` in the initial user
+namespace. Netdevice removal independently reaches it through
+`NETDEV_UNREGISTER`. A subscriber observes the result through the PSP
+`mgmt` group. [Capability check](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1182) · [Unregister
+dispatch](/home/sasha/linux-cve/net/core/dev.c:12605) |
+| 5.5 | The sibling association path already inserts the entry before
+sending its change event. Whole-PSP-device unregister sends a delete
+while its recipients are still enumerable. The candidate corrects the
+distinct case where one association disappears. |
 
-### Phase 6 — Checked-out tree
+### Phase 6 — Applicability to this checkout
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned **`v7.3.6`**, commit
-`1a0388846138`. The Makefile confirms `7.3.6`. Both the cached-pointer
-resume code and the common gfx/paging replay calls are present. [Backend
-reset](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:1680) · [Common
-reset](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c:553) |
-| 6.2 Applicability and tests | `git apply --check --verbose` accepted
-every hunk with line offsets only. In a temporary source tree, I applied
-the candidate and built `amdgpu_ring.o` and `sdma_v4_4_2.o` with
-`CONFIG_DRM_AMDGPU=m`. A separate test executed the patched gfx and page
-resume functions and their WPTR setters with mocked registers. All four
-ring/register-or-doorbell combinations passed from nonzero initial
-pointer state. The checkout’s tracked driver files stayed unmodified. |
-| 6.3 Related local fixes | `56b2b97e7893` prevents generic replay of an
-empty fence interval. `6b6c4fab8815` preserves pending work when a ring
-has no guilty fence. Inspection of both changes confirms that neither
-removes the backend’s cached-RPTR writes. They address different parts
-of recovery. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+old sends are present immediately before removal. [Explicit
+command](/home/sasha/linux-cve/net/psp/psp_nl.c:625) · [Unregister
+path](/home/sasha/linux-cve/net/psp/psp_main.c:439) |
+| 6.2 | `git apply --check --verbose` passed for all three files using
+the supplied 20-line context. The C hunks had only three-line offsets.
+Both patched C files compiled to objects against the checkout’s
+generated headers with PSP and its required options enabled for the
+isolated compile. |
+| 6.3 | The local source and path-limited history show no equivalent
+fix. Local `psp_nl_dev_fill()` still emits the main `ifindex` to guests.
+Consequently, the full upstream selftest’s `ifindex` assertion would
+require the separate patch even though the notification fix itself
+applies cleanly. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT, driver-specific.** The backend controls
-DMA command execution. Hardware discovery selects it for SDMA IP 4.4.2,
-4.4.4, and 4.4.5. This is a shared backend within AMDGPU. [IP
-selection](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:2836) |
-| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
-command submission, fences, memory management, and hardware recovery.
-Blame and release ancestry date this particular interaction more
-precisely than subsystem activity alone. |
+| 7.1 | **IMPORTANT**, scoped to the PSP networking control plane. The
+affected interface is the Generic Netlink management group for
+`CONFIG_INET_PSP`. [Kconfig](/home/sasha/linux-cve/net/psp/Kconfig:5) ·
+[Notification specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/psp.yaml:220) |
+| 7.2 | The latest 20 local `net/psp` history entries show active
+maintenance, including namespace lifetime, device association, and
+socket handling. The two faulty call sites remain traceable to the
+original association support. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of the affected AMDGPU backend on hardware
-supporting the relevant recovery path. The paging path additionally
-requires `has_page_queue`. The common engine helper rejects SR-IOV VFs.
-[Reset capability checks](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c:2344) |
-| 8.2 Trigger | Recovery must restart an engine with pending commands in
-an old ring interval. Ordinary submissions can supply the work. Incident
-frequency and an unprivileged user’s ability to force this condition
-were not established. |
-| 8.3 Severity | **HIGH for command-execution correctness.** The failure
-is that a DMA command can run twice during recovery. Confirmed data
-corruption, a kernel crash, and a security impact remain unverified. |
-| 8.4 Trade-off | **High benefit on affected recoveries, low
-implementation risk.** The patch eliminates a specific path to stale
-work while preserving fence-aware replay. The main residual uncertainty
-is physical reset behavior. The available device reports SDMA 6.1.0, so
-the local tests cover pointer programming, not an affected GPU reset. |
+| 8.1 | Affected users are PSP management listeners tracking devices
+with associated netdevices. A listener in the main namespace can retain
+a stale list entry. A guest losing its last association can retain a PSP
+device that is no longer visible to a fresh query. |
+| 8.2 | The trigger is successful explicit disassociation or unregister
+of an associated netdevice. The wrong payload follows from execution
+order and requires no timing race. The explicit request is privileged.
+Deployment frequency is unverified. |
+| 8.3 | **MEDIUM.** The event stream gives userspace incorrect device
+state, and neither removal path sends a subsequent correction for that
+operation. The evidence establishes a management-interface defect. It
+provides no basis for claiming a crash, security failure, or packet
+corruption. |
+| 8.4 | **Moderate benefit, low regression risk.** An event-driven
+listener can now discard exactly the association or device it lost. The
+implementation uses existing commands, the existing visibility rule, and
+the existing mutex. The principal compatibility consideration is that
+the last guest removal now delivers the documented delete event. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The strongest evidence for backporting is the
-coexistence of both mechanisms in v7.3.6, their verified ordering, and
-the clean standalone application and build. The qualifications are the
-absence of an affected-hardware test, a kernel-doc warning, and the
-default diff length. Frequency and downstream damage remain unknown.
+**9.1 Record:** The evidence for backporting is the deterministic
+failure in both local paths, the documented delete semantics, maintainer
+review, clean application, successful object builds, and focused
+behavioral checks. The limiting factors are the narrow user population,
+unknown field frequency, and lack of an end-to-end run of the patched
+v7.3.6 kernel. The separate `ifindex` issue affects how the upstream
+test can be reused here.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** for the pointer change | Both
-modified objects compile. The mocked-register test verifies the empty-
-ring starting state on both queues. |
-| Fixes a real bug | **PASS** | The backend exposes old pending packets
-while common recovery owns command replay. |
-| Important issue | **PASS** | Duplicate DMA command execution is a
-functional recovery error. |
-| Small and contained | **FAIL** on the literal documented size limit |
-The change is functionally contained and totals 80 added/deleted lines.
-The default unified diff has 163 lines including context, above the
-documented 100. [Local stable rules](/home/sasha/linux-
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** Source tracing and five
+before-and-after cases verified the changed decisions. The local
+behavioral test used simulated Netlink transport and kernel primitives.
+|
+| Fixes a real user-visible bug | **PASS.** The delivered list includes
+an association that the successful operation removes. |
+| Important issue | **PASS.** A consumer relying on management
+notifications cannot determine that the association or its last visible
+PSP device disappeared. Severity is medium. |
+| Small and contained | **PASS** on technical scope. There are 61
+added/deleted lines in three PSP-private files. The local rules specify
+100 lines with context. The standard three-line-context rendering has
+105 hunk lines. The identical change with two lines of context has 91
+and also applies cleanly. [Local stable rules](/home/sasha/linux-
 cve/Documentation/process/stable-kernel-rules.rst:9) |
-| No new feature or public API | **PASS** | Removes private state and
-arguments from static driver functions. |
-| Applies to this tree | **PASS** | Clean apply, successful object
-builds, and no missing replay prerequisite. |
+| No new feature or public API | **PASS.** Both notification commands
+and the multicast group already exist in this checkout. |
+| Applies to the local tree | **PASS.** Clean dry run and successful
+isolated compilation of both changed translation units. |
 
-**9.3 Record:** No device-ID, quirk, device-tree, build, or
-documentation exception applies. This qualifies on the technical merit
-of the recovery fix.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
 
-**9.4 Record:** The size excess is primarily diff context and removal of
-obsolete code. The verified recovery defect and narrow behavioral change
-justify backporting the candidate to v7.3.6.
+**9.4 Record:** The ordinary bug-fix criteria support backporting this
+commit on its own. The deciding fact is that even a listener receiving
+every event gets the wrong answer after a successful removal.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject in path-limited upstream history,
+read the commit body and all trailers, and confirmed `fb3ddbe2b577` is
+an ancestor of `origin/master`. |
+| 2 | Used `git show --numstat` and the full diff. Read both local
+removal paths, the message builder, namespace selection, access checks,
+and reference handling. |
+| 3 | Blamed all three changed regions, inspected the introducing
+commits, checked ancestry against release tags and `HEAD`, and searched
+file, author, and function history. Both introductions are absent from
+v7.1 and present in v7.2-rc1 and `HEAD`. Checked author and reviewer
+roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+the cover, review, author responses, and companion test. Direct web
+requests failed and one `lei` search timed out. The public-inbox mbox
+endpoint subsequently returned the original discussion and explicit “No
+results found” responses for both stable queries. Checked Patchwork
+build results and upstream TAP output. One listed CI log returned HTTP
+404. [Patchwork
+checks](https://patchwork.kernel.org/api/1.2/patches/14810854/checks/) |
+| 5 | Used `git grep`, `rg`, and source reads for callers, callees,
+Generic Netlink and rtnetlink privileges, notifier dispatch, namespace
+references, and sibling operations. No semcode tool was available. |
+| 6 | Verified the tree by tag, SHA, and Makefile. Compared `HEAD` with
+the candidate parent, checked the `ifindex` and teardown commits, dry-
+ran the patch, and compiled temporary patched copies of `psp_main.c` and
+`psp_nl.c`. The initial sandbox and temporary-file attempts hit an
+exhausted `/tmp` inode pool. Retrying with project-local temporary space
+succeeded. |
+| 7 | Read PSP Kconfig, the Netlink YAML specification, the maintainer
+entry, and 20 path-limited subsystem history entries. |
+| 8 | Ran five cases against the original and patched function bodies:
+last guest association, one of two guest associations, unregister of the
+last guest device, an association in the main namespace, and unregister
+with no matching list entry. All five reproduced the expected baseline
+behavior and all five passed the patched expectations. Netlink
+transport, locking, and references were simulated. **Unverified:** end-
+to-end execution on patched v7.3.6 and production incidence. The running
+host kernel has PSP disabled. |
+| 9 | Checked the local stable rules, counted the patch with two and
+three context lines, and verified both renderings apply. The tests used
+temporary copies. The checkout’s PSP source files remained unchanged. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c |  2 -
- drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h |  2 -
- drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c | 76 +++++-------------------
- 3 files changed, 14 insertions(+), 66 deletions(-)
+ net/psp/psp.h      |  1 +
+ net/psp/psp_main.c | 16 +++++++++++-----
+ net/psp/psp_nl.c   | 44 +++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 49 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-index 05220a690b168..d2d360786ddfa 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
-@@ -355,8 +355,6 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
- 	ring->buf_mask = (ring->ring_size / 4) - 1;
- 	ring->ptr_mask = ring->funcs->support_64bit_ptrs ?
- 		0xffffffffffffffff : ring->buf_mask;
--	/*  Initialize cached_rptr to 0 */
--	ring->cached_rptr = 0;
+diff --git a/net/psp/psp.h b/net/psp/psp.h
+index 86eeba823ced1..bc98da6504f8d 100644
+--- a/net/psp/psp.h
++++ b/net/psp/psp.h
+@@ -19,6 +19,7 @@ bool psp_has_assoc_dev_in_ns(struct psp_dev *psd, struct net *net);
+ int psp_attach_netdev_notifier(void);
  
- 	if (!ring->ring_backup) {
- 		ring->ring_backup = kvzalloc(ring->ring_size, GFP_KERNEL);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-index 8dd016736e92f..bc9fd0f354509 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.h
-@@ -423,8 +423,6 @@ struct amdgpu_ring {
+ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd);
++void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net);
  
- 	bool            is_sw_ring;
- 	unsigned int    entry_index;
--	/* store the cached rptr to restore after reset */
--	uint64_t cached_rptr;
- };
+ struct psp_assoc *psp_assoc_create(struct psp_dev *psd);
+ struct psp_dev *psp_dev_get_for_sock(struct sock *sk);
+diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+index 419ad20c2c00b..3b425452ab296 100644
+--- a/net/psp/psp_main.c
++++ b/net/psp/psp_main.c
+@@ -422,7 +422,7 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv)
+ }
+ EXPORT_SYMBOL(psp_dev_rcv);
  
- #define amdgpu_ring_parse_cs(r, p, job, ib) ((r)->funcs->parse_cs((p), (job), (ib)))
-diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c b/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
-index 6fe3d3d56c406..4ad4753db0eb2 100644
---- a/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
-+++ b/drivers/gpu/drm/amd/amdgpu/sdma_v4_4_2.c
-@@ -675,12 +675,11 @@ static uint32_t sdma_v4_4_2_rb_cntl(struct amdgpu_ring *ring, uint32_t rb_cntl)
-  *
-  * @adev: amdgpu_device pointer
-  * @i: instance to resume
-- * @restore: used to restore wptr when restart
-  *
-  * Set up the gfx DMA ring buffers and enable them.
-  * Returns 0 for success, error for failure.
-  */
--static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, bool restore)
-+static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i)
+-static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
++static bool psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
  {
- 	struct amdgpu_ring *ring = &adev->sdma.instance[i].ring;
- 	u32 rb_cntl, ib_cntl, wptr_poll_cntl;
-@@ -688,7 +687,6 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
- 	u32 doorbell;
- 	u32 doorbell_offset;
- 	u64 wptr_gpu_addr;
--	u64 rwptr;
+ 	struct psp_assoc_dev *entry;
  
- 	wb_offset = (ring->rptr_offs * 4);
+@@ -433,9 +433,11 @@ static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
+ 			rcu_assign_pointer(entry->assoc_dev->psp_dev, NULL);
+ 			netdev_put(entry->assoc_dev, &entry->dev_tracker);
+ 			kfree(entry);
+-			return;
++			return true;
+ 		}
+ 	}
++
++	return false;
+ }
  
-@@ -708,32 +706,16 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
- 	WREG32_SDMA(i, regSDMA_GFX_RB_BASE, ring->gpu_addr >> 8);
- 	WREG32_SDMA(i, regSDMA_GFX_RB_BASE_HI, ring->gpu_addr >> 40);
+ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
+@@ -452,9 +454,13 @@ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
+ 	if (psd && psp_dev_tryget(psd)) {
+ 		rcu_read_unlock();
+ 		mutex_lock(&psd->lock);
+-		if (psp_dev_is_registered(psd))
+-			psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
+-		psp_dev_disassoc_one(psd, dev);
++		/* Nothing to report if the device was never on the list,
++		 * dev-assoc may have failed after publishing dev->psp_dev,
++		 * and this is also the main netdevice's path.
++		 */
++		if (psp_dev_disassoc_one(psd, dev) &&
++		    psp_dev_is_registered(psd))
++			psp_nl_notify_disassoc(psd, dev_net(dev));
+ 		mutex_unlock(&psd->lock);
+ 		psp_dev_put(psd);
+ 	} else {
+diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
+index f91665748dde0..98a8981365eda 100644
+--- a/net/psp/psp_nl.c
++++ b/net/psp/psp_nl.c
+@@ -353,6 +353,40 @@ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd)
+ 				psp_nl_build_dev_ntf, &cmd);
+ }
  
--	if (!restore)
--		ring->wptr = 0;
-+	ring->wptr = 0;
- 
- 	/* before programing wptr to a less value, need set minor_ptr_update first */
- 	WREG32_SDMA(i, regSDMA_GFX_MINOR_PTR_UPDATE, 1);
- 
--	/* For the guilty queue, set RPTR to the current wptr to skip bad commands,
--	 * It is not a guilty queue, restore cache_rptr and continue execution.
--	 */
--	if (adev->sdma.instance[i].gfx_guilty)
--		rwptr = ring->wptr;
--	else
--		rwptr = ring->cached_rptr;
--
- 	/* Initialize the ring buffer's read and write pointers */
--	if (restore) {
--		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, lower_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, upper_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, lower_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, upper_32_bits(rwptr << 2));
--	} else {
--		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, 0);
--		WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, 0);
--		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, 0);
--		WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, 0);
--	}
-+	WREG32_SDMA(i, regSDMA_GFX_RB_RPTR, 0);
-+	WREG32_SDMA(i, regSDMA_GFX_RB_RPTR_HI, 0);
-+	WREG32_SDMA(i, regSDMA_GFX_RB_WPTR, 0);
-+	WREG32_SDMA(i, regSDMA_GFX_RB_WPTR_HI, 0);
- 
- 	doorbell = RREG32_SDMA(i, regSDMA_GFX_DOORBELL);
- 	doorbell_offset = RREG32_SDMA(i, regSDMA_GFX_DOORBELL_OFFSET);
-@@ -786,7 +768,7 @@ static void sdma_v4_4_2_gfx_resume(struct amdgpu_device *adev, unsigned int i, b
-  * Set up the page DMA ring buffers and enable them.
-  * Returns 0 for success, error for failure.
-  */
--static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i, bool restore)
-+static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i)
++/**
++ * psp_nl_notify_disassoc() - notify about a device losing an association
++ * @psd: PSP device (must be locked)
++ * @net: netns of the netdevice which got disassociated
++ *
++ * Must be called once @psd no longer has the association, so that the
++ * notifications carry the state after the change.
++ */
++void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net)
++{
++	struct sk_buff *ntf;
++	bool still_visible;
++	u32 cmd;
++
++	lockdep_assert_held(&psd->lock);
++
++	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
++
++	/* psp_nl_notify_dev() reaches the main netdevice's netns and every
++	 * netns which still has an associated device. If @net is neither,
++	 * the device is gone from @net and we should send a delete ntf.
++	 */
++	still_visible = !psp_dev_check_access(psd, net, false);
++	if (still_visible || !maybe_get_net(net))
++		return;
++
++	cmd = PSP_CMD_DEV_DEL_NTF;
++	ntf = psp_nl_build_dev_ntf(psd, net, &cmd);
++	if (ntf)
++		genlmsg_multicast_netns(&psp_nl_family, net, ntf, 0,
++					PSP_NLGRP_MGMT, GFP_KERNEL);
++	put_net(net);
++}
++
+ int psp_nl_dev_get_doit(struct sk_buff *req, struct genl_info *info)
  {
- 	struct amdgpu_ring *ring = &adev->sdma.instance[i].page;
- 	u32 rb_cntl, ib_cntl, wptr_poll_cntl;
-@@ -794,7 +776,6 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
- 	u32 doorbell;
- 	u32 doorbell_offset;
- 	u64 wptr_gpu_addr;
--	u64 rwptr;
+ 	struct psp_dev *psd = info->user_ptr[0];
+@@ -617,13 +651,6 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
+ 		return -ENOMEM;
+ 	}
  
- 	wb_offset = (ring->rptr_offs * 4);
- 
-@@ -802,26 +783,11 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
- 	rb_cntl = sdma_v4_4_2_rb_cntl(ring, rb_cntl);
- 	WREG32_SDMA(i, regSDMA_PAGE_RB_CNTL, rb_cntl);
- 
--	/* For the guilty queue, set RPTR to the current wptr to skip bad commands,
--	 * It is not a guilty queue, restore cache_rptr and continue execution.
+-	put_net(net);
+-
+-	/* Notify before removal so listeners in the disassociated namespace
+-	 * still receive the notification.
 -	 */
--	if (adev->sdma.instance[i].page_guilty)
--		rwptr = ring->wptr;
--	else
--		rwptr = ring->cached_rptr;
+-	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
 -
- 	/* Initialize the ring buffer's read and write pointers */
--	if (restore) {
--		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, lower_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, upper_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, lower_32_bits(rwptr << 2));
--		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, upper_32_bits(rwptr << 2));
--	} else {
--		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, 0);
--		WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, 0);
--		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, 0);
--		WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, 0);
--	}
-+	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR, 0);
-+	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_HI, 0);
-+	WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR, 0);
-+	WREG32_SDMA(i, regSDMA_PAGE_RB_WPTR_HI, 0);
+ 	/* Remove from the association list */
+ 	list_del(&found->dev_list);
+ 	psd->assoc_dev_cnt--;
+@@ -631,6 +658,9 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
+ 	netdev_put(found->assoc_dev, &found->dev_tracker);
+ 	kfree(found);
  
- 	/* set the wb address whether it's enabled or not */
- 	WREG32_SDMA(i, regSDMA_PAGE_RB_RPTR_ADDR_HI,
-@@ -835,8 +801,7 @@ static void sdma_v4_4_2_page_resume(struct amdgpu_device *adev, unsigned int i,
- 	WREG32_SDMA(i, regSDMA_PAGE_RB_BASE, ring->gpu_addr >> 8);
- 	WREG32_SDMA(i, regSDMA_PAGE_RB_BASE_HI, ring->gpu_addr >> 40);
++	psp_nl_notify_disassoc(psd, net);
++	put_net(net);
++
+ 	return psp_nl_reply_send(rsp, info);
+ }
  
--	if (!restore)
--		ring->wptr = 0;
-+	ring->wptr = 0;
- 
- 	/* before programing wptr to a less value, need set minor_ptr_update first */
- 	WREG32_SDMA(i, regSDMA_PAGE_MINOR_PTR_UPDATE, 1);
-@@ -991,9 +956,9 @@ static int sdma_v4_4_2_inst_start(struct amdgpu_device *adev,
- 		uint32_t temp;
- 
- 		WREG32_SDMA(i, regSDMA_SEM_WAIT_FAIL_TIMER_CNTL, 0);
--		sdma_v4_4_2_gfx_resume(adev, i, restore);
-+		sdma_v4_4_2_gfx_resume(adev, i);
- 		if (adev->sdma.has_page_queue)
--			sdma_v4_4_2_page_resume(adev, i, restore);
-+			sdma_v4_4_2_page_resume(adev, i);
- 
- 		/* set utc l1 enable flag always to 1 */
- 		temp = RREG32_SDMA(i, regSDMA_CNTL);
-@@ -1696,7 +1661,6 @@ static int sdma_v4_4_2_stop_queue(struct amdgpu_ring *ring)
- 	struct amdgpu_device *adev = ring->adev;
- 	u32 instance_id = ring->me;
- 	u32 inst_mask;
--	uint64_t rptr;
- 
- 	if (amdgpu_sriov_vf(adev))
- 		return -EINVAL;
-@@ -1708,18 +1672,6 @@ static int sdma_v4_4_2_stop_queue(struct amdgpu_ring *ring)
- 		adev->sdma.instance[instance_id].page_guilty =
- 			sdma_v4_4_2_is_queue_selected(adev, instance_id, true);
- 
--	/* Cache the rptr before reset, after the reset,
--	* all of the registers will be reset to 0
--	*/
--	rptr = amdgpu_ring_get_rptr(ring);
--	ring->cached_rptr = rptr;
--	/* Cache the rptr for the page queue if it exists */
--	if (adev->sdma.has_page_queue) {
--		struct amdgpu_ring *page_ring = &adev->sdma.instance[instance_id].page;
--		rptr = amdgpu_ring_get_rptr(page_ring);
--		page_ring->cached_rptr = rptr;
--	}
--
- 	/* stop queue */
- 	inst_mask = 1 << ring->me;
- 	sdma_v4_4_2_inst_gfx_stop(adev, inst_mask);
 -- 
 2.53.0
 
