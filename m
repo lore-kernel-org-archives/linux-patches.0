@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869975;
-	b=veuKldt1zt8tjmbzn3UE16Bh494hCe3KYQiphrL5Jk1uMrOEC5J+X45xZLkGmCtj1AUs
-	 4rk366vwLImSl2cnVoV04631UbJ9WpyOKCBUl65mfdtSFhmtRpG7wbk7SMsuWd3yomekF
-	 ZE58e6YEcy2XE8vyXwxc43MWIrzhoj1av3sFNDTZEjNx0XcRXs4gYBbsz/BluunBUGxd7
-	 VlTaIdAh28jYSz4iheXySbweEE6rVyeAkGHCMhg1TWiW59PIwfJjbREAV9WAUsElRky+X
-	 GSw6HRFbJCh0RpSl82bb/4phbkBYe1uausLH4TpRTiDwAyQggg2hkTD56cemX+xUpVg==
+	t=1797869977;
+	b=5cO09RC0b8zs89RzZsAA/N/1RZCX08Nsqf8mtoNYL8aQ6lEzufeJSQHw9/AsIZQJPdS+
+	 bBjDEf6PZD5FRJdh8pfX13SgVJx30lwihdwMdEHNkaTLhGJWKt9N60UFMn73IVrl77h0q
+	 eORNIZ7ZLSWUnUy1GY6aKYyJSKRcjtBgQyRoR8HLdCNxJ7MUTbb7vX2mgp86u+lQ3O/3y
+	 Xbp5ceYOMI/dpy4I/so5DeKHtVE4rQq8IAzudbpnuWR4Z22ErMn26xQ/R9kzPmxaMqC1p
+	 JtU0GMu/bo+mwtH1ovKH+WHJ8+X21cSiUdGI20Kab12Z7INUNbvyyJJI0TAby6ybm4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869977;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wkIB6KEbMljvVgHimx6a/BzgtblDL0yuRr+NdPDPW1U=;
-	b=nKMv0u0SvkwL2xC6l9kqkE857RCXYLTbdAp7QMLEue/AqXLA4THJ8CimEU23/ELyg/XC
-	 K5HjV/Kj20VcI3p2eAdzGAYc7MXsSCOMGbcuBfB73rBwQWK0IJONurSF5JeXzN7vprhZc
-	 xTg1ie2jJRej2/L5g3cKMV3p+Vy3tASOWkvY77qu8y0Wo9BRIz8MSRN0ikv2cfpLCDQfD
-	 xRdeCpYP6n9fLK8OsRfZJ9x0xsprwqViRlmxRKMK98nuxyAqQos9FVsIMdE9oHzLOYDv1
-	 x8QPpRLAf0GkUT/JyD+qm3WpSFEN0Nxo66vAqYFu5GQuYg2JRn+BRB8hkVd1yqeeRUg==
+	bh=NDKzrflvfiupjh80lCKuG7o9Cs0PBLxZMu+gCQdE2NE=;
+	b=vIHmFSKugyGO8O5X4MSg+y3sjqD9YAV4G5Furd1HdtTyEgXvmrd5sG9MWCgvU9rJfVWS
+	 mrQme5Dwou1Mf921m0CzzzxUcUNTqK7sdj5iMcJyanEI6b++4eA6fOemD89KmkqmBk928
+	 8AqQ6ARf28+1X6rWiZc62viqyxFy/FH/OM216x7KM8XdnX76CzSCFyigC+hAcSS3RVQKz
+	 rUUV85Sfh/mBHCVETQbgOhJUesEJBwgAu7xImOOl9fx70pT+HqmQrslZmAKyUo2hoX+5k
+	 fozHMWLB+ZFrO52VNBn+cVQq/u6e1HmRoUtOT02hL6T3x6ux0fhGLtXhMRU2SasXpjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e4o54BJZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeZCup47;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0029B606A31A;
-	Mon, 21 Dec 2026 16:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904CA606A31A;
+	Mon, 21 Dec 2026 16:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e4o54BJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61EE11F000D9;
-	Mon, 21 Dec 2026 16:19:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeZCup47
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECE0B1F000D9;
+	Mon, 21 Dec 2026 16:19:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869974;
-	bh=wkIB6KEbMljvVgHimx6a/BzgtblDL0yuRr+NdPDPW1U=;
+	s=korg; t=1797869977;
+	bh=NDKzrflvfiupjh80lCKuG7o9Cs0PBLxZMu+gCQdE2NE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e4o54BJZ8zYrg9kHVmOzZPiaLjpwRsj38+JmM3ePXuvYDkdmZvHPM8uNQjLrNHYG0
-	 KV70lhtBFgbwBBz+5JEMlYZKMgq2jkzenyo3mKtL3YhbHKPR3U2sZudYf8+4c0xMSX
-	 y0L+qDGrTwmeNRMplLQ0IDQ7EM4++0EyjTchzd+A=
+	b=LeZCup47AMOd8UY3qYxjlfgC8WHp2rXdMXJkPS9o3oEBGiq88yiLbSTheTVWd3YyY
+	 XTGdimEuaJIGRUXhDGALpE93vmN/RJCbyAO+CN0c2xUostaCrhcsFFzObcJhEpyiX+
+	 Ofh4bMsilttyiLohIAWKBLB81059PGkLFVYuTkY4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhendong Liu <yzddmr6@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 224/336] pinctrl: qcom: sm8750: add the I2C strong pull-up bit
-Date: Mon, 21 Dec 2026 16:52:45 +0100
-Message-ID: <20261221155108.583078141@linuxfoundation.org>
+Subject: [PATCH 6.18 251/336] net/mlx5e: Pass old channels as argument to mlx5e_switch_priv_channels
+Date: Mon, 21 Dec 2026 16:53:12 +0100
+Message-ID: <20261221155109.205462557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,53 +70,118 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhendong Liu <yzddmr6@gmail.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 88518457ca9a2d306ecc71135b1789833b02e0aa ]
+[ Upstream commit 911e3a37b024163d8329e3560d6fd5f0f0da2558 ]
 
-The SM8750 TLMM has the I2C strong pull-up control in bit 13 of the pin
-config register, like SM8550, SM8650, X1E80100, Milos and Kaanapali,
-but the driver does not describe it, so "bias-pull-up = <2200>" silently
-falls back to the normal pull-up. sm8750-mtp.dts already asks for it on
-the QUP1 SE3 pins (gpio44/45).
+Let the caller function mlx5e_safe_switch_params() maintain a copy
+of the old channels, and pass it to mlx5e_switch_priv_channels().
 
-The downstream SM8750 kernel writes the same bit for its "qcom,i2c_pull"
-pin property, and sets it on the SDA/SCL pins of the I2C-capable serial
-engines, gpio44/45 included.
+This is in preparation for the next patch.
 
-With the bit described, a plain "bias-pull-up" also clears bit 13
-instead of leaving it as the boot firmware set it, as on the SoCs above.
-
-Tested on a Xiaomi Pad 8 Pro with "bias-pull-up = <2200>" on gpio0/1
-(QUP2 SE0): pinconf-groups reads back "input bias pull up (2200 ohms)",
-so the bit is implemented and holds its value, and the devices on that
-bus and on two other buses set up the same way work. The electrical
-effect of the bit was not measured.
-
-The missing field was found with the help of an AI coding assistant.
-
-Fixes: afe9803e3b82 ("pinctrl: qcom: Add sm8750 pinctrl driver")
-Signed-off-by: Zhendong Liu <yzddmr6@gmail.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261205-upstream3-pinctrl-sm8750-i2c-pull-v1-1-38077e9a2d42@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/1761831159-1013140-7-git-send-email-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: eb71efcafb3c ("net/mlx5e: Hold netdev instance lock for XDP features on profile change")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/qcom/pinctrl-sm8750.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-sm8750.c b/drivers/pinctrl/qcom/pinctrl-sm8750.c
-index 6f92f176edd45..131c5cf2c76db 100644
---- a/drivers/pinctrl/qcom/pinctrl-sm8750.c
-+++ b/drivers/pinctrl/qcom/pinctrl-sm8750.c
-@@ -39,6 +39,7 @@
- 		.mux_bit = 2,                                         \
- 		.pull_bit = 0,                                        \
- 		.drv_bit = 6,                                         \
-+		.i2c_pull_bit = 13,                                   \
- 		.egpio_enable = 12,                                   \
- 		.egpio_present = 11,                                  \
- 		.oe_bit = 9,                                          \
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 5774ce49ec2fd..48c3c9ab97491 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -3363,12 +3363,12 @@ static int mlx5e_switch_priv_params(struct mlx5e_priv *priv,
+ }
+ 
+ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
++				      struct mlx5e_channels *old_chs,
+ 				      struct mlx5e_channels *new_chs,
+ 				      mlx5e_fp_preactivate preactivate,
+ 				      void *context)
+ {
+ 	struct net_device *netdev = priv->netdev;
+-	struct mlx5e_channels old_chs;
+ 	int carrier_ok;
+ 	int err = 0;
+ 
+@@ -3377,7 +3377,6 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
+ 
+ 	mlx5e_deactivate_priv_channels(priv);
+ 
+-	old_chs = priv->channels;
+ 	priv->channels = *new_chs;
+ 
+ 	/* New channels are ready to roll, call the preactivate hook if needed
+@@ -3386,12 +3385,12 @@ static int mlx5e_switch_priv_channels(struct mlx5e_priv *priv,
+ 	if (preactivate) {
+ 		err = preactivate(priv, context);
+ 		if (err) {
+-			priv->channels = old_chs;
++			priv->channels = *old_chs;
+ 			goto out;
+ 		}
+ 	}
+ 
+-	mlx5e_close_channels(&old_chs);
++	mlx5e_close_channels(old_chs);
+ 	priv->profile->update_rx(priv);
+ 
+ 	mlx5e_selq_apply(&priv->selq);
+@@ -3410,16 +3409,20 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *priv,
+ 			     mlx5e_fp_preactivate preactivate,
+ 			     void *context, bool reset)
+ {
+-	struct mlx5e_channels *new_chs;
++	struct mlx5e_channels *old_chs, *new_chs;
+ 	int err;
+ 
+ 	reset &= test_bit(MLX5E_STATE_OPENED, &priv->state);
+ 	if (!reset)
+ 		return mlx5e_switch_priv_params(priv, params, preactivate, context);
+ 
++	old_chs = kzalloc(sizeof(*old_chs), GFP_KERNEL);
+ 	new_chs = kzalloc(sizeof(*new_chs), GFP_KERNEL);
+-	if (!new_chs)
+-		return -ENOMEM;
++	if (!old_chs || !new_chs) {
++		err = -ENOMEM;
++		goto err_free_chs;
++	}
++
+ 	new_chs->params = *params;
+ 
+ 	mlx5e_selq_prepare_params(&priv->selq, &new_chs->params);
+@@ -3428,11 +3431,15 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *priv,
+ 	if (err)
+ 		goto err_cancel_selq;
+ 
+-	err = mlx5e_switch_priv_channels(priv, new_chs, preactivate, context);
++	*old_chs = priv->channels;
++
++	err = mlx5e_switch_priv_channels(priv, old_chs, new_chs,
++					 preactivate, context);
+ 	if (err)
+ 		goto err_close;
+ 
+ 	kfree(new_chs);
++	kfree(old_chs);
+ 	return 0;
+ 
+ err_close:
+@@ -3440,7 +3447,9 @@ int mlx5e_safe_switch_params(struct mlx5e_priv *priv,
+ 
+ err_cancel_selq:
+ 	mlx5e_selq_cancel(&priv->selq);
++err_free_chs:
+ 	kfree(new_chs);
++	kfree(old_chs);
+ 	return err;
+ }
+ 
 -- 
 2.53.0
 
