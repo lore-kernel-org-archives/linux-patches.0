@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873734;
-	b=enhTTFe1ZipjgARAY9af222Vc3wjnzshBqNs2W1B9lIxP9pdRxMXaqmEznXDc9IRy7hR
-	 n7DqYwBGb7c95McZv4BYLfnCZVWPlMVJXJm9LdxVqnXft5Z6U6u69AXBSjXIjzapP8p4k
-	 bFm0X63STvhNtZ67xx7psbQbiG/uxVdNnml393KXrx9S2YMQg+qxsjzqhC0O1DV3lJN0x
-	 KWwHfZ6xtLwxijeGh2WrLpgVdSIVcBPez21pEV/AD8AQgApj7QNFHo6mA1n7jm5bUReng
-	 3ARHSSNfSv9QpeTozfVsSlZnFjo2fjBYTINeuUAKaDJXgbC/+NdqCL2EBDztfqryKtQ==
+	t=1797873735;
+	b=xuTVa6Aaa9sbHpDHtEz+lJcFye8VfVlvHCY1ZcAEFyJ2vFK04dnhYJNWjfuGCCUPfdcj
+	 I9IKQ6AFlTG69V1i1OcF2KDuJcZ0MhsmhLEDgHKa8Qq7tVBjZkLeZmhlTwIDgr3wGC5g/
+	 QlURpHH1BDQzX1goIrSALZ5lN2N9E9o3Em5BYtx786rSh21X+ZMOGB2E8TXhnQYOfN5tg
+	 eomazek7pcIc1Z7BuxhS6lR9/JXpyQPwITAR+wLWAGgcDnm6De70ayMTpRj5w2CW3tdZi
+	 AoPqWJoFipN2LS1WVHtu3+VxeSVzg/pdfG586beO55jwcmaKIvqJzS+hN0dXY5S20KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
-	b=hNPZWWgfiZpnrhzO5h+NRp9zUvwvt4iiPCSVr/eKX28dxzJ+JBdEiVhcExlVhnIED1+5
-	 uJfCbV7R1m4dSZaRnJ7+gYKsHXBJeHfQ5pjPawzztkz3dVw4hMWwycfdCLFmGu0ekx3Js
-	 DnkSIvJ4Y23B/cZkLDgxiJyI0z87T1fKuq7ytmxnqbUHyOiEiyTck+ito01hkydyuS/cn
-	 i9Xik1fnQ80o2hh1eY/XcZnX9IFUe94bFGSNmeNVOwwK6aSSmKppMsrphw8VkFzdI23VK
-	 33jcyaZRTIbgX6/2NdacA1WJQRzXrdXbtYKqMrgzgX8OFBJk9Jcbl+YIASza/hY8Y0g==
+	bh=PcA8FrvED8SBj5ReTJoQVxjuz1yAbCISdsj7S0jAoT0=;
+	b=mZCVtMaWkydWznGhbUL3uP3+7c8Dfl8R9cHElcwzUe4loEsThyjJoGzauQ1N8cd1KEEQ
+	 6NwsTPkCPFeSLBBEokJBLQLAjJcYwKlhZwgqXffNOAGGFIc7GvfJBvC9Qs9qENaeDdz0y
+	 Hf05JJWPjazjQjspEBRd5afZp9nqKVUNIz+blhXJZYc6qC4qNmKZVl+H1okrQsR9tRq2K
+	 Fg/WYcF5YVIgBWd1bDSWGRg9ZpJXvK7fyGn5TfgfQYccmuQOt40P/KAT/XVCXkOeSyUD9
+	 oGUsXhLSWX3ohnFrYVf/8TfEnAqZRWQ6o4YlSH3ixPs4JjaJZeL4DAPU2xrGppE6cjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRnqSifb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D2260AE6FE;
-	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24C1607FD64;
+	Mon, 21 Dec 2026 17:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l52KIu+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3EB1F00AE8;
-	Mon, 21 Dec 2026 17:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eRnqSifb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519661F00AE8;
+	Mon, 21 Dec 2026 17:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873733;
-	bh=jWfVOJ3Xp7+Isku2elxHjIJugBDcBbvLgeGwWmF4iYg=;
+	s=k20260515; t=1797873735;
+	bh=PcA8FrvED8SBj5ReTJoQVxjuz1yAbCISdsj7S0jAoT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l52KIu+autW4PsC3ZObZJSLg3LV7QJkYz1wuYUOImPkpMsVBhlK7A+DboSXb+TR56
-	 ovHH4F79AR/TrGqWaRPfVu0sE9cF6YeyIm7xXY7rO6+r+usmnskZqGBexSpiRNge92
-	 mR1GhFi57/gpj5qUiGkffJT82v/27jzhmpnG1BqkSqN5Mp1TfwdP1t6iUaVlgA1w77
-	 e3zs9A0po84/v2NxpUwDdNK93Wf+slpo2OZ4qwHQzNR1m/aH/3L/tW34THd60JawBz
-	 mMUcxE1xMRMzVM1pmEjoMiz4P/7lWdxCAy01LT6VTcojNYqjBnchww7L2Yzx/TSZFg
-	 QMthx4+KXK0vQ==
+	b=eRnqSifbuegeB7RRTO1ANv3nT5d9sRFCKPAiW9W/5qNfknL7HRCG1HrmK4o7atiBu
+	 Zt7BMeSXv31DIqPlbELQ2KdqMmWGeKeM9KB6NK8+uPAtGe3v8oTIsD7pXni21KJp8J
+	 VDWV+v2KZmomqh4CEdEhrrUhdf2hYbo4QnH6+q/GaQEOgK7oLdPcaage5Me83B/zoc
+	 Yw+rLpSItyPuMaB4JlNemoXPnoC39Inmwfdaxx7yxvOG9vetjwSIYybwZHERISGHYs
+	 KhmUlNUvPJQNSVA9Nj2xXR5Dos4GLq1lrLSgYXW+g8NeCHcdDls0pW/CoS51oXSknA
+	 2togrFPiGtzhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Beleswar Padhi <b-padhi@ti.com>,
-	Andrew Davis <afd@ti.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
+Cc: Candice Li <candice.li@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: ti-msgmgr: Do not report rx poll timeout as a send failure
-Date: Mon, 21 Dec 2026 11:53:28 -0500
-Message-ID: <20261221171316.1184659-293-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: declare MEC_1 and RLC firmware in gfx_v12_1
+Date: Mon, 21 Dec 2026 11:53:29 -0500
+Message-ID: <20261221171316.1184659-294-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,335 +75,341 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Beleswar Padhi <b-padhi@ti.com>
+From: Candice Li <candice.li@amd.com>
 
-[ Upstream commit bbf7f0d6162fc68af1fc0c7ad1c5e35a3e64010a ]
+[ Upstream commit 27098e6d31bc8d5fdab50007b4acb51a92c4ff2f ]
 
-In polled rx mode, used from system suspend until resume,
-ti_msgmgr_send_data() writes the message to the tx queue and then
-waits for the response. If no response arrives in time it returns
-the poll error.
+Declare MEC_1 and RLC firmware in gfx_v12_1 with MODULE_FIRMWARE()
+so modinfo and distro firmware packaging pick them up.
 
-The mailbox core treats a ->send_data() error as a send failure.
-So, it leaves the message queued without making it the active request,
-and mbox_send_message() still returns success. The message is then
-submitted again on the next tx_tick() or mbox_send_message(), after the
-client has probably timed out and moved on. So, the firmware receives
-the same message twice, and later requests are sent late and can have
-responses matched to the wrong request.
-
-The message has already been transmitted at this point, so return 0
-and only log the missing response. The client detects this case with
-its own response timeout anyways.
-
-Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
-Acked-by: Andrew Davis <afd@ti.com>
-Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+Signed-off-by: Candice Li <candice.li@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "mailbox: ti-msgmgr: Do not report rx poll timeout
-as a send failure" for v7.3.6
+The local tree is Linux 7.3.6. This commit should be backported here: it
+puts `amdgpu/gc_12_1_0_rlc.bin` back into the module firmware list after
+an earlier change dropped it, while this tree still loads that file for
+GFX 12.1 silicon other than revision 0.
 
-The answer is YES. The fix is small and applies cleanly to v7.3.6, and
-it closes a real bug in the TI K3/Keystone mailbox that has been present
-since v5.18. Before the fix, a single missed firmware response during
-suspend could leave every later TI SCI request permanently one message
-behind.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1**
+Record: [drm/amdgpu] [declare] Add `MODULE_FIRMWARE()` entries for MEC_1
+and RLC in `gfx_v12_1` so modinfo and distro packaging see them.
 
-**Step 1.1.** The subsystem is `mailbox: ti-msgmgr:`. The action is "Do
-not report…", which means it stops wrong error reporting. The stated
-intent is that an rx poll timeout should no longer be reported as a send
-failure, because that causes the message to be sent again.
-Record: [mailbox/ti-msgmgr] [do not report] [poll timeout causes re-send
-and a desynced queue]
+**Step 1.2**
+Record: Reviewed-by: Hawking Zhang. Signed-off-by: Candice Li (author),
+Alex Deucher (amdgpu maintainer). No Fixes:, Reported-by:, Tested-by:,
+Link:, or Cc: stable tag. Absence of those tags is expected for this
+review.
 
-**Step 1.2.** Tags:
-- Signed-off-by: Beleswar Padhi (TI)
-- Acked-by: Andrew Davis (TI, a regular reviewer of TI K3 code)
-- Signed-off-by: Jassi Brar (mailbox maintainer)
-- There is no Fixes:, Reported-by:, Tested-by: or Link: tag.
+**Step 1.3**
+Record: The body states the declarations exist so modinfo and distro
+firmware packaging pick the files up. No stack trace or version range.
+The failure mode is implicit: tools that build an initramfs from
+`MODULE_FIRMWARE()` omit a file the driver then requests.
 
-Record: maintainer-applied and acked by a TI reviewer; no reporter, so
-it was found by code inspection.
-
-**Step 1.3.** The commit describes this sequence:
-1. In polled rx mode (from suspend until resume), `send_data()` returns
-   the poll error.
-2. The mailbox core treats that as a failed send. The message stays
-   queued, but `mbox_send_message()` still returns success.
-3. The message is sent again on the next `tx_tick()`.
-4. The firmware sees duplicates, later requests go out late, and
-   responses can be matched to the wrong request.
-
-Record: a duplicate transmit plus a queue that stays one message behind,
-leading to responses landing on the wrong request.
-
-**Step 1.4.** This is an explicit bug fix, not hidden.
-Record: a real fix with a clear mechanism.
+**Step 1.4**
+Record: This is a hidden bug fix. `MODULE_FIRMWARE()` is module metadata
+(`MODULE_INFO(firmware, ...)`), and missing entries are a known initrd
+failure in this driver. The same tree already has `drm/amdgpu: Add
+missing firmware entry for HAINAN` (`8d4d7c5899475`, Cc: stable, initrd
+breakage) and `drm/amdgpu: declare ta firmware for navy_flounder`
+(`24b763d0fb05e`, dracut omits the file and boot-time `request_firmware`
+fails).
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** One file changes, `drivers/mailbox/ti-msgmgr.c`, with 15
-lines added and 3 removed. Most of the added lines are a comment. The
-only function touched is `ti_msgmgr_send_data()`.
-Record: single-file, surgical.
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`, +2 lines. No
+function body changes. Scope: single-file metadata fix.
 
-**Step 2.2.**
-- **Before:** in polled mode, the poll result (`-ETIMEDOUT`) was
-  returned from `send_data`.
-- **After:** a timeout is only logged with `dev_err`, and the function
-  returns 0. Only the polled-mode exit path changes. Earlier returns
-  (`-EINVAL`, the error-queue return) are untouched.
+**Step 2.2**
+Before, the file declares `gc_12_1_0_mec.bin` and `gc_12_1_0_rlc_1.bin`.
+After, it also declares `gc_12_1_0_rlc.bin` and `gc_12_1_0_mec_1.bin`.
+Execution of firmware loading is unchanged. Only the module info section
+grows.
 
-**Step 2.3.** This is a logic fix in how the driver talks to the mailbox
-core.
+**Step 2.3**
+Record: Hardware firmware-list fix. In this tree,
+`gfx_v12_1_init_microcode()` requests `amdgpu/%s_rlc.bin` whenever the
+device is not GC 12.1.0 revision 0, and that path is required
+(`AMDGPU_UCODE_REQUIRED`). `amdgpu_ucode_request()` maps a failed
+`request_firmware()` to `-ENODEV`. `gfx_v12_1_early_init()` returns that
+error, `amdgpu_device_ip_early_init()` logs `early_init of IP block
+failed` and returns `-ENODEV`, and GPU init stops. The `rlc.bin` line
+restores the name that commit `524a85491660a` removed while leaving the
+request in the `else` branch. The `mec_1.bin` line matches a filename
+this tree never requests.
 
-I verified the core behaviour in this tree:
-- In `msg_submit()` (`drivers/mailbox/mailbox.c:70-74`), only `!err`
-  sets `active_req` and decrements `msg_count`.
-- `mbox_send_message()` returns `t` (the queue index), not the
-  `send_data` error (`mailbox.c:281-307`).
-- TI SCI sets `cl->tx_block = false` and `knows_txdone = true`
-  (`ti_sci.c:4152-4154`). It waits on its own completion and then calls
-  `mbox_client_txdone()` (`ti_sci.c:458`).
-
-That `txdone` call runs `tx_tick()`, which calls `msg_submit()` again
-and re-sends the stale message A. A then becomes `active_req`, and
-because the `tx_tick` caller had captured `MBOX_NO_MSG`, nothing ever
-clears it.
-
-Each later request B is queued behind A and is only sent after B's own
-timeout. The pattern is permanent: every request after that sees the
-previous request's response.
-
-TI SCI reuses xfer slots through `find_first_zero_bit()`
-(`ti_sci.c:344`) and matches responses only by `hdr->seq`
-(`ti_sci.c:262-273`). So a late response can complete a different
-request that reused the same slot. That confirms the "wrong request"
-claim.
-
-**Step 2.4.** The fix is obviously correct, because the message really
-was written to the hardware before the poll. TI SCI still detects the
-missing response through its own timeout (`ti_sci.c:432-450`). The only
-behaviour change is that the core now accepts the message as sent, which
-is the truth. Regression risk is very low.
+**Step 2.4**
+Record: The two lines are obviously correct and match the macro already
+used beside them. No locks, no API, no behavior change on the request
+path. Regression risk is limited to an extra modinfo string. `mec_1.bin`
+is unused metadata on 7.3.6; it does not cause a load of that file.
 
 ## Phase 3: Git history
 
-**Step 3.1.** `git blame` shows the polled-mode return lines (`ti-
-msgmgr.c:454-459`) come from df227dc8a68d8, "Operate mailbox in polled
-mode during system suspend" (Dave Gerlach, 2022). That commit merged for
-v5.18.
-Record: the bug has been present since v5.18 and is in this tree.
+**Step 3.1**
+Record: `MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec.bin")` comes from
+`ad5f1ee0a9b03` (Likun Gao, 2025-02-17), the initial GFX 12.1 driver,
+which also declared and requested `gc_12_1_0_rlc.bin`. `524a85491660a`
+(Likun Gao, committed 2026-04-17, ancestor of HEAD) replaced the
+`rlc.bin` declaration with `rlc_1.bin` and requests `rlc_1.bin` only
+when `IP_VERSION(12, 1, 0) && rev_id == 0`. The `else` branch still
+requests `rlc.bin`.
 
-**Step 3.2.** There is no Fixes: tag. The effective origin is
-df227dc8a68d8, which is present here.
+**Step 3.2**
+Record: No Fixes: tag. The regression is `524a85491660a` ("drm/amdgpu:
+support rlc_1 fw load for gc 12_1"), which is in this tree.
 
-**Step 3.3.** This is patch 1/2 of the series "Fixes for polled rx and
-trailing bytes". Patch 2/2 (645ae2edd5597) is already in this tree as
-3a443fe1b9814, backported to 7.3.y. The cover letter says the two are
-independent.
+**Step 3.3**
+Record: Recent `gfx_v12_1.c` history is GFX 12.1 enablement and fixes.
+This declaration patch is standalone. A sibling in the same mailing-list
+series, "drm/amdgpu: add mec FW support for silicon rev 0", teaches the
+loader to request `mec_1.bin` for revision 0. That loader change is
+absent here (`git log -S mec_1.bin` is empty; the tree has no `mec_1`
+string).
 
-**Step 3.4.** The author is a TI engineer and found this while
-refactoring the TI SCI client. The patch went through the mailbox
-maintainer.
+**Step 3.4**
+Record: Candice Li has other amdgpu commits in this tree (GEM/RAS
+validation). This patch was reviewed by Hawking Zhang and applied by
+Alex Deucher.
 
-**Step 3.5.** There are no dependencies. Every symbol it uses (`dev`,
-`qinst->name`, `ti_msgmgr_queue_rx_poll_timeout`) exists in this tree.
+**Step 3.5**
+Record: The `rlc.bin` declaration needs no prerequisite. The request has
+been in `gfx_v12_1_init_microcode()` since the file was added. The patch
+context is the two existing `MODULE_FIRMWARE()` lines, which match this
+tree, so it applies on its own. The `mec_1.bin` string becomes
+meaningful only after the separate revision-0 MEC loader patch, which is
+not required for the `rlc.bin` fix.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** `b4 dig -a` shows v1 (Sep 30) and v3 (Oct 1), message ID
-20260930200158.174118-2-b-padhi@ti.com. Patch 1/2 is identical in v1 and
-v3; the revisions only changed patch 2/2 (memcpy for endianness, then
-adding the Fixes: tag). The applied version is the latest.
+`b4 dig` needs a commit hash, and this commit is not in the checkout.
+The August 2026 amd-gfx archive has the submission.
 
-**Step 4.2.** Andrew Davis acked both patches. Jassi Brar applied them
-to mailbox/for-next on Oct 11. The patches were boot-tested on all TI K3
-SoCs and K2G EVMs.
+**Step 4.1**
+Record: Sent by Alex Deucher on 21 Aug 2026 as `[PATCH 13/15]`, Message-
+ID `20260821160710.752459-13-alexander.deucher@amd.com`, from Candice
+Li. The diff is identical to the candidate (+2 `MODULE_FIRMWARE` lines,
+index `beb7d55e14771`). No NAK and no review replies on that message id
+in the August or September archives. It is listed in the 10 Sep 2026
+`amd-drm-next-7.4` pull. No stable nomination in the mail.
 
-**Step 4.3.** There is no bug report; the problem was found by code
-inspection.
+**Step 4.2**
+Record: The series went out from Alex Deucher to amd-gfx, with Hawking
+Zhang's Reviewed-by already on the patch.
 
-**Step 4.4.** The companion patch is already backported, and the series
-is stated to be independent.
+**Step 4.3**
+Record: No bugzilla or syzbot report on this patch. The failure mode is
+the same one documented by the HAINAN and navy_flounder commits already
+in this tree.
 
-**Step 4.5.** Two lei searches of lore for stable-list discussion found
-nothing. These searches look unreliable, since they also missed the
-known patch posting. Treat this as UNVERIFIED.
+**Step 4.4**
+Record: Patch 13/15 sits in a 15-patch GFX 12.1 series. Patch 09/15
+("add mec FW support for silicon rev 0") adds the `mec_1.bin` request
+for `rev_id == 0`. The two patches do not touch the same lines. Patch 13
+applies without patch 09.
 
-## Phase 5: Semantics
+**Step 4.5**
+Record: No stable-list discussion found. Lore search was blocked by the
+site's bot check. Upstream presence was checked on torvalds/linux
+`master` instead: both new `MODULE_FIRMWARE()` lines are there, and
+master also requests `mec_1.bin` for revision 0. Linux 7.3 was tagged
+2026-10-18, so this landed in the 7.4 cycle after this branch.
 
-**Step 5.1.** The only function changed is `ti_msgmgr_send_data()`.
+## Phase 5: Call chain
 
-**Step 5.2.** It is called as `->send_data` through `msg_submit()`, from
-both `mbox_send_message()` and `tx_tick()`. The only client of
-`ti_msgmgr_message` is `drivers/firmware/ti_sci.c`.
+**Step 5.1**
+Record: No function is modified. The affected code is the file-scope
+firmware list read by `gfx_v12_1_init_microcode()`.
 
-**Step 5.3.** Callees are `ti_msgmgr_queue_rx_poll_timeout()` (a
-`readl_poll_timeout_atomic` on queue state, then rx dispatch) and
-`dev_err`.
+**Step 5.2**
+Record: `gfx_v12_1_init_microcode()` is called only from
+`gfx_v12_1_early_init()` (`gfx_v12_1.c:3290`). That is the `.early_init`
+hook of `gfx_v12_1_ip_block`. `amdgpu_discovery_set_gc_ip_blocks()`
+registers that block only for `IP_VERSION(12, 1, 0)`.
 
-**Step 5.4.** The path runs: system suspend → `ti_msgmgr_suspend` sets
-polled mode → TI SCI calls from late suspend, noirq, genpd, or clock
-code → `ti_sci_do_xfer` → `mbox_send_message` → `send_data`. Every K3
-suspend/resume cycle goes through this. A timeout needs the firmware to
-stay silent for `max_rx_timeout_ms` (1 s on K2G, 10 s on AM654-class).
+**Step 5.3**
+Record: The loader calls `amdgpu_ucode_ip_version_decode()` (prefix
+`gc_12_1_0` for this IP) and `amdgpu_ucode_request()`. For a non-VF,
+revision 0 requests `gc_12_1_0_rlc_1.bin`; every other revision requests
+`gc_12_1_0_rlc.bin`. MEC is always `gc_12_1_0_mec.bin` in this tree. SR-
+IOV VFs skip the RLC request.
 
-**Step 5.5.** The idle-mode path already returns 0 after the write, so
-this change makes the polled path consistent with it.
+**Step 5.4**
+Record: Reachable on bare-metal probe of a GC 12.1.0 GPU.
+`amdgpu_device_ip_early_init()` is called from device init. A failed
+required firmware request fails early init and returns `-ENODEV`, so the
+GPU does not come up. This is not a userspace syscall. GFX 12.1 B0 is a
+real stepping in this tree: `amdgpu_gmc_noretry_set()` special-cases
+`rev_id & 0xf == 0x1` (commit `bfeb7b28e9f8`, 2025-12-09). That stepping
+takes the `rlc.bin` branch.
 
-## Phase 6: Local tree
+**Step 5.5**
+Record: `gfx_v12_0.c` and `gfx_v11_0.c` declare every `rlc.bin` /
+`rlc_1.bin` name they request. GFX 12.1 is the file that dropped
+`rlc.bin` while still requesting it.
 
-**Step 6.1.** The tree is v7.3.6, and the buggy code is present at `ti-
-msgmgr.c:454-459`.
+## Phase 6: This tree
 
-**Step 6.2.** `git apply --check` succeeds with a 6-line offset. The
-offset comes from the trailing-bytes backport already in the tree.
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (Makefile `7.3.6`).
+`gfx_v12_1.c` exists. It declares `mec.bin` and `rlc_1.bin` and still
+requests `rlc.bin` for `rev_id != 0`. The bug introduced by
+`524a85491660a` is present. The original driver landed in 2025, well
+before 7.3 (tagged 2026-10-18).
 
-**Step 6.3.** Since v7.3, the only related change to `ti-msgmgr.c`,
-`mailbox.c` or `ti_sci.c` is 3a443fe1b9814 (patch 2/2). There is no
-earlier fix for this bug.
+**Step 6.2**
+Record: Clean apply. The pre-image context in the submitted patch
+matches lines 63–64 of this file.
+
+**Step 6.3**
+Record: No later commit in this file restores `gc_12_1_0_rlc.bin`.
+Nothing in the tree references `mec_1.bin`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** The subsystem is a platform mailbox driver used by TI K3
-and Keystone SoCs (AM62x, AM64x, J7 family, K2G). TI SCI drives clocks,
-power domains and resources through it, so on those platforms it is
-critical to system function.
-Record: PERIPHERAL in user population, IMPORTANT on those platforms.
+**Step 7.1**
+Record: DRM amdgpu, a production GPU driver. Criticality IMPORTANT for
+GC 12.1.0 owners, peripheral for everyone else.
 
-**Step 7.2.** The driver itself is mature and sees little churn.
+**Step 7.2**
+Record: `gfx_v12_1.c` is actively fixed on this branch (clockgating,
+MQD, interrupt, firmware selection). The firmware split is recent (April
+2026) and the missing declaration is a leftover of that change.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Affected users are those on TI K3/Keystone SoCs who use
-system suspend. These are embedded and industrial systems that commonly
-run stable kernels.
+**Step 8.1**
+Record: Driver-specific. Bare-metal GC 12.1.0 with `rev_id != 0`,
+including the B0 stepping this tree already handles. Revision 0 already
+has `rlc_1.bin` declared. SR-IOV VFs do not request RLC firmware.
 
-**Step 8.2.** The trigger is a single firmware response timeout while in
-polled mode. It is uncommon, but once it happens the corruption lasts
-until reboot. It cannot be triggered by an unprivileged user.
+**Step 8.2**
+Record: Trigger is driver probe when the initramfs was built from
+modinfo and `gc_12_1_0_rlc.bin` was left out. That is every boot of an
+affected GPU when amdgpu is in the initramfs. An unprivileged user
+cannot trigger it.
 
-**Step 8.3.** The failure mode is that the firmware gets duplicate
-commands. After that, every later TI SCI request is delayed by one
-message and can be completed with the previous request's response data.
-The result is wrong clock and power state and failed device operations
-after resume.
-Record: severity HIGH. A transient timeout becomes permanent breakage of
-firmware communication.
+**Step 8.3**
+Record: `request_firmware()` failure becomes `-ENODEV` from GFX early
+init, and device init fails. The GPU does not initialize. Severity HIGH
+for that hardware. The same class was accepted to stable for HAINAN.
 
-**Step 8.4.** Benefit is moderate to high for affected users. Risk is
-very low: a return-value change on one error path, with a log line
-added.
+**Step 8.4**
+Record: Benefit is high for GFX 12.1 non-rev0 systems: the firmware name
+the driver requires is visible to dracut and distro packaging again.
+Risk is very low: two metadata lines, no control-flow change. The extra
+`mec_1.bin` string is unused until a loader patch that is not in 7.3.6;
+it does not change what this kernel requests.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- The bug mechanism is real and I checked it against this tree's
-  `mailbox.c` and `ti_sci.c`.
-- A one-off error turns into a lasting request/response mismatch with
-  the firmware.
-- The fix is tiny, obviously correct, acked, applied by the maintainer,
-  and tested on K3 and K2G.
-- It applies cleanly, the bug is present since v5.18, and patch 2/2 of
-  the same series is already in this tree.
+**Step 9.1**
+For: `524a85491660a` is in 7.3.6 and deleted the `rlc.bin` declaration
+while the non-rev0 path still requires that file. B0 (`rev_id` 1) is
+explicitly supported. Missing `MODULE_FIRMWARE()` is an established
+initrd failure, with an in-tree stable precedent. The patch is two
+lines, maintainer-applied, already in mainline, and matches this file.
+Against: `mec_1.bin` is not requested on 7.3.6, so half of the patch is
+inert here. No user report is attached to this specific commit.
+Unresolved: Lore itself could not be fetched through the bot wall; the
+freedesktop archive and torvalds `master` were used instead.
 
-**Against backporting:**
-- No user report; it was found by code inspection.
-- The trigger needs a firmware timeout during suspend, which is
-  uncommon.
+**Step 9.2**
+1. Obviously correct and tested? PASS. Two macros next to the existing
+   ones; Reviewed-by and maintainer sign-off; present on mainline.
+2. Fixes a real bug that affects users? PASS. Non-rev0 GC 12.1 still
+   requests `gc_12_1_0_rlc.bin`, and initramfs tools will not ship it
+   without the tag.
+3. Important? PASS. Required firmware missing at probe fails GFX early
+   init with `-ENODEV` and the GPU does not come up. Same bar as the
+   HAINAN stable fix.
+4. Small and contained? PASS. +2 lines, one file.
+5. No new features or APIs? PASS. Metadata only.
+6. Applies to this tree? PASS. Context matches `gfx_v12_1.c` in 7.3.6.
 
-**Unresolved:** whether the stable list discussed it (the lore search
-was inconclusive).
+**Step 9.3**
+Record: Not a device ID, quirk table, DT, or build fix. It is the
+firmware-list equivalent of those hardware-enablement exceptions: the
+driver already supports the chip and already requests the file.
 
-**Stable rules:**
+**Step 9.4**
+Backport it. On 7.3.6 the `rlc.bin` line repairs a real packaging hole
+for GFX 12.1 revision other than 0, including B0. The `mec_1.bin` line
+is idle metadata until the separate revision-0 MEC loader is backported,
+and it does not change runtime behavior.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (code check, K3/K2G testing) |
-| 2 | Fixes a real bug | PASS (verified mechanism) |
-| 3 | Important issue | PASS (lasting firmware-communication corruption,
-wrong responses) |
-| 4 | Small and contained | PASS (3 functional lines plus a comment) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS (`git apply --check` succeeds,
-offset 6) |
-
-**Step 9.3.** No exception category applies; it qualifies as an ordinary
-bug fix.
-
-## Verification
-- [Phase 1] Parsed tags: Acked-by Andrew Davis, SoB Jassi Brar; no
-  Fixes:, Reported-by: or Link:.
-- [Phase 2] Read `ti_msgmgr_send_data()` in the tree; the poll result is
-  returned at line 459.
-- [Phase 2] `mailbox.c:70-74`: `send_data` error leaves the message
-  queued and `active_req` unset. `mbox_send_message` returns `t` (lines
-  281-307). `tx_tick` calls `msg_submit` (lines 84-104).
-- [Phase 2] `ti_sci.c:4152-4154` (`tx_block=false`, `knows_txdone`),
-  `426-458` (own timeout plus `mbox_client_txdone`), `262-273` (seq-only
-  matching), `344` (`find_first_zero_bit` slot reuse).
-- [Phase 3] `git blame`: lines from df227dc8a68d8 (2022); `git describe
-  --contains` gives core-urgent-2022-04-03, so v5.18.
-- [Phase 3] The upstream commit is bbf7f0d6162fc in `linux-next/stable`
-  (v7.4-rc2); 645ae2edd5597 is already in the tree as 3a443fe1b9814.
-- [Phase 3] `git log v7.3..HEAD` on the three files shows only
-  3a443fe1b9814. No follow-up that references bbf7f0d6162f is in linux-
-  next.
-- [Phase 4] `b4 dig -a`: v1 and v3, patch 1/2 unchanged. Thread read via
-  lei: Andrew Davis acked v3, Jassi applied it Oct 11, no objections, no
-  stable nomination.
-- [Phase 5] `git grep`: `ti_sci.c` is the only `ti_msgmgr_message` user.
-- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` succeeds
-  (hunk at 451, offset 6).
-- UNVERIFIED: stable-list discussion (the lore searches returned no
-  matches, even for the known patch).
-- UNVERIFIED: how often firmware timeouts really happen during suspend
-  in the field.
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message: declare
+  MEC_1 and RLC via `MODULE_FIRMWARE()`; Reviewed-by Hawking Zhang; SOB
+  Candice Li and Alex Deucher; no Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is +2 lines in `gfx_v12_1.c`. Local file lines 63–64
+  are `mec.bin` and `rlc_1.bin` only.
+- [Phase 2] `gfx_v12_1_init_microcode()` requests `rlc_1.bin` for GC
+  12.1.0 `rev_id == 0` and `rlc.bin` otherwise; MEC request is always
+  `mec.bin`.
+- [Phase 2] `MODULE_FIRMWARE` is `MODULE_INFO(firmware, ...)` in
+  `include/linux/module.h`. `amdgpu_ucode_request()` returns `-ENODEV`
+  when a required firmware load fails.
+- [Phase 3] `git blame` and `git show 524a85491660a`: that commit
+  replaced the `rlc.bin` declaration with `rlc_1.bin` and left the
+  `else` request. `git merge-base --is-ancestor 524a85491660a HEAD`
+  succeeded.
+- [Phase 3] `git log -S mec_1.bin --
+  drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c` is empty. Tree-wide search
+  found no `mec_1.bin`.
+- [Phase 4] August 2026 amd-gfx archive: patch 13/15, Message-ID
+  `20260821160710.752459-13-alexander.deucher@amd.com`, diff identical
+  to the candidate. Patch 09/15 adds the `mec_1.bin` request and is not
+  in this tree. September pull `amd-drm-next-7.4` lists the commit. No
+  reply to the patch message id.
+- [Phase 4] `b4 dig` not run: the commit is not in this checkout, so
+  there is no local hash. Lore HTML search returned the site's bot
+  challenge.
+- [Phase 4]
+  `raw.githubusercontent.com/torvalds/linux/master/.../gfx_v12_1.c` has
+  all four `MODULE_FIRMWARE` lines and requests `mec_1.bin` for `rev_id
+  == 0`.
+- [Phase 5] Caller is `gfx_v12_1_early_init` only. IP block is added
+  solely for `IP_VERSION(12, 1, 0)` in `amdgpu_discovery.c`.
+  `early_init` failure sets `total = false` and
+  `amdgpu_device_ip_early_init()` returns `-ENODEV`.
+- [Phase 5] B0 is `rev_id & 0xf == 1` in `amdgpu_gmc_noretry_set()`
+  (`bfeb7b28e9f8`).
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Linux 7.3 tag date is
+  2026-10-18. Patch context matches this file.
+- [Phase 8] Precedent: `8d4d7c5899475` (Cc: stable, initrd) and
+  `24b763d0fb05e` (dracut / boot-time firmware failure) are in this
+  tree.
+- UNVERIFIED: No bugzilla count for this exact GC 12.1 omission. The
+  initrd failure mode is taken from the same driver's documented
+  `MODULE_FIRMWARE` fixes, not from a new report on this patch.
 
 **YES**
 
- drivers/mailbox/ti-msgmgr.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
-index fb3f7e41ac36b..e04b7f721ac8e 100644
---- a/drivers/mailbox/ti-msgmgr.c
-+++ b/drivers/mailbox/ti-msgmgr.c
-@@ -451,12 +451,24 @@ static int ti_msgmgr_send_data(struct mbox_chan *chan, void *data)
- 		data_reg += sizeof(u32);
- 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+index 1fd4db3116051..d7ce1f6a73cd4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -61,6 +61,8 @@
+ #define regCP_HQD_IB_CONTROL_DEFAULT                                              0x00100000
  
--	/* If we are in polled mode, wait for a response before proceeding */
--	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx))
-+	/*
-+	 * If we are in polled mode, wait for a response before proceeding.
-+	 *
-+	 * The message has already been transmitted at this point, so do not
-+	 * report a missing response as a send failure. Doing so would make
-+	 * the mailbox core keep the message queued and submit it again later,
-+	 * after the client has possibly given up on it. The client detects the
-+	 * missing response by itself timing out.
-+	 */
-+	if (ti_msgmgr_chan_has_polled_queue_rx(message->chan_rx)) {
- 		ret = ti_msgmgr_queue_rx_poll_timeout(message->chan_rx,
- 						      message->timeout_rx_ms * 1000);
-+		if (ret)
-+			dev_err(dev, "Queue %s timed out waiting for response: %d\n",
-+				qinst->name, ret);
-+	}
+ MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec.bin");
++MODULE_FIRMWARE("amdgpu/gc_12_1_0_rlc.bin");
++MODULE_FIRMWARE("amdgpu/gc_12_1_0_mec_1.bin");
+ MODULE_FIRMWARE("amdgpu/gc_12_1_0_rlc_1.bin");
  
--	return ret;
-+	return 0;
- }
- 
- /**
+ #define SH_MEM_ALIGNMENT_MODE_UNALIGNED_GFX12_1_0	0x00000001
 -- 
 2.53.0
 
