@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873504;
-	b=eUCqY6b5RdbUETHtrcjyNMBmJncr6DZF/D6tUOiQq1C+ti/S3lCQHvf07/AVnOezmFCr
-	 0SZXDdlFXhUBVA+tR2+R3++hxcuNsLQu09SVpudSwrNB5PzoEf1fRdOhMhxYlyS4GhpVJ
-	 dOzSZBmH3D6sciCVqCA9s2oULo3aV+y3vU5OAxjVvruaHJScbpveX/k9E0p21a1WbKtkm
-	 khVcC9eQwmZo6rsDAmollyzEMGFFTKKJuI3D0Mf2+bSMNVKGV7QQXdKU3XafNcH9sqr0Y
-	 RSFVpXSf19/RflsjAXIN6TCgNyWUaFbgxvZzMAFlYXXk+FPrd8H2wguMa7hnMkBMw3w==
+	t=1797873505;
+	b=xVjDDdC/DHEVb2xqo27gC/GQsWgIiaPt3YzpkiafnOVUWn9w1ySykfkDF3GpNDXQkfq9
+	 Q4OJ7hGBPq9izKf7l1GYYHHnZjfLzV9KOmgJJcSqCMC7MFWn2SJCEiP2CidZ7S+86mwlG
+	 pss0jB/Yz00veJsQTYC9FsWneALv0dGmeaoIincvl29RuCClZscbNniRqzBRcP/2TzGVT
+	 IV0gY2KUN21VrsNI6+L0MzVUj0htzUpfUiRu1HfnRxyys7NWaeZ7l/PSQ94guRGFkrU+K
+	 jzaNtd20fo4guyADibPi+6IC1sPUMsXRc++kX5YiwxMkKircpc7DwYmuQka7dLFt6og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
-	b=EDL8lB2aRB5rRcNfKGHBBhM4gjUjXG7v8sLY2X91BwzBAZQak2AYhONEAzt5i6IQINVp
-	 7LWgv3GIteUFLPsN37EBMA8p6nqiFcs10d5MQXAmhuoB6FhjgA13Tuaz9ovW3B5XYNJ8g
-	 NvLwysxnZt6GwzGX/GBOvoHo4FiK1EaVCAnJJs4dx7Lbv0d/umLJ+xGQQ0pXK8IZJ3Ykm
-	 fUW9foBESZGylHkHa3Uk5jfofyw/KEhKnFHcJluGGKOj2XVKyhS+QsC8ntDQSD1Ont5Ih
-	 qYM/kxc7zm2ic0Zkj1827TBOifmMGN2jYYDGh/0TuTFa6rCrZmNjw87YEeruxOGJPng==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
+	b=dUqD1qNBn8zmuxw01D00rjNRNc3X0ExSpdLDeySeWvjaHPx5Z7ZcVvHn2u9cHdqzgFT0
+	 ci9tbx16GuagKaNOqDzyB821qANcrh0wj4xzaE/YzQoLFyFvwYNjIcZYHhx88qlBEfoqx
+	 y8CP0wlpSOTVBA5WScS7h/TNkJa9cpQWu8/3VOSuTvtC7hhIzLjFwtcnc31k2NIQA/qj4
+	 SQwPSK0Bk9iFFxq6vVvgR77x2uvCqn0X0vGsFD/sht57MrpHuFM+jOfaXflBqv64D6UH4
+	 Do6kTr3shp59hU3XxgWX+vKvxym/5NEg8f0OKw+b91mZiUP8g46z5vUfGUZ9f9jpKPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVLjV/fG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03660894CB;
-	Mon, 21 Dec 2026 17:18:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAC760894E9;
+	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNBl5arY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5312B1F000D9;
-	Mon, 21 Dec 2026 17:18:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVLjV/fG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3574E1F000DA;
+	Mon, 21 Dec 2026 17:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873503;
-	bh=DRSnaNokDr8lVHKupZzrnQtG/BZycR8K8Q0iV0KJq20=;
+	s=k20260515; t=1797873505;
+	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNBl5arYz6j+wUdQ4tXKxoQLZojXcsqLash7SUrxeGVNWcWXVKc83NqUncEkpAjpT
-	 VqmGLIt3jbetmH+49pWM8OP1+WLMJcjBxK3IC09d9IKB/yjGKKDxZP/IiV80HMKPkh
-	 /sP5tVbJwIeMUgWfRWGVHpgHRqvQdY7XEzPPrstOl2/OEWCOKe3RC4PuaW0Eqa1WUL
-	 BjztAgG71q1nfQru9Szap58iMS9RWMr6N+N2WtI18fJdj3dX97lyh7fyDFWVuPPCwt
-	 J8gjuC969gE45P+W5coy56j3x3/60Cv3ugXVPAhF+QoqfolcN4i1RXa3P5yQOlXwtV
-	 UgYDWPm4/NqzQ==
+	b=gVLjV/fG7oB/I2kTYWF7d0pFfjyCHrCveaVR/8sN8QknCCxzGP4SlgHJjdYI0rCgl
+	 p0HbJrF2ZeZ2jrsNT32bw0fNz+cD/ej6R73pSVbueuzvF08jSzAvMWBQLErx7YmBq0
+	 +m/J0vDE8Wd03EwjiRL1kcVECibhnvraPYDv5/cWX4M6KrExqajj8WK29AUEqrbm/u
+	 bWJc2c8PLIYkKUsUnCcv2/lVWMhpKDJslyV+RDlt9I9BxJx5jq8Lm57jb81keGNxE9
+	 M9rfzv0vhFv3fSSeYy31iimfkAyn2LKAMmi/5LgoIpZHyWE3NC0Dcj2GdkFuvz27tL
+	 AZoSy4Onw7w3g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	james.schulman@cirrus.com,
-	david.rhodes@cirrus.com,
-	tanureal@opensource.cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	patches@opensource.cirrus.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: cs42l52: Fix beep input device leak on card re-bind
-Date: Mon, 21 Dec 2026 11:51:20 -0500
-Message-ID: <20261221171316.1184659-165-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix BT scoreboard update for non-C2H paths
+Date: Mon, 21 Dec 2026 11:51:21 -0500
+Message-ID: <20261221171316.1184659-166-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,347 +72,295 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 115a5655bcbbcc79536c00fe07a5ffeffb3ac296 ]
+[ Upstream commit d6c34b67ad5c16159037ee0a7cbde814af7e0275 ]
 
-cs42l52 allocates its beep input device with devm_input_allocate_device()
-from the ASoC component probe, but the associated devres cleanup is tied
-to the underlying I2C device, while cs42l52_free_beep() on the component
-remove path only clears the cs42l52->beep pointer.
+The scoreboard update function was changed to always read from
+scbd_c2h, which is populated only by BTF_EVNT_BT_SCBD C2H events from
+the BT firmware. This caused two problems.
 
-The input device is only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and allocates and registers a new input
-device every time, leaking the previous one and its sysfs/input node.
+First, calling _update_bt_scbd at the NTFY_INIT notification with
+scbd_c2h still zero would set bt->enable.now to 0, overwriting the
+bt-on assumption that _ntfy_init_coex establishes for all chips. Remove
+the NTFY_INIT call to preserve that default.
 
-Allocate the beep device with input_allocate_device() and pair it with
-the component lifecycle: input_free_device() on registration failure and
-input_unregister_device() in cs42l52_free_beep().
+Second, chips whose BT firmware does not send BTF_EVNT_BT_SCBD events
+have scbd_c2h stuck at zero indefinitely, making scoreboard updates
+non-functional. Restore a hardware register read path by adding
+_read_scbd() and an is_c2h flag to _update_bt_scbd. The
+NTFY_RADIO_STATE path passes is_c2h=false to read the hardware
+scoreboard register directly, ensuring correct BT state even without
+C2H support. Pass BTC_ALL_BT so both BT devices are refreshed on
+dual-BT chips.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-6-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `115a5655bcbb` to the checked-out v7.3.6 tree, with one
-teardown-order adjustment.** Each successful card rebind leaves another
-CS42L52 beep input device registered while the I2C codec stays bound.
-The patch fixes that leak. For this tree, remove the `beep` attribute,
-unregister the input device, then call `cancel_work_sync()` before
-clearing the pointer. Unregistering can itself invoke the codec’s sound-
-event callback and queue beep work. [Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1035) · [Input close
-path](/home/sasha/linux-cve/drivers/input/input.c:699)
+Recommendation: **YES** for 7.3.6. This is a small fix for a coexistence
+regression that v7.3 introduced. It applies cleanly and needs nothing
+else first.
 
-### Phase 1 · Commit message
+One process note first: a stray `git apply` in one of my commands wrote
+the fix into the linux-cve worktree's `coex.c`. Its patch-id matched
+d6c34b67ad5c exactly, and I restored the file with `git checkout`.
+Tracked files in that worktree are clean again.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ASoC: cs42l52`. Action `Fix`. The stated
-purpose is to release the beep input device when its sound card is
-unbound. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Link:
-https://patch.msgid.link/20260913101531.2787654-6-
-chancel.liu@oss.nxp.com` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. A
-separate review appears in the mail thread. |
-| 1.3 Body | The author identifies two different lifetimes. Component
-probe registers the input device on every card bind, while devres
-releases it on I2C device teardown. The reported symptom is an
-accumulating input device and sysfs node. The message gives no affected
-version or crash trace. |
-| 1.4 Additional fix | The leak is explicit. Reading the diff reveals a
-second correction. Failed input registration previously cleared
-`cs42l52->beep` and continued to create a writable attribute whose
-callback uses that pointer. The new early return prevents publication of
-that attribute. [Beep attribute and registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:980) |
+## Phase 1: Commit message forensics
+- **1.1** Record: [wifi: rtw89: coex] [fix] the BT scoreboard update
+  gets its value only from C2H events. This breaks the init and radio-
+  state paths.
+- **1.2** Record: Signed-off-by Ching-Te Ku (Realtek coex developer) and
+  Ping-Ke Shih (rtw89 maintainer). Link:
+  patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com. There is
+  no Reported-by, Tested-by, Fixes: or Cc: stable tag.
+- **1.3** Record: The message describes two bugs:
+  - At NTFY_INIT, `scbd_c2h` is still 0, so the update sets
+    `bt->enable.now = 0` and overwrites the "BT on" default.
+  - On chips whose BT firmware does not send BTF_EVNT_BT_SCBD,
+    `scbd_c2h` stays at 0, so scoreboard updates never work.
 
-### Phase 2 · Diff
+  The fix brings back a hardware register read (`_read_scbd`) for the
+radio-state path and removes the INIT call.
+- **1.4** Record: This is an explicit fix for a regression in the 7.3
+  refactor.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/cs42l52.c`, with **7
-insertions and 2 deletions** across `cs42l52_init_beep()` and
-`cs42l52_free_beep()`. |
-| 2.2 Three hunks | **Probe:** switch from managed to ordinary input
-allocation. **Registration failure:** free the unregistered device,
-clear the pointer, log the failure, and return before creating the
-attribute. **Removal:** unregister a successfully registered device
-before clearing the pointer. |
-| 2.3 Mechanism | Clearing the driver’s pointer leaves the input core
-registration intact. `input_unregister_device()` disconnects the
-handlers and removes the registered device. `input_free_device()` is the
-documented counterpart when registration fails. [Input ownership
-contract](/home/sasha/linux-cve/drivers/input/input.c:2363) |
-| 2.4 Quality | The ownership fix is small and follows the input API.
-The submitted removal hunk still cancels work **before** unregistering.
-During disconnect, evdev can close the device, and the input core can
-call the codec to turn off active sound feedback. That callback
-schedules `beep_work`. Moving cancellation immediately after unregister,
-inside the non-NULL guard, drains that work and also avoids cancelling
-an uninitialized work item after allocation failure. [evdev
-cleanup](/home/sasha/linux-cve/drivers/input/evdev.c:1323) · [Sound
-feedback teardown](/home/sasha/linux-cve/drivers/input/input.c:599) ·
-[Codec callback](/home/sasha/linux-cve/sound/soc/codecs/cs42l52.c:974) |
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `coex.c`, +21/-7. It adds `_read_scbd()`,
+  gives `_update_bt_scbd()` an `is_c2h` argument, updates its 3 callers,
+  and changes one condition in `_run_coex()`. Surgical.
+- **2.2** Record:
+  - Both C2H callers pass `true`, so their behaviour is unchanged.
+  - `_run_coex` no longer calls the update at NTFY_INIT.
+  - At NTFY_RADIO_STATE it now reads the hardware register
+    (`chip->btc_sb.n[id].get`) for BTC_ALL_BT instead of the cached
+    `scbd_c2h`.
+  - The old code also passed `false`, which is 0 (BTC_BT_1ST), as the
+    bid. The new code passes BTC_ALL_BT, which loops over both BT
+    devices on dual-BT chips.
+- **2.3** Record: Logic/regression fix. In 7.3, BT state comes from a
+  stale or zero cache.
+  - A zero value sets `bt0.enable.now = 0`.
+  - `_run_coex` then takes `_action_bt_off()`, which does `_set_ant(...,
+    BTC_ANT_WONLY)` and sets policy OFF_BT. The antenna goes to WiFi
+    only and coex protection for an active BT link is dropped.
+- **2.4** Record: The fix is obviously correct. It restores the v7.2
+  behaviour, where `_update_bt_scbd` read the same register through
+  `rtw89_mac_get_sb()`. Regression risk is low.
 
-### Phase 3 · Git history
+## Phase 3: Git history
+- **3.1** Record (git blame):
+  - The `val = bt->scbd_c2h` line comes from 36f90091ee57, "Update
+    scoreboard related logic for dual Bluetooth" (+370/-201).
+  - The NTFY_INIT/RADIO_STATE call comes from 04e91bb237a4.
+  - Both are in v7.3 (`merge-base --is-ancestor`).
+  - v7.2 read the hardware register (checked with `git show
+    v7.2:...coex.c`).
+- **3.2** Record: there is no Fixes: tag. The effective culprit is
+  36f90091ee57, which is in this tree.
+- **3.3** Record: this is patch 4/7 of "coex: update to support newer
+  firmware especially RTL8852C". The other six patches are features or
+  IO offload, and this fix does not depend on them.
+- **3.4** Record: the author does most of the rtw89 coex work and is the
+  author of the culprit commit. The patch came through the maintainer.
+- **3.5** Record: it needs only `btc_sb.n[].get`, `rtw89_read32` and
+  `BTC_ALL_BT`, all present in 7.3.6. `git apply --check` succeeds with
+  offsets only, and after a test apply on a copy of the file all three
+  call sites match the new signature.
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | Blame attributes the current allocation line to the 2018
-component conversion, `9665a74944b3`. The actual lifetime change was
-**`e958f8b806c3`**, which adopted devm allocation and deleted explicit
-unregister. It first appeared in **v3.9**, verified by ancestry against
-v3.8 and v3.9-rc1. The earlier driver unregistered the device before
-cancelling work. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. The introducing
-diff was identified independently, and `git merge-base --is-ancestor`
-confirmed it is in local `HEAD`. |
-| 3.3 Related history | The latest local driver change, `8b08b98796d2`,
-corrects the noise-gate switch bit. Earlier DAPM, GPIO, and component
-conversions leave the beep ownership mismatch present. |
-| 3.4 Author | Chancel Liu has multiple prior ASoC changes in local
-history, including component setup in `fsl-asoc-card` and `cs42xx8`
-codec work. The listed Cirrus codec maintainers are David Rhodes and
-Richard Fitzgerald. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:6245) |
-| 3.5 Prerequisites | The candidate was submitted in a six-patch series.
-The other five patches change other codec drivers. The CS42L52 change
-uses input APIs already available here and builds independently. |
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found the [PATCH rtw-next 4/7] thread. The
+  only reply is Ping-Ke's "7 patch(es) applied" note: no review
+  comments, no NAKs, and no stable nomination.
+- **4.2** Record: posted to linux-wireless and applied by the
+  maintainer.
+- **4.3** Record: b4 also pulled in a related lore thread, "BT connect
+  state differs between scoreboard and bt_info on RTL8851B" (Maxim
+  Skokov, 2026-09-15, kernel 7.3.0-rc1).
+  - The reporter sees WiFi authentication timeouts while A2DP plays, and
+    coex state flipping at NTFY_RADIO_STATE.
+  - They note that scoreboard state lost at driver reload is never
+    restored, because BT firmware only sends an update when something
+    changes.
+  - Ping-Ke replied "We found the problem recently" and attached a test
+    patch; going by the thread, it is this fix.
+  - The reporter confirmed that "the hardware read works". The remaining
+    connect-bit flapping is a separate BT firmware question.
+  - So the reporter does not show that this fix cured their symptom.
+- **4.4** Record: the patch is standalone within its series.
+- **4.5** Record: a lore subject search found no stable discussion. The
+  only other hit is the net 7.4 pull.
 
-### Phase 4 · Mailing list
+## Phase 5: Code semantics
+- **5.1** Record: functions touched are `_update_bt_scbd`, `_read_scbd`
+  (new), `_run_coex`, `btc_fw_event` and `rtw89_btc_c2h_handle`.
+- **5.2** Record: `rtw89_btc_ntfy_init` is called from `core.c:6695` on
+  every core start (interface up or resume).
+  `rtw89_btc_ntfy_radio_state` is called from `core.c` on start/stop and
+  from `ps.c:139/158` on every LPS enter and leave, which is frequent.
+- **5.3** Record: `_reset_btc_var(BTC_RESET_BTINFO)` memsets `bt0` when
+  BT re-enables, which also zeroes `scbd_c2h`. The next radio-state run
+  then reads 0 and marks BT off again.
+- **5.4** Record: reached by normal WiFi operation (power save
+  transitions, interface up) on any rtw89 chip, since all seven set
+  `.scbd = 0x1`. No special privilege is needed.
+- **5.5** Record: n/a.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to **v1,
-patch 5/6**, submitted September 13, 2026. Charles Keepax gave this
-specific patch `Reviewed-by`. `b4` found one revision. The retrieved
-thread contains no objection or reviewer stable nomination.
-[Submission](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-6-chancel.liu@oss.nxp.com/) · [Keepax’s
-review](https://lore.kernel.org/linux-
-sound/aqftzJeCiARDtRiS@opensource.cirrus.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that ASoC maintainers Mark
-Brown and Liam Girdwood, Cirrus maintainers David Rhodes and Richard
-Fitzgerald, Charles Keepax, `linux-sound`, and the Cirrus patches list
-received it. Brown signed off on the commit. |
-| 4.3 Bug report and testing | The commit links to the submission. The
-cover letter explicitly reports hardware verification on **WM8962**. I
-found no CS42L52 hardware test, separate user report, sanitizer report,
-or affected-user count in the retrieved thread. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | WM8962 and CS42L56 have analogous beep changes. The other
-patches address regulator notifier lifetimes. The notifier warning in
-the cover letter belongs to that separate issue. |
-| 4.5 Stable discussion | The targeted stable-list search returned no
-messages. Direct archive requests also encountered access errors, so a
-separate stable discussion remains unverified. |
+## Phase 6: Local tree
+- **6.1** Record: the tree is v7.3.6 and the buggy code is present
+  (`coex.c:7841`, `8476`).
+- **6.2** Record: applies cleanly with offsets. The only 7.3.y change to
+  `coex.c` since v7.3 is 9c749a763bee0, which does not conflict.
+- **6.3** Record: nothing equivalent is in the tree, and no upstream
+  commit references d6c34b67ad5c as a fix-of-fix.
 
-### Phase 5 · Code semantics
+## Phase 7: Subsystem
+- **7.1** Record: rtw89 WiFi driver. IMPORTANT: the RTL8852BE/CE, 8851BE
+  and 8922AE WiFi+BT combo cards are common in laptops.
+- **7.2** Record: coex code is actively developed and the 7.3 refactor
+  was large.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified functions are the codec-local beep
-initialization and removal helpers. |
-| 5.2 Callers | `cs42l52_probe()` calls the initializer.
-`cs42l52_remove()` calls the removal helper. Both are registered ASoC
-component callbacks. [Callback registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1047) |
-| 5.3 Callees | Initialization allocates and registers the input device,
-then creates the codec’s `beep` attribute. Removal deletes the
-attribute, handles pending work, and disables the hardware beep. The
-patch adds input-device cleanup to the failure and removal paths. |
-| 5.4 Reachability | Card registration reaches `snd_soc_bind_card()`,
-link-component probing, and the codec probe. Card unregistration reaches
-`snd_soc_unbind_card()`, link-component removal, and the codec remove
-callback. The codec’s component is registered separately against the I2C
-client device. These paths establish how a card rebind can repeat probe
-while the I2C parent remains bound. [ASoC card
-lifecycle](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [I2C
-component registration](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1217) |
-| 5.5 Siblings | Local `cs42l56.c` and `wm8962.c` both contain the
-managed beep allocation and pointer-only removal pattern described in
-the series. |
+## Phase 8: Impact and risk
+- **8.1** Record: users of an rtw89 combo card with BT in use.
+- **8.2** Record: triggered on every interface start and on power-save
+  transitions while BT is on. Whether a given chip's BT firmware sends
+  the scoreboard C2H changes how long the wrong state lasts.
+- **8.3** Record: MEDIUM-HIGH functional regression. Coex treats active
+  BT as off and puts the antenna in WiFi-only mode, giving BT audio
+  dropouts and WiFi/BT interference. No crash and no data corruption.
+- **8.4** Record: benefit is medium (fixes a coex regression on common
+  hardware in this exact series). Risk is low (28 lines, restores a
+  register read v7.2 already did).
 
-### Phase 6 · Local applicability
+## Phase 9: Synthesis
+- **For:**
+  - It fixes a 7.3-only regression that is present in this tree, and the
+    mechanism can be checked by reading the code.
+  - It is small, standalone, from the vendor, and applies cleanly.
+  - It restores the v7.2 behaviour, and the tester confirmed the
+    hardware read works.
+- **Against:**
+  - The failure is functional, not a crash.
+  - There is no Tested-by showing a user symptom disappears.
+  - It is one patch out of a feature series.
+- **Unresolved:** I did not verify which chips' BT firmware never sends
+  BTF_EVNT_BT_SCBD.
+- **Stable rules checklist:**
+  1. Obviously correct: PASS
+  2. Real bug: PASS
+  3. Important: PASS (a functional regression of BT/WiFi coexistence)
+  4. Small: PASS
+  5. No new features: PASS
+  6. Applies: PASS
+- **Exception category:** none.
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **`v7.3.6`** at
-`1a0388846138`. The Makefile agrees. The managed allocation and missing
-unregister are present in the checkout. [Allocation](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1003) · [Removal](/home/sasha/linux-
-cve/sound/soc/codecs/cs42l52.c:1039) |
-| 6.2 Application | `git apply --check` passed. The only difference
-between the upstream parent’s driver and the local file is the unrelated
-noise-gate bit. Both the submitted patch and the adjusted teardown
-compiled as driver objects against the local tree. |
-| 6.3 Equivalent fixes | The candidate is outside local `HEAD` ancestry.
-Inspection of the live removal path and path-limited history confirmed
-that this tree has no equivalent unregister fix. |
-
-### Phase 7 · Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL, driver-specific.** The change affects
-the Cirrus CS42L52 ASoC codec. `CONFIG_SND_SOC_CS42L52` depends on I2C
-and input support. [Codec Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:1023) |
-| 7.2 Activity | The latest 20 local ASoC codec commits include recent
-control, power-management, clock, and unbind fixes. This particular
-ownership bug predates that activity by many releases. |
-
-### Phase 8 · Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems with a bound CS42L52 codec and an ASoC card
-using it. An attached evdev handler exposes an `eventN` device for each
-registration. [evdev registration](/home/sasha/linux-
-cve/drivers/input/evdev.c:1341) |
-| 8.2 Trigger | Each successful card rebind while the I2C device stays
-bound adds another registration. The leak requires no timing race.
-Driver bind and unbind controls are owner-write-only (`0200`). I found
-no ordinary unprivileged PCM operation that initiates this lifecycle.
-Frequency in deployed systems is unverified. [Driver-core
-controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **MEDIUM for the demonstrated leak.** Old registrations
-and their nodes accumulate until I2C teardown. The broken sysfs
-registration-error path gives a second concrete reason to fix the
-driver. No CS42L52 crash or system-wide exhaustion was verified. |
-| 8.4 Trade-off | The benefit is concrete on every affected rebind.
-Regression risk is low with unregister-before-cancel ordering. The
-change is confined to this driver’s setup and teardown and introduces no
-ABI or dependency. |
-
-### Phase 9 · Synthesis
-
-**9.1 Record:** The case for inclusion is the long-standing, repeatable
-resource leak, the registration-error correction, independent review,
-clean application, and successful object builds. The concerns are the
-submitted teardown order and the lack of direct CS42L52 hardware
-testing. The order can be corrected locally without expanding the
-patch’s scope.
-
-**9.2 Record:**
-
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL as submitted** on teardown
-ordering. The adjusted version compiled and passed focused ownership
-tests. CS42L52 hardware behavior remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS.** The old registered
-input device survives card removal. |
-| 3. Important issue | **PASS.** Repeated rebinds accumulate kernel
-resources and user-visible input nodes. |
-| 4. Small and contained | **PASS.** One driver, two helpers, `+7/−2`
-upstream. |
-| 5. No new features or APIs | **PASS.** It pairs existing allocation,
-registration, and release APIs. |
-| 6. Applies to the local tree | **PASS.** Exact diff applies cleanly.
-The ordering adjustment also builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime bug fix.
-
-**9.4 Record:** Include the ownership fix in v7.3.6 with the final work
-cancellation after input unregister.
-
-### Verification
-
-- **Phase 1:** Matched the supplied subject, body, and complete trailers
-  against `git show 115a5655bcbb`. Read `beep_store()` and the
-  registration failure branch to verify the additional error-path
-  finding.
-- **Phase 2:** Checked the full diff, its `--numstat`, the input API
-  contract, and `checkpatch.pl`. Traced unregister through evdev
-  disconnect, input close, sound feedback, and the codec’s
-  `schedule_work()` call. The workqueue documentation confirms that
-  `cancel_work_sync()` permits a later enqueue. [Workqueue
-  contract](/home/sasha/linux-cve/kernel/workqueue.c:4585)
-- **Phase 3:** Ran targeted blame, path-limited pickaxe, file and author
-  histories, and ancestry checks. Read the original driver, the managed-
-  allocation conversion, and the later component conversion. An initial
-  two-ref shorthand lookup failed; named-ref and path-limited lookups
-  resolved the upstream commit and release ancestry.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read the 12-message thread, including the cover letter,
-  Keepax’s review, and Brown’s reply. Direct web access failed, but `b4`
-  retrieved the thread. The stable-only `lei` query returned no
-  messages; direct stable archive queries returned HTTP 403/404.
-- **Phase 5:** Used `git grep` and source inspection because semcode was
-  unavailable. Checked the codec callbacks, card bind/unbind paths, I2C
-  parent assignment, input registration and disconnect, and the two
-  sibling drivers.
-- **Phase 6:** Verified the tag, Makefile, local source, ancestry,
-  parent-to-local diff, and clean patch application. Built both variants
-  in temporary directories and confirmed the compiled upstream variant
-  references the expected input release functions. The driver in the
-  checkout was left untouched.
-- **Phases 7–8:** Read `MAINTAINERS`, Kconfig, the latest 20 codec
-  commits, driver-core bind permissions, and evdev node creation. The
-  running environment exposed no CS42L52 I2C driver for a hardware
-  rebind test.
-- **Phase 9:** Checked the local stable rules. A temporary userspace
-  harness ran the actual patched helpers with mocked input and sysfs
-  operations. Both variants passed repeated bind/remove, input
-  registration failure, and attribute creation failure. These tests
-  verified ownership accounting. The teardown-order finding comes from
-  the kernel call path. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
+## Verification
+- [Phase 1] Read the commit message and tags. No Reported-by, Fixes: or
+  stable tag.
+- [Phase 2] Read the diff and confirmed `_action_bt_off()` sets
+  BTC_ANT_WONLY when `bt0.enable.now == 0` (`coex.c:8509`).
+- [Phase 3] `git blame`: the culprit lines are from 36f90091ee57 and
+  04e91bb237a4, both ancestors of v7.3 and present here. v7.2's
+  `_update_bt_scbd` used `_read_scbd()`.
+- [Phase 3] The upstream fix is d6c34b67ad5c on origin/master
+  (v7.4-rc4+). No follow-up commit references it.
+- [Phase 4] `b4 dig`: found the series thread with no objections. A lei
+  query found the RTL8851B report thread and the test patch exchange.
+- [Phase 5] Callers: `core.c:6695` (init); `core.c:6718/6739` and
+  `ps.c:139/158` (radio state). The `_reset_btc_var` memset zeroes
+  `scbd_c2h`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. The
+  patch-id of the test-applied diff matched the upstream commit, and the
+  file was then restored.
+- UNVERIFIED: which chips lack BT scoreboard C2H events, and whether a
+  user-reported symptom goes away with this fix alone.
 
 **YES**
 
- sound/soc/codecs/cs42l52.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 28 +++++++++++++++++------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-diff --git a/sound/soc/codecs/cs42l52.c b/sound/soc/codecs/cs42l52.c
-index c55ae3532682f..f99609b5f3b8a 100644
---- a/sound/soc/codecs/cs42l52.c
-+++ b/sound/soc/codecs/cs42l52.c
-@@ -1000,7 +1000,7 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
- 	struct cs42l52_private *cs42l52 = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index 8962b46dfe91b..28c02be94df90 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1001,7 +1001,7 @@ static void _run_coex(struct rtw89_dev *rtwdev,
+ 		      enum btc_reason_and_action reason);
+ static void _write_scbd(struct rtw89_dev *rtwdev, u8 bid, u32 val, bool state);
+ static u8 _sned_h2c_w2bscbd(struct rtw89_dev *rtwdev, bool force_exec, u8 bid);
+-static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid);
++static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h);
+ static const char *id_to_h2c(u32 id);
  
--	cs42l52->beep = devm_input_allocate_device(component->dev);
-+	cs42l52->beep = input_allocate_device();
- 	if (!cs42l52->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -1021,8 +1021,10 @@ static void cs42l52_init_beep(struct snd_soc_component *component)
- 
- 	ret = input_register_device(cs42l52->beep);
- 	if (ret != 0) {
-+		input_free_device(cs42l52->beep);
- 		cs42l52->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
+ static void _reset_h2c_macro(struct rtw89_btc *btc)
+@@ -3613,7 +3613,7 @@ void btc_fw_event(struct rtw89_dev *rtwdev, u8 evt_id, void *data, u32 len)
+ 				    "[BTC], %s() bt%d:c2h->0x%08x, rb->0x%08x\n",
+ 				    __func__, i, bt->scbd_c2h, bt->scbd_rb);
+ 			bt->scbd_c2h = bt->scbd_rb;
+-			_update_bt_scbd(rtwdev, i);
++			_update_bt_scbd(rtwdev, i, true);
+ 			btc->dm.scbd_b2w_update = false;
+ 		}
  	}
+@@ -7819,7 +7819,21 @@ static void _update_bt_ctrl_lps(struct rtw89_dev *rtwdev)
+ 	}
+ }
  
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -1038,7 +1040,10 @@ static void cs42l52_free_beep(struct snd_soc_component *component)
+-static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
++static u32 _read_scbd(struct rtw89_dev *rtwdev, u8 id)
++{
++	const struct rtw89_chip_info *chip = rtwdev->chip;
++	u32 val;
++
++	if (!chip->scbd)
++		return 0;
++
++	val = rtw89_read32(rtwdev, chip->btc_sb.n[id].get);
++	rtw89_debug(rtwdev, RTW89_DBG_BTC,
++		    "[BTC], read scbd bt%d: 0x%08x\n", id, val);
++	return val;
++}
++
++static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h)
+ {
+ 	struct rtw89_btc_bt_link_info *bt_2g, *bt_56g;
+ 	struct rtw89_btc *btc = &rtwdev->btc;
+@@ -7852,7 +7866,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
+ 		if (!(rtwdev->chip->para_ver & BTC_FEAT_DUAL_BT) && id == BTC_BT_2ND)
+ 			break;
  
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&cs42l52->beep_work);
--	cs42l52->beep = NULL;
-+	if (cs42l52->beep) {
-+		input_unregister_device(cs42l52->beep);
-+		cs42l52->beep = NULL;
-+	}
+-		val = bt->scbd_c2h;
++		val = is_c2h ? bt->scbd_c2h : _read_scbd(rtwdev, id);
  
- 	snd_soc_component_update_bits(component, CS42L52_BEEP_TONE_CTL,
- 			    CS42L52_BEEP_EN_MASK, 0);
+ 		if (val == 0xffffffff) {
+ 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
+@@ -8488,8 +8502,8 @@ void _run_coex(struct rtw89_dev *rtwdev, enum btc_reason_and_action reason)
+ 
+ 	_update_run_ctrl_info(rtwdev);
+ 
+-	if (reason == BTC_RSN_NTFY_INIT || reason == BTC_RSN_NTFY_RADIO_STATE)
+-		_update_bt_scbd(rtwdev, false);
++	if (reason == BTC_RSN_NTFY_RADIO_STATE)
++		_update_bt_scbd(rtwdev, BTC_ALL_BT, false);
+ 
+ 	dm->freerun = false;
+ 	dm->cnt_dm[BTC_DCNT_RUN]++;
+@@ -9829,7 +9843,7 @@ void rtw89_btc_c2h_handle(struct rtw89_dev *rtwdev, struct sk_buff *skb,
+ 		rtw89_debug(rtwdev, RTW89_DBG_BTC,
+ 			    "[BTC], handle C2H BT%d SCBD with data 0x%08x\n",
+ 			    bid, bt->scbd_c2h);
+-		_update_bt_scbd(rtwdev, bid);
++		_update_bt_scbd(rtwdev, bid, true);
+ 		_run_coex(rtwdev, BTC_RSN_UPDATE_BT_SCBD);
+ 		break;
+ 	case BTF_EVNT_BT_PSD:
 -- 
 2.53.0
 
