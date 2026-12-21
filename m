@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875095;
-	b=pDFwZ9ip+F6LnfNnZCmPZwzyLq7JjA79QgOeqeKP3jnoSKfG01pOgaJy0ZzEu3CVCTqR
-	 keelOYQhcS4E1SWAe+xVujdp4831pqGnLaCyCiLRaiM9uQWZ7u9rUqo/ih7KB5u5vWsks
-	 wj7rptBk+7IyVOvwdP3CDt8uorN+bhEv/LD+xHNFEXjUCm9ShF8t6ELlzRcd++Io1AG8l
-	 +GZv+BR4dwOsnplVkr1LJEcBVHi4gAfVmDgwc0kj8kobYbZ/iv8xsJ17U5hPBNdsJy17Z
-	 HW02OuMaxmZ8mIoeU13yn5irDYem22jVsn3uvzTI9MOSo3bZ3jVFUOcHxTud6SlmUMw==
+	t=1797875096;
+	b=M7aw9DuSDxLXQ7o/ClPTvKKrWwNKm4lJyRGUjkmHQbVLKkj7d9TcsaKwQond14/m7kSf
+	 xKk3EIxXz/rvwO/ooXnINP3dMYzTUz0eTNbesnCDpHYQKiSlezuovDqLmxhlgJQ8E7z1L
+	 DY/9s7YaHBgJ2Zd8EjwW7glXqTlvEWu2cuQVYGBE6ywewdB/ewE1GJGYOjgzHsfwHb1Qb
+	 WKZ6BuPeOdlMYRPwAIVAOSgRQO6FXrkwxYwttwy+eRCYxMvt0Vtl1OcWyKyfo59Wv1QaG
+	 qf8HSkBxxzj0wps8Q57kqmx1E4dCptayHXGjsRJ58qkASH4WXP8qhAB9L//fm9GGzcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875096;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
-	b=5SPVl2dgQrKxLU1HgavjMbkgxRIZTqEgUG+u0XqdLGYBMXpeIVk09w2HDMH0x26+DQy/
-	 eM5c6wM/fTj3hDfAv/TmSHXEMsHuLrQfcZtx0UhXbigtzbeVwZLa3XvMVYprMmi16GvKL
-	 u+AcfStim5JsYKlsxr5wD4wo6ibU4cFlQLGHP/t5w4GEr5ooKjB0hiFoT9PjWppWnPTU1
-	 fOITt8HZDQ0uVlrl6sWLLItkV6k6XddoBc+o4KYfjzcpk+TXfHGFxB4YeUWi6fDbzLxnJ
-	 Kh9cymK2/k5aHwsdVVDNYo9Ly5OiOuw7rkT1ZUqkMqBw2UOJ9bVIdjoRP8t9KU1VnzQ==
+	bh=dRs/4U+OnYGaU6PbAFckDgpmmHedU2utlREjdFghWo0=;
+	b=5IqlQ3zrkojqvZeFkS20eobFHQV6Jvmr4Y08/ydsp7FqqjUF/cNB3mEi2ldyvmPZToI7
+	 y6zdPwT23U9ycIYUHYy3ehGq+mz2Gjk4JqDFan3WEFWhxBhposZfVTtnY+AbxuoSHV3+w
+	 nj7LyxFDl6Pvb69ydQd41naiD30zX/UHEi+7RxFQFeLXUbNTlfXpZu+0G/WQBywDNtUmD
+	 Jz2mqYFBkbwCEuKDJ05oQFSrfpSdoXEyWHTY7cRibLQ9TyO6qhWl1IZtONGAzqtHEs/1Y
+	 C10wVj5hMKdsTjDDNiKq0qltpJ7OE4cvAAT8cpMyfSXKlVNbwZYNVH+bAc+6Ex/YgYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEEodTfo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BFB66073B75;
-	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCE5F608901A;
+	Mon, 21 Dec 2026 17:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ+40YeJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E6471F000E8;
-	Mon, 21 Dec 2026 17:44:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEEodTfo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7493D1F00ACA;
+	Mon, 21 Dec 2026 17:44:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875095;
-	bh=rZBuy8qk8Mhd2O+DMKPj3xgXKFInBilZ/DMmwkpakws=;
+	s=k20260515; t=1797875096;
+	bh=dRs/4U+OnYGaU6PbAFckDgpmmHedU2utlREjdFghWo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQ+40YeJcQu2zOCLQQAP7cHky5vDB6R7jkN6oySam/6NV0WE1LLZMQB9x3U/CyVOn
-	 MwszjhJdOOmQsuogLb+LzAuVIRgMeNuHQlYfiVlYmsCnyrccI4FbaZ69rc5DozRSvS
-	 y5LLBj47uM21LQ0Ytd9BGKqYr6jY/WEkw+7TFpYnCyceShLBZXflNWNzrMchhWkHXf
-	 zfeyBSWi5Bg3MB75GwBApalp0mrQU30TEtpkBpOtsk7ZGKdP0SZ/Q14mHcXGLCw+Jt
-	 ewvzrW4R81K5iGsyOweKjavBZTTcYssFlNZZyweu1J24rhVMe6XoCG/lz4p2Nou2Hb
-	 EQDfWH35+vATw==
+	b=cEEodTfoC47QEetz4nzhhpMRqOUMG5ZUYlTzH1MyW8hadMB/cOsa+aNG+tOEmBeaX
+	 7KAuSkmSxR4aONXh7zhZ394e7I1TWAcsxAn+gAed2qPHJ4Xkmd2TSVSZN0ISW6kIno
+	 Qv1v081OCaKOvadq0V60oTPPr5zwirlRnLQKxCZOGRmetNGlBMaZPOBOLMV8Bj9yY6
+	 pbrYk+XpUw3anHcy/JlwS5EtmAdvnf7mDX9OmV+Zrkx8TMk2llMw8eUK2mwMWp3Fgd
+	 AvYVsXd/ktg3XFhgxYasy07htkx+ddE6WpidjBR+jaf27K7G6yyFt8CKL9GjJEoip7
+	 1k2iqjKg4hKdg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+Cc: Alistair Popple <apopple@nvidia.com>,
+	Gary Guo <gary@garyguo.net>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sumit.garg@linaro.org,
-	jejb@linux.ibm.com,
-	zohar@linux.ibm.com,
-	dhowells@redhat.com,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	wedsonaf@gmail.com,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] KEYS: trusted: TEE: Disable sysfs bind attributes
-Date: Mon, 21 Dec 2026 12:05:53 -0500
-Message-ID: <20261221171316.1184659-1038-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] rust: auxiliary: let registration_data_with() closures return covariant sub-fields
+Date: Mon, 21 Dec 2026 12:05:54 -0500
+Message-ID: <20261221171316.1184659-1039-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,313 +73,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Alistair Popple <apopple@nvidia.com>
 
-[ Upstream commit a361f81c2db79f92e5af145d7728ab757d81f55d ]
+[ Upstream commit 4075acc9d489cc6aaa37e3f4930943f32a60e7e4 ]
 
-Suppress sysfs bind and unbind attributes on trusted_key_driver so that
-userspace cannot unbind the driver and unregister key_type_trusted while
-the trusted module remains loaded.
+The closure passed to registration_data_with() currently receives
+`Pin<&'a F::Of<'a>>` with `'a` universally quantified. This prevents the
+closure from returning references derived from the registration data,
+even for sub-fields that are covariant in their lifetime, because the
+compiler cannot relate `'a` to any lifetime the caller knows about.
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Tie the outer reference to the `&self` lifetime instead, i.e. pass
+`Pin<&'this F::Of<'a>>`. This gives the closure the implied bound
+`'a: 'this`, so covariant sub-fields such as `&'a T` can be coerced to
+`'this` and returned directly, while invariant fields still cannot be
+coerced and therefore cannot escape with an incorrect lifetime.
+
+This allows auxiliary child drivers to project covariant data out of
+invariant registration data without having to wrap every use in a
+closure.
+
+Link: https://lore.kernel.org/nova-gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/
+Suggested-by: Gary Guo <gary@garyguo.net>
+Signed-off-by: Alistair Popple <apopple@nvidia.com>
+Link: https://patch.msgid.link/20260909064506.910162-2-apopple@nvidia.com
+Co-developed-by: Danilo Krummrich <dakr@kernel.org>
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `a361f81c2db7` to the checked-out **v7.3.6**
-tree. A privileged sysfs unbind of one TEE client unregisters the global
-`trusted` key type while the module remains loaded. On this tree,
-unregistration marks existing keys of that type dead and destroys their
-payloads. Rebinding can restore the type for new keys, but it cannot
-restore those live key instances. The patch closes that administrative
-path with one driver flag and applies cleanly. [TEE
-driver](/home/sasha/linux-cve/security/keys/trusted-
-keys/trusted_tee.c:247) · [Key-type unregistration](/home/sasha/linux-
-cve/security/keys/key.c:1263) · [Payload destruction](/home/sasha/linux-
-cve/security/keys/gc.c:366)
+**Backport `4075acc9d489c` to the checked-out v7.3.6 tree.** Its safe
+Rust accessor lets a callback assume that a temporary device borrow has
+the lifetime of invariant registration data. Gary Guo identified a
+possible use-after-free during destruction as a consequence. A local
+compiler check confirmed the decisive point: v7.3.6 accepts a callback
+that requires those lifetimes to be equal, and the patched signature
+rejects it. The sole in-tree auxiliary caller only reads data. I found
+no observed crash or unprivileged trigger. [Local
+accessor](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:317) · [Guo’s
+review and follow-up](https://lkml.iu.edu/2610.2/08348.html)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `KEYS: trusted: TEE`. Action `Disable`. The
-  stated intent is to prevent userspace from manually detaching the
-  trusted-key driver through sysfs.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Sumit Garg
-  <sumit.garg@oss.qualcomm.com>` and `Signed-off-by: Jarkko Sakkinen
-  <jarkko@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author identifies a lifetime mismatch. Userspace
-  can trigger device removal and key-type unregistration independently
-  of module unload. The message gives no affected version, crash trace,
-  or incident report.
-- **1.4 Record:** This is an explicit behavioral fix. The important
-  consequence established from the local code is that unregistering the
-  type also invalidates existing keys. [Submitted patch](https://lore.ke
-  rnel.org/keyrings/20261112040242.247168-9-jarkko@kernel.org/) · [Local
-  key garbage collector](/home/sasha/linux-cve/security/keys/gc.c:226)
+- **1.1 Record:** Subsystem `rust: auxiliary:`. Action `let`. The stated
+  intent is to let closures return references to covariant fields of
+  registration data.
+- **1.2 Record:** The complete trailers, in order, are `Link:` to the v5
+  discussion, `Suggested-by: Gary Guo <gary@garyguo.net>`, `Signed-off-
+  by: Alistair Popple <apopple@nvidia.com>`, `Link:` to the v6
+  submission, `Co-developed-by: Danilo Krummrich <dakr@kernel.org>`, and
+  `Signed-off-by: Danilo Krummrich <dakr@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  stable `Cc` trailers. [v5 discussion](https://lore.kernel.org/nova-
+  gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/) · [v6 submission](https://
+  patch.msgid.link/20260909064506.910162-2-apopple@nvidia.com)
+- **1.3 Record:** The body describes a compile-time limitation. The
+  callback’s return type cannot express a field reference tied to the
+  caller’s device borrow, so the driver must use the field inside the
+  closure. The body names no affected release and reports no crash,
+  diagnostic trace, or reproduction.
+- **1.4 Record:** There is also a safety fix. The same signature that
+  prevents a valid return allows the callback to assume an invalid
+  lifetime relationship for invariant data. Guo identified this second
+  effect in review. [Safety review](https://lists.openwall.net/linux-
+  kernel/2026/10/19/2452)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `security/keys/trusted-keys/trusted_tee.c`,
-  with two lines added and one removed. The sole hunk modifies the
-  static `trusted_key_driver` initializer. No function body changes.
-- **2.2 Record:** Previously the zero-initialized `suppress_bind_attrs`
-  field allowed the driver core to publish `bind` and `unbind`. Setting
-  it to `true` skips publication of both files at registration. The
-  `.name` edit changes alignment only.
-- **2.3 Record:** The bug category is object lifetime and availability.
-  A device-level control can tear down a system-wide key type. The fix
-  prevents that specific teardown path.
-- **2.4 Record:** The implementation is surgical. Automatic attachment
-  has a separate condition in `bus_add_driver()`. The compatibility cost
-  is that administrators lose both manual controls for this driver.
-  [Driver registration and attribute creation](/home/sasha/linux-
-  cve/drivers/base/bus.c:775) · [Flag definition](/home/sasha/linux-
-  cve/include/linux/device/driver.h:107)
+- **2.1 Record:** One file, `rust/kernel/auxiliary.rs`, with **11
+  additions and 6 deletions**. The only changed function is
+  `Device<Bound>::registration_data_with`.
+- **2.2 Record:** The first hunk documents which references a callback
+  may return. The second changes `Pin<&'a F::Of<'a>>` to `Pin<&'this
+  F::Of<'a>>`, ties `'this` to `&self`, and updates the safety comment.
+  The function still calls `registration_data_pinned::<F>()?` and then
+  `f(pinned)`. The patch changes the compile-time contract on the normal
+  access path.
+- **2.3 Record:** The bug category is **Rust lifetime soundness**. With
+  the old signature, a callback can rely on the outer borrow and the
+  invariant data’s lifetime being identical. The new signature requires
+  it to work for an independently quantified inner lifetime. This
+  removes the equality assumption and permits a covariant field to be
+  borrowed for `'this`. [Patched API documentation](https://rust.docs.ke
+  rnel.org/kernel/auxiliary/struct.Device.html)
+- **2.4 Record:** The fix is surgical. In compile-only tests using the
+  actual old and new methods, an ordinary read compiled with both, a
+  covariant-field return compiled only with the patch, and a callback
+  requiring equal lifetimes compiled only with the old method. This
+  identifies the source-compatibility risk precisely: callbacks relying
+  on the old equality can stop compiling.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the registration, unregistration, and
-  original driver initializer to Sumit Garg’s `0a95ebc91305a`, *KEYS:
-  trusted: Introduce TEE based Trusted Keys*. It is an ancestor of
-  `HEAD`. The file is absent at `v5.12` and present at `v5.13-rc1`,
-  making v5.13 its first final release.
-- **3.2 Record:** The candidate has no `Fixes` target. I verified the
-  introducing commit independently through blame, its diff, release
-  tags, and ancestry.
-- **3.3 Record:** Local commits `7b7e532b58e89` and `c6ef3e90575b7`
-  migrated the driver to TEE-specific registration and bus callbacks.
-  Both are present. Upstream, the candidate follows `f8b462c497549` for
-  static-call initialization and `b8d381d5ed798` for session lifetime.
-- **3.4 Record:** Jarkko Sakkinen is a listed trusted-keys maintainer
-  and a recurring contributor to this directory. Sumit Garg is the
-  listed trusted-keys TEE maintainer and wrote the original backend.
-  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:14457) · [TEE
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14496)
-- **3.5 Record:** Neither neighboring upstream change is an ancestor of
-  local `HEAD`. Neither is required for this flag. The local driver
-  already embeds `struct device_driver`, and the local driver core
-  already honors the field. Parent-device teardown remains a separate
-  issue.
+- **3.1 Record:** Blame attributes the entire original method to
+  `491784c54cc10`, *rust: auxiliary: add registration_data_with() for
+  ForLt types*. Ancestry checks place its introduction in the v7.3
+  development cycle, by v7.3-rc1, and confirm it is in local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. Inspecting the
+  introducing commit independently confirmed that it deliberately opened
+  the closure accessor to non-covariant data and relied on the closure’s
+  lifetime bound for safety.
+- **3.3 Record:** Local file history includes registration-data
+  generalization, the `CovariantForLt` split, device-ID changes, and
+  module reorganization. The candidate is patch 1 of 13, but the
+  accessor change stands alone.
+- **3.4 Record:** Alistair Popple has prior local Rust PCI contributions
+  and authored related Nova changes. The local `MAINTAINERS` entry names
+  co-developer Danilo Krummrich as an auxiliary-bus maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:4374)
+- **3.5 Record:** The required `ForLt` accessor and pinned-data helper
+  are present. The later Nova consumer, `6e70b1719991`, uses the new
+  signature. The dependency runs from Nova to this patch.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig -c` matched RFC v3, and `-a` found v1 through
-  v3. A subject search found v4 through v6 as well. The v6 posting,
-  patch 8 of 13, has the **same Git patch ID** as the candidate. The
-  later v7 series omitted this hunk and proposed a separate change to
-  key-type unregistration. [Initial
-  submission](https://lore.kernel.org/linux-
-  integrity/20261102121518.1197453-2-jarkko@kernel.org/) · [b4 match](ht
-  tps://lore.kernel.org/keyrings/20261105005311.804098-7-
-  jarkko@kernel.org/) · [v6 patch](https://lore.kernel.org/keyrings/2026
-  1112040242.247168-9-jarkko@kernel.org/) · [v7 follow-up](https://lore.
-  kernel.org/keyrings/20261129170543.2915157-13-jarkko@kernel.org/)
-- **4.2 Record:** `b4 dig -w` confirmed that the recipients included
-  Sumit Garg, David Howells, James Bottomley, Mimi Zohar, `keyrings`,
-  and `linux-integrity`. Garg explicitly reviewed v5, and v6 carries his
-  trailer. I found no patch-specific NAK or request for a change in the
-  reviewed replies. [Garg’s
-  review](https://lore.kernel.org/keyrings/avF19RckYZWu_3FD@sumit-
-  xelite/)
-- **4.3 Record:** The commit provides no reporter or bug link. I found
-  no user incident, affected-user count, or hardware test report for
-  this hunk in the retrieved discussion.
-- **4.4 Record:** The series covered key garbage collection and module
-  pinning. Its cover letter distinguishes the static-call ordering fix,
-  TEE session synchronization, and suppression of the sysfs attributes.
-  Only the last behavior is under consideration here. [Series cover
-  letter](https://lists.openwall.net/linux-kernel/2026/11/12/569)
-- **4.5 Record:** I found no explicit stable nomination or objection for
-  this hunk in the retrieved replies. Direct queries to the stable
-  archive returned HTTP 403, including on retry, so a separate stable-
-  list discussion remains unverified.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v6 01/13**.
+  It found series revisions v1 through v6. The cover letter identifies
+  this accessor change as new in v6. On October 19, Guo identified the
+  lifetime problem and asked for a standalone fix. Three minutes later
+  he asked readers to ignore his message after noticing the patch had
+  merged. His follow-up gave no technical correction. The retrieved
+  thread contains no NAK or explicit stable nomination. [Series
+  cover](https://lore-kernel.gnuweeb.org/nova-
+  gpu/20260909064506.910162-1-apopple%40nvidia.com/) · [Both October
+  messages](https://lkml.iu.edu/2610.2/08348.html)
+- **4.2 Record:** `b4 dig -w` lists all three local auxiliary-bus
+  maintainers: Greg Kroah-Hartman, Rafael J. Wysocki, and Danilo
+  Krummrich. Gary Guo, the Rust for Linux and Nova lists, `dri-devel`,
+  and LKML were also recipients. Krummrich reported testing a diff whose
+  auxiliary-file before and after blob IDs match the candidate. [Tested
+  diff](https://lore.kernel.org/nova-
+  gpu/DL3WPTVM033J.33RWYCZOC67Z1@kernel.org/)
+- **4.3 Record:** The commit links lead to design and testing
+  correspondence. Guo’s later message gives a safety analysis. An
+  automated reviewer separately questioned lifetime handling during
+  unregister. This patch does not change unregister, and that separate
+  allegation contributes no weight to the verdict. No affected-user
+  count or runtime incident was established.
+- **4.4 Record:** The series adds a Nova driver API and GPU-information
+  ioctl. The cover also mentions a Rust debug-assertions build issue
+  handled by a separate patch. Neither the ioctl nor that build fix is
+  needed to backport this method change. [Series cover](https://lore-
+  kernel.gnuweeb.org/nova-
+  gpu/20260909064506.910162-1-apopple%40nvidia.com/)
+- **4.5 Record:** Stable-archive mirror searches for the exact subject
+  phrase and commit prefix found no match. Direct lore requests were
+  intermittently unavailable, so this establishes only what the
+  retrieved records show.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The changed object is `trusted_key_driver`. Its
-  relevant callbacks are `trusted_key_probe()` and
-  `trusted_key_remove()`. The patch changes neither body.
-- **5.2 Record:** `init_trusted()` selects the backend and calls its
-  initializer. `trusted_tee_init()` registers `trusted_key_driver`. The
-  TEE bus dispatches probe and remove through that driver’s callback
-  table. [Backend selection](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_core.c:376) · [TEE bus
-  callbacks](/home/sasha/linux-cve/drivers/tee/tee_core.c:1445)
-- **5.3 Record:** Probe opens the TEE context and session, then
-  registers `key_type_trusted`. Remove unregisters the type before
-  closing the session and context. The key core removes the type from
-  its lookup list and runs garbage collection. [Probe and
-  remove](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:205) · [Unregistration](/home/sasha/linux-
-  cve/security/keys/key.c:1267)
-- **5.4 Record:** The verified path is `unbind_store()` → device detach
-  → `device_remove()` → TEE bus remove → `trusted_key_remove()`.
-  Existing trusted keys are marked dead. A subsequent `add_key()` for
-  `"trusted"` reaches a failed type lookup, which the creation path maps
-  to `-ENODEV` while the type is absent. [Sysfs
-  handler](/home/sasha/linux-cve/drivers/base/bus.c:235) · [Driver-core
-  removal](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Key
-  creation](/home/sasha/linux-cve/security/keys/key.c:835)
-- **5.5 Record:** The DCP and CAAM trusted-key backends unregister the
-  type in their backend exit paths. Other drivers also use
-  `suppress_bind_attrs` to opt out of manual binding. [DCP
-  exit](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_dcp.c:354) · [CAAM exit](/home/sasha/linux-
-  cve/security/keys/trusted-keys/trusted_caam.c:181) · [Another driver
-  using the flag](/home/sasha/linux-
-  cve/drivers/firmware/qcom/qcom_scm.c:2986)
+- **5.1 Record:** `auxiliary::Device<Bound>::registration_data_with` is
+  the only modified method. `registration_data_pinned` appears in the
+  diff’s context header.
+- **5.2 Record:** The only invocation of this **auxiliary** method in
+  tracked local source is in the Rust auxiliary-driver sample. The DRM
+  ioctl match calls a distinct method with the same name. [Sample
+  call](/home/sasha/linux-cve/samples/rust/rust_driver_auxiliary.rs:163)
+  · [DRM call](/home/sasha/linux-cve/rust/kernel/drm/ioctl.rs:198)
+- **5.3 Record:** The auxiliary accessor calls
+  `registration_data_pinned`, which checks for missing data (`ENOENT`),
+  verifies `TypeId` (`EINVAL` on mismatch), borrows the pinned
+  allocation, and projects its data field. The wrapper then invokes the
+  callback. Registration owns that allocation and releases it during
+  teardown. [Helper](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:274)
+  · [Teardown](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:562)
+- **5.4 Record:** The verified call chain is auxiliary bus probe → Rust
+  adapter `probe_callback` → sample `AuxiliaryDriver::probe` →
+  `ParentDriver::connect` → accessor. The sample locks its data, reads
+  the parent device reference, logs, and returns `()`. It does not
+  retain the callback borrow. No userspace path to the reported failure
+  was verified. [Bus entry](/home/sasha/linux-
+  cve/drivers/base/auxiliary.c:210) · [Rust adapter](/home/sasha/linux-
+  cve/rust/kernel/auxiliary.rs:84) · [Sample probe](/home/sasha/linux-
+  cve/samples/rust/rust_driver_auxiliary.rs:44)
+- **5.5 Record:** The adjacent direct accessor requires
+  `CovariantForLt`. The separate DRM accessor has a similar equal-
+  lifetime signature under its own registration contract. This candidate
+  changes only the auxiliary accessor. [Direct
+  accessor](/home/sasha/linux-cve/rust/kernel/auxiliary.rs:342) · [DRM
+  accessor](/home/sasha/linux-cve/rust/kernel/drm/device.rs:421)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local Makefile agrees. The initializer omits the
-  flag, and the remove callback unregisters the type. [Local
-  initializer](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:261)
-- **6.2 Record:** `git apply --check --verbose` succeeded at a 44-line
-  offset. I applied the unmodified commit diff to a temporary copy and
-  compiled both original and patched driver objects against this
-  checkout. GDB read the field as `false` before and `true` after. The
-  compiled `.text` was identical, and `.data` differed by exactly one
-  byte.
-- **6.3 Record:** The local file history, initializer, and driver-core
-  gate show no equivalent suppression. The checkout’s own `.config`
-  disables trusted keys and TEE. The object builds were targeted compile
-  checks, and I did not run a live OP-TEE test.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. The original
+  signature is present at line 319. [Local signature](/home/sasha/linux-
+  cve/rust/kernel/auxiliary.rs:319)
+- **6.2 Record:** **Clean apply.** The entire local `auxiliary.rs` blob
+  matches the candidate’s preimage, `60dfbec8f3302`. `git apply --check
+  --verbose` succeeded without adjustment.
+- **6.3 Record:** The file comparison, current signature, and path-
+  limited history show that this checkout has no equivalent correction
+  to the auxiliary method.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT**, with platform-specific exposure. The
-  changed code implements the TEE backend of kernel trusted keys. Its
-  build is gated by `CONFIG_TRUSTED_KEYS_TEE`, and its context match
-  requires OP-TEE with registered-memory support.
-  [Kconfig](/home/sasha/linux-cve/security/keys/trusted-keys/Kconfig:41)
-  · [Context match](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_tee.c:196)
-- **7.2 Record:** The latest 20 local trusted-keys directory commits
-  include active maintenance of several backends. The TEE file itself
-  has only six commits in the checked-out history, beginning with its
-  introduction.
+- **7.1 Record:** **IMPORTANT, config-specific.** This is a shared Rust
+  driver-core abstraction for the auxiliary bus. Its safety contract
+  applies to Rust auxiliary child drivers using the accessor. [Module
+  configuration](/home/sasha/linux-cve/rust/kernel/lib.rs:48)
+- **7.2 Record:** The local `rust/kernel/` history shows active
+  maintenance, including recent callback thread-safety, `Sync` bound,
+  and driver-abstraction fixes. Blame dates this particular signature to
+  the v7.3 cycle.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected systems have the TEE trusted-key backend
-  enabled, selected, and bound to a matching device. Consumers of
-  existing TEE-backed trusted keys can lose their live keys even though
-  the trusted module remains loaded.
-- **8.2 Record:** The trigger is an explicit administrative detach of
-  the bound client. Both sysfs attributes have mode `0200` and default
-  root ownership. No timing race is needed for the verified availability
-  failure. Its frequency in deployments is unknown. [Attribute
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Default
-  ownership](/home/sasha/linux-cve/lib/kobject.c:50)
-- **8.3 Record:** **HIGH for affected workloads with live keys.**
-  Unregistration destroys existing payloads, and re-registering the type
-  does not recreate them. The evidence establishes loss of in-memory
-  keys and temporary loss of key creation. It does not establish a
-  kernel crash, privilege escalation, or loss of a separately saved
-  sealed blob. [Garbage collection](/home/sasha/linux-
-  cve/security/keys/gc.c:366) · [Trusted payload
-  destructor](/home/sasha/linux-cve/security/keys/trusted-
-  keys/trusted_core.c:323)
-- **8.4 Record:** The benefit outweighs the low implementation risk. A
-  device-level administrative operation currently invalidates every live
-  key of the type. The cost is concrete and narrow: workflows using this
-  driver’s manual sysfs bind or unbind files lose those operations.
-  Parent-device removal still follows its own path. [OP-TEE device
-  teardown](/home/sasha/linux-cve/drivers/tee/optee/device.c:183)
+- **8.1 Record:** Exposure requires Rust and auxiliary-bus support. The
+  sole local caller also requires the optional PCI-dependent auxiliary
+  sample. The workspace `.config` disables Rust. [Sample
+  configuration](/home/sasha/linux-cve/samples/rust/Kconfig:152)
+- **8.2 Record:** The unsafe assumption matters when driver code relies
+  on equality between a device borrow and an invariant registration-data
+  lifetime. The local sample does not do this. Trigger frequency and
+  unprivileged reachability are unverified.
+- **8.3 Record:** **HIGH potential severity.** Guo identified use-after-
+  free during destruction as a consequence. The compiler experiment
+  verifies the erroneous permission in the old interface. An actual
+  kernel use-after-free was neither reported in the reviewed material
+  nor reproduced here. [Reviewer
+  analysis](https://lists.openwall.net/linux-kernel/2026/10/19/2452)
+- **8.4 Record:** **High safety benefit for users of the abstraction,
+  narrow demonstrated exposure, low backport risk.** The compiler can
+  enforce the corrected contract at the existing method boundary. The
+  patch applies verbatim, and the only local caller uses an ordinary
+  read. Out-of-tree callback compatibility remains unverified.
 
 ### Phase 9 — Synthesis
 
 - **9.1 Record:** Evidence for backporting includes the verified
-  destruction of live keys, the TEE maintainer’s review, the existing
-  driver-core flag, the clean application, and the before-and-after
-  object check. Evidence against is the loss of an administrative
-  interface for a privileged trigger. Deployment frequency, independent
-  hardware testing, and any separate stable-list discussion remain
+  lifetime defect in a safe interface, the reviewer’s teardown analysis,
+  independent testing of the matching diff, and exact local
+  applicability. Evidence against includes the absence of a failing in-
+  tree caller, added projection functionality, and a source-
+  compatibility change. Production incidence and runtime impact remain
   unverified.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9):
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | The driver-core gate is
-  explicit. Both objects compiled, and the field change was verified
-  directly. Testing was at object level. |
-  | Fixes a real user-visible bug | PASS | Manual detachment unregisters
-  the global type and invalidates existing trusted keys. |
-  | Important issue | PASS | Loss of live key payloads affects every
-  consumer holding those keys on the affected system. |
-  | Small and contained | PASS | One initializer, +2/−1, one functional
-  assignment. |
-  | No new feature or API | PASS | Uses an existing driver-core flag to
-  suppress two existing controls. |
-  | Applies to this tree | PASS | The original diff applies without
-  edits and the patched object compiles. |
+  | Obviously correct and tested | PASS | Independent testing of the
+  matching diff and six local compiler checks across the two signatures.
+  |
+  | Fixes a real bug affecting users of the interface | PASS | The local
+  safe API accepts an invalid lifetime assumption for invariant data. |
+  | Important issue | PASS | The defect is in a memory-safety contract,
+  with a specific teardown consequence identified in review. |
+  | Small and contained | PASS | One method, one file, +11/−6 including
+  documentation. |
+  | No new features or APIs | FAIL | The existing kernel Rust method
+  also gains the ability to return covariant fields. There is no new
+  userspace API. |
+  | Applies to this tree | PASS | Identical preimage and successful dry-
+  run application. |
 
-- **9.3 Record:** No exception category applies. The technical basis is
-  a driver and key-type lifetime bug.
-- **9.4 Record:** Backport the candidate to the checked-out tree. Its
-  standalone benefit is preventing manual TEE client detachment from
-  destroying live trusted keys.
+- **9.3 Record:** No device-ID, hardware-quirk, device-tree, build-fix,
+  or documentation-only exception applies.
+- **9.4 Record:** Backport this commit on its independent safety merit.
+  The same signature change that permits valid projections also closes
+  the verified lifetime hole. No Nova series patches are required.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject in path-limited Git history. `git
-show` confirmed the body, author, and two trailers. |
-| 2 | Inspected the patch, numstat, driver flag declaration, and both
-driver-core attribute gates. Confirmed one functional initializer
-change. |
-| 3 | Used line-limited blame, scoped file and author logs, commit
-inspection, release-tag file checks, and `merge-base --is-ancestor`.
-Established introduction, maintainer roles, and the status of the two
-neighboring changes. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read archived
-submissions and replies, checked later revisions, and compared the v6
-and commit patch IDs. Both were
-`c2da93870719160faeb9228bc9b080ecf487ed6d`. General archive searches
-succeeded. Direct stable-list searches failed as recorded above. |
-| 5 | Semcode was unavailable. Used source searches and call-site reads
-in the driver core, TEE bus, trusted-key backends, key syscalls, and
-garbage collector to trace registration, removal, and user-visible
-effects. |
-| 6 | Verified `HEAD`, Makefile version, local configuration, file
-history, clean patch application, and both object builds. Checked the
-compiled field with GDB and compared the `.text` and `.data` sections.
-The tracked checkout was clean afterward. |
-| 7 | Read Kconfig, Kbuild, `MAINTAINERS`, the OP-TEE matching code, and
-subsystem-scoped history to establish exposure and activity. |
-| 8 | Checked sysfs mode and ownership, dead-key marking, the payload
-destructor, failed type lookup, and the independent parent-removal path.
-Severity and risk are judgments based on those effects. |
-| 9 | Compared the verified behavior and test scope with
-`Documentation/process/stable-kernel-rules.rst`. The decision relies on
-the local key-loss path. |
+| 1 | Located the commit by path-limited subject search and read its
+full Git message. Confirmed the subject, body, author, committer, and
+six trailers. |
+| 2 | Inspected `git show --numstat --patch` and the default-context
+diff. Confirmed both hunks, +11/−6, and the unchanged helper call and
+callback invocation. `git diff --check` passed. |
+| 3 | Ran line-range blame, inspected `491784c54cc10`, checked release
+and `HEAD` ancestry with `git merge-base --is-ancestor`, and searched
+file history, author history, and `MAINTAINERS`. Inspected the
+subsequent Nova consumer. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 23-message matched
+mailbox and the linked 57-message earlier thread. Compared Krummrich’s
+tested diff IDs, read both Guo replies, and searched the stable archive
+and mirrors. Direct web requests returned access errors and some `b4`
+requests returned HTTP 503. The mailboxes and archive copies supplied
+the cited correspondence. |
+| 5 | Semcode was unavailable. Searched tracked source with `git grep`,
+resolved the two distinct methods, and read the C probe, Rust adapter,
+sample, helper, teardown, and `ForLt` definitions. |
+| 6 | Checked the tag, Makefile, local source, blob IDs, scoped Git
+status and history, and `git apply --check --verbose`. The patch applies
+cleanly. The reviewed source was not modified. |
+| 7 | Read the auxiliary-bus maintainer entry, module configuration, and
+the 20 most recent local `rust/kernel/` history entries. |
+| 8 | Checked sample Kconfig, `.config`, and the sole caller. Used
+`rustc 1.100.0` with the extracted methods and a stubbed storage helper.
+After correcting a syntax typo in the temporary fixture, all six compile
+expectations matched. These were type checks. No full kernel build,
+boot, or crash test was performed. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the six requested criteria. No runtime incident, out-of-tree trigger, or
+stable nomination was assumed. |
 
 **YES**
 
- security/keys/trusted-keys/trusted_tee.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ rust/kernel/auxiliary.rs | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index ad9c7baddcef4..87ea549f7f0b9 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -307,7 +307,8 @@ static struct tee_client_driver trusted_key_driver = {
- 	.remove		= trusted_key_remove,
- 	.id_table	= trusted_key_id_table,
- 	.driver		= {
--		.name		= DRIVER_NAME,
-+		.name			= DRIVER_NAME,
-+		.suppress_bind_attrs	= true,
- 	},
- };
+diff --git a/rust/kernel/auxiliary.rs b/rust/kernel/auxiliary.rs
+index 60dfbec8f3302..06f816420790a 100644
+--- a/rust/kernel/auxiliary.rs
++++ b/rust/kernel/auxiliary.rs
+@@ -305,6 +305,10 @@ impl Device<device::Bound> {
+     /// `F` is the [`ForLt`](trait@ForLt) encoding of the data type. The closure receives a pinned
+     /// reference to the registration data.
+     ///
++    /// The outer reference carries the `&self` lifetime while the inner type carries the HRTB
++    /// lifetime `'a`, implying `'a` outlives `&self`. This allows the closure to coerce covariant
++    /// sub-fields (e.g. `&'a T` to the caller's lifetime) and return them directly in `R`.
++    ///
+     /// For covariant types that implement [`trait@CovariantForLt`], prefer
+     /// [`registration_data`](Self::registration_data) which returns a direct reference.
+     ///
+@@ -314,13 +318,14 @@ impl Device<device::Bound> {
+     /// Returns [`ENOENT`] if no registration data has been set, e.g. when the device was
+     /// registered by a C driver.
+     #[inline]
+-    pub fn registration_data_with<F: ForLt + 'static, R>(
+-        &self,
+-        f: impl for<'a> FnOnce(Pin<&'a F::Of<'a>>) -> R,
++    pub fn registration_data_with<'this, F: ForLt + 'static, R>(
++        &'this self,
++        f: impl for<'a> FnOnce(Pin<&'this F::Of<'a>>) -> R,
+     ) -> Result<R> {
+-        // SAFETY: The HRTB closure prevents the caller from smuggling in references with a
+-        // concrete short lifetime, making the round-trip from `'static` sound regardless of
+-        // variance.
++        // SAFETY: The HRTB on the inner type prevents the caller from exploiting a specific
++        // choice of `'a`. Covariant sub-fields can be safely coerced to `'this`, while
++        // invariant fields cannot be coerced and thus cannot escape with an incorrect
++        // lifetime.
+         let pinned = unsafe { self.registration_data_pinned::<F>()? };
  
+         Ok(f(pinned))
 -- 
 2.53.0
 
