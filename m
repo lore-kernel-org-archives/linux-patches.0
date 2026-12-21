@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874428;
-	b=DpxwMVlf+JredEvk4FUQIFs6/Iomjsfbsaov2rxqEWJAkWP/xD/VfohCvQRVg4SSmsiF
-	 f+sr+nYonAd16+wkRnexrXZPdlaAJPkGGmkZTeEoeOe3tMap8GqyPGHeJ8JyZO+wKd0wv
-	 C6RmOI0qxyoFhEF0oTMnM2a+DH6LwrL3AV29iNSVnCYH5oasP8X+C993byNSsh7gdwG0s
-	 Ly9UdknVtFgdBKjV5P3F+zmOujmbniqH+lj3vfwAlCUPi1WO9Yo7ipil2xEBeDON8XXGz
-	 qGYRhW0uISRd+aqPkMNAT5ioLyg5JWGdoM3gWdmQiuFR5PMjzSWGxQ1oogzQTL00LnQ==
+	t=1797874430;
+	b=tU2mDT9ucP92feN/kiXniQ6d58kQwAsEmNoc2leLnb9rZ6wzHtQoUDB9UzkvriLxJZg4
+	 F9q/3C2vEYHhxLTRs6JjdmtmbSAmu6UK8+U3Ut3IUZlaMQnEKW4XAr7qWkzKXOjFVbGnd
+	 mCdzbKN4lTk3MRBaHW9kLtNFB7O5EycrhCZ9lKG7ltGLgwiMrVT79uUUNYf35BR/QtJTR
+	 86l7cWa9y7XDQlXj2TvFMX/ljb1s0wCVfy1Pf/wDIds83NC+eZTqzYGRfE2CgTAgYj1HA
+	 ieZ98MI4+wEWqE1ilj76ez8AwLqDVcmiBattvqlP79u8yiX/16R7A+wAwswGmH0Kwfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uI98Zf6WUhzafeVTS5+XuAA8xlztXghKS8qb4qc4YGY=;
-	b=cbMSajxFjp6gW2BzR7EtqdF4qjxNO0XFd+IporeX8Se+6IGX5x04FnLhb2zB5bBEk0Aq
-	 kpHoqkYGoyeikEM8nnT0nMsUubCjzSb2Ff/rOstcz8Y+Ql8VLpk2CFBokDhQI3kEHYKOd
-	 jphGfc6TM0QXFI01TnKb9fX0x8DYdY2GML9G+FKWToCf5y/m47lF0jfboWNUfmNkrRuMt
-	 lV6ah3qYsBX1fffXVOZv84vDSG6FNZCC0BgLr4uVOQRA48VjQvcXpU9vdDdz54+qoVk/s
-	 u7D+4vI2qluJE3soj2PAD1uWsaG9SmwKMbRZPS14/zGUePjoc/S0USJ12LS/erOjvOQ==
+	bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=;
+	b=D16O504jnBOf6ItkLbxT8hjtiTBDsjllZO7NZwF8il8uP2zVIxME7PQ61H/X3eM/skzi
+	 t1IapcKD0Nougvyl1p+6hQCqs4KCk9yT6oFpC+VqR3NDdEQWrSesdcjwAWlJGJGf05+9e
+	 LkYB5+/cMTVyPXEwNsj1usWMIdDqPguBmsefNcb4FfJQe4ouNioEz8z2Mm4SWjwhQ+/Aa
+	 bI4QSzcQP4Ot3lfCc+JQQFGIOJO5qnFJgBhExd5XtPfsNHovfAf2AnbNNu3qNVPrbYgOK
+	 LAXP5Ew6Zluby9fMG3qb2EpxgaKAagknz7Ci74b3qXjxSna0CqXCHKda7MpW4AhSnQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcDtj6dP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dboDliIU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0FD607D6F1;
-	Mon, 21 Dec 2026 17:33:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AAB606EB05;
+	Mon, 21 Dec 2026 17:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcDtj6dP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C67E21F00AF6;
-	Mon, 21 Dec 2026 17:33:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dboDliIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5B0F1F000DC;
+	Mon, 21 Dec 2026 17:33:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874428;
-	bh=uI98Zf6WUhzafeVTS5+XuAA8xlztXghKS8qb4qc4YGY=;
+	s=k20260515; t=1797874430;
+	bh=4lABSSdwSxaS2b9tCVOo4QsDwdnJRDqGW7ipUsQnoTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KcDtj6dPfwfcfMq/CI3H/UQbbEXbrD9hbZPy3r+UqlHSc01+XFDYjBQ9sNnu/d5y3
-	 qU+cZOZTD3jdJoqNoOZFZpRle0ctNnX5eviokEE3KO2rCwUMhtYBT0BVvIMeYKKsTZ
-	 9jVDMva0GaozXdx7pap0zRM+QgIG+CYDZWnbS6uD8ceZoMZilM0VkBU0wvMFI1M0mV
-	 qmeAHXq72H/SFi1CjZ5VxlAoh6TP78TjUtW7xmNBV1SMLVa+8W/TndhmAWiIo9i7lF
-	 pL939ZqAe7eV0vMJfbXiK2KPvej0HYgA93jx1ksdBCfwrjgMseSSb7q/APUw4XFew0
-	 lVl/hojNnGmRQ==
+	b=dboDliIUbkHuKpwz/VK907CHydHHkLbYqhr8x3xXz3YuumSq4GndYHJcHv6UPCoSf
+	 3HXIbpbTjhEXlggxdn8jyECqRtNfXwMWJ1TfcLgS4SdoBGF92u3jF/g9LNYNWNpguL
+	 /6tzquNoOl6SWeS6k4D81WsjYa5Cl+bSvtw9A3S0pHsyTNsSUNHToLqPRNsx02SbYZ
+	 Jx3E83jMerouhva+gSCA1rWXPvkg1a4a4iHFQPoAxDQARlhZ1/dQZfHV/DOHJnWLtm
+	 G6G2FdOS3XJev3ks/qTL5LzphQRE8bzWrg/Ufe4nEgdWRnJkH2Gsr1PskgE4r+ZRup
+	 KpzwsSHYAh7Ig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chin-Yen Lee <timlee@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Alex Hung <alex.hung@amd.com>,
+	Mariia Nikitash <nikitash.mariiaw@gmail.com>,
+	Kees Cook <kees@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: pci: disable D3cold on ASUS ExpertBook B3/P3 series
-Date: Mon, 21 Dec 2026 11:59:31 -0500
-Message-ID: <20261221171316.1184659-656-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: fix CONFIG_GCOV for built-in code
+Date: Mon, 21 Dec 2026 11:59:32 -0500
+Message-ID: <20261221171316.1184659-657-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,359 +73,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chin-Yen Lee <timlee@realtek.com>
+From: Johannes Berg <johannes@sipsolutions.net>
 
-[ Upstream commit 8cf894e2c6935bf29d5fbaa4d8e22eeb6640c1f3 ]
+[ Upstream commit 760f96b7f54beb8dc6f85d97ac7854fddba86835 ]
 
-ASUS ExpertBook models (B3406CMA, B3606CMA, P3406CMA, and P3606CMA) may
-encounter PCIe link loss or recovery issues after entering the L2 low-power
-state associated with D3cold.
+With contemporary toolchains, CONFIG_GCOV doesn't work because
+gcov now relies on both init and exit handlers, but those are
+discarded from the binary. Fix the linker scripts to keep them
+instead, so that CONFIG_GCOV can work again.
 
-Prevent these affected platforms from entering D3cold to avoid the
-problematic PCIe L2 state transition.
+Note that this does not make it work in modules yet, since we
+don't call their exit handlers.
 
-Add a DMI quirk match table so that other non-affected platforms can
-continue utilizing D3cold power saving.
+Note: the .init_array.* wildcard and the RUNTIME_DISCARD_EXIT
+define are already present in this tree; only the matching
+.fini_array.* wildcard remained to be added.
 
-Signed-off-by: Chin-Yen Lee <timlee@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260911065358.34375-1-pkshih@realtek.com
+Signed-off-by: Johannes Berg <johannes@sipsolutions.net>
+Signed-off-by: Alex Hung <alex.hung@amd.com>
+Tested-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Link: https://patch.msgid.link/20260727195515.2306731-1-alex.hung@amd.com
+Signed-off-by: Kees Cook <kees@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8cf894e2c6935` to the checked-out v7.3.6 tree.** Realtek
-reports that four ASUS ExpertBook boards can lose the Wi-Fi adapter’s
-PCIe link or fail to recover it after a D3cold-associated L2 transition.
-The local driver permits that transition. The patch uses an existing PCI
-power-management control, applies without adjustment, and compiled
-against the local kernel headers. All 11 synthetic matching and policy
-tests passed. Physical suspend/resume on the four laptops remains
-unverified. [Original submission](https://lore.kernel.org/linux-
-wireless/20260911065358.34375-1-pkshih@realtek.com/) · [Upstream commit]
-(https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/comm
-it/?id=8cf894e2c6935bf29d5fbaa4d8e22eeb6640c1f3)
+Backport `760f96b7f54be` to the checked-out **Linux v7.3.6** tree. Its
+UML linker script omits GCC’s coverage finalizer from the exit-handler
+array. The patch applies unchanged, and a local GCC 16.2 test with the
+checkout’s linker rules produced no `.gcda` file before the change and a
+valid coverage-data file afterward. An independent x86-64 UML KUnit test
+found the same failure with two GCC versions. [KUnit test
+report](https://lore.kernel.org/linux-
+um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: pci`. Action `disable`. The
-intent is to disable D3cold for the affected ExpertBook boards. |
-| 1.2 Tags | `Signed-off-by: Chin-Yen Lee <timlee@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
-points to the [original submission](https://patch.msgid.link/20260911065
-358.34375-1-pkshih@realtek.com). No `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailer appears. |
-| 1.3 Body | The author identifies B3406CMA, B3606CMA, P3406CMA, and
-P3606CMA. The reported failure is PCIe link loss or difficulty
-recovering the link after entering L2 in connection with D3cold. The
-message gives no affected kernel version, failure rate, trace, or test
-procedure. |
-| 1.4 Hidden fix | The hardware failure and workaround are explicit. The
-DMI table limits where the driver changes power policy. |
+| 1.1 | `um` · `fix` · Restore `CONFIG_GCOV` coverage output for built-
+in User-Mode Linux code. |
+| 1.2 | `Signed-off-by` Johannes Berg `<johannes@sipsolutions.net>`,
+Alex Hung `<alex.hung@amd.com>`, and Kees Cook `<kees@kernel.org>`.
+`Tested-by` Mariia Nikitash `<nikitash.mariiaw@gmail.com>`. The `Link`
+trailer points to the [July submission](https://patch.msgid.link/2026072
+7195515.2306731-1-alex.hung@amd.com). These are all the trailers. |
+| 1.3 | The author attributes missing coverage to compiler-generated
+initialization and exit handlers being omitted. The commit narrows the
+outstanding defect to the exit array because this tree already has the
+initialization wildcard and `RUNTIME_DISCARD_EXIT`. The body gives no
+affected release or crash trace and limits the fix to built-in code. |
+| 1.4 | This is an explicit functional fix. The observable symptom is
+that a completed coverage run produces no execution-count files for LCOV
+to read. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/pci.c`,
-with 44 additions and zero deletions. The patch adds
-`rtw89_pci_d3cold_quirks()` and one call in `rtw89_pci_probe()`. |
-| 2.2 Hunk behavior | The first hunk adds four vendor-and-board entries
-and a terminator. The helper returns on a miss. On a match it logs the
-board identity and calls `pci_d3cold_disable(pdev)`. The second hunk
-invokes the helper on the normal probe path, after hardware allocation
-and before the two existing quirk checks and core initialization. |
-| 2.3 Mechanism | This is a hardware power-management workaround. The
-PCI helper sets the endpoint’s `no_d3cold` flag and updates upstream
-bridge power policy. The local ACPI state chooser then caps the deepest
-permitted state at D3hot. [PCI helper](/home/sasha/linux-
-cve/drivers/pci/pci.c:3200) · [ACPI state selection](/home/sasha/linux-
-cve/drivers/pci/pci-acpi.c:914) |
-| 2.4 Quality | Both DMI fields must match. `DMI_MATCH` uses case-
-sensitive substrings, so a board-name suffix can also match. The change
-adds no allocation, locking, or packet-path work. The intended cost is
-surrendering D3cold power savings on matching systems. [DMI
-matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
+| 2.1 | One file, one insertion, zero deletions, zero functions changed.
+The only hunk is in the `.fini_array` output-section definition. [Local
+linker script](/home/sasha/linux-
+cve/arch/um/include/asm/common.lds.S:91) |
+| 2.2 | Before the change, the script collects only `*(.fini_array)`
+between `__fini_array_start` and `__fini_array_end`. The added
+`*(.fini_array.*)` collects priority-suffixed entries inside the same
+bounds. This affects final linking and normal process exit. |
+| 2.3 | The defect is linker-section placement. Local GCC 16.2 emitted a
+`.fini_array.00100` entry for a wrapper calling `__gcov_exit`. With the
+old rule, GNU ld retained that entry in a separate ELF section outside
+the finalizer array. This explains how the executable can link and run
+yet write no coverage data. |
+| 2.4 | The change directly matches the missing input-section family.
+Its scope extends to any UML input named `.fini_array.*`, so other
+priority-suffixed finalizers can also run. The static and dynamic link
+tests both produced the expected coverage output. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `e3ec7017f6a20` introduced the PCI driver in the v5.16
-development cycle. The adjacent DMI and PCI subsystem-ID checks trace to
-`5b919d726b613` and `9ef90a49b0db7`. Blame establishes the probe’s age.
-The first kernel or firmware version to exhibit the ASUS failure is
-unknown. |
-| 3.2 Fixes target | No `Fixes:` target was supplied. The message
-describes a board incompatibility and identifies no regressing kernel
-commit. |
-| 3.3 File history | The 20-entry histories for the local file and the
-candidate show the same preceding changes, including the shutdown
-callback and an unrelated DMA quirk. The candidate is a standalone
-submission. |
-| 3.4 Author | Chin-Yen Lee is a recurring rtw89 contributor. The
-author-filtered history includes multiple WoWLAN fixes. Ping-Ke Shih,
-the second signatory and committer, is the listed rtw89 maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Prerequisites | The local tree supplies the DMI declarations,
-matching function, debug facility, and exported PCI helper. The
-candidate’s parent and local `HEAD` have the same `pci.c` blob. No
-prerequisite backport is needed. |
+| 3.1 | Blame attributes the current finalizer block to `c7ec16da5adc1`,
+present in v2.6.23. Its parent already matched only `.fini_array`, and
+the same rule is visible in the initial v2.6.12-rc2 Git import,
+`1da177e4c3f41`. That dates the rule. The first kernel/compiler
+combination to lose coverage is unverified. |
+| 3.2 | There is no `Fixes` trailer to follow. |
+| 3.3 | Relevant local history includes `5b301409e8bc5`, which added
+`*(.init_array.*)`, and `b99ddbe8336ee`, which defined
+`RUNTIME_DISCARD_EXIT`. Both are ancestors of this checkout. |
+| 3.4 | `MAINTAINERS` lists Johannes Berg as a UML maintainer. His local
+history includes `87c9366e17259`, concerning UML constructor handling,
+and `ad3d19911632d`, which disabled this GCOV mode with modules. [UML
+maintainers](/home/sasha/linux-cve/MAINTAINERS:28498) |
+| 3.5 | The older series also addressed a `mangle_path` symbol
+collision. This checkout already has the rename in `4902e56525076`. The
+candidate needs no companion patch for built-in coverage. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
-ID. Its revision search returned one v1. The complete thread contained
-the submission and Shih’s acknowledgment of application to `rtw-next`.
-It contained no objection, requested change, hardware test result, or
-stable nomination. [Thread](https://lore.kernel.org/linux-
-wireless/20260911065358.34375-1-pkshih@realtek.com/) |
-| 4.2 Review | `b4 dig -w` and the message headers identify Shih as
-sender, `linux-wireless@vger.kernel.org` as recipient, and
-`timlee@realtek.com` on copy. Maintainer involvement is documented. The
-thread records no independent reviewer. |
-| 4.3 Bug report | The linked message is Realtek’s description of the
-failure. The all-list search for `B3406CMA` and `D3cold` returned only
-the submission and its reply. The number of affected users and an
-independent ASUS reproduction remain unknown. |
-| 4.4 Related work | A later submission proposed adding a Lenovo board
-to the ASUS quirk table. It depends on this table. The ASUS fix is
-complete on its own. The Lenovo report supplies no ASUS hardware test.
-[Lenovo submission](https://lore.kernel.org/linux-
-wireless/20261107235819.19758-1-freddiewatkins6@gmail.com/) |
-| 4.5 Stable discussion | The broad stable-list search returned
-unrelated material. Searches narrowed to the ASUS board plus D3cold and
-to the patch subject returned no matches. I found no stable-specific
-technical objection or nomination. |
+| 4.1 | `b4 dig` matched Alex Hung’s July 27 standalone submission. `-a`
+also found Johannes Berg’s March 2021 series. The six-message July
+thread contains testing, follow-up requests, and a question from Kees
+Cook about broader coverage. It contains no NAK, stable nomination, or
+request to change the one-line fix. No later revision turned up.
+[Submission and replies](https://lore.kernel.org/linux-
+um/20260727195515.2306731-1-alex.hung@amd.com/T/) |
+| 4.2 | `b4 dig -w` identified all three listed UML maintainers, Richard
+Weinberger, Anton Ivanov, and Johannes Berg, plus `linux-um`. Nikitash
+provided the independent test. The commit carries no `Reviewed-by` or
+`Acked-by` trailer. |
+| 4.3 | Hung reported missing `.gcda` files in a KUnit workflow in May.
+Nikitash later tested the one-line candidate on x86-64 UML
+`v7.3-rc3-61-gbc77531b2a6f`. With GCC 13.3.0 and 16.2.0, each unpatched
+run produced **731 `.gcno` and zero `.gcda`**. Each patched run produced
+**731 `.gcno` and 704 `.gcda`**, and LCOV succeeded. These are two named
+accounts of the symptom. [May report](https://lore.kernel.org/linux-
+um/20260512232640.1937941-1-alex.hung@amd.com/) · [September test
+results](https://lore.kernel.org/linux-
+um/20260923050510.204386-1-nikitash.mariiaw@gmail.com/) |
+| 4.4 | The predecessor was patch 5/6 in 2021. Module destructor support
+was separate, and Berg’s later concerns concerned full module coverage.
+The July 2026 submission reduced the built-in fix to the missing
+wildcard. [Original series](https://lore.kernel.org/all/20210312095526.1
+97739-1-johannes@sipsolutions.net/) |
+| 4.5 | Hung asked about merging for the upcoming 7.3 release. I found
+no stable-specific technical objection or nomination. Direct stable-
+archive queries returned HTTP 403, and mirror and indexed searches did
+not establish the full stable-list history. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `rtw89_pci_probe()` is the modified entry point.
-`rtw89_pci_d3cold_quirks()` is the new private helper. |
-| 5.2 Callers | Seven local PCI drivers register the common probe for
-8851BE, 8852AE, 8852BE, 8852BTE, 8852CE, 8922AE, and 8922DE. The common
-probe is the helper’s sole caller. |
-| 5.3 Callees | The new helper calls `dmi_first_match()`,
-`rtw89_debug()`, and `pci_d3cold_disable()`. The existing allocator
-initializes `rtwdev->dev` before the new debug call. Without DMI
-support, `dmi_first_match()` returns `NULL`.
-[Allocator](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:7637) · [DMI
-stub](/home/sasha/linux-cve/include/linux/dmi.h:170) |
-| 5.4 Reachability | PCI device binding reaches the driver through
-`pci_call_probe()` and `local_pci_probe()`. During a system suspend, the
-PCI core can call `pci_prepare_to_sleep()`, which chooses the target
-state and requests it. This establishes an ordinary suspend path to the
-affected policy. [PCI probe dispatch](/home/sasha/linux-
-cve/drivers/pci/pci-driver.c:336) · [Suspend path](/home/sasha/linux-
-cve/drivers/pci/pci-driver.c:949) |
-| 5.5 Similar patterns | rtw89 already uses `dmi_first_match()` for
-platform quirks. The local xHCI driver likewise calls
-`pci_d3cold_disable()` for hardware power-state problems. [rtw89 DMI
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:6640) · [xHCI
-precedent](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:821) |
+| 5.1 | No C function changes. The affected construct is the UML ELF
+finalizer array. |
+| 5.2 | Both the static and dynamic UML linker scripts include the
+common definition. In the dynamic script it comes before the second,
+exact-name `.fini_array` rule, so editing the common definition covers
+both. [Static inclusion](/home/sasha/linux-
+cve/arch/um/kernel/uml.lds.S:71) · [Dynamic
+inclusion](/home/sasha/linux-cve/arch/um/kernel/dyn.lds.S:99) |
+| 5.3 | The relevant compiler-generated calls are `__gcov_init` and
+`__gcov_exit`. Object relocations verified both, along with their
+`.init_array.00100` and `.fini_array.00100` entries. |
+| 5.4 | UML’s `CONFIG_GCOV` supplies GCC coverage flags at compile and
+link time. On a normal halt, `main()` returns after `linux_main()`.
+Process finalization can then invoke the registered GCOV exit wrapper
+and write `.gcda` files. This is reachable by running a coverage-enabled
+UML executable as an ordinary host user. [Build
+flags](/home/sasha/linux-cve/arch/um/Makefile-skas:9) · [UML exit
+path](/home/sasha/linux-cve/arch/um/os-Linux/main.c:153) · [UML
+execution privileges](/home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:37) |
+| 5.5 | The adjacent initialization array already matches suffixed
+entries. The generic linker header also recognizes `.fini_array.*` in
+`EXIT_DATA`, but UML defines `RUNTIME_DISCARD_EXIT` and its own
+`.exit.data` rule collects only `.exit.data`. Neither places the missing
+entry in UML’s finalizer array. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected code | `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`.
-The driver contains the common probe and both existing quirk checks,
-with no ExpertBook D3cold restriction. PCI power-management
-initialization allows D3cold by default for PM-capable devices. [Local
-probe](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/pci.c:4769) · [PCI
-initialization](/home/sasha/linux-cve/drivers/pci/pci.c:3247) |
-| 6.2 Backport difficulty | Clean apply. The local file and upstream
-preimage both hash to `8c3f4eb52cc5f`. `git apply --check` passed, and
-the patched translation unit compiled against the prepared v7.3.6
-headers. |
-| 6.3 Equivalent fixes | File-limited history and current-source
-searches found no equivalent restriction in local rtw89 and no matching
-board quirk in the inspected PCI or ACPI code. |
+| 6.1 | `git describe HEAD` returned `v7.3.6`; the Makefile confirms
+7.3.6. HEAD is `1a0388846138`. The incomplete rule is present at
+[common.lds.S line 93](/home/sasha/linux-
+cve/arch/um/include/asm/common.lds.S:93). |
+| 6.2 | The target file matches the upstream patch’s parent blob
+exactly, `fd481ac371de0b5fd6b58f896dfeb6a3b2b17816`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 | File history and inspection of both UML link paths found no
+equivalent rule that collects the missing entries. The constructor and
+runtime-discard changes address different parts of the layout. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** for connectivity on the affected
-laptops. The change is confined to the Realtek rtw89 PCI wireless
-driver. |
-| 7.2 Activity | The 20 most recent local rtw89 history entries include
-November fixes for LED configuration, coexistence, USB, WoWLAN, and
-firmware parsing. The subsystem is actively maintained. |
+| 7.1 | **PERIPHERAL** under the requested classification. The change is
+architecture-specific to User-Mode Linux. |
+| 7.2 | The last 20 `arch/um` commits show active maintenance, including
+recent timing and host-compatibility fixes. The common linker script’s
+latest local change was the 2022 KASAN update. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of a matching ASUS board with an
-rtw89-supported PCI adapter and driver. DMI matching is required for the
-workaround to activate. |
-| 8.2 Trigger | The reported failure requires the D3cold-associated L2
-transition. System suspend is a verified route when platform policy
-permits that state. Direct writes to `/sys/power/state` are owner-only
-by default. Frequency and any separate unprivileged trigger are
-unverified. [Suspend control](/home/sasha/linux-
-cve/kernel/power/main.c:799) · [Attribute
-permissions](/home/sasha/linux-cve/kernel/power/power.h:89) |
-| 8.3 Severity | **HIGH for the affected adapter.** Loss of its PCIe
-link can prevent Wi-Fi recovery after a power transition. The report
-establishes a device-availability failure and makes no claim of system
-crash or data corruption. |
-| 8.4 Balance | High benefit for an affected machine and low regression
-risk. The power trade-off is confined to DMI matches, and the PCI core
-already implements the required endpoint and bridge policy. Actual
-battery impact was not measured. |
+| 8.1 | The demonstrated failure affects developers collecting built-in
+UML coverage with GCC, including KUnit users. Locally, `CONFIG_GCOV`
+requires `DEBUG_INFO`, `!KCOV`, and `!MODULES`.
+[Configuration](/home/sasha/linux-cve/arch/um/Kconfig.debug:16) |
+| 8.2 | The trigger is an ordinary completed run of an affected
+instrumented executable. It requires neither special host privileges nor
+a timing window. |
+| 8.3 | **MEDIUM severity.** The affected run loses its entire
+execution-count output. The reported tests completed, but LCOV could not
+generate coverage from the unpatched output. |
+| 8.4 | **High benefit for affected users, low regression risk.** One
+linker rule restores the purpose of a documented configuration. The
+residual risk is the inclusion of other matching UML finalizers. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For backporting:** a vendor-described link failure,
-four identified boards, a verified local power-management path, a clean
-preimage match, successful compilation, and passing policy tests.
-**Against:** matching systems lose a power-saving state, and substring
-matching includes board-name variants. **Unresolved:** physical ASUS
-results, deployed firmware strings, failure frequency, first affected
-release, and power cost. |
-| 9.2 Stable rules | The six criteria are assessed below against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:7). |
-| 9.3 Exception | Hardware-specific power-management workaround. The
-local stable rules explicitly recognize hardware quirks. |
-| 9.4 Decision | Backport the candidate unchanged to v7.3.6. |
+**9.1 Record:** Evidence for backporting includes a user report, full
+UML KUnit results on two GCC versions, a local before/after linker test,
+and an exact patch preimage. The limiting factors are the specialized
+configuration and the wildcard’s reach across UML finalizers. A full
+KUnit run on this exact checkout, the earliest affected toolchain, and
+exhaustive stable-list history remain unverified.
 
-| Stable criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** for the software mechanism.
-The patched object compiled and all 11 synthetic cases passed. Hardware
-recovery remains unverified. |
-| 2. Fixes a real user-facing bug | **PASS** — Realtek identifies the
-boards, transition, and PCIe link failure. |
-| 3. Important issue | **PASS** — the affected wireless adapter can lose
-its link or fail to recover. |
-| 4. Small and contained | **PASS** — 44 added lines in one file,
-primarily the DMI table, with one probe call. |
-| 5. No new feature or API | **PASS** — a private helper invokes
-existing DMI and PCI APIs. |
-| 6. Applies to this tree | **PASS** — identical preimage, successful
-apply check, and successful object build. |
+**9.2 Record:** The six requested criteria give the following results.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The ELF entry moves into the
+finalizer array. Independent KUnit runs recover coverage. |
+| Real user-visible bug | PASS | Users obtained zero `.gcda` files from
+completed coverage runs. |
+| Important issue | PASS | Medium severity overall, with complete loss
+of the requested output for affected runs. |
+| Small and contained | PASS | One insertion in one UML linker script. |
+| No new feature or API | PASS | Restores the existing `CONFIG_GCOV`
+workflow. |
+| Applies to this tree | PASS | Identical parent blob and successful
+applicability check. |
+
+**9.3 Record:** No exception is needed. This is a functional linker fix
+for an executable that can build successfully and still lose its
+coverage output.
+
+**9.4 Record:** Backport the one-line change unchanged to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, Makefile version, and exact tag.
-Read the full commit with `git show`. The initial sandbox launcher
-failed because `/tmp` had exhausted its inodes. The subsequent checks
-succeeded outside that launcher. The matching project directory had no
-memory index. |
-| 2 | Inspected the ordinary and function-context diffs and `--numstat`.
-Verified both hunks, all four entries, the empty terminator, the early
-return, and the placement of the probe call. |
-| 3 | Ran line-limited blame, path-limited file and author history,
-commit lookups, ancestry checks, and a `MAINTAINERS` lookup. Confirmed
-the original driver was present by v5.16-rc1 and the candidate is in the
-Torvalds `origin/master` history. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. The web reader and initial
-archive searches failed. Direct lore mbox retrieval succeeded for both
-threads, and mbox searches returned the results recorded above. The two
-narrow stable searches returned lore’s no-match response. |
-| 5 | Semcode was unavailable. Traced registrations, callers, callees,
-DMI matching, bridge policy, ACPI state selection, system suspend, and
-the xHCI precedent directly in source. |
-| 6 | Compared Git blobs and working source, searched for equivalent
-fixes, and ran `git apply --check`. Built the patched `pci.o` as a
-temporary Kbuild target because the checkout’s `.config` disables rtw89.
-`nm` confirmed references to both `dmi_first_match` and
-`pci_d3cold_disable`. The driver source remained clean. |
-| 7 | Checked rtw89 Kconfig, its maintainer entry, and 20 local
-subsystem history entries for scope and activity. |
-| 8 | Ran a temporary harness using the candidate’s helper and the local
-DMI matcher and PCI flag-setting code, with bridge updates stubbed. All
-11 cases passed, covering four board matches, substring matching, wrong
-or missing fields, and previously disabled D3cold. Checked the suspend
-control’s permissions. Physical link recovery, failure rate, and power
-consumption remain unverified. |
-| 9 | Compared those findings with the checked-out stable rules. The
-recommendation rests on the vendor’s hardware report, verified local
-applicability, and tested policy behavior. |
+- **Phase 1:** Compared the supplied message and trailers with `git show
+  760f96b7f54be`. The upstream object matched. Initial sandbox reads
+  failed because `/tmp` had exhausted its inodes. The retried checkout
+  reads succeeded.
+- **Phase 2:** Inspected the full diff and used `readelf` and `nm` on
+  GCC 16.2 executables linked with the exact before/after UML array
+  definitions in a host linker script. Before the fix, both static and
+  dynamic executables had a separate `.fini_array.00100` and wrote no
+  `.gcda`. Afterward, each wrote a 72-byte `.gcda`.
+- **Phase 3:** Ran line-limited blame, inspected the blamed commit’s
+  parent and the initial import, checked release and prerequisite
+  ancestry, and searched path-limited file and author history. These
+  distinguish the age of the rule from the unknown first failing
+  toolchain.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the July
+  thread and the earlier series and RFC via `b4 mbox`. The patch-ID
+  query returned a server error, but the author/subject fallback found
+  the matching message and diff. Direct web access to several archive
+  pages failed; the retrieved mailboxes supplied the discussion and test
+  counts. The separate stable-list search remained inconclusive.
+- **Phase 5:** Semcode was unavailable. Used `git grep`, source
+  inspection, and object relocations to trace the linker-script
+  includes, instrumentation flags, callbacks, and normal UML exit path.
+- **Phase 6:** Checked `git describe HEAD`, the Makefile version, the
+  target blob, both linker scripts, scoped history, and `git apply
+  --check --verbose`. All local applicability checks passed.
+- **Phase 7:** Checked `MAINTAINERS` and the last 20 commits under
+  `arch/um` to establish ownership and activity.
+- **Phase 8:** Checked UML Kconfig, its KUnit coverage fragment, the
+  execution-privilege documentation, and the published before/after
+  counts to establish population, trigger, and severity.
+- **Phase 9:** Compared the findings with the checkout’s stable rules.
+  The local execution test was a focused linker test. The full UML KUnit
+  results came from Nikitash’s published report.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/pci.c | 44 ++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ arch/um/include/asm/common.lds.S | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/pci.c b/drivers/net/wireless/realtek/rtw89/pci.c
-index 8c3f4eb52cc5f..941fb5ca15b65 100644
---- a/drivers/net/wireless/realtek/rtw89/pci.c
-+++ b/drivers/net/wireless/realtek/rtw89/pci.c
-@@ -4766,6 +4766,49 @@ static const struct rtw89_hci_ops rtw89_pci_ops = {
- 	.rst_bdram	= rtw89_pci_reset_bdram,
- };
- 
-+static void rtw89_pci_d3cold_quirks(struct rtw89_dev *rtwdev, struct pci_dev *pdev)
-+{
-+	static const struct dmi_system_id d3cold_quirks[] = {
-+		{
-+			.ident = "ASUS EXPERTBOOK B3406CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "B3406CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK B3606CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "B3606CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK P3406CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "P3406CMA"),
-+			},
-+		},
-+		{
-+			.ident = "ASUS EXPERTBOOK P3606CMA",
-+			.matches = {
-+				DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+				DMI_MATCH(DMI_BOARD_NAME, "P3606CMA"),
-+			},
-+		},
-+		{},
-+	};
-+	const struct dmi_system_id *match;
-+
-+	match = dmi_first_match(d3cold_quirks);
-+	if (!match)
-+		return;
-+
-+	rtw89_debug(rtwdev, RTW89_DBG_STATE, "Disable D3Cold on %s\n", match->ident);
-+	pci_d3cold_disable(pdev);
-+}
-+
- int rtw89_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct rtw89_dev *rtwdev;
-@@ -4791,6 +4834,7 @@ int rtw89_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	rtwdev->hci.rpwm_addr = pci_info->rpwm_addr;
- 	rtwdev->hci.cpwm_addr = pci_info->cpwm_addr;
- 
-+	rtw89_pci_d3cold_quirks(rtwdev, pdev);
- 	rtw89_check_quirks(rtwdev, info->quirks);
- 	rtw89_check_pci_ssid_quirks(rtwdev, pdev, pci_info->ssid_quirks);
+diff --git a/arch/um/include/asm/common.lds.S b/arch/um/include/asm/common.lds.S
+index fd481ac371de0..2ed213913afea 100644
+--- a/arch/um/include/asm/common.lds.S
++++ b/arch/um/include/asm/common.lds.S
+@@ -91,6 +91,7 @@
+   .fini_array : {
+ 	__fini_array_start = .;
+ 	*(.fini_array)
++	*(.fini_array.*)
+ 	__fini_array_end = .;
+   }
  
 -- 
 2.53.0
