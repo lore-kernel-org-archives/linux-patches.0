@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870032;
-	b=cAJPSf92i/AoJvj1hPfCWw14tlY9D+XfX/ec5demBRXesVUhBvoHpMFoYy2VqGfABOBo
-	 tgva850gHw3ScLxTLY008/g/TNHHIa/b4CnSY5Q76s520J+vYVOEPUAdMzHAt8t2JbPdz
-	 P3o7Gj1ePHhxjxoxAH1ktv5nSGgQEoW06UUyL9Bsv2nvSTLE6OkUrdzq9MyoFzVB+cmaO
-	 bokJKJtBiVkfTwh8AXZJwcYp4WSWlgUR6Yl4t9UdzEM0d13RCGi4w2pHSf5+69iuT/iVQ
-	 pT+YMOSHdHWKE0ixbvWNtUV6NxRendEdzlrmD+SJTu47B1weG9AZVJumKN5lRYU45bw==
+	t=1797870035;
+	b=pxV5MfosIOZ/QKG4Xdf1dVlQGHdnK8hAwt1ILG2NUAjmX5GNYboZJweviEyaLhpUSNqZ
+	 xuwxHX9K4PVcrdr6T42B4BwNKy5ixxFCe4nLqAGF0iyBmYR7xP2R55ZVtNT8w6tob4mAA
+	 ZZgA68o1WDqdut8Iqg5w1HYP3o9knHl2qO3Zj+ShASx16gnJopUbLuvkUI15EApNCfQX+
+	 xpLOCaH0Tx6bi/hiBiRGCBzp6VO5aG98wPh5Ud5TPQMs4W1tJOfYGTO9HHgJklCp7KkFe
+	 8z9W/yLSlRi7EtsaGODsZQYWx5DmjzLMGxeIXheSA3nXTdZaSz8doXk60t9GsZE11bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yn8xwu1WmTbMrEBDjKwMVzy5sjI5YPPtdoGIeBbkAV4=;
-	b=4CLKoD8e9+oZB9tE/fvUYFzbN8RLAO7vBt3YnTYDMwo9XgqT9+Z5bSM8FQDpswhWwgFc
-	 15Dhp317//76ULf70yiSlP1BpQQC6OwoLNcoIupPLAqCHZveYzlsGXIqMcoGIIlDS6DeX
-	 H8bm/LSlESwT8DXI05rQL6stxdoEBe48/tEgBw8nyTkalpfrYLR6PA9mUU4ZsDk6niwXy
-	 /7X10P8hMxfcWM7ig20Pfv6/zpKN3GDyYAImkSQq9kRCUxEljkC2SbewXfnK6MAed/pFm
-	 RvsaJBfnK29qHt6x1V5SO3nOaaSZxTYYp1KU9YcnX4ikswjeRyDU1iYvfZLcu/RufJQ==
+	bh=tX4ybFiVljvduuoFcUQY/4Cy3CIN/IYO9iJjqCsXag8=;
+	b=SvVSNFC1TuUwsZpLuJZnIw672HZhATmN7uLlDzZelI07H/8+Cut5De/bhptD/uuKevYD
+	 wENtcKC3NiL8tWp3yPQFQp977ECHuy0q6yhE5vs0PbOelZLCLpXIamij1UNqDuK+bJmk5
+	 9SKU4EmOgu7itqF+htwK/h96pjQaShCHPqHx6cx2HzV8IxcA1MAPVBkFaWoU8L86y3VQZ
+	 j3sjaMMo+W3be3IgxSe8o7RZ2YoiuQ4jJHSBjEQKWMH6kiHixQFdqJltF/7SAtY6y9WRJ
+	 /GGA8VU91GSOQt13AENkwo4sBS5Uwh3nsG5ZMlPtg1Ynvw/Y2Y3UEgWyF1hMBryQlzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujEDM1Md;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrWv2FXf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69219606A31A;
-	Mon, 21 Dec 2026 16:20:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E647B606A31A;
+	Mon, 21 Dec 2026 16:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ujEDM1Md
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE731F000D9;
-	Mon, 21 Dec 2026 16:20:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrWv2FXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51D521F000D9;
+	Mon, 21 Dec 2026 16:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870032;
-	bh=Yn8xwu1WmTbMrEBDjKwMVzy5sjI5YPPtdoGIeBbkAV4=;
+	s=korg; t=1797870034;
+	bh=tX4ybFiVljvduuoFcUQY/4Cy3CIN/IYO9iJjqCsXag8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ujEDM1Md1ZrHrGd8TkJR9lyLaV0SCjn++g7qNtJWjOOW0w1dmhb9bCTDF+2O330i1
-	 wvCXdR0TKGZ5ltaDPrVDLMJuA6ofMtz7XotKS7cNLjl07RE5yPVjYUWtepk65dgsWa
-	 Rq7/1yqrzdVOe3DXwfbCatkrzXLCTHy2EzEfS5a0=
+	b=JrWv2FXfeCLc08D6wLKdomWsJiEVOW6V4fj/oQAW8TraBoczdsLewF232urLW3cW7
+	 WQfCS0RV1y0y6Kcnjl5x4rWNTbYegUkjfl7QCrwNqHxc8KGHQOznzptoFdUzFlN1Di
+	 ECMZJEBV8nGmeXrGu+m2ZkUSGjWD/OecZpCymuyA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Alastair DSilva <alastair@d-silva.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 229/336] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-Date: Mon, 21 Dec 2026 16:52:50 +0100
-Message-ID: <20261221155108.699828921@linuxfoundation.org>
+Subject: [PATCH 6.18 230/336] macvlan: reset conntrack on broadcast delivery
+Date: Mon, 21 Dec 2026 16:52:51 +0100
+Message-ID: <20261221155108.722093850@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -71,38 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pablo Mazzini <pmazzini@gmail.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 05145f5fac8fabe80e20ce7e4163f0ba71a0d18d ]
+[ Upstream commit 035e8551018552be3eb2fd78c886a0f09d24363e ]
 
-The binding now lists one interrupt per implemented IRQ bank, and the
-A523 has no PA IRQ bank. Drop its interrupt.
+macvlan_broadcast_one() forwards received broadcast and multicast
+traffic to macvlan devices. Receive-side flooding passes a mode mask,
+so bridge-mode receive clones take the same non-local path as private,
+VEPA, and passthru clones. Only bridge-mode transmit flooding takes the
+local __dev_forward_skb() path, which scrubs the skb.
 
-Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Acked-by: Chen-Yu Tsai <wens@kernel.org>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+The source-MAC receive path can also hand the original skb to
+macvlan_broadcast_one(). In every non-local case, an unconfirmed
+conntrack entry attached by tc act_ct can remain shared with another
+delivery. Concurrent netfilter processing may then reallocate or free
+conntrack extensions while another skb accesses them.
+
+Reset conntrack state on every non-local broadcast delivery before
+passing the skb to the macvlan device.
+
+Fixes: b57dc7c13ea9 ("net/sched: Introduce action ct")
+Reviewed-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Tested-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Link: https://patch.msgid.link/179650126445.3819839.1650251654907234826@skku.edu
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/net/macvlan.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-index 95cc70854ac51..7b36c47a3a139 100644
---- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-@@ -128,8 +128,7 @@ gpu: gpu@1800000 {
- 		pio: pinctrl@2000000 {
- 			compatible = "allwinner,sun55i-a523-pinctrl";
- 			reg = <0x2000000 0x800>;
--			interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
--				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index 2448296d93055..8d6cab667949b 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -237,6 +237,7 @@ static int macvlan_broadcast_one(struct sk_buff *skb,
+ 	if (local)
+ 		return __dev_forward_skb(dev, skb);
+ 
++	nf_reset_ct(skb);
+ 	skb->dev = dev;
+ 	if (ether_addr_equal_64bits(eth->h_dest, dev->broadcast))
+ 		skb->pkt_type = PACKET_BROADCAST;
 -- 
 2.53.0
 
