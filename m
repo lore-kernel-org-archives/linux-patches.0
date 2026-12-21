@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874618;
-	b=SV6fYQaeFwQGEotgN5vvJhxNVhnkCDUQd6+rjZxTmnzSVFciyC4g5VCHxs5Bc8ByAnZi
-	 cqh4DsJHE9hqYUyO4OQZfInbvLRTvE2MxllDoBpcf5D1rkuAEVDLGvlj/6vlhsDkappxl
-	 KjSnAdXQtTlzRhdo5LQHiF7CJIuqjJLf5W9eMEeYQG20FBXgbCfquKBORM3TNo6b7wZfQ
-	 rhVL96/a7qjBP2UPAFCxR6exvbpBGeVCzOVOXb3/OEEQcQbYYQMn/T1Qo90yA206aSkjZ
-	 32w3S7pLLGYr5soMIQ5oDjYfwss0uxCCM+FyFfM8fQSFySrzLiM/YTCR868VpukY9Jw==
+	t=1797874620;
+	b=D2Hrw3FqFBDa44wX3qgNIlH+i7lffpGwH1GVDFFXj9qo+DzkK+lZE5kVe/9aUp9aGu3e
+	 aOgpSG9dC0Dl9GC4vi8usZZe1KPNG4jo6vLBZwYY7ht4swtRvnJJgnjTPJdFEv46z4JTX
+	 UUu0Tp5inl3X2SHcRTm+xIiY0YItHfu6F1vcKSmQYEkqpL2N8NlxYjdxkyui+WlHNocLp
+	 zafyLqgv8I1BD9L8UQEWX1Kmj00tClEsozOHkPjJMZUeixNCYk4w64ACgGB0VrlwWWnNZ
+	 Sae5Ghm/UsrEEzkbRljrCv8Lp5xuAsiUhjjc/r6ZFef6a9A2hfbfb8ob0g97Q9qL3zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874620;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
-	b=RIa+ttPXGB0mVw7V3vSKmXmNtT2rL3xYwAnLMGtWK4E+Iua5ZpgGgJLn7FrQWQEYsDV8
-	 7BWptYBfpcimr7e5lx5kPTEnzZp4P1DbwdQrsC/EZSCd+EkN9HtUjfXBP2Ibwbeuq7a4c
-	 yOMRAaP5w5HjC6Cz6HOcH/Olu+8ky1hLVq98hSTcJIG3Ior7W2l/XzbRkVbkW7yc4KhFs
-	 Fxjff9m2PN/odaA3emcl1FtfR/8Vi1WUbLRTE/OcKam9uJeIdhVZ2kNOdPEMrfWr4iGA7
-	 W63ODicw8lvKsEPi8oSq7Nn+Vvl6fAH4f8x9H7rr2Ip8vShFMDZlfozCquvw0q7CJHQ==
+	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
+	b=XKQMpKXBnWZcJ8xl+97zJI8cbFTXJHyp/x1oSub0eT/Rl2I7Dvx+hVRPuSxl6Bjme+6x
+	 e0iV9vfBXWgz8+gNSaqMhNTdPH7EIeh2Ms3uUpupsulzv/YKCJWyejAGY2nB/6w/xKzmz
+	 FxPboBFAJxhvDzYZcv5SqoGlJ59Pl3oVzZm7jb6g/T6R15rwo7shRcpKfXQrUxgUEBNIa
+	 qni8T1PAYtZEwB+H4sjLz1boMb7Y9GkPurubiK8t33Q3QXfAUvjPHf+k63t+dRvZVuRJ3
+	 2NfiqylhRV4cdgamtFark90sSbmXbQvNqXsoU9EHsVR+s362ua0csGZw3QDzHhBRQcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873E4606F9DE;
-	Mon, 21 Dec 2026 17:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBAF6071072;
+	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14BA81F000DA;
-	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSv2ItCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31EFF1F00AE7;
+	Mon, 21 Dec 2026 17:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874618;
-	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
+	s=k20260515; t=1797874620;
+	bh=RK4lIwPp+tIpbcowM4M1tr44twxw5uDREikA/FgTiyw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HngsWbD2eXoNhC1AiONaXcl86CYuT6JuP/dMk5Uq8Xhn7RTXGB4ctqcI+EDDo8vme
-	 h0F1m130avqFMu4niqxkbpaNq8e9yOnsBDkeKyUMmv6luXPxV0RN6cb79rYYxpnQDi
-	 nu0X8cqD5EE3hos7eUU9WplcHXQJW/oRg835b7RfXtAbPAS+zrDqZ/h86b/AnD7F/J
-	 VGdRLV9lKtxqZ+1eBvshLbUdZmToNjYUTrDGbChGCAbjXIvHE2h0QcB6Zw9E1FmhnQ
-	 rjG+c/xo7jTkbRb19PJs24o9Jar2dZPQXUtBA9ZBN+DPoLXVsk7J1hSaLgm7mc4pNf
-	 Bga80wPAmXi7Q==
+	b=TSv2ItCdXIl3HOotaUYmjJ3R+5s3yotEg0sHyJmIS/dEBtC23K5J/3YLsJIYa5fn2
+	 U/PjuPkkVgk+lIRzWwy8SK3o4dcdJWwSdcMnMfbwzd4mP4xFwOaJrqSpdVV7RDhfyL
+	 YeKkAE+ESbXW8CU9d5pe7dijnZCUmufDeiBCzwjp/R8TX5K+2z45lxhsVNQoIW4iKK
+	 MfXlyIwchAzMU9x9tfF7cdAAOHE7CXfNGwDP68x9beU/kHtyvfq+6S+qFxjJ4jIRZE
+	 KW2quESF+MlXOi4PDdX9LnB5vV6gqclO6ujiCb35vABAuMcNLQymXkVUbOaq48O93x
+	 oNZSMUmX/zNQg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sander Vanheule <sander@svanheule.net>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Jonas Jelonek <jonas@jonasjelonek.de>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Denis Kulikov <dar1knessx@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: pse-pd: realtek-pse-mcu: add gen1 I2C transport
-Date: Mon, 21 Dec 2026 12:01:22 -0500
-Message-ID: <20261221171316.1184659-767-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ALSA: usb-audio: Rate-limit URB submission error at stream start
+Date: Mon, 21 Dec 2026 12:01:23 -0500
+Message-ID: <20261221171316.1184659-768-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,253 +71,273 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sander Vanheule <sander@svanheule.net>
+From: Denis Kulikov <dar1knessx@gmail.com>
 
-[ Upstream commit ca4bd46de863970281657004c4c536e05cc6b239 ]
+[ Upstream commit 6b186281a11194be8349d6b14c3d605efcfaf037 ]
 
-Provide the required data for the gen1 raw I2C binding, which like for
-gen2 is simply the gen1 protocol data with the native_i2c flag set.
+When two USB audio devices share a USB 2.0 hub (here a headset and a
+microphone), there may not be enough isochronous bandwidth to start the
+second stream, and usb_submit_urb() fails with -ENOSPC. PipeWire keeps
+retrying to start the stream every ~20 ms, and every attempt logs
 
-Signed-off-by: Sander Vanheule <sander@svanheule.net>
-Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Acked-by: Jonas Jelonek <jonas@jonasjelonek.de>
-Link: https://patch.msgid.link/20261018161248.376205-3-sander@svanheule.net
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+  usb 2-1.1: cannot submit urb 0, error -28: not enough bandwidth
+
+On my desktop this was printed up to 94 times per second and flooded
+the kernel log.
+
+Use usb_audio_err_ratelimited() for this message, as commit
+2db2be5607c4 ("ALSA: usb-audio: Rate limit usb_set_interface error
+reporting") already did for a neighbouring message in the same file.
+
+Tested on that desktop (X79, Linux 7.3) with the headset and the
+microphone on one hub, starting playback and capture on both for 20
+seconds: the stock snd-usb-audio module printed the message 580 times,
+the patched one printed it 50 times and suppressed the rest.
+
+Signed-off-by: Denis Kulikov <dar1knessx@gmail.com>
+Link: https://patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for this tree (v7.3.6). The patch adds a match
-entry for a new board to a driver that is already in 7.3, so it falls
-under the stable "new device ID" exception. It fixes no bug, but it
-applies cleanly, touches only 9 lines, and can't change behaviour for
-any existing user.
+I'm recommending YES. The change swaps one `usb_audio_err()` for
+`usb_audio_err_ratelimited()`. That stops ordinary user activity from
+flooding the kernel log, and it applies cleanly to the 7.3.6 tree
+checked out here.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject:** subsystem `net: pse-pd: realtek-pse-mcu`. The verb is
-  "add" (gen1 raw-I2C transport). It reads like a feature, but the
-  change only adds a compatible string to an existing driver.
-- **1.2 Tags:** Reviewed-by Kory Maincent (PSE framework co-maintainer);
-  Acked-by Oleksij Rempel (PSE maintainer) and Jonas Jelonek (driver
-  author); Link to 20261018161248.376205-3; SoB Jakub Kicinski. There
-  are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
-- **1.3 Body:** gen1 MCUs can be wired with raw I2C framing as well as
-  SMBus framing. The kernel already has match data for gen2 + raw I2C,
-  so this adds the gen1 equivalent. The cover letter says the Ubiquiti
-  UniFi Switch Lite 16 PoE uses gen1 over plain I2C, and that "this is
-  sufficient to let the existing code talk to the management MCU". So
-  without it, that board's PoE controller has no driver.
-- **1.4 Hidden fix?** No. This enables hardware; it fixes no defect.
+**Step 1.1:** Record: [ALSA: usb-audio] [Rate-limit] [throttle the
+"cannot submit urb" error printed when a stream fails to start]
 
-## Phase 2: Diff
+**Step 1.2:** Record: tags are:
+- Signed-off-by: Denis Kulikov (author)
+- Link: patch.msgid.link/20261025231849.148149-1-dar1knessx@gmail.com
+- Signed-off-by: Takashi Iwai (ALSA maintainer)
 
-- **2.1 Scope:** 3 files, +9/−1.
-  - core.c gains a new `rtpse_mcu_gen1_i2c_data` (gen1 dialect,
-    `native_i2c = true`) plus its export, and a comment changes from
-    singular to plural.
-  - i2c.c gains one `of_device_id` entry, `realtek,pse-mcu-gen1-i2c`.
-  - The header gains one extern.
-- **2.2 Behaviour:** before, a node with this compatible didn't bind.
-  After, it binds and `rtpse_mcu_i2c_probe()` selects
-  `rtpse_mcu_i2c_native_ops` because `match->native_i2c` is true. That
-  ops set and `rtpse_mcu_dialect_gen1` both already exist, so no new
-  logic runs. Nodes with the existing compatibles are untouched.
-- **2.3 Category:** (h), a new device ID / match-table entry.
-- **2.4 Quality:** trivially correct. It mirrors the existing
-  `rtpse_mcu_gen2_i2c_data` exactly. Regression risk for current users
-  is essentially zero.
+There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+stable tags. The author reported the bug and tested the fix on their own
+machine, and both are described in the body.
+
+**Step 1.3:** Record:
+- **Bug:** a headset and a microphone share one USB 2.0 hub, and the hub
+  lacks the isochronous bandwidth for both. `usb_submit_urb()` returns
+  -ENOSPC.
+- **Trigger:** PipeWire retries the stream start every ~20 ms, and every
+  attempt logs `cannot submit urb 0, error -28: not enough bandwidth`.
+- **Symptom:** up to 94 messages per second, which floods the kernel
+  log.
+- **Version:** reproduced on Linux 7.3, the same series as this tree.
+- **Testing:** in 20 seconds the message printed 580 times before the
+  fix and 50 times after it.
+
+**Step 1.4:** Record: this is not hidden memory-safety work. It is an
+openly described log-flood fix, and the flood comes from normal
+userspace behaviour.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: `sound/usb/endpoint.c`, +3/−3, all in
+`snd_usb_endpoint_start()`. It is a single-hunk surgical change.
+
+**Step 2.2:** Record: before the change, every failed URB submission in
+the start loop printed through `dev_err`. After it, the same message
+goes through `dev_err_ratelimited`. The control flow is unchanged: the
+`goto __error` and the `shutdown` guard stay as they were.
+
+**Step 2.3:** Record: category is (g) logic/robustness, specifically an
+unbounded log message on a path that userspace can retry.
+
+**Step 2.4:** Record: the fix is obviously correct.
+`usb_audio_err_ratelimited` already exists (`sound/usb/usbaudio.h:85`)
+and is already used in this file (`endpoint.c:941`). The only behaviour
+change is that repeated messages get suppressed, so the regression risk
+is effectively zero.
 
 ## Phase 3: Git history
 
-- **3.1:** the driver arrived in three commits:
-  - 44566e614d84a (core)
-  - 4c088d9eb32fe (I2C transport)
-  - 5cc93d9897496 (UART transport)
+**Step 3.1:** Record: git blame shows the message's current form came
+from ab574d1629552b (Takashi Iwai, 2023-08-28). The `goto __error` line
+dates back to 2012 (8fdff6a319e7da). The unthrottled message has been in
+the tree for years.
 
-  All three are ancestors of HEAD, from the 7.3 cycle (DT binding
-368990e9f6c61).
-- **3.2:** there is no Fixes: tag, because nothing is fixed.
-- **3.3:** this is patch 2/2. Patch 1/2, 9e6df8d57ee55, is a bindings-
-  only YAML change adding the compatible and `ubnt,usw-lite-16-poe-pse`.
-  It is not a build or runtime dependency. I found no later commits to
-  these driver files on master after this one.
-- **3.4:** the author, Sander Vanheule, is a regular Realtek Otto
-  platform contributor (realtek-otto watchdog fixes etc.). The driver
-  author acked the patch.
-- **3.5:** every referenced symbol (`rtpse_mcu_dialect_gen1`, the
-  `native_i2c` field, the native ops) exists in this tree, so the patch
-  stands alone.
+**Step 3.2:** Record: there is no Fixes: tag. The commit cites
+2db2be5607c4 ("Rate limit usb_set_interface error reporting", v6.4 merge
+window), which added `usb_audio_err_ratelimited`, so that helper exists
+in this tree.
+
+**Step 3.3:** Record: recent changes to the file (dbd9d1cbf9700,
+76a986c980bb5, 69ee44e1a23be and others) don't touch these lines. The
+patch is a standalone v1, not part of a series.
+
+**Step 3.4:** Record: the author has no other commits under `sound/`.
+This is a first contribution, applied by the subsystem maintainer.
+
+**Step 3.5:** Record: no prerequisites. The macro and
+`usb_error_string()` are both present here.
 
 ## Phase 4: Mailing list
 
-- **4.1:** `b4 dig -a` finds only v1: "[PATCH net-next 0/2] net: pse-pd:
-  Plain I2C transport for Realtek Gen1", 2026-10-18. The applied version
-  is that v1.
-- **4.2:** reviewers and ackers were the PSE maintainers (Rempel,
-  Maincent), the driver author (Jelonek), the DT maintainers on patch 1
-  (Krzysztof, Rob), and the netdev maintainers. All replies were acks or
-  reviews, with no objections.
-- **4.3:** not applicable; there was no bug report.
-- **4.4:** the series is 2 patches, and only the binding doc is a
-  companion.
-- **4.5:** the saved thread has no stable nomination and no stable
-  discussion.
+**Step 4.1:** Record: `b4 dig -a` finds a single revision (v1,
+2026-10-26). Takashi Iwai's only reply is "Applied now. Thanks." There
+were no objections and no stable nomination.
 
-## Phase 5: Code semantics
+**Step 4.2:** Record: Takashi Iwai, Jaroslav Kysela and linux-sound were
+on Cc.
 
-- **5.1:** no functions change; the change is data only (match table and
-  match data).
-- **5.2–5.4:** `rtpse_mcu_i2c_probe()` is reached only through an OF
-  match on the new compatible. It calls `device_get_match_data()`, then
-  the `native_i2c` branch, then `rtpse_mcu_register()`. That path is
-  identical to the existing gen2-i2c one. Userspace cannot reach it; it
-  needs a DT node on that board.
-- **5.5:** the same pattern already exists for gen2
-  (`rtpse_mcu_gen2_i2c_data`).
+**Step 4.3:** Record: there is no separate bug report. The author is the
+reporter, and the commit message carries the reproduction and the
+counts.
+
+**Step 4.4:** Record: standalone patch, no series.
+
+**Step 4.5:** Record: my lei query of the stable list returned nothing,
+but the query string was malformed, so this check is unverified. The
+precedent commit 2db2be5607c4 does not appear under `~/stable-
+queue/releases`, so it was not shipped to stable.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1:** Record: one function is modified,
+`snd_usb_endpoint_start()`.
+
+**Step 5.2:** Record: callers are `sound/usb/pcm.c:291` and `pcm.c:300`,
+which start the data and sync endpoints when a PCM stream starts.
+
+**Step 5.3:** Record: the relevant callees are
+`usb_submit_urb(GFP_ATOMIC)` and the `__error` cleanup.
+
+**Step 5.4:** Record: the call chain runs from a PCM trigger to stream
+start to `snd_usb_endpoint_start()`. Any user allowed to open the audio
+device can reach it, and a sound server does so automatically.
+
+**Step 5.5:** Record: the neighbouring `usb_set_interface` error in the
+same file is already rate-limited (line 941). There is another
+unthrottled submit-error message at line 608 on a different path; this
+commit leaves it alone.
 
 ## Phase 6: Local tree
 
-- **6.1:** the tree is v7.3.6. All driver files are present and the
-  match table has the gen1-smbus, gen2-smbus and gen2-i2c entries.
-- **6.2:** `git apply --check` on the upstream patch succeeds
-  (APPLY_OK).
-- **6.3:** the tree has no gen1-i2c support yet. Neither this tree nor
-  master has an in-tree DTS that uses the compatible; it would come from
-  downstream (OpenWrt-style) device trees.
+**Step 6.1:** Record: `git describe` reports v7.3.6. The unthrottled
+message is at `endpoint.c:1645-1647`, and 6b186281a1119 is not an
+ancestor of HEAD.
+
+**Step 6.2:** Record: `git apply --check` of the upstream patch succeeds
+cleanly.
+
+**Step 6.3:** Record: no related fix is already in the tree.
 
 ## Phase 7: Subsystem
 
-- **7.1:** `drivers/net/pse-pd`, a PoE controller driver for Realtek
-  switch SoCs. PERIPHERAL.
-- **7.2:** the subsystem is active, and this driver is brand new (7.3).
+**Step 7.1:** Record: sound/usb (snd-usb-audio). It is IMPORTANT: a very
+widely used driver covering every USB headset, microphone and DAC.
+
+**Step 7.2:** Record: the subsystem is actively developed, with many
+endpoint.c fixes in this tree.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** owners of the Ubiquiti USW-Lite-16-PoE, or
-  other gen1-over-raw-I2C boards, running 7.3.y.
-- **8.2 Trigger:** only a DT node with the new compatible.
-- **8.3 Failure without the patch:** PoE management doesn't work on that
-  hardware, because nothing binds. That is a hardware-enablement gap,
-  not a crash.
-- **8.4 Risk vs benefit:** the benefit is modest (one board family, and
-  7.3.y is not an LTS). The risk is essentially zero, since only the new
-  compatible reaches the new data. That ratio is the usual one for
-  device-ID additions.
+**Step 8.1:** Record: affects snd-usb-audio users with several
+isochronous devices on one bandwidth-limited hub, which is a common
+desktop setup.
+
+**Step 8.2:** Record: the trigger is a normal sound-server retry loop.
+No special privilege is needed beyond audio access, and it repeats
+continuously while the condition lasts.
+
+**Step 8.3:** Record: the failure mode is a dmesg/journal flood of up to
+~94 lines per second. It wipes out other useful kernel messages, and on
+slow consoles sustained printk floods add latency. Severity is
+LOW–MEDIUM: it is not a crash, but it is a real bug users notice.
+
+**Step 8.4:** Record: benefit is moderate and the risk is close to nil
+(a 3-line logging-macro swap), so the ratio favours backporting.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- It is a pure ID/match-data addition to a driver already in this tree.
-- It reuses existing code paths and is 9 lines.
-- The maintainers and the driver author acked it, and the cover letter
-  says it is enough to talk to the MCU.
-- It applies cleanly.
-- It cannot affect existing users.
+**Step 9.1:**
 
-**Against backporting:**
-- It is not a bug fix.
-- No in-tree DTS uses the compatible.
-- 7.3.y is short-lived, and the audience is small.
+For backporting:
+- The bug was reproduced on the 7.3 series itself.
+- It is triggered by ordinary userspace (PipeWire) on common hardware
+  setups.
+- The fix uses an existing in-file pattern, is applied by the
+  maintainer, was tested with before/after counts, and applies cleanly.
 
-**Unresolved:** I could not confirm independent hardware testing beyond
-the author's cover-letter statement.
+Against backporting:
+- It only fixes log spam; there is no crash or corruption.
+- The earlier precedent rate-limit commit was not taken into stable.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS. It mirrors the gen2-i2c data exactly.
-2. Fixes a real bug: FAIL as a bug fix; the device-ID exception applies
-   instead.
-3. Important issue: FAIL; covered by the exception.
-4. Small and contained: PASS (+9/−1, one driver).
-5. No new features or APIs: PASS. Only a match entry is added; the new
-   export is driver-internal.
-6. Applies to the local tree: PASS.
+Unresolved:
+- My stable-list search was malformed, so I couldn't confirm whether
+  there was any prior stable discussion.
 
-**Exception category:** a device ID (OF compatible) addition to an
-existing driver. Patch 1/2 (9e6df8d57ee55) is a documentation-only
-binding update and is optional.
+**Step 9.2:**
+1. Obviously correct and tested: PASS (trivial macro swap; tested by the
+   author on 7.3).
+2. Fixes a real bug: PASS (kernel log flooded at up to 94 lines per
+   second).
+3. Important issue: borderline PASS (log flooding that userspace can
+   trigger, not a crash).
+4. Small and contained: PASS (3 lines changed).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (clean apply).
+
+**Step 9.3:** Record: no exception category applies. It is a
+robustness/log-flood fix.
+
+**Step 9.4:** Stable trees regularly take ratelimit fixes for messages
+that userspace can trigger without limit, and this one carries
+essentially no risk. The bug was observed on this exact kernel series,
+during normal desktop use.
 
 ## Verification
-- [Phase 1] Parsed the tags from the commit and from `git show
-  ca4bd46de8639`. There is no Reported-by, Tested-by or Fixes:.
-- [Phase 2] Read `drivers/net/pse-pd/realtek-pse-mcu-i2c.c`:
-  - probe picks the native ops from `match->native_i2c`.
-  - the native send/recv ops already exist.
-- [Phase 2] Read the `rtpse_mcu_match_data` struct in the header: it has
-  `dialect` + `native_i2c` only.
-- [Phase 3] `git log` on the driver files: three driver commits
-  (44566e614d84a, 4c088d9eb32fe, 5cc93d9897496), all reachable from HEAD
-  v7.3.6.
-- [Phase 3] `git log master`: companion binding commit 9e6df8d57ee55
-  (YAML only); no later driver commits after this one.
-- [Phase 3] `git log --author`: author contributes to Realtek Otto code.
-- [Phase 4] `b4 dig -a`: v1 only. Saved thread with `b4 dig -m` (11
-  messages): cover letter quoted above, acks from Rempel, Jelonek and
-  Maincent, DT acks on patch 1, no stable mention, no NAKs.
-- [Phase 6] `git describe HEAD`: v7.3.6. The local binding YAML lists no
-  gen1-i2c compatible.
-- [Phase 6] `git grep` in arch/ (HEAD and master): no DTS uses `usw-
-  lite-16` or `pse-mcu-gen1-i2c`.
-- [Phase 6] `git format-patch -1 | git apply --check`: clean (APPLY_OK).
-- UNVERIFIED: hardware testing beyond the author's cover-letter claim;
-  how many users run 7.3.y on this board.
-
-The change is a trivial compatible-string addition to an existing
-driver, which qualifies under the device-ID exception with essentially
-no regression risk.
+- [Phase 1] Read the upstream commit 6b186281a1119: the only tags are
+  the author SoB, a Link and the maintainer SoB.
+- [Phase 2] Diff is +3/−3 in `snd_usb_endpoint_start()`.
+  `usb_audio_err_ratelimited` is defined at `usbaudio.h:85` and is the
+  `dev_err_ratelimited` wrapper.
+- [Phase 3] git blame: the message comes from ab574d1629552b (2023), the
+  `goto` from 2012. 2db2be5607c4 is an ancestor and added the macro.
+- [Phase 3] File history: no prerequisite or conflicting changes. The
+  author has no other commits under `sound/`.
+- [Phase 4] `b4 dig -a`: only v1 exists. The thread mbox shows Takashi
+  Iwai's "Applied now. Thanks."
+- [Phase 4] `~/stable-queue/releases` has no entry for the precedent
+  2db2be5607c4.
+- [Phase 5] Callers are `pcm.c:291` and `pcm.c:300` (stream start). The
+  rate-limited neighbour is at `endpoint.c:941`.
+- [Phase 6] HEAD is v7.3.6, the fix is not in the tree, and `git apply
+  --check` passes.
+- UNVERIFIED: the lei query of the stable list was malformed and
+  returned nothing, so whether this was discussed on stable is unknown.
+- UNVERIFIED: no actual soft-lockup or console-latency report was found;
+  the severity claim rests on the log-flood rate the author measured.
 
 **YES**
 
- drivers/net/pse-pd/realtek-pse-mcu-core.c | 8 +++++++-
- drivers/net/pse-pd/realtek-pse-mcu-i2c.c  | 1 +
- drivers/net/pse-pd/realtek-pse-mcu.h      | 1 +
- 3 files changed, 9 insertions(+), 1 deletion(-)
+ sound/usb/endpoint.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-index e64f13ea6e4e3..c70b09ca20122 100644
---- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
-+++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
-@@ -986,7 +986,13 @@ const struct rtpse_mcu_match_data rtpse_mcu_gen2_data = {
- };
- EXPORT_SYMBOL_GPL(rtpse_mcu_gen2_data);
- 
--/* Same dialect as gen2, but the MCU expects raw-I2C framing. */
-+/* Same dialects as above, but the MCU expects raw-I2C framing. */
-+const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data = {
-+	.dialect = &rtpse_mcu_dialect_gen1,
-+	.native_i2c = true,
-+};
-+EXPORT_SYMBOL_GPL(rtpse_mcu_gen1_i2c_data);
-+
- const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data = {
- 	.dialect = &rtpse_mcu_dialect_gen2,
- 	.native_i2c = true,
-diff --git a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
-index b6769ac1d4707..bbded772eddfc 100644
---- a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
-+++ b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
-@@ -128,6 +128,7 @@ static int rtpse_mcu_i2c_probe(struct i2c_client *client)
- 
- static const struct of_device_id rtpse_mcu_i2c_of_match[] = {
- 	{ .compatible = "realtek,pse-mcu-gen1-smbus", .data = &rtpse_mcu_gen1_data },
-+	{ .compatible = "realtek,pse-mcu-gen1-i2c", .data = &rtpse_mcu_gen1_i2c_data },
- 	{ .compatible = "realtek,pse-mcu-gen2-smbus", .data = &rtpse_mcu_gen2_data },
- 	{ .compatible = "realtek,pse-mcu-gen2-i2c", .data = &rtpse_mcu_gen2_i2c_data },
- 	{ /* sentinel */ }
-diff --git a/drivers/net/pse-pd/realtek-pse-mcu.h b/drivers/net/pse-pd/realtek-pse-mcu.h
-index d75e91669b8fc..5e31dd0993dd2 100644
---- a/drivers/net/pse-pd/realtek-pse-mcu.h
-+++ b/drivers/net/pse-pd/realtek-pse-mcu.h
-@@ -88,6 +88,7 @@ struct rtpse_mcu_ctrl {
- int rtpse_mcu_register(struct rtpse_mcu_ctrl *pse);
- 
- extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_data;
-+extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data;
- extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_data;
- extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data;
- 
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index 2b2da0d6e674b..02f0049cacf32 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1645,9 +1645,9 @@ int snd_usb_endpoint_start(struct snd_usb_endpoint *ep)
+ 			err = -ENODEV;
+ 		if (err < 0) {
+ 			if (!atomic_read(&ep->chip->shutdown))
+-				usb_audio_err(ep->chip,
+-					      "cannot submit urb %d, error %d: %s\n",
+-					      i, err, usb_error_string(err));
++				usb_audio_err_ratelimited(ep->chip,
++							  "cannot submit urb %d, error %d: %s\n",
++							  i, err, usb_error_string(err));
+ 			goto __error;
+ 		}
+ 		set_bit(i, &ep->active_mask);
 -- 
 2.53.0
 
