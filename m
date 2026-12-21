@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874477;
-	b=1M2oKAwj5JGKsJ/KTLQLaELKpR/AKBt5fwqm/xbdp2UXXjObV9UkVkY95lh5NTb2+IsF
-	 Vsdp89ACq1LIqDOSAbN0IV87OcQIDxdeVwMBoNRjp1hSaXeKtimnLBzBjz3PpXJKzIMTG
-	 Hmnimd49ZG9Cl28iHGRIUxoxMFozzQVVsO4SeGhU97SFrad6oUIei3rSMVQPdACxWpR39
-	 GDqbkksiRswbYfZJFSa2SC5Zl849UvIQz90Xoeohn5GKzQ0tT1rxkrU6nR2YOMVQDmErE
-	 VEvtawFW+WjBj61NLnqQD0WsIkk2jdTFTwu0fFXbj4SZlX5B6WaPk4t7q57Y5R+L1NA==
+	t=1797874479;
+	b=C6rcXoOmxxZSmueIMuXncnF3K4EXK04PjRx/arK3glzW4gGJriNo1YhpWLVJtb+QTQEE
+	 SWzxggdtyPC+T6KEqtw5VXqO2YHdKwKCJZLaN6pZynnOdg4fm0HHqBJELCC3M0eq0bcMs
+	 IM/0fyr016mLzI4tAJNrUZ8O9wTgRSmab+0RMWuefezcnoJl98EzZhH2oS08gV2L2wJ7B
+	 ppBAVp8gduenZq9OcIgXNE+NyZly4Lo7UQJ7eCiPaR3pnzP7kA2ADD01mAttVVeHcnZU5
+	 ESaeAiT1sxZk1RkUDkcbQ7eG+IQplwAMNBaXK6cZF/4jW2TkA/PnpvyF6YITOLjBTGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
-	b=VpTPPi1StXUA6wpBmza36uss81iYh+GJl3LgzTD8MiYcfZQsDhOYmXDEiVF2KN1H2k5W
-	 xUhOzXvlMCwjOe/YiVI2xlfolqyLshrA071u9sjizi49tys4SUjqQuBJANivI4cjC9gMG
-	 IGRFy4ClwPo0iq5j/u9UjzZB6NgLHEvXGkaDvpDdAJE7k3HwMhVjlN6xIHffW8A4Pk8uG
-	 DtsK8nxR9lMckC5J1z1Gooz7+Myw1cb5J4uwSJSTUuIOjcENhc3tANEAEowUO6huz/qTy
-	 y3sut5Jxdci8wv8CGfAsAo+s5u91fgSqmcWYOAcESD4AtnUlEcbzlnSguThajnDdMTA==
+	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
+	b=RcqU4miaThc4RUub8YFY5MQELQQwG8sUwXC9Ze1Fwp/I09EIH+uxQ4BFCKoXfyFmvQM8
+	 04ddKAWGj3P2GzvlIWT10b6PC05XEr8tmFmHzoaMSaVyhwoJpIF3adcixzoRSlhYJSDrT
+	 uiQDelmOdxySApzIFAGnl6neXfDYssJGmVQuRgUbiFGDFL5zfDDeBtyMaa3huX+h9CLv7
+	 JElHyoycymZ5dWACW39MhVjLunfBVPF3hpo0w4uZBqnJGNgeExtE9SY+2+Hp1bzIZ0mli
+	 2cC6q/bMWmdrTTqllAqvhTzeR0LH5lHN4goNS8IE6EH8/YjlB/EU4WyGaqrCjlnrCyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E93611D7E7;
-	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA6E606F3A5;
+	Mon, 21 Dec 2026 17:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFPXSOid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF831F000DB;
-	Mon, 21 Dec 2026 17:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHbWpOP3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E761F000D9;
+	Mon, 21 Dec 2026 17:34:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874477;
-	bh=IIT2ukz08VTRg+8hbAqG5N/r+GaecwCXe2iqECVidls=;
+	s=k20260515; t=1797874479;
+	bh=1odoVhd9ELlZ3J+IrEd1jn39gs2tUTU3r3lek17dO2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZFPXSOidnmLDih+iVXIE9t1cwUXZ8C5ZtkVe62NS0YUyZsznr3A8YWcgllY+dGbtJ
-	 eNaXoYoLHdN4xGg8bWbtF5lokb8zGUpVrUKAu9DDkvRDsdwX5TNC81QILR9rJaCCUV
-	 JpNzf18p4YbjLY4Kg+Fqy1qQ9grCmax/Owq6rdf3jW469pjzH67u1a6S6M6aogKymP
-	 EIHgJ0HpnJYAIp/WM74kTaH1aM3CtjC2p17v1E2Pw385K4apQrgmVIC9DginYmWaUv
-	 71MsDuIaM88/4xkjzYEdez3spXCNhhqxFdctlHAvTtbKChqykGchQ8gYWx36Il4IfZ
-	 Rr/O7wU4sLMzA==
+	b=VHbWpOP3Msg5oK9y1NGm2HPx9DZOXWvIs6ypa/yd0XsxffpCv3pSKKfIzaDKa4Gzq
+	 hTfxK/QVQaJH/DNu+uh1CEkQQsGH2HHuS+7QzOQeF8+/Jmxtv4TgC5ThI1BzaVUnDI
+	 fK627YRtjDvSUn40yumpBP+xyXnzUeL+Dw2T6Wyvi1U99zK6QeEulZcIYTgld3+idg
+	 NdvlxkqepljtOAy/ue+7h4wNMgftHvPLwIujH2hYxujc0s51phkyEHQfZWyK+BYkEm
+	 5LStCOuCMTYWFUmPc36EDaTyrOZMI04nj0gv1G1bLvRpf8ltU5tnGAOjGYkGuQWRFE
+	 OUIMWcxe+8TmQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aaron Kling <webgeek1234@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Philip van der Matten <kernel@reeltoreel.nl>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] Bluetooth: btbcm: Add entry for BCM4356A3 UART bluetooth
-Date: Mon, 21 Dec 2026 12:00:03 -0500
-Message-ID: <20261221171316.1184659-688-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add mute LED quirk for HP OmniBook 5 16-ag1xxx
+Date: Mon, 21 Dec 2026 12:00:04 -0500
+Message-ID: <20261221171316.1184659-689-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,270 +71,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aaron Kling <webgeek1234@gmail.com>
+From: Philip van der Matten <kernel@reeltoreel.nl>
 
-[ Upstream commit 371d16580886bafdb1203b0818cdeafd153bbf08 ]
+[ Upstream commit 44223fae126a4bdc39fed9d4462d3da2ed0eb2e4 ]
 
-This patch adds the device ID for the bluetooth chip used in the
-Nvidia specific Broadcom BCM4356 PCI-E WiFi / UART BT chip.
+The HP OmniBook 5 Laptop 16-ag1xxx (board 8DF4, ALC245, subsystem ID
+103c:8df4) has no quirk entry, so the speaker mute LED (F5) and the
+mic mute LED (F8) are not driven.
 
-Startup log:
+ALC245_FIXUP_HP_X360_MUTE_LEDS matches the hardware: the mute LED is
+controlled by COEF 0x0b bits 3:2 and the mic mute LED by GPIO 0x04.
 
-  Bluetooth: hci0: BCM: chip id 122
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4356A3
-  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0000
-  Bluetooth: hci0: BCM4356A3 'brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd' Patch
-  Bluetooth: hci0: BCM: features 0x0f
-  Bluetooth: hci0: BCM4356A3 37.4MHz Class 1.5 Nvidia mDarcy-0108
-  Bluetooth: hci0: BCM4356A3 (001.004.009) build 0109
+Tested on kernel 7.3.5 with "options snd-hda-intel model=,103c:8756",
+which selects the same fixup: both LEDs work. This patch itself has
+not been build-tested.
 
-Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+The register layout was found and this patch was prepared with the help
+of an AI assistant (Claude); the LEDs were verified on the machine by
+the submitter.
+
+Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>
+Link: https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking; here is the full analysis.
+The mute and microphone LEDs on the HP OmniBook 5 16-ag1xxx stay dark
+because this 7.3.6 tree has no quirk for subsystem ID `103c:8df4`. The
+patch adds one line that selects an existing fixup, and that fixup is
+already in this tree.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1 (subject).** Record: [Bluetooth: btbcm] [Add] [adds the UART
-subversion-table entry for the BCM4356A3 chip so the driver can name it
-and load its firmware]
+**Step 1.1.** Record: [ALSA: hda/realtek] [Add] [mute LED quirk for HP
+OmniBook 5 16-ag1xxx]. The verb is an ID-table addition, which for this
+driver is a hardware quirk.
 
-**Step 1.2 (tags).** Record: The only tags are Signed-off-by: Aaron
-Kling (author) and Signed-off-by: Luiz Augusto von Dentz (Bluetooth
-maintainer, who applied it). There are no Fixes:, Reported-by:, Tested-
-by:, Reviewed-by: or Link: tags, which is expected for this pipeline.
+**Step 1.2.** Tags present:
+- `Signed-off-by: Philip van der Matten <kernel@reeltoreel.nl>` (author)
+- `Link:
+  https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl`
+- `Signed-off-by: Takashi Iwai <tiwai@suse.de>` (ALSA maintainer, who
+  committed it upstream)
+- No `Fixes:`, no `Reported-by:`, no `Tested-by:` from a second person,
+  no `Reviewed-by:`, no `Cc: stable`. Absence of `Fixes:` and `Cc:
+  stable` is expected for this review and is not a reason to reject.
 
-**Step 1.3 (body).** Record: The chip is the Nvidia-specific Broadcom
-BCM4356 combo part (PCIe Wi-Fi, UART Bluetooth). The startup log shows
-lmp_subver 001.004.009 (0x2409) and firmware
-`brcm/BCM4356A3.nvidia,p2894-2551-b00.hcd` loading once the entry
-exists. The symptom without the entry is not stated in the message;
-Phase 2 works it out from the code.
+**Step 1.3.** Record: On the OmniBook 5 Laptop 16-ag1xxx (board 8DF4,
+ALC245, PCI subsystem `103c:8df4`) the speaker mute LED (F5) and the mic
+mute LED (F8) are never driven, because `alc269_fixup_tbl[]` has no
+entry. The author says `ALC245_FIXUP_HP_X360_MUTE_LEDS` matches the
+hardware: mute LED on COEF `0x0b` bits 3:2, mic mute LED on GPIO `0x04`.
+They verified both LEDs on kernel 7.3.5 by forcing that same fixup with
+`options snd-hda-intel model=,103c:8756`. They state the patch itself
+was not build-tested. The register map was found with an AI assistant;
+the submitter checked the LEDs on the machine. No stack trace, no crash,
+no version range beyond the 7.3.5 test.
 
-**Step 1.4 (hidden fix?).** Record: This is a hardware-enablement table
-entry, the btbcm equivalent of a device ID. It is not a disguised bug
-fix, but it does fix "this controller never gets its firmware patch
-loaded under the standard name".
+**Step 1.4.** Record: This is not a hidden bug fix. It is an explicit
+hardware-quirk entry for a laptop whose mute LEDs do not work.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: One file, `drivers/bluetooth/btbcm.c`, with +1/−0.
-It changes only the `bcm_uart_subver_table[]` static data. Scope: a
-single-line table addition.
+**Step 2.1.** Record: `sound/hda/codecs/realtek/alc269.c`, +1 line, in
+`alc269_fixup_tbl[]`. Single-file, one-line quirk. Upstream commit
+`44223fae126a` has the same stat.
 
-**Step 2.2.** Record: `btbcm_initialize()` (btbcm.c:565) reads
-`lmp_subver` and looks it up in `bcm_uart_subver_table` for UART buses.
-- **Before:** 0x2409 is not in the table, so `hw_name` is NULL. The only
-  firmware names tried are `brcm/BCM.<board>.hcd` and `brcm/BCM.hcd`. If
-  neither exists, the driver logs "BCM: firmware Patch file not found"
-  and the controller keeps running its ROM firmware ("build 0000").
-- **After:** `hw_name = "BCM4356A3"`. It tries
-  `brcm/BCM4356A3.<board>.hcd` and `brcm/BCM4356A3.hcd` first, then
-  still falls back to the two generic names.
+**Step 2.2.** Record: Before, PCI SSID `103c:8df4` misses every specific
+entry and falls through. After, that SSID selects
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`. The path is codec probe, not an error
+path.
 
-**Step 2.3.** Record: Category (h), a hardware ID-table addition. It
-maps the chip's subversion to its name so the chip-specific firmware
-patch file gets found.
+**Step 2.3.** Record: Hardware quirk. The existing fixup, already in
+this tree, does what the message claims:
 
-**Step 2.4.** Record: The change is obviously correct. 0x2409 does not
-appear anywhere else in the file, so it cannot collide with an existing
-entry. The generic fallback names stay in the search list, so anyone who
-had renamed firmware to `BCM.hcd` keeps working. Regression risk is
-essentially zero.
+```7172:7177:sound/hda/codecs/realtek/alc269.c
+        [ALC245_FIXUP_HP_X360_MUTE_LEDS] = {
+                .type = HDA_FIXUP_FUNC,
+                .v.func = alc245_fixup_hp_mute_led_coefbit,
+                .chained = true,
+                .chain_id = ALC245_FIXUP_HP_GPIO_LED
+        },
+```
+
+`alc245_fixup_hp_mute_led_coefbit()` sets coefficient index `0x0b`, mask
+`3 << 2` (bits 3:2). The chained `alc245_fixup_hp_gpio_led()` calls
+`alc_fixup_hp_gpio_led(codec, action, 0, 0x04)`, and that helper treats
+the last argument as the mic-mute GPIO mask. SSID `103c:8756` ("HP ENVY
+Laptop 13-ba0xxx") already maps to this same fixup, so the module option
+the author used selects this function. A closely related product, HP
+Pavilion Laptop 16-ag0xxx (`103c:8cbc`), already uses it too.
+
+**Step 2.4.** Record: The change is obviously correct for a one-SSID
+quirk: it only names an existing enum in an existing sorted table,
+between `0x8df1` and `0x8df7`. It does not change behavior for any other
+machine. Regression risk is limited to this laptop if the fixup were
+wrong; the author checked both LEDs on that machine with this fixup. A
+one-line use of an existing symbol does not need a separate build test
+to be safe to compile.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: The table and lookup logic have been in btbcm for
-many years. The most recent change to the table in this tree is
-04c217a7fc8f2 ("Add entry for BCM4343A2"), merged for v7.1 and present
-here. The diff inserts the new line right after it.
+**Step 3.1.** Record: In tag `v7.3.6` the file and the table exist, and
+`0x8df4` is absent. Neighbors `0x8df1` and `0x8df7` are present, so the
+insertion point is already there. `ALC245_FIXUP_HP_X360_MUTE_LEDS` is
+present (definition and several users, including `0x8756` and `0x8cbc`).
+The string first appears in this file's history in the Realtek codec
+split `aeeb85f26c3bb`, then in the ENVY 13-ba0xxx quirk `793b008cd3951`.
+The 16-ag0xxx entry was added by `7d1051ad68df` (2026-05-15).
 
-**Step 3.2.** Record: There is no Fixes: tag. The "bug" is a missing
-table entry for hardware that predates this tree.
+**Step 3.2.** Record: No `Fixes:` tag. Nothing to follow. The missing
+entry is an omission for a new board ID, not a regression from a single
+earlier commit.
 
-**Step 3.3.** Record: In linux-next, btbcm.c has 371d16580886b (this
-commit) on top of c5b9532d041b0 ("Add Synaptics 4384 chip support").
-That commit added the BCM4384A0/B0 entries, which appear only as
-trailing context in the shown diff and are not needed. The patch is
-standalone.
+**Step 3.3.** Record: Recent history of this file in `v7.3.6` is a long
+series of the same kind of one-line HP/Realtek LED and pin quirks. This
+commit is standalone, not "patch X/Y".
 
-**Step 3.4.** Record: The author is an external contributor
-(Tegra/Shield community). It was applied by the subsystem maintainer.
+**Step 3.4.** Record: No earlier commits by Philip van der Matten under
+`sound/hda/codecs/realtek/` in `v7.3.6`. Takashi Iwai applied the patch
+upstream on 2026-12-01 (`44223fae126a`). He is the subsystem maintainer.
 
-**Step 3.5.** Record: There are no dependencies. `git apply --check` of
-371d16580886b on v7.3.6 succeeds ("Hunk #1 succeeded at 506 (offset -2
-lines)").
+**Step 3.5.** Record: No prerequisite commit.
+`ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`,
+and `alc245_fixup_hp_gpio_led()` are all in `v7.3.6`. The patch can be
+applied on its own. `44223fae126a` is not an ancestor of `v7.3.6` (tag
+date 2026-11-23, commit date 2026-12-01).
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -a` finds v1 (2026-07-17, msgid
-20260717-bcm4356a3-bt-v1-1-…) and a RESEND (2026-09-14). On the RESEND,
-Luiz asked for a startup log. Aaron supplied one from an "Nvidia SHIELD
-TV 2019 Pro", and Luiz asked him to respin with that log in the message.
-The committed version carries it. There were no NAKs or technical
-objections.
+**Step 4.1.** Record: `b4 dig` matched patch-id
+`9de3ae35e9ee6d9df4b467cc814645c28bc524cf` to
+https://patch.msgid.link/20261128163641.135876-1-kernel@reeltoreel.nl.
+Only v1. The saved thread has two messages: the patch, and Takashi
+Iwai's reply "Applied now. Thanks." (2026-12-01). No NAK, no requested
+changes, no stable nomination in the thread.
 
-**Step 4.2.** Record: linux-bluetooth and Luiz were on the thread, and
-Luiz applied it.
+**Step 4.2.** Record: Original recipients were `tiwai@suse.com`,
+`perex@perex.cz`, `linux-sound@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`. The maintainer who applies ALSA patches was the
+To: address and applied it.
 
-**Step 4.3.** Record: There is no separate bug report. The real-hardware
-evidence is the author's boot log.
+**Step 4.3.** Record: No separate bug tracker, syzbot report, or
+`Reported-by`. The submitter is the user who hit the dead LEDs and
+verified the fixup on the laptop.
 
-**Step 4.4.** Record: It is a single patch, not part of a series.
+**Step 4.4.** Record: Single patch, not a series. No dependent patches.
 
-**Step 4.5.** Record: A lore search of stable-list mail found 95
-matches. The release announcements include an earlier btbcm table
-addition ("Add entry for BCM4335C0 UART bluetooth") shipped in several
-stable releases, so this kind of entry has gone to stable before. I
-found no stable discussion of this specific commit.
+**Step 4.5.** Record: UNVERIFIED whether `stable@` discussed it.
+`WebFetch` and `curl` to lore.kernel.org both returned 403. The patch
+thread itself does not mention stable.
 
-## Phase 5: Semantic analysis
+## Phase 5: Code semantic analysis
 
-**Step 5.1.** Record: No function changes; only the
-`bcm_uart_subver_table` data.
+**Step 5.1.** Record: No function body changes. The only modified object
+is the static table `alc269_fixup_tbl[]`.
 
-**Step 5.2.** Record: The table is used only in `btbcm_initialize()`
-(btbcm.c:613–621), which runs during controller setup for UART Broadcom
-devices driven by hci_bcm.
+**Step 5.2.** Record: `alc269_probe()` passes that table to
+`snd_hda_pick_fixup()`. `alc269_probe` is the codec `probe` callback. It
+runs when the Realtek ALC269-family driver binds, which is normal boot
+for this laptop. `snd_hda_pick_fixup()` returns immediately if a fixup
+is already chosen, then matches PCI subsystem ID. The later vendor table
+is only consulted if nothing matched. Today every HP machine with no
+specific entry gets `ALC269_FIXUP_HP_MUTE_LED`, which only attaches a
+VREF mute LED when DMI contains `HP_Mute_LED_<pol>_<pin>`. That path
+does not program COEF `0x0b` or GPIO `0x04`. Adding the specific entry
+selects the coef-plus-GPIO fixup first and stops the vendor fallback for
+this SSID only.
 
-**Step 5.3.** Record: The resulting `hw_name` feeds the log output and
-the firmware filename list passed to `firmware_request_nowarn()`.
+**Step 5.3.** Record: The selected fixup calls
+`alc245_fixup_hp_mute_led_coefbit()` and then
+`alc245_fixup_hp_gpio_led()` → `alc_fixup_hp_gpio_led()` with mute mask
+0 and mic-mute mask `0x04`, which registers the LED class devices. No
+allocation, no new lock.
 
-**Step 5.4.** Record: The path is reachable at device setup when hci_bcm
-attaches to a UART controller reporting subver 0x2409. It is not
-reachable by unprivileged users and has no security relevance.
+**Step 5.4.** Record: Reachable at probe for PCI ID `103c:8df4` when
+`CONFIG_SND_HDA_CODEC_ALC269` is enabled (default `y`, depends on
+`INPUT`). Not a syscall an unprivileged user invokes directly; it runs
+automatically for owners of this laptop.
 
-**Step 5.5.** Record: There is a long string of identical one-line
-additions in this file (BCM4343A2, BCM4373A0, BCM43430B0, BCM4335A0,
-BCM4334B0, BCM4359C0, BCM2076B1, …).
+**Step 5.5.** Record: The same fixup is already bound to several HP
+SSIDs in `v7.3.6`, including the previous 16-ag0xxx Pavilion (`0x8cbc`)
+and the ENVY ID the author used as the model alias (`0x8756`). No second
+`0x8df4` entry exists in `v7.3.6`.
 
-## Phase 6: Local tree (v7.3.6)
+## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe` gives v7.3.6. The table and lookup
-are present, the 0x2409 entry is absent, and the BCM4356A2/BCM4343A2
-neighbours are present. The Shield TV base DT
-(`tegra210-p2894-0050-a08.dts`, "nvidia,darcy") exists here, but it has
-no Bluetooth node. The p2894-2551-b00 board in the log is not in
-mainline, so this hardware is reached through out-of-tree DTs or
-btattach.
+**Step 6.1.** Record: Checked-out tree is Linux 7.3.6 (`Makefile`
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`; `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`; tag `v7.3.6` is `1a0388846138`,
+2026-11-23). `sound/hda/codecs/realtek/alc269.c` exists at `v7.3.6`. The
+fixup exists. The SSID `0x8df4` does not. The author tested on 7.3.5,
+which is this series. The missing LEDs are present on this tree.
 
-**Step 6.2.** Record: Applies cleanly (offset −2).
+**Step 6.2.** Record: Clean apply. Context lines in the submitted diff
+(`0x8da8`, `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8df0`, `0x8df1`, `0x8df7`,
+`0x8e0d`, `0x8e2c`) are all in `v7.3.6`. No rework.
 
-**Step 6.3.** Record: No other fix for this chip exists in the tree.
+**Step 6.3.** Record: `git grep 0x8df4 v7.3.6 --
+sound/hda/codecs/realtek/alc269.c` finds nothing. No earlier fix for
+this board is in this tree. `44223fae126a` is not an ancestor of
+`v7.3.6`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: drivers/bluetooth (Broadcom UART firmware loader).
-PERIPHERAL: it is driver- and hardware-specific.
+**Step 7.1.** Record: ALSA HD-audio, Realtek codec driver. Important for
+users of that hardware, peripheral for everyone else.
+`CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
 
-**Step 7.2.** Record: The file sees moderate activity, and table
-additions arrive regularly.
+**Step 7.2.** Record: The quirk table is actively maintained. The last
+15 commits on this file in `v7.3.6` are almost all laptop-specific LED
+and pin quirks.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Affects only owners of devices with a BCM4356A3
-UART Bluetooth controller, such as Nvidia Shield TV 2019 units running
-mainline-based kernels.
+**Step 8.1.** Record: One laptop model, HP OmniBook 5 16-ag1xxx,
+subsystem `103c:8df4`, and only when the Realtek ALC269 codec driver is
+built.
 
-**Step 8.2.** Record: Triggers on every boot or attach of such a
-controller.
+**Step 8.2.** Record: Trigger is driver probe on that SSID, so every
+boot of that laptop. Not an unprivileged-user security trigger. The
+failure is deterministic, not a race.
 
-**Step 8.3.** Record: Without the entry, the chip-specific firmware
-patch is never found under its proper name. Bluetooth runs on unpatched
-ROM firmware or needs a non-standard `BCM.hcd` rename. Severity is
-MEDIUM as a hardware-enablement issue, not a crash.
+**Step 8.3.** Record: Speaker mute LED and mic mute LED stay off.
+Severity is a real hardware-function bug, not a panic, hang, or data
+corruption. Stable rules list a hardware quirk as a class of fix that is
+accepted. It does not meet the crash/security bar, and it does meet the
+quirk bar.
 
-**Step 8.4.** Record: Benefit is moderate for a small user population.
-Risk is extremely low: a one-line const-table entry with a unique key,
-and the old fallback names are still tried. Benefit clearly outweighs
-risk.
+**Step 8.4.** Record: Benefit is those two LEDs working on that laptop,
+using a fixup already shipped and already used by sibling HP models.
+Risk is one line, one SSID, no API change, no locking change. The ratio
+favors taking it.
 
 ## Phase 9: Synthesis
 
-**For:**
-- It is a one-line hardware ID-table addition to an existing driver, the
-  standard "new device ID" exception.
-- It was tested on real hardware (boot log in the message) and applied
-  by the maintainer after review.
-- It applies cleanly and has no dependencies.
-- Identical btbcm entries have shipped in stable before.
+Evidence for backporting:
+- One-line `SND_PCI_QUIRK` for an existing fixup, which stable rules and
+  this driver's history treat as a hardware quirk.
+- The fixup's coefficient and GPIO programming match the commit message,
+  and that code is already in 7.3.6.
+- The author verified both LEDs on a 7.3.5 kernel by selecting this
+  exact fixup.
+- Takashi Iwai applied it with no review objections.
+- The insertion point and every symbol exist in `v7.3.6`; the SSID does
+  not.
 
-**Against:**
-- The user base is niche, and the mainline DT lacks a Bluetooth node for
-  the Shield TV, so most users run out-of-tree DTs or btattach.
-- It does not fix a crash.
+Evidence against:
+- Not a crash, leak, or security bug. Impact is indicator LEDs on one
+  new laptop.
+- The patch file itself was not compiled by the author before
+  submission.
+- No second reporter and no `Cc: stable` in the thread.
 
-**Unresolved:** I did not confirm whether the BCM4356A3 firmware file is
-shipped in linux-firmware.
+Those do not outweigh the quirk. The uncompiled patch cannot fail to
+build here: it only adds a use of `ALC245_FIXUP_HP_X360_MUTE_LEDS`,
+which `v7.3.6` already defines. Nothing else in the file has to change.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (boot log on real hardware).
-2. Fixes a real issue: PASS (chip-specific firmware is not loaded
-   without the entry).
-3. Important issue: covered by the exception category rather than
-   severity.
-4. Small and contained: PASS (+1 line).
-5. No new features or APIs: PASS (ID entry for an existing driver).
-6. Applies to the local tree: PASS.
+Stable-rules checklist:
+1. Obviously correct and tested? PASS. Existing fixup, maintainer
+   applied it, LEDs verified on the machine via the SSID alias that
+   selects this fixup.
+2. Fixes a real bug that affects users? PASS. Mute and mic-mute LEDs are
+   not driven on this laptop.
+3. Important issue? PASS as a hardware quirk (the rules name that
+   category explicitly). Not a crash or security fix.
+4. Small and contained? PASS. One line, one file.
+5. No new features or APIs? PASS. No new fixup, no new UAPI.
+6. Can apply to this tree? PASS. Table, neighbors, and fixup are in
+   `v7.3.6`; `0x8df4` is not.
 
-**Exception category:** device ID / hardware enablement entry for an
-existing driver.
+Exception category: audio codec hardware quirk for an existing driver.
 
-## Verification
-- [Phase 1] Read the commit message of 371d16580886b in linux-
-  next/master. Only two SoB tags; the boot log shows subver 001.004.009.
-- [Phase 2] Read `btbcm_initialize()` (btbcm.c:565–690). Confirmed the
-  lookup, the `hw_name`-based firmware names, the generic fallbacks, and
-  the "Patch file not found" error path.
-- [Phase 2] `grep 0x2409 drivers/bluetooth/btbcm.c` returned nothing, so
-  there is no key collision.
-- [Phase 3] `git log -- drivers/bluetooth/btbcm.c` on HEAD and linux-
-  next. The only linux-next commit beyond 04c217a7fc8f2, apart from this
-  one, is c5b9532d041b0, and it is not needed.
-- [Phase 3] `git merge-base --is-ancestor 04c217a7fc8f2 HEAD` succeeded,
-  so the BCM4343A2 neighbour line is present.
-- [Phase 3/6] `git apply --check` of the format-patch succeeded with
-  offset −2.
-- [Phase 4] `b4 dig -a`: v1 on 2026-07-17 and a RESEND on 2026-09-14.
-- [Phase 4] `b4 dig -m` thread: the maintainer asked for a log, the
-  author provided a Shield TV 2019 Pro log, and the maintainer asked for
-  a respin including it. No objections.
-- [Phase 4] `lei q` on stable-list mail: release announcements include
-  "btbcm: Add entry for BCM4335C0 UART bluetooth" as a precedent.
-- [Phase 5] Confirmed `bcm_uart_subver_table` has a single user, at
-  btbcm.c:613–621.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-  `tegra210-p2894-0050-a08.dts` exists with no Bluetooth node, and no
-  `p2894-2551` DT is in the tree.
-- UNVERIFIED: whether linux-firmware ships BCM4356A3 firmware (it does
-  not affect the verdict).
-
-A one-line ID-table entry for an existing driver, tested on real
-hardware, applies cleanly, and carries almost no regression risk. It
-fits the device-ID exception in the stable rules.
+Verification:
+- [Phase 1] Parsed the message from `git show 44223fae126a` and the
+  local candidate. Tags are the two `Signed-off-by` lines and the msgid
+  `Link`. No `Fixes:`, `Reported-by`, or `Cc: stable`.
+- [Phase 2] `git show --stat 44223fae126a`:
+  `sound/hda/codecs/realtek/alc269.c` +1. Read
+  `ALC245_FIXUP_HP_X360_MUTE_LEDS`, `alc245_fixup_hp_mute_led_coefbit()`
+  (coef `0x0b`, mask `3 << 2`), and `alc245_fixup_hp_gpio_led()` →
+  `alc_fixup_hp_gpio_led(..., 0, 0x04)`. Confirmed `0x8756` uses the
+  same fixup.
+- [Phase 3] `git grep` on `v7.3.6`: fixup and neighbors
+  `0x8df1`/`0x8df7` present; `0x8df4` absent. `git log --reverse -S
+  ALC245_FIXUP_HP_X360_MUTE_LEDS v7.3.6 --
+  sound/hda/codecs/realtek/alc269.c` starts at `aeeb85f26c3bb`. `git
+  merge-base --is-ancestor 44223fae126a v7.3.6` is false. No commits by
+  this author on that path in `v7.3.6`.
+- [Phase 4] `b4 dig -c 2c13e1c0998bf -a/-w` and the mbox at
+  `/tmp/omnibook-led.mbox`: v1 only; To/Cc includes Takashi and linux-
+  sound; reply is "Applied now. Thanks."
+- [Phase 4] UNVERIFIED: lore stable search returned HTTP 403.
+- [Phase 5] `alc269_probe()` calls `snd_hda_pick_fixup()` on
+  `alc269_fixup_tbl`. `snd_hda_pick_fixup()` bails out if a fixup is
+  already set, then matches PCI SSID. Vendor fallback
+  `ALC269_FIXUP_HP_MUTE_LED` only handles a DMI `HP_Mute_LED_*` VREF
+  LED. `CONFIG_SND_HDA_CODEC_ALC269` defaults to `y`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  `Makefile` is 7.3.6. Tag date 2026-11-23. Diff context IDs `0x8da8`,
+  `0x8dc9`, `0x8dd7`, `0x8de8`, `0x8e0d`, `0x8e2c` are in `v7.3.6`.
+- [Phase 8] Failure mode is dead mute and mic-mute LEDs on one SSID at
+  probe, not an oops.
 
 **YES**
 
- drivers/bluetooth/btbcm.c | 1 +
+ sound/hda/codecs/realtek/alc269.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
-index 63c4c788d9c48..065536d4ec762 100644
---- a/drivers/bluetooth/btbcm.c
-+++ b/drivers/bluetooth/btbcm.c
-@@ -508,6 +508,7 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
- 	{ 0x6606, "BCM4345C5"	},	/* 003.006.006 */
- 	{ 0x230f, "BCM4356A2"	},	/* 001.003.015 */
- 	{ 0x2310, "BCM4343A2"	},	/* 001.003.016 */
-+	{ 0x2409, "BCM4356A3"	},	/* 001.004.009 */
- 	{ 0x220e, "BCM20702A1"  },	/* 001.002.014 */
- 	{ 0x420d, "BCM4349B1"	},	/* 002.002.013 */
- 	{ 0x420e, "BCM4349B1"	},	/* 002.002.014 */
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index fd728ff58075d..883a1afb7863f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8088,6 +8088,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8def, "HP EliteBook 660 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df0, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8df1, "HP EliteBook 630 G12", ALC236_FIXUP_HP_GPIO_LED),
++	SND_PCI_QUIRK(0x103c, 0x8df4, "HP OmniBook 5 Laptop 16-ag1xxx", ALC245_FIXUP_HP_X360_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8df7, "HP Z66 G6", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfb, "HP EliteBook 6 G1a 14", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x8dfc, "HP EliteBook 645 G12", ALC236_FIXUP_HP_GPIO_LED),
 -- 
 2.53.0
 
