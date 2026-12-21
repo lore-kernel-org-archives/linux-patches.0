@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868546;
-	b=N8f+6dbmZ0eyN/GEO1lcVAlyvLl+yGnrrci00FPMSZOJHEWBvBdgNbCkgBsBaogwUBKr
-	 4YgILQ7Bl1DFAP7T5UdWaVZengAqCJHAQFlJCztYSexFA0JUjuAN4sovpGlkxAkgWfZ4T
-	 cy4RrdvPpcANOhknHXhSUbme9dfUEItIjxZAMZBUdogxZ8HY2DeNBHHdG79TcqWYUvEER
-	 6zuLGlmIK0VDmNFD8SsmgMLzP+bnTBfRtyjBQDBcxWGndlnFp4GPDt+f/ykyF+yfdpmJ9
-	 2aVezBqiH1tE6eOoNuviB6fDh8fTuMMvgUBmVTulQQn0r5ZhV+REahu5hppQZ6E8jOA==
+	t=1797868549;
+	b=2O2QP037AYPm22PDA9E6E45ywYWW9cFON1w8eHbcw3I0XknRGETo9yMOAffpHXSpwUzq
+	 Z4HerbSPI24PW8TAxG5RDSva4Dwvila2kmvxUHoeWXWltUWMiajHP7pi7LMYGsoejKZW8
+	 uR66H15P7tZ6DVgKx5RbYqO6AjTxgEs6dE6g8DhZCSsXniH6wARalZia5h0PAbl9jWE4B
+	 IVpE8WTLRqLNIhY6N6rV3TEhiHRnfCz2rKR6KC8CDhNpbXxHEyxRRgdSYQ9b+B7tAAicc
+	 TvJyHw4ocflcZwCIAe/CxecayVXw/GFhq1icvA5S98OPNbFHRdNLhAokXgYDl6Ls+TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868549;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ru/S/pekDBLSW619IpQbaYdO2z7sSlm6WvFWYiod6jE=;
-	b=Ky2yxO4nSCxVM3Mz4bVi5tWUe5MC+WnvY+WGGYNggQXDUAc9K1Kt9lYu6nJWtfsdHu8I
-	 g5yxd6GPJBaDRgCQ6hliYbaPhz7kml8LJDr9bJw/u+5fWlPhQa2OESP4vTA0FbW9R/bpJ
-	 4so4WM7tmFbuGfgejo58HV9uha8ZIZ7H5JpRqmLeh5vXl9E1KXyNjOyGZb9OzXZlSLDyR
-	 RhXz1bqVUawsvFedVwuqjWvsJB/Uk6NtPt2ie7NfbJu+9ZfTQ01dhtICFnOxUKPNbM3H6
-	 RRe+pbuKv7Gq7kxObT/hv7I2EoRspJSroJ3BH7z5B+XNV58YVrQQHvl84pw4950LPdQ==
+	bh=Tow24kcUdGc6MeaJeM1aZJeiMqFqDwpHtaxYlOLDcbU=;
+	b=lAsZJAryjrAUFyq1gAv6+0RgMcXuGt9eRD+mWvQwC5s4EodA9xZW1L63ND1noZN1YNYU
+	 TXu9ALBw+Pe3TF/U70Nb/XHbZ6+0na7gw9U8q0d3AOSv4TY6Yc02BUSU2WkGzKaQ6k1Lg
+	 0bU+I/UfrCaF+p03BO1M0ZNV62YW8B5Qidr2hdAFAoSOp4QeWYs5FntrOadf0iB5/PSnD
+	 FXzFD6U6aJC3rlYm6gWdRTG0y89zJKrJ4TNbMbvF23t0PpxWDBk86JU6ntHdAcX0jzxDj
+	 12TuAoTVbyVNhhCRDb4vtKqe/tfmUnPB0wEZ3Pp/0zhKtx19e1twCSNldqG4ZJwlNxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SlubAc5D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dwViu1gt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F78E606A31A;
-	Mon, 21 Dec 2026 15:55:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF73F606A31A;
+	Mon, 21 Dec 2026 15:55:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SlubAc5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD01F1F000D9;
-	Mon, 21 Dec 2026 15:55:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dwViu1gt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EE2A1F000D9;
+	Mon, 21 Dec 2026 15:55:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868546;
-	bh=ru/S/pekDBLSW619IpQbaYdO2z7sSlm6WvFWYiod6jE=;
+	s=korg; t=1797868548;
+	bh=Tow24kcUdGc6MeaJeM1aZJeiMqFqDwpHtaxYlOLDcbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SlubAc5DxnUsqItSxofRnmhLNfx0OGSIpPlZpwPXeRa5fDXctDhCObdyzPPgFv0R7
-	 Wi9gh6YPej21FjJFXUjlc0K54YBV7CeW+gMCVU6zggsHMv5rksWk22Pqt2kXwcvBYo
-	 DnKTQFXgvxuooJK8J3MFOwptrx7RAiC15r5JI2R4=
+	b=dwViu1gtMI5rcDn1Z1OQhp6uGMdrP04Nzw/EwusE5rqWyrrZU/0m1i7TLJ9KZVxao
+	 xp8QC3bB3oZcRBe+A18Ak2vO6FGRuFfaA2U60yAeqFMOcyEi6gyUVGciY3tvLcrRtL
+	 zFKhTIoNFYnzLB6kHSkMf8001rfgyIVnH9oMPcGQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	William Breathitt Gray <wbg@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Lee Jones <lee@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 041/359] gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
-Date: Mon, 21 Dec 2026 16:49:01 +0100
-Message-ID: <20261221155106.968560204@linuxfoundation.org>
+Subject: [PATCH 7.3 042/359] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+Date: Mon, 21 Dec 2026 16:49:02 +0100
+Message-ID: <20261221155106.991536170@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,38 +70,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 9c028d8718fce795bfb9299bb040179a8b135af5 upstream.
+commit fac1f0836597cb01e19d061df455af23b647429d upstream.
 
-IDIO_24_COS_ENABLE uses bits 0 through 3 for rising-edge IRQ enable
-and bits 4 through 7 for falling-edge IRQ enable.  COS_ENABLE_RISING
-was mistakenly defined as BIT(1) instead of BIT(0), shifting rising
-masks onto bits 1 through 4 and colliding with bank 0's falling-edge
-enable bit.
+After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
+fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
+directly when the parent pinctrl node or device cannot be found,
+skipping the fail label that calls gpiochip_remove().
 
-Define COS_ENABLE_RISING as BIT(0).
+Jump to the fail label on both error paths so the GPIO chip is properly
+unregistered on probe failure.
 
-Fixes: 1a200a396617 ("gpio: pcie-idio-24: Migrate to the regmap API")
-Closes: https://sashiko.dev/#/bug/linux-edc9fc3f-4844-4c16-94ba-28edaaa120c9
+Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
+Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
 Cc: stable@vger.kernel.org
-Acked-by: William Breathitt Gray <wbg@kernel.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261213164134.3360665-10-lee@kernel.org
+Link: https://patch.msgid.link/20261213164134.3360665-5-lee@kernel.org
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-pcie-idio-24.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpio-rockchip.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/drivers/gpio/gpio-pcie-idio-24.c
-+++ b/drivers/gpio/gpio-pcie-idio-24.c
-@@ -71,7 +71,7 @@
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(str
+ 		struct device_node *pctlnp = of_get_parent(bank->of_node);
+ 		struct pinctrl_dev *pctldev = NULL;
  
- #define CONTROL_REG_OUT_MODE BIT(1)
+-		if (!pctlnp)
+-			return -ENODATA;
++		if (!pctlnp) {
++			ret = -ENODATA;
++			goto fail;
++		}
  
--#define COS_ENABLE_RISING BIT(1)
-+#define COS_ENABLE_RISING BIT(0)
- #define COS_ENABLE_FALLING BIT(4)
- #define COS_ENABLE_BOTH (COS_ENABLE_RISING | COS_ENABLE_FALLING)
+ 		pctldev = of_pinctrl_get(pctlnp);
+ 		of_node_put(pctlnp);
+-		if (!pctldev)
+-			return -ENODEV;
++		if (!pctldev) {
++			ret = -ENODEV;
++			goto fail;
++		}
  
+ 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
+ 					     bank->pin_base, bank->nr_pins);
 
 
