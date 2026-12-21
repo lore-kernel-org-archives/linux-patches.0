@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869585;
-	b=Ubb637X2CA5sI0Q52LVsaOckSOtCDrn0u+fOv6vVK8jJzQN43APJyn7hBMTQNK5dhjuh
-	 wS2PRqYxdD7zVqH8u2BJTyBEVUczhsQbAZCcEoDCB9w+N9eyRRdPlrF33gshlYaU7PSSz
-	 YIa4H0mJMEFXTjqKtaQ0d5k7taxt4cZOIKsIRZHj/WHqPdHJsnz9XDhieEcg5J2vtvsWL
-	 RgbaeMB67LTx9VgDuZ3rDsD6h3QtyTscIobY2fMMTd99qsKtKW4gyV+QU3nErnZbUrkMp
-	 zib0n2BboLXmX6/2zN4jT+8hktj7dUBhUczzRYoGydgdJMtMNZ1rpXUPDX/aj/rP3cA==
+	t=1797869588;
+	b=0oZUrnGtSnDF4GIQ/JTMHsby7LZI6RUhIMLKt2KlVe7qALx/PBzaHVS33iFmn3Wnif4G
+	 yNfo8Afk44qu4HVI5BVBauc/OqKTahA9NbcBVgTlXktX3MCnxXV8eGvMuDWbpAJ8nK3il
+	 9rJjsKj/kN03FwmnyzHNnoV7ia85b4ghaFOpPhwkBhJ9jav7mL5tNoBTij/k23vysNOUy
+	 n3xIEGL4WrS/o3gXdq+5OmjTweA1Jv0WgQpegiB4FeA+qVh19n92RdNaplmhyCo6pU5P5
+	 1pJW9f0pvMNtWb4WgClKBRkC3GllaNBijgCHw9ua39RFTRCoDcYGqQQUV6cvdsW2hzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IsFkBjGT+5y7maK/uqgx4NBDCq8xUVZitZtDiKrFSns=;
-	b=wTyg4CTpv6vLGW9Jk5Bt5GB76Cr2U8caH+MW5ahEAQMTU+o9XDsIrmU27TsUAxFL+TUV
-	 fyGpY7DGv4qkc7x2TxXVCiYFKreK6w7owcxJ9AskDh9otJBpObvZ/cEL3Glqrnf5QIcLS
-	 0YBAlyA+01Tdx6XcqBKTcLJ5AoQO+oOVpOB3xJPmyuzidXPHcVzFHZYzNfsuAgZjuTxnK
-	 W3gCdn2aKkiuW6u9bSZ/GlHRSelhN7H8qtUBcJTNxlbm+X2jIugjDKPDdwdCZCHb1H2bt
-	 m0OwkY0S+AEVQ0foivfUU1BAG5G0fmVEyTrgyoJJv5lmVyJJ+S5Pe31pQKHajYN6VNA==
+	bh=MbNUyfrBMMHwzrhiPDdj/FO60Qo6mOQdUa7woiAW4eI=;
+	b=BsGDvlYEuQGYKMv3AmfnY++4m5rE6glviFxGivCWyyc8BEJXEBQDXJtTWBJQ+dmH8A+q
+	 nhnKwtzj/tmid7y+2VuFYdl4SXluW1p/X10J2WtmsDNGT/3hY5t3mV1UyrYzwHo2ibmlI
+	 pZ2TWG7qtjEovZwOklYqPP2V75qPkXputeMblJHTfS51N1fg3jmg6XHFjyqdNFr/W/dwE
+	 oZ4m0nNOmUyQxzNUpzOgAdiHqWFWbXbZmZ2eIPk8ZXBYIbz84ZX610FiMSDLjiaUfgwFz
+	 eLK6wsQBGik+rcvvcL3Yxqwr2AH62yxXnBC38h9wlutKB5S3ODQyfKFQhmhvLK/ljgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tiqGLLZ9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pp5XIA0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F31606A31A;
-	Mon, 21 Dec 2026 16:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55680606A334;
+	Mon, 21 Dec 2026 16:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tiqGLLZ9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 409851F000D9;
-	Mon, 21 Dec 2026 16:13:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pp5XIA0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B827E1F000D9;
+	Mon, 21 Dec 2026 16:13:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869585;
-	bh=IsFkBjGT+5y7maK/uqgx4NBDCq8xUVZitZtDiKrFSns=;
+	s=korg; t=1797869588;
+	bh=MbNUyfrBMMHwzrhiPDdj/FO60Qo6mOQdUa7woiAW4eI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tiqGLLZ9txSsFaKdSh2dNkTenMpxNrpocbiHdmFkQ4ClQqNkZLP+aGrK9ZBzMVbhN
-	 SKT2d+zQlsGhBO2rm6LHBtyIgTSAEHgmLhI0qMmP1kOovK+tCnPoVcmVB+BHm+1otg
-	 HVdZqqqREV8HdQwfRM4AkUPh0Kuc01bhAOkbTYWk=
+	b=Pp5XIA0rquzmy5HgJGTIGcSBfF3pY69PVguQeeNSW/8IEAdpAQbDwZnO5qqeObDLm
+	 Iqu4K9Rh+TZqnzIGEQRA3+OktmEz0GVs/2Ncl9/Nt4/OkSmqYAQj4b+UCnaMlUtl3i
+	 fWyNVxL/DqsEjXtiPNbF+VTuK/ArRy5H45wVzdyo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	chenglong ma <longpareto@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 6.18 078/336] vduse: dont set VM_IO on the domain file mapping
-Date: Mon, 21 Dec 2026 16:50:19 +0100
-Message-ID: <20261221155105.143282663@linuxfoundation.org>
+	Austin Schuh <austin.linux@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 096/336] io_uring/futex: return a waits data to the cache when it fails to arm
+Date: Mon, 21 Dec 2026 16:50:37 +0100
+Message-ID: <20261221155105.565977816@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,48 +68,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: chenglong ma <longpareto@gmail.com>
+From: Austin Schuh <austin.linux@gmail.com>
 
-commit f3e12529c8f662d5b29e82615b66fc86ed73997d upstream.
+Commit 02caa5922184e99da04b37fd3336066625ea8e2e upstream.
 
-Commit bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page
-fault path") set VM_IO on the domain file mapping so that
-vhost_vdpa_va_map() would skip it.
+io_futex_wait() takes its io_futex_data from ctx->futex_cache, and a
+completed wait gives it back in io_futex_complete().  A wait that fails
+to arm kfree()s it instead.
 
-Commit 99fd6bf43d5d ("mm/vma: enforce that mm-managed mappings may not
-set VMA_IO_BIT") disallows VM_IO on mappings managed by the MM. On
-v7.4-rc2, mmap() on the VDUSE domain file triggers WARN_ON_ONCE() and
-returns -EINVAL, so VDUSE userspace cannot access the mapping.
+The usual failure is -EAGAIN from futex_wait_setup(): the futex word no
+longer holds the expected value.  That is routine for a waiter that
+re-arms with the value it last read, since the word changes whenever
+there is something to wake for.  Each such failure takes an object out
+of the cache for good, so the cache drains and from then on waits
+allocate.
 
-Drop VM_IO to restore mmap(). This relies on "vduse: reject imports
-backed by VDUSE domain files" to keep VDUSE domain files out of imported
-mappings. The coherent page fault handler checks that each entry is
-backed by the faulting domain's own file.
+The cache exists so that arming a wait doesn't have to go to the slab
+allocator, and that matters most to the waiters that re-arm the most:
+event loops, often real-time ones.  A kmalloc() or kfree() that misses
+the per-CPU slab takes the node's list_lock, shared with every other
+user of that kmalloc size on the system, and may go on to the page
+allocator.
 
-Fixes: bb2e6f166547 ("vduse: fix VA/PA confusion in the coherent page fault path")
-Cc: stable@vger.kernel.org # requires "vduse: reject imports backed by VDUSE domain files"
-Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Closes: https://lore.kernel.org/r/awWOpS3HR_2FTN3I@gremlin
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: chenglong ma <longpareto@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <388b521bc7ce839edcabc01c0998fee0711e6e17.1796141756.git.longpareto@gmail.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+On PREEMPT_RT list_lock is a sleeping lock.  A real-time task that
+finds it held waits for the holder, which may be any task on any CPU,
+to get to run and release it.  Priority inheritance boosts the holder
+only up to the waiter's priority, so the waiter still sits behind
+whatever outranks that on the holder's CPU, such as threaded interrupt
+handlers.  Re-arming a futex wait should not depend on any of that.
+
+Put the data back in the cache on that path too, while the submit lock
+still protects it.
+
+In an event loop re-arming one IORING_OP_FUTEX_WAIT per message under
+load, 0.39 arms per message failed with -EAGAIN, and io_futex_wait() did
+0.39 kmalloc()s and kfree()s per message.  With this change, 100,000
+waits that all fail with -EAGAIN do one kmalloc() in total.
+
+Fixes: 194bb58c6090 ("io_uring: add support for futex wake and wait")
+Assisted-by: LLM
+Signed-off-by: Austin Schuh <austin.linux@gmail.com>
+Link: https://patch.msgid.link/20261019231243.802569-1-austin.linux@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa_user/iova_domain.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ io_uring/futex.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/drivers/vdpa/vdpa_user/iova_domain.c
-+++ b/drivers/vdpa/vdpa_user/iova_domain.c
-@@ -588,7 +588,7 @@ static int vduse_domain_mmap(struct file
- {
- 	struct vduse_iova_domain *domain = file->private_data;
+diff --git a/io_uring/futex.c b/io_uring/futex.c
+index 5986ce2a121e0..25fa32ab10f1a 100644
+--- a/io_uring/futex.c
++++ b/io_uring/futex.c
+@@ -349,12 +349,16 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
+ 	}
  
--	vm_flags_set(vma, VM_IO | VM_DONTDUMP | VM_DONTEXPAND);
-+	vm_flags_set(vma, VM_DONTDUMP | VM_DONTEXPAND);
- 	vma->vm_private_data = domain;
- 	vma->vm_ops = &vduse_domain_mmap_ops;
+ done_unlock:
++	if (ifd) {
++		/* As in io_futex_complete(), or failed arms would drain it. */
++		io_cache_free(&ctx->futex_cache, ifd);
++		io_req_async_data_clear(req, 0);
++	}
+ 	io_ring_submit_unlock(ctx, issue_flags);
+ done:
+ 	if (ret < 0)
+ 		req_set_fail(req);
+ 	io_req_set_res(req, ret, 0);
+-	io_req_async_data_free(req);
+ 	return IOU_COMPLETE;
+ }
  
+-- 
+2.53.0
+
 
 
