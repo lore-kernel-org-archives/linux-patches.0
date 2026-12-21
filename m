@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869099;
-	b=Oqy9enKG4/1DUNurB3QUsYhyNQ8Nzit7yFBoawmIGAUTXbfRQWBnvCU2XT3FSyNbzW/0
-	 lE+NYDzrtYLrCnUssEdHluEoehy6YPj+dVBECEiQciVxmeq/DCYNF07zERhly89/WvKRp
-	 cx/7V09VqLiQxYtAI6PnW+T04Qv8HV9zkor4ZAE19+lQQZ3K1dNhMBUaW4guwSHFPxOkk
-	 hiAq0y1ZzyNiLg20WT9YywKnNAmQQy+WUXVPfvP2X+MXsl7luQNmgV4tLZp3fsk/xaG6C
-	 llpKt3g7MvW0iU1FHBsQaac6nMJQzyvxMrS2GLsA79aVLTT6X5qRVmbiXcoTcwVW3fg==
+	t=1797869101;
+	b=dKXeTfsCo1l1jg3slPHNf34s2Ux+Em8ExrV7M9x6Bss14xsVrLihUOgff4fdw2v6O5Os
+	 daFq0kgExLgCSZegvHwPUS6zMA74tof6/RCXhLdKwDCerHwMwqPOo8EcLAyc0k9o944fx
+	 SXzKyJKWRdFsEzHZ/x5mUoyQB8Yp9imBm8r76t5vCu93pEZfjeR0Lc1zJXo/RpBzmDHkb
+	 Qa4eXet2TcSvNEhoPH28pTM0PnymZ+y6w/TDO3JHIm+fiC4Gdus0eEJVISWE+jKXOGb5+
+	 HRmOxaW73uuLRUOeb4uynid17ycE/PoiCTxoyuLCQWl3MeDkk1xf6IjOMDQgnSR/vLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PJhqKS0IkyzJ9jgJER8anjger+wSCmTmU7XOP45XiHo=;
-	b=pIO6T45mO+whIj5pIaPbF/jqILjVAPZBxWjFhnYNrWEbrLbKROr5z16r746cfIw17YNx
-	 fzH8Ip6g38fWFRo746wLHnowm4mGwDzDGdEmKMYRMHOVDCIji0SMwBBChj9zSBNZ9HWhv
-	 SJ2l43gxCuqGTQd9INiCdRw4CzAHXN5KjTq0MLrmnJF5NCbJb2woleawssgZeYP5sGUt+
-	 k1cFuRwbeTXra0yXLuMw6i9+5V7vWXrEwwYysxiwmzT2KTa24Re+UbXOMRY+az9rJ0rUD
-	 2qp1fTJnzKudgP7cmf3VRNzIrrO6aRqJWoze8VRnFj0LtA5huo27HZIieBq4Cbin27g==
+	bh=c7zgsoGNSTv+BH1VLKag+kSqqI86ukECrFKjpTu/8vI=;
+	b=lyEdA49997dDINrrflTI/5iIRdDfHejPjSS5AMc5QMGkDYHPWdrEPEZXcWaj6BgwPGc5
+	 35kG+wHVZoSat2kmHYPplZ/6cLAjVaI9hVgpl+5AqjNuL7iw7L5axFvtbU+JhzC2433O/
+	 OgBlejm53mXhoj0ggH6sGQFq495h333cAtZGt0T+1oFPw2X9oBk3PqugRA2P2SkCIa7DS
+	 a6ZPtIHJBK1wGBIHgvWRg9RsOTZJ875kyfdnx3qxg9QdSpLJNTGUYhpYJ/CS08KglUhx9
+	 Id/DKifNXtKXoOao7AJX1RvmhuTx+grYwGRCoLL+4qAm9jfa2yavj0Qy783fzE58uVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIKWDl4F;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WS443rYw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E61C606A31A;
-	Mon, 21 Dec 2026 16:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B69D606A31A;
+	Mon, 21 Dec 2026 16:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tIKWDl4F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766AA1F000D9;
-	Mon, 21 Dec 2026 16:04:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WS443rYw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECC7F1F000D9;
+	Mon, 21 Dec 2026 16:05:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869098;
-	bh=PJhqKS0IkyzJ9jgJER8anjger+wSCmTmU7XOP45XiHo=;
+	s=korg; t=1797869101;
+	bh=c7zgsoGNSTv+BH1VLKag+kSqqI86ukECrFKjpTu/8vI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tIKWDl4FnkQuVdhEzqG817AWUiv5lVqXLtIJVFWKj3+gednnMI0oZpKC8O66BwnR3
-	 2iokJaFjs+Va65FBdbsnPP8AG1DOKmHzVfKITd+fT7qOQBKIvI4KXyA2Df18Fj3tCZ
-	 BefSe75VJoOfhhixF7SMQrEdAyth2uNkB+aLpXWI=
+	b=WS443rYwLn5Z16yoLBdCuKrtVpLmubqlP56B39f6g3A8NrHkC1g7gdD56jjgca9OO
+	 do3ubyTXGEolN91/sHICdv4fvtSCYTw4rzlUzC36krXTGpYrbBtg4YvCuDk8GN6/mt
+	 KesuCRslfVgoOn2raMdtvgY+p9gwpi/vHtJ3hZw0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Madhu Chittim <madhu.chittim@intel.com>,
 	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Konstantin Ilichev <konstantin.ilichev@intel.com>,
 	Naman Gulati <namangulati@google.com>,
 	Samuel Salin <Samuel.salin@intel.com>,
 	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 259/359] idpf: fix use-after-free in the PTP auxiliary worker
-Date: Mon, 21 Dec 2026 16:52:39 +0100
-Message-ID: <20261221155112.067527854@linuxfoundation.org>
+Subject: [PATCH 7.3 260/359] idpf: release PTP before freeing vports on the init task error path
+Date: Mon, 21 Dec 2026 16:52:40 +0100
+Message-ID: <20261221155112.090542539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -73,305 +74,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Emil Tantilov <emil.s.tantilov@intel.com>
 
-[ Upstream commit a190340ae1fb379b6ff34d9501ead9316e8b9022 ]
+[ Upstream commit 2d63b57b3d829555ae8f91c97364069d4a5d067a ]
 
-idpf_ptp_update_cached_phctime() runs from the PTP auxiliary worker and
-walks the Rx queues of every vport to refresh rxq->cached_phc_time. There
-is a small window on down that can result in use-after-free, detected by
-KASAN:
+Release PTP, which cancels the aux worker, before the unwind frees the
+vports, matching the idpf_vc_core_deinit() order. Previously it was
+possible for idpf_ptp_update_cached_phctime() which runs via the PTP
+auxiliary worker to read a non-NULL but already freed slot, pass its NULL
+check, and dereference the freed vport. This can happen on driver load,
+where any vport past the first fails to initialize:
 
-  BUG: KASAN: slab-use-after-free in idpf_ptp_update_cached_phctime+0x367/0x4a0 [idpf]
-  Write of size 8 at addr ff11002146c2a4a0 by task ptp3/8084
+  BUG: KASAN: slab-use-after-free in idpf_ptp_update_cached_phctime+0x4ad/0x4d0 [idpf]
+  Read of size 8 at addr ff11002129215050 by task ptp3/10120
   ...
-  idpf_ptp_update_cached_phctime+0x367/0x4a0 [idpf]
+  idpf_ptp_update_cached_phctime+0x4ad/0x4d0 [idpf]
   idpf_ptp_do_aux_work+0x37/0x50 [idpf]
   ptp_aux_kworker+0x64/0xd0
   kthread_worker_fn+0x289/0xa20
   ...
-  Allocated by task 8615 on cpu 5 at 812.655509s:
-  idpf_vport_queues_alloc+0x9e5/0x2580 [idpf]
-  idpf_vport_open.constprop.0+0x12c/0x10f0 [idpf]
-  idpf_open+0x1bb/0x230 [idpf]
-  __dev_open+0x2f5/0x7c0
+  Allocated by task 8820 on cpu 32 at 2113.761375s:
+  idpf_init_task+0x321/0x21c0 [idpf]a
+  process_one_work+0x917/0x1940
+  worker_thread+0x5a5/0xfe0
   ...
-  Freed by task 8628 on cpu 10 at 814.925757s:
-  idpf_rxq_group_rel.part.0+0xef/0x5a0 [idpf]
-  idpf_vport_queues_rel+0xaf/0x140 [idpf]
-  idpf_vport_stop+0x49e/0x850 [idpf]
-  idpf_stop+0x6d/0xc0 [idpf]
-  __dev_close_many+0x24c/0x650
+  Freed by task 8820 on cpu 32 at 2113.809014s:
+  idpf_vport_dealloc+0x8cf/0x16b0 [idpf]
+  idpf_init_task+0x245/0x21c0 [idpf]
+  process_one_work+0x917/0x1940
+  worker_thread+0x5a5/0xfe0
 
-The existing rxq_grps test does not help. It is evaluated before the
-pointer is read again, so the worker can equally run past the kfree() and
-dereference a NULL rxq_grps with a stale num_rxq_grp.
+The aux worker is armed in idpf_vc_core_init() before idpf_init_task() is
+queued, so it is live throughout a failing init, leading to the scenario
+above.
 
-Add a per vport rxq_grps_lock and use it to serialize every transition of
-rsrc->rxq_grps against the worker:
-
-  - Teardown: idpf_rxq_group_rel() sets rsrc->rxq_grps to NULL under the
-    lock before anything reachable through it is freed. The worker
-    re-reads the pointer under the same lock, so it either sees a live
-    array while the release path is still blocked on the lock, or sees
-    NULL and skips that vport. The frees stay outside the lock.
-
-  - Allocation: Build the rxq_grps array privately and publish it to
-    rsrc->rxq_grps under the lock only once every group is complete. The
-    freeing of the group contents moves to idpf_rxq_grps_free(), which
-    takes the array explicitly so the allocation error path can unwind
-    safely.
-
-  - Soft reset: idpf_vport_stop() freed rxq_grps and cleared the live
-    vport's copy under rxq_grps_lock. Drop the stale pointer in the clone
-    so the memcpy() below does not republish the freed array to
-    the PTP aux worker before idpf_vport_open() reallocates it. The lock
-    sits past the offsetof(struct idpf_vport, link_up) boundary that
-    idpf_initiate_soft_reset() stops its memcpy() at, next to the wait
-    queues and mutexes that are already kept out of the copy, so a soft
-    reset never byte-copies it. The data it guards, dflt_qv_rsrc, is
-    inside that copied region, which is why the clone has to be cleared
-    rather than relying on the lock alone.
-
-Also, fix the NULL check in idpf_ptp_update_phctime_rxq_grp(). The split
-queue case took the address of a member before testing it, which can never
-be NULL, so test the rxq_sets[] entry itself.
-
-Fixes: 494565a74502 ("idpf: add support for Rx timestamping")
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
 Reviewed-by: Madhu Chittim <madhu.chittim@intel.com>
 Signed-off-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Reported-by: Konstantin Ilichev <konstantin.ilichev@intel.com>
 Reviewed-by: Naman Gulati <namangulati@google.com>
 Tested-by: Samuel Salin <Samuel.salin@intel.com>
 Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/idpf/idpf.h      |  5 ++
- drivers/net/ethernet/intel/idpf/idpf_lib.c  |  6 ++
- drivers/net/ethernet/intel/idpf/idpf_ptp.c  | 16 +++++-
- drivers/net/ethernet/intel/idpf/idpf_txrx.c | 64 +++++++++++++++------
- 4 files changed, 71 insertions(+), 20 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_lib.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf.h b/drivers/net/ethernet/intel/idpf/idpf.h
-index a789230dd12c6..97a191384b89c 100644
---- a/drivers/net/ethernet/intel/idpf/idpf.h
-+++ b/drivers/net/ethernet/intel/idpf/idpf.h
-@@ -373,6 +373,8 @@ struct idpf_q_vec_rsrc {
-  * @default_vport: Use this vport if one isn't specified
-  * @crc_enable: Enable CRC insertion offload
-  * @link_up: True if link is up
-+ * @rxq_grps_lock: Serializes every transition of the @dflt_qv_rsrc.rxq_grps
-+ *		   pointer of a vport against the PTP auxiliary worker
-  * @tx_tstamp_caps: Capabilities negotiated for Tx timestamping
-  * @tstamp_config: The Tx tstamp config
-  * @tstamp_task: Tx timestamping task
-@@ -406,6 +408,9 @@ struct idpf_vport {
- 	bool crc_enable;
- 	bool link_up;
- 
-+	/* Must be past the point idpf_initiate_soft_reset() memcpy()s */
-+	spinlock_t rxq_grps_lock;
-+
- 	struct idpf_ptp_vport_tx_tstamp_caps *tx_tstamp_caps;
- 	struct kernel_hwtstamp_config tstamp_config;
- 	struct work_struct tstamp_task;
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index e4af4ebd496c8..93a4e40185ebb 100644
+index 93a4e40185ebb..8bde489045020 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1276,6 +1276,7 @@ static struct idpf_vport *idpf_vport_alloc(struct idpf_adapter *adapter,
- 	vport->compln_clean_budget = IDPF_TX_COMPLQ_CLEAN_BUDGET;
- 	vport->default_vport = adapter->num_alloc_vports <
- 			       idpf_get_default_vports(adapter);
-+	spin_lock_init(&vport->rxq_grps_lock);
+@@ -1750,6 +1750,8 @@ void idpf_init_task(struct work_struct *work)
+ 	return;
  
- 	rsrc = &vport->dflt_qv_rsrc;
- 	rsrc->dev = &adapter->pdev->dev;
-@@ -2078,6 +2079,11 @@ int idpf_initiate_soft_reset(struct idpf_vport *vport,
- 	} else {
- 		set_bit(IDPF_VPORT_DEL_QUEUES, vport->flags);
- 		idpf_vport_stop(vport, false);
+ unwind_vports:
++	idpf_ptp_release(adapter);
 +
-+		/* Drop the stale pointer in the clone, as rxq_grps was freed
-+		 * by idpf_vport_stop().
-+		 */
-+		new_rsrc->rxq_grps = NULL;
+ 	if (default_vport) {
+ 		for (index = 0; index < adapter->max_vports; index++) {
+ 			if (adapter->vports[index])
+@@ -1763,7 +1765,6 @@ void idpf_init_task(struct work_struct *work)
+ 		cancel_delayed_work_sync(&adapter->serv_task);
+ 		cancel_delayed_work_sync(&adapter->mbx_task);
  	}
+-	idpf_ptp_release(adapter);
  
- 	err = idpf_send_add_queues_msg(adapter, vport_config, new_rsrc,
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
-index 71fe8b2a8b4e4..9b15973d2f7ec 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
-@@ -348,9 +348,11 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
- 		}
- 	} else {
- 		for (i = 0; i < grp->splitq.num_rxq_sets; i++) {
-+			if (!grp->splitq.rxq_sets[i])
-+				continue;
-+
- 			rxq = &grp->splitq.rxq_sets[i]->rxq;
--			if (rxq)
--				WRITE_ONCE(rxq->cached_phc_time, systime);
-+			WRITE_ONCE(rxq->cached_phc_time, systime);
- 		}
- 	}
- }
-@@ -387,10 +389,17 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
- 		struct idpf_q_vec_rsrc *rsrc;
- 		bool split;
- 
--		if (!vport || !vport->dflt_qv_rsrc.rxq_grps)
-+		if (!vport)
- 			continue;
- 
- 		rsrc = &vport->dflt_qv_rsrc;
-+
-+		spin_lock(&vport->rxq_grps_lock);
-+		if (!rsrc->rxq_grps) {
-+			spin_unlock(&vport->rxq_grps_lock);
-+			continue;
-+		}
-+
- 		split = idpf_is_queue_model_split(rsrc->rxq_model);
- 
- 		for (u16 i = 0; i < rsrc->num_rxq_grp; i++) {
-@@ -398,6 +407,7 @@ static int idpf_ptp_update_cached_phctime(struct idpf_adapter *adapter)
- 
- 			idpf_ptp_update_phctime_rxq_grp(grp, split, systime);
- 		}
-+		spin_unlock(&vport->rxq_grps_lock);
- 	}
- 
- 	return 0;
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-index e1dfbb3c94d16..6eee47d9c9972 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-@@ -1357,16 +1357,15 @@ static void idpf_rxq_sw_queue_rel(struct idpf_rxq_group *rx_qgrp)
- }
- 
- /**
-- * idpf_rxq_group_rel - Release all resources for rxq groups
-+ * idpf_rxq_grps_free - Free an Rx queue group array and everything in it
-  * @rsrc: pointer to queue and vector resources
-+ * @rxq_grps: group array to free, not reachable through @rsrc any more
-  */
--static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
-+static void idpf_rxq_grps_free(struct idpf_q_vec_rsrc *rsrc,
-+			       struct idpf_rxq_group *rxq_grps)
- {
--	if (!rsrc->rxq_grps)
--		return;
--
- 	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
--		struct idpf_rxq_group *rx_qgrp = &rsrc->rxq_grps[i];
-+		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
- 		u16 num_rxq;
- 
- 		if (idpf_is_queue_model_split(rsrc->rxq_model)) {
-@@ -1387,18 +1386,40 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
- 			}
- 		}
- 	}
--	kfree(rsrc->rxq_grps);
-+	kfree(rxq_grps);
-+}
-+
-+/**
-+ * idpf_rxq_group_rel - Release all resources for rxq groups
-+ * @vport: vport the queue groups belong to
-+ * @rsrc: pointer to queue and vector resources
-+ */
-+static void idpf_rxq_group_rel(struct idpf_vport *vport,
-+			       struct idpf_q_vec_rsrc *rsrc)
-+{
-+	struct idpf_rxq_group *rxq_grps;
-+
-+	if (!rsrc->rxq_grps)
-+		return;
-+
-+	spin_lock(&vport->rxq_grps_lock);
-+	rxq_grps = rsrc->rxq_grps;
- 	rsrc->rxq_grps = NULL;
-+	spin_unlock(&vport->rxq_grps_lock);
-+
-+	idpf_rxq_grps_free(rsrc, rxq_grps);
- }
- 
- /**
-  * idpf_vport_queue_grp_rel_all - Release all queue groups
-+ * @vport: vport the queue groups belong to
-  * @rsrc: pointer to queue and vector resources
-  */
--static void idpf_vport_queue_grp_rel_all(struct idpf_q_vec_rsrc *rsrc)
-+static void idpf_vport_queue_grp_rel_all(struct idpf_vport *vport,
-+					 struct idpf_q_vec_rsrc *rsrc)
- {
- 	idpf_txq_group_rel(rsrc);
--	idpf_rxq_group_rel(rsrc);
-+	idpf_rxq_group_rel(vport, rsrc);
- }
- 
- /**
-@@ -1417,7 +1438,7 @@ void idpf_vport_queues_rel(struct idpf_vport *vport,
- 	idpf_rx_desc_rel_all(rsrc);
- 
- 	idpf_xdpsqs_put(vport);
--	idpf_vport_queue_grp_rel_all(rsrc);
-+	idpf_vport_queue_grp_rel_all(vport, rsrc);
- 
- 	kfree(vport->txqs);
- 	vport->txqs = NULL;
-@@ -1801,18 +1822,19 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 				u16 num_rxq)
- {
- 	struct idpf_adapter *adapter = vport->adapter;
-+	struct idpf_rxq_group *rxq_grps;
- 	bool hs, rsc;
--	int err = 0;
-+	int err;
- 
--	rsrc->rxq_grps = kzalloc_objs(struct idpf_rxq_group, rsrc->num_rxq_grp);
--	if (!rsrc->rxq_grps)
-+	rxq_grps = kzalloc_objs(struct idpf_rxq_group, rsrc->num_rxq_grp);
-+	if (!rxq_grps)
- 		return -ENOMEM;
- 
- 	hs = idpf_vport_get_hsplit(vport) == ETHTOOL_TCP_DATA_SPLIT_ENABLED;
- 	rsc = idpf_is_feature_ena(vport, NETIF_F_GRO_HW);
- 
- 	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
--		struct idpf_rxq_group *rx_qgrp = &rsrc->rxq_grps[i];
-+		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
- 
- 		rx_qgrp->vport = vport;
- 		if (!idpf_is_queue_model_split(rsrc->rxq_model)) {
-@@ -1913,9 +1935,17 @@ static int idpf_rxq_group_alloc(struct idpf_vport *vport,
- 		}
- 	}
- 
-+	/* Publish only once every group is built, the PTP aux worker reads
-+	 * the array as soon as it becomes visible.
-+	 */
-+	spin_lock(&vport->rxq_grps_lock);
-+	rsrc->rxq_grps = rxq_grps;
-+	spin_unlock(&vport->rxq_grps_lock);
-+
-+	return 0;
-+
- err_alloc:
--	if (err)
--		idpf_rxq_group_rel(rsrc);
-+	idpf_rxq_grps_free(rsrc, rxq_grps);
- 
- 	return err;
- }
-@@ -1946,7 +1976,7 @@ static int idpf_vport_queue_grp_alloc_all(struct idpf_vport *vport,
- 	return 0;
- 
- err_out:
--	idpf_vport_queue_grp_rel_all(rsrc);
-+	idpf_vport_queue_grp_rel_all(vport, rsrc);
- 
- 	return err;
+ 	clear_bit(IDPF_HR_RESET_IN_PROG, adapter->flags);
  }
 -- 
 2.53.0
