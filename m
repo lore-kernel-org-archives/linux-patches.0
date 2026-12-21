@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874014;
-	b=Kfw57dak79LkMyymXMa2epp4uer3tFenKjyrUXfUKHwCeQk+vbvzSlHpDkYHKDqgBHg4
-	 /kriKXWxCdQPdq1FaNOaQEDMB3x5tijJnGNzLT4pDhWW+sxzL7ywrfpPZSWHnBxcb5ktO
-	 OUFcdUKmuq4AagvcoOlezoEAb6wiHxZR4WXcD8vItkEmJ0MN1O4MROX3G2M8fGx28Awj0
-	 rDnD7PECBIuwxicMCUf7p4Dj1cPCHEdr3Y5bCImuRQJuU89B3D09pKCBW8OdRNehjLrZC
-	 smzVkeJ7zYOQIOzC9LaqFmzk8rFOMHe9WI7GvmNQ53+1dXln4PRu5gWC1kZf0phWvgQ==
+	t=1797874016;
+	b=gU1tCpbQqt2NkW9Tx6xOc6r4lOddD45PsqpLd3ir5Cq5hKtsXw5zGIS+YFnLc1/htSLn
+	 agMeefRaU21VOC1N+k4VQVcKZECLxGb0dg47BJZhVcv14rM9g1WNx63grWTIjrwDINv32
+	 NT0aNUiO52KG+ISk+4l3V7TXHVp8ggUocw9kXJ+hIXQSAmvZRASyWhb6+Rx/duNlygX7g
+	 EcYal94zQbaC5yTsfcsTRjSfnrQ9ZJ66vrdBUGMp9NpXJyL6Iz470d9sWyvkp2DVVumlr
+	 sRuyWlwxCN2Hiya2l72LxY/F1h9TcC0FVM6Y1P36rGc9qvZP8fT0hsXBWG1XaECWZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874016;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
-	b=VbotRowwaSqTtckprX6zJSc1UEa2x7wYd/6lL5JOqFDaXwEog3b/6R8XRHzC7falZM3X
-	 +4EYk9j7V2vBVcUT7GhXTR7VRr6AZRQOicRIbHBLeWNRbN/kQ0N1qjdg8wakZMWqC3SHN
-	 NJ4Ai3faFnWtpvpR/TJUZoc2DpEQ5nQzW48YI54hwzXrgiEeRZfFu9tDimo1H0FwqVYnB
-	 EEqAItAFyEcN7R/QTBj+3GV+j1oCqRBXbM5LLIBlmrZ73zR/KJ3iuajBBFu23i52FjvVr
-	 p91oI/XXEUmBCwmgQlwizJsTPo+MOMZSMjE5IrZZszzqaYXuvRkVEhLxSAHIa/P8j/A==
+	bh=UXfoCQ7DyMRYJkWRux0nXSwZGaiMdCicxGuxKaatCWc=;
+	b=Xgu8Z9vv7pcPZUupunuittvwcpGyRwVmDuSC5g9/EgN0SgjoS+UvumkChND/cSBNm3+Y
+	 Ssxys2YAgft3QJQVlLR5Z0a6p3uonDKMVtP8/1+9nmLgLktVuqhnRmByghdWbLtkaSEGJ
+	 2zNJTz1JCLowcfp6jllUXsUOGoiwSxKe68wxRdG8aiiOu0Zkg9x3aJr8L/D+FBZwE/++l
+	 FkazkvskNX228+qDJ5DE61GCbnC0Pwu6o0FuaXzVBDgrP3mxxuHABB76KMv6JHs3KeSY1
+	 Cs7cOf6XupM5gU5d7CuYlDfO710wUmCiUZfNksHnYLbq4sQndyCmGKyTFXfooOjn89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkDOfh8k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E706075AC5;
-	Mon, 21 Dec 2026 17:26:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3994E6075AD2;
+	Mon, 21 Dec 2026 17:26:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kl91nT3e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037EA1F000E7;
-	Mon, 21 Dec 2026 17:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MkDOfh8k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C5E71F000E8;
+	Mon, 21 Dec 2026 17:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874014;
-	bh=Oh82og+gnQAWOeyNHuSaeF/khW2aViEMlkPXHpvc5Cg=;
+	s=k20260515; t=1797874016;
+	bh=UXfoCQ7DyMRYJkWRux0nXSwZGaiMdCicxGuxKaatCWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kl91nT3ePkr5gmX8oCzPOjIVzL7vor6NDUZVQtx0tGvFgmrFrp37BPpxyzrcfZZ5n
-	 gdefchVSrycaPoKJmAdFW7/f3bXkecMYkrRtqNzgpMX+0evjo7XFDrStBn51AsnCVC
-	 2/nntAofwJkg7n9HenECgvHvFvFCcElddXue5+eFktUFzCX3WNaKGmFdoBK6xCfBI2
-	 a7nEhqzbDUx1uX2QpqAJf4FyIZJBvebot/4lv5EbQsIU4M9iEJzvmKT8iHsLrBLKMy
-	 p1uewhD704bkzqfEc7IBLQz9ui+K67Cv3/EeDwPsqYfBpGhczdJKQa0wStW9bkV8gP
-	 g++hQ7lZEZ8wQ==
+	b=MkDOfh8knlx1KDkXyJf/2D1lQjRqCvBxV4sYKZ154uGKh3HO0T9MzjXHUR7ZGXe6A
+	 DTDszvjuFZfccztFsXK3vl0BT27TRBO8yO1skM1i7WN9r0fw4WaXA58oB9biizpBpO
+	 a6dghlMqJEb3RemMCPuGu2JcmMNh/7FaCA5cArNnNT8ziGTgldQMVdhn/ODv0o7Bn3
+	 yLD4EqvHr6nFYUI+lQ0iJmHhTjhxdiv8ZvbqKh68yW9ShOqdPhM5Wcdk79orxGdb2Q
+	 broJlf+YeJ60Hxgn+5KygHdNJOmexIKN5AUkQbQBQswgrjYVLpSy4Ha1GoFe9loZ53
+	 MQMexBxqRqEog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Cassel <cassel@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	rafael@kernel.org,
+	daniel.lezcano@linaro.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] scsi: scsi_debug: Refuse a zoned device with a non-zero lowest aligned LBA
-Date: Mon, 21 Dec 2026 11:55:47 -0500
-Message-ID: <20261221171316.1184659-432-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] thermal: intel: intel_tcc_cooling: Add rugged Panther Lake support
+Date: Mon, 21 Dec 2026 11:55:48 -0500
+Message-ID: <20261221171316.1184659-433-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,311 +71,276 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
 
-[ Upstream commit 45ce384be0cd83116f8440378beef138b9e92a2b ]
+[ Upstream commit efa25d2a661e111d8dbaa924e39fdd7c4da8b581 ]
 
-scsi_debug reports the lowest_aligned module parameter in the LOWEST
-ALIGNED LOGICAL BLOCK ADDRESS field, see SBC-6 r02 (T10/BSR INCITS 587),
-5.20.2, but nothing else in the driver acts on it.
+Add TCC cooling support to rugged Panther Lake.
 
-On a zoned device a non-zero value puts the start of every zone in the
-middle of a physical block. ZBC requires a write to a sequential write
-required zone to end on a physical block boundary, so a host writing in
-units of the reported zone write granularity could never write such a zone
-at all.
-
-Refuse the combination rather than emulate a device that cannot be used.
-
-Assisted-by: LLM
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Link: https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Link: https://patch.msgid.link/20260819174122.1184364-1-sathyanarayanan.kuppuswamy@linux.intel.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `45ce384be0cd` to the checked-out v7.3.6 tree.** Its
-`scsi_debug` driver already enforces physical-block boundaries on
-sequential writes, but it measures those boundaries from LBA zero even
-when READ CAPACITY(16) advertises a different alignment. That can make
-the emulator accept a write that violates its reported geometry or
-reject one that satisfies it. The five-line guard closes that gap,
-applies unchanged, and passed a local object build. [Local write
-check](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:3898) · [Capacity
-response](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:2318)
+This is a one-line CPU match for an existing driver. On this 7.3.6 tree
+the rugged Panther Lake model is already defined, and the TCC cooling
+table simply does not list it yet.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `scsi: scsi_debug`. Action `Refuse`. Reject
-zoned emulation when `lowest_aligned` is nonzero. |
-| 1.2 Tags | `Assisted-by: LLM` · `Reviewed-by: Damien Le Moal
-<dlemoal@kernel.org>` · `Signed-off-by: Niklas Cassel
-<cassel@kernel.org>` · `Link:
-https://patch.msgid.link/20260929082456.857423-16-cassel@kernel.org` ·
-`Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. No
-`Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailer. |
-| 1.3 Body | The author explains that the driver advertises the offset
-but ignores it when laying out zones. A host writing whole physical
-blocks from an empty sequential-write-required zone cannot satisfy the
-advertised end alignment when the zone starts partway through a physical
-block. The message names no affected kernel release and reports no
-crash. |
-| 1.4 Hidden fix | This is an explicit configuration correctness fix.
-The error is observable in the geometry returned to an initiator and in
-the driver's write-validation result. |
+**Step 1.1:** Record: [thermal: intel: intel_tcc_cooling] [Add] [TCC
+cooling support for rugged Panther Lake (CPU model
+`INTEL_PANTHERLAKE_R`)].
 
-### Phase 2 — Diff
+**Step 1.2:** Tags present:
+- `Signed-off-by: Srinivas Pandruvada
+  <srinivas.pandruvada@linux.intel.com>` (author)
+- `Link: https://patch.msgid.link/20260819174122.1184364-1-
+  sathyanarayanan.kuppuswamy@linux.intel.com`
+- `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`
+  (thermal maintainer, applied the patch)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
+  by:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
+  expected for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/scsi/scsi_debug.c`, **+5/−0**, one hunk in
-`scsi_debug_init()`. |
-| 2.2 Before and after | Previously, initialization continued after
-selecting a zoned model. The new branch checks `sdeb_zbc_in_use &&
-sdebug_lowest_aligned`, logs the unsupported combination, and returns
-`-EINVAL` before allocating the store or registering the device. |
-| 2.3 Mechanism | Missing validation between two existing parameters.
-For example, with eight logical blocks per physical block and
-`lowest_aligned=1`, advertised boundaries are at LBAs 1, 9, 17, and so
-on. An eight-LBA write starting at LBA 16384 ends immediately before
-16392. The local check accepts that end, although 16392 is off the
-advertised boundary. |
-| 2.4 Quality and risk | The guard uses the resolved zoned model, so it
-covers both `zbc=` and the host-managed `ptype=0x14` route. Its
-compatibility cost is specific: host-aware configurations with a nonzero
-offset also stop loading, although their sequential-write-*preferred*
-zones do not use the strict write-end check. [Model
-selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8584) · [Zone
-type selection](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:6520) |
+The mailing-list copy is `[PATCH v1]` from Kuppuswamy Sathyanarayanan,
+with `From: Srinivas Pandruvada`. Single patch, not `N/M`.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: The body only says the driver should support
+rugged Panther Lake. No crash, oops, or reproducer. The user-visible gap
+is that `intel_tcc_cooling` returns `-ENODEV` on that CPU, so the "TCC
+Offset" cooling device is never registered. No version range is stated.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `ea61fca58c13` introduced alignment reporting
-in v2.6.31. `f0d1cf9378bd` introduced host-managed zone emulation in
-v5.8, making the inconsistent combination possible. `7da15a0a9d92`
-introduced the zero-origin write-end check present in this checkout. |
-| 3.2 `Fixes` target | No target appears in the candidate. Blame, commit
-contents, and ancestry establish the relevant history independently. |
-| 3.3 Related changes | Recent local history includes physical-block
-enforcement (`7da15a0a9d92`), write-pointer advancement
-(`dd6324c275d9`), and `physblk_exp` validation (`23b4d2211d2c`). The
-first is the direct companion to this guard. |
-| 3.4 Author | Niklas Cassel authored those three local changes and
-other SCSI fixes. `MAINTAINERS` lists him as a libata co-maintainer.
-Damien Le Moal, who reviewed this candidate, maintains the zoned block
-layer. |
-| 3.5 Prerequisites | Both variables and the necessary initialization
-ordering exist locally. The guard is the first patch in its submitted
-series and can be applied independently. |
+**Step 1.4:** Record: This is hardware enablement of an existing driver,
+the CPU-model equivalent of a device ID, rather than a hidden leak or
+race fix.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` identified a series spanning
-v1–v11. During v3 review, Sashiko identified the missing offset in the
-proposed write-end calculation. Cassel added this guard in v4, and Le
-Moal reviewed it directly. The guard's patch ID stayed identical from v4
-through the committed v11. I found no objection to the guard or newer
-revision in the exact-subject search. [v3 finding](https://lore.kernel.o
-rg/r/20260917130949.1136F1F000FF@smtp.kernel.org) · [v4
-review](https://lore.kernel.org/r/1071f4a1-eb73-45cc-
-ac71-e1f195432b63@kernel.org) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify SCSI
-maintainers James Bottomley and Martin K. Petersen, `linux-scsi`, Damien
-Le Moal, John Garry, and the author. Le Moal supplied the patch-specific
-review. |
-| 4.3 Report and testing | The v11 submission records four module-load
-tests. Managed and aware devices with `lowest_aligned=8` returned
-`-EINVAL`. Managed with zero and non-zoned with eight loaded
-successfully. The issue search found the review finding but no
-independent end-user incident or affected-user count. [Original
-submission and test notes](https://lore.kernel.org/r/20260929082456.8574
-23-16-cassel@kernel.org) |
-| 4.4 Series | The candidate was **v11 01/13**. The cover letter
-explains that later write-validation patches rely on excluding
-unsupported configurations. Patch 08/13 is the physical-block check
-already in the local code. The choice of upstream integration branch
-addressed a `mk_sense_buffer()` conflict elsewhere in the series.
-[Series cover and discussion](https://kernelthread.org/t/20260929082456.
-857423-15-cassel%40kernel.org) |
-| 4.5 Stable discussion | The exact-subject stable archive query
-returned no results. A broader `scsi_debug lowest_aligned` query
-returned five unrelated messages. I found no stable-specific nomination
-or objection in those results. |
+**Step 2.1:** Record: `drivers/thermal/intel/intel_tcc_cooling.c`, +1
+line. Function touched: the `tcc_ids[]` table only (init uses it via
+`x86_match_cpu()`). Scope: single-file, one-line.
 
-### Phase 5 — Code semantics
+**Step 2.2:** Record: Before, `tcc_ids[]` lists `INTEL_PANTHERLAKE_L`
+and not `INTEL_PANTHERLAKE_R`. After, rugged Panther Lake (`IFM(6,
+0xE5)`) matches the same `NULL` driver data as every other model. Init
+still requires `MSR_PLATFORM_INFO` bit `TCC_PROGRAMMABLE` and an
+unlocked `MSR_IA32_TEMPERATURE_TARGET` before
+`thermal_cooling_device_register("TCC Offset", ...)`. Other CPU models
+are unchanged.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `scsi_debug_init()` is the only modified
-function. |
-| 5.2 Callers | `device_initcall(scsi_debug_init)` registers it for
-built-in initialization and maps to `module_init` for a module build.
-The new guard runs at initialization, outside the I/O path.
-[Registration](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8729) |
-| 5.3 Callees | Initialization parses `zbc=` with
-`sdeb_zbc_model_str()`. The new branch only logs and returns. Store
-allocation, bus registration, and host creation occur later. |
-| 5.4 Reachability | The SCSI command table dispatches disk writes to
-`resp_write_dt0()`, which calls `check_device_access_params()` and then
-`check_zbc_access_params()` for a zoned device. On the host side,
-`read_capacity_16()` decodes the offset, while `sd_zbc_read_zones()`
-sets host-managed zone write granularity to the physical block size.
-[Write dispatch](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:4959) ·
-[Offset decoding](/home/sasha/linux-cve/drivers/scsi/sd.c:2795) · [Zone
-granularity](/home/sasha/linux-cve/drivers/scsi/sd_zbc.c:606) |
-| 5.5 Similar checks | Initialization already rejects an out-of-range
-physical-block exponent and a `lowest_aligned` value above `0x3fff`.
-Neither check catches an in-range offset of one on a zoned device.
-[Existing checks](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:8532)
-|
+**Step 2.3:** Record: [Hardware ID enablement] The match table is the
+only gate. `intel_tcc_get_offset_mask()` is model-specific inside
+`intel_tcc.c`, and Panther Lake L, Arrow Lake, Wildcat Lake, and Nova
+Lake are already on this cooling list while absent from
+`intel_tcc_cpu_ids`. They use the library default (`tcc_offset = 0x7f`).
+Rugged Panther Lake is the same Cougar Cove / Darkmont comment as
+Panther Lake L, so it follows that existing path.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: Obviously correct and minimal. Regression risk is
+limited to model `0xE5`, and only when the offset is programmable and
+unlocked. No API, lock, or structure change.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The relevant reporting, zone layout, and write check are
-present. Initialization accepts the conflicting settings. |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a line offset of −127 and no edit to the patch. I applied it to a
-temporary copy and built `scsi_debug.o` against this checkout. |
-| 6.3 Equivalent fix | Inspection of every local `sdebug_lowest_aligned`
-reference and a path-limited history search found no equivalent guard.
-The existing end-alignment check still ignores the offset. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1:** Record: `tcc_ids[]` has existed since `2eb87d75f980b`
+(2021, driver introduction). `INTEL_PANTHERLAKE_L` was added by
+`169934ba2b73f` (2025-12-23). `INTEL_PANTHERLAKE_R` was added to
+`arch/x86/include/asm/intel-family.h` by `dedcf8e104414` (2026-05-21,
+Tony Luck): "Derivative of Panther Lake with P-cores and low power
+E-cores intended for use in harsh environments." That commit is an
+ancestor of HEAD.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral.** `CONFIG_SCSI_DEBUG` enables a SCSI
-host and device simulator primarily used for testing. The change is
-confined to that driver. [Kconfig](/home/sasha/linux-
-cve/drivers/scsi/Kconfig:1228) |
-| 7.2 Activity | The last 20 local SCSI changes include several
-`scsi_debug` write-validation, write-pointer, and locking fixes. The
-offset mismatch is directly relevant to that recent work. |
+**Step 3.2:** No `Fixes:` tag. The missing entry dates from the CPU
+model commit, which did not update this driver.
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Recent history of this file is the same kind of one-line
+model additions: Arrow Lake (`f2f2ebd675c55`, 2026-06-08), then Panther
+Lake L / Wildcat Lake / Nova Lake (`169934ba2b73f`). This patch is
+standalone.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users testing zoned storage with `scsi_debug` and an
-explicitly configured nonzero `lowest_aligned`. The parameter defaults
-to zero. |
-| 8.2 Trigger | The configuration is selected at boot or module load.
-The module parameters are read-only after loading, and loading a module
-requires `CAP_SYS_MODULE`. Ordinary I/O can encounter the resulting
-geometry once the simulator exists. [Module
-parameters](/home/sasha/linux-cve/drivers/scsi/scsi_debug.c:7363) ·
-[Module-load permission](/home/sasha/linux-
-cve/kernel/module/main.c:3223) |
-| 8.3 Severity | **Medium.** The emulator can give the wrong pass/fail
-result for a sequential write, undermining tests of host behavior. A
-crash, security impact, or physical-media data loss was not established.
-|
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The
-backport makes the local alignment enforcement consistent with what the
-driver advertises. The cost is loss of an explicitly requested
-simulation configuration, including the host-aware case. The default
-configuration and ordinary non-zoned alignment testing remain available.
-|
+**Step 3.4:** Srinivas Pandruvada wrote those earlier model-list updates
+and is the Intel thermal contributor who owns this table. Rafael J.
+Wysocki applied this one.
 
-### Phase 9 — Stable decision
+**Step 3.5:** Record: The only dependency is `INTEL_PANTHERLAKE_R` and
+`X86_MATCH_VFM()`, both present. The local blob of `intel_tcc_cooling.c`
+is `52ea4f7fc9f91`, the exact preimage in the patch index. It applies
+unchanged.
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified local mismatch, directly related
-enforcement already present, published load tests, zoned-maintainer
-review, clean application, and successful object build. **Against:**
-limited test-driver audience and a guard broader than the host-managed
-write rule. **Unresolved:** actual usage frequency and independent end-
-user impact. |
-| 9.2 Stable rules | **1. Correct and tested — PASS** · four published
-load cases and a local build. **2. Real bug — PASS** · advertised and
-enforced boundaries disagree. **3. Important issue — PASS** · incorrect
-I/O validation defeats the purpose of this test configuration and fits
-the local rules’ functional-correctness criterion. **4. Small and
-contained — PASS** · five lines, one initializer. **5. No new feature or
-API — PASS. 6. Applies locally — PASS** · exact upstream diff. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | None needed. This is a functional fix to an existing
-driver. |
-| 9.4 Decision basis | The decisive evidence is `7da15a0a9d92` and the
-code it added to this tree. Rejecting the unsupported geometry restores
-an assumption that v7.3.6 already uses to decide whether a write is
-valid. |
+## Phase 4: Mailing list
 
-### Verification
+**Step 4.1:** Lore: https://lore.kernel.org/linux-
+pm/20260819174122.1184364-1-sathyanarayanan.kuppuswamy@linux.intel.com/
+(2026-08-19). Only revision is v1. Rafael replied on 2026-09-04
+(https://lore.kernel.org/linux-pm/CAJZ5v0gdO41izSghgyCY_-kfMPWz0MyZxzA-
+Y_F8DMypBc26qQ@mail.gmail.com/): "Applied as 7.4 material, thanks!" No
+NAK, no requested changes, no `Cc: stable` in review. "7.4 material"
+means it missed the 7.3 merge window (`v7.3-rc1` was 2026-09-01; 7.3
+final is 2026-10-18) and was queued for the next release. That is the
+normal path for a late device-ID patch.
 
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read its full message with `git show`. The subject, body, and trailers
-  match the supplied candidate.
-- **Phase 2.** Compared the supplied before/after blobs and the commit
-  diff. Both show one five-line insertion. Read the surrounding
-  initialization and evaluated the eight-LBA example against both
-  alignment origins.
-- **Phase 3.** Ran targeted `git blame`, `git show`, file and author
-  history searches, and `git merge-base --is-ancestor` checks against
-  `HEAD` and historical release tags. These distinguish the original
-  alignment field, the introduction of zoning, and the newer local write
-  check.
-- **Phase 4.** Ran `b4 dig`, `-a`, and `-w`. Initial time-limited
-  lookups and some direct archive requests timed out or returned HTTP
-  403/503. The completed revision and recipient lookups, downloaded lore
-  mboxes, and exact patch-ID comparisons verified the review history.
-  Read the author's test notes and searched both the general and stable
-  archives.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, opcode tables,
-  function bodies, initcall definitions, and the SCSI disk-driver
-  sources to verify initialization, write dispatch, and host
-  interpretation of the geometry.
-- **Phase 6.** Checked `HEAD` and the Makefile version, confirmed the
-  target source matched `HEAD`, dry-ran the patch, and compiled the
-  patched temporary copy. The working-tree driver file remained clean.
-- **Phase 7.** Read `Kconfig`, `MAINTAINERS`, and the last 20 path-
-  limited SCSI commits to verify driver purpose, maintainer roles, and
-  subsystem activity.
-- **Phase 8.** Checked parameter defaults and permissions, zone-type
-  selection, write-end arithmetic, and the module-load capability check.
-  The local `.config` disables `SCSI_DEBUG` and `BLK_DEV_ZONED`. The
-  four runtime results are the author's tests; I did not load a patched
-  v7.3.6 kernel. The T10 download endpoints returned access forms, so
-  the standards wording was not independently verified.
-- **Phase 9.** Compared the verified behavior, patch size, tests, and
-  compatibility cost against the checked-out stable rules. The decision
-  rests on the demonstrated local geometry mismatch.
+**Step 4.2:** To: Daniel Lezcano, Rafael J. Wysocki. Cc: Lukasz Luba,
+Srinivas Pandruvada, Zhang Rui, `linux-pm`, `linux-kernel`. The thermal
+maintainer applied it.
+
+**Step 4.3:** No bug report, syzbot, or `Reported-by`.
+
+**Step 4.4:** Not a multi-patch series.
+
+**Step 4.5:** `lore.kernel.org/stable/?q=tcc_cooling+rugged` returned no
+hits.
+
+## Phase 5: Call paths
+
+**Step 5.1:** Modified symbol: `tcc_ids[]`. Behavior change is in
+`tcc_cooling_init()`.
+
+**Step 5.2:** `tcc_cooling_init()` is `module_init` only. No other
+callers. It runs when `CONFIG_INTEL_TCC_COOLING` (`tristate`, `depends
+on X86`, `select INTEL_TCC`) is built in or modprobed.
+
+**Step 5.3:** Callees: `x86_match_cpu()`, `rdmsrq_safe()` on
+`MSR_PLATFORM_INFO` and `MSR_IA32_TEMPERATURE_TARGET`, then
+`thermal_cooling_device_register()`. Later get/set use
+`intel_tcc_get_offset_mask()`, `intel_tcc_get_offset(-1)`,
+`intel_tcc_set_offset(-1, state)`.
+
+**Step 5.4:** Reachable on boot or module load on a matching CPU.
+Unprivileged users do not call this directly; a thermal zone policy can
+later set the cooling state. On rugged Panther Lake today the match
+fails and init returns `-ENODEV`, so that cooling device does not exist.
+Hardware TCC at Tjmax still exists; what is missing is the OS-
+programmable offset.
+
+**Step 5.5:** `INTEL_PANTHERLAKE_R` appears only in `intel-family.h` in
+this tree. Sibling models in this same table were enabled the same way,
+with `driver_data` NULL and the default TCC offset mask.
+
+## Phase 6: This tree
+
+**Step 6.1:** `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`, 2026-11-23). The driver, the match
+table, and `#define INTEL_PANTHERLAKE_R IFM(6, 0xE5)` are all present.
+The rugged ID is not in `tcc_ids[]`.
+
+**Step 6.2:** Clean apply. Context lines around `INTEL_PANTHERLAKE_L`
+match the patch.
+
+**Step 6.3:** No other commit on this file adds rugged Panther Lake.
+`git log --grep` was not needed; the file history and a tree-wide search
+show the ID is unused outside the family header.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: Intel thermal cooling driver. Criticality:
+IMPORTANT for users of that platform, peripheral for everyone else.
+
+**Step 7.2:** The file is still actively extended with new CPU models
+(Arrow Lake in June 2026, Panther Lake L in December 2025). The
+subsystem is mature; this is the usual model-list update.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Platform-specific and config-specific: rugged Panther Lake
+with `CONFIG_INTEL_TCC_COOLING`.
+
+**Step 8.2:** Trigger is boot or module load on model `0xE5`. Every such
+machine misses the cooling device. Not an unprivileged crash primitive.
+
+**Step 8.3:** Failure mode is a missing thermal cooling device, so the
+OS cannot lower the TCC activation temperature through this driver.
+Severity: MEDIUM for that hardware (thermal policy gap on a harsh-
+environment SKU). Hardware still throttles at Tjmax.
+
+**Step 8.4:** Benefit is real for those systems and matches the device-
+ID exception. Risk is very low: one line, no effect on other models,
+same MSR checks as every existing entry.
+
+## Phase 9: Synthesis
+
+For backporting: the driver and the CPU macro are already in 7.3.6; the
+change is the standard one-line model ID; the thermal maintainer applied
+it unchanged; it cannot affect other CPUs.
+
+Against: it does not fix a crash, leak, or corruption, and nobody
+nominated it for stable. Rafael queued it for 7.4 because the 7.3 window
+had closed, which does not argue against a later stable pickup.
+
+Stable rules:
+1. Obviously correct and tested? **PASS** — one table entry, applied by
+   the maintainer; runtime still gated by the programmable and lock
+   bits.
+2. Fixes a real bug that affects users? **PASS** — rugged Panther Lake
+   does not get the existing TCC Offset cooling device.
+3. Important issue? **PASS** under the device-ID exception (thermal
+   control on that SKU). It is not a crash or security fix.
+4. Small and contained? **PASS** — 1 line, 1 file.
+5. No new features or APIs? **PASS** — existing driver, existing macro,
+   no new userspace API.
+6. Applies to this tree? **PASS** — preimage blob matches, macro exists.
+
+Exception category: new CPU model ID on an existing driver.
+
+## Verification
+
+- [Phase 1] Parsed subject and tags from the given commit; only
+  Pandruvada and Wysocki sign-offs and the msgid link.
+- [Phase 1] Lore raw patch confirms `[PATCH v1]`, author Srinivas
+  Pandruvada, sent by Kuppuswamy, +1 line.
+- [Phase 2] Read `drivers/thermal/intel/intel_tcc_cooling.c`:
+  `tcc_ids[]` has `INTEL_PANTHERLAKE_L` and not `_R`; init returns
+  `-ENODEV` on no match, then checks `TCC_PROGRAMMABLE` and
+  `TCC_LOCKED`.
+- [Phase 2] Read `intel_tcc.c`: default mask `tcc_offset = 0x7f` for
+  CPUs not in `intel_tcc_cpu_ids`; Panther Lake L is already in that
+  situation.
+- [Phase 3] `git blame` on the table; `git show 169934ba2b73f` and
+  `f2f2ebd675c55` are the same class of model additions.
+- [Phase 3] `git merge-base --is-ancestor dedcf8e104414 HEAD` succeeded.
+  `INTEL_PANTHERLAKE_R` is `IFM(6, 0xE5)`.
+- [Phase 3] `git rev-parse
+  HEAD:drivers/thermal/intel/intel_tcc_cooling.c` is
+  `52ea4f7fc9f9174abebcf93b3184422188e0e222`, the patch preimage.
+- [Phase 4] Fetched the linux-pm message and Rafael's reply: "Applied as
+  7.4 material, thanks!" No v2, no NAK.
+- [Phase 4] Stable-list search `tcc_cooling rugged` had no messages.
+- [Phase 5] `module_init(tcc_cooling_init)`; Kconfig `INTEL_TCC_COOLING`
+  depends on `X86` and selects `INTEL_TCC`. Tree-wide search shows
+  `INTEL_PANTHERLAKE_R` only in `intel-family.h`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`; Makefile `7.3.6`; Linux 7.3
+  tagged 2026-10-18; this ID is missing from the cooling table.
+- [Phase 8] Failure mode taken from `tcc_cooling_init()`: no cooling
+  device on an unmatched CPU. No crash path in the diff.
+- UNVERIFIED: No hardware test log in the thread. Behavior on real
+  rugged Panther Lake silicon is not independently confirmed here; the
+  patch relies on the same checks used for Panther Lake L.
+
+Rugged Panther Lake is already a known model in 7.3.6, and this patch
+only lets the existing TCC cooling driver attach to it. That is the
+usual stable device-ID backport: tiny, contained, and a no-op on every
+other CPU.
 
 **YES**
 
- drivers/scsi/scsi_debug.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/thermal/intel/intel_tcc_cooling.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 2b8d83e598cc8..9ddc194660b9b 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -8645,6 +8645,11 @@ static int __init scsi_debug_init(void)
- 			sdebug_dev_size_mb = DEF_ZBC_DEV_SIZE_MB;
- 	}
- 
-+	if (sdeb_zbc_in_use && sdebug_lowest_aligned) {
-+		pr_err("lowest_aligned is not supported by a zoned device\n");
-+		return -EINVAL;
-+	}
-+
- 	if (sdebug_dev_size_mb == DEF_DEV_SIZE_PRE_INIT)
- 		sdebug_dev_size_mb = DEF_DEV_SIZE_MB;
- 	if (sdebug_dev_size_mb < 1)
+diff --git a/drivers/thermal/intel/intel_tcc_cooling.c b/drivers/thermal/intel/intel_tcc_cooling.c
+index 52ea4f7fc9f91..75f6fbec25302 100644
+--- a/drivers/thermal/intel/intel_tcc_cooling.c
++++ b/drivers/thermal/intel/intel_tcc_cooling.c
+@@ -69,6 +69,7 @@ static const struct x86_cpu_id tcc_ids[] __initconst = {
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_U, NULL),
+ 	X86_MATCH_VFM(INTEL_ARROWLAKE_H, NULL),
+ 	X86_MATCH_VFM(INTEL_PANTHERLAKE_L, NULL),
++	X86_MATCH_VFM(INTEL_PANTHERLAKE_R, NULL),
+ 	X86_MATCH_VFM(INTEL_WILDCATLAKE_L, NULL),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE, NULL),
+ 	X86_MATCH_VFM(INTEL_NOVALAKE_L, NULL),
 -- 
 2.53.0
 
