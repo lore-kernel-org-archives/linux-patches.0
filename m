@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873693;
-	b=aV09X69yRm7CBEYsBDVTYsEf4BSo0ixNAiJ0bNfMOYeoboVIx1N5TrFOgC9xIP65jzJg
-	 tz7wIMI/45I1DVY37yNQHd5s20pbQ04nQpsRLDmoEV1lnqxYYm2wzwrJXK1GDnc2EUxYf
-	 WHyAp6KgAS/Zkl1RqLoSU52Bd1FI4TTDcUYqyzyIXdVAs5MrUp+QKAkfxS9bgf7/ZNfiP
-	 OGW8pUpqxUQhf3rzPBYtMkiaauzLO49yizv6JN1C51SYoGww27nRrOCFi1jOIKW/V19wv
-	 EUhuZay52WEcWoxh0ATrVGFvFj3fyP/RugUh/CtiMdI32VsPDV5Y3OjwvJiQsOPFp6A==
+	t=1797873695;
+	b=bQmdNDOm0VcBKI5m9m0QNbM2X4k5jHD9ULl2zEm8a2UuuPb9ZKA0njNVOlsSDO+70XID
+	 ma9SP/zMrMP11lnlNCJK6Px/JZvycgXq3YxIb8NWMhcXV4l+2zXVWKhxMqFTkIIm2uO6A
+	 KE1SswVrmkdw7uP3EdWhizfq5VW8d36zn1UqFm5mmoN0SgCEVog2KDKkRmB1Nb/FEGq6i
+	 I3M4TJYp5guMqL1vFTwW+Eh+WIjHhAjLI4n3pQZF5IWh2pMYpAHb/au2zcJdgUt9Tr8lg
+	 eWu052mqp+eyxhoGcrgJqLrdzSr3tqVJQbuAAa0U2q62OOe2pgj82s/XAr5Jkb6DfAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873695;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
-	b=zdB24LGF8qO8Ph7Ub4uHCsoWEzivoeYG0KvXW+vtnv03m/9rfLr+xoYA8oeC/xtCptdP
-	 syB+MV3+FupDEodeW6YFiHFwdO+iMwnD2ZfTjopQm6mNydwDSGE34f0nKNDWycgv/midY
-	 czymeLbLag7kXd2JxL2cZTFC5EUY263RaW6VTswRCh7ZyZoWxpKo1OOZlnqgUcxq3QS/L
-	 sSTbqKm0i56KATD+uStFG1WGXzhvMwcwrYFxgs1zFFH72+QWJGe6RnHmTxvbZarHfRt1n
-	 S5LgM+BXn9PGe+Uos0gj4uwyURX9QA51HFEhntKSwKVAK+/vIObOjAgYbKuVEcIhViA==
+	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
+	b=bsqwNh94icQ8PsJ9HOFtQAojPqTj4VfKq1fBzyocSNhRsyhPMXGWssvOt4bU5k7Trit/
+	 UVyPsgAas0qYsuyEt9kWgFW8jaA3PyJsTnkvZVMrMoLWsz9bsZcwW7KidbCsuJfyhn8vg
+	 QumGPnb0PUL9HMrGYCmZdqwM9udRyqdvUZtuAJv/7vWZlKi+xayT4LcmIO2vSx4CaGL9E
+	 ct9qRieiRPKGJ8Q8cZz59GXoBQwSkhxV0GDitQNiOGMB3UAEW5Lg6EwUhbxk02UXzIOFe
+	 3nSAFQPbdZBBDsA1xcHSTQDoWe1dNR4VhR0x2h0alZHXDjxX3pHA44WPPVa/ZEuE5rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 915CF60A6F6A;
-	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E235F60A86D8;
+	Mon, 21 Dec 2026 17:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZX9UPSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B701F008B4;
-	Mon, 21 Dec 2026 17:21:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSmkAi1j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D401F000D9;
+	Mon, 21 Dec 2026 17:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873693;
-	bh=yoSCAm28ipYN9p1YMis0TqQoR6RD+Y0eAJaEI7FjsqY=;
+	s=k20260515; t=1797873694;
+	bh=GlswkERKD11/gP860i2nNFuo+aA5iSLy2GS6y1swE4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hZX9UPSMnBN/ucpaVyJBDoNzPYrqdWGGQ0Xua3WdFMBUg7G/2uo8Ml925fWIQUh+N
-	 jIZ4CeFE7GdaeSRKRQNu4MLYr7g1O47ocbhYXQvn5FU1tQ6FD3jFSoTHpKXZxQqF/3
-	 zzkPGJ27ocH4uI/tzrt7SY02wQjkky1REJWUBRUTml1WgmqNX9s7LlJCz17sVbyTEI
-	 9HOxVoZhTzJoT2+A/9lvPnhvYpWkGH4SCEQXpzC8Q4KhPPHFqZajL93ROfLdn2aBKo
-	 /Gt5JghRwE9MaTLJV0jhQjbs7Nhxsh79aE6Ua0ZD6Sbeak5KQH70tSzc0KLr2q5PoJ
-	 7/f6L/SVkVprw==
+	b=OSmkAi1jy+eMXNb7WxnvtlbW8jFcPI/jv2H80HU59ahHQbp45HYX8wYPVbuCXwRAA
+	 mKGh2pvI8uu4UVK/qbjZQyKUKrxrQb00S17pkSBzKxrrXtrKaxUHhNonN7Qc4ySBiW
+	 4QaBB2qUteiyMVt3s5DHP8/D55kZyNY7UnGHfis++F3vVnFfP6y+EKS7BP4qWbGd2b
+	 oguwduKMeupqARrJbsjPxAV1k8irzjW2GPL9d9OtbCsJC72FXV9kh3YDCkJVpe9bHS
+	 GMNIzAyFYWvSUcoP56EI5yliURPJk0QP17QAF6GbEYeIWcVdgiiehWYZbIeD0R0dk+
+	 S1797SJ2canlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stanley Jhu <stanleyjhu@google.com>,
-	Xilin Wu <sophon@radxa.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	linux-scsi@vger.kernel.org,
+	jasowang@redhat.com,
+	virtualization@lists.linux-foundation.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: core: Fast-abort unsupported Query IDNs
-Date: Mon, 21 Dec 2026 11:53:04 -0500
-Message-ID: <20261221171316.1184659-269-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] virtio_vdpa: implement synchronize_cbs()
+Date: Mon, 21 Dec 2026 11:53:05 -0500
+Message-ID: <20261221171316.1184659-270-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,472 +70,460 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit d1fa5cea5dcd72a9ec21b835c572a28c0c3f4fbf ]
+[ Upstream commit dd886653d2038a510a21bff476fa1be0422a4fb9 ]
 
-JEDEC JESD220F specifies that devices not supporting an optional Query IDN
-return QUERY_RESULT_INVALID_IDN (0xFD) in the Query Response UPIU.
+virtio_vdpa relies on the core's synchronize_rcu() fallback for callback
+synchronization. That covers IRQ handlers and sections with interrupts,
+preemption or bottom halves disabled. virtio_vdpa does not enforce any
+of those contexts when a vDPA driver invokes a callback.
 
-ufshcd_dev_cmd_completion() maps all non-zero Query responses to -EINVAL
-and logs dev_err(). A device declining an optional IDN is spec-compliant,
-so this reports an error that did not occur and leaves the retry loops
-resending a request the device will never accept.
+Add an SRCU domain per device and enter it around the virtqueue and
+config callbacks. Implement synchronize_cbs() with synchronize_srcu()
+so it covers the callbacks regardless of the calling context.
 
-Decode 0xFD as -EOPNOTSUPP, terminate the query retry loops on it, and drop
-the dev_err() in the query wrappers and descriptor readers for that
-case. Other errors are logged and retried as before.
+SRCU uses per-CPU reader accounting, avoiding a single callback lock
+shared by all queues. Cover the config callback too, as virtio-pci
+does for its config vector.
 
-The suppressed dev_err() calls carried the opcode and IDN; log them with
-dev_dbg() where the response is decoded.
-
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Tested-by: Xilin Wu <sophon@radxa.com>
-Link: https://patch.msgid.link/20260911024319.1346706-2-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260908053817.26065-7-kmehltretter@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d1fa5cea5dcd` to the checked-out `v7.3.6` tree.** This
-kernel treats a device’s definitive “unsupported Query IDN” response as
-`-EINVAL`. For flag and ordinary attribute requests, that can turn one
-rejection into three identical commands and repeated error logs. The
-patch fixes that behavior independently, applies cleanly, and compiled
-against this tree.
+The checked-out tree is Linux 7.3.6. `virtio_vdpa` still has no
+`synchronize_cbs()` hook, so reset and shutdown fall back to
+`synchronize_rcu()` while vDPA parents invoke those callbacks from
+ordinary process context. This patch closes that hole and should be
+backported here.
 
-The hardware report establishes a narrower benefit for timestamps. On
-the reported Kioxia device, this patch removes two of the three error
-messages. The timestamp caller still logs once and tries again on a
-later resume. Companion commit `00eec343c730` addresses that remaining
-behavior. [Hardware report](https://lists.openwall.net/linux-
-kernel/2026/09/10/207) · [Series cover
-letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1:** Record: [virtio_vdpa] [implement] [per-device SRCU around
+virtqueue and config callbacks, and a `synchronize_cbs()` op that calls
+`synchronize_srcu()`].
 
-- **1.1 Record:** Subsystem `scsi: ufs: core`. Action `Fast-abort`. Stop
-  retrying a Query once the UFS device says it does not support the
-  identifier.
-- **1.2 Record:** The four trailers are `Signed-off-by: Stanley Jhu
-  <stanleyjhu@google.com>`, `Tested-by: Xilin Wu <sophon@radxa.com>`,
-  the `Link:` to the original submission, and `Signed-off-by: Martin K.
-  Petersen (Oracle) <mkp@kernel.org>`. There are no `Fixes:`, `Reported-
-  by:`, `Reviewed-by:`, `Acked-by:`, or stable `Cc:` trailers. [Original
-  submission](https://patch.msgid.link/20260911024319.1346706-2-
-  stanleyjhu@google.com)
-- **1.3 Record:** The author identifies `0xFD` as the JESD220F response
-  for an unsupported optional IDN. The host loses that distinction, logs
-  an error, and can retry a request that the device has definitively
-  declined. The message names no affected kernel release and reports no
-  crash. The local UFS header independently identifies `0xFD` as
-  `QUERY_RESULT_INVALID_IDN`. [Local response
-  definitions](/home/sasha/linux-cve/include/ufs/ufs.h:534)
-- **1.4 Record:** This is an explicit protocol-handling fix. Its
-  functional effect is visible in the number of commands sent as well as
-  in the logs.
+**Step 1.2:** Record: No `Fixes:`, `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Acked-by:`, `Link:`, or `Cc: stable`. Present tags:
+`Assisted-by: LLM`; `Signed-off-by: Karl Mehltretter
+<kmehltretter@gmail.com>`; `Signed-off-by: Michael S. Tsirkin
+<mst@redhat.com>` (virtio maintainer); `Message-ID:
+<20260908053817.26065-7-kmehltretter@gmail.com>`. That id is patch 6/6
+of `[PATCH v3 0/6] virtio: fix and add callback synchronization hooks`
+(cover letter is `-1`, this patch is `-7`).
 
-### Phase 2 — Diff analysis
+**Step 1.3:** Record: Bug: `virtio_vdpa` never implements
+`synchronize_cbs()`, so `virtio_synchronize_cbs()` uses
+`synchronize_rcu()`. That grace period waits for RCU readers and for
+sections with preemption, interrupts, or bottom halves disabled
+(`include/linux/rcupdate.h`). vDPA parents are not required to call the
+callback in any of those contexts. Symptom: after reset or shutdown, the
+core treats callbacks as finished while one is still running, and the
+driver tears down virtqueue state underneath it. The author roots this
+in the transport, and points at virtio-pci, which already synchronizes
+its config vector the same way.
 
-- **2.1 Record:** One file, `drivers/ufs/core/ufshcd.c`, with 23
-  insertions and six deletions across ten functions. All ten hunks
-  concern the same Query result. [Submitted
-  diff](https://lkml.iu.edu/2609.1/09328.html)
-- **2.2 Record:** The before-and-after behavior of each hunk is below.
-  Function names use their common `ufshcd_` prefix except where shown.
+**Step 1.4:** Record: This is a direct bug fix. "Implement" here fills
+in an existing optional op whose absence makes the core's post-reset
+flush a no-op for this transport.
 
-| Function | Behavior on an unsupported IDN |
-|---|---|
-| `dev_cmd_completion` | Changes `-EINVAL` plus `dev_err()` to
-`-EOPNOTSUPP` plus `dev_dbg()` with the request opcode and IDN. |
-| `query_flag_retry` | Returns after the first rejection. Previously it
-exhausted three attempts and logged a final failure. |
-| `query_flag` | Takes the existing unlock path before logging or
-writing the output flag. |
-| `query_attr` | Takes the existing unlock path before logging or
-writing the output value. |
-| `query_attr_retry` | Returns after the first rejection, avoiding two
-further commands and the final error log. |
-| `query_attr_qword` | Skips its error log and returns through the
-existing unlock path. This helper already issues one command per call. |
-| `__ufshcd_query_descriptor` | Skips its error log and reaches the
-cleanup that clears the descriptor pointer and unlocks. |
-| `query_descriptor_retry` | Adds `-EOPNOTSUPP` to its stop conditions.
-The old `-EINVAL` mapping already stopped this loop on `0xFD`, so
-descriptor requests still take one attempt. |
-| `read_desc_param` | Skips its error log and reaches the existing
-temporary-buffer cleanup. |
-| `read_string_desc` | Skips its error log while preserving the negative
-return, null output pointer, and buffer cleanup. |
+## Phase 2: Diff analysis
 
-- **2.3 Record:** The bug is loss of a protocol distinction. The retry
-  policy needs to distinguish a permanent device rejection from a
-  failure worth retrying. The success path still copies the Query
-  response, and other nonzero Query response bytes retain their existing
-  decoding. [Local decoder](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3282)
-- **2.4 Record:** The fix is narrow and preserves resource cleanup. The
-  main compatibility consideration is the more specific errno. For
-  example, `device_lvl_exception_id_show()` passes the errno to
-  userspace. Also, if a device rejects a unit-descriptor query with
-  `0xFD`, `ufshcd_lu_init()` will take its existing queue-depth-one
-  fallback. That consequence follows from the code. The hardware report
-  concerns timestamps. [Sysfs caller](/home/sasha/linux-
-  cve/drivers/ufs/core/ufs-sysfs.c:590) · [Queue-depth
-  fallback](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:5525)
+**Step 2.1:** Record: One file, `drivers/virtio/virtio_vdpa.c`. The v3
+submission is 34 insertions and 3 deletions. Functions touched:
+`virtio_vdpa_config_cb`, `virtio_vdpa_virtqueue_cb`, new
+`virtio_vdpa_synchronize_cbs`, `virtio_vdpa_config_ops`,
+`virtio_vdpa_release_dev`, `virtio_vdpa_probe`. Scope: single-file
+surgical fix. The blob of the file in this tree is `6bcf4567a9292…`,
+which is the patch's `index` line, so the preimage matches this
+checkout.
 
-### Phase 3 — Git history
+**Step 2.2:** Record:
+- Config callback: calls `virtio_config_changed()` with no reader
+  section → same call inside `srcu_read_lock()` / `srcu_read_unlock()`.
+- Virtqueue callback: `return vring_interrupt(0, vq)` → look up the
+  device, enter SRCU, call `vring_interrupt()`, leave SRCU, return its
+  result.
+- New `virtio_vdpa_synchronize_cbs()` → `synchronize_srcu()`. Wired into
+  `.synchronize_cbs`.
+- `release_dev`: `kfree` → `cleanup_srcu_struct()` then `kfree`.
+- `probe`: after `kzalloc_obj`, `init_srcu_struct()`; failure frees the
+  device and returns `-ENOMEM`. The `register_virtio_device()` failure
+  path still uses `put_device()` (release cleans SRCU). The path that
+  never registers cleans SRCU and frees directly.
 
-- **3.1 Record:** Blame identifies `1a78a56ea652` as the change that
-  assigned `-EINVAL` and logged every nonzero Query response. It first
-  appears in `v6.14-rc2` and is an ancestor of this checkout. The flag
-  and attribute retry policies are older, dating to `dc3c8d3a7d45` and
-  `5e86ae441c73` in 2016. The descriptor early exit on `-EINVAL` dates
-  to `a70e91b8bbaa`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected the blame-
-  identified commit instead. It corrected an earlier path that could
-  return success for a nonzero Query response. The candidate preserves
-  that correction and gives `0xFD` a specific failure result.
-- **3.3 Record:** Recent local UFS core history includes clock-scaling,
-  command-completion, and auto-hibernation fixes. The relevant series
-  relationship is explicit: this candidate is patch 1/2, followed by
-  `00eec343c730`, which consumes `-EOPNOTSUPP` in the timestamp caller.
-  [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **3.4 Record:** Stanley Jhu is a recurring UFS contributor. Local
-  author history includes device-command abort and completion fixes such
-  as `53d975c6dc84` and `d57db743a4a5`. `MAINTAINERS` lists Martin K.
-  Petersen as a SCSI maintainer and Alim Akhtar, Avri Altman, and Bart
-  Van Assche as UFS reviewers. [SCSI entry](/home/sasha/linux-
-  cve/MAINTAINERS:24586) · [UFS entry](/home/sasha/linux-
-  cve/MAINTAINERS:28065)
-- **3.5 Record:** No missing prerequisite surfaced. The local tree
-  supplies the response constant, request fields, qword helper, and
-  cleanup paths. The dependency points from the timestamp companion to
-  this candidate. The candidate applies and builds independently.
+**Step 2.3:** Record: Synchronization fix. In-flight callbacks become
+SRCU readers, so `virtio_reset_device()` and `virtio_device_shutdown()`
+wait for them in any context. Normal (not fast) `srcu_read_lock()`
+includes the memory barrier the op's contract requires: writes before
+`synchronize_cbs()` are visible to a later `vring_interrupt()`.
 
-### Phase 4 — Mailing lists and hardware evidence
+**Step 2.4:** Record: The change is small and locally correct. Init
+failure, the unregistered error path, and `put_device()` → `release` do
+not double-clean the SRCU domain. `synchronize_srcu()` sleeps; callers
+already sleep because the fallback is `synchronize_rcu()`. Reader cost
+is a per-CPU counter, which is why the author dropped a per-device
+rwlock between revisions. A callback that itself called
+`synchronize_srcu()` on this domain would deadlock; the virtio config-
+ops comment already forbids reset from a virtqueue or config callback.
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found v1, dated September 11, 2026. The six-message submission
-  thread includes the hardware-test follow-up and Petersen’s acceptance.
-  It contains no NAK or explicit stable nomination. A separate reply
-  mentions a possible v2, but the revision search found no later
-  submission. [Original patch](https://patch.msgid.link/20260911024319.1
-  346706-2-stanleyjhu@google.com) · [Maintainer
-  reply](https://lkml.iu.edu/2610.0/09672.html)
-- **4.2 Record:** `b4 dig -w` lists Petersen, James Bottomley, Akhtar,
-  Altman, Van Assche, `linux-scsi`, and `linux-kernel` among the
-  recipients. The testing credit belongs to Wu. The recipient list alone
-  does not establish individual review endorsements.
-- **4.3 Record:** Wu reported three error messages during initialization
-  and runtime resume on a Kioxia `THGJFJT2T85BAT0A`, firmware `0002`. Wu
-  confirmed that the **two-patch series**, tested without the model
-  quirk, made the error disappear. This establishes one identifiable
-  hardware report. The author also reported an arm64 compile test of the
-  series. [Device and firmware report](https://lists.openwall.net/linux-
-  kernel/2026/09/10/207) · [Hardware-test
-  reply](https://lists.openwall.net/linux-kernel/2026/09/15/2193) ·
-  [Compile-test
-  report](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/09327.html)
-- **4.4 Record:** Patch 2 records whether timestamps are supported and
-  stops future writes after the first rejection. Patch 1 alone fixes
-  shared response decoding, flag and attribute retries, and lower-level
-  logging. [Series description](https://lkml.iu.edu/hypermail/linux/kern
-  el/2609.1/09327.html)
-- **4.5 Record:** Jhu explicitly raised a per-model quirk as an
-  alternative for stable in the hardware-report thread. I found no
-  maintainer objection to the generic fix and no explicit request for
-  this candidate in the retrieved discussion. Stable-archive searches
-  returned no match for the subjects or device model. [Stable-specific
-  discussion](https://lists.openwall.net/linux-kernel/2026/09/17/1277)
+## Phase 3: Git history
 
-### Phase 5 — Code semantics and reachability
+**Step 3.1:** Record: Callbacks and the missing hook come from
+`c043b4a8cf3b1` ("virtio: introduce a vDPA based transport",
+2020-04-01), which is an ancestor of HEAD. `synchronize_cbs` itself
+arrived in `48b69959a8559` (2022-05-31); pci, mmio, and ccw implemented
+it in the same series. `virtio_vdpa` did not. The bug is present in this
+tree.
 
-- **5.1 Record:** The ten modified functions are listed in Phase 2. No
-  function is added. Semcode was unavailable, so I used `git grep -p`,
-  the diff, and direct source inspection.
-- **5.2 Record:** The decoder is called by `ufshcd_exec_dev_cmd()` and
-  the advanced RPMB handler. The changed branch handles Query responses.
-  Flag helpers serve device initialization, background operations,
-  WriteBooster, and sysfs. Ordinary attribute helpers serve clock
-  configuration, exception handling, WriteBooster, sysfs, hwmon, and TX
-  equalization. Qword callers include timestamp setup, TX equalization,
-  and sysfs. The descriptor retry wrapper calls
-  `__ufshcd_query_descriptor()` and is used by descriptor and sysfs
-  string readers. `ufshcd_read_desc_param()` serves unit, device,
-  geometry, power, string, and sysfs reads. `ufshcd_read_string_desc()`
-  serves device identification and sysfs. [Core management
-  path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383) · [Sysfs
-  queries](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:1486)
-- **5.3 Record:** The single-query helpers call `ufshcd_exec_dev_cmd()`,
-  which issues the command, decodes its completion, and releases the
-  management command. Query construction copies the outgoing opcode and
-  IDN into the fields used by the new debug message. The wrappers retain
-  their unlock and free paths. [Request construction](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:2862) · [Command
-  execution](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3383)
-- **5.4 Record:** The reported path is `ufshcd_post_device_init()` or
-  `__ufshcd_wl_resume()` → `ufshcd_set_timestamp_attr()` →
-  `ufshcd_query_attr_qword()` → `ufshcd_exec_dev_cmd()` →
-  `ufshcd_dev_cmd_completion()`. Userspace can also reach Query handling
-  through readable sysfs attributes. [Initialization](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9436) · [Resume](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10570) · [Sysfs qword
-  read](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:590)
-- **5.5 Record:** Nearby code already uses `-EOPNOTSUPP` when a logical
-  unit has no unit descriptor. The descriptor retry loop also already
-  distinguishes terminal errors. Both patterns support the candidate’s
-  interpretation. [Unit descriptor helper](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:3996) · [Descriptor retry
-  loop](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3782)
+**Step 3.2:** Record: No `Fixes:` tag. The related core commit that is
+in this tree is `098ef0ee55ebf` ("virtio: synchronize callbacks after
+device reset", upstream `dd75508e6fe7`). It adds
+`virtio_synchronize_cbs()` after `reset()` and states that only
+transports which implement the hook actually flush an in-flight
+callback. `f49e6cf91942`, the linux-next commit the series was rebased
+onto, is a commit object but is not an ancestor of HEAD. The behavior it
+provided is the `098ef0ee55ebf` change, which is in this tree.
 
-### Phase 6 — Applicability to the local tree
+**Step 3.3:** Record: Recent `virtio_vdpa.c` history is map ops,
+allocation helpers, and affinity fixes. None adds callback
+synchronization. Same-series patches already in this tree:
+`395c923d3946d` and `707cb4908186c` (virtio-ccw `synchronize_cbs` fixes,
+Message-IDs `…26065-2` and `…26065-3`). Remoteproc, UML, and tmfifo
+pieces of that series are not in this tree. This patch does not depend
+on them; it only uses `virtio_config_ops.synchronize_cbs` and the SRCU
+API, both present.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The generic `-EINVAL` decoder and
-  three-attempt retry limit are both present. [Kernel
-  version](/home/sasha/linux-cve/Makefile:2) · [Retry
-  limit](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:62) ·
-  [Decoder](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:3282)
-- **6.2 Record:** `git apply --check --verbose` accepted all ten hunks,
-  each with a 24-line offset. I applied the exact patch to a temporary
-  copy of the local source and successfully built
-  `drivers/ufs/core/ufshcd.o` for x86-64 with `CONFIG_SCSI_UFSHCD=y`. No
-  backport edits were needed.
-- **6.3 Record:** The local quirk table suppresses timestamp writes for
-  two other Kioxia models. It contains neither Wu’s reported model nor a
-  generic response-code fix. The current timestamp caller still logs
-  every nonzero result. [Quirk table](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:318) · [Timestamp
-  caller](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9263)
+**Step 3.4:** Record: Karl Mehltretter already has virtio fixes in this
+tree (`3f9a0fceb730f` unregister UAF, `d7808b37da0a6` virtio_input
+callback ordering) and is `Reported-by` / `Tested-by` on the core reset-
+sync commit. Michael Tsirkin is listed under VIRTIO CORE in
+`MAINTAINERS` and signed off.
 
-### Phase 7 — Subsystem context
+**Step 3.5:** Record: No prerequisite commit. `TREE_SRCU` defaults on
+when `TINY_RCU` is off, and `TINY_SRCU` defaults on when `TINY_RCU` is
+on, so SRCU is built for every config. The patch applies on its own.
 
-- **7.1 Record:** **IMPORTANT.** This is shared UFS host-controller code
-  under SCSI. Its scope is systems using UFS storage with
-  `CONFIG_SCSI_UFSHCD` enabled. [UFS Kconfig](/home/sasha/linux-
-  cve/drivers/ufs/Kconfig:6)
-- **7.2 Record:** The subsystem is active. The latest 20 local UFS core
-  commits include November changes to auto-hibernation, abort handling,
-  command completion, and clock scaling. Blame establishes the age of
-  this particular bug independently of that activity.
+## Phase 4: Mailing list
 
-### Phase 8 — Impact and risk
+**Step 4.1:** Record: `b4 mbox` of
+`20260908053817.26065-7-kmehltretter@gmail.com` saved a 17-message
+thread. Latest revision is v3; `b4` reported no newer revision. v3
+switched virtio_vdpa from a per-device rwlock to SRCU and extended
+coverage to the config callback. Michael Tsirkin replied to the cover
+letter: "Thanks I applied since this looks like a net improvement," and
+asked the author to say which patches were tested. No NAK on this patch.
+An automated review flagged a pre-existing use-after-free if
+`find_vqs()` fails midway; Tsirkin called that a false positive because
+IRQs are not allocated yet. No reviewer added `Cc: stable` on this
+patch.
 
-- **8.1 Record:** Affected users have UFS hardware that returns `0xFD`
-  for a requested IDN. The verified field example is the Kioxia model
-  above. The fix also covers flag and ordinary attribute requests
-  through the same decoder. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.2 Record:** The reported trigger is device initialization or a
-  runtime resume that restores the device to active power mode. It
-  requires no race. An unprivileged reader can also initiate relevant
-  queries through mode-`0444` sysfs attributes when exposed. The device
-  determines the response. [Resume condition](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10565) · [Sysfs
-  attribute](/home/sasha/linux-cve/drivers/ufs/core/ufs-sysfs.c:657) ·
-  [Attribute permissions](/home/sasha/linux-
-  cve/include/linux/device.h:201)
-- **8.3 Record:** **MEDIUM** for recurring false storage errors and
-  unnecessary device commands. The timestamp helper returns `void`, and
-  its caller continues after a rejected write. The report establishes
-  misleading diagnostics during normal operation. It supplies no
-  evidence of failed resume, lost I/O, corruption, or a security impact.
-  [Timestamp implementation](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:9263) · [Reported
-  symptoms](https://lists.openwall.net/linux-kernel/2026/09/10/207)
-- **8.4 Record:** **Moderate benefit, low regression risk.** A flag or
-  ordinary attribute rejection saves two commands per retry-wrapper
-  invocation. The reported timestamp case loses two lower-level error
-  messages immediately. The identifiable risks are the observable errno
-  change, the unit-descriptor fallback, and reduced error-level
-  visibility for any `0xFD` response. The opcode and IDN remain
-  available through `dev_dbg()`.
+**Step 4.2:** Record: The thread went to the virtio maintainer. Tsirkin
+applied the series. Jason Wang and Eugenio Pérez are the other VIRTIO
+CORE maintainers; the saved thread does not show a separate review from
+them on this patch.
 
-### Phase 9 — Stable decision
+**Step 4.3:** Record: No syzbot, bugzilla, or stack trace. The concrete
+failure mode is the one already documented by `098ef0ee55ebf`: a
+callback still running while the driver tears down the queues. That
+commit is already in 7.3.6.
 
-- **9.1 Record:** Evidence for backporting includes a field report, a
-  hardware-tested series, a permanent protocol rejection that the local
-  kernel retries, a clean apply, and a successful local object build.
-  The limitations are the remaining timestamp-caller message, the errno
-  change visible to some callers, and the absence of a standalone
-  hardware run or measured latency improvement.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
+**Step 4.4:** Record: Standalone relative to the other five patches.
+Cover letter: UML and tmfifo callbacks already run in contexts
+`synchronize_rcu()` covers; remoteproc callbacks can sleep; virtio_vdpa
+is the transport whose callback context is unconstrained. The two ccw
+patches from this series are already in this tree because they carried
+`Fixes:` tags. This one did not, which is why it is under manual review.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Explicit device result,
-preserved cleanup, successful local build, and hardware testing of the
-series. |
-| Fixes a real user bug | PASS | Wu documented the device, firmware,
-trigger, and three diagnostics. |
-| Important enough for stable | PASS | A compliant storage device
-produces recurring errors during normal operation, and the shared retry
-policy can reissue definitively rejected commands. |
-| Small and contained | PASS | One driver file, 23 insertions and six
-deletions, all handling the same response. |
-| No new feature or API | PASS | Existing requests and interfaces are
-used throughout. Some callers observe a more specific errno. |
-| Applies to this tree | PASS | All ten hunks apply directly and the
-patched object builds. |
+**Step 4.5:** Record: No stable-list discussion of this specific patch
+turned up in the lore thread. The core hook it implements was backported
+here as `098ef0ee55ebf`.
 
-- **9.3 Record:** This qualifies as a hardware interoperability bug fix
-  under the ordinary stable rules. It adds no model quirk, device ID, DT
-  entry, build fix, or documentation exception.
-- **9.4 Record:** The candidate has standalone value on `v7.3.6`. The
-  companion is needed for suppressing subsequent timestamp writes, while
-  the shared decoder and retry fixes are worth taking on their own.
+## Phase 5: Code semantic analysis
 
-### Verification
+**Step 5.1:** Record: `virtio_vdpa_config_cb`,
+`virtio_vdpa_virtqueue_cb`, `virtio_vdpa_synchronize_cbs`,
+`virtio_vdpa_probe`, `virtio_vdpa_release_dev`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search and read its
-complete message, four trailers, and local `0xFD` definition. |
-| 2 | Used `git show --numstat`, inspected all ten hunks and their
-cleanup labels, and ran `git diff --check`. Confirmed `+23/−6` with no
-whitespace errors. |
-| 3 | Ran line-limited `git blame`, inspected the originating diff and
-companion commit, and checked ancestry against `HEAD` and release tags.
-Path-limited file and author histories established the retry origins and
-contributor context. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the six-message
-submission and four-message hardware thread. Direct Lore web requests
-failed, so I cross-checked the mailboxes against public archive copies.
-Stable-specific mailbox queries returned no matches. |
-| 5 | Traced callers with `git grep -p` and read request construction,
-completion, wrapper cleanup, sysfs, initialization, and resume paths.
-Checked the existing `-EOPNOTSUPP` consumer in logical-unit
-initialization. |
-| 6 | Checked `git describe HEAD`, Makefile version, quirk entries,
-local file history, and exact patch application. Built the patched
-object in `/tmp` and verified it was an x86-64 relocatable object. The
-reviewed source file still matches `HEAD`. |
-| 7 | Checked UFS Kconfig, Kbuild, `MAINTAINERS`, and the latest 20
-local UFS core commits. |
-| 8 | Cross-checked the three reported timestamp messages against their
-call sites. Counted flag and attribute attempts from the loop bound.
-Checked the timestamp return type, resume condition, sysfs errno
-propagation, and read permissions. |
-| 9 | Read the local stable rules and assessed the candidate
-independently of its companion. **Unverified:** standalone hardware
-behavior on this checkout, prevalence beyond the reported device, and
-elapsed-time savings. The full JEDEC text was unavailable for
-independent inspection. Its interpretation is attributed to the patch
-author and corroborated by the kernel constant and device report. |
+**Step 5.2:** Record: The two callbacks are registered with
+`ops->set_vq_cb()` and `ops->set_config_cb()` and invoked by the vDPA
+parent. `virtio_synchronize_cbs()` (`include/linux/virtio_config.h`)
+calls `.synchronize_cbs` when it is set. Call sites in this tree:
+`virtio_reset_device()` (after reset, unconditional; also before reset
+when notification hardening is on), `virtio_device_shutdown()`, and
+`virtio_device_ready()` under `CONFIG_VIRTIO_HARDEN_NOTIFICATION`.
+Drivers such as virtio_net, virtio_blk, virtio_scsi, and virtio_fs call
+`virtio_reset_device()` on remove.
+
+**Step 5.3:** Record: Callbacks call `virtio_config_changed()` and
+`vring_interrupt()`. The new op calls `synchronize_srcu()`. Probe calls
+`init_srcu_struct()`; release calls `cleanup_srcu_struct()`.
+
+**Step 5.4:** Record: Reachable on device remove, reset, and shutdown of
+a virtio device bound through vDPA. Parents that call the callback
+outside an RCU-covered section, verified in this tree:
+- `mlx5_cvq_kick_handler()` is a work item on
+  `create_singlethread_workqueue("mlx5_vdpa_wq")` and calls
+  `vringh_notify()` → `mlx5_cvq_notify()` → the virtqueue callback with
+  no `local_bh_disable()` and no interrupt disable.
+- `update_carrier()` is on that same workqueue and calls the config
+  callback the same way.
+- `pds_vdpa_notify_handler()` runs from `blocking_notifier_call_chain()`
+  (`BLOCKING_NOTIFIER_HEAD(pds_notify_chain)`) and calls the config
+  callback from process context.
+
+IRQ parents (ifcvf, vp_vdpa, eni, octep, solidrun, pds ISR, mlx5
+`mlx5_vdpa_int_handler`) and BH-disabled parents (vduse `spin_lock_bh`,
+vdpa_sim `local_bh_disable` around `vringh_notify`) are already covered
+by `synchronize_rcu()`. The workqueue and blocking-notifier paths are
+not.
+
+**Step 5.5:** Record: pci uses `synchronize_irq()` via
+`vp_synchronize_vectors()`; mmio uses `synchronize_irq()`; ccw takes the
+handler lock. virtio_vdpa is the transport in this tree that still has a
+NULL hook. No second copy of this bug in `virtio_vdpa.c`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`). `drivers/virtio/virtio_vdpa.c` has
+the unguarded callbacks and no `.synchronize_cbs`. The bug is in this
+tree, from the 2020 driver plus the 2022 core fallback.
+
+**Step 6.2:** Record: Clean apply. Current probe, callbacks, ops table,
+and release match the patch context, and the file blob id matches.
+
+**Step 6.3:** Record: `git log --grep='synchronize_cbs' --
+drivers/virtio` shows the core flush and the pci/mmio/ccw
+implementations. Nothing in `virtio_vdpa.c` implements the hook. No
+earlier version of this fix is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: virtio transport, `drivers/virtio/virtio_vdpa.c`.
+Criticality IMPORTANT: virtio_net, virtio_blk, and similar drivers bound
+to vDPA devices (mlx5 offload, IFC, vduse, vdpa_sim, AMD PDS).
+
+**Step 7.2:** Record: The file is still changing (map ops, allocation
+helpers, affinity). The missing hook dates from 2022, not from a commit
+that landed after 7.3 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific. Hosts using virtio drivers on top
+of a vDPA device. mlx5_vdpa and PDS are production paths; vduse and
+vdpa_sim are software devices.
+
+**Step 8.2:** Record: Trigger is reset, remove, or shutdown while a
+parent invokes a callback from process context. Interface teardown,
+driver reload, and reboot do this. Not a typical unprivileged syscall.
+The window is real on mlx5's control-queue and link-update workqueue and
+on PDS's blocking notifier; it is timing-dependent.
+
+**Step 8.3:** Record: Failure mode is a virtqueue or config callback
+still executing after `virtio_reset_device()` has returned, while the
+virtio driver frees the queues. That is a use-after-free. Severity HIGH.
+`virtio_config_changed()` holds `config_lock` with IRQs disabled for the
+driver callback itself, so the config path is partly covered by the RCU
+fallback once that lock is taken. `vring_interrupt()` does not disable
+preemption around the driver callback, so the virtqueue path is not.
+
+**Step 8.4:** Record: Benefit is high for vDPA users because this tree
+already calls `virtio_synchronize_cbs()` after every reset and relies on
+the transport to make that wait real. Risk is low: one file, about 30
+lines, standard SRCU, no new API, clean apply. Reset waits a grace
+period, which is the point of the hook.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+- For: real use-after-free window on reset/shutdown; core fix already in
+  7.3.6 only works when the transport implements the hook; process-
+  context callers verified in mlx5 and PDS; same pattern as
+  pci/mmio/ccw; maintainer applied it; small; clean apply; SRCU always
+  built; sibling ccw fixes from the same series already in this tree.
+- Against: no crash report or `Tested-by` on this patch; maintainer
+  asked which patches were tested and the thread does not answer that;
+  some parents also flush their own work or share a lock with reset, so
+  those particular paths are already serialized inside `reset()`; hot-
+  path SRCU reader cost.
+- Unresolved: no stable@ discussion of this patch specifically; no
+  statement in the thread of which patches the author ran.
+
+The parent-side flush does not cover `virtio_device_shutdown()`, which
+synchronizes before `reset()`, and it is not a property the virtio core
+can rely on. The hook is how the core waits.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS for correctness (SRCU readers
+   around both callbacks, cleanup on every free path, maintainer
+   applied). Testing is only the author's general virtio work and the
+   core commit's `Tested-by`, not a separate tag on this patch.
+2. Fixes a real bug that affects users? PASS. Process-context callbacks
+   are in this tree, and reset already claims they are finished.
+3. Important issue? PASS. Use-after-free on device
+   reset/remove/shutdown. Severity HIGH.
+4. Small and contained? PASS. One file, 34 insertions, 3 deletions.
+5. No new features or APIs? PASS. Fills an optional op added in 2022.
+6. Can apply to the local tree? PASS. Preimage blob matches HEAD.
+
+**Step 9.3:** Record: Not a device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4:** Backport it. 7.3.6 already flushes callbacks after reset
+and already contains the rest of the virtio-ccw half of this series.
+`virtio_vdpa` is the transport where that flush is still
+`synchronize_rcu()`, and parents in this tree invoke the callback from
+workqueues and a blocking notifier. The patch makes that flush wait for
+those callbacks, applies as written, and does not add an API.
+
+Verification:
+- [Phase 1] Parsed the message: no Fixes/Reported-by/syzbot; SOB Michael
+  Tsirkin; Message-ID `20260908053817.26065-7-kmehltretter@gmail.com`.
+- [Phase 2] Diff is `drivers/virtio/virtio_vdpa.c` only; SRCU around
+  both callbacks; `synchronize_srcu()`; init/cleanup on probe, release,
+  and the unregistered error path. v3 mail says 34 insertions, 3
+  deletions.
+- [Phase 3] `git blame` callbacks: `c043b4a8cf3b1` (2020), ancestor of
+  HEAD. `synchronize_cbs` op: `48b69959a8559`, ancestor. Core post-reset
+  flush: `098ef0ee55ebf`, ancestor. `f49e6cf91942` exists and is not an
+  ancestor.
+- [Phase 3] `git rev-parse HEAD:drivers/virtio/virtio_vdpa.c` starts
+  with `6bcf4567a9292`, the patch index.
+- [Phase 3] Author commits in-tree: `3f9a0fceb730f`, `d7808b37da0a6`.
+  Same-series ccw commits in-tree: `395c923d3946d`, `707cb4908186c`. No
+  `vq_srcu` / tmfifo / uml synchronize symbols in the tree.
+- [Phase 4] `b4 mbox` retrieved 17 messages. Tsirkin: "I applied since
+  this looks like a net improvement." v3 is the latest revision.
+  Automated UAF note dismissed by Tsirkin as a false positive.
+- [Phase 5] `virtio_synchronize_cbs()` callers: `virtio_reset_device`,
+  `virtio_device_shutdown`, `virtio_device_ready`. mlx5
+  `mlx5_cvq_kick_handler` / `update_carrier` run on a singlethread
+  workqueue and call callbacks with no BH/IRQ disable. PDS uses
+  `BLOCKING_NOTIFIER_HEAD` and calls the config callback from
+  `pds_vdpa_notify_handler`. `rcupdate.h` documents that
+  `synchronize_rcu()` waits for preempt-disabled, irq-disabled, and bh-
+  disabled regions.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `synchronize_cbs` is absent
+  from `drivers/virtio/virtio_vdpa.c`.
+- [Phase 7] `MAINTAINERS` VIRTIO CORE: Michael S. Tsirkin.
+  `kernel/rcu/Kconfig`: `TINY_SRCU` / `TREE_SRCU` default y, so SRCU is
+  always built.
+- [Phase 8] Failure mode: callback still running after reset returns,
+  driver frees the virtqueue. Severity HIGH.
+- UNVERIFIED: No runtime test of the race in this checkout. No stable@
+  thread specifically about this patch. The thread does not say whether
+  the author booted virtio_vdpa with the patch.
 
 **YES**
 
- drivers/ufs/core/ufshcd.c | 29 +++++++++++++++++++++++------
- 1 file changed, 23 insertions(+), 6 deletions(-)
+ drivers/virtio/virtio_vdpa.c | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 2c1a14e25099a..07e4adc497ce7 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -3286,6 +3286,11 @@ ufshcd_dev_cmd_completion(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+diff --git a/drivers/virtio/virtio_vdpa.c b/drivers/virtio/virtio_vdpa.c
+index 6bcf4567a9292..f9559b6b2e0b6 100644
+--- a/drivers/virtio/virtio_vdpa.c
++++ b/drivers/virtio/virtio_vdpa.c
+@@ -12,6 +12,7 @@
+ #include <linux/device.h>
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
++#include <linux/srcu.h>
+ #include <linux/uuid.h>
+ #include <linux/group_cpus.h>
+ #include <linux/virtio.h>
+@@ -27,6 +28,7 @@
+ struct virtio_vdpa_device {
+ 	struct virtio_device vdev;
+ 	struct vdpa_device *vdpa;
++	struct srcu_struct cb_srcu;
+ 	u64 features;
+ };
  
- 		if (response == 0) {
- 			err = ufshcd_copy_query_response(hba, lrbp);
-+		} else if (response == QUERY_RESULT_INVALID_IDN) {
-+			err = -EOPNOTSUPP;
-+			dev_dbg(hba->dev, "%s: unsupported opcode 0x%x idn 0x%x\n",
-+				__func__, lrbp->ucd_req_ptr->qr.opcode,
-+				lrbp->ucd_req_ptr->qr.idn);
- 		} else {
- 			err = -EINVAL;
- 			dev_err(hba->dev, "%s: unexpected response in Query RSP: %x\n",
-@@ -3448,6 +3453,8 @@ static int ufshcd_query_flag_retry(struct ufs_hba *hba,
+@@ -114,8 +116,11 @@ static bool virtio_vdpa_notify_with_data(struct virtqueue *vq)
+ static irqreturn_t virtio_vdpa_config_cb(void *private)
+ {
+ 	struct virtio_vdpa_device *vd_dev = private;
++	int idx;
  
- 	for (retries = 0; retries < QUERY_REQ_RETRIES; retries++) {
- 		ret = ufshcd_query_flag(hba, opcode, idn, index, flag_res);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev,
- 				"%s: failed with error %d, retries %d\n",
-@@ -3514,7 +3521,8 @@ int ufshcd_query_flag(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
++	idx = srcu_read_lock(&vd_dev->cb_srcu);
+ 	virtio_config_changed(&vd_dev->vdev);
++	srcu_read_unlock(&vd_dev->cb_srcu, idx);
  
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev,
- 			"%s: Sending flag query for idn %d failed, err = %d\n",
-@@ -3579,7 +3587,8 @@ int ufshcd_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
+ 	return IRQ_HANDLED;
+ }
+@@ -123,8 +128,22 @@ static irqreturn_t virtio_vdpa_config_cb(void *private)
+ static irqreturn_t virtio_vdpa_virtqueue_cb(void *private)
+ {
+ 	struct virtqueue *vq = private;
++	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vq->vdev);
++	irqreturn_t ret;
++	int idx;
++
++	idx = srcu_read_lock(&vd_dev->cb_srcu);
++	ret = vring_interrupt(0, vq);
++	srcu_read_unlock(&vd_dev->cb_srcu, idx);
++
++	return ret;
++}
++
++static void virtio_vdpa_synchronize_cbs(struct virtio_device *vdev)
++{
++	struct virtio_vdpa_device *vd_dev = to_virtio_vdpa_device(vdev);
  
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3617,6 +3626,8 @@ int ufshcd_query_attr_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		ret = ufshcd_query_attr(hba, opcode, idn, index,
- 						selector, attr_val);
-+		if (ret == -EOPNOTSUPP)
-+			return ret;
- 		if (ret)
- 			dev_dbg(hba->dev, "%s: failed with error %d, retries %d\n",
- 				__func__, ret, retries);
-@@ -3678,6 +3689,8 @@ int ufshcd_query_attr_qword(struct ufs_hba *hba, enum query_opcode opcode,
- 	}
+-	return vring_interrupt(0, vq);
++	synchronize_srcu(&vd_dev->cb_srcu);
+ }
  
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, selector %d, err = %d\n",
- 			__func__, opcode, idn, index, sel, err);
-@@ -3741,7 +3754,8 @@ static int __ufshcd_query_descriptor(struct ufs_hba *hba,
- 	}
+ static struct virtqueue *
+@@ -440,6 +459,7 @@ static const struct virtio_config_ops virtio_vdpa_config_ops = {
+ 	.reset		= virtio_vdpa_reset,
+ 	.find_vqs	= virtio_vdpa_find_vqs,
+ 	.del_vqs	= virtio_vdpa_del_vqs,
++	.synchronize_cbs = virtio_vdpa_synchronize_cbs,
+ 	.get_features	= virtio_vdpa_get_features,
+ 	.finalize_features = virtio_vdpa_finalize_features,
+ 	.bus_name	= virtio_vdpa_bus_name,
+@@ -454,6 +474,7 @@ static void virtio_vdpa_release_dev(struct device *_d)
+ 	struct virtio_vdpa_device *vd_dev =
+ 	       container_of(vdev, struct virtio_vdpa_device, vdev);
  
- 	err = ufshcd_exec_dev_cmd(hba, DEV_CMD_TYPE_QUERY, dev_cmd_timeout);
--
-+	if (err == -EOPNOTSUPP)
-+		goto out_unlock;
- 	if (err) {
- 		dev_err(hba->dev, "%s: opcode 0x%.2x for idn %d failed, index %d, err = %d\n",
- 				__func__, opcode, idn, index, err);
-@@ -3784,7 +3798,7 @@ int ufshcd_query_descriptor_retry(struct ufs_hba *hba,
- 	for (retries = QUERY_REQ_RETRIES; retries > 0; retries--) {
- 		err = __ufshcd_query_descriptor(hba, opcode, idn, index,
- 						selector, desc_buf, buf_len);
--		if (!err || err == -EINVAL)
-+		if (!err || err == -EINVAL || err == -EOPNOTSUPP)
- 			break;
- 	}
++	cleanup_srcu_struct(&vd_dev->cb_srcu);
+ 	kfree(vd_dev);
+ }
  
-@@ -3833,6 +3847,8 @@ int ufshcd_read_desc_param(struct ufs_hba *hba,
- 	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_READ_DESC,
- 					    desc_id, desc_index, 0,
- 					    desc_buf, &buff_len);
-+	if (ret == -EOPNOTSUPP)
-+		goto out;
- 	if (ret) {
- 		dev_err(hba->dev, "%s: Failed reading descriptor. desc_id %d, desc_index %d, param_offset %d, ret %d\n",
- 			__func__, desc_id, desc_index, param_offset, ret);
-@@ -3919,8 +3935,9 @@ int ufshcd_read_string_desc(struct ufs_hba *hba, u8 desc_index, u8 **buf, enum u
- 	ret = ufshcd_read_desc_param(hba, QUERY_DESC_IDN_STRING, desc_index, 0,
- 				     (u8 *)uc_str, QUERY_DESC_MAX_SIZE);
- 	if (ret < 0) {
--		dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
--			QUERY_REQ_RETRIES, ret);
-+		if (ret != -EOPNOTSUPP)
-+			dev_err(hba->dev, "Reading String Desc failed after %d retries. err = %d\n",
-+				QUERY_REQ_RETRIES, ret);
- 		str = NULL;
- 		goto out;
- 	}
+@@ -467,6 +488,11 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
+ 	if (!vd_dev)
+ 		return -ENOMEM;
+ 
++	if (init_srcu_struct(&vd_dev->cb_srcu)) {
++		kfree(vd_dev);
++		return -ENOMEM;
++	}
++
+ 	vd_dev->vdev.dev.parent = vdpa->map ? &vdpa->dev :
+ 				  vdpa_get_map(vdpa).dma_dev;
+ 	vd_dev->vdev.dev.release = virtio_vdpa_release_dev;
+@@ -489,10 +515,12 @@ static int virtio_vdpa_probe(struct vdpa_device *vdpa)
+ 	return 0;
+ 
+ err:
+-	if (reg_dev)
++	if (reg_dev) {
+ 		put_device(&vd_dev->vdev.dev);
+-	else
++	} else {
++		cleanup_srcu_struct(&vd_dev->cb_srcu);
+ 		kfree(vd_dev);
++	}
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
