@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873925;
-	b=gr9xZrTPWXQar1LDKAtZ0OUdBEltZgt6X1/de0czLUEJ63EbVVBtJMPo5qMBXOK4NIDV
-	 ZZam2Xsf4UB3nl+KUomfJud8jZsd02jM70hGQXnWu6Zhq8E6SrzCwDiYoXb+H/Dswd/jz
-	 UWmw6eVhBPcH5qpIgNUttpHnq++azpfPdtMu4828jWML6y1iExKqWJdLZLaNP/Up7HTah
-	 mzG+AfednxD+Chpn2mKNde36lS2xBdmSE30xrZp88pIWpc9BZfnfORtqVAKYh6Cf+j7PV
-	 MkuVZRYXivTGNUssJct7IgpD54hbu4c0C9VYH316rbollA5bDP4p80Mjhc4V4LebddA==
+	t=1797873927;
+	b=dt/0+C5qw1nTkbAhCv9oU2uAvIaaAkQ7frhu+hXnPPyXq87huZKxcQpHHk1+VnWZ2lYm
+	 EenrvHoSQB8sCgxZbCZmWr2k9sBvUMujD9Iy/9PQLxOsHhwLLWrgM728Dgauom7L5EYdU
+	 QtdQpZ0E16pz5PJ/ay8L6l6IGHtlkx8LkFm6fEM9itEE3Du5dyggCHbtEO2HhUm2hvxNs
+	 BhotWv7WN1sqXBt54aNtAzPAPLJrFNsnrGnqsE+3h566MCT3gO3b01LtzHb/cAAph+9Gm
+	 XBaLPrQceiVqDXJOesxbM/abSDnEdD52/hpvZ+JLNo4xyi+dsfTfSVu/FBMPu1IAMsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ITYFIQf2mpUfkGpvvrYZquN46193A+VDC6rPDZ0gBOo=;
-	b=H9KF2AbN4iYH3pF4GhxXhnJbd7IyJy/d9NUlZlt2Q3Gj0Uggy2d4UH+5YFVnRmmswtxN
-	 4UohqmDfDoAz0gnDt/3QgLOJyGPWTzXESVt+DihW9g4vHbMdTOiFB2E1jZKXzuugg431g
-	 av+dU5su5TEhSGmexvfVuuoGPlwtMpN6HENeBG/Qj3VcoyPVLUcgi1PLXKHsOd8flhwgP
-	 HDu6Teg8zUO0mUYbW6QIMq3tNZtEfMcYGEjg2ANEWeFfRnVPD0p/fN+Km11f+h1Q0piIM
-	 hYQUL907RfwweP/RwI8Ls5AhogEn5DFDstS/y9alL3RhJ1dvJ203xHCIlawyjYaAF2Q==
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
+	b=GhKSXA54PmjolPqdnyqCaJhX7X8j5vmODpR89X6PiTqTBNOkVambh6eD/Orz4xhn6TvK
+	 j3+70NfIWxkTm19c3bkuAmR0S1dB7ZKV77F/2kbF1zeDHoYbS3yKZ/G0G23XuqSBv8HVo
+	 QX6f9ImX4OYqVvzYc5HJHsGUMPbQ+Ua7UqjexMCT5U2g+Erjm0ogybXlmI9FPtqa62tDW
+	 MplQQ6d+Wx2pxtXZDl0PkpJSJltmr24CxwFdZPZQO1cHAN1bMp5dfW0c7n6YAf6z7XGjK
+	 S7AZTcWnq/DaEXZv53FM1Zha7OIia7/NbfIiQejgEKgWBsh9KqUo0DsTAjS8fQHSA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOkGYHon;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE7260894DA;
-	Mon, 21 Dec 2026 17:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5810606AB00;
+	Mon, 21 Dec 2026 17:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOkGYHon
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 353371F000DB;
-	Mon, 21 Dec 2026 17:25:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aOFvUpyf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 592FC1F000DE;
+	Mon, 21 Dec 2026 17:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873925;
-	bh=ITYFIQf2mpUfkGpvvrYZquN46193A+VDC6rPDZ0gBOo=;
+	s=k20260515; t=1797873927;
+	bh=yzXRoW3hEZTZ2VFn5f5DxfWpP36ml4fW02y8wTTW0sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BOkGYHonMXEAJhVdO1gzuEw+P34VuqNdGGKc/ga2mmojASkPfT5RSFjFaNeUpFxnh
-	 xW1q76HGmzfNCkKTZj3UVgz2zz4pa9OJEFoXc+eSXgwJlxKdm3Al33kcRxxo0Q60J+
-	 4ucVQI9r/XLnoxILgTHG46C/zldOsPYwoj48vrcpuUlelWkRz+3xafO80DFaL7fehQ
-	 Tn4nzTThTiW7ZjCHFxXwXbkgFHpzmHVYG77LAUrcDKKf9UK32UynpaaTePK28FtWyu
-	 rAEfMCDZxtIt+czzoMo0YI9McYLk6s7sarmxpeF8BNZNLm7Re7dH75pKVtEpp7SByB
-	 ZMhIn/Xo5heCw==
+	b=aOFvUpyfuZdAV2Mi4d4DtYU9wtIppVlC51uXdIlJWN9HMkWC7ztTo7yrcli9qhzlo
+	 iupHaxj1VWV3ZIT411pn7oi+7xaDG8gVfuBp/urn4BiKT+TqAe4bpkbQtmpdvF6ekb
+	 IJwCuSD6Oi7ThnDYnMKFuFMViGqzZz9BXxpX3jkp81T4VLVRHl3A7Bu9MvgcZZs/i0
+	 tuB4dLffCJvSi/rj/H/aVfAdV9sQmlxaTfctGjWwFm+0rZgUp2P7gerfJoJ+ciOhV0
+	 lvBUvZNAkT2CB2JlH0JWbWJfgiSTNb0Y/tQACnQ4FNFOmrNE1m8WnWj9g8hPUom2wc
+	 Vc/LxTY/8K2AQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Naman Jain <namjain@linux.microsoft.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Wei Liu <wei.liu@kernel.org>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+	ming.lei@redhat.com,
+	corbet@lwn.net,
+	linux-block@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] x86/irq: Use irq_chip_retrigger_hierarchy() in fixup_irqs()
-Date: Mon, 21 Dec 2026 11:55:07 -0500
-Message-ID: <20261221171316.1184659-392-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ublk: refuse to go live after an io command was canceled
+Date: Mon, 21 Dec 2026 11:55:08 -0500
+Message-ID: <20261221171316.1184659-393-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,377 +73,424 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Naman Jain <namjain@linux.microsoft.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 56aae8f478107bf325bf31f3b71c65933de2c57a ]
+[ Upstream commit 7bf71ecab1c225d4f7d0717ec482638a03527be2 ]
 
-fixup_irqs() re-injects a pending interrupt on its new target CPU by
-looking at the outermost domain chip and invoking its irq_retrigger()
-callback directly. When the outermost chip does not implement
-irq_retrigger(), the pending interrupt is silently dropped, which can
-lead to lost interrupts on CPU hot-unplug.
+Since commit "ublk: keep a canceled FETCH round canceling until the
+server is gone", a device whose FETCH round saw a cancel keeps its
+queues canceling until the server goes away, but START_DEV and
+END_USER_RECOVERY still bring it up. Without UBLK_F_USER_RECOVERY, or
+with UBLK_F_USER_RECOVERY_FAIL_IO, every request of the new disk fails.
+With UBLK_F_USER_RECOVERY, requests are requeued and never kicked: after
+START_DEV the partition scan hangs under disk->open_mutex, and after
+END_USER_RECOVERY every read parks while the command returned 0. The
+server cannot fetch the canceled commands again, so the device can't
+serve I/O until it restarts anyway.
 
-Use irq_chip_retrigger_hierarchy() instead, which walks up the interrupt
-hierarchy until it finds a chip that implements irq_retrigger(). This
-fixes the issues for those chips which miss initializing irq_retrigger
-callback.
+Return -EBUSY from START_DEV and END_USER_RECOVERY while ub->canceling
+is set. In ublk_ctrl_start_dev() check it and publish ub->ub_disk in one
+cancel_mutex section, and have ublk_start_cancel() read the disk in its
+cancel_mutex section. Today ublk_start_cancel() samples the disk before
+taking the mutex, so a server dying during its own START_DEV can mark
+the queues without quiescing a disk START_DEV published in between, with
+its first I/O past the canceling check. Now either START_DEV sees the
+cancel, or the cancel sees the disk and quiesces it before marking. The
+END_USER_RECOVERY check is best effort: the disk exists there, and a
+cancel after it is the ordinary death of the new server, which
+ublk_start_cancel() handles by quiescing and marking.
 
-While at it, use a scoped guard for desc->lock. VECTOR_RETRIGGERED is
-now set only when the retrigger succeeds instead of unconditionally,
-which is harmless today since apic_retrigger_irq() always returns 1.
-
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
-Reviewed-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
-Signed-off-by: Wei Liu <wei.liu@kernel.org>
+Assisted-by: LLM
+Reviewed-by: Ming Lei <tom.leiming@gmail.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Link: https://patch.msgid.link/20261011063555.1142277-9-tom.leiming@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is 7.3.6-based. `fixup_irqs()` still drops a pending
-interrupt on CPU offline when the leaf irqchip has no `irq_retrigger()`
-callback, and this commit fixes that path.
+# Backport review: "ublk: refuse to go live after an io command was
+canceled" for v7.3.6
 
-## Phase 1: Commit message forensics
+**Recommendation: backport.** It is the missing patch from a series
+whose other driver fixes are already in this tree. The tree is v7.3.6
+(Makefile 7.3.6, HEAD `1a0388846138e`). The commit is upstream as
+`7bf71ecab1c22`, merged through `for-7.4/block-20261021`.
 
-**Record (1.1):** [x86/irq] [Use] `irq_chip_retrigger_hierarchy()` in
-`fixup_irqs()` instead of calling only the outermost chip's
-`irq_retrigger()`.
+## Phase 1: Commit message
 
-**Record (1.2):** No `Fixes:` tag. No `Reported-by:`. No `Tested-by:`.
-`Suggested-by: Thomas Gleixner <tglx@kernel.org>`. `Reviewed-by:`
-Shradha Gupta, Thomas Gleixner, Michael Kelley. `Signed-off-by:` Naman
-Jain, Wei Liu. No `Cc: stable`. Upstream commit is
-`56aae8f478107bf325bf31f3b71c65933de2c57a` (author 2026-09-23, committed
-by Wei Liu 2026-11-02).
+**1.1 Subject.**
+- Subsystem: `ublk:` (drivers/block/ublk_drv.c and
+  Documentation/block/ublk.rst).
+- Verb: "refuse".
+- Claimed intent: don't let START_DEV or END_USER_RECOVERY bring a
+  device up after one of its io commands was canceled.
 
-**Record (1.3):** On CPU hot-unplug, `fixup_irqs()` re-injects an
-interrupt still pending in the outgoing CPU's IRR by calling the
-outermost chip's `irq_retrigger()`. If that callback is missing, the
-interrupt is dropped. The series cover letter (v6) names the user-
-visible result for the Hyper-V root-partition PCI/MSI chip: lost
-interrupts, stalls, and "No irq handler for vector". Root cause: the
-leaf chip never implements retrigger; the x86 vector domain does, via
-`apic_retrigger_irq()`.
+**1.2 Tags.**
+- `Assisted-by: LLM`
+- `Reviewed-by: Ming Lei` (the ublk maintainer, per MAINTAINERS)
+- `Signed-off-by`: Josef Bacik, Ming Lei, Jens Axboe
+- `Link:` msgid `...-9-tom.leiming@gmail.com`
+- No Fixes:, Cc: stable, Reported-by or Tested-by on this commit. The
+  series cover letter records Josef's Tested-by in v2.
 
-**Record (1.4):** Not a hidden bugfix. The subject and body describe a
-lost-interrupt fix. It is patch 2/4 of "x86/irq: Fix lost interrupts on
-CPU hot-unplug". The cover letter says patch 1 is the minimal stable fix
-and that patches 2–4 "do not need to be backported." That is a scoping
-note, not a claim that this change is incorrect.
+**1.3 Body.**
+- Since "keep a canceled FETCH round canceling until the server is
+  gone", a device whose FETCH round saw a cancel keeps its queues
+  canceling. START_DEV and END_USER_RECOVERY still bring it up anyway.
+- Without USER_RECOVERY, or with RECOVERY_FAIL_IO, every request fails.
+- With USER_RECOVERY, requests are requeued and never kicked:
+  - after START_DEV, the partition scan hangs under `disk->open_mutex`;
+  - after END_USER_RECOVERY, every read parks while the command returned
+    0.
+- It also fixes a race: `ublk_start_cancel()` samples the disk before
+  taking `cancel_mutex`. A server dying during START_DEV can then mark
+  the queues without quiescing, and the first I/O slips past the
+  canceling check.
 
-## Phase 2: Diff analysis
+**1.4 Hidden fix?** No, it is an explicit fix. It finishes the job of
+the earlier series patch, which on its own turned an oops into a hang or
+a dead device.
 
-**Record (2.1):** One file, `arch/x86/kernel/irq.c`, about +8/−10 in
-`fixup_irqs()` only. Single-function change under `CONFIG_HOTPLUG_CPU`.
+## Phase 2: Diff
 
-**Record (2.2):**
-- Before: if the vector is pending, take `desc->lock`, and if the leaf
-  chip has `irq_retrigger`, call it and always mark the vector
-  `VECTOR_RETRIGGERED`.
-- After: call `irq_chip_retrigger_hierarchy()` on the leaf `irq_data`
-  and set `VECTOR_RETRIGGERED` only when that call returns non-zero. The
-  lock is the same `raw_spinlock`, held with `guard()` for the same
-  block. Vectors that were not retriggered are still marked
-  `VECTOR_UNUSED`.
+**2.1 Scope.** In ublk_drv.c, about 34 lines added and 2 removed. The
+rest is 8 lines of documentation. Three functions change:
+`ublk_start_cancel()`, `ublk_ctrl_start_dev()` and
+`ublk_ctrl_end_recovery()`. It is a single-driver, surgical change.
 
-**Record (2.3):** Logic / lost-interrupt fix.
-`irq_chip_retrigger_hierarchy()` starts at `parent_data` and walks to
-the first chip that implements `irq_retrigger()`. On x86 that is
-`lapic_controller.irq_retrigger` = `apic_retrigger_irq()`, which IPIs
-the new target CPU and returns 1. Chips whose leaf callback is already
-`irq_chip_retrigger_hierarchy` take the same path as before. Chips with
-a NULL callback, which previously dropped the interrupt, now reach the
-vector domain.
+**2.2 Hunk by hunk.**
+- **`ublk_start_cancel()`:** `ublk_get_disk()` moves inside
+  `cancel_mutex`.
+- **`ublk_ctrl_start_dev()`:** under `cancel_mutex` it reads
+  `ub->canceling`.
+  - If it is set: `put_disk()` and return -EBUSY.
+  - If not: publish `ub->ub_disk` atomically with that check.
+- **`ublk_ctrl_end_recovery()`:** returns -EBUSY if `ub->canceling` is
+  set.
 
-**Record (2.4):** The change matches the existing MSI migration path in
-`msi_set_affinity()`, which already calls
-`irq_chip_retrigger_hierarchy()` on the leaf. Lock order stays
-`desc->lock` then `vector_lock` inside `apic_retrigger_irq()`, which is
-the order already used when the leaf callback is the hierarchy helper.
-No new API. Regression risk is limited to an outermost chip with a
-custom `irq_retrigger` that is not the hierarchy helper and whose
-descriptor sits in `vector_irq[]`. In this tree the x86 leaf callbacks
-that exist are the helper itself (IO-APIC, PCI MSI, DMAR, HPET, AMD
-IOMMU, guest `pci-hyperv`). Xen's `retrigger_dynirq()` is event-channel
-based and is not installed through `arch/x86/xen` into `vector_irq`.
+**2.3 Bug mechanism.**
+- Primary: a logic/state error that produces a hang (requeue forever,
+  partition scan stuck under `open_mutex`) or a dead device.
+- Secondary: a race where `ublk_queue_rq` passes the canceling check
+  (`ublk_prep_req`) while `ublk_cancel_cmd` sees the request not yet
+  started and takes `io->cmd`.
+  - `ublk_queue_cmd()` (local line 2096) then calls
+    `ublk_get_uring_cmd_pdu(NULL)` and writes `pdu->req`, which is a
+    NULL-based oops.
+
+**2.4 Quality.**
+- The lock order `ub->mutex` → `cancel_mutex` already exists in this
+  tree:
+  - `ublk_ctrl_quiesce_dev()` (local ~5389/5403);
+  - `ublk_queue_reset_io_flags()` under `__must_hold(ub->mutex)`.
+- `ublk_get_disk()` only takes the `ub->lock` spinlock, so calling it
+  under `cancel_mutex` is safe.
+- The error path frees the not-yet-published disk correctly: no
+  `get_device`, state not LIVE.
+- False -EBUSY is not possible: `ub->canceling` is cleared only in
+  `ublk_reset_ch_dev()`, when the server releases. The flag can only be
+  set by the current server's own cancel. QUIESCE_DEV is not a concern,
+  because it requires the LIVE state.
+- Regression risk is low.
 
 ## Phase 3: Git history
 
-**Record (3.1):** `fixup_irqs()` has existed since the CPU-hotplug
-vector migration code (Suresh Siddha, 2009). The direct
-`chip->irq_retrigger` call is the long-standing form.
-`irq_chip_retrigger_hierarchy()` was added in 2014 (`85f08c17de26f`) and
-still starts at `parent_data`.
+**3.1 Blame.**
+- The disk sampled before the mutex comes from `82a8a30c581bb` (v6.15)
+  and `2fa9c93035e17` (v6.17, cancel_mutex).
+- The END_USER_RECOVERY path dates from 2022.
 
-**Record (3.2):** No `Fixes:` tag on this commit. The series' patch 1
-names `4691db0704ac` ("x86/hyperv: Switch to
-msi_create_parent_irq_domain()", v6.17-rc1). That commit is an ancestor
-of this tree. It dropped `irq_retrigger` from the Hyper-V root PCI/MSI
-chip. v7.3.6's `hv_pci_msi_controller` / `hv_init_dev_msi_info()` still
-do not set it. Patch 1 (`a2288c27550f4`) is not an ancestor of HEAD.
+**3.2 Fixes:** not present. The logical predecessor is upstream
+`4c454b5b2634d`, which is in this tree as `1f866a06b65ec`. It shipped in
+7.3.4 (and 6.18.64).
 
-**Record (3.3):** On the upstream side this is patch 2 of 4. It does not
-depend on patch 1: it no longer needs the leaf callback. Patch 4
-(dropping the now-redundant `irq_retrigger` initializers) depends on
-this change, not the other way around. Between this commit and `v7.4`,
-the only later touch of these files is that cleanup. `v7.4` still
-contains this `fixup_irqs()` logic. No revert.
+**3.3 Series state in this tree.** Every other driver patch of the
+series is already in 7.3.6:
 
-**Record (3.4):** Author is Naman Jain (Microsoft). Suggested and
-reviewed by Thomas Gleixner, the x86 IRQ maintainer. Also reviewed by
-Michael Kelley and Shradha Gupta. Merged by Wei Liu.
+| Series patch | Local commit |
+|---|---|
+| 01/12 | `1f866a06b65ec` |
+| 02/12 | `9a735ee97f7f3` |
+| 03/12 | `de0967c9aa6bb` |
+| 04/12 | `30638a05c1639` |
+| 05/12 | `f6dca20655bf1` |
+| 06/12 | `dc13a3396e505` |
+| 07/12 | `301e34ccf9a63` |
+| 12/12 | `829563900c2f7` |
 
-**Record (3.5):** Standalone. `irq_chip_retrigger_hierarchy()`,
-`guard(raw_spinlock)`, `is_vector_pending()`, and `VECTOR_RETRIGGERED`
-are all present in v7.3.6. The pre-change `fixup_irqs()` in v7.3.6
-matches the diff's old side.
+Only 08/12 (this patch) and the selftests (09–11) are missing.
+
+**3.4 Authors.** Josef Bacik is an established block/btrfs developer and
+reported the original bugs. Ming Lei is the ublk maintainer; he reviewed
+this patch and carried it in his series.
+
+**3.5 Dependencies.** All of them are present. `git apply --check`
+succeeds on 7.3.6, with line offsets of +3 and -2 only. The
+documentation hunk's STOP_DEV context from patch 07 is already in the
+tree.
 
 ## Phase 4: Mailing list
 
-**Record (4.1):** `b4 dig` matched [PATCH v6 2/4] at https://lore.kernel
-.org/all/20260923043023.3150498-3-namjain@linux.microsoft.com/ and the
-cover letter https://lore.kernel.org/all/20260923043023.3150498-1-
-namjain@linux.microsoft.com/. Series went v2 through v6. v6 is what was
-committed. v4→v5 discussion (Thomas Gleixner and Michael Kelley) dropped
-the `if (chip->irq_retrigger)` fallback and replaced the call with
-`irq_chip_retrigger_hierarchy()` outright. No NAK on the committed
-version.
+**4.1 Thread.** b4 dig finds "[PATCH v3 00/12] ublk: don't dispatch to
+canceled io commands". Revisions: Josef's standalone v1 and v2 on
+2026-10-05, then Ming's series v2 and v3. The applied version is the
+latest.
 
-**Record (4.2):** `b4 dig -w` shows To/Cc including Thomas Gleixner, the
-x86 maintainers, Wei Liu, Michael Kelley, and linux-hyperv / linux-
-kernel. Gleixner reviewed the patch.
+The cover letter says:
+- Josef reported three paths that oops on NULL `io->cmd` in
+  `ublk_queue_cmd()`.
+- Patch 8 makes routes 2 (partial FETCH) and 3 (user recovery) return
+  -EBUSY "instead of a live device failing every request".
+- Patch 8 is also why Josef's "point 4" (release work deciding "no disk"
+  before `ub->mutex`) gets no separate fix. The series relies on this
+  patch to close that hole.
+- The series was tested with all ublk selftests under lockdep; v1 was
+  also tested under KASAN.
 
-**Record (4.3):** No separate bugzilla or syzbot report. The failure
-mode is in the v6 cover letter: Hyper-V root-partition CPU hot-unplug
-drops a pending MSI, causing stalls and "No irq handler for vector". The
-code path matches that description.
+**4.2 Review.** Recipients were linux-block, Jens, Caleb Sander Mateos,
+Josef and Li RongQing. Jens replied "Applied, thanks!" to all 12. There
+were no NAKs or objections.
 
-**Record (4.4):** Series context:
-- Patch 1 restores `chip->irq_retrigger = irq_chip_retrigger_hierarchy`
-  on the Hyper-V root chip (`Fixes:`, `Cc: stable`). Not in this tree.
-- Patch 2 is this commit.
-- Patch 3 does the same in `msi_set_affinity()`.
-- Patch 4 deletes the redundant initializers.
+**4.3 Bug report.** Josef's report is referenced in the cover letter
+(oopses). I did not fetch it separately.
 
-The cover letter says patches 2–4 do not need to be backported once
-patch 1 is. Patch 2 still fixes the same bug on its own, and also covers
-any other leaf chip that never grew the callback.
+**4.4 Siblings.** Patches 01–07 carry Fixes: tags and most carry Cc:
+stable. 06/12 has a Fixes: tag but no Cc: stable. This patch has
+neither.
 
-**Record (4.5):** The only stable discussion in the thread is that
-split: patch 1 was added, at Wei Liu's request, as the one-line
-backport, and this commit was left without `Cc: stable`. No later
-objection or revert shows up before `v7.4`.
+**4.5 Stable list.** `~/stable-queue` has only patch 01 in
+releases/7.3.4 and 6.18.64. lore.kernel.org returned 403 and `lei` timed
+out, so I could not check the stable list itself.
 
-## Phase 5: Code semantics
+## Phase 5: Semantics
 
-**Record (5.1):** Modified function: `fixup_irqs()`. Callee that
-matters: `irq_chip_retrigger_hierarchy()`.
+- **Changed functions:** `ublk_start_cancel()` is reached from
+  `ublk_uring_cmd_cancel_fn()` and `ublk_batch_cancel_fn()`, which are
+  io_uring cancel callbacks on server ring teardown or exit. The other
+  two functions are control commands issued via `/dev/ublk-control`.
+- **Reachability:** userspace can trigger this with a ublk server whose
+  task exits partway through a FETCH round, or a recovery where one
+  queue's task dies before all queues are ready. With
+  `UBLK_F_UNPRIVILEGED_DEV`, an unprivileged server can do it.
+- **Related pattern:** the same check-and-mark-under-`cancel_mutex`
+  pattern already exists in `ublk_queue_reset_io_flags()` (from series
+  patch 01).
 
-**Record (5.2):** `fixup_irqs()` is called from `cpu_disable_common()`
-in `arch/x86/kernel/smpboot.c`, after the CPU is marked offline.
-`native_cpu_disable()` and `xen_pv_cpu_disable()` both reach that. This
-is the CPU-offline path, not a syscall hot path.
+## Phase 6: Local tree
 
-**Record (5.3):** The helper walks `parent_data` and calls the first
-`irq_retrigger`. On x86 that is `apic_retrigger_irq()`, which takes
-`vector_lock` and sends an IPI to `apicd->cpu` / `apicd->vector` (the
-target already updated by `irq_migrate_all_off_this_cpu()`).
-`is_vector_pending()` is LAPIC IRR or a posted-interrupt bit.
-
-**Record (5.4):** Reachable whenever a CPU is offlined with a device
-interrupt still pending in IRR. MSI and similar edge interrupts do not
-reassert on their own, so dropping them loses the event. Unprivileged
-users cannot call this directly; the trigger is CPU hot-unplug (admin,
-VM orchestration, or suspend offline).
-
-**Record (5.5):** In v7.3.6 these leaf chips already set `.irq_retrigger
-= irq_chip_retrigger_hierarchy`: IO-APIC, IR-IO-APIC, PCI MSI
-(`x86_init_dev_msi_info`), DMAR MSI, HPET MSI, AMD IOMMU, and guest
-`pci-hyperv`. For those, old and new `fixup_irqs()` call the same
-function. They do not: Hyper-V root `hv_pci_msi_controller` (parent is
-`x86_vector_domain`) and `uv_irq_chip` (also parented on the vector
-domain). Those are the cases this commit newly fixes in this tree.
-
-## Phase 6: This tree
-
-**Record (6.1):** `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-Makefile is 7.3.6. v7.3.6's `fixup_irqs()` is the old leaf-only call.
-The Hyper-V root chip in v7.3.6 has no `irq_retrigger`. The bug-
-introducing Hyper-V conversion (`4691db0704ac`, v6.17-rc1) is an
-ancestor. Upstream `56aae8f47810` is `v7.4-rc1-3` and is not an ancestor
-of this branch.
-
-**Record (6.2):** Clean apply. The v7.3.6 function matches the diff
-context. `guard(raw_spinlock)` and `irq_chip_retrigger_hierarchy()` are
-already in v7.3.6. x86 selects `IRQ_DOMAIN_HIERARCHY`.
-
-**Record (6.3):** No other fix for this `fixup_irqs()` path is in the
-7.3.6 baseline. Patch 1, the one-line Hyper-V callback restore, is not
-in this tree.
+- **6.1** All the affected code is present. The local
+  `ublk_start_cancel()` still samples the disk outside the mutex (local
+  line 2765). START_DEV publishes `ub_disk` without any canceling check
+  (local 4671–4672). END_USER_RECOVERY kicks the requeue list
+  unconditionally.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this problem is in the tree.
 
 ## Phase 7: Subsystem
 
-**Record (7.1):** x86 interrupt core, CPU hotplug. Criticality:
-IMPORTANT. It affects every x86 CPU offline, but the behavior change is
-only for chips that do not already retrigger through the hierarchy
-helper.
+- ublk is block-driver infrastructure used by userspace block servers.
+  It is under active development.
+- Importance: IMPORTANT, a commonly deployed driver rather than core.
 
-**Record (7.2):** `arch/x86/kernel/irq.c` is actively maintained
-(posted-MSI and vector work are in this tree). The buggy Hyper-V shape
-has been present since v6.17.
+## Phase 8: Impact
 
-## Phase 8: Impact and risk
-
-**Record (8.1):** Platform-specific. All x86 CPU offlines run this
-function. User-visible change is for interrupts whose leaf chip has no
-`irq_retrigger`, notably Hyper-V root-partition PCI/MSI, plus UV.
-Ordinary IO-APIC and PCI MSI in this tree already retrigger correctly.
-
-**Record (8.2):** Trigger is CPU offline with the interrupt pending in
-the local APIC IRR (or posted-interrupt bitmap). Common for MSI during
-vCPU hot-unplug and CPU hotplug on a Hyper-V root partition. Not an
-unprivileged syscall.
-
-**Record (8.3):** Failure mode is a dropped edge interrupt: device stall
-and "No irq handler for vector", not a guaranteed oops. Severity HIGH
-for the affected platforms.
-
-**Record (8.4):** Benefit is high for Hyper-V root (and any other chip
-missing the callback): pending interrupts are re-injected instead of
-dropped. Risk is low: one function, equivalent to the existing helper
-for every chip that already uses it, reviewed by the IRQ maintainer, and
-present unchanged in v7.4.
+- **Who:** ublk users, especially those with USER_RECOVERY enabled.
+- **Trigger:** a server task exits during a FETCH round or before all
+  queues are ready. That is a crash or restart scenario, exactly what
+  recovery mode exists for.
+- **Severity:**
+  - On 7.3.6 without this patch: a hung partition scan holding
+    `disk->open_mutex`, reads parked forever after a "successful"
+    END_USER_RECOVERY, or a disk that fails every I/O. That is HIGH.
+  - The narrow START_DEV/death race can oops on NULL `io->cmd`. That is
+    CRITICAL but rare.
+- **Benefit:** high, because it completes a fix series that is already
+  partly in the tree.
+- **Risk:** low. The change is small, uses an existing lock order, and
+  returns -EBUSY only in states that are already broken.
 
 ## Phase 9: Synthesis
 
-**For:** Real lost-interrupt bug on CPU offline; the broken Hyper-V root
-chip is in this tree and patch 1 is not; the fix is the same helper MSI
-affinity migration already uses; small; no new API; prerequisites are in
-v7.3.6; maintainer-reviewed; shipped in v7.4 with no follow-up fix to
-this function.
+**For:**
+- It completes the in-tree series. Patch 01, shipped in 7.3.4, is what
+  causes the hang described here.
+- It closes a NULL-deref race.
+- The upstream series' design relies on it (Josef's point 4).
+- Reviewed by the maintainer, tested with selftests under lockdep,
+  applies cleanly, small.
 
-**Against:** The author explicitly preferred the one-line Hyper-V
-callback (patch 1) for stable and said this commit did not need to be
-backported. Most x86 chips in v7.3.6 are already correct, so this is
-broader than the one reported regression. A custom leaf `irq_retrigger`
-stored in `vector_irq[]` would be skipped; no such x86 chip showed up in
-v7.3.6.
+**Against:**
+- It adds an -EBUSY return from two control commands, which is a
+  userspace-visible change. Those states never produced a working device
+  anyway, so this is a corrected error, not a new API.
 
-**Unresolved:** No separate user count beyond the cover letter's
-description of Hyper-V root stalls. No evidence that UV CPU offline has
-been reported.
+**Stable rules:**
 
-Stable checklist:
-1. Obviously correct and tested? **PASS** — reviewed by Gleixner, same
-   helper as `msi_set_affinity()`, in v7.4.
-2. Fixes a real bug that affects users? **PASS** — pending IRQ dropped
-   on CPU offline when the leaf chip has no callback; that chip is in
-   this tree.
-3. Important? **PASS** — lost interrupts and stalls on CPU hot-unplug,
-   not a cosmetic change.
-4. Small and contained? **PASS** — one function, ~18 lines.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS** — v7.3.6 context matches; helper and
-   `guard()` already exist.
+| Rule | Result |
+|---|---|
+| 1. Obviously correct and tested | PASS (maintainer review, selftests,
+lockdep) |
+| 2. Fixes a real bug | PASS |
+| 3. Important issue | PASS (hang or dead device, plus a NULL-deref
+race) |
+| 4. Small and contained | PASS (~34 code lines) |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
 
-Exception category: none. This is a bugfix, not a device-id, quirk, DT,
-or build fix.
+No exception category applies.
 
-The cover letter's "do not backport" note assumes patch 1 is the stable
-vehicle. Patch 1 is not in this tree. This commit fixes the same bug
-without it, does not change chips that already call the hierarchy
-helper, and is the change that actually belongs in `fixup_irqs()`.
+## Verification
 
-Verification:
-- [Phase 1] Parsed the commit body and tags from `git show
-  56aae8f478107bf325bf31f3b71c65933de2c57a` (Reviewed-by
-  Gleixner/Kelley/Gupta, Suggested-by Gleixner; no Fixes, no Cc:
-  stable).
-- [Phase 2] Compared the diff with `fixup_irqs()` and with
-  `irq_chip_retrigger_hierarchy()` in `kernel/irq/chip.c` (walk starts
-  at `parent_data`, returns 0 if none).
-- [Phase 2] `apic_retrigger_irq()` in `arch/x86/kernel/apic/vector.c`
-  sends an IPI and returns 1. Only x86 `.irq_retrigger` assignment in
-  the current tree is `lapic_controller`.
-- [Phase 3] `git merge-base --is-ancestor 4691db0704ac HEAD` succeeded;
-  `git describe` of that commit is `v6.17-rc1-11-g4691db0704ac1`.
-  `a2288c27550f4` (patch 1) is not an ancestor.
-- [Phase 3] `git log 56aae8f47810..v7.4 -- arch/x86/kernel/irq.c` shows
-  only the later "drop redundant irq_retrigger inits" commit. v7.4's
-  `fixup_irqs()` still uses `irq_chip_retrigger_hierarchy()`.
-- [Phase 4] `b4 dig -c 56aae8f47810` found v6 2/4; `b4 dig -a` listed
-  v2–v5; `b4 dig -w` listed Gleixner and the x86/hyperv lists. Cover
-  letter fetched from lore: patch 1 is the Cc: stable fix; patches 2–4
-  "do not need to be backported."
-- [Phase 5] Callers: `cpu_disable_common()` → `fixup_irqs()` in
-  `arch/x86/kernel/smpboot.c`. `is_vector_pending()` is in
-  `arch/x86/include/asm/apic.h`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. v7.3.6 `fixup_irqs()` is the pre-
-  patch code. `irq_chip_retrigger_hierarchy` and
-  `DEFINE_LOCK_GUARD_1(raw_spinlock` exist in v7.3.6.
-- [Phase 6] v7.3.6 `git grep irq_retrigger` shows the helper already
-  installed on IO-APIC, PCI MSI, DMAR, HPET, AMD IOMMU, and guest pci-
-  hyperv. v7.3.6 Hyper-V root chip and `uv_irq_chip` do not set it.
-- [Phase 8] Failure mode taken from the v6 cover letter and matched to
-  the code: NULL leaf callback skips retrigger, vector becomes
-  `VECTOR_UNUSED`, edge interrupt is not re-injected.
-- UNVERIFIED: No bugzilla count of affected machines. Did not prove Xen
-  PV `vector_irq[]` entries never use `retrigger_dynirq` during
-  `fixup_irqs()`; no `vector_irq` references under `arch/x86/xen`, and
-  v7.4 shipped this change without a Xen follow-up.
+- [Phase 1] Read the commit message of `7bf71ecab1c22` in linux-
+  next/master. It has no Fixes:, Cc: stable or Reported-by tags.
+- [Phase 2] Read the local `ublk_start_cancel` (2763),
+  `ublk_ctrl_start_dev` (4583–4723) and `ublk_ctrl_end_recovery`
+  (~5243–5276) to confirm the pre-patch behavior.
+- [Phase 2] Read `__ublk_abort_rq` (1661): it requeues with RECOVERY and
+  no FAIL_IO, otherwise it fails the request.
+- [Phase 2] Read `ublk_queue_cmd` (2096): it dereferences `io->cmd`
+  without a NULL check.
+- [Phase 2] Read `ublk_cancel_cmd` (2792): it skips tags whose requests
+  are started, otherwise it takes `io->cmd`.
+- [Phase 2] Lock order `ub->mutex` → `cancel_mutex` confirmed in
+  `ublk_ctrl_quiesce_dev` and `ublk_queue_reset_io_flags`.
+- [Phase 3] Series patches 01–07 and 12 are present in 7.3.6, confirmed
+  by searching for their subjects.
+- [Phase 3] `~/stable-queue/releases/7.3.4/` contains patch 01.
+- [Phase 3] Blame: `82a8a30c581bb` (block-6.15) and `2fa9c93035e17`
+  (for-6.17).
+- [Phase 3] `git apply --check` on 7.3.6 succeeds with offsets only.
+- [Phase 4] `b4 dig -a` and `-m`: v3 00/12 thread, cover-letter
+  rationale, Jens applied all 12, no objections in the thread.
+- [Phase 5] Callers of `ublk_start_cancel`: `ublk_uring_cmd_cancel_fn`
+  and `ublk_batch_cancel_fn`.
+- [Phase 6] `ublk_reset_ch_dev` clears `ub->canceling`; QUIESCE_DEV
+  requires LIVE.
+- **UNVERIFIED:** stable-list discussion (lore returned 403, lei timed
+  out).
+- **UNVERIFIED:** I did not compile the patched tree. Every symbol it
+  uses was confirmed to exist locally.
+- **UNVERIFIED:** I did not reproduce the hang or the race. The NULL-
+  deref claim comes from reading the code plus the cover letter's
+  report.
 
 **YES**
 
- arch/x86/kernel/irq.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ Documentation/block/ublk.rst | 10 ++++++++--
+ drivers/block/ublk_drv.c     | 38 ++++++++++++++++++++++++++++++++++--
+ 2 files changed, 44 insertions(+), 4 deletions(-)
 
-diff --git a/arch/x86/kernel/irq.c b/arch/x86/kernel/irq.c
-index 30122f0b3af96..acdc1145cce6d 100644
---- a/arch/x86/kernel/irq.c
-+++ b/arch/x86/kernel/irq.c
-@@ -469,7 +469,7 @@ void fixup_irqs(void)
- 	unsigned int vector;
- 	struct irq_desc *desc;
- 	struct irq_data *data;
--	struct irq_chip *chip;
-+	int ret;
+diff --git a/Documentation/block/ublk.rst b/Documentation/block/ublk.rst
+index ed3285e361ad5..f07611b0d4895 100644
+--- a/Documentation/block/ublk.rst
++++ b/Documentation/block/ublk.rst
+@@ -118,7 +118,11 @@ managing and controlling ublk devices with help of several control commands:
+   After the server prepares userspace resources (such as creating I/O handler
+   threads & io_uring for handling ublk IO), this command is sent to the
+   driver for allocating & exposing ``/dev/ublkb*``. Parameters set via
+-  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device.
++  ``UBLK_CMD_SET_PARAMS`` are applied for creating the device. The command
++  fails with ``-EBUSY`` if an I/O command fetched by the current server
++  was canceled, because its io_uring is gone. The server can't fetch it
++  again, and the device can be started again once the server has closed
++  ``/dev/ublkc*``.
  
- 	irq_migrate_all_off_this_cpu();
+ - ``UBLK_CMD_STOP_DEV``
  
-@@ -490,21 +490,19 @@ void fixup_irqs(void)
- 	 * nothing else will touch it.
- 	 */
- 	for (vector = FIRST_EXTERNAL_VECTOR; vector < NR_VECTORS; vector++) {
--		if (IS_ERR_OR_NULL(__this_cpu_read(vector_irq[vector])))
-+		desc = __this_cpu_read(vector_irq[vector]);
-+
-+		if (IS_ERR_OR_NULL(desc))
- 			continue;
+@@ -202,7 +206,9 @@ managing and controlling ublk devices with help of several control commands:
+   command is accepted after ublk device is quiesced and a new process has
+   opened ``/dev/ublkc*`` and get all ublk queues be ready. When this command
+   returns, ublk device is unquiesced and new I/O requests are passed to the
+-  new process.
++  new process. It fails with ``-EBUSY`` if an I/O command of the new
++  process was canceled already. The recovery can be started over once the
++  new process has closed ``/dev/ublkc*``.
  
- 		if (is_vector_pending(vector)) {
--			desc = __this_cpu_read(vector_irq[vector]);
--
--			raw_spin_lock(&desc->lock);
-+			guard(raw_spinlock)(&desc->lock);
- 			data = irq_desc_get_irq_data(desc);
--			chip = irq_data_get_irq_chip(data);
--			if (chip->irq_retrigger) {
--				chip->irq_retrigger(data);
-+			ret = irq_chip_retrigger_hierarchy(data);
-+			if (ret)
- 				__this_cpu_write(vector_irq[vector], VECTOR_RETRIGGERED);
--			}
--			raw_spin_unlock(&desc->lock);
- 		}
-+
- 		if (__this_cpu_read(vector_irq[vector]) != VECTOR_RETRIGGERED)
- 			__this_cpu_write(vector_irq[vector], VECTOR_UNUSED);
+ - user recovery feature description
+ 
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 9a9b701e32ccb..b2a79735bd310 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -2773,9 +2773,11 @@ static void ublk_abort_queue(struct ublk_device *ub, struct ublk_queue *ubq)
+ 
+ static void ublk_start_cancel(struct ublk_device *ub)
+ {
+-	struct gendisk *disk = ublk_get_disk(ub);
++	struct gendisk *disk;
+ 
++	/* sync with ublk_ctrl_start_dev() publishing the disk */
+ 	mutex_lock(&ub->cancel_mutex);
++	disk = ublk_get_disk(ub);
+ 	if (ub->canceling)
+ 		goto out;
+ 
+@@ -4606,6 +4608,7 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 		.dma_alignment		= 3,
+ 	};
+ 	struct gendisk *disk;
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	if (ublksrv_pid <= 0)
+@@ -4696,8 +4699,24 @@ static int ublk_ctrl_start_dev(struct ublk_device *ub,
+ 	disk->fops = &ub_fops;
+ 	disk->private_data = ub;
+ 
++	/*
++	 * A command of this FETCH round was canceled and can't be fetched
++	 * again, don't bring up a disk over it.  Check and publish the disk
++	 * in one cancel_mutex section: either this sees ub->canceling, or
++	 * ublk_start_cancel() sees the disk and quiesces it before marking
++	 * the queues.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	if (!canceled)
++		ub->ub_disk = disk;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		put_disk(disk);
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+-	ub->ub_disk = disk;
+ 
+ 	ublk_apply_params(ub);
+ 
+@@ -5271,6 +5290,7 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		const struct ublksrv_ctrl_cmd *header)
+ {
+ 	int ublksrv_pid = (int)header->data[0];
++	bool canceled;
+ 	int ret = -EINVAL;
+ 
+ 	pr_devel("%s: Waiting for all FETCH_REQs, dev id %d...\n", __func__,
+@@ -5294,6 +5314,20 @@ static int ublk_ctrl_end_recovery(struct ublk_device *ub,
+ 		ret = -EBUSY;
+ 		goto out_unlock;
  	}
++
++	/*
++	 * As in ublk_ctrl_start_dev(), a canceled command can't be fetched
++	 * again.  Best effort: the disk exists here, and a cancel after this
++	 * check is the ordinary death of the new server, which
++	 * ublk_start_cancel() handles by quiescing and marking.
++	 */
++	mutex_lock(&ub->cancel_mutex);
++	canceled = ub->canceling;
++	mutex_unlock(&ub->cancel_mutex);
++	if (canceled) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
+ 	ub->dev_info.ublksrv_pid = ub->ublksrv_tgid;
+ 	ub->dev_info.state = UBLK_S_DEV_LIVE;
+ 	pr_devel("%s: new ublksrv_pid %d, dev id %d\n",
 -- 
 2.53.0
 
