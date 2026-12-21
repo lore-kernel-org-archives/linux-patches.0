@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870135;
-	b=fzvzhS1csUbxWVpOT33BtS9uOciuoXxTYhjtBWC1fTzEco2VMCoGTJW1/zDHkfQXU/Cm
-	 Y1kZLNIbOuyCuq0ii7P1nlmBOWrdT5b+8b27Ym+R7VlKDCJDtJiZe0WJ/JpRZyzpfjf5b
-	 Bk4qysSY0prt8Am8mjLxiaiihBpSJS3TcM35/PnVgfLr1QxSAacQfYbkLasS/xRwgvcNy
-	 LlbqhJCc+XbQoGxZZjxfY7gMuU0pNebN8lrGp/4lGfB34xajiwpKsItYgNqEhGqLZykZC
-	 LtQ6fUtUgKZ6MNmMN/cNNCyvVmssH0f00mntHkSnkz96wjyvI8Hog/uC2uoGTeak1hw==
+	t=1797870138;
+	b=Ltu8hR6aOQKavE0pL6V/A2EMCB0PEv4KHqkXYDxPEZA0urAgSxG/K1Gg9WtL3n6JZu0b
+	 nnUWo0BytCfSQ2teDsBLVrI8fAQM34obgpl2C5ExT8YnnfNQ6+JB4FX65SEZmeypgnUUM
+	 gipp2DmDSjFXAbtpc4GRDP8WwvobUuvn87di6BsVU5AWEUl6tDoDbfzmtuewAD2/XqvlH
+	 U+bblls/5OiZsGYL5dYfbpEmx8NM1u4Nudt0e/XiD97gDm3Eg65Q8ArTDGb2exnYyzTp4
+	 vBWPsMXZkceDX4ejkJxWQ+qAJYoJoTRe5MiXRyOmK6VS1RAE1HYXgwf9APHc2SIeR0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870138;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BKmGAJxgC/2fOjFBkjcHd87NvM3HMtbi6/INEUjAEcE=;
-	b=qf+4LHC1PkBN4X+8s2XIZ7n+d2zeYKHGVzgxHzpi02tUTCeTBxyLIbC0bKW6ecyw2Y52
-	 43ssGL74FkY/Odj0bkypxbfY/uuwFbUnLcE01vpB9cC9W5hfUII9Jvjko7iemf0eBg2/Z
-	 mAE9z55Kd1a5nEtPl8fCEkzCMlybvOik0X8otuGSV0ZqySX4nqnFxIWwU7J2Ea8HIr1tn
-	 4VXmMfSZmlq8YClLkKjd3KbyKkqaffF9VV746AlkxE5wJncB5/XNKbwJdq7MeymcMgB1u
-	 qwCrtvF/zPLAvd0MQzhvDukRG+Tn2N3GcQtBBCPZ17ZQwT908VMV44FKj7BZ4dvdbAQ==
+	bh=7FMvuD79eRUwRMCl9MsLiUlWYmHR7t+DrNv+STdNFQU=;
+	b=Vy9lxdn9tci3X+JMDJNmgUnfKygp00RITUEz2TEUDgSQaCZi3DK6UyLBQJDPwK4DMIS7
+	 mZjyJzQI5glRJsev+lvSwXms3dIeuWfNhXnHuKEF3JisoVdc7JvCUAW8escd1mjuPiY0v
+	 07m92lCkQMNi0yh9V4s57ox+7Ic7jHzq/bAjSJUlyTlamQGhv94tkkXM+Opd32UVvqmvk
+	 KEnAA3m3fj+61vhIgb39XIMCDj04bQDo0BrVxSfDZ3g+i6pN8Q1UaA7ibTJTPC9ZQgb/S
+	 RMAiDKZQErleGE20f+jI/mfsNVolAX9wHEE1dM6Zxg9nkoLmWHf+v5RLrSDrUaPC5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8OU85nv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j20j8Yzs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39668606A31A;
-	Mon, 21 Dec 2026 16:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04447606A31A;
+	Mon, 21 Dec 2026 16:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8OU85nv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99D691F000D9;
-	Mon, 21 Dec 2026 16:22:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j20j8Yzs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194721F000D9;
+	Mon, 21 Dec 2026 16:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870135;
-	bh=BKmGAJxgC/2fOjFBkjcHd87NvM3HMtbi6/INEUjAEcE=;
+	s=korg; t=1797870137;
+	bh=7FMvuD79eRUwRMCl9MsLiUlWYmHR7t+DrNv+STdNFQU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v8OU85nvrALab2OlSOkF1CAvmLpq0IEgPWJ36M7CyPUFHbgHZOK6Y+zLOdh5XyhdG
-	 1jL1/U/ql2tqCooxvSVFdU4XpgP70keB8X+heC8LvDsIyO4pZj1+I/xf1N7OXUdZ8t
-	 0P0/IKc0Zrkse4SgnJIVhqeHmE/pte6713ocjBMI=
+	b=j20j8YzsHHgv/Q/DDshPNLZhiHWlMQOuxd3zvTIOs+ON/VqvWhXs69rcXcJyI0I1D
+	 +SHzMguaKZjepvqV583Yv2v4+JHK2GQmGb6xQqw3uaJekJ2hgzAJPbLqUwYfMBeJP8
+	 rRg2002MT7nzps2CmTBLF+hNnx6enkjfesveStFg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Kees Cook <kees@kernel.org>,
+	Fengnan Chang <changfengnan@bytedance.com>,
+	Christoph Hellwig <hch@lst.de>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 313/336] lkdtm/bugs: Remove volatile from element_count
-Date: Mon, 21 Dec 2026 16:54:14 +0100
-Message-ID: <20261221155110.659121737@linuxfoundation.org>
+Subject: [PATCH 6.18 314/336] iomap: only poll direct I/O that is a single bio
+Date: Mon, 21 Dec 2026 16:54:15 +0100
+Message-ID: <20261221155110.682309081@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,61 +69,183 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Fengnan Chang <changfengnan@bytedance.com>
 
-[ Upstream commit 848eef0b4eda2ebe6dc44edcfdd225f97a016226 ]
+[ Upstream commit c71970a5af4a3fb8fb233a802215dc6da023663b ]
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in lkdtm_FAM_BOUNDS(), which
-can break the build with CONFIG_WERROR=y / W=e:
+An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
+REQ_POLLED and stores it in iocb->private. A polled bio raises no
+interrupt, and the caller can only poll it after __iomap_dio_rw()
+returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
+polls the bio and the I/O stalls until the request times out. NVMe then
+reaps the completion from its timeout handler, after 30 seconds by
+default.
 
-  drivers/misc/lkdtm/bugs.c:493:31: error: unsequenced accesses to volatile qualified 'element_count' [-Werror,-Wunsequenced]
-    493 |         inst->array[element_count] = element_count;
-        |                     ~~~~~~~~~~~~~    ^
+__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
+needs completion work clears IOCB_HIPRI. But it can still wait for a
+dio that has a polled bio:
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.16.3, the value computations of the left and
-right operands of the assignment operator are unsequenced.
+- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
+  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
+  which needs neither completion work nor tail zeroing), or an ext4
+  unaligned write over a written block followed by an unwritten block.
+  The first bio is submitted as polled before the dio waits for it.
 
-This variable is marked volatile to hide its value from the compiler at
-compile time. The same thing can be accomplished with
-OPTIMIZER_HIDE_VAR. Drop volatile from element_count to clear up the
-warning. The tests still pass and there are no warnings at compile time.
+- A short I/O that sets wait_for_completion after submission: -EFAULT
+  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
+  writes to a hole). The bio for the first mapping may already be
+  polled.
 
+In addition, a non-extending sub-block write ending at an unaligned
+i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
+submits a second tail-zeroing bio via iomap_dio_zero() after the data
+bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
+simple and strict: a polled dio never submits more than one bio.
+
+Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
+iomap_dio_zero() out of the polling path completely: only poll a bio
+that starts at iocb->ki_pos and carries all of iter->len, and only if
+!dio->wait_for_completion. Once that bio is submitted the iteration is
+done, so nothing can make __iomap_dio_rw() wait for it. Clear
+IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
+i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
+up front, and drop the now-redundant IOCB_HIPRI clears.
+
+Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
+fragmented files or reads whose initial mapped extent is followed by a
+hole or unmapped space past EOF) are no longer partially polled.
+
+Reproduced with io_uring IOPOLL on null_blk with poll queues and on
+NVMe:
+- XFS: a 512-byte write at offset 7680 of an 8 KiB file
+  (IOMAP_DIO_FORCE_WAIT, single bio).
+- gfs2: an 8 KiB read of a file whose second block is a hole, into a
+  buffer whose second page is not faulted in (-EFAULT with
+  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
+  by a hole (-ENOTBLK).
+- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
+  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
+  offset 512 ending at an unaligned 1024-byte i_size (verified via
+  submit_bio kprobe that neither data nor tail-zeroing bio sets
+  REQ_POLLED).
+Each case completes in sub-millisecond latency without timeouts and
+reads back correctly. 4 KiB random read and write with io_uring IOPOLL
+on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
+-g io_uring) shows no regressions on ext4, XFS, or gfs2.
+
+Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
 Cc: stable@vger.kernel.org
-Fixes: 5d207e83ca41 ("lkdtm: Add FAM_BOUNDS test for __counted_by")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202611140405.wMowxoPE-lkp@intel.com/
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2194
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261114-lkdtm-bugs-wunsequenced-v1-1-b24f15ce1328@kernel.org
-Signed-off-by: Kees Cook <kees@kernel.org>
-[ sashal: Adapted the change to fam_count in lkdtm_FAM_BOUNDS() since element_count and lkdtm_PTR_BOUNDS() are absent. ]
+Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+Link: https://patch.msgid.link/20261202121922.1633960-1-changfengnan@bytedance.com
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: placed the polling check directly in iomap_dio_bio_iter() because iomomap_dio_bio_iter_one() is missing ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/lkdtm/bugs.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/iomap/direct-io.c |   45 ++++++++++++++++++++++-----------------------
+ 1 file changed, 22 insertions(+), 23 deletions(-)
 
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -420,12 +420,14 @@ struct lkdtm_annotated {
- 	int array[] __counted_by(count);
- };
- 
--static volatile int fam_count = 4;
-+static int fam_count = 4;
- 
- static void lkdtm_FAM_BOUNDS(void)
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -61,16 +61,8 @@ static struct bio *iomap_dio_alloc_bio(c
+ static void iomap_dio_submit_bio(const struct iomap_iter *iter,
+ 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
  {
- 	struct lkdtm_annotated *inst;
+-	struct kiocb *iocb = dio->iocb;
+-
+ 	atomic_inc(&dio->ref);
  
-+	OPTIMIZER_HIDE_VAR(fam_count);
-+
- 	inst = kzalloc(struct_size(inst, array, fam_count + 1), GFP_KERNEL);
- 	if (!inst) {
- 		pr_err("FAIL: could not allocate test struct!\n");
+-	/* Sync dio can't be polled reliably */
+-	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
+-		bio->bi_opf |= REQ_POLLED;
+-		WRITE_ONCE(iocb->private, bio);
+-	}
+-
+ 	if (dio->dops && dio->dops->submit_io) {
+ 		dio->dops->submit_io(iter, bio, pos);
+ 	} else {
+@@ -338,6 +330,7 @@ static inline bool iomap_dio_can_use_fua
+ 
+ static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
+ {
++	struct kiocb *iocb = dio->iocb;
+ 	const struct iomap *iomap = &iter->iomap;
+ 	struct inode *inode = iter->inode;
+ 	unsigned int fs_block_size = i_blocksize(inode), pad;
+@@ -424,10 +417,15 @@ static int iomap_dio_bio_iter(struct iom
+ 	/*
+ 	 * The rules for polled IO completions follow the guidelines as the
+ 	 * ones we set for inline and deferred completions. If none of those
+-	 * are available for this IO, clear the polled flag.
++	 * are available for this IO, or if a sub-block write at or beyond EOF
++	 * will submit a tail-zeroing bio (matching the check below), clear the
++	 * polled flag.
+ 	 */
+-	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP|IOMAP_DIO_CALLER_COMP)))
+-		dio->iocb->ki_flags &= ~IOCB_HIPRI;
++	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP | IOMAP_DIO_CALLER_COMP)) ||
++	    ((dio->flags & IOMAP_DIO_WRITE) &&
++	     ((pos + length) & (fs_block_size - 1)) &&
++	     pos + length >= i_size_read(inode)))
++		iocb->ki_flags &= ~IOCB_HIPRI;
+ 
+ 	if (need_zeroout) {
+ 		/* zero out from the start of the block to the write offset */
+@@ -453,7 +451,7 @@ static int iomap_dio_bio_iter(struct iom
+ 					  GFP_KERNEL);
+ 		bio->bi_iter.bi_sector = iomap_sector(iomap, pos);
+ 		bio->bi_write_hint = inode->i_write_hint;
+-		bio->bi_ioprio = dio->iocb->ki_ioprio;
++		bio->bi_ioprio = iocb->ki_ioprio;
+ 		bio->bi_private = dio;
+ 		bio->bi_end_io = iomap_dio_bio_end_io;
+ 
+@@ -494,10 +492,16 @@ static int iomap_dio_bio_iter(struct iom
+ 		nr_pages = bio_iov_vecs_to_alloc(dio->submit.iter,
+ 						 BIO_MAX_VECS);
+ 		/*
+-		 * We can only poll for single bio I/Os.
+-		 */
+-		if (nr_pages)
+-			dio->iocb->ki_flags &= ~IOCB_HIPRI;
++		 * Only async bios can be polled, and polling is only supported
++		 * for a single bio covering the entire request.  Once that bio
++		 * is submitted the iteration is done, so a short I/O can't make
++		 * __iomap_dio_rw() wait for it later.
++		 */
++		if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
++		    pos == iocb->ki_pos && n == iter->len) {
++			bio->bi_opf |= REQ_POLLED;
++			WRITE_ONCE(iocb->private, bio);
++		}
+ 		iomap_dio_submit_bio(iter, dio, bio, pos);
+ 		pos += n;
+ 	} while (nr_pages);
+@@ -656,6 +660,7 @@ __iomap_dio_rw(struct kiocb *iocb, struc
+ 	dio->error = 0;
+ 	dio->flags = 0;
+ 	dio->done_before = done_before;
++	dio->wait_for_completion = wait_for_completion;
+ 
+ 	dio->submit.iter = iter;
+ 	dio->submit.waiter = current;
+@@ -758,15 +763,9 @@ __iomap_dio_rw(struct kiocb *iocb, struc
+ 	inode_dio_begin(inode);
+ 
+ 	blk_start_plug(&plug);
+-	while ((ret = iomap_iter(&iomi, ops)) > 0) {
++	while ((ret = iomap_iter(&iomi, ops)) > 0)
+ 		iomi.status = iomap_dio_iter(&iomi, dio);
+ 
+-		/*
+-		 * We can only poll for single bio I/Os.
+-		 */
+-		iocb->ki_flags &= ~IOCB_HIPRI;
+-	}
+-
+ 	blk_finish_plug(&plug);
+ 
+ 	/*
 
 
