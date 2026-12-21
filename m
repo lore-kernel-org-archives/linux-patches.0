@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874607;
-	b=32DWIJJ5jjoA9f65f82aqQp3MTSeJKij/8ypt9WO6JNo2eaIUxFjwLF7pcFMFOVW5iwj
-	 oKK7eZAFB4fycjvMhtdhVwIug2xR+md0OFakUZKXVIo4+eqvsxkNVOGZ4SHZMi3O4jl8a
-	 /rK7Ixk6bUXWfenVPDDzccTFpbF1o5IqHMlveHAmquhSW/TJgv7cXYbkLIy1uuo/XLSN6
-	 k+9FZN6aZfbYDugNBeMtFLRqsrJKdefHOsTWpIdRYd86FYr821C8dwPNPwOXCRjrQ88dQ
-	 tq7YW4bRrj7C0XWe3L1zMGXCOGeup48VZGhTn0NgveXsWAAMOb4Y+Qsk7XXvjbqpO8g==
+	t=1797874609;
+	b=FQCwLT3NoXh/hqN8IeIQ5NhzRQQfENIZVNz+HMUbHMMotgaC8USK15Cz+4axvoVFPFJi
+	 MP8UB1f4wkBfkkZolS/h3RNPtaL7YeEX5+kkIS9u/bim/NsF6PKeKNf3gn43sZX8nyz+4
+	 cfWC1XUkt8QF18rpLlGu4+A+ccuJRvPtORU4n2XCj7gGjP/uTCY5MIpj205UyBO6gJNWP
+	 Tu16HaxbSL/VwijmyufaMM191XqubxigKeK7CRYq+Sh8Kglp+IxjFP1muAknSS0zDMeRH
+	 PBgHA0ecbwdE/rtL896UQpti24B3OI5yLYL+TOgkVXr348bRi1KUOXQUou3EzyXqOLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874609;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
-	b=D3z0lS9GmOBUaG6UXrIcJhJh/3KfNu+6mdFUAlsNwL1qG7Tvdj0KDgdNnn2C4f+2HAsC
-	 h8y/tG+fkOSIFQqvMZxPznAmAJ05/ZDfKAKkxG1RarAi86phM3p6NLnak0ZGx8EEb90EK
-	 KH2Y9ynlcZN/FYeWOIUqnIUmy79oSSNeGOWZ2ZDCX306r1UXCnI8ZVxmZEzYNo1rE0KN5
-	 Mf3bMIJ2nvy6Fa/uVcJoNEgI7RGrFdrwBDM5NtFPQmB+5hBPnXRFwxDPlwqFmjiEgkr6r
-	 FPNB0lzxzk+9pYXanDDvkK1vgp5o3spTFy1rSfPUxQ5eHvAXRRB0KNCqebmVnG1/AAg==
+	bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
+	b=g5SeUGbgvhXmwDKZvcsV0gOAHBiu2owfKCVrux1E5Vhu+U3sv07X74waflCaWrwknUET
+	 jjnyZ0m1Z4d2iKYR+3PwaPBDQFPeM/kkbPgmAkD0h5iFJLexDGszk8W4N3gJD28CSkRH5
+	 e//RFU9vyFWXW3N8qRWBALryPbTcUUNDTgxxXbh//kKWyhMWibO0QA9gS9fbSCd1cciV/
+	 SK79s/u0v8GyGija5qV84roawJl/L1AlGIIT8D9DC+fyixqvaMdF2cgL5hrqCNEmE9+zN
+	 ZrY3iUgUY6PMRIIMqMbGubrOlX2LeFWXc72bYEuail1Te/7yzC74bkB78YtTJwVh21A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/8zPW6+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A7F6130BB6;
-	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C343607FD73;
+	Mon, 21 Dec 2026 17:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WwCAADNC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ACEC1F000D9;
-	Mon, 21 Dec 2026 17:36:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/8zPW6+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA4691F000DB;
+	Mon, 21 Dec 2026 17:36:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874607;
-	bh=pXUYxe8WNeOSRVFYhQjHHWNoTP8J6hi5f4AOqrXSF6g=;
+	s=k20260515; t=1797874609;
+	bh=dsu3xtkEqWrpNoz0o6aXVG/de8bIQbf3BzLNY5OFzH4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WwCAADNC0tW0/Dh89aykrekFIegBZTTxnVmiaQ1Y5s7K+oFWDYSgWOcTzetAc87XO
-	 UME66P9xKpTdVTZihEH4dqu281JgGgBdxLHm0UVVLeJjGNeQAUykNXLz2RWksVR1S5
-	 cVH89aZzB8lT64kFZL+dIrbxL9fdArFwyVnXe13llROZzaYbgwLazYQdtlk+cY2LcQ
-	 jjzpjOSGef1yGcEY+gc0zitr6BfFR6QqaX+bG9mP70WN9Ik9G3jec+r6RvsllJ1Q7I
-	 KrVCtVPCsa+eIPBW5dwUfSx14vLJlGG8NBwX6G+i1OUtbtveLRck1r/W39NNU8Xl4j
-	 oowM+QQWAzu7w==
+	b=f/8zPW6+uVW2eCbJZOMz6cRGZGevfojp1cDJpGaicAUwxwGYmHDKlHQd+B+NCBVQl
+	 934yRdKg/Ah/wS77k7LymOIZ9L8Y5I3t/1oSlGAYeoJj2Lx+vVdCJtBWLZcZdi3x5M
+	 XJ/Pxw6f16Z0jDFmFe4vldPwZyUBfkuk06RIlcE3tnd8Qn6feSRmvTgB9jI9OiDwvJ
+	 V+t8lv+GLEYDqGtxclJlOSwPIwyQlU6gcxKSmrwImFSu643XhYVeeEVoxZdSkL0G6r
+	 7UY4D+/jUXVG29jE3+0YzKFt19brES1gOHPYL0hkjgzntVt63JAz1/tMto7piBrh9+
+	 A6Kz7BmqmKPuA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+Cc: Philip Yang <Philip.Yang@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	mpe@ellerman.id.au,
-	devicetree@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] powerpc/dts: mpc5121: Move GPIO controller properties to SoC dtsi
-Date: Mon, 21 Dec 2026 12:01:16 -0500
-Message-ID: <20261221171316.1184659-761-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Fix GMC v12.1.0 MID1 page fault vmhub selection
+Date: Mon, 21 Dec 2026 12:01:17 -0500
+Message-ID: <20261221171316.1184659-762-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,324 +75,413 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Philip Yang <Philip.Yang@amd.com>
 
-[ Upstream commit dcc3091bde54bbf870b56edb3c91a420c1bcdb29 ]
+[ Upstream commit 71ad3f6d66e9d0ce85aa969788f4f8ac1e1d13ab ]
 
-Define gpio@1100 with label gpio_pic as a GPIO controller and
-interrupt controller directly in mpc5121.dtsi so all MPC5121 boards
-inherit the correct controller capabilities.
+For GMC v12.1.0, the IH cookie NodeID spacing is 8 (MID0=0x0, MID1=0x8),
+not 4. The wrong divisor caused NPA page faults (node_id=8) to select
+mmhub2 instead of the correct mmhub1.
 
-Remove the redundant local controller property declaration block from
-ac14xx.dts.
+Fix the divisor from 4 to 8, and add a comment documenting the NodeID
+to DIE mapping for reference.
 
-Assisted-by: Antigravity:gemini-3.5-flash
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-1198bd108502@gmail.com
+Warn once if page fault from the vmhub but vmhub print fault status
+function not initialized because not all hubs are initialized.
+
+Signed-off-by: Philip Yang <Philip.Yang@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `dcc3091bde54` to the checked-out **Linux
-v7.3.6** tree. Two board DTBs, MPC5121ADS and PDM360NG, omit `#gpio-
-cells`, which their existing GPIO binding requires. A test consumer
-referencing the controller by its existing node path failed the
-compiler’s GPIO check before the patch and passed afterward. AC14xx, the
-board that already supplied the properties, produced a byte-identical
-DTB. This qualifies as a device-tree correction for existing hardware.
-The touchscreen conversion has a separate purpose and is unnecessary for
-this backport.
+The GMC v12.1.0 page-fault handler in this 7.3.6 tree still divides the
+interrupt NodeID by 4. On a second memory die that selects an
+uninitialized VM hub and can oops in the fault IRQ. The fix belongs in
+this tree.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `powerpc/dts`, MPC5121. The action is **Move**. The
-intent is to describe the GPIO and interrupt provider once in the shared
-SoC include. |
-| 1.2 Tags | `Assisted-by: Antigravity:gemini-3.5-flash` · `Signed-off-
-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>` · `Signed-off-by:
-Madhavan Srinivasan <maddy@linux.ibm.com>` · `Link:` [original submissio
-n](https://patch.msgid.link/20260719-ads7846-pdm360ng-v2-1-
-1198bd108502@gmail.com). There are no other trailers. |
-| 1.3 Body | The author identifies a board-local declaration of SoC-wide
-capabilities. The message gives no affected version, field report,
-crash, or reproduction procedure. |
-| 1.4 Hidden fix | The word “Move” understates the effect. AC14xx
-already has the complete declaration. The other two boards inherit an
-incomplete node, including the omission of a mandatory property. |
+**Step 1.1:** Record: [drm/amdgpu] [Fix] GMC v12.1.0 MID1 page-fault VM-
+hub selection. The subject is an explicit bug fix in the AMD GPU memory
+controller.
 
-## Phase 2 — Diff
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Philip Yang \<Philip.Yang@amd.com\> (author)
+- Reviewed-by: Felix Kuehling \<felix.kuehling@amd.com\> (KFD
+  maintainer)
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes/Cc stable is expected for this review and is not a negative
+  signal.
+- No syzbot report.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `ac14xx.dts` **+0/−13**. `mpc5121.dtsi` **+5/−1**.
-Total **+5/−14** across two device-tree files. No functions change. |
-| 2.2 Hunks | The AC14xx hunk removes its local `gpio_pic` declaration
-and explanatory comment. The SoC hunk gives the existing `gpio@1100`
-node that label, adds `gpio-controller` and `interrupt-controller`, and
-sets both cell counts to two. The register range and incoming interrupt
-remain identical. |
-| 2.3 Mechanism | DT GPIO lookup needs the provider’s `#gpio-cells` to
-parse a consumer reference. The binding explicitly requires that
-property and specifies a value of two. The IRQ driver also uses a two-
-cell translator. [Local binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/gpio/fsl,qoriq-gpio.yaml:68) |
-| 2.4 Quality | The change is confined to one hardware node. The
-compiled AC14xx blob was identical, and decompilation of the other two
-blobs showed exactly the four intended property additions. This
-establishes low regression risk for the shipped descriptions. |
+**Step 1.3:** Record: For GMC v12.1.0 the IH cookie NodeID spacing is 8
+(MID0 = 0x0, MID1 = 0x8), not 4. Dividing by 4 makes a node_id 8 fault
+select mmhub2 instead of mmhub1. The patch changes the divisor to 8,
+documents the NodeID-to-die map, and warns once instead of calling a
+missing per-hub fault-status printer, because not every hub slot is
+initialized. No stack trace, version range, or reproducer steps are in
+the message. The author states the root cause as the wrong divisor.
 
-## Phase 3 — Git history
+**Step 1.4:** Record: This is not a hidden bug fix. The subject and body
+describe a wrong hardware index and a missing function pointer.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The incomplete MPC5121ADS node traces to `4df64c3e58d2` in
-v2.6.27. `81c6fdb65300` moved it into the shared include in v3.9.
-`fdeaf0e20e9f` added the complete AC14xx declaration in v3.10. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, parent-file
-inspection, and release ancestry independently establish the history. |
-| 3.3 Related changes | `73e31235ca78` switched PDM360NG to the shared
-include. The latest local change touching the candidate files,
-`0070b2cbfe73`, renamed a watchdog node. The related upstream
-touchscreen conversion is `4e3187c83022`. |
-| 3.4 Author | `MAINTAINERS` lists Dmitry Torokhov as input maintainer
-and Madhavan Srinivasan as PowerPC maintainer. The path-limited author
-history also shows Torokhov’s earlier PowerPC GPIO conversion
-`1892e87a3e91`. |
-| 3.5 Dependencies | Patch 1 applies independently. Patch 2 uses the
-shared label to describe the touchscreen. Patch 3 removes the legacy
-board setup. Neither later patch is a prerequisite for correcting the
-provider. |
+## Phase 2: Diff analysis
 
-## Phase 4 — Mailing lists
+**Step 2.1:** Record: One file,
+`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c`. About +23/−1. Functions
+touched: `gmc_v12_1_process_interrupt` only. Scope: single-file surgical
+fix. Most of the added lines are a comment.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the patch ID to v2 1/3
-and found v1 and v2. V2 changed touchscreen polarity and clarified early
-initialization in patch 2. A v1 automated reviewer raised a **pre-
-existing** concern about the touchscreen and GPIO driver claiming IPIC
-IRQ 78. Patch 1 leaves that routing intact. No NAK or stable nomination
-appeared in the retrieved threads. [V2 cover letter](https://lore.kernel
-.org/all/20260719-ads7846-pdm360ng-v2-0-1198bd108502@gmail.com/) · [V1 r
-eview](https://lore.kernel.org/all/20260719053420.59D041F000E9@smtp.kern
-el.org/) |
-| 4.2 Recipients | `b4 dig -w` listed DT recipients Rob Herring,
-Krzysztof Kozlowski, and Conor Dooley, alongside Madhavan Srinivasan,
-Michael Ellerman, Nicholas Piggin, Christophe Leroy, and the DT,
-PowerPC, and kernel lists. Madhavan signed the commit. There is no
-individual `Reviewed-by:` trailer. |
-| 4.3 Bug report | The `Link:` points to the patch submission. The
-retrieved discussions contain no hardware failure report for this
-omission. The author explicitly said the series had not been tried on
-real hardware. |
-| 4.4 Series | The author’s stated goal was to retire legacy ADS7846
-platform data. An earlier discussion confirms that motivation. The
-binding error on two existing DTBs is independently verifiable. [2024
-discussion](https://lore.kernel.org/all/ZoNHLjmSvCN12vU5@google.com/) |
-| 4.5 Stable history | Searches of the stable archive by subject and by
-`mpc5121` plus `gpio_pic` returned no matches. A control query found the
-local release announcement. |
+**Step 2.2:** Record:
+- Hunk 1: VMC (MMHUB) faults used `AMDGPU_MMHUB0(node_id / 4)`. After
+  the change they use `node_id / 8`. This is the normal page-fault IRQ
+  path, not an error path. GFX-hub faults are unchanged.
+- Hunk 2: After the fault-status register is read, cleared, and cached,
+  the code called `hub->vmhub_funcs->print_l2_protection_fault_status()`
+  unconditionally. It now returns after `dev_warn_once()` if
+  `vmhub_funcs` or the print callback is NULL.
 
-## Phase 5 — Code semantics
+**Step 2.3:** Record: Logic bug plus NULL-pointer dereference.
+`AMDGPU_MMHUB0(x)` is `8 + x` (`amdgpu_vm.h`). node_id 8 therefore
+becomes hub index 10 (`AMDGPU_MMHUB0(2)`, the third MMHUB0 instance)
+instead of index 9 (`AMDGPU_MMHUB0(1)`). GMC 12.1 only initializes
+`AMDGPU_MMHUB0(i)` for `i < hweight32(adev->aid_mask)`
+(`gmc_v12_0_sw_init`). `mmhub_v4_2_0_mid_init` sets `vmhub_funcs` only
+for those instances. `adev` comes from `devm_drm_dev_alloc`, so an
+unused slot stays zeroed: register offsets are 0 and `vmhub_funcs` is
+NULL. The handler then does `RREG32`/`WREG32_P` through those zero
+offsets and, if the read is non-zero, calls a NULL function pointer.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The affected object is
-`/soc@80000000/gpio@1100`. |
-| 5.2 Callers and consumers | Exactly three board sources include
-`mpc5121.dtsi`. AC14xx already references `gpio_pic` for consumers
-including SD card detect, write protect, and GPIO interrupts. The other
-two compiled trees contain no phandle to this provider. |
-| 5.3 Callees | `mpc8xxx_probe()` registers the GPIO chip, obtains the
-parent IRQ, and creates an IRQ domain using `irq_domain_xlate_twocell`.
-OF GPIO lookup calls `of_parse_phandle_with_args_map()` with `"gpio"`,
-which constructs and reads `#gpio-cells`. [GPIO
-driver](/home/sasha/linux-cve/drivers/gpio/gpio-mpc8xxx.c:324) · [OF
-lookup](/home/sasha/linux-cve/drivers/of/base.c:1553) |
-| 5.4 Reachability | On local PDM360NG, board initialization maps the
-GPIO registers and installs a pen-down callback through the SPI
-notifier. The touchscreen node inherits IPIC and specifies IRQ 78. The
-driver uses the callback when present. This candidate does not repair or
-reroute that touchscreen IRQ. [Board setup](/home/sasha/linux-
-cve/arch/powerpc/platforms/512x/pdm360ng.c:51) · [Touchscreen
-node](/home/sasha/linux-cve/arch/powerpc/boot/dts/pdm360ng.dts:177) |
-| 5.5 Similar patterns | AC14xx provides a local example of these exact
-four properties. The Freescale binding also contains a GPIO/interrupt
-provider example with both cell counts set to two. |
+The existing IH v7.1 decoder in this tree already documents the real
+encoding: `node_id >> 3` is the MID index
+(`ih_v7_0_node_id_to_die_name`). That is a divide by 8. MID0 stays on
+hub 0 either way (`0/4 == 0/8`).
 
-## Phase 6 — Local applicability
+**Step 2.4:** Record: The divisor change matches the NodeID map already
+implemented for this IH version. The NULL check only skips the printer;
+it does not change hub programming on an initialized hub. GFX-hub
+selection is untouched. Regression risk is low. Residual limitation: the
+new check is after the status-register read and the `WREG32_P` clear, so
+a still-uninitialized hub can still touch MMIO offset 0 before the warn.
+The node_id 8 case no longer selects that hub.
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` and the Makefile identify
-**v7.3.6**, HEAD `1a0388846138`. The incomplete shared declaration is
-present at [mpc5121.dtsi:149](/home/sasha/linux-
-cve/arch/powerpc/boot/dts/mpc5121.dtsi:149). |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded on
-both files. Both match the candidate’s parent revision. No adjustments
-are needed. |
-| 6.3 Equivalent fix | Local history and the compiled DTBs confirm the
-omission persists on MPC5121ADS and PDM360NG. AC14xx already has the
-board-specific equivalent. |
+## Phase 3: Git history
 
-## Phase 7 — Subsystem
+**Step 3.1:** Record: `git blame` shows `vmhub = AMDGPU_MMHUB0(node_id /
+4)` and the unchecked print call introduced by `4c5f7d73883355`
+(“drm/amdgpu: Add interrupt handler for GFX 12.1.0”, Mukul Joshi,
+committed 2025-12-10). `git merge-base --is-ancestor 4c5f7d73883355
+HEAD` is true. The `/4` was copied from older GMC code
+(`gmc_v9_0_process_interrupt` still uses `node_id / 4`, which matches
+that generation’s spacing). GMC v12.1’s spacing is 8.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, platform-specific.** The patch affects
-PowerPC MPC5121 board descriptions. It changes no GPIO, IRQ, or input
-driver code. |
-| 7.2 Activity | The broader PowerPC DTS directory has recent platform-
-build and schema-related changes. The affected node itself still carries
-the declaration blamed to the 2013 shared-include commit. |
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The introducing
+commit is in this tree, as checked above.
 
-## Phase 8 — Impact and risk
+**Step 3.3:** Record: Recent history of `gmc_v12_1.c` in this tree is
+TLB-flush and fault-address work (`e3e7fdece7069`, `5227c2c77c386`,
+`cda6ab11c1a25`, `8efa1a11e160d`). None of them change the divisor. `git
+log --grep="vmhub selection"` and `--grep="MID1"` on
+`drivers/gpu/drm/amd/amdgpu/` do not contain this fix. Standalone
+relative to this tree. A public cgit log of a newer tree dates this fix
+to 2026-08-25 and shows later GMC 12.1 commits (including
+`amdgpu_gmc_handle_retry_fault`) that are not in this checkout. The
+patch context matches the pre-refactor handler that is still here.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | MPC5121ADS and PDM360NG gain the corrected provider
-description. AC14xx retains its existing compiled description. |
-| 8.2 Trigger | A DT consumer references this node as a GPIO provider.
-Using the **same absolute node path** on both sides of the test isolated
-the missing cell count from the new source label. The compiler rejected
-the reference before the patch and accepted it afterward. No
-unprivileged runtime trigger was established. |
-| 8.3 Severity | **Low for the shipped board configurations.** Two
-descriptions violate the binding, and a consumer reference fails strict
-GPIO validation. No shipped consumer outage, crash, or data loss was
-verified. |
-| 8.4 Trade-off | The benefit is a valid, usable provider declaration on
-two boards. Risk is low given the clean application, identical AC14xx
-output, and tightly bounded changes in the other DTBs. |
+**Step 3.4:** Record: Philip Yang already changed this function in-tree
+(`8efa1a11e160d`, 57-bit fault addresses). Felix Kuehling reviewed. Alex
+Deucher applied it. That is the normal amdgpu maintainer path.
 
-## Phase 9 — Synthesis
+**Step 3.5:** Record: The patch uses only symbols that exist here:
+`AMDGPU_MMHUB0`, `SOC_V1_0_IH_CLIENTID_VMC` (`soc_v1_0_ih_clientid.h`),
+`vmhub_funcs->print_l2_protection_fault_status` (set by `mmhub_v4_2_0`
+and `gfxhub_v12_1`), and `dev_warn_once`. No prerequisite commit. It can
+apply on its own.
 
-**9.1 Record:** The strongest evidence for backporting is the
-reproducible binding failure on two existing board descriptions and its
-correction by this patch alone. The evidence against urgency is the
-absence of a verified field failure and the original series’ cleanup
-purpose. Hardware behavior and the number of deployed users affected
-remain unverified.
+## Phase 4: Mailing list and external research
 
-**9.2 Record:**
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` could not be run. `https://lore.kernel.org/amd-
+gfx/?q=Fix+GMC+v12.1.0+MID1+page+fault+vmhub` returned HTTP 403. The
+same patch text (blob index `5fe43f7eab29d..ecd17ee160194`, +23/−1)
+appears in an Alex Deucher amd-gfx batch dated 2026-08-21, with
+Reviewed-by Felix Kuehling and Signed-off-by Alex Deucher. It is listed
+in the amd-drm-next-7.4-2026-09-10 pull
+(https://lists.freedesktop.org/archives/amd-
+gfx/2026-September/152797.html). A yocto cgit log of `gmc_v12_1.c` dates
+the commit 2026-08-25. No v2/v3 and no NAK were found in the copies that
+were readable. A scoop index labeled the message “[PATCH 02/13]”; the
+other messages in that digest are unrelated (the first is a KFD CU-mask
+check). That label is not a functional dependency.
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the DT correction. All six
-before/after builds succeeded, and the binding and consumer checks
-confirmed the intended effect. |
-| Fixes a real bug affecting users | **PASS** for board-DT authors and
-integrators. A reference to the existing provider encounters a
-reproducible missing-property error. |
-| Important runtime failure | **FAIL**. No serious runtime failure
-attributable to this omission was established. |
-| Small and contained | **PASS**. Two DTS files, +5/−14. |
-| No new feature or API | **PASS**. The patch describes existing
-hardware using its existing binding. |
-| Applies to this checkout | **PASS**. Clean application and successful
-builds. |
+**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified (no
+local SHA, lore 403). The tags that are in the patch show review by
+Felix Kuehling and acceptance by Alex Deucher.
 
-**9.3 Record:** The existing-hardware DT exception applies. The binding
-violation is present in this checkout and can be corrected independently
-of the touchscreen conversion.
+**Step 4.3:** Record: No Reported-by, bugzilla, or syzbot link. The
+failure mode is described by the author: node_id 8 selects the wrong
+hub.
 
-**9.4 Record:** Backport `dcc3091bde54` on its own to v7.3.6.
+**Step 4.4:** Record: The change does not depend on the UALink/NPA
+series that sits next to it in the 7.4 pull. Those NPA commits show up
+later (2026-09-02 on the cgit log) and are not required for this
+divisor. node_id 8 is MID1 in the IH map that this tree already has.
+
+**Step 4.5:** Record: No stable-list discussion was retrieved (lore
+403). Unverified whether anyone asked for or rejected a stable backport.
+Lack of a Cc: stable tag is not evidence against the fix.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: Only `gmc_v12_1_process_interrupt` is modified. It
+is wired as `.process` of `gmc_v12_1_irq_funcs` and installed for GC
+12.1.0 by `gmc_v12_1_set_irq_funcs()` from `gmc_v12_0_early_init()`.
+
+**Step 5.2:** Record: Callers are the AMDGPU IRQ core via
+`adev->gmc.vm_fault.funcs->process`. GC 12.1 registers VMC fault, UTCL2
+fault, UTCL2 retry, and VMC retry on that source (`gmc_v12_0_sw_init`).
+Context: GPU interrupt handler, including the primary IH ring. Not
+module init.
+
+**Step 5.3:** Record: On the VMC path the function picks `hub =
+&adev->vmhub[vmhub]`, may call `amdgpu_vm_handle_fault` for retry faults
+(that path uses `node_id`, not `vmhub`), then
+`RREG32(hub->vm_l2_pro_fault_status)`,
+`WREG32_P(hub->vm_l2_pro_fault_cntl, ...)`,
+`amdgpu_vm_update_fault_cache(..., vmhub)`, and the print callback.
+`amdgpu_vm_handle_fault` returns true only when SVM restore succeeds;
+otherwise the handler falls through to the status-register path.
+`kgd2kfd_vmfault_fast_path` returns false on the primary IH ring, so the
+first fault continues into that path.
+
+**Step 5.4:** Record: Reachable from userspace. A GPU VM fault (unmapped
+address, SVM miss, no-retry fault) on the VMC client with node_id 8
+enters this function. IH decode stores `entry->node_id = (dw[3] >> 16) &
+0xff` (`amdgpu_ih_decode_iv_helper`). No-retry faults skip the retry
+block and, after the ratelimit check and the non-SR-IOV check, read the
+selected hub’s fault status and call the printer. That is a normal,
+user-triggerable GPU fault, not an init-only path.
+
+**Step 5.5:** Record: `gmc_v9_0` still uses `node_id / 4`, which matches
+that ASIC’s spacing and should not be changed by this patch. No other
+GMC v12.1 copy of this divisor exists. The IH v7.1 helper is the sibling
+that already uses `node_id >> 3`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy line is present at
+`drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c:131` (`node_id / 4`) and the
+unchecked call is at line 240. The bug was introduced with the GFX 12.1
+interrupt handler (2025-12-10) and is still unfixed here. IH v7.1, which
+is what GC 12.1 uses (`amdgpu_discovery_set_ih_ip_blocks` for OSSSYS
+7.1.0), already documents MID index as `node_id >> 3` (commit
+`ba82f2b9c12a4`, 2026-04-24, in this tree).
+
+**Step 6.2:** Record: Clean apply. The pre-change lines match this file,
+including the surrounding `SOC_V1_0_IH_CLIENTID_VMC` branch and the
+`amdgpu_vm_update_fault_cache` call immediately above the missing NULL
+check. No conflicting edit of those lines in this tree.
+
+**Step 6.3:** Record: No other fix for this divisor is in this tree
+(`git log --grep` on the amdgpu directory, and the current source still
+divides by 4).
+
+## Phase 7: Subsystem context
+
+**Step 7.1:** Record: DRM amdgpu, GMC/VM fault handling for GC/GMC
+12.1.0. Criticality: IMPORTANT for that GPU, not core kernel. Multi-die
+parts (more than one AID/MID) are the ones that hit node_id 8.
+`soc_v1_0_init_soc_config` builds `aid_mask` from the XCC mask, 4 XCCs
+per AID, and GMC init creates one MMHUB0 instance per set AID bit.
+
+**Step 7.2:** Record: The file is actively maintained in this tree
+through 2026-10-01 (`e3e7fdece7069`). The buggy handler itself has been
+stable since it was added.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Device-specific. Affected users are systems with a
+GMC v12.1.0 / GC 12.1.0 GPU that has a second MID (node_id 8). Single-
+MID parts keep the same hub index for node_id 0.
+
+**Step 8.2:** Record: Trigger is an MMHUB/VMC page fault whose IH cookie
+node_id is 8 (MID1). GPU page faults are ordinary (bad GPU address, SVM
+migration miss, no-retry fault) and can be caused by an unprivileged
+process that can submit GPU work. The logging path is ratelimited, but
+the first fault in the window still takes it. SR-IOV VFs return before
+the register read.
+
+**Step 8.3:** Record: Failure mode is a NULL dereference of
+`hub->vmhub_funcs` in the fault interrupt handler when the selected hub
+was never initialized, after a possible RMW of MMIO offset 0. That is a
+kernel oops. Even when the status read is zero and the oops is avoided,
+the real hub’s fault status is not read or cleared, and
+`amdgpu_vm_update_fault_cache` records the wrong vmhub for userspace.
+Severity: HIGH (oops on a user-triggerable GPU fault). Exact damage from
+an MMIO offset-0 RMW was not verified beyond “the offsets are zero on an
+uninitialized hub.”
+
+**Step 8.4:** Record: Benefit is high for these GPUs: stops a wrong-hub
+selection that oopses the fault handler and mis-reports the fault. Risk
+is very low: one arithmetic change that does not affect MID0, plus a
+NULL guard and a comment, confined to one interrupt callback. Benefit
+outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** Record:
+
+For backporting:
+- Real wrong-hub bug, confirmed against the IH v7.1 NodeID layout
+  already in this tree.
+- Uninitialized hub slot leads to a NULL function-pointer call on a
+  userspace-reachable GPU fault path.
+- Small, obviously correct, no new API or feature.
+- Reviewed by Felix Kuehling and applied by Alex Deucher; in drm-next
+  for 7.4 (2026-08-25) and absent from this 7.3.6 tree.
+- Introducing commit is an ancestor of HEAD. Patch context matches this
+  file.
+
+Against:
+- Only multi-MID GMC 12.1 parts hit it.
+- The NULL check does not cover the earlier MMIO access on a still-wrong
+  hub.
+- No public user report or syzbot crash was found; the author’s
+  description is the evidence of the trigger.
+
+Unresolved:
+- Full lore thread and any stable-list discussion (lore returned 403;
+  commit SHA is not in this repo, so `b4 dig` was not run).
+- Whether an MMIO read of offset 0 is typically non-zero on this
+  hardware. The NULL call itself does not depend on that if status is
+  non-zero; if status is zero the oops is skipped and the remaining bug
+  is wrong fault reporting.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. Divisor matches the in-tree IH
+   map; maintainer review and sign-off. No separate Tested-by tag.
+2. Fixes a real bug that affects users? PASS. MID1 faults select MMHUB0
+   instance 2, which this driver does not initialize on a 2-AID part.
+3. Important issue? PASS. NULL dereference in the VM-fault IRQ path
+   (HIGH). Also wrong fault-status hub and wrong userspace fault cache.
+4. Small and contained? PASS. One function, roughly 23 lines, mostly a
+   comment.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. Buggy code and all callees are present;
+   context matches.
+
+**Step 9.3:** Record: No exception category. This is a normal bug fix,
+not a device ID, quirk, DT update, build fix, or documentation-only
+change.
+
+**Step 9.4:** This 7.3.6 tree contains the GFX 12.1 fault handler and
+the IH v7.1 NodeID encoding, and it still divides by 4. The fix is
+small, matches hardware this tree already describes, and prevents an
+oops on MID1 page faults. It should be backported here.
 
 ## Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. `git show --format=fuller` verified the author, committer,
-  body, and complete trailers.
-- **Phase 2.** `git show --numstat --patch` verified both hunks and
-  counts. Compared them with the local Freescale binding and IRQ
-  translator.
-- **Phase 3.** Ran line-limited blame on both files and on the
-  predecessor board file. Checked release boundaries with `git merge-
-  base --is-ancestor`. Inspected path-limited file and author histories,
-  `MAINTAINERS`, and the companion commits.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read
-  both revision threads and the 2024 exchange. Direct web access failed,
-  including HTTP 403 responses. The b4/liblore backend retrieved the
-  discussions and ran the stable-list searches. The wider bug search
-  yielded no verified field report.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced all three includes, AC14xx consumers, PDM360NG
-  initialization and SPI notification, ADS7846 callback selection, GPIO
-  registration, OF phandle parsing, and IRQ translation.
-- **Phase 6.** Verified HEAD and Makefile version, compared both input
-  files to the candidate parent, and ran `git apply --check`. Compiled
-  all three boards before and after with the in-tree `dtc`. Compared
-  binary blobs, sorted decompilations, and warnings. No new compiler
-  warnings appeared. The full `/tmp` inode table initially prevented
-  sandbox setup and temporary patch creation. The builds completed using
-  workspace scratch space, and the tracked sources remained unchanged.
-- **Phase 7.** Inspected the last 20 path-limited PowerPC DTS commits
-  and the board-specific file history.
-- **Phase 8.** Checked the binding’s required fields and cell widths on
-  all six compiled trees. Only unpatched MPC5121ADS and PDM360NG failed,
-  both on `#gpio-cells`. Compiled the same test consumer with
-  `-Egpios_property` before and after. Exit status changed from 2 to 0.
-  This was a targeted binding test; full `dtbs_check` and physical-board
-  operation remain unverified.
-- **Phase 9.** Compared those results with the checkout’s [stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9) and the requested existing-hardware DT exception. The
-  decision relies on the verified provider defect.
+- [Phase 1] Parsed the supplied message: Fix subject; SOB Philip Yang;
+  Reviewed-by Felix Kuehling; SOB Alex Deucher; no Fixes, Reported-by,
+  Link, or Cc: stable.
+- [Phase 2] Diff is one file. `node_id / 4` becomes `node_id / 8`. NULL
+  check added before `print_l2_protection_fault_status`.
+- [Phase 2] `AMDGPU_MMHUB0(x)` is `8 + x`; `AMDGPU_MAX_VMHUBS` is 13
+  (`amdgpu_vm.h`). node_id 8 with `/4` is hub 10, in range but the third
+  MMHUB0 instance.
+- [Phase 2] `gmc_v12_0_sw_init` sets `AMDGPU_MMHUB0(i)` only for `i <
+  hweight32(aid_mask)`. `mmhub_v4_2_0_mid_init` assigns `vmhub_funcs`
+  only inside that mask. `devm_drm_dev_alloc` zeroes `adev`.
+- [Phase 2] `ih_v7_0_node_id_to_die_name` uses `mid_id = node_id >> 3`
+  for IH 7.1.0, with MID0 = 0 and MID1 = 8.
+- [Phase 3] `git blame`: divisor and print call from `4c5f7d73883355`
+  (2025-12-10). `git merge-base --is-ancestor` exit 0.
+- [Phase 3] `git log --grep="vmhub selection"` and `--grep="MID1"` on
+  `drivers/gpu/drm/amd/amdgpu/` did not find this fix. File tip in this
+  tree is `e3e7fdece7069` (2026-10-01).
+- [Phase 3] Philip Yang’s prior commit on this file: `8efa1a11e160d`.
+- [Phase 4] lore.kernel.org query returned 403. `b4 dig` not run: commit
+  is not in this repo. Patch body matched the 2026-08-21 amd-gfx copy
+  and the 2026-09-10 drm-next-7.4 pull. Yocto cgit lists the commit on
+  2026-08-25. No NAK seen. `ecd17ee160194` in the diff index line is a
+  blob id, not a commit SHA.
+- [Phase 5] `.process = gmc_v12_1_process_interrupt`; installed from
+  `gmc_v12_0_early_init` for `IP_VERSION(12, 1, 0)`. VMC/UTCL2 fault and
+  retry IRQs registered in `gmc_v12_0_sw_init`.
+- [Phase 5] `amdgpu_ih_decode_iv_helper` sets `node_id` from IH dword 3.
+  `amdgpu_vm_handle_fault` returns false except on successful SVM
+  restore, so the status path still runs. `kgd2kfd_vmfault_fast_path`
+  returns false on the primary ring.
+- [Phase 5] `SOC_V1_0_IH_CLIENTID_VMC` is 0x12. Discovery attaches
+  `ih_v7_0_ip_block` for OSSSYS 7.0.0 and 7.1.0.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Line 131 is still `node_id /
+  4`. Line 240 is still the unchecked call. Context matches the patch.
+- [Phase 8] Unprivileged GPU work can raise a VM fault. Oops severity is
+  from the NULL `vmhub_funcs` call on an uninitialized hub, verified in
+  source. Harm of an MMIO offset-0 RMW is UNVERIFIED beyond the zeroed
+  offsets.
+- UNVERIFIED: lore thread URL, full reviewer list from `b4 dig -w`,
+  stable-list discussion, and whether register 0 reads back non-zero on
+  this GPU.
 
-**YES**
+ drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
- arch/powerpc/boot/dts/ac14xx.dts   | 13 -------------
- arch/powerpc/boot/dts/mpc5121.dtsi |  6 +++++-
- 2 files changed, 5 insertions(+), 14 deletions(-)
-
-diff --git a/arch/powerpc/boot/dts/ac14xx.dts b/arch/powerpc/boot/dts/ac14xx.dts
-index 5d8877e1f4ad9..05fcf08df1ca6 100644
---- a/arch/powerpc/boot/dts/ac14xx.dts
-+++ b/arch/powerpc/boot/dts/ac14xx.dts
-@@ -148,19 +148,6 @@ clock@f00 {
- 			compatible = "fsl,mpc5121rev2-clock", "fsl,mpc5121-clock";
- 		};
+diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
+index 5d0d316fa94e0..d1c279104d7eb 100644
+--- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
+@@ -100,6 +100,23 @@ static int gmc_v12_1_vm_fault_interrupt_state(struct amdgpu_device *adev,
+ 	return 0;
+ }
  
--		/*
--		 * GPIO PIC:
--		 * interrupts cell = <pin nr, sense>
--		 * sense == 8: Level, low assertion
--		 * sense == 2: Edge, high-to-low change
--		 */
--		gpio_pic: gpio@1100 {
--			gpio-controller;
--			#gpio-cells = <2>;
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--
- 		sdhc@1500 {
- 			cd-gpios = <&gpio_pic 23 0>;	/* card detect */
- 			wp-gpios = <&gpio_pic 24 0>;	/* write protect */
-diff --git a/arch/powerpc/boot/dts/mpc5121.dtsi b/arch/powerpc/boot/dts/mpc5121.dtsi
-index a278fb7b9e711..9c5dacb94b924 100644
---- a/arch/powerpc/boot/dts/mpc5121.dtsi
-+++ b/arch/powerpc/boot/dts/mpc5121.dtsi
-@@ -146,10 +146,14 @@ pmc@1000 {
- 			interrupts = <83 0x8>;
- 		};
++/*
++ * NodeID definition in interrupt cookie for gmc v12.1.0
++ *
++ * DIE		IH Cookie NodeID
++ * MID0		0x0
++ * AID0		0x1
++ * AID0.XCD0	0x2
++ * AID0.XCD1	0x3
++ * AID0.XCD2	0x4
++ * AID0.XCD3	0x5
++ * MID1		0x8
++ * AID1		0x9
++ * AID1.XCD0	0xA
++ * AID1.XCD1	0xB
++ * AID1.XCD2	0xC
++ * AID1.XCD3	0xD
++ */
+ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
+ 				       struct amdgpu_irq_src *source,
+ 				       struct amdgpu_iv_entry *entry)
+@@ -128,7 +145,7 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
  
--		gpio@1100 {
-+		gpio_pic: gpio@1100 {
- 			compatible = "fsl,mpc5121-gpio";
- 			reg = <0x1100 0x100>;
- 			interrupts = <78 0x8>;
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
- 		};
+ 	if (entry->client_id == SOC_V1_0_IH_CLIENTID_VMC) {
+ 		hub_name = "mmhub0";
+-		vmhub = AMDGPU_MMHUB0(node_id / 4);
++		vmhub = AMDGPU_MMHUB0(node_id / 8);
+ 	} else {
+ 		hub_name = "gfxhub0";
+ 		if (adev->gfx.funcs->ih_node_to_logical_xcc) {
+@@ -237,6 +254,11 @@ static int gmc_v12_1_process_interrupt(struct amdgpu_device *adev,
  
- 		can@1300 {
+ 	amdgpu_vm_update_fault_cache(adev, entry->pasid, addr, status, vmhub);
+ 
++	if (!hub->vmhub_funcs || !hub->vmhub_funcs->print_l2_protection_fault_status) {
++		dev_warn_once(adev->dev, "vmhub %d print fault status func not defined\n", vmhub);
++		return 0;
++	}
++
+ 	hub->vmhub_funcs->print_l2_protection_fault_status(adev, status);
+ 
+ 	return 0;
 -- 
 2.53.0
 
