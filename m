@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869139;
-	b=2UEz992BFMaGyY9OQAndW1ZdRXbkvbpkNPWnBP8/G+k+4bExqn1zkTtrE3nDSxUSfxwS
-	 0VyuyzGJYR5GP65y14wXMTP/HZaTFLal+6lGa0LMOz+JDYI6pAwgp9lvAfRso0JCdc2qg
-	 kEnGFFx7Qjksxf+kUlsn8UAvLygehrJdgaIm8KMxMHbZDGnY4S+gHdjLCWIgeoTF+3ceg
-	 KE1Yz1Gpgir3QKRjMlvo0SC/nMAw0XuT+qlLc/TjbkyH30LoS3ZZDX9Z5V/aA/4NCJaAI
-	 E6pjwl209+i/vYaNPc+9Oyw7TxItcXfvfN+lJuyJGX01slPhiSAaeM1wdvb51U3wIAw==
+	t=1797869141;
+	b=4Z/JYvUn5lA/66jSVpt891nWL2qvFgcsoPKDs3xgMDJMchC+bKsm0KqFumAGHAehRIz4
+	 IR6tzMqj692X6d7XydLMSLLf6BLe161feS86zg+PWlylqJLyD1JccMMpHpLF+L1WNaohP
+	 w7R3+bcCq9d6wW+cMhrWz8LFztK6mA52rpaXQiFhqD6xdqkk45FC79K8krGlI+QFFMXaf
+	 3ZaR2pYQJIIrOHbJ7OOnfr86Ne5M1bditj74ZwvGs5s6cf+hjn4KeFGTnlHiQ4mCvpAYM
+	 NAUqgZ9IRSqSwlKrPMUHJYSbIDcnIwI3butthjucjOXYZXtMlOMQx8ZgJ0ja0s9RNCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rmisT9EnN5P1cuojvlSR3CtFQMEkdAtWZdGzi483c0Y=;
-	b=uZOr1KpFW0gSuIk2eBLdDq/fgdclsAQi22Rr60xQS5ACq8Bbq647WW7i2n7boaH6pvlu
-	 moL9n+RV0fO9/F6DAOKmWD+AE8+QWAm9QhAevJwuGHMfnbiyHC99G1TR2SPrxEezceY3k
-	 hCFyT/EpA6yTAURe/mX6gW0v7N2SLFT29ZXaTd5xCdERyBnUBZwQNfpuqwsT2Qfcmexq+
-	 KPhsvrggSBgwIqPKc5GHZ22tWrWhMR1VBIKZn/OL/KbhUVl1jUxLOq3CdkQExxAZSb+n2
-	 WWeLLAptQgbSaOS3+2r3YTzx2nQlJA3hTPl6H7mk+gQofufm7pGfczkM5h4iYDMUGgA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rRjNv3ERHUB1qmgbB+Vp3NveaPxg2OE75ORQuApNM5Q=;
+	b=hCVrEyVUlKvwdOHyM2jTNxP2wZ5jj8eqR0yZAUtzBoLkoG61bakyp6y1hz6RtmnM+7SN
+	 sIQXu1so24iLZ8xx0leGxwheyBKn1J/XnRze8yBAFxkPyBda7N9b/XenSzooCigO85ucP
+	 pBSjIQB952vMhh45m0gX2kFsqvL52yWT/iz4/e2jvEs2hbbFjoknCnX/D+BjNQeTawm15
+	 TbtWjvBcq0waGLAk0gG220n4rnYvnkUGI1U7mo4e5d7wI67IrW/o3W3YGX0upbP9RyX4z
+	 BO7bazg2ABHKqekKMSYgKTGrN/Ie4fkKr4T/qpAiEk5MRAQpnCFjRsotFJV3RsPe6Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2vayjz9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts93f7tK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD9F606A31A;
-	Mon, 21 Dec 2026 16:05:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B50FC606A31A;
+	Mon, 21 Dec 2026 16:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2vayjz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69AA81F000DB;
-	Mon, 21 Dec 2026 16:05:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts93f7tK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014641F000DB;
+	Mon, 21 Dec 2026 16:05:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869138;
-	bh=rmisT9EnN5P1cuojvlSR3CtFQMEkdAtWZdGzi483c0Y=;
+	s=korg; t=1797869141;
+	bh=rRjNv3ERHUB1qmgbB+Vp3NveaPxg2OE75ORQuApNM5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2vayjz9EO5jCA7e98BAD9XLhAT3y+k3t1bTSp1/r6X1fYWezidIltgJRXE/le3FA
-	 Q8ATYTT9iSWRhMOGw4GgfRq4ykGPy7uyOdxuuT70aHL4fOhjmXtOKzmMP9Jk39d/CA
-	 cBHUxYDEN0TU/ywvwQRfkC8YxK8Rx7exo+WGpSI0=
+	b=ts93f7tKU6AVrt1vB9FzrAb8iECYqtrvL+/J4nRDktpDuw7PZNfrGtwwoSUq8AgIj
+	 wEy81YGg26swFDQtjkk7HQbvn5v6XgXj2kpsGw9cMYmpP4QwhfBQWo+1cXNAoB0Fwn
+	 zsMcscj1YU9KfJq9iZrUFR0x55bdYnhKf9nJH66g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arun R Murthy <arun.r.murthy@intel.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
+	Martin Hodo <martin.hodo@intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Shekhar Chauhan <shekhar.chauhan@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 278/359] drm/i915/scaler: Prune YUV420 modes against the max source width
-Date: Mon, 21 Dec 2026 16:52:58 +0100
-Message-ID: <20261221155112.506110137@linuxfoundation.org>
+Subject: [PATCH 7.3 279/359] drm/i915/perf: Enable the stream before installing its fd
+Date: Mon, 21 Dec 2026 16:52:59 +0100
+Message-ID: <20261221155112.528972703@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -63,47 +64,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Arun R Murthy <arun.r.murthy@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 4f22cd49c9f476c51005b3779412c23076fccfbd ]
+[ Upstream commit 164ea2714c8ce1b9c773866141d46ac2dede0f98 ]
 
-skl_scaler_mode_valid() compares the mode's hdisplay against the pipe
-scaler maximum source height instead of the maximum source width, so
-single pipe YUV420 modes are pruned against the wrong limit.
+Enable the stream before installing the fd. Once the fd is visible
+to userspace, file operations can run concurrently with this thread
+and they only take stream->lock, which is not held here. In
+particular, an I915_PERF_IOCTL_DISABLE racing with the middle of
+i915_perf_enable_locked() could clear stream->enabled and cancel a
+poll timer that has not been started yet, leaving the stream with
+enabled == false and the timer armed. Nothing would then cancel that
+timer before the stream is freed on release.
 
-Compare against max_w instead of max_h.
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
 
-Fixes: 3347b55f2c6c ("drm/i915/xe3lpd: Prune modes for YUV420")
-Signed-off-by: Arun R Murthy <arun.r.murthy@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Link: https://patch.msgid.link/20261008041809.3674538-1-arun.r.murthy@intel.com
-(cherry picked from commit d5f50c71463af064fe1a092c44c575cfe1c7635f)
+Fixes: 2db609c01495 ("drm/i915/perf: Replace gt->perf.lock with stream->lock for file ops")
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
+Link: https://patch.msgid.link/20261209222623.4080906-5-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit ebc05515b3f1735896e8b4adb5bb8e6b523b70e3)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/skl_scaler.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/i915/i915_perf.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/skl_scaler.c b/drivers/gpu/drm/i915/display/skl_scaler.c
-index 7994b983d509d..7e65c4fffbc0c 100644
---- a/drivers/gpu/drm/i915/display/skl_scaler.c
-+++ b/drivers/gpu/drm/i915/display/skl_scaler.c
-@@ -145,7 +145,7 @@ skl_scaler_mode_valid(struct intel_display *display,
+diff --git a/drivers/gpu/drm/i915/i915_perf.c b/drivers/gpu/drm/i915/i915_perf.c
+index 19b82427aa412..96823dcd3fae2 100644
+--- a/drivers/gpu/drm/i915/i915_perf.c
++++ b/drivers/gpu/drm/i915/i915_perf.c
+@@ -3900,15 +3900,25 @@ i915_perf_open_ioctl_locked(struct i915_perf *perf,
+ 	if (param->flags & I915_PERF_FLAG_FD_NONBLOCK)
+ 		f_flags |= O_NONBLOCK;
  
- 	if (num_joined_pipes < 2 && output_format == INTEL_OUTPUT_FORMAT_YCBCR420) {
- 		skl_scaler_max_src_size(display, &max_w, &max_h);
--		if (mode->hdisplay > max_h)
-+		if (mode->hdisplay > max_w)
- 			return MODE_NO_420;
++	/*
++	 * Enable the stream before installing the fd. Once the fd is visible
++	 * to userspace, file operations can run concurrently with this thread
++	 * and they only take stream->lock, which is not held here. In
++	 * particular, an I915_PERF_IOCTL_DISABLE racing with the middle of
++	 * i915_perf_enable_locked() could clear stream->enabled and cancel a
++	 * poll timer that has not been started yet, leaving the stream with
++	 * enabled == false and the timer armed. Nothing would then cancel that
++	 * timer before the stream is freed on release.
++	 */
++	if (!(param->flags & I915_PERF_FLAG_DISABLED))
++		i915_perf_enable_locked(stream);
++
+ 	stream_fd = anon_inode_getfd("[i915_perf]", &fops, stream, f_flags);
+ 	if (stream_fd < 0) {
+ 		ret = stream_fd;
+-		goto err_flags;
++		goto err_enable;
  	}
  
+-	if (!(param->flags & I915_PERF_FLAG_DISABLED))
+-		i915_perf_enable_locked(stream);
+-
+ 	/* Take a reference on the driver that will be kept with stream_fd
+ 	 * until its release.
+ 	 */
+@@ -3916,6 +3926,8 @@ i915_perf_open_ioctl_locked(struct i915_perf *perf,
+ 
+ 	return stream_fd;
+ 
++err_enable:
++	i915_perf_disable_locked(stream);
+ err_flags:
+ 	if (stream->ops->destroy)
+ 		stream->ops->destroy(stream);
 -- 
 2.53.0
 
