@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874461;
-	b=iROPZSGw9clb1aZhODExA6VnXawhFeKVjthV+muhPJNmkB1Pf3vAwPOufsZ1NoPHKndF
-	 xD3I+luLUtIG/BrRy+Lf72mqqGHkeJRwJq0PXB3gfgCMlq7xNxfKKu6B6arNnpC5imHg2
-	 I5YWV1N0iQ0MxImL6ilRjrzeKiGdPTohQGywb30xnW7Thgs+/iPQ6CC+JfVdI81w7X6lQ
-	 5xdIXlXdbD3KaFa4ntBJEdHh4xSgZ5hqide5DpxsG5De3eAoAl2yRU3LJQn/OL8RMRwsj
-	 9LW3FJ4uBH543oUVcbC6dcA0RDTuS/loBBmZQr2slkN4C9snUks2mJd7K5297kO0Y4g==
+	t=1797874462;
+	b=T78bVWELI+bJsE+KYNVD5OcE9GPP+tV+6/HTiC+zReik6TnH7bccejMJQMbNKSKtSF0K
+	 liTzDfGd/s0i6vyRxKjEXKDrNAhpmm3HGLmPXSv8QyHpfglo8cB9GLQ4e+tmAaMQ1/d+g
+	 HjE/+0XYYrXVz7HpKPMWiT5yvuoVu1sUtBZfj1tyYJChiIU283V+vTeH/iJeF1iTJYOjC
+	 YP3kaZ60Pr4bkZFIWUc8WAjR7yECgzL0AeKIvp2ODElsEsQUD5KEkfHk6zd/n8BHoAH/7
+	 QeyUkIqbVgoaQN8Z8oiOg+ESLXCdmZ5L48KaoXrf74oqW8I19PxDS63ogbrYjKQvJxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874462;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O5mEdeeIALwHo3im7iJ3aYDE20FiftI1y06fMnQiK9Q=;
-	b=4J1o+m9YR23LoVEEXDQGg/BZJqIeqtIam4gaTwPt0P9VSTjS7Hygu/mFa3p1+lTY57cK
-	 kh/dijJtExKFiw1ai7fhIiAoxcASBW6Zj3U94tdotL1fUDd+TCXOSGwOBM4bzQNWgc2iS
-	 RaiFt9wSTNNhEygx5gDvR39LBPIR/B/UK1hsytAYC8en0wTKD3JD/h7w/6VMjLSURlfG7
-	 Dd8jZ8yk0DX244nQOX0H6u7eT8TVNtxVrpU6VfSoc2+u/5wNq014vshe+uqccs090RiG9
-	 vDiAaKupOJ9KT01tEdlZ7V11QEqfT1gI094EvDwXM2IRFxY/GK/edGOScLkPfbsbL1g==
+	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
+	b=JOGZEJVKeandsQJgM3TARCJcJD9NL4O3Ph/iMNuBLrBkyE5I1t0v4qJPZuv0l0Fj2MDe
+	 ZKmI4LMuFwUzC+VOyDQ2EyyDvG/MNWF2XwqyxTrfgnVYC3bD/uY9nGflXJ+r+PblL5C2q
+	 +7TyEQLYduddVfV5IgRoBUuEEkQARaOKH6OHmK0NZJP6OytkC7iaqsMl/ZnnaATG6tLTH
+	 FsxSMARGg/PxT54V1w7nsUB9N9HSNhXmP5JiFWybTyfoB7KvclJujSf5u2A2mpi11hCOA
+	 UNLa/ARMTIS3SzIfN+74Y4ZTil0DLuLR4AMRJ81FVup1qCLSOmz7ywEnqHPgA2I8kGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG+WgBNx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534E260A86C0;
-	Mon, 21 Dec 2026 17:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C201660A86CB;
+	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HG+WgBNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8D51F000DA;
-	Mon, 21 Dec 2026 17:34:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261E1F000D9;
+	Mon, 21 Dec 2026 17:34:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874461;
-	bh=O5mEdeeIALwHo3im7iJ3aYDE20FiftI1y06fMnQiK9Q=;
+	s=k20260515; t=1797874462;
+	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HG+WgBNxOv/qjvVVbItVXOhNncIXzImOFdYc/FH4e3R1KwYPU9YU7oRptZSgNn7k+
-	 5ZPqF6N7PY3naweB5Xcnoomuv/TCUbztsAedNQ147nxXiJoPPTnQC2oKP25naiGlIJ
-	 dzylRNX4kXfq9kndYndcWfBn0+EOeMfPkSHXCIKMF5RGcRV7+LerEOlirx1ajfEkRt
-	 CeEcqCrKihtwULAbTxTdvSeFVLIC00R2IGR0drARNcipPEHGc4qPxS4ZHEWhCbseCw
-	 NaQnRzebFb+0mEYwIrFnBvv6V7+B8Gni8Cr9IyZ6bfpZGAmG3rz4GKGZLe41klQklY
-	 1TVWpv4esuZ2Q==
+	b=ffXYodKpB0/tuap8o4NU1Nh1RqiQyhpaaoi2U4znaRaBxyAvMzo17iuEPOw5Vg/jg
+	 60D3JBm/GQRC5dQnUpHqKn6itOQD8p00f/lt/tP27pSWRK8aRT0xjv422Z52AcMqwN
+	 muen/mDlpZz47PqJEKcARRsolRkEVfs5BBa1FaNF2c/O9RrXFO/8BuyUPIAtsN0SxG
+	 Cpf4tdg1GJB7xjFqNPcotb/JKAnZqJg9YsHVIuT2ikHO05qP4vGr+vm1O5k+6kflZS
+	 4RG7B8cWdXnMVCWXM6wMYWHsOc98z/XrhghKFcYBvGTwlAVywHNjFKcOOAIzxQUmra
+	 1V20Shco80MKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Narcisa Vasile <narcisav.kernel@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Avi Weiss <thnkslprpt@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: net: gro: fix OOB access when under-coalescing
-Date: Mon, 21 Dec 2026 11:59:52 -0500
-Message-ID: <20261221171316.1184659-677-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] fs: clamp FIONREAD result to int range
+Date: Mon, 21 Dec 2026 11:59:53 -0500
+Message-ID: <20261221171316.1184659-678-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,286 +71,312 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Narcisa Vasile <narcisav.kernel@gmail.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 7bc21b740291c06b6437fd7ed7fab2d707b35cff ]
+[ Upstream commit d87631c337258a90e10ffa76eb76bb5b5d559a40 ]
 
-When more packets than expected are received, num_pkt
-could index beyond the end of the array. Add a check to prevent
-OOB access.
+FIONREAD returns the difference between the file size and the current
+position in an int. When the difference is outside the int range, the
+result wraps, so a file with 4 GiB remaining can be reported as empty.
 
-Continue receiving until the FIN is received to obtain
-the total packet count. This helps diagnose issues by
-distinguishing the cases where no coalescing happened from
-the partial-coalescing cases that didn't meet the test check.
+Clamp the result to the signed int range before returning it to userspace.
+Preserve negative counts for file positions past EOF.
 
-Signed-off-by: Narcisa Vasile <narcisav.kernel@gmail.com>
-Link: https://patch.msgid.link/20260916010029.50911-1-narcisav.kernel@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7bc21b740291` to the checked-out **Linux v7.3.6** tree. Its
-GRO selftest reads an expected-payload array before validating the
-packet count. The patch applies cleanly, prevents the out-of-bounds
-read, and still reports how many packets arrived. The benefit is
-confined to people running the selftest, and the regression risk is very
-low.
+**Backport `d87631c33725` to the checked-out v7.3.6 tree.** Its regular-
+file FIONREAD handler can report zero with 4 GiB left to read. On the
+running host kernel, I observed the ioctl succeed with a count of zero,
+then read a byte from the same file descriptor. The checkout contains
+the exact faulty expression. The patch applies cleanly, compiles against
+the checkout, and preserves every count the existing `int` result can
+represent.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message forensics
 
-- **1.1 Record:** The subsystem is `selftests: net: gro`, the action is
-  `fix`, and the stated intent is to prevent an out-of-bounds read when
-  GRO delivers more packets than the test expects.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Narcisa
-  Vasile <narcisav.kernel@gmail.com>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and one `Link` to the [original patch submission](
-  https://patch.msgid.link/20260916010029.50911-1-
-  narcisav.kernel@gmail.com).
-- **1.3 Record:** The author identifies the received-packet counter as
-  the unchecked index. She wants the receiver to continue through FIN so
-  the final count distinguishes partial coalescing from no coalescing.
-  The message gives no affected version, crash trace, or observed crash.
-- **1.4 Record:** This is an explicit memory-safety fix. More useful
-  failure diagnostics are a secondary benefit.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `fs`, action `clamp`. The patch bounds the
+regular-file FIONREAD result before writing it to userspace. |
+| 1.2 Tags | `Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>` · `Link:
+https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com`
+· `Reviewed-by: Jan Kara <jack@suse.cz>` · `Signed-off-by: Christian
+Brauner (Amutable) <brauner@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The file size and position yield a difference that can
+exceed the signed `int` output range. Narrowing can make a nonempty file
+appear empty. The author gives 4 GiB as a concrete example and
+explicitly preserves negative counts past EOF. The message names no
+affected release. |
+| 1.4 Hidden fix | The bug is explicit. The subject describes the remedy
+and the body identifies an observable wrong answer. |
 
-### Phase 2 — Diff
+## Phase 2 — Diff analysis
 
-- **2.1 Record:** One hunk changes `check_recv_pkts()` in
-  `tools/testing/selftests/net/lib/gro.c`, with two lines added and one
-  removed.
-- **2.2 Record:** Previously, every non-FIN packet prompted a comparison
-  with `correct_payload[num_pkt]`. The new left operand, `num_pkt <
-  correct_num_pkts`, short-circuits that comparison and guards the
-  diagnostic read inside the branch. Extra packets still contribute to
-  the byte and packet totals. The FIN break and final count check
-  already existed. [Local receive loop](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1186)
-- **2.3 Record:** The logical and physical bounds differ. The caller
-  allocates four slots, while individual cases expect one to four
-  packets. A surplus packet can therefore read a slot outside that
-  case’s expectations while still inside the array. A fifth non-FIN
-  packet indexes beyond the array itself. [Array
-  size](/home/sasha/linux-cve/tools/testing/selftests/net/lib/gro.c:96)
-  · [Caller allocation](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1568)
-- **2.4 Record:** The guard uses the bound supplied by every caller.
-  Valid entries still receive geometry checks, and an excess packet
-  count still fails the test. The hunk changes no allocation, locking,
-  interface, or kernel packet-processing code.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `fs/ioctl.c`, with 3 insertions and 2
+deletions. Two hunks affect one include and one function,
+`do_vfs_ioctl()`. |
+| 2.2 Before and after | The first hunk includes `<linux/minmax.h>`. The
+second changes the normal regular-file path from writing
+`i_size_read(inode) - filp->f_pos` directly to bounding that difference
+in `loff_t` before `put_user()` writes the `int`. |
+| 2.3 Mechanism | Signed integer narrowing at the userspace boundary. A
+positive difference above `INT_MAX` now yields `INT_MAX`. A difference
+below `INT_MIN` yields `INT_MIN`. Values between the bounds pass
+through, including zero at EOF and `-1` one byte past EOF. |
+| 2.4 Quality | The comparison happens at the width of the file offsets.
+The patch keeps the existing file-type guard, ioctl number, output type,
+and user-copy operation. The compatibility exposure is confined to
+callers observing formerly wrapped values. [Local FIONREAD
+handler](/home/sasha/linux-cve/fs/ioctl.c:549) · [Clamp
+implementation](/home/sasha/linux-cve/include/linux/minmax.h:181) |
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both unchecked reads to Coco Li’s
-  `7d1575014a63`, `selftests/net: GRO coalesce test`. The original
-  source contains the reads. Ancestry checks place their introduction in
-  the v5.15 development cycle and confirm the introducing commit is in
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Blame and
-  inspection of the introducing commit independently establish
-  provenance.
-- **3.3 Record:** `8888bf4fb980` moved the helper for reuse.
-  `69a4e74e4cc4` added separate over-coalescing accounting. Neither
-  supplied the bounds check. The recent local change `bedf11540c68`
-  removed an unused variable.
-- **3.4 Record:** Narcisa Vasile also authored the adjacent BIG TCP
-  selftests change, `9a483b60a0ad`. The local networking maintainer
-  entry lists committer Jakub Kicinski. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:19014)
-- **3.5 Record:** The BIG TCP commit is absent from local `HEAD`. The
-  guard uses variables already present here, applies cleanly, and
-  compiles independently of that commit.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Blame points to `0a061743af93`, but its diff shows that it
+**moved** the existing subtraction. The same subtraction and `int __user
+*` destination are visible in `1da177e4c3f4`, the Linux 2.6.12-rc2 Git
+import. That establishes a lower bound on the bug’s age. Its original
+introduction predates or coincides with that snapshot. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The historical
+source and the local handler independently establish applicability. |
+| 3.3 Related history | `0a061743af93` changed FIONREAD dispatch for
+devices. `19bbfe7b5fcc` added the anonymous-inode guard. Both are
+ancestors of local `HEAD`. Neither bounds the count. |
+| 3.4 Author | The scoped `fs/` author history also found Avi Weiss’s
+unrelated Btrfs fix `d0285dfbc3b4`. The local VFS entry lists Christian
+Brauner as a maintainer and Jan Kara as a reviewer. Both participated in
+this patch. [VFS maintainers](/home/sasha/linux-cve/MAINTAINERS:10061) |
+| 3.5 Dependencies | No prerequisite backport identified. The local tree
+provides `clamp_t`, `loff_t`, and both integer limits. The full source
+file matches the candidate’s parent, and the patched file compiled. |
 
-### Phase 4 — Mailing-list evidence
+## Phase 4 — Mailing list and external research
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. The matched thread contains the submission and an
-  automated application notice. It contains no review objection,
-  requested revision, or stable nomination. [Patch thread](https://lore.
-  kernel.org/netdev/20260916010029.50911-1-narcisav.kernel@gmail.com/T/)
-- **4.2 Record:** Recipients included Jakub Kicinski, David Miller, Eric
-  Dumazet, Paolo Abeni, Shuah Khan, original test author Coco Li, and
-  the netdev, linux-kselftest, and linux-kernel lists. The commit
-  carries no formal review or test trailer. [Original submission](https:
-  //patch.msgid.link/20260916010029.50911-1-narcisav.kernel@gmail.com)
-- **4.3 Record:** An automated review of the BIG TCP patch identified
-  the unchecked access as a pre-existing issue. Vasile confirmed the
-  finding and said she had sent a separate fix. This documents how the
-  defect was found. The correspondence gives no field incident or
-  affected-user count. [BIG TCP review thread](https://lore.kernel.org/n
-  etdev/20260913052419.77910-1-narcisav.kernel@gmail.com/T/)
-- **4.4 Record:** The BIG TCP series went through multiple revisions.
-  The bounds fix was submitted separately as a single patch, consistent
-  with the local dependency check. [Author’s discussion](https://lore.ke
-  rnel.org/netdev/20260913052419.77910-1-narcisav.kernel@gmail.com/T/)
-- **4.5 Record:** Two stable-list archive searches, by subject and by
-  `correct_payload` with `under-coalescing`, returned no matches. This
-  result carries no weight in the technical verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the submission by patch ID.
+It found one revision, v1, dated October 31, 2026. The three-message
+thread contains Jan Kara’s review and Christian Brauner’s maintainer
+reply. It contains no objection, revision request, or stable nomination.
+[Original submission](https://patch.msgid.link/20261031072208.3096100-2-
+thnkslprpt@gmail.com) · [Review](https://lists.openwall.net/linux-
+kernel/2026/11/05/1763) |
+| 4.2 Review coverage | `b4 dig -w` identified Brauner, Alexander Viro,
+Kara, and the `linux-fsdevel`, `linux-api`, and `linux-kernel` lists
+among the original participants. Kara supplied the `Reviewed-by`.
+[Maintainer reply and recipients](https://lists.openwall.net/linux-
+kernel/2026/11/05/3539) |
+| 4.3 Bug report | The commit link leads to the patch itself. The
+submission describes the false-zero case. The thread gives no
+independent reporter, affected-user count, or test result. I verified
+the observable failure separately. |
+| 4.4 Series | `b4` found a single patch, and Brauner identified it as
+`[1/1]`. The subsequent VFS pull request also describes the 4 GiB
+failure. [Maintainer reply](https://lists.openwall.net/linux-
+kernel/2026/11/05/3539) · [VFS pull request](https://lore.kernel.org/all
+/20261110-vfs-7.4-rc3.fixes-a971ed79be85@brauner/) |
+| 4.5 Stable discussion | I found no stable-specific rationale or
+objection for this change. The October–November stable-archive search
+returned five subjects mentioning FIONREAD, all concerning a different
+sockmap issue. This finding is limited to the searches performed. |
 
-### Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `check_recv_pkts()` is the only modified function.
-- **5.2 Record:** Its sole direct caller is `gro_receiver()`, with 34
-  calls across test cases. Each passes the same four-slot array and a
-  case-specific count. [Receiver dispatch](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1585)
-- **5.3 Record:** The helper calls `recv()`, uses `recv_error()` on
-  receive failure, logs lengths with `vlog()`, and uses `error()` to
-  report packet-count or geometry failures. [Receiver
-  implementation](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1161)
-- **5.4 Record:** The Python test runner starts the GRO binary with
-  `--rx`. Its `main()` dispatches to `gro_receiver()`, which opens a raw
-  packet socket and invokes the checker. The affected read executes in
-  the userspace test process. [Python runner](/home/sasha/linux-
-  cve/tools/testing/selftests/drivers/net/gro.py:187) · [C entry
-  point](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1881)
-- **5.5 Record:** The sibling `check_capacity_pkts()` already bounds its
-  `flow_order[num_pkt]` write while continuing to count packets. The two
-  uses of `correct_payload[num_pkt]` are both covered by the candidate
-  guard. [Capacity checker](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1237)
+| Step | Record: |
+|---|---|
+| 5.1 Function | `do_vfs_ioctl()` is the only modified function. |
+| 5.2 Callers | The native `ioctl` syscall calls it after descriptor
+validation and the security hook. The `CONFIG_COMPAT` ioctl default path
+calls it after its corresponding checks and pointer conversion. [Native
+call](/home/sasha/linux-cve/fs/ioctl.c:583) · [Compat
+call](/home/sasha/linux-cve/fs/ioctl.c:638) |
+| 5.3 Callees | The affected branch reads the inode size through
+`i_size_read()`, subtracts the file’s `loff_t` position, and writes
+through `int __user *` with `put_user()`. Nonregular files and inodes
+marked `S_ANON_INODE` take the existing `vfs_ioctl()` branch. [Dispatch
+and output](/home/sasha/linux-cve/fs/ioctl.c:549) |
+| 5.4 Reachability | A process with an accessible regular-file
+descriptor can reach the calculation through an ordinary FIONREAD ioctl.
+I exercised this path as effective UID 1000. |
+| 5.5 Similar patterns | A search under `fs/` found this exact
+subtraction only in `fs/ioctl.c`. The pipe FIONREAD handler sums queued
+pipe-buffer lengths. It uses a separate calculation. [Pipe
+handler](/home/sasha/linux-cve/fs/pipe.c:700) |
 
-### Phase 6 — Local applicability
+## Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, the Makefile
-  reports `7.3.6`, and `HEAD` is `1a0388846138`. The unchecked read is
-  present at [gro.c line 1214](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:1214).
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 92-line
-  offset. The exact patch compiled against this checkout without edits.
-- **6.3 Record:** The local over-coalescing fix handles too few packets
-  with the expected byte total. Inspection of the current loop confirms
-  that a surplus packet still reaches the unchecked comparison.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
+commit `1a0388846138`. Its FIONREAD branch writes the unbounded
+subtraction to the caller’s `int`. [Local faulty
+line](/home/sasha/linux-cve/fs/ioctl.c:553) |
+| 6.2 Backport difficulty | Clean application. `HEAD:fs/ioctl.c` and the
+upstream parent’s file have identical blob ID `1c152c2b1b67d`. `git
+apply --check` passed. The patched translation unit compiled with the
+checkout’s x86-64 headers and kernel compiler flags. |
+| 6.3 Equivalent fix | The local FIONREAD history shows the earlier
+dispatch fix. Direct inspection confirms the narrowing remains in the
+current handler. |
 
-### Phase 7 — Subsystem
+## Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT** for networking validation. The affected
-  executable is a userspace selftest built by the networking selftest
-  library. [Build definition](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/Makefile:14)
-- **7.2 Record:** The path-limited 20-commit networking-selftest history
-  showed active maintenance, including checksum, return-value, and GRO
-  helper fixes in November 2026.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE**. `fs/ioctl.o` is built into the VFS. The
+affected operation is specifically a byte-count query on ordinary
+regular files. [VFS build list](/home/sasha/linux-cve/fs/Makefile:10) |
+| 7.2 Activity | The latest 20 local `fs/` history entries show active
+maintenance. File-specific history and the matching parent blob
+establish that intervening work poses no application conflict here. |
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is people and CI systems
-  running GRO selftests from this tree.
-- **8.2 Record:** The trigger is receipt of more non-FIN packets than
-  the case expects. Existing large-packet tests send multiple segments
-  and expect coalescing. The source documents timing sensitivity, and
-  the runner retries eligible failures. Opening the receiver socket
-  requires `CAP_NET_RAW` in the user namespace governing the network
-  namespace. Trigger frequency in deployed test systems is unverified.
-  [Large-packet sender](/home/sasha/linux-
-  cve/tools/testing/selftests/net/lib/gro.c:566) · [Retry
-  handling](/home/sasha/linux-
-  cve/tools/testing/selftests/drivers/net/gro.py:362) · [Socket
-  permission check](/home/sasha/linux-cve/net/packet/af_packet.c:3412)
-- **8.3 Record:** **MEDIUM** severity. The verified defect is an out-of-
-  bounds read in the test process during a failure it is supposed to
-  diagnose. I found no evidence of a kernel crash, corruption, or
-  privilege escalation.
-- **8.4 Record:** The benefit is reliable, memory-safe failure reporting
-  for stable-tree testing. Regression risk is very low because the new
-  condition only suppresses comparisons for which the caller supplied no
-  expectation.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Programs using FIONREAD on ordinary regular files.
+The relevant condition is the distance between the current position and
+EOF, so file size alone does not determine exposure. |
+| 8.2 Trigger | The difference falls outside `INT_MIN` through
+`INT_MAX`. The result is deterministic for a fixed size and position.
+The unprivileged host test exercised both sides of the range. Workload
+prevalence is unverified. |
+| 8.3 Severity | **MEDIUM**, a demonstrably wrong userspace result. On a
+4 GiB file at offset zero, the ioctl succeeded and wrote `0`. An
+immediate read returned the byte `B`. This assessment rests on the false
+count itself. |
+| 8.4 Trade-off | **Clear correctness benefit, low regression risk.**
+Saturation keeps a large positive count positive and a far-past-EOF
+count negative. Every representable count keeps its exact value. The
+only identified compatibility concern is software relying on the old
+wraparound. |
 
-### Phase 9 — Stable decision
+The host syscall ran on `7.3.4+deb14-amd64`. The patched column comes
+from a separate executable test of the candidate expression with the
+checkout’s actual `i_size_read()` and `clamp_t` definitions.
 
-- **9.1 Record:** The evidence for backporting is the longstanding
-  unchecked read, its presence in this checkout, the clean application,
-  and focused tests of the patched receiver. The limiting factors are
-  the selftest-only scope and the absence of a full hardware run. No
-  prerequisite or conflicting local fix emerged.
-- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7) gives the
-  following results.
+| Bytes to EOF | Host ioctl output | Patched expression |
+|---:|---:|---:|
+| 4,294,967,296 | 0 | 2,147,483,647 |
+| 2,147,483,648 | −2,147,483,648 | 2,147,483,647 |
+| 0 | 0 | 0 |
+| −1 | −1 | −1 |
+| −2,147,483,649 | 2,147,483,647 | −2,147,483,648 |
+
+## Phase 9 — Final synthesis
+
+**9.1 Record:** The case for backporting rests on a directly observed
+false count, the identical faulty source in v7.3.6, a reviewed single-
+function fix, clean application, compilation, and passing boundary
+tests. The compatibility consideration is the change to previously
+wrapped results. I did not boot a patched v7.3.6 kernel or run a compat
+binary. The number of affected applications and the exact pre-Git origin
+remain unverified.
+
+**9.2 Record:** Assessment against the local [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Short-circuit evaluation guards
-both reads. The patched receiver passed focused checks. |
-| Real bug affecting users | PASS | Surplus packets can carry the
-receiver’s index beyond its four-slot array. |
-| Important issue | PASS | A concrete memory-safety defect compromises a
-diagnostic tool on its own failure path. |
-| Small and contained | PASS | One condition in one selftest function,
-+2/−1. |
-| No new feature or API | PASS | Only the bounds of an existing
-comparison change. |
-| Applies to this tree | PASS | Exact hunk applies and the patched
-executable builds. |
+| Obviously correct and tested | **PASS** | VFS review, successful
+x86-64 compilation, and 12 passing boundary cases using the candidate
+expression. |
+| Fixes a real user-visible bug | **PASS** | Successful ioctl reported
+zero immediately before a successful read. |
+| Important issue | **PASS** | False emptiness is a material correctness
+failure in an existing userspace interface. The local rules explicitly
+admit this class of practical problem. |
+| Small and contained | **PASS** | One include and one expression, 3
+insertions and 2 deletions in one file. |
+| No new feature or API | **PASS** | Existing command, argument, and
+signed `int` output. |
+| Applies to the local tree | **PASS** | Identical starting blob,
+successful application check, and successful compilation. |
 
-- **9.3 Record:** No exception category is needed. This is a direct bug
-  fix.
-- **9.4 Record:** The verified local defect and low regression risk
-  justify backporting the candidate to v7.3.6.
+**9.3 Record:** No exception category is needed. This qualifies as a
+direct bug fix.
 
-### Verification
+**9.4 Record:** Recommend backporting the upstream commit as written to
+v7.3.6.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository and `HEAD`, checked the Makefile,
-located the candidate with a date- and path-limited Git search, and read
-its full message and trailers. Initial sandbox commands could not start
-because `/tmp` had exhausted its inodes. The read-only checks succeeded
-on retry. The matching project directory had no memory index. |
-| 2 | Inspected `git show --numstat`, the complete hunk, and the local
-receiver, array declaration, and calls. Confirmed one file, +2/−1, and
-both guarded reads. |
-| 3 | Ran line-limited blame, inspected the introducing source, checked
-ancestry against v5.14, v5.15-rc1, and `HEAD`, and inspected file
-history, author history, the BIG TCP diff, and `MAINTAINERS`. Confirmed
-the origin and independence of the fix. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m`. The combined
-revision/recipient invocation was rejected, so those checks were run
-separately. Direct archive page fetches failed, but the b4 mbox and
-archive search endpoint supplied the original thread, related report,
-author reply, and stable-list search results. |
-| 5 | Semcode was unavailable. Source searches and direct reads verified
-the 34 call sites, receiver dispatch, callees, sibling checker, and raw-
-socket permission check. Initial guessed runner paths were corrected by
-locating the tracked Python runner. |
-| 6 | Checked `git describe`, Makefile version fields, tracked source,
-scoped history, and `git apply --check --verbose`. Built a temporary
-patched copy with GCC; the tracked source was untouched. |
-| 7 | Read the selftest build definition, networking maintainer entry,
-and 20 most recent commits scoped to networking selftests. |
-| 8 | Ran the patched checker under AddressSanitizer using a local Unix
-datagram pair. Matching geometry exited **0**, wrong geometry exited
-**1**, surplus packets exited **1** with the correct total, and over-
-coalescing exited **42**. A separate check supplied one expected length
-and four received packets with distinct unused-slot values. It reported
-all four and the count error without logging spurious geometry
-mismatches. |
-| 9 | Read the checked-out stable rules and confirmed the candidate is
-in upstream release-candidate history. A full NIC-backed run, real-world
-incidence, and an observed crash remain unverified. |
+## Verification
+
+- **Phase 1.** Located the commit by a path-limited subject search and
+  read its full message. Verified the author, four trailers, stated
+  failure, and past-EOF requirement.
+- **Phase 2.** Inspected `git show --numstat -p`, the local file and
+  offset types, the clamp definition, integer limits, and x86
+  `put_user()` conversion. Confirmed two hunks and the precise narrowing
+  point.
+- **Phase 3.** Ran line-limited blame, inspected the dispatch commit and
+  initial Git snapshot, checked ancestry, and searched path-limited
+  file, function, and author histories. An initial bad revision argument
+  was corrected using the import hash from the file history. Checked
+  reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, then its revision, recipient, and mbox
+  modes. The installed version required separate `-a` and `-w` calls.
+  Read all three messages and the VFS pull request. Direct archive pages
+  returned access errors. The mbox, public mail mirror, and broader
+  archive queries supplied the discussion and stable-search results.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for
+  callers, the exact subtraction, and sibling handlers. Read both
+  syscall entry points, the file-type guard, `i_size_read()`, and the
+  pipe handler.
+- **Phase 6.** Verified the exact tag, Makefile version, blob
+  identities, local history, clean patch application, and compilation of
+  the complete patched `fs/ioctl.c` in a temporary directory. Verified
+  the checkout’s file still matched `HEAD`.
+- **Phase 7.** Checked `fs/Makefile`, the VFS maintainer entry, and 20
+  path-limited `fs/` history entries.
+- **Phase 8.** Ran ten unprivileged host ioctl boundary cases,
+  independently checked the false-zero result against an actual read,
+  and ran 12 patched-expression cases covering both signed limits, in-
+  range values, and extreme file offsets. All assertions passed.
+- **Phase 9.** Read the checkout’s stable rules and confirmed mainline
+  ancestry of the candidate. The verdict uses the local source, observed
+  behavior, and scoped tests. Full patched-kernel runtime testing and
+  application prevalence remain unverified.
 
 **YES**
 
- tools/testing/selftests/net/lib/gro.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ioctl.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/lib/gro.c b/tools/testing/selftests/net/lib/gro.c
-index 1bc92e7a625f3..cd596aae191f0 100644
---- a/tools/testing/selftests/net/lib/gro.c
-+++ b/tools/testing/selftests/net/lib/gro.c
-@@ -1211,7 +1211,8 @@ static void check_recv_pkts(int fd, int *correct_payload,
- 				- sizeof(struct tcphdr) - sizeof(struct iphdr);
- 		}
- 		vlog("%d ", data_len);
--		if (data_len != correct_payload[num_pkt]) {
-+		if (num_pkt < correct_num_pkts &&
-+		    data_len != correct_payload[num_pkt]) {
- 			vlog("[!=%d]", correct_payload[num_pkt]);
- 			bad_packet = true;
- 		}
+diff --git a/fs/ioctl.c b/fs/ioctl.c
+index 1c152c2b1b67d..ecc2a4cfe6100 100644
+--- a/fs/ioctl.c
++++ b/fs/ioctl.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/syscalls.h>
+ #include <linux/mm.h>
++#include <linux/minmax.h>
+ #include <linux/capability.h>
+ #include <linux/compat.h>
+ #include <linux/file.h>
+@@ -550,8 +551,8 @@ static int do_vfs_ioctl(struct file *filp, unsigned int fd,
+ 		if (!S_ISREG(inode->i_mode) || IS_ANON_FILE(inode))
+ 			return vfs_ioctl(filp, cmd, arg);
+ 
+-		return put_user(i_size_read(inode) - filp->f_pos,
+-				(int __user *)argp);
++		return put_user(clamp_t(loff_t, i_size_read(inode) - filp->f_pos,
++					INT_MIN, INT_MAX), (int __user *)argp);
+ 
+ 	case FS_IOC_GETFLAGS:
+ 		return ioctl_getflags(filp, argp);
 -- 
 2.53.0
 
