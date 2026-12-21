@@ -1,67 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874402;
-	b=c2tSYfvbzBKayonXmHchmiOYdAJ0QodCWjlM8zh5HHTlV/4w16OSMjMi/8OxSsv1qdDa
-	 vlWxC4kASOgF99AOX6KQoCV2U3oTkf62Aw5M2rCoEZWu3/MPEjntC5xUqQgdwYLjWj9kw
-	 FsmZDTeLfD7KAna1XpmCHBdaBlhCGKhsvZWvyASYvwhH/uZhSMtKB+N5zw/CF5wQtgUlG
-	 Ri9RB77/lPbS+FNXzRe0V/aFn05i/Oiyju7hNf3Pf/6RNR4XNRIPk93c5Rvwji48cM8Dt
-	 9lO9stWGa5fWn/2hrEj8hjrh6lCC1Clugi8GnT0hWsuMyQ3OieHHwVFRYhXPJ8BQfzg==
+	t=1797874404;
+	b=kwOGA9U4Ilev7MPSmpxcU3fHcGHd0PuDwx3TfyoVayVIqMYBjq/7k4dQTLElGI8hSVyf
+	 9uzG9BMzarCorYjLkSOKwo2EPdkIMAVn7cZAXhjpigN/pCedLcr16JclSmJ4WxTrwtZMN
+	 k28Jod1fvQtxG8/HMA01b1OcKuQauNUusiM6tR72gLxYn2R7P9mr+5gmq6YBoBbkg4XS+
+	 tt+xDiH2tZmmF9gMlni+QI5n7hSrZYDv3sXokYInT1ZAyXV//XDht39lWi+LBXBGlZhog
+	 vMkShrKyptoC7N8m/YfgLT11Q/S71oqImUvl5KClpmRg6UbdEYf1ojqjli5uwZJDeUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874404;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
-	b=LaGYYbWyuJJ6fpfwlG3yhlAOuTjpa2Bo7YzELk2korHwhyrnfHKjUDEbQ+kmYP+TM7xN
-	 +8Jk0WHza6TZQ7s7NkZwO/fp9cUe4Zw4jju/qbxNKgf8qwO6h3yjWkYOPrc228fFg/oJD
-	 gKgGLLVSLJV3Ib441tXSZYAUhyc1Vo7zDEXap+hKhgVtoQ1LebMpAwHm0G2dnHyH0njeQ
-	 3bCVKFIJgEZKgix75rPEveYLanN1rsvlSEd8z+esogIC9wpd5JFZlvt2iAvGfDjpD8aOY
-	 idZrGFSeQ9cfe0HKhURNyS/86I6KdMBiiyCHZMgObUy3DW0FIkX6TaKCX+07FYzjjxg==
+	bh=9hg0hjKDW+U2BQyihV7VUOPXO94KD91IWpOWkAWYOHM=;
+	b=TRIwrBdsbKxXcMZuI7hilG4UXy1Ru62WAj4jFqflXSHe/Ls7nk5rQc438RBkQDX10A2O
+	 oiP4Vq/Dk+zJFgrXD5Jvdpd1Yi7XxKkJyWdqfFDmlxGq82U1lYy0AZh2BZ5Dl8PiAv/ch
+	 6LR90AsRRw3kM0b+mVeoxL6KKKBR0oRZeOAuZaELS45AFrjHDKUNnyrBi8ABaVj7cew0Y
+	 nndUuVvT4GlpUTbblWg3RMcms+Fxolr+x8OYT0UiT5op5810oi2nav9aVBT4VSnTFO+5m
+	 CwULPkBLjf7F6jVmAygPkO9buYnJFUYgsz3cs2b8ByHnutSGJrn+D+7jPivGZHCbwKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=er65yGHb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBED1609F199;
-	Mon, 21 Dec 2026 17:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00C3609F1B3;
+	Mon, 21 Dec 2026 17:33:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i6rD98bI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0416F1F000DC;
-	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=er65yGHb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C18E1F000DE;
+	Mon, 21 Dec 2026 17:33:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874401;
-	bh=iHj+zEhBSc+xm4CmJRJxvLZqb1G/nfoGctOpUXDUpIU=;
+	s=k20260515; t=1797874403;
+	bh=9hg0hjKDW+U2BQyihV7VUOPXO94KD91IWpOWkAWYOHM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i6rD98bIWkGwKn6CC6Qnm9h0WyLqulMnF/+PK4tbTX2uTPf5JMqMuBEuiRyGkfPFg
-	 oVTFwACocHmjUl0KZS4/RkzDI8/RltrVQsYkvgXqZb+xOKn+vQ0iZII926ZNhSBqs3
-	 C+bOudh3aoUocOYjbHOmXr10+pv5CgdsnSojOnk5MWm58OJtwXrX33pGYs3kIMiNS0
-	 2x8RzwvFHI+VHT3rsdc2joD9XpfvTimTIStWvvcSv1KpNVI0JuFRXSN+0vPKHX75c8
-	 b6DAaHGNR43M7uoWYOzN1mJeNiRz/Naf2cECzPCgnuqK3gvTslo9O+OAiWwPdJpKxm
-	 xXhr56sp0KOAQ==
+	b=er65yGHbjlaRG97UUrlLnl+TmGNqluKBAa1Jm7QcY3cs3/qI2MtsauRmPijTKOCsV
+	 BraJhafgiVa5ijCI8pjn6PFKsU0hRk15w/cXvLqY+lEfnzAbeZ9YjKvT124C0/eJik
+	 abHjUpL+6uFIjtt/sL+X02MpX+cPF++OEsMx/BU3OQRdRZg7vFLhdZkHS9PXzWUNHH
+	 10oQzSTM1QjKECy2uzvGJWuW4p6aAyPjKlkOn8aKiSOWQ3yZlvWFvgwUPWApWB3NA2
+	 6wL0Zw/0ZCL02Dk3vf3N2RJjMkLaJwv2Ql13oufgvGoUwbhQqcHA5OMp5i37GgBf2I
+	 zEnwbTzIHsxgQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mykyta Yatsenko <yatsenko@meta.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
-	yoshfuji@linux-ipv6.org,
-	dsahern@kernel.org,
-	andrii@kernel.org,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	x86@kernel.org,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] bpf: Size backward jumps by the insns they jump over
-Date: Mon, 21 Dec 2026 11:59:16 -0500
-Message-ID: <20261221171316.1184659-641-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: mac80211: fix monitor filter refcount leak
+Date: Mon, 21 Dec 2026 11:59:17 -0500
+Message-ID: <20261221171316.1184659-642-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,481 +75,317 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mykyta Yatsenko <yatsenko@meta.com>
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
 
-[ Upstream commit ebf0ab370bcdcd17f4faa204e1d2cc8e817ca6b1 ]
+[ Upstream commit feb3a036d1cd7b708969dfc58feed16c51a496dc ]
 
-A backward jump is sized from its target's current-pass address and its
-own previous-pass address, so it can grow while other jumps shrink. Two
-passes may then give the same image length with jumps still changing,
-which ends in "bpf_jit: fatal error", and a jump growing in a padding
-pass ends in "unexpected jmp_cond padding".
+When bringing a monitor interface up and down again, the
+refcount is leaked for active monitor interfaces, so the
+hardware filter is never reset.
 
-Shift the jump's previous-pass address by how far the current pass has
-moved it, so a backward jump is sized by the insns it jumps over, like
-a forward one. Also start every insn at BPF_MAX_INSN_SIZE instead of 64,
-so none can grow in the first pass. Then no insn grows from one pass to
-the next, and a repeated image length means nothing moved. The 123
-limit on imm8 offsets worked around that growth and is dropped. The
-ja -1 special case is subsumed, such a jump is now imm8 from the first
-pass.
+Move the decrement out so it mirrors the increment.
 
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Mykyta Yatsenko <yatsenko@meta.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://patch.msgid.link/20261022-jit_size_fix-v2-1-4bee6921b218@meta.com
+Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+Link: https://patch.msgid.link/20260904202817.12564-1-lucid_duck@justthetip.ca
+[rewrite commit message better]
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES for 7.3.6: this is a real x86-64 BPF JIT bug in this
-tree, and the patch fixes it. On unpatched 7.3.6 the upstream selftest
-program fails to load; with the patch it loads and runs correctly.
-`lib/test_bpf` gives identical results with and without the patch.
+Backport `feb3a036d1cd` to the checked-out **Linux v7.3.6** tree. Every
+successful monitor open accounts for its requested filters, but two
+monitor configurations skip the matching decrement on stop. That leaves
+the driver accepting frame classes after the last requester has closed.
+The patch restores the balance with one moved call and applies cleanly.
+[Local open path](/home/sasha/linux-cve/net/mac80211/iface.c:1517) ·
+[Local stop path](/home/sasha/linux-cve/net/mac80211/iface.c:623) ·
+[Hardware test report](https://lore.kernel.org/linux-
+wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Record: subsystem `bpf` (x86-64 JIT); verb "Size". It
-is a hidden fix: it corrects how backward jumps are sized so the JIT
-passes converge.
+- **1.1 Record:** The subsystem is `wifi: mac80211`. The verb is `fix`.
+  The stated intent is to release a monitor interface’s filter counts
+  when it stops.
+- **1.2 Record:** The complete committed trailers are `Signed-off-by:
+  Devin Wittmayer <lucid_duck@justthetip.ca>`, `Link: https://patch.msgi
+  d.link/20260904202817.12564-1-lucid_duck@justthetip.ca`, and `Signed-
+  off-by: Johannes Berg <johannes.berg@intel.com>`. Berg also recorded
+  that he rewrote the message. The committed text has no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The body describes an active monitor going up and down
+  and leaving the hardware filter enabled. It identifies the asymmetric
+  decrement as the cause. It gives no affected version, crash trace, or
+  error message.
+- **1.4 Record:** This is an explicit correctness fix. The diff also
+  establishes a second affected case beyond the active monitors named in
+  the body.
 
-**1.2 Tags.** Record:
-- Suggested-by: Alexei Starovoitov (BPF maintainer).
-- Signed-off-by: Mykyta Yatsenko (author), then Alexei (applier).
-- Acked-by: Daniel Borkmann (BPF maintainer).
-- Link: patch.msgid.link/20261022-jit_size_fix-v2-1-…
-- No Fixes:, Reported-by:, or Cc: stable.
+### Phase 2 — Diff and mechanism
 
-**1.3 Body.** Record:
-- **Bug:** a backward jump is sized from its target's current-pass
-  address and its own previous-pass address. That lets it grow while
-  other jumps shrink.
-- **Symptoms:**
-  - Two passes can give the same image length while jumps are still
-    changing. The image pass then fails with "bpf_jit: fatal error".
-  - A jump that grows during a padding pass fails with "unexpected
-    jmp_cond padding".
-- **User impact:** the program fails to load (-ENOTSUPP when the JIT is
-  required). The cover letter says CI hit it with `cgroup_tcp_skb` after
-  an unrelated layout change.
+- **2.1 Record:** One hunk changes `ieee80211_do_stop()` in
+  `net/mac80211/iface.c`, with two insertions and one deletion. The only
+  executable change moves `ieee80211_adjust_monitor_flags(sdata, -1)`.
+- **2.2 Record:** Before the patch, stop subtracts the interface’s
+  contribution only for a passive monitor on hardware that supports
+  virtual monitors. Afterward, every monitor stop subtracts it once. The
+  `virt_monitors` decrement and the `IEEE80211_CONF_MONITOR` transition
+  stay inside their original conditional. [Stop path](/home/sasha/linux-
+  cve/net/mac80211/iface.c:623)
+- **2.3 Record:** These are per-radio usage counters. Depending on the
+  interface flags, the helper adjusts `fif_fcsfail`, `fif_plcpfail`,
+  `fif_control`, `fif_pspoll`, `fif_other_bss`, and `tx_mntrs`. A stale
+  positive receive count keeps the corresponding filter bit in the
+  driver request. A stale positive `tx_mntrs` keeps the TX-monitor
+  status path active. [Counter helper](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1208) · [Filter
+  calculation](/home/sasha/linux-cve/net/mac80211/main.c:37) · [TX
+  status](/home/sasha/linux-cve/net/mac80211/status.c:1138)
+- **2.4 Record:** The fix is surgical. Both successful monitor-open
+  branches reach the same increment. Driver or virtual-monitor creation
+  failures return before that increment. Moving the decrement gives each
+  successful open a matching stop and preserves contributions from other
+  interfaces. [Open path](/home/sasha/linux-
+  cve/net/mac80211/iface.c:1517)
 
-**1.4 Hidden fix?** Record: yes. It removes the root cause behind two
-earlier workarounds: the `ja -1` special case from 1612a981b766 (v4.17)
-and the 123-byte imm8 limit from c8831bdbfbab (v6.12, added for a sched-
-ext program).
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame and the introducing diff identify `286e69677065`
+  (`wifi: mac80211: Drop cooked monitor support`). It moved the
+  decrement under the virtual-monitor condition while leaving the
+  increment outside. Tag ancestry places its first mainline release in
+  **v6.15**. It is an ancestor of the local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` tag. Both mailed
+  revisions identify `286e69677065`, independently confirming the
+  history. The intervening `129860044c61` repaired the total monitor
+  count for packet mirroring but left the per-filter decrement under the
+  same condition. Both commits are in this checkout. [Original
+  submission](https://lore.kernel.org/linux-
+  wireless/20260825043754.66918-1-lucid_duck@justthetip.ca/)
+- **3.3 Record:** File history also shows later changes to virtual-
+  monitor creation and AP-VLAN teardown. The local monitor open and stop
+  paths retain the mismatch. The candidate is a standalone patch.
+- **3.4 Record:** Wittmayer also authored `2b04d6556964`, which checks
+  whether an active monitor has a TX queue in `cfg.c`. That addresses a
+  separate failure. The listed mac80211 maintainer is Johannes Berg, who
+  signed and committed this fix. [MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:15661)
+- **3.5 Record:** No prerequisite is missing. The helper, both monitor
+  conditions, and the unconditional increment exist locally. The exact
+  candidate passes the application check in Phase 6.
 
-**2.1 Inventory.** Record: one file, `arch/x86/net/bpf_jit_comp.c`,
-+31/−78. Touches `is_imm8_jmp_offset()` (removed), new `jmp_distance()`,
-`do_jit()` and `bpf_int_jit_compile()`. A single-file, surgical change.
+### Phase 4 — Mailing-list evidence
 
-**2.2 Hunks, before → after.** Record:
-- **`moved`:** after each insn, `moved = addrs[i] - proglen` records how
-  far back this pass shifted the next insn.
-- **Backward jumps:** sized by `jmp_distance()` as current-pass target
-  minus (current start + own previous size). That covers only the insns
-  jumped over.
-- **Exit-to-cleanup jump:** this backward jump also gets `+ moved`.
-- **Initial estimate:** 128 bytes per insn (`BPF_MAX_INSN_SIZE`) instead
-  of 64, so no insn can grow in pass 1.
-- **Removed:** the 123 imm8 cap and the `ja -1` special case (both
-  subsumed).
+- **4.1 Record:** `b4 dig` matched the committed diff to v2 by patch ID.
+  It found v1 on August 24 and v2 on September 4, 2026. Berg’s v1 reply
+  requested a clearer commit message. V2 supplied hardware measurements
+  and retained the same executable change. V2 was the latest revision
+  found. The retrieved threads contained no technical NAK or reviewer
+  request for stable. [V1 review](https://lore.kernel.org/linux-wireless
+  /8019b79321a8c846f5a4232c2f7fed778c0a1cc7.camel@sipsolutions.net/) ·
+  [V2](https://lore.kernel.org/linux-
+  wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
+- **4.2 Record:** `b4 dig -w` identified Wittmayer, Berg, Alexander
+  Wetzel, Felix Fietkau, `linux-wireless`, `linux-kernel`, and `stable`.
+  Berg’s reply documents his participation. The recipient list alone
+  establishes no review by the other recipients.
+- **4.3 Record:** Wittmayer reported reproducing the imbalance with
+  `mac80211_hwsim` in v1. In v2 he reported that counts accumulated
+  across cycles on a 7921 USB device before the patch and returned to
+  the same baseline afterward. This is one author’s report across
+  simulation and hardware. An independent reporter or affected-user
+  count was not established. [Simulation
+  report](https://lore.kernel.org/linux-
+  wireless/20260825043754.66918-1-lucid_duck@justthetip.ca/) · [Hardware
+  measurements](https://lore.kernel.org/linux-
+  wireless/20260904202817.12564-1-lucid_duck@justthetip.ca/)
+- **4.4 Record:** V1 and v2 are revisions of one patch. Neither requires
+  a companion change.
+- **4.5 Record:** The author explicitly copied stable on the mailed
+  submissions. A stable-list search returned v2. I found no separate
+  stable-maintainer objection or nomination in the retrieved results.
 
-**2.3 Mechanism.** Record: a logic/convergence bug. With per-insn sizes
-non-increasing between passes, the same length twice really means
-nothing moved, and padding passes never see growth.
+### Phase 5 — Call paths and reachability
 
-**2.4 Quality.** Record:
-- I checked the `moved` arithmetic by hand.
-- In the final pass `moved` is 0, so the emitted offsets equal the old
-  formula.
-- The existing `proglen + ilen != addrs[i]` check still fails safe on
-  any mismatch.
-- The existing `ilen > BPF_MAX_INSN_SIZE` check (local line 2985)
-  guarantees the 128-byte starting estimate is an upper bound.
-- Regression risk: it affects the layout of every x86-64 JIT image.
-  Offsets 124–127 can now use imm8, and pass counts may change. Once
-  padding starts at pass 15 the image can no longer change size, so
-  convergence within MAX_PASSES=20 is guaranteed. Previously growth in a
-  padding pass could abort the load.
+- **5.1 Record:** `ieee80211_do_stop()` is the only modified function.
+  It calls the existing accounting helper at a different scope.
+- **5.2 Record:** Its three direct callers are `ieee80211_stop()`,
+  `ieee80211_runtime_change_iftype()`, and `ieee80211_sdata_stop()`. The
+  monitor netdevice uses `ieee80211_stop()` under the wiphy lock.
+  Runtime type change rejects an existing monitor, and the checked
+  `sdata_stop` callers handle P2P-device or NAN operations. [Monitor
+  netdevice operations](/home/sasha/linux-cve/net/mac80211/iface.c:1008)
+  · [Stop callback](/home/sasha/linux-cve/net/mac80211/iface.c:847) ·
+  [Type-change restrictions](/home/sasha/linux-
+  cve/net/mac80211/iface.c:2020)
+- **5.3 Record:** When another interface remains open on a running
+  radio, normal teardown calls `ieee80211_configure_filter()`, which
+  translates the counters into flags and invokes the driver. When the
+  last interface closes, teardown stops the device and returns before
+  reprogramming it. The accounting decrement belongs before either
+  outcome. [Teardown](/home/sasha/linux-cve/net/mac80211/iface.c:775) ·
+  [Driver callback](/home/sasha/linux-cve/net/mac80211/driver-ops.h:200)
+- **5.4 Record:** A userspace link-state request reaches
+  `netif_change_flags()`, then the netdevice open or close path, then
+  the mac80211 monitor callbacks. The rtnetlink operation requires
+  `CAP_NET_ADMIN` in the applicable namespace. [Link
+  flags](/home/sasha/linux-cve/net/core/rtnetlink.c:3275) · [Capability
+  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068) · [Open/close
+  dispatch](/home/sasha/linux-cve/net/core/dev.c:9891)
+- **5.5 Record:** The other filter-update path,
+  `ieee80211_set_mon_options()`, already subtracts the old flags and
+  adds the new ones when a running monitor changes options. The call-
+  site search isolates the imbalance to open and stop. [Live flag
+  changes](/home/sasha/linux-cve/net/mac80211/cfg.c:145)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**3.1 Blame.** Record: the sizing logic dates back to early x86-64 JIT
-code. The 123 workaround is c8831bdbfbab (v6.12) and the `ja -1` case is
-1612a981b766 (v4.17). Both are in this tree.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local increment is unconditional at line 1542, and
+  the decrement is conditional at line 635.
+  [Increment](/home/sasha/linux-cve/net/mac80211/iface.c:1542) ·
+  [Decrement](/home/sasha/linux-cve/net/mac80211/iface.c:635)
+- **6.2 Record:** `git apply --check --verbose` accepted the exact
+  upstream diff at line 632 with a two-line offset. The offset comes
+  from adjacent AP-VLAN teardown code. No backport edit is needed.
+- **6.3 Record:** The file history, helper call sites, and current
+  function bodies show no equivalent correction. The earlier total-
+  monitor fix leaves the individual filter counts exposed.
 
-**3.2 Fixes: tag.** Record: none. The predecessor workarounds above are
-present in 7.3.
+### Phase 7 — Subsystem context
 
-**3.3 Related history.** Record: only two commits touch this file in
-v7.3..v7.3.6 (trampoline stack args, timed may_goto); neither is
-related. Mainline has nothing touching this file between ebf0ab370bcdc
-and v7.4-rc5 that references it.
+- **7.1 Record:** **IMPORTANT.** This is the shared mac80211 wireless
+  stack. `CONFIG_MAC80211` builds `iface.o`, so the affected population
+  is users of mac80211 monitor interfaces on qualifying hardware.
+  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:2) · [Build
+  rules](/home/sasha/linux-cve/net/mac80211/Makefile:2)
+- **7.2 Record:** The subsystem is active. The last 20 local
+  `net/mac80211` history entries include beacon, encryption, radiotap,
+  mesh, and teardown fixes. Blame dates this particular regression to
+  the cooked-monitor change.
 
-**3.4 Author.** Record: Mykyta Yatsenko is a regular BPF contributor at
-Meta. The design came from Alexei (v1 review).
+### Phase 8 — Impact and risk
 
-**3.5 Dependencies.** Record: none. The selftest companion a938f51d3522
-targets `jit_insns.c`, which does not exist in 7.3; it isn't needed for
-the fix.
+- **8.1 Record:** The affected configurations are active monitors and
+  any monitor on a driver advertising `NO_VIRTUAL_MONITOR`. The latter
+  is a real hardware configuration, including ath12k. [Driver
+  flag](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:14912)
+- **8.2 Record:** One successful open and stop leaves one unmatched
+  contribution for each counter that monitor incremented. Repetition
+  accumulates it. The trigger is deterministic and administrator-
+  reachable. The earlier `mac80211_hwsim` report and the 7921 USB
+  measurements corroborate it.
+- **8.3 Record:** **MEDIUM severity.** Receive filtering stays broader
+  than requested. For example, the local MT7921 driver maps failed-FCS,
+  control, and other-BSS requests into its firmware receive-filter
+  command. The verified impact is persistent incorrect filtering and
+  unnecessary TX-monitor processing where `tx_mntrs` was incremented. I
+  found no evidence of a crash, corruption, or privilege escalation from
+  this defect. [MT7921 filter programming](/home/sasha/linux-
+  cve/drivers/net/wireless/mediatek/mt76/mt7921/main.c:666)
+- **8.4 Record:** **Clear benefit, very low regression risk.** The patch
+  restores the prior filter baseline after ordinary interface use. It
+  moves one accounting call within teardown, uses the existing lock
+  context, and preserves virtual-monitor-specific transitions.
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**4.1 Thread.** Record: `b4 dig -a` finds v1 "Stop JIT passes only when
-no insn moves" (2026-10-21) and v2 (2026-10-22). On v1, Alexei asked for
-this approach ("It's the third time it bites us"). The applied patch is
-v2. It went to **bpf.git master (the fixes tree)**, not bpf-next.
+- **9.1 Record:** Backport evidence includes a verified local
+  regression, a driver-visible effect, before-and-after hardware
+  measurements, and a clean application. The limiting factors are the
+  monitor-specific exposure and moderate severity. I did not boot a
+  patched v7.3.6 kernel or independently measure traffic volume on
+  hardware.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-**4.2 Reviewers.** Record: Daniel Borkmann acked both patches. His only
-nit was the subject prefix. The bpf CI bot's comment concerned only the
-selftest.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Matching open/stop accounting,
+  author hardware test, and isolated local counter check |
+  | Fixes a real user-affecting bug | PASS | Filter requests outlive the
+  interface that made them |
+  | Important issue | PASS | Repeatable, persistent hardware-filter
+  misconfiguration |
+  | Small and contained | PASS | One function, +2/−1, one executable
+  call moved |
+  | No new features or APIs | PASS | Existing helper and interface
+  semantics |
+  | Applies to this checkout | PASS | Exact patch passed `git apply
+  --check` |
 
-**4.3 Bug report.** Record: no external report beyond CI. On 2026-10-29,
-Shang En Sim asked on the thread for stable inclusion, after reproducing
-the failure on 6.18.59 (errno 524, "bpf_jit: fatal error"). That mail
-went to the bpf/netdev lists only, not stable@; there are no replies.
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  regression fix.
+- **9.4 Record:** The local tree contains the faulty accounting, and the
+  candidate corrects it without a prerequisite or adaptation.
 
-**4.4 Series.** Record: two patches, fix plus selftest. The fix stands
-alone.
+### Verification
 
-**4.5 Stable list.** Record: lei searches of stable@ for the SHA and
-subject found nothing.
-
-## Phase 5: Semantic analysis
-
-**5.1 Functions.** Record: `do_jit()`, `bpf_int_jit_compile()`, new
-`jmp_distance()`.
-
-**5.2 Callers.** Record: `bpf_int_jit_compile()` runs for every BPF
-program loaded on x86-64. That includes eBPF via `bpf(BPF_PROG_LOAD)`
-and classic BPF (socket filters, seccomp).
-
-**5.3 Callees.** Record: no new calls; the change is arithmetic on
-`addrs[]`.
-
-**5.4 Reachability.** Record: reached by loading any program whose jump
-layout triggers the oscillation. I triggered it from userspace on 7.3.6
-(below).
-
-**5.5 Similar sites.** Record: in 7.3, the only jumps sized from
-`addrs[]` across BPF insns are the three patched sites. Every other
-`EMIT2(0xEB/Jcc)` uses a fixed in-insn offset.
-
-## Phase 6: This tree (v7.3.6)
-
-**6.1 Code present?** Record: yes. `is_imm8_jmp_offset`, `proglen +=
-64`, the `ja -1` case and identical `MAX_PASSES`/`PADDING_PASSES` are
-all there. **Reproduced**: the selftest program fails here with errno
-524 and "bpf_jit: fatal error".
-
-**6.2 Backport difficulty.** Record: `git apply` fails on context.
-`patch -p1` applies all 10 hunks, three with fuzz (`__LOAD_TCC_PTR`
-body, the `arena_vm_start` declaration, exit-case context). The
-resulting diff is identical in content to mainline. It compiles cleanly
-with W=1.
-
-**6.3 Already fixed here?** Record: no; only the older workarounds are
-present.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: BPF x86-64 JIT. IMPORTANT, bordering on
-core: every x86-64 BPF user goes through it.
-
-**7.2 Activity.** Record: very active; many jit commits in 7.4.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: all x86-64 BPF users whose programs hit
-the layout. Large or complex programs (sched-ext, cgroup progs) are more
-likely to.
-
-**8.2 Trigger.** Record: deterministic for a given program layout, so a
-program that fails always fails. Not timing-dependent.
-
-**8.3 Failure mode.** Record: a valid program fails to load. That is
-fatal whenever the JIT is mandatory (JIT_ALWAYS_ON, kfuncs, subprogs,
-arena). Severity MEDIUM-HIGH: no crash, but a functional failure with no
-workaround short of changing the program.
-
-**8.4 Risk vs. benefit.** Record: benefit is moderate to high. Risk is
-low to medium. The change is small, only alters jump sizing, fails safe
-through the existing addrs check, and test_bpf results are identical.
-The ratio favours backporting.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- **For:**
-  - Real, reproducible load failure on this tree.
-  - Root-cause fix requested by the maintainer, acked by a second
-    maintainer.
-  - Routed through the bpf fixes tree.
-  - A third party asked for stable after reproducing it.
-  - In mainline since v7.4-rc1 with no follow-up fixes through v7.4-rc5.
-- **Against:**
-  - Changes JIT layout globally.
-  - Needs fuzz to apply.
-- **Unresolved:** I did not run the full BPF selftest suite, only
-  `lib/test_bpf` and the reproducer.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS. The arithmetic checks out, and
-   it's tested by me plus upstream CI.
-2. Fixes a real bug: PASS (reproduced).
-3. Important issue: PASS. Valid programs are rejected and the JIT has no
-   other path.
-4. Small and contained: PASS (+31/−78, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS with fuzz (context only).
-
-**9.3 Exception category.** Record: none applies.
-
-**9.4 Decision.** Record: YES. Convergence becomes guaranteed and both
-fatal-error paths go away. The worst case for a mis-sized jump remains a
-failed load, not bad code.
-
-## Verification
-
-- [Phase 1] `git show ebf0ab370bcdc`: tags as listed. Applied by Alexei;
-  Acked-by Daniel Borkmann; no Fixes/Reported-by.
-- [Phase 3] `git log -S`: `is_imm8_jmp_offset` comes from c8831bdbfbab
-  (in v6.12-rc1), `jmp_offset = -2` from 1612a981b766 (v4.17 cycle).
-  Both are in HEAD.
-- [Phase 3] `git log ebf0ab370bcdc..origin/master --
-  arch/x86/net/bpf_jit_comp.c` plus a `--grep` for the SHA: no follow-up
-  fix.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
-  and not in HEAD.
-- [Phase 4] `b4 dig -a`: v1 → v2; applied version is v2. `b4 dig -m` and
-  `b4 mbox` of v1: Alexei's redesign request, Daniel's acks, the pwbot
-  note "applied to bpf/bpf.git (master)", and Shang En Sim's stable
-  request (Message-ID 20261029222340.870378-1-sim@shangen.org, To
-  ast/daniel, no stable@).
-- [Phase 4] lei searches of lore for the SHA, and of stable@ for
-  SHA/subject: no other discussion.
-- [Phase 5] grep of `addrs[` and jump emitters in the patched local
-  file: only the three patched sites size jumps across insns.
-- [Phase 6] `git describe HEAD`: v7.3.6. `patch -p1 --dry-run`: all
-  hunks apply, three with fuzz; the diff of the result is identical in
-  content to upstream.
-- [Phase 6] Scratch detached worktree under ~/build, x86_64 defconfig
-  plus BPF_JIT: `make W=1 arch/x86/net/bpf_jit_comp.o` produced no
-  warnings.
-- [Phase 6] Built both kernels (BPF_JIT_ALWAYS_ON) and booted each in
-  qemu/KVM with a static loader for the a938f51d3522 program:
-  - **Unpatched:** `load FAILED errno=524`, "bpf_jit: fatal error".
-  - **Patched:** `load OK jited_len=189`, test run gives res=11
-    (expected 11).
-- [Phase 8] `lib/test_bpf.ko` on both kernels: 1061 passed, 0 failed,
-  1049/1049 JIT'ed; tail calls 10/10; skb_segment 2/2. Identical before
-  and after.
-- Cleanup: removed the scratch worktree, the build output and
-  /tmp/bpfjit-chk. The reproducer source and boot logs remain in
-  /home/sasha/build/bpfjit-repro.
-- UNVERIFIED: BPF selftests (`test_progs`/`test_verifier`) were not run
-  on the patched 7.3 kernel.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile, `HEAD`, and release tag.
+The matching project directory had no memory index. Path-limited subject
+searches found the upstream object on `origin/master`. `git show`
+verified its author, body, trailers, and diff. |
+| 2 | Compared the preimage and postimage blobs, checked `--numstat`,
+and read both local lifecycle branches, the counter helper, and filter
+consumers. Confirmed one moved call and the two affected monitor
+configurations. |
+| 3 | Blamed the open and stop lines, inspected `286e69677065` and
+`129860044c61`, and tested ancestry against `HEAD` and release tags. The
+introducing commit is absent from v6.14 and present by v6.15-rc1. Scoped
+file, author, and helper-name history searches and `MAINTAINERS`
+established the related changes and maintainer. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, fetched the v1 mailbox, and
+read both revisions and Berg’s reply. Direct web access to lore failed,
+including HTTP 403 on archive searches. A configured b4 archive search
+succeeded and returned the two submissions and the v1 reply. The stable-
+list query returned v2. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
+verified all three stop callers, the monitor callbacks, the privilege
+check, the live flag-change path, the driver callback, and the TX-status
+consumer. |
+| 6 | Compared the upstream parent with local `HEAD`, checked path-
+limited history for equivalent fixes, and dry-ran the exact diff. The
+hunk applied with a two-line offset. `git diff --exit-code HEAD --
+net/mac80211/iface.c` confirmed the checkout file matched `HEAD`. |
+| 7 | Checked mac80211 Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+subsystem history entries. |
+| 8 | Checked the ath12k capability flag and MT7921 firmware filter
+programming. Compiled an isolated userspace check using the local helper
+and open/stop accounting code with successful driver calls stubbed.
+Across two cycles and 128 flag/capability combinations, **93** left
+counters above baseline before the patch and **0** did afterward. This
+tested accounting only. |
+| 9 | Read the checkout’s stable rules and evaluated all six criteria.
+Full-kernel runtime behavior on this exact checkout, deployment
+prevalence, and independent hardware measurements remain unverified. |
 
 **YES**
 
- arch/x86/net/bpf_jit_comp.c | 109 ++++++++++--------------------------
- 1 file changed, 31 insertions(+), 78 deletions(-)
+ net/mac80211/iface.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/net/bpf_jit_comp.c b/arch/x86/net/bpf_jit_comp.c
-index 0b95d84259cc5..dc2bdbfc7fc45 100644
---- a/arch/x86/net/bpf_jit_comp.c
-+++ b/arch/x86/net/bpf_jit_comp.c
-@@ -69,56 +69,6 @@ static bool is_imm8(int value)
- 	return value <= 127 && value >= -128;
- }
- 
--/*
-- * Let us limit the positive offset to be <= 123.
-- * This is to ensure eventual jit convergence For the following patterns:
-- * ...
-- * pass4, final_proglen=4391:
-- *   ...
-- *   20e:    48 85 ff                test   rdi,rdi
-- *   211:    74 7d                   je     0x290
-- *   213:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
-- *   ...
-- *   289:    48 85 ff                test   rdi,rdi
-- *   28c:    74 17                   je     0x2a5
-- *   28e:    e9 7f ff ff ff          jmp    0x212
-- *   293:    bf 03 00 00 00          mov    edi,0x3
-- * Note that insn at 0x211 is 2-byte cond jump insn for offset 0x7d (-125)
-- * and insn at 0x28e is 5-byte jmp insn with offset -129.
-- *
-- * pass5, final_proglen=4392:
-- *   ...
-- *   20e:    48 85 ff                test   rdi,rdi
-- *   211:    0f 84 80 00 00 00       je     0x297
-- *   217:    48 8b 77 00             mov    rsi,QWORD PTR [rdi+0x0]
-- *   ...
-- *   28d:    48 85 ff                test   rdi,rdi
-- *   290:    74 1a                   je     0x2ac
-- *   292:    eb 84                   jmp    0x218
-- *   294:    bf 03 00 00 00          mov    edi,0x3
-- * Note that insn at 0x211 is 6-byte cond jump insn now since its offset
-- * becomes 0x80 based on previous round (0x293 - 0x213 = 0x80).
-- * At the same time, insn at 0x292 is a 2-byte insn since its offset is
-- * -124.
-- *
-- * pass6 will repeat the same code as in pass4 and this will prevent
-- * eventual convergence.
-- *
-- * To fix this issue, we need to break je (2->6 bytes) <-> jmp (5->2 bytes)
-- * cycle in the above. In the above example je offset <= 0x7c should work.
-- *
-- * For other cases, je <-> je needs offset <= 0x7b to avoid no convergence
-- * issue. For jmp <-> je and jmp <-> jmp cases, jmp offset <= 0x7c should
-- * avoid no convergence issue.
-- *
-- * Overall, let us limit the positive offset for 8bit cond/uncond jmp insn
-- * to maximum 123 (0x7b). This way, the jit pass can eventually converge.
-- */
--static bool is_imm8_jmp_offset(int value)
--{
--	return value <= 123 && value >= -128;
--}
--
- static bool is_simm32(s64 value)
- {
- 	return value == (s64)(s32)value;
-@@ -1631,6 +1581,17 @@ static void emit_priv_frame_ptr(u8 **pprog, void __percpu *priv_frame_ptr)
- 
- #define INSN_SZ_DIFF (((addrs[i] - addrs[i - 1]) - (prog - temp)))
- 
-+/*
-+ * addrs[] below i are from this pass, addrs[i] and above are from the previous
-+ * one. 'moved' is how far back this pass moved the start of the current insn.
-+ * With it a jump in either direction is sized by the insns it jumps over, plus
-+ * its own previous size for a backward jump, none of which grow.
-+ */
-+static int jmp_distance(const int *addrs, int i, int off, int moved)
-+{
-+	return addrs[i + off] - addrs[i] + (off < 0 ? moved : 0);
-+}
-+
- #define __LOAD_TCC_PTR(off)			\
- 	EMIT3_off32(0x48, 0x8B, 0x85, off)
- /* mov rax, qword ptr [rbp - rounded_stack_depth - 16] */
-@@ -1741,7 +1702,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	u64 arena_vm_start, user_vm_start;
- 	void __percpu *priv_stack_ptr;
- 	int i, excnt = 0;
--	int ilen, proglen = 0;
-+	int ilen, moved, proglen = 0;
- 	u8 *ip, *prog = temp;
- 	u32 stack_depth;
- 	int callee_saved_size;
-@@ -1859,6 +1820,7 @@ static int do_jit(struct bpf_verifier_env *env, struct bpf_prog *bpf_prog, int *
- 	if (rw_image)
- 		memcpy(rw_image + proglen, temp, ilen);
- 	proglen += ilen;
-+	moved = addrs[0] - proglen;
- 	addrs[0] = proglen;
- 	prog = temp;
- 
-@@ -2830,8 +2792,8 @@ st:			insn_off = insn->off;
- 			default: /* to silence GCC warning */
- 				return -EFAULT;
+diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
+index 824d570403240..537e6d8ae967d 100644
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -664,8 +664,9 @@ static void ieee80211_do_stop(struct ieee80211_sub_if_data *sdata, bool going_do
+ 				hw_reconf_flags |= IEEE80211_CONF_CHANGE_MONITOR;
  			}
--			jmp_offset = addrs[i + insn->off] - addrs[i];
--			if (is_imm8_jmp_offset(jmp_offset)) {
-+			jmp_offset = jmp_distance(addrs, i, insn->off, moved);
-+			if (is_imm8(jmp_offset)) {
- 				if (jmp_padding) {
- 					/* To keep the jmp_offset valid, the extra bytes are
- 					 * padded before the jump insn, so we subtract the
-@@ -2871,23 +2833,10 @@ st:			insn_off = insn->off;
- 			break;
- 		case BPF_JMP | BPF_JA:
- 		case BPF_JMP32 | BPF_JA:
--			if (BPF_CLASS(insn->code) == BPF_JMP) {
--				if (insn->off == -1)
--					/* -1 jmp instructions will always jump
--					 * backwards two bytes. Explicitly handling
--					 * this case avoids wasting too many passes
--					 * when there are long sequences of replaced
--					 * dead code.
--					 */
--					jmp_offset = -2;
--				else
--					jmp_offset = addrs[i + insn->off] - addrs[i];
--			} else {
--				if (insn->imm == -1)
--					jmp_offset = -2;
--				else
--					jmp_offset = addrs[i + insn->imm] - addrs[i];
--			}
-+			if (BPF_CLASS(insn->code) == BPF_JMP)
-+				jmp_offset = jmp_distance(addrs, i, insn->off, moved);
-+			else
-+				jmp_offset = jmp_distance(addrs, i, insn->imm, moved);
  
- 			if (!jmp_offset) {
- 				/*
-@@ -2916,7 +2865,7 @@ st:			insn_off = insn->off;
- 				break;
- 			}
- emit_jmp:
--			if (is_imm8_jmp_offset(jmp_offset)) {
-+			if (is_imm8(jmp_offset)) {
- 				if (jmp_padding) {
- 					/* To avoid breaking jmp_offset, the extra bytes
- 					 * are padded before the actual jmp insn, so
-@@ -2949,7 +2898,7 @@ st:			insn_off = insn->off;
- 
- 		case BPF_JMP | BPF_EXIT:
- 			if (seen_exit) {
--				jmp_offset = ctx->cleanup_addr - addrs[i];
-+				jmp_offset = ctx->cleanup_addr - addrs[i] + moved;
- 				goto emit_jmp;
- 			}
- 			seen_exit = true;
-@@ -3010,6 +2959,7 @@ st:			insn_off = insn->off;
- 			memcpy(rw_image + proglen, temp, ilen);
+-			ieee80211_adjust_monitor_flags(sdata, -1);
  		}
- 		proglen += ilen;
-+		moved = addrs[i] - proglen;
- 		addrs[i] = proglen;
- 		prog = temp;
- 	}
-@@ -4051,20 +4001,23 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
- 
- 	/*
- 	 * Before first pass, make a rough estimation of addrs[]
--	 * each BPF instruction is translated to less than 64 bytes
-+	 * each BPF instruction is translated to at most BPF_MAX_INSN_SIZE
-+	 * bytes, so no insn grows in the first pass
- 	 */
- 	for (proglen = 0, i = 0; i <= prog->len; i++) {
--		proglen += 64;
-+		proglen += BPF_MAX_INSN_SIZE;
- 		addrs[i] = proglen;
- 	}
- 	ctx.cleanup_addr = proglen;
- skip_init_addrs:
- 
- 	/*
--	 * JITed image shrinks with every pass and the loop iterates
--	 * until the image stops shrinking. Very large BPF programs
--	 * may converge on the last pass. In such case do one more
--	 * pass to emit the final image.
-+	 * Jumps are sized by the insns they jump over, which start at
-+	 * their maximum size, so no insn grows from one pass to the
-+	 * next. The loop iterates until the image stops shrinking, at
-+	 * which point no insn has moved. Very large BPF programs may
-+	 * converge on the last pass. In such case do one more pass to
-+	 * emit the final image.
- 	 */
- 	for (pass = 0; pass < MAX_PASSES || image; pass++) {
- 		if (!padding && pass >= PADDING_PASSES)
++
++		ieee80211_adjust_monitor_flags(sdata, -1);
+ 		break;
+ 	case NL80211_IFTYPE_NAN:
+ 		/* Check if any open NAN_DATA interfaces */
 -- 
 2.53.0
 
