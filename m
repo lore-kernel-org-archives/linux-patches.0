@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873216;
-	b=hlXUzkafBPa2O430mt2wZiATafdGIeLPQT0vhDNbmXGNBMTZDbIDMQG8yEHUIjt6RYM5
-	 dT2kkA6BzZ/+/UqGt8lEkk2NnDO/wnI7GJ3XYBykUlQj439q6qB9hM18rMHLq/5A7Bie+
-	 qS0HFwJfrz18N4SUONuKa3Vic3cd4asNy8+FeawEIu0jW9fQF8aMBkIQ2stUtTPLh73/A
-	 i3XdcuGe9TwzSjkFptCBnkgedCJC2mSy1cH4UnITd2gxMt68i0vv2D1PQ5g5lI8eAHYhO
-	 G5IYZHOea+WOHioMMBiJi1oeJhE+Vrf0XJ9r/pLHeq66ivH1sNh3iMBDOPfHLi8trwA==
+	t=1797873218;
+	b=zF5oi7/WBIy85C1TtHTmb3HkkPegnkRBTRWNW8KwtJFrUa8ntcaftVZ73JeMFB/VzfvQ
+	 HqKDwxQdvFEGONEhLf3h2r12t9Zv7QB0RWs5oPArUObvlW+FB74cVjPA8gmm2xlCCQuDv
+	 iur458Yn36wVQYgUr/P8RLh9J3wUpqu2WU2N4Zygq2IGM1gFa0AaafaDyMH5RvkPDE3zo
+	 +myxcBGp7MBZozheHTr57jsWbwIo8nktncNK110AMLd6w7y/ZWKHc0tPXwoGstWPU4t/E
+	 SbsvHhw+nnYlXcqUJzyF7uGJPaHyv5hBvY0oMlNjWSU7n8IVljEWp5tE8qYE3E/9cQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873218;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
-	b=1tYh3IGEXD+FbfMpdUXgNsMhldYduux25HMMpFLyDabmxhIh8HfdmNT7dXfIKQSpSXKk
-	 nQaI2EFp5Rht6b9fIjvOWvrHAbuImnJh2zpUAvMtk6p5MTYDT9wbQyV3py5tXJ3aRIXpM
-	 WIl2Rbvy+XjJQ0shvqmJxseEOuEe2SjZw2GbCOg2dirdKjoXg/iL6orqHD1cBwB8HkJX9
-	 yJT973qJ2vR9Jnb811By0w5lDtB5Xx4twr74ajicQBseO078dbmUptDuGEtPXCer7jVvO
-	 2VWh8k5VMrOPOCUtfKWznVvnT1wMBl+HQQ8GwmmPbukBtEspU+W5qXzfrR/REDVPjiw==
+	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
+	b=4S8fRFPNFXAC1IxtpnOqWz+LlDpt74T1ezEZkI0/DY8Y0McWGvsEeE4tq0b1VR8UeRr5
+	 bye6jhhoScJqQKxJdTrBQwAvrYCy10tj24kquI4Nku9nsVtsf0LcFSwIgf2RnJONgfYS0
+	 TgnIWGOXS1rr8fK7hTvfpzY88xBEujAUWnoLUr7bvji0+IHSEebUbEJcmRAVr1IBNBvhD
+	 RlnPvNrzC4LQCVEdgAX4r3UKtrVEZa7RjoqMjfrpgVEnpOtcPsXtliG3yHrsltHu3mC8l
+	 mjl+XnUPeSN6Z4l0IPqIGcki8XA2Gb9++2x4w1QIyV/9Qh4FqPzVtCmF+6PlszoU0pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GctI/CGs";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 339EB606A685;
-	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9639F606A31A;
+	Mon, 21 Dec 2026 17:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaWA5IvX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C41D1F000DD;
-	Mon, 21 Dec 2026 17:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GctI/CGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E2C1F000E7;
+	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873216;
-	bh=m2OSuf62u9ixEaTPAB2Ik0Kx/tZvj/ESPGelWR69UjY=;
+	s=k20260515; t=1797873218;
+	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oaWA5IvXjuVCxbuRTOQGUkTHA4PGzTLEt9TppSjaeNQWC4cmlhbEPhZnYrG22791W
-	 EQlN3EiIsMufaSqbcHoTT3W+phmGYYSrIfcJgV8rJ83MpdaTu1TAo7PE9LipjuZHbP
-	 R2KGimXXYHsKLSdHA5F2zWWdgTjF9VFFgh1ftYkOMnnOwYrwWVATDqR5jyix1CDuk4
-	 JC7F0WDlTgup2uJvHjf2xy8gA2ILmOMYYPjV4E+80Z21iYRrV8oefsEi8CbIsqTzpa
-	 /dicl+hDFMiwXCcj1XP/o0ahNqYNiIF/1cGgOQqB3lFg+wp0ExP2jwBb3kQ6Y8Evc5
-	 zA+9YvGTeOZOQ==
+	b=GctI/CGsjKgRor4BEw87d2P5TC46xNteDZ7wzG9MFGveTBRiBIRe+5h9tuI/K42U0
+	 nX3lcGKMWZu5SFBE+hA43M3nR6GFe58+me+UpIbMbEMPXSzJNqpphzp0qCwkqx3fbU
+	 WNKCW0RETgCgVSZsmy+mBA7ZeSM/dZHolwy/NcNbaU2yFsZes+/HZ4a2g2Kz53RAA9
+	 hwemfOzhTwlEm2pkSMOYyhZJFcWHgRlQRfFbvLY+DjHwyU5gia2R99WDPMOG/JWBo8
+	 mhUTooUT9KjolarK3LawH+Ai5VZQwwvb02ukNWMDznoCHuSJtEEdilQiReOocxnoIE
+	 nnnA5e7FdpCfw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: Michal Luczaj <mhal@rbox.co>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	linux-rtc@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	martin.lau@linux.dev,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] rtc: pcf85063: use devm_of_clk_add_hw_provider() for clkout
-Date: Mon, 21 Dec 2026 11:48:47 -0500
-Message-ID: <20261221171316.1184659-12-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf: Fix "unresolved symbol tcp_request_sock" build error
+Date: Mon, 21 Dec 2026 11:48:48 -0500
+Message-ID: <20261221171316.1184659-13-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,359 +77,275 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+From: Michal Luczaj <mhal@rbox.co>
 
-[ Upstream commit a451b6bb922ede877b141beb09c3d2eb3cc9edfe ]
+[ Upstream commit 22bc1ef8ac8244eb260529215d82217fd757830d ]
 
-pcf85063_clkout_register_clk() registered the OF clock provider with the
-deprecated of_clk_add_provider() and never removed it, so the provider
-kept pointing at freed data after unbind, leading to a use-after-free the
-next time the device-tree clock was resolved.
+CONFIG_WERROR=y CONFIG_NET=y CONFIG_INET=n build fails:
 
-Switch to devm_clk_hw_register() and devm_of_clk_add_hw_provider(): both
-the clock and its OF provider are managed resources now, and the provider
-is torn down before the clock on unbind.
+    WARN: resolve_btfids: unresolved symbol tcp_request_sock
+    Failed to generate BTF for vmlinux
+    Try to disable CONFIG_DEBUG_INFO_BTF
+    make[2]: *** [scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
+    make[1]: *** [.../Makefile:1379: vmlinux] Error 2
+    make: *** [Makefile:248: __sub-make] Error 2
 
-Register the clock on the parent i2c device instead of the rtc device.
-devm_of_clk_add_hw_provider() must use the parent, which owns the
-of_node, and the clkout_hw it points at lives in the driver data
-allocated on the parent. Tying both to the parent releases them together
-on unbind, before the driver data is freed, and keeps their teardown
-ordering guaranteed by a single devres list. Registering the clock on the
-rtc device instead could defer its unregistration past unbind (e.g. while
-a /dev/rtcN fd is open), after clkout_hw has already been freed.
+Handle it in the style of commit d82a532a6115 ("bpf: Fix "unresolved
+symbol" build error with resolve_btfids"): force BTF generation.
 
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-8-7c0bad1ad036@rbox.co
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a451b6bb922ed` to the checked-out v7.3.6 tree.** After the
-PCF85063 driver unbinds, its device-tree clock provider can remain
-registered with a pointer to a freed `struct clk`. The patch removes the
-provider before unregistering the clock and freeing its backing storage.
-It applies cleanly, the affected driver code compiles, and the fix
-stands on its own as patch 1 of 4. [Local driver](/home/sasha/linux-
-cve/drivers/rtc/rtc-pcf85063.c:498) · [Upstream patch](https://patch.msg
-id.link/20260828164445.3907839-2-alexander.sverdlin@siemens.com)
+Backport `22bc1ef8ac824` to the checked-out **Linux v7.3.6** tree. I
+reproduced the failure on that exact source. The unpatched build stopped
+because `resolve_btfids` could not resolve either `tcp_request_sock` or
+`inet_request_sock`. With only the candidate applied and the same
+`.config`, `vmlinux` linked successfully, both BTF IDs resolved, and the
+`.text` section of `net/core/filter.o` was byte-for-byte identical.
+[Unpatched build log](/tmp/tcp-req-btf.7PVCamCE/before.log) · [Patched
+build log](/tmp/tcp-req-btf.7PVCamCE/after.log)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `rtc: pcf85063`. Action verb `use`. The
-  subject describes switching CLKOUT to managed OF clock-provider
-  registration.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Alexander Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://p
-  atch.msgid.link/20260828164445.3907839-2-
-  alexander.sverdlin@siemens.com`, and `Signed-off-by: Alexandre Belloni
-  <alexandre.belloni@bootlin.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers.
-- **1.3 Record:** The author describes an OF provider surviving driver
-  unbind and a later clock lookup using freed data. The message also
-  describes a possible lifetime mismatch between the RTC child and its
-  parent-owned `clkout_hw`. It gives no affected version, crash trace,
-  or runtime test result. The open-file example has a local-tree
-  qualification in Phase 5.
-- **1.4 Record:** The API-conversion subject understates the change. The
-  body explicitly identifies a use-after-free, and the diff adds the
-  missing provider teardown. [Original
-  submission](https://lkml.iu.edu/2608.3/10332.html)
+- **1.1 Record:** `bpf` is the subsystem and `Fix` is the action. A
+  path-limited `git log` and `git show` identified `22bc1ef8ac824` as
+  the commit matching the supplied subject and diff.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Michal
+  Luczaj <mhal@rbox.co>`, `Signed-off-by: Alexei Starovoitov
+  <ast@kernel.org>`, and `Link:` to the original submission. There are
+  no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20261107-sockmap-update-limit-
+  iter-v3-8-7c0bad1ad036@rbox.co)
+- **1.3 Record:** The author supplied the build diagnostic, the
+  `WERROR=y`, `NET=y`, `INET=n` configuration, and the failing `vmlinux`
+  target. The message names no affected release. It cites `d82a532a6115`
+  as a precedent for forcing type emission.
+- **1.4 Record:** This is an explicit build fix. The reported failure
+  and the changed statements concern the same missing BTF type.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/rtc/rtc-pcf85063.c`, with **10
-  additions and 9 deletions**. Only `pcf85063_clkout_register_clk()`
-  changes.
-- **2.2 Record:** Hunk 1 takes the parent device once and changes the
-  helper’s return type to `int`. Hunk 2 returns `0` after dropping the
-  fixed-clock child reference, preserving that bypass. Hunk 3 registers
-  `clkout_hw` on the parent, stops if registration fails, then adds the
-  managed provider on the same parent. The sole caller continues to
-  ignore the helper’s result, so an optional CLKOUT failure still allows
-  RTC probe to proceed. [Probe call site](/home/sasha/linux-
-  cve/drivers/rtc/rtc-pcf85063.c:622)
-- **2.3 Record:** The bug is an object-lifetime error. The old provider
-  stores the clock pointer without taking ownership of it. Clock
-  unregistration frees that pointer, while the provider entry and its OF
-  node reference survive. The fix puts the provider, hardware clock, and
-  containing allocation on one device’s reverse-order cleanup list.
-  [Provider registration](/home/sasha/linux-cve/drivers/clk/clk.c:5105)
-  · [Clock unregistration](/home/sasha/linux-cve/drivers/clk/clk.c:4659)
-  · [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
-- **2.4 Record:** The fix is small and preserves the clock operations,
-  rates, name override, and fixed-clock bypass. One compatibility detail
-  merits attention. If the RTC node lacks `#clock-cells`, the managed
-  helper can select its parent’s OF node when that node has `#clock-
-  cells`. None of 29 sampled in-tree board DTs had that property on the
-  RTC’s direct DT parent. [Provider-node selection](/home/sasha/linux-
-  cve/drivers/clk/clk.c:5194)
+- **2.1 Record:** `git show --numstat` reports **4 additions, 0
+  deletions**, all in one hunk in `bpf_skc_to_tcp_request_sock()`. The
+  additions are one comment, two `BTF_TYPE_EMIT()` statements, and a
+  blank line. [Local helper](/home/sasha/linux-
+  cve/net/core/filter.c:12295)
+- **2.2 Record:** Before the change, the helper examined a generic
+  `struct sock` under the IPv4 and IPv6 configuration guards. With both
+  paths compiled out, it returned `NULL`. The patch references both
+  concrete request-socket types before those guards, so their
+  definitions can be emitted even in that configuration.
+- **2.3 Record:** The defect is a build-time metadata mismatch. With
+  networking and BTF enabled, the socket ID list requests both struct
+  IDs independently of `CONFIG_INET`. A build can therefore require
+  types that its compiled networking code no longer causes to be
+  emitted. [Socket ID list](/home/sasha/linux-
+  cve/include/linux/btf_ids.h:242) · [ID list
+  expansion](/home/sasha/linux-cve/net/core/filter.c:12224)
+- **2.4 Record:** `BTF_TYPE_EMIT(type)` expands to `((void)(type *)0)`.
+  The fix changes no helper condition, return value, or prototype. I
+  extracted and compared `filter.o`’s `.text` before and after the
+  patch. `cmp` found identical bytes. [Macro
+  definition](/home/sasha/linux-cve/include/linux/btf.h:14)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and release-tag ancestry separate two dates.
-  `8c229ab6048b7` introduced CLKOUT registration with the unmanaged
-  provider in **v5.7**. `03531606ef4cd` switched registration from the
-  RTC child’s normally null OF node to the bus device’s node in
-  **v5.13**, enabling the stale-provider lookup on the node used today.
-  Both commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
-  both originating diffs identified by blame.
-- **3.3 Record:** Intervening changes added the fixed-clock bypass
-  (`4c8a7b80d5f3c`), converted rate determination (`ad853657d7913`), and
-  initialized `clk_init_data` (`5ef3d51a3aaae`). The local driver still
-  has the original teardown defect.
-- **3.4 Record:** Alexander Sverdlin authored this four-patch RTC
-  series. Alexandre Belloni is the listed RTC maintainer and committed
-  the patch. The later patches address alarm interrupt handling, alarm-
-  flag preservation, and 1 Hz update interrupts. [RTC maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:22957)
-- **3.5 Record:** All three required interfaces exist locally:
-  `devm_clk_hw_register()`, `devm_of_clk_add_hw_provider()`, and
-  `of_clk_hw_simple_get()`. Patch 1 uses none of the changes in patches
-  2–4. [Clock provider interfaces](/home/sasha/linux-
-  cve/include/linux/clk-provider.h:1709)
+- **3.1 Record:** `git blame`, `git show`, and release-tag ancestry
+  checks distinguish the age of the helper from the age of the
+  regression. `478cfbdf5f13` introduced the helper and `bc4f0548f683`
+  moved socket ID resolution to build time for v5.9. The relevant
+  regression was the later `a90765c6f603`, first present in
+  **v7.0-rc1**. It moved `reqsk_fastopen_remove()`, including its
+  `tcp_rsk(req)->tfo_listener` access, from an unconditional networking
+  object into `net/ipv4/`, which requires `CONFIG_INET`. `git merge-base
+  --is-ancestor` confirmed that move is in the local tree. [Current type
+  access](/home/sasha/linux-cve/net/ipv4/tcp_fastopen.c:62) · [IPv4
+  build guard](/home/sasha/linux-cve/net/Makefile:17)
+- **3.2 Record:** The candidate has no `Fixes:` trailer. I separately
+  checked the commit identified during review, `a90765c6f603`, against
+  its parent’s Makefile, its diff, local ancestry, and subsequent file
+  history. The typed access is still in the IPv4-only object.
+- **3.3 Record:** The last 20 local changes to `net/core/filter.c`
+  include skb, redirect, and verifier fixes. The directly relevant
+  precedent is `d82a532a6115`, which already emits both time-wait socket
+  types in the neighboring helper.
+- **3.4 Record:** Author-filtered history under `net/core/` shows Michal
+  Luczaj previously contributed request-socket and sockmap changes,
+  including `3c3d2c09ec4e` and `66efd3368ae1`. `MAINTAINERS` lists co-
+  signer Alexei Starovoitov as a BPF maintainer. [BPF
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
+- **3.5 Record:** The referenced precedent, emission macro, struct
+  definitions, and ID table all exist locally. The standalone
+  application and successful rebuild verified that the other patches in
+  the submission are unnecessary here.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` identified **v3 1/4**, and a subsequent
-  lookup matched its patch ID. The broader update-interrupt work had v1
-  and v2 submissions. V3 split out the lifetime fix. Sashiko’s reply to
-  patch 1 reported no issues, and Belloni’s reply identifies the exact
-  upstream commit. I found no objection, newer revision of patch 1, or
-  stable nomination in the retrieved thread. [V1](https://lkml.rescloud.
-  iu.edu/hypermail/linux/kernel/2608.0/13415.html) ·
-  [V2](https://lists.openwall.net/linux-kernel/2026/08/20/895) · [V3
-  cover letter](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
-  · [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/10/29/1156)
-- **4.2 Record:** `b4 dig -w` listed Alexander Sverdlin, `linux-rtc`,
-  Alexandre Belloni, and `linux-kernel`. Belloni’s sign-off establishes
-  maintainer handling. The patch carries no independent testing or
-  formal human review trailer.
-- **4.3 Record:** The cover letter credits Sashiko with finding the pre-
-  existing bug during review. The earlier discussion specifically
-  identifies the missing provider removal. I found no field crash,
-  sanitizer report, or affected-user count. [Original review
-  discussion](https://lore-kernel.gnuweeb.org/linux-
-  rtc/202608260642.ydlr9qYE-lkp%40intel.com/T/)
-- **4.4 Record:** The cover letter distinguishes this pre-existing use-
-  after-free from the alarm fixes and new interrupt feature. Only the
-  first patch is needed for this backport. [Series
-  description](https://lists.openwall.net/linux-kernel/2026/08/28/1627)
-- **4.5 Record:** Indexed searches found no separate stable-specific
-  rationale or objection. Direct stable-archive queries returned HTTP
-  403, including on retry, so the stable-list history is **unverified**.
+- **4.1 Record:** `b4 dig -c 22bc1ef8ac824` matched the exact patch ID.
+  `-a` found v1, v2, and v3. The v3 cover letter identifies this build
+  fix as new in v3, the latest revision found. In the patch-specific
+  replies, Sashiko suggested `a90765c6f603` as the regression origin,
+  and Luczaj agreed. I found no technical objection or stable nomination
+  in those replies. [Cover
+  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+  iter-v3-0-7c0bad1ad036@rbox.co/) · [Author’s
+  reply](https://lore.kernel.org/bpf/9c411cda-
+  cac9-4287-868f-79ac7dcf3b27@rbox.co/)
+- **4.2 Record:** `b4 dig -w` confirmed that recipients included BPF
+  maintainers Alexei Starovoitov, Daniel Borkmann, and Andrii Nakryiko,
+  plus the BPF and netdev lists. Starovoitov signed the commit. The
+  recipient list alone establishes no individual review.
+- **4.3 Record:** `b4 dig -m` recovered the discussion despite direct
+  web access failures and intermittent HTTP 503 responses. The author’s
+  submission contains the build report. The archive search found no
+  separate reporter or affected-user count. [Recovered thread](/tmp/tcp-
+  req-btf.7PVCamCE/series.mbox)
+- **4.4 Record:** This was **v3 patch 8/8**. The cover letter and series
+  diffs identify patches 1–7 as iterator restrictions, tests,
+  documentation, and verifier metadata changes. Patch 8 builds
+  independently on `v7.3.6`. [Series cover
+  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+  iter-v3-0-7c0bad1ad036@rbox.co/)
+- **4.5 Record:** Stable-archive queries for the diagnostic and the
+  implicated function returned no matches through `liblore` (HTTP 404).
+  I could not verify a separate stable discussion or disposition.
+  Neither enters the verdict.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `pcf85063_clkout_register_clk()` is the only modified
-  function.
-- **5.2 Record:** Its sole caller is `pcf85063_probe()` under
-  `CONFIG_COMMON_CLK`. Both `pcf85063_i2c_probe()` and the RV8063 SPI
-  probe call that common function with their bus device. The parent
-  ownership chosen by the patch therefore fits both transports. [I²C
-  call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:702) ·
-  [SPI call site](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:772)
-- **5.3 Record:** The parent owns the `devm_kzalloc()` allocation
-  containing `clkout_hw`. The managed provider’s release callback calls
-  `of_clk_del_provider()`, which removes the entry and drops its node
-  reference. The subsequently released clock resource calls
-  `clk_hw_unregister()`. Both operations run while the containing
-  allocation is valid. [Driver allocation](/home/sasha/linux-
-  cve/drivers/rtc/rtc-pcf85063.c:552) · [Managed
-  clock](/home/sasha/linux-cve/drivers/clk/clk.c:4778) · [Provider
-  release](/home/sasha/linux-cve/drivers/clk/clk.c:5183)
-- **5.4 Record:** A device-tree consumer’s `clk_get()` reaches
-  `of_clk_get_hw()`. In the old provider path, `of_clk_src_simple_get()`
-  returns the saved pointer and `__clk_get_hw()` reads `clk->core->hw`.
-  That establishes the stale access after clock teardown. On this
-  checkout, normal RTC removal also calls `cdev_device_del()`, and
-  `device_del()` releases the child’s devres even if an open descriptor
-  retains a reference. **The use-after-free requires no open RTC
-  descriptor.** [Consumer lookup](/home/sasha/linux-
-  cve/drivers/clk/clkdev.c:100) · [Legacy provider
-  lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5349) · [RTC
-  removal](/home/sasha/linux-cve/drivers/rtc/class.c:339) · [Device
-  deletion](/home/sasha/linux-cve/drivers/base/core.c:3982)
-- **5.5 Record:** The local MAX31335 RTC driver uses the same managed
-  clock-then-provider sequence. The local AC100 history also includes
-  `fcf0b58e976e8`, a fix for a clock provider outliving its backing
-  storage in a different RTC driver. [MAX31335
-  registration](/home/sasha/linux-cve/drivers/rtc/rtc-max31335.c:655)
+- **5.1 Record:** Hunk inspection identified one modified function,
+  `bpf_skc_to_tcp_request_sock()`.
+- **5.2 Record:** Source search traced the helper through
+  `bpf_skc_to_tcp_request_sock_proto` to `bpf_sk_base_func_proto()` and
+  `tracing_prog_func_proto()`. The tree also has a TC ingress selftest
+  that calls the helper. [Networking dispatch](/home/sasha/linux-
+  cve/net/core/filter.c:12406) · [Tracing dispatch](/home/sasha/linux-
+  cve/kernel/trace/bpf_trace.c:1742) · [Selftest
+  call](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/progs/test_btf_skc_cls_ingress.c:133)
+- **5.3 Record:** The helper’s original body checks socket fields and
+  returns the pointer or `NULL`. The added macro expressions allocate
+  nothing and call no runtime function. In the tested configuration,
+  disassembly shows the helper returns zero.
+- **5.4 Record:** The failure occurs during `vmlinux` linking. `gen-
+  btf.sh` runs `pahole` and then `resolve_btfids`. `CONFIG_WERROR`
+  supplies `--fatal_warnings`, so an unresolved ID makes the tool fail
+  and the link script exit. No userspace BPF program or network traffic
+  is required. [BTF generation](/home/sasha/linux-cve/scripts/gen-
+  btf.sh:69) · [Fatal-warning flag](/home/sasha/linux-
+  cve/scripts/Makefile.btf:28) · [Link failure path](/home/sasha/linux-
+  cve/scripts/link-vmlinux.sh:224)
+- **5.5 Record:** The neighboring time-wait helper uses the same paired
+  emission pattern. Other helpers in the file explicitly emit
+  `tcp6_sock`, `udp6_sock`, `unix_sock`, and `mptcp_sock`. [Time-wait
+  precedent](/home/sasha/linux-cve/net/core/filter.c:12266)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The old child-owned clock and unmanaged provider are
-  present at lines 527–530. [Local registration](/home/sasha/linux-
-  cve/drivers/rtc/rtc-pcf85063.c:527)
-- **6.2 Record:** The complete local driver blob matches the candidate’s
-  parent blob, `8cb9ffc73f6d9`. `git apply --check --index` succeeded.
-  No adjustment is needed.
-- **6.3 Record:** The path-limited history and current source show no
-  equivalent provider cleanup. The nearby CLKOUT fixes concern rate
-  handling and output control.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile and isolated build’s `kernel.release`
+  both confirmed `7.3.6`. On an export of that source, the unpatched
+  x86-64 build exited **2**, naming both unresolved types. [Build
+  configuration](/tmp/tcp-req-btf.7PVCamCE/out/.config) · [Failure
+  log](/tmp/tcp-req-btf.7PVCamCE/before.log)
+- **6.2 Record:** `git apply --check --verbose` succeeded with an
+  86-line offset. I applied the exact diff in the isolated source copy
+  and repeated the build. The `.config` checksum matched, the build
+  exited **0**, and `pahole -F btf` read both complete struct
+  definitions from the resulting kernel. [Successful build](/tmp/tcp-
+  req-btf.7PVCamCE/after.log)
+- **6.3 Record:** Path-limited history found the time-wait fix. The
+  unpatched build established that this checkout still lacked an
+  effective request-socket fix. After patching, inspection of the linked
+  `.BTF_ids` section found nonzero IDs for both types: `25575` for
+  `inet_request_sock` and `32934` for `tcp_request_sock` in this build.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** — a device-specific RTC driver exposing
-  a clock through the common clock framework.
-- **7.2 Record:** The last 20 commits under `drivers/rtc/` include fixes
-  for power-off handling, alarms, locking, and clock-resource lifetime.
-  The subsystem is active, and the affected registration code has
-  persisted across releases.
+- **7.1 Record:** **CORE**, by the requested `net/core` classification.
+  The affected population is narrower than the subsystem: kernel
+  builders using the affected BPF/BTF configuration.
+- **7.2 Record:** `git log -20 -- net/core` showed active work on
+  networking and BPF, including skb handling, socket storage, and
+  another configuration-specific BPF build fix. The regression
+  attribution comes from the code movement and build evidence.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. It
-  requires this driver, common-clock support, and successful OF provider
-  registration. The fixed-clock child path skips registration. The
-  checkout’s current `.config` disables the driver, OF, and common
-  clocks, but v7.3.6 supports affected configurations. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/rtc/Kconfig:1017) · [Fixed-
-  clock bypass](/home/sasha/linux-cve/drivers/rtc/rtc-pcf85063.c:505)
-- **8.2 Record:** Unbind leaves the stale entry. A later lookup for that
-  provider reaches the freed clock. Without a later lookup, the provider
-  entry and its node reference still leak. The standard manual unbind
-  attribute is owner-write-only. Trigger frequency and an independent
-  unprivileged route are unverified. [Unbind
-  attribute](/home/sasha/linux-cve/drivers/base/bus.c:251)
-- **8.3 Record:** **HIGH** — verified kernel use-after-free by source
-  inspection. A runtime crash or privilege escalation was not
-  demonstrated.
-- **8.4 Record:** **High benefit for affected configurations, low
-  backport risk.** The change removes a dangling kernel pointer with a
-  single-function fix. Residual uncertainty concerns hardware testing
-  and downstream DT layouts that could exercise the parent-node
-  fallback.
+- **8.1 Record:** The verified population is builders with
+  `CONFIG_NET=y`, `CONFIG_INET=n`, `CONFIG_BPF_SYSCALL=y`,
+  `CONFIG_DEBUG_INFO_BTF=y`, and `CONFIG_WERROR=y`. The local test used
+  x86-64, Clang 21.1.8, and pahole 1.32.
+- **8.2 Record:** Building `vmlinux` with that configuration triggered
+  the defect. It requires neither a timing window nor a runtime syscall.
+  Its prevalence among deployed configurations is unverified.
+- **8.3 Record:** **HIGH for affected builders.** The build stops before
+  it produces `vmlinux`. The evidence establishes a build failure, with
+  no reported runtime crash or data loss.
+- **8.4 Record:** **High benefit for the affected configuration, very
+  low regression risk.** The patch restores the complete build, both
+  metadata references resolve, and the compiled networking object’s
+  `.text` compares equal.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The decisive evidence is the surviving provider, the
-  verified lookup of its freed clock, and the cleanly applicable
-  ownership fix. The limitations are narrow hardware exposure,
-  incomplete stable-archive visibility, and the absence of an on-device
-  teardown test.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes a reproduced local
+  failure, verified regression ancestry, clean standalone application,
+  successful same-config rebuild, and identical `.text`. The limiting
+  factors are configuration-specific exposure and testing on one
+  compiler/architecture combination. The affected-user count and
+  separate stable-list history remain unverified.
+- **9.2 Record:** The six requested criteria follow the local stable
+  rules, which explicitly accept build-error fixes. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Reverse release order verified
-  in source. The patched driver object compiled, and five focused tests
-  of the patched helper passed with mocked registration calls. |
-  | Fixes a real bug | PASS | A registered provider retains a clock
-  pointer after `clk_unregister()` frees it. |
-  | Important issue | PASS | A subsequent lookup can read freed kernel
-  memory. |
-  | Small and contained | PASS | One helper, one file, +10/−9. |
-  | No new feature or API | PASS | Uses existing internal clock
-  interfaces and preserves the optional CLKOUT probe behavior. |
-  | Applies to this tree | PASS | Identical preimage and successful
-  indexed apply check. |
+  | Obviously correct and tested | PASS | Before/after build and linked
+  BTF ID inspection |
+  | Fixes a real user-affecting bug | PASS | Unpatched `v7.3.6` failed
+  to produce `vmlinux` |
+  | Important issue | PASS | Complete build failure for a valid
+  configuration |
+  | Small and contained | PASS | Four added lines in one helper |
+  | No new feature or API | PASS | Two type-emission annotations for
+  existing IDs |
+  | Applies to the local tree | PASS | Exact diff applied and built
+  without adjustment |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-safety fix.
-- **9.4 Record:** Recommend taking `a451b6bb922ed` alone for this
-  checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream commit with a file-limited subject search.
-`git show` verified the author, committer, message, and complete
-trailers. |
-| 2 | Inspected the three diff hunks, `--numstat`, helper, and caller.
-`git diff --check` and `checkpatch.pl` reported no issues. |
-| 3 | Ran line-range blame, inspected both originating commits, and
-checked ancestry against `HEAD` and the release boundaries. File-limited
-and author-limited logs verified the intervening changes and series
-order. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 11-message thread
-and checked earlier submissions, the original report, and Belloni’s
-reply. Some lore requests returned 503 or 403. The retrieved thread
-verified patch review, while separate stable-list discussion remains
-unverified. |
-| 5 | With no semcode tool available, used `git grep` and direct source
-reads across RTC, CCF, devres, device core, and character-device code.
-Verified both bus callers, the legacy lookup, release order, RTC child
-deletion, and sibling-driver precedent. |
-| 6 | Matched `git describe HEAD`, the Makefile version, and the driver
-blob. Checked recent file history and ran `git apply --check --index`
-successfully. The driver worktree was left unchanged. |
-| 7 | Read `MAINTAINERS`, driver Kconfig and Makefile entries, and the
-last 20 path-limited RTC commits. |
-| 8 | Checked the binding, config guards, unbind permissions, and
-provider-node selection. Compiled 29 sample board DTs covering the 29
-RTC-compatible source declarations found. None of those RTC nodes or
-their direct DT parents declared `#clock-cells`. Downstream DTs and
-deployment frequency remain unverified. |
-| 9 | Built the patched object against local v7.3.6 headers with the
-clock, OF, and bus paths enabled for the compile. `nm` confirmed
-references to the managed helpers. Five host-side tests covered
-registration ownership and order, name override, clock failure, provider
-failure, and the fixed-child bypass. These tests used mocks. Hardware
-teardown was not exercised. |
+- **9.3 Record:** The stable **build-fix exception** applies.
+- **9.4 Record:** The standalone candidate fixes the demonstrated
+  `v7.3.6` failure with no prerequisite backport.
 
 **YES**
 
- drivers/rtc/rtc-pcf85063.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ net/core/filter.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/rtc/rtc-pcf85063.c b/drivers/rtc/rtc-pcf85063.c
-index 8cb9ffc73f6d9..ac9ab1c376c0b 100644
---- a/drivers/rtc/rtc-pcf85063.c
-+++ b/drivers/rtc/rtc-pcf85063.c
-@@ -495,12 +495,13 @@ static const struct clk_ops pcf85063_clkout_ops = {
- 	.set_rate = pcf85063_clkout_set_rate,
- };
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 759f9793f6a0e..d0fe86e1bf9c2 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -12384,6 +12384,10 @@ const struct bpf_func_proto bpf_skc_to_tcp_timewait_sock_proto = {
  
--static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
-+static int pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
+ BPF_CALL_1(bpf_skc_to_tcp_request_sock, struct sock *, sk)
  {
--	struct clk *clk;
-+	struct device *dev = pcf85063->rtc->dev.parent;
- 	struct clk_init_data init = {};
--	struct device_node *node = pcf85063->rtc->dev.parent->of_node;
-+	struct device_node *node = dev->of_node;
- 	struct device_node *fixed_clock;
-+	int ret;
- 
- 	fixed_clock = of_get_child_by_name(node, "clock");
- 	if (fixed_clock) {
-@@ -510,7 +511,7 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
- 		 * registered automatically when being referenced.
- 		 */
- 		of_node_put(fixed_clock);
--		return NULL;
-+		return 0;
- 	}
- 
- 	init.name = "pcf85063-clkout";
-@@ -524,12 +525,12 @@ static struct clk *pcf85063_clkout_register_clk(struct pcf85063 *pcf85063)
- 	of_property_read_string(node, "clock-output-names", &init.name);
- 
- 	/* register the clock */
--	clk = devm_clk_register(&pcf85063->rtc->dev, &pcf85063->clkout_hw);
--
--	if (!IS_ERR(clk))
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+	ret = devm_clk_hw_register(dev, &pcf85063->clkout_hw);
-+	if (ret)
-+		return ret;
- 
--	return clk;
-+	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get,
-+					   &pcf85063->clkout_hw);
- }
- #endif
- 
++	/* Ensure BTF for the structs exists even with CONFIG_INET=n. */
++	BTF_TYPE_EMIT(struct inet_request_sock);
++	BTF_TYPE_EMIT(struct tcp_request_sock);
++
+ #ifdef CONFIG_INET
+ 	if (sk && sk->sk_prot == &tcp_prot && sk->sk_state == TCP_NEW_SYN_RECV)
+ 		return (unsigned long)sk;
 -- 
 2.53.0
 
