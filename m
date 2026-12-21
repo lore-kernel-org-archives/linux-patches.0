@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873703;
-	b=U9dueec6RaNl27rL0QKdyyz+hjai6b1sLxLqzJwD/fSwRGit+IvSlSuFjfpdA4VaT8Kh
-	 EWqN16oB2TTTTqsRfnXwrZmR32F9UhCodzT7h/c3syRmk7ibjtI6TfGX2oJrpw/3c+fBf
-	 dcVgb08aKPgFCbvJtwt8Bl2L0h2y3YvubliWu+qowOZTwNui1r+kkEbWrHe3LKL/34cu9
-	 5zvkc3VIg84xlFLMmMUaSqz8b1R/RgHOH4MYjFrdvuTkeklWNPG9uPbki/p4NsU3hk9nc
-	 2BHgQSyR5FB9NrmZAfXhatJok7EyNnKkWyVGmoddKL4iis63Iv6quOiHKTqioWP3xjw==
+	t=1797873704;
+	b=2MvSUg4HOXkwFeuDDhIukisEg2gyR8n6/r4ADRkyX8aOjhfRCEh+8/zldPRNnB0OqNA0
+	 xJXEE3VKd4RbyWS0vXpF6YZnD/jaY5bHM2EdKrXw3R35SJsfZg6xJEc4mHNdyLt6N1six
+	 aHpIiOIOe9A9OPuRv/RenL/1AZP7uHSqIekoqmXMsmE8nOjiTYLM8mGle3WpS2T/CznTd
+	 tYC38wVJQ5g+Q0bxE74GaVCzDFOiu0E7x0ArE7TNGBC9dvLuG8TKij6GJ2aDTAp7eIP/j
+	 Nc/JRNI64ZfnEwttbKFqaqpWqOEYsaZmlBkHzvnlhpMf93bOSJEU8SBvSwTXxzTp5rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
-	b=dlMBrIi0GCx7UCfCMzzY21EgcngoAtHPKGEZdIjaQDaNdxPyqZAqttzFdtdbI++SGA1E
-	 ESxrx0FJgqOdnOLMF028mzGK/hd5WfrrQ7tYiU255zF2M5RqEkmSqvuLhb9F817zeMLo+
-	 tDUcxmZmgMpUboFJoxEyCuCpoIB0codEYJ+VFhdEM2p1pVcXu4ckO/6IqwCYEflysvMmJ
-	 VXRMZUZy0g6OH/9gdTVWn4WXd2+e+z/jXX0Dvw8LwFAyZPD7uEzL1ol0TLA0PTR++HRpo
-	 B18nP0NftoqgwFRyqZC9J6Az81a1oSoy/1lqV2SV8LeJu5nt9eEPy4cgvUAOc2Q/zwA==
+	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
+	b=Q3Apb3fOgUBudsRh5PtXYZ4ZDiMIpVDmeFAqmZ55PqRWKFXwJgdrs7FREDblmu3IeG2h
+	 C1OOFLKpYQlxFB8H3nwXXWtyLluEuQQIgXCl4Sdp4Vt+lHYqhnpMTdkB3QbKBzSRPV5wy
+	 HS2KPKT7fOjvU/xM0VduaZfOPCL9I5By/QPydzu1GF/tAXOixRIM2ajTe2Z8rRrJHqw4v
+	 cGrGklwIzwXSZSFsvvP145ZJQ+vPrfMqtnxmiN5HNGr8+MawtQT105jVrVmHFe4ql5Fdf
+	 4o920Unm6Enmq9f52e6dzH3VloTH/tIk2dKTrA4KNyn60HBlzZfeGoYNru5VkmwSeqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3449D60A92EA;
-	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9299606EB3F;
+	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B41F000E7;
-	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB81F00ACA;
+	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873702;
-	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
+	s=k20260515; t=1797873704;
+	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ButLtz7DifAHfT0Ejwqu9dmPUZHTETm4Cqtl4AA6gBCeJrXjkKKAE22JcISkLLTFg
-	 l1tqQ6z/++hXnsUyn0KURH8LqPJY5XKI8oIx+vlU9ORDyp5yoj5A3E4KY1jeBtFXZK
-	 +wop4knMpZ5V9POgCcr1kX9YVk+/mD3ej0vPei/kRCC7H956WhmGra8uSsX4jxkw42
-	 /vjdivewiEmYi7iUREAffeO4GAhse3PoK0h9DJt2b0cXunqK445DoPzMGdgu2nXpbH
-	 Sd7XTSaXckqbfyVoxoXNRqZt4pmF/ANS/nWm3KTm7opY019ucxT6jmVhzrmbqHha8x
-	 iE/DcYVWXRGPQ==
+	b=XSLKqu8NDoFK1esooaVg4VAHHUuc1lHo8kpnZo2NnuVz22UUoQbVww1RLMo21IhSO
+	 DM5rUeTxkVVaSZzERG9iAw1kYD2fnUgxI712KW+7uHmXBKsub9Evqylgk7OVl80E+o
+	 E1+J7wfeUBjO+1JEvFzg2a19vhvmREH66UcYihKMePVPOavirRQ3tEf+e4/v7UWE43
+	 4/v9aP6NReXJB/Umys4/5boRHTZoy7XicOV/gcsoyTAz4GduVnitBnnQG4YeNcF5UC
+	 J2h6wwee10D84J2T+N06P1ZVoFXX+ER4ysZFGqD+fEkjFEmJsC4m+Kl7DRhM1D4Gas
+	 WlKFcu4e+fLZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Dirga Yuza <dirgayuza123@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a missing head_frag in skb_zerocopy()
-Date: Mon, 21 Dec 2026 11:53:09 -0500
-Message-ID: <20261221171316.1184659-274-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ACPI: video: add backlight=native DMI quirk on Acer Nitro AN515-58
+Date: Mon, 21 Dec 2026 11:53:10 -0500
+Message-ID: <20261221171316.1184659-275-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,238 +70,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Dirga Yuza <dirgayuza123@gmail.com>
 
-[ Upstream commit 433380f5ab8f1b6bd6f10284c77c8a8031f68f6e ]
+[ Upstream commit efed63bc78ede446f8bdc3b7b1730882016d332d ]
 
-skb_zerocopy() BUG()s if @from has no head_frag and the caller passed
-hlen == 0, meaning the caller didn't ask for the head to be copied and
-the head can't be referenced as a page either.  The check runs before
-anything is touched, and skb_zerocopy() already documents -EFAULT for
-bad skb geometry.  Return that, with a DEBUG_NET_WARN_ON_ONCE() for
-debug kernels.
+The Acer Nitro AN515-58 requires the same quirk entry as AN515-46, since
+its firmware also advertises the NVIDIA WMI EC backlight GUID. However,
+on this hybrid graphics setup, the internal display is wired to the
+Integrated GPU (Intel Iris Xe Graphics).
 
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-7-b9a5f732895b@toxicpanda.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+As a result, the nvidia_wmi_ec_backlight driver fails to probe, leaving
+no backlight device registered and rendering the brightness keys and
+desktop brightness slider non-functional.
+
+Setting acpi_backlight=native allows intel_backlight to register its
+backlight interface and restoring brightness control. Add a DMI
+quirk entry so this model uses the native backlight by default.
+
+Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>
+Link: https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should 433380f5ab8f ("net: skbuff: don't BUG() on a missing head_frag
-in skb_zerocopy()") go into v7.3.6?
+**Backport `efed63bc78ede` to the checked-out v7.3.6 tree.** On the
+reported Acer Nitro AN515-58, the default backlight selection leaves the
+user unable to adjust panel brightness. The author reports that
+`acpi_backlight=native` restores it. This eight-line quirk selects that
+same setting automatically for the matching laptop. The patch applies
+cleanly, and the patched source compiles against the local kernel
+configuration. [Original hardware report](https://lore-
+kernel.gnuweeb.org/linux-
+acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/)
 
-Yes. In v7.3.6 the `BUG_ON` this commit removes can be hit by any user
-from inside their own user namespace, through Open vSwitch, and it
-brings the kernel down. The fix is a 4-line change, the patch applies
-cleanly here, and it needs nothing else from its series. There is a
-better follow-up, but it is only in net-next so far. It should be picked
-up later through its `Fixes:` tag.
+### Phase 1 — Commit message forensics
 
-## Phase 1: Commit message
-
-- **1.1 Subject:** `net: skbuff:`, verb "don't BUG()". It turns a
-  `BUG_ON` into an error return.
-- **1.2 Tags:** author Josef Bacik; SoB from Jakub Kicinski (net
-  maintainer); `Link:` to v2 7/8 of "net: skbuff: replace most BUG_ON()s
-  with error returns". There is no Reported-by, Fixes or Cc: stable.
-  Mina Almasry gave a Reviewed-by on v1; it was not carried into the
-  commit.
-- **1.3 Body:** says `skb_zerocopy()` BUG()s when `!from->head_frag &&
-  hlen == 0`, and that the check runs before anything is touched. The
-  fix returns the already documented `-EFAULT`, plus
-  `DEBUG_NET_WARN_ON_ONCE()`. The body treats the condition as a caller
-  bug and does not mention that userspace can reach it.
-- **1.4 Hidden fix?** Yes. It reads like hardening, but the review
-  thread shows the BUG is reachable from userspace (Phase 4).
-
-## Phase 2: The diff
-
-- **2.1** One file, `net/core/skbuff.c`, +4/−1, in `skb_zerocopy()`.
-- **2.2** Before: `BUG_ON()` crashes the kernel. After: return `-EFAULT`
-  early, before any state is touched. A WARN fires only with
-  `CONFIG_DEBUG_NET`; otherwise the macro compiles to
-  `BUILD_BUG_ON_INVALID`.
-- **2.3** Category: a user-reachable kernel crash (BUG/oops) becomes a
-  clean error return.
-- **2.4** Obviously correct. Both callers already handle errors:
-  - nfnetlink_queue does `goto nla_put_failure`.
-  - OVS does `goto out`, which drops the upcall and counts it in
-    `n_lost`.
-
-  For skbs with a `head_frag`, nothing changes.
-
-## Phase 3: Git history
-
-- **3.1 Blame:** the `BUG_ON` comes from af2806f8f90a (Thomas Graf,
-  2013-12, v3.14). The trigger path needs `pop_eth`, added in
-  91820da6ae85 (v4.12 era). Both are in this tree.
-- **3.2** No `Fixes:` tag to follow.
-- **3.3 Series:** this is 7/8 of Josef's BUG_ON-removal series. Sibling
-  5/8 (`skb_copy_and_csum_dev`) is already in this tree as
-  5fe6757584ab7. The other siblings are not, and this patch does not
-  need them.
-- **3.4 Author:** Josef Bacik is an established contributor, active in
-  net/bpf. It went in through the netdev maintainers.
-- **3.5 Dependencies:** none. `DEBUG_NET_WARN_ON_ONCE` already exists
-  (`include/net/net_debug.h`) and is used 15 times in `skbuff.c` here.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -a` finds v1 (2026-10-06, as 8/9) and v2 (2026-10-07,
-  as 7/8). The applied version is v2, whose change was WARN_ON_ONCE →
-  DEBUG_NET_WARN_ON_ONCE so that `panic_on_warn` systems don't panic.
-- **Key finding:** the Sashiko AI review of both v1 and v2 traced a
-  userspace-reachable path to the old BUG():
-  1. `OVS_PACKET_CMD_EXECUTE` only needs `GENL_UNS_ADMIN_PERM`, i.e.
-     CAP_NET_ADMIN in a user namespace.
-  2. It allocates the packet with `__dev_alloc_skb(..., GFP_KERNEL)`, so
-     the head is kmalloc'd and `head_frag` is 0.
-  3. A 14-byte Ethernet frame with action `POP_ETH` leaves the skb with
-     `len == 0`.
-  4. A following `USERSPACE` action reaches `queue_userspace_packet()`,
-     which calls `skb_zerocopy(user_skb, skb, 0, 0)` and hits the BUG().
-- **Author confirmation:** Josef's follow-up "net: skbuff: let
-  skb_zerocopy() copy a short skb without head_frag" (`Fixes:
-  433380f5ab8f`) states: "That used to BUG(), and now the upcall fails …
-  with the openvswitch module loaded any user can do this from their own
-  namespace."
-- **4.2 Reviewers:** Willem de Bruijn, Fernando Fernandez Mancera and
-  Mina Almasry reviewed the series. No NAKs.
-- **4.3** No external bug report. The bug was found by AI review, and
-  the author confirmed it.
-- **4.4 Follow-up:** 86cc1a8a942b1 moves the check below the small-
-  payload path, so a zero-length copy returns 0 instead of `-EFAULT`. It
-  is in net-next (applied 2026-11-11), not in mainline as of
-  origin/master 2026-11-29, so stable cannot take it yet. It builds on
-  this commit.
-- **4.5 Stable list:** a lore search turned up no stable discussion of
-  this patch.
-
-## Phase 5: Code semantics
-
-- **5.1** Function changed: `skb_zerocopy()`.
-- **5.2 Callers:**
-  - `nfqnl_build_packet_message()` cannot trigger it: it calls only when
-    `data_len != 0`, so `hlen > 0` for `!head_frag` skbs.
-  - `queue_userspace_packet()` (OVS) can trigger it.
-- **5.3** I checked every step of the path above in this tree:
-  - `__netdev_alloc_skb` with `__GFP_DIRECT_RECLAIM` or a small length
-    goes to `__alloc_skb`, so no head_frag.
-  - For an unknown ethertype, `key_extract()` resets the network header
-    at offset 14.
-  - `skb_eth_pop()` passes its checks and pulls to len 0.
-  - The POP_ETH validation only requires Ethernet with no VLAN.
-  - `output_userspace` → `ovs_dp_upcall` (portid comes from the action,
-    so it is nonzero).
-  - In `queue_userspace_packet`, `skb_len = 0`. `hlen = 0` on both the
-    aligned and unaligned branches, because `skb_zerocopy_headlen()`
-    returns `from->len`, which is 0.
-- **5.4** Reachable from an unprivileged user namespace whenever the
-  openvswitch module is available.
-- **5.5** Part of the systematic BUG_ON cleanup in this file.
-
-## Phase 6: This tree
-
-- **6.1** `git describe` = v7.3.6. The `BUG_ON` is at
-  `net/core/skbuff.c:3892`.
-- **6.2** `git apply --check` succeeds (hunk offset −28).
-- **6.3** No other fix for this is present. 1a9c180cd8435 (shared-frag
-  marker in `skb_zerocopy`) is present and does not conflict.
-
-## Phase 7: Subsystem
-
-- **7.1** net/core, which is core networking. Only OVS users are
-  exposed, but any user namespace can be.
-- **7.2** Very active area; there are many recent skbuff hardening and
-  fix commits.
-
-## Phase 8: Impact
-
-- **8.1 Who:** systems with openvswitch loaded (common on virtualization
-  and cloud hosts) and unprivileged user namespaces enabled.
-- **8.2 Trigger:** one crafted netlink request from a user namespace.
-  Deterministic, not a race.
-- **8.3 Severity:** CRITICAL. The kernel hits BUG() and oopses, so a
-  local user can crash the machine.
-- **8.4 Benefit vs risk:** high benefit and very low risk. The only
-  behavioural change is on the input that crashes today. That input now
-  returns `-EFAULT`; once the follow-up lands it will return 0.
-
-## Phase 9: Decision
-
-- **For:**
-  - A kernel crash that unprivileged users can reach, with the
-    reachability confirmed by the author.
-  - A 4-line, self-contained change that applies cleanly.
-  - Reviewed upstream; a sibling patch from the same series is already
-    in this tree.
-- **Against:** none of substance. A zero-length OVS upcall without a
-  head_frag still fails with `-EFAULT` until the net-next follow-up
-  reaches mainline.
-- **Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS |
-| 2. Fixes a real bug | PASS |
-| 3. Important (crash/DoS) | PASS |
-| 4. Small and contained (+4/−1) | PASS |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 Subject | Subsystem `ACPI: video`. Action `add`. The stated intent
+is to select native backlight control by default on the Acer Nitro
+AN515-58. |
+| 1.2 Tags | `Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com`
+· `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`. These
+are the complete commit trailers. |
+| 1.3 Body | The author reports an Intel Iris Xe–wired internal panel,
+an unsuccessful NVIDIA WMI EC backlight probe, and no registered
+backlight device. Both the brightness keys and desktop slider stop
+working. Forcing native control restores `intel_backlight` and
+brightness adjustment. The message gives no affected kernel version,
+probe error code, or firmware trace. |
+| 1.4 Hidden fix | The subject says “add,” but the body documents a
+failure and a working override on existing hardware. The addition makes
+that workaround the default. |
 
-- **Exception category:** none needed.
-- **Later action:** when 86cc1a8a942b1 reaches mainline, its `Fixes:
-  433380f5ab8f` tag should bring it in after this commit.
+### Phase 2 — Diff analysis
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/acpi/video_detect.c`, with 8
+additions and 0 deletions. One hunk adds an initializer to
+`video_detect_dmi_table[]`. No function body changes. |
+| 2.2 Before and after | Previously the AN515-58 had no entry in this
+table and proceeded to autodetection by default. The new entry invokes
+`video_detect_force_native()` when both vendor and product match. During
+normal initialization, the selector then returns `acpi_backlight_native`
+ahead of the NVIDIA EC choice. An explicit command-line choice still has
+higher priority. |
+| 2.3 Mechanism | This is a firmware-selection quirk. The local detector
+queries the NVIDIA WMI brightness **source** and recognizes EC ownership
+only when the query succeeds and returns `WMI_BRIGHTNESS_SOURCE_EC`. The
+report establishes the failed probe and working override. It does not
+provide the raw source-query result from the laptop. |
+| 2.4 Quality | The callback sets the same backlight type as the working
+boot option. The entry follows the neighboring Acer quirk and changes no
+shared algorithm. The scope caveat is that `DMI_MATCH` uses substrings,
+so product-name suffix variants also match. [Selection
+order](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1037) · [DMI
+matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
 
-- [Phase 1] `git show 433380f5ab8f1`: tags as listed; it is in v7.4-rc1.
-- [Phase 2] Diff: one hunk in `skb_zerocopy()`, BUG_ON replaced by WARN
-  plus `-EFAULT`.
-- [Phase 3] `git blame`: the BUG_ON is from af2806f8f90a (2013).
-  `pop_eth` comes from 91820da6ae85.
-- [Phase 3] Sibling 5fe6757584ab7 is in v7.3..HEAD. Siblings 1–4, 6 and
-  8 are absent and not needed.
-- [Phase 4] `b4 dig -a`: v1 and v2 found. `b4 mbox` of both threads:
-  Sashiko traced the OVS path in each version; Mina gave a Reviewed-by
-  on v1; no NAKs.
-- [Phase 4] `lei` search: Josef's follow-up with `Fixes: 433380f5ab8f`
-  confirms the old behaviour was a user-triggerable BUG(). It is in
-  sasha-next/net-next as 86cc1a8a942b1, not in origin/master or linux-
-  next/master.
-- [Phase 5] Read `ovs_packet_cmd_execute`, `__netdev_alloc_skb`,
-  `key_extract`, `skb_eth_pop`, POP_ETH validation, `ovs_dp_upcall` and
-  `queue_userspace_packet` in this tree. The path is valid.
-- [Phase 5] nfnetlink_queue is guarded by `if (data_len)`.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` succeeds;
-  `DEBUG_NET_WARN_ON_ONCE` is in `include/net/net_debug.h`.
-- UNVERIFIED: I did not run the OVS reproducer or build the patched
-  file. The crash path is confirmed by reading the code and by the
-  author's statement.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `fe7aebb40d42b` introduced NVIDIA EC detection. Ancestry
+places it after v6.0 and in v6.1-rc1. `3bd6bce36975f` introduced the
+native callback, and `525ba51157ac6` added the neighboring AN515-46
+entry. All three are ancestors of local `HEAD`. This dates the selection
+mechanism. The first release affected on the AN515-58 itself is
+unverified. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. |
+| 3.3 File history | The local history includes analogous Acer, HP and
+Dell native-backlight quirks. The more recent `3d7ed9b8ef47b` fixes PCI
+reference handling in the same file. The candidate changes only the
+table entry. |
+| 3.4 Author | A path-limited author search through the candidate found
+only this commit by Dirga Yuza under `drivers/acpi`. Local `MAINTAINERS`
+lists Rafael J. Wysocki as ACPI maintainer and Len Brown as reviewer.
+Wysocki signed off the commit. [ACPI maintainers](/home/sasha/linux-
+cve/MAINTAINERS:278) |
+| 3.5 Prerequisites | The DMI table, callback, native enum value,
+selection logic, and neighboring context all exist locally. No
+prerequisite patch or adaptation is needed. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch ID. Its revision
+search found one v1 dated September 11, 2026. The retrieved mailbox and
+archive mirror contain the submission with zero replies. There was no
+NAK, requested revision, or reviewer stable nomination in that thread.
+[Original thread](https://lore-kernel.gnuweeb.org/linux-
+acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` and the mail headers identify Rafael J.
+Wysocki and Len Brown as direct recipients. The author copied `linux-
+acpi` and `linux-kernel`. The commit has the maintainer’s sign-off and
+no independent `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The submission itself records the symptoms and
+successful boot-option workaround. It links no separate bug tracker or
+sanitizer report. The number of affected users is unknown. |
+| 4.4 Series | The archive and `b4` identify a standalone `[PATCH]`. An
+author-and-subject search found one matching ACPI submission. |
+| 4.5 Stable discussion | A stable-list message about the AN515-46
+mentions the AN515-58 as a sibling with the same failure mode. The
+search found no separate nomination or objection specific to this
+candidate. [Stable-list message](https://lore-
+kernel.gnuweeb.org/stable/20261019135441.1420968-190-sashal@kernel.org/)
+|
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The existing functions that give the new
+table entry its effect are `video_detect_force_native()` and
+`__acpi_video_get_backlight_type()`. |
+| 5.2 Callers | On the first backlight-type query, the selector calls
+`dmi_check_system(video_detect_dmi_table)`. The DMI walker invokes the
+callback on a match. Both Intel backlight registration and NVIDIA WMI
+probe consult this selector. [Detector
+initialization](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1013)
+|
+| 5.3 Callees | The quirk callback assigns `acpi_backlight_native` and
+returns zero. The Intel driver checks
+`acpi_video_backlight_use_native()` before calling
+`backlight_device_register()`. The NVIDIA probe checks the selected type
+and can return on a brightness-level query error before registering its
+device. [Intel registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_backlight.c:946) · [NVIDIA
+probe](/home/sasha/linux-cve/drivers/platform/x86/nvidia-wmi-ec-
+backlight.c:90) |
+| 5.4 Reachability | Intel connector registration calls
+`intel_panel_register()`, which calls
+`intel_backlight_device_register()`. Provider selection happens during
+device registration. An ordinary desktop user encounters the consequence
+afterward when trying to adjust brightness. [Connector
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_connector.c:154) · [Panel
+registration](/home/sasha/linux-
+cve/drivers/gpu/drm/i915/display/intel_panel.c:607) |
+| 5.5 Similar patterns | The local table already groups native overrides
+for machines with unsuitable NVIDIA EC backlight selection, including
+the Dell G15 5515, HP OMEN 16-n0xxx, and Acer Nitro AN515-46. [Existing
+quirk group](/home/sasha/linux-cve/drivers/acpi/video_detect.c:887) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138e`. Its ACPI video detector contains the relevant selection
+path and has no AN515-58 entry. |
+| 6.2 Application | The local file and the candidate’s parent have the
+identical Git blob `e3b69f876d247`. `git apply --check --index` passed.
+A temporary copy of the patched file compiled to an x86-64
+`video_detect.o` against the local configuration, and the object
+contains the new model string. |
+| 6.3 Equivalent fix | The model-specific ACPI video history search
+found none. There is an AN515-58 entry in `acer-wmi.c`, but its data
+sets `predator_v4` and `pwm`. It does not select the ACPI backlight
+provider. [Existing Acer platform quirk](/home/sasha/linux-
+cve/drivers/platform/x86/acer-wmi.c:458) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** ACPI video selects the system’s
+backlight provider. This change affects that decision only for matching
+DMI strings. |
+| 7.2 Activity | The latest 20 local `drivers/acpi` commits include
+active fixes to video, platform profiles, PCI, and ACPICA. The video
+detector’s own history shows repeated use of this model-specific quirk
+mechanism. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of matching Acer Nitro AN515-58 systems with
+the reported Intel-driven panel and ACPI video/backlight support. |
+| 8.2 Trigger | Normal device initialization with default provider
+selection is sufficient on the reported configuration. No privileged
+user action or timing race is required. Frequency across firmware and
+hardware variants is unverified. |
+| 8.3 Severity | **MEDIUM.** The reported failure removes both ordinary
+ways to adjust internal panel brightness. The author demonstrated the
+functional impact and recovery with the native override. |
+| 8.4 Benefit and risk | **High benefit for affected users, low
+regression risk.** The quirk restores a routine laptop function without
+a boot parameter. The main residual uncertainty is coverage of variants
+sharing the product-name substring. An explicit boot override remains
+available. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a concrete hardware failure, a reported
+working override, matching local code, an established callback, a clean
+application, and a successful object build. **Residual risk:** hardware
+coverage beyond the reported configuration is unknown. I did not boot
+the patched kernel on an AN515-58. |
+| 9.2 Stable checklist | **1. Correct and tested — PASS.** The quirk
+selects the author-tested setting, and the patched object builds. **2.
+Real user bug — PASS.** Keys and slider lose brightness control. **3.
+Important issue — PASS.** Complete loss of panel brightness adjustment
+qualifies as a hardware quirk under the local rules. **4. Small and
+contained — PASS.** Eight added lines in one table. **5. No new feature
+or API — PASS.** The existing provider and callback are reused. **6.
+Applies locally — PASS.** Identical preimage and successful apply check.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 Exception | Model-specific hardware workaround for an existing
+driver. The local stable rules explicitly include hardware quirks. |
+| 9.4 Decision | Include the commit unchanged in the checked-out v7.3.6
+tree. |
+
+### Verification
+
+- **Phase 1:** Established the checkout from `git describe`, `HEAD`, and
+  the Makefile. Located the candidate by its exact subject in
+  `drivers/acpi/video_detect.c` and read its full commit message and
+  trailers.
+- **Phase 2:** Inspected the complete diff, `--numstat`, the parent’s
+  table and callback, the selector precedence, and the DMI matcher.
+  Confirmed one initializer, two substring matches, and no function
+  changes.
+- **Phase 3:** Ran line-limited blame, inspected the originating and
+  neighboring commits, checked ancestry with `git merge-base --is-
+  ancestor`, and searched path-limited file, function, and author
+  history. Checked the ACPI maintainer listing.
+- **Phase 4:** The initial `b4 dig` request returned HTTP 503. The retry
+  and `-a`, `-w`, and mailbox retrieval succeeded. Direct lore web
+  requests were blocked; the archive mirror independently confirmed the
+  message, recipient list, zero replies, and stable-list cross-
+  reference.
+- **Phase 5:** Semcode was unavailable. Used source searches and
+  function bodies to trace DMI dispatch, Intel connector-to-backlight
+  registration, NVIDIA probe exits, and the existing userspace
+  brightness attribute.
+- **Phase 6:** Compared Git blob IDs, checked the patch against the
+  index, searched for an equivalent model fix, compiled the candidate
+  source with local Kbuild, and inspected the resulting object.
+- **Phase 7:** Read `MAINTAINERS` and the latest 20 path-limited
+  subsystem and file commits to verify ownership, activity, and
+  comparable quirks.
+- **Phase 8:** Cross-checked the author’s hardware report against
+  Kconfig, the registration paths, and DMI matching semantics. The
+  laptop’s raw WMI response, exact probe error, and behavior across all
+  matching variants remain unverified.
+- **Phase 9:** Read the checkout’s stable rules and confirmed the
+  candidate is in mainline history. Hardware validation rests on the
+  author’s reported native-override result. Local validation covered
+  application and compilation.
 
 **YES**
 
- net/core/skbuff.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/acpi/video_detect.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index aed6e71388ba8..27639af8f4d26 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -3919,7 +3919,10 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
- 	struct page *page;
- 	unsigned int offset;
+diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+index e3b69f876d247..3037fd18d4206 100644
+--- a/drivers/acpi/video_detect.c
++++ b/drivers/acpi/video_detect.c
+@@ -929,6 +929,14 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
+ 		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
+ 		},
+ 	},
++	{
++	 .callback = video_detect_force_native,
++	 /* Acer Nitro AN515-58 */
++	 .matches = {
++		DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-58"),
++		},
++	},
  
--	BUG_ON(!from->head_frag && !hlen);
-+	if (unlikely(!from->head_frag && !hlen)) {
-+		DEBUG_NET_WARN_ON_ONCE(1);
-+		return -EFAULT;
-+	}
- 
- 	/* dont bother with small payloads */
- 	if (len <= skb_tailroom(to))
+ 	/*
+ 	 * x86 android tablets which directly control the backlight through
 -- 
 2.53.0
 
