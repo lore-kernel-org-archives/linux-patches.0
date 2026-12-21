@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873581;
-	b=YNAR2MxPdmTrp6T6ef7fNElps8E1DGVyDy3EAk5iRqjwLX2GuyXoboo3g34go98qn5ir
-	 UwTOLQYXnjR1pt1qBleO8z33v1z+e79YW3QI1dqbnxeGsV3y0mn77UQOQG6/JIAbnnG2H
-	 cwScX67N+gvcGXkIGz2SFo6dfTtoNySGhR2rLALEJHfsJ49Y63Rad4O0GyFHIAqdkmx4G
-	 g1jLlngUn5fDVFYjzkrUD1Bs/K5sNEJHGGadw4jaRYrxdI8M86nPORMMgyiZLuWisof4f
-	 clp8tJAnFt8+z3upUwvT4/VKewCNV/50Rvp+jFjCqVnmTRUBDwz3yohHR/iPHN9fGGQ==
+	t=1797873583;
+	b=WwPG0mijrAB8r8WXaUNr3pjib2d1kg5GBbV3j2ET5ZZUmfVa+FFQTS8jlDzrVTpXMSVZ
+	 p/6Xp2iyw/v7fUNTipqIgFJSdoQBPwngsWz8ttEN2f2zTGuMm6HkqNh6oTUf6RAEXfRT9
+	 +YtCl951NpGS8THLwuTyHkBUyR/NdKpu+VqKgL8X5Fr1CieSJMMW1Pag1snnrsxkdaU4m
+	 30WFbMbkxAchQdcm4NJy4aZ3v7wGkP6DjtqRAcUDJfTzM/vmVSHleZsZ9z8A4nJP1KDip
+	 dp4kHV9+COcvyOdI4ZKMPf+AhZotjoMCL5NO9yaVMbVFJvOrq1qV1tjWxaJWSxjvcFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DOXAOfzIkmuDponGbUSdi17uFuTpo+8R5Qdmadhylos=;
-	b=CeZy/9K/Z8YnqGfy8lTkkeCt3Y0fPhu/BVRcATqKH+yOmZpoTLR6sgosJ91W0NxiJNgB
-	 LbkpDB94M4haW1ziGjiExbt+L4c/vS1JKTAPBC4S2uJFllzPFl36veYPfn7W2IcD8I0WG
-	 7HMOrKoOQMn09xYL98O/ZGK0zLHIaGjFebxeU81stGzGCVVPvukcIRh1vcz9bIDXFjGuX
-	 Hlaz2S39965TKuTs1MZcP4ss9w7GmyhnxGNO8OAuSyPj5zWaz0lMfoUbiX1CGBJyBPSzS
-	 YdEtrGPNsXVsPnkrJWmalbdIySO65TSHbHWxD4EaHJqOgQkIWQ4nQ9dYzgZxWHr9mEQ==
+	bh=4Z0O/AAIFG3AEp4r9oTQDanh1J8vNDmMzUy4HmW0RU0=;
+	b=GMoW/Pl2dBkLM8NX/sTDULAZnd5wzP7Mh/nJ2Ge3ls1NJRgs8F3jGocztz3MSSB492NZ
+	 e8mL30AFfei8XdTySkt52x8phoamjKVEK01J1TWy1lcP+Q5UtsodfDFR/Qkw8qRKJFBt9
+	 D9/CW7NFD5jh79L7g39bxYGi8vbQuK6tUQLjsvcW6nIhODV+5l6hkIA4dba/BMK2+YoC+
+	 YkRIk9xb4CCRrGQki8mYeXAY00ab1TPBVFtPZhLruDjWYHbZE6RTCUynDgMME9gylQeT7
+	 jjfNaVeBK+rGx0J8pf9r3UeN6m5cBtv4w+ratjjKJln4BWa9RcI8GK44Q1IU80h8IyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn2GWVGj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kvy3Fdn1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10882607840F;
-	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDC86078420;
+	Mon, 21 Dec 2026 17:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gn2GWVGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365551F000DD;
-	Mon, 21 Dec 2026 17:19:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kvy3Fdn1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4541F000D9;
+	Mon, 21 Dec 2026 17:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873580;
-	bh=DOXAOfzIkmuDponGbUSdi17uFuTpo+8R5Qdmadhylos=;
+	s=k20260515; t=1797873582;
+	bh=4Z0O/AAIFG3AEp4r9oTQDanh1J8vNDmMzUy4HmW0RU0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gn2GWVGjAlQnvK2Hk8jV0lpoAqKiVaCg2gmGNPtkPcqnQzUzdr+YIiH7zAHyNr58k
-	 qgWzcWBJAxd6r/+5WdsLYXHynUbwxicteLoHiQdiWsU83PWFOV4f9sWm9KyWaie+P3
-	 /hVOuPyg+zfn9mUWnMC7eZQ53b3qivwx6lQyGVhVZwI4+gDFed6nGXt/Mi6OgenIbY
-	 sdGpLxMdpaiT1tOnMzQBSnmPkFhnKXGJIWO/k2Ryj6F7/mf3+tJfiB0+mXsUdGUo5S
-	 5nYS0a5HdsIO2XTqhQw9pVQA/1RuTIv0tt/4N+Meq2Wsqr6CO3jYWYhUx4AeWSiQaF
-	 OLlxlvg+jpFhg==
+	b=Kvy3Fdn1pxflNgsFglIQDkSphDn2N5GlWP9ks2qZHkxWz+WpM2Nww84OV2mwoe37S
+	 z4Cp4173DpaQ+PM0gjhUV/xNscF1RZt/NDzRGeXaYLoHJcpBHYmY1jt8vVJXYhHd+w
+	 6+8+5zwybZR9/2UCKQKX50LM+muQzWW9Qxk3Uhz+lp/twHu5U4xvc83Ipxg+jt/JiO
+	 AuKUytuZfXLVXQDTV/hsOBj6CAoSO52EcZzNeICU/mL0CJPPhrzYum+O8G+bTX9C2W
+	 rSfPUUNdM59Fz/RSg0yqg1If0k6cmNvqX0aVOgEFAyCloDWqJjJ+MIDXfqRSWB3bZC
+	 hHhQd/umzBqEA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Denys Romaniuk <chiffathefoxx@gmail.com>,
-	Lee Jones <lee@kernel.org>,
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] mfd: max77705: Mark PASS2 revision as supported
-Date: Mon, 21 Dec 2026 11:52:01 -0500
-Message-ID: <20261221171316.1184659-206-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] soundwire: dmi-quirks: Disable ghost rt711 on Lenovo Yoga Slim 7
+Date: Mon, 21 Dec 2026 11:52:02 -0500
+Message-ID: <20261221171316.1184659-207-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,214 +70,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Denys Romaniuk <chiffathefoxx@gmail.com>
+From: Bard Liao <yung-chuan.liao@linux.intel.com>
 
-[ Upstream commit 42a947779e7d04f11c61abedb25799b1366a1b9d ]
+[ Upstream commit e0cb731652a1bebf962086f17d1b7c9d060cb7d6 ]
 
-The existing driver takes a safe approach and only probes on tested
-MAX77705 revisions. The only tested revision at the time was
-PASS3. PASS2 chips are present in the Samsung Galaxy S10/S10+/S10e
-devices.
+The device reports both cs42l43 and rt711. But the rt711 codec does not
+physically exist. Adding a quirk to disable the ghost device.
 
-Testing on the S10 and S10+ shows the driver operates correctly on
-PASS2: interrupts are registered and fire, bind and unbind release the
-I2C device cleanly, and the charger and fuel gauge report plausible
-values, charging the battery to the same voltage as the vendor kernel,
-haptic feedback works.
-
-Link: https://lore.kernel.org/all/20251023131732.GN475031@google.com/
-Signed-off-by: Denys Romaniuk <chiffathefoxx@gmail.com>
-Link: https://patch.msgid.link/20260928-max77705-pass2-supported-v2-1-c04f3932c182@gmail.com
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260928105640.3014318-3-yung-chuan.liao@linux.intel.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The verdict is YES: backport this to 7.3.y. It works like a new device
-ID. It is one line, it lets an existing driver bind to a second chip
-revision that it currently refuses, and boards with the already-
-supported revision are unaffected.
+Backport `e0cb731652a1` to the checked-out **Linux v7.3.6**. This tree
+already has the Lenovo `83R0` audio-topology quirk, but SoundWire still
+registers the nonexistent RT711. On this model, that can select a
+headset topology and leave the internal speaker and microphone
+unavailable. A hardware tester verified that adding the proposed remap
+exposed the correct audio devices. The upstream diff needs one context
+adjustment. I verified the adjusted diff applies and compiled the
+changed object. [Hardware
+test](https://github.com/thesofproject/linux/issues/5948) · [Backport
+diff for v7.3.6](/tmp/sdw-83R0-review.2CscoyVo/backport.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject:** `mfd: max77705:`, verb "Mark … as supported". It lets
-  the existing MAX77705 PMIC driver probe on the PASS2 silicon revision.
-- **1.2 Tags:**
-  - Author's `Signed-off-by: Denys Romaniuk`, then `Signed-off-by: Lee
-    Jones`, who is the MFD maintainer and applied it.
-  - Two `Link:` tags: Lee's 2025 review of an earlier attempt, and the
-    v2 submission.
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3 Body:** The driver refuses to probe unless the chip is PASS3.
-  PASS2 is the revision in the Galaxy S10, S10+ and S10e. The author
-  tested the S10 and S10+ and lists what works: interrupts, bind/unbind,
-  charger, fuel gauge, charging voltage and haptics.
-- **1.4 Hidden fix?** It is not a bug fix in the crash sense. The effect
-  for users is that the driver fails with -ENODEV on real PASS2
-  hardware, so there is no charger, fuel gauge or haptics. That puts it
-  in the device-ID/quirk category.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `soundwire: dmi-quirks`. Action `Disable`.
+Suppress the firmware-described RT711 on the Lenovo Yoga Slim 7. |
+| 1.2 Tags | `Signed-off-by: Bard Liao <yung-
+chuan.liao@linux.intel.com>` · `Reviewed-by: Charles Keepax
+<ckeepax@opensource.cirrus.com>` · `Link:
+https://patch.msgid.link/20260928105640.3014318-3-yung-
+chuan.liao@linux.intel.com` · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. No other trailers. |
+| 1.3 Body | The author says the machine advertises both CS42L43 and
+RT711 although the RT711 is physically absent. The commit identifies the
+firmware error and the intended workaround. It gives no kernel version,
+crash trace, or playback test. |
+| 1.4 Hidden fix | The subject explicitly describes a hardware
+workaround. The user-visible consequence was established separately in
+the hardware reports. |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Scope:** One file, `drivers/mfd/max77705.c`. One line changes in
-  `max77705_i2c_probe()`.
-- **2.2 Before/after:** Before, `pmic_rev != PASS3` returned -ENODEV.
-  After, both PASS2 and PASS3 are accepted. PASS1 and undefined values
-  0, 4–7 are still rejected.
-- **2.3 Category:** (h) hardware enablement, an allow-list entry.
-- **2.4 Quality:** Obviously correct. `MAX77705_PASS2` already exists in
-  `include/linux/mfd/max77705-private.h:56`. PASS3 hardware runs exactly
-  the same code as before. Only PASS2 hardware, which currently cannot
-  use the driver at all, changes behavior.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/soundwire/dmi-quirks.c`, **16
+additions and 0 deletions** across two hunks. Both change static data.
+No function changes. |
+| 2.2 Before and after | Hunk 1 adds `ghost_rt711[]`, mapping link-0
+address `0x000030025d071101` to zero. Hunk 2 selects that map when DMI
+vendor matches `LENOVO` and product name matches `83R0`. Previously this
+model passed the RT711 address through during ACPI enumeration. |
+| 2.3 Mechanism | `find_slave()` rejects a zero address before
+`sdw_slave_add()`. The CS42L43 has a distinct link-0 address,
+`0x00003001fa424301`, so it remains eligible for registration. |
+| 2.4 Quality and risk | The patch uses an existing suppression
+mechanism. `DMI_MATCH` uses substring matching, so the regression risk
+is a machine matching both DMI strings that also has a real RT711 at
+that exact address. The hardware tester verified both DMI values on the
+affected model. [Hardware
+test](https://github.com/thesofproject/linux/issues/5948) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame:** The PASS3-only check dates from c8d50f029748b ("mfd:
-  Add new driver for MAX77705 PMIC"). `git describe --contains` puts it
-  in the v6.15 merge window, so the driver is in this tree.
-- **3.2 Fixes:** There is no Fixes: tag. The strict check came in with
-  the original driver.
-- **3.3 File history in this tree:** a59a56cc4fb1f, c24928ac69be2,
-  605c9820e44de, f385ec3259b38. None of them touch the revision check.
-- **3.4 Author:** No other commits in this subsystem; a device owner who
-  tested on the hardware. The maintainer applied it.
-- **3.5 Dependencies:** None. Upstream it is 42a947779e7d0 (v7.4 merge
-  window).
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `f6594cdfec4c` introduced the DMI remapper and
+`6558b667a729` introduced rejection of a zero override. Both first
+appeared in v5.13. `4dab2b904414` added an analogous Realtek suppression
+table. These dates establish the history of the workaround mechanism.
+The first affected Lenovo firmware release is unknown. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The defect identified by
+the author is a false hardware description in firmware. |
+| 3.3 File history | The preceding series patch, `21f4552fbaaf`, adds
+product `83SN` for the Yoga 7 Pro. The nearby Surface entry,
+`d32e04c05234`, handles an RT1320. Neither supplies code this candidate
+needs. |
+| 3.4 Author | `MAINTAINERS` lists Bard Liao and Vinod Koul as SoundWire
+maintainers. Bard also authored the local global ghost-address list,
+`b7a5d101d7d2`. Charles Keepax, the reviewer, is listed as an SDCA
+maintainer. |
+| 3.5 Prerequisites | All SoundWire prerequisites are present. The
+complementary ASoC fix `c26d18964a93`, which makes `83R0` skip the fixed
+CS42L43 topology, is also an ancestor of local `HEAD`. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list and hardware reports
 
-- **4.1 Revisions** (from `b4 dig -a`):
-  - Eric Gonçalves, 2025-10-14, "support revision 0x2", tested on the
-    Galaxy S22 (r0q). Lee rejected the "allow anything but PASS1" form
-    because a future untested PASS4 would slip through.
-  - Denys Romaniuk v1, 2026-09-14, used a bitmask. Lee asked for the
-    author's real name and a plain `&&`/`||` condition instead.
-  - v2, 2026-09-28, is exactly what Lee asked for. He applied it on
-    2026-10-15.
-- **4.2 Reviewers:** Lee Jones (MFD maintainer), Krzysztof Kozlowski and
-  Chanwoo Choi were addressed, with the mfd list and LKML on Cc. The
-  kernel.org AI review bot (sashiko) found no issues on v1 or v2.
-- **4.3 Users:** Two separate people with PASS2 hardware: S10/S10+
-  (Denys) and S22 (Eric). The v1/v2 cover letters include
-  /proc/interrupts, bind/unbind and sensor logs.
-- **4.4 Series:** A standalone single patch.
-- **4.5 Stable list:** My `lei` searches returned nothing, so this is
-  unverified.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` identified the candidate as
+patch 2/2. `-a` found v1. The cover letter identifies this patch as new
+and patch 1 as a resend. Charles Keepax reviewed it and Vinod Koul
+acknowledged applying the series upstream. The retrieved thread contains
+no objection, requested revision, or stable nomination.
+[Submission](https://patch.msgid.link/20260928105640.3014318-3-yung-
+chuan.liao@linux.intel.com) ·
+[Review](https://lkml.iu.edu/2609.3/09301.html) |
+| 4.2 Recipients | `b4 dig -w` listed Vinod Koul, Pierre-Louis Bossart,
+Peter Ujfalusi, Bard Liao, `linux-sound`, and `linux-kernel`. The saved
+thread confirms Keepax’s review. |
+| 4.3 Hardware evidence | Ari Sunarya verified `LENOVO`/`83R0` with
+`dmidecode`. With the topology quirk alone, the laptop exposed phantom
+jack outputs and lacked speaker and microphone endpoints. Adding the
+RT711 remap produced speaker, HDMI, and digital microphone endpoints.
+Separately, Krzysztof Hałasa reported ghost RT711 access on 7.3 and
+working audio on patched 7.3.4 after also adjusting local audio
+settings. A third reporter supplied a device listing showing both codecs
+on `83R0`. [Controlled hardware
+test](https://github.com/thesofproject/linux/issues/5948) · [7.3.4 field
+report](https://lore-kernel.gnuweeb.org/linux-
+sound/m31p8sx403.fsf@t19.piap.pl/T/) · [Additional device
+listing](https://github.com/thesofproject/linux/issues/6064) |
+| 4.4 Series context | Patch 1/2 is independent. The change that matters
+for end-to-end audio is the separately submitted ASoC topology quirk
+already present in v7.3.6. [ASoC
+submission](https://lists.openwall.net/linux-kernel/2026/09/28/1254) |
+| 4.5 Stable discussion | The direct stable archive returned HTTP 403.
+Its public mirror returned no results for the subject, SHA, or `83R0`.
+On `linux-sound`, Keepax specifically asked for a 7.3 test with this
+commit. I found no formal stable nomination or objection in the material
+retrieved. [Mailing-list exchange](https://lore-
+kernel.gnuweeb.org/linux-sound/m31p8sx403.fsf@t19.piap.pl/T/) |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1–5.3:** The only function changed is `max77705_i2c_probe()`. It
-  is called by the I2C core when a `maxim,max77705` node matches. After
-  the check it sets up regmap, the IRQ chip and the MFD children
-  (charger, fuel gauge, haptic, LEDs).
-- **5.4 Reachability:** Runs at boot on devices whose DT has the node.
-- **5.5 Similar code:** No other place in the tree reads the PASSx
-  revision, so no sub-driver has revision-specific logic that PASS2
-  could trip.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is modified. `sdw_dmi_override_adr()`
+consumes the new table entry. |
+| 5.2 Callers | Intel installs the helper as
+`sdw_intel_ops.override_adr`. `find_slave()` invokes it during both ACPI
+child discovery and duplicate checking. |
+| 5.3 Callees | The helper calls `dmi_first_match()`, compares the full
+address, and returns the remapped value. `sdw_acpi_find_one()` skips the
+child when `find_slave()` returns false. Accepted children proceed to
+`sdw_slave_add()` and `device_register()`. |
+| 5.4 Reachability | `intel_link_probe()` → `sdw_bus_master_add()` →
+`sdw_acpi_find_slaves()` → `sdw_acpi_find_one()` → `find_slave()`. This
+runs during ordinary driver probe. SOF later uses the resulting
+peripheral list for machine selection. [Intel probe](/home/sasha/linux-
+cve/drivers/soundwire/intel_auxdevice.c:356) · [ACPI
+discovery](/home/sasha/linux-cve/drivers/soundwire/slave.c:110) · [SOF
+machine selection](/home/sasha/linux-cve/sound/soc/sof/intel/hda.c:1350)
+|
+| 5.5 Similar patterns | The local `ghost_realtek[]` already maps an
+absent RT722 to zero on other systems. The global ghost list covers a
+different address. Neither suppresses this RT711 on `83R0`. [Local quirk
+tables](/home/sasha/linux-cve/drivers/soundwire/dmi-quirks.c:101) |
 
-## Phase 6: This tree (v7.3.6)
+### Phase 6 — Applicability to this checkout
 
-- **6.1:** The driver and the PASS3-only check are present at
-  `drivers/mfd/max77705.c:108`.
-- **6.2:** `git format-patch -1 42a947779e7d0 | git apply --check`
-  passes, so it applies cleanly.
-- **6.3:** No earlier version of this change is in the tree.
-- **In-tree device trees:** The only one using `maxim,max77705` is
-  `sdm845-samsung-starqltechn` (Galaxy S9, PASS3). There is no Exynos
-  9820 (S10) DT in this tree, and the S22 DT (`sm8450-samsung-r0q.dts`)
-  has no max77705 node. So PASS2 users here run out-of-tree DTs, as
-  postmarketOS-style ports do.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The SoundWire table has no `83R0` entry. The local Lunar
+Lake machine table still has an RT711 topology that matches the ghost’s
+address. [Lunar Lake machine table](/home/sasha/linux-
+cve/sound/soc/intel/common/soc-acpi-intel-lnl-match.c:745) |
+| 6.2 Backport difficulty | **Minor context adjustment.** `git apply
+--check` accepted the first upstream hunk and rejected the second
+because its neighboring Surface entry is absent. Placing the same Lenovo
+entry before the local table terminator passed `git apply --check`. The
+resulting file’s blob ID begins `570ff05b8454`, matching the exact
+postimage Bard supplied to the hardware tester. The object compiled
+against the local tree. [Verified
+diff](/tmp/sdw-83R0-review.2CscoyVo/backport.patch) · [Author’s
+hardware-test diff](https://github.com/thesofproject/linux/issues/5948)
+|
+| 6.3 Existing related fix | `c26d18964a93` handles topology selection
+for this model. Inspection of its code and the hardware comparison
+establish that SoundWire address suppression is the missing part. [Local
+ASoC quirk](/home/sasha/linux-cve/sound/soc/intel/common/soc-acpi-intel-
+sdca-quirks.c:56) |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem context
 
-MFD driver for a PMIC used in Samsung phones. Peripheral, with modest
-churn.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, platform-specific.** The affected code
+is Intel SoundWire audio discovery on a particular laptop configuration.
+|
+| 7.2 Activity | The 20 most recent local `drivers/soundwire/` commits
+include Intel probe and power-management work, bus fixes, and several
+comparable hardware quirks. The remap mechanism predates those changes.
+|
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **Affected:** Owners of PASS2 MAX77705 phones (S10 family, S22).
-- **Without the patch:** Probe fails with "Rev.0x2 is not tested", so
-  there is no charging control, fuel gauge, haptics or LEDs.
-- **Risk:** Very low. One condition; nothing changes for PASS3 or any
-  other revision.
-- **Benefit:** Moderate for that user group.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Lenovo Yoga Slim 7 `83R0` systems whose firmware
+advertises the absent link-0 RT711, using Intel SoundWire and ACPI. |
+| 8.2 Trigger | Normal audio-driver probe reads the firmware entry. The
+issue requires neither a timing window nor an unprivileged caller. |
+| 8.3 Severity | **High for affected users.** Hardware testing showed
+the wrong topology could leave the laptop without its internal speaker
+and microphone endpoints. The NULL dereference mentioned in the later
+mailing-list thread was investigated separately and does not contribute
+to this rating. [Hardware
+comparison](https://github.com/thesofproject/linux/issues/5948) ·
+[Follow-up report](https://lore-kernel.gnuweeb.org/linux-
+sound/m31p8sx403.fsf@t19.piap.pl/T/) |
+| 8.4 Balance | High benefit on the affected model and low regression
+risk. The change is restricted by two DMI fields and one full SoundWire
+address. The local backport produces the same source file used for the
+successful hardware test. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis and stable criteria
 
-**For:**
-- A one-line allow-list addition, the same kind of change as a device
-  ID.
-- The maintainer shaped and applied it.
-- It was tested on real hardware by two independent people on three
-  phone models.
-- It applies cleanly and does not change behavior on existing supported
-  hardware.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The hardware comparison, matching local code, existing
+ASoC companion, and successful object build support backporting. The
+original diff needs a context adjustment. I did not boot v7.3.6 on
+physical `83R0` hardware. The earliest affected BIOS and total affected
+population remain unverified. |
+| 9.2 Stable rules | **1. PASS** — verified zero-address handling and a
+hardware-tested remap. **2. PASS** — users documented incorrect
+enumeration and missing audio endpoints. **3. PASS** — loss of internal
+audio is a material hardware failure. **4. PASS** — 16 additions in one
+table file. **5. PASS** — no new feature or API. **6. PASS** — the
+adjusted backport applies and compiles. |
+| 9.3 Exception | **Hardware quirk.** The local stable rules explicitly
+list hardware quirks as eligible fixes. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15) |
+| 9.4 Decision basis | This checkout contains the affected enumeration
+path and the companion topology fix. Adding the tested model-specific
+remap completes the correction. |
 
-**Against:**
-- It fixes no crash or data corruption.
-- No in-tree DT in 7.3.y uses PASS2 hardware, so only out-of-tree DT
-  users benefit.
+### Verification
 
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (trivial condition; hardware
-tests in cover letter) |
-| 2 | Real issue for users | PASS (driver refuses real hardware) |
-| 3 | Important issue | Hardware enablement of an existing driver, not a
-crash; covered by the device-ID exception |
-| 4 | Small and contained | PASS (1 line) |
-| 5 | No new features or APIs | PASS (no new API; uses the existing
-enum) |
-| 6 | Applies to this tree | PASS (`git apply --check` clean) |
-
-**Exception category:** Device ID / hardware revision support for an
-existing driver.
-
-## Verification
-
-- [Phase 1] Read the full upstream commit 42a947779e7d0: the tags are as
-  listed above.
-- [Phase 2] Read the probe code in this tree. `MAX77705_PASS2` exists in
-  the private header; the only change is the condition at
-  `drivers/mfd/max77705.c:108`.
-- [Phase 3] `git describe --contains c8d50f029748b` puts the driver in
-  the v6.15 merge window. `git log` shows no conflicting changes to the
-  check in this tree.
-- [Phase 4] `b4 dig -a` found three postings. I downloaded all threads
-  with `b4 mbox` and read Lee's objections (PASS4 future-proofing,
-  bitmask, real name) and his "Applied" reply on v2. Sashiko found no
-  issues on either version.
-- [Phase 5] `git grep MAX77705_PASS\|pmic_rev` shows the only use of the
-  revision is in the probe function.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds. `git grep maxim,max77705 arch/` finds only starqltechn.
-  There is no Exynos 9820 DT, and r0q has no max77705 node.
-- UNVERIFIED: whether this was already discussed on the stable list (the
-  `lei` searches returned no results).
-- UNVERIFIED: which PASS revision is in every S9 unit. The driver was
-  originally developed on PASS3 hardware.
+- **Phase 1.** Located the exact non-merge commit by subject and file
+  path. `git show` confirmed its author, body, four trailers, and
+  upstream SHA.
+- **Phase 2.** Compared the candidate’s parent and result blobs. `git
+  show --numstat` confirmed two data-only hunks and `+16/−0`. Checked
+  both codec addresses against the local Lunar Lake definitions.
+- **Phase 3.** Ran bounded `git blame`, path-limited file and author
+  histories, `git show` on neighboring changes, and `git merge-base
+  --is-ancestor` for framework and companion commits. Checked maintainer
+  roles in `MAINTAINERS`.
+- **Phase 4.** The first `b4 dig` request returned HTTP 503. A retry
+  succeeded. Ran `-a`, `-w`, and `-m` and read the five-message thread.
+  Checked the hardware reports, the companion submission, and the stable
+  archive queries. The GitHub API supplied the additional device report
+  when the web view was unavailable.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the callback, zero-address rejection,
+  registration, construction of the Intel peripheral list, and SOF
+  machine matching. Checked DMI substring semantics and sibling quirks.
+- **Phase 6.** Verified the tag, Makefile version, local tables, and
+  path history. Tested the original and adjusted diffs, applied the
+  adjustment to a temporary copy, and compared its blob ID with the
+  published test diff. Kbuild produced `dmi-quirks.o`, and `nm`
+  confirmed the new table in the object. The checked-out source file was
+  unchanged.
+- **Phase 7.** Checked the SoundWire `MAINTAINERS` entry, `Kconfig`,
+  `Makefile`, and the 20 most recent subsystem commits.
+- **Phase 8.** Cross-checked the reported endpoint loss and recovery
+  against the DMI gate, ACPI probe path, and topology tables. The 7.3.4
+  user also changed audio settings, so the controlled hardware
+  comparison is the evidence for the quirk’s specific effect.
+- **Phase 9.** Compared the verified change and test results with the
+  local stable rules. Physical testing of this exact v7.3.6 build and
+  exhaustive stable-list history remain unverified.
 
 **YES**
 
- drivers/mfd/max77705.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/soundwire/dmi-quirks.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/mfd/max77705.c b/drivers/mfd/max77705.c
-index e98c76d6b6990..2e9b81f264145 100644
---- a/drivers/mfd/max77705.c
-+++ b/drivers/mfd/max77705.c
-@@ -105,7 +105,7 @@ static int max77705_i2c_probe(struct i2c_client *i2c)
- 		return -ENODEV;
+diff --git a/drivers/soundwire/dmi-quirks.c b/drivers/soundwire/dmi-quirks.c
+index 0daa877cd9055..62a10398a973d 100644
+--- a/drivers/soundwire/dmi-quirks.c
++++ b/drivers/soundwire/dmi-quirks.c
+@@ -130,6 +130,15 @@ static const struct adr_remap microsoft_sp11_intel[] = {
+ 	{}
+ };
  
- 	pmic_rev = pmic_rev_value & MAX77705_REVISION_MASK;
--	if (pmic_rev != MAX77705_PASS3)
-+	if (pmic_rev != MAX77705_PASS2 && pmic_rev != MAX77705_PASS3)
- 		return dev_err_probe(dev, -ENODEV, "Rev.0x%x is not tested\n", pmic_rev);
++static const struct adr_remap ghost_rt711[] = {
++	/* rt711 on link0 */
++	{
++		0x000030025d071101ull,
++		0x0000000000000000ull
++	},
++	{}
++};
++
+ static const struct dmi_system_id adr_remap_quirk_table[] = {
+ 	/* TGL devices */
+ 	{
+@@ -277,6 +286,13 @@ static const struct dmi_system_id adr_remap_quirk_table[] = {
+ 		},
+ 		.driver_data = (void *)microsoft_sp11_intel,
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83R0"),
++		},
++		.driver_data = (void *)ghost_rt711,
++	},
+ 	{}
+ };
  
- 	/* Active Discharge Enable */
 -- 
 2.53.0
 
