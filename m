@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875041;
-	b=Tf3k9bwHhfA2P0jAO4hpUDYlXDpwjZMUQ+tNSgVIYmggh2L8AcuEKonfhRf55KfZ5MkQ
-	 a2LFhL5RBhaQw6/UgIPMZf2DEDI2OsWoKuvckCaYbCO5ki0eAG676Zbsa3GvRP6sDaypL
-	 jzZXyIb+A5SyfQopreluiF/9af1s4SM8xP7MpkdQzEFoQsFPoboeSHOLVuZNOSPrhmbvE
-	 WZRC3brEtc0O1+l8VNw5+vCfYsSK/vA3KZNgXyt5nW6wFRn9qYRgRDHlUDnZolrTR+4sY
-	 B8ybwDsrN88dMCJVuQzMIfTW/EOq1tUkoMuJ1WkO++LCJR1aVpimT+HjwQ1xASowZAQ==
+	t=1797875043;
+	b=CQ7buEUHq7dtYBToxYCxh/pHUOgqcGfbCUyAIuZu+X7f/6knFhj5oco7yLGUlPbzTwt4
+	 AxEtE5IBHhxDO6JKei/hiP94qHz1aCO/PjBGYwFH46ORQhRYO2gkCz3H+mdWN0Ivi4/KZ
+	 450LJw8f1VvSi9+WfOABfrkwrTLND9Q8uQ3wUEM8X4yIRb35iPwWQleqeOudBpZIEQ+J0
+	 IggcT/FawGAPUcfVVK9HhmEzpwXy06iWYCP7Ev2yW9nfZYRJyK010wMT9pOaw8ujDf481
+	 3ehVc60W9rmBmM1bGbCI08Zm7tFulaA08kKaplKDPnLeh9M0a+ATSGCEWI7ZOYJLezQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=H3OejecROPdHA0Wwa1vNaU1pjV9KiV0sV2S/k34kBU0=;
-	b=amykUNJU0M8kdx6HEahdC1VMG3Nj7Xlv3lDmoPRlPPYnc+J2r5UVUHxGz/ArBJ363EIj
-	 ZAVx4g5MvnXxIW35wJah8KcyV898Ppfn7KeVfV4b/Gs05iVd8m62usmmeZrzdtN/xZ+ws
-	 YmliLaRM+E+GnxwSh4n6kHZ4m/9f9LYxC3N5UwKrRhEqCFKLSr25wZupr1//gnur6Rl2l
-	 2TRO5IjlMOU9HoTIp6rOPSqgFhEZMuxSeFMKlF6c7QWsX8M9BA++QQq5q5rj/wXIou7VR
-	 CMOiwTZyJFoOBbQXld+FH8Yz0116q3UxaDsy5l3EpON1SGpgfZZy/MHDPACNAzOdTaQ==
+	bh=8Q4Mo8oLD1j3D/wdiFjh+HZ1gUyJ4PalopegyQWuPbQ=;
+	b=ktWDdSh9Wn/v8rul1AExunDpbBquk1svAq3MdDw8BzQd2xysfpt0yHzTmc/Vjl21hwig
+	 /5mqYOaqfz93sx8KKFDrZ13ns3hDxSR4Yg2mKzuRf+dx7gXNvPzKJTh1NqrhTbdhjEF+Y
+	 dzg//v9SHMG4YpkR6XPqkvsqP1wnEBQ9AFSMJdTNS/vsbpF8sydjwCHujqyO1NAW6SRtJ
+	 COwuba4GAJ86i+ixI9c06F1YaZb3YhUjK9Y0/dO9DURauy/PpX5Hbx7sXj1iUBAqB6L5d
+	 kWhppPFt6xtGqzRIQG+5iHdMUoWnDGoz34t+O6stCCbR5PGsQnzQDFbuvEGpc7pHj7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CghR+QXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfh614Ds;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC560883C1;
-	Mon, 21 Dec 2026 17:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B63D60883EA;
+	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CghR+QXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D6F1F000DC;
-	Mon, 21 Dec 2026 17:43:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tfh614Ds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09C51F000D9;
+	Mon, 21 Dec 2026 17:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875041;
-	bh=H3OejecROPdHA0Wwa1vNaU1pjV9KiV0sV2S/k34kBU0=;
+	s=k20260515; t=1797875043;
+	bh=8Q4Mo8oLD1j3D/wdiFjh+HZ1gUyJ4PalopegyQWuPbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CghR+QXdkEWdZKhILkP2nesje9zEGv/Zwlm4vmDFNzoJ3M/uHItHKRTwNmkt4GZNK
-	 q6eVdSSWh7/N1t1z50GHTvuF/Pz6EvB3vvDp5899DhFhfN1ew0VJyGk608Q/H9TC6I
-	 Y9BtRF3f6aRSyUNofjbQR/C5pTFibe39ijRH4KMeul2Bv6aIoIT6FYLI5Usc1SXgLk
-	 V04FWCgEdXTB9vrEekIHnppXzPXXsAO0nWbEa8NzyFhwsDCN6lldiMehzlEqboCy7/
-	 T3XQJnukKHwks3uQeIIIUeVAarB718d/aUxnXgUZGTNircAMkzWYhJr7Rfc9Q5JrAy
-	 PuV3+nqu9KgEw==
+	b=Tfh614DsOUWTjBKT3kR3CVM/hQu6KZW7+NDejg9GtSyw1FrtUSZZFFDGt7M6PKVaX
+	 n1rXQ7C5LscmtZdMaKoZIca6+cDuqrGDnUdTkeeWvCgX0g7kyTOSCihGH8qG9rq160
+	 yDb40N49y4Q7zHLbnDyJYCP9WCxsqzSm2UXIcEY8RRuOuGWgRVku2SY5AJ7lkVFJB2
+	 96CpXS8LQpGxs+Plhjsm+tVCCAKI3INgooB9O2HlZDgiz6BISy9qVLUnNCNcnsCWyt
+	 A2KOHYJiybuLPiOx4wBRIy1BygxTdq9QBFimJtHQCGg+tRF3SzgpMet3QHuko5QwKF
+	 XoicHMJEZs7mQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Filipe Manana <fdmanana@suse.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: don't propagate nodatacow mount option on files with inherited compression
-Date: Mon, 21 Dec 2026 12:05:22 -0500
-Message-ID: <20261221171316.1184659-1007-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt1011: Free the bq/drc coefficient arrays on component remove
+Date: Mon, 21 Dec 2026 12:05:23 -0500
+Message-ID: <20261221171316.1184659-1008-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,403 +73,374 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit 356217202a30e58b02c49c1027874a13e011c822 ]
+[ Upstream commit 48f1dfbfe4e5f314ddc3e7cbe13f0bb60a1b4f7f ]
 
-If we set the compression property on a directory and the filesystem was
-mounted with the nodatacow option, then when creating a file under that
-directory we get both the compression and nodatacow attributes set on the
-file. These are incompatible attributes as compression requires COW.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. The
+bq_drc_params arrays allocated in the component probe with
+devm_kcalloc(component->dev, ...) therefore leak on every card
+bind/unbind cycle.
 
-This has a couple unexpected behaviours:
+Allocate the arrays with kcalloc() and free them in the component
+remove callback.
 
-1) If later a user sets another attribute on the file, like immutability
-   or append writing mode for example, the chattr command will fail with
-   -EINVAL since we in the setattr callback (btrfs_fileattr_set()) we do
-   some validation, through a call to check_fsflags(), that rejects having
-   both the nodatacow and compression flags set.
-
-   I.e, doing a simple:
-
-     $ chattr +i file
-     /usr/bin/chattr: Invalid argument while setting flags on file
-
-2) The file ends up not being compressed, which is unexpected since the
-   compression attribute set on a directory/file should have precedence
-   over the global nodatacow mount option.
-
-Example reproducer:
-
-   $ cat test.sh
-   #!/bin/bash
-
-   DEV=/dev/sdi
-   MNT=/mnt/sdi
-
-   mkfs.btrfs -f $DEV
-   mount -o nodatacow $DEV $MNT
-
-  # Create a directory with the compression attribute, so that all files
-  # created under it inherit the compression attribute.
-  mkdir $MNT/dir
-  chattr +c $MNT/dir
-
-  # Now create a file with some data inside the directory.
-  xfs_io -f -c "pwrite 0 128K" $MNT/dir/foo
-
-  # Now try to make the file immutable, it should work.
-  chattr +i $MNT/dir/foo
-
-  umount $MNT
-
-  # Check the file has a compressed extent. It should have since
-  # despite the fs being mounted with nodatacow, the directory has
-  # the compression flag set and so that should take priority and
-  # it's what makes sense.
-  btrfs inspect-internal dump-tree -t 5 $DEV | grep -A 5 'EXTENT_DATA 0'
-
-Running it:
-
-  $ ./test.sh
-  (...)
-  chattr: Invalid argument while setting flags on /mnt/sdi/dir/foo
-        item 11 key (258 EXTENT_DATA 0) itemoff 15529 itemsize 53
-             generation 9 type 1 (regular)
-             extent data disk byte 13631488 nr 131072
-             extent data offset 0 nr 131072 ram 131072
-             extent compression 0 (none)
-             extent encryption 0
-
-Fix this by updating btrfs_create_new_inode() to not apply the mount
-options nodatacow and nodatasum on a file that has inherited compression
-from its parent directory.
-
-A test case will follow soon for fstests.
-
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-20-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `356217202a30e` to the checked-out Linux v7.3.6 tree.** On
-this tree, Btrfs can create a regular file whose flags both request
-compression and prohibit it. The result is observable in two places:
-compressible data is written uncompressed, and an otherwise valid
-`chattr +i` fails with `EINVAL`. The patch applies cleanly. A focused
-before-and-after test against v7.3.6 confirmed that the new guard fixes
-both flag decisions.
+**Backport `48f1dfbfe4e5` to the checked-out v7.3.6 tree.** Each
+completed RT1011 card bind/unbind cycle leaves six allocations attached
+to the codec’s I²C device. On a 64-bit build, that retains 5,160 bytes
+per codec per cycle, before allocator overhead. The patch applies
+cleanly, the patched driver object compiles, and an isolated test of the
+patched callbacks passed both normal teardown and every allocation-
+failure case. RT1011 hardware testing remains unverified.
 
-## Phase 1 — Commit message forensics
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `btrfs`. Action “don't propagate.” The
-  stated intent is to give compression inherited from a directory
-  precedence over the `nodatacow` mount option when creating a file.
-- **1.2 Record:** The complete trailers, in order, are `Reviewed-by: Qu
-  Wenruo <wqu@suse.com>`, `Signed-off-by: Filipe Manana
-  <fdmanana@suse.com>`, `Reviewed-by: David Sterba <dsterba@suse.com>`,
-  and `Signed-off-by: David Sterba <dsterba@suse.com>`. There is no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc`
-  trailer.
-- **1.3 Record:** The author mounted Btrfs with `nodatacow`, set `+c` on
-  a directory, and wrote 128 KiB to a new child. `chattr +i` returned
-  `Invalid argument`, and the extent dump reported compression type `0`.
-  The message identifies the order of inode initialization as the cause
-  and gives no affected-version range. [Original submission and
-  output](https://lore.kernel.org/linux-btrfs/1c729c63075e727042efdeb07d
-  f10a70b0ba1a0d.1793647368.git.fdmanana@suse.com/)
-- **1.4 Record:** This is an explicit correctness fix. The author
-  demonstrates a failed operation and an on-disk result that contradicts
-  the file’s compression attribute.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `ASoC: codecs: rt1011`. Action verb `Free`. The stated
+intent is to release the BQ/DRC coefficient arrays when the component is
+removed. |
+| 1.2 | The complete trailers are `Signed-off-by: Chancel Liu
+<chancel.liu@nxp.com>`, the `Link:` to the submission, and `Signed-off-
+by: Mark Brown <broonie@kernel.org>`. There are no reporter, tester,
+reviewer, acknowledgment, `Fixes:`, or stable Cc trailers. [Patch submis
+sion](https://patch.msgid.link/20260923061305.4041197-20-
+chancel.liu@oss.nxp.com) |
+| 1.3 | The author describes a lifetime mismatch. The component
+allocates a fresh set on every card bind, while the I²C device owns the
+allocations and may remain bound across many card lifetimes. The
+reported symptom is accumulating kernel memory. The message gives no
+crash trace, affected version, or measured field impact. |
+| 1.4 | This is an explicit resource-leak fix. The diff also fixes
+partial-allocation cleanup when component probe fails. |
 
-## Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `fs/btrfs/inode.c`, one hunk, one function,
-  `btrfs_create_new_inode()`. The diff adds 14 lines and removes 5. The
-  functional change is one guard around the existing mount-option
-  assignments.
-- **2.2 Record:** On v7.3.6, `btrfs_inherit_iflags()` first copies
-  `BTRFS_INODE_COMPRESS` from the parent. The regular-file branch then
-  applies `NODATASUM` and `NODATACOW` from the mount. With the patch,
-  that branch applies those defaults only when the new inode lacks
-  `BTRFS_INODE_COMPRESS`. The mapping-flags update still runs for every
-  regular file. [Local inode creation]( /home/sasha/linux-
-  cve/fs/btrfs/inode.c:6688)
-- **2.3 Record:** The bug is a flag-precedence error. `check_fsflags()`
-  rejects `FS_COMPR_FL | FS_NOCOW_FL`, even when the caller only wants
-  to change an unrelated attribute. Independently,
-  `btrfs_inode_can_compress()` rejects either `BTRFS_INODE_NODATACOW` or
-  `BTRFS_INODE_NODATASUM`. This explains why the guard must cover both
-  mount defaults. [Attribute validator](/home/sasha/linux-
-  cve/fs/btrfs/ioctl.c:221) · [Compression
-  eligibility](/home/sasha/linux-cve/fs/btrfs/btrfs_inode.h:474)
-- **2.4 Record:** The guard runs during creation, before the inode flags
-  are written to the inode item. It adds no allocation, lock, error
-  path, or disk-format change. Its material compatibility effect is that
-  a new file under an explicitly compressed directory can use
-  checksummed COW and compression even on a `nodatasum` or `nodatacow`
-  mount. Existing files receive no repair from this patch.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/codecs/rt1011.c`, with 23 insertions and 7
+deletions. Only `rt1011_probe()` and `rt1011_remove()` change. |
+| 2.2 | **Probe success:** Both allocation levels move from
+`devm_kcalloc()` to `kcalloc()`, preserving dimensions, zero
+initialization, and `GFP_KERNEL`. **Probe failure:** Failure of the
+outer allocation still returns `-ENOMEM`. Failure at child `i` now frees
+children `0` through `i-1`, frees the outer array, clears the pointer,
+and returns `-ENOMEM`. **Remove:** After canceling calibration work and
+resetting the codec, the callback frees all five children and the outer
+array, then clears the pointer. |
+| 2.3 | ASoC invokes the codec’s probe during card binding. The old
+remove callback left the allocations in I²C devres, and the next probe
+overwrote the driver’s pointer. Device-driver detach eventually releases
+that devres. Physical unplug is therefore unnecessary to reclaim it, but
+card unbind alone does not reclaim it. [Local codec
+callbacks](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2046) ·
+[Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 2.4 | The unwind bounds match the number of successful allocations.
+ASoC requires the driver to unwind its own failed probe because it calls
+the component remove callback only after successful probe. On normal
+teardown, ASoC synchronously disconnects ALSA users before removing
+components. Those two ordering checks support the new free sites.
+[Component probe and unwind](/home/sasha/linux-cve/sound/soc/soc-
+core.c:1425) · [Card teardown](/home/sasha/linux-cve/sound/soc/soc-
+core.c:1944) |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the present mount-default lines to
-  `305eaac009113` (2022). Its diff shows that it **moved** existing
-  logic. The underlying conflict dates to `75e7cb7fe0c39`, which
-  introduced per-file compression controls. The v2.6.39 source already
-  inherits the compression bit and then applies mount `NODATACOW`. The
-  later commit `f37c563bab429`, present in local `HEAD`, added the
-  explicit ioctl rejection of compression plus NOCOW. These are distinct
-  origins for the two symptoms.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  historical commits directly through their diffs, release-tag source,
-  and ancestry.
-- **3.3 Record:** Local file history includes changes to inode mapping
-  flags and compressed inline extents. The most relevant adjacent fix is
-  `658741fce4212`, which handles unrelated attribute updates on
-  `nodatasum` files. It changes `btrfs_fileattr_set()`. It does not
-  correct the flags assigned at creation.
-- **3.4 Record:** Filipe Manana is a regular Btrfs contributor. His
-  path-limited local history includes error-handling fixes such as
-  `2efc6bf370d9e` and `41c8899d59898`. Local `MAINTAINERS` lists David
-  Sterba, who reviewed and signed this patch, as the Btrfs maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675)
-- **3.5 Record:** The candidate references no prerequisite and
-  introduces no helper or flag. All operands and surrounding calls exist
-  in v7.3.6. The standalone submission and successful application check
-  confirm that no companion kernel patch is needed.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both managed allocations and the original
+remove callback to `d6e65bb7ff0d`, “ASoC: rt1011: Add RT1011 amplifier
+driver.” Ancestry checks place it first in the v5.3 release cycle and
+confirm it is an ancestor of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target. Independently inspecting
+`d6e65bb7ff0d` confirmed that the original driver already had the
+lifetime mismatch. |
+| 3.3 | The last 20 local file changes include resume error handling,
+I²C IDs, DAPM changes, and mixer-control changes. The allocations and
+remove callback still blame to the original driver. The candidate
+belonged to a codec-wide series. |
+| 3.4 | Chancel Liu is an established ASoC contributor. The scoped
+author history includes FSL card, SAI, and codec work, as well as
+neighboring lifetime fixes. Local `MAINTAINERS` names Oder Chiou for
+Realtek audio codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
+entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
+entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
+| 3.5 | No prerequisite was identified. The patch uses existing
+allocator APIs and driver fields. The neighboring series commits modify
+other codec drivers, and the RT1011 patch builds here by itself. |
 
-## Phase 4 — Mailing list and external research
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one unnumbered v1, dated November 2, 2026.
-  The retrieved thread contains the submission and Qu Wenruo’s review.
-  His reply gives `Reviewed-by` without requesting changes, raising an
-  objection, or nominating the patch for stable. [Kernel patch
-  thread](https://lore.kernel.org/linux-btrfs/1c729c63075e727042efdeb07d
-  f10a70b0ba1a0d.1793647368.git.fdmanana@suse.com/T/)
-- **4.2 Record:** `b4 dig -w` and the saved mail headers identify
-  `fdmanana@kernel.org` as sender and `linux-btrfs@vger.kernel.org` as
-  recipient. Qu reviewed on-list. David Sterba’s review is recorded in
-  the commit trailers.
-- **4.3 Record:** The author’s submission is the primary bug report and
-  includes the reproducer and observed output. I found no independent
-  reporter count for this exact failure.
-- **4.4 Record:** The promised fstests case was submitted separately as
-  `tests/btrfs/364`. It writes 128 KiB, changes an unrelated attribute
-  with `chattr +A`, and checks that FIEMAP reports an encoded extent.
-  David Disseldorp and Zorro Lang reviewed the test. It is independent
-  of the kernel patch. [fstests submission and reviews](https://lore.ker
-  nel.org/fstests/19d06a11c66590ec2a053781c79bf00e39361a70.1793648537.gi
-  t.fdmanana@suse.com/T/)
-- **4.5 Record:** The stable archive yielded a related discussion in
-  which Qu confirmed that an explicit compression property takes
-  precedence over a mount default and explained the separate concern for
-  files that already contain data. I could not verify a candidate-
-  specific stable nomination or objection. [Related precedence discussio
-  n](https://lore.kernel.org/stable/841e395e-f85d-4359-b680-
-  1eee502ec2f0@suse.com/)
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched v2, patch 19/21. `b4 dig -a` found v1 and v2.
+Both submissions and the commit have the same patch ID, `2d2def003c48`;
+the RT1011 subject gained the `codecs:` prefix. Mark Brown acknowledged
+applying the series upstream. I found no RT1011-specific objection,
+later revision, or stable nomination in the retrieved discussion. [v1](h
+ttps://patch.msgid.link/20260921104640.1941554-20-
+chancel.liu@oss.nxp.com) · [v2](https://patch.msgid.link/20260923061305.
+4041197-20-chancel.liu@oss.nxp.com) · [Maintainer
+reply](https://lore.kernel.org/linux-
+sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Chiou, the Linux
+sound list, and LKML received the patch. Brown’s sign-off and reply
+establish maintainer handling. The record contains no individual
+`Reviewed-by:` for RT1011. |
+| 4.3 | The author explicitly says this series came from code
+inspection. Hardware confirmation concerned the related WM8962 rebind
+problem. I found no RT1011 hardware test, affected-user count, or
+independent RT1011 bug report. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 | The cover letter and diffs show per-codec fixes. For example,
+patches 18 and 20 address RT5677 SPI and RT5645 respectively. Neither
+supplies code used by patch 19. |
+| 4.5 | The stable-list-specific archive query returned no matching
+discussion. Direct web access was restricted, so a stable-specific
+nomination or objection elsewhere remains unverified. This did not
+affect the technical assessment. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `btrfs_create_new_inode()` is the only modified
-  function.
-- **5.2 Record:** Its five direct callers are `btrfs_create_common()`,
-  `btrfs_rename()` for whiteouts, `btrfs_symlink()`, `btrfs_tmpfile()`,
-  and `create_subvol()`. The changed branch is restricted to regular
-  files. Ordinary named-file and temporary-file creation both reach it.
-  [Named creation](/home/sasha/linux-cve/fs/btrfs/inode.c:6949) ·
-  [Temporary-file creation](/home/sasha/linux-cve/fs/btrfs/inode.c:9374)
-- **5.3 Record:** The relevant sequence is `btrfs_inherit_iflags()`,
-  mount-default assignment, `btrfs_update_inode_mapping_flags()`, inode
-  insertion, and `fill_inode_item()`. The last function writes the
-  resulting flags to the B-tree. Subsequent compression-property
-  validation also consults `btrfs_inode_can_compress()`. [Inode-item
-  flags](/home/sasha/linux-cve/fs/btrfs/inode.c:4293) · [Property
-  validation](/home/sasha/linux-cve/fs/btrfs/props.c:295)
-- **5.4 Record:** An `O_CREAT` open on a new name reaches the
-  directory’s `.create` operation, then `btrfs_create()`,
-  `btrfs_create_common()`, and the changed function. Separately,
-  `FS_IOC_SETFLAGS` reaches `vfs_fileattr_set()`,
-  `btrfs_fileattr_set()`, and `check_fsflags()`. An ordinary user with
-  directory creation permission can create the affected inode. Changing
-  immutability itself requires `CAP_LINUX_IMMUTABLE`. [VFS
-  creation](/home/sasha/linux-cve/fs/namei.c:4573) · [File-attribute
-  permissions](/home/sasha/linux-cve/fs/file_attr.c:184)
-- **5.5 Record:** Both inline and regular delayed-allocation write paths
-  check compression eligibility. The regular path also checks
-  `should_nocow()` before attempting compression. These checks
-  independently corroborate the author’s uncompressed extent. [Btrfs
-  writeback](/home/sasha/linux-cve/fs/btrfs/inode.c:2418)
+| Step | Record: |
+|---|---|
+| 5.1 | The changed functions are the component callbacks
+`rt1011_probe()` and `rt1011_remove()`. The I²C probe is a separate
+function. [Callback registration](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.c:2154) |
+| 5.2 | `snd_soc_component_probe()` and `snd_soc_component_remove()`
+dispatch the registered callbacks. ASoC reaches these through its link-
+component or auxiliary-component lifecycle. For RT1011, the local Intel
+SOF machine code provides a concrete DAI-link user. [Callback
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) · [RT1011
+DAI link](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_realtek_common.c:258) |
+| 5.3 | Probe gets the codec’s private data, schedules calibration, and
+allocates the arrays. Remove synchronously cancels that work and calls
+`rt1011_reset()`. The coefficient mixer get/put callbacks access the
+arrays. Inspection found no coefficient-array access in the calibration
+worker. [Mixer callbacks](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.c:1109) · [Calibration
+worker](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2366) |
+| 5.4 | The SOF machine driver registers the card against its platform
+device. Releasing that registration unbinds the card and removes its
+components. Separately, `rt1011_i2c_probe()` registers the codec against
+`&i2c->dev`. This establishes how an administrative machine-driver
+rebind can repeat component probe while the same codec device remains
+bound. [Machine card registration](/home/sasha/linux-
+cve/sound/soc/intel/boards/sof_rt5682.c:793) · [Card
+release](/home/sasha/linux-cve/sound/soc/soc-core.c:2203) · [Codec
+registration](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2457) |
+| 5.5 | The local RT5645 driver likewise allocates EQ data with
+`devm_kcalloc(component->dev, ...)`. The independent sibling fix is
+`6e7f4c5b30a3`. |
 
-## Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. The Makefile agrees. The conflicting assignments are
-  present at local lines 6693–6697. [Affected code](/home/sasha/linux-
-  cve/fs/btrfs/inode.c:6693)
-- **6.2 Record:** `git apply --check --index --verbose` accepted the
-  upstream diff. The single hunk applied with a one-line offset and
-  required no edits. I also applied it to a temporary copy of the local
-  source for testing.
-- **6.3 Record:** The local `658741fce4212` fix skips rewriting an
-  unchanged compression property **after** `check_fsflags()` succeeds. A
-  `nodatacow` child with both exported flags fails at that earlier
-  check. A `nodatasum`-only child can pass the flag validator but still
-  fails compression eligibility. The candidate addresses both at
-  creation. [Validation order](/home/sasha/linux-
-  cve/fs/btrfs/ioctl.c:302) · [Existing property fix](/home/sasha/linux-
-  cve/fs/btrfs/ioctl.c:378)
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+Makefile agrees. Both managed allocations and the missing component
+cleanup are present in this checkout. [Local probe and
+remove](/home/sasha/linux-cve/sound/soc/codecs/rt1011.c:2056) |
+| 6.2 | `git apply --check --index` passed for the upstream diff.
+Comparing its parent with local `HEAD` found differences in resume and
+DAI-format handling, outside the two callbacks. The patched local source
+compiled to `rt1011.o` without an adjustment. |
+| 6.3 | File history, a path-limited commit-message search, and
+inspection of current probe/remove found no equivalent local fix. |
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Btrfs inode creation, file attributes,
-  and data compression. The impact is filesystem-specific.
-- **7.2 Record:** The latest 20 local `fs/btrfs/` commits show active
-  maintenance across writeback, checksums, error handling, and
-  subvolumes. Blame and historical source establish that this particular
-  flag conflict is longstanding.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL.** This is the Realtek RT1011 ASoC amplifier
+driver. Its Kconfig entry depends on I²C. The impact is specific to
+cards using this codec. [Kconfig](/home/sasha/linux-
+cve/sound/soc/codecs/Kconfig:1775) |
+| 7.2 | The codec subsystem is active. The last 20 local
+`sound/soc/codecs` commits include power-management, control, and clock
+fixes. Blame establishes the much longer history of these particular
+RT1011 allocations. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users create regular files under compression-
-  marked directories on Btrfs mounts using `nodatacow` or `nodatasum`.
-  The `EINVAL` demonstrated here is specific to the incompatible
-  compression-plus-NOCOW flag pair.
-- **8.2 Record:** Once the mount and directory are configured, normal
-  file creation triggers the bug deterministically. No race or resource
-  pressure is required. Deployment prevalence is unverified.
-- **8.3 Record:** **MEDIUM severity.** An authorized user cannot set
-  immutability through the demonstrated operation, and compressible data
-  occupies an uncompressed extent. The evidence establishes a filesystem
-  correctness failure without establishing a crash, corruption, or
-  privilege escalation.
-- **8.4 Record:** **Moderate benefit, low risk.** The patch restores the
-  explicitly requested behavior at the point where the conflict
-  originates. The following focused test used the local inheritance,
-  flag-export, flag-validation, and compression-eligibility code. Across
-  24 combinations of parent flags, mount options, and inode types, only
-  the two intended cases changed.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems have an RT1011 component bound to an ASoC card.
+The leak scales per codec instance. |
+| 8.2 | Each completed card bind/unbind with the codec’s I²C driver
+still bound retains one allocation set. A failed probe can also retain a
+partial set. The verified manual driver bind/unbind interfaces are
+owner-write-only (`0200`). No ordinary unprivileged trigger or field
+frequency was established. [Driver-core attributes](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 | **MEDIUM.** The verified failure is cumulative kernel-memory
+retention. Five arrays × 128 entries × 8 bytes, plus five 8-byte
+pointers, gives **5,160 requested bytes per codec per completed cycle**
+on 64-bit. No crash, OOM, or corruption was reported for RT1011.
+[Coefficient layout and mode count](/home/sasha/linux-
+cve/sound/soc/codecs/rt1011.h:664) |
+| 8.4 | **Moderate benefit, low regression risk.** The fix eliminates
+repeatable memory growth and handles failed probes. Allocation sizes,
+control interfaces, and register-reset ordering are preserved. Both the
+successful and partial-allocation cleanup paths passed isolated testing.
+|
 
-| New regular file inheriting compression | `+i` flag validation, before
-→ after | Compression eligibility, before → after |
-|---|---:|---|
-| `nodatacow` mount | `-EINVAL` → `0` | Ineligible → eligible |
-| `nodatasum` mount | `0` → `0` | Ineligible → eligible |
+### Phase 9 — Stable decision
 
-## Phase 9 — Synthesis and stable rules
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** confirmed local leak, correct ownership boundary,
+complete unwind, clean application, successful object build, and passing
+callback tests. **Against:** modest loss per cycle and a hardware-
+specific trigger. **Unresolved:** RT1011 hardware validation, rebind
+frequency in deployed systems, and affected-user count. |
+| 9.2 | The six requested criteria are assessed below. |
+| 9.3 | No exception category is needed. This is a functional resource-
+leak fix. |
+| 9.4 | The deterministic leak and low-risk, independently applicable
+fix justify backporting to this checkout. |
 
-- **9.1 Record:** Evidence for backporting includes the author’s
-  observed failure, two independently traceable consequences in v7.3.6,
-  maintainer review, a published regression test, a passing local flag
-  test, and clean application. The main trade-off is the deliberate
-  change to data handling for newly created children of compression-
-  marked directories. The patch does not repair existing inodes. A
-  mounted, patched-v7.3.6 fstests result remains unverified.
-- **9.2 Record:** The six criteria below use the checked-out tree’s
-  stable rules, which include concrete user-visible correctness
-  failures. [Local stable rules](/home/sasha/linux-
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Ownership and teardown order
+checked. Patched object compiled. Isolated callback tests covered
+success and all six allocation-failure positions. Hardware testing
+remains unverified. |
+| 2. Fixes a real bug | PASS | The old component remove leaves all six
+allocations owned by the still-bound I²C device. |
+| 3. Important issue | PASS | Repeated card lifecycles cumulatively
+retain kernel memory for the remaining I²C binding lifetime. |
+| 4. Small and contained | PASS | One file, two callbacks, +23/−7. |
+| 5. No new feature or API | PASS | Only allocation ownership, failure
+unwind, and teardown change. |
+| 6. Applies to the local tree | PASS | Exact upstream patch passed the
+indexed apply check and compiled against v7.3.6. |
+
+### Verification
+
+- **Phase 1.** Checked the repository root, local Makefile, and `git
+  describe HEAD`. The matching project directory had no memory index. A
+  file-scoped subject search located the upstream commit on
+  `origin/master`; `git show` verified the author, committer, body, and
+  complete trailers.
+- **Phase 2.** Inspected the full diff, `--numstat`, the coefficient
+  types and enum, and ASoC’s `probed` flag. Verified the allocation
+  counts, unwind bounds, callback ordering, and when component controls
+  become available.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
+  and checked ancestry against `HEAD`, v5.2, v5.3-rc1, and v5.3.
+  Reviewed path-limited driver history, function/subject searches,
+  author history, neighboring commits, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the 28-message v2 mailbox, fetched v1 and the earlier related cover
+  letter, and compared v1, v2, and upstream patch IDs. Direct web
+  fetches failed and some `b4` thread lookups returned HTTP 503. The
+  matching patch, cover letter, recipient list, and maintainer reply
+  were recovered. A stable-specific `b4` query, retried after
+  initializing its configuration, returned HTTP 404. Archive
+  completeness remains unverified.
+- **Phase 5.** Traced the component registration, ASoC bind/unbind
+  dispatch, machine-driver registration, coefficient accesses,
+  calibration worker, and sibling allocation patterns. Confirmed that
+  `snd_card_disconnect_sync()` waits for open ALSA files before
+  component removal. [ALSA disconnect semantics](/home/sasha/linux-
+  cve/sound/core/init.c:580)
+- **Phase 6.** Compared the upstream parent with local `HEAD`, checked
+  ancestry and local history, and ran `git apply --check --index`.
+  Applied the diff to a temporary copy of the local source and built the
+  64-bit object against this checkout. `nm` confirmed both patched
+  callbacks were compiled. The tracked driver source remained unchanged.
+- **Phase 7.** Checked RT1011 Kconfig and Makefile selection, the SOF
+  board integration, and the 20 most recent local codec-subsystem
+  commits.
+- **Phase 8.** Checked driver-core bind/unbind permissions and devres
+  release. Ran the extracted patched callbacks in a userspace harness
+  with allocator, workqueue, and hardware operations stubbed. With
+  address and undefined-behavior sanitizers enabled, **32 normal cycles
+  and 192 injected allocation failures passed**. Each teardown or failed
+  probe left zero outstanding allocations and a cleared pointer. This
+  verifies allocation bookkeeping; physical codec behavior was outside
+  the test.
+- **Phase 9.** Compared the findings with the checkout’s stable rules
+  and verified that the candidate is in the Torvalds `origin/master`
+  history. The recommendation rests on the local code, applicability,
+  and tests. [Local stable rules](/home/sasha/linux-
   cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Assessment |
-|---|---|
-| Obviously correct and tested | **PASS** — both consumers enforce the
-invariant, and the extracted-code test passed 24 cases. End-to-end local
-execution remains unverified. |
-| Fixes a real user bug | **PASS** — the author recorded both `EINVAL`
-and an uncompressed extent. |
-| Important issue | **PASS** — silently losing requested compression and
-refusing an authorized immutability change are material user-visible
-failures. |
-| Small and contained | **PASS** — one guard, one function, one file,
-+14/−5. |
-| No new feature or API | **PASS** — the patch reconciles existing inode
-attributes and mount defaults. |
-| Applies to the local tree | **PASS** — the exact upstream diff passed
-the index and working-tree application check. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary filesystem bug fix.
-- **9.4 Record:** Backport the upstream change as written to this
-  checkout.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact non-merge commit by path-limited subject search.
-Read its complete message, trailers, reproducer, and extent dump. |
-| 2 | Compared the supplied blob IDs and upstream `git show` diff.
-Confirmed one hunk, +14/−5, and a clean `git show --check`. Read both
-flag consumers. |
-| 3 | Ran line-range blame, inspected original and moved code with `git
-show`, checked release-tag source and `merge-base --is-ancestor`, and
-searched file, function, and author history with path limits. Confirmed
-the distinction between the original conflict, later ioctl validation,
-and the adjacent `nodatasum` fix. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original thread,
-the fstests submission and replies, and the related stable discussion.
-Direct web archive requests had access errors. The mailing-list tools
-recovered the cited messages. Candidate-specific stable discussion and a
-merged fstests revision were not verified. |
-| 5 | Used `git grep`, `rg`, and source reads to trace all five direct
-callers, VFS create and ioctl dispatch, capability checks, inode-item
-persistence, property validation, and writeback. No semcode tool was
-available. |
-| 6 | Verified `HEAD` and Makefile version, inspected the live
-assignments, checked candidate and related-commit ancestry, and dry-
-applied against the index and working tree. The reviewed source file
-matched `HEAD` after testing. |
-| 7 | Read the Btrfs `MAINTAINERS` and Kconfig entries and the latest 20
-path-limited subsystem commits. |
-| 8 | Compiled and ran a userspace harness using code extracted before
-and after applying the patch to a temporary v7.3.6 source copy. The
-first harness build missed a tab-separated UAPI definition. After
-correcting the extraction, all 24 cases passed. This tested flag logic.
-The local `.config` disables Btrfs, and I did not run a mounted-
-filesystem test on a patched v7.3.6 kernel. |
-| 9 | Compared the observed impact, diff scope, test results, and clean
-application with the local stable rules. The decision rests on technical
-behavior in v7.3.6. |
 
 **YES**
 
- fs/btrfs/inode.c | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ sound/soc/codecs/rt1011.c | 30 +++++++++++++++++++++++-------
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index 705e6b0635c96..4a8fc72fc80de 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -6683,11 +6683,20 @@ int btrfs_create_new_inode(struct btrfs_trans_handle *trans,
+diff --git a/sound/soc/codecs/rt1011.c b/sound/soc/codecs/rt1011.c
+index 6e783c3d14aec..fe284d4d9e8e8 100644
+--- a/sound/soc/codecs/rt1011.c
++++ b/sound/soc/codecs/rt1011.c
+@@ -2053,29 +2053,45 @@ static int rt1011_probe(struct snd_soc_component *component)
+ 	schedule_work(&rt1011->cali_work);
  
- 	btrfs_set_inode_mapping_order(BTRFS_I(inode));
- 	if (S_ISREG(inode->i_mode)) {
--		if (btrfs_test_opt(fs_info, NODATASUM))
--			BTRFS_I(inode)->flags |= BTRFS_INODE_NODATASUM;
--		if (btrfs_test_opt(fs_info, NODATACOW))
--			BTRFS_I(inode)->flags |= BTRFS_INODE_NODATACOW |
--				BTRFS_INODE_NODATASUM;
-+		/*
-+		 * If we inherited compression from the parent directory, it
-+		 * takes precedence to nodatacow/nodatasum and we don't set
-+		 * compression along with nodatacow/nodatasun, otherwise if a
-+		 * user attempts to change some other attribute (say chattr +i),
-+		 * it will fail at -EINVAL.
-+		 */
-+		if (!(BTRFS_I(inode)->flags & BTRFS_INODE_COMPRESS)) {
-+			if (btrfs_test_opt(fs_info, NODATASUM))
-+				BTRFS_I(inode)->flags |= BTRFS_INODE_NODATASUM;
-+			if (btrfs_test_opt(fs_info, NODATACOW))
-+				BTRFS_I(inode)->flags |= BTRFS_INODE_NODATACOW |
-+					BTRFS_INODE_NODATASUM;
-+		}
- 		btrfs_update_inode_mapping_flags(BTRFS_I(inode));
+ 	rt1011->i2s_ref = 0;
+-	rt1011->bq_drc_params = devm_kcalloc(component->dev,
+-		RT1011_ADVMODE_NUM, sizeof(struct rt1011_bq_drc_params *),
+-		GFP_KERNEL);
++	rt1011->bq_drc_params = kcalloc(RT1011_ADVMODE_NUM,
++					sizeof(struct rt1011_bq_drc_params *),
++					GFP_KERNEL);
+ 	if (!rt1011->bq_drc_params)
+ 		return -ENOMEM;
+ 
+ 	for (i = 0; i < RT1011_ADVMODE_NUM; i++) {
+-		rt1011->bq_drc_params[i] = devm_kcalloc(component->dev,
+-			RT1011_BQ_DRC_NUM, sizeof(struct rt1011_bq_drc_params),
+-			GFP_KERNEL);
++		rt1011->bq_drc_params[i] = kcalloc(RT1011_BQ_DRC_NUM,
++						   sizeof(struct rt1011_bq_drc_params),
++						   GFP_KERNEL);
+ 		if (!rt1011->bq_drc_params[i])
+-			return -ENOMEM;
++			goto err;
  	}
  
+ 	return 0;
++
++err:
++	while (i--)
++		kfree(rt1011->bq_drc_params[i]);
++	kfree(rt1011->bq_drc_params);
++	rt1011->bq_drc_params = NULL;
++
++	return -ENOMEM;
+ }
+ 
+ static void rt1011_remove(struct snd_soc_component *component)
+ {
+ 	struct rt1011_priv *rt1011 = snd_soc_component_get_drvdata(component);
++	int i;
+ 
+ 	cancel_work_sync(&rt1011->cali_work);
+ 	rt1011_reset(rt1011->regmap);
++
++	if (rt1011->bq_drc_params) {
++		for (i = 0; i < RT1011_ADVMODE_NUM; i++)
++			kfree(rt1011->bq_drc_params[i]);
++		kfree(rt1011->bq_drc_params);
++		rt1011->bq_drc_params = NULL;
++	}
+ }
+ 
+ #ifdef CONFIG_PM
 -- 
 2.53.0
 
