@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874282;
-	b=PhyBM9DnuR36wV+euv1rRGO5GdwzDNJKBGVytx4t8/+uTejt8BRAGwoTuobADnteZote
-	 Y8B0XKbzcMdN31+HdDW4NrN73ZD17lipwD3CjtnKmEvZG7ojlLwSACGrbEliqXv43kWvN
-	 qgp/Htn6YvchJB8mwvT9UBpiX4EA3pHjeTk3npo5gUn07p8NpAcEdJWZw6h5cmjbLF/Js
-	 LuVpwar3E8YSPCBXCo2YmuKnDzMtv16BPOoT/rGvtaEA9laRl6/yxJwmgM5VTf4S8k+g+
-	 NsYZD6ijSDB2DsiJ9gxGOCSJvrisnb8/xektzeOm2bV9OI2bpTvPiCs5aJrkYPogdgQ==
+	t=1797874284;
+	b=BEijM8b1pXugP8liG3P+w12EyeZpgAtzuUlVQMiL4kPDTg9L4TzpWblZh4fXpW/Xwu5x
+	 qK8HgySB89lbqPJYuPCMmYO1/VwBQwbHDvk1PtPV0tM1SgM5CJt8vFjl1yEka9qfMgajA
+	 bG/qiqRvsb+T7Jj37JA4uS3aXquZaUz2k3b/JJGmVRkC7onzcJoMHEJHgUrXxNTIpgkZJ
+	 a4F3SFTIfgv/lL5A/5JApbN94Qy247294pu7HwVN4N9dh5GfhLkJlRgANM4klRPa7Pm+r
+	 wNy6lI/vkUGDGBS7HKIdpHjsipLw8/vIXieSJ1SZu/tE6AxBTCAsDlBgRPa+IaOumdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
-	b=aZ6us8RJi1K+8SBc8n5+lbVvhBqi8amL1EWv1AR6XXqchOG6ZRA6PbCb2f5UmlFSMF+M
-	 5OPMEYvQRNPxy3MP9vug3+9RNDC1LEyA6td8Z1OYRnuTDtonH0/RRTNw75bQXhCDuYEHI
-	 1BAxDcWf9QWfiuQt/6TdrqN8sbo9dJZ4HwcH23mwB7H8P/mINdhYBM/x9zPURrzv3ZIQW
-	 4tOPihNEZIEHwaBbUB9kuugk+FvfrbGom60/eb4/WXeFVxsh5+HjzdvrUoMUB9B9f5qAD
-	 MRFcHEshfeEoDiuBmo6e7ZghV2bN614HzlnQ+kLJKDxfZ8cTEyd/SAOFVM/wz8HkreQ==
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
+	b=1X1chrv56hGq4smfFDN1FNsqphcqpAC4ZPBpGD3y5rz+2BbRRDar6Cpu+uNLAa9XcTwF
+	 hjXhndtXoYreynKDP+D6rHiqj5TP8FFBiGDjRDFw43YKEZP23KjoEHC1DqGTNDF9UuGXi
+	 qz622FEfsUFh9kTbpzCczwfPxUkRtpJwXo6Thoz0ESFNZl2LKGf7h2XjwKu/gHiimwPc2
+	 9dctDXssLNRtk03iEjenDibgXhOHLtKuVxq7tIWK0JlmFGlffJR4cFRHmv3thvipZmroG
+	 0IUC7vFnIutt0AkdMoDIHODPS2vJEbwXrHulWnnl26HBkUng7n8AxouVgDgnIPv+wnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F896099C1E;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463C606A665;
+	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
-	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F008B5;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874281;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
+	s=k20260515; t=1797874284;
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
-	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
-	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
-	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
-	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
-	 FSqvPKhbOTpDQ==
+	b=KSAvRNUb0zs/b2p9p52QKj5FNy1OC35nyX+F3L9pi/Y0g2PAKT89V0Sh5mHlMzM0L
+	 qgiAAO9dcRDnPgHRvUNyzH+TJQ4zY5ZBVphYBEqSjCNtRMo1Ckvd4HQtYFMCGzM60W
+	 ITRcirIy/LGIsnfXEKn+uu9x8FhH+pDdrrJU1fD8dPCxff/5oiRvtoc7dD1w3aub4e
+	 IMCmkPyUw09NOPBuA8kGuJaWCuZCBl+9sYa9f/Jkez0BwSD/Zjvl1xYRi1IjDSu955
+	 xk6UNg+vHeZmjYiKZjXGFfbnTCdE/vdFOPbu/GTu2Wz4JNBtiTjaYZuW/Cfmm+fseC
+	 3AelfnPzp71bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:58:13 -0500
-Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: remove indirection_tbl debugfs entry
+Date: Mon, 21 Dec 2026 11:58:14 -0500
+Message-ID: <20261221171316.1184659-579-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,325 +76,272 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
+[ Upstream commit b154c5bdb728491765f7b6cb24a3f989b962865a ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+The RSS indirection table debugfs knob is not used, and its pattern
+repetition logic triggered a static analysis out-of-bounds report on
+the trailing copy that forms a one-past-the-end pointer.  Rather than
+reworking unused code, drop the entry entirely.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260923160318.bc19cf5a20b9.I04cbf6a929070775a7e0cb04c7330421e6777f4e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
-audio driver leaves its reserved DMA pool attached after unbind or a
-later probe failure. On a Corsola board, a second probe of the same
-device then gets `-EBUSY` when it tries to attach the pool and switches
-to buffer preallocation. The one-line fix applies cleanly, its helper is
-present locally, and the patched arm64 driver builds. I verified the
-rebind behavior from source and the compiled board device tree. An on-
-hardware bind/unbind test remains unverified.
+I recommend backporting this to 7.3.y. The commit message says it is
+only cleaning up an unused knob, but in this tree (`v7.3.6`) the code it
+removes crashes the kernel when root writes 0 or 1 bytes to the debugfs
+file. Removing the file is how mainline fixed that crash.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
-  The stated intent is to release the reserved-memory assignment when
-  the audio device is removed.
-- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
-  scope of the review tag.
-- **1.3 Record:** The author identifies a missing release on device
-  removal. The message gives no affected version, user report, crash
-  trace, or reproducer. The additional failed-probe and rebind
-  consequences below come from the local code.
-- **1.4 Record:** The subject reads like a helper conversion, but the
-  old driver acquires a resource without arranging its release. This is
-  a lifetime bug.
+- **1.1 Subject.** Record: "wifi: iwlwifi: mvm:" / "remove" / drop the
+  RSS `indirection_tbl` debugfs write entry.
+- **1.2 Tags.** Record: Author SoB Emmanuel Grumbach (Intel). Committer
+  SoB Miri Korenblit, who sends the iwlwifi patches. One Link: to
+  patch.msgid.link. `Assisted-by: GitHub-Copilot`. There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body.** Record: it says the knob is unused, and that a static
+  analyser flagged the trailing `memcpy`, which forms a one-past-the-end
+  pointer.
+- **1.4 Hidden fix?** Record: yes, and a different one from the one
+  described. The one-past-the-end report is harmless: it is a zero-
+  length copy. The real bug is that `nbytes = count / 2` is 0 when the
+  write is 0 or 1 bytes. The code then runs `ARRAY_SIZE(...) / nbytes`
+  and `% nbytes`, which is an integer divide-by-zero.
 
-### Phase 2 — Diff and mechanism
+## Phase 2: Diff
 
-- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
-  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **2.2 Record:** Before the change, probe assigns the first `memory-
-  region` with `of_reserved_mem_device_init()`. Afterward, the managed
-  helper assigns the same region and registers a release callback on
-  success. If initialization returns an error, the driver still sets
-  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful assignment allocates a `struct
-  rmem_assigned_device` and links it into the OF assignment list.
-  Release removes the entry, calls the pool’s device-release callback,
-  and frees the entry. For the Corsola coherent pool, that callback
-  clears `dev->dma_mem`. The leak is the per-device assignment and its
-  bookkeeping. The physical pool stays reserved by design. [OF
-  assignment and release](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
-  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
-- **2.4 Record:** The cleanup order is correct. The driver registers the
-  ASoC component after attaching the pool, and devres releases in
-  reverse order, so component teardown precedes pool detachment. The
-  helper adds one small devres allocation. If it fails, the existing
-  fallback handles the error. I found no competing MT8186 release that
-  could cause double cleanup. [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [ASoC component
-  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
+- **2.1 Scope.** Record: one file, `mvm/debugfs.c`. 50 lines are deleted
+  and none added. It removes `iwl_dbgfs_indirection_tbl_write()`, its
+  `MVM_DEBUGFS_WRITE_FILE_OPS` line and its `MVM_DEBUGFS_ADD_FILE`
+  registration.
+- **2.2 Flow.** Record: before, a root write parsed hex, repeated the
+  pattern across the 128-entry table and sent `RSS_CONFIG_CMD` to the
+  firmware. After, the file no longer exists.
+- **2.3 Bug mechanism.** Record: logic/arithmetic bug.
+  - The wrapper in `mvm/debugfs.h:20-26` passes `count = min(count,
+    255)` straight to the handler.
+  - `hex2bin(dst, src, 0)` returns 0, which I checked in
+    `lib/hexdump.c:64-78`.
+  - So `echo -n 1 > .../indirection_tbl` reaches `128 / 0`, which gives
+    a #DE oops.
+  - For `nbytes` from 1 to 127 the copies stay in bounds, so the
+    analyser's report is a false positive.
+- **2.4 Quality.** Record: deleting self-contained static debug code is
+  obviously correct. The only regression risk is that debugfs users lose
+  the knob, and the maintainer says nobody uses it.
 
-### Phase 3 — Git history and prerequisites
+## Phase 3: Git history
 
-- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
-  reserved memory or enable buffer pre-allocation,” as the introduction
-  of the unpaired call. Ancestry checks place it in the v6.17
-  development cycle and confirm it is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
-  `ec4a10ca4a68` directly. It added both the assignment and the
-  fallback. The audio playback failures described in that older commit
-  concerned MT8173 and MT8183 under memory pressure, so they do not
-  establish a playback failure for this MT8186 bug.
-- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
-  changed this file in local history. They changed control access and
-  PCM callback naming, respectively. The older remove-path fix
-  `a93d2afd3f77` addressed clock teardown. None supplies the missing
-  pool release.
-- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
-  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
-  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
-  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
-  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
-  ancestor of local `HEAD`. The caller, declaration, implementation, and
-  disabled-configuration stub are present. No sibling conversion is
-  required. [Local header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:43) · [Exported
-  implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837)
+- **3.1 Blame.** Record: the pattern logic came in with 43413a975d06e
+  ("iwlwifi: mvm: support rss queues configuration command", 2015-12-31,
+  about v4.5), so the bug is roughly ten years old and present here.
+- **3.2 Fixes: tag.** Record: none; the bug origin is 43413a975d06e
+  above.
+- **3.3 File history.** Record: the file has had unrelated churn (TAS,
+  the `suppress_cmd_error` changes, the d3 test code removal). This is
+  patch 01/15 of an iwlwifi-next batch, and it stands alone.
+- **3.4 Author.** Record: Emmanuel Grumbach is a long-time iwlwifi
+  developer at Intel. The patch went in through the iwlwifi maintainer
+  flow.
+- **3.5 Dependencies.** Record: none.
 
-### Phase 4 — Mailing-list investigation
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
-  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
-  the same in both postings. The v2 cover letter describes a rebase and
-  carried review credit. V2 was the latest revision found. The retrieved
-  thread contains no objection or stable nomination specific to 7/12.
-  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
-  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
-  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
-  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
-  and Mali-DP display drivers.** The committed trailer is genuine, but I
-  could not verify a personal MT8186 review from him. Brown’s maintainer
-  response expressly lists patch 7/12. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html) · [Brown’s
-  response](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/113608.html)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  MediaTek archive search found series discussion and no separate MT8186
-  incident report. User count, field frequency, and reporter-assessed
-  severity are unverified.
-- **4.4 Record:** The v2 series contains twelve driver conversions.
-  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
-  update an error message concerned that patch. Patch 7/12 can stand
-  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
-  stable-list mirror returned no results for the exact subject or for
-  MT8186 with the helper name. I found no stable-specific technical
-  objection or nomination and give that search result no weight in the
-  verdict.
+- **4.1 Submission.** Record: `b4 dig -a` finds a single revision: v1,
+  "[PATCH iwlwifi-next 01/15]", 2026-09-23. The thread has 16 messages
+  (cover letter plus 15 patches) and no replies, NAKs or stable
+  nominations.
+- **4.2 Reviewers.** Record: no review replies on the thread; the
+  committer is Miri Korenblit.
+- **4.3 Bug report.** Record: a lore search turned up "[PATCH iwlwifi-
+  fixes 1/5] wifi: iwlwifi: mvm: debugfs: avoid zero divisor in RSS
+  writer" from the same author, sent 2026-09-30. It adds `if (!nbytes ||
+  nbytes > sizeof(...)) return -EINVAL;`, which confirms the authors
+  knew about the divide-by-zero.
+- **4.4 Related series.** Record: patches 3/5, 4/5 and 5/5 of that fixes
+  series reached mainline (01d682fdd6e3e, b1d515352b883, f77034f1f5b11).
+  Patch 1/5 is not in mainline or in this tree. This removal
+  (b154c5bdb7284, in `v7.4-rc1`) is mainline's only fix for the crash.
+- **4.5 Stable list.** Record: no stable discussion found.
 
-### Phase 5 — Call paths and reachability
+## Phase 5: Code reach
 
-- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
-  function. The patch adds no function.
-- **5.2 Record:** The only local reference to the function outside its
-  definition is the platform driver’s `.probe` initializer. Platform
-  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
-  invokes the callback during binding. [Driver
-  registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** After assigning the pool, probe can still fail during
-  register mapping, clock setup, IRQ setup, or component registration.
-  Driver core calls `device_unbind_cleanup()` after a failed probe and
-  during normal detach. Both paths therefore execute the new devres
-  callback. [Probe error paths](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Automatic platform binding reaches the probe.
-  Userspace can also request driver bind and unbind through owner-write-
-  only sysfs attributes, mode `0200`. The affected function is a device-
-  lifecycle callback. I found no direct unprivileged PCM operation that
-  invokes it. [Bind and unbind handlers](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
-  assignment with an explicit devres cleanup action. Commits
-  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
-  identify `ec4a10ca4a68` as the origin. They provide a direct
-  comparison for the intended MT8186 lifetime. [MT8183
-  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
-  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
+- **5.1–5.3 Functions and callees.** Record: the only function is the
+  debugfs write handler. It is reached from the `vfs_write` →
+  `_iwl_dbgfs_indirection_tbl_write` wrapper and calls `hex2bin`,
+  `memcpy`, `netdev_rss_key_fill` and `iwl_mvm_send_cmd_pdu`.
+- **5.4 Reachability.** Record: only a write by root to a `0200` debugfs
+  file. That needs `CONFIG_IWLWIFI_DEBUGFS` and an MVM-driven device.
+- **5.5 Similar patterns.** Record: none relevant. `hex2bin` and
+  `netdev_rss_key_fill` are still used elsewhere (`inject_packet`,
+  `inject_beacon_ie`, `fw.c:67`), so the removal leaves nothing unused.
 
-### Phase 6 — Applicability to the checkout
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
-  `1a0388846138`. The local driver calls the unmanaged initializer at
-  line 2839 and has no reserved-memory release action or `.remove`
-  callback. [Local call site](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **6.2 Record:** The entire driver file at local `HEAD` has the same
-  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
-  --check` passed without adjustments. In a disposable checkout of this
-  exact `HEAD`, the patched arm64 AFE object and OF helper object
-  compiled, and the complete AFE relocatable object linked.
-- **6.3 Record:** Path-limited history and a search of the MT8186 driver
-  found no equivalent local fix. The sibling cleanups operate on their
-  own devices.
+- **6.1 Buggy code present?** Record: yes. The identical function is at
+  `debugfs.c:1213`, and the 128-entry table is defined at
+  `fw/api/rx.h:902`.
+- **6.2 Backport difficulty.** Record: `git apply --check` succeeds with
+  offsets of 66–68 lines. After applying, no `indirection_tbl`
+  references remain.
+- **6.3 Related fixes already here?** Record: no `!nbytes` guard, so the
+  zero-divisor fix is absent.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  change is confined to the MediaTek MT8186 ASoC audio front end.
-  `CONFIG_SND_SOC_MT8186` controls the driver.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
-- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
-  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
-  file’s own history establishes the age of this particular bug.
+- **7.1 Subsystem.** Record: an iwlwifi debug interface; IMPORTANT
+  driver, but a PERIPHERAL code path.
+- **7.2 Activity.** Record: the subsystem is very active.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is MT8186 systems whose audio
-  front end successfully attaches a reserved-memory pool. I built the
-  Google Starmie SKU0 device tree and checked the compiled phandles. Its
-  enabled audio controller points to the 1 MiB `shared-dma-pool`
-  declared by Corsola. [Board pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
-  connection](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure. On rebind of the same device,
-  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
-  returns `-EBUSY`. The driver then enables preallocation, and
-  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
-  follows directly from the code and requires no timing race. [DMA
-  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
-  [PCM preallocation](/home/sasha/linux-
-  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
-- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
-  assignment record, stale device attachment, and incorrect buffer
-  policy on reprobe. A crash, security impact, or loss of playback on
-  MT8186 remains unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  restores correct behavior for both teardown paths on a board
-  configuration present in this tree. It changes one call, uses the
-  existing release order, and preserves the driver’s fallback. The
-  additional devres allocation is the identifiable cost.
+- **8.1 Who is affected.** Record: Intel Wi-Fi (MVM) users whose kernel
+  is built with `CONFIG_IWLWIFI_DEBUGFS`.
+- **8.2 Trigger.** Record: root writes 0 or 1 bytes to the file. It
+  reproduces every time, but needs privilege.
+- **8.3 Severity.** Record: kernel oops from a divide error. That is
+  MEDIUM here, because only root can trigger it through debugfs.
+- **8.4 Risk vs benefit.** Record: the benefit is low to medium and the
+  risk is close to zero. The change only deletes code, touches no shared
+  state, and nothing else references what it removes.
 
-### Phase 9 — Stable decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
-  mismatch, concrete reprobe consequence, matching sibling fixes,
-  existing prerequisite, clean application, and successful arm64 build.
-  The limitations are platform-specific impact, unknown field frequency,
-  and lack of a hardware runtime test. None changes the verified
-  ownership error.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.1 Evidence.**
+  - For: a real, reproducible oops present since about v4.5. Mainline's
+    only fix for it is this removal, because the targeted fix was
+    dropped. The patch applies cleanly and only deletes code.
+  - Against: the trigger needs root and a debugfs-enabled build. The
+    commit message misdescribes the bug. Users lose a debugfs file, but
+    debugfs is not ABI.
+- **9.2 Stable rules checklist.**
+  1. Obviously correct and tested: PASS (pure removal, in mainline since
+     `v7.4-rc1`).
+  2. Fixes a real bug: PASS (the divide-by-zero).
+  3. Important issue: PASS, at the low end (an oops, root only).
+  4. Small and contained: PASS (−50 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category.** Record: none applies.
+- **9.4 Decision.** Record: backport. It is a harmless pick that removes
+  a real crash and is the only upstream fix for it.
 
-| Criterion | Result | Basis |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Acquisition and release match
-on both teardown paths. Patched arm64 code build-tested. Hardware
-runtime testing is unverified. |
-| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
-tree configuration reaches the unpaired assignment and the incorrect
-reprobe fallback. |
-| 3. Important issue | PASS | Persistent driver state survives teardown
-and changes the next probe’s DMA-buffer policy. Severity is medium. |
-| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
-driver. |
-| 5. No new feature or API | PASS | Uses an existing exported helper. |
-| 6. Applies to the local tree | PASS | Identical preimage, successful
-apply check, and successful patched build. |
+## Verification
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** Recommend backporting this commit by itself to the
-  checked-out tree.
-
-### Verification
-
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact upstream subject by path-limited `git log`. `git
-show --format=fuller` confirmed the hash, author, committer, body, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed the single replacement.
-Read the full probe, OF initializer and release routine, coherent-pool
-callbacks, ASoC component release, and reverse-order devres walk. |
-| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
-history, and `git merge-base --is-ancestor` identified the introduction
-and prerequisite. The introducing commit is outside v6.16, present in
-v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
-`MAINTAINERS` and the intervening file changes. |
-| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
-initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
-July review, and archive searches. Direct lore access was intermittent.
-The stable mirror returned no exact match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-verified the platform callback, probe failures, driver-core cleanup,
-sysfs permissions, PCM policy, and sibling cleanup actions. |
-| 6 | `git describe`, Makefile version fields, and `git rev-parse`
-verified v7.3.6 and the matching file blobs. `git apply --check` passed.
-Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
-`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
-symbol defined by the OF object. Temporary-space and sparse-checkout
-build issues were resolved before the successful builds. The reviewed
-checkout’s driver file still matches `HEAD`. |
-| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
-the last 20 path-limited subsystem commits. |
-| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
-controller’s `memory-region` phandle matched the coherent pool. Traced
-attachment, `-EBUSY`, preallocation, and release in local source.
-**Unverified:** hardware bind/unbind execution, field frequency,
-affected-user count, and playback failure. |
-| 9 | Read the checkout’s stable rules, confirmed the commit is in
-upstream history, and assessed the six criteria using the local code and
-build results. |
+- [Phase 1] Read the commit tags: no Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Read the wrapper in `debugfs.h:14-27`: it passes `min(count,
+  255)` to the handler.
+- [Phase 2] Read `hex2bin` in `lib/hexdump.c`: it returns 0 when the
+  length is 0, so the divide by `nbytes` is reached.
+- [Phase 3] `git log -S num_repeats`: the code was introduced by
+  43413a975d06e in 2015.
+- [Phase 3] Found the upstream commit as b154c5bdb7284 on
+  `origin/master`; it is in `v7.4-rc1` and later.
+- [Phase 4] `b4 dig -a`: only v1 of the patch exists. `b4 dig -m`: the
+  thread has 16 messages and no replies.
+- [Phase 4] `lei` found the iwlwifi-fixes 1/5 zero-divisor patch. Its
+  subject is not in mainline, and there is no `!nbytes` guard in this
+  tree.
+- [Phase 6] `git describe` shows `v7.3.6`. The patch applies with
+  offsets, and no `indirection_tbl` references remain afterwards.
+- [Phase 5] `hex2bin` and `netdev_rss_key_fill` are still used
+  elsewhere, so the removal leaves nothing unused.
+- UNVERIFIED: why the iwlwifi-fixes 1/5 patch was dropped. The likeliest
+  reason is that this removal superseded it, but I found no message
+  saying so.
+- UNVERIFIED: which distributions build with `CONFIG_IWLWIFI_DEBUGFS`,
+  and whether arbitrary queue indices sent to the firmware cause further
+  problems. Neither affects the verdict.
+- NOT DONE: I did not build the change.
 
 **YES**
 
- sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../net/wireless/intel/iwlwifi/mvm/debugfs.c  | 50 -------------------
+ 1 file changed, 50 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 44a521c3a6104..60576f885acdb 100644
---- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
- 	afe_priv = afe->platform_priv;
- 	afe->dev = &pdev->dev;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+index e6b9896dc4ac3..87060de48df7d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+@@ -1211,53 +1211,6 @@ iwl_dbgfs_scan_ant_rxchain_write(struct iwl_mvm *mvm, char *buf,
+ 	return count;
+ }
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+-static ssize_t iwl_dbgfs_indirection_tbl_write(struct iwl_mvm *mvm,
+-					       char *buf, size_t count,
+-					       loff_t *ppos)
+-{
+-	struct iwl_rss_config_cmd cmd = {
+-		.flags = cpu_to_le32(IWL_RSS_ENABLE),
+-		.hash_mask = IWL_RSS_HASH_TYPE_IPV4_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV4_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV4_PAYLOAD |
+-			     IWL_RSS_HASH_TYPE_IPV6_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV6_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV6_PAYLOAD,
+-	};
+-	int ret, i, num_repeats, nbytes = count / 2;
+-
+-	ret = hex2bin(cmd.indirection_table, buf, nbytes);
+-	if (ret)
+-		return ret;
+-
+-	/*
+-	 * The input is the redirection table, partial or full.
+-	 * Repeat the pattern if needed.
+-	 * For example, input of 01020F will be repeated 42 times,
+-	 * indirecting RSS hash results to queues 1, 2, 15 (skipping
+-	 * queues 3 - 14).
+-	 */
+-	num_repeats = ARRAY_SIZE(cmd.indirection_table) / nbytes;
+-	for (i = 1; i < num_repeats; i++)
+-		memcpy(&cmd.indirection_table[i * nbytes],
+-		       cmd.indirection_table, nbytes);
+-	/* handle cut in the middle pattern for the last places */
+-	memcpy(&cmd.indirection_table[i * nbytes], cmd.indirection_table,
+-	       ARRAY_SIZE(cmd.indirection_table) % nbytes);
+-
+-	netdev_rss_key_fill(cmd.secret_key, sizeof(cmd.secret_key));
+-
+-	mutex_lock(&mvm->mutex);
+-	if (iwl_mvm_firmware_running(mvm))
+-		ret = iwl_mvm_send_cmd_pdu(mvm, RSS_CONFIG_CMD, 0,
+-					   sizeof(cmd), &cmd);
+-	else
+-		ret = 0;
+-	mutex_unlock(&mvm->mutex);
+-
+-	return ret ?: count;
+-}
+-
+ static ssize_t iwl_dbgfs_inject_packet_write(struct iwl_mvm *mvm,
+ 					     char *buf, size_t count,
+ 					     loff_t *ppos)
+@@ -1933,8 +1886,6 @@ MVM_DEBUGFS_READ_WRITE_FILE_OPS(scan_ant_rxchain, 8);
+ MVM_DEBUGFS_READ_WRITE_FILE_OPS(fw_dbg_conf, 8);
+ MVM_DEBUGFS_WRITE_FILE_OPS(fw_dbg_clear, 64);
+ MVM_DEBUGFS_WRITE_FILE_OPS(dbg_time_point, 64);
+-MVM_DEBUGFS_WRITE_FILE_OPS(indirection_tbl,
+-			   (IWL_RSS_INDIRECTION_TABLE_SIZE * 2));
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_packet, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie_restore, 512);
+@@ -2134,7 +2085,6 @@ void iwl_mvm_dbgfs_register(struct iwl_mvm *mvm)
+ 	MVM_DEBUGFS_ADD_FILE(fw_dbg_clear, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(dbg_time_point, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(send_echo_cmd, mvm->debugfs_dir, 0200);
+-	MVM_DEBUGFS_ADD_FILE(indirection_tbl, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_packet, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie_restore, mvm->debugfs_dir, 0200);
 -- 
 2.53.0
 
