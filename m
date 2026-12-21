@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868864;
-	b=tylnHI8qaMWSAcIbok2fyW9yw+iVziC4uH/QFUH6A48VU5/xX3DpEtKH18X4EPIn9QGI
-	 1F+ZsLopdV2k/oxIPxjcA46iXI7naC9ht6XpNCbs6Y2mxwQKKcc8yLD7sXueArFd9f4i+
-	 /hAQCmycTA4lAHcInugmQn7QqV7ZaQcOkKzdsFxcWwMJi19sJp+8pPhN8blnz9aGM5TZ8
-	 g3ITxw4cjw3MTkkGiLSjDaGINTyv1Wt8SSI+rwleGxkk2b7KB7tdFwAEB7clk/nXucgYJ
-	 0MMevNzTUk1yAzvrNeeLuN1CCtx0vyFKVQMTHlAbv6C9UH8aSDR95jhGy8JQCVK83dQ==
+	t=1797868866;
+	b=2hogc4CfJGkB+mQLt0YTHD0cm3Kye51ZncqX32/TtdEa0HPgx6VWoAOgPed9hkk0jqfm
+	 3bbPjNtNQsvEc29uobx7HJ0PECXwAT0vAgGoCC9y9uFTQeMkmtxHF8nAkDulL9NM8Z64d
+	 jl3B44ACQOzFHxloRTYJt75aJDwN5EFYDTYF8nCxOxZSOQ/DC3fT7/djc42meaG9HielQ
+	 9+Y3gLt3UoKlQHaA+x38wjOpaWj4U6oEwmteJItFYmWxiBbHoJ97URJV1UvixToPPB82p
+	 DGHpeyNpV9BMOvub9sNmOva6ezP8nhc6FucCpwDtG+NhfbTD+xQvfiaVs/u9aIXJaCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jtbjdt6Kt2GWscWIaWC8oc1uTp9a9XYL2i+Ch3jjhYs=;
-	b=b6hgouEGMOnrGdQTCvxvSlePGMlHvLcq5QuEd7yDYnZCGKL+PM+DftkSTX9J95qREwgC
-	 hDz2jRsV+LPAP9yXq1SucBgPKYpil4ooOtKJ5pLp99FXv5cG8itK6aMXX+qLsAPStJ5HW
-	 RJOIrG4LebBGCeebIj/hnJgmLxMU744ej+wVF4vZs556gVNPTjR++Je9+xk7e/rS6E6jp
-	 5rP9LwTLE5xdyr0dcMQgvV7ISPwkC3bKAtuhzoeLgLJmc/PnyrFePEO83THgRV6N9VaDG
-	 rzWEOBjJDAg7nXtnfScVKWm7NJvCvCvV+hPdBQ769ztG6WybgbMP7F3SXl/B1UpAEIg==
+	bh=uH2XnWMU0TlLrS+eETgO/TOsej2tEs/fv6iakam530s=;
+	b=G9HBq9weoCFU3XAppN+tKGKasq9ltC30Xitp0stA//ifwvjQk8DOzlE219nTrzMZ4Mop
+	 tOK7B17ON2DczU0Drbw/LuKgnMoh6C/VdGslzd621gy/QTMKiR+SF247K6Gl4rhYNy1Fy
+	 3yqh6TQl6QpfhNCdrptDSk++Z1CvMIJjJC0ps+kkekGgLiCfgksFMys/OIcxlS3PmDUCV
+	 HMut8T9k5W+bYfEkSEiHRiTHJCbEHwH1913uId5WZyOmA0BXRqh9SyC4Nkd41iUZaTIGV
+	 NXEVmifQ23PXHXYdiWSio2keDqUY6hHBn1+dak0rKUia1wzl/8iGXw4vWzduA1+se0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjqN6Up7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KAGb6mRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6C0606A31A;
-	Mon, 21 Dec 2026 16:01:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7064C606A31A;
+	Mon, 21 Dec 2026 16:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjqN6Up7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B59E1F000DA;
-	Mon, 21 Dec 2026 16:01:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KAGb6mRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A3D1F000D9;
+	Mon, 21 Dec 2026 16:01:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868863;
-	bh=Jtbjdt6Kt2GWscWIaWC8oc1uTp9a9XYL2i+Ch3jjhYs=;
+	s=korg; t=1797868866;
+	bh=uH2XnWMU0TlLrS+eETgO/TOsej2tEs/fv6iakam530s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fjqN6Up7hcW1TVjy0lz66D6QGUMiNUnmpqmwO37G0m/IW3rbPl9TwoOHlzkuIW7Te
-	 9YEsSRSD3crRXfW8nWxbXUGoNxbf72NsGUPTDqNfF+pkfPbUyO/PgsCGXcpleLqSKB
-	 NnZb9PMsCIbdbA29znBow9BhYqUE3K3WXG8IJvZs=
+	b=KAGb6mRkW6w7Wuje9hKl0V3mOGcokOmT1BfN2FFvjo1jOEKuhSat195HrxodmGlra
+	 DWO9Kybve8ZLgTYkyQtXwLbdnZrM1K+ToeWrvaxh8RWMUM8VFVvYDosgQfXVhzOd8B
+	 a8QmCa5hU/iuAeSFe9Pn/lxAgfblgUO3FnNHe7Wk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoyu Sun <shyliuli@aosc.io>,
+	Tao Cui <cuitao@kylinos.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 165/359] LoongArch: Probe ftop instead of eflags for LBT sigcontext access
-Date: Mon, 21 Dec 2026 16:51:05 +0100
-Message-ID: <20261221155109.908645865@linuxfoundation.org>
+Subject: [PATCH 7.3 166/359] LoongArch: Use larch_insn_read() for the step target instruction
+Date: Mon, 21 Dec 2026 16:51:06 +0100
+Message-ID: <20261221155109.931237595@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,81 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haoyu Sun <shyliuli@aosc.io>
+From: Tao Cui <cuitao@kylinos.cn>
 
-commit 68924007e279b221d3ddac98bcb55fe92b758620 upstream.
+commit f5cfd92dbad894c16ca72c71e53da5029304e4a3 upstream.
 
-In protected_save_lbt_context() and protected_restore_lbt_context(), the
-retry loop touches user memory outside lock_lbt_owner() to handle faults
-(such as COW) that cannot be resolved while page faults are disabled.
+Stepping to an address whose instruction page is not readable kills
+the whole debugging session on LoongArch: the kernel faults on the
+read, the fault re-enters the debugger, and the re-entry guard kills
+all breakpoints and panics with "Recursive entry to debugger":
 
-Currently it probes regs[0] and eflags, but "struct lbt_context" is laid
-out as:
+  KGDB: re-enter exception: ALL breakpoints killed
+  CPU: 1 UID: 0 PID: 72 Comm: mount Not tainted 7.4.0-rc5-next-20261204
+  Call Trace:
+   [<90000000003dab14>] kgdb_reenter_check+0x138/0x144
+   [<90000000003dabb8>] kgdb_handle_exception+0x98/0x104
+   [<9000000000249a20>] kgdb_loongarch_notify+0x7c/0xf4
 
-  struct lbt_context {
-      __u64 regs[4];
-      __u32 eflags;
-      __u32 ftop;
-  };
+get_step_address() decodes the instruction at the step target by
+dereferencing the instruction pointer directly, so an unreadable
+target faults inside the debugger itself. Read the instruction with
+the fault-tolerant larch_insn_read() instead and reject unreadable
+targets: the same step is then answered with an error reply and the
+session survives.
 
-On the save path, extframe_alloc() enforces 16-byte alignment, so eflags
-and ftop stay on the same page and this cannot happen. On the restore
-path (rt_sigreturn), the context comes from userspace, where a misaligned
-frame could place ftop on a separate page.
-
-Although the previous patch adds 16-byte alignment checks to reject the
-misaligned frames, probing ftop instead of eflags makes the code clearer
-and avoids relying implicitly on alignment to cover the end of the data
-struct. Since sizeof(struct lbt_context) is much smaller than a page, so
-probing regs[0] and ftop covers the entire struct.
+Tested on qemu-system-loongarch64 -M virt (TCG) with kgdboc=ttyS0:
+breakpoints and single steps work normally, a step to an unmapped
+address gets an error reply.
 
 Cc: stable@vger.kernel.org
-Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
-Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Fixes: e14dd076964e ("LoongArch: Add basic KGDB & KDB support")
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/signal.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/loongarch/kernel/kgdb.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -600,7 +600,7 @@ static int protected_save_lbt_context(st
- 	struct lbt_context __user *lbt_ctx =
- 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
--	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
-+	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
+--- a/arch/loongarch/kernel/kgdb.c
++++ b/arch/loongarch/kernel/kgdb.c
+@@ -298,13 +298,18 @@ static int get_step_address(struct pt_re
+ 	char cj_val;
+ 	unsigned int si, si_l, si_h, rd, rj, cj;
+ 	unsigned long pc = instruction_pointer(regs);
+-	union loongarch_instruction *ip = (union loongarch_instruction *)pc;
++	union loongarch_instruction insn, *ip = &insn;
  
- 	err |= __put_user(LBT_CTX_MAGIC, &info->magic);
- 	err |= __put_user(extctx->lbt.size, &info->size);
-@@ -621,7 +621,7 @@ static int protected_save_lbt_context(st
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
--		err = __put_user(0, &regs[0]) | __put_user(0, eflags);
-+		err = __put_user(0, &regs[0]) | __put_user(0, ftop);
+ 	if (pc & 3) {
+ 		pr_warn("%s: invalid pc 0x%lx\n", __func__, pc);
+ 		return -EINVAL;
+ 	}
  
- 		if (err)
- 			return err;
-@@ -637,7 +637,7 @@ static int protected_restore_lbt_context
- 	struct lbt_context __user *lbt_ctx =
- 		(struct lbt_context *)get_ctx_through_ctxinfo(info);
- 	uint64_t __user *regs	= (uint64_t *)&lbt_ctx->regs;
--	uint32_t __user *eflags	= (uint32_t *)&lbt_ctx->eflags;
-+	uint32_t __user *ftop	= (uint32_t *)&lbt_ctx->ftop;
++	if (larch_insn_read((void *)pc, &insn.word)) {
++		pr_warn_ratelimited("%s: failed to read pc 0x%lx\n", __func__, pc);
++		return -EINVAL;
++	}
++
+ 	*next_addr = pc + LOONGARCH_INSN_SIZE;
  
- 	while (1) {
- 		lock_lbt_owner();
-@@ -654,7 +654,7 @@ static int protected_restore_lbt_context
- 		if (likely(!err))
- 			break;
- 		/* Touch the LBT context and try again */
--		err = __get_user(tmp, &regs[0]) | __get_user(tmp, eflags);
-+		err = __get_user(tmp, &regs[0]) | __get_user(tmp, ftop);
- 
- 		if (err)
- 			return err;
+ 	si_h = ip->reg0i26_format.immediate_h;
 
 
