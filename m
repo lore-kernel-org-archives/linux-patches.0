@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875133;
-	b=L8xDRw15w3l7CNmDF0Hv90uwezSJzWM2+iTzZNr+1BYPnwSVvCV70LYA5L3Hdit7L/RF
-	 05nO3ItdY+CWY/0f90zmkHtaqBcNMFDCVbpwiG1LUanoBVQk7tuyOJKQ8fzVepp0GMs1u
-	 PYLFWGUEkr/cnduPmGJ0W8wsY5/NnC/F/8rjdw7DE2UYySItNmBE7pTsgb3hK2RwoHx/I
-	 LHx403H4UcGY3gLQFHaMgLyMwpLFiVY1MMP0CmQ3VugqzBktkWTrnKE08eGA2nFN1Fzs1
-	 9+1MQeEbUSDXbyZmAahZP0p8f/Edh2zyjSsdBm5D0UtBHH6a11vEmCJV50Y5I3EzYgg==
+	t=1797875135;
+	b=oWJkJr+cpTPiNcuqlVLODu5G41pW1yhfXdJyd726jENhopbDq/BydP8QPKX3Xoegnn0t
+	 cjD+VaBOv+elXt0JkEHQDrsuPi8eQaWyZenu5LoVwS3ph00rPnlweQaBvULA4Wlccn97Z
+	 kIL94Vf5ue/zatnA4cAEaBCBGi/DqPQGIwWSYyHKNqhw0RcOdqYqLwhURPCgkhPdXShZ4
+	 8K6NEj9lCAkS6oFGWkPxHvz2YW0V5nQnA/BKWdLy9iyvCTM55RiQkJi95lSTz5VlJ7gc8
+	 AS8Qwsq0eJ8PAcoC4YOkGOAMwGCDeO5R2W9addjz17fPMe1lf7fCELZaooKV0jvSnjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875135;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
-	b=lN/dnCJWWbo0KFeh+jzdthUMKMvV+zyexInP4pwbZYAwre3SJMOXSMAsRa5JuLgLoYBf
-	 qrpcv98PzQYcZF9tYwANnwwIGx1K2p9WVQ7rlj79ZgA/U2xCq0F6HIzdfQxp5G2B0Fusm
-	 w9GwGeHtuzx5hFK2ahrXniqKvFnv1uACGtH9cLUTk1VNgRzFjQY26o48BBHT4Wae06AWx
-	 ikk+bLQ95fqo4oEf9wD797uzRyM7ocvR4zirUDVGiRvCYhytUF2SBvT0cu3/Kab/OrG2J
-	 GehE3xVT5+d5nmZbzsOgutasyWM9RsZ97761qdrid9YBcdjyjaM7203VT0/X+Nr6JnQ==
+	bh=LhQITs6aa+2lKAW4SRstpI0yvcdKK/ZpjCKBh93xKLg=;
+	b=EJ/Ii0GyL3rroaPXjCOnWWk44FZSmzkTV/LFUAWVyZoNXATgsU1HedMAazZGIagFMo0j
+	 AFM3kUyQ+3To5Bfh/FLK2sSDzjISZ4GooOykN9902fLGC2wZQtJ0mOH3xkaVmlVlI9Dvu
+	 ee899JYrH6U4gpO+8BOrL2sO9kbhp+69tPJS3sH0UE4L7gypCp5G3+1VpfACqkJg1L2n2
+	 8a8B/LTmSXwUHp99O3a2SJPtSBTJYEuQ5iW8GmPmj/aixRMIH+fXhRFWU54EMDBNCo85a
+	 rsbcWNJ6zr1f6hxDBbmqhv33gxPpjMlein23QcWAmjxIDPSwJqMeSIuJ1xjAq4fn8xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tks9Jl0g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361A160CD564;
-	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C9660CD559;
+	Mon, 21 Dec 2026 17:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F008B4;
-	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tks9Jl0g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D021A1F000DA;
+	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875133;
-	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
+	s=k20260515; t=1797875135;
+	bh=LhQITs6aa+2lKAW4SRstpI0yvcdKK/ZpjCKBh93xKLg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OxGtXvHYV2kWfz7rO7GwQ4VIAC16i18IUZBQT46hjkk8zl2HIotrLrniVYbDRODyE
-	 z4csdWmtl1WhQIocSQDOBgFpNHIH2OWqOAq/n4JN5qRWfVV75lu7AycJ/9ua0vn0Mu
-	 kp8OQ+KT2h9Jlk5CWZzN++zDqiosT6dsw1P9cOeKouGINPRY9BsptBxzFeAOlF6ug2
-	 0DNK2VIDcQobk1F6tgq8EAqLnlhJFWgbTeGHz/cVnrN/l4j+sxryG+sEazgpapqx4F
-	 7WYAtLuhbCTLdqZS7sHjvcJbem49tFJgyz7Gylzl0Z+Dy6cCL9M/IxLd5e3Jgr2CmV
-	 OtuHiLgWOQ3LQ==
+	b=Tks9Jl0gRZfy1ds3ywuil2zOxCMYMP41K5Ea8V3FfWxi7Io4WtaYaDFOs37ccUklL
+	 BBGJSO/ghnm+nljH0exj6ZgTVJcBDxwz0y6xdW4/CzEkUFHG6m4EojMwd2rDXG2og8
+	 iJiO9aXhG8GzRNrdxHLwM4RwfzyIOaRc1n8pC/9Igad5DMQu9w3avRlrws0Ty1bBBp
+	 IpSaE/fizv9+ZVqCh9Nkz+TWM94pdtFYgQEBAsRyJB7hm5LbfjKQMJBqKktVvZcbo6
+	 ZwAJRKKthSLU4PXgAATAaJYLTgPQx4+flSUO0FN8GzOEhqjcGj3xy86k594EzP0Y0h
+	 2Qe2EDu8D7emw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Anisa Su <anisa.su@samsung.com>,
-	Li Ming <ming.li@zohomail.com>,
-	Dave Jiang <dave.jiang@intel.com>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	vishal.l.verma@intel.com,
-	ira.weiny@intel.com,
-	bwidawsk@kernel.org,
-	dan.j.williams@intel.com,
-	linux-cxl@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] cxl/events: Return IRQ_NONE when no event is pending
-Date: Mon, 21 Dec 2026 12:06:15 -0500
-Message-ID: <20261221171316.1184659-1060-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix SET_H2C_MACRO not sent for BTC_FEAT_H2C_MACRO chips
+Date: Mon, 21 Dec 2026 12:06:16 -0500
+Message-ID: <20261221171316.1184659-1061-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,393 +75,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit a8c458611a7daf67ffd9088088aeb28626135a92 ]
+[ Upstream commit a4eb406f1705b21cd689f482ba49a185e61ae187 ]
 
-CXL event interrupts may share an MSI/MSI-X vector with other event
-logs or device features. Consequently, cxl_event_thread() is registered
-with IRQF_SHARED and must determine whether the event-log facility
-claimed the interrupt.
+For chips with BTC_FEAT_H2C_MACRO (e.g. RTL8922D), _send_fw_cmd
+buffers each BTC H2C command as a TLV entry into hbuf, then falls
+through to the shared rtw89_fw_h2c_raw_with_hdr call. The else-
+branch was missing the reassignment of h2c_func, buf, and len to
+SET_H2C_MACRO and hbuf before that shared send, causing each
+command to be delivered directly rather than through the MAC FW
+macro mechanism 8922D requires. Add the three assignments and
+reset hbuf after the macro is sent.
 
-The handler masks the Device Event Status register to the event logs
-supported by the driver. However, when no supported status bit is set,
-it exits the processing loop and still returns IRQ_HANDLED. This
-incorrectly reports that the interrupt was claimed and prevents the
-generic spurious-interrupt detector from accounting it as unhandled.
-
-Track whether the CXL event handler claimed the interrupt and return
-IRQ_NONE when no supported event is detected. If no handler sharing the
-vector claims a sustained interrupt storm, the generic spurious-
-interrupt detector can eventually identify and disable the affected
-IRQ.
-
-Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Anisa Su <anisa.su@samsung.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Link: https://patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-2-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `a8c458611a7d` to the checked-out **Linux
-v7.3.6** tree. Its CXL event thread claims an interrupt even when it
-finds no supported event. I verified the consequence using the local
-IRQ-core code: at the spurious-interrupt threshold, the false claim
-suppresses the IRQ-disable decision. With the patch, an empty CXL wakeup
-allows that decision, while a genuine claim by another handler still
-counts. The patch applies cleanly and the patched driver object builds.
-[CXL event handler](/home/sasha/linux-cve/drivers/cxl/pci.c:513) ·
-[Threaded IRQ accounting](/home/sasha/linux-
-cve/kernel/irq/manage.c:1143) · [Spurious-interrupt
-detector](/home/sasha/linux-cve/kernel/irq/spurious.c:222)
+**Backport `a4eb406f1705` to the checked-out v7.3.6 tree.** The RTL8922D
+driver enables firmware macro mode during normal interface startup, but
+sends eligible coexistence commands with the wrong firmware command ID
+and payload. The patch applies cleanly. In a transport test using the
+local send function, the original code also dropped the seventh command
+after retaining six earlier payloads. The patched code sent all seven
+with the required framing and cleared the buffer after each attempt.
 
 ### Phase 1 — Commit message
 
-1.1 **Record:** Subsystem `cxl/events`, action `Return`. The intended
-change is to return `IRQ_NONE` when the event thread sees no supported
-event-log status bit.
-
-1.2 **Record:** The committed trailers are:
-
-| Trailer | Value |
-|---|---|
-| Signed-off-by | Shaikh Kamaluddin `<shaikhkamal2012@gmail.com>` |
-| Reviewed-by | Alison Schofield `<alison.schofield@intel.com>` |
-| Reviewed-by | Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>` |
-| Reviewed-by | Anisa Su `<anisa.su@samsung.com>` |
-| Reviewed-by | Li Ming `<ming.li@zohomail.com>` |
-| Link | [September 12 v2 submission](https://patch.msgid.link/202609120
-93815.14455-1-shaikhkamal2012@gmail.com) |
-| Signed-off-by | Dave Jiang `<dave.jiang@intel.com>` |
-
-There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
-trailers in the commit.
-
-1.3 **Record:** The author describes a false interrupt claim on a shared
-MSI/MSI-X vector. A zero masked status ends the loop, but the handler
-still reports success. The stated consequence is incorrect spurious-
-interrupt accounting. The message supplies no affected kernel version,
-crash trace, reproducer, or field incident. [Original submission](https:
-//patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com)
-
-1.4 **Record:** The correctness change is explicit. The part that needs
-tracing is why the return value matters: the IRQ core uses it to decide
-whether any threaded handler serviced the interrupt. [IRQ thread return
-handling](/home/sasha/linux-cve/kernel/irq/manage.c:1143)
+- **1.1 Record:** `wifi: rtw89: coex` is the subsystem. The action is
+  `fix`. The stated intent is to send `SET_H2C_MACRO` on chips that
+  require it.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and `Link:
+  https://patch.msgid.link/20260916072238.62574-2-pkshih@realtek.com`.
+  There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`,
+  `Acked-by`, or stable Cc trailers. [Original submission](https://patch
+  .msgid.link/20260916072238.62574-2-pkshih@realtek.com)
+- **1.3 Record:** The author identifies RTL8922D and explains that the
+  driver builds a type-length-value entry in `hbuf`, then passes the
+  original function ID, buffer, and length to the firmware transport.
+  The message gives no affected kernel version, crash trace, or measured
+  radio symptom.
+- **1.4 Record:** This is an explicit protocol fix. Inspection also
+  reveals a second consequence of the missing reset: retained entries
+  can make the driver reject a later command before transmission.
 
 ### Phase 2 — Diff
 
-2.1 **Record:** One file, `drivers/cxl/pci.c`, with **4 insertions and 1
-deletion**. Only `cxl_event_thread()` changes. The vector-allocation and
-registration functions in the supplied context are untouched.
-
-2.2 **Record:** The first edit initializes `handled` to false. The
-second sets it after a nonzero masked status and uses it at return. An
-empty first read therefore returns `IRQ_NONE`. A supported status
-followed by a zero read returns `IRQ_HANDLED`. This distinction matters
-because a zero read is also how a successful drain normally ends.
-[Handler and drain loop](/home/sasha/linux-cve/drivers/cxl/pci.c:513)
-
-2.3 **Record:** This is an IRQ ownership and accounting bug. `handled`
-records whether the device advertised a supported event during this
-invocation. It makes no claim about whether every mailbox operation
-succeeded. [Event-record retrieval](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
-
-2.4 **Record:** Regression risk is low. The flag is local to one
-invocation. The diff preserves the status mask, mailbox calls,
-rescheduling, and loop termination. Scripted tests confirmed the same
-drain calls for supported events before and after the change.
+- **2.1 Record:** Only `drivers/net/wireless/realtek/rtw89/coex.c`
+  changes, with seven lines added and none removed. Only
+  `_send_fw_cmd()` changes.
+- **2.2 Record:** After appending the entry, the patch selects
+  `SET_H2C_MACRO`, `btc->hbuf`, and `btc->hbuf_len` for the send. After
+  counting success or failure, it clears the macro buffer on either
+  outcome. The direct-send branch returns earlier. [Local send
+  path](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1048)
+- **2.3 Record:** This fixes command framing and buffer bookkeeping. On
+  v7.3.6, the full-buffer guard increments `cnt_h2c_fail` and returns
+  zero without submitting the command. A caller checking only the return
+  value can therefore see apparent success. [Buffer-full
+  guard](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1085)
+- **2.4 Record:** The transport copies the payload into an skb before
+  submitting it, so clearing `hbuf` after the call is safe. Clearing it
+  on send failure discards that attempted command, consistent with the
+  existing explicit-macro path. The candidate adds no retry, allocation,
+  lock, or API. [Firmware transport](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:8979)
 
 ### Phase 3 — Git history
 
-3.1 **Record:** `git blame` attributes the zero-status break and
-unconditional return to `a49aa8141b65`, **“cxl/mem: Wire up event
-interrupts.”** Its original diff introduced both. Ancestry checks place
-it after v6.2, in v6.3-rc1 and v6.3, and in the checked-out `HEAD`.
+- **3.1 Record:** Blame and the introducing diff identify `a67bb858ba4d`
+  (“Refine send firmware command function”) as the origin of the faulty
+  buffering branch. Ancestry checks place it in the v7.3 development
+  cycle, present by v7.3-rc1 and in this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. The introducing
+  commit was identified independently from the changed lines.
+- **3.3 Record:** `4406b550ae2d` fixed a duplicate send by returning
+  from the direct branch. It is in this tree. The buffered branch still
+  falls through with the original arguments.
+- **3.4 Record:** Ching-Te Ku authored the introducing change, the
+  duplicate-send fix, and other recent coexistence changes.
+  `MAINTAINERS` lists the second signer, Ping-Ke Shih, as the rtw89
+  maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:23044)
+- **3.5 Record:** All symbols and state used by the candidate exist
+  locally. A later change, `c43d4f8796dc`, allows an entry to exactly
+  fill `hbuf`. That addresses a separate boundary condition and is
+  unnecessary for this framing fix.
 
-3.2 **Record:** The committed patch has no `Fixes` target. The v1
-submission named `a49aa8141b65`, independently matching blame.
-Subsequent changes added oneshot handling (`5a84711fd734`) and
-simplified threaded registration (`08b8a8c05423`). The unconditional
-return survived both. [v1 submission](https://patch.msgid.link/202609061
-55705.13252-1-shaikhkamal2012@gmail.com)
+### Phase 4 — Mailing list
 
-3.3 **Record:** Recent local file history includes `70986b02d57c`, which
-moved event setup before PMU setup, and `5224ef91eaf0`, which changed
-dport lookup. Comparing the candidate’s parent with local `HEAD` showed
-differences outside the event handler. Neither change is a prerequisite.
+- **4.1 Record:** `b4 dig` matched by patch ID. It found one revision,
+  v1, posted September 16, 2026 as patch 01/15. The archived reply from
+  Ping-Ke Shih records upstream application. The retrieved thread
+  contains no objection, revision request, or reviewer stable
+  nomination. [Maintainer reply](https://lore.kernel.org/linux-
+  wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
+  wireless@vger.kernel.org`, and Ching-Te Ku. The thread supplies no
+  independent test result or formal review trailer.
+- **4.3 Record:** The commit link points to the patch submission.
+  Archive searches found the posting and maintainer reply, with no
+  separate field report or affected-user count.
+- **4.4 Record:** The 15-patch series covers RTL8922DE coexistence. This
+  first patch uses existing interfaces and builds independently of the
+  later report-format, policy, and Bluetooth changes. [Series cover
+  letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Searches of the stable archive for `SET_H2C_MACRO` and
+  for `rtw89` with `macro` returned no matching discussion.
 
-3.4 **Record:** Shaikh Kamaluddin has other CXL contributions in local
-history, including `2850d37994f6` and `4ee75140669c`. The local
-`MAINTAINERS` entry lists reviewers Alison Schofield and Jonathan
-Cameron and committer Dave Jiang as CXL maintainers, and Li Ming as a
-designated reviewer. [CXL maintainers](/home/sasha/linux-
-cve/MAINTAINERS:6563)
+### Phase 5 — Code semantics and reachability
 
-3.5 **Record:** The patch adds no helper, field, or external dependency.
-The v2 submission is standalone, and the exact diff applies to the local
-file. [v2 submission](https://patch.msgid.link/20260912093815.14455-1-
-shaikhkamal2012@gmail.com)
+- **5.1 Record:** `_send_fw_cmd()` is the sole modified function. It
+  reuses `_reset_h2c_macro()`, which clears the byte count, entry count,
+  and buffer contents.
+- **5.2 Record:** There are 14 direct call sites in ten functions:
+  `rtw89_btc_fw_set_slots`, `rtw89_btc_fw_en_rpt`, `btc_fw_set_monreg`,
+  `_fw_set_policy`, `_fw_set_gpio`, `_set_bt_ignore_wlan_act`,
+  `_set_bt_tx_power`, `_set_bt_rx_gain`, `_set_bt_afh_info`, and
+  `_sned_h2c_w2bscbd`. The direct-send exceptions determine which
+  commands take the affected branch.
+- **5.3 Record:** `_send_fw_cmd()` appends the original command ID, two
+  length bytes, and the payload. `rtw89_fw_h2c_raw_with_hdr()` copies
+  the bytes, constructs the header from the supplied class and function,
+  and calls `rtw89_h2c_tx()`. This establishes that the three changed
+  arguments control what reaches the transport.
+- **5.4 Record:** Opening the first wireless interface reaches mac80211
+  `drv_start()`, `rtw89_ops_start()`, `rtw89_core_start()`, and
+  `rtw89_btc_ntfy_init()`. Initialization selects macro mode and calls
+  `rtw89_btc_fw_set_slots()`, which submits `SET_SLOT_TABLE` through
+  `_send_fw_cmd()`. This is a normal startup path. [mac80211 interface
+  open](/home/sasha/linux-cve/net/mac80211/iface.c:1468) · [Driver
+  startup](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:6695) · [Coexistence
+  initialization](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:8756)
+- **5.5 Record:** The neighboring explicit `SET_H2C_MACRO` branch
+  already resets `hbuf` after a transport attempt. Searching the driver
+  found no separate flush that repairs the buffered fallthrough.
+  [Existing macro reset](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1063)
 
-### Phase 4 — Mailing-list evidence
+### Phase 6 — Local applicability
 
-4.1 **Record:** I verified v1 on September 6 and v2 on September 12.
-Jonathan Cameron questioned the practical impact. The author confirmed
-that no interrupts were lost and explained the deferred accounting
-error. Li Ming pointed out why returning `IRQ_NONE` immediately at the
-zero read would mishandle a successful drain. The v2 changelog reports a
-rebase and revised explanation with no code change. Four reviewers
-endorsed v2. I found no NAK or stable nomination in either candidate
-thread. [v1 discussion](https://lore.kernel.org/linux-
-cxl/20260906155705.13252-1-shaikhkamal2012@gmail.com/T/) · [v2
-discussion](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+- **6.1 Record:** `git describe HEAD` reports **v7.3.6**, commit
+  `1a0388846138`. RTL8922D has `.para_ver = 0x3ff`, which includes
+  `BTC_FEAT_H2C_MACRO` at bit 5. The PCI driver and its Kconfig entry
+  are present. The current build configuration has rtw89 disabled, but
+  this tree supports configurations that enable it. [Chip
+  descriptor](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [Feature
+  bit](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.h:268) ·
+  [Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
+- **6.2 Record:** `git apply --check` succeeded. The local send and
+  reset functions matched the candidate parent byte-for-byte. Applying
+  the patch to a temporary copy produced the upstream fixed functions
+  byte-for-byte, and the patched `coex.o` compiled.
+- **6.3 Record:** Local file history and direct source inspection found
+  no equivalent fix. The earlier duplicate-send change leaves this
+  branch exposed.
 
-4.2 **Record:** The recipient lists included the CXL maintainers,
-`linux-cxl`, and `linux-kernel`. The v2 headers also include Anisa Su
-and Ben Cheatham. The four review trailers correspond to replies in the
-v2 thread. [v2 thread and headers](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+### Phase 7 — Subsystem
 
-4.3 **Record:** The commit link leads to patch review. I found no user
-or hardware report of a sustained **zero-status** interrupt storm there.
-Anisa Su did report a sample-device failure in a related thread, but
-that device kept a status bit **set**. This patch would continue down
-the existing drain path in that case. The reported CPU consumption and
-unbind hang therefore provide no evidence of a failure fixed by this
-candidate. [Anisa Su’s hardware report](https://lore.kernel.org/linux-
-cxl/apfd9eH0cVxMJJ5F@4470NRD-ASU.ssi.samsung.com/)
-
-4.4 **Record:** Su’s earlier four-patch series included a similar IRQ
-return change as patch 4. Cameron supported restoring spurious detection
-on shared vectors. Kamaluddin’s submission works with the existing drain
-loop and requires none of that series. Review also raised separate
-drain-loop and mailbox-validation concerns, outside this diff. [Earlier
-series discussion](https://lore.kernel.org/linux-
-cxl/20260908232626.064abcf2@jic23-huawei/) · [Candidate
-review](https://lore.kernel.org/linux-
-cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
-
-4.5 **Record:** A separate stable-list request or objection remains
-**unverified**. Direct stable-archive queries returned HTTP 403, a
-mirror returned 503, and web search returned no result. I gave this no
-weight in the decision.
-
-### Phase 5 — Code semantics
-
-5.1 **Record:** `cxl_event_thread()` is the sole modified function.
-
-5.2 **Record:** `cxl_event_req_irq()` passes the callback to
-`cxl_request_irq()`, which requests a threaded IRQ with a default
-primary handler and `IRQF_SHARED | IRQF_ONESHOT`. Setup requests
-handlers for the informational, warning, failure, and fatal logs using
-the device’s interrupt policy. The IRQ thread invokes the callback.
-[Registration](/home/sasha/linux-cve/drivers/cxl/pci.c:99) · [Per-log
-setup](/home/sasha/linux-cve/drivers/cxl/pci.c:603)
-
-5.3 **Record:** The handler calls `readl()`, masks to the four supported
-log bits, calls `cxl_mem_get_event_records()` for nonzero status, and
-calls `cond_resched()`. The retrieval path reads, traces, and clears
-records under the event-log lock. [Supported bits](/home/sasha/linux-
-cve/drivers/cxl/cxl.h:191) · [Mailbox processing](/home/sasha/linux-
-cve/drivers/cxl/core/mbox.c:1063)
-
-5.4 **Record:** The setup chain is `cxl_pci_probe()` →
-`cxl_event_config()` → `cxl_event_irqsetup()` → `cxl_event_req_irq()`.
-At interrupt time, the default primary handler wakes the thread.
-`irq_thread_fn()` increments `threads_handled` on `IRQ_HANDLED`. When
-accounting is deferred, `note_interrupt()` checks on a subsequent
-interrupt whether that counter advanced. This is a device IRQ path. I
-verified no direct unprivileged userspace trigger.
-[Probe](/home/sasha/linux-cve/drivers/cxl/pci.c:896) · [Thread
-dispatch](/home/sasha/linux-cve/kernel/irq/manage.c:1143) · [Deferred
-accounting](/home/sasha/linux-cve/kernel/irq/spurious.c:271)
-
-5.5 **Record:** Two nearby handlers use the same ownership convention.
-`cxl_pci_mbox_irq()` returns `IRQ_NONE` when background completion is
-absent. `cxl_pmu_irq()` does so when no counter overflowed. Local commit
-`8ea9c33d48f2` introduced the mailbox-side correction. [Mailbox
-handler](/home/sasha/linux-cve/drivers/cxl/pci.c:123) · [PMU
-handler](/home/sasha/linux-cve/drivers/perf/cxl_pmu.c:910)
-
-### Phase 6 — Local-tree applicability
-
-6.1 **Record:** `git describe HEAD` identified **v7.3.6**, commit
-`1a0388846138e`; the Makefile independently reports 7.3.6. The local
-event thread still breaks on zero status and unconditionally returns
-`IRQ_HANDLED`. [Local return statement](/home/sasha/linux-
-cve/drivers/cxl/pci.c:534)
-
-6.2 **Record:** `git apply --check --verbose` passed. I then applied the
-exact diff to a temporary copy of the local source, enabled
-`CONFIG_CXL_BUS=y` and `CONFIG_CXL_PCI=y` in an isolated build
-configuration, and built `drivers/cxl/pci.o` for x86-64. `nm` confirmed
-that the built object contains `cxl_event_thread`. No backport
-adjustment was needed.
-
-6.3 **Record:** The local mailbox fix and probe-order change address
-different behavior. The live event-handler body establishes that this
-checkout has no equivalent fix. [Local handler](/home/sasha/linux-
-cve/drivers/cxl/pci.c:513)
-
-### Phase 7 — Subsystem context
-
-7.1 **Record:** **IMPORTANT, driver-specific.** The affected component
-is PCI manageability for CXL memory devices. Its return value feeds the
-generic IRQ core, but the patch changes only the CXL callback. [Driver
-configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:22)
-
-7.2 **Record:** The subsystem is actively maintained. The last 20 local
-`drivers/cxl/` commits include PCI, mailbox-adjacent, port, region, and
-locking fixes. Blame independently establishes the age of this
-particular handler.
+- **7.1 Record:** **PERIPHERAL**, in the requested criticality scale.
+  The change affects Realtek rtw89 Wi-Fi/Bluetooth coexistence on macro-
+  enabled hardware.
+- **7.2 Record:** The subsystem is actively maintained. The latest 20
+  driver changes in this checkout include RTL8922DE build enablement,
+  coexistence corrections, firmware handling, and PCI/USB changes.
 
 ### Phase 8 — Impact and risk
 
-8.1 **Record:** The affected population is systems using the CXL PCI
-driver with OS-owned event reporting and available device interrupts.
-`cxl_event_config()` checks native error ownership and IRQ availability
-before registering the event handlers. [Configuration
-gates](/home/sasha/linux-cve/drivers/cxl/pci.c:647)
-
-8.2 **Record:** An empty masked status on invocation is sufficient for a
-false CXL claim. If another handler legitimately claims the vector,
-aggregate handling remains correct. Storm containment becomes relevant
-when repeated interrupts would otherwise go unclaimed. Field frequency
-and unprivileged triggerability are unverified.
-
-8.3 **Record:** The verified failure is incorrect accounting that can
-defeat storm containment. The local detector can disable an IRQ when its
-100,000-count window closes with more than 99,900 unhandled interrupts.
-In an isolated threshold test, the original handler’s empty claim
-suppressed that decision. With the patch, the core reached the disable
-branch only when neither simulated handler claimed the IRQ. I rate the
-accounting failure **medium severity**, with a more consequential loss
-of protection during a sustained storm. No production hang or event loss
-was established. [Threshold and disable action](/home/sasha/linux-
-cve/kernel/irq/spurious.c:334)
-
-8.4 **Record:** **Positive benefit-to-risk balance.** The benefit is
-preserving an existing kernel recovery decision for otherwise unclaimed
-interrupts. The risk is low because the driver still claims every
-invocation that observes a supported bit, and the IRQ core continues to
-honor other handlers’ claims.
+- **8.1 Record:** The verified affected population is users of
+  RTL8922DE/RTL8922DE-VS hardware running its PCI driver. Both variants
+  reference the RTL8922D chip descriptor. [PCI
+  bindings](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:72)
+- **8.2 Record:** Normal interface startup on an initialized, powered
+  device issues eligible commands. The framing error is deterministic
+  and requires no race. Direct invocation by an unprivileged process was
+  not established.
+- **8.3 Record:** **MEDIUM**, a hardware-functionality failure. The
+  observed driver behavior is wrong command framing followed, for a
+  buffer-filling sequence, by command loss. In a mock-transport test
+  with seven 300-byte payloads, the original function submitted six raw
+  commands, counted one failure, and retained 1,818 bytes. The patched
+  function submitted seven macros, counted zero failures, and retained
+  zero bytes. Radio throughput, audio quality, and firmware behavior on
+  physical hardware were not measured.
+- **8.4 Record:** The benefit is substantial for affected adapters
+  because the command path runs during ordinary startup. Regression risk
+  is low. The change is confined to the buffered path, and tests
+  exercised macro framing, reset after transport failure, a direct-send
+  exception, and non-offload operation.
 
 ### Phase 9 — Stable decision
 
-9.1 **Record:** Evidence for backporting includes the exact local
-defect, a demonstrated effect on the detector, independent subsystem
-review, clean applicability, successful compilation, and return-path
-tests. The strongest counterweight is the limited field evidence.
-Reviewers described this as hardening, and no affected production device
-was identified. Field incidence, hardware validation, and separate
-stable-list discussion remain unverified.
+- **9.1 Record:** Evidence for backporting includes a reachable local
+  defect, demonstrated command loss, a clean standalone application, a
+  successful object build, and passing transport tests. The remaining
+  uncertainty is the magnitude of the on-device symptom and the absence
+  of a reported hardware test.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-9.2 **Record:** I applied the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Exact patched functions passed
+  framing and reset tests. The patched object compiled. |
+  | Real bug affecting users | PASS | Supported hardware selects this
+  path during interface startup. |
+  | Important issue | PASS | Required coexistence commands are misframed
+  and later commands can be dropped. |
+  | Small and contained | PASS | Seven insertions in one function and
+  one file. |
+  | No new feature or API | PASS | Uses the existing firmware opcode,
+  staging buffer, and reset helper. |
+  | Applies to this tree | PASS | Clean apply and successful object
+  build against the checkout. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Patched object built. Scripted
-handler and IRQ-accounting tests passed. |
-| Fixes a real bug affecting users | PASS | An empty invocation falsely
-advances the handled counter used for this device IRQ. |
-| Important issue | PASS | A false claim can suppress the kernel’s
-decision to disable a persistently unclaimed IRQ. |
-| Small and contained | PASS | Four insertions and one deletion in one
-callback. |
-| No new feature or API | PASS | Uses the existing shared-IRQ return
-contract. |
-| Applies to the local tree | PASS | Exact diff applied and compiled
-against v7.3.6. |
-
-9.3 **Record:** No exception category applies. This qualifies on the
-IRQ-accounting correction itself.
-
-9.4 **Record:** The decisive evidence is the different IRQ-core outcome
-for the same empty CXL wakeup, together with preserved handling when CXL
-or a peer has real work. That supports inclusion in this checkout
-without relying on a claimed field crash.
+- **9.3 Record:** This is a hardware-specific firmware protocol
+  correction. It qualifies under the ordinary functional bug-fix rule
+  without requiring an exception.
+- **9.4 Record:** Recommend the standalone backport to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in `origin/master` after local `master`
-returned no match. `git show` verified the commit identity, author,
-committer, body, and trailers. |
-| 2 | Inspected the unified diff and `--numstat`. Confirmed one
-callback, +4/−1, and a flag that survives the final zero read. |
-| 3 | Ran line-range blame, inspected the introducing and related
-commits, checked release and `HEAD` ancestry with `merge-base --is-
-ancestor`, and ran path-limited file, author, and subject histories.
-Cross-checked reviewer roles in `MAINTAINERS`. |
-| 4 | `b4 dig -c` matched v2 by patch ID. `-a` surfaced v1 and `-w`
-returned v1 recipients. Web fetch and b4’s mbox fetch encountered access
-errors. Direct lore mbox downloads recovered the 11-message v1 thread,
-9-message v2 thread, and 17-message related thread. I checked headers,
-revisions, reviews, objections, hardware reports, and stable mentions.
-The separate stable-archive search remained inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace registration, dispatch, status masks, mailbox operations,
-sibling handlers, and deferred accounting. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version fields, local
-source, candidate-parent differences, related-fix history, clean
-application, isolated object build, and object symbol. A final diff
-check confirmed the checkout’s `drivers/cxl/pci.c` was untouched. |
-| 7 | Read CXL Kconfig, Kbuild, and `MAINTAINERS`; inspected the latest
-20 path-limited subsystem commits. |
-| 8 | Compiled the original and patched handler bodies with mocked MMIO
-and mailbox calls. **62 status sequences per version** checked empty,
-reserved-only, supported, mixed, and repeated reads. **Four additional
-cases per version** used the local `irq_thread_fn()` and
-`note_interrupt()` bodies with mocked IRQ state at the disable
-threshold. An initial harness compile exposed a stub-signature mismatch;
-after correction, all cases passed. These were software tests. No
-physical IRQ was raised or disabled. |
-| 9 | Compared the verified behavior and scope with the checked-out
-stable rules. The decision does not depend on field prevalence, a
-production crash, or a stable nomination. |
+| 1 | Matched the subject and supplied blob IDs to `a4eb406f1705`. Read
+the full Git message, author, committer, and trailers. |
+| 2 | Inspected `git show --numstat`, the complete parent function, the
+reset helper, and the transport’s skb copy. Confirmed seven insertions
+and both success and error paths. |
+| 3 | Ran line-limited blame, path-limited file and author histories,
+`git show` on the introducing and related fixes, and `git merge-base
+--is-ancestor` checks. Confirmed the origin, release boundary, earlier
+direct-send fix, and mainline ancestry. |
+| 4 | Ran `b4 dig` in patch-match, revision, recipient, and mbox modes.
+Read the cover letter, patch subjects, and maintainer reply. Direct web
+retrieval failed and HTTP GET returned 403. `b4` retrieved the thread,
+and `lei` archive queries verified the submission and searched for
+separate bug and stable discussions. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+enumerate callers, trace first-interface startup, inspect the skb copy,
+and locate all macro-buffer resets. |
+| 6 | Checked `git describe HEAD`, Makefile version, chip flags, PCI
+bindings, Kconfig, `.config`, and local history. Ran clean-apply and
+exact-function comparisons. Built the patched object in a temporary
+directory and verified the driver source remained clean. |
+| 7 | Checked the rtw89 `MAINTAINERS` entry and the latest 20 path-
+limited driver commits. |
+| 8 | Compiled and ran the original and patched send functions with a
+mock firmware transport. Checked opcode, both length bytes, payload,
+repeated sends, failure cleanup, second-Bluetooth ID preservation, LNA
+bypass, and non-offload transmission. Physical-device effects and direct
+unprivileged triggering remain unverified. |
+| 9 | Compared the verified scope, reachability, test results, and local
+applicability against the checkout’s stable rules. |
 
 **YES**
 
- drivers/cxl/pci.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index d51f00d4a7a70..3d2cb0fc61b40 100644
---- a/drivers/cxl/pci.c
-+++ b/drivers/cxl/pci.c
-@@ -515,6 +515,7 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 	struct cxl_dev_id *dev_id = id;
- 	struct cxl_dev_state *cxlds = dev_id->cxlds;
- 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
-+	bool handled = false;
- 	u32 status;
- 
- 	do {
-@@ -527,11 +528,13 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
- 		status &= CXLDEV_EVENT_STATUS_ALL;
- 		if (!status)
- 			break;
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index eb009f8108561..e4abb61c0bacf 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1102,6 +1102,10 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
+ 			    "[BTC], %s():Buffer H2C-MACRO cnt=%d/bt%d-func=%s/len=%d\n",
+ 			    __func__, btc->hbuf_cnt, bid,
+ 			    id_to_h2c(h2c_func_mask), len);
 +
-+		handled = true;
- 		cxl_mem_get_event_records(mds, status);
- 		cond_resched();
- 	} while (status);
++		h2c_func = SET_H2C_MACRO;
++		buf = btc->hbuf;
++		len = btc->hbuf_len;
+ 	}
  
--	return IRQ_HANDLED;
-+	return handled ? IRQ_HANDLED : IRQ_NONE;
+ 	ret = rtw89_fw_h2c_raw_with_hdr(rtwdev, h2c_class, h2c_func, buf, len,
+@@ -1111,6 +1115,9 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
+ 	else
+ 		pfwinfo->cnt_h2c++;
+ 
++	if (h2c_func == SET_H2C_MACRO)
++		_reset_h2c_macro(btc);
++
+ 	return ret;
  }
  
- static int cxl_event_req_irq(struct cxl_dev_state *cxlds, u8 setting)
 -- 
 2.53.0
 
