@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875326;
-	b=1Ujx6prf67I0YSM9iUMN5XSXhh50XE5lZiVa/K4b6lvoLa0cPTWPABl9zLNhk+MXgoBQ
-	 N+y44V5IlpEgjnkXlQIM93HFghl3ApEOReDD+cX91hMoPUZ4x1sTSD5lyv+B78VAx4h3S
-	 QN1j1n1Fkw3EP4s8nJdTGBkIFfEWd5x69fGialOMoS7T+I78CcJ1mQvZNQFAMISsZAIT7
-	 qsh+HHus3C7DlS0zAqUTvtBXevFeraodXxQLTlE2HBQa1ayPzDGimgI3L1rYTJqJoyW6F
-	 Q9M8otoPF9snV9Rln/D1Ljg7PpEEKyrHVsu/+I9Wyjqvmq5AdTXR7rIGejyK3d3Xw7Q==
+	t=1797875328;
+	b=4BesqIIukkvdmx26j6q93cez0FleOtn+CmRV6V4Gtmyfz5W5fzsLFnEev75DFD/4PNhs
+	 s6sffkckMnYQsdfvf5Ws71jHAhVvNYyPO0te8ce+DSb7/EKzJI8MsQZy2gSN/Rf8lD45w
+	 4uE2O9Q7+aXBsrxIxXvOmk/lpozZ+PLNmXaZVxry4n9r/ROeFKNKECoNIag33AdCA2Hqw
+	 gDti68mh2c29IX7RBrnUBJtgQgGsvpTocuHixJDL9Ppfkkoc9YImocIR5p9TePRUVepOA
+	 Ytq9DHzNz9U+hy558MW2x8Lyf332t0cSasWNtckwmdFG9ADbQpPXuHNf7anygPWMh7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/pyqyUvec2D2/oEEP2GIHDV83mfJVq92TBbTuX2Nhcs=;
-	b=bVCkh4xAw7mLIwm4WLKGes1W0Y6l/eUz0FRawEcD5xy0XqP+DNwtaLot0gw8qKeODG0+
-	 gTdKvjMCwYQJ0BbLhnXkTqqPiYRqZi03MINKQGodxeUIZcNxpNrMYCkTU/m45z36Pd/2g
-	 1NQDPMBSaeUftKi24dGnD9U3MJtzICK/btZnUBoTZSfGW+KBhumc2QhEVoyUlfKmhffjN
-	 Wwjojv6AzqTEy3VifxRHESsa/TGynC4VhG8SmgRSXNchRtkgPKa6szze2/KZRW8zv81OF
-	 pY1V0QlcvPhXCvw7bqUesQjA5exFhh+EM4Gbho318yGmgWvvGQyuwffiWsP0MyO5RSg==
+	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
+	b=ctVEf+1HlshjzVA4TxWSDdJk8lC3xQ0LBIkINu8/hURckjZG74O21NBWNfbWC5CtcNGX
+	 n6xXmHHmsTVROmvtlGo9r7fQUpry9k68f4EHqLPlvcgZ6vPE4tDKMEQbh/3CiurfhyrBR
+	 v5f/bkz2/fsHbjOJHeFfwORRjT1g9HPt7tmoKOoZxx/NTLUcvqC3TcCQrmSriaFFC7buI
+	 52EzTT5m2ChbvwlwsuaKLxZ5rnjaVXorTt9yjvZKTboSsGjuP6LoP4ttxYsaFABlOrMSd
+	 ip401uRAajpZ/8nO5NTP3JFDPQhKltagzg4Lstvg1Z9WNT/CWtEF6bYkhsfBkIWh8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbXdxstp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8708F608D3D8;
-	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5472460D6C4E;
+	Mon, 21 Dec 2026 17:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbXdxstp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7FC1F000D9;
-	Mon, 21 Dec 2026 17:48:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F31F000D9;
+	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875326;
-	bh=/pyqyUvec2D2/oEEP2GIHDV83mfJVq92TBbTuX2Nhcs=;
+	s=k20260515; t=1797875328;
+	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZbXdxstp8usC7PMFsjMtgx/6RBCKS+nhuA3nKHOnOaOybrkA087dlhhRg/hA4OhCt
-	 V8SoU4cJnVoegKsP97OwWVgx3RUmlpPw2BaTXw6Ci5KK3U4mhLFzTAipFqIlMrIcYq
-	 9YYcAP6RMjYGhtWztgGP+Pck0bKCQI2P6otE9aUUsz4DKnFQive9S4cpa91g9pNPqc
-	 wf1LbmwnCyHB1E4JJ8pzdpg4gtkEXexVSknCvUJl3ODUYqSf8Mjvj5iT/CVHl88c/0
-	 2367pK/sRh42pdDqw5wvz3ARvQBiGrA3GJJqGVzxne6X0tIg2YSLyruUFivlETdky4
-	 SAMhWKgqTuadw==
+	b=SGKHdXKVhhGBLnOFQCFzA/abx9OwRQ1KYhGU1nNvzgbQMwTNTqL5hGsmm78+1K7/t
+	 i+NXbQr3mco4gAZHxArvMEPAPttMo5glVJxIO+/XX0wijEOifypGgXEbZDzo2IBOxc
+	 +KRI1rNhAUOlXyIh+ByCEtqZ+u03CK3HUcCGnFDGd7phgBaTtH8bCISEOaN+RV9PzK
+	 FRpyq18NQRkm4CefybhJ3o+n7G2lVh/J8Y9jiHob/oLMWJoySpL5d2fbOZNsyLHmVP
+	 3twUrxbqPEweM99Veg96me/cEeij5YY8JzFQPx4FFKQ5F9zrfztcSSGVFDgHGkXIrn
+	 r1Re2P2IG2/mg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nicolas Chauvet <kwizart@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Bui Viet Dung <dungvn2345@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Add quirk for Logitech HD Pro Webcam c920
-Date: Mon, 21 Dec 2026 12:07:53 -0500
-Message-ID: <20261221171316.1184659-1158-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Pin module for hwflags debugfs file operations
+Date: Mon, 21 Dec 2026 12:07:54 -0500
+Message-ID: <20261221171316.1184659-1159-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,209 +75,348 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nicolas Chauvet <kwizart@gmail.com>
+From: Bui Viet Dung <dungvn2345@gmail.com>
 
-[ Upstream commit d602fe6d26c923b1e6193f5a96bfd7b8fbce5027 ]
+[ Upstream commit 507b014f7f744b2a1317e87babe7c20b7d950f72 ]
 
-Quirky device sample:
-  usb 5-2: new high-speed USB device number 2 using xhci_hcd
-  usb 5-2: New USB device found, idVendor=046d, idProduct=08e5, bcdDevice= 0.0c
-  usb 5-2: New USB device strings: Mfr=0, Product=2, SerialNumber=0
-  usb 5-2: Product: HD Pro Webcam C920
-   ...
-  uvcvideo 5-2:1.0: Found UVC 1.00 device HD Pro Webcam C920 (046d:08e5)
-  uvcvideo 5-2:1.1: Failed to set UVC probe control : -32 (exp. 26).
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: reset high-speed USB device number 2 using xhci_hcd
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
-  usb 5-2: current rate 16000 is different from the runtime rate 32000
+An open debugfs file retains its file_operations pointer in the
+debugfs proxy state. However, hwflags_ops in net/mac80211/debugfs.c
+has no .owner set to THIS_MODULE.
 
-Signed-off-by: Nicolas Chauvet <kwizart@gmail.com>
-Link: https://patch.msgid.link/20261016094404.13802-1-kwizart@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+As a result, full_proxy_open_regular() calls fops_get() which succeeds
+without taking a reference to the mac80211 module. When CONFIG_MAC80211=m
+and wireless debugfs is enabled, a userspace process can open the
+hwflags debugfs file and keep the file descriptor open while the module
+is unloaded (rmmod mac80211).
+
+When the userspace process subsequently closes the descriptor,
+full_proxy_release() accesses the already unmapped file_operations
+structure, triggering a kernel oops in full_proxy_release():
+
+  BUG: unable to handle page fault for address: fffffbfff8056f03
+  #PF: supervisor read access in kernel mode
+  Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:full_proxy_release+0x8e/0x140
+  Call Trace:
+   <TASK>
+   __fput+0x39f/0xa60
+   fput_close_sync+0xff/0x200
+   __x64_sys_close+0x8c/0xf0
+   do_syscall_64+0x115/0x6a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The issue was discovered via manual code audit of
+net/mac80211/debugfs.c.
+
+Set .owner = THIS_MODULE on hwflags_ops so that debugfs pins the
+module until all open file descriptors have been closed.
+
+Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
+Link: https://patch.msgid.link/20261008052412.541780-1-dungvn2345@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "ALSA: usb-audio: Add quirk for Logitech HD Pro Webcam c920"
-(upstream d602fe6d26c92) go into 7.3.y?
+Backport `507b014f7f744` to the checked-out **Linux v7.3.6** tree. Its
+`hwflags_ops` table has the missing owner, and its debugfs release path
+dereferences that table on final close. The patch applies cleanly. A
+before-and-after modular build confirmed that the single added line
+gives the table a reference to `__this_module`.
 
-**Answer: yes.** It is a two-line hardware quirk for a very common
-webcam. Two things to know before queuing it:
+## Phase 1 — Commit message
 
-1. **It needs a hand fix.** The trailing context line comes from the
-   Brio 100 quirk (a46d9d8ed0e85), which is not in 7.3.6. Plain `patch`
-   fails. At fuzz 3 it reports success but puts the entry at line 2526,
-   next to the Cambridge Audio entries, which is the wrong place. Either
-   put the two lines in by hand after the 0x08ca (Quickcam Fusion)
-   entry, or take a46d9d8ed0e85 first. That one is also a standalone
-   two-line quirk.
-2. **It quietly removes a delay the C920 gets today.** The quirk table
-   stops at the first match. Right now 046d:08e5 matches the Logitech-
-   wide entry and gets a 1 ms delay after each control message
-   (`QUIRK_FLAG_CTL_MSG_DELAY_1M`). The new device entry carries only
-   `QUIRK_FLAG_GET_SAMPLE_RATE`, so the C920 loses that delay. The other
-   Logitech entries in the table repeat `CTL_MSG_DELAY_1M` for this
-   reason, so this omission may be an oversight. Mainline has the same
-   behaviour and nothing has been reported against it so far.
+- **1.1 Record:** Subsystem `wifi: mac80211`. Action verb `Pin`. The
+  intent is to keep mac80211 loaded for the lifetime of an open
+  `hwflags` file.
+- **1.2 Record:** The Git commit has three trailers: `Signed-off-by: Bui
+  Viet Dung <dungvn2345@gmail.com>`, `Link: https://patch.msgid.link/202
+  61008052412.541780-1-dungvn2345@gmail.com`, and `Signed-off-by:
+  Johannes Berg <johannes.berg@intel.com>`. It has no `Fixes`, `Cc`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Acked-by` trailer. The
+  original email has two additional trailers, verified in Phase 4.
+- **1.3 Record:** The author reports a kernel-mode page fault in
+  `full_proxy_release()` during final close. The stated cause is that
+  debugfs retains a pointer into mac80211 while the ownerless table
+  allows module removal. The report includes a call trace from `close()`
+  through `__fput()` and identifies a KASAN-enabled kernel. It gives no
+  kernel release or affected-user count. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **1.4 Record:** This is an explicit lifetime fix. The subject names
+  the missing protection, and the body identifies the dereference that
+  can fault.
 
-## Phase 1: Commit message
-- **1.1** Subsystem is `ALSA: usb-audio`. The verb is "Add quirk", so
-  this is a hardware workaround.
-- **1.2** Tags: author SoB (Nicolas Chauvet), `Link:` to patch.msgid
-  20261016094404.13802-1-kwizart@gmail.com, and an SoB from Takashi
-  Iwai, the ALSA maintainer. There are no Reported-by, Tested-by, Fixes
-  or Cc: stable tags.
-- **1.3** The log shows the C920 (046d:08e5) printing "current rate
-  16000 is different from the runtime rate 32000" again and again, with
-  a USB device reset in between. The device answers the sample-rate
-  read-back (UAC1 GET_CUR SAMPLING_FREQ) with a wrong value.
-- **1.4** Not a hidden fix. It is an openly stated device workaround.
+## Phase 2 — Diff
 
-## Phase 2: Diff
-- **2.1** `sound/usb/quirks.c`, 2 lines added, one entry in the
-  `quirk_flags_table` data table. No code changes.
-- **2.2** Before: the C920 falls through to the Logitech-wide entry, so
-  it gets `CTL_MSG_DELAY_1M`, and `set_sample_rate_v1()` does the
-  GET_CUR read-back and warns on a mismatch. After: the device entry
-  matches first, the read-back is skipped (`sound/usb/clock.c:497`), and
-  the C920 no longer gets the 1 ms delay.
-- **2.3** Category: hardware quirk. The read-back is only a check. The
-  rate is still set with SET_CUR, and errors from that are still
-  returned.
-- **2.4** About as small as a change gets. The only risk is the lost
-  delay described at the top.
+- **2.1 Record:** One file, `net/mac80211/debugfs.c`, **+1/−0**. The
+  sole edit is to the static `hwflags_ops` initializer.
+  `hwflags_write()` appears in the hunk header because it precedes the
+  table. No function body changes. [Local operations
+  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531)
+- **2.2 Record:** Before the patch, `fops_get()` passes a null owner to
+  `try_module_get()`, which succeeds without incrementing a module
+  reference. With `.owner = THIS_MODULE`, a successful modular open
+  takes the reference. The existing `fops_put()` drops it after the
+  release callback check. This affects the normal open and final-release
+  paths. [Reference helpers](/home/sasha/linux-
+  cve/include/linux/fs.h:2353) · [Debugfs proxy](/home/sasha/linux-
+  cve/fs/debugfs/file.c:415)
+- **2.3 Record:** The bug is a missing module reference leading to use
+  after unload. Even though `hwflags_ops` defines no `.release`
+  callback, evaluating `real_fops->release` reads the table itself. That
+  read requires the module’s storage to remain valid.
+- **2.4 Record:** The fix puts ownership on the object that debugfs
+  already knows how to pin. The open-error path already balances an
+  acquired reference. The intended operational effect is that ordinary
+  unload reports the module in use while the file holds it. Regression
+  risk is very low. [Open handling](/home/sasha/linux-
+  cve/fs/debugfs/file.c:434) · [Unload reference
+  check](/home/sasha/linux-cve/kernel/module/main.c:772)
 
-## Phase 3: Git history
-- **3.1** The neighbouring entries go back to 2021 (4d4dee0aefec3, the
-  commit that introduced `quirk_flags`) and 2024 (d6e6b9218ced5). The
-  flag and the lookup code have been stable for years.
-- **3.2** No Fixes: tag. The Logitech-wide delay came from 54a2a3898f469
-  (2020): "requests like get/set frequency return as failed despite
-  actually succeeding", seen on 3 of 3 Logitech devices tried.
-- **3.3** Standalone patch, not part of a series. The 7.3.y stable
-  releases already carry similar quirk backports to this file, including
-  b732d57875d8f, a GET_SAMPLE_RATE quirk for the PreSonus AudioBox whose
-  only symptom was log noise.
-- **3.4** The author is an outside contributor. The subsystem maintainer
-  applied it.
-- **3.5** No code prerequisites. Only the context line from
-  a46d9d8ed0e85 is missing.
+## Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1. The one reply is from Takashi Iwai:
-  "Applied to for-next branch". No objections and no stable nomination.
-- **4.2** The maintainer handled it directly.
-- **4.3** No separate bug report. The commit log is the evidence.
-- **4.4** No related ALSA patches. A lore search for C920 found an
-  unrelated uvcvideo patch, "media: uvcvideo: add device entry for
-  Logitech C920 (046d:08e5)", from Nov 22–23. It found no regression
-  reports about this quirk.
-- **4.5** No discussion on the stable list found.
+- **3.1 Record:** Blame attributes the ownerless table and its `0600`
+  registration to `3ad4fce66e4f`, “wifi: mac80211: add strict mode
+  disabling workarounds”. That commit replaced the short read-only
+  operations with a full read/write table. Release-tag ancestry places
+  this form of the bug in **v6.15**, beginning with `v6.15-rc1`. The
+  introducing commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The Git message has no `Fixes` trailer. The original
+  submission names `3ad4fce66e4f`, which agrees with blame and the
+  introducing diff. The intervening local file history contains no
+  repair to the owner field. [Submitted
+  patch](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **3.3 Record:** Recent changes to this file include `c6ffb9514f516`
+  for AQM statistics and `bf29d085e0eba` for debugfs reset handling.
+  Neither changes `hwflags_ops`. The candidate is a standalone edit.
+- **3.4 Record:** A path-limited author search found this candidate in
+  Bui Viet Dung’s history through the upstream commit and no earlier
+  match under `net/mac80211/` in local `HEAD`. The author also submitted
+  the separate cfg80211 sibling fix `ad0726b61b85b`. `MAINTAINERS` lists
+  Johannes Berg, the second signatory, as mac80211 maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15662)
+- **3.5 Record:** No prerequisite was identified. The local tree
+  provides `THIS_MODULE`, the full debugfs proxy, and its paired
+  reference operations. The related history hit `67510d7e2e5f5` concerns
+  `debugfs_create_file_unsafe()`; `hwflags` uses
+  `debugfs_create_file()`.
 
-## Phase 5: Code semantics
-- **5.1** No functions change. The new data is read by
-  `snd_usb_init_quirk_flags_table()` and checked in
-  `set_sample_rate_v1()`.
-- **5.2** The table is read once at probe, through
-  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()`. The flag is
-  only checked on the UAC1 rate-set path, which runs each time a stream
-  is configured.
-- **5.3** With the flag set, the GET_CUR read-back is skipped. Without
-  the delay flag, `snd_usb_ctl_msg_quirk()` no longer sleeps 1 ms after
-  control messages for this device.
-- **5.4** Any C920 user hits this path when they open the microphone.
-- **5.5** The same GET_SAMPLE_RATE pattern appears more than 30 times in
-  the table, including Logitech ConferenceCam Connect (0x084c) and MS
-  Lifecam.
+## Phase 4 — Mailing list and testing
 
-## Phase 6: This tree
-- **6.1** The tree is v7.3.6. There is no 08e5 entry, and the flag, the
-  lookup and the Logitech-wide entry (line 2593) are all present.
-- **6.2** Does not apply cleanly; see point 1 at the top.
-- **6.3** No other fix for this device is in the tree.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
+  -a` found v1 only. The retrieved thread contained one message, the
+  October 8 submission. It contained no reviewer objection, requested
+  revision, or independent test reply. [Original thread](https://patch.m
+  sgid.link/20261008052412.541780-1-dungvn2345@gmail.com)
+- **4.2 Record:** `b4 dig -w` and the archived headers identify Johannes
+  Berg and Miri Korenblit as direct recipients. Ilan Peer, linux-
+  wireless, linux-kernel, stable, and the author were copied. Berg’s
+  maintainer sign-off is present in Git. [Message
+  headers](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **4.3 Record:** The linked submission is the author’s manual-audit
+  report and includes the oops. I found no separate reporter or
+  affected-user count. Public CI passed its base and patched KASAN
+  builds and boot tests and skipped fuzzing. Both CI configurations used
+  `CONFIG_MAC80211=y`, so the boot results do not establish a modular
+  unload test. [Patch CI results](https://ci.syzbot.org/series/5a3fb380-
+  45a8-4f70-bdc2-00ae7a0d83eb)
+- **4.4 Record:** The submission is a single `[PATCH]`. The same-day
+  cfg80211 patch changes tables in `net/wireless/debugfs.c`. The
+  mac80211 change compiles independently. [Sibling
+  submission](https://lists.openwall.net/linux-kernel/2026/10/08/349)
+- **4.5 Record:** The original email contains `Fixes: 3ad4fce66e4f` and
+  `Cc: stable@vger.kernel.org`. The stable-list mirror’s exact-subject
+  search returned the author’s submission. I found no separate reviewer
+  nomination or stable-specific technical objection. [Stable-list
+  message](https://lore-kernel.gnuweeb.org/stable/20261008052412.541780-
+  1-dungvn2345@gmail.com/)
 
-## Phase 7: Subsystem
-- USB audio class driver. Its importance is driver-level, but the C920
-  is one of the most widely used webcams. The file sees frequent quirk
-  additions.
+## Phase 5 — Code semantics
 
-## Phase 8: Impact and risk
-- **8.1** Affects C920 (046d:08e5) owners only.
-- **8.2** Triggers every time the microphone stream is configured.
-- **8.3** Repeated warnings, and a read-back request the firmware
-  answers wrongly. Severity is low to medium. I could not confirm that
-  audio is actually broken without the patch.
-- **8.4** Small benefit for many users. Risk is very low: one data entry
-  for one device, the same as mainline. The lost 1 ms delay is the only
-  regression path.
+- **5.1 Record:** The only modified symbol is `hwflags_ops`. Its
+  callbacks are `simple_open`, `hwflags_read`, and `hwflags_write`.
+- **5.2 Record:** `ieee80211_register_hw()` calls `debugfs_hw_add()`
+  after successful wiphy registration. That function registers `hwflags`
+  under the radio’s debugfs directory. The type of `hwflags_ops` selects
+  `debugfs_create_file_full()`, which installs
+  `debugfs_full_proxy_file_operations`. [Hardware
+  registration](/home/sasha/linux-cve/net/mac80211/main.c:1630) · [File
+  registration](/home/sasha/linux-cve/net/mac80211/debugfs.c:645) ·
+  [Proxy selection](/home/sasha/linux-cve/fs/debugfs/inode.c:458)
+- **5.3 Record:** The open proxy obtains `fsd->real_fops`, calls
+  `fops_get()`, then calls `simple_open()`. `simple_open()` copies
+  private data and returns success. The release proxy retrieves
+  `fsd->real_fops`, checks `.release`, and calls `fops_put()`. The
+  table’s lifetime must cover that entire interval. [Simple
+  open](/home/sasha/linux-cve/fs/libfs.c:745) · [Proxy open and
+  release](/home/sasha/linux-cve/fs/debugfs/file.c:415)
+- **5.4 Record:** This is reachable through ordinary VFS file
+  operations. On final close, `fput_close_sync()` calls `__fput()`,
+  which invokes the proxy’s `.release`. Radio unregistration removes the
+  debugfs directory, but an outstanding file still receives its final
+  release. [Close syscall](/home/sasha/linux-cve/fs/open.c:1546) ·
+  [Final file release](/home/sasha/linux-cve/fs/file_table.c:486) ·
+  [Radio teardown](/home/sasha/linux-cve/net/wireless/core.c:1375)
+- **5.5 Record:** `hwflags_ops` is the only full `struct
+  file_operations` table in this source file. Its neighbors use
+  `debugfs_short_fops`, whose proxy has no release callback. The ath9k
+  debugfs code provides an existing wireless example of a full table
+  with `simple_open` and `.owner = THIS_MODULE`. [Short
+  proxy](/home/sasha/linux-cve/fs/debugfs/file.c:493) · [ath9k
+  example](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/debug.c:114)
 
-## Phase 9: Synthesis
-**For:** a device quirk in an existing driver, which is an accepted
-stable exception; two lines of data; applied by the maintainer; and
-7.3.y has already taken an equivalent GET_SAMPLE_RATE-only quirk.
+## Phase 6 — Local applicability
 
-**Against:** the visible symptom is mainly log noise; the patch needs a
-hand context fix; and it drops `CTL_MSG_DELAY_1M` for this device.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. The top-level Makefile agrees. The local
+  `hwflags_ops` initializer lacks `.owner`. The checkout’s current
+  `.config` builds mac80211 in and disables cfg80211 debugfs. The
+  affected modular configuration is supported by this same tree. [Local
+  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531) ·
+  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:88)
+- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
+  parent have the identical `debugfs.c` blob, `1f914b48e3bbe`. `git
+  apply --check --verbose` succeeded on the upstream diff. No backport
+  adjustment is needed.
+- **6.3 Record:** The live source and local history show no equivalent
+  fix. The older `4633dfc32c001` “Fix hwflags debugfs file format”
+  restored newline delimiters in the output and has no bearing on module
+  lifetime.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. The author's log implies it was
-   tested on the device; there is no Tested-by tag.
-2. Fixes a real bug: PASS. The device firmware answers the rate read-
-   back wrongly.
-3. Important issue: borderline, but covered by the quirk exception.
-4. Small and contained: PASS, 2 lines.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS with a trivial context fix.
+## Phase 7 — Subsystem context
 
-**Exception category:** hardware quirk.
+- **7.1 Record:** **IMPORTANT** — mac80211 wireless networking. The
+  change is confined to a per-radio debugfs file.
+- **7.2 Record:** The last 20 local `net/mac80211/` history entries show
+  active maintenance, including beacon handling, encryption tailroom,
+  mesh, and debugfs fixes. Blame shows that the affected initializer
+  itself dates to the strict-mode change.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is configuration-specific: modular mac80211,
+  module unloading enabled, and mac80211 debugfs enabled for a
+  registered radio. `MAC80211_DEBUGFS` depends on `CFG80211_DEBUGFS`,
+  which depends on `DEBUG_FS`. [mac80211 Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:88) · [cfg80211 Kconfig](/home/sasha/linux-
+  cve/net/wireless/Kconfig:169)
+- **8.2 Record:** The relevant condition is an open file description
+  that outlives the module. The file is created with mode `0600`, and
+  module removal requires `CAP_SYS_MODULE`. An ordinary unprivileged
+  process cannot independently perform the unload. The frequency of this
+  overlap in deployments is unverified. [File mode](/home/sasha/linux-
+  cve/net/mac80211/debugfs.c:663) · [Capability
+  check](/home/sasha/linux-cve/kernel/module/main.c:812)
+- **8.3 Record:** **CRITICAL under the requested oops criterion.** The
+  author reports a kernel-mode page fault on final close, and the local
+  code confirms the stale-table read. A system-wide panic or privilege
+  escalation was not established. [Crash
+  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
+- **8.4 Record:** **High benefit for the affected configuration, very
+  low regression risk.** The fix prevents a kernel oops with one
+  initializer. In a modular build, ordinary unload is refused while the
+  reference is held. In a built-in build, `THIS_MODULE` evaluates to
+  null. [Module definition](/home/sasha/linux-
+  cve/include/linux/init.h:172)
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** Evidence for backporting includes the exact vulnerable
+  table in `v7.3.6`, a reported oops consistent with the local release
+  code, a balanced reference fix, a clean apply, and a verified change
+  in the compiled modular object. The limiting factors are restricted
+  exposure and the absence of a verified post-fix runtime unload test.
+  No dependency or conflicting local change was found.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local modular object test
+verified the owner pointer, source inspection verified the get/put
+pairing, and upstream CI passed build and boot. Runtime unload coverage
+is unverified. |
+| Fixes a real user-visible bug | PASS | The reported final-close oops
+matches the local dereference. |
+| Important issue | PASS | Kernel-mode page fault accessing unloaded
+module storage. |
+| Small and contained | PASS | One initializer line in one private
+table. |
+| No new feature or API | PASS | Uses the existing
+`file_operations.owner` contract. |
+| Applies to this tree | PASS | Identical pre-patch blob, successful
+apply check, and successful patched object build. |
+
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a kernel oops fix.
+- **9.4 Record:** The one-line upstream change is appropriate for the
+  checked-out `v7.3.6` tree.
 
 ## Verification
-- [Phase 1] Read the upstream commit d602fe6d26c92: the tags are as
-  listed above.
-- [Phase 2] Read `set_sample_rate_v1()` in `clock.c`: the flag only
-  skips the read-back, and the mismatch path only logs a warning.
-- [Phase 2/5] Read `snd_usb_init_quirk_flags_table()`: it returns on the
-  first match, so the device entry replaces the Logitech-wide
-  `CTL_MSG_DELAY_1M` (local line 2593, also present in mainline).
-- [Phase 3] `git log -S`: the Logitech-wide delay came from
-  54a2a3898f469; its rationale is quoted above.
-- [Phase 3] `git log v7.3..HEAD`: b732d57875d8f, a GET_SAMPLE_RATE
-  quirk, is already in 7.3.y.
-- [Phase 4] `b4 dig -a`: v1 only. The thread mbox has Takashi's "Applied
-  to for-next branch."
-- [Phase 4] lei search on lore: no follow-up or regression report for
-  the ALSA quirk.
-- [Phase 6] `git describe HEAD` gives v7.3.6. There is no 08e5 entry,
-  and a46d9d8ed0e85 is not an ancestor of HEAD.
-- [Phase 6] `git apply --check` fails, and so do `-C1` and `patch -F2`.
-  `patch -F3` "succeeds" at line 2526, which is the wrong place.
-- [Phase 6] `an/linus-next` has no later change to the C920 entry.
-- UNVERIFIED: whether the C920 microphone actually fails without the
-  patch, or only logs warnings.
-- UNVERIFIED: whether any C920 unit needs the 1 ms control-message
-  delay.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `HEAD` and read the Makefile. Located the candidate
+with a path-limited subject search and read its complete Git message.
+The initial sandbox setup failed with `ENOSPC`; the repository checks
+succeeded on retry. The matching project directory had no memory index.
+|
+| 2 | Compared the candidate blobs, inspected `git show --stat` and the
+full hunk, then read `fops_get`, `try_module_get`,
+`full_proxy_open_regular`, `full_proxy_release`, and `fops_put`.
+Together they establish the one-line scope and balanced ownership
+change. |
+| 3 | Ran focused blame, path-limited file and author logs, and `git
+show` on `3ad4fce66e4f`. Ancestry checks placed the introduction after
+`v6.14` and in `v6.15-rc1` and local `HEAD`. Checked `MAINTAINERS`, the
+related unsafe-proxy commit, and the candidate’s ancestry in mainline. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved the mbox. Verified one
+matching v1 message, its headers, and the original trailers. Direct lore
+web access failed, including an HTTP 403 on the thread download. `b4`,
+the archived original email, and the stable-list mirror supplied the
+records. Read the patch-specific CI result and both CI configurations. |
+| 5 | Semcode was unavailable. Used targeted `git grep`, `rg`, and
+source reads to trace registration, proxy selection, open, final close,
+and radio teardown. Compared the neighboring short operations and the
+ath9k owner initializer. |
+| 6 | Compared both Git blob IDs, ran `git apply --check --verbose`,
+examined the last ten file changes, and inspected the historical
+formatting fix. Built the original and patched `debugfs.o` with the
+checkout’s prepared 7.3.6 headers and isolated modular/debugfs settings.
+`objdump` showed the patched table gained a relocation to
+`__this_module` at offset zero; its three callback relocations matched
+the original. The tracked source was clean afterward. |
+| 7 | Read the mac80211 maintainer entry and the last 20 path-limited
+subsystem commits to establish scope and activity. |
+| 8 | Checked the working `.config`, Kconfig dependencies, Kbuild object
+selection, file mode, unload capability check, module reference
+handling, and built-in expansion of `THIS_MODULE`. |
+| 9 | Compared the findings with the local stable rules. **Unverified:**
+a post-fix runtime unload test on this checkout, deployment frequency,
+and the number of affected users. The decision rests on the local
+lifetime defect and the verified correction. |
 
 **YES**
 
- sound/usb/quirks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/mac80211/debugfs.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c7ab7284ae5dd..799dc45b8c053 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2447,6 +2447,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 		   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_CTL_MSG_DELAY_1M),
- 	DEVICE_FLG(0x046d, 0x08ca, /* Logitech Quickcam Fusion */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
-+	DEVICE_FLG(0x046d, 0x08e5, /* Logitech HD Pro Webcam c920 */
-+		   QUIRK_FLAG_GET_SAMPLE_RATE),
- 	DEVICE_FLG(0x046d, 0x094c, /* Logitech Brio 100 */
- 		   QUIRK_FLAG_CTL_MSG_DELAY_1M | QUIRK_FLAG_MIC_RES_384),
- 	DEVICE_FLG(0x046d, 0x0991, /* Logitech QuickCam Pro */
+diff --git a/net/mac80211/debugfs.c b/net/mac80211/debugfs.c
+index 1f914b48e3bbe..a8f677cfc77e0 100644
+--- a/net/mac80211/debugfs.c
++++ b/net/mac80211/debugfs.c
+@@ -529,6 +529,7 @@ static ssize_t hwflags_write(struct file *file, const char __user *user_buf,
+ }
+ 
+ static const struct file_operations hwflags_ops = {
++	.owner = THIS_MODULE,
+ 	.open = simple_open,
+ 	.read = hwflags_read,
+ 	.write = hwflags_write,
 -- 
 2.53.0
 
