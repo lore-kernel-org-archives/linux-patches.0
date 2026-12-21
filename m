@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873505;
-	b=xVjDDdC/DHEVb2xqo27gC/GQsWgIiaPt3YzpkiafnOVUWn9w1ySykfkDF3GpNDXQkfq9
-	 Q4OJ7hGBPq9izKf7l1GYYHHnZjfLzV9KOmgJJcSqCMC7MFWn2SJCEiP2CidZ7S+86mwlG
-	 pss0jB/Yz00veJsQTYC9FsWneALv0dGmeaoIincvl29RuCClZscbNniRqzBRcP/2TzGVT
-	 IV0gY2KUN21VrsNI6+L0MzVUj0htzUpfUiRu1HfnRxyys7NWaeZ7l/PSQ94guRGFkrU+K
-	 jzaNtd20fo4guyADibPi+6IC1sPUMsXRc++kX5YiwxMkKircpc7DwYmuQka7dLFt6og==
+	t=1797873507;
+	b=X+1Qj7ynqCJ7AG8hfbYnYUtoidgCDd516ojjLHpKfC4VFRWdcunFUWhDOIFUkeOcBZze
+	 58IEvUgK9laNUn7j6zPxGZX20YS5/EQfexK9JIUTGBPZEMMiZXUxsGV6vtaswToJSkKmz
+	 XhJnS8jWwruDktflT5U5CusUUIXcFBV5x5eZdcCoB0auIMvkrvGzRB/iGvrWvxXmJyA5A
+	 8cYkBm0w3diyGbROSxWjeRGms8+TVOQ3sybReof6DGSeK/N8LVELalXC8slv7LMVeqFke
+	 n832VYmK36i2ZjSEnn621qA+ZsBdPX4H2KedGgmlJwHwMCMqwowP9BZt8IqHlgO5RUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
-	b=dUqD1qNBn8zmuxw01D00rjNRNc3X0ExSpdLDeySeWvjaHPx5Z7ZcVvHn2u9cHdqzgFT0
-	 ci9tbx16GuagKaNOqDzyB821qANcrh0wj4xzaE/YzQoLFyFvwYNjIcZYHhx88qlBEfoqx
-	 y8CP0wlpSOTVBA5WScS7h/TNkJa9cpQWu8/3VOSuTvtC7hhIzLjFwtcnc31k2NIQA/qj4
-	 SQwPSK0Bk9iFFxq6vVvgR77x2uvCqn0X0vGsFD/sht57MrpHuFM+jOfaXflBqv64D6UH4
-	 Do6kTr3shp59hU3XxgWX+vKvxym/5NEg8f0OKw+b91mZiUP8g46z5vUfGUZ9f9jpKPw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
+	b=EYEErZTfdQyK362W+1GjaOz8kKdfxPsK7bz5K7l6l7plh+iYyx9GH2Yu0t2tyNJoZILu
+	 +iCFvJpgeVUS4rSAe2hHraSyqa/wu8FaRmz7ljta7Y+JGS5Hh/AVDjnHMdI3iOe84oA9C
+	 g8l8TXxTWswAc/o1JMLBkjtMdzuBOOtKetHpZy1QVQ5vSajZgTAFoZozwOu3vfl2I3UlD
+	 Y13xpvFIcvj9qx+EQoQK0bxjcNMjs5pLo+GJz0oYGu4ZWn8SOMEuxu1adt8boo8iJoLAr
+	 jKKPQCnUEmclfosJDdRnTXHkY2Vm1aBXM91cBNkVCmAbzJCEp2iORDZYXZNR6Yk+hDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVLjV/fG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QmFo/yDh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAC760894E9;
-	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC4C606AB09;
+	Mon, 21 Dec 2026 17:18:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVLjV/fG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3574E1F000DA;
-	Mon, 21 Dec 2026 17:18:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QmFo/yDh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F31ED1F000D9;
+	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873505;
-	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
+	s=k20260515; t=1797873507;
+	bh=7VDxDY4yBgF0pHYY4kaeQ5otFCOWucDmAqADdtDnUag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVLjV/fG7oB/I2kTYWF7d0pFfjyCHrCveaVR/8sN8QknCCxzGP4SlgHJjdYI0rCgl
-	 p0HbJrF2ZeZ2jrsNT32bw0fNz+cD/ej6R73pSVbueuzvF08jSzAvMWBQLErx7YmBq0
-	 +m/J0vDE8Wd03EwjiRL1kcVECibhnvraPYDv5/cWX4M6KrExqajj8WK29AUEqrbm/u
-	 bWJc2c8PLIYkKUsUnCcv2/lVWMhpKDJslyV+RDlt9I9BxJx5jq8Lm57jb81keGNxE9
-	 M9rfzv0vhFv3fSSeYy31iimfkAyn2LKAMmi/5LgoIpZHyWE3NC0Dcj2GdkFuvz27tL
-	 AZoSy4Onw7w3g==
+	b=QmFo/yDhves6tMzxU1D4LQnDUIuGmeuFiIB3drcF8mk6gnsibT0tgK33+5P0dNF/6
+	 s2kedbhqEDpWGwvg2r0FoeA8EY19tRxmdia0tkMN9zItw7aBNszeydEfMJtsdQkxnX
+	 nVMNdTA2/hNtbzfxt1x8uhJeuBwpy0m3VDSUGkWzmngkFDY5gBAffwbyDAr0KX9cmH
+	 PhQu+R21j9ja2zlEH6GKdJ0+wud313eEEQhY1nzup4OJgBZ9YuTmAPzmCgg+2gwmW+
+	 awxi2So+CSzUpVx/LR2IcCyk2SE8PY2KJHDMeeD4IKh+MLfPae6MlNI7GgzTuCL4GW
+	 8DbTXUZ8K21Hw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Bui Viet Dung <dungvn2345@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +54,9 @@ Cc: Ching-Te Ku <ku920601@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix BT scoreboard update for non-C2H paths
-Date: Mon, 21 Dec 2026 11:51:21 -0500
-Message-ID: <20261221171316.1184659-166-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: cfg80211: Pin module for debugfs file operations
+Date: Mon, 21 Dec 2026 11:51:22 -0500
+Message-ID: <20261221171316.1184659-167-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,295 +72,351 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Bui Viet Dung <dungvn2345@gmail.com>
 
-[ Upstream commit d6c34b67ad5c16159037ee0a7cbde814af7e0275 ]
+[ Upstream commit ad0726b61b85b0e75834581dcf9d00031dc5ec42 ]
 
-The scoreboard update function was changed to always read from
-scbd_c2h, which is populated only by BTF_EVNT_BT_SCBD C2H events from
-the BT firmware. This caused two problems.
+An open debugfs file retains its file_operations pointer in the
+debugfs proxy state. However, the file_operations defined by the
+DEBUGFS_READONLY_FILE and DEBUGFS_RADIO_READONLY_FILE macros, as well
+as ht40allow_map_ops in net/wireless/debugfs.c, have no .owner set to
+THIS_MODULE.
 
-First, calling _update_bt_scbd at the NTFY_INIT notification with
-scbd_c2h still zero would set bt->enable.now to 0, overwriting the
-bt-on assumption that _ntfy_init_coex establishes for all chips. Remove
-the NTFY_INIT call to preserve that default.
+As a result, full_proxy_open_regular() calls fops_get() which succeeds
+without taking a reference to the cfg80211 module. When CONFIG_CFG80211=m
+and wireless debugfs is enabled, a userspace process can open any of these
+debugfs files (e.g. /sys/kernel/debug/ieee80211/phy0/rts_threshold or
+ht40allow_map) and keep the file descriptor open while the module is
+unloaded (rmmod cfg80211).
 
-Second, chips whose BT firmware does not send BTF_EVNT_BT_SCBD events
-have scbd_c2h stuck at zero indefinitely, making scoreboard updates
-non-functional. Restore a hardware register read path by adding
-_read_scbd() and an is_c2h flag to _update_bt_scbd. The
-NTFY_RADIO_STATE path passes is_c2h=false to read the hardware
-scoreboard register directly, ensuring correct BT state even without
-C2H support. Pass BTC_ALL_BT so both BT devices are refreshed on
-dual-BT chips.
+When the userspace process subsequently closes the descriptor,
+full_proxy_release() accesses the already unmapped file_operations
+structure, triggering a kernel oops in full_proxy_release():
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com
+  BUG: unable to handle page fault for address: fffffbfff8056f03
+  #PF: supervisor read access in kernel mode
+  Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:full_proxy_release+0x8e/0x140
+  Call Trace:
+   <TASK>
+   __fput+0x39f/0xa60
+   fput_close_sync+0xff/0x200
+   __x64_sys_close+0x8c/0xf0
+   do_syscall_64+0x115/0x6a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+The issue was discovered via manual code audit of
+net/wireless/debugfs.c.
+
+Set .owner = THIS_MODULE on all debugfs file_operations tables in
+net/wireless/debugfs.c so that debugfs pins the module until all open
+file descriptors have been closed.
+
+Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
+Link: https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for 7.3.6. This is a small fix for a coexistence
-regression that v7.3 introduced. It applies cleanly and needs nothing
-else first.
+**Backport `ad0726b61b85b` to the checked-out Linux v7.3.6 tree.** Its
+cfg80211 debugfs code matches the patch’s preimage exactly. The local
+debugfs release path dereferences a cfg80211 operations table after the
+module can be unloaded. Three initializers supply the missing module
+reference. I verified clean application and compiled both versions: the
+patched object has an owner reference in all six affected tables, and
+the original has none. The kernel oops was reported by the author. I did
+not run a post-fix runtime test.
 
-One process note first: a stray `git apply` in one of my commands wrote
-the fix into the linux-cve worktree's `coex.c`. Its patch-id matched
-d6c34b67ad5c exactly, and I restored the file with `git checkout`.
-Tracked files in that worktree are clean again.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
-- **1.1** Record: [wifi: rtw89: coex] [fix] the BT scoreboard update
-  gets its value only from C2H events. This breaks the init and radio-
-  state paths.
-- **1.2** Record: Signed-off-by Ching-Te Ku (Realtek coex developer) and
-  Ping-Ke Shih (rtw89 maintainer). Link:
-  patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com. There is
-  no Reported-by, Tested-by, Fixes: or Cc: stable tag.
-- **1.3** Record: The message describes two bugs:
-  - At NTFY_INIT, `scbd_c2h` is still 0, so the update sets
-    `bt->enable.now = 0` and overwrites the "BT on" default.
-  - On chips whose BT firmware does not send BTF_EVNT_BT_SCBD,
-    `scbd_c2h` stays at 0, so scoreboard updates never work.
+| Step | Record: |
+|---|---|
+| 1.1 | **`wifi: cfg80211:` · `Pin`.** Keep the module resident while an
+open debugfs file retains its operations table. |
+| 1.2 | The commit has three trailers. `Signed-off-by: Bui Viet Dung
+<dungvn2345@gmail.com>`, `Link:
+https://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com`,
+and `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. No
+`Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
+stable `Cc:` appears in the commit. The submitted email differs as
+recorded in Phase 4. |
+| 1.3 | The author found the missing owner by manual audit and supplied
+a kernel-mode page-fault trace in `full_proxy_release()` during final
+close. The message identifies modular cfg80211 with wireless debugfs
+enabled. It gives no affected release number. [Original submission](http
+s://patch.msgid.link/20261008052936.555554-1-dungvn2345@gmail.com) |
+| 1.4 | The subject describes the repair. The body explicitly identifies
+the lifetime bug and its observed outcome. |
 
-  The fix brings back a hardware register read (`_read_scbd`) for the
-radio-state path and removes the INIT call.
-- **1.4** Record: This is an explicit fix for a regression in the 7.3
-  refactor.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `coex.c`, +21/-7. It adds `_read_scbd()`,
-  gives `_update_bt_scbd()` an `is_c2h` argument, updates its 3 callers,
-  and changes one condition in `_run_coex()`. Surgical.
-- **2.2** Record:
-  - Both C2H callers pass `true`, so their behaviour is unchanged.
-  - `_run_coex` no longer calls the update at NTFY_INIT.
-  - At NTFY_RADIO_STATE it now reads the hardware register
-    (`chip->btc_sb.n[id].get`) for BTC_ALL_BT instead of the cached
-    `scbd_c2h`.
-  - The old code also passed `false`, which is 0 (BTC_BT_1ST), as the
-    bid. The new code passes BTC_ALL_BT, which loops over both BT
-    devices on dual-BT chips.
-- **2.3** Record: Logic/regression fix. In 7.3, BT state comes from a
-  stale or zero cache.
-  - A zero value sets `bt0.enable.now = 0`.
-  - `_run_coex` then takes `_action_bt_off()`, which does `_set_ant(...,
-    BTC_ANT_WONLY)` and sets policy OFF_BT. The antenna goes to WiFi
-    only and coex protection for an active BT link is dropped.
-- **2.4** Record: The fix is obviously correct. It restores the v7.2
-  behaviour, where `_update_bt_scbd` read the same register through
-  `rtw89_mac_get_sb()`. Regression risk is low.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `net/wireless/debugfs.c`, **+3/−0**. Three static
+operations-table initializers change. No function body changes. |
+| 2.2 | Hunk 1 sets the owner for the four per-PHY threshold and retry
+tables. Hunk 2 sets it for the per-radio RTS threshold table. Hunk 3
+sets it for `ht40allow_map_ops`. Each previously had an implicitly null
+owner. [Local table definitions]( /home/sasha/linux-
+cve/net/wireless/debugfs.c:26) |
+| 2.3 | **Missing module reference, leading to use after unload.**
+`fops_get()` calls `try_module_get(owner)`. A null owner succeeds
+without incrementing a refcount. On final close, the proxy reads
+`real_fops->release` even when the table has no release callback.
+Reading the callback field itself requires the table to remain mapped.
+[VFS reference helpers](/home/sasha/linux-cve/include/linux/fs.h:2353) ·
+[Proxy release](/home/sasha/linux-cve/fs/debugfs/file.c:415) |
+| 2.4 | The existing proxy pairs a successful open with `fops_put()` on
+release and handles open errors. Supplying the owner completes that
+pairing. The intended operational effect is that ordinary unload reports
+the module is busy while an affected file holds a reference. [Proxy
+open](/home/sasha/linux-cve/fs/debugfs/file.c:434) · [Unload reference
+check](/home/sasha/linux-cve/kernel/module/main.c:772) |
 
-## Phase 3: Git history
-- **3.1** Record (git blame):
-  - The `val = bt->scbd_c2h` line comes from 36f90091ee57, "Update
-    scoreboard related logic for dual Bluetooth" (+370/-201).
-  - The NTFY_INIT/RADIO_STATE call comes from 04e91bb237a4.
-  - Both are in v7.3 (`merge-base --is-ancestor`).
-  - v7.2 read the hardware register (checked with `git show
-    v7.2:...coex.c`).
-- **3.2** Record: there is no Fixes: tag. The effective culprit is
-  36f90091ee57, which is in this tree.
-- **3.3** Record: this is patch 4/7 of "coex: update to support newer
-  firmware especially RTL8852C". The other six patches are features or
-  IO offload, and this fix does not depend on them.
-- **3.4** Record: the author does most of the rtw89 coex work and is the
-  author of the culprit commit. The patch came through the maintainer.
-- **3.5** Record: it needs only `btc_sb.n[].get`, `rtw89_read32` and
-  `BTC_ALL_BT`, all present in 7.3.6. `git apply --check` succeeds with
-  offsets only, and after a test apply on a copy of the file all three
-  call sites match the new signature.
+### Phase 3 — Git history
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found the [PATCH rtw-next 4/7] thread. The
-  only reply is Ping-Ke's "7 patch(es) applied" note: no review
-  comments, no NAKs, and no stable nomination.
-- **4.2** Record: posted to linux-wireless and applied by the
-  maintainer.
-- **4.3** Record: b4 also pulled in a related lore thread, "BT connect
-  state differs between scoreboard and bt_info on RTL8851B" (Maxim
-  Skokov, 2026-09-15, kernel 7.3.0-rc1).
-  - The reporter sees WiFi authentication timeouts while A2DP plays, and
-    coex state flipping at NTFY_RADIO_STATE.
-  - They note that scoreboard state lost at driver reload is never
-    restored, because BT firmware only sends an update when something
-    changes.
-  - Ping-Ke replied "We found the problem recently" and attached a test
-    patch; going by the thread, it is this fix.
-  - The reporter confirmed that "the hardware read works". The remaining
-    connect-bit flapping is a separate BT firmware question.
-  - So the reporter does not show that this fix cured their symptom.
-- **4.4** Record: the patch is standalone within its series.
-- **4.5** Record: a lore subject search found no stable discussion. The
-  only other hit is the net 7.4 pull.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and release-tag ancestry place the per-PHY tables in
+`1ac61302dcd18` and the HT40 table in `80a3511d70e8f`, both first
+released in v2.6.31. The per-radio table arrived in `88de08348af8c`,
+first released in v6.19. The full proxy’s close-time table access is
+visible in `49d200deaa680`, first released in v4.7. All four commits are
+ancestors of local `HEAD`. |
+| 3.2 | The committed message has no `Fixes:` target. The **email**
+names `1da177e4c3f4` (`Linux-2.6.12-rc2`). I checked that commit: it is
+an ancestor, but it contains no `net/wireless/debugfs.c`. It cannot date
+the introduction of these tables. |
+| 3.3 | The latest local change to the file is the per-radio addition.
+Earlier nearby changes include locked debugfs wrappers (`b590b9ae1efc3`)
+and an HT40 reader return-type correction (`d776763f48084`). The
+candidate changes only the table initializers and stands alone. |
+| 3.4 | The path-limited author search found this candidate under
+`net/wireless` and a sibling mac80211 owner fix, `507b014f7f744`.
+`MAINTAINERS` lists Johannes Berg, the second signatory, as the cfg80211
+maintainer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 | No prerequisite backport was identified. Local `HEAD` already
+has both macros, the HT40 table, the owner-aware proxy, and the module
+get/put helpers. The exact patch passes `git apply --check`. |
 
-## Phase 5: Code semantics
-- **5.1** Record: functions touched are `_update_bt_scbd`, `_read_scbd`
-  (new), `_run_coex`, `btc_fw_event` and `rtw89_btc_c2h_handle`.
-- **5.2** Record: `rtw89_btc_ntfy_init` is called from `core.c:6695` on
-  every core start (interface up or resume).
-  `rtw89_btc_ntfy_radio_state` is called from `core.c` on start/stop and
-  from `ps.c:139/158` on every LPS enter and leave, which is frequent.
-- **5.3** Record: `_reset_btc_var(BTC_RESET_BTINFO)` memsets `bt0` when
-  BT re-enables, which also zeroes `scbd_c2h`. The next radio-state run
-  then reads 0 and marks BT off again.
-- **5.4** Record: reached by normal WiFi operation (power save
-  transitions, interface up) on any rtw89 chip, since all seven set
-  `.scbd = 0x1`. No special privilege is needed.
-- **5.5** Record: n/a.
+### Phase 4 — Mailing-list evidence
 
-## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6 and the buggy code is present
-  (`coex.c:7841`, `8476`).
-- **6.2** Record: applies cleanly with offsets. The only 7.3.y change to
-  `coex.c` since v7.3 is 9c749a763bee0, which does not conflict.
-- **6.3** Record: nothing equivalent is in the tree, and no upstream
-  commit references d6c34b67ad5c as a fix-of-fix.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
+one standalone v1, dated October 8, 2026. The exported thread contained
+one message. It showed no reviewer objection, requested change, or
+independent test result. [Matched thread](https://lore.kernel.org/all/20
+261008052936.555554-1-dungvn2345@gmail.com/) |
+| 4.2 | The author sent the patch to Johannes Berg and copied `linux-
+wireless`, `linux-kernel`, `stable`, and himself. Berg’s sign-off is in
+the commit. The thread contains no separate review reply. |
+| 4.3 | The submission itself contains the oops. A focused archive
+search for `ht40allow_map` and `full_proxy_release` found that same
+report. The number of affected installations is unverified. |
+| 4.4 | The author also submitted separate owner fixes for mac80211 and
+mac80211_hwsim. They concern different modules. Neither supplies code
+used by this patch. [mac80211 submission](https://patch.msgid.link/20261
+008052412.541780-1-dungvn2345@gmail.com) · [hwsim submission](https://pa
+tch.msgid.link/20261008122838.224835-1-dungvn2345@gmail.com) |
+| 4.5 | The original email explicitly includes `Cc:
+stable@vger.kernel.org` in its body. The stable-list searches found the
+author’s submission and no exact-subject discussion reply. The technical
+basis for inclusion is the verified lifetime defect. |
 
-## Phase 7: Subsystem
-- **7.1** Record: rtw89 WiFi driver. IMPORTANT: the RTL8852BE/CE, 8851BE
-  and 8922AE WiFi+BT combo cards are common in laptops.
-- **7.2** Record: coex code is actively developed and the 7.3 refactor
-  was large.
+### Phase 5 — Code semantics
 
-## Phase 8: Impact and risk
-- **8.1** Record: users of an rtw89 combo card with BT in use.
-- **8.2** Record: triggered on every interface start and on power-save
-  transitions while BT is on. Whether a given chip's BT firmware sends
-  the scoreboard C2H changes how long the wrong state lasts.
-- **8.3** Record: MEDIUM-HIGH functional regression. Coex treats active
-  BT as off and puts the antenna in WiFi-only mode, giving BT audio
-  dropouts and WiFi/BT interference. No crash and no data corruption.
-- **8.4** Record: benefit is medium (fixes a coex regression on common
-  hardware in this exact series). Risk is low (28 lines, restores a
-  register read v7.2 already did).
+| Step | Record: |
+|---|---|
+| 5.1 | The changed definitions are the `file_operations` initializers
+in `DEBUGFS_READONLY_FILE`, `DEBUGFS_RADIO_READONLY_FILE`, and
+`ht40allow_map_ops`. They produce six distinct tables. |
+| 5.2 | `wiphy_register()` calls `cfg80211_debugfs_rdev_add()`, which
+registers five files per PHY and one RTS file per configured radio.
+Their full `struct file_operations` type selects
+`debugfs_create_file_full()`, which installs the full proxy.
+[Registration](/home/sasha/linux-cve/net/wireless/core.c:1245) · [File
+creation](/home/sasha/linux-cve/net/wireless/debugfs.c:129) · [Proxy
+selection](/home/sasha/linux-cve/fs/debugfs/inode.c:459) |
+| 5.3 | `full_proxy_open_regular()` gets the real operations and calls
+`simple_open()`. That callback sets private data and leaves the proxy
+installed. On release, `fops_put()` drops the owner reference after the
+last access to the table. [Simple open](/home/sasha/linux-
+cve/fs/libfs.c:745) · [Proxy open and release](/home/sasha/linux-
+cve/fs/debugfs/file.c:415) |
+| 5.4 | The affected path is reachable from ordinary file operations. On
+final close, `fput_close_sync()` reaches `__fput()`, which invokes the
+proxy release callback. `wiphy_unregister()` removes the debugfs
+directory, but the release callback still consults the retained table.
+[Final close](/home/sasha/linux-cve/fs/file_table.c:615) · [VFS release
+dispatch](/home/sasha/linux-cve/fs/file_table.c:512) · [PHY
+teardown](/home/sasha/linux-cve/net/wireless/core.c:1375) |
+| 5.5 | ath10k has comparable debugfs tables pairing `simple_open` with
+`.owner = THIS_MODULE`. The candidate uses an established wireless-
+driver pattern. [ath10k example](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath10k/debug.c:201) |
 
-## Phase 9: Synthesis
-- **For:**
-  - It fixes a 7.3-only regression that is present in this tree, and the
-    mechanism can be checked by reading the code.
-  - It is small, standalone, from the vendor, and applies cleanly.
-  - It restores the v7.2 behaviour, and the tester confirmed the
-    hardware read works.
-- **Against:**
-  - The failure is functional, not a crash.
-  - There is no Tested-by showing a user symptom disappears.
-  - It is one patch out of a feature series.
-- **Unresolved:** I did not verify which chips' BT firmware never sends
-  BTF_EVNT_BT_SCBD.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS
-  2. Real bug: PASS
-  3. Important: PASS (a functional regression of BT/WiFi coexistence)
-  4. Small: PASS
-  5. No new features: PASS
-  6. Applies: PASS
-- **Exception category:** none.
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Read the commit message and tags. No Reported-by, Fixes: or
-  stable tag.
-- [Phase 2] Read the diff and confirmed `_action_bt_off()` sets
-  BTC_ANT_WONLY when `bt0.enable.now == 0` (`coex.c:8509`).
-- [Phase 3] `git blame`: the culprit lines are from 36f90091ee57 and
-  04e91bb237a4, both ancestors of v7.3 and present here. v7.2's
-  `_update_bt_scbd` used `_read_scbd()`.
-- [Phase 3] The upstream fix is d6c34b67ad5c on origin/master
-  (v7.4-rc4+). No follow-up commit references it.
-- [Phase 4] `b4 dig`: found the series thread with no objections. A lei
-  query found the RTL8851B report thread and the test patch exchange.
-- [Phase 5] Callers: `core.c:6695` (init); `core.c:6718/6739` and
-  `ps.c:139/158` (radio state). The `_reset_btc_var` memset zeroes
-  `scbd_c2h`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. The
-  patch-id of the test-applied diff matched the upstream commit, and the
-  file was then restored.
-- UNVERIFIED: which chips lack BT scoreboard C2H events, and whether a
-  user-reported symptom goes away with this fix alone.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+Makefile independently reports 7.3.6. The local file’s blob is
+`f9e7fff1ef257`, the exact candidate preimage. [Kernel
+version](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 | **Clean apply.** The full commit diff passed `git apply --check
+--verbose`. Applying it to an isolated copy produced `63503dbd89385`,
+the exact upstream postimage. No adjustment is needed. |
+| 6.3 | The local source contains all three omissions, and the original
+module-mode object has zero `__this_module` relocations. File history
+and the current proxy code showed no equivalent local repair. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — cfg80211 is the wireless configuration
+subsystem. This particular defect is confined to its optional debugfs
+interface. [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:169) ·
+[Object selection](/home/sasha/linux-cve/net/wireless/Makefile:13) |
+| 7.2 | The latest 20 local `net/wireless` history entries include
+active regulatory, lifetime, and bounds fixes. The affected file has
+seen comparatively little churn since its per-radio addition. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected builds have modular cfg80211, cfg80211 debugfs enabled,
+and module unloading enabled. The checkout’s existing `.config` has
+built-in cfg80211 and disables `CONFIG_CFG80211_DEBUGFS`. The source
+tree supports the affected configuration, which I used for the isolated
+object check. |
+| 8.2 | The file must remain open across an otherwise permitted module
+unload. A reader needs debugfs access, and ordinary unload requires
+`CAP_SYS_MODULE` and no dependent modules. An unprivileged reader cannot
+independently perform the unload. Trigger frequency is unverified.
+[Debugfs default permissions](/home/sasha/linux-
+cve/fs/debugfs/inode.c:33) · [Module removal checks](/home/sasha/linux-
+cve/kernel/module/main.c:812) |
+| 8.3 | **CRITICAL under the supplied oops criterion.** The documented
+outcome is a kernel-mode page fault during close. The source confirms
+the stale dereference. The report establishes an oops; it provides no
+evidence of privilege escalation or data corruption. |
+| 8.4 | **High benefit for affected builds, very low regression risk.**
+The fix prevents a reported kernel fault through an existing reference-
+counting contract. It adds three fields to initializers, introduces no
+locking, and changes no read or seek implementation. In built-in code,
+`THIS_MODULE` evaluates to null. [Definition of
+`THIS_MODULE`](/home/sasha/linux-cve/include/linux/init.h:174) |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** Evidence for inclusion is the author’s fault trace, the
+matching local release path, exact source applicability, and the
+verified owner reference in every patched table. The limiting factors
+are configuration-specific exposure and privileged unload. Post-fix
+runtime behavior and incident frequency were not independently measured.
+
+**9.2 Record:** The six requested criteria, checked against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6).
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The get/put pairing is
+visible in source. Both objects compiled, and ELF inspection verified
+the intended change in all six tables. Testing was at object level. |
+| Fixes a real user-visible bug | **PASS** | The submission contains an
+oops on final close, consistent with the local source. |
+| Important issue | **PASS** | Kernel-mode page fault from use after
+module unload. |
+| Small and contained | **PASS** | One file, three insertions, zero
+deletions. |
+| No new features or APIs | **PASS** | Sets an existing owner field on
+existing operations. |
+| Applies to the local tree | **PASS** | Exact preimage, successful
+application check, exact postimage. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary crash fix.
+
+**9.4 Record:** Include the upstream change unchanged in the checked-out
+v7.3.6 tree.
+
+### Verification
+
+- **Phase 1.** Located the commit by subject in path-limited history and
+  read its full message and trailers with `git log` and `git show`.
+- **Phase 2.** Compared the Git blobs, numstat, three hunks, macro
+  expansions, and existing proxy error handling.
+- **Phase 3.** Ran line-limited blame, inspected the introducing
+  commits, checked ancestry against adjacent release tags and `HEAD`,
+  and searched bounded file, function, and author history. Checked the
+  email’s proposed `Fixes:` target with `git ls-tree`.
+- **Phase 4.** Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read
+  the exported mbox and searched the wireless and stable archives.
+  Direct web fetches failed, including HTTP 403 responses. The b4
+  archive transport succeeded after its Python client was initialized
+  with the installed version’s configuration.
+- **Phase 5.** Semcode was unavailable. Traced registration, proxy
+  selection, get/put, teardown, close, and sibling implementations with
+  local source searches and direct reads.
+- **Phase 6.** Verified `HEAD`, Makefile version, preimage, clean
+  application, and postimage. The sandbox launcher initially failed
+  because `/tmp` had exhausted its inodes. The checks completed using an
+  isolated workspace directory, which was removed afterward. The
+  reviewed source still matched `HEAD`.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, Kbuild, and the latest 20
+  path-limited subsystem history entries.
+- **Phase 8.** Checked the local `.config`, unload capability and
+  reference checks, and built-in `THIS_MODULE` definition. Compiled
+  original and patched `debugfs.o` in isolated module mode. `readelf`
+  showed zero owner relocations before the patch and six afterward, one
+  at the owner field of each affected table.
+- **Phase 9.** Compared those results with the local stable rules.
+  **Unverified:** post-fix runtime testing, the number of affected
+  users, and trigger frequency.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 28 +++++++++++++++++------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ net/wireless/debugfs.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 8962b46dfe91b..28c02be94df90 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -1001,7 +1001,7 @@ static void _run_coex(struct rtw89_dev *rtwdev,
- 		      enum btc_reason_and_action reason);
- static void _write_scbd(struct rtw89_dev *rtwdev, u8 bid, u32 val, bool state);
- static u8 _sned_h2c_w2bscbd(struct rtw89_dev *rtwdev, bool force_exec, u8 bid);
--static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid);
-+static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h);
- static const char *id_to_h2c(u32 id);
- 
- static void _reset_h2c_macro(struct rtw89_btc *btc)
-@@ -3613,7 +3613,7 @@ void btc_fw_event(struct rtw89_dev *rtwdev, u8 evt_id, void *data, u32 len)
- 				    "[BTC], %s() bt%d:c2h->0x%08x, rb->0x%08x\n",
- 				    __func__, i, bt->scbd_c2h, bt->scbd_rb);
- 			bt->scbd_c2h = bt->scbd_rb;
--			_update_bt_scbd(rtwdev, i);
-+			_update_bt_scbd(rtwdev, i, true);
- 			btc->dm.scbd_b2w_update = false;
- 		}
- 	}
-@@ -7819,7 +7819,21 @@ static void _update_bt_ctrl_lps(struct rtw89_dev *rtwdev)
- 	}
+diff --git a/net/wireless/debugfs.c b/net/wireless/debugfs.c
+index f9e7fff1ef257..63503dbd89385 100644
+--- a/net/wireless/debugfs.c
++++ b/net/wireless/debugfs.c
+@@ -24,6 +24,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
+ }									\
+ 									\
+ static const struct file_operations name## _ops = {			\
++	.owner = THIS_MODULE,						\
+ 	.read = name## _read,						\
+ 	.open = simple_open,						\
+ 	.llseek = generic_file_llseek,					\
+@@ -42,6 +43,7 @@ static ssize_t name## _read(struct file *file, char __user *userbuf,	\
+ }									\
+ 									\
+ static const struct file_operations name## _ops = {			\
++	.owner = THIS_MODULE,						\
+ 	.read = name## _read,						\
+ 	.open = simple_open,						\
+ 	.llseek = generic_file_llseek,					\
+@@ -113,6 +115,7 @@ static ssize_t ht40allow_map_read(struct file *file,
  }
  
--static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
-+static u32 _read_scbd(struct rtw89_dev *rtwdev, u8 id)
-+{
-+	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	u32 val;
-+
-+	if (!chip->scbd)
-+		return 0;
-+
-+	val = rtw89_read32(rtwdev, chip->btc_sb.n[id].get);
-+	rtw89_debug(rtwdev, RTW89_DBG_BTC,
-+		    "[BTC], read scbd bt%d: 0x%08x\n", id, val);
-+	return val;
-+}
-+
-+static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h)
- {
- 	struct rtw89_btc_bt_link_info *bt_2g, *bt_56g;
- 	struct rtw89_btc *btc = &rtwdev->btc;
-@@ -7852,7 +7866,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
- 		if (!(rtwdev->chip->para_ver & BTC_FEAT_DUAL_BT) && id == BTC_BT_2ND)
- 			break;
- 
--		val = bt->scbd_c2h;
-+		val = is_c2h ? bt->scbd_c2h : _read_scbd(rtwdev, id);
- 
- 		if (val == 0xffffffff) {
- 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
-@@ -8488,8 +8502,8 @@ void _run_coex(struct rtw89_dev *rtwdev, enum btc_reason_and_action reason)
- 
- 	_update_run_ctrl_info(rtwdev);
- 
--	if (reason == BTC_RSN_NTFY_INIT || reason == BTC_RSN_NTFY_RADIO_STATE)
--		_update_bt_scbd(rtwdev, false);
-+	if (reason == BTC_RSN_NTFY_RADIO_STATE)
-+		_update_bt_scbd(rtwdev, BTC_ALL_BT, false);
- 
- 	dm->freerun = false;
- 	dm->cnt_dm[BTC_DCNT_RUN]++;
-@@ -9829,7 +9843,7 @@ void rtw89_btc_c2h_handle(struct rtw89_dev *rtwdev, struct sk_buff *skb,
- 		rtw89_debug(rtwdev, RTW89_DBG_BTC,
- 			    "[BTC], handle C2H BT%d SCBD with data 0x%08x\n",
- 			    bid, bt->scbd_c2h);
--		_update_bt_scbd(rtwdev, bid);
-+		_update_bt_scbd(rtwdev, bid, true);
- 		_run_coex(rtwdev, BTC_RSN_UPDATE_BT_SCBD);
- 		break;
- 	case BTF_EVNT_BT_PSD:
+ static const struct file_operations ht40allow_map_ops = {
++	.owner = THIS_MODULE,
+ 	.read = ht40allow_map_read,
+ 	.open = simple_open,
+ 	.llseek = default_llseek,
 -- 
 2.53.0
 
