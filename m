@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873596;
-	b=v/g1Xm7ayFhq1RKqKV4eJC8C8W8fHT9rAbMLn4sIXvGVXG7nZzNYaPIW5A0TG77umXyE
-	 ssRIW/yuQZ1yAsGbrF34WfFORK5/v8nT3IjQpRAMAJlZOTHG1dhZ1tCpcI7a7fVdjik/o
-	 wubsyvKvRQkzdJTZMzaNNwlVl9tuCkm6nFD23MDwmKWjsL4egjdF7gKcH61hizPAq2Cki
-	 Q29MEXx3cwAwDljyG7w20OwYwzYDz6P+O6jVi6/xUhkQHjZk4gBnBHKgZmlNYzvHXZJua
-	 JwsuLcDRerHeP5Gsndpqb52Up5o/AcElI9r+53MHGiBQ4H2AuI798aylqjvw5ptuhsQ==
+	t=1797873598;
+	b=QFuQHmxxTELsxKlvFd1KmNMh5N+MQLC+hATvzPCDJj0QRipMQYziZdWO8KcZooxh5NnO
+	 dCGtufAi1xmH+mln8efBunXFKzloxeZf4SkGBLo72YQTtEUYUI3NGSXyH8t3I4BusaW2N
+	 oMMqkIYQrAY8ehrlk2hkMJefVpOaAoo23eGC+Pj37yhkCZHFhmtr/jaZPQNeGQJOkhZnK
+	 XnmUxy7ZfR9vf0Y4VuPM9355BeuZAgXDXfwAxXhKR0p7Gu0Mxgc9EUmM76DsfUwH7casS
+	 MGnMUtRrr+4dukOlyCJoC6YfFUeu2vR1XleaYItLmMuOuu9t5TSd1s3xs8jDD3d2KWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873598;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4PxNo4nLlIQOzaFaFUZVZiVSA7N/pCie5jE3Rs3I2mY=;
-	b=ClPA9AyiSj7lW0OHarjThj0ohAlK3Lkl6KJ2XrEPh6gNm8XswUCnHdwYOco5fyV7LKOF
-	 /VCF6vm1T9ZzCYGxGb/3xcU33T2tAAJMNfqlFBzG0CgokCFIaqSe7F/YgQ0SiONxJnsX1
-	 sblxecw6BT4Uq/tP4NswBdkI1+ZOHAqA0gIcYmYD95ElwhPQgXyjzFfmohildK7r/fgax
-	 cb5XCyg8O/Ixs2rHIPTjtWNnUwzAjoTyrJROCj0+2r34afBZJwX9wsEj24s9zx42bP5Ky
-	 oZ9PCz+/PWFsKnJm+/fThc6/F2KTXeWgJR/DSwYgdzxZZkzWOkKc3hHWn+lYwa6TbDg==
+	bh=ik6KWqFU/ZUkUuZRGcbbf3v6wH9HHqr3djq0b7SN3n4=;
+	b=IekF+bshdHbvAz3ESZXoZvjGcQIPf7H4Fo917ibbu+t6dtgxz4S7g4hdInHw2NIVFlEw
+	 RFufvYi2yXAT9O4QrBiGSdFtHYWV4aUTLy92spjCag2nRtDPfVwEfFeVVt6FqZUIpaFHW
+	 PpNeTm3b6aew7yGn3F0BN5nV7IrRRJm1+v+/yxn3fKpjwoBkpqbsg3HsZuFbcHv2+PmDm
+	 nca9Ez6upwd52uTISpcP48dQ+wk/+VX/+K7nKqzHdGi3LYn96fySIDW7e3AzN6laMvR0L
+	 9JBsFsz3ycUI+8xIzPW8Nu6TBzCbX4Kk+oCnl96IPoMGkbS0DY3MBIRquCeiGkmEu5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QUxkGq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERPBRhRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8956095127;
-	Mon, 21 Dec 2026 17:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9C9606DA6F;
+	Mon, 21 Dec 2026 17:19:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N9QUxkGq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A251F000DC;
-	Mon, 21 Dec 2026 17:19:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ERPBRhRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0548B1F000DC;
+	Mon, 21 Dec 2026 17:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873596;
-	bh=4PxNo4nLlIQOzaFaFUZVZiVSA7N/pCie5jE3Rs3I2mY=;
+	s=k20260515; t=1797873597;
+	bh=ik6KWqFU/ZUkUuZRGcbbf3v6wH9HHqr3djq0b7SN3n4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N9QUxkGqw0psczxvk/mRKj8DBcM4531FREAr9FId3TMnv8Q+jltNUtgNF/ZOnqzVu
-	 GewKLWJi97hKIaN5Ir17z6ebYCd4v+6HcOjA4Iyr6AF+4FXXQXQrLUEoM69eeDqWfP
-	 Ov1g59aJyR4lQ1bmbGBmt/X52/DgvoXPq05pvqtQdUqMYgXjBXQql0nb5bpNIvib6H
-	 3hl2dY8i0B8vOYTHDdTMrJasYxOAsPcGUbdkqFk5ud3qlcOtXy35i8e6g3d8aZ9uG4
-	 NoHBQz9uzRwOgT62RwN3q7roO/UIvKoN9umNVPBH51dMBKUotiCLH8v5AVxCIC/xQx
-	 ZQ/xzC9eKZ2vQ==
+	b=ERPBRhRkPFzrWEFW5Fr5tC+K5BVDJX1bgikuBInxUuRoWd5eg6KtHEcNZUMgG8rSh
+	 /6+8IVlK1swDSeS8dtAsjrkEvMTJwbo9drVpl7AivHjSYlMUGMyU+HSnZM5G4NiM++
+	 2c4nCscP3pFcQ8XtKL8teh4nP2F/L03s+u3Y8FHPiiAvZ2PR1HRCRn+uSFsih5dglp
+	 D49L88vAZHqrKwAojTpikNYmk4nOUZlk1VbC+QNnFi83Ux/5iy6Lt5NX/ddCRI5PH4
+	 ehMpO1/3pumsoL5sIlYhxVuGuu8XMs+E/R/dmI3fMUZzu6JNIDlsINFJ89RPoPEuok
+	 V63bkiX9Q5jCA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Matthias Goergens <matthias.goergens@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+Cc: Hyunchul Lee <hyc.lee@gmail.com>,
+	Baolin Liu <liubaolin@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] isofs: validate directory records in isofs_read_level3_size()
-Date: Mon, 21 Dec 2026 11:52:10 -0500
-Message-ID: <20261221171316.1184659-215-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ntfs: fix lookup of POSIX names with Windows-invalid characters
+Date: Mon, 21 Dec 2026 11:52:11 -0500
+Message-ID: <20261221171316.1184659-216-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,414 +69,455 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Matthias Goergens <matthias.goergens@gmail.com>
+From: Hyunchul Lee <hyc.lee@gmail.com>
 
-[ Upstream commit 6e69419ca6a4bfc3f3445ab139fd07a0e9cf74be ]
+[ Upstream commit 351bdddcc0f1844c123fd65fa89ef816c76a69f4 ]
 
-isofs_read_level3_size() walks the multi-extent directory records of a
-file and dereferences de->size and de->flags for each one without ever
-checking the record's length byte.  A record with a short length placed
-near the end of a block makes those fixed-field reads run past the
-record, and for a record at the end of the last block of a page, past
-the buffer.
+POSIX FILE_NAME entries may contain characters such as '?' that are
+invalid in the Windows namespace. Directory index lookup currently
+passes an invalid-character error value to ntfs_collate_names(),
+causing lookup and removal of such names to fail with -EINVAL.
 
-readdir, lookup and the NFS get_parent path have validated every record
-with isofs_dir_record_valid() since commit e2ee4078ec58 ("isofs:
-validate directory records consistently").  Do the same here, after
-moving on to the next block when the previous record ended exactly at
-the end of the block or the rest of the block is zero padding, as
-commit 3c01d9263683 ("isofs: Fix handling of directories with tight
-blocks") does for the other two walkers.
+Allow callers to disable invalid-character errors when collation is
+used for index traversal, and suppress those errors when comparing
+POSIX FILE_NAME attributes.
 
-The check rejects a record that would run past its block, so the code
-that reassembled such a record from two blocks can no longer run.
-ECMA-119 does not allow directory records to straddle sector
-boundaries, which is what commit b2eb2e288604 ("isofs: Drop support of
-directory entries straddling blocks") relied on when it removed the
-same code from readdir and lookup.  Remove it here too, along with its
-temporary record buffer.
-
-Found by fuzzing fs/isofs in a userspace harness with ASan
-(heap-buffer-overflow reads in de->flags).
-
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
-Link: https://patch.msgid.link/20260923153220.777907-1-matthias.goergens@gmail.com
-Signed-off-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6e69419ca6a4` to the checked-out Linux `v7.3.6` tree.** Its
-ISOFS multi-extent reader still reads fields from directory records
-before validating their length. The author traced three ASan failures to
-the flags read. The existing validator covers that read, the patch
-applies without adjustment, and the patched ISOFS object builds against
-this checkout.
+I recommend backporting this to 7.3.y. In this tree, a file with `?`,
+`*`, `<`, `>` or `"` in its name can be created on a default mount but
+then cannot be deleted or renamed. The fix is small, applies cleanly,
+and has a real user report and a tester.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | **Subsystem:** `isofs`. **Action:** validate. The commit
-validates each directory record used to calculate a multi-extent file’s
-size. |
-| 1.2 Tags | `Signed-off-by: Matthias Goergens
-<matthias.goergens@gmail.com>` · `Link: https://patch.msgid.link/2026092
-3153220.777907-1-matthias.goergens@gmail.com` · `Signed-off-by: Jan Kara
-<jack@suse.cz>`. These are the complete trailers. The commit carries no
-separate reporter, tester, reviewer, or stable nomination. |
-| 1.3 Body | The walker trusts the on-disk length and then reads
-`de->size` and `de->flags`. A short record can leave those fields
-outside the record and, at a page boundary, outside the backing buffer.
-The reported symptom was a heap-buffer-overflow read in a userspace ASan
-harness. The message names three related commits and gives no affected
-release range. [Author’s correction identifying the observed read](https
-://patch.msgid.link/20260923175211.1577344-1-
-matthias.goergens@gmail.com) |
-| 1.4 Hidden fix | This is an explicit memory-safety fix. Removing the
-temporary record buffer follows from rejecting records that cross the
-block boundary. |
+**1.1 Subject.** Record: subsystem `ntfs:`; verb "fix"; it fixes lookup
+of POSIX names that contain characters Windows doesn't allow.
 
-## Phase 2 — Diff and correctness
+**1.2 Tags.** Record:
+- Author and SoB: Hyunchul Lee, an NTFS co-developer and reviewer of the
+  related 71feaa7686fb9.
+- Tested-by: Baolin Liu (kylinos).
+- SoB: Namjae Jeon, the NTFS maintainer.
+- No Fixes:, Reported-by:, Link: or Cc: stable tags.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/isofs/inode.c`, **13 insertions and 31
-deletions**. Every hunk is inside `isofs_read_level3_size()`. |
-| 2.2 Hunk behavior | The declaration hunk removes `tmpde`. The loop
-first handles an exhausted block or zero padding, with the offset check
-evaluated before reading the length byte. It then validates each record
-before using its size or flags. On failure it logs the bad entry,
-releases `bh`, and returns `-EIO`. The remaining hunks remove cross-
-block copying, scratch-buffer frees, and the allocation-failure exit. |
-| 2.3 Mechanism | The shared validator first checks that the fixed
-header fits in the remaining block space. It then checks that the
-declared record contains the header and name, and that the whole record
-fits in the block. A successful check therefore covers both fixed-field
-reads. [Local validator](/home/sasha/linux-cve/fs/isofs/namei.c:13) ·
-[On-disk field layout](/home/sasha/linux-
-cve/include/uapi/linux/iso_fs.h:146) |
-| 2.4 Quality and risk | A valid record ending exactly at the boundary
-is accepted. If another extent follows, the next iteration advances
-before dereferencing the exhausted buffer. The compatibility change is
-rejection of records that straddle a filesystem block. Local lookup and
-readdir already enforce that rule. ECMA-119 specifies a **logical-
-sector** boundary, and a filesystem block can be smaller, so the
-standard alone does not establish compatibility with every image.
-[ECMA-119, §§7.2.2 and 7.8.1](https://ecma-international.org/wp-
-content/uploads/ECMA-119_6th_edition_december_2025.pdf) |
+**1.3 Body.** Record: POSIX FILE_NAME entries can hold `?` and similar
+characters. Directory index lookup passes "return an error on invalid
+characters" to `ntfs_collate_names()`, so lookup and removal of such
+names fail. The user sees failed deletes.
 
-## Phase 3 — Git history
+**1.4 Hidden fix?** Record: no, it is an explicit fix.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The unchecked length, size, and flags reads blame to
-`1da177e4c3f4`, the **Linux 2.6.12-rc2** initial Git import. This is the
-earliest verified version. The original introduction predates or
-coincides with that snapshot. |
-| 3.2 `Fixes:` target | There is no `Fixes:` trailer. I checked all
-three commits named in the body individually. |
-| 3.3 Related history | `e2ee4078ec58` supplied the validator.
-`b2eb2e288604` removed cross-block reassembly from lookup and readdir.
-Both are ancestors of `HEAD`. The cited tight-block commit
-`3c01d9263683` is not a direct ancestor, but local commit `883b776abe48`
-implements the corresponding boundary handling in both walkers. |
-| 3.4 Author | Matthias Goergens also authored the local Joliet fix
-`f4ec089b0508`. Jan Kara is the listed ISOFS maintainer and signed this
-candidate. [Local MAINTAINERS entry](/home/sasha/linux-
-cve/MAINTAINERS:13905) |
-| 3.5 Dependencies | The validator is declared, defined, and linked into
-ISOFS in this tree. The candidate implements its own block transition.
-Later commits `a7378b68f816` and `595373206d0c` address empty-block
-limits and loop simplification respectively. Neither is required for
-this fix. |
+## Phase 2: Diff analysis
 
-## Phase 4 — Mailing-list investigation
+**2.1 Inventory.** Record: 5 files, +33/−22.
+- `unistr.c`: `ntfs_collate_names()` and `ntfs_file_compare_values()`.
+- `collate.c`: `ntfs_collate_file_name()`.
+- `dir.c`: two pairs of calls in `ntfs_lookup_inode_by_name()`.
+- `attrib.c`: `ntfs_attr_find()` and `ntfs_external_attr_find()`.
+- `ntfs.h`: prototypes.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the committed diff to v2
-by patch ID. Jan Kara questioned the ordering for tightly packed blocks
-in v1, accepted the author’s explanation, and agreed with combining the
-changes. The v2 thread records his acceptance and the correction to the
-sanitizer finding. I found no outstanding objection or stable nomination
-in either thread. [Original v2 thread](https://patch.msgid.link/20260923
-153220.777907-1-matthias.goergens@gmail.com) · [Maintainer’s v1 reply](h
-ttps://patch.msgid.link/kzvkhz7toryyklrio34flkc3xa3kiqumpdt5z2pwtsry566l
-gf@vdccrwpgaolz) |
-| 4.2 Recipients | `b4 dig -w` identified Matthias Goergens, Jan Kara,
-Christian Brauner, Yichong Chen, `linux-fsdevel`, and `linux-kernel`.
-Kara’s replies establish maintainer review. The recipient list alone
-does not establish review by the others. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/09/23/2227) |
-| 4.3 Report and tests | Goergens reported three fuzzer inputs with ASan
-reads beyond bounds at `de->flags`. He also tested the combined changes
-on level-3 images, including a sparse 8 GiB file with an exact-fit
-record. File sizes were correct, and an overlong record was rejected.
-The number of affected production users is unknown. [Sanitizer correctio
-n](https://patch.msgid.link/20260923175211.1577344-1-
-matthias.goergens@gmail.com) · [Author’s test
-results](https://lists.openwall.net/linux-kernel/2026/09/23/2216) |
-| 4.4 Series | `b4 dig -a` found v1 in two patches and v2 in one.
-Applying both v1 patches produced **the identical `inode.c` blob** as
-the candidate, so the author’s combined-v1 tests apply to this code. Hui
-Peng proposed a separate fix for the same walker. Kara favored this
-candidate’s shared validator for its broader checks. [v1 cover
-letter](https://lists.openwall.net/linux-kernel/2026/09/22/2098) ·
-[Maintainer’s comparison](https://lists.openwall.net/linux-
-kernel/2026/09/24/2005) |
-| 4.5 Stable discussion | The stable-archive queries returned no match
-for this candidate’s subject or the alternative short-record subject.
-They did find discussion of the separate empty-block limit. I found no
-stable-specific technical objection to this change. [Related empty-block
-thread](https://lists.openwall.net/linux-kernel/2026/09/30/360) |
+All changes stay inside the ntfs driver.
 
-## Phase 5 — Code semantics and reachability
+**2.2 Hunks.** Record:
+- **`unistr.c`:** `int err_val` becomes `bool check_invalid`. When it is
+  true the function returns -EINVAL, otherwise it ignores invalid
+  characters. `ntfs_file_compare_values()` turns the check off when the
+  key is `FILE_NAME_POSIX`.
+- **`collate.c`:** -EINVAL becomes true. The return is the same, but
+  POSIX keys now collate normally.
+- **`dir.c`:**
+  - Before: `err_val=1`. Reaching an invalid character returned 1, so
+    the loop took "continue" (treated the key as sorting after this
+    entry). That walks the B+tree the wrong way and can miss a matching
+    entry that sits in a child node.
+  - After: names collate by character value.
+- **`attrib.c`:** 1 becomes true, so the return changes from 1 to
+  -EINVAL. Both are non-zero and not -1, so the caller still does
+  "continue". No behaviour change.
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `isofs_read_level3_size()` is the only modified
-function. |
-| 5.2 Caller | Its sole direct caller is `isofs_read_inode()`, when the
-first record carries the multi-extent flag. `__isofs_iget()` calls the
-inode reader when initializing a new inode and propagates its error.
-[Multi-extent branch](/home/sasha/linux-cve/fs/isofs/inode.c:1357) ·
-[Inode initialization](/home/sasha/linux-cve/fs/isofs/inode.c:1526) |
-| 5.3 Callees | `sb_bread()` obtains the block,
-`isofs_dir_record_valid()` checks the record, `isonum_733()` decodes the
-extent size, and `brelse()` releases the buffer. The fixed code still
-records the second section’s location for subsequent extent traversal. |
-| 5.4 Reachability | An ordinary pathname lookup on a mounted ISO can
-reach `isofs_lookup()` → `isofs_iget()` → `__isofs_iget()` →
-`isofs_read_inode()` → `isofs_read_level3_size()`. Lookup can return
-after matching the first record. Its validation does not cover the
-continuation records consumed by the inode reader. [Local lookup
-implementation](/home/sasha/linux-cve/fs/isofs/namei.c:151) |
-| 5.5 Sibling paths | Lookup, readdir, and NFS `get_parent` already call
-the validator. `isofs_read_inode()` separately handles the initial
-record, including its own cross-block copy. This candidate specifically
-closes the gap in the multi-extent walk. [readdir](/home/sasha/linux-
-cve/fs/isofs/dir.c:132) · [NFS parent lookup](/home/sasha/linux-
-cve/fs/isofs/export.c:86) |
+**2.3 Mechanism.** Record: logic/correctness bug in collation.
+`ntfs_index_lookup()` (`index.c:702-707`) turns -EINVAL from
+`ntfs_collate()` into "Collation error. Perhaps a filename contains
+invalid characters?" and returns -ERANGE.
 
-## Phase 6 — Applicability to this checkout
+**2.4 Quality.** Record: the fix is minimal and easy to check. It only
+changes results when the key holds one of the five invalid characters.
+Every caller is converted; grep shows no others in this tree. Regression
+risk is low.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The unchecked size and flags reads are present in the
-checked-out function. [Local walker](/home/sasha/linux-
-cve/fs/isofs/inode.c:1171) |
-| 6.2 Backport difficulty | **Clean apply.** Local `inode.c` and the
-candidate’s parent have the identical blob `b766b5c9c593`. `git apply
---check` passed. Applying the patch to a temporary copy produced the
-exact upstream result, `184350d2e6ad`, and the patched `isofs.o`
-compiled and linked against the checkout’s prepared x86-64 build. |
-| 6.3 Equivalent fix | The local history and source show validation in
-the sibling walkers. The level-3 walker still lacks the check. No
-conflicting or equivalent local fix was found. |
+## Phase 3: Git history
 
-## Phase 7 — Subsystem context
+**3.1 Blame.** Record: the collation code comes from 5218cd102aec7 and
+1e9ea7e04472d (the ntfs driver revival, first in v7.1). The `index.c`
+-ERANGE handling comes from 0a8ac0c1fa0b99. All of it is in v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, filesystem-specific.** The affected
-code parses on-disk metadata for ISO 9660. Exposure is limited to
-systems using ISOFS. [ISOFS configuration](/home/sasha/linux-
-cve/fs/isofs/Kconfig:2) |
-| 7.2 Activity | The last 20 local ISOFS history entries include
-directory validation, tight-block handling, and Rock Ridge, Joliet, and
-zisofs fixes. The subsystem is maintained, while blame shows this
-particular unchecked read is longstanding. |
+**3.2 Fixes: tag.** Record: none present. The closely related
+71feaa7686fb9 ("ntfs: apply Windows name checks only with
+windows_names", v7.3-rc1) is in this tree. It moved the bad-character
+check behind the `windows_names` option, so a default mount now accepts
+`question?mark`. That makes this collation bug reachable by any user on
+a default mount.
 
-## Phase 8 — Impact and risk
+**3.3 File history.** Record: the ntfs driver is getting many active
+fixes in 7.3.y (for example 08d1c24d04e24 and 5594e147c4831). This
+commit is standalone, not part of a series.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems with `CONFIG_ISO9660_FS` processing multi-
-extent files on affected media or images. The local build configuration
-enables ISOFS. |
-| 8.2 Trigger | Reading a new multi-extent inode with a malformed
-continuation record can reach the unchecked reads. An unprivileged
-process with directory traversal permission can initiate lookup on an
-already mounted image. Mounting ISOFS itself requires `CAP_SYS_ADMIN` in
-the initial user namespace. Trigger frequency in production is unknown.
-[ISOFS mount flags](/home/sasha/linux-cve/fs/isofs/inode.c:1594) · [VFS
-mount capability check](/home/sasha/linux-cve/fs/super.c:771) |
-| 8.3 Severity | **HIGH.** The established failure is an out-of-bounds
-read in a filesystem parser, observed under userspace ASan and explained
-by the local code. A running-kernel panic, disclosure, or privilege
-escalation was not verified. |
-| 8.4 Trade-off | **High benefit for exposed systems, low regression
-risk.** The patch closes a demonstrated bounds violation, reuses the
-tree’s existing validation policy, and preserves the tested exact-fit
-case. The residual compatibility concern is media whose continuation
-records cross a filesystem-block boundary. |
+**3.4 Author.** Record: the author is a core NTFS developer, and the
+patch was applied by the maintainer.
 
-## Phase 9 — Stable decision
+**3.5 Dependencies.** Record: none. `git apply --check` against v7.3.6
+succeeds, with line offsets only.
 
-**9.1 Record:** The strongest evidence for backporting is the observed
-invalid read, the unchecked code at `HEAD`, the author’s boundary tests
-on byte-identical code, and the clean local build. The evidence against
-is limited to the narrower acceptance of cross-block continuation
-records. Production incidence and runtime behavior on a booted, patched
-`v7.3.6` kernel remain unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**4.1 Thread.** Record: `b4 dig` found a single v1 at
+https://patch.msgid.link/20260913010236.17541-1-liubaolin12138@163.com,
+a 5-message thread.
+- Baolin Liu posted the patch on Hyunchul's behalf; it came from GitHub
+  issue #87.
+- Namjae replied "Applied it to #ntfs-next."
+- No NAKs and no stable discussion.
 
-| Stable criterion | Result | Evidence |
+**4.2 Reviewers.** Record: the maintainer (Namjae Jeon) and the ntfs
+list were on the thread.
+
+**4.3 Bug report.** Record: GitHub issue #87, a real user report with a
+specific filename. The tester ran:
+- create, sync, drop caches, look up again, then delete, for
+  `question?mark`, `asterisk*mark`, `less<than`, `greater>than`,
+  `double"quote` and the issue's filename;
+- the same in a 1000-entry directory;
+- and checked that neither "Collation error" nor "Delete failed" showed
+  up in the log.
+
+**4.4 Related patches.** Record: none needed. 71feaa7686fb9 is already
+in this tree.
+
+**4.5 Stable discussion.** Record: none found.
+
+## Phase 5: Code semantics
+
+**5.1 Functions.** Record: `ntfs_collate_names`,
+`ntfs_file_compare_values`, `ntfs_collate_file_name`,
+`ntfs_lookup_inode_by_name`, `ntfs_attr_find`,
+`ntfs_external_attr_find`.
+
+**5.2 Callers.** Record: `ntfs_collate()` → `ntfs_index_lookup()`, which
+is used by:
+- `ntfs_ie_add()` (create and link);
+- `ntfs_index_remove()` (unlink at `namei.c:936`, rename);
+- inode writeback (`inode.c:2716`, which updates the index entry's size
+  and flags);
+- `object_id.c` and `reparse.c`, which use different collation rules and
+  are not affected.
+
+**5.3 Callees.** Record: not relevant. Collation is pure computation.
+
+**5.4 Reachability.** Record: reachable by any user through `touch
+'a?b'; rm 'a?b'` on a default rw mount. Unlink compares the key against
+its own entry, reaches the `?`, and gets -EINVAL, which becomes -ERANGE.
+It fails cleanly before `ntfs_attr_record_rm()` (`namei.c:936-938`), so
+the file simply can't be removed.
+
+**5.5 Similar patterns.** Record: all callers are covered by the patch.
+
+## Phase 6: Local tree
+
+**6.1 Code present?** Record: yes. The tree is v7.3.6; the buggy code
+has been here since v7.1 and is reachable by default since 71feaa7686fb9
+(v7.3-rc1).
+
+**6.2 Backport difficulty.** Record: clean apply.
+
+**6.3 Earlier fix here?** Record: no. 351bdddcc0f18 is not an ancestor
+of HEAD, and I found no follow-up fix up to v7.4-rc5.
+
+## Phase 7: Subsystem
+
+**7.1** Record: fs/ntfs, IMPORTANT (a filesystem, data-access level).
+
+**7.2** Record: very active, with many fixes flowing to 7.3.y.
+
+## Phase 8: Impact and risk
+
+**8.1 Affected users.** Record: ntfs users, specifically files with
+`"*<>?` in their names (created by this driver or by ntfs-3g).
+
+**8.2 Trigger.** Record: deterministic, and an unprivileged user can
+trigger it on a writable mount.
+
+**8.3 Failure mode.** Record:
+- the file can't be deleted or renamed (-ERANGE plus a kernel error
+  message);
+- lookups in large directories can miss the file;
+- inode writeback silently fails to update the directory index entry.
+
+Severity is MEDIUM-HIGH: a functional filesystem failure, not a crash.
+
+**8.4 Ratio.** Record: benefit is medium-high, risk is low (about 55
+lines, mechanical, only changes the invalid-character case). Favourable.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For: real user report, Tested-by with a full reproducer, applied by
+  the maintainer, clean apply, small and contained. The bug is reachable
+  on a default mount in this tree because of 71feaa7686fb9.
+- Against: not a crash or corruption; no Cc: stable.
+- Unresolved: I did not build the tree with the patch applied.
+
+**9.2 Stable rules.**
+
+| Rule | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | The validator bounds both
-fields before access. Published tests covered exact-fit and rejected
-records on equivalent code. |
-| Fixes a real user-reachable bug | **PASS** | Three ASan findings and a
-verified pathname-to-inode call path. |
-| Important issue | **PASS** | Out-of-bounds memory read while parsing
-filesystem metadata. |
-| Small and contained | **PASS** | One function, one file, +13/−31. |
-| No new feature or API | **PASS** | Reuses an existing internal helper
-and the existing inode error path. |
-| Applies to the local tree | **PASS** | Identical preimage, successful
-apply check, exact postimage, and successful object build. |
+| Obviously correct and tested | PASS | Tested-by with full reproducer |
+| Real bug | PASS | GitHub #87 |
+| Important | PASS | files can't be deleted or renamed, writeback fails
+|
+| Small | PASS | +33/−22 |
+| No new features | PASS | |
+| Applies to this tree | PASS | clean apply |
 
-**9.3 Record:** No exception category is needed. This qualifies under
-the ordinary memory-safety bug-fix criteria.
-
-**9.4 Record:** The technical evidence supports taking the candidate as
-written for `v7.3.6`.
+**9.3 Exception category.** Record: none applies.
 
 ## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located `6e69419ca6a4` by exact subject in path-limited upstream
-history. Read the full commit body and trailers with `git log` and `git
-show`. |
-| 2 | Inspected the complete diff, `--numstat`, the packed record
-layout, validator, endian helper, and block-size setup. Checked the
-logical-block and logical-sector distinction in ECMA-119. The initial
-header search included an absent `include/linux/iso_fs.h` path. The
-actual definition was verified in `include/uapi/linux/iso_fs.h`. |
-| 3 | Ran bounded `git blame`, inspected the initial import and the
-three cited commits, tested ancestry with `git merge-base --is-
-ancestor`, and compared the two tight-block diffs. Checked path-limited
-file, author, and follow-up histories and the local maintainer entry. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`, retrieved v1 with `b4 mbox`,
-and read both threads. Direct lore HTML access failed, but the mboxes
-supplied the original messages. The public-inbox stable search returned
-no matches for the two short-record subjects and two messages for the
-empty-block subject. Applied the mailed v1 pair separately and verified
-its resulting blob hash. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to verify the sole direct caller, inode initialization and
-error propagation, VFS lookup dispatch, buffer operations, and sibling
-validators. |
-| 6 | Verified the tag, commit, Makefile version, preimage, and
-postimage. Checked the diff with `git apply --check`, then built and
-inspected the patched `isofs.o` in a temporary directory. The checked-
-out ISOFS source remained unchanged. |
-| 7 | Read ISOFS `Kconfig`, `Makefile`, and `MAINTAINERS`, and inspected
-the 20 most recent local commits under `fs/isofs/`. |
-| 8 | Checked the local configuration, VFS traversal permissions, ISOFS
-mount flags, mount capability check, and author’s sanitizer correction.
-No local boot test or production incident count was verified. |
-| 9 | Compared the collected evidence with the [checked-out stable-
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). The decision rests on the demonstrated read, local
-applicability, and tested boundary behavior. |
+- [Phase 1] Read the upstream commit 351bdddcc0f18 (v7.4-rc1) with `git
+  show`: tags as listed above.
+- [Phase 2] Read `unistr.c`, `collate.c` and `index.c:680-740` in the
+  local tree: confirmed -EINVAL leads to -ERANGE in
+  `ntfs_index_lookup()`, and that `dir.c` passes 1 and `attrib.c` treats
+  any non -1 value as "continue".
+- [Phase 3] `git blame`: code from 5218cd102aec7 and 1e9ea7e04472d (in
+  v7.1, not in v7.0); 71feaa7686fb9 is in this tree and moved the bad-
+  character check behind `windows_names`.
+- [Phase 3] `git apply --check` on v7.3.6: clean, offsets only.
+- [Phase 4] `b4 dig -a` found a single v1; read the `-m` mbox: tester's
+  procedure, "Applied it to #ntfs-next", no objections.
+- [Phase 5] Grepped callers: `ntfs_ie_add`, `ntfs_index_remove`
+  (`namei.c:936`), `inode.c:2716`; unlink fails before modifying the
+  record.
+- [Phase 6] `git describe` gives v7.3.6; the fix is not an ancestor of
+  HEAD; no follow-ups found up to v7.4-rc5.
+- UNVERIFIED: no compile test of the patched tree (the signature change
+  converts every caller found by grep).
+- UNVERIFIED: GitHub issue #87 itself was not fetched; I relied on the
+  tester's summary in the thread.
 
 **YES**
 
- fs/isofs/inode.c | 44 +++++++++++++-------------------------------
- 1 file changed, 13 insertions(+), 31 deletions(-)
+ fs/ntfs/attrib.c  |  8 ++++----
+ fs/ntfs/collate.c |  6 +++---
+ fs/ntfs/dir.c     |  8 ++++----
+ fs/ntfs/ntfs.h    |  4 ++--
+ fs/ntfs/unistr.c  | 29 ++++++++++++++++++++---------
+ 5 files changed, 33 insertions(+), 22 deletions(-)
 
-diff --git a/fs/isofs/inode.c b/fs/isofs/inode.c
-index b766b5c9c593b..184350d2e6ad5 100644
---- a/fs/isofs/inode.c
-+++ b/fs/isofs/inode.c
-@@ -1176,7 +1176,6 @@ static int isofs_read_level3_size(struct inode *inode)
- 	unsigned long block, offset, block_saved, offset_saved;
- 	int i = 0;
- 	int more_entries = 0;
--	struct iso_directory_record *tmpde = NULL;
- 	struct iso_inode_info *ei = ISOFS_I(inode);
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 12444cbf34916..900ff1e52acef 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -949,7 +949,7 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
  
- 	inode->i_size = 0;
-@@ -1200,9 +1199,12 @@ static int isofs_read_level3_size(struct inode *inode)
- 				goto out_noread;
+ 				rc = ntfs_collate_names(name, name_len,
+ 						(__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
+-						a->name_length, 1, IGNORE_CASE,
++						a->name_length, true, IGNORE_CASE,
+ 						upcase, upcase_len);
+ 				/*
+ 				 * If @name collates before a->name, there is no
+@@ -962,7 +962,7 @@ static int ntfs_attr_find(const __le32 type, const __le16 *name,
+ 					continue;
+ 				rc = ntfs_collate_names(name, name_len,
+ 						(__le16 *)((u8 *)a + le16_to_cpu(a->name_offset)),
+-						a->name_length, 1, CASE_SENSITIVE,
++						a->name_length, true, CASE_SENSITIVE,
+ 						upcase, upcase_len);
+ 				if (rc == -1)
+ 					return -ENOENT;
+@@ -1353,7 +1353,7 @@ static int ntfs_external_attr_find(const __le32 type,
+ 			register int rc;
+ 
+ 			rc = ntfs_collate_names(name, name_len, al_name,
+-					al_name_len, 1, IGNORE_CASE,
++					al_name_len, true, IGNORE_CASE,
+ 					vol->upcase, vol->upcase_len);
+ 			/*
+ 			 * If @name collates before al_name, there is no
+@@ -1366,7 +1366,7 @@ static int ntfs_external_attr_find(const __le32 type,
+ 				continue;
+ 
+ 			rc = ntfs_collate_names(name, name_len, al_name,
+-					al_name_len, 1, CASE_SENSITIVE,
++					al_name_len, true, CASE_SENSITIVE,
+ 					vol->upcase, vol->upcase_len);
+ 			if (rc == -1)
+ 				goto not_found;
+diff --git a/fs/ntfs/collate.c b/fs/ntfs/collate.c
+index 744fdfd7bf585..5417288c58256 100644
+--- a/fs/ntfs/collate.c
++++ b/fs/ntfs/collate.c
+@@ -100,11 +100,11 @@ static int ntfs_collate_file_name(struct ntfs_volume *vol,
+ {
+ 	int rc;
+ 
+-	rc = ntfs_file_compare_values(data1, data2, -EINVAL,
+-			IGNORE_CASE, vol->upcase, vol->upcase_len);
++	rc = ntfs_file_compare_values(data1, data2,
++				      true, IGNORE_CASE, vol->upcase, vol->upcase_len);
+ 	if (!rc)
+ 		rc = ntfs_file_compare_values(data1, data2,
+-			-EINVAL, CASE_SENSITIVE, vol->upcase, vol->upcase_len);
++			true, CASE_SENSITIVE, vol->upcase, vol->upcase_len);
+ 	return rc;
+ }
+ 
+diff --git a/fs/ntfs/dir.c b/fs/ntfs/dir.c
+index 95a07d091f037..edc72244043ed 100644
+--- a/fs/ntfs/dir.c
++++ b/fs/ntfs/dir.c
+@@ -238,7 +238,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
+ 		 */
+ 		rc = ntfs_collate_names(uname, uname_len,
+ 				(__le16 *)&ie->key.file_name.file_name,
+-				ie->key.file_name.file_name_length, 1,
++				ie->key.file_name.file_name_length, false,
+ 				IGNORE_CASE, vol->upcase, vol->upcase_len);
+ 		/*
+ 		 * If uname collates before the name of the current entry, there
+@@ -257,7 +257,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
+ 		 */
+ 		rc = ntfs_collate_names(uname, uname_len,
+ 				(__le16 *)&ie->key.file_name.file_name,
+-				ie->key.file_name.file_name_length, 1,
++				ie->key.file_name.file_name_length, false,
+ 				CASE_SENSITIVE, vol->upcase, vol->upcase_len);
+ 		if (rc == -1)
+ 			break;
+@@ -495,7 +495,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
+ 		 */
+ 		rc = ntfs_collate_names(uname, uname_len,
+ 				(__le16 *)&ie->key.file_name.file_name,
+-				ie->key.file_name.file_name_length, 1,
++				ie->key.file_name.file_name_length, false,
+ 				IGNORE_CASE, vol->upcase, vol->upcase_len);
+ 		/*
+ 		 * If uname collates before the name of the current entry, there
+@@ -514,7 +514,7 @@ u64 ntfs_lookup_inode_by_name(struct ntfs_inode *dir_ni, const __le16 *uname,
+ 		 */
+ 		rc = ntfs_collate_names(uname, uname_len,
+ 				(__le16 *)&ie->key.file_name.file_name,
+-				ie->key.file_name.file_name_length, 1,
++				ie->key.file_name.file_name_length, false,
+ 				CASE_SENSITIVE, vol->upcase, vol->upcase_len);
+ 		if (rc == -1)
+ 			break;
+diff --git a/fs/ntfs/ntfs.h b/fs/ntfs/ntfs.h
+index dcf827dae79a4..dda29707315fc 100644
+--- a/fs/ntfs/ntfs.h
++++ b/fs/ntfs/ntfs.h
+@@ -235,14 +235,14 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
+ 		const __le16 *upcase, const u32 upcase_size);
+ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
+ 		const __le16 *name2, const u32 name2_len,
+-		const int err_val, const u32 ic,
++		const bool check_invalid, const u32 ic,
+ 		const __le16 *upcase, const u32 upcase_len);
+ int ntfs_ucsncmp(const __le16 *s1, const __le16 *s2, size_t n);
+ int ntfs_ucsncasecmp(const __le16 *s1, const __le16 *s2, size_t n,
+ 		const __le16 *upcase, const u32 upcase_size);
+ int ntfs_file_compare_values(const struct file_name_attr *file_name_attr1,
+ 		const struct file_name_attr *file_name_attr2,
+-		const int err_val, const u32 ic,
++		const bool check_invalid, const u32 ic,
+ 		const __le16 *upcase, const u32 upcase_len);
+ int ntfs_nlstoucs(const struct ntfs_volume *vol, const char *ins,
+ 		const int ins_len, __le16 **outs, int max_name_len);
+diff --git a/fs/ntfs/unistr.c b/fs/ntfs/unistr.c
+index 7f11a2825527f..733bd6fe8599d 100644
+--- a/fs/ntfs/unistr.c
++++ b/fs/ntfs/unistr.c
+@@ -64,7 +64,8 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
+  * @name1_len:	first Unicode name length
+  * @name2:	second Unicode name to compare
+  * @name2_len:	second Unicode name length
+- * @err_val:	if @name1 contains an invalid character return this value
++ * @check_invalid:	if true and @name1 contains an invalid character,
++ *			return -EINVAL
+  * @ic:		either CASE_SENSITIVE or IGNORE_CASE
+  * @upcase:	upcase table (ignored if @ic is CASE_SENSITIVE)
+  * @upcase_len:	upcase table size (ignored if @ic is CASE_SENSITIVE)
+@@ -74,13 +75,14 @@ bool ntfs_are_names_equal(const __le16 *s1, size_t s1_len,
+  *  -1 if the first name collates before the second one,
+  *   0 if the names match,
+  *   1 if the second name collates before the first one, or
+- * @err_val if an invalid character is found in @name1 during the comparison.
++ * -EINVAL if @check_invalid is true and an invalid character is found in
++ * @name1 during the comparison.
+  *
+  * The following characters are considered invalid: '"', '*', '<', '>' and '?'.
+  */
+ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
+ 		const __le16 *name2, const u32 name2_len,
+-		const int err_val, const u32 ic,
++		const bool check_invalid, const u32 ic,
+ 		const __le16 *upcase, const u32 upcase_len)
+ {
+ 	u32 cnt, min_len;
+@@ -98,8 +100,8 @@ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
+ 			if (c2 < upcase_len)
+ 				c2 = le16_to_cpu(upcase[c2]);
  		}
- 		de = (struct iso_directory_record *) (bh->b_data + offset);
--		de_len = *(unsigned char *) de;
+-		if (c1 < 64 && legal_ansi_char_array[c1] & 8)
+-			return err_val;
++		if (check_invalid && c1 < 64 && legal_ansi_char_array[c1] & 8)
++			return -EINVAL;
+ 		if (c1 < c2)
+ 			return -1;
+ 		if (c1 > c2)
+@@ -111,8 +113,8 @@ int ntfs_collate_names(const __le16 *name1, const u32 name1_len,
+ 		return 0;
+ 	/* name1_len > name2_len */
+ 	c1 = le16_to_cpu(*name1);
+-	if (c1 < 64 && legal_ansi_char_array[c1] & 8)
+-		return err_val;
++	if (check_invalid && c1 < 64 && legal_ansi_char_array[c1] & 8)
++		return -EINVAL;
+ 	return 1;
+ }
  
--		if (de_len == 0) {
-+		/*
-+		 * If we are at the end of a block (or at its zero-padded
-+		 * tail), move on to the next block.
-+		 */
-+		if (offset >= bufsize || de->length[0] == 0) {
- 			brelse(bh);
- 			bh = NULL;
- 			++block;
-@@ -1210,32 +1212,18 @@ static int isofs_read_level3_size(struct inode *inode)
- 			continue;
- 		}
+@@ -191,14 +193,23 @@ int ntfs_ucsncasecmp(const __le16 *s1, const __le16 *s2, size_t n,
  
-+		if (!isofs_dir_record_valid(de, offset, bufsize)) {
-+			printk(KERN_NOTICE "iso9660: Corrupted directory entry in block %lu of inode %llu\n",
-+			       block, inode->i_ino);
-+			brelse(bh);
-+			return -EIO;
-+		}
+ int ntfs_file_compare_values(const struct file_name_attr *file_name_attr1,
+ 		const struct file_name_attr *file_name_attr2,
+-		const int err_val, const u32 ic,
++		const bool check_invalid, const u32 ic,
+ 		const __le16 *upcase, const u32 upcase_len)
+ {
++	bool compare_check = check_invalid;
 +
-+		de_len = de->length[0];
- 		block_saved = block;
- 		offset_saved = offset;
- 		offset += de_len;
++	/*
++	 * POSIX file names may contain characters that are invalid in the
++	 * Windows namespace, so compare them without treating them as errors.
++	 */
++	if (file_name_attr1->file_name_type == FILE_NAME_POSIX)
++		compare_check = false;
++
+ 	return ntfs_collate_names((__le16 *)&file_name_attr1->file_name,
+ 			file_name_attr1->file_name_length,
+ 			(__le16 *)&file_name_attr2->file_name,
+ 			file_name_attr2->file_name_length,
+-			err_val, ic, upcase, upcase_len);
++			compare_check, ic, upcase, upcase_len);
+ }
  
--		/* Make sure we have a full directory entry */
--		if (offset >= bufsize) {
--			int slop = bufsize - offset + de_len;
--			if (!tmpde) {
--				tmpde = kmalloc(256, GFP_KERNEL);
--				if (!tmpde)
--					goto out_nomem;
--			}
--			memcpy(tmpde, de, slop);
--			offset &= bufsize - 1;
--			block++;
--			brelse(bh);
--			bh = NULL;
--			if (offset) {
--				bh = sb_bread(inode->i_sb, block);
--				if (!bh)
--					goto out_noread;
--				memcpy((void *)tmpde+slop, bh->b_data, offset);
--			}
--			de = tmpde;
--		}
--
- 		inode->i_size += isonum_733(de->size);
- 		if (i == 1) {
- 			ei->i_next_section_block = block_saved;
-@@ -1249,17 +1237,11 @@ static int isofs_read_level3_size(struct inode *inode)
- 			goto out_toomany;
- 	} while (more_entries);
- out:
--	kfree(tmpde);
- 	brelse(bh);
- 	return 0;
- 
--out_nomem:
--	brelse(bh);
--	return -ENOMEM;
--
- out_noread:
- 	printk(KERN_INFO "ISOFS: unable to read i-node block %lu\n", block);
--	kfree(tmpde);
- 	return -EIO;
- 
- out_toomany:
+ /*
 -- 
 2.53.0
 
