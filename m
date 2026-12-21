@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874660;
-	b=mK7Z1i5Umcl2qWUvEL8xJdWNM4d/7hYM3+KKpBbDg8dFJUI01JxR6WXKCoyBSGaSmLxa
-	 K4+nhWsZn/IgXQxvwuQ0Atc6bXNkJVB/RXmdAEfuiRLtDH3TzL99cMCYbHTXG0muR3yRP
-	 4x+xe713vipgsc2Dzm41SKhA9j11IBXNEgho2yjRb+wc0Oai4GE/GRAPInoNCesQ+IfVT
-	 NE0dGcvL9RYvQgOqwbdHrSsDF0GTyenGZ1o60TveHq7gg5LqnLh0a33VEvtFJVUxcoLEb
-	 YxkZNP35Z2EXFQSHrJUDniA43H1zsgjxuuz6g0c/QwrzOrZEPK1dwJwcHwkRCBjo5sg==
+	t=1797874662;
+	b=jnlQ7I3vuMgfYSsKTuePDz9c4rYKzR0c+rNkb8s1EuZObjO3tbOq2t70w426joE8y9uY
+	 0qtncJBECbTmDyMW1sI5UQc8ctNuaA7YIMLqhEaq0FLK1xSkqU8XgrQCaG6kgdXjhfBRj
+	 0RuSUUQ8zEBg5YczuSgRARElKJmKlngc9LjkcCqbp3ffaK1wvC+1yUxfuOhX911P9yHnU
+	 DWNvHDkgnJ0C+cFVXHVCMQ80ia6BsyLVGt2AXSG6mB78tXqhnZi7M8LffNyEhEzO/RICR
+	 LVTDg2KYmJHet08pflALrrRa8JWlKwk/7EC2myh0BZcMc8NjL24ZJXhe3yfy/weaaSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874662;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
-	b=rvMTj6bdtBKMQKps1PGFA0VT8n73vC+NB8qjB6M8YjJmhcKOP+l7ZVEm70Q1fDs5L6Y5
-	 5VjJeIvJABe5YTWp4PiBrlgdmqzOCHnupJtVBr3tw94XaVlWWv6l/cRMq7KrJj2OxyaKh
-	 DIZiibk9jNRcYVZ1L3p0lY6Q9kF5RFPpPmysNWQU6/FEIP4axxPI1D3AnlMxu9VXQcRLk
-	 ad8P4KNIh2quM+K6R8jfHx+TTfCiT292WoiKbwCDCGNFzToBGQG95ueTKeNXB3p10Q1J3
-	 bBJujYppkMQKWgw6IszcazMUgK8/C2p/1HFFDyIFzNDzjxhzpoYRcJD4u+GcjuLqQbg==
+	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
+	b=oYTSshBBR6UuKILVm21u1rnGgvfIXsAveID1AvACTtIbUnz3gFjCXSY0+H/Nf/2BsYQb
+	 orJPDiNbeSh3Dt41OL70Vcw64i8y8bNWg+MZtQQxITQzkzOcX8ELiOZaE7lWjYDKqtIdQ
+	 SoSDRILxy5Fo09X5YH3+0dPhN1otLgJURDixbshGtQkCan684atnPytQJMrtYzNZp3usn
+	 D7ytNobN8hawM1W1GsW7NbLEYMh2jrjoUJizJ/BEEjwG2ghYcjjZHXcirSbGtdUWiBy8r
+	 0k+Wy3POL50j7yyC6LHxUMRR35GDBqt6h5uW9o/UifN8mhEYG3IGzL1Vk5JvGuwSMXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6533C6081449;
-	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D3BC6081453;
+	Mon, 21 Dec 2026 17:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGUUF8Em
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186901F00AC4;
-	Mon, 21 Dec 2026 17:37:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ld1uTt1b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A231F008B3;
+	Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874660;
-	bh=1gSm8Yt8wwPfFjqOWVl4Pe0IDRtMacJ8CQb9asuRltY=;
+	s=k20260515; t=1797874662;
+	bh=Qf4JO5ss8SV4MtTwsfeYO1Wc0592NoVXONR+kLsTcps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fGUUF8EmTxvcOtI9ac34hbzpZLRZBDyjy4UAtyxruFPcDKTfiRNpi+DQwq0VXqSQK
-	 5Rfk9D+GE7HHZqJRJirAfGFnW7Ydj4A3PcFTX8cFL5MVYwbMByHcAZXnPq/Qn5mHTk
-	 fNJ2uHkbiJJxY2udUnGCMT+t+X+NwVULdOmWtHdgjhxyYhF8Ki+oenKaLHi5JStgjR
-	 c0X8Nj6WktKgyJKfuxstd5KOLX2KrUwhOp1e17u5dYDmmPNocOaoy+3hpPhr4ff0hZ
-	 KMtVCHVkAHi96RMH3oZbr2XTu8hv3HfZxI8YTtpTveLfShZqJH8rpEvRtvV7XjpFOz
-	 OmIR8kIVrXenQ==
+	b=ld1uTt1btu2CxxNt2SAwEKLx1WukQrk6Z5MSZp9DMiBgXQPzPrWTKPe8wyRysI3j9
+	 TN2ajPFo/X8pytpeVR2IJqaeQfVfFoUXCkgwq04KJVzbYw0aiadLBLvtH0SSLXRDOT
+	 9CAkflRt7UdIa+iLv7f+ikCQqxy3golRKS7M9VL9mByrz2pb9k0y2j6qvNJOq1MGuE
+	 IC8Oj9Exhzo2fviKkQafgfQs3G9sTdmLZIb5CEdmxgqBCcWV0gSbRmDTXDo8DGvMGd
+	 faRvIrKSqZ3iSPBa4AVfvtDzHcAr1i80an4R5qRQiDM0EMiHmOZEaXnAKe2s+/LfZA
+	 7YhzbCpFOapAQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Adi Nata <adinata.softwareengineer@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+	Richard Weinberger <richard@nod.at>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lorenzo@kernel.org,
-	jic23@kernel.org,
-	linux-iio@vger.kernel.org,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] iio: humidity: hts221: fix division by zero in calibration parsing
-Date: Mon, 21 Dec 2026 12:01:46 -0500
-Message-ID: <20261221171316.1184659-791-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: ubd: validate COW header fields before use
+Date: Mon, 21 Dec 2026 12:01:47 -0500
+Message-ID: <20261221171316.1184659-792-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,366 +72,394 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Adi Nata <adinata.softwareengineer@gmail.com>
+From: Michael Bommarito <michael.bommarito@gmail.com>
 
-[ Upstream commit 9c5b93e663ad3dfdd3ae9335c49f4871339eb2f5 ]
+[ Upstream commit 3d1b041d41ebbd7a1e93ec7c2966c1499554c0c5 ]
 
-hts221_parse_rh_caldata() and hts221_parse_temp_caldata() divide by
-(cal_x1 - cal_x0) without checking that the two calibration points
-differ can cause division by zero.
+read_cow_header() copies the backing-file path and computes geometry
+from header fields without validating them, and the historical
+"XXX Need to sanity-check the values read from the header" comment was
+never addressed. Three image-controlled fields are unsafe:
 
-Reject zero divisor with -EINVAL, logging the offending calibration
-values. A device with such calibration data cannot produce meaningful
-scale or offset values anyway.
+  - backing_file[]: not guaranteed NUL-terminated. cow_strdup() and the
+    later strlen()/printf() walk off the end of the header buffer when a
+    crafted image leaves the array unterminated (heap over-read).
 
-Signed-off-by: Adi Nata <adinata.softwareengineer@gmail.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+  - sectorsize: used as a divisor in cow_sizes()
+    (bitmap_len = (size + sectorsize - 1) / (8 * sectorsize)); a zero or
+    negative sectorsize causes a divide-by-zero / bogus geometry.
+
+  - For the V3/V3_b layouts the existing "align == 0" check printed a
+    warning but fell through and then computed
+    ROUND_UP(sizeof(header), 0), another divide-by-zero.
+
+Reject an unterminated backing_file for each header version, turn the
+align == 0 warnings into hard errors (goto out), and reject a
+non-positive sectorsize before the geometry math runs.
+
+A COW image is parsed from a file the guest opens (ubdN=cow,backing on
+the command line, or a cow file an unprivileged user can point ubd at),
+so a crafted header is attacker-reachable.
+
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
+Reviewed-by: Richard Weinberger <richard@nod.at>
+Link: https://patch.msgid.link/20260622124823.1695944-1-michael.bommarito@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The division-by-zero bug is present in this 7.3.6 tree and the fix is a
-small, self-contained probe-time oops fix that applies cleanly.
+Backport `3d1b041d41eb` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138`). Its UBD parser matches the candidate’s preimage byte
+for byte. The original submission reports a KASAN heap over-read and two
+divide errors on UML, successful rejection of the same images after the
+fix, and successful opening of a valid image before and after. `git
+apply --check` passes without adjustment. [Original submission and test
+report](https://lore.kernel.org/linux-
+um/20260622124823.1695944-1-michael.bommarito@gmail.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [iio: humidity: hts221] [fix] [reject calibration
-data that would divide by zero while computing temperature and humidity
-scale].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `um: ubd:` is the subsystem prefix. The verb is
+`validate`. The patch checks copy-on-write (COW) image fields before
+using them as a string or in disk geometry calculations. |
+| 1.2 Tags | `Assisted-by: Claude:claude-opus-4-8` · `Signed-off-by:
+Michael Bommarito <michael.bommarito@gmail.com>` · `Reviewed-by: Richard
+Weinberger <richard@nod.at>` · `Link: https://patch.msgid.link/202606221
+24823.1695944-1-michael.bommarito@gmail.com` · `Signed-off-by: Johannes
+Berg <johannes.berg@intel.com>`. The commit has no `Fixes`, `Reported-
+by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer. The original
+submission contains additional provenance and test evidence, recorded
+below. |
+| 1.3 Failure described | The parser trusts a fixed-width pathname to
+contain a NUL, accepts a non-positive sector size, and continues after
+warning about zero V3 alignment. The described consequences are an out-
+of-bounds read, division by zero, and invalid geometry. The commit body
+gives no affected kernel release or stack trace. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The longstanding
+sanity-check comment identifies the omission, and the new checks prevent
+concrete failures. |
 
-**Step 1.2.** Tags on mainline commit `9c5b93e663ad3`:
-- Signed-off-by: Adi Nata `<adinata.softwareengineer@gmail.com>`
-  (author)
-- Reviewed-by: Andy Shevchenko `<andriy.shevchenko@intel.com>`
-- Signed-off-by: Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>`
-  (IIO maintainer, committer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review and is not a reason to reject the
-  patch.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: Both `hts221_parse_temp_caldata()` and
-`hts221_parse_rh_caldata()` divide by `(cal_x1 - cal_x0)` with no check
-that the points differ. Symptom is a division by zero. The patch returns
-`-EINVAL` and logs the values. The author states that identical points
-cannot produce a meaningful scale or offset. No affected version range
-is given. Root cause is missing validation of factory calibration
-registers before the division.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `arch/um/drivers/cow_user.c`, **+33/−1**.
+Only `read_cow_header()` changes behavior. The other edit replaces its
+preceding comment. |
+| 2.2 Before and after | **V1 and V2:** each formerly accepted its path
+unconditionally. Each now searches its own array for a NUL. **V3 and
+legacy V3:** each now exits on zero alignment before `ROUND_UP()` and
+checks its own path array. **Common tail:** a non-positive decoded
+sector size now exits before pathname duplication or successful return
+to the geometry caller. |
+| 2.3 Mechanism | `cow_strdup()` reaches `kstrdup()`, which calls
+`strlen()` without a field bound. `ROUND_UP()` divides by alignment, and
+`cow_sizes()` divides using sector size. The patch bounds each pathname
+scan with `sizeof` of the selected field and returns `-EINVAL` for the
+invalid values it detects. |
+| 2.4 Quality and risk | Each new rejection uses the existing exit that
+frees the header. Valid inputs retain their original path through the
+parser. The diff changes no format, API, locking, or I/O path. One
+caller behavior matters operationally: automatic detection may still
+open a rejected image as a raw disk. |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a disguised
-cleanup. It was submitted as patch 5/5 of a series whose cover letter
-also contains style and logging changes; those other patches are
-separate commits.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The unchecked V1–V3 paths, sector-size arithmetic, and V3
+alignment calculation are visible in the initial Git import,
+`1da177e4c3f4` (`v2.6.12-rc2`). That establishes a lower bound on their
+age. `f2ea394082c5` added legacy V3 recovery and the warning-only
+alignment checks. It first appears between `v2.6.17-rc1` and
+`v2.6.17-rc2` and is an ancestor of this checkout. |
+| 3.2 Originating change | The original email names `1da177e4c3f4` in a
+`Fixes:` trailer. Inspection confirms the original unsafe operations,
+and ancestry confirms the import is in `HEAD`. The later legacy-layout
+change accounts for the fourth parser branch. |
+| 3.3 File history | Intervening edits include byte-order conversion
+(`d824d0632890`), time handling (`853bc0ab341b`), and the
+`kernel_strrchr()` build fix (`91e901c65b4d`). The current file still
+contains the unchecked operations. |
+| 3.4 Author | Michael Bommarito has prior UML contributions, including
+`91e901c65b4d` in this file and `af421e9aed39` in the vector driver.
+`MAINTAINERS` lists reviewer Richard Weinberger and final signatory
+Johannes Berg as UML maintainers. |
+| 3.5 Prerequisites | No prerequisite surfaced in the scoped history or
+diff. The parser already includes `<string.h>`, and its existing error
+path and callers support the change. The exact preimage match and clean
+applicability check confirm it stands alone here. |
 
-**Step 2.1.** Record: One file, `drivers/iio/humidity/hts221_core.c`,
-+22/−0. Functions modified: `hts221_parse_temp_caldata()`,
-`hts221_parse_rh_caldata()`. Single-file surgical fix.
+### Phase 4 — Mailing list and external evidence
 
-**Step 2.2.** Record:
-- After both calibration X values are read, `cal_x1 == cal_x0` returns
-  `-EINVAL` via `dev_err_probe()` instead of dividing.
-- After `*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0)`, a
-  zero slope also returns `-EINVAL`.
-- Both functions run from probe, before the IIO device is registered.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID. Its revision
+search found one standalone v1, dated June 22, 2026. The matched thread
+contains the submission and Weinberger’s July 22 review. His reply
+supplies `Reviewed-by`; it raises no objection or revision request.
+[Review reply](https://lore.kernel.org/linux-
+um/CAFLxGvz+e5cq6n0_juZWyU4iUpWqMkh1Dk9cu_0eSxAfRneEvw@mail.gmail.com/)
+|
+| 4.2 Recipients | `b4 dig -w` lists Michael Bommarito, UML maintainers
+Richard Weinberger, Anton Ivanov, and Johannes Berg, and the `linux-um`
+and `linux-kernel` lists. |
+| 4.3 Bug and testing | The author reports a KASAN slab out-of-bounds
+read in the V2 pathname-copy path and divide errors in both geometry
+cases. The patched parser rejected all three test images, UML continued,
+and a valid control image opened on both builds. The email offers logs
+on request. I did not inspect those logs or independently run UML. The
+thread establishes one author’s test report; the number of affected
+deployments is unknown. [Test report below the sign-
+off](https://lore.kernel.org/linux-
+um/20260622124823.1695944-1-michael.bommarito@gmail.com/) |
+| 4.4 Series | Both `b4` and the UML archive search identify a single
+patch. No companion patch was found. |
+| 4.5 Stable discussion | The original email carries an author-supplied
+`Cc: stable@vger.kernel.org`. The reviewer supplied no separate stable
+nomination. Targeted stable-archive searches found no separate
+discussion of this validation fix. A broader query found an older UBD
+disk-size fix, `8535639810e5`, which obtains the size from the backing
+file and leaves header validation unresolved. |
 
-**Step 2.3.** Record: [logic / arithmetic safety] Equal X calibration
-points make the existing `/ (cal_x1 - cal_x0)` a divisor of zero (lines
-285 and 324 in this tree). A zero slope is then used as the divisor in
-`hts221_get_sensor_offset()` (`div_s64(..., slope)` at line 381).
-`div_s64()` is implemented as a plain signed `/`
-(`include/linux/math64.h`). On x86, a kernel-mode divide error reaches
-`die()` (`arch/x86/kernel/traps.c` `do_trap_no_signal()`).
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4.** Record: Obviously correct and minimal. Valid distinct
-points with a non-zero slope behave as before. `hw->dev` is assigned in
-`hts221_probe()` before either parser runs, and `dev_err_probe()` is
-already used in this file. Regression risk is low: only degenerate
-calibration fails probe instead of oopsing. Probe still logs its own
-"failed to get … calibration data" message, so the new `dev_err_probe()`
-line adds a second log; that is noisy, not a behavior bug. No API or
-structure changes.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `read_cow_header()` is the sole modified
+function. [Parser](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:284>) |
+| 5.2 Callers | `ubd_file_size()` calls it during automatic size
+detection. `open_ubd_file()` calls it when opening a possible COW image.
+These paths run during device setup. [Size
+detection](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:487>) ·
+[Image open](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:636>) |
+| 5.3 Callees | `file_reader()` uses `pread()`. The pathname copy goes
+through `cow_strdup()` → `uml_strdup()` → `kstrdup()` → `strlen()`. A
+successful COW open proceeds to `cow_sizes()`. The new errors exit
+before those unsafe uses. [String duplication](</home/sasha/linux-
+cve/mm/util.c:82>) · [Geometry](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:128>) |
+| 5.4 Call chain | Boot configuration reaches `ubd_init()` →
+`ubd_add()`. Runtime management reaches `ubd_config()` → `ubd_add()` in
+process context. `ubd_add()` calls `ubd_file_size()` and
+`ubd_open_dev()`; the latter calls `open_ubd_file()`. An unprivileged
+**host** user can launch a UML instance. I did not establish that an
+arbitrary unprivileged **guest** process can select a new host image.
+[Device setup](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:829>) ·
+[UML execution model](</home/sasha/linux-
+cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:35>) |
+| 5.5 Similar code | All four read layouts share the same eventual
+pathname copy and receive a field-specific bound. On the creation side,
+the existing V3 writer checks path length and `ubd_open_dev()` supplies
+`SECTOR_SIZE` and `PAGE_SIZE`. [Writer](</home/sasha/linux-
+cve/arch/um/drivers/cow_user.c:203>) · [Creation
+caller](</home/sasha/linux-cve/arch/um/drivers/ubd_kern.c:734>) |
 
-## Phase 3: Git history
+### Phase 6 — Local-tree applicability
 
-**Step 3.1.** Record: The divisions come from `e4a70e3e7d846a` ("iio:
-humidity: add support to hts221 rh/temp combo device", 2016-10-23). `git
-blame` attributes the divisor lines to that commit. It is an ancestor of
-HEAD. The 2018 commit `bf388e3a9429b` only fixed sparse endian warnings
-in these functions; it did not add a zero check.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` and the top-level Makefile
+identify **v7.3.6**. Direct inspection confirms the unchecked pathname
+copies, non-positive sector-size acceptance, and both warning-only
+alignment branches. |
+| 6.2 Backport difficulty | **Clean apply.**
+`HEAD:arch/um/drivers/cow_user.c` and the candidate parent’s file are
+the same blob, `dc1d1bcd85ec2`. `git apply --check --verbose` exited 0.
+|
+| 6.3 Equivalent fix | Scoped history and current caller inspection
+found no equivalent guard. With an explicit backing file, a parser error
+fails the COW open. With automatic detection, `-EINVAL` can lead to raw-
+image handling. Both paths avoid using the rejected fields as COW
+metadata. [Caller error handling](</home/sasha/linux-
+cve/arch/um/drivers/ubd_kern.c:640>) |
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit is the
-driver addition above, and it is in this tree.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: On mainline the fix is `9c5b93e663ad3`, the last
-commit touching this file. It sits after three other Adi Nata commits
-(`read_avail`, unknown-whoami fallback, `dev_err_probe()` conversion).
-`git describe` places it at `v7.3-rc1-16-g9c5b93e663ad3`, and it is not
-an ancestor of v7.3 or of this 7.3.6 checkout. No later follow-up
-touches the file. The fix is standalone: `git apply --check` of
-`9c5b93e663ad3` against this tree succeeds even though the whoami and
-`dev_err_probe()` commits are absent. `read_avail` is already here as
-`64bc7075c11e0`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by population. UBD is specific to
+User-Mode Linux, but it handles block-device setup for those instances.
+`CONFIG_BLK_DEV_UBD` depends on UML, and `BLK_DEV_COW_COMMON` defaults
+to that driver setting. [Kconfig](</home/sasha/linux-
+cve/drivers/block/Kconfig:111>) |
+| 7.2 Activity | The latest 20 changes under `arch/um/drivers` include
+recent UBD and vector-driver work. The COW parser itself changes
+infrequently; its file history shows the 2026 build fix preceded by 2019
+edits. |
 
-**Step 3.4.** Record: Adi Nata’s only hts221 commits are that four-patch
-set. Review and commit came from Andy Shevchenko and Jonathan Cameron,
-not from a one-off unreviewed change.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: The diff uses `hw->dev` and `dev_err_probe()`,
-both already present. It does not require the other series commits. It
-can be applied alone.
+| Step | Record: |
+|---|---|
+| 8.1 Population | UML users who attach host files through UBD and enter
+the COW parser. |
+| 8.2 Trigger | Parsing an affected image during boot-time or
+management-console device setup. The failure depends on image contents.
+The submission documents reproduction; deployment frequency is unknown.
+|
+| 8.3 Severity | **HIGH** for the affected UML instance. The author
+observed a heap over-read and divide errors during disk setup. Host-
+kernel compromise, privilege escalation, and disclosure to another user
+are unverified and do not factor into the verdict. |
+| 8.4 Trade-off | High benefit for affected instances and low regression
+risk. The guards prevent observed failures, the author’s valid-image
+control passed, and the patch applies exactly. Raw fallback is the main
+operational qualification when interpreting “rejected.” |
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig -c 9c5b93e663ad3` found [PATCH v2 5/5] at
-`https://patch.msgid.link/20260813153129.12423-6-
-adinata.softwareengineer@gmail.com`. Series revisions: v1 (2026-08-08)
-and v2 (2026-08-13). The applied patch matches v2. Cover letter: "No
-HTS221 hardware was available." Build of the three modules plus i2c-stub
-with registers preloaded via `i2cset` exercised the calibration error
-path. Jonathan Cameron applied the series to iio.git testing
-(2026-08-17); Andy Shevchenko sent Reviewed-by for the series. No NAK.
-No reviewer asked for Cc: stable. The cover letter groups this fix with
-style and logging work; only this commit is the divisor check.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the vulnerable code is present, the original
+submission documents before/after tests and a valid control, a UML
+maintainer reviewed it, and the patch applies cleanly. **Against or
+limiting:** the affected population is narrow, and the existing raw
+fallback qualifies the effect of a parse error. **Unresolved:** raw test
+logs, deployment incidence, and arbitrary guest-user reachability. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**, from control-flow
+inspection and the author’s UML tests. **2. Real user-facing bug —
+PASS**, reproduced during UBD setup. **3. Important issue — PASS**, heap
+over-read and divide errors. **4. Small and contained — PASS**, one
+function, +33/−1, 83 diff lines with standard context. **5. No new
+feature or API — PASS**, existing parser and error contract. **6.
+Applies locally — PASS**, identical preimage and successful dry run.
+[Local stable rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8>) |
+| 9.3 Exceptions | None needed. This qualifies as a tested memory-safety
+and correctness fix. |
+| 9.4 Decision | The verified failures and the clean, contained fix
+justify backporting this commit to v7.3.6. |
 
-**Step 4.2.** Record: Recipients included Lorenzo Bianconi (original
-driver author), Jonathan Cameron, David Lechner, Nuno Sá, Andy
-Shevchenko, linux-iio, and linux-kernel-mentees. Andy reviewed; Jonathan
-applied.
+### Verification
 
-**Step 4.3.** Record: No Reported-by and no bugzilla or syzbot link. The
-defect was found by inspection and checked with i2c-stub, not from a
-field oops report.
-
-**Step 4.4.** Record: Series mates are read_avail (already in this
-tree), a blank-line style patch, an unknown-whoami behavior change, and
-a `dev_err_probe()` conversion. Those last two are not in 7.3.6 and are
-not needed for this fix.
-
-**Step 4.5.** Record: The matched thread never mentions stable. A
-separate stable-list search could not be completed (lore returned an
-Anubis challenge). UNVERIFIED whether anyone later nominated it on
-stable@.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: `hts221_parse_temp_caldata`,
-`hts221_parse_rh_caldata`. The slope result is consumed by
-`hts221_get_sensor_scale` and `hts221_get_sensor_offset`.
-
-**Step 5.2.** Record: Both parsers are called only from `hts221_probe()`
-(lines 584 and 598). Probe is called from `hts221_i2c_probe()` and
-`hts221_spi_probe()`, which are the I2C and SPI driver `.probe` hooks.
-Offset is reached from `hts221_read_raw()` → `__hts221_read_raw()` →
-`hts221_get_sensor_offset()` on `IIO_CHAN_INFO_OFFSET`.
-
-**Step 5.3.** Record: Parsers use `regmap_read` / `regmap_bulk_read`,
-then integer division into `slope` and `b_gen`. Offset uses
-`div_s64(b_gen * 1000000000LL, slope)`.
-
-**Step 5.4.** Record: Equal X values oops in probe when the driver binds
-(boot or module load) if calibration registers match, including both
-zero. A non-zero X delta with a truncated-to-zero slope probes
-successfully and oopses later when userspace reads the channel offset. A
-normal factory-calibrated part never hits either path. Binding the
-driver is not a typical unprivileged syscall; the offset read is a
-normal sysfs read only after a degenerate device has probed.
-
-**Step 5.5.** Record: The same unchecked pattern is duplicated for
-temperature and humidity, and this commit fixes both. No other copy in
-this driver.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is v7.3.6 (`Makefile`
-VERSION/PATCHLEVEL/SUBLEVEL, `git describe HEAD`), detached at
-`stable/linux-7.3.y`. The unguarded divisions are at `hts221_core.c:285`
-and `:324`. The bug has been in-tree since the 2016 driver addition.
-`9c5b93e663ad3` is not an ancestor of HEAD.
-
-**Step 6.2.** Record: Clean apply. `git apply --check` of the mainline
-patch against this tree succeeded. The file differs from the patch
-parent only in whoami handling and probe `dev_err` vs `dev_err_probe`
-logging, outside the hunks.
-
-**Step 6.3.** Record: No other commit on this file mentions division by
-zero. The check is not already present.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: [IIO humidity, `CONFIG_HTS221` in
-`drivers/iio/humidity/Kconfig`, not staging] [PERIPHERAL]. Users are
-boards with an ST HTS221 on I2C or SPI.
-
-**Step 7.2.** Record: The driver is mature (added 2016). Recent history
-is small: read_avail, direct-mode helpers, devm regulator. Not a fast-
-moving subsystem.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and config-specific
-(`CONFIG_HTS221` plus an I2C or SPI device).
-
-**Step 8.2.** Record: Trigger is calibration registers with `x1 == x0`,
-or a slope that divides to zero. Normal parts ship with two distinct
-factory points, so this is uncommon. It is realistic for blank, corrupt,
-or stuck-at calibration data and for a device that returns identical
-register values. Not a general unprivileged syscall bug.
-
-**Step 8.3.** Record: [kernel oops via divide error during probe, or on
-a later offset read] [CRITICAL when it happens]. A sensor on the board
-can take down boot or module load instead of failing probe.
-
-**Step 8.4.** Record: Benefit is high for affected boards (crash becomes
-a logged `-EINVAL` and probe failure) and zero for healthy devices. Risk
-is very low: 22 added lines, no lock, no API, no change for valid
-calibration. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real divide-by-zero, kernel `die()` on x86, bug
-present since 2016 and still in 7.3.6, 22-line fix, applies cleanly,
-reviewed by Andy Shevchenko, applied by the IIO maintainer, error path
-exercised with i2c-stub, no follow-up fix.
-
-Against: no field report or syzbot; only bad calibration data triggers
-it; peripheral driver; not tested on physical HTS221 hardware; series
-neighbors include non-fixes that must not be pulled in with it.
-
-Unresolved: whether stable@ was discussed outside the iio thread.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The checks match the two
-   divisors; i2c-stub covered the error path; maintainer applied it.
-2. Fixes a real bug that affects users? PASS. Identical or degenerate
-   calibration oopses the kernel on driver bind or offset read.
-3. Important issue? PASS. Kernel oops, severity critical when triggered.
-   Trigger is uncommon.
-4. Small and contained? PASS. +22 in one file, two functions.
-5. No new features or APIs? PASS. Failed probe with `-EINVAL` only.
-6. Can apply to this tree? PASS. `git apply --check` succeeded.
-   `dev_err_probe` and `hw->dev` already exist.
-
-**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal bug fix.
-
-**Step 9.4.** Backport this commit alone to 7.3.y. Do not take the
-whoami fallback or the probe-logging conversion with it; they are
-separate behavior and cleanup changes, and this patch does not need
-them.
-
-## Verification
-
-- [Phase 1] Parsed `9c5b93e663ad3` message: fix subject, SOB Adi Nata,
-  Reviewed-by Andy Shevchenko, SOB Jonathan Cameron; no Fixes/Reported-
-  by/Cc stable
-- [Phase 2] Diff is +22/−0 in `hts221_core.c`; adds `cal_x1 == cal_x0`
-  and `!*slope` returns of `-EINVAL` in both parsers
-- [Phase 2] Current tree lines 285 and 324 divide by `(cal_x1 - cal_x0)`
-  with no check; line 381 `div_s64(..., slope)`
-- [Phase 2] `div_s64()` in `include/linux/math64.h` uses `/`; x86
-  `do_trap_no_signal()` calls `die()` for kernel-mode traps
-- [Phase 2] `hw->dev` set at `hts221_probe()` line 553, before the
-  parsers; `dev_err_probe` already used at line 530
-- [Phase 3] `git blame`: divisor lines from `e4a70e3e7d846a`
-  (2016-10-23); ancestor of HEAD
-- [Phase 3] `bf388e3a9429b` only removed sparse `__le16` warnings
-- [Phase 3] `git merge-base --is-ancestor 9c5b93e663ad3 HEAD` is false;
-  same for `ceeae1f9fc296` and `e873c4919eceb`
-- [Phase 3] `git apply --check` of `9c5b93e663ad3` against this tree:
-  APPLY_OK
-- [Phase 3] No commits on this file after `9c5b93e663ad3` on
-  `origin/master`
-- [Phase 4] `b4 dig -c 9c5b93e663ad3`: v2 5/5, lore
-  `20260813153129.12423-6-adinata.softwareengineer@gmail.com`; v1 and v2
-  only
-- [Phase 4] `b4 dig -w`: IIO maintainers and linux-iio were addressed
-- [Phase 4] Thread: Jonathan applied the series; Andy Reviewed-by;
-  i2c-stub test stated; no stable nomination and no NAK in the saved
-  mbox
-- [Phase 5] Callers: parsers only from `hts221_probe`; probe from
-  `hts221_i2c_probe` and `hts221_spi_probe`; offset from
-  `hts221_read_raw`
-- [Phase 6] `git describe HEAD` = v7.3.6; Makefile 7.3.6; buggy code
-  present; fix absent
-- [Phase 6] `git describe 9c5b93e663ad3` = `v7.3-rc1-16-g9c5b93e663ad3`;
-  commit is in `v7.3..origin/master` for this file
-- [Phase 7] `CONFIG_HTS221` in `drivers/iio/humidity/Kconfig`, not
-  staging
-- [Phase 8] Failure mode: kernel divide-error oops on probe or offset
-  read
-- UNVERIFIED: stable@ archive search (lore Anubis challenge). Not used
-  as a reason to accept or reject
+- **Phase 1.** Read the supplied message and the local upstream commit
+  object. Compared their subject, body, author, trailers, and message
+  ID.
+- **Phase 2.** Compared the old and new blobs, inspected every changed
+  branch, and checked the diff statistics and whitespace. Confirmed
+  +33/−1 in one file and the shared `-EINVAL` cleanup.
+- **Phase 3.** Ran line-limited blame, inspected the initial import and
+  legacy-layout commit, checked ancestry against named releases and
+  `HEAD`, and reviewed path-limited file, function, and author history.
+  Cross-checked reviewer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
+  messages in the matched thread. The web viewer could not open lore
+  directly. Direct archive queries recovered the UML and stable search
+  results; retrying the broader stable query returned seven older
+  results. The author’s runtime results are verified as reported,
+  without an independent replay.
+- **Phase 5.** Semcode was unavailable. Source searches and direct reads
+  identified the two callers, the boot and management-console paths,
+  `pread()`, the duplication chain, geometry helpers, and the writer’s
+  conventions.
+- **Phase 6.** Checked `HEAD`, `git describe`, Makefile version fields,
+  parser blob IDs, caller error handling, scoped history, and `git apply
+  --check`. The initial sandbox launch failed because `/tmp` had
+  exhausted its inodes. The read-only checks succeeded on retry. The
+  reviewed source files were unchanged.
+- **Phases 7–8.** Read the UBD Kconfig, Makefile, UML documentation, and
+  recent driver history. Assessed severity using the local call paths
+  and the author’s reported KASAN and arithmetic failures.
+- **Phase 9.** Read the local stable rules, verified upstream ancestry,
+  counted the standard-context diff, and checked the six criteria
+  against the preceding evidence. No local UML boot or runtime test was
+  performed.
 
 **YES**
 
- drivers/iio/humidity/hts221_core.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ arch/um/drivers/cow_user.c | 34 +++++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/humidity/hts221_core.c b/drivers/iio/humidity/hts221_core.c
-index 76a391f421f5e..e1096e259227d 100644
---- a/drivers/iio/humidity/hts221_core.c
-+++ b/drivers/iio/humidity/hts221_core.c
-@@ -249,6 +249,7 @@ int hts221_set_enable(struct hts221_hw *hw, bool enable)
+diff --git a/arch/um/drivers/cow_user.c b/arch/um/drivers/cow_user.c
+index dc1d1bcd85ec2..bb9f05ac70cf4 100644
+--- a/arch/um/drivers/cow_user.c
++++ b/arch/um/drivers/cow_user.c
+@@ -279,7 +279,7 @@ int file_reader(__u64 offset, char *buf, int len, void *arg)
+ 	return pread(fd, buf, len, offset);
+ }
  
- static int hts221_parse_temp_caldata(struct hts221_hw *hw)
- {
-+	struct device *dev = hw->dev;
- 	int err, *slope, *b_gen, cal0, cal1;
- 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
- 	__le16 val;
-@@ -279,10 +280,20 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
- 		return err;
- 	cal_x1 = le16_to_cpu(val);
+-/* XXX Need to sanity-check the values read from the header */
++/* Sanity checks are performed after reading each header version below. */
  
-+	if (cal_x1 == cal_x0)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid temperature calibration points (x0 %d, x1 %d)\n",
-+				     cal_x0, cal_x1);
+ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		    __u32 *version_out, char **backing_file_out,
+@@ -325,6 +325,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		*sectorsize_out = header->v1.sectorsize;
+ 		*bitmap_offset_out = sizeof(header->v1);
+ 		*align_out = *sectorsize_out;
++		if (!memchr(header->v1.backing_file, '\0',
++			    sizeof(header->v1.backing_file))) {
++			cow_printf("%s - V1 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v1.backing_file;
+ 	}
+ 	else if (version == 2) {
+@@ -338,6 +344,12 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		*sectorsize_out = be32toh(header->v2.sectorsize);
+ 		*bitmap_offset_out = sizeof(header->v2);
+ 		*align_out = *sectorsize_out;
++		if (!memchr(header->v2.backing_file, '\0',
++			    sizeof(header->v2.backing_file))) {
++			cow_printf("%s - V2 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v2.backing_file;
+ 	}
+ 	/* This is very subtle - see above at union cow_header definition */
+@@ -354,8 +366,15 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		if (*align_out == 0) {
+ 			cow_printf("read_cow_header - invalid COW header, "
+ 				   "align == 0\n");
++			goto out;
+ 		}
+ 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3), *align_out);
++		if (!memchr(header->v3.backing_file, '\0',
++			    sizeof(header->v3.backing_file))) {
++			cow_printf("%s - V3 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v3.backing_file;
+ 	}
+ 	else if (version == 3) {
+@@ -385,14 +404,27 @@ int read_cow_header(int (*reader)(__u64, char *, int, void *), void *arg,
+ 		if (*align_out == 0) {
+ 			cow_printf("read_cow_header - invalid COW header, "
+ 				   "align == 0\n");
++			goto out;
+ 		}
+ 		*bitmap_offset_out = ROUND_UP(sizeof(header->v3_b), *align_out);
++		if (!memchr(header->v3_b.backing_file, '\0',
++			    sizeof(header->v3_b.backing_file))) {
++			cow_printf("%s - V3 backing_file not terminated\n",
++				   __func__);
++			goto out;
++		}
+ 		file = header->v3_b.backing_file;
+ 	}
+ 	else {
+ 		cow_printf("read_cow_header - invalid COW version\n");
+ 		goto out;
+ 	}
 +
- 	slope = &hw->sensors[HTS221_SENSOR_T].slope;
- 	b_gen = &hw->sensors[HTS221_SENSOR_T].b_gen;
- 
- 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
-+	if (!*slope)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid temperature calibration slope (y0 %d, y1 %d)\n",
-+				     cal_y0, cal_y1);
-+
- 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
- 		 (cal_x1 - cal_x0);
- 	*b_gen *= 8;
-@@ -292,6 +303,7 @@ static int hts221_parse_temp_caldata(struct hts221_hw *hw)
- 
- static int hts221_parse_rh_caldata(struct hts221_hw *hw)
- {
-+	struct device *dev = hw->dev;
- 	int err, *slope, *b_gen, data;
- 	s16 cal_x0, cal_x1, cal_y0, cal_y1;
- 	__le16 val;
-@@ -318,10 +330,20 @@ static int hts221_parse_rh_caldata(struct hts221_hw *hw)
- 		return err;
- 	cal_x1 = le16_to_cpu(val);
- 
-+	if (cal_x1 == cal_x0)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid rh calibration points (x0 %d, x1 %d)\n",
-+				     cal_x0, cal_x1);
-+
- 	slope = &hw->sensors[HTS221_SENSOR_H].slope;
- 	b_gen = &hw->sensors[HTS221_SENSOR_H].b_gen;
- 
- 	*slope = ((cal_y1 - cal_y0) * 8000) / (cal_x1 - cal_x0);
-+	if (!*slope)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "invalid rh calibration slope (y0 %d, y1 %d)\n",
-+				     cal_y0, cal_y1);
-+
- 	*b_gen = (((s32)cal_x1 * cal_y0 - (s32)cal_x0 * cal_y1) * 1000) /
- 		 (cal_x1 - cal_x0);
- 	*b_gen *= 8;
++	if (*sectorsize_out <= 0) {
++		cow_printf("%s - invalid sectorsize %d\n", __func__,
++			   *sectorsize_out);
++		goto out;
++	}
+ 	err = -ENOMEM;
+ 	*backing_file_out = cow_strdup(file);
+ 	if (*backing_file_out == NULL) {
 -- 
 2.53.0
 
