@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873472;
-	b=Rzqv9Vw+kqkiKWMHckgEqzPJvXB6znEDGozbnOv6J0vwIesPJ3oV3JzVdQmuyXTQio5i
-	 r550t87qb1+rdZ+DkN9wOiITcfycgdpC0mRisZNNLWivdxWFEXNCnocOldTIe+v+S9T1w
-	 LZ/G07Xo+kiyRNwbz0tsmBJ9tPSzFxY/ssk3z23M1R7dfKU+9Q85xTJ0n8pdN+ZQXuDQ1
-	 85QBqoQP60RtVOI/9CHkff+kg75NmgLCczMeaDF8W5Z3ghDlBiuWyz8PqAa/3d24XE3Zd
-	 5g6kfV6O3k3vCBShAD/u9l+Eid+YFE71VdgvaMR2CCcBMU9GFj/KBf0MCyqcj+ZEaaw==
+	t=1797873474;
+	b=Q19xcquBbY/Un5ZtYxrz+O4vy6lTw6+xuMiUiLKlV5f77Xf+lCMBZ1xRT0tdcUS/zxzY
+	 mSepg9tMQsbEJh//MX6s67bKcs33P4GqMiSZM8zPNa3XntDVRoevFEctVY8k8/JbAo+UD
+	 NbI5v/Xjl99AN3YrAJhj6Qam9ApKXZ2SD5HpZWHMzGCG7C+Hk0vfj1z/0npRZhvO19tdq
+	 55kpObLXFykPjweB0ajc8O3C79qxWyx9zY66UWDr4tHS+prLRpiNHN3/Y1cEvmCrA29iW
+	 Q08LWkYyX8Y4+TW/KcaDgNZiT9ECKQj/4BnB4bBj8LXLV5yHo9IYafgnX1IBxMLn+CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873474;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
-	b=2bpQjIMzSX3y4M/g2QDqyJKyhfEbHIduJ2c0R0OZX9LmEInkRS9e+iUrHP1FFT3uBklG
-	 NiDvtdRHx4QRm5UTcV19dQ4eM2oZLdIaepFryNtm3h6b7f6Kp3Yf6W2j0SS5eO16VEDFB
-	 7t+Z8L8FxKL2ZkPRegODMsbRU8ARfe5k4tpR5DvWmpD+fS0cxcrPMBYc+h2sB1Y4hstvS
-	 TFoEiNfrR4cVNqgaVqkQcaufWTc9lZVp2xYQai2GtUfkfxs31XiEmTMUp6PGsxj3mJ/H2
-	 HOJyrFPoegwoGSHlxRR1Vktk8EhjoTjy+b2v6LGgGHHbRoVm4F8P7CSwbNkS5UmLNeg==
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
+	b=JZfhvaiNH8fduOl0j5W5/iRuYGGCAtGFIpSIrA4o63ssWMZxh8JJmzyvVkqkJrmig/wR
+	 VtDYwLtv2NLw5znUp8jqDlen+khLfb5ruhW9zv4hIOxKZpAFGDN+BXblv8pO9UU8REmxn
+	 c6+t/Ap/hE1VVsYo9l8kWiJcyxccKc2UjTfZz77gRnUykwW/TuhbmqMqtpvR5WeexX4gu
+	 U0cxJkfcWJ0ETbyx7i3SGldyV9AIQig7LGw2ERr/i8ZP1cJYDnbDKU9eXAsd78yNpZy9+
+	 0VZi/+9ujZYDTj3LaG7R1TLxgW8sYgprjuxX/BpctVu4XeLQrmCdfDIZa/jpKoULkxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1596072072;
-	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0402B6081B87;
+	Mon, 21 Dec 2026 17:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A8D1F000DB;
-	Mon, 21 Dec 2026 17:17:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CR23m3RQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69801F000D9;
+	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873472;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
+	s=k20260515; t=1797873473;
+	bh=rpgowM+Ytu0Vmv01MMKwDFhahRVfxQieZ/IEUU8DNwM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DBmaObEgowq5ibipRTFCxmB32cQ2sGonTsRUpd4yzVDzr6VweVU8GVBr5o22hrqF9
-	 5DkHVaqQEyV5MACGb3r8GOUhhUySub6oqAXZzIyL27TWrg9SNtOfEVN7nYu30fH5UK
-	 6Z9+/IaBkx11inPcIx08VrzklIBEfqitA6pbGZUXjFeOHLwb3vFiyFMT/zTu6GES1x
-	 lRC2BRYlQgicg4ihsROFVSahKiMpZ7fVftIs7Stt0Gl9NEQrO22QAoTTBRWs6rSLz0
-	 5K0RqvyztpMYKhTnm26MWTjuIBObKYse87Ae2CihZlIw58dlzenRkxDhiesCOngz0t
-	 pPum2xpr0ZVNw==
+	b=CR23m3RQQHdkbgHcVkFu1kQDf2YfgJNm7vX+FrByg8Lfml0EVBeTJo3BI0LpRRHxs
+	 Gp3WUM3o0hYlqcUfAl2AukA2CechuXezt70xO+2JKxlAXqCjdFgy6mchOZFMCRIWem
+	 aT7tMBIXVjNKJwDM92bFalPGSIe2JOegfYfdWnm3xyCBDCH5jfZGygyVDURnooKd+I
+	 NLmqXXd9dxqbkYS1eMo05ydx940CMj2CKUm62VAdpBQmuuAiX0/PkTSW2tc/aiufNM
+	 cA/d7s+Rq7C+eFXf5hdItk3ZmMdF42XkVXHoY1sPYGEJWw3V4+/5O6iWk+fTYo2eOI
+	 l969cUBrJRilw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+	Pedro Fonseca <pedro@fonseca.com.pt>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	mathias.nyman@intel.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: pcie: fix TSO page leak in iwl_pcie_prep_tso()
-Date: Mon, 21 Dec 2026 11:51:02 -0500
-Message-ID: <20261221171316.1184659-147-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: Unlock for command abort polling
+Date: Mon, 21 Dec 2026 11:51:03 -0500
+Message-ID: <20261221171316.1184659-148-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,243 +72,351 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Michal Pecio <michal.pecio@gmail.com>
 
-[ Upstream commit e9531438f55097aa9f5f37e495b799803afe71b1 ]
+[ Upstream commit bbb013bc73bd32d95d2aa3f130db323336759c2a ]
 
-iwl_pcie_prep_tso() obtains a TSO header page via
-iwl_pcie_get_page_hdr(), which stores the page in skb->cb
-and increments its internal reference count.
-If skb_to_sgvec() or dma_map_sgtable() then fails, the
-function returns NULL without calling iwl_pcie_free_tso_pages()
-or otherwise dropping the page reference and/or DMA mapping.
+xhci_abort_cmd_ring() requests abort, waits for the CRR bit to clear,
+drops xhci->lock and waits for the Command Ring Stopped event.
 
-Fix this page leak.
+The CRR wait timeout is 5 seconds as suggested by xHCI 4.6.1.2, which
+means that if the xHC fails to complete the operation at all, we poll
+with the lock held and IRQs disabled for several seconds. If any other
+CPU tries to acquire the lock, it will spin likewise. IRQs get delays,
+drivers log errors, tasks freeze, it's a mess.
 
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.9f5a0b76e75e.Ic7d2303cb85a6de5158a713f57d4366c7b0d93b0@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+So drop the lock earlier, before waiting for the CRR bit. It should be
+safe - the sole caller sets cmd_ring_state to CMD_RING_STATE_ABORTED
+before calling us, which will prevent others from ringing the command
+doorbell and interfering with the abort. Queuing new commands during
+this time poses no danger, and if the command we try to abort actually
+completes concurrently, existing code already needs to deal with this.
+And in my testing it does - it's trivial to trigger this on ASM1042,
+where Address Device can't be aborted, but it completes as soon as the
+offending device is unplugged, including during abort attempt.
+
+Note that the lock still covers reinit_completion(), so it won't race
+with complete() being called by the event handler. And works are not
+reentrant, so another timeout can't expire while the lock is dropped.
+We will configure timeout anew when restarting the ring.
+
+One other difference is that now we also drop the lock if abort fails.
+This too should be harmless. Commands queued during this time will be
+released like any other pending commands. If the aborted command does
+complete before we regain the lock, it's a waste, but not regression.
+
+Reported-by: Pedro Fonseca <pedro@fonseca.com.pt>
+Link: https://lore.kernel.org/linux-usb/16f65081-5a3c-4c30-9811-9017796a3373@fonseca.com.pt/
+Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261009151624.618967-3-mathias.nyman@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis of e9531438f5509 ("wifi: iwlwifi: pcie: fix TSO page leak in
-iwl_pcie_prep_tso()") for the local v7.3.6 tree**
+# usb: xhci: Unlock for command abort polling (mainline bbb013bc73bd3),
+checked against v7.3.6
 
-## Phase 1: Commit message forensics
-- **1.1 Subject:** subsystem `wifi: iwlwifi: pcie`; verb "fix"; it fixes
-  a leaked TSO header page reference when `iwl_pcie_prep_tso()` fails.
-- **1.2 Tags:** the author's SoB (Emmanuel Grumbach, a long-time iwlwifi
-  developer); the iwlwifi maintainer's SoB (Miri Korenblit); a `Link:`
-  to patch.msgid.link. There is no Reported-by, Tested-by, Reviewed-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** `iwl_pcie_get_page_hdr()` stores the TSO page in
-  `skb->cb` and takes an internal reference. If `skb_to_sgvec()` or
-  `dma_map_sgtable()` then fails, the function returns NULL and the
-  reference is never dropped. The result is a page leak, plus the page's
-  DMA mapping, which is only removed when the refcount reaches zero.
-- **1.4 Hidden fix?** No, this is an explicit resource-leak fix.
+**Verdict: backport to this tree.** It fixes a hard lockup that a user
+hit twice, caused by a 5-second busy-wait with a spinlock held and IRQs
+off. The change is 12 lines added and 10 removed in one function, it
+applies cleanly, and every function involved is byte-identical to the
+upstream pre-image.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Record: subsystem is `usb: xhci:`. Action verb is
+  "Unlock". It claims to drop `xhci->lock` before the command-abort CRR
+  polling, so the driver no longer spins for up to 5 s with IRQs
+  disabled.
+- **1.2 Tags.** Record:
+  - Reported-by: Pedro Fonseca (a real user).
+  - Link: to the lore bug report.
+  - Signed-off-by: Michal Pecio (author), Mathias Nyman (xHCI
+    maintainer), Greg Kroah-Hartman.
+  - Link: to the patch.msgid of v2 02/11 in Mathias's usb-next series.
+  - No Fixes:, no Cc: stable, no Tested-by: or Reviewed-by:.
+- **1.3 Body.** Record:
+  - Bug: if the xHC never clears CRR after an abort request,
+    `xhci_handshake()` polls for 5 s while holding `xhci->lock` with
+    IRQs disabled. Other CPUs spin on the lock, including from hard IRQ.
+  - Symptom, in the author's words: "IRQs get delays, drivers log
+    errors, tasks freeze, it's a mess".
+  - The author argues the change is safe: `cmd_ring_state` is ABORTED,
+    so nobody else can ring the doorbell; `reinit_completion()` stays
+    under the lock; the delayed work cannot re-enter.
+- **1.4 Hidden fix?** Record: this is plainly a fix. The reporter got
+  NMI watchdog hard-LOCKUP splats.
 
 ## Phase 2: Diff analysis
-- **2.1 Scope:** one file, gen1_2/tx.c, +11/−2, in `iwl_pcie_prep_tso()`
-  only. It is a single-function surgical fix.
-- **2.2 Change:** the two `return NULL` statements after the page is
-  obtained become `goto err_cleanup`. That label calls
-  `iwl_pcie_free_tso_pages(trans, skb, cmd_meta)` and returns NULL.
-- **2.3 Mechanism:** a refcount/resource leak on an error path.
-- **2.4 Quality:**
-  - `iwl_pcie_free_tso_pages()` (tx.c:227) sets the `skb->cb` page
-    pointer to NULL first, then drops the page references.
-  - `cmd_meta->sg_offset` is still 0 at this point, because every caller
-    zeroes `out_meta` (tx.c:2200, tx-gen2.c:772). So no attempt is made
-    to unmap an sg table that was never mapped.
-  - The per-CPU `p->page` still holds its own base reference, so the
-    page is not freed under the allocator's feet.
-  - Gen2's caller already calls `iwl_pcie_free_tso_pages()` in its own
-    `out_err` (tx-gen2.c:349-350). Since the first call NULLs the
-    pointer, the second call becomes a no-op rather than a double free.
-  - Regression risk is very low.
+
+- **2.1 Scope.** Record: one file (`drivers/usb/host/xhci-ring.c`), one
+  function (`xhci_abort_cmd_ring()`), +12/-10. A surgical single-
+  function fix.
+- **2.2 Behaviour.** Record:
+  - Before: write CMD_RING_ABORT, then `xhci_handshake()` up to 5 s with
+    the lock held and IRQs off. On failure, halt and `hc_died` under the
+    lock. On success, unlock, wait up to 2 s for completion, relock.
+  - After: the unlock moves to just before `xhci_handshake()`. The
+    completion wait runs only if the handshake succeeded. The lock is
+    re-taken once, and then the failure path (halt + `hc_died`) or the
+    success path (cleanup or restart the ring) runs under it.
+- **2.3 Bug class.** Record: synchronization. The lock was held across a
+  long atomic busy-wait, which produces hard lockups on other CPUs
+  spinning in `xhci_irq`.
+- **2.4 Quality.** Record:
+  - The result is correct by inspection. `completed` is only read on the
+    `ret >= 0` path, where it is always set.
+  - The new unlocked window is the same kind of window that already
+    existed for the 2 s `wait_for_completion_timeout()` since
+    1c111b6c3844a (v4.10).
+  - The doorbell is gated by `xhci_ring_cmd_db()` checking
+    `CMD_RING_STATE_RUNNING`.
+  - `xhci_hc_died()` returns early if DYING is already set, so a
+    concurrent death is harmless.
+  - Risk is low.
 
 ## Phase 3: Git history
-- **3.1 Blame:** `iwl_pcie_prep_tso()` and its skb->cb page refcounting
-  came from 7f5e3038f0290 ("map entire SKB when sending AMSDUs", the
-  v6.11 merge window). It was adjusted later by 38c8d02501c09
-  (v6.11-rc4), 3640dbc1f75ce and bbb18f7e23a3f (v6.14-rc7). The gen1
-  `out_err` path (tx.c:2310-2313) only calls `iwl_txq_gen1_tfd_unmap()`,
-  never `iwl_pcie_free_tso_pages()`.
-- **3.2 Fixes: tag:** none. Effectively the bug dates from 7f5e3038f0290
-  (v6.11), which is in this tree.
-- **3.3 Related:** recent neighbours in mainline are 90f99edd71697 and
-  a552da3e4fd01 (not in this tree) and 0ba1b366185b7 (in this tree).
-  None of them is a prerequisite. Upstream later reverted the gen1_2
-  folder move (fb15d5e114151), but that does not matter here because
-  this tree uses the gen1_2 path.
-- **3.4 Author:** Emmanuel Grumbach is a long-standing iwlwifi
-  developer. The patch went in through the iwlwifi maintainer, Miri
-  Korenblit.
-- **3.5 Dependencies:** none. `iwl_pcie_free_tso_pages()` already exists
-  in this tree with the same semantics.
+
+- **3.1 Blame.** Record: the handshake-with-lock-held lines come from
+  b92cc66c047ff7 (2012), d9f11ba9f107aa (2017) and 7aed15379db9c
+  (v6.16-rc5, a revert that restored `xhci_handshake`). The lock drop
+  around the completion wait comes from 1c111b6c3844a (v4.10-rc3). The
+  bug has existed for many years and is present in 7.3.6.
+- **3.2 Fixes: tag.** Record: none. Not applicable.
+- **3.3 Related changes.** Record:
+  - The commit is patch 02/11 of Mathias's "xhci features and fixes for
+    usb-next" v2. Siblings include 24d2a690fb83c and 535faefca4029.
+  - None of the siblings touches `xhci_abort_cmd_ring()`, so the patch
+    stands alone.
+  - `git apply --check` on v7.3.6 succeeds.
+- **3.4 Author.** Record: Michal Pecio has 46 commits under
+  `drivers/usb/host` in mainline and is a regular xHCI contributor. The
+  maintainer, Mathias Nyman, applied the patch.
+- **3.5 Dependencies.** Record: none. `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` are all
+  byte-identical between HEAD and bbb013bc73bd3~1.
 
 ## Phase 4: Mailing list
-- **4.1:** `b4 dig` places it as patch 07/15 of "[PATCH iwlwifi-next
-  00/15] wifi: iwlwifi: updates - 2026-09-22". The thread has 16
-  messages: the cover letter plus 15 patches, with no replies, NAKs or
-  objections. Only one revision exists.
-- **4.2:** it was posted by the iwlwifi maintainer to linux-wireless.
-- **4.3 Bug report:** there is no report for the leak itself. However, a
-  lore search found "kernel 6.13.3 WARNING: iwlwifi/pcie/tx.c:1889
-  iwl_pcie_prep_tso" from 2025-02-18, on a Wireless-AC 9560 with iwlmvm,
-  which is a gen1 device. That warning is the `WARN_ON_ONCE(orig_nents
-  <= 0)` branch, which is one of the two leaking paths. So that error
-  path has been reached on real hardware. Its root cause was fixed by
-  bbb18f7e23a3f, but it shows the path is not merely theoretical.
-- **4.4:** the patch is standalone; the other patches in the series are
-  unrelated.
-- **4.5:** no stable discussion found.
 
-## Phase 5: Semantics
-- **5.1 Function modified:** `iwl_pcie_prep_tso()`.
-- **5.2 Callers:**
-  - gen1 `iwl_fill_data_tbs_amsdu()` → `iwl_trans_pcie_tx()`. This is
-    the per-packet TX hot path for A-MSDU TSO on 7000/8000/9000-series
-    cards.
-  - gen2 `iwl_txq_gen2_build_amsdu()`.
-- **5.3 Callee:** `iwl_pcie_free_tso_pages()` walks the page chain,
-  unmaps the sgt only when `sg_offset != 0`, and drops the page
-  references.
-- **5.4 Reachability:**
-  - On gen1, `iwl_trans_pcie_tx()` `out_err` does not free the TSO
-    pages. The skb then goes back to the op_mode and is freed, so the
-    page reference is lost for good.
-  - Any TCP traffic over A-MSDU can reach this path when the DMA mapping
-    fails, for example under IOMMU or swiotlb exhaustion.
-  - On gen2 the caller already cleaned up, so the leak there was only
-    latent.
-- **5.5 Similar patterns:** the gen2 `build_tx_amsdu` already has the
-  equivalent cleanup.
+- **4.1 Discussion.** Record:
+  - `b4 dig` traced v1 (2026-08-24, standalone patch) to v2 02/11
+    (2026-10-09, in Mathias's pull).
+  - Michal pinged on 2026-10-02 ("worked for me… solves an annoying
+    bug"). Mathias replied that he had added it to for-usb-next.
+  - The sashiko-bot review raised one Medium point: the 5 s wait is
+    still an atomic busy-wait (`readl_poll_timeout_atomic`). Michal
+    answered that it is still an improvement and that converting it is
+    out of scope. This is not a regression, because the same spin
+    happened before with IRQs off.
+  - No NAKs.
+- **4.2 Reviewers.** Record: Mathias Nyman, Greg KH and linux-usb were
+  on the thread.
+- **4.3 Bug report.** Record:
+  - Pedro Fonseca's report, "xhci: hard lockup on ASM2142 when Address
+    Device command times out", on Fedora 7.1.8.
+  - Two occurrences in three days. Both times the NMI watchdog reported
+    "Watchdog detected hard LOCKUP".
+  - One trace caught the lock holder (kworker in `xhci_handshake` ←
+    `xhci_abort_cmd_ring` ← `xhci_handle_command_timeout`). The other
+    caught a CPU spinning in `native_queued_spin_lock_slowpath` from
+    `xhci_irq` in hard IRQ context.
+  - USB input was lost and the machine was power-cycled.
+  - Michal called it "a known bug when command abort fails", and said in
+    the cover note it "has been annoying me and various others for
+    years".
+- **4.4 Series.** Record: the other patches in the series are unrelated
+  and not required.
+- **4.5 Stable discussion.** Record: none found. The commit is not in
+  `~/stable-queue`. The `lei` search timed out after 90 s, but the
+  partial results it returned had no stable-specific discussion of this
+  patch.
+
+## Phase 5: Semantic analysis
+
+- **5.1 Functions.** Record: only `xhci_abort_cmd_ring()` changes.
+- **5.2 Callers.** Record: the only caller is
+  `xhci_handle_command_timeout()`, the `cmd_timer` delayed work. It sets
+  `CMD_RING_STATE_ABORTED` before the call.
+- **5.3 Callees.** Record: `xhci_handshake()`
+  (`readl_poll_timeout_atomic`, 1 µs step, 5 s timeout),
+  `wait_for_completion_timeout()`, `xhci_halt()`, `xhci_hc_died()`,
+  `xhci_cleanup_command_queue()` and `xhci_handle_stopped_cmd_ring()`.
+- **5.4 Reachability.** Record:
+  - Any xHCI command timeout on a running ring triggers the path. The
+    reported case is an Address Device during fast plug/unplug behind a
+    hub.
+  - A user with physical access can trigger it, and so can flaky devices
+    or firmware.
+  - Code that may run concurrently in the now-unlocked window is the
+    event handler (`complete_all`, normal completion), `queue_command`
+    (which only appends, because the doorbell is blocked) and `hc_died`
+    (idempotent). All of these could already run during the existing 2 s
+    window.
+- **5.5 Similar patterns.** Record: other `xhci_handshake()` callers are
+  still atomic. Michal noted this and it is out of scope.
 
 ## Phase 6: Local tree
-- **6.1:** the buggy code is present at
-  drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:1869-1909 and has
-  been since v6.11.
-- **6.2:** `git apply --check` succeeds; hunk 1 applies at offset −8.
-- **6.3:** no equivalent fix is already in this tree.
+
+- **6.1 Buggy code present?** Record: yes. Tree is v7.3.6, and lines
+  516–548 hold the handshake with the lock held.
+- **6.2 Applies?** Record: `git apply --check` passes cleanly.
+- **6.3 Related fixes already here?** Record: none. There are no commits
+  in v7.3..HEAD that touch this function.
 
 ## Phase 7: Subsystem
-- **7.1:** iwlwifi is IMPORTANT: Intel Wi-Fi is extremely common in
-  laptops, and gen1 includes the 8265, 9260 and 9560.
-- **7.2:** the driver is actively developed.
+
+- **7.1 Criticality.** Record: USB host (xHCI) is IMPORTANT. Almost
+  every x86 and arm64 machine uses it.
+- **7.2 Activity.** Record: the subsystem is very active. This code has
+  been mature since 2017.
 
 ## Phase 8: Impact and risk
-- **8.1 Who is affected:** users of gen1 iwlwifi PCIe devices
-  (7000/8000/9000 series with iwlmvm) sending TSO traffic.
-- **8.2 Trigger:** a DMA mapping failure or an `skb_to_sgvec` failure
-  during A-MSDU TX. Each one is rare, but they happen under IOMMU or
-  swiotlb pressure, and the WARN path has been seen in the wild. An
-  unprivileged user cannot directly cause the mapping failure.
-- **8.3 Failure mode:** each failure leaks a 4K page plus a live DMA
-  mapping. These accumulate under repeated failures, and repeated
-  failures are most likely exactly when mapping resources are already
-  scarce. Severity MEDIUM.
-- **8.4 Benefit vs risk:** moderate benefit for very low risk (11 lines,
-  error path only, idempotent cleanup that is already used by gen2).
+
+- **8.1 Who is affected.** Record: every xHCI user whose controller
+  fails a command abort. ASMedia (ASM1042, ASM2142) is named, and the
+  author says others hit it too.
+- **8.2 Trigger.** Record: a command timeout followed by a failed abort.
+  It is intermittent, but there is a concrete real-world trigger:
+  plugging and unplugging a device behind a hub.
+- **8.3 Severity.** Record: CRITICAL. Hard lockups with IRQs off for 5 s
+  on several CPUs, which panics with `hardlockup_panic`. USB input is
+  lost and the user may need to power-cycle.
+- **8.4 Benefit vs risk.** Record:
+  - Benefit is high: it removes multi-second IRQs-off spins and hard
+    lockups.
+  - Risk is low: about 20 lines in one function, and the concurrency
+    window it widens already existed in the same function.
+  - The commit has been in mainline since next-20261014 and 7.4-rc1, now
+    at 7.4-rc5. No follow-up fix references it.
 
 ## Phase 9: Synthesis
-- **For:**
-  - It is a real leak of a page plus its DMA mapping on gen1 devices.
-  - The fix is small, surgical and obviously correct, and it comes from
-    the maintainer team.
-  - It applies cleanly and has no dependencies.
-  - The bug exists in this tree (since v6.11), and the error path has
-    been hit on real hardware.
-- **Against:**
-  - The trigger is rare, there is no direct report of the leak, and it
-    is not a crash.
-  - The fix is partial: other failures in gen1
-    `iwl_fill_data_tbs_amsdu()` after prep_tso succeeds still go to an
-    `out_err` that does not free the TSO pages. That does not make this
-    fix wrong.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code; it is in
-     mainline/next.
-  2. Real bug: PASS.
-  3. Important: PASS, borderline. It is a hot-path resource leak, rarely
-     triggered.
-  4. Small: PASS (+11/−2).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
+
+- **9.1 Evidence.**
+  - For: a real user report with two hard-LOCKUP traces; a long-standing
+    bug present in 7.3.6; a small single-function fix; maintainer-
+    applied; about 6 weeks in mainline with no fixups; clean apply with
+    byte-identical context.
+  - Against: it went through usb-next rather than usb-linus and carries
+    no Cc: stable. It is also an incomplete improvement, since the 5 s
+    busy-wait still burns a CPU, just with IRQs enabled and no lock
+    held.
+  - Unresolved: I did not compile-test locally.
+- **9.2 Stable rules.**
+  1. Obviously correct and tested: PASS. The author tested on ASM1042
+     and it has been in mainline since rc1.
+  2. Fixes a real bug: PASS. User-reported hard lockups.
+  3. Important issue: PASS. Hard lockup or hang.
+  4. Small and contained: PASS. +12/-10, one function.
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS. Clean `git apply --check`.
+- **9.3 Exception category.** Record: none applies. This is a regular
+  bug fix.
+- **9.4 Decision.** Record: YES.
 
 ## Verification
-- [Phase 1] Read the commit via `git show e9531438f5509`: tags are as
-  listed above, no Fixes:/Reported-by.
-- [Phase 2] Read `iwl_pcie_get_page_hdr()`, `iwl_pcie_free_tso_pages()`
-  and `iwl_pcie_prep_tso()` in the local tree. Confirmed that the
-  internal reference is taken, the error returns skip it, and the
-  cleanup NULLs `skb->cb` first.
-- [Phase 2] grep for memset of `out_meta`: zeroed at tx.c:2200 and tx-
-  gen2.c:772, so `sg_offset == 0` on the error path.
-- [Phase 3] `git blame` plus `git describe --contains`: 7f5e3038f0290 is
-  from the v6.11 merge window, bbb18f7e23a3f from v6.14-rc7, and the
-  gen1 `out_err` dates back to 2012/2020 commits.
-- [Phase 3] `git merge-base --is-ancestor`: 0ba1b366185b7 is in the
-  tree; 90f99edd71697 and a552da3e4fd01 are not, and neither is needed.
-- [Phase 4] `b4 dig -a` and `-m`: patch 07/15 of the iwlwifi-next
-  2026-09-22 series, single revision, no replies.
-- [Phase 4] `lei q` for "iwl_pcie_prep_tso": found the original posting
-  and the 2025 Fedora 6.13.3 WARN report on a 9560 (gen1).
-- [Phase 5] Read tx-gen2.c: `out_err` at 349-350 already frees the TSO
-  pages, so the new call is an idempotent no-op there. The gen1
-  `out_err` at tx.c:2310-2313 does not free them.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` on the format-
-  patch: clean, offset −8.
-- UNVERIFIED: how often `dma_map_sgtable` actually fails in the field; I
-  found no report of the leak itself.
 
-The fix closes a real page-plus-DMA-mapping leak on the gen1 TX error
-path. It is small, self-contained, obviously correct and applies cleanly
-to this tree.
+- [Phase 1] Read the full upstream message via `git show bbb013bc73bd3`.
+  Tags: one Reported-by, two Link:, three SoBs; no Fixes: or Cc: stable.
+- [Phase 2] Read the diff. `completed` is used only when `ret >= 0`. The
+  lock is dropped before `xhci_handshake()` and re-taken before the
+  halt, `hc_died` and restart paths.
+- [Phase 3] `git describe HEAD` gives v7.3.6. `git blame` on lines
+  518–548 shows the code dates from 2012/2017 and 2025 (7aed15379db9c,
+  v6.16-rc5). `git describe --contains 1c111b6c3844a` gives v4.10-rc3.
+- [Phase 3] The upstream commit is in origin/master (7.4-rc5). `git
+  describe --contains` gives next-20261014.
+- [Phase 3] `git log --grep=bbb013bc73bd` on origin/master under
+  `drivers/usb` finds no follow-up fixes.
+- [Phase 3] Series siblings were identified from the patch.msgid grep.
+  None touches `xhci_abort_cmd_ring`.
+- [Phase 3] `sha1sum` of `xhci_abort_cmd_ring`,
+  `xhci_handle_command_timeout`, `xhci_handle_stopped_cmd_ring`,
+  `handle_cmd_completion`, `queue_command` and `xhci_handshake` matches
+  between HEAD and bbb013bc73bd3~1.
+- [Phase 4] `b4 dig -a` shows v1 at 20260824095944.1c8335fa and v2 02/11
+  at 20261009151624.618967-3.
+- [Phase 4] Read the original thread: Michal's ping, and Mathias's
+  "added … for-usb-next".
+- [Phase 4] Read the bug report thread: two hard-LOCKUP traces, one on
+  the holder side (`xhci_handshake` in kworker) and one on the waiter
+  side (`xhci_irq` spinning in hard IRQ).
+- [Phase 4] Read the sashiko-bot review and Michal's reply: the
+  remaining atomic busy-wait is acknowledged and is not a regression.
+- [Phase 4] `~/stable-queue` grep: the commit is not queued anywhere.
+- [Phase 5] Checked `xhci_ring_cmd_db()`: it refuses unless
+  `CMD_RING_STATE_RUNNING`.
+- [Phase 5] Checked `queue_command()`: it only appends while `cmd_list`
+  is non-empty.
+- [Phase 5] Checked `xhci_hc_died()`: it returns early if DYING.
+- [Phase 5] Checked `handle_cmd_completion()`: it calls `complete_all`
+  on RING_STOPPED.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- UNVERIFIED: no local compile test. The context is byte-identical to
+  upstream, so the result should match mainline builds.
+- UNVERIFIED: the `lei` lore search timed out, so stable-list coverage
+  is incomplete. The partial results showed no prior stable request or
+  rejection.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/usb/host/xhci-ring.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index ac6c82ba6f78b..21e1b41135dd2 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -1894,18 +1894,27 @@ struct sg_table *iwl_pcie_prep_tso(struct iwl_trans *trans, struct sk_buff *skb,
- 	/* Only map the data, not the header (it is copied to the TSO page) */
- 	orig_nents = skb_to_sgvec(skb, sgt->sgl, offset, skb->len - offset);
- 	if (WARN_ON_ONCE(orig_nents <= 0))
--		return NULL;
-+		goto err_cleanup;
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 43afaf0eaef9c..8f390984b1f49 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -495,7 +495,7 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	struct xhci_segment *new_seg	= xhci->cmd_ring->deq_seg;
+ 	union xhci_trb *new_deq		= xhci->cmd_ring->dequeue;
+ 	u64 crcr;
+-	int ret;
++	int ret, completed;
  
- 	sgt->orig_nents = orig_nents;
+ 	xhci_dbg(xhci, "Abort command ring\n");
  
- 	/* And map the entire SKB */
- 	if (dma_map_sgtable(trans->dev, sgt, DMA_TO_DEVICE, 0) < 0)
--		return NULL;
-+		goto err_cleanup;
- 
- 	/* Store non-zero (i.e. valid) offset for unmapping */
- 	cmd_meta->sg_offset = (unsigned long) sgt & ~PAGE_MASK;
- 
- 	return sgt;
+@@ -522,25 +522,27 @@ static int xhci_abort_cmd_ring(struct xhci_hcd *xhci, unsigned long flags)
+ 	 * In the future we should distinguish between -ENODEV and -ETIMEDOUT
+ 	 * and try to recover a -ETIMEDOUT with a host controller reset.
+ 	 */
++	spin_unlock_irqrestore(&xhci->lock, flags);
+ 	ret = xhci_handshake(&xhci->op_regs->cmd_ring,
+ 			CMD_RING_RUNNING, 0, 5 * 1000 * 1000);
+-	if (ret < 0) {
+-		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
+-		xhci_halt(xhci);
+-		xhci_hc_died(xhci);
+-		return ret;
+-	}
+ 	/*
+ 	 * Writing the CMD_RING_ABORT bit should cause a cmd completion event,
+ 	 * however on some host hw the CMD_RING_RUNNING bit is correctly cleared
+ 	 * but the completion event in never sent. Wait 2 secs (arbitrary
+ 	 * number) to handle those cases after negation of CMD_RING_RUNNING.
+ 	 */
+-	spin_unlock_irqrestore(&xhci->lock, flags);
+-	ret = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
++	if (ret >= 0)
++		completed = wait_for_completion_timeout(&xhci->cmd_ring_stop_completion,
+ 					  msecs_to_jiffies(2000));
+ 	spin_lock_irqsave(&xhci->lock, flags);
+-	if (!ret) {
 +
-+err_cleanup:
-+	/*
-+	 * Since cmd_meta->sg_offset is not set yet, iwl_pcie_free_tso_pages
-+	 * will only free the page without unmapping the SG table (which hasn't
-+	 * been successfully mapped yet anyway).
-+	 */
-+	iwl_pcie_free_tso_pages(trans, skb, cmd_meta);
-+	return NULL;
- }
- 
- static int iwl_fill_data_tbs_amsdu(struct iwl_trans *trans, struct sk_buff *skb,
++	if (ret < 0) {
++		xhci_err(xhci, "Abort failed to stop command ring: %d\n", ret);
++		xhci_halt(xhci);
++		xhci_hc_died(xhci);
++		return ret;
++	}
++	if (!completed) {
+ 		xhci_dbg(xhci, "No stop event for abort, ring start fail?\n");
+ 		xhci_cleanup_command_queue(xhci);
+ 	} else {
 -- 
 2.53.0
 
