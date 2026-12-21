@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870015;
-	b=bRjwloRQ2hQ0bPKs0gbAJztNRSw6lqkSBhod3a9hQRll0J6kSIVetMHfUnS/FyisBbyS
-	 fU54MiYWEcayQWeLM8O2Bzb2JXS6fS7gHPFyiKR9gaKc69QCLQM7NeQfzvywXI+eYDu5I
-	 vqMw+p9VTTt9dtvJb26Qz0qQsPTNmIbqmJnBe+4vS0pjewpXXuoBuNAYerR/tG17+2b3I
-	 P5kWgq0ro/8ip02Rwo/KIy9DbOCqPfMYwV8q6RlZ3FlWXoh4vGBh7D28ry8ZItmKZgyVV
-	 wwvoh3RhfL7hH/bJF9t90DC2CSagulx5+Y/hQ6F5cuev/Stlm+A3shI5yk8OCKvPctA==
+	t=1797870017;
+	b=T91uqB+iRcKKCtWgx87u8Cf1/QMDifwwZPzYc39wxnw6pN2K7zHI3sEg9KKlgnz4yT5+
+	 7N8/Tg0rF5vyYvKuoSqYCYof154vdjqUTajR3RqF4czMTdWLLC2OpcLVhBzEkPuidl9wg
+	 HflMgGEQsfEIeutveDlr1dlF20C4YYMvBh5DaJqXIT6wHwUAv4iHgCx8aTCsQNrunwkh3
+	 EFpSus3fuENoZzGDYPDHgqfWlWTwlxmFVEFmcoiqueKEf1NI5Qg+4IFbuGKRX7YID6iub
+	 XFsM7RNCUDhGbSwXrg3nuFzDTAxJUQBihc1K7sASFKWBwVwOQwqbOku50lep+FvH8Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T0MkWMjcgmUzJDsyk3Wb5md4RbZI/zbQkjWDWuSL2sk=;
-	b=QwUT+KS0EU2HYCcEXmcaSGRRJSh/+PgXItXg6VE8z1AYsNliFd9ugMCtdCPekYPYRVij
-	 lXyh6leJb2fTKXDBTX/aTbto+fvlIpO4Kb0oBDtLiZZ9ouPX81FiBAFGlKl8wVmeBXB15
-	 8ATAxfF77vJ6Ial0neeApoLJ5U3C075ezldLya8MEP9xSVgPb2z8vX95ORTYx4vJJDhJs
-	 9zrEIgrnkuIx1KUR007hEvzQ+PcgQOyyUyKWegiy4ZpyjMkfayL1mPT9AybEnQiAfU3D/
-	 Bwc45PWQT+tSBSxSlDVZunYFYfNB5BnolVyKQz9ZO/M0zpVOtt4caOuTx5iPcTIMOAA==
+	bh=fa6ZVZPkVJLRu5rhixfpAY0M9utN4eGUhW0SwQwy3B0=;
+	b=3zixkOPCBRyr8iNmK+T4u1dcllCoJFvC1RP6zjvDqAUuxCiPZsAptt+LO6EaNKzl/OLU
+	 p+GcSno7ZI2tQgkqjBgVAwHLgE2Ah9ZswfmcLt0ZfEs4gSZxP9bd1uT1+ndoNvKtiF6iY
+	 VLnQjexhagMQpSoePhf1HKD3RmCWtkW/gf+wDz/+SOrYhGo7LGuU7CMJcUpqs7l+prG0a
+	 XZwlTGQr1BdE8OdVFDIEu270uJJo0knVfWS5w1i2/VvsnUVYbr8E97FSp8JqxZCqC0/Nu
+	 AXJqJyFyWE4pub4+2TCZNxF8BVjstugn46HoNVeGx3Z36ubu2x9AtTNjTmEMjctmzlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y5Z1yCLz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5CmrQ+s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37D7606A31A;
-	Mon, 21 Dec 2026 16:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F32B606A31A;
+	Mon, 21 Dec 2026 16:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y5Z1yCLz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E641F000D9;
-	Mon, 21 Dec 2026 16:20:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R5CmrQ+s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30011F000D9;
+	Mon, 21 Dec 2026 16:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870014;
-	bh=T0MkWMjcgmUzJDsyk3Wb5md4RbZI/zbQkjWDWuSL2sk=;
+	s=korg; t=1797870017;
+	bh=fa6ZVZPkVJLRu5rhixfpAY0M9utN4eGUhW0SwQwy3B0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y5Z1yCLzwIPVqZlhVZ5j8dgt/Lv5DqhTsusPKtJMFzjEAFiadtiRs5pJXSVzjHBof
-	 oM+8r+L3qH3eLRek/lkEIchkgoTIj5duU9zNXnkgrtxXVHZEe76em5Or5nNHFGrgPh
-	 B/WMrjHhhI8ZNysN4GOXBAcYNLy+A4auuBhx4jGA=
+	b=R5CmrQ+sGo4SI89uZ7fnKGvo0GWwMbqDLmHW189AU0in01EfMO/nsGMNhfOs7zMrn
+	 msAjDuR5JBRWRiIsWUrLLba/9JdNihWsz7EyH0O84AMSzmew1XTM/9HQJSkWBo8F3Y
+	 Qw/iI43C6VBt76Y8Fw3Hwmfnz7Kudmh4npRX/XRE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christian Brauner <brauner@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Sang-Heon Jeon <ekffu200098@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 265/336] kernfs: fix a race on the count of mmapped files
-Date: Mon, 21 Dec 2026 16:53:26 +0100
-Message-ID: <20261221155109.536521455@linuxfoundation.org>
+Subject: [PATCH 6.18 266/336] bootconfig: Reject unexpected data after null character
+Date: Mon, 21 Dec 2026 16:53:27 +0100
+Message-ID: <20261221155109.560197272@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -71,112 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Morton <akpm@linux-foundation.org>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 98ef9df1c031b231e7ac141de8385af59f448d59 ]
+[ Upstream commit fac634087ad85d2c6845cf3ead4fbf520274ca49 ]
 
-kernfs can leave a file mapped after the file has been removed.  A
-process which has mmapped a sysfs binary attribute keeps access to the
-memory behind it after the driver has removed the attribute, where it
-should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
-the end of kernfs_drain_open_files().
+If a bootconfig buffer contains an intermediate null character in the
+middle of the configuration, xbc_parse_tree() stops at the null character
+because string delimiter searches (e.g. strpbrk()) stop at '\0', and
+cleanly breaks out of the loop without error. As a result, any
+configuration data following the intermediate null character is silently
+ignored, allowing unparsed or potentially malicious data to be hidden
+after an early termination.
 
-It is unlikely to be hit: two processes have to mmap or close the same
-file at the same moment, and the window is a few instructions wide.  I
-know of no report from the field.  KCSAN reports the race.  With a delay
-added in the window, the mapping stayed readable after removal in 20
-attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
-With this patch the same tests get SIGBUS and no warning.
+Fix this in xbc_parse_tree() by checking that no non-null data remains
+between the parser termination point and the end of the input buffer.
+Trailing null characters (such as alignment padding in initrd) continue
+to be accepted as valid.
 
-The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
-a node, and kernfs_should_drain_open_files() uses it to decide whether a
-node which is being removed has anything to unmap.  kernfs_fop_mmap()
-increments it holding only that file's of->mutex, while close and drain
-decrement it under the hashed open file mutex.  These are plain
-increments and decrements under different locks, so an update can be
-lost.  A lost increment leaves the count at zero with a file still
-mapped, and removal skips the unmap.  A lost decrement leaves it above
-zero forever, and the drain finds nothing to do and warns.
+Also update apply_xbc() in tools/bootconfig/main.c to calculate the
+buffer size based on the loaded file size rather than strlen(), so that
+files with intermediate null characters are not truncated before
+validation.
 
-Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
-would also do, but that nests it inside of->mutex and mmap_lock, which
-nothing does today.
+Link: https://lore.kernel.org/all/178913598628.248794.1048773774471250986.stgit@devnote2/
 
-Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")
-Cc: Christian Brauner <brauner@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://patch.msgid.link/5b475a8cf2754be4ac84cff41030c097.1@linux-foundation.org
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Reviewed-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Stable-dep-of: 002a3dcb5ed4 ("tools/bootconfig: Return parse errors for standalone configs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/file.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ lib/bootconfig.c                    |  7 +++++++
+ tools/bootconfig/main.c             |  4 +++-
+ tools/bootconfig/test-bootconfig.sh | 12 ++++++++++++
+ 3 files changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/fs/kernfs/file.c b/fs/kernfs/file.c
-index 5007c5626b455..88341ee6184e5 100644
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -23,7 +23,8 @@ struct kernfs_open_node {
- 	atomic_t		event;
- 	wait_queue_head_t	poll;
- 	struct list_head	files; /* goes through kernfs_open_file.list */
--	unsigned int		nr_mmapped;
-+	/* incremented by mmap, which does not hold the open file mutex */
-+	atomic_t		nr_mmapped;
- 	unsigned int		nr_to_release;
- };
- 
-@@ -509,7 +510,7 @@ static int kernfs_fop_mmap(struct file *file, struct vm_area_struct *vma)
- 	rc = 0;
- 	if (!of->mmapped) {
- 		of->mmapped = true;
--		of_on(of)->nr_mmapped++;
-+		atomic_inc(&of_on(of)->nr_mmapped);
- 		of->vm_ops = vma->vm_ops;
- 	}
- 	vma->vm_ops = &kernfs_vm_ops;
-@@ -601,7 +602,7 @@ static void kernfs_unlink_open_file(struct kernfs_node *kn,
- 				on->nr_to_release--;
+diff --git a/lib/bootconfig.c b/lib/bootconfig.c
+index e38818dcdc862..bf4fa71d1e880 100644
+--- a/lib/bootconfig.c
++++ b/lib/bootconfig.c
+@@ -963,6 +963,13 @@ static int __init xbc_parse_tree(void)
  		}
- 		if (of->mmapped)
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		list_del(&of->list);
- 	}
+ 	} while (!ret);
  
-@@ -808,7 +809,7 @@ bool kernfs_should_drain_open_files(struct kernfs_node *kn)
- 
- 	rcu_read_lock();
- 	on = rcu_dereference(kn->attr.open);
--	ret = on && (on->nr_mmapped || on->nr_to_release);
-+	ret = on && (atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	rcu_read_unlock();
- 
++	if (!ret) {
++		while (p < xbc_data + xbc_data_size - 1 && *p == '\0')
++			p++;
++		if (p < xbc_data + xbc_data_size - 1)
++			ret = xbc_parse_error("Unexpected data after null character", p);
++	}
++
  	return ret;
-@@ -833,14 +834,14 @@ void kernfs_drain_open_files(struct kernfs_node *kn)
- 		if (of->mmapped) {
- 			unmap_mapping_range(inode->i_mapping, 0, 0, 1);
- 			of->mmapped = false;
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		}
- 
- 		if (kn->flags & KERNFS_HAS_RELEASE)
- 			kernfs_release_file(kn, of);
- 	}
- 
--	WARN_ON_ONCE(on->nr_mmapped || on->nr_to_release);
-+	WARN_ON_ONCE(atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	mutex_unlock(mutex);
  }
  
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index e0ae33cf29f44..7e01591f5b757 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -409,7 +409,9 @@ static int apply_xbc(const char *path, const char *xbc_path)
+ 		pr_err("Failed to load %s : %d\n", xbc_path, ret);
+ 		return ret;
+ 	}
+-	size = strlen(buf) + 1;
++	size = ret;
++	if (size == 0 || buf[size - 1] != '\0')
++		size++;
+ 	csum = xbc_calc_checksum(buf, size);
+ 
+ 	/* Verify the data format */
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index f92a73593b691..af6199d84f7c0 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -232,6 +232,18 @@ $BOOTCONF -l $TEMPCONF > $OUTFILE
+ printf 'foo = "val "\n' > $TEMPCONF
+ xpass cmp $TEMPCONF $OUTFILE
+ 
++echo "Intermediate null character test"
++printf "key = value\n\0extra = data\n" > $TEMPCONF
++xfail $BOOTCONF -a $TEMPCONF $INITRD
++$BOOTCONF -a $TEMPCONF $INITRD 2> $OUTFILE
++xpass grep -q "Unexpected" $OUTFILE
++
++echo "Trailing null character test"
++printf "key = value\n\0" > $TEMPCONF
++xpass $BOOTCONF -a $TEMPCONF $INITRD
++$BOOTCONF $INITRD > $OUTFILE
++xpass grep -q "value" $OUTFILE
++
+ echo "=== expected failure cases ==="
+ for i in samples/bad-* ; do
+   xfail $BOOTCONF -a $i $INITRD
 -- 
 2.53.0
 
