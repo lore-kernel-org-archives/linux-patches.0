@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868854;
-	b=5j1TdZQAWNq5i5kHwo5Ihao45ClwsPLdnV0y3kgKy07K6Vf/MQhAH59PYM9OyIe7BQ3K
-	 EpUzRo0wHkge2Nma0eOglbjQK8K/mpd/nbTZOwRjlwpNe4zmg+iCqIdz7bO4gcxAyd2JJ
-	 X4ExXiASHg1TnA7zx45cX63t5Jf83tI9UoKhsBswDxlchbo1kX4BEtzGPcnwrTz31nwnH
-	 R79bm300aMhF5MRu2SmMDDaN7s0M7I+WMyMdI3clHkNqSZQJCjulwC+4996WIewKQORuH
-	 d5qqVTd1IQ6m9XQ5SX06PdweNTN/KuQ+tmRLtvREMGB9NWBY2XoHFIUaZfe2iqyk1HA==
+	t=1797868856;
+	b=nG1+046u9s859uFZEzvgENtIoB+QpG9eszexoUg4tsuHeAxNph+qEp5IGVgQmBudiIMU
+	 s6NLQ1nQ0OjFc7c4xwsBjpboKauM1hZeHnN+lnOwCJ/Lj+AoQdQgFr408TRyVu+udoL4V
+	 bYYX86Yv+Y7fHkPvgPy0NFP3AAfz/p4w6Zs6afTSBpjwM9EMjLzzF4cokFtdIe6tX5jlo
+	 GBiWWx2Wd7g6wsc2VVzySfdTXYPPpzdF6K1SxNwlCUno6qaiVN0SAMQqqo93tNZ1vqpwd
+	 Re8HcKEnsq5xW8VGD3v27F/kk70K953nuRezo89S2Ipj/oDDi/WsIWp/G1s67TyBT0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KZu9edoxYnpd/cXCP/PTwJEqHe6peouWAK01mjqS9W8=;
-	b=DOgSnxc4WP8H5zUvpRzFwCeSSUNsZLV6NeqkxZiwP+kep7Y0rBpTdK5e3w5Qo7bicdtC
-	 smc743uVoRWjxcnjIVXFzg/BePADlTEO3acWA91270tSqPH5uPXL+f+S+1P5n06uPAMg1
-	 uq0LhgTYCIxPyDL5NdJFSyuwtIN+mjPhqs4vlhvgkK/4tuCb56yUYAlvkjvlsTaOZIw4i
-	 1KMnx574CpJ8VcB+tTY4ry2BgLknQNxt98bCR5Us81p524LjOzQtzAjmireM3b+vunlER
-	 KU8QdJcTZ/CzVML6QE0mm8EkqtY5eC0MR54roQm9VChIoqpKQi95pmAR5P0vJmjh3Uw==
+	bh=Bco3EXUvyROW75AAZDUCYsLmYb2wbU/m2wXZiaJ/zUU=;
+	b=w5Nyy6CBCjJ/D82MZA48k/WSklG90GjeDSFLLxFc5DtxaHj97DrvqQR8AeE6D0/ebhtg
+	 rOxI28ChI1eb3jm4O2fWLND/yi8eRCq1UzP+Iv2L3cOOfANj4wIWC+S+haqecsmXBIn4Q
+	 vZPtOP089J1kcGU6sX8qp90xuLPEtUdnDYorvqsvJC7TUCN6gCQP6RH2Ud7P4/jR3kZ/X
+	 JqZKePnP3HwSdiQvhbLh/9SQBmn9/FsLAGVksE0+qXbOgkHW0tPlm4aTl7ISb2kUJFQaG
+	 iHRdPo4cmFEnMAOjB0yaY+p9yrfzOGfGhlb7EnTO3yf+2vjogPtqHyGC5OtPyX3qW1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tilsJOAt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUIS2eEq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10DD3606A31A;
-	Mon, 21 Dec 2026 16:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81909606A31A;
+	Mon, 21 Dec 2026 16:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tilsJOAt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EABB1F000D9;
-	Mon, 21 Dec 2026 16:00:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FUIS2eEq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E576D1F000D9;
+	Mon, 21 Dec 2026 16:00:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868853;
-	bh=KZu9edoxYnpd/cXCP/PTwJEqHe6peouWAK01mjqS9W8=;
+	s=korg; t=1797868856;
+	bh=Bco3EXUvyROW75AAZDUCYsLmYb2wbU/m2wXZiaJ/zUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tilsJOAtOtDOMZMiaa/myLIvvvnV5ybXTbjBxT/skHoAjfny/+d34hfvM8j+2ooSZ
-	 zvtbIpZTsN3CpsRgPou59ApdhiNJ29tqeoPGVWORhv+6eECSZg2ex5MAGmD6WrGo7s
-	 P9rUo8FS/l9jMJVRvMdSS+SRnWmw5xWOR9wj0Bx0=
+	b=FUIS2eEqoij43jDQSm8jLrCTGLlUDBVX65gKzRoZR6WXhNkfEw2tQYb3S30EDzOjf
+	 3R4eB/rUK2eBeq3ASCXPKP3vAW8OVpdtOTYHJu8b2olrLzVAKw+kOGqU8LMGbzNsmO
+	 s+xl8K62K7L7ocuyMgC85Lc7trU6Im6HirFkR1TE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 126/359] watchdog: booke_wdt: wait for the other CPUs to update the watchdog
-Date: Mon, 21 Dec 2026 16:50:26 +0100
-Message-ID: <20261221155109.002703217@linuxfoundation.org>
+	Haoyu Sun <shyliuli@aosc.io>,
+	Hanlu Li <lihanlu@loongson.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>
+Subject: [PATCH 7.3 162/359] LoongArch: Handle faults when saving and restoring FTOP
+Date: Mon, 21 Dec 2026 16:51:02 +0100
+Message-ID: <20261221155109.839552547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,67 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Hanlu Li <lihanlu@loongson.cn>
 
-commit 1e8695a6f621a287927d96c57d7a3d5677c7138b upstream.
+commit acd053391ad1e6bd87d83c61b86b390ef9deb113 upstream.
 
-The driver sets up, pings and stops the watchdog on all CPUs with
-on_each_cpu(), but does not wait for the other CPUs. When the module is
-unloaded, it can be freed while another CPU has yet to run the function
-that stops the watchdog there, and start, stop and timeout changes can
-return before every CPU has them.
+Haoyu Sun reported a kernel oops in _save_ftop_context() during signal
+delivery on a Loongson-3B6000. The FTOP store to the user signal frame
+runs with page faults disabled and has no exception table entry. The
+corresponding load on sigreturn has the same problem.
 
-All callers can sleep, so wait for all CPUs.
+Use the existing EX macro for both accesses so the helpers can return
+-EFAULT to the signal code when the user access faults.
 
-Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system's")
-Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
-Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to all cores")
+In a LoongArch KVM guest, a boot-time test observed -EFAULT from both
+helpers. On the kernel with just this fix, all eight FTOP values were
+saved and restored correctly across 64 signal deliveries.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261212233710.415874-5-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
+Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) extension support")
+Reported-by: Haoyu Sun <shyliuli@aosc.io>
+Signed-off-by: Hanlu Li <lihanlu@loongson.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/booke_wdt.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/loongarch/kernel/lbt.S |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/watchdog/booke_wdt.c
-+++ b/drivers/watchdog/booke_wdt.c
-@@ -127,7 +127,7 @@ static void __booke_wdt_set(void *data)
- 
- static void booke_wdt_set(void *data)
- {
--	on_each_cpu(__booke_wdt_set, data, 0);
-+	on_each_cpu(__booke_wdt_set, data, 1);
- }
- 
- static void __booke_wdt_ping(void *data)
-@@ -137,7 +137,7 @@ static void __booke_wdt_ping(void *data)
- 
- static int booke_wdt_ping(struct watchdog_device *wdog)
- {
--	on_each_cpu(__booke_wdt_ping, NULL, 0);
-+	on_each_cpu(__booke_wdt_ping, NULL, 1);
- 
- 	return 0;
- }
-@@ -180,7 +180,7 @@ static void __booke_wdt_disable(void *da
- 
- static int booke_wdt_start(struct watchdog_device *wdog)
- {
--	on_each_cpu(__booke_wdt_enable, wdog, 0);
-+	on_each_cpu(__booke_wdt_enable, wdog, 1);
- 	pr_debug("watchdog enabled (timeout = %u sec)\n", wdog->timeout);
- 
- 	return 0;
-@@ -200,7 +200,7 @@ static int booke_wdt_stop(struct watchdo
- 		return 0;
- 	}
- 
--	on_each_cpu(__booke_wdt_disable, NULL, 0);
-+	on_each_cpu(__booke_wdt_disable, NULL, 1);
- 	pr_debug("watchdog disabled\n");
- 
- 	return 0;
+--- a/arch/loongarch/kernel/lbt.S
++++ b/arch/loongarch/kernel/lbt.S
+@@ -118,7 +118,7 @@ EXPORT_SYMBOL_GPL(_restore_lbt_context)
+  */
+ SYM_FUNC_START(_save_ftop_context)
+ 	x86mftop	t1
+-	st.w		t1, a0, 0
++	EX	st.w	t1, a0, 0
+ 	li.w		a0, 0			# success
+ 	jr		ra
+ SYM_FUNC_END(_save_ftop_context)
+@@ -128,7 +128,7 @@ EXPORT_SYMBOL_GPL(_save_ftop_context)
+  * a0: ftop
+  */
+ SYM_FUNC_START(_restore_ftop_context)
+-	ld.w		t1, a0, 0
++	EX	ld.w	t1, a0, 0
+ 	andi		t1, t1, 0x7
+ 	la.pcrel	a0, 1f
+ 	alsl.d		a0, t1, a0, 3
 
 
