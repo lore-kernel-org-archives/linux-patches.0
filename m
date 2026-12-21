@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874645;
-	b=Vi2DouuVL6U6y/5DYo8QFqw0kKjGaa0Tk3DXHWZjdmDG+I37lhz9XtA1hZzYpcWpGJSl
-	 HTgRgcBKBWvkp1pX6W0kYI8WhQ3Aaewx0QfnGSD8O4fy3ehL6/HvuNybSwRNFHZJ2KbBZ
-	 ILoqgjqRlmONcFCYqMMIv8CW2HZlE9hqBqqT41d0XXIj7SiwHFLya5NioLwj6USSuMUi9
-	 WYdYjrdh7ZfZULVMIBdzuVThLj9beURMzjCUmrnCwwgaTMOjrRVieCL+YV+ExZs0kxWrU
-	 CT/GLwXhHRywRUiG/lLZUHy3fbHJCGdv0gDEjyx/hJg44bL+qMyWliQ3t3gzW9sokNg==
+	t=1797874647;
+	b=idYqPPTWr5WWqW6yvobtHixPebyK0O0vjQBitOvP++8bE2tNfBPfba7WenNaZrisLA3D
+	 2GnyzHJIo4oYMH1tS7RsrF+X46UtVfjX0Ho0qgPKStl78Y3xxmVSYs5HEjQX4pM5CR6rQ
+	 ew02xuocVNlyMGIF8YcWVpvpwwJZkhZAzPaZ7uaTlvVKezELUD9pd9Xh+4Euq3QooFbLY
+	 14cf8gTt5/owGHxKvL0aQev8ES7C5fbvzfNqrsQ6Xxj/UzsjO9g8JrdLpCDq22GvhtF3P
+	 9uF0yMy/A953UeJhVXzkVv+V1DKhQqvMbBtarpxiazOJ5epbt8xoLJ+DrjJ++PhQEOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874647;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
-	b=PUcT3ZAdVBthkVcBow2wDQltwQvrkjw/2uw9hKDp6JW/rF49Jns/C6Lbx8XbhUT/1lfZ
-	 oK9QhDdo41uatTFRh7ZVCMXRDovSs5uDSc/ImgUNACL5HIgOjyyLI1TykQWdVmS1iRqyg
-	 0XoZi8KnpKUb9gF2BN8FUhrJGXOYwbsB1JRiWJEz8WsGYe4t9dbjeENU3PQ+UCzO6xbZN
-	 4QgPDdHirkg/g9OBpWSPlpWr7isaMqMxxJyDOEw9NwFFw29xvHhv5qIqMmjR2cRnRYxJ4
-	 bUVXCmoLy0l0dXZhO6H5eMJIY/Dz8nsLkP7ChGiw7NDu9nb/bhwj/12QzSOEttEJ3Sw==
+	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
+	b=hAO51Z5TuLxtusyi4oPfHDSauQLZf4cHMLFYZRCNnrcdZkldpi2s/eMSRR/ANETODcNC
+	 Q/MFnLn+AVtyHqQkIv0HlpBzDFwDnuF3qY8mo48CU1VyRhinj2qILbE3pefyiMZf3912o
+	 HMIsSvoTNnqkZitzyBN5DcohEsLrq2ZAJGP/Hl7z9cJWvyxdiCxgvtMLWd1DUcf8+84FI
+	 5q3PCNfs/xXdYDRQzd5CTpnhfwiluvbTcvsJV4hQtTV1yqqqduAEro4xQzzVoShsiLZmZ
+	 +nth8Iak85O+oUWZn0we6i4VygIg0XnZhl6hcmV9a5v86/FwpIxM7P5auzhvDe2jBEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F80960B2E8D;
-	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A6A60B2EA1;
+	Mon, 21 Dec 2026 17:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237131F000DC;
-	Mon, 21 Dec 2026 17:37:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjGexm3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067241F008B3;
+	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874645;
-	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
+	s=k20260515; t=1797874647;
+	bh=0DPRjvs/3s/8GOk+2aocRzg+5vs9VNNsatyg4scDeFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QRAp2XtqfNYy75UfDDvqb8CS2E9fnowRqf1FGqnl2MoehSUKjdD9HnRDa1ZcvGDco
-	 e+1IvRCVn1myJJvE9yn9PyWIKEcxjo+LpGHUv6NgoHUHH884x3RF5rS0hd1eMpG6ot
-	 3IhK7G9Ut84Lr7a1v9OA+zbC+MZ4dcd9KruoUosBu3jUICc8gbk7dnWnBLyt6dffRc
-	 5LRBMc3l3lTCQi84mIxsV8x6UPzuxbIWoK7yq/RzACQMdWLrRie5ZaccD8P/cEel9P
-	 pMpbC7t76HsWEgDpMAngFOtZWCZNZgRqWtVtvtKAFAtkKQPQNqrDBP51bQOmhmUrrI
-	 dorPCii41T+IA==
+	b=gjGexm3iPlewAjrcPRqGede6vBPlL6U9YrrKSADXx7us/SSAJwlwsKVZESvfUB8z7
+	 k7o0Fc0fhXVyYCkNpMDlFULqFLqxQa4jv3dvxH6jZsFRrLsiYLs+PFsTiiV+r4Bl16
+	 JxAsTlVYhDafZ6KJOlrqioKtnHy+OrvJmkfttUAd3ZCDbfs93QmsJSaciX9NSLw47k
+	 7shh7VS9g1sMKVfDm7SLRUDqYXfv0qzorps7Sa+B7VJR64+YQ8noDm191UjxkdhoC6
+	 DnU//0xkeCEo5AEG6exeUVpJuICgAKThCXRBJUtgm6I+3JL4Kkq63nKHVgTPoL4NkR
+	 f/LWe1MyhAGBA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: yinguobing <yinguobing@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	bbrezillon@kernel.org,
-	arno@natisbad.org,
-	schalla@marvell.com,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx2 - use crypto_memneq() to check HMAC for cipher_null authenc
-Date: Mon, 21 Dec 2026 12:01:37 -0500
-Message-ID: <20261221171316.1184659-782-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/realtek: Add quirk for Huawei WRT-WX9 (ALC256, 19e5:320d)
+Date: Mon, 21 Dec 2026 12:01:38 -0500
+Message-ID: <20261221171316.1184659-783-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,385 +71,329 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
+From: yinguobing <yinguobing@gmail.com>
 
-[ Upstream commit aaab22844300556823474f57aa7622e87606afb0 ]
+[ Upstream commit 7f5672dc187d2b14dbe06374011c4b9e10b04532 ]
 
-validate_hmac_cipher_null() compares the computed and received HMAC
-with memcmp(), which short-circuits on the first differing byte and
-leaks tag-match length via timing. Use crypto_memneq() instead.
+On the Huawei MateBook WRT-WX9 whose ALC256 codec reports subsystem ID
+19e5:320d, headphone jack presence detection never works: the
+"Headphone Jack" control stays off, PipeWire keeps the speaker route
+active, and audio plays from the internal speakers and the headphones at
+the same time.  Unplugging the headphones leaves the speakers working, so
+only insertion detection is broken.
 
-Because for cipher_null the validated payload is un-encrypted, this
-valid prefix leak allows for authenticated message forgery.
+The existing quirk for this machine family is registered for 19e5:320f
+only, so this variant receives no fixup at all.  ALC256 on this board
+needs ALC269_FIXUP_HEADSET_MODE; without it the codec's jack detection is
+never enabled and GET_PIN_SENSE on the headphone pin (0x21) always reads 0.
 
-Assisted-by: gregkh_clanker_t1000
-Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Verified on the affected machine by booting with
+snd-hda-intel.model=headset-mode, which applies the same fixup: the
+"Headphone Jack" control then reports "on" when a plug is inserted,
+GET_PIN_SENSE on pin 0x21 returns 0x80000000, the "Headphones" port
+becomes available in PipeWire, and the speaker is muted automatically on
+insertion.  HDMI audio profiles and the internal microphone keep working.
+
+Add a SND_PCI_QUIRK entry for 19e5:320d using ALC269_FIXUP_HEADSET_MODE.
+
+Signed-off-by: yinguobing <yinguobing@gmail.com>
+Link: https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The OcteonTX2 cipher-null HMAC check in this tree still uses `memcmp()`.
-That leaks how much of the tag matched and, because the payload is not
-encrypted, lets an attacker forge an authenticated message. The
-replacement is a four-line switch to `crypto_memneq()` and applies
-cleanly here.
+**Backport `7f5672dc187d` to the checked-out v7.3.6 tree.** On the
+affected Huawei WRT-WX9, plugging in headphones leaves the internal
+speakers playing. The reporter verified that the existing `headset-mode`
+fixup restores jack detection and speaker muting. This tree has that
+fixup and the ALC256 driver, but lacks the `19e5:320d` entry that
+selects it. I verified that the one-line change merges and compiles
+locally. [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7q
+cwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) · [Local quirk
+table](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** Record: [crypto: octeontx2] [use] [constant-time HMAC
-compare in `validate_hmac_cipher_null()` for
-`authenc(hmac(sha*),ecb(cipher_null))`]. The verb is “use”, but the body
-is a security fix.
+- **1.1 Record:** Subsystem `ALSA: hda/realtek`. Action `Add`. The
+  commit maps the Huawei WRT-WX9 subsystem ID `19e5:320d` to
+  `ALC269_FIXUP_HEADSET_MODE`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: yinguobing
+  <yinguobing@gmail.com>`, `Link:` to the submission, and `Signed-off-
+  by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes:`, `Reported-
+  by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc:` trailers.
+  The author supplied the hardware test in the submission. [Original sub
+  mission](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMT
+  pXGSTVK_k9J6Svg@mail.gmail.com)
+- **1.3 Record:** With headphones inserted, pin `0x21` returned `0`, the
+  ALSA jack control stayed off, and PipeWire kept the speaker route
+  active. With `snd-hda-intel.model=headset-mode`, the pin returned
+  `0x80000000`, the jack control switched on, and the speakers muted.
+  Unplugging restored speaker output. The internal microphone and HDMI
+  profiles still worked. The commit gives no kernel version. The
+  original report identifies `7.0.0-38-generic` as the test kernel.
+  [Hardware measurements](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qc
+  wndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
+- **1.4 Record:** The subject describes a table addition. Its purpose is
+  an explicit functional fix for headphone insertion and audio routing.
 
-**Step 1.2:** Tags present:
-- `Assisted-by: gregkh_clanker_t1000` (same tag is on this author’s
-  other AEAD `crypto_memneq` commits already in this tree)
-- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
-- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` (crypto
-  maintainer)
+### Phase 2 — Diff
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-`Link:`, or `Cc: stable@`. That absence is expected for this review and
-is not a reason to reject the patch.
+- **2.1 Record:** `sound/hda/codecs/realtek/alc269.c` changes by
+  **+1/−0**. The sole hunk adds an initializer to `alc269_fixup_tbl[]`.
+  It changes no function.
+- **2.2 Record:** Before the change, the table has a WRT-WX9 entry for
+  `19e5:320f` only. Afterward, `19e5:320d` selects the same fixup as the
+  tested `headset-mode` override. The change acts during normal codec
+  probe. [Quirk table](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8496) · [Model
+  mapping](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8649)
+- **2.3 Record:** The bug is a missing board-specific audio quirk. One
+  detail qualifies the commit message’s statement that the board
+  receives no fixup at all. The local tree has a Huawei vendor fallback
+  for `ALC255_FIXUP_MIC_MUTE_LED`. That fallback supplies no headset-
+  mode handling. The proposed headset fixup also chains the microphone-
+  mute LED fixup. [Vendor fallback](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:8637) · [Fixup
+  chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:4897)
+- **2.4 Record:** The change is surgical. `SND_PCI_QUIRK` uses an exact
+  vendor and a `0xffff` subsystem-device mask. The `320f` variant
+  retains its own pin configuration. The main residual uncertainty is
+  hardware coverage: the report documents one `320d` machine. [Quirk
+  definition](/home/sasha/linux-cve/include/sound/core.h:433) · [ID
+  matcher](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:924)
 
-**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
-computed and received HMAC with `memcmp()`, which returns on the first
-differing byte and leaks the matching-prefix length through timing. With
-`ecb(cipher_null)` the payload is plaintext, so that leak is an oracle
-for forging a valid authentication tag. Symptom: authenticated-message
-forgery. No kernel version range is named. Root cause, as stated by the
-author: short-circuiting tag compare on the null-cipher path.
+### Phase 3 — Git history
 
-**Step 1.4:** Record: This is not a disguised cleanup. The message
-states the bug, the leak, and the forgery consequence directly.
+- **3.1 Record:** Blame attributes the neighboring Huawei entries to
+  `aeeb85f26c3bb`, the Realtek driver split. Following the old path
+  identifies `cbcdf8c4d35cd` as the original `320f` quirk, present by
+  v6.0 and in local `HEAD`. Neither commit establishes when the `320d`
+  hardware first needed its own entry. The earliest verified failure in
+  this investigation is the reporter’s test kernel.
+- **3.2 Record:** The candidate has no `Fixes:` target. Inspection of
+  `cbcdf8c4d35cd` confirms that it handled only `320f`.
+- **3.3 Record:** The recent file history includes independent headset,
+  speaker, and LED fixes. Nearby upstream commit `f82a447ceebd1` handles
+  a different Huawei machine and ID, `1e83:3e21`. The candidate uses
+  none of its additions.
+- **3.4 Record:** The author-scoped HDA history through the candidate
+  returned this submission only. `MAINTAINERS` lists Takashi Iwai and
+  Jaroslav Kysela for sound. Iwai signed the commit and replied to the
+  submission. [Sound maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610) · [Iwai’s
+  reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
+- **3.5 Record:** The local tree supplies the quirk macro, table, fixup
+  ID, callback, and chained LED fixup. The patch references no
+  prerequisite commit. Its one-line effect was independently verified
+  against the local file.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list investigation
 
-**Step 2.1:** Record: One file,
-`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` (+4/−3). Adds
-`#include <crypto/utils.h>` and changes the compare in
-`validate_hmac_cipher_null()`. Single-file surgical fix.
+- **4.1 Record:** `b4 dig` found the original submission by author and
+  subject after its exact patch-ID lookup failed. The attachment adds
+  the same line with different surrounding context. `b4 dig -a` found
+  one revision, v1. The recovered thread consists of the submission and
+  Iwai’s acceptance reply. Neither message contains a change request,
+  objection, or stable nomination. [Submission](https://patch.msgid.link
+  /CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com) ·
+  [Reply](https://lore.kernel.org/all/8733tlsw8y.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` and the message headers identify `alsa-
+  devel`, `linux-sound`, Takashi Iwai, and Jaroslav Kysela as
+  recipients. Iwai replied. The thread contains no independent hardware-
+  test report.
+- **4.3 Record:** One reporter identified the laptop and codec subsystem
+  ID `0x19e5320d` and provided before-and-after ALSA, pin-sense, and
+  PipeWire observations. The demonstrated failure is simultaneous
+  speaker and headphone playback during ordinary use. [Original hardware
+  report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZNxA4R1FMTp
+  XGSTVK_k9J6Svg@mail.gmail.com)
+- **4.4 Record:** The posting has one patch attachment. Revision,
+  subject, and author searches found the same thread. No companion patch
+  was identified.
+- **4.5 Record:** The stable-archive search returned no match for
+  `19e5:320d`. The broader WRT-WX9 search found older messages whose
+  diffs specify `320f`. I found no stable-specific objection or
+  nomination for this variant.
 
-**Step 2.2:** Record: Before, a successful null-cipher decrypt compared
-`hmac_calc` and `hmac_recv` with `memcmp()` over
-`crypto_aead_authsize()` and returned `-EBADMSG` on mismatch. After, the
-same compare uses `crypto_memneq()`, which returns 1 on mismatch and 0
-on match, so the `-EBADMSG` / success result is unchanged. Affected
-path: AEAD decrypt completion when `req_type ==
-OTX2_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false. Encrypt and non-
-null ciphers do not call this function.
+### Phase 5 — Code semantics
 
-**Step 2.3:** Record: [memory-safety / cryptographic side channel].
-`memcmp()` stops at the first mismatch. `crypto_memneq()`
-(`lib/crypto/memneq.c`) XORs the whole tag and uses `OPTIMIZER_HIDE_VAR`
-so the compiler cannot restore an early exit. Tag length is public
-(`authsize`); only the tag bytes are secret. Buffers are `u8
-hmac_calc[64]` and `u8 hmac_recv[64]`. The AEAD core rejects `authsize >
-maxauthsize`, and these algorithms’ max is at most `SHA512_DIGEST_SIZE`
-(64), so the length is in range for both the old and new compare.
+- **5.1 Record:** The only changed object is `alc269_fixup_tbl[]`. The
+  existing functions relevant to the decision are `alc269_probe()`,
+  `snd_hda_pick_fixup()`, and `alc_fixup_headset_mode()`. [Probe and
+  table lookup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9458)
+- **5.2 Record:** The local driver registers codec ID `0x10ec0256` as
+  ALC256 and uses `alc269_probe()` as its probe callback. That callback
+  passes the model list and quirk table to `snd_hda_pick_fixup()`. The
+  matching code checks the codec subsystem ID as a fallback, so the
+  codec ID pair supplied by the reporter is relevant even though the
+  initializer is named `SND_PCI_QUIRK`. [ALC256
+  registration](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:9537) · [Subsystem-ID
+  lookup](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:1020)
+- **5.3 Record:** `alc_fixup_headset_mode()` sets the headset pin-
+  parsing flags before probe, installs the headset and automute hooks
+  during probe, and updates headset state at initialization.
+  `alc_update_headset_mode()` reads jack presence and updates the
+  outputs. [Fixup implementation](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2130) · [Headset-state
+  handling](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2035)
+- **5.4 Record:** A physical insertion reaches the HDA jack-event
+  handler. The registered headphone callback dispatches the Realtek
+  automute hook, which updates headset state and outputs. ALSA reports
+  the jack state to userspace. The reporter observed the resulting
+  PipeWire route change. [Jack-event dispatch](/home/sasha/linux-
+  cve/sound/hda/common/jack.c:731) · [Callback
+  registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4730) ·
+  [Realtek callback](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/realtek.c:2102)
+- **5.5 Record:** The neighboring Huawei entries select board-specific
+  fixups. In particular, `320f` uses
+  `ALC256_FIXUP_ASUS_MIC_NO_PRESENCE`, which overrides a microphone pin.
+  Keeping separate exact entries preserves that distinction. [Huawei
+  entries](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496)
+  · [`320f` pin fixup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:5878)
 
-**Step 2.4:** Record: Obviously correct and semantics-preserving. No new
-API, no lock, no change to the error code. Extra work is a full scan of
-at most 64 bytes. Regression risk is negligible. `__crypto_memneq` is
-`EXPORT_SYMBOL`, and the driver is `tristate`, so a modular build can
-call it.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile confirms 7.3.6. The target driver and
+  headset-mode mapping exist, and a sound-tree search found no
+  `19e5:320d` entry. [Kernel version](/home/sasha/linux-cve/Makefile:2)
+  · [Local fixup](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/alc269.c:4897)
+- **6.2 Record:** The upstream diff fails ordinary `git apply --check`
+  because its trailing context includes a `19e5:3e13` entry absent
+  locally. **No prerequisite is needed.** The original email attachment
+  passes `git apply --check`, and a three-way file merge of the upstream
+  commit against local source succeeds with exactly one insertion. The
+  resulting `alc269.o` compiled against the local prepared tree.
+- **6.3 Record:** The current table and path-limited history contain the
+  `320f` fix and the vendor LED fallback. Neither maps `320d` to headset
+  mode. I found no equivalent local fix.
 
-**Step 3.1:** Record: `git blame` shows the `memcmp` lines come from
-`6f03f0e8b6c8` (Srujana Challa, 2021-01-22), “crypto: octeontx2 -
-register with linux crypto framework”. `aead_request_ctx_dma()` on the
-line above is from `d887dec105cd` (Herbert Xu, 2022-12-09). Both commits
-are ancestors of `HEAD`. The compare itself has not changed since the
-driver registered these algorithms.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** No `Fixes:` tag. The introducing commit is the one in step
-3.1, and it is in this tree.
+- **7.1 Record:** **PERIPHERAL** in reach. The change is in ALSA’s
+  Realtek HDA codec driver and selects behavior by subsystem ID. The
+  ALC269-family driver is built under `CONFIG_SND_HDA_CODEC_ALC269`.
+  [Kconfig](/home/sasha/linux-cve/sound/hda/codecs/realtek/Kconfig:45) ·
+  [Build rule](/home/sasha/linux-
+  cve/sound/hda/codecs/realtek/Makefile:20)
+- **7.2 Record:** The last 20 local Realtek-directory commits show
+  active maintenance, including fixes for headset microphones, internal
+  speakers, and mute LEDs.
 
-**Step 3.3:** Record: Recent history of this file is unrelated (engine-
-group lookup, authenc setkey, DMA alignment, `request_complete`
-helpers). Nothing in that history replaces this compare. Standalone
-patch, not “patch X/Y”.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Record: David C.C.M. Gall is not the OcteonTX2 maintainer.
-Three earlier commits by the same author are already in this tree, all
-committed 2026-08-15 and signed off by Herbert Xu:
-- `7064af16d2b41` crypto: sa2ul - use `crypto_memneq()` to compare AEAD
-  tag
-- `353b3a85136f2` crypto: keembay - use `crypto_memneq()` to compare GCM
-  AEAD tags
-- `ff2ac77a034e0` crypto: keembay - use `crypto_memneq()` to compare CCM
-  AEAD tags
+- **8.1 Record:** The demonstrated affected population is users of a
+  Huawei WRT-WX9 with the ALC256 codec reporting `19e5:320d`, on kernels
+  using this driver.
+- **8.2 Record:** Ordinary headphone insertion is sufficient. The
+  reporter found the failure repeatable. A user needs physical access to
+  the jack and no administrative operation to encounter the symptom.
+  [Hardware report](https://patch.msgid.link/CA+2LKoO7He4DciWnx7qcwndwpZ
+  NxA4R1FMTpXGSTVK_k9J6Svg@mail.gmail.com)
+- **8.3 Record:** **MEDIUM** severity. The speakers play audio the user
+  routed to headphones, and automatic switching fails. The report
+  documents a functional audio regression with directly observable
+  output.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The change restores expected behavior on every insertion for
+  the reported machine. An exact match selects an existing, hardware-
+  tested fixup, and that fixup retains the Huawei LED handling.
 
-This OcteonTX2 change is the same fix pattern. It is not in this tree:
-`git log --grep=crypto_memneq -- drivers/crypto/marvell/octeontx2/` is
-empty, and the file still calls `memcmp()`.
+### Phase 9 — Synthesis
 
-**Step 3.5:** Record: No prerequisite series. `crypto_memneq()` has been
-in `lib/crypto/memneq.c` since `6bf37e5aa90f` and is what
-`crypto/authenc.c` already uses for the generic decrypt check
-(`crypto_memneq(ihash, ahreq->result, authsize)`). The patch applies to
-the blob that is checked out:
-`HEAD:drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` is
-`8d9f394d6b50e…`, the same index as the diff.
+- **9.1 Record:** Evidence for backporting includes measured hardware
+  behavior, a missing local ID, equivalence to the tested model
+  override, maintainer acceptance, and a successful local object build.
+  The practical limitation is a context mismatch in the upstream diff.
+  The posted attachment and three-way merge both resolve it. The first
+  affected release, behavior on additional `320d` units, and a hardware
+  boot of the patched v7.3.6 tree remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules explicitly include hardware quirks that fix a real
+  user problem. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-The older `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` still has
-the same `memcmp` in its own `validate_hmac_cipher_null()`. This commit
-does not touch that driver. That leftover is not a dependency and does
-not make this fix incorrect.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Exact ID maps to the fixup
+tested on the affected laptop. The merged source compiles locally. |
+| Fixes a real user bug | PASS | ALSA jack state, codec pin sense,
+PipeWire routing, and audible output were checked. |
+| Fixes an important issue | PASS | Repeatable loss of speaker
+automuting during normal headphone use qualifies as a hardware quirk. |
+| Small and contained | PASS | One table entry, one file, +1/−0. |
+| No new feature or API | PASS | Reuses an existing fixup and codec
+driver. |
+| Can apply to this tree | PASS | Posted attachment applies directly.
+Three-way merging the upstream change produces the same insertion. |
 
-## Phase 4: Mailing list
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  audio quirk** in an existing driver.
+- **9.4 Record:** The technical evidence supports backporting this
+  single entry to v7.3.6.
 
-**Step 4.1:** Record: Submitted Sat, 15 Aug 2026, Message-ID `<aoCdBZ-
-kLQ0rciFi@david.gall>`, archived at https://lists.openwall.net/linux-
-kernel/2026/08/15/570 and https://patchew.org/linux/aoCdBZ-
-kLQ0rciFi@david.gall/. Herbert Xu replied Fri, 4 Sep 2026: “Patch
-applied. Thanks.” (https://lists.openwall.net/linux-
-kernel/2026/09/04/1024). One revision only. No NAK, no requested
-changes, no `Cc: stable` line in the body. `lore.kernel.org` returned
-403, so the lore URL itself was not fetched; the openwall copy is the
-full thread.
+### Verification
 
-`b4 dig -c` was not run: this commit is not in the local repository, so
-there is no hash to pass. The openwall thread is the original
-submission.
-
-**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan (Marvell),
-Herbert Xu, David S. Miller, `linux-crypto`, `linux-kernel`. Cc:
-`gregkh@linuxfoundation.org`. The crypto maintainer applied it. No other
-review mail is in the thread.
-
-**Step 4.3:** No `Reported-by:` and no bug-tracker link. The report is
-the patch itself (code inspection), consistent with the author’s other
-tag-compare fixes.
-
-**Step 4.4:** Record: Not a multi-patch series. The Aug 2026
-keembay/sa2ul commits are the same class of fix and are already in 7.3;
-this one was applied on 4 Sep 2026, after that batch, and missed v7.3
-(tagged 2026-10-18).
-
-**Step 4.5:** Record: No stable-list discussion found. A lore stable
-search returned 403. Nothing in the openwall thread says the patch was
-rejected for stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1:** Record: `validate_hmac_cipher_null()` only. The include is
-file-scope.
-
-**Step 5.2:** Record: Sole caller is `otx2_cpt_aead_callback()`, and
-only when the CPT completion status is 0, `req_type ==
-OTX2_CPT_AEAD_ENC_DEC_NULL_REQ`, and the request is a decrypt. That
-callback is installed by `cpt_aead_enc_dec()`. Null decrypt entry points
-are `otx2_cpt_aead_null_decrypt()`, wired as `.decrypt` for:
-- `authenc(hmac(sha1),ecb(cipher_null))` (`cpt_hmac_sha1_ecb_null`)
-- `authenc(hmac(sha256),ecb(cipher_null))`
-- `authenc(hmac(sha384),ecb(cipher_null))`
-- `authenc(hmac(sha512),ecb(cipher_null))`
-
-Priority is 4001, so once the CPT VF probes and `cpt_register_algs()`
-runs, these names prefer this driver over generic `authenc`. Call
-context is the async completion path, then `crypto_request_complete()`.
-
-**Step 5.3:** Record: The function reads the request transform and DMA
-request context and compares the two HMAC buffers. On decrypt,
-`create_aead_null_output_list()` copies the received tag from the source
-scatterlist into `hmac_recv` and points the CPT output at `hmac_calc`.
-The hardware produces the tag; software decides accept or `-EBADMSG`.
-Non-null AEAD leaves that check to the hardware and does not use this
-function.
-
-**Step 5.4:** Record: Reachable from any crypto-API user of those four
-names after the OcteonTX2 CPT VF has registered them
-(`otx2_cpt_crypto_init()` from the VF probe). That includes in-kernel
-IPsec (ESP-NULL + HMAC) and `AF_ALG`. An unprivileged local `AF_ALG`
-user picks the key, so forging against that key is meaningless. The
-security-relevant oracle is verification under a key the attacker does
-not know, typically ESP-NULL on this offload. A remote sender can submit
-packets; whether the few-nanosecond `memcmp` gap is visible through CPT
-plus interrupt jitter is not demonstrated in the thread. The leak is
-still the one the generic stack already closed: `crypto/authenc.c` uses
-`crypto_memneq` for the same check, and this driver replaces that
-implementation at priority 4001.
-
-**Step 5.5:** Record: The same `memcmp` remains in
-`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` (OcteonTX v1,
-introduced by `10b4f09491bf` in 2020). No other `memcmp` of these HMAC
-fields exists in the OcteonTX2 driver.
-
-## Phase 6: This tree
-
-**Step 6.1:** Record: Local tree is v7.3.6 (`git describe HEAD`,
-`Makefile` `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`, tag date of
-v7.3 is 2026-10-18). The buggy `memcmp` is present at
-`otx2_cptvf_algs.c:93`. The bug has been in the driver since it gained
-these algorithms in 2021.
-
-**Step 6.2:** Record: Clean apply. The checked-out blob hash matches the
-patch index `8d9f394d6b50e`, and the surrounding lines match the hunk.
-`include/crypto/utils.h` provides `crypto_memneq()`.
-
-**Step 6.3:** Record: No earlier fix for this compare in this file. The
-generic `authenc` path is already constant-time; this hardware path is
-not.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** Record: [drivers/crypto, Marvell OcteonTX2 CPT]
-[PERIPHERAL hardware, IMPORTANT for machines that offload IPsec to it].
-`CRYPTO_DEV_OCTEONTX2_CPT` depends on `ARCH_THUNDER2 || COMPILE_TEST`,
-`PCI_MSI`, `64BIT`, and `NET_VENDOR_MARVELL`. `COMPILE_TEST` only builds
-it; the algorithms register when a CPT device probes.
-
-**Step 7.2:** Record: The file is still actively maintained (engine-
-group rework and an authenc setkey fix are among the last 20 commits),
-but this compare has been stable since 2021.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Record: Driver-specific and config-specific. Users of
-OcteonTX2 CPT who decrypt with `authenc(hmac(sha*),ecb(cipher_null))`.
-That is the standard ESP-NULL integrity suite, and the driver registers
-it on purpose. Everyone else is unaffected.
-
-**Step 8.2:** Record: Trigger is a null-cipher AEAD decrypt whose CPT
-completion status is success. Common on hosts that use this offload for
-ESP-NULL; absent otherwise. A remote packet sender can hit the IPsec
-path. A local user can hit `AF_ALG` only with a key they chose. The
-timing window is real in the CPU compare, and small next to hardware
-completion latency. No public reproducer is attached to the patch.
-
-**Step 8.3:** Record: [authenticated-message forgery via a tag-prefix
-timing oracle] [HIGH]. Not a crash or a memory-corruption bug. If the
-oracle is usable, tag recovery is linear in the tag length (256 tries
-per byte) instead of exponential, and the recovered tag authenticates
-attacker-chosen plaintext. Failure result stays `-EBADMSG`.
-
-**Step 8.4:** Record: Benefit is high for those platforms because
-loading this driver currently replaces a constant-time generic verify
-with a short-circuit one. Risk is very low: same result, at most 64
-extra bytes of compare, no API or locking change. Benefit outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1:** For: real MAC-verify side channel; forgery is explained
-and is specific to unencrypted cipher-null; generic `authenc` already
-uses `crypto_memneq`; crypto maintainer applied the patch; same
-author/maintainer pattern is already in 7.3 for other drivers; bug
-present since 2021; patch matches this blob exactly; no functional
-behavior change.
-
-Against: no `Reported-by`, no measured exploit, and CPT completion
-jitter may hide a remote timing signal; only four algorithms on one
-vendor’s CPT; the v1 OcteonTX driver keeps the same bug. None of that
-makes this patch unsafe or unnecessary.
-
-Unresolved: lore.kernel.org fetches returned 403, so the lore copy of
-the thread was not read (openwall has the same messages). No proof the
-timing delta is observable over CPT latency. Upstream commit hash was
-not in this repository, so `b4 dig -c` was not run.
-
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
-   != 0`. Maintainer applied it. No separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Null-cipher decrypt on
-   this offload accepts or rejects the tag with a leaking compare. Users
-   of that offload lose the guarantee generic `authenc` already
-   provides.
-3. Important issue? PASS. Security: tag forgery on unencrypted
-   authenticated data. Severity HIGH, not a panic.
-4. Small and contained? PASS. One function, +4/−3, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Blob `8d9f394d6b50e` is the file in
-   v7.3.6, and `crypto_memneq()` is already exported.
-
-**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
-documentation exception. It qualifies as a normal security bugfix.
-
-**Step 9.4:** Backport it to this 7.3.6 tree. The null-cipher HMAC check
-is the software substitute for what generic `authenc` does with
-`crypto_memneq`, it has been wrong since the driver was added, and the
-fix does not change success or failure results.
-
-## Verification
-
-- [Phase 1] Parsed subject and body: timing leak in
-  `validate_hmac_cipher_null()`, forgery because cipher-null leaves the
-  payload unencrypted. Tags: two Sign-offs plus `Assisted-by:
-  gregkh_clanker_t1000`. No `Fixes:`, `Reported-by:`, `Cc: stable`, or
-  `Link:`.
-- [Phase 2] Diff matches the tree: `memcmp` at `otx2_cptvf_algs.c:93-95`
-  becomes `crypto_memneq`; include `crypto/utils.h`. `crypto_memneq()`
-  returns 1 if unequal (`include/crypto/utils.h`). `__crypto_memneq()`
-  does not early-exit (`lib/crypto/memneq.c`). HMAC buffers are 64 bytes
-  (`otx2_cptvf_algs.h:110-111`). `crypto_aead_setauthsize()` rejects
-  `authsize > maxauthsize` (`crypto/aead.c:69-70`).
-- [Phase 3] `git blame -L 84,99`: `memcmp` from `6f03f0e8b6c8`
-  (2021-01-22). `git merge-base --is-ancestor` confirms that commit and
-  `d887dec105cd` are in `HEAD`. `git log --grep=crypto_memneq --
-  drivers/crypto/marvell/octeontx2/` is empty. Same author’s
-  sa2ul/keembay commits `7064af16d2b41`, `353b3a85136f2`,
-  `ff2ac77a034e0` are in this tree. Identical `memcmp` still in
-  `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c:108`.
-- [Phase 3] Generic compare already constant-time:
-  `crypto/authenc.c:246`.
-- [Phase 4] Openwall: patch `<aoCdBZ-kLQ0rciFi@david.gall>` (15 Aug
-  2026); Herbert Xu “Patch applied” (4 Sep 2026). Single version, no
-  NAK. Recipients include Marvell authors, Herbert Xu, David Miller,
-  linux-crypto; Cc gregkh. lore.kernel.org fetch: 403. No stable-list
-  thread found.
-- [Phase 5] Call chain from the file: `otx2_cpt_aead_null_decrypt` →
-  `cpt_aead_enc_dec(NULL_REQ, decrypt)` → callback →
-  `validate_hmac_cipher_null`. Algorithms registered in
-  `cpt_register_algs()` at priority 4001, from VF probe via
-  `otx2_cpt_crypto_init()`. Received tag copied in
-  `create_aead_null_output_list()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; v7.3
-  tagged 2026-10-18. File blob
-  `8d9f394d6b50ea0680653ff44423adb249672625` matches the patch index.
-  Kconfig: `CRYPTO_DEV_OCTEONTX2_CPT`.
-- [Phase 8] Failure mode is tag forgery on plaintext, not an oops.
-  Timing exploitability across CPT latency is UNVERIFIED (no reproducer
-  in the thread). That uncertainty does not change the result: the fix
-  is the same primitive the generic path already requires, and it cannot
-  change accept/reject behavior.
-- UNVERIFIED: upstream git SHA (commit is not in this clone).
-  UNVERIFIED: a measured end-to-end timing exploit. UNVERIFIED:
-  lore.kernel.org HTML (403); openwall was used instead.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified `7f5672dc187d` by path-limited subject search and read
+its full Git message. Compared its subject, trailers, claimed mechanism,
+and test results with the original email. |
+| 2 | Inspected the commit diff, blob pair, and `--numstat`. Confirmed
+one initializer, +1/−0. Read the exact-match macro, sibling entry,
+vendor fallback, and fixup chain. |
+| 3 | Blamed the Huawei rows and model mapping. Read the driver split,
+original `320f` commit, and neighboring Huawei commit. Used `merge-base
+--is-ancestor` to verify the sibling’s history. Checked file, author,
+and fixup-related history with path limits and read `MAINTAINERS`. |
+| 4 | Ran `b4 dig` normally and with `-a`, `-w`, and `-m`. Read both
+recovered messages, original headers, and the attachment. The public web
+fetch failed. The b4 archive service supplied the thread and the
+subject, author, and stable-list search results. |
+| 5 | With semcode unavailable, searched local source and read HDA
+driver binding, probe, PCI/codec matching, fixup dispatch, jack
+callbacks, output muting, and sibling quirks. Confirmed that
+`0x80000000` is the HDA pin-presence bit. [Presence
+definition](/home/sasha/linux-cve/include/sound/hda_verbs.h:415) |
+| 6 | Checked `HEAD`, the Makefile, target-file contents, and relevant
+history. Tested the upstream diff, a reduced-context diff, the original
+attachment, and a three-way merge. Confirmed the merged file differs by
++1/−0 and compiled it as an isolated x86-64 object. The checkout’s saved
+configuration disables the Realtek driver, so this was an object-level
+build check. |
+| 7–8 | Read the driver Kconfig and Makefile and inspected 20 local
+subsystem commits. Grounded the reach and severity assessment in the
+exact ID match, normal jack-event path, and reporter’s measurements. |
+| 9 | Checked the six criteria against the local stable rules.
+**Unverified:** the first affected kernel, further affected units, and
+runtime behavior of a patched v7.3.6 kernel on the laptop. Runtime
+evidence comes from the reporter’s equivalent-fixup test. |
 
 **YES**
 
- drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-index 8d9f394d6b50e..3ccf17d031c68 100644
---- a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-+++ b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
-@@ -11,6 +11,7 @@
- #include <crypto/xts.h>
- #include <crypto/gcm.h>
- #include <crypto/scatterwalk.h>
-+#include <crypto/utils.h>
- #include <linux/sort.h>
- #include <linux/module.h>
- #include "otx2_cptvf.h"
-@@ -90,9 +91,9 @@ static inline int validate_hmac_cipher_null(struct otx2_cpt_req_info *cpt_req)
- 	req = container_of(cpt_req->areq, struct aead_request, base);
- 	tfm = crypto_aead_reqtfm(req);
- 	rctx = aead_request_ctx_dma(req);
--	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
--		   rctx->fctx.hmac.s.hmac_recv,
--		   crypto_aead_authsize(tfm)) != 0)
-+	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
-+			  rctx->fctx.hmac.s.hmac_recv,
-+			  crypto_aead_authsize(tfm)))
- 		return -EBADMSG;
- 
- 	return 0;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index d78d166aeeab8..82828e4b356fb 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8684,6 +8684,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1854, 0x0490, "LG Gram Style 14 (14Z90RS)", ALC298_FIXUP_LG_GRAM_STYLE_14),
+ 	SND_PCI_QUIRK(0x1854, 0x0554, "LG gram 16 (16Z90TR)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
+ 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
++	SND_PCI_QUIRK(0x19e5, 0x320d, "Huawei WRT-WX9", ALC269_FIXUP_HEADSET_MODE),
+ 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
 -- 
 2.53.0
 
