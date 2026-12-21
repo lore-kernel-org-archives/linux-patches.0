@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875006;
-	b=gF07DgdI3DE9vA3MIHT+3+XT3Q58dKEChux3XljWOqCoTwsgJRSyHJvIj266ePHJdp7z
-	 Hwe64u3muYozVDImv8KbtbZOWExEeW5/VLwy1r6CMvYICXNjRALG1yGZrsR2wVAK1ZF02
-	 NeftgNPHmTKSx1u8sFDgyNjuF+R29Bzx/N2MidA5Wh9+8yaNR7BBR5ZKqVhc4sFmYDnr1
-	 tu36LYAZodtyWEHZo9ZAM8GvOS+z1D5a84iS5Hpgbd/tu4hjrHKcdz9uMeQcOnY/160Ip
-	 SieSW385WmLW5ktmk6KjQH/Jlj+nxpeLjAUlUOsIxL1Cdbmcg9lWW17ZyMFKdylOZFA==
+	t=1797875008;
+	b=sDstv38IJB24FWLEZrBRO1zIZfwkaQqbdZpi2mP5pGadyO/UYMEaT/TlEusOis1M4WM+
+	 wxleqdXOhUIA7LYjh7fuYQpXPRl71MkWMAAjlUJa4+ufEMSBZ9NXDUFRsMCmA2mGpeeSU
+	 B+xRxJx/sDmlIhB3dv6ZLAq9nVTHhl4l4WgFdDmXV62ssuW7XX96KKsOEli86w9HYA1S9
+	 0RLah/yhqR9OzMozrbKK1qvRdmWquitB2T8qfaGq+tpeBgfcGwKRBIgcOkJKh+C7E7hHb
+	 VFT5I1QvCtARJR3r/C4CkpmODwynxydSMltbvNO/9hZ5/sfFdLL8x12oSw1CJRsWCiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875008;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0TXzv8yc8cHJnGXFfJVPS6ojdi9tKF/QXaGfCxXxVdY=;
-	b=vyVwSOhK4xuylFPR10ztHRn5qwADOq9zvimzWAGh+wE0KsAHvWcWmNyTH/HZr2jtJP8p
-	 7g6Cp/wM6VcT0GI+xBdV76ciJaNNgbkaMDrLwLdJX51mVGAdSO/EpIWiGbeeUBDL2kAs1
-	 owb8N4XjKDnBLGpEZsejyZ/NPVtK/K/8GJCHZ8eHOLFCdB4NgQ99taKAFeyU1c6/+TEZx
-	 7loyx6wkSSqlFClOTJYS9uFoOLXj5rlrpmXgfN74NawjKvHWcLopY9qil5xqg2FdF/Jvc
-	 CpwvkDxON/DUdn6Rpu07u1d2IF+PzA2EBJ8WfcoaCGcpWKrYfvIyAT17qnzfWNZ6UKg==
+	bh=rdrTgvtquCC9gqYMm7nQGn6paa3BibKwK/DnMjH0XXI=;
+	b=TLavvUEMBZ2v8h0DkuLHf87iAgU6XcMHAojAj5YNaRrH3UKtTI+l0mcXAnjxxonUqvia
+	 J0wtXdwn/UkJeCzMk4SEt2/XAdcqZT5RDeH+51XDucXffyG4p2R/Ys73J4kGn6bUkCaIv
+	 ygZR7HUPlOyBWDiEAeovu6IegpjEMFr+7n6zZ5HTIL5us1mKXHpTl5ADPwZoC+VdSstrY
+	 k+odnjISJZ4wICI/JvcKUE4cmJSj/7SDkajt27j7KZbwtlVzRAJ++rxL4ztpyDB89dyCL
+	 aI/iH8AeLaHqwWzOalqQCEaDoZy1UgOjBRwPZO/8CzIj0nkbP8yYRa3drJM77h+ZXAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QLg/cYRZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrODjuSr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8589E616EF86;
-	Mon, 21 Dec 2026 17:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2059E6086CE1;
+	Mon, 21 Dec 2026 17:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLg/cYRZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 177C61F000E7;
-	Mon, 21 Dec 2026 17:43:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CrODjuSr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29371F000E7;
+	Mon, 21 Dec 2026 17:43:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875006;
-	bh=0TXzv8yc8cHJnGXFfJVPS6ojdi9tKF/QXaGfCxXxVdY=;
+	s=k20260515; t=1797875007;
+	bh=rdrTgvtquCC9gqYMm7nQGn6paa3BibKwK/DnMjH0XXI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QLg/cYRZyUYNAfw1mraI4S909zea3FOLSSHqJohaSWJVj6nYD+l/ck1z+UebY1/as
-	 lZrCWPeoI0cB94IgoC8Ttr5KDLYrTz3dnhu9dGY86/VonUSkJ4P9nRobLCTUbXVMD+
-	 ZpobLewv+lVm3fawOATqbH3yP51sB7O4RAS+b8ecJs3wPudFKV5ufdGVVKv6C+yD2U
-	 I5ePhFNpUm27y0vDykmpK3mUOKQQNhayFSiasFKtGAkqIfDscQlnrgKOAQ69mfoM9x
-	 lzebFK2/UZCIbdRgDnwVfyowZFu+M1uzWXGHbhMfPPwBVKH53B/QMQbC/sXp7TJKSS
-	 usnkJiGBXCYsA==
+	b=CrODjuSr8hx7B+/vb+vD+okJhY7g5Np6lH1XpDzmOsc/IQIzs2nwmGxivwoZ4TvgN
+	 sR4B1sAug8XB94Nw2fjYdr/KMCBJWiHAF8LG0//mGKagDFUPUc/5ZE1bkBOXfJMZyT
+	 BMWgDNbYy0/V3lwjxPKU+nLMpxrF6K1ap4dGWfGUXvdZ/QVZdGDQRjQ8SFudzCA7Qp
+	 YQK8dLaER1QTMYkbn19JMuzFpyl/SwescTGGsxE7qNNp/P1fn13s/D6gmA/4nRrelj
+	 u1YySiFAnELAjDNA3Uv2r03ZW4hpsXF1Z58cc7uYP4IjmNPdvbBoPbQsBLeJND1G+w
+	 uFkczXjjP+pkA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guanghui Yang <3497809730@qq.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Samuel Crossley <samuelcrossley@gmail.com>,
+	Alex Williamson <alex@shazbot.org>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	alex.williamson@redhat.com,
+	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] btrfs: free unlinked replace target on initialization failure
-Date: Mon, 21 Dec 2026 12:05:03 -0500
-Message-ID: <20261221171316.1184659-988-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] vfio/type1: avoid walking reserved-only mappings while unpinning
+Date: Mon, 21 Dec 2026 12:05:04 -0500
+Message-ID: <20261221171316.1184659-989-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,291 +70,397 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guanghui Yang <3497809730@qq.com>
+From: Samuel Crossley <samuelcrossley@gmail.com>
 
-[ Upstream commit 12aeb0dc6405edf24056eae4d01202d696c78dca ]
+[ Upstream commit bc78c90728cd74d1c7335fef786fa51968bdebad ]
 
-btrfs_init_dev_replace_tgtdev() allocates the replacement target before
-looking up its dev_t and initializing its zoned device information. If
-either lookup_bdev() or btrfs_get_dev_zone_info() fails, the device has
-not been linked into fs_devices->devices yet, but the error path only
-drops the block device file reference.
+Tearing down a large device-passthrough DMA mapping can process tens of
+millions of reserved pfns in a single VFIO_IOMMU_UNMAP_DMA.  A 128 GiB
+reserved mapping holds about 33.6 million 4KiB pfns, and
+vfio_unpin_pages_remote() walks every one of them whenever dma->has_rsvd
+is set, because reserved and non-reserved pfns might be mixed.  For a
+mapping that contains only reserved pfns every put_pfn() is a no-op, but
+each one still pays for the pfn_valid()/PageReserved() classification.
 
-Free the allocated device on this error path to release its name,
-allocation state, zone info, and the device itself.
+Seen on GPU-passthrough hosts running 6.13 with the v6.18 type1 series
+backported, where a single VFIO_IOMMU_UNMAP_DMA held a CPU past the
+soft-lockup watchdog (host identification, register dump and module list
+trimmed):
 
-The issue was found by a failure-path metadata residual analyzer and
-verified with targeted failure injection on v6.14.
+ watchdog: BUG: soft lockup - CPU#261 stuck for 22s! [qemu-system-x86:134503]
+ RIP: 0010:vfio_unpin_pages_remote+0x139/0x2a0 [vfio_iommu_type1]
+ Code: 90 4c 89 e1 48 c1 e9 34 75 74 4c 89 e1 48 c1 e9 22 75 6b 48 8b 0d f7 6f c2 e3 48 85 c9 74 5f 4c 89 e2 48 c1 ea 16 48 8b 0c d1 <48> 85 c9 74 4f 41 8b 55 30 4c 89 e6 48 c1 ee 0f 83 e6 7f c1 e6 05
+ Call Trace:
+  <IRQ>
+  ? watchdog_timer_fn+0x3d6/0x440
+  ? running_clock+0x10/0x10
+  ? hrtimer_interrupt+0x185/0x580
+  ? __sysvec_apic_timer_interrupt+0x44/0xe0
+  ? sysvec_apic_timer_interrupt+0x6b/0x80
+  </IRQ>
+  <TASK>
+  ? asm_sysvec_apic_timer_interrupt+0x16/0x20
+  ? vfio_unpin_pages_remote+0x139/0x2a0 [vfio_iommu_type1]
+  vfio_sync_unpin+0x96/0xf0 [vfio_iommu_type1]
+  vfio_unmap_unpin+0x324/0x3d0 [vfio_iommu_type1]
+  vfio_remove_dma+0x25/0xa0 [vfio_iommu_type1]
+  vfio_iommu_type1_ioctl+0xcd5/0x1760 [vfio_iommu_type1]
+  ? amd_pmu_v2_enable_all+0xa/0x30
+  ? perf_pmu_sched_task+0xbf/0xf0
+  x64_sys_call+0x282/0x1ac0
+  ? syscall_trace_enter+0x1e5/0x1f0
+  do_syscall_64+0x68/0x130
+  entry_SYSCALL_64_after_hwframe+0x4b/0x53
 
-Assisted-by: Codex:gpt-5
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Guanghui Yang <3497809730@qq.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+RIP is the mem_section root test in pfn_valid(), inlined into put_pfn()
+through is_invalid_reserved_pfn(), so the stall is in the dma->has_rsvd
+per-page loop.  mem_section[] has no root for that pfn, so pfn_valid()
+returns false and put_pfn() does nothing - for every pfn in the mapping.
+
+Track whether the mapping also contains non-reserved pfns and skip the
+walk entirely for reserved-only mappings.  Mixed mappings keep the
+existing per-pfn walk, and ordinary mappings keep the existing batched
+unpin path.
+
+Tested on an affected host: reserved-only mappings up to 128 GiB take the
+new path and complete in microseconds.  The ordinary-page path was
+exercised unchanged.
+
+Suggested-by: Alex Williamson <alex@shazbot.org>
+Link: https://lore.kernel.org/all/20260803154707.71cc0d6b@shazbot.org/
+Signed-off-by: Samuel Crossley <samuelcrossley@gmail.com>
+Link: https://lore.kernel.org/r/20260919-vfio-v2-1-68e7ed355972@gmail.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: btrfs: free unlinked replace target on initialization
-failure (upstream 12aeb0dc6405e) for the local v7.3.6 tree
+**Backport `bc78c90728cd` to the checked-out Linux v7.3.6 tree.** A GPU-
+passthrough host reported a 22-second CPU soft lockup while VFIO checked
+millions of reserved page frame numbers (PFNs) that required no
+unpinning. The local tree has the exact affected code. The patch removes
+that walk, preserves the number of pages reported as unlocked, and
+applies cleanly. [Local unpin path](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:817) · [Report and affected-host tes
+t](https://lore.kernel.org/r/20260919-vfio-v2-1-68e7ed355972@gmail.com)
 
-The commit fixes a small memory leak on an error path that only root can
-reach. The fix is obviously correct, two btrfs maintainers reviewed it,
-and it applies cleanly here. Benefit is modest and risk is close to
-zero, so my answer is YES.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Subsystem `btrfs` (dev-replace). The verb is "free":
-  a leak fix on an error path.
-- **1.2 Tags.**
-  - Reviewed-by: Qu Wenruo and David Sterba (btrfs maintainers).
-  - SoB: the author, then Sterba.
-  - Assisted-by: Codex:gpt-5.
-  - No Reported-by, Link, Fixes or Cc: stable.
-- **1.3 Body.** `btrfs_init_dev_replace_tgtdev()` allocates the target
-  `btrfs_device` before calling `lookup_bdev()` and
-  `btrfs_get_dev_zone_info()`. If either of those fails, the `error:`
-  label only drops the bdev file. The device struct, its name string,
-  its `alloc_state` tree and any zone info leak. The author says it was
-  found by a static "failure-path residual analyzer" and confirmed with
-  failure injection on v6.14.
-- **1.4** This is an explicit leak fix, not one hidden behind cleanup
-  wording.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `vfio/type1`, action `avoid`. Skip the per-PFN walk when
+tearing down a DMA mapping containing only reserved PFNs. |
+| 1.2 Trailers | `Suggested-by: Alex Williamson <alex@shazbot.org>`.
+`Signed-off-by: Samuel Crossley <samuelcrossley@gmail.com>` and `Signed-
+off-by: Alex Williamson <alex@shazbot.org>`. Both `Link:` trailers are
+listed here. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. [Maintainer suggesti
+on](https://lore.kernel.org/all/20260803154707.71cc0d6b@shazbot.org/) ·
+[v2 submission](https://lore.kernel.org/r/20260919-vfio-v2-1-
+68e7ed355972@gmail.com) |
+| 1.3 Body | The author reports a QEMU unmap on a GPU-passthrough host
+running 6.13 with the v6.18 type1 changes backported. The watchdog
+recorded a CPU stuck for 22 seconds in `vfio_unpin_pages_remote()`. A
+128 GiB mapping has 33,554,432 PFNs at 4 KiB each. The author traced the
+stall to repeated `pfn_valid()` checks and reports microsecond
+completion on the reserved-only path after the fix. [Report and test](ht
+tps://lore.kernel.org/r/20260919-vfio-v2-1-68e7ed355972@gmail.com) |
+| 1.4 Hidden fix | The subject describes a performance change. The
+watchdog trace establishes its stability impact, and the original
+submission also reports a host panic. [Original report](https://lore.ker
+nel.org/all/20260723-vfio-v1-1-3b59579916c6@gmail.com/) |
 
-Record: btrfs dev-replace leaks an unlinked `btrfs_device` on two
-failure paths; the fix frees it.
+### Phase 2 — Diff and correctness
 
-### Phase 2: Diff
-- **2.1 Scope.** 3 files, +9/-4.
-  - `dev-replace.c`: `device` is initialised to NULL; a new `tmp_device`
-    is used for the list walk; `device` is reset to NULL when
-    `btrfs_alloc_device()` returns an error pointer; the error path
-    calls `btrfs_free_device(device)` when it is non-NULL.
-  - `volumes.c`: `btrfs_free_device()` is made non-static.
-  - `volumes.h`: adds its prototype.
-- **2.2 Why `tmp_device` is needed.** Without it, `list_for_each_entry`
-  would leave `device` pointing at a list head after the walk, and a
-  later `goto error` would free a bogus pointer. The NULL reset after
-  `IS_ERR` stops it freeing an error pointer. Both are needed for the
-  new free to be correct.
-- **2.3 Category.** Resource/memory leak on an error path (category a).
-- **2.4 Is the free safe?**
-  - The device has never been added to `fs_devices->devices`; that
-    `list_add` comes after the last `goto error`.
-  - `post_commit_list` is still empty, so the `WARN_ON` inside
-    `btrfs_free_device()` cannot fire.
-  - `btrfs_get_dev_zone_info()` already calls
-    `btrfs_destroy_dev_zone_info()` on its own failure, and that sets
-    `zone_info = NULL`, so there is no double free.
-  - `btrfs_free_device()` never touches `bdev_file`, which is still
-    released afterwards by `btrfs_release_device_allow_freeze()`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/vfio/vfio_iommu_type1.c`, with 8
+insertions and 4 deletions. Three hunks touch the private `struct
+vfio_dma`, `vfio_pin_pages_remote()`, and `vfio_unpin_pages_remote()`. |
+| 2.2 Hunk behavior | **Structure:** adds `has_non_rsvd` alongside
+`has_rsvd`; `kzalloc_obj()` initializes both to false. **Pin:** records
+`!rsvd` with `\|=` at the same point that records `rsvd`, so later runs
+retain evidence of either class. **Unpin:** reserved-only mappings skip
+the loop, mixed mappings call `put_pfn()` per PFN, and ordinary-only
+mappings use the existing batched helper. [DMA
+allocation](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:1755)
+· [Pin classification](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:675) |
+| 2.3 Mechanism | `put_pfn()` returns zero for an invalid or reserved
+PFN without releasing a page. For a reserved-only mapping, skipping
+every call therefore produces the same `unlocked == 0` as the full walk.
+The `vpfn_pages()` calculation and conditional `vfio_lock_acct(dma,
+locked - unlocked, true)` still run. [PFN release](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:472) ·
+[Accounting](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:821)
+|
+| 2.4 Quality | Low regression risk. The decision uses the pin path’s
+existing classification. Once an ordinary run has been recorded, a later
+reserved run cannot cause VFIO to skip releasing ordinary pages. The
+patch adds no lock, allocation, or userspace interface. An isolated
+comparison also verified mixed runs in both orders and both accounting
+modes. |
 
-  Regression risk is very low.
+### Phase 3 — Git history
 
-### Phase 3: Git history
-- **3.1 Blame.**
-  - Allocation: bb21e30260a672 (2022).
-  - `lookup_bdev` failure path: 4889bc05a96e0, v5.18 merge window.
-  - Zone-info call: 16beac87e95e2 (v5.17 window); the original zone-info
-    call came from 5b316468983df (v5.11 era).
-  - `btrfs_release_device_allow_freeze`: 8b6b55bfc7d1a (vfs-7.3-rc1).
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `089722e8939e` introduced `has_rsvd`. `d14de5b92578`
+introduced the current branch that batches ordinary pages and walks
+reserved-containing mappings. The latter first appeared in v6.18-rc1.
+Its parent already walked every PFN, and the original type1
+implementation, `73fa0d10d077` in v3.6, already called `put_pfn()` per
+mapped PFN. The v6.18 change dates the current branch, not the origin of
+per-page work. |
+| 3.2 Introducing tag | No `Fixes:` target to follow. Blame, parent
+diffs, and ancestry checks establish the relevant history directly. |
+| 3.3 File history | `f6c84a52cc41` optimized pinning, `d10872050ffe`
+batched external-PFN lookup, and `d14de5b92578` batched ordinary
+unpinning. Later address-limit and unmap changes are present in the
+checkout. The candidate is a standalone patch. |
+| 3.4 Author | The path-limited author search on `origin/master` found
+this commit as Samuel Crossley’s only result under `drivers/vfio`. Alex
+Williamson, who suggested and signed off on the fix, is the listed VFIO
+maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28654) |
+| 3.5 Prerequisites | Ancestry checks confirmed that the classification,
+pin batching, and unpin batching commits are in `HEAD`. No prerequisite
+backport or adaptation is needed. |
 
-  All of this is in v7.3.6.
-- **3.2** No Fixes: tag to follow.
-- **3.3 Related commits.** None after 12aeb0dc6405e touch `dev-
-  replace.c` in origin/master (v7.4-rc5), and no later commit references
-  it with a Fixes: tag. It is a standalone patch, not part of a series.
-- **3.4 Author.** An outside contributor with a run of similar failure-
-  path fixes. One sibling fix, 40fe154ba049a ("clean up target device if
-  block group marking fails"), is already in this tree.
-- **3.5 Dependencies.** None. `btrfs_free_device()` exists here, has the
-  same signature, and nothing else declares that symbol.
+### Phase 4 — Mailing-list evidence
 
-### Phase 4: Mailing list
-- **4.1 Revisions.** `b4 dig -a` found v1 and v2, both dated 2026-08-08.
-  - On v1, Qu asked the author to disclose LLM use and suggested
-    initialising `device` to NULL instead of adding a boolean.
-  - v2 does both. Qu gave Reviewed-by and said "Pushed to for-next
-    branch."
-  - The applied version is v2.
-- **4.2 Recipients.** Chris Mason, David Sterba, linux-btrfs and LKML
-  were on Cc.
-- **4.3** No external bug report; the problem came from the analyzer.
-- **4.4** Standalone patch.
-- **4.5** Nobody discussed stable in the thread, and there were no NAKs.
-  I did not search the stable list separately: my broad lei query hit
-  its timeout, and I relied on the b4 thread instead.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched v2 by patch ID. It found two
+revisions. V1 proposed periodic rescheduling. Williamson questioned the
+chunk size and the evidence for changing ordinary unpins, then proposed
+recording whether ordinary PFNs were present. V2 implemented that
+suggestion and supplied the watchdog trace and host test. Williamson
+accepted v2 for VFIO next. Neither retrieved thread contains a stable
+nomination or a v2 objection. [V1 review](https://lore.kernel.org/all/20
+260803154707.71cc0d6b@shazbot.org/) · [V2
+reply](https://lore.kernel.org/all/20260925144932.485c2dec@shazbot.org/)
+|
+| 4.2 Recipients | `b4 dig -w` identified Crossley, Williamson,
+`kvm@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Williamson’s
+review is documented in his replies. |
+| 4.3 Bug report | Crossley supplied the host report and tested
+reserved-only mappings up to 128 GiB. He also exercised the ordinary-
+page path. The number of affected users and a mixed-mapping hardware
+test are unverified. [V2 submission](https://lore.kernel.org/r/20260919-
+vfio-v2-1-68e7ed355972@gmail.com) |
+| 4.4 Series | V1 and v2 are revisions of one patch. V1 is unnecessary
+for the backport. |
+| 4.5 Stable history | Searches scoped to the stable list found no match
+for the patch subject or the underlying VFIO soft lockup. A control
+query returned the v7.3.6 stable announcement. The verdict rests on the
+code and host report. |
 
-### Phase 5: Code semantics
-- **Call chain.** `btrfs_init_dev_replace_tgtdev()` ←
-  `btrfs_dev_replace_start()` ← `btrfs_dev_replace_by_ioctl()` ←
-  `btrfs_ioctl_dev_replace()`, which checks `capable(CAP_SYS_ADMIN)` at
-  `ioctl.c:3204`.
-- **Ways to trigger it:**
-  - `lookup_bdev()` fails. This needs the path to change between opening
-    the device and the lookup, which is unlikely.
-  - `btrfs_get_dev_zone_info()` fails. This only happens on ZONED
-    filesystems, because the function returns 0 early otherwise. It can
-    return -ENOMEM, -EIO from zone reports, -EUCLEAN on bad superblock
-    zone state, or -EINVAL on zone-size limits.
-- **Similar patterns.** `btrfs_init_new_device()` already frees the
-  device on its error path, so this change makes the two paths
-  consistent.
+### Phase 5 — Code paths
 
-### Phase 6: Local tree
-- **6.1** v7.3.6 has exactly the code that leaks.
-- **6.2** `git apply --check` of the upstream patch passes cleanly on
-  all three files.
-- **6.3** No other fix for this bug is in the tree.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `vfio_pin_pages_remote()` records the PFN class.
+`vfio_unpin_pages_remote()` consumes it. |
+| 5.2 Callers | Pinning has two direct callers, `vfio_pin_map_dma()` and
+`vfio_iommu_replay()`. Unpinning has five call sites in four functions:
+`vfio_sync_unpin()`, `unmap_unpin_slow()`, map-error cleanup in
+`vfio_pin_map_dma()`, and two rollback sites in `vfio_iommu_replay()`.
+[Map path](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:1580) ·
+[Replay](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:1803) |
+| 5.3 Callees | The pin path obtains PFNs through `vaddr_get_pfns()` and
+classifies runs with `is_invalid_reserved_pfn()`. Unpinning uses
+`put_pfn()` or `put_valid_unreserved_pfns()` and accounts for external
+pins through `vpfn_pages()`. [Pin and unpin helpers](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:584) |
+| 5.4 Reachability | The container ioctl dispatches
+`VFIO_IOMMU_UNMAP_DMA` to the type1 handler, then `vfio_dma_do_unmap()`
+→ `vfio_remove_dma()` → `vfio_unmap_unpin()` → `vfio_sync_unpin()` →
+`vfio_unpin_pages_remote()` on the reported path. This runs in the
+calling process’s context. The reschedule point in `vfio_sync_unpin()`
+comes after processing its region list. [Ioctl
+dispatch](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:3081) ·
+[Synchronized unpin](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:1058) |
+| 5.5 Similar patterns | Pinning already calls `cond_resched()` when
+refilling a batch. External single-page pinning separately checks
+reserved status. The enclosing unmap path also scans for contiguous
+IOMMU translations, so removing the PFN-release walk does not establish
+a constant-time bound for the entire ioctl. [Pin-side
+rescheduling](/home/sasha/linux-cve/drivers/vfio/vfio_iommu_type1.c:701)
+· [Unmap scan](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:1190) |
 
-### Phase 7: Subsystem
-btrfs is an important filesystem and is actively developed. The affected
-path is device replace, a maintenance operation.
+### Phase 6 — Local applicability
 
-### Phase 8: Impact
-- **Who is affected.** Mainly btrfs users running device replace on
-  zoned filesystems.
-- **Trigger.** Root only, on a rare failure. A deterministic failure,
-  such as a target device with bad SB zone state, leaks again on every
-  retry.
-- **Failure mode.** A kernel memory leak of a few hundred bytes to a few
-  KB per failure (zone bitmaps and zone cache). Severity is LOW to
-  MEDIUM.
-- **Risk.** Very low: 9 lines, only on the error path, and it frees an
-  object that nothing else references.
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile confirms 7.3.6. The local `has_rsvd` branch
+calls `put_pfn()` for each PFN. [Version](/home/sasha/linux-
+cve/Makefile:2) · [Affected loop](/home/sasha/linux-
+cve/drivers/vfio/vfio_iommu_type1.c:823) |
+| 6.2 Backport difficulty | Clean apply. The candidate’s parent, local
+`HEAD`, and working file have the identical blob
+`c8151ba54de33a848803adf2c2fc53a721ef7048`. `git apply --check --index`
+passed. |
+| 6.3 Equivalent fixes | The local file has no `has_non_rsvd` tracking
+or equivalent reserved-only bypass. The earlier batching and pin-side
+rescheduling changes leave the reported loop reachable. |
 
-### Phase 9: Synthesis
-- **For backporting:**
-  - It is a real leak, confirmed by failure injection.
-  - It is small and obviously correct.
-  - Qu and Sterba both reviewed it.
-  - It applies cleanly with no dependencies.
-  - No follow-up fixes are needed.
-  - A sibling fix from the same author is already in this tree.
-- **Against:** Low impact. The path is root-only and rarely hit, and
-  nobody has reported hitting it.
-- **Stable rules:**
+### Phase 7 — Subsystem
 
-  | Rule | Result |
-  |---|---|
-  | Obviously correct | PASS |
-  | Fixes a real bug | PASS |
-  | Important issue | weak PASS (kernel memory leak) |
-  | Small and contained | PASS |
-  | No new features | PASS (exporting a helper inside btrfs is not an
-  API) |
-  | Applies to this tree | PASS |
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** This is the VFIO type1 IOMMU backend
+used for device assignment. Its build is controlled by
+`CONFIG_VFIO_IOMMU_TYPE1`. [Kconfig](/home/sasha/linux-
+cve/drivers/vfio/Kconfig:39) · [Makefile](/home/sasha/linux-
+cve/drivers/vfio/Makefile:12) |
+| 7.2 Activity | The last 20 local `drivers/vfio` commits include fixes
+to reset, migration, device mappings, and eventfd teardown. The file-
+specific history and identical source blob establish compatibility more
+directly than subsystem activity. |
 
-- **Exception category:** none applies.
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of VFIO type1 device passthrough with large
+reserved-only DMA mappings. The documented workload is GPU passthrough.
+|
+| 8.2 Trigger | Teardown of one sufficiently large mapping can trigger
+the stall. The report identifies a single unmap ioctl. VFIO supports
+unprivileged operation when the administrator grants access to the
+relevant group. Frequency across deployments is unknown. [VFIO access
+model](/home/sasha/linux-cve/Documentation/driver-api/vfio.rst:159) |
+| 8.3 Severity | **CRITICAL for an affected host.** V2 documents a
+22-second CPU soft lockup, and v1 reports a host panic. Linux supports
+panicking on a soft lockup through `kernel.softlockup_panic`. [Original
+report](https://lore.kernel.org/all/20260723-vfio-v1-1-
+3b59579916c6@gmail.com/) · [Watchdog setting](/home/sasha/linux-
+cve/Documentation/admin-guide/sysctl/kernel.rst:1460) |
+| 8.4 Trade-off | **High benefit, low backport risk.** The fix removes
+millions of redundant classifications in the reported case. Mixed
+mappings still require per-PFN checks. The pin flags, release counts,
+and accounting behavior support the narrower change. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The watchdog trace, affected-host test, matching local
+code, preserved accounting, and clean application support inclusion. The
+limits are specific: mixed mappings retain the walk, and there is no
+independent end-to-end timing or hardware test on this checkout.
+
+**9.2 Record:** The requested stable criteria evaluate as follows.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reserved PFNs release zero
+pages. The author tested the affected and ordinary paths. Isolated
+comparison covered mixed mappings. |
+| Real user-visible bug | PASS | QEMU teardown produced a watchdog trace
+in the affected function. |
+| Important issue | PASS | A CPU stalled for 22 seconds, with a host
+panic reported in v1. |
+| Small and contained | PASS | One driver file, 8 insertions, 4
+deletions. |
+| No new feature or API | PASS | One private mapping flag and an
+internal branch. |
+| Applies to this tree | PASS | Exact source-blob match and successful
+indexed apply check. |
+
+**9.3 Record:** No exception category is needed. The patch qualifies as
+a runtime lockup fix.
+
+**9.4 Record:** Backport the upstream patch as written to v7.3.6.
 
 ### Verification
-- [Phase 1] `git show 12aeb0dc6405e`: tags as listed; +9/-4 across 3
-  files.
-- [Phase 2] Read the local `btrfs_init_dev_replace_tgtdev()`: the
-  `error:` label only calls `btrfs_release_device_allow_freeze()`, so
-  the leak exists here.
-- [Phase 2] Read `btrfs_alloc_device()`, `btrfs_free_device()` and
-  `btrfs_destroy_dev_zone_info()`: the free is safe. `zone_info` is set
-  to NULL after it is destroyed, and `post_commit_list` is still empty.
-- [Phase 3] `git blame`: the leaking paths come from 4889bc05a96e0
-  (v5.18 window) and 16beac87e95e2 / 5b316468983df. The freeze-deny
-  helper comes from 8b6b55bfc7d1a (7.3-rc1). All are present locally.
-- [Phase 3] `git log 12aeb0dc6405e..origin/master -- fs/btrfs/dev-
-  replace.c`: empty. A `--grep=12aeb0dc6405` search over fs/btrfs:
-  empty.
-- [Phase 3] `git merge-base --is-ancestor 40fe154ba049a HEAD`: the
-  sibling fix is in the tree.
-- [Phase 3] `git describe --contains`: the commit landed in the v7.4-rc1
-  merge window and is in origin/master (v7.4-rc5).
-- [Phase 4] `b4 dig -a`: v1 and v2 found. Read both threads: Qu's review
-  led to v2, which got his R-b and was applied. No NAKs and no stable
-  discussion.
-- [Phase 5] `ioctl.c:3204`: the dev-replace ioctl requires
-  CAP_SYS_ADMIN. `btrfs_get_dev_zone_info()` returns 0 early on non-
-  ZONED filesystems.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- [Phase 6] `git grep btrfs_free_device`: no other declarations or users
-  outside `volumes.c`, so the new prototype cannot clash.
-- UNVERIFIED: I did not compile-test the patched files in this tree. I
-  did not do a separate search of the stable list; the lei query hit its
-  timeout and I deleted its 564 MB output.
+
+- **Phase 1.** Located the candidate with a file-scoped subject search
+  on `origin/master` after the local `master` search returned no match.
+  Read the commit and parsed its complete trailer block with `git
+  interpret-trailers --parse`.
+- **Phase 2.** Checked `git show --numstat`, all three hunks, DMA
+  allocation, classification, release, and accounting. `git diff
+  --check` passed. Compiled the old and new unpin function bodies with
+  their actual flag updates and stubbed helpers. Each passed 512 cases
+  covering all 256 eight-PFN class patterns with accounting enabled and
+  disabled. The new code skipped per-page calls only for the reserved-
+  only case that previously walked.
+- **Phase 3.** Ran line-range blame, inspected introducing commits and
+  parent diffs, and checked release and `HEAD` ancestry with `git merge-
+  base --is-ancestor`. File-, function-, subsystem-, and author-scoped
+  history searches supplied the prerequisite and contributor findings.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; retrieved v1
+  separately and read both submissions and both maintainer replies.
+  Direct web fetches failed, but the mailbox downloads succeeded. A
+  single-message output-path error and an uninitialized `b4` library
+  query were corrected on retry. Stable-scoped queries returned the
+  archive’s no-match response; positive control queries found the
+  release announcement and the KVM review thread.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  reads verified both pin callers, all five unpin call sites, ioctl
+  dispatch, rollback, rescheduling, and the separate IOMMU scan.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile, Git and
+  working-file blob hashes, local history, and `git apply --check
+  --index`. The tracked driver file remained clean.
+- **Phase 7.** Read VFIO’s `MAINTAINERS`, Kconfig, and Makefile entries
+  and examined the last 20 local subsystem commits.
+- **Phase 8.** Cross-checked the author’s watchdog and test reports
+  against the local call chain, VFIO group-access documentation, and
+  watchdog panic documentation.
+- **Phase 9.** Checked the local stable rules against the preceding
+  results. **Unverified locally:** full-kernel build, hardware timing,
+  and mixed-mapping hardware behavior. The isolated test verifies branch
+  selection and accounting with supplied classifications; the hardware
+  measurements come from the author.
 
 **YES**
 
- fs/btrfs/dev-replace.c | 10 +++++++---
- fs/btrfs/volumes.c     |  2 +-
- fs/btrfs/volumes.h     |  1 +
- 3 files changed, 9 insertions(+), 4 deletions(-)
+ drivers/vfio/vfio_iommu_type1.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/fs/btrfs/dev-replace.c b/fs/btrfs/dev-replace.c
-index 0284be0e4e826..cdfe093e5c5c4 100644
---- a/fs/btrfs/dev-replace.c
-+++ b/fs/btrfs/dev-replace.c
-@@ -235,7 +235,8 @@ static int btrfs_init_dev_replace_tgtdev(struct btrfs_fs_info *fs_info,
- 				  struct btrfs_device **device_out)
- {
- 	struct btrfs_fs_devices *fs_devices = fs_info->fs_devices;
--	struct btrfs_device *device;
-+	struct btrfs_device *device = NULL;
-+	struct btrfs_device *tmp_device;
- 	struct file *bdev_file;
- 	struct block_device *bdev;
- 	u64 devid = BTRFS_DEV_REPLACE_DEVID;
-@@ -264,8 +265,8 @@ static int btrfs_init_dev_replace_tgtdev(struct btrfs_fs_info *fs_info,
+diff --git a/drivers/vfio/vfio_iommu_type1.c b/drivers/vfio/vfio_iommu_type1.c
+index c8151ba54de33..f7addfbe1aab4 100644
+--- a/drivers/vfio/vfio_iommu_type1.c
++++ b/drivers/vfio/vfio_iommu_type1.c
+@@ -94,6 +94,7 @@ struct vfio_dma {
+ 	bool			lock_cap;	/* capable(CAP_IPC_LOCK) */
+ 	bool			vaddr_invalid;
+ 	bool			has_rsvd;	/* has 1 or more rsvd pfns */
++	bool			has_non_rsvd;	/* has 1 or more !rsvd pfns */
+ 	struct task_struct	*task;
+ 	struct rb_root		pfn_list;	/* Ex-user pinned pfn list */
+ 	unsigned long		*bitmap;
+@@ -791,6 +792,7 @@ static long vfio_pin_pages_remote(struct vfio_dma *dma, unsigned long vaddr,
  
- 	sync_blockdev(bdev);
+ out:
+ 	dma->has_rsvd |= rsvd;
++	dma->has_non_rsvd |= !rsvd;
+ 	ret = vfio_lock_acct(dma, lock_acct, false);
  
--	list_for_each_entry(device, &fs_devices->devices, dev_list) {
--		if (device->bdev == bdev) {
-+	list_for_each_entry(tmp_device, &fs_devices->devices, dev_list) {
-+		if (tmp_device->bdev == bdev) {
- 			btrfs_err(fs_info,
- 				  "target device is in the filesystem!");
- 			ret = -EEXIST;
-@@ -285,6 +286,7 @@ static int btrfs_init_dev_replace_tgtdev(struct btrfs_fs_info *fs_info,
- 	device = btrfs_alloc_device(NULL, &devid, NULL, device_path);
- 	if (IS_ERR(device)) {
- 		ret = PTR_ERR(device);
-+		device = NULL;
- 		goto error;
- 	}
+ unpin_out:
+@@ -821,11 +823,13 @@ static long vfio_unpin_pages_remote(struct vfio_dma *dma, dma_addr_t iova,
+ 	long unlocked = 0, locked = vpfn_pages(dma, iova, npage);
  
-@@ -328,6 +330,8 @@ static int btrfs_init_dev_replace_tgtdev(struct btrfs_fs_info *fs_info,
+ 	if (dma->has_rsvd) {
+-		unsigned long i;
++		if (dma->has_non_rsvd) {
++			unsigned long i;
  
- error:
- 	/* Undo the open-time freeze deny. */
-+	if (device)
-+		btrfs_free_device(device);
- 	btrfs_release_device_allow_freeze(bdev_file);
- 	return ret;
- }
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index f2c3ebbe5cab7..df6c3a1819f8d 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -403,7 +403,7 @@ static struct btrfs_fs_devices *alloc_fs_devices(const u8 *fsid)
- 	return fs_devs;
- }
- 
--static void btrfs_free_device(struct btrfs_device *device)
-+void btrfs_free_device(struct btrfs_device *device)
- {
- 	WARN_ON(!list_empty(&device->post_commit_list));
- 	/*
-diff --git a/fs/btrfs/volumes.h b/fs/btrfs/volumes.h
-index e516c874f349a..c73fac1acc1bc 100644
---- a/fs/btrfs/volumes.h
-+++ b/fs/btrfs/volumes.h
-@@ -798,6 +798,7 @@ void btrfs_rm_dev_replace_remove_srcdev(struct btrfs_device *srcdev);
- void btrfs_rm_dev_replace_free_srcdev(struct btrfs_device *srcdev);
- void btrfs_destroy_dev_replace_tgtdev(struct btrfs_device *tgtdev,
- 				      bool allow_freeze);
-+void btrfs_free_device(struct btrfs_device *device);
- unsigned long btrfs_full_stripe_len(struct btrfs_fs_info *fs_info,
- 				    u64 logical);
- u64 btrfs_calc_stripe_length(const struct btrfs_chunk_map *map);
+-		for (i = 0; i < npage; i++)
+-			if (put_pfn(pfn++, dma->prot))
+-				unlocked++;
++			for (i = 0; i < npage; i++)
++				if (put_pfn(pfn++, dma->prot))
++					unlocked++;
++		}
+ 	} else {
+ 		put_valid_unreserved_pfns(pfn, npage, dma->prot);
+ 		unlocked = npage;
 -- 
 2.53.0
 
