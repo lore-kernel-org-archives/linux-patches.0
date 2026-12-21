@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873777;
-	b=y7ATvG51vYaXzSOjNJJRQmvqNCibHyaJD0ARLYL1usIYAMsKXUpRzwPB0vtG0WE83OvP
-	 Iwtd/VoRDoyXGZ/87roUBsJndMApe6uqdBmFqltgoj0OmWCkm2bXnGLrZilsDjTT+mZL1
-	 ihYWmQMG+3vfNRjFPJtezjkWwwPKwLsbcu9AAQgtWGyGLMms9YK+NXV9H0tpd2zwMlLA1
-	 NXrzOE9Npd8A5zJ34ihnoAo/H7mpYCk4h8qPpxS3eFMAsXXw5IpqnGLITix00kF5frgsU
-	 QDe5eweod/7svdNpc3IngjEA7inFLVHxsVKgCFieU0LfKJzCvTAvK3GR9F89lVyD4kQ==
+	t=1797873779;
+	b=tMvc4oE/YdcP4Vf3gAc/1hzdItHjBWomVnDT3p3uCO5aMvJjtZkgDUjWG2PpwLtHqog+
+	 BBs+5F9WBbvqB7imA8j6DXIAQlfzDgQDeiG9ZAV8OyT/P7al7W0HCphE36+2ITt5SU6PE
+	 CRC3ieNQxHVmppxpF+QsZ9n/PJy9JcXZiqg/fvaxauh6VmVaVL/ojH/VDZ7jItSmdTTrX
+	 K999TYjvaCGY+ftxlJ/4R5ARwRTuDlyawOFnUjikJamIGTXtYoxXB8TGr5bCwAp9Ytbi+
+	 /2SQEi06t3B8F3+vdM0uJ/u24r6xpXd7xOrJY15LXPJECfsWgtghf6FRIc9exRWadaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
-	b=S4i3YxSZq8o5kn69tXQTZcqemw9XAh1qwoQvFa6pjulSG5KMLEpjqkSkzCpl0rLkfTx/
-	 0IInLZ6t2Mw1ek2f/aMgtm4nwaE/JRk91Dc8gpaSWJYtCOs+Z1sy1FaHQYPRvsOPZTedS
-	 JlQFjvwiZ/D+3ZLSBWlYkHW0So0uKWGX4+J+Ar1dOjVXnFQOiua/eA3mPuF3vAgFALq0G
-	 OeNpEirfaOWiqtpXcsUk5CMjqzA5+b1pQycvBAO9+3HHLG/zCQzZrM2kqJgehM3CTT/m8
-	 hUAPns50GtLYmh7ecoVGjvD3E8tEzC741xKj6goIPV8JBW8UW3HFh6lCaS3TkmPElyg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
+	b=32AiENVQLzsnIrRfLIfq9V4aABgIP9UKHL5BV8Lq9WWgd5R1pQZXnbCEZcZaQV0Ro6sD
+	 MR98SGE74z/MpWANhCPAcR2vAVNfgi2E+N62nx9+f5nyN8HYOUf4mt/FX+zK8RLJREDx3
+	 o0asVrlH2DGbCRsLYzpD5yTtYipkXHjkUtTeFDN49RrsvG3d70Z9HLdzrSbGXFITSazJe
+	 PUq6Y0ucrUdsKXilB7bV14xZmwuIjpW/9DvX4OMhTfXI/IWUjTUNSxBHaiFDhtquHnPsC
+	 kMNQxjnWxvrI0jrYAb/aKRuIAsA7NowqoMXSkjKJlx8LaTufIEoJEJ1F9rHdwyWSJCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C59606A6B1;
-	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484CD6071CA7;
+	Mon, 21 Dec 2026 17:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wt35rMdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EAF1F000DB;
-	Mon, 21 Dec 2026 17:22:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDnL1uyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04B1B1F000DE;
+	Mon, 21 Dec 2026 17:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873777;
-	bh=HhUNfUJaacCSxK39w1D0rjlCDKi5KRH0AYInej/ICVU=;
+	s=k20260515; t=1797873779;
+	bh=7XSDHd0iPM5QDFi9WQBvDeb5MYSf1bqxqgCKs/uwLbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wt35rMdQ/QKZOROoKVSiqdGFqbTskefvkzVcc/BHNpxFNfVJ68IpFAuNGn1l4NlU2
-	 npU1GVXeM1nZq3yHRS3gIfsToYKdrE6S7v7GenUJqfFJkey1La1t97VsLK7nwbOF09
-	 aHXETSaJUEkY3LbsEo7upjtACq5AwQeVv0DmsHQnlZnY7Z6rF3nHh3Es2bZ32l5U4N
-	 jjizDI0eYvulRBzJrngu06QnCnj8sP5aCh18sVVLG2/3cKDUbqgIjcc2eBGxXg4GLa
-	 zXFiUCVCxK3lmbSrRJJirT8tuKVNyXxY+irlBXgAlwXYW7Z4Vu0dlpr8Tvxqba2uvc
-	 Mvf8mQ+vGx1Ww==
+	b=GDnL1uyGORgQUYOcrieAJHygqqPyxaVzihJR5Bp/6ZO/tOKzwzgg2/53tfx6lT7Pl
+	 V8BjMghroxbFeZYaTmnY9kL8/ST+E2mQ/Nx5Gb/40LaneeViS6XSkKzKHjAYcedQlJ
+	 GfLtWsfQrqDy1Q2B5mA1ignwgxdKb5WjHdysbEu01W+SzcXt63QSupx5UsI7CnVeFJ
+	 TbAyh9Qo080kLoaficsPvnlYg2yHwWTtCd35I46ZkRZ97b6aoT3O1H0LvwAmugwsWH
+	 tFGW+uD1Omjon+7mzOmGLOGXgh36VM8XkqRvK5/mloA5t3KCUvle+wKw6M4vaiaY08
+	 k3crqcAgdj74g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Pan Guihua <pan.guihua@datatom.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: add Google-ASUS TAS approved DMI match
-Date: Mon, 21 Dec 2026 11:53:51 -0500
-Message-ID: <20261221171316.1184659-316-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ksmbd: serialize oplock break ACK state updates
+Date: Mon, 21 Dec 2026 11:53:52 -0500
+Message-ID: <20261221171316.1184659-317-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,216 +67,382 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit db96b53de2e04c67d8f28ab1c6fc67d53d1ea9cf ]
+[ Upstream commit 6c483449b84990cb06f5071cf2067f794e558187 ]
 
-Some Google devices with ASUS board vendor need to be included in the
-TAS approved DMI list so TAS policy is applied for this platform
-combination.
+ACK handling updates lease or oplock levels and wakes break waiters.
+Without state_lock across validation and publication, timeout or break
+completion can observe a partially updated state.
 
-Add a new GOOGLE-ASUS match entry using DMI_SYS_VENDOR=Google and
-DMI_BOARD_VENDOR=ASUS in the approved list. This change only extends
-platform coverage and does not alter existing matching behavior.
+Serialize ACK validation and state changes under state_lock. Publish NONE
+after lease levels are updated, then wake waiters after unlocking.
 
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Assisted-by: GitHubCopilot:GPT-5.3-Codex
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260921233731.43ea7ba69e05.Ib2ec495e6dea3db1db783d43171505bd03d24cf6@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Reported-by: Pan Guihua <pan.guihua@datatom.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-All checks are done. This adds one DMI entry to iwlwifi's TAS approved
-list. It applies cleanly to v7.3.6, and the same kind of change has been
-taken into stable before.
+**Recommendation: YES.** This should go into 7.3.y. Local 7.3.6 already
+carries the two later patches of this three-patch series, but not this
+first one. The later patches assume the ACK handlers already work the
+way this commit makes them work.
 
 ## Phase 1: Commit message
+- **1.1** Subsystem `ksmbd` (fs/smb/server). The verb is "serialize",
+  which is a race fix. Intent: hold `state_lock` across oplock/lease
+  break ACK validation and state publication.
+- **1.2** Tags: `Reported-by: Pan Guihua`, `Signed-off-by: Namjae Jeon`
+  (ksmbd maintainer). No Fixes:, Cc: stable, Link:, Tested-by or
+  Reviewed-by.
+- **1.3** The bug: ACK handling updates lease/oplock levels and wakes
+  break waiters without `state_lock`. The timeout path or the break-
+  completion path can therefore see a half-updated state. No stack
+  trace.
+- **1.4** This is an outright race fix, not a disguised one.
 
-- **1.1 Subject:** `wifi: iwlwifi: fw:`, verb "add". It adds Google
-  systems whose board vendor is ASUS to the TAS (Time-Average SAR)
-  approved DMI list.
-- **1.2 Tags:** Author Pagadala Yesu Anjaneyulu (Intel). Reviewed-by
-  Emmanuel Grumbach (Intel iwlwifi). Signed-off-by Miri Korenblit, the
-  iwlwifi maintainer. There is a Link: to the patch msgid and an
-  Assisted-by: GitHubCopilot tag. It has no Reported-by, Tested-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** Some Google systems with an ASUS board vendor need the
-  TAS policy applied. The commit says it "only extends platform coverage
-  and does not alter existing matching behavior".
-- **1.4 Hidden fix?** It is not a code bug fix. It is a platform
-  approval quirk: without it, these machines get TAS blocked in the US
-  and Canada.
-
-## Phase 2: Diff
-
-- **2.1** One file (`fw/regulatory.c`), +6/-0, one entry added to the
-  `dmi_tas_approved_list[]` table. No function logic changes.
-- **2.2** Before: on a machine with SYS_VENDOR "Google" and BOARD_VENDOR
-  "ASUS", `iwl_is_tas_approved()` returns false. Both
-  `iwl_mvm_tas_init()` (`mvm/fw.c:1257`) and the mld TAS init
-  (`mld/regulatory.c:569`) then add US and Canada to the TAS block list.
-  After: TAS stays enabled in US/CA on that platform, using the BIOS TAS
-  table.
-- **2.3** Category: hardware/platform quirk (a DMI match table entry).
-  It follows the existing "GOOGLE-HP" entry exactly: SYS_VENDOR "Google"
-  plus BOARD_VENDOR "HP".
-- **2.4** Obviously correct. Both fields must match, so only Google-
-  branded ASUS boards are affected. There is no regression risk on other
-  systems.
+## Phase 2: Diff analysis
+- **2.1** One file, `fs/smb/server/smb2pdu.c`, +29/−35. It changes
+  `smb20_oplock_break_ack()` and `smb21_lease_break_ack()`. Surgical,
+  single file.
+- **2.2 `smb20_oplock_break_ack`:**
+  - Before: the `op_state != OPLOCK_ACK_WAIT` check and the
+    `opinfo->level` writes ran unlocked. `op_state = NONE` was set later
+    under the lock.
+  - After: the check, the level update and `op_state = NONE` all happen
+    in one `state_lock` section. Waiters are woken after unlock. The
+    response is built after that.
+- **2.2 `smb21_lease_break_ack`:**
+  - Before: it only rejected `op_state == NONE`, so ACKs in
+    `OPLOCK_CLOSING` state were accepted. `lease->state` and
+    `lease_update_oplock_levels()` ran unlocked.
+  - After: it requires `ACK_WAIT` under the lock. Lease state, levels,
+    `op_state = NONE` and the `breaking_cnt` decrement all happen in one
+    critical section. Wakeups come after unlock. The replay response
+    reads `lease->state` under the lock.
+- **2.3** Race-condition fix (category b). The losing side is
+  `smb2_break_failed()` in `oplock.c:839`. Under `state_lock`, if the op
+  is still `ACK_WAIT`, it forces `lease->state`/`level` to NONE, sets
+  `op_state = NONE` and invalidates the durable fd.
+  - Concrete interleaving: the ACK handler passes its unlocked
+    `ACK_WAIT` check. The deadline expires and `smb2_break_failed()`
+    sets everything to NONE. The ACK handler then writes `level = II`
+    (or a lease R state) and answers success.
+  - The opposite ordering also breaks: the server records NONE while the
+    client was told it holds II/R.
+  - Either way, the server's and client's caching state disagree. The
+    client can keep cached data that the server will never break, which
+    is a cache-coherency hazard.
+- **2.4** The lock balance is correct:
+  - Every `err_unlock`/`err_out` path is reached either inside the
+    locked region or after an explicit unlock.
+  - On the success path, `op_state` is set to NONE unconditionally. That
+    is safe because the locked check already proved `ACK_WAIT`, so the
+    state cannot be `CLOSING`.
+  - `lease_update_oplock_levels()` only takes the spinlock
+    `lease->lock`. The nesting state_lock → lease->lock is already used
+    by `smb2_break_failed()`, and nothing in the tree takes them in the
+    reverse order.
+  - Small behaviour change: lease ACKs in `CLOSING` state now get
+    STATUS_UNSUCCESSFUL. A remotely triggerable `pr_err` is also
+    removed.
 
 ## Phase 3: Git history
+- **3.1** Most of the ACK handler code comes from e2f34481b24db ("cifsd:
+  add server-side procedures for SMB3", v5.15). The racing counterparts,
+  `smb2_break_failed()` and `smb2_break_complete()`, arrived with the
+  multi-channel break rework.
+- **3.2** No Fixes: tag to follow.
+- **3.3** Mainline series order, same author and reporter, all on
+  2026-10-09:
+  1. 6c483449b8499 (this commit)
+  2. c0632d2010ffc "track delivery of queued TCP writes"
+  3. 14ad1f21fbf05 "retry break notifications on another connection"
 
-- **3.1** The neighbouring GOOGLE-HP entry and the table itself come
-  from ad5a85d8fdd34 ("prepare for reading TAS table from UEFI", v6.9
-  cycle). The table has existed in this tree for many releases.
-- **3.2** There is no Fixes: tag to follow.
-- **3.3** The file's recent history has similar list additions:
-  c5318e6e1c643 ("Add ASUS to PPAG and TAS list") and 71027eac55feb
-  ("add XIAOMI to PPAG approved list"). This commit stands alone and
-  does not depend on either.
-- **3.4** The author regularly contributes regulatory/LARI/TAS code to
-  iwlwifi (01f41f5fd823f, 974cbad4c86d6 and others).
-- **3.5** No prerequisites. It is pure table data.
+  Local 7.3.6 already has #2 as c814ae191f8ec and #3 as 06b9fb5c9cee9,
+but not #1. The commit message of #3 says it publishes NONE early "so an
+unsolicited ACK observes the completed level", which assumes the ACK
+handlers read and update state under `state_lock`. That is what this
+commit provides.
+- **3.4** The author is the ksmbd maintainer.
+- **3.5** Later mainline defe50d42de81 ("expire unacknowledged oplock
+  breaks") changes the exact lines this commit creates
+  (`opinfo->oplock_timeout_set = false;` inside the new locked section).
+  So this commit is also a prerequisite for further ksmbd oplock fixes.
 
 ## Phase 4: Mailing list
-
-- **4.1** Posted as `[PATCH iwlwifi-next 14/15]` on 2026-09-21 in the
-  "iwlwifi: updates - 2026-09-21" batch. Lore shows no replies to patch
-  14/15: no objections and no stable nomination.
-- **4.2** Sent to linux-wireless, Cc the author and Emmanuel Grumbach.
-  It was merged through iwlwifi, wireless-next, net-next and the
-  "Networking for 7.4" pull.
-- **4.3** No bug report linked.
-- **4.4** The other 14 patches in the batch are unrelated. This entry
-  does not depend on them.
-- **4.5** Stable precedent: c5318e6e1c643 (the ASUS entry added to the
-  same table) shipped in 6.12.58 and 6.17.8 (`stable-queue/releases/`).
-  Nothing found for this specific commit.
+- `b4 dig` failed ("Server returned an error" on every lore query). `lei
+  q` timed out. I could not check review discussion, revisions or stable
+  nominations.
 
 ## Phase 5: Code semantics
+- **Callers:** `smb2_oplock_break()` dispatches to both handlers by
+  StructureSize (24 or 36). It is the SMB2_OPLOCK_BREAK command handler,
+  so any authenticated SMB client can reach it remotely.
+- **Racing code paths:**
+  - `smb2_break_wait()` deadline → `smb2_break_failed()`
+  - `smb2_break_notify()` completion
+  - The close path that sets `OPLOCK_CLOSING`
+- **Similar pattern:** every other `op_state` transition in oplock.c
+  (`oplock_break_set_ack_wait`, `smb2_break_complete`,
+  `smb2_break_failed`, close) already takes `state_lock`. The ACK
+  handlers were the one unserialized writer.
 
-- **5.1/5.2** `iwl_is_tas_approved()` calls
-  `dmi_check_system(dmi_tas_approved_list)`. Callers: `mvm/fw.c:1257`
-  and `mld/regulatory.c:569`, both TAS init during firmware
-  configuration, plus two debugfs readouts.
-- **5.3/5.4** It runs at every firmware start or restart on Intel WiFi
-  with TAS-capable firmware and a BIOS TAS table. No userspace trigger
-  is involved; only the platform identity matters.
-- **5.5** The same two-field pattern already exists as GOOGLE-HP in both
-  the PPAG and TAS lists.
-
-## Phase 6: Local tree
-
-- **6.1** The tree is v7.3.6. The table and its consumers are present,
-  and GOOGLE-HP is at line 164.
-- **6.2** `git apply --check` succeeds with a -3 line offset. It applies
-  cleanly.
-- **6.3** No Google-ASUS entry exists in this tree.
+## Phase 6: This tree
+- **6.1** Tree is v7.3.6 (`git describe`, Makefile 7.3.6). The local
+  handlers match the patch's pre-image exactly. The racing
+  `smb2_break_failed()` and `smb2_break_complete()` are present.
+- **6.2** `git apply --check` succeeds: all hunks apply at a 60-line
+  offset with no fuzz. `SMB2_LEASE_KEY_SIZE` is defined in
+  `fs/smb/common/smb2pdu.h:1368`.
+- **6.3** No other fix for this race is in the tree.
 
 ## Phase 7: Subsystem
-
-- **7.1** Intel WiFi driver (iwlwifi). IMPORTANT tier: widely used on
-  laptops and Chromebooks.
-- **7.2** Very active subsystem. This table is updated periodically as
-  OEMs get certified.
+- In-kernel SMB server; IMPORTANT tier (network-facing). Very active:
+  dozens of ksmbd fixes landed in 7.3.y.
 
 ## Phase 8: Impact and risk
-
-- **8.1** Affects Google-branded systems with an ASUS board
-  (Chromebooks) and Intel WiFi.
-- **8.2** On those machines in the US or Canada, TAS is always disabled,
-  on every boot.
-- **8.3** Failure mode: TX power falls back to static SAR limits instead
-  of the time-averaged policy the platform was certified for. That means
-  reduced range and throughput. It is not a crash. Severity MEDIUM/LOW,
-  but it is a functional difference users see.
-- **8.4** Benefit: the platform behaves as certified. Risk: essentially
-  zero, since it is a table entry that matches only this platform pair.
+- **Who is affected:** ksmbd users whose clients use oplocks or leases.
+- **Trigger:** a break ACK arriving at the same time as break timeout,
+  failure or close. The window is narrow, but a remote client can choose
+  when its ACK arrives.
+- **Failure mode:** server and client disagree about oplock/lease state.
+  The server then skips a break the client needs, so the client keeps
+  stale cached data. Severity MEDIUM-HIGH (data coherency). It is not
+  memory corruption.
+- **Risk:** low. About 60 lines in two functions, the lock order is
+  already established, nothing sleeps under the spinlock, and the series
+  is tested upstream (in v7.4-rc1).
 
 ## Phase 9: Synthesis
-
 **For backporting:**
-- It is a DMI quirk entry in an existing driver table, the same kind as
-  device ID and quirk additions.
-- It is 6 lines of data and applies cleanly here.
-- The same kind of change (ASUS in this table) was taken into 6.12.y and
-  6.17.y.
-- It was reviewed by the iwlwifi team and merged by the maintainer.
+- It is a real race in a network-reachable state machine.
+- It is the missing first patch of a series whose later patches are
+  already in 7.3.y.
+- It applies cleanly.
+- The author is the maintainer.
+- Later fixes build on it.
 
 **Against:**
-- No crash or security impact; the benefit is better TX power policy on
-  one platform family.
-- No bug report.
+- No crash report.
+- The window is narrow.
+- One minor protocol behaviour change: lease ACKs during CLOSING are now
+  rejected.
+
+**Unresolved:** the lore discussion could not be checked.
 
 **Stable rules:**
-1. Obviously correct: PASS, a pure table entry.
-2. Real issue for users: PASS. TAS is blocked in US/CA on these
-   platforms (from the code path in `mvm/fw.c` and `mld/regulatory.c`).
-3. Important: borderline on its own, but it falls under the quirk
-   exception.
-4. Small and contained: PASS, +6 lines.
-5. No new features or APIs: PASS. It is a platform allowlist entry for
-   existing functionality.
-6. Applies to the local tree: PASS.
+1. Obviously correct and tested: PASS (lock balance checked, in
+   v7.4-rc1).
+2. Real bug: PASS.
+3. Important: PASS (inconsistent caching state on the server; it also
+   completes a partial series).
+4. Small: PASS (+29/−35, one file).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-**9.3 Exception category:** hardware/platform quirk (DMI match table
-entry).
-
-**9.4 Decision:** It qualifies under the quirk exception, carries no
-regression risk, and matches what stable has already taken for this
-table.
+**Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] Read the commit message: author Pagadala Yesu Anjaneyulu,
-  Reviewed-by Emmanuel Grumbach, SoB Miri Korenblit, no Reported-by or
-  Tested-by.
-- [Phase 2] Read the diff and the local table (`regulatory.c:123-189`):
-  one entry, same shape as GOOGLE-HP.
-- [Phase 2/5] Read `iwl_is_tas_approved()` (`regulatory.c:347`) and its
-  callers in `mld/regulatory.c:569` and `mvm/fw.c:1257`: when not
-  approved, US and CA go on the TAS block list.
-- [Phase 3] `git blame`: GOOGLE-HP and the table come from ad5a85d8fdd34
-  (v6.9 cycle).
-- [Phase 3] `git log` on the file: c5318e6e1c643 (ASUS) and
-  71027eac55feb (XIAOMI) are similar list additions, both already in
-  v7.3.
-- [Phase 4] Lore (lei): patch 14/15 of the iwlwifi-next batch dated
-  2026-09-21. No replies. Merged in "[GIT PULL] Networking for 7.4".
-- [Phase 4] stable-queue: c5318e6e1c643 was released in 6.12.58 and
-  6.17.8.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds (offset -3). No existing Google-ASUS entry.
-- UNVERIFIED: which Chromebook models carry this DMI combination, and
-  how large the real TX power difference is.
+- [Phase 1] Parsed tags from `git show 6c483449b8499`: Reported-by Pan
+  Guihua and maintainer SoB only.
+- [Phase 2] Read the local `smb20_oplock_break_ack` and
+  `smb21_lease_break_ack` (smb2pdu.c:11939 and 12099). They match the
+  patch pre-image.
+- [Phase 2] Read `smb2_break_failed`, `smb2_break_complete` and
+  `smb2_break_notify` in oplock.c. All change state under `state_lock`,
+  and `smb2_break_failed` overwrites levels/lease state.
+- [Phase 2] `lease_update_oplock_levels` uses spinlock `lease->lock`.
+  The only other `lease->lock` takers (oplock.c:59, 204, 217, 2532)
+  never take `state_lock`, so there is no lock inversion.
+- [Phase 3] `git log 14ad1f21fbf05 -3` gives the series order 6c48 →
+  c0632d20 → 14ad1f21.
+- [Phase 3] Local tree contains c814ae191f8ec (upstream c0632d2010ffc)
+  and 06b9fb5c9cee9 (upstream 14ad1f21fbf05), but not 6c48.
+- [Phase 3] git blame: the handler bodies mostly come from e2f34481b24db
+  (initial ksmbd), with partial updates from b0148dc5625db and others.
+- [Phase 3] `git show defe50d42de81` changes the lines 6c48 creates, so
+  later fixes depend on it.
+- [Phase 4] `b4 dig -c` failed with lore server errors, and `lei q`
+  timed out. UNVERIFIED: review discussion, revisions, stable
+  nomination.
+- [Phase 6] `git describe HEAD` = v7.3.6; `git apply --check` applies
+  cleanly at a 60-line offset.
+- [Phase 6] `git describe --contains 6c483449b8499` = v7.4-rc1~91^2~41.
+- UNVERIFIED: no runtime reproduction or compile test was done; the
+  clean apply was checked and all identifiers the patch uses exist in
+  this tree.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/fw/regulatory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/smb/server/smb2pdu.c | 64 +++++++++++++++++++----------------------
+ 1 file changed, 29 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-index 1d6d38ee55b49..3ab383b569bc9 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-@@ -167,6 +167,12 @@ static const struct dmi_system_id dmi_tas_approved_list[] = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
- 		},
- 	},
-+	{ .ident = "GOOGLE-ASUS",
-+	  .matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Google"),
-+			DMI_MATCH(DMI_BOARD_VENDOR, "ASUS"),
-+		},
-+	},
- 	{ .ident = "MSI",
- 	  .matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index b0f996f630135..8da8ba5e0c32c 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -12042,6 +12042,8 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 		return;
+ 	}
+ 
++	/* Serialize the level update with break completion and timeout. */
++	spin_lock(&opinfo->state_lock);
+ 	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
+ 		ksmbd_debug(SMB, "unexpected oplock state 0x%x\n",
+ 			    opinfo->op_state);
+@@ -12053,6 +12055,7 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 			rsp->Reserved2 = 0;
+ 			rsp->VolatileFid = volatile_id;
+ 			rsp->PersistentFid = persistent_id;
++			spin_unlock(&opinfo->state_lock);
+ 			ret = ksmbd_iov_pin_rsp(work, rsp,
+ 						 sizeof(struct smb2_oplock_break));
+ 			if (ret)
+@@ -12109,6 +12112,9 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 		rsp_oplevel = req_oplevel;
+ 
+ 	opinfo->level = rsp_oplevel;
++	opinfo->op_state = OPLOCK_STATE_NONE;
++	spin_unlock(&opinfo->state_lock);
++	wake_up_interruptible_all(&opinfo->oplock_q);
+ 
+ 	rsp->StructureSize = cpu_to_le16(24);
+ 	rsp->OplockLevel = rsp_oplevel;
+@@ -12120,18 +12126,15 @@ static void smb20_oplock_break_ack(struct ksmbd_work *work)
+ 	if (ret)
+ 		ksmbd_debug(SMB, "failed to pin oplock break response: %d\n",
+ 			    ret);
+-	goto out;
++	goto out_no_state_change;
+ 
+ err_out:
+-	rsp->hdr.Status = status;
+-	smb2_set_err_rsp(work);
+-
+-out:
+-	spin_lock(&opinfo->state_lock);
+ 	if (opinfo->op_state != OPLOCK_CLOSING)
+ 		opinfo->op_state = OPLOCK_STATE_NONE;
+ 	spin_unlock(&opinfo->state_lock);
+ 	wake_up_interruptible_all(&opinfo->oplock_q);
++	rsp->hdr.Status = status;
++	smb2_set_err_rsp(work);
+ out_no_state_change:
+ 	opinfo_put(opinfo);
+ 	ksmbd_fd_put(work, fp);
+@@ -12165,7 +12168,7 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	struct smb2_lease_ack *req;
+ 	struct smb2_lease_ack *rsp;
+ 	struct oplock_info *opinfo;
+-	int ret = 0;
++	int ret;
+ 	__le32 lease_state;
+ 	struct lease *lease;
+ 
+@@ -12176,26 +12179,27 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	opinfo = lookup_lease_in_table(conn, req->LeaseKey);
+ 	if (!opinfo) {
+ 		ksmbd_debug(OPLOCK, "file not opened\n");
+-		smb2_set_err_rsp(work);
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
++		smb2_set_err_rsp(work);
+ 		return;
+ 	}
+ 	lease = opinfo->o_lease;
+ 
+-	if (opinfo->op_state == OPLOCK_STATE_NONE) {
+-		pr_err("unexpected lease break state 0x%x\n",
+-		       opinfo->op_state);
+-		if (smb3_hdr_replay(&req->hdr))
++	/* Publish NONE only after the lease state and all open levels are updated. */
++	spin_lock(&opinfo->state_lock);
++	if (opinfo->op_state != OPLOCK_ACK_WAIT) {
++		if (opinfo->op_state == OPLOCK_STATE_NONE &&
++		    smb3_hdr_replay(&req->hdr))
+ 			goto replay_rsp;
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	if (!atomic_read(&opinfo->breaking_cnt)) {
+ 		if (smb3_hdr_replay(&req->hdr))
+ 			goto replay_rsp;
+ 		rsp->hdr.Status = STATUS_UNSUCCESSFUL;
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	if (check_lease_state(lease, req->LeaseState)) {
+@@ -12203,40 +12207,29 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 		ksmbd_debug(OPLOCK,
+ 			    "req lease state: 0x%x, expected state: 0x%x\n",
+ 			    req->LeaseState, lease->new_state);
+-		goto err_out;
++		goto err_unlock;
+ 	}
+ 
+ 	lease_state = req->LeaseState;
+ 	lease->state = lease_state;
+ 	lease->new_state = SMB2_LEASE_NONE_LE;
+ 	lease_update_oplock_levels(lease);
+-
+-	rsp->StructureSize = cpu_to_le16(36);
+-	rsp->Reserved = 0;
+-	rsp->Flags = 0;
+-	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
+-	rsp->LeaseState = lease_state;
+-	rsp->LeaseDuration = 0;
+-	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
+-	if (ret)
+-		goto err_out;
+-
+-	spin_lock(&opinfo->state_lock);
+-	if (opinfo->op_state != OPLOCK_CLOSING)
+-		opinfo->op_state = OPLOCK_STATE_NONE;
++	opinfo->op_state = OPLOCK_STATE_NONE;
++	atomic_dec_if_positive(&opinfo->breaking_cnt);
+ 	spin_unlock(&opinfo->state_lock);
+ 	wake_up_interruptible_all(&opinfo->oplock_q);
+-	atomic_dec_if_positive(&opinfo->breaking_cnt);
+ 	wake_up_interruptible_all(&opinfo->oplock_brk);
+-	opinfo_put(opinfo);
+-	return;
++	goto response;
+ 
+ replay_rsp:
++	lease_state = lease->state;
++	spin_unlock(&opinfo->state_lock);
++response:
+ 	rsp->StructureSize = cpu_to_le16(36);
+ 	rsp->Reserved = 0;
+ 	rsp->Flags = 0;
+-	memcpy(rsp->LeaseKey, req->LeaseKey, 16);
+-	rsp->LeaseState = lease->state;
++	memcpy(rsp->LeaseKey, req->LeaseKey, SMB2_LEASE_KEY_SIZE);
++	rsp->LeaseState = lease_state;
+ 	rsp->LeaseDuration = 0;
+ 	ret = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_lease_ack));
+ 	if (ret)
+@@ -12244,10 +12237,11 @@ static void smb21_lease_break_ack(struct ksmbd_work *work)
+ 	opinfo_put(opinfo);
+ 	return;
+ 
++err_unlock:
++	spin_unlock(&opinfo->state_lock);
+ err_out:
+ 	smb2_set_err_rsp(work);
+ 	opinfo_put(opinfo);
+-	return;
+ }
+ 
+ /**
 -- 
 2.53.0
 
