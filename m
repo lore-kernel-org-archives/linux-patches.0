@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874246;
-	b=krZaG8wkvr4eVELZaWtrMTWPSfkdvWSa4a3uCwkl++Njj9obO1Er4OgiChx2bvt3Qjns
-	 SywC7tqQxRVAijoNHctzH8tY2x+BHWJhf3Vbfd6spzIrQam7yAzAxMWF5PSTAYgPbRfZd
-	 3Q8RSQM4hH4lp/ucsHWMTp0THwdeIl5iLQTNTFlymMlnx8kRNGfIp2UdE+evZlXjiaK9v
-	 c9KmYBjCxRSzA7u9GL9FYHylMNmwry2n002GjExXEerheMn6Vn0B3kaQ2VFVjefv0DFEM
-	 SOff5jfh58/Oz3GINoS+RusleKfAOUsi6Thb7i9ZujuQySj3Nzg+Ju/fGWSyqxdnFcg==
+	t=1797874248;
+	b=A1x+11lLCce/34EcbqNHjURpYUNRx4oEDC4ZQ9aWLiDaxDzoBhT8UCd6791Ku2Hu4kkY
+	 Ynq8nuIvR3bQTZXHbjaDVm5ucjVSk7l7FUYxVMNRMte55XWDAqfc6zed+O3GBqHrajXgu
+	 8dpGZDxxNVZhR5UjM86W5fGc99ye6utI4M+JkGMuNXwaKSZwoZ7X5QyRtVJmqt8ZgpDmo
+	 Qn7zyDERCBqUihWbCSDnvKHFoGAY1vyX9ntwNQ5XYjkDJxwfjjGA0O0Sb7DwibpgOJbC0
+	 m7LYj2Rb/oBtxyoSsFD0QPI/LH2/aIwi1lZwgMTAXe/gYCxyDKlSDlfJ6zPNt4ol2hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874248;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
-	b=uHRE/sJlP+LUWfJTWSFeAbkp497WLzUT3MdyQdBhZ94PPDQkh6GZT3XwK+7qHQ5hADi9
-	 A4n1tgtlZ4qid5mk9OVB0+caJvQWrYykCeX+GHoV8+tRHlQhakFk7LxW115rwDU3U2Ksn
-	 d8XhnNd5XDG4wRiyMWaR/pW6WDR1u/3KDqiMCItYrCKUoF8cklub04Oay7LDcYqX5Lt3l
-	 Q5rhtvuihBkr/D9Atas9GGjeUgGzz+ph798yq+eRmR/g72bZYQaSM59hxIM7VM9eNL1H7
-	 kxqHPEVTmA8jKWmmMh6MbMWg7u/nlv4wQ7MVNhVRGtCkv21nLxpYWQV9xT0wR9+scBw==
+	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
+	b=OHhw0/E3yJN+Roqr3n6fmk1qUA7yxw7mRtDvn791Y8Q6pqbZ+/A86ruz5J/ii14DDhEX
+	 dYeSRlk0MDRm/zhIvWOEtkcV+El1ffI7vatRS6RYVd7VD2cQuprHbnc0KO6kBS2u8jw6A
+	 CpCiiOdXpiK6+c3Kp6jfruCIXwHx9xeeUSN+AAW93BopIRZCD1NpWlfyzCg+bzxUajzGx
+	 /eFUM4Hub3QbVRu0EWKGboc6AcAZ06Am+3gNqq/mRFNYOv3ow95XFVKUguhHUk+temVLN
+	 t0LSk4sIBjssldAXX6kPBKFB7rcyCo7/hapEKXTvXb7QvojErjHIhs+mq1IWpqvgw8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C71DF60A5BC0;
-	Mon, 21 Dec 2026 17:30:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89DB060987C6;
+	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CEV2syMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A507F1F000DA;
-	Mon, 21 Dec 2026 17:30:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=isc3j6ev
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6002A1F000D9;
+	Mon, 21 Dec 2026 17:30:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874246;
-	bh=ct2X93/6yh0vRd9czMHutxMi12kv4sOUHYFhONF3uyE=;
+	s=k20260515; t=1797874248;
+	bh=kH0h7YYwYN4jv8YE0JPsT6nSQWHgWXXMp1aOKAQ3cNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CEV2syMuGPtmdbbNb5CpTn6WsgMvz7hDa+qFGth25+O5iuhjCvIFPC1DbzIueU54O
-	 frHxgCquTCgIV4l72yi6WcwodhvP6dyYUuZ1ihp3S3GphP907LFu+IncO1r52bhFAs
-	 Xy2rSUGQJhYp6NdponRh8foqsEQ8ECBhQsIXYdD/HGYEY5UcYgW5IQSANL8nJl+OzZ
-	 LgKlBLyHI9/M7lX/Z6HwWgCOVpNiCQ1uinpqOVL08c5wFxPQRHRNrhm+vvnKTKB98m
-	 +QQ81X8OBarhqhWDTXE3oDUjLfmwp1/FprbacRAx1fTgfVYshkJn14LgzE5NsQRyCi
-	 DFMc5QA43oBJQ==
+	b=isc3j6evN2twzfT+uXcjAGdyyVQC0+2YZW9lic3uiUIsemilCJ5TkVtjEOwkNNd6M
+	 IG7B5tLDKTxx7Ixma6ql6Q8h3neuOFj4gNBDNh8RMq2CUHfgijU8+dDebUUZOMqFqq
+	 E7Fs5BSEtOQhvznYwvzUBGVzQTEV0QNHMFXlRYYlkjgz3KbkW7RjQYMN+iJMUuW6hT
+	 0QHxrneS3M3SZ4ofdhB4Vhyc9Hx+RvhyFi4BiOCPv2ffMZENwiSSYmPo3dP9YnNQG4
+	 YcxauV+aiyouRCYVNn9eaDVxaVmDJeGXUjI0dSDP9k8aOU4GHEFQIL4sJRtrSJ8ySW
+	 aerciM9ud0LNQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	sforshee@kernel.org,
-	shuah@kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/mount_setattr: build with a 64-bit off_t
-Date: Mon, 21 Dec 2026 11:57:55 -0500
-Message-ID: <20261221171316.1184659-560-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] wifi: ieee80211: fix FTM bufferable check
+Date: Mon, 21 Dec 2026 11:57:56 -0500
+Message-ID: <20261221171316.1184659-561-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,292 +69,296 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 8fa19db00bf36d334ef67b4a2157ecf3f28456cc ]
+From: Johannes Berg <johannes.berg@intel.com>
 
-With glibc on 32-bit architectures, off_t is 32 bits unless
-_FILE_OFFSET_BITS=64 is defined, so the 2 GB ftruncate() of the ext4
-image gets a negative length and the test fails:
+[ Upstream commit 94fe252cd763c3e09399dea3fd28e555090599f5 ]
 
-  mount_setattr_test.c:1048:30: warning: implicit conversion from 'long long' to '__off_t' (aka 'long') changes value from 2147483648 to -2147483648 [-Wconstant-conversion]
+The FTM action frames don't have a protected dual, in
+fact their numbers are assigned otherwise. Remove the
+wrong check.
 
-Build the test with -D_FILE_OFFSET_BITS=64.
-
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Link: https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Link: https://patch.msgid.link/20260916120232.d3c05305173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `8fa19db00bf36` to the **Linux 7.3.6** tree checked out at the
-start of this review. I built its `mount_setattr_test` as a 32-bit glibc
-executable and ran all ten idmapped-mount tests. **Before the patch, all
-ten failed at the same `ftruncate()` assertion. With the one-line
-Makefile change, all ten passed.** [Test results](/tmp/mount-setattr-
-review.EkpVThBY/fixture.log)
-
-The shared checkout moved during verification. I pinned the assessment
-to its original `HEAD`, `1a0388846138e` (`v7.3.6`), and verified that
-the test source, Makefile, and harness used for the builds matched that
-snapshot. The runtime tests used a disposable VM with a Debian
-`7.3.4+deb14-amd64` guest kernel.
+**Backport `94fe252cd763` to the checked-out v7.3.6 tree.** The local
+kernel misclassifies two Protected Dual action codes as non-bufferable
+Fine Timing Measurement (FTM) frames. That decision makes mac80211
+bypass a sleeping station’s transmit buffer. On the MT7603 power-save
+loopback path, it can cause the driver to discard the frame. The
+upstream patch applies cleanly, and testing the compiled helper
+confirmed that only the intended classifications change.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `selftests/mount_setattr`. Action `build`.
-  The intent is to compile the mount selftest with a file-offset type
-  wide enough for its ext4 image.
-- **1.2 Record:** The trailers are `Signed-off-by: Sasha Levin
-  <sashal@kernel.org>`, `Link:
-  https://patch.msgid.link/20261103163924.641377-1-sashal@kernel.org`,
-  and `Signed-off-by: Christian Brauner (Amutable)
-  <brauner@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The verdict
-  rests on the code and test results.
-- **1.3 Record:** The message gives the compiler diagnostic and the
-  failure mechanism. On a glibc ABI with signed 32-bit `off_t`, the
-  requested 2,147,483,648 bytes converts to −2,147,483,648. The test
-  expects `ftruncate()` to return zero. The message names no affected
-  kernel release.
-- **1.4 Record:** The build-oriented subject describes a functional fix.
-  The narrowing makes fixture setup fail before the idmapped-mount test
-  body runs. [Original submission](https://patch.msgid.link/202611031639
-  24.641377-1-sashal@kernel.org)
+- **1.1 Record:** Subsystem `wifi: ieee80211`. Action verb `fix`. The
+  stated intent is to restrict the FTM buffering exception to Public
+  action frames.
+- **1.2 Record:** The complete trailers are `Link:` to the [original
+  patch submission](https://patch.msgid.link/20260916120232.d3c05305173e
+  .I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid) and `Signed-off-
+  by: Johannes Berg <johannes.berg@intel.com>`. There are no other
+  trailers.
+- **1.3 Record:** Berg explains that FTM Request and Response have no
+  protected dual and that their numeric values have other assignments in
+  that category. The message gives no affected version, incident report,
+  reproducer, or crash trace.
+- **1.4 Record:** This is an explicit protocol-correctness fix. The
+  removed condition determines how callers handle a frame.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, one hunk, `+1/−1` in
-  `tools/testing/selftests/mount_setattr/Makefile`. No C function
-  changes.
-- **2.2 Record:** The hunk appends `-D_FILE_OFFSET_BITS=64` to the
-  existing `CFLAGS` for `mount_setattr_test`. Its effect is visible
-  during normal fixture setup, when the test opens the image and sets
-  its size before invoking `mkfs.ext4`. [Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/Makefile:3) ·
-  [Fixture](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046)
-- **2.3 Record:** This is a userspace type-width bug. On i386, the
-  original executable imports `ftruncate`; the patched executable
-  imports `ftruncate64`. A focused runtime check measured `off_t`
-  growing from four bytes to eight and the resulting file size growing
-  from zero to exactly 2 GiB.
-- **2.4 Record:** The fix preserves the intended image size and corrects
-  the interface used to request it. The flag applies to the whole test
-  executable, so it can also select large-file variants for other libc
-  calls there. Both x86-64 builds succeeded, and the file-size check
-  succeeded before and after on x86-64.
+- **2.1 Record:** One hunk changes `ieee80211_is_bufferable_mmpdu()` in
+  `include/linux/ieee80211.h`, with one insertion and two deletions.
+- **2.2 Record:** Before the patch, both Public category 4 and Protected
+  Dual category 9 reached the FTM action-code comparison. After the
+  patch, only Public frames reach it. For a sufficiently long Action
+  frame, the complete behavior change is:
+
+  | Category | Action code | v7.3.6 | With patch |
+  |---|---:|---|---|
+  | Public | 32 or 33 | Non-bufferable | Non-bufferable |
+  | Protected Dual | 32 or 33 | Non-bufferable | Bufferable |
+
+- **2.3 Record:** The bug is a category-dependent interpretation error.
+  The code used the Public meanings of action codes 32 and 33 while
+  examining a different category. The IEEE assigned-numbers database
+  confirms the two Public assignments. [IEEE 802.11 assigned-numbers
+  database, `PublicActionFrames`
+  sheet](https://mentor.ieee.org/802.11/dcn/11/11-11-0270-81-0000-ana-
+  database.xls)
+- **2.4 Record:** The change is surgical. I compiled the original and
+  patched helpers against the local headers and compared 16,777,216
+  inputs. Exactly four results differed: the two affected action codes,
+  each with the frame-control Protected bit clear and set. All results
+  matched expectations, including frames one byte short of the action-
+  code boundary.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` traced the 2 GiB argument to
-  `d37d4720c3e79`, which increased the image from 2 MiB because the
-  smaller image could fail ext4 setup. The old size is present in
-  `v6.15` and the new size in `v6.16-rc1`. The introducing commit is an
-  ancestor of the local `v7.3.6` snapshot. The Makefile flags line was
-  last edited by `5d11f2d0eb39d` for a kernel-header search-path fix.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I verified the
-  introduction independently from the blamed commit’s diff and release
-  ancestry.
-- **3.3 Record:** Recent history includes `c465f5591aa84`, which raised
-  the fixture’s tmpfs capacity, and `0bd92b9fe538b`, which moved a
-  wrapper header. Neither changes the width of the `ftruncate()`
-  argument.
-- **3.4 Record:** Sasha Levin’s path-limited history shows other
-  selftest work, including the same-day 32-bit `statmount` warning fix
-  `de48f2a93e4f2`. `MAINTAINERS` lists Christian Brauner and Seth
-  Forshee for the idmapped-mount tests. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10093)
-- **3.5 Record:** The candidate references no prerequisite commit or new
-  helper. The exact patch applies and the patched test builds against
-  the local source.
+- **3.1 Record:** `git blame` attributes the category condition to
+  `2c9abe653bc5`, “wifi: ieee80211: correctly mark FTM frames non-
+  bufferable.” Its diff introduced both the intended Public FTM
+  exception and the erroneous Protected Dual check. Ancestry checks
+  place its first mainline release at v6.4 and confirm it is in local
+  `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. I
+  inspected the blame-identified introducing commit directly.
+- **3.3 Record:** Local header history includes `08e6183ed256`, which
+  moved the action-code field, and `ac798f757d64`, which changed
+  association-frame transmit queue handling. Neither corrected this
+  predicate. The candidate is a standalone patch.
+- **3.4 Record:** `MAINTAINERS` lists Johannes Berg for both 802.11 and
+  mac80211. His path-limited history includes the original FTM buffering
+  change and other mac80211 transmit fixes. He authored and committed
+  this correction. [802.11 maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:112)
+- **3.5 Record:** No missing prerequisite surfaced. The local header is
+  byte-for-byte identical to the candidate’s parent header, and the diff
+  uses only existing fields and constants.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and external research
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  Its revision search found one v1. The two-message thread contains the
-  submission and Brauner’s reply confirming application to `vfs.fixes`.
-  Neither message raises an objection or requests a stable backport. [Su
-  bmission](https://patch.msgid.link/20261103163924.641377-1-
-  sashal@kernel.org) · [Maintainer
-  reply](https://lore.kernel.org/all/20261105-beurteilen-derzeit-
-  auszog-9c0e0ea59233@brauner/)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that
-  Brauner and Forshee were addressed, with Shuah Khan, `linux-fsdevel`,
-  `linux-kselftest`, and `linux-kernel` copied. Brauner replied. The
-  thread has no individual review or testing trailers.
-- **4.3 Record:** The author reported testing with GCC 16 and Clang 21
-  using `-m32`, and reported the same warnings in KernelCI’s 32-bit ARM
-  builds. The linked message is the patch submission. I found no
-  separate bug report or affected-user count. I independently reproduced
-  the x86 failure.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The revision and author searches found no companion patch required for
-  this fix.
-- **4.5 Record:** The exact-subject stable-list search returned no
-  match. A broader search found older fixture-size and page-size
-  patches. I found no stable-specific nomination or objection for this
-  change in those results.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
+  dig -a` found only v1. The retrieved thread contained one message, the
+  patch itself, with no reviewer reply, objection, or stable nomination.
+  [Original submission](https://patch.msgid.link/20260916120232.d3c05305
+  173e.I3855653e49311b0752b9fcdf9d5c6373408a14da@changeid)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Berg as
+  sender, `linux-wireless@vger.kernel.org` as recipient, and Berg’s
+  Intel address on Cc. The appropriate subsystem list received it. No
+  independent reviewer is recorded.
+- **4.3 Record:** The link leads to the patch. I found no separate user
+  or syzbot bug report establishing field incidence. Syzbot **CI**
+  independently records passing patched KASAN build, boot, and fuzz
+  checks, with no findings. [CI results for this patch](https://ci.syzbo
+  t.org/series/611f4d51-cd20-4bcd-b772-55fe9c3f4371)
+- **4.4 Record:** The submission contains one patch. The broader archive
+  search also found the older series that introduced FTM buffering,
+  which the local tree already contains.
+- **4.5 Record:** No stable-specific technical discussion surfaced in
+  the broader archive search. Direct stable-inbox queries returned HTTP
+  403 or 404, so I could not independently verify the absence of a
+  separate discussion.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No function is edited. The affected code is
-  `FIXTURE_SETUP(mount_setattr_idmapped)`. [Setup
-  definition](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:994)
-- **5.2 Record:** Ten `TEST_F(mount_setattr_idmapped, …)` cases share
-  this setup. The kselftest harness calls the fixture setup in the test
-  child and stops before the individual test body on setup failure.
-  [Harness call site](/home/sasha/linux-
-  cve/tools/testing/selftests/kselftest_harness.h:437)
-- **5.3 Record:** The relevant setup sequence is `openat()` →
-  `ftruncate()` → `mkfs.ext4` → loop mount. The assertion checks the
-  return from `ftruncate()` immediately. The local kernel’s
-  `ksys_ftruncate()` returns `-EINVAL` for a negative length. [Fixture
-  sequence](/home/sasha/linux-
-  cve/tools/testing/selftests/mount_setattr/mount_setattr_test.c:1046) ·
-  [Kernel length check](/home/sasha/linux-cve/fs/open.c:198)
-- **5.4 Record:** Running the userspace selftest reaches this path
-  through the harness. The full fixture first creates a mount namespace
-  and performs mounts. The file-size failure itself was reproducible
-  with an unprivileged process and an ordinary temporary file.
-- **5.5 Record:** The local `memfd` and futex selftests also use
-  `-D_FILE_OFFSET_BITS=64`. There is one `ftruncate()` call in the
-  `mount_setattr` test directory. [memfd Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/memfd/Makefile:2) · [futex
-  Makefile](/home/sasha/linux-
-  cve/tools/testing/selftests/futex/functional/Makefile:6)
+- **5.1 Record:** The only modified function is
+  `ieee80211_is_bufferable_mmpdu()`. [Local
+  implementation](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
+- **5.2 Record:** A checkout-wide `git grep` found eight call sites in
+  seven functions:
 
-### Phase 6 — Applicability to the local tree
+  | Local caller | How it uses the result |
+  |---|---|
+  | mac80211 `ieee80211_tx_h_unicast_ps_buf` | Sets
+  `IEEE80211_TX_CTL_NO_PS_BUFFER` and bypasses the sleeping station’s
+  queue on a false result. |
+  | mac80211 `ieee80211_get_txq` | Uses the result at two sites when
+  choosing a station or interface management transmit queue. |
+  | iwlwifi `iwl_mvm_get_ctrl_vif_queue` and `iwl_mld_get_tx_queue_id` |
+  Uses the classification in AP/ad-hoc transmit queue selection. |
+  | mt76 `mt76_txq_schedule_pending_wcid` | Uses the classification when
+  selecting `MT_TXQ_PSD`. |
+  | MT7603 `mt7603_rx_loopback_skb` | A false result reaches
+  `dev_kfree_skb()`. A bufferable management frame proceeds to the
+  station’s power-save queue. |
+  | Morse Micro `mm81x_tx_h_fill_info` | Uses a false result to set the
+  firmware no-power-save-buffer flag. |
 
-- **6.1 Record:** At `1a0388846138e`, Makefile line 3 lacks the flag and
-  test line 1048 passes `2147483648` to `ftruncate()`. The checked-out
-  stable source contains both conditions needed for the bug.
-- **6.2 Record:** `git apply --check --verbose` passed. The target
-  Makefile and test source are each byte-for-byte identical to their
-  counterparts in the candidate’s parent. No adjustment is needed.
-- **6.3 Record:** The scoped history and source checks found no
-  equivalent local fix. Building and running the unpatched snapshot
-  confirmed the bug remains observable.
+- **5.3 Record:** The helper reads frame control, checks management
+  subtype and minimum length, then reads category and action code. It
+  performs no allocation, locking, I/O, or packet mutation. [Helper and
+  guards](/home/sasha/linux-cve/include/linux/ieee80211.h:2401)
+- **5.4 Record:** I traced an on-channel userspace management
+  transmission from `NL80211_CMD_FRAME` through
+  `cfg80211_mlme_mgmt_tx()`, mac80211’s `ieee80211_mgmt_tx()`, and the
+  transmit handlers to `ieee80211_tx_h_unicast_ps_buf()`. For an AP
+  sending this category, the path checks for a known destination
+  station. The netlink operation requires `CAP_NET_ADMIN` in the
+  applicable namespace. [Netlink operation](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20205) · [AP station
+  check](/home/sasha/linux-cve/net/mac80211/offchannel.c:865) · [Power-
+  save decision](/home/sasha/linux-cve/net/mac80211/tx.c:443)
+- **5.5 Record:** Two sibling helpers corroborate the correction.
+  `ieee80211_is_protected_dual_of_public_action()` explicitly excludes
+  both FTM codes, and `ieee80211_is_ftm()` requires a Public action
+  frame. [Protected-dual check](/home/sasha/linux-
+  cve/include/linux/ieee80211.h:2511) · [FTM response
+  check](/home/sasha/linux-cve/include/linux/ieee80211.h:2714)
+
+### Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. The faulty comparison is present
+  at [ieee80211.h line 2424](/home/sasha/linux-
+  cve/include/linux/ieee80211.h:2424).
+- **6.2 Record:** `git apply --check --verbose` succeeded. Local `HEAD`
+  and the upstream parent both have header blob
+  `26e67403886542ae03a6fc810ecd377f8ce3e089`. I also compiled the local
+  `net/mac80211/tx.c` with each header successfully. No backport
+  adjustment is needed.
+- **6.3 Record:** The local predicate, its active callers, and the path-
+  limited history show that this tree still makes the erroneous
+  buffering decision.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT**, with impact confined to filesystem
-  selftest coverage. The affected executable tests VFS idmapped mounts.
-  The patch changes only its build flags. [Selftest
-  target](/home/sasha/linux-cve/tools/testing/selftests/Makefile:81)
-- **7.2 Record:** The directory’s recent history shows ongoing
-  maintenance, including fixture sizing, new mount test cases, and
-  harness integration. The history identifies the 2 GiB size change
-  specifically as the origin of this failure.
+- **7.1 Record:** **IMPORTANT.** The affected code is shared 802.11
+  management-frame handling used by mac80211 and multiple wireless
+  drivers. [mac80211 configuration](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:2)
+- **7.2 Record:** The latest 20 local `net/mac80211/` commits show
+  active maintenance, including transmit queue scheduling, encryption
+  tailroom, and transmit-status fixes. Blame independently establishes
+  that this particular condition dates to 2023.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are developers and CI systems building
-  this selftest for a glibc ABI whose default `off_t` is 32 bits. The
-  failure removes coverage of all ten tests sharing the fixture.
-- **8.2 Record:** The trigger is deterministic whenever such a build
-  reaches image creation. It requires neither memory pressure nor a
-  race. Building the test also fails if the conversion diagnostic is
-  promoted to an error.
-- **8.3 Record:** **MEDIUM** severity for kernel validation. The
-  original executable failed all ten tests at line 1048, obscuring
-  whether the kernel’s idmapped-mount operations worked. The observed
-  failure was in the test process.
-- **8.4 Record:** **High benefit for affected test runs, low regression
-  risk.** The same guest ran both binaries: `0/10` passed before and
-  `10/10` after, with zero skips. The patch changes one compiler flag
-  for one executable. [Before-and-after test log](/tmp/mount-setattr-
-  review.EkpVThBY/fixture.log:56)
+- **8.1 Record:** The affected population is Wi-Fi configurations that
+  transmit these Protected Dual actions through a caller that uses the
+  buffering decision. An AP delivering management traffic to a power-
+  saving station is a verified example.
+- **8.2 Record:** Misclassification requires a complete Action header
+  with category 9 and code 32 or 33. The mac80211 buffer bypass
+  additionally requires a station in a relevant power-save state. Field
+  frequency and an unprivileged trigger are unverified.
+- **8.3 Record:** **MEDIUM.** The verified consequences are incorrect
+  queue handling and, on the MT7603 loopback branch, disposal of an
+  affected management frame. This is a functional delivery failure. I
+  found no evidence of a crash, corruption, or security impact. [MT7603
+  classification and drop path](/home/sasha/linux-
+  cve/drivers/net/wireless/mediatek/mt76/mt7603/dma.c:81)
+- **8.4 Record:** **Targeted benefit, very low regression risk.** The
+  patch restores buffering eligibility where callers can use it. The
+  compiled comparison bounds the behavior change to two category/action
+  combinations, and the local transmit code builds with the correction.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a reproduced runtime
-  failure, successful before-and-after testing, a maintainer-confirmed
-  standalone patch, and clean applicability. The limiting factor is the
-  narrow population affected. ARM execution and the total number of
-  affected users remain unverified.
-- **9.2 Record:** Applying the requested criteria to the local tree
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **9.1 Record:** Evidence for backporting includes the live local bug,
+  a concrete frame-discard path, agreement with sibling helpers, an
+  exact preimage match, focused test coverage, and passing upstream CI.
+  The limiting evidence is narrow exposure and no verified hardware
+  incident or affected-user count.
+- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8):
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Correct 2 GiB file size and
-  ten passing fixture tests |
-  | Fixes a real user-visible bug | PASS | Ten reproducible false
-  failures in the 32-bit selftest |
-  | Important issue | PASS | An entire fixture loses coverage; strict
-  builds also fail |
-  | Small and contained | PASS | One Makefile line replaced, `+1/−1` |
-  | No new feature or API | PASS | Uses an existing libc build flag |
-  | Applies to the local tree | PASS | Matching source blobs, clean
-  apply check, successful build |
+  | Obviously correct and tested | PASS | Sibling helpers, compiled
+  classification test, and passing CI agree. |
+  | Fixes a real bug affecting users | PASS | A reachable transmit
+  decision bypasses buffering, and a driver path discards the frame. |
+  | Important issue | PASS | Preventable management-frame loss meets the
+  rule for a real functional problem. Severity is medium. |
+  | Small and contained | PASS | One condition in one helper, `+1/−2`. |
+  | No new feature or API | PASS | Only the category predicate changes.
+  |
+  | Applies to this tree | PASS | Exact preimage match, clean apply
+  check, and successful caller compilation. |
 
-- **9.3 Record:** The **build-fix** exception applies. Correcting the
-  build also restores runtime test coverage.
-- **9.4 Record:** The direct backport is warranted for the starting
-  `v7.3.6` snapshot.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary correctness fix.
+- **9.4 Record:** The verified delivery consequence and tightly bounded
+  change justify backporting it to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, version Makefile, and `make
-kernelversion`. Found the exact candidate by path-limited subject search
-on `origin/master`; the local `master` search returned no match. Read
-its full message and trailers. |
-| 2 | Inspected the patch, line counts, local Makefile, fixture, and
-glibc declarations. Built the actual target before and after with Clang
-21.1.8. Both x86-64 builds passed. The initial i386 builds lacked
-development headers; after extracting matching glibc development files
-under `/tmp`, both built and only the original emitted the narrowing
-warning. `nm` confirmed the i386 symbol change. |
-| 3 | Blamed the flag and size lines, inspected the introducing diff,
-checked release-tag contents and ancestry, and searched file, subsystem,
-and author history with path limits. These checks distinguished the
-image-size regression from nearby fixture fixes. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
-messages. Direct web requests failed, including HTTP 403 from the HTML
-endpoint. Public-inbox mailbox queries succeeded for the bug
-description, author, and stable-list searches. |
-| 5 | Semcode was unavailable. Inspected the harness macros, ten fixture
-registrations, libc prototypes, syscall length check, and analogous
-selftest Makefiles. The built executable’s test listing confirmed the
-ten cases. |
-| 6 | Compared Git blob IDs and ran the exact diff through `git apply
---check`. After detecting the concurrent checkout change in the reflog,
-rechecked the source and harness against the original commit. |
-| 7 | Read the idmapped-mount and kselftest `MAINTAINERS` entries, top-
-level selftest target list, and the latest 20 path-limited subsystem
-commits. |
-| 8 | Verified that `-Werror=constant-conversion` fails before and
-passes after. The sandbox blocked native i386 execution and mount
-namespace creation. A separate unprivileged i386 run returned `EINVAL`
-before and produced a 2 GiB file after. Both x86-64 probes produced 2
-GiB. The disposable VM then ran all ten actual i386 fixture cases with
-each binary and shut down successfully. |
-| 9 | Checked the local stable rules against the verified diff, build,
-and runtime results. The ARM observation is attributed to the submitter;
-the independent runtime evidence is from x86. |
+| 1 | `git show` verified the subject, author, body, and two trailers. |
+| 2 | `git show --numstat -p`, header inspection, and the IEEE Public
+action table verified the hunk and constants. The compiled comparison
+covered all category/code byte pairs, all frame type/subtype
+combinations, both Protected-bit states, and lengths at and immediately
+below the action-code boundary. All 16,777,216 cases passed after
+correcting the temporary harness’s include path. |
+| 3 | Line-limited `git blame`, `git show`, tag ancestry checks, and
+path-limited file and author logs verified the introducing commit, first
+release, later field move, and author history. `git merge-base --is-
+ancestor` confirmed the correction is in mainline. |
+| 4 | `b4 dig -c`, `-a`, and `-w` verified patch identity, revision, and
+recipients. The first mbox download returned HTTP 503. A retry
+succeeded, and parsing it yielded one message. Broader archive searches
+and the patch-specific CI page supplied the remaining review and test
+evidence. Direct stable-list search remained inconclusive. |
+| 5 | Full-tree symbol search and inspection of each caller verified the
+eight sites. Reading nl80211, cfg80211, mac80211, and generic-netlink
+permission handling verified the transmit path and capability check. |
+| 6 | `git describe`, Makefile inspection, blob comparison, `git apply
+--check`, and compilation of both versions of the local mac80211
+transmit object verified the target and clean applicability. |
+| 7 | `MAINTAINERS`, Kconfig, and the 20-entry subsystem log verified
+ownership, configuration scope, and maintenance activity. |
+| 8 | Reading both the mac80211 power-save branch and the MT7603
+queue/free branches verified the consequences. Over-the-air behavior on
+hardware and deployment frequency remain unverified. |
+| 9 | Compared the verified behavior, scope, tests, and local
+applicability with `Documentation/process/stable-kernel-rules.rst`. |
 
 **YES**
 
- tools/testing/selftests/mount_setattr/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/ieee80211.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
-index 4d4f810cdf2c1..2e5b16fcdf10c 100644
---- a/tools/testing/selftests/mount_setattr/Makefile
-+++ b/tools/testing/selftests/mount_setattr/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread
-+CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
+diff --git a/include/linux/ieee80211.h b/include/linux/ieee80211.h
+index 26e6740388654..7fbc51f873ff1 100644
+--- a/include/linux/ieee80211.h
++++ b/include/linux/ieee80211.h
+@@ -2421,8 +2421,7 @@ static inline bool ieee80211_is_bufferable_mmpdu(struct sk_buff *skb)
  
- LOCAL_HDRS += ../filesystems/wrappers.h
+ 	/* action frame - additionally check for non-bufferable FTM */
  
+-	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC &&
+-	    mgmt->u.action.category != WLAN_CATEGORY_PROTECTED_DUAL_OF_ACTION)
++	if (mgmt->u.action.category != WLAN_CATEGORY_PUBLIC)
+ 		return true;
+ 
+ 	if (mgmt->u.action.action_code == WLAN_PUB_ACTION_FTM_REQUEST ||
 -- 
 2.53.0
 
