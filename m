@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869422;
-	b=LNADTvMeiec0inoRlq2m9kTkpZDIe2jdj1M1P3cI5NopCr8RDZaho9CDwvYkZORnC5uw
-	 XOCp1AX6m2+qSHZU1UnmsqOJZnJLOd4nhTetwk1lg8RFv0jRp7EzChwxp9Wy8csJ3jtgk
-	 fx5RupKWTi022GkHlpQe9DDhW9w7JPUlHZOuq6izEp8BGRtyKQfFynQWzsNdMvdCX4RIV
-	 Af+zVeA0d/oQXHPI9hd0gBh6Muz9E2HRopIbsrGNLTx14udHOzim6p5vu00EmmHf2Avqj
-	 Z8CoWCR7/Zm/A5DPv8dLS/znswJvHKGIecLQ5VB6stq6sqjXcd/W+au0YLoimrnf0uA==
+	t=1797869425;
+	b=QNHHhlui9g20KJrU3cbS20qSM+YosbYOqz/VZ6vXjVaaQiJSIQVHxOBkD7hN4WmtCP8N
+	 pWMy1MITp8KkIijRF4Kt7eHvSev/JFE6E90ZlhwFhiMrtB68BF3Y4TY1r1auCs/JeeAK3
+	 /iS1PUfr7jAe04pjBqIjUSulOhKODdgxnVCPcqo0qX2wt3blmU2UfU9s06H9vesSTuJKL
+	 5fMB/f7isQWFR4L73a7hFGFmYmJn/SwAgrFbMsl8dpS2Ik1NJRGOfGyI/IUwYMUeIP3cf
+	 +1CsW1w4Gf57psW28g1XOUKulxnsBL9BrwTqzV69DPPE0TEQeYfJ1J4j7bGejkNvFtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869425;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oq6CVctZ4ifkk/KnQu1cpCpWjxMYXkYucRvCxFm2j44=;
-	b=2qhdyYnNZUVI5dnZwDchDDQf61f+s2CLkN9/Q/e/RdrlwlvCaMoOsLAbv2i/VxozMX9v
-	 IK4LIMT8vfsZtWPxt+21LXgo+Q3NLJ+pHvwT69AlR298WnME8UU0z736QrXvi8MAHZpJR
-	 g2Q71axmq4zS0ZmblSUTtSAfxl2NVwcwtyVLiOJmEHHtjvWrapUnW2qkmlvT+0lIi3OTd
-	 cok2jkCRHGeY9XawmXFy2puw24zuWa6PN8tu2oIWzrXqSGSGQXVa15lhEO4iJFNLYLfFZ
-	 OTqGu5xqQrAPDXrjrPMdBqQeTpONZ7plNpefyymcNFf5SySX4WZiLDoQg/1GPcvSFOA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2qDiS6nN0ge57zlkwBZlBAeLxawbCiiZ6S0TrR6/c3c=;
+	b=Ku75EJqPy+v7Q807Z7ETJbyEa3Lp9um9oW8MzsySf/aLPBT9eyVQH8DKlj9Y7XXDsxnP
+	 C22cQd51XqD9jWECwzTwSLSE3noEhFnPJOp0r+99AC/Vx4/HJ5Z9oDG8JSPLH2R6/FBgX
+	 8FaQlUQoIBy6CvRPJ6C4rl/15oWAMrcj13XLzSz2QW9HO3urp6CTNjG4z7btkVKoj8vNF
+	 SpcM0QwXrn2HXa/gR9ZKw7SgmPEd+S60BBE5RTcYhqJsqYI+5Dd5WbPirLKI7R3V6Jomo
+	 iLipB29Cs57UmfSCZyCO6D3CP8UmwHaAE8tTEIPDPuepYvQ2F8fcWqC8B8iIA8PC4CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvNIyKZK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qmKG70RK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F7606A31A;
-	Mon, 21 Dec 2026 16:10:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 430CF606A31A;
+	Mon, 21 Dec 2026 16:10:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vvNIyKZK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 321E51F000D9;
-	Mon, 21 Dec 2026 16:10:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qmKG70RK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6FD51F000D9;
+	Mon, 21 Dec 2026 16:10:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869422;
-	bh=oq6CVctZ4ifkk/KnQu1cpCpWjxMYXkYucRvCxFm2j44=;
+	s=korg; t=1797869425;
+	bh=2qDiS6nN0ge57zlkwBZlBAeLxawbCiiZ6S0TrR6/c3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vvNIyKZKLJD6Yu95sqdCQ1S3g01HfwwINkVEsT3DBhc1TonSgTM5jpXhxSLnrfNBe
-	 lBKNbXaAGO0yRAQUSl9imiVefzDOQldkagzIer5jg9gISz14uk8OBNv0kD4tfB0MD/
-	 XZ1qwrviwlVhhr4DVhURZBgxAU+LiNYwT9IXopfY=
+	b=qmKG70RKcCrAJrSX+2WIfG+qRv3Hpf6vBJQ0Z1Tu+Fjq3+8/cpjhXN6MOyReqFNOd
+	 r6/oUPP3jYme2CcK8ZQnG7xNGj8QM+TEPotbsPVAFnlqDq0h5iOgWc12NK6uUAVXMa
+	 BPmjGjEIG1UL9hrEmiRJ9oZbDw2pNmnfNQ3yUF64=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Bjoern Doebel <doebel@amazon.de>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 006/336] net: skbuff: limit folio refcount when rearranging skb frags
-Date: Mon, 21 Dec 2026 16:49:07 +0100
-Message-ID: <20261221155103.462032051@linuxfoundation.org>
+Subject: [PATCH 6.18 007/336] mm/damon/core: do not update stat for core filter rejecting region
+Date: Mon, 21 Dec 2026 16:49:08 +0100
+Message-ID: <20261221155103.486238403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -64,171 +62,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: SJ Park <sj@kernel.org>
 
-commit c4c0e59c6b75b620af0bbfd09417c4b314cf658f upstream.
+commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9 upstream.
 
-Various networking features take additional references to frag pages
-that are still referenced elsewhere when rearranging skb frags, for
-example software GSO segmentation, TCP receive coalescing of clones, SACK
-shifting and MTU probing. This is an effective way for multiplying folio
-references held by an skb, allowing for exceeding folio refcount limits.
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
 
-This is not specific to large pagecache folios, but with them it is a
-lot easier to reach the refcount limit, as page table mappings can cheaply
-create many references.
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
 
-Let's use skb_frag_try_ref() and skb_frags_try_ref() in skb_segment(),
-skb_try_coalesce(), skb_shift() and tcp_clone_payload(). All of these can
-already fail, and their callers handle that.
+Fix by handling core filters before quotas.
 
-skb_split() can still add one reference when splitting a frag. But each
-split also allocates a new skb that is charged to the socket, reaching
-the refcount limit that way would require a lot of socket memory, and the
-references go away once the data was acked, so it's not that relevant in
-practice. Making skb_split() fail is more involved, so let's leave it alone
-for now.
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
 
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
-Cc: stable@vger.kernel.org
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 6.18: adjusted to this older code base. In skb_shift(), the
-  reference is taken before the frag is copied to the target (upstream
-  takes it after), so the check sits before the copy. In skb_try_coalesce(),
-  frags backed by page_pool are still reference-counted through a separate
-  helper here, so the new limit check only covers regular pages and the
-  page_pool path is left as is — the same approach the already-queued
-  patches of this series take. ]
-Signed-off-by: Bjoern Doebel <doebel@amazon.de>
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+Cc: <stable@vger.kernel.org> # 6.6.x
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skbuff.c     | 42 ++++++++++++++++++++++++++++++------------
- net/ipv4/tcp_output.c |  8 +++++---
- 2 files changed, 35 insertions(+), 15 deletions(-)
+ mm/damon/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 9dc80646633fc..5b6bf6eee6468 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -4259,7 +4259,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
-  * the length of the skb, from skb to tgt. Returns number bytes shifted.
-  * It's up to caller to free skb if everything was shifted.
-  *
-- * If @tgt runs out of frags, the whole operation is aborted.
-+ * If @tgt runs out of frags, or we cannot take an additional frag reference,
-+ * the whole operation is aborted.
-  *
-  * Skb cannot include anything else but paged data while tgt is allowed
-  * to have non-paged data as well.
-@@ -4338,7 +4339,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
- 			to++;
- 
- 		} else {
--			__skb_frag_ref(fragfrom);
-+			/* Nothing has been committed yet. */
-+			if (!skb_frag_try_ref(skb, from))
-+				return 0;
- 			skb_frag_page_copy(fragto, fragfrom);
- 			skb_frag_off_copy(fragto, fragfrom);
- 			skb_frag_size_set(fragto, todo);
-@@ -5046,7 +5049,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
- 			}
- 
- 			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
--			__skb_frag_ref(nskb_frag);
-+			if (!skb_frag_try_ref(nskb, skb_shinfo(nskb)->nr_frags)) {
-+				err = -ENOMEM;
-+				goto err;
-+			}
- 			size = skb_frag_size(nskb_frag);
- 
- 			if (pos < offset) {
-@@ -6182,6 +6188,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- {
- 	struct skb_shared_info *to_shinfo, *from_shinfo;
- 	int i, delta, len = from->len;
-+	bool cloned;
- 
- 	*fragstolen = false;
- 
-@@ -6243,6 +6250,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 
- 	WARN_ON_ONCE(delta < len);
- 
-+	/*
-+	 * A clone keeps referencing its frags, so we need our own references.
-+	 * Nothing was added to @to yet: we only steal the head of @from above
-+	 * if it is not locked, and the head of a clone is always locked.
-+	 */
-+	cloned = skb_cloned(from);
-+	if (cloned) {
-+		if (skb_pp_frag_ref(from)) {
-+			for (i = 0; i < from_shinfo->nr_frags; i++) {
-+				if (!skb_frag_try_ref(from, i)) {
-+					/* Drop the references acquired so far. */
-+					while (i--)
-+						skb_frag_unref(from, i);
-+					return false;
-+				}
-+			}
-+		}
-+	}
-+
- 	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
- 	       from_shinfo->frags,
- 	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-@@ -6250,17 +6276,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
- 	if (from_shinfo->nr_frags)
- 		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
- 
--	if (!skb_cloned(from))
-+	if (!cloned)
- 		from_shinfo->nr_frags = 0;
- 
--	/* if the skb is not cloned this does nothing
--	 * since we set nr_frags to 0.
--	 */
--	if (skb_pp_frag_ref(from)) {
--		for (i = 0; i < from_shinfo->nr_frags; i++)
--			__skb_frag_ref(&from_shinfo->frags[i]);
--	}
--
- 	to->truesize += delta;
- 	to->len += len;
- 	to->data_len += len;
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index 956ab109d5b16..218b71b33e6f4 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -2565,10 +2565,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 369a58ad9c27d..a929ea7111f69 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2015,6 +2015,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
  	}
- commit:
- 	WARN_ON_ONCE(len != probe_size);
--	for (i = 0; i < nr_frags; i++)
--		skb_frag_ref(to, i);
--
- 	skb_shinfo(to)->nr_frags = nr_frags;
-+	if (!skb_frags_try_ref(to)) {
-+		skb_shinfo(to)->nr_frags = 0;
-+		return -ENOMEM;
-+	}
-+
- 	to->truesize += probe_size;
- 	to->len += probe_size;
- 	to->data_len += probe_size;
+ 
+ 	if (c->ops.apply_scheme) {
++		if (damos_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+ 					c->min_sz_region);
+@@ -2023,8 +2026,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r,
 -- 
 2.53.0
 
