@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874288;
-	b=sTYTF/WdTCAh1Tm3cwFMLzlnoIvOrqlTqjXN1M/SgWl4R8vRGT96gO+zht9Tp2fWkMF3
-	 pGNDgRwu3r+jbav82ldDm0Nw1IW4+dlPuEY1R5g3JunxXbyYvd7aMIlVvCCo6/CfLW31Y
-	 vhgRs2gFVqy9x5dM6/7alxCT27n0mqZ40VqCHn6RwC47xNiAi8PxtB0GX2Swah2oxHebO
-	 3T/ZCPPhDXFprt4KHNQTl2JXPg1Ne2+xKLIPi1vW4V8AtJxUqCzhkkn1srLq9auOsvJDq
-	 IH/PI1n1uJc6J3wbpnm49zL4ZDB8BnkJxwqsxIoY+7wdh0hEf/xkpMzHMDSk0ZQ3P3A==
+	t=1797874289;
+	b=BXim4KTQUaNiZVRJCx3RYepGNcSgGe4uSbWGG2EtZphesH6iPj1FYBvztetgfh41kUbM
+	 RX5uPg2F1JpX1VsRm91PyxQ7Ys4N+2m1Iuu9bFyl6Zta/mbi5k7B3AvSlrXe6qprERtCP
+	 BVz/b7DhZJW+2sbUUbNKdgu12jyjHtxfTk4fZ5hx9/Vf9/Hdq78s3Qpk3jTZaqbZ2YE1p
+	 pPOugIIKttIvzeyUvD0aGyZldhsej3A6ZxcDPGwn8G7P922TfoNW19sIfGOJ5z1OJn+JF
+	 THm5LiDh5x2JabLrRdp7spcdCM9kZqytMUeezf2HZnAD3BZ9bizLnhK2/zYRbbAxC1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GN1ydlA/cf1qdBn913q0navTMGgNdeEyb5ufoAKJri0=;
-	b=hS+jjHMwxwdf9jFCp/oVfjg2zjccqY28FVXL7Om3m9WxNQ0yBFxBLQCUwP3hCcIkwc0Q
-	 Z9McDYN+EWRSN5rF6UrJYts+Im81T3R1O6aDZYkeJYenvR03cVilyjc+A6EOTwORZ/dq1
-	 ZDI7p1NM/Pp7q4CmoCPVKcOi8i811lbBVwneZPL2HNENL83pg+OCq/z+zwbzNUdR2ifVJ
-	 y979wdu8zyCRd8w+7ys7PMNRMOtcKWvvYZEZOOh3vawztPywUxOgtRg31WBjQNc84fkc5
-	 ekTSEihS8z6B1UHRbTnOePdT/hI92KHsn3ITDT8KxOoi2zpwZ+5zBR2rGbCPCDXQnNA==
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
+	b=a7y7cv6D22XOi43xtdDgKr314k++4zLiI/IDD0zIb/bGOocPbpa/crT/rnjp4pZ9vwtu
+	 dr6AlKxJNjiE+oUsfV5IS5ytP5YAGw1NeH2bmBwamuJ2SWltKqwsBw3kSB7NPqa3PZnQS
+	 /by3ThDiP4NqmKrR+0BGx65nfikhaCSTRBzdoIfwEYuRsFYCdVD2mzLcKmem+uGh2txQv
+	 e4BuhLQLmMnBk/QU0FB5dtzA1/ItFkTc8F4l5+JXTrfaylQlTtFxPBmroJM56dZ/8u/mM
+	 q7+2nSG1Yh7SFJ910TyHZMOifMSdQZJt7idXkDVNmmv+hRBsm3KaKamsqNrQxsuFe/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR68Kyl8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 769026102345;
-	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABBA66099C2C;
+	Mon, 21 Dec 2026 17:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UR68Kyl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4AEB1F000E4;
-	Mon, 21 Dec 2026 17:31:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J61403gg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 906E91F000D9;
+	Mon, 21 Dec 2026 17:31:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874288;
-	bh=GN1ydlA/cf1qdBn913q0navTMGgNdeEyb5ufoAKJri0=;
+	s=k20260515; t=1797874289;
+	bh=q1W3zaFihKT1TQ+21JDS0XVikfl6gexrKJuMOayH14s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UR68Kyl8YM84ZsxiXCf4ejQzsQITNqDRhfid/CdJRkX1/yb/+F71WoR7Kq4691cqW
-	 2SzCrpbKJp/EaQrsYgLnahwTPATJ5Jmv6BSAubcTEp5VaBAiebkw1Zv0YEUFJPff3B
-	 H+FDLWs8X9zgSMIXYREAObuTn/B3KIRNT9GT38/i3EvTip2E2tz+1CCwvCok/r9DGo
-	 7CaGg2NVkBIqK9SjshnX/m5IUSxkylLZfk/oL6WLrzdNwkanCCUzuyXwjWd7pp5+iH
-	 0ZkFFNHL1Eyp3tiHgrQVirZ6uaSfWErTmjRV8lnR7dh6M/ToRMANhgFDr/YHvqV6uq
-	 ML+fCk/fUpp5A==
+	b=J61403ggXQBFUYfzte0ZeWt+ldjne6W/Kci2Ea2WlqXBVRuivc4KdaXt9/e1UE1ye
+	 E3jII3pliMA3Fjf29rHbfAacEC6NolKOOr1ET3h5L7IWx+zIW5J+EyoZDeUvDpsgef
+	 ZXootdz/D4wfgXIdl8pajTr4hFBsccNgD8YO1LuAsNN/710f5R8t0kkccYafnafzbk
+	 tjWrWYyRh95XZcNo1dokMQAyLX/pTia34/u6V+REJIeGanUuGOrJxXliZDK6+6rQwM
+	 ZhIf8piE7QebAmFGsVwvuvYhctG7YXHqqZo/jK80TC4Rsmw4h1RXnnJHRP/mr8LJeS
+	 nDUcFj41LdURg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: James Barnette <calmasacow@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5640: Move mclk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:58:16 -0500
-Message-ID: <20261221171316.1184659-581-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato XLR Dock
+Date: Mon, 21 Dec 2026 11:58:17 -0500
+Message-ID: <20261221171316.1184659-582-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,325 +71,318 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: James Barnette <calmasacow@gmail.com>
 
-[ Upstream commit e68e66353b8e3eb9e7d88c398a11af0cc4d2915d ]
+[ Upstream commit 84ea739fa99f55d774817c885fc9deb69355d5c6 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clock with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+The Elgato XLR Dock (0fd9:00a6) returns digital silence from its
+microphone when the playback stream is started before the capture
+stream. Starting capture first works.
 
-Move the devm_clk_get_optional() to rt5640_i2c_probe() so the clk
-reference is tied to the physical device lifetime.
+Enforcing the generic implicit feedback mode
+(quirk_flags=0fd9:00a6:0x20000) fixes it: with the flag set, capture
+returned valid data in both start orders, while without it every
+playback-first trial captured 0 nonzero samples.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20260923061305.4041197-10-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add a quirk entry for the device.
+
+Suggested-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: James Barnette <calmasacow@gmail.com>
+Link: https://patch.msgid.link/20261123081549.2237366-1-calmasacow@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e68e66353b8e` to the checked-out Linux v7.3.6 tree.** Each
-successful RT5640 card rebind acquires another MCLK consumer reference
-while the codec’s I²C driver remains bound. Card teardown resets the
-codec but leaves those references on the I²C device. The patch moves the
-lookup to the probe that owns its lifetime. It applies cleanly, compiles
-locally, and passed a focused callback test. RT5640 hardware testing
-remains unverified.
+**Backport commit `84ea739fa99f` to the checked-out Linux v7.3.6 tree.**
+The Elgato XLR Dock can deliver a recording of the expected length
+containing nothing but zeros when playback starts first. The reporter
+tested both stream orders on the physical dock and found that the
+existing implicit-feedback flag restored microphone audio. The candidate
+enables that flag for one USB ID. It applies cleanly to v7.3.6, and the
+patched `quirks.o` compiles. [Hardware test
+results](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAF
+k=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/)
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ASoC: codecs: rt5640`. Action **Move**. Acquire the
-optional master clock once during I²C probe. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Cezary Rojewski <cezary.rojewski@intel.com>` · `Link: https://patch.
-msgid.link/20260923061305.4041197-10-chancel.liu@oss.nxp.com` · `Signed-
-off-by: Mark Brown <broonie@kernel.org>`. These are all four trailers. |
-| 1.3 | The author describes a clock reference retained across card
-unbind because `component->dev` is the underlying I²C device. The
-message identifies the triggering lifecycle and gives no affected
-version, crash trace, or measured memory loss. |
-| 1.4 | The subject describes a code move. Its standalone effect is to
-stop repeated resource acquisition on card rebind. |
-
-## Phase 2 — Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `sound/soc/codecs/rt5640.c`, **5 additions and 5
-deletions**. Two existing functions change. |
-| 2.2 | Hunk 1 removes the clock lookup and error return from
-`rt5640_probe()`, the component callback. Hunk 2 inserts them in
-`rt5640_i2c_probe()` after client data is set and before the LDO GPIO
-lookup and conditional 400 ms delay. |
-| 2.3 | **Resource lifetime bug.** A successful lookup registers a
-devres entry. With an MCLK provider, the common clock framework also
-allocates a consumer and takes a clock-core reference. Overwriting
-`rt5640->mclk` on the next bind leaves the previous acquisition on the
-device’s devres list. |
-| 2.4 | The consumer device, clock name, optional-clock semantics, and
-error propagation are preserved. The material behavior change is timing.
-A lookup error now fails or defers I²C probe before hardware
-initialization. Clock rate programming, enable/disable operations, and
-card-time property parsing remain in their existing callbacks. [Local
-driver](./sound/soc/codecs/rt5640.c) |
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Add`. The stated
+intent is to enable generic implicit feedback for the Elgato XLR Dock. |
+| 1.2 Tags | `Suggested-by: Takashi Iwai <tiwai@suse.de>` · `Signed-off-
+by: James Barnette <calmasacow@gmail.com>` · `Link:` [original submissio
+n](https://patch.msgid.link/20261123081549.2237366-1-
+calmasacow@gmail.com) · `Signed-off-by: Takashi Iwai <tiwai@suse.de>`.
+These are all the trailers. |
+| 1.3 Body | Playback followed by capture produces digital silence.
+Capture followed by playback works. Forcing the flag produced valid
+capture in both orders. The body gives no affected-version range and
+makes no claim about an internal firmware defect. |
+| 1.4 Hidden fix | The subject describes a table addition. The body
+identifies the user-visible bug it corrects: a microphone that stops
+delivering audio during normal duplex use. |
 
-## Phase 3 — Git history
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and the original diffs identify `6049af00fc2f` as
-introducing the per-codec-probe managed MCLK lookup, first released in
-v4.6. `6413849b678b` converted it to the current optional helper, first
-released in v6.9. Both are ancestors of local `HEAD`. |
-| 3.2 | No `Fixes:` trailer to follow. The older change is relevant
-because it established the lifetime mismatch even before the helper
-became optional. |
-| 3.3 | Recent local RT5640 changes include IRQ handling, 0 Hz sysclk
-handling, and I²C ID initialization. The candidate is patch 9 of a
-21-patch codec series. Its two hunks are independent of the other
-patches. |
-| 3.4 | Chancel Liu is a recurring ASoC contributor, including
-`de27e0cadcce0` and `9f86aea992568`. The listed Realtek codec maintainer
-is Oder Chiou. Reviewer Cezary Rojewski authored the earlier optional-
-MCLK conversion and is listed as an Intel ASoC maintainer. |
-| 3.5 | The local tree already supplies the helper, private `mclk`
-field, and both callbacks. Comparing the local driver with the
-candidate’s parent showed a comment correction and DAI format
-declarations outside the affected code. Neither is a prerequisite. |
-
-## Phase 4 — Mailing list and reports
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed diff by patch ID to v2, patch
-9/21. It found v1 on September 21 and v2 on September 23, 2026. Cezary
-requested the `codecs:` subject prefix in v1 and renewed his review for
-v2. The author moved the lookup earlier within I²C probe so clock
-deferral would avoid repeating the hardware delay. No RT5640 technical
-objection or later revision appeared in the retrieved discussion. [v1 re
-view](https://lore.kernel.org/r/e0825225-9616-4c3e-82de-
-346da017d600@intel.com) · [v2 review](https://lore.kernel.org/r/1690dddf
--02ba-4a30-b490-d9e317303b6f@intel.com) · [Author’s reply](https://lore.
-kernel.org/r/da815d65-335f-4a5b-b62b-3a64eef5a845@oss.nxp.com) |
-| 4.2 | `b4 dig -w` confirmed the recipients included ASoC maintainers
-Mark Brown and Liam Girdwood, Realtek maintainer Oder Chiou, reviewer
-Cezary Rojewski, `linux-sound`, and `linux-kernel`. Cezary supplied the
-review recorded on the commit. |
-| 4.3 | The commit link leads to the submission. The cover letter
-explicitly says the author identified RT5640 by code analysis. The
-hardware test was on WM8962 and concerned related resource-lifetime
-bugs. I found no RT5640-specific field report or affected-user count.
-[Series cover letter](https://lore.kernel.org/r/20260923061305.4041197-
-1-chancel.liu@oss.nxp.com) · [Earlier hardware report](https://lore.kern
-el.org/r/20260913101531.2787654-1-chancel.liu@oss.nxp.com) |
-| 4.4 | The adjacent RT5616 and RT5514 patches move clock acquisition in
-their respective drivers. Each changes a separate file. The RT5640 patch
-consumes no code from either. |
-| 4.5 | Stable-list searches for the RT5640 patch subject and for
-`rt5640`, `clk reference`, and `unbind` returned no matches. The
-retrieved RT5640 reviews contained no stable nomination or stable-
-specific objection. |
-
-## Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 | The modified functions are `rt5640_probe()` and
-`rt5640_i2c_probe()`. `rt5640_remove()` is the corresponding component
-teardown callback. |
-| 5.2 | `i2c_device_probe()` dispatches through the I²C driver’s
-`.probe` to `rt5640_i2c_probe()`. On card bind,
-`soc_probe_link_components()` calls `soc_probe_component()`, which calls
-`snd_soc_component_probe()` and then the codec’s `.probe`. These are
-device and card initialization paths. |
-| 5.3 | The I²C probe registers the component with `&i2c->dev`, and
-`snd_soc_component_alloc()` stores that device in `component->dev`. On
-card unbind, `soc_remove_component()` invokes component removal, and
-`rt5640_remove()` only resets the codec. I²C driver removal releases the
-devres group, whose clock release callback calls `clk_put()`. [Component
-allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Codec
-removal](/home/sasha/linux-cve/sound/soc/codecs/rt5640.c:2798) · [I²C
-teardown](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:623) |
-| 5.4 | The RK3399 Firefly device tree supplies a concrete
-configuration. Its `simple-audio-card` references the RT5640, and its
-separate codec node declares `clock-names = "mclk"`. The platform card
-driver registers the card on its own device. Its administrative
-unbind/rebind path can therefore rerun component probe while the I²C
-codec stays bound. [Board wiring](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts:555) · [Card
-registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+| 2.1 Inventory | One file, `sound/usb/quirks.c`, **+2/−0**. One hunk
+adds one initializer to `quirk_flags_table[]`. No function body changes.
 |
-| 5.5 | Local `rt5616_probe()` contains the same component-time
-`devm_clk_get_optional()` pattern. Its separate upstream fix,
-`b5c9df40ca56`, makes the analogous move. |
+| 2.2 Before and after | At probe, the built-in table previously
+supplied no flag for `0fd9:00a6`. The new `DEVICE_FLG` entry makes the
+existing lookup set `QUIRK_FLAG_GENERIC_IMPLICIT_FB` for that exact
+vendor/product pair. |
+| 2.3 Mechanism | Hardware-specific feedback selection. On the tested
+dock, the active playback feedback source changed from explicit endpoint
+`0x81` to capture endpoint `0x82`. Clearing the override and rebinding
+restored `0x81`. [Reporter’s endpoint
+observations](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgN
+ZGrAFk=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 2.4 Quality | The initializer sets the same bit tested on hardware.
+Its nonzero product ID makes it an exact match. Regression exposure is
+confined to that ID, including operating modes the reporter did not
+test. [Local table lookup](/home/sasha/linux-
+cve/sound/usb/quirks.c:2739) |
 
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The old lookup is present at [rt5640.c line 2671](/home/sasha/linux-
-cve/sound/soc/codecs/rt5640.c:2671). |
-| 6.2 | `git apply --check --verbose` succeeded. The second hunk matched
-with a ten-line offset. No edit was needed. The patched driver object
-compiled with `CONFIG_SND_SOC_RT5640=m`, `CONFIG_I2C=y`, and
-`CONFIG_COMMON_CLK=y`. |
-| 6.3 | The local clock-related history and current teardown code show
-no equivalent fix. `6413849b678b` improved lookup error handling while
-retaining the acquisition in component probe. |
-
-## Phase 7 — Subsystem context
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 7.1 | **Peripheral, driver-specific.** The patch changes the Realtek
-RT5640-family ASoC codec driver. The shared ASoC, I²C, and clock
-implementations supply the lifetime semantics and receive no changes. |
-| 7.2 | Local codec maintenance is active. The 20-entry subsystem
-history includes recent clock-gating, runtime-PM-on-unbind, and
-powerdown-GPIO fixes. Blame establishes the age of this particular bug
-independently. |
+| 3.1 Blame | Blame on local `HEAD` and the candidate’s parent
+attributes the neighboring Hauppauge and SteelSeries rows to
+`ce47d47e5cc8` and `b98b69c38512`. Neither establishes when the dock
+first needed the missing entry. The enabling flag came from
+`0f1f7a666139`, first present in the v5.19 development cycle and an
+ancestor of local `HEAD`. The first affected kernel is unknown. |
+| 3.2 Fixes target | The commit has no `Fixes:` trailer. The original
+reporter also could not identify a regression. [Original bug
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 3.3 File history | Recent local changes include a Behringer boot-quirk
+correction (`e1fc6021ada9`) and a PreSonus sample-rate quirk
+(`b732d57875d8`). The candidate is a standalone entry. |
+| 3.4 Author | The path-limited author search found this candidate as
+James Barnette’s only `sound/usb` commit through the candidate revision.
+He supplied the hardware tests. Takashi Iwai, who suggested the flag and
+signed the commit, is listed as a sound maintainer.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The macro, flag, table lookup and feedback
+implementation all exist locally. `sound/usb/implicit.c` is identical
+between v7.3.6 and the candidate’s parent. No prerequisite backport was
+identified. |
 
-## Phase 8 — Impact and risk
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected systems use this I²C codec driver and rebind the sound
-card while the codec driver stays attached. With a supplied MCLK, both a
-consumer reference and a devres entry accumulate. With the real managed-
-clock implementation and an absent optional MCLK, the successful `NULL`
-result still leaves a devres entry. [Managed clock
-implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) |
-| 8.2 | The trigger is a repeated card bind, independent of audio stream
-count or a timing race. The verified manual bind/unbind sysfs attributes
-have mode `0200`. No ordinary unprivileged trigger or field frequency
-was established. [Driver bind attributes](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 | **Medium severity.** Kernel resources grow with the number of
-rebinds until I²C driver teardown. The verified consequence is retained
-memory and clock references. I found no RT5640 crash, outage, or
-exhaustion report. |
-| 8.4 | **Moderate benefit, low regression risk.** The patch eliminates
-cumulative growth with a five-line move. A successfully bound codec now
-holds one lookup even before a card binds. The main residual risk is the
-earlier lookup on real boards. The optional-clock and deferred-probe
-cases passed the local control-flow test. |
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID and
+found v1 and v2. Iwai requested a resend because the mailer damaged v1’s
+whitespace. V2 corrected the formatting, and Iwai accepted it. Neither
+review reply raised a technical objection or requested stable inclusion.
+[V1 review](https://lore.kernel.org/linux-sound/877bi56zxa.wl-
+tiwai@suse.de/) · [V2 review](https://lore.kernel.org/linux-
+sound/87zeuzdiro.wl-tiwai@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` identified `linux-sound`, Takashi Iwai
+and Jaroslav Kysela. Both maintainers are listed in `MAINTAINERS`. Iwai
+replied. There is no formal `Reviewed-by:` or independent `Tested-by:`
+trailer. |
+| 4.3 Bug report | One dock owner reported repeated desktop microphone
+failures and reproduced them with direct ALSA access. On
+`7.2.5-3-omarchy`, playback-first failed 4/4 times and capture-first
+worked 4/4. In the controlled 48 kHz retest on `7.2.15-1-omarchy`,
+baseline playback-first returned **0/96,000 nonzero samples twice**.
+With the flag it returned **95,993 and 95,990**. Capture-first also
+worked in both flagged trials. [Initial
+report](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) · [Controlled
+retest](https://lore.kernel.org/linux-sound/CAOUQ8cqRBXwhrQRN1ASgNZGrAFk
+=JXv9zNyrYg67a7U7Ng0QDQ@mail.gmail.com/) |
+| 4.4 Related patches | V1 and v2 are revisions of one patch. A later
+submission applies the same flag to the Elgato Wave:3, a different
+product (`0fd9:0070`). The dock entry has no dependency on it. [Wave:3
+submission](https://lore.kernel.org/linux-sound/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg/) |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for `"XLR Dock" OR "0fd9:00a6"`. No stable-specific nomination or
+objection was found in the messages examined. |
 
-## Phase 9 — Stable decision
+### Phase 5 — Code semantics and reachability
 
-**9.1 Record:** The evidence for backporting is the verified lifetime
-mismatch, a concrete supported board configuration, independent review,
-clean application, and successful local tests. The limiting factors are
-the driver-specific trigger and the absence of RT5640 hardware
-validation. Field frequency and hardware behavior across all boards are
-unverified.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static quirk
+table. |
+| 5.2 Callers | During USB probe, `usb_audio_probe()` calls
+`snd_usb_audio_create()`. Card creation calls
+`snd_usb_init_quirk_flags()`, which consults
+`snd_usb_init_quirk_flags_table()` on the default configuration path.
+[Card initialization](/home/sasha/linux-cve/sound/usb/card.c:710) |
+| 5.3 Callees | Stream parsing calls
+`snd_usb_audioformat_set_sync_ep()`, which checks the implicit-feedback
+quirk before ordinary explicit-feedback handling. For asynchronous
+playback, the generic helper checks neighboring interfaces for an
+asynchronous isochronous IN endpoint and records the matching endpoint
+in the playback format. [Sync selection](/home/sasha/linux-
+cve/sound/usb/pcm.c:330) · [Endpoint checks](/home/sasha/linux-
+cve/sound/usb/implicit.c:237) |
+| 5.4 Reachability | ALSA PCM hardware-parameter setup finds the
+matching capture format, opens the synchronization endpoint and
+associates it with playback. PCM preparation or trigger starts the
+endpoints. A user with access to the PCM device can encounter the
+failure through ordinary playback and recording, as the reporter
+demonstrated with `aplay` and `arecord`. [PCM setup](/home/sasha/linux-
+cve/sound/usb/pcm.c:506) · [Endpoint startup](/home/sasha/linux-
+cve/sound/usb/pcm.c:283) |
+| 5.5 Similar uses | Local entries for the Yamaha THR5, Steinberg UR22
+and M-Audio Fast Track C400 already use this flag on its own. [Existing
+entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and affected code | `git describe HEAD` returned
+**`v7.3.6`**, commit `1a0388846138`. The Makefile agrees. The driver and
+feedback path are present. The local USB-audio sources contain an entry
+for Hauppauge `0fd9:0008` and none for the dock’s `0fd9:00a6`. [Local
+insertion point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) |
+| 6.2 Application and build | `git apply --check --verbose` succeeded at
+line 2409 with a 275-line offset. No edit was needed. The patched
+`quirks.o` compiled against the prepared v7.3.6 tree. The checkout’s
+`.config` disables `CONFIG_SND_USB_AUDIO`, so the isolated object build
+explicitly selected it as a module. |
+| 6.3 Equivalent fixes | The local ID search, path-limited history
+search and feedback code inspection found no equivalent built-in dock
+fix. The existing manual override is how the reporter tested the change.
+|
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects ALSA USB-
+audio operation for one hardware ID. |
+| 7.2 Activity | The latest 20 local `sound/usb` commits include device
+quirks, mixer fixes and stream-locking fixes. The subsystem is actively
+maintained. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of `0fd9:00a6` on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. [Driver
+configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Playback is running when microphone capture starts. The
+reporter observed this during desktop use and reproduced it with direct
+PCM access. Triggering the audio failure requires access to the sound
+device. |
+| 8.3 Severity | **HIGH for affected users.** Recording appears to
+proceed, yet an entire capture can contain only zeros. The reporter
+observed completed USB capture transfers carrying silence. [USB and
+sample measurements](https://lore.kernel.org/linux-
+sound/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+ByMudzZ_6E0wQ@mail.gmail.com/) |
+| 8.4 Trade-off | **High benefit for dock users, low backport risk.**
+The controlled test restored a primary device function in the failing
+order and preserved capture-first operation. The two-line change uses
+the existing driver mechanism and matches one product. |
+
+### Phase 9 — Decision
+
+**9.1 Record:** The evidence for backporting is the measured failure and
+recovery, the endpoint change observed on hardware, the exact device
+match, and the clean local application and compile. The remaining
+uncertainty is hardware coverage. The published dock tests used 48 kHz
+on distribution kernels. Dock behavior at 96 kHz, the first affected
+release and a physical run on this exact checkout remain unverified.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Resource ownership follows the
-I²C binding. The patched object compiled, and a mocked test executed the
-patched callbacks for present, absent, deferred, and failed clock
-lookups. |
-| Fixes a real bug affecting users | PASS | Rebinding a supported card
-retains resources on the still-bound codec device. |
-| Important issue | PASS | The leak accumulates on each rebind. This is
-a concrete resource loss of medium severity. |
-| Small and contained | PASS | One driver, two callbacks, `+5/−5`. |
-| No new features or APIs | PASS | The existing private field and
-existing API implement the fix. |
-| Applies to this tree | PASS | Clean application and successful v7.3.6
-driver-object build. |
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the entry sets bit 17, the
+exact bit verified on the physical dock. |
+| Fixes a real user-visible bug | **PASS** — the reporter reproduced
+silent recordings during ordinary duplex use. |
+| Important issue | **PASS** — complete loss of microphone audio on
+affected starts. Hardware quirks are explicitly covered by the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15). |
+| Small and contained | **PASS** — two added lines in one device table.
+|
+| No new feature or API | **PASS** — selects existing driver behavior
+for one USB ID. |
+| Applies to the local tree | **PASS** — clean apply check and
+successful patched-object compilation. |
 
-**9.3 Record:** No exception category is needed. This is a resource-leak
-fix.
+**9.3 Record:** The hardware-workaround exception applies. The driver
+already supports the dock, and the entry corrects its duplex behavior.
 
-**9.4 Record:** The demonstrated resource loss and low integration risk
-warrant backporting the commit as written to v7.3.6.
+**9.4 Record:** Backport the candidate unchanged to the checked-out
+v7.3.6 tree.
 
-## Verification
+### Verification
 
-- **Phase 1:** Matched the subject in path-limited upstream history.
-  Read `git show` for `e68e66353b8e` and checked the full message and
-  four trailers.
-- **Phase 2:** Inspected the patch, `--numstat`, both local probe
-  bodies, and all `rt5640->mclk` uses. Confirmed the lookup move, error
-  return, GPIO ordering, and existing clock consumers.
-- **Phase 3:** Blamed both hunk regions, read `6049af00fc2f` and
-  `6413849b678b`, and checked ancestry against `HEAD` and release
-  boundaries. Path-limited file, author, and clock-related logs plus
-  `MAINTAINERS` verified the history and contributor roles.
-- **Phase 4:** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
-  after `b4` rejected combining those options. Read both revisions, the
-  review replies, the cover letter, and the earlier WM8962 report.
-  Direct web reads failed, but lore’s mbox interface returned the
-  threads and explicit no-match responses for both stable-list searches.
-- **Phase 5:** Semcode was unavailable. Traced the callback tables and
-  function bodies in ASoC, I²C, driver core, devres, and the clock
-  framework. Checked the Firefly device tree and simple-card
-  registration, then compared the sibling RT5616 driver and fix.
-- **Phase 6:** Confirmed the release using both `git describe` and the
-  Makefile. Checked the old code, candidate ancestry, and local file
-  history. Applied the diff to a temporary source copy and built
-  `rt5640.o`. `objdump` found exactly one `devm_clk_get_optional` call
-  site, in `rt5640_i2c_probe()`.
-- **Phase 7:** Checked codec Kconfig, `MAINTAINERS`, and the 20 most
-  recent non-merge commits under `sound/soc/codecs`.
-- **Phase 8:** Checked the clock allocation, reference acquisition,
-  release, optional-`NULL` handling, I²C devres-group lifetime, and
-  sysfs permissions. A host test using the patched probe/remove bodies
-  with mocked kernel and hardware services passed four cases. With a
-  clock or `NULL`, two component probe/remove pairs shared one I²C
-  lookup. `-EPROBE_DEFER` and `-ENOMEM` propagated before GPIO lookup or
-  component registration.
-- **Phase 9:** Compared those findings with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6). **Unverified:** RT5640 hardware operation after the
-  change, field incidence, and any customer-visible outage. The verdict
-  relies on the demonstrated resource lifetime and the tested control
-  flow.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the exact subject in upstream history. `git show`
+confirmed the author, committer, message and four trailers. |
+| 2 | `git show --stat --numstat` and the full diff confirmed one hunk,
+one exact-ID initializer and +2/−0. Read the `DEVICE_FLG` definition and
+table matching code. |
+| 3 | Blamed the insertion site on both trees and the flag consumer
+locally. Inspected the flag-introduction commit. Ancestry checks placed
+it in local `HEAD` and v5.19-rc1, after v5.18. Examined path-limited
+file, function and author histories, plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Read both submission
+threads, the original report, the hardware retest, Iwai’s replies and
+the separate Wave:3 submission. Direct web access failed. B4 retrieved
+the messages and the stable archive’s explicit no-results response. |
+| 5 | Semcode was unavailable. Searched local definitions and call sites
+and read USB probe, stream parsing, feedback selection, PCM operations,
+endpoint startup and sibling quirk entries. Confirmed bit 17 is
+`0x20000`. |
+| 6 | Verified `HEAD`, the Makefile version, absence of the dock ID and
+identical `implicit.c` contents. Dry-applied the upstream diff, then
+applied it to a temporary copy of the local driver. A fresh out-of-tree
+configuration was declined because the checkout was already prepared.
+Used its existing v7.3.6 build headers to compile the temporary patched
+object and verified the resulting ELF object. |
+| 7 | Read the sound maintainer entry, USB-audio Kconfig and Makefile,
+and the latest 20 path-limited subsystem commits. |
+| 8 | Cross-checked the sample counts, endpoint addresses and tested
+rate against the reporter’s messages. Local USB enumeration found no
+`0fd9:00a6`, so local verification covers compilation and code paths
+only. |
+| 9 | Checked the six requested criteria against the local stable rules,
+hardware evidence and applicability results. The verdict does not depend
+on an inferred firmware cause, untested sample rate or assumed first
+affected release. |
 
 **YES**
 
- sound/soc/codecs/rt5640.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/soc/codecs/rt5640.c b/sound/soc/codecs/rt5640.c
-index 74fd05176eff7..1bf5e95a9c3be 100644
---- a/sound/soc/codecs/rt5640.c
-+++ b/sound/soc/codecs/rt5640.c
-@@ -2667,11 +2667,6 @@ static int rt5640_probe(struct snd_soc_component *component)
- 	bool dmic_en = false;
- 	u32 val;
- 
--	/* Check if MCLK provided */
--	rt5640->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(rt5640->mclk))
--		return PTR_ERR(rt5640->mclk);
--
- 	rt5640->component = component;
- 
- 	snd_soc_dapm_force_bias_level(dapm, SND_SOC_BIAS_OFF);
-@@ -3002,6 +2997,11 @@ static int rt5640_i2c_probe(struct i2c_client *i2c)
- 		return -ENOMEM;
- 	i2c_set_clientdata(i2c, rt5640);
- 
-+	/* Check if MCLK provided */
-+	rt5640->mclk = devm_clk_get_optional(&i2c->dev, "mclk");
-+	if (IS_ERR(rt5640->mclk))
-+		return PTR_ERR(rt5640->mclk);
-+
- 	rt5640->ldo1_en = devm_gpiod_get_optional(&i2c->dev,
- 						  "realtek,ldo1-en",
- 						  GPIOD_OUT_HIGH);
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 5817f44564dd5..6dfa262ab853d 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_FIXED_RATE),
+ 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
+ 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
++	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
++		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
+ 		   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ 	DEVICE_FLG(0x1101, 0x0003, /* Audioengine D1 */
 -- 
 2.53.0
 
