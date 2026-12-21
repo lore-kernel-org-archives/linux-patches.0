@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875221;
-	b=EVPL8P5hXTsNlpXjWshxsVu53afGL8IuZCp+giRcPUhd/1RdboaCGJFg88eJLPRHj1In
-	 27d6rV7LGyauMridJQ3yhX3V1dDGixxt3l8Upa/GDYHfu92hyWZmtYmUYTeLpdxblll9q
-	 +ill/iIMNxHEmGRu9NzOoeNSDpEJw835Osj2DcIIIO0lW2qZO1bx0kzDk/0tXmys2mSi3
-	 psH6km9swgNpSTbFqCiWCAyd52lCPnOx3inFhbqbb6qc7HP7MOxzURcAjXq4y23g9jfwJ
-	 KHwQFGD9e4MEWs6ha4cgvfiFQDs6pEY5lVC5Yt2tpdwnkTAW41gKUYKwo0QmuQ4nwEg==
+	t=1797875222;
+	b=gmko9641vspKMdR1Ydkx5U57OA2fcFQlceh7GUl2XQlKu1udngZCZD2BAVdllPcoVKgy
+	 Pk3VfV8iz9zWhj1tGXIoAAQNjoaQRy64NMmBuTlU+NmYaKof4KY2ZuIx+PF7VcicwoqND
+	 5rwYTIa/ogfI+aZqYyoUuRzwWI3wsAce9ev5G3X/TLiNR9fNi9FoNP+ahw6VWWOgSkVPh
+	 RsI2KaavMaPlxk8B/prjRhZgQS6aSv1r+5Ec8TJlypxxME4ft6x/RyQzz3D+Ai2QG875b
+	 Mzn4I/W+CLLqDLYuCAJvkAQC7UVgQQXLcknXZSdDlvrmA5Za2fOP6d87a2StKCmtSKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=oNSRup8Rj8yeBaYd7ar6kCY+TprCGN7CXSX2BDawxFo=;
-	b=p0tOcRJs1slaq+jKDpGEP/lVERYuscGqxGvMpWTvk8AZCCqm8ugNzszsNpWngMwpW/4x
-	 tIFCq6ZxSNVWbSWrOo8kvRwTebm20T8iHuIK4RM+6djTqHZIXA5aGk9javylDQ/qKVQu7
-	 XwiR3G0IBJfF1C1L8O1TI7gABOlvczU7g/sKAc3GBigr0Qk/ycnMK4BvlerxRrKV9jvh3
-	 DPEkZfuRfQ1gXceWx5UkYmSP6CFtZzKJyusEaCxLgaPenI2HKusgZLswxfl5hadLj+kQJ
-	 27csapU65lvl5QEMX/kIpb1B2rGj+O62zan5plQv67oTZvcWpe4wMi0TE//DuxrmFHw==
+	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
+	b=GlRhmYHzHeRlChaj/KeWw4w6pnVCi2yigcKLHXZsHuAX6zZ83fX1Gg+/cbWKsBm0E+c1
+	 2gZfZK1Q7nUETZCllWrwvD1WymzgkGz3qhFrZn+wMit4XyJpal+hvhmWmN4v41agifmEd
+	 bPW8I5CJf7hJc597q11SHe4j1HE+ZBKheE0RB+3pned2dpOCu2k3I6h6JZq14215GDILe
+	 J+sjguA9uEhDp/ZdMkEWwiw7ECevRWfclBYV45v6COos9+67Xl4Zicx9sh7cjH5OG20Lk
+	 KVXo0iqq5Vzrao2Mpprr/b0d/+t8dJjgZosMuK7gOEvdC8xHUntrjqIQynEJpHYmV5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZa16es;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B12D618E625;
-	Mon, 21 Dec 2026 17:47:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C03608C0D0;
+	Mon, 21 Dec 2026 17:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEZa16es
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D89D51F000D9;
-	Mon, 21 Dec 2026 17:46:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjunPE9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7500A1F008B5;
+	Mon, 21 Dec 2026 17:47:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875220;
-	bh=oNSRup8Rj8yeBaYd7ar6kCY+TprCGN7CXSX2BDawxFo=;
+	s=k20260515; t=1797875222;
+	bh=QUeMth/TVnN1GmN2xfNg4ryxjiTmTbtytrqouXpEXss=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AEZa16esnjZzhKcOV98LylB0S+24QWxb8EF3Wqx160RFhrgI7iATGVycp1K2Cysjp
-	 6RflsxqzahARMW2yRO59LZtde31QQNLypD1s8AnZEJae7v170uniGp0ARomvxtQ2wz
-	 /VRwsrH28B/VjX307mnVzHKjVgNNibRztYYQpQmdvOanl+vXBNPFz4WGSasDjC0Mxd
-	 4k9rR44dq+09QD4FgX0cxY5gB1g5YrTkj1CsiKdkdCef//rZPzSnNfov4DfQsQsqR6
-	 o+VyD0wVGu2TbUWzqxrJLs3kWqs2KPuwtNIt8ffsVLrCi+O6Ikvd/Bv2Gy3h7l8YFT
-	 h5Y83JgRRGnyg==
+	b=TjunPE9bxRZUsFLkhqad6jCfYIGkUS82mz0tEMkAM2QZSYQDUZBlWtPIeJByKIdHA
+	 zXg7/zUgUE0RaH622tt5inNrwoBbzjxET1/tQf15tPNKPCP8I/OFgDD84olgLsgoTC
+	 xPnhnchsWBa/bHX57qdBLQ41b07WT2IAhZk8+rHWm2Z0UFtQ9Z70nKh8w/1nOoLuvR
+	 lVbAg7rk9MXLgVLkpyyXwJ+zTURBZ+vX8tMqg6pNUZb/YTlnsYHYMs8MrRhQ5bZqwy
+	 aq/u55XZQ9iYl9nT37hqoeN+uF+CXjX9eHu3VuTBIwNSg8rctdur0tlhDDWk5JeKke
+	 1Y3DwG9jgO1JA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li Youhong <liyouhong@kylinos.cn>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: David Engraf <david.engraf@sysgo.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Petr Mladek <pmladek@suse.com>,
+	John Ogness <john.ogness@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>,
-	bwarrum@linux.ibm.com,
-	rituagar@linux.ibm.com,
+	senozhatsky@chromium.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] misc: ibmvmc: free IRQ when enabling interrupts fails
-Date: Mon, 21 Dec 2026 12:07:00 -0500
-Message-ID: <20261221171316.1184659-1105-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] printk: Remove console options before decoding the name
+Date: Mon, 21 Dec 2026 12:07:01 -0500
+Message-ID: <20261221171316.1184659-1106-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,212 +71,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li Youhong <liyouhong@kylinos.cn>
+From: David Engraf <david.engraf@sysgo.com>
 
-[ Upstream commit 933f37aff62f316863e1c556a17753ab6390abec ]
+[ Upstream commit b80fc54890d44cd35360ca122b72224fe78061bf ]
 
-request_irq() may succeed while vio_enable_interrupts() fails.  The
-shared error path freed the CRQ and killed the tasklet but left the IRQ
-registered.  Call free_irq() before jumping to that path.
+This fixes a regression when a console option includes ':'. Commit
+7640f1a44eba ("printk: Add match_devname_and_update_preferred_console()")
+introduced console=DEVNAME:0.0 hardware style addressing by looking for a
+colon. If the colon is part of an option the name is handled as devname
+instead of ttyname.
 
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
-Link: https://patch.msgid.link/20260828072040.209200-1-dayou5941@163.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fix by handling the options first which will add a NULL terminator to the
+string. Note that parsing the options first means that also idx parsing
+needs changing. Handle the idx parsing by refactoring the code (thanks to
+Petr Mladek).
+
+Signed-off-by: David Engraf <david.engraf@sysgo.com>
+Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+Reviewed-by: Petr Mladek <pmladek@suse.com>
+Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Link: https://patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com
+[pmladek@suse.com: Updated the commit message as suggested by Tony Lindgren]
+Signed-off-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a one-line, obviously
-correct fix for a leaked IRQ on a probe error path. The bug has been
-there since the driver was added in v4.18, and the patch applies cleanly
-to this tree.
+# Should "printk: Remove console options before decoding the name" go to
+7.3.6?
 
-**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6). The
-upstream commit is 933f37aff62f3, which is in v7.4-rc1.
+**Tree:** v7.3.6 (`git describe HEAD`; Makefile says 7.3.6).
+**Upstream commit:** b80fc54890d4. It is in mainline for 7.4; `git
+describe --contains` gives next-20261009.
+
+**Recommendation: backport to 7.3.6.** It fixes a regression that has
+been in the tree since v6.11. With the old code, a `console=` argument
+whose options contain a ':' is ignored without any message, so that
+console never becomes preferred. The patch applies cleanly here. For
+every input without a ':' in the options, the new parsing gives exactly
+the same result as the old one.
+
+The main point against it: no in-tree console driver is known to put a
+':' in its options. The reporter hit the bug with their own out-of-tree
+hypervisor console.
 
 ## Phase 1: Commit message
-- **1.1 Subject.** Subsystem is `misc: ibmvmc:`. The verb is "free". It
-  frees the IRQ when `vio_enable_interrupts()` fails.
-- **1.2 Tags.** Author SoB is Li Youhong. Link:
-  patch.msgid.link/20260828072040.209200-1-dayou5941@163.com. Greg KH
-  committed it as char-misc maintainer. There is no Reported-by, Tested-
-  by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body.** If `request_irq()` succeeds and
-  `vio_enable_interrupts()` then fails, the shared `req_irq_failed` path
-  frees the CRQ, kills the tasklet and unmaps and frees the queue page,
-  but never calls `free_irq()`. The IRQ stays registered.
-- **1.4 Hidden fix?** No. It says plainly that it fixes a leak on an
-  error path.
 
-## Phase 2: Diff
-- **2.1 Scope.** One line added to `ibmvmc_init_crq_queue()` in
-  `drivers/misc/ibmvmc.c`. It's a single-file surgical fix.
-- **2.2 Before and after.** Before, failing `vio_enable_interrupts()`
-  jumped to `req_irq_failed` with the handler still installed. After,
-  `free_irq(vdev->irq, adapter)` runs first, then the existing cleanup.
-- **2.3 Bug class.** Resource leak on an error path. What's leaked is an
-  IRQ action whose handler (`ibmvmc_handle_event`) and dev_id (the
-  static global `ibmvmc_adapter`) both live in module memory. Three
-  consequences:
-  - The probe returns -EPERM and `remove` is never called, so nothing
-    frees the IRQ later.
-  - A later probe (rebind or module reload) fails `request_irq()`,
-    because the line was requested without IRQF_SHARED.
-  - After rmmod, the IRQ descriptor still points at freed module text
-    and data. The handler calls `tasklet_schedule(&adapter->work_task)`
-    on a tasklet that was killed and on a CRQ that was freed.
-  - The fix also gets the teardown order right: `free_irq()` now runs
-    before `tasklet_kill()`, so the handler can't reschedule the tasklet
-    after it has been killed.
-- **2.4 Quality.** Obviously correct. `free_irq` is called with the same
-  irq and dev_id that were just requested successfully. No double free
-  is possible: `ibmvmc_release_crq_queue()` (which also calls
-  `free_irq`) only runs from `remove`, and `remove` isn't reached after
-  a failed probe. The return value -ENOMEM (-12) is not H_RESOURCE
-  (-16), so the probe takes `crq_failed`. Regression risk is essentially
-  zero.
+- **1.1 Record:** Subsystem is `printk`. The verb is "Remove … before
+  decoding", which is a parse-order fix. Intent: options containing ':'
+  must not cause the name to be parsed as a DEVNAME.
+- **1.2 Record:** Tags are listed below. There is no Fixes: tag, no
+  Reported-by:, no Tested-by: and no Cc: stable.
+  - Signed-off-by: David Engraf (author).
+  - Reviewed-by: Tony Lindgren (author of the commit that caused the
+    bug), Petr Mladek (printk maintainer), John Ogness.
+  - Link:
+    patch.msgid.link/20260924070153.250783-2-david.engraf@sysgo.com.
+  - Petr Mladek added a note that he edited the commit message, and his
+    SoB.
+- **1.3 Record:**
+  - The bug: 7640f1a44eba ("printk: Add
+    match_devname_and_update_preferred_console()") decides a `console=`
+    argument is DEVNAME:0.0 style by looking for any ':' in the whole
+    string. A ':' inside the options makes the name be treated as a
+    devname instead of a tty name.
+  - Symptom: the requested console is not selected.
+  - The body says the idx refactoring is required by the fix, not a
+    separate cleanup.
+- **1.4 Record:** The commit message plainly calls it a regression fix,
+  so nothing is hidden.
+
+## Phase 2: Diff analysis
+
+- **2.1 Record:** One file, `kernel/printk/printk.c`, +19/−17, all
+  inside `console_setup()`. It is a surgical, single-function change.
+- **2.2 Record:**
+  - **Hunk 1.** Before: the ':' check runs on the full string, options
+    included, and `buf` is copied before the options are cut off. After:
+    the string is cut at the first ',' first, so the ':' check only sees
+    the name part.
+  - **Hunk 2.** Before: one loop breaks on a digit (tty case) or a ','
+    (devname case), then `*s = 0` runs. After:
+    - tty case: the name is truncated at the first digit and idx is
+      parsed, as before.
+    - devname case: idx = −1, as before.
+    - The ',' break became unreachable now that `buf` never contains
+      options. Petr Mladek reworked the code because Sashiko had flagged
+      exactly that.
+- **2.3 Record:** A logic/parse-order bug. A ':' in the options made
+  `devname` get set. The name was then copied into `c->devname` with
+  `name` = NULL and idx = −1. A devname entry only becomes active when
+  `match_devname_and_update_preferred_console()` finds a matching
+  serial-core `"%s:%d.%d"` string (`serial_base_bus.c`). A plain name
+  like "ttyS0" never matches, so the `console=` entry is silently dead.
+- **2.4 Record:** Quality is high. I checked equivalence with a
+  userspace copy of the old and new code over 18 inputs:
+  - Identical results for every input without a ':' in the options:
+    ttyS0, `ttyS0,115200n8`, `0,115200`, tty0, hvc0, ttyAMA0,
+    uart8250/uart early forms, `00:04:0.0[,opts]`,
+    `serial8250:0.1,9600`, and bare ttyS/tty.
+  - Only `ttyS0,foo:bar`, `hvc0,a:b` and `ttyX,1:2` change, from a wrong
+    devname to the correct tty name and idx.
+  - The code only runs at `__init` time, during command-line parsing.
+    Regression risk is minimal.
 
 ## Phase 3: Git history
-- **3.1 Blame.** The lines come from 0eca353e7ae75a, "misc: IBM Virtual
-  Management Channel Driver (VMC)", which first shipped in v4.18 and is
-  present here.
-- **3.2 Fixes target.** There is no Fixes: tag. Blame gives the original
-  driver commit as the origin.
-- **3.3 File history.** Recent commits to the file: a503587751651,
-  18189e5d84aa0 and fd62c1f591372. There are two later upstream ibmvmc
-  commits, 6bdf9b24b3524 (kzalloc conversion) and 2022f170e5655 (HMC
-  init order). Both are independent of this fix, and neither is a
-  prerequisite.
-- **3.4 Author.** I found only this one commit from Li Youhong in
-  `drivers/misc`. The author is a drive-by contributor, not the
-  maintainer.
-- **3.5 Dependencies.** None. `git apply --check` of the upstream diff
-  succeeds on this tree.
+
+- **3.1 Record:** Blame shows the faulty ':' check came from
+  7640f1a44eba (Tony Lindgren, 2024-07-03). The surrounding code dates
+  from 2006–2014, plus e0550222e03b (strscpy, 2024).
+- **3.2 Record:** There is no Fixes: tag, but the body names
+  7640f1a44eba. That commit is in this tree (`merge-base --is-ancestor`
+  succeeds) and was merged for v6.11. No intermediate fix exists.
+- **3.3 Record:** Recent printk.c changes in 7.3.6 (Postpone kthread
+  startup, the console-registration cleanups) don't touch
+  `console_setup()`. The fix is standalone, not part of a series.
+- **3.4 Record:** The author (David Engraf) contributes occasionally
+  across subsystems and is not the printk maintainer. The patch was
+  reviewed and applied by Petr Mladek, who is.
+- **3.5 Record:** No prerequisites. Every identifier used already exists
+  in `console_setup()` in 7.3.6.
 
 ## Phase 4: Mailing list
-- **4.1 Thread.** `b4 dig -a` finds a single v1 posting on 2026-08-28.
-  The saved thread has the patch only, with no replies, no review
-  comments and no NAKs. Greg applied it directly.
-- **4.2 Reviewers.** No explicit review. It was taken by the char-misc
-  maintainer.
-- **4.3 Bug report.** There isn't one. The bug was found by reading the
-  code.
-- **4.4 Series.** It's a standalone single patch.
-- **4.5 Stable list.** A `lei` query for "ibmvmc" on
-  lore.kernel.org/stable/ returned nothing.
+
+- **4.1 Record:** `b4 dig -a` finds three versions:
+  - v1, 2026-09-16: Tony asked for a better code comment.
+  - v2, 2026-09-17: Tony gave R-b. Petr relayed Sashiko's note about the
+    now-dead ',' check and proposed the idx refactor.
+  - v3, 2026-09-24: the version applied. Tony asked for one message
+    tweak, which Petr made while committing.
+  - No NAKs and no explicit stable nomination.
+- **4.2 Record:** Reviewers were the printk maintainer (Petr Mladek),
+  John Ogness, and Tony Lindgren (author of the commit that caused the
+  bug).
+- **4.3 Record:**
+  - Tony asked which console the author hit this with. Answer: "a self-
+    developed console driver to access our hypervisor".
+  - Tony then asked whether any in-tree console drivers are affected.
+    The author said he knows of none, but there is no restriction on ':'
+    in console options, so it is a bug fix.
+  - So the only reported user is out of tree.
+- **4.4 Record:** Single patch, not a series.
+- **4.5 Record:** A `lei` search of the stable list returned only fuzzy
+  matches, i.e. release mails. The 7.3.7-rc2 review shortlog does not
+  mention this patch. No stable discussion found.
 
 ## Phase 5: Code semantics
-- **5.1 Function.** `ibmvmc_init_crq_queue()`.
-- **5.2 Caller.** Only `ibmvmc_probe()`, the vio bus probe for the
-  "ibm,vmc" device.
-- **5.3 Callees.** `request_irq` and `vio_enable_interrupts`. The latter
-  calls `h_vio_signal(VIO_IRQ_ENABLE)`, a hypervisor call, and returns
-  its rc.
-- **5.4 Reachability.** The path runs only when the hypervisor rejects
-  the interrupt-enable call during probe. Unprivileged users can't
-  trigger it.
-- **5.5 Similar code.** `ibmvscsi.c:381` has the same copied pattern and
-  the same leak. This commit doesn't touch it.
+
+- **5.1 Record:** One function modified: `console_setup()`.
+- **5.2 Record:** It is registered with `__setup("console=", …)` and
+  called once per `console=` argument during early boot.
+- **5.3 Record:** Callees are `strchr`, `scnprintf`/`strscpy`,
+  `simple_strtoul` and `__add_preferred_console()`. Devname entries are
+  matched later through
+  `serial_base_match_and_update_preferred_console()` →
+  `match_devname_and_update_preferred_console()`.
+- **5.4 Record:** It can be triggered only from the kernel command line
+  (admin/bootloader), not by unprivileged users.
+- **5.5 Record:** The documented `console=` forms (ttyS, ttyUSB,
+  DEVNAME:n.n, uart[8250] io/mmio, hvc, brl) don't use ':' in options. A
+  grep of tty/netconsole/console code found no driver parsing ':' out of
+  console options.
 
 ## Phase 6: This tree
-- **6.1 Code present?** Yes, byte-for-byte identical to the upstream
-  pre-image.
-- **6.2 Backport difficulty.** It applies cleanly.
-- **6.3 Fix already here?** No equivalent fix is present.
+
+- **6.1 Record:** The buggy code is in v7.3.6 at
+  `kernel/printk/printk.c:2649-2684`, identical to the upstream parent
+  of the fix. The bug has been present since v6.11.
+- **6.2 Record:** `git apply --check` of the upstream patch exits 0. It
+  applies cleanly.
+- **6.3 Record:** No other fix for this bug is in this tree, and there
+  are no upstream follow-ups referencing b80fc54890d4.
 
 ## Phase 7: Subsystem
-- **7.1** `drivers/misc`, the IBM POWER Virtual Management Channel. It's
-  PERIPHERAL, `PPC_PSERIES` only.
-- **7.2** The driver gets low activity, mostly treewide changes and
-  occasional hardening fixes.
+
+- **7.1 Record:** `kernel/printk` is core code, but this path only
+  matters at boot, for `console=` parsing.
+- **7.2 Record:** printk is actively developed (several for-7.4 merges),
+  and the parsing code itself is mature.
 
 ## Phase 8: Impact and risk
-- **8.1 Who's affected.** Only pseries LPARs that use the VMC device,
-  which is how the HMC manages the system.
-- **8.2 Trigger.** A rare hypervisor failure during probe. It isn't
-  user-triggerable.
-- **8.3 Severity.** On its own it's a leak plus a failed reprobe. If the
-  IRQ fires after module unload, it's a dangling handler and a use-
-  after-free. I'd call it MEDIUM: realistically low, but the worst case
-  is a crash.
-- **8.4 Risk vs benefit.** Benefit is low to medium, risk is very low
-  (one line, error path only). That's favourable.
+
+- **8.1 Record:** Affected: anyone booting with `console=<name>,<options
+  containing ':'>`. No known in-tree driver uses such options; out-of-
+  tree console drivers do.
+- **8.2 Record:** It triggers deterministically on every boot with such
+  a command line. Only the boot command line can trigger it, so an
+  unprivileged user cannot.
+- **8.3 Record:** The requested console is silently not selected, so
+  kernel messages and `/dev/console` go elsewhere. This is a functional
+  regression in a documented interface, not a crash. Severity is MEDIUM-
+  LOW.
+- **8.4 Record:** Benefit is low-moderate: it restores pre-6.11
+  behaviour for a documented parameter. Risk is very low: 36 lines in
+  one `__init` parser, equivalent for every input without a ':' in the
+  options. The trade favours backporting.
 
 ## Phase 9: Synthesis
-- **9.1 For:**
-  - It's a real error-path leak of an IRQ that points into module
-    memory.
-  - The fix is one obviously correct line, applied by the maintainer.
-  - The bug has existed since v4.18 and is present here.
-  - It applies cleanly and has no dependencies.
 
-  **Against:**
-  - The trigger is rare and comes from a hypervisor failure.
-  - It's an obscure platform driver.
-  - There's no review or test tags.
+**9.1 Evidence**
+- *For:*
+  - Real regression from 7640f1a44eba, present here since v6.11.
+  - Deterministic trigger and a clear mechanism.
+  - Reviewed by the printk maintainer, the original author and John
+    Ogness; went through three revisions.
+  - Clean apply; behaviour verified equivalent for every input without a
+    ':' in the options.
+- *Against:*
+  - The only reported user runs an out-of-tree driver.
+  - No in-tree driver is known to hit it.
+  - The maintainers didn't tag it Fixes:/stable, and Tony asked "fix or
+    feature".
+- *Unresolved:* whether any in-tree console takes options with ':'. None
+  found in the grep or the docs.
 
-  **Unresolved:** whether real systems ever see H_VIO_SIGNAL fail at
-probe.
-- **9.2 Stable rules:**
-  1. Obviously correct: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important issue: PASS, but marginal. It's a leaked handler with a
-     possible use-after-free after unload, and reprobe is blocked.
-  4. Small and contained: PASS, one line.
-  5. No new features: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Exception category:** none.
-- **9.4 Decision:** This is the kind of minimal, risk-free error-path
-  fix that stable takes. The cleanup was incomplete and left a live
-  handler pointing at module code and data.
+**9.2 Stable rules**
+1. Obviously correct and tested: PASS. Three reviewers, and my harness
+   shows equivalence.
+2. Fixes a real bug: PASS. A user hit the regression, though with an
+   out-of-tree driver.
+3. Important issue: PASS, weakly. The documented `console=` option is
+   silently lost; this is not a crash.
+4. Small and contained: PASS. +19/−17 in one function.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Clean apply.
+
+**9.3 Exception category:** None.
+
+**9.4 Decision:** It fixes a well-understood regression in a documented
+boot parameter with almost no risk. Nothing changes for normal command
+lines, and command lines with a ':' in the options work again as they
+did before 6.11.
 
 ## Verification
-- [Phase 1] Read the commit message: only author SoB, Link: and Greg's
-  SoB. No Reported-by, Tested-by or Reviewed-by.
-- [Phase 2] Read `ibmvmc_init_crq_queue()` and `ibmvmc_probe()` (around
-  lines 2126–2300) and `ibmvmc_release_crq_queue()` (line 142).
-  Confirmed that nothing frees the IRQ after a failed probe, and that
-  probe goes to `crq_failed` because -ENOMEM is not H_RESOURCE (-16,
-  `hvcall.h:52`).
-- [Phase 2] Read `ibmvmc_handle_event()`: it calls
-  `vio_disable_interrupts` and `tasklet_schedule` on the adapter.
-- [Phase 3] `git blame` attributes the lines to 0eca353e7ae75a. `git
-  describe --contains` places it in v4.18. `merge-base` confirms it's in
-  HEAD.
-- [Phase 3] `git log v7.3..origin/master` on the file shows the upstream
-  fix 933f37aff62f3 (in v7.4-rc1) plus two unrelated later commits.
-- [Phase 4] `b4 dig -a` found the single v1 submission. The mbox has
-  only the patch, no replies.
-- [Phase 4] `lei` search of lore.kernel.org/stable/ for "ibmvmc": no
-  results.
-- [Phase 5] `vio_enable_interrupts()`
-  (`arch/powerpc/platforms/pseries/vio.c:1710`) returns the
-  `h_vio_signal` rc. Kconfig shows the driver depends on PPC_PSERIES.
-- [Phase 5] `ibmvscsi.c:381` has the identical leaking pattern.
-- [Phase 6] `git describe HEAD` is v7.3.6. `git apply --check` of the
-  upstream diff succeeds.
-- UNVERIFIED: how often H_VIO_SIGNAL actually fails on real systems.
-  Whether the IRQ can fire after unload depends on hypervisor behaviour,
-  so the use-after-free consequence is plausible but not demonstrated.
+- [Phase 1] Read the commit message and tags of b80fc54890d4 in
+  `~/linux`: no Fixes:, Reported-by: or Cc: stable; three Reviewed-by.
+- [Phase 2] Compiled a userspace copy of the old and new parsing and ran
+  18 inputs. Results are identical except where the options contain ':',
+  where the old code returns a wrong devname.
+- [Phase 2] Read `match_devname_and_update_preferred_console()` and
+  `serial_base_match_and_update_preferred_console()`. A devname entry
+  only activates on a `"%s:%d.%d"` match, so a misparsed "ttyS0" entry
+  never does.
+- [Phase 3] `git blame`: the ':' check comes from 7640f1a44eba
+  (2024-07-03). `merge-base --is-ancestor` confirms it is in this tree;
+  `describe --contains` places it in the v6.11 merge window.
+- [Phase 3] `git log -- kernel/printk/printk.c`: no related or
+  prerequisite changes. No upstream commits reference b80fc54890d4.
+- [Phase 4] `b4 dig -a`: v1 → v2 → v3, and v3 was applied.
+- [Phase 4] Read the thread from `b4 dig -m`: R-b from Tony, Petr and
+  John; the Sashiko-driven refactor; the out-of-tree hypervisor console;
+  no NAKs.
+- [Phase 4] `lei` on the stable list: no request or discussion. The
+  7.3.7-rc2 shortlog does not mention it.
+- [Phase 5] Grepped the `console=` documentation and console drivers: no
+  in-tree option format uses ':'.
+- [Phase 6] `git describe HEAD` = v7.3.6. `console_setup()` there
+  matches the upstream parent, and `git apply --check` exits 0.
+- UNVERIFIED: whether any in-tree or common distro setup passes ':' in
+  `console=` options. The full-lore `lei` query timed out.
 
 **YES**
 
- drivers/misc/ibmvmc.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/printk/printk.c | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
-index 76d408120a8dd..b91f6e06c8772 100644
---- a/drivers/misc/ibmvmc.c
-+++ b/drivers/misc/ibmvmc.c
-@@ -2176,6 +2176,7 @@ static int ibmvmc_init_crq_queue(struct crq_server_adapter *adapter)
- 	rc = vio_enable_interrupts(vdev);
- 	if (rc != 0) {
- 		dev_err(adapter->dev, "Error %d enabling interrupts!!!\n", rc);
-+		free_irq(vdev->irq, (void *)adapter);
- 		goto req_irq_failed;
- 	}
+diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+index a14ab648ee9bc..6566de0a46c46 100644
+--- a/kernel/printk/printk.c
++++ b/kernel/printk/printk.c
+@@ -2646,24 +2646,25 @@ static int __init console_setup(char *str)
+ 	if (_braille_console_setup(&str, &brl_options))
+ 		return 1;
  
++	/*
++	 * Decode str into name, index and options. Start with options, since
++	 * it might also contain a ':' used for DEVNAME.
++	 */
++	options = strchr(str, ',');
++	if (options)
++		*(options++) = 0;
++
+ 	/* For a DEVNAME:0.0 style console the character device is unknown early */
+ 	if (strchr(str, ':'))
+ 		devname = buf;
+ 	else
+ 		ttyname = buf;
+ 
+-	/*
+-	 * Decode str into name, index, options.
+-	 */
+ 	if (ttyname && isdigit(str[0]))
+ 		scnprintf(buf, sizeof(buf), "ttyS%s", str);
+ 	else
+ 		strscpy(buf, str);
+ 
+-	options = strchr(str, ',');
+-	if (options)
+-		*(options++) = 0;
+-
+ #ifdef __sparc__
+ 	if (!strcmp(str, "ttya"))
+ 		strscpy(buf, "ttyS0");
+@@ -2671,17 +2672,18 @@ static int __init console_setup(char *str)
+ 		strscpy(buf, "ttyS1");
+ #endif
+ 
+-	for (s = buf; *s; s++)
+-		if ((ttyname && isdigit(*s)) || *s == ',')
+-			break;
+-
+-	/* @idx will get defined when devname matches. */
+-	if (devname)
+-		idx = -1;
+-	else
++	if (ttyname) {
++		/* Detect @idx in ttyname and remove it. */
++		for (s = ttyname; *s; s++) {
++			if (isdigit(*s))
++				break;
++		}
+ 		idx = simple_strtoul(s, NULL, 10);
+-
+-	*s = 0;
++		*s = 0;
++	} else {
++		/* @idx will get defined when devname matches. */
++		idx = -1;
++	}
+ 
+ 	__add_preferred_console(ttyname, idx, devname, options, brl_options, true);
+ 	return 1;
 -- 
 2.53.0
 
