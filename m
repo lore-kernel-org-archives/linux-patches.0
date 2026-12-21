@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874732;
-	b=EtjUA2pJ41TyPSfSrHIX514U0YqkW2cRemoJGnFPv9StEUIvZF5x2lPXXdcBj3WTBd5H
-	 euPd+qdjx7pB15DCMdTiN5cmNS2dxX+bmrt9zYZbNGGJbof+liUSAD10rP8L7X9NOGPdO
-	 dFc7iIR+BvZJ3wKpm3wq+X86jpj2SDqu4PgDjqCVWufAdXnAUgxJ7AhCDJeT7JcNYWGiY
-	 tlRIiYE6boqzSnR/xvJ74oNdn1YS8lpecugTk6k48v/7ZReheDwPpj+c/ccHMwLvicwCW
-	 bGoZ3q92z56G/XOzNiIwVj7M9oOgaMvQ80xWo9nQ189mG4BMI+w/+6/LrV/gHCF7vAw==
+	t=1797874733;
+	b=xO88FWEJhAMrYldk5u1e1+DgXbAO+C35jWs7VtS3ZVtkuxjLG0E95Dkc4EcYZCW6uBuG
+	 YaqMoVh7jwxqxkBBy43DHxRTEXCy3nxPyaczCRCs8s9GshEThCIWMLNGx7wly7fn6sX+f
+	 ajDabXpWaF5tlyn9fUWF+/5TtQPXIETYnmFsM20nDH1hhSwRl6AncXPPbsa5cJ+B09D+p
+	 2TNL42vvtKlaWhkRQzjmU7/PKk53Xg4D/xSh7ot4sZxvHDqSBQfslbEtPd+4a4K+qcDDo
+	 xMSRUm0uYhoJBJUCPTUkJgj+ssr0I4cd04uPR356OyQCaCgxj9YohkNJAz2V3Cx6cyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=CkRBJFjybMd2JF9/OaBzUuPX3Uwv+IrQQqGGFQq/voY=;
-	b=vEkoElLiXbWVZKg22PxlWKIxlK4gq4uMxZZqVJzGefWb6TjJhZiC20s1wH9rnQOzDrYQ
-	 +3U/GkBpYwpZwNMEsEEd+dOuvxDjs7VrZ7gBBxcgjIv+EZ5XsW65JCnqBgQWOiZNV7xO1
-	 RtW41qJDDaWT+xvKXYR7stFfunscfolpUmWjXHCC0/VLUnHR8gAbd6qksrSIbr8UZNQ9r
-	 oz+pP47P/cdId1qpSscDresBpYyx7UWo8S5L13hhfTGs2KTSbqXKX0kT+0aR4+zV5SbgM
-	 J4A6Tr6fsifY7II9VaPMzKfq+PaMasnJsYQZYN9lp59UfTtTAaHlPWjmNLPDy0ENXWw==
+	bh=VPeXD76/QdoCF9gS8cMCWw+Wo9f4irlltPqavqNAKak=;
+	b=gnpoZbxkFpCPk4xfSvynOL6fY5CjxcyYNt3X2zaXCe6gOx5CNxhwEQWEul2aVgHL2768
+	 nJJMcwA4ElFhek9Qaouq7wnAi8n5nvUAkdkEmR2ucYplKLcXgZRByaZeO+dsNUKI5R8Fp
+	 lGj+SeQW/YX2+HbahNH1Ax33NeF0BvqVaAs5YELwL6sNjKCKQrCedh9kyEc6xig3NotMg
+	 Zqwz1OVi5ZA/dYvC6KGlu5YicO5KH35AzdUZoHU2CaQmj7s4xRAVhQBOWs4aBZKYN0btw
+	 0ZlPyC9fNhSYW2kJOznBxk/mjngKGIoWb+jwcknTu3Q2BIiZvezuPvM8LXXrnX7zxFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4WDByaa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KigCrf41;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664FC6142AD0;
-	Mon, 21 Dec 2026 17:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A836081BBF;
+	Mon, 21 Dec 2026 17:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4WDByaa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1951F000DC;
-	Mon, 21 Dec 2026 17:38:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KigCrf41
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 931441F000D9;
+	Mon, 21 Dec 2026 17:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874731;
-	bh=CkRBJFjybMd2JF9/OaBzUuPX3Uwv+IrQQqGGFQq/voY=;
+	s=k20260515; t=1797874733;
+	bh=VPeXD76/QdoCF9gS8cMCWw+Wo9f4irlltPqavqNAKak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z4WDByaapKqGEwzotD3faCemmZHKYFkjcn9WsLueOk0W/7jzPsfD/+EYxZqenbd8z
-	 ihyOTpYsKM9broQp7JZv3Tp/cTJMC3rj7Wdy4a1WUFjfjkatzuAxHeKtTwA+dErnCJ
-	 XoYs61JiEwF1MCY/x56ZD3tHeiXNXqMwGXoyCjHmqjjNFrIusH8y8+bBHdIhz+5N30
-	 LlD2q/66j44ncWq1ZnDXLiKQG4H/dqyES3nmJfQRU7SFOR/vTXwm11X/XURxihDGsp
-	 qEXlPMoNhGURjW+g1+2ZMpqQbdjx924rGYYtnBE87h27YCoGqYJPsL4V8Ud7oh4a3p
-	 HfawiCrbArMAw==
+	b=KigCrf414gVxQXpUDoYi61LPhNCSYL+Ld6Uglfgxq8/vu8VzNAth9ZAJwU9vho2d2
+	 MlwZkM56yrtei/dOMk5EaA+P2Y0zUaTZcTiC/dgMnuu1+rMnciKJjnlKV845U1jHBm
+	 riib4gqufEJs03mQGEmrGuyejLnf2jXfF4Q4P1N9O7rgjNOKo1P+rcgHJK9hXiCyLD
+	 JsKWuNU8oDev2Qdyft1dOOmMChHBrKtqMfBFUiemk4Psgq9Vbad2f0gYKnHKMlsjTI
+	 ZKK9iccilgnz7y2uIAmvqmt4bVZM+1d/eI7T7jrimSJ7IhE+0HsLuJrQ+E8YpfaziA
+	 XecXJGiH+UGjQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	bpf@vger.kernel.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] libbpf: Fix debian kernel version information parsing
-Date: Mon, 21 Dec 2026 12:02:24 -0500
-Message-ID: <20261221171316.1184659-829-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: improve checking for --no-warn-rwx-segments
+Date: Mon, 21 Dec 2026 12:02:25 -0500
+Message-ID: <20261221171316.1184659-830-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,374 +71,289 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 7bf591f26545f5776a4e42d08c06fd94469766dd ]
+[ Upstream commit 82ddd2bd76539021891d74797d6ab626f3cfe2f6 ]
 
-Currently get_debian_kernel_version() expects the version to be in the
-form of x.y.z but the Debian kernels uploaded to experimental are not
-always LTS kernels. Like the current Debian kernel in experimental
-is 7.2~rc7-1~exp1 and uname -v reported "Debian 7.2~rc7-1~exp1".
+Since LLVM=1 might end up using different linkers for
+CC as linker and LD, use detect --no-warn-rwx-segments
+support using CC.
 
-Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260831134537.1227914-1-sudipm.mukherjee@gmail.com
+Link: https://patch.msgid.link/20260923173523.15f90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Debian version parser in this 7.3.6 tree rejects two-component
-kernel strings, so libbpf reports version 0 and refuses to load BPF
-objects that use `LINUX_KERNEL_VERSION`. The fix is small, matches this
-tree exactly, and should be backported.
+Backport `82ddd2bd76539` to the checked-out **Linux v7.3.6** tree. UML
+probes `LD` for `--no-warn-rwx-segments`, but it links `vmlinux` through
+`CC`. I reproduced a final-link failure when BFD accepted the option and
+Clang invoked LLD, which rejected it. The candidate fixed that failure
+and applied cleanly. [UML flag selection](/home/sasha/linux-
+cve/arch/um/Makefile:136) · [UML final link](/home/sasha/linux-
+cve/scripts/link-vmlinux.sh:80)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [libbpf] [Fix] [Debian kernel version parsing].
-The subject is a userspace libbpf bug fix, not a new feature.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `um` is the subsystem. `improve` is the action. The
+stated intent is to check support for the warning option through the
+compiler driver. |
+| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
+and the `Link:` below are the complete trailer list. There are no
+`Fixes:`, reporter, tester, reviewer, acknowledgement, or stable
+trailers. [Patch submission](https://patch.msgid.link/20260923173523.15f
+90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid) |
+| 1.3 Body | The author explains that `LLVM=1` can select different
+linkers for `LD` and `CC`. The message gives no affected kernel version,
+diagnostic, or reproduction. |
+| 1.4 Hidden fix | The wording understates the impact. Selecting the
+option using the wrong executable can pass an unsupported argument to
+the final linker. The local test below demonstrated that failure. |
 
-**Step 1.2.** Tags present:
-- `Signed-off-by: Sudip Mukherjee <sudipm.mukherjee@gmail.com>` (author;
-  Debian libbpf maintainer)
-- `Signed-off-by: Andrii Nakryiko <andrii@kernel.org>` (libbpf
-  maintainer, applied the patch)
-- `Link: https://lore.kernel.org/bpf/20260831134537.1227914-1-
-  sudipm.mukherjee@gmail.com`
+### Phase 2 — Diff and behavior
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-or `Cc: stable`. That absence is expected for this review and is not a
-reason to reject the patch. Upstream commit is `7bf591f26545` on bpf-
-next (full hash `7bf591f26545f5776a4e42d08c06fd94469766dd`), applied
-2026-09-02. It is not in this tree.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `arch/um/Makefile`, **4 additions and 3
+deletions**. Three additions are comments. The only changed logic is the
+assignment to `LDFLAGS_EXECSTACK`. |
+| 2.2 Before and after | Previously, `CONFIG_LD_IS_BFD=y` enabled an
+`ld-option` check against `$(LD)`. The replacement uses `try-run` to
+link an empty C input with `$(CC) -Wl,--no-warn-rwx-segments -shared`. A
+successful link adds the option to the UML link flags. |
+| 2.3 Mechanism | This is a build-tool capability detection bug. A false
+positive breaks the link. A false negative leaves the BFD RWX warning
+visible. Both occurred locally. |
+| 2.4 Quality and risk | The probe exercises the compiler-driver
+interface that consumes the option. The existing `-z noexecstack`
+setting is preserved. `readelf` confirmed that suppressing the
+diagnostic left the test ELF’s RWX segment permissions unchanged. [Probe
+implementation](/home/sasha/linux-cve/scripts/Makefile.compiler:22) |
 
-**Step 1.3.** Record: `get_debian_kernel_version()` only accepts
-`x.y.z`. Debian experimental kernels are not always LTS; `uname -v` for
-`7.2~rc7-1~exp1` is `Debian 7.2~rc7-1~exp1`. The message does not
-include a stack trace or a kernel oops. No version range is named.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is an explicit bug fix, not a cleanup
-disguised as one. The verb is "Fix" and the body describes a failed
-parse.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `bd71558d585ac` introduced the BFD guard and `ld-option`
+probe. Ancestry checks place it after v6.0-rc6 and in v6.0-rc7. Its
+commit message records RWX warnings from both kallsyms links and
+`vmlinux`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
+inspected the blame-identified commit directly and verified it is an
+ancestor of this checkout. |
+| 3.3 File history | `6aa56115c73b3` routed the flags through
+`CFLAGS_vmlinux` so UML would actually use them. `83e913f52aba6`
+subsequently added LTO flags. Both are ancestors of local `HEAD`. |
+| 3.4 Author | Johannes Berg is a listed UML maintainer. His local UML
+history also includes build work such as `6e3fc802ab86e`, which
+consolidated asm-offset generation. [Maintainers](/home/sasha/linux-
+cve/MAINTAINERS:28498) |
+| 3.5 Prerequisites | `try-run`, `comma`, and the `CFLAGS_vmlinux` route
+all exist locally. The candidate parent’s `arch/um/Makefile` is byte-
+for-byte identical to this checkout’s copy. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Step 2.1.** Record: One file, `tools/lib/bpf/libbpf_probes.c`,
-function `get_debian_kernel_version()`. About +7/−4. Single-file
-surgical change. The blob in this tree is `e40819465ddc7`, the same
-index the patch was written against.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. `-a`
+found one revision, v1. The retrieved thread contained the cover letter
+and three patches, with no review replies, objections, or stable
+nomination. [Original submission](https://patch.msgid.link/2026092317352
+3.15f90065ca57.I3079cffd8db3a639e93c3e2624c61bbebadc3cbd@changeid) |
+| 4.2 Recipients | `b4 dig -w` and the message headers identify `linux-
+um@lists.infradead.org` and Berg’s two addresses. The thread contains no
+independent review or test endorsement. |
+| 4.3 Bug report | The cover letter says Berg encountered problems while
+getting UML working with Clang 23. It does not attribute a specific
+build failure to patch 3. No separate report or affected-user count was
+verified. [Cover letter](https://lore.kernel.org/linux-
+um/20260923153523.987904-5-johannes@sipsolutions.net/) |
+| 4.4 Series | This was patch 3/3. Patch 1 changes placement of large
+ELF sections. Patch 2 changes stub compilation flags. Neither supplies
+code used by this probe, and the candidate worked in isolation. |
+| 4.5 Stable history | Date-bounded stable-list searches for the exact
+subject and for UML plus the option name returned zero matches from
+September 1 through November 28, 2026. |
 
-**Step 2.2.** Before: `patch` is uninitialized; `sscanf(...,
-"%u.%u.%u")` must return 3 or the function returns 0. After: `patch` is
-initialized to 0; a three-component match still returns
-`KERNEL_VERSION(major, minor, patch)`; otherwise a two-component match
-returns `KERNEL_VERSION(major, minor, 0)`; anything else returns 0. Only
-the Debian-version parse path changes. `get_kernel_version()` is
-untouched.
+### Phase 5 — Build-path analysis
 
-**Step 2.3.** Record: Logic/correctness bug. On the string from Debian
-bug #1144636, `#1 SMP PREEMPT_DYNAMIC Debian 7.2~rc7-1~exp1
-(2026-08-11)`, the old `sscanf` stops at `~` and returns 2, so the
-function returns 0. `uname -r` is `7.2-amd64`, so the fallback
-`sscanf(info.release, "%u.%u.%u")` also fails and `get_kernel_version()`
-returns 0. The new code returns `KERNEL_VERSION(7, 2, 0)` (`0x70200`).
-That matches `LINUX_VERSION_CODE` for a 7.2-rc kernel, where `SUBLEVEL`
-is 0. The three-component path is unchanged: `Debian 4.19.260-1` still
-yields `KERNEL_VERSION(4, 19, 260)`, and `Debian 7.3.6-1` still yields
-`KERNEL_VERSION(7, 3, 6)`.
+| Step | Record: |
+|---|---|
+| 5.1 Changed code | The diff changes a Make assignment. The consuming
+shell function is `vmlinux_link()`. |
+| 5.2 Callers | `LD_FLAGS_CMDLINE` wraps the options in `-Wl,` and
+`CFLAGS_vmlinux :=` captures them. `vmlinux_link()` consumes that value
+for UML’s final link and any enabled intermediate links. [Flag
+export](/home/sasha/linux-cve/arch/um/Makefile:141) |
+| 5.3 Callees | The old `ld-option` executes `$(LD)` with the option and
+`-v`. The new `try-run` executes `$(CC)` and uses its link exit status.
+The UML branch of the link script invokes `${CC}`. [Old
+probe](/home/sasha/linux-cve/scripts/Makefile.compiler:76) · [Link
+invocation](/home/sasha/linux-cve/scripts/link-vmlinux.sh:103) |
+| 5.4 Reachability | An ordinary `ARCH=um` build reaches the affected
+code through `linux` → `vmlinux` → the `vmlinux.unstripped` link rule →
+`link-vmlinux.sh`. The trigger is a build operation and requires no
+kernel boot or runtime syscall. [UML target](/home/sasha/linux-
+cve/arch/um/Makefile:100) · [Link rule](/home/sasha/linux-
+cve/scripts/Makefile.vmlinux:65) |
+| 5.5 Similar patterns | The top-level Makefile also probes BFD, but
+adds that flag after UML has captured `CFLAGS_vmlinux`. The x86
+compressed-kernel rule uses an analogous BFD probe and links through
+`$(LD)` directly. [Top-level flag](/home/sasha/linux-cve/Makefile:1246)
+· [Compressed-kernel rule](/home/sasha/linux-
+cve/arch/x86/boot/compressed/Makefile:62) |
 
-**Step 2.4.** Record: Obviously correct and minimal. The `x.y.z` path
-returns before the new `x.y` path. Regression risk is low: a two-
-component Debian string is a pre-release (`X.Y~rc…`), whose patch level
-is 0. A stable Debian point release such as `7.3.6-1` still takes the
-three-component path.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Affected code | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138ed`. Lines 137–139 of its UML Makefile contain the original
+probe. |
+| 6.2 Backport difficulty | `git apply --check --verbose` passed against
+the checkout. No adjustment is required. |
+| 6.3 Equivalent fixes | The path-limited history found the earlier
+flag-routing fix. Inspection and testing confirmed that the wrong-linker
+probe remains active in this tree. |
 
-**Step 3.1.** Record: `git blame` shows the whole Debian parser, lines
-53–101, coming from `d1d7730ff8756` ("libbpf: Correctly set the kernel
-code version in Debian kernel.", Hao Xiang, 2023-02-06). `git merge-base
---is-ancestor d1d7730ff8756 HEAD` succeeds. That commit is in this tree.
-It first appeared in the 6.3 cycle.
+### Phase 7 — Subsystem context
 
-**Step 3.2.** No `Fixes:` tag in the commit message. The introducing
-commit is `d1d7730ff8756`, and it is in this tree. That commit exists
-because Debian `utsname.release` is `X.Y.0-abi` while
-`LINUX_VERSION_CODE` is the version embedded in `utsname.version`. On
-old kernels a mismatch made kprobe programs fail to load. On this tree
-the UAPI field `kern_version` is marked `/* not used */`, so that
-particular failure mode is not the one here.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+changed file controls User-Mode Linux builds. A failed link prevents the
+affected builder from producing the UML image. |
+| 7.2 Activity | The latest 20 `arch/um` commits include active
+maintenance. Blame and the Makefile history show that the specific probe
+has persisted since 2022. |
 
-**Step 3.3.** Record: Recent history of `tools/lib/bpf/libbpf_probes.c`
-is feature work (arena, struct_ops, netfilter, ringbuf). Nothing else
-touches `get_debian_kernel_version()`. Standalone patch, not `patch
-X/Y`.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Record: Sudip Mukherjee has no other commits under
-`tools/lib/bpf/` in this tree. He maintains Debian's libbpf package and
-wrote this after a Debian bug. Andrii Nakryiko, the libbpf maintainer,
-applied it.
+| Step | Record: |
+|---|---|
+| 8.1 Population | UML builders whose configured `LD` and compiler-
+driven linker differ in support for this option. |
+| 8.2 Trigger | Selecting different linker capabilities is sufficient.
+The result was deterministic in the focused tests and required no
+elevated builder privilege. The frequency of these configurations in
+deployed build systems is unverified. |
+| 8.3 Severity | **HIGH for the affected build** when LLD rejects the
+argument and the final link exits 1. **LOW** in the opposite direction,
+where BFD emits a warning and exits 0. |
+| 8.4 Trade-off | The benefit is a working link for the failing
+configuration. Regression risk is low given the single optional flag and
+the successful matched-linker controls. |
 
-**Step 3.5.** Record: No prerequisite commits. The patch uses only
-`sscanf`, `strstr`, and `KERNEL_VERSION`, all already present. It
-applies on its own.
+These are the observed results using the checkout’s Make logic,
+Clang/LLD 21.1.8, and GNU BFD 2.47.50. Both mixed configurations were
+also exercised through the actual `scripts/link-vmlinux.sh` using
+fixture objects.
 
-## Phase 4: Mailing list and external reports
+| Kbuild `LD` | Linker invoked by `CC` | v7.3.6 | With candidate |
+|---|---|---|---|
+| LLD | BFD, local Clang default | Linked with an RWX warning | Linked
+quietly |
+| BFD | LLD | Failed with `unknown argument '--no-warn-rwx-segments'` |
+Linked quietly |
+| BFD | BFD | Linked quietly | Linked quietly |
+| LLD | LLD | Linked quietly | Linked quietly |
 
-**Step 4.1.** Record: `b4 dig -c 7bf591f26545` found one revision only:
-https://patch.msgid.link/20260831134537.1227914-1-
-sudipm.mukherjee@gmail.com
-(v1, 2026-08-31, Sudip Mukherjee). The applied diff matches v1. Patchew
-shows a bpf CI bot suggesting `Fixes: d1d7730ff875`; no human NAK and no
-request for code changes. No reviewer added `Cc: stable`. Applied to
-bpf-next, not the bpf fixes tree:
-https://lkml.indiana.edu/2609.0/06065.html
+### Phase 9 — Synthesis
 
-**Step 4.2.** Record: To/Cc includes Andrii Nakryiko, Alexei
-Starovoitov, Daniel Borkmann, Martin KaFai Lau, Song Liu, Yonghong Song,
-Jiri Olsa, Eduard Zingerman, and `bpf@vger.kernel.org`. The subsystem
-maintainers were on the submission. Andrii applied it.
+**9.1 Record:** The strongest evidence for backporting is the reproduced
+final-link failure, its correction with this patch alone, and the clean
+applicability check. The scope of benefit is limited to affected UML
+toolchains. A full UML kernel build and boot, other compiler versions,
+and real-world prevalence remain unverified.
 
-**Step 4.3.** Record: Debian bug #1144636, severity normal, filed
-2026-08-17 by richardn against `libbpf1` 1.7.0-1. Running kernel:
-`linux-image-7.2-amd64` from experimental.
+**9.2 Record:** Assessment against the [local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8).
 
-- `uname -v`: `#1 SMP PREEMPT_DYNAMIC Debian 7.2~rc7-1~exp1
-  (2026-08-11)`
-- `uname -r`: `7.2-amd64`
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The probe uses the consuming
+compiler driver. Both mismatch directions and both matched controls were
+tested. |
+| Fixes a real user-facing bug | PASS | The local UML link script failed
+before the change and succeeded afterward with the same fixture inputs.
+|
+| Important issue | PASS | An unsupported linker argument prevents image
+generation. Build errors are explicitly covered by the stable rules. |
+| Small and contained | PASS | One Makefile, +4/−3, one changed probe. |
+| No new feature or API | PASS | The change selects an existing warning
+option. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check`. |
 
-Both parsers require three numbers, so both fail. Trace from the report:
+**9.3 Record:** The **build-fix** category applies.
 
-```
-bpftune: libbpf: extern (kcfg) 'LINUX_KERNEL_VERSION': failed to get
-kernel version
-bpftune: libbpf: failed to load BPF skeleton 'tcp_buffer_tuner_bpf':
--EINVAL
-```
+**9.4 Record:** The demonstrated link failure and low-risk correction
+justify a backport to v7.3.6.
 
-The same failure was seen earlier with `Debian 7.1~rc2-1~exp1` /
-`7.1-amd64`. Closed in Debian libbpf 1.8.0-1~exp1 on 2026-11-07. One
-reporter; concrete and reproduced. Not a syzbot report.
+### Verification
 
-**Step 4.4.** Record: Single patch, not part of a series. No dependency
-patches.
-
-**Step 4.5.** Record: A lore search of the stable list for this subject
-did not find a nomination or a rejection thread. Results were unrelated
-stable-review announcements.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: Modified function is static
-`get_debian_kernel_version()`. Its only caller, `get_kernel_version()`,
-is unchanged.
-
-**Step 5.2.** Callers of `get_kernel_version()` in this tree:
-- `bpf_object__new()` (`tools/lib/bpf/libbpf.c:1570`) stores
-  `obj->kern_version`, later passed into `bpf_prog_load`. On this kernel
-  that attribute is ignored (`include/uapi/linux/bpf.h`: `kern_version`
-  is `/* not used */`). `kernel/bpf` does not read it.
-- `bpf_object__resolve_externs()` (`libbpf.c:8960`) fills the
-  `LINUX_KERNEL_VERSION` `__kconfig` extern. If the value is 0 it warns
-  and returns `-EINVAL`, so the whole object fails to load.
-- `probe_prog_load()` (`libbpf_probes.c:127`) sets `opts.kern_version`
-  only for `BPF_PROG_TYPE_KPROBE`. The kernel ignores that field here,
-  so feature probes are not the failure mode.
-
-In-tree BPF users of the extern include
-`tools/sched_ext/include/scx/common.bpf.h` and `compat.bpf.h`, plus BPF
-selftests. sched_ext objects that reference `LINUX_KERNEL_VERSION`
-cannot load when detection returns 0.
-
-**Step 5.3.** Callees: `strstr`, `sscanf`, `KERNEL_VERSION`. No
-allocation, locking, or I/O in the changed function.
-
-**Step 5.4.** Record: Userspace path only. Any libbpf caller that loads
-an object with `extern ... LINUX_KERNEL_VERSION __kconfig` hits it
-(bpftune, sched_ext). Not a kernel crash path. Loading BPF still needs
-`CAP_BPF` or root; the bug is a failed load, not privilege escalation.
-
-**Step 5.5.** Record: The Ubuntu helper `get_ubuntu_kernel_version()`
-still requires three components from `/proc/version_signature`. It runs
-first and is a different string format. No sibling bug in this diff.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy three-component-
-only parser is present at `tools/lib/bpf/libbpf_probes.c:63-78`. The bug
-has been in-tree since `d1d7730ff8756` (2023).
-
-**Step 6.2.** Record: Clean apply. The file blob is `e40819465ddc7`,
-identical to the patch's base index. No context drift.
-
-**Step 6.3.** Record: `git log --grep` on `tools/lib/bpf/` finds no
-other Debian version-parser fix. `7bf591f26545` is not an ancestor of
-HEAD.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `tools/lib/bpf` is userspace libbpf, shipped with
-the kernel and linked by bpftool and sched_ext. Criticality is IMPORTANT
-for BPF users, not core kernel.
-
-**Step 7.2.** Record: The file is actively developed (arena, struct_ops,
-token probing). The Debian parser itself has been stable since 2023;
-this bug is an incomplete format assumption in that old code, not a bug
-in code added after 7.3 branched.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Userspace, distro-specific. Affected when the
-running kernel's `utsname.version` contains `Debian X.Y` with no patch
-component and `utsname.release` is also not `X.Y.Z`. Confirmed for
-Debian experimental images `linux-image-7.2-amd64` (`7.2-amd64`) and
-`7.1-amd64`. Ubuntu is handled earlier via `/proc/version_signature`.
-Debian stable/backports point releases such as `Debian 7.3.6-1` already
-parse correctly and are not the broken case.
-
-**Step 8.2.** Record: Trigger is every BPF object load that needs
-`LINUX_KERNEL_VERSION`, on those Debian kernels. Not timing-dependent.
-An unprivileged user cannot crash the kernel with it; a user who can
-load BPF sees the load fail.
-
-**Step 8.3.** Record: Failure mode is userspace `-EINVAL` while
-resolving the extern, so BPF applications do not load (bpftune tuners,
-sched_ext schedulers that reference the symbol). The kernel does not
-oops. Severity is HIGH for those users (hard functional failure) and
-MEDIUM against the stable bar (not a panic, corruption, or security
-bug).
-
-**Step 8.4.** Record: Benefit is high for that Debian kernel format and
-zero for everyone else. Risk is very low (a few lines, old path
-preserved, patch context identical). Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**For backporting**
-- Confirmed user bug: both version strings fail to parse,
-  `get_kernel_version()` returns 0, and libbpf aborts the load with
-  `-EINVAL`.
-- The parser and the failing extern path both exist in 7.3.6.
-- The fix returns `KERNEL_VERSION(major, minor, 0)`, which is the real
-  `LINUX_VERSION_CODE` for these `X.Y~rc` kernels.
-- `x.y.z` Debian strings, including a 7.3.6-style string, keep the old
-  result.
-- The patch applies with no dependencies. The libbpf maintainer applied
-  the submitted v1.
-
-**Against**
-- Userspace only. This kernel does not consult `kern_version`.
-- Debian marked the bug severity normal. Only two-component Debian
-  versions are affected; a packaged 7.3.6 kernel whose version string is
-  `Debian 7.3.6-1` already works.
-- It landed in bpf-next rather than the bpf fixes tree, and nobody
-  nominated it for stable on the list.
-- Debian already shipped the same fix in standalone libbpf 1.8.0.
-  Backporting still matters for the copy inside this kernel tree
-  (bpftool, sched_ext, anything built from `tools/lib/bpf`).
-
-**Stable checklist**
-1. Obviously correct and tested? PASS. The parse logic matches the
-   reported strings; a local `sscanf` check reproduced old=0,
-   new=`0x70200`, and unchanged results for `4.19.260` and `7.3.6`.
-   Maintainer applied v1 unchanged. No formal `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Debian #1144636, bpftune
-   load failure.
-3. Important? PASS, as an "oh, that's not good" functional failure: BPF
-   objects that use a standard libbpf kconfig extern fail to load. Not a
-   crash, corruption, or security issue.
-4. Small and contained? PASS. One function, well under 100 lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Blob `e40819465ddc7` matches.
-
-**Exception category:** none. This is a plain bug fix, not a device ID,
-quirk, DT update, build fix, or documentation fix.
-
-The 7.3.6 tree contains the broken parser. On Debian kernels such as
-`7.2-amd64`, libbpf cannot determine a kernel version and rejects BPF
-programs that depend on `LINUX_KERNEL_VERSION`. The correction is local,
-preserves existing three-component versions, and applies unchanged.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message; only two
-  `Signed-off-by` lines and one lore `Link`. No `Fixes:`, `Reported-by`,
-  or `Cc: stable`.
-- [Phase 2] Diff is `get_debian_kernel_version()` in
-  `tools/lib/bpf/libbpf_probes.c` only. Read the current function at
-  lines 63–101.
-- [Phase 2] Local `sscanf` test: `Debian 7.2~rc7-1~exp1` old=0
-  new=`0x70200`; release `7.2-amd64` fallback=0; `Debian 4.19.260-1`
-  stays `0x41404`; `Debian 7.3.6-1` stays `0x70306`.
-- [Phase 3] `git blame`: parser introduced by `d1d7730ff8756`
-  (2023-02-06). `git merge-base --is-ancestor` exit 0.
-- [Phase 3] `git show d1d7730ff8756`: Debian release `4.19.0-23-amd64`
-  vs version `4.19.269-1`; added because kprobe version checks failed on
-  old Debian kernels.
-- [Phase 3] `git log --oneline -30 -- tools/lib/bpf/libbpf_probes.c`: no
-  other Debian parser fix. No Sudip commits under `tools/lib/bpf/`.
-- [Phase 4] `b4 dig -c 7bf591f26545`: v1 only, https://patch.msgid.link/
-  20260831134537.1227914-1-sudipm.mukherjee@gmail.com
-- [Phase 4] `b4 dig -a`: single revision, 2026-08-31. `b4 dig -w`: BPF
-  maintainers and `bpf@vger.kernel.org` were recipients.
-- [Phase 4] Openwall copy of the submission matches the committed diff.
-  LKML archive: applied to bpf-next by Andrii Nakryiko. Patchew: CI bot
-  suggested a `Fixes:` tag; no NAK.
-- [Phase 4] Debian SOAP `get_bug_log` for bug 1144636: severity normal,
-  `uname -r` `7.2-amd64`, bpftune `-EINVAL` on `LINUX_KERNEL_VERSION`.
-  Closed in libbpf 1.8.0-1~exp1.
-- [Phase 4] lore stable search returned no thread about this patch.
-- [Phase 5] `git grep get_kernel_version`: callers at `libbpf.c:1570`,
-  `libbpf.c:8960`, `libbpf_probes.c:127`. `-EINVAL` on a zero version is
-  at `libbpf.c:8960-8964`.
-- [Phase 5] `include/uapi/linux/bpf.h:1616` says `kern_version` is not
-  used. No `kern_version` matches under `kernel/bpf`.
-- [Phase 5] `LINUX_KERNEL_VERSION` is used by
-  `tools/sched_ext/include/scx/common.bpf.h` and `compat.bpf.h`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. `git rev-
-  parse HEAD:tools/lib/bpf/libbpf_probes.c` = `e40819465ddc7…`, the
-  patch's index. `7bf591f26545` is not in HEAD.
-- [Phase 8] Failure mode verified from the Debian report and from
-  `bpf_object__resolve_externs()`, not inferred.
-- UNVERIFIED: No separate `Tested-by` beyond the Debian reporter's trace
-  and the maintainer applying the patch. No stable-list discussion
-  found.
+- **Phase 1.** Exact-subject, path-limited Git lookup and `git show`
+  verified the upstream SHA, author, message, and complete trailers.
+- **Phase 2.** `git show --numstat --patch` verified the hunk and
+  counts. Reading `try-run` and `ld-option` established their success
+  conditions. `readelf -lW` verified the BFD fixture retained its RWX
+  load segment.
+- **Phase 3.** Range-limited blame, path- and author-limited logs, `git
+  show`, release ancestry checks, and `MAINTAINERS` verified the origin,
+  flag-routing history, and author role.
+- **Phase 4.** `b4 dig -c` with the default, `-a`, `-w`, and `-m` modes
+  verified the match, revision, recipients, and four-message thread.
+  Direct web reads failed with HTTP 403. The original thread was
+  recovered through `b4`, and corrected `lei --stdin` stable-list
+  queries completed successfully with zero rows.
+- **Phase 5.** Source searches and reads traced the Make targets,
+  variable expansion order, Kconfig linker identity, shell invocation,
+  and sibling BFD probe. Clang’s `-###` output and the resolved
+  `/usr/bin/ld` verified its local default linker.
+- **Phase 6.** `git describe`, the top-level version fields, a parent-
+  to-`HEAD` file comparison, working-tree checks, and `git apply
+  --check` verified the target and clean applicability. Initial sandbox
+  startup failed because `/tmp` had exhausted its inodes. The checks
+  were rerun successfully.
+- **Phase 7.** The 20-entry `arch/um` history, Makefile history, and UML
+  maintainer entry verified subsystem scope and activity.
+- **Phase 8.** Eight before-and-after fixture links produced the four
+  matrix rows. Four additional runs through the checkout’s UML final-
+  link script confirmed both mixed-toolchain results. The temporary
+  inputs isolated flag handling from the rest of the kernel build.
+- **Phase 9.** The local stable rules explicitly include build errors.
+  The verdict rests on the reproduced failure, tested correction, diff
+  scope, and clean application. Full-kernel build and boot coverage
+  remain unverified.
 
 **YES**
 
- tools/lib/bpf/libbpf_probes.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ arch/um/Makefile | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/tools/lib/bpf/libbpf_probes.c b/tools/lib/bpf/libbpf_probes.c
-index e40819465ddc7..5acf0f84a40a1 100644
---- a/tools/lib/bpf/libbpf_probes.c
-+++ b/tools/lib/bpf/libbpf_probes.c
-@@ -62,7 +62,7 @@ static __u32 get_ubuntu_kernel_version(void)
-  */
- static __u32 get_debian_kernel_version(struct utsname *info)
- {
--	__u32 major, minor, patch;
-+	__u32 major, minor, patch = 0;
- 	char *p;
+diff --git a/arch/um/Makefile b/arch/um/Makefile
+index 937639edc295e..d930c5f25fb95 100644
+--- a/arch/um/Makefile
++++ b/arch/um/Makefile
+@@ -134,9 +134,10 @@ LINK_WRAPS = -Wl,--wrap,malloc -Wl,--wrap,free -Wl,--wrap,calloc
+ # Avoid binutils 2.39+ warnings by marking the stack non-executable and
+ # ignorning warnings for the kallsyms sections.
+ LDFLAGS_EXECSTACK = -z noexecstack
+-ifeq ($(CONFIG_LD_IS_BFD),y)
+-LDFLAGS_EXECSTACK += $(call ld-option,--no-warn-rwx-segments)
+-endif
++# check --no-warn-rwx-segments with CC-as-linker since that gets used
++# for vmlinux and is where we need the option, in particular with LLVM=1
++# it might be different links (ld.bfd vs. ld.lld)
++LDFLAGS_EXECSTACK += $(call try-run,$(CC) -Wl$(comma)--no-warn-rwx-segments -shared -x c /dev/null -o "$$TMP",--no-warn-rwx-segments)
  
- 	p = strstr(info->version, "Debian ");
-@@ -71,10 +71,13 @@ static __u32 get_debian_kernel_version(struct utsname *info)
- 		return 0;
- 	}
+ LD_FLAGS_CMDLINE = $(foreach opt,$(KBUILD_LDFLAGS) $(LDFLAGS_EXECSTACK),-Wl,$(opt))
  
--	if (sscanf(p, "Debian %u.%u.%u", &major, &minor, &patch) != 3)
--		return 0;
-+	if (sscanf(p, "Debian %u.%u.%u", &major, &minor, &patch) == 3)
-+		return KERNEL_VERSION(major, minor, patch);
- 
--	return KERNEL_VERSION(major, minor, patch);
-+	if (sscanf(p, "Debian %u.%u", &major, &minor) == 2)
-+		return KERNEL_VERSION(major, minor, patch);
-+
-+	return 0;
- }
- 
- __u32 get_kernel_version(void)
 -- 
 2.53.0
 
