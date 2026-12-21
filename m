@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869382;
-	b=Y8x2pjJN+IYB5/Tk8TZAQKs9wRyCRFmXZrtDoyMCCjnKrvnPBm2st6mTOns7yukZrYkt
-	 0SxevnQS1Q+2/TXUNfCy6U7Xc4WTTcCQfxOlyot/Q4a5haIjpR9LYLdYj7dyMsNs3WgrC
-	 xpBL0GoY/uuKNfO/qpa2CTmZZPhFHMYZqqXdwm1ta5KQf+Ul+NGO819ZgfS5VEUZ/2geF
-	 b7v1k58KyZZbPBvKVycyRNlOH1cVd4i0QAYUI6rSEWiJTeSjbDzot6qzL+lL+pkFyw3xb
-	 Risz3vgDNQM7/S4JAPnX/mcGidY066PZS8PtXURpXTXL4eei0d5AiPKM+efrULbXdNQ==
+	t=1797869385;
+	b=HGlEe/lda/J9c/PKCKSwsS7HKUCX2HUxP9GlqwYJhWvkdYLdLKhs6le9OG/K1q8anUyI
+	 mlLs5QIYJbp3Zl2AD2FrVLXuGG23TgeWSLWvFm/m3/Qf2xtWZI118JN60D54uGqF4nNK6
+	 Re5HezAOgJvK5a7cyBOf2yIHp3VgphnWWWoazCbn1vUIcZWH8D8WsWlQ/U7Kfh9KyNbju
+	 niu/giBqsL60VSuaZzMCZLpuc2+mEEnsaNP6mkYDCGZb2nGujtfeFYRTpf0JixI4DkKky
+	 wwr62+z4642DfgdFXYWsKClC4LmMEiVm1QCUz4cLIwChhtQIA7XJ3DOBxBmxaQLvXhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yyBSlkUcJ5aKdN4+SOX2qC10pZLc/GSic2fA2WDeODQ=;
-	b=djutcEck1Egv4PA8bW/1L9WnQS89kk8J/8C1kyexHOinxMIN2HAw2BVTiKU03dWRqqgk
-	 O0cTv3Bb5MfsYov8iQohDeUsxEjNYRsetyvz0IBjCZmHYe6OavESbqM/iZXA3TWllPYrr
-	 paZe8TvwnBIQ13VvdRrWPmdCTbk+AcfmGkzjBGnQfmZYk+oVlTdGnEwJuXDS/ay4ZDF64
-	 8VE+QQeI2eFuo3UlZ0frL0VpouyAVRhoVLTt3nqxvjtkeJD4+oQxtVTjV09opjyoeFbSE
-	 mHn13tZ7VJYaFkRZs2XwS12XOt40X801TcYDwU5U/0mUwuVXGjUr5isLWmAKP3XOSAw==
+	bh=mlz8u0vrR2Ck1gY00ywIDt8Pb1LCIcuwXm77ITShZpc=;
+	b=fdv8q0/eYZTJ6wfsxegWlmxQarjpGcSPpwOeJ0VRcbF36a8L5JwVPdHxJZNYl+Pt7uPy
+	 Hf8pdb9yUBCrCqycbAA6Cue6Y/QEqNRsJwAbC2Z2nnTk5XPzqots8Xm+Mx/qtt6DmzPNl
+	 tWxfQ6cgTSwcKea8CAGUjec9cN/gB8jiIbcOxj2vDV5aWpPdAzisAjO1N1CAtT5TVIo5b
+	 CHPqa2g3NYNdOzN6J7qiqh7MywTyEBaUPFn2+XphdcP2w7J8BgpJaWNSscyx2YyfxQMSA
+	 CPLmNljWnq+vIxayIH5JtmrcrwMpFdbZETqsV929eV+MZ/ZfS5j8+9oz5BHVD6MHNDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqp8oNgR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rr9BuU8R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEFAB606A31A;
-	Mon, 21 Dec 2026 16:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B54606A333;
+	Mon, 21 Dec 2026 16:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqp8oNgR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD6B1F000D9;
-	Mon, 21 Dec 2026 16:09:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rr9BuU8R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989171F000D9;
+	Mon, 21 Dec 2026 16:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869382;
-	bh=yyBSlkUcJ5aKdN4+SOX2qC10pZLc/GSic2fA2WDeODQ=;
+	s=korg; t=1797869385;
+	bh=mlz8u0vrR2Ck1gY00ywIDt8Pb1LCIcuwXm77ITShZpc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gqp8oNgRx8lB5cSFDQW1xE/GjuJMazTlvY4qDXM8BgXk4CtHL7y66cAinf+FIaR6Y
-	 zTpC1hioEYq45mNoymy8wg+sTbmB4r5Mu28yvS6uI6zQFJQD0RBvKONnyhSbib7Sxe
-	 vzDs6qi6+DqyZlfCv/aCCN4Ck6/5FW1zZ4as1ufI=
+	b=Rr9BuU8RUx68s0e4nOoMsbjgda3Z/LQk2ROt9z2zRTQ99cQ4EMIGSwFYUl+2oo/8o
+	 Vk+26Qg2cGsG9tWdoK9Rg4Om25EJncmWk1uKPzSXKP4nNiNq29BaNOWyYsa1FFJ+Zw
+	 YVdSkPnb3s5mi8TbSe/Q8Zu5jEwYBDJ8Xf9Rp5N4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <amisiurov@cloudlinux.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
+	Kameron Carr <kameroncarr@linux.microsoft.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Michael Kelley <mhklinux@outlook.com>,
 	Hamza Mahfooz <hamza@kernel.org>
-Subject: [PATCH 6.18 015/336] Drivers: hv: util: Fix transport teardown on util_probe() failure
-Date: Mon, 21 Dec 2026 16:49:16 +0100
-Message-ID: <20261221155103.673444905@linuxfoundation.org>
+Subject: [PATCH 6.18 016/336] Drivers: hv: vmbus: copy dynamic IDs before dropping the lock
+Date: Mon, 21 Dec 2026 16:49:17 +0100
+Message-ID: <20261221155103.696119039@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,58 +69,136 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-commit ee553219316d2012856d24e2bcf47c750030b64b upstream.
+commit 3b82a2c423180456a2b0c18510d00a63caebdc75 upstream.
 
-Commit 07a756a49f4b ("Drivers: hv: util: Avoid accessing a ringbuffer
-not initialized yet") moved the creation of the KVP and VSS transports
-after vmbus_open(). util_probe() still calls srv->util_deinit() when
-vmbus_open() or util_init_transport() fails, and hv_kvp_deinit() and
-hv_vss_deinit() destroy hvt unconditionally.
+Dynamic IDs are freed by remove_id_store() while holding dynids.lock, so a
+pointer into a dynamic ID entry is valid only while that lock is held.
+hv_vmbus_dynid_match() currently returns such a pointer after unlocking. A
+concurrent remove_id write can therefore free the entry before a driver
+probe dereferences it.
 
-On the first probe, or when hvutil_transport_init() has failed, hvt is
-NULL and hvutil_transport_destroy() dereferences it.  After an unbind,
-hvt still points to the transport freed by util_remove(), so a failed
-re-probe frees it a second time.
+Copy a matching dynamic ID under the lock and pass the caller-owned copy to
+the probe callback. This follows the lifetime handling added for PCI by
+commit 3ffc4c9690c3 ("PCI: Fix UAF when probe runs concurrent to dyn ID
+removal") and for USB by commit ef8154d8b52d ("usb: fix UAF when probe runs
+concurrent to dyn ID removal"). Document that the ID is valid only for the
+duration of probe.
 
-Skip the destroy when there is no transport and clear hvt after it.
+Because matching and probing perform separate lookups, removal can also
+happen between them. Reject the probe if the second lookup no longer finds
+an ID instead of passing NULL to drivers which dereference it. Keep the
+hvsock exception because it does not use an ID table or inspect the ID.
 
-Fixes: 07a756a49f4b ("Drivers: hv: util: Avoid accessing a ringbuffer not initialized yet")
+This issue was found by static analysis of the dynamic ID lifetime.
+
+Fixes: fc76936d3ea5 ("vmbus: add support for dynamic device id's")
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
-[hamza: drop last 2 lines of commit message]
+Tested-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+Reviewed-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hv/hv_kvp.c      |    5 ++++-
- drivers/hv/hv_snapshot.c |    5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ drivers/hv/vmbus_drv.c |   34 ++++++++++++++++++++--------------
+ include/linux/hyperv.h |    1 +
+ 2 files changed, 21 insertions(+), 14 deletions(-)
 
---- a/drivers/hv/hv_kvp.c
-+++ b/drivers/hv/hv_kvp.c
-@@ -827,5 +827,8 @@ void hv_kvp_deinit(void)
- 
- 	hv_kvp_cancel_work();
- 
--	hvutil_transport_destroy(hvt);
-+	if (hvt) {
-+		hvutil_transport_destroy(hvt);
-+		hvt = NULL;
-+	}
+--- a/drivers/hv/vmbus_drv.c
++++ b/drivers/hv/vmbus_drv.c
+@@ -664,21 +664,21 @@ hv_vmbus_dev_match(const struct hv_vmbus
  }
---- a/drivers/hv/hv_snapshot.c
-+++ b/drivers/hv/hv_snapshot.c
-@@ -461,5 +461,8 @@ void hv_vss_deinit(void)
  
- 	hv_vss_cancel_work();
+ static const struct hv_vmbus_device_id *
+-hv_vmbus_dynid_match(struct hv_driver *drv, const guid_t *guid)
++hv_vmbus_dynid_match(struct hv_driver *drv, const guid_t *guid,
++		     struct hv_vmbus_device_id *id_copy)
+ {
+-	const struct hv_vmbus_device_id *id = NULL;
+-	struct vmbus_dynid *dynid;
++	scoped_guard(spinlock, &drv->dynids.lock) {
++		struct vmbus_dynid *dynid;
  
--	hvutil_transport_destroy(hvt);
-+	if (hvt) {
-+		hvutil_transport_destroy(hvt);
-+		hvt = NULL;
-+	}
+-	spin_lock(&drv->dynids.lock);
+-	list_for_each_entry(dynid, &drv->dynids.list, node) {
+-		if (guid_equal(&dynid->id.guid, guid)) {
+-			id = &dynid->id;
+-			break;
++		list_for_each_entry(dynid, &drv->dynids.list, node) {
++			if (guid_equal(&dynid->id.guid, guid)) {
++				memcpy(id_copy, &dynid->id, sizeof(*id_copy));
++				return id_copy;
++			}
+ 		}
+ 	}
+-	spin_unlock(&drv->dynids.lock);
+ 
+-	return id;
++	return NULL;
  }
+ 
+ static const struct hv_vmbus_device_id vmbus_device_null;
+@@ -688,7 +688,8 @@ static const struct hv_vmbus_device_id v
+  * If there is no match, return NULL.
+  */
+ static const struct hv_vmbus_device_id *hv_vmbus_get_id(const struct hv_driver *drv,
+-							struct hv_device *dev)
++							struct hv_device *dev,
++							struct hv_vmbus_device_id *id_copy)
+ {
+ 	const guid_t *guid = &dev->dev_type;
+ 	const struct hv_vmbus_device_id *id;
+@@ -700,7 +701,7 @@ static const struct hv_vmbus_device_id *
+ 		return NULL;
+ 
+ 	/* Look at the dynamic ids first, before the static ones */
+-	id = hv_vmbus_dynid_match((struct hv_driver *)drv, guid);
++	id = hv_vmbus_dynid_match((struct hv_driver *)drv, guid, id_copy);
+ 	if (!id)
+ 		id = hv_vmbus_dev_match(drv->id_table, guid);
+ 
+@@ -842,13 +843,14 @@ ATTRIBUTE_GROUPS(vmbus_drv);
+ static int vmbus_match(struct device *device, const struct device_driver *driver)
+ {
+ 	const struct hv_driver *drv = drv_to_hv_drv(driver);
++	struct hv_vmbus_device_id id_copy;
+ 	struct hv_device *hv_dev = device_to_hv_device(device);
+ 
+ 	/* The hv_sock driver handles all hv_sock offers. */
+ 	if (is_hvsock_channel(hv_dev->channel))
+ 		return drv->hvsock;
+ 
+-	if (hv_vmbus_get_id(drv, hv_dev))
++	if (hv_vmbus_get_id(drv, hv_dev, &id_copy))
+ 		return 1;
+ 
+ 	return 0;
+@@ -863,9 +865,13 @@ static int vmbus_probe(struct device *ch
+ 	struct hv_driver *drv =
+ 			drv_to_hv_drv(child_device->driver);
+ 	struct hv_device *dev = device_to_hv_device(child_device);
++	struct hv_vmbus_device_id dev_id_copy;
+ 	const struct hv_vmbus_device_id *dev_id;
+ 
+-	dev_id = hv_vmbus_get_id(drv, dev);
++	dev_id = hv_vmbus_get_id(drv, dev, &dev_id_copy);
++	if (!dev_id && !is_hvsock_channel(dev->channel))
++		return -ENODEV;
++
+ 	if (drv->probe) {
+ 		ret = drv->probe(dev, dev_id);
+ 		if (ret != 0)
+--- a/include/linux/hyperv.h
++++ b/include/linux/hyperv.h
+@@ -1252,6 +1252,7 @@ struct hv_driver {
+ 		struct list_head list;
+ 	} dynids;
+ 
++	/* The device ID pointer is only valid during the probe callback. */
+ 	int (*probe)(struct hv_device *, const struct hv_vmbus_device_id *);
+ 	void (*remove)(struct hv_device *dev);
+ 	void (*shutdown)(struct hv_device *);
 
 
