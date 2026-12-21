@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869435;
-	b=XYWz3kmuks07pNFamfVrpa16F3qTE/kpNDjsvOEebRJPaARyTMcRqdPk3SPp6gZ7pRJr
-	 PywkA/KXgUpyGuzKVY5SATiVld12GVrjGjXPMi11C7WLz/TcEjduBDr7OtkhBaKg0ua1s
-	 P8Zxp3j5EPXuitKvpFGmio1ktbAWzoDbvKZUZFVYggCABKwL0fJ9h0khoRoJ9DFN/iERS
-	 8a89h/YcBiAlxFX4oVV84/vriMP8piAqBn24dpEA4tEgNBgYHM9kYmKepBobd0zc+jaPx
-	 RGpMaMIL+CQlsUqzPIP3tyoKttDrjezDya9HZj38PIUiEWspWdYCcujbDxEmOPWh0EA==
+	t=1797869438;
+	b=RApeC034j1Nrnlq14hi5QJsrAAtRJLWybUiO7eutWuIQF6DciDcxVq/DV2mFUM+BxZ2E
+	 13KIzBjIxUrGdJGsaBIUaWgnsJkijjv6ugm7brPKZAqnE8RLyIHOKVeldKFX6ZSZ1kJEK
+	 1C7z28cGiFNKcAPjOl7seYm7kQKTUK8XJqMs0vmcIun9oPLuraXq0PaIa05xfWZPtRlIY
+	 bTHVeK4cYkdu7zLHzfENT1Y20hmQeLLUEqZ1A83TLmBOGyA1IIkz9CsKJcXP5oLGkZ12t
+	 HLWD6iTog32gC56CFV4BtQoFq6s4KrDn9M36VZ/cvnMQwZAiLoCsO8v2q1gp3lmyb6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vWCpLEPu5ryDHk8wvgP84BaSgPN/DELMZG9G3JDpsxk=;
-	b=WtNszUFaob1+2RjDyQNMV4YgPb99tfPORiimXOYy55d2cllFXQbxooS/vdMUFmSx0xCI
-	 JyYslpl+qBlRuTJaq4mUgYGXWZOWxtwO8MHDavpXaI9h12QBPtQbr7YaapNbpjF4bvVXV
-	 L5i6HvU1TYkV1KzB42gy9vVZooeL7Y+KInB7jdIThsdbIwbnvdj0LORvnstIcttlWGOkh
-	 rNJta8VF62EFdkQxf6XVfc0kb39r8obhDa3Yb7kvgpK+n4f6jhl2maXue5qj+7hqP0lfv
-	 Rh/rzIDi5nYLh4OT65q+dSFZ0RmYr3me0CE6vQz60f6ipnAkcL11AtolbbPJePaOrGg==
+	bh=iUaDX6XFUAInaJikoa+/TqsX/jtq8U4YD1wIk2SRCXA=;
+	b=el1cQLFTZ2hNj5YFcu/HPNTFQd91ngooYzwNClrI0ciy0Rs5BE33qXquTbOrHsvjnVoB
+	 sHpebBilsZ4PnzePxm9dPRTkAR+5uSPQfAjY96ixFqKqtec5plPja5u2WHjjT81lMGVWD
+	 oXeyhQiitDMR/FTX46lmfS2ihesV8pvbgUfRhLUdQvrgCJrEO14pBt9ifFVv6ZKvNVGX0
+	 3escuoiW9qus1hBa1b60f5nneJq0I7qA4KynvKLZlYyk3OOHeaNEGGzMx8T1JFk9tNduf
+	 FdqSural0x8qqlPiAD6ENi/z7DIdjtrPBBBIumsRmMIC+IdkVEKcEp8UgTJ+cZFmrTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01r9nWJC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dFISg/aR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870C6606A682;
-	Mon, 21 Dec 2026 16:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E466606A333;
+	Mon, 21 Dec 2026 16:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=01r9nWJC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7AD71F000D9;
-	Mon, 21 Dec 2026 16:10:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFISg/aR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3F51F000D9;
+	Mon, 21 Dec 2026 16:10:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869435;
-	bh=vWCpLEPu5ryDHk8wvgP84BaSgPN/DELMZG9G3JDpsxk=;
+	s=korg; t=1797869437;
+	bh=iUaDX6XFUAInaJikoa+/TqsX/jtq8U4YD1wIk2SRCXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=01r9nWJCqU80xoVM17FkpcJjqNYv4Zsab0Xu8ZO+u/avPNbn0w5WCbNGem+XKz45D
-	 0x+MDGR3KS44DnJrb/rDlUyoe4J3zp7Mo/z5vQXlKy22mId+0y7Dt7nYyUrytqlW8o
-	 K7L9cMffoVpfwKO6yKyMVOwdZNVwJyAFBvlAQeGU=
+	b=dFISg/aReslf/xS7DV/z368UJCYkC9fb/fhhbxbpMmSQSPukMjyVTlt7+PRXVnYU1
+	 AgT+NoxEogmnRXCVkQdJ4jlg9fyEPSr/qz6RYhdL9DdyviJAf0yNpNdcgqskkVnG0w
+	 9ySzuO5yWfnb85TjWEymGthknyIht1Wj8zw7sUrc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 028/336] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
-Date: Mon, 21 Dec 2026 16:49:29 +0100
-Message-ID: <20261221155103.975146382@linuxfoundation.org>
+	Syh-Xiong <1850029304@qq.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 037/336] hwmon: (adt7462) Handle TOCTOU in fan_show()
+Date: Mon, 21 Dec 2026 16:49:38 +0100
+Message-ID: <20261221155104.185441028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,51 +67,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Syh-Xiong <1850029304@qq.com>
 
-commit 05a86b7a2153f94da495e48f5c57fa67c8a0039a upstream.
+commit 4e0acf8baf5f42b29bdbe4ef6fbc95b3a8cdb7fc upstream.
 
-davinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but
-never bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160
-GPIOs).  A larger ti,ngpio value causes out-of-bounds reads past
-offset_array[] and out-of-bounds writes past chips->regs[] and
-chips->context[].
+fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then
+reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device()
+releases data->lock before returning, a concurrent refresh can change
+the value in between. If it becomes 0 after the check, the division in
+FAN_PERIOD_TO_RPM() causes a divide error.
 
-Reject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and
-size offset_array with MAX_REGS_BANKS.
+Copying the value into a plain local variable is not sufficient: the
+compiler may still reload data->fan[attr->index], and the unsynchronized
+accesses to data->fan[] and data->fan_enabled remain KCSAN data races.
 
-Fixes: 8f7cf8c65746 ("gpio: davinci: Remove gpio2regs function")
-Closes: https://sashiko.dev/#/bug/linux-59cf1b6f-2241-467c-a82a-93a3d1bf5d16
+Use READ_ONCE() in fan_show() to take a single snapshot of
+data->fan[attr->index] and use that snapshot for both validation and
+conversion. Mark the corresponding updates to data->fan[] and
+data->fan_enabled in adt7462_update_device() with WRITE_ONCE(), and use
+READ_ONCE() in fan_enabled() to match the readers. This prevents the
+compiler from reloading or tearing the shared values and addresses the
+data races.
+
+Fixes: c0b4e3ab0c76 ("adt7462: new hwmon driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261213164134.3360665-2-lee@kernel.org
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Link: https://patch.msgid.link/tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com
+[groeck: Alignment fix]
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-davinci.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/hwmon/adt7462.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/drivers/gpio/gpio-davinci.c
-+++ b/drivers/gpio/gpio-davinci.c
-@@ -42,7 +42,9 @@ typedef struct irq_chip *(*gpio_get_irq_
+--- a/drivers/hwmon/adt7462.c
++++ b/drivers/hwmon/adt7462.c
+@@ -695,11 +695,9 @@ static struct adt7462_data *adt7462_upda
+ 	}
  
- #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 	for (i = 0; i < ADT7462_FAN_COUNT; i++)
+-		data->fan[i] = adt7462_read_word_data(client,
+-						ADT7462_REG_FAN(i));
++		WRITE_ONCE(data->fan[i], adt7462_read_word_data(client, ADT7462_REG_FAN(i)));
  
--static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
-+static unsigned int offset_array[MAX_REGS_BANKS] = {
-+	0x10, 0x38, 0x60, 0x88, 0xb0,
-+};
+-	data->fan_enabled = i2c_smbus_read_byte_data(client,
+-					ADT7462_REG_FAN_ENABLE);
++	WRITE_ONCE(data->fan_enabled, i2c_smbus_read_byte_data(client, ADT7462_REG_FAN_ENABLE));
  
- struct davinci_gpio_irq_data {
- 	void __iomem			*regs;
-@@ -162,6 +164,8 @@ static int davinci_gpio_probe(struct pla
- 		return dev_err_probe(dev, ret, "Failed to get the number of GPIOs\n");
- 	if (ngpio == 0)
- 		return dev_err_probe(dev, -EINVAL, "How many GPIOs?\n");
-+	if (ngpio > MAX_REGS_BANKS * 32)
-+		return dev_err_probe(dev, -EINVAL, "Too many GPIOs\n");
+ 	for (i = 0; i < ADT7462_PWM_COUNT; i++)
+ 		data->pwm[i] = i2c_smbus_read_byte_data(client,
+@@ -989,7 +987,7 @@ static ssize_t alarm_show(struct device
  
- 	/*
- 	 * If there are unbanked interrupts then the number of
+ static int fan_enabled(struct adt7462_data *data, int fan)
+ {
+-	return data->fan_enabled & (1 << fan);
++	return READ_ONCE(data->fan_enabled) & (1 << fan);
+ }
+ 
+ static ssize_t fan_min_show(struct device *dev,
+@@ -1041,13 +1039,15 @@ static ssize_t fan_show(struct device *d
+ {
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adt7462_data *data = adt7462_update_device(dev);
++	u16 fan;
+ 
++	fan = READ_ONCE(data->fan[attr->index]);
+ 	if (!fan_enabled(data, attr->index) ||
+-	    !FAN_DATA_VALID(data->fan[attr->index]))
++	    !FAN_DATA_VALID(fan))
+ 		return sprintf(buf, "0\n");
+ 
+ 	return sprintf(buf, "%d\n",
+-		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
++		       FAN_PERIOD_TO_RPM(fan));
+ }
+ 
+ static ssize_t force_pwm_max_show(struct device *dev,
 
 
