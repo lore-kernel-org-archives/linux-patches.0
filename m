@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874161;
-	b=Qp5L3/sPjZ6pqZoOV7+TYQcJujte4MuxR5kolbDLj63co57TkDo4eZ/CqHxWQTU7WLku
-	 UXcE2e0rLBd8hvF7RUqrq9jxuqt2L5GUBnQavm/uxDZ3sNO6Y3V0dountTW4LFJk+zIYa
-	 jj0yfmXmMtcyOpEx9XjOKRxAHxywDjiDOawZN1pcZzC/JUqO3rjMfrOOkcaghDR05BKP8
-	 f7SDW6A1dVG4PqaIbDc3SQExNZ6LCQ2Fr5deDl2FUOwUbcWpkDCVEZhsvQNOnSF0lbY5o
-	 k4be/meJCnXzrGavpWm/zrc+1L9WEKwjQ9l+gA6ra7viNZGP6rjGaPvDweexX+JNPhA==
+	t=1797874164;
+	b=nxiIogB3iuv5rvWmqkaMZoTF7Dbz1Mpp467uG+utkUIHAcwpUaoVHQx/DWBfUN5iIEFN
+	 uu7NtbdoNz9wl+haBulzETdRNSpZLUkl2WAhUB2CAEaocxOu5Ewe2fZ8cG5RSEGIToVg9
+	 P4bFu/+nBDYHNTqHuEETGbKuxnAS0iCwRYpv2UWyVsGlSXcWp6tlB0Lne8JxHFFZH1l0n
+	 PS0Z7CO+Pj+vJFacglNvB/5DMk+hBTsLQVrtdrBSSiMwre7Z40WNlZM93y8v8rfKOJMAa
+	 7Pr+hDInzzj9ML1Hy8WdLZHTA5TWY+X25H//6/f9k3S5JfscOPWFqp5rPDy97L2XJiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874164;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
-	b=y0zDEy2jLIPlsCm2ylQaUH78mjSp4jhUXOQvi8l24MYzlfd2nwLZOJ8Q4VS0N+okN5kS
-	 d7nDJEGJBs7YA8RS3aGxx+AmWWZUnghlPIy3p7G453zVtWIAkq0texd3xlga+oVjGgCdv
-	 SazIXVvJ0Q4SebeOQe1lramKB1aLngNC5kFwe5I4kCfGiWOZdzOLkBD2ORHR4lIC280xB
-	 rgR4CYnzpqrtlFtgEbo3wCBloV1fsyCOd1vKJakgInBiUpXFbf5yh6q0VakRppH09VGft
-	 kH4Owgshx4dwyIrlOD3YB10TCQaRDw9u0nq4FApj5crxgwndzgTAJ9c6qehMT6Rq4tg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=cdYLhofMm76c9ZNdWJ2+RYIuuK7sNAa3d0/CYdvetLs=;
+	b=ziYeEe8Ywv3DroGxdvHTIUX8kuXNBMBxF2xDawRC28WEnvPojQVvgmGP5V/narq3Bvvq
+	 zZCycw1Vrfn52OZGL+e66HdtkhtjjREt6qQY6H0mDPWWjGv+1cdayg+eYnO2DXtX0uZ5W
+	 0ahoQ6w710IRJqYIEQxCaksKkcUzhAdmDFe9EhcxMM2kn7jBVMVhyg4ONUtlSlz6wQrlu
+	 kATlVJT8MczI91mu/uytR1VMzNyvEzeWM3wuTBnAXe1QxAmakUHRpf64THHE+0r7nOJU/
+	 tlNPikVm6l9J7qUthcul6Hd0nTs+KjqTrxWc8BJCBdHPQz2MmZ9opypwisw78NlXj8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiiZKoSJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7ED606CBBC;
-	Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C6960EE554;
+	Mon, 21 Dec 2026 17:29:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E701F000D9;
-	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aiiZKoSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BAE61F000E7;
+	Mon, 21 Dec 2026 17:29:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874161;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
+	s=k20260515; t=1797874163;
+	bh=cdYLhofMm76c9ZNdWJ2+RYIuuK7sNAa3d0/CYdvetLs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gDRhB8W70YZ8F3rfyC+JbtcWCYfFcONEBHKhbqY5NLM6LdZE/sGxiD/nz8vSRHMdS
-	 YA/QJhDjX4OMFkgsHnzeolsk5QcFb5ef5v8Pv5/Ee53Cq9mlaxQthm6r4juFCN3jOE
-	 UTr4I0mqmpvdA76DIeOCtkU9c83d2msX4J4P0uVYoowCQ4KIdKkUeNs+Z4rurcfFaT
-	 kSFsDna/RPgecBAJil2KDZ3hT0DFSXkgTYPpK9X/iI7RtsocbwwDtJswQDO66/Ujlu
-	 aALNH+j4W/JG+0kLnv1+kAxwTsGrklfEEIXtsfWiUQEYAhbNE3XxVxiC16K/IXKmyy
-	 rViDIMEWGf94w==
+	b=aiiZKoSJ0tmawtQ+214UjkVMjCaGu7hRZQQzbCWLGke3Gjzpj6Ixret2swmH9h+7+
+	 fY9RSS4eaGI7Y41LRN1ZSPNdRPj+xOIOcM5PJq816Mw3+rRBBduoNZk4ei0zrLS5u/
+	 UsvpNNdraCmqbkbtOxm1Fv38yu7lOCrGqjj8+Qz6uRNjVi8yoeogt40/75kOII0lyi
+	 Uoh+gQ1fa0TZGzXU+S/TVW7rWuEib0fkYgb0M19glGjSwoPbWYHPcuVcUo6GxvR3Fa
+	 5CWKCkUB07HB/SQmfwTZuHphLLkpEZbl1Ywa6Bmxlzf2zCG1AjYeDnAD2g9bKJHifd
+	 Eq0f6k919LNwA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
-	syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rihyeon Kim <rihyeon8648@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Xiang Liu <xiang.liu@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI/sysfs: Reject unaligned resource I/O port accesses
-Date: Mon, 21 Dec 2026 11:57:07 -0500
-Message-ID: <20261221171316.1184659-512-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/ras: record the fatal state on every device of the hive
+Date: Mon, 21 Dec 2026 11:57:08 -0500
+Message-ID: <20261221171316.1184659-513-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,219 +72,352 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Xiang Liu <xiang.liu@amd.com>
 
-[ Upstream commit c6479aac4f877d2c64b0eb3553ddd529423a9074 ]
+[ Upstream commit 0ce46e5478313690f310493c8b6d4f33ea033381 ]
 
-pci_resource_io() validates that off+count stays within the BAR's range but
-never checks that the resulting port is aligned to the access size. A
-pwrite64()/pread64() on a resourceN file with an odd offset and count=2 or
-count=4 reaches outw()/outl() with a misaligned address. On arm64 this
-becomes a store/load to a Device-memory mapping (PCI_IOBASE + port), which
-architecturally requires natural alignment, causing an alignment fault and
-kernel oops.
+The fatal error interrupt is broadcast to every device of the hive and
+they all race for amdgpu_ras_global_ras_isr(), which hands -EBUSY to
+everyone but the winner. Treating that as a failure returns before the
+device is marked, so seven devices out of eight are left without their
+fatal and SRAM ECC state, the one that actually logged the error among
+them. KFD then tells the processes on those devices that the reset was
+a plain hang.
 
-Reject misaligned accesses before they reach the low-level accessor.
+-EBUSY only means the reset has already been asked for. Record the
+state anyway and leave the request to the winner.
 
-Reported-by: syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=7134530b25073b4ef373
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Tested-by: Rihyeon Kim <rihyeon8648@gmail.com>
-Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260809045946.15638-1-kartikey406@gmail.com
+Signed-off-by: Xiang Liu <xiang.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The lore search for stable-list discussion timed out, so I'm writing up
-with that check marked unverified.
+The checkout is Linux 7.3.6. The hive fatal-error path is present and
+still returns on `-EBUSY` before the device is marked, so this fix
+belongs in this tree.
 
-## Analysis: PCI/sysfs: Reject unaligned resource I/O port accesses
-(upstream c6479aac4f877)
+## Phase 1: Commit message forensics
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `PCI/sysfs`. The verb is "Reject", which adds a
-  missing input check. The commit stops unaligned 2- and 4-byte I/O port
-  accesses through the `resourceN` sysfs files.
-- **1.2** Tags:
-  - Reported-by: syzbot+7134530b25073b4ef373, with a Closes: link to the
-    syzkaller report. It is fuzzer-found.
-  - Tested-by: Rihyeon Kim.
-  - Acked-by: Manivannan Sadhasivam (PCI controller co-maintainer).
-  - Applied by Bjorn Helgaas, the PCI maintainer.
-  - Link: to the patch.msgid of the v1 submission.
-  - No Fixes: or Cc: stable tag, which is expected for a commit that
-    needs manual review.
-- **1.3** The bug: `pci_resource_io()` checks that `off + count` stays
-  inside the BAR, but it never checks that the port is aligned to the
-  access size. `pread64()` or `pwrite64()` with an odd offset and
-  `count` of 2 or 4 then calls `inw()/outw()/inl()/outl()` on a
-  misaligned port. On arm64 that becomes an access to Device memory at
-  `PCI_IOBASE + port`, which must be naturally aligned. The result is an
-  alignment fault and a kernel oops.
-- **1.4** This is an explicit crash fix, not a hidden one.
+**Record:** [drm/amd/ras] [record] fatal and SRAM ECC state on every
+XGMI hive device that sees the broadcast fatal interrupt, not only the
+device that wins `amdgpu_ras_global_ras_isr()`.
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/pci/pci-sysfs.c`, gains 3 lines in
-  `pci_resource_io()`. It is a surgical, single-function change.
-- **2.2** Before the change, any in-bounds offset with `count` of 1, 2
-  or 4 went straight to the port accessor. After it, a port not aligned
-  to `count` returns -EINVAL first.
-- **2.3** The bug class is missing input validation that leads to an
-  alignment fault and an oops.
-- **2.4** The fix is obviously correct:
-  - For `count` of 1, 2 or 4, `IS_ALIGNED(port, count)` is exactly the
-    right check.
-  - For any other `count`, the mask test is meaningless, but the
-    `switch` already rejects those sizes with -EINVAL. Sashiko raised
-    this point, and both the tester and Maciej Rozycki confirmed it
-    makes no difference.
-  - The only behaviour change is that unaligned multi-byte accesses now
-    fail. On x86 those used to succeed, because unaligned `in`/`out`
-    instructions are legal there. Such accesses are nonsensical for
-    device registers, so the regression risk is negligible.
+**Tags:**
+- Signed-off-by: Xiang Liu \<xiang.liu@amd.com\> (author)
+- Reviewed-by: Hawking Zhang \<Hawking.Zhang@amd.com\> (AMD RAS
+  reviewer)
+- Signed-off-by: Alex Deucher \<alexander.deucher@amd.com\> (amdgpu
+  maintainer)
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: tags. That
+  absence is expected for this review.
 
-### Phase 3: Git history
-- **3.1** Blame shows the bounds checks date from 8633328be2426 (Alex
-  Williamson, 2010) and dca40b186b757 (2017). The bug has existed since
-  the I/O BAR read/write support was added.
-- **3.2** There is no Fixes: tag. The bug predates every active stable
-  tree.
-- **3.3** Recent file history includes 04fbecc947ec3 ("Only allow
-  supported resource types in I/O and MMIO helpers"), which is already
-  in this tree. Upstream, the only change to this file between v7.3 and
-  c6479aac4f877 is c6479aac4f877 itself. The commit is standalone, not
-  part of a series.
-- **3.4** The author is an occasional syzbot-fix contributor. The commit
-  went in through Bjorn's `pci/sysfs` branch.
-- **3.5** No prerequisites. `IS_ALIGNED` is long-standing.
+**Bug as described:** A fatal error interrupt is broadcast to every GPU
+in an XGMI hive. The devices race in `amdgpu_ras_global_ras_isr()`. Only
+the winner continues. Everyone else gets `-EBUSY`. Treating `-EBUSY` as
+failure returns before that device records fatal and SRAM ECC state, so
+on an 8-GPU hive seven devices are unmarked. KFD then reports the reset
+to processes on those devices as a plain GPU hang.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found `[PATCH] PCI: sysfs: Reject unaligned resource
-  I/O port accesses` at 20260809045946.15638-1-kartikey406@gmail.com.
-  The thread went as follows:
-  - Sashiko flagged the non-power-of-two `count` point.
-  - David Laight suggested putting per-case `& 1` / `& 3` checks in the
-    switch instead, and the author sent a v2 along those lines.
-  - Maciej Rozycki argued that v1 was clearer and correct.
-  - Bjorn applied v1 to `pci/sysfs` for v7.4. The upstream diff matches
-    v1.
-  - There were no NAKs.
-- **4.2** Bjorn Helgaas applied it, Manivannan Sadhasivam acked it, and
-  both are PCI maintainers.
-- **4.3** Rihyeon Kim tested it on v7.2-rc4 arm64 defconfig under QEMU,
-  over every offset and width on an I/O BAR:
-  - Unaligned 2- and 4-byte accesses went from an oops to -EINVAL, in
-    both read and write directions.
-  - Aligned accesses were unchanged.
+**Root cause given by the author:** `-EBUSY` only means the reset was
+already requested. The loser still has to record that it saw the error,
+and must not issue another reset.
 
-  Rihyeon also noted that the read path has no lockdown check, so reads
-still fault even when lockdown is at integrity level or above.
-- **4.4** The patch is standalone. v2 was not applied.
-- **4.5** A lore search for stable discussion timed out (UNVERIFIED).
+**Hidden bug fix?** No. The subject and body describe a real mishandled
+error path, not a cleanup.
 
-### Phase 5: Code semantics
-- **5.1/5.2** `pci_resource_io()` is called only from
-  `pci_read_resource()` and `pci_write_resource()`. Those are the
-  read/write handlers of the `resourceN` bin attributes, which are mode
-  0600 (`pci-sysfs.c:1298`, `:1307`).
-- **5.3** It calls `inb/inw/inl` and `outb/outw/outl`. On arm64,
-  `_inw()` in `include/asm-generic/io.h:596` does
-  `__raw_readw(PCI_IOBASE + addr)`, which is a Device-memory MMIO
-  access.
-- **5.4** The crash is reachable from userspace via `pread`/`pwrite` on
-  `/sys/bus/pci/devices/*/resourceN` for any I/O BAR. It needs root, and
-  syzbot reproduced it.
-- **5.5** No sibling accessors with the same issue are in scope.
+## Phase 2: Diff analysis
 
-### Phase 6: The local tree
-- **6.1** The tree is v7.3.6, and the buggy code is present at
-  `drivers/pci/pci-sysfs.c:1195-1239`.
-- **6.2** The local blob `1f21856aac8a7` is exactly the pre-image index
-  in the upstream commit, and `git apply --check` succeeds. It applies
-  cleanly.
-- **6.3** No equivalent fix is already in the tree.
+**Record:** One file,
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c`. About +6 lines in
+`amdgpu_ras_sys_detect_fatal_event()`. Single-function change.
 
-### Phase 7: Subsystem
-PCI core sysfs is an important subsystem. Impact is limited to
-architectures where port I/O is MMIO-backed with strict alignment
-(arm64, and likely others using `PCI_IOBASE`) and that have I/O BARs.
+**Before:** any non-zero return from `amdgpu_ras_global_ras_isr()` is
+returned immediately.
 
-### Phase 8: Impact and risk
-- **Who is affected:** arm64 and similar platforms with PCI I/O BARs.
-- **Trigger:** a root user, or a root-run tool or fuzzer, reads or
-  writes a `resourceN` file with an unaligned offset. The read side
-  bypasses lockdown.
-- **Severity:** a kernel oops (alignment fault), which is HIGH.
-- **Risk:** 3 lines of input validation, so very low.
-- **Benefit vs risk:** moderate benefit for very low risk, a clearly
-  favourable trade.
+**After:** on that failure the device still calls
+`kgd2kfd_set_sram_ecc_flag()` and `amdgpu_ras_set_fed(adev, true)`.
+`-EBUSY` is converted to success so the caller does not treat it as a
+hard failure. Any other error is still returned after the flags are set.
+The success path (log the uncorrectable error, then
+`amdgpu_ras_process_handle_unexpected_interrupt()`) is unchanged, so
+only the winner requests the reset.
 
-### Phase 9: Synthesis
-- **For backporting:** syzbot-reproduced oops, tested on arm64, acked
-  and applied by the PCI maintainers, 3 lines, applies cleanly, and the
-  bug has existed since 2010.
-- **Against:** the trigger needs root, and the affected architectures
-  are a subset.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Fixes a real bug: PASS (syzbot)
-  3. Important issue: PASS (oops)
-  4. Small and contained: PASS (3 lines)
-  5. No new features or APIs: PASS
-  6. Applies to this tree: PASS (clean)
+**Bug category:** logic / error-path correctness on a fatal hardware
+interrupt. The loser skips both the KFD SRAM ECC flag and the FED (fatal
+error detected) bit.
 
-## Verification
-- [Phase 1] Ran `git show c6479aac4f877`. The tags match the candidate:
-  syzbot Reported-by and Closes, Tested-by, Acked-by, Bjorn's SoB.
-- [Phase 2] The diff is +3 lines in `pci_resource_io()` only.
-- [Phase 3] `git blame -L 1204,1213`: the bounds checks come from
-  8633328be2426 (2010) and dca40b186b757 (2017), and 04fbecc947ec3 is
-  present locally.
-- [Phase 3] `git describe --contains`: the upstream commit is in
-  v7.4-rc1 (pci-v7.4-changes).
-- [Phase 4] `b4 dig -c` plus a saved mbox of 12 messages. I read
-  Sashiko's comment, Rihyeon's test report, Laight's v2 suggestion,
-  Maciej's support for v1, and Bjorn's "Applied to pci/sysfs for v7.4".
-- [Phase 5] `_inw()` in `include/asm-generic/io.h:596` uses
-  `__raw_readw(PCI_IOBASE + addr)`, and arm64 defines `PCI_IOBASE`.
-- [Phase 5] The `resourceN` attributes are mode 0600, so the trigger
-  needs root.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local blob
-  `1f21856aac8a7` equals the upstream pre-image, and `git apply --check`
-  passes.
-- UNVERIFIED: the lei search of lore for stable-list discussion and the
-  v2 posting timed out.
-- UNVERIFIED: I did not fetch the syzkaller report page itself. The
-  crash details come from the commit message and the tester's arm64 QEMU
-  reproduction.
+**Fix quality:** The change matches the ISR contract in this tree.
+`amdgpu_ras_global_ras_isr()` returns `0` only for the device that wins
+the `atomic_cmpxchg` on `amdgpu_ras_in_intr` while unified RAS is
+enabled, and `-EBUSY` otherwise. Marking the device and not requesting a
+second reset is the right split. `kgd2kfd_set_sram_ecc_flag()` already
+ignores a NULL `kfd`. `amdgpu_ras_set_fed()` is idempotent (`set_bit`).
+Regression risk is low: no new lock, no second reset, no API change. The
+patch also sets the flags for any non-`-EBUSY` error; this ISR does not
+return any other code.
 
-This is a small, obviously correct fix for a syzbot-found kernel oops
-whose bug is present in v7.3.6, and the patch applies cleanly.
+## Phase 3: Git history
+
+**Record:** The early return was added by `408bd841ad24f` ("drm/amdgpu:
+Improve ras fatal error handling function", YiPeng Chai, committed
+2025-10-20). That commit is an ancestor of HEAD. The handler itself came
+from `ffdab7f4e5707` (2025-10-13). Both are in this tree.
+
+There is no Fixes: tag. The upstream commit is `0ce46e547831` (Xiang
+Liu, 2026-08-24; committed by Alex Deucher 2026-08-25). `git merge-base
+--is-ancestor` says it is not in this tree.
+
+It is the second of two same-day commits. The parent, `61ed5cff46f4`
+("drm/amd/ras: tell KFD the reset came from an ECC error"), adds
+`kgd2kfd_set_sram_ecc_flag()` on the winner path inside
+`amdgpu_ras_process_handle_unexpected_interrupt()` and on the poison-
+consumption path. That parent is also not in this tree. This patch does
+not call any symbol introduced by it. Both helpers already exist here.
+Later history of `amdgpu_ras_sys.c` on mainline has no follow-up that
+reverts or repairs this change.
+
+The author is an AMD RAS developer. Hawking Zhang reviewed it and Alex
+Deucher applied it. Recent Xiang Liu commits in this tree are other RAS
+correctness fixes (CPER severity, bad-page records, SMU EEPROM
+decoding).
+
+**Standalone?** The added calls compile and run without `61ed5cff46f4`.
+What that parent changes is the winner: in mainline the winner sets the
+SRAM ECC flag inside `amdgpu_ras_process_handle_unexpected_interrupt()`;
+in 7.3.6 that function only sets FED and requests the reset. After this
+patch alone, hive losers report ECC and the winner still reports a hang.
+That is incomplete relative to mainline, and it is not a regression on
+the winner. The loser path this commit adds is the same one mainline
+runs.
+
+## Phase 4: Mailing list and external research
+
+**Record:** `b4 dig` cannot be used because `0ce46e547831` is not in
+this repository. lore.kernel.org and git.kernel.org returned an Anubis
+challenge (403). Patchwork's search API did not return this series.
+
+GitHub has the commit in torvalds/linux: https://github.com/torvalds/lin
+ux/commit/0ce46e5478313690f310493c8b6d4f33ea033381. The GitHub commit
+has no review comments. The Reviewed-by and maintainer Sign-off are only
+in the message. No NAK was found. No stable nomination was found. The
+thread itself is unverified.
+
+Upstream `amdgpu_ras_process_handle_unexpected_interrupt()` at that
+commit is:
+
+```c
+kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
+amdgpu_ras_set_fed(adev, true);
+return amdgpu_ras_mgr_reset_gpu(adev, AMDGPU_RAS_GPU_RESET_MODE1_RESET);
+```
+
+This tree's copy does not have the `kgd2kfd_set_sram_ecc_flag()` line.
+That is why the commit message can say the device that logged the error
+already has SRAM ECC state, and this tree cannot.
+
+## Phase 5: Code semantic analysis
+
+**Record:** Modified function: `amdgpu_ras_sys_detect_fatal_event()`.
+
+**Callers:** only `amdgpu_ras_sys_event_notifier()` for
+`RAS_EVENT_ID__FATAL_ERROR_DETECTED`. That notifier is
+`ras_core_event_notify()` → `ras_core_handle_fatal_error()` → NBIO 7.9
+`nbio_v7_9_handle_ras_err_event_athub_intr_no_bifring()` when the ATHUB
+fatal status bit is set. `ras_nbio_handle_irq_error()` ignores that
+function's return value, so changing `-EBUSY` to `0` does not skip the
+interrupt ack or start extra work.
+
+**Callees on the new path:** `kgd2kfd_set_sram_ecc_flag()` (`atomic_inc`
+of `kfd->nodes[0]->sram_ecc_flag`, NULL-`kfd` safe) and
+`amdgpu_ras_set_fed()` (sets `AMDGPU_RAS_BLOCK__LAST` in
+`ras_err_state`).
+
+**Reachability:** Hardware interrupt, not a syscall. Unified RAS is
+turned on by default for MP0 13.0.6, 13.0.12, and 13.0.14
+(`amdgpu_ras_mgr_sw_init()`), which are the MI300-class parts that use
+this NBIO 7.9 handler. An unprivileged user cannot inject the interrupt.
+Processes on those GPUs consume the result.
+
+**Who reads the flags:** `kfd_signal_reset_event()` chooses
+`KFD_HW_EXCEPTION_ECC` versus `KFD_HW_EXCEPTION_GPU_HANG` from
+`sram_ecc_flag`, and delivers the memory-exception event only for ECC.
+It runs from `kgd2kfd_pre_reset()` during GPU reset, which is after the
+interrupt handlers. `amdgpu_amdkfd_is_fed()` backs
+`amdkfd_fence_wait_timeout()` and `kq_submit_packet()`, which return
+`-EIO` immediately once FED is set instead of waiting out a fence
+timeout. Recovery later calls `amdgpu_ras_set_fed_all()` if any hive
+member is already FED, so losers do eventually get FED, but only when
+the recovery work runs. They never get `sram_ecc_flag` on this path
+today.
+
+`kgd2kfd_set_sram_ecc_flag()` still updates only `nodes[0]`. That
+limitation is pre-existing and shared with the GFX, UMC, and SDMA
+callbacks.
+
+## Phase 6: This tree
+
+**Record:** `git describe HEAD` is `v7.3.6` (Makefile `7.3.6`, released
+2026-11-23; v7.3 tagged 2026-10-18).
+
+The buggy function is in
+`drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c` lines 35–37 and still
+returns immediately on any ISR error. The bug has been in the tree since
+`408bd841ad24f` (2025-10-20), which is before this series branched.
+
+`git merge-base --is-ancestor 0ce46e547831 HEAD` fails. No other commit
+in this file records fatal state on the `-EBUSY` path.
+
+**Backport:** The function being changed matches the pre-patch body. The
+upstream hunk's context includes `kgd2kfd_set_sram_ecc_flag()` in
+`amdgpu_ras_sys_poison_consumption_event()`, which `61ed5cff46f4` added
+and this tree does not have. A blind `git am` of the whole hunk will not
+apply. The real edit is six lines in a function that otherwise matches,
+so it needs a trivial context adjustment, not a rewrite.
+
+## Phase 7: Subsystem
+
+**Record:** AMDGPU RAS / KFD, driver-specific but on the datacenter GPU
+fatal-error path. Criticality: IMPORTANT for MI300-class XGMI hives,
+peripheral for everyone else. The RAS manager is actively developed;
+this bug was introduced with the "handle only the first interrupt"
+change and left the other devices unmarked.
+
+## Phase 8: Impact and risk
+
+**Who:** Users of unified-RAS AMD GPUs in an XGMI hive (the 8-GPU case
+the commit describes). Single-GPU and non-uniras boards do not take this
+notifier.
+
+**Trigger:** A real uncorrectable fatal ATHUB interrupt broadcast to the
+hive. Not every boot. When it happens, every device but one hits this
+path.
+
+**Failure mode:** Not an oops. KFD tells userspace the reset was
+`KFD_HW_EXCEPTION_GPU_HANG` and skips the SRAM ECC memory-exception
+event, so the runtime can keep running a workload that just took an
+uncorrectable error. Until recovery starts, the other GPUs also do not
+have FED set, so KFD fence waits and kernel-queue submits do not fail
+fast. Severity: HIGH.
+
+**Benefit:** High for those hive resets. The flags are set in the
+interrupt handler, before `kgd2kfd_pre_reset()` signals userspace, and
+the winner remains the only device that requests the reset.
+
+**Risk:** Low. Six lines, existing helpers, no new lock or API. The
+winner path is untouched. The unfixed gap is that the winning device
+still will not raise the SRAM ECC flag until `61ed5cff46f4` is also
+applied. That does not make this change unsafe.
+
+## Phase 9: Synthesis
+
+**For:** The bug is real in this tree and was introduced here. Losers
+skip the state KFD and the FED checks consume. The fix is small, uses
+helpers that already exist, does not request a second reset, and was
+reviewed by Hawking Zhang and applied by the amdgpu maintainer. Mainline
+has had it since August 2026 with no follow-up fix.
+
+**Against:** It is half of a two-commit series. Without `61ed5cff46f4`,
+the device that actually logged the error still reports a hang. The
+patch context does not apply cleanly because of that parent's poison-
+path line. Mailing-list discussion could not be read. No syzbot report
+and no crash.
+
+**Stable checklist:**
+1. Obviously correct and tested? PASS. The `-EBUSY` split matches this
+   tree's ISR. Maintainer-applied in mainline.
+2. Fixes a real bug that affects users? PASS. Hive GPUs report a fatal
+   ECC reset as a hang.
+3. Important? PASS. Wrong fatal-error notification and a delayed FED bit
+   on the other GPUs. HIGH, not a panic.
+4. Small and contained? PASS. One function, about six lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS with a trivial context edit. The target
+   function matches.
+
+**Exception category:** None. This is a bug fix, not a device ID, quirk,
+DT, or build fix.
+
+This should be backported to 7.3.6. The same-day parent that marks the
+winning device is a separate fix and is also absent here; this commit
+does not depend on it to compile or to correct the devices that
+currently return `-EBUSY`.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied message: author
+  Xiang Liu, Reviewed-by Hawking Zhang, Sign-off Alex Deucher; no Fixes,
+  Reported-by, Cc: stable, or Link
+- [Phase 2] Local `amdgpu_ras_sys_detect_fatal_event()` returns
+  immediately when `amdgpu_ras_global_ras_isr()` is non-zero (lines
+  35–37)
+- [Phase 2] `amdgpu_ras_global_ras_isr()` returns 0 only for the uniras
+  winner of `atomic_cmpxchg(&amdgpu_ras_in_intr, 0, 1)`, otherwise
+  `-EBUSY` (`amdgpu_ras.c` 4153–4174)
+- [Phase 2] Local `amdgpu_ras_process_handle_unexpected_interrupt()`
+  sets FED and requests one mode-1 reset; it does not set the SRAM ECC
+  flag
+- [Phase 3] `git blame` on the early return: `408bd841ad24f`, committed
+  2025-10-20; `git merge-base --is-ancestor` confirms it is in HEAD
+- [Phase 3] `git merge-base --is-ancestor 0ce46e547831 HEAD` exits 1;
+  same for parent `61ed5cff46f4`
+- [Phase 3] GitHub commit `0ce46e547831` matches this diff; its parent
+  adds the winner-path `kgd2kfd_set_sram_ecc_flag()` and is not in this
+  tree
+- [Phase 4] lore.kernel.org and git.kernel.org blocked by Anubis; `b4
+  dig` not usable without the commit object; GitHub commit comment_count
+  is 0
+- [Phase 4] UNVERIFIED: full mailing-list thread, any NAK, and any
+  stable nomination beyond the commit tags
+- [Phase 5] Caller chain: NBIO 7.9 ATHUB fatal IRQ →
+  `ras_core_handle_fatal_error()` → notifier →
+  `amdgpu_ras_sys_detect_fatal_event()`; `ras_nbio_handle_irq_error()`
+  ignores the return value
+- [Phase 5] `kfd_signal_reset_event()` selects ECC vs hang from
+  `sram_ecc_flag` and is called from `kgd2kfd_pre_reset()`
+- [Phase 5] `amdgpu_ras_do_recovery()` propagates FED to the hive only
+  after recovery work starts, which is why the IRQ-time flag still
+  matters
+- [Phase 6] `git describe HEAD` is `v7.3.6`; Makefile
+  VERSION/PATCHLEVEL/SUBLEVEL are 7/3/6
+- [Phase 6] Unified RAS is enabled for MP0 13.0.6, 13.0.12, and 13.0.14
+  in `amdgpu_ras_mgr_sw_init()`
+- [Phase 6] `amdgpu.h` includes `amdgpu_amdkfd.h`, so
+  `kgd2kfd_set_sram_ecc_flag()` and `amdgpu_ras_set_fed()` are both
+  visible to this file
+- [Phase 8] Failure mode is a misreported fatal ECC reset and a late FED
+  bit, severity HIGH, not a kernel oops
 
 **YES**
 
- drivers/pci/pci-sysfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-index 1965c02532db3..d337b9649f874 100644
---- a/drivers/pci/pci-sysfs.c
-+++ b/drivers/pci/pci-sysfs.c
-@@ -1212,6 +1212,9 @@ static ssize_t pci_resource_io(struct file *filp, struct kobject *kobj,
- 	if (port + count - 1 > pci_resource_end(pdev, bar))
- 		return -EINVAL;
+diff --git a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+index 45d0cc8cda85e..0026fde03b6c9 100644
+--- a/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
++++ b/drivers/gpu/drm/amd/ras/ras_mgr/amdgpu_ras_sys.c
+@@ -33,8 +33,14 @@ static int amdgpu_ras_sys_detect_fatal_event(struct ras_core_context *ras_core,
+ 	uint64_t seq_no;
  
-+	if (!IS_ALIGNED(port, count))
-+		return -EINVAL;
-+
- 	switch (count) {
- 	case 1:
- 		if (write)
+ 	ret = amdgpu_ras_global_ras_isr(adev);
+-	if (ret)
+-		return ret;
++	if (ret) {
++		/* Another device of the hive already asked for the reset, this
++		 * one still has to record that it saw the error.
++		 */
++		kgd2kfd_set_sram_ecc_flag(adev->kfd.dev);
++		amdgpu_ras_set_fed(adev, true);
++		return ret == -EBUSY ? 0 : ret;
++	}
+ 
+ 	seq_no = amdgpu_ras_mgr_gen_ras_event_seqno(adev, RAS_SEQNO_TYPE_UE);
+ 	RAS_DEV_INFO(adev,
 -- 
 2.53.0
 
