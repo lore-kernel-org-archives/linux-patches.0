@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873494;
-	b=1ThqiAmy2bZc2cZcig/1AbeKve0wl01xsuWXbkO/Dl8sXBiNPMBnrUjh/PNPo4wSDgU+
-	 JUXD2YoDjBj8nG/nI7PL6Qf6kFBxAQ83TerWT5bsaiCIGdvr4/RzB3qR+7Ux4KPA3r9LY
-	 jZUgzycLb2WTfjuJgkIuU0Kylm4Uor9HNAqLKAgbGgCOCdcR8l3jc4DsZDYuR5ulGVR3y
-	 eqAJO+fu6onbTxZAQSOE+fqIMZz74WkO2+s1mgxz6/uijwMTFVGaTpGugzYe4Qqd9huCd
-	 QkouPgpi2OIj/j2+I6cVJlpwWdHSvmJ0EoOwZBLkZA+zPchLu09ORKnolISguD8SqUw==
+	t=1797873496;
+	b=UudunDeWEedZZAxdsUgUS1TTIQUoVXjTRLtRCs1GZ84ENwnwicvViFbOUwwnC7zTl7Ff
+	 oKyQmP5BmdpYAldjs5Ge+Z27t4giibHeB4X8r5oqvaXpg+I92BHbd4SjdnfA5pcyw2ANy
+	 eeiGlZks9dIDxIIe28+cOZmGlWP7ZoSmvzHdLgbFWJlpSq9otpqkw9nZn/RB5mZ1t/EYX
+	 tnq8x9tzNlZeAmhHxCb6SmGhbHL5ydOipWKpAE2PWrZCnJ487Zn/AOKZibzLaBoX1OAAU
+	 lgYdYI1MPcYaP22Cje9w2lEweah8DDj0RXjSy4JEYVXfiNm6ggl0z3zvN0G7/iJIVvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873496;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/E+35tDKq0vJTJ5lK6EUb80LIDQ+3W/le3aUDylgj1A=;
-	b=2OvwaR7CebA2qAHzcRhWUYpI+9NifCLEOl2mT5EjuqobnwVS8OI6MHgrRga3n+J4GuEk
-	 NaO+N9cpMf8Z/EpPGHV+9pMuIpabltTgtSfBtzJXw3FaoUtzNz6K3ZPGRvpuLR8Vaoi4K
-	 Dwfsv/kWWbA6qhcGdj+pDOkoiTwTjzr5O2Uf5wFCHPMy97KTAkdZMDY/PVKImYrAO7LoS
-	 cP6h910BM7t19Jd818njHNm/zoxwTKscyHcvmPSo8HaZkYsh67fS8wtUuk9GjHPoQarT2
-	 oV8mu+TNaWYToFGFNxe5XhvqPfPCELdhPr6Ex2F0/am8ePMY9QW56AZsHtvdeMWUX3Q==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=GqCaGHzZwNZ5IsexlC4rO0vd79Y+49UDAtVdbq2NgCo=;
+	b=FU5DEjE4ZdYC3WVszmXBnO+nqGXBuVggIZmNbRai9bOniOuz3wwdSngIBdeA/DffHU6H
+	 XMrlm/9Dhr1+1taV+fHWx6Q7OxTNpsJdOSWg20L9fkfG6clmwlXZ8L1dsA1dfLA9V00Ku
+	 Gltc9YuzOOC5ZXKnuFpe7HOYbaRjcAUUKbyZuLzvGaSBx6QsGOXkQHUhBtsn2caSmK6Ng
+	 9fXiq3W8WFKG7Hkx9uRrtK9Go56ZW0xKTdERArNdEAqKXP/ioG5+Jvg3yCiinVY0x4cmt
+	 NKYhxtbXr+oaTREfVf87Mdd7IVlFLH8MZbAgKAzbCNBcuhs3ZQJzT2VWW5VQeNCLCDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhyPQbOq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5XCNq9b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F6F6073B4D;
-	Mon, 21 Dec 2026 17:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B326073B65;
+	Mon, 21 Dec 2026 17:18:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhyPQbOq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875B81F00ACA;
-	Mon, 21 Dec 2026 17:18:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5XCNq9b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B041F008B3;
+	Mon, 21 Dec 2026 17:18:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873494;
-	bh=/E+35tDKq0vJTJ5lK6EUb80LIDQ+3W/le3aUDylgj1A=;
+	s=k20260515; t=1797873496;
+	bh=GqCaGHzZwNZ5IsexlC4rO0vd79Y+49UDAtVdbq2NgCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZhyPQbOq+cvefHTfaLTZqfFMGBP6tp/giqFr/jlzdmW9+f7tWVHXN2GBO9Ug5e1EN
-	 7MYnch7lpoZL0wskL9XzG4GpH/5pPYSplwY7MUnt4m4tOia3yNvjX0DUrcUvJvvffq
-	 QCz6dYxGu26+lY8593v5w6i2eOfxfeKqrfS55eZC76igF55ntyi2njE4l0UV651CT2
-	 FnoSfmqTO/9ZCidXfThGF/GXEQpq9/y2kJduk8bGmi/H8nQQEK5QROeXfHj3SB15pP
-	 dymjPT4P+jqdvEsdLgIpp8KtOGH/T3Qm0K2NALHhK8MnKCIw4deN5dxxq6UsWlSG3d
-	 HCpjevQ4g2wDw==
+	b=d5XCNq9bFN9BkibBGSH/xS8P7bp5013bBJJkR3L0LpjCsCBHq3yTS11ymH/EznHyQ
+	 SwvTGHfbArF90uvWJqXaOjJaM1Q9v+dVnPHNO2mtlkjBkblFsYiytv/t3DXTm0a7xZ
+	 JDQakYW45AJExkWinckJg3fGqbTBHwlExaJYqtP0uXUs6P+nJRHsTRWKPK2rxYTGPg
+	 92zh4sj28XVKSDyZ7Rw2kUTS9FkZTVHmxrmbNaGMZQ3PIyZG1VxDykwjfnrvdQobcA
+	 OxO9krIv73874v1boshxr7AyGHtafsmd76Jn/6z02/SF0QYwEt0FNuDLrwwrKVXG6l
+	 eeXXFGo81MhYg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jonas Rebmann <jre@pengutronix.de>,
-	Mark Brown <broonie@kernel.org>,
+Cc: David Wood <d01.devel@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: spidev_test: rewrite unescape() to stay in bounds
-Date: Mon, 21 Dec 2026 11:51:15 -0500
-Message-ID: <20261221171316.1184659-160-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: em28xx: complete frames from non-interlaced sources
+Date: Mon, 21 Dec 2026 11:51:16 -0500
+Message-ID: <20261221171316.1184659-161-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,364 +67,317 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jonas Rebmann <jre@pengutronix.de>
+From: David Wood <d01.devel@gmail.com>
 
-[ Upstream commit c79bbeadabc07e9a4c68ca16a3744a2264d6fbae ]
+[ Upstream commit fb14bf6eaf13e15bf6e539c869351a8d5fe61f68 ]
 
-unescape() could read the source buffer out of bounds for inputs like
-"\\x" and could write the destination buffer out of bounds due to lack
-of checking against the len parameter.
+Non-interlaced 60 Hz sources, such as the 240p output of classic game
+consoles, produce 262 lines per field with no half-line offset, so every
+field has the same parity. The TVP5150 tracks such a signal without
+trouble (locked, 60 Hz, vertical line count 524 instead of 525) but
+reports the same field ID for every field, and the em2860 forwards that
+in its field-start header. On an EM2860/TVP5150 reference design
+(eb1a:5051) fed by a NES, 112 of 113 consecutive headers in a 6 s stream
+carry field ID 1 (bottom); the lone top-field header is the first one.
 
-For better readability and consistency, rewrite it as a simplified
-version of unescape_string() in string_helpers.h. This includes
-rearranging src and dst parameters.
+finish_field_prepare_next() only completes a buffer and starts the next
+one when a top field arrives, so with such a source no frame is ever
+delivered: streaming starts, the first buffer never finishes, and the
+application sits in select() until it times out. Disturbing the cable
+briefly loses sync, yields a stray top-field header and lets a single
+frame through -- the "one frame, then it freezes" symptom.
 
-Signed-off-by: Jonas Rebmann <jre@pengutronix.de>
-Link: https://patch.msgid.link/20260924-spi-sun4i-spidev_test-v7-13-126e31a07fdc@pengutronix.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Track the previous field ID. When a header repeats the ID of the field
+before it, give the new field the opposite parity instead of taking the
+ID literally, so consecutive fields are woven into a frame the same way
+a genuine top/bottom pair is. Interlaced streams alternate IDs and are
+unaffected. A dropped field in one now lands two bottom fields in the
+same buffer, which the copy path already tolerates, and the following
+top field starts a new frame as before.
+
+With this the NES streams at 29.9 fps with a stable, correctly woven
+picture. Each frame holds two consecutive progressive source frames, so
+an application that wants the source's 60 fps back can bob-deinterlace.
+
+Signed-off-by: David Wood <d01.devel@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c79bbeadabc07` to the checked-out v7.3.6 tree.** Its
-`spidev_test` utility still reads past the end of an incomplete
-hexadecimal escape and ignores the output-buffer length. The fix works
-independently of the other patches in its series. A three-way file merge
-succeeded, the resulting utility compiled, and its corrected parser
-passed 65 sanitizer-backed checks.
+## Analysis: media: em28xx: complete frames from non-interlaced sources
+(upstream fb14bf6eaf13e)
 
-### Phase 1 — Commit message
+**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7/3/6)
 
-| Step | Record: |
-|---|---|
-| 1.1 | The subsystem is `spi: spidev_test`. The verb is “rewrite,” and
-the stated purpose is to keep escape decoding within the source and
-destination buffers. |
-| 1.2 | The complete trailers are `Signed-off-by: Jonas Rebmann
-<jre@pengutronix.de>`, `Link:` to the [v7
-submission](https://patch.msgid.link/20260924-spi-
-sun4i-spidev_test-v7-13-126e31a07fdc@pengutronix.de), and `Signed-off-
-by: Mark Brown <broonie@kernel.org>`. There are no reporter, tester,
-reviewer, acknowledgement, `Fixes`, or stable trailers. |
-| 1.3 | The author identifies two defects: incomplete input can make the
-decoder read beyond the source, and the decoder never checks `len`
-before writing. The body gives an example but no crash trace, affected
-release, or field report. |
-| 1.4 | This is an explicit bounds fix. The readability changes are
-secondary. The new loop enforces a limit that the old function accepted
-as an argument but never used. |
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `media: em28xx:`. The verb is "complete", which here
+  means the driver never delivers frames from a 240p source, so this is
+  a fix for a functional failure.
+- **1.2** Tags:
+  - Author's SoB: David Wood.
+  - Maintainer's SoB: Hans Verkuil, who applied it.
+  - No Reported-by, Tested-by, Reviewed-by, Acked-by, Link, Fixes or Cc:
+    stable.
+- **1.3** Bug and symptom:
+  - Mechanism: 240p sources (NES and other classic consoles) produce
+    fields that all have the same parity. The TVP5150 locks on but
+    reports the same field ID every time, and the em2860 passes it
+    through. In a 6 s stream, 112 of 113 headers were "bottom".
+  - Effect: `finish_field_prepare_next()` only finishes a buffer when a
+    top field arrives, so no frame is ever delivered and the application
+    blocks in `select()` until it times out.
+  - Variant: disturbing the cable produces one stray top field, giving
+    the "one frame, then it freezes" symptom.
+  - Testing: the author tested on real hardware (eb1a:5051) and got 29.9
+    fps.
+- **1.4** This is a real functional bug: capture stalls completely with
+  a valid input signal the decoder has locked on.
 
-### Phase 2 — Diff analysis
+### Phase 2: Diff analysis
+- **2.1** Two files, +25/-2.
+  - Adds `em28xx_set_field_parity()`.
+  - Changes two lines in `process_frame_data_em28xx()`.
+  - Adds a one-line reset in `em28xx_start_analog_streaming()` and a new
+    field `last_field_id` in `struct em28xx_v4l2`.
+  - One driver, surgical change.
+- **2.2** Before the change, parity is always `!(id & 1)`. After it:
+  - If the ID repeats the previous one, the new field gets the opposite
+    of the current parity.
+  - Otherwise the parity is taken from the ID as before.
+  - `last_field_id = -1` at stream start means the first header is
+    always taken at face value.
+- **2.3** This is a logic fix in the frame-assembly state machine, close
+  to a hardware workaround: the bridge reports a constant field ID and
+  the driver needs to cope.
+- **2.4** Quality and risk:
+  - With alternating IDs, `field_id != last_field_id` always holds, so
+    normal interlaced streams take exactly the old path.
+  - When one field is lost from an interlaced stream, behaviour changes.
+    I traced both cases:
+    - **Lost bottom field** (IDs 0,1,0,0,1): two bottom fields land in
+      one buffer, as the commit says.
+    - **Lost top field** (IDs 0,1,1,0): the repeated 1 is treated as top
+      and starts a new frame, then the real top field finishes that
+      frame with only one field filled. That is a one-frame glitch,
+      after which the stream resynchronises.
+  - So the regression risk is a cosmetic, transient glitch on interlaced
+    streams that are already losing data. No memory-safety impact,
+    because the copy path clamps writes to the buffer length.
+  - The em25xx path is untouched.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file changes, `tools/spi/spidev_test.c`, with 21 insertions
-and 17 deletions. The affected functions are `unescape()` and
-`transfer_escaped_string()`. |
-| 2.2 | Hunk 1 includes `<ctype.h>`. Hunk 2 validates both hexadecimal
-digits before consuming an escape, checks capacity for each output byte,
-and returns the number written. Hunk 3 updates the sole caller for the
-new source-first argument order. All three changes concern command-line
-data parsing. |
-| 2.3 | The old code assumes `%2x` consumed two digits. A one-digit
-conversion can succeed, and end-of-input can return `EOF`, which passes
-the old `if (!match)` check. The unconditional four-byte advance can
-therefore take the next loop test past the source terminator. The caller
-allocates `strlen(str)` bytes, sufficient for ordinary decoding, but the
-old loop has no write limit if it continues past the input. [Local
-decoder](/home/sasha/linux-cve/tools/spi/spidev_test.c:95) |
-| 2.4 | The new digit checks short-circuit at the terminator, and both
-output paths respect capacity. There is a compatibility change worth
-recording: malformed escapes can now be sent literally. Two literal
-backslashes followed by `x41` also produce different bytes. The old
-parser emitted a backslash and `A`, while the new parser preserves all
-five input bytes. |
+### Phase 3: Git history
+- **3.1** The blamed lines (`v4l2->top_field = !(data_pkt[2] & 1)` and
+  the top-field-only frame completion) come from Frank Schaefer's
+  commits f0e38230b3b1e5 (2014) and e04c00d985c62a / 227b7c90671624
+  (2012). The behaviour has been there for about 12 years and is present
+  in this tree.
+- **3.2** No Fixes: tag. This is a long-standing limitation, not a
+  regression.
+- **3.3** Recent em28xx commits in this tree are lifetime/UAF fixes and
+  do not touch this code. The patch is a standalone single patch, not
+  part of a series.
+- **3.4** The author is a one-off contributor. The patch was applied by
+  the media maintainer, Hans Verkuil.
+- **3.5** No prerequisites. `git apply --check` on v7.3.6 succeeds with
+  every hunk at offset -1.
 
-### Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (https://patch.msgid.link/2026091822
+  0743.2043647-1-d01.devel@gmail.com). The saved thread mbox contains
+  just the patch: no replies, no objections, no stable request.
+- **4.2** `b4 dig -w` shows it was sent to mchehab@kernel.org and linux-
+  media@vger.kernel.org.
+- **4.3** No separate bug report. The evidence is the author's own
+  measurements in the commit message.
+- **4.4 / 4.5** A lei search of recent em28xx threads shows no related
+  or follow-up patches and no stable discussion of this one.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the unchecked loop, four-byte advance, and writes
-to `30061915be6e3`, which added terminal input in 2015. Ancestry checks
-place it in v4.1-rc1 and v4.1, after v4.0. Commit `a20874f78be63` later
-added the incomplete `sscanf()` return check. Both are ancestors of
-local `HEAD`. |
-| 3.2 | The candidate has no `Fixes:` target to follow. Inspection of
-`30061915be6e3` independently confirmed the origin. |
-| 3.3 | The similarly titled `0278b34bf15f8` fixed a different defect by
-changing `strlen(str + 1)` to `strlen(str)` in the caller. It left the
-decoder untouched. Upstream history places the candidate last in a
-series that also changed transfers, buffer selection, and diagnostics. |
-| 3.4 | Jonas Rebmann previously added word-delay support to this
-utility in `3ec83a377a995` and authored several patches in the series.
-The listed SPI maintainer is Mark Brown, who signed off on this commit.
-[SPI maintainership](/home/sasha/linux-cve/MAINTAINERS:25838) |
-| 3.5 | No earlier series patch is a functional prerequisite. The
-candidate uses standard C library operations, and its exact decoder
-compiled and passed tests in the local utility without the preceding
-changes. |
+### Phase 5: Code semantics
+- **5.1** Changed functions: the new `em28xx_set_field_parity()`, plus
+  `process_frame_data_em28xx()` and `em28xx_start_analog_streaming()`.
+- **5.2** `process_frame_data_em28xx()` is called from
+  `em28xx_urb_data_copy()` (em28xx-video.c:950) for all non-em25xx
+  bridges. That runs from URB completion during any analog capture.
+- **5.3 / 5.4** `top_field` drives `finish_field_prepare_next()`, then
+  `finish_buffer()`, then `vb2_buffer_done()`. It is reachable by any
+  user who streams from an em28xx analog device fed a 240p source.
+- **5.5** `process_frame_data_em25xx()` sets `top_field` the same way
+  but is not changed. That is consistent with the commit's scope.
 
-### Phase 4 — Mailing-list research
+### Phase 6: Local tree
+- **6.1** The buggy code is present verbatim (em28xx-video.c:733 and
+  780/787). The board `eb1a:5051`
+  (`EM2860_BOARD_TVP5150_REFERENCE_DESIGN`, sold as Ion Video 2 PC MKII
+  / StarTech svid2usb23) is in em28xx-cards.c:3073.
+- **6.2** Applies cleanly.
+- **6.3** No other fix for this is present. Upstream has no follow-up
+  fixes to this commit through origin/master.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the v7 submission by patch ID. The series ran
-from v1 through v7, with the bounds fix introduced in v2. Comparing the
-archived revisions showed the same edited lines across v2–v7 despite
-surrounding context changes. The v7 patch had zero direct replies. Mark
-Brown’s series-level reply identified the commit by hash. [Original
-patch](https://lkml.iu.edu/2609.3/01485.html) · [v2 cover
-letter](https://lkml.iu.edu/2609.2/02168.html) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/25/697) |
-| 4.2 | `b4 dig -w` listed Mark Brown, Jonas Rebmann, Marc Kleine-Budde,
-`linux-spi@vger.kernel.org`, `linux-kernel@vger.kernel.org`, and
-`kernel@pengutronix.de`. Brown’s sign-off and reply establish maintainer
-involvement. No independent test or review trailer was recorded. |
-| 4.3 | The commit link leads to the patch submission. The v2 cover
-letter attributes discovery of the pre-existing issue to Sashiko. I
-found no separate user crash report, sanitizer report, or affected-user
-count for this defect. [Author’s
-account](https://lkml.iu.edu/2609.2/02168.html) |
-| 4.4 | The submission was patch 13/13. The preceding patches add such
-things as compare mode, split transfers, and diagnostics. The parser
-backport needs none of them. [Series and patch
-list](https://patchew.org/linux/20260924-spi-
-sun4i-spidev._5Ftest-v7-0-126e31a07fdc%40pengutronix.de/) |
-| 4.5 | I found no stable nomination, objection, or reason to withhold
-this candidate in the archives searched. The broader stable-list search
-returned nine messages, all concerning the separate 2016 allocation fix.
-[Stable-list archive results](https://lore-
-kernel.gnuweeb.org/stable/?q=spidev_test+unescape) |
+### Phase 7: Subsystem
+- **7.1** `drivers/media/usb`, a widely used class of cheap USB
+  composite-video capture devices. Criticality is in the peripheral-to-
+  important range.
+- **7.2** The driver is mature and gets occasional fixes.
 
-### Phase 5 — Code semantics and reachability
+### Phase 8: Impact and risk
+- **8.1** Affects users of em28xx analog capture devices with non-
+  interlaced 240p sources. Capturing retro consoles is a very common use
+  for these devices.
+- **8.2** Triggered deterministically on every stream from such a
+  source.
+- **8.3** Failure mode: capture never delivers a frame and the
+  application hangs waiting. The device is completely unusable for that
+  input. Severity is MEDIUM-HIGH functional; no crash.
+- **8.4** Benefit is medium-high for affected users. Risk is low: about
+  25 lines, interlaced steady state unchanged, and the worst case is a
+  one-frame cosmetic glitch on a lost top field.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `unescape()` implements the decoder. `transfer_escaped_string()`
-is the only other modified function. |
-| 5.2 | Within the local utility, `main()` calls
-`transfer_escaped_string()` when `input_tx` is set. That function is the
-only caller of `unescape()`. Both run in the userspace process.
-[Dispatch](/home/sasha/linux-cve/tools/spi/spidev_test.c:506) |
-| 5.3 | The caller allocates TX and RX buffers, decodes into TX, passes
-the returned byte count to `transfer()`, and frees both buffers.
-`transfer()` uses that count for `SPI_IOC_MESSAGE(1)`. [Allocation and
-call](/home/sasha/linux-cve/tools/spi/spidev_test.c:340) · [Transfer
-ioctl](/home/sasha/linux-cve/tools/spi/spidev_test.c:152) |
-| 5.4 | The reachable option is **`-p`**. `parse_opts()` takes its value
-from `optarg`. The program then opens and configures the device before
-invoking the decoder. The `-i` file-input path bypasses it. [Option
-parsing](/home/sasha/linux-cve/tools/spi/spidev_test.c:308) · [Device
-setup](/home/sasha/linux-cve/tools/spi/spidev_test.c:455) |
-| 5.5 | A search of `tools/spi` found no sibling decoder with this
-pattern. The kernel has a separate `string_unescape()` implementation.
-The candidate borrows its structure without introducing a dependency on
-it. [Kernel helper](/home/sasha/linux-cve/lib/string_helpers.c:324) |
+### Phase 9: Synthesis
+**For backporting:**
+- Fixes a total, reproducible capture stall on real hardware with a
+  common class of input.
+- Small and contained to one driver.
+- Tested on hardware by the author and applied by the media maintainer.
+- Applies cleanly to 7.3.6, with no follow-up fixes upstream.
+- The bug is old, so it affects this tree.
 
-### Phase 6 — Applicability to this checkout
+**Against:**
+- Not a crash, security or corruption fix. It is arguably a "never
+  worked" case.
+- No review replies on the list.
+- A slightly different transient glitch when an interlaced stream loses
+  a top field.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is `1a0388846138e`, tagged **v7.3.6**. Its tracked source
-contains the ignored `len`, incomplete conversion check, and fixed four-
-byte advance. |
-| 6.2 | **Minor context adjustment.** Default `git apply --check` failed
-on the adjacent `transfer()` declaration. With two context lines, the
-caller hunk still encountered a different RX-allocation block. With one
-context line, all hunks applied. A separate three-way file merge
-succeeded without conflicts and produced the byte-identical full file
-used for the build and tests. |
-| 6.3 | The 2016 allocation correction is present. Inspection of the
-current parser and path-limited history found no equivalent decoder fix.
-|
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. I traced the logic myself, and
+   the author tested on real hardware.
+2. Fixes a real bug: PASS. The capture never completes a frame.
+3. Important issue: PASS, borderline. It is a device-unusable functional
+   failure that behaves like a hardware-quirk workaround.
+4. Small and contained: PASS (+25/-2, one driver).
+5. No new features or APIs: PASS. No userspace-visible interface
+   changes.
+6. Applies to the local tree: PASS (clean, offset -1).
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. The affected component is the
-userspace SPI testing utility. The patch touches no SPI core, driver, or
-UAPI file. |
-| 7.2 | The local `tools/spi` history shows occasional changes over
-several years. The most recent local change to `spidev_test.c` was word-
-delay support in 2024. The driver subsystem has continued to receive
-fixes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is people running this utility with
-command-line TX data and access to a spidev device. |
-| 8.2 | The trigger is input-dependent and deterministic at the parser
-level. On the normal CLI path, an unprivileged user can reach it if
-device permissions allow opening and configuring the device. The utility
-has no explicit root check. Field frequency is unknown. |
-| 8.3 | **MEDIUM overall severity.** The verified defect is an out-of-
-bounds read in the utility, with possible further reads and writes
-because the output loop is unbounded. A process crash or corruption is a
-possible consequence. A kernel crash, privilege escalation, and a field
-occurrence were not established. |
-| 8.4 | **Moderate benefit, low regression risk.** This removes a
-concrete memory error from a reachable path with one private helper
-change. The principal trade-off is that existing invocations using
-malformed or overlapping escapes can transmit different bytes. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** the defect exists locally, the failure follows from the
-code and verified conversion behavior, and the isolated backport builds
-and passes bounds tests. **Against:** the affected population is narrow
-and some command-line inputs change meaning. **Unresolved:** field
-incidence and physical-device testing. |
-| 9.2 | The six requested criteria are assessed below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6). |
-| 9.3 | No exception category applies. This qualifies as a memory-safety
-bug fix. |
-| 9.4 | Backport the parser fix on its own to v7.3.6. The tested three-
-way result resolves the contextual differences without importing any
-series features. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Source lookahead and
-destination writes are bounded. The patched decoder passed 65
-ASan/UBSan-backed checks. |
-| 2. Fixes a real bug affecting users | PASS | The local `-p` path
-reaches the faulty decoder with user-supplied text. |
-| 3. Important issue | PASS | An out-of-bounds access with possible
-process-memory corruption warrants fixing in a shipped utility. |
-| 4. Small and contained | PASS | One file, +21/−17, with 69 lines in
-the default unified diff including context and headers. |
-| 5. No new feature or API | PASS | The signature change is private, and
-the patch updates its sole caller. |
-| 6. Applies to the local tree | PASS | The three-way result matched the
-compiled and tested backport byte for byte. |
+**Exception category:** close to a hardware workaround. The
+decoder/bridge reports a constant field ID for valid non-interlaced
+input.
 
 ### Verification
+- [Phase 1] Read the full commit message of fb14bf6eaf13e and listed its
+  tags: only the author's and Hans Verkuil's SoBs.
+- [Phase 2] Read the diff and the surrounding local code (em28xx-
+  video.c:540-830). Traced field ID sequences 0,1,0,0,1 and 0,1,1,0
+  through the old and new logic, with the results under 2.4.
+- [Phase 2] Confirmed `em28xx_copy_video()` and `em28xx_copy_vbi()`
+  clamp to `buf->length`, so the changed parity handling has no memory-
+  safety impact.
+- [Phase 3] `git blame`: the lines come from f0e38230b3b1e5 (2014) and
+  e04c00d985c62a / 227b7c90671624 (2012), all present in v7.3.6.
+- [Phase 3] `git log fb14bf6eaf13e..origin/master --
+  drivers/media/usb/em28xx/` shows no follow-up fix. `git describe
+  --contains` gives next-20261002.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6 succeeds
+  at offset -1.
+- [Phase 4] `b4 dig -a`: single v1. The `-m` mbox holds only the patch,
+  no replies. `-w`: sent to mchehab and linux-media.
+- [Phase 4] lei search of em28xx threads since 2026-09: no related
+  report, follow-up or stable discussion.
+- [Phase 5] grep: `process_frame_data_em28xx` is called from
+  `em28xx_urb_data_copy()` for non-em25xx devices, and `top_field` has
+  no other users besides the em25xx path.
+- [Phase 6] Confirmed the eb1a:5051 board entry exists in em28xx-
+  cards.c.
+- UNVERIFIED: I did not compile the patched driver. The change is self-
+  contained C using only the field it adds.
+- UNVERIFIED: real-world frequency of interlaced field drops, which
+  would affect how often the new glitch appears. Analysis puts it at
+  cosmetic severity in any case.
 
-- **Phase 1.** Read the Makefile version, exact release tag, Git commit
-  body, and trailers. Initial sandbox commands failed before execution
-  because `/tmp` had exhausted its inodes. The checkout checks succeeded
-  on retry. The matching project directory had no `memory/` index.
-- **Phase 2.** Inspected the unified diff, `--numstat`, and both local
-  function bodies. Checked the host C library’s `%2x` results for empty,
-  single-digit, nonhexadecimal, and two-digit inputs. The returns were
-  `EOF`, `1`, `0`, and `1`, respectively.
-- **Phase 3.** Ran line-limited blame, inspected the introducing and
-  allocation-fix diffs, and checked ancestry against `HEAD` and the
-  release boundary. Reviewed path-limited file, author, and decoder
-  history and the SPI `MAINTAINERS` entry. Confirmed the candidate is in
-  `origin/master`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. Compared raw archived
-  patch revisions, read the cover letters and maintainer replies, and
-  checked the v7 thread and stable-list searches. Direct lore queries
-  encountered HTTP 403/503 responses. The public-inbox mirror and
-  mailing-list archives supplied the discussion and search results.
-- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
-  established the callers, option dispatch, allocations, ioctl, and
-  separate file-input path. Searched neighboring SPI tools and inspected
-  the kernel string helper.
-- **Phase 6.** Checked default and reduced-context application, then
-  compared an independent three-way merge with the context-adjusted
-  file. Built the full utility using this checkout’s SPI UAPI headers.
-  The temporary patched copy’s decoder matched upstream byte for byte.
-  The tracked source still matched `HEAD` afterward.
-- **Phase 7.** Read the SPI subsystem entry and compared the last 20
-  path-limited commits for `tools/spi` and `drivers/spi`.
-- **Phase 8.** Checked CLI device setup and privilege checks. Ran the
-  corrected parser under AddressSanitizer and UndefinedBehaviorSanitizer
-  on plain text, valid binary escapes, incomplete and unrecognized
-  escapes, adjacent backslashes, and destination capacities from zero
-  through one beyond input length. All 65 output, length, and buffer
-  checks passed.
-- **Phase 9.** Compared the measured diff, local applicability, test
-  results, and user impact against the checkout’s stable rules.
-  **Unverified:** no physical SPI transfer was tested because no
-  `/dev/spidev*` device was available. The verdict does not rely on a
-  field crash, exploit, or estimate of affected users.
+The fix is small and self-contained, applies cleanly, and makes em28xx
+capture work with a common class of input that currently stalls
+completely. The regression risk is limited to a transient cosmetic
+glitch.
 
 **YES**
 
- tools/spi/spidev_test.c | 38 +++++++++++++++++++++-----------------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ drivers/media/usb/em28xx/em28xx-video.c | 26 +++++++++++++++++++++++--
+ drivers/media/usb/em28xx/em28xx.h       |  1 +
+ 2 files changed, 25 insertions(+), 2 deletions(-)
 
-diff --git a/tools/spi/spidev_test.c b/tools/spi/spidev_test.c
-index b16fb381a4c8d..d3b2d33b8ae45 100644
---- a/tools/spi/spidev_test.c
-+++ b/tools/spi/spidev_test.c
-@@ -13,6 +13,7 @@
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <ctype.h>
- #include <errno.h>
- #include <getopt.h>
- #include <fcntl.h>
-@@ -96,28 +97,31 @@ static void hex_dump(const void *src, size_t length, size_t line_size,
-  *  Unescape - process hexadecimal escape character
-  *      converts shell input "\x23" -> 0x23
-  */
--static int unescape(char *_dst, char *_src, size_t len)
-+static int unescape(char *src, char *dst, size_t size)
- {
--	int ret = 0;
--	int match;
--	char *src = _src;
--	char *dst = _dst;
-+	char *out = dst;
- 	unsigned int ch;
- 
--	while (*src) {
--		if (*src == '\\' && *(src+1) == 'x') {
--			match = sscanf(src + 2, "%2x", &ch);
--			if (!match)
--				pabort("malformed input string");
-+	while (*src && size--) {
-+		if (src[0] == '\\' && src[1] != '\0') {
-+			src++;
-+
-+			if (src[0] == 'x' &&
-+			    isxdigit((unsigned char)src[1]) &&
-+			    isxdigit((unsigned char)src[2]) &&
-+			    sscanf(&src[1], "%2x", &ch)) {
-+				*out++ = (unsigned char)ch;
-+				src += 3;
-+				continue;
-+			}
- 
--			src += 4;
--			*dst++ = (unsigned char)ch;
--		} else {
--			*dst++ = *src++;
-+			*out++ = '\\';
-+			if (!size--)
-+				break;
- 		}
--		ret++;
-+		*out++ = *src++;
- 	}
--	return ret;
-+	return out - dst;
+diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
+index 330f39080ddea..7225fc8db27f7 100644
+--- a/drivers/media/usb/em28xx/em28xx-video.c
++++ b/drivers/media/usb/em28xx/em28xx-video.c
+@@ -744,6 +744,27 @@ finish_field_prepare_next(struct em28xx *dev,
+ 	return buf;
  }
  
- static void transfer(int fd, uint8_t const *tx, uint8_t const *rx, size_t len)
-@@ -355,7 +359,7 @@ static void transfer_escaped_string(int fd, char *str)
- 	if (!rx)
- 		pabort("can't allocate rx buffer");
++/*
++ * Set the parity of the field that starts with this header.
++ *
++ * Non-interlaced sources, such as the 240p output of classic game consoles,
++ * generate every field with the same parity, so the bridge reports the same
++ * field ID over and over. A top field never arrives and no frame is ever
++ * completed. Detect a repeated field ID and alternate the parity instead, so
++ * consecutive fields are woven into a frame like a genuine interlaced pair.
++ */
++static inline void em28xx_set_field_parity(struct em28xx_v4l2 *v4l2,
++					   int field_id)
++{
++	bool top_field = !(field_id & 1);
++
++	if (field_id == v4l2->last_field_id)
++		top_field = !v4l2->top_field;
++
++	v4l2->last_field_id = field_id;
++	v4l2->top_field = top_field;
++}
++
+ /*
+  * Process data packet according to the em2710/em2750/em28xx frame data format
+  */
+@@ -778,14 +799,14 @@ static inline void process_frame_data_em28xx(struct em28xx *dev,
+ 			v4l2->capture_type = 0;
+ 			v4l2->vbi_read = 0;
+ 			em28xx_isocdbg("VBI START HEADER !!!\n");
+-			v4l2->top_field = !(data_pkt[2] & 1);
++			em28xx_set_field_parity(v4l2, data_pkt[2] & 1);
+ 			data_pkt += 4;
+ 			data_len -= 4;
+ 		} else if (data_pkt[0] == 0x22 && data_pkt[1] == 0x5a) {
+ 			/* Field start (VBI disabled) */
+ 			v4l2->capture_type = 2;
+ 			em28xx_isocdbg("VIDEO START HEADER !!!\n");
+-			v4l2->top_field = !(data_pkt[2] & 1);
++			em28xx_set_field_parity(v4l2, data_pkt[2] & 1);
+ 			data_pkt += 4;
+ 			data_len -= 4;
+ 		}
+@@ -1246,6 +1267,7 @@ int em28xx_start_analog_streaming(struct vb2_queue *vq, unsigned int count)
+ 		em28xx_wake_i2c(dev);
  
--	size = unescape((char *)tx, str, size);
-+	size = unescape(str, (char *)tx, size);
- 	transfer(fd, tx, rx, size);
- 	free(rx);
- 	free(tx);
+ 		v4l2->capture_type = -1;
++		v4l2->last_field_id = -1;
+ 		rc = em28xx_init_usb_xfer(dev, EM28XX_ANALOG_MODE,
+ 					  dev->analog_xfer_bulk,
+ 					  EM28XX_NUM_BUFS,
+diff --git a/drivers/media/usb/em28xx/em28xx.h b/drivers/media/usb/em28xx/em28xx.h
+index c916b159f73a7..7f249ddf6179c 100644
+--- a/drivers/media/usb/em28xx/em28xx.h
++++ b/drivers/media/usb/em28xx/em28xx.h
+@@ -606,6 +606,7 @@ struct em28xx_v4l2 {
+ 	/* Capture state tracking */
+ 	int capture_type;
+ 	bool top_field;
++	int last_field_id;
+ 	int vbi_read;
+ 	unsigned int field_count;
+ 
 -- 
 2.53.0
 
