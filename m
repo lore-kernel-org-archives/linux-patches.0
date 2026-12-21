@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875416;
-	b=dE8VXY9xGqpd5R/KQGOjWINf1UtNgz9PKFyj9/4f2iu0+fAc5rDdfUTAUZtQmi2WNdsW
-	 oj9NaJ+q6FKJINqOtczMQ5ivvGTV5+vvUC4JqeIzmv5SSKcUk/cD/ig3yfv6EA7zODJGj
-	 6ingbGYKRBlLAdZesML16XbZI3+1QgdHo2LJYAHIQzRHUUNkfj795wu2FIvEB8mBZPF36
-	 H2qkbImYrggrqxczR+Xj451w234qKyYqlay/pRbvvq1tsGVgHWcLdR/40aGlmAR+MD/Wb
-	 JjTXWPurcf7ZgcQbIf7A/lqKXpJq3mTIkh1mqTbKmo7nOsAl9oE7u8JKN5h5OmWFaSw==
+	t=1797875418;
+	b=arnpj1WwdJn70m0AfXvjLVfYy4ELQzz9mp1kzbDK5eqgUqjYNsQlO9wQ9tX8Y6Xd1KTJ
+	 8+QA9eSWYv9J8oiQl8UJsCEArIDlncWsS8VRGRpJloZbT756YmUo00g1L/lRoHIj9WxTx
+	 SrQhCYlg/C3oZCbUVaful9c7A93JmDX3sEzkvC5nh8eq4ht5UcOlRT8bv7fmsh/QXyqxB
+	 MwNb9zIx9Yo1IqFeSleWTMRDECEQ9SBkEY7n9cCzZMnOOI/sJhEp09E61p60z66AW4l+L
+	 n9TNYKVtXa6HIPLRIUpG2423Zyw9hXADeFvZXEWogliYMakEJce3wzpxZtAcwBSktqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875418;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
-	b=Z7OGPRjdffGe/wQvODaMBVSh3cOLdPpYDHPb3hIHNaRVfa6JP9Wxb22/B4oKuVpul7RJ
-	 W3YQJ8A2WSrJxVBzaLYmIaF+j9o8m8ETwoPUkx+73ZlK7kIo3M+W1hGcnBGeuJFTwFCzb
-	 Heys6pOV8oRC7Di9DPBmFngoDga02qOKjBAp52DobQexu5UTXef9sfcus6mqPm0itTvaD
-	 6Z06ChAEhMf9MYYml8AHyn93POKD1uONzrG8h09XHKEk6qRFHLw32JcU8kowuWxGJd8Ka
-	 mTF6+eyJizX1cBjS/bkXmmmIL/71K8aYfwGiJICOiiTuDXK3S8o6gXRnF4QszAhEglw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=XuLGr7Hl682UKGitohQzV2PUj8bcVfdyNctGBkMhX00=;
+	b=RVnMwx6mIB7V7ENUV6a8gLjfA4r6ggcw0yxnNc/cmbc7FFEeHbcplKdIE/vdt9LSXvNj
+	 GGzxdTQV9DEZkq1ABf5yj6R5Z5ACURFLVu4ueLEiANmiWVFpGjBBH8jJpdvcqmRh0lb4l
+	 lSp46zKfDAaQeAjNqBpXdKP0jU06xu2vyVkAn1nvTx9969/fq51eURxjOEBb3R9dL/hh3
+	 2pGgSq/iSLCItHsCZJUyWA0Rl8O9HA50S7sWHO45g9F6i43SdLx5CbRITKoD18N8YiDia
+	 vvS11fw2rPttCvOGbvHUiBSN7Ri7Vx7W+ObEBSjRQjzXPd8p3hAx9JGtdaZge4zZu0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gv6MSaM5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC81608ECA0;
-	Mon, 21 Dec 2026 17:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2381A608ECA7;
+	Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eAv88paO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F40731F000D9;
-	Mon, 21 Dec 2026 17:50:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gv6MSaM5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB1441F000D9;
+	Mon, 21 Dec 2026 17:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875415;
-	bh=p8X8lgWgYG+TSeXjfeIN2fDLMwTMK8b3DT499NLYzJk=;
+	s=k20260515; t=1797875418;
+	bh=XuLGr7Hl682UKGitohQzV2PUj8bcVfdyNctGBkMhX00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eAv88paOrvdTQtFbt+d11NqIhmY4+Jng9K1fhNVmqeEYZpSoLc64Hg1LU5zyIeLjY
-	 ZIJ/mTLhlG5DR2DVo4fwoxH6rohvhAMMSUw44EJ7G/WfUBSajDXzDGNRcK3wLLJk9M
-	 LmVxtOKujW5vqucLr+mk6uEaJ/T39Q5RLtVd58BbudIBIYVZf2RTzsARiSFtHPhgui
-	 3LAG9imJIc6wGuwr3yMsfJn4LFQV/gNW7GBjCl25dilyg/mreNxvPHZX9r9tihM8GO
-	 M8bJ1hs6ai8/AtJVHDXMxVKifc/42e3bqccBB+Be6r6djB6trBt5muR3jIE0/JxXqs
-	 uzoYZmPZuvPgQ==
+	b=gv6MSaM5oKRx9aWRm3s5c9DsDdcQFzbuz6/OyOqYTc+b5dr5aZ0J+9hT9mtyh3AZe
+	 Gf09nb8tBGaKwF6h0xzY59tCodHGHb2UeZ7/8u+BvF4xr4pVewnPhX1+yjqpPPJc4N
+	 Ow3sFox7cPMc/zywffF1+0nFuiuJkusBHQOyeTxk+xNjKB8bhZSBaCra5ZBQYMTkJL
+	 3GgIr+ZS8XABNncutR9MVuS8O7mLYP1UoQdHgUBcyHQ7JXid7ruj4mbh1UoI13Vg41
+	 4HChq/23CP1EsagzItYR3duLVrLtTU+OHhFm41Njrs2S51BiGp+DXtaGRnRXjnrUu7
+	 i6qh2/a8GA4Ew==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	xavierbachmeyer182 <xavierbachmeyer182@protonmail.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Daniel Vacek <neelx@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: conntrack: describe CTA_HELP_INFO
-Date: Mon, 21 Dec 2026 12:08:43 -0500
-Message-ID: <20261221171316.1184659-1208-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: use kvmalloc() for b-tree split_item()
+Date: Mon, 21 Dec 2026 12:08:44 -0500
+Message-ID: <20261221171316.1184659-1209-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,293 +71,288 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 6c98fd455ed507f82047816e07d5856db987cacd ]
+[ Upstream commit b2ba99cf6f7ba3cd53fe6bb1b24a4c8cc5d74ba7 ]
 
-nfnl_cthelper_to_nlattr() seems to output CTA_HELP_INFO but the spec
-doesn't have a definition for it, add one.
+[BUG]
+There is a bug report that the kmalloc() call inside split_item() failed
+with the following call trace, and triggered a transaction abort:
 
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+  kworker/u69:8: page allocation failure: order:4, mode:0x40c40(GFP_NOFS|__GFP_COMP), nodemask=(null)
+  CPU: 3 UID: 0 PID: 1154528 Comm: kworker/u69:8 Not tainted 7.0.2 #1 PREEMPTLAZY
+  Workqueue: events_unbound btrfs_async_reclaim_metadata_space
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x47/0x60
+   warn_alloc.cold+0x67/0xec
+   __alloc_pages_slowpath.constprop.0+0x9bf/0xed0
+   __alloc_frozen_pages_noprof+0x1ac/0x1c0
+   ___kmalloc_large_node+0x9d/0xc0
+   __kmalloc_noprof+0x17b/0x1f0
+   split_item+0x9e/0x2e0
+   btrfs_del_csums+0x285/0x400
+   __btrfs_free_extent.isra.0+0x6de/0x12b0
+   __btrfs_run_delayed_refs+0x522/0x10c0
+   btrfs_run_delayed_refs+0x4d/0x1d0
+   flush_space+0x34d/0x4e0
+   do_async_reclaim_metadata_space+0x89/0x1d0
+   btrfs_async_reclaim_metadata_space+0x44/0x60
+   process_one_work+0x145/0x230
+   worker_thread+0x185/0x2e0
+   kthread+0xca/0x100
+   ret_from_fork+0x14e/0x200
+   ret_from_fork_asm+0x11/0x20
+   </TASK>
+  BTRFS error (device dm-3 state A): Transaction aborted (error -12)
+  BTRFS: error (device dm-3 state A) in btrfs_del_csums:1053: errno=-12 Out of memory
+  BTRFS info (device dm-3 state EA): forced readonly
+  BTRFS: error (device dm-3 state EA) in do_free_extent_accounting:3168: errno=-12 Out of memory
+  BTRFS error (device dm-3 state EA): failed to run delayed ref for logical 1202913873920 num_bytes 274432 type 184 action 2 ref_mod 1: -12
+  BTRFS: error (device dm-3 state EA) in btrfs_run_delayed_refs:2247: errno=-12 Out of memory
+
+[CAUSE]
+The kmalloc() call is to allocate a buffer to store the full item.
+However as shown in the above call trace, the order can be high (4), and
+since we're using GFP_NOFS, it's impossible to reclaim memory by writing
+back dirty pages.
+
+When there is no physically contiguous memory left, such high order
+allocation can easily fail, and if such kmalloc() happens in a critical
+path we can trigger a transaction abort.
+
+[FIX]
+Instead of kmalloc(), which requires physically contiguous pages, use
+kvmalloc().
+
+There is no special requirement for physically contiguous pages here, we
+just want virtually contiguous memory as a buffer.
+
+Reported-by: xavierbachmeyer182 <xavierbachmeyer182@protonmail.com>
+Link: https://lore.kernel.org/linux-btrfs/250decb0-d940-4fe6-9b54-d06e1b293a1b@suse.com/
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Reviewed-by: Daniel Vacek <neelx@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c98fd455ed5` to the checked-out v7.3.6 tree.** Its
-conntrack code emits `CTA_HELP_INFO`, but its Netlink specification
-defines only `CTA_HELP_NAME`. I tested the practical consequence with
-this checkout’s YNL decoder. In strict mode, it rejected a valid helper
-attribute. With the six-line patch applied to a copy of the local spec,
-it decoded the same payload as `help-info` and preserved every byte. The
-patch applies cleanly on its own.
+**Recommendation: backport this to 7.3.6.** It is a two-line change that
+stops a high-order allocation failure from aborting the transaction and
+forcing the btrfs filesystem read-only.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `netlink: specs: conntrack`. The verb is
-  *describe*. The intent is to document an existing conntrack helper
-  attribute.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Hangbin Liu
-  <liuhangbin@kylinos.cn>`, `Signed-off-by: Jakub Kicinski
-  <kuba@kernel.org>`, and `Link:` pointing to the [original submission](
-  https://patch.msgid.link/20260910003852.2184031-6-kuba@kernel.org).
-- **1.3 Record:** The author identifies a mismatch between
-  `nfnl_cthelper_to_nlattr()` and the spec. The message gives no
-  affected version, user report, test result, or crash trace.
-- **1.4 Record:** The omission is explicit. The less obvious consequence
-  is that the spec drives userspace decoding, so an omitted field can
-  cause an operation to fail.
+- **1.1 Subject:** `btrfs:`; action is "use kvmalloc()"; it fixes a
+  kmalloc failure in `split_item()` that causes a transaction abort.
+- **1.2 Tags:**
+  - Reported-by: xavierbachmeyer182 (a single user report on kernel
+    7.0.2).
+  - Link: the linux-btrfs report thread.
+  - Reviewed-by: Johannes Thumshirn, Daniel Vacek and David Sterba
+    (btrfs maintainer). Signed-off by Qu Wenruo and David Sterba.
+  - No Fixes:, no Cc: stable, no syzbot.
+- **1.3 Body:** it includes a real trace. An order-4
+  `GFP_NOFS|__GFP_COMP` allocation failed in `split_item()`, called from
+  `btrfs_del_csums()`, called from `__btrfs_free_extent()`, called from
+  delayed refs in the async metadata reclaim worker. The result was
+  "Transaction aborted (error -12)", then "forced readonly", then more
+  ENOMEM errors in `do_free_extent_accounting()` and
+  `btrfs_run_delayed_refs()`. Root cause: the buffer only needs to be
+  virtually contiguous, but kmalloc asks for physically contiguous pages
+  under NOFS.
+- **1.4 Hidden fix?** No, it is an explicit fix for a reported failure.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, one hunk, six insertions, zero deletions,
-  zero functions modified. The hunk appends one entry to `help-attrs`.
-  [Local specification](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:289)
-- **2.2 Record:** Before the change, the set describes only `help-name`,
-  attribute 1. Appending `help-info` gives it attribute 2 and type
-  `binary`. That matches the UAPI enum and the producer’s use of
-  `nla_put()` with an explicit byte length. [UAPI
-  enum](/home/sasha/linux-
-  cve/include/uapi/linux/netfilter/nfnetlink_conntrack.h:231) ·
-  [Producer](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:119)
-- **2.3 Record:** This fixes a schema correctness bug on the normal
-  reply path. Strict YNL raises `Space 'help-attrs' has no attribute
-  with value '2'`. Permissive YNL returns the bytes under
-  `UnknownAttr(2)`. [Decoder](/home/sasha/linux-
-  cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
-- **2.4 Record:** The field’s position, type, and nonzero-length
-  condition match the code. The name-only control decoded identically
-  before and after. The one observed compatibility consideration is that
-  permissive consumers now see the documented key `help-info` in place
-  of `UnknownAttr(2)`.
+- **2.1 Scope:** `fs/btrfs/ctree.c`, +2/-2, all in `split_item()`.
+  Single-file, surgical.
+- **2.2 Before/after:** `kmalloc(item_size, GFP_NOFS)` becomes
+  `kvmalloc(item_size, GFP_NOFS)`, and `kfree(buf)` becomes
+  `kvfree(buf)`.
+- **2.3 Bug type:** allocation failure under fragmentation. Any ENOMEM
+  here aborts the transaction, so the filesystem goes read-only.
+- **2.4 Quality:**
+  - The buffer is used only with `read_extent_buffer()` and
+    `write_extent_buffer()` (memcpy-style). There is no DMA and no need
+    for physically contiguous pages.
+  - There is one allocation and one free, so the pairing is complete.
+  - kmalloc with `GFP_NOFS` could already sleep, so there is no new
+    context problem.
+  - Regression risk is very low.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame traces `help-attrs` to `23fc9311a526`, which
-  introduced the conntrack spec with only `help-name`. Ancestry checks
-  place its first release in v6.15. The emitter predates the spec:
-  `12f7a505331e` already emitted `CTA_HELP_INFO` for nonzero private-
-  data length in 2012.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the original spec and its ancestry independently establishes that
-  v7.3.6 inherited the omission.
-- **3.3 Record:** Recent local conntrack-spec fixes cover filter type
-  (`2a004bfb62bd`) and dump masks (`8b348496cbec`). The candidate was
-  submitted in a series, but its helper-attribute change stands alone.
-- **3.4 Record:** Jakub Kicinski is listed as a YNL and general
-  networking maintainer. His scoped history includes comparable devlink
-  attribute descriptions, and he authored the adjacent conntrack-spec
-  corrections. [YNL maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:30079)
-- **3.5 Record:** No prerequisite was identified. The four preceding
-  series patches modify other parts of the spec. Applying and testing
-  patch 5 alone on the local file verified its independence.
+- **3.1 Blame:** the `kmalloc(item_size, GFP_NOFS)` line comes from
+  459931eca5f4b8 (Chris Mason, 2008-12, v2.6.29). The bug is present in
+  every tree.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Related commits:**
+  - The mainline commit is b2ba99cf6f7ba and is part of v7.4-rc1.
+  - Sibling, independent kvmalloc conversions exist: 0d8c05fe050ab
+    (tree-log `overwrite_item`), 883a1a260cf84 (`uncompress_inline`) and
+    0f2cb9a9e95f3 (zlib/zstd workspaces). None of them is a
+    prerequisite.
+- **3.4 Author:** Qu Wenruo is a core btrfs developer.
+- **3.5 Dependencies:** none. `git apply --check` of the upstream patch
+  against v7.3.6 succeeds cleanly. `split_item()` in HEAD differs from
+  origin/master only in these two lines.
 
-### Phase 4 — Mailing lists
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned v1 only. Hangbin Liu reviewed the series and confirmed
-  that the changes matched the conntrack code. The retrieved thread
-  contained no objection to patch 5 or request to send it to stable.
-  [Series
-  review](https://lore.kernel.org/netdev/aqJQ2rz2HDF5FTM3@fedora/)
-- **4.2 Record:** Original recipients included YNL maintainer Donald
-  Hunter, Netfilter maintainers Pablo Neira Ayuso and Florian Westphal,
-  and the `netdev` and `netfilter-devel` lists. Hangbin supplied the
-  review recorded on the commit. [Original submission](https://patch.msg
-  id.link/20260910003852.2184031-6-kuba@kernel.org)
-- **4.3 Record:** The `Link:` leads to the patch. The cover letter
-  attributes the series to findings during review. I found no separate
-  field report for this omission, so production incidence is unverified.
-  [Cover letter](https://lore.kernel.org/netdev/20260910003852.2184031-
-  1-kuba@kernel.org/)
-- **4.4 Record:** This was patch 5/7. Its siblings address timestamps,
-  reply attribute lists, SCTP names, NAT IDs, per-CPU statistics, and
-  obsolete attributes. None supplies a definition used by patch 5.
-  [Series contents](https://lore.kernel.org/netdev/20260910003852.218403
-  1-1-kuba@kernel.org/)
-- **4.5 Record:** A stable-list subject search from submission through
-  November 27 found no match. A broader `CTA_HELP_INFO` search found
-  unrelated NULL-check patches that quoted the emitter as context. I
-  found no stable-specific technical objection.
+- **4.1** `b4 dig` matched a single revision: v1 "[PATCH] btrfs: use
+  kvmalloc() for split_item()" from 2026-09-08. The thread holds the
+  patch, Daniel Vacek's R-b, Johannes Thumshirn's R-b and David Sterba's
+  reply. There are no NAKs.
+- Sterba's reply covers trade-offs, not objections:
+  - "For order 4 we don't have other options."
+  - With 16K nodesize on 4K pages, the vmalloc fallback "comes with its
+    own cost and failure modes."
+  - "What plays in favor for us is that the allocations are short
+    lived."
+  - He then added his own Reviewed-by and merged it.
+- **4.2** Recipients were linux-btrfs and the maintainers, who reviewed
+  it.
+- **4.3** The report is one real-world user on 7.0.2 with a full trace
+  (it is in the commit message).
+- **4.4** Standalone single patch.
+- **4.5** `lei` searches for stable-specific discussion came back empty.
+  That check is limited.
 
-### Phase 5 — Code semantics
+## Phase 5: Semantic analysis
 
-- **5.1 Record:** No function is added or modified. The relevant
-  existing functions are the kernel producer `nfnl_cthelper_to_nlattr()`
-  and the userspace consumer `YnlFamily._decode()`.
-- **5.2 Record:** `nfnl_cthelper_create()` installs the producer as
-  `helper->to_nlattr`. `ctnetlink_dump_helpinfo()` invokes it inside the
-  `CTA_HELP` nest. That dump helper is used by extended conntrack
-  replies, the event path, and the Netfilter Netlink glue path.
-  [Callback registration](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Callback
-  invocation](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:222)
-- **5.3 Record:** The producer obtains the connection’s helper, checks
-  `helper->data_len`, and passes exactly that many bytes from
-  `help->data` to `nla_put()`. YNL’s plain `binary` decoder returns the
-  raw payload. [Kernel producer](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:119) · [Binary
-  decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:942)
-- **5.4 Record:** A userspace conntrack GET reaches
-  `ctnetlink_get_conntrack()`. Both single GET and table dump call
-  `ctnetlink_fill_info()` with extended information enabled, which
-  reaches `ctnetlink_dump_helpinfo()`. YNL decodes the nested attribute
-  before appending the reply. [GET and dump dispatch](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:1668) · [YNL reply
-  handling](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
-- **5.5 Record:** A scoped search found one kernel emitter of
-  `CTA_HELP_INFO` and an existing input-side parser. The same spec
-  already uses plain `binary` for opaque fields such as `labels`. [Input
-  parser](/home/sasha/linux-
-  cve/net/netfilter/nf_conntrack_netlink.c:1554) · [Comparable
-  declaration](/home/sasha/linux-
-  cve/Documentation/netlink/specs/conntrack.yaml:468)
+- **Callers:** `split_item()` is called only by `btrfs_split_item()`,
+  which is called only by `btrfs_del_csums()` (`fs/btrfs/file-
+  item.c:1068`). That call site aborts the transaction on any error
+  other than -EAGAIN.
+- **`btrfs_del_csums()` callers:**
+  - `extent-tree.c:1983` and `:3170`: delayed-ref head cleanup and
+    `do_free_extent_accounting()`, i.e. every data-extent free.
+  - `tree-log.c:967` and `:4734`.
+- **Reachability:** any unprivileged user deleting or overwriting data
+  on a csum-enabled btrfs reaches this path. The failure needs memory
+  fragmentation plus large csum items.
+- **Callee check (this tree):** `__kvmalloc_node_noprof()` in
+  `mm/slub.c:7000` first tries kmalloc with direct reclaim stripped. For
+  sizes above `PAGE_SIZE` it then falls back to
+  `__vmalloc_node_range_noprof()` with the caller's flags. There is no
+  restriction against `GFP_NOFS`, so the fallback works here.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the emitting code and the incomplete spec are
-  present.
-- **6.2 Record:** `git apply --check --verbose` succeeded. The upstream
-  hunk also applied to a temporary copy with zero fuzz and passed local
-  schema validation.
-- **6.3 Record:** Local file history and direct inspection found no
-  equivalent correction. The unpatched decoder test independently
-  confirmed the omission.
+- Tree is v7.3.6. The buggy line is at `fs/btrfs/ctree.c:3946` and the
+  fix is not present.
+- The patch applies cleanly.
+- No other fix for this bug is in the tree.
 
-### Phase 7 — Subsystem
+## Phase 7: Subsystem
 
-- **7.1 Record:** **IMPORTANT**, scoped to the Netlink specification and
-  tooling for Netfilter connection tracking. The change touches no
-  kernel C code.
-- **7.2 Record:** The subsystem is active. The last 20 local commits
-  touching Netlink specs include both conntrack corrections and
-  comparable devlink attribute descriptions.
+- btrfs is an IMPORTANT filesystem and is actively developed. The
+  affected code has been unchanged since 2008.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is users of spec-driven
-  conntrack tools inspecting connections with a userspace helper. Kernel
-  support for that helper is controlled by
-  `CONFIG_NF_CT_NETLINK_HELPER`, which depends on
-  `CONFIG_NF_CT_NETLINK`. [Kconfig](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:385)
-- **8.2 Record:** The helper must be attached and have a nonzero
-  registered private-data length. A direct GET or dump request requires
-  `CAP_NET_ADMIN` in the relevant network namespace. The decoder failure
-  is deterministic for the tested input. Its frequency in deployments is
-  unknown. [Registration](/home/sasha/linux-
-  cve/net/netfilter/nfnetlink_cthelper.c:251) · [Permission
-  check](/home/sasha/linux-cve/net/netfilter/nfnetlink.c:659)
-- **8.3 Record:** **MEDIUM** for affected tools. A valid attribute
-  causes strict decoding to raise an exception during reply processing.
-  The demonstrated failure is in userspace.
-- **8.4 Record:** The benefit is a working decoder for affected replies
-  and an accurate field name for permissive consumers. Regression risk
-  is very low. The test preserved the existing name field, its ID, and
-  the helper payload bytes.
+- **Who is affected:** btrfs users whose csum items are large. Order 4
+  means items over 32K, which in practice is 64K nodesize on 4K-page
+  systems. With the common 16K nodesize this is an order-2 allocation,
+  which seldom fails.
+- **Trigger:** freeing data extents under memory fragmentation.
+- **Failure mode:** transaction abort, then the filesystem is forced
+  read-only, with the rest of the transaction lost. Severity is HIGH,
+  because the system loses availability of its filesystem.
+- **Benefit vs risk:** the benefit is moderate to high for affected
+  users. The risk is very low: a 2-line allocator swap for a short-lived
+  scratch buffer.
 
-### Phase 9 — Decision
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified local
-  ABI mismatch, demonstrated decoder failure and correction, maintainer
-  authorship, independent review, and clean standalone application.
-  Weighing against it are narrow exposure and the observable key change
-  for permissive clients. Production prevalence and end-to-end behavior
-  with a live registered helper were not measured.
-- **9.2 Record:** The stable criteria were assessed against the local
-  rules, which require a concrete user benefit and exclude trivial edits
-  without one. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**For:**
+- A real user report with a trace on a recent kernel.
+- The failure is severe (forced read-only).
+- Trivial fix, three reviewers including the maintainer.
+- Clean apply, no dependencies, and the bug has existed since v2.6.29.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | UAPI and producer agree. Both
-  schemas validated, and the before/after decoder test passed. |
-  | Fixes a real user-visible bug | PASS | Strict YNL rejected the valid
-  field before the patch and decoded it afterward. |
-  | Important issue | PASS | The omission can abort a supported
-  userspace GET or dump. Its impact is a functional failure of medium
-  severity. |
-  | Small and contained | PASS | Six added lines in one YAML attribute
-  set. |
-  | No new feature or API | PASS | The UAPI value and kernel producer
-  already exist in v7.3.6. |
-  | Applies to this checkout | PASS | Clean apply, zero fuzz, tested
-  without sibling patches. |
+**Against:**
+- Mainly hits non-default 64K nodesize setups.
+- Sterba noted possible extra cost from the vmalloc fallback on 16K
+  nodesize, a performance concern rather than a correctness one.
 
-- **9.3 Record:** The documentation-fix exception applies. The corrected
-  document is also the machine-readable specification used by the tested
-  decoder.
-- **9.4 Record:** Include this commit as a standalone backport to
-  v7.3.6.
+**Unresolved:**
+- No stable-list discussion was found, and the `lei` search was limited.
 
-### Verification
+**Stable rules checklist:**
+1. Obviously correct and reviewed: PASS
+2. Fixes a real bug that users hit: PASS
+3. Important (transaction abort and forced read-only): PASS
+4. Small and contained (2 lines): PASS
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS (clean `git apply --check`)
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout from `git describe HEAD`, the HEAD
-subject, and the Makefile. Matched the supplied subject in path-limited
-upstream history and read the complete commit message and trailers. |
-| 2 | Inspected `git show --numstat` and the full hunk. Compared the
-attribute order and type with the local UAPI enum and `nla_put()` call.
-|
-| 3 | Blamed the local spec and producer, inspected both introducing
-commits, and checked release and HEAD ancestry with `git merge-base
---is-ancestor`. Read path-limited local, upstream, and author histories
-and compared the preceding series hunks. |
-| 4 | Used `b4 dig -c`, `-a`, `-w`, and `-m` and read the 11-message
-thread. The installed `b4` required separate `-w` and `-m` calls. Direct
-web access failed and direct HTTP returned 403. `b4` retrieved the
-discussion, and `lei` completed the subject and stable-list searches. |
-| 5 | Semcode was unavailable. Scoped source searches and function-body
-inspection traced registration, callers, output, input parsing, request
-dispatch, and YNL decoding. |
-| 6 | Dry-ran the upstream patch against the checkout, applied it to a
-temporary copy with zero fuzz, and validated both files against
-`netlink-raw.yaml`. The tracked spec was unchanged after testing. |
-| 7 | Checked `MAINTAINERS`, reviewer and author history, and the last
-20 local commits under `Documentation/netlink/specs/`. |
-| 8 | Checked Kconfig, object selection, helper registration, and the
-capability gate. With the socket mocked, fed identical nested attribute
-bytes to the local YNL decoder in strict and permissive modes. Both
-patched modes returned `help-info` with bytes `00 81 ff`. The name-only
-control passed before and after. |
-| 9 | Compared the results with the checked-out stable rules. The
-decision rests on local source, a clean apply, and the offline decoder
-test. Live-helper testing and production frequency remain unverified. |
+No exception category applies; it qualifies as a plain bug fix.
+
+## Verification
+
+- [Phase 1] Read the full upstream commit b2ba99cf6f7ba (`git show`).
+  Tags and trace match the candidate. `git describe --contains` places
+  it in the v7.4-rc1 merge window.
+- [Phase 2] The diff changes exactly the alloc/free pair. I read
+  `split_item()` in this tree and the buffer is used only through
+  extent-buffer copy helpers.
+- [Phase 3] `git blame`: the kmalloc line is from 459931eca5f4b8 (2008).
+  `git diff HEAD origin/master -- fs/btrfs/ctree.c` shows that inside
+  `split_item()` only these two lines differ.
+- [Phase 3] `git format-patch -1 b2ba99cf6f7ba | git apply --check`
+  against v7.3.6 succeeds.
+- [Phase 3] `git log --grep=kvmalloc origin/master -- fs/btrfs/` found
+  the sibling conversions; none is required.
+- [Phase 4] `b4 dig -a` found only v1. `b4 dig -m` saved the thread, and
+  I read the review replies: two R-bs plus Sterba's trade-off note, no
+  NAK.
+- [Phase 4] `lei` searches for stable discussion returned nothing
+  (UNVERIFIED whether that is complete).
+- [Phase 5] `git grep`: the only caller is `btrfs_del_csums()` (`file-
+  item.c:1068`), which aborts the transaction on error.
+  `btrfs_del_csums()` is called from `extent-tree.c` and `tree-log.c`.
+- [Phase 5] Read `__kvmalloc_node_noprof()` in this tree's `mm/slub.c`:
+  it falls back to vmalloc with the caller's gfp flags for sizes above
+  `PAGE_SIZE`, and nothing rejects `GFP_NOFS`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The buggy kmalloc is
+  present at `ctree.c:3946`.
+- UNVERIFIED: that only 64K-nodesize setups realistically reach order 4.
+  This comes from page-order arithmetic and Sterba's remark, not a test.
 
 **YES**
 
- Documentation/netlink/specs/conntrack.yaml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/btrfs/ctree.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/conntrack.yaml b/Documentation/netlink/specs/conntrack.yaml
-index 2b7f16cc4133b..df19026243852 100644
---- a/Documentation/netlink/specs/conntrack.yaml
-+++ b/Documentation/netlink/specs/conntrack.yaml
-@@ -292,6 +292,12 @@ attribute-sets:
-         name: help-name
-         type: string
-         doc: helper name
-+      -
-+        name: help-info
-+        type: binary
-+        doc: >-
-+          Private data of a user space helper, only present for helpers
-+          registered via nfnetlink_cthelper with a non-zero data length.
-   -
-     name: nat-proto-attrs
-     attributes:
+diff --git a/fs/btrfs/ctree.c b/fs/btrfs/ctree.c
+index 8fe330d81b8ff..fef0e49dd9188 100644
+--- a/fs/btrfs/ctree.c
++++ b/fs/btrfs/ctree.c
+@@ -3943,7 +3943,7 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 	orig_offset = btrfs_item_offset(leaf, path->slots[0]);
+ 	item_size = btrfs_item_size(leaf, path->slots[0]);
+ 
+-	buf = kmalloc(item_size, GFP_NOFS);
++	buf = kvmalloc(item_size, GFP_NOFS);
+ 	if (!buf)
+ 		return -ENOMEM;
+ 
+@@ -3981,7 +3981,7 @@ static noinline int split_item(struct btrfs_trans_handle *trans,
+ 	btrfs_mark_buffer_dirty(trans, leaf);
+ 
+ 	BUG_ON(btrfs_leaf_free_space(leaf) < 0);
+-	kfree(buf);
++	kvfree(buf);
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
