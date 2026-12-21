@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874104;
-	b=WfltiVs8/RiyNVAogYW72AsPCK8mI1SSLGTtgfDSIpKzis0ga+QuHGr3r3bSa9NuDPjc
-	 5ZA2m3Wd39DVqqhp0wsKLKwkwvQcE1iasts+GfWoPHFXT2lOna62IyoWyLBQnsXLeo6SD
-	 7WHkXrhBRcTyf+DZPgQ0X8mwhC6lq9BxCIWnt/an6yI4beHKhHlAY7rRkMMafRQ/Zg97O
-	 M6GRidwI9rp1l1zcAiwTC73uDdigvjIb9V/vyJPP2gJnHtF6bJigX5py4L1J6lNeZH4K2
-	 vOjFCKASRYZkeslDW7Q+GcQVzNbCHQXaNT58teGOf4OhDRFSTySUz7oCy+CUatWr8Sg==
+	t=1797874107;
+	b=f8p71694n1UqAnYYcqAB0nn9cdYIz23AtYArAN2P/E8DDQnfpdoL1S3/BbwgrEibwIiS
+	 dB/yfuaA0X0zm0MBAUueC8JgIVo62O+S2VbgKlWh/j0t9yU/dqpjUpEQPmWc5Gd9PNIUO
+	 cexER0iC31a0oWujJ/1rQr1AVSsGhBShT3YtHHi+TdQIK1kCqJ0Q3nvrhXymEI0im5VGG
+	 m+1h4CgOVtGXqWv+9i50CE/WkylizJoHjAZRzlGqJx0UBSRGTFGdA6CMZ51mT9AGnDQg8
+	 /iUzzyqN5slZa543hNlZI65p0jVMlMtU4Bd/RadGXyp3WqUz1s2Mkr5id/KFTBX8GhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IpUohFub3+Cny3MFrcVHsIodPflO6mh5IgQ83ycmK+U=;
-	b=jjWP7e9/wOLj90e5i0cCv3wtFlJfnhDM8acKSLeTjsvIBIX6vN+esPNur+uyBPhsy345
-	 8LQQaqgjYJ3TIRAOZZZZtg5CbRUBu/UT7QdHurpuCa5a+BbNES+ZQ3iEyuuLQXYezSRHY
-	 RCbHZUZ5S3f6LtQuQB2Vs4+yZRfRWn2EL4hHhYVCDd93X8xtG9SLeicaezRNNB1pUF6Eg
-	 DXHPkCXeqnefHoQ9NVd0iXTaeDNpl3k4FvSzKROagpea4f47bJqkCM8FTAXHVALPbx9R4
-	 kka1pBIalFEH1QNHFlgMxtBNdKNc0pH2F5E0Vm3yq2RKfFkRXAy8rQy4kvX51fvVKLw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=SnFRY/rjV+1q/zD2AAxn1EKCj+yLiuwYk9tN/sKYk3I=;
+	b=H3ftLfsV7PqywW4t8DBPlzlujl0X991M9mlbHHC7+247o7WMyFvG6pJHfdfS4werBcou
+	 GiEdpF6J4IIfLOnTS2y5pmNqmphRv881ExugsuZoZlANx2gyjDzf0cRl7BORx16wuTRpJ
+	 r/SQMEOZ1vi+GTMP3WOcQWEPMUS0etz+0rZhudJ6t21+jNFgl+RFznAHRIE0mF+5dGf8v
+	 Y5YSVLJSCwkA9qo3SpLJLcbOuvPwXmrTq5Zl3m89/7NBLbU9m67Xigli3W7UK/IABeXiP
+	 Sss9xiiAnUHfdRPvg1HtGy1zF4zEUGqu2ZAf7ipnUWB3hJD70HNYrE/FagIS8+UdA8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf38SL6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCRzLrUa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EE60E4F75;
-	Mon, 21 Dec 2026 17:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C41960A44D1;
+	Mon, 21 Dec 2026 17:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf38SL6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172851F000DE;
-	Mon, 21 Dec 2026 17:28:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCRzLrUa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F40B1F000DA;
+	Mon, 21 Dec 2026 17:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874104;
-	bh=IpUohFub3+Cny3MFrcVHsIodPflO6mh5IgQ83ycmK+U=;
+	s=k20260515; t=1797874107;
+	bh=SnFRY/rjV+1q/zD2AAxn1EKCj+yLiuwYk9tN/sKYk3I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hf38SL6Iuq+HXlDEPepsz2neQRr49hZXA02XWioTBlEKz0JrsgWZDyGkiaC1St0uA
-	 jXbct0m5BIHx2VAFdH73joTxnRfC5IWvmLp2E2Io5FJOI11RWH7grbkB0zFuc8W5FF
-	 M8vNUlcHcRAKhY5STAwGC4rL+5ceEKl1grMlGaIRDQ2MkUiAME8X4ZwwQYV1zw16W1
-	 lgGlDwjS5CumOOgb3QPiJMcYoOhCag3mIgiK+MXuj59NWMqrnMW70HwkH1yU3Zkfkc
-	 Ufut9m5nWxs6s4Mh1aYX1FSSIqnq6ac1GzkitZaFeoEjExKH7DmG2tnp7Uwgef+0wd
-	 Z/AJ43hBTJ2JQ==
+	b=TCRzLrUausee+rhezI9EkesXNWuD/qsQQx9DxHoft/nx9PaDqRJhZAWzDaNaxCfZ2
+	 6QaYzVsdc21xxmTY10Y1abWzVgZsASEWPRUGkUWbHepuKpaUwAIdd7NPz1DX1Z5WLm
+	 5vmBBA+KivHcdW/4GQyxhClPKy2XwdC2Tz+758MIU5pANnhtw6AyrYjz8z5baxAu8l
+	 k4QzP8xWtEQYVNeY8Do8+VJGLksBveNXJbP73WgMdbD1WzUWwmmqvweQl2HU/F39zr
+	 Ah6WAm5NOlNWZErhh39kGs4KHJfhe9ceUnBaK6pYMsg/iJv/dVZ6pzPsBsIt21a9S+
+	 SjiGRDUveoXNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Feng Tang <feng.tang@linux.alibaba.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Logan Gunthorpe <logang@deltatee.com>,
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+	andrey.grodzovsky@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI/P2PDMA: Add Alibaba T-HEAD Yitian 710 to allowlist
-Date: Mon, 21 Dec 2026 11:56:37 -0500
-Message-ID: <20261221171316.1184659-482-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/sched: document the RCU dependency
+Date: Mon, 21 Dec 2026 11:56:39 -0500
+Message-ID: <20261221171316.1184659-484-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,303 +66,340 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Feng Tang <feng.tang@linux.alibaba.com>
+From: Christian König <christian.koenig@amd.com>
 
-[ Upstream commit 6a0b9a75b9863afd14fce33f650335f285fb90a4 ]
+[ Upstream commit 88306bc5e1437cae9a97b44adc14199934d82e88 ]
 
-Alibaba T-HEAD Yitian 710 supports PCI peer-to-peer transactions. Add it to
-the allowlist.
+Tvrtko's patches (506aa8b02a8d "dma-fence: Add safe access helpers and
+document the rules") added RCU protection to the returned strings from
+get_timeline_name()/get_driver_name() callbacks of the dma_fence
+backends.
 
-Two NVMe cards with CMB (Command  Memory Buffer) have run p2pmem-test [1]
-fine, under same root complex and different root complexes.
+This fixed use after free problems for a couple of drivers, but we never
+documented the consequences for the drm_sched_fence.
 
-[1] https://github.com/sbates130272/p2pmem-test
+Add a few words on the function documentation to note that we need an
+RCU grace period between signaling the last hardware fence and
+scheduler teardown.
 
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Acked-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260918082412.15967-1-feng.tang@linux.alibaba.com
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Acked-by: Philipp Stanner <phasta@kernel.org>
+Link: https://lore.kernel.org/r/20260914182740.1587-2-christian.koenig@amd.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a0b9a75b986` to the checked-out v7.3.6 tree.** Its PCI
-P2PDMA code rejects host-bridge routes on Alibaba Yitian 710 that the
-submitter tested successfully, including transfers across root
-complexes. The backport needs one context adjustment. Insert the
-upstream comment and device ID after the last NVIDIA entry, immediately
-before the table terminator. I verified that this adjustment applies and
-that the local matching logic accepts the intended ID. [Verified v7.3.6
-patch](/tmp/yitian710-review.G35Qvh/yitian-710-v7.3.6.patch)
+Backport `88306bc5e143` to the checked-out **Linux v7.3.6** tree. It
+documents a teardown requirement that already applies here. A fence
+reader can obtain the scheduler’s timeline name before the fence signals
+and still be using it when signaling completes. The driver must allow
+one RCU grace period before tearing down the scheduler. The local DMA-
+fence code documents its side of that contract, but `drm_sched_fini()`
+omits the caller’s obligation. The upstream commit applies cleanly, and
+the updated kernel-doc renders without warnings. [Scheduler
+teardown](/home/sasha/linux-
+cve/drivers/gpu/drm/scheduler/sched_main.c:1195) · [DMA-fence lifetime
+contract](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:1186)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `PCI/P2PDMA`. Action `Add`. Recognize the
-Alibaba T-HEAD Yitian 710 as supporting host-bridge P2P transactions. |
-| 1.2 Tags | `Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>` ·
-`Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>` · `Acked-by: Logan
-Gunthorpe <logang@deltatee.com>` · `Link:` [original submission](https:/
-/patch.msgid.link/20260918082412.15967-1-feng.tang@linux.alibaba.com).
-These are all four trailers. |
-| 1.3 Body | Feng Tang reports successful `p2pmem-test` runs using two
-NVMe cards with Controller Memory Buffers, both under one root complex
-and under different root complexes. The message gives no affected kernel
-version, crash trace, or separate user report. [Archived test
-report](https://lists.openwall.net/linux-kernel/2026/09/18/984) |
-| 1.4 Hidden fix | The subject accurately describes a hardware-ID
-addition. Its practical effect is to remove a false rejection when the
-kernel checks whether a Yitian host bridge can forward peer traffic. |
+- **1.1 Record:** Subsystem `drm/sched`, action `document`. The stated
+  intent is to tell driver authors when scheduler teardown is safe after
+  signaling the final hardware fence.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Christian
+  König <christian.koenig@amd.com>`, `Acked-by: Philipp Stanner
+  <phasta@kernel.org>`, and `Link: https://lore.kernel.org/r/20260914182
+  740.1587-2-christian.koenig@amd.com`. The candidate carries no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, or stable Cc
+  trailer. [Original submission](https://lore.kernel.org/r/2026091418274
+  0.1587-2-christian.koenig@amd.com)
+- **1.3 Record:** The body credits `506aa8b02a8d` with establishing safe
+  access to driver-provided fence names. It identifies a missing
+  explanation in the scheduler API. It provides no crash trace,
+  reproducer, or affected version. The underlying failure is a read from
+  freed memory if driver-owned data disappears while a reader still uses
+  it.
+- **1.4 Record:** The documentation fix is explicit. The diff adds no
+  synchronization and changes no executable statement. Runtime
+  protection depends on callers observing the documented ordering.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/pci/p2pdma.c`, **+2/−0**, one hunk. It adds a
-comment and one initializer to `pci_p2pdma_whitelist[]`. No function
-changes. |
-| 2.2 Before and after | On a route requiring host-bridge approval,
-`1ded:8000` currently fails the lookup. The new entry permits
-`PCI_P2PDMA_MAP_THRU_HOST_BRIDGE` when the route passes the existing
-checks. For distinct host bridges, **both ends must qualify**. |
-| 2.3 Mechanism | The third field is `0`, so this ID does not require
-`REQ_SAME_HOST_BRIDGE`. That detail matters because the author
-specifically tested the cross-root-complex case. Direct paths through a
-common upstream bridge with no ACS redirection already use
-`PCI_P2PDMA_MAP_BUS_ADDR`. |
-| 2.4 Quality | The match uses an exact vendor and device ID. It adds no
-wildcard, locking change, allocation, or interface. The hardware
-assumption is narrowly scoped and supported by the reported tests.
-[Local bridge checks](/home/sasha/linux-cve/drivers/pci/p2pdma.c:612) |
+- **2.1 Record:** One file, `drivers/gpu/drm/scheduler/sched_main.c`,
+  **+5/−0**, one hunk. Only the kernel-doc for `drm_sched_fini()`
+  changes. `drm_sched_cancel_remaining_jobs()` appears in the hunk
+  header as context.
+- **2.2 Record:** Before the change, the comment covers stopping
+  submission, canceling jobs, and freeing them. The added paragraph
+  tells the caller to wait a grace period after signaling the last
+  hardware fence and explains which readers the wait protects.
+- **2.3 Record:** This is a lifetime-contract documentation bug. The
+  scheduler fence returns `fence->sched->name`. Observing the signaled
+  bit prevents a new lookup from entering that callback, while the grace
+  period protects a reader that already obtained the name. [Scheduler
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/scheduler/sched_fence.c:92) · [Signaled-state
+  check](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:1205)
+- **2.4 Record:** The wording agrees with the local DMA-fence contract
+  and the scheduler’s hardware-completion path. Kernel-doc rendered the
+  patched function with `-Werror`. The hunk introduces no runtime
+  regression risk or API change. [Hardware-completion
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/scheduler/sched_main.c:184)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `494d63b0d5d0` introduced the table and same-host flag in
-v5.4. Blame dates the mechanism, but cannot date a missing row. I found
-no specific commit that regressed Yitian support. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer, so there is no nominated
-introducing commit to follow. |
-| 3.3 File history | Local history includes comparable NVIDIA
-(`894a78088fc3`) and Intel (`0ba76b19fd4c`) additions. Upstream,
-`f7c220404700` added the neighboring Zhaoxin rows. Its diff contains
-only those rows and their comment. |
-| 3.4 Author | Feng Tang has prior PCI contributions, including
-`9d7db4db1982` in `PCI/portdrv`. The local `MAINTAINERS` file lists
-Bjorn Helgaas and Logan Gunthorpe for P2PDMA. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:21094) |
-| 3.5 Dependencies | The local tree already contains the table, matching
-logic, and `PCI_VENDOR_ID_ALIBABA`, defined as `0x1ded` by
-`ad6534c626fe`. The Zhaoxin commit supplies patch context only. [Vendor
-definition](/home/sasha/linux-cve/include/linux/pci_ids.h:2631) |
+- **3.1 Record:** Blame traces the current `fence->sched->name` spelling
+  to the rename `9b398fa5c24e`. Its predecessor `c14692f0a728`
+  introduced the scheduler-name lookup in v4.3. The explicit DMA-fence
+  grace-period contract arrived with `506aa8b02a8d` in v6.17. These are
+  distinct dates for the lookup and the obligation being documented.
+- **3.2 Record:** There is no `Fixes` target. I followed the body’s
+  reference instead. `git show 506aa8b02a8d` explicitly requires
+  exporters to allow a grace period between signaling and freeing
+  driver-private data. An ancestry check confirms it is in local `HEAD`.
+- **3.3 Record:** The relevant companion is `3ed11c671ff7`, which
+  restored the signaled-bit check alongside the ops-pointer check. It is
+  in local `HEAD`. File history also shows `2302669bb4b5`, which moved
+  run-queue freeing within `drm_sched_fini()` and explains the differing
+  context below the comment.
+- **3.4 Record:** Local `MAINTAINERS` lists Christian König as a DRM GPU
+  scheduler reviewer and Philipp Stanner as a maintainer. König’s path-
+  limited history includes fence-ops RCU work in `f4cc3ab824d6`, as well
+  as scheduler fence-error and lifetime changes. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:9049)
+- **3.5 Record:** The candidate was patch 2/2. Both the original
+  contract and the companion runtime fix are present. The documentation
+  can be backported independently to this checkout.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the submitted diff by
-patch ID. It found one revision, posted September 18, 2026, with
-“whitelist” in the subject. The four-message thread contains the
-submission, an automated review, Logan’s acknowledgment, and Bjorn’s
-acceptance. It contains no objection, requested code change, or stable
-nomination. [Original thread](https://patch.msgid.link/20260918082412.15
-967-1-feng.tang@linux.alibaba.com) |
-| 4.2 Recipients | Feng addressed both P2PDMA maintainers, Bjorn Helgaas
-and Logan Gunthorpe, and copied Stephen Bates, `linux-pci`, `linux-
-kernel`, and himself. [Archived
-headers](https://lists.openwall.net/linux-kernel/2026/09/18/984) |
-| 4.3 Bug report | The linked evidence is the author’s hardware test.
-There is no independent `Tested-by`, failure log, or affected-user count
-in the thread. The tool’s README confirms its purpose is to exercise
-P2PDMA with NVMe and peer memory. [Test
-tool](https://github.com/sbates130272/p2pmem-test) |
-| 4.4 Series | A single, unnumbered patch. `b4 dig -a` found only v1.
-The submitted and committed patches have the same patch ID. |
-| 4.5 Stable discussion | The stable archive mirror returned no subject
-matches for “Yitian 710.” Direct lore searches were access-limited, so a
-discussion under another subject remains unverified. This does not
-affect the technical decision. |
+- **4.1 Record:** `b4 dig` identified the September 14 submission.
+  Archive searches also found a September 9 posting. Stanner pointed out
+  that drivers signal the **hardware fence**, which causes the
+  scheduler’s finished fence to signal. The revised paragraph uses that
+  distinction. On September 15 he requested the originating commit ID
+  and matching terminology in the message, then acked it. An automated
+  reviewer raised the separate concern of teardown with outstanding
+  unsignaled work. The paragraph does not establish that such teardown
+  is safe. I found no human NAK or later posting under this subject.
+  [September 9 review](https://lkml.iu.edu/2609.1/04605.html) ·
+  [September 15 acknowledgement](https://lore.kernel.org/r/1fa1da9650fdd
+  7cecb11195134d6fd0e1c3978df.camel@mailbox.org) · [Automated review](ht
+  tps://lore.kernel.org/r/20260914184846.4ADC41F000FF@smtp.kernel.org)
+- **4.2 Record:** `b4 dig -w` lists scheduler maintainers Stanner,
+  Matthew Brost, and Danilo Krummrich, along with Tvrtko Ursulin,
+  Jonghyuk Kim, `dri-devel`, and `linux-kernel`. Stanner supplied the
+  recorded acknowledgement. [Submission and
+  recipients](https://lists.openwall.net/linux-kernel/2026/09/14/2765)
+- **4.3 Record:** Kim reported a KASAN slab-use-after-free in
+  `drm_sched_fence_get_timeline_name()` and tested the companion runtime
+  fix with a mock scheduler. The test covered the already-signaled case.
+  It did not measure the frequency of failures on deployed systems or
+  test this documentation change. [Reporter’s test results](https://lore
+  .kernel.org/r/20260908104910.183638-1-malhyuk97@gmail.com)
+- **4.4 Record:** Patch 1/2 fixes the DMA-fence name helpers. Patch 2/2
+  explains the remaining obligation on the driver. Kim’s `Reported-by`
+  and `Tested-by` belong to the runtime fix. [Companion submission](http
+  s://lore.kernel.org/r/20260914182740.1587-1-christian.koenig@amd.com)
+- **4.5 Record:** The stable archive contains discussion and a review
+  posting for the companion fix. A targeted subject search found no
+  stable nomination or objection specific to this documentation patch.
+  [Companion stable review](https://lore.kernel.org/r/20260923140652.320
+  774198@linuxfoundation.org)
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The sole executable consumer of the
-changed table is `__host_bridge_whitelist()`. |
-| 5.2 Callers | `host_bridge_whitelist()` calls the table reader.
-`calc_map_type_and_dist()` calls that wrapper during route evaluation.
-Both provider-distance checking and an uncached `pci_p2pdma_map_type()`
-lookup reach it. |
-| 5.3 Callees | `pci_find_host_bridge()` identifies the hosts.
-`pci_host_bridge_dev()` selects the first device on the root bus if it
-is at `00.0` or is a PCIe Root Port. The table reader checks that
-device’s vendor, device ID, and flags. [Local
-implementation](/home/sasha/linux-cve/drivers/pci/p2pdma.c:593) |
-| 5.4 User-visible path | Enabling an NVMe target namespace through
-configfs calls `nvmet_ns_enable()` and `nvmet_p2pmem_ns_enable()`. With
-a selected peer-memory provider, `pci_p2pdma_distance()` checks the
-route. An unsupported route produces a negative distance, which
-namespace enable returns to userspace as `-EINVAL`. [Configfs entry
-point](/home/sasha/linux-cve/drivers/nvme/target/configfs.c:730) ·
-[Provider check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
-| 5.5 Comparable entries | The local NVIDIA entries also use exact
-device IDs with zero flags. Several Intel entries use
-`REQ_SAME_HOST_BRIDGE`. The local table therefore already expresses both
-policies. [Local table](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542)
-|
+- **5.1 Record:** No function body is modified. The documented function
+  is `drm_sched_fini()`. The relevant name provider is
+  `drm_sched_fence_get_timeline_name()`, shared by the scheduled and
+  finished fence ops. [Fence ops](/home/sasha/linux-
+  cve/drivers/gpu/drm/scheduler/sched_fence.c:183)
+- **5.2 Record:** The local tree has 26 direct calls to
+  `drm_sched_fini()` across AMDGPU, AMD XDNA, Ethos-U, Rocket, Etnaviv,
+  PowerVR, Lima, MSM, Nouveau, Panfrost, Panthor, V3D, Xe, and the mock
+  scheduler. They include driver and queue teardown, VM close, and
+  initialization unwind. The documentation therefore reaches multiple
+  independent callers.
+- **5.3 Record:** `drm_sched_fini()` stops scheduler work, cancels
+  delayed timeout work, optionally cancels remaining jobs, and releases
+  scheduler resources. It contains no RCU grace-period wait. On the
+  completion side, `drm_sched_job_done_cb()` calls
+  `drm_sched_job_done()`, which calls `drm_sched_fence_finished()` to
+  signal the finished fence. [Teardown
+  implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/scheduler/sched_main.c:1207) · [Finished-fence
+  signaling](/home/sasha/linux-
+  cve/drivers/gpu/drm/scheduler/sched_fence.c:80)
+- **5.4 Record:** The sync-file information ioctl reaches
+  `sync_fill_fence_info()`, which obtains and copies the timeline name
+  inside one RCU read-side critical section. That establishes a
+  userspace-facing reader and explains why the name must survive through
+  the copy. [Sync-file reader](/home/sasha/linux-cve/drivers/dma-
+  buf/sync_file.c:268)
+- **5.5 Record:** Panthor supplies a concrete local example. Its group-
+  release worker calls `synchronize_rcu()` before freeing queues. Queue
+  cleanup calls `drm_sched_fini()` and frees `queue->name`. Commit
+  `efe24898485c` explicitly identifies the race between the timeline
+  callback and queue cleanup. [Panthor queue
+  teardown](/home/sasha/linux-
+  cve/drivers/gpu/drm/panthor/panthor_sched.c:913) · [Grace-period
+  wait](/home/sasha/linux-
+  cve/drivers/gpu/drm/panthor/panthor_sched.c:941)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local state | `git describe HEAD` returned **v7.3.6**, HEAD
-`1a0388846138`. The Makefile independently reports 7.3.6. This tree has
-the host-bridge check and lacks the Alibaba entry. |
-| 6.2 Backport difficulty | **Minor context conflict.** The original
-patch failed `git apply --check` on the absent Zhaoxin rows. A three-way
-file merge also conflicted. Moving the identical two added lines
-immediately before the local terminator passed `git apply --check
---index`. |
-| 6.3 Equivalent fix | The current table has no Alibaba match. The CPU
-bypass covers AMD Zen-family x86 systems, and a path-limited history
-search found no earlier Alibaba-ID change in this file. [CPU check and
-table](/home/sasha/linux-cve/drivers/pci/p2pdma.c:523) |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. This tree has the scheduler-name
+  lookup, both DMA-fence lifetime protections, and the teardown function
+  whose kernel-doc omits the wait.
+- **6.2 Record:** The upstream commit’s standard diff passes `git apply
+  --check` at a one-line offset. The supplied **20-line-context** diff
+  fails literally because this checkout frees run queues earlier in the
+  function. Applying the upstream commit’s normal hunk requires no
+  source adjustment or prerequisite run-queue change.
+- **6.3 Record:** The generic callback documentation, the companion
+  runtime fix, and Panthor’s driver-specific wait are present.
+  Inspection of the local `drm_sched_fini()` comment and path-limited
+  history found no equivalent scheduler teardown paragraph. [Generic
+  callback documentation](/home/sasha/linux-cve/include/linux/dma-
+  fence.h:152)
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — PCI peer-to-peer DMA is shared
-infrastructure for participating drivers. This entry affects host-bridge
-routing for a specific platform. |
-| 7.2 Activity | The last 20 local PCI commits and the P2PDMA file
-history show active maintenance, including fixes to route diagnostics,
-resource lifetime, and new hardware entries. |
+- **7.1 Record:** **IMPORTANT** under the requested classification. The
+  DRM GPU scheduler is shared by multiple graphics and accelerator
+  drivers. Its build is controlled by `CONFIG_DRM_SCHED`. [Scheduler
+  Makefile](/home/sasha/linux-cve/drivers/gpu/drm/scheduler/Makefile:25)
+- **7.2 Record:** The subsystem is active. Its latest 20 local commits
+  include run-queue changes, a virtual-runtime race fix, an entity-
+  priority bounds fix, and KUnit work. The applicability check above
+  accounts for the local teardown differences.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Yitian 710 systems with `CONFIG_PCI_P2PDMA` and a
-provider/client pair whose route requires host-bridge approval. [Build
-configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
-| 8.2 Trigger | Requesting that route triggers the check
-deterministically. It can occur when there is no common upstream PCI
-bridge or ACS redirects the path upstream. The traced configfs attribute
-is owner-writable. General unprivileged reachability and deployment
-frequency are unverified. |
-| 8.3 Failure | **MEDIUM functional impact.** The kernel rejects a
-supported P2P route. In the verified NVMe target path, this can prevent
-enabling a namespace configured with that provider. The submission
-reports no crash, corruption, or security failure. |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The entry enables a hardware-tested route. The exact ID and the
-check on the other host bridge limit its reach. A local test of the
-matching functions confirmed both properties. |
+- **8.1 Record:** The immediate audience is authors and maintainers of
+  drivers using the DRM scheduler. The underlying lifetime issue
+  concerns users of those drivers when fence readers can overlap
+  scheduler teardown.
+- **8.2 Record:** The relevant condition is a reader still using driver-
+  owned data across signaling and teardown. The sync-file query is
+  available to a holder of the file descriptor without a capability
+  check in that ioctl path. Trigger frequency and a currently failing
+  local driver were not established. [Ioctl dispatch](/home/sasha/linux-
+  cve/drivers/dma-buf/sync_file.c:391)
+- **8.3 Record:** **HIGH** for the underlying failure class. KASAN
+  recorded a use-after-free in the timeline callback. The candidate
+  corrects documentation. It does not repair a noncompliant caller.
+- **8.4 Record:** **Moderate preventive benefit, negligible application
+  risk.** The rule appears at the function driver authors call, and
+  Panthor’s history demonstrates why it matters. The patch adds no wait,
+  latency, locking, or binary behavior.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Decision
 
-**9.1 Record:** Evidence for backporting includes the observable route
-rejection, hardware tests in both relevant topologies, maintainer
-acknowledgment, and an exact two-line backport. The evidence limits are
-the single author-reported hardware setup and lack of a local hardware
-rerun. The only integration issue found was the verified context
-conflict.
+- **9.1 Record:** Evidence for inclusion is the missing local API
+  requirement, the matching DMA-fence contract, a concrete driver
+  precedent, maintainer acknowledgement, and clean application. The
+  limitation is that the benefit depends on driver authors following the
+  rule. The number of affected systems and compliance of every local
+  driver remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local stable rules require user benefit and exclude trivial edits
+  without it. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**9.2 Record:**
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches the local contract and
+completion path. Patched kernel-doc renders with `-Werror`. |
+| Fixes a real bug affecting users | PASS | Corrects an API
+documentation omission for a lifetime rule implicated in a reported UAF
+and a local driver fix. |
+| Addresses an important issue | PASS | Teardown ordering protects
+readers from freed scheduler data. The benefit here is preventive. |
+| Small and contained | PASS | Five added comment lines in one file. |
+| No new feature or API | PASS | Function signature and implementation
+are untouched. |
+| Applies to the local tree | PASS | The canonical hunk applies to
+v7.3.6 and renders successfully. |
 
-| Requested criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — Exact matching and flag
-behavior verified locally. The submitter tested both root-complex
-arrangements on hardware. |
-| 2. Fixes a real user-facing problem | **PASS** — The current code
-rejects the demonstrated route and can return `-EINVAL` to a configured
-user. |
-| 3. Serious crash, security, corruption, or deadlock | **FAIL** — The
-verified impact is loss of P2P functionality. The local stable rules
-independently admit device-ID additions. |
-| 4. Small and contained | **PASS** — Two added lines in one table. |
-| 5. No new feature or API | **PASS** — One hardware ID enables existing
-routing behavior. |
-| 6. Applies to this tree | **PASS** — Verified with the context-
-adjusted backport. |
-
-**9.3 Record:** The applicable exception is a device-ID addition to
-existing kernel support. The checked-out stable rules expressly allow
-this as an independent basis for inclusion. [Stable rules, line
-15](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
-
-**9.4 Record:** Backport the Alibaba entry alone to v7.3.6 using the
-verified local context.
+- **9.3 Record:** The documentation-fix exception applies. This is a
+  missing memory-lifetime precondition with a demonstrated reason for
+  callers to observe it.
+- **9.4 Record:** Backport the upstream documentation hunk to v7.3.6 on
+  its technical merit.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification actions and results |
 |---|---|
-| 1 | Located the commit by subject with a path-limited `git log`. `git
-show` verified the SHA, author, committer, complete message, four
-trailers, and reported hardware test. |
-| 2 | `git show --numstat --patch` confirmed one hunk, +2/−0. Read the
-parent and local table, flag, host comparison, and map-type branches. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, and `git merge-base --is-ancestor`. Verified the table’s v5.4
-origin, the local vendor definition, the absence of the Zhaoxin commit
-from HEAD, and the content of its six-line diff. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four messages from
-the saved mailbox. Direct archive requests returned 403 or 503 on some
-endpoints. The mailbox and an independent archive supplied the original
-thread. The stable mirror’s subject search returned no matches, while
-its broader search encountered a bot challenge. |
-| 5 | Used `git grep` and source reads to trace the table through both
-direct callers of `calc_map_type_and_dist()`, the distance wrapper, NVMe
-target namespace setup, and the configfs return path. Checked
-neighboring table entries and configfs permissions. |
-| 6 | Checked `git describe HEAD`, `git rev-parse HEAD`, Makefile
-version fields, local file history, and the current source. Tested the
-original diff, three-way file merge, and adjusted diff. Only the
-adjusted diff applied cleanly. |
-| 7 | Checked the PCI and P2PDMA `MAINTAINERS` entries, the last 20
-path-limited PCI commits, and the P2PDMA history. |
-| 8 | Compiled the original and adjusted local table and matching
-functions in a harness with simulated bridge identities. **Seven checks
-passed on each version**, covering same-host and cross-host Yitian
-matches, a different Alibaba device, a different vendor, an unlisted
-peer, and an existing same-host restriction. This tested software
-matching. A full kernel build and local Yitian hardware run were not
-performed. |
-| 9 | Read the checked-out stable rules, verified upstream ancestry
-against `v7.4-rc1`, and ran `checkpatch.pl` on the upstream patch. It
-reported zero errors and zero warnings. |
+| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
+version. Located the matching upstream commit with a path-limited
+subject search on `origin/master`, then checked its full message and
+trailers. The checkout has no project-specific memory directory. |
+| 2 | Inspected `git show --numstat --patch` and `git diff --check`.
+Confirmed a single five-line comment addition and no whitespace errors.
+|
+| 3 | Blamed the teardown comment, fence callback, and generic callback
+documentation. Inspected the predecessor before the field rename,
+checked release-tag ancestry, read the referenced and companion commits,
+and reviewed path-limited file, function, and author history. Checked
+maintainer roles against local `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Some b4 searches returned server
+errors, and direct web opens of lore failed. `lei` retrieved the threads
+and stable-archive results. It located both September postings where `b4
+-a` listed only the September 14 series. Checked reviewer replies, the
+reporter’s test account, recipients, and the stable discussion for the
+companion. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to enumerate callers, trace hardware completion and the sync-
+file reader, compare both fence ops, and verify Panthor’s wait and name
+cleanup against blame and `efe24898485c`. |
+| 6 | Compared relevant checked-out files with `HEAD`. Ran application
+checks against the working tree, index, and an isolated copy of the
+`HEAD` file. The standard hunk passed. The 20-line-context hunk failed
+at the verified run-queue difference. Applied the standard hunk to the
+isolated copy and rendered `drm_sched_fini()` with `scripts/kernel-doc
+-Werror`. |
+| 7 | Checked scheduler Kconfig and Makefile wiring, `MAINTAINERS`, and
+the latest 20 path-limited scheduler commits. |
+| 8 | Checked the ioctl dispatcher, RCU-protected string copy, scheduler
+completion path, Panthor teardown, and archived KASAN report.
+**Unverified:** production frequency, affected-user count, and whether
+any specific v7.3.6 driver still violates the rule. |
+| 9 | Checked the local stable rules and confirmed upstream ancestry.
+The documentation render was tested locally. No kernel runtime or
+hardware test was run for this comment-only change. |
 
 **YES**
 
- drivers/pci/p2pdma.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/scheduler/sched_main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index f7e1e90d015af..19dbc98c4cb9d 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -576,6 +576,8 @@ static const struct pci_p2pdma_whitelist_entry {
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1006, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1007, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1008, 0},
-+	/* Alibaba T-HEAD Yitian 710 CPU */
-+	{PCI_VENDOR_ID_ALIBABA, 0x8000, 0},
- 	{}
- };
- 
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+index 627c151af0dde..61f95d330e1eb 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -1214,6 +1214,11 @@ static void drm_sched_cancel_remaining_jobs(struct drm_gpu_scheduler *sched)
+  * is implemented, all jobs will be canceled through it and afterwards cleaned
+  * up through &struct drm_sched_backend_ops.free_job. If cancel_job is not
+  * implemented, memory could leak.
++ *
++ * The user must wait one RCU grace period between signaling the last hardware-
++ * fence and calling this function because the timeline name returned by
++ * scheduler fences must stay valid until all readers have exited their RCU read
++ * side critical section.
+  */
+ void drm_sched_fini(struct drm_gpu_scheduler *sched)
+ {
 -- 
 2.53.0
 
