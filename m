@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873993;
-	b=IVJ8+cbptcxDgWUj/zsH1SVWABlHu1N/qpyTL3ZsQ8IPP8Zn3xp3BjqvSWpRHlNEO49G
-	 hYAi3OS/aVb+Vl05WoZ/uFIzRyecKnzLqn3nwy4iyv372GVM2zP/dAROKr4IfRg9631KR
-	 WwASZVEKpAzxh2EpqLyCYOThMOMxZS0txWtDTs49GWPxtqlVC8yjQhpO3Kh/3V0HTeDNK
-	 xsdazoemCPun/w+ZBut1oDhIypB6O81P3oPu8475yt3kSbpDnti3QmN3seKS7+JpFG1Kg
-	 8tP6nbJaSvPA+Y4Idfhn3bCggQRRiZ2QtmN29s6ROQHwqkg0wJXUY2C7ULQRQVuPXyw==
+	t=1797873995;
+	b=HU/Upae4OZqmQ0k8rEkYdowDW5DFRViRpKgHvwdZLkPrD5rPrZL3X+tf/UfWhz0OQDcc
+	 Pa0XF+EIj++EZt5VbUO8di7k45nJni3NBTR2Y2cc2iPR26W0jfA/G9a1w+p7c/sFn9Dl6
+	 FFZLRmDu/MUP7qpp0hx0DFFMG1bd0UjUfn/+ml8r4nKbhUOGlBVOUd3VMENrsoZ7gB+kr
+	 +Xy6be7/DV+NzcRhvVEv0/CU7sxmscc3+vv4+IPoOc0AQTLU3Z7lqLdjLFNXgkdfEPfn+
+	 l7/i/hk042fThnCOcBtdkxHPAzY9MS8r+g5KxjnG922FeuUTbG9n9eATxHkgqGSQ/nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873995;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DJzIs8bTBgDVdABiVTH50FXaxs6zo6vMgycCIOJQ7g8=;
-	b=4eAB3pwPtn6urIDRUI87gD9QOvZjWWC98+uoJrzM/oBZPW8hoOMVBQ+Gxdzg2tJ6rAij
-	 8PFyJifaU1HD7TKjACylyu7L+OEBJ7hJKRzYQ8DjCzg3AbZ7ewdKLE29/qLSTWWffINQX
-	 PlYixfZIqJNkf64Tr8/ynP4AGZc/S//Btdi2gUwt78qFl9cmus+BOnjKH/r82zUU34/Mo
-	 NugcQDOYM2SdLktX8DHwbyrVJTDZjxhsYWEzWpwymGN4YyMGd4KpDX8D9v04GCk6xq/EM
-	 wbfEyZSfU56naYLc9a8Xjyz7krB4jNryDIlYjldP7Xke8pcqibCFliY3GloJDAP7cmA==
+	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
+	b=5Dqh8TBDmxy13wxrHq5dwbhNu+qjfwpvVQtf5YQGb8HFiVTIouoRZnp0dKGenQkKXx+c
+	 91bPRw3Nv6xe6oY5g/FlgjqDnVtIziQxn6bU2nKeIENvXJSxowPyAk94+CkuDLkupJmFR
+	 E5AXD1a5j6QdgPaJT7Dw9hPYrEdXkSfXWj/YHkB8p47rSo5GMGDI+GZNyRDYWmINqfBXC
+	 wUCP/Y0gnLvFGTvJU1KhJM5QTF+Hv6CpnUJou7H/B4ZEVyi7YxnWwzT5jjOUOIm++BkxU
+	 6bzqrsJbWg2Y7Yw1KoJJA95tYfBiVcLLHFaERmUkZPCDIUat3Wrd3wNwLCnpmFTYgLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bswsny7L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 260466074FA4;
-	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606D660D51E6;
+	Mon, 21 Dec 2026 17:26:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bswsny7L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6BB91F000DC;
-	Mon, 21 Dec 2026 17:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbNpMZFf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C993D1F000DD;
+	Mon, 21 Dec 2026 17:26:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873993;
-	bh=DJzIs8bTBgDVdABiVTH50FXaxs6zo6vMgycCIOJQ7g8=;
+	s=k20260515; t=1797873995;
+	bh=fOORM7YAR0G5XT9Yctp9o8mWi5QPCrzoQk1L+2Q/yC8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bswsny7LPnamd3VcT1ARXnSSyflTz1Wrlt/U2L860YEyQZYxHlu5mEUbZP+5hYlhr
-	 LZraUwth7GXlBDMHUgo9lEJNvz/5saiROecT4g3/3i2QqjR7Tz1UsSAloL1h+z4Dqs
-	 0bwGc/8ogjv0REsS+bUtU+UsiKeQ2UVOA32bPldvnvRfLOUaJZJ6vNe96205D0Eb5K
-	 x4ORF4Q0vDiX1oCIbaiINANrcP1/Gl6zGOm+6rfjFSi7zKkEJMs5tGARnQN0vzHSQm
-	 kQOgYn0riJ0oWchGnhN4WrDItMNOMyoTm90cywDyykLtcGhzsI0sQbMrZpzZeUhxuh
-	 9p3H1JzHYAP+A==
+	b=KbNpMZFfqpeWUS4M/MUaLgdzr6v/LishT8ya5irW+NxlQOITMHsDsyPRnpFrmrjaw
+	 r1JiUrz0/UE7FZh2bR7J8e4yEKiX1st+Wi9KpEa95kpCTXRkBuqwhP3z2Ri/YAfzMn
+	 1KBMF0bDQ1BaWObBRrl7hNUx1JIx1cYhKD1Dudzzlk3VR9nDvvv7qEIUKXhnTM2UU3
+	 KNjhAPt9Y2DQE6rQ0bV/JW96G8xtPIWracWMN4Jgq5jFHsnquYPnapHhB4RZEwMk3r
+	 A83SHCKxAA7aIC0f7Uz3SoZUYbFJEgovOUzjxdPkRz574cL4bE8GurCWR16YJ4ewky
+	 OgYlnkcw99J6A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	patches@opensource.cirrus.com,
-	alsa-devel@alsa-project.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: wm8962: Fix regulator notifier and beep leaks on card re-bind
-Date: Mon, 21 Dec 2026 11:55:38 -0500
-Message-ID: <20261221171316.1184659-423-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: clear chunk paddr and size in ath12k_qmi_free_target_mem_chunk()
+Date: Mon, 21 Dec 2026 11:55:39 -0500
+Message-ID: <20261221171316.1184659-424-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,445 +76,374 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit b9e5343ba72a07a12d364e8ba6874e2a8fb617c6 ]
+[ Upstream commit a1af8645cf2dcdac5c6b3929e1dcb2274ca9f27e ]
 
-wm8962 registers its regulator disable notifiers and allocates its beep
-input device from the ASoC component probe, but the associated devres
-cleanup is tied to the underlying I2C device.
+paddr and size of a chunk are not cleared after the chunk is freed, which
+is safe now since the code checks vaddr only and it is properly cleared
+on free. However, leaving stale values can mislead diagnostics and future
+maintenance. Clear both to reduce such risk, this also aligns with
+ath12k_qmi_free_mlo_mem_chunk().
 
-These resources are only leaked when the sound card is unregistered and
-re-registered while the I2C device stays bound. On that path the
-component probe runs again and:
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
 
-- re-registers the same notifier_block on the still-registered
-  regulator notifier chain, which triggers
-
-    notifier callback wm8962_regulator_event_N already registered
-    WARNING: ... at kernel/notifier.c:23 notifier_chain_register
-
-  and corrupts the chain.
-
-- allocates and registers a new beep input device every time while
-  wm8962_free_beep() only clears the pointer, leaking the previous
-  input device and its sysfs/input node.
-
-Fix both:
-- Move the regulator notifier registration to wm8962_i2c_probe() so it
-  runs once per I2C device bind.
-
-- Allocate the beep device with input_allocate_device() and pair it
-  with the component lifecycle: input_free_device() on registration
-  failure and input_unregister_device() in wm8962_free_beep().
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-2-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `b9e5343ba72a` to the checked-out **v7.3.6** tree
-(`1a0388846138`). Each successful WM8962 card re-bind can leave another
-beep input device registered until the I²C codec detaches. The next
-component probe also attempts to register the same regulator notifiers
-again. The local driver matches the patch preimage byte for byte, the
-patch applies cleanly, and the patched driver object compiles.
-
-One claim in the commit message overstates the impact on this tree. The
-notifier core detects the duplicate, warns, and returns `-EEXIST` before
-modifying the chain. The input-device leak and repeated kernel warning
-justify the backport on their own. [Local notifier duplicate
-check](/home/sasha/linux-cve/kernel/notifier.c:22)
+**Backport `a1af8645cf2d` to the checked-out v7.3.6 tree.** The commit
+message overlooks a reader outside QMI. The ath12k PCI firmware coredump
+code uses a nonzero `paddr` to decide whether to copy a segment, then
+copies `size` bytes from `v.ioaddr`. QMI cleanup can leave precisely
+that descriptor with a nonzero `paddr`, a positive `size`, and a NULL
+`v.ioaddr`. Clearing the fields makes the dump skip a segment that has
+already been freed. This is a code-verified failure path. I found no
+report of this particular host fault in the patch discussion. [QMI
+cleanup](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2603) · [PCI coredump
+copy](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/pci.c:1431)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `ASoC: wm8962` · `Fix` · Align regulator-notifier and
-beep-device ownership with their respective lifetimes across card re-
-bind. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260913101531.2787654-2-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete commit trailers. The
-mailing-list review is recorded separately in phase 4. |
-| 1.3 Body | The author describes a sound card being unregistered and
-registered again while the codec stays bound to I²C. The symptoms are a
-duplicate-notifier warning and an additional registered input device.
-The message supplies the warning site and identifies the device-lifetime
-mismatch. It gives no affected version. |
-| 1.4 Hidden fix | The two lifetime fixes are explicit. The diff also
-fixes an error path omitted from the message: failed input registration
-previously cleared `wm8962->beep` and continued to create the writable
-`beep` attribute. Its store method passes that pointer to
-`input_event()`. [Beep registration and sysfs
-handler](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3336) |
+| 1.1 Subject | Subsystem `wifi: ath12k`. Action `clear`. The stated
+intent is to reset a target-memory chunk’s physical address and size
+after freeing it. |
+| 1.2 Tags | `Tested-on` WCN7850 hw2.0 PCI
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on` QCC2072 hw1.0 PCI
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
+trailer points to the [original
+submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
+memory-v1-2-0fef98dda614@oss.qualcomm.com). There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 Body | The author describes stale metadata, possible confusion
+during diagnostics, and consistency with MLO cleanup. The message gives
+no affected kernel version, observed symptom, or crash trace. |
+| 1.4 Hidden fix | The author’s virtual-address argument holds for QMI’s
+ordinary free and reuse checks. The local PCI coredump has a different
+validity check. That gives the change a standalone correctness benefit.
+|
 
-### Phase 2 — Diff and fix quality
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/wm8962.c`, with **28
-additions and 24 deletions** across four existing functions. Most of the
-notifier change moves the existing eight callback assignments and
-registration loop. |
-| 2.2 Hunk behavior | **1.** `wm8962_init_beep()` switches from I²C-
-device-managed allocation to explicit input allocation. **2.** On
-registration failure it frees the device, clears the pointer, and
-returns before creating the attribute. **3.** `wm8962_free_beep()`
-unregisters a successfully registered input device on component removal.
-**4.** `wm8962_probe()` drops notifier registration. **5.**
-`wm8962_i2c_probe()` performs it after regmap setup and device
-identification. A registration error now takes the supply-disable unwind
-path. |
-| 2.3 Mechanism | The regulator callbacks use the codec-private regmap,
-which already exists at the new registration site. Their lifetime can
-therefore follow the I²C bind. The beep input device carries component
-state and is created on each component probe, so its registration needs
-to end at component removal. [Notifier callback](/home/sasha/linux-
-cve/sound/soc/codecs/wm8962.c:98) · [Input ownership
-rules](/home/sasha/linux-cve/drivers/input/input.c:2363) |
-| 2.4 Quality and risk | The allocation, registration-failure, and
-removal paths follow the input API. Two details matter for review.
-First, a notifier registration failure, including `-ENOMEM`, now fails
-codec probe where the old code logged and continued. Second, beep
-teardown still cancels work before disconnecting the input device. The
-event callback can queue work, so cancellation alone does not guarantee
-a final drain while the input device remains registered. That ordering
-concern predates the patch. [Regulator registration](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Beep event
-callback](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3312) · [Work
-cancellation contract](/home/sasha/linux-cve/kernel/workqueue.c:4586) |
+| 2.1 Inventory | One file, `drivers/net/wireless/ath/ath12k/qmi.c`,
+**+16/−10**, one hunk. The only modified function is
+`ath12k_qmi_free_target_mem_chunk()`. |
+| 2.2 Before and after | `chunk` aliases `&ab->qmi.target_mem[i]`. For
+fixed memory the helper calls `iounmap()` and clears `v.ioaddr`. For
+coherent DMA it calls `dma_free_coherent()` with `prev_size`, `v.addr`,
+and `paddr`, then clears `v.addr`. The patch adds `paddr = 0` and `size
+= 0` after either release. The existing NULL-pointer `continue` still
+skips both stores for an already-empty entry. |
+| 2.3 Mechanism | The producer and consumer disagree about what marks a
+released descriptor. QMI clears the virtual pointer. Both PCI dump
+sizing and copying test the physical address. Clearing it on release
+makes both passes skip that entry. [Dump sizing](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1317) · [Dump
+copying](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
+| 2.4 Quality | The two stores occur after the release has consumed its
+arguments. A subsequent firmware request supplies a fresh size. The
+change adds no locking, allocation, or interface change. Its protection
+covers a dump examining a descriptor **after cleanup completes**. It
+supplies no synchronization for a copy already in progress. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | `a2ce64750e07` converted beep allocation to
-devres and removed explicit unregister, first released in **v3.9**.
-`0bb423f2eaaf` converted notifier registration to devres and removed the
-component-remove unregister loop, first released in **v5.1**. Both
-commits are ancestors of local `HEAD`. Blame also identifies
-`f4ee271709f0`, the later component-API conversion on the beep
-allocation line. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. The two
-origins above were identified by blame and path-limited history, then
-verified by inspecting their diffs. |
-| 3.3 File history | The recent local WM8962 history includes mutex-
-guard conversion, regcache error propagation, and DAI changes. The local
-file still contains both lifetime mismatches. The candidate is patch 1
-of 6. The five subsequent patches modify other codec files. |
-| 3.4 Author | Chancel Liu has prior WM8962 work, including
-`3ca507bf9961` on clock-register updates, and other ASoC card-lifecycle
-work including `de27e0cadcce`. The local `MAINTAINERS` entry lists Liam
-Girdwood and signatory Mark Brown for ASoC. [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | No prerequisite was identified. All called APIs
-exist locally, the complete driver preimage matches, and the individual
-patch compiles against this tree. |
+| 3.1 Blame | `d889913205cf` introduced ath12k’s pointer-only DMA
+cleanup, first present in v6.3. `48090fae676e` added MLO handling and
+`6757079c5890` added fixed-memory handling. The consequential PCI reader
+arrived later, in `a9b46dd2e483`, first present in v6.13. All four are
+ancestors of this checkout. |
+| 3.2 `Fixes` target | Inapplicable. The candidate has no `Fixes`
+trailer. Blame identified the producer and consumer independently. |
+| 3.3 File history | `303c017821d8` documents QMI allocation failure
+during resume and fixed an earlier crash by preserving the original DMA
+allocation size in `prev_size`. It establishes that resume can reach
+this cleanup path. Its crash trace is for a different fault. Recent
+local changes include `ecb517f97e62` and `42399be44b13` in fixed-memory
+assignment. |
+| 3.4 Author | Baochen Qiang is a regular ath12k contributor and
+authored the earlier resume fix. The local `MAINTAINERS` entry names
+Jeff Johnson as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 Dependencies | This is patch 2/3. Patch 1, `4e286c780d75`, changes
+the allocation retry threshold and is absent from `HEAD`. Patch 2 uses
+none of its additions and passes the local apply check independently.
+Patch 3, `f7f05c443361`, builds on this code for 64 KB alignment. |
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-Its revision search found v1, posted September 13, 2026, as patch 1/6.
-The retrieved thread contains Charles Keepax’s `Reviewed-by` and Mark
-Brown’s maintainer response. It contains no objection, requested
-revision, or stable nomination for this patch. [Original submission](htt
-ps://patch.msgid.link/20260913101531.2787654-2-chancel.liu@oss.nxp.com)
-· [Keepax
-review](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/15384.html) |
-| 4.2 Recipients | `b4 dig -w` confirmed Girdwood, Brown, Jaroslav
-Kysela, Takashi Iwai, Cirrus recipients, `linux-sound`, and `linux-
-kernel`. Keepax explicitly reviewed the WM8962 patch. [Original
-recipients](https://lists.openwall.net/linux-kernel/2026/09/13/381) |
-| 4.3 Bug report and testing | The author’s cover letter explicitly
-reports verification on **WM8962**. The commit link leads to the patch
-submission. The archive search found the series and its replies, with no
-separate incident report or affected-user count. [Author’s cover
-letter](https://lkml.iu.edu/2609.1/13343.html) |
-| 4.4 Series dependencies | The siblings address notifier ownership in
-WM8995, TLV320AIC31xx, and TLV320AIC3x, and beep ownership in CS42L52
-and CS42L56. Their diffs are independent of WM8962. [Series
-contents](https://lkml.iu.edu/2609.1/13343.html) |
-| 4.5 Stable discussion | Searches scoped to the stable list ID and to
-stable recipients found no matching discussion. Direct lore web access
-failed, but `b4` retrieved the original thread and the mailing-list
-mirrors corroborated it. Separate stable-list commentary remains
-unverified. |
-
-### Phase 5 — Code semantics and reachability
+### Phase 4 — Mailing list and external research
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `wm8962_init_beep()`, `wm8962_free_beep()`,
-`wm8962_probe()`, and `wm8962_i2c_probe()`. |
-| 5.2 Callers | `wm8962_probe()` calls beep initialization.
-`wm8962_remove()` calls beep cleanup. Both are ASoC component callbacks.
-The I²C core separately invokes `wm8962_i2c_probe()` through the
-registered I²C driver. These are probe/remove paths. [Component
-callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3587) · [I²C
-driver](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:4013) |
-| 5.3 Callees | The regulator helper registers on a blocking notifier
-chain and attaches successful cleanup to the consumer device. The input
-core publishes each successfully registered device and unregisters a
-managed device when its owner detaches. Clearing the driver’s pointer
-releases neither registration. [Regulator devres](/home/sasha/linux-
-cve/drivers/regulator/devres.c:646) · [Input
-registration](/home/sasha/linux-cve/drivers/input/input.c:2436) |
-| 5.4 Reachability | The local Freescale machine driver supports
-`fsl,imx-audio-wm8962` and registers its card against the platform
-device. ASoC card unbind removes the component from the card. A
-subsequent card bind probes it again. The codec’s I²C device can stay
-bound throughout. The driver-core manual bind/unbind attributes have
-mode `0200`. [Machine driver](/home/sasha/linux-cve/sound/soc/fsl/fsl-
-asoc-card.c:1374) · [ASoC card teardown](/home/sasha/linux-
-cve/sound/soc/soc-core.c:1944) · [Driver-core
-permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Similar patterns | Local source searches confirmed the same
-managed beep-allocation pattern in CS42L52 and CS42L56 and managed
-notifier calls in the three sibling regulator drivers. |
-
-### Phase 6 — Local-tree applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, confirmed by
-the Makefile. Local WM8962 still allocates the managed beep device at
-line 3358, clears its pointer at line 3396, and registers managed
-notifiers from component probe at line 3546. [Beep
-allocation](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3358) ·
-[Beep removal](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3396) ·
-[Notifier registration](/home/sasha/linux-
-cve/sound/soc/codecs/wm8962.c:3546) |
-| 6.2 Backport difficulty | **Clean apply.** The local blob and
-candidate preimage are both `8a9598161b357`. `git apply --check
---verbose` succeeded. An isolated build of the patched `wm8962.o`
-succeeded with ASoC, WM8962, input, I²C, and regulator support enabled.
+| 4.1 Submission and revisions | `b4 dig` matched by exact patch ID.
+`-a` found v1. The six-message thread contains a series review from
+Rameshkumar Sundaram and an upstream application reply from Jeff
+Johnson. I found no objection, requested revision, or stable nomination
+in that thread. [Original thread and replies](https://lore-
+kernel.gnuweeb.org/linux-wireless/179035001448.3875741.87162184549082837
+54.b4-ty@oss.qualcomm.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson
+`<jjohnson@kernel.org>`, `linux-wireless@vger.kernel.org`, and
+`ath12k@lists.infradead.org`. The maintainer and both lists match the
+local `MAINTAINERS` entry. |
+| 4.3 Bug report | The commit links to the patch submission. The thread
+supplies no independent report, affected-user count, or hardware
+reproduction of the post-cleanup coredump fault. |
+| 4.4 Series context | Patch 1 changes per-device retry thresholds.
+Patch 3 addresses the firmware crash attributed to exhausting TLB
+entries by aligning allocations to 64 KB. Patch 2’s independently
+identifiable effect is on the **host’s handling of freed descriptors**.
+[Series discussion](https://lore-kernel.gnuweeb.org/linux-wireless/17903
+5001448.3875741.8716218454908283754.b4-ty@oss.qualcomm.com/T/) |
+| 4.5 Stable discussion | Direct lore web queries returned HTTP 403. The
+stable-list mirror returned no exact-subject match. A broader function-
+name search returned a release diff with the helper in hunk context. I
+found no stable-specific technical argument for or against this change.
 |
-| 6.3 Equivalent fix | Path-limited history and direct source inspection
-found no equivalent local fix. The checkout’s default `.config` disables
-ASoC, so the compile check explicitly enabled the affected configuration
-in a temporary build directory. |
 
-### Phase 7 — Subsystem context
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the WM8962 ASoC codec
-driver. The patch changes no ASoC, regulator, or input core code. [Codec
-configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2679) |
-| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
-October 2026 fixes for powerdown GPIOs, runtime-PM unbind, clocking, and
-timer removal. This driver’s two ownership conversions date back
-substantially further, as established in phase 3. |
+| 5.1 Modified function | `ath12k_qmi_free_target_mem_chunk()` alone.
+The MLO free helper and allocator visible in the supplied context are
+unchanged. |
+| 5.2 Callers | Five direct call sites exist in local `qmi.c`:
+`ath12k_qmi_alloc_chunk()` on a large allocation failure,
+`ath12k_qmi_alloc_target_mem_chunk()` on unwind,
+`ath12k_qmi_assign_target_mem_chunk()` on assignment error,
+`ath12k_qmi_deinit_service()` on teardown, and
+`ath12k_qmi_free_resource()`. The last wrapper has no in-tree caller in
+this checkout. |
+| 5.3 Callees | MLO entries go to `ath12k_qmi_free_mlo_mem_chunk()`.
+Ordinary entries use `iounmap()` or `dma_free_coherent()`. The virtual
+addresses share a union, so clearing `v.addr` also leaves the dump’s
+`v.ioaddr` NULL. [Descriptor definition](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.h:93) |
+| 5.4 Reachability | The firmware memory-request callback sets the
+segment count, type, and size before assignment or allocation. Error
+cleanup frees existing segments while those entries remain within
+`mem_seg_count`. Separately, an eligible MHI crash notification queues
+reset work. `ath12k_core_reset()` calls `ath12k_coredump_collect()`,
+which dispatches to the PCI dump. The worker requires
+`ATH12K_FLAG_QMI_FW_READY_COMPLETE`. A previously initialized device can
+retain that flag across the suspend/resume power cycle. Thus the
+relevant case is a firmware dump following allocation unwind on a
+previously ready device. I found no direct unprivileged userspace entry
+point. [QMI request](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [MHI
+notification](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mhi.c:151) · [Reset
+worker](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/core.c:1661) |
+| 5.5 Similar patterns | The MLO free helper already zeros both fields
+on its release path. Inside ordinary QMI allocation, reuse requires a
+live virtual pointer. The firmware-response path omits segments for a
+delayed retry. The PCI dump is the decisive additional reader: it
+explicitly includes host DDR, M3 dump, and pageable regions. [Dump type
+mapping](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/coredump.c:12) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile independently gives `7.3.6`. The local tree
+contains both the pointer-only cleanup and the physical-address-gated
+PCI copy. |
+| 6.2 Apply check | `git apply --check --verbose` succeeded against the
+working tree and `--cached --check` succeeded against the index. The
+sole hunk applied at line 2603 with a one-line offset. No backport
+adjustment is needed. |
+| 6.3 Alternate fixes | The earlier `prev_size` fix is present and
+protects the DMA free length. Inspection of the current producer and
+consumer confirms that the stale-`paddr` condition persists. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** The changed code
+manages firmware memory for the Qualcomm ath12k Wi-Fi driver. The
+concrete reader identified here is PCI coredump collection. |
+| 7.2 Activity | The last 20 local ath12k commits include IRQ cleanup,
+DMA fixes, RX/TX fixes, and resource-leak repairs. The subsystem is
+actively maintained. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems using a WM8962 codec. Its driver depends
-on I²C and input. The duplicate-notifier warning additionally requires
-regulator support. With regulator support disabled, the notifier helper
-is a successful stub. [Codec Kconfig](/home/sasha/linux-
-cve/sound/soc/codecs/Kconfig:2679) · [Regulator stub](/home/sasha/linux-
-cve/include/linux/regulator/consumer.h:608) |
-| 8.2 Trigger | Card unbind/re-bind while the I²C device stays attached.
-Each additional successful beep registration leaves another device
-behind in the old code. This requires a lifecycle transition beyond
-ordinary playback. I verified an administrator-accessible route.
-Unprivileged reachability and field frequency are unverified. |
-| 8.3 Severity | **MEDIUM for the demonstrated re-bind failure:**
-persistent extra input devices and a repeatable kernel warning. The
-separate registration-error path can expose a sysfs handler with a null
-input pointer, a higher-consequence defect established by inspection. I
-found no corresponding crash report. The duplicate-notifier branch
-returns before changing chain links. [Input pointer
-use](/home/sasha/linux-cve/drivers/input/input.c:391) · [Notifier
-guard](/home/sasha/linux-cve/kernel/notifier.c:22) |
-| 8.4 Risk–benefit | **Moderate benefit, low regression risk.** The fix
-removes a recurring device leak and warning on affected hardware. The
-main behavior change to weigh is failure of I²C probe if notifier setup
-fails. The driver already has the supply-disable unwind, and devres
-releases previously registered notifiers. [Probe
-unwind](/home/sasha/linux-cve/sound/soc/codecs/wm8962.c:3885) · [Driver-
-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 8.1 Population | The demonstrated consumer is present on ath12k PCI
+systems built with `CONFIG_ATH12K_COREDUMP`. WCN7850 hw2.0 is one local
+hardware entry with suspend support and a configured firmware dump size.
+[Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:53) · [WCN7850
+parameters](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:450) |
+| 8.2 Conditions | Cleanup must release a dumpable segment with a
+nonzero DMA address, and dump collection must inspect it before it is
+repopulated. Those operations may run sequentially. The frequency of
+that combination and an unprivileged trigger remain unverified. |
+| 8.3 Severity | **HIGH, conditional host fault.** Given that descriptor
+state, the PCI code counts a freed segment and passes a NULL source with
+a positive length to `memcpy_fromio()`. A kernel fault during device
+recovery is the code-derived consequence. I found no field trace of this
+exact sequence. |
+| 8.4 Trade-off | The benefit is narrow but material: a firmware failure
+should not cause the host dump collector to read through NULL.
+Regression risk is low. The patch invalidates metadata only after a real
+release, and the next memory request refreshes the size. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** verified local lifetime mismatch, accumulating
-registered devices, duplicate warning, additional error-path correction,
-author-reported WM8962 verification, independent review, exact preimage,
-clean application, and successful object build. **Against:** hardware-
-specific scope, a card-lifecycle trigger, and stricter notifier-error
-handling. **Unresolved:** field frequency, separate stable discussion,
-and runtime behavior under concurrent beep activity during teardown. I
-did not perform a local hardware test. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
-targeted lifetime fixes, supported by the API contracts, author’s WM8962
-verification, and local build. **2. Real user-visible bug — PASS**,
-stale input registrations and kernel warnings. **3. Important issue —
-PASS**, a repeatable resource leak and a separate unsafe error path.
-**4. Small and contained — PASS**, one file and 52 changed lines, much
-of it moved code. **5. No new features or APIs — PASS. 6. Applies to the
-local tree — PASS**, exact preimage and clean apply. [Local stable
+**9.1 Record:** Evidence for backporting includes an existing consumer
+of the stale value, an identified host-fault path, two reported hardware
+tests, subsystem review, and a clean standalone apply. The limiting
+evidence is the optional coredump configuration, the specific ordering
+required, and the lack of a reported instance of this exact fault.
+Runtime frequency and independent hardware reproduction remain unknown.
+
+**9.2 Record:** Applying the local [stable kernel
 rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:6) |
-| 9.3 Exceptions | None needed. This qualifies as a driver bug fix under
-the ordinary stable rules. |
-| 9.4 Decision | Backport the standalone WM8962 change to v7.3.6. The
-local evidence supports that decision without relying on notifier-chain
-corruption or a security claim. |
+rules.rst:7) gives the following assessment.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The stores follow release and
+agree with the reader’s validity check. The author records tests on two
+PCI devices. |
+| Fixes a real bug affecting users | PASS | After completed cleanup, the
+PCI dump can treat a freed descriptor as live and copy from its NULL
+virtual address. |
+| Important issue | PASS | The invalid copy can fault the host kernel
+during firmware crash recovery. |
+| Small and contained | PASS | One helper, one file, +16/−10, with two
+substantive stores. |
+| No new feature or API | PASS | Only internal cleanup state changes. |
+| Applies to the local tree | PASS | Both apply checks succeeded without
+edits. |
+
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** The existing PCI coredump reader gives this commit
+sufficient standalone technical merit for v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the exact candidate by a path-limited subject
-  search, read its full message and trailers, and compared its claims
-  with the driver and notifier core.
-- **Phase 2.** Read the complete diff and `--numstat`, the affected
-  driver functions, the regulator callback and unwind, input
-  registration/free contracts, and the workqueue cancellation contract.
-  These establish the five hunk effects and both teardown and probe-
-  error considerations.
-- **Phase 3.** Ran targeted `git blame`, path-limited pickaxe, file
-  history, function-name and author searches. Inspected both conversion
-  diffs. `git merge-base --is-ancestor` confirmed both origins in `HEAD`
-  and established the first-release boundaries using the adjacent
-  release tags.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
-  12-message thread, including the cover letter, Keepax review, and
-  Brown response. Direct web fetches failed. The original submission and
-  review were independently readable in the mailing-list mirror.
-  Separate stable-list queries returned no match.
-- **Phase 5.** Semcode was unavailable. Searched the local sources and
-  read the machine-driver, ASoC, I²C, regulator, input, sysfs, and
-  workqueue call paths. Checked the five sibling drivers and compared
-  their series diffs.
-- **Phase 6.** Checked the tag, Makefile, `HEAD`, file history, preimage
-  hash, and `git apply --check`. Built the candidate source in
-  isolation, verified its postimage hash `ea984b81297ac`, confirmed the
-  x86-64 object and its input/regulator symbol references, and checked
-  that the tracked driver remained clean.
-- **Phase 7.** Read codec Kconfig, Kbuild, and `MAINTAINERS`, and
-  inspected the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked bind/unbind permissions, actual notifier and stub
-  behavior, input publication and removal, the sysfs pointer use, and
-  probe-failure cleanup. **Unverified:** local hardware reproduction, an
-  unprivileged re-bind route, affected-user count, and a runtime crash.
-- **Phase 9.** Compared the verified scope, behavior, test evidence, and
-  applicability with the checked-out `Documentation/process/stable-
-  kernel-rules.rst`.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `HEAD`, Makefile, and project
+instructions. The matching project directory had no `memory/` index.
+Path-limited subject searches located upstream `a1af8645cf2d` on
+`origin/master`. `git show` confirmed the supplied body, trailers, and
+blob IDs. |
+| 2 | `git show --numstat` and the full diff confirmed one file, one
+hunk, +16/−10. Read the descriptor union and the complete free, reuse,
+allocation, and assignment paths. |
+| 3 | Ran line-limited blame on QMI cleanup and the PCI copy. Inspected
+the introducing commits, the earlier resume fix, and both neighboring
+series commits. Used `git merge-base --is-ancestor` against `HEAD` and
+release tags to verify presence and release boundaries. Path-limited
+file, author, and function-history searches established the related
+changes and maintainer context. |
+| 4 | Ran `b4 dig -c a1af8645cf2d`, `-a`, `-w`, and `-m`. Read the six-
+message mbox and the mirrored thread. Followed the commit link and
+searched for bug reports and stable discussion. The direct web fetch
+failed, and the mirror supplied the thread and stable search results. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
+inspection identified the five direct call sites, the unused wrapper,
+QMI response handling, and the two PCI `paddr` checks. Traced MHI
+callback registration, reset work, firmware-ready flag handling, PCI
+dispatch, and dump type selection. |
+| 6 | `git describe HEAD`, the release commit subject, and the Makefile
+agreed on v7.3.6. Checked the relevant files against `HEAD`, ran
+working-tree and index apply checks, and inspected local history for
+equivalent fixes. Both apply checks passed. |
+| 7 | Read the ath12k `MAINTAINERS` and Kconfig entries and the last 20
+path-limited subsystem commits. |
+| 8 | Inspected suspend/resume, MHI power transitions, reset
+eligibility, segment-count assignments, dump sizing, and the final copy.
+These establish the conditional invalid read. **Unverified:** field
+frequency, an unprivileged trigger, and a hardware occurrence of the
+exact ordering. I did not build or run the patch on hardware. |
+| 9 | Checked the local stable rules against the candidate’s scope,
+reported testing, local applicability, and the verified
+producer/consumer mismatch. The separate firmware-alignment fix was
+excluded from the benefit assessment. |
 
 **YES**
 
- sound/soc/codecs/wm8962.c | 52 +++++++++++++++++++++------------------
- 1 file changed, 28 insertions(+), 24 deletions(-)
+ drivers/net/wireless/ath/ath12k/qmi.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/sound/soc/codecs/wm8962.c b/sound/soc/codecs/wm8962.c
-index 4cfafb5e43a58..5e718eb7ccb75 100644
---- a/sound/soc/codecs/wm8962.c
-+++ b/sound/soc/codecs/wm8962.c
-@@ -3355,7 +3355,7 @@ static void wm8962_init_beep(struct snd_soc_component *component)
- 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
- 	int ret;
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index ac62f1a9eba1f..6ac78db67b8eb 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -2602,27 +2602,33 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
+ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ {
+ 	struct ath12k_hw_group *ag = ab->ag;
++	struct target_mem_chunk *chunk;
+ 	int i, mlo_idx;
  
--	wm8962->beep = devm_input_allocate_device(component->dev);
-+	wm8962->beep = input_allocate_device();
- 	if (!wm8962->beep) {
- 		dev_err(component->dev, "Failed to allocate beep device\n");
- 		return;
-@@ -3376,8 +3376,10 @@ static void wm8962_init_beep(struct snd_soc_component *component)
- 
- 	ret = input_register_device(wm8962->beep);
- 	if (ret != 0) {
-+		input_free_device(wm8962->beep);
- 		wm8962->beep = NULL;
- 		dev_err(component->dev, "Failed to register beep device\n");
-+		return;
+ 	for (i = 0, mlo_idx = 0; i < ab->qmi.mem_seg_count; i++) {
+-		if (ab->qmi.target_mem[i].type == MLO_GLOBAL_MEM_REGION_TYPE) {
++		chunk = &ab->qmi.target_mem[i];
++
++		if (chunk->type == MLO_GLOBAL_MEM_REGION_TYPE) {
+ 			ath12k_qmi_free_mlo_mem_chunk(ab,
+-						      &ab->qmi.target_mem[i],
++						      chunk,
+ 						      mlo_idx++);
+ 		} else {
+ 			if (test_bit(ATH12K_FLAG_FIXED_MEM_REGION, &ab->dev_flags) &&
+-			    ab->qmi.target_mem[i].v.ioaddr) {
+-				iounmap(ab->qmi.target_mem[i].v.ioaddr);
+-				ab->qmi.target_mem[i].v.ioaddr = NULL;
++			    chunk->v.ioaddr) {
++				iounmap(chunk->v.ioaddr);
++				chunk->v.ioaddr = NULL;
+ 			} else {
+-				if (!ab->qmi.target_mem[i].v.addr)
++				if (!chunk->v.addr)
+ 					continue;
+ 				dma_free_coherent(ab->dev,
+-						  ab->qmi.target_mem[i].prev_size,
+-						  ab->qmi.target_mem[i].v.addr,
+-						  ab->qmi.target_mem[i].paddr);
+-				ab->qmi.target_mem[i].v.addr = NULL;
++						  chunk->prev_size,
++						  chunk->v.addr,
++						  chunk->paddr);
++				chunk->v.addr = NULL;
+ 			}
++
++			chunk->paddr = 0;
++			chunk->size = 0;
+ 		}
  	}
  
- 	ret = device_create_file(component->dev, &dev_attr_beep);
-@@ -3393,7 +3395,10 @@ static void wm8962_free_beep(struct snd_soc_component *component)
- 
- 	device_remove_file(component->dev, &dev_attr_beep);
- 	cancel_work_sync(&wm8962->beep_work);
--	wm8962->beep = NULL;
-+	if (wm8962->beep) {
-+		input_unregister_device(wm8962->beep);
-+		wm8962->beep = NULL;
-+	}
- 
- 	snd_soc_component_update_bits(component, WM8962_BEEP_GENERATOR_1, WM8962_BEEP_ENA,0);
- }
-@@ -3525,34 +3530,12 @@ static void wm8962_free_gpio(struct snd_soc_component *component)
- static int wm8962_probe(struct snd_soc_component *component)
- {
- 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
--	int ret;
- 	struct wm8962_priv *wm8962 = snd_soc_component_get_drvdata(component);
- 	int i;
- 	bool dmicclk, dmicdat;
- 
- 	wm8962->component = component;
- 
--	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
--	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
--	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
--	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
--	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
--	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
--	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
--	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
--
--	/* This should really be moved into the regulator core */
--	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
--		ret = devm_regulator_register_notifier(
--						wm8962->supplies[i].consumer,
--						&wm8962->disable_nb[i]);
--		if (ret != 0) {
--			dev_err(component->dev,
--				"Failed to register regulator notifier: %d\n",
--				ret);
--		}
--	}
--
- 	wm8962_add_widgets(component);
- 
- 	/* Save boards having to disable DMIC when not in use */
-@@ -3742,6 +3725,27 @@ static int wm8962_i2c_probe(struct i2c_client *i2c)
- 
- 	regcache_cache_bypass(wm8962->regmap, false);
- 
-+	wm8962->disable_nb[0].notifier_call = wm8962_regulator_event_0;
-+	wm8962->disable_nb[1].notifier_call = wm8962_regulator_event_1;
-+	wm8962->disable_nb[2].notifier_call = wm8962_regulator_event_2;
-+	wm8962->disable_nb[3].notifier_call = wm8962_regulator_event_3;
-+	wm8962->disable_nb[4].notifier_call = wm8962_regulator_event_4;
-+	wm8962->disable_nb[5].notifier_call = wm8962_regulator_event_5;
-+	wm8962->disable_nb[6].notifier_call = wm8962_regulator_event_6;
-+	wm8962->disable_nb[7].notifier_call = wm8962_regulator_event_7;
-+
-+	/* This should really be moved into the regulator core */
-+	for (i = 0; i < ARRAY_SIZE(wm8962->supplies); i++) {
-+		ret = devm_regulator_register_notifier(wm8962->supplies[i].consumer,
-+						       &wm8962->disable_nb[i]);
-+		if (ret != 0) {
-+			dev_err(&i2c->dev,
-+				"Failed to register regulator notifier: %d\n",
-+				ret);
-+			goto err_enable;
-+		}
-+	}
-+
- 	ret = wm8962_reset(wm8962);
- 	if (ret < 0) {
- 		dev_err(&i2c->dev, "Failed to issue reset\n");
 -- 
 2.53.0
 
