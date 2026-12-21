@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874330;
-	b=VzO8wagYXF2S/+elf8g5xlu/S93XFcgn78FV0rMM+gLf4PHj6UaBJc6/VVzR1s4wJpLM
-	 uYTJUikN67x58OxLpEHtayKu2LTMUTdoKQonOop0pw3yvd3+oIV5qbDndpeFcytVsv31U
-	 MwTOneHAekIBCA6WL9AzBKDDmNm7EyJRi1o/e5F+AQdDKunrUfuZxS/+N9+hvpOGJrLK4
-	 NUHCgRZvClA8tqtIouW8Mb8vXk33BUNIOJKV+K/akrsxF6MO2FlYR27ywwG6aRa84z3V+
-	 B/MXMofrHA5WnkywhwORSRQuFtIFkIWLVAdeOgncWlwuTLYjwOGKMhSCCv3poHaspjg==
+	t=1797874332;
+	b=Pz/4uOSCgb7ixHKTmZ/HCEgMBjfFlZfBSUrdbe/SAVh9ibbtK1T/6FL72STZA7nA7Mvv
+	 ClkBi01mPoeUu9rc61mghh/DO486ANRxOz36xhvgnlO70nUH/Es9XB0pM0cZOarVh+WJy
+	 v0BwkvnAq+iegrBSTpstPHPqnz6PBsuxYQRZqh+XIVPqwHCg+Cw3JJoKOLr4lVIBfvq4q
+	 akPxBxZG6hYtaGF4GsRpoCMznd3npguXWhvyYW4vF0vABmhvkVpfp/m1UVpK4ex66VwRK
+	 TtIQ/x/nNh6DddldEwDrBLRw4DIr/gKStWla2XHOFoE4PxbcIHoJDvpug4QgMjS7iCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=GSLIXdJ2aqnVSNk6KTH0Oz1rZ/gRrXopR/6Xin/JVrY=;
-	b=hclHhTaBlgPDKZp4r5NriEoAWAAheOUSqUxZtBaY1dfNI+LXwEUzeYksbtBRTvpwhJCc
-	 eG5nmLo99cB4LN5uCg4OuEYtpevK6Q0Q3KF/kZiohqR9SgiD8iGGjpq4HQ3d04ng2PmdR
-	 t3iNkCTnweMYtWfqrvRAf6atBsqZBb3BJrfjMtm192X7yGj8Rfr1MEKEMWDSCFi3M23Bu
-	 wzOK5VwtFadUg7qfraculng/t29SlDv5TFg+eUpU/1ND7QoTt0L3hUnlLlzYyEliLO8Hx
-	 nDj66LM2ffaq3LoYKQooSfsRYSH7ftkxJzxhtDJBL11sSHMxhAGgj1fKwKL/bKumNwA==
+	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
+	b=pDyc3ffewDHTiKRqo/ye83FnsNGsY4WffgHw5BaweouIuFO5j1tj8vm0uW36KHBWFOO4
+	 zLXAPqQgy9qN6oKcGoP+5TlysGs5946SGS5lHUK5ysuHEX/ZMC5XqOOh9dKi8S/Ocr+HJ
+	 mqnonP2rTDrpmSNarppk39unbElKQk/6YQR9oS9HX/cBkomSGMw0C+H1Hul/T+lVcfWm5
+	 uq9zhgyhjd8SSBuC9OPR0saNOlf7GRc1xKBBd9ZJqxjqiJYP4wZg4Yr9f5fsdbZYJ2zP5
+	 r+oQyVcm4lePHFBVqhXjCWRTNYiZn1HaWVOHi/bLtk2NeQGj7ofqQY7FLVDrEaLeIXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzxQ3ELs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DEC6108ED3;
-	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C8609BFCB;
+	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzxQ3ELs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65371F000DE;
-	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01911F000DB;
+	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874329;
-	bh=GSLIXdJ2aqnVSNk6KTH0Oz1rZ/gRrXopR/6Xin/JVrY=;
+	s=k20260515; t=1797874332;
+	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LzxQ3ELsd5MA2A1RLEFaLp6e/XHQveEm5RcoVuRVZXlP1QdZW/JM8nGqucbNRgzkt
-	 dmjZFBHoro0/nrYIUcMfUmmr9lLpKnjd91N/2ZURefpeIv1R7XluNb4VRFlGXPOFJy
-	 wglNRC7qsKTlim/qdHanb0rH0q+YThQd4TxmBRT9vsOI+eoWCQRj2376qkzOTtkCYK
-	 k0Adig8AzHuP219LZn+qX66MKhyi5q5zIOGe4RBtlDuJEiNeTqlMehU3SPuDb+xSpB
-	 2C+E+zmCx/UV/T70qEk/M7/w4ff93743/gqWqk3S1JG31iH7zNel8LENYnJGhmfVgJ
-	 aoZMNf90cwSUg==
+	b=BVEJLIYMuiuJtomdw3AizR7rF2b64p36u3tUsdDw0+sfmvR3ZAvVZ44Yc1yu17ueB
+	 oF/5A/SPhN73J7r9gj6HUUWKDH31YZ/HzJJYYvGeqC0eyW6Jqz6mSt+5Dqthr1KZpK
+	 iwcUsVlrwWZ+hJkf8yZMIJ/UDDNrJyd5nLe4kf325beMWpu5zNzaB2Z+e8GkZzb8oX
+	 Mg8d2emas/ub6dFdo282WSMSvVuaoxWNXBbPKYN+TFv4gBjiNrPTTJptGmYKMD8gcu
+	 odSCHIaRrLKKr6AQNd8DNEsNLzyoqiP09hLEgX84GHI0qrC3yyV4pB0HVN779hNCo7
+	 hsJEQtN+IMJLw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antheas Kapenekakis <lkml@antheas.dev>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86: oxpec: Add OneXPlayer 3 quirk
-Date: Mon, 21 Dec 2026 11:58:38 -0500
-Message-ID: <20261221171316.1184659-603-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: uninline ar9003_paprd_create_curve() helpers
+Date: Mon, 21 Dec 2026 11:58:39 -0500
+Message-ID: <20261221171316.1184659-604-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,173 +75,340 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Antheas Kapenekakis <lkml@antheas.dev>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 493f34eacd779e6551e5405440008ea5488c22b0 ]
+[ Upstream commit 763b13f622e2758726e8e3ecaef819db8fa0430a ]
 
-The OneXPlayer 3 is a new Intel device by OneXPlayer. It uses the same
-registers as the G1 Intel edition. So, add a quirk for it. Battery
-bypass, capacity limits, fan curves, fan tachometer, and turbo button
-override were confirmed to work.
+ar9003_paprd_create_curve() calls the two helpers, but
+if they get inlined the stack can exceed 1k with clang,
+causing warnings/errors. Mark the two helpers to not be
+inlined due to stack ("noinline_for_stack") to fix that.
 
-Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
-Reviewed-by: Derek J. Clark <derekjohn.clark@gmail.com>
-Link: https://patch.msgid.link/20260920190438.3444923-2-lkml@antheas.dev
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Link: https://patch.msgid.link/20261103164331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# platform/x86: oxpec: Add OneXPlayer 3 quirk (upstream 493f34eacd779),
-checked against v7.3.6
+The checked-out **Linux v7.3.6** tree has a reproducible Clang build
+failure that commit `763b13f622e2` fixes. With ath9k enabled, generic
+KASAN enabled, KASAN stack instrumentation disabled, and a 1,024-byte
+frame limit treated as an error, Clang 21.1.8 rejected
+`ar9003_paprd_create_curve()` with a **1,032-byte frame**. After
+applying the patch, the caller used **112 bytes**, the larger helper
+used **984 bytes**, and the object compiled. [Compiler
+error](/tmp/ath9k-stack-uvQo5C/strict.before.log:1) · [Patched frame
+measurements](/tmp/ath9k-stack-uvQo5C/kasan_nostack.after.su)
 
-**Verdict: YES.** This is a 7-line DMI table entry for an existing
-driver, and it applies cleanly here.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: oxpec`. Verb "Add". It adds a DMI
-  match so the OneXPlayer 3 (Intel) uses the existing `oxp_g1_i`
-  register layout.
-- **1.2** Tags:
-  - SoB: Antheas Kapenekakis (author).
-  - Reviewed-by: Derek J. Clark (regular reviewer for this driver).
-  - Reviewed-by and SoB: Ilpo Järvinen (pdx86 maintainer).
-  - Link: patch.msgid.link/20260920190438.3444923-2-lkml@antheas.dev.
-  - No Reported-by, Fixes: or Cc: stable.
-- **1.3** The OneXPlayer 3 uses the same EC registers as the G1 Intel.
-  The author lists what was confirmed working: battery bypass, charge
-  limits, fan curves, fan tachometer and turbo button override.
-- **1.4** Not a hidden bug fix. It is hardware enablement through a DMI
-  quirk entry.
+- **1.1 Record:** Subsystem `wifi: ath9k`. The action is “uninline” two
+  power-amplifier predistortion (PAPRD) calibration helpers to keep
+  Clang’s caller frame within its configured limit.
+- **1.2 Record:** The complete trailers are `Acked-by: Toke Høiland-
+  Jørgensen <toke@toke.dk>`, `Link:` to the November 3 submission, and
+  `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There is no
+  `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or stable
+  `Cc:` trailer. [Commit and exact trailer values](https://kernel.google
+  source.com/pub/scm/linux/kernel/git/ath/ath/%2B/763b13f622e2758726e8e3
+  ecaef819db8fa0430a) · [Submission](https://patch.msgid.link/2026110316
+  4331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid)
+- **1.3 Record:** Berg attributes the diagnostic to Clang inlining the
+  two helpers. The message describes a compile warning or error above 1
+  KiB. It gives no affected release, exact configuration, stack trace,
+  or runtime failure.
+- **1.4 Record:** This is an explicit build fix. The local before-and-
+  after compilation confirms the failure behind the subject line.
 
-## Phase 2: Diff
-- **2.1** One file, +7/-0, a single hunk in `dmi_table[]`. No code logic
-  changes.
-- **2.2** Before: `dmi_first_match()` in `oxp_platform_init` finds no
-  entry for board "ONEXPLAYER 3" and returns -ENODEV, so the driver
-  doesn't load. After: the board matches with `driver_data = oxp_g1_i`.
-- **2.3** Category (h): a DMI quirk or ID table addition.
-- **2.4** `DMI_EXACT_MATCH` on board name plus a vendor match is the
-  same pattern as about 30 sibling entries. Only that DMI board is
-  affected, so regression risk is close to zero.
+### Phase 2 — Diff analysis
 
-## Phase 3: Git history
-- **3.1** `oxp_g1_i` came in with b369395c895bf ("Add support for the
-  OneXPlayer G1"), which is in this tree. The neighbouring entries are
-  all in v7.3: Super X (0b6573e23acc7, v7.2) and X2 Mini Pro
-  (1b3c0028dc060, v7.3).
-- **3.2** There is no Fixes: tag. This is patch 2/2 of a series. Patch
-  1/2 ("Fix Apex charge limit control", upstream 0ccdf9a1381c7) is
-  already in this tree as 8b6c2c832b99f (v7.3.4).
-- **3.3 / 3.5** `git diff HEAD 493f34eacd779 --
-  drivers/platform/x86/oxpec.c` shows only the 7 added lines. The local
-  file is identical to the upstream parent, so there are no missing
-  prerequisites.
-- **3.4** The author has written most of the recent oxpec device
-  additions, and the driver has many prior "Add support for <device>"
-  commits.
+- **2.1 Record:** One file,
+  `drivers/net/wireless/ath/ath9k/ar9003_paprd.c`, changes by **+6/−4**.
+  Both hunks change private function declarations. [Local
+  source](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419)
+- **2.2 Record:** Hunk 1 marks `create_pa_curve()` `noinline_for_stack`.
+  Its eight 24-element `int` arrays and its curve calculation stay in
+  the helper body. Hunk 2 applies the same annotation to
+  `ar9003_paprd_retrain_pa_in()`, which checks whether the hardware
+  needs retraining. The caller still invokes both helpers in the same
+  order and handles their results the same way.
+  [Caller](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948)
+- **2.3 Record:** This is a compiler stack-frame sizing issue. The
+  annotation expands to `noinline`, giving each helper a separate frame.
+  The compiler enforces `CONFIG_FRAME_WARN` per function. A smaller
+  caller frame alone does not establish a lower peak across the whole
+  call chain. [Annotation](/home/sasha/linux-
+  cve/include/linux/compiler_types.h:264) · [Build
+  flag](/home/sasha/linux-cve/scripts/Makefile.warn:24)
+- **2.4 Record:** The fix is surgical. It introduces out-of-line calls
+  on the calibration path while preserving function bodies, register
+  operations, allocation, and interfaces. The measured limitation is
+  that sufficiently heavy instrumentation can still push the curve
+  helper over 1 KiB.
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig` found a single v1 revision, posted as 2/2 on
-  2026-09-20. Derek Clark gave Reviewed-by on this patch. Ilpo applied
-  the series as-is, with a non-blocking remark: future variants should
-  use a struct in `.driver_data` instead of growing switch/case blocks.
-- **4.2** Recipients: platform-driver-x86, LKML, Derek Clark, Joaquín
-  Aramendía, Hans de Goede, and a OneXPlayer (one-netbook.com) contact.
-  There were no NAKs.
-- **4.3** Not applicable: no bug report.
-- **4.4** Patch 1/2 is already in 7.3.y. This patch doesn't depend on
-  it, since only context lines differ.
-- **4.5** A lei search found only the original thread and the v7.4-1
-  pdx86 pull. There was no stable-list discussion.
+### Phase 3 — Git history
 
-## Phase 5: Semantic analysis
-`dmi_table` is read by `dmi_first_match()` during init and used by
-`MODULE_DEVICE_TABLE(dmi)` for autoload. The `oxp_g1_i` paths (hwmon
-pwm/fan, charge behaviour and threshold, turbo toggle) all exist in this
-tree; there are 10 `case oxp_g1_i:` sites. Those paths can only be
-reached on hardware whose DMI matches.
+- **3.1 Record:** Blame traces the curve helper, its arrays, and its
+  call to Felix Fietkau’s `717f6bedcd2d3`, first released in v2.6.36.
+  The retraining helper and its call came from his `381c726c09bb4`,
+  first released in v3.6. Both are ancestors of this checkout. These
+  dates establish source provenance. The first compiler or kernel
+  release to emit the diagnostic is unverified.
+- **3.2 Record:** There is no `Fixes:` target to follow. Blame and
+  release-tag ancestry establish when the affected code arrived.
+- **3.3 Record:** The local file history includes earlier calibration
+  and retraining fixes. Its most recent change was `b3a663f0037d2`, a
+  register-macro change. Upstream also has `0af298e62e5cf`, an
+  allocation-helper conversion in the caller. Neither annotation depends
+  on that conversion.
+- **3.4 Record:** `MAINTAINERS` lists Berg for wireless networking
+  drivers and mac80211, and Høiland-Jørgensen for ath9k. Berg’s path-
+  limited history shows prior wireless driver work. The nearby author
+  history revealed no companion ath9k stack patch. [Wireless
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:18935) · [ath9k
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:22328)
+- **3.5 Record:** The annotation already exists locally. The function-
+  name history search found an older PAPRD change, `36d2943ba738a`,
+  which changed the caller’s allocation flags. The candidate applied and
+  compiled without a prerequisite.
 
-## Phase 6: Local tree
-- **6.1** v7.3.6. The driver, the `oxp_g1_i` enum value and all its
-  handling are present.
-- **6.2** Applies cleanly (`git apply --check` passed).
-- **6.3** No earlier OneXPlayer 3 entry exists in the tree.
+### Phase 4 — Mailing lists and external evidence
 
-## Phase 7: Subsystem
-Peripheral: an x86 handheld platform EC driver. It is actively
-developed, and device-ID additions to it are routine.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. Two November 3
+  postings had identical diffs. The earlier subject began `ath: ath9k:`
+  and the later one `wifi: ath9k:`. The later posting matches the commit
+  and received the maintainer’s acknowledgment on November 4. The
+  retrieved thread had one reply, with no objection, requested change,
+  or stable nomination. [Earlier posting](https://lore-
+  kernel.gnuweeb.org/linux-wireless/20261103162555.9462d171c397.I759358d
+  e0d74f858b9410a5db6918cd7e12dd877%40changeid/) · [Later posting and
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  wireless/87pkwkpzup.fsf%40toke.dk/T/)
+- **4.2 Record:** Both postings went to `linux-wireless`. The later one
+  explicitly copied Høiland-Jørgensen. His reply supplies the `Acked-
+  by:` trailer. It makes no testing claim. [Maintainer
+  reply](https://lore-kernel.gnuweeb.org/linux-
+  wireless/87pkwkpzup.fsf%40toke.dk/)
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  archive search found no separate report of this frame warning with a
+  configuration, affected-user count, or runtime incident.
+- **4.4 Record:** Both submissions were standalone, unnumbered patches.
+  Their patch IDs match. The searched wireless archive yielded no later
+  technical revision or required sibling patch.
+- **4.5 Record:** A stable-archive search for
+  `ar9003_paprd_create_curve` returned older chain-mask calibration
+  discussions. I found no stable-specific nomination or objection
+  concerning this frame warning. [Stable archive search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22ar9003_paprd_create_curve%22)
 
-## Phase 8: Impact and risk
-- **Who is affected:** only OneXPlayer 3 owners. Without the entry they
-  get no fan control, charge limiting or turbo button handling under
-  Linux.
-- **Severity:** hardware enablement (missing functionality), not a
-  crash.
-- **Risk:** very low. It is a data-only table entry, exact-matched on
-  board name.
+### Phase 5 — Code semantics and reachability
 
-## Phase 9: Synthesis
-- **For:** this is the device-ID/quirk exception, adding an entry to an
-  existing driver that reuses an existing, fully supported board
-  profile. It is tested on real hardware, reviewed by two people
-  including the maintainer, applies cleanly, and its sibling patch is
-  already in 7.3.y.
-- **Against:** it fixes no bug in the strict sense, and it is new
-  hardware.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Real user issue: PASS, the hardware doesn't work without it.
-  3. Important: PASS under the device-ID exception.
-  4. Small: PASS, 7 lines.
-  5. No new API: PASS.
-  6. Applies here: PASS.
-- **Exception category:** device ID / DMI quirk for an existing driver.
+- **5.1 Record:** The two modified functions are `create_pa_curve()` and
+  `ar9003_paprd_retrain_pa_in()`.
+- **5.2 Record:** Each has one call site, in
+  `ar9003_paprd_create_curve()`. Its in-tree caller is
+  `ath_paprd_calibrate()`, registered as the `paprd_work` workqueue
+  callback. [Call sites](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948) · [Work
+  registration](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/init.c:741)
+- **5.3 Record:** `create_pa_curve()` uses `find_expn()` and
+  `find_proper_scale()` during its fixed-point calculation and writes
+  the PA table and gain. The retraining helper reads and updates PHY
+  register fields for AR9485 and AR9330. The caller allocates the input
+  buffer and frees it after both calls. [Curve
+  calculation](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419) ·
+  [Retraining](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:820)
+- **5.4 Record:** `ath_ani_calibrate()` queues PAPRD work when
+  calibration is enabled, calibration data exists, and PAPRD is pending.
+  The worker calls curve creation after training completes for an active
+  transmit chain. The build failure requires neither hardware nor a
+  userspace operation. [Work scheduling](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/link.c:439) · [Worker
+  call](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/link.c:300)
+- **5.5 Record:** Nearby ath11k and ath12k code already uses
+  `noinline_for_stack`. The search found no pre-existing use in ath9k.
+  [ath11k example](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath11k/dp_rx.c:4699)
 
-## Verification
-- [Phase 1] `git show 493f34eacd779`: tags as listed. It is the 7-line
-  upstream commit.
-- [Phase 2] Read `dmi_table` and the board enum in the local `oxpec.c`.
-  `oxp_g1_i` exists with 10 case sites, and init returns -ENODEV when
-  `dmi_first_match` fails.
-- [Phase 3] `git describe --contains`: Super X is in v7.2, X2 Mini Pro
-  in v7.3. The Apex fix 8b6c2c832b99f is in v7.3.4 with upstream
-  0ccdf9a1381c7.
-- [Phase 3] `git diff HEAD 493f34eacd779 -- oxpec.c` = +7 only. No
-  missing prerequisites.
-- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: Derek R-b on
-  2/2, Ilpo applied as-is with a style remark, no NAKs.
-- [Phase 4] lei search: only the original thread and the v7.4-1 pull.
-  Nothing on stable.
-- [Phase 6] `git apply --check`: applies cleanly to v7.3.6.
-- UNVERIFIED: the author's hardware-test claim; there is no independent
-  Tested-by.
+### Phase 6 — Applicability to the local tree
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both unannotated declarations and their caller are
+  present. The checkout’s `.config` disables both ath9k drivers and sets
+  `CONFIG_FRAME_WARN=2048`. I used separate ath9k-enabled configurations
+  to test the supported build path. [Checkout
+  configuration](/home/sasha/linux-cve/.config:2532)
+- **6.2 Record:** `git apply --check` passed against the checkout. The
+  only difference in this file between the candidate’s parent and local
+  `HEAD` is the caller’s allocation-helper spelling. The patch applies
+  without adjustment.
+- **6.3 Record:** The file-scoped history search found no equivalent
+  stack-frame fix. The unmodified source produced the reported error
+  locally.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL, driver-specific.** The object belongs to
+  `ath9k_hw`. Both `ATH9K` and `ATH9K_HTC` select `ATH9K_HW`, so the
+  compile-time scope includes builds of the shared hardware code.
+  [Object selection](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/Makefile:52) · [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath9k/Kconfig:21)
+- **7.2 Record:** ath9k remains actively maintained. The latest 20 local
+  subsystem commits include November 2026 timer and RCU fixes, while the
+  PAPRD source file itself last changed locally in December 2022.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is builders compiling
+  `ath9k_hw` with a compiler and configuration that produce an oversized
+  frame. A running adapter is unnecessary to encounter the error.
+- **8.2 Record:** The trigger is deterministic in the reproduced
+  configuration. `CONFIG_FRAME_WARN=1024` requests the diagnostic, and
+  `CONFIG_WERROR=y` makes it fatal. How frequently deployed
+  configurations encounter it is unverified.
+- **8.3 Record:** **HIGH for an affected build** because the required
+  object fails to compile. The evidence establishes a build failure. No
+  runtime stack overflow, crash, or security impact was verified.
+- **8.4 Record:** **High benefit for affected builders, low regression
+  risk.** The patch restores the object build using two private
+  annotations. Hardware behavior and total runtime stack depth were not
+  measured.
+
+The following are individual frame sizes in bytes from Clang 21.1.8
+building the v7.3.6 object with warnings treated as errors.
+
+| Tested configuration | Frame limit | Caller before | Caller / curve
+helper / retraining helper after | Object before → after |
+|---|---:|---:|---:|---|
+| x86-64, generic KASAN, stack instrumentation off | 1,024 | 1,032 | 112
+/ 984 / 80 | Failed → passed |
+| x86-64, generic KASAN, stack instrumentation on | 1,024 | 1,336 | 112
+/ 1,272 / 80 | Failed → failed |
+| Same KASAN stack instrumentation | 1,280 | 1,336 | 112 / 1,272 / 80 |
+Failed → passed |
+| x86-64, unsanitized | 1,024 | 952 | 64 / 904 / 40 | Passed → passed |
+| i386, unsanitized | 1,024 | 920 | 36 / 896 / 28 | Passed → passed |
+| x86-64, UBSAN bounds, tested with and without KCOV | 1,024 | 984 | 64
+/ 952 / 40 | Passed → passed |
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting is the reproduced build
+  recovery, clean application, small diff, and ath9k maintainer
+  acknowledgment. The principal limitation is the verified 1,272-byte
+  helper frame with KASAN stack instrumentation enabled. The original
+  reporter configuration, prevalence, and runtime stack high-water mark
+  remain unknown.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable-kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after object builds
+and emitted helper symbols verify the intended compiler behavior. |
+| Fixes a real bug affecting users | PASS | An ath9k-enabled strict
+Clang build fails before and succeeds after. |
+| Important issue | PASS | A reproducible build error is explicitly
+eligible under the local rules. |
+| Small and contained | PASS | Two declarations, one file, +6/−4 lines.
+|
+| No new features or APIs | PASS | Both helpers remain private with the
+same parameters, return types, and bodies. |
+| Applies to this tree | PASS | Clean apply and successful compilation
+on v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** Backport `763b13f622e2` to the checked-out v7.3.6
+  tree. The demonstrated build recovery justifies the change even though
+  a more heavily instrumented configuration can still exceed 1 KiB.
+
+### Verification
+
+- **Phase 1:** Identified the tree from `git describe HEAD`, `git rev-
+  parse HEAD`, and the Makefile version. Located the candidate by file-
+  scoped subject search and checked its complete message with `git show
+  -s --format=fuller`.
+- **Phase 2:** Checked `git show --numstat`, both diff hunks, the local
+  function bodies, the compiler attribute definition, and Kbuild’s
+  warning flags. `git diff --check` passed.
+- **Phase 3:** Blamed both declarations, the arrays, and both call
+  sites. Checked the introducing commits against local `HEAD` and
+  release tags with `git merge-base --is-ancestor`. Inspected the last
+  20 file changes, function-name searches, Berg’s path-limited history,
+  the allocation conversion, and both maintainer entries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  thread and compared both raw postings with `git patch-id --stable`.
+  Direct Lore web fetches failed, but `b4` and the archive mirror
+  supplied the messages. Searched the mirror’s wireless and stable
+  indexes for related reports and revisions. [Saved
+  thread](/tmp/ath9k-stack-uvQo5C/thread.mbox)
+- **Phase 5:** Semcode was unavailable. Used `git grep` and source
+  inspection to trace callers, the workqueue registration, scheduling
+  conditions, helper operations, and neighboring uses of the annotation.
+- **Phase 6:** Compared the candidate parent’s file to local `HEAD`,
+  searched local file history for equivalent changes, and ran `git apply
+  --check`. Applied the patch in a temporary build tree and confirmed
+  the checkout’s driver file was unchanged.
+- **Phase 7:** Read ath9k Kconfig and Kbuild object selection. Compared
+  the last 20 subsystem commits with the last change to the affected
+  file.
+- **Phase 8:** Built the object before and after with `-fstack-usage` in
+  the configurations tabulated above. Repeated the decisive 1,024-byte
+  build without the measurement flag and confirmed the same failure
+  followed by success. `llvm-nm` confirmed both private helper symbols
+  in the patched object. [1,024-byte failure](/tmp/ath9k-stack-
+  uvQo5C/strict.before.log:1) · [Residual KASAN-stack
+  failure](/tmp/ath9k-stack-uvQo5C/kasan.after.log:1) · [1,280-byte
+  build result](/tmp/ath9k-stack-uvQo5C/kasan1280.after.log:1)
+- **Phase 9:** Read the checked-out stable rules and verified the
+  candidate is an ancestor of the Torvalds `origin/master` ref. Testing
+  covered the affected object. A full kernel build, hardware
+  calibration, and runtime stack-depth measurements were outside the
+  verified results.
 
 **YES**
 
- drivers/platform/x86/oxpec.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/ath/ath9k/ar9003_paprd.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/oxpec.c b/drivers/platform/x86/oxpec.c
-index 38c272995437e..c4c4babe8e307 100644
---- a/drivers/platform/x86/oxpec.c
-+++ b/drivers/platform/x86/oxpec.c
-@@ -223,6 +223,13 @@ static const struct dmi_system_id dmi_table[] = {
- 		},
- 		.driver_data = (void *)oxp_g1_i,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "ONE-NETBOOK"),
-+			DMI_EXACT_MATCH(DMI_BOARD_NAME, "ONEXPLAYER 3"),
-+		},
-+		.driver_data = (void *)oxp_g1_i,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_VENDOR, "ONE-NETBOOK"),
+diff --git a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
+index 83d993fff695e..15945689c0899 100644
+--- a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
++++ b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
+@@ -416,7 +416,8 @@ static inline int find_proper_scale(int expn, int N)
+ 
+ #define NUM_BIN 23
+ 
+-static bool create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
++static noinline_for_stack bool
++create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
+ {
+ 	unsigned int thresh_accum_cnt;
+ 	int x_est[NUM_BIN + 1], Y[NUM_BIN + 1], theta[NUM_BIN + 1];
+@@ -817,9 +818,10 @@ void ar9003_paprd_setup_gain_table(struct ath_hw *ah, int chain)
+ }
+ EXPORT_SYMBOL(ar9003_paprd_setup_gain_table);
+ 
+-static bool ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
+-				       struct ath9k_hw_cal_data *caldata,
+-				       int chain)
++static noinline_for_stack bool
++ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
++			   struct ath9k_hw_cal_data *caldata,
++			   int chain)
+ {
+ 	u32 *pa_in = caldata->pa_table[chain];
+ 	int capdiv_offset, quick_drop_offset;
 -- 
 2.53.0
 
