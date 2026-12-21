@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869196;
-	b=EirNAMIvVizo9rbAlQS95ZsYZCQGTxJsYI3JfEDGMCrFL0zoWUeW5adDCVR7wXiUlUSU
-	 4tkwp0WFIkVDZ7c6DBzJhpTTV1uzS0f5B/mPDvuefziJluxsWKvq+WasDuUoAEYGFjAcl
-	 7k7LMSE+yar3lLg6/q5H3oeciuNRfCnCM+6qMsQOTFair7OhKkO+Msdt+/MlMrDumV+KA
-	 IlvcQC7P5QE1aE8RfMmV8QFMGeH4JS63liZaHmxwYBdvGhvTBj01DC5oPfqoYxonKpOh4
-	 6I0d38MoUs3FeUSYbDO1JfRf712Th4T2vGCk99kCGKNdTHFUN1A7LWJxDVsuLeNUijw==
+	t=1797869198;
+	b=DU9UZgGK2vWlP4In++B7YZ3qs8vZuhy4C5OxCxXhiYAmb+fYh9NhYoObFK5R+S2C9L+P
+	 mFbNNCyuXitR9lRwDbNKM8KW1yotmJ8ATbuGI1QKgiMXHDMuwykRV1xXJ/Dnx2AN8fleB
+	 48vKk6Jy4NFbiJiBejl391U5d67hTerLd2jMuxX96RiYABkGG5lM1cjWcs1StfMcvZdFK
+	 AbUqOCFsuiIln07ZBMBwOzJLucC0fIH0Aa1BgOZTd0mhMbpexP/wMqoHhmL03h2498pWP
+	 l0CGV51d4pQX5XB+rcNKqXPZnUSckSDtG5u8lcfQxT8++fd3TjF/xXz/Id45DbdoM9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X73nHUIHFcwLPBjxpmluHxDJ3lE6H+/WsMK5dh/xQ+Q=;
-	b=oYHBqyJ7HlmmexjkZCcv6WQxYmhNu1a8k97Dq2TdRJic4Ic+QH8hkHq1oX1/d0S0e5LO
-	 KvqpbEujgYvQncY2IgH/yH7bVPfzhLKKqK3AgqHj8HJXgtIEkxNDTQFFagp1xfYUo3GEY
-	 upEhUJ08K5Z5HQFVrJ/lNo1ON4SIm96vBifcd91Nr1jSpNSOYeU3H04tqMbh4EhIu4FTp
-	 vIv3krlaCVoKD08m/tGreKSqwrfHqg3kdvCR8DwNlT1ftg/v8nqB4heVAFQHC28H0B3iz
-	 zf2QIX+BydKbfzCijX+7i/NSReiV64U5ykfbJcPPmSCo1QRYg79L4C4cX/CszdMBkNw==
+	bh=eyRqSB5nYiDnbt+AlFfJgQgPVxVr/gycgJJz02DyNi8=;
+	b=ZSvB1X/CKordLfU7YeteFgVCIfqJiCuZUbo75IEHTm8Q4R9ztscMzfU6uaAnhD50LjiZ
+	 EvNJgkg0otcIK9BVSj7KtZiIi8RSludBVZaMlLygrcEJDhMZh+6uBOhYTAk88Z9wr9755
+	 HTl8IZBHGldES1In3H0OsEXma2E3HUEv5ZbpcFNVRURDBQSLgWu26rXmKASy4titODoJk
+	 OuLDOJiatvmWUxKpVbr6k6sBrUaxeSwFa3tCr83/hIcLLb52q6b0oQ876tgFrfpmW7SqZ
+	 YfllI9liw4kbkO1trjmTuAmfN0koUvNDgD6yWV3xoKz+tL6jTh+JH7dQapzmPypBYUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VG5tjQWf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZWzMz4/x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23285606A31A;
-	Mon, 21 Dec 2026 16:06:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9273606A334;
+	Mon, 21 Dec 2026 16:06:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VG5tjQWf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6261F000D9;
-	Mon, 21 Dec 2026 16:06:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZWzMz4/x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029201F000D9;
+	Mon, 21 Dec 2026 16:06:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869196;
-	bh=X73nHUIHFcwLPBjxpmluHxDJ3lE6H+/WsMK5dh/xQ+Q=;
+	s=korg; t=1797869198;
+	bh=eyRqSB5nYiDnbt+AlFfJgQgPVxVr/gycgJJz02DyNi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VG5tjQWfMI75ud6wX8Bxa3+qsIU/Ya2CBBSSoZYANyjm6dV2+Q2U1Vc0RTY9padXr
-	 6N1FzPjhxW3PZdOCd8ob47NKBJISPuV4KfW5wQB+XNIQt5Mj33PwlUsA7z8P2/P596
-	 Ubo3Ib0Rl/WTIh+K1fuE0PYkRPL/jX5T5wGytSsA=
+	b=ZWzMz4/xOX35y4Gc0JxTJKJ+fAE5D8h3TVTZBOLbRQPCCATop2zamLxdkpnefuBXa
+	 856Fisfrlsn2Zbs2bw2I+mTzWz3yShYeCr6uBm4bPRIsC6FElPp9G9WRnsaD2h4XYv
+	 uvKfzdAPvQ+vMS3Hag1HkMD9wOFe6NRgAi2wL57M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhenwen Liang <zhenwenliang@google.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Mateusz Guzik <mjguzik@gmail.com>,
+	Ian Kent <raven@themaw.net>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 299/359] fs: order the i_readcount increment before the break_lease() check
-Date: Mon, 21 Dec 2026 16:53:19 +0100
-Message-ID: <20261221155112.987586464@linuxfoundation.org>
+Subject: [PATCH 7.3 300/359] autofs: use a generation counter for expiry waiters
+Date: Mon, 21 Dec 2026 16:53:20 +0100
+Message-ID: <20261221155113.010880557@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,70 +69,160 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhenwen Liang <zhenwenliang@google.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 8412bb8e2667d4d8a6d85331ea77beb38042582d ]
+[ Upstream commit 59003c932d085dd20ad733a78e58190c3e1c3914 ]
 
-A read-only open increments i_readcount and then calls break_lease(),
-which returns before its smp_mb() when the inode has no lock context;
-that check is an acquire load, which orders only later accesses, not the
-earlier increment. So on weakly ordered CPUs a racing
-generic_add_lease() can miss the new reader while the opener misses the
-new context: a write lease is granted although a read-only open is in
-progress. The lease side is already ordered by its smp_mb().
+autofs_expire_direct() and autofs_expire_indirect() call
+init_completion() on the per-dentry expire_complete each time they
+select the dentry for expiry.  The daemon may issue two consecutive
+forced AUTOFS_IOC_EXPIRE_MULTI calls on the same dentry, the second as
+soon as the first returns.  A path walker in ->d_manage() that waited
+in autofs_wait() for the first expire may have been woken but not run
+yet when the second expire calls init_completion() again.
 
-The window is narrow: the first lease or lock on the inode, a read-only
-open on a built-in filesystem, and no barrier from LSM or fanotify hooks
-(not audited). Add smp_mb__after_atomic() after the increment.
+If the walker reaches wait_for_completion() after that reset, done is
+0 again and it sleeps until the second expire completes, although it
+never waited for that expire:
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
+  INFO: task test:117 blocked for more than 2 seconds.
+  Call Trace:
+   __schedule (kernel/sched/core.c:7437)
+   schedule (kernel/sched/core.c:7529)
+   schedule_timeout (kernel/time/sleep_timeout.c:75)
+   wait_for_completion (kernel/sched/completion.c:153)
+   autofs_expire_wait (fs/autofs/expire.c:521)
+   do_expire_wait (fs/autofs/root.c:275)
+   autofs_d_manage (fs/autofs/root.c:445)
 
-Fixes: 087adb4f0f91 ("vfs: dodge smp_mb in break_lease and break_deleg in the common case")
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-Link: https://patch.msgid.link/20261208174049.1624612-1-zhenwenliang@google.com
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Reviewed-by: Mateusz Guzik <mjguzik@gmail.com>
-[brauner: only order the increment for regular files with CONFIG_FILE_LOCKING]
+If the walker is already inside wait_for_completion(), complete_all()
+wakes it and it retakes x->wait.lock.  init_completion() runs under
+fs_lock only, so the second expire can re-initialize x->wait.lock while
+the woken walker holds it:
+
+  BUG: spinlock already unlocked on CPU#1, test/135
+  Call Trace:
+   do_raw_spin_unlock.cold (kernel/locking/spinlock_debug.c:141)
+   _raw_spin_unlock_irq (kernel/locking/spinlock.c:229)
+   wait_for_completion (kernel/sched/completion.c:153)
+   autofs_expire_wait (fs/autofs/expire.c:521)
+
+Initialize a waitqueue once with the autofs inode info and track
+completed expiries with a sequence number.  Waiters snapshot the
+sequence while the expiry flag is protected by fs_lock and wait for it
+to change.  Starting another expiry no longer resets shared waiter
+state.
+
+Fixes: 6e60a9ab5f5d ("autofs4: fix direct mount pending expire race")
+Acked-by: Ian Kent <raven@themaw.net>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Link: https://patch.msgid.link/179682111576.1891884.11098169350984420946@skku.edu
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/locks.c | 3 +++
- fs/open.c  | 6 ++++++
- 2 files changed, 9 insertions(+)
+ fs/autofs/autofs_i.h |  4 ++--
+ fs/autofs/expire.c   | 13 ++++++++-----
+ fs/autofs/inode.c    |  1 +
+ 3 files changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6e4ff7fcec053..9a32eecb5da51 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -1977,6 +1977,9 @@ generic_add_lease(struct file *filp, int arg, struct file_lease **flp, void **pr
- 	 *
- 	 * We also add a barrier here to ensure that the insertion of the lock
- 	 * precedes these checks.
-+	 * Pairs with smp_mb__after_atomic() in do_dentry_open() for readers.
-+	 * Writers need no barrier there: atomic_inc_unless_negative() in
-+	 * get_write_access() is fully ordered on success.
- 	 */
- 	smp_mb();
- 	error = lease->fl_lmops->lm_open_conflict(filp, arg);
-diff --git a/fs/open.c b/fs/open.c
-index d7d9fcc666ab5..b9358f25ca6c5 100644
---- a/fs/open.c
-+++ b/fs/open.c
-@@ -953,6 +953,12 @@ static int do_dentry_open(struct file *f,
+diff --git a/fs/autofs/autofs_i.h b/fs/autofs/autofs_i.h
+index 4fd555528c5d1..7729a876545d3 100644
+--- a/fs/autofs/autofs_i.h
++++ b/fs/autofs/autofs_i.h
+@@ -23,7 +23,6 @@
+ #include <linux/mutex.h>
+ #include <linux/spinlock.h>
+ #include <linux/list.h>
+-#include <linux/completion.h>
+ #include <linux/file.h>
+ #include <linux/magic.h>
+ #include <linux/fs_context.h>
+@@ -59,7 +58,8 @@ struct autofs_info {
+ 	struct dentry	*dentry;
+ 	int		flags;
  
- 	if ((f->f_mode & (FMODE_READ | FMODE_WRITE)) == FMODE_READ) {
- 		i_readcount_inc(inode);
-+		/*
-+		 * Order before break_lease(), pairs with generic_add_lease().
-+		 * Only regular files can get a write lease.
-+		 */
-+		if (IS_ENABLED(CONFIG_FILE_LOCKING) && S_ISREG(inode->i_mode))
-+			smp_mb__after_atomic();
- 	} else if (f->f_mode & FMODE_WRITE && !special_file(inode->i_mode)) {
- 		error = file_get_write_access(f);
- 		if (unlikely(error))
+-	struct completion expire_complete;
++	wait_queue_head_t expire_wait;
++	unsigned long expire_seq;
+ 
+ 	struct list_head active;
+ 
+diff --git a/fs/autofs/expire.c b/fs/autofs/expire.c
+index 5c2d459e1e484..de7d3dc7c137e 100644
+--- a/fs/autofs/expire.c
++++ b/fs/autofs/expire.c
+@@ -296,7 +296,6 @@ static struct dentry *autofs_expire_direct(struct super_block *sb,
+ 		if (!autofs_direct_busy(mnt, root, timeout, how)) {
+ 			spin_lock(&sbi->fs_lock);
+ 			ino->flags |= AUTOFS_INF_EXPIRING;
+-			init_completion(&ino->expire_complete);
+ 			spin_unlock(&sbi->fs_lock);
+ 			return root;
+ 		}
+@@ -481,7 +480,6 @@ static struct dentry *autofs_expire_indirect(struct super_block *sb,
+ found:
+ 	pr_debug("returning %p %pd\n", expired, expired);
+ 	ino->flags |= AUTOFS_INF_EXPIRING;
+-	init_completion(&ino->expire_complete);
+ 	spin_unlock(&sbi->fs_lock);
+ 	return expired;
+ }
+@@ -491,6 +489,7 @@ int autofs_expire_wait(const struct path *path, int rcu_walk)
+ 	struct dentry *dentry = path->dentry;
+ 	struct autofs_sb_info *sbi = autofs_sbi(dentry->d_sb);
+ 	struct autofs_info *ino = autofs_dentry_ino(dentry);
++	unsigned long expire_seq;
+ 	int status;
+ 	int state;
+ 
+@@ -513,12 +512,14 @@ int autofs_expire_wait(const struct path *path, int rcu_walk)
+ 		goto retry;
+ 	}
+ 	if (state & AUTOFS_INF_EXPIRING) {
++		expire_seq = ino->expire_seq;
+ 		spin_unlock(&sbi->fs_lock);
+ 
+ 		pr_debug("waiting for expire %p name=%pd\n", dentry, dentry);
+ 
+ 		status = autofs_wait(sbi, path, NFY_NONE);
+-		wait_for_completion(&ino->expire_complete);
++		wait_event(ino->expire_wait,
++			   READ_ONCE(ino->expire_seq) != expire_seq);
+ 
+ 		pr_debug("expire done status=%d\n", status);
+ 
+@@ -564,7 +565,8 @@ int autofs_expire_run(struct super_block *sb,
+ 	/* avoid rapid-fire expire attempts if expiry fails */
+ 	ino->last_used = jiffies;
+ 	ino->flags &= ~(AUTOFS_INF_EXPIRING|AUTOFS_INF_WANT_EXPIRE);
+-	complete_all(&ino->expire_complete);
++	ino->expire_seq++;
++	wake_up_all(&ino->expire_wait);
+ 	spin_unlock(&sbi->fs_lock);
+ 
+ 	dput(dentry);
+@@ -596,7 +598,8 @@ int autofs_do_expire_multi(struct super_block *sb, struct vfsmount *mnt,
+ 		/* avoid rapid-fire expire attempts if expiry fails */
+ 		ino->last_used = jiffies;
+ 		ino->flags &= ~(AUTOFS_INF_EXPIRING|AUTOFS_INF_WANT_EXPIRE);
+-		complete_all(&ino->expire_complete);
++		ino->expire_seq++;
++		wake_up_all(&ino->expire_wait);
+ 		spin_unlock(&sbi->fs_lock);
+ 		dput(dentry);
+ 	}
+diff --git a/fs/autofs/inode.c b/fs/autofs/inode.c
+index 066c16f2ea569..c7b574153aaf2 100644
+--- a/fs/autofs/inode.c
++++ b/fs/autofs/inode.c
+@@ -17,6 +17,7 @@ struct autofs_info *autofs_new_ino(struct autofs_sb_info *sbi)
+ 	if (ino) {
+ 		INIT_LIST_HEAD(&ino->active);
+ 		INIT_LIST_HEAD(&ino->expiring);
++		init_waitqueue_head(&ino->expire_wait);
+ 		ino->last_used = jiffies;
+ 		ino->sbi = sbi;
+ 		ino->exp_timeout = -1;
 -- 
 2.53.0
 
