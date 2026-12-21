@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873751;
-	b=NM4Jwc5Ymov6oBXYCve3VIdqE0U3cpSNahZis92sDBULDECdbPsZS7qeiO9+gXnPS8hp
-	 GrK4WU2V6x+oXgVBOC6nFan3zwweJjSOfUZKPzGE+2D0lfdphirye4NNbcyWhCp2B91hi
-	 oORh9MxEHoIxCFUHQKsXWSiAbyMK0P7i7ZRFZQtQiQBVxHjAj+H0ga5vPDqfoC901Ot62
-	 9goAy6O5nG5QPtugpBNzFMZJqU6JBOYXDy+GQlgk+vvjpoxNpKmJiaRRHOTiI07OYbO+J
-	 cVpAtt5f6wvkCNwdwaJ2FMTn7O/YLJViORoKPTvC/DLRXK0qloPOHavVYNCyRNWPOKQ==
+	t=1797873753;
+	b=cSV8nXSgwBvoWPif1ZRVY0UP8wBg8jT6dnvjUSsOB8ISHWxCoSJzFkUn68Ez+B+TanB8
+	 oJ4X4Td3uInyOBbtES3+B1sgFy5eBnyG+XKWwfvrq5WDNaZ6pCN9aomGno0vOaXfovhoX
+	 UqAuzLuSZ5BpL3J1QUhFAKDZN3SI8sJJla6SuLtWhs2mSNkftSGlL4Vh/+srtJBlY2/qq
+	 PU7p/LhGmui/8yfID4DseEWmo/Qe9jxxVboAf01N0Bn9RWA9RF70w2672drid/8S5PGn7
+	 MlNl1oOeTFQn9T0czZOf8zGy/6wudNRne5iDUFIb9NELZzYMCSm1lEytQF31q6DWsKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873753;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
-	b=Hls40U1igb5BsVBRTplHVxPjVKlekRY91dEljQbnt/dZdMSkKf+nfS2uQlUS3kwfDjyg
-	 Ce4qbJDympvGf0M3jhCS1IpmjObQ5n3y/aZQri7wiEfn0zQ3DfUF7ctduoO6N+TBeRKuq
-	 RqQ8XdpdpMgVEPWksXOvrWbPuYwCZgMWl+uUdulvpA4zugWZTWrEeJmnkoYZbmcTjC2N4
-	 YfkL1D2X9gNDIV7oQNYn9F68Zlc+LTbsmGveOecwuI99/3umT1DL0LJC55M0IyevXcIOT
-	 6k+u8qYQKLHd6iv5SLEDPpc/4nje428mh/yoUNOVrzk9uXCnGR+jmoHdC7UfEzgC+VQ==
+	bh=Q8Gx9cVOu2ZUjQ2/JozGehexohGasw72RI6ynPyoYPo=;
+	b=LX2kdMh1T7VvB1veC7ZIdmaI9HwTMZYGnZeupgDziI8HMUnTGs5ihzkvGf2fKwa3qlR4
+	 Gt6Ca8+LptDIkagoyKg3kbUK4/m1vy0omgkCI3DRsSqCEUC6wFYJFgNxCQEJJGKMvBYWG
+	 sw/bOhrrn31nh0E+b/Sgka+uG1erH0NuUZqA9+J5LD1MVE9MwTm3NgTzLIwLuvOpR9266
+	 v5M87Mj6MH0/2XKKWePxTlStjBfhLiMkelMUdZokIF9AGWFScBI8vnXmWrBNN0jlGGpHu
+	 Iuwo13T4W6JHa3QCKs/h2oSuYhV1pg4Pabg93ztjT2Mo5JJ2uRhzbvAmPFIuBlNNq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6RGNLoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE05606B85D;
-	Mon, 21 Dec 2026 17:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B04D606B869;
+	Mon, 21 Dec 2026 17:22:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0966C1F000D9;
-	Mon, 21 Dec 2026 17:22:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6RGNLoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E611F000D9;
+	Mon, 21 Dec 2026 17:22:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873751;
-	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
+	s=k20260515; t=1797873753;
+	bh=Q8Gx9cVOu2ZUjQ2/JozGehexohGasw72RI6ynPyoYPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7q4oH73Mu5Csk8NyDvQX7bhvo1Nd+jLDUWwramWYPWPheA9fz4xkP+sQsZ+gdjkY
-	 31aMtsAdqMIbr3kko9aPuqaGbD+U9hZrMajauAHFgouwvZMeXxqWH6q5fllhsFb+zc
-	 HrKRXhScrCWGxjnqXzn11CWQ5wkde+IhvSlxHqLapFCDSlRnjTft0DeioOj4U9XEO3
-	 LuRm5RNxU9tOfs+zb/P/+6hwnQejDBVNKYFl9/IiC//uNwpJNVECMHb9LvBDtqRCHy
-	 0cdG4WLmBR5UNxJ/HuCeD0gSqtuU2EuFn3UmApznqAQGXffDuVXowsG36MQpwXInqY
-	 G0Xco8aoWZpaQ==
+	b=H6RGNLozPOm7ex2JCRUYOO0rbw+1qtuBucD4A5t2eR5A2LfivSv0siJEAySb3dCsY
+	 QtKtBWup6F5hJ1YJX9vJwZX+ukLrR7UHfp2up/k5/TOpbHqYKz2+JvmxJVW5KbtMJJ
+	 5OR06Jd/hs22mDP6MLhJWEUzDisqFOCTB7u/CwyM/nnA/GywUGQG1YUIT7x4dUZB+n
+	 Db/G8wQV2j6BeY0UabsKLo18pDgVPJEeoK1reVL//PSwXip8rtltRlcDHI39WuBPp+
+	 LmeGvsaBfHDxA8dsjbvNh5kC41eVpFFPQF/p0HD0ZKyGnfR4iWGC0GNyC43BGOgY6+
+	 JxiF2zzAEnuVg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Sergey Lebedev <lsa.uz@pm.me>,
+	Fernando Rimoli <fernandorimoli11@gmail.com>,
+	German Pablo Lindo <germanpapulindez@gmail.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] net: airoha: grow the small RX rings
-Date: Mon, 21 Dec 2026 11:53:37 -0500
-Message-ID: <20261221171316.1184659-302-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] media: ipu-bridge: Add OV13858 sensor config
+Date: Mon, 21 Dec 2026 11:53:38 -0500
+Message-ID: <20261221171316.1184659-303-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,470 +72,346 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vitaliy Sochnev <sochnev.v.74@gmail.com>
+From: Sergey Lebedev <lsa.uz@pm.me>
 
-[ Upstream commit e84b89f17a12a7cfc526eb1c18ac02e8777e18c9 ]
+[ Upstream commit 2ee01a094aba05fb0fc41dbe0c5ddb1a62eeaec5 ]
 
-Raise the RX_DSCP_NUM() fallback from 16 to 32, the vendor SDK default,
-and give ring 4 the 128 descriptors already used for rings 2/11/15.
+The Microsoft Surface Pro 11 for Business (Intel Lunar Lake, IPU7) carries
+an OV13858 as its rear sensor, enumerated as ACPI device OVTID858. That HID
+is not in ipu_supported_sensors[], so ipu_bridge_connect_sensors() passes
+over it without logging anything and the IPU is left with an empty graph:
 
-Ring 4 is the shared "force to CPU" ring that airoha_fe_vip_setup()
-routes BOOTP, PPPoE Discovery, PPP LCP/IPCP/CHAP/PAP/IPv6CP, ISAKMP,
-DHCPv6, SIP and LLDP onto, so it sees the same bursty non-hashed traffic
-as the rings already on 128 while sitting on the smallest allowance.
-Both CDMs forward to it: REG_CDM_FWD_CFG(1) and (2) each set
-CDM_VIP_QSEL_MASK to 4.
+  intel-ipu7 0000:00:05.0: no subdev found in graph
 
-The NO_CPU_DSCP fix does not cover this. With it in place, at 16
-descriptors the ring still dies during PPPoE negotiation on a Nokia
-XG-040G-MF: over 6455 devmem samples in 60 s, REG_RX_DMA_IDX advanced
-0x2c -> 0x52 while REG_RX_CPU_IDX stayed at 15, descriptor 15 had DONE
-set on a 60-byte frame, descriptors 0-14 were empty, and q->tail was 0.
-Hw had completed a descriptor the strictly sequential consumer in
-airoha_qdma_rx_process() cannot reach, and negotiation never completes.
-At 16 DHCP still works while PPPoE does not: a dial-up bursts Discovery,
-LCP, IPCP and CHAP where DHCP sends one packet every ~150 s. With this
-series, 508 forced reconnects over 20 h saw no recurrence.
+Add the entry, with the two link frequencies ov13858 declares. The bridge
+then connects the sensor:
 
-RX_DONE_INT_MASK covers all 32 rings on both QDMA instances, so this
-costs 544 more descriptors per instance, 1088 in total: 2.1 MiB of RX
-buffers at PAGE_SIZE/2 each, plus 34 KiB of coherent descriptor memory.
+  intel-ipu7 0000:00:05.0: Found supported sensor OVTID858:00
+  intel_ipu7_isys: bind ov13858 1-0010 nlanes is 4 port is 0
 
-Ring 4 and the VIP classification feeding it are shared driver-wide, with
-no DT or hardware property distinguishing one variant's ring 4 from
-another's, so this is not scoped to a particular SoC.
+This machine needs two further fixes before the sensor streams, neither of
+them a prerequisite for this entry to be correct: "platform/x86: int3472:
+support the POWER1 GPIO type" from Jakob Berg Jespersen, and power
+sequencing the in-tree ov13858 driver does not do on this platform. With
+all three, libcamera streams SGRBG10 at 4224x3136, 29.95 fps.
 
-Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Vitaliy Sochnev <sochnev.v.74@gmail.com>
-Link: https://patch.msgid.link/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.sochnev.v.74@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>
+Tested-by: Fernando Rimoli <fernandorimoli11@gmail.com> # Surface Pro 9, IPU6 Alder Lake-P (8086:465d)
+Tested-by: German Pablo Lindo <germanpapulindez@gmail.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 16-descriptor RX rings in this 7.3.6 airoha driver are the bug. QDMA
-writes past a 16-deep ring, PPPoE on the shared CPU ring never
-completes, and the same sizing change already used for the other burst
-rings fixes both.
+**Backport `2ee01a094aba` to the checked-out v7.3.6 tree.** The OV13858
+driver already recognizes `OVTID858`, but the Intel IPU bridge omits
+that ID when building the camera graph. The two-line patch supplies the
+missing entry with the exact frequencies the local sensor driver
+declares. It applies cleanly, and the patched bridge object compiles.
+The benefit is sensor discovery. The reported Surface Pro 11 still needs
+separate power fixes before it can stream.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 · Commit message
 
-**Step 1.1**
-Record: [net: airoha] [grow] [raise the small QDMA RX rings to the
-vendor sizes: fallback 16→32, ring 4→128].
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `media: ipu-bridge`. Action `Add`. The claimed
+intent is to connect the existing OV13858 rear sensor to the IPU graph.
+|
+| 1.2 Tags | `Signed-off-by: Sergey Lebedev <lsa.uz@pm.me>` · `Tested-
+by: Fernando Rimoli <fernandorimoli11@gmail.com> # Surface Pro 9, IPU6
+Alder Lake-P (8086:465d)` · `Tested-by: German Pablo Lindo
+<germanpapulindez@gmail.com>` · `Signed-off-by: Sakari Ailus
+<sakari.ailus@linux.intel.com>`. These are all four trailers. |
+| 1.3 Body | On the Intel Surface Pro 11 for Business, ACPI enumerates
+`OVTID858`, but IPU7 reports `no subdev found in graph`. The author
+shows sensor discovery and binding after adding the entry. The reported
+4224×3136 capture at 29.95 fps used the entry **plus** POWER1 support
+and sensor power sequencing. The commit names no affected kernel
+release. [Author’s v3 submission](https://lists.openwall.net/linux-
+kernel/2026/09/19/431) |
+| 1.4 Hidden fix | The subject describes a table addition. The before-
+and-after logs establish its corrective purpose. An installed sensor
+with an existing driver was missing from the graph. |
 
-**Step 1.2**
-Record: The applied message has Acked-by: Lorenzo Bianconi
-\<lorenzo@kernel.org\> (driver author), Signed-off-by: Vitaliy Sochnev,
-Link: msgid `978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.soc
-hnev.v.74@gmail.com`, Signed-off-by: Jakub Kicinski. No Reported-by,
-Tested-by, Cc: stable, or Fixes: line in the stored commit. The v3 email
-did carry `Fixes: 23020f049327 ("net: airoha: Introduce ethernet support
-for EN7581 SoC")`. That tag was dropped before the object that is in
-this repo. Subject on the list was `[PATCH net v3 2/2]`.
+### Phase 2 · Diff and correctness
 
-**Step 1.3**
-Record: Ring 4 is the shared force-to-CPU ring. `airoha_fe_vip_setup()`
-steers PPPoE Discovery, LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6
-and LLDP onto it, and both CDMs set `CDM_VIP_QSEL` to 4. At 16
-descriptors the sequential consumer in `airoha_qdma_rx_process()`
-stalls: on a Nokia XG-040G-MF, `REG_RX_DMA_IDX` moved `0x2c→0x52` while
-`REG_RX_CPU_IDX` stayed at 15, descriptor 15 was DONE on a 60-byte
-frame, descriptors 0–14 were empty, and `q->tail` was 0. PPPoE
-negotiation never finishes. DHCP still works because it is one packet
-about every 150 s. Author reports 508 forced reconnects over 20 h with
-no recurrence after the size change. Cost stated as 544 extra
-descriptors per QDMA, 1088 total, about 2.1 MiB of RX buffers plus 34
-KiB of descriptors. Not scoped to one SoC.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/media/pci/intel/ipu-bridge.c`,
+**+2/−0**. The single hunk adds a comment and one
+`ipu_supported_sensors[]` initializer. No function body changes. |
+| 2.2 Before and after | Previously neither table walk considered
+`OVTID858`. With the entry, the IVSC readiness check considers a
+matching sensor, and normal bridge initialization can construct its
+endpoints and publish `link-frequencies`. [Bridge table and
+consumers](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
+bridge.c:877) |
+| 2.3 Mechanism | A missing ACPI ID in the bridge’s supported-device
+table. The local sensor driver already matches that ID and declares
+**540 MHz, then 270 MHz**. The proposed count of two fits the bridge’s
+three-element array. [Sensor ACPI match](/home/sasha/linux-
+cve/drivers/media/i2c/ov13858.c:1757) · [Frequency
+menu](/home/sasha/linux-cve/drivers/media/i2c/ov13858.c:940) · [Bridge
+configuration type](/home/sasha/linux-cve/include/media/ipu-
+bridge.h:118) |
+| 2.4 Quality | Low regression risk. The existing matching code checks
+the HID and skips disabled devices. The initializer uses the existing
+macro, changes no interface, and follows the same registration and error
+paths as neighboring sensors. [Matching and
+registration](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
+bridge.c:805) |
 
-**Step 1.4**
-Record: This is a bug fix worded as a size change. “Grow” is the fix for
-a ring the hardware overruns. The later list mail makes the failure mode
-memory corruption, not only a stalled dial-up.
+### Phase 3 · Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | The sensor driver’s `OVTID858` match dates to
+`5fcf092e0c9f` (v4.13). The original bridge allowlist in `803abec64ef9`
+(v5.12) omitted it. The shared IPU bridge name came with `881ca25978c6`
+(v6.6). For the reported IPU7 path, both the bridge caller and empty-
+graph diagnostic were present by v6.17-rc1, when the bridge still lacked
+the ID. This is a longstanding omission with no identified commit
+removing working support. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. Blame, historical
+file contents and release-tag ancestry establish the relevant history
+independently. |
+| 3.3 File history | `d6576b85d3fe` added OV5675 in the same two-line
+form. Recent local changes include another sensor entry, rotation quirks
+and IVSC fixes. The OV13858 submission was a standalone patch. |
+| 3.4 Author | Sergey Lebedev also authored `b238116ccd4b`, the separate
+Surface Pro 11 rotation quirk. `MAINTAINERS` lists signatory Sakari
+Ailus for OV13858 and the IPU6/IPU7 input drivers. [OV13858
+maintainership](/home/sasha/linux-cve/MAINTAINERS:20184) · [IPU
+maintainership](/home/sasha/linux-cve/MAINTAINERS:13238) |
+| 3.5 Prerequisites | The local macro, table, graph builder and sensor
+driver supply everything the hunk uses. The newer per-IPU matching
+refactor is unnecessary. POWER1 commit `34e31390a3b9` and sensor power
+sequencing address a separate streaming dependency. The local INT3472
+code lacks POWER1 and the local sensor probe assumes ACPI has already
+powered the device. [INT3472 GPIO types](/home/sasha/linux-
+cve/include/linux/platform_data/x86/int3472.h:25) · [Sensor
+probe](/home/sasha/linux-cve/drivers/media/i2c/ov13858.c:1658) |
 
-**Step 2.1**
-Record: One file, `drivers/net/ethernet/airoha/airoha_eth.h`.
-`RX_DSCP_NUM()` gains a ring-4 arm of 128 and the fallback changes from
-16 to 32. Net +2/−1. Single-macro surgical change. Only caller of the
-macro is `airoha_qdma_init_rx()`.
+### Phase 4 · Mailing-list evidence
 
-**Step 2.2**
-Record: Before, rings 2/11/15 have 128 descriptors, ring 0 has 1024, and
-every other ring including ring 4 has 16. After, ring 4 matches 2/11/15
-at 128, and the remaining rings have 32. The new depth is what
-`airoha_qdma_init_rx_queue()` programs into `REG_RX_RING_SIZE` and
-allocates. Normal RX init path, both QDMA instances, both SoCs.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID.
+Reading the archived messages established **v1 → v2 → v3**, with v3 the
+latest revision found. All three diffs and the commit have the same
+patch ID. v2 shortened log excerpts after a CI line-length warning. v3
+rebased the hunk and corrected the logs, capture figures and description
+of the power dependencies. [Original
+thread](https://lore.kernel.org/linux-
+media/20260913100932.92087-1-lsa.uz@pm.me/) · [v3
+changelog](https://lists.openwall.net/linux-kernel/2026/09/19/431) |
+| 4.2 Review and testing | Original recipients included Sakari Ailus,
+Mauro Carvalho Chehab, Hans de Goede, Dan Scally, `linux-media` and
+`linux-kernel`. Ailus signed the commit. Rimoli and Lindo supplied the
+two test endorsements. The retrieved discussion contains no NAK. |
+| 4.3 Hardware reports | Lindo reported a failed rear-camera probe on a
+Surface Pro 11 running 7.2.2. That report documents the separate POWER1
+problem. He later tested the bridge entry with companion patches. Rimoli
+tested the exact entry on a working Surface Pro 9 setup and captured 60
+frames at 29.95 fps. His setup also had a chip-ID retry that he reported
+was needed for reliable probe. Neither test establishes streaming with
+this patch alone on stock v7.3.6. [Original bug
+report](https://lore.kernel.org/linux-
+media/20260903081557.16603-1-germanpapulindez@gmail.com/) · [Surface Pro
+11 test](https://lore.kernel.org/linux-
+media/20260913144127.17995-1-germanpapulindez@gmail.com/) · [Surface Pro
+9 test](https://lists.openwall.net/linux-kernel/2026/09/14/3017) |
+| 4.4 Related work | The thread distinguishes graph registration, sensor
+power, chip-ID retries and image rotation. The table entry can be
+applied independently. The Surface Pro 11 and Pro 9 rotation quirks
+modify a different table. [Author’s follow-up on the two probe
+failures](https://lore.kernel.org/linux-
+media/20260915072917.85476-1-lsa.uz@pm.me/) |
+| 4.5 Stable discussion | Searches of the stable archive for `OVTID858`
+and for both `OV13858` and `ipu-bridge` in the subject returned no
+matching messages. No reviewer nomination or objection to a stable
+backport appeared in the retrieved threads. |
 
-**Step 2.3**
-Record: [hardware overrun / logic correctness]. A 16-deep ring is below
-what this QDMA actually honors. Hardware completes descriptors the
-driver did not post, including past the end of the 16×32-byte descriptor
-block. The consumer walks `q->tail` and stops at the first descriptor
-without `QDMA_DESC_DONE_MASK`, so a hole leaves the ring dead. Raising
-the floor to 32 (vendor SDK default, which Lorenzo requested) and giving
-ring 4 the 128 already used for the other burst rings keeps DMA inside
-the allocation and gives the VIP ring the same depth as its siblings.
+### Phase 5 · Code semantics and reachability
 
-**Step 2.4**
-Record: The change is obviously bounded. Sizes 32, 128 and 1024 are
-already programmed on other rings. `RX_RING_SIZE_MASK` is `GENMASK(15,
-0)`. The interrupt threshold `clamp(ndesc >> 3, 1, 32)` stays in range
-(4 for 32, 16 for 128). `page_pool` `pool_size` is 256, which covers
-128. Extra memory is real (~2.1 MiB) and can fail probe with `-ENOMEM`
-only if that allocation fails. Ring 0 already allocates 1024 buffers per
-instance, so this is incremental. No API, no locking, no new behavior
-beyond ring depth.
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is
+`ipu_supported_sensors[]`. |
+| 5.2 Callers | Its two direct consumers are
+`ipu_bridge_ivsc_is_ready()` and `ipu_bridge_connect_sensors()`, both
+called by `ipu_bridge_init()`. Local bridge-init callers exist in IPU3
+CIO2, IPU6, IPU7, AtomISP, MEI CSI and CVS. [Bridge
+initialization](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
+bridge.c:947) |
+| 5.3 Callees | `ipu_bridge_connect_sensor()` matches enabled ACPI
+devices, parses firmware data, creates endpoint properties and
+connection nodes, then registers the software-node group. The supplied
+frequencies become a two-element `link-frequencies` property. [Endpoint
+properties](/home/sasha/linux-cve/drivers/media/pci/intel/ipu-
+bridge.c:543) · [Node registration](/home/sasha/linux-
+cve/drivers/media/pci/intel/ipu-bridge.c:836) |
+| 5.4 Reachability | On IPU7, PCI probe calls `ipu7_isys_init()`, which
+calls the bridge when it needs a graph. The ISYS notifier looks up
+remote endpoints. An empty waiting list emits the reported warning and
+lets probe continue without the camera. This occurs during device
+initialization, before a camera application opens the device. [IPU7
+bridge call](/home/sasha/linux-
+cve/drivers/staging/media/ipu7/ipu7.c:2146) · [Notifier
+warning](/home/sasha/linux-
+cve/drivers/staging/media/ipu7/ipu7-isys.c:240) |
+| 5.5 Similar patterns | OV5675 uses the same HID-entry pattern. Other
+local entries already specify multiple frequencies. Searching local
+media and staging-media code found `OVTID858` only in the sensor
+driver’s ACPI match table. |
 
-## PHASE 3: GIT HISTORY
+### Phase 6 · Applicability to this checkout
 
-**Step 3.1**
-Record: `git blame` on the macro is `b38f4ff0ceacd` (Lorenzo Bianconi,
-2025-02-28), a move into the header. The 16-descriptor fallback was
-introduced with the driver in `23020f049327` (2024-07-14), then at
-`drivers/net/ethernet/mediatek/airoha_eth.c`. That commit is an ancestor
-of HEAD.
+| Step | Record: |
+|---|---|
+| 6.1 Target and bug presence | `git describe HEAD` returned **v7.3.6**,
+at `1a0388846138`. The local bridge table goes directly from OV08x40 to
+OV13B10. The IPU6 and IPU7 callers and the OV13858 driver are present.
+[Local insertion point](/home/sasha/linux-
+cve/drivers/media/pci/intel/ipu-bridge.c:90) |
+| 6.2 Application | `git apply --check --verbose` accepted the upstream
+hunk at line 88, offset −14. Applying it to a scratch copy with zero
+fuzz also succeeded. That patched source compiled to an x86-64 `ipu-
+bridge.o` against the checkout’s prepared headers. |
+| 6.3 Equivalent local fix | The candidate is not an ancestor of `HEAD`.
+Source inspection and a path-limited `-S'OVTID858'` search of the bridge
+and its predecessor found no equivalent entry. |
 
-**Step 3.2**
-Record: The mailing-list Fixes target `23020f049327` is in this tree
-(`merge-base --is-ancestor` exit 0). Its `RX_DSCP_NUM()` is the same
-expression this tree still has. No intermediate commit changes those
-depths. `e84b89f17a12` (“grow the small RX rings”) is not an ancestor of
-HEAD.
+### Phase 7 · Subsystem context
 
-**Step 3.3**
-Record: Recent airoha history in this tree is unrelated QoS, MIB, NPU
-and DMA fixes. Nothing else resizes these rings. On the list this was v3
-2/2. v1 was four patches, v2 was three. v3 dropped the stall-recovery
-patch because Lorenzo asked for it to be dropped once a larger ring
-stopped the stall. The sibling interrupt patch was later withdrawn by
-the author (see Phase 4). This macro change stands alone.
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | **PERIPHERAL** in system-wide scope. The changed file
+is the shared Intel camera bridge under `drivers/media/pci/intel`. The
+affected IPU7 caller is under staging. IPU6 also uses the shared file. |
+| 7.2 Activity | The latest 20 local Intel media commits include sensor
+additions, orientation quirks, IVSC fixes and IPU6 fixes. The table is
+actively maintained. |
 
-**Step 3.4**
-Record: Vitaliy Sochnev is an external reporter, not the maintainer.
-Lorenzo Bianconi wrote the driver and acked the v2 of this exact diff,
-including the 16→32 change he had requested. Jakub Kicinski applied it.
+### Phase 8 · Impact and risk
 
-**Step 3.5**
-Record: No new helper, type, or field. `RX_DSCP_NUM()` is consumed only
-as the `ndesc` argument of `airoha_qdma_init_rx_queue()`. The two RX-
-path commits the author later named as the tested base are already in
-this tree: `269389ba5398` (set `REG_RX_CPU_IDX` once in
-`airoha_qdma_fill_rx_queue()`) and `bbfb1983944f` (RX headroom). Both
-are ancestors of HEAD. Applies standalone.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hardware- and configuration-specific. The affected
+systems have an enabled `OVTID858` device and rely on
+`CONFIG_IPU_BRIDGE` for their camera graph. The documented platforms are
+the Intel Surface Pro 11 for Business and Surface Pro 9. |
+| 8.2 Trigger | Normal probe on matching hardware that needs a
+synthesized graph. The lookup is deterministic. It requires neither a
+timing race nor an unprivileged syscall. |
+| 8.3 Severity | **MEDIUM** overall. The omission prevents the rear
+sensor from appearing in the camera graph. IPU7 explicitly continues
+probing after the warning, so the user-visible failure is loss of camera
+functionality. |
+| 8.4 Trade-off | High benefit for discovery on affected machines and
+low regression risk from a single HID-specific entry. The practical
+limit is that a correctly populated graph cannot power the sensor or
+repair a failed chip-ID read. |
 
-## PHASE 4: MAILING LIST
+### Phase 9 · Synthesis and stable rules
 
-**Step 4.1**
-Record: Thread starts at https://lore.kernel.org/netdev/20260830095717.3
-7218-1-sochnev.v.74@gmail.com/ . v3 cover: https://lore.kernel.org/netde
-v/cover.1788286284.git.sochnev.v.74@gmail.com/ . This patch: https://lor
-e.kernel.org/netdev/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.
-git.sochnev.v.74@gmail.com/ .
+**9.1 Record:** The evidence for backporting is the verified local
+omission, an exact match to the existing sensor driver, hardware testing
+on two IPU generations, a clean application and a successful object
+build. The limitation is end-to-end capture on the stock target. Both
+hardware reports describe companion changes. That limits the benefit
+attributable to this patch, while leaving its graph correction
+independently testable.
 
-Revisions: v1 (30 Aug 2026, 4 patches, ring-4-only growth on net-next) →
-v2 (1 Sep, 3 patches, fallback raised to 32) → v3 (1 Sep, 2 patches,
-recovery removed). Applied version is v3 2/2, commit `e84b89f17a12` on
-net-next. Lorenzo’s v1 review asked whether 128 on ring 4 still
-reproduced the bug, and asked for the default to change from 16 to 32
-because that is the vendor SDK value. He acked v2 3/3. He asked to drop
-the recovery patch if the larger ring made the stall stop. Jakub
-questioned the companion interrupt patch, not this one.
+**9.2 Record:** The checkout’s stable rules expressly admit device-ID
+additions. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:12)
 
-**Step 4.2**
-Record: To: Lorenzo Bianconi, netdev. Cc: upstream@airoha.com, Andrew
-Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, linux-
-mediatek, linux-arm-kernel, linux-kernel. The driver author reviewed and
-acked it.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | HID, count and frequencies agree
+with the local driver. Two hardware testers endorsed the identical
+change. |
+| Fixes a real user problem | PASS | The rear sensor is omitted from the
+graph on reported hardware. |
+| Important issue | PASS | Loss of rear-camera discovery is a material
+hardware failure. The device-ID provision also applies. |
+| Small and contained | PASS | One table initializer and its comment,
++2/−0 in one file. |
+| No new feature or API | PASS | Uses the existing bridge mechanism for
+an existing sensor driver. |
+| Applies to this tree | PASS | Clean apply check, zero-fuzz scratch
+application and successful object compilation. |
 
-**Step 4.3**
-Record: No bugzilla or syzbot entry. The report is the author’s own
-hardware capture, then a follow-up on 6 Sep 2026, https://lore.kernel.or
-g/netdev/20260906063750.719445-1-sochnev.v.74@gmail.com/ , corrected in
-https://lore.kernel.org/netdev/20260906080249.944732-1-
-sochnev.v.74@gmail.com/ .
+**9.3 Record:** The applicable exception is an **ACPI device-ID addition
+to an existing driver’s hardware table**, with the frequency metadata
+that the bridge stores alongside each ID.
 
-That follow-up is the severity evidence. On a Nokia XG-040G-MF (AN7583,
-512 MiB), ring 4 at 16 descriptors, UDP to VIP source port 67: the
-descriptor block is 512 bytes and the rest of the coherent page filled
-with a 32-byte pattern (`sizeof(struct airoha_qdma_desc)` is 32: eight
-`__le32`s). `REG_RX_RING_SIZE(4)` read `0x00020010` (threshold 2, size
-16), so the driver programmed the size it intended and hardware still
-wrote past it. Descriptor 16, which does not exist, had `DONE|DROP`,
-`addr == 0`, and the same msg words as the last real descriptor. Three
-panics at size 16 with an out-of-tree LRO patch, and two more with LRO
-forced off so `buf_size` was `PAGE_SIZE/2` and scatter-gather matched
-mainline: `__queue_work` from cpufreq, `sched_balance_rq`, corrupted
-stack end in the scheduler, and `nf_conntrack_hash_check_insert`. One
-panic was ordinary DHCP after a network restart, with no synthetic load.
-At 32 and at 128 the bytes past the ring stayed zero across ~270k
-frames, and there was no panic. The shipped 128/32 configuration then
-completed 1623 PPPoE dial-ups. The author wrote that this “may be worth
-stable” and that 32 behaves as a hardware minimum.
+**9.4 Record:** The technical evidence supports backporting the entry to
+v7.3.6 for sensor discovery.
 
-He also withdrew patch 1/2: instrumented runs saw zero `NO_CPU_DSCP`
-events, `q->queued` never hit zero, and images with and without that
-patch failed the same way. Patchwork shows 1/2 with no matching commit
-and 2/2 as `e84b89f17a12`.
+### Verification
 
-**Step 4.4**
-Record: The only patch from the series that landed is this one. The
-recovery patch was dropped at the maintainer’s request. The interrupt
-patch was withdrawn because it does not address the failure. No
-prerequisite commit has to be backported with this macro change.
-
-**Step 4.5**
-Record: The stable discussion is the author’s 6 Sep note on the same
-thread, asking that the DMA-past-the-ring behavior be treated as stable
-material. No stable-list rejection showed up in that thread.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: No function body changes. The macro feeds
-`airoha_qdma_init_rx()` → `airoha_qdma_init_rx_queue()`. The stuck
-consumer is `airoha_qdma_rx_process()`, called from
-`airoha_qdma_rx_napi_poll()`.
-
-**Step 5.2**
-Record: `airoha_qdma_init_rx()` runs from `airoha_qdma_init()` during
-`airoha_hw_init()`, for every RX ring whose bit is set in
-`RX_DONE_INT_MASK`. That mask is both low and high done masks, so all 32
-rings are allocated. `airoha_hw_init()` is the probe path for
-`airoha,en7581-eth` and `airoha,an7583-eth`.
-`airoha_qdma_rx_napi_poll()` is NAPI, scheduled from
-`airoha_irq_handler()` on `RX_DONE`. Reachable for every packet on those
-rings, including VIP control traffic from the moment the port is up.
-
-**Step 5.3**
-Record: Init programs `REG_RX_RING_BASE`, `REG_RX_RING_SIZE` (`ndesc` in
-`GENMASK(15, 0)`), threshold, and `RX_DMA_IDX`, then fills the ring.
-Fill posts `ndesc - 1` buffers and writes `REG_RX_CPU_IDX` once. Process
-stops at the first descriptor without `QDMA_DESC_DONE_MASK`, advances
-`q->tail` modulo `ndesc`, and refills. The IRQ handler keeps only
-`RX_DONE_LOW_INT_MASK` / `RX_DONE_HIGH_INT_MASK` and schedules NAPI from
-those bits. `NO_CPU_DSCP` is enabled in `INT_RX1_MASK`/`INT_RX2_MASK`
-and then cleared in the status write without scheduling NAPI. The author
-later measured that this bit is not what kills the ring.
-
-**Step 5.4**
-Record: Call chain is probe → `airoha_hw_init` → `airoha_fe_init` (VIP
-patterns and `CDM_VIP_QSEL = 4` for CDM1 and CDM2) →
-`airoha_qdma_init_rx(RX_DSCP_NUM(i))`, then traffic → IRQ → NAPI →
-`airoha_qdma_rx_process`. Userspace does not call this directly.
-Bringing up the WAN and receiving PPPoE, DHCP, or any other VIP frame
-does. That is the normal path on these SoCs.
-
-**Step 5.5**
-Record: Rings 2, 11 and 15 are already 128. Ring 0 is already 1024. The
-bug is the rings left at 16, especially ring 4, which is where the VIP
-classifier concentrates the burst. `REG_RX_DSCP_NUM` in `airoha_npu.c`
-is an NPU WLAN register name, not this macro.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. `RX_DSCP_NUM()` at
-`drivers/net/ethernet/airoha/airoha_eth.h:42-46` is still the pre-patch
-expression: 128 for 2/11/15, 1024 for 0, 16 otherwise. Ring 4 is 16. VIP
-setup and both `CDM_VIP_QSEL` writes to 4 are in `airoha_fe_init()`. The
-bug has been in the driver since it was added in 2024, and this tree
-still has it.
-
-**Step 6.2**
-Record: The macro text matches the patch context line for line. Expected
-to apply cleanly. `buf_size` is `PAGE_SIZE / 2`, which is the buffer
-size the memory math and the LRO-off retest used.
-
-**Step 6.3**
-Record: `git log --grep` on this directory found no other “grow the
-small RX rings” commit, and no `NO_CPU_DSCP` handling in the `.c` files.
-Nothing in this tree already fixes the depth.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: [drivers/net/ethernet/airoha] [IMPORTANT]. It is the built-in
-Ethernet on EN7581 and AN7583, used as the WAN/LAN device on CPE such as
-the Nokia XG-040G-MF. Not core networking, and not a leaf staging
-driver.
-
-**Step 7.2**
-Record: The file is actively fixed (QoS, DMA, stats, NPU) through this
-tree. The ring-depth macro itself has not changed since the header move.
-The bad default is original driver behavior, not a recent regression.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Driver-specific, both supported SoCs. `airoha_fe_init()` and
-`RX_DSCP_NUM()` are shared. There is no DT property that picks a
-different ring 4. Anyone using this driver for PPPoE or DHCP on the VIP
-ring is in the affected set. CONFIG is the airoha Ethernet driver.
-
-**Step 8.2**
-Record: The trigger is ordinary receive traffic on a ring whose
-programmed depth is 16. The author’s load was ~900 pps of VIP-classified
-UDP, and also a plain DHCP exchange after a network restart. PPPoE dial-
-up is enough to wedge ring 4 because several control protocols land on
-it in one burst. A local user is not required. The WAN peer, or the
-device’s own DHCP client, is enough. Timing matters only in the sense
-that a burst has to arrive. The DMA-past-end behavior was repeatable.
-
-**Step 8.3**
-Record: Two failures. The consumer stalls and PPPoE never completes, so
-the WAN stays down. Separately, hardware stores descriptor records past
-the 16-entry block. When those stores leave the coherent page they
-corrupt unrelated kernel memory. Observed panics were in the scheduler,
-cpufreq work, and conntrack, which fits a wild DMA write. Severity:
-CRITICAL. The panic runs were on 6.18.44 plus this driver’s RX path (the
-two commits named above are in 7.3.6), with LRO forced off so the ring
-programming matched mainline. They were not run on this exact 7.3.6
-checkout. The ring allocation and `REG_RX_RING_SIZE` programming those
-runs depended on are the code in this tree.
-
-**Step 8.4**
-Record: Benefit is high: it stops a hardware DMA overrun and a permanent
-loss of the protocols these gateways use for WAN. Risk is low: two
-lines, sizes the vendor SDK and the maintainer already use, no new API,
-memory cost is the 2.1 MiB the commit states and the arithmetic matches
-this tree (`27` rings × 16, plus ring 4’s extra 112, times 2 QDMAs).
-Ratio favors backporting.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-
-For:
-- Real, reproduced failure on hardware this tree supports. PPPoE does
-  not complete. At depth 16 the same ring lets QDMA write past the
-  descriptor allocation, and that has panicked the kernel.
-- The 16-deep default was introduced with the driver and is still what
-  7.3.6 programs.
-- Lorenzo asked for 32, then acked the patch. Jakub applied it. The
-  author later asked that it be considered for stable because of the DMA
-  overrun.
-- The companion patches are not required. Recovery was dropped on
-  purpose. The interrupt patch was withdrawn after measurement showed it
-  was not the failure.
-- The diff matches this file and uses only depths and register fields
-  this driver already uses.
-
-Against:
-- About 2.1 MiB more RX buffer memory at probe, on boards that are often
-  512 MiB. That is the vendor configuration, and probe already allocates
-  the 1024-deep ring 0.
-- The panic log itself is from a 6.18.44 OpenWrt tree with this RX path
-  backported, not from a boot of 7.3.6. The programming it depends on is
-  present here.
-- The commit message still mentions the withdrawn NO_CPU_DSCP patch and
-  lists SIP, which `airoha_fe_vip_setup()` in this tree does not
-  install. The PPPoE, BOOTP/DHCP, ISAKMP, DHCPv6 and LLDP patterns it
-  does install are enough for the reported failure.
-
-Unresolved:
-- Airoha never answered, on this thread, whether 32 is a documented
-  hardware minimum. The before/after dumps are the evidence that 16
-  overruns and 32 does not.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Maintainer-requested constant
-   change, acked, and compared at 16 vs 32 vs 128 on the hardware.
-2. Fixes a real bug that affects users? PASS. WAN PPPoE stuck, and DMA
-   writes past the ring.
-3. Important issue? PASS. Kernel memory corruption and a dead control
-   ring. Severity CRITICAL.
-4. Small and contained? PASS. One macro, two lines.
-5. No new features or APIs? PASS. Existing rings, existing init path,
-   larger depths.
-6. Can apply to this tree? PASS. The macro in 7.3.6 is the pre-image of
-   the diff.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix: a too-small DMA ring that
-the hardware overruns.
-
-**Step 9.4**
-This tree still sizes most airoha RX rings, including the shared VIP
-ring, to 16 descriptors. That depth is what the QDMA walks past, which
-stalls PPPoE and can corrupt memory outside the ring. The fix is the
-vendor depth the maintainer asked for, it is already how the other burst
-rings are sized, and it does not depend on the patches that were
-dropped. It should be backported to 7.3.6.
-
-Verification:
-- [Phase 1] Parsed the stored commit `e84b89f17a12`: Acked-by Lorenzo
-  Bianconi, SOB Vitaliy Sochnev and Jakub Kicinski, Link msgid above. No
-  Fixes: line in the object. The v3 mbox does contain `Fixes:
-  23020f049327`.
-- [Phase 1] Commit body describes the ring-4 stall on Nokia XG-040G-MF
-  with `REG_RX_DMA_IDX` `0x2c→0x52`, `REG_RX_CPU_IDX` stuck at 15,
-  `q->tail` 0.
-- [Phase 2] Diff is `RX_DSCP_NUM()` only: add `(_n) == 4 ? 128` and
-  change the fallback from 16 to 32.
-- [Phase 2] `airoha_qdma_init_rx()` passes `RX_DSCP_NUM(i)` into
-  `airoha_qdma_init_rx_queue()`, which writes `REG_RX_RING_SIZE`.
-  `RX_RING_SIZE_MASK` is `GENMASK(15, 0)`. Threshold uses `clamp(ndesc
-  >> 3, 1, 32)`. `page_pool` `pool_size` is 256. `buf_size` is
-  `PAGE_SIZE / 2`.
-- [Phase 2] `struct airoha_qdma_desc` is eight `__le32` fields, 32
-  bytes. 16 descriptors are 512 bytes, matching the follow-up dump.
-- [Phase 3] `git blame -L 40,55
-  drivers/net/ethernet/airoha/airoha_eth.h`: macro last touched by
-  `b38f4ff0ceacd` when it was moved. Original definition in
-  `23020f049327` is the same 16-deep fallback.
-- [Phase 3] `git merge-base --is-ancestor 23020f0493270 HEAD` exit 0.
-  `git merge-base --is-ancestor e84b89f17a12 HEAD` exit 1.
-- [Phase 3] `269389ba5398` and `bbfb1983944f` are ancestors of HEAD.
-- [Phase 4] Fetched the v3 mbox and the v1 thread (`t.mbox.gz`, 23
-  messages). Lorenzo requested 16→32 and acked v2. v3 dropped recovery.
-  Patchwork applied only 2/2 as `e84b89f17a12`.
-- [Phase 4] Follow-up mails `20260906063750` and `20260906080249`: size
-  16 fills memory past the ring and panics; size 32 and 128 do not; LRO-
-  off retest still overruns; author withdrew 1/2 and pointed at this
-  commit for stable.
-- [Phase 5] `airoha_irq_handler()` schedules NAPI only from `RX_DONE_*`
-  masks. `airoha_fe_vip_setup()` programs PPP
-  discovery/LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6, LLDP.
-  `airoha_fe_init()` sets `CDM_VIP_QSEL` to 4 on CDM1 and CDM2. Both
-  `en7581` and `an7583` use `airoha_hw_init()`.
-- [Phase 5] `RX_DSCP_NUM(` appears as a call only at `airoha_eth.c:908`.
-  The NPU `REG_RX_DSCP_NUM` is a different register macro.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Local
-  macro is still the 16-deep fallback. No prior fix in `git log --grep`
-  for this directory.
-- [Phase 8] Failure mode from the list: DMA past a 16-entry ring, plus a
-  wedged VIP ring so PPPoE never completes. Panic reproduction was on
-  6.18.44 with this RX path, not on a 7.3.6 boot.
-- UNVERIFIED: Airoha did not confirm on the thread that 32 is a
-  documented QDMA minimum. The 16-vs-32 memory dumps are the evidence
-  used here.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the checkout with `git rev-parse`, `git describe HEAD`
+and the Makefile version fields. A path-limited subject search on
+`origin/master` found `2ee01a094aba`. `git show` verified the message
+and all trailers. |
+| 2 | Inspected `git show --numstat --patch`, the bridge macro and array
+bounds, both table consumers, the sensor ACPI table and frequency menu.
+`checkpatch.pl` produced no diagnostics. |
+| 3 | Ran line-limited blame on the bridge, sensor and IPU7 notifier.
+Checked the introducing commits, historical source and release
+boundaries using `git merge-base --is-ancestor`. Reviewed path-limited
+file and author histories, the rotation and POWER1 commits, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w` and `-m` separately because this
+b4 version rejects their combination. Direct web access to Lore failed,
+and `-a` alone underreported revisions. `b4 mbox`, `lei q --no-save`,
+and the archived v3 and tester emails recovered the threads. `git patch-
+id --stable` returned `13ef322304ff7ee58be51fe3e729d80d0b77a0c5` for v1,
+v2, v3 and the commit. Targeted stable-list searches returned no
+matches. |
+| 5 | Semcode was unavailable. `git grep`, `rg` and direct source reads
+identified both table walks, the bridge callers, property creation, node
+registration, IPU7 notifier behavior and neighboring sensor entries. |
+| 6 | Checked candidate ancestry, searched local source and path-limited
+history for an equivalent entry, and ran both application checks.
+Compiled the patched bridge object in scratch with the bridge enabled
+for that compilation. The checkout’s saved configuration disables media.
+The tracked source remained clean. |
+| 7 | Read the bridge and receiver Kconfig/Makefile entries,
+maintainership records and the latest 20 commits under
+`drivers/media/pci/intel`. |
+| 8 | Cross-checked the probe path and disabled-device guard against the
+hardware reports. Inspected local INT3472 GPIO handling and the sensor’s
+power assumptions and single chip-ID read. |
+| 9 | Checked the six criteria against the local stable rules and the
+findings above. **Unverified:** no camera was exercised on this exact
+checkout, and the object build was not a boot or streaming test. The
+decision relies on the independently verified discovery fix. |
 
 **YES**
 
- drivers/net/ethernet/airoha/airoha_eth.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/media/pci/intel/ipu-bridge.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index 338fde03a149f..35f1ca66d2e4b 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -41,9 +41,10 @@
- #define TX_DSCP_NUM			1024
- #define RX_DSCP_NUM(_n)			\
- 	((_n) ==  2 ? 128 :		\
-+	 (_n) ==  4 ? 128 :		\
- 	 (_n) == 11 ? 128 :		\
- 	 (_n) == 15 ? 128 :		\
--	 (_n) ==  0 ? 1024 : 16)
-+	 (_n) ==  0 ? 1024 : 32)
- 
- #define PSE_RSV_PAGES			128
- #define PSE_QUEUE_RSV_PAGES		64
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 90aa67c5b9ab0..c8eaeaea04eb7 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -89,6 +89,8 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
+ 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
+ 	/* Omnivision OV08x40 */
+ 	IPU_SENSOR_CONFIG("OVTI08F4", 3, 400000000, 749000000, 800000000),
++	/* Omnivision OV13858 */
++	IPU_SENSOR_CONFIG("OVTID858", 2, 540000000, 270000000),
+ 	/* Omnivision OV13B10 */
+ 	IPU_SENSOR_CONFIG("OVTI13B1", 1, 560000000),
+ 	IPU_SENSOR_CONFIG("OVTIDB10", 1, 560000000),
 -- 
 2.53.0
 
