@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874616;
-	b=AgWtRJZ1rSRpifb0K7/kkh15uVnstd7ZC8h1Km6scTC7hXPY027YYHjxbCiziorzRHZK
-	 02iYK651e2J6HKjZ75W5DRlrBNGdxCkcgQ6xRFIRBwQcO82GmOhM+B3Zb4jaub6rC5dPC
-	 GALNhNJiLSs2VhmK45Aj+NmNN0Bkr31y22fGBMV/TrT/yrXeZtHpEMSB0o+R+JSvt8Rf5
-	 A0SI6SePi5ztn6zExRFb61iYRWK5JKtVOTw4B9dxYW7n/onKN8ycozkZpEXAiMCCYB003
-	 A7tADxHUB+00SsuAQBUv5aY79iyCdxzWf8ttNrARN785a+LOD7eYh5dF4NEhWxbQdiw==
+	t=1797874618;
+	b=SV6fYQaeFwQGEotgN5vvJhxNVhnkCDUQd6+rjZxTmnzSVFciyC4g5VCHxs5Bc8ByAnZi
+	 cqh4DsJHE9hqYUyO4OQZfInbvLRTvE2MxllDoBpcf5D1rkuAEVDLGvlj/6vlhsDkappxl
+	 KjSnAdXQtTlzRhdo5LQHiF7CJIuqjJLf5W9eMEeYQG20FBXgbCfquKBORM3TNo6b7wZfQ
+	 rhVL96/a7qjBP2UPAFCxR6exvbpBGeVCzOVOXb3/OEEQcQbYYQMn/T1Qo90yA206aSkjZ
+	 32w3S7pLLGYr5soMIQ5oDjYfwss0uxCCM+FyFfM8fQSFySrzLiM/YTCR868VpukY9Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
-	b=seRmK4XB5P9eZ2jMBsDGLAF/atUYjxU+k1KH9ac12vjKn8HGgfZrAz1Ykjp1jzGMi/Iy
-	 5XYy9cLTRz7AWxZb3Fe27tI+RIvRtKKVOf60wvQtpKyrgHUF94nm7/KVxr/R3KU7SF6r0
-	 omWMQRsS72LwjkkKeIVSdB6+6WrlwU0tg6VoWnI/sMoyexpOZKgwivn5lstfpMWan3CQl
-	 vUeNLAzqvvCSbzFFDADPanLhip3L609TgYh+/p5V4hSckRnjoaIowriYPAogbGRVEkQwz
-	 CvxgJFEBPuK7aLp6ApbBOI3QcV5cNoA781+NMJxyhRB3Shp3WHJpBcVk814zFzYKH/g==
+	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
+	b=RIa+ttPXGB0mVw7V3vSKmXmNtT2rL3xYwAnLMGtWK4E+Iua5ZpgGgJLn7FrQWQEYsDV8
+	 7BWptYBfpcimr7e5lx5kPTEnzZp4P1DbwdQrsC/EZSCd+EkN9HtUjfXBP2Ibwbeuq7a4c
+	 yOMRAaP5w5HjC6Cz6HOcH/Olu+8ky1hLVq98hSTcJIG3Ior7W2l/XzbRkVbkW7yc4KhFs
+	 Fxjff9m2PN/odaA3emcl1FtfR/8Vi1WUbLRTE/OcKam9uJeIdhVZ2kNOdPEMrfWr4iGA7
+	 W63ODicw8lvKsEPi8oSq7Nn+Vvl6fAH4f8x9H7rr2Ip8vShFMDZlfozCquvw0q7CJHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C2D6132175;
-	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873E4606F9DE;
+	Mon, 21 Dec 2026 17:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7351F000E4;
-	Mon, 21 Dec 2026 17:36:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HngsWbD2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14BA81F000DA;
+	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874616;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
+	s=k20260515; t=1797874618;
+	bh=fpChiRCT8OYpPjU+YDVLGC1RKMJOT6NeyOHFXjSshWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Elcs+x+DtGaIjRmSQfOwuBoShSgMHY7MzYvzEuYH7O/KKOw21aVnYmmg5bVaepwK0
-	 G/FcS1YvBL+n4lseHkQ9vUQaC7eQpd4ozz7yhHrjT+CBH2I11lXT/aKD8CeHM/Xanv
-	 6aBvsNbsD1h0Y62bpKTyjbHZUrI31YFPgOlAuhXOo0N++28jYnXje9R2Zn+nQQ2hBb
-	 MSJr/1addJRkUt7m+JEFYOQ7LoBSopFt+mXB9D54odgX2itAbHOJPc+bRJeIfDgqGq
-	 PWjPIPKjUbrM8iKR0kidJFdRE0jRvlJhjLYxBQGHrNf17sC3nnulmYvQA/iemE2p3w
-	 a5nQCqNvCuq7A==
+	b=HngsWbD2eXoNhC1AiONaXcl86CYuT6JuP/dMk5Uq8Xhn7RTXGB4ctqcI+EDDo8vme
+	 h0F1m130avqFMu4niqxkbpaNq8e9yOnsBDkeKyUMmv6luXPxV0RN6cb79rYYxpnQDi
+	 nu0X8cqD5EE3hos7eUU9WplcHXQJW/oRg835b7RfXtAbPAS+zrDqZ/h86b/AnD7F/J
+	 VGdRLV9lKtxqZ+1eBvshLbUdZmToNjYUTrDGbChGCAbjXIvHE2h0QcB6Zw9E1FmhnQ
+	 rjG+c/xo7jTkbRb19PJs24o9Jar2dZPQXUtBA9ZBN+DPoLXVsk7J1hSaLgm7mc4pNf
+	 Bga80wPAmXi7Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Sander Vanheule <sander@svanheule.net>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jonas Jelonek <jonas@jonasjelonek.de>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lars@metafoo.de,
-	Michael.Hennerich@analog.com,
-	jic23@kernel.org,
-	linux-iio@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] iio: adc: ad4080: add support for AD4885
-Date: Mon, 21 Dec 2026 12:01:21 -0500
-Message-ID: <20261221171316.1184659-766-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: pse-pd: realtek-pse-mcu: add gen1 I2C transport
+Date: Mon, 21 Dec 2026 12:01:22 -0500
+Message-ID: <20261221171316.1184659-767-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,341 +75,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antoniu Miclaus <antoniu.miclaus@analog.com>
+From: Sander Vanheule <sander@svanheule.net>
 
-[ Upstream commit cbd8da898f426d5c8065a75dce4a538df7e039ba ]
+[ Upstream commit ca4bd46de863970281657004c4c536e05cc6b239 ]
 
-Add support for the AD4885, a dual-channel, 16-bit, 10 MSPS SAR ADC.
+Provide the required data for the gen1 raw I2C binding, which like for
+gen2 is simply the gen1 protocol data with the native_i2c flag set.
 
-The AD4885 is the dual-channel variant of the AD4085, sharing the same
-register map and SPI interface as the rest of the AD4080 family. Like
-the AD4884, it uses two independent ADC channels, each with its own SPI
-configuration interface, but it runs at a lower maximum throughput and
-therefore uses the same maximum LVDS conversion clock count as the
-AD4085.
-
-Signed-off-by: Antoniu Miclaus <antoniu.miclaus@analog.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Sander Vanheule <sander@svanheule.net>
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Acked-by: Jonas Jelonek <jonas@jonasjelonek.de>
+Link: https://patch.msgid.link/20261018161248.376205-3-sander@svanheule.net
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cbd8da898f426` to the checked-out **Linux v7.3.6** tree. Its
-AD4080 driver already supports the two-channel layout and clock setting
-the AD4885 needs. The patch adds 18 lines of device-identification data,
-applies cleanly, and passes a driver-object build and compiled match-
-table checks. It qualifies under the stable rules’ explicit device-ID
-exception. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+Recommendation: **YES** for this tree (v7.3.6). The patch adds a match
+entry for a new board to a driver that is already in 7.3, so it falls
+under the stable "new device ID" exception. It fixes no bug, but it
+applies cleanly, touches only 9 lines, and can't change behaviour for
+any existing user.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `iio: adc: ad4080`. Action `add`. The stated
-  intent is to let the existing driver recognize the AD4885.
-- **1.2 Record:** The only trailers are `Signed-off-by: Antoniu Miclaus
-  <antoniu.miclaus@analog.com>` and `Signed-off-by: Jonathan Cameron
-  <jonathan.cameron@oss.qualcomm.com>`. The commit carries no report,
-  test, review, link, `Fixes:`, or stable trailer.
-- **1.3 Record:** The author describes a dual-channel, 16-bit, 10 MSPS
-  SAR ADC with the family register map and SPI interface. Its channel
-  layout follows the AD4884 and its maximum LVDS conversion clock count
-  follows the AD4085. The message identifies no crash, affected kernel
-  version, or regression. [Original
-  submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-3-antoniu.miclaus@analog.com/)
-- **1.4 Record:** This is explicit hardware enablement. The diff
-  contains no hidden error-handling, synchronization, or resource-
-  lifetime fix.
+- **1.1 Subject:** subsystem `net: pse-pd: realtek-pse-mcu`. The verb is
+  "add" (gen1 raw-I2C transport). It reads like a feature, but the
+  change only adds a compatible string to an existing driver.
+- **1.2 Tags:** Reviewed-by Kory Maincent (PSE framework co-maintainer);
+  Acked-by Oleksij Rempel (PSE maintainer) and Jonas Jelonek (driver
+  author); Link to 20261018161248.376205-3; SoB Jakub Kicinski. There
+  are no Reported-by, Tested-by, Fixes: or Cc: stable tags.
+- **1.3 Body:** gen1 MCUs can be wired with raw I2C framing as well as
+  SMBus framing. The kernel already has match data for gen2 + raw I2C,
+  so this adds the gen1 equivalent. The cover letter says the Ubiquiti
+  UniFi Switch Lite 16 PoE uses gen1 over plain I2C, and that "this is
+  sufficient to let the existing code talk to the management MCU". So
+  without it, that board's PoE controller has no driver.
+- **1.4 Hidden fix?** No. This enables hardware; it fixes no defect.
 
-### Phase 2 — Diff
+## Phase 2: Diff
 
-- **2.1 Record:** One file, `drivers/iio/adc/ad4080.c`, with 18
-  additions, zero deletions, and five hunks. No function body changes.
-- **2.2 Record:** The five hunks add (1) product ID `0x005D`, (2) two
-  signed 16-bit channels at indices 0 and 1, (3) a chip descriptor using
-  the family scale table, two channels, and LVDS count `8`, (4) the SPI
-  name `ad4885`, and (5) the OF compatible `adi,ad4885`. Both match
-  entries point to the new descriptor.
-- **2.3 Record:** The missing match entries are what prevent normal
-  binding under the device’s own identity. The product-ID read happens
-  later during channel setup. A mismatch there logs an informational
-  message and does not abort probe. [SPI matching](/home/sasha/linux-
-  cve/drivers/spi/spi.c:558) · [Product-ID check](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:693)
-- **2.4 Record:** Regression risk is low. The new names are exact
-  matches, existing entries retain their data, and the new values have
-  local precedents. The compiled object confirmed that both names select
-  the intended descriptor. Physical operation remains unverified.
-  [AD4884 channels](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:550)
-  · [AD4085 clock setting](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:605)
+- **2.1 Scope:** 3 files, +9/−1.
+  - core.c gains a new `rtpse_mcu_gen1_i2c_data` (gen1 dialect,
+    `native_i2c = true`) plus its export, and a comment changes from
+    singular to plural.
+  - i2c.c gains one `of_device_id` entry, `realtek,pse-mcu-gen1-i2c`.
+  - The header gains one extern.
+- **2.2 Behaviour:** before, a node with this compatible didn't bind.
+  After, it binds and `rtpse_mcu_i2c_probe()` selects
+  `rtpse_mcu_i2c_native_ops` because `match->native_i2c` is true. That
+  ops set and `rtpse_mcu_dialect_gen1` both already exist, so no new
+  logic runs. Nodes with the existing compatibles are untouched.
+- **2.3 Category:** (h), a new device ID / match-table entry.
+- **2.4 Quality:** trivially correct. It mirrors the existing
+  `rtpse_mcu_gen2_i2c_data` exactly. Regression risk for current users
+  is essentially zero.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** There is no bug-introducing line to blame. The base
-  driver came from `6b31ba1811b68` in v6.17. The dual-channel
-  infrastructure came from `370461ac8d51c` in v7.2. Blame identifies
-  `7853cf5b65d2b` as the source of the AD4884 channel layout and
-  `419a96f82474e` as the source of the AD4085 clock value. All are
-  present in this checkout.
-- **3.2 Record:** No `Fixes:` target was supplied. There is no
-  identified regression to trace.
-- **3.3 Record:** Local history includes AD4883 support
-  (`fa20007026186`), backend data-size configuration (`d39afd249d1ef`),
-  and a chip-identification fix (`dcffada9bf322`). Upstream submitted
-  the candidate as patch 2/2 alongside binding update `969b6583582ed`.
-- **3.4 Record:** Antoniu Miclaus is the listed AD4080 driver maintainer
-  and authored the dual-channel support, AD4884 support, and backend
-  data-size change. Jonathan Cameron is the listed IIO maintainer.
-  [Driver ownership](/home/sasha/linux-cve/MAINTAINERS:1510) · [IIO
-  ownership](/home/sasha/linux-cve/MAINTAINERS:12691)
-- **3.5 Record:** All runtime prerequisites are present. The companion
-  patch adds the compatible to the DT schema and its two-channel branch.
-  It matters for validating board descriptions. The driver builds and
-  its match tables work independently of the YAML change. [Local
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/iio/adc/adi,ad4080.yaml:100)
+- **3.1:** the driver arrived in three commits:
+  - 44566e614d84a (core)
+  - 4c088d9eb32fe (I2C transport)
+  - 5cc93d9897496 (UART transport)
 
-### Phase 4 — Mailing-list research
+  All three are ancestors of HEAD, from the 7.3 cycle (DT binding
+368990e9f6c61).
+- **3.2:** there is no Fixes: tag, because nothing is fixed.
+- **3.3:** this is patch 2/2. Patch 1/2, 9e6df8d57ee55, is a bindings-
+  only YAML change adding the compatible and `ubnt,usw-lite-16-poe-pse`.
+  It is not a build or runtime dependency. I found no later commits to
+  these driver files on master after this one.
+- **3.4:** the author, Sander Vanheule, is a regular Realtek Otto
+  platform contributor (realtek-otto watchdog fixes etc.). The driver
+  author acked the patch.
+- **3.5:** every referenced symbol (`rtpse_mcu_dialect_gen1`, the
+  `native_i2c` field, the native ops) exists in this tree, so the patch
+  stands alone.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. Cameron endorsed the driver patch on September 13,
-  initially waited for DT feedback, and recorded applying it upstream on
-  September 21. The retrieved thread contains no driver objection or
-  stable nomination. [Review](https://lore.kernel.org/linux-
-  iio/20260913232155.5b8d226f@jic23-hlaptop/) · [Follow-
-  up](https://lore.kernel.org/linux-
-  iio/20260921031321.45893860@jic23-hlaptop/)
-- **4.2 Record:** `b4 dig -w` confirmed that Cameron, IIO reviewers
-  David Lechner and Nuno Sá, DT maintainers, and the IIO, Device Tree,
-  and kernel lists received the patch. Cameron’s reply provides direct
-  evidence of review.
-- **4.3 Record:** There is no linked bug report or named reporter. The
-  six-message thread supplies neither a hardware-test result nor an
-  affected-user count.
-- **4.4 Record:** Patch 1/2 documents two chip selects and two IIO
-  backends. An automated reviewer flagged that the schema constrains the
-  number of `io-backends` entries when supplied, but does not require
-  the property itself. The local schema confirms that observation. The
-  driver checks each backend lookup and returns its error on failure.
-  [Binding submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-2-antoniu.miclaus@analog.com/) · [Schema
-  review](https://lore.kernel.org/linux-
-  iio/20260907102827.02AA31F00A3A@smtp.kernel.org/) · [Backend
-  lookup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:843)
-- **4.5 Record:** I found no stable-specific discussion. Direct archive
-  requests returned HTTP 403/503, and indexed searches produced no
-  matching discussion. The broader stable-list history remains
-  unverified and carries no weight in the verdict.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **4.1:** `b4 dig -a` finds only v1: "[PATCH net-next 0/2] net: pse-pd:
+  Plain I2C transport for Realtek Gen1", 2026-10-18. The applied version
+  is that v1.
+- **4.2:** reviewers and ackers were the PSE maintainers (Rempel,
+  Maincent), the driver author (Jelonek), the DT maintainers on patch 1
+  (Krzysztof, Rob), and the netdev maintainers. All replies were acks or
+  reviews, with no objections.
+- **4.3:** not applicable; there was no bug report.
+- **4.4:** the series is 2 patches, and only the binding doc is a
+  companion.
+- **4.5:** the saved thread has no stable nomination and no stable
+  discussion.
 
-- **5.1 Record:** No functions were added or modified. The affected
-  consumers are the existing SPI match and AD4080 probe paths.
-- **5.2 Record:** The SPI bus uses `spi_match_device()` and
-  `spi_probe()`. The latter invokes the registered `ad4080_probe()`,
-  which retrieves the firmware or SPI-ID match data. [SPI bus
-  callbacks](/home/sasha/linux-cve/drivers/spi/spi.c:644) · [Driver
-  registration](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:906)
-- **5.3 Record:** With `num_channels = 2`, probe creates the ancillary
-  SPI device and regmap, obtains both backends, and calls
-  `ad4080_setup()`. Per-channel setup configures the backend data width
-  and, when LVDS conversion is enabled, programs the descriptor’s clock
-  count. [Probe](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:807) ·
-  [Channel setup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:713)
-- **5.4 Record:** The normal path is hardware enumeration → SPI match →
-  driver probe → per-channel setup → IIO device registration. Userspace
-  gains access after successful registration. The relevant trigger is
-  device enumeration or binding. [IIO registration](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:865)
-- **5.5 Record:** Both local AD4883 and AD4884 descriptors use the same
-  two 16-bit channel definitions. The AD4085 already uses clock count
-  `8`, and the local AD408X backend explicitly handles 16-bit samples.
-  [Sibling layouts](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:545)
-  · [Backend format handling](/home/sasha/linux-cve/drivers/iio/adc/adi-
-  axi-adc.c:443)
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **5.1:** no functions change; the change is data only (match table and
+  match data).
+- **5.2–5.4:** `rtpse_mcu_i2c_probe()` is reached only through an OF
+  match on the new compatible. It calls `device_get_match_data()`, then
+  the `native_i2c` branch, then `rtpse_mcu_register()`. That path is
+  identical to the existing gen2-i2c one. Userspace cannot reach it; it
+  needs a DT node on that board.
+- **5.5:** the same pattern already exists for gen2
+  (`rtpse_mcu_gen2_i2c_data`).
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`. The local driver has the required structures, macros,
-  and probe path. Its SPI and OF tables omit AD4885. [Local match
-  tables](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:872)
-- **6.2 Record:** `git apply --check --verbose` passed for the driver
-  patch with line offsets only. The companion schema patch also passed
-  independently. I applied the driver patch to a temporary copy and
-  built `ad4080.o` for x86-64 with `CONFIG_AD4080=m`, SPI, OF, and
-  `W=1`. The build passed.
-- **6.3 Record:** Scoped source and history searches found no equivalent
-  AD4885 support. The local address-ascension fix changes how the chip
-  ID is read. It does not provide an AD4885 match. The reviewed checkout
-  files remained untouched.
+## Phase 6: Local tree
 
-### Phase 7 — Subsystem context
+- **6.1:** the tree is v7.3.6. All driver files are present and the
+  match table has the gen1-smbus, gen2-smbus and gen2-i2c entries.
+- **6.2:** `git apply --check` on the upstream patch succeeds
+  (APPLY_OK).
+- **6.3:** the tree has no gen1-i2c support yet. Neither this tree nor
+  master has an in-tree DTS that uses the compatible; it would come from
+  downstream (OpenWrt-style) device trees.
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The change is
-  confined to one model in one Industrial I/O ADC driver. [Driver
-  configuration](/home/sasha/linux-cve/drivers/iio/adc/Kconfig:93)
-- **7.2 Record:** The scoped 20-commit ADC history shows active
-  maintenance, including match-data validation and sampling fixes. The
-  AD4080 file history separately establishes when its dual-channel
-  support arrived.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1:** `drivers/net/pse-pd`, a PoE controller driver for Realtek
+  switch SoCs. PERIPHERAL.
+- **7.2:** the subsystem is active, and this driver is brand new (7.3).
 
-- **8.1 Record:** The affected population is systems with an AD4885, the
-  AD4080 driver enabled, and the board resources needed for its two
-  channels.
-- **8.2 Record:** The limitation occurs on normal enumeration under
-  `ad4885` or `adi,ad4885`. It is deterministic and hardware-specific.
-  The traced path supplies no unprivileged syscall trigger. The generic
-  manual bind attribute has mode `0200`. [Manual
-  binding](/home/sasha/linux-cve/drivers/base/bus.c:258)
-- **8.3 Record:** **MEDIUM**, confined to hardware availability. An
-  AD4885 identified by its own name cannot reach normal IIO registration
-  through this driver. The evidence establishes no crash, corruption, or
-  security impact.
-- **8.4 Record:** Benefit is high for an affected board because the
-  change enables normal binding. Regression risk is low because all five
-  additions describe the new part, while probe and data handling use
-  existing code. The remaining uncertainty is physical ADC operation.
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Who is affected:** owners of the Ubiquiti USW-Lite-16-PoE, or
+  other gen1-over-raw-I2C boards, running 7.3.y.
+- **8.2 Trigger:** only a DT node with the new compatible.
+- **8.3 Failure without the patch:** PoE management doesn't work on that
+  hardware, because nothing binds. That is a hardware-enablement gap,
+  not a crash.
+- **8.4 Risk vs benefit:** the benefit is modest (one board family, and
+  7.3.y is not an LTS). The risk is essentially zero, since only the new
+  compatible reaches the new data. That ratio is the usual one for
+  device-ID additions.
 
-- **9.1 Record:** Evidence for backporting includes the exact missing
-  IDs, existing runtime support, maintainer review, clean application,
-  successful build, and verified compiled descriptors. The limitations
-  are the lack of an on-hardware result and the local schema’s omission
-  of the compatible. Companion `969b6583582ed` addresses that omission
-  and also applies cleanly.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly allow a device ID as an alternative to a bug fix.
-  [Stable acceptance criteria](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+## Phase 9: Synthesis
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Maintainer review, `W=1` object
-build, and compiled match-data checks. Test coverage stops short of
-hardware. |
-| Fixes a real user bug | FAIL | The submission adds recognition for a
-previously unsupported part. |
-| Fixes a serious fault | FAIL | The demonstrated impact is loss of
-device availability. |
-| Small and contained | PASS | One driver, 18 added lines, zero function
-changes. |
-| No new feature or API beyond device support | PASS | The new ID
-selects existing SPI, IIO, and backend operations. |
-| Applies to this checkout | PASS | Clean application and successful
-compilation against v7.3.6. |
+**For backporting:**
+- It is a pure ID/match-data addition to a driver already in this tree.
+- It reuses existing code paths and is 9 lines.
+- The maintainers and the driver author acked it, and the cover letter
+  says it is enough to talk to the MCU.
+- It applies cleanly.
+- It cannot affect existing users.
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. The channel and timing data are necessary to
-  identify this variant correctly. An AD4884 alias would select clock
-  count `2` where the AD4885 descriptor specifies `8`.
-- **9.4 Record:** The device-ID exception resolves the ordinary bug-fix
-  criteria. The candidate is technically suitable for this checkout. Its
-  companion binding is appropriate alongside it for DT validation.
+**Against backporting:**
+- It is not a bug fix.
+- No in-tree DTS uses the compatible.
+- 7.3.y is short-lived, and the audience is small.
 
-### Verification
+**Unresolved:** I could not confirm independent hardware testing beyond
+the author's cover-letter statement.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the SHA, author, committer, full body, and two trailers. |
-| 2 | `git show --numstat --patch`, zero-context diff, and `git show
---check` verified all five additions, the 18/0 count, and clean
-whitespace. |
-| 3 | Targeted `git blame`, path- and author-limited `git log`, `git
-show`, tag ancestry checks, and `MAINTAINERS` verified provenance,
-release boundaries, related commits, and maintainer roles. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read all
-six archived messages. Direct web fetches failed. The recovered mailbox
-verified the series and review. Separate stable-list and web searches
-were inconclusive. |
-| 5 | Semcode was unavailable. `git grep` and source reads traced SPI
-matching, probe dispatch, ancillary SPI setup, backend lookup, register
-programming, and IIO registration. Sibling descriptor and backend reads
-verified the channel and timing precedents. |
-| 6 | `git describe`, Makefile version fields, ancestry, local searches,
-and two apply checks verified the target and applicability. The
-temporary build succeeded. `nm`, `objdump`, and assertions against the
-compiled object verified both match pointers, product ID `0x005D`, two
-channels, the shared scales, the AD4884 channel layout, and clock count
-`8`. |
-| 7 | Read the ADC Kconfig and Makefile, relevant `MAINTAINERS` entries,
-and the last 20 path-limited ADC commits. |
-| 8 | Checked both local match tables, SPI matching, probe
-prerequisites, manual-bind permissions, and the registration path. These
-establish the hardware-specific availability impact. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-companion schema diff. **Unverified:** physical sampling and timing on
-AD4885 hardware, affected installation count, and exhaustive stable-list
-history. |
+**Stable rules checklist:**
+1. Obviously correct: PASS. It mirrors the gen2-i2c data exactly.
+2. Fixes a real bug: FAIL as a bug fix; the device-ID exception applies
+   instead.
+3. Important issue: FAIL; covered by the exception.
+4. Small and contained: PASS (+9/−1, one driver).
+5. No new features or APIs: PASS. Only a match entry is added; the new
+   export is driver-internal.
+6. Applies to the local tree: PASS.
+
+**Exception category:** a device ID (OF compatible) addition to an
+existing driver. Patch 1/2 (9e6df8d57ee55) is a documentation-only
+binding update and is optional.
+
+## Verification
+- [Phase 1] Parsed the tags from the commit and from `git show
+  ca4bd46de8639`. There is no Reported-by, Tested-by or Fixes:.
+- [Phase 2] Read `drivers/net/pse-pd/realtek-pse-mcu-i2c.c`:
+  - probe picks the native ops from `match->native_i2c`.
+  - the native send/recv ops already exist.
+- [Phase 2] Read the `rtpse_mcu_match_data` struct in the header: it has
+  `dialect` + `native_i2c` only.
+- [Phase 3] `git log` on the driver files: three driver commits
+  (44566e614d84a, 4c088d9eb32fe, 5cc93d9897496), all reachable from HEAD
+  v7.3.6.
+- [Phase 3] `git log master`: companion binding commit 9e6df8d57ee55
+  (YAML only); no later driver commits after this one.
+- [Phase 3] `git log --author`: author contributes to Realtek Otto code.
+- [Phase 4] `b4 dig -a`: v1 only. Saved thread with `b4 dig -m` (11
+  messages): cover letter quoted above, acks from Rempel, Jelonek and
+  Maincent, DT acks on patch 1, no stable mention, no NAKs.
+- [Phase 6] `git describe HEAD`: v7.3.6. The local binding YAML lists no
+  gen1-i2c compatible.
+- [Phase 6] `git grep` in arch/ (HEAD and master): no DTS uses `usw-
+  lite-16` or `pse-mcu-gen1-i2c`.
+- [Phase 6] `git format-patch -1 | git apply --check`: clean (APPLY_OK).
+- UNVERIFIED: hardware testing beyond the author's cover-letter claim;
+  how many users run 7.3.y on this board.
+
+The change is a trivial compatible-string addition to an existing
+driver, which qualifies under the device-ID exception with essentially
+no regression risk.
 
 **YES**
 
- drivers/iio/adc/ad4080.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ drivers/net/pse-pd/realtek-pse-mcu-core.c | 8 +++++++-
+ drivers/net/pse-pd/realtek-pse-mcu-i2c.c  | 1 +
+ drivers/net/pse-pd/realtek-pse-mcu.h      | 1 +
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iio/adc/ad4080.c b/drivers/iio/adc/ad4080.c
-index 7b3b338886b47..dbdcd4f61c055 100644
---- a/drivers/iio/adc/ad4080.c
-+++ b/drivers/iio/adc/ad4080.c
-@@ -137,6 +137,7 @@
- #define AD4880_CHIP_ID						0x0059
- #define AD4883_CHIP_ID						0x005B
- #define AD4884_CHIP_ID						0x005C
-+#define AD4885_CHIP_ID						0x005D
- 
- #define AD4080_MAX_CHANNELS					2
- 
-@@ -552,6 +553,11 @@ static const struct iio_chan_spec ad4884_channels[] = {
- 	AD4880_CHANNEL_DEFINE(16, 16, 1),
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu-core.c b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+index e64f13ea6e4e3..c70b09ca20122 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu-core.c
++++ b/drivers/net/pse-pd/realtek-pse-mcu-core.c
+@@ -986,7 +986,13 @@ const struct rtpse_mcu_match_data rtpse_mcu_gen2_data = {
  };
+ EXPORT_SYMBOL_GPL(rtpse_mcu_gen2_data);
  
-+static const struct iio_chan_spec ad4885_channels[] = {
-+	AD4880_CHANNEL_DEFINE(16, 16, 0),
-+	AD4880_CHANNEL_DEFINE(16, 16, 1),
+-/* Same dialect as gen2, but the MCU expects raw-I2C framing. */
++/* Same dialects as above, but the MCU expects raw-I2C framing. */
++const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data = {
++	.dialect = &rtpse_mcu_dialect_gen1,
++	.native_i2c = true,
 +};
++EXPORT_SYMBOL_GPL(rtpse_mcu_gen1_i2c_data);
 +
- static const struct ad4080_chip_info ad4080_chip_info = {
- 	.name = "ad4080",
- 	.product_id = AD4080_CHIP_ID,
-@@ -672,6 +678,16 @@ static const struct ad4080_chip_info ad4884_chip_info = {
- 	.lvds_cnv_clk_cnt_max = 2,
- };
+ const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data = {
+ 	.dialect = &rtpse_mcu_dialect_gen2,
+ 	.native_i2c = true,
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
+index b6769ac1d4707..bbded772eddfc 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
++++ b/drivers/net/pse-pd/realtek-pse-mcu-i2c.c
+@@ -128,6 +128,7 @@ static int rtpse_mcu_i2c_probe(struct i2c_client *client)
  
-+static const struct ad4080_chip_info ad4885_chip_info = {
-+	.name = "ad4885",
-+	.product_id = AD4885_CHIP_ID,
-+	.scale_table = ad4080_scale_table,
-+	.num_scales = ARRAY_SIZE(ad4080_scale_table),
-+	.num_channels = 2,
-+	.channels = ad4885_channels,
-+	.lvds_cnv_clk_cnt_max = 8,
-+};
-+
- static int ad4080_setup_channel(struct ad4080_state *st, unsigned int ch)
- {
- 	struct device *dev = regmap_get_device(st->regmap[ch]);
-@@ -882,6 +898,7 @@ static const struct spi_device_id ad4080_id[] = {
- 	{ .name = "ad4880", .driver_data = (kernel_ulong_t)&ad4880_chip_info },
- 	{ .name = "ad4883", .driver_data = (kernel_ulong_t)&ad4883_chip_info },
- 	{ .name = "ad4884", .driver_data = (kernel_ulong_t)&ad4884_chip_info },
-+	{ .name = "ad4885", .driver_data = (kernel_ulong_t)&ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4080_id);
-@@ -899,6 +916,7 @@ static const struct of_device_id ad4080_of_match[] = {
- 	{ .compatible = "adi,ad4880", &ad4880_chip_info },
- 	{ .compatible = "adi,ad4883", &ad4883_chip_info },
- 	{ .compatible = "adi,ad4884", &ad4884_chip_info },
-+	{ .compatible = "adi,ad4885", &ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4080_of_match);
+ static const struct of_device_id rtpse_mcu_i2c_of_match[] = {
+ 	{ .compatible = "realtek,pse-mcu-gen1-smbus", .data = &rtpse_mcu_gen1_data },
++	{ .compatible = "realtek,pse-mcu-gen1-i2c", .data = &rtpse_mcu_gen1_i2c_data },
+ 	{ .compatible = "realtek,pse-mcu-gen2-smbus", .data = &rtpse_mcu_gen2_data },
+ 	{ .compatible = "realtek,pse-mcu-gen2-i2c", .data = &rtpse_mcu_gen2_i2c_data },
+ 	{ /* sentinel */ }
+diff --git a/drivers/net/pse-pd/realtek-pse-mcu.h b/drivers/net/pse-pd/realtek-pse-mcu.h
+index d75e91669b8fc..5e31dd0993dd2 100644
+--- a/drivers/net/pse-pd/realtek-pse-mcu.h
++++ b/drivers/net/pse-pd/realtek-pse-mcu.h
+@@ -88,6 +88,7 @@ struct rtpse_mcu_ctrl {
+ int rtpse_mcu_register(struct rtpse_mcu_ctrl *pse);
+ 
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_data;
++extern const struct rtpse_mcu_match_data rtpse_mcu_gen1_i2c_data;
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_data;
+ extern const struct rtpse_mcu_match_data rtpse_mcu_gen2_i2c_data;
+ 
 -- 
 2.53.0
 
