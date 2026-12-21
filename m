@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874877;
-	b=30oD0vql+n+Jzyuq41urZcMrWL34L8BuS+E8ldCpWjS9jzcw5wExGm9I57IxOxsdmOJX
-	 K27lyt7chctorrVS7VXNewO1Grs8ek6KCsHTD40WV2+HM3ZTQj4z6+phKv2LYeTvdGn9R
-	 tPZwk29OIWjb8JlcIh3+kk9KmWJVaBLILxZiF4+nsmfrVDkDLQQGeqFls948QazcVPmgj
-	 JgfB2JahUWSafhWBGHLd//FF229tCwFeg1NavMGd4Av59b4iXQAaesQP7NxPSM0kTNt5e
-	 /yoDTQvD0hzcqEvfbvnUjyobEzvOZ3GPZptep5PQ/ULEkRl2iY8rXPz2NHXQxe8AFsQ==
+	t=1797874879;
+	b=lFf6LrzSSXFwdqD37mtq6+k0gYVRHiIDsIrcygnXPfE/kmzO+HwxPMgq6chD1z4FX4Yz
+	 pjt0Xnp/QmU96jWRQT86z2ta2koPZvs5aUvjz5kNq82BbqijOIjRgoyrcJZch4bIrnq83
+	 i1i1ROiS9O8gXTBnPWJuK58VR+S8xpjlhBPmkvLbFR7qLcMqj5o9P3wDxlpIGU8U9dS5l
+	 413WSwBUAws2bNANNMBVHqLuQIYFeoZRoFvPki2KIfgZPIAW42kIBlOJ/in2F28/iUuM0
+	 E83i0Olnr/2fYYZliRb1tB4sAbFQ+nqRjq3jSA49Rw0vs3JulSsxcZCEfvQQiDr5Ezw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874879;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9nmI5teEnOCF22FlZx6HPfULIN+TvFKxZfiXG/wnKn0=;
-	b=bCeLMWJFOasg+79y/4KiW8QoruP/7rddAL+56/YLfftuHCkrOPhj5BsADY/uGkIp9ZS2
-	 Fh7OLgrWCIq7bvBPLhdKJ8Oitj3eZMEueuO61EIT1H7ndkJYLQPus/G1kIsj50M0aaETV
-	 nvAHsO1tZkU3JL+gtUmggWYjMqoMN4l38siaADUFcgoQfBY6CXsNsM6HfQdYArAbf62hc
-	 AxWLvkR9SZWwZNV0gNvWjOiutyHmK5cOYiQjTX6ttLv7KfV0AOtoaUOtWpbys0moJ1ub8
-	 oa8n0Zdm57/B5ctvh24Qg+RCwV2zvb/E0R/248CW48PC8gvcQWFqLT8jjuhYutwQmQA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=KUfytbsi0kIxGZ/50dat7pmvlUb84u0XZdDpx9MjqfM=;
+	b=CUykM+jTQODEpFv7nDWeb2iKiSEcWpYtKxmtY9jDZBttuuac4bKxodlfFduswMEktXPV
+	 Zw9QuGHZP49W/lp+xO3XCVGGgFC6m8FUyIeYAN0pTROOiIIU+BHsBoiu72ailD+CnaS8g
+	 AD6WB6ZCoklMSeSlE6fAZYRcy/DISoTrdJQp5JhyGKU0g2Kcxp+wYC1FnilzVqblelKEV
+	 s2dhf4qtCvdUjVUltieoqB2/AramI5NQ9UWy6hImTFuUf6CgIOtSFkDfz2NYJQI83fVbj
+	 uQHiA2TM93rYThksU2KoV09FogJ1urDJMXdj+dlsc9X03eb2FKOwVc6XF0jzimn4suw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgKKSSKv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF2qtV50;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F1360BE4FF;
-	Mon, 21 Dec 2026 17:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6386084F2A;
+	Mon, 21 Dec 2026 17:41:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgKKSSKv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484121F000DE;
-	Mon, 21 Dec 2026 17:41:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF2qtV50
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C29361F000DE;
+	Mon, 21 Dec 2026 17:41:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874877;
-	bh=9nmI5teEnOCF22FlZx6HPfULIN+TvFKxZfiXG/wnKn0=;
+	s=k20260515; t=1797874878;
+	bh=KUfytbsi0kIxGZ/50dat7pmvlUb84u0XZdDpx9MjqfM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YgKKSSKvEj43jRKMwk19knH14MY5/WpQrowY+cwIzGCpiva1pjYEDd5E7xtnJcGEJ
-	 fGV6E8UqzWirgrkVF79odM7YK+3PZg/pmrn7knAQDuhjBOdsEUbdYkUVlH//KvfgsG
-	 GTugGNbQX0q5jRH/aLfNJQ9nBccwYD3zc50MuQlKvH2kyv5nHFSZOycuQbKlJrJQ/D
-	 vaph6SB8QRweUB2g+/6DCXyznS+jeQpn/08u1vDBiSbzeMgbuaVctFjqvDyHsopxmD
-	 xOeGYZqGdqKeXnvWd8mi4NaEsVWOu6dzlZKatqu/+wzriaP/j5jK4C7BmyyBjl5pGD
-	 06MbA4V9qoJXw==
+	b=ZF2qtV50ESjCquwQqmkWa8uChjvFnJN18QAe6DjROrD4Vq5t7kPPNQ/Tpuxq1L+4V
+	 1I9rCdnOauozNWROMqXLPYX8WMr4Epp6aAitdc4rjWwvh/uIeS+wtczK19+IdnXkNl
+	 90p9KwNEjQ9j4tQY+L7NvQnflQdrD8hd4Jx9Ma+NDE8FAv2VCbik07auVJF+rqVxGR
+	 Man8lkCe0GqUXfajqYLBXbfsKqHpg6HkZ3y8bjr8mAfdN77OXmmTt7tE+cT4h0gtzl
+	 2XqgfB6gHhGhUOwk6aqFzdxU/7ptYmeHMGEXk4QoSDOe/qIdCfPd9O+YHzbKRYhj7J
+	 4lXAR6vUsPHaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shunbo Shi <shishunbo@cmss.chinamobile.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Antheas Kapenekakis <lkml@antheas.dev>,
+	Tiago Silva <tiago.paulo@live.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: fix UBSAN warning in fuse_iomap_writeback_range()
-Date: Mon, 21 Dec 2026 12:03:48 -0500
-Message-ID: <20261221171316.1184659-913-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: ayaneo-ec: Add AYANEO 2S charge control
+Date: Mon, 21 Dec 2026 12:03:49 -0500
+Message-ID: <20261221171316.1184659-914-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,306 +66,214 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shunbo Shi <shishunbo@cmss.chinamobile.com>
+From: Antheas Kapenekakis <lkml@antheas.dev>
 
-[ Upstream commit 71b2cafb76c62c0f800daa94fc4c8f32936a4fbb ]
+[ Upstream commit 9f7e4762f8200691e50c3fb5f74d06e834bf11e0 ]
 
-In fuse_iomap_writeback_range() 'ap' is initialized to '&wpa->ia.ap'
-unconditionally, but 'wpa' (== data->wpa) is NULL when the writeback
-of the first folio of a batch starts: 'data' is zero-initialized in
-fuse_writepages() and fuse_launder_folio(), and fuse_writepages_send()
-resets data->wpa to NULL after every batch.
+The AYANEO 2S uses the same EC fan interface as the AYANEO 2 and
+additionally supports charge limiting. Add an exact match ahead of the
+broader AYANEO 2 match so the charge-control quirk is selected.
 
-Taking the address of a member of a NULL pointer is undefined
-behavior.  The bogus initial value of 'ap' is never actually
-dereferenced: all uses are either guarded by 'if (wpa)' or run after
-'ap' has been reassigned in the 'data->wpa == NULL' branch, where a
-new 'wpa' is allocated first.  Still, the expression lets the
-compiler assume that 'wpa' is non-NULL for the whole function, which
-could break the 'if (wpa)' check below and turn the latent UB into a
-real NULL pointer dereference.
-
-This can be observed with a kernel built with -fsanitize=null (not
-part of the default CONFIG_UBSAN flag set) when writeback of an mmap
-dirty region is triggered, e.g. via msync()/fsync():
-
-  UBSAN: member access within null pointer of type
-  'struct fuse_writepage_args'
-  Call Trace:
-   __ubsan_handle_type_mismatch_v1+0x3f/0x50
-   fuse_iomap_writeback_range+0x79c/0xbd0
-   iomap_writepages+0x64/0x140
-   fuse_writepages+0xe0/0x260
-   do_writepages+0xaa/0x360
-
-Initialize 'ap' to NULL when 'wpa' is NULL.  With this change the
-warning above is gone while the writeback path is exercised
-identically.
-
-Signed-off-by: Shunbo Shi <shishunbo@cmss.chinamobile.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Reported-by: Tiago Silva <tiago.paulo@live.com>
+Signed-off-by: Antheas Kapenekakis <lkml@antheas.dev>
+Link: https://patch.msgid.link/20260920185759.3426627-1-lkml@antheas.dev
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `71b2cafb76c6` to the local v7.3.6 tree.** The first dirty
-range in a fresh FUSE writeback context reaches `&wpa->ia.ap` with `wpa
-== NULL`. The author observed a UBSAN warning on that path and reported
-that the patch eliminated it. I applied the one-line change to a
-temporary copy of the exact v7.3.6 source and verified that the
-resulting callback matched upstream byte for byte. A production crash is
-unverified and is unnecessary to justify this fix. [Upstream commit](htt
-ps://linux.googlesource.com/linux/kernel/git/torvalds/linux.git/+/71b2ca
-fb76c62c0f800daa94fc4c8f32936a4fbb)
+Recommendation: backport to 7.3.6. This is a hardware quirk entry: one
+DMI line for a device the driver already binds to, and it turns on
+charge control code that already exists for other Ayaneo models.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** `fuse` is the subsystem. The verb is `fix`. The stated
-  intent is to eliminate a UBSAN warning in
-  `fuse_iomap_writeback_range()`.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Shunbo
-  Shi <shishunbo@cmss.chinamobile.com>` and `Signed-off-by: Miklos
-  Szeredi <mszeredi@redhat.com>`. The commit has no `Fixes`, `Reported-
-  by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailer.
-- **1.3 Record:** The author reports a null-member-access diagnostic
-  during writeback of a dirty FUSE mapping with `-fsanitize=null`, and
-  reports that the same writeback completed without the warning after
-  the fix. The message gives no affected release. One detail differs
-  from the source. When an existing batch is sent and replaced,
-  `fuse_iomap_writeback_range()` clears `data->wpa` immediately after
-  `fuse_writepages_send()` returns. The send helper itself does not
-  clear it.
-- **1.4 Record:** This is an explicit correctness fix. Forming the
-  member address is the invalid operation. The later checks already
-  protect uses of `ap` but occur after the initializer has run.
+- **1.1** `platform/x86: ayaneo-ec:`, verb "Add". It gives the AYANEO 2S
+  the charge-limit quirk instead of the fan-only quirk.
+- **1.2** Tags: Reported-by Tiago Silva (a user); Reviewed-by and
+  committed by Ilpo Järvinen (pdx86 maintainer); Link to a v1 patch. No
+  Fixes:, Tested-by, syzbot or Cc: stable.
+- **1.3** The 2S has the same EC fan interface as the AYANEO 2 and also
+  supports charge limiting. The broad `DMI_MATCH(DMI_BOARD_NAME, "AYANEO
+  2")` is a substring match, so the 2S hits it and gets `quirk_fan`. The
+  exact match placed ahead of it gives the 2S `quirk_charge_limit`.
+- **1.4** Not a crash fix in disguise. It enables hardware: the 2S
+  currently gets only part of the driver's functionality.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff
 
-- **2.1 Record:** One hunk changes one initializer in `fs/fuse/file.c`,
-  with one insertion and one deletion. The only modified function is
-  `fuse_iomap_writeback_range()`.
-- **2.2 Record:** Previously, every entry evaluated `&wpa->ia.ap`. The
-  replacement, `wpa ? &wpa->ia.ap : NULL`, evaluates the member
-  expression only for an existing request. On the new-request path,
-  allocation failure returns `-ENOMEM`, and successful allocation
-  assigns `ap` before its first use.
-- **2.3 Record:** The bug is undefined behavior from accessing a member
-  through a null base pointer during normal writeback. The reported
-  symptom is a sanitizer diagnostic.
-- **2.4 Record:** Regression risk is very low. An existing request
-  produces the identical pointer. A fresh request follows the same
-  allocation, error handling, and folio accounting. The patch changes no
-  locking, I/O submission, structure layout, or interface.
+- **2.1** One file, +7/-0, one new entry at the head of `dmi_table[]`.
+- **2.2** Before: on a 2S, `dmi_first_match()` returns the "AYANEO 2"
+  entry, so fan control works and there is no charge control. After: the
+  exact "AYANEO 2S" entry matches first, so fan control is unchanged and
+  the battery hook for the `charge_behaviour` extension is registered.
+- **2.3** Category (h), a DMI quirk table entry.
+- **2.4** Obviously correct. `DMI_EXACT_MATCH` cannot match any other
+  board, so only 2S behaviour changes. On a 2S, the new code is the
+  existing `quirk_charge_limit` paths already used by AIR, AIR 1S, AIR
+  Pro, KUN and AB05-Mendocino:
+  - EC reg 0x1e read/write on sysfs access;
+  - a read at hibernate freeze;
+  - a write at restore if charging was inhibited.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame traces the initializer to `33826ebbbe4b` (“fuse:
-  convert writepages to simple api”), first released in v5.4. Its
-  original `fuse_writepages()` explicitly set `data.wpa = NULL`. Commit
-  `ef7e7cbb323f` (“fuse: use iomap for writeback”), first released in
-  v6.17, carried the initializer into the current callback. Both commits
-  are ancestors of the local target.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
-  diff, its parent, and release ancestry independently establish the
-  origin.
-- **3.3 Record:** Local file history includes `5f8b531d751c`, which
-  rejects bad inodes during folio laundering, and `c3880a7b10e4`, which
-  fixes writeback array capacity. Neither corrects the initializer on an
-  ordinary dirty file.
-- **3.4 Record:** The author-filtered `fs/fuse/` history through the
-  candidate returned only this commit for Shunbo Shi. `MAINTAINERS`
-  lists Miklos Szeredi as FUSE core maintainer. He committed and signed
-  off the fix.
-- **3.5 Record:** No prerequisite patch is needed. The entire v7.3.6
-  callback is byte-identical to the candidate’s upstream parent, and the
-  submitted hunk applies directly.
+- **3.1** The DMI table came from 02c15e3ddcc5a ("Move Ayaneo devices
+  from oxpec to ayaneo-ec", v6.19 cycle). oxpec also matched "AYANEO 2"
+  as a substring with fan-only data, so the 2S never had charge control.
+  This is not a regression fix.
+- **3.2** No Fixes: tag to follow.
+- **3.3** File history in this tree: 70a4a815d9b74, 536522f0355cf,
+  6d710ec358422, e921a8b4dea50, 02c15e3ddcc5a, 2643187ccb862, all in
+  v6.19. Upstream the commit is 9f7e4762f8200, merged through `platform-
+  drivers-x86-v7.4-1`. It is standalone, not part of a series.
+- **3.4** Antheas Kapenekakis wrote the driver and does most
+  Ayaneo/oxpec work.
+- **3.5** No prerequisites. `quirk_charge_limit`, `DMI_EXACT_MATCH` and
+  the battery-hook path all exist here, and `git apply --check` passes
+  cleanly on v7.3.6.
 
-### Phase 4 — Mailing-list research
+## Phase 4: Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original November 3 submission by
-  patch ID despite its different subject. It found one revision, v1. The
-  downloaded thread contained the submission alone, with no reviewer
-  objection, requested change, or stable nomination. [Original submissio
-  n](https://lore.kernel.org/all/20261103032210.5533-1-
-  shishunbo@cmss.chinamobile.com/)
-- **4.2 Record:** The patch went to Miklos Szeredi, with `fuse-devel`
-  and `linux-kernel` copied. His sign-off is present on the final
-  commit. A separate linux-next message flagged a missing committer
-  sign-off on an earlier commit object; it raised no code concern.
-  [linux-next
-  message](https://lore.kernel.org/all/awA_aiwBB5gD_eX2@sirena.org.uk/)
-- **4.3 Record:** The author’s submission contains the sanitizer trace
-  and the before-and-after result. I found no separate reporter or
-  independent test result. The number of affected users is unknown.
-- **4.4 Record:** The submission is a standalone `[PATCH]`. The revision
-  and author searches found no companion patch or later revision.
-- **4.5 Record:** I found no stable-specific discussion. Direct stable
-  archive requests returned HTTP 403, and targeted `liblore` searches
-  returned HTTP 404. The absence of a separate stable discussion remains
-  unverified and carries no weight in the verdict.
+- **4.1** `b4 dig -a`: only v1 exists. The thread is the patch plus
+  Ilpo's b4 "applied to review-ilpo-next" note, with the reporter on Cc.
+  No objections, no NAK, no stable discussion.
+- **4.2** Sent to Hans de Goede and Ilpo with platform-driver-x86 on Cc;
+  Ilpo reviewed and applied it.
+- **4.3** The user report itself isn't on lore. Reported-by shows a real
+  2S owner asked for it.
+- **4.4** Standalone. Related: eb8f1e3e8ee10 added a 2S panel-
+  orientation quirk.
+- **4.5** No stable-specific discussion found.
 
-### Phase 5 — Code semantics
+## Phase 5: Code semantics
 
-- **5.1 Record:** `fuse_iomap_writeback_range()` is the sole changed
-  function.
-- **5.2 Record:** FUSE registers it as
-  `fuse_writeback_ops.writeback_range`. The iomap range walker
-  dispatches to it. Both `fuse_writepages()` and `fuse_launder_folio()`
-  supply that operations table and a zero-initialized
-  `fuse_fill_wb_data`.
-- **5.3 Record:** `fuse_folios_need_send()` and `fuse_pages_realloc()`
-  operate inside the existing-request guard. For a new request,
-  `fuse_writepage_args_setup()` must succeed before `ap` is assigned and
-  passed through to folio accounting.
-- **5.4 Record:** For a dirty FUSE file, `fsync()` reaches
-  `fuse_fsync()`, then `file_write_and_wait_range()`, `do_writepages()`,
-  `fuse_writepages()`, and the iomap folio and range walkers.
-  `msync(MS_SYNC)` on a shared file mapping reaches the same filesystem
-  sync operation through `vfs_fsync_range()`. This verifies ordinary
-  userspace reachability.
-- **5.5 Record:** The nearby `fuse_pages_realloc()` also derives an
-  address from `data->wpa`, but its sole caller is inside `if (wpa)`.
-  `fuse_writepage_args_setup()` derives the address after checking
-  allocation success. Neither helper needs a companion change.
+`ayaneo_ec_probe()` → `dmi_first_match(dmi_table)` → `data->quirks`.
+Only on a match does `has_charge_control` register
+`devm_battery_hook_register()` → `ayaneo_add_battery()` →
+`power_supply_register_extension()`. Userspace reaches it through the
+battery's `charge_behaviour` attribute (auto / inhibit-charge).
+`ayaneo_freeze()` and `ayaneo_restore()` honour the same flag. Ordering
+matters because `dmi_first_match()` returns the first hit, and the patch
+puts the 2S entry first.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-- **6.1 Record:** At the start of review, `git describe HEAD` returned
-  `v7.3.6` at `1a0388846138e`. The shared worktree moved during
-  investigation, so I repeated the decisive checks against that exact
-  commit. Its `fs/fuse/file.c:2241` contains the faulty initializer.
-  Lines 2323 and 2345 establish the two zero-initialized contexts.
-- **6.2 Record:** The unmodified upstream patch passed `git apply
-  --check` against the pinned file with a 34-line offset. Actual
-  application to a temporary copy produced the exact upstream fixed
-  callback. No backport adjustment is required.
-- **6.3 Record:** The local bad-inode and capacity fixes address
-  different conditions. Direct inspection confirms the unconditional
-  initializer remains reachable on the target.
+- **6.1** v7.3.6 has the driver and the exact DMI table context from the
+  diff. A 2S binds today as fan-only.
+- **6.2** Applies cleanly.
+- **6.3** No 2S entry exists in this tree.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-- **7.1 Record:** **IMPORTANT**, filesystem-specific. The callback
-  serves FUSE page-cache writeback. `CONFIG_FUSE_FS` controls the
-  filesystem build.
-- **7.2 Record:** The last 20 local `fs/fuse/` changes show active
-  maintenance, including fixes to folio handling, direct reads, and copy
-  replies. Blame establishes that this particular initializer is
-  longstanding.
+A platform/x86 handheld EC driver, peripheral. 7.3.y already takes
+board-specific entries in this directory, e.g. "hp-wmi: Add OMEN board
+8A17 thermal profile support" and "amd/pmf: Add AMDI0112 ACPI ID".
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-- **8.1 Record:** The affected population is users of FUSE files that
-  undergo page-cache writeback. Observing the reported diagnostic
-  additionally requires null sanitization.
-- **8.2 Record:** The invalid expression is reached on the first dirty
-  range processed with a fresh context. It requires no race, allocation
-  failure, or special mount-administration privilege from the process
-  syncing an accessible file.
-- **8.3 Record:** **MEDIUM observed severity.** The documented failure
-  is a UBSAN warning. The local kernel’s standard UBSAN flags omit
-  `-fsanitize=null`, and its Makefile specifies `-fno-delete-null-
-  pointer-checks`. I found no demonstrated compiler-induced oops,
-  corruption, or security impact.
-- **8.4 Record:** **Moderate benefit, very low regression risk.** The
-  change removes verified undefined behavior on ordinary writeback using
-  a single conditional initializer. The code comparison and application
-  test make the trade-off favorable.
+- **8.1** Only AYANEO 2S owners are affected.
+- **8.2** On a 2S, the driver loads at boot and charge control becomes
+  available.
+- **8.3** Without it, 2S users can't inhibit charging (battery longevity
+  on a handheld often left plugged in). Functional gap, low-to-medium
+  severity, no crash.
+- **8.4** Benefit is moderate for that device. Risk is very low: seven
+  lines, an exact DMI match, and the same EC register and code path as
+  five other Ayaneo models.
 
-### Phase 9 — Synthesis and stable rules
+## Phase 9: Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the reachable null
-  state, the author’s sanitizer trace and post-fix test, identical
-  callback context, and clean application. The limiting evidence is that
-  the observed warning requires extra instrumentation and no independent
-  runtime test or production failure was verified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+**For:** the hardware-quirk/device-enablement exception; a user report;
+reviewed and applied by the subsystem maintainer; written by the driver
+author; cannot affect other machines; clean apply with no dependencies;
+matching precedent in 7.3.y.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both pointer states and the
-allocation-error path were checked. The author reports exercising
-writeback before and after. |
-| Fixes a real user-reachable bug | PASS | Fresh writeback evaluates a
-member address through NULL. The reported stack matches the local call
-path. |
-| Important enough for stable | PASS | A sanitizer-confirmed correctness
-defect on ordinary filesystem writeback meets the local rules’ real-bug
-criterion. Observed severity is medium. |
-| Small and contained | PASS | One initializer, one function, one file,
-`+1/−1`. |
-| No new feature or API | PASS | Only the evaluation of a local pointer
-initializer changes. |
-| Applies to this tree | PASS | Clean application to the exact v7.3.6
-source, with byte-identical post-fix callback. |
+**Against:** it isn't a bug fix in the strict sense (it adds capability
+on a supported device), and there is no Tested-by.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  regular bug fix.
-- **9.4 Record:** The verified writeback defect and clean one-line
-  correction justify backporting to `1a0388846138e`.
+**Unresolved:** whether the 2S EC really implements reg 0x1e with the
+same values. This rests on the author's statement and the user report.
 
-### Verification
+Stable rules:
+1. Obviously correct: PASS
+2. Real user issue: PASS (as hardware enablement, reported by a user)
+3. Important: FAIL in the strict sense, but covered by the quirk
+   exception
+4. Small: PASS (+7)
+5. No new API: PASS (an existing sysfs property, now on one more device)
+6. Applies: PASS
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate with a path-limited subject search. `git
-show -s` verified its author, committer, message, and two trailers. |
-| 2 | `git show --numstat` and the full hunk verified `+1/−1`. Reading
-the complete callback and send helper verified the null guard, reset
-location, allocation check, and reassignment. |
-| 3 | Range-limited `git blame`, both introducing diffs, and `git merge-
-base --is-ancestor` established the v5.4 origin, v6.17 callback
-conversion, and target ancestry. Path-limited file, author, and
-function-name histories identified related fixes. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch-ID match,
-revision, recipients, and thread contents. Archive searches found the
-separate sign-off message. Direct web access failed, and an independent
-stable-list disposition could not be verified. |
-| 5 | Semcode was unavailable. Pinned `git grep` and function-body
-inspection across FUSE, iomap, filemap, page writeback, `fsync`, and
-`msync` verified callback dispatch, both entry points, and the guarded
-sibling helper. |
-| 6 | `git describe`, the Makefile, and the reflog established the
-starting target and subsequent checkout movement. Repeated the source
-comparison, ancestry checks, dry-run application, and actual temporary-
-file application against `1a0388846138e`. |
-| 7 | Read the pinned `MAINTAINERS`, FUSE Kconfig and Makefile, and the
-last 20 subsystem commits to verify ownership, build scope, and
-activity. |
-| 8 | Compared the author’s reported trace with the pinned call chain
-and checked the compiler and UBSAN flags. I did not build or boot a
-patched kernel. Independent runtime reproduction and a production crash
-remain unverified. |
-| 9 | Checked the findings against the pinned
-`Documentation/process/stable-kernel-rules.rst`. The verdict uses the
-observed diagnostic, verified source defect, and clean application. |
+Exception category: hardware quirk / DMI table entry for an existing
+driver.
+
+**Decision:** the change only touches AYANEO 2S machines and uses tested
+code paths. It is the kind of DMI quirk addition stable routinely takes.
+
+## Verification
+
+- [Phase 1] Read the commit message: Reported-by Tiago Silva, Reviewed-
+  by and SoB Ilpo Järvinen, Link to the v1 patch; no Tested-by or
+  Fixes:.
+- [Phase 2] Read the diff and `drivers/platform/x86/ayaneo-ec.c` in the
+  tree: the probe uses `dmi_first_match()`, and charge control is gated
+  only by `quirks->has_charge_control`, which `quirk_charge_limit` sets.
+- [Phase 2] Confirmed the existing "AYANEO 2" entry uses `DMI_MATCH`
+  (substring), so a 2S currently gets `quirk_fan`.
+- [Phase 3] Ran `git describe --contains` on 70a4a815d9b74,
+  6d710ec358422 and 02c15e3ddcc5a: all in platform-drivers-x86-v6.19-1.
+- [Phase 3] Checked the oxpec DMI entries removed in 02c15e3ddcc5a:
+  "AYANEO 2" was a substring match with `aya_neo_2` there too, so this
+  is not a regression fix.
+- [Phase 3] Found the upstream commit 9f7e4762f8200 in linux-next; it
+  came in through the merge of `platform-drivers-x86-v7.4-1`.
+- [Phase 3] `git merge-base --is-ancestor 9f7e4762f8200 HEAD`: not in
+  this tree.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: v1 only. The saved thread has the patch plus
+  Ilpo's applied note, with no objections.
+- [Phase 5] `git grep "AYANEO 2"`: only the ayaneo-ec entry and the drm
+  panel-orientation quirk.
+- [Phase 6] `git describe HEAD` = v7.3.6; the file and the table context
+  match the diff.
+- [Phase 7] `git log v7.3..HEAD -- drivers/platform/x86/`: board-
+  specific additions are present (the hp-wmi 8A17 entry and the AMDI0112
+  ID).
+- UNVERIFIED: that the 2S EC implements charge register 0x1e with the
+  same 0xaa/0x55 values. Based on the author's claim and the user
+  report; there is no Tested-by.
 
 **YES**
 
- fs/fuse/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/x86/ayaneo-ec.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index 767adcf4f78f4..9f2e3e720db71 100644
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -2244,7 +2244,7 @@ static ssize_t fuse_iomap_writeback_range(struct iomap_writepage_ctx *wpc,
- {
- 	struct fuse_fill_wb_data *data = wpc->wb_ctx;
- 	struct fuse_writepage_args *wpa = data->wpa;
--	struct fuse_args_pages *ap = &wpa->ia.ap;
-+	struct fuse_args_pages *ap = wpa ? &wpa->ia.ap : NULL;
- 	struct inode *inode = wpc->inode;
- 	struct fuse_inode *fi = get_fuse_inode(inode);
- 	struct fuse_conn *fc = get_fuse_conn(inode);
+diff --git a/drivers/platform/x86/ayaneo-ec.c b/drivers/platform/x86/ayaneo-ec.c
+index 41a24e0912486..81dac81262e7e 100644
+--- a/drivers/platform/x86/ayaneo-ec.c
++++ b/drivers/platform/x86/ayaneo-ec.c
+@@ -76,6 +76,13 @@ static const struct ayaneo_ec_quirk quirk_ayaneo3 = {
+ };
+ 
+ static const struct dmi_system_id dmi_table[] = {
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AYANEO 2S"),
++		},
++		.driver_data = (void *)&quirk_charge_limit,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "AYANEO"),
 -- 
 2.53.0
 
