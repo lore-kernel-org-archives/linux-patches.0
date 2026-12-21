@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868954;
-	b=be5kEgxsJQKExs8L414PnsV4DgfE34ks38s0xZttIJImk6dwWOGzref1Lm+0IYubYizS
-	 qnW8tZ6i0lSiwCzvdZ/S4ae9r0/ibObtqLYsVjS2q3hsvDaHlTpN1hebV8uDcyEqH7GeJ
-	 A+uY8bvSFsKIhFvpmbmD9i3MK1ylHiygIGtQlOGYyeD2O6nuTMG1bpVz9sUR2gekWwQri
-	 IZgjlmtdlzkQWyzEsU3hNMKESkKmCM+iWYttGFVyWCNZQ/VeDVF2llZFiPEx89/z155fn
-	 lzJZz0KW/evsPgfHDpT0fHjCy3DDFlx0NpCFUNlchje9yA1ojKzywFl4nsbN5QV9+RQ==
+	t=1797868956;
+	b=tfepKIuGCxYanIM9UVgknU7TuQWFAL5rJLtW6MwSg1s/z2vY9Ixw1XU4ofsUkxD1RH5t
+	 EPxqU/IyIYHk73wRa11JENGeAidCwmOSzrg51ZusOn8Up4lgZdr3dLSlApryKIBLtHSjv
+	 znYsF5U1taLAuUinncsRFDhCl8VPR2iWzY0PdhGoh/Q0cPjxfkLAA+4lBQLOlBgUy51Je
+	 oIE/a3hfztBkKaHpB/Y0gfico9cJ8ePcz5UlVHjFFcy8mnTFnm/lqFCziAQLcxJ59/Z3E
+	 EZbMTYdpuPmnJRwJ2s0CEcgkf1POddy6LwBdZ90DeARZfRJ0gElv+3842SAbx/CaplA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ilViwmvWYSyfR/HlNJ2q6V4O6SDG8xTFwuCm4N57rYY=;
-	b=zzu3DOsoirjQaiQytttRl+/L6TY7K6pFBumejaRfqaqdrNRY6TsT6en6FQgfKSGZlfHU
-	 QxdnsOKJO3xc83gjKsRGDPPCh9JHBDz/tZGcYaUA1K5aaZ5wAQRp8Atwvt3clXDOF/upM
-	 eiVfxqVcAXh2kxDcr5IGwCTwlxo82Hjw8euMr+n1amLni0mYLCAClu12vKd9hVAreeKmd
-	 x2+8TuMUYYPxIC0I6F/tsiVxnxS60DlL10cs01RnOKZz/8zrrOYzNdGeW5G90Gn32EiKg
-	 n9CWrC6nkQKZdH2pS1S6hUQKiIxEn4g4Puau8tn2KZy2KUkFINT9ItSNDKk1BUYQZ8A==
+	bh=y/5IpJZNe0rBzkTHCzqShAT9pNM6qiUY+Spnuzk+Tao=;
+	b=4mLQ3v+2yRJjUUeG6EmVHDLHaqbtf8xSzvP0zTtPniOjurHhzVRweg/irlI5eqsX/zbp
+	 PlRTK58HTP4w98UEuZndyTtNKPtAMOzXKACJq7el7UdUEqoGwAzR6CeEosh+hVVGWXDv2
+	 6h8ufqvQM+krQQbWJrX8JgN5vCLdqkOQOdvHAMkaNfrtg94HNH2eXnebWqbY723dMtPGg
+	 1bUANkPUrPaszYnXWJpNPQOGjK6WnTVqHEJ6FVRu3SSINV2R+frqn4ITGG0MqnWXoo1zw
+	 2Gul/jZWtUD2NVZ8tapIlnx6ftgFammmfs4IrrDXpR2DRm/ry1rzqyGOXvwa6oaYUGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSV79TlL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIGXgzY2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC8606A31A;
-	Mon, 21 Dec 2026 16:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57150606A31A;
+	Mon, 21 Dec 2026 16:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSV79TlL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4324B1F000D9;
-	Mon, 21 Dec 2026 16:02:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIGXgzY2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97571F000D9;
+	Mon, 21 Dec 2026 16:02:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868953;
-	bh=ilViwmvWYSyfR/HlNJ2q6V4O6SDG8xTFwuCm4N57rYY=;
+	s=korg; t=1797868956;
+	bh=y/5IpJZNe0rBzkTHCzqShAT9pNM6qiUY+Spnuzk+Tao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VSV79TlLLSsCv7v7DZ9D9v4bc4fln0ajZuf+4gXNENU1yzZSdPi1+G9a6keCGL8Qx
-	 1oALT1GMUiSRB+BxwOSPNPlMifdlTkmIS8C9fmPo+UV4dY9C5An2S7G4Cw/U4E9I8I
-	 Nb9XkoZGl7qBmKudgEKojLYuGL+ANq5A4OkJkEQg=
+	b=fIGXgzY2o7qKQEAEtQLnD0xSpl8hkGX6jbsJf5BtFG4zjugKPSQXqkM95at7kowWK
+	 KGwNrAvcq0szs6tYm2VziwJiVIhXKDMirp4Tn47yQuyiwIRgUHFkOrCbFwoYeEnwS0
+	 5JVEpgDEKBb7d2gJPrwilv4ZL/kcIq61SDrlpEyA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Benjamin Welton <benjamin.welton@amd.com>,
-	Perry Yuan <perry.yuan@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 202/359] drm/amdkfd: Update the perfcount bit on existing GFX12 queues
-Date: Mon, 21 Dec 2026 16:51:42 +0100
-Message-ID: <20261221155110.759158537@linuxfoundation.org>
+	Nicolas Schier <n.schier@fritz.com>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Nathan Chancellor <nathan@kernel.org>
+Subject: [PATCH 7.3 203/359] kbuild: Move clangs -Wunsequenced-volatile to W=2
+Date: Mon, 21 Dec 2026 16:51:43 +0100
+Message-ID: <20261221155110.782364699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,43 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Nathan Chancellor <nathan@kernel.org>
 
-commit b06fb61b8a30539c0f5af03e44ec79441e8936d4 upstream.
+commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
 
-GFX12 sets compute_perfcount_enable when creating a compute MQD, but
-update_mqd() ignores the perfcount flags for existing queues. Handle
-both flags so enabling or disabling profiling updates those MQDs.
+Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
+-Wunsequenced, to warn when accessing a volatile object multiple times
+unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
 
-Cc:Felix Kuehling <felix.kuehling@amd.com>
-Cc:Benjamin Welton <benjamin.welton@amd.com>
-Cc:Perry Yuan <perry.yuan@amd.com>
-Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
-Reviewed-by: Perry Yuan <perry.yuan@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 23b8ab4ffb242a07560f3da35c063047fb55a7fe)
+The side effects in an initializer list are indeterminately sequenced
+relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
+bogus warning in kernel/sched/topology.c.
+
+  In file included from kernel/sched/build_utility.c:86:
+  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+   1998 |                 .last_balance           = jiffies,
+        |                                           ~~~~~~~
+   1999 |                 .balance_interval       = sd_weight,
+   2000 |
+   2001 |                 /* 50% success rate */
+   2002 |                 .newidle_call           = 512,
+   2003 |                 .newidle_success        = 256,
+   2004 |                 .newidle_ratio          = 512,
+   2005 |                 .newidle_stamp          = now,
+   2006 |
+   2007 |                 .max_newidle_lb_cost    = 0,
+   2008 |                 .last_decay_max_lb_cost = jiffies,
+        |                                           ^
+
+There is a proposed fix on the LLVM side [3] but there is no guarantee
+it is accepted or applied in a timely manner. This warning appears in
+every clang build because build_utility.c always includes topology.c and
+is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
+(such as with x86_64_defconfig).
+
+Most of the other instances of -Wunsequenced-volatile found in tree
+involve jiffies, which is marked volatile merely to avoid coalescing
+loads, not because it has other side effects. Those instances were
+generally in old code, so while they may be pointing out undefined
+behavior on paper, they do not appear to be problems in practice.
+
+Move -Wunsequenced-volatile to W=2. While it does not happen all that
+often, many developers and maintainers uses W=1, so they'd continue to
+see this bogus warning. If this warning is fixed not to warn like above,
+this could be re-enabled to see how frequently these warnings happen in
+new development.
+
 Cc: stable@vger.kernel.org
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
+Link: https://github.com/llvm/llvm-project/pull/248346 [3]
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ scripts/Makefile.warn |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
-@@ -238,6 +238,13 @@ static void update_mqd(struct mqd_manage
- 	if (mm->dev->kfd->cwsr_enabled)
- 		m->cp_hqd_ctx_save_control = 0;
+--- a/scripts/Makefile.warn
++++ b/scripts/Makefile.warn
+@@ -163,6 +163,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-val
  
-+	if (minfo) {
-+		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
-+			m->compute_perfcount_enable = 1;
-+		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
-+			m->compute_perfcount_enable = 0;
-+	}
-+
- 	update_cu_mask(mm, mqd, minfo);
- 	set_priority(m, q);
+ ifdef CONFIG_CC_IS_CLANG
+ KBUILD_CFLAGS += -Wno-enum-enum-conversion
++KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
+ endif
  
+ ifdef CONFIG_CC_IS_GCC
 
 
