@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868951;
-	b=h75xbZXIjHh2dJqOY9CDh2SGGaVLTcw9ZYojVPhrR3oOgNPQLwJdsl0R4x1lUFFqOxJB
-	 t897p0VpywNBiqeUGYtGqpMsmxAmfvjXcyyoI1E3Gtch1D9Wsbm0jCNU7wUsTJhLQVZnQ
-	 eQs6MeCVHG2z10U89PL0n5rdtGjH2KETetHbB6zPppjFvRtKuq7RlCP8R5QaUFWX6uM+0
-	 YAqdMQ7QMH+KzCTs+Iv8stQiCZ6haSHs3JNxaYzMBWYR4JuTuzZ0b/s8vnJI7351tHxRh
-	 9MrmpC87myf4B79jWedCtPjjqYs4xd237rJCU/zxYHmUYGwCfBK9bI0CZuhFhG4Q7fA==
+	t=1797868954;
+	b=be5kEgxsJQKExs8L414PnsV4DgfE34ks38s0xZttIJImk6dwWOGzref1Lm+0IYubYizS
+	 qnW8tZ6i0lSiwCzvdZ/S4ae9r0/ibObtqLYsVjS2q3hsvDaHlTpN1hebV8uDcyEqH7GeJ
+	 A+uY8bvSFsKIhFvpmbmD9i3MK1ylHiygIGtQlOGYyeD2O6nuTMG1bpVz9sUR2gekWwQri
+	 IZgjlmtdlzkQWyzEsU3hNMKESkKmCM+iWYttGFVyWCNZQ/VeDVF2llZFiPEx89/z155fn
+	 lzJZz0KW/evsPgfHDpT0fHjCy3DDFlx0NpCFUNlchje9yA1ojKzywFl4nsbN5QV9+RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868954;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=USLb2RCtDIwIAQIyDN79vGWyIQzCeRHw76+v0PtLjXA=;
-	b=zeWzSCFuKweV83sMsxXOMu5LQmPizJfPD/ftwzxcdL0/ewrgEvPIKXoBOXCROBVRKxbe
-	 ULHX6Pd+zdGQApvX2G1UjEO2i6vQBoUQWuVHImWtkvGqH+0pIM1H3XzXfZilY7JtkcKD7
-	 2LN6xoylWsg6XqT4yWqK9pHgIJgMF22oCjb9GpkQwpqKldqL+kwiGWJIsUmENdMmKqfrw
-	 V09UGZ4DsVZl75HBoLPkFJUBK+0nIQGe1gfKqLBBoyuiiiFE5EMw/lcLqhK5B+KxsgNuS
-	 H2u0+5JE+TsTozH3p8nwRCD4yuXdfI+cRrUq7hL7RepMffmKKaEGGU2+GLAV7DdVWvA==
+	bh=ilViwmvWYSyfR/HlNJ2q6V4O6SDG8xTFwuCm4N57rYY=;
+	b=zzu3DOsoirjQaiQytttRl+/L6TY7K6pFBumejaRfqaqdrNRY6TsT6en6FQgfKSGZlfHU
+	 QxdnsOKJO3xc83gjKsRGDPPCh9JHBDz/tZGcYaUA1K5aaZ5wAQRp8Atwvt3clXDOF/upM
+	 eiVfxqVcAXh2kxDcr5IGwCTwlxo82Hjw8euMr+n1amLni0mYLCAClu12vKd9hVAreeKmd
+	 x2+8TuMUYYPxIC0I6F/tsiVxnxS60DlL10cs01RnOKZz/8zrrOYzNdGeW5G90Gn32EiKg
+	 n9CWrC6nkQKZdH2pS1S6hUQKiIxEn4g4Puau8tn2KZy2KUkFINT9ItSNDKk1BUYQZ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bDI2ptJq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSV79TlL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621DF606A333;
-	Mon, 21 Dec 2026 16:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CC8606A31A;
+	Mon, 21 Dec 2026 16:02:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bDI2ptJq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9DF1F000D9;
-	Mon, 21 Dec 2026 16:02:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSV79TlL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4324B1F000D9;
+	Mon, 21 Dec 2026 16:02:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868951;
-	bh=USLb2RCtDIwIAQIyDN79vGWyIQzCeRHw76+v0PtLjXA=;
+	s=korg; t=1797868953;
+	bh=ilViwmvWYSyfR/HlNJ2q6V4O6SDG8xTFwuCm4N57rYY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bDI2ptJqDZvIlKLfFGGA1ccxoBo4hS0tTqtVagynPuyOtea06tc5EKsk5fjUqZ/AO
-	 HCnSSTs2rXuZ+rRd4VaCbfrbUDi7YI15OH91FPJN5vG9yZT9SXUTI2rjd3xfJduqe3
-	 2sQBXWuXKgAPcyvyiTkJzu5fXxYvdzQrd5TuNxSs=
+	b=VSV79TlLLSsCv7v7DZ9D9v4bc4fln0ajZuf+4gXNENU1yzZSdPi1+G9a6keCGL8Qx
+	 1oALT1GMUiSRB+BxwOSPNPlMifdlTkmIS8C9fmPo+UV4dY9C5An2S7G4Cw/U4E9I8I
+	 Nb9XkoZGl7qBmKudgEKojLYuGL+ANq5A4OkJkEQg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Felix Kuehling <felix.kuehling@amd.com>,
+	Benjamin Welton <benjamin.welton@amd.com>,
+	Perry Yuan <perry.yuan@amd.com>,
 	Jesse Zhang <Jesse.Zhang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 201/359] drm/amdkfd: Report the full SDMA firmware version
-Date: Mon, 21 Dec 2026 16:51:41 +0100
-Message-ID: <20261221155110.735818514@linuxfoundation.org>
+Subject: [PATCH 7.3 202/359] drm/amdkfd: Update the perfcount bit on existing GFX12 queues
+Date: Mon, 21 Dec 2026 16:51:42 +0100
+Message-ID: <20261221155110.759158537@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -70,53 +72,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit 0241bc6db2207b2998b1d0b8a17e2f327dace167 upstream.
+commit b06fb61b8a30539c0f5af03e44ec79441e8936d4 upstream.
 
-On Navi48, KFD topology truncates the SDMA firmware version from
-0x00798e96 to 0x8e96. Store the full 32-bit value returned by
-amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
-which KFD reads through the same getter.
+GFX12 sets compute_perfcount_enable when creating a compute MQD, but
+update_mqd() ignores the perfcount flags for existing queues. Handle
+both flags so enabling or disabling profiling updates those MQDs.
 
-v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
-v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
-
-Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Cc:Felix Kuehling <felix.kuehling@amd.com>
+Cc:Benjamin Welton <benjamin.welton@amd.com>
+Cc:Perry Yuan <perry.yuan@amd.com>
+Fixes: a789761de305 ("amd/amdkfd: Add kfd_ioctl_profiler to contain profiler kernel driver changes")
+Reviewed-by: Perry Yuan <perry.yuan@amd.com>
 Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 9bf16f80de2226e6d797c6603fc9fc69e7fb1b05)
+(cherry picked from commit 23b8ab4ffb242a07560f3da35c063047fb55a7fe)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_device.c |    2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h   |    6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -779,7 +779,7 @@ bool kgd2kfd_device_init(struct kfd_dev
- 	    (!kfd->device_info.no_atomic_fw_version ||
- 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
- 		dev_info(kfd_device,
--			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
-+			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
- 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
- 			 kfd->mec_fw_version,
- 			 kfd->device_info.no_atomic_fw_version);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -354,9 +354,9 @@ struct kfd_dev {
- 	bool init_complete;
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12.c
+@@ -238,6 +238,13 @@ static void update_mqd(struct mqd_manage
+ 	if (mm->dev->kfd->cwsr_enabled)
+ 		m->cp_hqd_ctx_save_control = 0;
  
- 	/* Firmware versions */
--	uint16_t mec_fw_version;
--	uint16_t mec2_fw_version;
--	uint16_t sdma_fw_version;
-+	uint32_t mec_fw_version;
-+	uint32_t mec2_fw_version;
-+	uint32_t sdma_fw_version;
++	if (minfo) {
++		if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_ENABLE)
++			m->compute_perfcount_enable = 1;
++		else if (minfo->update_flag & UPDATE_FLAG_PERFCOUNT_DISABLE)
++			m->compute_perfcount_enable = 0;
++	}
++
+ 	update_cu_mask(mm, mqd, minfo);
+ 	set_priority(m, q);
  
- 	/* CWSR */
- 	bool cwsr_enabled;
 
 
