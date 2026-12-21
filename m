@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874722;
-	b=MMKtrSW5DRbffXHAPZ3vCPNK7izd2Yv3dIBEbJr8x/EKgVe/dPqvJ9jnmY9oeRHFnmAf
-	 rZmqzyI7vqPIAxnykogS1RoP5lodlLK2JY5ijKa92lfE3BRjoLIgDKwTGG7M3XWktA4oh
-	 SbPAwIgFmSQqaPJEH1wk60eViw4kEg5ZjppP1MLewXaNRUA5TFNvBgpi6w5LTwuSC4vGf
-	 yDyRei7e1oNk7eGVrgvrLZfh6g0nafLTYpJCfjEN1h2SynLJcdQE0xbeK2Oy6bgp4co89
-	 Rdgg6ludg0jWP1o9hIAiXrhk1Pb/F+65eEBtR5VBrrONmcdrirlJ5hN1m/WIuqqUobw==
+	t=1797874724;
+	b=WRphzX68aOLe0IHRMZ+j5cGpXB8+t2+U8XjQHngXiXEvlvPwU+PrllPfCPMjSfh9kHlS
+	 Lnfmyi7Dazma5NlrnbLe02lg4Gr0uvmYUGeigfWCD5yiCjIV/qM/T8eWdawG0uUAqbdRe
+	 yfQadX7gRkiDP0xIEfJM0I/YdR948fluFbtT2smk/mTnCgKGjNxE5MYyRNZvrPpKIUIY6
+	 wZqbuzYgTaHQYojLnY6as5zHa1Y4iK6i0dDpdGbTj9tMeU7uksxyrB6ilm8QX3Fft0VI5
+	 YUwtO0Fe9LAzPZg7JRd1/ZkRaJ+GErH8JHeAyyW7128gYt1v1nxybuNxM2vEbpKqpNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
-	b=kYpaiqh9arbFTTE3PUBx1H+/D0VWjMoEc+3vUZh3SG5GHVPxaunx20jU1O8pF5EdZrWw
-	 X06hKob60FsEDzXVxDWZ9P5z2pgEjBa4swF7dHPXAR8iDIG2HqHAuW5v7mTHsQKX2aFfo
-	 zUpm2PRa042md9RokT7jyO/05/6XN14sqe4HB/pvct8zEwa1t9RUMJiqE5rGIE4YaX2CN
-	 z1xwsXa3v38VPLd1ODPx24S0PSy9Z/E46z8jg655urDavPy3HVOdQ2Ba/MBjMYiID4Wv7
-	 FBRDjSNb9M9dY2zkaPR+TqQHTrscMzo9PCUNfKnnGOtEyBAhd5wS38LZXcN6RzaQ6Fg==
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
+	b=trhKMuYoO7mZ4Jez6p68HcJ4iBjxnDBUadfoyzRbqqFOw0zRfNf6GzwTTeuM+fGoqbkh
+	 y3bX2ixKAvCrWNS0uBu7JAqcHDqmdSisWlR2TXB95EzldcpfkoYAEAtu1N0Ye9KLCrehD
+	 8OcaV2RIEhSTZzR+hDoCC3r6xTWmbyydQiWgLLAizzB5gvshrqTjFwyW2gXR/kgaqjrep
+	 MOWEyG7g5oyrK/E735wi/BDKL2jK8/spEMyUrgPHInjggzNBV/gwh1sUz55BKw7CI5ZMk
+	 aFgbZ9ssZjcGB6CD5NWdIsIZSKok6g5t7H9hw311iShKgFhrOpn2mTue/6c+wWLyHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/rYdZS+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1660B7020;
-	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5407A60B703C;
+	Mon, 21 Dec 2026 17:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15BB1F00ACA;
-	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/rYdZS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BAA1F000DD;
+	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874722;
-	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
+	s=k20260515; t=1797874724;
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=anOilQY+7f8D0PsZsUNxZ6iLAGRrocyNVchmgbeEzh71Q9fDaTFQfmY35MEaNe/kq
-	 p7fZfihffJhC39/dqD8YO3PYwTAur74lPUgavVsNUur83MctijHW23k0at3MLyvBEg
-	 f8rvnEiqA2pHDYBiRmf+WSmjAE+OiZn3ffGTzqoKhm+A5bZNC7yZWpZPyVwXHfY7s2
-	 eMg8n4IoyP8RZ84ZFHqKsP29EHNq4/7L+lKGIg1ejOykxdJYFyftl77Q/ie+pUOEjx
-	 1X3joHUy9EPiibEQbRuRrzDaHhHwuj0rYJphf8XlOC8JlUd3wPmiTfnNC77OpX5rFG
-	 /T1vmWkktwGlA==
+	b=c/rYdZS+R5PonwyJAhQ3T54+aJ6tAcsXpG8Ap4jNzZH8Ic/l7jgTqKs0mydn9QG38
+	 6z889Y7VMnLKZRkivHZXIfaSvEvop7ea5yDYSsjXsWWxNj1sIsyjOXrH0iltsLXBbQ
+	 EnnSK9C9FQoToY0aIsLb/PZcFAzHqYDlsWvFBmoae5ICfD002SI4z/H/GxthB37tTL
+	 vLgZEEoKhM1p2Uc1zj06npTNTl32rZc0Ejevzied8fMMcFy8jatLFZXZX9kEOhODGx
+	 ii8cgoX7XilciQS39eXf1/gIxcMC8s2wO9lGtKHxWEDWQBCtNuRXsZad/H70oYRgNI
+	 sjji2jLRBt7Sw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Umang Pokhriyal <umangpokhriyall@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
+	kuba@kernel.org,
 	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] tap: report IFF_DETACH_QUEUE in TUNGETIFF
-Date: Mon, 21 Dec 2026 12:02:19 -0500
-Message-ID: <20261221171316.1184659-824-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: pcie: order RX reads after the write pointer
+Date: Mon, 21 Dec 2026 12:02:20 -0500
+Message-ID: <20261221171316.1184659-825-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,330 +76,252 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Umang Pokhriyal <umangpokhriyall@gmail.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 60b5268444a1e684785ee4dec8226338a1b54919 ]
+[ Upstream commit cc014b0cb9b65e0dff8febee69265d4273b1f5b7 ]
 
-tun sets IFF_DETACH_QUEUE in the flags returned by TUNGETIFF when the
-queue is detached, since commit 3d407a80b62f ("tun: Report whether the
-queue is attached or not"). tap does not, so userspace cannot tell a
-detached macvtap or ipvtap queue from an attached one.
+iwl_pcie_rx_handle() reads the last closed RB index from rb_stts and
+then reads the completion descriptor and the RB contents that this
+index makes visible. Nothing orders those two reads: there is no
+barrier, the descriptor address derives from rxq->read rather than
+from the index just read, so there is no address dependency, and the
+"while (i != r)" test is only a control dependency, which does not
+order loads on arm64.
 
-Cloud Hypervisor ran into this when checking queue state on macvtap.
+The CPU can therefore speculate past the loop test, perform the
+completion descriptor load early and sample the value from before
+the device's DMA, then resolve the rb_stts load to the value from
+after it. On arm64 (Jetson AGX Orin) this showed up as recurring
+"Invalid rxb from HW <vid>" naming an in-range rbid the driver still
+owned, and "frame on invalid queue" for an RB tagged with the queue
+that used it before the wrap. Both force an NMI and a firmware
+restart. x86 never shows it because loads are not reordered with
+loads there.
 
-Report the flag from q->enabled, as tun does. Unlike tun, tap accepts
-TUNSETIFF on a bound fd, so ignore IFF_DETACH_QUEUE there to keep
-writing the TUNGETIFF flags back working.
+Add a dma_rmb() after reading the write pointer, as other NIC drivers
+do when consuming a DMA descriptor ring. It is a no-op on x86 and a
+dmb on arm64. Verified to stop the warnings on Orin.
 
-Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261004174739.36179-1-umangpokhriyall@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Link: https://patch.msgid.link/20260926201527.1bff8cebef69.I24dec81516e37a33674e87ed3359c41e59d12e5e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `60b5268444a1` to the checked-out Linux v7.3.6 tree.** Its
-TAP driver returns identical `TUNGETIFF` flags for an attached queue and
-a detached queue. Cloud Hypervisor documented a macvtap test failure
-after guest reboot and removed its queue-state check to work around the
-result. The five-line patch corrects the query, preserves flag write-
-back, and applies cleanly. [Cloud Hypervisor failure
-report](https://github.com/cloud-hypervisor/cloud-
-hypervisor/pull/8772#issuecomment-5662689245) · [Local TAP
-ioctl](</home/sasha/linux-cve/drivers/net/tap.c:930>)
+This should go to 7.3.y. The patch adds a single `dma_rmb()` to
+iwlwifi's main RX path. On arm64 that stops the CPU from reading an RX
+descriptor before it has read the write pointer that makes the
+descriptor valid, which causes repeated warnings and firmware restarts
+on Jetson Orin. On x86 it compiles to nothing.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
+- **1.1** Subsystem `wifi: iwlwifi: pcie:`. The verb is "order", which
+  is a memory-ordering fix. Claimed intent: make the reads of RX
+  descriptors and buffer contents happen after the read of the device's
+  write pointer.
+- **1.2** Tags:
+  - Author SoB: Emmanuel Grumbach, a long-time iwlwifi developer.
+  - Committer SoB: Miri Korenblit, the iwlwifi maintainer.
+  - `Assisted-by: GitHub-Copilot:claude-opus-5`.
+  - Link to the msgid on patch.msgid.link.
+  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:.
+  - Record: no notable tag pattern; the author tested it on Orin himself
+    ("Verified to stop the warnings").
+- **1.3** The `rb_stts` load (`r`) and the load of the completion
+  descriptor `used_bd[i]` (with `i = rxq->read`) are ordered by nothing:
+  - no barrier;
+  - no address dependency;
+  - only a control dependency, which arm64 does not honour for load-to-
+    load ordering.
+
+  Symptom on Jetson AGX Orin: repeated `"Invalid rxb from HW <vid>"` and
+`"frame on invalid queue"` warnings. Both force an NMI and a firmware
+restart. x86 is not affected.
+- **1.4** Not a hidden fix: it says plainly what it fixes.
+
+## Phase 2: Diff
+
+- **2.1** One file, 5 lines added (3 of them comment), in
+  `iwl_pcie_rx_handle()` only. A surgical fix.
+- **2.2** Before: read `r` from `rb_stts`, then read `used_bd[i]` and
+  the RB page, with no ordering between them. After: a `dma_rmb()`
+  between the `rb_stts` read and every later descriptor or buffer read.
+- **2.3** Category: memory ordering, a race between device DMA and the
+  CPU. In the local tree:
+  - `iwl_pcie_get_rxb()` indexes `cd[i]` with `i` from `rxq->read`, not
+    from `r`, so the commit's "no address dependency" claim holds.
+  - `iwl_get_closed_rb_stts()` is a plain `READ_ONCE`, not an acquire.
+  - Both `rb_stts` and `used_bd` come from `dma_alloc_coherent`.
+
+  A stale descriptor read gives either an rbid the driver still owns
+(`rxb->invalid` → WARN plus `iwl_force_nmi()`) or a stale RB from before
+the ring wrapped.
+- **2.4** Obviously correct: this is the standard consume-a-DMA-ring
+  pattern. `dma_rmb()` is `dmb(oshld)` on arm64
+  (`arch/arm64/include/asm/barrier.h:68`) and a compiler barrier on x86.
+  It sits once per poll, outside the per-packet loop. Regression risk is
+  close to zero.
+
+## Phase 3: Git history
+
+- **3.1** Blame: the `rb_stts`/`used_bd` read logic comes from
+  `ab697a9f1e73` (pre-v4) and `5eae443eb5e2b` (v4.6, 2016). The bug is
+  present in every multi-queue (mq-RX) iwlwifi kernel.
+- **3.2** No Fixes: tag. The ordering gap is as old as the mq-RX
+  descriptor path.
+- **3.3** Mainline history of `pcie/rx.c`: the commit lands right after
+  `fb15d5e114151` (the revert that moved `gen1_2/` back to `pcie/`).
+  Later commits (`a1cbc81c1278d`, `b4f714ea8feba`, …) are refactors that
+  don't touch these lines. There are no follow-ups or Fixes: referencing
+  `cc014b0cb9b65`. It is standalone, not a series dependency.
+- **3.4** The author has a run of recent pcie fixes (TSO page leak,
+  ctxt-info UAF, txq_id validation). He is a core iwlwifi developer.
+- **3.5** No prerequisites. `dma_rmb()` and every touched symbol exist
+  in 7.3.6.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig` matched the wrong patch: it keys on the Change-Id,
+  which this patch shares with 01/15. A `lei` search found:
+  - v1 08/15, 2026-09-24:
+    `<20260924133942.bb2e30eca4c0.I24dec…@changeid>`
+  - v2 08/15, 2026-09-26:
+    `<20260926201527.1bff8cebef69.I24dec…@changeid>`
+
+  The v1 and v2 bodies and diffs are identical. The only replies in the
+v2 thread are about 06/15 (UEFI TLV); 08/15 got no review comments,
+objections or NAKs in either thread.
+- **4.2** The series went through the iwlwifi maintainer's pull-request
+  process (iwlwifi-next).
+- **4.3** No external bug report. The report is the author's own Orin
+  observation.
+- **4.4** The rest of the 15-patch series is unrelated (SAR, UEFI, BAID,
+  refactors).
+- **4.5** No stable-list discussion found.
+
+## Phase 5: Code semantics
+
+- **5.1** Changed function: `iwl_pcie_rx_handle()`.
+- **5.2** Its only callers are `iwl_pcie_napi_poll()` and
+  `iwl_pcie_napi_poll_msix()` (`gen1_2/rx.c:1015`, `:1042`). This is the
+  hot RX path for every frame and every firmware notification.
+- **5.3** It calls `iwl_pcie_get_rxb()`, which reads `used_bd[i]` and
+  does the `global_table` lookup, and `iwl_pcie_rx_handle_rb()`, which
+  holds the `"frame on invalid queue"` WARN at `gen1_2/rx.c:1337`.
+- **5.4** Any arm64 system with an mq-RX Intel WiFi card hits this path
+  on normal traffic, with no special privileges needed.
+- **5.5** Not checked for the same bug elsewhere; the commit fixes the
+  one consumer.
+
+## Phase 6: Local tree
+
+- **6.1** The local tree is v7.3.6. The code is identical, but the file
+  lives at `drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c`,
+  because the folder move in `c8a00a6e89ffe` is in 7.3 and its mainline
+  revert is not.
+- **6.2** With only the path rewritten, `git apply --check` passes
+  cleanly. A cherry-pick with rename detection should also handle it.
+- **6.3** No equivalent fix is present.
+
+## Phase 7: Subsystem
+
+- **7.1** iwlwifi is IMPORTANT: one of the most common WiFi drivers.
+  This specific bug only affects arm64 and other weakly ordered
+  architectures.
+- **7.2** The subsystem is very active, but these lines have been
+  unchanged for years.
+
+## Phase 8: Impact and risk
+
+- **8.1** Affected: arm64 (and other weakly ordered) hosts with mq-RX
+  Intel WiFi (9000-series and later, AX210, BZ). Jetson Orin is a
+  confirmed case.
+- **8.2** Triggered by ordinary RX traffic, timing-dependent, and
+  recurring according to the author.
+- **8.3** Each hit gives a WARN, a forced NMI and a firmware restart,
+  which drops the connection. A stale RB could also be processed.
+  Severity: HIGH.
+- **8.4** Benefit is high for arm64 users. Risk is very low: one barrier
+  per poll, and no code change at all on x86.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It fixes a real ordering bug that causes firmware restarts, observed
+  on real hardware.
+- It is a 2-line fix, obviously correct, and the standard pattern.
+- It was verified on Orin by the author.
+- It has no dependencies and applies cleanly once the path is changed.
+
+**Against:**
+- Only weakly ordered architectures are affected.
+- There was no formal review reply on the list.
+
+**Rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `tap`. Action `report`. Return
-`IFF_DETACH_QUEUE` when userspace queries a detached queue with
-`TUNGETIFF`. |
-| 1.2 Tags | `Signed-off-by: Umang Pokhriyal
-<umangpokhriyall@gmail.com>` · `Reviewed-by: Willem de Bruijn
-<willemb@google.com>` · `Link: https://patch.msgid.link/20261004174739.3
-6179-1-umangpokhriyall@gmail.com` · `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. These are all the committed trailers. |
-| 1.3 Body | The author identifies a macvtap failure in Cloud Hypervisor
-and the same omission in ipvtap. TAP stores attachment state separately
-from the flags it returns. The body cites `3d407a80b62f` as the TUN
-precedent and specifies no affected release. |
-| 1.4 Hidden fix | The verb “report” describes an observable correctness
-fix. An application checking the existing detach bit gets the wrong
-answer after a successful detach. |
+| Obviously correct and tested | PASS |
+| Fixes a real bug | PASS |
+| Important issue (firmware restart, possible stale-RB processing) |
+PASS |
+| Small and contained | PASS |
+| No new feature or API | PASS |
+| Applies to this tree (path change only) | PASS |
 
-### Phase 2 — Diff
+No exception category applies. It is a plain bug fix.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/net/tap.c`, **+5/−0**, one function,
-`tap_ioctl()`. Three executable lines, one comment, one blank line. |
-| 2.2 Before and after | **`TUNSETIFF`** previously rejected an
-otherwise valid flag word containing `IFF_DETACH_QUEUE` with `EINVAL`.
-It now masks that bit before validating and storing flags.
-**`TUNGETIFF`** previously copied `q->flags` alone. It now adds the
-detach bit to the returned copy when `q->enabled` is false. Both changes
-are in the normal ioctl path. |
-| 2.3 Mechanism | This is a state-reporting error. `TUNSETQUEUE` updates
-`q->enabled` on successful detach and reattach. The getter omitted that
-field. |
-| 2.4 Quality and risk | The getter reads `q->enabled` under the same
-RTNL lock used for queue transitions. The setter mask preserves a read-
-modify-write on a bound fd without changing attachment state. The
-observable compatibility change is narrow: a setter input whose only
-invalid bit was `IFF_DETACH_QUEUE` now succeeds. [Queue
-transitions](</home/sasha/linux-cve/drivers/net/tap.c:81>) · [Candidate
-diff](https://git.kernel.org/netdev/net-next/c/60b5268444a1) |
+## Verification
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `815f236d6227` added macvtap
-`TUNSETQUEUE`, including `q->enabled = false`, while leaving `TUNGETIFF`
-to return `q->flags`. This omission dates to **v3.11**, verified against
-release ancestry and the source at that commit. Blame attributes the
-later `u = q->flags` spelling to `39ec7de7092b`. |
-| 3.2 Referenced commit | There is no `Fixes:` trailer. I inspected the
-body’s `3d407a80b62f` reference and verified it is an ancestor of HEAD.
-It added the detach bit to `drivers/net/tun.c`; the macvtap getter at
-that revision still omitted it. |
-| 3.3 File history | Recent TAP fixes include VLAN transport-header
-handling, USO validation, and `SIOCGIFHWADDR` handling. The candidate’s
-parent and local HEAD have the identical `tap.c` blob, so none of that
-history creates a context conflict. |
-| 3.4 Author | The path-limited author search from January 2024 through
-the candidate found this one `drivers/net` commit by Umang Pokhriyal.
-The local `MAINTAINERS` lists Willem de Bruijn and Jason Wang for
-TUN/TAP. Willem reviewed the revised patch. [TUN/TAP
-maintainers](</home/sasha/linux-cve/MAINTAINERS:27862>) |
-| 3.5 Dependencies | The queue-state field, flag definition, ioctl
-handlers, and locking are present locally. The submitted patch stands
-alone. |
-
-### Phase 4 — Mailing list and external evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
-patch ID. V1, September 29, changed only the getter. Review identified
-the write-back regression. V2, October 4, added the setter mask and is
-the latest revision found. Willem asked whether applications already
-used this query, received confirmation, and renewed his review. No
-outstanding NAK appeared in either thread. [V1 discussion](https://lore.
-kernel.org/netdev/20260929142238.41742-1-umangpokhriyall@gmail.com/T/) ·
-[V2 discussion](https://lore.kernel.org/netdev/20261004174739.36179-1-
-umangpokhriyall@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified both TUN/TAP maintainers,
-networking maintainers including Jakub Kicinski, and the `netdev` and
-`linux-kernel` lists. Willem supplied the review and Jakub signed off. |
-| 4.3 Bug report and tests | Cloud Hypervisor PR 8772 records that
-`test_macvtap` failed after guest reboot. Its author removed
-`is_attached()` and handled an already-requested queue state through
-`TUNSETQUEUE` instead. That establishes one affected project. V2 also
-passed the published KASAN build, boot, and fuzz jobs. [Project
-report](https://github.com/cloud-hypervisor/cloud-
-hypervisor/pull/8772#issuecomment-5662689245) · [V2 CI
-results](https://ci.syzbot.org/series/401ed8e8-d69c-4bbe-
-ad08-f7a1ee5a17e2) |
-| 4.4 Series | V1 and v2 were revisions of a single patch. No companion
-patch is required. |
-| 4.5 Stable discussion | The automated v1 review raised stable
-conditionally. The author explicitly described the submission as parity
-with TUN for `net-next`. I found no explicit reviewer nomination or
-objection to a backport, and the stable-list searches returned no
-matching discussion. The documented application failure is the technical
-reason to backport it. [Author’s clarification](https://lore.kernel.org/
-netdev/20261004173224.33809-1-umangpokhriyall@gmail.com/) |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `tap_ioctl()` is the sole modified function. |
-| 5.2 Callers | `tap_fops.unlocked_ioctl` points to `tap_ioctl`;
-`compat_ptr_ioctl` forwards compatible calls there. Both macvtap and
-ipvtap register character devices through `tap_create_cdev()` with those
-file operations. [File operations](</home/sasha/linux-
-cve/drivers/net/tap.c:1033>) · [Character-device
-registration](</home/sasha/linux-cve/drivers/net/tap.c:1241>) |
-| 5.3 Callees | The getter takes RTNL, calls `tap_get_tap_dev()`, copies
-the name and flags to userspace, drops the device reference, and
-unlocks. A missing device returns `ENOLINK`. The setter reads userspace
-flags, validates them, and updates `q->flags`. [Getter and
-setter](</home/sasha/linux-cve/drivers/net/tap.c:930>) |
-| 5.4 Reachability | A process holding an accessible TAP fd can call
-`ioctl()` through VFS. `TUNSETQUEUE` reaches `tap_ioctl_set_queue()` and
-then `tap_disable_queue()`. Detaching leaves the fd bound, so a
-subsequent `TUNGETIFF` reaches the affected getter. [VFS
-dispatch](</home/sasha/linux-cve/fs/ioctl.c:583>) · [Queue
-ioctl](</home/sasha/linux-cve/drivers/net/tap.c:839>) |
-| 5.5 Similar code | Local TUN already returns `IFF_DETACH_QUEUE` when
-`tfile->detached` is set. Local TUN also rejects `TUNSETIFF` on an
-already-bound fd, which explains why TAP needs its own setter handling.
-[TUN ioctl implementation](</home/sasha/linux-
-cve/drivers/net/tun.c:3249>) |
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, HEAD
-`1a0388846138`. Its getter copies `q->flags` without consulting
-`q->enabled`. [Local getter](</home/sasha/linux-
-cve/drivers/net/tap.c:943>) |
-| 6.2 Backport difficulty | **Clean apply.** Local HEAD and the upstream
-parent both identify `drivers/net/tap.c` as blob
-`ff67d99deb39ec528c30400efff19c38797a44d3`. `git apply --check
---verbose` succeeded without adjustments. |
-| 6.3 Equivalent fix | The local getter still has the omission. The
-path-limited stable history search found no alternative correction, and
-the candidate is not an ancestor of HEAD. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — shared virtual-network driver code
-used by macvtap and ipvtap. Both select `CONFIG_TAP`. [Driver
-configuration](</home/sasha/linux-cve/drivers/net/Kconfig:179>) |
-| 7.2 Activity | The recent 20-commit histories for networking drivers
-and the TUN/TAP files show active fixes, including queue handling and
-offloads. The specific getter omission is longstanding, as established
-by the historical source. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Applications querying a macvtap or ipvtap queue. The
-confirmed application report concerns macvtap; ipvtap exposure follows
-from its registration of the same handler. |
-| 8.2 Trigger | Query a detached queue while its fd remains bound to a
-live device. The wrong result is deterministic. The ioctl cases contain
-no capability check of their own, so an unprivileged process with an
-accessible fd can reach them, subject to ordinary access and security
-policy. Deployment frequency is unknown. |
-| 8.3 Severity | **MEDIUM** — incorrect queue state returned to
-userspace, with a documented application test failure and workaround.
-The evidence establishes an interoperability failure; it does not
-establish a kernel crash, corruption, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
-makes a query reliable for existing callers. The attached result is
-preserved, detached flags can be written back, and queue transitions
-remain under `TUNSETQUEUE`. A focused test checked both states, all four
-TAP feature combinations, and every 16-bit setter input. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** Evidence for backporting includes the downstream
-failure, the observable error in this checkout, maintainer review,
-passing v2 CI, focused flag tests, and an exact source match. The
-considerations against are the author’s `net-next` parity framing, the
-available application workaround, and the small but visible change to
-setter input acceptance. Production incidence and a live-device test on
-patched v7.3.6 remain unverified.
-
-**9.2 Record:** The local stable rules include real bugs that bother
-users. The documented failure meets that standard. [Local stable
-rules](</home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9>)
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — the authoritative state is
-read under RTNL. V2 passed build, boot, and fuzz CI. The focused test
-verified getter and setter semantics. |
-| Fixes a real user bug | **PASS** — Cloud Hypervisor documented the
-failed macvtap test and workaround. |
-| Important issue | **PASS** — medium-severity interoperability failure.
-An existing ioctl gives applications the wrong answer about a queue they
-manage. |
-| Small and contained | **PASS** — five added lines in one driver
-function. |
-| No new feature or API | **PASS** — uses an existing ioctl and the
-existing UAPI bit for detached state. |
-| Applies to the local tree | **PASS** — identical source blob and
-successful dry run. |
-
-**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies.
-
-**9.4 Record:** The demonstrated application failure and exact fit to
-v7.3.6 justify the small compatibility change.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the upstream object with a path-limited subject search.
-Read its complete message, author, and trailers with `git log` and `git
-show`. Confirmed the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile version fields. |
-| 2 | Inspected the diff and `--numstat`, then read the surrounding
-ioctl cases, flag validation, and queue transitions. Confirmed +5/−0 and
-the two behavior changes. |
-| 3 | Blamed the getter, setter, and detach lines. Read the historical
-macvtap source at `815f236d6227` and the TUN diff at `3d407a80b62f`.
-Release ancestry placed macvtap detach support after v3.10 and in
-v3.11-rc1. Checked path-limited file, author, and function histories and
-the local maintainer entries. |
-| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
-Read both review threads, the downstream PR discussion, and v2 CI
-results. Direct web retrieval failed for several archive URLs, and one
-`b4` lookup returned HTTP 503. The mbox, `lei`, and direct CI and GitHub
-responses supplied the evidence. An initial compound stable query
-failed; simpler subject and body searches completed with zero matches. |
-| 5 | Semcode was unavailable. Source searches traced VFS dispatch,
-native and compat file operations, both driver registrations, queue
-state changes, and TUN’s corresponding ioctl. |
-| 6 | Compared blob IDs, checked ancestry, searched local path history,
-ran `git apply --check --verbose`, and confirmed `drivers/net/tap.c`
-matched HEAD after the check. |
-| 7 | Read the common `drivers/net/Kconfig` and `MAINTAINERS` entries
-and inspected the last 20 relevant commits. An initial lookup also named
-a nonexistent per-driver Kconfig; the common Kconfig contains both
-selections. |
-| 8 | Compiled the actual before-and-after ioctl case bodies in a
-userspace harness with kernel service calls stubbed. All eight queue-
-state/feature combinations passed the getter and write-back checks.
-Across all 65,536 input words per combination, the revised setter
-matched the old setter with only the detach bit masked. This verifies
-flag logic. A live-device run on patched v7.3.6 and the number of
-affected deployments remain unverified. |
-| 9 | Compared the verified failure, diff, test results, and dry run
-against the checked-out stable rules and the six requested criteria. |
+- [Phase 1] `git show cc014b0cb9b65`: message and tags as above;
+  committed 2026-10-14, first in `next-20261014`.
+- [Phase 2] Read `iwl_pcie_get_rxb()` and `iwl_get_closed_rb_stts()`
+  (`gen1_2/internal.h:195`): `cd[i]` is indexed by `rxq->read`, and the
+  `rb_stts` read is a plain `READ_ONCE`. Confirmed the "Invalid rxb"
+  WARN plus `iwl_force_nmi()` and the "frame on invalid queue" WARN at
+  `gen1_2/rx.c:1337`.
+- [Phase 2] `dma_rmb()` is `dmb(oshld)` on arm64 (`barrier.h:68`); the
+  generic version is `rmb()`.
+- [Phase 3] `git blame`: the logic comes from `ab697a9f1e73` and
+  `5eae443eb5e2b` (v4.6).
+- [Phase 3] `git log cc014b0cb9b65..origin/master` on `rx.c`: later
+  commits are refactors only, and nothing references this sha.
+- [Phase 4] `b4 dig -a` returned a series match on 01/15 (same Change-
+  Id). A `lei` search found v1 (09-24) and v2 (09-26) of 08/15 with
+  identical diffs, and no replies to 08/15 in either thread.
+- [Phase 5] `git grep`: the only callers are the two NAPI poll
+  functions.
+- [Phase 6] `git describe`: v7.3.6. The file is at `pcie/gen1_2/rx.c`,
+  with the same hunk context as upstream. `git apply --check` with the
+  path rewritten passed.
+- UNVERIFIED: whether the reordering also happens on other arm64 SoCs;
+  the only evidence is the commit's Orin report.
 
 **YES**
 
- drivers/net/tap.c | 5 +++++
+ drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/tap.c b/drivers/net/tap.c
-index f22c45a76b80a..bd5c061082f61 100644
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -938,6 +938,9 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
- 		if (get_user(u, &ifr->ifr_flags))
- 			return -EFAULT;
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+index 4631e11f2a964..e1f7c58251527 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+@@ -1519,6 +1519,11 @@ static int iwl_pcie_rx_handle(struct iwl_trans *trans, int queue, int budget)
+ 	r = iwl_get_closed_rb_stts(trans, rxq);
+ 	i = rxq->read;
  
-+		/* TUNGETIFF may report IFF_DETACH_QUEUE, ignore it here */
-+		u &= ~IFF_DETACH_QUEUE;
++	/* Order the read of the write pointer before any read of the
++	 * completion descriptors and of the RB contents it makes visible.
++	 */
++	dma_rmb();
 +
- 		ret = 0;
- 		if ((u & ~TAP_IFFEATURES) != (IFF_NO_PI | IFF_TAP))
- 			ret = -EINVAL;
-@@ -956,6 +959,8 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
+ 	/* W/A 9000 device step A0 wrap-around bug */
+ 	r &= (rxq->queue_size - 1);
  
- 		ret = 0;
- 		u = q->flags;
-+		if (!q->enabled)
-+			u |= IFF_DETACH_QUEUE;
- 		if (copy_to_user(&ifr->ifr_name, tap->dev->name, IFNAMSIZ) ||
- 		    put_user(u, &ifr->ifr_flags))
- 			ret = -EFAULT;
 -- 
 2.53.0
 
