@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869660;
-	b=mkw7dB/AtKmYabh9DEfTY3u/riyP1pIZYVJy+yzUCNB+fuTdPuS0ZaW0upH6LpgTM3uQ
-	 DMaEurjUK9Z15UL2fV3FX87sLhYK9qK2LMRDojVdcdjMefQPy+TYO6f7nQwDz0T3CaGuu
-	 pxH6cYOz9GY7NBnfHcoO406UjP5MY43vggQumABuOf96mYaQpoznYRP8xBiXHCmH1bCK/
-	 dFznttAJslkuFNzfB7KsqtFhChYhV7Xb2NM/XfnkRYVGPqKOh2EMMxkGupiOnkvX92bOk
-	 6UqVVAeBFBz/a5HFXrYRboByMm0fY4iXDpCF7E9xZ/Sr/voTJsb3XcKcjeuK3BWKVhA==
+	t=1797869663;
+	b=TFInrhIxhLOnioFXxz5ojZR2RuVZEs6geRzYqz+za++z+A+uxyB5+m291f9PNn49ytpN
+	 CrsZj+VW2CIzCIMYydsNchkxTocAbM85hhXX2dFOdpKZfZFnJGzS5WORcUtO4J8bShDrG
+	 NtIIX/y5NMoTGaETYd2nhkT2qx1Rjn6F+k5zNXLVQNl27TYKscM790VAiKSFl5GwZuywP
+	 aWA0jsCc9uN/OqZ7ir82+tq8DgmoWUGOSLos/Jb3CwErSwx8A6+t1C/B6dK8uzsLUmUIR
+	 lAKqCw7/ZMYaWiNDzvrsA6ZgQy65nwxtJ7dep5iDRK5H3501He7gDWgocPXTcjg1yKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+Ddo7nA/wxkkXsg78OHke89yt0CaiWC2d41jRdlQU+I=;
-	b=xSDHJYY6+rSYSyPOK1PIuakrD3VfarHyRg/wN92fEGSO5zWCOc7/8JZM8ci1a+Q98DzF
-	 MjanWbpWj3jUf7D45rHh2VO7mQ7+trzyYSDqhg3EpNvBpdxa6HnHgu6FdtKpXgbD81ojE
-	 n/rIBk0ZgnfnbnuoWC5O/qg6szIP040ps9vF9Te4gor9emEddKw9h6AVR8UFeKHoxWDXf
-	 Fl+4X4yD7mQ8kSwyUDwb/QgvYbW4UWgdgYXxCL3UXvciqQeBeeVrkl4oNftPK9vEP//cD
-	 l7HjczYtbB4kT0diyO0icxBo+ZvXXzdgXr0QOAGz1SccIsG7WyNFJo9uH9HvvJ3EgUg==
+	bh=tKbzHFfjt3vVtkqCgKEZCG6tg6jsxuE3JWChLy3zrGk=;
+	b=voOVUUNdOJOiMHI86lvsmK7Czeq3SN+uvYBpRiQDfbGG+bcZ1A3f1I5DfHUoXQYIHsPO
+	 JynEQR0ifCAQTmO2qPmANH1yApAs/PYsoMh+3lXuOnzlpACf1b00gpAcxQf73HgYBUbKA
+	 a604x72KYMwORQHUjnDL8GZGkOcPQ3HgW/JFytBUC+J687AVo+vr+4NMj5WBftFRenQcR
+	 s9WhK4INZd+N7EgZkYiQG24mBkmQVPBvLuNAS7cDbsrbjdAa14suPDqgNWai+mb6I/bPp
+	 BJMqKaSPg9fUcYMqvyalW7quIYiqYaryOXNe/aDUJkiQLZst24dI1daPW1kFHZh9iPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UryoALZs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b02JqXXM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7835C606A31A;
-	Mon, 21 Dec 2026 16:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC563606A31A;
+	Mon, 21 Dec 2026 16:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UryoALZs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D909F1F000D9;
-	Mon, 21 Dec 2026 16:14:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b02JqXXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7F21F000D9;
+	Mon, 21 Dec 2026 16:14:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869660;
-	bh=+Ddo7nA/wxkkXsg78OHke89yt0CaiWC2d41jRdlQU+I=;
+	s=korg; t=1797869662;
+	bh=tKbzHFfjt3vVtkqCgKEZCG6tg6jsxuE3JWChLy3zrGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UryoALZsBNMTJmzV8pAruMrXMFoG/kPT+5cJzYAHrWqV6c4buQjo4gnoknTkCPNyR
-	 JNphqfiY4eCTBqnck7eef6+5KiB9p+cVyxIvLLsQAcaUa8MZhG5Bac884MM3WGYtCo
-	 C4VxDwK1gxhGwKcmijziaCSaKnIfkgeNz7axcO78=
+	b=b02JqXXMfrFxCRu97TzG4r5XNst04YUbETgonPPrulW/aA9hmzD4Twl+SpsM2y86N
+	 +8k9+f1vNWX934zZ/XjeCpUWjHWAHPoczDOz9XACmHA0TEjya2uImzkCx/wAcBM2am
+	 +a/AmwQB6/6iVPbiNXPF5S2a4BAdiuj4ev6Zf12Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 123/336] watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU raw spinlock
-Date: Mon, 21 Dec 2026 16:51:04 +0100
-Message-ID: <20261221155106.194584398@linuxfoundation.org>
+Subject: [PATCH 6.18 081/336] tcp: Dont queue skb to listeners backlog.
+Date: Mon, 21 Dec 2026 16:50:22 +0100
+Message-ID: <20261221155105.212971965@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,219 +69,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit eea65827b92bef91daa37fa434ccc5b97652cc4e ]
+[ Upstream commit 5fa1d7b4f5290e2587b16436203b42f263ff5272 ]
 
-octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
-updates per_cpu_countdown[], disables the watchdog IRQ, and clears
-irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
-writes per_cpu_countdown[] and tests irq_enabled_cpus in process
-context.  This allows octeon_wdt_ping() to miss the cleared bit and
-leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+When SYN processing races with shutdown() for a listener
+transitioning to TCP_CLOSE followed by listen(), skb could be
+put into the backlog and processed later.
 
-Protect per-CPU countdown and IRQ-enable state with a per-CPU
-raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
-so hardirq handlers on different CPUs never contend with one another,
-use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
-defer enable_irq() and panic() until after the lock is released, and
-guard online-CPU iterations with cpus_read_lock().
+Since the cited commit, tcp_add_backlog() calls tcp_cleanup_skb()
+and strips skb_dst(skb) to avoid costly refcounting.
 
-Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261208125014.4059679-4-lee@kernel.org
-[groeck: Dropped panic_on_timeout handling, to be introduced in 7.5]
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted the include context because the driver still uses __MODULE_STRING() instead of __stringify(). ]
+However, icsk->icsk_af_ops->conn_request() requires skb_dst()
+for broadcast/multicast checks, triggering NULL ptr deref below. [0]
+
+Let's drop skb for (ex-)listener in tcp_add_backlog().
+
+Note that the listener is not designed to use backlog (e.g.
+rcu_dereference() in tcp_v[46]_cookie_check()) so we cannot
+drop skb in ->conn_request() by checking !skb_dst(skb).
+
+We can remove RCU/BH protection around ->conn_request() later
+in net-next, which was added by commit 449809a66c1d ("tcp/dccp:
+block BH for SYN processing") and commit 1ad98e9d1bdf ("tcp/dccp:
+fix lockdep issue when SYN is backlogged").
+
+[0]:
+Oops: general protection fault, probably for non-canonical address 0xdffffc000000001b: 0000 [#1] SMP KASAN NOPTI
+KASAN: null-ptr-deref in range [0x00000000000000d8-0x00000000000000df]
+CPU: 24 UID: 0 PID: 972 Comm: a Not tainted 7.4.0-rc5-00307-ge9d78fc6741a #11 PREEMPT(lazy)
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+RIP: 0010:tcp_v6_conn_request (./include/net/ip6_route.h:276)
+Code: 89 f8 48 c1 e8 03 42 80 3c 20 00 74 08 4c 89 ff e8 a3 bf b5 fd 4d 8b 3f 49 83 e7 fe 49 81 c7 d8 00 00 00 4c 89 f8 48 c1 e8 03 <42> 0f b6 04 20 84 c0 0f 85 ea 01 00 00 41 83 3f 00 78 4f 4c 8d b3
+RSP: 0018:ffff88811320fcc0 EFLAGS: 00010206
+RAX: 000000000000001b RBX: ffff8881145e1f80 RCX: dffffc0000000000
+RDX: ffff8881105e2b64 RSI: ffff888110528368 RDI: ffff8881145e1f80
+RBP: ffff8881145e1f92 R08: ffff8881145e2057 R09: 0000000000000000
+R10: ffff8881145e2048 R11: ffffffff83ddfdd0 R12: dffffc0000000000
+R13: ffff8881105e2a40 R14: ffff888110528368 R15: 00000000000000d8
+FS:  00007f7edb9c16c0(0000) GS:ffff888193398000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f7edb9c0f78 CR3: 000000010be3a002 CR4: 0000000000370ef0
+Call Trace:
+ <TASK>
+ tcp_rcv_state_process (net/ipv4/tcp_input.c:7292)
+ tcp_v6_do_rcv (net/ipv6/tcp_ipv6.c:1656)
+ __release_sock (./include/net/sock.h:1195)
+ release_sock (net/core/sock.c:3946)
+ inet_listen (net/ipv4/af_inet.c:251)
+ __x64_sys_listen (net/socket.c:2001)
+ do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+ entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+RIP: 0033:0x7f7edcac05eb
+Code: 14 25 28 00 00 00 75 0c 48 81 c4 a0 00 00 00 5b 41 5c 5d c3 e8 56 b2 00 00 66 0f 1f 44 00 00 f3 0f 1e fa b8 32 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d dd 77 0f 00 f7 d8 64 89 01 48
+RSP: 002b:00007f7edb9c0de8 EFLAGS: 00000246 ORIG_RAX: 0000000000000032
+RAX: ffffffffffffffda RBX: 00007f7edb9c1ce4 RCX: 00007f7edcac05eb
+RDX: 000000000000002a RSI: 0000000000000080 RDI: 0000000000000006
+RBP: 00007f7edb9c0e50 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000021
+R13: 00007ffcacd6f3a0 R14: 0000000000000000 R15: 00007ffcacd6f4a7
+ </TASK>
+Modules linked in:
+
+Fixes: ade9628ed049 ("tcp: drop dst in tcp_add_backlog()")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261205112906.1410872-1-kuniyu@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: tcp_add_backlog() returns bool here: set *reason and return true ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/octeon-wdt-main.c | 59 ++++++++++++++++++++++++------
- 1 file changed, 47 insertions(+), 12 deletions(-)
+ net/ipv4/tcp_ipv4.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-index 0615bb8160821..b695fad0ed154 100644
---- a/drivers/watchdog/octeon-wdt-main.c
-+++ b/drivers/watchdog/octeon-wdt-main.c
-@@ -55,6 +55,8 @@
- #include <linux/cpu.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-+#include <linux/percpu.h>
-+#include <linux/spinlock.h>
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 3d0c176ac3f4f..2d91c02b0da9c 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -2090,6 +2090,12 @@ bool tcp_add_backlog(struct sock *sk, struct sk_buff *skb,
  
- #include <asm/mipsregs.h>
- #include <asm/uasm.h>
-@@ -84,6 +86,7 @@ static unsigned int countdown_reset;
- static unsigned int per_cpu_countdown[NR_CPUS];
+ 	tcp_cleanup_skb(skb);
  
- static cpumask_t irq_enabled_cpus;
-+static DEFINE_PER_CPU(raw_spinlock_t, octeon_wdt_lock);
- 
- #define WD_TIMO 60			/* Default heartbeat = 60 seconds */
- 
-@@ -132,8 +135,11 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 	int cpu = raw_smp_processor_id();
- 	unsigned int core = cpu2core(cpu);
- 	int node = cpu_to_node(cpu);
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
--	if (do_countdown) {
-+	raw_spin_lock_irqsave(lock, flags);
-+	if (READ_ONCE(do_countdown)) {
- 		if (per_cpu_countdown[cpu] > 0) {
- 			/* We're alive, poke the watchdog */
- 			cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
-@@ -147,6 +153,8 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 		/* Not open, just ping away... */
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 	}
-+	raw_spin_unlock_irqrestore(lock, flags);
++	if (unlikely((1 << sk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE))) {
++		bh_unlock_sock(sk);
++		*reason = SKB_DROP_REASON_TCP_CLOSE;
++		return true;
++	}
 +
- 	return IRQ_HANDLED;
- }
- 
-@@ -327,6 +335,8 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	unsigned int core;
- 	int node;
- 	union cvmx_ciu_wdogx ciu_wdog;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 
-@@ -340,6 +350,11 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
- 	free_irq(octeon_wdt_cpu_to_irq(cpu), octeon_wdt_poke_irq);
-+
-+	raw_spin_lock_irqsave(lock, flags);
-+	cpumask_clear_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
- 	return 0;
- }
- 
-@@ -351,6 +366,8 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	int node;
- 	struct irq_domain *domain;
- 	int hwirq;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 	node = cpu_to_node(cpu);
-@@ -361,7 +378,10 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	ciu_wdog.u64 = 0;
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
--	per_cpu_countdown[cpu] = countdown_reset;
-+	raw_spin_lock_irqsave(lock, flags);
-+	per_cpu_countdown[cpu] = READ_ONCE(countdown_reset);
-+	cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
- 
- 	if (octeon_has_feature(OCTEON_FEATURE_CIU3)) {
- 		/* Must get the domain for the watchdog block */
-@@ -384,8 +404,6 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 		irq_set_affinity(irq, cpumask_of(cpu));
- 	}
- 
--	cpumask_set_cpu(cpu, &irq_enabled_cpus);
--
- 	/* Poke the watchdog to clear out its state */
- 	cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 
-@@ -407,18 +425,30 @@ static int octeon_wdt_ping(struct watchdog_device __always_unused *wdog)
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
-+		raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+		unsigned int reset = READ_ONCE(countdown_reset);
-+		unsigned long flags;
-+		bool reenable = false;
-+
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
--		per_cpu_countdown[cpu] = countdown_reset;
--		if ((countdown_reset || !do_countdown) &&
-+
-+		raw_spin_lock_irqsave(lock, flags);
-+		per_cpu_countdown[cpu] = reset;
-+		if ((reset || !READ_ONCE(do_countdown)) &&
- 		    !cpumask_test_cpu(cpu, &irq_enabled_cpus)) {
--			/* We have to enable the irq */
--			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 			cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+			reenable = true;
- 		}
-+		raw_spin_unlock_irqrestore(lock, flags);
-+
-+		if (reenable)
-+			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 	}
-+	cpus_read_unlock();
- 	return 0;
- }
- 
-@@ -443,7 +473,7 @@ static void octeon_wdt_calc_parameters(int t)
- 	 * then to the nmi, so we subtract them off.
- 	 */
- 
--	countdown_reset = periods > 2 ? periods - 2 : 0;
-+	WRITE_ONCE(countdown_reset, periods > 2 ? periods - 2 : 0);
- 	heartbeat = t;
- 	timeout_cnt = ((octeon_get_io_clock_rate() / divisor) * timeout_sec) >> 8;
- }
-@@ -464,6 +494,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
-@@ -474,6 +505,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 		cvmx_write_csr_node(node, CVMX_CIU_WDOGX(coreid), ciu_wdog.u64);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
- 	}
-+	cpus_read_unlock();
- 	octeon_wdt_ping(wdog); /* Get the irqs back on. */
- 	return 0;
- }
-@@ -481,13 +513,13 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- static int octeon_wdt_start(struct watchdog_device *wdog)
- {
- 	octeon_wdt_ping(wdog);
--	do_countdown = 1;
-+	WRITE_ONCE(do_countdown, 1);
- 	return 0;
- }
- 
- static int octeon_wdt_stop(struct watchdog_device *wdog)
- {
--	do_countdown = 0;
-+	WRITE_ONCE(do_countdown, 0);
- 	octeon_wdt_ping(wdog);
- 	return 0;
- }
-@@ -518,7 +550,10 @@ static enum cpuhp_state octeon_wdt_online;
-  */
- static int __init octeon_wdt_init(void)
- {
--	int ret;
-+	int cpu, ret;
-+
-+	for_each_possible_cpu(cpu)
-+		raw_spin_lock_init(per_cpu_ptr(&octeon_wdt_lock, cpu));
- 
- 	octeon_wdt_bootvector = cvmx_boot_vector_get();
- 	if (!octeon_wdt_bootvector) {
+ 	if (unlikely(tcp_checksum_complete(skb))) {
+ 		bh_unlock_sock(sk);
+ 		trace_tcp_bad_csum(skb);
 -- 
 2.53.0
 
