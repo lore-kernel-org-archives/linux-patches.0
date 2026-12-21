@@ -1,62 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874250;
-	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
-	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
-	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
-	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
-	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
+	t=1797874252;
+	b=J15z4S1sC5RjmDSzS6LGIpySgqaTOhRmVrMfOemI0WuSgXOReXBh7fCqXNC1DT4VU/Zd
+	 HE72wdAr+RQrzsjrdBcoJ4PTgrOveAJENnLpgp6nywWdfEGiLjnE//9TOKXaxh4O6RIx8
+	 dY+3auflygvi74kJY2+DcbYMIXeixeZCV+lE8rPjCHJhciE8NlAjgCRoOTStqdRz0Rcz+
+	 YKpJ2iVyRt31zaY4C4CmGPQIz0xzbnIqv1rKmit4sMau5hKszI9cfcbUADZBBwr249ut0
+	 mMWmCJur9v2KSeA/VieZi7XmmsVSFXzYm1V+tUhu/w3Y0bEmMm77eC8d9Mi88XPMLSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874252;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
-	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
-	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
-	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
-	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
-	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
+	b=EXl1z/6oHg8+72N6I29wfmTtZaz7lhXVjStVwOWb5hZWMGbcMNYuImDV24BqhlqwttTZ
+	 sdy9EMgETcqd0FYzYOzf3ytt5tC9qo4rNmJamVqJazqF2a2rypbpv5TIn5y3a94BG0+2r
+	 OgC3uyHmAP02eoy+/lrNrchxJuFMOxsq2c/aXvMdJb9Hl2kZwEkD2j+Hkm7X70jW433OZ
+	 5qQXUagx+W7t5qwbAd18gyDiWOzKlRBL2nux0ZvR+Le3S2BIxLjhfjfH4CTXgBfvq389B
+	 6bHxJbdjjhyNl9KvlyFkIPNFQGRFjqf3eW/P5XLh0oBopVMPF7VPaJBYEKHPtIjjN8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDE66098ACD;
+	Mon, 21 Dec 2026 17:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJRrr9pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E59251F000D9;
+	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874250;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	s=k20260515; t=1797874251;
+	bh=1kQbLOMqxRZYObZmsoywKvGxMozbas5MAZB0uWlli2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
-	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
-	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
-	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
-	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
-	 3/pHyyeU3ozkw==
+	b=BJRrr9pq33vftsa7YCUHV1zMGtJEW3Z7+4g77Om6mP/WLf8Jc/KAMndjcbNHB+bXZ
+	 wGsld7sxW8V5+GaaiY1HzPGQ/zhIAviFDi5CmQUGN6V0Ognd6r9B3BlvVXkqnQF4rH
+	 VLJR0XHrRb77x9tLYoCUAdO0SkojxkGw2D2GeVxzAc0cw8Lcf1hkcKxWplW9cF5s9k
+	 YpMxUqI7IGmcgXlLItAHNkAEmT2RKgGKDTxytuy2mAkh8ZpT6fl/um+uo6jzq2vaIN
+	 fb7mRtDZrvQj/8cGZrZPVzoiKXe81u+QIHChR93QmFC8jEHgmCezpjIXbaXbJP0t1b
+	 vIFD4SDDVmjJQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Lincoln Wallace <locnnil0@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
-Date: Mon, 21 Dec 2026 11:57:57 -0500
-Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] doc: describe CONFIG_LSM and lsm= as the selection mechanism
+Date: Mon, 21 Dec 2026 11:57:58 -0500
+Message-ID: <20261221171316.1184659-563-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,323 +70,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Lincoln Wallace <locnnil0@gmail.com>
 
-[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
+[ Upstream commit 5a06263597a8b7b528d92999cf654667f61d92a7 ]
 
-nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
-between the rxpd header and the start of the 802.11 frame.  It ensures
-that rx_pkt_offset is at least sizeof(*rxpd), but the following check
-only proves that sizeof(struct ieee80211_hdr) bytes starting at
-rx_pkt_offset are present.
+The LSM usage document states that security modules are selectable at
+build time via CONFIG_DEFAULT_SECURITY and can be overridden at boot
+time via the "security=..." kernel command line argument.
 
-If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
-rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
-rxpd + 1 can extend past the descriptor-reported end of the frame.  For
-example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
-sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
-copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
+CONFIG_DEFAULT_SECURITY no longer exists: LSMs are enabled via
+CONFIG_LSM, an ordered list of the LSMs to initialize, which can be
+overridden at boot time with the "lsm=" parameter. The "security="
+parameter remains as a deprecated way to choose a legacy "major"
+security module, and is ignored when "lsm=" is specified; see commit
+89a9684ea158 ("LSM: Ignore "security=" when "lsm=" is specified").
 
-Reject such descriptors before copying rxpd_extra_info.  A single check
-next to the existing flag extraction also covers the HE copy site.
+Update the paragraph to describe CONFIG_LSM and "lsm=" as the current
+selection mechanism, keeping "security=" documented as the deprecated
+legacy option, matching the wording in kernel-parameters.txt.
 
-The normal skb allocation has enough slack that the over-read stays
-within the allocation, so this is a defensive bounds fix.
-
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Lincoln Wallace <locnnil0@gmail.com>
+[PM: subject tweak, dropped refs to earlier rejected revisions]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
-nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
-overlaps the 802.11 frame. That can produce incorrect radiotap
-timestamps or channel flags. In the shortest packet the existing checks
-accept, the 32-byte metadata copy can also read two bytes past
-`skb->len`. The four-line fix applies cleanly, compiles, and uses an
-error path that already frees the packet. [Local
-parser](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
+**Backport `5a06263597a8` to the checked-out Linux v7.3.6 tree.** Its
+LSM usage guide directs administrators to `CONFIG_DEFAULT_SECURITY`, a
+symbol this tree does not define. The proposed paragraph correctly
+identifies `CONFIG_LSM` as the default ordered list, `lsm=` as its boot-
+time override, and `security=` as the legacy major-module selector. The
+exact patch applies cleanly, and the corrected paragraph renders without
+warnings. [Current guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:9) · [Kconfig definition](/home/sasha/linux-
+cve/security/Kconfig:268) · [Boot-time selection](/home/sasha/linux-
+cve/security/lsm_init.c:433)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
-`validate`. The stated intent is to check that the optional RX metadata
-fits before the frame starts. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. There are no other trailers. |
-| 1.3 Body | The author identifies a missing lower bound on
-`rx_pkt_offset`, describes the conditional over-read, and says the
-normal skb allocation has sufficient slack. The message gives no
-affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes the fix directly. The
-underlying bug is accepting an inconsistent descriptor and interpreting
-frame bytes as receive metadata. |
+| 1.1 Subject | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
+The Makefile independently gives 7.3.6. A path-limited subject search
+found `5a06263597a8`. Prefix `doc`, verb `describe`, intent to correct
+the LSM selection instructions. |
+| 1.2 Tags | `git show` found exactly two trailers: `Signed-off-by:
+Lincoln Wallace <locnnil0@gmail.com>` and `Signed-off-by: Paul Moore
+<paul@paul-moore.com>`. Moore’s bracketed note records a subject edit
+and removal of references to earlier rejected revisions. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or `Cc` trailers in the commit. |
+| 1.3 Body | The author identifies an obsolete configuration symbol and
+explains the precedence of the two boot parameters. The body cites
+`89a9684ea158`. It gives no affected release, crash trace, reproducer,
+or report of a deployed system failure. |
+| 1.4 Hidden fix | The documentation defect is explicit. The diff
+confirms that the entire change is in the administrator guide. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff and fix quality
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
-one function, four lines added including a blank line, zero removed. |
-| 2.2 Before and after | Previously, the parser checked that the base
-descriptor fit before the frame and that an 802.11 header fit after the
-offset. It then copied the extension whenever its flag was set. The new
-guard returns `-EINVAL` if the flagged extension does not fit before the
-frame. It executes before both the initial copy and the later High
-Efficiency (HE) copy. |
-| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
-for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
-existing frame-length check therefore leaves a possible two-byte logical
-over-read. Even with ample skb data, overlapping the frame makes the
-metadata interpretation wrong. |
-| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
-check, the new lower bound proves that the complete extension lies
-inside the skb and ends by the frame start. Equality is accepted, the
-guard is inactive for unflagged descriptors, and the caller frees a
-rejected skb. Regression risk is very low. |
+| 2.1 Inventory | `git show --numstat` and the patch show one hunk, **5
+additions and 3 deletions**, in `Documentation/admin-
+guide/LSM/index.rst`. No function changes. |
+| 2.2 Before and after | The old paragraph names
+`CONFIG_DEFAULT_SECURITY` and presents `security=` as the override. Its
+replacement names the ordered `CONFIG_LSM` list, gives `lsm=` as the
+override, and retains the narrower purpose of `security=`. |
+| 2.3 Mechanism | The defect is incorrect configuration guidance. The
+similar-looking `CONFIG_DEFAULT_SECURITY_*` choices still exist, but
+their Kconfig help explains their role in supplying a default during
+configuration migration. The actual list is `CONFIG_LSM`. [Compatibility
+choice](/home/sasha/linux-cve/security/Kconfig:234) · [Ordered list and
+help](/home/sasha/linux-cve/security/Kconfig:268) |
+| 2.4 Quality | The replacement agrees with both parameter-reference
+entries and the implementation. `git diff --check` passed. I rendered
+the edited heading and paragraph with Docutils, checked all three
+command-line literals, and got no warnings. The patch changes no
+executable code. [Parameter reference for `lsm=`](/home/sasha/linux-
+cve/Documentation/admin-guide/kernel-parameters.txt:3747) · [Entry for
+`security=`](/home/sasha/linux-cve/Documentation/admin-guide/kernel-
+parameters.txt:6938) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 3.1 Blame | Both copy sites and the original checks trace to
-`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
-checks place its first mainline release at v7.3 and confirm it is in
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introducing commit identified by blame and its subsequent
-local file history. |
-| 3.3 File history | The two later local `util.c` commits are
-`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
-list locking). Neither changed the blamed checks or copies. |
-| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
-`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
-lists Jeff Chen, the candidate’s committer and second signatory, as
-driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The flag, types, variables, and error handling all
-exist locally. Comparing local `util.c` to the candidate’s parent showed
-differences only in the unrelated debug-output function. The fix stands
-alone. |
+| 3.1 Blame and first affected release | `git blame -L 5,11` traces the
+wording to `e163bc8e4a0c`, first released in v3.3, with RST formatting
+from `504f231cda56`. The wording became obsolete in **v5.1**. Path-
+limited history found `13e735c0e953` introducing `CONFIG_LSM`,
+`79f7865d844c` introducing `lsm=`, and `70b62c25665f` removing `config
+DEFAULT_SECURITY`. Ancestry checks place all three in v5.1 and outside
+v5.0. The v5.1 guide still contained the old wording. |
+| 3.2 Referenced commit | There is no `Fixes:` target. I inspected the
+body reference `89a9684ea158`. Its diff explicitly gives `lsm=`
+precedence over `security=`, and `git merge-base --is-ancestor
+89a9684ea158 HEAD` succeeded. |
+| 3.3 File history and series | Local path history since `89a9684ea158`
+shows IPE and Landlock documentation additions. Upstream companion
+`7dfacee94c9c` edits a different paragraph about
+`/sys/kernel/security/lsm` display order. Its diff confirms that it is
+independent of the selection correction. |
+| 3.4 Author | Path-limited author logs show Wallace also authored the
+companion correction and the IMA fix `5ff232d31106`. `MAINTAINERS` lists
+signatory Paul Moore as a security subsystem maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:24772) |
+| 3.5 Prerequisites | All four implementation commits identified above
+are ancestors of local `HEAD`. A function-name history search found
+later LSM initialization renames and reorganization. The proposed prose
+uses no internal function names, and the current implementation verifies
+the same behavior. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list review
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
-the copy could exceed `skb->len` and suggested using the sizes of the
-actual objects. V2 addressed both points. The retrieved thread contained
-no NAK or stable nomination. [Maintainer
-review](https://lore.kernel.org/linux-
-wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
-author response](https://lore.kernel.org/linux-
-wireless/20261101073039.589-1-thy15333007817@163.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
-as well as the author. The retrieved review reply was from Chen. |
-| 4.3 Bug report | V1 says static analysis found the issue and the
-author confirmed it with a KASAN reproducer. The retrieved thread
-contains no KASAN trace, independent test result, affected-user count,
-or production failure report. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261029032957.1422-1-thy15333007817@163.com/) |
-| 4.4 Series | Both revisions were single patches. Searches by author,
-function, and extra-header terminology returned v1, Chen’s reply, and
-v2. No companion patch or later revision appeared. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by driver plus extra-header terminology returned no matches. |
+| 4.1 Submission and revisions | `b4 dig -c 5a06263597a8` matched the
+exact patch ID. `-a` returned v1, patch 1/2. The author-and-subject
+archive search found no later revision. Casey Schaufler raised a
+possible Kconfig simplification, Wallace treated it as separate work,
+and Moore accepted the documentation patch. I found no objection to this
+wording or stable nomination in the seven-message thread. [Submission
+and discussion](https://lore.kernel.org/all/20260714013832.977443-2-
+locnnil0@gmail.com/) · [Moore’s reply](https://lore.kernel.org/all/81cbd
+4589373304334c7df4c1eba3660@paul-moore.com/) |
+| 4.2 Recipients | `b4 dig -w` and the message headers confirm the patch
+went to Moore and documentation maintainer Jonathan Corbet, with the
+security, documentation, and kernel lists copied. Shuah Khan, Tetsuo
+Handa, and Randy Dunlap were also copied. Moore’s reply verifies his
+involvement. [Submission headers](https://lore.kernel.org/all/2026071401
+3832.977443-2-locnnil0@gmail.com/) · [Documentation
+maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) |
+| 4.3 Original problem | The posted version links an earlier proposal by
+Dunlap. In that thread Handa and Moore explained why direct substitution
+changes the selected modules. Moore gave a concrete example:
+`security=apparmor` can preserve Yama from the built-in list, while
+`lsm=apparmor` omits Yama. This documents real confusion over the
+instructions. The number of affected installations is unknown. [Earlier
+discussion](https://lore.kernel.org/all/20250114225156.10458-1-
+rdunlap@infradead.org/) |
+| 4.4 Companion patch | The cover letter and patch 2 confirm that the
+companion corrects the *display order* of active modules. Patch 1 stands
+on its own. [Series cover letter](https://lore.kernel.org/all/2026071401
+3832.977443-1-locnnil0@gmail.com/) |
+| 4.5 Stable discussion and retrieval limits | Stable-archive searches
+by subject and by the two configuration symbols found no matching
+discussion. Direct web access to the lore pages failed. `b4 -m` and
+`lei` successfully retrieved the review thread, and `lei` retrieved all
+five messages in the earlier discussion. Two searches initially used an
+unsupported `lei` output option and succeeded when retried with JSONL. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
+`semcode` was unavailable. I checked the following paths with `git
+grep`, `rg`, and direct source reads.
+
+| Step | Record: finding and verification |
 |---|---|
-| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
-| 5.2 Callers | Its sole local call site is
-`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
-type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
-validate the optional metadata region. [Station RX
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
-| 5.3 Callees and output | The parser uses extension fields for radiotap
-data including timestamp and channel flags, removes the RX descriptor
-with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
-and hands the skb to `netif_rx()`. The new rejection occurs before those
-operations. [Radiotap construction](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
-| 5.4 Reachability | SDIO receive or deaggregation, directly or through
-the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
-then the monitor parser. Userspace can configure monitor operation. The
-descriptor comes from the device RX path. I found no evidence that an
-unprivileged user can directly choose its offset or flags. [SDIO
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
-| 5.5 Similar patterns | The second copy is under `format ==
-NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
-Searching nxpwifi and the neighboring mwifiex driver found no additional
-parser using this extension type or flag. [HE copy](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
+| 5.1 Modified functions | None. The hunk is entirely prose. |
+| 5.2 Callers | For the behavior being documented, the `__setup`
+registrations connect `security=` to `lsm_choose_security()` and `lsm=`
+to `lsm_choose_lsm()`. Both run during boot argument processing.
+[Handler registrations](/home/sasha/linux-cve/security/lsm_init.c:67) ·
+[Boot argument parsing](/home/sasha/linux-cve/init/main.c:1025) |
+| 5.3 Callees | The handlers save separate values. `security_init()`
+clears the legacy choice when `lsm=` is present and passes the command-
+line list to `lsm_order_parse()`. Otherwise it parses the built-in list
+initialized from `CONFIG_LSM`. [Built-in value](/home/sasha/linux-
+cve/security/lsm_init.c:25) · [Precedence branch](/home/sasha/linux-
+cve/security/lsm_init.c:433) |
+| 5.4 Reachability | `start_kernel()` processes the boot arguments and
+later calls `security_init()`. The parser matches list entries to built-
+in mutable LSMs and handles fixed-order modules separately. The
+documented choice concerns kernel configuration and boot, with no
+syscall trigger for the documentation defect. [Boot call
+site](/home/sasha/linux-cve/init/main.c:1169) · [List
+parser](/home/sasha/linux-cve/security/lsm_init.c:198) |
+| 5.5 Similar guidance | An exact-symbol search found the obsolete name
+in the guide and in Kconfig’s migration explanation. The local AppArmor
+guide already describes `CONFIG_LSM` as controlling order and selection.
+[AppArmor guide](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/apparmor.rst:23) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
-unchecked copies in this checkout. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-seven-line offset and no conflict. I applied the exact diff to a
-temporary copy of the local driver and compiled the patched `util.o`
-against this checkout. No backport adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of the parser and caller, local file
-history, and a path-limited history search found no equivalent guard in
-this tree. |
+| 6.1 Defect present | Line 9 of the v7.3.6 guide still names the
+removed symbol. The local file, its `HEAD` blob, and the candidate’s
+parent blob have the same object ID, `b44ef68f6e4da…`. [Affected
+paragraph](/home/sasha/linux-cve/Documentation/admin-
+guide/LSM/index.rst:8) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` passed. Applying the exact diff to a temporary copy produced
+a byte-for-byte match with upstream blob `c24310c709dcd…`. The checkout
+remained unmodified. |
+| 6.3 Equivalent local fix | A path-limited history search found no
+equivalent correction. The identical preimage and the text at `HEAD`
+independently establish that the defect remains. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code belongs to the NXP IW61x wireless driver’s monitor receive
-path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
-| 7.2 Activity | The latest 20 local driver commits show active
-maintenance, including beacon-length validation, RX reorder fixes, and
-SDIO error handling. Blame independently establishes the age of this
-particular bug. |
+| 7.1 Criticality | **IMPORTANT** for administrators configuring the
+Linux Security Module framework. The changed file is its administrator-
+facing usage guide. |
+| 7.2 Activity | The last 20 changes under `security/` and the LSM
+documentation include recent LSM, AppArmor, IPE, and LoadPin work. The
+index file’s own history and blame show that its opening instructions
+persisted across that activity. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding and verification |
 |---|---|
-| 8.1 Population | Users capturing monitor traffic with the affected
-driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
-so a kernel built with that configuration would not exercise the path. |
-| 8.2 Trigger | Monitor reception must be enabled, and the device must
-supply an 802.11 RX descriptor claiming an extension with insufficient
-space before the frame. Field frequency and unprivileged control of the
-descriptor are unverified. |
-| 8.3 Severity | **LOW for demonstrated operational impact.** Code
-inspection establishes incorrect capture metadata and a source-level
-copy extending up to two bytes beyond logical packet data. The SDIO path
-allocates aligned buffers and trims packets to their logical length,
-consistent with the author’s account of normal allocation slack. I found
-no demonstrated crash, disclosure, or corruption of kernel memory. [RX
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
-| 8.4 Trade-off | The benefit is specific: malformed input is discarded
-before it can produce a misleading capture record. The cost is one
-guarded comparison, with existing ownership and cleanup rules. That
-favors backporting even with limited field-impact evidence. |
+| 8.1 Population | Kernel builders and administrators selecting LSMs are
+the affected readers. The local `LSM` Kconfig entry depends on
+`SECURITY`. [Kconfig dependency](/home/sasha/linux-
+cve/security/Kconfig:268) |
+| 8.2 Trigger | Consulting the guide to choose the build default or boot
+override exposes the error. Any reader can encounter it. Changing the
+selected list requires control over the configuration or boot arguments.
+Frequency is unverified. |
+| 8.3 Severity | **LOW** for the demonstrated failure: incorrect
+administrative instructions. Reviewers established that choosing the
+wrong form can change which optional LSMs initialize. I found no report
+of a crash, data loss, or security incident attributable to this
+paragraph. [Review discussion](https://lore.kernel.org/all/2025011422515
+6.10458-1-rdunlap@infradead.org/) |
+| 8.4 Risk and benefit | **Concrete benefit, very low regression risk.**
+The correction tells readers how to select the intended LSM list and
+preserves the legacy option for those who need it. The single prose hunk
+applies exactly and changes no configuration default, parser, or ABI. |
 
 ### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
-parser bound, its presence in v7.3.6, maintainer review, and clean
-application and compilation. The limiting evidence is the narrow
-monitor-only path, normal allocation slack, and lack of a field report.
-The outstanding questions concern frequency and runtime consequences.
-Neither is needed to establish the parsing error.
+**9.1 Record:** The evidence for backporting is the demonstrably wrong
+symbol in this checkout, confirmed boot-parameter semantics, documented
+reader confusion, maintainer acceptance, and exact patch applicability.
+The limiting evidence is severity: the verified defect concerns
+instructions. The incidence of deployment mistakes is unknown. Testing
+covered the exact patch and the edited RST paragraph. I did not run a
+kernel boot test or a full documentation build.
 
-**9.2 Record:** I applied the six requested criteria using the
-checkout’s stable rules, which also allow concrete correctness problems
-below crash severity. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+**9.2 Record:** I checked the six requested criteria against the local
+rules, which require a real user benefit and exclude trivial edits
+without one. [Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:7)
 
-| Criterion | Result | Evidence |
+| Criterion | Result | Basis |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | The bounds follow from
-the local types. The patched object built, and five compile-time
-boundary checks passed. Hardware runtime testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
-path consumes frame bytes as radiotap metadata when the regions overlap.
-|
-| 3. Important enough for stable | **PASS** | A concrete packet-boundary
-violation affects capture correctness. This judgment does not depend on
-a security or crash claim. |
-| 4. Small and contained | **PASS** | Four added lines in one driver
-function. |
-| 5. No new feature or API | **PASS** | The sole change rejects an
-inconsistent descriptor through an existing error return. |
-| 6. Applies to this tree | **PASS** | The exact upstream diff applied
-and the changed translation unit compiled against v7.3.6. |
+| Obviously correct and tested | PASS | Verified against Kconfig, both
+boot handlers, the selection branch, and the parameter reference. The
+edited paragraph rendered cleanly. |
+| Fixes a real user-facing bug | PASS | The guide points readers to a
+removed symbol and omits the ordered-list override. |
+| Serious runtime issue | FAIL | No verified crash, corruption,
+deadlock, or security incident. |
+| Small and contained | PASS | One paragraph in one file, +5/−3. |
+| No new feature or API | PASS | Documents existing behavior. |
+| Applies to this tree | PASS | Dry run succeeded and an isolated
+application reproduced the upstream file exactly. |
 
-**9.3 Record:** No exception category is needed. This is a receive-
-parser bounds fix.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+This corrects operational instructions for selecting security modules.
 
-**9.4 Record:** The technical merits support inclusion in this checkout.
-The guard enforces the layout the parser already assumes, covers both
-copies, and has a verified cleanup path.
-
-### Verification
-
-- **Phase 1** — Matched the subject in path-limited git history. `git
-  show` confirmed the full message, author, committer, and both
-  trailers.
-- **Phase 2** — Read the full function, diff, and type definitions. `git
-  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
-  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
-  patch’s predicate checked the flag-clear case and the lower, exact,
-  and above-boundary cases.
-- **Phase 3** — Blamed both copy sites, inspected the introducing
-  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
-  limited file and author histories. Checked roles in `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three archived messages. Direct web opens and GET
-  searches failed, but the thread mbox and lore’s POST search interface
-  succeeded. The stable archive explicitly returned “No results found”
-  for both queries.
-- **Phase 5** — With no semcode tool available, used `git grep` and
-  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
-  configuration, and radiotap code. These established the caller, gates,
-  packet ownership, and both copy sites.
-- **Phase 6** — Checked `git describe`, the Makefile, local source,
-  candidate ancestry, parent diff, and local history. Dry-ran and
-  applied the diff, built `util.o` in a temporary directory, and
-  confirmed the resulting object contains the changed function. The
-  tracked driver files remained clean.
-- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
-  latest 20 path-limited driver commits.
-- **Phase 8** — Checked the saved configuration, RX buffer allocation
-  and trimming, descriptor fields consumed, and monitor delivery.
-  **Unverified:** hardware runtime behavior, field frequency, direct
-  unprivileged control, and production crash or disclosure. The KASAN
-  result is the author’s report.
-- **Phase 9** — Compared the verified scope, failure mode, test
-  coverage, and apply result with the local stable rules. The decision
-  rests on capture correctness and the bounded change.
+**9.4 Record:** Backport the patch unchanged to the checked-out v7.3.6
+tree. It corrects a verified error for administrators and requires no
+prerequisite backport.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/admin-guide/LSM/index.rst | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index cf94fba22f791..7dd122f3c7f58 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
+diff --git a/Documentation/admin-guide/LSM/index.rst b/Documentation/admin-guide/LSM/index.rst
+index b44ef68f6e4da..c24310c709dcd 100644
+--- a/Documentation/admin-guide/LSM/index.rst
++++ b/Documentation/admin-guide/LSM/index.rst
+@@ -6,9 +6,11 @@ The Linux Security Module (LSM) framework provides a mechanism for
+ various security checks to be hooked by new kernel extensions. The name
+ "module" is a bit of a misnomer since these extensions are not actually
+ loadable kernel modules. Instead, they are selectable at build-time via
+-CONFIG_DEFAULT_SECURITY and can be overridden at boot-time via the
+-``"security=..."`` kernel command line argument, in the case where multiple
+-LSMs were built into a given kernel.
++CONFIG_LSM, an ordered list of the LSMs to enable, and can be
++overridden at boot-time via the ``"lsm=..."`` kernel command line
++argument. The ``"security=..."`` kernel command line argument remains
++available to choose a legacy "major" security module, but has been
++deprecated by the ``"lsm=..."`` parameter.
  
- 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
- 
-+	if (has_ext &&
-+	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
-+		return -EINVAL;
-+
- 	if (has_ext)
- 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
- 
+ The primary users of the LSM interface are Mandatory Access Control
+ (MAC) extensions which provide a comprehensive security policy. Examples
 -- 
 2.53.0
 
