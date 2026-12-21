@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874054;
-	b=mZClZ/s3fBVAAwZKHMFjtwG0x6PYtgUwha5BoZQYcvER8Ok6dQv1YtaAoOOhhlAUBsvG
-	 SgzCt5TKDY9RPcC/veVs7z44CMCVLFhS1YySi3Q1rs9tXYaEuxtDm4z20h40/knYB1ZNr
-	 xJQv9VedzJOZ0jRLUSk3aTxHQnkP+EawXlNZmn0wU+vsv2JughnRq1fMFnwpF3z/hPwah
-	 hCUF4no3My5xetN4OqWed1f8Cov4hLF1BNm+LW3ug2fM4iZtTd/a1HxLT65JXjB5pMLsa
-	 465/rIvJC6215fnQBCW7FvtDHnu845AA3IJXoSnQQadHb3BODAmKaU8onM7rERq0JmA==
+	t=1797874056;
+	b=TzjP/XRYMVVLAmeCCw3Kkmrwz7WYFRvghwz87hJZK0wLApjikKl3yoL2KroXcYMRP+oc
+	 Jd1dOHN+AfxDLlNDqEyLQC+M2SIJII3d2c/c0apJnMITHaZ0biE+pupuL0soQcgUgteNd
+	 KmlXNZLkGN/OoPPYufXjp7SYfV48UIRlTfBA50g0xEKBp48dbmWxOGWThoXmPGyyNSWkD
+	 zgFLWRUUxlt7KzREiAUcPkGo2fz3OgGniqhrQBUj8dx6WPHWFEYR95WPKG4C9Tcb3h15O
+	 ObYV50F8KHCtp0r6WfFfBm170o+aSYjkvmfoaZbRgJkAB/uE42J+4rLv7l7+jmHrcZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L9zHLM/1tUmRRHwQY6JWEiPrOZOfU0szP3IQiaJh9ss=;
-	b=W+xaWQBSDjq8dwmCZoCoNNnvuYXVi9z1Ti3USGsmuoPBxhznTDMDRY473V4/2nEsBKL6
-	 KiwWYBRNMxa/HjO1D1ILV5HQvVVABCFUw0gAiazDol4uIiG+lwNI5BFupWcFnYa9OG46k
-	 1bipe6B1/p1lrKP/QznqzXmZH5Fwb9aYPc9gqDccW8hGnDs6tSEl2qHJHBml03N7EGQ5J
-	 wFP4EHKlgWciXA7b1QNe/sqpvEcJTgJFL6ooTR8gw5+FeraWQ5FoKE3iAmlO3fZyTuiCr
-	 C0qfAm/qIw4ZYwHJ34W19AE1HATgCVXwxSV8KQpNKSC9TD5f+BF6Bf0NQud5CVj7wgA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=y8t3ot6mXdsD3/koyxLOose9FaN4l37QaLKjVBAY8tE=;
+	b=L247kcSJbHkGdgn/2VLcnRmBKa/SBdUMXi4J9GNkOOYYEm1CJ3uZpZuLKZ5UX7U2kzAi
+	 8EHvVkFdwQGkorsnmXNc6w4UqKfc56cwd1QbMuNjSzNco/G0GdQEgngoG+9qCGDWAu7/X
+	 co8jSZkgoh8qUtqt3cndveEkxuLq+K+ioap4Ya6Z8jrCkGk7wcQvCYH6ZF3odLktcaWRc
+	 QbM0Kyn1f6mBSlTxxVsfQwKzPfu8efuoVcMf//J8oVRhuVNKDAAWVealhWlBV82Mv0pN6
+	 ntMeS5HAg2LIGB0/9T5fz2J8aCFmHF3xKhWeLdY4dsOk2Vn0XL99INrse8xACoUZ/fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyGdx3AI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjHXkhnv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5166076886;
-	Mon, 21 Dec 2026 17:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6517B606C88E;
+	Mon, 21 Dec 2026 17:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyGdx3AI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A001F008B4;
-	Mon, 21 Dec 2026 17:27:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjHXkhnv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFD61F000D9;
+	Mon, 21 Dec 2026 17:27:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874054;
-	bh=L9zHLM/1tUmRRHwQY6JWEiPrOZOfU0szP3IQiaJh9ss=;
+	s=k20260515; t=1797874056;
+	bh=y8t3ot6mXdsD3/koyxLOose9FaN4l37QaLKjVBAY8tE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PyGdx3AIk3/qEhq0byM9wOxaEeD2P8GfDkRLaoOkuvrfYGbLptdaJcP/OgYWR6hT/
-	 MBiwtXQjijfB1TRwBssuspS71sShZSISpJgaZYFysUlbgCH1Oh77TOFwYPW0TuY4Qt
-	 y2Nr7KkMrgfxLeRQ6UrZ8u0T1JWwwnImb3v24+hJDdVH+UYpc4/IGDHM0y7jXYn6Gj
-	 iJGkwSwy7P5wiYmmHwjo1MNxjEAqDYS+vfvIhgw0tdijc29sEXgAT7TJltLZ1hnStr
-	 ma9wX0toSTng4qOfm1EP0c+BVTEPFSesx7Lr+umtndl7nj75xWBbzz9h8an32tSrGm
-	 0zwK0PnFau/SA==
+	b=gjHXkhnvCtYfmtouwcJoSyKeWVDXepNwccbECecGoRc1Rnw8RISfF9GL8ZO/gUvhj
+	 wsOS3UyRPSx8BS2WAckjKZqYb6aZ4UNAgQnAQDw/YquOIIHIqMgC8+tbvKkGjcc/Ug
+	 ibCWNoE6R2A/2w+z9htVocwa/jmrFugfC0MgGjX+hkXfnHkuYd5qjHKTRCVRb3n6ze
+	 ze3JFqDZ0qkaDhcxIPpaVtiTaoysMevwU/zcbwxDW453AZ/os/mpuRUjtHhUDsQm6I
+	 cUlfwWOhnCgaSLjjUBplkCI6Z1BiJMtCCOQPo1Z69Jf6FBs8YjC538a7lA6XFN7mgM
+	 AQDfffpkeTqlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Steven 'Steve' Kendall <skend@chromium.org>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
 	perex@perex.cz,
 	tiwai@suse.com,
 	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: rt5514-spi: Free the DSP context on component remove
-Date: Mon, 21 Dec 2026 11:56:09 -0500
-Message-ID: <20261221171316.1184659-454-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/cs8409: Fix for Dell Cirrus audio jack detect
+Date: Mon, 21 Dec 2026 11:56:10 -0500
+Message-ID: <20261221171316.1184659-455-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,387 +68,319 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Steven 'Steve' Kendall <skend@chromium.org>
 
-[ Upstream commit 3943b84e063f036ce919effa834a51d582812b9f ]
+[ Upstream commit f21d232b2ba3997c1fd33cbe37ff47f72d2a9f2a ]
 
-component->dev is the underlying SPI bus device, whose devres lifetime
-follows the physical device's probe/remove rather than the ASoC card's
-bind/unbind. The rt5514_dsp context was allocated in
-rt5514_spi_pcm_probe() via devm_kzalloc(component->dev, ...) and its
-delayed work and wakeup source were never torn down on component remove,
-so the context leaked and the pending copy work / wakeup source were
-left dangling on every card bind/unbind cycle.
+On some models like the Dell Inspiron 15 3520, jack
+detection does not work. This patch switches to
+delayed work to fix jack plug on Chrome OS for this model.
 
-Allocate the context with plain kzalloc() and add a component .remove
-callback that cancels the copy work, undoes device_init_wakeup(),
-destroys the mutex and frees the context.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-22-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Steven 'Steve' Kendall <skend@chromium.org>
+Link: https://patch.msgid.link/20261007-fix-headphone-plug-cirrus-dell-v5-1-c28146b18d5c@chromium.org
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3943b84e063f` to the checked-out Linux v7.3.6 tree.** When
-an ASoC card is unbound while its RT5514 SPI device stays bound, the
-driver retains the old DSP context and its non-shared IRQ. On the next
-card bind, the IRQ core returns `-EBUSY`. Component probe still
-succeeds, but the interrupt handler belongs to the previous context. The
-patch fixes that concrete rebind failure, applies without adjustment,
-and compiles for arm64. [Local driver](/home/sasha/linux-
-cve/sound/soc/codecs/rt5514-spi.c:255) · [IRQ sharing
-check](/home/sasha/linux-cve/kernel/irq/manage.c:1635)
+Tree is v7.3.6, and the upstream commit (f21d232b2ba39) applies to it
+cleanly. I'd backport it, but it's a borderline call.
 
-### Phase 1 — Commit message
+**Phase 1: commit message**
+- Record: subsystem `ALSA: hda/cs8409`. The verb is "Fix". The claim is
+  that headphone jack detection doesn't work on some Dell machines (the
+  Inspiron 15 3520 is named) under ChromeOS.
+- Record: tags are `Assisted-by: LLM`, the author's SoB (Steven Kendall,
+  chromium.org), a `Link:` to the v5 posting, and Takashi Iwai's SoB as
+  maintainer. There is no Reported-by, Tested-by or Reviewed-by.
+- Record: the body gives no stack trace. The symptom is that a headphone
+  already plugged in at boot or resume isn't detected. The fix moves the
+  first jack-detect run to a delayed worker.
+- Record: this is a functional bug fix in the form of a per-device
+  quirk. It isn't disguised as anything else.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC / codecs / rt5514-spi**. The action verb is **Free**. The
-stated intent is to release the DSP context on component removal. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` and `Signed-
-off-by: Mark Brown <broonie@kernel.org>`. The third trailer is the
-submission `Link`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. [Submission](https:/
-/patch.msgid.link/20260923061305.4041197-22-chancel.liu@oss.nxp.com) |
-| 1.3 | The author describes an allocation made at card bind whose
-devres owner is the longer-lived SPI device. Card removal lacks matching
-cleanup for the context, delayed work, and wakeup state. The message
-gives no affected version, crash trace, or RT5514 hardware result. |
-| 1.4 | This is an explicit resource-lifetime fix. The diff reveals an
-additional functional consequence beyond the memory leak: the old IRQ
-registration prevents the rebound component from registering its own
-handler. |
+**Phase 2: diff**
+- Record: about 60 lines added across `cs8409.c`, `cs8409.h` and
+  `cs8409-tables.c`.
+- Record: it adds a new fixup id, `CS8409_WARLOCK_MLK_DELAYED_JD`, and
+  moves Dell SSID 0x0BB2 to it from `CS8409_WARLOCK_MLK`. That id falls
+  through to the same `WARLOCK_MLK` setup and also sets
+  `delay_jack_detect`.
+- Record: for that id only, the first jack detect after INIT/BUILD runs
+  from a delayed worker 100ms later instead of immediately.
+- Record: two changes reach every cs8409/cs42l42 machine, and both are
+  harmless:
+  - `cancel_delayed_work_sync()` on suspend, which does nothing if the
+    worker never ran.
+  - `disable_delayed_work_sync()` on remove.
+- Record: no new user API. The model-name table gains one entry
+  ("warlock mlk delayed jd"), which is standard for quirk ids.
+- Record: correctness looks fine.
+  - Suspend clears `init_done` before cancelling, and the worker re-
+    checks `init_done`, `build_ctrl_done` and `hp_jack_in`.
+  - Remove disables the work before the i2c clock is torn down.
+  - The worker reads plug status and discards the value, using it only
+    as an i2c sanity check. That's odd but harmless.
 
-### Phase 2 — Diff
+**Phase 3: git history**
+- Record: the 0x0BB2 quirk is present at `cs8409-tables.c:597`, and the
+  cs42l42 jack-detect code has been in the tree for many releases.
+- Record: the only commit between v7.3.6 and f21d232b2ba39 on these
+  files is the fix itself, so there are no prerequisites. `kzalloc_obj`
+  and `disable_delayed_work_sync` both exist in this tree.
+- Record: the author is a ChromeOS contributor, not the subsystem
+  maintainer.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `sound/soc/codecs/rt5514-spi.c` is the only file changed,
-**+29/−8**. The patch changes `rt5514_spi_pcm_probe()`, adds
-`rt5514_spi_pcm_remove()`, and updates the private context and component
-callback table. |
-| 2.2 | **Hunk 1** adds an `irq` field. **Hunk 2** replaces device-
-managed allocation with zeroed `kzalloc_obj()`. **Hunk 3** requests the
-IRQ explicitly, records it only on success, and adds teardown. Teardown
-clears drvdata, frees an acquired IRQ, disables wakeup, drains delayed
-work, destroys the mutex, and frees the context. **Hunk 4** registers
-`.remove`. |
-| 2.3 | The bug is a mismatch between resource ownership and callback
-lifetime. Each successful component probe allocates another context. If
-an IRQ was acquired, the SPI device retains that registration across
-card unbind. Its handler receives the old context as its `dev_id`. |
-| 2.4 | The teardown order is sound for the IRQ and worker. `free_irq()`
-waits for the handler, then `cancel_delayed_work_sync()` drains work
-before the mutex or context is freed. A failed IRQ request leaves the
-saved IRQ zero, so removal skips IRQ and wakeup teardown. Probe retains
-its existing success return in that case. |
+**Phase 4: mailing list**
+- Record: `b4 dig -a` shows the patch went through v3, v4 and v5
+  (2026-09-15 to 2026-10-07). The applied version is v5, the latest.
+- Record: Takashi replied "Applied now to for-next branch." That means
+  he queued it as next-cycle material, not as an urgent `for-linus` fix.
+- Record: nobody asked for stable in the thread and nobody objected.
 
-### Phase 3 — Git history
+**Phase 5: reach**
+- Record: the new worker only runs on SSID 0x0BB2. The cancel/disable
+  calls run on every cs8409 system and are no-ops there.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and introducing diffs trace the allocation to
-`6eebf35b0e4a` in v4.8, the managed IRQ to `173f4612690a` in v4.14,
-wakeup enablement after IRQ success to `20220945b1a8` in v4.15, and the
-present component-probe form to `9fe3b2bac02c` in v4.17. All four are
-ancestors of local `HEAD`. |
-| 3.2 | No `Fixes:` target was supplied. The introducing diffs and
-release-tag ancestry checks establish provenance independently. |
-| 3.3 | Recent file history includes mutex-guard conversion
-`ed2e18138f18` and PCM callback renaming `a1f956d85199`. Neither
-supplies component teardown. The candidate is patch 21 of a series, with
-a standalone change to this file. |
-| 3.4 | Chancel Liu has prior codec contributions, including
-`3ca507bf9961` and `3158f585f4f2`. The listed Realtek codec maintainer
-is Oder Chiou. Mark Brown and Liam Girdwood are listed ASoC maintainers.
-[Realtek entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
-entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 | No prerequisite was identified. The local driver is byte-for-
-byte identical to the candidate’s parent version of the file. The local
-allocation, IRQ, workqueue, wakeup, and component APIs compiled the
-patch directly. |
+**Phase 6: this tree**
+- Record: the patch applies cleanly (`git apply --check` passed on all
+  three files).
 
-### Phase 4 — Mailing-list evidence
+**Phase 7: subsystem**
+- Record: HDA codec driver, peripheral criticality. Affects Dell laptops
+  with the cs8409 codec.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v2 by patch ID and found v1 and v2. Mark Brown
-pointed out that v1 made IRQ-request failure fatal. Liu agreed to retain
-the original behavior, and v2 does so. No later revision or outstanding
-objection to this patch was found in the retrieved threads. [Review
-exchange](https://lists.openwall.net/linux-kernel/2026/09/22/278) · [v2
-patch](https://lists.openwall.net/linux-kernel/2026/09/23/614) |
-| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Chiou, Jaroslav
-Kysela, Takashi Iwai, Charles Keepax, and Cezary Rojewski were among the
-recipients, along with `linux-sound` and `linux-kernel`. Brown provided
-substantive v1 feedback. No formal review or test trailer for this patch
-was found. |
-| 4.3 | The author explicitly says the RT5514 finding came from code
-analysis. Repeated card rebinds verified the broader lifetime problem on
-**WM8962**. An RT5514 hardware reproduction and affected-user count
-remain unverified. [Author’s cover
-letter](https://lists.openwall.net/linux-kernel/2026/09/23/611) |
-| 4.4 | The 21 patches address resource lifetimes in individual codecs.
-Patch 11 changes the RT5514 **I²C** clock path, and patch 18 changes the
-RT5677 SPI driver. Neither is required to apply or compile patch 21. |
-| 4.5 | The retrieved review threads contained no stable nomination or
-stable-specific objection for this patch. A stable-list search returned
-release-announcement threads. Narrower archive searches were
-inconclusive, so an exhaustive absence of prior discussion is
-unverified. |
+**Phase 8: impact and risk**
+- Record: without the fix, a headphone already plugged in at boot or
+  resume isn't detected on this laptop. No crash, but audio is wrong for
+  real users.
+- Record: the behaviour change is limited to one PCI SSID, so the risk
+  is low.
 
-### Phase 5 — Code semantics and reachability
+**Phase 9: decision**
+- For backporting:
+  - It works around a real hardware problem on a shipping laptop.
+  - Only one device changes behaviour.
+  - It applies cleanly and has no dependencies.
+  - The maintainer applied it.
+- Against:
+  - It's around 60 lines and adds a workqueue item rather than a one-
+    line quirk.
+  - It went to for-next, not as an urgent fix.
+  - The failure only affects audio routing.
+  - Only one ChromeOS developer reported and tested it.
+- Stable rules checklist:
+  1. Correct and tested: PASS (by the author; no Tested-by tag).
+  2. Real bug: PASS.
+  3. Important: weak PASS (functional, not a crash).
+  4. Small and contained: PASS (confined to one device).
+  5. No new features or APIs: PASS (quirk id only).
+  6. Applies to this tree: PASS.
+- Exception category: hardware quirk or workaround.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected callbacks are `rt5514_spi_pcm_probe()` and the new
-`rt5514_spi_pcm_remove()`. The SPI bus probe registers their component
-against `&spi->dev`. [SPI probe](/home/sasha/linux-
-cve/sound/soc/codecs/rt5514-spi.c:439) |
-| 5.2 | Card bind reaches the driver through
-`soc_probe_link_components()` → `soc_probe_component()` →
-`snd_soc_component_probe()`. Unbind reaches `.remove` through
-`soc_cleanup_card_resources()` → `soc_remove_link_components()` →
-`soc_remove_component()` → `snd_soc_component_remove()`. The core also
-calls remove when later initialization fails after a successful
-component probe. [ASoC probe and unwind](/home/sasha/linux-
-cve/sound/soc/soc-core.c:1442) |
-| 5.3 | The threaded IRQ, PCM `hw_params`, and SPI resume can call
-`rt5514_schedule_copy()`. The worker can reschedule itself. PCM
-`hw_free` clears the substream and cancels work, but it releases neither
-the IRQ nor the context. Resume checks device drvdata before using it.
-[Scheduling paths](/home/sasha/linux-
-cve/sound/soc/codecs/rt5514-spi.c:152) · [Resume](/home/sasha/linux-
-cve/sound/soc/codecs/rt5514-spi.c:466) |
-| 5.4 | An administrative machine-driver unbind reaches card teardown
-while the separate SPI device can remain bound. ASoC disconnects the
-ALSA card and waits for open files before removing components. Its
-generic work flush covers `rtd->delayed_work` and does not drain the
-codec’s private `copy_work`. [Card cleanup](/home/sasha/linux-
-cve/sound/soc/soc-core.c:1944) · [Runtime work flush](/home/sasha/linux-
-cve/sound/soc/soc-core.c:612) |
-| 5.5 | The local RT5677 SPI sibling also allocates DSP state in
-component probe with `devm_kzalloc()`. The series addresses it
-separately in `57d1e55c7b5a`. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-local probe contains both managed acquisitions, and the local callback
-table has no `.remove`. [Local callback table](/home/sasha/linux-
-cve/sound/soc/codecs/rt5514-spi.c:294) |
-| 6.2 | **Clean application.** `git apply --check` passed. Applying the
-patch to an isolated copy produced blob `bcc2ff28b1253`, exactly
-matching the candidate. The patched driver object compiled with arm64
-`defconfig`, `CONFIG_SND_SOC_RT5514_SPI=m`, and `CONFIG_PM_SLEEP=y`. |
-| 6.3 | File history and direct inspection found no equivalent fix.
-Earlier changes to wakeup initialization, resume scheduling, and mutex
-usage leave the old IRQ and context owned by the SPI device. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, limited to the Realtek RT5514 SPI DSP capture
-component. A concrete in-tree consumer is the Rockchip RK3399 Gru
-machine driver’s “Wake on Voice” link. [Machine-driver
-link](/home/sasha/linux-cve/sound/soc/rockchip/rk3399_gru_sound.c:380) |
-| 7.2 | The latest 20 local codec-directory commits show active
-maintenance, including unbind and power-management fixes. The RT5514 SPI
-file’s own history shows that the faulty ownership spans multiple
-releases. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are those with a card using the RT5514 SPI
-component. Context retention occurs with or without an IRQ. Loss of IRQ-
-driven operation on rebind requires a previously successful IRQ request.
-|
-| 8.2 | The trigger is card teardown and rebind while the SPI driver
-stays attached. It requires no narrow timing window. The verified manual
-bind/unbind controls have mode `0200`. No ordinary unprivileged PCM
-operation was identified that initiates card rebind. Deployment
-frequency is unknown. [Driver controls](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 | **MEDIUM severity** for this driver. Contexts accumulate until
-SPI detach, wakeup enablement can outlive the card, and the new DSP
-context cannot receive the old handler’s IRQ-driven copy notifications.
-Since PCM `hw_free` already cancels work, the evidence does not
-establish pending work on every unbind. No crash or security impact is
-needed for the decision. |
-| 8.4 | **High benefit for affected rebinds, low backport risk.** The
-patch restores IRQ ownership, releases each per-bind allocation,
-preserves optional-IRQ probe behavior, and changes no userspace
-interface. Physical interrupt delivery and suspend/resume on RT5514
-hardware remain untested. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The strongest evidence for backporting is the
-deterministic exclusive-IRQ conflict on this exact tree. The retained
-memory, clean application, maintainer-reviewed error-path behavior, and
-successful checks reinforce the case. The principal limitations are
-hardware-specific scope and the lack of an RT5514 runtime result or
-field-frequency data.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Ownership and teardown order
-checked in source. The patched arm64 object compiled. A host test of the
-actual patched callbacks with mocked kernel services passed allocation-
-failure, absent-IRQ, failed-IRQ, and successful-IRQ cases, including
-repeated probe/remove. |
-| Fixes a real user-affecting bug | **PASS** | The old non-shared IRQ
-prevents the new context from registering its handler. |
-| Important issue | **PASS** | Functional loss of IRQ-driven DSP capture
-after rebind, plus repeated resource retention. |
-| Small and contained | **PASS** | One driver, +29/−8, with one private
-field and a paired remove callback. |
-| No new feature or API | **PASS** | The change uses existing component
-and kernel resource-management APIs. |
-| Applies to the local tree | **PASS** | Exact parent blob, clean apply,
-matching result blob, successful object build. |
-
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** The verified rebind failure and the contained, tested
-ownership change justify inclusion in v7.3.6.
-
-### Verification
-
-- **Phase 1:** Located the exact subject in path-limited history, then
-  checked the original commit body, author, committer, and trailers with
-  `git show`.
-- **Phase 2:** Checked `git show --numstat` and every diff hunk against
-  the full local driver. Read the implementations of `free_irq()`,
-  synchronous delayed-work cancellation, and wakeup disable.
-- **Phase 3:** Ran line-limited `git blame`, inspected introducing
-  diffs, and checked ancestry against `HEAD` and adjacent historical
-  release tags. Inspected path-limited file, author, and function
-  histories and the local `MAINTAINERS` entries.
-- **Phase 4:** Ran `b4 dig` with the default, `-a`, `-w`, and `-m`
-  modes. Read both revision threads, the cover letter, and the linked
-  earlier codec series. Direct Lore web requests failed, and some
-  recipient lookups returned HTTP 503. The retrieved mailboxes and list
-  mirror supplied the patch and review exchange. The broader stable-list
-  query returned release threads; narrower queries returned HTTP 404.
-  Exhaustive stable-list coverage is **unverified**.
-- **Phase 5:** Semcode was unavailable. Traced callers and callees in
-  the local ASoC core, ALSA disconnect path, SPI driver, device core,
-  IRQ core, and workqueue source. Checked the sibling RT5677 diff.
-- **Phase 6:** Checked `git describe`, `HEAD`, Makefile version fields,
-  source blob IDs, file history, and `git apply --check`. Verified the
-  patched object is AArch64 and contains both component callbacks. The
-  tracked driver remained unchanged.
-- **Phase 7:** Checked codec Kconfig and Kbuild entries, the Gru
-  machine-driver link, and the latest 20 path-limited codec commits.
-- **Phase 8:** Checked sysfs control permissions, the IRQ mismatch
-  return, the handler’s context argument, and the PCM work-cancellation
-  path. RT5514 hardware behavior and the number of affected users are
-  **unverified**.
-- **Phase 9:** Compared the results with the local stable rules. The
-  callback test checked acquisition, conditional release, teardown
-  ordering, and zero outstanding mock resources after each remove. It
-  did not exercise hardware or concurrent kernel execution. [Stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6)
+**Verification**
+- [Phase 3] `git describe HEAD` gives v7.3.6. The 0x0BB2 quirk line is
+  present, and the file history shows no missing prerequisites.
+- [Phase 4] `b4 dig -a` showed v3 to v5, with v5 applied. The thread
+  mbox showed Iwai's "Applied now to for-next branch." and no stable
+  discussion.
+- [Phase 6] `git apply --check` on f21d232b2ba39 succeeded for all three
+  files.
+- UNVERIFIED: whether the same failure happens on non-ChromeOS
+  distributions.
 
 **YES**
 
- sound/soc/codecs/rt5514-spi.c | 37 +++++++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 8 deletions(-)
+ sound/hda/codecs/cirrus/cs8409-tables.c |  9 ++++-
+ sound/hda/codecs/cirrus/cs8409.c        | 52 +++++++++++++++++++++++--
+ sound/hda/codecs/cirrus/cs8409.h        |  4 ++
+ 3 files changed, 60 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5514-spi.c b/sound/soc/codecs/rt5514-spi.c
-index 91290bfe8daac..bcc2ff28b1253 100644
---- a/sound/soc/codecs/rt5514-spi.c
-+++ b/sound/soc/codecs/rt5514-spi.c
-@@ -43,6 +43,7 @@ struct rt5514_dsp {
- 	struct snd_pcm_substream *substream;
- 	unsigned int buf_base, buf_limit, buf_rp;
- 	size_t buf_size, get_size, dma_offset;
-+	int irq;
- };
- 
- static const struct snd_pcm_hardware rt5514_spi_pcm_hardware = {
-@@ -257,8 +258,7 @@ static int rt5514_spi_pcm_probe(struct snd_soc_component *component)
- 	struct rt5514_dsp *rt5514_dsp;
- 	int ret;
- 
--	rt5514_dsp = devm_kzalloc(component->dev, sizeof(*rt5514_dsp),
--			GFP_KERNEL);
-+	rt5514_dsp = kzalloc_obj(*rt5514_dsp);
- 	if (!rt5514_dsp)
- 		return -ENOMEM;
- 
-@@ -268,21 +268,41 @@ static int rt5514_spi_pcm_probe(struct snd_soc_component *component)
- 	snd_soc_component_set_drvdata(component, rt5514_dsp);
- 
- 	if (rt5514_spi->irq) {
--		ret = devm_request_threaded_irq(&rt5514_spi->dev,
--			rt5514_spi->irq, NULL, rt5514_spi_irq,
--			IRQF_TRIGGER_RISING | IRQF_ONESHOT, "rt5514-spi",
--			rt5514_dsp);
--		if (ret)
-+		ret = request_threaded_irq(rt5514_spi->irq, NULL,
-+					   rt5514_spi_irq,
-+					   IRQF_TRIGGER_RISING | IRQF_ONESHOT,
-+					   "rt5514-spi", rt5514_dsp);
-+		if (ret) {
- 			dev_err(&rt5514_spi->dev,
- 				"%s Failed to request IRQ: %d\n", __func__,
- 				ret);
--		else
-+		} else {
-+			rt5514_dsp->irq = rt5514_spi->irq;
- 			device_init_wakeup(rt5514_dsp->dev, true);
-+		}
- 	}
- 
- 	return 0;
+diff --git a/sound/hda/codecs/cirrus/cs8409-tables.c b/sound/hda/codecs/cirrus/cs8409-tables.c
+index b9ec8fb8eab7c..d0cef8492c994 100644
+--- a/sound/hda/codecs/cirrus/cs8409-tables.c
++++ b/sound/hda/codecs/cirrus/cs8409-tables.c
+@@ -594,7 +594,7 @@ const struct hda_quirk cs8409_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1028, 0x0BA8, "Odin", CS8409_ODIN),
+ 	SND_PCI_QUIRK(0x1028, 0x0BAA, "Odin", CS8409_ODIN),
+ 	SND_PCI_QUIRK(0x1028, 0x0BAE, "Odin", CS8409_ODIN),
+-	SND_PCI_QUIRK(0x1028, 0x0BB2, "Warlock MLK", CS8409_WARLOCK_MLK),
++	SND_PCI_QUIRK(0x1028, 0x0BB2, "Warlock MLK", CS8409_WARLOCK_MLK_DELAYED_JD),
+ 	SND_PCI_QUIRK(0x1028, 0x0BB3, "Warlock MLK", CS8409_WARLOCK_MLK),
+ 	SND_PCI_QUIRK(0x1028, 0x0BB4, "Warlock MLK", CS8409_WARLOCK_MLK),
+ 	SND_PCI_QUIRK(0x1028, 0x0BB5, "Warlock N3 15 TGL-U Nuvoton EC", CS8409_WARLOCK),
+@@ -625,6 +625,7 @@ const struct hda_model_fixup cs8409_models[] = {
+ 	{ .id = CS8409_BULLSEYE, .name = "bullseye" },
+ 	{ .id = CS8409_WARLOCK, .name = "warlock" },
+ 	{ .id = CS8409_WARLOCK_MLK, .name = "warlock mlk" },
++	{ .id = CS8409_WARLOCK_MLK_DELAYED_JD, .name = "warlock mlk delayed jd" },
+ 	{ .id = CS8409_WARLOCK_MLK_DUAL_MIC, .name = "warlock mlk dual mic" },
+ 	{ .id = CS8409_CYBORG, .name = "cyborg" },
+ 	{ .id = CS8409_DOLPHIN, .name = "dolphin" },
+@@ -652,6 +653,12 @@ const struct hda_fixup cs8409_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = CS8409_FIXUPS,
+ 	},
++	[CS8409_WARLOCK_MLK_DELAYED_JD] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = cs8409_cs42l42_pincfgs,
++		.chained = true,
++		.chain_id = CS8409_FIXUPS,
++	},
+ 	[CS8409_WARLOCK_MLK_DUAL_MIC] = {
+ 		.type = HDA_FIXUP_PINS,
+ 		.v.pins = cs8409_cs42l42_pincfgs,
+diff --git a/sound/hda/codecs/cirrus/cs8409.c b/sound/hda/codecs/cirrus/cs8409.c
+index c43ff3ef75b6e..12ee71d7a35c0 100644
+--- a/sound/hda/codecs/cirrus/cs8409.c
++++ b/sound/hda/codecs/cirrus/cs8409.c
+@@ -56,6 +56,9 @@ static int cs8409_parse_auto_config(struct hda_codec *codec)
  }
  
-+static void rt5514_spi_pcm_remove(struct snd_soc_component *component)
+ static void cs8409_disable_i2c_clock_worker(struct work_struct *work);
++static void cs8409_jack_detect_worker(struct work_struct *work);
++static void cs42l42_run_jack_detect(struct sub_codec *cs42l42);
++static int cs8409_i2c_read(struct sub_codec *scodec, unsigned int addr);
+ 
+ static struct cs8409_spec *cs8409_alloc_spec(struct hda_codec *codec)
+ {
+@@ -69,6 +72,7 @@ static struct cs8409_spec *cs8409_alloc_spec(struct hda_codec *codec)
+ 	codec->power_save_node = 1;
+ 	mutex_init(&spec->i2c_mux);
+ 	INIT_DELAYED_WORK(&spec->i2c_clk_work, cs8409_disable_i2c_clock_worker);
++	INIT_DELAYED_WORK(&spec->jack_detect_work, cs8409_jack_detect_worker);
+ 	snd_hda_gen_spec_init(&spec->gen);
+ 
+ 	return spec;
+@@ -115,6 +119,28 @@ static void cs8409_disable_i2c_clock_worker(struct work_struct *work)
+ 	cs8409_disable_i2c_clock(spec->codec);
+ }
+ 
++/*
++ * cs8409_jack_detect_worker - Perform initial jack detection once hardware is settled
++ *
++ * Defer initial jack detection. On ChromeOS and possibly other platforms this
++ * delay is required for jack detection to work as expected.
++ */
++static void cs8409_jack_detect_worker(struct work_struct *work)
 +{
-+	struct rt5514_dsp *rt5514_dsp =
-+		snd_soc_component_get_drvdata(component);
++	struct cs8409_spec *spec = container_of(work, struct cs8409_spec, jack_detect_work.work);
++	struct sub_codec *cs42l42 = spec->scodecs[CS8409_CODEC0];
 +
-+	snd_soc_component_set_drvdata(component, NULL);
++	if (spec->init_done && spec->build_ctrl_done && !cs42l42->hp_jack_in) {
++		int reg_ts_status = cs8409_i2c_read(cs42l42, CS42L42_TSRS_PLUG_STATUS);
 +
-+	if (rt5514_dsp->irq) {
-+		free_irq(rt5514_dsp->irq, rt5514_dsp);
-+		device_init_wakeup(rt5514_dsp->dev, false);
++		/* error case */
++		if (reg_ts_status < 0)
++			return;
++
++		cs42l42_run_jack_detect(cs42l42);
 +	}
-+
-+	cancel_delayed_work_sync(&rt5514_dsp->copy_work);
-+
-+	mutex_destroy(&rt5514_dsp->dma_lock);
-+	kfree(rt5514_dsp);
 +}
 +
- static int rt5514_spi_pcm_new(struct snd_soc_component *component,
- 			      struct snd_soc_pcm_runtime *rtd)
+ /*
+  * cs8409_enable_i2c_clock - Enable I2C clocks
+  * @codec: the codec instance
+@@ -951,6 +977,8 @@ static void cs8409_remove(struct hda_codec *codec)
  {
-@@ -294,6 +314,7 @@ static int rt5514_spi_pcm_new(struct snd_soc_component *component,
- static const struct snd_soc_component_driver rt5514_spi_component = {
- 	.name			= DRV_NAME,
- 	.probe			= rt5514_spi_pcm_probe,
-+	.remove			= rt5514_spi_pcm_remove,
- 	.open			= rt5514_spi_pcm_open,
- 	.hw_params		= rt5514_spi_hw_params,
- 	.hw_free		= rt5514_spi_hw_free,
+ 	struct cs8409_spec *spec = codec->spec;
+ 
++	/* Disable jack detect work */
++	disable_delayed_work_sync(&spec->jack_detect_work);
+ 	/* Cancel i2c clock disable timer, and disable clock if left enabled */
+ 	cancel_delayed_work_sync(&spec->i2c_clk_work);
+ 	cs8409_disable_i2c_clock(codec);
+@@ -1020,6 +1048,9 @@ static int cs8409_cs42l42_suspend(struct hda_codec *codec)
+ 
+ 	cs8409_enable_ur(codec, 0);
+ 
++	/* Cancel jack detect work first as it accesses CS42L42 over I2C */
++	cancel_delayed_work_sync(&spec->jack_detect_work);
++
+ 	for (i = 0; i < spec->num_scodecs; i++)
+ 		cs42l42_suspend(spec->scodecs[i]);
+ 
+@@ -1153,6 +1184,9 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
+ 			spec->scodecs[CS8409_CODEC0]->full_scale_vol = CS42L42_FULL_SCALE_VOL_0DB;
+ 			spec->speaker_pdn_gpio = CS8409_CYBORG_SPEAKER_PDN;
+ 			break;
++		case CS8409_WARLOCK_MLK_DELAYED_JD:
++			spec->delay_jack_detect = 1;
++			fallthrough;
+ 		case CS8409_WARLOCK_MLK:
+ 		case CS8409_WARLOCK_MLK_DUAL_MIC:
+ 			spec->scodecs[CS8409_CODEC0]->full_scale_vol = CS42L42_FULL_SCALE_VOL_0DB;
+@@ -1197,8 +1231,13 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
+ 		cs8409_cs42l42_hw_init(codec);
+ 		spec->init_done = 1;
+ 		if (spec->init_done && spec->build_ctrl_done
+-			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in)
+-			cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
++			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in) {
++			if (spec->delay_jack_detect)
++				schedule_delayed_work(&spec->jack_detect_work,
++						msecs_to_jiffies(CS8409_JACK_DETECT_DELAY_MS));
++			else
++				cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
++		}
+ 		break;
+ 	case HDA_FIXUP_ACT_BUILD:
+ 		spec->build_ctrl_done = 1;
+@@ -1208,8 +1247,13 @@ void cs8409_cs42l42_fixups(struct hda_codec *codec, const struct hda_fixup *fix,
+ 		 * Run immediately after init.
+ 		 */
+ 		if (spec->init_done && spec->build_ctrl_done
+-			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in)
+-			cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
++			&& !spec->scodecs[CS8409_CODEC0]->hp_jack_in) {
++			if (spec->delay_jack_detect)
++				schedule_delayed_work(&spec->jack_detect_work,
++						msecs_to_jiffies(CS8409_JACK_DETECT_DELAY_MS));
++			else
++				cs42l42_run_jack_detect(spec->scodecs[CS8409_CODEC0]);
++		}
+ 		break;
+ 	default:
+ 		break;
+diff --git a/sound/hda/codecs/cirrus/cs8409.h b/sound/hda/codecs/cirrus/cs8409.h
+index be1714a84fff4..dacc1083b9d46 100644
+--- a/sound/hda/codecs/cirrus/cs8409.h
++++ b/sound/hda/codecs/cirrus/cs8409.h
+@@ -247,6 +247,7 @@ enum cs8409_coefficient_index_registers {
+ #define CS8409_CS42L42_AMIC_PIN_NID		CS8409_PIN_ASP1_RECEIVER_A
+ #define CS8409_CS42L42_DMIC_PIN_NID		CS8409_PIN_DMIC1_IN
+ #define CS8409_CS42L42_DMIC_ADC_PIN_NID		CS8409_PIN_DMIC1
++#define CS8409_JACK_DETECT_DELAY_MS		100
+ 
+ /* Dolphin */
+ 
+@@ -266,6 +267,7 @@ enum {
+ 	CS8409_BULLSEYE,
+ 	CS8409_WARLOCK,
+ 	CS8409_WARLOCK_MLK,
++	CS8409_WARLOCK_MLK_DELAYED_JD,
+ 	CS8409_WARLOCK_MLK_DUAL_MIC,
+ 	CS8409_CYBORG,
+ 	CS8409_FIXUPS,
+@@ -339,12 +341,14 @@ struct cs8409_spec {
+ 	unsigned int i2c_clck_enabled;
+ 	unsigned int dev_addr;
+ 	struct delayed_work i2c_clk_work;
++	struct delayed_work jack_detect_work;
+ 
+ 	unsigned int playback_started:1;
+ 	unsigned int capture_started:1;
+ 	unsigned int init_done:1;
+ 	unsigned int build_ctrl_done:1;
+ 	unsigned int speaker_muted:1;
++	unsigned int delay_jack_detect:1;
+ 
+ 	/* verb exec op override */
+ 	int (*exec_verb)(struct hdac_device *dev, unsigned int cmd, unsigned int flags,
 -- 
 2.53.0
 
