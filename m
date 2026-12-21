@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869715;
-	b=2nMAVkn2qYoysUNLl5M34ESuGalfsxjdp/J0JHClDzYNPL+a2er+dsBlcB1znrPClDE/
-	 emqmpMfQJCjI2OGTUKr1+UD4phCGTZwEhZofomNIVVXqCtcf0nGSaj7DnSd1MvPxk8ZSM
-	 hvA6ARdMD5j8/C7N+3ruHN3hMKZZ44ZqfvBCfZFGn0uVHcQEBeD09kXRaofrAwpUAYXxa
-	 hXXcHqSOB9yP8RMX/em1lJQNe3HTcYmirX+tkmyJ11QkdLSezLiMA+JQubgGw9tMAEJ5d
-	 o8twC3go3U/zc3ez2iVayjORJY3zDRAXALvTNlPmJZVbJg7J8q4sV5l1uAdunsyaSkQ==
+	t=1797869718;
+	b=3kqPcRKG0MlcgCy/dRTeXvorAK+7RepyDPw/ZWesHmI3QSzwu0+Nj+glH7F3ImEHuL2f
+	 brzEkblIW5WjPqE64vKCX5EOX+7ts1ICFVHOW2MKuKd9X65yiwlT7tTgJiDLIbLr1vohj
+	 F0hzAs30reXAn0PY8TvnC/HwQPTX7JDjdwGOHr2y3tlJnp5zcq5Q4wF2XTeMrq6b9DHqa
+	 ohf2QO8UtOj3gQd/j0HvRYZur1Xz+x6CFBSdS1iua7hdsM/jBhfDdxIv0sOpVI7EKcwl4
+	 CaiEpS53JTmZoBtGhSgcm5hiqucAvsEWwFUKkHPU8bfxTIz1MF7qgPXRWHe29M++8mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ush5rQza47Y2IwCmmTXde12T2VgWaXN+KCw3QXyc16g=;
-	b=Rh4nOCYyep/BE3f7yOAcKhkbLQrDOLNVwrY/lZJm0y/lLvmkg2aKD8bma67pdLMyqliR
-	 T0b2Mz4IbXS5GLaqWpANIRB8JLr5fVlEI1efLrQezkmxftbhJ++R8TemTHtJxvr6ItrNb
-	 7I2lmMdfDyH1DZLESSr2Eq/Cvb3iH+XjR5F+QpKvNpT4BzlOt1WFB/zw8f5BEf7gl3AWF
-	 +5O1n9E85QW/vuujNTeExg02AOfbPcWc6fY9GxcyO98JKL7tZGTm6H1Aosab3TmjVO+5o
-	 L5AERikStzmU+s1xtRGSeFzXkfAzHs7OezCivFH6Cqugf2V7EdSMSz6siW7mdVGQcVA==
+	bh=8qwtkTUcZZBdRIiXAHuUPS/ItEq9Sy3t9NC/rKCpspA=;
+	b=tPkB9CcCFOt6+Pq4X27hphNMfiE6U9u46IgXlaHbBbSkjwi14rfNM2dnSn5zt63aDQEa
+	 TGfFqnIWAsu2JxyL8D1utoQaipuXaHi25jQrAd1eVROJhDPx4enQx4+qJcG2PbS0ogMEZ
+	 mrqKS6IkqnJBcsK05zTjhNteDdkxZ5NC4AO6/alDpy40r6hLzdnP2yUK5mEfZv91zto3R
+	 dzSJHuI5l+G0jJ5wY27q3jGgINhyOG7Xc7lovNIj+DcIEGr5jG15M+Ovio1sGeRL84hAM
+	 hQLKH4Bs4UBLiVmT6UVE6f/ZgHK2nqs77ATUSGDtDG/QdWFMJriKiPxTAX9hTD7iS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xphm+3f4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mIm0dnQr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC57606A338;
-	Mon, 21 Dec 2026 16:15:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19874606A338;
+	Mon, 21 Dec 2026 16:15:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xphm+3f4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEC7E1F000DA;
-	Mon, 21 Dec 2026 16:15:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mIm0dnQr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79BFD1F000D9;
+	Mon, 21 Dec 2026 16:15:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869715;
-	bh=ush5rQza47Y2IwCmmTXde12T2VgWaXN+KCw3QXyc16g=;
+	s=korg; t=1797869718;
+	bh=8qwtkTUcZZBdRIiXAHuUPS/ItEq9Sy3t9NC/rKCpspA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xphm+3f4zbd6tLn1onOfopYf/cCBS5dpE1hKhofMkScqOWMnOjgZj9YrcDDfCS1nP
-	 CPwyhpXi1+B4FELvQjovNAqohIzyvCboreM2LKz1J46WZeqGiHrFs+D+6oYJknODtv
-	 9ctnrQ8+LsbwlNpKUY6YB1U1RBa5rJqmG2ZAzo1U=
+	b=mIm0dnQrkn8GifeFyU+8g3zGDeeQDUnKgiBGfSSDaZJYPnFO0vhArgUycKxQf3w5S
+	 HVfD0haZx/5h17IqgJGeSVTffyurBeMAqZuJLsfbiAf8pjgT214VG6niwzqgayvs+T
+	 GXddlyVk1Ryiy9vNl70hQxYOATmWsNy+ZvSxbA8I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 147/336] mptcp: start close timeout on initial sf shutdown
-Date: Mon, 21 Dec 2026 16:51:28 +0100
-Message-ID: <20261221155106.758135252@linuxfoundation.org>
+Subject: [PATCH 6.18 148/336] mptcp: do not fallback while old data is in flight
+Date: Mon, 21 Dec 2026 16:51:29 +0100
+Message-ID: <20261221155106.782529877@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -67,61 +68,195 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-commit 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee upstream.
+commit a153469511b7cfba829ba6bd3e3b20e1a2b02cf4 upstream.
 
-When the initial subflow is closed while it is not in TCP_CLOSE, e.g.
-after a FIN without DATA_FIN from the peer, it is only shut down, and
-stays in the connection list. The check for an MPTCP socket without
-subflows then missed it: it only looks for an initial subflow in
-TCP_CLOSE, and when this subflow reaches this state later on,
-mptcp_close_ssk() ignores it, as it has already been processed. A
-socket still owned by the application then stayed without any usable
-subflow, without close timeout nor error, and with blocked send() or
-recv() calls, for good.
+If an established MPTCP connection falls back to TCP while a zero window
+probe or reinjected data is queued or in flight, recv() can return data
+twice with no error, so the stream is silently corrupted.
 
-When only this shut down initial subflow remains, start the close
-timeout, if it is not running yet.
+After a fallback mptcp_established_options() writes a DSS option only
+for an infinite mapping, so an skb that mptcp_sendmsg_frag() queued with
+a mapping to data sequence numbers (DSN) is sent without that mapping.
+The receiver treats the bytes of the subflow, in sequence order, as the
+rest of the stream, so a fallback is only correct if the subflow carries
+each byte of the stream once. But allow_infinite_fallback, the flag that
+permits a fallback, stays set in two cases in which old data is queued
+again on the only subflow.
 
-This issue has been found by an AI code review agent, while reviewing a
-similar fix, and also reported by Sashiko. It has been confirmed with a
-new Packetdrill test: the peer closes the only subflow with a FIN,
-without DATA_FIN. Without this patch, send() stayed blocked:
+First, a zero window probe is a copy of the next unsent byte, mapped to
+the last acknowledged DSN so that the peer drops it as a duplicate.
+Second, when a subflow whose MP_JOIN handshake has failed is closed,
+__mptcp_retransmit_pending_data() marks all data that has no DATA_ACK
+yet as unsent, although no second subflow has joined. If the sender
+falls back while such bytes are queued, they are sent without their
+mapping and the receiver delivers them as new data, as here for a probe:
 
-  subflow_fin_blocked_send.pkt:26: runtime error: exiting while a blocking system call is in progress
+    sender                            receiver
+    ======                            ========
+    queue a probe, a copy of byte N
+    get data with no DSS, fall back
+                                      read, open the window
+    send the probe with no DSS
+                                      no DSS: fall back
+                                      deliver byte N
+    send byte N as data
+                                      deliver byte N again /* corrupt */
 
-The check only looks at TCP_CLOSE since the commit below, and
-mptcp_close_ssk() ignores this subflow in this state since commit
-d82809b6c5f2 ("mptcp: avoid duplicated SUB_CLOSED events"), which is in
-all the stable versions having the commit below.
+The fix used here is to refuse the fallback while old data is in flight:
+- when mptcp_sendmsg_frag() maps bytes to a DSN below snd_nxt of the
+  MPTCP socket, set the new bit old_data_pending of the subflow, and
+  store the TCP sequence number after these bytes in its new member
+  old_data_end
+- clear the bit in mptcp_incoming_options() when a segment with a DSS,
+  other than an infinite mapping, acknowledges that sequence number
+- make mptcp_try_fallback() fail while the bit is set, so that its
+  callers reset the subflow
+- delay the infinite mapping that answers an MP_FAIL, and the fallback
+  that comes with it, to the first data that is queued with the bit
+  clear, and send plain mappings until then
+- after a fallback, skip data below snd_nxt in mptcp_sendmsg_frag(): a
+  reinjection that has not reached the subflow yet does not set the bit
 
-Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
+This only prevents a fallback of this side: if a middlebox removes the
+DSS of these old bytes, the peer can still fall back on its own, and
+deliver them as new data, as it cannot tell that they are old. The next
+commits limit this case, but cannot prevent it entirely.
+
+A consequence: if the old data reached the peer with its mapping, but
+the DSS acknowledging it is still on its way back, or lost its options,
+a fallback attempted meanwhile resets the subflow, although it would
+have been safe. This window lasts about one round trip, or as long as
+the acknowledgments lose their options.
+
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+between two unmodified Linux hosts, nftables removing the MPTCP options,
+e.g. while a zero window probe is pending, or after a failed MP_JOIN.
+Without this patch, the reader got some data twice, with a regular end
+of file: the stream was silently corrupted:
+
+  receiver   4.692: READ-TOTAL outcome iii-repeat-or-gap bytes 8388609 of 8388608 missing 0 twice 1 [...] end: eof
+  [...]
+  receiver   8.611: READ-TOTAL outcome iii-repeat-or-gap bytes 26000 of 14000 missing 0 twice 12000 [...] end: eof
+
+Note for the backports: this patch depends on commit 119d51e225fe
+("mptcp: fallback when MPTCP opts are dropped after 1st data") and
+commit f8a1d9b18c5e ("mptcp: make fallback action and fallback decision
+atomic"), two fixes which are in all the stable versions having the
+commit below: they allowed the fallback in the reproduced cases, once
+data has been acknowledged without checksums, and after a failed
+MP_JOIN.
+
+Fixes: 1e39e5a32ad7 ("mptcp: infinite mapping sending")
 Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comments. Move old_data_end to an existing hole, after
+  subflow_id. Commit message: mention the reset that can now replace a
+  safe fallback + how the issue was found, and its symptoms + note for
+  the backports. Commit message: the peer can still fall back alone. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-7-60e7d20d3bb6@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/mptcp/options.c  |    6 ++++++
+ net/mptcp/protocol.c |   20 ++++++++++++++++++--
+ net/mptcp/protocol.h |    9 ++++++++-
+ 3 files changed, 32 insertions(+), 3 deletions(-)
 
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1314,6 +1314,12 @@ bool mptcp_incoming_options(struct sock
+ 			return true;
+ 	}
+ 
++	/* DSS acking the old data, not an infinite map: no peer fallback */
++	if (unlikely(subflow->old_data_pending) &&
++	    !(mp_opt.use_map && !mp_opt.data_len) &&
++	    !before(TCP_SKB_CB(skb)->ack_seq, subflow->old_data_end))
++		subflow->old_data_pending = 0;
++
+ 	/* we can't wait for recvmsg() to update the ack_seq, otherwise
+ 	 * monodirectional flows will stuck
+ 	 */
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -2596,6 +2596,14 @@ out:
- 		} else {
- 			mptcp_start_tout_timer(sk);
- 		}
-+	} else if (list_is_singular(&msk->conn_list) && msk->first &&
-+		   mptcp_subflow_ctx(msk->first)->closing &&
-+		   !inet_csk(sk)->icsk_mtup.probe_timestamp &&
-+		   sk->sk_state != TCP_CLOSE) {
-+		/* The initial subflow has only been shut down, and its later
-+		 * close will be ignored: start the close timeout now.
-+		 */
-+		mptcp_start_tout_timer(sk);
- 	}
- }
+@@ -1293,9 +1293,16 @@ static int mptcp_sendmsg_frag(struct soc
+ 	/* After the fallback, the MSS no longer includes the DSS option of the
+ 	 * infinite mapping: send it in a single segment.
+ 	 */
+-	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map))
++	if (unlikely(mptcp_subflow_ctx(ssk)->send_infinite_map &&
++		     !mptcp_subflow_ctx(ssk)->old_data_pending))
+ 		copy = info->mss_now;
+ 
++	/* after a fallback, the subflow got all data below snd_nxt already */
++	if (unlikely(__mptcp_check_fallback(msk) &&
++		     before64(data_seq, msk->snd_nxt)))
++		return min_t(u64, msk->snd_nxt - data_seq,
++			     info->limit - info->sent);
++
+ 	skb = tcp_write_queue_tail(ssk);
+ 	if (skb && copy > skb->len) {
+ 		/* Limit the write to the size available in the
+@@ -1372,6 +1379,12 @@ alloc_skb:
+ 	TCP_SKB_CB(skb)->end_seq += copy;
+ 	tcp_skb_pcount_set(skb, 0);
+ 
++	/* old data mapped again: no fallback until acked with a DSS */
++	if (unlikely(before64(data_seq, msk->snd_nxt))) {
++		mptcp_subflow_ctx(ssk)->old_data_end = tcp_sk(ssk)->write_seq;
++		mptcp_subflow_ctx(ssk)->old_data_pending = 1;
++	}
++
+ 	/* on skb reuse we just need to update the DSS len */
+ 	if (reuse_skb) {
+ 		TCP_SKB_CB(skb)->tcp_flags &= ~TCPHDR_PSH;
+@@ -1402,7 +1415,10 @@ alloc_skb:
+ out:
+ 	if (READ_ONCE(msk->csum_enabled))
+ 		mptcp_update_data_checksum(skb, copy);
+-	if (mptcp_subflow_ctx(ssk)->send_infinite_map)
++
++	/* the infinite map implies a fallback: wait for old data acks */
++	if (mptcp_subflow_ctx(ssk)->send_infinite_map &&
++	    !mptcp_subflow_ctx(ssk)->old_data_pending)
+ 		mptcp_update_infinite_map(msk, ssk, mpext);
+ 	trace_mptcp_sendmsg_frag(mpext);
+ 	mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -548,7 +548,8 @@ struct mptcp_subflow_context {
+ 		is_mptfo : 1,	    /* subflow is doing TFO */
+ 		mpc_drop : 1,	    /* the MPC option has been dropped in a rtx */
+ 		resetting : 1,	    /* subflow is resetting */
+-		__unused : 9;
++		old_data_pending : 1, /* old_data_end not acked with a DSS */
++		__unused : 8;
+ 	bool	data_avail;
+ 	bool	scheduled;
+ 	bool	pm_listener;	    /* a listener managed by the kernel PM? */
+@@ -577,6 +578,7 @@ struct mptcp_subflow_context {
+ 				     */
+ 
+ 	u32	subflow_id;
++	u32	old_data_end;	    /* TCP write_seq after the last old data */
+ 
+ 	unsigned long	fail_tout;
+ 
+@@ -1310,6 +1312,11 @@ static inline bool mptcp_try_fallback(st
+ 	struct mptcp_sock *msk;
+ 
+ 	msk = mptcp_sk(sk);
++
++	/* queued old data would be sent without mapping after a fallback */
++	if (subflow->old_data_pending && !__mptcp_check_fallback(msk))
++		return false;
++
+ 	if (!__mptcp_try_fallback(msk, fb_mib))
+ 		return false;
  
 
 
