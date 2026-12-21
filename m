@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870090;
-	b=fcCnx8rNqUktlsKomEIGyAnVb6kh2jJimB7aN3fs6jPsqTw1FSkwSGqXmyhDtqB03Wg7
-	 EiMY019jtRVVhLpIuSuNI6SQFbypEdMCIFltBKciLGaCX20JfPx69EQHbIj23qg/0SPWj
-	 A8r+SfPUDOUN4DPZJh3yOX6LNFA19CQr4aIUSn0jHYbPCBD1uLUuZq//yd/3vHDdRC/iz
-	 lXuOfiHHB50WhvkXIT4ZfDGBEV/FrtWDi7I4Kw60ZgfpAW0QHHB4C0guH/v3tqoSyLxBh
-	 QDsk/DU+A1DL0a+Prz1cneN2Fwptc+vW121RW6NzCGRHrpQe4/vDJwMNPtEUxfmCqdA==
+	t=1797870092;
+	b=PR6imrFfcDe5ggWmRYXt/D2aY1DTUHxul4Rn6zgKqAzYka2EssCs3+EL2OIe1T6OPi2/
+	 BkwI7MFqaYsr4/X1rIS/zJILgTttu770Rx+rkw5xVkuQw/VOM9UNQyidQVkwva7L/dAmc
+	 BKgie2xM2jmckFm3tyMHBt8VD/ENM59sLjusiICXI1izIbZCPP2Tvg4+F2KPtKgIZhDdG
+	 UwRAy5Al/KGQ5MKAnYst2EETDwk3KW1tlM+5XeWkLElQFgmx48Fv3ukpZcF17HRxe+6e0
+	 JrnigywL1M0wL5uTKRNqDtxuhEtCDRgvJ4iATjV6ZZH7JOE9OY0/JUxax2hKAY3cgQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870092;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sO3b01U3GwtzMWE7E/PZ9vZ/BTin+VjXCWSdWnylrlA=;
-	b=mqQoeUNJtidxPp3putcp3w549FX7kcYyQPxJQ0DR0eHt755jZxosLuzAF0AcuTm9nYS1
-	 xUmUnSVU1o64xdhqoFeL7rKn/opJxlqNYdR/NEADJ6vtMJDwRUqaRxetxrIG4rb/J6SRy
-	 SZF/OCoU7AfnTiVKZjkt19jMI0PhwlHVxGfC4kv5x/Xo8KfFP32izl0F171tsOE/qWfNk
-	 kJ/jzkgwIRXaAK3iVXfsAy+XcCxTvhyyptKxtmeXqRZ4AzWgfG7s3ET5g7wC9+dgyPRts
-	 D93JiljmBJI1RFRBUNUlbywFPQd2hoaT4S+yHUJ2J0/sYPFwCo9su4OIPIT6mGHRwkA==
+	bh=t0m7Djf8lsmpP1Q2IXbpFVnfXeroPxdULhZL638gKBI=;
+	b=PN/03ryE2L6/fI0RcHTcWFF0lox4Y7Vi3N+vyq0ai+yLCKhZ2FraCuoSXgDLnVsgoLvU
+	 EWDhjD9AVRCMa+/NbhP3ZI18zGW1VLUrlCaIL9/y92hicF6uCFBVeoTry1nRXYYrDyCWY
+	 gekqylpfW692dOwcachbLPaXfYMiOMBeyaiEZhC+PTbkP19mYliqqnsDXyQ373HrQUTQl
+	 GXhkgIAvyDbzxy2HhE9+Y552sshprKXuQfZ+F0LR7m12tPpJ4vI8LUEGDZBmtYCCzIL46
+	 5iSV3ySA4GyqX/P9wYL3dU5R+7RMH99uiYpXoJfN5P9sE0JqPwVGGSq2WIezStepyOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wJA9g0/o";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QWS4s1UT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB96606A31A;
-	Mon, 21 Dec 2026 16:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D9D606A31A;
+	Mon, 21 Dec 2026 16:21:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJA9g0/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9973D1F000D9;
-	Mon, 21 Dec 2026 16:21:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QWS4s1UT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283E01F000D9;
+	Mon, 21 Dec 2026 16:21:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870090;
-	bh=sO3b01U3GwtzMWE7E/PZ9vZ/BTin+VjXCWSdWnylrlA=;
+	s=korg; t=1797870092;
+	bh=t0m7Djf8lsmpP1Q2IXbpFVnfXeroPxdULhZL638gKBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wJA9g0/oHp78lNux8+7+cZF4YGQHqZS3yld9CmE3y5wib/PwlpAvyhYvm2DxXJs0M
-	 7XbNBPYLwcPFHx19yVab+BRVp0ManGnE7rObToEt20wt949ZXsoJ0212bp2GrKSgK8
-	 D5deOKqxXUUqrwYqUYYSJF5cwrBG19f3I1nlitLA=
+	b=QWS4s1UTyfz34zEH96OVFr4jRgRzub+eRZLIxrr1aQGgASOlbec+u58z/YA9nDS4t
+	 XuZMeZjcV18wKrXwOaUvqjM6vVKn1Rb8jgRpPJfliu+jnzgpMrxGItFBXcwwdJWpYs
+	 ARS9coWTJQch3eGeLZkZan5u8zgvHk2tGwxjsB24=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Padhi, Beleswar" <b-padhi@ti.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 297/336] ARM: 9534/1: mm: update fixmap PMD in LPAE physical address switch code
-Date: Mon, 21 Dec 2026 16:53:58 +0100
-Message-ID: <20261221155110.276397342@linuxfoundation.org>
+	Yang Siyuan <hsyysy@163.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>
+Subject: [PATCH 6.18 298/336] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
+Date: Mon, 21 Dec 2026 16:53:59 +0100
+Message-ID: <20261221155110.299402913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -69,98 +67,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Yang Siyuan <hsyysy@163.com>
 
-[ Upstream commit 188f388188bbe19a5544a93d52f3abbf2a38081a ]
+commit 586a87701101ba11477c8b5cdc1528413318ab77 upstream.
 
-early_fixmap_init() populates the fixmap PMD entry with the physical
-address of bm_pte. On platforms using early_paging_init() to switch to
-a different physical address space (like Keystone 2), the remap code
-doesn't update that entry, so after the switch it points to the old,
-no longer valid physical address. Any early_ioremap()/early_memremap()
-use after early_mm_init() then hangs the boot.
+__fwnode_reset_control_get() honours RESET_CONTROL_FLAGS_BIT_OPTIONAL by
+returning NULL when the requested reset is not described in the device
+tree.  The reset-gpio fallback breaks this: when
+__reset_add_reset_gpio_device() fails with -ENOENT, the error is returned
+even for an optional reset.
 
-This went unnoticed because nothing used the early fixmap after the
-switch. Commit aa05faf81583 ("of: reserved_mem: allocate and map the
-reserved_mem array early") started using early_memremap() from
-arm_memblock_init() and exposed it, breaking boot on TI K2G.
+This is reachable on Allwinner SoCs, whose pinctrl uses three-cell GPIO
+specifiers.  The reset-gpio fallback only supports two cells, so it
+returns -ENOENT and a consumer asking for an optional reset fails to
+probe instead of falling back to its own GPIO handling.  mmc-pwrseq-simple
+on the Anbernic RG35XX family hits this: its wifi_pwrseq node has
+reset-gpios but no resets, so the SDIO WiFi adapter never probes.
 
-Fix this by adding the physical address offset to the fixmap PMD entry
-in lpae_pgtables_remap_asm, together with the other page table entries.
-To make it possible, make asm/fixmap.h usable from assembly code.
+Return NULL only for -ENOENT when the reset was requested as optional.
+A reset that is described but cannot be used is still an error, so
+-EPROBE_DEFER and all other failures are propagated.
 
-Closes: https://lore.kernel.org/all/b6c27681-f4c5-491a-82c0-7475e256f881@ti.com/
-
-Reported-by: Padhi, Beleswar <b-padhi@ti.com>
-Fixes: d8dc7fbd53ee ("ARM: re-implement physical address space switching")
-Fixes: a5f4c561b3b1 ("ARM: 8415/1: early fixmap support for earlycon")
-Tested-by: Beleswar Padhi <b-padhi@ti.com>
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm/include/asm/fixmap.h | 10 ++++++++--
- arch/arm/mm/pv-fixup-asm.S    | 10 ++++++++++
- 2 files changed, 18 insertions(+), 2 deletions(-)
+---
+ drivers/reset/core.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/include/asm/fixmap.h b/arch/arm/include/asm/fixmap.h
-index 707068f852c27..2d623537320e0 100644
---- a/arch/arm/include/asm/fixmap.h
-+++ b/arch/arm/include/asm/fixmap.h
-@@ -2,10 +2,14 @@
- #ifndef _ASM_FIXMAP_H
- #define _ASM_FIXMAP_H
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -1044,7 +1044,16 @@ __of_reset_control_get(struct device_nod
  
--#define FIXADDR_START		0xffc80000UL
--#define FIXADDR_END		0xfff00000UL
-+#include <linux/const.h>
-+
-+#define FIXADDR_START		UL(0xffc80000)
-+#define FIXADDR_END		UL(0xfff00000)
- #define FIXADDR_TOP		(FIXADDR_END - PAGE_SIZE)
- 
-+#ifndef __ASSEMBLER__
-+
- #include <linux/pgtable.h>
- #include <asm/kmap_size.h>
- 
-@@ -63,4 +67,6 @@ void __init early_fixmap_init(void);
- static inline void early_fixmap_init(void) { }
- 
- #endif
-+
-+#endif /* !__ASSEMBLER__ */
- #endif
-diff --git a/arch/arm/mm/pv-fixup-asm.S b/arch/arm/mm/pv-fixup-asm.S
-index 1d9f52c71ad0d..4894dff3a0fe4 100644
---- a/arch/arm/mm/pv-fixup-asm.S
-+++ b/arch/arm/mm/pv-fixup-asm.S
-@@ -9,6 +9,7 @@
- #include <linux/pgtable.h>
- #include <asm/asm-offsets.h>
- #include <asm/cp15.h>
-+#include <asm/fixmap.h>
- #include <asm/page.h>
- 
- 	.section ".idmap.text", "ax"
-@@ -50,6 +51,15 @@ ENTRY(lpae_pgtables_remap_asm)
- 	adc	r5, r5, r1
- 	strd	r4, r5, [r7]
- 
-+	/* Update level 2 entry for the early fixmap (points to bm_pte) */
-+	add	r7, r2, #0x1000
-+	movw	r3, #((FIXADDR_TOP >> SECTION_SHIFT) << L2_ORDER)
-+	add	r7, r7, r3
-+	ldrd	r4, r5, [r7]
-+	adds	r4, r4, r0
-+	adc	r5, r5, r1
-+	strd	r4, r5, [r7]
-+
- 	/* Update level 1 entries */
- 	mov	r6, #4
- 	mov	r7, r2
--- 
-2.53.0
-
+ 		ret = __reset_add_reset_gpio_device(&args);
+ 		if (ret) {
+-			rstc = ERR_PTR(ret);
++			/*
++			 * The GPIO provider may just not be available yet, so
++			 * EPROBE_DEFER must always be propagated. Any other
++			 * failure means that the fallback cannot be used,
++			 * which is not an error for an optional reset.
++			 */
++			if (ret == -EPROBE_DEFER || !optional)
++				rstc = ERR_PTR(ret);
++			else
++				rstc = NULL;
+ 			goto out_put;
+ 		}
+ 	}
 
 
