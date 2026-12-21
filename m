@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868844;
-	b=oWlwEgq79FZ5MRPr7aCB3gA6tUyoAyksy04SCzo5o5MjMtmT8jGgbN8Q2vaGcj9ejm7t
-	 sSlk3Sm0EUqnjT9TLDFfgx2kORm1fE89+eBhJ+jverkyY05wZXhKEs2Yknc8CdY8bxf3Q
-	 kjeAh/N4Z0n9Ql74xIOEoOPWWq3vAb55LXyuCaIk73pZg6vqEyjYTdsM6Uc8lGHplHqNA
-	 tC/M/rFHe4lZFrxAkmU3yo+lmxp8FZ4mqdPKXrHErNuEaRMVWLDtncEklVVviJJJlrd9b
-	 k05LR+4EwjZDeV30F56yToFAXGPrfj5iIikA1b6+Eqyj07eLr8GextOXyfjPtUpf8dw==
+	t=1797868846;
+	b=37loE3WecLAArzbrkIBbr1BJiMK6oDLIR7q86Ue6dlADZpNTV0xc0WohRqrfWByBw4na
+	 edf8f5IM8LaTWJonCPyq364UPW2cDRH2PyRnfHwxLg4wOkkiCtyJeZmv7lrWoG54CUrUx
+	 ms71fEI975SK5teO1Es4iPInVKiZK1l/+Pa5Jzjj8R/fivFPMw3HOBT8OEXJyY8vPjdKg
+	 wty6jkFSlqllcOhvCsG8pKA/oMlFehWXfDVV7k8idyuT7725agL/5qzHa6cc1Q8rKuFHK
+	 rtKY27fEqnutGCpVqJ2lADkw609+tYdq7j9a+UIkFtoZo+7D+ezLVoGAYjkGRivPGhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=whppVqHr27O+Y51RGQanKiT5e7stjwm+O2N4X6UyIbc=;
-	b=vpAr6OSoivKNexegTD9DYuNX5nSAzYJRZbza3Ax7HTTuVHWJl0QpMK88ccH2JBf055QS
-	 jTuO7CSaWOQ1BRQxq8mAnFCM4YOOsXhlv0BLCYYEW0JlqTlgN/AdKalDFdQxgv1ZLB4gp
-	 OcqtU5pXM/MHxOvRlwzA2gONjwYd6mOMrXSS5PNv/txVL0hg0Xf2djqiYCZu+2gIG01pF
-	 8enhnCvoY4v6OpkEkps7Q5QxmSmsbsZjF7L5+3GBBN+oPhXNie05KkzDrmLA63teuyQ0n
-	 mAvMTngzZM/1FtBSM+t6fmzXlZ/FD57vYsljHvc2gWqRq1PcNyrTwnfJRsXM6BdYLOQ==
+	bh=uJk0SHhcUpeK79JTmfpjFALmNZ+d9PYElomoqYIPpA8=;
+	b=g0dQcGEZBl7XfuFovxW7/c0Z6Yw6W3Ilxoqj4LFyUs3GPkUv7HE/DCvGc27B6gYWol9k
+	 9oogGq3YiFXrSloUWLTJGKfHKgHSRF5HxtrPza2Aw/CvlrIQaTAv3UwG0SupsBcTNtW0h
+	 qw/OwFYIwIDBQVt4g2Wxv66w1IbQhZoGAb5CrFP14k2QUQn2futFh/EsjjPH4qSJngmCY
+	 sKZx/GnzgAwvWjmhTgVFSilGczcT/w1r13Ivtl2GDrV7URfpX0eLjFMhmmULpNhKPuh2+
+	 97N8EuIrEeKRQSILHOt7Y7HkqoCPs3Fs4Jc1j+JYXlQYT3wq/bMB8fUmN/HQYPIcA2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9yF631a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQa9mZKh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECA6606A31A;
-	Mon, 21 Dec 2026 16:00:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8F1606A31A;
+	Mon, 21 Dec 2026 16:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9yF631a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A14A1F000D9;
-	Mon, 21 Dec 2026 16:00:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IQa9mZKh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0F3B1F000D9;
+	Mon, 21 Dec 2026 16:00:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868843;
-	bh=whppVqHr27O+Y51RGQanKiT5e7stjwm+O2N4X6UyIbc=;
+	s=korg; t=1797868846;
+	bh=uJk0SHhcUpeK79JTmfpjFALmNZ+d9PYElomoqYIPpA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j9yF631at1iaKIOqUdYhr/dTEExDdjttAx1rpV9uqh9WQFdgeU63pfKvtzka3jCxp
-	 ZsLKd1eluRhkY1TxEHWmSQN9Wi/4Ve7TvnFKtx1A6TVBKqwQCYwBdaE82e41phrqrC
-	 QPfDWVGo0HEeja30BBCNJbSofK8/sQIjxqi2RqXs=
+	b=IQa9mZKhS1me/Av5W+3ATWVI0JlwB8fpEoDxOBuG23MKB6NyhRB0nlbKa+7c3oKWC
+	 93Hau4sgOFlSReCQmJB31/pDhE8cuLo+/81pkxef9NT2fgfcb5982domktuzjb+lfd
+	 sLflKkAfe/fQSMW3mKC4PBxpkGzK3iNrM/y4zcAo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tiezhu Yang <yangtiezhu@loongson.cn>,
-	Xuanlin Chen <hanbings@hanbings.io>,
+	Jinyang He <hejinyang@loongson.cn>,
+	George Guo <guodongtai@kylinos.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 158/359] LoongArch: Fix off-by-one in bt_address() exception vector check
-Date: Mon, 21 Dec 2026 16:50:58 +0100
-Message-ID: <20261221155109.747601280@linuxfoundation.org>
+Subject: [PATCH 7.3 159/359] LoongArch: Fix PCALA64 relocations across a page in modules
+Date: Mon, 21 Dec 2026 16:50:59 +0100
+Message-ID: <20261221155109.770313130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,57 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xuanlin Chen <hanbings@hanbings.io>
+From: George Guo <guodongtai@kylinos.cn>
 
-commit 354d3d22ef20cff185df5bba7063a4408ea16ddb upstream.
+commit c04d2157ec0a5a9034af5eb2bc4114821e08ac51 upstream.
 
-EXCCODE_INT_END names the last valid interrupt exception code, not an
-exclusive upper bound. Since INT_AVEC is 14:
+The extreme code model builds an address with
 
-    EXCCODE_INT_NUM = INT_AVEC + 1 = 15
-    EXCCODE_INT_END = EXCCODE_INT_START + EXCCODE_INT_NUM - 1 = 78
+  pcalau12i  rd, %pc_hi20(sym)
+  addi.d     rt, $zero, %pc_lo12(sym)
+  lu32i.d    rt, %pc64_lo20(sym)
+  lu52i.d    rt, rt, %pc64_hi12(sym)
 
-trap_init() installs handle_vint for vectors 64 through 78 inclusive,
-and the switch in bt_address() also maps types up to EXCCODE_INT_END
-inclusive. But the range check uses:
+Modules use it for per-CPU variables.
 
-    ra < eentry + EXCCODE_INT_END * VECSIZE
+LoongArch psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
+relative to the page of the pcalau12i as lld and BFD do, but currently
+apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
+When the sequence crosses a page boundary and the 32-bit offset to the
+symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
+that are off by one, and then the sequence silently addresses the wrong
+memory.
 
-which stops at the start of vector 78, so an address in the last
-interrupt vector is never translated.  For example, eentry + 78 *
-VECSIZE + 0x154 is rejected instead of being mapped to handle_vint +
-0x154.
-
-The off-by-one has existed since the ORC unwinder was added; at that
-time EXCCODE_INT_END was 77, so vector 77 was excluded.  After AVEC
-support made vector 78 the last interrupt vector, vector 78 is the one
-that is excluded. Before commit 4cd641a79e69270a06 ("LoongArch: Remove
-unnecessary checks for ORC unwinder"), this silently ended the unwind.
-Since that commit, bt_address() returns 0 and unwind_next_frame() logs:
-
-    cannot find unwind pc at ...
+LoongArch psABI requires the four instructions to be adjacent, so the
+pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
+Use its address for these two relocations.
 
 Cc: stable@vger.kernel.org
-Fixes: cb8a2ef0848c ("LoongArch: Add ORC stack unwinder support")
-Reviewed-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Tested-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-Signed-off-by: Xuanlin Chen <hanbings@hanbings.io>
+Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
+Reviewed-by: Jinyang He <hejinyang@loongson.cn>
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/unwind_orc.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/loongarch/kernel/module.c |   31 +++++++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 4 deletions(-)
 
---- a/arch/loongarch/kernel/unwind_orc.c
-+++ b/arch/loongarch/kernel/unwind_orc.c
-@@ -366,7 +366,7 @@ static inline unsigned long bt_address(u
- 	}
+--- a/arch/loongarch/kernel/module.c
++++ b/arch/loongarch/kernel/module.c
+@@ -355,13 +355,36 @@ static int apply_r_larch_pcadd(struct mo
+ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
+ 			long *rela_stack, size_t *rela_stack_top, unsigned int type)
+ {
++	s32 offset_hi20;
++	Elf_Addr pc = (Elf_Addr)location;
+ 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
++#ifdef CONFIG_64BIT
++	Elf_Addr anchor;
++	ptrdiff_t offset_rem;
++
++	/*
++	 * In the 64-bit sequence
++	 *
++	 *	pcalau12i  rd, %pc_hi20(sym)
++	 *	addi.d     rt, $zero, %pc_lo12(sym)
++	 *	lu32i.d    rt, %pc64_lo20(sym)
++	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
++	 *
++	 * the upper bits are relative to the page of the pcalau12i, not of
++	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
++	 * boundary, so compute them from the pcalau12i.
++	 */
++	if (type == R_LARCH_PCALA64_LO20)
++		pc -= 8;
++	else if (type == R_LARCH_PCALA64_HI12)
++		pc -= 12;
++#endif
++
+ 	/* Use s32 for a sign-extension deliberately. */
+-	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
+-			  (void *)((Elf_Addr)location & ~0xfff);
++	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
+ #ifdef CONFIG_64BIT
+-	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
+-	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
++	anchor = (pc & ~0xfff) + offset_hi20;
++	offset_rem = (void *)v - (void *)anchor;
  #endif
  
--	if (ra >= eentry && ra < eentry +  EXCCODE_INT_END * VECSIZE) {
-+	if (ra >= eentry && ra < eentry + (EXCCODE_INT_END + 1) * VECSIZE) {
- 		unsigned long func;
- 		unsigned long type = (ra - eentry) / VECSIZE;
- 		unsigned long offset = (ra - eentry) % VECSIZE;
+ 	switch (type) {
 
 
