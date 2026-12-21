@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868561;
-	b=GZzOEF495531ZH2RzkxmM8lqC8PqsRRupULdlyOdJEDt5oIp//ANVEvmL/4KiSWzDiz0
-	 NNYv7dUDxEcPPRKctnI6vbPWwcG/nEeikZxLxmdF8DI6IEXiR1R8VOenFgOO/Sivt5zMO
-	 iLmPBypHS21PbF0HqTkjgT0Caby5G0RUgO6BMrIge0pH3LSAyBEk9LBcdUHouLhNWNiYj
-	 2x/zVKKNhaF77jcgKAfq5TQzyYEJ6LBr5BjsuVWOc3pxa/fFQ9wqkr3Upo6IAmBcMg5lA
-	 ks/RXacbFTtSnsiLTX6CUrBNd6+4VpkKHkFyDHv+huP8buub4glRi/FQmWUqPG/CytA==
+	t=1797868564;
+	b=4nJPNcqnloE3eTXREwEkMARFGUqSufYPFRQvhpPJbIukX6O6EPNABW76XaQMqZTA4O73
+	 Di/1luuX1prm0xA3JpEjj1wNtIOkpcs75eXnYF3UTHclHg016aJ4UgWkaXZK2v8sI998O
+	 Dtday4nAYz0F4y9oB93RRA5F4D6TWlOTyy/Bzc5xT1k9eI7qM9TIAkuszv3Q7x54Nji7N
+	 IL45GTyW9f6ZT4Mts9IxoK9uFyzUhpIFfsGfCG16NTKeTlhB1ZGGjWbuut8JBK+2K2JuJ
+	 GeBflLiTLjO8XmXlfOhsh1bV/Kbbf3IpQ5HcN1wtxh8F9JfiRbYGZ508E3m27PaVvaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GF6f8HOJ90vca4iaW3z9wOGJ+sxBWCyF8nkeiZDN/x4=;
-	b=FLmh4+EczTrQuGBXR72vjSJxNARUtpfaji3GBmlL9v/CHP5COugPDNZiLFAsUszki0FP
-	 1mD1CEEHRyM2CrMg+xB+B7LiAGm28T5PpRiKZCNZ63RyG9m99AlhKuFxVIQhP1oBj5Fl7
-	 lUVB/dQ2L0YQq22iyNggit7NQXg7LOLju9WOghxy7qDFGIOxNyRdfsGmzwCaLsLyZ+eTi
-	 G5zi9PT9fAOF8fvXSviaVZzzon1AUeVW/OQRjc1R8fZpNbXaWwK0RmrC9IxAkj4zKKgdB
-	 mKqOWKY+1NNaaR6NfHQwl9biAMYuKAp9kM+ZYPsVpovjHFDaBwZRHZZTVwnM9cd+3Gw==
+	bh=CUw9sGnAj2Fh8C2sNy7uWfD759zaOUBID5bffM4mkfg=;
+	b=Y/nhQ0S2mUcolV/AIUxGDZa/TNjgBXXbTz3sPwWhykwydq0nGzwzz2YxdsKfGrA5WL86
+	 qQMu1d3+a63rHlkXiPpgMKPQl2/ycErD/0r9ccfqigFaYnwoOlkb2CnU0Kmn5gJDo0BEI
+	 tU04cG9zilYRU2wFL0cEsqdOvvronVblIp9JeUC6SU7Pflbn42BayHh7BBmjEg24ugPDB
+	 MR5iMVZXkCSzDNgoivsjg38T3ApcMZck75IUPxnmJL1jPgldgVW20O6DylrLW2/7Ofh+q
+	 9SI73LIsCLO9QXwRmaDpz0O1UpR1noP94lyA0RT42v/FZk2AJ+BVr9nyX1PvpBfY9nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b6COE8Pi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HLJGrIK7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E55606A31A;
-	Mon, 21 Dec 2026 15:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573AA606A31A;
+	Mon, 21 Dec 2026 15:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b6COE8Pi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00AB51F000D9;
-	Mon, 21 Dec 2026 15:56:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HLJGrIK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CF01F000D9;
+	Mon, 21 Dec 2026 15:56:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868561;
-	bh=GF6f8HOJ90vca4iaW3z9wOGJ+sxBWCyF8nkeiZDN/x4=;
+	s=korg; t=1797868563;
+	bh=CUw9sGnAj2Fh8C2sNy7uWfD759zaOUBID5bffM4mkfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b6COE8Pi8ptgQIZjICVKF5NFu+jbUqjb2YOIozSFvjjnd1zzCl8DLO6bNIXys8hrT
-	 e2FxoFDMtkcn+pMvSf3eHDwVHmr+1cYBekdXkb18EOqF6PM9ZOa+mUrQEp2vzZTLz/
-	 rFMgr/WjU1+jAM/fyJ15tH+y29b1GzeCLmgtev74=
+	b=HLJGrIK70gJD9ad5KlhOyKsDksau6DRK/1WbJj25v4It5p9AxgIjAzCEy0QOcfqM6
+	 fGA9orb5FlfucovT6IfojFufe9WQ9PYs6OsuYXYogbHxsD2I7dbgstIfzkVThMrRba
+	 CEbPRPIXhiFtjmq+G3oJ2eQnK5AqW0+S6Ye95E5A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Syh-Xiong <1850029304@qq.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 046/359] hwmon: (adt7462) Handle TOCTOU in fan_show()
-Date: Mon, 21 Dec 2026 16:49:06 +0100
-Message-ID: <20261221155107.084219396@linuxfoundation.org>
+Subject: [PATCH 7.3 047/359] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
+Date: Mon, 21 Dec 2026 16:49:07 +0100
+Message-ID: <20261221155107.106407420@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,81 +67,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Syh-Xiong <1850029304@qq.com>
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-commit 4e0acf8baf5f42b29bdbe4ef6fbc95b3a8cdb7fc upstream.
+commit cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc upstream.
 
-fan_show() checks data->fan[attr->index] with FAN_DATA_VALID() and then
-reads it again in FAN_PERIOD_TO_RPM(). Since adt7462_update_device()
-releases data->lock before returning, a concurrent refresh can change
-the value in between. If it becomes 0 after the check, the division in
-FAN_PERIOD_TO_RPM() causes a divide error.
+aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+core with devm_thermal_of_child_cooling_device_register() before assigning
+cdev->priv and cdev->pwm_port.  The registration reaches
+thermal_cooling_device_add() and completes device_add(), so
+/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+cdev->priv is still NULL: cdev is a zeroed devm allocation
+(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+dereferences cdev->priv to store the fan control value and crashes:
 
-Copying the value into a plain local variable is not sufficient: the
-compiler may still reload data->fan[attr->index], and the unsynchronized
-accesses to data->fan[] and data->fan_enabled remain KCSAN data races.
+  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+  Write of size 1 at addr 000000000000004e by task sh/81
 
-Use READ_ONCE() in fan_show() to take a single snapshot of
-data->fan[attr->index] and use that snapshot for both validation and
-conversion. Mark the corresponding updates to data->fan[] and
-data->fan_enabled in adt7462_update_device() with WRITE_ONCE(), and use
-READ_ONCE() in fan_enabled() to match the readers. This prevents the
-compiler from reloading or tearing the shared values and addresses the
-data races.
+  Call Trace:
+   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+   cur_state_store+0xe1/0x140
+   kernfs_fop_write_iter+0x1f3/0x2b0
+   vfs_write+0x5fd/0x7d0
+   ksys_write+0xc9/0x160
 
-Fixes: c0b4e3ab0c76 ("adt7462: new hwmon driver")
+The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+uninitialized priv pointer.
+
+Move the two assignments ahead of the registration call.  They depend
+only on the function arguments, not on the registration result, and no
+failure path between them needs to undo them, so this only removes the
+window without changing any other behavior.
+
+Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
-Link: https://patch.msgid.link/tencent_A3757CA1B21FE693C44DA1C45FAE727CC805@qq.com
-[groeck: Alignment fix]
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Link: https://patch.msgid.link/20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/adt7462.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/hwmon/aspeed-pwm-tacho.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/hwmon/adt7462.c
-+++ b/drivers/hwmon/adt7462.c
-@@ -694,11 +694,9 @@ static struct adt7462_data *adt7462_upda
+--- a/drivers/hwmon/aspeed-pwm-tacho.c
++++ b/drivers/hwmon/aspeed-pwm-tacho.c
+@@ -841,15 +841,15 @@ static int aspeed_create_pwm_cooling(str
  	}
+ 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
  
- 	for (i = 0; i < ADT7462_FAN_COUNT; i++)
--		data->fan[i] = adt7462_read_word_data(client,
--						ADT7462_REG_FAN(i));
-+		WRITE_ONCE(data->fan[i], adt7462_read_word_data(client, ADT7462_REG_FAN(i)));
++	cdev->priv = priv;
++	cdev->pwm_port = pwm_port;
++
+ 	cdev->tcdev = devm_thermal_of_child_cooling_device_register(dev, child,
+ 								    cdev->name, cdev,
+ 								    &aspeed_pwm_cool_ops);
+ 	if (IS_ERR(cdev->tcdev))
+ 		return PTR_ERR(cdev->tcdev);
  
--	data->fan_enabled = i2c_smbus_read_byte_data(client,
--					ADT7462_REG_FAN_ENABLE);
-+	WRITE_ONCE(data->fan_enabled, i2c_smbus_read_byte_data(client, ADT7462_REG_FAN_ENABLE));
+-	cdev->priv = priv;
+-	cdev->pwm_port = pwm_port;
+-
+ 	priv->cdev[pwm_port] = cdev;
  
- 	for (i = 0; i < ADT7462_PWM_COUNT; i++)
- 		data->pwm[i] = i2c_smbus_read_byte_data(client,
-@@ -988,7 +986,7 @@ static ssize_t alarm_show(struct device
- 
- static int fan_enabled(struct adt7462_data *data, int fan)
- {
--	return data->fan_enabled & (1 << fan);
-+	return READ_ONCE(data->fan_enabled) & (1 << fan);
- }
- 
- static ssize_t fan_min_show(struct device *dev,
-@@ -1040,13 +1038,15 @@ static ssize_t fan_show(struct device *d
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adt7462_data *data = adt7462_update_device(dev);
-+	u16 fan;
- 
-+	fan = READ_ONCE(data->fan[attr->index]);
- 	if (!fan_enabled(data, attr->index) ||
--	    !FAN_DATA_VALID(data->fan[attr->index]))
-+	    !FAN_DATA_VALID(fan))
- 		return sprintf(buf, "0\n");
- 
- 	return sprintf(buf, "%d\n",
--		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
-+		       FAN_PERIOD_TO_RPM(fan));
- }
- 
- static ssize_t force_pwm_max_show(struct device *dev,
+ 	return 0;
 
 
