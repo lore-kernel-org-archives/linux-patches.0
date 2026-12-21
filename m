@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873286;
-	b=upfGYjeeyuiV5MRt/vfSCRI1OnXc2922eFV82TSVZYfFyjqfZ89E/fg/mCZS9yBWZdZI
-	 sDn5aTsqToIPjjq5J9UhucovfYsAbdLROiawLfFl3SxT2UHX+HdF85yfkiFuS/1D7iLTP
-	 F9+kQ4WFOVLBGERaBDP+p6QPI37UdSqmF3lr0RN7eB+/04wyK4rtXgvXE4Ra0m+B6Va/J
-	 8do3EZSaVXlJ6pueX2rih7mHKfk8MNmcMjurf2LVEiE63KithpcHupXhpP2BXNvJTdUKr
-	 3jFtru/NHyusxMJLWtnPqs9KJKLVegNPAhZySFXFlCPTXGSMOPy35Q5uqaNLLMr9GzQ==
+	t=1797873288;
+	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
+	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
+	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
+	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
+	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
-	b=FPN1klLndcsT9I16YX41BZ5NHrLWpCeoLTEEQmuCI4+ApkLzeWEodU5NnAwEYgDV/Rem
-	 x1bC+aI+9MgTkm6Eq5i108lRAc5LQPnHllVeTzL1/HBT1myXzQ0/Uyt+Y24JFWbTERFRn
-	 YufcI2EqZZ/Lx89NoYbhXjEWIjjG0g69X483m28SJy+bOI0hFsi5WGkCc5IyUWKMr+1kE
-	 nfFeSivbCIMcCgaNRcVKa7KJqapMUazFjVz3wU8YU0CrwPdAAh+BXxAAKSa1b8fXCAZKZ
-	 UHtA3+agC479v2jsQqy0HEtXgay+U3IeUOzgq5iz+PPVNlyq6rhX3U5GiQ0LhM15YzQ==
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
+	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
+	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
+	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
+	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983B8606F65F;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
+	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873286;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	s=k20260515; t=1797873288;
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
-	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
-	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
-	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
-	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
-	 RIXCiDIarLUyw==
+	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
+	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
+	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
+	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
+	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
+	 32uYnMflrrniA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	shawnguo@kernel.org,
-	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
-Date: Mon, 21 Dec 2026 11:49:23 -0500
-Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
+Date: Mon, 21 Dec 2026 11:49:24 -0500
+Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,353 +76,418 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
+[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
 
-imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
-and returns, while the DAI hw_free() synchronously gates the audio
-clock. The two can then run concurrently, and this concurrent access to
-the shared audio clock path can cause a stop failure or even hang the
-system.
+Defer the cfg80211_reg_can_beacon_relax() check
+from __nl80211_set_channel() for AP and P2P-GO.
 
-Flush the workqueue in a new component hw_free(), which runs before the
-DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
-CLOSE stays the last message.
+At __nl80211_set_channel() stage AP type is not fully known
+before start_ap, so this early check incorrectly rejects valid
+VLP AP bring-up. start_ap has the required AP context and already
+performs the regulatory validation, so start checking after start_ap.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This way, VLP APs can be brought up. Also handle the CSA scenario by
+running regulatory beaconing validation during channel switch and
+preserving/updating AP reg_power across CSA completion.
+
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
-adjustment: add the component `.hw_free` flush and retain the existing
-flush in `.close`.** The first flush orders an already-queued TERMINATE
-before the DAI releases the audio master clock. The second covers work
-queued between hardware free and close. Both the upstream patch and this
-11-line adjustment compiled for arm64. Hardware behavior was not tested.
+## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
+(upstream 4b7ad021a981c, v7.4-rc1)
 
-## Phase 1 — Commit message
+**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
+is not in HEAD.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
-finish pending RPMsg stop work before releasing the stream’s clock. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
-<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>` · `Link:` [original
-submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
-There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-Cc. |
-| 1.3 | The author describes an asynchronous TERMINATE overlapping
-synchronous clock gating. The reported possible symptoms are a failed
-stream stop and a system hang. The message gives no affected version,
-board, trace, reproduction, or failure frequency. |
-| 1.4 | This is an explicit synchronization fix. “Flush” changes which
-operation must finish before another can start. |
+### Phase 1: Commit message forensics
+- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
+  "defer". The stated intent is to move the AP/P2P-GO regulatory
+  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
+- **1.2 Tags:**
+  - Author: Pagadala Yesu Anjaneyulu (Intel).
+  - Reviewed-by: Johannes Berg, the wireless maintainer.
+  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
+  - Link: a patch.msgid.link URL.
+  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
+    expected for this review and carry no weight.
+- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
+  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
+  VLP AP bring-up". The commit also fixes the CSA path and keeps the
+  AP's `reg_power` across CSA completion.
+- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
+  that exists in the tree (VLP AP permission) is rejected or broken on
+  three paths.
 
-## Phase 2 — Diff analysis
+### Phase 2: Diff analysis
+- **2.1 Scope:** 4 files, +39/−12.
+  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
+  - `ap.c`: the whole `ap` struct is memset on stop.
+  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
+    `nl80211_set_beacon`, `nl80211_channel_switch` and
+    `cfg80211_ch_switch_notify`.
+  - `reg.c`: `reg_wdev_chan_valid` changed.
+  - The change is contained within cfg80211.
+- **2.2 Hunk by hunk:**
+  - **set_channel:**
+    - Before: an AP that has not started was checked with `reg_power`
+      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
+      check fails and returns -EINVAL.
+    - After: an AP that has not started only records `preset_chandef`. A
+      running AP doing a width change is checked with its stored
+      `reg_power`.
+  - **start_ap and set_beacon:** after a successful driver call, the
+    computed `reg_power` is stored.
+  - **channel_switch:** checks with the power type taken from
+    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
+  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
+  - **reg_wdev_chan_valid:**
+    - Before: a running VLP AP was rechecked without its power type, so
+      it failed, and `reg_leave_invalid_chans_wk()` →
+      `cfg80211_leave_locked()` tore it down.
+    - After: the stored `reg_power` is used.
+- **2.3 Bug category:** a logic/correctness bug in regulatory
+  validation. The power type that the VLP permission depends on was not
+  passed on three paths (set_channel, CSA, and the recheck after a
+  regulatory change).
+- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
+  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
+  permitting flag. So when the power type is UNSET, the behaviour is the
+  same as the old `cfg80211_reg_can_beacon_relax()`.
+  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
+    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
+  - The check removed for an AP that has not started still runs:
+    `nl80211_start_ap` already validates `params->chandef` (local line
+    7373) on every route, including the preset and
+    `nl80211_get_ap_channel`.
+  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
+    empty).
+  - Regression risk is low.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
-adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
-updates the `imx_rpmsg_soc_component` callback table. |
-| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
-`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
-flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
-callback. The affected path is PCM teardown. |
-| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
-returns. The worker sends the command and waits for a reply or an error.
-In the local tree, the DAI can call `clk_disable_unprepare()` before
-that worker finishes. ASoC invokes component hardware free before DAI
-hardware free, so the new flush closes this window for queued TERMINATE
-work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
-cve/sound/soc/fsl/fsl_rpmsg.c:86) |
-| 2.4 | The new callback is small and uses a sleepable teardown path.
-Removing the close-time flush weakens a separate ordering guarantee. A
-flush covers work queued by the time it starts. The low-power audio
-timer can enqueue a notification later. Retaining the close flush
-preserves the existing wait for work already queued when close begins.
-[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
-[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:200) · [Existing close path](/home/sasha/linux-
-cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+### Phase 3: Git history
+- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
+  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
+  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
+  That commit added `reg_power` to the start_ap and set_beacon checks
+  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
+  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
+- **3.2 Fixes:** none to follow.
+- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
+  rejects color changes that alter the power type) is hardening that
+  depends on this one, not the other way round, so this patch stands
+  alone.
+- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
+  type commits.
+- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
+  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
+  `core.h`, and the `permit_npca` context.
 
-## Phase 3 — Git history
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
+  2026-09-21. The thread mbox holds only the two patches, with no
+  replies, NAKs or stable discussion.
+- **4.2** Johannes Berg reviewed and applied it.
+- **4.3** There is no bug-report link.
+- **4.4** The series context is covered in 3.3.
+- **4.5** A lore search shows only a pull-request shortlog, with no
+  stable discussion.
+- It was sent to wireless-next rather than wireless, so the maintainer
+  did not treat it as urgent.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the queued TERMINATE and the close-time
-flush to `3c00eceb2a539`, which introduced the PCM driver.
-`b73d9e6225e86` introduced the DAI clock release. Both first appear in
-the **v5.13** release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
-ancestry independently establish the origin of both sides of the race. |
-| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
-skipped during open rollback. It leaves TERMINATE ordering untouched.
-Compared with the candidate’s parent, the local driver differs only by
-six lines of explanatory comment in `.open`. |
-| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
-history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
-`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
-maintainer and authored both original driver commits. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
-| 3.5 | The callback slot, ordered workqueue, flush API, and required
-ASoC callback ordering all exist locally. No prerequisite change was
-identified. |
+### Phase 5: Semantic analysis
+- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
+  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
+  are userspace netlink calls that hostapd uses.
+- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
+  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
+  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
+  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
+  down a running VLP AP.
+- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
+  with `reg_power` = UNSET, which is identical to the old behaviour.
 
-## Phase 4 — Mailing-list evidence
+### Phase 6: Local tree
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
+  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
+  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
+  errors. The scratch worktree was removed afterwards.
+- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
+  `wireless_dev`.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
-**v1**, submitted October 19, 2026. The five-message thread contains two
-human reviews, an automated review, and Mark Brown’s application notice.
-The automated review raised the timer issue and a separate concern about
-stop transitions that bypass `.hw_free`. No human NAK or stable
-nomination appeared in the thread. [Submission and
-thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
-review](https://lore.kernel.org/linux-sound/sashiko-
-outbox-176736@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
-Liam Girdwood, and Mark Brown received the patch, along with the sound,
-PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
-each supplied a `Reviewed-by` reply. |
-| 4.3 | The `Link:` leads to the patch submission. The thread and
-archive searches yielded no separate incident report, hardware test
-result, or affected-user count. |
-| 4.4 | The submission is a standalone **1/1** patch. The nearby
-rollback fix is separate. No companion patch was identified in the
-series or the author search. |
-| 4.5 | The stable archive returned “No results found” for both the
-patch subject and the TERMINATE/clock query. This establishes the result
-of those searches only. |
+### Phase 7: Subsystem
+cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
+affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
+sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
+`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
 
-## Phase 5 — Code semantics
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
+  iwlwifi-class hardware).
+- **8.2 Trigger:** normal operation, with no race involved.
+  - hostapd sets the channel before START_AP, so the AP cannot start.
+    That hostapd does this is the author's claim; I did not check it
+    against hostapd source.
+  - Any regulatory update kicks off the running VLP AP and all its
+    clients.
+  - CSA to a VLP channel is rejected.
+- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
+  down. There is no crash, corruption or security impact.
+- **8.4 Benefit vs risk:**
+  - Benefit is moderate: it makes an existing, advertised feature
+    usable.
+  - Risk is low: the patch either adds the VLP permission when the AP
+    advertises VLP, or defers an existing check to START_AP. For
+    everyone else the behaviour is unchanged.
+  - The struct layout change is internal to the kernel.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
-the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
-component registration. |
-| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
-during hardware cleanup, including eligible rollback paths.
-`snd_soc_component_close()` dispatches the close callback. Both are
-reached through ASoC’s PCM operations. [Hardware-free
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
-| 5.3 | The new callback drains the device’s ordered queue, which serves
-playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
-Command sends wait for a response with a timeout. The flush therefore
-guarantees completion of the host worker, including its error path. A
-timeout leaves successful remote termination unconfirmed.
-[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
-[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:53) |
-| 5.4 | An ordinary PCM release can reach the race.
-`snd_pcm_release_substream()` drops the stream, runs hardware free for a
-configured stream, then calls close. A running stream’s STOP reaches
-`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
-free without receiving STOP. Low-power playback can arm its timer while
-prepared, so a later timer enqueue is a concrete reason to preserve the
-close barrier. [PCM release](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
-cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
-free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
-scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
-| 5.5 | The generic DMAengine PCM code provides a comparable
-`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
-component has no such callback. Reconfiguration can invoke
-`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
-scope of the second review concern. That path is separate from the DAI
-hardware-free race under decision. [PCM
-reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
-[DMAengine synchronization](/home/sasha/linux-
-cve/sound/core/pcm_dmaengine.c:333) |
+### Phase 9: Synthesis
+- **For:**
+  - A real functional bug present since v6.11, with three concrete
+    failure paths.
+  - Small and maintainer-reviewed.
+  - Applies cleanly and builds.
+  - About two months in mainline with no follow-up fixes found (`git log
+    4b7ad021a981c..origin/master` over the touched files).
+  - Behaviour is unchanged when no VLP power type is set.
+- **Against:**
+  - Not a crash or security fix; the affected user base is niche.
+  - Routed through -next.
+  - Adds two struct fields.
+  - SET_CHANNEL on an AP that has not started now reports regulatory
+    errors at START_AP instead.
+- **Stable rules:**
+  1. Correct and tested: PASS (traced the logic against chan.c; build
+     OK).
+  2. Fixes a real bug: PASS.
+  3. Important issue: PASS at medium severity (a supported AP mode is
+     unusable or torn down; comparable to hardware-enablement fixes).
+  4. Small: PASS (+39/−12).
+  5. No new feature or API: PASS (the fields are internal; there is no
+     uAPI change).
+  6. Applies to the local tree: PASS.
+- **Exception category:** none strictly. It is close to a hardware-
+  enablement fix.
 
-## Phase 6 — Local applicability
+### Verification
+- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
+  Tags confirmed as listed; it first appears in v7.4-rc1.
+- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
+  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
+  permitting flag.
+- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
+  new config with `reg_power` = 0.
+- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
+  NULL/0 safely and that CSA `params` is memset.
+- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
+  sources (local line 7373).
+- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
+  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
+  tree.
+- [Phase 3] `git log v7.3..4b7ad021a981c` and
+  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
+  "Fixes:" commits.
+- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
+  -m`: no replies. `lei` lore search: no stable discussion.
+- [Phase 5] Traced the callers of `__nl80211_set_channel`,
+  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
+  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
+- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
+  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
+  no users.
+- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
+  before START_AP (no hostapd source here; this relies on the author's
+  statement).
+- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the queued TERMINATE, the close-only flush, and the
-DAI MCLK release. |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
-Two hunks needed six-line offsets due to the comment difference. The
-exact patch and the version retaining the close flush both compiled for
-arm64 with the RPMsg audio drivers enabled. |
-| 6.3 | Local source and path-limited history show no equivalent
-ordering fix. The rollback correction in this tree does not drain the
-queue before clock release. |
-
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, by the requested classification. This is the
-NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
-machine despite the driver-specific exposure. |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
-clock fixes. The specific teardown ordering dates to the original
-drivers. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is platform- and configuration-specific. It concerns
-playback or capture using the i.MX RPMsg PCM component and an MCLK
-managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
-cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
-handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
-| 8.2 | The trigger is normal stream teardown while TERMINATE remains
-outstanding. A process with permission to use the PCM device can reach
-it through ordinary audio operations. Failure depends on timing. Its
-frequency is unknown. |
-| 8.3 | **CRITICAL potential severity.** The author reports that the
-overlap can hang the system or cause stop failure. The host-side
-ordering defect is verified in source. No board-level hang was
-independently verified. |
-| 8.4 | **High benefit on affected hardware, low implementation risk
-with the close flush retained.** Hardware free can now wait for work
-from either stream, including a command timeout. The adjustment
-preserves the old close barrier at a cost of 11 added lines and no
-deletions. It does not establish that the timer itself is quiescent. |
-
-## Phase 9 — Stable decision
-
-**9.1 Record:** The strongest evidence for backporting is the verified
-ordering defect on ordinary stream teardown, the author’s stated hang
-consequence, two human reviews, clean application, and successful arm64
-compilation. The strongest evidence against a verbatim pick is the
-removal of a close-time wait that still has a reachable producer of new
-work. Hardware failure frequency, firmware behavior on timeout, and
-hardware validation remain unresolved.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **FAIL for the full upstream claim**
-| The TERMINATE ordering is verified and both forms compile. A timer can
-enqueue after the early flush, so the claim that CLOSE always stays last
-is too strong. No runtime test was documented or performed here. |
-| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
-the host to release MCLK while the stop worker is outstanding. |
-| 3. Important issue | **PASS** | Failed audio stop and a possible
-system hang are the stated consequences of that ordering. |
-| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
-or +11/−0 with the existing close flush retained. |
-| 5. No new feature or API | **PASS** | Uses an existing component
-callback and workqueue API. |
-| 6. Applies to this tree | **PASS** | Dry application and arm64 object
-builds succeeded. |
-
-**9.3 Record:** No exception category applies. This qualifies on the
-technical merit of a runtime synchronization fix.
-
-**9.4 Record:** Take the callback addition and its registration. Keep
-the three lines in `.close` that the upstream diff deletes. This fixes
-the verified TERMINATE/MCLK race while preserving the protection v7.3.6
-already gives work queued before close.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to
-`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
-trailers with `git log` and `git show`. |
-| 2 | Inspected all three hunks and `--numstat`. Read the local queue
-producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
-clock operations, and `__flush_workqueue()` semantics. |
-| 3 | Ran targeted blame on both driver files. Inspected both
-originating commits and checked ancestry against the release boundary
-and `HEAD`. Reviewed path-limited driver history, author history,
-function-name searches, and the diff against the candidate parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
-messages. Initial direct web requests failed, and some uncached `b4`
-requests returned HTTP 503. Successful cached-thread retries recovered
-the revisions and recipients. Public-inbox mailbox searches verified the
-broader subject, related-patch, and stable-list results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
-writes, timer enqueue, worker execution, and RPMsg reply completion.
-Checked `timer_delete()` semantics and the generic DMAengine comparison.
-|
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
-history, and clean patch application. Built the exact candidate’s PCM
-and DAI objects for arm64, then rebuilt the PCM object with the close
-flush retained. Disassembly confirmed the expected flush calls in each
-version. The tracked driver file was unchanged. |
-| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Checked PCM device entry points, stream states, MCLK ownership,
-shared queue use, and response timeout handling. **Unverified:**
-hardware reproduction, frequency, affected-user count, and runtime
-behavior of either build. No sound or RPMsg device was exposed in this
-environment. |
-| 9 | Compared the findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). Independently counted both diff variants and confirmed
-that retaining the close flush changes the backport to +11/−0. |
+The fix makes an existing VLP AP feature work as designed. It is small,
+reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
+only relaxes or defers checks in ways that leave non-VLP behaviour
+unchanged.
 
 **YES**
 
- sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ include/net/cfg80211.h |  2 ++
+ net/wireless/ap.c      |  7 +++----
+ net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
+ net/wireless/reg.c     |  9 +++++++--
+ 4 files changed, 39 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 30e75fee51757..54bc9e29fd88e 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
- 
-+static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
-+				 struct snd_pcm_substream *substream)
-+{
-+	struct rpmsg_info *info = dev_get_drvdata(component->dev);
-+
-+	flush_workqueue(info->rpmsg_wq);
-+
-+	return 0;
-+}
-+
- static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
- 					       struct snd_pcm_substream *substream)
- {
-@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
- 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
- 	struct rpmsg_msg *msg;
- 
--	/* Flush work in workqueue to make TX_CLOSE is the last message */
--	flush_workqueue(info->rpmsg_wq);
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 0be755acb79d0..9aa818492c557 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -7356,6 +7356,8 @@ struct wireless_dev {
+ 		union {
+ 			struct {
+ 				unsigned int beacon_interval;
++				enum ieee80211_ap_reg_power reg_power;
++				enum ieee80211_ap_reg_power csa_reg_power;
+ 				struct cfg80211_chan_def chandef;
+ 			} ap;
+ 			struct {
+diff --git a/net/wireless/ap.c b/net/wireless/ap.c
+index 9a9a870806f50..fa5441987a903 100644
+--- a/net/wireless/ap.c
++++ b/net/wireless/ap.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Parts of this file are
+- * Copyright (C) 2022-2023 Intel Corporation
++ * Copyright (C) 2022-2023, 2026 Intel Corporation
+  */
+ #include <linux/ieee80211.h>
+ #include <linux/export.h>
+@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
+ 	err = rdev_stop_ap(rdev, dev, link_id);
+ 	if (!err) {
+ 		wdev->conn_owner_nlportid = 0;
+-		wdev->links[link_id].ap.beacon_interval = 0;
+-		memset(&wdev->links[link_id].ap.chandef, 0,
+-		       sizeof(wdev->links[link_id].ap.chandef));
++		memset(&wdev->links[link_id].ap, 0,
++		       sizeof(wdev->links[link_id].ap));
+ 		wdev->u.ap.ssid_len = 0;
+ 		rdev_set_qos_map(rdev, dev, NULL);
+ 		if (notify)
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index d0c3a5eac9d15..258580298a283 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
+ 	switch (iftype) {
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+-		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
+-						   iftype))
+-			return -EINVAL;
+ 		if (wdev->links[link_id].ap.beacon_interval) {
+ 			struct ieee80211_channel *cur_chan;
 -
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		msg = &info->msg[TX_CLOSE];
- 		msg->s_msg.header.cmd = TX_CLOSE;
-@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
- 	.open		= imx_rpmsg_pcm_open,
- 	.close		= imx_rpmsg_pcm_close,
- 	.hw_params	= imx_rpmsg_pcm_hw_params,
-+	.hw_free	= imx_rpmsg_pcm_hw_free,
- 	.trigger	= imx_rpmsg_pcm_trigger,
- 	.pointer	= imx_rpmsg_pcm_pointer,
- 	.ack		= imx_rpmsg_pcm_ack,
++			struct cfg80211_beaconing_check_config config = {
++				.iftype = iftype,
++				.reg_power = wdev->links[link_id].ap.reg_power,
++				.relax = true,
++			};
++
++			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
++							  &chandef, &config))
++				return -EINVAL;
+ 			if (!dev || !rdev->ops->set_ap_chanwidth ||
+ 			    !(rdev->wiphy.features &
+ 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
+@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 					     params->beacon.tail_len, 0);
+ 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
+ 					  &beacon_check)) {
++		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 	err = rdev_start_ap(rdev, dev, params);
+ 	if (!err) {
+ 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 		wdev->links[link_id].ap.chandef = params->chandef;
+ 		wdev->u.ap.ssid_len = params->ssid_len;
+ 		memcpy(wdev->u.ap.ssid, params->ssid,
+@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
+ 	}
+ 
+ 	err = rdev_change_beacon(rdev, dev, params);
++	if (!err)
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 
+ out:
+ 	kfree(params->beacon.mbssid_ies);
+@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
+ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
++	struct cfg80211_beaconing_check_config beacon_check = {};
+ 	unsigned int link_id = nl80211_link_id(info->attrs);
+ 	struct net_device *dev = info->user_ptr[1];
+ 	struct wireless_dev *wdev = dev->ieee80211_ptr;
+@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 		goto free;
+ 
+ skip_beacons:
+-	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
+-					   wdev->iftype)) {
++	beacon_check.iftype = wdev->iftype;
++	beacon_check.relax = true;
++	beacon_check.reg_power =
++		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
++					     params.beacon_after.tail_len, 0);
++	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
++					  &beacon_check)) {
+ 		err = -EINVAL;
+ 		goto free;
+ 	}
+@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 	params.link_id = link_id;
+ 	err = rdev_channel_switch(rdev, dev, &params);
+ 
++	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
++		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
++		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
++
+ free:
+ 	kfree(params.beacon_after.mbssid_ies);
+ 	kfree(params.beacon_csa.mbssid_ies);
+@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+ 		wdev->links[link_id].ap.chandef = *chandef;
++		wdev->links[link_id].ap.reg_power =
++			wdev->links[link_id].ap.csa_reg_power;
+ 		break;
+ 	case NL80211_IFTYPE_ADHOC:
+ 		wdev->u.ibss.chandef = *chandef;
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 903e88297ce25..96d63898af798 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 	}
+ 
+ 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
++		struct cfg80211_beaconing_check_config config = {
++			.iftype = iftype,
++			.relax = true,
++		};
+ 		struct ieee80211_channel *chan;
+ 
+ 		if (!wdev->valid_links && link > 0)
+@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 			if (!wdev->links[link].ap.beacon_interval)
+ 				continue;
+ 			chandef = wdev->links[link].ap.chandef;
++			config.reg_power = wdev->links[link].ap.reg_power;
+ 			break;
+ 		case NL80211_IFTYPE_MESH_POINT:
+ 			if (!wdev->u.mesh.beacon_interval)
+@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 		case NL80211_IFTYPE_P2P_GO:
+ 		case NL80211_IFTYPE_ADHOC:
+ 		case NL80211_IFTYPE_MESH_POINT:
+-			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
+-							    iftype);
++			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
++							   &config);
+ 			if (!ret)
+ 				return ret;
+ 			break;
 -- 
 2.53.0
 
