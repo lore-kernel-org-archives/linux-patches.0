@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873764;
-	b=Qig8B53kRfTBWGkVaH81pC1tefHgN7je1G8lA0Md1O1n2ZH0GiXxIJ3B3/2u0V3ZDmex
-	 dd0gnXMRX2LdCjmi2bmTHwIYTfAonnuWNoBCsMAUp9YHA1I2FTixwHZvPga7sHByiPeJy
-	 GdpBKvDITXFSfoLnJWEVoaRg3pp9dBqe/r03TxLOiTE+Av9YF6fhzxDBL/o9/M7xKsIS4
-	 NumXAFHr1jD7NrgY3Wedk2jg4uLMO6B37oZZ5Qn5Ob3SDsFIonzaIiBInrkxsYjv6JtRY
-	 TcCXf7X3CqNWzbliFGw0gon+Ec+nD7tgfee0iixtyNC6N9lVYidPk4EjvXSYz7/PAHg==
+	t=1797873766;
+	b=AAqftRJzX3h+an/u2NPLoc6XKMoW+eCn2mGi+OnOujZY7QXvgkUwOn6bDbC3CQ9Ajdqw
+	 H3IAjoy9W3JNvFkFLmnGHdftJca2JZxiL+uDNgLnFhUTVruCqA7caeB6E5BwE5vwJtykh
+	 0mZ7nIUGfuTqEbbrKaVFfFdbP/wLwui48xfbKCALl32/uiVnzwmcxPOP6wTyAEk8sAMXc
+	 4KIjqeR5oKizAp0V6eQkV9oc74lLSnBx3V1jPqI8NmCV6xme9Eubpm5p15z70gyMD/nYf
+	 kDVTmbPr1pr3tmk0vXIrBkvhw32bCzMttkCa0xceB6pFJmR+mSsh90V1w2JFATZkxog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873766;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rm5S0fxqCrVs/SAUowGNEo+nsNUwRjyyViQNSnnQ69U=;
-	b=TbnMqBY6IKuPCXgqx5eZPR8qitkwvunYkUo/r10iWg8FisArU3up19aABnIWsQGdbprq
-	 maMP5kumhuRpNz/UbDeaf5sClge/RZnctoSfjocxNhdpTK9z3l+dV5tdi73K5ivL5aR64
-	 7nTBnmdL3jRGa9cwqJknsY7sBbec0+Gh+qNi3nILBS5HxomZL2A5cTRSTPAdNvGOluUXR
-	 ESh6Ly0VO8I5xts5ZTDISYPPz3MwqONFoKaWBGLOWCRb+xo9/Wz8lzwz6vPNF3m84r63j
-	 FFjv8Ejnrrp0VsYbJQSwf8njrHS30nmx7yfw1qxU11u9xy/4Z5t0/ApwQxvchN6dCgw==
+	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
+	b=E3u/LIrowuC5SI+wAA+juGD79Q07eJrLdpDeCel1B4eJRlOKkroljbGQ+kyTXUmCrHEW
+	 /YwGcO8YJjSFE8GbJ8Y4qKn0zAFKgKiMJgA7YQgTNAn09+FhZrGgpVlrtKnTxcbUEaU57
+	 8xTgALR2ujr47G+G7eP3nD8wzb+Emoo4qbug4f0n4E/nZl6nLkYaJ56IwdsoWOML6i8NN
+	 bBgyTt/SOctXLgWF0XwynbwKLpJuT41eEKyIkp0krPNIG2LhyP5l6up+GtGiK9wV08NYM
+	 VpDVLtOqI9wf4GeWR2Hw1w7QTuBY681rFE+ld9ZNCSXqi4BIHAu6vj1JbfGY/N4Q8sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmbOYup1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U3GhiSE/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4E260B5042;
-	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606F9FC;
+	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmbOYup1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980701F000DA;
-	Mon, 21 Dec 2026 17:22:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GhiSE/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108DD1F000DD;
+	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873764;
-	bh=rm5S0fxqCrVs/SAUowGNEo+nsNUwRjyyViQNSnnQ69U=;
+	s=k20260515; t=1797873766;
+	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CmbOYup1ibC0bZ4h2Q9z92rUVIV5yPY2V8iY7r5df3w1Nym5exN+6idVN+rf51kul
-	 mRyjh3pAmtJ+zdf6dFoNodMbh0At9+X4qDDXcGO4P3/zFn0qZTeMvmCEJo6S6h3aZ6
-	 2MNk6qgsT4l0++OgW/6BeTLvmOlrdy4dVWd0FBzpc0uGOHK9NqTu+Ctjv9jA15DgXc
-	 O9H6PTmDoUu2hLAkUJrvhC/d1rz4AlJVOw8jlyOErkdxxxAVx1VgqF0NxQ2hsp+FOn
-	 YdrkNEksWQjJwT3xTqrHs/b4ao9OO7YtW0oq+Asc+9lBoZJ4dahHHqvuyFOYwBznMM
-	 MLoD7TPWjK9PQ==
+	b=U3GhiSE/q/ylev1M8IReiAsYW/QEKKtkiYLefuqMzpPEfdvfr4ZPNes2NQggcSZjT
+	 ghL6J9pDBmiOudE/eiIA8ZShufZQGQMAVU4Ld+GEdptApAKBZfG4WqqE8s2QS44C25
+	 WQV+uDYonhKvgHeXo0mkVrLYcb17ksepFZU3cywcJ/Ku/g3499dLFrpHG/CS3O6bxI
+	 D3RdTZEF+uoZdA0nIIKggrduzEK4wqdhjbMM09Z8o7KlkG/DlMlVuiAlNMwzMlF+ak
+	 Fwxy9x0MxuBoP8vU36dy8Issbykq86tTg2f9Srqjfvic4qsXVi9otrTT0Uqw9tc6gG
+	 kgq7uWx58em4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Josh Klecka <joshklecka.dev@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Yijie Yang <yijie.yang@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	agross@kernel.org,
+	mathieu.poirier@linaro.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add mute LED support for HP Pavillion Aero 13-be1xxx
-Date: Mon, 21 Dec 2026 11:53:45 -0500
-Message-ID: <20261221171316.1184659-310-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] remoteproc: qcom_q6v5_pas: add per-PD proxy performance states for Hawi CDSP
+Date: Mon, 21 Dec 2026 11:53:46 -0500
+Message-ID: <20261221171316.1184659-311-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,288 +74,416 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Josh Klecka <joshklecka.dev@gmail.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit b3e67ee8398f6071525068a194df7feb2cd9d3aa ]
+[ Upstream commit 2eb7702db31d4b468bbb9380dddf1dd3443cac6b ]
 
-The HP Pavillion Aero 13-be1xxx audio controller (103c:89fa) uses
-the ALC287 chipset. This model is similar to the 13-be0xxx model
-(which is already in the fixup table).
+The proxy power domain enable path requests INT_MAX performance
+state for every proxy PD. On Hawi, the NSP proxy power domain's
+RPMH power domain has no OPP at INT_MAX, while CX and MXC accept
+INT_MAX, mapping to their maximum supported level.
 
-Adding this model to the fixup table using the ALC287_FIXUP_HP_GPIO_LED
-quirk makes the mute led on the keyboard work.
+Introduce a proxy_pd_performance_states array in qcom_pas_data
+to allow per-PD RPMH levels to be declared explicitly. Platforms
+that omit this field retain the existing INT_MAX behaviour.
 
-It has been tested on the target model (HP Pavillion Aero 13 be1xxx),
-and confirmed to operate correctly.
+Add Hawi CDSP remoteproc support with the following proxy PD
+performance states:
 
-Signed-off-by: Josh Klecka <joshklecka.dev@gmail.com>
-Link: https://patch.msgid.link/6af77cec.d7a53d1d.2ea921.e37a@mx.google.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+  CX:  RPMH_REGULATOR_LEVEL_TURBO
+  MXC: RPMH_REGULATOR_LEVEL_TURBO
+  NSP: RPMH_REGULATOR_LEVEL_NOM
+
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Tested-by: Yijie Yang <yijie.yang@oss.qualcomm.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260914084312.3812408-3-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `b3e67ee8398f` to the checked-out Linux v7.3.6 tree.** The HP
-Pavilion Aero 13-be1xxx lacks the entry that connects its keyboard mute
-LED to the existing ALC287 GPIO handler. The author tested the fix on
-that model. The upstream patch needs one context adjustment, and I
-verified that the identical one-line addition applies locally and
-changes the quirk lookup result only for HP subsystem ID `103c:89fa`.
-[Verified v7.3.6 backport](/tmp/alc287-review.7ftzh3uK/hp-
-aero-13-be1xxx-v7.3.6.patch)
+Backport `2eb7702db31d` to the checked-out **Linux v7.3.6** tree. This
+tree already advertises Hawi CDSP support through an SM8550 device-tree
+fallback. That fallback votes for the maximum performance state on the
+NSP power domain. During bring-up, the author found that updated Hawi
+firmware no longer supported the turbo NSP level. The patch corrects the
+vote for device trees that `v7.3.6` already accepts, and the driver
+patch applies cleanly. [Local binding](/home/sasha/linux-cve/Documentati
+on/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml:43) · [Author’s
+firmware
+report](https://lore.kernel.org/r/20260907110432.tgsesr4b5ylki7gq@hu-
+mojha-hyd.qualcomm.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `ALSA: hda/realtek`. Verb `Add`. The claimed intent is
-to make the keyboard mute LED work on the HP Pavilion Aero 13-be1xxx. |
-| 1.2 | The complete trailers are `Signed-off-by: Josh Klecka
-<joshklecka.dev@gmail.com>`, `Link:
-https://patch.msgid.link/6af77cec.d7a53d1d.2ea921.e37a@mx.google.com`,
-and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The target-hardware
-test is reported in the body. |
-| 1.3 | The author identifies the ALC287 codec and subsystem ID
-`103c:89fa`, explains that the sibling 13-be0xxx already uses the
-required fixup, and reports that adding the entry made the LED work. The
-message gives no affected kernel version or crash report. |
-| 1.4 | This is a hardware fix expressed as an addition. The user-
-visible defect is a keyboard indicator that fails to show speaker mute
-state. [Original submission](https://lore.kernel.org/linux-
-sound/6af77cec.d7a53d1d.2ea921.e37a@mx.google.com/) |
+- **1.1 Record:** Subsystem `remoteproc: qcom_q6v5_pas`, action `add`.
+  The stated intent is to give Hawi CDSP individual proxy power-domain
+  votes during firmware startup.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Abel Vesa
+  <abel.vesa@oss.qualcomm.com>`, `Tested-by: Yijie Yang
+  <yijie.yang@oss.qualcomm.com>`, `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Link:` to the submission below, and
+  `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Acked-by`, or `Cc` trailers. [Original submis
+  sion](https://lore.kernel.org/r/20260914084312.3812408-3-
+  mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The message says CX and MXC accept the maximum vote,
+  while Hawi NSP requires a lower level. It specifies `TURBO`, `TURBO`,
+  and `NOM`, respectively. It supplies no kernel version, crash trace,
+  or exact error code.
+- **1.4 Record:** The `add` subject understates the fix. The existing
+  binding explicitly promises SM8550 compatibility, and the maintainer
+  identified that promise as broken during review. [Maintainer’s
+  review](https://lore.kernel.org/r/apWhseqV8vdufajf@baldur)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. The
-only hunk adds an initializer to `alc269_fixup_tbl[]`. No function
-changes. |
-| 2.2 | Before the change, the table has no entry for `103c:89fa`.
-Afterward, normal codec probe can select `ALC287_FIXUP_HP_GPIO_LED` for
-that ID before trying pin or vendor fallbacks. |
-| 2.3 | The defect is a missing hardware quirk. The existing callback
-passes `0x10` as the speaker-mute GPIO mask and `0` as the microphone-
-mute mask. |
-| 2.4 | Regression risk is very low. The new entry uses an exact
-subsystem match. A compiled comparison of the old and adapted tables
-found that only `0x89fa` changed among all 65,536 HP subsystem-device
-IDs. [Fixup callback](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1440) |
+- **2.1 Record:** One file, `drivers/remoteproc/qcom_q6v5_pas.c`,
+  changes by **+48/−1**. The two modified functions are
+  `qcom_pas_pds_enable()` and `qcom_pas_probe()`.
+- **2.2 Record:** The eight hunks add the RPMh level header, add a state
+  pointer and count to the platform descriptor, add the pointer to
+  runtime data, select the vote in the enable loop, copy the pointer at
+  probe, reject a count mismatch through the existing detach path,
+  define the Hawi descriptor, and register its OF match.
+- **2.3 Record:** This is a hardware-specific power-vote correction. A
+  field-by-field comparison with the local SM8550 CDSP descriptor found
+  that the Hawi descriptor differs only in its state array and count.
+  Firmware names, PAS IDs, domain names and order, and boot settings all
+  match. [Local SM8550 descriptor](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:1586)
+- **2.4 Record:** The three entries match the three attached domains in
+  order. Probe checks the count before registering the remote processor.
+  Other descriptors take the existing `INT_MAX` path. The patch retains
+  the existing handling of the performance setter’s return value and the
+  runtime-PM unwind. Regression risk is low. [Upstream diff](https://git
+  .kernel.org/linus/2eb7702db31d4b468bbb9380dddf1dd3443cac6b)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Local blame reaches the Realtek driver split `aeeb85f26c3b`.
-Following the older file shows that `a0ccbc5319d5` introduced the GPIO
-handler, first present in mainline v5.10, and `e7477cb97607` added the
-sibling Aero entry, first present in mainline v6.4. Both are ancestors
-of `HEAD`. A missing board ID has no line to blame, so the target
-model’s first affected release is unverified. |
-| 3.2 | No `Fixes:` trailer identifies a regression-introducing commit.
-|
-| 3.3 | The local file’s recent history includes comparable HP LED
-quirks, including `13dffca90435` for the Pavilion 15-eg3xxx. Upstream
-neighbor `a4ef328ce3b3` added `103c:89f6` for a different laptop. That
-explains the patch-context mismatch. |
-| 3.4 | The path-limited author search found this candidate as Josh
-Klecka’s only commit in the upstream Realtek codec directory and none in
-the local directory history. `MAINTAINERS` lists Takashi Iwai, the
-committer, as a sound maintainer. |
-| 3.5 | The local tree contains the enum, fixup descriptor, callback,
-GPIO helper, and sibling-model use. The candidate stands alone. The
-neighboring `0x89f6` entry is unnecessary. |
+- **3.1 Record:** Blame attributes the `INT_MAX` vote to `17ee2fb4e856`,
+  first present in v5.6. The Hawi-specific exposure began with
+  `a9697e35887e`, first present in v7.2, which documented the SM8550
+  fallback. Both are ancestors of local `HEAD`. The date of the firmware
+  change is unverified.
+- **3.2 Record:** There is no `Fixes:` target. Inspection of
+  `a9697e35887e` independently confirmed the original compatibility
+  assumption. [Original Hawi binding
+  commit](https://git.kernel.org/linus/a9697e35887e)
+- **3.3 Record:** Recent local driver history includes Nord and Eliza
+  support, a handover IRQ correction, and `qcom_pas_stop()` error
+  handling. The candidate is patch 2 of a two-patch series. Its
+  companion, `bdcb3b5116c3`, corrects the binding.
+- **3.4 Record:** Mukesh Ojha is a recurring PAS contributor. Local
+  history includes his PAS context placement, memory mapping, and DTB
+  metadata fixes. `MAINTAINERS` lists Bjorn Andersson and Mathieu
+  Poirier for remoteproc. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:23081)
+- **3.5 Record:** The local tree provides both RPMh level constants, the
+  attachment helper, and the probe unwind label. The driver change works
+  independently for an existing Hawi-first, SM8550-second device tree.
+  The companion schema change also describes how Maili should select
+  Hawi data.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the original submission by patch ID. It found
-one revision, v1, posted November 13, 2026. The two-message thread
-contains the patch and Takashi Iwai’s November 16 acceptance. It
-contains no objections, requested changes, or stable nomination.
-[Maintainer reply](https://lore.kernel.org/linux-sound/87bj7pyomt.wl-
-tiwai@suse.de/) |
-| 4.2 | The patch went to `linux-sound`, with sound maintainers Takashi
-Iwai and Jaroslav Kysela copied alongside `linux-kernel` and other
-contributors. Iwai replied. The thread supplies no separate `Reviewed-
-by` endorsement. |
-| 4.3 | The submission itself documents the symptom and target-laptop
-test. The model-and-mute archive search found the patch, reply, and
-upstream merge-related messages. It found no independent hardware
-report. |
-| 4.4 | The revision history and author search show one standalone
-patch. No companion patch was identified. |
-| 4.5 | Stable-list searches for the model and subsystem ID returned no
-matching discussion. |
+- **4.1 Record:** `b4 dig` matched v5 patch 2/2 by exact patch ID. `b4
+  dig -a` surfaced v2, v4, and v5. The cover letter links v1 and v3 as
+  well. Review added count validation, dropped a separate error-
+  propagation change, and replaced a warning with `dev_err`. Bjorn
+  acknowledged applying v5 upstream. I found no outstanding objection or
+  stable nomination in that thread. [Series
+  history](https://lists.openwall.net/linux-kernel/2026/09/14/935)
+- **4.2 Record:** `b4 dig -w` confirmed both remoteproc maintainers, DT
+  reviewers, and the remoteproc, ARM MSM, devicetree, and kernel lists
+  received the patch. Abel Vesa reviewed the driver change. Yijie Yang
+  supplied the test tag.
+- **4.3 Record:** Ojha reported the firmware change and warned that
+  running an older OS with newer firmware or DT could result in a crash.
+  Yang independently confirmed the same issue and fix on Maili. The
+  reports establish a hardware compatibility problem. The precise crash
+  outcome and affected-device count remain unverified. [Author’s crash d
+  iscussion](https://lore.kernel.org/r/20260831191621.ogqnsmvzv3o5mlbq@h
+  u-mojha-hyd.qualcomm.com) · [Tester’s report](https://lore.kernel.org/
+  r/ff7a5250-d026-45ba-866b-f92302e3c87d@oss.qualcomm.com)
+- **4.4 Record:** Patch 1/2 makes Hawi standalone in the schema and
+  changes Maili’s fallback to Hawi. An old **Hawi → SM8550** device tree
+  benefits from the driver patch alone because its first compatible now
+  matches. An old **Maili → SM8550** device tree still selects SM8550.
+  Maili needs a device tree that names Hawi as its fallback. [Companion
+  binding patch](https://lore.kernel.org/r/20260914084312.3812408-2-
+  mukesh.ojha@oss.qualcomm.com)
+- **4.5 Record:** Direct lore stable-list searches returned HTTP 403.
+  The stable-list mirror returned no matches for `"Hawi CDSP"`. No
+  stable-specific endorsement or objection was verified.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed object is `alc269_fixup_tbl[]`. Its new entry
-selects the existing `alc287_fixup_hp_gpio_led()` callback. |
-| 5.2 | `hda_codec_driver_probe()` invokes the codec’s `.probe`
-operation. For ALC287, that is `alc269_probe()`, which passes the table
-to `snd_hda_pick_fixup()` and applies the selected fixup at
-`HDA_FIXUP_ACT_PRE_PROBE`. [Probe and fixup
-selection](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458)
-|
-| 5.3 | `alc_fixup_hp_gpio_led()` configures the GPIO mask and registers
-`gpio_mute_led_set()` with the generic HDA mute-LED code. A brightness
-change reaches `alc_update_gpio_data()`, which writes the codec GPIO
-data when the bit changes. [GPIO and LED
-registration](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/realtek.c:2208) |
-| 5.4 | Hardware probe selects the quirk. Ordinary userspace mixer
-writes can then update the indicator through ALSA control notification,
-the `audio-mute` trigger, and the GPIO callback. A user with write
-access to the playback switch can exercise this path. [ALSA control
-write](/home/sasha/linux-cve/sound/core/control.c:1394) · [LED
-notification](/home/sasha/linux-cve/sound/core/control_led.c:216) |
-| 5.5 | The local Aero 13-be0xxx (`103c:8919`) and Aero 13z-be200
-(`103c:8bd6`) both select the same GPIO fixup. [Sibling Aero
-entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7657) |
+- **5.1 Record:** `qcom_pas_probe()` selects the descriptor and
+  validates the counts. `qcom_pas_pds_enable()` consumes the per-domain
+  values.
+- **5.2 Record:** The platform driver registers `qcom_pas_probe()` as
+  its probe callback. The sole caller of `qcom_pas_pds_enable()` is
+  `qcom_pas_start()`, registered as `.start` in both PAS operations
+  tables. [Driver registration](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:1915) · [Start
+  path](/home/sasha/linux-cve/drivers/remoteproc/qcom_q6v5_pas.c:280)
+- **5.3 Record:** Probe obtains OF match data, attaches domains by name
+  in descriptor order, and calls `rproc_add()`. The enable helper sets
+  each performance state before `pm_runtime_get_sync()`. The local RPMh
+  provider caps above-range requests at its highest corner. Static code
+  therefore does **not** establish a particular `-EINVAL` or other errno
+  for Hawi. [Domain attachment](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:657) · [RPMh
+  provider](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:1042)
+- **5.4 Record:** Automatic boot and the writable remoteproc `state`
+  attribute reach `rproc_boot()` → `rproc_fw_boot()` → `rproc_start()` →
+  `qcom_pas_start()` → domain voting. The fallback descriptor enables
+  automatic boot. The sysfs attribute defaults to `0644`; triggering the
+  boot-time path requires no userspace write. [Remoteproc
+  core](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1672)
+  · [Sysfs start path](/home/sasha/linux-
+  cve/drivers/remoteproc/remoteproc_sysfs.c:196)
+- **5.5 Record:** The Q6V5 ADSP, Q6V5 MSS, and WCNSS drivers also use
+  `INT_MAX` votes. The reports concern Hawi/Maili CDSP and provide no
+  basis for changing those sibling drivers.
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` and the Makefile identify **v7.3.6**, commit
-`1a0388846138`. The driver and handler exist here. The exact target
-entry is missing. |
-| 6.2 | The upstream diff fails `git apply --check` because v7.3.6 lacks
-the preceding `0x89f6` row. A three-way file merge also conflicts.
-Placing the exact upstream addition between local rows `0x89e7` and
-`0x8a05` passes `git apply --check`, with **+1/−0**. [Local insertion
-point](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7688) |
-| 6.3 | Source and path-limited history searches found no equivalent
-target-specific fix. The generic HP vendor fallback uses a different
-callback that looks for a firmware-described LED pin. [HP
-fallback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:1303)
-|
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The local binding names Hawi first and SM8550 second.
+  The driver matches SM8550 and votes `INT_MAX` for CX, MXC, and NSP.
+  The local RPMh provider defines all three Hawi domains. No checked-in
+  Qualcomm arm64 DTS names Hawi CDSP, so reachability depends on the
+  device tree supplied to the kernel. [Existing vote](/home/sasha/linux-
+  cve/drivers/remoteproc/qcom_q6v5_pas.c:170) · [Hawi power
+  domains](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:685)
+- **6.2 Record:** `git apply --check --verbose` passed for the exact
+  driver patch, with only two-line offsets. The companion YAML patch
+  failed its first context hunk because the local enum contains an
+  additional `qcom,sdx75-mpss-pas` entry. A companion backport needs a
+  context adjustment.
+- **6.3 Record:** Inspection of the local match table, enable loop, and
+  path-limited history found no equivalent correction. OF matching gives
+  an earlier compatible string a higher score, confirming that an
+  existing Hawi-first DT selects the new descriptor after backport. [OF
+  match scoring](/home/sasha/linux-cve/drivers/of/base.c:355)
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. The quirk belongs to the ALSA
-Realtek HDA codec driver and changes a board-specific indicator. |
-| 7.2 | The Realtek directory is actively maintained. Its 20 most recent
-local commits include fixes for speakers, microphones, and mute LEDs on
-named machines. |
+- **7.1 Record:** **PERIPHERAL**, Qualcomm CDSP startup in the
+  remoteproc PAS driver. `CONFIG_QCOM_Q6V5_PAS` depends on OF and
+  `ARCH_QCOM`; the local arm64 defconfig builds it as a module.
+  [Kconfig](/home/sasha/linux-cve/drivers/remoteproc/Kconfig:228) ·
+  [arm64 defconfig](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:1629)
+- **7.2 Record:** The local subsystem is active. Its last 20 commits
+  include core recovery work and fixes across the Qualcomm, i.MX, and
+  Xilinx drivers.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are owners of the matching HP laptop running the
-Realtek ALC269-family driver, which handles ALC287. The checkout’s
-current `.config` disables Realtek HDA. Builds of this tree with
-`CONFIG_SND_HDA_CODEC_ALC269` enabled can use the fix. [Driver
-configuration](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:45) |
-| 8.2 | The missing setup occurs at normal codec probe. The symptom is
-visible during ordinary speaker mute changes. No race, fault injection,
-or privileged operation is required to observe it when the user has
-mixer access. |
-| 8.3 | **LOW severity.** The documented failure is loss of visual
-speaker-mute feedback. The report identifies no failure of audio muting
-itself. |
-| 8.4 | The benefit is concrete for the affected laptop. The exact-match
-scope, existing handler, target-hardware test, and local lookup
-comparison make the regression risk very low. |
+- **8.1 Record:** The direct beneficiaries are Hawi CDSP systems
+  supplying the Hawi compatible and running affected firmware. Maili
+  coverage depends on its DT fallback as described in step 4.4.
+- **8.2 Record:** The trigger is CDSP startup with the affected firmware
+  and the old maximum NSP vote. The path runs during normal automatic
+  boot. Device prevalence and failure frequency were not reported.
+- **8.3 Record:** **HIGH for the affected device.** An incompatible vote
+  is issued during firmware startup, and the author identified a
+  possible crash. A host kernel panic, data loss, and a security impact
+  are unverified and carry no weight in this verdict.
+- **8.4 Record:** Benefit is high for the affected systems and
+  regression risk is low. The strongest evidence is the descriptor
+  comparison: every pre-existing SM8550 field is reproduced, and only
+  the newly matched Hawi descriptor supplies different votes.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and synthesis
 
-**9.1 Record:** Evidence for backporting includes the verified local
-omission, the author’s hardware test, sibling-model precedent, and the
-successful one-line adaptation. The considerations against are limited
-impact and the upstream context conflict. The first affected release and
-independent hardware confirmation remain unknown.
+- **9.1 Record:** In favor are the existing compatibility promise, the
+  firmware bring-up finding, independent tester confirmation, and a
+  clean driver-patch application. The limitations are platform-specific
+  reach, absence of an in-tree board DTS, and the need for a corrected
+  fallback to cover Maili. No local hardware run or local build was
+  performed.
+- **9.2 Record:**
 
-**9.2 Record:**
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Domain order and array length
+  agree. Independent `Tested-by` and Maili confirmation. |
+  | Fixes a real user-affecting bug | PASS | The advertised fallback
+  requests a level the affected firmware cannot use. |
+  | Important issue | PASS | The incompatibility affects CDSP startup,
+  with a possible crash reported by the author. |
+  | Small and contained | PASS | One driver, +48/−1, 97 hunk-body lines
+  including context. |
+  | No new feature or public API | PASS | Corrects an existing supported
+  hardware combination through private driver data. |
+  | Applies to this checkout | PASS | Exact driver diff passed `git
+  apply --check` on `v7.3.6`. |
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — exact-match selection
-verified locally, and the author reports success on the target laptop. |
-| Fixes a real user-visible bug | **PASS** — restores the keyboard
-speaker-mute indicator. |
-| Important enough for stable | **PASS** — the local stable rules
-expressly accept hardware quirks and device-ID additions. |
-| Small and contained | **PASS** — one table entry, one file, no
-deletions. |
-| No new feature or API | **PASS** — selects existing driver behavior
-for the affected board. |
-| Can apply to this tree | **PASS** — the context-adjusted patch passes
-the local applicability check. |
-
-**9.3 Record:** The applicable exception is an exact device-ID addition
-selecting a hardware quirk in an existing driver. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-**9.4 Record:** Backport the one-line entry to v7.3.6 using the verified
-local context.
+- **9.3 Record:** The applicable stable exception is a **hardware-
+  specific workaround**. The local stable rules explicitly include
+  hardware quirks. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+- **9.4 Record:** The driver commit is independently worthwhile on this
+  checkout because it corrects existing Hawi DTs without requiring a DT
+  update.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read `git show --format=fuller`. Confirmed the SHA,
-  author, committer, trailers, and author-reported hardware test.
-- **Phase 2.** Inspected the full hunk, blob IDs, and `--numstat`.
-  Confirmed one table initializer and no function-body changes.
-- **Phase 3.** Blamed the local insertion area, upstream context,
-  sibling row, and historical callback. Inspected the driver split and
-  predecessor file. Used release-tag and `HEAD` ancestry checks to
-  verify the helper and sibling history. Checked the recent file log,
-  author log, related subjects, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  both archived messages. Direct web fetches were inaccessible and HTTP
-  GET searches returned 403. `b4` retrieved the thread, and `lei q --no-
-  save` completed the author, symptom, and stable-list searches.
-- **Phase 5.** With no semcode tool available, traced the HDA driver
-  binding, fixup selection and dispatch, Realtek GPIO helpers, generic
-  LED registration, ALSA mixer writes, and control-LED notifications in
-  local source. Compared both Aero sibling entries.
-- **Phase 6.** Confirmed the release with `git describe HEAD`, the exact
-  tag, and the Makefile. Checked candidate ancestry and searched local
-  source and history for the model and ID. Tested the original diff, the
-  three-way file merge, and the adapted diff. Verified the adapted line
-  byte-for-byte against upstream and confirmed the tracked driver file
-  stayed clean.
-- **Phase 7.** Read the sound maintainership entry and the 20 most
-  recent path-limited Realtek commits.
-- **Phase 8.** Checked Kconfig, Kbuild, and `.config`. Compiled the
-  local quirk tables and lookup helper with verbose quirk names both
-  enabled and disabled. Both runs checked all 65,536 HP subsystem-device
-  IDs and found only the intended change.
-- **Phase 9.** Compared the result against the checkout’s stable rules
-  and confirmed the candidate is an ancestor of the upstream mainline
-  reference. **Unverified:** no full driver build or independent laptop
-  test was performed. Hardware confirmation comes from the original
-  submission.
+| Phase | Actions and results |
+|---|---|
+| 1 | Verified repository root, Makefile version, `git describe`, commit
+message, author, and trailers. The initial sandbox launch failed because
+`/tmp` had exhausted its inodes. The read-only checks succeeded on
+retry. |
+| 2 | Inspected `git show`, `--numstat`, all eight hunks, and a field-
+by-field comparison of the local SM8550 and proposed Hawi descriptors.
+Confirmed +48/−1 and the six added initializer lines as the only
+descriptor difference. |
+| 3 | Ran narrow `git blame`, path-limited file and author histories,
+commit inspection, and release/`HEAD` ancestry checks. These identified
+the original vote, the Hawi fallback, the author’s prior work, and the
+two-patch series. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread and earlier
+revision threads through lore mboxes and archive mirrors. Direct web
+fetches and some lore query URLs failed; the mboxes supplied the review
+evidence. The stable mirror search returned no match. |
+| 5 | Traced platform registration, OF scoring, probe, domain
+attachment, both PAS operations tables, remoteproc core, sysfs
+permissions, and RPMh vote handling. Searched sibling drivers for the
+same vote. |
+| 6 | Checked the local binding, driver, power-domain provider, and
+Qualcomm DTS directory. Ran separate dry-run applications for the driver
+and companion schema. The driver passed; the schema needs the context
+adjustment recorded above. |
+| 7 | Read `MAINTAINERS`, Kconfig, Kbuild, arm64 defconfig, and the
+latest 20 path-limited remoteproc commits. |
+| 8 | Cross-checked the trigger against automatic boot, the firmware
+report, and the tester’s reply. Exact hardware failure rate, crash
+outcome, and installed population remain unverified. |
+| 9 | Compared the verified findings with the checkout’s stable rules.
+Local compilation and hardware testing remain unverified; the testing
+evidence comes from the upstream review. |
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/remoteproc/qcom_q6v5_pas.c | 49 +++++++++++++++++++++++++++++-
+ 1 file changed, 48 insertions(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 4372b8b03fb03..066e92a172a32 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -7856,6 +7856,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x89da, "HP Spectre x360 14t-ea100", ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX),
- 	SND_PCI_QUIRK(0x103c, 0x89e7, "HP Elite x2 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x89f6, "HP Pavilion 15-eg2xxx", ALC287_FIXUP_HP_GPIO_LED),
-+	SND_PCI_QUIRK(0x103c, 0x89fa, "HP Pavilion Aero Laptop 13-be1xxx", ALC287_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a05, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a06, "HP Dragonfly Folio G3 2-in-1", ALC245_FIXUP_CS35L41_SPI_4_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8a0e, "HP Pavilion Laptop 15-eh2xxx", ALC287_FIXUP_HP_GPIO_LED),
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index a005546c265d0..879c465c4a7a5 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -28,6 +28,7 @@
+ #include <linux/soc/qcom/mdt_loader.h>
+ #include <linux/soc/qcom/smem.h>
+ #include <linux/soc/qcom/smem_state.h>
++#include <dt-bindings/power/qcom,rpmhpd.h>
+ 
+ #include "qcom_common.h"
+ #include "qcom_pil_info.h"
+@@ -51,6 +52,8 @@ struct qcom_pas_data {
+ 	bool decrypt_shutdown;
+ 
+ 	char **proxy_pd_names;
++	const unsigned int *proxy_pd_performance_states;
++	unsigned int num_proxy_pd_performance_states;
+ 
+ 	const char *load_state;
+ 	const char *ssr_name;
+@@ -79,6 +82,7 @@ struct qcom_pas {
+ 	struct regulator *px_supply;
+ 
+ 	struct device *proxy_pds[3];
++	const unsigned int *proxy_pd_performance_states;
+ 
+ 	int proxy_pd_count;
+ 
+@@ -167,7 +171,12 @@ static int qcom_pas_pds_enable(struct qcom_pas *pas, struct device **pds,
+ 	int i;
+ 
+ 	for (i = 0; i < pd_count; i++) {
+-		dev_pm_genpd_set_performance_state(pds[i], INT_MAX);
++		unsigned int state = INT_MAX;
++
++		if (pas->proxy_pd_performance_states)
++			state = pas->proxy_pd_performance_states[i];
++
++		dev_pm_genpd_set_performance_state(pds[i], state);
+ 		ret = pm_runtime_get_sync(pds[i]);
+ 		if (ret < 0) {
+ 			pm_runtime_put_noidle(pds[i]);
+@@ -873,6 +882,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	pas->info_name = desc->sysmon_name;
+ 	pas->smem_host_id = desc->smem_host_id;
+ 	pas->decrypt_shutdown = desc->decrypt_shutdown;
++	pas->proxy_pd_performance_states = desc->proxy_pd_performance_states;
+ 	pas->region_assign_idx = desc->region_assign_idx;
+ 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
+ 	pas->region_assign_vmid = desc->region_assign_vmid;
+@@ -908,6 +918,15 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 		goto unassign_mem;
+ 	pas->proxy_pd_count = ret;
+ 
++	if (desc->proxy_pd_performance_states &&
++	    desc->num_proxy_pd_performance_states != pas->proxy_pd_count) {
++		dev_err(&pdev->dev,
++			"proxy_pd_performance_states count %u != pd count %d\n",
++			desc->num_proxy_pd_performance_states, pas->proxy_pd_count);
++		ret = -EINVAL;
++		goto detach_proxy_pds;
++	}
++
+ 	ret = qcom_q6v5_init(&pas->q6v5, pdev, rproc, desc->crash_reason_smem,
+ 			     desc->load_state, qcom_pas_handover);
+ 	if (ret)
+@@ -1798,6 +1817,33 @@ static const struct qcom_pas_data glymur_soccp_resource = {
+ 	.needs_tzmem = true,
+ };
+ 
++static const struct qcom_pas_data hawi_cdsp_resource = {
++	.crash_reason_smem = 601,
++	.firmware_name = "cdsp.mdt",
++	.dtb_firmware_name = "cdsp_dtb.mdt",
++	.pas_id = 18,
++	.dtb_pas_id = 0x25,
++	.minidump_id = 7,
++	.auto_boot = true,
++	.proxy_pd_names = (char*[]){
++		"cx",
++		"mxc",
++		"nsp",
++		NULL
++	},
++	.proxy_pd_performance_states = (const unsigned int[]){
++		RPMH_REGULATOR_LEVEL_TURBO,
++		RPMH_REGULATOR_LEVEL_TURBO,
++		RPMH_REGULATOR_LEVEL_NOM,
++	},
++	.num_proxy_pd_performance_states = 3,
++	.load_state = "cdsp",
++	.ssr_name = "cdsp",
++	.sysmon_name = "cdsp",
++	.ssctl_id = 0x17,
++	.smem_host_id = 5,
++};
++
+ static const struct qcom_pas_data eliza_cdsp_resource = {
+ 	.crash_reason_smem = 601,
+ 	.firmware_name = "cdsp.mbn",
+@@ -1827,6 +1873,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
+ 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
+ 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
+ 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
++	{ .compatible = "qcom,hawi-cdsp-pas", .data = &hawi_cdsp_resource },
+ 	{ .compatible = "qcom,kaanapali-soccp-pas", .data = &kaanapali_soccp_resource },
+ 	{ .compatible = "qcom,milos-adsp-pas", .data = &sm8550_adsp_resource },
+ 	{ .compatible = "qcom,milos-cdsp-pas", .data = &milos_cdsp_resource },
 -- 
 2.53.0
 
