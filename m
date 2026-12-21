@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874483;
-	b=dr1ccU8pT31pPHbdS3zKi9JfDdNrPaEb1KFhOZeOBvTnjn/ovWbQGmz/TXUtLXDHxd3U
-	 F0lBTizPwPjMeglrf4ID8zoL4wzGUSIehBc7HvbHE1pGXCl3dP7PZVBz2Mnu3+UEtMuuq
-	 CFB9uvbmoOYndtumCtXkGGXNNB2GgR++04pBlW6+vj+CR7oMEdMNy68lBIAsPylllduOy
-	 1V59DnqhusZwbhGIbNBDkUteDN9H/FYxi2K1FS+EH4yBY51A30ZcLOOKmOeOzGsly+Ojj
-	 P/iV5So/4J0dLQMH0sCczYwY9hT/Nej6LwtJ8hAoSI9Jckt/kXuLyGIjPq+2EMSgdBQ==
+	t=1797874485;
+	b=t2hVD8HvyrXacAx1iascSmM+6ht0UPUrSGFWIqy3kInIrKFqoYEujXxFO2+dqDjMOs/E
+	 SmcY2tFKM7Cx1J+1NhWkjShx/oo7vgdd2n1kQjjrmT5WV4MAMnLKyNWWvsl5P6XkIFxPn
+	 wNImESx1doFk6g4uBOeUMgZCQEzQDjMkylTn5lrdY/nASyJvsZn3r5hqlSceTLd4Foyqk
+	 dVs4zlnk3lv957eknvdpbUHZp/F3cqY0OBqSUzcT12Os0iIRN5nGh9QxONZ1mAM5pDlgW
+	 PkidTouvO9+Dq26ZigNFGDTLFJQP/mQXbalVCMurz+AigibYxBqJCv5OhKx9b/BWiKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m+0hQ6rL/f9hQPbQNXLyFpE7Mazt/gylO/4BIuAAA7w=;
-	b=xPipup7m7gH4HDCghmCjHa1K0IWW1o8wEUWNJKpqPJmS1kpnV9tr7sh7FJtYyn92qQOr
-	 YHZakDcsxj+sqKkA7FegwL1UzvUK26awL0e0LbFFhUfV5xUpkSRxSB7fTNgAQALEKTwXO
-	 uxonYOwVuRBumro1WAp35jsLSqThvzP5oBlBS/A0jFBnAKUWBkdKc7mAhSUe8ZyDp45Wg
-	 V96lymdWtfzxqPxwHw8y2fi1hFooBW2x70HRj0I+q27qMQJ8yhgrkYBftDc/5EKPlRbox
-	 P4WVcAceKO57IjdPqIqUzwY24+JA8kYWfMk9g3xFPomqhKsTz0gsO16YsAxOE279Irg==
+	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	b=ftp8uAEZlC/uKPNs4mPhOYEE4nGB2ROmvr3Uvkyb+8HyDkOIdmmqJ1aYcVOaG09nCbwf
+	 r0XFqC3LO/KCuBH0K327QJGLCmQA2QkAIqjz/13fOjPJUx2YL0aKK6+Y7Xl3s4JvXTd7q
+	 bWzSaTNmsBnJXlfpScKFJJ9TyChsNYuQDNyFG47kp2yfmT4d0K9sTFmBi9HfvQfCTXNJP
+	 zv8Y+PxY6ssMakxOfQWuyED730bq4ClxEWiEURINoM2EkhbylNDfNnJVLcF1Bz6SDpyaV
+	 wP03oVbtY/3stjjH6hNjmbpUic/53/bykkT0YnNakTuSOY4nIJ0wuyI3kUOaRdVwYyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPmJS9Ah;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70FD606F3B4;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5670A60A9A6F;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CPmJS9Ah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5311F000DE;
-	Mon, 21 Dec 2026 17:34:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
+	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874483;
-	bh=m+0hQ6rL/f9hQPbQNXLyFpE7Mazt/gylO/4BIuAAA7w=;
+	s=k20260515; t=1797874485;
+	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CPmJS9AhyJw+48XdtBEJrafrbpjzvTuRNJVVAV76AnjpAfDaPWxT5GBzlaHLUxFrj
-	 AcAdfJIrrZuhhPortXQpWVTtqRyEkF+P7ZI/425iav0CPxXbDVgRZPoer2pfkp1nOD
-	 RmOIun3mBX2ylQzHUz/6rHoMIijzfIens+XRnpmfzPCHJXZ3CPheCd+MhWzx6d+92l
-	 l6EcyNiD40UOzqeFy0YUTWfap42S578YYJLlHbQDHTjHvg77T7XrPzXNJiFX9SnAoH
-	 lPv89TRHw86cJtK/1ZdY+V+oVcW5mvnQNkVQiW77ZwaxUM0sqIjGJXKiUotLr4I3Yi
-	 Q7MwNTN9cJ6Ug==
+	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
+	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
+	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
+	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
+	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
+	 4bYRkfc3CAqRQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bradford Love <brad@nextdimension.cc>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: Fabio Estevam <festevam@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	shengjiu.wang@gmail.com,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: em28xx: Fix PAL analog TV colours
-Date: Mon, 21 Dec 2026 12:00:07 -0500
-Message-ID: <20261221171316.1184659-692-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL rate residue
+Date: Mon, 21 Dec 2026 12:00:08 -0500
+Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,379 +75,266 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bradford Love <brad@nextdimension.cc>
+From: Fabio Estevam <festevam@gmail.com>
 
-[ Upstream commit 53637d9250df031946e17894dea149cefc4f9b92 ]
+[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
 
-Red/Blue chroma are swapped on PAL analog TV due to register 0x7A07
-missing in the configuration block for PAL. Copying in the setting for
-composite fixes the issue and everything decodes properly.
+fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
+divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
+hertz off their nominal rate after clk_set_rate(). For example,
+audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
 
-Signed-off-by: Bradford Love <brad@nextdimension.cc>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+This residue can make the helper exclude a valid sample-rate family,
+causing a 48 kHz stream to fail or be resampled after PLL trimming.
+Accept remainders within 100 Hz of either end of the divisor range.
+The other rate family differs by tens of kilohertz, so the tolerance
+does not make the families overlap.
+
+Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
+PLL trimming, subsequent 48 kHz playback was silently resampled.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The missing PAL television register write is a real, user-visible colour
-bug in this 7.3.6 tree, and the one-line mainline fix applies cleanly
-here.
+## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
+(upstream cc3fc99f1bce9)
 
-## Phase 1: Commit message forensics
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
+  here means it corrects an over-strict check. The commit stops the
+  helper from rejecting valid sample-rate families when an audio PLL
+  reads a few Hz off its nominal rate.
+- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
+  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
+  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
+  or Cc: stable.
+- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
+  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
+  slightly off after `clk_set_rate()`, for example 393215997 instead of
+  393216000. When that happens the whole 48 kHz family is dropped from
+  the hw constraint. The commit reports this was observed on a custom
+  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
+  playback was silently resampled, and the message says the stream could
+  also fail.
+- **1.4** This is an explicit functional bug fix. It is not a feature.
 
-**Step 1.1**
-Record: [media: em28xx] [Fix] [PAL analog TV red/blue chroma are swapped
-because decoder register 0x7A07 is never programmed on the television
-input.]
+### Phase 2: Diff analysis
+- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
+  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
+  `fsl_asoc_constrain_rates()`. Surgical.
+- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
+  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
+  The rest of the logic is unchanged: zero-rate clocks are skipped, and
+  an empty result still falls back to the original list.
+- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
+  clocks whose readback is quantized.
+- **2.4** The fix is obviously correct. `rate` is at least 8000, so
+  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
+  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
+  lists against 393216000/393215997, 361267200/361267197,
+  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
+  the same set as an exact match, and the two families never mix. The
+  worst cross-family remainder for the PLLs is 3200 Hz or more.
+  Regression risk is very low.
 
-**Step 1.2**
-Record: Tags on `53637d9250df` ("media: em28xx: Fix PAL analog TV
-colours"):
-- Signed-off-by: Bradford Love <brad@nextdimension.cc> (author)
-- Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org> (V4L
-  maintainer, committer)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, Link:,
-  or Cc: stable. That absence is expected for this review and is not a
-  negative signal.
+### Phase 3: Git history
+- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
+  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
+  cycle). SAI and XCVR started using it through 4edc98598be43 and
+  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
+- **3.2** There is no Fixes: tag. Logically the bug dates back to
+  820bcaeb1ff57, which is in this tree.
+- **3.3** The file has had no churn since. The blob in v7.3.6
+  (`7651c64bc8373`) is identical to the upstream parent, so there are no
+  prerequisites. It is a standalone single patch.
+- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
+  The patch was applied by Mark Brown, the ASoC maintainer.
+- **3.5** There are no dependencies.
 
-**Step 1.3**
-Record: On PAL analog TV, red and blue chroma are swapped because
-register `0x7A07` is absent from the PAL television configuration block.
-The author copied the composite PAL value (`0x2f`) and reported that
-decoding then works. The cover letter (`[PATCH 0/1] em28xx: Fix em2828x
-PAL TV colours`) says the same thing: a register was missed in analog-TV
-PAL setup. No stack trace, no version range, no CVE. AuthorDate
-2026-08-25, CommitDate 2026-09-08. The fix went out in the media pull
-for v7.4, which is based on 7.3-rc1, so it missed the 7.3 release
-(2026-10-18).
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
+  The thread has two messages: the patch and Mark's "Applied to
+  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
+  a fixes pull. There were no objections and no review comments.
+- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
+  and linux-sound.
+- **4.3** There is no external bug report beyond the author's own
+  observation.
+- **4.4** Not part of a series.
+- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
+  and 6.12.120 do not carry it.
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. The
-subject verb is "Fix", and the body names the wrong colours and the
-missing register.
+### Phase 5: Semantic analysis
+- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
+  has three callers. All of them call it at probe:
+  - `fsl_sai.c:1608`, with pll8k/pll11k
+  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
+  - `fsl_xcvr.c:1657`, spdif_only parts
+- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
+  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
+  computed at probe is what userspace can open.
+- **5.4** The bug is reached whenever one of these drivers probes while
+  a PLL reads a non-exact rate. That can happen through a module load or
+  a deferred probe after audio clock activity.
+  - I checked `clk-pll14xx.c` in this tree.
+    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
+    target is within range of the current m/p/s. That path produces
+    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
+  - The full search happens to land on exact readings: 393216000 with
+    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
+  - So whether the bug shows up depends on prior PLL state.
+- **5.5** No other driver repeats this exact-division pattern; the
+  helper is the single shared implementation.
 
-## Phase 2: Diff analysis
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The helper and all three callers are
+  present, so the buggy code exists here.
+- **6.2** The patch passes `git apply --check` cleanly, and the base
+  blob is identical to upstream.
+- **6.3** No other fix for this problem is present.
 
-**Step 2.1**
-Record: One file, `drivers/media/usb/em28xx/em28xx-video.c`, +1/−0.
-Function modified: `em2828X_decoder_set_std()`. Scope: single-file, one
-register write.
+### Phase 7: Subsystem
+- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
+  subsystem, but widely deployed in embedded and industrial boards.
+- **7.2** Active subsystem with steady fixes.
 
-**Step 2.2**
-Record: In the `V4L2_STD_625_50` (PAL) branch, the `EM2828X_TELEVISION`
-arm wrote `0x7A00`, `0x7A03`, `0x7A30`, `0x7A80`, `0x7A20`, `0x7A2e`,
-`0x7A53`, `0x7A5d`, `0x7A5e`, `0x7A60`, and `0x7A67`, and never wrote
-`0x7A07`. After the change it also writes `em28xx_write_reg(dev, 0x7A07,
-0x2f)` immediately after `0x7A03`. That path runs when userspace selects
-a 625-line standard and the current input's `vmux` is television.
-Composite PAL and S-Video PAL are unchanged. The NTSC
-(`V4L2_STD_525_60`) block already programs `0x7A07` once for every input
-(`0x60`) and is unchanged.
+### Phase 8: Impact and risk
+- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
+  MICFIL or XCVR.
+- **8.2** Trigger: a PLL reads non-exact at probe time because of
+  earlier rate changes or bootloader PLL settings that steer the kdiv-
+  only path. It is not triggerable by unprivileged users in a security
+  sense.
+- **8.3** Failure mode: a whole sample-rate family is silently removed.
+  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
+  degrades audio. Severity is MEDIUM: a functional audio regression with
+  no crash.
+- **8.4**
+  - Benefit: moderate. Correct rate exposure restores native 48k-family
+    playback and capture.
+  - Risk: very low. The change is 22 lines in one function, the
+    tolerance only widens acceptance by ≤100 Hz, and I verified that
+    rate families cannot overlap.
 
-**Step 2.3**
-Record: Hardware configuration bug. PAL composite already uses `0x7A07 =
-0x2f`. PAL S-Video uses `0x20`. NTSC sets `0x60` before the input split.
-Only PAL television left the register untouched, so it kept the chip
-default or a stale value from a previous standard or input. The original
-em2828X commit states analog TV is CVBS, the same signalling family as
-composite, which is why the composite value is the matching setting. The
-write corrects chroma channel order.
+### Phase 9: Synthesis
+- **For:**
+  - It fixes a real, observed bug that is visible to users.
+  - It is tiny, self-contained and applies cleanly.
+  - It went upstream through a fixes pull from the ASoC maintainer.
+  - The buggy helper has been present since v6.14 and is in this tree.
+  - There is no API or behavior change beyond correct rate admission.
+- **Against:**
+  - It is not a crash, security or corruption issue.
+  - The trigger depends on PLL state at probe time.
+  - There is a single reporter on a custom board.
+- **Stable rules:**
+  1. Correct: PASS, verified by reading the code and by arithmetic
+     simulation.
+  2. Real bug: PASS, observed by the author.
+  3. Important: PASS in its borderline form; audio streams fail or are
+     silently resampled.
+  4. Small: PASS, +22/-3 in one function.
+  5. No new feature or API: PASS.
+  6. Applies: PASS, clean.
+- **Exception category:** this is close to a hardware workaround, since
+  it tolerates fractional-PLL quantization.
 
-**Step 2.4**
-Record: The change is one line, matches an existing value in the same
-function for the same standard, and does not touch locking, allocation,
-or userspace ABI. Regression surface is the PAL television path, which
-is the path that currently decodes with swapped chroma. `git apply
---check` of `53637d9250df` against this tree succeeds.
+### Verification
+- [Phase 1] Read the commit message and the patch mail in the thread
+  mbox. No below-fold notes; tags as listed above.
+- [Phase 2] Read the diff and the in-tree function at
+  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
+  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
+  other family.
+- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
+  loop to 820bcaeb1ff57, and `git describe --contains` places that in
+  the v6.14 cycle. The file blob equals
+  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
+  4edc98598be43, b622b677d255b and daf7a173fc7c4.
+- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
+  shengjiu.wang and linux-sound as recipients. The mbox shows only
+  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
+  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
+  no stable discussion and no stable release containing the fix.
+- [Phase 5] git grep found the three callers, all in probe paths, and
+  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
+  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
+  the non-exact readback.
+- [Phase 6] `git apply --check` of the upstream patch on this tree
+  succeeds.
+- UNVERIFIED: I did not trace the exact upstream clock path by which
+  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
+  may involve board-specific or userspace-driven PLL rate changes. In
+  mainline, as in this tree, the helper only runs at probe, so in-tree
+  exposure needs a probe after the PLL was moved, or a bootloader-
+  dependent kdiv-only setting at boot.
+- UNVERIFIED: whether specific shipping boards hit this at boot.
 
-## Phase 3: Git history
-
-**Step 3.1**
-Record: `git blame -L 407,454` shows the whole PAL block, including the
-television arm that omits `0x7A07`, comes from `8e53399c63c31` ("media:
-em28xx: Add support for Empia em2828X bridge", Bradford Love, committed
-2026-03-25). That commit is an ancestor of HEAD. `git merge-base --is-
-ancestor 8e53399c63c31 v7.3` succeeds, so the bug shipped in 7.3 and is
-present in 7.3.6.
-
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `8e53399c63c31`,
-identified by blame rather than a tag. No intermediate commit in this
-tree touches `em2828X_decoder_set_std()`; `git log -L
-360,461:drivers/media/usb/em28xx/em28xx-video.c` lists only that one
-commit.
-
-**Step 3.3**
-Record: Recent history of `em28xx-video.c` is unrelated (vb2 lock, VBI
-capability check, unregister helpers). `git log --grep=PAL --
-drivers/media/usb/em28xx/` finds only the StarTech board addition. The
-colour fix is a standalone 1/1 patch, not part of a series that must be
-applied with it.
-
-**Step 3.4**
-Record: Bradford Love added the em2828X bridge (`8e53399c63c31`), the
-Hauppauge 935/955/975 boards (`1de7981b2cd49`), USB Live2, and other
-em28xx board-id work. He is the driver author for this hardware, not the
-subsystem maintainer. Hans Verkuil committed the fix.
-
-**Step 3.5**
-Record: The patch uses `em28xx_write_reg()`, `EM2828X_TELEVISION`, and
-`INPUT()`, all present in this tree. No prerequisite commit. `git merge-
-base --is-ancestor 53637d9250df HEAD` fails (exit 1), so the fix itself
-is not in this checkout. The object is in the local database, and
-mainline `em28xx-video.c` contains the extra `0x7A07 = 0x2f` line in the
-television arm with the surrounding registers unchanged.
-
-## Phase 4: Mailing list
-
-**Step 4.1**
-Record: `b4 dig -c 53637d9250df` matches patch-id
-`22be61e9a26b2a264ce4e0fb88a41753f72ec4f4` to
-https://patch.msgid.link/20260825191639.755480-2-brad@nextdimension.cc
-(lore: https://lore.kernel.org/linux-
-media/20260825191639.755480-1-brad@nextdimension.cc/). `b4 dig -a` shows
-a single revision, v1, dated 2026-08-25. The public thread is the cover
-letter plus the patch. No replies, no NAK, no requested changes. The
-committed text matches the submitted text. Hans Verkuil applied that
-version on 2026-09-08.
-
-**Step 4.2**
-Record: `b4 dig -w` recipients: Bradford Love, linux-
-media@vger.kernel.org, hverkuil+cisco@kernel.org. The V4L maintainer was
-on the To: line and is the committer.
-
-**Step 4.3**
-Record: No separate bugzilla or syzbot report. The author is the
-reporter. Severity from the author: swapped red/blue on PAL analog TV,
-corrected after programming `0x7A07`. Affected devices are the boards
-that expose `vmux == EM2828X_TELEVISION` (value 2): Hauppauge WinTV-
-HVR-935, HVR-955, and HVR-975 (`em28xx-cards.c`). HVR-935 is DVB-C/T/T2
-(PAL regions); HVR-975 has both ATSC and DVB-T; HVR-955 is ATSC, so its
-analog TV use is usually NTSC and does not hit this branch.
-
-**Step 4.4**
-Record: Cover letter is `[PATCH 0/1]`. The fix does not depend on
-another patch in a series.
-
-**Step 4.5**
-Record: A lore stable search for "em28xx PAL analog TV" does not show
-this patch being discussed or rejected. An older, different driver fix
-("media: cx25840: Fix NTSC-J, PAL-N, and SECAM standards") shows up as
-AUTOSEL material. That is a different commit and is not evidence about
-this patch.
-
-## Phase 5: Code paths
-
-**Step 5.1**
-Record: Only `em2828X_decoder_set_std()` is modified. It is static in
-`em28xx-video.c`.
-
-**Step 5.2**
-Record: Callers in this tree:
-- `video_mux()` (`em28xx-video.c:1461`), only when `dev->board.decoder
-  == EM28XX_BUILTIN`. `video_mux()` is called from `vidioc_s_input()`
-  (`VIDIOC_S_INPUT`, line 1869) and once at init (`video_mux(dev, 0)`,
-  line 2900). Init selects input 0. On the 935/955/975 boards input 0 is
-  composite (`vmux` 0), so init does not take the television arm.
-- `vidioc_s_std()` (line 1756), `VIDIOC_S_STD`, under the same
-  `EM28XX_BUILTIN` check.
-
-Both ioctls are the normal V4L2 capture path. Unprivileged users who can
-open `/dev/video*` can reach them. This is not a privilege boundary.
-
-**Step 5.3**
-Record: The function calls `em28xx_write_reg()` for the decoder register
-block, plus `dev_dbg` / `dev_err`. No locks, no allocation.
-
-**Step 5.4**
-Record: Userspace `VIDIOC_S_STD` with a 625-line norm (PAL), then
-`VIDIOC_S_INPUT` for the television input (index 2, `vmux` 2), or the
-reverse order, calls `em2828X_decoder_set_std()` with `norm &
-V4L2_STD_625_50` and `vmux == EM2828X_TELEVISION`. That is the ordinary
-analog-TV capture setup on the HVR-935 and HVR-975. At probe,
-`v4l2->norm` is set to `-1` (line 2882), which takes the NTSC branch
-because `V4L2_STD_525_60` is tested first. PAL programming happens when
-userspace sets the standard.
-
-**Step 5.5**
-Record: `0x7A07` is written in three places in this tree: NTSC common
-path `0x60`, PAL composite `0x2f`, PAL S-Video `0x20`. The PAL
-television arm is the only standard/input combination that skips it. No
-sibling driver in this diff.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: This checkout is Linux 7.3.6 (`git describe HEAD` = `v7.3.6`,
-Makefile `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6, HEAD `1a0388846138`
-"Linux 7.3.6"). The buggy PAL television block is at `em28xx-
-video.c:431-442` and does not write `0x7A07`. The bug has been in the
-tree since the em2828X support landed in v7.3.
-
-**Step 6.2**
-Record: The local function matches the patch context line for line. `git
-apply --check` exits 0. Clean apply, no rework.
-
-**Step 6.3**
-Record: No other commit in this tree's history of the file adds `0x7A07`
-on the PAL television path. `53637d9250df` is not an ancestor of HEAD.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: `drivers/media/usb/em28xx/` — USB analog/digital TV capture.
-Criticality: IMPORTANT for owners of these tuners, peripheral relative
-to the core kernel. The broken path is three Hauppauge em2828X boards,
-and only their PAL television input.
-
-**Step 7.2**
-Record: The file is still actively changed (vb2 and V4L core adaptations
-through November 2026). The decoder table itself has not been touched
-since it was added in March 2026, so the omission has been the behaviour
-for the whole life of the feature in this series.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Driver-specific and input-specific. Hauppauge WinTV-HVR-935 and
-HVR-975 users capturing PAL analog TV. Composite, S-Video, NTSC
-television, and every non-em2828X em28xx board stay on the existing
-register lists.
-
-**Step 8.2**
-Record: Trigger is deterministic, not a race: select the television
-input and a PAL/625 standard, then capture. That is the normal use of
-analog TV in PAL countries. Any process that can open the video device
-can do it. It does not require a special error path or memory pressure.
-
-**Step 8.3**
-Record: Failure mode is swapped red and blue chroma on the captured
-picture. The device still streams; the picture is the wrong colours on
-every frame, including recordings. Severity is functional and persistent
-for that mode. It is not an oops, hang, or security bug. Stable rules
-list hardware quirks and other "oh, that's not good" issues alongside
-crashes, and this is that class: a missed decoder register that makes
-the advertised analog-TV input decode incorrectly.
-
-**Step 8.4**
-Record: Benefit is correct PAL colour for the people who use this input.
-Risk is one extra register write of a value already used for PAL
-composite on the same chip, on the path that is already wrong. The ratio
-favours backporting.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For backporting:
-- Real, deterministic, user-visible bug on hardware this tree already
-  supports.
-- One line, already in mainline, applied by the V4L maintainer, tested
-  by the driver author on the hardware.
-- Applies cleanly to 7.3.6. The introducing commit is in this tree. No
-  dependencies.
-- Fits the stable rule for a hardware quirk / "oh, that's not good" bug
-  that bothers users. Under 100 lines. No new API or feature.
-
-Against:
-- Narrow population (PAL television on two or three Hauppauge models).
-- No third-party Tested-by and no public review replies.
-- Not a crash, hang, corruption of stored data, or security issue.
-- The register's meaning is not documented in-tree; correctness rests on
-  the author's hardware test and on the matching composite value.
-
-Unresolved: no datasheet in-tree for `0x7A07`, so the chroma-swap
-mechanism is the author's measurement, not an independent register
-decode. That does not outweigh the tested one-line fix.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. One register write copied from
-   the working PAL composite block; author states decoding is correct;
-   maintainer committed it; context matches this tree.
-2. Fixes a real bug that affects users? PASS. PAL analog TV on the
-   HVR-935/975 shows swapped red/blue until this write.
-3. Important issue? PASS as a hardware-configuration bug of the "oh,
-   that's not good" / hardware-quirk kind in
-   `Documentation/process/stable-kernel-rules.rst`. Severity is wrong
-   video, not a crash.
-4. Small and contained? PASS. +1 line in one function.
-5. No new features or APIs? PASS. Same ioctl behaviour, corrected
-   register programming.
-6. Can apply to the local tree? PASS. `git apply --check` succeeded.
-   Buggy code is present; the fix commit is not.
-
-**Step 9.3**
-Record: Hardware workaround for an existing driver and existing boards.
-Not a new device ID, not a new driver, not a DT or build or
-documentation change.
-
-**Step 9.4**
-This 7.3.6 tree contains the em2828X PAL television setup and is missing
-`0x7A07 = 0x2f`. Every PAL analog-TV capture on the affected Hauppauge
-boards decodes with red and blue swapped. The mainline fix is a single
-tested register write, it applies without edits, and it does not change
-any other input or standard.
+Conclusion: a small, clearly correct fix for a real audio bug in code
+this tree carries. It applies cleanly, and the regression risk is
+negligible.
 
 **YES**
 
-Verification:
-- [Phase 1] `git show 53637d9250df`: subject, body, and both Signed-off-
-  by lines match the review commit; no Fixes/Reported-by/Cc: stable
-  tags.
-- [Phase 2] Diff is one added `em28xx_write_reg(dev, 0x7A07, 0x2f)` in
-  the PAL `EM2828X_TELEVISION` arm. Local file lines 419-454 confirm
-  composite has `0x2f`, television does not, S-Video has `0x20`, NTSC
-  sets `0x60` for all inputs.
-- [Phase 2] `git apply --check` of `53637d9250df` exited 0.
-- [Phase 3] `git blame -L 407,454 -- drivers/media/usb/em28xx/em28xx-
-  video.c`: block introduced by `8e53399c63c31`. `git merge-base --is-
-  ancestor 8e53399c63c31 HEAD` and `v7.3` both succeed.
-- [Phase 3] `git merge-base --is-ancestor 53637d9250df HEAD` exits 1.
-  `git log -L 360,461:...` shows no later edit of the function in this
-  tree.
-- [Phase 3] Author history: `git log --author='Bradford Love' --
-  drivers/media/usb/em28xx/` includes the bridge and the 935/955/975
-  board commits.
-- [Phase 4] `b4 dig -c 53637d9250df` → https://patch.msgid.link/20260825
-  191639.755480-2-brad@nextdimension.cc. `b4 dig -a`: v1 only. `b4 dig
-  -w`: linux-media and hverkuil+cisco@kernel.org.
-- [Phase 4] Fetched the lore thread: cover letter plus patch, no review
-  replies. GitHub commit message matches. Mainline file snapshot shows
-  `0x7A07, 0x2f` present in the television arm (lines matching the
-  patch).
-- [Phase 4] Stable lore search returned no discussion of this patch.
-- [Phase 5] Call sites: `video_mux` at 1461 (from `vidioc_s_input` and
-  init) and `vidioc_s_std` at 1756, both gated on `EM28XX_BUILTIN`.
-  Board tables at `em28xx-cards.c` 2724-2820 set television `vmux` to 2,
-  which is `EM2828X_TELEVISION`. `em28xx_analogtv_supported()` lists the
-  three Hauppauge models.
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile 7.3.6; HEAD commit
-  "Linux 7.3.6" dated 2026-11-23. v7.3 tag is 2026-10-18. Fix CommitDate
-  is 2026-09-08 and was pulled for v7.4, so 7.3.y does not contain it.
-- [Phase 7] Path is `drivers/media/usb/em28xx/`. Stable rules read from
-  `Documentation/process/stable-kernel-rules.rst` (hardware quirk and
-  "oh, that's not good" are listed).
-- [Phase 8] Trigger is `VIDIOC_S_STD` (PAL) plus television input.
-  Failure is swapped chroma, every frame.
-- UNVERIFIED: No in-tree datasheet for register `0x7A07`; the chroma
-  effect is the author's hardware report. No third-party Tested-by on
-  the thread.
+ sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
- drivers/media/usb/em28xx/em28xx-video.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/media/usb/em28xx/em28xx-video.c b/drivers/media/usb/em28xx/em28xx-video.c
-index e708d483137e2..4231eba5be98a 100644
---- a/drivers/media/usb/em28xx/em28xx-video.c
-+++ b/drivers/media/usb/em28xx/em28xx-video.c
-@@ -431,6 +431,7 @@ static void em2828X_decoder_set_std(struct em28xx *dev, v4l2_std_id norm)
- 		} else if (INPUT(dev->ctl_input)->vmux == EM2828X_TELEVISION) {
- 			em28xx_write_reg(dev, 0x7A00, 0x32);
- 			em28xx_write_reg(dev, 0x7A03, 0x09);
-+			em28xx_write_reg(dev, 0x7A07, 0x2f);
- 			em28xx_write_reg(dev, 0x7A30, 0x2a);
- 			em28xx_write_reg(dev, 0x7A80, 0x03);
- 			em28xx_write_reg(dev, 0x7A20, 0x35);
+diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
+index 7651c64bc8373..74c6ebc0e3d9f 100644
+--- a/sound/soc/fsl/fsl_utils.c
++++ b/sound/soc/fsl/fsl_utils.c
+@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
+ }
+ EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
+ 
++/* Fractional audio PLLs may sit a few Hz off nominal */
++#define FSL_RATE_CONSTR_TOL_HZ	100
++
+ /**
+  * fsl_asoc_constrain_rates - constrain rates according to clocks
+  *
+@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
+ {
+ 	int i, j, k = 0;
+ 	u64 clk_rate[3];
++	u32 rate, rem;
+ 
+ 	*target_constr = *original_constr;
+ 	if (pll8k_clk || pll11k_clk || ext_clk) {
+@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
+ 			clk_rate[0] = clk_get_rate(pll8k_clk);
+ 			clk_rate[1] = clk_get_rate(pll11k_clk);
+ 			clk_rate[2] = clk_get_rate(ext_clk);
++			rate = original_constr->list[i];
+ 			for (j = 0; j < 3; j++) {
+-				if (clk_rate[j] != 0 &&
+-				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
+-					target_rates[k++] = original_constr->list[i];
++				if (clk_rate[j] == 0)
++					continue;
++				rem = do_div(clk_rate[j], rate);
++				/*
++				 * The audio PLLs are fractional and cannot
++				 * always reproduce their nominal rate: after
++				 * any clk_set_rate() they may sit a few Hz
++				 * off (observed on i.MX8M Plus: audio_pll1
++				 * reads 393215997 after restoring 393216000),
++				 * which must not disqualify the entire rate
++				 * family. Accept near-integer ratios; the
++				 * other family misses by tens of kHz, so a
++				 * small tolerance cannot mix families.
++				 */
++				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
++				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
++					target_rates[k++] = rate;
+ 					target_constr->count++;
+ 					break;
+ 				}
 -- 
 2.53.0
 
