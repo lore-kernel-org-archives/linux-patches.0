@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873548;
-	b=vnyw+M+HZ4XwY5aPAj8oIWaz5ArMcCi2yTRbRA7OGU7mC5EcAdQGDk+DgepSPb8MrlKV
-	 WvjZOckzLquQcV1clLfJVjlJoVi413EURc4e9ir83N8iehu4RIxca5OcbGe9ilDi4qBrH
-	 uLmXjp/PmkNbaHXXcLp+rj0GCgyBHH16QYP+/dXDkUuIgiA9ZxpxumBu3ANLV+dqdK+NN
-	 YHX5zNrL57uIlRwv8boqPfyofMPeQxQzvsFNFXGFngthBHWMIdbThYkI1tTDStu5JIRTD
-	 8wtIJbshcUJu4/nrU/ia9x38Y38OolXqX0/isdWJ+d33aB2y4PqZcb9FWOvGJ3ovA9g==
+	t=1797873550;
+	b=qkDV9JztPOdGmWFy4BmoBBaK6eNQhdAhwl7UQWwbHko05xbUSvDwK6/qtlwWYnKBk02G
+	 qWSYl7XIviGMCwPV+Kb+NosqXeOojqjrfaHqcCIB3Z4SGbFZhBX36jTpZO48q6SK2ZMCq
+	 sjQScFyaFnKQEryzBThBc71UCujXJsMrYqltnHIOb6zOSJzb1+HlQKG4njptY27791wCu
+	 lMuHqq/5bNxpxMMKGrbx0lyGaWzmmI7EWPptxyCGFtktcq2RjPBZOBfb/BNJuHQVU5Nrz
+	 zFvqw+AxUz2QT7UnjJJjmdq31ZP64Nrzb6GfZHHuclAAKOl0621Dg5AAfshH7s1Q21A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
-	b=GrigRv6LziPLIDV1yHNp2tzgv5GX1Q4iGTHpSCX5qDajG0EE+JGJwSZyJUwHLevI/VR3
-	 U/LHkNYTTYGwpxOMT09xNa+R5wux2Q91BeTS5TilC6odBEU3nwv6IYNLimySeyZuL7wpN
-	 o2H4jpfWiVQRoUELIdK+ZvEKx7AxQPPNcXtd1x9wgU2J9dbQGmsNBh3jdkhgG2SBaXAIT
-	 HXWd2ndeqKXAmlLcR7kMCAkGSjspwXhZL4dvue+INcrZkiuY1ctAmr3t3aoyBfqqznG5U
-	 YuW44Juv5PpXVHOSQatZ4L+0j6k93XDueVoA3qI5i5Vj3Q9+VJ7Kb6MY2OyTOAAU75w==
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
+	b=PXsbZvMPp83j8MVgDhRLzfIeeeflpb73J0NAhq8kwFKfEypteRiIVMoJbJHEJCuoGkn1
+	 rFhC7nJ06ONCqfevtflrXAdsuYqucBMlkMThdPpcJvJh6dZ0+VPHk7UERAAW0UhJM/aRW
+	 vJnfyeSWfrlqQ3uq02krE+QWmmnZHVtL/1cvP4R0SDB2LWnuPNI0a/N/XpOS1U8ck7wph
+	 Uvpm6AMhAKybV7cXK35v3M269WfEOw+YaEIsHw0KW3dfYW6HvshnST+3Hi9IUtrIB75Qv
+	 bNEyXCGPmU61/LUn1wTawC+7dwm4TUzkSl0HRpgQFbrAK1ite+gJ8Q38Ayt/LgpAArg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B1B606C89E;
-	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544BC606C8A8;
+	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hG+vSIYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D021F008B5;
-	Mon, 21 Dec 2026 17:19:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3DF1F000D9;
+	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873548;
-	bh=J+E1fUfZ4IF01qEIb3AhIIVJO0a2ZM5Sp3oDasofWkM=;
+	s=k20260515; t=1797873549;
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hG+vSIYjE2/mpDpkrRaSlP5/4zdMgoefXDHLTFdg3oEU3Cb3zVtggANTsSUT9IhIT
-	 EuyqU7tn7jX+2p5ek/liIAT2EvN5dfSSStSUh3XYHVhSELpTaeeC3vRa0V8i6auGAN
-	 q4N5X41WsbZ7f0ZcIL3cxXvowGcOhEUj0OnmTboQ12d4yQsjL5pgkDeOCK5bqqCMWo
-	 7HysHsnEOzgiOgLz+mFIqLxn+z+OTtqDkj6h7qgvpsa2LEedWWCcHjHne0pk/WfNqJ
-	 p96Leh0arb+BIfn6p/qA9RwOHd1/dHqmMu3aCx4uNexdeMGiMChjJnPgs4rhAMeyE+
-	 4b8435zsMKT4Q==
+	b=N7FiLqHZyb0DQvizB8ZapO6ULm6czwV3jNiQgXF+KCUdhUYVFUnuopL29mQ0uQovh
+	 XIDAbD7adTPPjupr1o337o911o/+Eud12R6eVywOGDyoyObn0Xym2v0TOM96RZg4tJ
+	 vgiPVdSJSjl/LEThWy/VWcWq5ZHWX6mdKGNKiml4iAnFjo3tgtvS2/bZaFJ5lheYS/
+	 eMBHFrBPs5nAiW9rLtaoB/7jAjUCzom8m5eccCAQ27vn759Z+rf7D0G6L9oygo9dRX
+	 9FZe9rkkh4t0aWn93QCUBvb/V2206+oacuSal6JLtzTMnVnh+Mml20UtSmxgiTjAR+
+	 cG5msKkNKXXJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin George <martinus.gpy@gmail.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Martin George <marting@netapp.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] nvme-sysfs: serialize DH-HMAC-CHAP secret updates
-Date: Mon, 21 Dec 2026 11:51:44 -0500
-Message-ID: <20261221171316.1184659-189-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/mtrr: Fix kernel-doc notation of amd_set_mtrr()
+Date: Mon, 21 Dec 2026 11:51:45 -0500
+Message-ID: <20261221171316.1184659-190-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,465 +72,282 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Martin George <martinus.gpy@gmail.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit bdd56686afbc4e84eebff90ae7be7c1c62e21c49 ]
+[ Upstream commit c8beda268a6b21910d1325584ce1d45bce4f22f0 ]
 
-dhchap_secret_store() and dhchap_ctrl_secret_store() free/replace the
-stored secret and swap ctrl->host_key / ctrl->ctrl_key, but hold
-dhchap_auth_mutex only around the key assignment; the free/replace and
-the show handlers run unlocked. Concurrent writes to the same attribute
-can thus double-free the secret or the old key, and a concurrent show()
-can read the secret as it is freed (use-after-free).
+Add ':' to arguments in kernel-doc comment to fix:
 
-Hold dhchap_auth_mutex across the whole update, and in the show handlers.
-Keep nvme_auth_stop() outside the mutex, since it waits for
-dhchap_auth_work, which itself takes dhchap_auth_mutex.
+  $ ./scripts/kernel-doc -none arch/x86/kernel/cpu/mtrr/amd.c
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'reg' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'base' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'size' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'type' not described in 'amd_set_mtrr'
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-marting@netapp.com?part=1
-Signed-off-by: Martin George <marting@netapp.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+  [ bp: Massage commit message. ]
+
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/20260915103136.171924-3-manuelebnerli@mailbox.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The DH-HMAC-CHAP sysfs handlers in this 7.3.6 tree free and replace
-secrets outside `dhchap_auth_mutex`. That is a real double-free and use-
-after-free, and the fix is small enough to backport.
+**Backport `c8beda268a6b` to the checked-out Linux v7.3.6 tree.** I
+reproduced the documentation defect on this checkout. With the original
+file, kernel-doc renders all four parameters as *undescribed* and exits
+with status 3 under `-Werror`. With the candidate’s file, it renders all
+four descriptions correctly and exits 0. The patch applies cleanly and
+changes one comment. [Local source](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:52)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [nvme-sysfs] [serialize] [hold `dhchap_auth_mutex` across DH-
-HMAC-CHAP secret updates and shows]. The verb is “serialize”; the
-message describes a concurrency bug, not a feature.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `x86/mtrr`. Action `Fix`. The stated intent is
+to correct the kernel-doc notation for `amd_set_mtrr()`. |
+| 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>`
+and `Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>`. The sole
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60915103136.171924-3-manuelebnerli@mailbox.org). No other trailers
+appear. |
+| 1.3 Body | The author gives the checker command and names the four
+parameters it flags at line 63: `reg`, `base`, `size`, and `type`. Their
+descriptions already exist, but each parameter name lacks the colon
+kernel-doc expects. The message identifies no affected release and
+reports no runtime failure. Petkov records an edit to the commit
+message. |
+| 1.4 Hidden fix | The subject accurately describes the fix. The
+additional verified consequence is that strict kernel-doc checking fails
+on this file. |
 
-**Step 1.2**
-Record:
-- Reported-by: Sashiko <sashiko-bot@kernel.org>
-- Closes: https://sashiko.dev/#/patchset/20261116100244.7824-1-
-  marting@netapp.com?part=1
-- Signed-off-by: Martin George <marting@netapp.com>
-- Reviewed-by: Christoph Hellwig <hch@lst.de>
-- Signed-off-by: Keith Busch <kbusch@kernel.org>
-- No Fixes: tag and no Cc: stable@vger.kernel.org (expected for this
-  review)
-- One reporter, an automated bot. The maintainer review is the stronger
-  signal.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: `dhchap_secret_store()` and `dhchap_ctrl_secret_store()` free
-and replace the stored secret and swap `ctrl->host_key` /
-`ctrl->ctrl_key`, but the mutex covers only the pointer assignment. Show
-handlers read the secret with no lock. Concurrent stores can double-free
-the secret or the old key. A concurrent show can read the secret while
-it is freed. `nvme_auth_stop()` stays outside the mutex because it waits
-for `dhchap_auth_work`, and that work takes the same mutex. No kernel
-version range is named. No stack trace is included.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `arch/x86/kernel/cpu/mtrr/amd.c`,
+**+4/−5**. It edits the comment above `amd_set_mtrr()`. The
+`amd_get_mtrr()` name in the hunk header is preceding context. |
+| 2.2 Before and after | Before the edit, the generated parameter
+section shows four *undescribed* entries and puts the explanatory text
+in the general description. Adding the four colons and removing one
+blank comment line puts each explanation under its parameter. |
+| 2.3 Mechanism | This is a documentation parsing error. The proposed
+`@argument:` form matches the local [kernel-doc syntax
+guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-doc.rst:74).
+|
+| 2.4 Quality | The declaration, function body, and parameter
+descriptions are identical across the two blobs. The checker and
+rendered output both verify the correction. Runtime regression risk is
+negligible. |
 
-**Step 1.4**
-Record: This is an explicit memory-safety fix, not a cleanup disguised
-as one.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `42204455f160d` converted the old comment to kernel-doc
+and introduced all four malformed entries in 2009. Ancestry checks place
+it after v2.6.31 and by v2.6.32-rc1. The first final release containing
+it was v2.6.32. It is an ancestor of local `HEAD`. |
+| 3.2 Fixes tag | None to follow. The introducing diff independently
+confirms the origin established by blame. |
+| 3.3 File history | Later changes include MTRR operations
+initialization (`f8bd9f25c9815`), vendor selection (`0340906952097`),
+and MSR access (`a415e3520545e`). The malformed comment persists through
+all three. |
+| 3.4 Author | The path-limited x86 author search through the candidate
+returned this patch alone. `MAINTAINERS` identifies signatory Borislav
+Petkov as an x86 maintainer. It does not list Manuel Ebner in that
+entry. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29553) |
+| 3.5 Prerequisites | The candidate introduces no symbol or dependency.
+Its parent’s `amd.c` blob exactly matches the local `HEAD` blob,
+`a73715d6f05c1`. |
 
-**Step 2.1**
-Record: `drivers/nvme/host/sysfs.c`, +26/−8. Functions:
-`dhchap_secret_show`, `dhchap_secret_store`, `dhchap_ctrl_secret_show`,
-`dhchap_ctrl_secret_store`. Single-file, surgical. Both attributes are
-`DEVICE_ATTR_ADMIN_RW` (mode 0600).
+### Phase 4 — Mailing lists
 
-**Step 2.2**
-Record:
-- Show handlers: previously returned `sysfs_emit()` of
-  `opts->dhchap_secret` or `opts->dhchap_ctrl_secret` with no lock.
-  After the change they copy the string into the sysfs buffer while
-  `dhchap_auth_mutex` is held, then unlock and return.
-- Store handlers: previously called `nvme_auth_stop()`, then `strcmp`,
-  `kfree_sensitive` of the old secret, pointer replace, and a snapshot
-  of `host_key`/`ctrl_key` all unlocked. The mutex covered only
-  `ctrl->host_key = key` / `ctrl->ctrl_key = key`. After the change,
-  `nvme_auth_stop()` is still first, then the mutex covers compare,
-  parse, free/replace, and the key snapshot/swap. The old key is freed
-  after unlock. Every error and same-secret path unlocks before return.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched Ebner’s September 15,
+2026 submission by patch ID. The recovered thread contains the patch and
+the tip-bot reply. `b4 dig -a` reported the bot message twice as v1. The
+author search found no later Ebner revision. The thread contains no
+objection or stable nomination. [Submission](https://patch.msgid.link/20
+260915103136.171924-3-manuelebnerli@mailbox.org) · [Reply](https://patch
+.msgid.link/178953287008.1720534.10988452891957515375.tip-bot2@tip-bot2)
+|
+| 4.2 Recipients and review | `b4 dig -w` confirmed Thomas Gleixner,
+Ingo Molnar, Borislav Petkov, Dave Hansen, H. Peter Anvin,
+`x86@kernel.org`, and the Linux kernel mailing list were included.
+Petkov signed off. The commit has no `Reviewed-by` or `Tested-by`
+trailer. |
+| 4.3 Bug reports | Ebner supplied the four diagnostics. Independently,
+Kael D’Alcamo reported the same four AMD warnings from `make W=1` in
+October 2025. This establishes impact on people building the kernel with
+extra checks. The number of affected users is unknown. [Earlier report](
+https://lore.kernel.org/all/20251005204200.191346-1-dev@kael-k.io/) |
+| 4.4 Related series | D’Alcamo’s earlier series also addressed a
+Centaur warning. Petkov requested a combined patch and a commit message.
+Ebner’s later AMD-only patch is standalone, as confirmed by the local
+parser test. [Earlier
+v2](https://lore.kernel.org/all/20251026195511.79300-1-dev@kael-k.io/) |
+| 4.5 Stable discussion | Targeted stable-list searches by subject and
+by `amd_set_mtrr` plus `kernel-doc` found no matching discussion. The
+verdict uses the local test results and patch scope. |
 
-**Step 2.3**
-Record: Synchronization fix for a double-free and a use-after-free. Two
-stores can both observe the same secret pointer and the same key
-pointer, then both free them. A show can be inside `sysfs_emit()` on
-that string while a store frees it. Moving the snapshot and the
-free/replace under the same mutex the show path takes closes those
-windows. `nvme_auth_transform_key()` copies key bytes into a new object,
-and the auth work calls it only while holding `dhchap_auth_mutex`
-(`nvme_auth_dhchap_setup_host_response` /
-`nvme_auth_dhchap_setup_ctrl_response`). Freeing the old key after the
-swap and unlock is consistent with that.
+### Phase 5 — Code semantics
 
-**Step 2.4**
-Record: The fix is obvious from the handlers. Lock is not held across
-`nvme_auth_stop()` (`cancel_work_sync` of work that takes this mutex),
-so the change does not add that deadlock. `nvme_auth_parse_key()` can
-sleep on `GFP_KERNEL`; a mutex allows that, and the parser does not take
-`dhchap_auth_mutex`. No new API, no data-structure change. Residual risk
-is low: the mutex is held a bit longer during key parse.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `amd_set_mtrr()` is the sole documented function
+affected. The patch changes no executable statement. |
+| 5.2 Callers | `amd_mtrr_ops.set` points to `amd_set_mtrr()`. The MTRR
+rendezvous handler and legacy resume handler call the `.set` operation.
+[Operations table](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:121) ·
+[Rendezvous](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/mtrr.c:118)
+· [Resume](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/legacy.c:59) |
+| 5.3 Callees | The setter reads `MSR_K6_UWCCR` with `rdmsrq()`,
+executes `wbinvd()`, and writes the register with `wrmsrq()`. All three
+calls are outside the diff. |
+| 5.4 Reachability | On the applicable AMD K6 path, an MTRR range update
+can reach the setter through `set_mtrr()` and
+`stop_machine_cpuslocked()`. The documentation defect has a separate,
+directly tested trigger: running kernel-doc on the source file. It
+requires neither K6 hardware nor access to `/proc/mtrr`. |
+| 5.5 Sibling pattern | `generic_set_mtrr()` already documents the same
+four parameters using the proposed colon syntax. [Sibling
+setter](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/generic.c:984) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1**
-Record: On the v7.3.6 tag, the unlocked show and the narrow mutex are
-attributed to `942e21c042e6f7` (“nvme: move sysfs code to a dedicated
-sysfs.c file”, 2023-06-12). The secret store itself comes from
-`f50fff73d620c` (“nvme: implement In-Band authentication”, 2022-08-02).
-Both commits are ancestors of v7.3.6. The narrow lock has been in this
-tree’s baseline since the sysfs move.
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe --exact-match HEAD` returned
+**v7.3.6**, at `1a0388846138`. Lines 55–58 contain the four malformed
+entries. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+exact candidate diff. No adjustment is required. |
+| 6.3 Equivalent fixes | The local file still reproduces the defect. A
+related local commit, `4e15b91c5b791`, corrected documentation in
+`generic.c` only. |
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The buggy pattern is the code at
-v7.3.6, confirmed by reading that version of
-`drivers/nvme/host/sysfs.c`.
+### Phase 7 — Subsystem
 
-**Step 3.3**
-Record: Recent history on this file includes `3982d186cd1eb` (“nvme-
-sysfs: use kfree_sensitive() for DH-HMAC-CHAP secrets”), which only
-changes the free function. The locking fix does not depend on it for
-correctness. No later commit touches these four handlers. Standalone,
-not a “patch X/Y” series.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The source
+implements the legacy 32-bit x86 AMD MTRR backend. The people directly
+affected by the defect are those checking or rendering its
+documentation. |
+| 7.2 Activity | The last 20 MTRR-directory commits show ongoing
+maintenance. The AMD file has eight entries in its local path history,
+with the latest changing MSR access. |
 
-**Step 3.4**
-Record: Martin George has several recent NVMe auth and fabrics fixes.
-Christoph Hellwig and Keith Busch are listed maintainers of NVM EXPRESS
-DRIVER in `MAINTAINERS`. Hannes Reinecke maintains NVM EXPRESS FABRICS
-AUTHENTICATION. The patch was reviewed by Hellwig and committed by
-Busch.
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: Needs `struct nvme_ctrl`’s `dhchap_auth_mutex`, the four sysfs
-handlers, and `nvme_auth_stop()`. All of those exist at v7.3.6.
-`nvme_auth_parse_key()` is already what the tag’s store path calls
-(`0beeca72cf21c7`). The exact upstream diff context says
-`kfree_sensitive()`; v7.3.6 still has `kfree()` on those lines. The
-logic backports with a context adjustment if that earlier free change is
-absent. No missing helper.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Source-documentation readers and builders running
+extra checks on configurations that compile `amd.c`. Kbuild includes
+this backend under `CONFIG_MTRR` and `CONFIG_X86_32`. |
+| 8.2 Trigger | An ordinary user can run the checker directly. Kbuild
+also invokes kernel-doc for in-tree C compilation with extra warnings
+enabled and passes `KDOCFLAGS` to it. [Build rule](/home/sasha/linux-
+cve/scripts/Makefile.build:170) · [KDOCFLAGS
+documentation](/home/sasha/linux-
+cve/Documentation/kbuild/kbuild.rst:180) |
+| 8.3 Severity | **LOW.** On the local file, `-none` exits 0 and prints
+four distinct diagnostics, each twice. With `-Werror`, the checker exits
+3. The patched file produces no diagnostics and exits 0 in both modes. |
+| 8.4 Trade-off | The benefit is narrow and reproducible: readable
+parameter documentation and a passing strict check. One comment hunk
+delivers it with negligible regression risk. |
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1**
-Record: `b4 dig` matched upstream
-`bdd56686afbc4e84eebff90ae7be7c1c62e21c49` to
-https://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
-Only v1. Christoph Hellwig replied “Looks good” and gave Reviewed-by:
-https://lore.kernel.org/all/20261120172742.GA1055@lst.de/. No NAK, no
-requested rewrite, no stable nomination in the replies.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** independently reported warnings,
+locally reproduced rendering and strict-check failures, verified
+corrected output, exact preimage, and clean application. **Against:**
+low severity and limited audience. A full kernel build and distribution-
+wide incidence are unverified. Neither is needed to establish the parser
+defect. |
+| 9.2 Stable criteria | **1. PASS** — verified with the local parser and
+renderer. **2. PASS** — two authors reported the warnings, and the
+generated parameter entries are defective. **3. FAIL** — low severity
+under the crash, security, corruption, or deadlock criterion. **4.
+PASS** — one comment, +4/−5. **5. PASS** — no feature or API change.
+**6. PASS** — exact patch applies to v7.3.6. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit. Here
+the corrected output and strict-check result demonstrate a concrete
+benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Backport the patch as written to this checkout. |
 
-**Step 4.2**
-Record: To linux-nvme@lists.infradead.org. Cc: hch@lst.de,
-kbusch@kernel.org, sagi@grimberg.me, hare@kernel.org. Those are the NVMe
-and auth maintainers.
+### Verification
 
-**Step 4.3**
-Record: Reported by Sashiko and closed against a sashiko.dev patchset
-URL. The lore copy did not include a crash log or a reproducer. The race
-is visible in the v7.3.6 source, so the report is not the only evidence.
-
-**Step 4.4**
-Record: Single patch, not a multi-patch series. `b4 dig -a` shows only
-v1.
-
-**Step 4.5**
-Record: The stable-list search URL returned 404. No stable discussion
-was retrieved.
-
-## Phase 5: Code semantics
-
-**Step 5.1**
-Record: `dhchap_secret_show`, `dhchap_secret_store`,
-`dhchap_ctrl_secret_show`, `dhchap_ctrl_secret_store`.
-
-**Step 5.2**
-Record: These are device-attribute callbacks. `sysfs_kf_seq_show()`
-calls `ops->show`, and `sysfs_kf_write()` calls `ops->store`. kernfs
-locks `of->mutex` on that open file only, so two opens of the same
-attribute run concurrently. Callers are root (mode 0600) reads and
-writes of the controller `dhchap_secret` and `dhchap_ctrl_secret`
-attributes. Process context, not IRQ.
-
-**Step 5.3**
-Record: Store calls `nvme_auth_stop()` (`cancel_work_sync` of
-`dhchap_auth_work`), `nvme_auth_parse_key()`, `kfree_sensitive`/`kfree`,
-`nvme_auth_free_key()`, and `queue_work` of `dhchap_auth_work`. The work
-takes `dhchap_auth_mutex` around host and controller response setup.
-Show calls `sysfs_emit()`.
-
-**Step 5.4**
-Record: Reachable from userspace sysfs on a live NVMe controller when
-`CONFIG_NVME_HOST_AUTH` is set and a secret is already installed. Store
-returns `-EINVAL` when the corresponding secret pointer is NULL, so this
-path is secret rotation, not first-time provisioning. An admin reader
-during a rotation is enough for the use-after-free. Two overlapping
-writes are enough for the double-free.
-
-**Step 5.5**
-Record: The same hole is duplicated for the host secret and the
-controller secret, and the patch fixes both. Target configfs has its own
-secret handling and is not this host sysfs path.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`. `Makefile` is `VERSION
-= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. At the v7.3.6 tag, both show
-handlers emit the secret with no lock, and both store handlers free and
-replace it before taking `dhchap_auth_mutex` only for the key pointer
-write. The bug is in this tree. It dates from the 2022–2023 auth sysfs
-code, which is contained in v7.3.6.
-
-**Step 6.2**
-Record: The handlers, mutex, and `nvme_auth_stop()` match what the patch
-expects. Against the v7.3.6 tag the hunk context differs where that tag
-still uses `kfree()` and the submitted diff uses `kfree_sensitive()`.
-That is a trivial context fix. On the branch state that already contains
-the `kfree_sensitive()` conversion, the diff matches.
-
-**Step 6.3**
-Record: No other commit in this tree’s history of
-`drivers/nvme/host/sysfs.c` widens this mutex. The v7.3.6 tag does not
-contain the fix (`git merge-base --is-ancestor` of the fix against
-`v7.3.6` is false).
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: NVMe host sysfs / in-band DH-HMAC-CHAP authentication.
-Criticality: IMPORTANT for NVMe-oF hosts that use authentication,
-peripheral for everyone else. Gated by `CONFIG_NVME_HOST_AUTH`.
-
-**Step 7.2**
-Record: `drivers/nvme/host/sysfs.c` is still changing (timeouts, diag
-attributes, auth permissions). The buggy lock scope itself has been
-stable since 2023.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific and driver-specific. NVMe controllers with host
-authentication enabled. Attributes are mode 0600, so the actor is root.
-
-**Step 8.2**
-Record: Trigger is a concurrent read and write, or two writes, of
-`dhchap_secret` or `dhchap_ctrl_secret` while a secret is already set.
-Ordinary sysfs concurrency, not a single-instruction race. Not reachable
-by an unprivileged user in this tree.
-
-**Step 8.3**
-Record: Double-free of the secret string or the old `nvme_dhchap_key`,
-and use-after-free of the secret string in `sysfs_emit()`. Failure mode
-is kernel memory corruption and a likely oops. Severity: HIGH.
-
-**Step 8.4**
-Record: Benefit is high for hosts that rotate or display these secrets:
-it removes a memory-corruption crash in the auth control path. Risk is
-low: one file, lock scope extended, deadlock with `cancel_work_sync`
-left unchanged. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real double-free and use-after-free; code is in v7.3.6; fix is
-small and local; maintainer reviewed it as “Looks good”; Keith Busch
-applied it; deadlock with the auth work is explicitly preserved; both
-secret attributes are fixed together.
-
-Against: root-only and `CONFIG_NVME_HOST_AUTH` only; trigger needs
-overlapping sysfs operations on an existing secret; the bot report has
-no public crash dump in the thread; exact patch context needs `kfree`
-versus `kfree_sensitive` adjusted if applied to the plain v7.3.6 tag.
-
-Unresolved: stable-list archive search returned 404, so prior stable
-discussion was not confirmed. That does not change the code-level
-finding.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The lock movement matches the
-   race, and an NVMe maintainer reviewed it. No separate Tested-by tag.
-2. Fixes a real bug that affects users? PASS. Concurrent admin sysfs
-   access corrupts memory on the v7.3.6 handlers.
-3. Important issue? PASS. Double-free and use-after-free, severity HIGH.
-4. Small and contained? PASS. +26/−8, one file, four functions.
-5. No new features or APIs? PASS. Same attributes and same mutex.
-6. Can apply to the local tree? PASS. Handlers and mutex exist at
-   v7.3.6. Context adjustment only if `kfree_sensitive()` is not already
-   in the file.
-
-**Step 9.3**
-Record: No device-ID, quirk, devicetree, build, or documentation
-exception. It qualifies as a normal memory-safety bugfix.
-
-**Step 9.4**
-This should be backported to this 7.3.6 tree. The unlocked free/replace
-is present here, the mutex it needs is already here, and the patch only
-closes that race.
-
-Verification:
-- [Phase 1] Parsed the supplied message: Reported-by Sashiko, Closes
-  sashiko.dev, Reviewed-by Christoph Hellwig, Signed-off-by Martin
-  George and Keith Busch. No Fixes: tag and no Cc: stable.
-- [Phase 2] Diff is `drivers/nvme/host/sysfs.c`, +26/−8. Show paths take
-  `dhchap_auth_mutex` around `sysfs_emit`. Store paths take it around
-  compare, parse, free/replace, and key swap, and still call
-  `nvme_auth_stop()` before the lock.
-- [Phase 2] Read current handlers at `drivers/nvme/host/sysfs.c` lines
-  816–946 and `nvme_auth_stop()` at `drivers/nvme/host/auth.c` lines
-  1075–1078. `nvme_auth_stop()` is
-  `cancel_work_sync(&ctrl->dhchap_auth_work)`.
-- [Phase 2] Auth work uses `ctrl->host_key` / `ctrl->ctrl_key` only
-  inside `dhchap_auth_mutex` (`auth.c` 826–828 and 873–885).
-  `nvme_auth_transform_key()` copies into a new key
-  (`drivers/nvme/common/auth.c` 320–350). `nvme_auth_parse_key()` does
-  not take this mutex (`auth.c` 488–510).
-- [Phase 3] `git blame` on v7.3.6: unlocked show/store and the narrow
-  mutex come from `942e21c042e6f7`. Original store added in
-  `f50fff73d620c` (2022-08-02). Both are ancestors of `v7.3.6`.
-- [Phase 3] `git show v7.3.6:drivers/nvme/host/sysfs.c`: show has no
-  lock; store frees the secret and snapshots the key before `mutex_lock`
-  / assignment / `mutex_unlock` / `nvme_auth_free_key`.
-- [Phase 3] `git log --oneline -30 -- drivers/nvme/host/sysfs.c`:
-  `3982d186cd1eb` is the `kfree_sensitive()` change only. No follow-up
-  locking fix after this change on that file.
-- [Phase 3] `MAINTAINERS` NVM EXPRESS DRIVER: Keith Busch, Jens Axboe,
-  Christoph Hellwig, Sagi Grimberg. Fabrics auth: Hannes Reinecke.
-- [Phase 4] `b4 dig -c bdd56686afbc4e84eebff90ae7be7c1c62e21c49` found h
-  ttps://lore.kernel.org/all/20261118100347.14832-1-marting@netapp.com/.
-  `b4 dig -a`: v1 only. `b4 dig -w`: linux-nvme plus hch, kbusch, sagi,
-  hare.
-- [Phase 4] Fetched Christoph’s reply: “Looks good” and Reviewed-by. No
-  NAK.
-- [Phase 4] Stable-list query URL returned 404. UNVERIFIED: whether
-  stable@ discussed this patch.
-- [Phase 5] `fs/sysfs/file.c`: `sysfs_kf_seq_show` calls `ops->show`,
-  `sysfs_kf_write` calls `ops->store`. kernfs locks per-open-file
-  `of->mutex` (`fs/kernfs/file.c`), so separate opens are concurrent.
-- [Phase 5] `DEVICE_ATTR_ADMIN_RW` is mode 0600
-  (`include/linux/device.h` lines 255–262). In v7.3.6 these attributes
-  use that macro (`d13aa384a56ed`).
-- [Phase 6] `git describe HEAD`: `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. `dhchap_auth_mutex` exists in
-  `v7.3.6:drivers/nvme/host/nvme.h`. Fix commit is not an ancestor of
-  tag `v7.3.6`.
-- [Phase 8] Failure mode from the v7.3.6 store/show code: double-free
-  and use-after-free on admin sysfs access. Severity HIGH.
-- UNVERIFIED: no runtime reproducer was executed in this tree, and the
-  sashiko report body was not fetched.
+- **Phase 1.** A path-limited subject search identified
+  `c8beda268a6b21910d1325584ce1d45bce4f22f0`. Its Git message confirmed
+  the subject, diagnostic text, editor’s note, and trailers.
+- **Phase 2.** `git show --numstat`, a preimage-to-postimage diff, and
+  numbered source inspection established the scope. Kernel-doc `-none`,
+  `-none -Werror`, and `-rst -function amd_set_mtrr` were run against
+  the checkout and candidate blob.
+- **Phase 3.** Line-limited blame, the introducing diff, tagged ancestry
+  checks, path-limited file and author histories, `MAINTAINERS`, and
+  blob IDs established origin, authorship context, and prerequisites.
+- **Phase 4.** Direct web retrieval failed. `b4 dig -c`, `-a`, `-w`, and
+  `-m` recovered the submission, revision information, recipients, and
+  thread. Public-inbox queries recovered the independent report and
+  earlier review. The stable subject query returned `404 No results
+  found`.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced the operations table, both indirect callers,
+  the setter’s hardware operations, and the sibling notation.
+- **Phase 6.** The Makefile version, exact tag, `HEAD` blob, path
+  history, parser reproduction, and `git apply --check` verified local
+  applicability. The checkout was left untouched.
+- **Phase 7.** The x86 and MTRR Makefiles, legacy backend selection,
+  maintainer entry, and last 20 subsystem commits established scope and
+  activity.
+- **Phase 8.** The Kbuild recipe, `KDOCFLAGS` documentation, checker
+  exit statuses, and rendered parameter sections established the trigger
+  and severity. No full kernel build was run.
+- **Phase 9.** The local stable rules and the requested documentation
+  exception were checked against the measured effect. Initial sandbox
+  commands failed because `/tmp` had exhausted its inodes. The
+  repository checks succeeded on retry, with the patched file tested in
+  memory.
 
 **YES**
 
- drivers/nvme/host/sysfs.c | 34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ arch/x86/kernel/cpu/mtrr/amd.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-index e26ef4d44de2e..b9a4b8f4b2d8a 100644
---- a/drivers/nvme/host/sysfs.c
-+++ b/drivers/nvme/host/sysfs.c
-@@ -817,10 +817,16 @@ static ssize_t dhchap_secret_show(struct device *dev,
- {
- 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
- 	struct nvmf_ctrl_options *opts = ctrl->opts;
-+	int ret;
+diff --git a/arch/x86/kernel/cpu/mtrr/amd.c b/arch/x86/kernel/cpu/mtrr/amd.c
+index a73715d6f05c1..9e440e30c1796 100644
+--- a/arch/x86/kernel/cpu/mtrr/amd.c
++++ b/arch/x86/kernel/cpu/mtrr/amd.c
+@@ -51,11 +51,10 @@ amd_get_mtrr(unsigned int reg, unsigned long *base,
  
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (!opts->dhchap_secret)
--		return sysfs_emit(buf, "none\n");
--	return sysfs_emit(buf, "%s\n", opts->dhchap_secret);
-+		ret = sysfs_emit(buf, "none\n");
-+	else
-+		ret = sysfs_emit(buf, "%s\n", opts->dhchap_secret);
-+	mutex_unlock(&ctrl->dhchap_auth_mutex);
-+
-+	return ret;
- }
- 
- static ssize_t dhchap_secret_store(struct device *dev,
-@@ -842,24 +848,27 @@ static ssize_t dhchap_secret_store(struct device *dev,
- 		return -ENOMEM;
- 	memcpy(dhchap_secret, buf, count);
- 	nvme_auth_stop(ctrl);
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (strcmp(dhchap_secret, opts->dhchap_secret)) {
- 		struct nvme_dhchap_key *key, *host_key;
- 		int ret;
- 
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
-+			mutex_unlock(&ctrl->dhchap_auth_mutex);
- 			kfree_sensitive(dhchap_secret);
- 			return ret;
- 		}
- 		kfree_sensitive(opts->dhchap_secret);
- 		opts->dhchap_secret = dhchap_secret;
- 		host_key = ctrl->host_key;
--		mutex_lock(&ctrl->dhchap_auth_mutex);
- 		ctrl->host_key = key;
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(host_key);
--	} else
-+	} else {
-+		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		kfree_sensitive(dhchap_secret);
-+	}
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-@@ -874,10 +883,16 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
- {
- 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
- 	struct nvmf_ctrl_options *opts = ctrl->opts;
-+	int ret;
- 
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (!opts->dhchap_ctrl_secret)
--		return sysfs_emit(buf, "none\n");
--	return sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
-+		ret = sysfs_emit(buf, "none\n");
-+	else
-+		ret = sysfs_emit(buf, "%s\n", opts->dhchap_ctrl_secret);
-+	mutex_unlock(&ctrl->dhchap_auth_mutex);
-+
-+	return ret;
- }
- 
- static ssize_t dhchap_ctrl_secret_store(struct device *dev,
-@@ -899,24 +914,27 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
- 		return -ENOMEM;
- 	memcpy(dhchap_secret, buf, count);
- 	nvme_auth_stop(ctrl);
-+	mutex_lock(&ctrl->dhchap_auth_mutex);
- 	if (strcmp(dhchap_secret, opts->dhchap_ctrl_secret)) {
- 		struct nvme_dhchap_key *key, *ctrl_key;
- 		int ret;
- 
- 		ret = nvme_auth_parse_key(dhchap_secret, &key);
- 		if (ret) {
-+			mutex_unlock(&ctrl->dhchap_auth_mutex);
- 			kfree_sensitive(dhchap_secret);
- 			return ret;
- 		}
- 		kfree_sensitive(opts->dhchap_ctrl_secret);
- 		opts->dhchap_ctrl_secret = dhchap_secret;
- 		ctrl_key = ctrl->ctrl_key;
--		mutex_lock(&ctrl->dhchap_auth_mutex);
- 		ctrl->ctrl_key = key;
- 		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		nvme_auth_free_key(ctrl_key);
--	} else
-+	} else {
-+		mutex_unlock(&ctrl->dhchap_auth_mutex);
- 		kfree_sensitive(dhchap_secret);
-+	}
- 	/* Start re-authentication */
- 	dev_info(ctrl->device, "re-authenticating controller\n");
- 	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+ /**
+  * amd_set_mtrr - Set variable MTRR register on the local CPU.
+- *
+- * @reg The register to set.
+- * @base The base address of the region.
+- * @size The size of the region. If this is 0 the region is disabled.
+- * @type The type of the region.
++ * @reg: The register to set.
++ * @base: The base address of the region.
++ * @size: The size of the region. If this is 0 the region is disabled.
++ * @type: The type of the region.
+  *
+  * Returns nothing.
+  */
 -- 
 2.53.0
 
