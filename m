@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873578;
-	b=Bbdj21lXuYg40hIMftfQQFFvMEe3DF4UaonPdQ+VcKX3fcXdrP0NAFSe/hL7m3eT9Nfd
-	 uZ9t1hDhM6f6fT2plMOCJslKGp71OfO2a5o2HUEiLok6diDcapEKwoy3759a1kRnIxZxR
-	 ZqkYRN0Wb0fhL4wOUVGo+f/arAq8BgjrjwAPG4x0GyyZ+whZBD3pSA6yxzTevo4xkvzx8
-	 3ZqAuILYxGZyobQrSO9OCsLg9O9N+ikqJXK+np4EZpoT+DiCCVWpTvyE0zhsAo4eAfOXw
-	 pS47u/hF0+T7Vfs/lu20kVz2FWgrwntMKHJ2YBX/iatajf7FujzLiMZK1alIENo5XKw==
+	t=1797873579;
+	b=xWTtOP5yjvgOelN2t33zAIJpu1Nl2omukD1eRDVsd/IHkCU45LI+0CWgzaph58AWqElh
+	 FSkDrY1MdnGqgCmQooMvdZxUpgxcP2B9MBO6igULhJZTS7yztP3mZ7nBmlWO6NEPj4dY7
+	 R83eInEkSoVenyomVo7whHzirwOGrZsAVdOxP1lgAa5b9tq2MfQSJlAWiLi63rHAOav6e
+	 4JuuOwTQ5L7ERLhImJfDdmawm8x2bQjwWxxueZUL9sK3S6DA4RJVUYMX2NY0Fk/NrELqq
+	 gnt/knRRAqo0InydKJn4ZuYnXl/UlgBRFEr3u//m+QkBElyImBxcHIXE8IX1L13PMjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zHsftVLaKV48+FirKxu9jEaaaecsiZtSqqDyrP6Pf7w=;
-	b=u1ntZO6HO2iNrES6p4RKTGo43zYqwYquRZ6NQdfnz2epdiLq6dl6RnGqNVScUktsiJ5P
-	 71T+TgLfgAT9QyfpWyRvbGktjyGvkUlc6b0m5HA8XSMjVFE9wDzwFxBOX5oKYdm585L1m
-	 VIvsyv5pLjejyhZ0Fh9USLX6zN5fgqs2ocSpmoRMQjC325WxSveJDYbCtf9sQfH62ZKHX
-	 Mi9SKGjklabDSpI7dk2zx+DqVmTOyGbuKAO0x2ITpHq704wxGE6eyLJKoPSumAY8NadGB
-	 utDXwYb0sA1Q0eJ4Zm/Ysfy076l+VSjoqtxSQefz6gDkeh9YILzkog+OTnwjv+RJxGA==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
+	b=kZ4/mZiFMrpwv4gs/IkxBy2anBBwnpgTGt54wRMxI74KOIT2lgBW/p9lPRt/9D9AV1fl
+	 pWC8O+CHNGlzG/BruEddgZxJkgPu7u8nBpRTTV4dS+JaVOuxQwjlljJzV31WCwLykbBAi
+	 IfFYlGCkXmqzvfwxFTV8lUyQ0Ft78YmTq5jYr+C1t2s+0gkqUISvU70kYf+9Zl8V9A6+e
+	 g7nIXEHTmUfpSn1fbRTDYvDChdSqh9XjcUOu5JYPWjxWl/eQAcOpUggsgP84uvPwNXPCI
+	 hnfH7UnNouSt41lxwkmlw2QJ9Gi38WTMDa13P4+l7iI/CqfsO4GXXqh3Gd0Kiv/dAXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sna96hpG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BAE609315A;
-	Mon, 21 Dec 2026 17:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D204A6093171;
+	Mon, 21 Dec 2026 17:19:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sna96hpG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E3DB1F008B3;
-	Mon, 21 Dec 2026 17:19:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Bb3mLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B5821F008B5;
+	Mon, 21 Dec 2026 17:19:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873578;
-	bh=zHsftVLaKV48+FirKxu9jEaaaecsiZtSqqDyrP6Pf7w=;
+	s=k20260515; t=1797873579;
+	bh=Lu9OgbpKx2B+YxFSPvvT0cVVrmwpY3OXeoqyavzrrbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sna96hpGt0rIWtsJ26SHT3WhBC3wPgwWrcM8By3dLvLqZNx7cuAgBfEa9D60G916E
-	 pVKEAVlYUyXbj3EjNNJvX3fyyGH6okv8sw8wwIoLn0GI6Avw7PpdaKzB+48u4Wz5Uo
-	 rk/UmzsZkQhf7jnX8EriivkhoD9lQhbV2y1GobatnyX9KXmsTEkfNyMiwkB3XvCMHm
-	 xjoI2QA/M7d9dnKpcX9vxEL/ydT/+P2uJuDv6esX1tuPTbGNsLAOD8RrxPZUtzhDzz
-	 KYMecU9pHmKoIzSMFuXh1orjtMoQApm0f3Grau0wGQ4bZrBX9IZykHAwNcQBm14fkw
-	 x31s++3JD/xHg==
+	b=j+Bb3mLrolcpBVhJcJlBSOK60Zll+b4Jt+YfXowOsCf+g4Chbvb5UNDIgbEXR5Pfb
+	 zdaGVnkznYnov0pGZY+qAmwW6j2xlI3FuuSH4sZE1OnEabzEoBZJzN2zBVTNymHGHa
+	 JTyPvxfRJ4PKdmca0JmUseexi8xNA0teSjcOz7mFCHkV4EjTIXvf9ResFVrhEmPEOs
+	 0dnfSGk+i74d3T4NklpntRKq2HVTJjxA2VaqvMYIYcMQjdQl4GkgFb+nEzF9eezx81
+	 haVbdfYCyqVWzBBGfGDpml9jYYbqCIZRKh/UvGJ2RUfJKmsbPMX6v/vTJlG9GF9ot3
+	 TkjktVOM8ygBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>,
+	Werner Sembach <wse@tuxedocomputers.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	stefanr@s5r6.in-berlin.de,
-	linux1394-devel@lists.sourceforge.net,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] firewire: cdev: use kzalloc_flex() to allocate structure with byte array
-Date: Mon, 21 Dec 2026 11:51:59 -0500
-Message-ID: <20261221171316.1184659-204-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/tuxedo: Set HID report ID on success
+Date: Mon, 21 Dec 2026 11:52:00 -0500
+Message-ID: <20261221171316.1184659-205-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,248 +66,337 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Aaron Erhardt <aer@tuxedocomputers.com>
 
-[ Upstream commit 8487a3a876eea696f1eaf4b477d2e9cc336bc436 ]
+[ Upstream commit b6bdd22c3b92abe6f192ab533b843b52346a7640 ]
 
-Some event structures have a trailing flexible array member of bytes to
-store event-specific data. Use kzalloc_flex() to allocate the structure
-together with storage for the flexible array member.
+While not strictly necessary due to the synchronous handling of HID
+requests, it is better to set the ID of the HID report before
+returning the buffer. This also better complies with the HID spec and
+avoids problems with userspace tools expecting a report ID.
 
-Link: https://lore.kernel.org/r/20260928125718.50974-4-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Reviewed-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+Link: https://patch.msgid.link/20261007080202.81694-3-aer@tuxedocomputers.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: firewire: cdev: use kzalloc_flex() to allocate
-structure with byte array
+I'm leaving `/tmp/tux-dig/v1.mbox` and `v2.mbox` in place because I
+didn't create them. My two scratch files are removed.
 
-**Tree:** v7.3.6 (`git describe HEAD`). **Upstream:** mainline
-8487a3a876eea, patch 3/3 of Takashi Sakamoto's series. Patches 1/3 and
-2/3 are b1790574d374a (cdev) and a core-transaction.c conversion.
+## Phase 1: Commit message forensics
 
-The commit is worded as an API cleanup, but it closes a real bug. The
-old `kmalloc()` in `iso_callback()` copies 4 bytes of uninitialized
-kernel heap to userspace with every isochronous interrupt event, on
-every 64-bit architecture.
+**Step 1.1, subject.** Record: subsystem is `platform/x86/tuxedo`
+(TUXEDO NB04 virtual HID LampArray driver). The verb is "Set", for
+setting `buf[0]` to the report ID on a successful HID raw request.
 
-## Phase 1: Commit message
+**Step 1.2, tags.** Record:
+- Reviewed-by: Werner Sembach, who wrote the driver.
+- Reviewed-by and Signed-off-by: Ilpo Järvinen, the platform/x86
+  maintainer.
+- Signed-off-by: Aaron Erhardt, the author and now the TUXEDO maintainer
+  (f179daadefce0).
+- Link: patch.msgid.link/20261007080202.81694-3, which is patch 3 of the
+  series.
+- There is no Fixes:, Reported-by:, or Cc: stable tag.
 
-- **1.1 Subject.** Subsystem `firewire: cdev:`. Verb "use". It reads as
-  an API conversion with no claimed fix.
-- **1.2 Tags.** There is one `Link:` to the patch posting and the
-  author's own SoB. The author is the FireWire maintainer. There are no
-  Reported-by, Tested-by, Reviewed-by, Fixes or Cc: stable tags.
-- **1.3 Body.** It says the event structures end in a byte flexible
-  array and that `kzalloc_flex()` allocates them. No bug, symptom or
-  version is mentioned.
-- **1.4 Hidden fix?** Yes. Switching `kmalloc` to `kzalloc` zeroes the
-  bytes that `iso_callback()` never writes. Phase 2 shows that some of
-  those bytes reach userspace.
+**Step 1.3, body.** Record: the author says the change is "not strictly
+necessary due to the synchronous handling", but that it follows the HID
+spec better and "avoids problems with userspace tools expecting a report
+ID". The v4 cover letter adds that new userspace tooling and a WIP
+generic LampArray driver "uncover[ed] some problems". The author
+describes the symptom (userspace tools get the wrong report ID) but not
+the mechanism.
+
+**Step 1.4, hidden fix?** Record: yes. Phase 2 shows that the "not
+strictly necessary" framing is wrong for the hidraw path.
 
 ## Phase 2: Diff analysis
 
-- **2.1 Inventory.** One line changed in `drivers/firewire/core-cdev.c`,
-  in `iso_callback()`. It is a single-line surgical change.
-- **2.2 Before and after.**
-  - Before: `kmalloc(sizeof(*e) + header_length)`. The code fills
-    `interrupt.{type,closure,cycle,header_length}` and `memcpy`s
-    `header_length` bytes into `interrupt.header`.
-  - `queue_event()` then queues `&e->interrupt` with size
-    `sizeof(e->interrupt) + header_length`, and `dequeue_event()` copies
-    that to userspace with `copy_to_user()`.
-  - After: the buffer is allocated zeroed.
-- **2.3 Bug mechanism: uninitialized data, a kernel heap infoleak.**
-  - `struct fw_cdev_event_iso_interrupt` is `{__u64 closure; __u32 type;
-    __u32 cycle; __u32 header_length; __u32 header[];}`.
-  - I compiled a check against this tree's uapi header on x86_64:
-    `sizeof` is 24, `offsetof(header)` is 20, `sizeof(*e)` is 72 and
-    `interrupt` sits at offset 48.
-  - The bytes written are 0 to 20+header_length. The bytes copied to
-    userspace are 0 to 24+header_length.
-  - So the last 4 bytes copied out are uninitialized slab memory. They
-    still lie inside the allocation (48+24+hl = 72+hl), so this is an
-    infoleak, not an OOB read.
-  - This happens on every ISO interrupt event on any 64-bit arch where
-    `__u64` is 8-byte aligned. On i386 `sizeof` is 20, so there is no
-    padding.
-  - Stefan Richter fixed the same bug class, with Cc: stable, in
-    790198f74c9d1 ("fix user memory corruption (i386 userland on amd64
-    kernel)"). That one leaked 4 bytes of stack through the padding of
-    `fw_cdev_event_bus_reset`.
-- **2.4 Quality.** The change is obviously safe as far as zeroing goes.
-  There is one wrinkle:
-  - `header` is a `__u32[]` and `header_length` counts bytes. So
-    `kzalloc_flex(*e, interrupt.header, header_length)` allocates `72 +
-    4*header_length`, four times the header storage actually needed.
-  - Patch 2/3 of the same series uses `DIV_ROUND_UP(len, sizeof(u32))`
-    correctly; this patch does not. The subject's "byte array" is wrong.
-  - The over-allocation is wasteful but harmless. `header_length` is at
-    most `header_storage_size`, which is `PAGE_SIZE` for cdev contexts.
-    With 4K pages the worst case is about 16.4K (an order-3 page
-    allocation) instead of about 4.2K, using GFP_KERNEL in workqueue
-    context.
-  - Mainline and linux-next (FETCH_HEAD of 2026-11-27) still carry it
-    unchanged.
+**Step 2.1.** Record: one file, about +22/−9 lines, in one function,
+`tux_ll_raw_request()`. It is a surgical change.
+
+**Step 2.2.** Record: every `return handle_X(...)` becomes `ret =
+handle_X(...); break;`, and the function ends with `if (ret > 0) buf[0]
+= reportnum; return ret;`. Every path that returned early with -EINVAL
+still does. If no report ID matches, the function still returns -EINVAL.
+The only behavioral change is that `buf[0]` is written on success.
+
+**Step 2.3, bug mechanism.** Record: category is uninitialized data plus
+a broken documented ABI. I checked `hidraw_get_report()`
+(drivers/hid/hidraw.c:227-250) in this tree:
+- It allocates the buffer with `kmalloc(count)`, which does not zero it.
+- It reads the report number into a local variable only, so `buf[0]` is
+  never filled.
+- It calls `__hid_hw_raw_request()`, which goes straight to
+  `tux_ll_raw_request()`.
+- It then does `copy_to_user(buffer, buf, len)`.
+
+The two GET handlers, `handle_lamp_array_attributes_report` and
+`handle_lamp_attributes_response_report`, fill every field of their
+`__packed` structs except `report_id`, which is declared `const u8` and
+never written. So HIDIOCGFEATURE returns:
+- one byte of uninitialized kernel heap in byte 0 (a 1-byte infoleak,
+  the kind KMSAN reports as kernel-infoleak), and
+- the wrong report ID, where 0x01 or 0x03 was expected.
+
+`Documentation/hid/hidraw.rst:127` says "The returned report buffer will
+contain the report number in the first byte". `usbhid_get_raw_report()`
+honors that with `buf[0] = report_number`.
+
+**Step 2.4, fix quality.** Record: obviously correct. Every handler
+returns either `sizeof(*rep)` (>0) or a negative errno, so the `ret > 0`
+check is exact. On SET requests `buf[0]` already holds `reportnum`,
+because hidraw takes the report number from `buf[0]`, so the write
+changes nothing there. No locking or API change is involved. Regression
+risk is close to nil.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The `memcpy`/`queue_event` sizing comes from
-  97c18b7fd6df4a (Stefan Richter, 2009). The `kmalloc` line was last
-  touched by f62ec13e8b696 (2024), which only changed GFP_ATOMIC to
-  GFP_KERNEL. So the leak has existed for over 15 years and is present
-  in this tree.
-- **3.2 Fixes: tag.** There isn't one.
-- **3.3 File history.** Recent upstream changes are iso_resource
-  refactors, the mutex conversion and patch 2/3 (b1790574d374a). None of
-  them is a prerequisite; this hunk only touches `iso_callback()`.
-- **3.4 Author.** Takashi Sakamoto is the FireWire maintainer and
-  applied the series himself.
-- **3.5 Dependencies.** It needs `kzalloc_flex()`, which is present in
-  this tree (`include/linux/slab.h:1159`). `git apply --check` succeeds
-  with offset -18.
+**Step 3.1, blame.** Record: all 49 lines of `tux_ll_raw_request` come
+from cfd84b3f419bf, "Add virtual LampArray for TUXEDO NB04 devices",
+which is in v6.16 (`platform-drivers-x86-v6.16-1~36`). That code is in
+this tree.
+
+**Step 3.2, Fixes: tag.** Record: none on this patch. The bug dates to
+cfd84b3f419bf, which is present here.
+
+**Step 3.3, file history.** Record: the local tree carries only three
+tuxedo commits: cfd84b3f419bf, 9f080c9f2099b, and 8c3b84ec05456. The
+last is the stable backport of patch 5/6 from this same series.
+Mainline's series is 7a267229b0bc1 (drvdata), b6bdd22c3b92a (this
+patch), ef6ff9aebf5b8 (intensity), 5c9c54dfa28c9 (LED map), and
+bb47fafd94656 (docs).
+
+**Step 3.4, author.** Record: Aaron Erhardt works at TUXEDO, and the
+series makes him a maintainer of TUXEDO DRIVERS.
+
+**Step 3.5, dependencies.** Record: `git apply --check` of the upstream
+patch against v7.3.6 succeeds without 7a267229b0bc1. The patch is
+standalone.
 
 ## Phase 4: Mailing list
 
-- **4.1** The series is posted at
-  20260928125718.50974-1-o-takashi@sakamocchi.jp (b4 and lei). It is v1
-  only. The single reply is the author's "Applied to for-next branch."
-- **4.2** It went to linux1394-devel and LKML. There are no reviewers.
-- **4.3** No bug report exists; nobody noticed the leak in the thread.
-- **4.4** The three patches are independent of each other.
-- **4.5** There is no stable discussion. A lei subject search was too
-  broad to be useful.
+**Step 4.1.** Record: `b4 dig` matched v4 2/6 (20260928085448.9024-3),
+and the series history shows v1, v2, v4, then the applied v5 (the
+2026-10-07 Link). The changelog was v2 (single thread), v3 (better
+commit messages), v4 (Fixes tag added on 4/6). Nobody objected to or
+NAKed this patch. The only review discussion in the thread was Ilpo's
+note on Fixes-tag formatting and carrying review tags for patch 4/6.
 
-## Phase 5: Code semantics
+**Step 4.2.** Record: the patch went to Hans de Goede, Ilpo Järvinen,
+and platform-driver-x86@. Ilpo applied it with his Reviewed-by.
 
-- **Function modified:** `iso_callback()`.
-- **Callers:** it is registered via `fw_iso_context_create(...,
-  iso_callback, client)` in `ioctl_create_iso_context()` for IT/IR
-  contexts. ohci's `flush_iso_completions()` invokes it for every
-  interrupt packet, on header-buffer overflow, and on
-  `FW_CDEV_IOC_FLUSH_ISO`.
-- **Reachability:** any process that can open a `/dev/fw*` node can
-  create an iso context and `read()` events. That is often a udev-
-  granted group such as video/audio on FireWire A/V devices.
-- **Similar patterns:** the mc variant (`iso_interrupt_mc_event`, 16
-  bytes) has no padding.
+**Step 4.3.** Record: there is no separate bug report. The cover letter
+says userspace tooling exposed the problems.
 
-## Phase 6: This tree
+**Step 4.4.** Record: this is part of a 6-patch series. Only the LED-map
+patch had Cc: stable, and it is already in this tree. This patch does
+not depend on the others.
 
-- **6.1** The buggy code is present and identical.
-- **6.2** The patch applies cleanly.
-- **6.3** There is no earlier fix for this.
+**Step 4.5.** Record: a lore search returned only stable release-
+announcement hits I couldn't confirm, and a second query timed out.
+Stable-list discussion is UNVERIFIED.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: `tux_ll_raw_request()` is the only function
+changed.
+
+**Step 5.2.** Record: it is called only through
+`hid_ll_driver.raw_request` (`__hid_hw_raw_request`). In practice that
+means hidraw's HIDIOCGFEATURE and HIDIOCSFEATURE.
+
+**Step 5.3.** Record: it calls the six `handle_lamp_*` handlers and
+nothing else.
+
+**Step 5.4.** Record: the call chain is `ioctl(HIDIOCGFEATURE)` →
+`hidraw_get_report` → `__hid_hw_raw_request` → `tux_ll_raw_request` →
+`copy_to_user`. Any process that can open `/dev/hidraw*` can trigger it:
+root by default, or users granted uaccess by RGB-tool udev rules.
+
+**Step 5.5.** Record: usbhid and i2c-hid already write the report ID
+into byte 0. This driver was the outlier.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: this tree is v7.3.6, and the code that leaves
+`buf[0]` unset is present at wmi_ab.c:766-814.
+
+**Step 6.2.** Record: the patch applies cleanly (verified).
+
+**Step 6.3.** Record: no other fix for this is in the tree.
 
 ## Phase 7: Subsystem
 
-`drivers/firewire` is a peripheral subsystem with a moderately active
-maintainer.
+**Step 7.1.** Record: platform/x86 driver for TUXEDO Sirius 16 (NB04)
+laptops. Criticality is PERIPHERAL.
+
+**Step 7.2.** Record: the driver is young, about three releases old, and
+only now getting fixes from its vendor.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** users of FireWire hardware on 64-bit kernels.
-- **8.2 Trigger:** normal use. Every ISO interrupt event leaks 4 bytes,
-  continuously during streaming. An unprivileged user with access to a
-  device node can trigger it. Kernels built with `init_on_alloc=1` are
-  already immune.
-- **8.3 Severity:** a kernel heap infoleak to userspace. Repeated 4-byte
-  samples can expose heap contents such as pointer fragments. Rated
-  MEDIUM-HIGH, as a security hardening fix.
-- **8.4 Risk:** very low; it is one line. The only side effect is the 4x
-  over-allocation of the header part, which mainline shares.
+- **Who is affected (8.1):** owners of TUXEDO NB04 laptops who use
+  userspace lighting tools through hidraw.
+- **Trigger (8.2):** every GET_FEATURE request. It is deterministic, not
+  a race.
+- **Failure mode (8.3):** userspace gets a wrong or garbage report ID
+  and tools that check it reject the report, which is a functional bug.
+  On top of that, one uninitialized heap byte leaks to a privileged or
+  uaccess user. Severity is MEDIUM, as a functional break of the
+  documented ABI plus a minor infoleak.
+- **Benefit/risk (8.4):** benefit is moderate, risk is very low
+  (mechanical, about 20 lines, one driver).
 
 ## Phase 9: Synthesis
 
 **For backporting:**
-- It fixes a real, long-standing copy of uninitialized heap to
-  userspace.
-- The same bug class was fixed and sent to stable before
-  (790198f74c9d1).
-- It is a one-liner from the maintainer, applies cleanly, and its helper
-  exists in this tree.
+- It fixes a real violation of the documented hidraw ABI, and the
+  vendor's own tooling ran into it.
+- It closes a 1-byte uninitialized-memory copy to userspace.
+- The change is tiny and obviously correct.
+- Two people reviewed it, including the maintainer who applied it.
+- It applies cleanly to v7.3.6.
+- The buggy code (v6.16) is in this tree, and a sibling fix from the
+  same series already went into 7.3.y.
 
-**Against:**
-- The commit message does not identify the bug.
-- It over-allocates the header by 4x, which is wasteful but harmless.
-- It needs FireWire hardware.
+**Against backporting:**
+- The author called it "not strictly necessary".
+- It is peripheral hardware, and the infoleak is a single byte reachable
+  only by privileged or uaccess users.
 
-**Stable rules:**
-1. Obviously correct: PASS. Zeroing cannot break anything, and the over-
-   allocation is benign.
-2. Real bug: PASS. The 4-byte padding leak is verified by struct layout.
-3. Important: PASS. It is a kernel-to-user infoleak.
-4. Small: PASS. One line.
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS (ABI violation plus uninitialized byte).
+3. Important: PASS, marginal (infoleak plus broken userspace
+   interaction).
+4. Small: PASS.
 5. No new features: PASS.
-6. Applies: PASS. Clean apply, offset -18.
+6. Applies: PASS.
 
-**Exception category:** none.
-
-Upstream should be told about the over-allocation: the count should be
-`DIV_ROUND_UP(header_length, sizeof(u32))`. A follow-up carrying a
-Fixes: tag would then flow to stable as well. That isn't a reason to
-hold back the leak fix.
+**Exception category:** none applies.
 
 ## Verification
-- [Phase 1] Read the full commit (mainline 8487a3a876eea): only Link:
-  and SoB tags.
-- [Phase 2] Compiled a layout check against
-  `include/uapi/linux/firewire-cdev.h` on x86_64: sizeof 24, header
-  offset 20, `sizeof(*e)` 72, interrupt offset 48. This confirms 4
-  uninitialized bytes go out via `queue_event()`/`dequeue_event()`. The
-  i386 build failed (no multilib), so the i386 size of 20 is from the
-  uapi comment and 790198f74c9d1, not compiled.
-- [Phase 2] Read `__alloc_flex`/`struct_size_t` in `slab.h`: the size is
-  `sizeof(*e) + count*sizeof(__u32)`, which confirms the 4x over-
-  allocation.
-- [Phase 3] `git blame`: the sizing dates from 97c18b7fd6df4a (2009);
-  f62ec13e8b696 only changed the GFP flag.
-- [Phase 3] `git show 790198f74c9d1`: the same 4-byte padding leak
-  class, Cc: stable.
-- [Phase 3] `git apply --check` on v7.3.6 succeeds (hunk offset -18).
-  `kzalloc_flex` is defined in this tree.
-- [Phase 4] lei thread on the cover msgid: 5 messages, no review,
-  maintainer "Applied to for-next".
-- [Phase 4] b4 am showed patch 2/3 uses DIV_ROUND_UP and patch 3/3 does
-  not.
-- [Phase 5] `header_storage_size` is `PAGE_SIZE` via
-  `fw_iso_context_create()`, and ohci flushes before overflow, so
-  `header_length` ≤ `PAGE_SIZE`.
-- [Phase 6] linux-next FETCH_HEAD still has `kzalloc_flex(*e,
-  interrupt.header, header_length)`, so there is no follow-up yet.
-- UNVERIFIED: no runtime or KMSAN reproduction (needs FireWire
-  hardware). The leak conclusion rests on the struct-layout check and
-  reading the code.
-
-I couldn't delete my scratch directory `/tmp/szchk-fw` (a safety check
-blocked the `rm`). It only holds the downloaded mbox files and the
-layout test, so you can remove it yourself.
+- [Phase 1] Read the commit message. Its tags are two Reviewed-by, Link,
+  and Signed-off-by, with no Fixes: or Reported-by.
+- [Phase 2] Read `hidraw_get_report()` at hidraw.c:191-262. It uses
+  `kmalloc()`, sends a local report number, and does `copy_to_user` of
+  `buf`, so `buf[0]` is never set by the core.
+- [Phase 2] Read the GET handlers at wmi_ab.c:475-577. Every field
+  except the `const report_id` is written, so the leak is exactly byte
+  0.
+- [Phase 2] Read Documentation/hid/hidraw.rst:121-129. The returned
+  buffer must contain the report number in byte 0. Report IDs are
+  0x01-0x06 (wmi_ab.c:24-29).
+- [Phase 2] usbhid's `hid-core.c:892` sets `buf[0] = report_number`,
+  which matches the ABI.
+- [Phase 3] `git blame`: all of `tux_ll_raw_request` comes from
+  cfd84b3f419bf (v6.16). `git describe --contains` gives platform-
+  drivers-x86-v6.16-1~36.
+- [Phase 3] `git log v7.3..origin/master`: the upstream commit is
+  b6bdd22c3b92a. 8c3b84ec05456, the backport of series patch
+  5c9c54dfa28c9, is already in this tree.
+- [Phase 3] `git apply --check` of b6bdd22c3b92a on v7.3.6 succeeds with
+  no prerequisites.
+- [Phase 4] `b4 dig -a` found revisions v1, v2, and v4, and the applied
+  version is v5. `b4 dig -m` saved the thread: no objections to this
+  patch, and the only Cc: stable in the series is on the LED-map patch.
+- [Phase 5] The function is reached only through `.raw_request`, from
+  the hidraw ioctls.
+- UNVERIFIED: whether the stable list has discussed this patch (the lore
+  query timed out).
+- UNVERIFIED: which specific userspace tools broke (the cover letter
+  doesn't name them).
 
 **YES**
 
- drivers/firewire/core-cdev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/platform/x86/tuxedo/nb04/wmi_ab.c | 26 +++++++++++++++++------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
-index d00bb11706249..84a2bb3b95983 100644
---- a/drivers/firewire/core-cdev.c
-+++ b/drivers/firewire/core-cdev.c
-@@ -1010,7 +1010,7 @@ static void iso_callback(struct fw_iso_context *context, u32 cycle,
- 	struct client *client = data;
- 	struct iso_interrupt_event *e;
+diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
+index 38a719381fdc5..5ef5d34789e8c 100644
+--- a/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
++++ b/drivers/platform/x86/tuxedo/nb04/wmi_ab.c
+@@ -766,6 +766,8 @@ static int handle_lamp_array_control_report(struct hid_device *hdev __always_unu
+ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 			      size_t len, unsigned char rtype, int reqtype)
+ {
++	int ret = -EINVAL;
++
+ 	if (rtype != HID_FEATURE_REPORT)
+ 		return -EINVAL;
  
--	e = kmalloc(sizeof(*e) + header_length, GFP_KERNEL);
-+	e = kzalloc_flex(*e, interrupt.header, header_length);
- 	if (e == NULL)
- 		return;
+@@ -775,13 +777,15 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 		case LAMP_ARRAY_ATTRIBUTES_REPORT_ID:
+ 			if (len != sizeof(struct lamp_array_attributes_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_array_attributes_report(hdev,
++			ret = handle_lamp_array_attributes_report(hdev,
+ 				(struct lamp_array_attributes_report_t *)buf);
++			break;
+ 		case LAMP_ATTRIBUTES_RESPONSE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_attributes_response_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_attributes_response_report(hdev,
++			ret = handle_lamp_attributes_response_report(hdev,
+ 				(struct lamp_attributes_response_report_t *)buf);
++			break;
+ 		}
+ 		break;
+ 	case HID_REQ_SET_REPORT:
+@@ -789,28 +793,36 @@ static int tux_ll_raw_request(struct hid_device *hdev, u8 reportnum, u8 *buf,
+ 		case LAMP_ATTRIBUTES_REQUEST_REPORT_ID:
+ 			if (len != sizeof(struct lamp_attributes_request_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_attributes_request_report(hdev,
++			ret = handle_lamp_attributes_request_report(hdev,
+ 				(struct lamp_attributes_request_report_t *)buf);
++			break;
+ 		case LAMP_MULTI_UPDATE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_multi_update_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_multi_update_report(hdev,
++			ret = handle_lamp_multi_update_report(hdev,
+ 				(struct lamp_multi_update_report_t *)buf);
++			break;
+ 		case LAMP_RANGE_UPDATE_REPORT_ID:
+ 			if (len != sizeof(struct lamp_range_update_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_range_update_report(hdev,
++			ret = handle_lamp_range_update_report(hdev,
+ 				(struct lamp_range_update_report_t *)buf);
++			break;
+ 		case LAMP_ARRAY_CONTROL_REPORT_ID:
+ 			if (len != sizeof(struct lamp_array_control_report_t))
+ 				return -EINVAL;
+-			return handle_lamp_array_control_report(hdev,
++			ret = handle_lamp_array_control_report(hdev,
+ 				(struct lamp_array_control_report_t *)buf);
++			break;
+ 		}
+ 		break;
+ 	}
  
+-	return -EINVAL;
++	/* Set report number on success */
++	if (ret > 0)
++		buf[0] = reportnum;
++
++	return ret;
+ }
+ 
+ static const struct hid_ll_driver tux_ll_driver = {
 -- 
 2.53.0
 
