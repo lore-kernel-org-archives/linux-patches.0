@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875226;
-	b=UYsnBPuzea4RTU7nsw7mznpr7A/GpFKDvQctKtry8hWebafN34Z8UYRNY43vJ92Ff77s
-	 zWAqjvS2HBixwb5EIEfMQX1OabMgqd5y7epXmx7U4WQWUmdeEr+e19eYvULlye/eVU1hi
-	 sdcawvt1klQ1QzQ+rWVzETj1hBKcbxCTSvwvVIgVAgBZVaGuUl2lsRqVUSc4KYjDz9UXg
-	 zMWd6Wg/vpIcAZMMyLqK0PtfOiZP2mpxSi0D/5Itl1vH9ZhERLZhKJxVpgVvJMvoYN4Fa
-	 gFR5VbSBwQxUq/4iZGhFV+9ZMFHliNrc2x77MUj2pDi6YHphSB8GpFN4wsKHAO8l09w==
+	t=1797875232;
+	b=p6KewPtHv4THj2073cm96EZ2edUf0jmPk5IwQD4axuC+X94ZoyIt1b9r1dtfsR9hFOjS
+	 7D+mg+Gxb0pnG0EFm+GLsA1SnFQ9dzpU42ngGE2jvjo+uZkof7PnRMwirFe6WJPsRLtGE
+	 wQpWmH/EZ+ev6fgcKSf/XcZ/Lq8BiUOavOK+PkF9yBPk3UldPArox624cVWxng+dh4whf
+	 xtE/IMGGys3xBK7Y27L+/1PHiWwmN18pG14aw4/vePMNAraDfdyFKerflgw5bPPXplWtU
+	 GeZ6xM7LWk2Bbr0BzvWCoLWYzWzx7HousKk7bXXBQ+7ZFnN4e722ImmqZ7BdBa7WG4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875232;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
-	b=WCUbgyM5mvA2a0Do9ISKyXaXp/V2ZEY/IP2UuIsxeLjT13XHfITdwqM6Gf464lNI/Kvw
-	 xS+xkUIcHsGG24owAS3bb7X6s9Ud2X5SjqJOPhbQlPJxzEPspMcwC/dDnprWo8zmhG1D/
-	 8GAfNNnJeee/8cHhFJsqRJ3qBgvm1Bo36EYuG2z9/kO3oOmbul/eMttY6hMNMUSqlmp1h
-	 FV7/Opy4lFlaLl36JTCV3cUh62LWnaXLF4JXanHq2JMOuC/0hsWKCMxlpl7nSDBten/Up
-	 UqRVBDU4d/a+vyKmjzf8HMOSoEbCAOUqICtVpBKADl+MBPAWIIyTc9IbrM7z+OeNEQw==
+	bh=Ntm7IRqid0WcN9U+f7okypE2XgLXFX4IKo1Rfmma+rA=;
+	b=0UMjqZrgZtgwZCHRejpuoQrvsV3ASnGHmXcY7s7WXeXOROzqaOaBPWc/kaaEaURK9M3Y
+	 tWiHy+PAC81LDXA6Amhc0EnUUQH9XFODP4UeOIPLMlOYBlD2SfaozGzzG/ZRidx9ZeJto
+	 i6rM2Gg/2WUEPtXNaClDDuU2XiKmNqRAwYU56QzCEwdFX90V+CPh9KrPVvQ6apu0w+IpH
+	 PYGPQb6eqCA+lBHjBziocWeMv0+fSbbIEn2qWJbCmKMkPoofY/DkQjRnSeNEE3c1GCKGO
+	 Dj92WR/MB+9iMp5qxut9fg27zuBaIuAGML7Ym+DKEQoQEY7MuLzE1kMxG5IbkM+r2Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGLGOVYq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AFB619074A;
-	Mon, 21 Dec 2026 17:47:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25CD60D147F;
+	Mon, 21 Dec 2026 17:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSksEdjd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51DA91F00ACA;
-	Mon, 21 Dec 2026 17:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGLGOVYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96FDB1F000E8;
+	Mon, 21 Dec 2026 17:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875226;
-	bh=yi34bLEqZ9VEpWziCZr54ZDQKw5lMN0oZtYXXsVi8Rk=;
+	s=k20260515; t=1797875231;
+	bh=Ntm7IRqid0WcN9U+f7okypE2XgLXFX4IKo1Rfmma+rA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bSksEdjdc3IulYdejmmQV3uRcgv+exwvSy5oFfUKgFdgaIvapW+MaRNeqKV2/NusQ
-	 6Hu9cAHlwGJxalvgKk8jQPele9g29pngL+OGruEqZpi8NvU7cu3MVZshCuvnXNhl6o
-	 7B+4PQMdQoInk8GbiTr92I6rTskrxNdMGDsN4EAoPfPWg9vFYeGlq3yfvgqDufyof6
-	 RD2md7sDSFO36kynym10Y9wZ2JNjm9a6TrqPSSXFOCWhpQTaDm4szGmlNH+3OD+REX
-	 2BcbTx5YwU6qYb4HqRYaFkkw87t16vE0gR3AHJNrJ7mI5PsX7km4z7AIWflak8hApW
-	 3oBbPgOCBE9YA==
+	b=CGLGOVYqHONRkZJvRTBpQHB8RVIJXnCFrlszmtvg0y3GcCpnzirvXhdeQYI5BjX10
+	 Ik5AYqS8IDyPWkw45otbOxCXgr9yVnwEJpo5Fuq5SUaLYvEjzC5COtOrwss42R80t+
+	 GdAZz/O0IJpKkIeLcelIrK28VLdULWkK6sTggvEcWudHY0raj4B3msUlF6ZngJrDO0
+	 aLnPRK+MBlnpp5bWrmy3BdGaCuaGh5kjIrlPzVR9QpqgOS2zN9j3hudTmFjHaw966U
+	 z5lgsSpXLpipPlUgHQShBoQAK+vK5Rrz3HaK2OB1LZA5Z0bKxED3Btn8kW/K19IBg+
+	 3YoNCKx4VpYCw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Mert=20Erdo=C4=9Fan?= <mrterdo75@gmail.com>,
-	=?UTF-8?q?Ege=20Kundak=C3=A7=C4=B1o=C4=9Flu?= <egekun67@gmail.com>,
+Cc: Marco Scardovi <scardracs@disroot.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	hdegoede@redhat.com,
 	markgross@kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: hp-wmi: Add Victus 16-e0xxx board 88EE support
-Date: Mon, 21 Dec 2026 12:07:03 -0500
-Message-ID: <20261221171316.1184659-1108-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for GA402NV
+Date: Mon, 21 Dec 2026 12:07:06 -0500
+Message-ID: <20261221171316.1184659-1111-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,24 +71,15 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Mert Erdoğan <mrterdo75@gmail.com>
+From: Marco Scardovi <scardracs@disroot.org>
 
-[ Upstream commit ae4710d689c86029f6bea51fc444616c266190ce ]
+[ Upstream commit a2cc819aac6877258a8222ae40a3b349d844e2a9 ]
 
-The HP Victus 16-e0xxx (board 88EE) is not in any of the Omen or Victus
-board lists, so it falls back to the generic thermal profile handling
-and the GPU cTGP offset is never enabled.
+Add a power limits quirk entry for the ASUS GA402NV laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
 
-Its firmware handles HPWMI_SET_PERFORMANCE_MODE like the 8A26 one: the
-mode is stored in the EC register at offset 0x95, which is what the
-Victus path reads back, and cTGP is enabled in performance mode. Add
-88EE to victus_thermal_profile_boards and update the comment above the
-list, which only mentioned the Victus 16-d.
-
-Tested-by: Ege Kundakçıoğlu <egekun67@gmail.com>
-Assisted-by: claude-opus-5-5
-Signed-off-by: Mert Erdoğan <mrterdo75@gmail.com>
-Link: https://patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-3a9e40e00e64@gmail.com
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-6-scardracs@disroot.org
 Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -97,184 +87,215 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for 7.3.6. The commit adds the DMI board name "88EE"
-(HP Victus 16-e0xxx) to `victus_thermal_profile_boards` in hp-wmi. It is
-a quirk/ID addition to a code path that already exists in this tree. It
-is not a crash fix.
+I recommend backporting this to 7.3.y. It adds one DMI table entry for
+the ASUS GA402NV to a driver that already exists in this tree. That's a
+hardware quirk for an existing driver, which the stable rules allow, and
+it can't affect any other machine.
 
-It does not apply cleanly here. Its context includes the "8A26" line
-from its sibling patch 42ae226dee4e5, which this tree lacks. Either pick
-that sibling first (also a one-line board addition, and then both apply
-cleanly) or apply this one with reduced context (`git apply -C1`
-succeeds).
+The one thing against it: no stable branch from 6.19.y through 7.3.y has
+ever taken an asus-armoury power-limits entry. The only armoury patches
+in stable-queue are real bug fixes (mini-LED in 7.0.11, dGPU disable in
+7.3.6). So this would be the first entry of its kind. If you'd rather
+not start, the other six entries from the same series would need the
+same decision.
 
 ## Phase 1: Commit message
-
-- **1.1** Subsystem `platform/x86: hp-wmi`. Verb "Add". It routes board
-  88EE to the Victus thermal-profile path so performance mode enables
-  the GPU's configurable power-limit offset (cTGP).
-- **1.2** Tags:
-  - Tested-by: Ege Kundakçıoğlu (the 88EE owner).
-  - Reviewed-by and Signed-off-by: Ilpo Järvinen, the pdx86 maintainer.
-  - Link: patch.msgid.link/20261015-hp-wmi-victus-8a26-v2-2-….
-  - No Fixes:, no Reported-by:, no Cc: stable.
-- **1.3** Without the patch, 88EE falls back to the generic thermal
-  profile. The Victus performance-mode WMI call
-  (`HPWMI_SET_PERFORMANCE_MODE`) is never sent, so cTGP stays off. The
-  firmware stores the mode in EC register 0x95, which is the register
-  the Victus path reads back.
-- **1.4** This is hardware enablement in the form of a board quirk. The
-  user-visible effect is that performance mode loses GPU power.
+- **1.1 Subject:** `platform/x86: asus-armoury`, action "add", a power-
+  limits quirk for the GA402NV.
+- **1.2 Tags:** author Marco Scardovi; `Reviewed-by` and `Signed-off-by`
+  from Ilpo Järvinen, the pdx86 maintainer; a `Link:` to the posting
+  (`20261021070948.19916-6-…`). No `Fixes:`, `Reported-by:` or `Cc:
+  stable`.
+- **1.3 Body:** the limits come from the laptop's own vendor
+  configuration (ThrottleGear XML). The message doesn't name a symptom.
+- **1.4 Hidden fix?** It isn't a code fix. It's an enablement quirk:
+  without the entry, the power controls on this laptop don't work (see
+  2.2).
 
 ## Phase 2: Diff
-
-- **2.1** One file, +2/−1: one comment line and one array entry. Scope
-  is one array.
-- **2.2** `is_victus_thermal_profile()` now matches 88EE. Two things
-  change for that board:
-  - `thermal_profile_setup()` registers `platform_profile_victus_ops`.
-  - `hp_wmi_init()` registers the power-source event handler, which re-
-    applies the profile when AC is plugged back in.
-- **2.3** Category: hardware quirk / board-ID table entry.
-- **2.4** The change is obviously correct and only affects machines
-  whose DMI board name is 88EE. One residual risk: if EC 0x95 held an
-  unknown value, `platform_profile_victus_get_ec()` would return
-  -EOPNOTSUPP and no platform profile would be registered. The cover
-  letter says 0x95 was checked on 88EE and follows the selected profile.
+- **2.1 Scope:** one file, `drivers/platform/x86/asus-armoury.h`, +31
+  lines and nothing removed. It only adds an entry to the
+  `power_limits[]` table.
+- **2.2 Before and after:**
+  - **Before:** on a GA402NV, `init_rog_tunables()` (`asus-
+    armoury.c:1032`) finds no match, logs "No matching power limits
+    found for this system" and returns without setting up any power
+    values.
+  - **What users see:** `asus_fw_attr_add()` still creates the power-
+    limit sysfs controls (CPU package limits, Nvidia dynamic boost and
+    temperature target). But the macros at `asus-
+    armoury.h:228/242/261/278` return `-ENODEV` on every read or write.
+    The controls exist and none of them work.
+  - **After:** the entry matches, AC and DC limits are set up, and
+    writes are accepted within the vendor min/max range.
+- **2.3 Category:** hardware quirk (DMI match table entry).
+- **2.4 Quality:** the struct uses exactly the same fields as the
+  GA402NJ entry next to it. It leaves out `nv_dynamic_boost_def`, which
+  the driver marks "unused", and the default display falls back to the
+  max value. Regression risk for other systems is zero. I checked every
+  board name in the table: none is a substring of "GA402NV", so the new
+  entry is the only one that can match.
 
 ## Phase 3: Git history
-
-- **3.1** The list in 7.3.6 is {"88F8", "8A25"}. The Victus path is
-  long-standing and present in this tree.
-- **3.2** No Fixes: tag to follow.
-- **3.3** This is patch 2/2. Patch 1/2 is 42ae226dee4e5 (adds 8A26) and
-  is not in this tree. Functionally the patches are independent; the
-  only link is diff context. Later upstream hp-wmi commits
-  (e931e54edb0fa, 4dd10fbbeb9c3) are unrelated, and no follow-up fix
-  mentions 88EE.
-- **3.4** The author is an occasional contributor; the maintainer
-  reviewed and applied the patch.
-- **3.5** No code dependency, only the context line.
+- **3.1 Blame:** the table and driver are already in v7.3. The
+  neighbouring GA402NJ entry (0b38a42bf59fc) is in v7.3 too.
+- **3.2 `Fixes:` tag:** none. There's no code bug to trace back.
+- **3.3 Series:** this is patch 5/7 of v4. Every patch adds its own
+  entry for a different laptop. None depends on another.
+- **3.4 Author:** a regular contributor adding entries that users
+  request. The maintainer reviewed and applied it.
+- **3.5 Dependencies:** none. `git apply --check` applies cleanly on
+  v7.3.6, at a 198-line offset.
 
 ## Phase 4: Mailing list
+- **4.1 History:** `b4 dig -a` shows v1 (2026-10-15) through v4
+  (2026-10-21). The changes were indentation, grammar and extra fields
+  for other models. The applied version is the latest.
+- **4.2 Reviewers:** Ilpo applied the whole series and raised no
+  concerns.
+- **4.3 User demand:** the cover letter says the models are added
+  because users asked for them in asusctl issue 124 on GitHub. Real
+  users want this hardware supported.
+- **4.4 Rest of series:** six other independent entries: G713QR,
+  FA608PM, FA608UH, FA608UP, G533QS and GU605CM.
+- **4.5 Stable discussion:** a lore search for asus-armoury AUTOSEL
+  postings returned nothing. It may simply have failed (see
+  Verification).
 
-- **4.1** `b4 dig -a` finds v1 standalone (2026-10-10), then v2 2/2
-  (2026-10-15). The applied version is v2.
-- The cover letter gives nvidia-smi numbers for 88EE (RTX 3060):
-  performance mode goes from 80 W unpatched to 95 W patched. It also
-  confirms EC 0x95 follows the profile. Before the patch, users relied
-  on an acpi_call workaround.
-- There were no objections. Ilpo's b4-ty reply says it went to review-
-  ilpo-next, and it is in platform-drivers-x86-v7.4-1.
-- **4.2** Hans de Goede, Ilpo, platform-driver-x86 and LKML were all on
-  the patch.
-- **4.3** No bug report; the tester owns the hardware.
-- **4.4** The series is the 8A26 and 88EE board additions.
-- **4.5** No stable discussion of this patch. A related 88EE mute-LED
-  realtek quirk went to the 6.12 and 6.18 stable queues (2026-09-17), so
-  this machine has stable users.
+## Phase 5: Code reach
+- **5.1 Functions involved:** no function changes. The data is used by
+  `init_rog_tunables()` and `asus_fw_attr_add()`, and by the show/store
+  macros in the header.
+- **5.2 / 5.4 Callers:** these run at module init. Only the root-
+  writable firmware-attributes controls use the values, and only on a
+  machine whose board name contains "GA402NV".
+- **5.5 Similar patterns:** dozens of identical entries already sit in
+  the same table.
 
-## Phase 5: Code semantics
-
-- **5.1** No functions change; the data table is consumed by
-  `is_victus_thermal_profile()`.
-- **5.2** Its callers are `thermal_profile_setup()`, the platform-
-  profile helpers, and `hp_wmi_init()`/`hp_wmi_exit()` (power-source
-  handler register/unregister).
-- **5.3** The resulting calls are the EC read of 0x95 and the WMI query
-  0x1A.
-- **5.4** It is reached at module load on that board and through the
-  sysfs platform_profile interface.
-- **5.5** Precedent: the 8A17 OMEN board addition was backported to this
-  tree as b49027f170171 (upstream d35a1ea827a2).
-
-## Phase 6: This tree
-
-- **6.1** 7.3.6 has the Victus path and the list, and 88EE appears
-  nowhere in hp-wmi.c.
-- **6.2** `git apply --check` fails on the missing "8A26" context line;
-  `-C1` applies.
-- **6.3** No earlier 88EE fix in this tree.
+## Phase 6: This tree (v7.3.6)
+- **6.1 Code present:** yes. The driver, the table and the GA402NJ
+  neighbour are all here, and no GA402NV entry exists yet.
+- **6.2 Backport difficulty:** applies cleanly.
+- **6.3 Earlier fix:** none. `stable-rc` 7.3.y has no pending armoury
+  table changes.
 
 ## Phase 7: Subsystem
-
-- **7.1** HP laptop platform driver: peripheral, but used by real
-  laptops.
-- **7.2** The file is active, and board-list additions are routinely
-  backported to 7.3.y.
+- **7.1 Area:** x86 platform drivers, one specific laptop. Peripheral.
+- **7.2 Activity:** very active, with many entries added each cycle.
 
 ## Phase 8: Impact and risk
+- **8.1 Who is affected:** only GA402NV owners.
+- **8.2 Trigger:** every boot on that laptop.
+- **8.3 Failure mode:** power and thermal tuning through the kernel
+  interface returns `-ENODEV`. That's a functional gap, not a crash, so
+  severity is low to medium.
+- **8.4 Benefit vs risk:** real but narrow benefit, effectively zero
+  risk.
 
-- **8.1** Only HP Victus 16-e0xxx owners are affected.
-- **8.2** It triggers on every boot and every profile selection on that
-  machine.
-- **8.3** Without it, performance mode leaves 15 W of GPU power
-  unavailable and the profile is not re-applied after an AC replug. No
-  crash. Severity is medium, as a hardware-enablement problem.
-- **8.4** Benefit is moderate for affected users. Risk is very low: one
-  DMI string, a path already used by 88F8 and 8A25, and testing on the
-  real hardware.
-
-## Phase 9: Synthesis
-
-- **For:** a board-quirk addition to an existing driver, tested on the
-  hardware, reviewed by the maintainer, two lines, with same-file
-  precedent in this tree.
-- **Against:** it fixes a performance limit rather than a crash, and it
-  needs a context adjustment or the 8A26 sibling.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS (missing hardware support).
-  3. Important issue: FAIL on severity, but covered by the quirk
-     exception.
+## Phase 9: Decision
+- **For backporting:**
+  - It's a quirk or device-ID-style data entry for an existing driver.
+  - It's 31 lines of data only.
+  - It applies cleanly.
+  - The maintainer reviewed it and users asked for it.
+  - Other machines can't be affected.
+- **Against backporting:**
+  - It fixes no crash or data problem; it enables functionality.
+  - Stable has never taken one of these entries before.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS. It mirrors the neighbouring
+     entry and uses the vendor's own values.
+  2. Fixes a real issue for users: PASS. The controls are dead on this
+     laptop without it.
+  3. Important issue: FAIL on severity. It relies on the quirk exception
+     instead.
   4. Small and contained: PASS.
-  5. No new features or APIs: PASS (table entry only).
-  6. Applies to this tree: PASS with fuzz or with the sibling patch.
-- **Exception category:** hardware quirk / board-ID addition.
+  5. No new features or APIs: PASS. It's a data entry only.
+  6. Applies to this tree: PASS.
+- **Exception category:** hardware quirk / DMI match entry for an
+  existing driver.
 
 ## Verification
-
-- [Phase 1] Read the full message of ae4710d689c86 and of its sibling
-  42ae226dee4e5.
-- [Phase 2] Read `is_victus_thermal_profile()`,
-  `platform_profile_victus_get_ec/set_ec()`, `thermal_profile_setup()`
-  and the `hp_wmi_init()`/`hp_wmi_exit()` power-source handler code in
-  this tree.
-- [Phase 3] `git merge-base --is-ancestor 42ae226dee4e5 HEAD`: not in
-  this tree. `git log ae4710d689c86..origin/master` and a grep for 88EE:
-  no follow-up fixes.
-- [Phase 3] b49027f170171 in this tree carries "[ Upstream commit
-  d35a1ea827a2… ]", the 8A17 precedent.
-- [Phase 4] `b4 dig -a`, `-w` and `-m`: found v1 and v2, read the cover
-  letter's test data and Ilpo's applied reply. No NAKs.
-- [Phase 4] `lei q` for 88EE: only this series and the realtek 88EE
-  quirk in the 6.12/6.18 stable queues.
-- [Phase 6] `git describe HEAD`: v7.3.6. `grep 88EE hp-wmi.c`: absent.
-  `git apply --check` fails, `-C1` succeeds.
-- Not verified: the cTGP and wattage behaviour on 88EE, which comes only
-  from the author's and tester's report. Nothing was built or run on the
-  hardware here.
+- **[Phase 1]** Tags read from `git show a2cc819aac687`. No `Fixes:` or
+  `Reported-by:`.
+- **[Phase 2]** Read `asus-armoury.c`:
+  - `init_rog_tunables()` (around lines 1025–1140): returns early when
+    nothing in the table matches.
+  - `asus_fw_attr_add()` (around 908–1000): creates the power controls
+    when there are no tunables.
+- **[Phase 2]** Read the `__ROG_TUNABLE_*` macros in the header (lines
+  222–280): they return `-ENODEV` when there are no tunables.
+- **[Phase 2]** Ran a loop over every board name in the table. None is a
+  substring of "GA402NV".
+- **[Phase 2]** The fields used match the GA402NJ entry.
+  `nv_dynamic_boost_def` is commented "unused" in `struct power_limits`
+  (line 327).
+- **[Phase 3]** `git describe` reports v7.3.6. `git apply --check`
+  succeeded (Hunk #1 at offset -198).
+- **[Phase 3]** Upstream commit a2cc819aac687 is in `linus-next` after
+  v7.3, with the six sibling entries.
+- **[Phase 4]** Ran `b4 dig -a` (v1→v4) and read the v4 thread with `b4
+  mbox`. Found the cover letter citing asusctl issue 124, and Ilpo's
+  "applied" mail with no objections.
+- **[Phase 6]** `git log` v6.19..6.19.y, v7.0..7.0.y, v7.1..7.1.y,
+  v7.2..v7.2.15, v7.3..v7.3.6 and v7.3.6..7.3.y on the header: no
+  armoury table entries were ever backported.
+- **[Phase 6]** `stable-queue` holds only two armoury patches, both bug
+  fixes.
+- **UNVERIFIED:** my lore search for armoury AUTOSEL postings returned
+  nothing, and the query may have failed silently. I can't tell whether
+  earlier entries were turned down for stable or just never picked.
+- **UNVERIFIED:** I didn't build it. The change is initializer data
+  using fields that already exist, so I judged a compile check
+  unnecessary.
 
 **YES**
 
- drivers/platform/x86/hp/hp-wmi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/platform/x86/asus-armoury.h | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 2ad694a0a8e1b..c2c093bc33f74 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -232,8 +232,9 @@ static const char * const omen_timed_thermal_profile_boards[] = {
- 	"8BAD",
- };
- 
--/* DMI Board names of Victus 16-d laptops */
-+/* DMI Board names of Victus 16-d and 16-e laptops */
- static const char * const victus_thermal_profile_boards[] = {
-+	"88EE",
- 	"88F8",
- 	"8A25",
- 	"8A26",
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 08081e25ef308..9e96c651420a5 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -1180,6 +1180,37 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "GA402NV"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.nv_dynamic_boost_max = 25,
++				.nv_dynamic_boost_min = 5,
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_def = 35,
++				.ppt_pl1_spl_max = 80,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_def = 65,
++				.ppt_pl2_sppt_max = 80,
++				.ppt_pl2_sppt_min = 25,
++				.ppt_pl3_fppt_max = 80,
++				.ppt_pl3_fppt_min = 35,
++			},
++			.dc_data = &(struct power_limits) {
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_max = 35,
++				.ppt_pl1_spl_min = 15,
++				.ppt_pl2_sppt_max = 35,
++				.ppt_pl2_sppt_min = 25,
++				.ppt_pl3_fppt_max = 65,
++				.ppt_pl3_fppt_min = 35,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			// This model is full AMD. No Nvidia dGPU.
 -- 
 2.53.0
 
