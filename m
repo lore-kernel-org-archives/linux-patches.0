@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873945;
-	b=3Lso1ZfgCafKya6VuNsy4XBi3vfuXPR7zQbFWqBf+3kErnm5AvW+LlBZoC7nYf1W5tJP
-	 u1tyISLxqLVgF3gjDgxSV5bDVtaiJG4OqWkncOQwNZuxZmzl5vkYnP5yqOo77jMO6Ehzu
-	 y0lCLkgXjONRRjESIVMG2D8d5b0zepS2yYoy1dZc0DDjZoHW91EPzgTm8PMneS+XdIlIw
-	 HdYxLG73VSAI0RMgLYas9LqGjrJMPZYEjxgTtahy7C44nZe+TDmLWK9fYFiOGIpXwz1PC
-	 pxF4U8UXakVr153NvyN7ngcDj2KtZZTUBIAsnHqVJWebrpOAbBlLC8BWcMwgqIbKYWQ==
+	t=1797873948;
+	b=twS11Ta16OSVjH5r+IkaF8j9/PvQ/qeht70/fnX+tloNlWmleXByMzmi4x08u0rGM8Wi
+	 FATs7kYSSebNMp1+8asP3JLRYZmozJb4qWB7c/yrRWe9vqmr8BHDZoORR3Zu0ERjJa4T9
+	 MVWJaFdjwVgxvm4WPW34+GNX/wY8XUP5Tuhceno+gzfNFskO9prZ5lRxKyvBsEAEH9BM5
+	 DMiSBgIOGkq1TanZTKf81Qj+6/VQsY200eM832+jkIhazI84quVlfs1y9EkeF+D0Yl++b
+	 P9HW3HDtHVDgzUGPwC7IFsy7L5X2gLvy+IS156aDHGDKTj9eGlxyPsdmEvjTKOD4VdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
-	b=o0Ke0Sxx5R+lOWpJWSFTZdin3nALvRoBhBxULj3r7ji8vQ/b4cpv7WiNC3U8ha8CMafG
-	 eR1d+Dvm202sAifKW0iOBuafO98U+UaonPIMtvNpIEQtCuWQa4nDXbvP46vBaRaEPsStg
-	 wJD7hJZLIk52H0cYKoK/ZRUPDP5N+egBJ8wXYu9hkNEDSHjqCMCLN/Nd4Kkk5h4c9wuk1
-	 fEHrcWb4qPK1V5Bj5ZnjIlWCqy61yO8PM3W4Bp7U/M8YzE2Y9XiHjmYypxigrMuEH/y/9
-	 kPojFzs+jgZFEQe46ftSxkCoHhnDfRnuGX8ugOJFVtiRx64vp0JMtEOgfnl3NI5/4yA==
+	bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
+	b=VXlLlpWdbvQYlGW3PlFFuz0mMpCygtN45+uSXKxxancXKLPNj0EXMD+o3Q5i6YPfVkDE
+	 IIGHDQr0zjroGWluFlavfexGFPA25KHU7Sqgi3tF46k1327BS1Axb9Pk0nOe8BVC175gI
+	 ME6C9pdIR+1y1KtKtFHQEC7SgrVinyprWy0qAhDtfZ0vEq13tBO7NYhqpT4VPcUFQl9Hi
+	 Cd4knSbBPap4l3FgJpsYc2dC7eia73m1tLSESdqBQz6cCEiLlIZE6yD8DWqbj3a6hvDlR
+	 pP5/rqiRU15JmJvni4yK5+vE0S8EqD7d7E4P8flSk/I5v84UR+702eJz55MeDeozjkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hXMgc/tf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A1C606AB18;
-	Mon, 21 Dec 2026 17:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFE5608A8C8;
+	Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16171F000DC;
-	Mon, 21 Dec 2026 17:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMgc/tf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE5F1F000DC;
+	Mon, 21 Dec 2026 17:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873945;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
+	s=k20260515; t=1797873948;
+	bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCCS8dJ4ZxQkFmt8Ry3KbNggTr6ksg3fSJ7JuRRXQjH8a43OCzxrJYCS6O3w+z731
-	 OSJHZWHCRXtGn9sbp9iKKXCXGWbjdqCZXBIc55LlnkxdGq7QItlsZgtGgg+VgMacwA
-	 kc/LnafmwkkOFSEOTORkcsi0P3Uz5A0uYr9RT9qWZiIN0MDwMRhfzHsilWCSWdSdsH
-	 pTO38/WqFDQaqsDT3HFbfnaslV7XdtWK28lwRYzz7kWYsuFk+KAJiBNoaFgBUE2Rfv
-	 5HCUO+Vmi17IeAhZWu3D0oRrT7Ik388js53xr4ACIFW5IgbeoYIjnhXuE29U+a2jlh
-	 a/QfiqIjIT6DA==
+	b=hXMgc/tfkcbHJ3WV2HxlkAel9G5nUzT/KTDHkuouzPr7eIfF45HOj7wiSg0CmTny/
+	 nW3t/ohtcDp0WESVRiM3H2OVjQc152HB4XJG4gV5yWwQg4/yrIwTTaKtlXNS5wS4n0
+	 vf7wCCYqNtlwXREGQQzY+zYLE9vWezgk4E3adYZWCJ/Z8EZ+lSLE3E8gUMhhZ8zw7u
+	 teW4oLG/O8wcWY4X7ir/l3ZXva51yuWkFkh+tyqaUnoz7y+VgPGd9WvG6aK/WRY836
+	 qY1mQJUAzHAc7mi8CTEd+iJtt3/3r5qSSREVMAcIbeBHWWSEHdwizTzoYk9IXzoDCo
+	 NoA5b36lWSBzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhixing Chen <running910@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+Cc: YuanShang <YuanShang.Mao@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Guard link cleanup in fexit_bpf2bpf
-Date: Mon, 21 Dec 2026 11:55:16 -0500
-Message-ID: <20261221171316.1184659-401-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: mark queues as reset after a full GPU reset
+Date: Mon, 21 Dec 2026 11:55:17 -0500
+Message-ID: <20261221171316.1184659-402-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,294 +75,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhixing Chen <running910@gmail.com>
+From: YuanShang <YuanShang.Mao@amd.com>
 
-[ Upstream commit 80ed1435d97d1d77d706078f2f25c3d8673aac0a ]
+[ Upstream commit 7bea1821f93c8bac02ae95b951d30ad8b86ab3ca ]
 
-test_fexit_bpf2bpf_common() can jump to the common cleanup path before
-the link array is allocated, for example if bpf_prog_get_info_by_fd()
-fails. The cleanup loop still indexes link[i] unconditionally, which can
-dereference a NULL pointer and hide the original failure.
+During a GPU reset, evict_process_queues_cpsch() calls remove_queue_mes()
+per queue, which fails with -EIO because the recovery path already holds
+the reset domain write lock. The loop aborts on the first queue, leaving
+the rest with is_active still set while the reset wipes the MES queue
+table.
 
-Guard the loop so the test reports the original failure instead.
+When the process later exits, process_termination_cpsch() sends
+REMOVE_QUEUE for doorbells MES no longer knows about. MES rejects them,
+the driver reports it as a timeout and concludes MES is unrecoverable,
+so it requests another GPU reset.
 
-Signed-off-by: Zhixing Chen <running910@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com
+  Failed to evict queue 2
+  GPU reset(1) succeeded!
+  failed to remove queue from MES, doorbell=0x1002
+  MES might be in unrecoverable state, issue a GPU reset
+  GPU reset begin!. Source:  3
+
+Mark every queue as reset in kgd2kfd_post_reset(). This clears is_active,
+corrects the queue counts and sets is_reset so the queue is skipped later.
+
+Add a verbose argument to set_queue_as_reset() so the full reset path
+does not log a message for every queue.
+
+Signed-off-by: YuanShang <YuanShang.Mao@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `80ed1435d97d` to the checked-out Linux v7.3.6 tree.** Two
-error paths reach cleanup with `link == NULL`, and all seven local
-callers pass a positive `prog_cnt`. Cleanup can therefore crash the
-userspace `test_progs` runner while it is handling an earlier failure.
-The patch applies cleanly, and a focused test verified that the guard
-handles a missing array while still destroying links after partial
-setup. [Local selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:82)
+## drm/amdkfd: mark queues as reset after a full GPU reset (upstream
+7bea1821f93c8) for 7.3.6
 
-### Phase 1 — Commit message
+The verdict is **YES** for this tree. On every MES-based AMD GPU (all
+GFX11 and GFX12 parts), a full GPU reset leaves KFD queues marked active
+even though the reset has erased them in the firmware. When the compute
+process exits, the driver tries to remove those queues, takes the
+rejection for a hang, and starts a second full GPU reset. The fix is 33
+added and 7 removed lines that only run on the reset path. It applies
+cleanly to 7.3.6, and the touched files compile.
 
-| Step | Record: |
+### Phase 1: Commit message
+- **1.1 Subject:** subsystem `drm/amdkfd`; verb "mark … as reset". It is
+  a state-correction fix: queues must be marked dead after a full reset.
+- **1.2 Tags:**
+  - Signed-off-by from YuanShang (AMD).
+  - Acked-by and Signed-off-by from Alex Deucher (amdgpu maintainer).
+  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
+- **1.3 Body:** during a reset, `evict_process_queues_cpsch()` calls
+  `remove_queue_mes()`. That returns -EIO because the recovery path
+  holds the reset-domain write lock, so the loop stops at the first
+  queue and the rest keep `is_active=true`. Meanwhile the reset wipes
+  the firmware scheduler's (MES) queue table. At process exit,
+  `process_termination_cpsch()` sends REMOVE_QUEUE for doorbells MES no
+  longer knows. MES rejects them, and the driver treats that as
+  unrecoverable and asks for another GPU reset. The commit includes a
+  dmesg trace. v1 said it was seen on Navi32 SR-IOV, where the extra
+  reset resets the whole card and disturbs the other VFs.
+- **1.4 Hidden fix?** It is an explicit bug fix with a log signature.
+
+### Phase 2: Diff
+- **2.1 Scope:** three files, +33/−7.
+  - `kgd2kfd_post_reset()`: +3 lines.
+  - New `kfd_dqm_set_queues_as_reset()`: about 19 lines.
+  - `set_queue_as_reset()` gains a `verbose` argument; its three
+    existing callers pass `true`.
+  - One prototype added to the header.
+- **2.2 Flow:** post-reset now walks every process and every queue on
+  each node under `dqm_lock` and calls `set_queue_as_reset(…, false)`.
+  That sets `is_reset` and `has_reset_queue`, and if the queue is still
+  active it clears `is_active` and decrements the counts. This happens
+  before `kfd_resume()` restarts the queue manager. Existing callers
+  behave as before.
+- **2.3 Bug class:** a logic and state-consistency error that causes a
+  spurious second full GPU reset.
+- **2.4 Quality:** the change is small and reuses the existing helper.
+  `remove_queue_mes_on_reset_option()` already returns early on
+  `is_reset` (line 294). The termination and destroy paths only call
+  `remove_queue_mes()` for `is_active` queues (lines 3122 and 2874). The
+  lock order (reset sem, then `dqm_lock`) already exists in pre-reset
+  eviction, so no new ordering is introduced. Calling
+  `set_queue_as_reset()` twice on a queue is harmless.
+
+### Phase 3: Git history
+- **3.1 Blame:**
+  - The `is_reset` skip came from eed95012c71ad ("Reset queue/pipe in
+    MES"), first in v7.2-rc1, and is in this tree.
+  - The evict loop's `goto out` on failure came from 079ae5118e1f0 (6.18
+    fixes).
+  - The `down_read_trylock` returning -EIO came from 1802b042a343c
+    (6.11).
+  - All three are ancestors of HEAD.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Related history:** v7.3..HEAD touched these files twice
+  (6a0eed6acab0b, b01c68b7f1ec7), and neither conflicts. Upstream has no
+  follow-up that references 7bea1821f93c8, and the upstream code still
+  uses the function unchanged. It is a standalone patch, not part of a
+  series.
+- **3.4 Author:** an AMD engineer with prior amdkfd/amdgpu fixes; the
+  patch was acked by the subsystem maintainer.
+- **3.5 Dependencies:** none beyond what is already in 7.3.
+
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds v1 (2026-08-20) and v2 (2026-08-28). The
+  committed version is v2.
+  - Alex Deucher asked of v1 "Why is this MES specific? Shouldn't this
+    be true for KIQ as well?"
+  - v2 dropped the `enable_mes` check and added the `verbose` flag. The
+    author explained that the older KIQ scheduler path does not hit the
+    bug, because its evict loop cannot fail, and that marking there only
+    keeps the state accurate.
+  - Alex acked v2. There were no NAKs and no stable nomination.
+- **4.2** The patch was posted to amd-gfx, and the maintainer reviewed
+  and acked it.
+- **4.3** No external bug report. The trace in the commit came from the
+  author's own testing.
+- **4.4** Single patch.
+- **4.5** A lei search of the stable list found no discussion of this
+  patch.
+
+### Phase 5: Code semantics
+- **5.1 Functions:** `kgd2kfd_post_reset`, `set_queue_as_reset`, the new
+  `kfd_dqm_set_queues_as_reset`, and the callers `reset_queue_mes`,
+  `reset_hung_queues` and `set_sdma_queue_as_reset`.
+- **5.2 Callers:** `kgd2kfd_post_reset` runs after every full GPU reset
+  (job timeout, RAS, or KFD's own `kfd_hws_hang`).
+- **5.3 Callees:** `kfd_hws_hang()` calls `amdgpu_amdkfd_gpu_reset()`,
+  which is the second reset.
+- **5.4 Reachability:**
+  - Any GPU hang that triggers a full reset while a ROCm/KFD process has
+    queues sets this up.
+  - The second reset then fires when that process exits.
+  - An unprivileged user with /dev/kfd access can create queues.
+- **5.5 Similar code:** `kfd_hws_hang()` already marks `has_reset_queue`
+  for every queue; the new code extends that to `is_reset` and
+  `is_active`.
+
+### Phase 6: This tree (v7.3.6)
+- **6.1** The buggy code is present. The evict loop (lines 1460–1478),
+  the termination path (3116–3134), the `is_reset` skip (294) and
+  `set_queue_as_reset()` (2412) match upstream's pre-patch context
+  exactly.
+- **6.2** `git apply --check` succeeds with only line offsets. In a
+  scratch worktree with W=1, `kfd_device.o` and
+  `kfd_device_queue_manager.o` compiled with no warnings or errors.
+- **6.3** No other fix for this problem is in the tree.
+
+### Phase 7: Subsystem
+- **7.1** amdgpu/amdkfd is an important driver. MES is enabled for GC
+  11.0.x, 11.5.x, 11.7.x, 12.0.x and 12.1.0, which covers RDNA3 and
+  RDNA4 discrete cards and the Phoenix and Strix APUs.
+- **7.2** The area is very active, and its reset handling is being fixed
+  continuously.
+
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** users of GFX11/GFX12 hardware running KFD
+  compute (ROCm), on bare metal and SR-IOV.
+- **8.2 Trigger:** any full GPU reset while KFD queues exist, followed
+  by that process exiting. That is the normal sequence after a reset,
+  since KFD keeps such processes evicted until they terminate.
+- **8.3 Severity:** medium-high. One hang becomes two full GPU resets,
+  so every GPU context, including graphics and the desktop, is lost a
+  second time. On SR-IOV the whole card resets and the other VFs are
+  disturbed.
+- **8.4 Benefit vs. risk:** the benefit is moderate to high and the risk
+  is low.
+  - The new code runs only in post-reset, so normal operation is
+    untouched.
+  - Side effect: `has_reset_queue` now also gets set on non-MES GPUs.
+    That makes later queue-update calls from an already-dead process
+    return -EACCES, and it is otherwise only consulted on the per-queue
+    reset paths. Both effects only touch processes that cannot run on
+    the GPU again anyway.
+
+### Phase 9: Synthesis
+- **For:**
+  - Real, reproduced bug with a clear log signature.
+  - Small and contained, maintainer-acked, and the reviewed v2 is what
+    was merged.
+  - Prerequisites are present; it applies cleanly and compiles.
+  - Broad affected hardware.
+- **Against:** it adds a small internal helper and a new warning message
+  (not a user-facing API), and the non-MES state change described above.
+- **Unresolved:** I could not run it on hardware.
+
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action `Guard`. The stated
-intent is to protect link cleanup in `fexit_bpf2bpf`. |
-| 1.2 Tags | `Signed-off-by: Zhixing Chen <running910@gmail.com>` and
-`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`. The sole `Link:`
-points to the [original submission](https://lore.kernel.org/bpf/20260917
-093928.48495-1-running910@gmail.com/). There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. |
-| 1.3 Body | The author identifies a failed `bpf_prog_get_info_by_fd()`
-call as one route to cleanup before allocation. The resulting NULL
-dereference can obscure the original test failure. The message gives no
-affected version, crash trace, or observed incident count. |
-| 1.4 Hidden fix | The bug is explicit. The message identifies both the
-invalid access and its consequence for the test runner. |
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important (repeated full GPU reset, multi-tenant disruption) | PASS |
+| Small and contained | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c`, one function,
-`test_fexit_bpf2bpf_common()`, and one hunk. Four lines added and two
-removed. |
-| 2.2 Before and after | Previously every exit through `close_prog`
-evaluated `link[i]` for each expected program. The patch checks `link`
-before entering that loop. Both object closes and both `free()` calls
-still execute. |
-| 2.3 Mechanism | This is a NULL **array-base** dereference.
-`bpf_link__destroy()` accepts a NULL element, but C evaluates `link[i]`
-before calling it. A failed info query leaves the base NULL. A failed
-`calloc()` for `link` reaches the same label. [Allocation and error
-paths](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:83) · [libbpf
-destructor](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:11439) |
-| 2.4 Quality | The guard tests exactly the condition needed to index
-the array. Once allocation succeeds, `calloc()` supplies NULL entries
-for unfilled slots and the loop visits every slot, including links
-attached before a later failure. Regression risk is very low. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Origin | `8f9081c92523` replaced a fixed array with a heap
-allocation and indexed it during allocation-failure cleanup. Its
-original per-element check already evaluated `link[i]`. Tag ancestry
-places this change first in v5.5. `463c2149ede7`, present by v5.13-rc1,
-added the pre-allocation info-query exit. Both are ancestors of local
-`HEAD`. |
-| 3.2 `Fixes` target | No trailer to follow. Inspection of the
-introducing diff independently established the origin. |
-| 3.3 File history | `bad2e478af3b` simplified per-element destruction.
-`c5a237a4db21` switched to the typed info-query API. Neither addressed
-the missing array check. The more recent upstream file change
-`0b9fc795f83f` added a separate subtest outside this helper. |
-| 3.4 Author | A path-limited author search found this candidate as
-Zhixing Chen’s only BPF-selftest commit through the candidate revision,
-and no matches at local `HEAD`. The local maintainer entry names Andrii
-Nakryiko and Eduard Zingerman as selftest maintainers.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5085) |
-| 3.5 Prerequisites | The patch uses the local `link` variable and
-existing destructor. It adds no dependency. Comparing the local file
-with the upstream preimage and checking the actual patch confirmed it
-can stand alone. |
-
-### Phase 4 — Mailing-list and CI evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch ID. `-a` found one
-revision, v1. The thread contains the submission, an automated review,
-and a maintainer-tree application notice. The review bot recognized the
-NULL dereference but suggested `cd241b77f5b7` as its origin. That object
-could not be resolved locally, and the original `8f9081c92523` diff
-establishes where the faulty allocation cleanup entered this history.
-The thread contains no NAK or stable nomination. [Review thread](https:/
-/lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` and the original headers identify
-`bpf@vger.kernel.org`, Andrii Nakryiko, Eduard Zingerman, Ihor Solodrai,
-and the author. Nakryiko signed and committed the patch. |
-| 4.3 Report and testing | The linked message is the patch submission.
-No separate user or syzbot incident was verified. The CI commit contains
-the exact candidate hunk. Its BPF CI run passed `test_progs` jobs on
-x86-64, arm64, and s390x. The separate AI review workflow recorded a
-failure and raised the `Fixes` attribution question. [BPF CI
-run](https://github.com/kernel-patches/bpf/actions/runs/35207994234) ·
-[Automated review run](https://github.com/kernel-
-patches/bpf/actions/runs/35207993886) |
-| 4.4 Series | The patch-ID match, revision listing, and author/subject
-search identified a single standalone submission. |
-| 4.5 Stable discussion | No stable-specific discussion was verified.
-Direct archive requests returned HTTP 403 or 404, and the indexed search
-returned no results. This finding carries no weight in the verdict. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `test_fexit_bpf2bpf_common()` changes. |
-| 5.2 Callers | Seven local functions call it: `test_target_no_callees`,
-`test_target_yes_callees`, `test_func_replace`,
-`test_func_replace_verify`, `test_func_replace_multi`,
-`test_func_replace_void`, and `test_func_replace_global_func`. Each
-passes `ARRAY_SIZE()` of a nonempty array. |
-| 5.3 Callees | The helper loads a target, fetches program information,
-allocates the link and program arrays, and attaches tracing programs.
-Cleanup calls `bpf_link__destroy()`, `bpf_object__close()`, and
-`free()`. The libbpf destructor and object-close functions both accept
-NULL arguments. [Helper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:57) · [Object
-close](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9644) |
-| 5.4 Reachability | `test_progs` dispatches `run_one_test()` to
-`serial_test_fexit_bpf2bpf()`, which invokes the selected subtest and
-then the shared helper. The invalid access occurs in the userspace
-runner during that invocation. [Runner dispatch](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_progs.c:1436) · [Subtest
-registration](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:635) |
-| 5.5 Similar patterns | `bpf_obj_id.c` and `cgroup_link.c` also destroy
-indexed links during cleanup. Both declare their link arrays as local
-arrays, so their array storage exists when cleanup runs. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` reports `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The checked-out file matches its
-`HEAD` blob and still contains the unguarded loop at line 167. [Local
-cleanup](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:166) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-local file differs from the candidate’s upstream preimage only in later
-subtest code. The patch also applied to a temporary copy of the local
-file without adjustment. |
-| 6.3 Equivalent fixes | The local history search found related API and
-cleanup changes. Direct inspection confirms that both NULL-base paths
-remain reachable in this checkout. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
-component is the userspace BPF selftest runner. The patch changes one
-test source file. |
-| 7.2 Activity | The latest 20 local commits touching
-`tools/testing/selftests/bpf/` include fixes to test timing, cleanup,
-and reporting. The subsystem is actively maintained. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | People and CI systems running the affected BPF
-selftests against the stable kernel. |
-| 8.2 Trigger | Target program load must first succeed. Then either the
-info query fails or the link-array allocation fails. A failed initial
-target load returns directly. The target program types have capability
-checks at load time. No ordinary unprivileged workload trigger or real-
-world failure frequency was established. [Target
-loader](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/testing_helpers.c:288) · [Kernel
-capability checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:3006) |
-| 8.3 Severity | **MEDIUM overall.** A secondary userspace crash can
-interrupt the serial test run and obscure which assertion originally
-failed. The demonstrated impact is confined to test execution and
-diagnostics. |
-| 8.4 Risk versus benefit | The benefit is preserving the original
-failure and allowing the runner to continue. The regression risk is very
-low because the guard skips iteration only when no link array exists.
-Four focused cleanup cases passed, including partial attachment. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** confirmed local defect, seven
-reachable callers, clean application, passing upstream CI, and focused
-cleanup tests. **Against:** the impact is limited to selftests and
-requires an earlier error. **Unresolved:** field frequency, stable-list
-discussion outside the retrieved thread, and whether upstream CI
-exercised either early error. |
-| 9.2 Stable criteria | **1 PASS** — the condition is directly justified
-and the cleanup cases were tested. **2 PASS** — the local code can
-access a NULL array. **3 PASS** — a test-runner crash can interrupt
-stable validation. **4 PASS** — one hunk, +4/−2. **5 PASS** — no feature
-or API addition. **6 PASS** — the upstream hunk applies cleanly. The
-candidate is also an ancestor of the Torvalds `origin/master` ref.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The patch qualifies as a
-direct fix for a userspace selftest crash. |
-| 9.4 Decision | Backport the upstream hunk unchanged to the local
-v7.3.6 tree. |
+**Exception category:** none applies.
 
 ### Verification
-
-- **Phase 1:** Matched the supplied subject, body, trailers, and blob
-  IDs to `git show 80ed1435d97d`. Initial subject searches at `HEAD` and
-  the local `master` found no match. A path-limited upstream-ref search
-  recovered the commit.
-- **Phase 2:** Compared both supplied blobs and the upstream commit
-  diff. Read the complete local helper, its assertions, and both libbpf
-  cleanup implementations.
-- **Phase 3:** Used line-limited `git blame`, inspected the introducing
-  and follow-up diffs, checked ancestry against release tags and `HEAD`,
-  and searched the affected file and author history. These checks
-  distinguish the original allocation bug from the later info-query
-  path.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three messages. Direct web and stable-archive searches
-  were unavailable or returned no matches. A Patchwork lookup timed out.
-  The GitHub API independently verified the exact CI hunk and the
-  separate build/test and automated-review results.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to enumerate all seven callers, verify their
-  positive counts, trace serial dispatch, and compare sibling cleanup
-  loops.
-- **Phase 6:** Checked the release tag, Makefile version, local blob,
-  upstream preimage, file history, and patch applicability. Applied the
-  candidate only to a temporary copy. The repository file remained
-  clean.
-- **Phase 7:** Read the BPF selftests maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8:** Checked the target programs, loader, capability gates,
-  runner dispatch, and crash handler. Compiled the exact patched cleanup
-  block with UBSan and instrumented cleanup calls. Missing array,
-  allocated empty array, one live link, and three live links all passed.
-  An initial indentation warning in the harness was corrected before the
-  successful run. The full local `test_progs` binary was not run.
-- **Phase 9:** Compared the findings with the checked-out stable rules
-  and confirmed mainline ancestry. The recommendation rests on the local
-  failure paths, clean applicability, and verified cleanup behavior.
+- [Phase 1] `git show 7bea1821f93c8`: tags are author SoB and Alex
+  Deucher's Acked-by/SoB only; it first appears in next-20261006 and is
+  an ancestor of v7.4-rc1.
+- [Phase 2] Read the diff and the local `set_queue_as_reset`,
+  `decrement_queue_count`, `destroy_queue_cpsch` and
+  `process_termination_cpsch`: REMOVE_QUEUE is gated on `is_active` and
+  skipped when `is_reset` is set.
+- [Phase 3] `git blame` plus `merge-base --is-ancestor`: eed95012c71ad,
+  079ae5118e1f0 and 1802b042a343c are all in HEAD; the `is_reset` skip
+  first appears in v7.2-rc1.
+- [Phase 3] `git log 7bea1821f93c8..origin/master` on the three files:
+  no follow-ups or Fixes: references.
+- [Phase 4] `b4 dig -a`: found v1 and v2. Read both threads with lei:
+  Alex's KIQ comment, the author's reply, Alex's ack on v2, no NAKs.
+- [Phase 4] lei search of stable.vger.kernel.org: no discussion of this
+  patch.
+- [Phase 5] Read `kfd_hws_hang()`: it calls `amdgpu_amdkfd_gpu_reset()`.
+  Read `kgd2kfd_pre_reset` → `kgd2kfd_suspend` →
+  `kfd_suspend_all_processes`, and confirmed post-reset does not restore
+  processes.
+- [Phase 5] `amdgpu_discovery.c`: `enable_mes` is set for GC 11.0.x,
+  11.5.x, 11.7.x, 12.0.x and 12.1.0.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
+  with offsets only. W=1 build of both touched objects is clean; the
+  scratch worktree and outputs were removed afterwards.
+- UNVERIFIED: not tested on real hardware; whether bare-metal MES
+  rejects the stale REMOVE_QUEUE exactly as in the SR-IOV report rests
+  on the author's description and the code path, not on a reproduction.
 
 **YES**
 
- tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c       |  3 ++
+ .../drm/amd/amdkfd/kfd_device_queue_manager.c | 36 +++++++++++++++----
+ .../drm/amd/amdkfd/kfd_device_queue_manager.h |  1 +
+ 3 files changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-index 2523c07a16c65..99a81bbe66934 100644
---- a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-@@ -164,8 +164,10 @@ static void test_fexit_bpf2bpf_common(const char *obj_file,
- 		goto close_prog;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index b30f72fda2ff9..7730435c9c258 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -1039,6 +1039,9 @@ int kgd2kfd_post_reset(struct kfd_dev *kfd)
+ 	if (!kfd->init_complete)
+ 		return 0;
  
- close_prog:
--	for (i = 0; i < prog_cnt; i++)
--		bpf_link__destroy(link[i]);
-+	if (link) {
-+		for (i = 0; i < prog_cnt; i++)
-+			bpf_link__destroy(link[i]);
++	for (i = 0; i < kfd->num_nodes; i++)
++		kfd_dqm_set_queues_as_reset(kfd->nodes[i]->dqm);
++
+ 	for (i = 0; i < kfd->num_nodes; i++) {
+ 		ret = kfd_resume(kfd->nodes[i]);
+ 		if (ret)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index dd2c8ac7cb9c4..b86ba50161418 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -75,7 +75,7 @@ static int reset_queues_on_hws_hang(struct device_queue_manager *dqm, bool is_sd
+ static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *dqm,
+ 						   u32 doorbell_offset);
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd);
++			       struct qcm_process_device *qpd, bool verbose);
+ static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q);
+ 
+ static inline
+@@ -433,7 +433,7 @@ static int reset_queue_mes(struct device_queue_manager *dqm, struct queue *q,
+ 		return r;
+ 	/* Proceed remove_queue with reset=true */
+ 	remove_queue_mes_on_reset_option(dqm, q, &pdd->qpd, true, true);
+-	set_queue_as_reset(dqm, q, &pdd->qpd);
++	set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 	return 0;
+ }
+ 
+@@ -2410,12 +2410,14 @@ static int map_queues_cpsch(struct device_queue_manager *dqm)
+ }
+ 
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd)
++			       struct qcm_process_device *qpd, bool verbose)
+ {
+ 	struct kfd_process_device *pdd = qpd_to_pdd(qpd);
+ 
+-	dev_err(dqm->dev->adev->dev, "queue id 0x%0x at pasid %d is reset\n",
+-		q->properties.queue_id, pdd->process->lead_thread->pid);
++	if (verbose)
++		dev_err(dqm->dev->adev->dev,
++			"queue id 0x%0x at pasid %d is reset\n",
++			q->properties.queue_id, pdd->process->lead_thread->pid);
+ 
+ 	pdd->has_reset_queue = true;
+ 	q->properties.is_reset = true;
+@@ -2425,6 +2427,26 @@ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q
+ 	}
+ }
+ 
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm)
++{
++	struct device_process_node *cur;
++	struct qcm_process_device *qpd;
++	struct queue *q;
++
++	dqm_lock(dqm);
++	if (dqm->processes_count)
++		dev_warn(dqm->dev->adev->dev,
++			 "GPU reset: queues of %d process(es) are no longer usable\n",
++			 dqm->processes_count);
++
++	list_for_each_entry(cur, &dqm->queues, list) {
++		qpd = cur->qpd;
++		list_for_each_entry(q, &qpd->queues_list, list)
++			set_queue_as_reset(dqm, q, qpd, false);
 +	}
- 	bpf_object__close(obj);
- 	bpf_object__close(tgt_obj);
- 	free(link);
++	dqm_unlock(dqm);
++}
++
+ static int detect_queue_hang(struct device_queue_manager *dqm)
+ {
+ 	int i;
+@@ -2540,7 +2562,7 @@ static int reset_hung_queues(struct device_queue_manager *dqm)
+ 			goto reset_fail;
+ 		}
+ 
+-		set_queue_as_reset(dqm, q, &pdd->qpd);
++		set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 		reset_count++;
+ 	}
+ 
+@@ -2587,7 +2609,7 @@ static bool set_sdma_queue_as_reset(struct device_queue_manager *dqm,
+ 			if ((q->properties.type == KFD_QUEUE_TYPE_SDMA ||
+ 			     q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) &&
+ 			     q->properties.doorbell_off == doorbell_off) {
+-				set_queue_as_reset(dqm, q, qpd);
++				set_queue_as_reset(dqm, q, qpd, true);
+ 				return true;
+ 			}
+ 		}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+index c9f9f7a871117..8ddde9f75541b 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+@@ -333,6 +333,7 @@ int debug_refresh_runlist(struct device_queue_manager *dqm);
+ bool kfd_dqm_is_queue_in_process(struct device_queue_manager *dqm,
+ 				 struct qcm_process_device *qpd,
+ 				 int doorbell_off, u32 *queue_format);
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm);
+ int kfd_reset_queue_mes(struct device_queue_manager *dqm, int queue_type,
+ 			int pipe, int queue, unsigned int db);
+ size_t mqd_size_from_queue_type(struct device_queue_manager *dqm,
 -- 
 2.53.0
 
