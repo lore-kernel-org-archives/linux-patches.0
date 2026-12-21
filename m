@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873278;
-	b=GmEEVubbwX1ulNJ2t91bE8hr3R/4tC+HGBEVSSbqlraddxZc14YcmFU7IlM8vUcBKJlw
-	 /4shaXQCBZwkUIR6yKD2HX/oozZixG6OqYpUEUw08/dRQ+P3L9tjQdRo32K60e9Gn/xCf
-	 BaIFssuW0zj2DslvGprSUeEYUtlzeFZARR4ldYMOeWP9kbHcuUFADZgcvGXoDcISUdR8Y
-	 e08j5j5JX9IInIrSJGnam8Lnkpi6ffGOKy8JGi+gXWRGTScG9cPC+FPk5SdzybDjNhleg
-	 8jWsx/ZGYjLTOfBs6Y1u8VqNnC6o9qmv4nAVRnHuXQ1wfR0zVo5XarPvH3mMoAxGxeg==
+	t=1797873279;
+	b=yhxlaQHEWiMowXU50HLBTBLESKysBBhPMybYYot+ouj4qFfNByAC/ANUDaqSTwE7KuMZ
+	 AY0QILYCO1nz+o55QxAYu8xcpQo6C5GgS04eoUvHO0pUslVARCmJZSeqvot2DJfglBR6S
+	 G8kck6EeQ9m0Mu2hDvrEtD+WD1CI+M/4OOUnH9bjEcg28SbBtqoq5FySFiFLH3Fm3FRby
+	 eFOYSOIa7tPKRNfd+sqw8KtZ586oJHjVcuIOXQxFvsw8WJ24+t7Ievf14WQ4g1tOs+S+A
+	 PNB66w8HEJ89dgvZKc2i9q35cHwK0XaUavGZyeB4CSW6OpOeuK/zR9cHA6r/FTDVgaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
-	b=0/q8qkEFxpuPKQZggoLoKCyxOrjY5OBkEEixTYCx+bgJDMAvZ41uu9NEP3wPYfDjilg+
-	 HM5kjMuKmv6R+IVqP6JIgUeP/QyRjosp1WQdnWVQOMiEtDP34k/xZhXOSyDTddMh7Gavb
-	 6hOaVwhk7aMlI+PLuwpzeDgHuJZrH+a3PtUlI1uJm3KROqgbwVPPojGjOeG5MOoJdSko4
-	 oVxAYJdqGZ3v8Li1NKY9RwHp4OViUTqyqVxrCavLlGKkBb/YT7Ob2FFhfBcN7YWtD0BGY
-	 z/wmffSfb6fnAjy2xfP1RblOncfwxQBK+sJUrVn62IpVHOEe/jUluJezf960O6Fb0Rw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
+	b=RRZvmvIUP+y5AwaPjNZi+TFtlG1bl+qcvMFO4bnu7vNxmy3xaq2rlZiW55In/ZUne8Ih
+	 +f5ZeirD8yRL2XNgIH/b8g1n63pLv7zcDLZz16tyzELgts/jYNhqkIQWzIG6TSVFKJSeI
+	 WrlbiL6F6QELt6h0ca5GFLWPrx5bYniTwkMTmgwPF+Afe5+t5qx0msCOw4UqwUzD7GSJ7
+	 yuGvE4IJ1BKtDrrXJ9jpP3mr6vfAb2LsD4kWEaQ7VV31liv7jWQkz8Qjvf8DVJkfwTLha
+	 WSmrmf3774mfNPtx0KldMkJnSpQbOtCR17mkQ3z2xBOinDVsX+CFR2AjpyZpFGht05Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074D560A3826;
-	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8F1606A6BA;
+	Mon, 21 Dec 2026 17:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXvrDA1T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44BB1F000DB;
-	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=agXgJdgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9297E1F000E8;
+	Mon, 21 Dec 2026 17:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873277;
-	bh=sOtZTkJq/8mitkjZVX9O6qCS2rCF/oWCi3HLjnEihYk=;
+	s=k20260515; t=1797873279;
+	bh=a/1eUeAZ+oz8y2mrh2y24jojGJJ4b+aFsY+2MzKj58M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cXvrDA1TO+ouXYPyJV1y3Ny71cy7Z7b65CZswjXPrYiqdUPsFCfoRW9IEAR/W1n4V
-	 mUGRnamD5FRtMQ5gtsGutlU9ZzQuyamJJwpDUj0g1DAl0GDEvRG97E3yQryA65V0Dg
-	 XfMg7JNUfcAaizGdnOWgIfGJP2/0Q8cWn6XfkfWxSVijzL99Etdez77nigN6pCZH33
-	 tX0qWkxA2oZSDRcJsY74Cf9vcsB+IrmZHl2w3typ68itQdhS/L4NuRMljfO5MD5+8f
-	 p/10p0+Kt4XxYwmfxSfxMmFsbTk3j6mspCrCbHfSKtAey3qTgh0J/7H5TpEv6V8SZo
-	 vzBmP7VeuI0BQ==
+	b=agXgJdgYlhmJHG9yxA4vT88ovEzemZMH9tLp3wrRKMbwlWyXTdba/pRGXS3CiHzq3
+	 nlOl8/H+0DJJvnmEMoywNrVlbrm5p2bBBzW6+uirCPCUAepl4lY9DpH2K0Wq3ERa64
+	 L2pcMaA2OB/UmkZWozVlchZO+Snt4/FoaQpoOUY+ShxTiYhiKg+a+wyiOq1AUQDkCK
+	 vVKX37O7IbFW8Q4vzrkPjDEck+orCC3PX69k/Uf3gfTN+J0BElmK7eU1ZAWyqpYiSO
+	 P5MDjsl5BPX4o6/OxDrP4EfFOeWANP0IW+aIyYHzC58HlOoQzuiAdZaJD8R8sg9onz
+	 927ZgzalmWDyQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mirela Rabulea <mirela.rabulea@nxp.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+Cc: Prasad Koya <prasad@arista.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] media: Improve enable_streams and disable_streams documentation
-Date: Mon, 21 Dec 2026 11:49:18 -0500
-Message-ID: <20261221171316.1184659-43-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] macvlan: fix allmulti reference counting in passthru mode
+Date: Mon, 21 Dec 2026 11:49:19 -0500
+Message-ID: <20261221171316.1184659-44-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,324 +67,360 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
+From: Prasad Koya <prasad@arista.com>
 
-[ Upstream commit 96298497e15ba96f93d02db5a7eb7a8d8210b072 ]
+[ Upstream commit d8a4f4c59da52b7c31ae337243b8473a19a3f819 ]
 
-Document that enable_streams may start additional streams and
-disable_streams may not disable requested streams if other related streams
-are still enabled.
+Enabling allmulticast on a down passthru macvlan, bringing it up,
+then toggling allmulticast off and on can underflow the lower device's
+allmulti reference count.
 
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Reviewed-by: Mirela Rabulea <mirela.rabulea@nxp.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+macvlan_change_rx_flags() only propagates IFF_ALLMULTI changes while
+the macvlan is up. However, the passthru path in macvlan_open() skips
+taking an allmulti reference when IFF_ALLMULTI is already set.
+Clearing allmulticast after opening the device therefore decrements
+a reference that was never taken. With no other allmulti users, the
+unsigned counter wraps from zero to UINT_MAX. The next increment
+fails with -EOVERFLOW and reports "allmulti touches roof".
+
+The issue was observed during development testing with 5.10 and 6.12
+kernels. It was reproduced on Linux 6.12.68 by enabling allmulticast
+on a down passthru macvlan, bringing it up, and toggling allmulticast
+off and on. This triggered the “allmulti touches roof” warning.
+
+Signed-off-by: Prasad Koya <prasad@arista.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `96298497e15b` to the checked-out **v7.3.6**
-tree. Its Cadence CSI-2 driver starts all controller outputs on the
-first stream request and stops them on the last. The current V4L2
-callback documentation describes the requested mask but omits that
-hardware behavior. The patch closes that gap in eight comment lines,
-applies cleanly, and passes kernel-doc validation. [Local callback
-documentation](/home/sasha/linux-cve/include/media/v4l2-subdev.h:807) ·
-[Cadence controller implementation](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:394)
+**Backport `d8a4f4c59da52` to the checked-out Linux v7.3.6 tree.** A
+passthru macvlan can release an allmulti reference it never acquired.
+That can leave the lower device’s multicast receive-mode count at
+`UINT_MAX`, where the next increment fails. The ten-line fix restores
+balanced accounting, applies to an exact source match, and passed a
+targeted build and callback tests. [Local macvlan
+code](/home/sasha/linux-cve/drivers/net/macvlan.c:634) · [Upstream
+commit](https://git.kernel.org/netdev/net/c/d8a4f4c59da5)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 | Subsystem `media`. Action verb `Improve`. The stated intent is
-to document how hardware constraints affect stream enable and disable
-requests. |
-| 1.2 | `Signed-off-by`: Sakari Ailus `<sakari.ailus@linux.intel.com>`.
-`Reviewed-by`: Jacopo Mondi `<jacopo.mondi@ideasonboard.com>`, Mirela
-Rabulea `<mirela.rabulea@nxp.com>`, Laurent Pinchart
-`<laurent.pinchart@ideasonboard.com>`. These are the complete trailers.
-|
-| 1.3 | The author says enabling one stream can start others, and
-disabling one can leave it running while another remains enabled. The
-message identifies hardware coupling as the cause. It cites no failure
-report, reproducer, or affected release. |
-| 1.4 | The documentation correction is explicit. Neither the message
-nor the diff contains a hidden runtime fix. |
+| 1.1 | **Record:** Subsystem `macvlan`, verb `fix`. The stated intent
+is to balance the lower device’s allmulti reference across passthru open
+and stop. |
+| 1.2 | **Record:** The complete commit trailers are `Signed-off-by:
+Prasad Koya <prasad@arista.com>` and `Signed-off-by: Dave Miller
+<davem@davem-thinkpadp1gen8.ibmlond.csb>`. The mailing-list follow-up
+supplies additional history below. |
+| 1.3 | **Record:** The author observed the issue during development
+testing on 5.10 and 6.12 and specifically reproduced the `allmulti
+touches roof` warning on 6.12.68. The stated cause is the combination of
+an open path that skips acquisition and a live flag-change path that
+performs the release. [Author’s testing
+report](https://lists.openwall.net/netdev/2026/10/27/71) |
+| 1.4 | **Record:** This is an explicit reference-accounting fix. The
+reference controls multicast reception on the lower network device. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 | `include/media/v4l2-subdev.h` is the only changed file, with **8
-additions and 0 deletions**. Both hunks are inside the kernel-doc for
-`struct v4l2_subdev_pad_ops`. No function body or declaration changes. |
-| 2.2 | The enable hunk adds five lines explaining that the driver can
-start additional streams and defining a *stream group*. The disable hunk
-adds three lines explaining that physical streaming can continue until
-the last group member is disabled. Previously, both entries described
-only the requested mask. |
-| 2.3 | The defect is an incomplete driver-facing contract. The mask
-identifies the caller’s requested streams. It does not guarantee
-independent hardware control of each stream. |
-| 2.4 | Both paragraphs match a local implementation and render under
-the intended callbacks. The disable paragraph has a minor grammatical
-error, “the requested stream are,” but its meaning is clear from the
-commit body and review. Runtime regression risk is negligible. |
+| 2.1 | **Record:** One file, `drivers/net/macvlan.c`, with 10 additions
+and zero deletions. Eight lines change `macvlan_open()` and two change
+`macvlan_stop()`. |
+| 2.2 | **Record:** **Open** formerly jumped to `hash_add` after
+optional promiscuity setup. The patch first acquires an allmulti
+reference if `IFF_ALLMULTI` is set. If acquisition fails, it undoes any
+promiscuity reference taken by this open and returns the error before
+hash insertion. **Stop** formerly jumped past the allmulti release. It
+now drops the reference if `IFF_ALLMULTI` is still set.
+[Patch](https://git.kernel.org/netdev/net/c/d8a4f4c59da5) |
+| 2.3 | **Record:** `macvlan_change_rx_flags()` propagates allmulti
+changes only while the upper device is up. On the unpatched tree, a
+later decrement can therefore take the lower count from zero to
+`UINT_MAX`. If another consumer holds the only reference, that same
+decrement takes its count from one to zero and clears the lower device’s
+`IFF_ALLMULTI`. Both outcomes follow from the local counter
+implementation. [Flag callback](/home/sasha/linux-
+cve/drivers/net/macvlan.c:795) · [Counter and flag
+updates](/home/sasha/linux-cve/net/core/dev.c:9791) |
+| 2.4 | **Record:** The open, live-change, and stop paths agree on
+ownership after the patch. The rollback condition matches the earlier
+acquisition condition, including `MACVLAN_FLAG_NOPROMISC`. The diff adds
+no lock, allocation, or public interface. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 | Blame attributes the original callback descriptions to
-`d0749adb3070`. Ancestry checks place them first in v6.3. Commit
-`646aed96d510` later added the single-stream mask guidance. |
-| 3.2 | There is no `Fixes:` target to follow. The original callback
-commit and the later documentation update are both ancestors of local
-`HEAD`. |
-| 3.3 | The related header changes include `646aed96d510` on single-
-stream drivers and `fd0e579bc62c` on the mask passed to the public
-helpers. Neither covers grouped hardware. |
-| 3.4 | Sakari Ailus is listed as a V4L2 camera sensor and Media
-Controller Framework maintainer. His local path-limited history includes
-the earlier callback documentation and subdevice routing work. |
-| 3.5 | The candidate uses only callbacks and documentation context
-already present. Its neighboring sensor and client-capability patches
-are unnecessary for this backport. |
+| 3.1 | **Record:** Blame traces the passthru jumps to `eb06acdc8558`,
+first released in v2.6.38. The change responsible for the reported down-
+then-open behavior is `bbeb0eadcf9f`, which restricted flag propagation
+to interfaces that are up. It first appeared in mainline v3.15. Both
+commits are ancestors of local `HEAD`. |
+| 3.2 | **Record:** The committed message has no `Fixes:` trailer. In
+reply to Simon Horman, Koya identified `bbeb0eadcf9f`. Its diff confirms
+that it added the `IFF_UP` guard. A later fix, `c3891fa2543c`, corrected
+rollback in the ordinary open path, which the passthru jump bypasses.
+[Author’s follow-up](https://lists.openwall.net/netdev/2026/10/30/336) |
+| 3.3 | **Record:** The closest recent local change is `62f5a53cc643`,
+which guards promiscuity adjustments in `macvlan_changelink()` while the
+interface is down. It addresses a different counter and leaves both
+allmulti lifecycle paths exposed. |
+| 3.4 | **Record:** The author-scoped networking-driver history also
+found Koya’s `9ac3fc2f42e5`, an `igc` fix. The local networking-driver
+maintainer entry lists Dave Miller and the other netdev maintainers.
+Koya is the reporting developer and patch author. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:18896) |
+| 3.5 | **Record:** The candidate uses helpers and flags already used in
+this file. The file history, matching preimage, and successful build
+establish that it can stand alone here. |
 
-### Phase 4 — Mailing-list review
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 | The metadata-preparation series ran from its initial posting
-through v8. In v4, Laurent Pinchart identified a contradiction about
-when a group stops. In v5, he explained that the wording could make
-callers think *they* had to request extra streams. Ailus adopted his
-wording in v6, and Pinchart reviewed it. The latest submission found,
-v8, has the same Git patch ID as the candidate. [v4
-discussion](https://lore.kernel.org/linux-
-media/20260416154914.GA1823068@killaraus.ideasonboard.com/) · [v5
-discussion](https://lore.kernel.org/linux-
-media/20260608092916.GC772117@killaraus.ideasonboard.com/) · [v6
-review](https://lore.kernel.org/linux-
-media/20260720063404.GC2208631@killaraus.ideasonboard.com/) |
-| 4.2 | The v8 email went to `linux-media` and copied all three credited
-reviewers, along with Hans Verkuil and other media developers. The
-review trailers establish who reviewed it independently of the recipient
-list. [v8 submission](https://lore.kernel.org/linux-
-media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
-| 4.3 | The commit has no `Reported-by:` or bug-report link. The review
-documents an actual ambiguity encountered by a reader. A field failure
-and affected-user count remain unverified. |
-| 4.4 | This was patch 6 of 13 in v8 of *Metadata series preparation*.
-Jacopo Mondi had already suggested that the documentation could proceed
-independently. [v8 series](https://patchwork.linuxtv.org/project/linux-
-media/list/?series=30358) · [Mondi’s
-review](https://lore.kernel.org/linux-
-media/6cptynkjq6zujvzmgbl5lwphodd2opgnvrac4ql27ayw6y5x7r@6ddxkpcsahks/)
-|
-| 4.5 | Stable-archive searches for the subject and for `stream group`
-with `disable_streams` returned no matches on the accessible mirror. I
-found no stable-specific nomination, objection, or exclusion in the
-material reviewed. |
+| 4.1 | **Record:** `b4 dig` matched the exact patch ID. Its revision
+search found one submission, v1. The bot asked how the bug was found,
+and Horman asked for the introducing commit. Koya answered both. The
+retrieved six-message thread contains no technical objection or request
+to change the code. [Original thread](https://lore.kernel.org/netdev/202
+61027024635.366900-1-prasad@arista.com/) |
+| 4.2 | **Record:** `b4 dig -w` identified netdev, linux-kernel, stable,
+and all five listed networking-driver maintainers: Andrew Lunn, David
+Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni. Horman’s reply
+addressed the missing trailer. The commit carries no formal `Reviewed-
+by` or `Tested-by`. [Original submission and
+recipients](https://lists.openwall.net/netdev/2026/10/27/58) |
+| 4.3 | **Record:** The original submission includes the author’s link-
+configuration test. His follow-up identifies the kernel on which he
+observed the warning. The search found one reporting developer.
+Production incidence and the number of affected deployments are
+unverified. [Testing
+report](https://lists.openwall.net/netdev/2026/10/27/71) |
+| 4.4 | **Record:** The patch was submitted individually as `[PATCH
+net]`. The revision and author searches found no companion patch needed
+for this change. |
+| 4.5 | **Record:** The stable-list subject search returned the same six
+messages. Stable was copied on the original email. No separate reviewer
+nomination or stable-specific objection appeared in those results. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 | No functions are modified. The documented callback members are
-`enable_streams` and `disable_streams`. |
-| 5.2 | `v4l2_subdev_enable_streams()` and
-`v4l2_subdev_disable_streams()` dispatch the respective pad operations.
-The TI J721E capture driver calls these helpers during queue start and
-stop. [V4L2 dispatch](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:2372) · [TI capture
-callbacks](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:962) |
-| 5.3 | For stream-aware devices, the core validates the requested mask,
-passes it to the driver, and updates the corresponding logical stream
-flags after success. Cadence separately tracks active requests and
-issues start and stop commands to its controller outputs. [Core mask
-accounting](/home/sasha/linux-
-cve/drivers/media/v4l2-core/v4l2-subdev.c:2285) · [Cadence enable and
-disable callbacks](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:492) |
-| 5.4 | A concrete userspace path is `VIDIOC_STREAMON` or
-`VIDIOC_STREAMOFF` through videobuf2, the TI queue callback, and the
-subdevice helper to the pad operation. The TI wrapper also forwards the
-translated mask to its upstream subdevice. [TI ioctl
-registration](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:420) ·
-[Upstream forwarding](/home/sasha/linux-
-cve/drivers/media/platform/ti/j721e-csi2rx/j721e-csi2rx.c:1192) |
-| 5.5 | Cadence explicitly documents the inability to control its
-outputs independently. Its start and stop routines loop over
-`max_streams`, and the disable callback invokes the stop routine when
-the request count reaches zero. This directly corroborates both
-paragraphs. [Start loop](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:394) · [Stop
-loop](/home/sasha/linux-cve/drivers/media/platform/cadence/cdns-
-csi2rx.c:421) · [Last-request check](/home/sasha/linux-
-cve/drivers/media/platform/cadence/cdns-csi2rx.c:559) |
+| 5.1 | **Record:** `macvlan_open()` and `macvlan_stop()` are the two
+modified functions. The existing `macvlan_change_rx_flags()` callback
+explains why both changes are needed. |
+| 5.2 | **Record:** `macvlan_netdev_ops` registers all three callbacks.
+The networking core calls `ndo_open` in `__dev_open()` and `ndo_stop` in
+`__dev_close_many()`. These are interface lifecycle operations. [Driver
+registrations](/home/sasha/linux-cve/drivers/net/macvlan.c:1193) ·
+[Open](/home/sasha/linux-cve/net/core/dev.c:1689) ·
+[Close](/home/sasha/linux-cve/net/core/dev.c:1758) |
+| 5.3 | **Record:** The relevant callees are `dev_set_allmulti()`,
+`dev_set_promiscuity()`, and the macvlan hash helpers.
+`dev_set_allmulti()` calls `netif_set_allmulti()`, which stores the
+unsigned count, changes `IFF_ALLMULTI` at the zero boundary, and rejects
+a positive increment that would wrap to zero.
+[Wrapper](/home/sasha/linux-cve/net/core/dev_api.c:310) · [Counter
+implementation](/home/sasha/linux-cve/net/core/dev.c:9791) |
+| 5.4 | **Record:** The administrative path is `rtnl_setlink()` →
+`do_setlink()` → `netif_change_flags()` → `__dev_change_flags()`. It
+reaches both lifecycle operations and receive-flag changes. The macvlan
+flag callback returns `void`, so the lower helper’s `-EOVERFLOW` on a
+live toggle is logged and does not propagate through that callback to
+userspace. [Rtnetlink handler](/home/sasha/linux-
+cve/net/core/rtnetlink.c:3565) · [Core flag handling](/home/sasha/linux-
+cve/net/core/dev.c:9858) |
+| 5.5 | **Record:** The ordinary macvlan open and stop paths already
+pair conditional allmulti acquisition and release. The 802.1Q and ipvlan
+callbacks also forward allmulti transitions to a lower device, but use
+different flag-change logic. The direct comparison for this fix is the
+ordinary macvlan path. [Existing acquisition](/home/sasha/linux-
+cve/drivers/net/macvlan.c:670) · [Existing release](/home/sasha/linux-
+cve/drivers/net/macvlan.c:721) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. The
-header contains the callback text originating in v6.3 and omits both
-group paragraphs. The Cadence pad callbacks are present in this
-checkout. |
-| 6.2 | The local header blob is `d256b7ec8f848`, exactly the
-candidate’s preimage. `git apply --check --verbose` succeeded. No
-adjustment is needed. |
-| 6.3 | The related local documentation explains single-stream masks and
-ordinary transmitter stopping. The header and driver-documentation
-searches found no equivalent group qualification. [Transmitter
-documentation](/home/sasha/linux-cve/Documentation/driver-api/media/tx-
-rx.rst:59) |
+| 6.1 | **Record:** `git describe HEAD`, the Makefile, and the release
+tag identify **v7.3.6**, `1a0388846138e`. The passthru jumps and the
+`IFF_UP` guard are present. The local scratch `.config` disables
+`CONFIG_MACVLAN`. Builds of this source that enable the driver contain
+the affected path. |
+| 6.2 | **Record:** The local file and the candidate’s parent both hash
+to `a48c9e662fe9f`. `git apply --check` passed. Applying the diff to a
+temporary copy produced `4f8416bb5169b`, exactly the upstream result.
+The patched driver object built against the local x86-64 kernel build
+tree. No backport adjustment is required. |
+| 6.3 | **Record:** The file contents and path-limited history show no
+equivalent allmulti fix. The nearby promiscuity fix and earlier rollback
+fix leave the two passthru jumps intact. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 | **IMPORTANT** — the V4L2 media subdevice interface serves
-capture and bridge drivers. The specific documentation issue concerns
-devices with coupled streams. |
-| 7.2 | The local V4L2 core is active. Its 20 most recent path-limited
-commits include format, validation, and control fixes through November
-10, 2026. |
+| 7.1 | **Record:** **IMPORTANT** — the macvlan virtual network driver.
+The exposure is limited to users of passthru mode. Macvtap also uses
+`macvlan_common_setup()` and shares these network-device operations.
+[Driver configuration](/home/sasha/linux-cve/drivers/net/Kconfig:165) ·
+[Macvtap setup](/home/sasha/linux-cve/drivers/net/macvtap.c:130) |
+| 7.2 | **Record:** The last 20 local `drivers/net` changes show active
+networking-driver maintenance. The macvlan history includes recent
+fixes, while blame dates these specific accounting paths to much earlier
+releases. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 | The direct beneficiaries are media driver authors and
-maintainers using this stable tree. The hardware behavior is device-
-specific, with `CONFIG_VIDEO_CADENCE_CSI2RX` providing a verified
-example. |
-| 8.2 | The distinction matters when starting part of a group or
-disabling one member while another remains requested. Capture
-applications with access to the device can exercise the streaming path.
-Trigger frequency and unprivileged device access were not measured. |
-| 8.3 | **LOW** severity. The verified failure is ambiguity about who
-starts additional streams and when physical stopping occurs. The
-evidence establishes no crash, corruption, or security incident. |
-| 8.4 | The benefit is accurate guidance for hardware already supported
-by v7.3.6. The cost is eight comment lines with negligible runtime risk.
-That trade-off favors inclusion under the requested documentation-fix
-exception. |
+| 8.1 | **Record:** Affected users are those running a macvlan-enabled
+kernel with a passthru interface that uses all-multicast reception. The
+corrupted count belongs to the lower device and is shared with its other
+allmulti consumers. |
+| 8.2 | **Record:** The reported trigger requires allmulti to be
+requested while the passthru interface is down, followed by an interface
+state change and a live flag change. It is deterministic and requires no
+race. The verified rtnetlink configuration path requires `CAP_NET_ADMIN`
+in the relevant network namespace. Its frequency in production is
+unknown. [Capability check](/home/sasha/linux-
+cve/net/core/rtnetlink.c:7068) |
+| 8.3 | **Record:** **MEDIUM.** The demonstrated symptom is a warning
+with failed lower-device accounting. The functional consequence is that
+the lower receive mode can disagree with its consumers. The count itself
+is also exposed through rtnetlink’s `IFLA_ALLMULTI`. The report
+establishes neither a crash nor observed packet loss. [Netlink
+reporting](/home/sasha/linux-cve/net/core/rtnetlink.c:2164) |
+| 8.4 | **Record:** **Benefit is meaningful for affected configurations.
+Regression risk is low.** The patch repairs a shared device setting with
+ten lines in two configuration callbacks. Conditional rollback preserves
+other consumers’ references, and the local tests covered both settings
+of `NOPROMISC`. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes the local Cadence
-implementation, a reviewer’s demonstrated misreading, three independent
-reviews, an exact preimage match, and successful documentation
-generation. The limitation is low severity and no verified field
-incident. Actual hardware testing and the number of affected users
+**9.1 Record:** In favor are the author’s observed failure, the verified
+introducing commit, the faulty paths in v7.3.6, the exact source match,
+and successful targeted tests. The limiting factors are the
+configuration-specific trigger and the absence of a booted, patched
+v7.3.6 integration test. Production frequency and packet-level impact
 remain unverified.
 
-**9.2 Record:**
+**9.2 Record:** Applied the criteria against the [local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:6).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Local code corroborates both
-behaviors. Kernel-doc rendered both paragraphs with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The existing driver-facing
-documentation omits behavior present in this tree. Review shows why the
-distinction matters to readers. |
-| Fixes an important runtime issue | FAIL | The established impact is
-documentation accuracy. |
-| Small and contained | PASS | Eight insertions in one comment block. |
-| No new feature or API | PASS | Both callback declarations and all
-executable code are unchanged. |
-| Applies to the local tree | PASS | Exact input blob and successful
-apply check. |
+| Obviously correct and tested | **PASS** | Balanced acquisition and
+release by inspection. Patched object compiled. Isolated tests exercised
+the actual patched callbacks with mocked lower-device helpers, including
+error rollback. |
+| Fixes a real user-affecting bug | **PASS** | Author reproduced the
+warning. The local code implements the same failing accounting. |
+| Important enough for stable | **PASS** | A valid administrative
+operation corrupts a shared receive-mode count and can make subsequent
+legitimate requests fail. |
+| Small and contained | **PASS** | Ten added lines, one driver, two
+functions. |
+| No new feature or API | **PASS** | Uses the existing flag, counter,
+and helper interfaces. |
+| Applies to the local tree | **PASS** | Exact preimage and postimage,
+clean application, successful object build. |
 
-**9.3 Record:** The applicable exception is a documentation fix. It
-corrects the meaning of an existing driver interface for hardware
-present in the target tree.
+**9.3 Record:** No exception is needed. This qualifies as a runtime
+correctness fix.
 
-**9.4 Record:** The concrete local example establishes a stable-tree
-benefit sufficient to justify this low-risk correction.
+**9.4 Record:** The verified receive-mode failure and low backport risk
+justify taking the patch for v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by subject with a header-scoped Git search.
-Read the complete message and trailers with `git show`. The matching
-project directory had no `memory/` index. |
-| 2 | Inspected the full patch, blob IDs, and `--numstat`. Confirmed two
-comment hunks, eight insertions, and zero deletions. |
-| 3 | Ran line-limited blame, release-boundary ancestry checks, path-
-limited header and author histories, and related-subject searches. Read
-the two earlier documentation diffs and checked `MAINTAINERS`. |
-| 4 | `b4 dig` and its separate revision and recipient queries received
-server errors. Direct lore access returned HTTP 403. Recovered the
-submissions, headers, and reviews from Linux Media Patchwork and a lore
-mirror. Some archive endpoints timed out or returned HTTP 503. The v8
-raw email and Patchwork diff independently produced the candidate’s
-patch ID, `f368b365e7476a487d1d2825005d76d4ee2d72df`. Both stable-mirror
-searches returned no results. [Archived v8 email](https://lore-
-kernel.gnuweeb.org/linux-
-media/20260914114145.574791-7-sakari.ailus@linux.intel.com/) |
-| 5 | With semcode unavailable, searched call sites and read the V4L2
-ioctl dispatch, videobuf2 queue paths, TI forwarding, and Cadence
-callback bodies and register loops. |
-| 6 | Verified the tag, Makefile version, local header blob, related
-history, and clean apply. Ran `scripts/kernel-doc -Werror` on the
-original and candidate headers. Both exited successfully, and only the
-candidate output included both new paragraphs. |
-| 7 | Checked subsystem ownership with `MAINTAINERS` and
-`get_maintainer.pl`. Inspected the latest 20 local V4L2-core commits. |
-| 8 | Checked the Cadence and TI Kconfig entries and first-start/last-
-stop conditions. Hardware testing, field incidence, and device-node
-permissions were unverified and did not drive the decision. |
-| 9 | Compared the results with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) and the requested documentation exception. The checkout
-remained unmodified. |
+- **Phase 1:** Used `git show -s --format=fuller` to verify identity,
+  message, version claims, and every trailer against upstream
+  `d8a4f4c59da52`.
+- **Phase 2:** Used `git show --numstat`, the two-hunk diff, and the
+  local driver and counter implementations to verify scope, control
+  flow, arithmetic, and error handling.
+- **Phase 3:** Used range-limited blame, `git show`, path-limited author
+  and subject logs, and `git merge-base --is-ancestor` against release
+  tags and `HEAD`. These distinguished the original passthru jumps, the
+  later down-state guard, and the separate promiscuity and rollback
+  fixes.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read the six-
+  message mailbox. Direct web retrieval of lore failed, and direct
+  archive queries returned HTTP 403. The b4 archive search succeeded
+  after initializing its configuration and returned the thread for the
+  stable-list, author, and warning-text queries. Indexed copies
+  corroborated the author’s report and the history supplied during
+  review.
+- **Phase 5:** Traced driver registration, netdev open and close,
+  rtnetlink flag changes, and the allmulti helper using source searches
+  and function-body reads. Compared the ordinary macvlan, 802.1Q, and
+  ipvlan paths.
+- **Phase 6:** Checked the release tag, Makefile, `.config`, file
+  history, Git blob IDs, and `git apply --check`. Applied the patch only
+  to a temporary copy and compiled `macvlan.o` with MACVLAN enabled for
+  that build. The tracked driver source matched `HEAD` afterward.
+- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and
+  macvtap setup. Checked the 20 most recent local networking-driver
+  commits.
+- **Phase 8:** Verified the namespace capability check, unsigned counter
+  boundary, flag update, warning, and netlink count reporting. Ran the
+  patched callbacks across eight combinations of initial allmulti,
+  `NOPROMISC`, and an existing lower-device reference. All 24 open/stop
+  cycles and the injected failure checks passed. This was an isolated
+  callback test with mocked helpers. [Test harness](/tmp/macvlan-
+  review.XUN5uRuy/lifecycle.c)
+- **Phase 9:** Compared those results with the checked-out stable rules.
+  A booted patched-kernel test, production prevalence, and packet loss
+  remain unverified and were not used to justify the decision.
 
 **YES**
 
- include/media/v4l2-subdev.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/macvlan.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index d256b7ec8f848..d9dca6905b333 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -814,6 +814,11 @@ struct v4l2_subdev_state {
-  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
-  *	argument.
-  *
-+ *	Due to device constraints, starting the requested streams may result in
-+ *	additional streams also being started by the driver. Streams that are
-+ *	started and stopped together due to the nature of the hardware are
-+ *	called a stream group.
-+ *
-  * @disable_streams: Disable the streams defined in streams_mask on the given
-  *	source pad. Subdevs that implement this operation must use the active
-  *	state management provided by the subdev core (enabled through a call to
-@@ -823,6 +828,9 @@ struct v4l2_subdev_state {
-  *	Drivers that support only a single stream without setting the
-  *	V4L2_SUBDEV_CAP_STREAMS sub-device capability flag can ignore the mask
-  *	argument.
-+ *
-+ *	When the requested stream are part of a stream group, they will be
-+ *	stopped once all streams in the group are stopped.
-  */
- struct v4l2_subdev_pad_ops {
- 	int (*enum_mbus_code)(struct v4l2_subdev *sd,
+diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
+index a48c9e662fe9f..4f8416bb5169b 100644
+--- a/drivers/net/macvlan.c
++++ b/drivers/net/macvlan.c
+@@ -643,6 +643,14 @@ static int macvlan_open(struct net_device *dev)
+ 			if (err < 0)
+ 				goto out;
+ 		}
++		if (dev->flags & IFF_ALLMULTI) {
++			err = dev_set_allmulti(lowerdev, 1);
++			if (err < 0) {
++				if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
++					dev_set_promiscuity(lowerdev, -1);
++				goto out;
++			}
++		}
+ 		goto hash_add;
+ 	}
+ 
+@@ -713,6 +721,8 @@ static int macvlan_stop(struct net_device *dev)
+ 	dev_mc_unsync(lowerdev, dev);
+ 
+ 	if (macvlan_passthru(vlan->port)) {
++		if (dev->flags & IFF_ALLMULTI)
++			dev_set_allmulti(lowerdev, -1);
+ 		if (!(vlan->flags & MACVLAN_FLAG_NOPROMISC))
+ 			dev_set_promiscuity(lowerdev, -1);
+ 		goto hash_del;
 -- 
 2.53.0
 
