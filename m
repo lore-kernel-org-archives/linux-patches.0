@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874633;
-	b=StSfrUWw/DU2flV6x/WKxddycFfWylWiS6fZqqKPRt6usyUGY0Qe4JusGPrfq8CbisCZ
-	 wt5meQIkDIAqVRd9TuoCjS5QIyPV3QxeOXrdD1twqjKcwgXU+aiQSY0mD1yOfbfxiP2Og
-	 kkybMlyjcsDMKkksFvwtDxi+AfyosUcHeKbKtc+KHMCX1FA2HXzV4imNTJN5CLoPHLQya
-	 h1miPXYZBjF5+2eVfBOx5HCP60aI25NL+f58H8EjF3aK7EwLOZuJgHxowDvaRW7lnY9Pv
-	 yYXneio49UacgZg0yLFPEUSkU9xpA48taChytI8kSqJaCZ57tUgmeeUUvYBUAr1LMMA==
+	t=1797874635;
+	b=00+qqWdpGLnBVWlOHypemXYtNioO4wfqsSkgEXSiIG5JEcW4KzmtEB8hufD7TdgL26TU
+	 MOJeWAHtU5FvsftqGDwtwwx6Lt/G9gKnkSFPxxzExoyQfud0mLQf+CkbnsYE0h1WopYLf
+	 F0/s6a00gCSqTYRrNeY4gBMeFy/ppa4ssU/cUUvxIMfPj633sWecA17EnOf9FZ7NWVsq7
+	 cLRGBFBI+esMX2uyoZR0ToHRz+B5cV6LDv4nKmdD8zs1vKqSymFPkLiXqFSTlQ+eFCBxB
+	 u17OpZVmRgq9nTLND/WzG8V5A8nuUmFmXJ4QR6YTDyGhG7e1cKMlMjR67+bGPB4vcjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
-	b=meB3O1r9+oYg7IsHMBYOO9fTqIeElDNnfj3HRBkazfNxtfON6YNlreEjQQI0yeenZarV
-	 IeZeH8vdFr9ki9jEhToVCQx0sA3lC05RA2tEnHmMFwNmR5ZuyTQ0r0lUnletTY9eAnPba
-	 2gAh6S16I0FHzEA/mvjyO+JKNtPB/3zvSs/nbo4vznMeoNz6ifpYe2pypvX7orLo1yCyn
-	 IWnodc3nQXOouS51QdsnkCYqmqXR/Ey/VAweNIP9AJYgP00kH6Po8NM4ROkXwnCdksI2m
-	 qf5NeI+maQuNg5NRfyEiJj6x0ZdcxGs0YkpeGD9lCX48cswuHH0af6jWvIIY1BL+h6w==
+	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
+	b=bYT43P9JxYFIMcVRMNA7m1fS7Xl5bfYIs4xJVYxHLpfUwJA3QPDUzKSw67B3yXTwKYys
+	 DF8OBZptadhrwq/5qZbWrQZ/2b0kpX1fCT53wDRbr1eHO+0WuDlyueMfVLQh+dPPZ2HUH
+	 Lo1lrEPV0KRi1fen61FOHub9NmgxJOLO25AJ6R6+8noPe9NShSaBxu4LunsQFTqrZsHNm
+	 jsRp/n1s2UKduqpaQwqeYZMbHbMyDaS/1qhJuebZK6n6Ex8qWosFa6haWMbApdbNahCeq
+	 k0Zl+mgkChW1Uy5iTr6HKrR/M1tA63gIdbJz/Q/OCX4suCQ7qwQ8q01o/qKwM4Ew/lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5156071445;
-	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111BE607146B;
+	Mon, 21 Dec 2026 17:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebZBz5iS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B9C1F000E7;
-	Mon, 21 Dec 2026 17:37:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47CA1F000D9;
+	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874633;
-	bh=OslHLB2buXpxiPQwxLZ/hx3hMExBlS6XUuwIEt5/CJo=;
+	s=k20260515; t=1797874634;
+	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ebZBz5iStOyS1qDtGfNnXs/5iCyrxZdBc6s/mOCvc5LannIRNwK8ZgCMZez3c8ay1
-	 7gN0GhVDet8Pv1fEFhpVJq0to11nEvwoePj/BDydLWEYxm+d2rAzN+8yR1cSYf+mGE
-	 H4oZk3YNFHIDrkk9vkvauHyX9BM0Lmd/AodzJlfpr2/lSRhvVyaH9WHhUzwbAc8XzE
-	 04wPYz53IOGSVpfD2d0K1QqzKFvrkV5lvChS07DfV1wGdPiTRZcBup46D4FfETUTbV
-	 eFtKOECq7xMOBk3lM9l+PtskYS9HnnoZyhUsQTTz10b068Vz4Aat2sydD/ft9OSRjq
-	 fS3qTF9qlfPsw==
+	b=IEfpWv0z/BnAbRgYakuga7qimZdDbgmHBFQkZPT66urEduDOiU0q5m9vslunYSuuq
+	 XFZIYtFx550kPnRg0hQSGIvHT9j4ubdjPgV8xRUGq2mFOzIv4gIDrwCz/WoKwPRvjR
+	 5JXYB46ac7megGERI+sIVXgXji0SyhjrfvK5yMWP5thDJCQ+kSMeCaMNYJFBw9NlUd
+	 dXbR4BC+gJCNRfbaw3YGNitjW5mTjv+9KMAafzOqmjkKn0xxwFbOAenLauvSGtqdn2
+	 WgxmTjMsGb7+L4L2RQW8fopdEkJnxgcLy2bqUuaLEZzEIA7EKwMNCWTONWTbhH1x1C
+	 WtzuKWP1zbQbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
 	Sasha Levin <sashal@kernel.org>,
+	tglx@linutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] docs: TPMI: use literal block for commands
-Date: Mon, 21 Dec 2026 12:01:30 -0500
-Message-ID: <20261221171316.1184659-775-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] timekeeping: Use READ_ONCE/WRITE_ONCE() for ktime_sec to prevent tearing
+Date: Mon, 21 Dec 2026 12:01:31 -0500
+Message-ID: <20261221171316.1184659-776-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,264 +70,290 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-[ Upstream commit c6ac4b226d44cc208987f3f8ec8a2ecc4d611268 ]
+[ Upstream commit bc5b66c300b87544e6861b8dff8c45958603cba5 ]
 
-Use a literal block for 'echo' commands to separate them from
-the surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+The timekeeper update path uses a bulk memcpy() to synchronize the
+timekeeper structure, which is not guaranteed to be atomic. This allows for
+torn reads in ktime_get_seconds() which bypasses the sequence counter
+protection for performance.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260916054942.2054730-1-rdunlap@infradead.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To prevent reading a torn ktime_sec value, enforce atomic-like
+access by using WRITE_ONCE() for the critical field before the bulk
+memcpy() in timekeeping_update_from_shadow(). Correspondingly, use
+READ_ONCE() in ktime_get_seconds() to ensure a fresh, consistent load
+from memory.
+
+The same was done for xtime_sec and ktime_get_real_seconds() in commit
+d7fc133bf91f ("timekeeping: Use READ_ONCE/WRITE_ONCE() for xtime_sec to
+prevent tearing").
+
+Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
+Link: https://patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-b33017536aa9@linutronix.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `c6ac4b226d44` to the checked-out **Linux v7.3.6** tree. I
-reproduced the defect with the tree’s Sphinx ABI renderer. The current
-HTML puts both `mem_write` commands in the same paragraph as the
-instructions. With the patch, the HTML preserves both commands on
-separate lines in a literal block. The patch applies cleanly, and its
-only change is to the documentation.
+# Backport analysis: "timekeeping: Use READ_ONCE/WRITE_ONCE() for
+ktime_sec to prevent tearing" (upstream bc5b66c300b87) for v7.3.6
 
-### Phase 1 — Commit message
+My verdict is YES, but the benefit is small. This is a two-line, zero-
+risk fix for a lockless data race. No real-world tearing has been
+reported. The same fix for `xtime_sec` (d7fc133bf91f) came from a syzbot
+KCSAN report. It is already in v7.3, so this commit makes the two fields
+consistent.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `docs: TPMI`. **Action** `use`. The stated intent
-is to separate two shell commands from the surrounding prose. |
-| 1.2 | **Signed-off-by** Randy Dunlap `<rdunlap@infradead.org>`.
-**Link** [original submission](https://patch.msgid.link/20260916054942.2
-054730-1-rdunlap@infradead.org). **Reviewed-by** Ilpo Järvinen
-`<ilpo.jarvinen@linux.intel.com>`. **Signed-off-by** Ilpo Järvinen
-`<ilpo.jarvinen@linux.intel.com>`. These are all four trailers. |
-| 1.3 | The author describes a visible symptom and its cause. Without
-literal-block markup, the rendered command lines run together with the
-text. The message specifies no affected kernel version and reports no
-runtime failure. |
-| 1.4 | This is an explicit documentation fix. The diff contains no
-hidden driver change. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **Step 1.1 Record:** Subsystem is `timekeeping:` (kernel/time). The
+  verb is "Use … to prevent tearing", a race/data-integrity fix. Intent:
+  stop torn reads of `ktime_sec` in `ktime_get_seconds()`.
+- **Step 1.2 Record:** Tags:
+  - Signed-off-by: Thomas Weißschuh (author, linutronix)
+  - Signed-off-by: Thomas Gleixner (timers maintainer)
+  - Acked-by: John Stultz (timekeeping maintainer)
+  - Link: patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-…
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **Step 1.3 Record:** `timekeeping_update_from_shadow()` publishes the
+  shadow timekeeper with a bulk `memcpy()` inside the seqcount write
+  section. `ktime_get_seconds()` reads `ktime_sec` with no seqcount.
+  Because `memcpy()` is not guaranteed to store each word atomically, a
+  concurrent reader can see a torn value. The commit points to
+  d7fc133bf91f, which fixed the same thing for `xtime_sec`. No affected
+  versions are given; the reader dates from 2014.
+- **Step 1.4 Record:** This is a data-race fix written as an annotation.
+  It applies the same pattern as the earlier, syzbot-reported sibling to
+  the one remaining lockless seconds reader.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, **5 additions and 3 deletions**. The hunk
-changes the `mem_write` description. It modifies no function. [Local ABI
-entry](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-tpmi:20)
-|
-| 2.2 | Before, `Example:` and both unindented commands render in one
-`<p>` with the preceding instructions. After, `Example::`, a blank line,
-and indentation produce a `<pre>` containing the two commands. Their
-text and order match exactly. |
-| 2.3 | The defect is loss of command boundaries during reStructuredText
-rendering. Both versions build successfully, so a successful build alone
-would miss it. |
-| 2.4 | The fix is surgical. Both focused HTML builds passed with
-warnings treated as errors, and inspection of their output verified the
-intended effect. Runtime regression risk is negligible because the patch
-changes only the ABI document. |
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **Step 2.1 Record:** One file, `kernel/time/timekeeping.c`, +3/−1 (one
+  comment line, one `WRITE_ONCE`, one `READ_ONCE`). Functions touched:
+  `timekeeping_update_from_shadow()` and `ktime_get_seconds()`. A small,
+  surgical change.
+- **Step 2.2 Record:**
+  - **Hunk 1:** Before, `ktime_sec` reached `tk_core` only through
+    `memcpy`. Now `WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec)`
+    runs first. The later `memcpy` then rewrites the same bytes, so even
+    a byte-wise copy can't expose a mixed value.
+  - **Hunk 2:** The plain `return tk->ktime_sec` becomes `READ_ONCE()`,
+    a single marked load.
+- **Step 2.3 Record:** Category (b), a data race fixed with
+  `READ_ONCE`/`WRITE_ONCE`. The broken part is the lockless reader
+  racing a non-atomic `memcpy` writer. The fix stores the new value
+  atomically before the bulk copy.
+- **Step 2.4 Record:** The fix is obviously correct and identical in
+  shape to the `xtime_sec` lines just above it. Regression risk is
+  essentially none: one extra aligned store per timekeeper update, and
+  the reader still returns the same value.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes all three original example lines to
-`40e6c3956b15`, *doc: TPMI: Add debugfs documentation*. Ancestry checks
-place that commit in v6.6-rc1, v6.6, and local `HEAD`, and outside v6.5.
-The first released version containing the text was v6.6. |
-| 3.2 | There is no `Fixes:` trailer. I inspected the introducing commit
-directly and verified that it created the example in its present form. |
-| 3.3 | The only later change to this file in the local history was
-`0da7a954480c`. It appended the Performance Limit Reasons entry below
-`mem_write` and left the example intact. |
-| 3.4 | Randy Dunlap is a recurring ABI documentation contributor. The
-path-limited author history includes `a888754e51e9` and `72f4d6fca699`,
-both documentation-warning fixes. The tree names Srinivas Pandruvada as
-TPMI maintainer and Ilpo Järvinen as an x86 platform-drivers maintainer.
-[TPMI maintainers](/home/sasha/linux-cve/MAINTAINERS:13515) · [x86
-platform maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
-| 3.5 | The patch has no prerequisite. Its parent’s entire `debugfs-
-tpmi` file is byte-for-byte identical to the local `HEAD` version, and
-the change uses markup the local renderer already supports. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list evidence
+- **Step 3.1 Record:** `git blame` puts the `ktime_get_seconds()` body
+  in 9e3680b1750b9a (Heena Sirwani, 2014). The `WRITE_ONCE(xtime_sec)`
+  line and comment come from d7fc133bf91f; the `memcpy` line from
+  147ba943024e56 (2024). The racy reader has been in place since about
+  v3.19.
+- **Step 3.2 Record:** There is no Fixes: tag. The referenced sibling
+  d7fc133bf91f is in this tree: `git merge-base --is-ancestor` confirms
+  it is in v7.3-rc1 and v7.3.
+- **Step 3.3 Record:** Since v7.3, the tree has two later timekeeping
+  changes (ab32bad9df6f6, 427810d79c66a). Neither touches these hunks.
+  This is a standalone single patch.
+- **Step 3.4 Record:** The author is a regular timekeeping and vDSO
+  contributor at linutronix. It was applied by tglx and acked by John
+  Stultz, both maintainers.
+- **Step 3.5 Record:** The only dependency is the context from
+  d7fc133bf91f, which is present. `git apply --check` of the upstream
+  diff succeeds on v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` found the original submission by author and subject
-after its patch-ID search returned a server error. I compared the posted
-diff hunk with the commit and verified an exact match. `b4 dig -a` found
-one TPMI revision, v1. The retrieved thread contained the submission and
-Ilpo’s reply, with no objection, requested change, or stable nomination.
-[Original thread](https://lore.kernel.org/all/20260916054942.2054730-1-
-rdunlap@infradead.org/T/) |
-| 4.2 | `b4 dig -w` confirmed that Srinivas Pandruvada, Hans de Goede,
-Ilpo Järvinen, Jonathan Corbet, Shuah Khan, and the kernel, platform-
-driver-x86, and linux-doc lists were included. Ilpo supplied the
-recorded review. |
-| 4.3 | The `Link` points to the patch submission. The author describes
-the rendering defect there. The thread provides neither a separate bug
-report nor an affected-user count. |
-| 4.4 | The TPMI submission was standalone. Randy also posted a
-similarly titled IIO documentation patch. The v2 found by the archive
-search belongs to IIO. [IIO v2 submission](https://lore.kernel.org/all/2
-0260916180739.2296401-1-rdunlap@infradead.org/) |
-| 4.5 | Stable-archive searches by subject phrase and by `debugfs-tpmi`
-plus `literal block` both returned “No results found.” No stable-
-specific discussion was verified. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **Step 4.1 Record:** `b4 dig -a` finds only v1 (2026-09-03) plus the
+  tip-bot2 "timers/core" commit notice (2026-09-29). The full thread,
+  fetched with `lei`, has 3 messages: the patch, John Stultz's Acked-by,
+  and the tip-bot notice. There are no objections or NAKs and no stable
+  discussion. It went to timers/core, not timers/urgent, so the
+  maintainers didn't treat it as urgent.
+- **Step 4.2 Record:** Cc list: tglx, Stephen Boyd, John Stultz (the
+  timekeeping maintainers) and linux-kernel.
+- **Step 4.3 Record:** There is no bug report for `ktime_sec`. The
+  sibling's report (syzbot+72789cd1697965e714ca) is "KCSAN: data-race in
+  ktime_get_real_seconds / timekeeping_update_from_shadow". It was a
+  304-byte memcpy write reached from `clock_adjtime`, with "value
+  changed: 0x77359b00 -> 0x77359c00". `ktime_sec` sits in the same
+  memcpy and has the same exposure.
+- **Step 4.4 Record:** Not part of a series.
+- **Step 4.5 Record:** Neither this commit nor d7fc133bf91f appears in
+  ~/stable-queue, so the sibling has not gone to older stable trees.
+  That matters less for 7.3.y, which already has it from mainline.
 
-| Step | Record: |
-|---|---|
-| 5.1 | No kernel or documentation-tool function changes. |
-| 5.2 | The consumer is the admin guide’s `kernel-abi` directive for
-testing interfaces. There are no affected kernel callers. [Admin-guide
-directive](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21) |
-| 5.3 | The existing directive obtains the ABI parser, calls
-`AbiParser.doc()`, and passes the generated text to Sphinx’s nested
-parser. [Directive implementation](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py:98) · [ABI
-generator](/home/sasha/linux-cve/tools/lib/python/abi/abi_parser.py:463)
-|
-| 5.4 | The affected path is ABI source → documentation build → reader.
-The separate debugfs write handler is outside the diff. Reading the
-affected page requires no TPMI access. [Driver file
-operations](/home/sasha/linux-
-cve/drivers/platform/x86/intel/vsec_tpmi.c:530) |
-| 5.5 | The adjacent AMD IOMMU debugfs documentation already uses
-`Example::` and indented shell commands for the same purpose.
-[Comparable example](/home/sasha/linux-
-cve/Documentation/ABI/testing/debugfs-amd-iommu:9) |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **Step 5.1 Record:** Functions: `timekeeping_update_from_shadow()` and
+  `ktime_get_seconds()`.
+- **Step 5.2 Record:** `ktime_get_seconds()` is called from 34 files,
+  including btrfs transaction aging, nfsd (`nfs4state` bloom-filter swap
+  timing, export stats), ocfs2 orphan scan, ubifs, cgroup cpuset-v1 and
+  networking.
+- **Step 5.3 Record:** The writer runs on every timekeeper update: tick,
+  settimeofday, adjtimex, and clock_adjtime (as in the syzbot trace).
+- **Step 5.4 Record:** The race is reachable all the time (tick vs. any
+  reader), and an unprivileged user can trigger readers. Whether a torn
+  value actually shows up depends on how the arch's memcpy stores an
+  aligned word.
+- **Step 5.5 Record:** The only other lockless seconds reader,
+  `xtime_sec`, was already fixed the same way. Only `um` uses the
+  generic byte-wise `lib/string.c` memcpy; other arches use their own
+  word or wide copies.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-defective example is present at lines 28–30. [Local
-example](/home/sasha/linux-cve/Documentation/ABI/testing/debugfs-
-tpmi:28) |
-| 6.2 | The candidate diff passed `git apply --check --verbose` against
-the checkout. No adjustment is needed. |
-| 6.3 | The file history and the before-patch HTML confirm that no
-equivalent correction is present locally. |
+## Phase 6: This tree (v7.3.6)
 
-### Phase 7 — Subsystem
+- **Step 6.1 Record:** `git describe` reports v7.3.6. The buggy code is
+  here: line 1173 is `return tk->ktime_sec;` and lines 866–867 are
+  `WRITE_ONCE(xtime_sec)` then `memcpy`.
+- **Step 6.2 Record:** The patch applies cleanly (checked).
+- **Step 6.3 Record:** No equivalent `ktime_sec` fix is present.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** for this change. Its scope is one Intel TPMI
-debugfs documentation entry. |
-| 7.2 | The broader testing-ABI directory has recent changes. This
-particular file has only two commits in local history, its introduction
-and the later addition of a separate entry. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **Step 7.1 Record:** kernel/time timekeeping is CORE and affects all
+  users.
+- **Step 7.2 Record:** It is actively developed (aux clocks, NTP rework
+  in the 7.x cycle). This particular reader is mature and unchanged
+  since 2014.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is readers of the rendered TPMI
-`mem_write` instructions. The ABI entry identifies debugging and
-userspace test suites as its intended uses. |
-| 8.2 | The defect appears whenever the current entry is rendered as
-HTML. An ordinary reader encounters it without executing either command.
-|
-| 8.3 | **LOW severity.** The verified failure is loss of visible
-command boundaries. No failed hardware operation, incorrect write, or
-crash was reported or demonstrated. |
-| 8.4 | **Modest benefit, negligible regression risk.** Readers can
-distinguish two separate writes. The change preserves the commands,
-touches one document, and passed a direct rendering test. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **Step 8.1 Record:** Universal; every arch and config.
+- **Step 8.2 Record:**
+  - The concurrent race happens constantly and needs no privilege.
+  - A visible tear needs memcpy to split the aligned `unsigned long`
+    store while the value carries across a byte or word boundary.
+  - That is architecturally allowed (e.g. x86 `rep movsb` with FSRM) but
+    very unlikely in practice.
+  - KCSAN will flag it, as it did for `xtime_sec`.
+- **Step 8.3 Record:**
+  - If a tear happens, `ktime_get_seconds()` briefly returns a wrong
+    monotonic second count. It could jump back or forward by 256 seconds
+    or more.
+  - That could misfire timeouts in btrfs, nfsd or ocfs2.
+  - Severity: MEDIUM if hit, but the probability is low. Without the
+    fix, KCSAN reports it as a data race.
+- **Step 8.4 Record:** Benefit is low to medium (closes a real data race
+  in a core API and matches the sibling already in 7.3). Risk is very
+  low (3 lines, annotation only, no behaviour change on the normal
+  path). The ratio favours backporting.
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For** — reproduced reader-visible defect, verified correction,
-maintainer review, clean application, and no dependency. **Against** —
-narrow audience and low severity. **Unresolved** — the number of
-affected readers and whether anyone acted on the ambiguous rendering.
-Neither is needed to establish the defect. |
-| 9.2 | **1. Correct and tested — PASS** (before/after HTML). **2. Real
-user-facing bug — PASS** (command boundaries lost). **3. Serious failure
-— FAIL** (readability only). **4. Small and contained — PASS** (one
-hunk, +5/−3). **5. No new feature or API — PASS** (markup only). **6.
-Applies locally — PASS** (clean apply check). |
-| 9.3 | The applicable exception is **documentation correction** under
-the supplied review criteria. The local stable rules exclude trivial
-edits without user benefit. Here the rendered output demonstrates a
-concrete benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 | The verified documentation benefit and clean, dependency-free
-application justify backporting this commit to v7.3.6. |
+## Phase 9: Synthesis
 
-### Verification
+**Step 9.1 Record:**
+- **For:**
+  - It fixes a real lockless data race of the same class syzbot/KCSAN
+    reported for `xtime_sec`.
+  - Core timekeeping API with many callers.
+  - Trivial and obviously correct; acked by the maintainers.
+  - Applies cleanly, and its context fix is already in 7.3.
+- **Against:**
+  - No report for `ktime_sec` itself.
+  - Practical tearing on mainstream arches is unlikely.
+  - Maintainers queued it as non-urgent (timers/core) without Cc:
+    stable.
+  - The sibling wasn't backported to older trees.
+- **Unresolved:** Whether syzbot has a separate `ktime_get_seconds`
+  KCSAN report; I found none.
 
-- **Phase 1.** Located the exact subject on `origin/master` using a
-  file-limited history search. Read the commit body, author, and all
-  trailers with `git show`.
-- **Phase 2.** Inspected the complete diff and numstat. Built focused
-  before/after HTML pages with the local `kernel-abi` extension and
-  `sphinx-build -W`. Checked the HTML element types and asserted that
-  both command strings and their order matched.
-- **Phase 3.** Ran line-limited blame, inspected both historical file
-  changes, checked introduction ancestry against release tags and
-  `HEAD`, searched path-limited author history, and checked the relevant
-  `MAINTAINERS` entries.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read both archived messages and compared the submitted hunk
-  with Git. Direct web fetches failed, and one `lei` query timed out.
-  Direct archive POST searches subsequently returned explicit no-result
-  responses for both stable queries and matches for positive controls.
-- **Phase 5.** Inspected the admin-guide directive, local ABI parser,
-  Sphinx extension, driver file operations, and a sibling debugfs
-  example. These establish the rendering path and its separation from
-  kernel execution.
-- **Phase 6.** Checked the tag, Makefile version, local file contents,
-  file history, and Git blob IDs. The local blob and candidate-parent
-  blob both resolve to `c493a1403d2f`. The apply check exited
-  successfully.
-- **Phase 7.** Compared the last 20 testing-ABI history entries with the
-  complete local history of `debugfs-tpmi` and checked its subsystem
-  ownership.
-- **Phase 8.** Checked the entry’s `Users` field, the focused HTML
-  output, the patch scope, and the original thread. Actual readership
-  and operational incidents remain unverified.
-- **Phase 9.** Compared the verified scope, user benefit, rendering
-  test, and applicability with the checked-out stable rules and the
-  supplied documentation exception.
+**Step 9.2 Record:**
+1. Obviously correct: PASS. It mirrors the existing `xtime_sec` lines.
+2. Real bug: PASS. A KCSAN-class data race in which a torn read is
+   architecturally possible.
+3. Important issue: PASS, marginally. A torn monotonic time could
+   misfire timeouts.
+4. Small: PASS. +3/−1 in one file.
+5. No new features: PASS.
+6. Applies to this tree: PASS. `git apply --check` succeeds.
+
+**Step 9.3 Record:** No exception category applies.
+
+**Step 9.4 Record:** Borderline but positive. The risk is essentially
+nil, it closes a real data race in a core time API, and it completes the
+pairing with the sibling fix already shipped in 7.3.
+
+## Verification
+
+- [Phase 1] Read the commit message and tags: Acked-by John Stultz, SoB
+  tglx; no Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Diff: one `WRITE_ONCE` before the `memcpy` in
+  `timekeeping_update_from_shadow()`, one `READ_ONCE` in
+  `ktime_get_seconds()`, one comment line.
+- [Phase 3] `git describe` / Makefile: tree is v7.3.6.
+- [Phase 3] `git blame`: reader from 9e3680b1750b9a (2014);
+  `WRITE_ONCE(xtime_sec)` from d7fc133bf91f; `memcpy` from
+  147ba943024e56.
+- [Phase 3] `git merge-base --is-ancestor d7fc133bf91f7 v7.3-rc1`: true,
+  so the sibling is in this tree.
+- [Phase 3] `git log v7.3..HEAD -- kernel/time/timekeeping.c`: only
+  ab32bad9df6f6 and 427810d79c66a, neither touching these hunks.
+- [Phase 3] Located the upstream commit as bc5b66c300b87 on
+  origin/master; `git describe --contains` gives pm-7.4-rc1-2~8^2~5, so
+  it was merged for 7.4-rc1.
+- [Phase 3/6] `git apply --check` of the upstream diff on v7.3.6:
+  applies cleanly.
+- [Phase 4] `b4 dig -c bc5b66c300b87 -a`: v1 only, plus the tip-bot2
+  timers/core notice.
+- [Phase 4] `lei` fetch of the thread: 3 messages; John Stultz's Ack; no
+  objections; no stable discussion.
+- [Phase 4] `lei` fetch of the syzbot+72789cd1697965e714ca report: KCSAN
+  data-race between `ktime_get_real_seconds` and
+  `timekeeping_update_from_shadow`, 304-byte memcpy write from
+  `clock_adjtime`, value changed.
+- [Phase 4] Grepped ~/stable-queue and ~/stable-ai for d7fc133bf91f: no
+  hits, so the sibling was not queued for older stable trees.
+- [Phase 5] `git grep "ktime_get_seconds()"`: 34 files, including btrfs,
+  nfsd, ocfs2, ubifs and cpuset-v1.
+- [Phase 5] `include/linux/timekeeper_internal.h`: `ktime_sec` is
+  `unsigned long`, `xtime_sec` is `u64`.
+- [Phase 5] Generic byte-wise memcpy in lib/string.c is used only by
+  `um`; other arches define `__HAVE_ARCH_MEMCPY`.
+- UNVERIFIED: whether any production system has actually seen a torn
+  `ktime_sec`. No report found; the commit came from code inspection by
+  analogy. This did not drive the decision.
+- UNVERIFIED: whether syzbot has an open KCSAN report specifically for
+  `ktime_get_seconds`. None found.
 
 **YES**
 
- Documentation/ABI/testing/debugfs-tpmi | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ kernel/time/timekeeping.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/debugfs-tpmi b/Documentation/ABI/testing/debugfs-tpmi
-index c493a1403d2f3..09212978fc411 100644
---- a/Documentation/ABI/testing/debugfs-tpmi
-+++ b/Documentation/ABI/testing/debugfs-tpmi
-@@ -25,9 +25,11 @@ Description:
- Allows to write at any offset. It doesn't check for Read/Write access
- as hardware will not allow to write at read-only memory. This write is
- at offset multiples of 4. The format is instance,offset,contents.
--Example:
--echo 0,0x20,0xff > mem_write
--echo 1,64,64 > mem_write
-+Example::
-+
-+  echo 0,0x20,0xff > mem_write
-+  echo 1,64,64 > mem_write
-+
- Users:		Debugging, any user space test suite
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index bd0602103241d..be72cfd2b1ca0 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -862,8 +862,10 @@ static void timekeeping_update_from_shadow(struct tk_data *tkd, unsigned int act
+ 	 *
+ 	 * Write xtime_sec first so that even if the memcpy() tears the store
+ 	 * data integrity is provided for ktime_get_real_seconds().
++	 * The same goes for ktime_sec and ktime_get_seconds().
+ 	 */
+ 	WRITE_ONCE(tkd->timekeeper.xtime_sec, tk->xtime_sec);
++	WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec);
+ 	memcpy(&tkd->timekeeper, tk, sizeof(*tk));
+ 	write_seqcount_end(&tkd->seq);
+ }
+@@ -1170,7 +1172,7 @@ time64_t ktime_get_seconds(void)
+ 	struct timekeeper *tk = &tk_core.timekeeper;
  
- What:		/sys/kernel/debug/tpmi-<n>/plr/domain<n>/status
+ 	WARN_ON(timekeeping_suspended);
+-	return tk->ktime_sec;
++	return READ_ONCE(tk->ktime_sec);
+ }
+ EXPORT_SYMBOL_GPL(ktime_get_seconds);
+ 
 -- 
 2.53.0
 
