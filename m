@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869014;
-	b=4YDnp41Vqxj187lj7/vLrLSZ1v4uMUjcNOa5ZfhXHhgAEbTp/vJR6ySQGzaaLmEFHWYF
-	 Ohn1Q4FJOIbVZ5oGpH1LJzqts/VbDKLQRglP1QKXMa238LSwyPJ6N+piae/Q0/VKQYGr1
-	 9DYypseZZHOB7H88RirIiHkmGMMELZeRPDH+TTg/VhERfdeUPdx6pBT4vkPdn1laHhiTC
-	 RYlBwyzaHdYlfNMiOAvGInOC9s1h+7BZxWeaaeQO8bjaGVi1rqwZxnyQxUy2kUifYVoKI
-	 QlZZ+FU6Dy0w698nX5ucfyb5IszDdXgNQpSb2xDmBS5OHHPv5AiHh+siUInPefVBjcg==
+	t=1797869016;
+	b=nBuSKxCaJSafnPhThdNo0rHTz08JtKq9rSr0koNQLAhTZQ6sCT8GeR+mNRfrTB+3NSSY
+	 moF4KxTQsRay8BzkxfMoJk9Ih3k63lHVxLwkE3u0qc7hV7fTjALaqYenq0NVBMSb9dNyG
+	 Mz+vy2hq6janQe2aZdj3CtgvuwX7er3A9wQg1ZbS2DLt0TcQIBs6Y1/+47u7ALSiiY3ba
+	 iNzud/WhbVFSN4QmPeioAi7Qxhg2rHxXrgaJ0T12Mtm0+bdJEBLZJwx2NgAQFe5GwJHfO
+	 9RrGGFFf4k2i7QMtEck03NNbKfmZMyaFu4n12EnYM0tx8AJrXlNqc9c5/LifQmkUhkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869016;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BqwFFAM4+uzsEToioFmWYIXIScf6fhDaI/2gMhQmxUs=;
-	b=qUoVvLs33wRsBjVDsJqatpEOFyF6msv7Jwev9tP7cIfxdybzTqFyWlnT1jA5oONBh3IX
-	 ff4YWQ9HMNtPnKK6wdEfDp0cDXURbU6vxc6qmO50U4bwTH4vT/RaoxRWW8cy1naAd74cl
-	 xRcfuUTwiN5qrKUrtQX3rF0619oYlUZPxeU19A6B8oth+N4MFlP2Huqi/frX80RhX6dVT
-	 z513xAnxSuxeJ3uVfqQOPjA66WTzBYdaLueBekzGi89qCxZFebFZkwqbgmp1WxmKgyDSY
-	 MV1twg5rsBLplomzOU07ADYiHtrxcrOhdFLbYvCmCMW3lQi0S385rYxSqfXCACNExyA==
+	bh=HD8Cs7eoej3NRnqahRLfVZ7U9pSPpCjWRPaXSQ4FneY=;
+	b=BrZOPoa+RlGW01O79URbKzOH4mUX3Uq+fZlpl4JUtAHq9shi64Xf2c7Mt5MieTXiMBCp
+	 mXJ2TBjpElMvHGU7RcadfFJIfiVyw22vzL2+UxXEmzZx5TXjgewPGTD9TL9/Avr79qwq6
+	 4xRpBw+2QD//pHNjYJwNnp6Kc4SxreUaZ0YFJeJrc9+JSPOg5TYNpv9WpYAb2aJXQcv+K
+	 NxwM62YL7a5cZsH3/WIFDMYk+nhLpCp0vmyHB5eCpdEnGMdkHwJbeeLuCLYSAEAjJiBfK
+	 F+EZyULZ9dlAwzeySabv2Orl85hv9lgJMq/vyj7chwztesrBPTcqZA5Wyz4BT9NYtgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bc6VGqv8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wWaK9zrq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81E4606A31A;
-	Mon, 21 Dec 2026 16:03:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 687E8606A31A;
+	Mon, 21 Dec 2026 16:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bc6VGqv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5629F1F000D9;
-	Mon, 21 Dec 2026 16:03:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wWaK9zrq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD6C1F000D9;
+	Mon, 21 Dec 2026 16:03:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869013;
-	bh=BqwFFAM4+uzsEToioFmWYIXIScf6fhDaI/2gMhQmxUs=;
+	s=korg; t=1797869016;
+	bh=HD8Cs7eoej3NRnqahRLfVZ7U9pSPpCjWRPaXSQ4FneY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bc6VGqv8S7BS9wcElZ/m8shhCzdrhFMj1/U54Fl+KfF+NPLAGw8rQLSNtv+wLXSPQ
-	 D2fprv4uOp8B7hqymOAFjhAsGQm3HC8L+cQ2CCZKVuM8IzYzDr0JtxkSRvZvZXtzVL
-	 shvgCUJ2O5z5nPDcSLSI+hjWfl6azIJk9LdkFBNs=
+	b=wWaK9zrqn/BNQsGYyRLGt/jZsuWnDvez63RwoE9+o8bSZFdApT0OURwa/Ve8Qa3zr
+	 +7badHKzd/hfEiDnUGroKJoGowgkdFVDWu1CP8vzEbBS5LnLRpI3yltWQ6t9z+XrJf
+	 OK/VljAhUG5CA2Y0y7E1NaiNBVQi/sAjMux6nvNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dan Carpenter <dan@pereq.eu>,
-	Marc Zyngier <maz@kernel.org>
-Subject: [PATCH 7.3 228/359] KVM: arm64: nv: Update the shadow MMUs VMID for AT emulation
-Date: Mon, 21 Dec 2026 16:52:08 +0100
-Message-ID: <20261221155111.355363500@linuxfoundation.org>
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: [PATCH 7.3 229/359] KVM: s390: Disallow 2G pages for guests up to 2G
+Date: Mon, 21 Dec 2026 16:52:09 +0100
+Message-ID: <20261221155111.378739927@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -67,66 +67,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dan Carpenter <dan@pereq.eu>
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-commit 838cc55b3c647bec9f604ab72e770d44db26bf18 upstream.
+commit 1d0c17cddd8d32fb3b43da656385f54d87ba9074 upstream.
 
-There is a missing kvm_arm_vmid_update() before the __load_stage2()
-in __kvm_at_s1e01_fast().  The bug affects nested virtualization on
-arm64.
+If a guest of size exactly 2G is being backed with a 2G page by
+userspace, gmap will try to use a 2G page (large pud).
+But due to the address space being <= 2G, a segment-type ASCE is used,
+which means that there are no puds. This causes some checks to fail and
+ultimately kill the VM.
 
-In KVM a "stage 2" refers to the VM's page table mappings. The
-__kvm_at_s1e01_fast() function emulates the AT instruction, which
-translates a virtual address the way the MMU would and returns the
-result.
+Fix by disallowing 2G large pages for guests with a segment-type ASCE.
 
-Each stage 2 has a VMID, which the hardware uses to tag TLB and
-walk-cache entries, so that one VM never uses another's entries.  There
-are only 2^8 or 2^16 VMIDs, which is quite limited, so vmid.c hands
-them out by generation.  When they run out, a rollover starts a new
-generation and flushes the TLBs: the VMIDs active on a CPU at that
-moment are kept, and every other VMID can be given to another VM.
-
-The kvm_arm_vmid_update() function checks the VMID's generation, takes
-a new VMID if it is from an old generation, and marks it as active on
-this CPU.  Without this, the shadow MMU's VMID could be an old one that
-now belongs to another VM, or a rollover on another CPU could hand it
-to another VM while we are using it.  Either way the AT fills TLB entries
-tagged with another VM's VMID.
-
-To fix this, call kvm_arm_vmid_update() to update the VMID before loading
-the shadow stage 2.  That marks it as active on the CPU.  Then at the end
-of the function, undo that.  Restore the original VMID as active while
-checking for and handling rollover.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
+Fixes: 46756c086310 ("KVM: s390: Allow for 2G hugepages")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-3-6baf9cfdae8e@pereq.eu
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c |    3 +++
- 1 file changed, 3 insertions(+)
+ arch/s390/kvm/gmap/gmap.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -1484,6 +1484,7 @@ static u64 __kvm_at_s1e01_fast(struct kv
- 		}
- 	}
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, SCTLR_EL1),	SYS_SCTLR);
-+	kvm_arm_vmid_update(&mmu->vmid);
- 	__load_stage2(mmu);
+--- a/arch/s390/kvm/gmap/gmap.c
++++ b/arch/s390/kvm/gmap/gmap.c
+@@ -658,7 +658,8 @@ static inline bool gmap_2g_allowed(struc
+ 	return test_bit(GMAP_FLAG_ALLOW_HPAGE_2G, &gmap->flags) &&
+ 	       !((f->gfn ^ f->pfn) & ~_REGION3_FR_MASK) &&
+ 	       slot->base_gfn <= ALIGN_DOWN(f->gfn, _PAGES_PER_REGION3) &&
+-	       slot->base_gfn + slot->npages >= ALIGN(f->gfn + 1, _PAGES_PER_REGION3);
++	       slot->base_gfn + slot->npages >= ALIGN(f->gfn + 1, _PAGES_PER_REGION3) &&
++	       gmap->asce.dt > ASCE_TYPE_SEGMENT;
+ }
  
- skip_mmu_switch:
-@@ -1523,6 +1524,8 @@ skip_mmu_switch:
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
- 
- 	if (mmu_cs) {
-+		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
-+		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
- 		__mmu_config_restore(&config);
- 	} else {
- 		if (tcr2_cs)
+ /**
 
 
