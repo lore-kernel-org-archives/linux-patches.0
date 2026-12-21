@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875434;
-	b=OT8gV4n34LHfZ5Jt5hrRlCsLEGIoWW9BCoJdt1acxrGR+jpv3DvMI7IhFBETTO1++20N
-	 d1XOJ+UBzAiQpjRqv9pi+ZsOBFN4rkfrGISBISF/dITSNVg8UZAOkiAxBDqN817XMTEOx
-	 WZdALStxmL6d3/Vk3M3tHbba7AE3vUMJkb7HbmvhNkGg5304oItTvwA/Oct8xw5ghVwhB
-	 R7581/5hLBM+gHfK83OV3FZAiVpy+ZR4KhBR1hnYkWMuQqzSE+yw1BAcyybONKOVdU668
-	 qDw92qeb/h1Ov5jpfrUncEfVZI3/fr0f8wqZeyQtYOfhfI67mAEjhmQYfF/xug5lB4A==
+	t=1797875435;
+	b=MqScJ/WsH9dODL0h6oyFeckmdSxz3gGgXQbZEbQIFJ42APuPA6BuGcbt6Uyt8U7UXg6J
+	 P7w+RabV5WWOWrRlSvPUrljQeaRwTGXai3DBGQrDVnG+uJqVEYrq+QH+K9HfswYNgI0Vi
+	 IEOUZ7NhTvbgXWcG9Qz/s72ha9s5HZezN4i+w55ZnBLn+DrNWu0EqPrb/0n+8Z0U/qgzu
+	 mO4CVfM6axiTmT2YKtoHbTIKnvc/VBAvkYpAZ8PIUelzqryo9OL239dGwn9MOkFa+Fl1B
+	 Z2bo2sD1NSRmRleO12Xt2822JcEfIAsXplbLzi+e9CuAuOc5bmJH9aSR3GptMIrn+XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875435;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
-	b=UxybUDE1VstbbSFM7b/DOgsvykrgHXUjMuNuSlLjHdstcNhIfynJhjOVu2M3YtiKaHw5
-	 lPLxI1dHELeFgpzu2n/h1deFyGzOiOj/nFksW/bIjmfnC6Pph7EMtmCf9Q13cpEOtYR+J
-	 CTCXlDcR2o12uolVFLM7vydO/60ogwsoMKzwZkACecQxnm8lR1OnnOULtXb0eg+KPggzb
-	 aps8VcybglKoGx3P+ruHGHYjava75keBeTL0QqiNbfoyp3qlqJRt+DMbIRDnNjVXxAiQj
-	 2OMc5Nb+7ki2EZkKpPgLSOTPUdJL57vjm5g3QiS//dte2oxqLI59CWn743NkDAtQdTw==
+	bh=UNrhqTgD3zTl3mDtQawROMEZNJdj3+p0Q3tAxcARVy4=;
+	b=Y8TGSVfob0Ur7kncutcBkFBIgkcLp1WOhnTBrQ8wVXy62OQW1vLal7vN7A8H9TyjDOd3
+	 eg52iMMAze3MUgXK6VGBIzIWs7p6el4HdhgtxTusNafXRg1keWYnb4kolzA2PAzarb5lc
+	 qwPbFB9uLtGFJ4+Qs7+ajDw0KnHr9waDjvsjfv4CFlUAZDUt4JzUnCsnfcNWALqLdItEl
+	 feGFXhnNAfYAT2PzsMYwK9gm7UgvcOyTDkN4eMQvS3yXP+zivHfJ3KBOLA+wVaHy+Xyn2
+	 bgXAjX2Rnv8IqZ9CO7fWseWK2EkMygjlg3bnFU5EkCeq38Uco3d6PaZ8y3H7st8pusQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tlh2PYgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CC4161AC6AC;
-	Mon, 21 Dec 2026 17:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB4760DAA3F;
+	Mon, 21 Dec 2026 17:50:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjuV8MmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE601F000E4;
-	Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tlh2PYgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F66D1F000D9;
+	Mon, 21 Dec 2026 17:50:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875433;
-	bh=UKP/gJMPYfh3bhgh1faFq822lH+sdZaKjoLgAyE6Lf0=;
+	s=k20260515; t=1797875435;
+	bh=UNrhqTgD3zTl3mDtQawROMEZNJdj3+p0Q3tAxcARVy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RjuV8MmM1d1jkGoaxtYGBGGO+lT2ROtTPFwUJrpQBfF9AJnKdXx2nV7A3n6sAgk9d
-	 0Ts1iqXxR/EM/ExtdiisLUEeApQhNI0K/B9kqm6udNe3VhshE8fCdNkl75pmIblNTk
-	 N4oagtFR5tJFTMaBN4ithmgSLPzTw5bdDPxxDP5LhJhvcrlEmwgMsQib3Kn6+kI2En
-	 Uto0o2k8hGzltCE5MMtPvKaciF3+ocr3VJAiHPY5GOOMzWx3HV41n7gPRnrg6k0t0P
-	 99wcyz8OLAz/0by70jdWCLny1ScjSlqMVHdwG4cUuOExRVlX85kADZI6yyGrH+Qqm6
-	 AJYPOp3XP9LBA==
+	b=Tlh2PYgSbE2DU2p2ffOA7Auov4zEA+NqCRMgqnJvEl/HleSd0HWn2LOen7pDS4HVB
+	 TNFuvi8ArZW2yapBd/J9mh3Gf7jVSRskYm2anhlnQzoJVOCZsmJNQXjbqq2fP+LZDp
+	 0DXoy9KkDTgJdQOmRQeb5TpvaV/VrFZ+n70lf4zA6L+cvkufUwEvLjF7llVlm0F34D
+	 OCH/soyW/nGkG1srxeddPJIeP4kx9r8ce8P3fpgr2TGUUgAJx2PR8TuLcn2EfZzqit
+	 /op5V9nRPJneg4/zRhUYlJKLa1tbjFgMTp3Y+kt0D/7W7ozgE5iqzqPCVnOwdn58Ee
+	 93GntWnTmTc+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+	Yongbang Shi <shiyongbang@huawei.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	shuah@kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-kselftest@vger.kernel.org,
+	xinliang.liu@linaro.org,
+	tiantao6@hisilicon.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests: ALSA: Skip timer tests when device is unavailable
-Date: Mon, 21 Dec 2026 12:08:53 -0500
-Message-ID: <20261221171316.1184659-1218-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/hibmc: Return IRQ_NONE for unhandled interrupts
+Date: Mon, 21 Dec 2026 12:08:54 -0500
+Message-ID: <20261221171316.1184659-1219-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,224 +73,324 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-[ Upstream commit 3e9c6464dadd52334abc22bc089cc5307d46314a ]
+[ Upstream commit 6ddd3164f656a9af531b7180c64a158b55d12acc ]
 
-When CONFIG_SND is disabled, opening /dev/snd/timer fails and the
-userspace timer tests report failures even though the test environment
-does not support ALSA timers.
+Let the kernel know if hibmc did not handle an interrupt. Allows
+the kernel to detect spurious interrupts and maintain diagnostics.
 
-Skip the affected tests when opening the timer device fails because the
-device is unavailable. Continue to report unexpected open failures as
-test failures.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=218479
-Signed-off-by: Alireza Feyzabadi Farahani <arfa79lg@gmail.com>
-Reviewed-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20260927064430.2112688-1-arfa79lg@gmail.com
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
+Link: https://patch.msgid.link/20260827082915.61176-2-tzimmermann@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests: ALSA: Skip timer tests when device is unavailable"
-go to 7.3.y?
+I recommend backporting `6ddd3164f656a` to the checked-out **Linux
+v7.3.6** tree. Both hibmc interrupt handlers can report success after
+finding no interrupt to service. That gives users incorrect IRQ
+diagnostics and prevents the kernel’s spurious-interrupt detector from
+counting those events toward its threshold for disabling a stuck IRQ.
+The patch applies cleanly and preserves the handling of genuine vblank
+and DisplayPort events. [Local handlers](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) · [IRQ
+detector](/home/sasha/linux-cve/kernel/irq/spurious.c:334)
 
-This tree is v7.3.6. The candidate is upstream commit 3e9c6464dadd5,
-which is in mainline v7.4-rc4. I recommend YES: it only touches a test
-program, applies cleanly here, and stops a false test failure on stable
-kernels built without ALSA.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests: ALSA:`, verb "Skip". It stops the
-  userspace timer test from reporting failure when `/dev/snd/timer` is
-  missing.
-- **1.2 Tags:** `Closes:` bugzilla 218479; `Reviewed-by: Mark Brown`;
-  SoB from the author (Alireza Feyzabadi Farahani) and from Takashi
-  Iwai, the ALSA maintainer; `Link:` to the v2 posting. There is no
-  Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Body:** With `CONFIG_SND=n`, opening `/dev/snd/timer` fails, and
-  `timer_f.utimer` and `wrong_timers_test` report FAIL. After the fix, a
-  "device unavailable" errno means SKIP; any other open error still
-  fails.
-- **1.4 Hidden fix:** No. The fix is stated openly, and it is a fix to
-  the test, not to the kernel.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/hibmc`. Action verb `Return`. The intent
+is to report `IRQ_NONE` when hibmc did no work. |
+| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>` ·
+`Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>` · `Link:` [original
+submission](https://patch.msgid.link/20260827082915.61176-2-
+tzimmermann@suse.de). These are all the trailers. |
+| 1.3 Body | The author identifies inaccurate reporting to the IRQ core
+and impaired spurious-interrupt detection. The message gives no affected
+version, crash trace, reproducer, or field incident. |
+| 1.4 Hidden fix | The subject describes a return-value change. Its
+functional significance is that the IRQ core uses that value to decide
+whether an interrupt went unhandled. |
 
-## Phase 2: Diff
-- **2.1 Scope:** One file, `tools/testing/selftests/alsa/utimer-test.c`,
-  +6/−0. It touches `FIXTURE_SETUP(timer_f)` and
-  `TEST(wrong_timers_test)`.
-- **2.2 Before and after:** Before, `open()` fails and `ASSERT_GE(fd,
-  0)` makes the test FAIL. After, if errno is ENOENT, ENODEV or ENXIO
-  the test SKIPs; any other errno still hits the same assertion and
-  fails.
-- **2.3 Category:** Logic fix in the test (wrong result reported). The
-  errno set matches the kernel:
-  - ENOENT when there is no `/dev/snd` node (`CONFIG_SND=n`).
-  - ENODEV from `snd_open()` in `sound/core/sound.c` when the minor is
-    not registered.
-  - ENXIO when a char major has no driver.
-- **2.4 Quality:** Obviously correct and minimal. It follows the
-  existing SKIP pattern from 4b097a7b25a01 a few lines below. No kernel
-  code changes, so there is no runtime regression risk.
+### Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1 Blame:** Both `open()`/`ASSERT_GE` pairs come from
-  1026392d10af7, "Cover userspace-driven timers with test". That commit
-  is in the v6.12 merge window (hid-for-linus-2024092601), so it is in
-  this tree.
-- **3.2 Fixes: tag:** None to follow. The behaviour dates back to
-  1026392d10af7.
-- **3.3 File history here:** 1026392d10af7, then 6260da046819b (leak
-  fix), e6fbd1759c9ec, 1deecf7805f16, and 4b097a7b25a01 (skip when
-  `CONFIG_SND_UTIMER` is off). 4b097a7b25a01 is in v7.3 and is the
-  context this patch sits on. The patch is standalone and not part of a
-  series.
-- **3.4 Author:** An occasional contributor. It went through the ALSA
-  maintainer's tree and was reviewed by Mark Brown, who is active in
-  ALSA kselftests.
-- **3.5 Dependencies:** None beyond 4b097a7b25a01, which is already
-  present. `git apply --check` of the upstream patch on v7.3.6 succeeds.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c`, with 3 additions and
+2 deletions across two handlers. |
+| 2.2 Vblank hunk | Previously `hibmc_interrupt()` returned
+`IRQ_HANDLED` on every invocation. It now returns that value after
+acknowledging the vblank bit and calling `drm_handle_vblank(dev, 0)`. A
+clear vblank bit returns `IRQ_NONE`, including when unrelated bits are
+set. |
+| 2.2 DisplayPort hunk | Previously `hibmc_dp_interrupt()` returned
+`IRQ_HANDLED` for zero status. It now returns `IRQ_NONE`. Nonzero status
+still gets saved and acknowledged, and the handler still returns
+`IRQ_WAKE_THREAD`. |
+| 2.3 Mechanism | Both defects are interrupt-ownership reporting errors
+on the ordinary IRQ dispatch path. The existing status-register tests
+already distinguish the cases correctly. |
+| 2.4 Quality and risk | The patch changes only what the handlers
+report. It adds no MMIO access, locking, allocation, or interface. The
+material behavior change is that repeated unhandled interrupts can now
+invoke the core’s existing protection. [IRQ return
+contract](/home/sasha/linux-cve/include/linux/irqreturn.h:6) |
 
-## Phase 4: Mailing list
-- **4.1 Thread:** `b4 dig` matched v2, msgid
-  `20260927064430.2112688-1-arfa79lg@gmail.com`.
-  - Mark Brown gave Reviewed-by. Takashi replied "Applied to for-next
-    branch."
-  - v1 (`20260926095756.2051290-1-arfa79lg@gmail.com`) also changed the
-    mixer and PCM tests. Mark replied: "The timer tests are clearly a
-    good fix here", but asked that mixer/PCM be left alone. v2 is the
-    narrowed version that was applied.
-- **4.2 Recipients:** Jaroslav Kysela, Takashi Iwai, Shuah Khan, linux-
-  sound, linux-kselftest and LKML were on Cc, so the right maintainers
-  saw it.
-- **4.3 Bug report:** bugzilla 218479 returned HTTP 403, so I could not
-  read it. The v1 text says the trigger is a kernel built without
-  `CONFIG_SND`.
-- **4.4 Related patches:** Only the dropped v1 mixer/PCM part. Nothing
-  else is needed.
-- **4.5 Stable discussion:** A lore search of the stable list found
-  nothing.
+### Phase 3 — Git history
 
-## Phase 5: Code reach
-- **5.1–5.3:** Only `FIXTURE_SETUP(timer_f)` and `wrong_timers_test`
-  change. They run from `TEST_HARNESS_MAIN` in the `utimer-test` binary,
-  which is in `TEST_GEN_PROGS` of the ALSA kselftest Makefile.
-- **5.4 Who hits it:** Anyone running the ALSA kselftests on a kernel
-  without sound, such as CI on VMs or servers. No kernel path is
-  involved.
-- **5.5 Similar code:** These two calls are the only `/dev/snd` opens in
-  the ALSA selftests.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `1d98b91611725` introduced the unconditional vblank
+return, first released in v4.10. `b11bc1ae46587` introduced the
+DisplayPort fallback, first released in v6.16. Both are ancestors of
+this checkout. |
+| 3.2 `Fixes:` | The candidate has no `Fixes:` trailer. Blame and the
+introducing diffs independently establish both origins. |
+| 3.3 File history | `8bed4ec42a4e0` corrected IRQ-name storage.
+`3906e7a3b26d6` addressed DisplayPort detection after a hotplug IRQ. The
+local handlers retain both incorrect returns. |
+| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer. His
+hibmc history includes framebuffer-pitch validation and memory-
+management changes. Yongbang Shi, who reviewed this candidate, is a
+listed hibmc maintainer. [DRM-misc maintainers](/home/sasha/linux-
+cve/MAINTAINERS:8664) · [hibmc maintainers](/home/sasha/linux-
+cve/MAINTAINERS:8810) |
+| 3.5 Dependencies | The fix uses existing IRQ return values and driver
+status checks. The next commit, `225635a3f482a`, changes vblank event
+delivery in `hibmc_drm_de.c`. This candidate works independently. |
 
-## Phase 6: This tree
-- **6.1** The buggy code is present in v7.3.6, unchanged since v6.12.
-- **6.2** The patch applies cleanly.
-- **6.3** No equivalent fix is already here. 4b097a7b25a01 only covers
-  the ioctl failure, not the `open()` failure.
+### Phase 4 — Mailing lists and reports
 
-## Phase 7: Subsystem
-- **7.1** kselftests for ALSA. This is test code, so it affects people
-  who test kernels, not people who run them.
-- **7.2** 7.3.y already takes selftest fixes regularly: 86 selftest
-  commits since v7.3, including several ALSA ones (c8c199e1b1b3b,
-  c338e77291d6b, 317f2ddb6662f, c9b0768669976).
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID and
+found one revision, v1, posted August 27, 2026 as patch 1/2. The author
+reported testing the series on an **RH1288 v3**. The six-message thread
+contains a maintainer review and no objection or stable nomination.
+[Cover letter and thread](https://lore.kernel.org/dri-
+devel/20260827082915.61176-1-tzimmermann@suse.de/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that both listed hibmc
+maintainers, Yongbang Shi and Tian Tao, the listed reviewer Xinwei Kong,
+DRM maintainers, and `dri-devel` received the patch. Shi supplied the
+`Reviewed-by`. [Review reply](https://lore.kernel.org/dri-
+devel/d6f278ab-c56d-4a88-b89a-b751013edd55@huawei.com/) |
+| 4.3 Bug report | The candidate links to the submission. I found no
+field report quantifying these false acknowledgments. A separate hibmc
+discussion describes premature DisplayPort interrupts **before driver
+readiness**. That report does not establish a storm in either registered
+handler examined here. [Separate DisplayPort discussion](https://lore-
+kernel.gnuweeb.org/dri-
+devel/5418426d-2dfc-4dbe-a74c-47275c1fbbc0@suse.de/T/) |
+| 4.4 Series | Patch 2/2 changes when a page-flip vblank event is
+delivered. The cover letter distinguishes that display-timing change
+from patch 1/2’s IRQ reporting correction. [Series cover
+letter](https://lore.kernel.org/dri-
+devel/20260827082915.61176-1-tzimmermann@suse.de/) |
+| 4.5 Stable history | Targeted stable-list searches for hibmc with
+“unhandled interrupts,” “spurious,” and “nobody cared” found no matching
+stable-specific discussion. |
 
-## Phase 8: Impact and risk
-- **8.1 Affected:** People running kselftests on stable kernels without
-  ALSA, which is typical for CI farms validating stable releases.
-- **8.2 Trigger:** Deterministic. It happens on every run with
-  `CONFIG_SND=n` or no timer device.
-- **8.3 Severity:** LOW–MEDIUM. A false FAIL marks the whole ALSA suite
-  failed and hides real results, but there is no kernel bug.
-- **8.4 Benefit vs risk:** Moderate benefit for stable validation, and
-  essentially zero risk: a 6-line userspace test change that only turns
-  a known non-bug into a SKIP.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-**For backporting:**
-- It fixes a real, deterministic false failure in a test that exists in
-  this tree.
-- It is tiny, applies cleanly, was reviewed by Mark Brown and applied by
-  the subsystem maintainer.
-- It matches the earlier skip fix (4b097a7b25a01).
-- This tree routinely takes selftest fixes.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `hibmc_interrupt()` and
+`hibmc_dp_interrupt()`. Both are primary IRQ handlers. |
+| 5.2 Callers | `hibmc_pci_probe()` calls `hibmc_load()`, which calls
+`hibmc_msi_init()`. That function registers the vblank handler on MSI
+vector 0 and the DisplayPort handler on vector 1 when allocated. Both
+requests carry `IRQF_SHARED`, but the driver requests MSI exclusively,
+and PCI MSI vectors are device-specific.
+[Registration](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:339) · [PCI MSI
+documentation](/home/sasha/linux-cve/Documentation/PCI/msi-howto.rst:40)
+|
+| 5.3 Callees | The vblank handler reads status, conditionally
+acknowledges vblank, and calls DRM. The DisplayPort handler reads status
+and conditionally saves and clears it. Its `IRQ_WAKE_THREAD` result
+requests execution of `hibmc_dp_hpd_isr()`, the hotplug handler.
+[Hotplug thread](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_dp.c:188) |
+| 5.4 Reachability | Hardware IRQ dispatch invokes the registered
+handler. The core combines handler results and passes the result to
+`note_interrupt()` when IRQ debugging is enabled. This establishes
+device-operation reachability. I found no direct unprivileged syscall
+trigger for an empty-status interrupt. [IRQ dispatch](/home/sasha/linux-
+cve/kernel/irq/handle.c:185) |
+| 5.5 Similar patterns | `vmw_irq_handler()` already returns `IRQ_NONE`
+on zero status. The neighboring Kirin `ade_irq_handler()` has a
+conditional vblank operation followed by an unconditional `IRQ_HANDLED`.
+[VMware handler](/home/sasha/linux-
+cve/drivers/gpu/drm/vmwgfx/vmwgfx_irq.c:97) · [Kirin
+handler](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:307) |
 
-**Against:** It does not fix a kernel crash, corruption or security
-issue; the benefit is to testers only.
+### Phase 6 — Local applicability
 
-**Unresolved:** I could not read the bugzilla contents.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both incorrect returns are present in the checkout.
+[Vblank return](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:54) · [DisplayPort
+return](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:70) |
+| 6.2 Application | The complete local driver file and the candidate’s
+parent have the same Git blob, `4d85c89f3f882`. `git apply --check
+--verbose` succeeded. No adjustment is needed. |
+| 6.3 Alternative fix | Inspection of the current handlers and their
+path-limited history found no equivalent correction in this tree. |
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS. Simple errno check, reviewed, in
-   v7.4-rc4.
-2. Fixes a real bug: PASS. The test wrongly reports FAIL.
-3. Important issue: FAIL in the strict sense. There is no crash,
-   corruption or security issue; it falls under the test-fix category
-   that stable accepts.
-4. Small and contained: PASS. +6 lines in one file.
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS. Clean apply.
+### Phase 7 — Subsystem context
 
-**Exception category:** This is a test-only fix with zero runtime risk,
-the same kind of selftest fix this tree has already taken many of. It
-keeps CI results on 7.3.y accurate.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** under the requested classification.
+The changed code belongs to the HiSilicon hibmc DRM PCI driver. The
+generic IRQ core consumes its results. |
+| 7.2 Activity | The last 20 local hibmc commits include 2026 work on
+display detection, mode configuration, framebuffer validation, and
+memory management. The two return statements predate that work. |
 
-## Verification
-- [Phase 1] Read the candidate in linux-next/master as 3e9c6464dadd5;
-  the tags match the given message. It is an ancestor of v7.4-rc4.
-- [Phase 2] Read the diff: +3 lines at each of two `open()` sites.
-  Confirmed `snd_open()` returns `-ENODEV` (sound/core/sound.c around
-  lines 151–162).
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git blame`: the `open`/`ASSERT_GE` lines come from
-  1026392d10af7, which `git describe --contains` places in hid-for-
-  linus-2024092601 (the v6.12 merge window).
-- [Phase 3] 4b097a7b25a01 is an ancestor of v7.3.
-- [Phase 3] `git format-patch | git apply --check` on HEAD: clean.
-- [Phase 4] `b4 dig -a`: only v2 matched by patch-id.
-- [Phase 4] Read the thread mbox: Mark Brown gave Reviewed-by, Takashi
-  wrote "Applied to for-next branch."
-- [Phase 4] lei found v1 and Mark's review of it: timer part "clearly a
-  good fix", mixer/PCM parts disputed and dropped in v2.
-- [Phase 4] lei search of the stable list for the subject: no results.
-- [Phase 5] Read the Makefile: `utimer-test` is in `TEST_GEN_PROGS`.
-  grep shows the only `/dev/snd` opens in the ALSA selftests are the two
-  being patched.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/`: 86
-  commits, including the four ALSA selftest backports listed above.
-- UNVERIFIED: bugzilla 218479 contents (HTTP 403).
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_DRM_HISI_HIBMC` with the
+matching Huawei PCI device `19e5:1711`. The DisplayPort hunk applies
+when the second MSI vector is registered. [Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) · [PCI
+match](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:491) |
+| 8.2 Trigger | The vblank handler runs with its vblank bit clear, or
+the DisplayPort handler runs with zero interrupt status. Frequency on
+deployed hardware and unprivileged triggerability are unverified. |
+| 8.3 Failure and severity | **MEDIUM.** The false success suppresses
+unhandled-event accounting visible in `/proc/irq/<irq>/spurious`. There
+is also a functional consequence. With detection active, the core can
+report and disable a stuck IRQ when its 100,000-event check finds more
+than 99,900 unhandled events. The old returns prevent these empty events
+from contributing to that decision. [Proc
+diagnostics](/home/sasha/linux-cve/kernel/irq/proc.c:288) · [Detection
+threshold](/home/sasha/linux-cve/kernel/irq/spurious.c:355) |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+restores diagnostics and protection for the affected device. Genuine
+vblank acknowledgment and DisplayPort thread wakeup follow the same
+paths as before. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The evidence favoring backport is the incorrect IRQ
+result in both local handlers, its verified effect on the IRQ detector,
+the exact preimage match, hardware testing of the series, and hibmc
+maintainer review. The limiting evidence is the absence of a verified
+field failure attributable to these returns. The hardware test report
+does not say whether it exercised empty-status interrupts. The
+recommendation rests on the reproducible reporting defect and its
+verified consumer in this kernel.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — The returns match the IRQ
+contract. The author tested the series on hardware. Local tests with
+mocked registers verified both changed branches and the genuine-event
+paths. |
+| Fixes a real bug affecting users | **PASS** — Empty-status invocations
+produce false success and inaccurate user-visible IRQ accounting. |
+| Important issue | **PASS** — The same error suppresses the kernel’s
+existing protection against persistently unhandled IRQs on this device.
+|
+| Small and contained | **PASS** — Three additions and two deletions in
+one driver file. |
+| No new feature or API | **PASS** — The driver uses existing IRQ
+results and existing status checks. |
+| Applies to the local tree | **PASS** — Identical preimage and
+successful clean-application check. |
+
+**9.3 Record:** No exception category is required. This is a driver
+correctness fix.
+
+**9.4 Record:** Backport the candidate unchanged to the checked-out
+`v7.3.6` tree.
+
+### Verification
+
+- **Phase 1.** Checked the repository root, `Makefile`, `git describe
+  HEAD`, and commit identity. A path-limited subject search located the
+  candidate. `git show -s --format=fuller` verified the subject, body,
+  author, and all three trailers.
+- **Phase 2.** `git show --numstat -p` and the parent file verified both
+  hunks and their scope. I compiled the actual handler bodies from
+  `HEAD` and from the candidate against mocked MMIO and DRM callbacks.
+  Eight cases passed for each version, checking return values, register
+  reads and writes, saved DisplayPort status, and vblank callback
+  counts.
+- **Phase 3.** Line-limited `git blame`, the two introducing diffs, and
+  `git merge-base --is-ancestor` checks established the origins, release
+  boundaries, and presence in `HEAD`. Path-limited file, author, and
+  subject histories, the companion commit, and `MAINTAINERS` established
+  the related changes and maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the original
+  six-message thread from the lore mbox. Initial HTML and feed requests
+  failed, but the mbox and targeted public-inbox searches succeeded. A
+  mailing-list mirror supplied the separate DP initialization
+  discussion. The externally cited draft hash was unavailable as a local
+  Git object.
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and direct
+  source reads verified probe and registration, vector limits, both
+  handlers, the hotplug thread, IRQ dispatch, return semantics, MSI
+  behavior, and sibling-driver comparisons.
+- **Phase 6.** Compared the `HEAD`, working-file, and candidate-parent
+  blob identities. Checked candidate ancestry, recent file history, and
+  clean application. All three file identities matched, and the forward
+  application check passed.
+- **Phase 7.** Read the driver’s Kconfig and PCI table and inspected the
+  last 20 path-limited subsystem commits.
+- **Phase 8.** Traced handler results through `kernel/irq/handle.c`,
+  unhandled accounting and disablement in `kernel/irq/spurious.c`, and
+  reporting in `kernel/irq/proc.c`. **Unverified:** field frequency, a
+  hardware storm caused by these returns, and an unprivileged trigger.
+- **Phase 9.** Checked the findings against the local [stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7). Local execution covered the isolated handlers. Hardware
+  testing is attributed to the series author.
 
 **YES**
 
- tools/testing/selftests/alsa/utimer-test.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/alsa/utimer-test.c b/tools/testing/selftests/alsa/utimer-test.c
-index 1a9ff010cb11f..07aeaa777649a 100644
---- a/tools/testing/selftests/alsa/utimer-test.c
-+++ b/tools/testing/selftests/alsa/utimer-test.c
-@@ -51,6 +51,9 @@ FIXTURE_SETUP(timer_f) {
- 	self->utimer_info->resolution = (NANO / FRAME_RATE * PERIOD_SIZE);
+diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
+index 4d85c89f3f882..602930964e930 100644
+--- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
++++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c
+@@ -49,9 +49,10 @@ static irqreturn_t hibmc_interrupt(int irq, void *arg)
+ 		writel(HIBMC_RAW_INTERRUPT_VBLANK(1),
+ 		       priv->mmio + HIBMC_RAW_INTERRUPT);
+ 		drm_handle_vblank(dev, 0);
++		return IRQ_HANDLED;
+ 	}
  
- 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
-+	if (timer_dev_fd < 0 &&
-+	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
-+		SKIP(return, "ALSA timer device unavailable");
- 	ASSERT_GE(timer_dev_fd, 0);
+-	return IRQ_HANDLED;
++	return IRQ_NONE;
+ }
  
- 	if (ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, self->utimer_info) < 0) {
-@@ -156,6 +159,9 @@ TEST(wrong_timers_test) {
- 	};
+ static irqreturn_t hibmc_dp_interrupt(int irq, void *arg)
+@@ -67,7 +68,7 @@ static irqreturn_t hibmc_dp_interrupt(int irq, void *arg)
+ 		return IRQ_WAKE_THREAD;
+ 	}
  
- 	timer_dev_fd = open("/dev/snd/timer", O_RDONLY);
-+	if (timer_dev_fd < 0 &&
-+	    (errno == ENOENT || errno == ENODEV || errno == ENXIO))
-+		SKIP(return, "ALSA timer device unavailable");
- 	ASSERT_GE(timer_dev_fd, 0);
+-	return IRQ_HANDLED;
++	return IRQ_NONE;
+ }
  
- 	utimer_fd = ioctl(timer_dev_fd, SNDRV_TIMER_IOCTL_CREATE, &wrong_timer);
+ static int hibmc_dumb_create(struct drm_file *file, struct drm_device *dev,
 -- 
 2.53.0
 
