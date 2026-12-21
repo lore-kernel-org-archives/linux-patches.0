@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869571;
-	b=KC8MJIpob+K1zuQJJpcfQWDNOh5MJT9LVbKLcPLz3VSGJxA36RcckvzgHiJ3l0cCuKui
-	 Kabjn4XfWJaf6XlhNkCDm1e5bjlmsQOa/kYG3tmlfd1Men3Q2QBwXWzMZFXg/S8pUAX93
-	 AB2W33sJFB8Llq9okDzQQhmTODFDsVvf03rRTBFWjQ9hhglTWrgadQYgUL52OoquOuE1V
-	 J6wBDTOTzT/MlbgygkBdFri3shF87wai5eJBbGTQzHEas86S273QQmWOo3Paswh9kUuNT
-	 NeKZz87e6eP6SAl3iZjlYn4uGBqxmxDi1Dw/hwrW6iX/F1HJyxBHidP2z/olAlLOnxQ==
+	t=1797869573;
+	b=zy+SwlT8ULI8QmOapVxiXVSz3Ul2U4cjJbptLPTWE6vOXwpj/6lyy3Yyn3GIUaCcC4NX
+	 SFUdMdDwugqe0DQX6a+mxIg6k8xRJoPBYpEFJpoqMNcrxt/XV5LkLHcqnTYAGs7x42/5w
+	 6/prEWbU0eWqJ0WVQR6R5Dk4FvmTin90kYbRPxnfoHJHJmEiqwjDXSHjKlujdXy7KCuJk
+	 3+HUbaCf2fOTLyDsxGij8LOKj7qDI3/l0EiNeNn2gKJLSsXA+j5+Y26XYnD0CBIOnrGeN
+	 kLmX4hkIAet3mmc+QcrCB5E6TssldgnyrF93+Ijhu9UUi8L9as+yZFqrRZmOQtbBOFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869573;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=16C+Pl50Z//WJV1bumbj70D8/RikrXdgjftwIm+fa2g=;
-	b=lbQmHqmY7LgO+wae3kNvC3XtHf2IpgLMi31L2Cgv97IpaSW1Ms2tEkQ8xWOxbhKvxGFS
-	 ggZ7BNPmpwDz26NV9JqcwxQTK9pUKpdOw9fCKTwHfQSdkFU0Upw2EDV+Kv0AAOI713z8o
-	 4aWLnqobZnAVYC0Jh7Xf20qRsn4vY2l3jBagXszqjxCUmy2cQx8AaYZp71V0JKlNB7UPh
-	 DeRK9wyt1H86YsLhWUzKlGyWE4kmrW6kWkmuhOpMIEPy3PTnD+xojiGXvMrhTVoB666wm
-	 3AYhqkVGq8L+AQQWC0aeIPBpi3TZn3F4Pigy5osGtfSoHIsvm4z0ohIug8UkUQ/CMFg==
+	bh=/XcJXDnqCyR87xczxFrgoB0Jzp8K1SzF/tzO1C9O1E8=;
+	b=zyP5rDFvbaEWC+2f68TkHWRWRRifqAOgNyJOSnzqNIPtiQSa+uwb9LA9lyCZGR6hu5se
+	 IG7g7ZbY/i59JrGictCv6s/nExsvWWUJ4W1URbeolJfPk3x4w++2gG78COXnBr1kESGVt
+	 3dgvYbr9WUfxB7A/eHyeU7RJXDJfcGIJmhiv0T5rjkAgdFIbLZYbz6d6/y6i7W9fx0dpF
+	 4sejGgYOANOGv+YfOX7M8SoDKWQv1cZZyfpuOaPECEmBZz6uxLaAR9+mz7e2UNKnfcanF
+	 Gtin+PsvHn9/kEu67DJAj9MQVzNYIoh3Dp/sAu/+2MTG7kaFNQ6MockaGEqqizFqZjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cSoGcCX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JtW4wTOa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EE3606A31A;
-	Mon, 21 Dec 2026 16:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6324C606A31A;
+	Mon, 21 Dec 2026 16:12:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0cSoGcCX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F73B1F000D9;
-	Mon, 21 Dec 2026 16:12:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JtW4wTOa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53631F000DA;
+	Mon, 21 Dec 2026 16:12:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869570;
-	bh=16C+Pl50Z//WJV1bumbj70D8/RikrXdgjftwIm+fa2g=;
+	s=korg; t=1797869573;
+	bh=/XcJXDnqCyR87xczxFrgoB0Jzp8K1SzF/tzO1C9O1E8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0cSoGcCXvO7noiitkK39CIxnjuSeZuJZbnamN66zUzUftkrTN0istzcMfhuzpyd3Y
-	 JlmZbrUPeSeaEKQ2esvRwCJVVv4jVy3Gb4s2JCof/PEALQKouGDBwFbKHMGSu5Zwir
-	 TYtYj/c/yXFv2OFVlYKrvCIrF286Wbee/WetXpek=
+	b=JtW4wTOaZMfaEdyfbFnJ94qmJkbMHJjhgS5y+79VBHFalBkzSvpHwLM4eqRftxPX/
+	 xA/c0RPEP8Wy/TS1u8XKRVHUPYLJ0Vm6Tu413yfruu9ZzA0U7JLhF2Mf8k3buRYZfK
+	 IqdNPEkKvBZ/gglO6T8tT62KwHW3G7evDBBv+xAs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Hui Peng <benquike@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>,
-	Zizhi Wo <wozizhi@huawei.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 090/336] io_uring: validate user-controlled cq.head in io_cqe_cache_refill()
-Date: Mon, 21 Dec 2026 16:50:31 +0100
-Message-ID: <20261221155105.425404750@linuxfoundation.org>
+Subject: [PATCH 6.18 091/336] io_uring: only post the dummy skip CQE on CQE_MIXED rings
+Date: Mon, 21 Dec 2026 16:50:32 +0100
+Message-ID: <20261221155105.448646585@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,111 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zizhi Wo <wozizhi@huawei.com>
+From: Hui Peng <benquike@gmail.com>
 
-Commit f44d38a31f1802b7222adaea9ee69f9d280f698a upstream.
+Commit 2107751744287996a9bbcf40b5055a5b7fe30b5c upstream.
 
-A fuzzing run reproduced an unkillable io_uring task stuck at ~100% CPU:
+io_cqe_cache_refill() posts a dummy skip CQE when a 32b CQE would
+straddle the end of the ring, so the real one can start at offset 0. That
+only makes sense on CQE_MIXED rings, where slots are 16b and a 32b CQE
+needs two of them back to back. On a CQE32 ring every slot is already
+32b, but io_fill_cqe_aux32() still passes cqe32 == true, and the dummy
+then gets written at cqes[off] rather than cqes[off << 1], inside another
+CQE.
 
-[root@fedora io_uring_stress]# ps -ef | grep io_uring
-root  1240  1  99 13:36 ?  00:01:35 [io_uring_stress] <defunct>
+Limit the dummy to CQE_MIXED rings.
 
-The task loops inside io_cqring_wait() and never returns to userspace,
-and SIGKILL has no effect.
-
-This is caused by the CQ ring exposing rings->cq.head to userspace as
-writable, while the authoritative tail lives in kernel-private
-ctx->cached_cq_tail. io_cqe_cache_refill() computes free space as an
-unsigned subtraction:
-
-    free = ctx->cq_entries - min(tail - head, ctx->cq_entries);
-
-If userspace keeps head within [0, tail], the subtraction is well
-defined and min() just acts as a defensive clamp. But if userspace
-advances head past tail, (tail - head) wraps to a huge value, free
-becomes 0, and io_cqe_cache_refill() fails. The CQE is pushed onto the
-overflow list and IO_CHECK_CQ_OVERFLOW_BIT is set.
-
-The wait loop in io_cqring_wait() relies on an invariant: refill() only
-fails when the CQ is *physically* full, in which case rings->cq.tail has
-been advanced to iowq->cq_tail and io_should_wake() returns true. The
-tampered head breaks this: refill() fails while the ring is not full, no
-OCQE is copied in, rings->cq.tail never catches up, io_should_wake()
-stays false, and io_cqring_wait_schedule() keeps returning early because
-IO_CHECK_CQ_OVERFLOW_BIT is still set. The result is a tight retry loop
-that never returns to userspace.
-
-Introduce io_cqring_queued() as the single point that converts the
-(tail, head) pair into a trustworthy queued count. Since the real
-head/tail distance is bounded by cq_entries (far below 2^31), a signed
-comparison reliably detects userspace moving head past tail; in that
-case treat the queue as empty so callers see the full cache as free and
-forward progress is preserved.
-
-Suggested-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
-Link: https://patch.msgid.link/20260514021847.4062782-1-wozizhi@huaweicloud.com
-[axboe: fixup commit message, kill 'queued' var, and keep it all in
-io_uring.c]
+Fixes: e26dca67fde1 ("io_uring: add support for IORING_SETUP_CQE_MIXED")
+Assisted-by: LLM
+Signed-off-by: Hui Peng <benquike@gmail.com>
+Link: https://patch.msgid.link/20260919203516.2581409-1-benquike@gmail.com
+[axboe: split from Hui's original patch, edited commit message]
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ io_uring/io_uring.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 2a8fb7a43c80f..da1e0a241052b 100644
+index da1e0a241052b..93eaa2e5df159 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -809,13 +809,27 @@ static struct io_overflow_cqe *io_alloc_ocqe(struct io_ring_ctx *ctx,
- 	return ocqe;
- }
- 
-+/*
-+ * Compute queued CQEs for free-space calculation, clamped to cq_entries.
-+ */
-+static unsigned int io_cqring_queued(struct io_ring_ctx *ctx)
-+{
-+	struct io_rings *rings = io_get_rings(ctx);
-+	int diff;
-+
-+	diff = (int)(ctx->cached_cq_tail - READ_ONCE(rings->cq.head));
-+	if (diff >= 0)
-+		return min((unsigned int)diff, ctx->cq_entries);
-+	return 0;
-+}
-+
- /*
-  * Fill an empty dummy CQE, in case alignment is off for posting a 32b CQE
-  * because the ring is a single 16b entry away from wrapping.
-  */
- static bool io_fill_nop_cqe(struct io_ring_ctx *ctx, unsigned int off)
- {
--	if (__io_cqring_events(ctx) < ctx->cq_entries) {
-+	if (io_cqring_queued(ctx) < ctx->cq_entries) {
- 		struct io_uring_cqe *cqe = &ctx->rings->cqes[off];
- 
- 		cqe->user_data = 0;
-@@ -836,7 +850,7 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
- {
- 	struct io_rings *rings = ctx->rings;
- 	unsigned int off = ctx->cached_cq_tail & (ctx->cq_entries - 1);
--	unsigned int free, queued, len;
-+	unsigned int free, len;
- 
- 	/*
- 	 * Posting into the CQ when there are pending overflowed CQEs may break
-@@ -863,9 +877,7 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
+@@ -871,7 +871,8 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
+ 	 * Post dummy CQE if a 32b CQE is needed and there's only room for a
+ 	 * 16b CQE before the ring wraps.
+ 	 */
+-	if (cqe32 && off + 1 == ctx->cq_entries) {
++	if (cqe32 && (ctx->flags & IORING_SETUP_CQE_MIXED) &&
++	    off + 1 == ctx->cq_entries) {
+ 		if (!io_fill_nop_cqe(ctx, off))
+ 			return false;
  		off = 0;
- 	}
- 
--	/* userspace may cheat modifying the tail, be safe and do min */
--	queued = min(__io_cqring_events(ctx), ctx->cq_entries);
--	free = ctx->cq_entries - queued;
-+	free = ctx->cq_entries - io_cqring_queued(ctx);
- 	/* we need a contiguous range, limit based on the current array offset */
- 	len = min(free, ctx->cq_entries - off);
- 	if (len < (cqe32 + 1))
 -- 
 2.53.0
 
