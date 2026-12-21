@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875420;
-	b=zq+Dsfa9fAtmHUGPXddZA4bB9MlTrPtB/y2V0Shcs46S0gmSOqRMXSSLd8qlGv/2cN4P
-	 CXnB7j5Zv0DvSUzN5sOUl2fG3Nb4iETxRGQwR3+f4/RU0K7PqdKLXo48D5SSgm6/axeY2
-	 2t4biaxxCxa7CEudLEUcMFVPe69u+DRuHxOX1tC+J9kMWR44rhmJfbZJp7sWV+PHhQGk4
-	 lX4CSLbj89p8OKFDy5yCOalAI56/wajyEfrf10dZLQmof1XHBLYuFuukaDsnFuvp65vGL
-	 MnDVW8wHGnBp0PE404ZHb/3ta27cbj6/RbF/nxBZJ1a8bkrazCcLZPBLoYAnTha3W2g==
+	t=1797875432;
+	b=xIwENj2srcu5B4fUSnR+Un4L+/TnPOZ66q3qtQKM65qsuWug7vBpSPRx3OrCbKEyCcn1
+	 mmLj5K8Sf//NfwLWkFxx93bf38fBbF4ZarH+nPcB6HxYbyqHho1wnqEoI0ONA35AfewYb
+	 IR5ru3wMiBXS0QWDuzh0VqPSScka5UiUawo+7LyR7sjZAljCGeqwx4DR0MejYnFNLJOia
+	 1TXNhrddN5igQgZemW+jmUYYHbI5l42PJLeizgYlSIUzmZwDn7RBG+/yIBKKLAex/94aT
+	 APQMNxVS34H//Q2fBQjcMIy/V9OwMwGapj0fyhQxU8h0LXg6NnR9sjuyFSkQ4oF7L/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
-	b=nvTKfHYA0t5ZHgDweYzKsKPKSCL+1eoQd857NhfvLcm4fcyj+FSyGDgDoiJPEpcFSUvm
-	 vgJKdOaOny3m3jXXOOxjPGI+PzCvaQZImpR7bcc5mlX4V50B1WqA6QagJQxBe3leumk5E
-	 OVTDcSxD4n4F/HjPulk/Nt2fWe9JOL3nN1rKZW/g1h2eiOXC9DQJJu5U4p6PwBcBz/75E
-	 NltgfYW29oHzOeG93jJBI2K7Y84nj8qeiPAu1nnHcvBrfAteagfJJGwPVlUgbmBLJWWm4
-	 QTWthOuFI2SD7BugLCk3wUwToi+/oP9LjOmRnhESh9ZwClarV9Unp8yJdxWmt8CMIyQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=AD8EdzKDhd02gXimbPx43qJqWH4UouJfov+327/6c0M=;
+	b=O+q7ZT7xxQlskMqlQczoyso7u/RKC6FSlVrY5xA202CYBACulgO90CHn08PHKokYR+9I
+	 pIjUobJ6OLo24lL0O4qrTkRwmQS5NSucG6iQseo5ZJWDPgBIXerdmQWqX80Jbsk02q30v
+	 oDZfUxzBA9wnzAqDfbJcM5ifj2egcsUHC7bzKRvjXFzWSiPRaotJ36XTQpAVLwlbOw0hb
+	 boS3UFjQzW7zz+JzMcg59AH22ib4KflZKvNbrTYhUAw506TkIHj+CKzXDeB/g9k17tm0U
+	 cTgTB7Mct/+4V4iFDUmgrWNyDVGeJalqY1/yIr+iFYvUygzy/ThtubFd5n36M7ePIBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4BVeI0Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E85B61A813A;
-	Mon, 21 Dec 2026 17:50:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727A161AC6A0;
+	Mon, 21 Dec 2026 17:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EgS+D0BH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC2A51F000D9;
-	Mon, 21 Dec 2026 17:50:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4BVeI0Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15CA1F000DC;
+	Mon, 21 Dec 2026 17:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875420;
-	bh=TJGPfdZSQl3zxEWZVJOl6w7sm035TJFctzMa1H0ZpZA=;
+	s=k20260515; t=1797875432;
+	bh=AD8EdzKDhd02gXimbPx43qJqWH4UouJfov+327/6c0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EgS+D0BHLpYm/CvSe8ZVqNehTOlnVuxqWpkSLC3joMJ/x4Z2ZgkADNAxhNr/zNzms
-	 jBseY1DHrFRrlArOJDVRVKRRsev1577k2Oy2/jFovKcZFUmDiheaW2+0xOmH6O/TaR
-	 pZKIxtmPRLegYC4R7CGgsATJFc0M+wwuQKxLKrww8gkdKaauNsB0P1DTutI/1JVI59
-	 UCDTzqxS1valGKfENhmsJbUa3l8NivZGnsmuKeu1W2VWNVV60JlSHjddGYx6ODr5NP
-	 /Wh4sK8NizfJC8nMFRmz7/uRXXRcU0rlpRYDUcSvZ0G/I4LoB8PAPmxrF50lcnYNyN
-	 zdo4NWMHl93WQ==
+	b=e4BVeI0QRHGtpU2F3wl8VNoMKtuBNFKCRxwKCmNk2ekBTWOcAtxW9dHWCi8ZO+SIJ
+	 Qsrw1uBm/G6S1QseaNhhiUblkwoxQEiBCLkgsQtlktXFXtBYnvwJkbcsiE6X/qx3y5
+	 HGIJitPioLT/MKWzQu11F112IITvuaxpCsR/llU41LNdHGNd1xi5J3A7HORT+joyO/
+	 7mk9Jq9b3xTisWl4pkHRqJirQIwqepRKB9BFns8Lu7V34iz2GQZeoNeMy6QbKagAPt
+	 ROuU2yXyXbOS7irF/RGaqSWD1JKZRu8Y9JJ/ppNCQBcn6AwR6BXLs933/65/1PIRVs
+	 G0U1tdEFp8wJw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prike Liang <Prike.Liang@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/amdgpu/uvd: don't allocate or lock BOs in the direct IB test
-Date: Mon, 21 Dec 2026 12:08:45 -0500
-Message-ID: <20261221171316.1184659-1210-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: tlv320aic32x4: Fix clock leak from runtime callbacks
+Date: Mon, 21 Dec 2026 12:08:52 -0500
+Message-ID: <20261221171316.1184659-1217-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,343 +66,473 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Prike Liang <Prike.Liang@amd.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit f5a0b3130f43c82a12399110044ab3afbc36fcdd ]
+[ Upstream commit ef8caf5d2784dabe090814e01694a57209273ed5 ]
 
-The IB tests run inside GPU recovery, which must not allocate memory with
-reclaim, take BO reservation locks or depend on eviction. The direct IB
-pool and the job allocation use GFP_ATOMIC for this reason.
+component->dev is the underlying I2C/SPI device. The driver acquired
+its codec clocks with devm_clk_get()/devm_clk_bulk_get(component->dev,
+...) from the DAI set_sysclk runtime callback, from set_bias_level and
+from the component .probe. Because devres on component->dev is only
+released when the platform device is removed, each card bind/unbind
+(and, for set_sysclk, each runtime invocation) leaked a fresh clock
+reference.
 
-amdgpu_uvd_send_msg() still passes the UVD scheduler entity for direct
-submissions, so drm_sched_job_init() allocates a scheduler fence with
-GFP_KERNEL that the direct submission never uses. It also reserves the
-message BO and adds the fence to it, which takes the reservation lock,
-can allocate a fence slot with GFP_KERNEL and falls back to a blocking
-dma_fence_wait().
+Acquire all codec clocks once in the bus probe with a single
+devm_clk_bulk_get() into the private struct, and have the runtime
+callbacks and both component probes reuse those stored references.
 
-Only pass the entity for scheduled submissions. The direct message BO is
-only used by the IB test, which waits for each fence itself, so only fence
-the BO for scheduled submissions.
-
-Signed-off-by: Prike Liang <Prike.Liang@amd.com>
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 1473ee6ae24d5b61c3165c444167a9d2069e1ab9)
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Link: https://patch.msgid.link/20260923061305.4041197-4-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `1473ee6ae24d` to the checked-out `v7.3.6` tree.** Its UVD
-recovery test can enter memory reclaim, take a buffer-object reservation
-lock, and fall back to an uninterruptible fence wait before it reaches
-its own timeout. The patch removes those operations from direct
-submission. The test already has the hardware fence it needs to order
-its two messages. The patch applies cleanly, the patched object builds,
-and seven focused call-flow tests passed. Hardware recovery testing
-remains unverified.
+**Backport `ef8caf5d2784` to the checked-out v7.3.6 tree.** On affected
+hardware, each successful PCM clock setup retains six new clock handles
+on the codec’s bus device. The local driver also gives managed cleanup a
+pointer to a callback-local array that has gone out of scope by
+teardown. The patch fixes both lifetime errors, applies without edits,
+and passed a codec-enabled build and focused mock-clock tests. Hardware
+operation remains unverified.
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu/uvd`. Action “don't allocate or
-lock.” The intent is to keep the direct indirect-buffer (IB) test safe
-during GPU recovery. |
-| 1.2 Tags | `Signed-off-by: Prike Liang <Prike.Liang@amd.com>` ·
-`Reviewed-by: Christian König <christian.koenig@amd.com>` · `Signed-off-
-by: Alex Deucher <alexander.deucher@amd.com>`. These are the complete
-trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
-`Link`, or stable `Cc` trailer. |
-| 1.3 Body | The author identifies two causes. Passing the scheduler
-entity allocates an unused scheduler fence with `GFP_KERNEL`. Attaching
-the hardware fence to the message BO requires a reservation lock and can
-lead to another `GFP_KERNEL` allocation or a blocking wait. The message
-supplies no affected version, field report, or crash trace. |
-| 1.4 Hidden fix | This is an explicit recovery correctness fix. The
-failure mode follows from the allocation flags, locking, and wait
-behavior in the local code. |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c`,
-with 6 insertions and 5 deletions in `amdgpu_uvd_send_msg()`. |
-| 2.2 Both hunks | The first hunk passes `NULL` as the entity for direct
-jobs and `&adev->uvd.entity` for scheduled jobs. The second moves
-reserve, fence attachment, and unreserve into the scheduled branch. Both
-branches still return a fence reference to callers that request one. |
-| 2.3 Mechanism | The direct job can bypass scheduler initialization and
-still emit a hardware fence. Removing direct BO fence attachment also
-removes its reservation lock, conditional fence-list allocation, and
-allocation-failure wait. |
-| 2.4 Quality | The change is confined to the submission mode that
-already manages completion explicitly. Scheduled handle destruction
-still collects dependencies and fences its separately allocated BO. The
-IB commands, error cleanup, and fence-return interface are preserved. |
+| 1.1 | **ASoC / codecs / tlv320aic32x4**, verb **Fix**. Acquire codec
+clocks once per bus probe and reuse them across runtime callbacks and
+card bindings. |
+| 1.2 | The complete trailers are `Signed-off-by: Chancel Liu
+<chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305.4
+041197-4-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There are no reporter, tester, reviewer,
+acknowledgement, `Fixes`, or stable trailers. [Original submission](http
+s://patch.msgid.link/20260923061305.4041197-4-chancel.liu@oss.nxp.com) |
+| 1.3 | The author describes repeated clock acquisition in callbacks
+whose device-managed resources survive card unbind. The message gives no
+affected version, crash trace, or measured memory growth. The local bus
+wrappers confirm that the device owning the resources is the I²C or SPI
+device. |
+| 1.4 | The leak is explicit. The diff also fixes repeated acquisition
+in `aic32x4_setup_clocks()`, which the body omits, and the expired bulk-
+array pointer described below. |
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | `4ab91cfbb0f4` introduced the common
-`amdgpu_bo_fence()` call in the v4.17 development cycle. `68331d7cf3a9`
-introduced the preallocated test BO and explicit post-submit reserve in
-the v5.16 cycle. `f7d66fb2ea43` began passing the entity at allocation
-time for both modes in the v6.2 cycle. All three are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` target. The introducing diffs
-and release-tag ancestry establish the history independently. |
-| 3.3 Related changes | `0a2267809fc9` made the UVD test wait explicitly
-for the create fence before submitting destroy. `c1aafd6399a3` later
-removed an older pre-submit reservation wait. Both are in this tree. The
-latter left the post-submit fencing path intact. |
-| 3.4 Author | Prike Liang is a recurring AMDGPU recovery contributor.
-Local examples include `eb0953398da6` on stopping schedulers before
-reset preparation and `d89288af0fd3` on finishing recovery callbacks
-before restarting schedulers. `MAINTAINERS` lists reviewer Christian
-König and signatory Alex Deucher as AMDGPU maintainers. |
-| 3.5 Prerequisites | This tree has the persistent BO, both explicit
-waits, the allocator’s null-entity path, and direct hardware-fence
-submission. The UVD change can stand alone. |
-
-### Phase 4 — Mailing-list research
+## Phase 2 — Diff and ownership
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | The October 19 combined UVD/VCE patch
-was 5/10. König asked Liang to split it by engine. UVD appeared
-separately as 4/9 on October 22 and 3/8 on October 23. The October 23
-UVD hunks match the committed edits. König gave his `Reviewed-by` on
-October 26. The UVD reply contains no NAK or stable nomination. These
-are the revisions I could verify. [Original discussion](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20261019064838.2577746-1-Prike.Liang%40amd.com/T/) · [October 22
-series](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261022083331.3019779-8-Prike.Liang%40amd.com/T/) · [October 23
-series and review](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.2 Recipients | The submission went to `amd-gfx`. It copied Alex
-Deucher, Christian König, Lijo Lazar, Vitaly Prosyak, and Prike Liang.
-König reviewed the split UVD patch. [Archived submission and
-reply](https://lore-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.3 Bug report | Neither the commit nor the identified UVD discussion
-provides a separate incident report, reproducer, or affected-user count.
-|
-| 4.4 Series dependencies | The adjacent 4/8 addresses VCE’s scheduler-
-fence allocation. It changes a different file. The UVD patch builds and
-its direct and scheduled paths work in the isolated call-flow tests
-without that sibling. [Series discussion](https://lore-
-kernel.gnuweeb.org/amd-
-gfx/20261023083422.3049246-6-Prike.Liang%40amd.com/T/) |
-| 4.5 Stable discussion | I could not verify a separate technical
-nomination or objection on the stable list. The direct archive queries
-failed, and fallback searches yielded no independent stable discussion
-that could inform the verdict. |
+| 2.1 | One file, `sound/soc/codecs/tlv320aic32x4.c`, with **44
+insertions, 50 deletions, and seven hunks**. The change covers one
+private structure and six existing functions. |
+| 2.2 | **Private structure:** adds seven indexed clock entries.
+**`aic32x4_set_dai_sysclk`:** uses the stored PLL to set its parent’s
+rate. **`aic32x4_setup_clocks`:** replaces six acquisitions with the
+same ordered six handles. **`aic32x4_set_bias_level`:** uses stored
+MADC, MDAC, and BDIV handles for the existing power transitions.
+**`aic32x4_component_probe` and `aic32x4_tas2505_component_probe`:**
+each replaces four acquisitions while preserving both parent
+assignments. **`aic32x4_probe`:** acquires the seven handles after clock
+registration and before component registration, and takes the regulator
+unwind path on failure. |
+| 2.3 | **Resource leak and storage-lifetime error.** Each successful
+managed get adds a device resource. For a bulk get, the framework saves
+the caller’s array pointer. On bus-driver detach, `clk_bulk_put()` reads
+and clears entries through that pointer. All four bulk-get sites in
+v7.3.6 pass automatic arrays. Moving the owning array into device-
+private storage makes it valid through cleanup. [Managed bulk
+acquisition and release](/home/sasha/linux-cve/drivers/clk/clk-
+devres.c:143) · [Bulk put implementation](/home/sasha/linux-
+cve/drivers/clk/clk-bulk.c:74) |
+| 2.4 | The provider defines all seven names for this driver. The patch
+preserves the rate-programming order, bias-clock subset, and parent
+pairs. The remaining local array in the bias callback is safe because
+only synchronous enable and disable helpers receive it. The material
+behavior change is earlier failure of bus probe if a required clock
+cannot be acquired. [Clock provider](/home/sasha/linux-
+cve/sound/soc/codecs/tlv320aic32x4-clk.c:401) |
 
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `amdgpu_uvd_send_msg()` is the sole modified
-function. |
-| 5.2 Callers | `amdgpu_uvd_get_create_msg()` always requests direct
-submission. `amdgpu_uvd_get_destroy_msg()` requests direct submission
-for the IB test and scheduled submission for DRM file-close cleanup
-through `amdgpu_uvd_free_handles()`. |
-| 5.3 Callees and lifetime | `amdgpu_job_alloc()` skips
-`drm_sched_job_init()` for a null entity. `amdgpu_job_submit_direct()`
-reaches `amdgpu_ib_schedule()`, which emits and returns the hardware
-fence. UVD software initialization allocates and pins the test BO, and
-teardown frees it after ring finalization. The decode test waits after
-create and after destroy. If create times out, it returns before writing
-destroy into the same BO. |
-| 5.4 Reachability | A scheduler job timeout can enter
-`amdgpu_device_gpu_recover()`. The ASIC reset path reaches
-`amdgpu_device_reinit_after_reset()` → `amdgpu_ib_ring_tests()` → the
-UVD `test_ib` callback. This runs while recovery holds the reset-domain
-lock. Delayed initialization and the owner-readable `amdgpu_test_ib`
-debugfs entry also invoke the ring tests. |
-| 5.5 Comparable code | Local JPEG and VCN direct tests already submit
-with a null entity. Local VCE has the analogous scheduler-fence issue.
-UVD 6.0 and 7.0 encode tests also reference `uvd.ib_bo` through separate
-helpers. The common ring-test loop invokes its callbacks sequentially. |
-
-### Phase 6 — Local-tree applicability
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both affected operations are
-present in the [local submission helper](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1107). |
-| 6.2 Application | `git apply --check --verbose` succeeded. The local
-file and the candidate’s parent have the identical blob `cd35ff7ca864`.
-No context adjustment or prerequisite patch is needed. |
-| 6.3 Equivalent fix | Local history contains the earlier timeout and
-wait changes. Inspection of `HEAD` confirms that it still passes the
-entity and still reserves and fences the BO after a direct submission. |
+| 3.1 | Blame and release-tag ancestry place the original acquisitions
+in **v5.2**: `514b044cba667` for rate setup, `fd2df3aeafa4b` for
+component probe, `d25970b5fd51e` for bias, and `aa6a60f7be925` for
+sysclk. `b4525b6196cd7` added the TAS2505 probe in **v5.14**.
+`dfefa7dc25ee5` changed all four bulk arrays from static to automatic
+storage in **v7.3**, introducing the teardown lifetime error present
+here. |
+| 3.2 | There is no `Fixes` target. Direct diffs and ancestry checks
+independently establish the introductions above and their presence in
+local `HEAD`. |
+| 3.3 | Recent local changes include rate-helper extraction
+`e86ba7c5f24fd`, the storage change `dfefa7dc25ee5`, and TAS2505 gain
+correction `6695c6f77feea`. The candidate is patch 3 of a 21-patch
+series. Its two predecessors change `cpcap.c` and `da7218.c`. |
+| 3.4 | Chancel Liu has other codec contributions in local history,
+including WM8962 and CS42xx8 changes, and authored the related lifetime-
+fix series. `MAINTAINERS` lists Mark Brown and Liam Girdwood for ASoC.
+Brown committed this patch. |
+| 3.5 | The existing bus probe already registers the clocks before
+registering the component, an ordering introduced by `1ca1156cfd695`.
+All required structs and helpers exist locally. No sibling patch is
+required. |
 
-### Phase 7 — Subsystem context
+## Phase 4 — Mailing-list review
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, driver-specific. The affected
-callback is registered by the AMDGPU UVD 3.1, 4.2, 5.0, 6.0, and 7.0
-implementations. |
-| 7.2 Activity | The last 20 local AMDGPU commits include fixes for
-eviction fencing, reset handling, and multimedia initialization. UVD-
-specific history also shows recent teardown and ring-initialization
-fixes. Blame dates the two operations under review much earlier. |
+| 4.1 | `b4 dig` matched v2 by patch ID. It found v1 on September 21 and
+v2 on September 23, 2026. Both mailed codec diffs have the same patch
+ID. The v2 cover letter credits Cezary Rojewski for the series-wide
+subject-prefix change. The retrieved mail contained no direct objection,
+stable nomination, or later revision of this codec patch. [v1](https://p
+atch.msgid.link/20260921104640.1941554-4-chancel.liu@oss.nxp.com) · [v2]
+(https://patch.msgid.link/20260923061305.4041197-4-
+chancel.liu@oss.nxp.com) |
+| 4.2 | `b4 dig -w` confirmed that Brown, Girdwood, Jaroslav Kysela,
+Takashi Iwai, and the `linux-sound` and `linux-kernel` lists received
+the patch. Brown’s series reply identifies this commit. There is no
+individual `Reviewed-by` or `Tested-by` endorsement for it. [Maintainer
+reply](https://lore.kernel.org/linux-
+sound/179016644123.322763.10859857651424691180.b4-ty@b4/) |
+| 4.3 | The commit link leads to the submission. The author explicitly
+says the individual codecs were assessed by code inspection and were not
+hardware-tested. Repeated bind/unbind testing was on **WM8962**. No
+TLV320AIC32x4 incident count or crash report was verified. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 | The series addresses similar ownership errors in distinct
+codecs. Its file list and the clean standalone application confirm that
+this driver can be fixed independently. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.5 | Stable-list history is **unverified**. Direct archive requests
+returned HTTP 403, including the retry outside the sandbox. List-scoped
+archive queries returned HTTP 404, and the indexed search found no
+result. The verdict does not depend on a prior nomination. |
 
-### Phase 8 — Impact and risk
+## Phase 5 — Call paths
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected users | Systems running `CONFIG_DRM_AMDGPU` with a ready
-UVD ring that uses this callback. A reset can run the test independently
-of whether the workload that timed out was decoding video. |
-| 8.2 Trigger | Each direct test message enters the scheduler-fence
-allocator and BO reservation path on success. Memory reclaim depends on
-allocation pressure. The uninterruptible wait requires fence-slot
-reservation to fail. A direct unprivileged way to force those conditions
-and their field frequency are unverified. |
-| 8.3 Severity | **HIGH** for GPU availability. On fence-slot allocation
-failure, `amdgpu_bo_fence()` calls `dma_fence_wait(f, false)` with
-`MAX_SCHEDULE_TIMEOUT`. If the test command fails to complete, recovery
-can stall there before the caller reaches `dma_fence_wait_timeout()`.
-The DMA-fence locking rules also expressly prohibit reservation locking
-and `GFP_KERNEL` allocation in paths needed for fence completion. [BO
-fencing](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c:1443) · [Fence
-wait](/home/sasha/linux-cve/include/linux/dma-fence.h:742) · [DMA-fence
-locking rules](/home/sasha/linux-cve/drivers/dma-buf/dma-fence.c:93) |
-| 8.4 Trade-off | **High benefit on affected systems, low regression
-risk.** The fix removes a wait that can defeat recovery’s timeout. The
-hardware fence, pinned test buffer, and scheduled BO fencing account for
-the synchronization and lifetime requirements on both paths. |
+| 5.1 | The six modified functions are the sysclk, clock-setup, and bias
+callbacks or helpers, the two component probes, and the common bus probe
+inventoried in step 2.2. |
+| 5.2 | Both bus wrappers call `aic32x4_probe()`. Card binding
+dispatches the selected component probe. DAPM dispatches
+`set_bias_level`. `aic32x4_hw_params()` calls `aic32x4_setup_clocks()`.
+Machine-driver clock configuration can reach `set_dai_sysclk()` through
+`snd_soc_dai_set_sysclk()`. |
+| 5.3 | The relevant callees are the consumer clock getters,
+`clk_get_parent()`, the rate and parent setters, bulk enable/disable,
+and device-managed component registration. The new bulk get occurs after
+the device-private allocation, so reverse-order devres cleanup releases
+the handles while their array is still alive. |
+| 5.4 | A process with access to the PCM device can reach the leak
+through ordinary stream configuration: `SNDRV_PCM_IOCTL_HW_PARAMS` → PCM
+`hw_params` → ASoC `snd_soc_dai_hw_params()` → `aic32x4_hw_params()` →
+`aic32x4_setup_clocks()`. This path requires neither card rebind nor a
+timing race. [PCM ioctl dispatch](/home/sasha/linux-
+cve/sound/core/pcm_native.c:3444) · [ASoC codec
+dispatch](/home/sasha/linux-cve/sound/soc/soc-pcm.c:1243) · [Driver call
+site](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic32x4.c:830) |
+| 5.5 | The local codec-directory search found four managed bulk gets in
+this driver. The candidate removes all four callback acquisitions. The
+other codec match, RK3308, acquires its clocks in platform probe. |
 
-### Phase 9 — Synthesis
+## Phase 6 — Local applicability
 
-**9.1 Record:** The evidence for backporting is the reachable recovery
-path, the explicit DMA-fence locking rules, the unbounded fallback ahead
-of a bounded test, the existing per-message waits, maintainer review,
-and a clean local build. The main limitation is validation on physical
-UVD hardware. Field incidence and exhaustive mailing-list history remain
-unknown.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Maintainer review,
-successful patched-object build, and seven focused tests of direct and
-scheduled control flow. Hardware reset behavior was not exercised. |
-| Fixes a real bug affecting users | **PASS** | The local recovery
-callback executes the reclaim-capable allocator and reservation path. |
-| Fixes an important issue | **PASS** | The allocation-failure fallback
-can stall GPU recovery before its timeout. |
-| Small and contained | **PASS** | One function, one file, 6 additions
-and 5 deletions. |
-| No new feature or API | **PASS** | The changes are internal to an
-existing submission helper. |
-| Applies to the local tree | **PASS** | Exact preimage, successful
-apply check, and successful compilation. |
-
-**9.3 Record:** No exception is needed. This qualifies as a runtime
-recovery fix.
-
-**9.4 Record:** The verified recovery hazard and the existing
-synchronization justify taking the UVD patch on its own for `v7.3.6`.
-
-### Verification
-
-| Phase | Verification action and result |
+| Step | Record: |
 |---|---|
-| 1 | Read the supplied message and `git show -s --format=fuller
-1473ee6ae24d`. Confirmed authorship, intent, and all three trailers. |
-| 2 | Inspected `git show --numstat` and both diff hunks against the
-local function. Confirmed the 6/5 count, branch placement, and common
-fence-return code. |
-| 3 | Ran line-range `git blame`, inspected the introducing and follow-
-up diffs, and checked ancestry with `git merge-base --is-ancestor`
-against release tags and `HEAD`. Checked path-limited file and author
-histories and the AMDGPU entry in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, retried the lookup, and ran its `-a` and `-w`
-modes. Lore returned server errors. Manual archive and mirror searches
-recovered the three postings, split request, recipients, and final
-review. Direct stable-list searches remained inconclusive. |
-| 5 | Used local symbol searches and read the UVD callers, BO allocation
-and teardown, job allocation and submission, fence implementations,
-reset dispatch, debugfs entry, ring tables, and sibling tests. Confirmed
-the [test’s two waits](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c:1311) and [reset-time
-invocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:5247). |
-| 6 | Checked `HEAD`, Makefile version, file history, blob IDs, and
-patch applicability. Built the exact patched `amdgpu_uvd.o` with Kbuild
-in a temporary x86-64 build with `CONFIG_DRM_AMDGPU=y`. Confirmed the
-expected symbols with `nm` and verified the checkout’s UVD source was
-untouched. |
-| 7 | Checked the AMDGPU Kconfig and Makefile, UVD callback
-registrations, maintainer list, and the last 20 subsystem commits. |
-| 8 | Traced both `GFP_KERNEL` allocations, the TTM reservation lock,
-fence-slot failure, `MAX_SCHEDULE_TIMEOUT`, and the caller’s error
-handling. Ran the original and patched functions with mocked kernel
-dependencies for seven cases each: direct success, create timeout,
-destroy timeout, job allocation failure, direct submission failure,
-scheduled success, and scheduled dependency failure. All checks passed.
-|
-| 9 | Compared the evidence with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8). The environment exposed no `/dev/dri` device, so physical
-GPU recovery, hardware timing, and field incidence remain
-**unverified**. |
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. The local file contains the single PLL get at line 597
+and the four bulk gets at lines 761, 887, 974, and 1131. [Local
+driver](/home/sasha/linux-cve/sound/soc/codecs/tlv320aic32x4.c:597) |
+| 6.2 | `git apply --check --verbose` passed. Three hunks moved by eight
+lines and required no edits. An isolated v7.3.6 build with common-clock
+support and both codec transports enabled compiled the patched codec,
+clock provider, I²C, and SPI objects. |
+| 6.3 | The local DAI-format and TAS2505 gain-control differences are
+outside the edited clock logic. The local file and its history show the
+original acquisition pattern still present. No equivalent ownership fix
+was found. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, hardware-specific.** This is an ASoC codec-driver
+change. The bus match tables cover TLV320AIC32x4 and x6, and the I²C
+driver also matches TAS2505. |
+| 7.2 | The 20-entry local codec history shows ongoing maintenance,
+including clock-gating, runtime-PM, and codec-control corrections. The
+target file’s history independently establishes the age of this
+particular defect. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure requires a matching codec and enabled driver. Local
+device trees include boards wired to these codecs. The checkout’s
+existing `.config` disables ASoC and common-clock support, so
+verification used a separate codec-enabled configuration. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2340) · [Example
+board](/home/sasha/linux-cve/arch/arm64/boot/dts/ti/k3-am625-tqma62xx-
+mba62xx.dts:186) |
+| 8.2 | Each successful clock-setup acquisition retains **six** handles,
+a bias invocation **three**, either component probe **four**, and a
+sysclk invocation **one**. Users with PCM device access can reach the
+six-handle path. Actual field frequency is unknown. |
+| 8.3 | **High** for affected systems. Retained clock consumers and
+devres records grow with repeated use, and bus teardown accesses expired
+array storage. The source establishes both defects. No observed OOM,
+panic, or security exploit is claimed. |
+| 8.4 | **High benefit and low regression risk.** One device-owned
+acquisition removes growth on a normal PCM path and gives teardown valid
+storage. The principal uncertainties are hardware validation and the
+earlier failure point if a required clock is unavailable. |
+
+## Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a verified recurring leak, invalid teardown storage, an
+ordinary PCM call path, a clean apply, a successful build, and passing
+mock tests. **Against:** earlier probe failure, no codec hardware test,
+and the literal patch-size limit below. **Unresolved:** hardware
+behavior, field incidence, and separate stable-list discussion. |
+| 9.2 | **1. Correct and tested — PASS** for source verification,
+compilation, and mocked sysclk/bias behavior. **2. Real user-affecting
+bug — PASS. 3. Important issue — PASS** for recurring resource loss and
+invalid teardown access. **4. Small and contained — FAIL on the
+documented numeric limit:** one driver and 94 changed lines, but 153
+hunk-body lines with standard three-line context, above the local rule’s
+100. **5. No new feature or API — PASS. 6. Applies to this tree — PASS**
+without modification. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 | No device-ID, quirk, DT, build-fix, or documentation exception
+applies. |
+| 9.4 | The technical case for v7.3.6 outweighs the size concern. All
+seven hunks serve one ownership correction, and keeping the change
+together covers every affected callback and both codec variants. |
+
+## Verification
+
+- **Phase 1.** Matched the supplied blob IDs and subject to
+  `ef8caf5d2784`; inspected the full commit message, author, committer,
+  and trailers.
+- **Phase 2.** Read all seven hunks, counted changes and context, and
+  inspected clock-provider registration, `clk_get()`, consumer
+  allocation, bulk-get failure cleanup, bulk release, and driver-core
+  devres teardown.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, and `git show` on the storage change. Used `git
+  merge-base --is-ancestor` to verify the introducing commits against
+  local `HEAD` and the release boundaries. Checked the preceding series
+  commits’ files and subsequent path history.
+- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read the cover letter, patch, replies, and maintainer response.
+  Compared v1/v2 patch IDs. Some individual thread requests returned
+  503, but the relevant messages were recovered. Direct web access and
+  stable-list search limitations are recorded in step 4.5.
+- **Phase 5.** Semcode was unavailable. Traced the PCM, DAI, DAPM, card-
+  bind, and I²C/SPI call sites in source, checked component-to-device
+  ownership, and searched sibling codecs for managed bulk gets.
+- **Phase 6.** Verified the tag, Makefile version, local source
+  differences, and clean application. Built all four objects in a
+  temporary tree. The working checkout had no tracked changes afterward.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, bus match tables, board
+  device trees, and the latest 20 path-limited codec commits.
+- **Phase 8.** Checked the acquisition counts and all seven provider
+  names. Automated checks confirmed the six rate slots, three bias
+  slots, both parent pairs, and acquisition order. A harness using the
+  patched callback bodies passed PLL-parent rate changes, cold standby,
+  repeated bias cycles, and enable-error propagation.
+- **Phase 9.** Compared the patch against the checked-out stable rules
+  and counted 44 additions, 50 deletions, and 59 context lines.
+  **Unverified:** physical codec behavior, observed field failures, and
+  independent stable-list discussion.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ sound/soc/codecs/tlv320aic32x4.c | 94 +++++++++++++++-----------------
+ 1 file changed, 44 insertions(+), 50 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-index cd35ff7ca8642..d88dde859615d 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_uvd.c
-@@ -1115,7 +1115,8 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 	uint64_t addr;
- 	int i, r;
+diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
+index 1695441a1f202..31cbaceeaca84 100644
+--- a/sound/soc/codecs/tlv320aic32x4.c
++++ b/sound/soc/codecs/tlv320aic32x4.c
+@@ -48,8 +48,18 @@ struct aic32x4_priv {
+ 	enum aic32x4_type type;
  
--	r = amdgpu_job_alloc_with_ib(ring->adev, &adev->uvd.entity,
-+	r = amdgpu_job_alloc_with_ib(ring->adev,
-+				     direct ? NULL : &adev->uvd.entity,
- 				     AMDGPU_FENCE_OWNER_UNDEFINED,
- 				     64, direct ? AMDGPU_IB_POOL_DIRECT :
- 				     AMDGPU_IB_POOL_DELAYED,
-@@ -1160,11 +1161,11 @@ static int amdgpu_uvd_send_msg(struct amdgpu_ring *ring, struct amdgpu_bo *bo,
- 			goto err_free;
+ 	unsigned int fmt;
++
++	struct clk_bulk_data clocks[7];
+ };
  
- 		f = amdgpu_job_submit(job);
--	}
++#define AIC32X4_CLK_CODEC_CLKIN	0
++#define AIC32X4_CLK_PLL		1
++#define AIC32X4_CLK_NADC	2
++#define AIC32X4_CLK_MADC	3
++#define AIC32X4_CLK_NDAC	4
++#define AIC32X4_CLK_MDAC	5
++#define AIC32X4_CLK_BDIV	6
++
+ static int aic32x4_reset_adc(struct snd_soc_dapm_widget *w,
+ 			     struct snd_kcontrol *kcontrol, int event)
+ {
+@@ -591,14 +601,10 @@ static int aic32x4_set_dai_sysclk(struct snd_soc_dai *codec_dai,
+ 				  int clk_id, unsigned int freq, int dir)
+ {
+ 	struct snd_soc_component *component = codec_dai->component;
++	struct aic32x4_priv *aic32x4 = snd_soc_component_get_drvdata(component);
+ 	struct clk *mclk;
+-	struct clk *pll;
+-
+-	pll = devm_clk_get(component->dev, "pll");
+-	if (IS_ERR(pll))
+-		return PTR_ERR(pll);
  
--	amdgpu_bo_reserve(bo, true);
--	amdgpu_bo_fence(bo, f, false);
--	amdgpu_bo_unreserve(bo);
-+		amdgpu_bo_reserve(bo, true);
-+		amdgpu_bo_fence(bo, f, false);
-+		amdgpu_bo_unreserve(bo);
+-	mclk = clk_get_parent(pll);
++	mclk = clk_get_parent(aic32x4->clocks[AIC32X4_CLK_PLL].clk);
+ 
+ 	return clk_set_rate(mclk, freq);
+ }
+@@ -750,17 +756,7 @@ static int aic32x4_setup_clocks(struct snd_soc_component *component,
+ 	unsigned long adc_clock_rate, dac_clock_rate;
+ 	int ret;
+ 
+-	struct clk_bulk_data clocks[] = {
+-		{ .id = "pll" },
+-		{ .id = "nadc" },
+-		{ .id = "madc" },
+-		{ .id = "ndac" },
+-		{ .id = "mdac" },
+-		{ .id = "bdiv" },
+-	};
+-	ret = devm_clk_bulk_get(component->dev, ARRAY_SIZE(clocks), clocks);
+-	if (ret)
+-		return ret;
++	struct clk_bulk_data *clocks = &aic32x4->clocks[AIC32X4_CLK_PLL];
+ 
+ 	ret = aic32x4_configure_rate(component, sample_rate, &aosr,
+ 				     &adc_resource_class, &dac_resource_class,
+@@ -876,18 +872,15 @@ static int aic32x4_set_bias_level(struct snd_soc_component *component,
+ 				  enum snd_soc_bias_level level)
+ {
+ 	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
++	struct aic32x4_priv *aic32x4 = snd_soc_component_get_drvdata(component);
+ 	int ret;
+ 
+ 	struct clk_bulk_data clocks[] = {
+-		{ .id = "madc" },
+-		{ .id = "mdac" },
+-		{ .id = "bdiv" },
++		aic32x4->clocks[AIC32X4_CLK_MADC],
++		aic32x4->clocks[AIC32X4_CLK_MDAC],
++		aic32x4->clocks[AIC32X4_CLK_BDIV],
+ 	};
+ 
+-	ret = devm_clk_bulk_get(component->dev, ARRAY_SIZE(clocks), clocks);
+-	if (ret)
+-		return ret;
+-
+ 	switch (level) {
+ 	case SND_SOC_BIAS_ON:
+ 		ret = clk_bulk_prepare_enable(ARRAY_SIZE(clocks), clocks);
+@@ -962,23 +955,16 @@ static int aic32x4_component_probe(struct snd_soc_component *component)
+ {
+ 	struct aic32x4_priv *aic32x4 = snd_soc_component_get_drvdata(component);
+ 	u32 tmp_reg;
+-	int ret;
+ 
+-	struct clk_bulk_data clocks[] = {
+-		{ .id = "codec_clkin" },
+-		{ .id = "pll" },
+-		{ .id = "bdiv" },
+-		{ .id = "mdac" },
+-	};
+-
+-	ret = devm_clk_bulk_get(component->dev, ARRAY_SIZE(clocks), clocks);
+-	if (ret)
+-		return ret;
++	struct clk *codec_clkin = aic32x4->clocks[AIC32X4_CLK_CODEC_CLKIN].clk;
++	struct clk *pll = aic32x4->clocks[AIC32X4_CLK_PLL].clk;
++	struct clk *bdiv = aic32x4->clocks[AIC32X4_CLK_BDIV].clk;
++	struct clk *mdac = aic32x4->clocks[AIC32X4_CLK_MDAC].clk;
+ 
+ 	aic32x4_setup_gpios(component);
+ 
+-	clk_set_parent(clocks[0].clk, clocks[1].clk);
+-	clk_set_parent(clocks[2].clk, clocks[3].clk);
++	clk_set_parent(codec_clkin, pll);
++	clk_set_parent(bdiv, mdac);
+ 
+ 	/* Power platform configuration */
+ 	if (aic32x4->power_cfg & AIC32X4_PWR_MICBIAS_2075_LDOIN) {
+@@ -1119,23 +1105,16 @@ static int aic32x4_tas2505_component_probe(struct snd_soc_component *component)
+ {
+ 	struct aic32x4_priv *aic32x4 = snd_soc_component_get_drvdata(component);
+ 	u32 tmp_reg;
+-	int ret;
+-
+-	struct clk_bulk_data clocks[] = {
+-		{ .id = "codec_clkin" },
+-		{ .id = "pll" },
+-		{ .id = "bdiv" },
+-		{ .id = "mdac" },
+-	};
+ 
+-	ret = devm_clk_bulk_get(component->dev, ARRAY_SIZE(clocks), clocks);
+-	if (ret)
+-		return ret;
++	struct clk *codec_clkin = aic32x4->clocks[AIC32X4_CLK_CODEC_CLKIN].clk;
++	struct clk *pll = aic32x4->clocks[AIC32X4_CLK_PLL].clk;
++	struct clk *bdiv = aic32x4->clocks[AIC32X4_CLK_BDIV].clk;
++	struct clk *mdac = aic32x4->clocks[AIC32X4_CLK_MDAC].clk;
+ 
+ 	aic32x4_setup_gpios(component);
+ 
+-	clk_set_parent(clocks[0].clk, clocks[1].clk);
+-	clk_set_parent(clocks[2].clk, clocks[3].clk);
++	clk_set_parent(codec_clkin, pll);
++	clk_set_parent(bdiv, mdac);
+ 
+ 	/* Power platform configuration */
+ 	if (aic32x4->power_cfg & AIC32X4_PWR_AVDD_DVDD_WEAK_DISABLE)
+@@ -1354,6 +1333,21 @@ int aic32x4_probe(struct device *dev, struct regmap *regmap,
+ 	if (ret)
+ 		goto err_disable_regulators;
+ 
++	aic32x4->clocks[AIC32X4_CLK_CODEC_CLKIN].id = "codec_clkin";
++	aic32x4->clocks[AIC32X4_CLK_PLL].id = "pll";
++	aic32x4->clocks[AIC32X4_CLK_NADC].id = "nadc";
++	aic32x4->clocks[AIC32X4_CLK_MADC].id = "madc";
++	aic32x4->clocks[AIC32X4_CLK_NDAC].id = "ndac";
++	aic32x4->clocks[AIC32X4_CLK_MDAC].id = "mdac";
++	aic32x4->clocks[AIC32X4_CLK_BDIV].id = "bdiv";
++
++	ret = devm_clk_bulk_get(dev, ARRAY_SIZE(aic32x4->clocks),
++				aic32x4->clocks);
++	if (ret) {
++		dev_err(dev, "Failed to get clocks\n");
++		goto err_disable_regulators;
 +	}
- 
- 	if (fence)
- 		*fence = dma_fence_get(f);
++
+ 	switch (aic32x4->type) {
+ 	case AIC32X4_TYPE_TAS2505:
+ 		ret = devm_snd_soc_register_component(dev,
 -- 
 2.53.0
 
