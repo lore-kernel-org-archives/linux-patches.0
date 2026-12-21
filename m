@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873824;
-	b=CRo1r4JoMwgVp3bBrLz7KDW5dKK1FdNQ8COZUB4T7/1KmzK4ff7GYDue0rxhqZEHkbcp
-	 lPA/vbaG8m4XhTOWrYzvsdXwXssIg4GTRSqq1+RZMTOsv/kckG8sCcZ3/CSEChusjbNVm
-	 8FFcSAC6vdyjIpdK5bPKwB4nRO7ZwbE02kSlxS2ntdq/KqRB82GE2kmezHhogDr8DBM8C
-	 hphqn2Wdk74b7CjJ6JQyqgUfNiPcNeo1H3h+SvSBydByTHfszyL2tVat7znUmkdkyQlHs
-	 X8NhBV4tiDafdB/y/N1c7xXDzcfvaMrRYXT6cDYWgy9/7abdhyMO+Nj2/AePqh55oKw==
+	t=1797873826;
+	b=bRSl82JoruB0fl/Qj2zeurIPS4EwQZ8BabEpeJgsbrnWj/0PK76B2iXaGRS4nS5yO078
+	 5uGEgzCA9raQP+VyLPHdfBfaxPUy+4wwIUdenTyCijSZbuCrPfUGfC9+4K4PGiePjLWNV
+	 96lSW8K0c2D0sOKKvROoe5DsFvulsfJFT483bCZ8C2lW3k/sn5SeDleSXyQnokezf16wF
+	 8ZhbA5UjFr9wOF+cAOL+9VvHJaR+FswsZWv5XL8Zm1Td0DFeIF1/6NtkuWVMm003BrG/X
+	 bZr+q1gE+CDNwuYmV9mizp40Cn+1Ep8wSug/v1konPLTw0J1ci5hA5aQuD3c7lyid3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873826;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
-	b=fQjxIy91O31nYcpucigHB/zmg8Y8h4CMP03f1eH7R4Njir9fUdWQ87EdUiCv7prwF5M0
-	 KfvBxSzLBPzfdC+xM1UTwnONMmBgRGqyFsmfs9+xh+CGki909/P8JwiRL9a/XSl8nfn0u
-	 LVTVWkjUSgv/fw6oOUoZ8RONAXchFTZqCjRICFaOrrL4x2O6wEEtes4IDnEmqIlNTawyM
-	 lA/4IipOxEIoYmTjsi6amDaBhSdfD9f8OsUY3ImnX8DWspSMfUaju0B3uQlKwdFikiBa1
-	 L//ahVOiuiIR2lQyfpaplhI/oFg4BjsUtUT0pfmvcxtMsPXh2JDTdb4Ic1mCHJZeCOA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=g7WNwN8/GWIQkVrSDUNOVePqqUHCNwVYAmaz198nxKI=;
+	b=BaT0JUzcEaeZxIx1fUMhwTPHGAiioYQQYPlPiD37WTsNJpjZ/VQk2fQMJbPFmQp4r0Ur
+	 DBLs8XSU9ZUlqPK0eu4KcRAwtZxHdaJ8/dg/QhfaGVeSaQ3SsakYwQV3kdZ0I5Kt3OuAt
+	 G41N63tYAc8+ApH9aFiGltLDwqVXq1QBcvxSpPns0yucQMVcgfrhfiySEIGYaijXzSUT+
+	 eJ6kgxhS8wPvm9Jvz856NwkOk99j1L8yQ4OvcqLuT0EkrJAgKasHcF+pL4Jncbo/fiZ0S
+	 vUs83tTl5zarsyzm3M/eC8N8f3+qW9VIJjBAmZpRuauhjF60abmx6YRaJOwgt+5bc0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0nBOOVB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6606084269;
-	Mon, 21 Dec 2026 17:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2389F608427A;
+	Mon, 21 Dec 2026 17:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1941F000D9;
-	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0nBOOVB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF621F000DA;
+	Mon, 21 Dec 2026 17:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873824;
-	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
+	s=k20260515; t=1797873825;
+	bh=g7WNwN8/GWIQkVrSDUNOVePqqUHCNwVYAmaz198nxKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pc5LobNJreJJAbA89CpJDXa3jakoUBD+qTRjc8cyjJLWCbSetWi99+k3Nu9m11if/
-	 9RYjayP2EgC4/m4TZ4kIGFDTEGWcYn2vsV8ITAOy0PU5jMd8g3wRpVpKvDfvHgYFip
-	 Pp9bFbciy9IazxQbJyUxpHmcDD1b2DoqS9w0NKOU+BsZCu8L1px9FWsDDoO7PO/Ya9
-	 4iPnebnZVu+oIqywE2m18cXQ9IgERykmlHjAvYi7kzXUlmLtpzk23cml/TAXYKMs0+
-	 wYxWjWanv8xHU01LN+VDyudPxpXZ5RoQyqSfh/Dz87FgA8DxjG4X1FVOtUcHnlNzq4
-	 5nyYl0vYUn5OQ==
+	b=Z0nBOOVBbiQqKbS6mRxx+UV6fmfAnMnOLt0oThm/I9lZfZmpoPjTzo/3FRmRXEsqa
+	 CSSNI4yo5CLuQ9hk7pmPM0n5GISk7dhHvNWHfPluxjaBbfShPFh0dKK6+V7XjcC5lY
+	 t06Lsw7oFdyHeeVV32chXg8UXgKDlcroMt+fpZz7PhPn7QwRthJWOUSp8jH46Pumjp
+	 OuhGP0CtWpQ7P8+b7WPSoGyCgdihWUhu2Sj1PKczrX29YORUmemOmODV1Sj5dMqIqB
+	 nSCmeimn/dBYRSgLJ4jWYdKR/retUECPsVg6VeXrp9QTFWg4+oaQWi3suUNfjAMclI
+	 oTKmJmeXV/52w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bruno BOI <bruno.boi@bobtopus.eu>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Vincent Guittot <vincent.guittot@linaro.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86/amd/pmc: Add Thinkpad L14 Gen3 (21C5) to quirk_s2idle_bug
-Date: Mon, 21 Dec 2026 11:54:16 -0500
-Message-ID: <20261221171316.1184659-341-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] sched/eevdf: Ensure that vprot will never go above a min slice
+Date: Mon, 21 Dec 2026 11:54:17 -0500
+Message-ID: <20261221171316.1184659-342-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,285 +64,342 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bruno BOI <bruno.boi@bobtopus.eu>
+From: Vincent Guittot <vincent.guittot@linaro.org>
 
-[ Upstream commit 91fd0e5a4efbcbbe37f0831a5ad32d6b029dfeb4 ]
+[ Upstream commit aae2a33ea66299f39252bc1891bb4f05f631255d ]
 
-The Thinkpad L14 Gen3 with DMI product name 21C5 is affected by the same
-s2idle resume stall as the already listed 21C6 variant: resuming from
-s2idle blocks for several seconds before the kernel resumes.
+ineligible_vruntime() can be after the duration of a min slice but we
+want to make sure that current will not run more than a min slice.
 
-DMI_MATCH() performs substring matching, so a "21C5" entry also covers
-SKUs such as 21C5S05800. Add the 21C5 model to the existing
-quirk_s2idle_bug table.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222070
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=221273
-Signed-off-by: Bruno BOI <bruno.boi@bobtopus.eu>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Link: https://patch.msgid.link/20260928160607.679319-1-bruno.boi@bobtopus.eu
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20260921152238.3804392-2-vincent.guittot@linaro.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: platform/x86/amd/pmc, add ThinkPad L14 Gen3 (21C5) to
-`quirk_s2idle_bug`
+Backport `aae2a33ea662` to the checked-out **v7.3.6** tree. The local
+fair scheduler can keep the current task protected after a shorter-slice
+task becomes eligible and has the earlier virtual deadline. In a focused
+test using the local picker, the old code retained the current task at 1
+ms. With the patch, the picker selected the eligible 1 ms task at the
+same decision point. The patch applies cleanly and works independently
+of the rest of its series.
 
-This is a one-entry DMI quirk addition. It fixes a 7–10 second resume
-stall from s2idle on a common business laptop, and it applies cleanly to
-this tree (v7.3.6). The recommendation is to backport it.
+## Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | **Subsystem:** `sched/eevdf`. **Verb:** “Ensure.” The
+stated intent is to cap the current entity’s protected runtime at the
+applicable minimum slice. |
+| 1.2 Tags | `Signed-off-by: Vincent Guittot
+<vincent.guittot@linaro.org>`, `Signed-off-by: Peter Zijlstra (Intel)
+<peterz@infradead.org>`, and the [original submission link](https://patc
+h.msgid.link/20260921152238.3804392-2-vincent.guittot@linaro.org). These
+are the complete trailers. There is no `Fixes`, `Reported-by`, `Tested-
+by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies the root cause directly.
+`ineligible_vruntime()` can fall later than the end of the minimum
+slice. Using it as the sole cap under `PREEMPT_SHORT` can therefore
+protect the current entity too long. The message gives no affected
+version, trace, reproducer, or measured delay. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The function’s
+existing comment says the shortest enqueued slice sets the protected
+period under `RUN_TO_PARITY`. The affected branch can exceed that
+period. |
 
-**Step 1.1. Subject**
-- Subsystem: `platform/x86/amd/pmc`
-- Verb: "Add". This is a hardware quirk, not a feature.
-- Intent: apply the existing s2idle firmware-bug workaround to the 21C5
-  variant of the ThinkPad L14 Gen3 AMD.
+## Phase 2 — Diff
 
-**Step 1.2. Tags**
-- `Closes:` bugzilla 222070
-- `Link:` bugzilla 221273 (the earlier 21C6 report)
-- `Signed-off-by:` Bruno BOI (author) and Ilpo Järvinen (pdx86
-  maintainer)
-- `Reviewed-by:` Mario Limonciello (AMD, amd_pmc maintainer), Mark
-  Pearson (Lenovo) and Ilpo Järvinen
-- `Link:` patch.msgid
-- There is no `Reported-by:` or `Tested-by:` tag, but the author is the
-  reporter and tested it on the hardware (Phase 4).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one function, one hunk:
+`set_protect_slice()` in `kernel/sched/fair.c`, **+1/−2**. |
+| 2.2 Before and after | When the selected slice is shorter than the
+entity’s own slice, the old code chooses **either** the ineligibility
+point **or** the weight-adjusted slice endpoint, according to
+`PREEMPT_SHORT`. The patch always caps protection at the slice endpoint,
+then tightens it to the ineligibility point when `PREEMPT_SHORT` is
+enabled. The entity’s virtual deadline remains an upper bound
+throughout. |
+| 2.3 Mechanism | A conditional omitted a required bound on the normal
+task-selection path. An excessively late `vprot` lets `pick_eevdf()`
+retain an eligible current entity before considering a queued entity
+with an earlier deadline. |
+| 2.4 Quality and risk | The fix reuses `min_vruntime()` and
+`calc_delta_fair()`, preserving virtual-time comparison and weight
+scaling. Equal-slice behavior and the `PREEMPT_SHORT`-disabled result
+are preserved. The changed branch adds one slice conversion and
+comparison on a scheduler hot path. |
 
-**Step 1.3. Body**
-- Symptom: resume from s2idle blocks for several seconds before the
-  kernel resumes.
-- Root cause: the same platform firmware bug as the 21C6 variant, which
-  is already quirked.
-- The body notes that `DMI_MATCH` is a substring match, so "21C5" also
-  covers SKUs such as 21C5S05800.
+The bound determines when the scheduler may reconsider the current
+entity. Actual dispatch still depends on a scheduling opportunity and
+which entities are eligible. [Local protection
+calculation](/home/sasha/linux-cve/kernel/sched/fair.c:1128) · [Local
+picker](/home/sasha/linux-cve/kernel/sched/fair.c:1187)
 
-**Step 1.4. Hidden fix?** No. It is openly a hardware workaround for a
-user-visible bug.
+## Phase 3 — Git history
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The entire affected conditional traces to `0d1e7a2bab35`,
+“sched/eevdf: Speedup short slice task scheduling.” Its diff shows that
+it replaced an unconditional shorter-slice cap with the two-way choice.
+Release-tag ancestry places its first mainline release in **v7.3**, and
+it is an ancestor of local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
+inspected the blame-identified commit directly. Its stated aim was to
+switch away from longer-slice tasks sooner. An intermediate fix,
+`04998aa54848`, handles delayed-dequeue tasks in `wakeup_preempt_fair()`
+and leaves the faulty conditional intact. |
+| 3.3 File history | The candidate is patch 1 of 8. Its immediate
+upstream successors are `4bf32ec3327d`, which changes protection
+updates, and `d2e010082757`, which changes short-slice wakeup selection.
+Both follow the candidate in Git. |
+| 3.4 Author | The local `MAINTAINERS` file lists Vincent Guittot for
+`SCHED_NORMAL` and Peter Zijlstra as a scheduler maintainer. Guittot
+authored the introducing change, this correction, and the two immediate
+follow-ups. |
+| 3.5 Dependencies | All helpers and fields used by the candidate exist
+in v7.3.6. The local function matches the candidate’s parent function
+exactly. The focused test exercised the correction without either
+successor. |
 
-**Step 2.1. Scope**
-- One file, `pmc-quirks.c`, +9/−0.
-- The only change is one new entry in the `fwbug_list[]` data table. No
-  code changes.
+[Scheduler maintainer entry](/home/sasha/linux-cve/MAINTAINERS:24506)
 
-**Step 2.2. Behavior**
-- Before: on a 21C5 machine, `dmi_first_match(fwbug_list)` finds nothing
-  and `dev->quirks` stays NULL.
-- After: it matches and `dev->quirks = &quirk_s2idle_bug`.
-- `amd_pmc_process_restore_quirks()` then calls
-  `amd_pmc_skip_nvme_smi_handler()`, which clears BIT(0) of `FCH_PM_BASE
-  + FCH_PM_SCRATCH` so the buggy SMI handler is skipped.
+## Phase 4 — Mailing-list evidence
 
-**Step 2.3. Category:** (h) hardware workaround, a DMI quirk table
-entry.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the September 21
+submission by patch ID. The retrieved thread had 32 messages. I found no
+patch-1 objection, NAK, or reviewer request for stable. The candidate
+appeared as v1. The broader series later reached v2 and v3, and their
+patch lists omitted this candidate. [Original patch](https://patch.msgid
+.link/20260921152238.3804392-2-vincent.guittot@linaro.org) · [v2 cover](
+https://lore.kernel.org/r/20261002154415.2270586-1-
+vincent.guittot@linaro.org) · [v3 cover](https://lore.kernel.org/r/20261
+106151947.3991524-1-vincent.guittot@linaro.org) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Ingo Molnar, Peter
+Zijlstra, Juri Lelli, the scheduler reviewers, and `linux-
+kernel@vger.kernel.org` were included. Peter committed and signed the
+patch. No independent patch-specific review or test trailer was found. |
+| 4.3 Bug report and tests | The linked message is the submission. The
+cover letter reports DragonBoard RB5 tests with cyclictest alone, with
+rt-app, and with hackbench. For cyclictest plus rt-app, the 99.9th-
+percentile latency fell from 1,104 to 832 µs **for the complete
+series**. The thread supplies neither an isolated measurement for patch
+1 nor an affected-user count. [Author’s test report](https://lore.kernel
+.org/r/20260921152238.3804392-1-vincent.guittot@linaro.org) |
+| 4.4 Series context | Patch 2 aligns the wakeup-time protection update.
+Patch 3 handles more simultaneous short-slice wakeups. Later patches
+address lag and CPU selection. Patch 1 independently corrects the
+initial protection bound. |
+| 4.5 Stable discussion | Exact-subject, commit-ID, and underlying-bug
+searches found no stable-specific nomination or objection for this
+change. A broader search returned an unrelated `vprot` change. This is a
+finding about the archives searched. |
 
-**Step 2.4. Quality**
-- The entry copies the existing 21C6 entry with only the product string
-  changed, so it is obviously correct.
-- Regression risk is limited to machines whose DMI product name contains
-  "21C5" and whose board vendor is LENOVO.
-- No earlier table entry overlaps "21C5", so first-match ordering does
-  not change for any other machine.
+## Phase 5 — Code semantics and reachability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `set_protect_slice()` is the only modified
+function. |
+| 5.2 Caller | Its sole direct caller is `set_next_task_fair()`. The
+local guards require an on-runqueue entity and `SNT_PICK`, the dispatch
+of a different task. A same-task repick bypasses this initialization.
+[Dispatch code](/home/sasha/linux-cve/kernel/sched/fair.c:15550) |
+| 5.3 Callees and consumers | `cfs_rq_min_slice()` obtains the shortest
+applicable runqueue slice. `calc_delta_fair()` converts it to the
+entity’s virtual runtime. `ineligible_vruntime()` computes a separate
+boundary from the other entities’ weighted virtual runtimes.
+`protect_slice()` tests `vruntime < vprot`. Both `pick_eevdf()` and
+`update_curr()` consume that test. [Eligibility
+calculation](/home/sasha/linux-cve/kernel/sched/fair.c:814) · [Runtime
+accounting](/home/sasha/linux-cve/kernel/sched/fair.c:2250) |
+| 5.4 Call chain | `__schedule()` → `pick_next_task()` → fair task
+selection → `put_prev_set_next_task()` → `set_next_task_fair()` →
+`set_protect_slice()`. Userspace reaches this through ordinary
+scheduling. A process can also request a different fair slice for itself
+with `sched_setattr()` without raising its priority, subject to the
+normal security checks. [Core selection](/home/sasha/linux-
+cve/kernel/sched/core.c:6157) · [System call](/home/sasha/linux-
+cve/kernel/sched/syscalls.c:958) · [Fair slice
+assignment](/home/sasha/linux-cve/kernel/sched/fair.c:6369) |
+| 5.5 Similar patterns | The local `update_protect_slice()` already
+tightens an existing `vprot` with a slice-derived endpoint. It runs on a
+wakeup update path. It cannot guarantee the correct initial value when a
+task is dispatched. [Update helper](/home/sasha/linux-
+cve/kernel/sched/fair.c:1149) |
 
-**Step 3.1. Blame:** the neighboring 21C6 entry came from
-`1a9452c428a6b` ("Add Thinkpad L14 Gen3 to quirk_s2idle_bug", Mario
-Limonciello). It first appears in `platform-drivers-x86-v7.0-4` and is
-an ancestor of HEAD.
+## Phase 6 — Local applicability
 
-**Step 3.2. Fixes: tag:** none. The quirk mechanism itself
-(`s2idle_bug_mmio`, `amd_pmc_skip_nvme_smi_handler`) has been in the
-tree for a long time.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **`v7.3.6`**, at
+`1a0388846138`. The Makefile agrees. The offending `PREEMPT_SHORT`
+branch is present at [fair.c:1140](/home/sasha/linux-
+cve/kernel/sched/fair.c:1140). |
+| 6.2 Application | `git apply --check` passed against both the worktree
+and the index. The hunk moved nine lines and required no edit. |
+| 6.3 Equivalent fixes | The candidate is absent from local ancestry.
+Inspection of the current function, its callers, and related file
+history found no equivalent correction. The local picker test also
+demonstrated that the excessive protection is observable in this code. |
 
-**Step 3.3. File history:** a steady stream of standalone quirk
-additions (e25fb2258bddb, 9b9e60dd31da0, f945afe01c676 and others). This
-patch is standalone, not part of a series.
+## Phase 7 — Subsystem context
 
-**Step 3.4. Author:** Bruno BOI is an outside contributor and the
-affected user. The patch went through the amd_pmc maintainer (Mario) and
-the pdx86 maintainer (Ilpo).
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE.** This is the EEVDF fair-class dispatch
+path. Its intended support for latency-sensitive tasks requesting short
+slices is documented in the tree. [EEVDF
+documentation](/home/sasha/linux-cve/Documentation/scheduler/sched-
+eevdf.rst:13) |
+| 7.2 Activity | The latest 20 local scheduler commits show active
+development. Recent changes include fair hrtick handling and fair-class
+throttle-state fixes. The affected conditional itself still blames to
+its introducing commit. |
 
-**Step 3.5. Dependencies:** it only needs `quirk_s2idle_bug` and the
-21C6 entry as context. Both are present.
+## Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 8.1 Population | Fair-class workloads with mixed slices sharing a CPU.
+`RUN_TO_PARITY` and `PREEMPT_SHORT` are both enabled by default.
+[Feature defaults](/home/sasha/linux-cve/kernel/sched/features.h:20) |
+| 8.2 Trigger | A newly selected entity has a longer slice than the
+applicable minimum, and both its deadline and its ineligibility point
+lie beyond the minimum-slice endpoint. The difference becomes visible
+when an earlier-deadline peer is eligible at a subsequent pick. Ordinary
+users can create mixed-slice workloads. Trigger frequency in production
+is unverified. |
+| 8.3 Failure and severity | **MEDIUM — scheduling latency.** In a
+three-entity, equal-weight test, the current entity had an 8 ms slice
+and its peer had a 1 ms slice. The old function set `vprot` to
+**4,000,001 ns**. The fixed function set it to **1,000,000 ns**. At 1 ms
+the peer was eligible: the old picker kept the current entity, and the
+fixed picker selected the peer. This establishes a concrete dispatch
+consequence. |
+| 8.4 Benefit and risk | **Moderate benefit, low backport risk.** The
+change restores the previous slice cap while retaining the earlier
+ineligibility cutoff whenever that cutoff is tighter. The main residual
+risk is the cost of the extra calculation and earlier reconsideration on
+affected dispatches. Its standalone throughput effect is unmeasured. |
 
-**Step 4.1. Thread** (`b4 mbox
-20260928160607.679319-1-bruno.boi@bobtopus.eu`, 7 messages)
-- v2 is identical to v1. It was only resent with the correct sender
-  address.
-- Mario suggested widening the existing entry to "21C".
-- Mark Pearson (Lenovo) objected: "21C" covers T14s/X13/T14/T16/P16s/K14
-  Gen3 AMD platforms. He said "Adding 21C5 and 21C6 should cover all L14
-  G3 AMD models."
-- Mario and Mark then each gave `Reviewed-by:`.
-- Ilpo applied it to review-ilpo-next as commit 0a88f9fb4c33.
-- No NAKs, and no explicit stable nomination.
+## Phase 9 — Synthesis
 
-**Step 4.2. Reviewers:** the amd_pmc maintainer, the Lenovo platform
-engineer and the pdx86 maintainer all reviewed it.
+**9.1 Record:** Evidence for backporting is the identified v7.3
+regression, a demonstrated wrong pick on the local code, default-enabled
+features, and a clean single-hunk correction. Evidence weighing against
+is its location on a core hot path and the lack of standalone workload
+measurements. Production incidence and the size of the latency
+improvement attributable to this patch alone remain unverified.
 
-**Step 4.3. Bug report:** bugzilla 222070 (REST API) is titled "resume
-from s2idle stalls 7-10 s… ThinkPad L14 Gen3 AMD (type 21C5)".
-- Hardware: Ryzen 5 PRO 5675U, BIOS R1YET62W.
-- Stock kernel: about 10.9 s from lid open to password prompt, and
-  keystrokes during the black screen are lost.
-- With only this entry added: the kernel resumes in 80–90 ms.
-- The author reported the same results on list, A/B tested on kernel
-  7.2.8.
+**9.2 Record:**
 
-**Step 4.4. Series:** single patch.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Direct bound correction, a
+before/after picker test, 128 additional bound checks, and upstream
+workload testing of the series. |
+| Fixes a real user-affecting bug | PASS | The local picker retained the
+current entity while an eligible shorter-slice peer had an earlier
+deadline. |
+| Important issue | PASS | A default scheduler path violates its
+intended latency protection. Severity is medium. The case for
+backporting rests on the demonstrated dispatch error. |
+| Small and contained | PASS | One function, one hunk, +1/−2. |
+| No new feature or API | PASS | Uses existing bounds, helpers, feature
+flags, and fields. |
+| Applies to this tree | PASS | Both dry-run checks succeeded on v7.3.6.
+|
 
-**Step 4.5. Stable list:** not searched separately. Nothing in the
-thread argues against stable.
+[Local stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-## Phase 5: Code semantics
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies.
 
-**Step 5.1. Functions:** none modified. The change is data consumed by
-`amd_pmc_quirks_init()`, `amd_pmc_process_restore_quirks()` and
-`amd_pmc_skip_nvme_smi_handler()`.
-
-**Step 5.2. Callers**
-- `amd_pmc_quirks_init()` is called from probe (`pmc.c:925`).
-- `amd_pmc_process_restore_quirks()` is called on the s2idle restore
-  path (`pmc.c:836`).
-
-**Step 5.3. Callees:** `request_mem_region_muxed`, `ioremap`,
-`ioread8`/`iowrite8`. This is the same proven path that 20+ other
-ThinkPad entries already use.
-
-**Step 5.4. Reachability:** any user who suspends this laptop hits the
-bug. With the BIOS in "Windows" sleep mode, s2idle is the only option.
-
-**Step 5.5. Similar patterns:** many identical Lenovo entries in the
-table use `quirk_s2idle_bug`.
-
-## Phase 6: Local tree
-
-**Step 6.1. Code present:** yes. `git describe` gives v7.3.6, the 21C6
-entry is at `pmc-quirks.c:248-255`, and the quirk machinery is intact.
-
-**Step 6.2. Apply:** `git apply --check` succeeds; hunk #1 applies at an
-offset of 8 lines.
-
-**Step 6.3. Related fixes:** 21C5 is not in the table yet, and no
-alternative fix is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1. Subsystem:** AMD PMC platform driver, which controls s0i3 on
-AMD laptops. Criticality is IMPORTANT for that hardware class.
-
-**Step 7.2. Activity:** active, with regular quirk additions that
-routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**Step 8.1. Affected users:** owners of the ThinkPad L14 Gen3 AMD, type
-21C5, a widely deployed business laptop.
-
-**Step 8.2. Trigger:** every resume from s2idle. It is deterministic.
-
-**Step 8.3. Severity:** MEDIUM-HIGH. There is a 7–10 s stall on every
-resume and keystrokes are lost. It is not a crash.
-
-**Step 8.4. Benefit vs risk**
-- Benefit: high for affected users.
-- Risk: near zero. It is data only, gated by DMI, and reuses a long-
-  proven workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1. Evidence**
-- For:
-  - A real, reproducible, user-reported bug, tested on hardware with
-    before/after numbers.
-  - Reviewed by the AMD and Lenovo engineers and the pdx86 maintainer.
-  - The sibling 21C6 entry is already in this tree, so 21C5 users of the
-    same model would otherwise be left out.
-  - Clean apply.
-- Against: none.
-- Unresolved: none of substance.
-
-**Step 9.2. Stable rules**
-1. Obviously correct and tested: PASS (A/B tested on 21C5S05800).
-2. Fixes a real bug that affects users: PASS (bugzilla 222070).
-3. Important issue: PASS. This is the hardware-quirk exception, and it
-   fixes a resume stall with lost input.
-4. Small and contained: PASS (+9 lines in one table).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS.
-
-**Step 9.3. Exception category:** hardware quirk/workaround for an
-existing driver.
-
-**Step 9.4. Decision:** backport.
+**9.4 Record:** The standalone correction warrants inclusion in v7.3.6
+on its technical merits.
 
 ## Verification
-- [Phase 1] Read all the tags. Two reviewers and the maintainer SoB;
-  `Closes:` bz 222070.
-- [Phase 2] Diff: one 9-line `fwbug_list[]` entry. Confirmed that
-  `quirk_s2idle_bug` sets `s2idle_bug_mmio`, which drives
-  `amd_pmc_skip_nvme_smi_handler()` (`pmc-quirks.c:375-399`).
-- [Phase 2] `grep DMI_PRODUCT_NAME "2..."`: no existing entry overlaps
-  "21C5".
-- [Phase 3] `git log -S'"21C6"'`: the entry came from 1a9452c428a6b,
-  first in v7.0. `git merge-base --is-ancestor` confirms it is in HEAD.
-- [Phase 3] `git log -15` on the file: these are all standalone quirk
-  additions, so there is no prerequisite series.
-- [Phase 4] Read the 7-message thread from `b4 mbox`: the Mario/Mark
-  discussion, both R-b tags, and Ilpo applying it as 0a88f9fb4c33. No
-  NAK.
-- [Phase 4] Bugzilla 222070 via the REST API: 7–10 s stall on stock,
-  80–90 ms with the entry.
-- [Phase 5] `git grep`: the quirk functions are called from probe
-  (`pmc.c:925`) and the restore path (`pmc.c:836`).
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
-  (offset 8).
-- UNVERIFIED: commit 0a88f9fb4c33 is not in the local object store, so I
-  checked the lore patch (identical diff) rather than the upstream
-  commit object. I did not search the stable list archives separately.
+
+- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
+  and `git describe`. A date- and path-limited subject search on
+  `origin/master` found `aae2a33ea66299f39252bc1891bb4f05f631255d`. Read
+  its full message and trailers. The checkout-specific project-memory
+  directory was absent.
+- **Phase 2.** Read `git show --numstat` and the contextual diff.
+  Verified the single changed function, both feature branches, and the
+  deadline and slice comparisons. `checkpatch.pl` produced no
+  diagnostics.
+- **Phase 3.** Ran line-limited blame, inspected the introducing diff,
+  checked release-tag and `HEAD` ancestry, and read path-limited file,
+  subsystem, and author histories. Inspected the intermediate wakeup
+  fix, both successors, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the
+  32-message thread and the later cover letters. Direct web access
+  failed and direct HTTP returned 403. The combined `-a -w` invocation
+  was rejected, and an initial library lookup lacked initialized
+  configuration. Separate b4 commands and its configured archive client
+  recovered the records. Exact stable-list queries returned 404, a
+  positive-control query returned stable mail, and broader results were
+  filtered for candidate mentions.
+- **Phase 5.** Semcode was unavailable. Searched local source for
+  callers, callees, feature defaults, `vprot` consumers, wakeup
+  handling, syscall permission checks, and fair-slice assignment. Read
+  the implementations and local EEVDF documentation.
+- **Phase 6.** Compared the complete local setter with the upstream
+  parent, checked candidate and introducer ancestry, searched for
+  equivalent changes, and dry-ran the patch against the worktree and
+  index. The initial sandbox commands failed before execution because
+  `/tmp` had exhausted its inodes. The checks completed outside that
+  sandbox, and the temporary test directory was cleaned up.
+- **Phase 7.** Read the 20 most recent path-limited scheduler commits
+  and checked the fair scheduling-class callbacks and maintainer
+  entries.
+- **Phase 8.** Compiled the extracted local eligibility, protection, and
+  picker functions with a controlled runqueue fixture. Ran the old and
+  fixed setters against identical state. All 128 additional checks
+  passed across feature settings, slice lengths, weights, earlier
+  deadlines, earlier ineligibility points, and virtual-time wraparound.
+- **Phase 9.** Compared the findings with the local stable rules and
+  confirmed mainline ancestry. **Unverified:** no patched-kernel boot or
+  standalone end-to-end benchmark was performed, and no production
+  incident count was established. The series-level timing gains were
+  excluded from the standalone benefit assessment.
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/sched/fair.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index e662b123ecee5..1592a45315cb9 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -254,6 +254,15 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "21C6"),
- 		}
- 	},
-+	/* https://bugzilla.kernel.org/show_bug.cgi?id=221273 */
-+	{
-+		.ident = "Thinkpad L14 Gen3",
-+		.driver_data = &quirk_s2idle_bug,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "21C5"),
-+		}
-+	},
- 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/4434 */
- 	{
- 		.ident = "Lenovo Yoga 6 13ALC6",
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index f13a546a1f9a7..1cf958d4c9f21 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1139,10 +1139,9 @@ static inline void set_protect_slice(struct cfs_rq *cfs_rq, struct sched_entity
+ 
+ 	/* If there are shorter slices than se's one */
+ 	if (slice != se->slice) {
++		vprot = min_vruntime(vprot, se->vruntime + calc_delta_fair(slice, se));
+ 		if (sched_feat(PREEMPT_SHORT))
+ 			vprot = min_vruntime(vprot, ineligible_vruntime(cfs_rq));
+-		else
+-			vprot = min_vruntime(vprot, se->vruntime + calc_delta_fair(slice, se));
+ 	}
+ 
+ 	se->vprot = vprot;
 -- 
 2.53.0
 
