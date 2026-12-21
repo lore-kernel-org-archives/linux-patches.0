@@ -1,60 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874041;
-	b=IIFB3oPo3LxJDu55omEK5eyrlcqbwoynMCAeXXU3yQokgaY0YU/W74+DoBy+asc3/4Wb
-	 Oe0aalyiSJNJ6FhBn2he5ud/Z4OWdSD6KcJRaScvBNEOVSzkGXalThPx6cJKyMTG10t5y
-	 RHg0gjQxH8rzO+0VXDUhpmVTtrfAhcDUiXTZQbHnZbmkalzO9ZBwA9cqXjv2P1HegC690
-	 lLzHldg2SQCIUp37Sy9zMKP0wo76aeM3rE4Apuj0tWn6A1YbPSLnnHiP/lGpzNFlt3LFa
-	 U690C0Rcf8vRbZeraAvLkY/xM7K2yZXx8jdU09dq7O+SuXXD9ynx/7w8luYWOyhDtGw==
+	t=1797874043;
+	b=iCYqPq4hignQYbFzBMXCxcBPdlbhvEOUnxkKdeQiFsEbCsaS5J1A0GnW+RnMY3yPPQYe
+	 JXFLP7n/ZHGRM4RRLmnW9Z/oNCFNrTiEUdVU2BXdxNdsJe591ZnYKOTTKOCD1xYakhYba
+	 dw0YjK/mQccTyJS4TUFfO8eC3zuoE45MCSyCHlMvti9rx82jCbqomcXyiCu2UGMC2LyJW
+	 pthr1AXR9lJkozZXzudeJNxRINgjlr+287rmJC8V3dARqwMC3F1dukoUZL9aAQN8yalPA
+	 13LIcY+m3hTDCT3om8iMm6+h/b1oCXU1Rio4/Sr51SWgFIYA3pLJx51KKEU2kFxTnUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
-	b=ElCLhTZeyMchoJ8Ri0Q0Jgg+wAp2cUgGTJKzjCcAk0pz2su4G0c8gKhi3fE2oFDESToY
-	 NuqtTCtupANhORj54ZQXY0SP4iy4xYMG6tHBpSVSNXgMJW1lkLkRmQ3c0QgWO+XNgtClp
-	 Dil0hFgcqpGYFfk3Xoz7HebiEOh+wf3Q9VIy52H+7DhXmtMtvjf6l1+A/8++IyoUSe80J
-	 sJ76vyDcteYcEn3h6lNVbbuS+EZwgCBbeodjROWfO1FGz7EPym+6lvQW8Q15JwyjoGG9I
-	 qdDJaV9PaM7rsWXT6cTcJLqRI8TlHjwadJWZZIjOI683akvYrvBuTnvVvc8L5ajRceQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
+	b=4TmAuP0zViIlM+ud5SJvJ3TKAYZbq20AxXaWv9bqB+u5GfGf/YC48iDRMbHC5bpP19cq
+	 gycJ5CC/MzUKpIB7aujv84L+7lfkKJdyYNF19N3R5tmJYx3FzdFfNPPYeoqKoVxHqBO51
+	 qi2yivCD3eFS088k9R+C4tEBBiQpiKmiyydGvZm1sykfXTB4EfUN7DstLqJweRlLuRtqj
+	 zVODlNRghEPoNFuqhSm0y7lYdgc3YAbUJJ+fZPiercjH2RVjsB1N0YNAheguxhAfpeRcJ
+	 xcIKyjEjVzVsCGJt+HuTKGDrurBuN2Q2Z1WjIFG/8u02qCf8iWMPl/zkawkwoX8sMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jvsmz/kO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD08A60DAA30;
-	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D8E60DBD49;
+	Mon, 21 Dec 2026 17:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A0F1F000DA;
-	Mon, 21 Dec 2026 17:27:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jvsmz/kO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65891F000E4;
+	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874041;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
+	s=k20260515; t=1797874043;
+	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S1uuUruoFqqxst/vQaAU6czXGMpEZUnHJDi8rIs4AeqF8iwsV345U/39TdTxGCOyv
-	 tltMBxAvkMeoFuMz4AaNfx4SGW6QmTPRtAGoWjc6heWoITHIA7un954jpACGiscXzr
-	 cido3HW62fHV6DBccEp+6Lz/Uw4nY0q4IWla1PUKUQaLEO5qGTxluEzEMA6xF8xOBB
-	 JGVRgSflAxa8quYjGqii2yXwJyYuBAcwo+lj4TLOGbRsGPpu81sOb+6chdRntNCobi
-	 ezdQdvqycJnbxZ7fzOKbQgrjTYqIR2wgajDtI+du8OCsFzHqycSTH2c4hmySHFmNH9
-	 ttj0t7K8nhxKA==
+	b=Jvsmz/kOLzc4dRNiHA8ZdSajm0+zytVoAdNu4T+EN4AlHdxhequAEniOcWpI+AzDJ
+	 bFHBwgWPVKN9HihncDH4jSy+u/QsUaTgrvVExoZtagxCdCwEiviAMjZpFvC02snctg
+	 cq4ARNFrG0EXiWNK0m7vU7h9PO3VEv+WGTGwAllUcjCdWy5s6BMGnz33aQCtn9dsKs
+	 u7qoOWlFxDi5iDmZNTpzw5zi6EfyY/wTiIAwGOH/8XQzix6RZI6ixl9ze+ZylpAdRQ
+	 3LNgBiwNqLvB98g9+pzQpB9dgRpU7phzbM/cs4E4diqEqhQI6ecyPoF01NSOS9LCO/
+	 rG57/89aW5BaA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Huiwen He <hehuiwen@kylinos.cn>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+Cc: Jeff Chen <jeff.chen_1@nxp.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+	amitkarwar@gmail.com,
+	ganapathi017@gmail.com,
+	sharvari.harisangam@nxp.com,
+	huxinming820@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: client: implement fileattr_set for compression flags
-Date: Mon, 21 Dec 2026 11:56:02 -0500
-Message-ID: <20261221171316.1184659-447-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: validate GET_HW_SPEC TLV lengths before parsing
+Date: Mon, 21 Dec 2026 11:56:03 -0500
+Message-ID: <20261221171316.1184659-448-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,503 +76,256 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+From: Jeff Chen <jeff.chen_1@nxp.com>
 
-[ Upstream commit 273913b7c33a591e1747ffdc2bfc4daaf88bbb88 ]
+[ Upstream commit fbcdcc450c47b2dbc0e3c790a40071e7485bb68c ]
 
-CIFS handles FS_IOC_SETFLAGS in cifs_ioctl() because it does not
-implement ->fileattr_set. This causes the request to fall back from the
-generic fileattr path and bypass its permission and serialization checks.
+Validate TLV lengths before accessing TLV payloads in
+mwifiex_ret_get_hw_spec().
 
-Implement ->fileattr_set for regular files and directories and use the
-existing compression helper for FS_COMPR_FL. Accept an unchanged
-FS_CASEFOLD_FL reported by fileattr_get so chattr can update compression
-on case-insensitive shares.
-
-Tested chattr +c and -c on files and directories against Samba. Non-owner
-and read-only mount requests were rejected by the VFS checks.
-
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Reviewed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Link: https://patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: 273913b7c33a5 "smb: client: implement fileattr_set
-for compression flags" for v7.3.6
-
-My verdict is YES. On 7.3, a local user who can only read a file on a
-CIFS mount can change that file's compression setting on the server.
-This patch closes that hole. It also fixes `chattr +c`/`-c` on
-directories of case-insensitive shares. Both bugs came in with v7.2. The
-patch applies cleanly here and the patched files compile.
+**Verdict for v7.3.6: YES.** The patch fixes a parser that can walk out
+of bounds without limit on a malformed firmware response. It is 12
+lines, applies cleanly, and its companion patch 1/2 is already in 7.3.6.
 
 ## Phase 1: Commit message
 
-**1.1 Subject.** Subsystem is `smb: client`. The verb is "implement",
-which reads like a feature. The body says what it fixes: FS_IOC_SETFLAGS
-on CIFS skips the generic VFS permission and serialization checks.
-Record: [smb client] [implement] [route FS_IOC_SETFLAGS through
-->fileattr_set so the VFS checks apply]
+- **1.1 Subject.** Record: [wifi: mwifiex] [validate] TLV lengths in the
+  GET_HW_SPEC response are checked before the payloads are read.
+- **1.2 Tags.** Record: only the author's SoB (Jeff Chen, NXP), `Link:`
+  to patch 2/2 of the v2 series, and Johannes Berg's SoB as the wireless
+  maintainer. No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc:
+  stable.
+- **1.3 Body.** Record: a single sentence, "Validate TLV lengths before
+  accessing TLV payloads in mwifiex_ret_get_hw_spec()". It names no
+  symptom and no trigger.
+- **1.4 Hidden fix?** Record: yes. It is a hardening patch, but it
+  closes a real out-of-bounds read (see 2.3). The cover letter says v2
+  split this out of the hotfix patch and made it a generic length check.
 
-**1.2 Tags.** Signed-off-by Huiwen He (author). Reviewed-by
-ChenXiaoSong. Reviewed-by David Howells. Signed-off-by Paulo Alcantara,
-who committed it. No Fixes:, Reported-by:, Link: or Cc: stable.
-Record: two reviewers, one of them David Howells; nothing from a bot or
-a user report.
+## Phase 2: Diff analysis
 
-**1.3 Body.**
-- CIFS handles FS_IOC_SETFLAGS in `cifs_ioctl()`, so the VFS owner check
-  and inode-lock serialization are skipped.
-- The patch also accepts an unchanged FS_CASEFOLD_FL, so chattr can
-  update compression on case-insensitive shares.
-- The author tested it against Samba: non-owner and read-only-mount
-  requests were rejected.
-
-Record: the bug is a missing owner/capability check plus a missing inode
-lock on the SETFLAGS path, and chattr failing on case-insensitive
-shares.
-
-**1.4 Hidden fix?** Yes. "Implement fileattr_set" here is the way to get
-the permission check, and the FS_CASEFOLD_FL handling fixes a real
-chattr failure.
-Record: a bug fix written up as an implementation change.
-
-## Phase 2: Diff
-
-**2.1 Inventory.** 3 files, +81/−14.
-- `ioctl.c`: `cifs_set_compression_by_path()` and
-  `cifs_ioctl_set_compression()` now take a dentry instead of a file
-  (the latter is renamed `cifs_set_compression()`). A new
-  `cifs_fileattr_set()` is added, plus a `!uniqueid` guard.
-- `cifsfs.c`: `.fileattr_set` is added to the dir and file
-  inode_operations. `cifs_fileattr_get()` now reads `cifsAttrs` with
-  READ_ONCE.
-- `cifsfs.h`: prototype.
-
-Record: a small change confined to the SMB client.
-
-**2.2 Flow.**
-- Before: `ioctl_setflags()` runs `mnt_want_write_file()`, then
-  `vfs_fileattr_set()`. With no `->fileattr_set` that returns
-  -ENOIOCTLCMD, and the call falls through to `cifs_ioctl()`. That
-  handler checks neither owner nor capability, takes no inode lock, and
-  rejects any bit other than FS_COMPR_FL.
-- After: `vfs_fileattr_set()` checks `inode_owner_or_capable()`, takes
-  `inode_lock`, runs `fileattr_set_prepare()` and the LSM hook, then
-  calls `cifs_fileattr_set()`. That function reuses the existing
-  compression helper.
-
-Record: the same compression operation, now behind the generic owner,
-LSM and lock checks.
-
-**2.3 Mechanism.** In this tree, `cifs_ioctl_set_compression()` (since
-5693347de107a, v7.2) does three things:
-1. It skips the caller's handle if that handle lacks FILE_WRITE_DATA.
-2. It calls `cifs_get_writable_file(FIND_FSUID_ONLY)`.
-   `__cifs_get_writable_file()` says "only filter by fsuid on multiuser
-   mounts", so on a normal mount this returns any user's writable
-   handle.
-3. Otherwise it reopens the file by path with FILE_WRITE_DATA, using the
-   mount credential.
-
-So on a normal single-credential mount, a local user who can only open a
-file read-only can set or clear its compression on the server. They
-don't need to own it.
-
-Separately, e50bc12f5a365 (v7.2) makes FS_IOC_GETFLAGS report
-FS_CASEFOLD_FL on directories. chattr writes that bit back and
-`cifs_ioctl` rejects it with EOPNOTSUPP, so `chattr +c dir` fails on
-case-insensitive shares.
-
-Record: a missing permission check (security) plus a logic bug in the
-flag check.
-
-**2.4 Quality.**
-- The code is simple and reuses the existing helper.
-- `vfs_fileattr_set()` already calls `fileattr_get` under the inode
-  lock, so the nested `cifs_fileattr_get()` call is safe.
-- The inode lock is now held across SMB open, FSCTL and close. I checked
-  `cifs_oplock_break()`: it doesn't take `i_rwsem`, so this adds no
-  deadlock with lease or oplock breaks.
-- There is a small change in errors returned. FS_IOC_FSSETXATTR now
-  gives EOPNOTSUPP (EPERM for non-owners) instead of ENOTTY.
-
-Record: low regression risk.
+- **2.1 Scope.** Record: one file (`cmdevt.c`), +12/-0, one function
+  (`mwifiex_ret_get_hw_spec()`). A surgical single-file fix.
+- **2.2 What each hunk does.** Record:
+  - Hunk 1 declares `int tlv_len`.
+  - Hunk 2 computes `tlv_len = 4 + tlv->len` and leaves the loop if it
+    exceeds `left_len`. The `TLV_TYPE_API_REV` case is skipped if
+    `tlv_len < sizeof(hw_spec_api_rev)` (8 bytes).
+  - Hunk 3 skips `TLV_TYPE_MAX_CONN` if `tlv_len <
+    sizeof(hw_spec_max_conn)` (6 bytes).
+- **2.3 Bug mechanism.** Record: out-of-bounds read.
+  - The loop is `while (left_len > sizeof(struct
+    mwifiex_ie_types_header))`, where `left_len` is an `int` and
+    `sizeof` is a `size_t`.
+  - Each pass subtracts `tlv->len + 4` without checking it against what
+    is left. One TLV whose `len` is larger than the remaining bytes
+    makes `left_len` negative.
+  - In the comparison the negative value converts to a huge unsigned
+    number, so the condition stays true. `parsed_len` keeps growing and
+    `tlv` walks far past the response buffer. The likely end is an oops.
+  - A second, smaller problem: a short API_REV or MAX_CONN TLV is read
+    as the full struct. That reads a few bytes past the TLV.
+  - The new check keeps `left_len >= 0`, so the signed/unsigned trap can
+    no longer fire.
+- **2.4 Fix quality.** Record: obviously correct.
+  - The `break` before the switch exits the while loop. The `break`s
+    inside the cases only exit the switch, and `parsed_len` then
+    advances normally.
+  - `hw_spec_fw_hotfix_ver` is also 8 bytes, so the API_REV size check
+    covers the hotfix read too.
+  - Regression risk is very low. Only malformed TLVs are skipped, and
+    the defaults stay in place.
 
 ## Phase 3: Git history
 
-**3.1 Blame.** The by-path fallback came from 5693347de107a, and the
-clear-compression path from 3ecad5de621ef. FS_CASEFOLD_FL reporting came
-from e50bc12f5a365. All three are first in v7.2 and all are in this
-tree.
-Record: the bug was introduced in v7.2 and is present in 7.3.6.
-
-**3.2 Fixes: tag.** None. The real origins are the three commits above,
-all in the tree.
-
-**3.3 Related commits.** Upstream follow-ups:
-- c38f4e84c9356 (patch 2/2) only removes the now-dead `cifs_ioctl`
-  handlers. It is optional.
-- 2c455ddca7827 is Linus's merge fix for the const idmap. It isn't
-  needed here: in 7.3, `i_op->fileattr_set` and `vfs_fileattr_set` still
-  take a non-const `struct mnt_idmap *`, which matches this patch.
-
-Record: the patch stands alone; no other commit is needed.
-
-**3.4 Author.** Huiwen He also wrote the three v7.2 commits that this
-patch corrects.
-Record: the author is fixing up their own earlier work.
-
-**3.5 Dependencies.** The patch relies on the `CIFS_SB()` _Generic macro
-(handles a dentry), `kzalloc_obj` and `cifs_fileattr_get`, all present
-in this tree. `git apply --check` succeeded with offsets only.
-Record: applies cleanly.
+- **3.1 Blame.** Record: the TLV loop comes from 7f445d0435017
+  ("mwifiex: parse API version from FW"), first in v3.15. 86cffb2c0a59d
+  and 982d7287f8dad (both v5.8) extended it. It is old code and present
+  in this tree.
+- **3.2 Fixes: tag.** Record: none. The real origin is 7f445d0435017,
+  which this tree contains.
+- **3.3 File history.** Record: the only mwifiex commit in v7.3..HEAD is
+  0b1b52851e301 (upstream 958f20d5aa0aa), which is patch 1/2 of this
+  same series. This patch sits on top of it, adding the size checks to
+  the `FW_HOTFIX_VER_ID` case it created.
+- **3.4 Author.** Record: Jeff Chen at NXP, the vendor of the hardware.
+  NXP actively maintains mwifiex and nxpwifi.
+- **3.5 Dependencies.** Record: the only prerequisite is patch 1/2,
+  already here. `git diff fbcdcc450c47b~1 HEAD -- cmdevt.c` is empty and
+  `git apply --check` passes. It applies cleanly on its own.
 
 ## Phase 4: Mailing list
 
-**4.1 Submission.** `b4 dig` found v1 on 2026-07-22 and a RESEND on
-2026-08-05, both as a 2-patch series. The posted patch matches the
-commit, including the `!uniqueid` and READ_ONCE changes. The cover
-letter says the aim is to make "FS_IOC_SETFLAGS use the generic VFS
-permission and serialization checks". The only reply is Namjae Jeon:
-"Will apply these to #for-next". There were no objections and no stable
-nomination.
-
-**4.2 Reviewers.** linux-cifs and linux-fsdevel were Cc'd, along with
-Steve French, Paulo Alcantara, David Howells and others.
-
-**4.3 Bug report.** None. The bugs were found by the author during
-development.
-
-**4.4 Series.** Patch 2/2 is dead-code removal and isn't needed.
-
-**4.5 Stable list.** I found no stable discussion.
+- **4.1 Discussion.** Record: b4 dig found `[PATCH wireless-next v2
+  2/2]`, 20261012123624.3147417-3. v2 is the version that was applied.
+  All review comments were on 1/2 (Francesco Dolcini on cast style;
+  Johannes noting it was already applied). There were no objections to
+  2/2 and no NAKs.
+- **4.2 Recipients.** Record: linux-wireless, Brian Norris, Johannes
+  Berg and Francesco Dolcini, i.e. the mwifiex reviewers.
+- **4.3 Bug report.** Record: none. The problem was found by code
+  inspection.
+- **4.4 Series.** Record: two patches, and 1/2 is already in 7.3.6.
+- **4.5 Stable discussion.** Record: none found. As precedent, 7.2.y
+  took several sibling mwifiex fixes that validate firmware data the
+  same way: "validate scan response extents", "validate action frame
+  fixed fields", and "bound the pairwise-cipher OUI walk".
 
 ## Phase 5: Code semantics
 
-- **5.1 Functions:** `cifs_fileattr_set` (new), `cifs_set_compression`,
-  `cifs_set_compression_by_path`, `cifs_fileattr_get`.
-- **5.2 Callers:** `ioctl_setflags`/`ioctl_fssetxattr`/`file_setattr()`
-  → `vfs_fileattr_set` → `cifs_fileattr_set`; the remaining `cifs_ioctl`
-  caller becomes dead for SETFLAGS.
-- **5.3 Callees:** `cifs_get_writable_file`, `server->ops->open`,
-  `query_file_info`, `set_compression`, `close`.
-- **5.4 Reachability:** any local user who can open a file on a CIFS
-  mount can call `ioctl(FS_IOC_SETFLAGS)`. Read-only mounts are already
-  rejected by `mnt_want_write_file()` in `ioctl_setflags()`, so the gap
-  that matters is the owner check and the lock.
-- **5.5 Similar code:** other filesystems with SETFLAGS go through
-  `->fileattr_set`; CIFS was the odd one out.
+- **5.1 Function.** Record: `mwifiex_ret_get_hw_spec()`.
+- **5.2 Callers.** Record: `mwifiex_process_sta_cmdresp()` in
+  `sta_cmdresp.c:1226`, which answers the `HostCmd_CMD_GET_HW_SPEC` that
+  `mwifiex_sta_init_cmd()` sends at init (`sta_cmd.c:2406`).
+- **5.3 Callees.** Record: it only parses `resp` and stores values in
+  `adapter`.
+- **5.4 Reachability.** Record: runs once per device init. The input
+  comes from the firmware, or from the device in the USB case. `usb.c`
+  caps the command skb at 2048 bytes, but `resp->size` and every
+  `tlv->len` come from the device. Unprivileged local users cannot reach
+  it; a malicious USB device or buggy firmware can.
+- **5.5 Similar patterns.** Record: matches the other mwifiex bounds
+  fixes listed in 4.5.
 
-Record: unprivileged users can reach the bug through a syscall.
+## Phase 6: Local tree
 
-## Phase 6: This tree
-
-**6.1** The tree is v7.3.6 (mainline is v7.4-rc5, and 7.3 is the newest
-stable). The buggy code is present at `fs/smb/client/ioctl.c:70`, `:143`
-and `:512-556`, and `cifsfs.c:1193`.
-
-**6.2** The patch applies cleanly. A targeted build of
-`fs/smb/client/{ioctl,cifsfs,namespace}.o` (defconfig plus CIFS=y)
-passed with no warnings, in a scratch worktree under `~/build` that I
-removed afterwards.
-
-**6.3** No other fix for this is in v7.3..HEAD.
+- **6.1 Buggy code present?** Record: yes, in `cmdevt.c` lines 1556-1636
+  at v7.3.6, and it has been there since v3.15.
+- **6.2 Backport difficulty.** Record: applies cleanly; the file is
+  identical to the upstream parent.
+- **6.3 Related fixes?** Record: the upstream commit fbcdcc450c47b is
+  not an ancestor of HEAD, and no other fix for this loop is here.
 
 ## Phase 7: Subsystem
 
-**7.1** The SMB/CIFS client is IMPORTANT: widely used against Windows,
-Samba and Azure.
-
-**7.2** It is very active, with many 7.3.y fixes.
+- **7.1 Subsystem.** Record: Marvell/NXP WiFi driver (SDIO, PCIe, USB),
+  PERIPHERAL but widely used: Chromebooks, i.MX boards, Surface devices.
+- **7.2 Activity.** Record: active; it is getting a steady run of
+  hardening fixes.
 
 ## Phase 8: Impact and risk
 
-**8.1 Who is affected:** CIFS users with `CONFIG_CIFS` on 7.3.
-
-**8.2 Trigger:** for the permission gap, any local user with read access
-on a default (non-multiuser) mount. For the chattr bug, `chattr +c` or
-`-c` on a directory of a case-insensitive share, such as a Windows
-server.
-
-**8.3 Severity:** MEDIUM.
-- The permission gap lets a user change a server-side attribute of files
-  they don't own. This is an integrity violation, but compression
-  doesn't change file data.
-- No inode-lock serialization.
-- chattr fails on case-insensitive shares.
-
-**8.4 Benefit vs risk:** moderate benefit for low risk. It fixes a
-regression in the release just before this tree, and nothing else is
-needed.
+- **8.1 Who is affected.** Record: mwifiex hardware users.
+- **8.2 Trigger.** Record: a malformed TLV in the GET_HW_SPEC response,
+  from buggy firmware or a malicious USB device. It is not triggerable
+  by unprivileged users.
+- **8.3 Failure mode.** Record: an out-of-bounds read with no upper
+  limit during probe, so a likely oops. Severity HIGH, though the
+  trigger is unlikely.
+- **8.4 Risk-benefit.** Record: the benefit is moderate (robustness
+  against untrusted device input). The risk is very low (12 lines of
+  pure bounds checks). The ratio favours backporting.
 
 ## Phase 9: Synthesis
 
-**9.1 For:**
-- It closes a real permission bypass introduced in v7.2.
-- It fixes the v7.2 regression in chattr on case-insensitive share
-  directories.
-- It is small and self-contained, with two reviewers (one David
-  Howells).
-- It has been in mainline since 7.4-rc1 with no functional follow-up
-  fixes.
-- It applies cleanly and the patched files compile.
+**9.1 Evidence.**
+- For: a real OOB read (the signed/unsigned loop never ends once
+  `left_len` goes negative); a small fix that is obviously correct;
+  written by the hardware vendor and applied by the subsystem
+  maintainer; its companion 1/2 is already in this tree; applies
+  cleanly; 7.2.y took similar mwifiex hardening.
+- Against: only firmware or the device can trigger it, and nobody has
+  reported hitting it.
 
-**Against:**
-- It is framed as adding an inode operation.
-- The FSSETXATTR error code changes slightly.
-- The impact of the bypass is limited, since compression doesn't change
-  data.
+**9.2 Stable rules checklist.**
 
-**Unresolved:** I did no runtime test against a server.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS |
+| 2 | Fixes a real bug | PASS (OOB read) |
+| 3 | Important issue | PASS (possible oops on input from a malicious or
+buggy device) |
+| 4 | Small and contained | PASS (+12 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS |
 
-**9.2 Stable rules:**
-1. Obviously correct and tested: PASS (reviewed, author-tested against
-   Samba, compiles here).
-2. Fixes a real bug: PASS (permission bypass and chattr regression).
-3. Important issue: PASS, at medium severity (permission bypass).
-4. Small and contained: PASS (+81/−14, smb client only).
-5. No new features or APIs: PASS (no new userspace API; the existing
-   ioctl now goes through the VFS checks).
-6. Applies to this tree: PASS.
-
-**9.3 Exception category:** none applies.
+**9.3 Exception category.** Record: none applies; it is a plain bug fix.
 
 ## Verification
-- [Phase 1] Read the commit message and tags from `git show
-  273913b7c33a5`: two Reviewed-by, no Fixes, Reported-by or Cc: stable.
-- [Phase 2] Read the tree's `ioctl.c` lines 70–177 and 455–560 and
-  `cifsfs.c` 1193–1241. Confirmed `cifs_ioctl` has no owner check and
-  rejects any bit other than FS_COMPR_FL.
-- [Phase 2] Read `fs/file_attr.c`: `vfs_fileattr_set` returns
-  -ENOIOCTLCMD without `->fileattr_set`, and otherwise applies
-  `inode_owner_or_capable`, `inode_lock` and the LSM hook.
-  `ioctl_setflags` calls `mnt_want_write_file` first.
-- [Phase 2] Read `__cifs_get_writable_file`: it filters by fsuid only on
-  multiuser mounts, and returns -EBADF when no handle is found.
-- [Phase 2] Read `cifs_oplock_break`: it takes no `i_rwsem`.
-- [Phase 3] Ran `git merge-base --is-ancestor` on e50bc12f5a365,
-  5693347de107a and 3ecad5de621ef: all first in v7.2 and all in HEAD.
-- [Phase 3] Read follow-ups c38f4e84c9356 (cleanup) and 2c455ddca7827
-  (const idmap, not needed). Confirmed `include/linux/fs.h:2037` takes a
-  non-const idmap.
-- [Phase 4] Ran `b4 dig -a` and fetched both threads with lei: v1 and
-  RESEND, Namjae's "Will apply", no objections, no stable nomination.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeded. Targeted compile in a scratch worktree succeeded; worktree
-  and output removed.
-- UNVERIFIED: no runtime test against an SMB server.
+
+- [Phase 1] Read the upstream commit fbcdcc450c47b: only SoB and Link
+  tags.
+- [Phase 2] Struct sizes from `fw.h`: header 4, `hw_spec_api_rev` 8,
+  `hw_spec_fw_hotfix_ver` 8, `hw_spec_max_conn` 6. Confirmed the `int
+  left_len` vs `size_t` comparison in the loop.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Blame shows the loop from
+  7f445d0435017 (v3.15), 86cffb2c0a59d and 982d7287f8dad (v5.8).
+- [Phase 3] 0b1b52851e301 in this tree is the backport of 958f20d5aa0aa,
+  patch 1/2.
+- [Phase 3] `git merge-base --is-ancestor fbcdcc450c47b HEAD`: not
+  present.
+- [Phase 4] `b4 dig -a` found a single series (v2) at
+  patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com. The
+  thread mbox shows review only on 1/2 and no NAK.
+- [Phase 4] `git log v7.2..stable/linux-7.2.y` on mwifiex shows the
+  sibling validation fixes were backported.
+- [Phase 5] Confirmed the call path through `sta_cmdresp.c:1226` and
+  `sta_cmd.c:2406`. Confirmed the USB 2048-byte cap in `usb.c:72`.
+- [Phase 6] `git apply --check` is clean, and the `cmdevt.c` diff from
+  the upstream parent to HEAD is empty.
+- UNVERIFIED: whether any shipped firmware actually sends malformed
+  GET_HW_SPEC TLVs.
+- UNVERIFIED: a crash was not reproduced; the oops is inferred from
+  reading the code.
+
+The fix is small and obviously correct, applies cleanly, and fixes an
+out-of-bounds read on data from the firmware or device in code that has
+been there since v3.15.
 
 **YES**
 
- fs/smb/client/cifsfs.c |  4 +-
- fs/smb/client/cifsfs.h |  2 +
- fs/smb/client/ioctl.c  | 89 ++++++++++++++++++++++++++++++++++++------
- 3 files changed, 81 insertions(+), 14 deletions(-)
+ drivers/net/wireless/marvell/mwifiex/cmdevt.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 2ee99d71c0eda..a6f01635f6089 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -1264,7 +1264,7 @@ int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
- 	u32 attrs;
+diff --git a/drivers/net/wireless/marvell/mwifiex/cmdevt.c b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+index 268a795db4867..6e04d7da62179 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cmdevt.c
++++ b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+@@ -1494,6 +1494,7 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 	struct hw_spec_max_conn *max_conn;
+ 	u16 resp_size, api_id;
+ 	int i, left_len, parsed_len = 0;
++	int tlv_len;
  
- 	/* Preserve FS_COMPR_FL previously reported by cifs_ioctl(). */
--	if (CIFS_I(inode)->cifsAttrs & ATTR_COMPRESSED)
-+	if (READ_ONCE(CIFS_I(inode)->cifsAttrs) & ATTR_COMPRESSED)
- 		fa->flags |= FS_COMPR_FL;
+ 	adapter->fw_cap_info = le32_to_cpu(hw_spec->fw_cap_info);
  
- 	/*
-@@ -1325,6 +1325,7 @@ const struct inode_operations cifs_dir_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const struct inode_operations cifs_file_inode_ops = {
-@@ -1336,6 +1337,7 @@ const struct inode_operations cifs_file_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const char *cifs_get_link(struct dentry *dentry, struct inode *inode,
-diff --git a/fs/smb/client/cifsfs.h b/fs/smb/client/cifsfs.h
-index e3d820c9778bc..1196acd78afc0 100644
---- a/fs/smb/client/cifsfs.h
-+++ b/fs/smb/client/cifsfs.h
-@@ -91,6 +91,8 @@ extern const struct inode_operations cifs_namespace_inode_operations;
- 
- struct file_kattr;
- int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa);
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa);
- 
- 
- /* Functions related to files and directories */
-diff --git a/fs/smb/client/ioctl.c b/fs/smb/client/ioctl.c
-index 2f152d76be7d8..7c7bffb805b24 100644
---- a/fs/smb/client/ioctl.c
-+++ b/fs/smb/client/ioctl.c
-@@ -10,6 +10,7 @@
- 
- #include <linux/fs.h>
- #include <linux/file.h>
-+#include <linux/fileattr.h>
- #include <linux/mount.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-@@ -67,11 +68,11 @@ static long cifs_ioctl_query_info(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
-+static int cifs_set_compression_by_path(unsigned int xid, struct dentry *dentry,
- 					struct cifs_tcon *tcon,
- 					__u16 compression_state)
- {
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct TCP_Server_Info *server = tcon->ses->server;
- 	struct cifs_open_parms oparms;
-@@ -92,11 +93,11 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	    cifs_sb->mnt_cifs_serverino_autodisabled)
- 		return -EOPNOTSUPP;
- 
--	if (d_unhashed(filep->f_path.dentry))
-+	if (d_unhashed(dentry))
- 		return -ESTALE;
- 
- 	page = alloc_dentry_path();
--	full_path = build_path_from_dentry(filep->f_path.dentry, page);
-+	full_path = build_path_from_dentry(dentry, page);
- 	if (IS_ERR(full_path)) {
- 		free_dentry_path(page);
- 		return PTR_ERR(full_path);
-@@ -123,6 +124,10 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 		goto close;
- 
- 	uniqueid = le64_to_cpu(data.fi.IndexNumber);
-+	if (!uniqueid) {
-+		rc = -EOPNOTSUPP;
-+		goto close;
-+	}
- 	if (uniqueid != CIFS_I(inode)->uniqueid) {
- 		rc = -ESTALE;
- 		goto close;
-@@ -140,14 +145,14 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
--				      struct cifs_tcon *tcon,
--				      struct cifsFileInfo *cfile,
--				      __u16 compression_state)
-+static int cifs_set_compression(unsigned int xid, struct dentry *dentry,
-+				struct cifs_tcon *tcon,
-+				struct cifsFileInfo *cfile,
-+				__u16 compression_state)
- {
- 	struct cifsFileInfo *wfile;
- 	struct cifs_tcon *wtcon;
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	int rc;
- 
- 	if (!tcon->ses->server->ops->set_compression)
-@@ -172,10 +177,68 @@ static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
- 		return rc;
- 	}
- 
--	return cifs_set_compression_by_path(xid, filep, tcon,
-+	return cifs_set_compression_by_path(xid, dentry, tcon,
- 					    compression_state);
- }
- 
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa)
-+{
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(dentry);
-+	struct inode *inode = d_inode(dentry);
-+	struct file_kattr current_fa = {};
-+	u32 allowed = FS_COMPR_FL;
-+	struct tcon_link *tlink;
-+	__u16 compression_state;
-+	bool enable_compression;
-+	struct cifs_tcon *tcon;
-+	unsigned int xid;
-+	int rc;
+@@ -1559,8 +1560,16 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 		left_len = resp_size - sizeof(struct host_cmd_ds_get_hw_spec);
+ 		while (left_len > sizeof(struct mwifiex_ie_types_header)) {
+ 			tlv = (void *)&hw_spec->tlvs + parsed_len;
++			tlv_len = sizeof(*tlv) + le16_to_cpu(tlv->len);
 +
-+	if (!fa->flags_valid)
-+		return -EOPNOTSUPP;
++			if (tlv_len > left_len)
++				break;
 +
-+	/*
-+	 * chattr writes back all flags returned by fileattr_get(). Accept
-+	 * FS_CASEFOLD_FL only when it reflects the share's casefold state.
-+	 */
-+	if (fa->flags & FS_CASEFOLD_FL) {
-+		rc = cifs_fileattr_get(dentry, &current_fa);
-+		if (rc)
-+			return rc;
-+		if (current_fa.flags & FS_CASEFOLD_FL)
-+			allowed |= FS_CASEFOLD_FL;
-+	}
-+	if (fa->flags & ~allowed)
-+		return -EOPNOTSUPP;
+ 			switch (le16_to_cpu(tlv->type)) {
+ 			case TLV_TYPE_API_REV:
++				if (tlv_len < sizeof(struct hw_spec_api_rev))
++					break;
 +
-+	enable_compression = fa->flags & FS_COMPR_FL;
-+	compression_state = enable_compression ? COMPRESSION_FORMAT_DEFAULT :
-+						 COMPRESSION_FORMAT_NONE;
+ 				api_rev = (struct hw_spec_api_rev *)tlv;
+ 				api_id = le16_to_cpu(api_rev->api_id);
+ 				switch (api_id) {
+@@ -1613,6 +1622,9 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 				}
+ 				break;
+ 			case TLV_TYPE_MAX_CONN:
++				if (tlv_len < sizeof(struct hw_spec_max_conn))
++					break;
 +
-+	tlink = cifs_sb_tlink(cifs_sb);
-+	if (IS_ERR(tlink))
-+		return PTR_ERR(tlink);
-+	tcon = tlink_tcon(tlink);
-+
-+	xid = get_xid();
-+	rc = cifs_set_compression(xid, dentry, tcon, NULL, compression_state);
-+	free_xid(xid);
-+	cifs_put_tlink(tlink);
-+
-+	if (!rc) {
-+		spin_lock(&inode->i_lock);
-+		if (enable_compression)
-+			CIFS_I(inode)->cifsAttrs |= FILE_ATTRIBUTE_COMPRESSED;
-+		else
-+			CIFS_I(inode)->cifsAttrs &= ~FILE_ATTRIBUTE_COMPRESSED;
-+		spin_unlock(&inode->i_lock);
-+	}
-+
-+	cifs_dbg(FYI, "set compress flag rc %d\n", rc);
-+	return rc;
-+}
-+
- static long cifs_ioctl_copychunk(unsigned int xid, struct file *dst_file,
- 			unsigned long srcfd)
- {
-@@ -541,9 +604,9 @@ long cifs_ioctl(struct file *filep, unsigned int command, unsigned long arg)
- 				COMPRESSION_FORMAT_DEFAULT :
- 				COMPRESSION_FORMAT_NONE;
- 
--			rc = cifs_ioctl_set_compression(xid, filep, tcon,
--						pSMBFile,
--						compression_state);
-+			rc = cifs_set_compression(xid, filep->f_path.dentry,
-+						  tcon, pSMBFile,
-+						  compression_state);
- 			if (rc == 0) {
- 				spin_lock(&inode->i_lock);
- 				if (enable_compression)
+ 				max_conn = (struct hw_spec_max_conn *)tlv;
+ 				adapter->max_p2p_conn = max_conn->max_p2p_conn;
+ 				adapter->max_sta_conn = max_conn->max_sta_conn;
 -- 
 2.53.0
 
