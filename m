@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870067;
-	b=osVEuJDEMdBp0Jo+nAPatNjOabZFTHMOIDHqW8K54zj6NJShCopi+bGUSKXilktrGOXT
-	 anlc6/1gE30BBHaH0vsf7tfHx43nPX17sc1fn9+jWdbJbl1lAtdjiGYHvqHNB//zvn33/
-	 irmgpd5O2wPS3FupIVQv8Hl0S3MTQnDpPy3x2mB9hQKc6l/PnHw4NXnoeofm1UWYjCxxj
-	 F6q4m53OcrQMb8+mF+scPglzAi1Me2c8sZGG8WqclKPLLRtmfDNIYy68iGEz93Ut5OV0f
-	 m2p+U52JVx9NyKvl7FzNSxumnWGPOxtSBYSwSuAsEfs8MQWue/lXSjozhIZJPlst6mg==
+	t=1797870070;
+	b=vlMKqhvaVTXkZ6CBoePSP41OvHtMajjQyC8RyiABSijJkCDmpump20DU1jhGlBLBJ+AT
+	 J49cV+IXZoqBii10QYWxugKq0EKTXyPRNF/wNHb4+db1Nd/9yXxuY7ShMhbmFILZs7aIJ
+	 ZivjfmY1Z8fgvMm0y+eRnmIZtLI03KJbwROJob4TLX6D/rRjINrH4SsjNw1sV/DqT4MHh
+	 YUA/ozh8rPcUWfPH2g9LpCxVO4rUJN0a2cFPfrzTdh1T//ZZ6iJBcyxW7reehcncqLKa2
+	 Pv9kJrkgz2NY/zSf7ifXAZvfv39WJtLgHgbcD0YHebK2p86gqqirS+Ln11PdU9K3oHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6lo2vAi63K7Y5Pvb0gcJ8wArk9rHnKDkTrA+Qfatxxc=;
-	b=EbtqIz86mo6PJtuH0P+dDw+2mO2FkCXJx671NfZCx/Vmyv75i5uuZxaXtDqb3ja2/xl0
-	 tOSmJ+kvkTv+AQLdiowsJn/l2Q42L1+LVp8MNIoRiycmCnV7EWL0Ip01aWXhOtfrMtNPp
-	 MDwaeX5eAXdR8kNg/7GZb6T78+VslvC+/Fipdlj7VtP7qW1r+Msl5LtsP9qa7S70LGuUf
-	 xAM+bR7nyIkB5sy7skr14XBi5HPF9LgfcD030gKljXmAsz7fQmrSs8n9zdDu31MWM7Bjw
-	 gIgGI5Pgn6uQfje5gWAAN0KqQhpjkCg1zu7zwUf7Rf0acMC9KG3N4PB79ZRG32i4uiA==
+	bh=zHxcB0azUGfaN73KwlyzK4l1xhTvb3a0Hf0u8n+SEpw=;
+	b=NzW8Ts9FHryLBjwL4G3NLm1x1rpzkkzJT0yPD7O51mZ7Hk8jVobeY614E8xeOTJOpC6B
+	 khiM4gaSXiT7jq2szJbVXddP3wxav3/7SgZFgv5e3Y+iexcPnKTR97t2JYvsddL/QTFQI
+	 dpTiES88KEXMm2HubbAxyDiNLIGjOgtBDO9Ywhr+vV7qYAv0E5G4g9Qhh95B2tOTvC3gw
+	 VP/sUjqb1C8WIMby0FDcCoyfj84oVTO+ma5Nx68LzwIY+CpB6JwFrINLK9k28OXq63+S+
+	 Pu8Qhfduk9fTi31YOazuAxiJzdfX/TOB0kCk+9WwbFaDQ53v3JtQKEIHS/g2A3k6lZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mu9KuDV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgLHtN4o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AA8606A337;
-	Mon, 21 Dec 2026 16:21:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A36606A31A;
+	Mon, 21 Dec 2026 16:21:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mu9KuDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5FF81F000DA;
-	Mon, 21 Dec 2026 16:21:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rgLHtN4o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B2A1F000DB;
+	Mon, 21 Dec 2026 16:21:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797870067;
-	bh=6lo2vAi63K7Y5Pvb0gcJ8wArk9rHnKDkTrA+Qfatxxc=;
+	s=korg; t=1797870069;
+	bh=zHxcB0azUGfaN73KwlyzK4l1xhTvb3a0Hf0u8n+SEpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0mu9KuDVDqjzl69KX5JQbgR2C9BaBnuzrTbzmOx/gAA1jvCRSuG2kxm3Pj7QzBH6U
-	 xlATqGJ+L+5YSDH5oYtgTgYmxC76TbcqxOigSptPHDguveAVdwNLKJBtbOtGQZAAbW
-	 IyH+cdAf6ZlpjvpP5tvfG2LDJIz9zefpd6x+cxgw=
+	b=rgLHtN4otMoju72p0ItNZaxanovE+tAjJEfvhyHAWhkxxTPOfPtuD77TKfoNbjYI+
+	 ENTAOggrVGQCMmc7w8GWevBN9rhfrRRmY7Re9Pz6KoYZpvDw/rXqCzZUl5Puy6Z8rr
+	 gwt2sfSKTh/YgncwjkSzj7wlLQYGzmP3gmnEA+i4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Burton <jamesburton@meta.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Simon Horman <horms@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 271/336] tun: disallow CAIF and InfiniBand link types in TUNSETLINK
-Date: Mon, 21 Dec 2026 16:53:32 +0100
-Message-ID: <20261221155109.678033480@linuxfoundation.org>
+Subject: [PATCH 6.18 289/336] veth: wait for in-flight XDP before unregistering rxq with GRO on
+Date: Mon, 21 Dec 2026 16:53:50 +0100
+Message-ID: <20261221155110.095661130@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
 References: <20261221155103.306125005@linuxfoundation.org>
@@ -68,48 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Burton <jamesburton@meta.com>
+From: Tianyi Gao <tianyi@cloudflare.com>
 
-[ Upstream commit f6e87caf0e30920d7397d6ce5792629e8cf3684b ]
+[ Upstream commit 41c6ccdec670217047a390d35c2c86289a7cb470 ]
 
-TUNSETLINK accepts link types whose consumers assume the device was
-initialized by the corresponding driver. An unprivileged user namespace can
-instead give a TUN device one of those types.
+veth_disable_xdp() clears rq->xdp_prog and then calls
+xdp_rxq_info_unreg(), which sets rxq->dev to NULL. RCU requires a grace
+period between the two steps. A NAPI poll may have loaded the old
+program before it was cleared, and the program still uses rxq->dev. With
+GRO off or the device down, veth_napi_del() calls synchronize_net() in
+between.
 
-Relabeling a TUN device as CAIF made the CAIF notifier overwrite TUN
-private state and led to an oops in tun_device_event on Ubuntu 22.04.
-Relabeling one as InfiniBand let IPoIB child creation cast the TUN parent
-private area and caused a NULL dereference in ipoib_new_child_link on
-AlmaLinux 9.
+But when GRO is on and the device is up, veth_disable_xdp() skips
+veth_napi_del(), so nothing waits for a grace period. Then a program
+that reads ctx->ingress_ifindex, or calls a helper that uses rxq->dev
+such as bpf_fib_lookup(), dereferences a NULL pointer.
 
-TUN devices cannot implement either type. Extend the existing TUNSETLINK
-deny list, matching checks for other types whose consumers trust
-driver-specific state.
+Call synchronize_net() in that case too.
 
-Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
-Signed-off-by: James Burton <jamesburton@meta.com>
-Link: https://patch.msgid.link/20261210013223.3467998-2-jamesburton@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: d3256efd8e8b ("veth: allow enabling NAPI even without XDP")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+Link: https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
+Signed-off-by: Tianyi Gao <tianyi@cloudflare.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261210185239.38424-1-tianyi@cloudflare.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/veth.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index d75d3ca12a810..15ea9f991a5fd 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3288,7 +3288,9 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
- 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
- 			   (unsigned short)arg == ARPHRD_6LOWPAN ||
--			   (unsigned short)arg == ARPHRD_MCTP) {
-+			   (unsigned short)arg == ARPHRD_MCTP ||
-+			   (unsigned short)arg == ARPHRD_CAIF ||
-+			   (unsigned short)arg == ARPHRD_INFINIBAND) {
- 			ret = -EINVAL;
- 		} else {
- 			unsigned char addr_len = tun_get_addr_len(arg);
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index 5da631449dbde..9bb89936663a4 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -1231,6 +1231,8 @@ static void veth_disable_xdp(struct net_device *dev)
+ 
+ 	if (!netif_running(dev) || !veth_gro_requested(dev))
+ 		veth_napi_del(dev);
++	else
++		synchronize_net();
+ 
+ 	veth_disable_xdp_range(dev, 0, dev->real_num_rx_queues, false);
+ }
 -- 
 2.53.0
 
