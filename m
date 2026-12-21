@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873793;
-	b=c4aHxrXpehceyCiqy5Qa779oTR+H66TRWKkkuo5mB9IseKFoJoW18fD5YlQvjp77aE0+
-	 aqqzTI7c4aJL9Lqaet1452M9HH8hoj0spedRqd4nHQA+NxOdy9O55J6EAk+jatbPB6erT
-	 DxGc1yJAohHT6ig8UBF3sJ9TPulyUsHE4vfGz0dLmCuwyR1yED/Z0OfLJ8APyH+IOQ6Dh
-	 /RJ5ooaTuPgfGHszaJg1yARPVjwaOpInUTW0VNvp1s9X5Gt3xiiwUh3qj6h0jb4Ree32t
-	 qKTTpEqj4wrKvZf+BnRiCwqULRtxtBPWc8hNfrqvKLUh98crRtLvNWU2NQZpYMME/7Q==
+	t=1797873795;
+	b=0csEPmox/tvGR+Ro711eQeacrn/l6cQFaWMfkOiUqn/DYxQxU4JAtM5o+tvI2Eo5ruDb
+	 isd0lZU8lsA2gNaG/+1PWf7ttODmCmsr7aLZspPmog3TyXWDF4pilwNZfVn67XqLLjpA9
+	 WeI7Ei2M2M7nK2OnyBaLL7Vk28ybkL6iIOAQH1Pv8fPqTzZGfYS0sU8zBVXnCgDQyg69z
+	 wltk3uj/5+aDfQyj+yxAjm8hC3n1OqBWvZUAexK29qaXZKpa3FQAjjlbWoUS3UmXDZElb
+	 uLmYniBRIn9FxOSaB51mPo3NsQQcYOseah/rJz/pBd8IOlHyn/ltixF1kp8dmN3Rxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873795;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
-	b=WC8rJTDdcvuZG4KYYib9BTZDvJD9rY3C0Gpj5iUqhnZjhRUexNEzu7+s6W/IVg6C4fkJ
-	 dz2WnjCtQ8Go0GHXyYeWg7BLJKIAuO8TZhZvLJ19N2ikkj3Tosb+hd0bwA0iGi8slvdNV
-	 0ESHYRyShlcNdYDUx3kgNyrTdlIOBNG5KkXpL6SZgZS3F45+2ntdSaKZm7ATZ5Iz/HmyD
-	 vyrX50zZfbh338w4ehesrkq4c04Q+uegN+D3QQF6tNc8U7dhbX4bDtyMBZLgpZVbJEf33
-	 csK/cVs+gcsvQfAbi7HVDE99FYS4DNAGfoCv17inoekIo10icAiLUa9Xm2awJdBbf5Q==
+	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
+	b=WG/a493httgwdyyaMGUOaN4lckROqig3iiyGCXeFiMGX9QzGEvR0X9gWlJpEJmdPCRZR
+	 I6UX7zad/eU8RXQ6SPtzfCGgXAmWojrhLqFnJSW8QYgDqVELb5SKCXsO08WzfSq9pyaht
+	 2Hu7OonL3mzsB/Hq/P49vwXxZoQphw00J5b4i4yPtxMtBL4EP+AKUPYw4lFjvZkIDmFU6
+	 gt0RZe0Hj5/bCDB7P8PNTA4CGA2S6i/f5L7PtXovJ8wShWF9O+oXzsHcBu92U0nLyEHdb
+	 56CKnMpLCcrUo4oIy/Ha5IxsinCpHBWW4EWtlQd2iLWBGEeVDPYwGJlqUiDhhLGO4MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7586D6072050;
-	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C138560B8329;
+	Mon, 21 Dec 2026 17:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4lhedgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BBD81F008B4;
-	Mon, 21 Dec 2026 17:23:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezMrStWs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9F41F000D9;
+	Mon, 21 Dec 2026 17:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873793;
-	bh=7sg66k6aPVXjpOalDksc5ZINdQgbNOGFkgCEHhBFODM=;
+	s=k20260515; t=1797873795;
+	bh=UD1AQVvfBUnKXgN5CBwIF0PrIgl3/Se7QcbSv27eHsw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D4lhedgj3K9v9ri2T8mrN5VY9chQBCA2mtXMDEXFKJpux2kBk0m7a/rpDprBR+10q
-	 7DCF0/EolfrhZbcS9ILQ+eocTOju3Dbx4+f5l9ox2NvBWs7LBdsjBFaW/uKuZ6h6Ux
-	 fBZ8H+aoTZ5l0jb6dDyjKlkQj+6O1z9D25BThQXpV1yOwxL6WU+ApvO2be5IYhLfVC
-	 lqt/JpgEhjMeo950JtLADksX7AtMqzmyY6n+lb1mwpeBfRVzijNsNgWegeZtEmUKYF
-	 nLQwFVxUeCcEY+2ypdgBUwQgfuYWg5kqYNfYDTKrqEDs+Aowknb+dzDJw+ImVEL+yu
-	 yWuznIHKrVX4A==
+	b=ezMrStWsOc1m6PwpLwpaG+eW/LCtOmrr2mtUe0ptR2V8P7EOqepO9g/GGDeK9HsDx
+	 1UDkZVL7xIKDBkEi5wqxY1o0M79iCp1/3jR0nM9VnzOZ62NW4O1796pP8cmItMbY7u
+	 xtQvpZJfg/5EQ+5+gSFYJsMD7DBiXPXgWZAYqaR1G8qMZ8de5eeBDpumgahqv/jtiU
+	 V0DgpVEGqQ+mh/MEwK36cxNDleUwu0mKNFb21WdD+fd854gv5Ldc7Q+BPWDbRRxbUO
+	 XBRqnUY7Q0Wbr/iWAoyEGN7nIO2XHPMZ7IwKJJweiAretesy65/Irute+GK4VPXRy9
+	 9pT6RgP/IEqwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Schwarz <michael.neero@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	patches@opensource.cirrus.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: logitech-dj: Add support for G915 receiver 0xc541
-Date: Mon, 21 Dec 2026 11:54:00 -0500
-Message-ID: <20261221171316.1184659-325-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: wm8985: Move regulator acquisition to the bus probe
+Date: Mon, 21 Dec 2026 11:54:01 -0500
+Message-ID: <20261221171316.1184659-326-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,288 +74,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Schwarz <michael.neero@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit fd2ae56889ee949348c878222be12f6448db793e ]
+[ Upstream commit fe15e876d9ee7a205aeafa3dbadd358954ffc901 ]
 
-The Logitech G915 keyboard has a lightspeed receiver with a product id of
-0xc541. It seems to behave like its smaller brother, the G910 TKL which
-has a 0xc545 receiver.
+component->dev is the underlying i2c/spi device whose devres is only
+released on physical device removal, not on ASoC card unbind.  Getting
+the regulator supplies with devm_regulator_bulk_get(component->dev, ...)
+in the component probe therefore leaks the regulator references on every
+card bind/unbind cycle.
 
-Add a definition for this new receiver id and a mapping for the
-recvr_type_gaming_hidpp_ls_1_3 type, the receiver now reports battery
-status of the connected keyboard.
+Move the devm_regulator_bulk_get() into a helper called from the i2c and
+spi probes so the supplies are tied to the physical device lifetime.
 
-Signed-off-by: Michael Schwarz <michael.neero@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Link: https://patch.msgid.link/20260923061305.4041197-16-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `fd2ae56889ee9` to the checked-out **v7.3.6** tree. It adds the
-G915 receiver’s exact USB ID, `046d:c541`, to a driver that already
-implements its receiver type. The author reports that this makes the
-wireless keyboard’s battery status available. The patch applies cleanly,
-and a before-and-after build confirmed that the compiled receiver table
-gains exactly one entry. The local stable rules explicitly allow device-
-ID additions. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Backport `fe15e876d9ee` to the checked-out v7.3.6 tree.** Each
+successful card rebind can lose the previous four regulator consumer
+handles while the codec stays bound to I²C or SPI. The patch acquires
+those handles once per bus probe. It applies cleanly, builds with both
+transports enabled, and passed a focused test of the patched callbacks.
+WM8985/WM8758 hardware testing remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `HID: logitech-dj`. The verb is “Add.” The stated intent
-is to support the G915 Lightspeed receiver with product ID `0xc541`. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Michael
-Schwarz <michael.neero@gmail.com>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. |
-| 1.3 Body | The author identifies the missing receiver mapping and
-reports that adding it exposes the connected keyboard’s battery status.
-The message gives no affected kernel version or crash report. It calls
-the `0xc545` sibling “G910 TKL.” The commit that added that ID
-identifies it as **G915 TKL**. Both refer to the same numeric ID. |
-| 1.4 Hidden fix | The user-visible issue is explicit. “Add support”
-means enabling existing battery reporting for one more receiver. |
+- **1.1 Record:** Subsystem `ASoC: codecs: wm8985`. Action verb `Move`.
+  The stated intent is to give regulator acquisition the same lifetime
+  as the codec bus device.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
+  <chancel.liu@nxp.com>`, `Reviewed-by: Charles Keepax
+  <ckeepax@opensource.cirrus.com>`, the linked submission, and `Signed-
+  off-by: Mark Brown <broonie@kernel.org>`. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailer.
+  [Submission recorded by the Link trailer](https://patch.msgid.link/202
+  60923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **1.3 Record:** The author describes regulator references accumulating
+  across card bind/unbind cycles because `component->dev` is the bus
+  device. The message gives no affected version, crash trace, or WM8985
+  field report.
+- **1.4 Record:** The subject describes code movement, but the body
+  identifies a resource leak. The local regulator implementation
+  confirms that moving the lookup changes how many consumer handles the
+  driver acquires.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-logitech-dj.c` gains four. Five insertions, zero
-deletions, zero functions modified. |
-| 2.2 Code flow | The header hunk defines
-`USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6` as `0xc541`. The
-table hunk makes normal USB HID enumeration match that Logitech product
-and supplies `recvr_type_gaming_hidpp_ls_1_3` to probe. |
-| 2.3 Mechanism | Hardware identification. Without the entry, the
-receiver misses the DJ driver’s static match table and therefore its
-paired-keyboard HID++ path. |
-| 2.4 Quality | The entry follows the adjacent `0xc545` mapping exactly.
-The compatibility risk is confined to how `046d:c541` behaves when bound
-to this driver. |
+- **2.1 Record:** One file, `sound/soc/codecs/wm8985.c`, with 25
+  insertions and 10 deletions. The patch adds `wm8985_get_regulators()`
+  and changes `wm8985_probe()`, `wm8985_spi_probe()`, and
+  `wm8985_i2c_probe()`.
+- **2.2 Record:** The first hunk moves supply-name initialization and
+  the managed bulk lookup out of the component probe. That probe still
+  enables the supplies, resets the codec, and disables the supplies on
+  reset failure. The second and third hunks call the helper after SPI or
+  I²C regmap initialization and return any lookup error before
+  registering the component.
+- **2.3 Record:** This is a consumer-reference leak. Each successful
+  bulk get creates four consumers. The managed cleanup record stores a
+  pointer to the driver's supply array. A subsequent get overwrites that
+  same array, so even eventual bus teardown cannot recover the earlier
+  handles through those records. [Managed bulk
+  acquisition](/home/sasha/linux-cve/drivers/regulator/devres.c:248) ·
+  [Array overwrite](/home/sasha/linux-cve/drivers/regulator/core.c:5330)
+  · [Bulk release](/home/sasha/linux-cve/drivers/regulator/core.c:5530)
+- **2.4 Record:** The fix is narrow. Supply names, consumer device,
+  power sequencing, and reset handling are preserved. The material
+  behavior change is probe ordering. A supply error, including
+  `-EPROBE_DEFER`, now reaches the bus driver before component
+  registration. On bus teardown, reverse devres order unregisters the
+  component before releasing its supplies. [Component
+  registration](/home/sasha/linux-cve/sound/soc/soc-devres.c:29) ·
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `5329fc30cbeab` introduced the receiver type, first
-present in the v6.19 mainline release. `f70a82e20d012` added the G915
-TKL `0xc545` entry, first present in v7.3. Both are ancestors of local
-`HEAD`. The history identifies a missing ID rather than a commit that
-removed working G915 support. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer is present, so there is no
-target to follow. |
-| 3.3 File history | Related entries include `ae9416f1f4adc` for
-`0xc54d` and `f70a82e20d012` for `0xc545`. The recent local report-
-validation change `28d0c18328218` is already reflected in the
-candidate’s driver preimage. |
-| 3.4 Author | The HID history search by Michael Schwarz’s author
-address returned this submission only. `MAINTAINERS` lists Jiri Kosina
-and Benjamin Tissoires for HID core and Filipe Laíns as reviewer for the
-Logitech HID drivers. |
-| 3.5 Prerequisites | The required enum, probe case, report handling,
-and table are present. The local `hid-logitech-dj.c` is byte-for-byte
-identical to the candidate’s parent version. No prerequisite cherry-pick
-is needed. |
+- **3.1 Record:** Blame points to `cbc23b7424643`, the codec-to-
+  component conversion, for the current spelling. Following the line
+  through that conversion identifies `a0b148b423247` as the origin. It
+  switched to `devm_regulator_bulk_get()` and removed the explicit
+  `regulator_bulk_free()` from codec removal and probe error cleanup.
+  The change first shipped in v3.16 and is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  introducing commit directly. The subsequent `7eced3ec080d7` removed an
+  unused pointer from the remove callback and did not restore the
+  release.
+- **3.3 Record:** The most recent local WM8985 change, `b4ef733e0886d`,
+  fixes an ADC control bit. Recent file history also includes DAI and
+  I²C changes. None supplies a prerequisite for moving regulator
+  acquisition.
+- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
+  history includes `d091132889c13` in FSL SAI and `3158f585f4f25` in
+  CS42xx8. The neighboring upstream commits address analogous lifetime
+  issues in other codecs.
+- **3.5 Record:** The helper is private to WM8985 and calls an API the
+  local driver already uses. The individual patch applies and builds
+  without any other series member.
 
 ### Phase 4 — Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch by exact patch
-ID. It found one revision, v1, submitted November 8, 2026. Jiri Kosina
-replied on November 19 that he had applied it. The two-message thread
-contains no objection, requested revision, or stable nomination.
-[Original submission](https://lore.kernel.org/linux-
-input/20261108170117.76927-1-michael.neero@gmail.com/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-input/821s2o67-orrq-o57p-s004-nq355ss5398n@xreary.bet/) |
-| 4.2 Recipients | The submission went to both HID maintainers, with
-Filipe Laíns and `linux-input` copied. Kosina’s reply confirms
-maintainer handling. The thread contains no independent test report. |
-| 4.3 Bug report | The original submission is the direct evidence for
-the battery result. It gives no separate bug report or affected-user
-count. |
-| 4.4 Series | `b4 dig -a` found a standalone `[PATCH]`. The author and
-receiver searches found no companion patch required for `0xc541`. |
-| 4.5 Stable discussion | The stable-list search found older G915 TKL
-material. None of the returned messages mentioned `0xc541` in its
-subject or body. I found no stable-specific objection or nomination for
-this receiver. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID to v2, patch 15 of
+  21. It found v1 on September 21 and v2 on September 23, 2026. Charles
+  Keepax asked that the duplicate bus-probe error message move into the
+  helper. V2 implements that request and received his `Reviewed-by`. No
+  later revision, WM8985 objection, or stable nomination appeared in the
+  retrieved discussion. [V1 feedback](https://lore.kernel.org/linux-
+  sound/arEalD61KwxqRt1g@opensource.cirrus.com/) · [V2
+  review](https://lore.kernel.org/linux-
+  sound/arOUInKl4Nax1IGm@opensource.cirrus.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that ASoC maintainers Mark Brown
+  and Liam Girdwood, reviewer Charles Keepax, `linux-sound`, `linux-
+  kernel`, and the Cirrus patches list received the submission. Brown
+  was the upstream committer. [Submission](https://patch.msgid.link/2026
+  0923061305.4041197-16-chancel.liu@oss.nxp.com)
+- **4.3 Record:** The author explicitly described this series as a code
+  audit. Hardware testing on WM8962 had established the broader card-
+  rebind lifetime problem with notifier and input-device resources. The
+  author had no hardware test for this WM8985 regulator fix. No
+  affected-user count was reported. [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) · [Earlier
+  WM8962 report](https://lore.kernel.org/linux-
+  sound/20260913101531.2787654-1-chancel.liu@oss.nxp.com/)
+- **4.4 Record:** The adjacent patches address MAX98095 clocks and
+  WM8955 regulators in their respective drivers. Patch 15 contains the
+  complete WM8985 change. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/)
+- **4.5 Record:** Targeted stable-archive searches found no matching
+  discussion of this fix or a reason to withhold it. That finding is
+  limited to the accessible archive and carries no weight in the
+  verdict.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The runtime change comes from the
-`logi_dj_receivers[]` initializer. |
-| 5.2 Callers | `logi_djreceiver_driver.id_table` points to that table,
-and `MODULE_DEVICE_TABLE` exports it. The HID bus matches the USB vendor
-and product and passes the matched entry to `logi_dj_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:2166)
-· [HID matching](/home/sasha/linux-cve/drivers/hid/hid-core.c:2233) |
-| 5.3 Callees | `logi_dj_probe()` uses `id->driver_data` to select
-receiver handling. On the HID++ interface it starts I/O and queries
-paired devices. Pairing work calls `logi_dj_recv_add_djhid_device()`,
-which registers the keyboard as a child HID device. [Receiver
-probe](/home/sasha/linux-cve/drivers/hid/hid-logitech-dj.c:1861) ·
-[Child registration](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-dj.c:789) |
-| 5.4 Reachability | USB enumeration and keyboard connection reach this
-path during ordinary hardware use. The HID++ driver matches the Logitech
-DJ child group, schedules `hidpp_connect_event()`, and calls
-`hidpp_initialize_battery()`. A successful battery query leads to power-
-supply registration. [HID++ child matching](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-hidpp.c:4815) · [Battery
-initialization](/home/sasha/linux-cve/drivers/hid/hid-logitech-
-hidpp.c:4309) |
-| 5.5 Similar patterns | The local entries for `0xc547`, `0xc54d`, and
-`0xc545` all use `recvr_type_gaming_hidpp_ls_1_3`. The last is the
-closest keyboard precedent. [Receiver table](/home/sasha/linux-
-cve/drivers/hid/hid-logitech-dj.c:2105) |
+- **5.1 Record:** The four functions under review are the new regulator
+  helper, the component probe, and the two bus probes.
+- **5.2 Record:** The I²C and SPI cores dispatch their respective driver
+  `.probe` callbacks. Those callbacks are the helper's only callers.
+  ASoC invokes `wm8985_probe()` through the component driver's `.probe`
+  callback during card binding. [I²C dispatch](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-base.c:592) · [SPI
+  dispatch](/home/sasha/linux-cve/drivers/spi/spi.c:621) · [WM8985
+  component driver](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1107)
+- **5.3 Record:** `devm_regulator_bulk_get()` obtains the consumers.
+  `regulator_bulk_enable()` controls power using those handles. The
+  component probe also calls `wm8985_reset()`, updates registers, and
+  adds widgets. Disabling supplies on power-down or reset failure does
+  not release consumer references. [Component probe](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1027) · [Bias-off
+  path](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1003)
+- **5.4 Record:** The bind path is `snd_soc_bind_card()` →
+  `soc_probe_link_components()` → `soc_probe_component()` →
+  `snd_soc_component_probe()` → `wm8985_probe()`. Card cleanup removes
+  the component from the card and clears `component->card`, permitting
+  another probe while the bus device persists. The machine driver's
+  owner-writable sysfs bind/unbind controls provide an administrative
+  route. [Bind path](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) ·
+  [Component removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) ·
+  [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** Local WM8993 already acquires bulk supplies from its
+  I²C probe. Local WM8955 has the analogous component-probe lookup
+  addressed separately by series patch 16. [WM8993](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8993.c:1655) · [WM8955](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8955.c:878)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local state | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138e`. The driver and receiver type exist. A search of
-`drivers/hid/` found neither `0xc541` nor the proposed symbolic ID. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed with
-the supplied 20-line context. The header hunk moved nine lines. Both
-hunks applied without edits to temporary copies of the local sources,
-and the patched driver object compiled. |
-| 6.3 Equivalent fix | The local history search found the sibling
-`0xc545` change. Inspection of the compiled baseline table confirmed
-that `046d:c541` has no entry. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently reports 7.3.6. The managed
+  lookup remains inside the local component probe. [Local
+  lookup](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1038)
+- **6.2 Record:** `git apply --check --verbose` passed. The two bus
+  hunks applied with an 18-line offset from unrelated DAI-format code.
+  No edits were required. I applied and built the patch in an isolated
+  checkout of the same commit.
+- **6.3 Record:** The path-limited history search and direct inspection
+  found no equivalent fix. The local component driver has no remove
+  callback that releases these consumers. [Component
+  callbacks](/home/sasha/linux-cve/sound/soc/codecs/wm8985.c:1107)
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** This is the Logitech USB HID
-receiver driver. The new match is specific to one vendor/product pair. |
-| 7.2 Activity | The latest 20 local HID commits include device support,
-probe fixes, and teardown fixes. The receiver driver’s own history
-includes both Lightspeed ID additions and report-validation work. |
+- **7.1 Record:** **PERIPHERAL** in the requested impact classification.
+  This change affects the Wolfson WM8985/WM8758 ASoC codec driver.
+  [Driver Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:2699)
+- **7.2 Record:** The codec subsystem is active. Its latest 20 local
+  changes include power-down GPIO handling, runtime PM on unbind, clock
+  fixes, and control corrections. WM8985 file history independently
+  establishes the age of this particular defect.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | G915 users connecting through `046d:c541` on kernels
-with `CONFIG_HID_LOGITECH_DJ` available. That option selects
-`HID_LOGITECH_HIDPP`, which selects `POWER_SUPPLY`. [HID
-configuration](/home/sasha/linux-cve/drivers/hid/Kconfig:686) |
-| 8.2 Trigger | Normal receiver enumeration with a connected keyboard.
-The missing match is deterministic. With the drivers available, ordinary
-hardware use requires no privileged userspace operation to trigger it. |
-| 8.3 Severity | **LOW.** The demonstrated symptom is missing wireless
-battery status. The submission provides no evidence of lost typing, a
-crash, or data loss. |
-| 8.4 Risk versus benefit | The benefit is specific and observed.
-Regression risk is low because the compiled table adds one exact match
-and preserves every existing entry. Residual risk is model-specific
-keyboard or LED behavior, which I could not exercise on hardware. |
+- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_WM8985`, a
+  supported codec on I²C or SPI, and `CONFIG_REGULATOR`. The I²C table
+  covers WM8985 and WM8758. The SPI probe selects WM8985. With regulator
+  support disabled, the bulk-get stub returns success without allocating
+  consumers. [Bus support](/home/sasha/linux-
+  cve/sound/soc/codecs/wm8985.c:1134) · [Regulator
+  stub](/home/sasha/linux-cve/include/linux/regulator/consumer.h:446)
+- **8.2 Record:** The trigger is another card bind while the codec bus
+  driver remains bound. Ordinary audio playback does not invoke the
+  component probe. Field frequency and an unprivileged trigger are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** Each additional successful lookup
+  loses the prior four handles and leaves regulator open counts
+  elevated. The regulator core allocates a consumer and increments
+  `open_count` on get, then frees it and decrements the count on put. A
+  crash, audio outage, or memory exhaustion on this codec was not
+  established. [Consumer allocation](/home/sasha/linux-
+  cve/drivers/regulator/core.c:2042) · [Open count
+  increment](/home/sasha/linux-cve/drivers/regulator/core.c:2520) ·
+  [Release](/home/sasha/linux-cve/drivers/regulator/core.c:2657)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
+  prevents cumulative loss on affected machines. Its principal
+  compatibility consideration is earlier supply lookup. Both transports
+  passed a test that checked successful handle reuse and propagation of
+  deferred probe before component registration.
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For inclusion:** author-observed battery reporting,
-an existing sibling mapping, maintainer acceptance, clean application,
-and a verified one-entry change in the compiled table. **Against:** the
-symptom is low severity. **Unresolved:** independent physical testing
-and the number of users affected. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** The author
-reports the hardware result, and local build and table checks passed.
-**2. Real user impact — PASS.** Battery status becomes available. **3.
-Serious failure — FAIL.** The documented symptom is low severity. **4.
-Small and contained — PASS.** Five additions in two HID files. **5. No
-new feature or API — PASS.** The ID enables existing driver
-functionality. **6. Applies locally — PASS.** No adjustment was needed.
-|
-| 9.3 Exception | **New device ID in an existing driver.** The checked-
-out stable rules expressly allow this category independently of the
-serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 Decision | Include `fd2ae56889ee9` in the checked-out tree. The
-implemented receiver type, exact ID match, and reported hardware result
-support the backport. |
+- **9.1 Record:** Evidence for backporting includes the demonstrable
+  leak in this checkout, a private single-driver fix, review by a
+  Wolfson codec contributor, clean application, compilation, and focused
+  callback testing. The counterweights are the narrower rebind trigger,
+  earlier supply lookup, and lack of a physical codec test. Field
+  incidence remains unknown.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Ownership and teardown order
+verified in source. Patched object built and callback tests passed with
+mocked services. Hardware coverage remains unverified. |
+| Fixes a real bug | PASS | Rebinding overwrites four outstanding
+consumer handles. |
+| Important issue | PASS | Repeatable, cumulative kernel resource loss
+on a supported driver lifecycle path. |
+| Small and contained | PASS | One driver, +25/−10, 67 lines in the
+standard diff including context and headers. |
+| No new feature or API | PASS | One private helper using the existing
+regulator API. |
+| Applies to this tree | PASS | Exact upstream patch applied to v7.3.6
+and compiled. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified lifetime defect and low-risk correction
+  justify backporting to this checkout.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject with a path-limited history
-  search and read the commit body and trailers with `git show`. Cross-
-  checked the sibling model name against `f70a82e20d012`.
-- **Phase 2.** Inspected both hunks and `git show --numstat`. `git diff
-  --check` passed.
-- **Phase 3.** Ran line-limited `git blame`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` checks. Inspected
-  adjacent release tags for the receiver type and sibling ID. Compared
-  the local and upstream-parent driver blob IDs.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  messages in the saved mailbox. Direct web access to the thread failed,
-  but the mailbox retrieval succeeded. After initializing the b4 search
-  configuration, searched the archive by author, receiver ID, and stable
-  list, and filtered the returned messages for `0xc541`.
-- **Phase 5.** Semcode was unavailable. Traced the USB probe, HID match,
-  DJ child registration, HID++ work item, and power-supply registration
-  directly in the checked-out source.
-- **Phase 6.** Verified the tag, Makefile version, missing local ID, and
-  clean patch application. Built baseline and patched `hid-logitech-
-  dj.o` in temporary directories. Used `objdump` and `objcopy` to
-  compare the compiled tables. They contained **24 and 25 receiver
-  entries** respectively. The sole addition was USB `046d:c541` with
-  `driver_data=3`, the same value as `046d:c545`. Entry order and the
-  terminator were preserved.
-- **Phase 7.** Checked the applicable `MAINTAINERS` entries and the
-  latest 20 commits under `drivers/hid/` and against the receiver
-  source.
-- **Phase 8.** Checked Kconfig dependencies, the driver’s type-specific
-  report handling, and the author’s stated battery result. No
-  `046d:c541` device was attached to this host, so independent runtime
-  behavior remains **unverified**.
-- **Phase 9.** Read the checked-out stable rules, verified upstream
-  ancestry, and confirmed that the investigation left the tracked
-  checkout clean.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit with a subject- and path-limited `git log`.
+Read the full message and trailers with `git show`. |
+| 2 | Read all three diff hunks, checked `--numstat`, counted the
+standard diff, and inspected regulator allocation, overwrite, release,
+and devres ordering. |
+| 3 | Blamed the component and bus probes, followed blame through the
+component conversion, used path-limited history and pickaxe searches,
+and inspected the introducing diff. `git merge-base --is-ancestor`
+confirmed the introduction is in local `HEAD` and v3.16-rc1, and absent
+from v3.15. Checked the author's subsystem history and the neighboring
+upstream commits. |
+| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` found the exact submission,
+revisions, recipients, and discussion. Read the v1 and v2 mailboxes and
+the earlier WM8962 report. Direct browser fetches failed and direct
+archive queries returned HTTP 403. The `b4` archive backend retrieved
+the threads and returned no match for the targeted stable queries. |
+| 5 | Semcode was unavailable. Used source searches to trace both bus
+dispatchers, component allocation and dispatch, card registration and
+teardown, regulator get/put, sysfs permissions, and sibling drivers. The
+inspected lifecycle and driver files matched `HEAD`. |
+| 6 | Checked `git describe`, the Makefile, the local file history, the
+diff from the upstream parent, and `git apply --check`. Applied the
+patch to a temporary checkout at the verified SHA. `git diff --check`
+passed. |
+| 7 | Read the local Kconfig and `MAINTAINERS` entries and inspected the
+20 most recent codec-subsystem commits. |
+| 8 | Built `wm8985.o` with WM8985 as a module and I²C, SPI master, and
+regulators enabled. An initial sparse build lacked a SELinux host-tool
+header. The build passed after including that source directory. `nm`
+confirmed both bus probes and the real regulator API references. A
+temporary harness using the patched callback bodies passed supply-name,
+single-acquisition, repeated component-probe, reset-error cleanup, and
+deferred-probe checks on both transports. |
+| 9 | Compared the evidence with the local stable rules. Physical
+WM8985/WM8758 behavior, field frequency, and an unprivileged trigger
+remain unverified and were excluded from the decision. |
 
 **YES**
 
- drivers/hid/hid-ids.h         | 1 +
- drivers/hid/hid-logitech-dj.c | 4 ++++
- 2 files changed, 5 insertions(+)
+ sound/soc/codecs/wm8985.c | 35 +++++++++++++++++++++++++----------
+ 1 file changed, 25 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index b2a95fa5a06df..eaef8322c4635 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -979,6 +979,7 @@
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_3	0xc547
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_4	0xc54d
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5	0xc545
-+#define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6	0xc541
- #define USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_POWERPLAY	0xc53a
- #define USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER	0xc548
- #define USB_DEVICE_ID_SPACETRAVELLER	0xc623
-diff --git a/drivers/hid/hid-logitech-dj.c b/drivers/hid/hid-logitech-dj.c
-index 6e8db01d27ec0..230abff5fcd5e 100644
---- a/drivers/hid/hid-logitech-dj.c
-+++ b/drivers/hid/hid-logitech-dj.c
-@@ -2114,6 +2114,10 @@ static const struct hid_device_id logi_dj_receivers[] = {
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
- 		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_5),
- 	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
-+	{ /* Logitech lightspeed receiver (0xc541) */
-+	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH,
-+		USB_DEVICE_ID_LOGITECH_NANO_RECEIVER_LIGHTSPEED_1_6),
-+	.driver_data = recvr_type_gaming_hidpp_ls_1_3},
+diff --git a/sound/soc/codecs/wm8985.c b/sound/soc/codecs/wm8985.c
+index f400f528321db..4d628e03418aa 100644
+--- a/sound/soc/codecs/wm8985.c
++++ b/sound/soc/codecs/wm8985.c
+@@ -1024,23 +1024,30 @@ static int wm8985_set_bias_level(struct snd_soc_component *component,
+ 	return 0;
+ }
  
- 	{ /* Logitech 27 MHz HID++ 1.0 receiver (0xc513) */
- 	  HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_MX3000_RECEIVER),
+-static int wm8985_probe(struct snd_soc_component *component)
++static int wm8985_get_regulators(struct device *dev,
++				 struct wm8985_priv *wm8985)
+ {
+ 	size_t i;
+-	struct wm8985_priv *wm8985;
+ 	int ret;
+ 
+-	wm8985 = snd_soc_component_get_drvdata(component);
+-
+ 	for (i = 0; i < ARRAY_SIZE(wm8985->supplies); i++)
+ 		wm8985->supplies[i].supply = wm8985_supply_names[i];
+ 
+-	ret = devm_regulator_bulk_get(component->dev, ARRAY_SIZE(wm8985->supplies),
+-				 wm8985->supplies);
+-	if (ret) {
+-		dev_err(component->dev, "Failed to request supplies: %d\n", ret);
+-		return ret;
+-	}
++	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(wm8985->supplies),
++				      wm8985->supplies);
++	if (ret)
++		dev_err(dev, "Failed to request supplies: %d\n", ret);
++
++	return ret;
++}
++
++static int wm8985_probe(struct snd_soc_component *component)
++{
++	size_t i;
++	struct wm8985_priv *wm8985;
++	int ret;
++
++	wm8985 = snd_soc_component_get_drvdata(component);
+ 
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(wm8985->supplies),
+ 				    wm8985->supplies);
+@@ -1153,6 +1160,10 @@ static int wm8985_spi_probe(struct spi_device *spi)
+ 		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&spi->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&spi->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
+@@ -1189,6 +1200,10 @@ static int wm8985_i2c_probe(struct i2c_client *i2c)
+ 		return ret;
+ 	}
+ 
++	ret = wm8985_get_regulators(&i2c->dev, wm8985);
++	if (ret)
++		return ret;
++
+ 	ret = devm_snd_soc_register_component(&i2c->dev,
+ 				     &soc_component_dev_wm8985, &wm8985_dai, 1);
+ 	return ret;
 -- 
 2.53.0
 
