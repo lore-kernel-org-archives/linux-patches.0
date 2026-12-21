@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874029;
-	b=zloOE99SAr0TweoYYOcI0nyZAsz33wR5Hz37sFREWCdzV4rSS0K5nTpaZYE4WugEt/5P
-	 XhrT/i1qdXWaGCywvkWrMMnLhKjHUR75wHlw4aptqR+vJFwqlQc88ItgEdKDkRSmfSHgJ
-	 6xAJtIG9l8ZClX7ss3YslorIcljctibFx3sbOJeWea8T/d5mgJMDu6S1QWMC7I2t3Oqa1
-	 KSl7iuZ5j5N1/7dT6gb4mMUbleqRtSTZ8yk3lI1Nc31NgElmKcGKF21Z/ibQoPJK7TZfQ
-	 bujCZbXtluriz0e2ggd071eQKGNrcKF3vGwi9ycppALeQ9xbjLfTnUnPFVlF7XWNVlQ==
+	t=1797874031;
+	b=qLJg0EaiBZ5XSb1TO7YcLbZLWcWLqiqetgeSwL53nvgqR9evhJ4PC/V06+K8CTsVzvhZ
+	 RsLLiVJ1lYQIS0A/CpggPF2UTpawCz4vI5ZNguNkos2yBhJReDGj5sIg2TKFNd4WpO3bi
+	 TV24nJa9SOe75C8FS8AzBEuMb4EVJds0qXhkJ7Ofqg8Mn9fnR7XXVVN4W28yYbrWc6/zd
+	 UJKZE/O9oHwW1JyQrN1f2XzVMWUxueE/L4qKdmXhKQ2dO7oWK5fc5dHerTgeOYuJFuIU6
+	 c8NEGHliwatvRAtHevtbLP5Cua3mlHARscuMRbO1QbmRmksz/9T6hgFjevajmbK8QgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=YbwJU9M1x4z2D0qneshyQxiy4VPsdeN3biE5LVVDyNM=;
-	b=BEwp+fdCSTJtORl0lNyVqU/UHn4IQIea/oryM9SdazXijdk5DF7SxqK/lAK2LQL3G/lf
-	 8VmVmrE8IodznH6gDMMfQltEcaEmUkGZEGD1maDJXMVMxA1nLmJcchXgzJ8MNX6RCzuhF
-	 ZKBc+JqqAc10PMUwyOwpbiDoqxkAaQnqCXoyBBPcoQLhoTx/nqmQnoR4Y/XtzezGtcyj7
-	 gWPmRLwWBE/WFG2HDuVgTGZwRv7yX1Kk3Tul9AR51GOqbKvA7cj5qpqV93sr2s+wyH+8I
-	 n42MkBG9ZYoqnVDqR9GPK7Besvw9wCHuGvyYifG09MlCwAVwmeQdU8VzruiAFfgXuCA==
+	bh=uRFtlmh4a8PGNy8awqbBmbaBQpfuniVTBg6VD3l5wG4=;
+	b=pBl7JZxjKZ0qsDLN8TSNq1f6rSD6VbB3Cl0K38tuJ0vrbrQj9W9rYVFgg5w0xunBrwFb
+	 KbKW355BBQLJ9GSmoT8pidDrYLfXGMqmzCBHkGmKv8hBKynCtrMOBT3TUzaDPZySJEYhb
+	 Yy2ehL+y/E27U2KDNNkMNEUVBLFUSkltM3ujj4wc3vd1NFtpL4OsthtVNmm9NtYQabIXg
+	 6Kn4BRZ4ShEGXwMiGt/nAMBHO/5d27Hj/8njU8INrBNt2Y8zWM8q22ZGmFwzTggTpoP/n
+	 /8AoYzdpxnZf5Uci6ayizJWe38jeqBiINsOnmptYbAVKNSSUIy0B6d8YTjDaT0wdEbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etAbkYBC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhRhk3KR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689D2608DA9F;
-	Mon, 21 Dec 2026 17:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D2D6075432;
+	Mon, 21 Dec 2026 17:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etAbkYBC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6FC1F000DC;
-	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bhRhk3KR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57581F000D9;
+	Mon, 21 Dec 2026 17:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874029;
-	bh=YbwJU9M1x4z2D0qneshyQxiy4VPsdeN3biE5LVVDyNM=;
+	s=k20260515; t=1797874031;
+	bh=uRFtlmh4a8PGNy8awqbBmbaBQpfuniVTBg6VD3l5wG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etAbkYBCIRSfEt/7uRNcmUetLoFH3vG1xCjY7OGl2MqitR3v4jhXxop9gXEJEv+qn
-	 PZxAZO/GhmyF4Mnlz1Pra+H09YWOFhy0AmmHg0Hn7w4VJVC1Izj8Frd6+BNYSMCBn0
-	 893q4o18vOw+8kN7gFGON8uu02ZA/8ppgEAMmaBWdK/DOvEXHazlYgNML7ht2i1Cyy
-	 O6yJ7cyWw+1OrGZ4uuhsz5N8wdapU7k4+X2q0l4M9ZjQskSw/LoSaHhXFDPspNfFxV
-	 fLKDuvxNm+crtRVq8DeIlOm8ItKQ0H3VJA8R0yPIOP2ldUdSBDEo0BScQC+y6JCw5h
-	 n2lByM+/nZXgA==
+	b=bhRhk3KRyQ6GLr1wZLQM+tTducPWccBgVGQZA4WthxttnLXh5a0xkhHeDZS9XBZJJ
+	 LlLwZxFbEB4MLNCwcSuhe/DcazcL4qIDIYiWxdx0j0WRUfjGdGgIf38d+5NhVmYW5f
+	 d+txgolocIMgTvtAGg62rm1eY0Oz5nNLTHEHjwANcM92oBFugEBMzQYh1jK17nzyGh
+	 g8f1luGByDhrO5Vd4YYaI57A4b2CdN7tsjYrjXX1mKjMwP5FVsvJTX50ZEJtmSDdlE
+	 6vSYhS7pFJuIytaUMGydgc7AgvUTTs9ULrnc1OO3VhYxMHNK7C2PEkyb48lfDqT8/3
+	 o2LYc/1uyvnfg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: renpanpan <renpanpan@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Mykola Lysenko <nickolay.lysenko@gmail.com>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	andrii@kernel.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Fix card name for CVT Touch Device (1ff7:0f33)
-Date: Mon, 21 Dec 2026 11:55:55 -0500
-Message-ID: <20261221171316.1184659-440-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Generate verifier/tests.h in a regular recipe
+Date: Mon, 21 Dec 2026 11:55:56 -0500
+Message-ID: <20261221171316.1184659-441-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,320 +75,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: renpanpan <renpanpan@kylinos.cn>
+From: Mykola Lysenko <nickolay.lysenko@gmail.com>
 
-[ Upstream commit 3a2be9a1c44c14a6836a5c551c350c1b0a147dcf ]
+[ Upstream commit 7292e0ad85d5ff25be81dcb1d2625a024f3a8542 ]
 
-The CVT Touch Device (1ff7:0f33) is a USB composite device (HID + UAC
-audio). Its iProduct string "Touch Device" is generic and does not
-identify the audio function. Windows names the audio function
-"MAXHUB Speaker" from the UAC OUTPUT_TERMINAL iTerminal descriptor.
+The verifier/tests.h recipe is a $(shell ...) expansion: the command
+runs while make expands the recipe line - including under make -n - its
+exit status is discarded, and the resulting (empty) expansion is what
+make actually executes.
 
-Add a quirk entry to override the card shortname to "MAXHUB Speaker"
-with QUIRK_NO_INTERFACE to preserve normal stream and mixer creation.
-
-Signed-off-by: renpanpan <renpanpan@kylinos.cn>
-Link: https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Mykola Lysenko <nickolay.lysenko@gmail.com>
+Acked-by: Eduard Zingerman <eddyz87@gmail.com>
+Link: https://lore.kernel.org/bpf/20260921075855.2065871-6-nickolay.lysenko@gmail.com
+Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3a2be9a1c44c` to the checked-out Linux v7.3.6 tree.** ALSA
-identifies the speaker on USB device `1ff7:0f33` as “Touch Device.” The
-author tested the quirk on an MT81C and confirmed that
-`/proc/asound/cards` displayed “MAXHUB Speaker.” The patch applies
-cleanly, and a local before-and-after test confirmed that only the
-target AudioControl interface acquired the override. The compatibility
-risk is limited to configurations that identify this card by its old
-name or automatically generated ALSA ID. [Hardware test
-report](https://lore.kernel.org/linux-
-usb/20261030121740.250336-1-rppxj178543@163.com/) · [Author’s
-confirmation](https://lore.kernel.org/linux-
-usb/20261102030359.17222-1-rppxj178543@163.com/)
+**Backport `7292e0ad85d5` to the checked-out Linux v7.3.6 tree.** I
+verified that `make -n verifier/tests.h` creates the header on this
+tree. I also reproduced a more consequential failure: when an existing
+header was stale and could not be rewritten, make returned success and
+left a verifier source out of the generated include list. With the
+patch, make reported the failure at the correct target. Successful
+builds produced byte-identical headers.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `ALSA: usb-audio`. Verb `Fix`. The stated intent is to
-identify the audio function of one CVT composite device. |
-| 1.2 | All trailers, in order, are `Signed-off-by: renpanpan
-<renpanpan@kylinos.cn>`, `Link:
-https://patch.msgid.link/20261027090913.37647-1-renpanpan@kylinos.cn`,
-and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-trailers. Hardware test evidence appears separately in the discussion. |
-| 1.3 | The author reports that the device-level `iProduct` names the
-composite device “Touch Device,” while the audio output terminal
-identifies the speaker as “MAXHUB Speaker.” ALSA exposes the former as
-the card name. The message gives no affected kernel version, crash, or
-playback failure. |
-| 1.4 | The subject accurately describes the fix. The diff corrects
-identification and contains no hidden resource, locking, or error-path
-change. |
+| 1.1 Subject | Subsystem `selftests/bpf`, verb **Generate**. The commit
+moves verifier header generation into a regular make recipe. |
+| 1.2 Tags | `Signed-off-by: Mykola Lysenko
+<nickolay.lysenko@gmail.com>`, `Acked-by: Eduard Zingerman
+<eddyz87@gmail.com>`, `Signed-off-by: Kumar Kartikeya Dwivedi
+<memxor@gmail.com>`. The fourth trailer is the `Link` to the [original s
+ubmission](https://lore.kernel.org/bpf/20260921075855.2065871-6-
+nickolay.lysenko@gmail.com/). There are no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, or stable `Cc` trailers. |
+| 1.3 Body | GNU make runs `$(shell ...)` while expanding the recipe,
+including during a dry run. The shell redirects its output to the
+header, leaving an empty expansion for make to execute. The old rule
+never checks the shell’s exit status. The message specifies no affected
+release or runtime failure. |
+| 1.4 Hidden fix | The neutral subject describes a build-correctness
+fix. Both the unexpected write and the false success were reproducible
+on the checkout. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and behavior
 
 | Step | Record: |
 |---|---|
-| 2.1 | One hunk in `sound/usb/quirks-table.h`, **21 additions and 0
-deletions**. It adds one entry to `usb_audio_ids[]`. No function
-changes. |
-| 2.2 | Before the patch, the generic AudioControl match supplies no
-product-name override. Afterward, the earlier entry matches the vendor,
-product, interface class, and interface subclass and supplies `MAXHUB
-Speaker`. The HID interface fails the class check. |
-| 2.3 | This is a hardware naming quirk. `usb_audio_make_shortname()`
-uses the supplied `product_name`. In `usb_audio_probe()`,
-`QUIRK_NO_INTERFACE` leaves `err` positive, so probe proceeds to
-`snd_usb_create_streams()` and `snd_usb_create_mixer()`. [Naming
-code](/home/sasha/linux-cve/sound/usb/card.c:615) · [Probe
-code](/home/sasha/linux-cve/sound/usb/card.c:1055) |
-| 2.4 | The change is narrowly matched and introduces no descriptor
-parsing. The shortname also feeds the longname and, by default, the ALSA
-card ID. That gives the rename a small but concrete compatibility cost.
-[Longname construction](/home/sasha/linux-cve/sound/usb/card.c:682) ·
-[Card registration](/home/sasha/linux-cve/sound/core/init.c:937) |
+| 2.1 Inventory | One file, one hunk, two lines added and two removed.
+The only target changed is `verifier/tests.h` in the [BPF selftests
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/Makefile:927). |
+| 2.2 Before and after | The opening `$(shell (` becomes `$(Q)(` and the
+closing make-function parenthesis disappears. Make now prints the
+command during a dry run and executes it during a real build. |
+| 2.3 Mechanism | Build logic and error propagation. When the shell
+cannot open the output header, its nonzero status now reaches make. |
+| 2.4 Quality and limit | The generator body, inputs, and destination
+stay the same. The output comparison below confirms that successful
+generation is unchanged. An internal `ls` or `sed` failure can still be
+masked by the final `echo`. I verified that limitation for `sed` on both
+versions. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the adjacent entries to Arturia commits
-`0da18c2dd1cc` and `31183edd9cb3`. Neither introduced the CVT issue. The
-`iProduct` fallback already existed in `1da177e4c3f4` (v2.6.12-rc2). The
-first release in which this particular hardware exhibited the problem is
-unknown. |
-| 3.2 | No `Fixes` target to follow. The evidence identifies a missing
-device-specific override, with no identified regression commit. |
-| 3.3 | Recent table history includes MicroBook II and PreSonus fixes.
-The neighboring upstream changes concern other devices. The candidate is
-a standalone patch. |
-| 3.4 | The path-limited author search found this one commit by
-renpanpan in upstream `sound/usb` history and none at local `HEAD`.
-`MAINTAINERS` lists Takashi Iwai, the committer and second signatory, as
-a SOUND maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 | Both the product-name override and `QUIRK_NO_INTERFACE` handling
-exist locally. The history search, clean application, and successful
-object build identified no prerequisite. |
+| 3.1 Blame | `2dfb40121ee8` introduced the verifier generator with
+`$(shell ...)`. It first reached mainline in the v5.1 cycle, verified by
+ancestry against v5.0 and v5.1-rc1. Blame attributes the current opening
+line to `e78e00bd478a` and the source-relative target to `74b5a5968fe8`.
+All three are ancestors of local `HEAD`. |
+| 3.2 Introducing commit | No `Fixes` trailer to follow. Inspection of
+the introducing diff independently confirmed the original wrapper. |
+| 3.3 File history | `2a1181540952` addressed removing the generated
+header on `make clean`. The local file history also contains other build
+fixes, including `a2b83a8c8430`. The expansion-time write survives in
+the checked-out rule. |
+| 3.4 Author | Mykola Lysenko is a repeat BPF selftests contributor.
+Path-limited history includes fixes to subtest numbering and two
+selftest memory leaks. Eduard Zingerman, who acknowledged this patch, is
+a listed [BPF selftests maintainer](/home/sasha/linux-
+cve/MAINTAINERS:5085). |
+| 3.5 Prerequisites | The commit belongs to a Makefile series. Its only
+make variable, `Q`, is already defined locally. The candidate applied
+and worked in isolation. |
 
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the October 27 submission by patch ID. `-a`
-found v1. A separate October 29 posting has the identical patch ID. Iwai
-accepted the patch on October 31. The retrieved submission thread
-contains no objection, requested revision, or stable nomination. [Submis
-sion](https://patch.msgid.link/20261027090913.37647-1-
-renpanpan@kylinos.cn) · [Maintainer
-reply](https://lore.kernel.org/all/87wlqxrh6n.wl-tiwai@suse.de/) |
-| 4.2 | `b4 dig -w` and the saved headers show the submission went to
-Takashi Iwai and Jaroslav Kysela, with `alsa-devel`, `linux-kernel`, and
-the author copied. Iwai personally replied. |
-| 4.3 | The author reported testing on an MT81C running Kylin V10-SP1,
-then explicitly confirmed the corrected `/proc/asound/cards` output.
-This establishes one tested system. The thread gives no broader
-affected-user count. [Test report](https://lore.kernel.org/linux-
-usb/20261030121740.250336-1-rppxj178543@163.com/) · [Observed
-result](https://lore.kernel.org/linux-
-usb/20261102030359.17222-1-rppxj178543@163.com/) |
-| 4.4 | A separate discussion considered reading `iTerminal` for
-composite devices generally. Iwai accepted the per-device fix, and the
-author deferred the general change after confirming the quirk resolved
-the issue. No companion patch is needed. [Maintainer’s
-explanation](https://lore.kernel.org/linux-usb/87bj89reo9.wl-
-tiwai@suse.de/) |
-| 4.5 | A stable-list archive search for the device ID and both
-identifying names returned no match. I found no stable-specific
-nomination or objection in the material retrieved. |
-
-### Phase 5 — Code semantics
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 5.1 | No function is added or modified. The affected data is the
-`usb_audio_ids[]` table included by `card.c`. [Table and driver
-registration](/home/sasha/linux-cve/sound/usb/card.c:1326) |
-| 5.2 | USB core consumes the table during interface binding and calls
-the registered `usb_audio_probe()`. Within the driver,
-`find_last_interface()` also matches against the table, and
-`get_alias_quirk()` scans it for configured aliases. |
-| 5.3 | On first card creation, `snd_usb_audio_create()` calls
-`usb_audio_make_shortname()` and `usb_audio_make_longname()`. The
-shortname helper checks the device-name preset, then the quirk product
-name, then the USB product string. This USB ID has no competing preset.
-|
-| 5.4 | The path is USB interface binding → `usb_audio_probe()` → card
-creation → card naming. Userspace can observe the result through
-`/proc/asound/cards` or `SNDRV_CTL_IOCTL_CARD_INFO` with access to the
-corresponding interface. [USB probe dispatch](/home/sasha/linux-
-cve/drivers/usb/core/driver.c:399) · [ALSA control
-result](/home/sasha/linux-cve/sound/core/control.c:889) |
-| 5.5 | The local driver already overrides ambiguous USB product names.
-For example, its name table gives two devices reporting “USB Sound
-Device” distinct card names. [Existing examples](/home/sasha/linux-
-cve/sound/usb/card.c:529) |
+| 4.1 Submission and revisions | `b4 dig` matched v8 patch 5/9 by patch
+ID. The change became a separate patch in v5. The archived v5, v6, v7,
+and v8 diffs all have the same patch ID as the commit. V8 was the latest
+matching submission found. BPF CI review questioned whether inner
+command failures were still masked. The author confirmed that limitation
+and identified output-open failures as a case the patch fixes. [Review
+and author response](https://lore.kernel.org/bpf/CAMtxOX16wo4HifDbtsx_gn
+jM9rrxiptpWu3oO3GUdpzdsUpgRA@mail.gmail.com/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed delivery to
+`bpf@vger.kernel.org`, selftests maintainers Andrii Nakryiko and Eduard
+Zingerman, and BPF maintainer Kumar Kartikeya Dwivedi, among others.
+Zingerman explicitly acknowledged v5. [Maintainer acknowledgement](https
+://lore.kernel.org/bpf/4c9b44c253abe75d9fcbc8581e7a4071f2a5c4d6.camel@gm
+ail.com/) |
+| 4.3 Bug report | The commit links to the patch submission. The archive
+search found discussion in the series and review, with no separate user
+report identified. The number of affected users is unknown. |
+| 4.4 Series context | The author describes the first six patches as
+independently usable and reports successful BPF CI builds through the
+cumulative intermediate patches. The later build-system restructuring is
+unnecessary for this fix. [Series cover letter](https://lore.kernel.org/
+bpf/20260921075855.2065871-1-nickolay.lysenko@gmail.com/) |
+| 4.5 Stable discussion | Searches of the available stable-list archive
+by subject and symptom found no matches. The retrieved patch discussion
+contained no stable nomination or NAK. Direct public archive access was
+incomplete, so this is a bounded search result. |
 
-### Phase 6 — Local applicability
+### Phase 5 — Code and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local naming fallback is present. A before-patch test using the
-reported product string returned **Touch Device** for the target
-AudioControl interface. |
-| 6.2 | `git apply --check --verbose` succeeded at line 4135 with a
-−302-line offset. No edits were needed. Kbuild compiled the patched
-local `sound/usb/card.c` into `card.o` in a temporary directory. |
-| 6.3 | Searches of local USB-audio code and path-limited history found
-no CVT or MAXHUB override. The other local `0x1ff7` entry is for product
-`0x0f81`, a webcam. |
+| 5.1 Changed functions | No C function changes. The unit of execution
+is the `verifier/tests.h` make target. |
+| 5.2 Callers | `$(OUTPUT)/test_verifier` depends directly on the
+header. `test_verifier` is in `TEST_GEN_PROGS`, which the selftests
+`all` target builds. [Binary prerequisite](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/Makefile:934) · [Selftests build
+target](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:100) |
+| 5.3 Callees and consumer | The recipe uses `cd`, `echo`, `ls`, and
+`sed` to generate includes from `verifier/*.c`. `test_verifier.c`
+includes the header inside its `tests[]` initializer, so the include
+list determines which source files contribute test cases. [Test
+array](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/test_verifier.c:515) |
+| 5.4 Reachability | The path is `run_tests` → `all` → `test_verifier` →
+`verifier/tests.h`. A builder can also request the header directly. It
+runs in userspace during the selftest build. |
+| 5.5 Similar patterns | The shared header rule for `prog_tests` and
+`map_tests` also uses a shell expansion. This patch fixes the separately
+defined verifier target. [Sibling rule](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/Makefile:722) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree and bug | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The affected rule is present at line 927 and exhibited
+both reported behaviors. |
+| 6.2 Apply check | `git apply --check --verbose` succeeded with a
+15-line offset. The exact upstream diff was then applied to a temporary
+copy of the local Makefile for testing. No adjustment was needed. |
+| 6.3 Equivalent fix | The local code, path-limited history, and before-
+patch tests confirm that the checkout still has the defect. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | ALSA USB audio is an **IMPORTANT** device-driver subsystem. The
-affected population for this change is one USB product. |
-| 7.2 | The last 20 local `sound/usb` commits show active maintenance,
-including mixer, synchronization, boot-quirk, and device-specific fixes
-in November 2026. |
+| 7.1 Criticality | **Peripheral to kernel runtime.** The change affects
+the build of the userspace BPF verifier selftest. |
+| 7.2 Activity | The latest 20 path-limited commits show active
+selftests maintenance, including verifier expectations, test
+reliability, and build fixes. The generator’s `$(shell ...)` wrapper
+dates to 2019. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The affected population is users of `1ff7:0f33` with
-`CONFIG_SND_USB_AUDIO` built in or loaded as a module. |
-| 8.2 | The naming issue occurs during ordinary card creation when the
-device supplies the reported product string. It requires no timing
-window or privileged application action. An application with ALSA
-control-device access can read the resulting name. |
-| 8.3 | **LOW severity.** The verified failure is a misleading speaker
-name during device identification. The hardware report documents the
-visible correction. It reports no loss of audio, crash, or corruption. |
-| 8.4 | **Modest benefit, low risk, favorable trade-off.** The practical
-risk is a configuration tied to the old name. With no explicit card ID
-or naming collision, ALSA derives the ID from the last word, so `Device`
-becomes `Speaker`. I found no report of an actual configuration break.
-[ID derivation](/home/sasha/linux-cve/sound/core/init.c:692) · [ID
-assignment](/home/sasha/linux-cve/sound/core/init.c:937) |
+| 8.1 Population | Developers and test systems building BPF selftests
+from this stable tree. |
+| 8.2 Trigger | The header must be missing or out of date. A dry run
+then writes it if permitted. A real regeneration attempt falsely reports
+success if the output cannot be opened. Both were reproduced as an
+unprivileged user. Frequency in deployed build environments is
+unverified. |
+| 8.3 Severity | **Medium for build and test integrity.** I reproduced
+make returning success with a stale header that omitted a verifier
+source. The demonstrated failure concerns which tests enter the build. |
+| 8.4 Trade-off | The benefit is reliable failure reporting and a dry
+run that leaves this target untouched. Regression risk is very low: the
+patch changes two recipe lines and produced exactly the same header on a
+successful build. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
+**9.1 Record:** The observed false success, reproducible dry-run write,
+identical successful output, maintainer acknowledgement, and clean
+standalone application favor backporting. The benefit is limited to
+selftest builders, and inner pipeline failures remain possible. The full
+selftest suite was not run locally. Neither real-world incidence nor
+archive completeness drives the verdict.
+
+**9.2 Record:** I applied the six requested criteria against the [local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:8).
+
+| Criterion | Result |
 |---|---|
-| 9.1 | **For:** observed hardware issue, confirmed correction, precise
-interface match, successful local build and tests, maintainer
-acceptance. **Against:** low severity and a possible name-based
-configuration change. **Unresolved:** first affected release, installed
-population, and prevalence of configurations using the old ID. |
-| 9.2 | Stable-rule results are below. |
-| 9.3 | The applicable exception is a **hardware-specific quirk** in an
-existing driver. The local stable rules explicitly include hardware
-quirks. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| 9.4 | The tested correction and narrow match justify backporting the
-upstream patch as written to v7.3.6. |
+| Obviously correct and tested | **PASS** — targeted before-and-after
+tests verified the intended behavior and its limit. |
+| Fixes a real user-affecting bug | **PASS** — a builder can receive
+success after make fails to regenerate a required header. |
+| Important issue | **PASS** — accepting a demonstrably stale verifier
+test list is a build-integrity issue. |
+| Small and contained | **PASS** — one Makefile target, +2/−2 lines. |
+| No new feature or API | **PASS** — only recipe execution and status
+handling change. |
+| Applies to the local tree | **PASS** — the upstream diff applied
+unchanged and passed the focused tests. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Author’s hardware test,
-local object build, and before-and-after matching tests. |
-| 2. Fixes a real user-visible bug | **PASS** | The author confirmed the
-corrected speaker name in `/proc/asound/cards`. |
-| 3. Serious failure | **FAIL** | The demonstrated impact is
-identification. The hardware-quirk exception applies. |
-| 4. Small and contained | **PASS** | One table entry, one file, 21
-added lines including comments. |
-| 5. No new feature or API | **PASS** | Uses the existing product-name
-override and probe behavior. |
-| 6. Applies to the local tree | **PASS** | Clean application and
-successful compilation against this checkout. |
+**9.3 Record:** The build-fix category applies. The patch makes a failed
+generation step visible to the build.
+
+**9.4 Record:** The verified benefit to v7.3.6 selftest builders
+warrants the two-line change independently of the rest of the series.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject on `origin/master`. `git show`
-  verified the author, committer, full body, trailers, and diff against
-  the supplied candidate.
-- **Phase 2.** Inspected the one-hunk patch with `git show --numstat
-  --patch`. Read the match flags, shortname precedence, longname
-  construction, and stream/mixer branch.
-- **Phase 3.** Ran line-limited blame on the insertion site, naming
-  helper, and probe branch. Read the original `iProduct` fallback and
-  its Makefile version. Checked path-limited file, function, and author
-  history, `MAINTAINERS`, and ancestry of the existing naming and probe
-  code.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the two-
-  message submission thread and the related Linux USB discussion.
-  Compared both posted diffs with the commit using `git patch-id
-  --stable`. All three yielded
-  `844ac64bc4018eed877b09d82b2a99f80c8fd17d`. Direct web access failed,
-  but b4/liblore retrieved the messages. The stable-list query returned
-  no match, and a control query returned results.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace USB matching and probe dispatch, ALSA card
-  creation and registration, proc output, the control ioctl, and
-  comparable naming overrides.
-- **Phase 6.** Verified `HEAD` using `git describe`, the release commit,
-  and the Makefile. Searched for competing fixes, dry-applied the patch,
-  and built the affected object from a patched temporary copy. A host-
-  side harness exercised the local USB match routines, driver table, and
-  shortname helper with synthetic descriptors. All five cases passed
-  before and after patching. Only target AudioControl acquired the
-  override. Target HID and AudioStreaming had no direct table match, and
-  changing either vendor or product retained generic naming.
-- **Phase 7.** Read the SOUND maintainer entry, USB-audio Kconfig and
-  Makefile, and the 20 most recent local subsystem commits.
-- **Phase 8.** Checked default card-ID derivation and how ALSA exports
-  the shortname, longname, and ID. No target unit was attached locally.
-  Physical-device confirmation comes from the author. Local playback and
-  mixer operation on that hardware remain unverified.
-- **Phase 9.** Compared the results with the checked-out stable rules.
-  The test builds used temporary files, and the final tracked-worktree
-  check was clean.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited upstream history and read the
+full commit with `git show`. The message and all four trailers matched
+the supplied candidate. |
+| 2 | Inspected the diff and `--numstat`. In temporary copies, tested
+the full local Makefile with GNU make 4.4.1. Dry run, old → patched:
+header created → header absent. Successful generation: **36 includes
+from 36 sources, byte-identical**. Unwritable output directory: make
+exit **0 → 2**. |
+| 3 | Blamed the target on `HEAD` and the candidate’s parent, inspected
+the three historical diffs, checked release and `HEAD` ancestry with
+`git merge-base --is-ancestor`, and read path-limited file and author
+histories. These establish the origin, later edits, and contributor
+history above. |
+| 4 | `b4 dig -c`, `-w`, and `-m` returned the submission, recipients,
+and thread. `b4 dig -a` timed out, including a cached retry. A targeted
+archive query recovered v5–v8, and `git patch-id --stable` matched all
+four to `a0493ef396ba`. Read the cover letter, acknowledgement, CI
+objection, and author response. Direct web fetches failed, including an
+HTTP 403 on the raw submission. Stable-list mirror searches returned no
+matches, while a control query found mail from that list. |
+| 5 | Semcode was unavailable. `git grep` and direct source reads traced
+the make prerequisites, the `tests[]` initializer, its `ARRAY_SIZE` use,
+and the sibling generator. |
+| 6 | Checked `git describe HEAD`, the top-level version fields, the
+local recipe, relevant history, and patch application. The tested patch
+required no edits. The checkout’s Makefile and verifier sources remained
+clean. |
+| 7 | Read the selftests and general BPF `MAINTAINERS` entries and the
+latest 20 path-limited subsystem commits. |
+| 8 | Repeated the write-failure test with an existing read-only header
+missing one source. The old rule exited **0**, the patched rule exited
+**2**, and both left the stale file intact. Separately forced the
+generator’s `sed` to fail: both rules exited **0** with zero includes,
+confirming the review caveat. |
+| 9 | Compared those results with the checked-out stable rules and the
+six requested criteria. Validation covered header generation locally.
+Full-suite testing is supported only by the author’s series report. |
 
 **YES**
 
- sound/usb/quirks-table.h | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ tools/testing/selftests/bpf/Makefile | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/sound/usb/quirks-table.h b/sound/usb/quirks-table.h
-index 9f5b06ebdfc8e..e6099b431b136 100644
---- a/sound/usb/quirks-table.h
-+++ b/sound/usb/quirks-table.h
-@@ -4245,6 +4245,27 @@ QUIRK_RME_DIGIFACE(0x3fa0),
- 	}
- },
- 
-+/*
-+ * CVT Touch Device (1ff7:0f33) is a USB composite device with HID + UAC
-+ * audio interfaces. The device iProduct is "Touch Device" but Windows
-+ * displays the audio function as "MAXHUB Speaker" (from iTerminal).
-+ * Override the card shortname to match the Windows display name, while
-+ * keeping normal stream/mixer creation (ifnum = QUIRK_NO_INTERFACE).
-+ */
-+{
-+	.match_flags = USB_DEVICE_ID_MATCH_DEVICE |
-+		       USB_DEVICE_ID_MATCH_INT_CLASS |
-+		       USB_DEVICE_ID_MATCH_INT_SUBCLASS,
-+	.idVendor = 0x1ff7,
-+	.idProduct = 0x0f33,
-+	.bInterfaceClass = USB_CLASS_AUDIO,
-+	.bInterfaceSubClass = USB_SUBCLASS_AUDIOCONTROL,
-+	.driver_info = (unsigned long) &(const struct snd_usb_audio_quirk) {
-+		.product_name = "MAXHUB Speaker",
-+		.ifnum = QUIRK_NO_INTERFACE,
-+	}
-+},
-+
- #undef QUIRK_AF16RIG_CLOCK
- #undef QUIRK_AF16RIG
- 
+diff --git a/tools/testing/selftests/bpf/Makefile b/tools/testing/selftests/bpf/Makefile
+index 81c5db5f57fb4..d538b50c42c1d 100644
+--- a/tools/testing/selftests/bpf/Makefile
++++ b/tools/testing/selftests/bpf/Makefile
+@@ -925,12 +925,12 @@ $(eval $(call DEFINE_TEST_RUNNER,test_maps))
+ # them (e.g., test.h is using completely pattern), that it's worth just
+ # explicitly defining all the rules explicitly.
+ verifier/tests.h: verifier/*.c
+-	$(shell ( cd verifier/; \
++	$(Q)( cd verifier/; \
+ 		  echo '/* Generated header, do not edit */'; \
+ 		  echo '#ifdef FILL_ARRAY'; \
+ 		  ls *.c 2> /dev/null | sed -e 's@\(.*\)@#include \"\1\"@'; \
+ 		  echo '#endif' \
+-		) > verifier/tests.h)
++		) > verifier/tests.h
+ $(OUTPUT)/test_verifier: test_verifier.c verifier/tests.h $(BPFOBJ) | $(OUTPUT)
+ 	$(call msg,BINARY,,$@)
+ 	$(Q)$(CC) $(CFLAGS) $(filter %.a %.o %.c,$^) $(LDLIBS) -o $@
 -- 
 2.53.0
 
