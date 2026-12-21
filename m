@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868839;
-	b=UKWByJV9fhNL7vGoi7+KR+GDDfTS86D7tMCh6uLIc6JH6lestqBLfU8hr7rMyR3zBZhh
-	 N/Liqbdy8EqErouQvWjDqM4JmnJWS7rJCoAbxzJ5MpJqDxzyRIE1xOFD5/FPYlObBadf7
-	 Zxt8VxJysHbI4syeXuHc5RYQLX32vIt6PabJgnlH/JsdjKK+rTSJpHtRmWSlWJatgjIoC
-	 cimNFDnUkCHN6d2a4sl2BoZXovuMGazWyXuukxC0Id/rZhm55OaVeMhIDDw2J6LprvFei
-	 Fed9vtCfS4VgzGVrf6QjGRZyiTQhFO3ulxGULqFdjTDdYLVLPSBPLAN/1m/8Zmj1z0g==
+	t=1797868841;
+	b=tBhMdZIGmYVf8SacRnAt6841tJQgn/AfmwhmVm9ctqOLF4NJZMoIDOcEsBWwF7+1TLYc
+	 s4iadllpOyneegSYM6S9JUxC+kIa5qIk2yiI/DwiiWNfugbRbgJOh1ABNq51nWfSzfh2E
+	 3sZa9HCi6/t0FePsow7indqO9UJ3mu6dO+m6jDZzFlvcYH/gY0MRTWoM+7kFvtmvzZCfG
+	 YkYfGh4DiW9yRcm0GteVUKN86N+8f1225V9Ep0Bgo9E/ctvIoW02S6HOfZOth6aYjmmaw
+	 kTdPuZ/1Qybo1OW7uzbNeppWsnO28/yulAmLx0KEpy142N6XScUO8y2uPexHDNtXNPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0kI6aIa12JdHfv4mEbEqQCrkTb8AWAS7GLOgYm2M300=;
-	b=zO7H1nnP7Kjzr+ipjgxnp2BErRL/GOPDt+s07JavTaemFudw00eOSKvFrrY1q3X1HOYi
-	 mOIjEbRxh7n9CWqy/GqnVhyZaTz5sUJcgfAQRAiV59oefKJo1obxcP5iyS5xT16IRJamk
-	 qfkzKJQ/KJnu4i2zkQk5d1Bo7vamtfNDJIYdEQul+bmE30PpjSjJmnwNW5DnxLi4dg8FI
-	 JmZXt+IgOKGEQOYnft+E2ANzUIU5DLh3JPBsZxq3FTWgLGmi9eUQSXn+sl3xZjhnU7DfJ
-	 wr0TwKh4se1BxSwMh0xYzHPMxF05DvEpuODxo35cLD+yaM/evaVoMdIharHTBGihkDA==
+	bh=3A6pgQn54Od8FW2JgN/e5nWIjxNRgh8615osT4aldXY=;
+	b=z+Bv6OQNl44w2LWSXBe85DdLa6cK7pQ+uHeiT8+xlFNVOX0647YGlcRauPrGa+4utou8
+	 WwOMRiwwXhGvvDlz1s/1WAqr/rCDCLPyLm5roqxYBBEhdSfjswlCe8bkWl/mHCQBaW9/0
+	 lTNfsRucOd2kwmR3Fktrd0daDhiH5nAAiJ5qqwd16qL2EkVrKD0o68YaJyHN0W79Xote+
+	 P8Hsm1Ri81DTnsOhEJaWp3/pDPrXTOqYUXeDHlyHCR7r/xKQGvHcIC16vn7rIf9pc0u+R
+	 TPf77IMlkGGatv5IX+dMayIQ1bAI6104rJWDzhBGOZ6cis1wA/eCOpfPv68hcc9qMpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAs18fVW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0+7kJPz9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B6C606A31A;
-	Mon, 21 Dec 2026 16:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF137606A338;
+	Mon, 21 Dec 2026 16:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dAs18fVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F0111F000D9;
-	Mon, 21 Dec 2026 16:00:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0+7kJPz9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E19DF1F000DC;
+	Mon, 21 Dec 2026 16:00:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868838;
-	bh=0kI6aIa12JdHfv4mEbEqQCrkTb8AWAS7GLOgYm2M300=;
+	s=korg; t=1797868841;
+	bh=3A6pgQn54Od8FW2JgN/e5nWIjxNRgh8615osT4aldXY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dAs18fVWs5/p1ZJxpwTXlx/eXnbJqPPEPU2xFOfvnbPUHVbYgATyHcCxDqD2TbHZg
-	 iX2CjwlSAsoywMPsWvs07KDVpCvnVRlowY/ag1h8IGgxdRKoXdpwMoc5A8IfCLFZbG
-	 xpT8plcmpSHd35TWFciAvRDQXttsS+r7nIsrKWkY=
+	b=0+7kJPz9J6hkFLXF4FR7D/gWxACNK0TsFdA+IYVk99pdCTrtZEUnWySceguFtHy91
+	 YR+pnTQ2QTSeMxe0t5fqAwGWUJK5eq/Rr8T4nKcg+S3ax9u+8sIXwaKbobnJFUurRK
+	 aGGH6lEWgrrhq4sGjxFqKE+ngXhYFxj0xp0lbUL4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hanlu Li <lihanlu@loongson.cn>,
-	Haoyu Sun <shyliuli@aosc.io>,
+	George Guo <guodongtai@kylinos.cn>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
 	Huacai Chen <chenhuacai@loongson.cn>
-Subject: [PATCH 7.3 156/359] LoongArch: Enforce 16-byte alignment for rt_sigreturn() frames
-Date: Mon, 21 Dec 2026 16:50:56 +0100
-Message-ID: <20261221155109.702735227@linuxfoundation.org>
+Subject: [PATCH 7.3 157/359] LoongArch: Fix breakpoint slot reusing between single-step and hbp
+Date: Mon, 21 Dec 2026 16:50:57 +0100
+Message-ID: <20261221155109.725104322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
 References: <20261221155105.993400613@linuxfoundation.org>
@@ -68,54 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haoyu Sun <shyliuli@aosc.io>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
 
-commit 5953ccb509c0118d78de4b41bd9f260964a8d698 upstream.
+commit 1b8c296c50fe3ede86f8ca1d49022b1864be577d upstream.
 
-On LoongArch, get_sigframe() and extframe_alloc() align the rt_sigframe
-and sctx_info records to 16 bytes, but the rt_sigreturn() path does not
-check this alignment. However, the retry touch logic such as in function
-protected_restore_lbt_context() relies on this assumption, allowing
-userspace to craft a misaligned signal context and trigger a soft lockup
-in the kernel.
+On LoongArch, ptrace single-step and user hardware breakpoint slot 0
+share the same perf_event slot (thread->hbp_break[0]).
 
-Follow arm64's approach and reject misaligned frames early with SIGSEGV:
-check "IS_ALIGNED(regs->regs[3], 16)" in rt_sigreturn() and "IS_ALIGNED
-((unsigned long)info, 16)" for every record in parse_extcontext().
+If a debugger single-steps first, set_single_step() creates the event
+with ptrace_triggered() as its overflow handler and sets the address
+mask to "TASK_SIZE - 1".
+
+When the debugger subsequently sets a hardware breakpoint in slot 0
+via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK), the existing event is
+reused without updating overflow_handler to ptrace_hbptriggered() or
+resetting the mask. As a result, hitting the breakpoint later will
+not deliver SIGTRAP with TRAP_HWBKPT, and the address match range is
+broken. Reset overflow_handler to ptrace_hbptriggered() and clear the
+address mask to 0 when reusing the slot for a hardware breakpoint.
+
+When switching back from a hardware breakpoint to single-step, only
+restore overflow_handler to ptrace_triggered() in set_single_step()
+(the address mask is already set to "TASK_SIZE - 1" after calling
+modify_user_hw_breakpoint()).
 
 Cc: stable@vger.kernel.org
-Link: https://github.com/AOSC-Dev/aosc-os-abbs/issues/18594
-Suggested-by: Hanlu Li <lihanlu@loongson.cn>
-Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+Fixes: 424421a7f34c ("LoongArch: ptrace: Add hardware single step support")
+Suggested-by: George Guo <guodongtai@kylinos.cn>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/loongarch/kernel/signal.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/loongarch/kernel/ptrace.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/arch/loongarch/kernel/signal.c
-+++ b/arch/loongarch/kernel/signal.c
-@@ -704,6 +704,9 @@ static int parse_extcontext(struct sigco
- 	struct sctx_info __user *info = (struct sctx_info __user *)&sc->sc_extcontext;
+--- a/arch/loongarch/kernel/ptrace.c
++++ b/arch/loongarch/kernel/ptrace.c
+@@ -535,6 +535,12 @@ static struct perf_event *ptrace_hbp_get
  
- 	while(1) {
-+		if (!IS_ALIGNED((unsigned long)info, 16))
-+			goto invalid;
-+
- 		err |= __get_user(magic, &info->magic);
- 		err |= __get_user(size, &info->size);
- 		if (err)
-@@ -911,6 +914,11 @@ SYSCALL_DEFINE0(rt_sigreturn)
- 	struct rt_sigframe __user *frame;
+ 	if (!bp)
+ 		bp = ptrace_hbp_create(note_type, tsk, idx);
++	else {
++		if (!IS_ERR(bp) && bp->overflow_handler != ptrace_hbptriggered) {
++			bp->overflow_handler = ptrace_hbptriggered;
++			counter_arch_bp(bp)->mask = 0;
++		}
++	}
  
- 	regs = current_pt_regs();
-+
-+	/* Signal frames are 16-byte aligned by get_sigframe(). */
-+	if (!IS_ALIGNED(regs->regs[3], 16))
-+		goto badframe;
-+
- 	frame = (struct rt_sigframe __user *)regs->regs[3];
- 	if (!access_ok(frame, sizeof(*frame)))
- 		goto badframe;
+ 	return bp;
+ }
+@@ -1061,6 +1067,7 @@ static int set_single_step(struct task_s
+ 	} else {
+ 		int err;
+ 
++		bp->overflow_handler = ptrace_triggered;
+ 		attr = bp->attr;
+ 		attr.bp_addr = addr;
+ 
 
 
